@@ -1,4 +1,6 @@
 import type { Camera } from "../library";
+import type { ParcelViewport } from "../champagne";
+import type { ChampagneMapData } from "./champagneLayers";
 import { translate, useLocale } from "../locale";
 import { useEffect, useRef, useState } from "react";
 import type { RegionConfig } from "../regions";
@@ -38,11 +40,13 @@ export interface Inset {
 }
 
 /** "producer" and "wine" belong to the region of their data, not of the kind */
-export type FeatureKind = "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wine";
+export type FeatureKind = "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wine" | "parcel" | "commune" | "district";
 
 interface Props {
   initialCamera?: Camera;
   onReady: (map: MLMap | null) => void;
+  champagne?: ChampagneMapData;
+  onViewport?: (view: ParcelViewport) => void;
   basemap: Basemap;
   terrain: boolean;
   terrainAvailable: boolean;
@@ -172,6 +176,7 @@ export function MapView(props: Props) {
 
   const overlays = (): Overlays => ({
     origin: location.origin,
+    champagne: state.current.champagne,
     selected: state.current.selected,
     terrain: state.current.terrain,
     regions: state.current.regions,
@@ -189,7 +194,7 @@ export function MapView(props: Props) {
     if (!container.current) return;
     const map = new maplibregl.Map({
       container: container.current,
-      style: compose(satelliteStyle(), "satellite", overlays()),
+      style: basemap === "satellite" ? compose(satelliteStyle(), "satellite", overlays()) : {version:8,sources:{},layers:[]},
       center: [4.86, 47.12],
       zoom: 9.3,
       ...props.initialCamera,
@@ -241,7 +246,7 @@ export function MapView(props: Props) {
     // château over lieu-dit over appellation; a lieu-dit named like an INAO
     // climat selects the climat
     const pickHit = (point: maplibregl.PointLike): Hit | null => {
-      const layers = ["domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill"].filter(shown);
+      const layers = ["cp-lieu-label", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill"].filter(shown);
       if (!layers.length) return null;
       const feats = map.queryRenderedFeatures(point, { layers });
       const top = (layer: string) => {
@@ -249,6 +254,14 @@ export function MapView(props: Props) {
         for (const f of feats) if (f.layer.id === layer && (!best || ((f.properties.s as number) ?? 0) > ((best.properties.s as number) ?? 0))) best = f;
         return best;
       };
+      const label = top("cp-lieu-label");
+      if (label) return {kind:"parcel",id:label.properties.parcel_id as string,name:label.properties.name as string};
+      const district = top("cp-district-label");
+      if (district) return {kind:"district",id:district.properties.id as string,name:district.properties.name as string};
+      const cp = top("cp-parcel-hit");
+      if (cp) return { kind: "parcel", id: cp.properties.id as string, name: cp.properties.display_name as string };
+      const cc = top("cp-commune");
+      if (cc) return { kind: "commune", id: cc.properties.id as string, name: cc.properties.name as string };
       const dm = top("domaine-dot");
       if (dm) return { kind: "producer", id: dm.properties.id as string, name: dm.properties.name as string };
       const ch = top("chateau-dot");
@@ -400,10 +413,38 @@ export function MapView(props: Props) {
   useEffect(() => {
     if (terrainCtl.current) {
       terrainCtl.current.button.disabled = !props.terrainAvailable;
-      if (!props.terrainAvailable) terrainCtl.current.button.title = "이 산지 고도 데이터 준비 중";
+      if (!props.terrainAvailable) terrainCtl.current.button.title = translate("이 산지 고도 데이터 준비 중");
       else terrainCtl.current.set(state.current.terrain);
     }
-  }, [props.terrainAvailable]);
+  }, [props.terrainAvailable, locale]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const apply = () => {
+      const d = state.current.champagne;
+      const empty: FeatureCollection = {type:"FeatureCollection",features:[]};
+      for (const [id, data] of [["cp-lieux",d?.lieux], ["cp-districts",d?.districts], ["cp-parcels",d?.parcels], ["cp-vines",d?.vegetation], ["cp-communes",d?.communes]] as const)
+        (map.getSource(id) as maplibregl.GeoJSONSource | undefined)?.setData(data ?? empty);
+    };
+    if (map.getSource("cp-parcels")) apply();
+    map.on("style.load", apply);
+    return () => { map.off("style.load", apply); };
+  }, [props.champagne]);
+
+  useEffect(() => {
+    const map=mapRef.current;
+    const report=props.onViewport;
+    if(!map || !report) return;
+    const update=()=>{
+      const b=map.getBounds();
+      report({bbox:[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],zoom:map.getZoom()});
+    };
+    update();
+    map.on("moveend",update);
+    map.on("resize",update);
+    return ()=>{map.off("moveend",update);map.off("resize",update);};
+  },[props.onViewport]);
 
   // Load the forest automatically in supported regions while 3D terrain is active.
   useEffect(() => {
@@ -429,8 +470,9 @@ export function MapView(props: Props) {
 
   // Run once the style can take layer changes.
   const whenReady = (map: MLMap, fn: () => void) => {
-    if (map.isStyleLoaded()) fn();
-    else map.once("idle", fn);
+    // Tile loading need not finish before changing existing style layers.
+    if (map.getLayer("aoc-fill")) fn();
+    else map.once("style.load", fn);
   };
 
   // Slope / aspect raster on or off.
@@ -471,6 +513,7 @@ export function MapView(props: Props) {
     if (!map) return;
     whenReady(map, () => {
       const p = state.current.pick;
+      if (map.getLayer("cp-pick")) map.setFilter("cp-pick", idsFilter(p.champagne ?? []));
       for (const id of ["ld-pick", "ld-pick-fill"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.lieuxdits));
       for (const id of ["rh-pick", "rh-ld-pick"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.rhone));
       if (map.getLayer("bx-pick")) map.setFilter("bx-pick", idsFilter(p.bordeaux));

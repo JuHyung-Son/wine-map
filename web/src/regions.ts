@@ -1,3 +1,4 @@
+import { districts } from "./champagneGuide";
 import { RHONE_CATEGORIES } from "./rhone";
 import { GRADES, gradeColor, gradeLabel } from "./grades";
 import { BX_REGION_COLOR, BX_REGION_LEGEND, CHATEAU_CC, CHATEAU_LOW, CHATEAU_MID, CHATEAU_TOP } from "./map/extraLayers";
@@ -10,7 +11,7 @@ import type { BBox } from "./tree";
  * the UI does differently by region is read from here instead of
  * `region === "..."` checks. A new region = a new entry (plus its data).
  */
-export type RegionId = "burgundy" | "bordeaux" | "rhone";
+export type RegionId = "burgundy" | "bordeaux" | "rhone" | "champagne";
 
 /** A map overlay that needs region-specific data. */
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro";
@@ -31,6 +32,8 @@ export interface RegionConfig {
   name: string;
   /** camera box when switching to the region */
   box: BBox;
+  /** Editorial label anchors, not legal boundaries; visible independently of selection. */
+  overviewLabels?: { id: string; name: string; center: [number, number] }[];
   /** the "grades" overlay: its layer-card label and legend */
   areaLabel: string;
   areaLegend: LegendRow;
@@ -40,6 +43,7 @@ export interface RegionConfig {
   overlays: RegionOverlay[];
   chips: RegionChip[];
   appellationKind: "climat" | "bx" | "rh";
+  parcelExplorer?: boolean;
   /** map features that live in this region (opening one switches to it);
    * producers and wines carry their region in their data */
   features: FeatureKind[];
@@ -59,6 +63,13 @@ export interface RegionConfig {
 const SHORT_GRADE: Record<string, string> = { premier: "1er 크뤼" };
 
 export const REGIONS: Record<RegionId, RegionConfig> = {
+  champagne: {
+    id: "champagne", name: "상파뉴", box: [3.2, 47.85, 4.95, 49.4],
+    areaLabel: "코뮌·지적 필지·포도 재배 구역",
+    areaLegend: { name: "경계 종류", title: "경계 종류", items: [...districts.map(d=>[d.color,d.ko] as [string,string]), ["#a6a09a", "지역 분류 미확인"]], note: "공식 AOC 경계가 아닙니다" },
+    appellationKind: "climat", parcelExplorer: true, overlays: [], chips: [], features: ["parcel", "commune", "district"],
+    terrain: { view3d: false, dem: false, analysis: false, profile: false },
+  },
   burgundy: {
     id: "burgundy",
     name: "부르고뉴",
@@ -75,6 +86,13 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   bordeaux: {
     id: "bordeaux",
     name: "보르도",
+    overviewLabels: [
+      { id: "medoc", name: "메독", center: [-0.81, 45.15] },
+      { id: "graves", name: "그라브·소테른", center: [-0.48, 44.55] },
+      { id: "libournais", name: "리부르네", center: [-0.12, 44.97] },
+      { id: "blaye", name: "블라이·부르", center: [-0.52, 45.15] },
+      { id: "entre-deux-mers", name: "앙트르 되 메르", center: [-0.14, 44.72] },
+    ],
     box: [-1.05, 44.45, 0.1, 45.35],
     areaLabel: "AOC 구역 색칠",
     areaLegend: { name: "AOC 구역", title: "AOC", items: BX_REGION_LEGEND.map(([k, l]) => [BX_REGION_COLOR[k], l]), note: "진할수록 마을 AOC" },
@@ -96,6 +114,10 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain: { view3d: true, dem: false, analysis: false, profile: false },
   },
   rhone: {
+    overviewLabels: [
+      { id: "north", name: "북부 론", center: [4.78, 45.17] },
+      { id: "south", name: "남부 론", center: [4.86, 44.14] },
+    ],
     id: "rhone", name: "론", box: [3.8, 43.45, 5.85, 45.65],
     areaLabel: "AOC 구역 색칠",
     areaLegend: { name: "론 AOC", title: "AOC 분류", items: Object.values(RHONE_CATEGORIES).map((c) => [c.color, c.label]), note: "기타 AOC는 낮은 등급을 뜻하지 않음" },
@@ -105,7 +127,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   },
 };
 
-export const REGION_LIST: RegionConfig[] = Object.values(REGIONS);
+export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne];
 
 /** Region of the climat index (INAO Burgundy climats, tour, history, villages). */
 export const CLIMAT_REGION: RegionId = "burgundy";

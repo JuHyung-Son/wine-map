@@ -89,8 +89,9 @@ type Server struct {
 	gzMu    sync.Mutex
 	gzCache map[string]gzEntry
 
-	ext     extras
-	content content
+	champagne *champagneData
+	ext       extras
+	content   content
 
 	mounts []func(*http.ServeMux)
 }
@@ -147,6 +148,9 @@ func Open(dataDir, webDir string) (*Server, error) {
 		}
 		s.slopeCache, s.aspectCache = newLRU(512), newLRU(512)
 	}
+	if err := s.loadChampagne(dataDir); err != nil {
+		return nil, err
+	}
 	if err := s.loadExtras(dataDir); err != nil {
 		return nil, err
 	}
@@ -171,6 +175,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/lieudit/{id}", s.handleLieuDit)
 	mux.HandleFunc("GET /api/geology", s.handleGeology)
 	mux.HandleFunc("GET /api/bordeaux", s.handleBordeaux)
+	mux.HandleFunc("GET /api/champagne", s.handleChampagne)
+	mux.HandleFunc("GET /api/champagne/{id}", s.handleChampagneCommune)
 	mux.HandleFunc("GET /api/rhone", s.handleRhone)
 	mux.HandleFunc("GET /api/rhone/{id}", s.handleRhoneDetail)
 	mux.HandleFunc("GET /api/producers", s.handleProducers)

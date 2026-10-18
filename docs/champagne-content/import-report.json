@@ -1,0 +1,816 @@
+{
+  "source": "champagne-content-research/outputs",
+  "source_sha256": {
+    "producers.json": "d46ffccf78431a086012e55e50d9ce6421c80f3579e26e0cbad6d3ecb393a532",
+    "guide.patch.json": "17207abf0b86b3241b0d2a9617dce2ed343b8c161738f9a992289808ce73816a",
+    "evidence.jsonl": "f17891cf494165ac88a47560e65e0108407a0cf28530928f88ba582b82c1e5fb"
+  },
+  "producers": 24,
+  "wines": 227,
+  "optional_fields_deferred": [
+    {
+      "wine_id": "pierre-gimonnet-extra-brut",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ],
+        "vineyards": [
+          "commune:51200"
+        ]
+      },
+      "reason": "해당 공식 테크시트 출시분 기준. Oger/Vertus 행정 코드 대조 보류로 일부 산지 연결 생략."
+    },
+    {
+      "wine_id": "pierre-gimonnet-gastronome",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ],
+        "vineyards": [
+          "commune:51196",
+          "commune:51153",
+          "commune:51200"
+        ]
+      },
+      "reason": "해당 공식 테크시트 출시분 기준. Oger/Vertus 행정 코드 대조 보류로 일부 산지 연결 생략."
+    },
+    {
+      "wine_id": "pierre-gimonnet-fleuron",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ],
+        "vineyards": [
+          "commune:51196",
+          "commune:51153",
+          "commune:51200"
+        ]
+      },
+      "reason": "해당 공식 테크시트 출시분 기준. Oger/Vertus 행정 코드 대조 보류로 일부 산지 연결 생략."
+    },
+    {
+      "wine_id": "pierre-gimonnet-oenophile",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ],
+        "vineyards": [
+          "commune:51196",
+          "commune:51153",
+          "commune:51200"
+        ]
+      },
+      "reason": "해당 공식 테크시트 출시분 기준. Oger/Vertus 행정 코드 대조 보류로 일부 산지 연결 생략."
+    },
+    {
+      "wine_id": "pierre-gimonnet-oger",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      "reason": "해당 공식 테크시트 출시분 기준. Oger/Vertus 행정 코드 대조 보류로 일부 산지 연결 생략."
+    },
+    {
+      "wine_id": "pierre-gimonnet-club-oger",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      "reason": "해당 공식 테크시트 출시분 기준. Oger/Vertus 행정 코드 대조 보류로 일부 산지 연결 생략."
+    },
+    {
+      "wine_id": "pierre-gimonnet-club-cramant",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ],
+        "vineyards": [
+          "commune:51196"
+        ]
+      },
+      "reason": "해당 공식 테크시트 출시분 기준. Oger/Vertus 행정 코드 대조 보류로 일부 산지 연결 생략."
+    },
+    {
+      "wine_id": "pierre-gimonnet-club-cuis",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ],
+        "vineyards": [
+          "commune:51200"
+        ]
+      },
+      "reason": "해당 공식 테크시트 출시분 기준. Oger/Vertus 행정 코드 대조 보류로 일부 산지 연결 생략."
+    },
+    {
+      "wine_id": "pierre-gimonnet-collection",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      "reason": "공식적으로 별도 이름·양조 과정을 가진 뀌베. 일반 와인의 Magnum 포맷을 별도 집계한 것이 아님."
+    },
+    {
+      "wine_id": "bollinger-special-cuvee",
+      "fields": {
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay",
+          "Meunier"
+        ]
+      },
+      "reason": "공식 해당 제품/출시분 설명 기준. PN AYC21 등은 별도 뀌베 ID가 아닌 에디션."
+    },
+    {
+      "wine_id": "bollinger-rose",
+      "fields": {
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay",
+          "Meunier"
+        ]
+      },
+      "reason": "공식 해당 제품/출시분 설명 기준. PN AYC21 등은 별도 뀌베 ID가 아닌 에디션."
+    },
+    {
+      "wine_id": "bollinger-rd",
+      "fields": {
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay"
+        ]
+      },
+      "reason": "공식 해당 제품/출시분 설명 기준. PN AYC21 등은 별도 뀌베 ID가 아닌 에디션."
+    },
+    {
+      "wine_id": "bollinger-pn",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공식 해당 제품/출시분 설명 기준. PN AYC21 등은 별도 뀌베 ID가 아닌 에디션."
+    },
+    {
+      "wine_id": "bollinger-vieilles-vignes-francaises",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공식 해당 제품/출시분 설명 기준. PN AYC21 등은 별도 뀌베 ID가 아닌 에디션."
+    },
+    {
+      "wine_id": "bollinger-edition-b13",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공식 B13 단일 Pinot Noir 확인. B16와 품종/제품 동일성을 확인하지 못해 묶지 않음; 현행 판매 여부 미확인."
+    },
+    {
+      "wine_id": "jean-velut-coteaux-rouge",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "현행 설명의 2023 수확 레드. 화이트 품종은 별도 확인 대기."
+    },
+    {
+      "wine_id": "laherte-rose-de-meunier",
+      "fields": {
+        "grapes": [
+          "Meunier"
+        ],
+        "vineyards": [
+          "commune:51142"
+        ]
+      },
+      "reason": "공식 카탈로그 기준. commune 연결은 확인된 부분만이며 산지 전체를 뜻하지 않음."
+    },
+    {
+      "wine_id": "laherte-ultradition-rose",
+      "fields": {
+        "grapes": [
+          "Meunier"
+        ],
+        "vineyards": [
+          "commune:51142"
+        ]
+      },
+      "reason": "공식 카탈로그 기준. commune 연결은 확인된 부분만이며 산지 전체를 뜻하지 않음."
+    },
+    {
+      "wine_id": "laherte-les-vignes-dautrefois",
+      "fields": {
+        "grapes": [
+          "Meunier"
+        ],
+        "vineyards": [
+          "commune:51142"
+        ]
+      },
+      "reason": "공식 카탈로그 기준. commune 연결은 확인된 부분만이며 산지 전체를 뜻하지 않음."
+    },
+    {
+      "wine_id": "christophe-mignon-adn-meunier-rose",
+      "fields": {
+        "grapes": [
+          "Meunier"
+        ],
+        "vineyards": [
+          "commune:51085"
+        ]
+      },
+      "reason": "확인 자료는 2017 수확분. 다른 출시분의 동일 필지 사용까지 확인하지 않음."
+    },
+    {
+      "wine_id": "christophe-mignon-foudre-chardonnay-nature",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      "reason": "공개 테크시트 검증. 현재 판매 여부 미확인. Brut Nature의 <2g/L는 0으로 변환하지 않음."
+    },
+    {
+      "wine_id": "christophe-mignon-foudre-chardonnay-extra",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      "reason": "공개 테크시트 검증. 현재 판매 여부 미확인. Brut Nature의 <2g/L는 0으로 변환하지 않음."
+    },
+    {
+      "wine_id": "christophe-mignon-foudre-pinot-noir-nature",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공개 테크시트 검증. 현재 판매 여부 미확인. Brut Nature의 <2g/L는 0으로 변환하지 않음."
+    },
+    {
+      "wine_id": "christophe-mignon-3-cepages-extra",
+      "fields": {
+        "grapes": [
+          "Meunier",
+          "Pinot Noir",
+          "Chardonnay"
+        ]
+      },
+      "reason": "각 공식 PDF의 2015/2017 수확분. 현재 판매 여부 미확인. 도사주 범위/상한을 단일값으로 변환하지 않음."
+    },
+    {
+      "wine_id": "christophe-mignon-3-cepages-nature",
+      "fields": {
+        "grapes": [
+          "Meunier",
+          "Pinot Noir",
+          "Chardonnay"
+        ]
+      },
+      "reason": "각 공식 PDF의 2015/2017 수확분. 현재 판매 여부 미확인. 도사주 범위/상한을 단일값으로 변환하지 않음."
+    },
+    {
+      "wine_id": "dehours-millesime",
+      "fields": {
+        "grapes": [
+          "Meunier",
+          "Pinot Noir"
+        ]
+      },
+      "reason": "품종 확인은 2018에 한정; 빈티지마다 구성이 달라질 수 있음."
+    },
+    {
+      "wine_id": "dehours-croix-joly",
+      "fields": {
+        "grapes": [
+          "Meunier"
+        ]
+      },
+      "reason": "해당 뀌베 소개의 식재 품종. 출시분별 비율과 일치 여부는 테크시트 후속 확인."
+    },
+    {
+      "wine_id": "dehours-genevraux",
+      "fields": {
+        "grapes": [
+          "Meunier"
+        ]
+      },
+      "reason": "해당 뀌베 소개의 식재 품종. 출시분별 비율과 일치 여부는 테크시트 후속 확인."
+    },
+    {
+      "wine_id": "dehours-oeil-perdrix",
+      "fields": {
+        "grapes": [
+          "Meunier",
+          "Chardonnay",
+          "Pinot Noir"
+        ]
+      },
+      "reason": "Pinot Noir는 일부 출시분에 포함된다는 원문. 모든 배치의 혼합을 뜻하지 않음."
+    },
+    {
+      "wine_id": "pierre-paillard-verzenay",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공식 Montagne de Reims 상세의 2019/2020 출시분 기준. 코뮌 코드 추가 대조 전 참조 생략."
+    },
+    {
+      "wine_id": "pierre-paillard-ludes",
+      "fields": {
+        "grapes": [
+          "Meunier"
+        ]
+      },
+      "reason": "공식 Montagne de Reims 상세의 2019/2020 출시분 기준. 코뮌 코드 추가 대조 전 참조 생략."
+    },
+    {
+      "wine_id": "pierre-paillard-taissy",
+      "fields": {
+        "grapes": [
+          "Meunier"
+        ]
+      },
+      "reason": "공식 Montagne de Reims 상세의 2019/2020 출시분 기준. 코뮌 코드 추가 대조 전 참조 생략."
+    },
+    {
+      "wine_id": "pierre-paillard-ambonnay",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공식 Montagne de Reims 상세의 2019/2020 출시분 기준. 코뮌 코드 추가 대조 전 참조 생략."
+    },
+    {
+      "wine_id": "pierre-paillard-bouzy-rouge",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공식 영어 Les Terres Roses 설명이 Bouzy Rouge를 old-vine Pinot Noir still red로 명시. pinot fin 단독 표현 추정을 대체."
+    },
+    {
+      "wine_id": "drappier-blanc-de-blancs",
+      "fields": {
+        "grapes": [
+          "Chardonnay",
+          "Pinot Blanc"
+        ]
+      },
+      "reason": "Blanc de Blancs의 Pinot Blanc은 때때로 포함된다고 명시됨. 모든 출시분 혼합이 아님."
+    },
+    {
+      "wine_id": "drappier-clarevallis",
+      "fields": {
+        "grapes": [
+          "Pinot Noir",
+          "Meunier",
+          "Chardonnay",
+          "Pinot Blanc"
+        ]
+      },
+      "reason": "Blanc Vrai는 공식 Blanc de Blancs 설명에서 Pinot Blanc의 명칭으로 확인. 비율은 출시분에 한정."
+    },
+    {
+      "wine_id": "drappier-millesime-exception",
+      "fields": {
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay"
+        ]
+      },
+      "reason": "Blanc Vrai는 공식 Blanc de Blancs 설명에서 Pinot Blanc의 명칭으로 확인. 비율은 출시분에 한정."
+    },
+    {
+      "wine_id": "drappier-grande-sendree",
+      "fields": {
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay"
+        ]
+      },
+      "reason": "Blanc Vrai는 공식 Blanc de Blancs 설명에서 Pinot Blanc의 명칭으로 확인. 비율은 출시분에 한정."
+    },
+    {
+      "wine_id": "drappier-grande-sendree-rose",
+      "fields": {
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay"
+        ]
+      },
+      "reason": "Blanc Vrai는 공식 Blanc de Blancs 설명에서 Pinot Blanc의 명칭으로 확인. 비율은 출시분에 한정."
+    },
+    {
+      "wine_id": "drappier-trop-coteaux",
+      "fields": {
+        "grapes": [
+          "Pinot Gris"
+        ]
+      },
+      "reason": "공식 테크시트 AOC Coteaux-Champenois blanc와 Fromenteau=Pinot Gris 명시. Champagne 버전과 분리."
+    },
+    {
+      "wine_id": "gallimard-grande-reserve",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      "reason": "공식 상품명에서 Chardonnay 확인; 비율 및 구체적인 포도 산지는 미확인."
+    },
+    {
+      "wine_id": "gallimard-amphoressence",
+      "fields": {
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay"
+        ]
+      },
+      "reason": "ProWein 2026 생산자 명의 전시 자료 p.1, Gallimard 로고/제품명 포함. 현행 판매/모든 빈티지는 미확인. Vintage는 해당 자료2016, 사이트2017을 하나의 뀌베로 묶음."
+    },
+    {
+      "wine_id": "gallimard-quintessence",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      "reason": "ProWein 2026 생산자 명의 전시 자료 p.2, Gallimard 로고/제품명 포함. 현행 판매/모든 빈티지는 미확인. Vintage는 해당 자료2016, 사이트2017을 하나의 뀌베로 묶음."
+    },
+    {
+      "wine_id": "gallimard-vintage",
+      "fields": {
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay"
+        ]
+      },
+      "reason": "ProWein 2026 생산자 명의 전시 자료 p.3, Gallimard 로고/제품명 포함. 현행 판매/모든 빈티지는 미확인. Vintage는 해당 자료2016, 사이트2017을 하나의 뀌베로 묶음."
+    },
+    {
+      "wine_id": "gallimard-reserve-noirs",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "ProWein 2026 생산자 명의 전시 자료 p.5, Gallimard 로고/제품명 포함. 현행 판매/모든 빈티지는 미확인. Vintage는 해당 자료2016, 사이트2017을 하나의 뀌베로 묶음."
+    },
+    {
+      "wine_id": "gallimard-reserve-demi-sec",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "ProWein 2026 생산자 명의 전시 자료 p.5, Gallimard 로고/제품명 포함. 현행 판매/모든 빈티지는 미확인. Vintage는 해당 자료2016, 사이트2017을 하나의 뀌베로 묶음."
+    },
+    {
+      "wine_id": "gallimard-rose-saignee",
+      "fields": {
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay"
+        ]
+      },
+      "reason": "ProWein 2026 생산자 명의 전시 자료 p.6, Gallimard 로고/제품명 포함. 현행 판매/모든 빈티지는 미확인. Vintage는 해당 자료2016, 사이트2017을 하나의 뀌베로 묶음."
+    },
+    {
+      "wine_id": "gallimard-meurgers",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "ProWein 2026 생산자 명의 전시 자료 p.7, Gallimard 로고/제품명 포함. 현행 판매/모든 빈티지는 미확인. Vintage는 해당 자료2016, 사이트2017을 하나의 뀌베로 묶음."
+    },
+    {
+      "wine_id": "gallimard-rose-riceys",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "ProWein 2026 생산자 명의 전시 자료 p.8, Gallimard 로고/제품명 포함. 현행 판매/모든 빈티지는 미확인. Vintage는 해당 자료2016, 사이트2017을 하나의 뀌베로 묶음."
+    },
+    {
+      "wine_id": "morize-millesime-blanc-de-blancs",
+      "fields": {
+        "grapes": [
+          "Chardonnay",
+          "Pinot Blanc"
+        ]
+      },
+      "reason": "페이지 URL에는 2012지만 본문은 2015. 뀌베 ID에 빈티지를 넣지 않음."
+    },
+    {
+      "wine_id": "morize-millesime-blanc-de-noirs",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "기존 Blanc de Blancs와 구분되는 공식 Blanc de Noirs 제품. 빈티지 숫자를 별도 ID로 만들지 않음."
+    },
+    {
+      "wine_id": "famille-collet-nus",
+      "fields": {
+        "grapes": [
+          "Chardonnay",
+          "Pinot Noir"
+        ],
+        "vineyards": [
+          "commune:51254"
+        ]
+      },
+      "reason": "Nus!는 2020 Chardonnay 단일, 2021 Chardonnay/Pinot Noir. grapes는 관찰 출시분의 합집합이며 모든 출시분 혼합을 뜻하지 않음."
+    },
+    {
+      "wine_id": "larmandier-bernier-longitude",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ],
+        "vineyards": [
+          "commune:51029",
+          "commune:51196"
+        ]
+      },
+      "reason": "원문 산지 Vertus/Oger/Avize/Cramant 중 Avize·Cramant만 부분 연결. 옛 코뮌 통합 대응은 보류."
+    },
+    {
+      "wine_id": "agrapart-terroirs",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ],
+        "vineyards": [
+          "commune:51029",
+          "commune:51196",
+          "commune:51413"
+        ]
+      },
+      "reason": "Oger는 현행 통합 코뮌 대응 추가 확인 전 제외한 부분 연결."
+    },
+    {
+      "wine_id": "agrapart-7-crus",
+      "fields": {
+        "grapes": [
+          "Chardonnay",
+          "Pinot Noir"
+        ],
+        "vineyards": [
+          "commune:51029",
+          "commune:51196",
+          "commune:51413"
+        ]
+      },
+      "reason": "7개 원산지 중 검증된 3개 부분 연결. 공식 목록의 2 Premiers Crus 뒤 3개 지명이 나오는 문구 오류를 등급 판단에 사용하지 않음."
+    },
+    {
+      "wine_id": "jacquesson-cuvee-700",
+      "fields": {
+        "grapes": [
+          "Chardonnay",
+          "Pinot Noir",
+          "Meunier"
+        ]
+      },
+      "reason": "공식 아카이브 738/739의 명시 품종 확인. 749 현행 배합으로 전용하지 않음."
+    },
+    {
+      "wine_id": "jacquesson-cuvee-700-dt",
+      "fields": {
+        "grapes": [
+          "Chardonnay",
+          "Pinot Noir",
+          "Meunier"
+        ]
+      },
+      "reason": "공식 734DT 아카이브 배합 확인. 현행744DT의 배합 확정이 아님."
+    },
+    {
+      "wine_id": "louis-roederer-brut-nature",
+      "fields": {
+        "grapes": [
+          "Pinot Noir",
+          "Meunier",
+          "Chardonnay",
+          "Pinot Blanc"
+        ]
+      },
+      "reason": "2018 공식 QR에 Pinot Blanc 소량 포함 명시. 세 주요 품종 수치 합100%와 소량 표기의 정밀도 불명확하여 비율은 수록하지 않음."
+    },
+    {
+      "wine_id": "louis-roederer-brut-nature-rose",
+      "fields": {
+        "grapes": [
+          "Pinot Noir",
+          "Meunier",
+          "Chardonnay",
+          "Pinot Blanc"
+        ]
+      },
+      "reason": "2018 공식 QR에 Pinot Blanc 소량 포함 명시. 세 주요 품종 수치 합100%와 소량 표기의 정밀도 불명확하여 비율은 수록하지 않음."
+    },
+    {
+      "wine_id": "louis-roederer-camille-milnon",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공식 언론 자료의 추가 Coteaux Champenois. app 메뉴의 2종만으로 전체 범위를 확정하지 않음."
+    },
+    {
+      "wine_id": "barfontarc-cyanotype-nature",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "2025 공식 카탈로그의 동일 Pinot Noir 블렌드 3개 도사주 제품. 현재 재고/판매 지속 여부 미확인."
+    },
+    {
+      "wine_id": "barfontarc-cyanotype-originale",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "2025 공식 카탈로그의 동일 Pinot Noir 블렌드 3개 도사주 제품. 현재 재고/판매 지속 여부 미확인."
+    },
+    {
+      "wine_id": "barfontarc-cyanotype-sweet",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "2025 공식 카탈로그의 동일 Pinot Noir 블렌드 3개 도사주 제품. 현재 재고/판매 지속 여부 미확인."
+    },
+    {
+      "wine_id": "barfontarc-voyage",
+      "fields": {
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공식 사이트 Online Store에서 직접 연결한 판매 채널의 생산자 상품 설명으로 보완. 2016 상세; 전 빈티지 불변성을 의미하지 않음."
+    },
+    {
+      "wine_id": "lhoste-pere-fils-origine-brut",
+      "fields": {
+        "grapes": [
+          "Chardonnay",
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공식 제품별 품종 표 확인. 셀러 Bassuet를 개별 뀌베 포도 산지로 자동 연결하지 않음."
+    },
+    {
+      "wine_id": "lhoste-pere-fils-origine-nature",
+      "fields": {
+        "grapes": [
+          "Chardonnay",
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공식 제품별 품종 표 확인. 셀러 Bassuet를 개별 뀌베 포도 산지로 자동 연결하지 않음."
+    },
+    {
+      "wine_id": "lhoste-pere-fils-origine-extra-dry",
+      "fields": {
+        "grapes": [
+          "Chardonnay",
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공식 제품별 품종 표 확인. 셀러 Bassuet를 개별 뀌베 포도 산지로 자동 연결하지 않음."
+    },
+    {
+      "wine_id": "lhoste-pere-fils-grand-rose",
+      "fields": {
+        "grapes": [
+          "Chardonnay",
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공식 제품별 품종 표 확인. 셀러 Bassuet를 개별 뀌베 포도 산지로 자동 연결하지 않음."
+    },
+    {
+      "wine_id": "lhoste-pere-fils-prestige",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      "reason": "공식 제품별 품종 표 확인. 셀러 Bassuet를 개별 뀌베 포도 산지로 자동 연결하지 않음."
+    },
+    {
+      "wine_id": "lhoste-pere-fils-millesime",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      "reason": "공식 제품별 품종 표 확인. 셀러 Bassuet를 개별 뀌베 포도 산지로 자동 연결하지 않음."
+    },
+    {
+      "wine_id": "lhoste-pere-fils-les-loges",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      "reason": "공식 제품별 품종 표 확인. 셀러 Bassuet를 개별 뀌베 포도 산지로 자동 연결하지 않음."
+    },
+    {
+      "wine_id": "bernard-lonclas-brut",
+      "fields": {
+        "grapes": [
+          "Chardonnay",
+          "Meunier",
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공식 상세의 품종 명시. Rosé 기술란 Pinoit Noir 오자는 Pinot Noir로 정규화. Vintage는2016 관찰 출시분이며 다른 빈티지를 별도 뀌베로 증식하지 않음."
+    },
+    {
+      "wine_id": "bernard-lonclas-blanc-de-blancs",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      "reason": "공식 상세의 품종 명시. Rosé 기술란 Pinoit Noir 오자는 Pinot Noir로 정규화. Vintage는2016 관찰 출시분이며 다른 빈티지를 별도 뀌베로 증식하지 않음."
+    },
+    {
+      "wine_id": "bernard-lonclas-rose",
+      "fields": {
+        "grapes": [
+          "Chardonnay",
+          "Meunier",
+          "Pinot Noir"
+        ]
+      },
+      "reason": "공식 상세의 품종 명시. Rosé 기술란 Pinoit Noir 오자는 Pinot Noir로 정규화. Vintage는2016 관찰 출시분이며 다른 빈티지를 별도 뀌베로 증식하지 않음."
+    },
+    {
+      "wine_id": "bernard-lonclas-cuvee-prestige",
+      "fields": {
+        "grapes": [
+          "Chardonnay",
+          "Meunier"
+        ]
+      },
+      "reason": "공식 상세의 품종 명시. Rosé 기술란 Pinoit Noir 오자는 Pinot Noir로 정규화. Vintage는2016 관찰 출시분이며 다른 빈티지를 별도 뀌베로 증식하지 않음."
+    },
+    {
+      "wine_id": "bernard-lonclas-blanc-de-blancs-extra-brut",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      "reason": "공식 상세의 품종 명시. Rosé 기술란 Pinoit Noir 오자는 Pinot Noir로 정규화. Vintage는2016 관찰 출시분이며 다른 빈티지를 별도 뀌베로 증식하지 않음."
+    },
+    {
+      "wine_id": "bernard-lonclas-blanc-de-blancs-grand-brut",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      "reason": "공식 상세의 품종 명시. Rosé 기술란 Pinoit Noir 오자는 Pinot Noir로 정규화. Vintage는2016 관찰 출시분이며 다른 빈티지를 별도 뀌베로 증식하지 않음."
+    },
+    {
+      "wine_id": "bernard-lonclas-vintage-2016-blanc-de-blancs-extra-brut",
+      "fields": {
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      "reason": "공식 상세의 품종 명시. Rosé 기술란 Pinoit Noir 오자는 Pinot Noir로 정규화. Vintage는2016 관찰 출시분이며 다른 빈티지를 별도 뀌베로 증식하지 않음."
+    }
+  ],
+  "not_imported": [
+    "lieu-links.json",
+    "wine-releases.json"
+  ],
+  "non_champagne_unchanged": true
+}

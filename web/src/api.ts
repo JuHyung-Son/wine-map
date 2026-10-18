@@ -87,7 +87,7 @@ export interface Owners {
 }
 
 /** A place a wine or producer is tied to, by reference "kind:id". */
-export type PlaceKind = "climat" | "lieudit" | "bx" | "rh" | "chateau";
+export type PlaceKind = "commune" | "climat" | "lieudit" | "bx" | "rh" | "chateau";
 
 export interface Place {
   ref: string;

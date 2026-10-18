@@ -1,3 +1,4 @@
+import { champagneSources, champagneLayers, type ChampagneMapData } from "./champagneLayers";
 import type { FeatureCollection } from "geojson";
 import type {
   ExpressionSpecification,
@@ -36,7 +37,7 @@ const IGN_ATTRIBUTION =
   '<a href="https://www.ign.fr/" target="_blank" rel="noopener noreferrer">IGN</a> · Géoplateforme';
 
 /** Camera limits (lon/lat), with room to look around. */
-export const MAX_BOUNDS: [number, number, number, number] = [-1.8, 43.3, 6.1, 48.3]; // Gironde, Burgundy and Rhône
+export const MAX_BOUNDS: [number, number, number, number] = [-1.8, 43.3, 6.1, 49.7]; // Gironde, Burgundy, Rhône and Champagne
 /** Extent of our own tiles; requests outside are skipped. */
 export const ELEVATION_BOUNDS: [number, number, number, number] = [3.25, 43.3, 6.1, 48.04];
 export const DATA_BOUNDS: [number, number, number, number] = [3.25, 46.19, 5.09, 48.04];
@@ -145,6 +146,7 @@ export const NO_SELECTION = "__none__";
 export type Analysis = "none" | "slope" | "aspect";
 
 export interface Overlays {
+  champagne?: ChampagneMapData;
   origin: string;
   selected: string | null;
   terrain: boolean;
@@ -160,6 +162,7 @@ export interface Overlays {
 
 /** Highlight of a searched lieu-dit, Bordeaux appellation or château. */
 export interface Pick {
+  champagne?: string[];
   lieuxdits: string[];
   bordeaux: string[];
   rhone: string[];
@@ -226,6 +229,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
     },
     pick: { type: "geojson", data: o.pick.point },
     ...extraSources(o.origin, o.chateaux, o.domaines),
+    ...champagneSources(o.champagne),
     // slope / aspect computed by the server from the 5 m grid
     ...Object.fromEntries(
       (["slope", "aspect"] as const).map((k) => [
@@ -369,6 +373,7 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
       paint: { "line-color": "#ffd166", "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 16, 3.5] },
     },
     ...areaLayers(sat, o.layers),
+    ...champagneLayers(o.layers.grades, o.pick.champagne).filter(l=>l.type!=="symbol"),
     ...pickLayers(sat, o.pick),
     ...buildingLayers(sat),
   );
@@ -608,6 +613,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
       ...baseStyle.layers.slice(split),
       ...labelLayers(base),
       ...extraLabelLayers(base === "satellite", o.layers),
+      ...champagneLayers(o.layers.grades, o.pick.champagne).filter(l=>l.type==="symbol"),
       ...profileLayers(),
     ],
     sky: sky(base),

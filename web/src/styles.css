@@ -2247,3 +2247,38 @@ html[lang="en"] .r-ko, html[lang="en"] .place-ko { display: none; }
 .canopy-error { position: absolute; top: 76px; right: 58px; z-index: 3; max-width: 340px; padding: 10px 12px; background: #fffdf8; color: #343a2f; border-radius: 12px; font-size: 12px; }
 @media (max-width: 720px) { .canopy-error { top: 194px; right: 12px; } }
 @media (max-width: 360px) { .language-switcher { top: 190px; } .canopy-error { top: 238px; } }
+
+.champagne-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 720px) { .champagne-controls { max-width: 100%; } .champagne-controls select { max-width: calc(100vw - 32px); } }
+
+.champagne-facts { grid-template-columns: 132px 1fr; }
+@media (max-width: 720px) {
+  /* Reserve the existing language-switcher row instead of covering the selector. */
+  .parcel-explorer .champagne-controls { margin-top: 52px; }
+}
+
+.champagne-load-status { align-self: center; padding: 4px 10px; border-radius: 12px; background: var(--paper); font-size: 12px; }
+
+.champagne-villages {display:grid;gap:4px}
+.champagne-villages button {text-align:left;padding:12px 4px;border-bottom:1px solid var(--line);font-size:16px}
+.champagne-villages small {display:block;margin-top:4px;color:var(--muted);font-size:13px}
+.parcel-explorer .place-sec summary {cursor:pointer;font-size:15px;padding:8px 0}
+.parcel-explorer .champagne-controls {min-width:0}
+
+/* Mobile map navigation: keep the map clear; reuse desktop controls in a sheet. */
+.region-explore { display:flex; align-items:center; gap:12px; width:max-content; min-height:44px; margin-top:10px; padding:0 16px; border:0; border-radius:24px; background:#fffdf9; color:#302125; font:inherit; box-shadow:0 2px 8px #0002; cursor:pointer; }
+.region-explore span {font-size:13px;color:#70635c}
+.region-sheet { inset:auto 0 0; margin:0 auto; width:100%; max-width:720px; max-height:78dvh; border:0; border-radius:22px 22px 0 0; padding:12px 20px max(24px,env(safe-area-inset-bottom)); background:#fffdf9; color:#302125; box-shadow:0 -4px 24px #0003; overflow:auto; }
+.region-sheet::backdrop { background:#24181e55; }
+.region-sheet-handle {width:32px;height:4px;background:#c6bcb4;border-radius:2px;margin:0 auto 12px}
+.region-sheet header {display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.region-sheet h2 {font-size:21px;margin:0}
+.region-sheet header button {width:44px;height:44px;border:0;background:none;color:inherit;font-size:26px;cursor:pointer}
+.region-sheet .region-chips {display:flex;flex-wrap:wrap;gap:12px;width:100%;margin:0;max-height:none;overflow:visible}
+.region-sheet .region-seg {display:flex;width:100%}
+.region-sheet .region-seg button {flex:1;min-height:44px;padding:8px 4px}
+.region-sheet .champagne-controls {margin:0!important;width:100%;gap:12px}
+.region-sheet .appellation-select {min-height:48px;width:100%;max-width:100%;border-radius:8px;white-space:normal}
+.region-sheet footer {display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding-top:12px;border-top:1px solid #ded5ce;font-size:13px}
+.region-sheet .language-switcher {position:static;box-shadow:none}
+.region-sheet button:focus-visible,.region-explore:focus-visible {outline:2px solid #752d45;outline-offset:2px}

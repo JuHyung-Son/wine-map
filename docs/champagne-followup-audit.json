@@ -1,0 +1,141 @@
+{
+  "checked": "2026-10-18",
+  "source_snapshot": "2026-09-01 cadastre / cached IGN fetched 2026-10-18",
+  "unavailable": [
+    {
+      "id": "51063",
+      "name": "BINSON-ET-ORQUIGNY",
+      "reason": "merged_commune",
+      "replacement": "51457",
+      "source": "https://www.insee.fr/fr/statistiques/2011101?geo=COM-51457"
+    },
+    {
+      "id": "02131",
+      "name": "BUCY-LE-LONG",
+      "reason": "no_ign_vine_features",
+      "parcels": 2303,
+      "vine_features_in_bbox": 0,
+      "max_vine_share": 0,
+      "eligible_count": 0
+    },
+    {
+      "id": "02210",
+      "name": "CONDE-SUR-AISNE",
+      "reason": "no_ign_vine_features",
+      "parcels": 838,
+      "vine_features_in_bbox": 0,
+      "max_vine_share": 0,
+      "eligible_count": 0
+    },
+    {
+      "id": "02255",
+      "name": "CYS-LA-COMMUNE",
+      "reason": "no_ign_vine_features",
+      "parcels": 568,
+      "vine_features_in_bbox": 0,
+      "max_vine_share": 0,
+      "eligible_count": 0
+    },
+    {
+      "id": "02439",
+      "name": "LES SEPTVALLONS",
+      "reason": "ign_vine_outside_cadastral_parcels",
+      "parcels": 5064,
+      "vine_features_in_bbox": 1,
+      "max_vine_share": 0.0,
+      "eligible_count": 0
+    },
+    {
+      "id": "02581",
+      "name": "PAARS",
+      "reason": "no_ign_vine_features",
+      "parcels": 649,
+      "vine_features_in_bbox": 0,
+      "max_vine_share": 0,
+      "eligible_count": 0
+    },
+    {
+      "id": "51440",
+      "name": "PONTFAVERGER-MORONVILLIERS",
+      "reason": "no_ign_vine_features",
+      "parcels": 2196,
+      "vine_features_in_bbox": 0,
+      "max_vine_share": 0,
+      "eligible_count": 0
+    },
+    {
+      "id": "02682",
+      "name": "SAINT-MARD",
+      "reason": "no_ign_vine_features",
+      "parcels": 606,
+      "vine_features_in_bbox": 0,
+      "max_vine_share": 0,
+      "eligible_count": 0
+    },
+    {
+      "id": "02698",
+      "name": "SANCY-LES-CHEMINOTS",
+      "reason": "no_ign_vine_features",
+      "parcels": 491,
+      "vine_features_in_bbox": 0,
+      "max_vine_share": 0,
+      "eligible_count": 0
+    },
+    {
+      "id": "51529",
+      "name": "SELLES",
+      "reason": "no_ign_vine_features",
+      "parcels": 692,
+      "vine_features_in_bbox": 0,
+      "max_vine_share": 0,
+      "eligible_count": 0
+    },
+    {
+      "id": "02730",
+      "name": "SOUPIR",
+      "reason": "no_ign_vine_features",
+      "parcels": 745,
+      "vine_features_in_bbox": 0,
+      "max_vine_share": 0,
+      "eligible_count": 0
+    },
+    {
+      "id": "02758",
+      "name": "VAILLY-SUR-AISNE",
+      "reason": "no_ign_vine_features",
+      "parcels": 4813,
+      "vine_features_in_bbox": 0,
+      "max_vine_share": 0,
+      "eligible_count": 0
+    },
+    {
+      "id": "51637",
+      "name": "VILLERS-SOUS-CHATILLON",
+      "reason": "merged_commune",
+      "replacement": "51457",
+      "source": "https://www.insee.fr/fr/statistiques/2011101?geo=COM-51457"
+    }
+  ],
+  "inao_vector": {
+    "file": "2026-10-12_delim-parcellaire-aoc-shp.dbf",
+    "records": 11751,
+    "dataset": "https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao",
+    "license": "fr-lo",
+    "resource_date": "2026-10-12",
+    "unrelated_commune_name_hits": 5,
+    "appellation_matches": [],
+    "match_fields": [
+      "app",
+      "denom"
+    ],
+    "note": "The 5 broad-text matches were communes named Champagne or Champagne-sur-Loue in other appellations, not Champagne AOC."
+  },
+  "unclassified": [
+    {
+      "id": "02715",
+      "name": "Serval",
+      "status": "unverified",
+      "reason": "Not present in the UMC commune classification. INAO plan inventory is not proof of current parcel eligibility. No nearest-region assignment."
+    }
+  ]
+}

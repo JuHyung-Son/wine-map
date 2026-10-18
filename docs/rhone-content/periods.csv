@@ -1,0 +1,788 @@
+wine_id,fact,value,applies_to,source_id
+cave-de-tain-crozes-hermitage-nobles-rives-rouge,blend,Syrah,2024,S00005
+cave-de-tain-crozes-hermitage-nobles-rives-blanc,blend,"2024 sheet: Marsanne 95%, Roussanne 5%",2024,S00006
+cave-de-tain-hermitage-nobles-rives-rouge,blend,2019 sheet: Syrah 100%,2019,S00007
+cave-de-tain-hermitage-nobles-rives-blanc,blend,"Tech sheet: 95% Marsanne, 5% Roussanne (vintage not shown in extract)",2023,S00008
+cave-de-tain-saint-joseph-nobles-rives-rouge,blend,2024 sheet: Syrah 100%,2024,S00009
+cave-de-tain-saint-joseph-nobles-rives-blanc,blend,"2024 sheet: Marsanne 96%, Roussanne 4%",2024,S00010
+cave-de-tain-cornas-nobles-rives,blend,Syrah,2022,S00011
+cave-de-tain-saint-peray-nobles-rives,blend,2024 sheet: Marsanne 100%,2024,S00012
+cave-de-tain-saint-peray-brut,blend,Marsanne,NV,S00013
+cave-de-tain-qui-vivra-syrah,blend,,2024,S00014
+cave-de-tain-syrah-ou-verite,blend,2024 sheet: Syrah 100%,2024,S00015
+cave-de-tain-syrahtata,blend,2024 sheet: Syrah 100%,2024,S00016
+cave-de-tain-j-irai-ou-tu-syrah,blend,2024 sheet: Syrah 100%,2024,S00017
+cave-de-tain-crozes-hermitage-exploration-rouge,blend,2023 sheet: Syrah 100%,2023,S00018
+cave-de-tain-crozes-hermitage-exploration-blanc,blend,"2024 sheet: Marsanne 79%, Roussanne 21%",2024,S00019
+cave-de-tain-saint-joseph-exploration-rouge,blend,2023 sheet: Syrah 100%,2023,S00020
+cave-de-tain-saint-joseph-exploration-blanc,blend,"2024 sheet: Marsanne 55%, Roussanne 45%",2024,S00021
+cave-de-tain-cornas-exploration,blend,2022 sheet: Syrah 100%,2022,S00022
+cave-de-tain-hermitage-exploration,blend,,2019-2020,S00023
+cave-de-tain-les-mejeans,blend,2023 sheet: Syrah 100%,2023,S00024
+cave-de-tain-tourtouret,blend,2023 sheet: Syrah 100%,2023,S00025
+cave-de-tain-cuvee-michel-chabran,blend,2024 sheet: Syrah 100%,2024,S00026
+cave-de-tain-les-hauts-d-eole,blend,2023 sheet: Marsanne 100%,2023,S00027
+cave-de-tain-les-hauts-du-fief,blend,Syrah,2022-2023,S00028
+cave-de-tain-au-coeur-des-siecles,blend,"Tech sheet: Marsanne 92%, Roussanne 8%",2020,S00029
+cave-de-tain-le-temps-d-une-rencontre,blend,2022 sheet: Syrah 100%,2022-2023,S00030
+cave-de-tain-terre-d-ivoire,blend,"2023 sheet: Marsanne 91%, Roussanne 9%",2023,S00031
+cave-de-tain-esprit-de-granit,blend,2023 sheet: Syrah 100%,2022-2023,S00032
+cave-de-tain-arenes-sauvages,blend,Syrah,2020-2022,S00033
+cave-de-tain-fleur-de-roc,blend,"Tech sheet: Marsanne 98%, Roussanne 2%",2023-2024,S00034
+cave-de-tain-gambert-de-loche,blend,Syrah,2018-2020,S00035
+cave-de-tain-epsilon,blend,,2006-2017,S00036
+cave-de-tain-epure,blend,Syrah,2015,S00037
+cave-de-tain-vin-de-paille,blend,Marsanne with a few Roussanne berries,2015,S00038
+chateau-d-aqueria-tavel,blend,"50% Grenache Noir, 20% Syrah, 10% Clairette, 10% Mourvèdre, 5% Bourboulenc, 5% Cinsault (current page, vintage not stated)",page accessed 2026-10-18; tech sheet PDF https://www.aqueria.com/wp-content/uploads/Tavel-Chateau-dAqueria-1.pdf not opened,S00045
+chateau-d-aqueria-lirac-rouge,blend,"50% Grenache Noir, 25% Syrah, 20% Mourvèdre, 5% Cinsault (current page, vintage not stated)",page accessed 2026-10-18,S00046
+chateau-d-aqueria-lirac-blanc,blend,"50% Grenache Blanc, 25% Clairette, 15% Roussanne, 10% Viognier (current page, vintage not stated)",page accessed 2026-10-18,S00047
+chateau-d-aqueria-lirac-l-heritage-d-aqueria,blend,"50% Grenache Noir, 50% Mourvèdre",page accessed 2026-10-18,S00048
+chateau-de-beaucastel-chateau-de-beaucastel-rouge-rouge,blend,"2022: Grenache 30%, Mourvèdre 30%, Syrah 15%, Counoise 10%, Vaccarèse/Terret Noir/Muscardin/Clairette/Picpoul/Picardan/Bourboulenc/Roussanne 10%, Cinsault 5%",2022 (archived 2024-09-13),S00053
+chateau-de-beaucastel-chateau-de-beaucastel-blanc-blanc,blend,"2023: Roussanne 80%, Grenache blanc 15%, Picardan/Clairette/Bourboulenc 5%",2023 (archived 2024-10-06),S00054
+chateau-de-beaucastel-coudoulet-de-beaucastel-rouge-rouge,blend,"2019: Grenache 40%, Mourvèdre 30%, Syrah 20%, Cinsault 10%",2019 (archived 2024-11-05),S00055
+chateau-de-beaucastel-coudoulet-de-beaucastel-blanc-blanc,blend,"2023: Bourboulenc 30%, Marsanne 30%, Viognier 30%, Clairette 10%",2023 (archived 2024-12-04),S00057
+chateau-de-beaucastel-roussanne-vieilles-vignes-blanc-blanc,blend,2023: Roussanne 100%,2023 (archived 2024-12-04),S00058
+chateau-de-beaucastel-hommage-a-jacques-perrin-rouge-rouge,blend,Mourvèdre-dominant,"undated (hjp.wine, accessed 2026-10-18)",S00059
+chateau-grillet-chateau-grillet,blend,,"page accessed 2026-10-18, undated",S00064
+chateau-grillet-cotes-du-rhone,blend,,undated,S00066
+chateau-grillet-condrieu-la-carthery,blend,,undated,S00067
+chateau-mourgues-du-gres-galets-dores,blend,"Grenache Blanc, Roussanne, Vermentino",page undated,S00074
+chateau-mourgues-du-gres-galets-roses,blend,"Syrah, Grenache, touch of Mourvèdre",page undated,S00075
+chateau-mourgues-du-gres-galets-rouges,blend,Syrah-dominant with Grenache; Mourvèdre by vintage,page undated,S00076
+chateau-mourgues-du-gres-cuve-46,blend,"Old Cinsault and Grenache, touch of Syrah",page undated,S00077
+chateau-mourgues-du-gres-fleur-deglantine,blend,Grenache with Mourvèdre and a touch of Syrah; Carignan by vintage,page undated,S00078
+chateau-mourgues-du-gres-terre-dargence-rouge,blend,Old Syrah with Grenache; Mourvèdre or Carignan by vintage,page undated,S00079
+chateau-mourgues-du-gres-terre-de-feu,blend,Old Grenache with Carignan; Mourvèdre or Syrah by vintage,page undated,S00080
+chateau-mourgues-du-gres-capitelle-blanc,blend,Grenache blanc with Roussanne and Viognier; Vermentino by vintage,page undated,S00081
+chateau-mourgues-du-gres-capitelle-rose,blend,Mourvèdre and Grenache; Syrah by vintage,page undated,S00082
+chateau-mourgues-du-gres-capitelle-rouge,blend,Old Syrah with Grenache and Carignan,page undated,S00083
+chateau-mourgues-du-gres-equinoxe,blend,"Syrah, Grenache, Carignan from ~50-year-old vines",page undated,S00084
+chateau-pesquie-ascensio,blend,"95% Grenache, 5% Syrah (sheet file 2020; text mentions 2016 rating)",2020,S00089
+chateau-pesquie-artemia,blend,"2023: 80% Syrah, 20% Grenache",2023,S00090
+chateau-pesquie-silica,blend,"2023: 90% Grenache, 10% Cinsault",2023,S00091
+chateau-pesquie-juliette,blend,"70% Clairette, 30% Grenache blanc",2023 (file),S00092
+chateau-pesquie-tandem,blend,"2023: 70% Grenache noir, 30% Grenache blanc",2023,S00093
+chateau-pesquie-quintessence-rouge,blend,"80% Syrah, 20% Grenache",2023,S00094
+chateau-pesquie-quintessence-blanc,blend,"2024: 80% Roussanne, 20% Clairette",2024,S00095
+chateau-pesquie-quintessence-rose,blend,"2024: 70% Mourvèdre, 20% Cinsault, 10% Clairette",2024,S00096
+chateau-pesquie-terrasses-rouge-rouge,blend,"2024: 60% Grenache, 40% Syrah, traces of others",2024,S00097
+chateau-pesquie-terrasses-blanc-blanc,blend,"2025: 25% Viognier, 25% Grenache blanc, 25% Roussanne, 25% Clairette",2025,S00098
+chateau-pesquie-terrasses-rose-rose,blend,"2024: 50% Cinsault, 40% Grenache, 10% Syrah",2024,S00099
+chateau-pesquie-edition-1912m-rouge,blend,"2023: 70% Grenache, 20% Syrah, 10% Cinsault",2023,S00100
+chateau-pesquie-edition-1912m-blanc,blend,"2023: 40% Clairette, 40% Grenache, 10% Viognier, 10% Roussanne",2023,S00101
+chateau-pesquie-edition-1912m-rose,blend,"2024: 50% Cinsault, 40% Grenache, 10% Syrah",2024,S00102
+chateau-rayas-chateau-rayas-rouge,blend,"Grenache 100% (official page, undated)",undated official page,S00110
+chateau-rayas-chateau-rayas-blanc,blend,"Grenache 50%, Clairette 50% (official page, undated)",undated official page,S00111
+chateau-rayas-pignan,blend,"Grenache 100% (official page, undated)",undated official page,S00112
+chateau-rayas-pialade,blend,"Grenache 80%, Cinsault 15%, Syrah 5% (official page, undated)",undated official page,S00113
+clos-des-papes-clos-des-papes-rouge,blend,"Grenache 65%, Mourvèdre 20%, Syrah 10%, others ~5% (importer, undated)","importer page, undated (2021+)",S00118
+clos-des-papes-clos-des-papes-blanc,blend,"near-equal shares of six permitted white varieties (importer, undated)","importer page, undated (2021+)",S00119
+delas-freres-les-bessards,blend,"100% Syrah (official page, accessed 2026-10-18)",,S00124
+delas-freres-ligne-de-crete,blend,"100% Syrah (official page, accessed 2026-10-18)",,S00126
+delas-freres-domaine-des-tourettes-rouge,blend,"100% Syrah (official page, accessed 2026-10-18)",,S00128
+delas-freres-domaine-des-tourettes-blanc,blend,"100% Marsanne (official page, accessed 2026-10-18)",,S00129
+delas-freres-la-landonne,blend,"100% Syrah (official page, accessed 2026-10-18)",,S00130
+delas-freres-seigneur-de-maugiron,blend,"100% Syrah (official page, accessed 2026-10-18)",,S00132
+delas-freres-clos-boucher,blend,"100% Viognier (official page, accessed 2026-10-18)",,S00133
+delas-freres-la-galopine,blend,"100% Viognier (official page, accessed 2026-10-18)",,S00135
+delas-freres-sainte-epine,blend,"100% Syrah (official page, accessed 2026-10-18)",,S00136
+delas-freres-francois-de-tournon,blend,"100% Syrah (official page, accessed 2026-10-18)",,S00138
+delas-freres-les-challeys-rouge,blend,"100% Syrah (official page, accessed 2026-10-18)",,S00139
+delas-freres-les-challeys-blanc,blend,"Majority Marsanne, Roussanne (official page, accessed 2026-10-18)",,S00140
+delas-freres-le-clos,blend,"100% Syrah (official page, accessed 2026-10-18)",,S00141
+delas-freres-domaine-des-grands-chemins,blend,"100% Syrah (official page, accessed 2026-10-18)",,S00143
+delas-freres-les-launes-rouge,blend,"100% Syrah (official page, accessed 2026-10-18)",,S00144
+delas-freres-les-launes-blanc,blend,"Majority Marsanne, Roussanne (official page, accessed 2026-10-18)",,S00145
+delas-freres-chante-perdrix,blend,"100% Syrah (official page, accessed 2026-10-18)",,S00146
+delas-freres-saint-esprit-rouge,blend,"Majority of Grenache, Syrah, Mourvèdre depending on the vintage (official page, accessed 2026-10-18)",,S00147
+delas-freres-saint-esprit-blanc,blend,"Majority of Grenache Blanc, Viognier, Marsanne, Roussanne, Clairette depending on the vintage (official page, accessed 2026-10-18)",,S00148
+delas-freres-les-reinages,blend,"Majority of Grenache, Syrah, Mourvèdre (official page, accessed 2026-10-18)",,S00149
+delas-freres-domaine-des-genets,blend,"Majority of Grenache, Syrah, Mourvèdre (official page, accessed 2026-10-18)",,S00150
+delas-freres-haute-pierre,blend,"Majority of Grenache, Syrah, Mourvèdre (official page, accessed 2026-10-18)",,S00151
+domaine-alain-graillot-crozes-hermitage-rouge,blend,100% Syrah (2023),2023,S00157
+domaine-alain-graillot-crozes-hermitage-blanc,blend,"80% Marsanne, 20% Roussanne (2024)",2024,S00158
+domaine-alain-graillot-crozes-hermitage-la-guiraude,blend,100% Syrah (2023),2023,S00159
+domaine-alain-graillot-saint-joseph,blend,100% Syrah (2023),2023,S00160
+domaine-alain-voge-les-chailles,blend,100% Syrah,2023,S00165
+domaine-alain-voge-les-vieilles-vignes,blend,100% Syrah,2023,S00167
+domaine-alain-voge-les-vieilles-fontaines,blend,100% Syrah,2023,S00169
+domaine-alain-voge-chapelle-saint-pierre,blend,100% Syrah,2023,S00171
+domaine-alain-voge-harmonie,blend,100% Marsanne,2025,S00173
+domaine-alain-voge-ongrie,blend,100% Marsanne,2024,S00175
+domaine-alain-voge-les-bulles-d-alain,blend,100% Marsanne,2022,S00177
+domaine-alain-voge-fleur-de-crussol,blend,100% Marsanne,2023,S00179
+domaine-alain-voge-les-cotes,blend,100% Syrah,2023,S00181
+domaine-alain-voge-les-peyrouses,blend,Syrah,2023,S00183
+domaine-andre-perret-condrieu-chery,blend,Viognier 100% (undated sheet),undated,S00188
+domaine-andre-perret-condrieu-clos-chanson,blend,Viognier 100% (undated sheet),undated,S00190
+domaine-andre-perret-condrieu,blend,Viognier 100% (undated sheet),undated,S00192
+domaine-andre-perret-saint-joseph-blanc,blend,"50% Marsanne, 50% Roussanne (undated sheet)",undated,S00193
+domaine-andre-perret-saint-joseph-les-grisieres,blend,Syrah 100% (undated sheet),undated,S00194
+domaine-andre-perret-saint-joseph-rouge,blend,Syrah 100% (undated sheet),undated,S00196
+domaine-auguste-clape-cornas,blend,Syrah (2023),2023 (Wayback 2026-04-18),S00203
+domaine-auguste-clape-cornas-renaissance,blend,Syrah (2021),2021 (Wayback 2024-12-07); also 2018 sheet,S00204
+domaine-auguste-clape-cotes-du-rhone,blend,Syrah (2023),2023 (Wayback 2025-05-18),S00205
+domaine-auguste-clape-saint-peray,blend,"80% Marsanne, 20% Roussanne (2023)",2023 (Wayback 2025-05-18),S00206
+domaine-belle-crozes-hermitage-les-pierrelles,blend,,2017,S00211
+domaine-belle-crozes-hermitage-roche-pierre,blend,,2017,S00212
+domaine-belle-crozes-hermitage-cuvee-louis-belle,blend,,2017,S00213
+domaine-belle-crozes-hermitage-les-terres-blanches,blend,,2018,S00215
+domaine-belle-crozes-hermitage-roche-blanche,blend,,2018,S00216
+domaine-belle-hermitage-rouge,blend,,2017,S00217
+domaine-belle-hermitage-blanc,blend,,2018,S00218
+domaine-belle-saint-joseph-les-rivoires,blend,,2017,S00219
+domaine-bernard-faurie-hermitage-blanc,blend,,2015,S00227
+domaine-bernard-gripa-saint-joseph-rouge,blend,,2014 (RVF text quoted by retailer),S00234
+domaine-bernard-gripa-saint-joseph-le-berceau-rouge,blend,,2014 (RVF text); mundovin.com lists 2023,S00235
+domaine-bernard-gripa-saint-joseph-blanc,blend,,2014 (RVF text),S00236
+domaine-bernard-gripa-saint-joseph-le-berceau-blanc,blend,Marsanne 100%,2023 (Gault&Millau listing),S00237
+domaine-bernard-gripa-saint-peray-les-figuiers,blend,Roussanne ~70% + Marsanne (RVF text); Roussanne 60% + Marsanne (Hachette 2008/2010),2014 / 2008-2010,S00239
+domaine-bernard-gripa-saint-peray-les-pins,blend,~80% Marsanne (rest unnamed),2014 (RVF text),S00241
+domaine-bernard-levet-amethyste,blend,100% Syrah (2021),2021,S00249
+domaine-bernard-levet-maestria,blend,100% Syrah (2021),2021,S00250
+domaine-bernard-levet-la-peroline,blend,100% Syrah (2021),2021,S00252
+domaine-bernard-levet-condrieu,blend,100% Viognier (2021),2021,S00254
+domaine-christophe-pichon-condrieu,blend,,2024,S00259
+domaine-christophe-pichon-roche-coulante,blend,,2024,S00260
+domaine-christophe-pichon-pur-100,blend,,2024,S00261
+domaine-christophe-pichon-caresse,blend,Viognier,2024,S00262
+domaine-christophe-pichon-chanson,blend,,2024,S00263
+domaine-christophe-pichon-patience,blend,,2025,S00264
+domaine-christophe-pichon-saint-joseph-blanc,blend,,2024,S00265
+domaine-christophe-pichon-opale,blend,,2023,S00266
+domaine-christophe-pichon-crozes-hermitage-blanc,blend,,2025,S00267
+domaine-christophe-pichon-promesse,blend,,2023,S00268
+domaine-christophe-pichon-rozier,blend,,2022,S00269
+domaine-christophe-pichon-tess,blend,,2023,S00270
+domaine-christophe-pichon-la-comtesse-en-cote-blonde,blend,,2022,S00271
+domaine-christophe-pichon-allegorie,blend,Syrah,2023,S00273
+domaine-christophe-pichon-saint-joseph-rouge,blend,,2024,S00274
+domaine-christophe-pichon-clos-chanson,blend,,2024,S00275
+domaine-christophe-pichon-palisse,blend,,2023,S00276
+domaine-christophe-pichon-beryl,blend,,2023,S00277
+domaine-christophe-pichon-crozes-hermitage-rouge,blend,Syrah,2024,S00278
+domaine-christophe-pichon-symphonie,blend,,2025,S00279
+domaine-clusel-roch-cote-rotie-les-schistes,blend,"97% Syrah, 3% Viognier (undated fact sheet)",undated fact sheet,S00284
+domaine-clusel-roch-cote-rotie-la-vialliere,blend,100% Syrah,undated fact sheet,S00285
+domaine-clusel-roch-cote-rotie-le-champon,blend,100% Syrah,undated fact sheet,S00287
+domaine-clusel-roch-cote-rotie-les-cinq-lieux,blend,100% Syrah,undated fact sheet,S00289
+domaine-clusel-roch-cote-rotie-les-grandes-places,blend,"100% Syrah (massal selection, old Serine)",undated fact sheet,S00290
+domaine-clusel-roch-condrieu-verchery,blend,100% Viognier,undated fact sheet,S00292
+domaine-clusel-roch-cotes-du-rhone-les-vergers,blend,100% Syrah,undated fact sheet,S00294
+domaine-combier-crozes-hermitage-cuvee-laurent-combier-rouge,blend,"100% Syrah (technical sheet, undated)",archived 2026-03,S00298
+domaine-combier-crozes-hermitage-domaine-combier-rouge,blend,100% Syrah,archived 2026-03,S00299
+domaine-combier-crozes-hermitage-cap-nord,blend,100% Syrah,archived 2026-03,S00300
+domaine-combier-crozes-hermitage-clos-des-grives-rouge,blend,100% Syrah,archived 2026-03,S00301
+domaine-combier-saint-joseph,blend,100% Syrah,archived 2026-03,S00303
+domaine-combier-saint-joseph-cap-nord,blend,100% Syrah,archived 2026-03,S00304
+domaine-combier-crozes-hermitage-cuvee-laurent-combier-blanc,blend,100% Marsanne,archived 2026-03,S00305
+domaine-combier-crozes-hermitage-domaine-combier-blanc,blend,"Sheet: 85% Marsanne, 15% Roussanne; wine page: 80%/20%",archived 2026-03,S00306
+domaine-combier-crozes-hermitage-clos-des-grives-blanc,blend,"95% Roussanne, 5% Marsanne",archived 2026-03,S00307
+domaine-courbis-saint-joseph-domaine-rouge,blend,Syrah 100% (2025),2025,S00314
+domaine-courbis-saint-joseph-domaine-blanc,blend,"Marsanne 97%, Roussanne 3% (2025)",2025,S00315
+domaine-courbis-saint-joseph-les-royes-rouge,blend,Syrah 100% (2023),2023,S00316
+domaine-courbis-saint-joseph-les-royes-blanc,blend,Marsanne 100% (2024),2024,S00318
+domaine-courbis-saint-joseph-la-cotte-sud,blend,Syrah 100% (2023),2023,S00320
+domaine-courbis-cornas-champelrose,blend,Syrah 100% (2023),2023,S00322
+domaine-courbis-cornas-les-eygats,blend,Syrah (2022),2022,S00323
+domaine-courbis-cornas-la-sabarotte,blend,Syrah 100% (2023),2023,S00325
+domaine-courbis-saint-peray-le-tram,blend,"Marsanne 65%, Roussanne 35% (2025)",2025,S00326
+domaine-courbis-crozes-hermitage-au-beau-sejour,blend,Syrah 100% (2025),2025,S00328
+domaine-coursodon-silice-blanc,blend,100% Marsanne (undated tech sheet),undated,S00333
+domaine-coursodon-le-paradis-saint-pierre-blanc,blend,"95% Marsanne, 5% Roussanne (undated tech sheet)",undated,S00334
+domaine-coursodon-silice-rouge,blend,Syrah,undated,S00336
+domaine-coursodon-l-olivaie,blend,Syrah,undated,S00337
+domaine-coursodon-le-paradis-saint-pierre-rouge,blend,Syrah,undated,S00339
+domaine-coursodon-la-sensonne,blend,Syrah,undated,S00341
+domaine-de-la-chapelle-hermitage-la-chapelle,blend,"100% Syrah (2021, 2013, 2011, 2006)",2021,S00347
+domaine-de-la-chapelle-hermitage-chevalier-de-sterimberg,blend,2021: 100% Marsanne,2021,S00349
+domaine-de-la-janasse-chateauneuf-du-pape-tradition-blanc,blend,"Grenache Blanc, Clairette, Roussanne (no shares)",page undated,S00354
+domaine-de-la-janasse-chateauneuf-du-pape-prestige-blanc,blend,Roussanne-dominated; rest not stated,page undated,S00355
+domaine-de-la-janasse-chateauneuf-du-pape-tradition-rouge,blend,dominated by old-vine Grenache; rest not stated,page undated,S00356
+domaine-de-la-janasse-chaupin,blend,100% Grenache,page undated,S00357
+domaine-de-la-janasse-vieilles-vignes,blend,,page undated,S00359
+domaine-de-la-janasse-cotes-du-rhone-tradition-blanc,blend,,page undated,S00360
+domaine-de-la-janasse-cotes-du-rhone-rose,blend,,page undated,S00361
+domaine-de-la-janasse-cotes-du-rhone-tradition-rouge,blend,,page undated,S00362
+domaine-de-la-janasse-les-garrigues,blend,,page undated,S00363
+domaine-de-la-janasse-terre-d-argile,blend,,page undated,S00364
+domaine-de-la-mordoree-chateauneuf-du-pape-la-reine-des-bois,blend,,tech sheets 2017-2022 listed,S00368
+domaine-de-la-mordoree-chateauneuf-du-pape-la-dame-voyageuse,blend,,tech sheets 2017-2022 listed,S00370
+domaine-de-la-mordoree-lirac-la-reine-des-bois-blanc,blend,,tech sheets 2019-2023 listed,S00371
+domaine-de-la-mordoree-lirac-la-reine-des-bois-rouge,blend,,page accessed 2026-10-18,S00372
+domaine-de-la-mordoree-lirac-la-dame-rousse,blend,,tech sheets 2018-2022 listed,S00373
+domaine-de-la-mordoree-lirac-la-plume-du-peintre-blanc,blend,,"tech sheets 2017, 2023 listed",S00374
+domaine-de-la-mordoree-lirac-la-plume-du-peintre-rouge,blend,,only 2016 tech sheet listed,S00375
+domaine-de-la-mordoree-tavel-la-reine-des-bois,blend,,tech sheets 2021-2024 listed,S00376
+domaine-de-la-mordoree-tavel-la-dame-rousse,blend,,tech sheets 2018-2024 listed,S00378
+domaine-de-la-mordoree-condrieu-christophe-delorme,blend,,tech sheets 2017-2022 listed (no 2019),S00379
+domaine-de-la-mordoree-cotes-du-rhone-rouge,blend,,tech sheets 2018-2023 listed,S00380
+domaine-de-la-mordoree-cotes-du-rhone-rose,blend,,tech sheets 2018-2023 listed,S00381
+domaine-des-bernardins-muscat-de-beaumes-de-venise,blend,"2025: 75% Muscat à petits grains blancs, 25% Muscat à petits grains noirs",2025,S00386
+domaine-des-bernardins-hommage,blend,"75% Muscat à petits grains blancs, 25% noirs (no vintage stated)",page undated; award entry dated 2020-09-25,S00387
+domaine-des-bernardins-beaumes-de-venise-rouge,blend,"2024: 60% Grenache, 25% Syrah, 6% Marsanne, 5% Mourvèdre, 4% Grenache blanc",2024,S00388
+domaine-des-bernardins-la-chapelle,blend,"2023: 34% Grenache noir, 33% Mourvèdre, 33% Syrah",2023,S00389
+domaine-des-bernardins-les-balmes-rouge,blend,"2025: 90% Grenache noir, 10% Syrah",2025,S00390
+domaine-des-bernardins-les-balmes-rose,blend,"2025: 95% Grenache, 5% Cinsault",2025,S00391
+domaine-des-entrefaux-crozes-hermitage-domaine-blanc,blend,"80% Marsanne, 20% Roussanne",sheet undated,S00394
+domaine-des-entrefaux-crozes-hermitage-les-pends-blanc,blend,"70% Roussanne, 30% Marsanne",sheet undated,S00395
+domaine-des-entrefaux-crozes-hermitage-domaine-rouge,blend,100% Syrah,sheet undated,S00397
+domaine-des-entrefaux-crozes-hermitage-les-pends-rouge,blend,100% Syrah,sheet undated,S00398
+domaine-des-entrefaux-crozes-hermitage-les-machonnieres,blend,100% Syrah,sheet undated,S00400
+domaine-des-remizieres-crozes-hermitage-origine,blend,100% Syrah,,S00405
+domaine-des-remizieres-crozes-hermitage-cuvee-particuliere-rouge,blend,100% Syrah,,S00406
+domaine-des-remizieres-crozes-hermitage-cuvee-christophe-rouge,blend,100% Syrah,,S00407
+domaine-des-remizieres-crozes-hermitage-cuvee-autrement,blend,100% Syrah,,S00408
+domaine-des-remizieres-crozes-hermitage-cuvee-particuliere-blanc,blend,Marsanne,,S00409
+domaine-des-remizieres-crozes-hermitage-cuvee-christophe-blanc,blend,"85% Marsanne, 15% Roussanne",,S00410
+domaine-des-remizieres-hermitage-cuvee-emilie-rouge,blend,100% Syrah,,S00411
+domaine-des-remizieres-hermitage-cuvee-autrement,blend,100% Syrah,,S00412
+domaine-des-remizieres-hermitage-cuvee-emilie-blanc,blend,Marsanne,,S00413
+domaine-des-remizieres-saint-joseph,blend,100% Syrah,,S00414
+domaine-des-remizieres-cornas-les-reynards,blend,100% Syrah,,S00415
+domaine-du-colombier-crozes-hermitage-rouge,blend,Syrah (retailer),2024,S00421
+domaine-du-colombier-crozes-hermitage-cuvee-gaby-rouge,blend,,2022,S00422
+domaine-du-colombier-crozes-hermitage-cuvee-primavera,blend,,2024,S00423
+domaine-du-colombier-crozes-hermitage-blanc,blend,Marsanne (importer),2024,S00424
+domaine-du-colombier-crozes-hermitage-cuvee-gaby-blanc,blend,,2020,S00425
+domaine-du-colombier-hermitage-rouge,blend,,2023,S00426
+domaine-du-colombier-hermitage-blanc,blend,,2023,S00428
+domaine-du-coulet-brise-cailloux,blend,100% Syrah,2023,S00435
+domaine-du-coulet-geniale-patronne,blend,100% Syrah,2022,S00436
+domaine-du-coulet-billes-noires,blend,100% Syrah,2021,S00438
+domaine-du-coulet-ogre,blend,100% Syrah,2021,S00439
+domaine-du-coulet-vivre-libre-ou-mourir,blend,,2023,S00441
+domaine-du-coulet-no-wines-land-rouge,blend,100% Syrah,2023,S00442
+domaine-du-coulet-no-wines-land-blanc,blend,"50% Marsanne, 50% Roussanne (2023)",2023,S00443
+domaine-du-monteillet-condrieu-les-grandes-chaillees,blend,Viognier,2024,S00449
+domaine-du-monteillet-condrieu-chanson,blend,Viognier,2023,S00450
+domaine-du-monteillet-condrieu-la-grillette,blend,Viognier,2021-2023,S00452
+domaine-du-monteillet-condrieu-doux-candice,blend,"Viognier; 50% botrytis, 50% passerillé (2022)",2022,S00454
+domaine-du-monteillet-cornas,blend,Syrah 100%,2023,S00455
+domaine-du-monteillet-cote-rotie-bons-arrets,blend,"95% Syrah, 5% Viognier (2023)",2023,S00457
+domaine-du-monteillet-cote-rotie-fortis,blend,"95% Syrah, 5% Viognier",2023,S00459
+domaine-du-monteillet-cote-rotie-les-grandes-places,blend,"97% Syrah, 3% Viognier",2022 listing / 2019 text,S00460
+domaine-du-monteillet-saint-joseph-blanc,blend,"30% Marsanne, 70% Roussanne (2023)",2023-2024,S00462
+domaine-du-monteillet-saint-joseph-cuvee-du-papy,blend,Syrah 100%,2024,S00464
+domaine-du-monteillet-saint-joseph-rouge,blend,Syrah 100%,2023-2024,S00465
+domaine-du-monteillet-saint-peray-clarencon,blend,"Marsanne, Roussanne",2025,S00466
+domaine-du-pegau-cuvee-reservee-blanc,blend,"Clairette 60%, Grenache blanc 20%, Bourboulenc 10%, Roussanne 10% (current page, vintage not stated)",,S00472
+domaine-du-pegau-cuvee-a-tempo-blanc,blend,"Clairette, Roussanne, Grenache blanc 33.3% each (vintage not stated)",,S00473
+domaine-du-pegau-cuvee-reservee-rouge,blend,"Grenache 80%, Syrah 6%, Mourvèdre 4%, other varieties 10% (vintage not stated)",,S00474
+domaine-du-pegau-cuvee-da-capo,blend,"Grenache 70%, Syrah 7%, Mourvèdre 3%, other varieties 20% (vintage not stated)",,S00475
+domaine-du-pegau-cuvee-laurence-rouge,blend,"Grenache 80%, Syrah 6%, Mourvèdre 4%, other varieties 10% (vintage not stated)",,S00477
+domaine-du-pegau-cuvee-pol,blend,"Grenache 50%, Cinsault 50% (2019)",2019,S00478
+domaine-du-pegau-cuvee-ella,blend,"Old Grenache 95%, other varieties 5% (2020)",2020,S00479
+domaine-du-pegau-cuvee-les-gouttes-de-dieu,blend,"13 varieties, majority Grenache (2016)",2016,S00481
+domaine-du-pegau-cuvee-inspiration,blend,"Grenache 70%, other varieties 30%",2003/2010/2016,S00483
+domaine-du-pegau-cuvee-lone,blend,"Clairette 40%, Bourboulenc 30%, Grenache blanc 20%, Ugni blanc 10% (vintage not stated)",,S00484
+domaine-du-pegau-cuvee-maclura,blend,"Grenache 60%, Syrah 20%, Mourvèdre 10%, Cinsault 10% (vintage not stated)",,S00485
+domaine-du-pegau-cuvee-setier,blend,"Grenache 60%, Syrah 20%, Mourvèdre 20% (vintage not stated)",,S00486
+domaine-du-tunnel-saint-peray-marsanne,blend,100% Marsanne,,S00491
+domaine-du-tunnel-saint-peray-roussanne,blend,100% Roussanne,,S00493
+domaine-du-tunnel-saint-peray-prestige,blend,80% Marsanne / 20% Roussanne,,S00494
+domaine-du-tunnel-saint-peray-pur-blanc,blend,100% Marsanne,,S00495
+domaine-du-tunnel-condrieu,blend,100% Viognier,,S00497
+domaine-du-tunnel-cornas,blend,100% Syrah,,S00499
+domaine-du-tunnel-cornas-vin-noir,blend,100% Syrah,,S00501
+domaine-du-tunnel-cornas-pur-noir,blend,100% Syrah,,S00502
+domaine-du-tunnel-cornas-lieu-dit-toto,blend,100% Syrah,first vintage 2022,S00503
+domaine-du-tunnel-saint-joseph,blend,100% Syrah,,S00505
+domaine-du-tunnel-saint-joseph-peygros,blend,100% Syrah,,S00506
+domaine-du-vieux-telegraphe-vieux-telegraphe-rouge,blend,"Grenache noir 65%, Mourvèdre 15%, Syrah 15%, Cinsault/Clairette/others 5% (sheet Nov 2023)",2023-11,S00512
+domaine-du-vieux-telegraphe-vieux-telegraphe-blanc,blend,"Clairette 40%, Grenache blanc 25%, Roussanne 25%, Bourboulenc 10% (sheet 2021)",2021-11,S00514
+domaine-du-vieux-telegraphe-telegramme,blend,"Grenache 80%, Syrah 10%, Mourvèdre 6%, Cinsault 4% (sheet Nov 2023)",2023-11,S00516
+domaine-du-vieux-telegraphe-piedlong,blend,"Grenache 90%, Mourvèdre 10% (sheet Nov 2023)",2023-11,S00517
+domaine-du-vieux-telegraphe-clos-roquete,blend,"Roussanne 33%, Clairette 33%, Grenache blanc 34% (sheet Nov 2023)",2023-11,S00519
+domaine-du-vieux-telegraphe-megaphone,blend,"Grenache noir 80%, Syrah 20% (sheet Nov 2023)",2023-11,S00521
+domaine-eric-et-joel-durand-cornas-premices,blend,,2023 (RVF Guide 2027),S00527
+domaine-eric-et-joel-durand-cornas-empreintes,blend,,RVF Guide 2027,S00528
+domaine-eric-et-joel-durand-cornas-confidence,blend,,RVF Guide 2027,S00529
+domaine-eric-et-joel-durand-saint-joseph-lautaret,blend,,2024 (RVF Guide 2027),S00530
+domaine-eric-et-joel-durand-saint-joseph-les-coteaux,blend,,2024 (RVF Guide 2027),S00531
+domaine-eric-et-joel-durand-saint-joseph-blanc,blend,,2024 (RVF Guide 2027),S00532
+domaine-eric-et-joel-durand-saint-peray,blend,,2024 (RVF Guide 2027),S00533
+domaine-faury-saint-joseph-les-ribaudes-blanc,blend,"60% Marsanne, 40% Roussanne",,S00537
+domaine-faury-saint-joseph-les-ribaudes-rouge,blend,100% Syrah,,S00538
+domaine-faury-la-gloriette,blend,100% Syrah,,S00539
+domaine-faury-le-mornieux,blend,100% Viognier,,S00541
+domaine-faury-la-berne,blend,100% Viognier,,S00542
+domaine-faury-brumaire,blend,100% Viognier,,S00543
+domaine-faury-les-3-brunes,blend,"~94% Syrah, ~6% Viognier",,S00545
+domaine-faury-emporium,blend,"~98% Syrah, ~2% Viognier",,S00547
+domaine-franck-balthazar-chaillot,blend,Syrah (Sérine),2025 tech sheet,S00553
+domaine-franck-balthazar-cuvee-casimir,blend,Syrah (Sérine),2025 tech sheet,S00555
+domaine-franck-balthazar-cuvee-juliette,blend,,2025 tech sheet,S00557
+domaine-franck-balthazar-sans-soufre-ajoute,blend,Syrah,2025 tech sheet,S00559
+domaine-franck-balthazar-cuvee-hommage,blend,,2025 tech sheet,S00561
+domaine-franck-balthazar-crozes-hermitage,blend,100% Syrah,2025 tech sheet,S00562
+domaine-franck-balthazar-saint-peray,blend,100% Roussanne,2025 tech sheet,S00563
+domaine-franck-balthazar-cotes-du-rhone,blend,"60%+ Syrah, balance Grenache (Rare Wine Co 2025); 75% Syrah 25% Grenache (La Souveraine)",2025 tech sheet,S00564
+domaine-francois-villard-deponcins,blend,100% Viognier (2023),2023,S00568
+domaine-francois-villard-le-grand-vallon,blend,100% Viognier (2023),2023,S00570
+domaine-francois-villard-les-terrasses-du-palat,blend,100% Viognier (2023),2023,S00571
+domaine-francois-villard-villa-pontciana,blend,100% Viognier (2023),2023,S00572
+domaine-francois-villard-la-brocarde,blend,100% Syrah (2023),2023,S00573
+domaine-francois-villard-le-gallet-blanc,blend,100% Syrah (2023),2023,S00575
+domaine-francois-villard-montlys,blend,100% Syrah (2023),2023,S00577
+domaine-francois-villard-jouvet,blend,100% Syrah (2023),2023,S00579
+domaine-francois-villard-certitude,blend,100% Syrah (2023),2023,S00580
+domaine-francois-villard-les-malfondieres,blend,Syrah (2023),2023,S00581
+domaine-francois-villard-cour-de-recre,blend,Marsanne et/ou Roussanne (2024),2024,S00583
+domaine-francois-villard-fruit-d-avilleran,blend,100% Marsanne (2024),2024,S00585
+domaine-francois-villard-mairlant-blanc,blend,Marsanne et/ou Roussanne (2023),2023,S00586
+domaine-francois-villard-mairlant-rouge,blend,100% Syrah (2023),2023,S00587
+domaine-francois-villard-poivre-et-sol,blend,100% Syrah (2023),2023,S00588
+domaine-francois-villard-reflet,blend,100% Syrah (2023),2023,S00589
+domaine-francois-villard-gran-reflet,blend,100% Syrah (2016),2016,S00590
+domaine-francois-villard-version,blend,Marsanne et/ou Roussanne (2024),2024,S00591
+domaine-francois-villard-version-longue,blend,Marsanne et/ou Roussanne (2023),2023,S00592
+domaine-garon-condrieu-carmen,blend,,"undated catalog, checked 2026-10-18",S00597
+domaine-garon-condrieu-la-vieille-maison,blend,,undated catalog,S00598
+domaine-garon-saint-joseph-agricolis,blend,"90% Roussanne, 10% Marsanne",undated catalog,S00599
+domaine-garon-hermitage-fossyl,blend,,undated catalog,S00600
+domaine-garon-saint-peray-amadelphe,blend,Marsanne–Roussanne (proportions not stated),undated catalog,S00601
+domaine-garon-crozes-hermitage-around-the-rhone,blend,100% Syrah,undated catalog,S00602
+domaine-garon-saint-joseph-agricola,blend,,undated catalog,S00603
+domaine-garon-hermitage-colysee,blend,,undated catalog,S00604
+domaine-garon-la-part-des-vivants,blend,majority Syrah,undated catalog,S00605
+domaine-garon-cornas-les-pres,blend,,undated catalog,S00606
+domaine-garon-la-triote,blend,,undated catalog,S00607
+domaine-garon-lancement,blend,,undated catalog,S00609
+domaine-garon-le-combard,blend,,undated catalog,S00611
+domaine-garon-les-rochins,blend,,undated catalog,S00613
+domaine-garon-sybarine,blend,,undated catalog,S00615
+domaine-georges-vernay-coteau-de-vernon,blend,100% Viognier,sheet uploaded 2022-11,S00620
+domaine-georges-vernay-chaillees-de-l-enfer,blend,100% Viognier,sheet uploaded 2022-11,S00622
+domaine-georges-vernay-terrasses-de-l-empire,blend,100% Viognier,sheet uploaded 2022-11,S00624
+domaine-georges-vernay-maison-rouge,blend,100% Syrah,sheet uploaded 2022-11,S00626
+domaine-georges-vernay-blonde-du-seigneur,blend,"95% Syrah, 5% Viognier (undated sheet)",sheet uploaded 2022-11,S00628
+domaine-georges-vernay-dame-brune,blend,100% Syrah,sheet uploaded 2022-11,S00630
+domaine-georges-vernay-terres-d-encre,blend,100% Syrah,sheet uploaded 2022-11,S00632
+domaine-gilles-barge-les-cotes,blend,"95% Syrah, 5% Viognier (2023)",2023,S00638
+domaine-gilles-barge-le-combard,blend,"95% Syrah, 5% Viognier (2023)","2022, 2023 (2015 also listed)",S00640
+domaine-gilles-barge-condrieu,blend,100% Viognier (2024),2024,S00642
+domaine-gilles-barge-le-clos-de-la-ribaudy,blend,100% Syrah (2024),2024,S00643
+domaine-gilles-barge-loch-ness,blend,,2024 (page slug 2019),S00645
+domaine-gilles-barge-madame-loch-ness,blend,"30% Viognier, 30% Marsanne, 40% Roussanne (2023)",2023,S00646
+domaine-gonon-saint-joseph-rouge,blend,,undated producer guide,S00651
+domaine-gonon-saint-joseph-les-oliviers,blend,"~80% Marsanne, 20% Roussanne (2018, 2020)",2018-2023,S00652
+domaine-guillaume-gilles-cornas-chaillot,blend,,2022,S00659
+domaine-guillaume-gilles-cornas-nouvelle-r,blend,,2023,S00661
+domaine-guillaume-gilles-les-peyrouses-rouge,blend,,2023,S00662
+domaine-guillaume-gilles-saint-peray,blend,,2023,S00663
+domaine-jamet-cote-rotie,blend,100% Syrah,undated,S00668
+domaine-jamet-cote-rotie-cote-brune,blend,100% Syrah,undated,S00670
+domaine-jamet-cote-rotie-fructus-voluptas,blend,100% Syrah,undated,S00672
+domaine-jamet-cote-rotie-la-landonne,blend,100% Syrah,"2018, 2019, 2022",S00673
+domaine-jamet-condrieu-vernillon,blend,100% Viognier,undated,S00675
+domaine-jamet-cotes-du-rhone-equivoque,blend,100% Syrah,undated,S00677
+domaine-jamet-cotes-du-rhone-rouge,blend,100% Syrah,undated,S00679
+domaine-jamet-cotes-du-rhone-blanc,blend,"40% Marsanne, 40% Viognier, 15% Roussanne, 5% Grenache Blanc (undated sheet)",undated,S00681
+domaine-jean-claude-marsanne-saint-joseph-rouge,blend,,2023 (retailer),S00687
+domaine-jean-claude-marsanne-saint-joseph-blanc,blend,"Marsanne (importer, undated)",2024 (Kermit Lynch listing),S00688
+domaine-jean-claude-marsanne-crozes-hermitage,blend,Syrah,2023 (Kermit Lynch listing),S00689
+domaine-jean-louis-chave-hermitage-rouge,blend,,"undated importer page, accessed 2026-10-18",S00694
+domaine-jean-louis-chave-hermitage-blanc,blend,"about 80-85% Marsanne, 15-20% Roussanne (non-vintage-specific)","undated importer page, accessed 2026-10-18",S00696
+domaine-jean-louis-chave-hermitage-cuvee-cathelin,blend,100% Syrah,"undated importer page, accessed 2026-10-18",S00698
+domaine-jean-louis-chave-saint-joseph,blend,,"undated importer page, accessed 2026-10-18",S00700
+domaine-jean-louis-chave-saint-joseph-clos-florentin,blend,,"undated importer page, accessed 2026-10-18",S00702
+domaine-jean-michel-gerin-champin-le-seigneur,blend,"95% Syrah, 5% Viognier (archived official page; same in Rhône Vignobles profile)",undated archived page (site © 2017),S00708
+domaine-jean-michel-gerin-la-vialliere,blend,"100% Syrah (Rhône Vignobles, secondary)",site checked 2026-10-18,S00709
+domaine-jean-michel-gerin-les-grandes-places,blend,"100% Syrah (Rhône Vignobles, secondary)",site checked 2026-10-18,S00711
+domaine-jean-michel-gerin-cote-bodin,blend,"100% Syrah (Rhône Vignobles, secondary)",site checked 2026-10-18,S00713
+domaine-jean-michel-gerin-la-landonne,blend,"100% Syrah (Rhône Vignobles, secondary)",site checked 2026-10-18,S00715
+domaine-jean-michel-gerin-cote-brune,blend,,site checked 2026-10-18,S00717
+domaine-jean-michel-gerin-condrieu-la-loye,blend,100% Viognier,undated archived page,S00718
+domaine-jean-michel-gerin-condrieu-les-eguets,blend,"100% Viognier (Rhône Vignobles, secondary)",site checked 2026-10-18,S00719
+domaine-jean-michel-gerin-saint-joseph,blend,"100% Syrah (archived official page, 2011 harvest data)",2011,S00721
+domaine-les-bruyeres-aux-betises,blend,"2019: 60% Marsanne, 40% Roussanne",2019,S00725
+domaine-les-bruyeres-lou,blend,100% Roussanne,2019,S00726
+domaine-les-bruyeres-beaumont-blanc,blend,"100% Marsanne (2019, 2021)",2021,S00727
+domaine-les-bruyeres-georges,blend,100% Syrah,2012,S00729
+domaine-les-bruyeres-les-croix,blend,100% Syrah,,S00730
+domaine-les-bruyeres-350-m,blend,100% Syrah,2018,S00731
+domaine-les-bruyeres-rebelle,blend,100% Syrah,2017,S00732
+domaine-louis-cheze-breze,blend,100% Viognier (catalogue section header),tech sheets dated 2024-07 (upload path),S00737
+domaine-louis-cheze-pagus-luminis,blend,100% Viognier (catalogue section header),tech sheets dated 2024-07 (upload path),S00738
+domaine-louis-cheze-ro-ree-blanc,blend,"60% Marsanne, 40% Roussanne (catalogue section header)",tech sheets dated 2024-07 (upload path),S00739
+domaine-louis-cheze-ro-ree-rouge,blend,100% Syrah (catalogue section header),tech sheets dated 2024-07 (upload path),S00740
+domaine-louis-cheze-anges,blend,100% Syrah (catalogue section header),tech sheets dated 2024-07 (upload path),S00741
+domaine-louis-cheze-caroline,blend,100% Syrah (catalogue section header),tech sheets dated 2024-07 (upload path),S00742
+domaine-louis-cheze-bellissima,blend,100% Syrah,undated product page,S00743
+domaine-louis-cheze-cornas,blend,100% Syrah,undated product page,S00745
+domaine-marc-sorrel-hermitage-rouge,blend,,2024 (tech sheet 1124),S00749
+domaine-marc-sorrel-hermitage-blanc,blend,"~90% Marsanne, 10% Roussanne (tech sheet 2024)",2024 (tech sheet 1124),S00751
+domaine-marc-sorrel-hermitage-le-greal,blend,Syrah with up to 10% Marsanne from Le Méal (tech sheet 2024),2024 (tech sheet 1124),S00753
+domaine-marc-sorrel-hermitage-les-rocoules,blend,"~90% Marsanne, 10% Roussanne (tech sheet 2024)",2024 (tech sheet 1124),S00755
+domaine-marc-sorrel-crozes-hermitage-rouge,blend,,2024 (tech sheet 1124),S00757
+domaine-marc-sorrel-crozes-hermitage-blanc,blend,"~90% Marsanne, 10% Roussanne (tech sheet 2024)",2024 (tech sheet 1124),S00759
+domaine-marcel-richaud-l-ebrescade,blend,"2023: 50% Mourvèdre, 25% Syrah, 25% Grenache",2023,S00765
+domaine-marcel-richaud-les-estrambords,blend,"2022: 80% Grenache, 20% Mourvèdre",2022,S00767
+domaine-marcel-richaud-cairanne-rouge,blend,"2024: 35% Grenache, 30% Mourvèdre, 20% Syrah, 10% Carignan, 5% Counoise",2024,S00769
+domaine-marcel-richaud-cairanne-blanc,blend,"2025: 40% Grenache Blanc, 30% Roussanne, 15% Clairette, 10% Bourboulenc, 5% Viognier",2025,S00771
+domaine-marcel-richaud-les-garrigues,blend,"2025: 50% Grenache, 20% Carignan, 15% Syrah, 10% Counoise, 5% Mourvèdre",2025,S00772
+domaine-marcel-richaud-terre-d-aigles,blend,"2025: 50% Grenache, 30% Carignan, 15% Syrah, 5% Mourvèdre",2025,S00774
+domaine-marcel-richaud-tradition-famille-richaud,blend,2025: Grenache and Syrah (no percentages),2025,S00776
+domaine-marcel-richaud-le-primeur,blend,"2026: Grenache, Syrah, Carignan (no percentages)",2026,S00777
+domaine-marcel-richaud-rasteau-rouge,blend,,2026 page,S00779
+domaine-niero-les-ravines,blend,100% Viognier,2023,S00784
+domaine-niero-coeur-de-roncharde,blend,100% Viognier,2023 (spec table shows 2022),S00786
+domaine-niero-vernon,blend,Viognier,2022,S00788
+domaine-niero-heritage,blend,100% Viognier,2024 (spec table shows 2022),S00790
+domaine-niero-eminence,blend,"Syrah 95%, Viognier 5%",2024,S00791
+domaine-niero-vires-de-serine,blend,100% Syrah,2022,S00793
+domaine-niero-les-400-de-la-vialliere,blend,100% Syrah,2020,S00795
+domaine-niero-bois-prieur,blend,100% Syrah,2024,S00797
+domaine-niero-vie-magne,blend,100% Syrah,2024,S00798
+domaine-pierre-gaillard-saint-peray,blend,"Marsanne, Roussanne (2025 page)",2025,S00803
+domaine-pierre-gaillard-saint-joseph-blanc,blend,Roussanne (2025 page),2025,S00804
+domaine-pierre-gaillard-condrieu,blend,Viognier,2024,S00805
+domaine-pierre-gaillard-crozes-hermitage,blend,Syrah,2023,S00806
+domaine-pierre-gaillard-saint-joseph-rouge,blend,Syrah,2024,S00807
+domaine-pierre-gaillard-cornas,blend,Syrah,2024,S00808
+domaine-pierre-gaillard-cote-rotie,blend,"Syrah, Viognier (2024 page; proportions not stated)",2024,S00809
+domaine-pierre-gaillard-les-gendrines,blend,Viognier,2024,S00810
+domaine-pierre-gaillard-l-octroi,blend,Viognier,2024,S00811
+domaine-pierre-gaillard-clos-de-cuminaille,blend,Syrah,2023,S00812
+domaine-pierre-gaillard-les-pierres,blend,Syrah,2023,S00814
+domaine-pierre-gaillard-esprit-de-blonde,blend,Syrah,2023,S00815
+domaine-pierre-gaillard-rose-pourpre,blend,Syrah,2023,S00817
+domaine-pierre-gaillard-fleurs-d-automne,blend,Viognier (botrytised),2023,S00818
+domaine-pierre-gaillard-jeanne-elise,blend,Viognier (dried grapes),2023,S00819
+domaine-pierre-jean-villa-cote-rotie-fongeant,blend,100% Syrah,"undated sheet, accessed 2026-10-18",S00823
+domaine-pierre-jean-villa-cote-rotie-carmina,blend,100% Syrah,"undated sheet, accessed 2026-10-18",S00825
+domaine-pierre-jean-villa-saint-joseph-preface,blend,100% Syrah,"undated sheet, accessed 2026-10-18",S00826
+domaine-pierre-jean-villa-saint-joseph-tilde,blend,100% Syrah,"undated sheet, accessed 2026-10-18",S00827
+domaine-pierre-jean-villa-crozes-hermitage-accroche-coeur,blend,100% Syrah,"undated sheet, accessed 2026-10-18",S00828
+domaine-pierre-jean-villa-condrieu-jardin-suspendu,blend,100% Viognier,"undated sheet, accessed 2026-10-18",S00829
+domaine-pierre-jean-villa-saint-joseph-saut-de-l-ange,blend,100% Roussanne,"undated sheet, accessed 2026-10-18",S00830
+domaine-saint-prefert-famille-isabel-ferrando-rouge,blend,"2020: 75% Grenache noir, 2% Syrah, 11% Mourvèdre, 12% Cinsault",2020,S00835
+domaine-saint-prefert-famille-isabel-ferrando-blanc,blend,"Clairette 60%, Roussanne 40%",undated sheet,S00837
+domaine-saint-prefert-colombis,blend,100% Grenache (vines >40 years),sheet mentions 2020 and 'since 2024',S00839
+domaine-saint-prefert-f601,blend,100% Cinsault planted 1928,2020,S00841
+domaine-saint-prefert-cuvee-speciale-vieilles-clairettes,blend,100% old Clairette rose and blanche (1940),undated sheet,S00843
+domaine-saint-prefert-beatus-ille,blend,"90% Grenache noir, 5% Syrah, 5% Cinsault",undated sheet,S00845
+domaine-santa-duc-les-hautes-garrigues,blend,"Grenache 50%, Mourvèdre 50% (page undated)",page undated; linked tech sheet HG2018.pdf,S00850
+domaine-santa-duc-clos-des-hospices-blanc,blend,"Clairette 90%, Bourboulenc 10%",page undated,S00852
+domaine-santa-duc-clos-des-hospices-rouge,blend,Grenache 100%,page undated,S00854
+domaine-santa-duc-aux-lieux-dits,blend,"Grenache 75%, Mourvèdre 13%, Syrah 10%, Cinsault 2%",page undated,S00856
+domaine-santa-duc-clos-derriere-vieille,blend,"Grenache 80%, Mourvèdre 10%, Syrah 10%",page undated,S00858
+domaine-santa-duc-la-crau-ouest,blend,Grenache 100%,page undated,S00860
+domaine-santa-duc-les-saintes-vierges,blend,"Grenache 80%, Mourvèdre 10%, Counoise 10% (field blend)",page undated,S00862
+domaine-santa-duc-le-pied-de-baud,blend,"Grenache 80%, Mourvèdre 15%, Cinsault 10% (as stated)",page undated,S00864
+domaine-santa-duc-habemus-papam,blend,"Grenache 70%, Syrah 30%",page undated,S00866
+domaine-santa-duc-les-aubes,blend,"Grenache 80%, Syrah 20%",page undated,S00868
+domaine-santa-duc-les-quatre-terres,blend,"Grenache 70%, Syrah 15%, Mourvèdre 10%, Carignan & Cinsault 5%",page undated,S00870
+domaine-santa-duc-le-serre-du-rieu-blanc,blend,"Clairette 90%, Bourboulenc 10%",page undated,S00871
+domaine-thierry-allemand-chaillot,blend,100% Syrah,2021-2023 sources,S00877
+domaine-thierry-allemand-reynard,blend,100% Syrah,2022 (K&L listing),S00879
+domaine-thierry-allemand-sans-soufre,blend,,2014,S00881
+domaine-vincent-paris-granit-30,blend,,2024,S00885
+domaine-vincent-paris-granit-60,blend,,2024,S00886
+domaine-vincent-paris-la-geynale,blend,Syrah,2024,S00887
+domaine-vincent-paris-saint-joseph-les-cotes,blend,100% Syrah,2024,S00889
+domaine-vincent-paris-crozes-hermitage,blend,,2024,S00891
+domaine-yann-chave-crozes-hermitage-blanc,blend,"Marsanne 70%, Roussanne 30% (2025)",2025,S00895
+domaine-yann-chave-crozes-hermitage-rouge,blend,,2024,S00896
+domaine-yann-chave-le-rouvre,blend,"Syrah, vines 60+ years (2024)",2024,S00897
+domaine-yann-chave-saint-joseph,blend,"Syrah, ~30-year vines (2024)",2024,S00899
+domaine-yann-chave-hermitage,blend,"Syrah, massal selections 50+ years (2024)",2024,S00901
+domaine-yves-cuilleron-lyseras,blend,"2022: 50% Roussanne, 50% Marsanne",2022,S00908
+domaine-yves-cuilleron-le-lombard,blend,2022: 100% Marsanne,2022,S00909
+domaine-yves-cuilleron-lieu-dit-digue,blend,2022: 100% Roussanne (appellations page),2022,S00910
+domaine-yves-cuilleron-les-potiers,blend,"2022: 50% Roussanne, 50% Marsanne",2022,S00912
+domaine-yves-cuilleron-lieu-dit-biousse,blend,2022: 100% Marsanne,2022,S00913
+domaine-yves-cuilleron-les-rousses,blend,2022: 100% Marsanne,2022,S00915
+domaine-yves-cuilleron-la-petite-cote,blend,2022: 100% Viognier (appellations page),2022,S00917
+domaine-yves-cuilleron-les-chaillets,blend,2022: 100% Viognier,2022,S00918
+domaine-yves-cuilleron-lieu-dit-verlieu,blend,2021: 100% Viognier,2021,S00919
+domaine-yves-cuilleron-lieu-dit-vernon,blend,2021: 100% Viognier,2021,S00921
+domaine-yves-cuilleron-condrieu-bourasseau,blend,,2016,S00923
+domaine-yves-cuilleron-ayguets,blend,2015: 100% Viognier,2015,S00924
+domaine-yves-cuilleron-labaya,blend,2021: 100% Syrah,2021,S00926
+domaine-yves-cuilleron-lieu-dit-les-chassis,blend,2021: 100% Syrah (appellations page),2021,S00927
+domaine-yves-cuilleron-les-pierres-seches,blend,2021: 100% Syrah,2021,S00929
+domaine-yves-cuilleron-cavanos,blend,2021: 100% Syrah,2021,S00930
+domaine-yves-cuilleron-les-serines,blend,2021: 100% Syrah,2021,S00931
+domaine-yves-cuilleron-saint-joseph-bourasseau,blend,,2016,S00932
+domaine-yves-cuilleron-bassenon,blend,"2021: 90% Syrah, 10% Viognier",2021,S00933
+domaine-yves-cuilleron-madiniere,blend,"2021: 97% Syrah, 3% Viognier",2021,S00935
+domaine-yves-cuilleron-lieu-dit-bonnivieres,blend,2021: 100% Syrah,2021,S00936
+domaine-yves-cuilleron-lieu-dit-la-vialliere,blend,2021: 100% Syrah,2021,S00938
+domaine-yves-cuilleron-cote-rotie-bourasseau,blend,,2016,S00940
+domaine-yves-cuilleron-le-village,blend,2021: 100% Syrah,2021,S00941
+domaine-yves-cuilleron-lieu-dit-les-cotes,blend,2021: 100% Syrah,2021,S00943
+e-guigal-cote-rotie-chateau-dampuis-rouge,blend,"93% Syrah, 7% Viognier","undated web tech sheet, accessed 2026-10-18",S00950
+e-guigal-cote-rotie-la-mouline-rouge,blend,"89% Syrah, 11% Viognier","undated web tech sheet, accessed 2026-10-18",S00952
+e-guigal-cote-rotie-la-turque-rouge,blend,"93% Syrah, 7% Viognier","undated web tech sheet, accessed 2026-10-18",S00953
+e-guigal-cote-rotie-la-reynarde-rouge,blend,100% Syrah (whole bunch),"undated web tech sheet, accessed 2026-10-18",S00954
+e-guigal-cote-rotie-la-landonne-rouge,blend,100% Syrah (whole bunch),"undated web tech sheet, accessed 2026-10-18",S00955
+e-guigal-cote-rotie-brune-blonde-rouge,blend,"96% Syrah, 4% Viognier","undated web tech sheet, accessed 2026-10-18",S00956
+e-guigal-ermitage-ex-voto-rouge,blend,100% Syrah,"undated web tech sheet, accessed 2026-10-18",S00957
+e-guigal-ermitage-ex-voto-blanc,blend,"90% Marsanne, 10% Roussanne","undated web tech sheet, accessed 2026-10-18",S00959
+e-guigal-hermitage-rouge-rouge,blend,100% Syrah,"undated web tech sheet, accessed 2026-10-18",S00961
+e-guigal-hermitage-blanc-blanc,blend,"95% Marsanne, 5% Roussanne","undated web tech sheet, accessed 2026-10-18",S00962
+e-guigal-condrieu-la-doriane-blanc,blend,100% Viognier,"undated web tech sheet, accessed 2026-10-18",S00963
+e-guigal-condrieu-luminescence-blanc,blend,100% Viognier,"undated web tech sheet, accessed 2026-10-18",S00965
+e-guigal-condrieu-blanc,blend,100% Viognier,"undated web tech sheet, accessed 2026-10-18",S00966
+e-guigal-saint-joseph-lieu-dit-blanc,blend,"95% Marsanne, 5% Roussanne","undated web tech sheet, accessed 2026-10-18",S00967
+e-guigal-saint-joseph-lieu-dit-rouge,blend,100% Syrah,"undated web tech sheet, accessed 2026-10-18",S00969
+e-guigal-saint-joseph-vignes-de-lhospice-rouge,blend,100% Syrah,"undated web tech sheet, accessed 2026-10-18",S00971
+e-guigal-saint-joseph-rouge-rouge,blend,100% Syrah,"undated web tech sheet, accessed 2026-10-18",S00972
+e-guigal-saint-joseph-blanc-blanc,blend,"95% Marsanne, 5% Roussanne","undated web tech sheet, accessed 2026-10-18",S00973
+e-guigal-crozes-hermitage-rouge-rouge,blend,100% Syrah,"undated web tech sheet, accessed 2026-10-18",S00974
+e-guigal-crozes-hermitage-blanc-blanc,blend,"95% Marsanne, 5% Roussanne","undated web tech sheet, accessed 2026-10-18",S00975
+e-guigal-chateauneuf-du-pape-rouge-rouge,blend,"70% old Grenache, 15% Mourvèdre, 10% Syrah, 5% others","undated web tech sheet, accessed 2026-10-18",S00976
+e-guigal-chateauneuf-du-pape-blanc-blanc,blend,"45% Grenache Blanc, 25% Roussanne, 15% Clairette, 10% Bourboulenc, 3% Piquepoul, 2% Picardan","undated web tech sheet, accessed 2026-10-18",S00977
+e-guigal-gigondas-rouge-rouge,blend,"70% Grenache, 20% Syrah, 10% Mourvèdre","undated web tech sheet, accessed 2026-10-18",S00978
+e-guigal-tavel-rose,blend,"60% Grenache, 15% Cinsault, 10% Clairette, 10% Syrah, 5% others","undated web tech sheet, accessed 2026-10-18",S00979
+e-guigal-cotes-du-rhone-rouge-rouge,blend,"50% Syrah, 40% Grenache, 10% Mourvèdre","undated web tech sheet, accessed 2026-10-18",S00980
+e-guigal-cotes-du-rhone-blanc-blanc,blend,"60% Viognier, 15% Roussanne, 10% Marsanne, 8% Clairette, 5% Bourboulenc, 2% Grenache Blanc","undated web tech sheet, accessed 2026-10-18",S00981
+e-guigal-cotes-du-rhone-rose-rose,blend,"70% Grenache, 20% Cinsault, 10% Syrah","undated web tech sheet, accessed 2026-10-18",S00982
+famille-perrin-cairanne-peyre-blanche-rouge,blend,,2024,S00987
+famille-perrin-rasteau-landeol-rouge,blend,Vineyard principally Grenache 95-98% (2024 page),2024,S00988
+famille-perrin-gigondas-la-gille-rouge,blend,,2024,S00989
+famille-perrin-vinsobres-les-cornuds-rouge-rouge,blend,"About 50% Syrah, 50% Grenache (vineyard, 2024 page)",2024,S00990
+famille-perrin-vacqueyras-les-christins-rouge-rouge,blend,"Grenache and Syrah, co-planted (2024 page)",2024,S00992
+famille-perrin-vacqueyras-les-christins-blanc-blanc,blend,"Grenache Blanc, Clairette, Bourboulenc (2025 page)",2025,S00994
+famille-perrin-chateauneuf-du-pape-les-sinards-rouge-rouge,blend,"Majority Grenache, with Syrah (2024 page)",2024,S00995
+famille-perrin-chateauneuf-du-pape-les-sinards-blanc-blanc,blend,,2025,S00997
+famille-perrin-cotes-du-rhone-reserve-rouge-rouge,blend,"Grenache, Syrah, Mourvèdre (2024 page)",2024,S00999
+famille-perrin-cotes-du-rhone-reserve-blanc-blanc,blend,,2025,S01001
+famille-perrin-cotes-du-rhone-reserve-rose,blend,,2025,S01002
+famille-perrin-cotes-du-rhone-signature-rouge,blend,Grenache and Syrah vineyard (2024 page),2024,S01004
+famille-perrin-cotes-du-rhone-signature-blanc,blend,,2025,S01005
+famille-perrin-cotes-du-rhone-signature-rose,blend,,2025,S01006
+famille-perrin-cotes-du-rhone-villages-rouge,blend,,2024,S01008
+famille-perrin-vinsobres-les-hauts-de-julien,blend,"Syrah and Grenache, co-planted parcel",2024,S01009
+famille-perrin-gigondas-largnee,blend,,2024,S01010
+famille-perrin-chateauneuf-du-pape-les-chapouins,blend,"Essentially Grenache, with Syrah and Mourvèdre",2017,S01011
+ferraton-pere-et-fils-ermitage-le-meal,blend,100% Syrah (undated official page),undated (legacy ferraton.fr site),S01018
+ferraton-pere-et-fils-ermitage-les-dionnieres,blend,100% Syrah (undated official page),undated (legacy ferraton.fr site),S01020
+ferraton-pere-et-fils-ermitage-le-reverdy,blend,"50% Marsanne, 50% Roussanne (undated official page)",undated (legacy ferraton.fr site),S01022
+ferraton-pere-et-fils-hermitage-les-miaux-rouge,blend,100% Syrah (undated official page),undated (legacy ferraton.fr site),S01024
+ferraton-pere-et-fils-hermitage-les-miaux-blanc,blend,100% Marsanne (undated official page),undated (legacy ferraton.fr site),S01026
+ferraton-pere-et-fils-crozes-hermitage-la-matiniere-rouge,blend,100% Syrah (undated official page),undated (legacy ferraton.fr site),S01027
+ferraton-pere-et-fils-crozes-hermitage-la-matiniere-blanc,blend,100% Marsanne (undated official page),undated (legacy ferraton.fr site),S01028
+ferraton-pere-et-fils-crozes-hermitage-le-grand-courtil,blend,100% Syrah (undated official page),undated (legacy ferraton.fr site),S01029
+ferraton-pere-et-fils-crozes-ermitage-les-picheres,blend,100% Syrah (undated official page),undated (legacy ferraton.fr site),S01031
+ferraton-pere-et-fils-saint-joseph-la-source-rouge,blend,100% Syrah (undated official page),undated (legacy ferraton.fr site),S01033
+ferraton-pere-et-fils-saint-joseph-la-source-blanc,blend,100% Marsanne (undated official page),undated (legacy ferraton.fr site),S01034
+ferraton-pere-et-fils-saint-joseph-les-oliviers,blend,"50% Marsanne, 50% Roussanne (undated official page)",undated (legacy ferraton.fr site),S01035
+ferraton-pere-et-fils-saint-joseph-paradis,blend,100% Syrah (undated official page),undated (legacy ferraton.fr site),S01037
+ferraton-pere-et-fils-saint-joseph-saint-joseph,blend,100% Syrah (undated official page),undated (legacy ferraton.fr site),S01039
+ferraton-pere-et-fils-cote-rotie-l-eglantine,blend,100% Syrah (undated official page),undated (legacy ferraton.fr site),S01041
+ferraton-pere-et-fils-cote-rotie-montmain,blend,100% Syrah (undated official page),undated (legacy ferraton.fr site),S01042
+ferraton-pere-et-fils-condrieu-les-mandouls,blend,100% Viognier (undated official page),undated (legacy ferraton.fr site),S01044
+ferraton-pere-et-fils-cornas-les-grands-muriers,blend,100% Syrah (undated official page),undated (legacy ferraton.fr site),S01045
+ferraton-pere-et-fils-cornas-les-eygats,blend,100% Syrah (undated official page),undated (legacy ferraton.fr site),S01046
+ferraton-pere-et-fils-cornas-patou,blend,100% Syrah (undated official page),undated (legacy ferraton.fr site),S01048
+ferraton-pere-et-fils-saint-peray-le-mialan,blend,100% Marsanne (undated official page),undated (legacy ferraton.fr site),S01050
+ferraton-pere-et-fils-chateauneuf-du-pape-le-parvis,blend,"Large majority Grenache, small amounts of Syrah and Mourvèdre (undated official page)",undated (legacy ferraton.fr site),S01051
+ferraton-pere-et-fils-gigondas-les-murailles,blend,Majority Grenache with Syrah and Mourvèdre (undated official page),undated (legacy ferraton.fr site),S01052
+ferraton-pere-et-fils-tavel-les-lauses,blend,"Grenache, Syrah, Mourvèdre (undated official page)",undated (legacy ferraton.fr site),S01053
+ferraton-pere-et-fils-cotes-du-rhone-villages-plan-de-dieu,blend,"Grenache, Syrah, Mourvèdre, Carignan (undated official page)",undated (legacy ferraton.fr site),S01054
+ferraton-pere-et-fils-cotes-du-rhone-villages-laudun-blanc,blend,"70% Grenache (blanc), 20% Clairette, 10% Bourboulenc (undated official page)",undated (legacy ferraton.fr site),S01055
+ferraton-pere-et-fils-samorens-rouge,blend,"Grenache 80%, Syrah 15%, Cinsault 5% (undated official page)",undated (legacy ferraton.fr site),S01056
+ferraton-pere-et-fils-samorens-blanc,blend,"Grenache blanc 60%, Clairette 40% (undated official page)",undated (legacy ferraton.fr site),S01057
+ferraton-pere-et-fils-samorens-rose,blend,"Grenache 75%, Syrah, Cinsault (undated official page)",undated (legacy ferraton.fr site),S01058
+jaillance-clairette-de-die-tradition-doux-blanc,blend,Muscat blanc à petits grains and Clairette blanche,"NV, shop 2026-10",S01065
+jaillance-imperiale-doux,blend,"90% Muscat blanc à petits grains, 10% Clairette blanche","NV, shop 2026-10",S01066
+jaillance-imperiale-bio-brut,blend,100% Clairette (organic),"NV, shop 2026-10",S01067
+jaillance-cybele-bio-doux,blend,"Muscat blanc à petits grains & Clairette blanche, organic","NV, shop 2026-10",S01068
+jaillance-icone-doux,blend,100% Muscat blanc à petits grains,2024,S01069
+jaillance-les-hauts-de-desse-biodynamie-doux,blend,"Muscat blanc à petits grains and Clairette blanche, biodynamic",2024,S01070
+jaillance-jayup-doux,blend,,"NV, shop 2026-10",S01071
+jaillance-jayup-brut,blend,,"NV, shop 2026-10",S01072
+jaillance-grande-reserve-bio-brut,blend,"Clairette blanche, Aligoté, Muscat blanc à petits grains","NV, shop 2026-10",S01073
+jaillance-icone-bio-brut,blend,"Clairette blanche, Aligoté, Muscat blanc à petits grains",2021,S01074
+jaillance-lephemere,blend,"100% Clairette, organic",2024,S01075
+jaillance-gamay-pinot-noir-rouge,blend,Gamay and Pinot noir,2024,S01076
+jaillance-gamay-bio-rouge,blend,100% Gamay,2023,S01077
+jaillance-gamay-bio-fut-de-chene-rouge,blend,"Gamay, organic",2024,S01078
+jaillance-gamay-bio-rose,blend,100% Gamay,2025,S01079
+jaillance-aligote-blanc,blend,Aligoté (page text '100%' with variety name missing),2025,S01080
+jaillance-aligote-bio-blanc,blend,"100% Aligoté, organic",2025,S01081
+jaillance-domaine-de-la-gouyarde-bio-blanc,blend,100% Aligoté,2025,S01082
+jaillance-domaine-du-sourbier-bio-rouge,blend,100% Gamay,2024,S01083
+jean-luc-colombo-cornas-les-ruchets,blend,100% Syrah,2019,S01088
+jean-luc-colombo-cornas-la-louvee,blend,100% Syrah,2019,S01090
+jean-luc-colombo-cornas-terres-brulees,blend,100% Syrah,2022,S01092
+jean-luc-colombo-cornas-vallon-de-l-aigle,blend,100% Syrah,2018,S01093
+jean-luc-colombo-saint-peray-la-belle-de-mai,blend,"60% Marsanne, 40% Roussanne (2025)",2025,S01095
+jean-luc-colombo-condrieu-amour-de-dieu,blend,100% Viognier,2025,S01096
+jean-luc-colombo-cote-rotie-la-divine,blend,"95% Syrah, 5% Viognier (2024)",2024,S01097
+jean-luc-colombo-hermitage-le-rouet-rouge,blend,"97% Syrah, 3% Roussanne (2023)",2023,S01098
+jean-luc-colombo-crozes-hermitage-les-fees-brunes,blend,100% Syrah,2024,S01099
+jean-luc-colombo-saint-joseph-les-lauves,blend,100% Syrah,2024,S01100
+jean-luc-colombo-chateauneuf-du-pape-les-bartavelles,blend,"45% Syrah, 35% Grenache, 20% Mourvèdre (2023)",2023,S01101
+jean-luc-colombo-cairanne-le-pavillon-des-courtisanes,blend,,2024,S01102
+jean-luc-colombo-cotes-du-rhone-les-forots,blend,,2024,S01103
+jean-luc-colombo-cotes-du-rhone-les-abeilles-rouge,blend,"1/3 Grenache, 1/3 Syrah, 1/3 Mourvèdre (2024)",2024,S01104
+jean-luc-colombo-cotes-du-rhone-les-abeilles-blanc,blend,"80% Clairette, 20% Roussanne (2025)",2025,S01105
+jean-luc-colombo-cotes-du-rhone-la-redonne,blend,"70% Viognier, 30% Roussanne (2025)",2025,S01106
+les-vins-de-vienne-le-plomb,blend,100% Syrah,,S01111
+les-vins-de-vienne-les-grandes-places,blend,100% Syrah,,S01112
+les-vins-de-vienne-le-combard,blend,Syrah,,S01113
+les-vins-de-vienne-les-essartailles,blend,100% Syrah,,S01114
+les-vins-de-vienne-la-chambee,blend,100% Viognier,,S01115
+les-vins-de-vienne-condrieu,blend,100% Viognier,,S01116
+les-vins-de-vienne-jeanraude,blend,100% Viognier,,S01117
+les-vins-de-vienne-poncin,blend,100% Viognier,,S01118
+les-vins-de-vienne-le-biez-rouge,blend,100% Syrah,,S01119
+les-vins-de-vienne-le-biez-blanc,blend,100% Roussanne,,S01120
+les-vins-de-vienne-l-arzelle,blend,100% Syrah,,S01121
+les-vins-de-vienne-l-elouede,blend,"70% Roussanne, 30% Marsanne",,S01122
+les-vins-de-vienne-saint-joseph,blend,100% Syrah,,S01123
+les-vins-de-vienne-saint-joseph-sans-sulfites-ajoutes,blend,Syrah,,S01124
+les-vins-de-vienne-la-bachole,blend,Marsanne,,S01125
+les-vins-de-vienne-les-chirats-de-saint-christophe,blend,100% Syrah,,S01126
+les-vins-de-vienne-les-grappiats,blend,100% Syrah,,S01127
+les-vins-de-vienne-maison-blanche,blend,100% Marsanne,,S01128
+les-vins-de-vienne-bedad,blend,100% Marsanne,,S01129
+les-vins-de-vienne-les-palignons,blend,100% Syrah,,S01130
+les-vins-de-vienne-crozes-hermitage-blanc,blend,100% Marsanne,,S01131
+les-vins-de-vienne-crozes-hermitage-rouge,blend,100% Syrah,,S01132
+les-vins-de-vienne-crozes-hermitage-sans-sulfites-ajoutes,blend,100% Syrah,,S01133
+les-vins-de-vienne-saint-pierre,blend,100% Syrah,,S01134
+les-vins-de-vienne-les-barcillants,blend,100% Syrah,,S01135
+les-vins-de-vienne-les-bialeres,blend,"80% Marsanne, 20% Roussanne",,S01136
+les-vins-de-vienne-saint-peray,blend,"80% Marsanne, 20% Roussanne",,S01137
+les-vins-de-vienne-les-faures,blend,100% Marsanne,,S01138
+les-vins-de-vienne-hommage-1829,blend,100% Marsanne,,S01139
+les-vins-de-vienne-brezeme,blend,Syrah,,S01140
+les-vins-de-vienne-brezeme-est,blend,Roussanne,,S01141
+les-vins-de-vienne-brezeme-termiera,blend,Syrah,,S01142
+les-vins-de-vienne-les-laurelles,blend,"Viognier, Marsanne, Grenache blanc, Clairette",,S01143
+les-vins-de-vienne-amet,blend,"80% Grenache, 20% Syrah",,S01144
+les-vins-de-vienne-les-cranilles,blend,"70% Grenache, 25% Syrah, 5% Carignan",,S01145
+les-vins-de-vienne-la-perdendaille,blend,"70% Grenache, 25% Syrah, 5% Carignan",,S01146
+les-vins-de-vienne-les-pimpignoles,blend,"75% Grenache, 20% Syrah, 5% Mourvèdre",,S01147
+les-vins-de-vienne-la-sillote,blend,"80% Grenache, 20% Syrah",,S01148
+les-vins-de-vienne-les-oteliees,blend,"80% Grenache, 15% Syrah, 5% Mourvèdre",,S01149
+m-chapoutier-le-pavillon,blend,Syrah,2015,S01154
+m-chapoutier-l-ermite-rouge,blend,100% Syrah,2009,S01156
+m-chapoutier-l-ermite-blanc,blend,Marsanne,2018,S01158
+m-chapoutier-le-meal-rouge,blend,100% Syrah,2012,S01160
+m-chapoutier-le-meal-blanc,blend,Marsanne,2006,S01162
+m-chapoutier-les-greffieux,blend,100% Syrah,2015,S01164
+m-chapoutier-de-l-oree,blend,Marsanne (60-70 year-old vines),2012,S01166
+m-chapoutier-le-vin-de-paille,blend,100% Marsanne,2009,S01168
+m-chapoutier-les-varonniers,blend,Syrah,2022,S01169
+m-chapoutier-la-mordoree,blend,Syrah,2001,S01171
+m-chapoutier-neve,blend,Syrah,2016,S01173
+m-chapoutier-coteau-de-chery,blend,100% Viognier,2022,S01175
+m-chapoutier-le-clos,blend,100% Syrah,2017,S01177
+m-chapoutier-les-granits-rouge,blend,Syrah (oldest vines),2006,S01178
+m-chapoutier-les-granits-blanc,blend,100% Marsanne,2022,S01179
+m-chapoutier-lieu-dit-saint-pierre,blend,100% Syrah,2022,S01181
+m-chapoutier-barbe-rac,blend,Grenache,2014,S01183
+m-chapoutier-croix-de-bois,blend,Grenache,2014,S01184
+m-chapoutier-monier-de-la-sizeranne-rouge,blend,Syrah,2020,S01185
+m-chapoutier-chante-alouette,blend,Marsanne,2014,S01187
+m-chapoutier-lieu-dit-hongrie,blend,100% Marsanne,2020,S01189
+m-chapoutier-pie-vi,blend,"80% Grenache, 20% Syrah (2022 page)",2022,S01191
+m-chapoutier-quatuor,blend,100% Syrah,2021,S01192
+m-chapoutier-serus,blend,100% Syrah,2023,S01194
+m-chapoutier-sicamor-rouge,blend,100% Syrah,2022,S01196
+m-chapoutier-sicamor-blanc,blend,100% Marsanne,2024,S01197
+m-chapoutier-temenos,blend,Syrah,2016,S01198
+m-chapoutier-invitare,blend,Viognier,2023,S01200
+m-chapoutier-la-bernardine-rouge,blend,"Mainly Grenache, smaller Syrah and Mourvèdre",2022,S01201
+m-chapoutier-la-bernardine-blanc,blend,"Predominately Grenache Blanc, Grenache Gris, Clairette, Roussanne",2023,S01202
+m-chapoutier-les-arenes,blend,Syrah,2021,S01203
+m-chapoutier-les-becasses,blend,100% Syrah,2022,S01204
+m-chapoutier-les-granilites-rouge,blend,Syrah,2022,S01206
+m-chapoutier-les-granilites-blanc,blend,Marsanne,2022,S01207
+m-chapoutier-les-meysonniers-rouge,blend,Syrah,2023,S01208
+m-chapoutier-les-meysonniers-blanc,blend,100% Marsanne,2024,S01209
+m-chapoutier-saint-peray-haut-chamblard,blend,100% Marsanne,2023,S01210
+m-chapoutier-adunatio-rouge,blend,Mainly Grenache and Syrah,2024,S01211
+m-chapoutier-adunatio-blanc,blend,"Grenache blanc, Viognier, Roussanne",2024,S01212
+m-chapoutier-agrioto,blend,Grenache and Syrah,2023,S01213
+m-chapoutier-areca,blend,"Grenache, Syrah, Marselan, Mourvèdre",2024,S01214
+m-chapoutier-avarum,blend,Grenache and Syrah,2023,S01215
+m-chapoutier-belleruche-rouge,blend,Mainly Grenache and Syrah,2024,S01216
+m-chapoutier-belleruche-blanc,blend,"Grenache blanc, Roussanne, Viognier, Clairette, Bourboulenc",2024,S01217
+m-chapoutier-belleruche-rose,blend,"Mainly Grenache, then Cinsault and Syrah",2024,S01218
+m-chapoutier-cerasinus,blend,Syrah,2023,S01219
+m-chapoutier-deschants-rouge,blend,Syrah,2023,S01220
+m-chapoutier-deschants-blanc,blend,Marsanne,2023,S01221
+m-chapoutier-la-ciboise-costieres-de-nimes,blend,"Grenache, Syrah, Mourvèdre, Cinsault, Carignan",2024,S01222
+m-chapoutier-la-ciboise-luberon-rouge,blend,"Grenache noir, Syrah",2024,S01223
+m-chapoutier-la-ciboise-luberon-blanc,blend,"Grenache blanc, Vermentino, Viognier, Roussanne",2024,S01224
+m-chapoutier-les-gadilles,blend,"Grenache, Syrah",2023,S01225
+m-chapoutier-les-jocasses,blend,"Mainly Grenache, then Syrah and Mourvèdre",2023,S01226
+m-chapoutier-les-tanneurs,blend,Mainly Marsanne,2023,S01227
+m-chapoutier-petite-ruche-rouge,blend,Syrah,2023,S01228
+m-chapoutier-petite-ruche-blanc,blend,Marsanne,2023,S01229
+m-chapoutier-facelie,blend,Mainly Grenache,2020,S01230
+m-chapoutier-tavel-beaurevoir,blend,"Grenache noir, Cinsault, Syrah, Mourvèdre, Clairette, Bourboulenc",2024,S01231
+m-chapoutier-lou-parpel,blend,Grenache and Syrah,2021,S01232
+m-chapoutier-la-muse-de-rw,blend,100% Marsanne,2017,S01233
+m-chapoutier-muscat-de-beaumes-de-venise,blend,Muscat petits grains,2000,S01234
+m-chapoutier-clairette-de-die-methode-ancestrale,blend,"90% Muscat petit grain, 10% Clairette (2021)",2021,S01235
+m-chapoutier-jubile,blend,Marsanne,2008,S01236
+michel-et-stephane-ogier-cote-rotie-mon-village,blend,,2021 (merchant),S01242
+michel-et-stephane-ogier-cote-rotie-mes-grands-lieux,blend,,2012-2013 (merchant),S01243
+michel-et-stephane-ogier-cote-rotie-la-belle-helene,blend,,2007-2019 (merchant),S01244
+michel-et-stephane-ogier-cote-rotie-lancement,blend,,2005-2010 (merchant),S01245
+michel-et-stephane-ogier-cote-rotie-la-vialliere,blend,100% Syrah (2016),2016,S01247
+michel-et-stephane-ogier-cote-rotie-fongeant,blend,,2015 (merchant),S01249
+michel-et-stephane-ogier-condrieu-la-combe-de-malleval,blend,,2022-2023 (merchant),S01250
+michel-et-stephane-ogier-condrieu-les-vieilles-vignes-de-jacques-vernay,blend,,2018-2019,S01252
+michel-et-stephane-ogier-saint-joseph-le-passage-rouge,blend,,2020-2023 (merchant/VinConnect),S01253
+michel-et-stephane-ogier-saint-joseph-le-passage-blanc,blend,,undated merchant page,S01254
+michel-et-stephane-ogier-cotes-du-rhone-le-temps-est-venu-rouge,blend,,2024 (merchant),S01255
+michel-et-stephane-ogier-cotes-du-rhone-le-temps-est-venu-blanc,blend,,2025 (merchant),S01256
+michel-et-stephane-ogier-cotes-du-rhone-le-temps-est-venu-rose,blend,,2021,S01257
+paul-jaboulet-aine-les-jalets-rouge,blend,,"2022, 2024",S01265
+paul-jaboulet-aine-les-jalets-blanc,blend,Marsanne/Roussanne (no %),2023,S01267
+paul-jaboulet-aine-le-grand-pompee-rouge,blend,,"2022, 2024",S01269
+paul-jaboulet-aine-le-grand-pompee-blanc,blend,Marsanne/Roussanne (no %),2022,S01270
+paul-jaboulet-aine-thalabert,blend,,2015-2022,S01271
+paul-jaboulet-aine-thalabert-mule-blanche,blend,Marsanne/Roussanne (no %),"2021, 2022",S01272
+paul-jaboulet-aine-les-jumelles,blend,,2021,S01273
+paul-jaboulet-aine-les-grandes-terrasses,blend,,2020-2022,S01274
+paul-jaboulet-aine-le-taurobole,blend,,2023,S01275
+paul-jaboulet-aine-les-cassines,blend,,2024,S01276
+paul-jaboulet-aine-les-sauvageres,blend,Marsanne/Roussanne (no %),2024,S01277
+paul-jaboulet-aine-saint-pierre,blend,,2015-2022,S01278
+paul-jaboulet-aine-reynard,blend,,"2020, 2022",S01279
+paul-jaboulet-aine-les-pierrelles,blend,,"2020, 2022",S01281
+paul-jaboulet-aine-roure-rouge,blend,,2015-2022,S01283
+paul-jaboulet-aine-roure-blanc,blend,,"2019, 2021",S01284
+paul-jaboulet-aine-la-maison-bleue,blend,,2015-2022,S01285
+paul-jaboulet-aine-les-grands-amandiers,blend,,2020-2022,S01286
+paul-jaboulet-aine-parallele-45-rouge,blend,Grenache/Syrah/Mourvèdre/Marselan/Carignan (no %),"2021, 2022",S01287
+paul-jaboulet-aine-parallele-45-blanc,blend,Viognier/Grenache Blanc/Roussanne/Clairette/Marsanne (no %),2023,S01288
+paul-jaboulet-aine-la-croix-des-vignes,blend,,2015-2022,S01289
+rene-rostaing-cote-rotie-ampodium,blend,"99% Syrah, ~1% Viognier (importer sheet 2024)",2024 sheet,S01299
+rene-rostaing-cote-rotie-la-landonne,blend,100% Syrah (importer sheet 2024),2024 sheet,S01300
+rene-rostaing-cote-rotie-cote-blonde,blend,"98% Syrah, 2% Viognier (importer sheet 2024)",2024 sheet,S01302
+rene-rostaing-cote-rotie-la-viaillere,blend,100% Syrah (importer sheet 2024),2024 sheet,S01304
+rene-rostaing-cote-rotie-cote-brune,blend,100% Syrah (importer sheet 2024),2024 sheet,S01306
+rene-rostaing-condrieu-la-bonnette,blend,,"merchant page, undated",S01308
+vidal-fleury-cote-rotie-brune-et-blonde,blend,"Syrah, Viognier (2021)",2021,S01313
+vidal-fleury-cote-rotie-la-chatillonne,blend,"Syrah, Viognier (2018)",2017-2018,S01314
+vidal-fleury-condrieu,blend,Viognier,2022-2023,S01316
+vidal-fleury-saint-joseph-rouge,blend,Syrah,2022,S01317
+vidal-fleury-saint-joseph-blanc,blend,Marsanne,2024,S01318
+vidal-fleury-hermitage,blend,Syrah,2023,S01319
+vidal-fleury-crozes-hermitage-rouge,blend,Syrah,2023,S01320
+vidal-fleury-crozes-hermitage-blanc,blend,"Marsanne, Roussanne",2023,S01321
+vidal-fleury-cornas,blend,Syrah,2022,S01322
+vidal-fleury-saint-peray,blend,Marsanne,2024,S01323
+vidal-fleury-chateauneuf-du-pape-rouge,blend,"Grenache Noir, Syrah, Mourvèdre",2022,S01324
+vidal-fleury-chateauneuf-du-pape-blanc,blend,"Grenache Blanc, Clairette, Roussanne",2022,S01325
+vidal-fleury-gigondas,blend,"Grenache Noir, Syrah, Mourvèdre",2020-2022,S01326
+vidal-fleury-vacqueyras,blend,"Grenache Noir, Syrah, Mourvèdre",2023-2024,S01327
+vidal-fleury-cairanne,blend,"Grenache Noir, Mourvèdre, Syrah",2023,S01328
+vidal-fleury-tavel,blend,"Grenache Noir, Cinsault, Mourvèdre, Clairette",2023,S01329
+vidal-fleury-muscat-de-beaumes-de-venise,blend,Muscat à petit grain,2023,S01330
+vidal-fleury-cotes-du-rhone-villages,blend,"Grenache Noir, Syrah, Mourvèdre, Carignan",2022,S01331
+vidal-fleury-cotes-du-rhone-rouge,blend,"Grenache Noir, Syrah, Mourvèdre",2022,S01332
+vidal-fleury-cotes-du-rhone-bio-rouge,blend,"Grenache Noir, Syrah",2023,S01333
+vidal-fleury-cotes-du-rhone-blanc,blend,"Grenache Blanc, Clairette, Viognier, Roussanne",2024,S01334
+vidal-fleury-cotes-du-rhone-rose,blend,"Grenache Noir, Syrah",2025,S01335

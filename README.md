@@ -1,6 +1,6 @@
 # wine-map
 
-부르고뉴·보르도·론 와인 산지 지도. Go 데이터 파이프라인·서버 + MapLibre 웹.
+부르고뉴·보르도·론 와인 산지 및 샴파뉴 지적 필지 지도. Go 데이터 파이프라인·서버 + MapLibre 웹.
 
 ## 언어 지원
 
@@ -188,3 +188,9 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 - 이는 데스크톱 GPU 기반 측정이다. 실기기/느린 이동통신/장시간 GPU 메모리 누수/59타일 동시 표시 성능은 검증하지 않았다. 59개 전체를 동시에 로딩하는 구현은 아니다. 운영 배포는 별도 승인 후 수행한다.
 
 - 기존 경사·단면·비교·마을 통계 브라우저 회귀검증(terrain.mjs) 통과, 오류 0. 웹 빌드·39개 테스트와 Go test/vet/staticcheck 통과.
+
+## 샴파뉴 지적 필지 탐색
+
+`uv run scripts/build_champagne.py`로 Cadastre Etalab(2026-09-01)과 IGN BD TOPO Vigne를 결합한 클릭 가능 지적 필지를 생성한다. `.data/build/champagne/index.json`이 있으면 샴파뉴 지역 선택이 활성화된다. 코뮌별 지연 로딩을 사용하며, `/api/champagne`와 `/api/champagne/{insee}`를 제공한다. 산출물은 기존과 같이 코드와 별도 배포 대상이다.
+
+이는 **공식 AOC 경계가 아니다.** 실제 지적 경계와 IGN 포도 재배 구역이 50% 이상 겹치는 탐색 후보이며, AOC·생산자 소유·크뤼 등급을 추정하지 않는다. 데이터 수집 범위·누락·라이선스·INAO 도면 조사 및 AOC 연결 제한은 [샴파뉴 데이터 기록](docs/champagne-data.md)을 따른다. 브라우저 검증: `CHROME=… node web/scripts/champagne.mjs [baseURL]`.

@@ -1,0 +1,8 @@
+{
+  "source_sha256": "1b3b6adfd359ac604f5909551b9e7ea3570b08a3bad53aae6b48eddb64737991",
+  "producers": 71,
+  "wines": 777,
+  "historical_excluded": 18,
+  "non_rhone_unchanged": true,
+  "existing_ids_preserved": true
+}

@@ -1,0 +1,1614 @@
+{
+  "source_url": "https://inao.cognix.cloud/index.php/s/AfChDpBNxYPolzH",
+  "accessed": "2026-10-18",
+  "note": "Discovery scope from the public plan inventory, not cadastral AOC eligibility. Historical commune codes may be unavailable in current cadastre.",
+  "communes": [
+    {
+      "id": "51029",
+      "name": "AVIZE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51030",
+      "name": "AŸ-CHAMPAGNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51140",
+      "name": "CHAUMUZY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10317",
+      "name": "LES RICEYS",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "10002",
+      "name": "AILLEVILLE",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51005",
+      "name": "ALLEMANT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51007",
+      "name": "AMBONNAY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51014",
+      "name": "ARCIS-LE-PONSART",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10007",
+      "name": "ARCONVILLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10008",
+      "name": "ARGANCON",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "10011",
+      "name": "ARRENTIERES",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "10012",
+      "name": "ARSONVAL",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51020",
+      "name": "AUBILLY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51028",
+      "name": "AVENAY-VAL-D'OR",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10022",
+      "name": "AVIREY-LINGEY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02042",
+      "name": "AZY-SUR-MARNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10025",
+      "name": "BAGNEUX-LA-FOSSE",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "10029",
+      "name": "BALNOT-SUR-LAIGNES",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "10033",
+      "name": "BAR-SUR-AUBE",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "10034",
+      "name": "BAR-SUR-SEINE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51036",
+      "name": "BARBONNE-FAYEL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10032",
+      "name": "BAROVILLE",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "02051",
+      "name": "BARZY-SUR-MARNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51038",
+      "name": "BASLIEUX-SOUS-CHATILLON",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51039",
+      "name": "BASSU",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51040",
+      "name": "BASSUET",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51042",
+      "name": "BAYE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51044",
+      "name": "BEAUMONT-SUR-VESLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51045",
+      "name": "BEAUNAY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51048",
+      "name": "BELVAL-SOUS-CHATILLON",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10039",
+      "name": "BERGERES",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51049",
+      "name": "BERGERES-LES-VERTUS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51050",
+      "name": "BERGERES-SOUS-MONTMIRAIL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51052",
+      "name": "BERRU",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10041",
+      "name": "BERTIGNOLLES",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51056",
+      "name": "BETHON",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02084",
+      "name": "BEZU-LE-GUERY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51061",
+      "name": "BILLY-LE-GRAND",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51063",
+      "name": "BINSON-ET-ORQUIGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51612",
+      "name": "BLANCS-COTEAUX",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02094",
+      "name": "BLESMES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10048",
+      "name": "BLIGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51069",
+      "name": "BLIGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02098",
+      "name": "BONNEIL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51072",
+      "name": "BOUILLY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51073",
+      "name": "BOULEUSE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51076",
+      "name": "BOURSAULT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51079",
+      "name": "BOUZY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10058",
+      "name": "BRAGELOGNE-BEAUVOIR",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51081",
+      "name": "BRANSCOURT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02114",
+      "name": "BRASLES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51088",
+      "name": "BRIMONT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51089",
+      "name": "BROUILLET",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51090",
+      "name": "BROUSSY-LE-GRAND",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51092",
+      "name": "BROYES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51093",
+      "name": "BRUGNY-VAUDANCOURT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02131",
+      "name": "BUCY-LE-LONG",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "10068",
+      "name": "BUXEUIL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10069",
+      "name": "BUXIERES-SUR-ARCE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51102",
+      "name": "CAUROY-LES-HERMONVILLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02146",
+      "name": "CELLES-LES-CONDE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10070",
+      "name": "CELLES-SUR-OURCE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51105",
+      "name": "CERNAY-LES-REIMS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10071",
+      "name": "CHACENAY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51109",
+      "name": "CHALONS-SUR-VESLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51111",
+      "name": "CHAMBRECY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51112",
+      "name": "CHAMERY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10076",
+      "name": "CHAMPIGNOL-LEZ-MONDEVILLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51119",
+      "name": "CHAMPILLON",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51120",
+      "name": "CHAMPLAT-ET-BOUJACOURT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51121",
+      "name": "CHAMPVOISY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51122",
+      "name": "CHANGY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10079",
+      "name": "CHANNES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51124",
+      "name": "CHANTEMERLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02163",
+      "name": "CHARLY-SUR-MARNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02166",
+      "name": "CHARTEVES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02168",
+      "name": "CHATEAU-THIERRY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51136",
+      "name": "CHATILLON-SUR-MARNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51142",
+      "name": "CHAVOT-COURCOURT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51145",
+      "name": "CHENAY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10097",
+      "name": "CHERVEY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02186",
+      "name": "CHEZY-SUR-MARNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02187",
+      "name": "CHIERRY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51152",
+      "name": "CHIGNY-LES-ROSES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51153",
+      "name": "CHOUILLY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "77117",
+      "name": "CITRY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51157",
+      "name": "COIZARD-JOCHES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10102",
+      "name": "COLOMBE-LA-FOSSE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10103",
+      "name": "COLOMBE-LE-SEC",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "52140",
+      "name": "COLOMBEY LES DEUX EGLISES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02210",
+      "name": "CONDE-SUR-AISNE",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51163",
+      "name": "CONGY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02213",
+      "name": "CONNIGIS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51171",
+      "name": "CORMICY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51172",
+      "name": "CORMONTREUIL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51173",
+      "name": "CORMOYEUX",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51177",
+      "name": "COULOMMES-LA-MONTAGNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51181",
+      "name": "COURCELLES-SAPICOURT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51186",
+      "name": "COURJEONNET",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51188",
+      "name": "COURMAS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51190",
+      "name": "COURTAGNON",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02228",
+      "name": "COURTEMONT-VARENNES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10111",
+      "name": "COURTERON",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51192",
+      "name": "COURTHIEZY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51194",
+      "name": "COURVILLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10113",
+      "name": "COUVIGNON",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51195",
+      "name": "COUVROT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51196",
+      "name": "CRAMANT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02239",
+      "name": "CREZANCY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02242",
+      "name": "CROUTTES-SUR-MARNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51198",
+      "name": "CRUGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51199",
+      "name": "CUCHERY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51200",
+      "name": "CUIS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51201",
+      "name": "CUISLES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51202",
+      "name": "CUMIERES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10119",
+      "name": "CUNFIN",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02255",
+      "name": "CYS-LA-COMMUNE",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51204",
+      "name": "DAMERY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51210",
+      "name": "DIZY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10126",
+      "name": "DOLANCOURT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02268",
+      "name": "DOMPTIN",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51217",
+      "name": "DORMANS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51225",
+      "name": "ECUEIL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10136",
+      "name": "EGUILLY-SOUS-BOIS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10137",
+      "name": "ENGENTE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51230",
+      "name": "EPERNAY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02290",
+      "name": "ESSOMES-SUR-MARNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10141",
+      "name": "ESSOYES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02292",
+      "name": "ETAMPES-SUR-MARNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51238",
+      "name": "ETOGES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51239",
+      "name": "ETRECHY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51245",
+      "name": "FAVEROLLES-ET-COEMY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51247",
+      "name": "FEREBRIANGES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51249",
+      "name": "FESTIGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51252",
+      "name": "FLEURY-LA-RIVIERE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10150",
+      "name": "FONTAINE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51254",
+      "name": "FONTAINE-DENIS-NUISY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51256",
+      "name": "FONTAINE-SUR-AY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10155",
+      "name": "FONTETTE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02328",
+      "name": "FOSSOY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10160",
+      "name": "FRAVAUX",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51266",
+      "name": "GERMAINE",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51267",
+      "name": "GERMIGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51273",
+      "name": "GIVRY-LES-LOISY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02347",
+      "name": "GLAND",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51275",
+      "name": "GLANNES",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51281",
+      "name": "GRAUVES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51282",
+      "name": "GUEUX",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10170",
+      "name": "GYE-SUR-SEINE",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51287",
+      "name": "HAUTVILLERS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51291",
+      "name": "HERMONVILLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51294",
+      "name": "HOURGES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51298",
+      "name": "IGNY-COMBLIZY",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51305",
+      "name": "JANVRY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10176",
+      "name": "JAUCOURT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02389",
+      "name": "JAULGONNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51308",
+      "name": "JONCHERY-SUR-VESLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51309",
+      "name": "JONQUERY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51310",
+      "name": "JOUY-LES-REIMS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51103",
+      "name": "LA CELLE-SOUS-CHANTEMERLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51398",
+      "name": "LA NEUVILLE-AUX-LARRIS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51314",
+      "name": "LAGERY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10187",
+      "name": "LANDREVILLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51085",
+      "name": "LE BREUIL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51367",
+      "name": "LE MESNIL-SUR-OGER",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51365",
+      "name": "LES MESNEUX",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02439",
+      "name": "LES SEPTVALLONS",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51320",
+      "name": "LEUVRIGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51321",
+      "name": "LHERY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10197",
+      "name": "LIGNOL-LE-CHATEAU",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51325",
+      "name": "LISSE-EN-CHAMPAGNE",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "10199",
+      "name": "LOCHES-SUR-OURCE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51327",
+      "name": "LOISY-EN-BRIE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51328",
+      "name": "LOISY-SUR-MARNE",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51333",
+      "name": "LUDES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51338",
+      "name": "MAILLY-CHAMPAGNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51342",
+      "name": "MANCY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51344",
+      "name": "MARDEUIL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51346",
+      "name": "MAREUIL-LE-PORT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51348",
+      "name": "MARFAUX",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51362",
+      "name": "MERFY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51363",
+      "name": "MERLAUT",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "10232",
+      "name": "MERREY-SUR-ARCE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51364",
+      "name": "MERY-PREMECY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10242",
+      "name": "MEURVILLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02484",
+      "name": "MEZY-MOULINS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51374",
+      "name": "MONDEMENT-MONTGIVROUX",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02524",
+      "name": "MONT-SAINT-PERE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51375",
+      "name": "MONTBRE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51376",
+      "name": "MONTGENOST",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10248",
+      "name": "MONTGUEUX",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51378",
+      "name": "MONTHELON",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02510",
+      "name": "MONTHUREL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10250",
+      "name": "MONTIER-EN-L'ISLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51379",
+      "name": "MONTIGNY-SUR-VESLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02521",
+      "name": "MONTREUIL-AUX-LIONS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51384",
+      "name": "MORANGIS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51387",
+      "name": "MOSLINS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51390",
+      "name": "MOUSSY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10261",
+      "name": "MUSSY-SUR-SEINE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51392",
+      "name": "MUTIGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51393",
+      "name": "NANTEUIL-LA-FORET",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "77331",
+      "name": "NANTEUIL-SUR-MARNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51396",
+      "name": "NESLE-LE-REPONS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02540",
+      "name": "NESLES-LA-MONTAGNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10262",
+      "name": "NEUVILLE-SUR-SEINE",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "10264",
+      "name": "NOE-LES-MALLETS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51403",
+      "name": "NOGENT-L'ABBESSE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02555",
+      "name": "NOGENT-L'ARTAUD",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02554",
+      "name": "NOGENTEL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51413",
+      "name": "OIRY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51414",
+      "name": "OLIZY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51416",
+      "name": "ORBAIS-L'ABBAYE",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51418",
+      "name": "ORMES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51421",
+      "name": "OYES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02581",
+      "name": "PAARS",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51422",
+      "name": "PARGNY-LES-REIMS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51425",
+      "name": "PASSY-GRIGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02595",
+      "name": "PASSY-SUR-MARNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02596",
+      "name": "PAVANT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51429",
+      "name": "PEVY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51431",
+      "name": "PIERRY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10288",
+      "name": "PLAINES-SAINT-LANGE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51437",
+      "name": "POILLY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10295",
+      "name": "POLISOT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10296",
+      "name": "POLISY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51440",
+      "name": "PONTFAVERGER-MORONVILLIERS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51444",
+      "name": "POUILLON",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51445",
+      "name": "POURCY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51448",
+      "name": "PROUILLY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10306",
+      "name": "PROVERVILLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51450",
+      "name": "PUISIEULX",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51454",
+      "name": "REIMS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51457",
+      "name": "Cœur-de-la-Vallée",
+      "plan_status": "plan disponible",
+      "inventory_name": "REUIL",
+      "name_source_url": "https://geo.api.gouv.fr/communes/51457?fields=code,nom"
+    },
+    {
+      "id": "02645",
+      "name": "REUILLY-SAUVIGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51461",
+      "name": "RILLY-LA-MONTAGNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "52426",
+      "name": "RIZAUCOURT-BUCHEY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02653",
+      "name": "ROMENY-SUR-MARNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51465",
+      "name": "ROMERY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51466",
+      "name": "ROMIGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51468",
+      "name": "ROSNAY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10330",
+      "name": "ROUVRES-LES-VIGNES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "77397",
+      "name": "SAACY-SUR-MARNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51471",
+      "name": "SACY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51472",
+      "name": "SAINT-AMAND-SUR-FION",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51479",
+      "name": "SAINT-EUPHRAISE-ET-CLAIRIZET",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51484",
+      "name": "SAINT-GILLES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51496",
+      "name": "SAINT-LUMIER-EN-CHAMPAGNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02682",
+      "name": "SAINT-MARD",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51002",
+      "name": "SAINT-MARTIN-D'ABLOIS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51518",
+      "name": "SAINT-THIERRY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10364",
+      "name": "SAINT-USAGE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51480",
+      "name": "SAINTE-GEMME",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02698",
+      "name": "SANCY-LES-CHEMINOTS",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51523",
+      "name": "SARCY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51526",
+      "name": "SAUDOY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02701",
+      "name": "SAULCHERY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10366",
+      "name": "SAULCY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51527",
+      "name": "SAVIGNY-SUR-ARDRES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51529",
+      "name": "SELLES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51532",
+      "name": "SERMIERS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02715",
+      "name": "SERVAL",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51534",
+      "name": "SERZY-ET-PRIN",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51535",
+      "name": "SEZANNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51536",
+      "name": "SILLERY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51558",
+      "name": "SOULIERES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02730",
+      "name": "SOUPIR",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "10374",
+      "name": "SPOY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51562",
+      "name": "TAISSY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51563",
+      "name": "TALUS-SAINT-PRIX",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51568",
+      "name": "THIL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51576",
+      "name": "TOURS-SUR-MARNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51577",
+      "name": "TRAMERY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10384",
+      "name": "TRANNES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02748",
+      "name": "TRELOU-SUR-MARNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51580",
+      "name": "TREPAIL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51581",
+      "name": "TRESLON",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51582",
+      "name": "TRIGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51584",
+      "name": "TROIS-PUITS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51585",
+      "name": "TROISSY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51586",
+      "name": "UNCHAIR",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10390",
+      "name": "URVILLE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02758",
+      "name": "VAILLY-SUR-AISNE",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51564",
+      "name": "VAL DE LIVRE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51218",
+      "name": "VAL-DE-VIERE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51158",
+      "name": "VAL-DES-MARAIS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02053",
+      "name": "VALLEES EN CHAMPAGNE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51589",
+      "name": "VANAULT-LE-CHATEL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51591",
+      "name": "VANDEUIL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51592",
+      "name": "VANDIERES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51597",
+      "name": "VAUCIENNES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51599",
+      "name": "VAUDEMANGE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51601",
+      "name": "VAVRAY-LE-GRAND",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51602",
+      "name": "VAVRAY-LE-PETIT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51605",
+      "name": "VENTEUIL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51609",
+      "name": "VERNEUIL",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10404",
+      "name": "VERPILLIERES-SUR-OURCE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51611",
+      "name": "VERT-TOULON",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51613",
+      "name": "VERZENAY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51614",
+      "name": "VERZY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51622",
+      "name": "VILLE-DOMMANGE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51624",
+      "name": "VILLE-EN-TARDENOIS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10427",
+      "name": "VILLE-SUR-ARCE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10420",
+      "name": "VILLENAUXE-LA-GRANDE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51627",
+      "name": "VILLENEUVE-RENNEVILLE-CHEVIGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51629",
+      "name": "VILLERS-ALLERAND",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51631",
+      "name": "VILLERS-AUX-NŒUDS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51633",
+      "name": "VILLERS-FRANQUEUX",
+      "plan_status": "plan en cours d’élaboration"
+    },
+    {
+      "id": "51636",
+      "name": "VILLERS-MARMERY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51637",
+      "name": "VILLERS-SOUS-CHATILLON",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51641",
+      "name": "VILLEVENARD",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "02818",
+      "name": "VILLIERS-SAINT-DENIS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51643",
+      "name": "VINAY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51644",
+      "name": "VINCELLES",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51645",
+      "name": "VINDEY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51647",
+      "name": "VITRY-EN-PERTHOIS",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10438",
+      "name": "VITRY-LE-CROISE",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10439",
+      "name": "VIVIERS-SUR-ARTAUT",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "10440",
+      "name": "VOIGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51657",
+      "name": "VRIGNY",
+      "plan_status": "plan disponible"
+    },
+    {
+      "id": "51410",
+      "name": "ŒUILLY",
+      "plan_status": "plan disponible"
+    }
+  ]
+}
