@@ -290,6 +290,7 @@ function Privacy() {
       <p>{translate(" 통계 수집을 원하지 않으면 브라우저 설정에서 쿠키를 차단하거나, Google의")}{text(" ")}
         <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noreferrer">{translate(" Google Analytics 차단 부가 기능 ")}</a>{translate(" 을 쓸 수 있습니다. 차단해도 사이트는 똑같이 쓸 수 있습니다. ")}</p>
 
+      <p>{translate("즐겨찾기와 최근 본 항목(최대 30개)은 이 브라우저에만 저장합니다. 별도 서버 저장·기기 간 동기화는 하지 않으며 브라우저 데이터 삭제 시 사라집니다.")}</p>
       <p>{translate("언어 선택은 브라우저에 저장되며 페이지 주소의 lang 매개변수에도 포함됩니다. 별도의 언어 선택 분석 이벤트는 수집하지 않습니다.")}</p>
       <h2>{translate("2. 제3자 제공과 처리 위탁")}</h2>
       <p>{translate("개인정보를 제3자에게 제공하지 않습니다. 사이트 운영을 위해 Amazon Web Services(서버·저장소, 서울 리전)와 Amazon CloudFront(전송)를 사용합니다.")}</p>

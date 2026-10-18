@@ -182,3 +182,93 @@ func TestWinesRejectBadContent(t *testing.T) {
 		}
 	}
 }
+
+func TestWineSourceProvenance(t *testing.T) {
+	s := openReal(t)
+	fixture := `[{"id":"p","name":"P","region":"burgundy","kind":"domaine","sources":["https://example.test"],"source_type":"secondary","wines":[{"id":"w","name":"Bonnes-Mares","colour":"rouge","appellation":"climat:bonnes-mares"},{"id":"official","name":"Official","colour":"rouge","source_type":"official"}]}]`
+	if err := s.LoadContent(writeContent(t, fixture)); err != nil {
+		t.Fatal(err)
+	}
+	var p ProducerView
+	json.Unmarshal(body(t, get(t, s.Handler(), "/api/producer/p", true)), &p)
+	if len(p.Wines) != 2 || p.Wines[0].SourceType != "secondary" || p.Wines[1].SourceType != "official" {
+		t.Fatalf("provenance not inherited or overridden: %+v", p)
+	}
+	var pw PlaceWines
+	json.Unmarshal(body(t, get(t, s.Handler(), "/api/wines?place=climat:bonnes-mares", true)), &pw)
+	if len(pw.Wines) != 1 || pw.Wines[0].SourceType != "secondary" {
+		t.Fatalf("place provenance: %+v", pw)
+	}
+	if err := s.LoadContent(writeContent(t, strings.Replace(fixture, `"secondary"`, `"unverified"`, 1))); err == nil {
+		t.Fatal("invalid source type accepted")
+	}
+}
+
+func TestMichelinRosterCoverage(t *testing.T) {
+	s := openContent(t)
+	raw, err := os.ReadFile("../../docs/michelin-coverage-2026-10-18.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var manifest struct {
+		Producers []struct {
+			ID          string `json:"producer_id"`
+			Region      string `json:"region"`
+			Wines       int    `json:"wine_count"`
+			LinkedWines int    `json:"linked_wine_count"`
+		} `json:"producers"`
+	}
+	if err := json.Unmarshal(raw, &manifest); err != nil {
+		t.Fatal(err)
+	}
+	counts := map[string]int{}
+	seen := map[string]bool{}
+	for _, row := range manifest.Producers {
+		if seen[row.ID] {
+			t.Errorf("duplicate selected producer %s", row.ID)
+		}
+		seen[row.ID] = true
+		counts[row.Region]++
+		if row.Wines == 0 {
+			t.Errorf("selected producer has no collected wines: %s", row.ID)
+		}
+		var p ProducerView
+		json.Unmarshal(body(t, get(t, s.Handler(), "/api/producer/"+row.ID, true)), &p)
+		if p.ID != row.ID || len(p.Wines) != row.Wines {
+			t.Errorf("roster %s: got %s, wines %d want %d", row.ID, p.ID, len(p.Wines), row.Wines)
+		}
+		linked := 0
+		for _, w := range p.Wines {
+			if w.Appellation != nil || len(w.Vineyards) > 0 {
+				linked++
+			}
+		}
+		if linked != row.LinkedWines {
+			t.Errorf("roster %s: linked wines %d want %d", row.ID, linked, row.LinkedWines)
+		}
+	}
+	if counts["burgundy"] != 94 || counts["bordeaux"] != 83 {
+		t.Fatalf("roster counts: %v", counts)
+	}
+}
+
+func TestMichelinFollowupAppellations(t *testing.T) {
+	s := openContent(t)
+	for id, want := range map[string]string{
+		"meo-camuzet-clos-saint-philibert":                    "bourgogne-hautes-cotes-de-nuits",
+		"chateau-cos-d-estournel-cos-d-estournel-blanc":       "bx-bordeaux",
+		"chateau-lynch-bages-blanc-de-lynch-bages":            "bx-bordeaux",
+		"chateau-duhart-milon-le-blanc-de-duhart-milon":       "bx-bordeaux",
+		"chateau-mangot-l-autre-mangot":                       "bx-saint-emilion",
+		"domaine-charles-audoin-coteaux-bourguignon-rouge":    "coteaux-bourguignons",
+		"domaine-benoit-chevallier-coteaux-bourguignon-rouge": "coteaux-bourguignons",
+	} {
+		var wr WineResponse
+		if err := json.Unmarshal(body(t, get(t, s.Handler(), "/api/wine/"+id, true)), &wr); err != nil {
+			t.Fatal(err)
+		}
+		if wr.Wine == nil || wr.Wine.Appellation == nil || wr.Wine.Appellation.ID != want {
+			t.Errorf("%s: expected appellation %s, got %+v", id, want, wr.Wine)
+		}
+	}
+}

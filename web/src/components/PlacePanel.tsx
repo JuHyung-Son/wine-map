@@ -1,3 +1,4 @@
+import { ItemActions } from "./Library";
 import { text, translate, useLocale } from "../locale";
 import { useEffect, useState, type ReactNode } from "react";
 import { api, type ClimatDetail, type Entry } from "../api";
@@ -80,6 +81,7 @@ export function PlacePanel({ entry, neighbours, collapsed, regionName, onPickId,
               </svg>
             </button>
           </header>
+      <ItemActions kind="climat" id={e.id} name={e.name} />
 
           <div className="actions">
             <Action label={translate("확대")} onClick={onZoom}>

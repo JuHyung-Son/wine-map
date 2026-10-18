@@ -349,6 +349,25 @@ func (s *Server) ParseLabel(q string) LabelResult {
 		}
 	}
 
+	// A producer's cuvée can share a name with a different INAO climat.
+	// Only an unambiguous full wine name may override the place-name parser.
+	if w := exactProducerWine(prod, words); w != nil && w.Appellation != nil && w.Appellation.Kind == "climat" {
+		if place := s.byID[w.Appellation.ID]; place != nil && (m == nil || m.ID != place.ID) {
+			for _, ti := range core {
+				role[ti] = "wine"
+			}
+			res.Parts, _ = finishParts(q, toks, role)
+			r := s.result(place, 0)
+			res.Match, res.Candidates = &r, []Result{}
+			wr := w.ref("appellation")
+			res.Wine = &wr
+			res.Producer = &LabelProducer{ID: prod.ID, Name: prod.Name, Kind: prod.Kind, Wines: len(prod.Wines), Wine: &wr}
+			res.Notes = s.labelNotes(place, hasPremier, hasGrand, nil, false, 0)
+			res.Notes = append(res.Notes, "생산자의 등록 뀌베명과 일치합니다. 이름이 비슷한 밭이 아니라 해당 와인에 등록된 산지로 연결합니다.")
+			return res
+		}
+	}
+
 	// a lieu-dit named after a village or regional appellation
 	var ld *LieuDit
 	if m != nil && (m.Grade == "village" || m.Grade == "regional") {

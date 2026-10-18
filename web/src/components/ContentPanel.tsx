@@ -1,3 +1,4 @@
+import { ItemActions } from "./Library";
 import { text, translate, useLocale } from "../locale";
 import { Fragment, useEffect, useState } from "react";
 import { api, type ClimatDetail, type Entry, type Grade, type HistoryEvent, type Place, type PlaceWines, type Producer, type Source, type TourStop, type VillageCard, type WineDetail, type WineRef } from "../api";
@@ -12,6 +13,13 @@ function reliability(sources: Source[]): { label: string; cls: string } {
   if (sources.some((s) => s.type === "official")) return { label: "공식 자료", cls: "ok" };
   if (sources.some((s) => s.type === "domaine")) return { label: "도멘 공식", cls: "ok" };
   return { label: "2차 자료", cls: "w2" };
+}
+
+function WineTrust({ wines }: { wines: { source_type?: string }[] }) {
+  useLocale();
+  if (!wines.length) return null;
+  const secondary = wines.some((w) => w.source_type === "secondary");
+  return <span className={`trust ${secondary ? "w2" : "ok"}`}>{text(secondary ? "2차 자료 포함" : "생산자 공식")}</span>;
 }
 
 export function TrustTag({ sources, label }: { sources?: Source[]; label?: string }) {
@@ -83,7 +91,7 @@ export function ClimatContent({ detail, onPickProducer, onPickWine }: { detail: 
       ))}
       {text(wines.length > 0 && (
         <section className="place-sec">
-          <h3>{translate(" 이 밭의 뀌베 ")}{text(wines.length)} <TrustTag label="생산자 공식" />
+          <h3>{translate(" 이 밭의 뀌베 ")}{text(wines.length)} <WineTrust wines={wines} />
           </h3>
           <WineList wines={wines} lead="producer" onPickWine={onPickWine} onPickProducer={onPickProducer} />
           <p className="note">{translate("출처를 확인해 등록한 뀌베 목록입니다. 이 밭의 전체 생산자 목록이 아닙니다.")}</p>
@@ -151,7 +159,7 @@ export function PlaceWinesSection({ place, title, onPickWine, onPickProducer }: 
   return (
     <section className="place-sec">
       <h3>
-        {text(title)} {text(pw.wines.length)} <TrustTag label="생산자 공식" />
+        {text(title)} {text(pw.wines.length)} <WineTrust wines={pw.wines} />
       </h3>
       <WineList wines={pw.wines} lead={own ? "wine" : "producer"} onPickWine={onPickWine} onPickProducer={onPickProducer} />
     </section>
@@ -186,6 +194,7 @@ export function VillagePanel({ entry, onPickId, onPickProducer, onZoom, ...shell
         </div>
         <Close onClose={shell.onClose} />
       </header>
+      <ItemActions kind="climat" id={entry.id} name={entry.name} />
       <div className="actions">
         <button className="action" onClick={onZoom}>
           <span className="action-icon" aria-hidden>
@@ -300,6 +309,7 @@ export function ProducerPanel({
         </div>
         <Close onClose={shell.onClose} />
       </header>
+      <ItemActions kind="producer" id={p.id} name={p.name} />
       <div className="actions">
         {text(p.lonlat && (
           <button className="action" onClick={() => onZoom(p.lonlat!)}>
@@ -335,7 +345,7 @@ export function ProducerPanel({
         ))}
       </section>
       <section className="place-sec">
-        <h3>{translate(" 뀌베 ")}{text(p.wines.length)} <TrustTag label="생산자 공식" />
+        <h3>{translate(" 뀌베 ")}{text(p.wines.length)} <WineTrust wines={p.wines} />
         </h3>
         <ul className="cuvees">
           {text(p.wines.map((w) => {
@@ -424,8 +434,9 @@ export function WinePanel({
         </div>
         <Close onClose={shell.onClose} />
       </header>
+      <ItemActions kind="wine" id={w.id} name={w.name} />
       <section className="place-sec">
-        <h3>{translate(" 생산자 ")}<TrustTag label="생산자 공식" />
+        <h3>{translate(" 생산자 ")}<WineTrust wines={[w]} />
         </h3>
         <p className="story">
           <button className="link" onClick={() => onPickProducer(p.id)}>
@@ -470,6 +481,7 @@ export function WinePanel({
         ) : (
           <p className="muted">{translate("출처로 확인한 밭·AOC가 아직 연결되지 않았습니다.")}</p>
         ))}
+        {text(w.note && <p className="note">{text(w.note)}</p>)}
         {text(blend && <p className="note">{translate(`밭 ${w.vineyards!.length}곳의 포도를 섞은 뀌베입니다.`)}</p>)}
       </section>
       {text(w.grapes && w.grapes.length > 0 && (

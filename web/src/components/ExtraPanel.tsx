@@ -1,3 +1,4 @@
+import { ItemActions } from "./Library";
 import { text, translate, useLocale } from "../locale";
 import { useEffect, useState, type ReactNode } from "react";
 import { api, type Bordeaux, type Entry, type GeolBrief, type LieuDitDetail } from "../api";
@@ -133,6 +134,7 @@ export function LieuDitPanel({
         {text(d.cadastre.toLowerCase() !== d.name.toLowerCase() && <p className="official">{translate("지적도 표기: ")}{text(d.cadastre)}</p>)}
         <Close onClose={shell.onClose} />
       </header>
+      <ItemActions kind="lieudit" id={d.id} name={d.name} />
       <div className="actions">
         <button className="action" onClick={() => onZoom(d.bbox)}>
           <span className="action-icon" aria-hidden>⌖</span>{translate("확대 ")}</button>
@@ -213,6 +215,7 @@ export function ChateauPanel({ ch, bx, onPick, onZoom, wines, ...shell }: Common
         </div>
         <Close onClose={shell.onClose} />
       </header>
+      <ItemActions kind="chateau" id={ch.id} name={ch.name} />
       <div className="actions">
         {text(ch.lonlat && (
           <button className="action" onClick={() => onZoom(ch.lonlat!)}>
@@ -273,6 +276,7 @@ export function BxPanel({ e, bx, onPick, onZoom, wines, ...shell }: Common & { e
         {text(e.official !== e.name && <p className="official">{text(e.official)}</p>)}
         <Close onClose={shell.onClose} />
       </header>
+      <ItemActions kind="bx" id={e.id} name={e.name} />
       <div className="actions">
         <button className="action" onClick={onZoom}>
           <span className="action-icon" aria-hidden>⌖</span>{translate("확대 ")}</button>

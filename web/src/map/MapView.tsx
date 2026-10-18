@@ -1,6 +1,7 @@
-import type { RegionConfig } from "../regions";
+import type { Camera } from "../library";
 import { translate, useLocale } from "../locale";
 import { useEffect, useRef, useState } from "react";
+import type { RegionConfig } from "../regions";
 import * as maplibregl from "maplibre-gl";
 import type { Map as MLMap, StyleSpecification } from "maplibre-gl";
 import type { FeatureCollection } from "geojson";
@@ -40,6 +41,8 @@ export interface Inset {
 export type FeatureKind = "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wine";
 
 interface Props {
+  initialCamera?: Camera;
+  onReady: (map: MLMap | null) => void;
   basemap: Basemap;
   terrain: boolean;
   terrainAvailable: boolean;
@@ -189,6 +192,7 @@ export function MapView(props: Props) {
       style: compose(satelliteStyle(), "satellite", overlays()),
       center: [4.86, 47.12],
       zoom: 9.3,
+      ...props.initialCamera,
       minZoom: 7,
       maxZoom: 18,
       maxPitch: 75,
@@ -202,6 +206,7 @@ export function MapView(props: Props) {
       attributionControl: false,
     });
     mapRef.current = map;
+    state.current.onReady(map);
     if (import.meta.env.DEV || new URLSearchParams(location.search).has("debug")) {
       (window as unknown as { __map: MLMap }).__map = map;
     }
@@ -328,6 +333,7 @@ export function MapView(props: Props) {
       popup.remove();
       map.remove();
       mapRef.current = null;
+      state.current.onReady(null);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -370,6 +376,7 @@ export function MapView(props: Props) {
 
   // 3D terrain on/off with a camera move that shows the slopes.
   const appliedTerrain = useRef(false);
+  const initialTilt = useRef(props.terrain ? props.initialCamera : undefined);
   useEffect(() => {
     const map = mapRef.current;
     if (!map || terrain === appliedTerrain.current) return;
@@ -380,8 +387,10 @@ export function MapView(props: Props) {
       map.setTerrain(on ? { source: "terrain", exaggeration: TERRAIN_EXAGGERATION } : null);
       // Regions without an elevation grid keep a flat tilt;
       // keep their heading, the Côte d'Or view faces the slopes
-      const cam = on ? (state.current.flatTilt ? { pitch: VIEW_3D.pitch } : VIEW_3D) : { pitch: 0, bearing: 0 };
-      if (reduceMotion()) map.jumpTo(cam);
+      const restored = initialTilt.current;
+      initialTilt.current = undefined;
+      const cam = restored ?? (on ? (state.current.flatTilt ? { pitch: VIEW_3D.pitch } : VIEW_3D) : { pitch: 0, bearing: 0 });
+      if (restored || reduceMotion()) map.jumpTo(cam);
       else map.easeTo({ ...cam, duration: 1600, essential: true });
     };
     if (map.isStyleLoaded()) apply();

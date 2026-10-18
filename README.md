@@ -8,7 +8,14 @@
 - `web/src/locale.ts`가 언어 상태와 표시 문자열 번역을 담당한다. `web/src/locales/en.json`은 한국어 원문을 키로 쓰며, `ko.json`은 기존 영어 주의사항을 한국어로 제공한다. API 원본·출처 URL·프랑스어 고유명사·지도 ID는 변경하지 않는다.
 - 숫자·이름을 포함한 서버 설명은 `{0}`, `{1}` 자리표시자 메시지로 번역한다. 원문 설명을 변경하면 해당 번역과 회귀 테스트도 함께 수정한다. 새 언어는 카탈로그를 추가하고 `LANGUAGES` 및 타입 검사되는 `catalogs`에 등록한다.
 - UI뿐 아니라 마을·역사·어원·투어·와인 주의사항의 번역을 유지한다. 외부 수집 양식은 동일하며 새 콘텐츠의 검수 과정에 번역을 포함한다. 누락된 원문을 감추지 않으며 번역 누락 검사를 통과하기 전에는 영어 지원 완료로 취급하지 않는다.
-- `npm test`는 콘텐츠 번역 누락과 언어 선택·설명 치환을 검사한다. `CHROME=… node web/scripts/language-core.mjs`는 실제 브라우저의 언어 전환·선택 유지·페이지·모바일을 검사한다. 기존 브라우저 스크립트의 기본 언어는 한국어다.
+- `npm test`는 콘텐츠 번역 누락과 언어 선택·설명 치환을 검사한다. `CHROME=… node web/scripts/language.mjs`는 실제 브라우저의 언어 전환·선택 유지·출처·페이지·모바일을 검사한다. 기존 브라우저 스크립트의 기본 언어는 한국어다.
+
+## 공유 링크와 보관함
+
+- 상세 패널의 저장·링크 복사는 밭/산지·샤토·생산자·와인에 공통으로 제공한다. 공유 URL은 `kind`·`id`·`lang`과 지도 중심/줌/방향/기울기(`view`), 3D 지형 여부(`terrain`)를 담는다. 즐겨찾기·최근 기록은 URL에 넣지 않는다.
+- ☰ 메뉴의 보관함은 `winegis.library.v1` localStorage에 저장한다. 즐겨찾기는 수동 추가/해제, 최근 본 항목은 중복 없이 최신 30개이며 전체 삭제할 수 있다. 로그인·서버 저장·기기 간 동기화는 없다.
+- 브라우저 저장소가 차단되면 현재 화면에서만 유지한다고 안내한다. 클립보드가 차단되면 복사용 링크 입력칸을 제공한다. 삭제된 항목이나 잘못된 링크는 열기 오류를 표시한다.
+- `CHROME=… node web/scripts/library.mjs`: 대상/카메라/언어 복원, 개인정보 분리, 저장 유지, 최근 기록 삭제, 모바일, 차단된 저장소·클립보드 검증.
 
 ## 데이터 파이프라인
 
@@ -46,12 +53,13 @@ INAO 데이터는 참고용이다(공식 경계는 INAO 도면). 화면에 출�
 
 사실만 옮기고 항목마다 출처 URL을 남긴다. 서버가 시작할 때 읽고(`-content`), 존재하지 않는 클리마 id를 가리키면 시작하지 않는다.
 
-- `producers.json` — 생산자와 뀌베. 모든 산지가 같은 형식을 쓴다. 현재 생산자 55곳(부르고뉴 30·보르도 25), 뀌베 299개(2026-10-18).
+- `producers.json` — 생산자와 뀌베. 모든 산지가 같은 형식을 쓴다. 현재 생산자 201곳(부르고뉴 109·보르도 86·론 6), 뀌베 1769개(2026-10-18).
   - 생산자: `id`, `region`(burgundy | bordeaux | rhone), `kind`(domaine | chateau | maison | winery), `name`, `ko`(선택), `village`(셀러 코뮌), `estate`(생산자 자체가 장소일 때, 예: `chateau:ch-chateau-lafite-rothschild`), `site`, `sources`, `accessed`, 셀러 좌표, `wines`
   - 뀌베: `id`(전체에서 유일), `name`, `ko`, `role`(grand_vin | second | third, 보르도 샤토용), `colour`(rouge | blanc | rose), `style`(sweet | sparkling), `grapes`(생산자가 공개한 식재 품종), `appellation`(라벨의 AOC·클리마), `vineyards`(포도가 나오는 밭, 2곳 이상이면 블렌드), `monopole`, `source_url`, `note`
   - 장소는 `종류:id` 참조로 적는다: `climat:`(INAO 클리마·AOC), `lieudit:`(지적도 리외디), `bx:`(보르도 AOC), `chateau:`(보르도 등급 샤토), `rh:`(론 AOC·세부 명칭·지적도 리외디). 서버가 시작할 때 모든 참조와 산지 일치를 검사하고, 틀리면 시작하지 않는다. 새 산지는 `internal/server/wines.go`의 `placeRegion`·`resolvePlace`에 장소 종류를 더한다.
   - 서버가 이 참조로 생산자 → 뀌베 → 장소, 장소 → 뀌베 → 생산자를 잇는다: `/api/producer/{id}`, `/api/wine/{id}`(같은 생산자의 다른 뀌베, 같은 밭의 다른 생산자 뀌베), `/api/wines?place=종류:id`. 검색은 생산자 이름, 생산자+뀌베("roumier amoureuses"), 장소 이름과 다른 뀌베 이름("Cuvée de l'Abeille")을 찾는다.
-  - 출처는 생산자 공식 사이트·산지 공식 기관·인증기관 Demeter 자료(2026-10-17~18 열람). 빈티지별 블렌딩 비율은 상시 품종 정보로 일반화하지 않는다. 계획한 de Vogüé·Coche-Dury·William Fèvre는 공식 사이트를 열 수 없어 Liger-Belair·Clos de Tart·Ponsot로 대체했다. Drouhin은 maison으로 분류하며, 개별 와인의 자가 소유 밭 여부를 일괄 추정하지 않는다. Liger-Belair는 후속 조회에서 원문에 광고성 문구 혼입이 발견되어 재검증을 보류했다.
+  - `source_type`은 `official` 또는 `secondary`이며 와인 값이 없으면 생산자 값을 따른다. 기존 데이터의 생략값은 공식 출처다. 미쉐린 선정 생산자 177곳의 대조 결과와 미연결 사유는 `docs/michelin-coverage-2026-10-18.json`. 2차 자료(수입사 카탈로그·전문 매체·명단 정리 사이트)를 추가했으며, 와인 `note`에 과거 인터뷰 등 한계를 기록한다. 선정 명단 등록을 전체 와인·소유 필지 수집 완료로 해석하지 않는다.
+  - 기존 출처는 생산자 공식 사이트·산지 공식 기관·인증기관 Demeter 자료(2026-10-17~18 열람). 빈티지별 블렌딩 비율은 상시 품종 정보로 일반화하지 않는다. 최초 수집 때 de Vogüé·Coche-Dury·William Fèvre는 공식 사이트를 열 수 없어 Liger-Belair·Clos de Tart·Ponsot로 대체했다. 이후 de Vogüé·Coche-Dury는 2차 자료로 추가했다. Drouhin은 maison으로 분류하며, 개별 와인의 자가 소유 밭 여부를 일괄 추정하지 않는다. Liger-Belair는 후속 조회에서 원문에 광고성 문구 혼입이 발견되어 재검증을 보류했다.
 - `owners.json` — 그랑 크뤼와 주요 1er 등 62곳의 모노폴 여부·소유자 수. 도멘 공식 출처는 일부이고 나머지는 위키백과·전문지 등 2차 자료(`sources[].type`). 출처마다 수치가 다르면 `owners_note`·`doubt`에 함께 적었다.
 - `chablis-premier-cru.json` — AOC Chablis 규정(cahier des charges)의 1er 대표 클리마 17개, 소속 클리마, 클리마별 지적도 lieu-dit. INAO 파일에 없는 대표 클리마 8개는 파이프라인이 해당 lieu-dit을 INAO 샤블리 1er 구역으로 5 m 격자 잘라 그린다(`approx: true`, 경계 추정). Côte de Vaubarousse는 지적도 lieu-dit이 1er 구역과 거의 겹치지 않아 그리지 않는다.
 - `villages.json`(마을 26곳), `tour.json`(그랑 크뤼 38곳: 코트 드 뉘 24·몽라셰군 5·샤블리 7·코르통군 2), `history.json`(사건 8개), `etymology.json`(클리마 이름 유래 35곳) — 한국어 글 `text_ko`와 출처 `sources[]`. 출처는 BIVB(vins-bourgogne.fr)·climats-bourgogne.com(`official`)과 위키백과 등(`secondary`). 화면은 출처 종류에 따라 "공식 자료"·"2차 자료" 배지를 붙인다. 글이 없거나 출처가 없는 항목은 서버가 거부한다.
@@ -133,6 +141,7 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 - 산지 선택은 세 산지 공통 AOC 드롭다운을 사용한다. 부르고뉴는 세부 지역별 마을·그랑 크뤼 AOC 및 지역 명칭, 보르도는 권역별 AOC, 론은 분류별 항목을 표시한다. 개별 1er 크뤼 밭·샤토는 검색과 지도에서 선택한다. 공통 선택·상세 이동·모바일 검사는 `CHROME=... node web/scripts/appellations.mjs http://127.0.0.1:8090`으로 실행한다.
 - 영어 회귀 검사: `CHROME=... node web/scripts/rhone-language.mjs http://127.0.0.1:8090`. 세 산지 드롭다운의 원문 지명·영문 분류, 론 AOC/리외디/경계 미제공 안내, 상세 화면에서 언어 전환과 새로고침 후 언어 유지, 모바일 넘침을 확인한다. 한글 독음은 기존 정책대로 상세 화면에 병기한다.
 
+
 ### 나무·숲 3D 시범 (로컬 구현)
 
 - 레이어에서 나무·숲을 켜고 지도 3D 버튼으로 전환한 뒤 그랑 크뤼 주변으로 확대한다. 안내 카드는 제거했으며 출처는 지도 하단, 오류는 실패 시에만 표시한다. 3D·줌 14 이상에서만 표시하며 지형 분석 중에는 숨긴다. 보르도에는 아직 데이터가 없다.
@@ -179,5 +188,3 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 - 이는 데스크톱 GPU 기반 측정이다. 실기기/느린 이동통신/장시간 GPU 메모리 누수/59타일 동시 표시 성능은 검증하지 않았다. 59개 전체를 동시에 로딩하는 구현은 아니다. 운영 배포는 별도 승인 후 수행한다.
 
 - 기존 경사·단면·비교·마을 통계 브라우저 회귀검증(terrain.mjs) 통과, 오류 0. 웹 빌드·39개 테스트와 Go test/vet/staticcheck 통과.
-
-- 상시 숲 안내 카드를 제거했다. 출처 링크는 지도 하단에 유지하고, 오류 안내는 실제 로딩 실패 때만 표시한다. master 반영용 격리 트리 웹 빌드·34개 테스트 및 Go 검사 통과(별도 보관함/콘텐츠 변경 제외).

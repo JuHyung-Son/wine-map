@@ -62,6 +62,46 @@ func TestBlanchotLabelAlias(t *testing.T) {
 	}
 }
 
+func TestProducerWineNameOverridesHomonymousClimat(t *testing.T) {
+	s := openContent(t)
+	const wine = "domaine-de-villaine-saint-aubin-1er-cru-les-perrieres"
+	for _, q := range []string{
+		"Domaine de Villaine Saint-Aubin Les Perrières",
+		"de Villaine Saint-Aubin 1er Cru Les Perrières 2022",
+		"Domaine de Villaine Saint-Aubin Premier Cru Les Perrieres",
+	} {
+		r := s.ParseLabel(q)
+		if r.Wine == nil || r.Wine.ID != wine || r.Match == nil || r.Match.ID != "saint-aubin-premier-cru-les-frionnes" || r.Producer == nil || r.Producer.Wine == nil || r.Producer.Wine.ID != wine {
+			t.Errorf("label %q: %+v", q, r)
+		}
+	}
+	results := s.Search("de Villaine Saint-Aubin Les Perrières", 5)
+	if len(results) == 0 || results[0].ID != wine {
+		t.Errorf("search: %+v", results)
+	}
+	r := s.ParseLabel("Saint-Aubin Les Perrières")
+	if r.Match == nil || r.Match.ID != "saint-aubin-premier-cru-les-perrieres" || r.Wine != nil {
+		t.Errorf("bare place changed: %+v", r)
+	}
+	// An incomplete producer query must not override the place with a guess.
+	r = s.ParseLabel("de Villaine Saint-Aubin")
+	if r.Match == nil || r.Match.ID != "saint-aubin" {
+		t.Errorf("partial label: %+v", r)
+	}
+}
+
+func TestExactProducerWineDoesNotGuess(t *testing.T) {
+	p := &ProducerView{Wines: []WineView{
+		{Wine: Wine{ID: "a", Name: "Saint-Aubin 1er Cru Les Perrières"}},
+		{Wine: Wine{ID: "b", Name: "Saint-Aubin Premier Cru Les Perrières"}},
+	}}
+	for _, q := range []string{"Saint-Aubin Les Perrières", "Saint-Aubin", "Les Perrières"} {
+		if w := exactProducerWine(p, foldWords(q)); w != nil {
+			t.Errorf("ambiguous or incomplete %q selected %s", q, w.ID)
+		}
+	}
+}
+
 func TestEnglishAppellationSearch(t *testing.T) {
 	s := openContent(t)
 	for _, query := range []string{"Burgundy", "Burgundy Hautes Cotes de Nuits"} {

@@ -1,3 +1,6 @@
+import type { Map as MLMap } from "maplibre-gl";
+import { readShare, shareURL, type LibraryItem } from "./library";
+import { LibraryContext, LibrarySection, useLibrary } from "./components/Library";
 import { text, translate, useLocale } from "./locale";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
 import { BRAND, fullTitle } from "./brand";
@@ -71,6 +74,17 @@ function crossSection(e: Entry): [LngLat, LngLat] {
 
 export function App() {
   const locale = useLocale();
+  const library = useLibrary();
+  const [shared] = useState(() => readShare(location.search));
+  const sharedOpened = useRef(false);
+  const sharedWine = useRef(shared?.camera && shared.item.kind === "wine" ? shared.item.id : null);
+  const mapHandle = useRef<MLMap | null>(null);
+  const mapReady = useCallback((map: MLMap | null) => { mapHandle.current = map; }, []);
+  const [openError, setOpenError] = useState("");
+  const link = (item: LibraryItem) => {
+    const m = mapHandle.current;
+    return shareURL(location.origin, item, locale, m ? { center: [m.getCenter().lng, m.getCenter().lat], zoom: m.getZoom(), bearing: m.getBearing(), pitch: m.getPitch() } : undefined, terrain);
+  };
   useEffect(() => {
     document.documentElement.lang = locale;
     document.title = fullTitle();
@@ -81,7 +95,7 @@ export function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [basemap, setBasemap] = useState<Basemap>("satellite");
   const [analysis, setAnalysis] = useState<Analysis>("none");
-  const [terrain, setTerrain] = useState(false);
+  const [terrain, setTerrain] = useState(shared?.terrain ?? false);
   const [focus, setFocus] = useState<FocusRequest | null>(null);
   const [drawer, setDrawer] = useState(false);
   const [stats, setStats] = useState(false);
@@ -119,7 +133,7 @@ export function App() {
   const [hoverD, setHoverD] = useState<number | null>(null);
   const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 720px)").matches);
   // the spotlight tour: first visit, ?guide=1 (from the guide page), or the ? menu
-  const [coach, setCoach] = useState(() => new URLSearchParams(location.search).has("guide") || !guideSeen());
+  const [coach, setCoach] = useState(() => new URLSearchParams(location.search).has("guide") || (!readShare(location.search) && !guideSeen()));
   useEffect(() => {
     const u = new URL(location.href);
     if (u.searchParams.has("guide")) {
@@ -131,9 +145,13 @@ export function App() {
   useEffect(() => {
     api.index().then(setIndex).catch((e: Error) => setError(e.message));
     // optional layers: the app works without them
-    api.bordeaux().then(setBx).catch(() => {});
+    api.bordeaux().then(setBx).catch(() => {
+      if (shared && ["bx", "chateau"].includes(shared.item.kind)) setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.");
+    });
+    api.producers().then(setProducers).catch(() => {
+      if (shared?.item.kind === "producer") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.");
+    });
     api.rhone().then(setRh).catch(() => {});
-    api.producers().then(setProducers).catch(() => {});
     api.tour().then(setTour).catch(() => {});
     api.history().then(setHistory).catch(() => {});
   }, []);
@@ -302,7 +320,7 @@ export function App() {
 
   // a click on the map, or a link in a panel, to a non-climat feature
   const openFeature = useCallback(
-    (kind: FeatureKind, id: string, flyTo = false) => {
+    (kind: FeatureKind, id: string, flyTo = false, exact = false) => {
       const point: LngLat[] = [];
       let name = id;
       let bbox: BBox | null = null;
@@ -322,7 +340,7 @@ export function App() {
       } else if (kind === "producer") {
         const d = producers.find((x) => x.id === id);
         // a producer that is a place (a classified château) opens as that place
-        if (d?.estate && d.estate.kind !== "climat") return openFeature(d.estate.kind, d.estate.id, flyTo);
+        if (!exact && d?.estate && d.estate.kind !== "climat") return openFeature(d.estate.kind, d.estate.id, flyTo);
         if (d?.lonlat) point.push(d.lonlat);
         name = d?.name ?? id;
         bbox = d?.lonlat ? ptBox(d.lonlat) : null;
@@ -352,7 +370,7 @@ export function App() {
   const openPlace = useCallback((p: Place) => (p.kind === "climat" ? pickId(p.id) : openFeature(p.kind, p.id, true)), [pickId, openFeature]);
   // places outlined together: climats, lieux-dits, Bordeaux AOCs, château points
   const highlightPlaces = useCallback(
-    (places: Place[], at: LngLat[] = []) => {
+    (places: Place[], at: LngLat[] = [], move = true) => {
       const ids = (k: Place["kind"]) => places.filter((p) => p.kind === k).map((p) => p.id);
       const points = [...places.flatMap((p) => (p.point ? [p.point] : [])), ...at];
       setPickHL({
@@ -363,7 +381,7 @@ export function App() {
         point: { type: "FeatureCollection", features: points.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } })) },
       });
       const boxes = [...places.flatMap((p) => (p.bbox ? [p.bbox] : [])), ...points.map(ptBox)];
-      if (boxes.length) fly([Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1])), Math.max(...boxes.map((b) => b[2])), Math.max(...boxes.map((b) => b[3]))]);
+      if (move && boxes.length) fly([Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1])), Math.max(...boxes.map((b) => b[2])), Math.max(...boxes.map((b) => b[3]))]);
     },
     [fly],
   );
@@ -378,11 +396,42 @@ export function App() {
       const shown = fields.length ? fields : all.filter((p) => p.grade !== "regional");
       if (d.producer.estate) shown.push(d.producer.estate);
       // the cellar is not where the wine comes from: frame the places only
-      highlightPlaces(shown);
+      highlightPlaces(shown, [], sharedWine.current !== d.wine.id);
+      sharedWine.current = null;
     },
     [highlightPlaces],
   );
   const onLieuDitLoaded = useCallback((d: LieuDitDetail) => setExtraName(d.name), []);
+
+  const openItem = useCallback(async (item: { kind: LibraryItem["kind"]; id: string }, move = true) => {
+    setOpenError("");
+    try {
+      if (item.kind === "climat") {
+        const entry = byId.get(item.id);
+        if (!entry) throw new Error("missing");
+        clearExtra(); setRegion(CLIMAT_REGION); pick(entry, move);
+      } else {
+        // Validate stored/shared IDs before opening an asynchronous panel.
+        if (item.kind === "wine") await api.wine(item.id);
+        else if (item.kind === "producer") await api.producer(item.id);
+        else if (item.kind === "lieudit") {
+          const detail = await api.lieudit(item.id);
+          if (move) fly(detail.bbox);
+        }
+        else if (item.kind === "chateau" ? !bx?.chateaux.some(x => x.id === item.id) : !bx?.entries.some(x => x.id === item.id)) throw new Error("missing");
+        openFeature(item.kind, item.id, move, true);
+      }
+      setStory(null); setDrawer(false);
+    } catch { setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요."); }
+  }, [byId, bx, clearExtra, pick, openFeature, fly]);
+  useEffect(() => {
+    if (!shared || sharedOpened.current) return;
+    if (shared.item.kind === "climat" && !index) return;
+    if (["bx", "chateau"].includes(shared.item.kind) && !bx) return;
+    if (shared.item.kind === "producer" && !producers.length) return;
+    sharedOpened.current = true;
+    void openItem(shared.item, !shared.camera);
+  }, [shared, index, bx, producers, openItem]);
 
   useEffect(() => setVillageDetail(false), [selectedId]);
 
@@ -549,11 +598,14 @@ export function App() {
   const switchable = REGION_LIST.filter((r) => loaded[r.id]);
 
   return (
+    <LibraryContext.Provider value={{ ...library, link }}>
     <div className={`app${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile ? "" : " no-profile"}`}>
       {/* The map (maplibre, ~1 MB) loads as its own chunk so the shell and
           data requests start while it downloads. */}
       <Suspense fallback={<div className="map" aria-busy="true" aria-label={translate("지도 불러오는 중")} />}>
       <MapView
+        onReady={mapReady}
+        initialCamera={shared?.camera}
         basemap={basemap}
         terrain={terrain && cfg.terrain.view3d}
         terrainAvailable={cfg.terrain.view3d}
@@ -771,7 +823,9 @@ export function App() {
         <HistoryBar events={history} index={histIdx} onStep={stepHistory} onClose={closeStory} />
       ))}
 
+      {openError && <div className="library-error" role="alert">{translate(openError)} <button onClick={() => setOpenError("")}>{translate("닫기")}</button></div>}
       <Drawer open={drawer} onClose={closeDrawer} built={index?.built}>
+        <LibrarySection onOpen={item => { void openItem(item); }} />
         <button
           className="drawer-action"
           onClick={() => {
@@ -862,5 +916,6 @@ export function App() {
 
       {text(error && <div className="error">{translate("데이터를 불러오지 못했습니다: ")}{text(error)}</div>)}
     </div>
+    </LibraryContext.Provider>
   );
 }
