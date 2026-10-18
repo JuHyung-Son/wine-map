@@ -481,20 +481,36 @@ func (s *Server) handleTileJSON(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	p := filepath.Clean("/" + r.URL.Path)
+	// Only real app routes receive an HTML shell; unknown URLs must be 404s.
+	switch p {
+	case "/index.html", "/about.html", "/guide.html", "/privacy.html", "/contact.html":
+		target := strings.TrimSuffix(p, ".html")
+		if target == "/index" {
+			target = "/"
+		}
+		if r.URL.RawQuery != "" {
+			target += "?" + r.URL.RawQuery
+		}
+		http.Redirect(w, r, target, http.StatusMovedPermanently)
+		return
+	case "/about", "/guide", "/privacy", "/contact":
+		if r.URL.Path != p {
+			target := p
+			if r.URL.RawQuery != "" {
+				target += "?" + r.URL.RawQuery
+			}
+			http.Redirect(w, r, target, http.StatusMovedPermanently)
+			return
+		}
+		p += ".html"
+	case "/":
+		p = "/index.html"
+	}
 	full := filepath.Join(s.webDir, p)
 	st, err := os.Stat(full)
 	if err != nil || st.IsDir() {
-		if strings.HasPrefix(p, "/assets/") || strings.HasPrefix(p, "/fonts/") {
-			http.NotFound(w, r)
-			return
-		}
-		// SPA fallback
-		p, full = "/index.html", filepath.Join(s.webDir, "index.html")
-		if st, err = os.Stat(full); err != nil {
-			http.NotFound(w, r)
-			return
-		}
-		w.Header().Set("Cache-Control", "no-cache")
+		http.NotFound(w, r)
+		return
 	} else if strings.HasPrefix(p, "/assets/") || strings.HasPrefix(p, "/fonts/") {
 		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 	} else {

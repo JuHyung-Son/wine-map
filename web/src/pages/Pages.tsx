@@ -5,15 +5,9 @@ import { api } from "../api";
 import { track } from "../analytics";
 import { GRADES, gradeColor, gradeLabel } from "../grades";
 import type { PageId } from "./routes";
+import { META } from "./meta";
 
 export type { PageId };
-
-const META: Record<PageId, [string, string]> = {
-  about: ["소개", `${BRAND.name}는 공개 지리 데이터로 와인 산지의 밭 경계, 지형, 토양, 등급을 한국어로 보여주는 학습용 지도입니다.`],
-  guide: ["사용 가이드", `${BRAND.name} 사용법: 검색과 라벨 읽기, 밭 정보, 레이어, 3D와 단면, 투어와 역사, 조작법, 용어.`],
-  privacy: ["개인정보처리방침", `${BRAND.name}의 개인정보처리방침`],
-  contact: ["문의", `${BRAND.name}에 데이터 오류나 제안을 보내 주세요.`],
-};
 
 /** Separate pages (no map): guide, about, privacy, contact. */
 export function Page({ id }: { id: PageId }) {
@@ -37,9 +31,7 @@ export function Page({ id }: { id: PageId }) {
     <div className="page">
       <header className="page-top">
         <a className="brand" href="/">
-          <span className="mark" aria-hidden>
-            ◆
-          </span>
+          <img className="mark" src="/brand/winegis-mark.png" width="32" height="32" alt="" aria-hidden="true" />
           {BRAND.name}
           <span className="brand-tag">{BRAND.tagline}</span>
         </a>

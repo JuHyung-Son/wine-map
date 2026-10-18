@@ -61,10 +61,11 @@ input:focus-visible,
 }
 
 .mark {
-  color: #c4523e;
-  margin-right: 8px;
-  font-size: 13px;
-  vertical-align: 1px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  margin-right: 6px;
+  vertical-align: middle;
 }
 
 /* full-bleed map */

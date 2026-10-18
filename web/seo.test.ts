@@ -1,0 +1,29 @@
+import { describe, expect, it } from "vitest";
+import { pageHTML } from "./seo";
+import { PAGES } from "./src/pages/routes";
+import { META } from "./src/pages/meta";
+
+describe("initial HTML SEO", () => {
+  const shell = '<html><head><!--seo:start--><!--seo:end--></head><body><div id="root"></div></body></html>';
+  it("provides homepage metadata and website identity", () => {
+    const html = pageHTML(shell, "/");
+    expect(html).toContain('<link rel="canonical" href="https://winegis.com/"');
+    expect(html).toContain('"@type":"WebSite"');
+    expect(html).toContain('<title>WineGIS · 와인 산지 지도</title>');
+    expect(html).toContain('rel="icon" type="image/png" href="/brand/winegis-mark.png"');
+    expect(html).toContain('property="og:image" content="https://winegis.com/brand/winegis-mark.png"');
+  });
+  for (const [path, id] of Object.entries(PAGES)) {
+    it(`replaces the homepage metadata for ${path}`, () => {
+      const html = pageHTML(pageHTML(shell, "/"), path);
+      expect(html).toContain(`<title>${META[id][0]} · WineGIS</title>`);
+      expect(html).toContain(`content="${META[id][1]}"`);
+      expect(html).toContain(`href="https://winegis.com${path}"`);
+      expect(html).toContain(`property="og:url" content="https://winegis.com${path}"`);
+      expect(html.match(/rel="canonical"/g)).toHaveLength(1);
+      expect(html.match(/<title>/g)).toHaveLength(1);
+      expect(html).not.toContain('"@type":"WebSite"');
+      expect(html).toContain('<div id="root"></div>');
+    });
+  }
+});

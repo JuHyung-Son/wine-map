@@ -177,8 +177,8 @@ func TestTilesHTTP(t *testing.T) {
 func TestStatic(t *testing.T) {
 	s := openReal(t)
 	h := s.Handler()
-	if rec := get(t, h, "/some/route", false); rec.Code != 200 || rec.Header().Get("Cache-Control") != "no-cache" {
-		t.Fatalf("spa fallback %d", rec.Code)
+	if rec := get(t, h, "/some/route", false); rec.Code != 404 {
+		t.Fatalf("unknown route %d", rec.Code)
 	}
 	if rec := get(t, h, "/assets/a.js", false); rec.Code != 200 || rec.Header().Get("Cache-Control") == "no-cache" {
 		t.Fatalf("asset %d %v", rec.Code, rec.Header())
@@ -189,7 +189,7 @@ func TestStatic(t *testing.T) {
 	if rec := get(t, h, "/fonts/Nope/0-255.pbf", false); rec.Code != 404 {
 		t.Fatalf("missing glyph: %d", rec.Code)
 	}
-	if rec := get(t, h, "/etc/passwd", false); rec.Body.String() != "<!doctype html><title>app</title>" {
+	if rec := get(t, h, "/etc/passwd", false); rec.Code != 404 {
 		t.Fatalf("traversal served %q", rec.Body.String())
 	}
 }

@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /tiles/
+
+Sitemap: https://winegis.com/sitemap.xml

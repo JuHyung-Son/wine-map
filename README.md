@@ -53,12 +53,15 @@ INAO 데이터는 참고용이다(공식 경계는 INAO 도면). 화면에 출�
 
 ## 서버·웹
 
+SEO: `web/seo.ts`가 빌드 때 홈·소개·가이드·개인정보·문의의 초기 HTML 메타 정보와 `sitemap.xml`을 만든다. 안내 페이지 제목·설명은 `web/src/pages/meta.ts`를 화면과 공유한다. Go 서버가 해당 경로에 각 HTML을 제공하고 없는 경로는 404로 응답한다. 페이지 추가 시 `pages/routes.ts`·메타·서버 경로·SEO 검사를 함께 수정한다. 본문은 여전히 React 클라이언트 렌더링이며, 지도 개별 밭·샤토의 검색용 상세 페이지나 서버 렌더링은 포함하지 않는다.
+
 ```sh
 (cd web && npm ci && npm run build)          # web/dist
 go run ./cmd/server                          # http://127.0.0.1:8090 (dist + API + 타일)
 (cd web && npm run dev)                      # 개발: :5173, /api·/tiles는 :8090로 프록시
 CHROME=<chrome-headless-shell 경로> npm --prefix web run smoke   # 브라우저 스모크 + .tmp/shots 캡처
 CHROME=... node web/scripts/perf.mjs                            # 첫 화면 시간 분해(3회)
+CHROME=... go test ./internal/server -run TestBuiltSEO -v        # 웹 빌드 후 SEO HTTP·브라우저 검사 (지도 데이터 불필요)
 CHROME=... node web/scripts/fps3d.mjs                           # 2D·3D 회전 fps (기본 GPU/Metal, GL=swiftshader로 소프트웨어)
 node web/scripts/fetch-glyphs.mjs                                # Source Sans Pro 글리프 → web/public/fonts (OFL)
 ```
