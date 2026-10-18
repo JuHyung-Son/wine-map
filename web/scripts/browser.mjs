@@ -24,7 +24,7 @@ function skipGuide(browser) {
   const newContext = browser.newContext.bind(browser);
   browser.newContext = async (opts = {}) => {
     const { tour, ...rest } = opts;
-    const ctx = await newContext(rest);
+    const ctx = await newContext({ locale: "ko-KR", ...rest });
     if (!tour) await ctx.addInitScript(seen);
     return ctx;
   };

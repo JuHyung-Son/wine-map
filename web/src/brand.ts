@@ -1,3 +1,4 @@
+import { translate } from "./locale";
 /** Service identity, shared by the map, the pages and the footer. */
 export const BRAND = {
   name: "WineGIS",
@@ -7,7 +8,7 @@ export const BRAND = {
   year: 2026,
 };
 
-export const fullTitle = (page?: string) => (page ? `${page} · ${BRAND.name}` : `${BRAND.name} · ${BRAND.tagline}`);
+export const fullTitle = (page?: string) => (page ? `${translate(page)} · ${BRAND.name}` : `${BRAND.name} · ${translate(BRAND.tagline)}`);
 
 /** Every data source on the map: [name, what it provides, licence, url]. */
 export const SOURCES: [string, string, string, string][] = [

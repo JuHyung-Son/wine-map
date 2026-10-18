@@ -1699,7 +1699,7 @@ a.action {
 
 /* ---------- help menu, spotlight tour ---------- */
 .top-left {
-  right: 60px; /* room for the ? button */
+  right: 188px; /* room for language and help controls */
 }
 
 .help {
@@ -2204,4 +2204,16 @@ html.page-mode #root {
   .info-table {
     font-size: 12.5px;
   }
+}
+/* A persistent language control, separate from map navigation. */
+.language-switcher { position: absolute; top: 12px; right: 58px; z-index: 4; display: flex; gap: 2px; padding: 3px; background: #fff; border: 1px solid #d7d5d0; border-radius: 7px; box-shadow: 0 1px 5px #0002; }
+.language-switcher button { padding: 7px 9px; border: 0; border-radius: 4px; background: transparent; color: #45433f; cursor: pointer; font: inherit; font-size: 12px; min-height: 32px; }
+.language-switcher button[aria-pressed="true"] { background: #542c3d; color: #fff; }
+.language-switcher button:focus-visible { outline: 2px solid #286a9f; outline-offset: 2px; }
+.page-top .language-switcher { position: static; box-shadow: none; flex-shrink: 0; }
+html[lang="en"] .r-ko, html[lang="en"] .place-ko { display: none; }
+@media (max-width: 720px) {
+  .language-switcher { top: 112px; bottom: auto; right: 12px; flex-direction: row; }
+  .page-top { flex-wrap: wrap; }
+  .page-top .language-switcher { flex-direction: row; }
 }

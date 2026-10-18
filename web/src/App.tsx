@@ -1,3 +1,6 @@
+import { text, translate, useLocale } from "./locale";
+import { LanguageSwitcher } from "./components/LanguageSwitcher";
+import { BRAND, fullTitle } from "./brand";
 import type { Feature, FeatureCollection } from "geojson";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { track } from "./analytics";
@@ -66,6 +69,12 @@ function crossSection(e: Entry): [LngLat, LngLat] {
 }
 
 export function App() {
+  const locale = useLocale();
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.title = fullTitle();
+    document.querySelector('meta[name="description"]')?.setAttribute("content", translate(BRAND.description));
+  }, [locale]);
   const [index, setIndex] = useState<Index | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -198,7 +207,7 @@ export function App() {
 
   const byId = useMemo(() => new Map((index?.entries ?? []).map((e) => [e.id, e])), [index]);
   const tree = useMemo(() => (index ? buildTree(index.entries, index.regions) : []), [index]);
-  const regions = useMemo(() => regionLabels(index?.entries ?? [], index?.regions ?? {}), [index]);
+  const regions = useMemo(() => regionLabels(index?.entries ?? [], Object.fromEntries(Object.entries(index?.regions ?? {}).map(([id, name]) => [id, translate(name)]))), [index, locale]);
   const boxes = useMemo(() => regionBoxes(index?.entries ?? []), [index]);
   const selected = selectedId ? (byId.get(selectedId) ?? null) : null;
   const near = useMemo(() => (selected ? neighbours(selected, byId.values()) : []), [selected, byId]);
@@ -513,7 +522,7 @@ export function App() {
     <div className={`app${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile ? "" : " no-profile"}`}>
       {/* The map (maplibre, ~1 MB) loads as its own chunk so the shell and
           data requests start while it downloads. */}
-      <Suspense fallback={<div className="map" aria-busy="true" aria-label="지도 불러오는 중" />}>
+      <Suspense fallback={<div className="map" aria-busy="true" aria-label={translate("지도 불러오는 중")} />}>
       <MapView
         basemap={basemap}
         terrain={terrain}
@@ -562,35 +571,31 @@ export function App() {
             clearExtra();
           }}
         />
-        {!selected && !feat && index && (
-          <nav className="region-chips" aria-label="지역 바로가기">
-            {switchable.length > 1 && (
-              <span className="region-seg" role="radiogroup" aria-label="지역">
-                {switchable.map((r) => (
+        {text(!selected && !feat && index && (
+          <nav className="region-chips" aria-label={translate("지역 바로가기")}>
+            {text(switchable.length > 1 && (
+              <span className="region-seg" role="radiogroup" aria-label={translate("지역")}>
+                {text(switchable.map((r) => (
                   <button key={r.id} role="radio" aria-checked={region === r.id} className={region === r.id ? "on" : ""} onClick={() => switchRegion(r.id)}>
-                    {r.name}
+                    {text(r.name)}
                   </button>
-                ))}
+                )))}
               </span>
-            )}
-            {cfg.chips.flatMap((c) => {
+            ))}
+            {text(cfg.chips.flatMap((c) => {
               if (c === "subregions")
                 return chips.map((id) => (
                   <button key={id} className="chip" onClick={() => fly(boxes.get(id)!)}>
-                    {index.regions[id] ?? id}
+                    {text(index.regions[id] ?? id)}
                   </button>
                 ));
               if (c === "tour")
                 return tour.length > 0 ? [
-                  <button key="tour" className={`chip story-chip${story === "tour" ? " on" : ""}`} aria-pressed={story === "tour"} onClick={() => (story === "tour" ? closeStory() : openStory("tour"))}>
-                    그랑 크뤼 투어
-                  </button>,
+                  <button key="tour" className={`chip story-chip${story === "tour" ? " on" : ""}`} aria-pressed={story === "tour"} onClick={() => (story === "tour" ? closeStory() : openStory("tour"))}>{translate(" 그랑 크뤼 투어 ")}</button>,
                 ] : [];
               if (c === "history")
                 return history.length > 0 ? [
-                  <button key="history" className={`chip story-chip${story === "history" ? " on" : ""}`} aria-pressed={story === "history"} onClick={() => (story === "history" ? closeStory() : openStory("history"))}>
-                    역사
-                  </button>,
+                  <button key="history" className={`chip story-chip${story === "history" ? " on" : ""}`} aria-pressed={story === "history"} onClick={() => (story === "history" ? closeStory() : openStory("history"))}>{translate(" 역사 ")}</button>,
                 ] : [];
               return CHATEAU_CLASSES.map(([k, label]) => (
                 <button
@@ -599,15 +604,15 @@ export function App() {
                   aria-pressed={chClasses.includes(k)}
                   onClick={() => setChClasses((cs) => (cs.includes(k) ? cs.filter((x) => x !== k) : [...cs, k]))}
                 >
-                  {label}
+                  {text(label)}
                 </button>
               ));
-            })}
+            }))}
           </nav>
-        )}
+        ))}
       </div>
 
-      {selected && isVillage(selected) && !villageDetail && (
+      {text(selected && isVillage(selected) && !villageDetail && (
         <VillagePanel
           entry={selected}
           collapsed={collapsed}
@@ -617,9 +622,9 @@ export function App() {
           onPickProducer={pickProducer}
           onZoom={() => fly(selected.bbox)}
         />
-      )}
+      ))}
 
-      {selected && (!isVillage(selected) || villageDetail) && (
+      {text(selected && (!isVillage(selected) || villageDetail) && (
         <PlacePanel
           entry={selected}
           neighbours={near}
@@ -641,9 +646,9 @@ export function App() {
           compareFull={compareIds.length >= MAX_COMPARE}
           onCompare={() => toggleCompare(selected.id)}
         />
-      )}
+      ))}
 
-      {featPanel && feat.kind === "lieudit" && (
+      {text(featPanel && feat.kind === "lieudit" && (
         <LieuDitPanel
           id={feat.id}
           byId={byId}
@@ -663,8 +668,8 @@ export function App() {
             ]);
           }}
         />
-      )}
-      {featPanel && bx && feat.kind === "chateau" && bx.chateaux.find((c) => c.id === feat.id) && (
+      ))}
+      {text(featPanel && bx && feat.kind === "chateau" && bx.chateaux.find((c) => c.id === feat.id) && (
         <ChateauPanel
           ch={bx.chateaux.find((c) => c.id === feat.id)!}
           bx={bx}
@@ -673,10 +678,10 @@ export function App() {
           onToggle={() => setCollapsed((c) => !c)}
           onPick={(k, id) => openFeature(k, id, true)}
           onZoom={(c) => fly(ptBox(c))}
-          wines={<PlaceWinesSection place={`chateau:${feat.id}`} title="뀌베" onPickWine={pickWine} onPickProducer={pickProducer} />}
+          wines={<PlaceWinesSection place={`chateau:${feat.id}`} title={translate("뀌베")} onPickWine={pickWine} onPickProducer={pickProducer} />}
         />
-      )}
-      {featPanel && bx && feat.kind === "bx" && bx.entries.find((x) => x.id === feat.id) && (
+      ))}
+      {text(featPanel && bx && feat.kind === "bx" && bx.entries.find((x) => x.id === feat.id) && (
         <BxPanel
           e={bx.entries.find((x) => x.id === feat.id)!}
           bx={bx}
@@ -685,11 +690,11 @@ export function App() {
           onToggle={() => setCollapsed((c) => !c)}
           onPick={(k, id) => openFeature(k, id, true)}
           onZoom={() => fly(bx.entries.find((x) => x.id === feat.id)!.bbox)}
-          wines={<PlaceWinesSection place={`bx:${feat.id}`} title="이 AOC의 뀌베" onPickWine={pickWine} onPickProducer={pickProducer} />}
+          wines={<PlaceWinesSection place={`bx:${feat.id}`} title={translate("이 AOC의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer} />}
         />
-      )}
+      ))}
 
-      {featPanel && feat.kind === "producer" && (
+      {text(featPanel && feat.kind === "producer" && (
         <ProducerPanel
           id={feat.id}
           collapsed={collapsed}
@@ -700,8 +705,8 @@ export function App() {
           onHighlight={(places, at) => highlightPlaces(places, at ? [at] : [])}
           onZoom={(c) => fly(ptBox(c))}
         />
-      )}
-      {featPanel && feat.kind === "wine" && (
+      ))}
+      {text(featPanel && feat.kind === "wine" && (
         <WinePanel
           id={feat.id}
           collapsed={collapsed}
@@ -712,14 +717,14 @@ export function App() {
           onPickPlace={openPlace}
           onLoaded={onWineLoaded}
         />
-      )}
+      ))}
 
-      {story === "tour" && !selected && !feat && (
+      {text(story === "tour" && !selected && !feat && (
         <TourCard stops={tour} index={tourIdx} onStep={stepTour} onOpen={pickId} onClose={closeStory} />
-      )}
-      {story === "history" && !selected && !feat && (
+      ))}
+      {text(story === "history" && !selected && !feat && (
         <HistoryBar events={history} index={histIdx} onStep={stepHistory} onClose={closeStory} />
-      )}
+      ))}
 
       <Drawer open={drawer} onClose={closeDrawer} built={index?.built}>
         <button
@@ -731,10 +736,8 @@ export function App() {
         >
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
             <path d="M2 16h14M4 13V8M8 13V4M12 13v-3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-          마을별 통계
-        </button>
-        {index ? (
+          </svg>{translate(" 마을별 통계 ")}</button>
+        {text(index ? (
           <Sidebar
             tree={tree}
             selected={selected}
@@ -744,8 +747,8 @@ export function App() {
             }}
           />
         ) : (
-          <p className="muted">불러오는 중…</p>
-        )}
+          <p className="muted">{translate("불러오는 중…")}</p>
+        ))}
       </Drawer>
 
       <div className="bottom-left">
@@ -759,22 +762,22 @@ export function App() {
           region={cfg}
         />
         <div className="legends">
-          {legendRows.map((row) => (
-            <ul key={row.name} className="legend" aria-label={`${row.name} 범례`}>
-              {legendRows.length > 1 && <li className="legend-title">{row.title}</li>}
-              {row.items.map(([c, l]) => (
+          {text(legendRows.map((row) => (
+            <ul key={row.name} className="legend" aria-label={translate(`${row.name} 범례`)}>
+              {text(legendRows.length > 1 && <li className="legend-title">{text(row.title)}</li>)}
+              {text(row.items.map(([c, l]) => (
                 <li key={l}>
                   <span className={`swatch${row.round ? " round" : ""}`} style={{ background: c }} />
-                  {l}
+                  {text(l)}
                 </li>
-              ))}
-              {row.note && <li className="muted">{row.note}</li>}
+              )))}
+              {text(row.note && <li className="muted">{text(row.note)}</li>)}
             </ul>
-          ))}
+          )))}
         </div>
       </div>
 
-      {profileShown && (
+      {text(profileShown && (
         <ProfilePanel
           profile={line ? profile : null}
           loading={profileState.loading}
@@ -784,9 +787,9 @@ export function App() {
           onHover={setHoverD}
           onPickId={pickId}
         />
-      )}
+      ))}
 
-      {!profileShown && (
+      {text(!profileShown && (
         <ComparePanel
           entries={compared}
           open={compareOpen && compared.length > 0}
@@ -795,10 +798,11 @@ export function App() {
           onRemove={(id) => setCompareIds((ids) => ids.filter((x) => x !== id))}
           onPickId={pickId}
         />
-      )}
+      ))}
 
-      {stats && <StatsPanel tree={tree} onClose={() => setStats(false)} onPickId={pickId} />}
+      {text(stats && <StatsPanel tree={tree} onClose={() => setStats(false)} onPickId={pickId} />)}
 
+      <LanguageSwitcher />
       <HelpMenu
         onTour={() => {
           // the tour points at the chips, which only show with nothing selected
@@ -809,9 +813,9 @@ export function App() {
           setCoach(true);
         }}
       />
-      {coach && index && !selected && !feat && <Coach onClose={() => setCoach(false)} />}
+      {text(coach && index && !selected && !feat && <Coach onClose={() => setCoach(false)} />)}
 
-      {error && <div className="error">데이터를 불러오지 못했습니다: {error}</div>}
+      {text(error && <div className="error">{translate("데이터를 불러오지 못했습니다: ")}{text(error)}</div>)}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { text, translate, useLocale } from "../locale";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Profile } from "../api";
 import { gradeColor, gradeLabel } from "../grades";
@@ -28,6 +29,7 @@ function niceStep(range: number, target: number) {
  * under each stretch as a band below: the slope's west-to-east story.
  */
 export function ProfilePanel({ profile, loading, error, hint, onClose, onHover, onPickId }: Props) {
+  useLocale();
   const box = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(640);
   const [hoverX, setHoverX] = useState<number | null>(null);
@@ -84,30 +86,29 @@ export function ProfilePanel({ profile, loading, error, hint, onClose, onHover, 
   const distinct = new Map(climats.map((s) => [s.id!, s]));
 
   return (
-    <section className="profile" aria-label="단면도">
+    <section className="profile" aria-label={translate("단면도")}>
       <header className="profile-head">
-        <h2>단면도</h2>
-        {chart && profile && (
+        <h2>{translate("단면도")}</h2>
+        {text(chart && profile && (
           <p className="muted">
-            {fmtD(profile.length)} · 고도 {Math.round(chart.lo)}–{Math.round(chart.hi)} m · 끝점 사이 평균 경사 {chart.grade.toFixed(1)}° · 클리마 {distinct.size}개
-          </p>
-        )}
-        <button className="icon-btn" onClick={onClose} aria-label="단면도 닫기">
+            {text(fmtD(profile.length))}{translate(" · 고도 ")}{text(Math.round(chart.lo))}–{text(Math.round(chart.hi))}{translate(" m · 끝점 사이 평균 경사 ")}{text(chart.grade.toFixed(1))}{translate("° · 클리마 ")}{text(distinct.size)}{translate("개 ")}</p>
+        ))}
+        <button className="icon-btn" onClick={onClose} aria-label={translate("단면도 닫기")}>
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
             <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
           </svg>
         </button>
       </header>
       <div className="profile-body" ref={box}>
-        {hint && !profile && <p className="profile-hint">{hint}</p>}
-        {loading && <p className="profile-hint">고도를 읽는 중…</p>}
-        {error && <p className="profile-hint error-text">{error}</p>}
-        {chart && profile && (
+        {text(hint && !profile && <p className="profile-hint">{text(hint)}</p>)}
+        {text(loading && <p className="profile-hint">{translate("고도를 읽는 중…")}</p>)}
+        {text(error && <p className="profile-hint error-text">{text(error)}</p>)}
+        {text(chart && profile && (
           <svg
             width={w}
             height={h}
             role="img"
-            aria-label={`고도 단면: ${Math.round(chart.first)} m에서 ${Math.round(chart.last)} m, 길이 ${fmtD(profile.length)}`}
+            aria-label={translate(`고도 단면: ${Math.round(chart.first)} m에서 ${Math.round(chart.last)} m, 길이 ${fmtD(profile.length)}`)}
             onMouseMove={(e) => {
               const x = e.clientX - e.currentTarget.getBoundingClientRect().left;
               setHoverX(x);
@@ -124,59 +125,59 @@ export function ProfilePanel({ profile, loading, error, hint, onClose, onHover, 
                 <stop offset="1" stopColor="#7a1631" stopOpacity="0.04" />
               </linearGradient>
             </defs>
-            {chart.yt.map((v) => (
+            {text(chart.yt.map((v) => (
               <g key={v}>
                 <line x1={M.left} x2={w - M.right} y1={chart.Y(v)} y2={chart.Y(v)} className="pf-grid" />
                 <text x={M.left - 6} y={chart.Y(v) + 4} textAnchor="end" className="pf-tick">
-                  {v}
+                  {text(v)}
                 </text>
               </g>
-            ))}
+            )))}
             <text x={M.left - 6} y={M.top - 3} textAnchor="end" className="pf-tick">
               m
             </text>
             <path d={chart.area} fill="url(#pf-fill)" />
             <path d={chart.line} fill="none" stroke="#7a1631" strokeWidth="2" strokeLinejoin="round" />
             {/* grade band */}
-            {profile.segments.map((s, i) => {
+            {text(profile.segments.map((s, i) => {
               const x0 = chart.X(s.from),
                 x1 = chart.X(s.to);
               const y = M.top + chart.ih + 6;
               return (
                 <g key={i} className={s.id ? "pf-seg" : ""} onClick={() => s.id && onPickId(s.id)}>
                   <rect x={x0} y={y} width={Math.max(0.5, x1 - x0)} height={BAND} fill={s.grade ? gradeColor[s.grade] : "transparent"} stroke={s.grade ? "rgba(255,255,255,.7)" : "none"} strokeWidth="0.5" />
-                  {s.name && x1 - x0 > 64 && (
+                  {text(s.name && x1 - x0 > 64 && (
                     <text x={(x0 + x1) / 2} y={y + 11.5} textAnchor="middle" className={`pf-seg-label${s.grade === "regional" || s.grade === "village" ? " dark" : ""}`}>
-                      {s.name.length * 6 > x1 - x0 ? `${s.name.slice(0, Math.floor((x1 - x0) / 6.2) - 1)}…` : s.name}
+                      {text(s.name.length * 6 > x1 - x0 ? `${s.name.slice(0, Math.floor((x1 - x0) / 6.2) - 1)}…` : s.name)}
                     </text>
-                  )}
+                  ))}
                 </g>
               );
-            })}
-            {chart.xt.map((v) => (
+            }))}
+            {text(chart.xt.map((v) => (
               <text key={v} x={chart.X(v)} y={h - 8} textAnchor="middle" className="pf-tick">
-                {fmtD(v)}
+                {text(fmtD(v))}
               </text>
-            ))}
-            {hov && hoverX != null && (
+            )))}
+            {text(hov && hoverX != null && (
               <g pointerEvents="none">
                 <line x1={chart.X(hov.p.d)} x2={chart.X(hov.p.d)} y1={M.top} y2={M.top + chart.ih + 6 + BAND} className="pf-cursor" />
                 <circle cx={chart.X(hov.p.d)} cy={chart.Y(hov.p.elev)} r="4" fill="#ffd166" stroke="#1b1215" strokeWidth="1.5" />
               </g>
-            )}
+            ))}
           </svg>
-        )}
-        {hov && hoverX != null && chart && (
+        ))}
+        {text(hov && hoverX != null && chart && (
           <div className="pf-tip" style={{ left: Math.min(Math.max(chart.X(hov.p.d), 80), w - 80) }}>
-            <b>{Math.round(hov.p.elev)} m</b> · {fmtD(hov.p.d)}
-            {hov.seg?.name && (
+            <b>{text(Math.round(hov.p.elev))} m</b> · {text(fmtD(hov.p.d))}
+            {text(hov.seg?.name && (
               <span>
-                {" "}
-                · {hov.seg.name} <span className="muted">{gradeLabel[hov.seg.grade!]}</span>
+                {text(" ")}
+                · {text(hov.seg.name)} <span className="muted">{text(gradeLabel[hov.seg.grade!])}</span>
               </span>
-            )}
+            ))}
           </div>
-        )}
+        ))}
       </div>
     </section>
   );

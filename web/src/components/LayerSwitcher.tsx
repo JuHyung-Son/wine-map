@@ -1,3 +1,4 @@
+import { text, translate, useLocale } from "../locale";
 import { useEffect, useRef, useState } from "react";
 import type { LayerToggles } from "../map/extraLayers";
 import type { RegionConfig, RegionOverlay } from "../regions";
@@ -63,6 +64,7 @@ const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
  * overlays, terrain analysis).
  */
 export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, onLayers, region }: Props) {
+  useLocale();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const other = value === "satellite" ? "plan" : "satellite";
@@ -89,33 +91,33 @@ export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, o
 
   return (
     <div className={`layers${open ? " open" : ""}`} ref={root}>
-      <button className="layer-tile" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="layer-card" aria-label="레이어" title="레이어">
+      <button className="layer-tile" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="layer-card" aria-label={translate("레이어")} title={translate("레이어")}>
         <img key={other} src={THUMB[other]} alt="" width={68} height={68} onError={retryImg} />
-        <span>레이어</span>
+        <span>{translate("레이어")}</span>
       </button>
-      {open && (
-        <div className="layer-card" id="layer-card" role="dialog" aria-label="레이어">
-          <h4>배경</h4>
-          <div className="layer-group" role="radiogroup" aria-label="배경 지도">
-            {ORDER.map((b) => (
+      {text(open && (
+        <div className="layer-card" id="layer-card" role="dialog" aria-label={translate("레이어")}>
+          <h4>{translate("배경")}</h4>
+          <div className="layer-group" role="radiogroup" aria-label={translate("배경 지도")}>
+            {text(ORDER.map((b) => (
               <button key={b} role="radio" aria-checked={value === b} className={value === b ? "on" : ""} onClick={() => onChange(b)}>
                 <img src={THUMB[b]} alt="" width={52} height={52} onError={retryImg} />
-                <span>{LABEL[b]}</span>
+                <span>{text(LABEL[b])}</span>
               </button>
-            ))}
+            )))}
           </div>
-          <h4>겹쳐 보기</h4>
+          <h4>{translate("겹쳐 보기")}</h4>
           <div className="layer-checks">
-            {overlays(region).map(([k, label, hint, off]) => (
+            {text(overlays(region).map(([k, label, hint, off]) => (
               <label key={k} className={`check${off ? " off" : ""}`}>
                 <input type="checkbox" disabled={off} checked={!off && layers[k]} onChange={(e) => onLayers({ ...layers, [k]: e.target.checked })} />
-                {label}
-                {hint && <span className="muted"> {hint}</span>}
+                {text(label)}
+                {text(hint && <span className="muted"> {text(hint)}</span>)}
               </label>
-            ))}
+            )))}
             {/* always laid out (disabled when soil is off) so the card keeps its height */}
             <label className={`slider${layers.soil ? "" : " off"}`}>
-              <span>토양 투명도</span>
+              <span>{translate("토양 투명도")}</span>
               <input
                 type="range"
                 min={0.2}
@@ -124,25 +126,25 @@ export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, o
                 value={layers.soilOpacity}
                 disabled={!layers.soil}
                 onChange={(e) => onLayers({ ...layers, soilOpacity: +e.target.value })}
-                aria-label="토양 레이어 불투명도"
+                aria-label={translate("토양 레이어 불투명도")}
               />
             </label>
           </div>
-          {region.terrain.analysis && (
+          {text(region.terrain.analysis && (
             <>
-              <h4>지형 분석</h4>
-              <div className="layer-group" role="radiogroup" aria-label="지형 분석">
-                {ANALYSIS.map(([a, label, bg]) => (
+              <h4>{translate("지형 분석")}</h4>
+              <div className="layer-group" role="radiogroup" aria-label={translate("지형 분석")}>
+                {text(ANALYSIS.map(([a, label, bg]) => (
                   <button key={a} role="radio" aria-checked={analysis === a} className={analysis === a ? "on" : ""} onClick={() => onAnalysis(a)}>
                     <i style={{ background: bg }} />
-                    <span>{label}</span>
+                    <span>{text(label)}</span>
                   </button>
-                ))}
+                )))}
               </div>
             </>
-          )}
+          ))}
         </div>
-      )}
+      ))}
     </div>
   );
 }

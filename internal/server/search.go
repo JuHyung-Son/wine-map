@@ -45,6 +45,10 @@ func (s *Server) buildSearch() {
 			}
 			n := normalize(v)
 			k.keys = append(k.keys, n)
+			// English users know Bourgogne as Burgundy; preserve the original name.
+			if strings.Contains(n, "bourgogne") {
+				k.keys = append(k.keys, strings.ReplaceAll(n, "bourgogne", "burgundy"))
+			}
 			for _, w := range strings.Fields(n) {
 				if !seen[w] {
 					seen[w] = true

@@ -1,3 +1,4 @@
+import { text, translate, useLocale } from "../locale";
 import { useEffect, useRef, useState } from "react";
 import { track } from "../analytics";
 import { api, type Grade, type LabelResult, type LabelRole, type SearchResult } from "../api";
@@ -148,47 +149,49 @@ function labelAction(l: LabelResult, onPickId: (id: string) => void, onPickExtra
 const looksLikeLabel = (q: string) => !/[\uac00-\ud7a3]/.test(q) && q.trim().split(/[\s-]+/).length >= 2;
 
 function LabelCard({ label, action, active, onHover }: { label: LabelResult; action: LabelAction | null; active: boolean; onHover: () => void }) {
+  useLocale();
   return (
     <li className={`label-card${active ? " active" : ""}`} role="option" aria-selected={active} onMouseMove={onHover}>
-      <div className="label-title">라벨 해석</div>
+      <div className="label-title">{translate("라벨 해석")}</div>
       <ol className="label-parts">
-        {label.parts.map((p, i) => (
-          <li key={i} className={`lp lp-${p.role}`} title={p.note}>
-            <span className="lp-text">{p.text}</span>
-            <span className="lp-role">{ROLE[p.role]}</span>
+        {text(label.parts.map((p, i) => (
+          <li key={i} className={`lp lp-${p.role}`} title={translate(p.note)}>
+            <span className="lp-text">{text(p.text)}</span>
+            <span className="lp-role">{text(ROLE[p.role])}</span>
           </li>
-        ))}
+        )))}
       </ol>
       <ul className="label-notes">
-        {label.notes.map((n) => (
-          <li key={n}>{n}</li>
-        ))}
-        {label.parts
+        {text(label.notes.map((n) => (
+          <li key={n}>{text(n)}</li>
+        )))}
+        {text(label.parts
           .filter((p) => p.note)
           .map((p) => (
             <li key={p.text}>
-              <b>{p.text}</b>: {p.note}
+              <b>{text(p.text)}</b>: {text(p.note)}
             </li>
-          ))}
+          )))}
       </ul>
-      {label.lieuxdits && label.lieuxdits.length > 0 && (
-        <div className="label-lieux" aria-label="이 마을 AOC의 리외디">
-          {label.lieuxdits.slice(0, 14).map((l) => l.name).join(" · ")}
-          {label.lieuxdits.length > 14 ? ` 외 ${label.lieuxdits.length - 14}개` : ""}
+      {text(label.lieuxdits && label.lieuxdits.length > 0 && (
+        <div className="label-lieux" aria-label={translate("이 마을 AOC의 리외디")}>
+          {text(label.lieuxdits.slice(0, 14).map((l) => l.name).join(" · "))}
+          {text(label.lieuxdits.length > 14 ? ` 외 ${label.lieuxdits.length - 14}개` : "")}
         </div>
-      )}
-      {action && (
+      ))}
+      {text(action && (
         <button className="label-go" onMouseDown={(e) => e.preventDefault()} onClick={action.run}>
           <span className="dot" style={{ background: action.color }} />
-          {action.text}
-          <span className="muted">{action.sub}</span>
+          {text(action.text)}
+          <span className="muted">{text(action.sub)}</span>
         </button>
-      )}
+      ))}
     </li>
   );
 }
 
 export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: Props) {
+  useLocale();
   const [q, setQ] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [label, setLabel] = useState<LabelResult | null>(null);
@@ -279,7 +282,7 @@ export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: P
   return (
     <div className={`search${showResults ? " open" : ""}`} role="search">
       <div className="search-bar">
-        <button className="icon-btn" onClick={onMenu} aria-label="탐색 메뉴 열기" title="지역·마을 탐색">
+        <button className="icon-btn" onClick={onMenu} aria-label={translate("탐색 메뉴 열기")} title={translate("지역·마을 탐색")}>
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
             <path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
@@ -288,8 +291,8 @@ export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: P
           ref={inputRef}
           type="search"
           value={q}
-          placeholder="밭·생산자·뀌베·라벨 검색"
-          aria-label="밭·생산자·뀌베 검색 또는 라벨 해석"
+          placeholder={translate("밭·생산자·뀌베·라벨 검색")}
+          aria-label={translate("밭·생산자·뀌베 검색 또는 라벨 해석")}
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={showResults}
@@ -320,10 +323,10 @@ export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: P
             }
           }}
         />
-        {q ? (
+        {text(q ? (
           <button
             className="icon-btn"
-            aria-label="검색 지우기"
+            aria-label={translate("검색 지우기")}
             onClick={() => {
               setQ("");
               onClear();
@@ -341,12 +344,12 @@ export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: P
               <path d="M11 11l4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
           </span>
-        )}
+        ))}
       </div>
-      {showResults && (
+      {text(showResults && (
         <ul id="search-results" className="results" role="listbox">
-          {label && <LabelCard label={label} action={action} active={!!action && active === 0} onHover={() => action && setActive(0)} />}
-          {list.map((r, i) => (
+          {text(label && <LabelCard label={label} action={action} active={!!action && active === 0} onHover={() => action && setActive(0)} />)}
+          {text(list.map((r, i) => (
             <li key={r.id} role="option" aria-selected={i + offset === active}>
               <button
                 className={i + offset === active ? "active" : ""}
@@ -356,15 +359,15 @@ export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: P
               >
                 <span className="dot" style={{ background: resultColor(r) }} />
                 <span className="r-name">
-                  {r.name}
-                  {r.ko && <span className="r-ko">{r.ko}</span>}
+                  {text(r.name)}
+                  {text(r.ko && <span className="r-ko">{text(r.ko)}</span>)}
                 </span>
-                <span className="r-meta">{resultMeta(r)}</span>
+                <span className="r-meta">{text(resultMeta(r))}</span>
               </button>
             </li>
-          ))}
+          )))}
         </ul>
-      )}
+      ))}
     </div>
   );
 }

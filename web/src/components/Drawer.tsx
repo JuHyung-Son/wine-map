@@ -1,3 +1,4 @@
+import { text, translate, useLocale } from "../locale";
 import { useEffect, useRef, type ReactNode } from "react";
 import { BRAND } from "../brand";
 import { Footer } from "./Footer";
@@ -11,10 +12,13 @@ interface Props {
 
 /** Slide-in navigation drawer over the map (the ≡ menu). */
 export function Drawer({ open, onClose, built, children }: Props) {
+  useLocale();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
     ref.current?.focus();
+    // Open at the library, rather than a previously scrolled region.
+    ref.current?.querySelector(".drawer-body")?.scrollTo({ top: 0 });
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -23,19 +27,19 @@ export function Drawer({ open, onClose, built, children }: Props) {
   return (
     <>
       <div className={`scrim${open ? " open" : ""}`} onClick={onClose} aria-hidden />
-      <div ref={ref} className={`drawer${open ? " open" : ""}`} role="dialog" aria-modal="true" aria-label="지역 탐색" aria-hidden={!open} tabIndex={-1} inert={!open}>
+      <div ref={ref} className={`drawer${open ? " open" : ""}`} role="dialog" aria-modal="true" aria-label={translate("지역 탐색")} aria-hidden={!open} tabIndex={-1} inert={!open}>
         <header className="drawer-head">
           <span className="brand">
             <img className="mark" src="/brand/winegis-mark.png" width="32" height="32" alt="" aria-hidden="true" />
-            {BRAND.name}
+            {text(BRAND.name)}
           </span>
-          <button className="icon-btn" onClick={onClose} aria-label="탐색 닫기">
+          <button className="icon-btn" onClick={onClose} aria-label={translate("탐색 닫기")}>
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
               <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
             </svg>
           </button>
         </header>
-        <div className="drawer-body">{children}</div>
+        <div className="drawer-body">{text(children)}</div>
         <Footer built={built} compact />
       </div>
     </>

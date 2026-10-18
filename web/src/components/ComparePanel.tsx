@@ -1,3 +1,4 @@
+import { text, translate, useLocale } from "../locale";
 import type { Entry } from "../api";
 import { gradeColor, gradeLabel } from "../grades";
 
@@ -34,6 +35,7 @@ const ROWS: Row[] = [
 ];
 
 function Arrow({ deg }: { deg: number }) {
+  useLocale();
   if (deg < 0) return null;
   // downslope direction: the way the slope faces
   return (
@@ -45,31 +47,31 @@ function Arrow({ deg }: { deg: number }) {
 
 /** Compare tray (chips) and the side-by-side table it opens. */
 export function ComparePanel({ entries, open, onOpen, onClose, onRemove, onPickId }: Props) {
+  useLocale();
   if (entries.length === 0) return null;
   if (!open) {
     return (
-      <div className="compare-tray" role="region" aria-label="비교 목록">
-        {entries.map((e) => (
+      <div className="compare-tray" role="region" aria-label={translate("비교 목록")}>
+        {text(entries.map((e) => (
           <span key={e.id} className="tray-chip">
             <span className="dot" style={{ background: gradeColor[e.grade] }} />
-            {e.name}
-            <button onClick={() => onRemove(e.id)} aria-label={`${e.name} 비교에서 빼기`}>
+            {text(e.name)}
+            <button onClick={() => onRemove(e.id)} aria-label={translate(`${e.name} 비교에서 빼기`)}>
               ×
             </button>
           </span>
-        ))}
-        <button className="tray-go" onClick={onOpen} disabled={entries.length < 2} title={entries.length < 2 ? "클리마를 하나 더 고르세요" : undefined}>
-          비교하기 {entries.length}/{MAX_COMPARE}
+        )))}
+        <button className="tray-go" onClick={onOpen} disabled={entries.length < 2} title={translate(entries.length < 2 ? "클리마를 하나 더 고르세요" : undefined)}>{translate(" 비교하기 ")}{text(entries.length)}/{text(MAX_COMPARE)}
         </button>
       </div>
     );
   }
   const max = (r: Row) => Math.max(...entries.map((e) => r.num!(e)), 1e-9);
   return (
-    <section className="compare" role="dialog" aria-label="클리마 비교">
+    <section className="compare" role="dialog" aria-label={translate("클리마 비교")}>
       <header className="compare-head">
-        <h2>클리마 비교</h2>
-        <button className="icon-btn" onClick={onClose} aria-label="비교 닫기">
+        <h2>{translate("클리마 비교")}</h2>
+        <button className="icon-btn" onClick={onClose} aria-label={translate("비교 닫기")}>
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
             <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
           </svg>
@@ -80,39 +82,39 @@ export function ComparePanel({ entries, open, onOpen, onClose, onRemove, onPickI
           <thead>
             <tr>
               <th scope="col" />
-              {entries.map((e) => (
+              {text(entries.map((e) => (
                 <th key={e.id} scope="col">
                   <button className="link" onClick={() => onPickId(e.id)}>
-                    <span className="dot" style={{ background: gradeColor[e.grade] }} /> {e.name}
+                    <span className="dot" style={{ background: gradeColor[e.grade] }} /> {text(e.name)}
                   </button>
-                  {e.ko && <div className="muted">{e.ko}</div>}
-                  <button className="mini-x" onClick={() => onRemove(e.id)} aria-label={`${e.name} 비교에서 빼기`}>
+                  {text(e.ko && <div className="muted">{text(e.ko)}</div>)}
+                  <button className="mini-x" onClick={() => onRemove(e.id)} aria-label={translate(`${e.name} 비교에서 빼기`)}>
                     ×
                   </button>
                 </th>
-              ))}
+              )))}
             </tr>
           </thead>
           <tbody>
-            {ROWS.map((r) => (
+            {text(ROWS.map((r) => (
               <tr key={r.label}>
-                <th scope="row">{r.label}</th>
-                {entries.map((e) => (
+                <th scope="row">{text(r.label)}</th>
+                {text(entries.map((e) => (
                   <td key={e.id}>
-                    {r.value(e)}
-                    {r.label === "향" && <Arrow deg={e.aspect} />}
-                    {r.num && e.elev_max > 0 && (
+                    {text(r.value(e))}
+                    {text(r.label === "향" && <Arrow deg={e.aspect} />)}
+                    {text(r.num && e.elev_max > 0 && (
                       <span className="cbar" aria-hidden>
                         <span style={{ width: `${(r.num(e) / max(r)) * 100}%`, background: gradeColor[e.grade] }} />
                       </span>
-                    )}
+                    ))}
                   </td>
-                ))}
+                )))}
               </tr>
-            ))}
+            )))}
           </tbody>
         </table>
-        <p className="muted compare-note">고도·경사·향은 RGE ALTI 5 m 격자로 클리마 안을 계산한 값입니다. 면적은 INAO 구역 기준입니다.</p>
+        <p className="muted compare-note">{translate("고도·경사·향은 RGE ALTI 5 m 격자로 클리마 안을 계산한 값입니다. 면적은 INAO 구역 기준입니다.")}</p>
       </div>
     </section>
   );

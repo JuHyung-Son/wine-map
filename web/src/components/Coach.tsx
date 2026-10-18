@@ -1,3 +1,4 @@
+import { text, translate, useLocale } from "../locale";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BRAND } from "../brand";
 import { track } from "../analytics";
@@ -73,6 +74,7 @@ const PAD = 6;
 
 /** Spotlight tour over the live UI. Esc or 건너뛰기 ends it at any step. */
 export function Coach({ onClose }: Props) {
+  useLocale();
   const [i, setI] = useState(0);
   const [rect, setRect] = useState<Rect | null>(null);
   const tip = useRef<HTMLDivElement>(null);
@@ -138,11 +140,11 @@ export function Coach({ onClose }: Props) {
 
   return (
     <div className="coach" role="presentation">
-      {rect ? (
+      {text(rect ? (
         <div className="coach-hole" style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h }} aria-hidden />
       ) : (
         <div className="coach-dim" aria-hidden />
-      )}
+      ))}
       <div
         ref={tip}
         className={`coach-tip${pos ? "" : " centred"}`}
@@ -153,26 +155,24 @@ export function Coach({ onClose }: Props) {
         aria-describedby="coach-body"
         tabIndex={-1}
       >
-        {i > 0 && (
+        {text(i > 0 && (
           <p className="coach-count">
-            {i} / {STEPS.length - 1}
+            {text(i)} / {text(STEPS.length - 1)}
           </p>
-        )}
-        <h2 id="coach-title">{step.title}</h2>
-        <p id="coach-body">{step.body}</p>
-        {i === 0 && <p className="muted">언제든 오른쪽 위 ? 버튼에서 다시 볼 수 있습니다.</p>}
+        ))}
+        <h2 id="coach-title">{text(step.title)}</h2>
+        <p id="coach-body">{text(step.body)}</p>
+        {text(i === 0 && <p className="muted">{translate("언제든 오른쪽 위 ? 버튼에서 다시 볼 수 있습니다.")}</p>)}
         <div className="coach-actions">
           <button className="btn" onClick={finish}>
-            {last ? "닫기" : "건너뛰기"}
+            {text(last ? "닫기" : "건너뛰기")}
           </button>
           <span>
-            {i > 0 && (
-              <button className="btn" onClick={() => setI(i - 1)}>
-                이전
-              </button>
-            )}
+            {text(i > 0 && (
+              <button className="btn" onClick={() => setI(i - 1)}>{translate(" 이전 ")}</button>
+            ))}
             <button className="btn primary" onClick={() => (last ? finish() : setI(i + 1))}>
-              {i === 0 ? "안내 시작" : last ? "시작하기" : "다음"}
+              {text(i === 0 ? "안내 시작" : last ? "시작하기" : "다음")}
             </button>
           </span>
         </div>

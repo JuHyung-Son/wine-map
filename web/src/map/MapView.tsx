@@ -1,3 +1,4 @@
+import { translate, useLocale } from "../locale";
 import { useEffect, useRef } from "react";
 import * as maplibregl from "maplibre-gl";
 import type { Map as MLMap, StyleSpecification } from "maplibre-gl";
@@ -85,7 +86,7 @@ class ProfileControl implements maplibregl.IControl {
     this.set(false);
   }
   set(on: boolean) {
-    this.button.title = on ? "단면도 그리기 취소 (Esc)" : "단면도: 지도에 선을 그어 고도와 등급 보기";
+    this.button.title = translate(on ? "단면도 그리기 취소 (Esc)" : "단면도: 지도에 선을 그어 고도와 등급 보기");
     this.button.setAttribute("aria-label", this.button.title);
     this.button.setAttribute("aria-pressed", String(on));
   }
@@ -110,7 +111,7 @@ class TerrainControl implements maplibregl.IControl {
   }
   set(on: boolean) {
     this.button.textContent = on ? "2D" : "3D";
-    this.button.title = on ? "평면으로 보기" : "3D 지형 (경사면을 동쪽에서 바라봄)";
+    this.button.title = translate(on ? "평면으로 보기" : "3D 지형 (경사면을 동쪽에서 바라봄)");
     this.button.setAttribute("aria-label", this.button.title);
     this.button.setAttribute("aria-pressed", String(on));
   }
@@ -151,6 +152,7 @@ function setFillState(map: maplibregl.Map, key: "hover" | "selected", from: stri
 }
 
 export function MapView(props: Props) {
+  const locale = useLocale();
   const { basemap, terrain, selected, focus, analysis, compare, profile, drawing, regions } = props;
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
@@ -291,7 +293,7 @@ export function MapView(props: Props) {
         map.getCanvas().style.cursor = h ? "pointer" : "";
         setHover(h?.kind === "climat" ? h.id : null);
         const text = [h?.name, soilAt(e.point)].filter(Boolean).join("\n");
-        if (text) popup.setLngLat(e.lngLat).setText(text).addTo(map);
+        if (text) popup.setLngLat(e.lngLat).setText(translate(text)).addTo(map);
         else popup.remove();
       });
     });
@@ -343,6 +345,19 @@ export function MapView(props: Props) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [basemap]);
+
+  // MapLibre owns these DOM controls; update their labels without recreating
+  // the map or moving the camera when the language changes.
+  useEffect(() => {
+    terrainCtl.current?.set(terrain);
+    profileCtl.current?.set(drawing);
+    const labels: [string, string][] = [["zoom-in", "확대"], ["zoom-out", "축소"], ["compass", "북쪽으로"], ["attrib-button", "데이터 출처"]];
+    for (const [cls, label] of labels) {
+      const button = container.current?.querySelector<HTMLButtonElement>(`.maplibregl-ctrl-${cls}`);
+      if (button) { button.title = translate(label); button.setAttribute("aria-label", translate(label)); }
+    }
+    resetHover.current();
+  }, [locale, terrain, drawing]);
 
   // 3D terrain on/off with a camera move that shows the slopes.
   const appliedTerrain = useRef(false);
@@ -479,5 +494,5 @@ export function MapView(props: Props) {
     else map.flyTo({ ...cam, ...tilt, duration: 1700, curve: 1.35, essential: true });
   }, [focus]);
 
-  return <div ref={container} className="map" role="application" aria-label="부르고뉴 클리마 지도" />;
+  return <div ref={container} className="map" role="application" aria-label={translate("부르고뉴 클리마 지도")} />;
 }

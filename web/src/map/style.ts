@@ -193,7 +193,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
       maxzoom: 14,
       bounds: DATA_BOUNDS,
       attribution:
-        '<a href="https://www.inao.gouv.fr/" target="_blank" rel="noopener noreferrer">INAO</a> délimitation parcellaire (참고용)',
+        '<a href="https://www.inao.gouv.fr/" target="_blank" rel="noopener noreferrer">INAO</a> délimitation parcellaire (reference only)',
     },
     // separate DEM sources for terrain and hillshade, as MapLibre recommends
     terrain: dem(),

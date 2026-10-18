@@ -1,3 +1,4 @@
+import { text, translate, useLocale } from "../locale";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Entry } from "../api";
 import { gradeColor, gradeLabel } from "../grades";
@@ -10,10 +11,12 @@ interface Props {
 }
 
 function Dot({ e }: { e: Entry }) {
-  return <span className="dot" style={{ background: gradeColor[e.grade] }} title={gradeLabel[e.grade]} />;
+  useLocale();
+  return <span className="dot" style={{ background: gradeColor[e.grade] }} title={translate(gradeLabel[e.grade])} />;
 }
 
 function Item({ e, label, selected, onPick }: { e: Entry; label?: string; selected: boolean; onPick: (e: Entry) => void }) {
+  useLocale();
   const ref = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (selected) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -22,46 +25,48 @@ function Item({ e, label, selected, onPick }: { e: Entry; label?: string; select
     <li>
       <button ref={ref} className={`item${selected ? " selected" : ""}`} onClick={() => onPick(e)} aria-current={selected || undefined}>
         <Dot e={e} />
-        <span>{label ?? e.name}</span>
+        <span>{text(label ?? e.name)}</span>
       </button>
     </li>
   );
 }
 
 function Village({ v, open, toggle, selected, onPick }: { v: VillageNode; open: boolean; toggle: () => void; selected: Entry | null; onPick: (e: Entry) => void }) {
+  useLocale();
   const count = v.grands.length + v.premiers.length;
   return (
     <li className="village">
       <div className="village-row">
-        <button className="twisty" onClick={toggle} aria-expanded={open} aria-label={`${v.name} 펼치기`} disabled={count === 0}>
-          {count > 0 ? (open ? "▾" : "▸") : "·"}
+        <button className="twisty" onClick={toggle} aria-expanded={open} aria-label={translate(`${v.name} 펼치기`)} disabled={count === 0}>
+          {text(count > 0 ? (open ? "▾" : "▸") : "·")}
         </button>
-        {v.entry ? (
+        {text(v.entry ? (
           <button className={`item village-name${selected?.id === v.entry.id ? " selected" : ""}`} onClick={() => onPick(v.entry!)}>
             <Dot e={v.entry} />
-            <span>{v.name}</span>
+            <span>{text(v.name)}</span>
           </button>
         ) : (
-          <span className="village-name">{v.name}</span>
-        )}
-        {count > 0 && <span className="count">{count}</span>}
+          <span className="village-name">{text(v.name)}</span>
+        ))}
+        {text(count > 0 && <span className="count">{text(count)}</span>)}
       </div>
-      {open && (
+      {text(open && (
         <ul className="children">
-          {v.grands.map((g) => (
+          {text(v.grands.map((g) => (
             <Item key={g.id} e={g} selected={selected?.id === g.id} onPick={onPick} />
-          ))}
-          {v.premierArea && <Item e={v.premierArea} label="1er Cru 전체 구역" selected={selected?.id === v.premierArea.id} onPick={onPick} />}
-          {v.premiers.map((p) => (
+          )))}
+          {text(v.premierArea && <Item e={v.premierArea} label={translate("1er Cru 전체 구역")} selected={selected?.id === v.premierArea.id} onPick={onPick} />)}
+          {text(v.premiers.map((p) => (
             <Item key={p.id} e={p} selected={selected?.id === p.id} onPick={onPick} />
-          ))}
+          )))}
         </ul>
-      )}
+      ))}
     </li>
   );
 }
 
 export function Sidebar({ tree, selected, onPick }: Props) {
+  useLocale();
   const [openRegions, setOpenRegions] = useState<Set<string>>(() => new Set(["cote-nuits"]));
   const [openVillages, setOpenVillages] = useState<Set<string>>(() => new Set());
 
@@ -92,19 +97,19 @@ export function Sidebar({ tree, selected, onPick }: Props) {
   };
 
   return (
-    <nav className="sidebar" aria-label="지역 탐색">
+    <nav className="sidebar" aria-label={translate("지역 탐색")}>
       <ul className="regions">
-        {tree.map((r) => {
+        {text(tree.map((r) => {
           const open = openRegions.has(r.id);
           return (
             <li key={r.id} className="region">
               <button className="region-name" onClick={() => setOpenRegions((s) => flip(s, r.id))} aria-expanded={open}>
-                <span className="twisty-static">{open ? "▾" : "▸"}</span>
-                {r.name}
+                <span className="twisty-static">{text(open ? "▾" : "▸")}</span>
+                {text(r.name)}
               </button>
-              {open && (
+              {text(open && (
                 <ul className="villages">
-                  {r.villages.map((v) => (
+                  {text(r.villages.map((v) => (
                     <Village
                       key={v.name}
                       v={v}
@@ -113,22 +118,22 @@ export function Sidebar({ tree, selected, onPick }: Props) {
                       selected={selected}
                       onPick={onPick}
                     />
-                  ))}
-                  {r.regional.length > 0 && (
+                  )))}
+                  {text(r.regional.length > 0 && (
                     <li className="regional-group">
-                      <div className="group-title">레지오날</div>
+                      <div className="group-title">{translate("레지오날")}</div>
                       <ul className="children">
-                        {r.regional.map((e) => (
+                        {text(r.regional.map((e) => (
                           <Item key={e.id} e={e} selected={selected?.id === e.id} onPick={onPick} />
-                        ))}
+                        )))}
                       </ul>
                     </li>
-                  )}
+                  ))}
                 </ul>
-              )}
+              ))}
             </li>
           );
-        })}
+        }))}
       </ul>
     </nav>
   );

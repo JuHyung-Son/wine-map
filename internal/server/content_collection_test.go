@@ -61,3 +61,16 @@ func TestBlanchotLabelAlias(t *testing.T) {
 		}
 	}
 }
+
+func TestEnglishAppellationSearch(t *testing.T) {
+	s := openContent(t)
+	for _, query := range []string{"Burgundy", "Burgundy Hautes Cotes de Nuits"} {
+		results := s.Search(query, 12)
+		if len(results) == 0 {
+			t.Fatalf("no result for %q", query)
+		}
+		if query != "Burgundy" && results[0].ID != "bourgogne-hautes-cotes-de-nuits" {
+			t.Errorf("English alias: %+v", results[0])
+		}
+	}
+}
