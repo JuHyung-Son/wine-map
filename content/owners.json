@@ -766,18 +766,18 @@
  },
  {
   "climat_id": "chablis-grand-cru-grenouilles",
-  "monopole": false,
-  "owner": "La Chablisienne (Château Grenouilles) dominant",
+  "monopole": null,
+  "owner": "La Chablisienne (Château Grenouilles)",
   "owners_count": null,
-  "owners_note": "'virtual monopoly' of La Chablisienne (en.wikipedia) but other growers also hold parcels",
+  "owners_note": "공식 사이트는 Château Grenouilles의 7.2 ha 보유를 설명한다. 클리마 전체 소유자 수는 확인되지 않았다.",
   "sources": [
    {
-    "url": "https://en.wikipedia.org/wiki/La_Chablisienne",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://chablisienne.com/chateau-grenouilles.html",
+    "type": "domaine",
+    "accessed": "2026-10-18"
    }
   ],
-  "doubt": "not a true monopole; owner count unverified"
+  "doubt": "공식 자료만으로 클리마 전체의 단독 소유 여부와 소유자 수를 확정하지 않음."
  },
  {
   "climat_id": "pommard-premier-cru-clos-des-epeneaux",
@@ -884,20 +884,15 @@
   "monopole": true,
   "owner": "Domaine Marquis d'Angerville",
   "owners_count": 1,
-  "owners_note": "monopole",
+  "owners_note": "공식 사이트에서 Clos des Ducs의 단독 소유를 확인.",
   "sources": [
    {
-    "url": "https://denverwinemerchant.com/products/domaine-marquis-d-angerville-volnay-1er-cru-clos-des-ducs-2024",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://www.special-wine.com/en/106_domaine-marquis-d-angerville",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://www.domainedangerville.fr/",
+    "type": "domaine",
+    "accessed": "2026-10-18"
    }
   ],
-  "doubt": "domaine site not checked"
+  "doubt": null
  },
  {
   "climat_id": "volnay-premier-cru-clos-de-la-bousse-d-or",
@@ -1132,5 +1127,50 @@
    }
   ],
   "doubt": "single retail source"
+ },
+ {
+  "climat_id": "mercurey-premier-cru-clos-des-myglands",
+  "monopole": true,
+  "owner": "Domaine Faiveley",
+  "owners_count": 1,
+  "owners_note": "생산자 공식 와인 소개에 Monopole로 명시.",
+  "sources": [
+   {
+    "url": "https://domaine-faiveley.com/en/wine-detail/mercurey-clos-des-myglands-premier-cru/",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "climat_id": "nuits-saint-georges-premier-cru-clos-des-porrets-saint-georges",
+  "monopole": true,
+  "owner": "Domaine Henri Gouges",
+  "owners_count": 1,
+  "owners_note": "생산자 공식 설명에서 모노폴 확인.",
+  "sources": [
+   {
+    "url": "https://www.gouges.com/portfolio-item/clos-des-porrets-saint-georges/",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ],
+  "doubt": null
+ },
+ {
+  "climat_id": "pouilly-fuisse-premier-cru-le-clos",
+  "monopole": true,
+  "owner": "Château de Fuissé",
+  "owners_count": 1,
+  "owners_note": "생산자 공식 설명에서 모노폴 확인.",
+  "sources": [
+   {
+    "url": "https://chateau-fuisse.fr/nos-vins/",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ],
+  "doubt": null
  }
 ]

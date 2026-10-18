@@ -117,7 +117,10 @@
         "appellation": "climat:gevrey-chambertin",
         "monopole": true,
         "source_url": "https://www.domaine-rousseau.com/",
-        "note": "Village-level clos; no climat_index entry."
+        "note": "Village-level clos; no climat_index entry.",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "armand-rousseau-gevrey-chambertin-village",
@@ -125,7 +128,10 @@
         "colour": "rouge",
         "appellation": "climat:gevrey-chambertin",
         "source_url": "https://www.domaine-rousseau.com/",
-        "note": "components not published"
+        "note": "components not published",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "armand-rousseau-gevrey-chambertin-1er-cru-lavaux-saint-jacques",
@@ -133,14 +139,20 @@
         "colour": "rouge",
         "appellation": "climat:gevrey-chambertin-premier-cru-lavaut-saint-jacques",
         "source_url": "https://www.domaine-rousseau.com/",
-        "note": "Index spelling 'Lavaut'."
+        "note": "Index spelling 'Lavaut'.",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "armand-rousseau-gevrey-chambertin-1er-cru-les-cazetiers",
         "name": "Gevrey Chambertin 1er Cru Les Cazetiers",
         "colour": "rouge",
         "appellation": "climat:gevrey-chambertin-premier-cru-les-cazetiers",
-        "source_url": "https://www.domaine-rousseau.com/"
+        "source_url": "https://www.domaine-rousseau.com/",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "armand-rousseau-charmes-chambertin-grand-cru",
@@ -152,21 +164,30 @@
           "climat:mazoyeres-chambertin"
         ],
         "source_url": "https://www.domaine-rousseau.com/",
-        "note": "Site: two Charmes parcels plus one Mazoyères parcel, sold as Charmes-Chambertin."
+        "note": "Site: two Charmes parcels plus one Mazoyères parcel, sold as Charmes-Chambertin.",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "armand-rousseau-mazy-chambertin-grand-cru",
         "name": "Mazy-Chambertin Grand Cru",
         "colour": "rouge",
         "appellation": "climat:mazis-chambertin",
-        "source_url": "https://www.domaine-rousseau.com/"
+        "source_url": "https://www.domaine-rousseau.com/",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "armand-rousseau-clos-de-la-roche-grand-cru",
         "name": "Clos de la Roche Grand Cru",
         "colour": "rouge",
         "appellation": "climat:clos-de-la-roche",
-        "source_url": "https://www.domaine-rousseau.com/"
+        "source_url": "https://www.domaine-rousseau.com/",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "armand-rousseau-ruchottes-chambertin-grand-cru-clos-des-ruchottes-monopole",
@@ -174,28 +195,40 @@
         "colour": "rouge",
         "appellation": "climat:ruchottes-chambertin",
         "monopole": true,
-        "source_url": "https://www.domaine-rousseau.com/"
+        "source_url": "https://www.domaine-rousseau.com/",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "armand-rousseau-gevrey-chambertin-1er-cru-clos-saint-jacques",
         "name": "Gevrey Chambertin 1er Cru Clos Saint-Jacques",
         "colour": "rouge",
         "appellation": "climat:gevrey-chambertin-premier-cru-clos-saint-jacques",
-        "source_url": "https://www.domaine-rousseau.com/"
+        "source_url": "https://www.domaine-rousseau.com/",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "armand-rousseau-chambertin-clos-de-beze-grand-cru",
         "name": "Chambertin Clos de Bèze Grand Cru",
         "colour": "rouge",
         "appellation": "climat:chambertin-clos-de-beze",
-        "source_url": "https://www.domaine-rousseau.com/"
+        "source_url": "https://www.domaine-rousseau.com/",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "armand-rousseau-chambertin-grand-cru",
         "name": "Chambertin Grand Cru",
         "colour": "rouge",
         "appellation": "climat:chambertin",
-        "source_url": "https://www.domaine-rousseau.com/"
+        "source_url": "https://www.domaine-rousseau.com/",
+        "grapes": [
+          "Pinot Noir"
+        ]
       }
     ]
   },
@@ -223,14 +256,20 @@
         "name": "Charmes-Chambertin Grand Cru",
         "colour": "rouge",
         "appellation": "climat:charmes-chambertin",
-        "source_url": "https://www.roumier.com/fr_FR/vin/charmes-chambertin-grand-cru"
+        "source_url": "https://www.roumier.com/fr_FR/vin/charmes-chambertin-grand-cru",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "georges-roumier-chambolle-musigny-1er-cru-les-amoureuses",
         "name": "Chambolle-Musigny 1er Cru « Les Amoureuses »",
         "colour": "rouge",
         "appellation": "climat:chambolle-musigny-premier-cru-les-amoureuses",
-        "source_url": "https://www.roumier.com/fr_FR/vin/chambolle-musigny-1er-cru-les-amoureuses"
+        "source_url": "https://www.roumier.com/fr_FR/vin/chambolle-musigny-1er-cru-les-amoureuses",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "georges-roumier-chambolle-musigny-les-combottes-premier-cru",
@@ -238,7 +277,10 @@
         "colour": "rouge",
         "appellation": "climat:chambolle-musigny-premier-cru-les-combottes",
         "source_url": "https://www.roumier.com/fr_FR/vin/chambolle-musigny-les-combottes",
-        "note": "Index also has 'aux-combottes'; chose 'les-combottes' per label."
+        "note": "Index also has 'aux-combottes'; chose 'les-combottes' per label.",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "georges-roumier-bourgogne",
@@ -246,7 +288,10 @@
         "colour": "rouge",
         "appellation": "climat:bourgogne",
         "source_url": "https://www.roumier.com/fr_FR/vin/bourgogne",
-        "note": "Two parcels below the Chambolle-Musigny AOC; components not published."
+        "note": "Two parcels below the Chambolle-Musigny AOC; components not published.",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "georges-roumier-morey-saint-denis-clos-de-la-bussiere-premier-cru",
@@ -255,7 +300,10 @@
         "appellation": "climat:morey-saint-denis-premier-cru-la-bussiere",
         "monopole": true,
         "source_url": "https://www.roumier.com/fr_FR/vin/morey-saint-denis-clos-de-la-bussiere",
-        "note": "Index entry named 'La Bussière'."
+        "note": "Index entry named 'La Bussière'.",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "georges-roumier-chambolle-musigny",
@@ -263,7 +311,10 @@
         "colour": "rouge",
         "appellation": "climat:chambolle-musigny",
         "source_url": "https://www.roumier.com/fr_FR/vin/chambolle-musigny",
-        "note": "components not published (site: numerous parcels)"
+        "note": "components not published (site: numerous parcels)",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "georges-roumier-chambolle-musigny-les-cras-premier-cru",
@@ -271,35 +322,50 @@
         "colour": "rouge",
         "appellation": "climat:chambolle-musigny-premier-cru-les-cras",
         "source_url": "https://www.roumier.com/fr_FR/vin/chambolle-musigny-1er-cru-les-cras",
-        "note": "Wine list says 'Régional' but wine page says Premier Cru."
+        "note": "Wine list says 'Régional' but wine page says Premier Cru.",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "georges-roumier-corton-charlemagne-grand-cru",
         "name": "Corton-Charlemagne Grand Cru",
         "colour": "blanc",
         "appellation": "climat:corton-charlemagne",
-        "source_url": "https://www.roumier.com/fr_FR/vin/corton-charlemagne"
+        "source_url": "https://www.roumier.com/fr_FR/vin/corton-charlemagne",
+        "grapes": [
+          "Chardonnay"
+        ]
       },
       {
         "id": "georges-roumier-ruchottes-chambertin-grand-cru",
         "name": "Ruchottes-Chambertin Grand Cru",
         "colour": "rouge",
         "appellation": "climat:ruchottes-chambertin",
-        "source_url": "https://www.roumier.com/fr_FR/vin/ruchottes-chambertin"
+        "source_url": "https://www.roumier.com/fr_FR/vin/ruchottes-chambertin",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "georges-roumier-musigny-grand-cru",
         "name": "Musigny Grand Cru",
         "colour": "rouge",
         "appellation": "climat:musigny",
-        "source_url": "https://www.roumier.com/fr_FR/vin/musigny"
+        "source_url": "https://www.roumier.com/fr_FR/vin/musigny",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "georges-roumier-bonnes-mares-grand-cru",
         "name": "Bonnes-Mares Grand Cru",
         "colour": "rouge",
         "appellation": "climat:bonnes-mares",
-        "source_url": "https://www.roumier.com/fr_FR/vin/bonnes-mares"
+        "source_url": "https://www.roumier.com/fr_FR/vin/bonnes-mares",
+        "grapes": [
+          "Pinot Noir"
+        ]
       }
     ]
   },
@@ -536,8 +602,8 @@
   {
     "id": "domaine-joseph-drouhin",
     "region": "burgundy",
-    "kind": "domaine",
-    "name": "Domaine Joseph Drouhin",
+    "kind": "maison",
+    "name": "Joseph Drouhin",
     "village": "Beaune",
     "site": "https://www.drouhin.com/",
     "sources": [
@@ -558,70 +624,100 @@
         "name": "Beaune Premier Cru Clos des Mouches blanc",
         "colour": "blanc",
         "appellation": "climat:beaune-premier-cru-le-clos-des-mouches",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-clos-des-mouches-premier-cru-blanc/2024"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-clos-des-mouches-premier-cru-blanc/2024",
+        "grapes": [
+          "Chardonnay"
+        ]
       },
       {
         "id": "joseph-drouhin-beaune-premier-cru-clos-des-mouches-rouge",
         "name": "Beaune Premier Cru Clos des Mouches rouge",
         "colour": "rouge",
         "appellation": "climat:beaune-premier-cru-le-clos-des-mouches",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-clos-des-mouches-premier-cru-rouge/2024"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-clos-des-mouches-premier-cru-rouge/2024",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-beaune-premier-cru-epenotes",
         "name": "Beaune Premier Cru Epenotes",
         "colour": "rouge",
         "appellation": "climat:beaune-premier-cru-les-epenotes",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-premier-cru-epenotes/2015"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-premier-cru-epenotes/2015",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-beaune-premier-cru-greves",
         "name": "Beaune Premier Cru Grèves",
         "colour": "rouge",
         "appellation": "climat:beaune-premier-cru-les-greves",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-premier-cru-greves/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-premier-cru-greves/2023",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-beaune-premier-cru-sizies",
         "name": "Beaune Premier Cru Sizies",
         "colour": "rouge",
         "appellation": "climat:beaune-premier-cru-les-sizies",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-premier-cru-sizies/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-premier-cru-sizies/2023",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-bonnes-mares-grand-cru",
         "name": "Bonnes Mares Grand Cru",
         "colour": "rouge",
         "appellation": "climat:bonnes-mares",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/bonnes-mares-grand-cru/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/bonnes-mares-grand-cru/2023",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-chablis-grand-cru-bougros",
         "name": "Chablis Grand Cru Bougros",
         "colour": "blanc",
         "appellation": "climat:chablis-grand-cru-bougros",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-grand-cru-bougros/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-grand-cru-bougros/2023",
+        "grapes": [
+          "Chardonnay"
+        ]
       },
       {
         "id": "joseph-drouhin-chablis-grand-cru-les-clos",
         "name": "Chablis Grand Cru Les Clos",
         "colour": "blanc",
         "appellation": "climat:chablis-grand-cru-les-clos",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-grand-cru-les-clos/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-grand-cru-les-clos/2023",
+        "grapes": [
+          "Chardonnay"
+        ]
       },
       {
         "id": "joseph-drouhin-chablis-grand-cru-vaudesir",
         "name": "Chablis Grand Cru Vaudésir",
         "colour": "blanc",
         "appellation": "climat:chablis-grand-cru-vaudesir",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-grand-cru-vaudesir/2024"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-grand-cru-vaudesir/2024",
+        "grapes": [
+          "Chardonnay"
+        ]
       },
       {
         "id": "joseph-drouhin-chablis-premier-cru-montmains",
         "name": "Chablis Premier Cru Montmains",
         "colour": "blanc",
         "appellation": "climat:chablis-premier-cru-montmains",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-premier-cru-montmains/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-premier-cru-montmains/2023",
+        "grapes": [
+          "Chardonnay"
+        ]
       },
       {
         "id": "joseph-drouhin-chablis-premier-cru-secher",
@@ -629,7 +725,10 @@
         "colour": "blanc",
         "appellation": "climat:chablis-premier-cru-vaillons",
         "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-premier-cru-secher/2019",
-        "note": "Sécher는 Vaillons에 속한 클리마"
+        "note": "Sécher는 Vaillons에 속한 클리마",
+        "grapes": [
+          "Chardonnay"
+        ]
       },
       {
         "id": "joseph-drouhin-chablis-reserve-de-vaudon",
@@ -637,56 +736,80 @@
         "colour": "blanc",
         "appellation": "climat:chablis",
         "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-r%C3%A9serve-de-vaudon/2023",
-        "note": "components not published"
+        "note": "components not published",
+        "grapes": [
+          "Chardonnay"
+        ]
       },
       {
         "id": "joseph-drouhin-chambolle-musigny-premier-cru-amoureuses",
         "name": "Chambolle-Musigny Premier Cru Amoureuses",
         "colour": "rouge",
         "appellation": "climat:chambolle-musigny-premier-cru-les-amoureuses",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/chambolle-musigny-premier-cru-amoureuses/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/chambolle-musigny-premier-cru-amoureuses/2023",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-chambolle-musigny-premier-cru-baudes",
         "name": "Chambolle-Musigny Premier Cru Baudes",
         "colour": "rouge",
         "appellation": "climat:chambolle-musigny-premier-cru-les-baudes",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/chambolle-musigny-premier-cru-baudes/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/chambolle-musigny-premier-cru-baudes/2023",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-corton-bressandes-grand-cru",
         "name": "Corton-Bressandes Grand Cru",
         "colour": "rouge",
         "appellation": "climat:corton-les-bressandes",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/corton-bressandes-grand-cru/2017"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/corton-bressandes-grand-cru/2017",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-corton-charlemagne-grand-cru-domaine",
         "name": "Corton-Charlemagne Grand Cru Domaine",
         "colour": "blanc",
         "appellation": "climat:corton-charlemagne",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/corton-charlemagne-grand-cru-domaine/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/corton-charlemagne-grand-cru-domaine/2023",
+        "grapes": [
+          "Chardonnay"
+        ]
       },
       {
         "id": "joseph-drouhin-echezeaux-grand-cru",
         "name": "Echezeaux Grand Cru",
         "colour": "rouge",
         "appellation": "climat:echezeaux",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/echezeaux-grand-cru/2022"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/echezeaux-grand-cru/2022",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-grands-echezeaux-grand-cru",
         "name": "Grands-Echezeaux Grand Cru",
         "colour": "rouge",
         "appellation": "climat:grands-echezeaux",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/grands-echezeaux-grand-cru/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/grands-echezeaux-grand-cru/2023",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-griotte-chambertin-grand-cru",
         "name": "Griotte-Chambertin Grand Cru",
         "colour": "rouge",
         "appellation": "climat:griotte-chambertin",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/griotte-chambertin-grand-cru/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/griotte-chambertin-grand-cru/2023",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-meursault-en-luraule",
@@ -697,28 +820,40 @@
           "lieudit:ld-21412-en-luraule"
         ],
         "source_url": "https://www.drouhin.com/fr_FR/vin/meursault-en-luraule/2023",
-        "note": "Village lieu-dit; no index entry."
+        "note": "Village lieu-dit; no index entry.",
+        "grapes": [
+          "Chardonnay"
+        ]
       },
       {
         "id": "joseph-drouhin-musigny-grand-cru",
         "name": "Musigny Grand Cru",
         "colour": "rouge",
         "appellation": "climat:musigny",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/musigny-grand-cru/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/musigny-grand-cru/2023",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-nuits-saint-georges-premier-cru-proces",
         "name": "Nuits-Saint-Georges Premier Cru Procès",
         "colour": "rouge",
         "appellation": "climat:nuits-saint-georges-premier-cru-les-proces",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/nuits-saint-georges-premier-cru-proces/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/nuits-saint-georges-premier-cru-proces/2023",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-pommard-premier-cru-chanlins-bas",
         "name": "Pommard Premier Cru Chanlins-Bas",
         "colour": "rouge",
         "appellation": "climat:pommard-premier-cru-les-chanlins-bas",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/pommard-premier-cru-chanlins-bas/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/pommard-premier-cru-chanlins-bas/2023",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-savigny-les-beaune-clos-des-godeaux",
@@ -726,14 +861,20 @@
         "colour": "rouge",
         "appellation": "climat:savigny-les-beaune",
         "source_url": "https://www.drouhin.com/fr_FR/vin/savigny-les-beaune-clos-des-godeaux/2023",
-        "note": "Village-level clos (no '1er Cru' in name); not matched to 1er Cru 'Petits Godeaux'."
+        "note": "Village-level clos (no '1er Cru' in name); not matched to 1er Cru 'Petits Godeaux'.",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-volnay-premier-cru-clos-des-chenes-propriete",
         "name": "Volnay Premier Cru Clos des Chênes Propriété",
         "colour": "rouge",
         "appellation": "climat:volnay-premier-cru-clos-des-chenes",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/volnay-premier-cru-clos-des-chenes-propri%C3%A9t%C3%A9/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/volnay-premier-cru-clos-des-chenes-propri%C3%A9t%C3%A9/2023",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-vosne-romanee-premier-cru-petits-monts",
@@ -741,14 +882,20 @@
         "colour": "rouge",
         "appellation": "climat:vosne-romanee-premier-cru-les-petis-monts",
         "source_url": "https://www.drouhin.com/fr_FR/vin/vosne-romanee-premier-cru-petits-monts/2024",
-        "note": "Index id has typo 'petis'."
+        "note": "Index id has typo 'petis'.",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "joseph-drouhin-vougeot-premier-cru-petits-vougeots",
         "name": "Vougeot Premier Cru Petits Vougeots",
         "colour": "rouge",
         "appellation": "climat:vougeot-premier-cru-les-petits-vougeots",
-        "source_url": "https://www.drouhin.com/fr_FR/vin/vougeot-premier-cru-les-petits-vougeots/2023"
+        "source_url": "https://www.drouhin.com/fr_FR/vin/vougeot-premier-cru-les-petits-vougeots/2023",
+        "grapes": [
+          "Pinot Noir"
+        ]
       }
     ]
   },
@@ -778,14 +925,20 @@
         "colour": "rouge",
         "appellation": "climat:corton",
         "source_url": "https://www.bonneaudumartray.com/fr/corton",
-        "note": "Specific Corton climat not stated on fetched pages."
+        "note": "Specific Corton climat not stated on fetched pages.",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "bonneau-du-martray-corton-charlemagne-grand-cru",
         "name": "Corton-Charlemagne Grand Cru",
         "colour": "blanc",
         "appellation": "climat:corton-charlemagne",
-        "source_url": "https://www.bonneaudumartray.com/fr/corton-charlemagne"
+        "source_url": "https://www.bonneaudumartray.com/fr/corton-charlemagne",
+        "grapes": [
+          "Chardonnay"
+        ]
       }
     ]
   },
@@ -991,14 +1144,20 @@
         "name": "Chapelle-Chambertin",
         "colour": "rouge",
         "appellation": "climat:chapelle-chambertin",
-        "source_url": "https://domaine-ponsot.com/produit/chapelle-chambertin/"
+        "source_url": "https://domaine-ponsot.com/produit/chapelle-chambertin/",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "ponsot-clos-de-la-roche",
-        "name": "Clos de la Roche",
+        "name": "Clos de la Roche Cuvée Vieilles Vignes",
         "colour": "rouge",
         "appellation": "climat:clos-de-la-roche",
-        "source_url": "https://domaine-ponsot.com/produit/clos-de-roche/"
+        "source_url": "https://domaine-ponsot.com/produit/clos-de-roche/",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "ponsot-morey-saint-denis-1er-cru-cuvee-des-alouettes",
@@ -1006,7 +1165,10 @@
         "colour": "rouge",
         "appellation": "climat:morey-saint-denis-premier-cru-monts-luisants",
         "source_url": "https://domaine-ponsot.com/produit/morey-saint-denis-alouettes/",
-        "note": "Page: 'Climat : Monts-Luisants'. Label name inferred from URL slug; verify."
+        "note": "Page: 'Climat : Monts-Luisants'. Label name inferred from URL slug; verify.",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "ponsot-morey-saint-denis-premier-cru-clos-des-monts-luisants-monopole",
@@ -1015,7 +1177,10 @@
         "appellation": "climat:morey-saint-denis-premier-cru-monts-luisants",
         "monopole": true,
         "source_url": "https://domaine-ponsot.com/produit/morey-saint-denis-monts-luisants/",
-        "note": "100% Aligoté white."
+        "note": "100% Aligoté white.",
+        "grapes": [
+          "Aligoté"
+        ]
       },
       {
         "id": "ponsot-gevrey-chambertin-cuvee-de-l-abeille",
@@ -1026,24 +1191,2344 @@
           "lieudit:ld-21295-les-epointures"
         ],
         "source_url": "https://domaine-ponsot.com/produit/gevrey-chambertin/",
-        "note": "Lieu-dit Les Epointures (village); no index entry."
+        "note": "Lieu-dit Les Epointures (village); no index entry.",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "ponsot-morey-saint-denis",
-        "name": "Morey-Saint-Denis",
+        "name": "Morey-Saint-Denis Cuvée des Grives",
         "colour": "rouge",
         "appellation": "climat:morey-saint-denis",
         "source_url": "https://domaine-ponsot.com/produit/morey-saint-denis/",
-        "note": "Page: 'Climat : Monts-Luisants' (village-classified part)."
+        "note": "Page: 'Climat : Monts-Luisants' (village-classified part).",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "ponsot-bourgogne",
-        "name": "Bourgogne",
+        "name": "Bourgogne Cuvée du Pinson",
         "colour": "rouge",
         "appellation": "climat:bourgogne",
         "source_url": "https://domaine-ponsot.com/produit/bourgogne/",
-        "note": "Declassified young vines from Morey and Gevrey; components not published."
+        "note": "Declassified young vines from Morey and Gevrey; components not published.",
+        "grapes": [
+          "Pinot Noir"
+        ]
       }
     ]
+  },
+  {
+    "id": "chateau-latour",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Latour",
+    "village": "",
+    "estate": "chateau:ch-chateau-latour",
+    "site": "https://www.chateau-latour.com/",
+    "sources": [
+      "https://www.chateau-latour.com/en/in-the-beginning/the-land-of-pauillac",
+      "https://www.chateau-latour.com/en/a-time-for-sharing/les-forts-de-latour"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-latour",
+        "name": "Château Latour",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.chateau-latour.com/en/in-the-beginning/the-land-of-pauillac",
+        "role": "grand_vin"
+      },
+      {
+        "id": "les-forts-de-latour",
+        "name": "Les Forts de Latour",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.chateau-latour.com/en/a-time-for-sharing/les-forts-de-latour"
+      }
+    ]
+  },
+  {
+    "id": "chateau-margaux",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Margaux",
+    "village": "",
+    "estate": "chateau:ch-chateau-margaux",
+    "site": "https://chateau-margaux.com/",
+    "sources": [
+      "https://chateau-margaux.com/en/vins/grand-vin-du-chateau-margaux",
+      "https://chateau-margaux.com/en/vins/pavillon-rouge-du-chateau-margaux"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-margaux",
+        "name": "Château Margaux",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://chateau-margaux.com/en/vins/grand-vin-du-chateau-margaux",
+        "role": "grand_vin"
+      },
+      {
+        "id": "pavillon-rouge-du-chateau-margaux",
+        "name": "Pavillon Rouge du Château Margaux",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://chateau-margaux.com/en/vins/pavillon-rouge-du-chateau-margaux",
+        "role": "second"
+      }
+    ]
+  },
+  {
+    "id": "chateau-mouton-rothschild",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Mouton Rothschild",
+    "village": "",
+    "estate": "chateau:ch-chateau-mouton-rothschild",
+    "site": "https://www.chateau-mouton-rothschild.com/",
+    "sources": [
+      "https://www.chateau-mouton-rothschild.com/le-petit-mouton-de-mouton-rothschild"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-mouton-rothschild",
+        "name": "Château Mouton Rothschild",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.chateau-mouton-rothschild.com/le-petit-mouton-de-mouton-rothschild",
+        "role": "grand_vin"
+      },
+      {
+        "id": "le-petit-mouton-de-mouton-rothschild",
+        "name": "Le Petit Mouton de Mouton Rothschild",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.chateau-mouton-rothschild.com/le-petit-mouton-de-mouton-rothschild",
+        "role": "second"
+      }
+    ]
+  },
+  {
+    "id": "chateau-haut-brion",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Haut-Brion",
+    "village": "",
+    "estate": "chateau:ch-chateau-haut-brion",
+    "site": "https://www.haut-brion.com/",
+    "sources": [
+      "https://www.haut-brion.com/nos-vins/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-haut-brion-rouge",
+        "name": "Château Haut-Brion Rouge",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.haut-brion.com/nos-vins/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "chateau-haut-brion-blanc",
+        "name": "Château Haut-Brion Blanc",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.haut-brion.com/nos-vins/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "le-clarence-de-haut-brion",
+        "name": "Le Clarence de Haut-Brion",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.haut-brion.com/nos-vins/",
+        "role": "second",
+        "note": "2007년 빈티지부터 사용한 이름이며, 이전 이름은 Château Bahans Haut-Brion이다."
+      }
+    ]
+  },
+  {
+    "id": "chateau-montrose",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Montrose",
+    "village": "",
+    "estate": "chateau:ch-chateau-montrose",
+    "site": "https://saint-estephe.fr/",
+    "sources": [
+      "https://saint-estephe.fr/fr/chateau/chateau-montrose",
+      "https://www.chateau-montrose.com/en/la-dame-de-montrose/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-montrose",
+        "name": "Château Montrose",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://saint-estephe.fr/fr/chateau/chateau-montrose",
+        "role": "grand_vin"
+      },
+      {
+        "id": "la-dame-de-montrose",
+        "name": "La Dame de Montrose",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://www.chateau-montrose.com/en/la-dame-de-montrose/",
+        "role": "second"
+      }
+    ]
+  },
+  {
+    "id": "chateau-cos-d-estournel",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Cos d'Estournel",
+    "village": "",
+    "estate": "chateau:ch-chateau-cos-d-estournel",
+    "site": "https://saint-estephe.fr/",
+    "sources": [
+      "https://saint-estephe.fr/fr/chateau/cos-destournel",
+      "https://www.estournel.com/en/cos/wines-pagodes-de-cos/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "cos-destournel",
+        "name": "Cos d’Estournel",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://saint-estephe.fr/fr/chateau/cos-destournel",
+        "role": "grand_vin"
+      },
+      {
+        "id": "pagodes-de-cos",
+        "name": "Pagodes de Cos",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://www.estournel.com/en/cos/wines-pagodes-de-cos/",
+        "note": "생산자는 별도 테루아에서 나오는 또 하나의 그랑 뱅으로 소개한다."
+      }
+    ]
+  },
+  {
+    "id": "chateau-pichon-longueville",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Pichon Baron",
+    "village": "",
+    "estate": "chateau:ch-chateau-pichon-longueville",
+    "site": "https://www.pichonbaron.com/",
+    "sources": [
+      "https://www.pichonbaron.com/fr/vin/1/chateau-pichon-baron",
+      "https://www.pichonbaron.com/fr/vin/2/les-tourelles-de-pichon-baron",
+      "https://www.pichonbaron.com/fr/vin/3/les-griffons-de-pichon-baron"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-pichon-baron",
+        "name": "Château Pichon Baron",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.pichonbaron.com/fr/vin/1/chateau-pichon-baron",
+        "role": "grand_vin"
+      },
+      {
+        "id": "les-tourelles-de-pichon-baron",
+        "name": "Les Tourelles de Pichon Baron",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.pichonbaron.com/fr/vin/2/les-tourelles-de-pichon-baron",
+        "role": "second",
+        "note": "2023년 빈티지부터의 이름. 이전 이름은 Les Tourelles de Longueville이다."
+      },
+      {
+        "id": "les-griffons-de-pichon-baron",
+        "name": "Les Griffons de Pichon Baron",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.pichonbaron.com/fr/vin/3/les-griffons-de-pichon-baron",
+        "role": "second"
+      }
+    ]
+  },
+  {
+    "id": "chateau-lynch-bages",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Lynch-Bages",
+    "village": "",
+    "estate": "chateau:ch-chateau-lynch-bages",
+    "site": "https://www.lynchbages.com/",
+    "sources": [
+      "https://www.lynchbages.com/deguster/",
+      "https://www.lynchbages.com/wp-content/uploads/2022/10/Echo-de-Lynch-Bages-2019-ENG.pdf"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-lynch-bages",
+        "name": "Château Lynch-Bages",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.lynchbages.com/deguster/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "echo-de-lynch-bages",
+        "name": "Echo de Lynch-Bages",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.lynchbages.com/wp-content/uploads/2022/10/Echo-de-Lynch-Bages-2019-ENG.pdf",
+        "role": "second"
+      }
+    ]
+  },
+  {
+    "id": "chateau-ducru-beaucaillou",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Ducru-Beaucaillou",
+    "village": "",
+    "estate": "chateau:ch-chateau-ducru-beaucaillou",
+    "site": "https://www.chateau-ducru-beaucaillou.com/",
+    "sources": [
+      "https://www.chateau-ducru-beaucaillou.com/",
+      "https://www.chateau-ducru-beaucaillou.com/en/la-croix-ducru-beaucaillou/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-ducru-beaucaillou",
+        "name": "Château Ducru-Beaucaillou",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://www.chateau-ducru-beaucaillou.com/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "la-croix-ducru-beaucaillou",
+        "name": "La Croix Ducru-Beaucaillou",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://www.chateau-ducru-beaucaillou.com/en/la-croix-ducru-beaucaillou/"
+      }
+    ]
+  },
+  {
+    "id": "chateau-leoville-las-cases",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Léoville Las Cases",
+    "village": "",
+    "estate": "chateau:ch-chateau-leoville-las-cases",
+    "site": "https://www.domaines-delon.com/",
+    "sources": [
+      "https://www.domaines-delon.com/fr/leoville-chateau_leoville_las_cases_vins.html"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-leoville-las-cases",
+        "name": "Château Léoville Las Cases",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://www.domaines-delon.com/fr/leoville-chateau_leoville_las_cases_vins.html",
+        "role": "grand_vin"
+      },
+      {
+        "id": "le-petit-lion-du-marquis-de-las-cases",
+        "name": "Le Petit Lion du Marquis de Las Cases",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://www.domaines-delon.com/fr/leoville-chateau_leoville_las_cases_vins.html",
+        "role": "second"
+      }
+    ]
+  },
+  {
+    "id": "chateau-palmer",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Palmer",
+    "village": "",
+    "estate": "chateau:ch-chateau-palmer",
+    "site": "https://www.chateau-palmer.com/",
+    "sources": [
+      "https://www.chateau-palmer.com/en/wine-library",
+      "https://www.chateau-palmer.com/en/alterego"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-palmer",
+        "name": "Château Palmer",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.chateau-palmer.com/en/wine-library",
+        "role": "grand_vin"
+      },
+      {
+        "id": "alter-ego",
+        "name": "Alter Ego",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.chateau-palmer.com/en/alterego",
+        "note": "생산자는 샤토의 또 다른 표현으로 소개한다. 세컨드 와인 등급으로 단정하지 않는다."
+      }
+    ]
+  },
+  {
+    "id": "chateau-rauzan-segla",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Rauzan-Ségla",
+    "village": "",
+    "estate": "chateau:ch-chateau-rauzan-segla",
+    "site": "https://www.chateaurauzansegla.com/",
+    "sources": [
+      "https://www.chateaurauzansegla.com/en/wines"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-rauzan-segla",
+        "name": "Château Rauzan-Ségla",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.chateaurauzansegla.com/en/wines",
+        "role": "grand_vin"
+      },
+      {
+        "id": "segla",
+        "name": "Ségla",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.chateaurauzansegla.com/en/wines",
+        "role": "second"
+      }
+    ]
+  },
+  {
+    "id": "chateau-calon-segur",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Calon-Ségur",
+    "village": "",
+    "estate": "chateau:ch-chateau-calon-segur",
+    "site": "https://www.calon-segur.fr/",
+    "sources": [
+      "https://www.calon-segur.fr/en/le-marquis-de-calon-segur/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-calon-segur",
+        "name": "Château Calon Ségur",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://www.calon-segur.fr/en/le-marquis-de-calon-segur/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "le-marquis-de-calon-segur",
+        "name": "Le Marquis de Calon Ségur",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://www.calon-segur.fr/en/le-marquis-de-calon-segur/",
+        "role": "second"
+      }
+    ]
+  },
+  {
+    "id": "chateau-cheval-blanc",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Cheval Blanc",
+    "village": "",
+    "estate": "chateau:ch-chateau-cheval-blanc",
+    "site": "https://www.chateau-cheval-blanc.com/",
+    "sources": [
+      "https://www.chateau-cheval-blanc.com/en/vin/chateau-cheval-blanc/",
+      "https://www.chateau-cheval-blanc.com/en/vin/le-petit-cheval/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-cheval-blanc",
+        "name": "Château Cheval Blanc",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.chateau-cheval-blanc.com/en/vin/chateau-cheval-blanc/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "le-petit-cheval",
+        "name": "Le Petit Cheval",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.chateau-cheval-blanc.com/en/vin/le-petit-cheval/",
+        "role": "second"
+      }
+    ]
+  },
+  {
+    "id": "chateau-angelus",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Angélus",
+    "village": "",
+    "estate": "chateau:ch-chateau-angelus",
+    "site": "https://www.angelus.com/",
+    "sources": [
+      "https://www.angelus.com/fr/les-vins.html"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-angelus",
+        "name": "Château Angelus",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.angelus.com/fr/les-vins.html",
+        "role": "grand_vin"
+      },
+      {
+        "id": "carillon-dangelus",
+        "name": "Carillon d’Angelus",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.angelus.com/fr/les-vins.html"
+      },
+      {
+        "id": "n3-dangelus",
+        "name": "N°3 d’Angelus",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion",
+        "source_url": "https://www.angelus.com/fr/les-vins.html"
+      },
+      {
+        "id": "tempo-dangelus",
+        "name": "Tempo d’Angelus",
+        "colour": "rouge",
+        "appellation": "bx:bx-bordeaux",
+        "source_url": "https://www.angelus.com/fr/les-vins.html"
+      }
+    ]
+  },
+  {
+    "id": "chateau-smith-haut-lafitte",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Smith Haut Lafitte",
+    "village": "",
+    "estate": "chateau:ch-chateau-smith-haut-lafitte",
+    "site": "https://www.smith-haut-lafitte.com/",
+    "sources": [
+      "https://www.smith-haut-lafitte.com/en/home/",
+      "https://www.smith-haut-lafitte.com/la-bio-precision/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-smith-haut-lafitte-rouge",
+        "name": "Château Smith Haut Lafitte Rouge",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.smith-haut-lafitte.com/en/home/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "chateau-smith-haut-lafitte-blanc",
+        "name": "Château Smith Haut Lafitte Blanc",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.smith-haut-lafitte.com/en/home/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "le-petit-haut-lafitte-rouge",
+        "name": "Le Petit Haut Lafitte Rouge",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.smith-haut-lafitte.com/en/home/",
+        "role": "second"
+      },
+      {
+        "id": "le-petit-haut-lafitte-blanc",
+        "name": "Le Petit Haut Lafitte Blanc",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.smith-haut-lafitte.com/en/home/",
+        "role": "second"
+      },
+      {
+        "id": "les-hauts-de-smith-rouge",
+        "name": "Les Hauts de Smith Rouge",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.smith-haut-lafitte.com/en/home/",
+        "role": "second"
+      },
+      {
+        "id": "les-hauts-de-smith-blanc",
+        "name": "Les Hauts de Smith Blanc",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.smith-haut-lafitte.com/en/home/",
+        "role": "second"
+      }
+    ]
+  },
+  {
+    "id": "domaine-de-chevalier",
+    "region": "bordeaux",
+    "kind": "domaine",
+    "name": "Domaine de Chevalier",
+    "village": "",
+    "estate": "chateau:ch-domaine-de-chevalier",
+    "site": "https://www.domainedechevalier.com/",
+    "sources": [
+      "https://www.domainedechevalier.com/le-grand-vin/",
+      "https://www.domainedechevalier.com/en/lesprit-de-chevalier"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-de-chevalier-rouge",
+        "name": "Domaine de Chevalier Rouge",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.domainedechevalier.com/le-grand-vin/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "domaine-de-chevalier-blanc",
+        "name": "Domaine de Chevalier Blanc",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.domainedechevalier.com/le-grand-vin/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "lesprit-de-chevalier-rouge",
+        "name": "L’Esprit de Chevalier Rouge",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.domainedechevalier.com/en/lesprit-de-chevalier",
+        "role": "second"
+      },
+      {
+        "id": "lesprit-de-chevalier-blanc",
+        "name": "L’Esprit de Chevalier Blanc",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.domainedechevalier.com/en/lesprit-de-chevalier",
+        "role": "second"
+      }
+    ]
+  },
+  {
+    "id": "chateau-suduiraut",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Suduiraut",
+    "village": "",
+    "estate": "chateau:ch-chateau-suduiraut",
+    "site": "https://www.suduiraut.com/",
+    "sources": [
+      "https://www.suduiraut.com/f/fichier_attache/oenotourisme-au-chateau-suduiraut.pdf"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-suduiraut",
+        "name": "Château Suduiraut",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.suduiraut.com/f/fichier_attache/oenotourisme-au-chateau-suduiraut.pdf",
+        "role": "grand_vin",
+        "style": "sweet"
+      },
+      {
+        "id": "castelnau-de-suduiraut",
+        "name": "Castelnau de Suduiraut",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.suduiraut.com/f/fichier_attache/oenotourisme-au-chateau-suduiraut.pdf",
+        "style": "sweet"
+      }
+    ]
+  },
+  {
+    "id": "chateau-coutet",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Coutet",
+    "village": "",
+    "estate": "chateau:ch-chateau-coutet",
+    "site": "https://www.chateaucoutet.com/",
+    "sources": [
+      "https://www.chateaucoutet.com/en/2018/11/sauternes-and-barsac-portes-ouvertes/",
+      "https://www.chateaucoutet.com/wp-content/uploads/2019/04/2009-La_Chartreuse_Ch%C3%A2teauCoutet_CCEN-1307.pdf"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-coutet",
+        "name": "Château Coutet",
+        "colour": "blanc",
+        "appellation": "bx:bx-barsac",
+        "source_url": "https://www.chateaucoutet.com/en/2018/11/sauternes-and-barsac-portes-ouvertes/",
+        "role": "grand_vin",
+        "style": "sweet"
+      },
+      {
+        "id": "la-chartreuse-de-coutet",
+        "name": "La Chartreuse de Coutet",
+        "colour": "blanc",
+        "appellation": "bx:bx-barsac",
+        "source_url": "https://www.chateaucoutet.com/wp-content/uploads/2019/04/2009-La_Chartreuse_Ch%C3%A2teauCoutet_CCEN-1307.pdf",
+        "role": "second",
+        "style": "sweet"
+      }
+    ]
+  },
+  {
+    "id": "domaine-laroche",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Laroche",
+    "village": "Chablis",
+    "site": "https://larochewines.com/",
+    "sources": [
+      "https://larochewines.com/cuvee/les-blanchots/",
+      "https://larochewines.com/cuvee/les-clos/",
+      "https://larochewines.com/cuvee/montee-de-tonnerre/",
+      "https://larochewines.com/cuvee/chablis-saint-martin/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-laroche-chablis-grand-cru-les-blanchots",
+        "name": "Chablis Grand Cru Les Blanchots",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-blanchot",
+        "source_url": "https://larochewines.com/cuvee/les-blanchots/",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-laroche-chablis-grand-cru-les-clos",
+        "name": "Chablis Grand Cru Les Clos",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-les-clos",
+        "source_url": "https://larochewines.com/cuvee/les-clos/"
+      },
+      {
+        "id": "domaine-laroche-chablis-premier-cru-montee-de-tonnerre",
+        "name": "Chablis Premier Cru Montée de Tonnerre",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-montee-de-tonnerre",
+        "source_url": "https://larochewines.com/cuvee/montee-de-tonnerre/"
+      },
+      {
+        "id": "domaine-laroche-chablis-saint-martin",
+        "name": "Chablis Saint-Martin",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://larochewines.com/cuvee/chablis-saint-martin/"
+      }
+    ]
+  },
+  {
+    "id": "domaine-ja-ferret",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine J.A. Ferret",
+    "village": "",
+    "site": "https://www.domaine-ferret.com/",
+    "sources": [
+      "https://www.domaine-ferret.com/fr/vin/1/pouilly-fuisse",
+      "https://www.domaine-ferret.com/fr/vin/4/cuvee-hors-classe-quot-les-menetrieres-quot",
+      "https://www.domaine-ferret.com/fr/vin/5/cuvee-hors-classe-quot-tournant-de-pouilly-quot"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-ja-ferret-pouilly-fuisse",
+        "name": "Pouilly-Fuissé",
+        "colour": "blanc",
+        "appellation": "climat:pouilly-fuisse",
+        "source_url": "https://www.domaine-ferret.com/fr/vin/1/pouilly-fuisse",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-ja-ferret-pouilly-fuisse-premier-cru-les-menetrieres",
+        "name": "Pouilly-Fuissé Premier Cru Les Ménétrières",
+        "colour": "blanc",
+        "appellation": "climat:pouilly-fuisse-premier-cru-les-menetrieres",
+        "source_url": "https://www.domaine-ferret.com/fr/vin/4/cuvee-hors-classe-quot-les-menetrieres-quot",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-ja-ferret-pouilly-fuisse-premier-cru-tournant-de-pouilly",
+        "name": "Pouilly-Fuissé Premier Cru Tournant de Pouilly",
+        "colour": "blanc",
+        "appellation": "climat:pouilly-fuisse-premier-cru-les-reisses",
+        "source_url": "https://www.domaine-ferret.com/fr/vin/5/cuvee-hors-classe-quot-tournant-de-pouilly-quot",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "note": "뀌베명은 Tournant de Pouilly이며 공식 표기 클리마는 Les Reisses이다."
+      }
+    ]
+  },
+  {
+    "id": "domaine-faiveley",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Faiveley",
+    "village": "",
+    "site": "https://domaine-faiveley.com/",
+    "sources": [
+      "https://domaine-faiveley.com/en/wine-detail/mercurey-clos-des-myglands-premier-cru/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-faiveley-mercurey-premier-cru-clos-des-myglands",
+        "name": "Mercurey Premier Cru Clos des Myglands",
+        "colour": "rouge",
+        "appellation": "climat:mercurey-premier-cru-clos-des-myglands",
+        "source_url": "https://domaine-faiveley.com/en/wine-detail/mercurey-clos-des-myglands-premier-cru/",
+        "monopole": true
+      }
+    ]
+  },
+  {
+    "id": "domaine-chanson",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Chanson",
+    "village": "Beaune",
+    "site": "https://www.domaine-chanson.com/",
+    "sources": [
+      "https://www.domaine-chanson.com/vin/beaune-1er-cru-clos-des-feves-monopole/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-chanson-beaune-premier-cru-clos-des-feves",
+        "name": "Beaune Premier Cru Clos des Fèves",
+        "colour": "rouge",
+        "appellation": "climat:beaune-premier-cru-les-feves",
+        "source_url": "https://www.domaine-chanson.com/vin/beaune-1er-cru-clos-des-feves-monopole/",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "monopole": true
+      }
+    ]
+  },
+  {
+    "id": "domaine-long-depaquit",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Long-Depaquit",
+    "village": "",
+    "site": "https://www.albert-bichot.com/fr/domaine-long-depaquit_22.html",
+    "sources": [
+      "https://catalogue.albert-bichot.com/NLH1BF",
+      "https://www.albert-bichot.com/fr/domaine-long-depaquit_22.html"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-long-depaquit-chablis-grand-cru-moutonne",
+        "name": "Chablis Grand Cru Moutonne",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru",
+        "source_url": "https://catalogue.albert-bichot.com/NLH1BF",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "monopole": true,
+        "vineyards": [
+          "climat:chablis-grand-cru-vaudesir",
+          "climat:chablis-grand-cru-preuses"
+        ],
+        "note": "Vaudésir와 Preuses에 걸친 모노폴이다. 두 클리마 전체를 독점 소유한다는 뜻은 아니다."
+      }
+    ]
+  },
+  {
+    "id": "louis-michel-et-fils",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Louis Michel & Fils",
+    "village": "",
+    "site": "https://www.louismicheletfils.com/",
+    "sources": [
+      "https://www.louismicheletfils.com/en/chablis-grand-cru"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "louis-michel-et-fils-chablis-grand-cru-grenouilles",
+        "name": "Chablis Grand Cru Grenouilles",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-grenouilles",
+        "source_url": "https://www.louismicheletfils.com/en/chablis-grand-cru"
+      },
+      {
+        "id": "louis-michel-et-fils-chablis-grand-cru-les-clos",
+        "name": "Chablis Grand Cru Les Clos",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-les-clos",
+        "source_url": "https://www.louismicheletfils.com/en/chablis-grand-cru"
+      },
+      {
+        "id": "louis-michel-et-fils-chablis-grand-cru-vaudesir",
+        "name": "Chablis Grand Cru Vaudésir",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-vaudesir",
+        "source_url": "https://www.louismicheletfils.com/en/chablis-grand-cru"
+      }
+    ]
+  },
+  {
+    "id": "domaine-joblot",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Joblot",
+    "village": "",
+    "site": "https://domaine-joblot.com/",
+    "sources": [
+      "https://domaine-joblot.com/givry-premier-cru/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-joblot-givry-premier-cru-clos-du-cellier-aux-moines",
+        "name": "Givry Premier Cru Clos du Cellier aux Moines",
+        "colour": "rouge",
+        "appellation": "climat:givry-premier-cru-clos-du-cellier-aux-moines",
+        "source_url": "https://domaine-joblot.com/givry-premier-cru/"
+      },
+      {
+        "id": "domaine-joblot-givry-premier-cru-servoisine",
+        "name": "Givry Premier Cru Servoisine",
+        "colour": "rouge",
+        "appellation": "climat:givry-premier-cru-servoisine",
+        "source_url": "https://domaine-joblot.com/givry-premier-cru/"
+      },
+      {
+        "id": "domaine-joblot-givry-premier-cru-les-bois-chevaux",
+        "name": "Givry Premier Cru Les Bois Chevaux",
+        "colour": "rouge",
+        "appellation": "climat:givry-premier-cru-les-bois-chevaux",
+        "source_url": "https://domaine-joblot.com/givry-premier-cru/"
+      },
+      {
+        "id": "domaine-joblot-givry-premier-cru-clos-marole",
+        "name": "Givry Premier Cru Clos Marole",
+        "colour": "rouge",
+        "appellation": "climat:givry-premier-cru-clos-marole",
+        "source_url": "https://domaine-joblot.com/givry-premier-cru/"
+      },
+      {
+        "id": "domaine-joblot-givry-premier-cru-en-veau",
+        "name": "Givry Premier Cru En Veau",
+        "colour": "blanc",
+        "appellation": "climat:givry-premier-cru-en-veau",
+        "source_url": "https://domaine-joblot.com/givry-premier-cru/"
+      }
+    ]
+  },
+  {
+    "id": "domaine-jacqueson",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Jacqueson",
+    "village": "",
+    "site": "https://www.jacqueson-vins.fr/",
+    "sources": [
+      "https://jacqueson.catapulpe.fr/sites/development/files/2022-07/gresigny.pdf",
+      "https://jacqueson.catapulpe.fr/sites/development/files/2022-07/les_corderes.pdf",
+      "https://www.jacqueson-vins.fr/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-jacqueson-rully-premier-cru-gresigny",
+        "name": "Rully Premier Cru Grésigny",
+        "colour": "blanc",
+        "appellation": "climat:rully-premier-cru-gresigny",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2022-07/gresigny.pdf",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-bouzeron-les-corderes",
+        "name": "Bouzeron Les Cordères",
+        "colour": "blanc",
+        "appellation": "climat:bouzeron",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2022-07/les_corderes.pdf",
+        "grapes": [
+          "Aligoté"
+        ],
+        "note": "생산자가 Aligoté doré로 소개한다. Les Cordères의 개별 경계 대신 Bouzeron AOC에 연결했다."
+      }
+    ]
+  },
+  {
+    "id": "maison-louis-latour",
+    "region": "burgundy",
+    "kind": "maison",
+    "name": "Maison Louis Latour",
+    "village": "",
+    "site": "https://www.louislatour.com/",
+    "sources": [
+      "https://www.louislatour.com/pdf/en/corton-charlemagne-grand-cru-2022-3006.pdf"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "maison-louis-latour-corton-charlemagne-grand-cru",
+        "name": "Corton-Charlemagne Grand Cru",
+        "colour": "blanc",
+        "appellation": "climat:corton-charlemagne",
+        "source_url": "https://www.louislatour.com/pdf/en/corton-charlemagne-grand-cru-2022-3006.pdf",
+        "grapes": [
+          "Chardonnay"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "olivier-leflaive",
+    "region": "burgundy",
+    "kind": "maison",
+    "name": "Olivier Leflaive",
+    "village": "",
+    "site": "https://olivier-leflaive.com/",
+    "sources": [
+      "https://olivier-leflaive.com/en/wine/bourgogne-les-setilles-2016/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "olivier-leflaive-bourgogne-les-setilles",
+        "name": "Bourgogne Les Sétilles",
+        "colour": "blanc",
+        "appellation": "climat:bourgogne",
+        "source_url": "https://olivier-leflaive.com/en/wine/bourgogne-les-setilles-2016/",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "note": "Sétilles는 셀러가 있는 지적 구역에서 따온 이름이다. 단일 포도밭 와인으로 연결하지 않는다."
+      }
+    ]
+  },
+  {
+    "id": "domaine-de-montille",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine de Montille",
+    "village": "Volnay",
+    "site": "https://www.demontille.com/",
+    "sources": [
+      "https://www.demontille.com/fr_FR/les-vins"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-de-montille-bourgogne-pinot-noir",
+        "name": "Bourgogne Pinot Noir",
+        "colour": "rouge",
+        "appellation": "climat:bourgogne",
+        "source_url": "https://www.demontille.com/fr_FR/wine/bourgogne-pinot-noir",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-monthelie-pinot-noir",
+        "name": "Monthélie Pinot Noir",
+        "colour": "rouge",
+        "appellation": "climat:monthelie",
+        "source_url": "https://www.demontille.com/fr_FR/wine/monthelie-pinot-noir",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-pommard-les-cras",
+        "name": "Pommard Les Cras",
+        "colour": "rouge",
+        "appellation": "climat:pommard",
+        "source_url": "https://www.demontille.com/fr_FR/wine/pommard-les-cras",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-nuits-saint-georges-aux-saints-juliens",
+        "name": "Nuits-Saint-Georges Aux Saints-Juliens",
+        "colour": "rouge",
+        "appellation": "climat:nuits-saint-georges",
+        "source_url": "https://www.demontille.com/fr_FR/wine/nuits-saint-georges-1er-cru-aux-saints-juliens",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-beaune-1er-cru-les-sizies",
+        "name": "Beaune 1er Cru Les Sizies",
+        "colour": "rouge",
+        "appellation": "climat:beaune-premier-cru-les-sizies",
+        "source_url": "https://www.demontille.com/fr_FR/wine/beaune-1er-cru-les-sizies",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-beaune-1er-cru-les-perrieres",
+        "name": "Beaune 1er Cru Les Perrières",
+        "colour": "rouge",
+        "appellation": "climat:beaune-premier-cru-les-perrieres",
+        "source_url": "https://www.demontille.com/fr_FR/wine/beaune-1er-cru-les-perrieres",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-beaune-1er-cru-les-greves",
+        "name": "Beaune 1er Cru Les Grèves",
+        "colour": "rouge",
+        "appellation": "climat:beaune-premier-cru-les-greves",
+        "source_url": "https://www.demontille.com/fr_FR/wine/beaune-1er-cru-les-greves",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-volnay-1er-cru-la-carelle-sous-chapelle",
+        "name": "Volnay 1er Cru La Carelle Sous Chapelle",
+        "colour": "rouge",
+        "appellation": "climat:volnay-premier-cru-carelle-sous-la-chapelle",
+        "source_url": "https://www.demontille.com/fr_FR/wine/volnay-1er-cru-la-carelle-sous-chapelle",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-volnay-1er-cru-les-champans",
+        "name": "Volnay 1er Cru Les Champans",
+        "colour": "rouge",
+        "appellation": "climat:volnay-premier-cru-champans",
+        "source_url": "https://www.demontille.com/fr_FR/wine/volnay-1er-cru-les-champans",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-volnay-1er-cru-les-mitans",
+        "name": "Volnay 1er Cru Les Mitans",
+        "colour": "rouge",
+        "appellation": "climat:volnay-premier-cru-les-mitans",
+        "source_url": "https://www.demontille.com/fr_FR/wine/volnay-1er-cru-les-mitans",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-volnay-1er-cru-les-taillepieds",
+        "name": "Volnay 1er Cru Les Taillepieds",
+        "colour": "rouge",
+        "appellation": "climat:volnay-premier-cru-taille-pieds",
+        "source_url": "https://www.demontille.com/fr_FR/wine/volnay-1er-cru-les-taillepieds",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-pommard-1er-cru-les-pezerolles",
+        "name": "Pommard 1er Cru Les Pézerolles",
+        "colour": "rouge",
+        "appellation": "climat:pommard-premier-cru-les-pezerolles",
+        "source_url": "https://www.demontille.com/fr_FR/wine/pommard-1er-cru-les-pezerolles",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-pommard-1er-cru-les-rugiens",
+        "name": "Pommard 1er Cru Les Rugiens",
+        "colour": "rouge",
+        "appellation": "climat:pommard-premier-cru-les-rugiens-bas",
+        "source_url": "https://www.demontille.com/fr_FR/wine/pommard-1er-cru-les-rugiens",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-nuits-saint-georges-1er-cru-aux-thorey",
+        "name": "Nuits-Saint-Georges 1er Cru Aux Thorey",
+        "colour": "rouge",
+        "appellation": "climat:nuits-saint-georges-premier-cru-aux-thorey",
+        "source_url": "https://www.demontille.com/fr_FR/wine/nuits-saint-georges-1er-cru-aux-thorey",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-corton-clos-du-roi-grand-cru",
+        "name": "Corton Clos du Roi Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:corton-le-clos-du-roi",
+        "source_url": "https://www.demontille.com/fr_FR/wine/corton-grand-cru-clos-du-roi",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-clos-vougeot-grand-cru",
+        "name": "Clos Vougeot Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:clos-de-vougeot",
+        "source_url": "https://www.demontille.com/fr_FR/wine/clos-vougeot-grand-cru",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-vosne-romanee-1er-cru-aux-malconsorts",
+        "name": "Vosne-Romanée 1er Cru Aux Malconsorts",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee-premier-cru-aux-malconsorts",
+        "source_url": "https://www.demontille.com/fr_FR/wine/vosne-romanee-1er-cru-aux-malconsorts",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-vosne-romanee-1er-cru-aux-malconsorts-christiane",
+        "name": "Vosne-Romanée 1er Cru Aux Malconsorts Christiane",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee-premier-cru-aux-malconsorts",
+        "source_url": "https://www.demontille.com/fr_FR/wine/vosne-romanee-1er-cru-aux-malconsorts-christiane",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-bourgogne-chardonnay",
+        "name": "Bourgogne Chardonnay",
+        "colour": "blanc",
+        "appellation": "climat:bourgogne",
+        "source_url": "https://www.demontille.com/fr_FR/wine/bourgogne-chardonnay-domaine",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-bourgogne-blanc-le-clos-du-chateau",
+        "name": "Bourgogne Blanc Le Clos du Château",
+        "colour": "blanc",
+        "appellation": "climat:bourgogne",
+        "source_url": "https://www.demontille.com/fr_FR/wine/bourgogne-blanc-le-clos-du-ch%C3%A2teau",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-chassagne-montrachet",
+        "name": "Chassagne-Montrachet",
+        "colour": "blanc",
+        "appellation": "climat:chassagne-montrachet",
+        "source_url": "https://www.demontille.com/fr_FR/wine/chassagne-montrachet",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-meursault-saint-christophe",
+        "name": "Meursault Saint-Christophe",
+        "colour": "blanc",
+        "appellation": "climat:meursault",
+        "source_url": "https://www.demontille.com/fr_FR/wine/meursault-saint-christophe",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-puligny-montrachet",
+        "name": "Puligny-Montrachet",
+        "colour": "blanc",
+        "appellation": "climat:puligny-montrachet",
+        "source_url": "https://www.demontille.com/fr_FR/wine/puligny-montrachet",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-monthelie-1er-cru-les-duresses",
+        "name": "Monthélie 1er Cru Les Duresses",
+        "colour": "blanc",
+        "appellation": "climat:monthelie-premier-cru-les-duresses",
+        "source_url": "https://www.demontille.com/fr_FR/wine/monthelie-1er-cru-les-duresses",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-beaune-1er-cru-les-aigrots",
+        "name": "Beaune 1er Cru Les Aigrots",
+        "colour": "blanc",
+        "appellation": "climat:beaune-premier-cru-les-aigrots",
+        "source_url": "https://www.demontille.com/fr_FR/wine/beaune-1er-cru-les-aigrots",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-saint-aubin-1er-cru-en-remilly",
+        "name": "Saint-Aubin 1er Cru En Remilly",
+        "colour": "blanc",
+        "appellation": "climat:saint-aubin-premier-cru-en-remilly",
+        "source_url": "https://www.demontille.com/fr_FR/wine/saint-aubin-1er-cru-en-remilly",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-meursault-1er-cru-les-perrieres",
+        "name": "Meursault 1er Cru Les Perrières",
+        "colour": "blanc",
+        "appellation": "climat:meursault-premier-cru-perrieres",
+        "source_url": "https://www.demontille.com/fr_FR/wine/meursault-1er-cru-les-perrieres",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-puligny-montrachet-1er-cru-la-garenne",
+        "name": "Puligny-Montrachet 1er Cru La Garenne",
+        "colour": "blanc",
+        "appellation": "climat:puligny-montrachet-premier-cru-la-garenne",
+        "source_url": "https://www.demontille.com/fr_FR/wine/puligny-montrachet-1er-cru-la-garenne",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-puligny-montrachet-1er-cru-les-folatieres",
+        "name": "Puligny-Montrachet 1er Cru Les Folatières",
+        "colour": "blanc",
+        "appellation": "climat:puligny-montrachet-premier-cru-les-folatieres",
+        "source_url": "https://www.demontille.com/fr_FR/wine/puligny-montrachet-1er-cru-les-folatieres",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-puligny-montrachet-1er-cru-le-cailleret",
+        "name": "Puligny-Montrachet 1er Cru Le Cailleret",
+        "colour": "blanc",
+        "appellation": "climat:puligny-montrachet-premier-cru-le-cailleret",
+        "source_url": "https://www.demontille.com/fr_FR/wine/puligny-montrachet-1er-cru-les-caillerets",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-corton-charlemagne-grand-cru",
+        "name": "Corton-Charlemagne Grand Cru",
+        "colour": "blanc",
+        "appellation": "climat:corton-charlemagne",
+        "source_url": "https://www.demontille.com/fr_FR/wine/corton-charlemagne-grand-cru",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-de-montille-chevalier-montrachet-grand-cru",
+        "name": "Chevalier-Montrachet Grand Cru",
+        "colour": "blanc",
+        "appellation": "climat:chevalier-montrachet",
+        "source_url": "https://www.demontille.com/fr_FR/wine/chevalier-montrachet-grand-cru",
+        "grapes": [
+          "Chardonnay"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "domaine-marquis-dangerville",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Marquis d’Angerville",
+    "village": "Volnay",
+    "site": "https://www.domainedangerville.fr/",
+    "sources": [
+      "https://www.domainedangerville.fr/nos-vins-new/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-marquis-dangerville-volnay-1er-cru-clos-des-ducs",
+        "name": "Volnay 1er Cru Clos des Ducs",
+        "colour": "rouge",
+        "appellation": "climat:volnay-premier-cru-clos-des-ducs",
+        "source_url": "https://www.domainedangerville.fr/nos-vins-new/"
+      },
+      {
+        "id": "domaine-marquis-dangerville-volnay-1er-cru-caillerets",
+        "name": "Volnay 1er Cru Caillerets",
+        "colour": "rouge",
+        "appellation": "climat:volnay-premier-cru-les-caillerets",
+        "source_url": "https://www.domainedangerville.fr/nos-vins-new/"
+      },
+      {
+        "id": "domaine-marquis-dangerville-volnay-1er-cru-champans",
+        "name": "Volnay 1er Cru Champans",
+        "colour": "rouge",
+        "appellation": "climat:volnay-premier-cru-champans",
+        "source_url": "https://www.domainedangerville.fr/nos-vins-new/"
+      },
+      {
+        "id": "domaine-marquis-dangerville-volnay-1er-cru-fremiet",
+        "name": "Volnay 1er Cru Fremiet",
+        "colour": "rouge",
+        "appellation": "climat:volnay-premier-cru-fremiets",
+        "source_url": "https://www.domainedangerville.fr/nos-vins-new/"
+      },
+      {
+        "id": "domaine-marquis-dangerville-volnay-1er-cru-mitans",
+        "name": "Volnay 1er Cru Mitans",
+        "colour": "rouge",
+        "appellation": "climat:volnay-premier-cru-les-mitans",
+        "source_url": "https://www.domainedangerville.fr/nos-vins-new/"
+      },
+      {
+        "id": "domaine-marquis-dangerville-volnay-1er-cru-taillepieds",
+        "name": "Volnay 1er Cru Taillepieds",
+        "colour": "rouge",
+        "appellation": "climat:volnay-premier-cru-taille-pieds",
+        "source_url": "https://www.domainedangerville.fr/nos-vins-new/"
+      },
+      {
+        "id": "domaine-marquis-dangerville-volnay-grandchamps",
+        "name": "Volnay Grandchamps",
+        "colour": "rouge",
+        "appellation": "climat:volnay",
+        "source_url": "https://www.domainedangerville.fr/nos-vins-new/"
+      },
+      {
+        "id": "domaine-marquis-dangerville-volnay-pluchots",
+        "name": "Volnay Pluchots",
+        "colour": "rouge",
+        "appellation": "climat:volnay",
+        "source_url": "https://www.domainedangerville.fr/nos-vins-new/"
+      },
+      {
+        "id": "domaine-marquis-dangerville-pommard-1er-cru-combes-dessus",
+        "name": "Pommard 1er Cru Combes-Dessus",
+        "colour": "rouge",
+        "appellation": "climat:pommard-premier-cru-les-combes-dessus",
+        "source_url": "https://www.domainedangerville.fr/nos-vins-new/"
+      },
+      {
+        "id": "domaine-marquis-dangerville-bourgogne-rouge",
+        "name": "Bourgogne Rouge",
+        "colour": "rouge",
+        "appellation": "climat:bourgogne",
+        "source_url": "https://www.domainedangerville.fr/nos-vins-new/"
+      },
+      {
+        "id": "domaine-marquis-dangerville-bourgogne-blanc",
+        "name": "Bourgogne Blanc",
+        "colour": "blanc",
+        "appellation": "climat:bourgogne",
+        "source_url": "https://www.domainedangerville.fr/nos-vins-new/"
+      },
+      {
+        "id": "domaine-marquis-dangerville-bourgogne-aligote",
+        "name": "Bourgogne Aligoté",
+        "colour": "blanc",
+        "appellation": "climat:bourgogne-aligote",
+        "source_url": "https://www.domainedangerville.fr/nos-vins-new/"
+      }
+    ]
+  },
+  {
+    "id": "chateau-de-fuisse",
+    "region": "burgundy",
+    "kind": "chateau",
+    "name": "Château de Fuissé",
+    "village": "Fuissé",
+    "site": "https://chateau-fuisse.fr/",
+    "sources": [
+      "https://chateau-fuisse.fr/nos-vins/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-de-fuisse-pouilly-fuisse-1er-cru-le-clos",
+        "name": "Pouilly-Fuissé 1er Cru Le Clos",
+        "colour": "blanc",
+        "appellation": "climat:pouilly-fuisse-premier-cru-le-clos",
+        "source_url": "https://chateau-fuisse.fr/nos-vins/",
+        "monopole": true
+      },
+      {
+        "id": "chateau-de-fuisse-pouilly-fuisse-1er-cru-les-brules",
+        "name": "Pouilly-Fuissé 1er Cru Les Brulés",
+        "colour": "blanc",
+        "appellation": "climat:pouilly-fuisse-premier-cru-les-brules",
+        "source_url": "https://chateau-fuisse.fr/nos-vins/"
+      },
+      {
+        "id": "chateau-de-fuisse-pouilly-fuisse-les-combettes",
+        "name": "Pouilly-Fuissé Les Combettes",
+        "colour": "blanc",
+        "appellation": "climat:pouilly-fuisse",
+        "source_url": "https://chateau-fuisse.fr/nos-vins/"
+      },
+      {
+        "id": "chateau-de-fuisse-pouilly-fuisse-tete-de-cuvee",
+        "name": "Pouilly-Fuissé Tête de Cuvée",
+        "colour": "blanc",
+        "appellation": "climat:pouilly-fuisse",
+        "source_url": "https://chateau-fuisse.fr/nos-vins/"
+      },
+      {
+        "id": "chateau-de-fuisse-saint-veran",
+        "name": "Saint-Véran",
+        "colour": "blanc",
+        "appellation": "climat:saint-veran",
+        "source_url": "https://chateau-fuisse.fr/nos-vins/"
+      },
+      {
+        "id": "chateau-de-fuisse-macon-fuisse",
+        "name": "Mâcon-Fuissé",
+        "colour": "blanc",
+        "appellation": "climat:macon-fuisse",
+        "source_url": "https://chateau-fuisse.fr/nos-vins/"
+      },
+      {
+        "id": "chateau-de-fuisse-macon-villages",
+        "name": "Mâcon-Villages",
+        "colour": "blanc",
+        "appellation": "climat:macon-villages",
+        "source_url": "https://chateau-fuisse.fr/nos-vins/"
+      },
+      {
+        "id": "chateau-de-fuisse-bourgogne-blanc",
+        "name": "Bourgogne Blanc",
+        "colour": "blanc",
+        "appellation": "climat:bourgogne",
+        "source_url": "https://chateau-fuisse.fr/nos-vins/"
+      }
+    ]
+  },
+  {
+    "id": "la-chablisienne",
+    "region": "burgundy",
+    "kind": "winery",
+    "name": "La Chablisienne",
+    "village": "Chablis",
+    "site": "https://chablisienne.com/",
+    "sources": [
+      "https://chablisienne.com/nos-gammes/nos-grand-cru.html"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "la-chablisienne-chablis-grand-cru-chateau-grenouilles",
+        "name": "Chablis Grand Cru Château Grenouilles",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-grenouilles",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-grand-cru.html",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-grand-cru-bougros",
+        "name": "Chablis Grand Cru Bougros",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-bougros",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-grand-cru.html",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-grand-cru-blanchot",
+        "name": "Chablis Grand Cru Blanchot",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-blanchot",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-grand-cru.html",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-grand-cru-les-preuses",
+        "name": "Chablis Grand Cru Les Preuses",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-preuses",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-grand-cru.html",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-grand-cru-vaudesir",
+        "name": "Chablis Grand Cru Vaudésir",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-vaudesir",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-grand-cru.html",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-grand-cru-les-clos",
+        "name": "Chablis Grand Cru Les Clos",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-les-clos",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-grand-cru.html",
+        "grapes": [
+          "Chardonnay"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "domaine-dujac",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Dujac",
+    "village": "Morey-Saint-Denis",
+    "site": "https://www.dujac.com/",
+    "sources": [
+      "https://www.dujac.com/fr/nos-vins"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-dujac-puligny-montrachet-1er-cru-les-combettes",
+        "name": "Puligny-Montrachet 1er Cru Les Combettes",
+        "colour": "blanc",
+        "appellation": "climat:puligny-montrachet-premier-cru-les-combettes",
+        "source_url": "https://www.dujac.com/fr/pdf/50-puligny-montrachet-premier-cru-les-combettes.pdf",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-dujac-morey-saint-denis-1er-cru",
+        "name": "Morey-Saint-Denis 1er Cru",
+        "colour": "rouge",
+        "appellation": "climat:morey-saint-denis-premier-cru",
+        "source_url": "https://www.dujac.com/fr/pdf/30-morey-saint-denis-premier-cru.pdf",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "vineyards": [
+          "climat:morey-saint-denis-premier-cru-les-millandes",
+          "climat:morey-saint-denis-premier-cru-les-charrieres",
+          "climat:morey-saint-denis-premier-cru-les-ruchots",
+          "climat:morey-saint-denis-premier-cru-les-sorbes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "domaine-trapet-pere-et-fils",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Trapet Père et Fils",
+    "village": "",
+    "site": "https://www.domaine-trapet.fr/",
+    "sources": [
+      "https://www.domaine-trapet.fr/fr/vins-bourgogne"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-trapet-pere-et-fils-chambertin-grand-cru",
+        "name": "Chambertin Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:chambertin",
+        "source_url": "https://www.domaine-trapet.fr/fr/vins-bourgogne"
+      },
+      {
+        "id": "domaine-trapet-pere-et-fils-latricieres-chambertin-grand-cru",
+        "name": "Latricières-Chambertin Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:latricieres-chambertin",
+        "source_url": "https://www.domaine-trapet.fr/fr/vins-bourgogne"
+      },
+      {
+        "id": "domaine-trapet-pere-et-fils-chapelle-chambertin-grand-cru",
+        "name": "Chapelle-Chambertin Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:chapelle-chambertin",
+        "source_url": "https://www.domaine-trapet.fr/fr/vins-bourgogne"
+      },
+      {
+        "id": "domaine-trapet-pere-et-fils-gevrey-chambertin-1er-cru-petite-chapelle",
+        "name": "Gevrey-Chambertin 1er Cru Petite Chapelle",
+        "colour": "rouge",
+        "appellation": "climat:gevrey-chambertin-premier-cru-petite-chapelle",
+        "source_url": "https://www.domaine-trapet.fr/fr/vins-bourgogne"
+      },
+      {
+        "id": "domaine-trapet-pere-et-fils-gevrey-chambertin-1er-cru-clos-prieur",
+        "name": "Gevrey-Chambertin 1er Cru Clos Prieur",
+        "colour": "rouge",
+        "appellation": "climat:gevrey-chambertin-premier-cru-clos-prieur",
+        "source_url": "https://www.domaine-trapet.fr/fr/vins-bourgogne"
+      },
+      {
+        "id": "domaine-trapet-pere-et-fils-gevrey-chambertin-1er-cru-capita",
+        "name": "Gevrey-Chambertin 1er Cru Capita",
+        "colour": "rouge",
+        "appellation": "climat:gevrey-chambertin-premier-cru",
+        "source_url": "https://www.domaine-trapet.fr/fr/vins-bourgogne"
+      },
+      {
+        "id": "domaine-trapet-pere-et-fils-gevrey-chambertin-ostrea",
+        "name": "Gevrey-Chambertin Ostrea",
+        "colour": "rouge",
+        "appellation": "climat:gevrey-chambertin",
+        "source_url": "https://www.domaine-trapet.fr/fr/vins-bourgogne"
+      },
+      {
+        "id": "domaine-trapet-pere-et-fils-gevrey-chambertin",
+        "name": "Gevrey-Chambertin",
+        "colour": "rouge",
+        "appellation": "climat:gevrey-chambertin",
+        "source_url": "https://www.domaine-trapet.fr/fr/vins-bourgogne"
+      },
+      {
+        "id": "domaine-trapet-pere-et-fils-gevrey-chambertin-1859",
+        "name": "Gevrey-Chambertin 1859",
+        "colour": "rouge",
+        "appellation": "climat:gevrey-chambertin",
+        "source_url": "https://www.domaine-trapet.fr/fr/vins-bourgogne"
+      },
+      {
+        "id": "domaine-trapet-pere-et-fils-bourgogne-rouge",
+        "name": "Bourgogne Rouge",
+        "colour": "rouge",
+        "appellation": "climat:bourgogne",
+        "source_url": "https://www.domaine-trapet.fr/fr/vins-bourgogne"
+      },
+      {
+        "id": "domaine-trapet-pere-et-fils-marsannay-blanc",
+        "name": "Marsannay Blanc",
+        "colour": "blanc",
+        "appellation": "climat:marsannay",
+        "source_url": "https://www.domaine-trapet.fr/fr/vins-bourgogne"
+      },
+      {
+        "id": "domaine-trapet-pere-et-fils-bourgogne-blanc",
+        "name": "Bourgogne Blanc",
+        "colour": "blanc",
+        "appellation": "climat:bourgogne",
+        "source_url": "https://www.domaine-trapet.fr/fr/vins-bourgogne"
+      }
+    ]
+  },
+  {
+    "id": "domaine-henri-gouges",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Henri Gouges",
+    "village": "Nuits-Saint-Georges",
+    "site": "https://www.gouges.com/",
+    "sources": [
+      "https://www.gouges.com/our-wines/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-henri-gouges-bourgogne-rouge",
+        "name": "Bourgogne Rouge",
+        "colour": "rouge",
+        "appellation": "climat:bourgogne",
+        "source_url": "https://www.gouges.com/portfolio-item/bourgogne-rouge/"
+      },
+      {
+        "id": "domaine-henri-gouges-nuits-saint-georges",
+        "name": "Nuits-Saint-Georges",
+        "colour": "rouge",
+        "appellation": "climat:nuits-saint-georges",
+        "source_url": "https://www.gouges.com/portfolio-item/nuits-saint-georges-village/"
+      },
+      {
+        "id": "domaine-henri-gouges-nuits-saint-georges-1er-cru-les-pruliers",
+        "name": "Nuits-Saint-Georges 1er Cru Les Pruliers",
+        "colour": "rouge",
+        "appellation": "climat:nuits-saint-georges-premier-cru-les-pruliers",
+        "source_url": "https://www.gouges.com/portfolio-item/les-pruliers/"
+      },
+      {
+        "id": "domaine-henri-gouges-nuits-saint-georges-1er-cru-clos-des-porrets-saint-georges",
+        "name": "Nuits-Saint-Georges 1er Cru Clos des Porrets Saint-Georges",
+        "colour": "rouge",
+        "appellation": "climat:nuits-saint-georges-premier-cru-clos-des-porrets-saint-georges",
+        "source_url": "https://www.gouges.com/portfolio-item/clos-des-porrets-saint-georges/",
+        "monopole": true
+      },
+      {
+        "id": "domaine-henri-gouges-bourgogne-blanc",
+        "name": "Bourgogne Blanc",
+        "colour": "blanc",
+        "appellation": "climat:bourgogne",
+        "source_url": "https://www.gouges.com/portfolio-item/la-perriere/",
+        "grapes": [
+          "Pinot Blanc"
+        ],
+        "note": "생산자가 Pinot Gouges라고 부르는 피노 누아의 백색 변이 품종."
+      },
+      {
+        "id": "domaine-henri-gouges-nuits-saint-georges-1er-cru-la-perriere",
+        "name": "Nuits-Saint-Georges 1er Cru La Perrière",
+        "colour": "blanc",
+        "appellation": "climat:nuits-saint-georges-premier-cru",
+        "source_url": "https://www.gouges.com/portfolio-item/la-perriere/",
+        "grapes": [
+          "Pinot Blanc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "domaine-de-villaine",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine de Villaine",
+    "village": "Bouzeron",
+    "site": "https://www.de-villaine.com/",
+    "sources": [
+      "https://www.de-villaine.com/fr/les-vins"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-de-villaine-bouzeron",
+        "name": "Bouzeron",
+        "colour": "blanc",
+        "appellation": "climat:bouzeron",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/1/bouzeron",
+        "grapes": [
+          "Aligoté"
+        ]
+      },
+      {
+        "id": "domaine-de-villaine-bourgogne-cote-chalonnaise-les-clous-aime",
+        "name": "Bourgogne Côte Chalonnaise Les Clous Aimé",
+        "colour": "blanc",
+        "appellation": "climat:bourgogne-cote-chalonnaise",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/10/bourgogne-cote-chalonnaise-les-clous-aime"
+      },
+      {
+        "id": "domaine-de-villaine-rully-les-saint-jacques",
+        "name": "Rully Les Saint-Jacques",
+        "colour": "blanc",
+        "appellation": "climat:rully",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/2/rully-les-saint-jacques"
+      },
+      {
+        "id": "domaine-de-villaine-rully-1er-cru-margotes",
+        "name": "Rully 1er Cru Margotés",
+        "colour": "blanc",
+        "appellation": "climat:rully-premier-cru-margotes",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/12/rully-1er-cru-margotes"
+      },
+      {
+        "id": "domaine-de-villaine-rully-1er-cru-gresigny",
+        "name": "Rully 1er Cru Grésigny",
+        "colour": "blanc",
+        "appellation": "climat:rully-premier-cru-gresigny",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/9/rully-1er-cru-gresigny"
+      },
+      {
+        "id": "domaine-de-villaine-rully-1er-cru-montpalais",
+        "name": "Rully 1er Cru Montpalais",
+        "colour": "blanc",
+        "appellation": "climat:rully-premier-cru-montpalais",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/11/rully-1er-cru-montpalais"
+      },
+      {
+        "id": "domaine-de-villaine-rully-1er-cru-cloux-blanc",
+        "name": "Rully 1er Cru Cloux Blanc",
+        "colour": "blanc",
+        "appellation": "climat:rully-premier-cru-cloux",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/15/rully-1er-cru-cloux-blanc"
+      },
+      {
+        "id": "domaine-de-villaine-rully-1er-cru-raclot",
+        "name": "Rully 1er Cru Raclot",
+        "colour": "blanc",
+        "appellation": "climat:rully-premier-cru-raclot",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/18/rully-1er-cru-raclot"
+      },
+      {
+        "id": "domaine-de-villaine-rully-1er-cru-rabource",
+        "name": "Rully 1er Cru Rabourcé",
+        "colour": "blanc",
+        "appellation": "climat:rully-premier-cru-rabource",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/17/rully-1er-cru-rabource"
+      },
+      {
+        "id": "domaine-de-villaine-rully-1er-cru-cloux-rouge",
+        "name": "Rully 1er Cru Cloux Rouge",
+        "colour": "rouge",
+        "appellation": "climat:rully-premier-cru-cloux",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/16/rully-1er-cru-cloux-rouge"
+      },
+      {
+        "id": "domaine-de-villaine-rully-1er-cru-champs-cloux",
+        "name": "Rully 1er Cru Champs Cloux",
+        "colour": "rouge",
+        "appellation": "climat:rully-premier-cru-champs-cloux",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/14/rully-1er-cru-champs-cloux"
+      },
+      {
+        "id": "domaine-de-villaine-saint-aubin-1er-cru-les-perrieres",
+        "name": "Saint-Aubin 1er Cru Les Perrières",
+        "colour": "blanc",
+        "appellation": "climat:saint-aubin-premier-cru-les-frionnes",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/13/saint-aubin-1er-cru-les-perrieres",
+        "note": "생산자 설명에 따라 Les Perrières 리외디가 속한 Les Frionnes 클리마에 연결."
+      },
+      {
+        "id": "domaine-de-villaine-bourgogne-cote-chalonnaise-la-digoine",
+        "name": "Bourgogne Côte Chalonnaise La Digoine",
+        "colour": "rouge",
+        "appellation": "climat:bourgogne-cote-chalonnaise",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/4/bourgogne-cote-chalonnaise-la-digoine"
+      },
+      {
+        "id": "domaine-de-villaine-bourgogne-cote-chalonnaise-la-fortune",
+        "name": "Bourgogne Côte Chalonnaise La Fortune",
+        "colour": "rouge",
+        "appellation": "climat:bourgogne-cote-chalonnaise",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/7/bourgogne-cote-chalonnaise-la-fortune"
+      },
+      {
+        "id": "domaine-de-villaine-mercurey-les-montots",
+        "name": "Mercurey Les Montots",
+        "colour": "rouge",
+        "appellation": "climat:mercurey",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/3/mercurey-les-montots"
+      },
+      {
+        "id": "domaine-de-villaine-santenay-1er-cru-passetemps",
+        "name": "Santenay 1er Cru Passetemps",
+        "colour": "rouge",
+        "appellation": "climat:santenay-premier-cru-passetemps",
+        "source_url": "https://www.de-villaine.com/fr/les-vins/8/santenay-1er-cru-passetemps"
+      }
+    ]
+  },
+  {
+    "id": "domaine-bruno-lorenzon",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Bruno Lorenzon",
+    "village": "Mercurey",
+    "site": "https://www.domainelorenzon.com/",
+    "sources": [
+      "https://www.domainelorenzon.com/nos-vins/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-bruno-lorenzon-mercurey-1er-cru-les-croichots",
+        "name": "Mercurey 1er Cru Les Croichots",
+        "colour": "blanc",
+        "appellation": "climat:mercurey-premier-cru-les-croichots",
+        "source_url": "https://www.domainelorenzon.com/mercurey-1er-cru-les-croichots/",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-bruno-lorenzon-mercurey-1er-cru-clos-des-barraults",
+        "name": "Mercurey 1er Cru Clos des Barraults",
+        "colour": "blanc",
+        "appellation": "climat:mercurey-premier-cru-clos-des-barraults",
+        "source_url": "https://www.domainelorenzon.com/mercurey-1er-cru-clos-des-barraults/",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-bruno-lorenzon-mercurey-1er-cru-les-champs-martin-blanc",
+        "name": "Mercurey 1er Cru Les Champs Martin Blanc",
+        "colour": "blanc",
+        "appellation": "climat:mercurey-premier-cru-les-champs-martin",
+        "source_url": "https://www.domainelorenzon.com/mercurey-1er-cru-les-champs-martin-blanc/",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-bruno-lorenzon-mercurey-1er-cru-les-champs-martin-rouge",
+        "name": "Mercurey 1er Cru Les Champs Martin Rouge",
+        "colour": "rouge",
+        "appellation": "climat:mercurey-premier-cru-les-champs-martin",
+        "source_url": "https://www.domainelorenzon.com/mercurey-1er-cru-les-champs-martin-rouge/",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "domaine-jean-marc-brocard",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Jean-Marc Brocard",
+    "village": "Préhy",
+    "site": "https://www.brocard.fr/",
+    "sources": [
+      "https://www.demeter.fr/adherents/s-a-s-jean-marc-brocard/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-jean-marc-brocard-chablis-la-boissonneuse",
+        "name": "Chablis La Boissonneuse",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://www.demeter.fr/adherents/s-a-s-jean-marc-brocard/",
+        "note": "Demeter 인증기관의 생산자·빈티지별 제품 목록에서 확인. 생산자 사이트는 점검 중으로 접근 불가."
+      },
+      {
+        "id": "domaine-jean-marc-brocard-chablis-domaine-sainte-claire",
+        "name": "Chablis Domaine Sainte Claire",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://www.demeter.fr/adherents/s-a-s-jean-marc-brocard/",
+        "note": "Demeter 인증기관의 생산자·빈티지별 제품 목록에서 확인. 생산자 사이트는 점검 중으로 접근 불가."
+      },
+      {
+        "id": "domaine-jean-marc-brocard-chablis-domaine-sainte-claire-vieilles-vignes-1946",
+        "name": "Chablis Domaine Sainte Claire Vieilles Vignes 1946",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://www.demeter.fr/adherents/s-a-s-jean-marc-brocard/",
+        "note": "Demeter 인증기관의 생산자·빈티지별 제품 목록에서 확인. 생산자 사이트는 점검 중으로 접근 불가."
+      },
+      {
+        "id": "domaine-jean-marc-brocard-chablis-grand-cru-les-preuses",
+        "name": "Chablis Grand Cru Les Preuses",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-preuses",
+        "source_url": "https://www.demeter.fr/adherents/s-a-s-jean-marc-brocard/",
+        "note": "Demeter 인증기관의 생산자·빈티지별 제품 목록에서 확인. 생산자 사이트는 점검 중으로 접근 불가."
+      },
+      {
+        "id": "domaine-jean-marc-brocard-chablis-1er-cru-les-vau-de-vey",
+        "name": "Chablis 1er Cru Les Vau de Vey",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-vau-de-vey",
+        "source_url": "https://www.demeter.fr/adherents/s-a-s-jean-marc-brocard/",
+        "note": "Demeter 인증기관의 생산자·빈티지별 제품 목록에서 확인. 생산자 사이트는 점검 중으로 접근 불가."
+      },
+      {
+        "id": "domaine-jean-marc-brocard-chablis-1er-cru-montee-de-tonnerre",
+        "name": "Chablis 1er Cru Montée de Tonnerre",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-montee-de-tonnerre",
+        "source_url": "https://www.demeter.fr/adherents/s-a-s-jean-marc-brocard/",
+        "note": "Demeter 인증기관의 생산자·빈티지별 제품 목록에서 확인. 생산자 사이트는 점검 중으로 접근 불가."
+      },
+      {
+        "id": "domaine-jean-marc-brocard-chablis-1er-cru-cote-de-lechet",
+        "name": "Chablis 1er Cru Côte de Léchet",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-cote-de-lechet",
+        "source_url": "https://www.demeter.fr/adherents/s-a-s-jean-marc-brocard/",
+        "note": "Demeter 인증기관의 생산자·빈티지별 제품 목록에서 확인. 생산자 사이트는 점검 중으로 접근 불가."
+      },
+      {
+        "id": "domaine-jean-marc-brocard-petit-chablis-les-plantes",
+        "name": "Petit Chablis Les Plantes",
+        "colour": "blanc",
+        "appellation": "climat:petit-chablis",
+        "source_url": "https://www.demeter.fr/adherents/s-a-s-jean-marc-brocard/",
+        "note": "Demeter 인증기관의 생산자·빈티지별 제품 목록에서 확인. 생산자 사이트는 점검 중으로 접근 불가."
+      }
+    ]
+  },
+  {
+    "id": "chateau-giscours",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Giscours",
+    "village": "",
+    "site": "https://giscours.com/",
+    "sources": [
+      "https://giscours.com/fr/nos-vins/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-giscours-chateau-giscours",
+        "name": "Château Giscours",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://giscours.com/fr/nos-vins/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "chateau-giscours-la-sirene-de-giscours",
+        "name": "La Sirène de Giscours",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://giscours.com/fr/nos-vins/",
+        "role": "second"
+      },
+      {
+        "id": "chateau-giscours-haut-medoc-giscours",
+        "name": "Haut-Médoc Giscours",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://giscours.com/fr/nos-vins/"
+      }
+    ],
+    "estate": "chateau:ch-chateau-giscours"
+  },
+  {
+    "id": "chateau-talbot",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Talbot",
+    "village": "",
+    "site": "https://www.chateau-talbot.com/",
+    "sources": [
+      "https://www.chateau-talbot.com/les-vins/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-talbot-chateau-talbot",
+        "name": "Château Talbot",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://www.chateau-talbot.com/les-vins/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "chateau-talbot-connetable-talbot",
+        "name": "Connétable Talbot",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://www.chateau-talbot.com/les-vins/",
+        "role": "second"
+      }
+    ],
+    "estate": "chateau:ch-chateau-talbot"
+  },
+  {
+    "id": "chateau-beychevelle",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Beychevelle",
+    "village": "",
+    "site": "https://www.beychevelle.com/",
+    "sources": [
+      "https://www.beychevelle.com/fiches-produits/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-beychevelle-chateau-beychevelle",
+        "name": "Château Beychevelle",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://www.beychevelle.com/fiches-produits/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "chateau-beychevelle-amiral-de-beychevelle",
+        "name": "Amiral de Beychevelle",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://www.beychevelle.com/fiches-produits/",
+        "role": "second"
+      },
+      {
+        "id": "chateau-beychevelle-brulieres-de-beychevelle",
+        "name": "Brulières de Beychevelle",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.beychevelle.com/elegance-subtile/brulieres-de-beychevelle/"
+      }
+    ],
+    "estate": "chateau:ch-chateau-beychevelle"
+  },
+  {
+    "id": "chateau-lagrange",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Lagrange",
+    "village": "",
+    "site": "https://chateau-lagrange.com/",
+    "sources": [
+      "https://chateau-lagrange.com/en/chateau-lagrange/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-lagrange-chateau-lagrange",
+        "name": "Château Lagrange",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://chateau-lagrange.com/en/chateau-lagrange/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "chateau-lagrange-les-fiefs-de-lagrange",
+        "name": "Les Fiefs de Lagrange",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://chateau-lagrange.com/en/les-fiefs-de-lagrange/",
+        "role": "second"
+      }
+    ],
+    "estate": "chateau:ch-chateau-lagrange"
+  },
+  {
+    "id": "chateau-kirwan",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Kirwan",
+    "village": "",
+    "site": "https://www.chateau-kirwan.com/",
+    "sources": [
+      "https://www.chateau-kirwan.com/nos-vins/chateau-kirwan/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-kirwan-chateau-kirwan",
+        "name": "Château Kirwan",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.chateau-kirwan.com/nos-vins/chateau-kirwan/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "chateau-kirwan-charmes-de-kirwan",
+        "name": "Charmes de Kirwan",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.chateau-kirwan.com/wp-content/uploads/2024/11/2021-CHARMES-DE-KIRWAN-FACT-SHEET-GB.pdf",
+        "role": "second"
+      }
+    ],
+    "estate": "chateau:ch-chateau-kirwan"
+  },
+  {
+    "id": "chateau-leoville-barton",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Léoville Barton",
+    "village": "",
+    "site": "https://www.leoville-barton.com/",
+    "sources": [
+      "https://www.leoville-barton.com/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-leoville-barton-chateau-leoville-barton",
+        "name": "Château Léoville Barton",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://www.leoville-barton.com/",
+        "role": "grand_vin"
+      },
+      {
+        "id": "chateau-leoville-barton-la-reserve-de-leoville-barton",
+        "name": "La Réserve de Léoville Barton",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://www.leoville-barton.com/en/wines/1/la-reserve-de-leoville-barton",
+        "role": "second"
+      }
+    ],
+    "estate": "chateau:ch-chateau-leoville-barton"
   }
 ]

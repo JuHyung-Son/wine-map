@@ -38,16 +38,17 @@ INAO 데이터는 참고용이다(공식 경계는 INAO 도면). 화면에 출�
 
 사실만 옮기고 항목마다 출처 URL을 남긴다. 서버가 시작할 때 읽고(`-content`), 존재하지 않는 클리마 id를 가리키면 시작하지 않는다.
 
-- `producers.json` — 생산자와 뀌베. 모든 산지가 같은 형식을 쓴다. 지금은 부르고뉴 도멘 10곳, 뀌베 109개.
+- `producers.json` — 생산자와 뀌베. 모든 산지가 같은 형식을 쓴다. 현재 생산자 55곳(부르고뉴 30·보르도 25), 뀌베 299개(2026-10-18).
   - 생산자: `id`, `region`(burgundy | bordeaux), `kind`(domaine | chateau | maison | winery), `name`, `ko`(선택), `village`(셀러 코뮌), `estate`(생산자 자체가 장소일 때, 예: `chateau:ch-chateau-lafite-rothschild`), `site`, `sources`, `accessed`, 셀러 좌표, `wines`
   - 뀌베: `id`(전체에서 유일), `name`, `ko`, `role`(grand_vin | second | third, 보르도 샤토용), `colour`(rouge | blanc | rose), `style`(sweet | sparkling), `grapes`(생산자가 공개한 식재 품종), `appellation`(라벨의 AOC·클리마), `vineyards`(포도가 나오는 밭, 2곳 이상이면 블렌드), `monopole`, `source_url`, `note`
   - 장소는 `종류:id` 참조로 적는다: `climat:`(INAO 클리마·AOC), `lieudit:`(지적도 리외디), `bx:`(보르도 AOC), `chateau:`(보르도 등급 샤토). 서버가 시작할 때 모든 참조와 산지 일치를 검사하고, 틀리면 시작하지 않는다. 새 산지는 `internal/server/wines.go`의 `placeRegion`·`resolvePlace`에 장소 종류를 더한다.
   - 서버가 이 참조로 생산자 → 뀌베 → 장소, 장소 → 뀌베 → 생산자를 잇는다: `/api/producer/{id}`, `/api/wine/{id}`(같은 생산자의 다른 뀌베, 같은 밭의 다른 생산자 뀌베), `/api/wines?place=종류:id`. 검색은 생산자 이름, 생산자+뀌베("roumier amoureuses"), 장소 이름과 다른 뀌베 이름("Cuvée de l'Abeille")을 찾는다.
-  - 출처는 각 도멘 공식 사이트(2026-10-17 열람). 계획한 de Vogüé·Coche-Dury·William Fèvre는 공식 사이트를 열 수 없어 Liger-Belair·Clos de Tart·Ponsot로 대체했다. Drouhin은 사이트가 도멘·네고스 와인을 나누지 않아 도멘 와인 판정이 불완전하다.
-- `owners.json` — 그랑 크뤼와 주요 1er 모노폴 59곳의 모노폴 여부·소유자 수. 도멘 공식 출처는 일부이고 나머지는 위키백과·전문지 등 2차 자료(`sources[].type`). 출처마다 수치가 다르면 `owners_note`·`doubt`에 함께 적었다.
+  - 출처는 생산자 공식 사이트·산지 공식 기관·인증기관 Demeter 자료(2026-10-17~18 열람). 빈티지별 블렌딩 비율은 상시 품종 정보로 일반화하지 않는다. 계획한 de Vogüé·Coche-Dury·William Fèvre는 공식 사이트를 열 수 없어 Liger-Belair·Clos de Tart·Ponsot로 대체했다. Drouhin은 maison으로 분류하며, 개별 와인의 자가 소유 밭 여부를 일괄 추정하지 않는다. Liger-Belair는 후속 조회에서 원문에 광고성 문구 혼입이 발견되어 재검증을 보류했다.
+- `owners.json` — 그랑 크뤼와 주요 1er 등 62곳의 모노폴 여부·소유자 수. 도멘 공식 출처는 일부이고 나머지는 위키백과·전문지 등 2차 자료(`sources[].type`). 출처마다 수치가 다르면 `owners_note`·`doubt`에 함께 적었다.
 - `chablis-premier-cru.json` — AOC Chablis 규정(cahier des charges)의 1er 대표 클리마 17개, 소속 클리마, 클리마별 지적도 lieu-dit. INAO 파일에 없는 대표 클리마 8개는 파이프라인이 해당 lieu-dit을 INAO 샤블리 1er 구역으로 5 m 격자 잘라 그린다(`approx: true`, 경계 추정). Côte de Vaubarousse는 지적도 lieu-dit이 1er 구역과 거의 겹치지 않아 그리지 않는다.
-- `villages.json`(코트 드 뉘 마을 8곳), `tour.json`(코트 드 뉘 그랑 크뤼 24곳, 북→남), `history.json`(사건 8개), `etymology.json`(클리마 이름 유래 19곳) — 한국어 글 `text_ko`와 출처 `sources[]`. 출처는 BIVB(vins-bourgogne.fr)·climats-bourgogne.com(`official`)과 위키백과 등(`secondary`). 화면은 출처 종류에 따라 "공식 자료"·"2차 자료" 배지를 붙인다. 글이 없거나 출처가 없는 항목은 서버가 거부한다.
+- `villages.json`(마을 26곳), `tour.json`(그랑 크뤼 38곳: 코트 드 뉘 24·몽라셰군 5·샤블리 7·코르통군 2), `history.json`(사건 8개), `etymology.json`(클리마 이름 유래 35곳) — 한국어 글 `text_ko`와 출처 `sources[]`. 출처는 BIVB(vins-bourgogne.fr)·climats-bourgogne.com(`official`)과 위키백과 등(`secondary`). 화면은 출처 종류에 따라 "공식 자료"·"2차 자료" 배지를 붙인다. 글이 없거나 출처가 없는 항목은 서버가 거부한다.
 - `producers.json`의 `address`·`lonlat` — 도멘 공식 사이트(없으면 SIRENE 등록 주소)의 셀러 주소를 BAN(adresse.data.gouv.fr, Licence Ouverte)으로 좌표 변환. `coord_src`가 `ban-street`면 번지가 없어 거리 단위 위치다. Google Maps·OSM은 쓰지 않았다.
+- 2026-10-18 수집 범위·보류 항목은 `docs/content-collection-2026-10-18.json`과 `docs/content-review-2026-10-18.json`에 기록했다. 신규 생산자는 셀러 좌표를 추측하지 않고 비워 두었으며, 보르도는 기존 샤토 위치에 연결한다. 모든 생산자의 전체 카탈로그를 확보한 것은 아니다.
 - 만든 방법: 조사 결과를 `.data/scripts/make_content.py`·`make_chablis1er.py`로 한 번 변환했다. 이후에는 이 파일을 직접 고친다.
 
 ## 서버·웹

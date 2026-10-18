@@ -111,6 +111,11 @@ func Open(dataDir, webDir string) (*Server, error) {
 	for i := range s.index.Entries {
 		e := &s.index.Entries[i]
 		e.Ko = koName(e)
+		// Laroche labels use the plural; INAO names this climat Blanchot.
+		// https://larochewines.com/cuvee/les-blanchots/
+		if e.ID == "chablis-grand-cru-blanchot" {
+			e.Aliases = append(e.Aliases, "Les Blanchots", "Chablis Grand Cru Les Blanchots")
+		}
 		s.byID[e.ID] = e
 		if e.Parent != "" {
 			s.children[e.Parent] = append(s.children[e.Parent], e.ID)

@@ -464,7 +464,7 @@ export function MapView(props: Props) {
       ? VIEW_3D
       : state.current.terrain
         ? { pitch: Math.max(map.getPitch(), 50), bearing: map.getBearing() }
-        : { pitch: map.getPitch(), bearing: map.getBearing() };
+        : { pitch: 0, bearing: 0 };
     const pad = 80;
     const { left = 0, bottom = 0 } = state.current.inset;
     const cam = map.cameraForBounds(

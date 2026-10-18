@@ -307,5 +307,159 @@
     "accessed": "2026-10-17"
    }
   ]
+ },
+ {
+  "climat_id": "montrachet",
+  "text_ko": "몽라셰는 퓔리니와 샤사뉴 두 마을에 걸친 Chardonnay 화이트 그랑 크뤼다. 해발 약 250~270m에 자리하고, 단단한 석회암 위의 얕은 토양에 붉은 이회토 띠가 지난다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/montrachet%2C2377%2C9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzU1Jnw%3D",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chevalier-montrachet",
+  "text_ko": "슈발리에 몽라셰는 퓔리니에 있는 Chardonnay 화이트 그랑 크뤼다. 해발 약 265~290m로 몽라셰보다 높은 비탈에 자리하며, 토양은 얕고 돌이 많다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/montrachet%2C2377%2C9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzU1Jnw%3D",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "batard-montrachet",
+  "text_ko": "바타르 몽라셰는 퓔리니와 샤사뉴에 걸쳐 있는 Chardonnay 화이트 그랑 크뤼다. 해발 약 240~250m의 낮은 비탈에 있으며, BIVB는 산기슭 쪽의 두껍고 점토가 많은 석회질 갈색 토양을 설명한다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/montrachet%2C2377%2C9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzU1Jnw%3D",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "bienvenues-batard-montrachet",
+  "text_ko": "비앵브뉘 바타르 몽라셰는 퓔리니에 있는 Chardonnay 화이트 그랑 크뤼다. 몽라셰 주변 그랑 크뤼군의 하나로, 해발 약 240~250m 구역에 자리한다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/montrachet%2C2377%2C9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzU1Jnw%3D",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "criots-batard-montrachet",
+  "text_ko": "크리오 바타르 몽라셰는 샤사뉴에 있는 Chardonnay 화이트 그랑 크뤼다. 해발 약 240~250m 구역에 자리하며, 퓔리니 쪽의 비앵브뉘와 구분되는 별도 AOC다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/montrachet%2C2377%2C9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzU1Jnw%3D",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru-blanchot",
+  "text_ko": "블랑쇼는 샤블리 그랑 크뤼의 클리마다. 이곳의 일부를 소유한 Domaine Laroche는 남동향의 가파른 비탈과 점토, 지표에 드러나는 키메리지안 지층을 소개한다. 생산자 자료에 나타난 밭의 설명이며 모든 소유자의 와인 스타일을 뜻하지는 않는다.",
+  "sources": [
+   {
+    "url": "https://larochewines.com/cuvee/les-blanchots/",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru-bougros",
+  "text_ko": "부그로는 샤블리 그랑 크뤼 언덕의 서쪽에 있다. 위쪽은 남서향의 넓고 완만한 구역이고 아래쪽은 남향의 더 가파른 비탈이다. BIVB는 위쪽 토양이 더 깊고 점토·이회토가 많다고 설명한다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/le-terroir/les-climats-de-chablis-des-micro-terroirs/bougros,1269,15531.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru-les-clos",
+  "text_ko": "레 클로는 샤블리 그랑 크뤼의 일곱 클리마 가운데 가장 넓다. 남서향 비탈 전체에 걸쳐 있고 위로 갈수록 돌과 석회질이 많아지며, 아래쪽은 더 깊고 점토가 많은 토양이다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/le-terroir/les-climats-de-chablis-des-micro-terroirs/les-clos,1269,15532.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru-grenouilles",
+  "text_ko": "그르누이유는 샤블리 그랑 크뤼의 일곱 클리마 가운데 가장 작다. 스랭강 가까이에서 남·남서쪽을 향하며, 돌이 섞인 얕은 점토 토양 아래로 키메리지안 이회암·석회암 지층이 놓인다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/le-terroir/les-climats-de-chablis-des-micro-terroirs/grenouilles,1269,15533.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru-preuses",
+  "text_ko": "프뢰즈는 샤블리 계곡을 내려다보는 남·남서향 클리마다. BIVB는 표층에 갈색 점토석회질 토양이 주로 나타나지만, 일부 구획에는 얕고 더 밝은 점토가 있다고 설명한다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/le-terroir/les-climats-de-chablis-des-micro-terroirs/preuses,1269,15534.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru-valmur",
+  "text_ko": "발뮈르는 원형극장 같은 지형의 샤블리 그랑 크뤼 클리마다. 남쪽에서 서쪽을 향한 구역과 더 서늘한 북서향 구역이 함께 있다. 아래쪽은 깊고 갈색인 토양, 위쪽은 얕고 밝은 토양이 나타난다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/le-terroir/les-climats-de-chablis-des-micro-terroirs/valmur,1269,15536.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru-vaudesir",
+  "text_ko": "보데지르는 바람을 피하는 작은 골짜기의 원형극장 같은 지형에 자리한다. 남향과 더 서늘한 북향 비탈이 함께 있어 구획별 조건이 다르다. 토양에는 점토 비중이 크고 지하에는 키메리지안 이회암이 놓인다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/le-terroir/les-climats-de-chablis-des-micro-terroirs/vaudesir,1269,15535.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "corton",
+  "text_ko": "코르통은 알록스 코르통·라두아 세리니·페르낭 베르즐레스에 걸친 그랑 크뤼다. Pinot Noir 레드가 중심이지만 Chardonnay 화이트도 있다. 레드는 Corton 뒤에 생산 클리마 이름을 붙일 수 있다. 넓은 산지의 여러 밭을 하나의 와인 스타일로 단정하지 않고 개별 밭과 생산자를 함께 살펴보는 것이 좋다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/corton,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MjkxJnw=",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "corton-charlemagne",
+  "text_ko": "코르통 샤를마뉴는 코르통 언덕의 Chardonnay 화이트 그랑 크뤼다. 알록스 코르통·라두아 세리니·페르낭 베르즐레스에 걸치며, BIVB는 해발 280~330m의 높은 구역과 상당 부분의 남서향 비탈을 설명한다. 레드 중심의 Corton과 이름은 비슷하지만 별도 AOC다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/corton-charlemagne,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9Mjk0Jnw=",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
  }
 ]

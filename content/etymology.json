@@ -1,17 +1,12 @@
 [
  {
   "climat_id": "chambertin",
-  "text_ko": "베르탱(Bertin)이라는 농부가 클로 드 베즈 옆 자기 밭에 포도를 심어 그 밭이 '베르탱의 밭(Champ de Bertin)'으로 불렸다고 전해진다. 기록상으로는 1219년 'Campo Bertyun', 1584년 'Champ Bretin', 'Climat de Champt Berthin'이 나타난다.",
+  "text_ko": "Domaine Trapet는 1219년의 campo Bertuyn 표기를 소개하며 이름을 Bertin이라는 사람이 가진 밭과 연결한다. 생산자가 소개하는 지명 해석이며, 농부에 관한 구체적인 일화까지 확인한 것은 아니다.",
   "sources": [
    {
-    "url": "https://fr.wikipedia.org/wiki/Chambertin",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://www.climats-bourgogne.com/fr/frise-historique_50.html",
-    "type": "official",
-    "accessed": "2026-10-17"
+    "url": "https://www.domaine-trapet.fr/fr/vins-bourgogne/terroirs-et-vins/1/le-chambertin",
+    "type": "domaine",
+    "accessed": "2026-10-18"
    }
   ]
  },
@@ -71,17 +66,12 @@
  },
  {
   "climat_id": "echezeaux",
-  "text_ko": "이 AOC는 구성 클리마 중 하나인 'Echezeaux du Dessus'의 이름을 따랐다. 위키백과는 '에셰조'가 무너진 건물, 곧 생비방 드 베르지 수도원 농장 건물의 흔적을 가리킨다고 설명한다. 공식 사이트는 여러 'Chezeaux' 지명이 집 자체보다 집을 지을 터를 뜻하는 후기 라틴어 casa, casale, casalis에서 왔다고 설명한다.",
+  "text_ko": "부르고뉴 클리마 협회는 Chezeaux·Echézeaux 계열 지명을 후기 라틴어 casa·casale·casalis와 연결한다. 집 자체보다 집을 세울 터를 가리켰다는 설명이다.",
   "sources": [
-   {
-    "url": "https://fr.wikipedia.org/wiki/Échezeaux",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
    {
     "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
     "type": "official",
-    "accessed": "2026-10-17"
+    "accessed": "2026-10-18"
    }
   ]
  },
@@ -195,38 +185,23 @@
  },
  {
   "climat_id": "corton-charlemagne",
-  "text_ko": "'코르통(Corton)'에 대해서는 여러 설이 있다. 1212년 'Vineae de Cortun' 등의 기록이 있지만 어원은 불분명하다. 첫째는 'Curtis Othonis(오통의 영지)'가 줄어든 말이라는 설이다. 둘째는 Landrieu-Lussigny가 1483년 문서를 근거로 신성로마제국 황제 오토 1세의 왕령지를 가리킨다고 보는 설이다. 또 775년 샤를마뉴가 'Curtis Othoni'에 있던 자기 포도밭을 기증했다는 전승도 있다. '샤를마뉴'는 이 언덕을 소유했다고 하는 샤를마뉴 황제에서 왔으며, 1375년 솔리외의 생탕드로슈 참사회가 'Clos le Charlemagne'를 임대한 것이 첫 기록이다. 황제의 수염이 붉게 물들지 않도록 황후가 화이트 와인을 선호해 흰 품종을 심었다는 이야기는 후대의 전설이다.",
+  "text_ko": "BIVB는 Charlemagne라는 이름을 샤를마뉴 황제와 연결하며, 775년 황제가 이곳 포도밭을 솔리외의 생탕도슈 수도원에 기증했다고 설명한다. 황제의 수염에 관한 이야기는 역사적 사실의 근거로 사용하지 않는다.",
   "sources": [
    {
-    "url": "https://fr.wikipedia.org/wiki/Corton",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://fr.wikipedia.org/wiki/Corton-charlemagne",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://en.wikipedia.org/wiki/Corton-Charlemagne",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/corton-charlemagne,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9Mjk0Jnw=",
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ]
  },
  {
   "climat_id": "montrachet",
-  "text_ko": "1253년 'Mont Rachaz', 1287년 'Mont Raschat', 1473년 'Montrachat/Monrachet'로 기록되었으며, 그래서 끝의 t를 발음하지 않는다. 뜻에 대해서는 두 설이 있다. 하나는 옛날 이곳에 둥지를 틀던 작은 맹금 'rachet'의 산이라는 설이다. 다른 하나는 '대머리 산, 헐벗은 산'이라는 설로, 지역어 râche(두피병인 백선)에서 나와 가시덤불과 회양목만 자라던 돌투성이 언덕을 가리킨다고 본다. 공식 사이트는 두 번째 설을 따른다.",
+  "text_ko": "부르고뉴 클리마 협회는 Montrachet를 식생이 빈약한 언덕, 즉 ‘민둥산’에 빗댄 이름으로 설명한다. 지역어 râche와 연결하는 해석이다.",
   "sources": [
-   {
-    "url": "https://fr.wikipedia.org/wiki/Montrachet",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
    {
     "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
     "type": "official",
-    "accessed": "2026-10-17"
+    "accessed": "2026-10-18"
    }
   ]
  },
@@ -254,12 +229,193 @@
  },
  {
   "climat_id": "chambolle-musigny-premier-cru-les-amoureuses",
-  "text_ko": "'레 자무뢰즈(Les Amoureuses)'라는 이름은 점토질 흙이 포도 재배자의 발에 달라붙는 데서 왔다고 한다(위키백과 각주, 출처 표시 없음).",
+  "text_ko": "Joseph Drouhin은 Les Amoureuses라는 이름을 발과 도구에 잘 달라붙는 흙과 연결해 설명한다. 생산자가 소개하는 어원 해석이며, 이름에 얽힌 이야기와 확정된 역사적 사실을 구분할 필요가 있다.",
   "sources": [
    {
-    "url": "https://fr.wikipedia.org/wiki/Chambolle-musigny",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://www.drouhin.com/fr_FR/vin/chambolle-musigny-premier-cru-amoureuses/2023",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru-blanchot",
+  "text_ko": "Domaine Laroche는 Blanchots라는 이름이 비탈의 흰 점토에서 유래했을 가능성을 소개한다. 출처도 추정형으로 설명하므로 확정된 어원으로 단정하지 않는다.",
+  "sources": [
+   {
+    "url": "https://larochewines.com/cuvee/les-blanchots/",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "beaune-premier-cru-les-feves",
+  "text_ko": "Domaine Chanson에 따르면 Clos des Fèves는 1307년 Fae라는 이름으로 기록되었으며, 생산자는 이를 너도밤나무를 뜻하는 라틴어와 연결해 설명한다.",
+  "sources": [
+   {
+    "url": "https://www.domaine-chanson.com/vin/beaune-1er-cru-clos-des-feves-monopole/",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "rully-premier-cru-gresigny",
+  "text_ko": "Grésigny의 어원은 생산자 설명이 서로 다르다. Jacqueson은 갈로로만 시대 인명 Gracinius와 연결하고, de Villaine은 부르고뉴 방언의 가파른 작은 비탈이라는 해석을 소개한다. 어느 쪽도 확정된 어원으로 단정하지 않는다.",
+  "sources": [
+   {
+    "url": "https://jacqueson.catapulpe.fr/sites/development/files/2022-07/gresigny.pdf",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   },
+   {
+    "url": "https://www.de-villaine.com/fr/les-vins/9/rully-1er-cru-gresigny",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru-bougros",
+  "text_ko": "BIVB는 Bougros가 좁아진 통로를 뜻하는 옛말과 관련되었을 가능성을 소개한다. 발치의 스랭강이 만드는 좁은 길과 연결하는 해석이며 확정된 어원은 아니다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/le-terroir/les-climats-de-chablis-des-micro-terroirs/bougros,1269,15531.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru-les-clos",
+  "text_ko": "BIVB는 Les Clos라는 이름을 과거 밭을 둘러싸던 마른돌 담장에서 유래한 것으로 설명한다. 담장은 소유 경계를 나누고 침식과 동물의 침입을 막는 역할도 했다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/le-terroir/les-climats-de-chablis-des-micro-terroirs/les-clos,1269,15532.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru-grenouilles",
+  "text_ko": "Grenouilles는 개구리를 뜻한다. BIVB는 1321년 문서에 grenoille·gernoille 표기가 나타난다고 설명하며, 가까운 스랭강의 환경과 이름을 연결해 소개한다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/le-terroir/les-climats-de-chablis-des-micro-terroirs/grenouilles,1269,15533.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru-preuses",
+  "text_ko": "BIVB는 Preuses를 돌을 뜻하는 pierre와 연결한다. 밭 가장자리의 옛 로마 길이 voie pierreuse로 불렸고, 이 말이 변해 이름이 되었다는 설명이다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/le-terroir/les-climats-de-chablis-des-micro-terroirs/preuses,1269,15534.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru-valmur",
+  "text_ko": "BIVB는 Valmur의 어원으로 두 가능성을 소개한다. 산딸기류 열매를 가리키던 meures가 있는 골짜기라는 해석과, 돌담·돌무더기를 뜻하는 meurs 또는 murgers에서 왔다는 해석이다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/le-terroir/les-climats-de-chablis-des-micro-terroirs/valmur,1269,15536.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru-vaudesir",
+  "text_ko": "BIVB는 Vaudésir에 두 가지 어원설을 제시한다. 소망·바람을 뜻하는 옛말에서 변했다는 설과, 중세 포도 재배자 가문 Desay의 골짜기라는 말에서 왔다는 설이다. 어느 하나로 단정하지 않는다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/le-terroir/les-climats-de-chablis-des-micro-terroirs/vaudesir,1269,15535.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "charmes-chambertin",
+  "text_ko": "부르고뉴 클리마 협회는 Charmes를 묵정밭을 뜻하는 chaume의 변형으로 설명한다. 이 해석에서 이름은 매력이나 나무 종류가 아니라 옛 토지 이용을 가리킨다.",
+  "sources": [
+   {
+    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "vosne-romanee-premier-cru-aux-brulees",
+  "text_ko": "부르고뉴 클리마 협회는 Aux Brûlées라는 이름에서 불로 땅을 개간하던 흔적을 읽는다. 이름만으로 오늘날 포도밭의 온도를 설명하는 것은 아니다.",
+  "sources": [
+   {
+    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "meursault-premier-cru-genevrieres",
+  "text_ko": "BIVB는 Genevrières라는 이름을 석회질의 척박한 땅에서도 자라는 노간주나무류 genévrier와 연결한다. 이 클리마에는 Genevrières Dessus와 Dessous 등의 리외디가 포함된다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/nos-climats-et-lieux-dits/des-origines-tres-variees/l-environnement/des-climats-uniques-nes-d-un-environnement-naturel-varie,2430,9176.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "meursault-premier-cru-perrieres",
+  "text_ko": "BIVB는 Perrière가 주로 돌을 캐던 채석장을 가리킨다고 설명하며 뫼르소의 Perrières를 예로 든다. 다만 같은 말이 옛 돌길 주변의 밭을 가리키는 경우도 있다고 덧붙인다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/nos-climats-et-lieux-dits/des-origines-tres-variees/l-environnement/des-climats-uniques-nes-d-un-environnement-naturel-varie,2430,9176.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "puligny-montrachet-premier-cru-les-combettes",
+  "text_ko": "BIVB는 Combettes를 골짜기를 뜻하는 combe와 관련된 지명으로 소개한다. 이름은 밭 주변의 지형을 읽는 단서다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/nos-climats-et-lieux-dits/des-origines-tres-variees/l-environnement/des-climats-uniques-nes-d-un-environnement-naturel-varie,2430,9176.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "mercurey-premier-cru-les-combins",
+  "text_ko": "BIVB는 Les Combins를 골짜기·움푹한 곳을 뜻하는 combe 계열 지명으로 소개한다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/nos-climats-et-lieux-dits/des-origines-tres-variees/l-environnement/des-climats-uniques-nes-d-un-environnement-naturel-varie,2430,9176.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "latricieres-chambertin",
+  "text_ko": "Domaine Trapet는 Latricières의 어원이 확실하지 않다고 밝힌다. ‘작은 경이로움’이라는 해석과 척박한 땅을 뜻한다는 해석을 함께 소개하므로 어느 한쪽으로 단정하지 않는다.",
+  "sources": [
+   {
+    "url": "https://www.domaine-trapet.fr/fr/vins-bourgogne/terroirs-et-vins/2/latricieres",
+    "type": "domaine",
+    "accessed": "2026-10-18"
    }
   ]
  }

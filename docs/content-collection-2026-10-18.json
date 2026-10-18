@@ -1,0 +1,107 @@
+{
+  "date": "2026-10-18",
+  "status": "partial",
+  "counts": {
+    "producers_before": 10,
+    "producers_after": 39,
+    "wines_before": 109,
+    "wines_after": 179,
+    "village_cards": 15,
+    "tour_cards": 36,
+    "etymology_cards": 28,
+    "owner_records": 60
+  },
+  "stages": [
+    {
+      "order": 1,
+      "scope": "기존 도멘 10곳",
+      "result": "공식 목록 대조 및 Rousseau·Bonneau du Martray 품종 보강. 기존 109개 개별 사실의 전수 감사는 미완료."
+    },
+    {
+      "order": 2,
+      "scope": "보르도",
+      "result": "공식 확인된 19곳 48개. Lafite 2개 후보는 원문 접근 실패로 제외."
+    },
+    {
+      "order": 3,
+      "scope": "부르고뉴 지역 확대",
+      "result": "샤블리·샬로네즈·마코네·코트 드 본 등 10곳 22개 추가."
+    },
+    {
+      "order": 4,
+      "scope": "마을 카드",
+      "result": "7곳 추가."
+    },
+    {
+      "order": 5,
+      "scope": "소유",
+      "result": "Faiveley Clos des Myglands 모노폴 1건. 기존 소유자 수 미확인 12곳은 그대로 미확인."
+    },
+    {
+      "order": 6,
+      "scope": "투어·어원",
+      "result": "몽라셰군 5·샤블리 7 투어 추가. 어원 9건 추가. 복수설·추정형은 그대로 구분."
+    }
+  ],
+  "decisions": [
+    "Clos du Marquis를 Léoville Las Cases의 세컨드로 등록하지 않음.",
+    "Alter Ego·Pagodes de Cos 등 공식 자료의 독립적 표현을 존중해 second 역할을 추측하지 않음.",
+    "Angelus의 Tempo는 Bordeaux, N°3는 Saint-Émilion으로 개별 연결.",
+    "Moutonne는 Vaudésir·Preuses 일부에 걸친 모노폴이며 두 클리마 전체의 소유권으로 확장하지 않음.",
+    "Tournant de Pouilly는 Les Reisses, Les Sétilles는 Bourgogne AOC에 연결.",
+    "신규 좌표 추정·사진 복제·빈티지별 비율 일반화 없음."
+  ],
+  "pending": [
+    {
+      "item": "Château Lafite Rothschild / Carruades; William Fèvre",
+      "reason": "lafite.com 공식 원문 502·타임아웃, vin.co 기술자료 재조회 실패. 검색 요약만으로 본문 대조를 대체하지 않음.",
+      "sources": [
+        "https://www.lafite.com/fr/domaines/chateau-lafite-rothschild-fr/deguster/",
+        "https://www.lafite.com/fr/domaines/william-fevre/deguster/"
+      ]
+    },
+    {
+      "item": "de Vogüé·Coche-Dury",
+      "reason": "기존 공식 사이트 접근 보류 유지. 이번에 해결되지 않음."
+    },
+    {
+      "item": "Drouhin 도멘/네고스 구분; Méo Clos Saint-Philibert AOC",
+      "reason": "목록만으로 확정하지 않음."
+    },
+    {
+      "item": "Bouchard / Domaine des Cabottes",
+      "reason": "소유·브랜드 변경 가능성. 현행 공식 자료 대조 전 신규 등록 보류."
+    },
+    {
+      "item": "La Soufrandière Les Quarts / Les Longeays",
+      "reason": "신규 1er 등급과 구 빈티지 표기 구분 필요. 이번 반영 제외."
+    },
+    {
+      "item": "Clos des Fèves의 전체 클리마 소유",
+      "reason": "와인 페이지의 모노폴 표기는 반영하되 Les Fèves 전체 도형과 동일 범위인지 추가 확인 전 owners 추가는 보류."
+    },
+    {
+      "item": "후속 수집",
+      "reason": "보르도 나머지 샤토, 부르고뉴 생산자 30~50곳 목표, 마코네 등 마을 카드, 코르통 투어, 기존 2차 어원·소유 자료 공식 대조 미완료."
+    },
+    {
+      "item": "라벨 Blanchots / Blanchot 별칭",
+      "reason": "실제 신규 라벨 브라우저 검증 중 복수 Les Blanchots 입력은 일반 Chablis Grand Cru로 해석됨. 공식 와인 이름은 변경하지 않음. 단수 Blanchot의 API·밭 연결 정상. 기능 수정 미실시."
+    }
+  ],
+  "validation": [
+    "go test ./... 통과 (실제 데이터 링크·보르도 라벨 회귀 테스트 포함)",
+    "go vet ./... 통과",
+    "로컬 서버 시작 및 전체 콘텐츠 참조 검증 통과",
+    "web/scripts/wines.mjs, content.mjs 통과 (page errors 없음)",
+    "신규 보르도 Petit Lion·샤블리 Laroche Blanchot·Olivier Leflaive Sétilles 검색 및 패널 확인 통과. Blanchots 복수 라벨 실패는 pending에 기록",
+    "기존 이야기·소유 항목 보존 및 git diff --check 통과"
+  ],
+  "not_performed": [
+    "커밋",
+    "push",
+    "운영 배포",
+    "새 좌표 확보",
+    "외부 출처 내용의 지속적 최신성 보장"
+  ]
+}

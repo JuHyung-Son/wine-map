@@ -1,0 +1,573 @@
+{
+  "date": "2026-10-18",
+  "scope": "로컬 1~4단계. 커밋·배포 없음.",
+  "baseline": {
+    "producers": 39,
+    "wines": 179,
+    "villages": 15,
+    "tour": 36,
+    "etymology": 28,
+    "owners": 60
+  },
+  "after": {
+    "producers": 55,
+    "wines": 299,
+    "burgundy_producers": 30,
+    "burgundy_wines": 237,
+    "bordeaux_producers": 25,
+    "bordeaux_wines": 62,
+    "villages": 26,
+    "tour": 38,
+    "etymology": 35,
+    "owners": 62
+  },
+  "label_fix": {
+    "alias": "Les Blanchots",
+    "canonical": "chablis-grand-cru-blanchot",
+    "regression_test": "TestBlanchotLabelAlias"
+  },
+  "added_producers": [
+    {
+      "id": "domaine-de-montille",
+      "wines": 32,
+      "sources": [
+        "https://www.demontille.com/fr_FR/les-vins"
+      ]
+    },
+    {
+      "id": "domaine-marquis-dangerville",
+      "wines": 12,
+      "sources": [
+        "https://www.domainedangerville.fr/nos-vins-new/"
+      ]
+    },
+    {
+      "id": "chateau-de-fuisse",
+      "wines": 8,
+      "sources": [
+        "https://chateau-fuisse.fr/nos-vins/"
+      ]
+    },
+    {
+      "id": "la-chablisienne",
+      "wines": 6,
+      "sources": [
+        "https://chablisienne.com/nos-gammes/nos-grand-cru.html"
+      ]
+    },
+    {
+      "id": "domaine-dujac",
+      "wines": 2,
+      "sources": [
+        "https://www.dujac.com/fr/nos-vins"
+      ]
+    },
+    {
+      "id": "domaine-trapet-pere-et-fils",
+      "wines": 12,
+      "sources": [
+        "https://www.domaine-trapet.fr/fr/vins-bourgogne"
+      ]
+    },
+    {
+      "id": "domaine-henri-gouges",
+      "wines": 6,
+      "sources": [
+        "https://www.gouges.com/our-wines/"
+      ]
+    },
+    {
+      "id": "domaine-de-villaine",
+      "wines": 16,
+      "sources": [
+        "https://www.de-villaine.com/fr/les-vins"
+      ]
+    },
+    {
+      "id": "domaine-bruno-lorenzon",
+      "wines": 4,
+      "sources": [
+        "https://www.domainelorenzon.com/nos-vins/"
+      ]
+    },
+    {
+      "id": "domaine-jean-marc-brocard",
+      "wines": 8,
+      "sources": [
+        "https://www.demeter.fr/adherents/s-a-s-jean-marc-brocard/"
+      ]
+    },
+    {
+      "id": "chateau-giscours",
+      "wines": 3,
+      "sources": [
+        "https://giscours.com/fr/nos-vins/"
+      ]
+    },
+    {
+      "id": "chateau-talbot",
+      "wines": 2,
+      "sources": [
+        "https://www.chateau-talbot.com/les-vins/"
+      ]
+    },
+    {
+      "id": "chateau-beychevelle",
+      "wines": 3,
+      "sources": [
+        "https://www.beychevelle.com/fiches-produits/"
+      ]
+    },
+    {
+      "id": "chateau-lagrange",
+      "wines": 2,
+      "sources": [
+        "https://chateau-lagrange.com/en/chateau-lagrange/"
+      ]
+    },
+    {
+      "id": "chateau-kirwan",
+      "wines": 2,
+      "sources": [
+        "https://www.chateau-kirwan.com/nos-vins/chateau-kirwan/"
+      ]
+    },
+    {
+      "id": "chateau-leoville-barton",
+      "wines": 2,
+      "sources": [
+        "https://www.leoville-barton.com/"
+      ]
+    }
+  ],
+  "original_wines_review": {
+    "total": 109,
+    "catalogue_rechecked": 95,
+    "source_quality_blocked": 14,
+    "full_field_review": "완료 아님. 생산자별 checked_fields 참조.",
+    "producers": [
+      {
+        "producer_id": "domaine-de-la-romanee-conti",
+        "wine_ids": [
+          "romanee-conti-echezeaux",
+          "romanee-conti-grands-echezeaux",
+          "romanee-conti-richebourg",
+          "romanee-conti-romanee-st-vivant",
+          "romanee-conti-romanee-conti",
+          "romanee-conti-la-tache",
+          "romanee-conti-corton",
+          "romanee-conti-corton-charlemagne",
+          "romanee-conti-montrachet"
+        ],
+        "status": "catalogue_rechecked",
+        "checked_fields": [
+          "name",
+          "catalogue_classification"
+        ],
+        "sources": [
+          "https://www.romanee-conti.fr/fr/9-grand-crus/2/echezeaux",
+          "https://www.romanee-conti.fr/fr/9-grand-crus/4/grands-echezeaux",
+          "https://www.romanee-conti.fr/fr/9-grand-crus/6/richebourg",
+          "https://www.romanee-conti.fr/fr/9-grand-crus/8/romanee-st-vivant",
+          "https://www.romanee-conti.fr/fr/9-grand-crus/7/romanee-conti",
+          "https://www.romanee-conti.fr/fr/9-grand-crus/5/la-tache",
+          "https://www.romanee-conti.fr/fr/9-grand-crus/1/corton",
+          "https://www.romanee-conti.fr/fr/9-grand-crus/9/corton-charlemagne",
+          "https://www.romanee-conti.fr/fr/9-grand-crus/3/montrachet"
+        ],
+        "limitations": "현재 판매 여부, 모든 빈티지, 지적도 필지 소유권은 검증 범위 아님. 카탈로그 확인과 전체 필드 검증은 다름."
+      },
+      {
+        "producer_id": "domaine-armand-rousseau",
+        "wine_ids": [
+          "armand-rousseau-gevrey-chambertin-cuvee-clos-du-chateau-monopole",
+          "armand-rousseau-gevrey-chambertin-village",
+          "armand-rousseau-gevrey-chambertin-1er-cru-lavaux-saint-jacques",
+          "armand-rousseau-gevrey-chambertin-1er-cru-les-cazetiers",
+          "armand-rousseau-charmes-chambertin-grand-cru",
+          "armand-rousseau-mazy-chambertin-grand-cru",
+          "armand-rousseau-clos-de-la-roche-grand-cru",
+          "armand-rousseau-ruchottes-chambertin-grand-cru-clos-des-ruchottes-monopole",
+          "armand-rousseau-gevrey-chambertin-1er-cru-clos-saint-jacques",
+          "armand-rousseau-chambertin-clos-de-beze-grand-cru",
+          "armand-rousseau-chambertin-grand-cru"
+        ],
+        "status": "catalogue_rechecked",
+        "checked_fields": [
+          "name",
+          "catalogue_classification"
+        ],
+        "sources": [
+          "https://www.domaine-rousseau.com/",
+          "https://www.domaine-rousseau.com/js/app.min.61352e92.js"
+        ],
+        "limitations": "현재 판매 여부, 모든 빈티지, 지적도 필지 소유권은 검증 범위 아님. 카탈로그 확인과 전체 필드 검증은 다름."
+      },
+      {
+        "producer_id": "domaine-georges-roumier",
+        "wine_ids": [
+          "georges-roumier-charmes-chambertin-grand-cru",
+          "georges-roumier-chambolle-musigny-1er-cru-les-amoureuses",
+          "georges-roumier-chambolle-musigny-les-combottes-premier-cru",
+          "georges-roumier-bourgogne",
+          "georges-roumier-morey-saint-denis-clos-de-la-bussiere-premier-cru",
+          "georges-roumier-chambolle-musigny",
+          "georges-roumier-chambolle-musigny-les-cras-premier-cru",
+          "georges-roumier-corton-charlemagne-grand-cru",
+          "georges-roumier-ruchottes-chambertin-grand-cru",
+          "georges-roumier-musigny-grand-cru",
+          "georges-roumier-bonnes-mares-grand-cru"
+        ],
+        "status": "catalogue_rechecked",
+        "checked_fields": [
+          "name",
+          "appellation_name",
+          "colour",
+          "grapes"
+        ],
+        "sources": [
+          "https://www.roumier.com/fr_FR/vin/charmes-chambertin-grand-cru",
+          "https://www.roumier.com/fr_FR/vin/chambolle-musigny-1er-cru-les-amoureuses",
+          "https://www.roumier.com/fr_FR/vin/chambolle-musigny-les-combottes",
+          "https://www.roumier.com/fr_FR/vin/bourgogne",
+          "https://www.roumier.com/fr_FR/vin/morey-saint-denis-clos-de-la-bussiere",
+          "https://www.roumier.com/fr_FR/vin/chambolle-musigny",
+          "https://www.roumier.com/fr_FR/vin/chambolle-musigny-1er-cru-les-cras",
+          "https://www.roumier.com/fr_FR/vin/corton-charlemagne",
+          "https://www.roumier.com/fr_FR/vin/ruchottes-chambertin",
+          "https://www.roumier.com/fr_FR/vin/musigny",
+          "https://www.roumier.com/fr_FR/vin/bonnes-mares"
+        ],
+        "limitations": "현재 판매 여부, 모든 빈티지, 지적도 필지 소유권은 검증 범위 아님. 카탈로그 확인과 전체 필드 검증은 다름."
+      },
+      {
+        "producer_id": "domaine-leflaive",
+        "wine_ids": [
+          "leflaive-chevalier-montrachet",
+          "leflaive-batard-montrachet",
+          "leflaive-bienvenues-batard-montrachet",
+          "leflaive-montrachet",
+          "leflaive-puligny-montrachet-1er-cru-les-pucelles",
+          "leflaive-puligny-montrachet-1er-cru-les-combettes",
+          "leflaive-puligny-montrachet-1er-cru-les-folatieres",
+          "leflaive-puligny-montrachet-1er-cru-clavoillon",
+          "leflaive-meursault-1er-cru-sous-le-dos-d-ane",
+          "leflaive-chassagne-montrachet-1er-cru-la-maltroie",
+          "leflaive-puligny-montrachet",
+          "leflaive-bourgogne-blanc"
+        ],
+        "status": "catalogue_rechecked",
+        "checked_fields": [
+          "name",
+          "catalogue_classification"
+        ],
+        "sources": [
+          "https://www.leflaive.fr/fr_FR/l-alchimie-des-millesimes",
+          "https://www.leflaive.fr/fr_FR/la-famille-des-vins-leflaive"
+        ],
+        "limitations": "현재 판매 여부, 모든 빈티지, 지적도 필지 소유권은 검증 범위 아님. 카탈로그 확인과 전체 필드 검증은 다름."
+      },
+      {
+        "producer_id": "domaine-meo-camuzet",
+        "wine_ids": [
+          "meo-camuzet-richebourg",
+          "meo-camuzet-clos-de-vougeot",
+          "meo-camuzet-corton-clos-rognet",
+          "meo-camuzet-corton-les-perrieres",
+          "meo-camuzet-corton-la-vigne-au-saint",
+          "meo-camuzet-echezeaux",
+          "meo-camuzet-vosne-romanee-aux-brulees",
+          "meo-camuzet-vosne-romanee-au-cros-parantoux",
+          "meo-camuzet-vosne-romanee-les-chaumes",
+          "meo-camuzet-nuits-saint-georges-aux-boudots",
+          "meo-camuzet-nuits-saint-georges-aux-murgers",
+          "meo-camuzet-clos-saint-philibert",
+          "meo-camuzet-vosne-romanee"
+        ],
+        "status": "catalogue_rechecked",
+        "checked_fields": [
+          "name",
+          "catalogue_classification"
+        ],
+        "sources": [
+          "https://www.meo-camuzet.com/en/the-wines/1/richebourg",
+          "https://www.meo-camuzet.com/en/the-wines/2/clos-de-vougeot",
+          "https://www.meo-camuzet.com/en/the-wines/3/corton-clos-rognet",
+          "https://www.meo-camuzet.com/en/the-wines/4/corton-les-perrieres",
+          "https://www.meo-camuzet.com/en/the-wines/5/corton-la-vigne-au-saint",
+          "https://www.meo-camuzet.com/en/the-wines/6/echezeaux",
+          "https://www.meo-camuzet.com/en/the-wines/7/vosne-romanee-aux-brulees",
+          "https://www.meo-camuzet.com/en/the-wines/8/vosne-romanee-au-cros-parantoux",
+          "https://www.meo-camuzet.com/en/the-wines/9/vosne-romanee-les-chaumes",
+          "https://www.meo-camuzet.com/en/the-wines/10/nuits-saint-georges-aux-boudots",
+          "https://www.meo-camuzet.com/en/the-wines/11/nuits-saint-georges-aux-murgers",
+          "https://www.meo-camuzet.com/en/the-wines/17/clos-saint-philibert",
+          "https://www.meo-camuzet.com/en/the-wines/18/vosne-romanee"
+        ],
+        "limitations": "현재 판매 여부, 모든 빈티지, 지적도 필지 소유권은 검증 범위 아님. 카탈로그 확인과 전체 필드 검증은 다름."
+      },
+      {
+        "producer_id": "domaine-joseph-drouhin",
+        "wine_ids": [
+          "joseph-drouhin-beaune-premier-cru-clos-des-mouches-blanc",
+          "joseph-drouhin-beaune-premier-cru-clos-des-mouches-rouge",
+          "joseph-drouhin-beaune-premier-cru-epenotes",
+          "joseph-drouhin-beaune-premier-cru-greves",
+          "joseph-drouhin-beaune-premier-cru-sizies",
+          "joseph-drouhin-bonnes-mares-grand-cru",
+          "joseph-drouhin-chablis-grand-cru-bougros",
+          "joseph-drouhin-chablis-grand-cru-les-clos",
+          "joseph-drouhin-chablis-grand-cru-vaudesir",
+          "joseph-drouhin-chablis-premier-cru-montmains",
+          "joseph-drouhin-chablis-premier-cru-secher",
+          "joseph-drouhin-chablis-reserve-de-vaudon",
+          "joseph-drouhin-chambolle-musigny-premier-cru-amoureuses",
+          "joseph-drouhin-chambolle-musigny-premier-cru-baudes",
+          "joseph-drouhin-corton-bressandes-grand-cru",
+          "joseph-drouhin-corton-charlemagne-grand-cru-domaine",
+          "joseph-drouhin-echezeaux-grand-cru",
+          "joseph-drouhin-grands-echezeaux-grand-cru",
+          "joseph-drouhin-griotte-chambertin-grand-cru",
+          "joseph-drouhin-meursault-en-luraule",
+          "joseph-drouhin-musigny-grand-cru",
+          "joseph-drouhin-nuits-saint-georges-premier-cru-proces",
+          "joseph-drouhin-pommard-premier-cru-chanlins-bas",
+          "joseph-drouhin-savigny-les-beaune-clos-des-godeaux",
+          "joseph-drouhin-volnay-premier-cru-clos-des-chenes-propriete",
+          "joseph-drouhin-vosne-romanee-premier-cru-petits-monts",
+          "joseph-drouhin-vougeot-premier-cru-petits-vougeots"
+        ],
+        "status": "catalogue_rechecked",
+        "checked_fields": [
+          "name",
+          "appellation_name",
+          "colour",
+          "grapes"
+        ],
+        "sources": [
+          "https://www.drouhin.com/fr_FR/vin/beaune-clos-des-mouches-premier-cru-blanc/2024",
+          "https://www.drouhin.com/fr_FR/vin/beaune-clos-des-mouches-premier-cru-rouge/2024",
+          "https://www.drouhin.com/fr_FR/vin/beaune-premier-cru-epenotes/2015",
+          "https://www.drouhin.com/fr_FR/vin/beaune-premier-cru-greves/2023",
+          "https://www.drouhin.com/fr_FR/vin/beaune-premier-cru-sizies/2023",
+          "https://www.drouhin.com/fr_FR/vin/bonnes-mares-grand-cru/2023",
+          "https://www.drouhin.com/fr_FR/vin/chablis-grand-cru-bougros/2023",
+          "https://www.drouhin.com/fr_FR/vin/chablis-grand-cru-les-clos/2023",
+          "https://www.drouhin.com/fr_FR/vin/chablis-grand-cru-vaudesir/2024",
+          "https://www.drouhin.com/fr_FR/vin/chablis-premier-cru-montmains/2023",
+          "https://www.drouhin.com/fr_FR/vin/chablis-premier-cru-secher/2019",
+          "https://www.drouhin.com/fr_FR/vin/chablis-r%C3%A9serve-de-vaudon/2023",
+          "https://www.drouhin.com/fr_FR/vin/chambolle-musigny-premier-cru-amoureuses/2023",
+          "https://www.drouhin.com/fr_FR/vin/chambolle-musigny-premier-cru-baudes/2023",
+          "https://www.drouhin.com/fr_FR/vin/corton-bressandes-grand-cru/2017",
+          "https://www.drouhin.com/fr_FR/vin/corton-charlemagne-grand-cru-domaine/2023",
+          "https://www.drouhin.com/fr_FR/vin/echezeaux-grand-cru/2022",
+          "https://www.drouhin.com/fr_FR/vin/grands-echezeaux-grand-cru/2023",
+          "https://www.drouhin.com/fr_FR/vin/griotte-chambertin-grand-cru/2023",
+          "https://www.drouhin.com/fr_FR/vin/meursault-en-luraule/2023",
+          "https://www.drouhin.com/fr_FR/vin/musigny-grand-cru/2023",
+          "https://www.drouhin.com/fr_FR/vin/nuits-saint-georges-premier-cru-proces/2023",
+          "https://www.drouhin.com/fr_FR/vin/pommard-premier-cru-chanlins-bas/2023",
+          "https://www.drouhin.com/fr_FR/vin/savigny-les-beaune-clos-des-godeaux/2023",
+          "https://www.drouhin.com/fr_FR/vin/volnay-premier-cru-clos-des-chenes-propri%C3%A9t%C3%A9/2023",
+          "https://www.drouhin.com/fr_FR/vin/vosne-romanee-premier-cru-petits-monts/2024",
+          "https://www.drouhin.com/fr_FR/vin/vougeot-premier-cru-les-petits-vougeots/2023"
+        ],
+        "limitations": "현재 판매 여부, 모든 빈티지, 지적도 필지 소유권은 검증 범위 아님. 카탈로그 확인과 전체 필드 검증은 다름."
+      },
+      {
+        "producer_id": "domaine-bonneau-du-martray",
+        "wine_ids": [
+          "bonneau-du-martray-corton-grand-cru",
+          "bonneau-du-martray-corton-charlemagne-grand-cru"
+        ],
+        "status": "catalogue_rechecked",
+        "checked_fields": [
+          "name",
+          "catalogue_classification"
+        ],
+        "sources": [
+          "https://www.bonneaudumartray.com/fr/corton",
+          "https://www.bonneaudumartray.com/fr/corton-charlemagne"
+        ],
+        "limitations": "현재 판매 여부, 모든 빈티지, 지적도 필지 소유권은 검증 범위 아님. 카탈로그 확인과 전체 필드 검증은 다름."
+      },
+      {
+        "producer_id": "domaine-du-comte-liger-belair",
+        "wine_ids": [
+          "comte-liger-belair-la-romanee-grand-cru-monopole",
+          "comte-liger-belair-echezeaux-grand-cru",
+          "comte-liger-belair-clos-de-vougeot-grand-cru",
+          "comte-liger-belair-vosne-romanee-1er-cru-aux-reignots",
+          "comte-liger-belair-vosne-romanee-1er-cru-les-petits-monts",
+          "comte-liger-belair-vosne-romanee-1er-cru-aux-brulees",
+          "comte-liger-belair-vosne-romanee-1er-cru-les-suchots",
+          "comte-liger-belair-vosne-romanee-1er-cru-les-chaumes",
+          "comte-liger-belair-vosne-romanee-clos-du-chateau-monopole",
+          "comte-liger-belair-vosne-romanee-la-colombiere",
+          "comte-liger-belair-vosne-romanee",
+          "comte-liger-belair-nuits-saint-georges-1er-cru-aux-cras",
+          "comte-liger-belair-nuits-saint-georges-aux-lavieres",
+          "comte-liger-belair-nuits-saint-georges-1er-cru-clos-des-grandes-vignes-monopole"
+        ],
+        "status": "blocked_source_quality",
+        "checked_fields": [],
+        "sources": [
+          "https://www.liger-belair.fr/nos-climats/"
+        ],
+        "limitations": "공식 페이지에 무관한 의약품 광고성 문구가 혼입됨. 기존 데이터 보존, 이번 재검증 성공으로 계산하지 않음."
+      },
+      {
+        "producer_id": "clos-de-tart",
+        "wine_ids": [
+          "clos-de-tart-clos-de-tart-grand-cru-monopole",
+          "clos-de-tart-la-forge-de-tart-premier-cru",
+          "clos-de-tart-morey-saint-denis"
+        ],
+        "status": "catalogue_rechecked",
+        "checked_fields": [
+          "name",
+          "catalogue_classification"
+        ],
+        "sources": [
+          "https://www.clos-de-tart.com/fr/les-vins/1/clos-de-tart",
+          "https://www.clos-de-tart.com/fr/les-vins/2/la-forge-de-tart",
+          "https://www.clos-de-tart.com/fr/les-vins/3/morey-saint-denis"
+        ],
+        "limitations": "현재 판매 여부, 모든 빈티지, 지적도 필지 소유권은 검증 범위 아님. 카탈로그 확인과 전체 필드 검증은 다름."
+      },
+      {
+        "producer_id": "domaine-ponsot",
+        "wine_ids": [
+          "ponsot-chapelle-chambertin",
+          "ponsot-clos-de-la-roche",
+          "ponsot-morey-saint-denis-1er-cru-cuvee-des-alouettes",
+          "ponsot-morey-saint-denis-premier-cru-clos-des-monts-luisants-monopole",
+          "ponsot-gevrey-chambertin-cuvee-de-l-abeille",
+          "ponsot-morey-saint-denis",
+          "ponsot-bourgogne"
+        ],
+        "status": "catalogue_rechecked",
+        "checked_fields": [
+          "name",
+          "appellation_name",
+          "colour",
+          "grapes"
+        ],
+        "sources": [
+          "https://domaine-ponsot.com/produit/chapelle-chambertin/",
+          "https://domaine-ponsot.com/produit/clos-de-roche/",
+          "https://domaine-ponsot.com/produit/morey-saint-denis-alouettes/",
+          "https://domaine-ponsot.com/produit/morey-saint-denis-monts-luisants/",
+          "https://domaine-ponsot.com/produit/gevrey-chambertin/",
+          "https://domaine-ponsot.com/produit/morey-saint-denis/",
+          "https://domaine-ponsot.com/produit/bourgogne/"
+        ],
+        "limitations": "현재 판매 여부, 모든 빈티지, 지적도 필지 소유권은 검증 범위 아님. 카탈로그 확인과 전체 필드 검증은 다름."
+      }
+    ]
+  },
+  "ownership": {
+    "count_unknown": 29,
+    "unknown_climats": [
+      "chapelle-chambertin",
+      "charmes-chambertin",
+      "griotte-chambertin",
+      "mazis-chambertin",
+      "ruchottes-chambertin",
+      "latricieres-chambertin",
+      "mazoyeres-chambertin",
+      "clos-de-la-roche",
+      "clos-saint-denis",
+      "richebourg",
+      "romanee-saint-vivant",
+      "corton",
+      "corton-charlemagne",
+      "charlemagne",
+      "chevalier-montrachet",
+      "batard-montrachet",
+      "bienvenues-batard-montrachet",
+      "criots-batard-montrachet",
+      "chablis-grand-cru",
+      "chablis-grand-cru-blanchot",
+      "chablis-grand-cru-bougros",
+      "chablis-grand-cru-les-clos",
+      "chablis-grand-cru-preuses",
+      "chablis-grand-cru-valmur",
+      "chablis-grand-cru-vaudesir",
+      "chablis-grand-cru-grenouilles",
+      "gevrey-chambertin-premier-cru-clos-du-chapitre",
+      "aloxe-corton-premier-cru-clos-du-chapitre",
+      "beaune-premier-cru-le-clos-des-mouches"
+    ],
+    "note": "기존 TODO의 12건을 실제 JSON의 29건으로 정정. 생산자 수·과거 매입자 수·협동조합 조합원 수는 현재 토지 소유자 수가 아니므로 대체 입력하지 않음.",
+    "official_updates": [
+      "volnay-premier-cru-clos-des-ducs",
+      "chablis-grand-cru-grenouilles",
+      "nuits-saint-georges-premier-cru-clos-des-porrets-saint-georges",
+      "pouilly-fuisse-premier-cru-le-clos"
+    ]
+  },
+  "etymology": {
+    "official_replacements": [
+      "montrachet",
+      "echezeaux",
+      "chambertin",
+      "corton-charlemagne",
+      "chambolle-musigny-premier-cru-les-amoureuses"
+    ],
+    "conflicting_explanations": "rully-premier-cru-gresigny: Jacqueson과 de Villaine의 해석을 함께 표기, 확정하지 않음.",
+    "secondary_remaining": [
+      "chambertin-clos-de-beze",
+      "bonnes-mares",
+      "musigny",
+      "clos-de-vougeot",
+      "richebourg",
+      "romanee-conti",
+      "la-tache",
+      "romanee-saint-vivant",
+      "clos-de-tart",
+      "clos-de-la-roche",
+      "clos-saint-denis",
+      "griotte-chambertin",
+      "batard-montrachet",
+      "chevalier-montrachet"
+    ]
+  },
+  "held": [
+    {
+      "item": "Méo-Camuzet Clos Saint-Philibert",
+      "reason": "공식 상세 페이지에도 AOC 전체 이름이 없어 appellation 연결은 계속 비워 둠."
+    },
+    {
+      "item": "Talbot Caillou Blanc",
+      "reason": "공식 본문에서 Saint-Julien과 Bordeaux 표현이 혼재. 기술자료로 AOC 확인 전 추가 보류."
+    },
+    {
+      "item": "Brane-Cantenac / Gruaud Larose 추가 와인",
+      "reason": "카탈로그 확보. 세컨드 지위·개별 와인 AOC 추가 확인 필요, 이번 반영에서 제외."
+    },
+    {
+      "item": "de Vogüé / Coche-Dury / William Fèvre / Lafite",
+      "reason": "직전 배치의 원문 접근 보류 유지. 이번에 검증 완료한 것으로 세지 않음."
+    },
+    {
+      "item": "de Villaine Saint-Aubin Les Perrières 라벨 해석",
+      "reason": "생산자 뀌베명과 INAO 동명 클리마가 충돌. 와인 데이터 및 검색 결과는 Les Frionnes로 정상 연결. 라벨 해석의 생산자별 뀌베명 우선순위는 후속 기능 수정 필요."
+    }
+  ],
+  "corrections": [
+    "Joseph Drouhin 생산자 kind를 maison으로 정정. 검색 호환을 위해 브랜드명 Joseph Drouhin 사용, 기존 ID 유지.",
+    "Ponsot의 Vieilles Vignes / Cuvée des Grives / Cuvée du Pinson 공식 뀌베명 보강.",
+    "de Villaine Saint-Aubin Les Perrières는 Les Frionnes에 연결.",
+    "de Montille Les Rugiens는 상세 원문에 따라 Rugiens-Bas에 연결.",
+    "신규 생산자 좌표는 추정하지 않고 null 유지."
+  ],
+  "validation": {
+    "go": "go test ./..., go vet ./..., staticcheck v0.6.1 통과. 최종 콘텐츠 변경 후 go test ./internal/server 및 서버 재시작 통과.",
+    "web": "build 및 vitest 17개 통과",
+    "browser": "wines.mjs, content.mjs, label.mjs 및 전체 Les Blanchots 라벨을 포함한 기존 3종 추가 검색·패널 검사 통과. 확대 검사에서 de Villaine Saint-Aubin Les Perrières 라벨 자동 해석 실패: 와인 API/검색은 Les Frionnes로 정상 연결되지만 라벨은 동명 INAO Les Perrières를 먼저 선택함. 새 미해결 항목으로 기록.",
+    "deployment": "하지 않음",
+    "api": "최종 서버에서 신규 와인 120개 전부 HTTP 200 및 ID 일치 확인. 콘텐츠 ID 중복 없음."
+  }
+}

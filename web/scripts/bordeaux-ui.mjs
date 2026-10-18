@@ -1,6 +1,7 @@
 // Bordeaux legends, layer card height, 3D buildings (shots 31-35).
 // Usage: CHROME=... node scripts/bordeaux-ui.mjs [baseURL] [outDir]
 import { launch } from "./browser.mjs";
+import assert from "node:assert/strict";
 
 const base = process.argv[2] ?? "http://127.0.0.1:8090";
 const out = process.argv[3] ?? "../.tmp/shots";
@@ -87,7 +88,7 @@ r.fpsBuildings = await fps();
 await page.click(".region-seg button:has-text('부르고뉴')");
 await page.waitForTimeout(1500);
 await idle();
-r.terrainOffAfterSwitch = await page.evaluate(() => window.__map.getTerrain() === null && window.__map.getPitch() === 0);
+r.terrainOffAfterSwitch = await page.evaluate(() => window.__map.getTerrain() === null && window.__map.getPitch() === 0 && window.__map.getBearing() === 0);
 await page.click(".terrain-ctrl button");
 await page.waitForTimeout(2200);
 await page.evaluate(() => window.__map.jumpTo({ center: [4.9585, 47.1605], zoom: 16.3, pitch: 64, bearing: 70 }));
@@ -99,3 +100,4 @@ r.fpsTerrainBuildings = await fps();
 r.errors = errors;
 console.log(JSON.stringify(r, null, 1));
 await browser.close();
+assert.ok(r.terrainOffAfterSwitch, "산지 전환 후 지형과 카메라가 2D로 초기화되어야 합니다");
