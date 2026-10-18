@@ -492,7 +492,7 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	p := filepath.Clean("/" + r.URL.Path)
 	// Only real app routes receive an HTML shell; unknown URLs must be 404s.
 	switch p {
-	case "/index.html", "/about.html", "/guide.html", "/privacy.html", "/contact.html":
+	case "/index.html", "/about.html", "/guide.html", "/privacy.html", "/contact.html", "/releases.html":
 		target := strings.TrimSuffix(p, ".html")
 		if target == "/index" {
 			target = "/"
@@ -502,7 +502,7 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 		}
 		http.Redirect(w, r, target, http.StatusMovedPermanently)
 		return
-	case "/about", "/guide", "/privacy", "/contact":
+	case "/about", "/guide", "/privacy", "/contact", "/releases":
 		if r.URL.Path != p {
 			target := p
 			if r.URL.RawQuery != "" {

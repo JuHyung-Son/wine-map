@@ -40,6 +40,7 @@ export function HelpMenu({ onTour }: Props) {
             }}
           >{translate(" 둘러보기 안내 ")}</button>
           <a role="menuitem" href="/guide">{translate(" 사용 가이드 ")}</a>
+          <a role="menuitem" href="/releases">{translate("업데이트 내역")}</a>
           <a role="menuitem" href="/about">{translate(" 소개 ")}</a>
           <a role="menuitem" href={`/contact?from=${encodeURIComponent(location.pathname + location.search)}`}>{translate(" 문의 ")}</a>
         </div>

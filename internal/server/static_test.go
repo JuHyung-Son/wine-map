@@ -68,14 +68,14 @@ func TestBuiltSEO(t *testing.T) {
 // Keep HTTP routing coverage independent of the multi-GB map dataset.
 func TestStaticPageRoutes(t *testing.T) {
 	dir := t.TempDir()
-	for _, name := range []string{"index", "about", "guide", "privacy", "contact"} {
+	for _, name := range []string{"index", "about", "guide", "privacy", "contact", "releases"} {
 		if err := os.WriteFile(filepath.Join(dir, name+".html"), []byte("<title>"+name+"</title>"), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}
 	s := &Server{webDir: dir}
 	h := http.HandlerFunc(s.handleStatic)
-	for _, path := range []string{"/", "/about", "/guide", "/privacy", "/contact"} {
+	for _, path := range []string{"/", "/about", "/guide", "/privacy", "/contact", "/releases"} {
 		for _, gzip := range []bool{false, true} {
 			rec := get(t, h, path+"?utm_source=test", gzip)
 			name := path[1:]
@@ -87,7 +87,7 @@ func TestStaticPageRoutes(t *testing.T) {
 			}
 		}
 	}
-	for from, to := range map[string]string{"/index.html": "/", "/guide.html": "/guide", "/about/": "/about", "/privacy/?x=1": "/privacy?x=1"} {
+	for from, to := range map[string]string{"/releases.html": "/releases", "/releases/?lang=en": "/releases?lang=en", "/index.html": "/", "/guide.html": "/guide", "/about/": "/about", "/privacy/?x=1": "/privacy?x=1"} {
 		rec := get(t, h, from, false)
 		if rec.Code != 301 || rec.Header().Get("Location") != to {
 			t.Fatalf("redirect %s: %d %s", from, rec.Code, rec.Header().Get("Location"))

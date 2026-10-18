@@ -1,0 +1,39 @@
+import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
+import { launch } from "./browser.mjs";
+
+const base = process.argv[2] ?? "http://127.0.0.1:8090";
+const shots = new URL("../../.tmp/shots/", import.meta.url).pathname;
+await mkdir(shots, { recursive: true });
+const browser = await launch();
+try {
+  for (const mobile of [false, true]) {
+    for (const lang of ["ko", "en"]) {
+      const page = await browser.newPage({ viewport: mobile ? { width: 390, height: 844 } : { width: 1360, height: 900 } });
+      const errors = [];
+      page.on("pageerror", e => errors.push(String(e)));
+      const label = lang === "ko" ? "업데이트 내역" : "Release notes";
+      await page.goto(base + "/?lang=" + lang);
+      await page.locator(".help-btn").click();
+      await page.getByRole("menuitem", { name: label }).click();
+      await page.locator(".release-note").waitFor();
+      assert.equal(await page.locator("h1").textContent(), label);
+      assert.equal(await page.locator("article time").first().getAttribute("datetime"), "2026-10-18");
+      assert.equal(await page.locator(".release-note li").count(), 2);
+      assert.equal(await page.locator('.page-top [aria-current="page"]').textContent(), label);
+      assert.equal(await page.locator('.site-foot a[href="/releases"]').textContent(), label);
+      if (lang === "en") assert.doesNotMatch(await page.locator("main").innerText(), /[가-힣]/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await page.reload();
+      await page.locator(".release-note").waitFor();
+      assert.equal(await page.locator("h1").textContent(), label);
+      await page.screenshot({ path: shots + `releases-${lang}-${mobile ? "mobile" : "desktop"}.png`, fullPage: true });
+      await page.locator('.page-top nav a[href="/"]').click();
+      await page.locator(".help-btn").waitFor();
+      assert.equal(new URL(page.url()).pathname, "/");
+      assert.deepEqual(errors, []);
+      await page.close();
+    }
+  }
+  console.log("PASS: release notes menu, footer, content, reload, map return, KO/EN, desktop/mobile");
+} finally { await browser.close(); }

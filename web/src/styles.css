@@ -2282,3 +2282,8 @@ html[lang="en"] .r-ko, html[lang="en"] .place-ko { display: none; }
 .region-sheet footer {display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding-top:12px;border-top:1px solid #ded5ce;font-size:13px}
 .region-sheet .language-switcher {position:static;box-shadow:none}
 .region-sheet button:focus-visible,.region-explore:focus-visible {outline:2px solid #752d45;outline-offset:2px}
+
+.release-note { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 24px; }
+.release-note time { color: var(--muted); font-size: 14px; }
+.release-note h2 { margin-top: 8px; }
+.page-top nav { flex-wrap: wrap; }

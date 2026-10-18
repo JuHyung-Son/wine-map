@@ -1131,5 +1131,11 @@
   "언어 선택": "Language",
   "북부 론": "Northern Rhône",
   "남부 론": "Southern Rhône",
-  "블라이·부르": "Blaye and Bourg"
+  "블라이·부르": "Blaye and Bourg",
+  "업데이트 내역": "Release notes",
+  "WineGIS에 새로 추가되고 개선된 내용을 확인하세요.": "See what is new and improved in WineGIS.",
+  "샴파뉴 탐색과 와인 정보": "Champagne exploration and wine information",
+  "샴파뉴 생산자와 와인을 검색하고 상세 정보를 확인할 수 있습니다.": "Search Champagne producers and wines and explore their details.",
+  "샴파뉴 지역과 마을을 탐색하고, 지도에서 리외디 이름을 확인할 수 있습니다.": "Explore Champagne districts and villages and see lieu-dit names on the map.",
+  "확인된 배포 기록부터 안내합니다. 이전의 모든 변경을 포함하지는 않습니다.": "These notes start with documented releases and do not include every earlier change."
 }
