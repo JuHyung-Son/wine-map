@@ -10,14 +10,11 @@ export interface LayerToggles {
   soil: boolean;
   soilOpacity: number;
   hydro: boolean;
-  /** extruded IGN buildings, shown only while the map is tilted */
-  buildings: boolean;
-  canopy: boolean;
   /** cellars of the domaines in content/producers.json */
   domaines: boolean;
 }
 
-export const DEFAULT_LAYERS: LayerToggles = { grades: true, lieuxdits: false, soil: false, soilOpacity: 0.6, hydro: false, buildings: true, canopy: false, domaines: false };
+export const DEFAULT_LAYERS: LayerToggles = { grades: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, domaines: false };
 
 export const DOMAINE_DOT = "#2f5d8a";
 
@@ -446,13 +443,13 @@ export function applyToggles(map: MLMap, l: LayerToggles) {
   for (const id of ["water-fill", "river-line", "river-label"]) set(id, l.hydro);
   for (const id of ["domaine-dot", "domaine-label"]) set(id, l.domaines);
   if (map.getLayer("geol-fill")) map.setPaintProperty("geol-fill", "fill-opacity", l.soilOpacity);
-  syncBuildings(map, l);
+  syncBuildings(map);
 }
 
-/** Buildings show only when switched on and the map is tilted. */
-export function syncBuildings(map: MLMap, l: LayerToggles) {
+/** Buildings always rise when the map is tilted. */
+export function syncBuildings(map: MLMap) {
   if (!map.getLayer("bati-3d")) return;
-  const want = vis(l.buildings && map.getPitch() >= BUILDING_PITCH);
+  const want = vis(map.getPitch() >= BUILDING_PITCH);
   if (map.getLayoutProperty("bati-3d", "visibility") !== want) map.setLayoutProperty("bati-3d", "visibility", want);
 }
 

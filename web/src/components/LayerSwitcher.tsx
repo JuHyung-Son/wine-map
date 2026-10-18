@@ -44,7 +44,7 @@ const ANALYSIS: [Analysis, string, string][] = [
   ["aspect", "향", "conic-gradient(#3b6fb6, #4fa3c7, #f2c14e, #f08a3c, #d9534f, #b05aa7, #6a5acd, #4a6fa5, #3b6fb6)"],
 ];
 
-type Overlay = "grades" | "lieuxdits" | "soil" | "hydro" | "buildings" | "canopy" | "domaines";
+type Overlay = "grades" | "lieuxdits" | "soil" | "hydro" | "domaines";
 
 /** [toggle, label, hint, disabled]; region data decides the label and what is available. */
 const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
@@ -54,8 +54,6 @@ const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
     ["lieuxdits", "리외디 경계·이름", has("lieuxdits") ? "줌 12+" : "이 산지 데이터 없음", !has("lieuxdits")],
     ["soil", "토양 (지표 지질)", has("soil") ? "줌 10+" : "이 산지 데이터 없음", !has("soil")],
     ["hydro", "하천·수면", has("hydro") ? "" : "이 산지 데이터 없음", !has("hydro")],
-    ["buildings", "건물 높이", "기울여 볼 때·줌 15+", false],
-    ["canopy", "나무·숲 3D (시범)", r.canopy ? "그랑 크뤼 주변·3D·줌 14+" : "이 산지 데이터 없음", !r.canopy],
     ["domaines", "도멘 위치", has("domaines") ? "셀러 주소 기준" : "이 산지 데이터 없음", !has("domaines")],
   ];
 };

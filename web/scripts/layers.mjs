@@ -32,7 +32,7 @@ const r = {};
 await page.evaluate(() => window.__map.jumpTo({ center: [4.953, 47.162], zoom: 14.6 }));
 await page.click(".layer-tile");
 await page.waitForSelector(".layer-card");
-for (const l of ["리외디 경계·이름", "토양 (지표 지질)", "하천·수면"]) await page.click(`.layer-card .check:has-text('${l}')`);
+for (const l of ["리외디 경계·이름", "토양 (지표 지질)", "하천·수면"]) await page.locator(`.layer-card .check:has-text('${l}') input`).check();
 r.slider = await page.locator(".layer-card input[type=range]").count();
 await shot("21-layer-card");
 r.soilLegend = await page.locator(".legends").innerText();

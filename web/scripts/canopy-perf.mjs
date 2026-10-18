@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { launch } from './browser.mjs';
 const browser=await launch(), base=process.argv[2]??'http://127.0.0.1:8090';
-const results={date:new Date().toISOString(),scope:'59 Grand Cru tiles, representative viewports; desktop GPU, not physical-phone validation',runs:[]};
+const results={date:new Date().toISOString(),scope:'59 Grand Cru tiles, representative viewports; desktop GPU; on/off compares terrain and forest together, not physical-phone validation',runs:[]};
 await mkdir('.tmp/canopy-expansion',{recursive:true});
 try {
   for (const mobile of [false,true]) {
@@ -16,12 +16,11 @@ try {
     await page.goto(base+'/?debug');
     await page.waitForFunction(()=>window.__map?.isStyleLoaded(),null,{timeout:60000});
     const toggle=async()=>{
-      await page.locator('.layer-tile').click();
-      await page.locator('.check').filter({hasText:'나무·숲'}).locator('input').click();
-      await page.keyboard.press('Escape');
+      await page.locator('.terrain-ctrl button').click();
+      await page.waitForFunction(()=>!window.__map.isMoving());
     };
     const idle=()=>page.waitForFunction(()=>window.__map.areTilesLoaded()&&!window.__map.isMoving()&&!document.querySelector('.canopy-error'),null,{timeout:90000});
-    await toggle();await page.locator('.terrain-ctrl button').click();
+    await toggle();
     await page.evaluate(center=>window.__map.jumpTo({center,zoom:15,pitch:60}),center);
     await page.waitForFunction(()=>window.__map.getLayersOrder().some(id=>id.startsWith('lidar-canopy-')),null,{timeout:60000});await idle();
     const metrics=async()=>{

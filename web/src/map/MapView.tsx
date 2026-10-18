@@ -218,7 +218,7 @@ export function MapView(props: Props) {
       map.once("idle", () => container.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
     }
     // buildings rise when the map tilts (also after a basemap switch)
-    const buildings = () => syncBuildings(map, state.current.layers);
+    const buildings = () => syncBuildings(map);
     map.on("pitch", buildings);
     map.on("styledata", buildings);
     map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 90 }), "bottom-right");
@@ -405,17 +405,17 @@ export function MapView(props: Props) {
     }
   }, [props.terrainAvailable]);
 
-  // Load neither the point-derived asset nor the 3D renderer until opted in.
+  // Load the forest automatically in supported regions while 3D terrain is active.
   useEffect(() => {
     const map=mapRef.current, config=props.canopy;
-    if (!map || !config || !props.layers.canopy || !terrain || analysis !== "none") return;
+    if (!map || !config || !terrain || analysis !== "none") return;
     let disposed=false, detach: (() => void) | undefined;
     setCanopyStatus("loading");
     import("./canopyTiles").then(module=>{
       if(!disposed) detach=module.attachCanopy(map,config.url,setCanopyStatus);
     }).catch(()=>{if(!disposed) setCanopyStatus("error");});
     return ()=>{disposed=true;detach?.();};
-  },[props.layers.canopy,props.canopy,terrain,analysis]);
+  },[props.canopy,terrain,analysis]);
 
   // Region labels data (the source exists once the style has loaded).
   useEffect(() => {
@@ -535,7 +535,7 @@ export function MapView(props: Props) {
 
   return <>
     <div ref={container} className="map" role="application" aria-label={translate("부르고뉴 클리마 지도")} />
-    {props.layers.canopy && props.canopy && terrain && analysis === "none" && canopyStatus === "error" &&
-      <div className="canopy-error" role="alert">{translate("숲을 불러오지 못했습니다. 레이어를 껐다 켜서 다시 시도하세요.")}</div>}
+    {props.canopy && terrain && analysis === "none" && canopyStatus === "error" &&
+      <div className="canopy-error" role="alert">{translate("숲을 불러오지 못했습니다. 3D를 껐다 켜서 다시 시도하세요.")}</div>}
   </>;
 }
