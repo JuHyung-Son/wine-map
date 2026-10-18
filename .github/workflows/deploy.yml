@@ -1,0 +1,47 @@
+name: deploy
+
+# Every push to main goes to production (there is no staging); the server
+# health-checks the new release and rolls back on failure.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write # OIDC to AWS
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AWS_REGION: ap-northeast-2
+      WINEMAP_BUCKET: ${{ vars.WINEMAP_BUCKET }}
+      WINEMAP_INSTANCE: ${{ vars.WINEMAP_INSTANCE }}
+      WINEMAP_DISTRIBUTION: ${{ vars.WINEMAP_DISTRIBUTION }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Test
+        run: |
+          go vet ./...
+          go test ./...
+          cd web && npm ci --no-audit --no-fund && npx vitest run
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE }}
+          aws-region: ap-northeast-2
+      - name: Deploy
+        run: deploy/release.sh

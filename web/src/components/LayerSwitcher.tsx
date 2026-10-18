@@ -1,0 +1,148 @@
+import { useEffect, useRef, useState } from "react";
+import type { LayerToggles } from "../map/extraLayers";
+import type { RegionConfig, RegionOverlay } from "../regions";
+import { IGN_RELAY } from "../map/retry";
+import type { Analysis, Basemap } from "../map/style";
+
+const tile = (layer: string, ext: string) => `${IGN_RELAY}/wmts/${layer}/13/4208/2874.${ext}`;
+
+/** Vosne-Romanée at z13, as each basemap draws it. */
+const THUMB: Record<Basemap, string> = {
+  satellite: tile("ORTHOIMAGERY.ORTHOPHOTOS", "jpg"),
+  plan: tile("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2", "png"),
+};
+/**
+ * IGN sometimes fails a tile once (400) and serves it on the next request;
+ * reload a failed thumbnail with a cache-busting param, up to 2 times.
+ */
+const retryImg = (e: React.SyntheticEvent<HTMLImageElement>) => {
+  const img = e.currentTarget;
+  const n = Number(img.dataset.retry ?? 0);
+  if (n >= 2) return;
+  img.dataset.retry = String(n + 1);
+  const src = img.src.replace(/\?retry=\d+$/, "");
+  setTimeout(() => (img.src = `${src}?retry=${n + 1}`), n === 0 ? 250 : 800);
+};
+const LABEL: Record<Basemap, string> = { satellite: "위성", plan: "지도" };
+const ORDER: Basemap[] = ["satellite", "plan"];
+
+interface Props {
+  value: Basemap;
+  onChange: (b: Basemap) => void;
+  analysis: Analysis;
+  onAnalysis: (a: Analysis) => void;
+  layers: LayerToggles;
+  onLayers: (l: LayerToggles) => void;
+  /** what differs by region: area label, available data, terrain tools */
+  region: RegionConfig;
+}
+
+const ANALYSIS: [Analysis, string, string][] = [
+  ["none", "없음", "linear-gradient(135deg, #ece6da, #f8f4ec)"],
+  ["slope", "경사", "linear-gradient(90deg, #ffeda0, #feb24c, #f03b20, #a50f15)"],
+  ["aspect", "향", "conic-gradient(#3b6fb6, #4fa3c7, #f2c14e, #f08a3c, #d9534f, #b05aa7, #6a5acd, #4a6fa5, #3b6fb6)"],
+];
+
+type Overlay = "grades" | "lieuxdits" | "soil" | "hydro" | "buildings" | "domaines";
+
+/** [toggle, label, hint, disabled]; region data decides the label and what is available. */
+const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
+  const has = (o: RegionOverlay) => r.overlays.includes(o);
+  return [
+    ["grades", r.areaLabel, "", false],
+    ["lieuxdits", "리외디 경계·이름", has("lieuxdits") ? "줌 12+" : "이 산지 데이터 없음", !has("lieuxdits")],
+    ["soil", "토양 (지표 지질)", "줌 10+", false],
+    ["hydro", "하천·수면", "", false],
+    ["buildings", "건물 높이", "기울여 볼 때·줌 15+", false],
+    ["domaines", "도멘 위치", has("domaines") ? "셀러 주소 기준" : "이 산지 데이터 없음", !has("domaines")],
+  ];
+};
+
+/**
+ * Google-Maps-style layer tile: a click opens the layer card (basemap,
+ * overlays, terrain analysis).
+ */
+export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, onLayers, region }: Props) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const other = value === "satellite" ? "plan" : "satellite";
+
+  // IGN thumbnails take 1-3 s; fetch both before the card is first opened
+  useEffect(() => {
+    for (const src of Object.values(THUMB)) new Image().src = src;
+  }, []);
+
+  // close on a click outside or Escape
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (root.current && !root.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div className={`layers${open ? " open" : ""}`} ref={root}>
+      <button className="layer-tile" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="layer-card" aria-label="레이어" title="레이어">
+        <img key={other} src={THUMB[other]} alt="" width={68} height={68} onError={retryImg} />
+        <span>레이어</span>
+      </button>
+      {open && (
+        <div className="layer-card" id="layer-card" role="dialog" aria-label="레이어">
+          <h4>배경</h4>
+          <div className="layer-group" role="radiogroup" aria-label="배경 지도">
+            {ORDER.map((b) => (
+              <button key={b} role="radio" aria-checked={value === b} className={value === b ? "on" : ""} onClick={() => onChange(b)}>
+                <img src={THUMB[b]} alt="" width={52} height={52} onError={retryImg} />
+                <span>{LABEL[b]}</span>
+              </button>
+            ))}
+          </div>
+          <h4>겹쳐 보기</h4>
+          <div className="layer-checks">
+            {overlays(region).map(([k, label, hint, off]) => (
+              <label key={k} className={`check${off ? " off" : ""}`}>
+                <input type="checkbox" disabled={off} checked={!off && layers[k]} onChange={(e) => onLayers({ ...layers, [k]: e.target.checked })} />
+                {label}
+                {hint && <span className="muted"> {hint}</span>}
+              </label>
+            ))}
+            {/* always laid out (disabled when soil is off) so the card keeps its height */}
+            <label className={`slider${layers.soil ? "" : " off"}`}>
+              <span>토양 투명도</span>
+              <input
+                type="range"
+                min={0.2}
+                max={0.9}
+                step={0.05}
+                value={layers.soilOpacity}
+                disabled={!layers.soil}
+                onChange={(e) => onLayers({ ...layers, soilOpacity: +e.target.value })}
+                aria-label="토양 레이어 불투명도"
+              />
+            </label>
+          </div>
+          {region.terrain.analysis && (
+            <>
+              <h4>지형 분석</h4>
+              <div className="layer-group" role="radiogroup" aria-label="지형 분석">
+                {ANALYSIS.map(([a, label, bg]) => (
+                  <button key={a} role="radio" aria-checked={analysis === a} className={analysis === a ? "on" : ""} onClick={() => onAnalysis(a)}>
+                    <i style={{ background: bg }} />
+                    <span>{label}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

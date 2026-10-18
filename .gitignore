@@ -1,0 +1,9 @@
+.data/
+.tmp/
+node_modules/
+__pycache__/
+dist/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan

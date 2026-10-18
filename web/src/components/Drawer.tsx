@@ -1,0 +1,45 @@
+import { useEffect, useRef, type ReactNode } from "react";
+import { BRAND } from "../brand";
+import { Footer } from "./Footer";
+
+interface Props {
+  open: boolean;
+  onClose: () => void;
+  built?: string;
+  children: ReactNode;
+}
+
+/** Slide-in navigation drawer over the map (the ≡ menu). */
+export function Drawer({ open, onClose, built, children }: Props) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    ref.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  return (
+    <>
+      <div className={`scrim${open ? " open" : ""}`} onClick={onClose} aria-hidden />
+      <div ref={ref} className={`drawer${open ? " open" : ""}`} role="dialog" aria-modal="true" aria-label="지역 탐색" aria-hidden={!open} tabIndex={-1} inert={!open}>
+        <header className="drawer-head">
+          <span className="brand">
+            <span className="mark" aria-hidden>
+              ◆
+            </span>
+            {BRAND.name}
+          </span>
+          <button className="icon-btn" onClick={onClose} aria-label="탐색 닫기">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
+              <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+          </button>
+        </header>
+        <div className="drawer-body">{children}</div>
+        <Footer built={built} compact />
+      </div>
+    </>
+  );
+}

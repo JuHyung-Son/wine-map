@@ -1,0 +1,582 @@
+// Package server serves the climat index, the search API and the map tiles.
+package server
+
+import (
+	"bytes"
+	"compress/gzip"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/paulmach/orb/geojson"
+	"github.com/paulmach/orb/maptile"
+
+	"winemap/internal/dem"
+	"winemap/internal/tiles"
+)
+
+// Entry mirrors one record of climats.json.
+type Entry struct {
+	ID          string     `json:"id"`
+	Name        string     `json:"name"`
+	Climat      string     `json:"climat,omitempty"`
+	Official    string     `json:"official"`
+	Ko          string     `json:"ko,omitempty"`
+	Aliases     []string   `json:"aliases,omitempty"`
+	App         string     `json:"app"`
+	Grade       string     `json:"grade"`
+	Village     string     `json:"village"`
+	Region      string     `json:"region"`
+	Communes    []string   `json:"communes"`
+	Kind        string     `json:"kind"`
+	Drawn       bool       `json:"drawn"`
+	Parent      string     `json:"parent,omitempty"`
+	Approx      bool       `json:"approx,omitempty"`
+	AreaHa      float64    `json:"area_ha"`
+	ElevMin     float64    `json:"elev_min"`
+	ElevMean    float64    `json:"elev_mean"`
+	ElevMax     float64    `json:"elev_max"`
+	SlopeMean   float64    `json:"slope_mean"`
+	SlopeP90    float64    `json:"slope_p90"`
+	Aspect      float64    `json:"aspect"`
+	AspectLabel string     `json:"aspect_label"`
+	Center      [2]float64 `json:"center"`
+	BBox        [4]float64 `json:"bbox"`
+}
+
+// Index mirrors climats.json.
+type Index struct {
+	Source  string            `json:"source"`
+	Built   string            `json:"built"`
+	Regions map[string]string `json:"regions"`
+	Entries []Entry           `json:"entries"`
+}
+
+// Server holds the loaded data.
+type Server struct {
+	index     Index
+	byID      map[string]*Entry
+	children  map[string][]string
+	folded    []searchKey
+	labelKeys []labelKey
+
+	indexGz   []byte
+	indexETag string
+
+	climats *tiles.Reader
+	terrain *tiles.Reader
+	webDir  string
+
+	overzoom *lru
+
+	// 5 m elevation grid for profiles and slope/aspect tiles (optional)
+	dem         *dem.Store
+	slopeCache  *lru
+	aspectCache *lru
+
+	hitMu    sync.Mutex
+	hitTiles map[maptile.Tile][]*geojson.Feature
+
+	gzMu    sync.Mutex
+	gzCache map[string]gzEntry
+
+	ext     extras
+	content content
+
+	mounts []func(*http.ServeMux)
+}
+
+// Mount adds routes registered by another package (the IGN tile relay).
+func (s *Server) Mount(routes func(*http.ServeMux)) { s.mounts = append(s.mounts, routes) }
+
+// Open loads the build directory; webDir may be empty (API only).
+func Open(dataDir, webDir string) (*Server, error) {
+	raw, err := os.ReadFile(filepath.Join(dataDir, "climats.json"))
+	if err != nil {
+		return nil, err
+	}
+	s := &Server{byID: map[string]*Entry{}, children: map[string][]string{}, webDir: webDir, overzoom: newLRU(256), hitTiles: map[maptile.Tile][]*geojson.Feature{}}
+	if err := json.Unmarshal(raw, &s.index); err != nil {
+		return nil, fmt.Errorf("climats.json: %w", err)
+	}
+	for i := range s.index.Entries {
+		e := &s.index.Entries[i]
+		e.Ko = koName(e)
+		s.byID[e.ID] = e
+		if e.Parent != "" {
+			s.children[e.Parent] = append(s.children[e.Parent], e.ID)
+		}
+	}
+	s.buildSearch()
+	s.buildLabelKeys()
+	// served index = pipeline output plus the Korean readings
+	if raw, err = json.Marshal(s.index); err != nil {
+		return nil, err
+	}
+	var buf bytes.Buffer
+	zw, _ := gzip.NewWriterLevel(&buf, gzip.BestCompression)
+	zw.Write(raw)
+	zw.Close()
+	s.indexGz = buf.Bytes()
+	h := sha256.Sum256(raw)
+	s.indexETag = `"` + hex.EncodeToString(h[:8]) + `"`
+	if s.climats, err = tiles.OpenReader(filepath.Join(dataDir, "climats.pmtiles")); err != nil {
+		return nil, err
+	}
+	if s.terrain, err = tiles.OpenReader(filepath.Join(dataDir, "terrain.pmtiles")); err != nil {
+		return nil, err
+	}
+	if st, err := os.Stat(filepath.Join(dataDir, "dem")); err == nil && st.IsDir() {
+		if s.dem, err = dem.Open(filepath.Join(dataDir, "dem")); err != nil {
+			return nil, err
+		}
+		s.slopeCache, s.aspectCache = newLRU(512), newLRU(512)
+	}
+	if err := s.loadExtras(dataDir); err != nil {
+		return nil, err
+	}
+	return s, nil
+}
+
+// Close releases the tile archives.
+func (s *Server) Close() {
+	s.climats.Close()
+	s.terrain.Close()
+	s.closeExtras()
+}
+
+// Handler returns the HTTP routes.
+func (s *Server) Handler() http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/climats", s.handleIndex)
+	mux.HandleFunc("GET /api/climat/{id}", s.handleClimat)
+	mux.HandleFunc("GET /api/search", s.handleSearch)
+	mux.HandleFunc("GET /api/label", s.handleLabel)
+	mux.HandleFunc("GET /api/profile", s.handleProfile)
+	mux.HandleFunc("GET /api/lieudit/{id}", s.handleLieuDit)
+	mux.HandleFunc("GET /api/geology", s.handleGeology)
+	mux.HandleFunc("GET /api/bordeaux", s.handleBordeaux)
+	mux.HandleFunc("GET /api/producers", s.handleProducers)
+	mux.HandleFunc("GET /api/producer/{id}", s.handleProducer)
+	mux.HandleFunc("GET /api/wine/{id}", s.handleWine)
+	mux.HandleFunc("GET /api/wines", s.handleWines)
+	mux.HandleFunc("GET /api/village/{id}", s.handleVillage)
+	mux.HandleFunc("GET /api/tour", s.handleTour)
+	mux.HandleFunc("GET /api/history", s.handleHistory)
+	mux.HandleFunc("GET /tiles/{kind}/{z}/{x}/{y}", s.handleAnalysis)
+	mux.HandleFunc("GET /tiles/climats/{z}/{x}/{y}", s.handleVector)
+	mux.HandleFunc("GET /tiles/terrain/{z}/{x}/{y}", s.handleTerrain)
+	mux.HandleFunc("GET /tiles/{name}/tile.json", s.handleTileJSON)
+	for _, m := range s.mounts {
+		m(mux)
+	}
+	if s.webDir != "" {
+		mux.HandleFunc("GET /", s.handleStatic)
+	}
+	return securityHeaders(mux)
+}
+
+func securityHeaders(h http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
+		h.ServeHTTP(w, r)
+	})
+}
+
+func writeJSON(w http.ResponseWriter, r *http.Request, v interface{}) {
+	b, err := json.Marshal(v)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	if strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") && len(b) > 1024 {
+		w.Header().Set("Content-Encoding", "gzip")
+		w.Header().Set("Vary", "Accept-Encoding")
+		zw := gzip.NewWriter(w)
+		zw.Write(b)
+		zw.Close()
+		return
+	}
+	w.Write(b)
+}
+
+func (s *Server) handleIndex(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("ETag", s.indexETag)
+	w.Header().Set("Cache-Control", "public, max-age=300")
+	if r.Header.Get("If-None-Match") == s.indexETag {
+		w.WriteHeader(http.StatusNotModified)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Vary", "Accept-Encoding")
+	if strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+		w.Header().Set("Content-Encoding", "gzip")
+		w.Write(s.indexGz)
+		return
+	}
+	zr, err := gzip.NewReader(bytes.NewReader(s.indexGz))
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer zr.Close()
+	io.Copy(w, zr)
+}
+
+// ClimatResponse is /api/climat/{id}.
+type ClimatResponse struct {
+	Entry
+	ParentName string  `json:"parent_name,omitempty"`
+	Children   []Brief `json:"children,omitempty"`
+	// optional layers
+	Geology   []GeolBrief `json:"geology,omitempty"`
+	LieuxDits []LdBrief   `json:"lieuxdits,omitempty"`
+	// content: owner facts and the wines made from this climat
+	Owners    *Owners   `json:"owners,omitempty"`
+	Wines     []WineRef `json:"wines,omitempty"`
+	Etymology *Story    `json:"etymology,omitempty"`
+}
+
+// Brief is a short reference to an entry.
+type Brief struct {
+	ID    string `json:"id"`
+	Name  string `json:"name"`
+	Grade string `json:"grade"`
+}
+
+func (s *Server) handleClimat(w http.ResponseWriter, r *http.Request) {
+	e, ok := s.byID[r.PathValue("id")]
+	if !ok {
+		http.Error(w, "unknown climat", http.StatusNotFound)
+		return
+	}
+	resp := ClimatResponse{Entry: *e}
+	if p, ok := s.byID[e.Parent]; ok {
+		resp.ParentName = p.Name
+	}
+	for _, c := range s.children[e.ID] {
+		ce := s.byID[c]
+		resp.Children = append(resp.Children, Brief{ce.ID, ce.Name, ce.Grade})
+	}
+	if s.ext.geology != nil {
+		resp.Geology = s.geologyOf(s.ext.geology.Climats[e.ID])
+	}
+	resp.LieuxDits = s.ext.ldByEntry[e.ID]
+	resp.Owners = s.content.owners[e.ID]
+	resp.Wines = s.content.byPlace["climat:"+e.ID]
+	resp.Etymology = s.content.stories.etymology[e.ID]
+	w.Header().Set("Cache-Control", "public, max-age=300")
+	writeJSON(w, r, resp)
+}
+
+func (s *Server) handleSearch(w http.ResponseWriter, r *http.Request) {
+	q := r.URL.Query().Get("q")
+	limit, _ := strconv.Atoi(r.URL.Query().Get("limit"))
+	if limit <= 0 || limit > 50 {
+		limit = 20
+	}
+	if len(q) > 200 {
+		q = q[:200]
+	}
+	writeJSON(w, r, map[string]interface{}{"q": q, "results": s.Search(q, limit)})
+}
+
+func (s *Server) handleLabel(w http.ResponseWriter, r *http.Request) {
+	q := r.URL.Query().Get("q")
+	if len(q) > 300 {
+		q = q[:300]
+	}
+	writeJSON(w, r, s.ParseLabel(q))
+}
+
+func parseZXY(r *http.Request) (uint8, uint32, uint32, bool) {
+	z, err1 := strconv.Atoi(r.PathValue("z"))
+	x, err2 := strconv.Atoi(r.PathValue("x"))
+	ys := r.PathValue("y")
+	if i := strings.IndexByte(ys, '.'); i >= 0 {
+		ys = ys[:i]
+	}
+	y, err3 := strconv.Atoi(ys)
+	if err1 != nil || err2 != nil || err3 != nil || z < 0 || z > 22 || x < 0 || y < 0 || x >= 1<<z || y >= 1<<z {
+		return 0, 0, 0, false
+	}
+	return uint8(z), uint32(x), uint32(y), true
+}
+
+func (s *Server) handleVector(w http.ResponseWriter, r *http.Request) {
+	z, x, y, ok := parseZXY(r)
+	if !ok {
+		http.Error(w, "bad tile", http.StatusBadRequest)
+		return
+	}
+	data, err := s.climats.Get(z, x, y)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Cache-Control", "public, max-age=86400")
+	if data == nil {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+	w.Header().Set("Content-Type", "application/vnd.mapbox-vector-tile")
+	w.Header().Set("Content-Encoding", "gzip")
+	w.Write(data)
+}
+
+func (s *Server) handleTerrain(w http.ResponseWriter, r *http.Request) {
+	z, x, y, ok := parseZXY(r)
+	if !ok {
+		http.Error(w, "bad tile", http.StatusBadRequest)
+		return
+	}
+	data, err := s.TerrainTile(z, x, y)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Cache-Control", "public, max-age=86400")
+	if data == nil {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+	w.Header().Set("Content-Type", "image/png")
+	w.Write(data)
+}
+
+// TerrainTile returns a stored terrain tile or, where the archive has no
+// tile at that zoom, an upsampled crop of the nearest stored ancestor.
+func (s *Server) TerrainTile(z uint8, x, y uint32) ([]byte, error) {
+	if data, err := s.terrain.Get(z, x, y); err != nil || data != nil {
+		return data, err
+	}
+	if z <= s.terrain.Header.MinZoom || z > 16 {
+		return nil, nil
+	}
+	key := tiles.Tile{Z: z, X: x, Y: y}
+	if v, ok := s.overzoom.get(key); ok {
+		return v, nil
+	}
+	for dz := uint8(1); z-dz >= s.terrain.Header.MinZoom; dz++ {
+		pz, px, py := z-dz, x>>dz, y>>dz
+		parent, err := s.terrain.Get(pz, px, py)
+		if err != nil {
+			return nil, err
+		}
+		if parent == nil {
+			continue
+		}
+		v, size, err := tiles.DecodeTerrarium(parent)
+		if err != nil {
+			return nil, err
+		}
+		scale := 1 << dz
+		span := float64(size) / float64(scale)
+		ox := float64(x&uint32(scale-1)) * span
+		oy := float64(y&uint32(scale-1)) * span
+		out := make([]float32, tiles.TerrainSize*tiles.TerrainSize)
+		for r := 0; r < tiles.TerrainSize; r++ {
+			for c := 0; c < tiles.TerrainSize; c++ {
+				sx := ox + (float64(c)+0.5)*span/tiles.TerrainSize - 0.5
+				sy := oy + (float64(r)+0.5)*span/tiles.TerrainSize - 0.5
+				out[r*tiles.TerrainSize+c] = sampleBilinear(v, size, sx, sy)
+			}
+		}
+		data, err := tiles.EncodeTerrariumFast(out)
+		if err != nil {
+			return nil, err
+		}
+		s.overzoom.put(key, data)
+		return data, nil
+	}
+	return nil, nil
+}
+
+func sampleBilinear(v []float32, size int, x, y float64) float32 {
+	if x < 0 {
+		x = 0
+	}
+	if y < 0 {
+		y = 0
+	}
+	max := float64(size - 1)
+	if x > max {
+		x = max
+	}
+	if y > max {
+		y = max
+	}
+	x0, y0 := int(x), int(y)
+	x1, y1 := x0+1, y0+1
+	if x1 > size-1 {
+		x1 = size - 1
+	}
+	if y1 > size-1 {
+		y1 = size - 1
+	}
+	fx, fy := float32(x-float64(x0)), float32(y-float64(y0))
+	a := v[y0*size+x0]*(1-fx) + v[y0*size+x1]*fx
+	b := v[y1*size+x0]*(1-fx) + v[y1*size+x1]*fx
+	return a*(1-fy) + b*fy
+}
+
+// TileJSON describes a tile endpoint for MapLibre.
+type TileJSON struct {
+	TileJSON    string     `json:"tilejson"`
+	Tiles       []string   `json:"tiles"`
+	MinZoom     uint8      `json:"minzoom"`
+	MaxZoom     uint8      `json:"maxzoom"`
+	Bounds      [4]float64 `json:"bounds"`
+	Attribution string     `json:"attribution"`
+	TileSize    int        `json:"tileSize,omitempty"`
+	Encoding    string     `json:"encoding,omitempty"`
+}
+
+func (s *Server) handleTileJSON(w http.ResponseWriter, r *http.Request) {
+	name := r.PathValue("name")
+	var rd *tiles.Reader
+	tj := TileJSON{TileJSON: "3.0.0"}
+	switch name {
+	case "climats":
+		rd = s.climats
+		tj.Tiles = []string{"/tiles/climats/{z}/{x}/{y}.mvt"}
+		tj.Attribution = "INAO"
+	case "terrain":
+		rd = s.terrain
+		tj.Tiles = []string{"/tiles/terrain/{z}/{x}/{y}.png"}
+		tj.Attribution = "IGN RGE ALTI"
+		tj.TileSize = tiles.TerrainSize
+		tj.Encoding = "terrarium"
+	default:
+		rd = s.ext.vectors[name]
+		if rd == nil {
+			http.NotFound(w, r)
+			return
+		}
+		tj.Tiles = []string{"/tiles/" + name + "/{z}/{x}/{y}.mvt"}
+		tj.Attribution = s.ext.vectorAttrs[name]
+	}
+	h := rd.Header
+	tj.MinZoom, tj.MaxZoom = h.MinZoom, h.MaxZoom
+	tj.Bounds = [4]float64{float64(h.MinLonE7) / 1e7, float64(h.MinLatE7) / 1e7, float64(h.MaxLonE7) / 1e7, float64(h.MaxLatE7) / 1e7}
+	w.Header().Set("Cache-Control", "public, max-age=300")
+	writeJSON(w, r, tj)
+}
+
+func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
+	p := filepath.Clean("/" + r.URL.Path)
+	full := filepath.Join(s.webDir, p)
+	st, err := os.Stat(full)
+	if err != nil || st.IsDir() {
+		if strings.HasPrefix(p, "/assets/") || strings.HasPrefix(p, "/fonts/") {
+			http.NotFound(w, r)
+			return
+		}
+		// SPA fallback
+		p, full = "/index.html", filepath.Join(s.webDir, "index.html")
+		if st, err = os.Stat(full); err != nil {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Cache-Control", "no-cache")
+	} else if strings.HasPrefix(p, "/assets/") || strings.HasPrefix(p, "/fonts/") {
+		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+	} else {
+		w.Header().Set("Cache-Control", "no-cache")
+	}
+	ext := filepath.Ext(p)
+	if ct, ok := contentTypes[ext]; ok {
+		w.Header().Set("Content-Type", ct)
+	}
+	if compressible[ext] && strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+		gz, err := s.gzipped(full, st)
+		if err == nil {
+			w.Header().Set("Content-Encoding", "gzip")
+			w.Header().Set("Vary", "Accept-Encoding")
+			http.ServeContent(w, r, "", st.ModTime(), bytes.NewReader(gz))
+			return
+		}
+	}
+	http.ServeFile(w, r, full)
+}
+
+var contentTypes = map[string]string{
+	".js":   "text/javascript; charset=utf-8",
+	".mjs":  "text/javascript; charset=utf-8",
+	".css":  "text/css; charset=utf-8",
+	".html": "text/html; charset=utf-8",
+	".svg":  "image/svg+xml",
+	".json": "application/json",
+	".pbf":  "application/x-protobuf",
+}
+
+var compressible = map[string]bool{".js": true, ".mjs": true, ".css": true, ".html": true, ".svg": true, ".json": true, ".pbf": true}
+
+type gzEntry struct {
+	mod  time.Time
+	size int64
+	data []byte
+}
+
+// gzipped returns the file compressed, cached until it changes on disk.
+func (s *Server) gzipped(path string, st os.FileInfo) ([]byte, error) {
+	s.gzMu.Lock()
+	defer s.gzMu.Unlock()
+	if e, ok := s.gzCache[path]; ok && e.mod.Equal(st.ModTime()) && e.size == st.Size() {
+		return e.data, nil
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var buf bytes.Buffer
+	zw, _ := gzip.NewWriterLevel(&buf, gzip.BestCompression)
+	zw.Write(raw)
+	zw.Close()
+	if s.gzCache == nil {
+		s.gzCache = map[string]gzEntry{}
+	}
+	s.gzCache[path] = gzEntry{st.ModTime(), st.Size(), buf.Bytes()}
+	return buf.Bytes(), nil
+}
+
+type lru struct {
+	mu    sync.Mutex
+	cap   int
+	order []tiles.Tile
+	data  map[tiles.Tile][]byte
+}
+
+func newLRU(n int) *lru { return &lru{cap: n, data: map[tiles.Tile][]byte{}} }
+
+func (c *lru) get(k tiles.Tile) ([]byte, bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	v, ok := c.data[k]
+	return v, ok
+}
+
+func (c *lru) put(k tiles.Tile, v []byte) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if _, ok := c.data[k]; ok {
+		return
+	}
+	if len(c.order) >= c.cap {
+		delete(c.data, c.order[0])
+		c.order = c.order[1:]
+	}
+	c.order = append(c.order, k)
+	c.data[k] = v
+}

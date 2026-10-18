@@ -1,0 +1,24 @@
+#!/bin/bash
+# Download contact-form messages from S3 and print the ones not seen yet.
+#   AWS_PROFILE=sonju0427 WINEMAP_BUCKET=... deploy/contacts.sh
+# Messages are kept in .data/contact-inbox (gitignored) and expire in S3
+# after a year.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+: "${WINEMAP_BUCKET:?set WINEMAP_BUCKET (terraform output artifact_bucket)}"
+export AWS_REGION="${AWS_REGION:-ap-northeast-2}"
+
+inbox=.data/contact-inbox
+mkdir -p "$inbox"
+before=$(find "$inbox" -name '*.json' | sort)
+aws s3 sync --only-show-errors "s3://$WINEMAP_BUCKET/contact/" "$inbox/"
+after=$(find "$inbox" -name '*.json' | sort)
+new=$(comm -13 <(printf '%s\n' "$before") <(printf '%s\n' "$after") | sed '/^$/d')
+if [ -z "$new" ]; then
+  echo "새 문의 없음 (전체 $(printf '%s\n' "$after" | sed '/^$/d' | wc -l | tr -d ' ')건)"
+  exit 0
+fi
+while IFS= read -r f; do
+  echo "── $(basename "$f" .json)"
+  python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); print(f"[{m[\"kind\"]}] {m.get(\"reply\") or \"(답장 주소 없음)\"} {m.get(\"page\") or \"\"}"); print(m["message"])' "$f"
+done <<<"$new"

@@ -1,0 +1,168 @@
+[
+ {
+  "year": 1098,
+  "year_label": "1098년~12세기",
+  "title_ko": "시토 수도회와 클로 드 부조",
+  "text_ko": "부르고뉴에서 클뤼니 수도원(910년)과 시토 수도원(1098년)이 세워져 포도밭의 구획, 양조 방식, 와인의 품질과 유통에 결정적인 영향을 미쳤다. 시토회는 1111년부터 부조 강가의 땅에 피노 누아를 심었고, 1330년경 포도밭을 담장으로 둘러 클로 드 부조가 만들어졌다. 공식 연표는 클로 드 부조를 12세기 시토회 셀리에와 클로 모델의 시작으로 소개한다.",
+  "climat_ids": [
+   "clos-de-vougeot"
+  ],
+  "sources": [
+   {
+    "url": "https://www.climats-bourgogne.com/fr/frise-historique_50.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://fr.wikipedia.org/wiki/Clos-de-vougeot",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "year": 1395,
+  "year_label": "1395년",
+  "title_ko": "필리프 르 아르디의 가메 금지령",
+  "text_ko": "발루아 가문의 부르고뉴 공작 필리프 르 아르디는 자신의 영지에서 수확량이 많은 가메 재배를 금지하고 품질이 더 좋은 피노 누아를 장려했다. 14~15세기 부르고뉴 공국은 북쪽 플랑드르와 남쪽 아비뇽 교황청으로 와인 시장을 넓혔다.",
+  "climat_ids": [],
+  "sources": [
+   {
+    "url": "https://www.climats-bourgogne.com/fr/frise-historique_50.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "year": 1584,
+  "year_label": "1584년",
+  "title_ko": "'클리마'라는 말의 첫 기록",
+  "text_ko": "클로 드 베즈와 관련된 1584년 문서에서 랑그르의 참사회원들이 'Climat de Champt Berthin'이라는 표현을 썼다. 이것이 '클리마'를 특정 장소라는 뜻으로 쓴 가장 오래된 기록이며, 이후 17세기에 토지 관련 법률 문서에서 널리 쓰이게 되었다.",
+  "climat_ids": [
+   "chambertin",
+   "chambertin-clos-de-beze"
+  ],
+  "sources": [
+   {
+    "url": "https://www.climats-bourgogne.com/fr/frise-historique_50.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://fr.wikipedia.org/wiki/Chambertin",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "year": 1789,
+  "year_label": "1789~1794년",
+  "title_ko": "프랑스 혁명과 포도밭 몰수",
+  "text_ko": "프랑스 혁명으로 귀족과 성직자가 소유하던 포도밭이 몰수되었고, 부유한 상인과 네고시앙, 포도 재배자가 이를 사들였다. 1141년부터 노트르담 드 타르 수도원이 소유하던 클로 드 타르는 1791년에 수도원 소유에서 벗어났다. 로마네 콩티는 국유재산이 되었고, 1794년 문서에 'Romanée-Conty'라는 이름이 처음 나타난다.",
+  "climat_ids": [
+   "clos-de-tart",
+   "romanee-conti"
+  ],
+  "sources": [
+   {
+    "url": "https://www.climats-bourgogne.com/fr/frise-historique_50.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://fr.wikipedia.org/wiki/Clos-de-tart",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://fr.wikipedia.org/wiki/Romanée-conti",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "year": 1855,
+  "year_label": "1855년",
+  "title_ko": "쥘 라발의 코트도르 분류",
+  "text_ko": "쥘 라발은 1855년 저서에서 코트도르의 클리마를 '테트 드 퀴베', '프르미에르 퀴베' 등 등급으로 나누었다. 이 분류에서 샹베르탱(클로 드 베즈 포함)과 뮈지니는 테트 드 퀴베에, 본 마르는 그보다 한 단계 아래인 프르미에르 퀴베에 올랐다.",
+  "climat_ids": [
+   "chambertin",
+   "chambertin-clos-de-beze",
+   "musigny"
+  ],
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Chambertin",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://fr.wikipedia.org/wiki/Musigny_(AOC)",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://fr.wikipedia.org/wiki/Bonnes-mares",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "year": 1875,
+  "year_label": "1875년",
+  "title_ko": "필록세라 위기",
+  "text_ko": "1875년 필록세라가, 1879년 노균병이 프랑스 포도밭을 휩쓸었다. 필록세라 위기는 약 15년 동안 이어졌으며, 1885년 미국에서 저항성 대목을 들여오면서 접목에 필요한 새 지식과 기술이 발전해 포도 재배 방식이 크게 바뀌었다.",
+  "climat_ids": [],
+  "sources": [
+   {
+    "url": "https://www.climats-bourgogne.com/fr/frise-historique_50.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "year": 1936,
+  "year_label": "1936년",
+  "title_ko": "AOC 제도 도입",
+  "text_ko": "1936년부터 원산지 통제 명칭(AOC) 제도가 시행되어 클리마마다 다른 특성을 제도적으로 인정했다. 뮈지니 AOC는 1935년 7월 30일 법령에 따라 1936년 9월 11일에 인정되었다.",
+  "climat_ids": [
+   "musigny"
+  ],
+  "sources": [
+   {
+    "url": "https://www.climats-bourgogne.com/fr/frise-historique_50.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://fr.wikipedia.org/wiki/Musigny_(AOC)",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "year": 2015,
+  "year_label": "2015년",
+  "title_ko": "유네스코 세계유산 등재",
+  "text_ko": "2015년 7월 4일 '부르고뉴 포도밭의 클리마'가 유네스코 세계유산 목록에 올랐다. 유산은 코트 드 뉘와 코트 드 본의 경계가 정해진 포도밭과 마을, 본 시, 그리고 클리마 제도를 만든 정치적 중심지 디종 역사지구로 구성된다.",
+  "climat_ids": [],
+  "sources": [
+   {
+    "url": "https://www.climats-bourgogne.com/fr/patrimoine-mondial-de-l-unesco_15.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://whc.unesco.org/en/list/1425/",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ }
+]

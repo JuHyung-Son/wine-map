@@ -1,0 +1,64 @@
+// Command server serves the Burgundy climat map: the built web app, the
+// climat API and the vector/terrain tiles.
+//
+//	server -data .data/build -web web/dist -addr 127.0.0.1:8090
+package main
+
+import (
+	"context"
+	"errors"
+	"flag"
+	"log"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"winemap/internal/contact"
+	"winemap/internal/ign"
+	"winemap/internal/server"
+)
+
+func main() {
+	data := flag.String("data", ".data/build", "pipeline output directory")
+	web := flag.String("web", "web/dist", "built web app directory (empty: API only)")
+	addr := flag.String("addr", "127.0.0.1:8090", "listen address")
+	ignCache := flag.String("ign-cache", ".data/cache/ign", "IGN tile cache directory (empty: relay without disk cache)")
+	ignUpstream := flag.String("ign-upstream", ign.Upstream, "IGN Géoplateforme base URL")
+	contentDir := flag.String("content", "content", "hand-maintained content directory (producers.json, owners.json)")
+	contactDir := flag.String("contact-dir", ".data/contact", "spool directory of contact-form messages (moved to S3 on the server)")
+	flag.Parse()
+
+	s, err := server.Open(*data, *web)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer s.Close()
+	if err := s.LoadContent(*contentDir); err != nil {
+		log.Fatal(err)
+	}
+	relay := ign.New(*ignCache)
+	relay.Upstream = *ignUpstream
+	s.Mount(relay.Routes)
+	s.Mount(contact.New(*contactDir).Routes)
+	srv := &http.Server{
+		Addr:              *addr,
+		Handler:           s.Handler(),
+		ReadHeaderTimeout: 5 * time.Second,
+		WriteTimeout:      30 * time.Second,
+		IdleTimeout:       120 * time.Second,
+	}
+	go func() {
+		log.Printf("listening on http://%s", *addr)
+		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			log.Fatal(err)
+		}
+	}()
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
+	<-stop
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	_ = srv.Shutdown(ctx)
+}

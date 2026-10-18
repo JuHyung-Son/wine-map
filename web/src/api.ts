@@ -1,0 +1,351 @@
+export type Grade = "regional" | "village" | "premier" | "grand";
+
+export interface Entry {
+  id: string;
+  name: string;
+  climat?: string;
+  official: string;
+  /** Korean reading, for villages, grands crus and regional names */
+  ko?: string;
+  aliases?: string[];
+  app: string;
+  grade: Grade;
+  village: string;
+  region: string;
+  communes: string[];
+  kind: "app" | "denom" | "aggregate";
+  drawn: boolean;
+  parent?: string;
+  /** boundary reconstructed from cadastre lieux-dits, not drawn by INAO */
+  approx?: boolean;
+  area_ha: number;
+  elev_min: number;
+  elev_mean: number;
+  elev_max: number;
+  slope_mean: number;
+  slope_p90: number;
+  aspect: number;
+  aspect_label: string;
+  center: [number, number];
+  bbox: [number, number, number, number];
+}
+
+export interface Index {
+  source: string;
+  built: string;
+  regions: Record<string, string>;
+  entries: Entry[];
+}
+
+export interface Brief {
+  id: string;
+  name: string;
+  grade: Grade;
+}
+
+export interface LieuDitBrief {
+  id: string;
+  name: string;
+  grade: Grade;
+  main: string;
+  share?: number;
+  bbox: [number, number, number, number];
+}
+
+export interface GeolBrief {
+  ko: string;
+  lith: string;
+  descr: string;
+  color: string;
+  share: number;
+}
+
+export interface ClimatDetail extends Entry {
+  parent_name?: string;
+  children?: Brief[];
+  geology?: GeolBrief[];
+  lieuxdits?: LieuDitBrief[];
+  owners?: Owners;
+  wines?: WineRef[];
+  etymology?: Story;
+}
+
+export interface Source {
+  url: string;
+  /** official | domaine | secondary */
+  type: string;
+  accessed: string;
+}
+
+export interface Owners {
+  climat_id: string;
+  monopole: boolean | null;
+  owner: string | null;
+  owners_count: number | null;
+  owners_note: string;
+  sources: Source[];
+}
+
+/** A place a wine or producer is tied to, by reference "kind:id". */
+export type PlaceKind = "climat" | "lieudit" | "bx" | "chateau";
+
+export interface Place {
+  ref: string;
+  kind: PlaceKind;
+  id: string;
+  name: string;
+  grade?: string;
+  region: string;
+  bbox?: [number, number, number, number];
+  point?: [number, number];
+}
+
+export type WineColour = "rouge" | "blanc" | "rose";
+export type WineRole = "grand_vin" | "second" | "third";
+
+/** A wine in a list. */
+export interface WineRef {
+  id: string;
+  name: string;
+  colour: WineColour;
+  role?: WineRole;
+  style?: string;
+  producer: string;
+  producer_name: string;
+  /** grade of its appellation place */
+  grade?: string;
+  /** how it is tied to the place listing it */
+  via?: "appellation" | "vineyard" | "estate";
+}
+
+/** A wine with its places resolved. */
+export interface WineView {
+  id: string;
+  name: string;
+  ko?: string;
+  role?: WineRole;
+  colour: WineColour;
+  style?: string;
+  grapes?: string[];
+  appellation?: Place;
+  vineyards?: Place[];
+  monopole?: boolean;
+  source_url?: string;
+  producer: string;
+  producer_name: string;
+}
+
+export interface PlaceWines {
+  place: Place;
+  wines: WineRef[];
+  producers?: ProducerBrief[];
+}
+
+export interface WineDetail {
+  wine: WineView;
+  producer: ProducerBrief;
+  siblings: WineRef[];
+  same_place: PlaceWines[];
+}
+
+export interface Story {
+  climat_id: string;
+  text_ko: string;
+  sources: Source[];
+}
+
+export interface TourStop extends Story {
+  name: string;
+  center: [number, number];
+  bbox: [number, number, number, number];
+}
+
+export interface HistoryEvent {
+  year: number;
+  year_label: string;
+  title_ko: string;
+  text_ko: string;
+  climat_ids: string[];
+  sources: Source[];
+}
+
+export type ProducerKind = "domaine" | "chateau" | "maison" | "winery";
+
+export interface ProducerBrief {
+  id: string;
+  name: string;
+  region: string;
+  kind: ProducerKind;
+  village: string;
+  wines: number;
+  lonlat: [number, number] | null;
+  /** the place the producer is (a Bordeaux classified château) */
+  estate?: Place;
+}
+
+export interface Producer {
+  id: string;
+  name: string;
+  ko?: string;
+  region: string;
+  kind: ProducerKind;
+  village: string;
+  site: string;
+  sources: string[];
+  address?: string;
+  lonlat: [number, number] | null;
+  coord_src?: string;
+  estate?: Place;
+  wines: WineView[];
+}
+
+export interface VillageCard {
+  id: string;
+  name: string;
+  style?: Story;
+  grands: Brief[];
+  premiers: number;
+  lieux: number;
+  domaines: ProducerBrief[];
+  elev_min: number;
+  elev_max: number;
+  bbox: [number, number, number, number];
+}
+
+export interface LieuDit {
+  id: string;
+  name: string;
+  commune: string;
+  village: string;
+  grade: Grade;
+  main: string;
+  climat?: string;
+  bbox: [number, number, number, number];
+  center: [number, number];
+}
+
+export interface LieuDitDetail extends LieuDit {
+  cadastre: string;
+  vineyard: number;
+  overlaps: { id: string; share: number }[];
+  geol?: GeolBrief[];
+  area_ha: number;
+  elev_min: number;
+  elev_mean: number;
+  elev_max: number;
+  slope_mean: number;
+  aspect: number;
+  aspect_label: string;
+  main_name: string;
+  climat_name?: string;
+}
+
+export interface Bordeaux {
+  source: string;
+  regions: Record<string, string>;
+  entries: (BxEntry & { official: string; communes: string[]; area_ha: number; drawn: boolean; parent?: string })[];
+  chateaux: (Chateau & { tier: string | number; coord_src?: string; wikidata?: string })[];
+}
+
+export interface Geology {
+  source: string;
+  liths: { key: string; ko: string }[];
+  legend: { ko: string; descr: string; lith: string; color: string; notation: string }[];
+}
+
+export interface BxEntry {
+  id: string;
+  name: string;
+  ko: string;
+  tier: number;
+  region: string;
+  bbox: [number, number, number, number];
+  center: [number, number];
+}
+
+export interface Chateau {
+  id: string;
+  name: string;
+  class: string;
+  rank: string;
+  lonlat: [number, number] | null;
+  aoc?: string;
+}
+
+export interface SearchResult {
+  id: string;
+  name: string;
+  ko?: string;
+  grade: Grade;
+  village: string;
+  region: string;
+  score: number;
+  /** absent for Burgundy climats */
+  type?: "lieudit" | "bx" | "chateau" | "producer" | "wine";
+  note?: string;
+  bbox?: [number, number, number, number];
+}
+
+export type LabelRole = "village" | "grade" | "climat" | "appellation" | "lieudit" | "chateau" | "producer" | "wine" | "term" | "year" | "unknown";
+
+export interface LabelResult {
+  input: string;
+  match?: SearchResult;
+  parts: { text: string; role: LabelRole; note?: string }[];
+  notes: string[];
+  candidates: SearchResult[];
+  lieudit?: LieuDit;
+  lieuxdits?: LieuDitBrief[];
+  chateau?: Chateau;
+  bordeaux?: BxEntry;
+  producer?: { id: string; name: string; kind: ProducerKind; wines: number; wine?: WineRef };
+  /** the wine the label reads as */
+  wine?: WineRef;
+}
+
+export interface Profile {
+  length: number;
+  points: { d: number; elev: number; lon: number; lat: number }[];
+  segments: { from: number; to: number; id?: string; name?: string; grade?: Grade }[];
+}
+
+async function getJSON<T>(url: string, signal?: AbortSignal): Promise<T> {
+  const res = await fetch(url, { signal });
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  return (await res.json()) as T;
+}
+
+export const api = {
+  index: () => getJSON<Index>("/api/climats"),
+  climat: (id: string, signal?: AbortSignal) =>
+    getJSON<ClimatDetail>(`/api/climat/${encodeURIComponent(id)}`, signal),
+  search: (q: string, signal?: AbortSignal) =>
+    getJSON<{ q: string; results: SearchResult[] }>(
+      `/api/search?q=${encodeURIComponent(q)}&limit=12`,
+      signal,
+    ),
+  profile: (from: [number, number], to: [number, number], signal?: AbortSignal) =>
+    getJSON<Profile>(`/api/profile?from=${from[0].toFixed(6)},${from[1].toFixed(6)}&to=${to[0].toFixed(6)},${to[1].toFixed(6)}`, signal),
+  label: (q: string, signal?: AbortSignal) => getJSON<LabelResult>(`/api/label?q=${encodeURIComponent(q)}`, signal),
+  lieudit: (id: string, signal?: AbortSignal) => getJSON<LieuDitDetail>(`/api/lieudit/${encodeURIComponent(id)}`, signal),
+  bordeaux: () => getJSON<Bordeaux>("/api/bordeaux"),
+  geology: () => getJSON<Geology>("/api/geology"),
+  producers: () => getJSON<ProducerBrief[]>("/api/producers"),
+  producer: (id: string, signal?: AbortSignal) => getJSON<Producer>(`/api/producer/${encodeURIComponent(id)}`, signal),
+  wine: (id: string, signal?: AbortSignal) => getJSON<WineDetail>(`/api/wine/${encodeURIComponent(id)}`, signal),
+  /** the wines of a place, by reference "kind:id" */
+  wines: (place: string, signal?: AbortSignal) => getJSON<PlaceWines>(`/api/wines?place=${encodeURIComponent(place)}`, signal),
+  village: (id: string, signal?: AbortSignal) => getJSON<VillageCard>(`/api/village/${encodeURIComponent(id)}`, signal),
+  tour: () => getJSON<TourStop[]>("/api/tour"),
+  history: () => getJSON<HistoryEvent[]>("/api/history"),
+  /** contact form; rejects with the server's Korean message */
+  contact: async (body: { kind: string; message: string; reply: string; page: string; website: string }) => {
+    const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (res.ok) return;
+    const msg = await res
+      .json()
+      .then((j: { error?: string }) => j.error)
+      .catch(() => undefined);
+    throw new Error(msg ?? "보내지 못했습니다. 잠시 후 다시 시도해 주세요.");
+  },
+};

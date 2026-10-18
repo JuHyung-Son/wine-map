@@ -1,0 +1,601 @@
+{
+ "about": "Chablis Premier Cru climats (cahier des charges AOC Chablis). attached: climats that may be labelled under their own name or the principal's. lieux_dits: cadastre lieux-dits covering the climat; the map draws their part inside the INAO Chablis 1er Cru area.",
+ "sources": [
+  {
+   "url": "https://web.archive.org/web/20160129131240/http://60gp.ovh.net/~chablisf/cdcchablishomolog.pdf",
+   "type": "official",
+   "note": "Homologated cahier des charges AOC Petit Chablis/Chablis/Chablis Grand Cru (INAO), IV.2°b table \"Provenance des vins ... Chablis premier cru\": climat classé / commune / lieu-dit cadastre. Archived copy (2016) hosted by Chablis federation site; this is the 2009-2011-era version."
+  },
+  {
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-0af98f63-b92a-431b-9640-e1d48b921720",
+   "type": "official",
+   "note": "Current cahier homologated by arrêté du 11 décembre 2023 (AGRT2331214A), BO Agri. NOT retrieved (host unreachable); table not re-verified against 2023 text."
+  },
+  {
+   "url": "https://politique.pappers.fr/document/arrete-11-decembre-2023-homologuant-cahier-charges-lappellation-dorigine-controlee-chablis-JORFTEXT000048621116",
+   "type": "official",
+   "note": "JORF arrêté 11/12/2023 (JORFTEXT000048621116) homologating the current cahier; text of annex not retrieved (legifrance/pappers 403)."
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/List_of_Chablis_crus",
+   "type": "secondary",
+   "note": "17 umbrella climats + attached names; matches cahier grouping. BIVB chablis-wines.com not retrievable (404)."
+  },
+  {
+   "url": "https://musee-boissons.com/pages/za_chablis.html",
+   "type": "secondary",
+   "note": "Reproduces the 40-name label list."
+  }
+ ],
+ "unmatched": [
+  "Fourchaume / Fourchaume / Côte de Fontenay (Fontenay-Pres-Chablis)",
+  "Fourchaume / Côte de Fontenay / Côte de Fontenay (Fontenay-Pres-Chablis)",
+  "Vaillons / Vaillons / Les Grands Chaumes (Chablis)",
+  "Vaillons / Chatains / Les Grands Chaumes (Chablis)",
+  "Vaillons / Les Grands Chaumes / Les Grands Chaumes (Chablis)",
+  "Côte de Léchet / Côte de Léchet / Le Château (Chablis)",
+  "Côte de Léchet / Le Château / Le Château (Chablis)",
+  "Les Fourneaux / Les Fourneaux / Sur la Côte (Fleys)",
+  "Les Fourneaux / Côte des Près Girots / Sur la Côte (Fleys)",
+  "Les Fourneaux / Sur la Côte / Sur la Côte (Fleys)",
+  "Chaume de Talvat / Chaume de Talvat / Chaumes de Talvat (Courgis)"
+ ],
+ "climats": [
+  {
+   "principal": "Mont de Milieu",
+   "attached": [
+    "Vallée de Chigot"
+   ],
+   "lieux_dits": [
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Monts de Milieu"
+    },
+    {
+     "insee": "89168",
+     "commune": "Fleys",
+     "cadastre": "Mont de Milieu"
+    },
+    {
+     "insee": "89168",
+     "commune": "Fleys",
+     "cadastre": "Vallee de Chigot"
+    }
+   ]
+  },
+  {
+   "principal": "Montée de Tonnerre",
+   "attached": [
+    "Chapelot",
+    "Les Chapelots",
+    "Pied d'Aloup",
+    "Sous Pied d'Aloup",
+    "Côte de Bréchain"
+   ],
+   "lieux_dits": [
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Montee de Tonnerre"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Chapelots"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Pied d'Aloue"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Sous Pied d'Aloue"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Cote de Brechain"
+    }
+   ]
+  },
+  {
+   "principal": "Fourchaume",
+   "attached": [
+    "Vaupulent",
+    "Vau Pulan",
+    "Les Vaupulans",
+    "La Fourchaume",
+    "Côte de Fontenay",
+    "Dine-Chien",
+    "L'Homme Mort",
+    "La Grande Côte",
+    "Bois Seguin",
+    "L'Ardillier",
+    "Vaulorent",
+    "Les Quatre chemins",
+    "La ferme couverte",
+    "Les Couvertes"
+   ],
+   "lieux_dits": [
+    {
+     "insee": "89081",
+     "commune": "La Chapelle-Vaupelteigne",
+     "cadastre": "Vau Pulan"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Vaupulans"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Quatre Chemins"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Ferme Couverte"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Couvertes"
+    },
+    {
+     "insee": "89175",
+     "commune": "Fontenay-Pres-Chablis",
+     "cadastre": "Les Couvertes"
+    },
+    {
+     "insee": "89175",
+     "commune": "Fontenay-Pres-Chablis",
+     "cadastre": "Fourchaume"
+    },
+    {
+     "insee": "89175",
+     "commune": "Fontenay-Pres-Chablis",
+     "cadastre": "Dine Chien"
+    },
+    {
+     "insee": "89242",
+     "commune": "Maligny",
+     "cadastre": "L'Homme Mort"
+    },
+    {
+     "insee": "89242",
+     "commune": "Maligny",
+     "cadastre": "La Grande Cote"
+    },
+    {
+     "insee": "89242",
+     "commune": "Maligny",
+     "cadastre": "Bois Seguin"
+    },
+    {
+     "insee": "89242",
+     "commune": "Maligny",
+     "cadastre": "L'Ardillier"
+    }
+   ]
+  },
+  {
+   "principal": "Vaillons",
+   "attached": [
+    "Sur les Vaillons",
+    "Chatains",
+    "Les Grands Chaumes",
+    "Les Chatains",
+    "Sécher",
+    "Beugnons",
+    "Les Beugnons",
+    "Les Lys",
+    "Champlain",
+    "Mélinots",
+    "Les Minos",
+    "Roncières",
+    "Les Epinottes"
+   ],
+   "lieux_dits": [
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Vaillons"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Sur les Vaillons"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Chatains"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Chatain"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Secher"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Beugnons"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Lys"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Champlain"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Minos"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Roncieres"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Epinottes"
+    }
+   ]
+  },
+  {
+   "principal": "Montmains",
+   "attached": [
+    "Les Monts Mains",
+    "Forêts",
+    "Les Forêts",
+    "Butteaux",
+    "Les Bouts des Butteaux",
+    "Vaux Miolot",
+    "Le Milieu des Butteaux",
+    "Les Ecueillis",
+    "Vaugerlains"
+   ],
+   "lieux_dits": [
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Monts-Mains"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Forets"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Le Bout des Buttaux"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Vaux Miolot"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Le Milieu des Buttaux"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Les Ecueillis"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Vaugerlains"
+    }
+   ]
+  },
+  {
+   "principal": "Côte de Léchet",
+   "attached": [
+    "Le Château"
+   ],
+   "lieux_dits": [
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "La Cote de Lechet"
+    }
+   ]
+  },
+  {
+   "principal": "Beauroy",
+   "attached": [
+    "Sous Boroy",
+    "Vallée des Vaux",
+    "Benfer",
+    "Troesmes",
+    "Côte de Troesmes",
+    "Adroit de Vau Renard",
+    "Côte de Savant",
+    "Le Cotat-Château",
+    "Frouquelin",
+    "Le Verger"
+   ],
+   "lieux_dits": [
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Sous Boroy"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Vallee des Vaux"
+    },
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Benfer"
+    },
+    {
+     "insee": "89034",
+     "commune": "Beine",
+     "cadastre": "Cote de Trouemes"
+    },
+    {
+     "insee": "89034",
+     "commune": "Beine",
+     "cadastre": "Adroit de Vau Renard"
+    },
+    {
+     "insee": "89034",
+     "commune": "Beine",
+     "cadastre": "Cote de Savant"
+    },
+    {
+     "insee": "89034",
+     "commune": "Beine",
+     "cadastre": "Le Cotat Chateau"
+    },
+    {
+     "insee": "89034",
+     "commune": "Beine",
+     "cadastre": "Frouquelin"
+    },
+    {
+     "insee": "89034",
+     "commune": "Beine",
+     "cadastre": "Le Verger"
+    }
+   ]
+  },
+  {
+   "principal": "Vau Ligneau",
+   "attached": [
+    "Vau de Longue",
+    "Vau Girault",
+    "La Forêt",
+    "Sur la Forêt"
+   ],
+   "lieux_dits": [
+    {
+     "insee": "89034",
+     "commune": "Beine",
+     "cadastre": "Vau Ligneau"
+    },
+    {
+     "insee": "89034",
+     "commune": "Beine",
+     "cadastre": "Vau de Longue"
+    },
+    {
+     "insee": "89034",
+     "commune": "Beine",
+     "cadastre": "Vau Girault"
+    },
+    {
+     "insee": "89034",
+     "commune": "Beine",
+     "cadastre": "La Foret"
+    },
+    {
+     "insee": "89034",
+     "commune": "Beine",
+     "cadastre": "Sur la Foret"
+    }
+   ]
+  },
+  {
+   "principal": "Vau de Vey",
+   "attached": [
+    "La Grande Chaume",
+    "Vaux Ragons",
+    "Vignes des Vaux Ragons"
+   ],
+   "lieux_dits": [
+    {
+     "insee": "89034",
+     "commune": "Beine",
+     "cadastre": "Vau de Vey"
+    },
+    {
+     "insee": "89034",
+     "commune": "Beine",
+     "cadastre": "La Grande Chaume"
+    },
+    {
+     "insee": "89034",
+     "commune": "Beine",
+     "cadastre": "Vignes des Vaux Ragons"
+    }
+   ]
+  },
+  {
+   "principal": "Vaucoupin",
+   "attached": [
+    "Adroit de Vaucopins"
+   ],
+   "lieux_dits": [
+    {
+     "insee": "89104",
+     "commune": "Chichee",
+     "cadastre": "Vaucopins"
+    },
+    {
+     "insee": "89104",
+     "commune": "Chichee",
+     "cadastre": "Adroit de Vaucopins"
+    }
+   ]
+  },
+  {
+   "principal": "Vosgros",
+   "attached": [
+    "Adroit de Vosgros",
+    "Vaugiraut"
+   ],
+   "lieux_dits": [
+    {
+     "insee": "89104",
+     "commune": "Chichee",
+     "cadastre": "Vosgros"
+    },
+    {
+     "insee": "89104",
+     "commune": "Chichee",
+     "cadastre": "Adroit de Vosgros"
+    },
+    {
+     "insee": "89104",
+     "commune": "Chichee",
+     "cadastre": "Vaugiraut"
+    }
+   ]
+  },
+  {
+   "principal": "Les Fourneaux",
+   "attached": [
+    "Morein",
+    "Côte des Près Girots",
+    "La Côte",
+    "Sur la Côte"
+   ],
+   "lieux_dits": [
+    {
+     "insee": "89168",
+     "commune": "Fleys",
+     "cadastre": "Les Fourneaux"
+    },
+    {
+     "insee": "89168",
+     "commune": "Fleys",
+     "cadastre": "Morein"
+    },
+    {
+     "insee": "89168",
+     "commune": "Fleys",
+     "cadastre": "Cote des Pres Girot"
+    },
+    {
+     "insee": "89168",
+     "commune": "Fleys",
+     "cadastre": "La Cote"
+    }
+   ]
+  },
+  {
+   "principal": "Côte de Vaubarousse",
+   "attached": [],
+   "lieux_dits": [
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Cote de Vaubarousse"
+    }
+   ]
+  },
+  {
+   "principal": "Berdiot",
+   "attached": [],
+   "lieux_dits": [
+    {
+     "insee": "89068",
+     "commune": "Chablis",
+     "cadastre": "Berdiot"
+    }
+   ]
+  },
+  {
+   "principal": "Chaume de Talvat",
+   "attached": [],
+   "lieux_dits": []
+  },
+  {
+   "principal": "Côte de Jouan",
+   "attached": [],
+   "lieux_dits": [
+    {
+     "insee": "89123",
+     "commune": "Courgis",
+     "cadastre": "Côte de Jouan"
+    }
+   ]
+  },
+  {
+   "principal": "Les Beauregards",
+   "attached": [
+    "Hauts des Chambres du Roi",
+    "Côte de Cuissy",
+    "Les corvées",
+    "Bec d'Oiseau",
+    "Vallée de Cuissy"
+   ],
+   "lieux_dits": [
+    {
+     "insee": "89123",
+     "commune": "Courgis",
+     "cadastre": "Les Beauregards"
+    },
+    {
+     "insee": "89123",
+     "commune": "Courgis",
+     "cadastre": "Haut des Chambres du Roi"
+    },
+    {
+     "insee": "89123",
+     "commune": "Courgis",
+     "cadastre": "Cote de Cuissy"
+    },
+    {
+     "insee": "89123",
+     "commune": "Courgis",
+     "cadastre": "Les Corvees"
+    },
+    {
+     "insee": "89123",
+     "commune": "Courgis",
+     "cadastre": "Bec d'Oiseau"
+    },
+    {
+     "insee": "89123",
+     "commune": "Courgis",
+     "cadastre": "Vallee de Cuissy"
+    }
+   ]
+  }
+ ]
+}

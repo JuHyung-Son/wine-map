@@ -1,0 +1,376 @@
+import type { FeatureCollection } from "geojson";
+import { IGN_RELAY, viaRetry } from "./retry";
+import type { ExpressionSpecification, LayerSpecification, Map as MLMap, SourceSpecification } from "maplibre-gl";
+
+/** Layers the user switches in the layer card. */
+export interface LayerToggles {
+  grades: boolean;
+  lieuxdits: boolean;
+  soil: boolean;
+  soilOpacity: number;
+  hydro: boolean;
+  /** extruded IGN buildings, shown only while the map is tilted */
+  buildings: boolean;
+  /** cellars of the domaines in content/producers.json */
+  domaines: boolean;
+}
+
+export const DEFAULT_LAYERS: LayerToggles = { grades: true, lieuxdits: false, soil: false, soilOpacity: 0.6, hydro: false, buildings: true, domaines: false };
+
+export const DOMAINE_DOT = "#2f5d8a";
+
+/** Tilt (degrees) from which the buildings rise. */
+export const BUILDING_PITCH = 20;
+
+/** Bordeaux sub-region colours (key = Go aoc.bxApp.region). */
+export const BX_REGION_COLOR: Record<string, string> = {
+  medoc: "#7b4ea8",
+  graves: "#2a9d8f",
+  libournais: "#3d6fb6",
+  "blaye-bourg": "#6a994e",
+  "entre-deux-mers": "#b07d4f",
+  bordeaux: "#9a8fa8",
+};
+export const BX_REGION_LEGEND: [string, string][] = [
+  ["medoc", "메독"],
+  ["graves", "그라브·소테른"],
+  ["libournais", "리부르네"],
+  ["blaye-bourg", "블라예·부르"],
+  ["entre-deux-mers", "앙트르 되 메르"],
+];
+const bxRegionExpr = ["match", ["get", "r"], ...Object.entries(BX_REGION_COLOR).flat(), BX_REGION_COLOR.bordeaux] as unknown as ExpressionSpecification;
+
+/** Rock-type colours (same keys as the Go geol package). */
+export const LITH_COLOR: Record<string, string> = {
+  limestone: "#8fb6dc",
+  "marl-limestone": "#b7d39a",
+  marl: "#9fc48f",
+  chalk: "#d4e6bd",
+  clay: "#e1c39b",
+  sand: "#f0d98a",
+  scree: "#e3d6b8",
+  alluvium: "#efe7c7",
+  silt: "#eadba8",
+  tufa: "#e6dcc0",
+  crystalline: "#e59a9a",
+  made: "#cfcfcf",
+  water: "#bcd7ea",
+  other: "#d8d8d8",
+};
+
+/** Legend order: bedrock first, then the superficial deposits. */
+export const LITH_LEGEND: [string, string][] = [
+  ["limestone", "석회암"],
+  ["marl-limestone", "이회토·석회암"],
+  ["marl", "이회토"],
+  ["clay", "점토"],
+  ["sand", "모래·사암"],
+  ["scree", "붕적층"],
+  ["alluvium", "충적층"],
+  ["crystalline", "화성암"],
+];
+
+const lithExpr = ["match", ["get", "k"], ...Object.entries(LITH_COLOR).flat(), LITH_COLOR.other] as unknown as ExpressionSpecification;
+
+/** Château marker colour: classification tier. */
+export const CHATEAU_TOP = "#7a1631";
+export const CHATEAU_MID = "#b8573f";
+export const CHATEAU_LOW = "#d79a52";
+export const CHATEAU_CC = "#e8c27a";
+export const CHATEAU_CLASSES: [string, string][] = [
+  ["medoc1855", "1855 메독"],
+  ["sauternes1855", "소테른·바르삭"],
+  ["saintemilion2022", "생테밀리옹"],
+  ["graves1959", "그라브"],
+];
+
+export function chateauColor(cls: string, tier: unknown): string {
+  const t = String(tier);
+  switch (cls) {
+    case "medoc1855":
+      return t === "1" ? CHATEAU_TOP : t === "2" || t === "3" ? CHATEAU_MID : CHATEAU_LOW;
+    case "sauternes1855":
+      return t === "0" || t === "1" ? CHATEAU_TOP : CHATEAU_MID;
+    case "saintemilion2022":
+      return t === "A" ? CHATEAU_TOP : t === "B" ? CHATEAU_MID : t === "GCC" ? CHATEAU_LOW : "#9a9a9a";
+  }
+  return CHATEAU_CC;
+}
+
+export function extraSources(origin: string, chateaux: FeatureCollection, domaines: FeatureCollection): Record<string, SourceSpecification> {
+  const vec = (name: string, minzoom: number, attribution: string): SourceSpecification => ({
+    type: "vector",
+    tiles: [`${origin}/tiles/${name}/{z}/{x}/{y}.mvt`],
+    minzoom,
+    maxzoom: 14,
+    attribution,
+  });
+  return {
+    geology: vec("geology", 10, '<a href="https://www.brgm.fr/" target="_blank" rel="noopener noreferrer">BRGM</a> BD Charm-50'),
+    hydro: vec("hydro", 6, "IGN BD TOPO®"),
+    // building footprints with heights (BD TOPO via Plan IGN vector tiles)
+    bati: {
+      type: "vector",
+      tiles: [viaRetry(`${IGN_RELAY}/tms/PLAN.IGN/{z}/{x}/{y}.pbf`)],
+      minzoom: 14,
+      maxzoom: 18,
+      attribution: "IGN BD TOPO® (bâti)",
+    },
+    chateaux: { type: "geojson", data: chateaux, attribution: "Wikidata · IGN · © OpenStreetMap" },
+    domaines: { type: "geojson", data: domaines, attribution: "BAN (adresse.data.gouv.fr)" },
+  };
+}
+
+const vis = (on: boolean) => (on ? "visible" : "none") as "visible" | "none";
+
+/** Soil and water: between the basemap and the grade colours. */
+export function groundLayers(sat: boolean, l: LayerToggles): LayerSpecification[] {
+  return [
+    {
+      id: "geol-fill",
+      type: "fill",
+      source: "geology",
+      "source-layer": "geol",
+      minzoom: 10,
+      layout: { visibility: vis(l.soil) },
+      paint: { "fill-color": lithExpr, "fill-opacity": l.soilOpacity, "fill-antialias": false },
+    },
+    {
+      id: "geol-line",
+      type: "line",
+      source: "geology",
+      "source-layer": "geol",
+      minzoom: 12,
+      layout: { visibility: vis(l.soil) },
+      paint: { "line-color": sat ? "#ffffff" : "#5b4a3a", "line-opacity": 0.35, "line-width": 0.6 },
+    },
+    {
+      id: "water-fill",
+      type: "fill",
+      source: "hydro",
+      "source-layer": "water",
+      layout: { visibility: vis(l.hydro) },
+      paint: { "fill-color": "#6fa8d6", "fill-opacity": sat ? 0.55 : 0.7 },
+    },
+    {
+      id: "river-line",
+      type: "line",
+      source: "hydro",
+      "source-layer": "river",
+      layout: { visibility: vis(l.hydro), "line-cap": "round", "line-join": "round" },
+      paint: {
+        "line-color": sat ? "#7cc0f0" : "#4f8fc4",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 8, ["match", ["get", "i"], 1, 2.2, 2, 1.6, 3, 1, 0.5], 14, ["match", ["get", "i"], 1, 6, 2, 4, 3, 2.6, 4, 2, 1.4]],
+      },
+    },
+  ];
+}
+
+/** Lieux-dits (dashed, thin) and Bordeaux appellations: above the grade colours. */
+export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] {
+  return [
+    {
+      // invisible fill for picking; the dashed line carries the look
+      id: "ld-hit",
+      type: "fill",
+      source: "lieuxdits",
+      "source-layer": "ld",
+      minzoom: 12,
+      layout: { visibility: vis(l.lieuxdits) },
+      paint: { "fill-color": "#000", "fill-opacity": 0.01 },
+    },
+    {
+      id: "ld-line",
+      type: "line",
+      source: "lieuxdits",
+      "source-layer": "ld_line",
+      minzoom: 12,
+      layout: { visibility: vis(l.lieuxdits), "line-join": "round" },
+      paint: { "line-color": sat ? "#fff8ea" : "#4a3b2a", "line-opacity": 0.7, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 1.4], "line-dasharray": [3, 2] },
+    },
+    {
+      id: "bx-fill",
+      type: "fill",
+      source: "bordeaux",
+      "source-layer": "bx",
+      layout: { visibility: vis(l.grades), "fill-sort-key": ["get", "s"] },
+      paint: {
+        "fill-color": bxRegionExpr,
+        // communal AOCs (Margaux, Pomerol ...) stronger than the districts
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, ["match", ["get", "t"], 2, 0.55, 0.28], 13, ["match", ["get", "t"], 2, 0.3, 0.1]],
+        "fill-antialias": false,
+      },
+    },
+    {
+      id: "bx-outline",
+      type: "line",
+      source: "bordeaux",
+      "source-layer": "bx_line",
+      layout: { visibility: vis(l.grades), "line-join": "round" },
+      // parcel-level outlines: faint far out (they draw every enclave),
+      // full close in
+      paint: {
+        "line-color": sat ? "#f4efe6" : bxRegionExpr,
+        "line-opacity": ["interpolate", ["linear"], ["zoom"], 8, ["match", ["get", "t"], 2, 0.5, 0.12], 11, ["match", ["get", "t"], 2, 0.85, 0.5], 13, 0.85],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 8, ["match", ["get", "t"], 2, 0.9, 0.4], 13, ["match", ["get", "t"], 2, 1.6, 1]],
+      },
+    },
+  ];
+}
+
+/** Buildings raised by their BD TOPO height; hidden until the map tilts. */
+export function buildingLayers(sat: boolean): LayerSpecification[] {
+  return [
+    {
+      id: "bati-3d",
+      type: "fill-extrusion",
+      source: "bati",
+      "source-layer": "bati_surf",
+      minzoom: 15,
+      layout: { visibility: "none" },
+      paint: {
+        "fill-extrusion-color": sat ? "#e9e1d4" : "#d9d2c6",
+        "fill-extrusion-height": ["coalesce", ["get", "hauteur"], 5],
+        "fill-extrusion-base": 0,
+        "fill-extrusion-opacity": 0.9,
+        "fill-extrusion-vertical-gradient": true,
+      },
+    },
+  ];
+}
+
+/** Labels: lieux-dits, rivers, Bordeaux appellations and châteaux. */
+export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecification[] {
+  const halo = sat ? "rgba(18,14,12,0.88)" : "rgba(255,252,245,0.96)";
+  return [
+    {
+      id: "river-label",
+      type: "symbol",
+      source: "hydro",
+      "source-layer": "river",
+      minzoom: 11,
+      filter: ["all", ["!=", ["get", "n"], ""], ["<=", ["get", "i"], 5]],
+      layout: {
+        visibility: vis(l.hydro),
+        "symbol-placement": "line",
+        "text-field": ["get", "n"],
+        "text-font": ["literal", ["Source Sans Pro Italic"]],
+        "text-size": 11,
+        "symbol-spacing": 400,
+      },
+      paint: { "text-color": sat ? "#cfe8ff" : "#2f6fa3", "text-halo-color": halo, "text-halo-width": 1.3 },
+    },
+    {
+      // lieux-dits sharing an INAO climat's name are labelled by the climat
+      id: "ld-label",
+      type: "symbol",
+      source: "lieuxdits",
+      "source-layer": "ld_label",
+      minzoom: 13,
+      filter: ["==", ["get", "c"], 0],
+      layout: {
+        visibility: vis(l.lieuxdits),
+        "text-field": ["get", "n"],
+        "text-font": ["literal", ["Source Sans Pro Italic"]],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 13, 10.5, 16, 12.5],
+        "text-letter-spacing": 0.03,
+        "text-max-width": 7,
+        "text-padding": 2,
+      },
+      paint: { "text-color": sat ? "#fff3dc" : "#5a4630", "text-halo-color": halo, "text-halo-width": 1.2, "text-opacity": 0.92 },
+    },
+    {
+      id: "bx-label",
+      type: "symbol",
+      source: "bordeaux",
+      "source-layer": "bx_label",
+      layout: {
+        visibility: vis(l.grades),
+        "text-field": ["format", ["upcase", ["get", "n"]], {}, "\n", {}, ["get", "ko"], { "font-scale": 0.85 }],
+        "text-font": ["literal", ["Source Sans Pro Semibold"]],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 8, ["match", ["get", "t"], 2, 11, 10], 13, ["match", ["get", "t"], 2, 15, 12]],
+        "text-letter-spacing": 0.06,
+        "text-max-width": 10,
+        "symbol-sort-key": ["-", 3, ["get", "t"]],
+      },
+      paint: { "text-color": sat ? "#f0e4ff" : "#3d1a5c", "text-halo-color": halo, "text-halo-width": 1.6 },
+    },
+    {
+      id: "chateau-dot",
+      type: "circle",
+      source: "chateaux",
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, ["*", 0.6, ["get", "r"]], 13, ["get", "r"], 16, ["*", 1.4, ["get", "r"]]],
+        "circle-color": ["get", "c"],
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 1.4,
+        "circle-pitch-alignment": "map",
+      },
+    },
+    {
+      id: "chateau-label",
+      type: "symbol",
+      source: "chateaux",
+      minzoom: 11,
+      layout: {
+        "text-field": ["get", "short"],
+        "text-font": ["literal", ["Source Sans Pro Semibold"]],
+        "text-size": 11,
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "text-max-width": 8,
+        "symbol-sort-key": ["-", 10, ["get", "r"]],
+      },
+      paint: { "text-color": sat ? "#fff6e8" : "#2b1020", "text-halo-color": halo, "text-halo-width": 1.5 },
+    },
+    {
+      // domaine cellars: blue with a thick ring, unlike the château dots
+      id: "domaine-dot",
+      type: "circle",
+      source: "domaines",
+      layout: { visibility: vis(l.domaines) },
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 4, 14, 7],
+        "circle-color": DOMAINE_DOT,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 2.2,
+        "circle-pitch-alignment": "map",
+      },
+    },
+    {
+      id: "domaine-label",
+      type: "symbol",
+      source: "domaines",
+      minzoom: 11.5,
+      layout: {
+        visibility: vis(l.domaines),
+        "text-field": ["get", "short"],
+        "text-font": ["literal", ["Source Sans Pro Semibold"]],
+        "text-size": 11,
+        "text-offset": [0, 1.1],
+        "text-anchor": "top",
+        "text-max-width": 9,
+      },
+      paint: { "text-color": sat ? "#e6f0ff" : "#173a5c", "text-halo-color": halo, "text-halo-width": 1.5 },
+    },
+  ];
+}
+
+/** Applies the layer card's toggles to a live map. */
+export function applyToggles(map: MLMap, l: LayerToggles) {
+  const set = (id: string, on: boolean) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", vis(on));
+  for (const id of ["aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label"]) set(id, l.grades);
+  for (const id of ["ld-hit", "ld-line", "ld-label"]) set(id, l.lieuxdits);
+  for (const id of ["geol-fill", "geol-line"]) set(id, l.soil);
+  for (const id of ["water-fill", "river-line", "river-label"]) set(id, l.hydro);
+  for (const id of ["domaine-dot", "domaine-label"]) set(id, l.domaines);
+  if (map.getLayer("geol-fill")) map.setPaintProperty("geol-fill", "fill-opacity", l.soilOpacity);
+  syncBuildings(map, l);
+}
+
+/** Buildings show only when switched on and the map is tilted. */
+export function syncBuildings(map: MLMap, l: LayerToggles) {
+  if (!map.getLayer("bati-3d")) return;
+  const want = vis(l.buildings && map.getPitch() >= BUILDING_PITCH);
+  if (map.getLayoutProperty("bati-3d", "visibility") !== want) map.setLayoutProperty("bati-3d", "visibility", want);
+}

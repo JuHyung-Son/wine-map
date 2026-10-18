@@ -1,0 +1,483 @@
+import { useEffect, useRef } from "react";
+import * as maplibregl from "maplibre-gl";
+import type { Map as MLMap, StyleSpecification } from "maplibre-gl";
+import type { FeatureCollection } from "geojson";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+import type { Entry } from "../api";
+import {
+  compose,
+  HANGUL_FONTS,
+  MAX_BOUNDS,
+  NO_SELECTION,
+  PLAN_STYLE_URL,
+  satelliteStyle,
+  TERRAIN_EXAGGERATION,
+  idsFilter,
+  type Analysis,
+  type Basemap,
+  type Overlays,
+  type Pick,
+} from "./style";
+import { applyToggles, syncBuildings, type LayerToggles } from "./extraLayers";
+import { registerRetryProtocol } from "./retry";
+
+export interface FocusRequest {
+  bbox: [number, number, number, number];
+  key: number;
+  /** end in the 3D slope view */
+  view3d?: boolean;
+}
+
+/** Map area covered by floating panels, in px. */
+export interface Inset {
+  left?: number;
+  bottom?: number;
+}
+
+/** "producer" and "wine" belong to the region of their data, not of the kind */
+export type FeatureKind = "lieudit" | "chateau" | "bx" | "producer" | "wine";
+
+interface Props {
+  basemap: Basemap;
+  terrain: boolean;
+  /** no elevation grid for the region: 3D is a flat tilt that keeps the heading */
+  flatTilt?: boolean;
+  selected: string | null;
+  focus: FocusRequest | null;
+  inset: Inset;
+  entries: Map<string, Entry>;
+  regions: FeatureCollection;
+  analysis: Analysis;
+  compare: string[];
+  /** searched lieu-dit / Bordeaux appellation / château */
+  pick: Pick;
+  layers: LayerToggles;
+  chateaux: FeatureCollection;
+  domaines: FeatureCollection;
+  /** names for hover popups of non-climat features */
+  names: Map<string, string>;
+  /** geology legend (Korean label, original text) by unit index */
+  geolLegend: { ko: string; descr: string }[];
+  /** a click on a lieu-dit, château or Bordeaux appellation */
+  onPickFeature: (kind: FeatureKind, id: string) => void;
+  /** profile line, its end points and hover marker */
+  profile: FeatureCollection;
+  /** profile drawing mode: clicks place line ends instead of selecting */
+  drawing: boolean;
+  onSelect: (id: string | null) => void;
+  onToggleTerrain: () => void;
+  onDrawClick: (p: [number, number]) => void;
+  onDrawMove: (p: [number, number]) => void;
+  onToggleDraw: () => void;
+}
+
+/** Elevation-profile tool button (Google Earth's ruler, simplified). */
+class ProfileControl implements maplibregl.IControl {
+  private el = document.createElement("div");
+  readonly button = document.createElement("button");
+  constructor(onClick: () => void) {
+    this.el.className = "maplibregl-ctrl maplibregl-ctrl-group profile-ctrl";
+    this.button.type = "button";
+    this.button.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 16 7.5 7l3.5 5 2.5-3.5L18 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 18.5h16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+    this.button.addEventListener("click", onClick);
+    this.el.append(this.button);
+    this.set(false);
+  }
+  set(on: boolean) {
+    this.button.title = on ? "단면도 그리기 취소 (Esc)" : "단면도: 지도에 선을 그어 고도와 등급 보기";
+    this.button.setAttribute("aria-label", this.button.title);
+    this.button.setAttribute("aria-pressed", String(on));
+  }
+  onAdd() {
+    return this.el;
+  }
+  onRemove() {
+    this.el.remove();
+  }
+}
+
+/** Google-Earth-style 2D/3D button, stacked with the zoom buttons. */
+class TerrainControl implements maplibregl.IControl {
+  private el = document.createElement("div");
+  readonly button = document.createElement("button");
+  constructor(onClick: () => void) {
+    this.el.className = "maplibregl-ctrl maplibregl-ctrl-group terrain-ctrl";
+    this.button.type = "button";
+    this.button.textContent = "3D";
+    this.button.addEventListener("click", onClick);
+    this.el.append(this.button);
+  }
+  set(on: boolean) {
+    this.button.textContent = on ? "2D" : "3D";
+    this.button.title = on ? "평면으로 보기" : "3D 지형 (경사면을 동쪽에서 바라봄)";
+    this.button.setAttribute("aria-label", this.button.title);
+    this.button.setAttribute("aria-pressed", String(on));
+  }
+  onAdd() {
+    return this.el;
+  }
+  onRemove() {
+    this.el.remove();
+  }
+}
+
+let planStyle: Promise<StyleSpecification> | null = null;
+
+// The bundled main chunk cannot locate the worker next to itself; point it
+// at the copy Vite emits.
+maplibregl.setWorkerUrl(workerUrl);
+registerRetryProtocol(maplibregl);
+
+function baseStyle(b: Basemap): Promise<StyleSpecification> {
+  if (b === "satellite") return Promise.resolve(satelliteStyle());
+  planStyle ??= fetch(PLAN_STYLE_URL).then((r) => {
+    if (!r.ok) throw new Error(`Plan IGN style: ${r.status}`);
+    return r.json() as Promise<StyleSpecification>;
+  });
+  return planStyle;
+}
+
+/** 3D view: look west onto the east-facing Côte. */
+const VIEW_3D = { pitch: 60, bearing: -78 };
+
+const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+
+/** Move a boolean feature-state flag on the climat polygons from one id to another. */
+function setFillState(map: maplibregl.Map, key: "hover" | "selected", from: string | null, to: string | null) {
+  if (from === to || !map.getSource("climats")) return;
+  if (from) map.setFeatureState({ source: "climats", sourceLayer: "aoc", id: from }, { [key]: false });
+  if (to) map.setFeatureState({ source: "climats", sourceLayer: "aoc", id: to }, { [key]: true });
+}
+
+export function MapView(props: Props) {
+  const { basemap, terrain, selected, focus, analysis, compare, profile, drawing, regions } = props;
+  const container = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<MLMap | null>(null);
+  const resetHover = useRef(() => {});
+  const selFill = useRef<string | null>(null);
+  const state = useRef(props);
+  state.current = props;
+  const terrainCtl = useRef<TerrainControl | null>(null);
+  const profileCtl = useRef<ProfileControl | null>(null);
+
+  const overlays = (): Overlays => ({
+    origin: location.origin,
+    selected: state.current.selected,
+    terrain: state.current.terrain,
+    regions: state.current.regions,
+    analysis: state.current.analysis,
+    compare: state.current.compare,
+    profile: state.current.profile,
+    pick: state.current.pick,
+    layers: state.current.layers,
+    chateaux: state.current.chateaux,
+    domaines: state.current.domaines,
+  });
+
+  // Create the map once.
+  useEffect(() => {
+    if (!container.current) return;
+    const map = new maplibregl.Map({
+      container: container.current,
+      style: compose(satelliteStyle(), "satellite", overlays()),
+      center: [4.86, 47.12],
+      zoom: 9.3,
+      minZoom: 7,
+      maxZoom: 18,
+      maxPitch: 75,
+      maxBounds: [
+        [MAX_BOUNDS[0], MAX_BOUNDS[1]],
+        [MAX_BOUNDS[2], MAX_BOUNDS[3]],
+      ],
+      localIdeographFontFamily: HANGUL_FONTS,
+      canvasContextAttributes: { antialias: true },
+      fadeDuration: 250,
+      attributionControl: false,
+    });
+    mapRef.current = map;
+    if (import.meta.env.DEV || new URLSearchParams(location.search).has("debug")) {
+      (window as unknown as { __map: MLMap }).__map = map;
+    }
+    // bottom-right stack, Google-style: attribution, scale, zoom/compass, 3D
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+    // On phones the expanded credits cover the layer tile; start them
+    // folded behind the (i) button.
+    if (window.matchMedia("(max-width: 720px)").matches) {
+      map.once("idle", () => container.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
+    }
+    // buildings rise when the map tilts (also after a basemap switch)
+    const buildings = () => syncBuildings(map, state.current.layers);
+    map.on("pitch", buildings);
+    map.on("styledata", buildings);
+    map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 90 }), "bottom-right");
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
+    const tc = new TerrainControl(() => state.current.onToggleTerrain());
+    tc.set(state.current.terrain);
+    map.addControl(tc, "bottom-right");
+    terrainCtl.current = tc;
+    const pc = new ProfileControl(() => state.current.onToggleDraw());
+    map.addControl(pc, "bottom-right");
+    profileCtl.current = pc;
+
+    const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 14, className: "hover-popup" });
+    let hovered: string | null = null;
+    let hoverFill: string | null = null;
+
+    type Hit = { kind: "climat" | FeatureKind; id: string; name: string };
+    const shown = (id: string) => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none";
+    // château over lieu-dit over appellation; a lieu-dit named like an INAO
+    // climat selects the climat
+    const pickHit = (point: maplibregl.PointLike): Hit | null => {
+      const layers = ["domaine-dot", "chateau-dot", "ld-hit", "aoc-fill", "bx-fill"].filter(shown);
+      if (!layers.length) return null;
+      const feats = map.queryRenderedFeatures(point, { layers });
+      const top = (layer: string) => {
+        let best: maplibregl.MapGeoJSONFeature | null = null;
+        for (const f of feats) if (f.layer.id === layer && (!best || ((f.properties.s as number) ?? 0) > ((best.properties.s as number) ?? 0))) best = f;
+        return best;
+      };
+      const dm = top("domaine-dot");
+      if (dm) return { kind: "producer", id: dm.properties.id as string, name: dm.properties.name as string };
+      const ch = top("chateau-dot");
+      if (ch) return { kind: "chateau", id: ch.properties.id as string, name: ch.properties.name as string };
+      const ld = top("ld-hit");
+      if (ld && ld.properties.c === 0) return { kind: "lieudit", id: ld.properties.id as string, name: `${ld.properties.n as string} · 리외디` };
+      const aoc = top("aoc-fill");
+      if (aoc) {
+        const id = aoc.properties.id as string;
+        return { kind: "climat", id, name: state.current.entries.get(id)?.name ?? id };
+      }
+      const bx = top("bx-fill");
+      if (bx) {
+        const id = bx.properties.id as string;
+        return { kind: "bx", id, name: state.current.names.get(id) ?? id };
+      }
+      return null;
+    };
+    const soilAt = (point: maplibregl.PointLike) => {
+      if (!shown("geol-fill")) return "";
+      const f = map.queryRenderedFeatures(point, { layers: ["geol-fill"] })[0];
+      const u = f ? state.current.geolLegend[f.properties.n as number] : undefined;
+      return u ? `토양: ${u.ko}\n${u.descr}` : "";
+    };
+    const setHover = (id: string | null) => {
+      if (id === hovered || !map.getLayer("aoc-hover")) return;
+      hovered = id;
+      const f: maplibregl.FilterSpecification = ["==", ["get", "id"], id ?? NO_SELECTION];
+      map.setFilter("aoc-hover", f);
+      // Fill only vineyard-sized climats: a village or regional AOC (or a
+      // village's whole 1er area) covers kilometres and would flash across
+      // the plain whenever the cursor crosses a gap between climats.
+      const e = id ? state.current.entries.get(id) : undefined;
+      const field = !!e && (e.grade === "premier" || e.grade === "grand") && e.kind !== "aggregate";
+      setFillState(map, "hover", hoverFill, field ? id : null);
+      hoverFill = field ? id : null;
+    };
+
+    let frame = 0;
+    map.on("mousemove", (e) => {
+      // coalesce to one pick per frame; queryRenderedFeatures is not free
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (state.current.drawing) {
+          map.getCanvas().style.cursor = "crosshair";
+          popup.remove();
+          setHover(null);
+          state.current.onDrawMove([e.lngLat.lng, e.lngLat.lat]);
+          return;
+        }
+        const h = pickHit(e.point);
+        map.getCanvas().style.cursor = h ? "pointer" : "";
+        setHover(h?.kind === "climat" ? h.id : null);
+        const text = [h?.name, soilAt(e.point)].filter(Boolean).join("\n");
+        if (text) popup.setLngLat(e.lngLat).setText(text).addTo(map);
+        else popup.remove();
+      });
+    });
+    map.getCanvas().addEventListener("mouseleave", () => {
+      cancelAnimationFrame(frame);
+      popup.remove();
+      setHover(null);
+    });
+    map.on("click", (e) => {
+      if (state.current.drawing) state.current.onDrawClick([e.lngLat.lng, e.lngLat.lat]);
+      else {
+        const h = pickHit(e.point);
+        if (h && h.kind !== "climat") state.current.onPickFeature(h.kind, h.id);
+        else state.current.onSelect(h ? h.id : null);
+      }
+    });
+    resetHover.current = () => {
+      hovered = null;
+      hoverFill = null;
+    };
+    return () => {
+      cancelAnimationFrame(frame);
+      popup.remove();
+      map.remove();
+      mapRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Switch basemap, keeping overlays, selection and terrain.
+  const appliedBase = useRef<Basemap>("satellite");
+  useEffect(() => {
+    if (basemap === appliedBase.current) return;
+    appliedBase.current = basemap;
+    let cancelled = false;
+    baseStyle(basemap).then((s) => {
+      if (cancelled || !mapRef.current) return;
+      resetHover.current();
+      mapRef.current.setStyle(compose(s, basemap, overlays()));
+      // a rebuilt source drops feature-state: put the selection fill back
+      const map = mapRef.current;
+      map.once("idle", () => {
+        setFillState(map, "selected", null, state.current.selected);
+        selFill.current = state.current.selected;
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [basemap]);
+
+  // 3D terrain on/off with a camera move that shows the slopes.
+  const appliedTerrain = useRef(false);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || terrain === appliedTerrain.current) return;
+    appliedTerrain.current = terrain;
+    terrainCtl.current?.set(terrain);
+    const apply = () => {
+      const on = state.current.terrain;
+      map.setTerrain(on ? { source: "terrain", exaggeration: TERRAIN_EXAGGERATION } : null);
+      // the DEM covers Burgundy only (bounds), so other regions stay flat;
+      // keep their heading, the Côte d'Or view faces the slopes
+      const cam = on ? (state.current.flatTilt ? { pitch: VIEW_3D.pitch } : VIEW_3D) : { pitch: 0, bearing: 0 };
+      if (reduceMotion()) map.jumpTo(cam);
+      else map.easeTo({ ...cam, duration: 1600, essential: true });
+    };
+    if (map.isStyleLoaded()) apply();
+    else map.once("idle", apply);
+  }, [terrain]);
+
+  // Region labels data (the source exists once the style has loaded).
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    // read the latest data: a handler queued for "load" may run after a newer one
+    const apply = () => (map.getSource("regions") as maplibregl.GeoJSONSource | undefined)?.setData(state.current.regions);
+    if (map.getSource("regions")) apply();
+    else map.once("load", apply);
+  }, [regions]);
+
+  // Run once the style can take layer changes.
+  const whenReady = (map: MLMap, fn: () => void) => {
+    if (map.isStyleLoaded()) fn();
+    else map.once("idle", fn);
+  };
+
+  // Slope / aspect raster on or off.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    whenReady(map, () => {
+      for (const k of ["slope", "aspect"]) {
+        if (map.getLayer(`analysis-${k}`)) map.setLayoutProperty(`analysis-${k}`, "visibility", state.current.analysis === k ? "visible" : "none");
+      }
+    });
+  }, [analysis]);
+
+  // Climats being compared.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    whenReady(map, () => map.getLayer("aoc-compare") && map.setFilter("aoc-compare", idsFilter(state.current.compare)));
+  }, [compare]);
+
+  // Layer card toggles and the château markers.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (map) whenReady(map, () => applyToggles(map, state.current.layers));
+  }, [props.layers]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (map) whenReady(map, () => (map.getSource("chateaux") as maplibregl.GeoJSONSource | undefined)?.setData(state.current.chateaux));
+  }, [props.chateaux]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (map) whenReady(map, () => (map.getSource("domaines") as maplibregl.GeoJSONSource | undefined)?.setData(state.current.domaines));
+  }, [props.domaines]);
+
+  // Searched lieu-dit / Bordeaux appellation / château.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    whenReady(map, () => {
+      const p = state.current.pick;
+      for (const id of ["ld-pick", "ld-pick-fill"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.lieuxdits));
+      if (map.getLayer("bx-pick")) map.setFilter("bx-pick", idsFilter(p.bordeaux));
+      if (map.getLayer("climat-pick")) map.setFilter("climat-pick", idsFilter(p.climats));
+      (map.getSource("pick") as maplibregl.GeoJSONSource | undefined)?.setData(p.point);
+    });
+  }, [props.pick]);
+
+  // Profile line and marker.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const apply = () => (map.getSource("profile") as maplibregl.GeoJSONSource | undefined)?.setData(state.current.profile);
+    if (map.getSource("profile")) apply();
+    else map.once("idle", apply);
+  }, [profile]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    profileCtl.current?.set(drawing);
+    if (map) map.getCanvas().style.cursor = drawing ? "crosshair" : "";
+  }, [drawing]);
+
+  // Selection highlight.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const apply = () => {
+      if (!map.getLayer("aoc-selected")) return;
+      const f: maplibregl.FilterSpecification = ["==", ["get", "id"], state.current.selected ?? NO_SELECTION];
+      for (const id of ["aoc-selected", "aoc-selected-glow"]) map.setFilter(id, f);
+      setFillState(map, "selected", selFill.current, state.current.selected);
+      selFill.current = state.current.selected;
+    };
+    if (map.isStyleLoaded()) apply();
+    else map.once("idle", apply);
+  }, [selected]);
+
+  // Fly to a requested extent, keeping the 3D tilt when terrain is on.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !focus) return;
+    const [w, s, e, n] = focus.bbox;
+    const tilt = focus.view3d
+      ? VIEW_3D
+      : state.current.terrain
+        ? { pitch: Math.max(map.getPitch(), 50), bearing: map.getBearing() }
+        : { pitch: map.getPitch(), bearing: map.getBearing() };
+    const pad = 80;
+    const { left = 0, bottom = 0 } = state.current.inset;
+    const cam = map.cameraForBounds(
+      [
+        [w, s],
+        [e, n],
+      ],
+      { padding: { top: pad, right: pad, bottom: pad + bottom, left: pad + left }, maxZoom: 15.5, ...tilt },
+    );
+    if (!cam) return;
+    if (reduceMotion()) map.jumpTo({ ...cam, ...tilt });
+    else map.flyTo({ ...cam, ...tilt, duration: 1700, curve: 1.35, essential: true });
+  }, [focus]);
+
+  return <div ref={container} className="map" role="application" aria-label="부르고뉴 클리마 지도" />;
+}

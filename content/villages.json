@@ -1,0 +1,90 @@
+[
+ {
+  "climat_id": "fixin",
+  "text_ko": "Fixin은 Dijon과 Gevrey-Chambertin 사이에 있는 마을이며, 1936년에 AOC로 인정되었고 Premier Cru 6곳을 포함한다. 생산은 대부분 Pinot Noir 레드이고 Chardonnay 화이트는 소량이다. BIVB는 이 레드를 병입 숙성이 필요한 ‘겨울 와인’으로 소개하며, 어릴 때는 탄닌이 강하고 다소 단단하다고 설명한다. Premier Cru는 동·남동향의 석회질 갈색 토양(해발 350~380m)에 자리한다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzA3Jnw=",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "gevrey-chambertin",
+  "text_ko": "Gevrey-Chambertin AOC는 Gevrey-Chambertin과 Brochon에서 생산되는 레드 전용 아펠라시옹으로, 1936년 9월에 제정되었고 Premier Cru 26곳을 포함한다. 마을에는 Chambertin, Chambertin-Clos de Bèze를 비롯한 Grand Cru 9곳이 있다. BIVB는 이 와인을 단단한 구조와 고운 탄닌을 지닌 강건한 와인이자 장기 숙성형 와인으로 설명한다. 해발 280~380m의 비탈에서 Premier Cru는 위쪽의 얕은 석회질 갈색 토양을 차지한다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzA5Jnw=",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "morey-saint-denis",
+  "text_ko": "Morey-Saint-Denis는 Gevrey-Chambertin과 Chambolle-Musigny 사이에 있으며, BIVB는 두 마을 와인 사이의 개성 있는 전이 지점으로 소개한다. 1936년에 AOC가 제정되었고 Premier Cru 20곳과 Grand Cru 5곳을 가진다. 대부분 Pinot Noir 레드이며 Chardonnay·Pinot Blanc 화이트가 소량 있다. 토양은 중기 쥐라기의 석회질·점토석회질이다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzU3Jnw=",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "chambolle-musigny",
+  "text_ko": "Chambolle-Musigny는 레드 전용 아펠라시옹으로 1936년 9월에 제정되었고 Premier Cru 24곳과 Grand Cru Musigny, Bonnes-Mares를 가진다. BIVB는 이 와인을 Côte de Nuits에서 흔히 가장 ‘여성적’이라 불리는 와인으로, 강도와 섬세함이 우아하게 어우러진다고 설명한다. 해발 250~300m의 동향 비탈은 토양이 얕고, 단단한 석회암 틈으로 뿌리가 깊이 내려간다. Premier Cru Les Amoureuses가 이 마을에 있다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MjY3Jnw=",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "vougeot",
+  "text_ko": "Vougeot는 작은 강 Vouge에서 이름을 얻었고, 12세기부터 이곳에 자리한 Cîteaux 수도원이 와인의 명성을 키웠다. 1936년에 AOC가 제정되었으며 Côte de Nuits에서는 드물게 레드(Pinot Noir)와 화이트(Chardonnay)를 모두 생산한다. Premier Cru는 4곳이고, 마을 면적의 큰 부분을 Grand Cru Clos de Vougeot가 차지한다. 위쪽은 얕은 석회질 갈색 토양, 아래쪽으로 내려가면 고운 점토 토양이다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9NDA5Jnw=",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "vosne-romanee",
+  "text_ko": "Vosne-Romanée AOC는 Vosne-Romanée와 Flagey-Échezeaux에서 생산되는 레드 전용 아펠라시옹이며 Premier Cru 14곳을 포함한다. Vosne-Romanée에는 Grand Cru 6곳, Flagey-Échezeaux에는 2곳이 있다. BIVB는 이 와인을 장기 숙성형으로 소개하며, 어릴 때는 엄격하게 느껴질 수 있고 병 속에서 구조와 풍성함이 발달한다고 설명한다. 마을급과 Premier Cru 포도밭은 Grand Cru의 위쪽 비탈이나 아래쪽 piémont에 자리하고, 토양은 석회질과 점토질 이회토가 섞여 있다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9NDA3Jnw=",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "nuits-saint-georges",
+  "text_ko": "Nuits-Saint-Georges는 Côte de Nuits라는 이름의 유래가 된 와인 도시로, AOC는 1936년 9월에 제정되었고 Premeaux-Prissey까지 포함한다. Premier Cru가 41곳이며, 생산은 대부분 Pinot Noir 레드이고 Chardonnay 화이트가 소량 있다. 포도밭은 Vosne-Romanée 쪽 북부와 남부의 두 구역으로 나뉘어 와인에 뉘앙스 차이가 있으며, BIVB는 몇 년 숙성 뒤에 진가를 드러내는 힘 있고 골격 있는 와인으로 설명한다. Confrérie des Chevaliers du Tastevin은 1934년 이곳에서 창설되었다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzYxJnw=",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "marsannay",
+  "text_ko": "Marsannay는 Côte de Nuits 북쪽 입구에 있어 ‘Côte de Nuits의 황금 문’으로 불리며, Chenôve, Marsannay-la-Côte, Couchey에 걸쳐 있다. 1987년에 AOC가 제정되었고, 레드·화이트·로제 세 가지 색을 모두 낼 수 있는 유일한 마을급 아펠라시옹이다. BIVB는 이 와인의 스타일이 이웃 Fixin, Gevrey-Chambertin과 비슷하다고 설명한다. 해발 255~390m 비탈과 piémont에 다양한 중기 쥐라기 토양이 분포한다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzM5Jnw=",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ }
+]

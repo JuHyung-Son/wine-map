@@ -1,0 +1,1136 @@
+[
+ {
+  "climat_id": "chambertin",
+  "monopole": false,
+  "owner": null,
+  "owners_count": 23,
+  "owners_note": "23 owners (en.wikipedia, undated)",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Chambertin",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area)"
+ },
+ {
+  "climat_id": "chambertin-clos-de-beze",
+  "monopole": false,
+  "owner": null,
+  "owners_count": 18,
+  "owners_note": "18 owners (en.wikipedia Chambertin article, undated)",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Chambertin",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area)"
+ },
+ {
+  "climat_id": "chapelle-chambertin",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "no owner count found; fr.wikipedia lists ~10 producers (incomplete list, producers ≠ owners)",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Chapelle-chambertin",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area)"
+ },
+ {
+  "climat_id": "charmes-chambertin",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "no owner count found; fr.wikipedia lists ~38 producers (incomplete list, producers ≠ owners)",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Charmes-chambertin",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area)"
+ },
+ {
+  "climat_id": "griotte-chambertin",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "no owner count found; fr.wikipedia lists ~9 producers (incomplete list, producers ≠ owners)",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Griotte-chambertin",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area)"
+ },
+ {
+  "climat_id": "mazis-chambertin",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "no owner count found; fr.wikipedia lists ~14 producers (incomplete list, producers ≠ owners)",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Mazis-chambertin",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area)"
+ },
+ {
+  "climat_id": "ruchottes-chambertin",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "no owner count found; fr.wikipedia lists ~8 producers (incomplete list, producers ≠ owners)",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Ruchottes-chambertin",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area)"
+ },
+ {
+  "climat_id": "latricieres-chambertin",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "multi-owner; no sourced count found",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area); monopole=false inferred from multi-producer status, owner count unverified"
+ },
+ {
+  "climat_id": "mazoyeres-chambertin",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "multi-owner; no sourced count. Can be sold as Charmes-Chambertin (~half of Charmes production comes from Mazoyères per en.wikipedia)",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Mazoy%C3%A8res-Chambertin",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area); 1.82 ha is Mazoyères-labelled production only"
+ },
+ {
+  "climat_id": "clos-de-la-roche",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": ">20 proprietors (Decanter, 2024); fr.wikipedia lists ~18 producers",
+  "sources": [
+   {
+    "url": "https://www.decanter.com/premium/clos-de-la-roche-a-burgundian-grand-cru-for-those-in-the-know-541822",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://fr.wikipedia.org/wiki/Clos-de-la-roche",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area); count given only as '>20'"
+ },
+ {
+  "climat_id": "clos-saint-denis",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "no owner count found; fr.wikipedia lists ~14 producers",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Clos-saint-denis",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area)"
+ },
+ {
+  "climat_id": "clos-de-tart",
+  "monopole": true,
+  "owner": "Clos de Tart (Groupe Artémis / Pinault family, since 2017)",
+  "owners_count": 1,
+  "owners_note": "monopole (domaine site; en.wikipedia)",
+  "sources": [
+   {
+    "url": "http://www.clos-de-tart.com/",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Clos_de_Tart",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area: 7.53 ha per retail/trade sources; Wikipedia 2010 production surface 7.30 ha"
+ },
+ {
+  "climat_id": "clos-des-lambrays",
+  "monopole": false,
+  "owner": "Domaine des Lambrays (LVMH) ~8.66 ha",
+  "owners_count": 2,
+  "owners_note": "near-monopole: Domaine des Lambrays + Taupenot-Merme small parcel (en.wikipedia; Decanter 2015)",
+  "sources": [
+   {
+    "url": "https://www.lvmh.com/en/our-maisons/wines-spirits/domaine-des-lambrays",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Clos_des_Lambrays",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "http://www.decanter.com/wine-news/lvmh-buys-burgundy-grand-cru-vineyard-13522/",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "often called a monopole but is not: Taupenot-Merme holds a sliver. LVMH page gives 8.70 ha; Wikipedia 8.84 ha total"
+ },
+ {
+  "climat_id": "bonnes-mares",
+  "monopole": false,
+  "owner": null,
+  "owners_count": 35,
+  "owners_note": "35 owners (wein.plus, undated); fr.wikipedia lists ~17 producers",
+  "sources": [
+   {
+    "url": "https://wineguide.wein.plus/wine-regions/bonnes-mares-aoc-2",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://fr.wikipedia.org/wiki/Bonnes-mares",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area); straddles Chambolle & Morey"
+ },
+ {
+  "climat_id": "musigny",
+  "monopole": false,
+  "owner": "Comte Georges de Vogüé dominant (~7.1–7.2 ha, ~70%)",
+  "owners_count": 11,
+  "owners_note": "de Vogüé + ~10 other owners (winehog.org, 2016)",
+  "sources": [
+   {
+    "url": "https://winehog.org/musigny-ownership-maps-26216/",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.larvf.com/jean-lupatelli-est-le-nouveau-vinificateur-du-domaine-georges-de-vogue,4748172.asp",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area 10.85 ha (RVF); Wikipedia 2010 production 10.67 ha; owners_count 11 derived from 'divided between 10 owners' besides de Vogüé"
+ },
+ {
+  "climat_id": "clos-de-vougeot",
+  "monopole": false,
+  "owner": null,
+  "owners_count": 80,
+  "owners_note": ">80 owners (Château du Clos de Vougeot site; Decanter); 'nearly 80' (en.wikipedia)",
+  "sources": [
+   {
+    "url": "https://chateauduclosdevougeot.com/",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.decanter.com/features/clos-de-vougeot-2008-246177/",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Clos_de_Vougeot",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "sources say 'more than 80' vs 'nearly 80'; 80 used as approximate"
+ },
+ {
+  "climat_id": "echezeaux",
+  "monopole": false,
+  "owner": null,
+  "owners_count": 80,
+  "owners_note": "80 owners in early 2000s (en.wikipedia)",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/%C3%89chezeaux",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.millesima.fr/echezeaux.html",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area 36.12 ha (Millésima); Wikipedia 2010 production 35.77 ha"
+ },
+ {
+  "climat_id": "grands-echezeaux",
+  "monopole": false,
+  "owner": "DRC largest (~3.53 ha)",
+  "owners_count": 21,
+  "owners_note": "21 owners in early 2000s (en.wikipedia)",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Grands_%C3%89chezeaux",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://winehog.org/terroir-insight-domaine-de-la-romanee-conti-grands-echezeaux-20840/",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "climat_id": "romanee-conti",
+  "monopole": true,
+  "owner": "Domaine de la Romanée-Conti",
+  "owners_count": 1,
+  "owners_note": "monopole of DRC",
+  "sources": [
+   {
+    "url": "https://www.romanee-conti.fr/fr/9-grand-crus/7/romanee-conti",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Domaine_de_la_Roman%C3%A9e-Conti",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "domaine page states area (1.8140 ha) but does not itself use the word 'monopole'; monopole status from secondary"
+ },
+ {
+  "climat_id": "la-tache",
+  "monopole": true,
+  "owner": "Domaine de la Romanée-Conti",
+  "owners_count": 1,
+  "owners_note": "monopole of DRC",
+  "sources": [
+   {
+    "url": "https://www.romanee-conti.fr/fr/9-grand-crus/5/la-tache",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/La_T%C3%A2che_AOC",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "domaine page gives 6.0620 ha; Wikipedia 2010 production 5.08 ha"
+ },
+ {
+  "climat_id": "la-romanee",
+  "monopole": true,
+  "owner": "Domaine du Comte Liger-Belair",
+  "owners_count": 1,
+  "owners_note": "monopole (en.wikipedia; wine-searcher)",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/La_Roman%C3%A9e",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.wine-searcher.com/regions-la+romanee",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "smallest AOC in France"
+ },
+ {
+  "climat_id": "la-grande-rue",
+  "monopole": true,
+  "owner": "Domaine François Lamarche",
+  "owners_count": 1,
+  "owners_note": "monopole (en.wikipedia); grand cru since 1992",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/La_Grande_Rue",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "climat_id": "richebourg",
+  "monopole": false,
+  "owner": "DRC largest (~3.51 ha)",
+  "owners_count": null,
+  "owners_note": "'several' owners (en.wikipedia); fr.wikipedia lists ~12 producers",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Richebourg_(wine)",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://fr.wikipedia.org/wiki/Richebourg_(AOC)",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "http://winehog.org/richebourg-history-plots-and-owners-10692/",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "climat_id": "romanee-saint-vivant",
+  "monopole": false,
+  "owner": "DRC largest (5.29 ha, ex-Marey-Monge)",
+  "owners_count": null,
+  "owners_note": "'several' owners (en.wikipedia); no count found",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Roman%C3%A9e-Saint-Vivant",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Domaine_de_la_Roman%C3%A9e-Conti",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "climat_id": "corton",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "many owners; no sourced count found",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Corton_(wine)",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area); largest grand cru; individual Corton lieux-dits (corton-*) not researched"
+ },
+ {
+  "climat_id": "corton-charlemagne",
+  "monopole": false,
+  "owner": "Louis Latour largest (~10.5 ha), Bonneau du Martray ~9.5 ha",
+  "owners_count": null,
+  "owners_note": "no owner count found",
+  "sources": [
+   {
+    "url": "https://louislatour.com/en/wines/56/corton-charlemagne-grand-cru/2024",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Corton-Charlemagne",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area)"
+ },
+ {
+  "climat_id": "charlemagne",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "rarely used appellation; most growers declare Corton-Charlemagne (en.wikipedia)",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Corton-Charlemagne",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "0 ha declared in 2010 per Wikipedia list"
+ },
+ {
+  "climat_id": "montrachet",
+  "monopole": false,
+  "owner": "Marquis de Laguiche largest (2.06 ha, Drouhin)",
+  "owners_count": 18,
+  "owners_note": "18 owners / 26 producers (en.wikipedia, Oct 2007); 17 owners (IWFS 2020); 15 owners (Coates 2008 via blog)",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Montrachet",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://blog.iwfs.org/2020/01/does-montrachet-still-merit-the-top-rung-on-the-hierarchy-of-white-burgundy/",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.drouhin.com/en_US/products/montrachet-marquis-de-laguiche-grand-cru-blanc-1995",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "sources disagree: 18 (2007) vs 17 (2020) vs 15 (2008 book)"
+ },
+ {
+  "climat_id": "chevalier-montrachet",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "multi-owner; no sourced count found",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area)"
+ },
+ {
+  "climat_id": "batard-montrachet",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "multi-owner; no sourced count found",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area)"
+ },
+ {
+  "climat_id": "bienvenues-batard-montrachet",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "multi-owner; no sourced count found",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area)"
+ },
+ {
+  "climat_id": "criots-batard-montrachet",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "multi-owner; no sourced count found",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area)"
+ },
+ {
+  "climat_id": "chablis-grand-cru",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "7 climats; no owner count found",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Burgundy_grands_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Chablis_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area_ha = production surface 2010 per Wikipedia list (not delimited area)"
+ },
+ {
+  "climat_id": "chablis-grand-cru-blanchot",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "multi-owner; no sourced count found",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Chablis_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "owner count & area not verified"
+ },
+ {
+  "climat_id": "chablis-grand-cru-bougros",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "multi-owner; no sourced count found",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Chablis_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "owner count & area not verified"
+ },
+ {
+  "climat_id": "chablis-grand-cru-les-clos",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "multi-owner; no sourced count found",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Chablis_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "owner count & area not verified"
+ },
+ {
+  "climat_id": "chablis-grand-cru-preuses",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "multi-owner; no sourced count found",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Chablis_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "owner count & area not verified"
+ },
+ {
+  "climat_id": "chablis-grand-cru-valmur",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "multi-owner; no sourced count found",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Chablis_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "owner count & area not verified"
+ },
+ {
+  "climat_id": "chablis-grand-cru-vaudesir",
+  "monopole": false,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "multi-owner; no sourced count found",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Chablis_crus",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "owner count & area not verified"
+ },
+ {
+  "climat_id": "chablis-grand-cru-grenouilles",
+  "monopole": false,
+  "owner": "La Chablisienne (Château Grenouilles) dominant",
+  "owners_count": null,
+  "owners_note": "'virtual monopoly' of La Chablisienne (en.wikipedia) but other growers also hold parcels",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/La_Chablisienne",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "not a true monopole; owner count unverified"
+ },
+ {
+  "climat_id": "pommard-premier-cru-clos-des-epeneaux",
+  "monopole": true,
+  "owner": "Domaine du Comte Armand",
+  "owners_count": 1,
+  "owners_note": "monopole",
+  "sources": [
+   {
+    "url": "https://www.domaine-comte-armand.com/",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.larvf.com/,domaine-du-comte-armand,10577,400724.asp",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "domaine site says ~5 ha; 5.23 ha per RVF"
+ },
+ {
+  "climat_id": "pommard-premier-cru-clos-de-la-commaraine",
+  "monopole": true,
+  "owner": "Jaboulet-Vercherre family (owner); farmed by Domaine de la Commaraine since 2017",
+  "owners_count": 1,
+  "owners_note": "monopole",
+  "sources": [
+   {
+    "url": "https://lacommaraine.com/fr/",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.larvf.com/vin-vigne-pommard-bourgogne-americains-chateau-commaraine-rachat,4563374.asp",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "domaine site gives both 3.75 ha and 3.63 ha on different pages; wine-searcher 3.8 ha"
+ },
+ {
+  "climat_id": "nuits-saint-georges-premier-cru-clos-de-la-marechale",
+  "monopole": true,
+  "owner": "Domaine Jacques-Frédéric Mugnier",
+  "owners_count": 1,
+  "owners_note": "monopole (worked solely by Mugnier since 2003/2004)",
+  "sources": [
+   {
+    "url": "https://mugnier.fr/vin/nuits-saint-georges-1er-cru-clos-de-la-marechale-2/",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://winehog.org/clos-de-la-marechale-1er-cru-and-the-largest-monopole-in-burgundy-24785/",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "domaine: 9 ha 76 a; many trade sources say 9.55 ha (planted?)"
+ },
+ {
+  "climat_id": "nuits-saint-georges-premier-cru-clos-arlot",
+  "monopole": true,
+  "owner": "Domaine de l'Arlot (AXA Millésimes)",
+  "owners_count": 1,
+  "owners_note": "monopole",
+  "sources": [
+   {
+    "url": "https://www.arlot.com/fr/vin/7/clos-de-l-arlot-monopole",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://winehog.org/clos-de-larlot-a-monopole-with-four-wines-25184/",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area unclear: ~2 ha (retail) vs just under 4 ha incl. all parts (winehog)"
+ },
+ {
+  "climat_id": "nuits-saint-georges-premier-cru-clos-des-forets-saint-georges",
+  "monopole": true,
+  "owner": "Domaine de l'Arlot (AXA Millésimes)",
+  "owners_count": 1,
+  "owners_note": "monopole",
+  "sources": [
+   {
+    "url": "https://www.arlot.com/fr/vin/1/clos-des-forets-saint-georges-monopole",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.hachette-vins.com/guide-vins/producteurs/226/dom-de-l-arlot/",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area 7.2 ha from trade sources"
+ },
+ {
+  "climat_id": "volnay-premier-cru-clos-des-ducs",
+  "monopole": true,
+  "owner": "Domaine Marquis d'Angerville",
+  "owners_count": 1,
+  "owners_note": "monopole",
+  "sources": [
+   {
+    "url": "https://denverwinemerchant.com/products/domaine-marquis-d-angerville-volnay-1er-cru-clos-des-ducs-2024",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.special-wine.com/en/106_domaine-marquis-d-angerville",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "domaine site not checked"
+ },
+ {
+  "climat_id": "volnay-premier-cru-clos-de-la-bousse-d-or",
+  "monopole": true,
+  "owner": "Domaine de la Pousse d'Or",
+  "owners_count": 1,
+  "owners_note": "monopole",
+  "sources": [
+   {
+    "url": "https://www.lecarredesvins.com/20007-domaine-de-la-pousse-dor-volnay-1er-cru-clos-de-la-bousse-d-or-2024-7377000.html",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://lapoussedor.fr/",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "area varies 2.13–2.3 ha across trade notes"
+ },
+ {
+  "climat_id": "volnay-premier-cru-clos-des-60-ouvrees",
+  "monopole": true,
+  "owner": "Domaine de la Pousse d'Or",
+  "owners_count": 1,
+  "owners_note": "monopole (walled plot inside Caillerets)",
+  "sources": [
+   {
+    "url": "https://www.idealwine.com/fr/acheter-vin/2403887-1-bouteille-Volnay-1er-Cru-Clos-des-60-ouvrees-La-Pousse-dOr-Domaine-de-2008-Rouge",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://lapoussedor.fr/",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "climat_id": "vougeot-premier-cru-le-clos-blanc",
+  "monopole": true,
+  "owner": "Domaine de la Vougeraie (Boisset)",
+  "owners_count": 1,
+  "owners_note": "monopole",
+  "sources": [
+   {
+    "url": "https://www.domainedelavougeraie.com/fr/le-domaine.r-691/notre-vignoble.r-717/nos-monopoles.f-1127.html",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.bienpublic.com/cote-d-or/2011/04/11/tisanes-de-plantes-de-la-foret-de-citeaux",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "one trade note cites 0.83 ha (likely a sub-parcel/premier-cru portion); 2.28 ha per Le Bien Public"
+ },
+ {
+  "climat_id": "vougeot-premier-cru-clos-de-la-perriere",
+  "monopole": true,
+  "owner": "Domaine Bertagna",
+  "owners_count": 1,
+  "owners_note": "monopole",
+  "sources": [
+   {
+    "url": "https://www.hachette-vins.com/guide-vins/producteurs/288/domaine-bertagna/",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.wine-searcher.com/regions-vougeot+clos+de+la+perriere",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "2.2–2.26 ha"
+ },
+ {
+  "climat_id": "vosne-romanee-premier-cru-clos-des-reas",
+  "monopole": true,
+  "owner": "Domaine Michel Gros",
+  "owners_count": 1,
+  "owners_note": "monopole (Gros family since 1860)",
+  "sources": [
+   {
+    "url": "https://grandsbourgognes.com/fr/domaine-michel-gros/vosne-romanee-1er-cru-clos-des-reas-monopole--20848.html",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://shop.klwines.com/products/details/1024054",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "climat_id": "fixin-premier-cru-clos-de-la-perriere",
+  "monopole": true,
+  "owner": "Domaine Joliet",
+  "owners_count": 1,
+  "owners_note": "monopole (Joliet family since 1853)",
+  "sources": [
+   {
+    "url": "https://avis-vin.lefigaro.fr/magazine-vin/o148982-l-heure-de-fixin",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.oenovinia.com/432_domaine-joliet-clos-de-la-perriere",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "climat_id": "fixin-premier-cru-clos-napoleon",
+  "monopole": true,
+  "owner": "Domaine Pierre Gelin",
+  "owners_count": 1,
+  "owners_note": "monopole",
+  "sources": [
+   {
+    "url": "https://www.hachette-vins.com/guide-vins/les-vins/dom-pierre-gelin-clos-napoleon-2012-2016/201608833/",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.bienpublic.com/cote-d-or/2011/03/16/clos-napoleon-un-monopole-du-domaine-gelin",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "climat_id": "fixin-premier-cru-clos-du-chapitre",
+  "monopole": false,
+  "owner": "Dufouleur + Louis Jadot",
+  "owners_count": 2,
+  "owners_note": "former Dufouleur monopole (4.8 ha, Hachette 2012); Jadot bought 2.78 ha (2023 vintage) so no longer monopole",
+  "sources": [
+   {
+    "url": "https://www.hachette-vins.com/guide-vins/les-vins/guy-et-yvon-dufouleur-clos-du-chapitre-monopole-2012-2016/201608831/",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.wine.com/product/louis-jadot-fixin-clos-du-chapitre-2023/3725658",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "status changed recently; another source lists Felettig bottling — owner count may be >2"
+ },
+ {
+  "climat_id": "gevrey-chambertin-premier-cru-clos-du-chapitre",
+  "monopole": null,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "not verified",
+  "sources": [
+   {
+    "url": "https://www.wine-searcher.com/regions-gevrey-chambertin+clos+du+chapitre",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "one retailer labels a co-op bottling 'Monopole'; unverified — leave monopole null"
+ },
+ {
+  "climat_id": "aloxe-corton-premier-cru-clos-du-chapitre",
+  "monopole": null,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "not researched",
+  "sources": [],
+  "doubt": "no source found within budget"
+ },
+ {
+  "climat_id": "gevrey-chambertin-premier-cru-clos-saint-jacques",
+  "monopole": false,
+  "owner": "Rousseau 2.2 ha, Esmonin 1.6, Bruno Clair 1, Jadot 1, Fourrier ~0.9",
+  "owners_count": 5,
+  "owners_note": "5 owners (IWFS 2020; en.wikipedia history)",
+  "sources": [
+   {
+    "url": "https://blog.iwfs.org/2020/10/gevrey-chambertin-clos-saint-jacques-vertical/",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Clos_Saint-Jacques",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "climat_id": "beaune-premier-cru-le-clos-des-mouches",
+  "monopole": false,
+  "owner": "Joseph Drouhin largest",
+  "owners_count": null,
+  "owners_note": "not monopole; Drouhin assembled its holding from 41 parcels of 8 owners in 1920s (drouhin.com) — current count not found",
+  "sources": [
+   {
+    "url": "https://www.drouhin.com/en_US/wine/beaune-clos-des-mouches-premier-cru-blanc/2013",
+    "type": "domaine",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "current owner count unverified"
+ },
+ {
+  "climat_id": "morey-saint-denis-premier-cru-clos-des-ormes",
+  "monopole": false,
+  "owner": "Georges Lignier ~2 ha (half)",
+  "owners_count": 8,
+  "owners_note": "Lignier + 7 other owners (retailer, undated)",
+  "sources": [
+   {
+    "url": "https://perrineswine.com/products/georges-lignier-morey-saint-denis-1er-cru-clo",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ],
+  "doubt": "single retail source"
+ }
+]

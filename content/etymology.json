@@ -1,0 +1,266 @@
+[
+ {
+  "climat_id": "chambertin",
+  "text_ko": "베르탱(Bertin)이라는 농부가 클로 드 베즈 옆 자기 밭에 포도를 심어 그 밭이 '베르탱의 밭(Champ de Bertin)'으로 불렸다고 전해진다. 기록상으로는 1219년 'Campo Bertyun', 1584년 'Champ Bretin', 'Climat de Champt Berthin'이 나타난다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Chambertin",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.climats-bourgogne.com/fr/frise-historique_50.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "chambertin-clos-de-beze",
+  "text_ko": "'클로(clos)'는 라틴어 clausum에서 온 말로, 울타리나 담장으로 둘러싼 땅을 뜻한다. '베즈(Bèze)'는 7세기부터 13세기까지 이 땅을 소유한 생피에르 드 베즈 수도원의 이름이며, 베즈라는 지명은 같은 이름의 작은 강에서 왔다(라틴어 bedus/bedum, '수로, 도랑'). 담장은 18세기 이후 남아 있지 않다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Chambertin-clos-de-bèze",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "bonnes-mares",
+  "text_ko": "이름의 유래에 대해서는 여러 설이 있다. 첫째는 포도 재배자가 쓰던 굽은 삽을 가리키는 옛 프랑스어 'marre'에서 왔다는 설로, 옛 채석장을 메운 일과 관련된다고 본다(선인도유럽어 mer/mar는 '바위'를 뜻한다). 둘째는 '어머니들(mères)'에서 왔다는 설로, 이 '어머니'가 여신들(코르골루앵의 'Les Bonnes Maires'에서 세 여신상이 발견되었다)을 가리킨다는 해석과 노트르담 드 타르 수도원의 시토회 수녀들을 가리킨다는 해석이 있다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Bonnes-mares",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "musigny",
+  "text_ko": "Les Musigny와 Les Petits Musigny라는 지명은 '작은 산, 언덕'을 뜻하는 후기 라틴어 monticulus(라틴어 mons의 지소어)가 변형된 것이라고 한다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Musigny_(AOC)",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "clos-de-vougeot",
+  "text_ko": "'클로'는 돌담으로 둘러싼 땅을 뜻하고, '부조(Vougeot)'는 클로 옆 마을과 근처에서 발원하는 개울(부조 또는 부조트, 부즈강의 지류)의 이름이다. 1167년 'cellarium de Voget', 1212년 'clausum de Vouget', 1452년 'cloux de Vougeot'를 거쳐 18세기에 'clos de Vougeot'로 굳어졌다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Clos-de-vougeot",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "echezeaux",
+  "text_ko": "이 AOC는 구성 클리마 중 하나인 'Echezeaux du Dessus'의 이름을 따랐다. 위키백과는 '에셰조'가 무너진 건물, 곧 생비방 드 베르지 수도원 농장 건물의 흔적을 가리킨다고 설명한다. 공식 사이트는 여러 'Chezeaux' 지명이 집 자체보다 집을 지을 터를 뜻하는 후기 라틴어 casa, casale, casalis에서 왔다고 설명한다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Échezeaux",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "richebourg",
+  "text_ko": "16세기 자료에 옛 이름 'Richebort'가 나온다. '리슈(riche)'는 '강력한, 부유한'을 뜻하는 프랑크어 riki에서 왔고, '보르(bort)'는 '노새'를 뜻하는 후기 라틴어 burdus에서 온 말로 옛 프랑스어에서 사생아를 가리켰다는 해석이 있다(Landrieu-Lussigny·Pitiot 2025 인용).",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Richebourg_(AOC)",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "romanee-conti",
+  "text_ko": "'로마네(Romanée)'는 1651년 생비방 드 베르지 수도원 기록의 'En la Romanée'가 첫 기록이며, '로마의'를 뜻하는 라틴어 romanus에서 왔다. 공식 사이트는 이 이름이 로마 시대 길로 여겨지던 길과 가까운 데서 왔다고 설명한다. '콩티(Conti)'는 1794년에 붙은 이름으로, 1760~1790년에 이 밭을 소유한 콩티 공 부자를 가리키며, 콩티라는 칭호는 피카르디 지방 콩티(Conty) 영지에서 왔다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Romanée-conti",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "la-tache",
+  "text_ko": "'타슈(tâche)'는 '지불, 보수를 받는 일'을 뜻하는 라틴어 taxa에서 왔다. 중세부터 포도밭 주인이 포도밭 한 구획의 경작을 맡은 재배자(tâcheron)에게 주는 돈을 가리켰다('travailler à la tâche'라는 표현도 여기서 나왔다).",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/La-tâche",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "romanee-saint-vivant",
+  "text_ko": "1765년부터 'La Romanée de Saint-Vivant'로 불리다가 19세기 중반에 'Romanée Saint-Vivant'이 되었다. '로마네'는 라틴어 romanus에서 왔으며 로마 시대 것으로 여겨진 유적을 가리킨다고 하고, '생비방'은 혁명 때까지 이 밭을 소유한 생비방 드 베르지 수도원의 이름이다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Romanée-saint-vivant",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "clos-de-tart",
+  "text_ko": "1141년부터 1791년까지 이 밭을 소유한 시토회 최초의 여자 수도회, 노트르담 드 타르 수도원의 이름에서 왔다. '타르(Tart)'는 수도원이 선 언덕을 가리키는 어근 tor('높은 곳')가 변형된 것이라는 설명이 있다. 담장은 지금도 남아 있다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Clos-de-tart",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "clos-de-la-roche",
+  "text_ko": "돌담은 사라졌지만 '클로'는 울타리를 친 땅을 뜻한다. '라 로슈(la Roche)'는 지표에 드러난 단단한 회베이지색 프레모 석회암을 가리키며, 이 돌은 모레생드니와 즈브레샹베르탱 경계의 몽 뤼장에서 채석되었다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Clos-de-la-roche",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "clos-saint-denis",
+  "text_ko": "옛 소유자인 베르지의 생드니 참사회 성당(1023년 베르지성에 세워졌고 1609년부터 혁명까지 뉘에 있었음)의 이름에서 왔다. 참사회를 세운 윙베르 드 베르지가 1030년부터 파리 주교였고 성 드니의 유해 일부를 베르지에 보냈기 때문에 성 드니에게 봉헌되었다고 한다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Clos-saint-denis",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "griotte-chambertin",
+  "text_ko": "이름은 과일 그리오트(신맛 체리)가 아니라 클리마 'En la Griotte'의 돌이 많은 땅을 가리키는 '크레(crais)'가 '크리오트(criottes)'로 바뀐 것이라고 설명된다. 공식 사이트는 cras/crais가 '돌이 많은 언덕'을 뜻하는 켈트어 cracos에서 왔으며, 까마귀를 뜻하는 지역어 crâ와 소리가 같아 자주 혼동된다고 덧붙인다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Griotte-chambertin",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "corton-charlemagne",
+  "text_ko": "'코르통(Corton)'에 대해서는 여러 설이 있다. 1212년 'Vineae de Cortun' 등의 기록이 있지만 어원은 불분명하다. 첫째는 'Curtis Othonis(오통의 영지)'가 줄어든 말이라는 설이다. 둘째는 Landrieu-Lussigny가 1483년 문서를 근거로 신성로마제국 황제 오토 1세의 왕령지를 가리킨다고 보는 설이다. 또 775년 샤를마뉴가 'Curtis Othoni'에 있던 자기 포도밭을 기증했다는 전승도 있다. '샤를마뉴'는 이 언덕을 소유했다고 하는 샤를마뉴 황제에서 왔으며, 1375년 솔리외의 생탕드로슈 참사회가 'Clos le Charlemagne'를 임대한 것이 첫 기록이다. 황제의 수염이 붉게 물들지 않도록 황후가 화이트 와인을 선호해 흰 품종을 심었다는 이야기는 후대의 전설이다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Corton",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://fr.wikipedia.org/wiki/Corton-charlemagne",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Corton-Charlemagne",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "montrachet",
+  "text_ko": "1253년 'Mont Rachaz', 1287년 'Mont Raschat', 1473년 'Montrachat/Monrachet'로 기록되었으며, 그래서 끝의 t를 발음하지 않는다. 뜻에 대해서는 두 설이 있다. 하나는 옛날 이곳에 둥지를 틀던 작은 맹금 'rachet'의 산이라는 설이다. 다른 하나는 '대머리 산, 헐벗은 산'이라는 설로, 지역어 râche(두피병인 백선)에서 나와 가시덤불과 회양목만 자라던 돌투성이 언덕을 가리킨다고 본다. 공식 사이트는 두 번째 설을 따른다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Montrachet",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   },
+   {
+    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
+    "type": "official",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "batard-montrachet",
+  "text_ko": "중세에 퓔리니의 영주가 땅을 넷으로 나누어 자기 몫(Montrachet), 십자군에 나간 장남 기사 몫(Chevalier), 딸들 몫(Les Pucelles), 사생아 몫(Bâtard)으로 주었다는 이야기가 전해진다. '바타르'는 혼외자를 뜻하는 중세 라틴어 bastardus에서 왔다. 위키백과는 실제로는 와인 품질에 따른 공간적 위계를 봉건 사회의 위계에 빗댄 이름일 가능성이 더 크다고 본다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Bâtard-montrachet",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "chevalier-montrachet",
+  "text_ko": "'슈발리에'는 '마부, 종자'를 뜻하는 중세 라틴어 caballarius에서 왔으며, 귀족의 장남이나 기사단원에게 주어지던 칭호다. 퓔리니 영주가 십자군에 나간 장남(기사)에게 이 땅을 주었다는 이야기가 전해지지만, 실제로는 품질에 따른 위계를 봉건 사회에 빗댄 이름일 가능성이 더 크다고 한다.",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Chevalier-montrachet",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ },
+ {
+  "climat_id": "chambolle-musigny-premier-cru-les-amoureuses",
+  "text_ko": "'레 자무뢰즈(Les Amoureuses)'라는 이름은 점토질 흙이 포도 재배자의 발에 달라붙는 데서 왔다고 한다(위키백과 각주, 출처 표시 없음).",
+  "sources": [
+   {
+    "url": "https://fr.wikipedia.org/wiki/Chambolle-musigny",
+    "type": "secondary",
+    "accessed": "2026-10-17"
+   }
+  ]
+ }
+]

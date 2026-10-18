@@ -1,0 +1,817 @@
+import type { Feature, FeatureCollection } from "geojson";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { track } from "./analytics";
+import { api, type Bordeaux, type Entry, type Geology, type HistoryEvent, type Index, type LieuDitDetail, type Place, type ProducerBrief, type WineDetail, type Profile, type TourStop } from "./api";
+import { BxPanel, ChateauPanel, LieuDitPanel } from "./components/ExtraPanel";
+import { HistoryBar, PlaceWinesSection, ProducerPanel, TourCard, VillagePanel, WinePanel } from "./components/ContentPanel";
+import { fieldPlaces, winePlaces } from "./wines";
+import { CHATEAU_CLASSES, CHATEAU_MID, CHATEAU_TOP, chateauColor, DEFAULT_LAYERS, LITH_COLOR, LITH_LEGEND, type LayerToggles } from "./map/extraLayers";
+import { CLIMAT_REGION, REGION_LIST, REGIONS, regionOf, type LegendRow, type RegionId } from "./regions";
+import { ComparePanel, MAX_COMPARE } from "./components/ComparePanel";
+import { Drawer } from "./components/Drawer";
+import { Coach, guideSeen } from "./components/Coach";
+import { HelpMenu } from "./components/HelpMenu";
+import { LayerSwitcher } from "./components/LayerSwitcher";
+import { PlacePanel } from "./components/PlacePanel";
+import { ProfilePanel } from "./components/ProfilePanel";
+import { SearchBox, type ExtraPick } from "./components/SearchBox";
+import { Sidebar } from "./components/Sidebar";
+import { StatsPanel } from "./components/StatsPanel";
+import { REGION_ORDER } from "./grades";
+import type { FeatureKind, FocusRequest } from "./map/MapView";
+const MapView = lazy(() => import("./map/MapView").then((m) => ({ default: m.MapView })));
+import { EMPTY_FC, EMPTY_PICK, type Analysis, type Basemap, type Pick } from "./map/style";
+import { buildTree, neighbours, regionBoxes, regionLabels, type BBox } from "./tree";
+
+/** Width the place panel covers on the left of the map (see styles.css). */
+const PANEL_WIDTH = 408;
+
+const SLOPE_LEGEND: [string, string][] = [
+  ["#ffeda0", "2–5°"],
+  ["#feb24c", "5–10°"],
+  ["#f03b20", "10–15°"],
+  ["#a50f15", "15–25°"],
+  ["#54278f", "25°+"],
+];
+const ASPECT_LEGEND: [string, string][] = [
+  ["#3b6fb6", "북"],
+  ["#f2c14e", "동"],
+  ["#f08a3c", "남동"],
+  ["#d9534f", "남"],
+  ["#6a5acd", "서"],
+];
+
+type LngLat = [number, number];
+
+const ptBox = ([lon, lat]: LngLat): BBox => [lon - 0.006, lat - 0.004, lon + 0.006, lat + 0.004];
+
+/** Box around several climats. */
+function unionBox(es: Entry[]): BBox | null {
+  if (!es.length) return null;
+  return es.reduce<BBox>((b, e) => [Math.min(b[0], e.bbox[0]), Math.min(b[1], e.bbox[1]), Math.max(b[2], e.bbox[2]), Math.max(b[3], e.bbox[3])], [...es[0].bbox] as BBox);
+}
+
+const isVillage = (e: Entry) => e.grade === "village" && e.kind !== "aggregate";
+
+/** East-west line through a climat: the cross-section of the Côte. */
+function crossSection(e: Entry): [LngLat, LngLat] {
+  const [w, , ea] = e.bbox;
+  const [lon, lat] = e.center;
+  const mPerDeg = 111320 * Math.cos((lat * Math.PI) / 180);
+  const half = Math.min(4000, Math.max(800, ((ea - w) * mPerDeg) / 2 + 600)) / mPerDeg;
+  return [
+    [lon - half, lat],
+    [lon + half, lat],
+  ];
+}
+
+export function App() {
+  const [index, setIndex] = useState<Index | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [basemap, setBasemap] = useState<Basemap>("satellite");
+  const [analysis, setAnalysis] = useState<Analysis>("none");
+  const [terrain, setTerrain] = useState(false);
+  const [focus, setFocus] = useState<FocusRequest | null>(null);
+  const [drawer, setDrawer] = useState(false);
+  const [stats, setStats] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+  // profile: drawing state, the line and its data
+  const [pickHL, setPickHL] = useState<Pick>(EMPTY_PICK);
+  const [layers, setLayers] = useState<LayerToggles>(DEFAULT_LAYERS);
+  const [region, setRegion] = useState<RegionId>(CLIMAT_REGION);
+  const cfg = REGIONS[region];
+  const [bx, setBx] = useState<Bordeaux | null>(null);
+  const [geology, setGeology] = useState<Geology | null>(null);
+  const [feat, setFeat] = useState<{ kind: FeatureKind; id: string } | null>(null);
+  const [chClasses, setChClasses] = useState<string[]>([]);
+  const [extraName, setExtraName] = useState<string | null>(null);
+  const [producers, setProducers] = useState<ProducerBrief[]>([]);
+  // bottom story cards: grand cru tour or history timeline
+  const [story, setStory] = useState<"tour" | "history" | null>(null);
+  const [tour, setTour] = useState<TourStop[]>([]);
+  const [tourIdx, setTourIdx] = useState(0);
+  const [history, setHistory] = useState<HistoryEvent[]>([]);
+  const [histIdx, setHistIdx] = useState(0);
+  // a village opens its card; "AOC 상세" switches to the climat panel
+  const [villageDetail, setVillageDetail] = useState(false);
+  const [drawing, setDrawing] = useState(false);
+  const [draftStart, setDraftStart] = useState<LngLat | null>(null);
+  const [cursor, setCursor] = useState<LngLat | null>(null);
+  const [line, setLine] = useState<[LngLat, LngLat] | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [profileState, setProfileState] = useState<{ loading: boolean; error: string | null }>({ loading: false, error: null });
+  const [hoverD, setHoverD] = useState<number | null>(null);
+  const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 720px)").matches);
+  // the spotlight tour: first visit, ?guide=1 (from the guide page), or the ? menu
+  const [coach, setCoach] = useState(() => new URLSearchParams(location.search).has("guide") || !guideSeen());
+  useEffect(() => {
+    const u = new URL(location.href);
+    if (u.searchParams.has("guide")) {
+      u.searchParams.delete("guide");
+      window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+    }
+  }, []);
+
+  useEffect(() => {
+    api.index().then(setIndex).catch((e: Error) => setError(e.message));
+    // optional layers: the app works without them
+    api.bordeaux().then(setBx).catch(() => {});
+    api.producers().then(setProducers).catch(() => {});
+    api.tour().then(setTour).catch(() => {});
+    api.history().then(setHistory).catch(() => {});
+  }, []);
+  useEffect(() => {
+    if (layers.soil && !geology) api.geology().then(setGeology).catch(() => {});
+  }, [layers.soil, geology]);
+
+  // usage events (analytics.ts; no-op unless GA is on)
+  useEffect(() => {
+    if (selectedId) track("select_climat", { climat_id: selectedId });
+  }, [selectedId]);
+  useEffect(() => {
+    if (feat) track("select_feature", { feature_kind: feat.kind, feature_id: feat.id });
+  }, [feat]);
+  const firstRegion = useRef(true);
+  useEffect(() => {
+    if (firstRegion.current) firstRegion.current = false;
+    else track("region_change", { region });
+  }, [region]);
+  useEffect(() => {
+    if (terrain) track("terrain_3d");
+  }, [terrain]);
+  useEffect(() => {
+    if (analysis !== "none") track("analysis_layer", { analysis });
+  }, [analysis]);
+  useEffect(() => {
+    if (story) track("story_open", { story });
+  }, [story]);
+  useEffect(() => {
+    if (line) track("profile_draw");
+  }, [line]);
+  const prevLayers = useRef(layers);
+  useEffect(() => {
+    const prev = prevLayers.current;
+    prevLayers.current = layers;
+    for (const k of Object.keys(layers) as (keyof LayerToggles)[]) {
+      if (typeof layers[k] === "boolean" && layers[k] !== prev[k]) track("layer_toggle", { layer: k, enabled: layers[k] as boolean });
+    }
+  }, [layers]);
+
+  const names = useMemo(() => new Map((bx?.entries ?? []).map((e) => [e.id, e.name])), [bx]);
+  const chateauFC = useMemo(() => {
+    if (!bx) return EMPTY_FC;
+    const top = (c: Bordeaux["chateaux"][number]) => chateauColor(c.class, c.tier) === CHATEAU_TOP;
+    return {
+      type: "FeatureCollection" as const,
+      features: bx.chateaux
+        .filter((c) => c.lonlat && (chClasses.length === 0 || chClasses.includes(c.class)))
+        .map((c) => ({
+          type: "Feature" as const,
+          properties: { id: c.id, name: c.name, short: c.name.replace(/^Château /, ""), c: chateauColor(c.class, c.tier), r: top(c) ? 7 : chateauColor(c.class, c.tier) === CHATEAU_MID ? 5.5 : 4.5 },
+          geometry: { type: "Point" as const, coordinates: c.lonlat! },
+        })),
+    };
+  }, [bx, chClasses]);
+  const geolLegend = useMemo(() => geology?.legend ?? [], [geology]);
+  const domaineFC = useMemo(
+    () => ({
+      type: "FeatureCollection" as const,
+      features: producers
+        .filter((p) => p.lonlat && !p.estate)
+        .map((p) => ({
+          type: "Feature" as const,
+          properties: { id: p.id, name: p.name, short: p.name.replace(/^Domaine (du |de la |des |de )?/, "") },
+          geometry: { type: "Point" as const, coordinates: p.lonlat! },
+        })),
+    }),
+    [producers],
+  );
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 720px)");
+    const on = () => setNarrow(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  const byId = useMemo(() => new Map((index?.entries ?? []).map((e) => [e.id, e])), [index]);
+  const tree = useMemo(() => (index ? buildTree(index.entries, index.regions) : []), [index]);
+  const regions = useMemo(() => regionLabels(index?.entries ?? [], index?.regions ?? {}), [index]);
+  const boxes = useMemo(() => regionBoxes(index?.entries ?? []), [index]);
+  const selected = selectedId ? (byId.get(selectedId) ?? null) : null;
+  const near = useMemo(() => (selected ? neighbours(selected, byId.values()) : []), [selected, byId]);
+  const compared = compareIds.map((id) => byId.get(id)).filter((e): e is Entry => !!e);
+
+  const featPanel = !selected && !!feat;
+  const panelOpen = (!!selected || featPanel) && !collapsed;
+  // the panel covers the left of the map on wide screens, the bottom on narrow ones
+  const profileShown = drawing || !!line;
+  const inset = {
+    ...(panelOpen ? (narrow ? { bottom: Math.round(window.innerHeight * 0.45) } : { left: PANEL_WIDTH }) : {}),
+    // the profile card covers the bottom of the map
+    ...(profileShown && !narrow ? { bottom: 250 } : {}),
+    // the tour / history card covers the bottom centre
+    ...(story && !selected && !feat ? { bottom: narrow ? Math.round(window.innerHeight * 0.4) : 260 } : {}),
+  };
+
+  const fly = useCallback((bbox: BBox, view3d = false) => setFocus({ bbox, key: Date.now(), view3d }), []);
+  const pick = useCallback(
+    (e: Entry | null, flyTo: boolean) => {
+      setSelectedId(e?.id ?? null);
+      if (e) setCollapsed(false);
+      if (e && flyTo) fly(e.bbox);
+    },
+    [fly],
+  );
+  const clearExtra = useCallback(() => {
+    setPickHL(EMPTY_PICK);
+    setExtraName(null);
+    setFeat(null);
+  }, []);
+  const pickId = useCallback(
+    (id: string) => {
+      setStats(false);
+      clearExtra();
+      setRegion(CLIMAT_REGION);
+      pick(byId.get(id) ?? null, true);
+    },
+    [byId, pick, clearExtra],
+  );
+  // a lieu-dit, Bordeaux appellation or château from search / label reading
+  const pickExtra = useCallback(
+    (p: ExtraPick) => {
+      setStats(false);
+      setPickHL({
+        lieuxdits: p.lieuxdits ?? [],
+        bordeaux: p.bordeaux ?? [],
+        climats: [],
+        point: { type: "FeatureCollection", features: p.point ? [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: p.point } }] : [] },
+      });
+      const e = p.selectId ? byId.get(p.selectId) : undefined;
+      if (e) {
+        setExtraName(null);
+        setFeat(null);
+        setRegion(CLIMAT_REGION);
+        pick(e, true);
+      } else {
+        setExtraName(p.name);
+        setSelectedId(null);
+        setFeat(p.open ?? null);
+        setCollapsed(false);
+        const r = (p.region && p.region in REGIONS ? (p.region as RegionId) : null) ?? (p.open && regionOf(p.open.kind));
+        if (r) setRegion(r);
+        if (p.bbox) fly(p.bbox);
+      }
+    },
+    [byId, pick, fly],
+  );
+
+  // a click on the map, or a link in a panel, to a non-climat feature
+  const openFeature = useCallback(
+    (kind: FeatureKind, id: string, flyTo = false) => {
+      const point: LngLat[] = [];
+      let name = id;
+      let bbox: BBox | null = null;
+      if (kind === "chateau") {
+        const c = bx?.chateaux.find((x) => x.id === id);
+        if (c?.lonlat) point.push(c.lonlat);
+        name = c?.name ?? id;
+        bbox = c?.lonlat ? ptBox(c.lonlat) : null;
+      } else if (kind === "bx") {
+        const e = bx?.entries.find((x) => x.id === id);
+        name = e?.name ?? id;
+        bbox = e?.bbox ?? null;
+      } else if (kind === "producer") {
+        const d = producers.find((x) => x.id === id);
+        // a producer that is a place (a classified château) opens as that place
+        if (d?.estate && d.estate.kind !== "climat") return openFeature(d.estate.kind, d.estate.id, flyTo);
+        if (d?.lonlat) point.push(d.lonlat);
+        name = d?.name ?? id;
+        bbox = d?.lonlat ? ptBox(d.lonlat) : null;
+        if (d && d.region in REGIONS) setRegion(d.region as RegionId);
+      }
+      setSelectedId(null);
+      setStats(false);
+      setCollapsed(false);
+      setFeat({ kind, id });
+      setExtraName(kind === "lieudit" ? null : name);
+      setPickHL({
+        lieuxdits: kind === "lieudit" ? [id] : [],
+        bordeaux: kind === "bx" ? [id] : [],
+        climats: [],
+        point: { type: "FeatureCollection", features: point.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } })) },
+      });
+      const r = regionOf(kind);
+      if (r) setRegion(r);
+      if (flyTo && bbox) fly(bbox);
+    },
+    [bx, producers, fly],
+  );
+  const pickProducer = useCallback((id: string) => openFeature("producer", id, true), [openFeature]);
+  const pickWine = useCallback((id: string) => openFeature("wine", id), [openFeature]);
+  // a place a wine or producer names
+  const openPlace = useCallback((p: Place) => (p.kind === "climat" ? pickId(p.id) : openFeature(p.kind, p.id, true)), [pickId, openFeature]);
+  // places outlined together: climats, lieux-dits, Bordeaux AOCs, château points
+  const highlightPlaces = useCallback(
+    (places: Place[], at: LngLat[] = []) => {
+      const ids = (k: Place["kind"]) => places.filter((p) => p.kind === k).map((p) => p.id);
+      const points = [...places.flatMap((p) => (p.point ? [p.point] : [])), ...at];
+      setPickHL({
+        climats: ids("climat"),
+        lieuxdits: ids("lieudit"),
+        bordeaux: ids("bx"),
+        point: { type: "FeatureCollection", features: points.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } })) },
+      });
+      const boxes = [...places.flatMap((p) => (p.bbox ? [p.bbox] : [])), ...points.map(ptBox)];
+      if (boxes.length) fly([Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1])), Math.max(...boxes.map((b) => b[2])), Math.max(...boxes.map((b) => b[3]))]);
+    },
+    [fly],
+  );
+  // a wine panel loaded: its region, name, and its fields on the map (or
+  // the appellation, when no field is named; a regional AOC is too wide)
+  const onWineLoaded = useCallback(
+    (d: WineDetail) => {
+      if (d.producer.region in REGIONS) setRegion(d.producer.region as RegionId);
+      setExtraName(d.wine.name);
+      const all = winePlaces(d.wine);
+      const fields = fieldPlaces(all);
+      const shown = fields.length ? fields : all.filter((p) => p.grade !== "regional");
+      if (d.producer.estate) shown.push(d.producer.estate);
+      // the cellar is not where the wine comes from: frame the places only
+      highlightPlaces(shown);
+    },
+    [highlightPlaces],
+  );
+  const onLieuDitLoaded = useCallback((d: LieuDitDetail) => setExtraName(d.name), []);
+
+  useEffect(() => setVillageDetail(false), [selectedId]);
+
+  // several climats outlined together (a domaine's vineyards, a tour stop, an event)
+  const highlight = useCallback(
+    (ids: string[], point: LngLat[] = []) => {
+      setPickHL({
+        lieuxdits: [],
+        bordeaux: [],
+        climats: ids,
+        point: { type: "FeatureCollection", features: point.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } })) },
+      });
+      const box = unionBox(ids.map((id) => byId.get(id)).filter((e): e is Entry => !!e));
+      if (box) fly(box);
+    },
+    [byId, fly],
+  );
+  const stepTour = useCallback(
+    (i: number) => {
+      const s = tour[i];
+      if (!s) return;
+      setTourIdx(i);
+      highlight([s.climat_id]);
+    },
+    [tour, highlight],
+  );
+  const stepHistory = useCallback(
+    (i: number) => {
+      const ev = history[i];
+      if (!ev) return;
+      setHistIdx(i);
+      if (ev.climat_ids.length) highlight(ev.climat_ids);
+      else {
+        setPickHL(EMPTY_PICK);
+        fly(REGIONS[CLIMAT_REGION].box);
+      }
+    },
+    [history, highlight, fly],
+  );
+  const openStory = (k: "tour" | "history") => {
+    setSelectedId(null);
+    setFeat(null);
+    setExtraName(null);
+    setStory(k);
+    if (k === "tour") stepTour(tourIdx);
+    else stepHistory(histIdx);
+  };
+  const closeStory = () => {
+    setStory(null);
+    setPickHL(EMPTY_PICK);
+  };
+
+  const switchRegion = (r: RegionId) => {
+    const next = REGIONS[r];
+    setRegion(r);
+    setSelectedId(null);
+    clearExtra();
+    setStory(null);
+    // each region opens on its 2D overview
+    setTerrain(false);
+    if (!next.terrain.analysis) setAnalysis("none");
+    if (!next.terrain.profile) {
+      setDrawing(false);
+      setLine(null);
+    }
+    fly(next.box);
+  };
+  const closeDrawer = useCallback(() => setDrawer(false), []);
+
+  // Fetch the profile for a finished line.
+  useEffect(() => {
+    if (!line) {
+      setProfile(null);
+      return;
+    }
+    const ctl = new AbortController();
+    setProfileState({ loading: true, error: null });
+    api
+      .profile(line[0], line[1], ctl.signal)
+      .then((p) => {
+        setProfile(p);
+        setProfileState({ loading: false, error: p.points.length < 2 ? "이 선 아래에는 고도 데이터가 없습니다." : null });
+      })
+      .catch((e: Error) => {
+        if (e.name !== "AbortError") setProfileState({ loading: false, error: `단면도를 불러오지 못했습니다 (${e.message})` });
+      });
+    return () => ctl.abort();
+  }, [line]);
+
+  const showLine = (l: [LngLat, LngLat]) => {
+    setDrawing(false);
+    setDraftStart(null);
+    setLine(l);
+    const lons = [l[0][0], l[1][0]],
+      lats = [l[0][1], l[1][1]];
+    fly([Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)]);
+  };
+  const closeProfile = () => {
+    setDrawing(false);
+    setDraftStart(null);
+    setLine(null);
+    setHoverD(null);
+  };
+  const toggleDraw = () => {
+    if (drawing) {
+      setDrawing(false);
+      setDraftStart(null);
+      return;
+    }
+    setLine(null);
+    setDrawing(true);
+  };
+
+  // what the map shows of the profile
+  const profileFC = useMemo((): FeatureCollection => {
+    const f: Feature[] = [];
+    const pt = (c: LngLat, props: Record<string, unknown> = {}): Feature => ({ type: "Feature", properties: props, geometry: { type: "Point", coordinates: c } });
+    if (drawing && draftStart) {
+      f.push(pt(draftStart));
+      if (cursor) f.push({ type: "Feature", properties: { draft: true }, geometry: { type: "LineString", coordinates: [draftStart, cursor] } });
+    } else if (line) {
+      f.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: line } }, pt(line[0]), pt(line[1]));
+      if (profile && hoverD != null) {
+        const p = profile.points.reduce((a, b) => (Math.abs(b.d - hoverD) < Math.abs(a.d - hoverD) ? b : a));
+        f.push(pt([p.lon, p.lat], { hover: true }));
+      }
+    }
+    return { type: "FeatureCollection", features: f };
+  }, [drawing, draftStart, cursor, line, profile, hoverD]);
+
+  // Escape: stop drawing, else close the place panel (the drawer handles its own).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      // the layer card closes itself on Escape
+      if (e.key !== "Escape" || drawer || document.activeElement?.tagName === "INPUT" || document.querySelector(".layer-card")) return;
+      if (drawing) {
+        setDrawing(false);
+        setDraftStart(null);
+      } else if (compareOpen) setCompareOpen(false);
+      else if (stats) setStats(false);
+      else if (story && !selectedId) {
+        setStory(null);
+        setPickHL(EMPTY_PICK);
+      } else setSelectedId(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [drawer, drawing, compareOpen, stats, story, selectedId]);
+
+  const toggleCompare = (id: string) =>
+    setCompareIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : ids.length < MAX_COMPARE ? [...ids, id] : ids));
+
+  const chips = REGION_ORDER.filter((id) => boxes.has(id));
+  const legend = cfg.terrain.analysis ? (analysis === "slope" ? SLOPE_LEGEND : analysis === "aspect" ? ASPECT_LEGEND : null) : null;
+  // Legend rows, stacked: what each colour on the map means right now.
+  const legendRows: LegendRow[] = [];
+  if (cfg.pointLegend) legendRows.push(cfg.pointLegend);
+  if (legend) legendRows.push({ name: analysis === "slope" ? "경사" : "향", title: analysis === "slope" ? "경사" : "향", items: legend, note: "줌 10 이상" });
+  else if (layers.grades) legendRows.push(cfg.areaLegend);
+  if (layers.soil) legendRows.push({ name: "토양", title: "토양", items: LITH_LEGEND.map(([k, l]) => [LITH_COLOR[k], l]) });
+  // a region shows in the switch once its data has loaded
+  const loaded: Record<RegionId, boolean> = { burgundy: !!index, bordeaux: !!bx };
+  const switchable = REGION_LIST.filter((r) => loaded[r.id]);
+
+  return (
+    <div className={`app${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile ? "" : " no-profile"}`}>
+      {/* The map (maplibre, ~1 MB) loads as its own chunk so the shell and
+          data requests start while it downloads. */}
+      <Suspense fallback={<div className="map" aria-busy="true" aria-label="지도 불러오는 중" />}>
+      <MapView
+        basemap={basemap}
+        terrain={terrain}
+        flatTilt={!cfg.terrain.dem}
+        selected={selectedId}
+        focus={focus}
+        inset={inset}
+        entries={byId}
+        regions={regions}
+        analysis={analysis}
+        compare={compareIds}
+        pick={pickHL}
+        layers={layers}
+        chateaux={chateauFC}
+        domaines={domaineFC}
+        names={names}
+        geolLegend={geolLegend}
+        onPickFeature={(k, id) => openFeature(k, id)}
+        profile={profileFC}
+        drawing={drawing}
+        onSelect={(id) => {
+          if (id) {
+            clearExtra();
+            setRegion(CLIMAT_REGION);
+          }
+          pick(id ? (byId.get(id) ?? null) : null, false);
+        }}
+        onToggleTerrain={() => setTerrain((t) => !t)}
+        onToggleDraw={toggleDraw}
+        onDrawClick={(p) => {
+          if (!draftStart) setDraftStart(p);
+          else showLine([draftStart, p]);
+        }}
+        onDrawMove={setCursor}
+      />
+      </Suspense>
+
+      <div className="top-left">
+        <SearchBox
+          current={selected?.name ?? extraName}
+          onPickId={pickId}
+          onPickExtra={pickExtra}
+          onMenu={() => setDrawer(true)}
+          onClear={() => {
+            setSelectedId(null);
+            clearExtra();
+          }}
+        />
+        {!selected && !feat && index && (
+          <nav className="region-chips" aria-label="지역 바로가기">
+            {switchable.length > 1 && (
+              <span className="region-seg" role="radiogroup" aria-label="지역">
+                {switchable.map((r) => (
+                  <button key={r.id} role="radio" aria-checked={region === r.id} className={region === r.id ? "on" : ""} onClick={() => switchRegion(r.id)}>
+                    {r.name}
+                  </button>
+                ))}
+              </span>
+            )}
+            {cfg.chips.flatMap((c) => {
+              if (c === "subregions")
+                return chips.map((id) => (
+                  <button key={id} className="chip" onClick={() => fly(boxes.get(id)!)}>
+                    {index.regions[id] ?? id}
+                  </button>
+                ));
+              if (c === "tour")
+                return tour.length > 0 ? [
+                  <button key="tour" className={`chip story-chip${story === "tour" ? " on" : ""}`} aria-pressed={story === "tour"} onClick={() => (story === "tour" ? closeStory() : openStory("tour"))}>
+                    그랑 크뤼 투어
+                  </button>,
+                ] : [];
+              if (c === "history")
+                return history.length > 0 ? [
+                  <button key="history" className={`chip story-chip${story === "history" ? " on" : ""}`} aria-pressed={story === "history"} onClick={() => (story === "history" ? closeStory() : openStory("history"))}>
+                    역사
+                  </button>,
+                ] : [];
+              return CHATEAU_CLASSES.map(([k, label]) => (
+                <button
+                  key={k}
+                  className={`chip${chClasses.includes(k) ? " on" : ""}`}
+                  aria-pressed={chClasses.includes(k)}
+                  onClick={() => setChClasses((cs) => (cs.includes(k) ? cs.filter((x) => x !== k) : [...cs, k]))}
+                >
+                  {label}
+                </button>
+              ));
+            })}
+          </nav>
+        )}
+      </div>
+
+      {selected && isVillage(selected) && !villageDetail && (
+        <VillagePanel
+          entry={selected}
+          collapsed={collapsed}
+          onClose={() => setSelectedId(null)}
+          onToggle={() => setCollapsed((c) => !c)}
+          onPickId={(id) => (id === selected.id ? setVillageDetail(true) : pickId(id))}
+          onPickProducer={pickProducer}
+          onZoom={() => fly(selected.bbox)}
+        />
+      )}
+
+      {selected && (!isVillage(selected) || villageDetail) && (
+        <PlacePanel
+          entry={selected}
+          neighbours={near}
+          collapsed={collapsed}
+          regionName={(id) => index?.regions[id] ?? id}
+          onPickId={pickId}
+          onPickLieuDit={(id) => openFeature("lieudit", id)}
+          onPickProducer={pickProducer}
+          onPickWine={pickWine}
+          onClose={() => setSelectedId(null)}
+          onToggle={() => setCollapsed((c) => !c)}
+          onZoom={() => fly(selected.bbox)}
+          onView3D={() => {
+            setTerrain(true);
+            fly(selected.bbox, true);
+          }}
+          onProfile={() => showLine(crossSection(selected))}
+          comparing={compareIds.includes(selected.id)}
+          compareFull={compareIds.length >= MAX_COMPARE}
+          onCompare={() => toggleCompare(selected.id)}
+        />
+      )}
+
+      {featPanel && feat.kind === "lieudit" && (
+        <LieuDitPanel
+          id={feat.id}
+          byId={byId}
+          collapsed={collapsed}
+          onClose={clearExtra}
+          onToggle={() => setCollapsed((c) => !c)}
+          onPickId={pickId}
+          onLoaded={onLieuDitLoaded}
+          onZoom={(b) => fly(b)}
+          onProfile={(d) => {
+            const [w, , ea] = d.bbox;
+            const [lon, lat] = d.center;
+            const half = Math.max((ea - w) / 2 + 0.008, 0.012);
+            showLine([
+              [lon - half, lat],
+              [lon + half, lat],
+            ]);
+          }}
+        />
+      )}
+      {featPanel && bx && feat.kind === "chateau" && bx.chateaux.find((c) => c.id === feat.id) && (
+        <ChateauPanel
+          ch={bx.chateaux.find((c) => c.id === feat.id)!}
+          bx={bx}
+          collapsed={collapsed}
+          onClose={clearExtra}
+          onToggle={() => setCollapsed((c) => !c)}
+          onPick={(k, id) => openFeature(k, id, true)}
+          onZoom={(c) => fly(ptBox(c))}
+          wines={<PlaceWinesSection place={`chateau:${feat.id}`} title="뀌베" onPickWine={pickWine} onPickProducer={pickProducer} />}
+        />
+      )}
+      {featPanel && bx && feat.kind === "bx" && bx.entries.find((x) => x.id === feat.id) && (
+        <BxPanel
+          e={bx.entries.find((x) => x.id === feat.id)!}
+          bx={bx}
+          collapsed={collapsed}
+          onClose={clearExtra}
+          onToggle={() => setCollapsed((c) => !c)}
+          onPick={(k, id) => openFeature(k, id, true)}
+          onZoom={() => fly(bx.entries.find((x) => x.id === feat.id)!.bbox)}
+          wines={<PlaceWinesSection place={`bx:${feat.id}`} title="이 AOC의 뀌베" onPickWine={pickWine} onPickProducer={pickProducer} />}
+        />
+      )}
+
+      {featPanel && feat.kind === "producer" && (
+        <ProducerPanel
+          id={feat.id}
+          collapsed={collapsed}
+          onClose={clearExtra}
+          onToggle={() => setCollapsed((c) => !c)}
+          onPickWine={pickWine}
+          onPickPlace={openPlace}
+          onHighlight={(places, at) => highlightPlaces(places, at ? [at] : [])}
+          onZoom={(c) => fly(ptBox(c))}
+        />
+      )}
+      {featPanel && feat.kind === "wine" && (
+        <WinePanel
+          id={feat.id}
+          collapsed={collapsed}
+          onClose={clearExtra}
+          onToggle={() => setCollapsed((c) => !c)}
+          onPickWine={pickWine}
+          onPickProducer={pickProducer}
+          onPickPlace={openPlace}
+          onLoaded={onWineLoaded}
+        />
+      )}
+
+      {story === "tour" && !selected && !feat && (
+        <TourCard stops={tour} index={tourIdx} onStep={stepTour} onOpen={pickId} onClose={closeStory} />
+      )}
+      {story === "history" && !selected && !feat && (
+        <HistoryBar events={history} index={histIdx} onStep={stepHistory} onClose={closeStory} />
+      )}
+
+      <Drawer open={drawer} onClose={closeDrawer} built={index?.built}>
+        <button
+          className="drawer-action"
+          onClick={() => {
+            setStats(true);
+            setDrawer(false);
+          }}
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
+            <path d="M2 16h14M4 13V8M8 13V4M12 13v-3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+          마을별 통계
+        </button>
+        {index ? (
+          <Sidebar
+            tree={tree}
+            selected={selected}
+            onPick={(e) => {
+              pick(e, true);
+              setDrawer(false);
+            }}
+          />
+        ) : (
+          <p className="muted">불러오는 중…</p>
+        )}
+      </Drawer>
+
+      <div className="bottom-left">
+        <LayerSwitcher
+          value={basemap}
+          onChange={setBasemap}
+          analysis={analysis}
+          onAnalysis={setAnalysis}
+          layers={layers}
+          onLayers={setLayers}
+          region={cfg}
+        />
+        <div className="legends">
+          {legendRows.map((row) => (
+            <ul key={row.name} className="legend" aria-label={`${row.name} 범례`}>
+              {legendRows.length > 1 && <li className="legend-title">{row.title}</li>}
+              {row.items.map(([c, l]) => (
+                <li key={l}>
+                  <span className={`swatch${row.round ? " round" : ""}`} style={{ background: c }} />
+                  {l}
+                </li>
+              ))}
+              {row.note && <li className="muted">{row.note}</li>}
+            </ul>
+          ))}
+        </div>
+      </div>
+
+      {profileShown && (
+        <ProfilePanel
+          profile={line ? profile : null}
+          loading={profileState.loading}
+          error={line ? profileState.error : null}
+          hint={drawing ? (draftStart ? "끝점을 누르세요. Esc로 취소" : "지도에서 시작점을 누르세요. 동서 방향으로 그으면 경사면 단면이 보입니다.") : null}
+          onClose={closeProfile}
+          onHover={setHoverD}
+          onPickId={pickId}
+        />
+      )}
+
+      {!profileShown && (
+        <ComparePanel
+          entries={compared}
+          open={compareOpen && compared.length > 0}
+          onOpen={() => setCompareOpen(true)}
+          onClose={() => setCompareOpen(false)}
+          onRemove={(id) => setCompareIds((ids) => ids.filter((x) => x !== id))}
+          onPickId={pickId}
+        />
+      )}
+
+      {stats && <StatsPanel tree={tree} onClose={() => setStats(false)} onPickId={pickId} />}
+
+      <HelpMenu
+        onTour={() => {
+          // the tour points at the chips, which only show with nothing selected
+          setSelectedId(null);
+          clearExtra();
+          setStory(null);
+          setDrawer(false);
+          setCoach(true);
+        }}
+      />
+      {coach && index && !selected && !feat && <Coach onClose={() => setCoach(false)} />}
+
+      {error && <div className="error">데이터를 불러오지 못했습니다: {error}</div>}
+    </div>
+  );
+}

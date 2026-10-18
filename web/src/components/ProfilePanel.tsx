@@ -1,0 +1,183 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Profile } from "../api";
+import { gradeColor, gradeLabel } from "../grades";
+
+interface Props {
+  profile: Profile | null;
+  loading: boolean;
+  error: string | null;
+  hint: string | null;
+  onClose: () => void;
+  onHover: (d: number | null) => void;
+  onPickId: (id: string) => void;
+}
+
+const M = { left: 46, right: 14, top: 14, bottom: 44 };
+const BAND = 16;
+
+const fmtD = (m: number) => (m >= 1000 ? `${(m / 1000).toFixed(m >= 10000 ? 0 : 1)} km` : `${Math.round(m)} m`);
+
+function niceStep(range: number, target: number) {
+  const raw = range / target;
+  const p = 10 ** Math.floor(Math.log10(raw));
+  return [1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => s >= raw) ?? raw;
+}
+
+/**
+ * Elevation profile along the drawn line, with the climat (and its grade)
+ * under each stretch as a band below: the slope's west-to-east story.
+ */
+export function ProfilePanel({ profile, loading, error, hint, onClose, onHover, onPickId }: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(640);
+  const [hoverX, setHoverX] = useState<number | null>(null);
+  useEffect(() => {
+    if (!box.current) return;
+    const ro = new ResizeObserver(([e]) => setW(Math.max(320, Math.round(e.contentRect.width))));
+    ro.observe(box.current);
+    return () => ro.disconnect();
+  }, []);
+  const h = 190;
+
+  const chart = useMemo(() => {
+    if (!profile || profile.points.length < 2) return null;
+    const pts = profile.points;
+    let lo = Infinity,
+      hi = -Infinity;
+    for (const p of pts) {
+      lo = Math.min(lo, p.elev);
+      hi = Math.max(hi, p.elev);
+    }
+    // a little headroom; at least 40 m of range so flat lines stay flat
+    const pad = Math.max(8, (hi - lo) * 0.12);
+    const y0 = Math.floor((lo - pad) / 10) * 10;
+    const y1 = Math.max(Math.ceil((hi + pad) / 10) * 10, y0 + 40);
+    const iw = w - M.left - M.right;
+    const ih = h - M.top - M.bottom;
+    const X = (d: number) => M.left + (d / profile.length) * iw;
+    const Y = (z: number) => M.top + ih - ((z - y0) / (y1 - y0)) * ih;
+    const line = pts.map((p, i) => `${i ? "L" : "M"}${X(p.d).toFixed(1)},${Y(p.elev).toFixed(1)}`).join("");
+    const area = `${line}L${X(pts[pts.length - 1].d).toFixed(1)},${M.top + ih}L${X(pts[0].d).toFixed(1)},${M.top + ih}Z`;
+    const ys = niceStep(y1 - y0, 3);
+    const yt: number[] = [];
+    for (let v = Math.ceil(y0 / ys) * ys; v <= y1; v += ys) yt.push(v);
+    const xs = niceStep(profile.length, Math.max(3, Math.floor(iw / 110)));
+    const xt: number[] = [];
+    for (let v = 0; v <= profile.length + 1e-6; v += xs) xt.push(v);
+    const first = pts[0].elev,
+      last = pts[pts.length - 1].elev;
+    const grade = (Math.atan(Math.abs(first - last) / profile.length) * 180) / Math.PI;
+    return { X, Y, line, area, yt, xt, lo, hi, ih, iw, grade, first, last };
+  }, [profile, w]);
+
+  const at = (x: number) => {
+    if (!profile || !chart) return null;
+    const d = Math.min(profile.length, Math.max(0, ((x - M.left) / chart.iw) * profile.length));
+    let best = profile.points[0];
+    for (const p of profile.points) if (Math.abs(p.d - d) < Math.abs(best.d - d)) best = p;
+    const seg = profile.segments.find((s) => d >= s.from && d <= s.to);
+    return { p: best, seg };
+  };
+  const hov = hoverX != null ? at(hoverX) : null;
+
+  const climats = profile ? profile.segments.filter((s) => s.id && s.grade !== "regional") : [];
+  const distinct = new Map(climats.map((s) => [s.id!, s]));
+
+  return (
+    <section className="profile" aria-label="단면도">
+      <header className="profile-head">
+        <h2>단면도</h2>
+        {chart && profile && (
+          <p className="muted">
+            {fmtD(profile.length)} · 고도 {Math.round(chart.lo)}–{Math.round(chart.hi)} m · 끝점 사이 평균 경사 {chart.grade.toFixed(1)}° · 클리마 {distinct.size}개
+          </p>
+        )}
+        <button className="icon-btn" onClick={onClose} aria-label="단면도 닫기">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
+            <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+          </svg>
+        </button>
+      </header>
+      <div className="profile-body" ref={box}>
+        {hint && !profile && <p className="profile-hint">{hint}</p>}
+        {loading && <p className="profile-hint">고도를 읽는 중…</p>}
+        {error && <p className="profile-hint error-text">{error}</p>}
+        {chart && profile && (
+          <svg
+            width={w}
+            height={h}
+            role="img"
+            aria-label={`고도 단면: ${Math.round(chart.first)} m에서 ${Math.round(chart.last)} m, 길이 ${fmtD(profile.length)}`}
+            onMouseMove={(e) => {
+              const x = e.clientX - e.currentTarget.getBoundingClientRect().left;
+              setHoverX(x);
+              onHover(at(x)?.p.d ?? null);
+            }}
+            onMouseLeave={() => {
+              setHoverX(null);
+              onHover(null);
+            }}
+          >
+            <defs>
+              <linearGradient id="pf-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#7a1631" stopOpacity="0.32" />
+                <stop offset="1" stopColor="#7a1631" stopOpacity="0.04" />
+              </linearGradient>
+            </defs>
+            {chart.yt.map((v) => (
+              <g key={v}>
+                <line x1={M.left} x2={w - M.right} y1={chart.Y(v)} y2={chart.Y(v)} className="pf-grid" />
+                <text x={M.left - 6} y={chart.Y(v) + 4} textAnchor="end" className="pf-tick">
+                  {v}
+                </text>
+              </g>
+            ))}
+            <text x={M.left - 6} y={M.top - 3} textAnchor="end" className="pf-tick">
+              m
+            </text>
+            <path d={chart.area} fill="url(#pf-fill)" />
+            <path d={chart.line} fill="none" stroke="#7a1631" strokeWidth="2" strokeLinejoin="round" />
+            {/* grade band */}
+            {profile.segments.map((s, i) => {
+              const x0 = chart.X(s.from),
+                x1 = chart.X(s.to);
+              const y = M.top + chart.ih + 6;
+              return (
+                <g key={i} className={s.id ? "pf-seg" : ""} onClick={() => s.id && onPickId(s.id)}>
+                  <rect x={x0} y={y} width={Math.max(0.5, x1 - x0)} height={BAND} fill={s.grade ? gradeColor[s.grade] : "transparent"} stroke={s.grade ? "rgba(255,255,255,.7)" : "none"} strokeWidth="0.5" />
+                  {s.name && x1 - x0 > 64 && (
+                    <text x={(x0 + x1) / 2} y={y + 11.5} textAnchor="middle" className={`pf-seg-label${s.grade === "regional" || s.grade === "village" ? " dark" : ""}`}>
+                      {s.name.length * 6 > x1 - x0 ? `${s.name.slice(0, Math.floor((x1 - x0) / 6.2) - 1)}…` : s.name}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+            {chart.xt.map((v) => (
+              <text key={v} x={chart.X(v)} y={h - 8} textAnchor="middle" className="pf-tick">
+                {fmtD(v)}
+              </text>
+            ))}
+            {hov && hoverX != null && (
+              <g pointerEvents="none">
+                <line x1={chart.X(hov.p.d)} x2={chart.X(hov.p.d)} y1={M.top} y2={M.top + chart.ih + 6 + BAND} className="pf-cursor" />
+                <circle cx={chart.X(hov.p.d)} cy={chart.Y(hov.p.elev)} r="4" fill="#ffd166" stroke="#1b1215" strokeWidth="1.5" />
+              </g>
+            )}
+          </svg>
+        )}
+        {hov && hoverX != null && chart && (
+          <div className="pf-tip" style={{ left: Math.min(Math.max(chart.X(hov.p.d), 80), w - 80) }}>
+            <b>{Math.round(hov.p.elev)} m</b> · {fmtD(hov.p.d)}
+            {hov.seg?.name && (
+              <span>
+                {" "}
+                · {hov.seg.name} <span className="muted">{gradeLabel[hov.seg.grade!]}</span>
+              </span>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

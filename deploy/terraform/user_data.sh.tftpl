@@ -1,0 +1,152 @@
+#!/bin/bash
+# First boot of the wine-map server (Amazon Linux 2023, arm64).
+# Layout under /srv/winemap:
+#   releases/<sha>/{server,web,content}   current -> releases/<sha>
+#   data/<version>/                        data/current -> data/<version>
+#   cache/ign/                             IGN tile cache (kept across deploys)
+set -euo pipefail
+
+dnf -y install dnf-automatic
+# security updates only, applied automatically
+sed -i 's/^upgrade_type.*/upgrade_type = security/; s/^apply_updates.*/apply_updates = yes/' /etc/dnf/automatic.conf
+systemctl enable --now dnf-automatic.timer
+
+id winemap >/dev/null 2>&1 || useradd --system --home-dir /srv/winemap --shell /sbin/nologin winemap
+install -d -o winemap -g winemap /srv/winemap /srv/winemap/releases /srv/winemap/data /srv/winemap/cache /srv/winemap/cache/ign /srv/winemap/contact
+
+cat > /etc/winemap.env <<'EOF'
+WINEMAP_BUCKET=${bucket}
+EOF
+
+cat > /etc/systemd/system/winemap.service <<'EOF'
+[Unit]
+Description=wine-map server
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/srv/winemap/current/server
+ConditionPathExists=/srv/winemap/data/current
+
+[Service]
+User=winemap
+Group=winemap
+WorkingDirectory=/srv/winemap
+ExecStart=/srv/winemap/current/server -addr 0.0.0.0:8090 -data /srv/winemap/data/current -web /srv/winemap/current/web -content /srv/winemap/current/content -ign-cache /srv/winemap/cache/ign -contact-dir /srv/winemap/contact
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/srv/winemap/cache /srv/winemap/contact
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# Contact-form messages: move the spool to S3 every minute (the server
+# writes each file atomically, half-written ones stay under .tmp/).
+cat > /etc/systemd/system/winemap-contact.service <<'EOF'
+[Unit]
+Description=move wine-map contact messages to S3
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/winemap.env
+ExecStart=/usr/bin/aws s3 mv --only-show-errors --recursive --exclude ".tmp/*" /srv/winemap/contact/ s3://$${WINEMAP_BUCKET}/contact/
+EOF
+
+cat > /etc/systemd/system/winemap-contact.timer <<'EOF'
+[Unit]
+Description=move wine-map contact messages to S3 every minute
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+
+[Install]
+WantedBy=timers.target
+EOF
+
+# winemap-deploy <sha>: install a release from S3, switch, health-check,
+# roll back to the previous release if the new one does not come up.
+cat > /usr/local/bin/winemap-deploy <<'EOF'
+#!/bin/bash
+set -euo pipefail
+. /etc/winemap.env
+sha="$1"
+[[ "$sha" =~ ^[0-9a-f]{7,40}$ ]] || { echo "bad release id: $sha" >&2; exit 2; }
+root=/srv/winemap
+dir="$root/releases/$sha"
+if [ ! -x "$dir/server" ]; then
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  aws s3 cp --only-show-errors "s3://$WINEMAP_BUCKET/releases/$sha.tar.gz" "$tmp/r.tgz"
+  mkdir -p "$tmp/x"
+  tar -xzf "$tmp/r.tgz" -C "$tmp/x"
+  chown -R root:root "$tmp/x"
+  mv -T "$tmp/x" "$dir"
+fi
+prev=$(readlink -f "$root/current" || true)
+touch "$dir" # newest by mtime, so the cleanup below never removes it
+ln -sfn "$dir" "$root/current.new" && mv -T "$root/current.new" "$root/current"
+systemctl enable winemap >/dev/null 2>&1 || true
+systemctl restart winemap
+if winemap-health; then
+  echo "deployed $sha"
+  # keep the 5 newest releases for rollback
+  ls -1dt "$root"/releases/*/ | tail -n +6 | xargs -r rm -rf
+  exit 0
+fi
+echo "health check failed for $sha" >&2
+journalctl -u winemap -n 30 --no-pager >&2 || true
+if [ -n "$prev" ] && [ "$prev" != "$dir" ] && [ -d "$prev" ]; then
+  ln -sfn "$prev" "$root/current.new" && mv -T "$root/current.new" "$root/current"
+  systemctl restart winemap
+  winemap-health && echo "rolled back to $(basename "$prev")" >&2
+fi
+exit 1
+EOF
+
+# winemap-data <version>: switch the pipeline data set (synced to S3 by
+# deploy/upload-data.sh), with the same health check and rollback.
+cat > /usr/local/bin/winemap-data <<'EOF'
+#!/bin/bash
+set -euo pipefail
+. /etc/winemap.env
+ver="$1"
+[[ "$ver" =~ ^[A-Za-z0-9._-]{1,64}$ ]] || { echo "bad data version: $ver" >&2; exit 2; }
+root=/srv/winemap/data
+aws s3 sync --only-show-errors --delete "s3://$WINEMAP_BUCKET/data/$ver/" "$root/$ver/"
+prev=$(readlink -f "$root/current" || true)
+ln -sfn "$root/$ver" "$root/current.new" && mv -T "$root/current.new" "$root/current"
+systemctl restart winemap || true
+if [ ! -e /srv/winemap/current ] || winemap-health; then
+  echo "data $ver active"
+  # keep the current and one previous data set (2.3 GB each)
+  for d in "$root"/*/; do
+    d=$${d%/}
+    [ -L "$d" ] && continue # current / current.new links
+    [ "$d" = "$root/$ver" ] || [ "$d" = "$prev" ] || rm -rf "$d"
+  done
+  exit 0
+fi
+echo "health check failed with data $ver" >&2
+if [ -n "$prev" ] && [ -d "$prev" ]; then
+  ln -sfn "$prev" "$root/current.new" && mv -T "$root/current.new" "$root/current"
+  systemctl restart winemap
+fi
+exit 1
+EOF
+
+cat > /usr/local/bin/winemap-health <<'EOF'
+#!/bin/bash
+for _ in $(seq 1 30); do
+  curl -fsS -o /dev/null --max-time 3 http://127.0.0.1:8090/api/climats && exit 0
+  sleep 2
+done
+exit 1
+EOF
+
+chmod 755 /usr/local/bin/winemap-deploy /usr/local/bin/winemap-data /usr/local/bin/winemap-health
+systemctl daemon-reload
+systemctl enable --now winemap-contact.timer

@@ -1,0 +1,1049 @@
+[
+  {
+    "id": "domaine-de-la-romanee-conti",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine de la Romanée-Conti",
+    "village": "Vosne-Romanée",
+    "site": "https://www.romanee-conti.fr/",
+    "sources": [
+      "https://www.romanee-conti.fr/fr/9-grand-crus"
+    ],
+    "accessed": "2026-10-17",
+    "address": "1 Place de l'Église, 21700 Vosne-Romanée",
+    "lonlat": [
+      4.95525,
+      47.161596
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://annuaire-entreprises.data.gouv.fr/entreprise/778269407 · Official site (https://www.romanee-conti.fr/fr/mentions) gives only '21700 Vosne-Romanée' with RCS Dijon D 778 269 407; street address taken from the SIRENE siège of SIREN 778269407 (registry fallback). BAN label: 1 Place de l’Eglise 21700 Vosne-Romanée.",
+    "wines": [
+      {
+        "id": "romanee-conti-echezeaux",
+        "name": "Échézeaux",
+        "colour": "rouge",
+        "appellation": "climat:echezeaux",
+        "source_url": "https://www.romanee-conti.fr/fr/9-grand-crus/2/echezeaux"
+      },
+      {
+        "id": "romanee-conti-grands-echezeaux",
+        "name": "Grands Échézeaux",
+        "colour": "rouge",
+        "appellation": "climat:grands-echezeaux",
+        "source_url": "https://www.romanee-conti.fr/fr/9-grand-crus/4/grands-echezeaux"
+      },
+      {
+        "id": "romanee-conti-richebourg",
+        "name": "Richebourg",
+        "colour": "rouge",
+        "appellation": "climat:richebourg",
+        "source_url": "https://www.romanee-conti.fr/fr/9-grand-crus/6/richebourg"
+      },
+      {
+        "id": "romanee-conti-romanee-st-vivant",
+        "name": "Romanée-St-Vivant",
+        "colour": "rouge",
+        "appellation": "climat:romanee-saint-vivant",
+        "source_url": "https://www.romanee-conti.fr/fr/9-grand-crus/8/romanee-st-vivant"
+      },
+      {
+        "id": "romanee-conti-romanee-conti",
+        "name": "Romanée-Conti",
+        "colour": "rouge",
+        "appellation": "climat:romanee-conti",
+        "source_url": "https://www.romanee-conti.fr/fr/9-grand-crus/7/romanee-conti"
+      },
+      {
+        "id": "romanee-conti-la-tache",
+        "name": "La Tâche",
+        "colour": "rouge",
+        "appellation": "climat:la-tache",
+        "source_url": "https://www.romanee-conti.fr/fr/9-grand-crus/5/la-tache"
+      },
+      {
+        "id": "romanee-conti-corton",
+        "name": "Corton",
+        "colour": "rouge",
+        "appellation": "climat:corton",
+        "vineyards": [
+          "climat:corton-le-clos-du-roi",
+          "climat:corton-les-bressandes",
+          "climat:corton-les-renardes"
+        ],
+        "source_url": "https://www.romanee-conti.fr/fr/9-grand-crus/1/corton",
+        "note": "Farmed (fermage) from Domaine Prince Florent de Mérode since 2008; climats stated on page."
+      },
+      {
+        "id": "romanee-conti-corton-charlemagne",
+        "name": "Corton-Charlemagne",
+        "colour": "blanc",
+        "appellation": "climat:corton-charlemagne",
+        "source_url": "https://www.romanee-conti.fr/fr/9-grand-crus/9/corton-charlemagne",
+        "note": "Held en métayage since Nov 2018; first harvest 2019."
+      },
+      {
+        "id": "romanee-conti-montrachet",
+        "name": "Montrachet",
+        "colour": "blanc",
+        "appellation": "climat:montrachet",
+        "source_url": "https://www.romanee-conti.fr/fr/9-grand-crus/3/montrachet"
+      }
+    ]
+  },
+  {
+    "id": "domaine-armand-rousseau",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Armand Rousseau",
+    "village": "Gevrey-Chambertin",
+    "site": "https://www.domaine-rousseau.com/",
+    "sources": [
+      "https://www.domaine-rousseau.com/",
+      "https://www.domaine-rousseau.com/js/app.min.61352e92.js"
+    ],
+    "accessed": "2026-10-17",
+    "address": "1 Rue de l'Aumônerie, 21220 Gevrey-Chambertin",
+    "lonlat": [
+      4.964597,
+      47.226245
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domaine-rousseau.com/ · BAN label: 1 Rue de l'Aumonerie 21220 Gevrey-Chambertin.",
+    "wines": [
+      {
+        "id": "armand-rousseau-gevrey-chambertin-cuvee-clos-du-chateau-monopole",
+        "name": "Gevrey-Chambertin Cuvée Clos du Chateau - Monopole",
+        "colour": "rouge",
+        "appellation": "climat:gevrey-chambertin",
+        "monopole": true,
+        "source_url": "https://www.domaine-rousseau.com/",
+        "note": "Village-level clos; no climat_index entry."
+      },
+      {
+        "id": "armand-rousseau-gevrey-chambertin-village",
+        "name": "Gevrey-Chambertin Village",
+        "colour": "rouge",
+        "appellation": "climat:gevrey-chambertin",
+        "source_url": "https://www.domaine-rousseau.com/",
+        "note": "components not published"
+      },
+      {
+        "id": "armand-rousseau-gevrey-chambertin-1er-cru-lavaux-saint-jacques",
+        "name": "Gevrey Chambertin 1er Cru Lavaux-Saint-Jacques",
+        "colour": "rouge",
+        "appellation": "climat:gevrey-chambertin-premier-cru-lavaut-saint-jacques",
+        "source_url": "https://www.domaine-rousseau.com/",
+        "note": "Index spelling 'Lavaut'."
+      },
+      {
+        "id": "armand-rousseau-gevrey-chambertin-1er-cru-les-cazetiers",
+        "name": "Gevrey Chambertin 1er Cru Les Cazetiers",
+        "colour": "rouge",
+        "appellation": "climat:gevrey-chambertin-premier-cru-les-cazetiers",
+        "source_url": "https://www.domaine-rousseau.com/"
+      },
+      {
+        "id": "armand-rousseau-charmes-chambertin-grand-cru",
+        "name": "Charmes-Chambertin Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:charmes-chambertin",
+        "vineyards": [
+          "climat:charmes-chambertin",
+          "climat:mazoyeres-chambertin"
+        ],
+        "source_url": "https://www.domaine-rousseau.com/",
+        "note": "Site: two Charmes parcels plus one Mazoyères parcel, sold as Charmes-Chambertin."
+      },
+      {
+        "id": "armand-rousseau-mazy-chambertin-grand-cru",
+        "name": "Mazy-Chambertin Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:mazis-chambertin",
+        "source_url": "https://www.domaine-rousseau.com/"
+      },
+      {
+        "id": "armand-rousseau-clos-de-la-roche-grand-cru",
+        "name": "Clos de la Roche Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:clos-de-la-roche",
+        "source_url": "https://www.domaine-rousseau.com/"
+      },
+      {
+        "id": "armand-rousseau-ruchottes-chambertin-grand-cru-clos-des-ruchottes-monopole",
+        "name": "Ruchottes-Chambertin Grand Cru - Clos des Ruchottes - Monopole",
+        "colour": "rouge",
+        "appellation": "climat:ruchottes-chambertin",
+        "monopole": true,
+        "source_url": "https://www.domaine-rousseau.com/"
+      },
+      {
+        "id": "armand-rousseau-gevrey-chambertin-1er-cru-clos-saint-jacques",
+        "name": "Gevrey Chambertin 1er Cru Clos Saint-Jacques",
+        "colour": "rouge",
+        "appellation": "climat:gevrey-chambertin-premier-cru-clos-saint-jacques",
+        "source_url": "https://www.domaine-rousseau.com/"
+      },
+      {
+        "id": "armand-rousseau-chambertin-clos-de-beze-grand-cru",
+        "name": "Chambertin Clos de Bèze Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:chambertin-clos-de-beze",
+        "source_url": "https://www.domaine-rousseau.com/"
+      },
+      {
+        "id": "armand-rousseau-chambertin-grand-cru",
+        "name": "Chambertin Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:chambertin",
+        "source_url": "https://www.domaine-rousseau.com/"
+      }
+    ]
+  },
+  {
+    "id": "domaine-georges-roumier",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Georges Roumier",
+    "village": "Chambolle-Musigny",
+    "site": "https://www.roumier.com/",
+    "sources": [
+      "https://www.roumier.com/fr_FR/les-vins"
+    ],
+    "accessed": "2026-10-17",
+    "address": "Rue de Vergy, 21220 Chambolle-Musigny",
+    "lonlat": [
+      4.950042,
+      47.184817
+    ],
+    "coord_src": "ban-street",
+    "coord_evidence": "https://www.roumier.com/fr_FR/mentions-legales · Official site gives no house number. SIRENE siège of 'DOMAINE G ROUMIER ET SES FILS' (SIREN 778173427) is 4 rue de Vergy; not used (official-first rule), point is street-level. BAN label: Rue de Vergy 21220 Chambolle-Musigny.",
+    "wines": [
+      {
+        "id": "georges-roumier-charmes-chambertin-grand-cru",
+        "name": "Charmes-Chambertin Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:charmes-chambertin",
+        "source_url": "https://www.roumier.com/fr_FR/vin/charmes-chambertin-grand-cru"
+      },
+      {
+        "id": "georges-roumier-chambolle-musigny-1er-cru-les-amoureuses",
+        "name": "Chambolle-Musigny 1er Cru « Les Amoureuses »",
+        "colour": "rouge",
+        "appellation": "climat:chambolle-musigny-premier-cru-les-amoureuses",
+        "source_url": "https://www.roumier.com/fr_FR/vin/chambolle-musigny-1er-cru-les-amoureuses"
+      },
+      {
+        "id": "georges-roumier-chambolle-musigny-les-combottes-premier-cru",
+        "name": "Chambolle-Musigny \"Les Combottes\" Premier Cru",
+        "colour": "rouge",
+        "appellation": "climat:chambolle-musigny-premier-cru-les-combottes",
+        "source_url": "https://www.roumier.com/fr_FR/vin/chambolle-musigny-les-combottes",
+        "note": "Index also has 'aux-combottes'; chose 'les-combottes' per label."
+      },
+      {
+        "id": "georges-roumier-bourgogne",
+        "name": "Bourgogne",
+        "colour": "rouge",
+        "appellation": "climat:bourgogne",
+        "source_url": "https://www.roumier.com/fr_FR/vin/bourgogne",
+        "note": "Two parcels below the Chambolle-Musigny AOC; components not published."
+      },
+      {
+        "id": "georges-roumier-morey-saint-denis-clos-de-la-bussiere-premier-cru",
+        "name": "Morey-Saint-Denis « Clos de La Bussière » Premier Cru",
+        "colour": "rouge",
+        "appellation": "climat:morey-saint-denis-premier-cru-la-bussiere",
+        "monopole": true,
+        "source_url": "https://www.roumier.com/fr_FR/vin/morey-saint-denis-clos-de-la-bussiere",
+        "note": "Index entry named 'La Bussière'."
+      },
+      {
+        "id": "georges-roumier-chambolle-musigny",
+        "name": "Chambolle-Musigny",
+        "colour": "rouge",
+        "appellation": "climat:chambolle-musigny",
+        "source_url": "https://www.roumier.com/fr_FR/vin/chambolle-musigny",
+        "note": "components not published (site: numerous parcels)"
+      },
+      {
+        "id": "georges-roumier-chambolle-musigny-les-cras-premier-cru",
+        "name": "Chambolle-Musigny « Les Cras » Premier Cru",
+        "colour": "rouge",
+        "appellation": "climat:chambolle-musigny-premier-cru-les-cras",
+        "source_url": "https://www.roumier.com/fr_FR/vin/chambolle-musigny-1er-cru-les-cras",
+        "note": "Wine list says 'Régional' but wine page says Premier Cru."
+      },
+      {
+        "id": "georges-roumier-corton-charlemagne-grand-cru",
+        "name": "Corton-Charlemagne Grand Cru",
+        "colour": "blanc",
+        "appellation": "climat:corton-charlemagne",
+        "source_url": "https://www.roumier.com/fr_FR/vin/corton-charlemagne"
+      },
+      {
+        "id": "georges-roumier-ruchottes-chambertin-grand-cru",
+        "name": "Ruchottes-Chambertin Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:ruchottes-chambertin",
+        "source_url": "https://www.roumier.com/fr_FR/vin/ruchottes-chambertin"
+      },
+      {
+        "id": "georges-roumier-musigny-grand-cru",
+        "name": "Musigny Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:musigny",
+        "source_url": "https://www.roumier.com/fr_FR/vin/musigny"
+      },
+      {
+        "id": "georges-roumier-bonnes-mares-grand-cru",
+        "name": "Bonnes-Mares Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:bonnes-mares",
+        "source_url": "https://www.roumier.com/fr_FR/vin/bonnes-mares"
+      }
+    ]
+  },
+  {
+    "id": "domaine-leflaive",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Leflaive",
+    "village": "Puligny-Montrachet",
+    "site": "https://www.leflaive.fr/",
+    "sources": [
+      "https://www.leflaive.fr/fr_FR/l-alchimie-des-millesimes",
+      "https://www.leflaive.fr/fr_FR/la-famille-des-vins-leflaive"
+    ],
+    "accessed": "2026-10-17",
+    "address": "Place Pasquier de la Fontaine, 21190 Puligny-Montrachet",
+    "lonlat": [
+      4.753239,
+      46.944795
+    ],
+    "coord_src": "ban-street",
+    "coord_evidence": "https://www.leflaive.fr/fr_FR/mentions-legales · Official site spells 'Pasquier'; BAN and SIRENE (SIREN 778245316) use 'Place du Paquier de la Fontaine' - same place. No house number; street-level point, BAN score lower due to spelling. BAN label: Place du Paquier de la Fontaine 21190 Puligny-Montrachet.",
+    "wines": [
+      {
+        "id": "leflaive-chevalier-montrachet",
+        "name": "Chevalier-Montrachet",
+        "colour": "blanc",
+        "appellation": "climat:chevalier-montrachet",
+        "source_url": "https://www.leflaive.fr/fr_FR/l-alchimie-des-millesimes"
+      },
+      {
+        "id": "leflaive-batard-montrachet",
+        "name": "Bâtard-Montrachet",
+        "colour": "blanc",
+        "appellation": "climat:batard-montrachet",
+        "source_url": "https://www.leflaive.fr/fr_FR/l-alchimie-des-millesimes"
+      },
+      {
+        "id": "leflaive-bienvenues-batard-montrachet",
+        "name": "Bienvenues Bâtard-Montrachet",
+        "colour": "blanc",
+        "appellation": "climat:bienvenues-batard-montrachet",
+        "source_url": "https://www.leflaive.fr/fr_FR/l-alchimie-des-millesimes"
+      },
+      {
+        "id": "leflaive-montrachet",
+        "name": "Montrachet",
+        "colour": "blanc",
+        "appellation": "climat:montrachet",
+        "source_url": "https://www.leflaive.fr/fr_FR/l-alchimie-des-millesimes"
+      },
+      {
+        "id": "leflaive-puligny-montrachet-1er-cru-les-pucelles",
+        "name": "Puligny-Montrachet 1er Cru Les Pucelles",
+        "colour": "blanc",
+        "appellation": "climat:puligny-montrachet-premier-cru-les-pucelles",
+        "source_url": "https://www.leflaive.fr/fr_FR/l-alchimie-des-millesimes"
+      },
+      {
+        "id": "leflaive-puligny-montrachet-1er-cru-les-combettes",
+        "name": "Puligny-Montrachet 1er Cru Les Combettes",
+        "colour": "blanc",
+        "appellation": "climat:puligny-montrachet-premier-cru-les-combettes",
+        "source_url": "https://www.leflaive.fr/fr_FR/l-alchimie-des-millesimes"
+      },
+      {
+        "id": "leflaive-puligny-montrachet-1er-cru-les-folatieres",
+        "name": "Puligny-Montrachet 1er Cru Les Folatières",
+        "colour": "blanc",
+        "appellation": "climat:puligny-montrachet-premier-cru-les-folatieres",
+        "source_url": "https://www.leflaive.fr/fr_FR/l-alchimie-des-millesimes"
+      },
+      {
+        "id": "leflaive-puligny-montrachet-1er-cru-clavoillon",
+        "name": "Puligny-Montrachet 1er Cru Clavoillon",
+        "colour": "blanc",
+        "appellation": "climat:puligny-montrachet-premier-cru",
+        "source_url": "https://www.leflaive.fr/fr_FR/l-alchimie-des-millesimes",
+        "note": "No Clavoillon entry in climat_index."
+      },
+      {
+        "id": "leflaive-meursault-1er-cru-sous-le-dos-d-ane",
+        "name": "Meursault 1er Cru Sous le Dos d'Âne",
+        "colour": "blanc",
+        "appellation": "climat:meursault-premier-cru-sous-le-dos-d-ane",
+        "source_url": "https://www.leflaive.fr/fr_FR/l-alchimie-des-millesimes"
+      },
+      {
+        "id": "leflaive-chassagne-montrachet-1er-cru-la-maltroie",
+        "name": "Chassagne-Montrachet 1er Cru La Maltroie",
+        "colour": "blanc",
+        "appellation": "climat:chassagne-montrachet-premier-cru-la-maltroie",
+        "source_url": "https://www.leflaive.fr/fr_FR/la-famille-des-vins-leflaive",
+        "note": "Named in family-of-wines prose, absent from the wine dropdown list; colour not stated."
+      },
+      {
+        "id": "leflaive-puligny-montrachet",
+        "name": "Puligny-Montrachet",
+        "colour": "blanc",
+        "appellation": "climat:puligny-montrachet",
+        "source_url": "https://www.leflaive.fr/fr_FR/l-alchimie-des-millesimes",
+        "note": "components not published"
+      },
+      {
+        "id": "leflaive-bourgogne-blanc",
+        "name": "Bourgogne blanc",
+        "colour": "blanc",
+        "appellation": "climat:bourgogne",
+        "source_url": "https://www.leflaive.fr/fr_FR/l-alchimie-des-millesimes",
+        "note": "components not published"
+      }
+    ]
+  },
+  {
+    "id": "domaine-meo-camuzet",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Méo-Camuzet",
+    "village": "Vosne-Romanée",
+    "site": "https://www.meo-camuzet.com/",
+    "sources": [
+      "https://www.meo-camuzet.com/en/the-wines"
+    ],
+    "accessed": "2026-10-17",
+    "address": "11 rue des Grands Crus, 21700 Vosne-Romanée",
+    "lonlat": [
+      4.953044,
+      47.160337
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.meo-camuzet.com/fr/mentions-legales · BAN label: 11 Rue des Grands Crus 21700 Vosne-Romanée.",
+    "wines": [
+      {
+        "id": "meo-camuzet-richebourg",
+        "name": "Richebourg",
+        "colour": "rouge",
+        "appellation": "climat:richebourg",
+        "source_url": "https://www.meo-camuzet.com/en/the-wines/1/richebourg",
+        "note": "Plots in lieux-dits 'les Verroilles' and 'les Richebourg' (both within Richebourg AOC)."
+      },
+      {
+        "id": "meo-camuzet-clos-de-vougeot",
+        "name": "Clos de Vougeot",
+        "colour": "rouge",
+        "appellation": "climat:clos-de-vougeot",
+        "source_url": "https://www.meo-camuzet.com/en/the-wines/2/clos-de-vougeot",
+        "note": "Site: 'nearly 3 hectares' in one piece (approximate; not recorded)."
+      },
+      {
+        "id": "meo-camuzet-corton-clos-rognet",
+        "name": "Corton Clos Rognet",
+        "colour": "rouge",
+        "appellation": "climat:corton-le-rognet-et-corton",
+        "source_url": "https://www.meo-camuzet.com/en/the-wines/3/corton-clos-rognet",
+        "note": "Clos Rognet mapped to climat 'Le Rognet et Corton' (Ladoix-Serrigny); verify."
+      },
+      {
+        "id": "meo-camuzet-corton-les-perrieres",
+        "name": "Corton Les Perrières",
+        "colour": "rouge",
+        "appellation": "climat:corton-les-perrieres",
+        "source_url": "https://www.meo-camuzet.com/en/the-wines/4/corton-les-perrieres"
+      },
+      {
+        "id": "meo-camuzet-corton-la-vigne-au-saint",
+        "name": "Corton La Vigne au Saint",
+        "colour": "rouge",
+        "appellation": "climat:corton-la-vigne-au-saint",
+        "source_url": "https://www.meo-camuzet.com/en/the-wines/5/corton-la-vigne-au-saint"
+      },
+      {
+        "id": "meo-camuzet-echezeaux",
+        "name": "Échezeaux",
+        "colour": "rouge",
+        "appellation": "climat:echezeaux",
+        "source_url": "https://www.meo-camuzet.com/en/the-wines/6/echezeaux",
+        "note": "Plot in 'les Rouges du Bas'."
+      },
+      {
+        "id": "meo-camuzet-vosne-romanee-aux-brulees",
+        "name": "Vosne-Romanée aux Brûlées",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee-premier-cru-aux-brulees",
+        "source_url": "https://www.meo-camuzet.com/en/the-wines/7/vosne-romanee-aux-brulees"
+      },
+      {
+        "id": "meo-camuzet-vosne-romanee-au-cros-parantoux",
+        "name": "Vosne-Romanée au Cros Parantoux",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee-premier-cru-cros-parantoux",
+        "source_url": "https://www.meo-camuzet.com/en/the-wines/8/vosne-romanee-au-cros-parantoux"
+      },
+      {
+        "id": "meo-camuzet-vosne-romanee-les-chaumes",
+        "name": "Vosne-Romanée les Chaumes",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee-premier-cru-les-chaumes",
+        "source_url": "https://www.meo-camuzet.com/en/the-wines/9/vosne-romanee-les-chaumes"
+      },
+      {
+        "id": "meo-camuzet-nuits-saint-georges-aux-boudots",
+        "name": "Nuits-Saint-Georges aux Boudots",
+        "colour": "rouge",
+        "appellation": "climat:nuits-saint-georges-premier-cru-aux-boudots",
+        "source_url": "https://www.meo-camuzet.com/en/the-wines/10/nuits-saint-georges-aux-boudots"
+      },
+      {
+        "id": "meo-camuzet-nuits-saint-georges-aux-murgers",
+        "name": "Nuits-Saint-Georges aux Murgers",
+        "colour": "rouge",
+        "appellation": "climat:nuits-saint-georges-premier-cru-aux-murgers",
+        "source_url": "https://www.meo-camuzet.com/en/the-wines/11/nuits-saint-georges-aux-murgers"
+      },
+      {
+        "id": "meo-camuzet-clos-saint-philibert",
+        "name": "Clos Saint-Philibert",
+        "colour": "blanc",
+        "source_url": "https://www.meo-camuzet.com/en/the-wines/17/clos-saint-philibert",
+        "note": "White; Flagey-Échezeaux territory near Échezeaux; no index entry."
+      },
+      {
+        "id": "meo-camuzet-vosne-romanee",
+        "name": "Vosne-Romanée",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee",
+        "vineyards": [
+          "lieudit:ld-21714-les-barreaux"
+        ],
+        "source_url": "https://www.meo-camuzet.com/en/the-wines/18/vosne-romanee",
+        "note": "Village lieux-dits stated by site; not in climat_index."
+      }
+    ]
+  },
+  {
+    "id": "domaine-joseph-drouhin",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Joseph Drouhin",
+    "village": "Beaune",
+    "site": "https://www.drouhin.com/",
+    "sources": [
+      "https://www.drouhin.com/fr_FR/presentation/au-coeur-du-domaine",
+      "https://www.drouhin.com/fr_FR/carte-des-vins/nuits"
+    ],
+    "accessed": "2026-10-17",
+    "address": "7 rue d'Enfer, 21200 Beaune",
+    "lonlat": [
+      4.836466,
+      47.023463
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.drouhin.com/fr_FR/contact · Address from the site's schema.org PostalAddress (streetAddress/postalCode/addressLocality). BAN label: 7 Rue d'Enfer 21200 Beaune.",
+    "wines": [
+      {
+        "id": "joseph-drouhin-beaune-premier-cru-clos-des-mouches-blanc",
+        "name": "Beaune Premier Cru Clos des Mouches blanc",
+        "colour": "blanc",
+        "appellation": "climat:beaune-premier-cru-le-clos-des-mouches",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-clos-des-mouches-premier-cru-blanc/2024"
+      },
+      {
+        "id": "joseph-drouhin-beaune-premier-cru-clos-des-mouches-rouge",
+        "name": "Beaune Premier Cru Clos des Mouches rouge",
+        "colour": "rouge",
+        "appellation": "climat:beaune-premier-cru-le-clos-des-mouches",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-clos-des-mouches-premier-cru-rouge/2024"
+      },
+      {
+        "id": "joseph-drouhin-beaune-premier-cru-epenotes",
+        "name": "Beaune Premier Cru Epenotes",
+        "colour": "rouge",
+        "appellation": "climat:beaune-premier-cru-les-epenotes",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-premier-cru-epenotes/2015"
+      },
+      {
+        "id": "joseph-drouhin-beaune-premier-cru-greves",
+        "name": "Beaune Premier Cru Grèves",
+        "colour": "rouge",
+        "appellation": "climat:beaune-premier-cru-les-greves",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-premier-cru-greves/2023"
+      },
+      {
+        "id": "joseph-drouhin-beaune-premier-cru-sizies",
+        "name": "Beaune Premier Cru Sizies",
+        "colour": "rouge",
+        "appellation": "climat:beaune-premier-cru-les-sizies",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/beaune-premier-cru-sizies/2023"
+      },
+      {
+        "id": "joseph-drouhin-bonnes-mares-grand-cru",
+        "name": "Bonnes Mares Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:bonnes-mares",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/bonnes-mares-grand-cru/2023"
+      },
+      {
+        "id": "joseph-drouhin-chablis-grand-cru-bougros",
+        "name": "Chablis Grand Cru Bougros",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-bougros",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-grand-cru-bougros/2023"
+      },
+      {
+        "id": "joseph-drouhin-chablis-grand-cru-les-clos",
+        "name": "Chablis Grand Cru Les Clos",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-les-clos",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-grand-cru-les-clos/2023"
+      },
+      {
+        "id": "joseph-drouhin-chablis-grand-cru-vaudesir",
+        "name": "Chablis Grand Cru Vaudésir",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-vaudesir",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-grand-cru-vaudesir/2024"
+      },
+      {
+        "id": "joseph-drouhin-chablis-premier-cru-montmains",
+        "name": "Chablis Premier Cru Montmains",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-montmains",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-premier-cru-montmains/2023"
+      },
+      {
+        "id": "joseph-drouhin-chablis-premier-cru-secher",
+        "name": "Chablis Premier Cru Sécher",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-vaillons",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-premier-cru-secher/2019",
+        "note": "Sécher는 Vaillons에 속한 클리마"
+      },
+      {
+        "id": "joseph-drouhin-chablis-reserve-de-vaudon",
+        "name": "Chablis Réserve de Vaudon",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/chablis-r%C3%A9serve-de-vaudon/2023",
+        "note": "components not published"
+      },
+      {
+        "id": "joseph-drouhin-chambolle-musigny-premier-cru-amoureuses",
+        "name": "Chambolle-Musigny Premier Cru Amoureuses",
+        "colour": "rouge",
+        "appellation": "climat:chambolle-musigny-premier-cru-les-amoureuses",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/chambolle-musigny-premier-cru-amoureuses/2023"
+      },
+      {
+        "id": "joseph-drouhin-chambolle-musigny-premier-cru-baudes",
+        "name": "Chambolle-Musigny Premier Cru Baudes",
+        "colour": "rouge",
+        "appellation": "climat:chambolle-musigny-premier-cru-les-baudes",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/chambolle-musigny-premier-cru-baudes/2023"
+      },
+      {
+        "id": "joseph-drouhin-corton-bressandes-grand-cru",
+        "name": "Corton-Bressandes Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:corton-les-bressandes",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/corton-bressandes-grand-cru/2017"
+      },
+      {
+        "id": "joseph-drouhin-corton-charlemagne-grand-cru-domaine",
+        "name": "Corton-Charlemagne Grand Cru Domaine",
+        "colour": "blanc",
+        "appellation": "climat:corton-charlemagne",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/corton-charlemagne-grand-cru-domaine/2023"
+      },
+      {
+        "id": "joseph-drouhin-echezeaux-grand-cru",
+        "name": "Echezeaux Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:echezeaux",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/echezeaux-grand-cru/2022"
+      },
+      {
+        "id": "joseph-drouhin-grands-echezeaux-grand-cru",
+        "name": "Grands-Echezeaux Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:grands-echezeaux",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/grands-echezeaux-grand-cru/2023"
+      },
+      {
+        "id": "joseph-drouhin-griotte-chambertin-grand-cru",
+        "name": "Griotte-Chambertin Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:griotte-chambertin",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/griotte-chambertin-grand-cru/2023"
+      },
+      {
+        "id": "joseph-drouhin-meursault-en-luraule",
+        "name": "Meursault En Luraule",
+        "colour": "blanc",
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-en-luraule"
+        ],
+        "source_url": "https://www.drouhin.com/fr_FR/vin/meursault-en-luraule/2023",
+        "note": "Village lieu-dit; no index entry."
+      },
+      {
+        "id": "joseph-drouhin-musigny-grand-cru",
+        "name": "Musigny Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:musigny",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/musigny-grand-cru/2023"
+      },
+      {
+        "id": "joseph-drouhin-nuits-saint-georges-premier-cru-proces",
+        "name": "Nuits-Saint-Georges Premier Cru Procès",
+        "colour": "rouge",
+        "appellation": "climat:nuits-saint-georges-premier-cru-les-proces",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/nuits-saint-georges-premier-cru-proces/2023"
+      },
+      {
+        "id": "joseph-drouhin-pommard-premier-cru-chanlins-bas",
+        "name": "Pommard Premier Cru Chanlins-Bas",
+        "colour": "rouge",
+        "appellation": "climat:pommard-premier-cru-les-chanlins-bas",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/pommard-premier-cru-chanlins-bas/2023"
+      },
+      {
+        "id": "joseph-drouhin-savigny-les-beaune-clos-des-godeaux",
+        "name": "Savigny-les-Beaune Clos des Godeaux",
+        "colour": "rouge",
+        "appellation": "climat:savigny-les-beaune",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/savigny-les-beaune-clos-des-godeaux/2023",
+        "note": "Village-level clos (no '1er Cru' in name); not matched to 1er Cru 'Petits Godeaux'."
+      },
+      {
+        "id": "joseph-drouhin-volnay-premier-cru-clos-des-chenes-propriete",
+        "name": "Volnay Premier Cru Clos des Chênes Propriété",
+        "colour": "rouge",
+        "appellation": "climat:volnay-premier-cru-clos-des-chenes",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/volnay-premier-cru-clos-des-chenes-propri%C3%A9t%C3%A9/2023"
+      },
+      {
+        "id": "joseph-drouhin-vosne-romanee-premier-cru-petits-monts",
+        "name": "Vosne-Romanée Premier Cru Petits Monts",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee-premier-cru-les-petis-monts",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/vosne-romanee-premier-cru-petits-monts/2024",
+        "note": "Index id has typo 'petis'."
+      },
+      {
+        "id": "joseph-drouhin-vougeot-premier-cru-petits-vougeots",
+        "name": "Vougeot Premier Cru Petits Vougeots",
+        "colour": "rouge",
+        "appellation": "climat:vougeot-premier-cru-les-petits-vougeots",
+        "source_url": "https://www.drouhin.com/fr_FR/vin/vougeot-premier-cru-les-petits-vougeots/2023"
+      }
+    ]
+  },
+  {
+    "id": "domaine-bonneau-du-martray",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Bonneau du Martray",
+    "village": "Pernand-Vergelesses",
+    "site": "https://www.bonneaudumartray.com/",
+    "sources": [
+      "https://www.bonneaudumartray.com/fr/vins",
+      "https://www.bonneaudumartray.com/fr/un-site/6/la-colline-de-corton"
+    ],
+    "accessed": "2026-10-17",
+    "address": "2 Rue de Frétille, 21420 Pernand-Vergelesses",
+    "lonlat": [
+      4.852449,
+      47.079928
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.bonneaudumartray.com/fr/mentions-legales · BAN label: 2 Rue de Fretille 21420 Pernand-Vergelesses.",
+    "wines": [
+      {
+        "id": "bonneau-du-martray-corton-grand-cru",
+        "name": "Corton Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:corton",
+        "source_url": "https://www.bonneaudumartray.com/fr/corton",
+        "note": "Specific Corton climat not stated on fetched pages."
+      },
+      {
+        "id": "bonneau-du-martray-corton-charlemagne-grand-cru",
+        "name": "Corton-Charlemagne Grand Cru",
+        "colour": "blanc",
+        "appellation": "climat:corton-charlemagne",
+        "source_url": "https://www.bonneaudumartray.com/fr/corton-charlemagne"
+      }
+    ]
+  },
+  {
+    "id": "domaine-du-comte-liger-belair",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine du Comte Liger-Belair",
+    "village": "Vosne-Romanée",
+    "site": "https://www.liger-belair.fr/",
+    "sources": [
+      "https://www.liger-belair.fr/nos-climats/"
+    ],
+    "accessed": "2026-10-17",
+    "address": "Château de Vosne-Romanée, 21700 Vosne-Romanée",
+    "lonlat": null,
+    "coord_src": null,
+    "coord_evidence": "미확인: 공식 주소가 건물 이름(Château de Vosne-Romanée)뿐이고 BAN 결과(Rue du Château, 점수 0.51)와 사이트 운영 법인 등록 주소(10 rue Sainte-Barbe)가 달라 쓰지 않음",
+    "wines": [
+      {
+        "id": "comte-liger-belair-la-romanee-grand-cru-monopole",
+        "name": "La Romanée Grand Cru, Monopole",
+        "colour": "rouge",
+        "appellation": "climat:la-romanee",
+        "monopole": true,
+        "source_url": "https://www.liger-belair.fr/nos-climats/"
+      },
+      {
+        "id": "comte-liger-belair-echezeaux-grand-cru",
+        "name": "Echezeaux, Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:echezeaux",
+        "source_url": "https://www.liger-belair.fr/nos-climats/",
+        "note": "Sub-plots incl. 0.3299 ha in 'Cruots ou Vigne Blanche'; all within Échezeaux AOC."
+      },
+      {
+        "id": "comte-liger-belair-clos-de-vougeot-grand-cru",
+        "name": "Clos de Vougeot, Grand Cru",
+        "colour": "rouge",
+        "appellation": "climat:clos-de-vougeot",
+        "source_url": "https://www.liger-belair.fr/nos-climats/"
+      },
+      {
+        "id": "comte-liger-belair-vosne-romanee-1er-cru-aux-reignots",
+        "name": "Vosne-Romanée 1er Cru « Aux Reignots »",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee-premier-cru-aux-raignots",
+        "source_url": "https://www.liger-belair.fr/nos-climats/"
+      },
+      {
+        "id": "comte-liger-belair-vosne-romanee-1er-cru-les-petits-monts",
+        "name": "Vosne-Romanée 1er Cru « Les Petits Monts »",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee-premier-cru-les-petis-monts",
+        "source_url": "https://www.liger-belair.fr/nos-climats/"
+      },
+      {
+        "id": "comte-liger-belair-vosne-romanee-1er-cru-aux-brulees",
+        "name": "Vosne-Romanée 1er Cru « Aux Brûlées »",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee-premier-cru-aux-brulees",
+        "source_url": "https://www.liger-belair.fr/nos-climats/"
+      },
+      {
+        "id": "comte-liger-belair-vosne-romanee-1er-cru-les-suchots",
+        "name": "Vosne-Romanée 1er Cru « Les Suchots »",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee-premier-cru-les-suchots",
+        "source_url": "https://www.liger-belair.fr/nos-climats/"
+      },
+      {
+        "id": "comte-liger-belair-vosne-romanee-1er-cru-les-chaumes",
+        "name": "Vosne-Romanée 1er Cru « Les Chaumes »",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee-premier-cru-les-chaumes",
+        "source_url": "https://www.liger-belair.fr/nos-climats/"
+      },
+      {
+        "id": "comte-liger-belair-vosne-romanee-clos-du-chateau-monopole",
+        "name": "Vosne-Romanée « Clos du Château » Monopole",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee",
+        "monopole": true,
+        "source_url": "https://www.liger-belair.fr/nos-climats/",
+        "note": "Village-level clos; no index entry."
+      },
+      {
+        "id": "comte-liger-belair-vosne-romanee-la-colombiere",
+        "name": "Vosne-Romanée « La Colombière »",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee",
+        "vineyards": [
+          "lieudit:ld-21714-la-colombiere"
+        ],
+        "source_url": "https://www.liger-belair.fr/nos-climats/",
+        "note": "Village lieu-dit; no index entry."
+      },
+      {
+        "id": "comte-liger-belair-vosne-romanee",
+        "name": "Vosne-Romanée",
+        "colour": "rouge",
+        "appellation": "climat:vosne-romanee",
+        "source_url": "https://www.liger-belair.fr/nos-climats/",
+        "note": "About ten lieux-dits on 11 parcels; components not published by name."
+      },
+      {
+        "id": "comte-liger-belair-nuits-saint-georges-1er-cru-aux-cras",
+        "name": "Nuits-Saint-Georges 1er Cru « Aux Cras »",
+        "colour": "rouge",
+        "appellation": "climat:nuits-saint-georges-premier-cru-aux-cras",
+        "source_url": "https://www.liger-belair.fr/nos-climats/"
+      },
+      {
+        "id": "comte-liger-belair-nuits-saint-georges-aux-lavieres",
+        "name": "Nuits-Saint-Georges « Aux Lavières »",
+        "colour": "rouge",
+        "appellation": "climat:nuits-saint-georges",
+        "vineyards": [
+          "lieudit:ld-21464-aux-lavieres"
+        ],
+        "source_url": "https://www.liger-belair.fr/nos-climats/",
+        "note": "Village lieu-dit; no index entry."
+      },
+      {
+        "id": "comte-liger-belair-nuits-saint-georges-1er-cru-clos-des-grandes-vignes-monopole",
+        "name": "Nuits-Saint-Georges 1er Cru « Clos des Grandes Vignes » Monopole",
+        "colour": "rouge",
+        "appellation": "climat:nuits-saint-georges-premier-cru-clos-des-grandes-vignes",
+        "monopole": true,
+        "source_url": "https://www.liger-belair.fr/nos-climats/",
+        "note": "Site: 1.8753 ha Pinot noir + 0.3200 ha Chardonnay; recorded as rouge only."
+      }
+    ]
+  },
+  {
+    "id": "clos-de-tart",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Clos de Tart",
+    "village": "Morey-Saint-Denis",
+    "site": "https://www.clos-de-tart.com/",
+    "sources": [
+      "https://www.clos-de-tart.com/fr/les-vins",
+      "https://www.clos-de-tart.com/fr/une-situation-unique"
+    ],
+    "accessed": "2026-10-17",
+    "address": "7 route des Grands Crus, 21220 Morey-Saint-Denis",
+    "lonlat": [
+      4.961708,
+      47.195785
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.clos-de-tart.com/fr/contact · BAN label: 7 Route des Grands Crûs 21220 Morey-Saint-Denis.",
+    "wines": [
+      {
+        "id": "clos-de-tart-clos-de-tart-grand-cru-monopole",
+        "name": "Clos de Tart Grand Cru Monopole",
+        "colour": "rouge",
+        "appellation": "climat:clos-de-tart",
+        "monopole": true,
+        "source_url": "https://www.clos-de-tart.com/fr/les-vins/1/clos-de-tart",
+        "note": "7.53 ha = whole clos ('Une situation unique' page)."
+      },
+      {
+        "id": "clos-de-tart-la-forge-de-tart-premier-cru",
+        "name": "La Forge de Tart Premier Cru",
+        "colour": "rouge",
+        "appellation": "climat:morey-saint-denis-premier-cru",
+        "source_url": "https://www.clos-de-tart.com/fr/les-vins/2/la-forge-de-tart",
+        "note": "Mostly the domaine's young vines; components not published."
+      },
+      {
+        "id": "clos-de-tart-morey-saint-denis",
+        "name": "Morey-Saint-Denis",
+        "colour": "rouge",
+        "appellation": "climat:morey-saint-denis",
+        "source_url": "https://www.clos-de-tart.com/fr/les-vins/3/morey-saint-denis",
+        "note": "components not published"
+      }
+    ]
+  },
+  {
+    "id": "domaine-ponsot",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Ponsot",
+    "village": "Morey-Saint-Denis",
+    "site": "https://domaine-ponsot.com/",
+    "sources": [
+      "https://domaine-ponsot.com/nos-vins/"
+    ],
+    "accessed": "2026-10-17",
+    "address": "21 rue de la Montagne, 21220 Morey-Saint-Denis",
+    "lonlat": [
+      4.958273,
+      47.200686
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://domaine-ponsot.com/mentions-legales/ · BAN label: 21 Rue de la Montagne 21220 Morey-Saint-Denis.",
+    "wines": [
+      {
+        "id": "ponsot-chapelle-chambertin",
+        "name": "Chapelle-Chambertin",
+        "colour": "rouge",
+        "appellation": "climat:chapelle-chambertin",
+        "source_url": "https://domaine-ponsot.com/produit/chapelle-chambertin/"
+      },
+      {
+        "id": "ponsot-clos-de-la-roche",
+        "name": "Clos de la Roche",
+        "colour": "rouge",
+        "appellation": "climat:clos-de-la-roche",
+        "source_url": "https://domaine-ponsot.com/produit/clos-de-roche/"
+      },
+      {
+        "id": "ponsot-morey-saint-denis-1er-cru-cuvee-des-alouettes",
+        "name": "Morey-Saint-Denis 1er Cru Cuvée des Alouettes",
+        "colour": "rouge",
+        "appellation": "climat:morey-saint-denis-premier-cru-monts-luisants",
+        "source_url": "https://domaine-ponsot.com/produit/morey-saint-denis-alouettes/",
+        "note": "Page: 'Climat : Monts-Luisants'. Label name inferred from URL slug; verify."
+      },
+      {
+        "id": "ponsot-morey-saint-denis-premier-cru-clos-des-monts-luisants-monopole",
+        "name": "Morey-Saint-Denis premier cru Clos des Monts-Luisants Monopole",
+        "colour": "blanc",
+        "appellation": "climat:morey-saint-denis-premier-cru-monts-luisants",
+        "monopole": true,
+        "source_url": "https://domaine-ponsot.com/produit/morey-saint-denis-monts-luisants/",
+        "note": "100% Aligoté white."
+      },
+      {
+        "id": "ponsot-gevrey-chambertin-cuvee-de-l-abeille",
+        "name": "Gevrey-Chambertin Cuvée de l'Abeille",
+        "colour": "rouge",
+        "appellation": "climat:gevrey-chambertin",
+        "vineyards": [
+          "lieudit:ld-21295-les-epointures"
+        ],
+        "source_url": "https://domaine-ponsot.com/produit/gevrey-chambertin/",
+        "note": "Lieu-dit Les Epointures (village); no index entry."
+      },
+      {
+        "id": "ponsot-morey-saint-denis",
+        "name": "Morey-Saint-Denis",
+        "colour": "rouge",
+        "appellation": "climat:morey-saint-denis",
+        "source_url": "https://domaine-ponsot.com/produit/morey-saint-denis/",
+        "note": "Page: 'Climat : Monts-Luisants' (village-classified part)."
+      },
+      {
+        "id": "ponsot-bourgogne",
+        "name": "Bourgogne",
+        "colour": "rouge",
+        "appellation": "climat:bourgogne",
+        "source_url": "https://domaine-ponsot.com/produit/bourgogne/",
+        "note": "Declassified young vines from Morey and Gevrey; components not published."
+      }
+    ]
+  }
+]
