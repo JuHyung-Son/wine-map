@@ -3,8 +3,8 @@
   "scope": "2차 자료에 정리된 MICHELIN Grape 선정 177곳(0은 Selected). 선정 명단 전원 등록. 전체 와인 카탈로그의 완전성은 미검증.",
   "counts": {
     "burgundy": {
-      "producers": 109,
-      "wines": 1524,
+      "producers": 114,
+      "wines": 1650,
       "selected_producers": 94,
       "selected_without_wines": 0
     },
@@ -1571,9 +1571,11 @@
       "grapes": 1,
       "source_url": "https://www.weekendwine.com/blogs/decanter-diaries/2026-michelin-grapes-complete-burgundy-producer-rankings",
       "source_type": "secondary",
-      "wine_count": 27,
-      "linked_wine_count": 27,
-      "catalogue_status": "partial"
+      "wine_count": 29,
+      "linked_wine_count": 29,
+      "catalogue_status": "partial",
+      "coverage_updated": "2026-10-19",
+      "coverage_update_source": "docs/four-appellation-wines-2026-10-19.json"
     },
     {
       "producer_id": "louis-jadot",
@@ -2299,5 +2301,6 @@
       "beaujolais_boundary_not_loaded": 13,
       "vin_de_france_or_vintage_dependent": 8
     }
-  }
+  },
+  "coverage_updated": "2026-10-19"
 }

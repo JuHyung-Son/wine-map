@@ -1172,5 +1172,20 @@
    }
   ],
   "doubt": null
+ },
+ {
+  "climat_id": "corton-clos-des-meix",
+  "monopole": true,
+  "owner": "Domaine Comte Senard",
+  "owners_count": 1,
+  "owners_note": "생산자 공식 설명에서 모노폴 확인.",
+  "sources": [
+   {
+    "url": "https://domainesenard.com/vin/corton-grand-cru-monopole-clos-des-meix/",
+    "type": "domaine",
+    "accessed": "2026-10-19"
+   }
+  ],
+  "doubt": null
  }
 ]

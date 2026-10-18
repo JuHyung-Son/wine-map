@@ -1,0 +1,191 @@
+{
+  "date": "2026-10-19",
+  "branch": "codex/content-coverage",
+  "scope": [
+    "Irancy",
+    "Saint-Bris",
+    "Vézelay",
+    "Côte de Beaune"
+  ],
+  "selection": "공식 카탈로그에서 원산지·생산자·와인 이름을 확인한 수록 예시. 인기·최고 품질 순위나 전체 카탈로그 수집 완료를 뜻하지 않는다.",
+  "added_producers": [
+    "domaine-felix",
+    "domaine-la-croix-montjoie"
+  ],
+  "added_wines": [
+    {
+      "producer_id": "domaine-felix",
+      "id": "domaine-felix-irancy-la-grande-cote-est",
+      "name": "Irancy La Grande Côte Est",
+      "ko": "이랑시 라 그랑드 코트 에스트",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "appellation": "climat:irancy",
+      "source_url": "https://domaine-felix.com/public/vins-rouges.php?bouteille=irancy_la_grande_cote_est",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-felix",
+      "id": "domaine-felix-irancy-cuvee-saint-fereol",
+      "name": "Irancy Cuvée Saint-Féréol",
+      "ko": "이랑시 뀌베 생 페레올",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "appellation": "climat:irancy",
+      "source_url": "https://domaine-felix.com/public/vins-rouges.php?bouteille=irancy_cuvee_saint-fereol",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-felix",
+      "id": "domaine-felix-irancy-palotte",
+      "name": "Irancy Palotte",
+      "ko": "이랑시 팔로트",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir",
+        "César"
+      ],
+      "appellation": "climat:irancy",
+      "source_url": "https://domaine-felix.com/public/vins-rouges.php?bouteille=irancy_palotte",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-felix",
+      "id": "domaine-felix-saint-bris",
+      "name": "Saint-Bris",
+      "ko": "생 브리",
+      "colour": "blanc",
+      "grapes": [
+        "Sauvignon Blanc"
+      ],
+      "appellation": "climat:saint-bris",
+      "source_url": "https://domaine-felix.com/public/vins-blancs.php?bouteille=saint-bris",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-felix",
+      "id": "domaine-felix-saint-bris-cuvee-sainte-claire",
+      "name": "Saint-Bris Cuvée Sainte Claire",
+      "ko": "생 브리 뀌베 생트 클레르",
+      "colour": "blanc",
+      "grapes": [
+        "Sauvignon Blanc"
+      ],
+      "appellation": "climat:saint-bris",
+      "source_url": "https://domaine-felix.com/public/vins-blancs.php?bouteille=saint-bris_cuvee_sainte_claire",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-la-croix-montjoie",
+      "id": "domaine-la-croix-montjoie-vezelay-limpatiente",
+      "name": "Vézelay L’Impatiente",
+      "ko": "베즐레 랭파시앙트",
+      "colour": "blanc",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "appellation": "climat:vezelay",
+      "source_url": "https://www.lacroixmontjoie.com/en/nos-vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-la-croix-montjoie",
+      "id": "domaine-la-croix-montjoie-vezelay-lelegante",
+      "name": "Vézelay L’Elégante",
+      "ko": "베즐레 렐레강트",
+      "colour": "blanc",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "appellation": "climat:vezelay",
+      "source_url": "https://www.lacroixmontjoie.com/en/nos-vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-la-croix-montjoie",
+      "id": "domaine-la-croix-montjoie-vezelay-la-voluptueuse",
+      "name": "Vézelay La Voluptueuse",
+      "ko": "베즐레 라 볼륍튀외즈",
+      "colour": "blanc",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "appellation": "climat:vezelay",
+      "source_url": "https://www.lacroixmontjoie.com/en/nos-vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-la-croix-montjoie",
+      "id": "domaine-la-croix-montjoie-vezelay-en-merlutte",
+      "name": "Vézelay En Merlutte",
+      "ko": "베즐레 앙 메를뤼트",
+      "colour": "blanc",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "appellation": "climat:vezelay",
+      "source_url": "https://www.lacroixmontjoie.com/en/nos-vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-joseph-drouhin",
+      "id": "domaine-joseph-drouhin-cote-de-beaune-rouge",
+      "name": "Côte de Beaune Rouge",
+      "ko": "코트 드 본 루주",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "appellation": "climat:cote-de-beaune",
+      "source_url": "https://www.drouhin.com/fr_FR/products/cote-de-beaune-rouge-rouge-2021",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-joseph-drouhin",
+      "id": "domaine-joseph-drouhin-cote-de-beaune-blanc",
+      "name": "Côte de Beaune Blanc",
+      "ko": "코트 드 본 블랑",
+      "colour": "blanc",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "appellation": "climat:cote-de-beaune",
+      "source_url": "https://www.drouhin.com/fr_FR/products/cote-de-beaune-blanc-blanc-2018",
+      "source_type": "official"
+    }
+  ],
+  "evidence_notes": [
+    "Félix 개별 페이지에서 Irancy 3종과 Saint-Bris 2종의 원산지·품종을 확인. 색상은 공식 레드/화이트 분류로 확인. Palotte의 César를 다른 Irancy 와인에 일반화하지 않음.",
+    "La Croix Montjoie 공식 목록에서 Vézelay 4종 확인. 생산자의 원산지 설명에서 화이트 Chardonnay 확인. L’Impatiente 공식 판매 페이지에서도 AOC·색상·품종 교차 확인. 나머지 3종은 개별 빈티지 기술자료가 아닌 원산지의 명확한 특성으로 색상·품종을 보완.",
+    "Joseph Drouhin 공식 2018 화이트·2021 레드 페이지에서 와인 존재·원산지·품종 확인. 빈티지별 숙성·구성 비율은 등록하지 않고 최신 재고·판매 여부도 주장하지 않음. Côte de Beaune-Villages 및 Clos des Mouches와 별도 연결."
+  ],
+  "limits": [
+    "좌표·소유 필지·monopole·구체적 빈티지 관계는 추정하지 않음.",
+    "나파 변경 및 배포 없음."
+  ],
+  "before": {
+    "producers": 297,
+    "wines": 2873
+  },
+  "after": {
+    "producers": 299,
+    "wines": 2884
+  },
+  "validation": {
+    "server_tests": "go test ./internal/server passed after roster count update",
+    "server_vet": "go vet ./internal/server passed",
+    "web_tests": "47 passed; 1 generated-canopy-data test skipped because canopy grids are absent",
+    "web_build": "passed",
+    "wine_and_appellation_api": "15 passed",
+    "search_api": "4 passed",
+    "bilingual_desktop_mobile_browser": "60 passed, no page errors or API errors",
+    "existing_content": "existing wine records and translations preserved",
+    "napa": "no Napa files or worktree changed",
+    "deployment": "not performed",
+    "commit_push": "not performed"
+  }
+}

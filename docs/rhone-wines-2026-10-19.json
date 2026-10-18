@@ -1,0 +1,457 @@
+{
+  "date": "2026-10-19",
+  "scope": "기존 론 미연결 23개 명칭에 대표 와인 1개씩 추가. 나파 및 배포 제외.",
+  "method": "생산자 공식 상품·기술자료 및 Saint-Gervais 생산자 단체 자료의 원산지와 와인명을 확인. 빈티지·용량 변형은 합치고 품종 비율과 미확인 좌표·소유관계는 추가하지 않음.",
+  "before_unlinked": [
+    {
+      "id": "rh-1348",
+      "name": "Côtes du Rhône Villages Chusclan",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-2527",
+      "name": "Côtes du Rhône Villages Gadagne",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-1708",
+      "name": "Côtes du Rhône Villages Massif d'Uchaux",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-2863",
+      "name": "Côtes du Rhône Villages Nyons",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-1710",
+      "name": "Côtes du Rhône Villages Puyméras",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-1351",
+      "name": "Côtes du Rhône Villages Roaix",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-1352",
+      "name": "Côtes du Rhône Villages Rochegude",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-1353",
+      "name": "Côtes du Rhône Villages Rousset-les-Vignes",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-1354",
+      "name": "Côtes du Rhône Villages Sablet",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-2841",
+      "name": "Côtes du Rhône Villages Saint-Andéol",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-1355",
+      "name": "Côtes du Rhône Villages Saint-Gervais",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-1356",
+      "name": "Côtes du Rhône Villages Saint-Maurice",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-1357",
+      "name": "Côtes du Rhône Villages Saint-Pantaléon-les-Vignes",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-2826",
+      "name": "Côtes du Rhône Villages Sainte-Cécile",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-1358",
+      "name": "Côtes du Rhône Villages Séguret",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-2827",
+      "name": "Côtes du Rhône Villages Suze-la-Rousse",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-2828",
+      "name": "Côtes du Rhône Villages Vaison-la-Romaine",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-1359",
+      "name": "Côtes du Rhône Villages Valréas",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-cotesdurhonevillagesvisan",
+      "name": "Côtes du Rhône Villages Visan",
+      "category": "named-villages"
+    },
+    {
+      "id": "rh-1374",
+      "name": "Côtes du Vivarais",
+      "category": "other"
+    },
+    {
+      "id": "rh-1349",
+      "name": "Laudun",
+      "category": "cru"
+    },
+    {
+      "id": "rh-ducheduzes",
+      "name": "Duché d'Uzès",
+      "category": "other"
+    },
+    {
+      "id": "rh-1403",
+      "name": "Rasteau",
+      "category": "sweet"
+    }
+  ],
+  "after_unlinked": [],
+  "added_producers": 16,
+  "added_wines": [
+    {
+      "producer": "chateau-dorsan",
+      "id": "chateau-dorsan-chusclan",
+      "name": "Chusclan",
+      "ko": "쉬스클랑",
+      "colour": "rouge",
+      "grapes": [
+        "Grenache",
+        "Syrah",
+        "Carignan"
+      ],
+      "appellation": "rh:rh-1348",
+      "source_url": "https://www.chateau-orsan.com/en/vins/our-wines/chusclan/",
+      "source_type": "official"
+    },
+    {
+      "producer": "chateau-de-fontsegugne",
+      "id": "chateau-de-fontsegugne-gadagne",
+      "name": "Gadagne",
+      "ko": "가다뉴",
+      "colour": "rouge",
+      "grapes": [
+        "Grenache",
+        "Syrah"
+      ],
+      "appellation": "rh:rh-2527",
+      "source_url": "https://www.fontsegugne.com/nos-vins",
+      "source_type": "official"
+    },
+    {
+      "producer": "domaine-la-cabotte",
+      "id": "domaine-la-cabotte-garance",
+      "name": "Garance",
+      "ko": "가랑스",
+      "colour": "rouge",
+      "grapes": [],
+      "appellation": "rh:rh-1708",
+      "source_url": "https://www.cabotte.com/wp-content/uploads/2022/02/Fiche-Technique-Vin-Domaine-La-Cabotte-GARANCE-Rouge-2019.pdf",
+      "source_type": "official"
+    },
+    {
+      "producer": "vignolis",
+      "id": "vignolis-exuberance",
+      "name": "Exubérance",
+      "ko": "엑쥐베랑스",
+      "colour": "rouge",
+      "grapes": [
+        "Syrah",
+        "Grenache"
+      ],
+      "appellation": "rh:rh-2863",
+      "source_url": "https://www.vignolis.fr/fr/catalogue/f1-4-nos-vins/f2-41-cdr-villages-nyons-et-cru-aoc/id-22-cotes-du-rhone-villages-nyons-exuberance-rouge-75-cl-carton-de-6-bouteilles",
+      "source_type": "official"
+    },
+    {
+      "producer": "cave-la-comtadine",
+      "id": "cave-la-comtadine-domaine-jas-de-pierre-puymeras",
+      "name": "Domaine Jas de Pierre Puyméras",
+      "ko": "도멘 자 드 피에르 퓌메라",
+      "colour": "rouge",
+      "grapes": [
+        "Grenache",
+        "Syrah",
+        "Carignan"
+      ],
+      "appellation": "rh:rh-1710",
+      "source_url": "https://cavelacomtadine.com/wp-content/uploads/2021/05/DOMAINE-JAS-DE-PIERRE.pdf",
+      "source_type": "official"
+    },
+    {
+      "producer": "terroir-daronton",
+      "id": "terroir-daronton-roaix-rouge",
+      "name": "Roaix Rouge",
+      "ko": "로에 루즈",
+      "colour": "rouge",
+      "grapes": [],
+      "appellation": "rh:rh-1351",
+      "source_url": "https://www.terroirdaronton.fr/nos-vins/les-villages/",
+      "source_type": "official"
+    },
+    {
+      "producer": "terroir-daronton",
+      "id": "terroir-daronton-sablet-rouge",
+      "name": "Sablet Rouge",
+      "ko": "사블레 루즈",
+      "colour": "rouge",
+      "grapes": [
+        "Grenache",
+        "Syrah",
+        "Mourvèdre"
+      ],
+      "appellation": "rh:rh-1354",
+      "source_url": "https://www.terroirdaronton.fr/nos-vins/les-villages/",
+      "source_type": "official"
+    },
+    {
+      "producer": "terroir-daronton",
+      "id": "terroir-daronton-seguret-rouge",
+      "name": "Séguret Rouge",
+      "ko": "세귀레 루즈",
+      "colour": "rouge",
+      "grapes": [],
+      "appellation": "rh:rh-1358",
+      "source_url": "https://www.terroirdaronton.fr/nos-vins/les-villages/",
+      "source_type": "official"
+    },
+    {
+      "producer": "terroir-daronton",
+      "id": "terroir-daronton-vaison-la-romaine-rouge",
+      "name": "Vaison-la-Romaine Rouge",
+      "ko": "베종 라 로멘 루즈",
+      "colour": "rouge",
+      "grapes": [
+        "Grenache",
+        "Syrah"
+      ],
+      "appellation": "rh:rh-2828",
+      "source_url": "https://www.terroirdaronton.fr/nos-vins/les-villages/",
+      "source_type": "official"
+    },
+    {
+      "producer": "terroir-daronton",
+      "id": "terroir-daronton-visan-rouge",
+      "name": "Visan Rouge",
+      "ko": "비장 루즈",
+      "colour": "rouge",
+      "grapes": [],
+      "appellation": "rh:rh-cotesdurhonevillagesvisan",
+      "source_url": "https://www.terroirdaronton.fr/nos-vins/les-villages/",
+      "source_type": "official"
+    },
+    {
+      "producer": "domaine-de-la-chesnay",
+      "id": "domaine-de-la-chesnay-rochegude",
+      "name": "Rochegude",
+      "ko": "로슈귀드",
+      "colour": "rouge",
+      "grapes": [
+        "Grenache",
+        "Syrah",
+        "Carignan"
+      ],
+      "appellation": "rh:rh-1352",
+      "source_url": "https://www.domainedelachesnay.com/cuvees",
+      "source_type": "official"
+    },
+    {
+      "producer": "les-vignerons-de-valleon",
+      "id": "les-vignerons-de-valleon-tethys",
+      "name": "Téthys",
+      "ko": "테티스",
+      "colour": "rouge",
+      "grapes": [
+        "Grenache",
+        "Syrah"
+      ],
+      "appellation": "rh:rh-1353",
+      "source_url": "https://www.valleon.fr/cuvees-reserve/tethys-rousset-les-vignes-2024-cotes-du-rhone-villages_17.htm",
+      "source_type": "official"
+    },
+    {
+      "producer": "les-vignerons-de-valleon",
+      "id": "les-vignerons-de-valleon-cella-sancti",
+      "name": "Cella Sancti",
+      "ko": "첼라 상크티",
+      "colour": "rouge",
+      "grapes": [
+        "Grenache",
+        "Syrah"
+      ],
+      "appellation": "rh:rh-1357",
+      "source_url": "https://www.valleon.fr/cuvees-reserve/st-pantaleon-les-vignes-reserve-cotes-du-rhone-villages-2024-cuvee-cella-sancti_43.htm",
+      "source_type": "official"
+    },
+    {
+      "producer": "domaine-saladin",
+      "id": "domaine-saladin-fan-de-lune",
+      "name": "Fan dé Lune",
+      "ko": "팡 드 뤼느",
+      "colour": "rouge",
+      "grapes": [],
+      "appellation": "rh:rh-2841",
+      "source_url": "https://www.domaine-saladin.com/en/home/",
+      "source_type": "official"
+    },
+    {
+      "producer": "domaine-sainte-anne",
+      "id": "domaine-sainte-anne-les-rouvieres",
+      "name": "Les Rouvières",
+      "ko": "레 루비에르",
+      "colour": "rouge",
+      "grapes": [
+        "Grenache",
+        "Syrah",
+        "Mourvèdre"
+      ],
+      "appellation": "rh:rh-1355",
+      "source_url": "https://www.vinsdesaintgervais.com/domaine-sainte-anne",
+      "source_type": "official"
+    },
+    {
+      "producer": "cave-de-saint-maurice",
+      "id": "cave-de-saint-maurice-le-marquis-de-la-charce",
+      "name": "Le Marquis de la Charce",
+      "ko": "르 마르키 드 라 샤르스",
+      "colour": "rouge",
+      "grapes": [
+        "Syrah",
+        "Grenache"
+      ],
+      "appellation": "rh:rh-1356",
+      "source_url": "https://cavesaintmaurice.fr/cuvees-domaines-chateaux/",
+      "source_type": "official"
+    },
+    {
+      "producer": "domaine-les-grands-bois",
+      "id": "domaine-les-grands-bois-philippine",
+      "name": "Philippine",
+      "ko": "필리핀",
+      "colour": "rouge",
+      "grapes": [
+        "Grenache",
+        "Syrah"
+      ],
+      "appellation": "rh:rh-2826",
+      "source_url": "https://grands-bois.com/nos-vins/",
+      "source_type": "official"
+    },
+    {
+      "producer": "domaine-des-gravennes",
+      "id": "domaine-des-gravennes-terre-dhistoire",
+      "name": "Terre d’Histoire",
+      "ko": "테르 디스토아르",
+      "colour": "rouge",
+      "grapes": [
+        "Grenache",
+        "Syrah"
+      ],
+      "appellation": "rh:rh-2827",
+      "source_url": "https://www.domainedesgravennes.com/les-cuvees/terre-dhistoire/",
+      "source_type": "official"
+    },
+    {
+      "producer": "clos-bellane",
+      "id": "clos-bellane-rouge",
+      "name": "Clos Bellane Rouge",
+      "ko": "클로 벨란 루즈",
+      "colour": "rouge",
+      "grapes": [],
+      "appellation": "rh:rh-1359",
+      "source_url": "https://domainesdumont.com/nos-vins-clos-bellane/",
+      "source_type": "official"
+    },
+    {
+      "producer": "domaine-de-cousignac",
+      "id": "domaine-de-cousignac-parcelle-nord-rouge",
+      "name": "Parcelle Nord Rouge",
+      "ko": "파르셀 노르 루즈",
+      "colour": "rouge",
+      "grapes": [],
+      "appellation": "rh:rh-1374",
+      "source_url": "https://domainedecousignac.fr/les-vins/",
+      "source_type": "official"
+    },
+    {
+      "producer": "m-chapoutier",
+      "id": "m-chapoutier-laudun-joseph-viola-blanc",
+      "name": "Laudun — Joseph Viola & Michel Chapoutier",
+      "ko": "로덩 — 조제프 비올라 & 미셸 샤푸티에",
+      "colour": "blanc",
+      "grapes": [
+        "Grenache Blanc",
+        "Roussanne",
+        "Viognier"
+      ],
+      "appellation": "rh:rh-1349",
+      "source_url": "https://www.chapoutier.com/fr/boutique/laudun/2024/82",
+      "source_type": "official"
+    },
+    {
+      "producer": "m-chapoutier",
+      "id": "m-chapoutier-soledre-rouge",
+      "name": "Solèdre — Mathilde Chapoutier Sélection",
+      "ko": "솔레드르 — 마틸드 샤푸티에 셀렉시옹",
+      "colour": "rouge",
+      "grapes": [
+        "Syrah",
+        "Grenache"
+      ],
+      "appellation": "rh:rh-ducheduzes",
+      "source_url": "https://www.chapoutier.com/fr/boutique/soledre/2025/564",
+      "source_type": "official"
+    },
+    {
+      "producer": "domaine-du-trapadis",
+      "id": "domaine-du-trapadis-rasteau-vdn-grenat",
+      "name": "Rasteau Vin Doux Naturel Grenat",
+      "ko": "라스토 뱅 두 나튀렐 그르나",
+      "colour": "rouge",
+      "grapes": [
+        "Grenache Noir",
+        "Carignan"
+      ],
+      "appellation": "rh:rh-1403",
+      "source_url": "https://www.domainedutrapadis.com/wp-content/uploads/2026/03/VDN-2024-1.pdf",
+      "source_type": "official",
+      "style": "sweet"
+    }
+  ],
+  "decisions": [
+    "Laudun은 2024 공식 상품으로 확인. 이전 Villages 빈티지를 새 cru로 일괄 재분류하지 않음.",
+    "Rasteau rh-1403은 Vin Doux Naturel Grenat만 연결하고 sweet 스타일로 드라이 Rasteau와 구별. PDF 파일명과 본문 빈티지가 달라 빈티지는 기록하지 않음.",
+    "선택적 품종 정보가 없는 와인은 빈 배열 유지. 주소로 AOC를 추정하지 않음.",
+    "기존 보류 항목은 그대로 유지."
+  ],
+  "validation": {
+    "server_tests": "go test ./internal/server 통과 (신규 23개 와인 API 및 원산지 역연결 포함)",
+    "server_vet": "go vet ./internal/server 통과",
+    "web_build": "npm run build 통과",
+    "web_tests": "47 통과, 1 skip (기존 canopy grid 미생성)",
+    "browser": "23개 와인 + 23개 AOC, 한/영 × 데스크톱/모바일 = 184개 통과. page/API 오류 0",
+    "search": "신규 23개 와인 검색 통과",
+    "preservation": "기존 2884개 와인 객체 동일, 기존 생산자는 Chapoutier 2개 추가 외 동일",
+    "coverage": "대상 23개 AOC와 신규 와인 원산지 집합 일치, 미연결 0",
+    "limitations": [
+      "운영 미검증·배포 없음",
+      "품종 미확인 항목은 빈 배열. 좌표·빈티지·소유관계 신규 수집 안 함",
+      "기존 보류 유지",
+      "커밋·push 없음"
+    ],
+    "test_harness_correction": "최초 테스트는 Rhône 상세 API에 와인 목록이 있다고 가정하여 실패. 실제 공통 /api/wines?place= API 및 와인 패널 AOC 클릭 경로로 수정 후 전체 통과. 제품 코드는 변경하지 않음."
+  }
+}

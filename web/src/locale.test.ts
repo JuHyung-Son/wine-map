@@ -23,7 +23,7 @@ describe("languages", () => {
   });
   it("covers all current Korean stories, provenance notes and owner caveats", () => {
     setLocale("en");
-    const keys=new Set(["text_ko", "title_ko", "year_label", "note", "owners_note"]);
+    const keys=new Set(["text_ko", "title_ko", "year_label", "note", "owners_note", "doubt"]);
     function check(value: unknown, field = "") {
       if (Array.isArray(value)) value.forEach(v => check(v, field));
       else if (value && typeof value === "object") Object.entries(value).forEach(([k, v]) => check(v, k));

@@ -95,7 +95,8 @@ func (s *Server) Search(q string, limit int) []Result {
 			out = s.searchKoTypo(koFold(q))
 		}
 	} else {
-		nq := normalize(q)
+		words, cru := stripCru(foldWords(q))
+		nq := strings.Join(words, " ")
 		if nq == "" {
 			return []Result{}
 		}
@@ -104,6 +105,22 @@ func (s *Server) Search(q string, limit int) []Result {
 		out = append(out, s.searchWines(nq, "")...)
 		if len(out) == 0 {
 			out = s.searchTypo(strings.Fields(nq))
+		}
+		if cru != "" {
+			filtered := out[:0]
+			for _, r := range out {
+				if (r.Type == "" || r.Region == "burgundy") && r.Grade == cru {
+					filtered = append(filtered, r)
+				}
+			}
+			// Burgundy cru qualifiers must not reinterpret Bordeaux or Champagne searches.
+			original := normalize(q)
+			for _, r := range append(s.searchExtras(original, ""), s.searchWines(original, "")...) {
+				if r.Region != "burgundy" {
+					filtered = append(filtered, r)
+				}
+			}
+			out = filtered
 		}
 	}
 	sort.Slice(out, func(i, j int) bool {

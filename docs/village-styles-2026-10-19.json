@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-19",
+  "scope": "Irancy·Saint-Bris·Vézelay·Côte de Beaune 기존 마을 패널 설명 보강",
+  "added": 4,
+  "total_village_cards": 30,
+  "sources": [
+    {
+      "id": "irancy",
+      "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/irancy,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzE4Jnw%3D",
+      "type": "official"
+    },
+    {
+      "id": "saint-bris",
+      "url": "https://www.bourgogne-wines.com/our-wines-our-terroir/bourgogne-and-its-appellations/gallery_files/site/321/402/57644/57712.pdf",
+      "type": "official"
+    },
+    {
+      "id": "vezelay",
+      "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/vezelay,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjU2Jnw%3D",
+      "type": "official"
+    },
+    {
+      "id": "cote-de-beaune",
+      "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/gallery_files/site/321/402/79294/79364.pdf",
+      "type": "official"
+    }
+  ],
+  "decisions": [
+    "BIVB의 일반적인 스타일 설명이며 개별 생산자·빈티지의 맛을 보장하지 않음.",
+    "Côte de Beaune 마을급 AOC를 광역 산지 및 Côte de Beaune-Villages와 구분.",
+    "Vézelay 공식 페이지의 제정 연도 표기가 다른 자료와 달라 연도는 본문에 넣지 않음."
+  ],
+  "validation": {
+    "server_story_and_content_tests": "passed",
+    "server_startup": "passed",
+    "web_build": "passed",
+    "vitest": "47 passed, 1 skipped",
+    "browser": "4 places × ko/en × desktop/mobile = 16 passed; exact text, source URL, reload, overflow asserted",
+    "visual_inspection": [
+      "Côte de Beaune Korean mobile",
+      "Saint-Bris English desktop"
+    ],
+    "existing_cards": "26 unchanged"
+  },
+  "excluded": [
+    "나파",
+    "보르도",
+    "기존 보류",
+    "와인·좌표·경계 변경",
+    "커밋·push·배포"
+  ],
+  "limits": [
+    "실제 모바일 기기 미검증",
+    "지도 타일·레이어 동작은 이번 콘텐츠 수정의 검증 범위 아님"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "date": "2026-10-19",
+  "scope": "나파 제외 대표 와인 잔여 53개 재검증 및 로컬 반영. 배포하지 않음.",
+  "policy": "공식 카탈로그에서 생산자 귀속과 와인 존재를 확인. Chablis의 화이트·Chardonnay 등 명확한 일반 지식은 보완에 사용. 불확실한 선택 필드는 비워 두되 와인 등록 자체를 막지 않음.",
+  "added_producers": 6,
+  "added_wines": 53,
+  "appellation_linked": 51,
+  "appellation_unspecified": [
+    "domaine-de-grangeneuve-v-viognier",
+    "domaine-de-grangeneuve-linitiale-h"
+  ],
+  "limits": [
+    "빈티지별 품종 비율 및 AOC 변화는 이번 범위가 아님.",
+    "세부 필지·소유권·좌표는 추가하지 않음.",
+    "Hommage à Louis는 Les Clos와 별도 중복 등록하지 않으며 Grand Cru 상위 원산지에만 연결.",
+    "Bret Brothers와 La Soufrandière는 공식 카탈로그의 별도 생산자 구분 유지.",
+    "기존 Alain Voge 중복 10개는 이번 53개에 포함하지 않음."
+  ],
+  "catalogs": [
+    {
+      "producer_id": "domaine-jean-paul-benoit-droin",
+      "wine_ids": [
+        "domaine-jean-paul-benoit-droin-petit-chablis",
+        "domaine-jean-paul-benoit-droin-chablis",
+        "domaine-jean-paul-benoit-droin-chablis-premier-cru-vaillons",
+        "domaine-jean-paul-benoit-droin-chablis-premier-cru-vosgros",
+        "domaine-jean-paul-benoit-droin-chablis-premier-cru-cote-de-lechet",
+        "domaine-jean-paul-benoit-droin-chablis-premier-cru-montmains",
+        "domaine-jean-paul-benoit-droin-chablis-premier-cru-vaucoupin",
+        "domaine-jean-paul-benoit-droin-chablis-premier-cru-mont-de-milieu",
+        "domaine-jean-paul-benoit-droin-chablis-premier-cru-fourchaume",
+        "domaine-jean-paul-benoit-droin-chablis-premier-cru-vaulorent",
+        "domaine-jean-paul-benoit-droin-chablis-premier-cru-montee-de-tonnerre",
+        "domaine-jean-paul-benoit-droin-chablis-grand-cru-blanchot",
+        "domaine-jean-paul-benoit-droin-chablis-grand-cru-valmur",
+        "domaine-jean-paul-benoit-droin-chablis-grand-cru-vaudesir",
+        "domaine-jean-paul-benoit-droin-chablis-grand-cru-grenouille",
+        "domaine-jean-paul-benoit-droin-chablis-grand-cru-hommage-a-louis"
+      ],
+      "sources": [
+        "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "https://www.jeanpaulbenoit-droin.fr/fr/vin/17/chablis-grand-cru-hommage-a-louis"
+      ]
+    },
+    {
+      "producer_id": "bret-brothers",
+      "wine_ids": [
+        "bret-brothers-macon-villages-terroirs-du-maconnais",
+        "bret-brothers-macon-verze-les-perches",
+        "bret-brothers-macon-chardonnay",
+        "bret-brothers-macon-chardonnay-les-crays",
+        "bret-brothers-macon-ige-les-vernayes",
+        "bret-brothers-macon-ige-en-chanelet",
+        "bret-brothers-vire-clesse-la-verchere",
+        "bret-brothers-vire-clesse-sous-les-plantes",
+        "bret-brothers-pouilly-loche-la-colonge",
+        "bret-brothers-pouilly-fuisse-terres-de-vergisson",
+        "bret-brothers-pouilly-fuisse-en-carementrant"
+      ],
+      "sources": [
+        "https://www.bretbrothers.com/vin/bretbrothers.php"
+      ]
+    },
+    {
+      "producer_id": "domaine-la-soufrandiere",
+      "wine_ids": [
+        "domaine-la-soufrandiere-macon-vinzelles-le-clos-de-grand-pere",
+        "domaine-la-soufrandiere-saint-veran-la-combe-desroches",
+        "domaine-la-soufrandiere-saint-veran-la-bonnode",
+        "domaine-la-soufrandiere-pouilly-vinzelles",
+        "domaine-la-soufrandiere-pouilly-fuisse-1er-cru-au-vignerais",
+        "domaine-la-soufrandiere-pouilly-fuisse-en-chatenay",
+        "domaine-la-soufrandiere-pouilly-vinzelles-les-longeays",
+        "domaine-la-soufrandiere-pouilly-vinzelles-les-quarts"
+      ],
+      "sources": [
+        "https://www.bretbrothers.com/en/wine/lasoufrandiere.php"
+      ]
+    },
+    {
+      "producer_id": "domaine-montirius",
+      "wine_ids": [
+        "domaine-montirius-la-tour",
+        "domaine-montirius-terre-des-aines",
+        "domaine-montirius-confidentiel",
+        "domaine-montirius-mineral",
+        "domaine-montirius-clos-alba",
+        "domaine-montirius-perle-de-rosee",
+        "domaine-montirius-le-village",
+        "domaine-montirius-garrigues",
+        "domaine-montirius-le-clos"
+      ],
+      "sources": [
+        "https://www.montirius.com/a-o-c-gigondas-1",
+        "https://www.montirius.com/a-o-c-vacqueyras-1"
+      ]
+    },
+    {
+      "producer_id": "les-vignerons-createurs",
+      "wine_ids": [
+        "les-vignerons-createurs-la-serigraphie",
+        "les-vignerons-createurs-terracaillou"
+      ],
+      "sources": [
+        "https://www.vigneronscreateurs.com/nos-aop-clairette-de-bellegarde/"
+      ]
+    },
+    {
+      "producer_id": "domaine-de-grangeneuve",
+      "wine_ids": [
+        "domaine-de-grangeneuve-vieilles-vignes",
+        "domaine-de-grangeneuve-terre-depices",
+        "domaine-de-grangeneuve-la-truffiere",
+        "domaine-de-grangeneuve-les-dames-blanches-du-sud",
+        "domaine-de-grangeneuve-v-viognier",
+        "domaine-de-grangeneuve-le-rose-de-grangeneuve",
+        "domaine-de-grangeneuve-linitiale-h"
+      ],
+      "sources": [
+        "https://domainedegrangeneuve.fr/produit/vieilles-vignes/",
+        "https://domainedegrangeneuve.fr/produit/terre-depices/",
+        "https://domainedegrangeneuve.fr/produit/la-truffiere/",
+        "https://domainedegrangeneuve.fr/produit/les-dames-blanches-du-sud/",
+        "https://domainedegrangeneuve.fr/produit/v-viognier/",
+        "https://domainedegrangeneuve.fr/produit/le-rose-de-grangeneuve-magnum/",
+        "https://domainedegrangeneuve.fr/produit/initiale-h/"
+      ]
+    }
+  ]
+}

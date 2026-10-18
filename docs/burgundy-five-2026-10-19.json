@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-19",
+  "new_producers": 4,
+  "new_wines": 5,
+  "relinked_wines": 1,
+  "wines": [
+    {
+      "producer": "domaine-nicole-lamarche",
+      "id": "domaine-nicole-lamarche-la-grande-rue",
+      "name": "La Grande Rue Grand Cru",
+      "ko": "라 그랑 뤼 그랑 크뤼",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "appellation": "climat:la-grande-rue",
+      "source_url": "https://www.ds-collection.com/fr_FR/vin/domaine-lamarche-nicole-la-grande-rue-grand-cru-monopole-200",
+      "source_type": "secondary"
+    },
+    {
+      "producer": "domaine-bizot",
+      "id": "domaine-bizot-charlemagne-grand-cru",
+      "name": "Charlemagne Grand Cru",
+      "ko": "샤를마뉴 그랑 크뤼",
+      "colour": "blanc",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "appellation": "climat:charlemagne",
+      "source_url": "https://kermitlynch.com/wine/domaine-bizot/1933/BZ22",
+      "source_type": "secondary"
+    },
+    {
+      "producer": "domaine-bertagna",
+      "id": "domaine-bertagna-vougeot-le-village-rouge",
+      "name": "Vougeot Le Village Rouge",
+      "ko": "부조 르 빌라주 루즈",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "appellation": "climat:vougeot",
+      "source_url": "https://www.domainebertagna.com/vougeot-village",
+      "source_type": "official"
+    },
+    {
+      "producer": "domaine-bertagna",
+      "id": "domaine-bertagna-vougeot-le-village-blanc",
+      "name": "Vougeot Le Village Blanc",
+      "ko": "부조 르 빌라주 블랑",
+      "colour": "blanc",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "appellation": "climat:vougeot",
+      "source_url": "https://www.domainebertagna.com/vougeot-village-chardonnay",
+      "source_type": "official"
+    },
+    {
+      "producer": "domaine-moingeon-andre-et-fils",
+      "id": "domaine-moingeon-andre-et-fils-blagny-le-trezin",
+      "name": "Blagny Le Trézin",
+      "ko": "블라니 르 트레쟁",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "appellation": "climat:blagny",
+      "source_url": "https://www.vins-moingeon.com/vins/blagny-rouge-trezin.html",
+      "source_type": "official"
+    },
+    {
+      "producer": "domaine-jean-paul-benoit-droin",
+      "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-valmur",
+      "name": "Chablis Grand Cru Valmur",
+      "colour": "blanc",
+      "source_url": "https://www.jeanpaulbenoit-droin.fr/pdf/fr/chablis-grand-cru-valmur-2023-109.pdf",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "appellation": "climat:chablis-grand-cru-valmur",
+      "ko": "샤블리 그랑 크뤼 발뮈르"
+    }
+  ],
+  "decisions": [
+    "Bertagna Vougeot 마을급 레드·화이트를 별도 와인으로 추가. 1er/Clos de Vougeot와 구분.",
+    "Moingeon 공식 Blagny Le Trézin 레드 상품 확인. Meursault-Blagny 및 Blagny 1er 대체 연결 아님.",
+    "Bizot Charlemagne는 Kermit Lynch와 Kinoshita 수입사 상품 자료로 교차 확인. Corton-Charlemagne 상품의 임의 재분류가 아님. secondary로 표시.",
+    "La Grande Rue는 유통사 Domaines et Saveurs 자료로 확인, secondary로 표시. 구 domaine-lamarche.com은 무관한 블로그로 바뀌어 출처·공식 사이트로 쓰지 않음.",
+    "Droin Valmur는 공식 2023 기술자료로 확인, 기존 ID 유지. 소유·임차·빈티지 기능과 기존 보류는 변경하지 않음."
+  ],
+  "excluded": [
+    "나파",
+    "보르도",
+    "기존 보류",
+    "배포",
+    "커밋",
+    "push"
+  ],
+  "validation": {
+    "server": "go test ./internal/server 및 go vet ./internal/server 통과",
+    "web": "build 통과, vitest 47 통과 / canopy grid 미생성으로 기존 1 skip",
+    "browser": "6개 와인과 5개 원산지, 한국어/영어 × PC/모바일: 44 통과, page/API 오류 0",
+    "search": "생산자명 또는 뀌베명을 사용한 6개 대상 검색 확인",
+    "preservation": "기존 생산자·와인 모두 동일. 예외는 승인된 Droin Valmur 원산지/출처/한국어명 및 생산자 출처 1개 추가뿐. 보르도·론 보존 확인.",
+    "limitations": [
+      "원문에 Grand Cru를 포함한 검색이나 생산자 축약 검색 일부가 기존 검색 정규화에서 매칭되지 않음. 정확한 생산자+와인명 검색과 패널 이동은 확인. 공통 검색 로직은 이번 콘텐츠 범위 밖으로 미수정.",
+      "운영 검증·배포·커밋·push 없음. 기존 보류 유지."
+    ]
+  }
+}

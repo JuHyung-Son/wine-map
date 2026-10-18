@@ -41,11 +41,12 @@ var (
 
 // Producer is a domaine, château, maison or winery.
 type Producer struct {
-	ID     string `json:"id"`
-	Region string `json:"region"`
-	Kind   string `json:"kind"`
-	Name   string `json:"name"`
-	Ko     string `json:"ko,omitempty"`
+	SearchAliases []string `json:"search_aliases,omitempty"`
+	ID            string   `json:"id"`
+	Region        string   `json:"region"`
+	Kind          string   `json:"kind"`
+	Name          string   `json:"name"`
+	Ko            string   `json:"ko,omitempty"`
 	// commune of the cellar
 	Village string `json:"village"`
 	// the place the producer is, when it is one ("chateau:ch-…")
@@ -345,11 +346,19 @@ func (s *Server) buildWines(producers []Producer) (wines, error) {
 		}
 		ws.views[p.ID] = v
 		names := s.producerKeys(v)
-		for _, k := range names {
-			ws.names[p.ID] = append(ws.names[p.ID], strings.Join(k.words, " "))
-		}
 		if p.Estate == "" {
 			ws.keys = append(ws.keys, names...)
+		}
+		// Curated search aliases do not change label parsing or ownership links.
+		for _, alias := range p.SearchAliases {
+			words := foldWords(alias)
+			if len(words) == 0 {
+				return ws, fail("empty producer search alias")
+			}
+			names = append(names, producerKey{v, words})
+		}
+		for _, k := range names {
+			ws.names[p.ID] = append(ws.names[p.ID], strings.Join(k.words, " "))
 		}
 		for j := range v.Wines {
 			ws.search = append(ws.search, s.wineSearchKey(&v.Wines[j], names))

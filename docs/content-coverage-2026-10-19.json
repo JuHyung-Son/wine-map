@@ -1,0 +1,4238 @@
+{
+  "base_commit": "8076edd8b09e9b3b6c155860476f500101631003",
+  "scope": "보르도·나파 제외. master 기반 복원 후 부르고뉴·론 지도 색인과 실제 와인 참조 대조. 샹파뉴의 마을/필지별 커버리지는 별도 평가 필요.",
+  "method": "appellation과 vineyards 명시 참조를 ID로 집계. 하위 항목 참조도 별도 집계하되 상위 원산지의 와인을 개별 밭에 역배분하지 않음. 미연결은 와인 부재나 생산 불가를 뜻하지 않음.",
+  "producer_count": 327,
+  "wine_count": 2922,
+  "by_region": {
+    "bordeaux": {
+      "producers": 86,
+      "wines": 205
+    },
+    "burgundy": {
+      "producers": 126,
+      "wines": 1665
+    },
+    "champagne": {
+      "producers": 24,
+      "wines": 227
+    },
+    "rhone": {
+      "producers": 91,
+      "wines": 825
+    }
+  },
+  "burgundy_empty_village_appellations": [],
+  "burgundy_empty_grand_appellations": [],
+  "rhone_unlinked_appellations": [],
+  "burgundy_unlinked_entries": [
+    {
+      "id": "corton-basses-mourottes",
+      "name": "Corton Basses Mourottes",
+      "kind": "denom",
+      "grade": "grand",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 32
+    },
+    {
+      "id": "corton-la-toppe-au-vert",
+      "name": "Corton La Toppe au Vert",
+      "kind": "denom",
+      "grade": "grand",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 32
+    },
+    {
+      "id": "corton-le-meix-lallemand",
+      "name": "Corton Le Meix Lallemand",
+      "kind": "denom",
+      "grade": "grand",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 32
+    },
+    {
+      "id": "corton-les-moutottes",
+      "name": "Corton Les Moutottes",
+      "kind": "denom",
+      "grade": "grand",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 32
+    },
+    {
+      "id": "aloxe-corton-premier-cru",
+      "name": "Aloxe-Corton premier cru",
+      "kind": "aggregate",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "aloxe-corton-premier-cru-clos-des-marechaudes",
+      "name": "Aloxe-Corton premier cru Clos des Maréchaudes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "aloxe-corton-premier-cru-clos-du-chapitre",
+      "name": "Aloxe-Corton premier cru Clos du Chapitre",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "aloxe-corton-premier-cru-la-coutiere",
+      "name": "Aloxe-Corton premier cru La Coutière",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "aloxe-corton-premier-cru-la-marechaude",
+      "name": "Aloxe-Corton premier cru La Maréchaude",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "aloxe-corton-premier-cru-la-toppe-au-vert",
+      "name": "Aloxe-Corton premier cru La Toppe au Vert",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "aloxe-corton-premier-cru-les-chaillots-blanc",
+      "name": "Aloxe-Corton premier cru Les Chaillots blanc",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "aloxe-corton-premier-cru-les-fournieres",
+      "name": "Aloxe-Corton premier cru Les Fournières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "aloxe-corton-premier-cru-les-guerets",
+      "name": "Aloxe-Corton premier cru Les Guérets",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "aloxe-corton-premier-cru-les-marechaudes",
+      "name": "Aloxe-Corton premier cru Les Maréchaudes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "aloxe-corton-premier-cru-les-moutottes",
+      "name": "Aloxe-Corton premier cru Les Moutottes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "aloxe-corton-premier-cru-les-paulands",
+      "name": "Aloxe-Corton premier cru Les Paulands",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "aloxe-corton-premier-cru-les-petites-folieres",
+      "name": "Aloxe-Corton premier cru Les Petites Folières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "aloxe-corton-premier-cru-les-valozieres",
+      "name": "Aloxe-Corton premier cru Les Valozières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "aloxe-corton-premier-cru-les-vercots",
+      "name": "Aloxe-Corton premier cru Les Vercots",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 6
+    },
+    {
+      "id": "auxey-duresses-premier-cru-bas-des-duresses",
+      "name": "Auxey-Duresses premier cru Bas des Duresses",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "auxey-duresses-premier-cru-climat-du-val",
+      "name": "Auxey-Duresses premier cru Climat du Val",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "auxey-duresses-premier-cru-clos-du-val",
+      "name": "Auxey-Duresses premier cru Clos du Val",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "auxey-duresses-premier-cru-la-chapelle",
+      "name": "Auxey-Duresses premier cru La Chapelle",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "auxey-duresses-premier-cru-les-breterins",
+      "name": "Auxey-Duresses premier cru Les Bréterins",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "auxey-duresses-premier-cru-les-ecussaux",
+      "name": "Auxey-Duresses premier cru Les Ecussaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "auxey-duresses-premier-cru-les-grands-champs",
+      "name": "Auxey-Duresses premier cru Les Grands Champs",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "auxey-duresses-premier-cru-reugne",
+      "name": "Auxey-Duresses premier cru Reugne",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "beaune-premier-cru-a-l-ecu",
+      "name": "Beaune premier cru A l'Ecu",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-aux-coucherias",
+      "name": "Beaune premier cru Aux Coucherias",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-aux-cras",
+      "name": "Beaune premier cru Aux Cras",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-belissand",
+      "name": "Beaune premier cru Belissand",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-blanches-fleurs",
+      "name": "Beaune premier cru Blanches Fleurs",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-clos-de-la-feguine",
+      "name": "Beaune premier cru Clos de la Feguine",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-clos-des-ursules",
+      "name": "Beaune premier cru Clos des Ursules",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-clos-saint-landry",
+      "name": "Beaune premier cru Clos Saint-Landry",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-en-genet",
+      "name": "Beaune premier cru En Genêt",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-en-l-orme",
+      "name": "Beaune premier cru En l'Orme",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-la-mignotte",
+      "name": "Beaune premier cru La Mignotte",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-les-avaux",
+      "name": "Beaune premier cru Les Avaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-les-boucherottes",
+      "name": "Beaune premier cru Les Boucherottes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-les-chouacheux",
+      "name": "Beaune premier cru Les Chouacheux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-les-marconnets",
+      "name": "Beaune premier cru Les Marconnets",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-les-reverses",
+      "name": "Beaune premier cru Les Reversés",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-les-sceaux",
+      "name": "Beaune premier cru Les Sceaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-les-seurey",
+      "name": "Beaune premier cru Les Seurey",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-les-teurons",
+      "name": "Beaune premier cru Les Teurons",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-les-toussaints",
+      "name": "Beaune premier cru Les Toussaints",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-les-vignes-franches",
+      "name": "Beaune premier cru Les Vignes Franches",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-montee-rouge",
+      "name": "Beaune premier cru Montée Rouge",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-sur-les-greves",
+      "name": "Beaune premier cru Sur les Grèves",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "beaune-premier-cru-sur-les-greves-clos-saint-anne",
+      "name": "Beaune premier cru Sur les Grèves - Clos Saint-Anne",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 49
+    },
+    {
+      "id": "blagny-premier-cru",
+      "name": "Blagny premier cru",
+      "kind": "aggregate",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 1,
+      "same_appellation_family_wines": 2
+    },
+    {
+      "id": "blagny-premier-cru-hameau-de-blagny",
+      "name": "Blagny premier cru Hameau de Blagny",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 2
+    },
+    {
+      "id": "blagny-premier-cru-la-garenne",
+      "name": "Blagny premier cru La Garenne ou sur la Garenne",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 2
+    },
+    {
+      "id": "blagny-premier-cru-la-jeunellotte",
+      "name": "Blagny premier cru La Jeunellotte",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 2
+    },
+    {
+      "id": "blagny-premier-cru-sous-blagny",
+      "name": "Blagny premier cru Sous Blagny",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 2
+    },
+    {
+      "id": "blagny-premier-cru-sous-le-dos-d-ane",
+      "name": "Blagny premier cru Sous le Dos d'Ane",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 2
+    },
+    {
+      "id": "blagny-premier-cru-sous-le-puits",
+      "name": "Blagny premier cru Sous le Puits",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 2
+    },
+    {
+      "id": "chablis-premier-cru-berdiot",
+      "name": "Chablis premier cru Berdiot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 58
+    },
+    {
+      "id": "chablis-premier-cru-chaume-de-talvat",
+      "name": "Chablis premier cru Chaume de Talvat",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 58
+    },
+    {
+      "id": "chablis-premier-cru-cote-de-jouan",
+      "name": "Chablis premier cru Côte de Jouan",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 58
+    },
+    {
+      "id": "chablis-premier-cru-les-beauregards",
+      "name": "Chablis premier cru Les Beauregards",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 58
+    },
+    {
+      "id": "chablis-premier-cru-vau-ligneau",
+      "name": "Chablis premier cru Vau Ligneau",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 58
+    },
+    {
+      "id": "chablis-premier-cru-vaucoupin",
+      "name": "Chablis premier cru Vaucoupin",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 58
+    },
+    {
+      "id": "chablis-premier-cru-vaugiraut",
+      "name": "Chablis premier cru Vaugiraut",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 58
+    },
+    {
+      "id": "chablis-premier-cru-vaupulent",
+      "name": "Chablis premier cru Vaupulent",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 58
+    },
+    {
+      "id": "chablis-premier-cru-vosgros",
+      "name": "Chablis premier cru Vosgros",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 58
+    },
+    {
+      "id": "chambolle-musigny-premier-cru-aux-echanges",
+      "name": "Chambolle-Musigny premier cru Aux Echanges",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 63
+    },
+    {
+      "id": "chambolle-musigny-premier-cru-derriere-la-grange",
+      "name": "Chambolle-Musigny premier cru Derrière la Grange",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 63
+    },
+    {
+      "id": "chambolle-musigny-premier-cru-les-borniques",
+      "name": "Chambolle-Musigny premier cru Les Borniques",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 63
+    },
+    {
+      "id": "chambolle-musigny-premier-cru-les-feusselottes",
+      "name": "Chambolle-Musigny premier cru Les Feusselottes ou Les Feusselotes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 63
+    },
+    {
+      "id": "chambolle-musigny-premier-cru-les-groseilles",
+      "name": "Chambolle-Musigny premier cru Les Groseilles",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 63
+    },
+    {
+      "id": "chambolle-musigny-premier-cru-les-hauts-doix",
+      "name": "Chambolle-Musigny premier cru Les Hauts Doix",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 63
+    },
+    {
+      "id": "chambolle-musigny-premier-cru-les-sentiers",
+      "name": "Chambolle-Musigny premier cru Les Sentiers",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 63
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-bois-de-chassagne",
+      "name": "Chassagne-Montrachet premier cru Bois de Chassagne",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-cailleret",
+      "name": "Chassagne-Montrachet premier cru Cailleret",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-champs-jendreau",
+      "name": "Chassagne-Montrachet premier cru Champs Jendreau",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-chassagne",
+      "name": "Chassagne-Montrachet premier cru Chassagne",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-chassagne-du-clos-saint-jean",
+      "name": "Chassagne-Montrachet premier cru Chassagne du Clos Saint-Jean",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-clos-chareau",
+      "name": "Chassagne-Montrachet premier cru Clos Chareau",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-clos-pitois",
+      "name": "Chassagne-Montrachet premier cru Clos Pitois",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-dent-de-chien",
+      "name": "Chassagne-Montrachet premier cru Dent de Chien",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-en-remilly",
+      "name": "Chassagne-Montrachet premier cru En Remilly",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-en-virondot",
+      "name": "Chassagne-Montrachet premier cru En Virondot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-ez-crets",
+      "name": "Chassagne-Montrachet premier cru Ez Crets",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-ez-crottes",
+      "name": "Chassagne-Montrachet premier cru Ez Crottes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-francemont",
+      "name": "Chassagne-Montrachet premier cru Francemont",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-guerchere",
+      "name": "Chassagne-Montrachet premier cru Guerchère",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-la-chapelle",
+      "name": "Chassagne-Montrachet premier cru La Chapelle",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-la-grande-borne",
+      "name": "Chassagne-Montrachet premier cru La Grande Borne",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-la-roquemaure",
+      "name": "Chassagne-Montrachet premier cru La Roquemaure",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-les-boirettes",
+      "name": "Chassagne-Montrachet premier cru Les Boirettes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-les-bondues",
+      "name": "Chassagne-Montrachet premier cru Les Bondues",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-les-brussonnes",
+      "name": "Chassagne-Montrachet premier cru Les Brussonnes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-les-chaumees",
+      "name": "Chassagne-Montrachet premier cru Les Chaumées",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-les-chaumes",
+      "name": "Chassagne-Montrachet premier cru Les Chaumes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-les-combards",
+      "name": "Chassagne-Montrachet premier cru Les Combards",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-les-commes",
+      "name": "Chassagne-Montrachet premier cru Les Commes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-les-grands-clos",
+      "name": "Chassagne-Montrachet premier cru Les Grands Clos",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-les-murees",
+      "name": "Chassagne-Montrachet premier cru Les Murées",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-les-pasquelles",
+      "name": "Chassagne-Montrachet premier cru Les Pasquelles",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-les-petites-fairendes",
+      "name": "Chassagne-Montrachet premier cru Les Petites Fairendes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-les-petits-clos",
+      "name": "Chassagne-Montrachet premier cru Les Petits Clos",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-les-places",
+      "name": "Chassagne-Montrachet premier cru Les Places",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-les-rebichets",
+      "name": "Chassagne-Montrachet premier cru Les Rebichets",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-petingeret",
+      "name": "Chassagne-Montrachet premier cru Petingeret",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-tonton-marcel",
+      "name": "Chassagne-Montrachet premier cru Tonton Marcel",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "chassagne-montrachet-premier-cru-vigne-derriere",
+      "name": "Chassagne-Montrachet premier cru Vigne Derrière",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 80
+    },
+    {
+      "id": "fixin-premier-cru-arvelets",
+      "name": "Fixin premier cru Arvelets",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 12
+    },
+    {
+      "id": "fixin-premier-cru-clos-du-chapitre",
+      "name": "Fixin premier cru Clos du Chapitre",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 12
+    },
+    {
+      "id": "fixin-premier-cru-clos-napoleon",
+      "name": "Fixin premier cru Clos Napoléon",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 12
+    },
+    {
+      "id": "fixin-premier-cru-hervelets",
+      "name": "Fixin premier cru Hervelets",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 12
+    },
+    {
+      "id": "fixin-premier-cru-les-meix-bas",
+      "name": "Fixin premier cru Les Meix Bas",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 12
+    },
+    {
+      "id": "gevrey-chambertin-premier-cru-au-closeau",
+      "name": "Gevrey-Chambertin premier cru Au Closeau",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 89
+    },
+    {
+      "id": "gevrey-chambertin-premier-cru-bel-air",
+      "name": "Gevrey-Chambertin premier cru Bel Air",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 89
+    },
+    {
+      "id": "gevrey-chambertin-premier-cru-champonnet",
+      "name": "Gevrey-Chambertin premier cru Champonnet",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 89
+    },
+    {
+      "id": "gevrey-chambertin-premier-cru-clos-des-varoilles",
+      "name": "Gevrey-Chambertin premier cru Clos des Varoilles",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 89
+    },
+    {
+      "id": "gevrey-chambertin-premier-cru-clos-du-chapitre",
+      "name": "Gevrey-Chambertin premier cru Clos du Chapitre",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 89
+    },
+    {
+      "id": "gevrey-chambertin-premier-cru-craipillot",
+      "name": "Gevrey-Chambertin premier cru Craipillot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 89
+    },
+    {
+      "id": "gevrey-chambertin-premier-cru-en-ergot",
+      "name": "Gevrey-Chambertin premier cru En Ergot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 89
+    },
+    {
+      "id": "gevrey-chambertin-premier-cru-issarts",
+      "name": "Gevrey-Chambertin premier cru Issarts",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 89
+    },
+    {
+      "id": "gevrey-chambertin-premier-cru-la-bossiere",
+      "name": "Gevrey-Chambertin premier cru La Bossière",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 89
+    },
+    {
+      "id": "gevrey-chambertin-premier-cru-la-romanee",
+      "name": "Gevrey-Chambertin premier cru La Romanée",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 89
+    },
+    {
+      "id": "gevrey-chambertin-premier-cru-petits-cazetiers",
+      "name": "Gevrey-Chambertin premier cru Petits Cazetiers",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 89
+    },
+    {
+      "id": "gevrey-chambertin-premier-cru-poissenot",
+      "name": "Gevrey-Chambertin premier cru Poissenot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 89
+    },
+    {
+      "id": "givry-premier-cru-a-vigne-rouge",
+      "name": "Givry premier cru A Vigne Rouge",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-champ-nalot",
+      "name": "Givry premier cru Champ Nalot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-clos-charle",
+      "name": "Givry premier cru Clos Charlé",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-clos-de-la-baraude",
+      "name": "Givry premier cru Clos de la Baraude",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-clos-du-cras-long",
+      "name": "Givry premier cru Clos du Cras long",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-clos-du-vernoy",
+      "name": "Givry premier cru Clos du Vernoy",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-clos-jus",
+      "name": "Givry premier cru Clos Jus",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-clos-marceaux",
+      "name": "Givry premier cru Clos Marceaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-clos-saint-paul",
+      "name": "Givry premier cru Clos-Saint-Paul",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-clos-saint-pierre",
+      "name": "Givry premier cru Clos-Saint-Pierre",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-clos-salomon",
+      "name": "Givry premier cru Clos Salomon",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-crausot",
+      "name": "Givry premier cru Crausot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-cremillons",
+      "name": "Givry premier cru Crémillons",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-en-choue",
+      "name": "Givry premier cru En Choué",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-la-brulee",
+      "name": "Givry premier cru La Brûlée",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-la-grande-berge",
+      "name": "Givry premier cru La Grande Berge",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-la-matrosse",
+      "name": "Givry premier cru La Matrosse",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-la-petite-berge",
+      "name": "Givry premier cru La Petite Berge",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-la-plante",
+      "name": "Givry premier cru La Plante",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-le-champ-lalot",
+      "name": "Givry premier cru Le Champ Lalot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-le-medenchot",
+      "name": "Givry premier cru Le Médenchot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-le-paradis",
+      "name": "Givry premier cru Le Paradis",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-le-petit-pretan",
+      "name": "Givry premier cru Le Petit Prétan",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-le-pied-de-chaume",
+      "name": "Givry premier cru Le Pied de Chaume",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-le-pied-du-clou",
+      "name": "Givry premier cru Le Pied du Clou",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-le-vigron",
+      "name": "Givry premier cru Le Vigron",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-les-bois-gautiers",
+      "name": "Givry premier cru Les Bois Gautiers",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-les-combes",
+      "name": "Givry premier cru Les Combes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-les-galaffres",
+      "name": "Givry premier cru Les Galaffres",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-les-grandes-vignes",
+      "name": "Givry premier cru Les Grandes Vignes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-les-grands-pretans",
+      "name": "Givry premier cru Les Grands Prétans",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "givry-premier-cru-petit-marole",
+      "name": "Givry premier cru Petit Marole",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 13
+    },
+    {
+      "id": "ladoix-premier-cru",
+      "name": "Ladoix premier cru",
+      "kind": "aggregate",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 1
+    },
+    {
+      "id": "ladoix-premier-cru-basses-mourottes",
+      "name": "Ladoix premier cru Basses Mourottes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 1
+    },
+    {
+      "id": "ladoix-premier-cru-bois-roussot",
+      "name": "Ladoix premier cru Bois Roussot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 1
+    },
+    {
+      "id": "ladoix-premier-cru-en-naget",
+      "name": "Ladoix premier cru En Naget",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 1
+    },
+    {
+      "id": "ladoix-premier-cru-hautes-mourottes",
+      "name": "Ladoix premier cru Hautes Mourottes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 1
+    },
+    {
+      "id": "ladoix-premier-cru-la-corvee",
+      "name": "Ladoix premier cru La Corvée",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 1
+    },
+    {
+      "id": "ladoix-premier-cru-la-micaude",
+      "name": "Ladoix premier cru La Micaude",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 1
+    },
+    {
+      "id": "ladoix-premier-cru-le-clou-d-orge",
+      "name": "Ladoix premier cru Le Clou d'Orge",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 1
+    },
+    {
+      "id": "ladoix-premier-cru-le-rognet-et-corton",
+      "name": "Ladoix premier cru Le Rognet et Corton",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 1
+    },
+    {
+      "id": "ladoix-premier-cru-les-buis",
+      "name": "Ladoix premier cru Les Buis",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 1
+    },
+    {
+      "id": "ladoix-premier-cru-les-grechons-et-foutrieres",
+      "name": "Ladoix premier cru Les Grêchons et Foutrières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 1
+    },
+    {
+      "id": "ladoix-premier-cru-les-joyeuses",
+      "name": "Ladoix premier cru Les Joyeuses",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 1
+    },
+    {
+      "id": "maranges-premier-cru",
+      "name": "Maranges premier cru",
+      "kind": "aggregate",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 10,
+      "same_appellation_family_wines": 12
+    },
+    {
+      "id": "maranges-premier-cru-clos-de-la-fussiere",
+      "name": "Maranges premier cru Clos de la Fussière",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 12
+    },
+    {
+      "id": "maranges-premier-cru-le-croix-moines",
+      "name": "Maranges premier cru Le Croix Moines",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 12
+    },
+    {
+      "id": "mercurey-premier-cru-clos-de-paradis",
+      "name": "Mercurey premier cru Clos de Paradis",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-clos-des-grands-voyens",
+      "name": "Mercurey premier cru Clos des grands Voyens",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-clos-des-montaigus",
+      "name": "Mercurey Premier Cru Clos des Montaigus",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-clos-du-chateau-de-montaigu",
+      "name": "Mercurey Premier Cru Clos du Château de Montaigu",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-clos-marcilly",
+      "name": "Mercurey premier cru Clos Marcilly",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-clos-tonnerre",
+      "name": "Mercurey premier cru Clos Tonnerre",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-clos-voyens",
+      "name": "Mercurey premier cru Clos Voyens",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-grand-clos-fortoul",
+      "name": "Mercurey premier cru Grand Clos Fortoul",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-grifferes",
+      "name": "Mercurey premier cru Griffères",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-la-bondue",
+      "name": "Mercurey premier cru La Bondue",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-la-cailloute",
+      "name": "Mercurey premier cru La Cailloute",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-la-chassiere",
+      "name": "Mercurey premier cru La Chassière",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-la-levriere",
+      "name": "Mercurey premier cru La Levrière",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-la-mission",
+      "name": "Mercurey premier cru La Mission",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-le-clos-du-roy",
+      "name": "Mercurey premier cru Le Clos du Roy",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-le-clos-l-eveque",
+      "name": "Mercurey premier cru Le Clos l'Evêque",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-les-byots",
+      "name": "Mercurey premier cru Les Byots",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-les-combins",
+      "name": "Mercurey premier cru Les Combins",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-les-crets",
+      "name": "Mercurey premier cru Les Crêts",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-les-fourneaux",
+      "name": "Mercurey premier cru Les Fourneaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-les-montaigus",
+      "name": "Mercurey premier cru Les Montaigus",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-les-puillets",
+      "name": "Mercurey premier cru Les Puillets",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-les-ruelles",
+      "name": "Mercurey premier cru Les Ruelles",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-les-saumonts",
+      "name": "Mercurey premier cru Les Saumonts",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-les-vasees",
+      "name": "Mercurey premier cru Les Vasées",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "mercurey-premier-cru-sazenay",
+      "name": "Mercurey premier cru Sazenay",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "meursault-premier-cru-clos-des-perrieres",
+      "name": "Meursault premier cru Clos des Perrières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 135
+    },
+    {
+      "id": "meursault-premier-cru-la-jeunellotte",
+      "name": "Meursault premier cru La Jeunellotte",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 135
+    },
+    {
+      "id": "meursault-premier-cru-la-piece-sous-le-bois",
+      "name": "Meursault premier cru La Pièce sous le Bois",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 135
+    },
+    {
+      "id": "meursault-premier-cru-les-plures",
+      "name": "Meursault premier cru Les Plures",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 135
+    },
+    {
+      "id": "meursault-premier-cru-les-ravelles",
+      "name": "Meursault premier cru Les Ravelles",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 135
+    },
+    {
+      "id": "meursault-premier-cru-les-santenots-blancs",
+      "name": "Meursault premier cru Les Santenots Blancs",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 135
+    },
+    {
+      "id": "meursault-premier-cru-les-santenots-du-milieu",
+      "name": "Meursault premier cru Les Santenots du Milieu",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 135
+    },
+    {
+      "id": "meursault-premier-cru-porusot",
+      "name": "Meursault premier cru Porusot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 135
+    },
+    {
+      "id": "meursault-premier-cru-sous-blagny",
+      "name": "Meursault premier cru Sous Blagny",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 135
+    },
+    {
+      "id": "montagny-premier-cru-champ-toizeau",
+      "name": "Montagny premier cru Champ Toizeau",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-chazelle",
+      "name": "Montagny premier cru Chazelle",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-cornevent",
+      "name": "Montagny premier cru Cornevent",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-creux-de-beaux-champs",
+      "name": "Montagny premier cru Creux de Beaux Champs",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-l-epaule",
+      "name": "Montagny premier cru L'Epaule",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-la-condemine-du-vieux-chateau",
+      "name": "Montagny premier cru La Condemine du Vieux Château",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-la-grande-piece",
+      "name": "Montagny premier cru La Grande Pièce",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-le-clos-chaudron",
+      "name": "Montagny premier cru Le Clos Chaudron",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-le-cloux",
+      "name": "Montagny premier cru Le Cloux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-le-clouzot",
+      "name": "Montagny premier cru Le Clouzot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-le-vieux-chateau",
+      "name": "Montagny premier cru Le Vieux Château",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-beaux-champs",
+      "name": "Montagny premier cru Les Beaux Champs",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-bonneveaux",
+      "name": "Montagny premier cru Les Bonneveaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-bordes",
+      "name": "Montagny premier cru Les Bordes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-bouchots",
+      "name": "Montagny premier cru Les Bouchots",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-burnins",
+      "name": "Montagny premier cru Les Burnins",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-chaniots",
+      "name": "Montagny premier cru Les Chaniots",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-chaumelottes",
+      "name": "Montagny premier cru Les Chaumelottes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-coeres",
+      "name": "Montagny premier cru Les Coères",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-combes",
+      "name": "Montagny premier cru Les Combes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-coudrettes",
+      "name": "Montagny premier cru Les Coudrettes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-craboulettes",
+      "name": "Montagny premier cru Les Craboulettes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-garcheres",
+      "name": "Montagny premier cru Les Garchères",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-gouresses",
+      "name": "Montagny premier cru Les Gouresses",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-jardins",
+      "name": "Montagny premier cru Les Jardins",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-macles",
+      "name": "Montagny premier cru Les Macles",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-maroques",
+      "name": "Montagny premier cru Les Maroques",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-paquiers",
+      "name": "Montagny premier cru Les Paquiers",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-perrieres",
+      "name": "Montagny premier cru Les Perrières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-pidances",
+      "name": "Montagny premier cru Les Pidances",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-platieres",
+      "name": "Montagny premier cru Les Platières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-resses",
+      "name": "Montagny premier cru Les Resses",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-treufferes",
+      "name": "Montagny premier cru Les Treuffères",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-vignes-derriere",
+      "name": "Montagny premier cru Les Vignes Derrière",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-les-vignes-des-pres",
+      "name": "Montagny premier cru Les Vignes des Prés",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-mont-laurent",
+      "name": "Montagny premier cru Mont Laurent",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-montcuchot",
+      "name": "Montagny premier cru Montcuchot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-montorge",
+      "name": "Montagny premier cru Montorge",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-saint-ytages",
+      "name": "Montagny premier cru Saint-Ytages",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-sainte-morille",
+      "name": "Montagny premier cru Sainte-Morille",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-sous-les-feilles",
+      "name": "Montagny premier cru Sous les Feilles",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-vigne-du-soleil",
+      "name": "Montagny premier cru Vigne du soleil",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-vignes-couland",
+      "name": "Montagny premier cru Vignes Couland",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-vignes-saint-pierre",
+      "name": "Montagny premier cru Vignes Saint-Pierre",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "montagny-premier-cru-vignes-sur-le-cloux",
+      "name": "Montagny premier cru Vignes sur le Cloux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 10
+    },
+    {
+      "id": "monthelie-premier-cru-clos-des-toisieres",
+      "name": "Monthélie premier cru Clos des Toisières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "monthelie-premier-cru-la-taupine",
+      "name": "Monthélie premier cru La Taupine",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "monthelie-premier-cru-le-cas-rougeot",
+      "name": "Monthélie premier cru Le Cas Rougeot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "monthelie-premier-cru-le-chateau-gaillard",
+      "name": "Monthélie premier cru Le Château Gaillard",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "monthelie-premier-cru-le-clos-gauthey",
+      "name": "Monthélie premier cru Le Clos Gauthey",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "monthelie-premier-cru-le-clou-des-chenes",
+      "name": "Monthélie premier cru Le Clou des Chênes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "monthelie-premier-cru-le-meix-bataille",
+      "name": "Monthélie premier cru Le Meix Bataille",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "monthelie-premier-cru-le-village",
+      "name": "Monthélie premier cru Le Village",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "monthelie-premier-cru-les-barbieres",
+      "name": "Monthélie premier cru Les Barbières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "monthelie-premier-cru-les-clous",
+      "name": "Monthélie premier cru Les Clous",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "monthelie-premier-cru-les-riottes",
+      "name": "Monthélie premier cru Les Riottes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "monthelie-premier-cru-les-vignes-rondes",
+      "name": "Monthélie premier cru Les Vignes Rondes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "morey-saint-denis-premier-cru-aux-charmes",
+      "name": "Morey-Saint-Denis premier cru Aux Charmes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 30
+    },
+    {
+      "id": "morey-saint-denis-premier-cru-aux-cheseaux",
+      "name": "Morey-Saint-Denis premier cru Aux Cheseaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 30
+    },
+    {
+      "id": "morey-saint-denis-premier-cru-clos-baulet",
+      "name": "Morey-Saint-Denis premier cru Clos Baulet",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 30
+    },
+    {
+      "id": "morey-saint-denis-premier-cru-clos-des-ormes",
+      "name": "Morey-Saint-Denis premier cru Clos des Ormes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 30
+    },
+    {
+      "id": "morey-saint-denis-premier-cru-cote-rotie",
+      "name": "Morey-Saint-Denis premier cru Côte Rotie",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 30
+    },
+    {
+      "id": "morey-saint-denis-premier-cru-le-village",
+      "name": "Morey-Saint-Denis premier cru Le Village",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 30
+    },
+    {
+      "id": "morey-saint-denis-premier-cru-les-faconnieres",
+      "name": "Morey-Saint-Denis premier cru Les Faconnières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 30
+    },
+    {
+      "id": "morey-saint-denis-premier-cru-les-genavrieres",
+      "name": "Morey-Saint-Denis premier cru Les Genavrières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 30
+    },
+    {
+      "id": "morey-saint-denis-premier-cru-les-gruenchers",
+      "name": "Morey-Saint-Denis premier cru Les Gruenchers",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 30
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-aux-bousselots",
+      "name": "Nuits-Saint-Georges premier cru Aux Bousselots",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-aux-champs-perdrix",
+      "name": "Nuits-Saint-Georges premier cru Aux Champs Perdrix",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-aux-perdrix",
+      "name": "Nuits-Saint-Georges premier cru Aux Perdrix",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-aux-vignerondes",
+      "name": "Nuits-Saint-Georges premier cru Aux Vignerondes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-chaines-carteaux",
+      "name": "Nuits-Saint-Georges premier cru Chaines Carteaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-chateau-gris",
+      "name": "Nuits-Saint-Georges premier cru Château Gris",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-clos-arlot",
+      "name": "Nuits-Saint-Georges premier cru Clos Arlot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-clos-des-corvees",
+      "name": "Nuits-Saint-Georges premier cru Clos des Corvées",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-clos-des-forets-saint-georges",
+      "name": "Nuits-Saint-Georges premier cru Clos des Forêts Saint-Georges",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-clos-saint-marc",
+      "name": "Nuits-Saint-Georges premier cru Clos Saint-Marc",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-en-la-perriere-noblot",
+      "name": "Nuits-Saint-Georges premier cru En la Perrière Noblot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-la-richemone",
+      "name": "Nuits-Saint-Georges premier cru La Richemone",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-les-argillieres",
+      "name": "Nuits-Saint-Georges premier cru Les Argillières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-les-chaboeufs",
+      "name": "Nuits-Saint-Georges premier cru Les Chabœufs",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-les-crots",
+      "name": "Nuits-Saint-Georges premier cru Les Crots",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-les-hauts-pruliers",
+      "name": "Nuits-Saint-Georges premier cru Les Hauts Pruliers",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-les-poulettes",
+      "name": "Nuits-Saint-Georges premier cru Les Poulettes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-les-terres-blanches",
+      "name": "Nuits-Saint-Georges premier cru Les Terres Blanches",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-les-vallerots",
+      "name": "Nuits-Saint-Georges premier cru Les Vallerots",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-les-vaucrains",
+      "name": "Nuits-Saint-Georges premier cru Les Vaucrains",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-ronciere",
+      "name": "Nuits-Saint-Georges premier cru Roncière",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "nuits-saint-georges-premier-cru-rue-de-chaux",
+      "name": "Nuits-Saint-Georges premier cru Rue de Chaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 69
+    },
+    {
+      "id": "pernand-vergelesses-premier-cru-clos-berthet",
+      "name": "Pernand-Vergelesses premier cru Clos Berthet",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 8
+    },
+    {
+      "id": "pernand-vergelesses-premier-cru-creux-de-la-net",
+      "name": "Pernand-Vergelesses premier cru Creux de la Net",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 8
+    },
+    {
+      "id": "pernand-vergelesses-premier-cru-les-fichots",
+      "name": "Pernand-Vergelesses premier cru Les Fichots",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 8
+    },
+    {
+      "id": "pernand-vergelesses-premier-cru-vergelesses",
+      "name": "Pernand-Vergelesses premier cru Vergelesses",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 8
+    },
+    {
+      "id": "pernand-vergelesses-premier-cru-village-de-pernand",
+      "name": "Pernand-Vergelesses premier cru Village de Pernand",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 8
+    },
+    {
+      "id": "pommard-premier-cru-clos-blanc",
+      "name": "Pommard premier cru Clos Blanc",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-clos-de-la-commaraine",
+      "name": "Pommard premier cru Clos de la Commaraine",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-clos-de-verger",
+      "name": "Pommard premier cru Clos de Verger",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-clos-des-epeneaux",
+      "name": "Pommard premier cru Clos des Epeneaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-derriere-saint-jean",
+      "name": "Pommard premier cru Derrière Saint-Jean",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-en-largilliere",
+      "name": "Pommard premier cru En Largillière",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-la-chaniere",
+      "name": "Pommard premier cru La Chanière",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-la-platiere",
+      "name": "Pommard premier cru La Platière",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-le-clos-micot",
+      "name": "Pommard premier cru Le Clos Micot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-le-village",
+      "name": "Pommard premier cru Le Village",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-les-arvelets",
+      "name": "Pommard premier cru Les Arvelets",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-les-bertins",
+      "name": "Pommard premier cru Les Bertins",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-les-boucherottes",
+      "name": "Pommard premier cru Les Boucherottes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-les-chaponnieres",
+      "name": "Pommard premier cru Les Chaponnières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-les-charmots",
+      "name": "Pommard premier cru Les Charmots",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-les-croix-noires",
+      "name": "Pommard premier cru Les Croix Noires",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-les-jarolieres",
+      "name": "Pommard premier cru Les Jarolières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-les-petits-epenots",
+      "name": "Pommard premier cru Les Petits Epenots",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-les-poutures",
+      "name": "Pommard premier cru Les Poutures",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pommard-premier-cru-les-saussilles",
+      "name": "Pommard premier cru Les Saussilles",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-au-vignerais",
+      "name": "Pouilly-Fuissé premier cru Au Vignerais",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-aux-bouthieres",
+      "name": "Pouilly-Fuissé premier cru Aux Bouthières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-aux-chailloux",
+      "name": "Pouilly-Fuissé premier cru Aux Chailloux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-aux-quarts",
+      "name": "Pouilly-Fuissé premier cru Aux Quarts",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-en-france",
+      "name": "Pouilly-Fuissé premier cru En France",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-en-servy",
+      "name": "Pouilly-Fuissé premier cru En Servy",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-la-frerie",
+      "name": "Pouilly-Fuissé premier cru La Frérie",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-le-clos-de-monsieur-noly",
+      "name": "Pouilly-Fuissé premier cru Le Clos de Monsieur Noly",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-le-clos-de-solutre",
+      "name": "Pouilly-Fuissé premier cru Le Clos de Solutré",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-le-clos-reyssier",
+      "name": "Pouilly-Fuissé premier cru Le Clos Reyssier",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-les-chevrieres",
+      "name": "Pouilly-Fuissé premier cru Les Chevrières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-les-crays",
+      "name": "Pouilly-Fuissé premier cru Les Crays",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-les-vignes-blanches",
+      "name": "Pouilly-Fuissé premier cru Les Vignes Blanches",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-pouilly",
+      "name": "Pouilly-Fuissé premier cru Pouilly",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-sur-la-roche",
+      "name": "Pouilly-Fuissé premier cru Sur la Roche",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-fuisse-premier-cru-vers-cras",
+      "name": "Pouilly-Fuissé premier cru Vers Cras",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "pouilly-loche-premier-cru",
+      "name": "Pouilly-Loché premier cru",
+      "kind": "aggregate",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 1
+    },
+    {
+      "id": "pouilly-loche-premier-cru-les-mures",
+      "name": "Pouilly-Loché premier cru les Mûres",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 1
+    },
+    {
+      "id": "pouilly-vinzelles-premier-cru",
+      "name": "Pouilly-Vinzelles premier cru",
+      "kind": "aggregate",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 3
+    },
+    {
+      "id": "pouilly-vinzelles-premier-cru-les-longeays",
+      "name": "Pouilly-Vinzelles premier cru Les Longeays",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 3
+    },
+    {
+      "id": "pouilly-vinzelles-premier-cru-les-petaux",
+      "name": "Pouilly-Vinzelles premier cru Les Pétaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 3
+    },
+    {
+      "id": "pouilly-vinzelles-premier-cru-les-quarts",
+      "name": "Pouilly-Vinzelles premier cru Les Quarts",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 3
+    },
+    {
+      "id": "puligny-montrachet-premier-cru-clavaillon",
+      "name": "Puligny-Montrachet premier cru Clavaillon",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 84
+    },
+    {
+      "id": "puligny-montrachet-premier-cru-clos-de-la-garenne",
+      "name": "Puligny-Montrachet premier cru Clos de la Garenne",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 84
+    },
+    {
+      "id": "puligny-montrachet-premier-cru-la-truffiere",
+      "name": "Puligny-Montrachet premier cru La Truffière",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 84
+    },
+    {
+      "id": "puligny-montrachet-premier-cru-les-chalumaux",
+      "name": "Puligny-Montrachet premier cru Les Chalumaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 84
+    },
+    {
+      "id": "puligny-montrachet-premier-cru-les-demoiselles",
+      "name": "Puligny-Montrachet premier cru Les Demoiselles",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 84
+    },
+    {
+      "id": "rully-premier-cru-agneux",
+      "name": "Rully premier cru Agneux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "rully-premier-cru-clos-du-chaigne",
+      "name": "Rully premier cru Clos du Chaigne",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "rully-premier-cru-clos-st-jacques",
+      "name": "Rully premier cru Clos St Jacques",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "rully-premier-cru-la-bressande",
+      "name": "Rully premier cru La Bressande",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "rully-premier-cru-la-renarde",
+      "name": "Rully premier cru La Renarde",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "rully-premier-cru-le-meix-caillet",
+      "name": "Rully premier cru Le Meix Caillet",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "rully-premier-cru-les-pierres",
+      "name": "Rully premier cru Les Pierres",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "rully-premier-cru-marissou",
+      "name": "Rully premier cru Marissou",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "rully-premier-cru-molesme",
+      "name": "Rully premier cru Molesme",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "rully-premier-cru-pillot",
+      "name": "Rully premier cru Pillot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "rully-premier-cru-preaux",
+      "name": "Rully premier cru Préaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 42
+    },
+    {
+      "id": "saint-aubin-premier-cru-bas-de-vermarain-a-l-est",
+      "name": "Saint-Aubin premier cru Bas de Vermarain à l'Est",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-derriere-la-tour",
+      "name": "Saint-Aubin premier cru Derrière la Tour",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-echaille",
+      "name": "Saint-Aubin premier cru Echaille",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-en-creot",
+      "name": "Saint-Aubin premier cru En Créot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-en-la-ranche",
+      "name": "Saint-Aubin premier cru En la Ranché",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-en-montceau",
+      "name": "Saint-Aubin premier cru En Montceau",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-en-vollon-a-l-est",
+      "name": "Saint-Aubin premier cru En Vollon à l'Est",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-es-champs",
+      "name": "Saint-Aubin premier cru Es Champs",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-le-bas-de-gamay-a-l-est",
+      "name": "Saint-Aubin premier cru Le Bas de Gamay à l'Est",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-le-puits",
+      "name": "Saint-Aubin premier cru Le Puits",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-les-combes-au-sud",
+      "name": "Saint-Aubin premier cru Les Combes au Sud",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-les-cortons",
+      "name": "Saint-Aubin premier cru Les Cortons",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-les-travers-de-marinot",
+      "name": "Saint-Aubin premier cru Les Travers de Marinot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-marinot",
+      "name": "Saint-Aubin premier cru Marinot",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-pitangeret",
+      "name": "Saint-Aubin premier cru Pitangeret",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-sur-gamay",
+      "name": "Saint-Aubin premier cru Sur Gamay",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-vignes-moingeon",
+      "name": "Saint-Aubin premier cru Vignes Moingeon",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "saint-aubin-premier-cru-village",
+      "name": "Saint-Aubin premier cru Village",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 43
+    },
+    {
+      "id": "santenay-premier-cru",
+      "name": "Santenay premier cru",
+      "kind": "aggregate",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 9,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "santenay-premier-cru-clos-de-tavannes",
+      "name": "Santenay premier cru Clos de Tavannes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "santenay-premier-cru-clos-des-mouches",
+      "name": "Santenay premier cru Clos des Mouches",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "santenay-premier-cru-clos-faubard",
+      "name": "Santenay premier cru Clos Faubard",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "santenay-premier-cru-clos-rousseau",
+      "name": "Santenay premier cru Clos Rousseau",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "santenay-premier-cru-grand-clos-rousseau",
+      "name": "Santenay premier cru Grand Clos Rousseau",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "santenay-premier-cru-la-comme",
+      "name": "Santenay premier cru La Comme",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "santenay-premier-cru-la-maladiere",
+      "name": "Santenay premier cru La Maladière",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "santenay-premier-cru-les-gravieres-clos-de-tavannes",
+      "name": "Santenay premier cru Les Gravières-Clos de Tavannes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 22
+    },
+    {
+      "id": "savigny-les-beaune-premier-cru-aux-clous",
+      "name": "Savigny-lès-Beaune premier cru Aux Clous",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 24
+    },
+    {
+      "id": "savigny-les-beaune-premier-cru-aux-fourneaux",
+      "name": "Savigny-lès-Beaune premier cru Aux Fourneaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 24
+    },
+    {
+      "id": "savigny-les-beaune-premier-cru-aux-guettes",
+      "name": "Savigny-lès-Beaune premier cru Aux Guettes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 24
+    },
+    {
+      "id": "savigny-les-beaune-premier-cru-basses-vergelesses",
+      "name": "Savigny-lès-Beaune premier cru Basses Vergelesses",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 24
+    },
+    {
+      "id": "savigny-les-beaune-premier-cru-bataillere",
+      "name": "Savigny-lès-Beaune premier cru Bataillère",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 24
+    },
+    {
+      "id": "savigny-les-beaune-premier-cru-champ-chevrey",
+      "name": "Savigny-lès-Beaune premier cru Champ Chevrey",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 24
+    },
+    {
+      "id": "savigny-les-beaune-premier-cru-les-charnieres",
+      "name": "Savigny-lès-Beaune premier cru Les Charnières",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 24
+    },
+    {
+      "id": "savigny-les-beaune-premier-cru-les-hauts-marconnets",
+      "name": "Savigny-lès-Beaune premier cru Les Hauts Marconnets",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 24
+    },
+    {
+      "id": "savigny-les-beaune-premier-cru-les-rouvrettes",
+      "name": "Savigny-lès-Beaune premier cru Les Rouvrettes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 24
+    },
+    {
+      "id": "savigny-les-beaune-premier-cru-les-talmettes",
+      "name": "Savigny-lès-Beaune premier cru Les Talmettes",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 24
+    },
+    {
+      "id": "savigny-les-beaune-premier-cru-petits-godeaux",
+      "name": "Savigny-lès-Beaune premier cru Petits Godeaux",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 24
+    },
+    {
+      "id": "savigny-les-beaune-premier-cru-redrescul",
+      "name": "Savigny-lès-Beaune premier cru Redrescul",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 24
+    },
+    {
+      "id": "volnay-premier-cru-clos-de-l-audignac",
+      "name": "Volnay premier cru Clos de l'Audignac",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 67
+    },
+    {
+      "id": "volnay-premier-cru-clos-de-la-barre",
+      "name": "Volnay premier cru Clos de la Barre",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 67
+    },
+    {
+      "id": "volnay-premier-cru-clos-de-la-bousse-d-or",
+      "name": "Volnay premier cru Clos de la Bousse-d'Or",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 67
+    },
+    {
+      "id": "volnay-premier-cru-clos-de-la-chapelle",
+      "name": "Volnay premier cru Clos de la Chapelle",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 67
+    },
+    {
+      "id": "volnay-premier-cru-clos-de-la-rougeotte",
+      "name": "Volnay premier cru Clos de la Rougeotte",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 67
+    },
+    {
+      "id": "volnay-premier-cru-clos-des-60-ouvrees",
+      "name": "Volnay premier cru Clos des 60 ouvrées",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 67
+    },
+    {
+      "id": "volnay-premier-cru-en-chevret",
+      "name": "Volnay premier cru En Chevret",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 67
+    },
+    {
+      "id": "volnay-premier-cru-la-gigotte",
+      "name": "Volnay premier cru La Gigotte",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 67
+    },
+    {
+      "id": "volnay-premier-cru-lassolle",
+      "name": "Volnay premier cru Lassolle",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 67
+    },
+    {
+      "id": "volnay-premier-cru-le-ronceret",
+      "name": "Volnay premier cru Le Ronceret",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 67
+    },
+    {
+      "id": "volnay-premier-cru-le-village",
+      "name": "Volnay premier cru Le Village",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 67
+    },
+    {
+      "id": "volnay-premier-cru-les-lurets",
+      "name": "Volnay premier cru Les Lurets",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 67
+    },
+    {
+      "id": "volnay-premier-cru-pitures-dessus",
+      "name": "Volnay premier cru Pitures Dessus",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 67
+    },
+    {
+      "id": "volnay-premier-cru-robardelle",
+      "name": "Volnay premier cru Robardelle",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 67
+    },
+    {
+      "id": "vosne-romanee-premier-cru-clos-des-reas",
+      "name": "Vosne-Romanée premier cru Clos des Réas",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 60
+    },
+    {
+      "id": "vosne-romanee-premier-cru-la-croix-rameau",
+      "name": "Vosne-Romanée premier cru La Croix Rameau",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 60
+    },
+    {
+      "id": "vosne-romanee-premier-cru-les-gaudichots",
+      "name": "Vosne-Romanée premier cru Les Gaudichots",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 60
+    },
+    {
+      "id": "vougeot-premier-cru-clos-de-la-perriere",
+      "name": "Vougeot premier cru Clos de la Perrière",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 4
+    },
+    {
+      "id": "vougeot-premier-cru-le-clos-blanc",
+      "name": "Vougeot premier cru Le Clos Blanc",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 4
+    },
+    {
+      "id": "vougeot-premier-cru-les-cras",
+      "name": "Vougeot premier cru Les Crâs",
+      "kind": "denom",
+      "grade": "premier",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 4
+    },
+    {
+      "id": "marsannay-rouge-et-blanc",
+      "name": "Marsannay (rouge et blanc)",
+      "kind": "denom",
+      "grade": "village",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 38
+    },
+    {
+      "id": "pouilly-fuisse-complete-par-une-denomination-de-climat",
+      "name": "Pouilly-Fuissé complété par une dénomination de climat",
+      "kind": "denom",
+      "grade": "village",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "vire-clesse-complete-par-une-denomination-de-climat",
+      "name": "Viré-Clessé complété par une dénomination de climat",
+      "kind": "denom",
+      "grade": "village",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 2
+    },
+    {
+      "id": "bourgogne-blanc-exclusif",
+      "name": "Bourgogne - blanc exclusif",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 142
+    },
+    {
+      "id": "bourgogne-chitry",
+      "name": "Bourgogne Chitry",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 142
+    },
+    {
+      "id": "bourgogne-cote-saint-jacques",
+      "name": "Bourgogne Côte Saint-Jacques",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 142
+    },
+    {
+      "id": "bourgogne-cotes-d-auxerre",
+      "name": "Bourgogne Côtes d'Auxerre",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 142
+    },
+    {
+      "id": "bourgogne-cotes-du-couchois",
+      "name": "Bourgogne Côtes du Couchois",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 142
+    },
+    {
+      "id": "bourgogne-coulanges-la-vineuse",
+      "name": "Bourgogne Coulanges-la-Vineuse",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 142
+    },
+    {
+      "id": "bourgogne-epineuil",
+      "name": "Bourgogne Epineuil",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 142
+    },
+    {
+      "id": "bourgogne-la-chapelle-notre-dame",
+      "name": "Bourgogne La Chapelle Notre-Dame",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 142
+    },
+    {
+      "id": "bourgogne-montrecul",
+      "name": "Bourgogne Montrecul ou Montre-Cul ou En Montre-Cul",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 142
+    },
+    {
+      "id": "bourgogne-mousseux",
+      "name": "Bourgogne mousseux",
+      "kind": "app",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 0
+    },
+    {
+      "id": "bourgogne-tonnerre",
+      "name": "Bourgogne Tonnerre",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 142
+    },
+    {
+      "id": "cremant-de-bourgogne",
+      "name": "Crémant de Bourgogne",
+      "kind": "app",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 0
+    },
+    {
+      "id": "macon-aze",
+      "name": "Mâcon Azé",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-aze-rouge-exclusif",
+      "name": "Mâcon Azé - rouge exclusif",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-bray-rouge-exclusif",
+      "name": "Mâcon Bray - rouge exclusif",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-burgy",
+      "name": "Mâcon Burgy",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-bussieres",
+      "name": "Mâcon Bussières",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-chaintre",
+      "name": "Mâcon Chaintré",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-chaintre-rouge-exclusif",
+      "name": "Mâcon Chaintré - rouge exclusif",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-charnay-les-macon",
+      "name": "Mâcon Charnay-lès-Mâcon",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-cruzille",
+      "name": "Mâcon Cruzille",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-cruzille-rouge-exclusif",
+      "name": "Mâcon Cruzille - rouge exclusif",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-davaye",
+      "name": "Mâcon Davayé",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-fuisse-blanc-exclusif",
+      "name": "Mâcon Fuissé - blanc exclusif",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-la-roche-vineuse",
+      "name": "Mâcon La Roche-Vineuse",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-la-roche-vineuse-rouge-exclusif",
+      "name": "Mâcon La Roche-Vineuse - rouge exclusif",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-loche",
+      "name": "Mâcon Loché",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-lugny-rouge-exclusif",
+      "name": "Mâcon Lugny - rouge exclusif",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-mancey",
+      "name": "Mâcon Mancey",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-mancey-rouge-exclusif",
+      "name": "Mâcon Mancey - rouge exclusif",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-milly-lamartine",
+      "name": "Mâcon Milly-Lamartine",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-milly-lamartine-rouge-exclusif",
+      "name": "Mâcon Milly-Lamartine - rouge exclusif",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-montbellet",
+      "name": "Mâcon Montbellet",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-pierreclos",
+      "name": "Mâcon Pierreclos",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-prisse",
+      "name": "Mâcon Prissé",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-prisse-rouge-exclusif",
+      "name": "Mâcon Prissé - rouge exclusif",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-rouge-exclusif",
+      "name": "Mâcon - rouge exclusif",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-saint-gengoux-le-national",
+      "name": "Mâcon Saint-Gengoux-le-National",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-saint-gengoux-le-national-rouge-exclusif",
+      "name": "Mâcon Saint-Gengoux-le-National - rouge exclusif",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-serrieres",
+      "name": "Mâcon Serrières",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-solutre-pouilly",
+      "name": "Mâcon Solutré-Pouilly",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-uchizy",
+      "name": "Mâcon Uchizy",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    },
+    {
+      "id": "macon-vergisson",
+      "name": "Mâcon Vergisson",
+      "kind": "denom",
+      "grade": "regional",
+      "direct_wines": 0,
+      "including_child_wines": 0,
+      "same_appellation_family_wines": 19
+    }
+  ],
+  "existing_wine_link_candidate": {
+    "wine_id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-valmur",
+    "current": "climat:chablis-grand-cru",
+    "candidate": "climat:chablis-grand-cru-valmur",
+    "status": "공식 Valmur 기술자료 확인 후 세부 원산지로 연결 완료. 기존 ID 유지."
+  },
+  "exclusions": [
+    "빈티지·소유·임차·경작 관계 및 와인 필터 기능의 기존 보류 유지",
+    "나파 브랜치 및 충돌 파일 미수정",
+    "배포·커밋·push 미실시"
+  ],
+  "validation": {
+    "server_tests": "go test ./internal/server passed after roster count update",
+    "server_vet": "go vet ./internal/server passed",
+    "web_tests": "47 passed; 1 generated-canopy-data test skipped because canopy grids are absent",
+    "web_build": "passed",
+    "wine_and_appellation_api": "15 passed",
+    "search_api": "4 passed",
+    "bilingual_desktop_mobile_browser": "60 passed, no page errors or API errors",
+    "existing_content": "existing wine records and translations preserved",
+    "napa": "no Napa files or worktree changed",
+    "deployment": "not performed",
+    "commit_push": "not performed"
+  },
+  "completed_followup": {
+    "source": "docs/four-appellation-wines-2026-10-19.json",
+    "new_wines_by_appellation": {
+      "irancy": 3,
+      "saint-bris": 2,
+      "vezelay": 4,
+      "cote-de-beaune": 2
+    },
+    "remaining_village_appellations_without_direct_wines": [
+      "blagny",
+      "vougeot"
+    ],
+    "note": "Blagny와 Vougeot의 하위 1er 와인은 이미 등록되어 있으므로 전체 미등록으로 취급하지 않음."
+  },
+  "rhone_followup": "docs/rhone-wines-2026-10-19.json",
+  "burgundy_followup": "docs/burgundy-five-2026-10-19.json",
+  "corton_followup": "docs/corton-wines-2026-10-19.json"
+}

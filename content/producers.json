@@ -474,8 +474,12 @@
         "name": "Bourgogne blanc",
         "colour": "blanc",
         "appellation": "climat:bourgogne",
-        "source_url": "https://www.leflaive.fr/fr_FR/l-alchimie-des-millesimes",
-        "note": "components not published"
+        "source_url": "https://www.leflaive.fr/fr_FR/wine/bourgogne-blanc",
+        "note": "The official page names Les Houlières, Les Parties and La Plante des Champs. The latter two occur in the Puligny-Montrachet cadastral source but are absent from the current map index.",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "source_type": "official"
       }
     ]
   },
@@ -1060,6 +1064,30 @@
         "grapes": [
           "Pinot Noir"
         ]
+      },
+      {
+        "id": "domaine-joseph-drouhin-cote-de-beaune-rouge",
+        "name": "Côte de Beaune Rouge",
+        "ko": "코트 드 본 루주",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:cote-de-beaune",
+        "source_url": "https://www.drouhin.com/fr_FR/products/cote-de-beaune-rouge-rouge-2021",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-joseph-drouhin-cote-de-beaune-blanc",
+        "name": "Côte de Beaune Blanc",
+        "ko": "코트 드 본 블랑",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:cote-de-beaune",
+        "source_url": "https://www.drouhin.com/fr_FR/products/cote-de-beaune-blanc-blanc-2018",
+        "source_type": "official"
       }
     ]
   },
@@ -1118,9 +1146,12 @@
     ],
     "accessed": "2026-10-17",
     "address": "Château de Vosne-Romanée, 21700 Vosne-Romanée",
-    "lonlat": null,
-    "coord_src": null,
-    "coord_evidence": "미확인: 공식 주소가 건물 이름(Château de Vosne-Romanée)뿐이고 BAN 결과(Rue du Château, 점수 0.51)와 사이트 운영 법인 등록 주소(10 rue Sainte-Barbe)가 달라 쓰지 않음",
+    "lonlat": [
+      4.95479,
+      47.16075
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q78658767 (P625, château de Vosne Romanée; CC0; checked 2026-10-18) · https://www.liger-belair.fr/en/contact-us/ identifies the domaine address as Château de Vosne-Romanée. Château location, not a verified cellar entrance. P625 has no reference statement; cross-checked locality and official named address.",
     "wines": [
       {
         "id": "comte-liger-belair-la-romanee-grand-cru-monopole",
@@ -2225,6 +2256,178 @@
         "colour": "blanc",
         "appellation": "climat:chablis",
         "source_url": "https://larochewines.com/cuvee/chablis-saint-martin/"
+      },
+      {
+        "id": "domaine-laroche-petit-chablis",
+        "name": "Petit Chablis",
+        "ko": "프티 샤블리",
+        "colour": "blanc",
+        "appellation": "climat:petit-chablis",
+        "source_url": "https://larochewines.com/cuvee/petit-chablis/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-laroche-chablis-les-chanoines",
+        "name": "Chablis Les Chanoines",
+        "ko": "샤블리 레 샤누안",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://larochewines.com/cuvee/les-chanoines/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "note": "공식 설명상 협력 생산자의 여러 샤블리 필지를 사용합니다. 도멘의 자가 소유 밭으로 간주하지 않습니다."
+      },
+      {
+        "id": "domaine-laroche-chablis-vieille-voye",
+        "name": "Chablis Vieille Voye",
+        "ko": "샤블리 비에유 부아",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://larochewines.com/cuvee/vieille-voye/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "note": "공식 명칭은 샤블리 마을급입니다. 프르미에 크뤼에 견주는 설명을 등급으로 해석하지 않습니다."
+      },
+      {
+        "id": "domaine-laroche-chablis-grand-cru-la-reserve-de-lobedience",
+        "name": "Chablis Grand Cru La Réserve de l’Obédience",
+        "ko": "샤블리 그랑 크뤼 라 레제르브 드 로베디앙스",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-blanchot",
+        "source_url": "https://larochewines.com/cuvee/la-reserve-de-lobediencerie/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-laroche-chablis-premier-cru-mont-de-milieu",
+        "name": "Chablis Premier Cru Mont de Milieu",
+        "ko": "샤블리 프르미에 크뤼 몽 드 밀리외",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-mont-de-milieu",
+        "source_url": "https://larochewines.com/cuvee/mont-de-milieu/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-laroche-chablis-premier-cru-les-vaudevey",
+        "name": "Chablis Premier Cru Les Vaudevey",
+        "ko": "샤블리 프르미에 크뤼 레 보드베",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru",
+        "source_url": "https://larochewines.com/cuvee/les-vaudevey/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "note": "공식 뀌베명과 등급은 확인했지만 세부 클리마 연결은 보류했습니다."
+      },
+      {
+        "id": "domaine-laroche-chablis-premier-cru-les-fourchaumes-vieilles-vignes",
+        "name": "Chablis Premier Cru Les Fourchaumes Vieilles Vignes",
+        "ko": "샤블리 프르미에 크뤼 레 푸르숌 비에유 비뉴",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-fourchaume",
+        "source_url": "https://larochewines.com/cuvee/les-fourchaumes/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-laroche-chablis-premier-cru-les-vaillons-vieilles-vignes",
+        "name": "Chablis Premier Cru Les Vaillons Vieilles Vignes",
+        "ko": "샤블리 프르미에 크뤼 레 바이용 비에유 비뉴",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-vaillons",
+        "source_url": "https://larochewines.com/cuvee/les-vaillons-vieilles-vignes/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-laroche-chablis-premier-cru-les-montmains",
+        "name": "Chablis Premier Cru Les Montmains",
+        "ko": "샤블리 프르미에 크뤼 레 몽맹",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-montmains",
+        "source_url": "https://larochewines.com/cuvee/les-montmains/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-laroche-chablis-premier-cru-lhomme-mort",
+        "name": "Chablis Premier Cru L’Homme Mort",
+        "ko": "샤블리 프르미에 크뤼 롬 모르",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-fourchaume",
+        "source_url": "https://larochewines.com/cuvee/lhomme-mort/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-laroche-chablis-grand-cru-les-bouguerots",
+        "name": "Chablis Grand Cru Les Bouguerots",
+        "ko": "샤블리 그랑 크뤼 레 부그로",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru",
+        "source_url": "https://larochewines.com/cuvee/les-bouguerots/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "note": "공식 뀌베명과 등급은 확인했지만 세부 클리마 연결은 보류했습니다."
+      },
+      {
+        "id": "domaine-laroche-chablis-premier-cru-les-butteaux",
+        "name": "Chablis Premier Cru Les Butteaux",
+        "ko": "샤블리 프르미에 크뤼 레 뷔토",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-montmains",
+        "source_url": "https://larochewines.com/cuvee/les-butteaux/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-laroche-chablis-premier-cru-les-beauroys",
+        "name": "Chablis Premier Cru Les Beauroys",
+        "ko": "샤블리 프르미에 크뤼 레 보루아",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-beauroy",
+        "source_url": "https://larochewines.com/cuvee/les-beauroys/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-laroche-chablis-premier-cru-cote-de-lechet",
+        "name": "Chablis Premier Cru Côte de Léchet",
+        "ko": "샤블리 프르미에 크뤼 코트 드 레셰",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-cote-de-lechet",
+        "source_url": "https://larochewines.com/cuvee/cote-de-lechet/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
       }
     ]
   },
@@ -2273,6 +2476,92 @@
           "Chardonnay"
         ],
         "note": "뀌베명은 Tournant de Pouilly이며 공식 표기 클리마는 Les Reisses이다."
+      },
+      {
+        "id": "domaine-ja-ferret-saint-veran",
+        "name": "Saint-Véran",
+        "ko": "생 베랑",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "source_type": "official",
+        "source_url": "https://www.domaine-ferret.com/fr/vin/12/saint-veran",
+        "appellation": "climat:saint-veran"
+      },
+      {
+        "id": "domaine-ja-ferret-macon-solutre",
+        "name": "Mâcon-Solutré",
+        "ko": "마콩 솔뤼트레",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "source_type": "official",
+        "source_url": "https://www.domaine-ferret.com/fr/vin/10/macon-solutre",
+        "note": "공식 표기 Mâcon-Solutré를 유지합니다. 지도에 등록된 Mâcon-Solutré-Pouilly와의 명칭 대응은 확인 전까지 연결하지 않습니다."
+      },
+      {
+        "id": "domaine-ja-ferret-macon-fuisse",
+        "name": "Mâcon-Fuissé",
+        "ko": "마콩 퓌세",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "source_type": "official",
+        "source_url": "https://www.domaine-ferret.com/fr/vin/11/macon-fuisse",
+        "appellation": "climat:macon-fuisse"
+      },
+      {
+        "id": "domaine-ja-ferret-pouilly-fuisse-autour-de-la-roche",
+        "name": "Pouilly-Fuissé Autour de la Roche",
+        "ko": "푸이 퓌세 오투르 드 라 로슈",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "source_type": "official",
+        "source_url": "https://www.domaine-ferret.com/fr/vin/9/pouilly-fuisse-quot-autour-de-la-roche-quot",
+        "appellation": "climat:pouilly-fuisse"
+      },
+      {
+        "id": "domaine-ja-ferret-pouilly-fuisse-tete-de-cru-clos-des-prouges",
+        "name": "Pouilly-Fuissé Tête de Cru Clos des Prouges",
+        "ko": "푸이 퓌세 테트 드 크뤼 클로 데 프루주",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "source_type": "official",
+        "source_url": "https://www.domaine-ferret.com/fr/vin/8/tete-de-cru-quot-clos-des-prouges-quot",
+        "appellation": "climat:pouilly-fuisse",
+        "note": "2023년 공식 자료의 명칭은 푸이 퓌세입니다. Tête de Cru를 프르미에 크뤼 등급으로 해석하지 않습니다."
+      },
+      {
+        "id": "domaine-ja-ferret-pouilly-fuisse-premier-cru-tete-de-cru-clos-de-jeanne",
+        "name": "Pouilly-Fuissé Premier Cru Tête de Cru Clos de Jeanne",
+        "ko": "푸이 퓌세 프르미에 크뤼 테트 드 크뤼 클로 드 잔",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "source_type": "official",
+        "source_url": "https://www.domaine-ferret.com/fr/vin/2/tete-de-cru-quot-clos-de-jeanne-quot",
+        "appellation": "climat:pouilly-fuisse-premier-cru-les-perrieres",
+        "note": "2023년 공식 자료 기준입니다. Le Clos에서 Clos de Jeanne으로 바뀐 이름이며, 2020년 이전 빈티지의 등급에 소급 적용하지 않습니다."
+      },
+      {
+        "id": "domaine-ja-ferret-pouilly-fuisse-premier-cru-tete-de-cru-les-perrieres",
+        "name": "Pouilly-Fuissé Premier Cru Tête de Cru Les Perrières",
+        "ko": "푸이 퓌세 프르미에 크뤼 테트 드 크뤼 레 페리에르",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "source_type": "official",
+        "source_url": "https://www.domaine-ferret.com/fr/vin/3/tete-de-cru-quot-les-perrieres-quot",
+        "appellation": "climat:pouilly-fuisse-premier-cru-les-perrieres"
       }
     ]
   },
@@ -2808,6 +3097,84 @@
           "Pinot Noir"
         ],
         "monopole": true
+      },
+      {
+        "id": "domaine-chanson-beaune-premier-cru-champs-pimont-rouge",
+        "name": "Beaune Premier Cru Champs Pimont",
+        "ko": "본 프르미에 크뤼 샹 피몽",
+        "colour": "rouge",
+        "appellation": "climat:beaune-premier-cru-champs-pimont",
+        "source_url": "https://www.domaine-chanson.com/vin/beaune-1er-cru-les-champs-pimont/",
+        "source_type": "official",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "note": "생산자 공식 카탈로그에서 확인한 뀌베입니다. 이 카탈로그는 판매 종료 와인도 포함하며 현재 판매 여부를 보장하지 않습니다."
+      },
+      {
+        "id": "domaine-chanson-beaune-premier-cru-clos-des-marconnets-rouge",
+        "name": "Beaune Premier Cru Clos des Marconnets",
+        "ko": "본 프르미에 크뤼 클로 데 마르코네",
+        "colour": "rouge",
+        "appellation": "climat:beaune-premier-cru",
+        "source_url": "https://www.domaine-chanson.com/vin/beaune-1er-cru-clos-des-marconnets/",
+        "source_type": "official",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "note": "생산자 공식 카탈로그에서 확인한 뀌베입니다. 이 카탈로그는 판매 종료 와인도 포함하며 현재 판매 여부를 보장하지 않습니다."
+      },
+      {
+        "id": "domaine-chanson-beaune-premier-cru-clos-du-roi-rouge",
+        "name": "Beaune Premier Cru Clos du Roi",
+        "ko": "본 프르미에 크뤼 클로 뒤 루아",
+        "colour": "rouge",
+        "appellation": "climat:beaune-premier-cru-clos-du-roi",
+        "source_url": "https://www.domaine-chanson.com/vin/beaune-1er-cru-clos-du-roi/",
+        "source_type": "official",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "note": "생산자 공식 카탈로그에서 확인한 뀌베입니다. 이 카탈로그는 판매 종료 와인도 포함하며 현재 판매 여부를 보장하지 않습니다."
+      },
+      {
+        "id": "domaine-chanson-beaune-premier-cru-le-clos-des-mouches-blanc",
+        "name": "Beaune Premier Cru Le Clos des Mouches",
+        "ko": "본 프르미에 크뤼 르 클로 데 무슈",
+        "colour": "blanc",
+        "appellation": "climat:beaune-premier-cru-le-clos-des-mouches",
+        "source_url": "https://www.domaine-chanson.com/vin/beaune-1er-cru-clos-des-mouches/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "note": "생산자 공식 카탈로그에서 확인한 뀌베입니다. 이 카탈로그는 판매 종료 와인도 포함하며 현재 판매 여부를 보장하지 않습니다."
+      },
+      {
+        "id": "domaine-chanson-beaune-premier-cru-le-clos-des-mouches-rouge",
+        "name": "Beaune Premier Cru Le Clos des Mouches",
+        "ko": "본 프르미에 크뤼 르 클로 데 무슈",
+        "colour": "rouge",
+        "appellation": "climat:beaune-premier-cru-le-clos-des-mouches",
+        "source_url": "https://www.domaine-chanson.com/vin/beaune-1er-cru-le-clos-des-mouches/",
+        "source_type": "official",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "note": "생산자 공식 카탈로그에서 확인한 뀌베입니다. 이 카탈로그는 판매 종료 와인도 포함하며 현재 판매 여부를 보장하지 않습니다."
+      },
+      {
+        "id": "domaine-chanson-beaune-premier-cru-les-bressandes-rouge",
+        "name": "Beaune Premier Cru Les Bressandes",
+        "ko": "본 프르미에 크뤼 레 브레상드",
+        "colour": "rouge",
+        "appellation": "climat:beaune-premier-cru-les-bressandes",
+        "source_url": "https://www.domaine-chanson.com/vin/beaune-1er-cru-les-bressandes/",
+        "source_type": "official",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "note": "생산자 공식 카탈로그에서 확인한 뀌베입니다. 이 카탈로그는 판매 종료 와인도 포함하며 현재 판매 여부를 보장하지 않습니다."
       }
     ]
   },
@@ -2876,6 +3243,102 @@
         "colour": "blanc",
         "appellation": "climat:chablis-grand-cru-vaudesir",
         "source_url": "https://www.louismicheletfils.com/en/chablis-grand-cru"
+      },
+      {
+        "id": "louis-michel-et-fils-chablis-premier-cru-montee-de-tonnerre",
+        "name": "Chablis Premier Cru Montée de Tonnerre",
+        "ko": "샤블리 프르미에 크뤼 몽테 드 토네르",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-montee-de-tonnerre",
+        "source_url": "https://www.louismicheletfils.com/en/chablis-premier-cru",
+        "source_type": "official"
+      },
+      {
+        "id": "louis-michel-et-fils-chablis-premier-cru-vaulorent",
+        "name": "Chablis Premier Cru Vaulorent",
+        "ko": "샤블리 프르미에 크뤼 볼로랑",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru",
+        "source_url": "https://www.louismicheletfils.com/en/chablis-premier-cru",
+        "source_type": "official",
+        "note": "공식 뀌베명은 확인했으며 세부 밭 연결은 보류하고 샤블리 프르미에 크뤼 명칭에만 연결했습니다."
+      },
+      {
+        "id": "louis-michel-et-fils-chablis-premier-cru-sechets",
+        "name": "Chablis Premier Cru Séchets",
+        "ko": "샤블리 프르미에 크뤼 세셰",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru",
+        "source_url": "https://www.louismicheletfils.com/en/chablis-premier-cru",
+        "source_type": "official",
+        "note": "공식 뀌베명은 확인했으며 세부 밭 연결은 보류하고 샤블리 프르미에 크뤼 명칭에만 연결했습니다."
+      },
+      {
+        "id": "louis-michel-et-fils-chablis-premier-cru-vaillons",
+        "name": "Chablis Premier Cru Vaillons",
+        "ko": "샤블리 프르미에 크뤼 바이용",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-vaillons",
+        "source_url": "https://www.louismicheletfils.com/en/chablis-premier-cru",
+        "source_type": "official"
+      },
+      {
+        "id": "louis-michel-et-fils-chablis-premier-cru-butteaux-vieilles-vignes",
+        "name": "Chablis Premier Cru Butteaux Vieilles Vignes",
+        "ko": "샤블리 프르미에 크뤼 뷔토 비에유 비뉴",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru",
+        "source_url": "https://www.louismicheletfils.com/en/chablis-premier-cru",
+        "source_type": "official",
+        "note": "공식 뀌베명은 확인했으며 세부 밭 연결은 보류하고 샤블리 프르미에 크뤼 명칭에만 연결했습니다."
+      },
+      {
+        "id": "louis-michel-et-fils-chablis-premier-cru-butteaux",
+        "name": "Chablis Premier Cru Butteaux",
+        "ko": "샤블리 프르미에 크뤼 뷔토",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru",
+        "source_url": "https://www.louismicheletfils.com/en/chablis-premier-cru",
+        "source_type": "official",
+        "note": "공식 뀌베명은 확인했으며 세부 밭 연결은 보류하고 샤블리 프르미에 크뤼 명칭에만 연결했습니다."
+      },
+      {
+        "id": "louis-michel-et-fils-chablis-premier-cru-forets",
+        "name": "Chablis Premier Cru Forêts",
+        "ko": "샤블리 프르미에 크뤼 포레",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru",
+        "source_url": "https://www.louismicheletfils.com/en/chablis-premier-cru",
+        "source_type": "official",
+        "note": "공식 뀌베명은 확인했으며 세부 밭 연결은 보류하고 샤블리 프르미에 크뤼 명칭에만 연결했습니다."
+      },
+      {
+        "id": "louis-michel-et-fils-chablis-premier-cru-montmain",
+        "name": "Chablis Premier Cru Montmain",
+        "ko": "샤블리 프르미에 크뤼 몽맹",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru",
+        "source_url": "https://www.louismicheletfils.com/en/chablis-premier-cru",
+        "source_type": "official",
+        "note": "공식 뀌베명은 확인했으며 세부 밭 연결은 보류하고 샤블리 프르미에 크뤼 명칭에만 연결했습니다."
+      },
+      {
+        "id": "louis-michel-et-fils-chablis",
+        "name": "Chablis",
+        "ko": "샤블리",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://www.louismicheletfils.com/chablis-et-petit-chablis",
+        "source_type": "official"
+      },
+      {
+        "id": "louis-michel-et-fils-petit-chablis",
+        "name": "Petit Chablis",
+        "ko": "프티 샤블리",
+        "colour": "blanc",
+        "appellation": "climat:petit-chablis",
+        "source_url": "https://www.louismicheletfils.com/chablis-et-petit-chablis",
+        "source_type": "official"
       }
     ]
   },
@@ -2926,6 +3389,56 @@
         "colour": "blanc",
         "appellation": "climat:givry-premier-cru-en-veau",
         "source_url": "https://domaine-joblot.com/givry-premier-cru/"
+      },
+      {
+        "id": "domaine-joblot-bourgogne-aligote-blanc",
+        "name": "Bourgogne Aligoté",
+        "ko": "부르고뉴 알리고테",
+        "colour": "blanc",
+        "source_url": "https://domaine-joblot.com/wp-content/uploads/2025/11/SANS-TARIFS.pdf",
+        "source_type": "official",
+        "appellation": "climat:bourgogne-aligote",
+        "note": "공식 2024 빈티지 카탈로그에 기재된 와인입니다."
+      },
+      {
+        "id": "domaine-joblot-givry-prelude-blanc",
+        "name": "Givry Prelude",
+        "ko": "지브리 프렐뤼드",
+        "colour": "blanc",
+        "source_url": "https://domaine-joblot.com/wp-content/uploads/2025/11/SANS-TARIFS.pdf",
+        "source_type": "official",
+        "appellation": "climat:givry",
+        "note": "공식 2024 빈티지 카탈로그에 기재된 와인입니다."
+      },
+      {
+        "id": "domaine-joblot-givry-premier-cru-mademoiselle-blanc",
+        "name": "Givry Premier Cru Mademoiselle",
+        "ko": "지브리 프르미에 크뤼 마드무아젤",
+        "colour": "blanc",
+        "source_url": "https://domaine-joblot.com/wp-content/uploads/2025/11/SANS-TARIFS.pdf",
+        "source_type": "official",
+        "appellation": "climat:givry-premier-cru",
+        "note": "공식 2024 빈티지 카탈로그에 기재된 와인입니다."
+      },
+      {
+        "id": "domaine-joblot-givry-preface-rouge",
+        "name": "Givry Preface",
+        "ko": "지브리 프레파스",
+        "colour": "rouge",
+        "source_url": "https://domaine-joblot.com/wp-content/uploads/2025/11/SANS-TARIFS.pdf",
+        "source_type": "official",
+        "appellation": "climat:givry",
+        "note": "공식 2024 빈티지 카탈로그에 기재된 와인입니다."
+      },
+      {
+        "id": "domaine-joblot-givry-premier-cru-empreinte-rouge",
+        "name": "Givry Premier Cru Empreinte",
+        "ko": "지브리 프르미에 크뤼 앙프랭트",
+        "colour": "rouge",
+        "source_url": "https://domaine-joblot.com/wp-content/uploads/2025/11/SANS-TARIFS.pdf",
+        "source_type": "official",
+        "appellation": "climat:givry-premier-cru",
+        "note": "공식 2024 빈티지 카탈로그에 기재된 와인입니다."
       }
     ]
   },
@@ -2964,6 +3477,237 @@
           "Aligoté"
         ],
         "note": "생산자가 Aligoté doré로 소개한다. Les Cordères의 개별 경계 대신 Bouzeron AOC에 연결했다."
+      },
+      {
+        "id": "domaine-jacqueson-bourgogne-selection-blanc",
+        "name": "Bourgogne Sélection",
+        "ko": "부르고뉴 셀렉시옹",
+        "colour": "blanc",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2022-07/bourgogne_selection.pdf",
+        "source_type": "official",
+        "appellation": "climat:bourgogne",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "note": "공식 자료상 마코네의 협력 재배자에게 포도를 매입한 와인입니다."
+      },
+      {
+        "id": "domaine-jacqueson-bourgogne-aligote-blanc",
+        "name": "Bourgogne Aligoté",
+        "ko": "부르고뉴 알리고테",
+        "colour": "blanc",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2024-03/2204_jacqueson_fiches_vins_BLANC_BOURGOGNE_aligotes_2024.pdf",
+        "source_type": "official",
+        "appellation": "climat:bourgogne-aligote",
+        "grapes": [
+          "Aligoté"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-rully-blanc",
+        "name": "Rully",
+        "ko": "륄리",
+        "colour": "blanc",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2024-03/2204_jacqueson_fiches_vins_BLANC_RULLY_2024.pdf",
+        "source_type": "official",
+        "appellation": "climat:rully",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-rully-premier-cru-blanc",
+        "name": "Rully Premier Cru",
+        "ko": "륄리 프르미에 크뤼",
+        "colour": "blanc",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2024-03/2204_jacqueson_fiches_vins_BLANC_RULLY1er_cru_2024.pdf",
+        "source_type": "official",
+        "appellation": "climat:rully-premier-cru",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "note": "공식 자료상 협력 재배자에게 머스트를 매입한 네고시앙 와인입니다."
+      },
+      {
+        "id": "domaine-jacqueson-rully-premier-cru-la-pucelle-blanc",
+        "name": "Rully Premier Cru La Pucelle",
+        "ko": "륄리 프르미에 크뤼 라 퓌셀",
+        "colour": "blanc",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2022-07/la_pucelle.pdf",
+        "source_type": "official",
+        "appellation": "climat:rully-premier-cru-la-pucelle",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-rully-premier-cru-margotes-blanc",
+        "name": "Rully Premier Cru Margotés",
+        "ko": "륄리 프르미에 크뤼 마르고테",
+        "colour": "blanc",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2022-07/margotes.pdf",
+        "source_type": "official",
+        "appellation": "climat:rully-premier-cru",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-rully-premier-cru-raclots-blanc",
+        "name": "Rully Premier Cru Raclots",
+        "ko": "륄리 프르미에 크뤼 라클로",
+        "colour": "blanc",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2022-07/raclots.pdf",
+        "source_type": "official",
+        "appellation": "climat:rully-premier-cru",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-rully-vauvry-blanc",
+        "name": "Rully Vauvry",
+        "ko": "륄리 보브리",
+        "colour": "blanc",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2022-07/vauvry.pdf",
+        "source_type": "official",
+        "appellation": "climat:rully",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-mercurey-les-grillots-blanc",
+        "name": "Mercurey Les Grillots",
+        "ko": "메르퀴레 레 그리요",
+        "colour": "blanc",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2024-03/2204_jacqueson_fiches_vins_BLANC_MERCUREY_grillots_blanc_2024.pdf",
+        "source_type": "official",
+        "appellation": "climat:mercurey",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-bourgogne-passe-tout-grains-rouge",
+        "name": "Bourgogne Passe-tout-grains",
+        "ko": "부르고뉴 파스 투 그랭",
+        "colour": "rouge",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2024-03/2204_jacqueson_fiches_vins_ROUGE_Bourgogne_passetoutgrain_2024.pdf",
+        "source_type": "official",
+        "appellation": "climat:bourgogne-passe-tout-grains",
+        "grapes": [
+          "Gamay",
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-rully-les-chaponnieres-rouge",
+        "name": "Rully Les Chaponnières",
+        "ko": "륄리 레 샤포니에르",
+        "colour": "rouge",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2024-03/2204_jacqueson_fiches_vins_ROUGE_RULLY1er_cru_chaponnieres_2024.pdf",
+        "source_type": "official",
+        "appellation": "climat:rully",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-rully-la-barre-rouge",
+        "name": "Rully La Barre",
+        "ko": "륄리 라 바르",
+        "colour": "rouge",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2024-03/2204_jacqueson_fiches_vins_ROUGE_RULLY_barre_2024.pdf",
+        "source_type": "official",
+        "appellation": "climat:rully",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-rully-premier-cru-cloux-rouge",
+        "name": "Rully Premier Cru Cloux",
+        "ko": "륄리 프르미에 크뤼 클루",
+        "colour": "rouge",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2024-03/2204_jacqueson_fiches_vins_ROUGE_RULLY1er_cru_cloux_2024.pdf",
+        "source_type": "official",
+        "appellation": "climat:rully-premier-cru-cloux",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-rully-premier-cru-preaux-rouge",
+        "name": "Rully Premier Cru Préaux",
+        "ko": "륄리 프르미에 크뤼 프레오",
+        "colour": "rouge",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2024-03/2204_jacqueson_fiches_vins_ROUGE_RULLY1er_cru_preaux_2024.pdf",
+        "source_type": "official",
+        "appellation": "climat:rully-premier-cru",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-rully-premier-cru-clos-de-la-renarde-rouge",
+        "name": "Rully Premier Cru Clos de la Renarde",
+        "ko": "륄리 프르미에 크뤼 클로 드 라 르나르드",
+        "colour": "rouge",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2022-07/clos_de_la_renarde.pdf",
+        "source_type": "official",
+        "appellation": "climat:rully-premier-cru",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-mercurey-rouge",
+        "name": "Mercurey",
+        "ko": "메르퀴레",
+        "colour": "rouge",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2024-03/2204_jacqueson_fiches_vins_ROUGE_MERCUREY_2024.pdf",
+        "source_type": "official",
+        "appellation": "climat:mercurey",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-mercurey-premier-cru-les-champs-martin-rouge",
+        "name": "Mercurey Premier Cru Les Champs Martin",
+        "ko": "메르퀴레 프르미에 크뤼 레 샹 마르탱",
+        "colour": "rouge",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2024-03/2204_jacqueson_fiches_vins_ROUGE_MERCUREY_1ercru_champs_martin_2024.pdf",
+        "source_type": "official",
+        "appellation": "climat:mercurey-premier-cru-les-champs-martin",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-mercurey-premier-cru-les-naugues-rouge",
+        "name": "Mercurey Premier Cru Les Naugues",
+        "ko": "메르퀴레 프르미에 크뤼 레 노그",
+        "colour": "rouge",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2024-03/2204_jacqueson_fiches_vins_ROUGE_MERCUREY_1ercru_rouge_naugues_2024.pdf",
+        "source_type": "official",
+        "appellation": "climat:mercurey-premier-cru-les-naugues",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "domaine-jacqueson-mercurey-premier-cru-les-velley-rouge",
+        "name": "Mercurey Premier Cru Les Velley",
+        "ko": "메르퀴레 프르미에 크뤼 레 벨레",
+        "colour": "rouge",
+        "source_url": "https://jacqueson.catapulpe.fr/sites/development/files/2024-03/2204_jacqueson_fiches_vins_ROUGE_MERCUREY_1ercru_velley_2024.pdf",
+        "source_type": "official",
+        "appellation": "climat:mercurey-premier-cru-les-velley",
+        "grapes": [
+          "Pinot Noir"
+        ]
       }
     ]
   },
@@ -3593,6 +4337,234 @@
         "colour": "blanc",
         "appellation": "climat:chablis-grand-cru-les-clos",
         "source_url": "https://chablisienne.com/nos-gammes/nos-grand-cru.html",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-petit-chablis-pas-si-petit-blanc",
+        "name": "Petit Chablis Pas si Petit",
+        "ko": "프티 샤블리 파 시 프티",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-petit-chablis.html",
+        "source_type": "official",
+        "appellation": "climat:petit-chablis",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-petit-chablis-vibrant-blanc",
+        "name": "Petit Chablis Vibrant",
+        "ko": "프티 샤블리 비브랑",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-petit-chablis.html",
+        "source_type": "official",
+        "appellation": "climat:petit-chablis",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-petit-chablis-dame-nature-blanc",
+        "name": "Petit Chablis Dame Nature",
+        "ko": "프티 샤블리 담 나튀르",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-petit-chablis.html",
+        "source_type": "official",
+        "appellation": "climat:petit-chablis",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-la-sereine-blanc",
+        "name": "Chablis La Sereine",
+        "ko": "샤블리 라 세렌",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-chablis.html",
+        "source_type": "official",
+        "appellation": "climat:chablis",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-les-venerables-blanc",
+        "name": "Chablis Les Vénérables",
+        "ko": "샤블리 레 베네라블",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-chablis.html",
+        "source_type": "official",
+        "appellation": "climat:chablis",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-le-finage-blanc",
+        "name": "Chablis Le Finage",
+        "ko": "샤블리 르 피나주",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-chablis.html",
+        "source_type": "official",
+        "appellation": "climat:chablis",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-la-pierrelee-blanc",
+        "name": "Chablis La Pierrelée",
+        "ko": "샤블리 라 피에르레",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-chablis.html",
+        "source_type": "official",
+        "appellation": "climat:chablis",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-dame-nature-blanc",
+        "name": "Chablis Dame Nature",
+        "ko": "샤블리 담 나튀르",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-chablis.html",
+        "source_type": "official",
+        "appellation": "climat:chablis",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-premier-cru-grande-cuvee-blanc",
+        "name": "Chablis Premier Cru Grande Cuvée",
+        "ko": "샤블리 프르미에 크뤼 그랑드 뀌베",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-premiers-cru.html",
+        "source_type": "official",
+        "appellation": "climat:chablis-premier-cru",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-premier-cru-cote-de-lechet-blanc",
+        "name": "Chablis Premier Cru Côte de Léchet",
+        "ko": "샤블리 프르미에 크뤼 코트 드 레셰",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-premiers-cru.html",
+        "source_type": "official",
+        "appellation": "climat:chablis-premier-cru-cote-de-lechet",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-premier-cru-fourchaume-blanc",
+        "name": "Chablis Premier Cru Fourchaume",
+        "ko": "샤블리 프르미에 크뤼 푸르숌",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-premiers-cru.html",
+        "source_type": "official",
+        "appellation": "climat:chablis-premier-cru-fourchaume",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-premier-cru-les-fourneaux-blanc",
+        "name": "Chablis Premier Cru Les Fourneaux",
+        "ko": "샤블리 프르미에 크뤼 레 푸르노",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-premiers-cru.html",
+        "source_type": "official",
+        "appellation": "climat:chablis-premier-cru-les-fourneaux",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-premier-cru-les-lys-blanc",
+        "name": "Chablis Premier Cru Les Lys",
+        "ko": "샤블리 프르미에 크뤼 레 리스",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-premiers-cru.html",
+        "source_type": "official",
+        "appellation": "climat:chablis-premier-cru",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-premier-cru-lhomme-mort-blanc",
+        "name": "Chablis Premier Cru L’Homme Mort",
+        "ko": "샤블리 프르미에 크뤼 롬 모르",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-premiers-cru.html",
+        "source_type": "official",
+        "appellation": "climat:chablis-premier-cru",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-premier-cru-mont-de-milieu-blanc",
+        "name": "Chablis Premier Cru Mont de Milieu",
+        "ko": "샤블리 프르미에 크뤼 몽 드 밀리외",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-premiers-cru.html",
+        "source_type": "official",
+        "appellation": "climat:chablis-premier-cru-mont-de-milieu",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-premier-cru-montee-de-tonnerre-blanc",
+        "name": "Chablis Premier Cru Montée de Tonnerre",
+        "ko": "샤블리 프르미에 크뤼 몽테 드 토네르",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-premiers-cru.html",
+        "source_type": "official",
+        "appellation": "climat:chablis-premier-cru-montee-de-tonnerre",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-premier-cru-montmains-blanc",
+        "name": "Chablis Premier Cru Montmains",
+        "ko": "샤블리 프르미에 크뤼 몽맹",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-premiers-cru.html",
+        "source_type": "official",
+        "appellation": "climat:chablis-premier-cru-montmains",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-premier-cru-vaillons-blanc",
+        "name": "Chablis Premier Cru Vaillons",
+        "ko": "샤블리 프르미에 크뤼 바이용",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-premiers-cru.html",
+        "source_type": "official",
+        "appellation": "climat:chablis-premier-cru-vaillons",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "la-chablisienne-chablis-premier-cru-vaulorent-blanc",
+        "name": "Chablis Premier Cru Vaulorent",
+        "ko": "샤블리 프르미에 크뤼 보로랑",
+        "colour": "blanc",
+        "source_url": "https://chablisienne.com/nos-gammes/nos-premiers-cru.html",
+        "source_type": "official",
+        "appellation": "climat:chablis-premier-cru",
         "grapes": [
           "Chardonnay"
         ]
@@ -11817,8 +12789,11 @@
         "colour": "rouge",
         "source_url": "https://www.vincentgirardin.com/en_US/wine/savigny-les-beaune-rouge",
         "source_type": "official",
-        "note": "생산자 공식 뀌베 목록. AOC 연결은 소유 필지 경계를 의미하지 않습니다.",
-        "appellation": "climat:savigny-les-beaune"
+        "note": "The official source names Les Picotins and Les Pimentiers, without specifying whether Picotins means the Grands or Petits cadastral subdivision.",
+        "appellation": "climat:savigny-les-beaune",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "domaine-vincent-girardin-saint-romain-vieilles-vignes-rouge",
@@ -12949,7 +13924,8 @@
     "village": "Beaune",
     "site": "",
     "sources": [
-      "https://www.weekendwine.com/blogs/decanter-diaries/2026-michelin-grapes-complete-burgundy-producer-rankings"
+      "https://www.weekendwine.com/blogs/decanter-diaries/2026-michelin-grapes-complete-burgundy-producer-rankings",
+      "https://www.louisjadot.com/bo/wp-content/pdf/vins/vin-1582-corton-pougets.pdf"
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
@@ -13030,10 +14006,14 @@
         "id": "louis-jadot-corton-pougets-rouge",
         "name": "Corton Pougets Grand Cru",
         "colour": "rouge",
-        "source_url": "https://www.vistavin.fr/fr/bourgogne/8219-louis-jadot-corton-pougets-grand-cru-2021.html",
-        "source_type": "secondary",
+        "source_url": "https://www.louisjadot.com/bo/wp-content/pdf/vins/vin-1582-corton-pougets.pdf",
+        "source_type": "official",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:corton"
+        "appellation": "climat:corton-les-pougets",
+        "ko": "코르통 푸제 그랑 크뤼",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "louis-jadot-meursault-premier-cru-genevrieres-blanc",
@@ -16270,7 +17250,14 @@
         "source_url": "https://www.vistavin.fr/fr/165eme-vente-des-vins-des-hospices-de-beaune/7196-jean-claude-ramonet-hospices-de-beaune-corton-vergennes-grand-cru-cuvee-paul-chanson-2022.html",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:corton"
+        "appellation": "climat:corton",
+        "vineyards": [
+          "climat:corton-les-vergennes"
+        ],
+        "ko": "오스피스 드 본 코르통 베르젠 그랑 크뤼 뀌베 폴 샹송",
+        "grapes": [
+          "Chardonnay"
+        ]
       },
       {
         "id": "domaine-ramonet-corton-charlemagne-blanc",
@@ -16706,7 +17693,8 @@
     "village": "",
     "site": "",
     "sources": [
-      "https://www.weekendwine.com/blogs/decanter-diaries/2026-michelin-grapes-complete-burgundy-producer-rankings"
+      "https://www.weekendwine.com/blogs/decanter-diaries/2026-michelin-grapes-complete-burgundy-producer-rankings",
+      "https://bouchard-pereetfils.com/fr/iconic/le-corton"
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
@@ -17231,10 +18219,14 @@
         "id": "bouchard-pere-fils-le-corton-rouge",
         "name": "Le Corton grand cru",
         "colour": "rouge",
-        "source_url": "https://www.bourgogne-info.eu/html/bouchard_pere_et_fils.html",
-        "source_type": "secondary",
+        "source_url": "https://bouchard-pereetfils.com/fr/iconic/le-corton",
+        "source_type": "official",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:corton"
+        "appellation": "climat:corton-le-corton",
+        "ko": "르 코르통 그랑 크뤼",
+        "grapes": [
+          "Pinot Noir"
+        ]
       },
       {
         "id": "bouchard-pere-fils-echezeaux-rouge",
@@ -18698,9 +19690,12 @@
           "Syrah"
         ],
         "appellation": "rh:rh-1341",
-        "source_url": "https://www.guigal.com/vin/cote-rotie-la-landonne/",
+        "source_url": "https://www.guigal.com/en/wine/cote-rotie-la-landonne/",
         "source_type": "official",
-        "note": "Les Trésors range. Tech sheet: 100% Syrah, whole bunch; 40 months new oak."
+        "note": "The official source identifies this named vineyard. The map link refers to the cadastral lieu-dit, not the producer’s property boundaries.",
+        "vineyards": [
+          "rh:rh-ld-69007-la-landonne"
+        ]
       },
       {
         "id": "e-guigal-cote-rotie-brune-blonde-rouge",
@@ -19896,7 +20891,9 @@
     "sources": [
       "https://www.chapoutier.com/en/our-wines/the-heart-and-soul-of-m-chapoutier/",
       "https://www.chapoutier.com/en/shop/single-vineyard-selections-60",
-      "https://www.chapoutier.com/en/contact/"
+      "https://www.chapoutier.com/en/contact/",
+      "https://www.chapoutier.com/fr/boutique/laudun/2024/82",
+      "https://www.chapoutier.com/fr/boutique/soledre/2025/564"
     ],
     "source_type": "official",
     "accessed": "2026-10-18",
@@ -20713,6 +21710,33 @@
         "source_url": "https://www.chapoutier.com/en/shop/la-muse-de-rw/2017/107",
         "source_type": "official",
         "note": "Range: Specialities. Sparkling Saint-Péray."
+      },
+      {
+        "id": "m-chapoutier-laudun-joseph-viola-blanc",
+        "name": "Laudun — Joseph Viola & Michel Chapoutier",
+        "ko": "로덩 — 조제프 비올라 & 미셸 샤푸티에",
+        "colour": "blanc",
+        "grapes": [
+          "Grenache Blanc",
+          "Roussanne",
+          "Viognier"
+        ],
+        "appellation": "rh:rh-1349",
+        "source_url": "https://www.chapoutier.com/fr/boutique/laudun/2024/82",
+        "source_type": "official"
+      },
+      {
+        "id": "m-chapoutier-soledre-rouge",
+        "name": "Solèdre — Mathilde Chapoutier Sélection",
+        "ko": "솔레드르 — 마틸드 샤푸티에 셀렉시옹",
+        "colour": "rouge",
+        "grapes": [
+          "Syrah",
+          "Grenache"
+        ],
+        "appellation": "rh:rh-ducheduzes",
+        "source_url": "https://www.chapoutier.com/fr/boutique/soledre/2025/564",
+        "source_type": "official"
       }
     ]
   },
@@ -24702,6 +25726,33 @@
         "source_url": "https://www.lajanasse.com/en/cotes-du-rhone/",
         "source_type": "official",
         "note": "Official page: Côtes-du-Rhône Villages; red clay and rounded pebbles; varieties not stated."
+      },
+      {
+        "id": "domaine-de-la-janasse-igp-principaute-dorange-viognier-blanc",
+        "name": "IGP Principauté d’Orange Viognier Blanc",
+        "ko": "IGP 프랭시포테 도랑주 비오니에 블랑",
+        "colour": "blanc",
+        "source_type": "official",
+        "source_url": "https://www.lajanasse.com/en/igp/",
+        "note": "공식 IGP 카탈로그에서 확인한 와인입니다. 현재 지도에는 해당 IGP가 없어 AOC 장소에 연결하지 않았습니다."
+      },
+      {
+        "id": "domaine-de-la-janasse-igp-mediterranee-rose",
+        "name": "IGP Méditerranée Rosé",
+        "ko": "IGP 메디테라네 로제",
+        "colour": "rose",
+        "source_type": "official",
+        "source_url": "https://www.lajanasse.com/en/igp/",
+        "note": "공식 IGP 카탈로그에서 확인한 와인입니다. 현재 지도에는 해당 IGP가 없어 AOC 장소에 연결하지 않았습니다."
+      },
+      {
+        "id": "domaine-de-la-janasse-igp-principaute-dorange-terre-de-bussiere-rouge",
+        "name": "IGP Principauté d’Orange Terre de Bussière Rouge",
+        "ko": "IGP 프랭시포테 도랑주 테르 드 뷔시에르 루주",
+        "colour": "rouge",
+        "source_type": "official",
+        "source_url": "https://www.lajanasse.com/en/igp/",
+        "note": "공식 IGP 카탈로그에서 확인한 와인입니다. 현재 지도에는 해당 IGP가 없어 AOC 장소에 연결하지 않았습니다."
       }
     ]
   },
@@ -26023,8 +27074,12 @@
           "Marsanne"
         ],
         "appellation": "rh:rh-1370",
-        "source_url": "https://www.cuilleron.com/fr/product/1/blanc-sec/5/saint-peray",
-        "source_type": "official"
+        "source_url": "https://www.cuilleron.com/fr/selection-parcellaires",
+        "source_type": "official",
+        "vineyards": [
+          "rh:rh-ld-07281-biousse"
+        ],
+        "note": "Biousse is a named source lieu-dit in Saint-Péray. The map link identifies the cadastral lieu-dit, not the producer’s parcel boundaries or ownership."
       },
       {
         "id": "domaine-yves-cuilleron-les-rousses",
@@ -26143,7 +27198,8 @@
         ],
         "appellation": "rh:rh-1365",
         "source_url": "https://www.cuilleron.com/fr/product/2/rouge/21/crozes-hermitage-rouge",
-        "source_type": "official"
+        "source_type": "official",
+        "note": "The official producer page locates Les Chassis in Mercurol. The precise cadastral subdivision has not been established."
       },
       {
         "id": "domaine-yves-cuilleron-les-pierres-seches",
@@ -26230,8 +27286,12 @@
           "Syrah"
         ],
         "appellation": "rh:rh-1341",
-        "source_url": "https://www.cuilleron.com/fr/product/2/rouge/27/cote-rotie",
-        "source_type": "official"
+        "source_url": "https://www.cuilleron.com/fr/appellations",
+        "source_type": "official",
+        "vineyards": [
+          "rh:rh-ld-69007-bonnivieres"
+        ],
+        "note": "The producer places Bonnivières in Ampuis, Côte-Rôtie. The cadastral map currently groups the lieu-dit under Côtes du Rhône; that grouping is not an exclusive appellation or ownership statement."
       },
       {
         "id": "domaine-yves-cuilleron-lieu-dit-la-vialliere",
@@ -26242,8 +27302,12 @@
           "Syrah"
         ],
         "appellation": "rh:rh-1341",
-        "source_url": "https://www.cuilleron.com/fr/product/2/rouge/28/cote-rotie",
-        "source_type": "official"
+        "source_url": "https://www.cuilleron.com/fr/appellations",
+        "source_type": "official",
+        "vineyards": [
+          "rh:rh-ld-69007-la-vialliere"
+        ],
+        "note": "The official source identifies this named vineyard. The map link refers to the cadastral lieu-dit, not the producer’s property boundaries."
       },
       {
         "id": "domaine-yves-cuilleron-cote-rotie-bourasseau",
@@ -33139,5 +34203,1804 @@
         "source_type": "official"
       }
     ]
+  },
+  {
+    "id": "chateau-de-nalys",
+    "region": "rhone",
+    "kind": "chateau",
+    "name": "Château de Nalys",
+    "ko": "샤토 드 날리스",
+    "village": "",
+    "site": "https://www.nalys.com/",
+    "sources": [
+      "https://www.guigal.com/tous-les-vins/",
+      "https://www.nalys.com/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-de-nalys-saintes-pierres-de-nalys-blanc",
+        "name": "Saintes Pierres de Nalys Blanc",
+        "ko": "생트 피에르 드 날리스 블랑",
+        "colour": "blanc",
+        "appellation": "rh:rh-1336",
+        "source_url": "https://www.guigal.com/vin/saintes-pierres-de-nalys-blanc/",
+        "source_type": "official"
+      },
+      {
+        "id": "chateau-de-nalys-saintes-pierres-de-nalys-rouge",
+        "name": "Saintes Pierres de Nalys Rouge",
+        "ko": "생트 피에르 드 날리스 루주",
+        "colour": "rouge",
+        "appellation": "rh:rh-1336",
+        "source_url": "https://www.guigal.com/vin/saintes-pierres-de-nalys-rouge/",
+        "source_type": "official"
+      },
+      {
+        "id": "chateau-de-nalys-chateau-de-nalys-blanc",
+        "name": "Château de Nalys Blanc",
+        "ko": "샤토 드 날리스 블랑",
+        "colour": "blanc",
+        "appellation": "rh:rh-1336",
+        "source_url": "https://www.guigal.com/vin/chateau-de-nalys-blanc/",
+        "source_type": "official"
+      },
+      {
+        "id": "chateau-de-nalys-chateau-de-nalys-rouge",
+        "name": "Château de Nalys Rouge",
+        "ko": "샤토 드 날리스 루주",
+        "colour": "rouge",
+        "appellation": "rh:rh-1336",
+        "source_url": "https://www.guigal.com/vin/chateau-de-nalys-rouge/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-jean-paul-benoit-droin",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Jean-Paul & Benoît Droin",
+    "ko": "도멘 장 폴 & 브누아 드루앵",
+    "village": "",
+    "site": "https://www.jeanpaulbenoit-droin.fr/",
+    "sources": [
+      "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+      "https://www.jeanpaulbenoit-droin.fr/fr/vin/17/chablis-grand-cru-hommage-a-louis",
+      "https://www.jeanpaulbenoit-droin.fr/pdf/fr/chablis-grand-cru-valmur-2023-109.pdf"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-jean-paul-benoit-droin-petit-chablis",
+        "name": "Petit Chablis",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:petit-chablis"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis",
+        "name": "Chablis",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-vaillons",
+        "name": "Chablis Premier Cru Vaillons",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis-premier-cru"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-vosgros",
+        "name": "Chablis Premier Cru Vosgros",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis-premier-cru"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-cote-de-lechet",
+        "name": "Chablis Premier Cru Côte de Léchet",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis-premier-cru"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-montmains",
+        "name": "Chablis Premier Cru Montmains",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis-premier-cru"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-vaucoupin",
+        "name": "Chablis Premier Cru Vaucoupin",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis-premier-cru"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-mont-de-milieu",
+        "name": "Chablis Premier Cru Mont de Milieu",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis-premier-cru"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-fourchaume",
+        "name": "Chablis Premier Cru Fourchaume",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis-premier-cru"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-vaulorent",
+        "name": "Chablis Premier Cru Vaulorent",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis-premier-cru"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-montee-de-tonnerre",
+        "name": "Chablis Premier Cru Montée de Tonnerre",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis-premier-cru"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-blanchot",
+        "name": "Chablis Grand Cru Blanchot",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis-grand-cru"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-valmur",
+        "name": "Chablis Grand Cru Valmur",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/pdf/fr/chablis-grand-cru-valmur-2023-109.pdf",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis-grand-cru-valmur",
+        "ko": "샤블리 그랑 크뤼 발뮈르"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-vaudesir",
+        "name": "Chablis Grand Cru Vaudésir",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis-grand-cru"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-grenouille",
+        "name": "Chablis Grand Cru Grenouille",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis-grand-cru"
+      },
+      {
+        "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-hommage-a-louis",
+        "name": "Chablis Grand Cru Hommage à Louis",
+        "colour": "blanc",
+        "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vin/17/chablis-grand-cru-hommage-a-louis",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:chablis-grand-cru"
+      }
+    ],
+    "search_aliases": [
+      "Droin",
+      "Jean Paul Benoît Droin"
+    ]
+  },
+  {
+    "id": "bret-brothers",
+    "region": "burgundy",
+    "kind": "maison",
+    "name": "Bret Brothers",
+    "ko": "브레 브라더스",
+    "village": "",
+    "site": "https://www.bretbrothers.com/",
+    "sources": [
+      "https://www.bretbrothers.com/vin/bretbrothers.php"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bret-brothers-macon-villages-terroirs-du-maconnais",
+        "name": "Mâcon-Villages Terroirs du Mâconnais",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
+        "source_type": "official",
+        "appellation": "climat:macon-villages"
+      },
+      {
+        "id": "bret-brothers-macon-verze-les-perches",
+        "name": "Mâcon-Verzé Les Perches",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
+        "source_type": "official",
+        "appellation": "climat:macon-verze"
+      },
+      {
+        "id": "bret-brothers-macon-chardonnay",
+        "name": "Mâcon-Chardonnay",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
+        "source_type": "official",
+        "appellation": "climat:macon-chardonnay"
+      },
+      {
+        "id": "bret-brothers-macon-chardonnay-les-crays",
+        "name": "Mâcon-Chardonnay Les Crays",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
+        "source_type": "official",
+        "appellation": "climat:macon-chardonnay"
+      },
+      {
+        "id": "bret-brothers-macon-ige-les-vernayes",
+        "name": "Mâcon-Igé Les Vernayes",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
+        "source_type": "official",
+        "appellation": "climat:macon-ige"
+      },
+      {
+        "id": "bret-brothers-macon-ige-en-chanelet",
+        "name": "Mâcon-Igé En Chanelet",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
+        "source_type": "official",
+        "appellation": "climat:macon-ige"
+      },
+      {
+        "id": "bret-brothers-vire-clesse-la-verchere",
+        "name": "Viré-Clessé La Verchère",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
+        "source_type": "official",
+        "appellation": "climat:vire-clesse"
+      },
+      {
+        "id": "bret-brothers-vire-clesse-sous-les-plantes",
+        "name": "Viré-Clessé Sous Les Plantes",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
+        "source_type": "official",
+        "appellation": "climat:vire-clesse"
+      },
+      {
+        "id": "bret-brothers-pouilly-loche-la-colonge",
+        "name": "Pouilly-Loché La Colonge",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
+        "source_type": "official",
+        "appellation": "climat:pouilly-loche"
+      },
+      {
+        "id": "bret-brothers-pouilly-fuisse-terres-de-vergisson",
+        "name": "Pouilly-Fuissé Terres de Vergisson",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
+        "source_type": "official",
+        "appellation": "climat:pouilly-fuisse"
+      },
+      {
+        "id": "bret-brothers-pouilly-fuisse-en-carementrant",
+        "name": "Pouilly-Fuissé En Carementrant",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
+        "source_type": "official",
+        "appellation": "climat:pouilly-fuisse"
+      }
+    ]
+  },
+  {
+    "id": "domaine-la-soufrandiere",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "La Soufrandière",
+    "ko": "라 수프랑디에르",
+    "village": "",
+    "site": "https://www.bretbrothers.com/en/",
+    "sources": [
+      "https://www.bretbrothers.com/en/wine/lasoufrandiere.php"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-la-soufrandiere-macon-vinzelles-le-clos-de-grand-pere",
+        "name": "Mâcon-Vinzelles Le Clos de Grand-Père",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/en/wine/lasoufrandiere.php",
+        "source_type": "official",
+        "appellation": "climat:macon-vinzelles"
+      },
+      {
+        "id": "domaine-la-soufrandiere-saint-veran-la-combe-desroches",
+        "name": "Saint-Véran La Combe DesRoches",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/en/wine/lasoufrandiere.php",
+        "source_type": "official",
+        "appellation": "climat:saint-veran"
+      },
+      {
+        "id": "domaine-la-soufrandiere-saint-veran-la-bonnode",
+        "name": "Saint-Véran La Bonnode",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/en/wine/lasoufrandiere.php",
+        "source_type": "official",
+        "appellation": "climat:saint-veran"
+      },
+      {
+        "id": "domaine-la-soufrandiere-pouilly-vinzelles",
+        "name": "Pouilly-Vinzelles",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/en/wine/lasoufrandiere.php",
+        "source_type": "official",
+        "appellation": "climat:pouilly-vinzelles"
+      },
+      {
+        "id": "domaine-la-soufrandiere-pouilly-fuisse-1er-cru-au-vignerais",
+        "name": "Pouilly-Fuissé 1er Cru Au Vignerais",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/en/wine/lasoufrandiere.php",
+        "source_type": "official",
+        "appellation": "climat:pouilly-fuisse-premier-cru"
+      },
+      {
+        "id": "domaine-la-soufrandiere-pouilly-fuisse-en-chatenay",
+        "name": "Pouilly-Fuissé En Chatenay",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/en/wine/lasoufrandiere.php",
+        "source_type": "official",
+        "appellation": "climat:pouilly-fuisse"
+      },
+      {
+        "id": "domaine-la-soufrandiere-pouilly-vinzelles-les-longeays",
+        "name": "Pouilly-Vinzelles Les Longeays",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/en/wine/lasoufrandiere.php",
+        "source_type": "official",
+        "appellation": "climat:pouilly-vinzelles"
+      },
+      {
+        "id": "domaine-la-soufrandiere-pouilly-vinzelles-les-quarts",
+        "name": "Pouilly-Vinzelles Les Quarts",
+        "colour": "blanc",
+        "source_url": "https://www.bretbrothers.com/en/wine/lasoufrandiere.php",
+        "source_type": "official",
+        "appellation": "climat:pouilly-vinzelles"
+      }
+    ]
+  },
+  {
+    "id": "domaine-montirius",
+    "region": "rhone",
+    "kind": "domaine",
+    "name": "Domaine Montirius",
+    "ko": "도멘 몽티리우스",
+    "village": "",
+    "site": "https://www.montirius.com/",
+    "sources": [
+      "https://www.montirius.com/a-o-c-gigondas-1",
+      "https://www.montirius.com/a-o-c-vacqueyras-1"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-montirius-la-tour",
+        "name": "La Tour",
+        "colour": "rouge",
+        "source_url": "https://www.montirius.com/a-o-c-gigondas-1",
+        "source_type": "official",
+        "grapes": [
+          "Grenache",
+          "Mourvèdre"
+        ],
+        "appellation": "rh:rh-1366"
+      },
+      {
+        "id": "domaine-montirius-terre-des-aines",
+        "name": "Terre des Aînés",
+        "colour": "rouge",
+        "source_url": "https://www.montirius.com/a-o-c-gigondas-1",
+        "source_type": "official",
+        "grapes": [
+          "Grenache",
+          "Mourvèdre"
+        ],
+        "appellation": "rh:rh-1366"
+      },
+      {
+        "id": "domaine-montirius-confidentiel",
+        "name": "Confidentiel",
+        "colour": "rouge",
+        "source_url": "https://www.montirius.com/a-o-c-gigondas-1",
+        "source_type": "official",
+        "grapes": [
+          "Grenache",
+          "Mourvèdre"
+        ],
+        "appellation": "rh:rh-1366"
+      },
+      {
+        "id": "domaine-montirius-mineral",
+        "name": "Minéral",
+        "colour": "blanc",
+        "source_url": "https://www.montirius.com/a-o-c-vacqueyras-1",
+        "source_type": "official",
+        "grapes": [
+          "Bourboulenc",
+          "Grenache Blanc",
+          "Roussanne"
+        ],
+        "appellation": "rh:rh-1373"
+      },
+      {
+        "id": "domaine-montirius-clos-alba",
+        "name": "Clos Alba",
+        "colour": "blanc",
+        "source_url": "https://www.montirius.com/a-o-c-vacqueyras-1",
+        "source_type": "official",
+        "grapes": [
+          "Bourboulenc",
+          "Roussanne"
+        ],
+        "appellation": "rh:rh-1373"
+      },
+      {
+        "id": "domaine-montirius-perle-de-rosee",
+        "name": "Perle de Rosée",
+        "colour": "rose",
+        "source_url": "https://www.montirius.com/a-o-c-vacqueyras-1",
+        "source_type": "official",
+        "grapes": [
+          "Grenache"
+        ],
+        "appellation": "rh:rh-1373"
+      },
+      {
+        "id": "domaine-montirius-le-village",
+        "name": "Le Village",
+        "colour": "rouge",
+        "source_url": "https://www.montirius.com/a-o-c-vacqueyras-1",
+        "source_type": "official",
+        "grapes": [
+          "Grenache",
+          "Syrah"
+        ],
+        "appellation": "rh:rh-1373"
+      },
+      {
+        "id": "domaine-montirius-garrigues",
+        "name": "Garrigues",
+        "colour": "rouge",
+        "source_url": "https://www.montirius.com/a-o-c-vacqueyras-1",
+        "source_type": "official",
+        "grapes": [
+          "Grenache",
+          "Syrah"
+        ],
+        "appellation": "rh:rh-1373"
+      },
+      {
+        "id": "domaine-montirius-le-clos",
+        "name": "Le Clos",
+        "colour": "rouge",
+        "source_url": "https://www.montirius.com/a-o-c-vacqueyras-1",
+        "source_type": "official",
+        "grapes": [
+          "Grenache",
+          "Syrah"
+        ],
+        "appellation": "rh:rh-1373"
+      }
+    ]
+  },
+  {
+    "id": "les-vignerons-createurs",
+    "region": "rhone",
+    "kind": "winery",
+    "name": "Les Vignerons Créateurs",
+    "ko": "레 비뉴롱 크레아퇴르",
+    "village": "",
+    "site": "https://www.vigneronscreateurs.com/",
+    "sources": [
+      "https://www.vigneronscreateurs.com/nos-aop-clairette-de-bellegarde/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "les-vignerons-createurs-la-serigraphie",
+        "name": "La Sérigraphie",
+        "colour": "blanc",
+        "source_url": "https://www.vigneronscreateurs.com/nos-aop-clairette-de-bellegarde/",
+        "source_type": "official",
+        "grapes": [
+          "Clairette"
+        ],
+        "appellation": "rh:rh-1293"
+      },
+      {
+        "id": "les-vignerons-createurs-terracaillou",
+        "name": "Terracaillou",
+        "colour": "blanc",
+        "source_url": "https://www.vigneronscreateurs.com/nos-aop-clairette-de-bellegarde/",
+        "source_type": "official",
+        "grapes": [
+          "Clairette"
+        ],
+        "appellation": "rh:rh-1293"
+      }
+    ]
+  },
+  {
+    "id": "domaine-de-grangeneuve",
+    "region": "rhone",
+    "kind": "domaine",
+    "name": "Domaine de Grangeneuve",
+    "ko": "도멘 드 그랑뇌브",
+    "village": "",
+    "site": "https://domainedegrangeneuve.fr/",
+    "sources": [
+      "https://domainedegrangeneuve.fr/produit/vieilles-vignes/",
+      "https://domainedegrangeneuve.fr/produit/terre-depices/",
+      "https://domainedegrangeneuve.fr/produit/la-truffiere/",
+      "https://domainedegrangeneuve.fr/produit/les-dames-blanches-du-sud/",
+      "https://domainedegrangeneuve.fr/produit/v-viognier/",
+      "https://domainedegrangeneuve.fr/produit/le-rose-de-grangeneuve-magnum/",
+      "https://domainedegrangeneuve.fr/produit/initiale-h/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-de-grangeneuve-vieilles-vignes",
+        "name": "Vieilles Vignes",
+        "colour": "rouge",
+        "source_url": "https://domainedegrangeneuve.fr/produit/vieilles-vignes/",
+        "source_type": "official",
+        "grapes": [
+          "Grenache",
+          "Syrah"
+        ],
+        "appellation": "rh:rh-2295"
+      },
+      {
+        "id": "domaine-de-grangeneuve-terre-depices",
+        "name": "Terre d’Epices",
+        "colour": "rouge",
+        "source_url": "https://domainedegrangeneuve.fr/produit/terre-depices/",
+        "source_type": "official",
+        "grapes": [
+          "Grenache",
+          "Syrah"
+        ],
+        "appellation": "rh:rh-2295"
+      },
+      {
+        "id": "domaine-de-grangeneuve-la-truffiere",
+        "name": "La Truffière",
+        "colour": "rouge",
+        "source_url": "https://domainedegrangeneuve.fr/produit/la-truffiere/",
+        "source_type": "official",
+        "appellation": "rh:rh-2295"
+      },
+      {
+        "id": "domaine-de-grangeneuve-les-dames-blanches-du-sud",
+        "name": "Les Dames Blanches du Sud",
+        "colour": "blanc",
+        "source_url": "https://domainedegrangeneuve.fr/produit/les-dames-blanches-du-sud/",
+        "source_type": "official",
+        "grapes": [
+          "Viognier",
+          "Roussanne",
+          "Marsanne",
+          "Grenache Blanc"
+        ],
+        "appellation": "rh:rh-2295"
+      },
+      {
+        "id": "domaine-de-grangeneuve-v-viognier",
+        "name": "V – Viognier",
+        "colour": "blanc",
+        "source_url": "https://domainedegrangeneuve.fr/produit/v-viognier/",
+        "source_type": "official",
+        "grapes": [
+          "Viognier"
+        ],
+        "note": "생산자 공식 목록에 등록된 와인입니다. 원산지 명칭은 별도로 표시하지 않습니다."
+      },
+      {
+        "id": "domaine-de-grangeneuve-le-rose-de-grangeneuve",
+        "name": "Le Rosé de Grangeneuve",
+        "colour": "rose",
+        "source_url": "https://domainedegrangeneuve.fr/produit/le-rose-de-grangeneuve-magnum/",
+        "source_type": "official",
+        "grapes": [
+          "Grenache",
+          "Cinsault",
+          "Syrah"
+        ],
+        "appellation": "rh:rh-2295"
+      },
+      {
+        "id": "domaine-de-grangeneuve-linitiale-h",
+        "name": "L’Initiale H",
+        "colour": "rouge",
+        "source_url": "https://domainedegrangeneuve.fr/produit/initiale-h/",
+        "source_type": "official",
+        "grapes": [
+          "Grenache",
+          "Syrah"
+        ],
+        "note": "생산자 공식 목록에 등록된 와인입니다. 원산지 명칭은 별도로 표시하지 않습니다."
+      }
+    ]
+  },
+  {
+    "id": "domaine-felix",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Félix",
+    "ko": "도멘 펠릭스",
+    "village": "Saint-Bris-le-Vineux",
+    "site": "https://domaine-felix.com/",
+    "sources": [
+      "https://domaine-felix.com/public/vins-rouges.php?bouteille=irancy_la_grande_cote_est",
+      "https://domaine-felix.com/public/vins-rouges.php?bouteille=irancy_cuvee_saint-fereol",
+      "https://domaine-felix.com/public/vins-rouges.php?bouteille=irancy_palotte",
+      "https://domaine-felix.com/public/vins-blancs.php?bouteille=saint-bris",
+      "https://domaine-felix.com/public/vins-blancs.php?bouteille=saint-bris_cuvee_sainte_claire"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-felix-irancy-la-grande-cote-est",
+        "name": "Irancy La Grande Côte Est",
+        "ko": "이랑시 라 그랑드 코트 에스트",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:irancy",
+        "source_url": "https://domaine-felix.com/public/vins-rouges.php?bouteille=irancy_la_grande_cote_est",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-felix-irancy-cuvee-saint-fereol",
+        "name": "Irancy Cuvée Saint-Féréol",
+        "ko": "이랑시 뀌베 생 페레올",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:irancy",
+        "source_url": "https://domaine-felix.com/public/vins-rouges.php?bouteille=irancy_cuvee_saint-fereol",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-felix-irancy-palotte",
+        "name": "Irancy Palotte",
+        "ko": "이랑시 팔로트",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir",
+          "César"
+        ],
+        "appellation": "climat:irancy",
+        "source_url": "https://domaine-felix.com/public/vins-rouges.php?bouteille=irancy_palotte",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-felix-saint-bris",
+        "name": "Saint-Bris",
+        "ko": "생 브리",
+        "colour": "blanc",
+        "grapes": [
+          "Sauvignon Blanc"
+        ],
+        "appellation": "climat:saint-bris",
+        "source_url": "https://domaine-felix.com/public/vins-blancs.php?bouteille=saint-bris",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-felix-saint-bris-cuvee-sainte-claire",
+        "name": "Saint-Bris Cuvée Sainte Claire",
+        "ko": "생 브리 뀌베 생트 클레르",
+        "colour": "blanc",
+        "grapes": [
+          "Sauvignon Blanc"
+        ],
+        "appellation": "climat:saint-bris",
+        "source_url": "https://domaine-felix.com/public/vins-blancs.php?bouteille=saint-bris_cuvee_sainte_claire",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-la-croix-montjoie",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine La Croix Montjoie",
+    "ko": "도멘 라 크루아 몽주아",
+    "village": "Tharoiseau",
+    "site": "https://www.lacroixmontjoie.com/",
+    "sources": [
+      "https://www.lacroixmontjoie.com/en/nos-vins",
+      "https://www.lacroixmontjoie.com/en/l-appellation-vezelay",
+      "https://domainelacroixmontjoie.mybaqio.com/products/49125-impatiente?variant=138890"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-la-croix-montjoie-vezelay-limpatiente",
+        "name": "Vézelay L’Impatiente",
+        "ko": "베즐레 랭파시앙트",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:vezelay",
+        "source_url": "https://www.lacroixmontjoie.com/en/nos-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-la-croix-montjoie-vezelay-lelegante",
+        "name": "Vézelay L’Elégante",
+        "ko": "베즐레 렐레강트",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:vezelay",
+        "source_url": "https://www.lacroixmontjoie.com/en/nos-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-la-croix-montjoie-vezelay-la-voluptueuse",
+        "name": "Vézelay La Voluptueuse",
+        "ko": "베즐레 라 볼륍튀외즈",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:vezelay",
+        "source_url": "https://www.lacroixmontjoie.com/en/nos-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-la-croix-montjoie-vezelay-en-merlutte",
+        "name": "Vézelay En Merlutte",
+        "ko": "베즐레 앙 메를뤼트",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:vezelay",
+        "source_url": "https://www.lacroixmontjoie.com/en/nos-vins",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "chateau-dorsan",
+    "region": "rhone",
+    "kind": "chateau",
+    "name": "Château d’Orsan",
+    "ko": "샤토 도르상",
+    "village": "",
+    "site": "https://www.chateau-orsan.com/",
+    "sources": [
+      "https://www.chateau-orsan.com/en/vins/our-wines/chusclan/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-dorsan-chusclan",
+        "name": "Chusclan",
+        "ko": "쉬스클랑",
+        "colour": "rouge",
+        "grapes": [
+          "Grenache",
+          "Syrah",
+          "Carignan"
+        ],
+        "appellation": "rh:rh-1348",
+        "source_url": "https://www.chateau-orsan.com/en/vins/our-wines/chusclan/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "chateau-de-fontsegugne",
+    "region": "rhone",
+    "kind": "chateau",
+    "name": "Château de Fontségugne",
+    "ko": "샤토 드 퐁세귄",
+    "village": "",
+    "site": "https://www.fontsegugne.com/",
+    "sources": [
+      "https://www.fontsegugne.com/nos-vins"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-de-fontsegugne-gadagne",
+        "name": "Gadagne",
+        "ko": "가다뉴",
+        "colour": "rouge",
+        "grapes": [
+          "Grenache",
+          "Syrah"
+        ],
+        "appellation": "rh:rh-2527",
+        "source_url": "https://www.fontsegugne.com/nos-vins",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-la-cabotte",
+    "region": "rhone",
+    "kind": "domaine",
+    "name": "Domaine La Cabotte",
+    "ko": "도멘 라 카보트",
+    "village": "",
+    "site": "https://www.cabotte.com/",
+    "sources": [
+      "https://www.cabotte.com/wp-content/uploads/2022/02/Fiche-Technique-Vin-Domaine-La-Cabotte-GARANCE-Rouge-2019.pdf"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-la-cabotte-garance",
+        "name": "Garance",
+        "ko": "가랑스",
+        "colour": "rouge",
+        "grapes": [],
+        "appellation": "rh:rh-1708",
+        "source_url": "https://www.cabotte.com/wp-content/uploads/2022/02/Fiche-Technique-Vin-Domaine-La-Cabotte-GARANCE-Rouge-2019.pdf",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "vignolis",
+    "region": "rhone",
+    "kind": "winery",
+    "name": "Vignolis",
+    "ko": "비뇰리스",
+    "village": "",
+    "site": "https://www.vignolis.fr/",
+    "sources": [
+      "https://www.vignolis.fr/fr/catalogue/f1-4-nos-vins/f2-41-cdr-villages-nyons-et-cru-aoc/id-22-cotes-du-rhone-villages-nyons-exuberance-rouge-75-cl-carton-de-6-bouteilles"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "vignolis-exuberance",
+        "name": "Exubérance",
+        "ko": "엑쥐베랑스",
+        "colour": "rouge",
+        "grapes": [
+          "Syrah",
+          "Grenache"
+        ],
+        "appellation": "rh:rh-2863",
+        "source_url": "https://www.vignolis.fr/fr/catalogue/f1-4-nos-vins/f2-41-cdr-villages-nyons-et-cru-aoc/id-22-cotes-du-rhone-villages-nyons-exuberance-rouge-75-cl-carton-de-6-bouteilles",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "cave-la-comtadine",
+    "region": "rhone",
+    "kind": "winery",
+    "name": "Cave La Comtadine",
+    "ko": "카브 라 콩타딘",
+    "village": "",
+    "site": "https://cavelacomtadine.com/",
+    "sources": [
+      "https://cavelacomtadine.com/wp-content/uploads/2021/05/DOMAINE-JAS-DE-PIERRE.pdf"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "cave-la-comtadine-domaine-jas-de-pierre-puymeras",
+        "name": "Domaine Jas de Pierre Puyméras",
+        "ko": "도멘 자 드 피에르 퓌메라",
+        "colour": "rouge",
+        "grapes": [
+          "Grenache",
+          "Syrah",
+          "Carignan"
+        ],
+        "appellation": "rh:rh-1710",
+        "source_url": "https://cavelacomtadine.com/wp-content/uploads/2021/05/DOMAINE-JAS-DE-PIERRE.pdf",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "terroir-daronton",
+    "region": "rhone",
+    "kind": "maison",
+    "name": "Terroir Daronton",
+    "ko": "테루아 다롱통",
+    "village": "",
+    "site": "https://www.terroirdaronton.fr/",
+    "sources": [
+      "https://www.terroirdaronton.fr/nos-vins/les-villages/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "terroir-daronton-roaix-rouge",
+        "name": "Roaix Rouge",
+        "ko": "로에 루즈",
+        "colour": "rouge",
+        "grapes": [],
+        "appellation": "rh:rh-1351",
+        "source_url": "https://www.terroirdaronton.fr/nos-vins/les-villages/",
+        "source_type": "official"
+      },
+      {
+        "id": "terroir-daronton-sablet-rouge",
+        "name": "Sablet Rouge",
+        "ko": "사블레 루즈",
+        "colour": "rouge",
+        "grapes": [
+          "Grenache",
+          "Syrah",
+          "Mourvèdre"
+        ],
+        "appellation": "rh:rh-1354",
+        "source_url": "https://www.terroirdaronton.fr/nos-vins/les-villages/",
+        "source_type": "official"
+      },
+      {
+        "id": "terroir-daronton-seguret-rouge",
+        "name": "Séguret Rouge",
+        "ko": "세귀레 루즈",
+        "colour": "rouge",
+        "grapes": [],
+        "appellation": "rh:rh-1358",
+        "source_url": "https://www.terroirdaronton.fr/nos-vins/les-villages/",
+        "source_type": "official"
+      },
+      {
+        "id": "terroir-daronton-vaison-la-romaine-rouge",
+        "name": "Vaison-la-Romaine Rouge",
+        "ko": "베종 라 로멘 루즈",
+        "colour": "rouge",
+        "grapes": [
+          "Grenache",
+          "Syrah"
+        ],
+        "appellation": "rh:rh-2828",
+        "source_url": "https://www.terroirdaronton.fr/nos-vins/les-villages/",
+        "source_type": "official"
+      },
+      {
+        "id": "terroir-daronton-visan-rouge",
+        "name": "Visan Rouge",
+        "ko": "비장 루즈",
+        "colour": "rouge",
+        "grapes": [],
+        "appellation": "rh:rh-cotesdurhonevillagesvisan",
+        "source_url": "https://www.terroirdaronton.fr/nos-vins/les-villages/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-de-la-chesnay",
+    "region": "rhone",
+    "kind": "domaine",
+    "name": "Domaine de la Chesnay",
+    "ko": "도멘 드 라 셰네",
+    "village": "",
+    "site": "https://www.domainedelachesnay.com/",
+    "sources": [
+      "https://www.domainedelachesnay.com/cuvees"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-de-la-chesnay-rochegude",
+        "name": "Rochegude",
+        "ko": "로슈귀드",
+        "colour": "rouge",
+        "grapes": [
+          "Grenache",
+          "Syrah",
+          "Carignan"
+        ],
+        "appellation": "rh:rh-1352",
+        "source_url": "https://www.domainedelachesnay.com/cuvees",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "les-vignerons-de-valleon",
+    "region": "rhone",
+    "kind": "winery",
+    "name": "Les Vignerons de Valléon",
+    "ko": "레 비뉴롱 드 발레옹",
+    "village": "",
+    "site": "https://www.valleon.fr/",
+    "sources": [
+      "https://www.valleon.fr/cuvees-reserve/tethys-rousset-les-vignes-2024-cotes-du-rhone-villages_17.htm",
+      "https://www.valleon.fr/cuvees-reserve/st-pantaleon-les-vignes-reserve-cotes-du-rhone-villages-2024-cuvee-cella-sancti_43.htm"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "les-vignerons-de-valleon-tethys",
+        "name": "Téthys",
+        "ko": "테티스",
+        "colour": "rouge",
+        "grapes": [
+          "Grenache",
+          "Syrah"
+        ],
+        "appellation": "rh:rh-1353",
+        "source_url": "https://www.valleon.fr/cuvees-reserve/tethys-rousset-les-vignes-2024-cotes-du-rhone-villages_17.htm",
+        "source_type": "official"
+      },
+      {
+        "id": "les-vignerons-de-valleon-cella-sancti",
+        "name": "Cella Sancti",
+        "ko": "첼라 상크티",
+        "colour": "rouge",
+        "grapes": [
+          "Grenache",
+          "Syrah"
+        ],
+        "appellation": "rh:rh-1357",
+        "source_url": "https://www.valleon.fr/cuvees-reserve/st-pantaleon-les-vignes-reserve-cotes-du-rhone-villages-2024-cuvee-cella-sancti_43.htm",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-saladin",
+    "region": "rhone",
+    "kind": "domaine",
+    "name": "Domaine Saladin",
+    "ko": "도멘 살라댕",
+    "village": "",
+    "site": "https://www.domaine-saladin.com/",
+    "sources": [
+      "https://www.domaine-saladin.com/en/home/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-saladin-fan-de-lune",
+        "name": "Fan dé Lune",
+        "ko": "팡 드 뤼느",
+        "colour": "rouge",
+        "grapes": [],
+        "appellation": "rh:rh-2841",
+        "source_url": "https://www.domaine-saladin.com/en/home/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-sainte-anne",
+    "region": "rhone",
+    "kind": "domaine",
+    "name": "Domaine Sainte Anne",
+    "ko": "도멘 생트 안",
+    "village": "",
+    "site": "https://www.vinsdesaintgervais.com/domaine-sainte-anne",
+    "sources": [
+      "https://www.vinsdesaintgervais.com/domaine-sainte-anne"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-sainte-anne-les-rouvieres",
+        "name": "Les Rouvières",
+        "ko": "레 루비에르",
+        "colour": "rouge",
+        "grapes": [
+          "Grenache",
+          "Syrah",
+          "Mourvèdre"
+        ],
+        "appellation": "rh:rh-1355",
+        "source_url": "https://www.vinsdesaintgervais.com/domaine-sainte-anne",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "cave-de-saint-maurice",
+    "region": "rhone",
+    "kind": "winery",
+    "name": "Cave de Saint-Maurice",
+    "ko": "카브 드 생 모리스",
+    "village": "",
+    "site": "https://cavesaintmaurice.fr/",
+    "sources": [
+      "https://cavesaintmaurice.fr/cuvees-domaines-chateaux/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "cave-de-saint-maurice-le-marquis-de-la-charce",
+        "name": "Le Marquis de la Charce",
+        "ko": "르 마르키 드 라 샤르스",
+        "colour": "rouge",
+        "grapes": [
+          "Syrah",
+          "Grenache"
+        ],
+        "appellation": "rh:rh-1356",
+        "source_url": "https://cavesaintmaurice.fr/cuvees-domaines-chateaux/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-les-grands-bois",
+    "region": "rhone",
+    "kind": "domaine",
+    "name": "Domaine Les Grands Bois",
+    "ko": "도멘 레 그랑 부아",
+    "village": "",
+    "site": "https://grands-bois.com/",
+    "sources": [
+      "https://grands-bois.com/nos-vins/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-les-grands-bois-philippine",
+        "name": "Philippine",
+        "ko": "필리핀",
+        "colour": "rouge",
+        "grapes": [
+          "Grenache",
+          "Syrah"
+        ],
+        "appellation": "rh:rh-2826",
+        "source_url": "https://grands-bois.com/nos-vins/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-des-gravennes",
+    "region": "rhone",
+    "kind": "domaine",
+    "name": "Domaine des Gravennes",
+    "ko": "도멘 데 그라벤",
+    "village": "",
+    "site": "https://www.domainedesgravennes.com/",
+    "sources": [
+      "https://www.domainedesgravennes.com/les-cuvees/terre-dhistoire/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-des-gravennes-terre-dhistoire",
+        "name": "Terre d’Histoire",
+        "ko": "테르 디스토아르",
+        "colour": "rouge",
+        "grapes": [
+          "Grenache",
+          "Syrah"
+        ],
+        "appellation": "rh:rh-2827",
+        "source_url": "https://www.domainedesgravennes.com/les-cuvees/terre-dhistoire/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "clos-bellane",
+    "region": "rhone",
+    "kind": "domaine",
+    "name": "Clos Bellane",
+    "ko": "클로 벨란",
+    "village": "",
+    "site": "https://domainesdumont.com/",
+    "sources": [
+      "https://domainesdumont.com/nos-vins-clos-bellane/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "clos-bellane-rouge",
+        "name": "Clos Bellane Rouge",
+        "ko": "클로 벨란 루즈",
+        "colour": "rouge",
+        "grapes": [],
+        "appellation": "rh:rh-1359",
+        "source_url": "https://domainesdumont.com/nos-vins-clos-bellane/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-de-cousignac",
+    "region": "rhone",
+    "kind": "domaine",
+    "name": "Domaine de Cousignac",
+    "ko": "도멘 드 쿠지냑",
+    "village": "",
+    "site": "https://domainedecousignac.fr/",
+    "sources": [
+      "https://domainedecousignac.fr/les-vins/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-de-cousignac-parcelle-nord-rouge",
+        "name": "Parcelle Nord Rouge",
+        "ko": "파르셀 노르 루즈",
+        "colour": "rouge",
+        "grapes": [],
+        "appellation": "rh:rh-1374",
+        "source_url": "https://domainedecousignac.fr/les-vins/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-du-trapadis",
+    "region": "rhone",
+    "kind": "domaine",
+    "name": "Domaine du Trapadis",
+    "ko": "도멘 뒤 트라파디",
+    "village": "",
+    "site": "https://www.domainedutrapadis.com/",
+    "sources": [
+      "https://www.domainedutrapadis.com/wp-content/uploads/2026/03/VDN-2024-1.pdf"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-du-trapadis-rasteau-vdn-grenat",
+        "name": "Rasteau Vin Doux Naturel Grenat",
+        "ko": "라스토 뱅 두 나튀렐 그르나",
+        "colour": "rouge",
+        "grapes": [
+          "Grenache Noir",
+          "Carignan"
+        ],
+        "appellation": "rh:rh-1403",
+        "source_url": "https://www.domainedutrapadis.com/wp-content/uploads/2026/03/VDN-2024-1.pdf",
+        "source_type": "official",
+        "style": "sweet"
+      }
+    ]
+  },
+  {
+    "id": "domaine-nicole-lamarche",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Nicole Lamarche",
+    "ko": "도멘 니콜 라마르슈",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.ds-collection.com/fr_FR/vin/domaine-lamarche-nicole-la-grande-rue-grand-cru-monopole-200"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-nicole-lamarche-la-grande-rue",
+        "name": "La Grande Rue Grand Cru",
+        "ko": "라 그랑 뤼 그랑 크뤼",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:la-grande-rue",
+        "source_url": "https://www.ds-collection.com/fr_FR/vin/domaine-lamarche-nicole-la-grande-rue-grand-cru-monopole-200",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "domaine-bizot",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Bizot",
+    "ko": "도멘 비조",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://kermitlynch.com/wine/domaine-bizot/1933/BZ22",
+      "https://www.kinoshita-intl.co.jp/products/detail.html?id=3370&w=14"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-bizot-charlemagne-grand-cru",
+        "name": "Charlemagne Grand Cru",
+        "ko": "샤를마뉴 그랑 크뤼",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:charlemagne",
+        "source_url": "https://kermitlynch.com/wine/domaine-bizot/1933/BZ22",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "domaine-bertagna",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Bertagna",
+    "ko": "도멘 베르타냐",
+    "village": "",
+    "site": "https://www.domainebertagna.com/",
+    "sources": [
+      "https://www.domainebertagna.com/vougeot-village",
+      "https://www.domainebertagna.com/vougeot-village-chardonnay"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-bertagna-vougeot-le-village-rouge",
+        "name": "Vougeot Le Village Rouge",
+        "ko": "부조 르 빌라주 루즈",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:vougeot",
+        "source_url": "https://www.domainebertagna.com/vougeot-village",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bertagna-vougeot-le-village-blanc",
+        "name": "Vougeot Le Village Blanc",
+        "ko": "부조 르 빌라주 블랑",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "appellation": "climat:vougeot",
+        "source_url": "https://www.domainebertagna.com/vougeot-village-chardonnay",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-moingeon-andre-et-fils",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Moingeon André et Fils",
+    "ko": "도멘 무앵종 앙드레 에 피스",
+    "village": "",
+    "site": "https://www.vins-moingeon.com/",
+    "sources": [
+      "https://www.vins-moingeon.com/vins/blagny-rouge-trezin.html"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-moingeon-andre-et-fils-blagny-le-trezin",
+        "name": "Blagny Le Trézin",
+        "ko": "블라니 르 트레쟁",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:blagny",
+        "source_url": "https://www.vins-moingeon.com/vins/blagny-rouge-trezin.html",
+        "source_type": "official"
+      }
+    ],
+    "search_aliases": [
+      "Moingeon",
+      "André Moingeon"
+    ]
+  },
+  {
+    "id": "domaine-comte-senard",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Comte Senard",
+    "ko": "도멘 콩트 스나르",
+    "village": "",
+    "site": "https://domainesenard.com/",
+    "sources": [
+      "https://domainesenard.com/vin/corton-grand-cru-monopole-clos-des-meix/",
+      "https://domainesenard.com/vin/corton-grand-cru-les-paulands/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": [
+      4.859294,
+      47.065954
+    ],
+    "wines": [
+      {
+        "id": "domaine-comte-senard-corton-clos-des-meix",
+        "name": "Corton Grand Cru Clos des Meix",
+        "ko": "코르통 그랑 크뤼 클로 데 메",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:corton-clos-des-meix",
+        "source_url": "https://domainesenard.com/vin/corton-grand-cru-monopole-clos-des-meix/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-comte-senard-corton-les-paulands",
+        "name": "Corton Grand Cru Les Paulands",
+        "ko": "코르통 그랑 크뤼 레 폴랑",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:corton-les-paulands",
+        "source_url": "https://domainesenard.com/vin/corton-grand-cru-les-paulands/",
+        "source_type": "official"
+      }
+    ],
+    "address": "1 Rue des Chaumes 21420 Aloxe-Corton",
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "Official address: https://domainesenard.com/vin/corton-grand-cru-monopole-clos-des-meix/ ; BAN via IGN Géoplateforme (Licence Ouverte): https://data.geopf.fr/geocodage/search?q=1+rue+des+Chaumes+21420+Aloxe-Corton&limit=1&index=address ; BAN ID 21010_0019_00001, score 0.938, accessed 2026-10-19. Address point, not a verified cellar entrance. No usable Wikidata coordinate found in this review."
+  },
+  {
+    "id": "domaine-gaston-et-pierre-ravaut",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Gaston et Pierre Ravaut",
+    "ko": "도멘 가스통 에 피에르 라보",
+    "village": "",
+    "site": "https://domaine-ravaut.fr/",
+    "sources": [
+      "https://domaine-ravaut.fr/produit/corton-grand-cru/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-gaston-et-pierre-ravaut-corton",
+        "name": "Corton Grand Cru",
+        "ko": "코르통 그랑 크뤼",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:corton",
+        "source_url": "https://domaine-ravaut.fr/produit/corton-grand-cru/",
+        "source_type": "official",
+        "vineyards": [
+          "climat:corton-les-bressandes",
+          "climat:corton-hautes-mourottes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "capitain-gagnerot",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Capitain-Gagnerot",
+    "ko": "카피탱 가녜로",
+    "village": "",
+    "site": "https://www.capitain-gagnerot.com/",
+    "sources": [
+      "https://www.capitain-gagnerot.com/corton-grand-cru-les-grandes-lolieres/",
+      "https://www.capitain-gagnerot.com/corton-grand-cru-les-marechaudes/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "capitain-gagnerot-corton-les-grandes-lolieres",
+        "name": "Corton Grand Cru Les Grandes Lolières",
+        "ko": "코르통 그랑 크뤼 레 그랑드 롤리에르",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:corton-les-grandes-lolieres",
+        "source_url": "https://www.capitain-gagnerot.com/corton-grand-cru-les-grandes-lolieres/",
+        "source_type": "official"
+      },
+      {
+        "id": "capitain-gagnerot-corton-les-marechaudes",
+        "name": "Corton Grand Cru Les Maréchaudes",
+        "ko": "코르통 그랑 크뤼 레 마레쇼드",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:corton-les-marechaudes",
+        "source_url": "https://www.capitain-gagnerot.com/corton-grand-cru-les-marechaudes/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-louis-lequin",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Louis Lequin",
+    "ko": "도멘 루이 르캥",
+    "village": "",
+    "site": "https://www.louis-lequin.com/",
+    "sources": [
+      "https://www.louis-lequin.com/vin/corton-grand-cru-les-languettes/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-louis-lequin-corton-les-languettes",
+        "name": "Corton Grand Cru Les Languettes",
+        "ko": "코르통 그랑 크뤼 레 랑게트",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:corton-les-languettes",
+        "source_url": "https://www.louis-lequin.com/vin/corton-grand-cru-les-languettes/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-jean-fery",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Jean Féry",
+    "ko": "도멘 장 페리",
+    "village": "",
+    "site": "https://www.fery-vin.fr/",
+    "sources": [
+      "https://www.fery-vin.fr/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-jean-fery-corton-les-chaumes",
+        "name": "Corton Grand Cru Les Chaumes",
+        "ko": "코르통 그랑 크뤼 레 쇼므",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:corton-les-chaumes",
+        "source_url": "https://www.fery-vin.fr/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-vincent-bouzereau",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Vincent Bouzereau",
+    "ko": "도멘 뱅상 부즈로",
+    "village": "",
+    "site": "https://vincentbouzereau.com/",
+    "sources": [
+      "https://vincentbouzereau.com/wp-content/uploads/2020/11/GB_VB_FT_Corton-Les-Fie%CC%80tres-rge.pdf"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-vincent-bouzereau-corton-les-fietres",
+        "name": "Corton Grand Cru Les Fiètres",
+        "ko": "코르통 그랑 크뤼 레 피에트르",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:corton-les-fietres",
+        "source_url": "https://vincentbouzereau.com/wp-content/uploads/2020/11/GB_VB_FT_Corton-Les-Fie%CC%80tres-rge.pdf",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "domaine-raymond-et-damien-jacob",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Raymond et Damien Jacob",
+    "ko": "도멘 레몽 에 다미앵 자코브",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.hachette-vins.com/guide-vins/producteurs/638/raymond-et-damien-jacob/"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-10-19",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "domaine-raymond-et-damien-jacob-corton-les-carrieres",
+        "name": "Corton Grand Cru Les Carrières",
+        "ko": "코르통 그랑 크뤼 레 카리에르",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:corton-les-carrieres",
+        "source_url": "https://www.hachette-vins.com/guide-vins/producteurs/638/raymond-et-damien-jacob/",
+        "source_type": "secondary",
+        "note": "과거 Guide Hachette 수록 와인. 현재 생산·판매 여부는 미검증."
+      }
+    ]
+  },
+  {
+    "id": "domaine-genot-boulanger",
+    "region": "burgundy",
+    "kind": "domaine",
+    "name": "Domaine Génot-Boulanger",
+    "ko": "도멘 제노 불랑제",
+    "village": "",
+    "site": "https://genot-boulanger.com/",
+    "sources": [
+      "https://genot-boulanger.com/wp-content/uploads/2022/10/corton-les-combes-gd-cru.pdf"
+    ],
+    "source_type": "official",
+    "accessed": "2026-10-19",
+    "lonlat": [
+      4.773271,
+      46.97784
+    ],
+    "wines": [
+      {
+        "id": "domaine-genot-boulanger-corton-les-combes",
+        "name": "Corton Grand Cru Les Combes",
+        "ko": "코르통 그랑 크뤼 레 콩브",
+        "colour": "rouge",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "appellation": "climat:corton-les-combes",
+        "source_url": "https://genot-boulanger.com/wp-content/uploads/2022/10/corton-les-combes-gd-cru.pdf",
+        "source_type": "official"
+      }
+    ],
+    "address": "25 Rue de Citeaux 21190 Meursault",
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "Official address: https://genot-boulanger.com/wp-content/uploads/2022/10/corton-les-combes-gd-cru.pdf ; BAN via IGN Géoplateforme (Licence Ouverte): https://data.geopf.fr/geocodage/search?q=25+rue+de+Citeaux+21190+Meursault&limit=1&index=address ; BAN ID 21412_0160_00025, score 0.952, accessed 2026-10-19. Address point, not a verified cellar entrance. No usable Wikidata coordinate found in this review."
   }
 ]
