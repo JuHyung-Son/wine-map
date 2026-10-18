@@ -1,6 +1,7 @@
 package server
 
 import (
+	"encoding/xml"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -8,6 +9,42 @@ import (
 	"path/filepath"
 	"testing"
 )
+
+func TestStaticSitemap(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "index.html"), []byte("<!doctype html><title>app</title>"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	h := http.HandlerFunc((&Server{webDir: dir}).handleStatic)
+	// A missing sitemap must never be replaced by the SPA HTML shell.
+	if rec := get(t, h, "/sitemap.xml", false); rec.Code != http.StatusNotFound {
+		t.Fatalf("missing sitemap: got %d, want 404", rec.Code)
+	}
+	const sitemap = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://winegis.com/</loc></url></urlset>`
+	if err := os.WriteFile(filepath.Join(dir, "sitemap.xml"), []byte(sitemap), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, gzip := range []bool{false, true} {
+		rec := get(t, h, "/sitemap.xml", gzip)
+		if rec.Code != http.StatusOK || rec.Header().Get("Content-Type") != "application/xml; charset=utf-8" {
+			t.Fatalf("sitemap gzip=%v: %d %s", gzip, rec.Code, rec.Header().Get("Content-Type"))
+		}
+		data := body(t, rec)
+		if string(data) != sitemap {
+			t.Fatalf("unexpected sitemap body: %s", data)
+		}
+		var doc struct {
+			XMLName xml.Name `xml:"http://www.sitemaps.org/schemas/sitemap/0.9 urlset"`
+			URLs    []string `xml:"url>loc"`
+		}
+		if err := xml.Unmarshal(data, &doc); err != nil {
+			t.Fatal(err)
+		}
+		if len(doc.URLs) != 1 || doc.URLs[0] != "https://winegis.com/" {
+			t.Fatalf("unexpected sitemap URLs: %v", doc.URLs)
+		}
+	}
+}
 
 // Run after the web build with CHROME set to include the real HTTP/browser check.
 func TestBuiltSEO(t *testing.T) {
