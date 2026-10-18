@@ -11,8 +11,9 @@ const init = async (page, url = base + "/?debug") => {
   await page.goto(url); await page.waitForFunction(() => !!window.__map);
 };
 const search = async (page, query, label) => {
-  await page.getByRole("combobox").fill(query);
-  if (query === "bonnes-mares") { await page.locator("#search-results").waitFor(); await page.waitForTimeout(350); await page.getByRole("combobox").press("Enter"); }
+  const input = page.locator('input[role="combobox"]');
+  await input.fill(query);
+  if (query === "bonnes-mares") { await page.locator("#search-results").waitFor(); await page.waitForTimeout(350); await input.press("Enter"); }
   else await page.locator("#search-results").getByText(label, { exact: true }).click();
   await page.locator(".item-actions").waitFor(); await idle(page);
 };
