@@ -43,6 +43,8 @@ export interface RegionConfig {
   /** map features that live in this region (opening one switches to it);
    * producers and wines carry their region in their data */
   features: FeatureKind[];
+  /** Small, opt-in LiDAR pilot; other regions do not request this asset. */
+  canopy?: { url: string };
   terrain: {
     view3d: boolean;
     /** elevation grid: 3D relief faces the slopes; otherwise 3D is a flat tilt */
@@ -67,6 +69,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     chips: ["appellations", "tour", "history"],
     appellationKind: "climat",
     features: ["lieudit"],
+    canopy: { url: "/api/canopy/index.json" },
     terrain: { view3d: true, dem: true, analysis: true, profile: true },
   },
   bordeaux: {

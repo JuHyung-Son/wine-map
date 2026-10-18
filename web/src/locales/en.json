@@ -1064,5 +1064,7 @@
   "평균 {0} m": "Mean {0} m",
   "평균 {0}°": "Mean {0}°",
   "{0}향": "{0}-facing",
-  "뚜렷한 우세 방향 없음": "No dominant aspect"
+  "뚜렷한 우세 방향 없음": "No dominant aspect",
+  "그랑 크뤼 주변 59타일·줌 14+·기울여 보기": "59 tiles around Grand Cru vineyards · zoom 14+ · tilt the map",
+  "그랑 크뤼 주변·3D·줌 14+": "Around Grand Cru vineyards · 3D · zoom 14+"
 }

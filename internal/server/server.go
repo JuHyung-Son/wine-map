@@ -121,6 +121,7 @@ func Open(dataDir, webDir string) (*Server, error) {
 			s.children[e.Parent] = append(s.children[e.Parent], e.ID)
 		}
 	}
+	s.mounts = append(s.mounts, canopyMount(filepath.Join(dataDir, "canopy-grand-cru")))
 	s.buildSearch()
 	s.buildLabelKeys()
 	// served index = pipeline output plus the Korean readings

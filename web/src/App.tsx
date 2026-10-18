@@ -558,6 +558,7 @@ export function App() {
         terrain={terrain && cfg.terrain.view3d}
         terrainAvailable={cfg.terrain.view3d}
         flatTilt={!cfg.terrain.dem}
+        canopy={cfg.canopy}
         selected={selectedId}
         focus={focus}
         inset={inset}

@@ -1,5 +1,6 @@
+import type { RegionConfig } from "../regions";
 import { translate, useLocale } from "../locale";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import type { Map as MLMap, StyleSpecification } from "maplibre-gl";
 import type { FeatureCollection } from "geojson";
@@ -44,6 +45,7 @@ interface Props {
   terrainAvailable: boolean;
   /** no elevation grid for the region: 3D is a flat tilt that keeps the heading */
   flatTilt?: boolean;
+  canopy?: RegionConfig["canopy"];
   selected: string | null;
   focus: FocusRequest | null;
   inset: Inset;
@@ -163,6 +165,7 @@ export function MapView(props: Props) {
   state.current = props;
   const terrainCtl = useRef<TerrainControl | null>(null);
   const profileCtl = useRef<ProfileControl | null>(null);
+  const [canopyStatus, setCanopyStatus] = useState<"loading" | "ready" | "error">("loading");
 
   const overlays = (): Overlays => ({
     origin: location.origin,
@@ -203,7 +206,7 @@ export function MapView(props: Props) {
       (window as unknown as { __map: MLMap }).__map = map;
     }
     // bottom-right stack, Google-style: attribution, scale, zoom/compass, 3D
-    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+    map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '<a href="https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd" target="_blank" rel="noopener noreferrer">IGN LiDAR HD · Licence Ouverte 2.0</a>' }), "bottom-right");
     // On phones the expanded credits cover the layer tile; start them
     // folded behind the (i) button.
     if (window.matchMedia("(max-width: 720px)").matches) {
@@ -393,6 +396,18 @@ export function MapView(props: Props) {
     }
   }, [props.terrainAvailable]);
 
+  // Load neither the point-derived asset nor the 3D renderer until opted in.
+  useEffect(() => {
+    const map=mapRef.current, config=props.canopy;
+    if (!map || !config || !props.layers.canopy || !terrain || analysis !== "none") return;
+    let disposed=false, detach: (() => void) | undefined;
+    setCanopyStatus("loading");
+    import("./canopyTiles").then(module=>{
+      if(!disposed) detach=module.attachCanopy(map,config.url,setCanopyStatus);
+    }).catch(()=>{if(!disposed) setCanopyStatus("error");});
+    return ()=>{disposed=true;detach?.();};
+  },[props.layers.canopy,props.canopy,terrain,analysis]);
+
   // Region labels data (the source exists once the style has loaded).
   useEffect(() => {
     const map = mapRef.current;
@@ -509,5 +524,9 @@ export function MapView(props: Props) {
     else map.flyTo({ ...cam, ...tilt, duration: 1700, curve: 1.35, essential: true });
   }, [focus]);
 
-  return <div ref={container} className="map" role="application" aria-label={translate("부르고뉴 클리마 지도")} />;
+  return <>
+    <div ref={container} className="map" role="application" aria-label={translate("부르고뉴 클리마 지도")} />
+    {props.layers.canopy && props.canopy && terrain && analysis === "none" && canopyStatus === "error" &&
+      <div className="canopy-error" role="alert">{translate("숲을 불러오지 못했습니다. 레이어를 껐다 켜서 다시 시도하세요.")}</div>}
+  </>;
 }

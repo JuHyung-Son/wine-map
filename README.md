@@ -132,3 +132,52 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 
 - 산지 선택은 세 산지 공통 AOC 드롭다운을 사용한다. 부르고뉴는 세부 지역별 마을·그랑 크뤼 AOC 및 지역 명칭, 보르도는 권역별 AOC, 론은 분류별 항목을 표시한다. 개별 1er 크뤼 밭·샤토는 검색과 지도에서 선택한다. 공통 선택·상세 이동·모바일 검사는 `CHROME=... node web/scripts/appellations.mjs http://127.0.0.1:8090`으로 실행한다.
 - 영어 회귀 검사: `CHROME=... node web/scripts/rhone-language.mjs http://127.0.0.1:8090`. 세 산지 드롭다운의 원문 지명·영문 분류, 론 AOC/리외디/경계 미제공 안내, 상세 화면에서 언어 전환과 새로고침 후 언어 유지, 모바일 넘침을 확인한다. 한글 독음은 기존 정책대로 상세 화면에 병기한다.
+
+### 나무·숲 3D 시범 (로컬 구현)
+
+- 레이어에서 나무·숲을 켜고 지도 3D 버튼으로 전환한 뒤 그랑 크뤼 주변으로 확대한다. 안내 카드는 제거했으며 출처는 지도 하단, 오류는 실패 시에만 표시한다. 3D·줌 14 이상에서만 표시하며 지형 분석 중에는 숨긴다. 보르도에는 아직 데이터가 없다.
+- IGN LiDAR HD 59타일, Licence Ouverte 2.0. 타일별 측량일·출처 URL과 원본 SHA-256은 `.data/build/canopy-grand-cru/<타일>.json`의 provenance에 보존한다.
+- class 5(높은 식생)와 MNT 차이로 5m 수관을 만든다. 5개 이상 반환점·식생 비율 50% 이상·건물 반환점 없음·높이 3–45m 조건. 492,541개 표본은 **나무 개수가 아니다**. 개별 나무나 수종을 재현하지 않으며 빈 셀을 메우지 않는다.
+- 지도 지형은 기존 DEM을 그대로 쓴다. 수관만 별도 3D mesh로 얹고 기존 지형 과장률 위에 실제 식생 높이를 더한다. 경사·단면 계산과 건물 레이어는 변경하지 않는다.
+- 재생성: IGN 메타데이터 feature 1개 JSON 및 해당 url_npl(LAZ), url_mnt(TIFF)를 내려받아 `uv run deploy/build-canopy.py --metadata metadata.json --points tile.copc.laz --ground tile-mnt.tif --output web/src/data/canopy-vosne.json`. 원본은 git에 넣지 않는다.
+- 검증: `uv run deploy/build-canopy.py --self-test`, 웹 테스트·빌드, `CHROME=... node web/scripts/canopy.mjs` (저장소 루트에서 실행). 데이터와 Three.js는 레이어를 켰을 때만 내려받는다.
+
+#### 전체 확대 대상 산정 및 성능 재현
+
+- `uv run deploy/canopy-targets.py`: 등록된 INAO 밭 경계, 리외디 bbox, 샤토 좌표 주변 500m와 교차하는 Lambert-93 1㎢ 타일을 중복 제거한다. 광역 AOC의 넓은 bbox 전체를 수집하지 않는다. 원본 shapefile의 링을 수집 범위로 사용하고 make_valid로 보정한다. 내부 구멍도 보수적으로 포함하므로 실제 밭 경계를 새로 정의하는 용도가 아니다.
+- `python3 deploy/canopy-catalog.py`: 대상 타일의 IGN 메타데이터를 페이지별 조회하고 최신 배포본을 선택한다. 누락을 별도 기록한다. 이 단계는 원본 다운로드나 서비스 반영이 아니다.
+- 두 스크립트 모두 `--self-test` 제공. 생성 결과는 `.data/build/canopy-targets.json`, `.data/build/canopy-catalog.json`이며 git 제외다.
+- `CHROME=... node web/scripts/canopy-perf.mjs`: 본 로마네·샤블리 대표 화면에서 ON/OFF 각각 3회 회전, 10회 토글 후 JS heap, 실행 오류를 측정한다. 결과는 `.tmp/canopy-expansion/performance.json`. CPU 4배 저속 + 390×844 화면은 데스크톱 GPU를 쓰는 모의 조건이지 실제 휴대폰 검증이 아니다.
+- 확대 전 1㎢ 시범 측정(2026-10-18): PC ON 평균 119.8fps / OFF 119.2fps, 모바일 크기·CPU 4배 저속 ON 84.0fps / OFF 88.9fps. 반복 토글 후 JS heap 변화는 각각 -1.07MiB / +0.54MiB, pageerror 0. 장시간·GPU 메모리·전체 지역 동시 표시 성능과 실기기는 미검증이다.
+
+- 2026-10-18 대상 산정 결과: 부르고뉴 2,583개, 보르도 5,107개(총 7,690개 1㎢ 타일). 입력은 클리마 851개, 리외디 3,075개, 보르도 AOC 42개·샤토 191개. 경계 중복은 타일 단위로 제거했다.
+- 샤토 7곳은 기존 좌표가 없어 개별 주변 500m 산정이 불가능하다. AOC 수집 범위에 포함되는지와 무관하게 좌표 미확인으로 기록한다: Balestard la Tonnelle, La Commanderie, La Fleur Morange, Mangot, Montlisse, Clos de l’Oratoire, Clos Saint-Julien.
+- 전 지역 원본 전처리는 아직 시작하지 않았다. 시범 LAZ 크기 단순 외삽만 약 1.56TB(별도 MNT 제외)이며 파일별 크기·처리 시간을 실측한 총량이 아니다. 운영 배포와 로컬 확대 검증은 별도다.
+- IGN 카탈로그 조회 결과(2026-10-18): 대상 7,690개 모두 점군·MNT URL이 있는 메타데이터 확인, 카탈로그상 누락 0. 원본 파일의 다운로드 성공·유효성·수관 생성 성공을 뜻하지 않는다. 조회 페이지는 재개용 캐시이므로 이후 최신 배포를 재조사할 때는 새로운 `--cache` 경로를 지정한다.
+
+
+#### 그랑 크뤼 우선 확대 (2026-10-18)
+
+사용자 결정으로 전체 7,690타일 처리는 보류하고, 부르고뉴 그랑 크뤼 33개 AOC / 지도 항목 64개의 경계 주변 500m와 교차하는 **59타일**만 처리한다. 보르도는 제외한다.
+
+- 대상 재산정: `uv run deploy/canopy-targets.py --scope grand-cru --output .data/build/canopy-grand-cru-targets.json`.
+- IGN 메타데이터는 같은 날 검증한 전체 카탈로그의 해당 59개를 `.data/build/canopy-grand-cru-catalog.json`으로 추렸다. 원본 URL은 모두 있으나 다운로드·처리 성공과는 별도다.
+- 로컬 순차 처리: `uv run deploy/process-canopy.py`. 출력은 `.data/build/canopy-grand-cru/`, 진행 상태는 그 안의 `status.json`이다. 완료된 출력은 재사용하고 작업 디렉터리에 이번 배치가 받은 원본만 성공 후 삭제한다. 실패하면 원본을 보존하고 중단한다. 기존 조사 원본은 건드리지 않는다.
+- 식생 없는 타일은 정상적인 빈 결과로 저장한다. 실패·미수집과 구별한다. 59개 타일 모두 식생 표본 생성 및 검증 완료. 로컬 지도에 연결했으며 운영에는 배포하지 않았다.
+- 동시 실행을 막는 `.processing` 디렉터리가 남았다면 프로세스가 종료됐는지 먼저 확인한다. 실행 중인 잠금을 삭제하지 않는다.
+
+- `python3 deploy/index-canopy.py`: 완료 상태·59개 대상·표본 범위·출처 일치를 검사하고 `index.json`을 생성한다. `/api/canopy/index.json` 및 `/api/canopy/<타일>.json`으로 배포 데이터 디렉터리에서 제공한다(상태/원본 파일은 노출하지 않음).
+- 레이어 기본 OFF. 켠 뒤에도 줌 14+/기울기 20°+에서 현재 화면과 겹치는 타일만 받는다. 화면 밖 타일은 요청 취소 및 mesh/renderer 해제. 스타일 변경은 현재 화면 타일만 재연결한다. 타일 오류는 안내하며 OFF/ON으로 재시도한다.
+- 향후 배포 시 데이터(위 출력 디렉터리와 index) → 코드 순서가 필요하다. 운영 배포와 push는 별도 승인 후 수행한다.
+
+#### 59타일 로컬 검증 결과 (2026-10-18)
+
+- 원본 처리/구조/카탈로그 출처 일치: 59/59, 식생 표본 492,541개, JSON 16,881,531 bytes(색인 제외), 오류 0. 측량일은 타일별 2023-02-14, 2023-03-17 또는 2025-01-26이며 현재의 나무 상태를 보장하지 않는다.
+- PC 1440×900 / 모바일 크기 390×844에서 샤블리·몽라셰·코르통·본 로마네 표시, 구역 이동 후 이전 GPU 레이어 제거, 축소 시 해제, 스타일 교체, 경사 분석 중 숨김, 색인/개별 타일 503 및 재시도, 보르도 비활성 검증. 모바일 언어/산지 선택/숲 안내창 겹침 수정.
+- ON/OFF 3회 회전 평균: PC 본 로마네 119.9/119.9fps, 샤블리 119.9/119.9fps. CPU 4배 저속 모바일 크기 본 로마네 99.7/107.8fps, 샤블리 110.1/118.0fps. ON p95 프레임 9.9–13.0ms. 10회 토글 후 JS heap 증가 0.34–0.40MiB, OFF 후 수관 레이어 0개, pageerror 0.
+- 원시 성능 결과 `.tmp/canopy-expansion/performance.json`, 화면 캡처 `.tmp/shots/canopy-*.png`. 이 실행의 `network` 항목은 브라우저 resource timing 버퍼 한도로 전체 전송량을 나타내지 않아 성능 판정에서 제외했다. 스크립트에서는 해당 통계를 제거했다.
+- 이는 데스크톱 GPU 기반 측정이다. 실기기/느린 이동통신/장시간 GPU 메모리 누수/59타일 동시 표시 성능은 검증하지 않았다. 59개 전체를 동시에 로딩하는 구현은 아니다. 운영 배포는 별도 승인 후 수행한다.
+
+- 기존 경사·단면·비교·마을 통계 브라우저 회귀검증(terrain.mjs) 통과, 오류 0. 웹 빌드·39개 테스트와 Go test/vet/staticcheck 통과.
+
+- 상시 숲 안내 카드를 제거했다. 출처 링크는 지도 하단에 유지하고, 오류 안내는 실제 로딩 실패 때만 표시한다. master 반영용 격리 트리 웹 빌드·34개 테스트 및 Go 검사 통과(별도 보관함/콘텐츠 변경 제외).

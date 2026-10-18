@@ -12,11 +12,12 @@ export interface LayerToggles {
   hydro: boolean;
   /** extruded IGN buildings, shown only while the map is tilted */
   buildings: boolean;
+  canopy: boolean;
   /** cellars of the domaines in content/producers.json */
   domaines: boolean;
 }
 
-export const DEFAULT_LAYERS: LayerToggles = { grades: true, lieuxdits: false, soil: false, soilOpacity: 0.6, hydro: false, buildings: true, domaines: false };
+export const DEFAULT_LAYERS: LayerToggles = { grades: true, lieuxdits: false, soil: false, soilOpacity: 0.6, hydro: false, buildings: true, canopy: false, domaines: false };
 
 export const DOMAINE_DOT = "#2f5d8a";
 

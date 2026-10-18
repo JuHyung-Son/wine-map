@@ -2224,7 +2224,11 @@ html.page-mode #root {
 .page-top .language-switcher { position: static; box-shadow: none; flex-shrink: 0; }
 html[lang="en"] .r-ko, html[lang="en"] .place-ko { display: none; }
 @media (max-width: 720px) {
-  .language-switcher { top: 112px; bottom: auto; right: 12px; flex-direction: row; }
+  .language-switcher { top: 64px; bottom: auto; right: 12px; flex-direction: row; }
   .page-top { flex-wrap: wrap; }
   .page-top .language-switcher { flex-direction: row; }
 }
+
+.canopy-error { position: absolute; top: 76px; right: 58px; z-index: 3; max-width: 340px; padding: 10px 12px; background: #fffdf8; color: #343a2f; border-radius: 12px; font-size: 12px; }
+@media (max-width: 720px) { .canopy-error { top: 194px; right: 12px; } }
+@media (max-width: 360px) { .language-switcher { top: 190px; } .canopy-error { top: 238px; } }
