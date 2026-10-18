@@ -8,6 +8,7 @@ import { track } from "../analytics";
 import { GRADES, gradeColor, gradeLabel } from "../grades";
 import type { PageId } from "./routes";
 import { META } from "./meta";
+import { Releases } from "./Releases";
 
 export type { PageId };
 
@@ -41,7 +42,7 @@ export function Page({ id }: { id: PageId }) {
         </a>
         <nav aria-label={translate("페이지")}>
           <a href="/">{translate("지도")}</a>
-          {text((["guide", "about", "contact"] as PageId[]).map((p) => (
+          {text((["guide", "about", "releases", "contact"] as PageId[]).map((p) => (
             <a key={p} href={`/${p}`} aria-current={p === id ? "page" : undefined}>
               {text(META[p][0].replace("사용 ", ""))}
             </a>
@@ -50,6 +51,7 @@ export function Page({ id }: { id: PageId }) {
         <LanguageSwitcher />
       </header>
       <main className="page-body">
+        {text(id === "releases" && <Releases />)}
         {text(id === "about" && <About />)}
         {text(id === "guide" && <Guide />)}
         {text(id === "privacy" && <Privacy />)}

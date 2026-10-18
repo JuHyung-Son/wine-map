@@ -1,9 +1,9 @@
 {
-  "base_commit": "8076edd8b09e9b3b6c155860476f500101631003",
+  "base_commit": "62d990bc128a579169ea257ebfa835f8959d6911",
   "scope": "보르도·나파 제외. master 기반 복원 후 부르고뉴·론 지도 색인과 실제 와인 참조 대조. 샹파뉴의 마을/필지별 커버리지는 별도 평가 필요.",
   "method": "appellation과 vineyards 명시 참조를 ID로 집계. 하위 항목 참조도 별도 집계하되 상위 원산지의 와인을 개별 밭에 역배분하지 않음. 미연결은 와인 부재나 생산 불가를 뜻하지 않음.",
-  "producer_count": 327,
-  "wine_count": 2922,
+  "producer_count": 420,
+  "wine_count": 3775,
   "by_region": {
     "bordeaux": {
       "producers": 86,
@@ -18,8 +18,8 @@
       "wines": 227
     },
     "rhone": {
-      "producers": 91,
-      "wines": 825
+      "producers": 184,
+      "wines": 1678
     }
   },
   "burgundy_empty_village_appellations": [],
@@ -4234,5 +4234,6 @@
   },
   "rhone_followup": "docs/rhone-wines-2026-10-19.json",
   "burgundy_followup": "docs/burgundy-five-2026-10-19.json",
-  "corton_followup": "docs/corton-wines-2026-10-19.json"
+  "corton_followup": "docs/corton-wines-2026-10-19.json",
+  "integration_base": "766175b"
 }

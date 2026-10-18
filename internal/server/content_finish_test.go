@@ -11,6 +11,11 @@ func TestRemainingVillageStyles(t *testing.T) {
 	h := s.Handler()
 	n := 0
 	for _, e := range s.index.Entries {
+		if e.Grade == "premier" && e.Climat != "" && !hasHangul(e.Ko) {
+			t.Errorf("premier climat missing Korean reading: %s", e.ID)
+		}
+	}
+	for _, e := range s.index.Entries {
 		if e.Kind != "app" || e.Grade != "village" {
 			continue
 		}

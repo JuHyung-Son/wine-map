@@ -53,7 +53,7 @@ INAO 데이터는 참고용이다(공식 경계는 INAO 도면). 화면에 출�
 
 사실만 옮기고 항목마다 출처 URL을 남긴다. 서버가 시작할 때 읽고(`-content`), 존재하지 않는 클리마 id를 가리키면 시작하지 않는다.
 
-- `producers.json` — 생산자와 뀌베. 모든 산지가 같은 형식을 쓴다. 현재 생산자 201곳(부르고뉴 109·보르도 86·론 6), 뀌베 1769개(2026-10-18).
+- `producers.json` — 생산자와 뀌베. 모든 산지가 같은 형식을 쓴다. 현재 생산자 420곳(부르고뉴 126·보르도 86·론 184·상파뉴 24), 뀌베 3775개(2026-10-19).
   - 생산자: `id`, `region`(burgundy | bordeaux | rhone), `kind`(domaine | chateau | maison | winery), `name`, `ko`(선택), `search_aliases`(선택, 확인한 생산자 축약명; 검색 전용이며 라벨 해석에는 사용하지 않음), `village`(셀러 코뮌), `estate`(생산자 자체가 장소일 때, 예: `chateau:ch-chateau-lafite-rothschild`), `site`, `sources`, `accessed`, 셀러 좌표, `wines`
   - 뀌베: `id`(전체에서 유일), `name`, `ko`, `role`(grand_vin | second | third, 보르도 샤토용), `colour`(rouge | blanc | rose), `style`(sweet | sparkling), `grapes`(생산자가 공개한 식재 품종), `appellation`(라벨의 AOC·클리마), `vineyards`(포도가 나오는 밭, 2곳 이상이면 블렌드), `monopole`, `source_url`, `note`
   - 장소는 `종류:id` 참조로 적는다: `climat:`(INAO 클리마·AOC), `lieudit:`(지적도 리외디), `bx:`(보르도 AOC), `chateau:`(보르도 등급 샤토), `rh:`(론 AOC·세부 명칭·지적도 리외디). 서버가 시작할 때 모든 참조와 산지 일치를 검사하고, 틀리면 시작하지 않는다. 새 산지는 `internal/server/wines.go`의 `placeRegion`·`resolvePlace`에 장소 종류를 더한다.
@@ -115,7 +115,10 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 - OS 보안 업데이트는 dnf-automatic, 서버 장애는 EC2 자동 복구.
 - 문의: `/contact` 폼 -> `POST /api/contact`(JSON, 내용 2,000자, 같은 IP 시간당 5건·하루 전체 200건, 숨은 필드로 봇 차단, IP는 저장하지 않음) -> 서버 `/srv/winemap/contact`에 파일로 쓰고 1분마다 S3 `contact/`로 옮김(1년 뒤 자동 삭제). 읽기: `AWS_PROFILE=sonju0427 WINEMAP_BUCKET=... deploy/contacts.sh`(새 문의만 출력, `.data/contact-inbox`에 보관). 로컬 서버는 `-contact-dir`(기본 `.data/contact`).
 
-## 론 (2026-10-18)
+## 론 (2026-10-19)
+
+- 콘텐츠: 생산자 167곳·뀌베 1644종. 남부 론 납품에서 기존 ID를 보존해 생산자 96곳·뀌베 867종을 추가했다. 납품 패치 기준 저장소에만 존재하던 Nalys 4종도 조사 기록과 대조해 포함했다. 다른 작업의 Vignerons Créateurs·Grangeneuve는 이번 조사 패치 범위 밖이라 가져오지 않았다.
+- 조사 한계: 대상 123곳 중 목록 확인 56곳·부분 확인 67곳. 과거·미확인 33행은 신규 추가에서 제외했다. 공식 카탈로그 등재는 현재 생산·재고 보증이 아니며, 좌표가 없는 생산자는 임의 위치로 표시하지 않는다.
 
 - 범위: Inter Rhône 공식 목록의 와인 AOC 전체. 54개 **AOC·세부 명칭 항목**(AOC 54개라는 뜻은 아님): 코트 뒤 론 1, 빌라주 1, 지명 빌라주 21, 크뤼 18, 기타 론 계곡 AOC 11, 천연 감미 와인 2. 증류주(fine·marc)와 IGP는 이번 AOC 지도 범위에 포함하지 않는다.
 - 원천 목록·개별 공식 URL·확인일: `internal/aoc/rhone_catalog.json`. INAO 2026-10-12 공개본의 `id_denom`으로 연결한다. 부서 이름으로 고르지 않아 보졸레 등 인접 산지가 섞이지 않는다. Laudun은 크뤼이며 Rasteau 일반 와인·천연 감미 와인은 별도 항목이다.

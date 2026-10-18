@@ -31,7 +31,7 @@ func TestRhoneRepresentativeWines(t *testing.T) {
 		{"domaine-de-cousignac-parcelle-nord-rouge", "domaine-de-cousignac", "rh:rh-1374", "rouge", ""},
 		{"m-chapoutier-laudun-joseph-viola-blanc", "m-chapoutier", "rh:rh-1349", "blanc", ""},
 		{"m-chapoutier-soledre-rouge", "m-chapoutier", "rh:rh-ducheduzes", "rouge", ""},
-		{"domaine-du-trapadis-rasteau-vdn-grenat", "domaine-du-trapadis", "rh:rh-1403", "rouge", "sweet"},
+		{"domaine-du-trapadis-rasteau-vin-doux-naturel-grenat-rouge", "domaine-du-trapadis", "rh:rh-1403", "rouge", "sweet"},
 	} {
 		t.Run(tc.id, func(t *testing.T) {
 			var r WineResponse

@@ -14,7 +14,7 @@ func TestRepresentativeWineCatalogs(t *testing.T) {
 		{"domaine-jean-paul-benoit-droin", 16},
 		{"bret-brothers", 11},
 		{"domaine-la-soufrandiere", 8},
-		{"domaine-montirius", 9},
+		{"domaine-montirius", 15},
 		{"les-vignerons-createurs", 2},
 		{"domaine-de-grangeneuve", 7},
 	} {

@@ -26,7 +26,7 @@ try {
  await page.waitForFunction(()=>!!window.__map);
  for(const p of producers){
   await page.locator('.search input').fill(p.name);
-  await page.locator('#search-results button').filter({hasText:p.name}).filter({has:page.locator('.r-meta').filter({hasText:/(Cuvées:|뀌베) [0-9]/})}).first().click();
+  await page.locator('#search-results button').filter({hasText:p.name}).filter({has:page.locator('.r-meta').filter({hasText:/(Cuvées:|뀌베) [0-9]|[0-9]+ wines/})}).first().click();
   await page.locator('.place h2').getByText(p.name,{exact:true}).waitFor();
   assert.equal(await page.locator('.cuvees > li').count(),p.wines.length,p.id);
  }
@@ -39,7 +39,9 @@ try {
   await p.locator('.place').getByText('2차 자료 포함',{exact:true}).waitFor();
   await p.locator('.cuvees button').filter({hasText:/^Cornas$/}).click();
   await p.getByLabel('뀌베 정보').getByText('2차 자료 포함',{exact:true}).waitFor();
+  if(width===390) await p.getByRole('button',{name:/지역 탐색/}).click();
   await p.getByRole('button',{name:'English',exact:true}).click();
+  if(width===390) await p.keyboard.press('Escape');
   await p.locator('.place').getByText('Includes secondary sources',{exact:true}).waitFor();
   const panel=p.locator('.place');assert.doesNotMatch(await panel.evaluate(el=>{const c=el.cloneNode(true);c.querySelectorAll('.place-ko').forEach(n=>n.remove());return c.textContent;}),/[가-힣]/);
   await panel.locator('.facts button').first().click();

@@ -9,6 +9,7 @@ interface Props {
 }
 
 export const NAV: [string, string][] = [
+  ["/releases", "업데이트 내역"],
   ["/guide", "가이드"],
   ["/about", "소개"],
   ["/contact", "문의"],
