@@ -439,7 +439,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
 /** Applies the layer card's toggles to a live map. */
 export function applyToggles(map: MLMap, l: LayerToggles) {
   const set = (id: string, on: boolean) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", vis(on));
-  for (const id of ["aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label"]) set(id, l.grades);
+  for (const id of ["cp-lieu-label", "cp-district-label", "cp-commune", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label"]) set(id, l.grades);
   for (const id of ["ld-hit", "ld-line", "ld-label", "rh-ld-hit", "rh-ld-line", "rh-ld-label"]) set(id, l.lieuxdits);
   for (const id of ["geol-fill", "geol-line"]) set(id, l.soil);
   for (const id of ["water-fill", "river-line", "river-label"]) set(id, l.hydro);

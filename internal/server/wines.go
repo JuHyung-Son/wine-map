@@ -20,7 +20,7 @@ import (
 // placeRegion: the region of each place kind.
 var placeRegion = map[string]string{
 	"climat": "burgundy", "lieudit": "burgundy",
-	"bx": "bordeaux", "chateau": "bordeaux", "rh": "rhone",
+	"commune": "champagne", "bx": "bordeaux", "chateau": "bordeaux", "rh": "rhone",
 }
 
 func set(v ...string) map[string]bool {
@@ -49,10 +49,11 @@ type Producer struct {
 	// commune of the cellar
 	Village string `json:"village"`
 	// the place the producer is, when it is one ("chateau:ch-…")
-	Estate   string   `json:"estate,omitempty"`
-	Site     string   `json:"site"`
-	Sources  []string `json:"sources"`
-	Accessed string   `json:"accessed"`
+	Estate     string   `json:"estate,omitempty"`
+	Site       string   `json:"site"`
+	Sources    []string `json:"sources"`
+	SourceType string   `json:"source_type,omitempty"`
+	Accessed   string   `json:"accessed"`
 	// cellar location: official address geocoded with BAN (null if unknown)
 	Address       string      `json:"address,omitempty"`
 	LonLat        *[2]float64 `json:"lonlat"`
@@ -73,10 +74,11 @@ type Wine struct {
 	// the appellation (or Burgundy climat) its label names
 	Appellation string `json:"appellation,omitempty"`
 	// the named vineyards its grapes come from; two or more is a blend
-	Vineyards []string `json:"vineyards,omitempty"`
-	Monopole  *bool    `json:"monopole,omitempty"`
-	SourceURL string   `json:"source_url,omitempty"`
-	Note      string   `json:"note,omitempty"`
+	Vineyards  []string `json:"vineyards,omitempty"`
+	Monopole   *bool    `json:"monopole,omitempty"`
+	SourceURL  string   `json:"source_url,omitempty"`
+	SourceType string   `json:"source_type,omitempty"`
+	Note       string   `json:"note,omitempty"`
 }
 
 // Place is a resolved place reference.
@@ -100,6 +102,7 @@ type WineRef struct {
 	Style        string `json:"style,omitempty"`
 	Producer     string `json:"producer"`
 	ProducerName string `json:"producer_name"`
+	SourceType   string `json:"source_type,omitempty"`
 	// grade of its appellation place
 	Grade string `json:"grade,omitempty"`
 	// how it is tied to the place that lists it: appellation | vineyard | estate
@@ -116,7 +119,7 @@ type WineView struct {
 }
 
 func (v *WineView) ref(via string) WineRef {
-	r := WineRef{ID: v.ID, Name: v.Name, Colour: v.Colour, Role: v.Role, Style: v.Style, Producer: v.Producer, ProducerName: v.ProducerName, Via: via}
+	r := WineRef{ID: v.ID, Name: v.Name, Colour: v.Colour, Role: v.Role, Style: v.Style, Producer: v.Producer, ProducerName: v.ProducerName, Via: via, SourceType: v.SourceType}
 	if v.Appellation != nil {
 		r.Grade = v.Appellation.Grade
 	}
@@ -208,6 +211,12 @@ func (s *Server) resolvePlace(ref string) (Place, error) {
 	box := func(b [4]float64) *[4]float64 { return &b }
 	found := false
 	switch kind {
+	case "commune":
+		if s.champagne != nil {
+			if c, ok := s.champagne.communes[id]; ok {
+				p.Name, p.BBox, found = c.Name, box(c.BBox), true
+			}
+		}
 	case "climat":
 		if e := s.byID[id]; e != nil {
 			p.Name, p.Grade, p.BBox, found = e.Name, e.Grade, box(e.BBox), true
@@ -271,6 +280,8 @@ func (s *Server) buildWines(producers []Producer) (wines, error) {
 			return ws, fail("duplicate producer id")
 		case !knownRegion(p.Region):
 			return ws, fail("unknown region %q", p.Region)
+		case p.SourceType != "" && p.SourceType != "official" && p.SourceType != "secondary":
+			return ws, fail("unknown source type %q", p.SourceType)
 		case !producerKinds[p.Kind]:
 			return ws, fail("unknown kind %q", p.Kind)
 		}
@@ -293,6 +304,8 @@ func (s *Server) buildWines(producers []Producer) (wines, error) {
 				return ws, fail("missing id or name")
 			case ws.wineByID[w.ID] != nil:
 				return ws, fail("duplicate wine id")
+			case w.SourceType != "" && w.SourceType != "official" && w.SourceType != "secondary":
+				return ws, fail("unknown source type %q", w.SourceType)
 			case !wineColours[w.Colour]:
 				return ws, fail("unknown colour %q", w.Colour)
 			case !wineRoles[w.Role]:
@@ -304,6 +317,9 @@ func (s *Server) buildWines(producers []Producer) (wines, error) {
 			}
 			wv := &v.Wines[j]
 			*wv = WineView{Wine: *w, Producer: p.ID, ProducerName: p.Name}
+			if wv.SourceType == "" {
+				wv.SourceType = p.SourceType
+			}
 			if w.Appellation != "" {
 				pl, err := s.placeIn(w.Appellation, p.Region)
 				if err != nil {
@@ -698,12 +714,17 @@ func (s *Server) producerNote(p *ProducerView, m *Entry, lp *LabelProducer) stri
 	case m == nil:
 		return fmt.Sprintf("%s의 뀌베 %d개가 등록되어 있습니다. 밭 이름을 함께 넣으면 해당 밭을 찾습니다.", p.Name, len(p.Wines))
 	case lp.Wine != nil:
-		if w := s.content.wineByID[lp.Wine.ID]; len(w.Vineyards) > 1 {
-			return fmt.Sprintf("%s의 '%s'는 밭 %d곳의 포도를 섞습니다(생산자 공식 사이트 기준).", p.Name, w.Name, len(w.Vineyards))
+		w := s.content.wineByID[lp.Wine.ID]
+		source := "생산자 공식 사이트"
+		if w.SourceType == "secondary" {
+			source = "2차 자료"
 		}
-		return fmt.Sprintf("%s가 이 밭에서 만드는 뀌베입니다(생산자 공식 사이트 기준).", p.Name)
+		if len(w.Vineyards) > 1 {
+			return fmt.Sprintf("%s의 '%s'는 밭 %d곳의 포도를 섞습니다(%s 기준).", p.Name, w.Name, len(w.Vineyards), source)
+		}
+		return fmt.Sprintf("%s가 이 밭에서 만드는 뀌베입니다(%s 기준).", p.Name, source)
 	default:
-		return fmt.Sprintf("%s의 공식 사이트 뀌베 목록에서 이 밭을 찾지 못했습니다. 다른 해의 와인이거나 목록에 없는 와인일 수 있습니다.", p.Name)
+		return fmt.Sprintf("%s의 등록 뀌베 목록에서 이 밭을 찾지 못했습니다. 다른 해의 와인이거나 목록에 없는 와인일 수 있습니다.", p.Name)
 	}
 }
 

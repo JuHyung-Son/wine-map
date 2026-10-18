@@ -1,0 +1,149 @@
+{
+  "checked": "2026-10-18",
+  "cadastre_date": "2026-09-01",
+  "scope": "INAO plan-inventory discovery codes; not exhaustive Champagne AOC parcels",
+  "survey_codes": 321,
+  "ready_codes": 308,
+  "candidate_parcels": 280579,
+  "excluded_invalid_parcels": {
+    "10317": [
+      "10317000YB0089"
+    ],
+    "10033": [
+      "10033000AN0374"
+    ],
+    "51612": [
+      "51612000AZ0255",
+      "516122710C0371"
+    ],
+    "02168": [
+      "02168000AT0942",
+      "02168000AT0943"
+    ],
+    "02242": [
+      "02242000AC0192"
+    ],
+    "51200": [
+      "512000000C1897"
+    ],
+    "02268": [
+      "022680000A1741"
+    ],
+    "51230": [
+      "51230000AL0432",
+      "51230000AL0437",
+      "51230000CD0228"
+    ]
+  },
+  "unavailable": [
+    {
+      "id": "51063",
+      "name": "BINSON-ET-ORQUIGNY",
+      "plan_status": "plan disponible",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "02131",
+      "name": "BUCY-LE-LONG",
+      "plan_status": "plan en cours d’élaboration",
+      "status": "unavailable",
+      "error": "no cadastral parcel meets the vine-cover filter"
+    },
+    {
+      "id": "02210",
+      "name": "CONDE-SUR-AISNE",
+      "plan_status": "plan en cours d’élaboration",
+      "status": "unavailable",
+      "error": "no cadastral parcel meets the vine-cover filter"
+    },
+    {
+      "id": "02255",
+      "name": "CYS-LA-COMMUNE",
+      "plan_status": "plan en cours d’élaboration",
+      "status": "unavailable",
+      "error": "no cadastral parcel meets the vine-cover filter"
+    },
+    {
+      "id": "02439",
+      "name": "LES SEPTVALLONS",
+      "plan_status": "plan en cours d’élaboration",
+      "status": "unavailable",
+      "error": "no cadastral parcel meets the vine-cover filter"
+    },
+    {
+      "id": "02581",
+      "name": "PAARS",
+      "plan_status": "plan en cours d’élaboration",
+      "status": "unavailable",
+      "error": "no cadastral parcel meets the vine-cover filter"
+    },
+    {
+      "id": "51440",
+      "name": "PONTFAVERGER-MORONVILLIERS",
+      "plan_status": "plan disponible",
+      "status": "unavailable",
+      "error": "no cadastral parcel meets the vine-cover filter"
+    },
+    {
+      "id": "02682",
+      "name": "SAINT-MARD",
+      "plan_status": "plan en cours d’élaboration",
+      "status": "unavailable",
+      "error": "no cadastral parcel meets the vine-cover filter"
+    },
+    {
+      "id": "02698",
+      "name": "SANCY-LES-CHEMINOTS",
+      "plan_status": "plan en cours d’élaboration",
+      "status": "unavailable",
+      "error": "no cadastral parcel meets the vine-cover filter"
+    },
+    {
+      "id": "51529",
+      "name": "SELLES",
+      "plan_status": "plan disponible",
+      "status": "unavailable",
+      "error": "no cadastral parcel meets the vine-cover filter"
+    },
+    {
+      "id": "02730",
+      "name": "SOUPIR",
+      "plan_status": "plan en cours d’élaboration",
+      "status": "unavailable",
+      "error": "no cadastral parcel meets the vine-cover filter"
+    },
+    {
+      "id": "02758",
+      "name": "VAILLY-SUR-AISNE",
+      "plan_status": "plan en cours d’élaboration",
+      "status": "unavailable",
+      "error": "no cadastral parcel meets the vine-cover filter"
+    },
+    {
+      "id": "51637",
+      "name": "VILLERS-SOUS-CHATILLON",
+      "plan_status": "plan disponible",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "largest_commune": {
+    "id": "51612",
+    "name": "BLANCS-COTEAUX",
+    "plan_status": "plan disponible",
+    "status": "ready",
+    "count": 8739,
+    "excluded_invalid": [
+      "51612000AZ0255",
+      "516122710C0371"
+    ],
+    "bbox": [
+      3.9852237,
+      48.8922762,
+      4.0494831,
+      48.9715744
+    ],
+    "vegetation_accessed": "2026-10-18"
+  }
+}

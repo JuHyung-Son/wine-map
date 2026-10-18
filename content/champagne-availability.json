@@ -1,0 +1,9 @@
+{
+  "checked": "2026-10-18",
+  "merged": {
+    "51063": {"replacement":"51457","source":"https://www.insee.fr/fr/statistiques/2011101?geo=COM-51457"},
+    "51637": {"replacement":"51457","source":"https://www.insee.fr/fr/statistiques/2011101?geo=COM-51457"}
+  },
+  "no_displayable_parcels": ["02131","02210","02255","02439","02581","51440","02682","02698","51529","02730","02758"],
+  "note": "No candidate meets the current IGN vine-cover filter. This does not establish absence of vines or AOC eligibility."
+}

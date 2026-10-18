@@ -1,6 +1,6 @@
 # wine-map
 
-부르고뉴·보르도·론 와인 산지 지도. Go 데이터 파이프라인·서버 + MapLibre 웹.
+부르고뉴·보르도·론 와인 산지 및 샴파뉴 지적 필지 지도. Go 데이터 파이프라인·서버 + MapLibre 웹.
 
 ## 언어 지원
 
@@ -132,3 +132,9 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 
 - 산지 선택은 세 산지 공통 AOC 드롭다운을 사용한다. 부르고뉴는 세부 지역별 마을·그랑 크뤼 AOC 및 지역 명칭, 보르도는 권역별 AOC, 론은 분류별 항목을 표시한다. 개별 1er 크뤼 밭·샤토는 검색과 지도에서 선택한다. 공통 선택·상세 이동·모바일 검사는 `CHROME=... node web/scripts/appellations.mjs http://127.0.0.1:8090`으로 실행한다.
 - 영어 회귀 검사: `CHROME=... node web/scripts/rhone-language.mjs http://127.0.0.1:8090`. 세 산지 드롭다운의 원문 지명·영문 분류, 론 AOC/리외디/경계 미제공 안내, 상세 화면에서 언어 전환과 새로고침 후 언어 유지, 모바일 넘침을 확인한다. 한글 독음은 기존 정책대로 상세 화면에 병기한다.
+
+## 샴파뉴 지적 필지 탐색
+
+`uv run scripts/build_champagne.py`로 Cadastre Etalab(2026-09-01)과 IGN BD TOPO Vigne를 결합한 클릭 가능 지적 필지를 생성한다. `.data/build/champagne/index.json`이 있으면 샴파뉴 지역 선택이 활성화된다. 코뮌별 지연 로딩을 사용하며, `/api/champagne`와 `/api/champagne/{insee}`를 제공한다. 산출물은 기존과 같이 코드와 별도 배포 대상이다.
+
+이는 **공식 AOC 경계가 아니다.** 실제 지적 경계와 IGN 포도 재배 구역이 50% 이상 겹치는 탐색 후보이며, AOC·생산자 소유·크뤼 등급을 추정하지 않는다. 데이터 수집 범위·누락·라이선스·INAO 도면 조사 및 AOC 연결 제한은 [샴파뉴 데이터 기록](docs/champagne-data.md)을 따른다. 브라우저 검증: `CHROME=… node web/scripts/champagne.mjs [baseURL]`.

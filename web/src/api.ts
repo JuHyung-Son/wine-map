@@ -87,7 +87,7 @@ export interface Owners {
 }
 
 /** A place a wine or producer is tied to, by reference "kind:id". */
-export type PlaceKind = "climat" | "lieudit" | "bx" | "rh" | "chateau";
+export type PlaceKind = "commune" | "climat" | "lieudit" | "bx" | "rh" | "chateau";
 
 export interface Place {
   ref: string;
@@ -105,6 +105,7 @@ export type WineRole = "grand_vin" | "second" | "third";
 
 /** A wine in a list. */
 export interface WineRef {
+  source_type?: "official" | "secondary";
   id: string;
   name: string;
   colour: WineColour;
@@ -120,6 +121,7 @@ export interface WineRef {
 
 /** A wine with its places resolved. */
 export interface WineView {
+  source_type?: "official" | "secondary";
   id: string;
   name: string;
   ko?: string;
@@ -131,6 +133,7 @@ export interface WineView {
   vineyards?: Place[];
   monopole?: boolean;
   source_url?: string;
+  note?: string;
   producer: string;
   producer_name: string;
 }
@@ -184,6 +187,7 @@ export interface ProducerBrief {
 }
 
 export interface Producer {
+  source_type?: "official" | "secondary";
   id: string;
   name: string;
   ko?: string;

@@ -265,6 +265,7 @@ func TestInBounds(t *testing.T) {
 		want    bool
 	}{
 		{0, 0, 0, true},
+		{13, 4187, 2814, true},  // Avize, Champagne
 		{13, 4208, 2874, true},  // Vosne-Romanée
 		{13, 4083, 2939, true},  // Bordeaux
 		{13, 4150, 2800, false}, // Paris

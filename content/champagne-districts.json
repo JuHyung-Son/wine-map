@@ -1,0 +1,1570 @@
+{
+  "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/",
+  "accessed": "2026-10-18",
+  "communes": {
+    "51029": {
+      "name": "Avize",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=11"
+    },
+    "51030": {
+      "name": "Aÿ",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=5"
+    },
+    "51140": {
+      "name": "Chaumuzy",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10317": {
+      "name": "Les Riceys",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "10002": {
+      "name": "Ailleville",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51005": {
+      "name": "Allemant",
+      "district": "sezanne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=13"
+    },
+    "51007": {
+      "name": "Ambonnay",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51014": {
+      "name": "Arcis le Ponsart",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10007": {
+      "name": "Arconville",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "10008": {
+      "name": "Argançon",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "10011": {
+      "name": "Arrentières",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "10012": {
+      "name": "Arsonval",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51020": {
+      "name": "Aubilly",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51028": {
+      "name": "Avenay-Val-d'Or",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=5"
+    },
+    "10022": {
+      "name": "Avirey-Lingey",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "02042": {
+      "name": "Azy-sur-Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "10025": {
+      "name": "Bagneux la Fosse",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "10029": {
+      "name": "Balnot-sur-Laignes",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "10033": {
+      "name": "Bar-sur-Aube",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "10034": {
+      "name": "Bar-sur-Seine",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51036": {
+      "name": "Barbonne Fayel",
+      "district": "sezanne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=13"
+    },
+    "10032": {
+      "name": "Baroville",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "02051": {
+      "name": "Barzy-sur-Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=9"
+    },
+    "51038": {
+      "name": "Baslieux-sous-Chatillon",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51039": {
+      "name": "Bassu",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "51040": {
+      "name": "Bassuet",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "51042": {
+      "name": "Baye",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "51044": {
+      "name": "Beaumont-sur-Vesle",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51045": {
+      "name": "Beaunay",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "51048": {
+      "name": "Belval-sous-Chatillon",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "10039": {
+      "name": "Bergères",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51049": {
+      "name": "Bergères-les-Vertus",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=11"
+    },
+    "51050": {
+      "name": "Bergères-sous-Montmirail",
+      "district": "sezanne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=13"
+    },
+    "51052": {
+      "name": "Berru",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=3"
+    },
+    "10041": {
+      "name": "Bertignolles",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51056": {
+      "name": "Bethon",
+      "district": "sezanne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=13"
+    },
+    "02084": {
+      "name": "Bézu-le-Guéry",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51061": {
+      "name": "Billy-le-Grand",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51063": {
+      "name": "Binson-et-Orquigny",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "02094": {
+      "name": "Blesmes",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "02098": {
+      "name": "Bonneil",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51072": {
+      "name": "Bouilly",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "51073": {
+      "name": "Bouleuse",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51076": {
+      "name": "Boursault",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=7"
+    },
+    "51079": {
+      "name": "Bouzy",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "10058": {
+      "name": "Bragelogne Beauvoir",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51081": {
+      "name": "Branscourt",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "02114": {
+      "name": "Brasles",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51088": {
+      "name": "Brimont",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "51089": {
+      "name": "Brouillet",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51090": {
+      "name": "Broussy-le-Grand",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "51092": {
+      "name": "Broyes",
+      "district": "sezanne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=13"
+    },
+    "51093": {
+      "name": "Brugny-Vaudancourt",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=6"
+    },
+    "10068": {
+      "name": "Buxeuil",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "10069": {
+      "name": "Buxières sur Arce",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51102": {
+      "name": "Cauroy-lès-Hermonville",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "02146": {
+      "name": "Celles-lès-Condé",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "10070": {
+      "name": "Celles-sur-Ource",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51105": {
+      "name": "Cernay-les-Reims",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=3"
+    },
+    "10071": {
+      "name": "Chacenay",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51109": {
+      "name": "Chalons-sur-Vesle",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "51111": {
+      "name": "Chambrecy",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51112": {
+      "name": "Chamery",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10076": {
+      "name": "Champignol-lez-Mondeville",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51119": {
+      "name": "Champillon",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=5"
+    },
+    "51120": {
+      "name": "Champlat-et-Boujacourt",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51121": {
+      "name": "Champvoisy",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51122": {
+      "name": "Changy",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "10079": {
+      "name": "Channes",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51124": {
+      "name": "Chantemerle",
+      "district": "sezanne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=13"
+    },
+    "02163": {
+      "name": "Charly-sur-Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "02166": {
+      "name": "Chartèves",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "02168": {
+      "name": "Chateau Thierry",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51136": {
+      "name": "Châtillon-sur-Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51142": {
+      "name": "Chavot-Courcourt",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=6"
+    },
+    "51145": {
+      "name": "Chenay",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "10097": {
+      "name": "Chervey",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "02186": {
+      "name": "Chézy-sur-Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "02187": {
+      "name": "Chierry",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51152": {
+      "name": "Chigny-les-Roses",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51153": {
+      "name": "Chouilly",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=11"
+    },
+    "51157": {
+      "name": "Coizard-Joches",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "10102": {
+      "name": "Colombé-la-Fosse",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "10103": {
+      "name": "Colombé-le-Sec",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "52140": {
+      "name": "Colombey-les-deux-Eglises",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51163": {
+      "name": "Congy",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "02213": {
+      "name": "Connigis",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51171": {
+      "name": "Cormicy",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "51172": {
+      "name": "Cormontreuil",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51173": {
+      "name": "Cormoyeux",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51177": {
+      "name": "Coulommes-la-Montagne",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51181": {
+      "name": "Courcelles-Sapicourt",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51186": {
+      "name": "Courjeonnet",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "51188": {
+      "name": "Courmas",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51190": {
+      "name": "Courtagnon",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "02228": {
+      "name": "Courtemont-Varennes",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "10111": {
+      "name": "Courteron",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51192": {
+      "name": "Courthiézy",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=7"
+    },
+    "51194": {
+      "name": "Courville",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10113": {
+      "name": "Couvignon",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51195": {
+      "name": "Couvrot",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "51196": {
+      "name": "Cramant",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=11"
+    },
+    "02239": {
+      "name": "Crézancy",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "02242": {
+      "name": "Crouttes-sur-Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51198": {
+      "name": "Crugny",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51199": {
+      "name": "Cuchery",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51200": {
+      "name": "Cuis",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=11"
+    },
+    "51201": {
+      "name": "Cuisles",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51202": {
+      "name": "Cumieres",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=5"
+    },
+    "10119": {
+      "name": "Cunfin",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51204": {
+      "name": "Damery",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51210": {
+      "name": "Dizy",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=5"
+    },
+    "10126": {
+      "name": "Dolancourt",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "02268": {
+      "name": "Domptin",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51217": {
+      "name": "Dormans",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=7"
+    },
+    "51225": {
+      "name": "Ecueil",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10136": {
+      "name": "Eguilly-sous-Bois",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "10137": {
+      "name": "Engente",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51230": {
+      "name": "Epernay",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=6"
+    },
+    "02290": {
+      "name": "Essômes-sur-Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "10141": {
+      "name": "Essoyes",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "02292": {
+      "name": "Etampes-sur-Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51238": {
+      "name": "Etoges",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "51239": {
+      "name": "Étréchy",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "51245": {
+      "name": "Faverolles-et-Coëmy",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51247": {
+      "name": "Fèrebrianges",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "51249": {
+      "name": "Festigny",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=7"
+    },
+    "51252": {
+      "name": "Fleury-la-Rivière",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "10150": {
+      "name": "Fontaine",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51254": {
+      "name": "Fontaine-Denis-Nuisy",
+      "district": "sezanne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=13"
+    },
+    "51256": {
+      "name": "Fontaine-sur-Aÿ",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=5"
+    },
+    "10155": {
+      "name": "Fontette",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "02328": {
+      "name": "Fossoy",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "10160": {
+      "name": "Fravaux",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51266": {
+      "name": "Germaine",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=5"
+    },
+    "51267": {
+      "name": "Germigny",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51273": {
+      "name": "Givry-lès-Loisy",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "02347": {
+      "name": "Gland",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51275": {
+      "name": "Glannes",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "51281": {
+      "name": "Grauves",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=11"
+    },
+    "51282": {
+      "name": "Gueux",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10170": {
+      "name": "Gyé-sur-Seine",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51287": {
+      "name": "Hautvillers",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=5"
+    },
+    "51291": {
+      "name": "Hermonville",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "51294": {
+      "name": "Hourges",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51298": {
+      "name": "Igny-Comblizy",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=7"
+    },
+    "51305": {
+      "name": "Janvry",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10176": {
+      "name": "Jaucourt",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "02389": {
+      "name": "Jaulgonne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51308": {
+      "name": "Jonchery-sur-Vesle",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51309": {
+      "name": "Jonquery",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51310": {
+      "name": "Jouy-les-Reims",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51103": {
+      "name": "La Celle-sous-Chantemerle",
+      "district": "sezanne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=13"
+    },
+    "51398": {
+      "name": "La Neuville-aux-Larris",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51314": {
+      "name": "Lagery",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10187": {
+      "name": "Landreville",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51085": {
+      "name": "Le Breuil",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=7"
+    },
+    "51367": {
+      "name": "Le-Mesnil-sur-Oger",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=11"
+    },
+    "51365": {
+      "name": "Les Mesneux",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51320": {
+      "name": "Leuvrigny",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=7"
+    },
+    "51321": {
+      "name": "Lhéry",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10197": {
+      "name": "Lignol-le-Château",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51325": {
+      "name": "Lisse-en-Champagne",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "10199": {
+      "name": "Loches-sur-Ource",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51327": {
+      "name": "Loisy-en-Brie",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "51328": {
+      "name": "Loisy-sur-Marne",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "51333": {
+      "name": "Ludes",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51338": {
+      "name": "Mailly-Champagne",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51342": {
+      "name": "Mancy",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=6"
+    },
+    "51344": {
+      "name": "Mardeuil",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=7"
+    },
+    "51346": {
+      "name": "Mareuil-le-Port",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=7"
+    },
+    "51348": {
+      "name": "Marfaux",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51362": {
+      "name": "Merfy",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "51363": {
+      "name": "Merlaut",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "10232": {
+      "name": "Merrey-sur-Arce",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51364": {
+      "name": "Méry-Prémecy",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10242": {
+      "name": "Meurville",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "02484": {
+      "name": "Mezy-Moulins",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51374": {
+      "name": "Mondement-Montgivroux",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "02524": {
+      "name": "Mont-Saint-Père",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51375": {
+      "name": "Montbré",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51376": {
+      "name": "Montgenost",
+      "district": "sezanne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=13"
+    },
+    "10248": {
+      "name": "Montgueux",
+      "district": "montgueux",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=15"
+    },
+    "51378": {
+      "name": "Monthelon",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=6"
+    },
+    "02510": {
+      "name": "Monthurel",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "10250": {
+      "name": "Montier-en-l'isle",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51379": {
+      "name": "Montigny-sur-Vesle",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "02521": {
+      "name": "Montreuil-aux-Lions",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51384": {
+      "name": "Morangis",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=6"
+    },
+    "51387": {
+      "name": "Moslins",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=6"
+    },
+    "51390": {
+      "name": "Moussy",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=6"
+    },
+    "10261": {
+      "name": "Mussy-sur-Seine",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51392": {
+      "name": "Mutigny",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=5"
+    },
+    "51393": {
+      "name": "Nanteuil-la-Forêt",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "77331": {
+      "name": "Nanteuil-sur-Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51396": {
+      "name": "Nesle-le-Répons",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=7"
+    },
+    "02540": {
+      "name": "Nesles-la-Montagne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "10262": {
+      "name": "Neuville-sur-Seine",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "10264": {
+      "name": "Noé-les-Mallets",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51403": {
+      "name": "Nogent l'Abbesse",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=3"
+    },
+    "02555": {
+      "name": "Nogent-l'Artaud",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "02554": {
+      "name": "Nogentel",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51413": {
+      "name": "Oiry",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=11"
+    },
+    "51416": {
+      "name": "Orbais-l'Abbaye",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=7"
+    },
+    "51418": {
+      "name": "Ormes",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51421": {
+      "name": "Oyes",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "51422": {
+      "name": "Pargny-lès-Reims",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51425": {
+      "name": "Passy-Grigny",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "02595": {
+      "name": "Passy-sur-Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=9"
+    },
+    "02596": {
+      "name": "Pavant",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51429": {
+      "name": "Pévy",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "51431": {
+      "name": "Pierry",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=6"
+    },
+    "10288": {
+      "name": "Plaines-Saint-Lange",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51437": {
+      "name": "Poilly",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10295": {
+      "name": "Polisot",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "10296": {
+      "name": "Polisy",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51440": {
+      "name": "Pontfaverger-Moronvilliers",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=3"
+    },
+    "51444": {
+      "name": "Pouillon",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "51445": {
+      "name": "Pourcy",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51448": {
+      "name": "Prouilly",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "10306": {
+      "name": "Proverville",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51450": {
+      "name": "Puisieulx",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51454": {
+      "name": "Reims",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "02645": {
+      "name": "Reuilly-Sauvigny",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51461": {
+      "name": "Rilly-la-Montagne",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "52426": {
+      "name": "Rizaucourt Buchey",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "02653": {
+      "name": "Romeny-sur-Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51465": {
+      "name": "Romery",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51466": {
+      "name": "Romigny",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51468": {
+      "name": "Rosnay",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10330": {
+      "name": "Rouvres-les-Vignes",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "77397": {
+      "name": "Saâcy-sur-Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51471": {
+      "name": "Sacy",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51472": {
+      "name": "Saint-Amand-sur-Fion",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "51479": {
+      "name": "Saint-Euphraise-et-Clairizet",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51484": {
+      "name": "Saint-Gilles",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51496": {
+      "name": "Saint-Lumier-en-Champagne",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "51002": {
+      "name": "Saint-Martin d'Ablois",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=6"
+    },
+    "51518": {
+      "name": "Saint-Thierry",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "10364": {
+      "name": "Saint-Usage",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51480": {
+      "name": "Sainte-Gemme",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51523": {
+      "name": "Sarcy",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51526": {
+      "name": "Saudoy",
+      "district": "sezanne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=13"
+    },
+    "02701": {
+      "name": "Saulchery",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "10366": {
+      "name": "Saulcy",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51529": {
+      "name": "Selles",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=3"
+    },
+    "51532": {
+      "name": "Sermiers",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51534": {
+      "name": "Serzy-et-Prin",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51535": {
+      "name": "Sézanne",
+      "district": "sezanne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=13"
+    },
+    "51536": {
+      "name": "Sillery",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51558": {
+      "name": "Soulières",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "10374": {
+      "name": "Spoy",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51562": {
+      "name": "Taissy",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51563": {
+      "name": "Talus-Saint-Prix",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "51568": {
+      "name": "Thil",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "51576": {
+      "name": "Tours-sur-Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=5"
+    },
+    "51577": {
+      "name": "Tramery",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10384": {
+      "name": "Trannes",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "02748": {
+      "name": "Trélou-sur-Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=9"
+    },
+    "51580": {
+      "name": "Trépail",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51581": {
+      "name": "Treslon",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51582": {
+      "name": "Trigny",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "51584": {
+      "name": "Trois-Puits",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51585": {
+      "name": "Troissy",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=7"
+    },
+    "51586": {
+      "name": "Unchair",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10390": {
+      "name": "Urville",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51218": {
+      "name": "Val-de-Vière",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "51158": {
+      "name": "Val-des-Marais",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "51589": {
+      "name": "Vanault-le-Châtel",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "51591": {
+      "name": "Vandeuil",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51592": {
+      "name": "Vandières",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51597": {
+      "name": "Vauciennes",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=7"
+    },
+    "51599": {
+      "name": "Vaudemange",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51601": {
+      "name": "Vavray-le-Grand",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "51602": {
+      "name": "Vavray-le-Petit",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "51605": {
+      "name": "Venteuil",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51609": {
+      "name": "Verneuil",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "10404": {
+      "name": "Verpillières-sur-Ource",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51611": {
+      "name": "Vert-Toulon",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "51613": {
+      "name": "Verzenay",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51614": {
+      "name": "Verzy",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51622": {
+      "name": "Ville-Dommange",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51624": {
+      "name": "Ville-en-Tardenois",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10427": {
+      "name": "Ville-sur-Arce",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "10420": {
+      "name": "Villenauxe la Grande",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "51629": {
+      "name": "Villers-Allerand",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51631": {
+      "name": "Villers-aux-Nœuds",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51633": {
+      "name": "Villers-Franqueux",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=1"
+    },
+    "51636": {
+      "name": "Villers-Marmery",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4"
+    },
+    "51637": {
+      "name": "Villers-sous-Chatillon",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51641": {
+      "name": "Villevenard",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "02818": {
+      "name": "Villiers-Saint-Denis",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51643": {
+      "name": "Vinay",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=6"
+    },
+    "51644": {
+      "name": "Vincelles",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51645": {
+      "name": "Vindey",
+      "district": "sezanne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=13"
+    },
+    "51647": {
+      "name": "Vitry-en-Perthois",
+      "district": "vitryat",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=14"
+    },
+    "10438": {
+      "name": "Vitry-le-Croisé",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "10439": {
+      "name": "Viviers-sur-Artaut",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=17"
+    },
+    "10440": {
+      "name": "Voigny",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51657": {
+      "name": "Vrigny",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "10048": {
+      "name": "Bligny (Aube)",
+      "district": "bar",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-bar/?terroir=16"
+    },
+    "51069": {
+      "name": "Bligny (Marne)",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "77117": {
+      "name": "Citry sur Marne",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=10"
+    },
+    "51414": {
+      "name": "Olizy Violaine",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8"
+    },
+    "51527": {
+      "name": "Savigny-sur-Ardre",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=2"
+    },
+    "51627": {
+      "name": "Villeneuve Renneville",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=12"
+    },
+    "51410": {
+      "name": "Oeuilly",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=7"
+    },
+    "51564": {
+      "name": "Louvois",
+      "district": "montagne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/montagne-de-reims/?terroir=4",
+      "identity_source": "https://www.insee.fr/fr/statistiques/2011101?geo=COM-51564"
+    },
+    "02053": {
+      "name": "Baulne-en-Brie",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=9",
+      "identity_source": "https://www.valleesenchampagne.fr/2016/08/07/accueil/"
+    },
+    "51612": {
+      "name": "Vertus",
+      "district": "blancs",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/cote-des-blancs/?terroir=11",
+      "identity_source": "https://blancs-coteaux.fr/sites/epernay-agglo/files/document/trait-union-n-07-mai-2020.pdf"
+    },
+    "51457": {
+      "name": "Cœur-de-la-Vallée",
+      "district": "marne",
+      "source": "https://maisons-champagne.com/fr/appellation/aire-geographique/vallee-de-la-marne/?terroir=8",
+      "identity_source": "https://www.insee.fr/fr/statistiques/2011101?geo=COM-51457",
+      "former_communes": [
+        "51063",
+        "51457",
+        "51637"
+      ]
+    }
+  }
+}

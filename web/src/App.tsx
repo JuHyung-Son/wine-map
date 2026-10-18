@@ -1,4 +1,9 @@
+import { mergedCommune, communeUnavailableLabel, districts, districtFeatures, districtBox, communeColor, communeName, placeName } from "./champagneGuide";
+import { ChampagneGuidePanel } from "./components/ChampagneGuidePanel";
+import { useChampagne } from "./champagne";
+import { ChampagnePanel } from "./components/ChampagnePanel";
 import { text, translate, useLocale } from "./locale";
+import { RegionNavigation } from "./components/RegionNavigation";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
 import { BRAND, fullTitle } from "./brand";
 import { RhonePanel } from "./components/RhonePanel";
@@ -79,7 +84,9 @@ export function App() {
   const [index, setIndex] = useState<Index | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [basemap, setBasemap] = useState<Basemap>("satellite");
+  const [basemap, setBasemap] = useState<Basemap>(() => {
+    try { return localStorage.getItem("winegis.basemap") === "plan" ? "plan" : "satellite"; } catch { return "satellite"; }
+  });
   const [analysis, setAnalysis] = useState<Analysis>("none");
   const [terrain, setTerrain] = useState(false);
   const [focus, setFocus] = useState<FocusRequest | null>(null);
@@ -91,14 +98,22 @@ export function App() {
   // profile: drawing state, the line and its data
   const [pickHL, setPickHL] = useState<Pick>(EMPTY_PICK);
   const [layers, setLayers] = useState<LayerToggles>(DEFAULT_LAYERS);
+  useEffect(() => { try { localStorage.setItem("winegis.basemap", basemap); } catch { /* Storage may be disabled. */ } }, [basemap]);
   const [region, setRegion] = useState<RegionId>(CLIMAT_REGION);
   const cfg = REGIONS[region];
+  const [feat, setFeat] = useState<{ kind: FeatureKind; id: string } | null>(null);
+  const cp = useChampagne(feat?.kind === "parcel" ? feat.id.slice(0,5) : undefined);
+  const cpMap = useMemo(() => ({
+    parcels: cp.data ? {type: "FeatureCollection" as const, features: cp.data.features.map(f=>({...f,properties:{...f.properties,color:communeColor(f.properties.commune),display_name:f.properties.lieux.map(placeName).join(" · ") || translate("이름 미등록 밭")}}))} : EMPTY_FC, vegetation: cp.data?.vegetation ?? EMPTY_FC,
+    communes: cp.index ? {...cp.index.boundaries,features:cp.index.boundaries.features.map(f=>({...f,properties:{...f.properties,color:communeColor(f.properties.id),label:communeName(f.properties.name)}}))} : EMPTY_FC,
+    lieux: cp.data ? {...cp.data.lieux,features:cp.data.lieux.features.map(f=>({...f,properties:{...f.properties,name:placeName(String(f.properties?.name??""))}}))} : EMPTY_FC,
+    districts: districtFeatures(locale),
+  }), [cp.data, cp.index, locale]);
   const [rh, setRh] = useState<RhoneIndex | null>(null);
   const rhPlaces = useMemo(() => [...(rh?.entries ?? []), ...(rh?.lieuxdits ?? [])], [rh]);
   const activeLayers = useMemo(() => ({ ...layers, soil: layers.soil && cfg.overlays.includes("soil"), hydro: layers.hydro && cfg.overlays.includes("hydro"), lieuxdits: layers.lieuxdits && cfg.overlays.includes("lieuxdits"), domaines: layers.domaines && cfg.overlays.includes("domaines") }), [layers, cfg]);
   const [bx, setBx] = useState<Bordeaux | null>(null);
   const [geology, setGeology] = useState<Geology | null>(null);
-  const [feat, setFeat] = useState<{ kind: FeatureKind; id: string } | null>(null);
   const [chClasses, setChClasses] = useState<string[]>([]);
   const [extraName, setExtraName] = useState<string | null>(null);
   const [producers, setProducers] = useState<ProducerBrief[]>([]);
@@ -212,7 +227,14 @@ export function App() {
 
   const byId = useMemo(() => new Map((index?.entries ?? []).map((e) => [e.id, e])), [index]);
   const tree = useMemo(() => (index ? buildTree(index.entries, index.regions) : []), [index]);
-  const regions = useMemo(() => regionLabels(index?.entries ?? [], Object.fromEntries(Object.entries(index?.regions ?? {}).map(([id, name]) => [id, translate(name)]))), [index, locale]);
+  const regions = useMemo(() => {
+    const labels = regionLabels(index?.entries ?? [], Object.fromEntries(Object.entries(index?.regions ?? {}).map(([id, name]) => [id, translate(name)])));
+    for (const r of REGION_LIST) for (const label of r.overviewLabels ?? []) labels.features.push({
+      type: "Feature", properties: { id: `${r.id}-${label.id}`, name: translate(label.name) },
+      geometry: { type: "Point", coordinates: label.center },
+    });
+    return labels;
+  }, [index, locale]);
   const appellations = useMemo(() => ({
     climat: tree.map(r => ({
       label: r.name,
@@ -236,6 +258,7 @@ export function App() {
 
   const featPanel = !selected && !!feat;
   const selectedRhone = feat?.kind === "rh" ? rhPlaces.find(e => e.id === feat.id) : undefined;
+  const selectedParcel = feat?.kind === "parcel" ? cp.data?.features.find(f => f.properties.id === feat.id) : undefined;
   const panelOpen = (!!selected || featPanel) && !collapsed;
   // the panel covers the left of the map on wide screens, the bottom on narrow ones
   const profileShown = drawing || !!line;
@@ -315,6 +338,15 @@ export function App() {
         const e = bx?.entries.find((x) => x.id === id);
         name = e?.name ?? id;
         bbox = e?.bbox ?? null;
+      } else if (kind === "commune") {
+        const c=cp.index?.communes.find(c=>c.id===id);
+        if(!c) return;
+        name=communeName(c.name);
+        bbox=c.bbox??null;
+      } else if (kind === "parcel") {
+        const p = cp.data?.features.find(f => f.properties.id === id);
+        if (!p) return;
+        name = p.properties.lieux.map(placeName).join(" · ") || translate("이름 미등록 밭");
       } else if (kind === "rh") {
         const e = rhPlaces.find((x) => x.id === id);
         name = e?.name ?? id;
@@ -337,6 +369,7 @@ export function App() {
         lieuxdits: kind === "lieudit" ? [id] : [],
         bordeaux: kind === "bx" ? [id] : [],
         rhone: kind === "rh" ? [id] : [],
+        champagne: kind === "parcel" ? [id] : [],
         climats: [],
         point: { type: "FeatureCollection", features: point.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } })) },
       });
@@ -344,7 +377,7 @@ export function App() {
       if (r) setRegion(r);
       if (flyTo && bbox) fly(bbox);
     },
-    [bx, rhPlaces, producers, fly],
+    [bx, rhPlaces, producers, fly, cp.data, cp.index, locale],
   );
   const pickProducer = useCallback((id: string) => openFeature("producer", id, true), [openFeature]);
   const pickWine = useCallback((id: string) => openFeature("wine", id), [openFeature]);
@@ -436,6 +469,14 @@ export function App() {
     setPickHL(EMPTY_PICK);
   };
 
+  const selectCommune = (id: string) => {
+    clearExtra();
+    setRegion(regionOf("commune")!);
+    cp.setCommune(id);
+    const c = cp.index?.communes.find(c => c.id === id);
+    if (c?.bbox) fly(c.bbox);
+    if(c) { setFeat({kind:"commune",id});setCollapsed(false); }
+  };
   const switchRegion = (r: RegionId) => {
     const next = REGIONS[r];
     setRegion(r);
@@ -518,7 +559,7 @@ export function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // the layer card closes itself on Escape
-      if (e.key !== "Escape" || drawer || document.activeElement?.tagName === "INPUT" || document.querySelector(".layer-card")) return;
+      if (e.key !== "Escape" || drawer || document.activeElement?.tagName === "INPUT" || document.querySelector(".layer-card, dialog[open]")) return;
       if (drawing) {
         setDrawing(false);
         setDraftStart(null);
@@ -545,11 +586,11 @@ export function App() {
   else if (layers.grades) legendRows.push(cfg.areaLegend);
   if (activeLayers.soil) legendRows.push({ name: "토양", title: "토양", items: LITH_LEGEND.map(([k, l]) => [LITH_COLOR[k], l]) });
   // a region shows in the switch once its data has loaded
-  const loaded: Record<RegionId, boolean> = { burgundy: !!index, bordeaux: !!bx, rhone: !!rh };
+  const loaded: Record<RegionId, boolean> = { burgundy: !!index, bordeaux: !!bx, rhone: !!rh, champagne: !!cp.index };
   const switchable = REGION_LIST.filter((r) => loaded[r.id]);
 
   return (
-    <div className={`app${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile ? "" : " no-profile"}`}>
+    <div className={`app${cfg.parcelExplorer ? " parcel-explorer" : ""}${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile ? "" : " no-profile"}`}>
       {/* The map (maplibre, ~1 MB) loads as its own chunk so the shell and
           data requests start while it downloads. */}
       <Suspense fallback={<div className="map" aria-busy="true" aria-label={translate("지도 불러오는 중")} />}>
@@ -563,6 +604,8 @@ export function App() {
         inset={inset}
         entries={byId}
         regions={regions}
+        champagne={cpMap}
+        onViewport={cp.setViewport}
         analysis={analysis}
         compare={compareIds}
         pick={pickHL}
@@ -571,7 +614,11 @@ export function App() {
         domaines={domaineFC}
         names={names}
         geolLegend={geolLegend}
-        onPickFeature={(k, id) => openFeature(k, id)}
+        onPickFeature={(k, id) => {
+          if(k==="commune") selectCommune(id);
+          else if(k==="district") {setRegion(regionOf(k)!);clearExtra();setFeat({kind:k,id});setCollapsed(false);const box=districtBox(id);if(box)fly(box);}
+          else openFeature(k,id);
+        }}
         profile={profileFC}
         drawing={drawing}
         onSelect={(id) => {
@@ -602,7 +649,8 @@ export function App() {
             clearExtra();
           }}
         />
-        {text(!selected && !feat && index && (
+        {text((narrow || (!selected && !feat)) && index && (
+          <RegionNavigation narrow={narrow} name={cfg.name}>
           <nav className="region-chips" aria-label={translate("지역 바로가기")}>
             {text(switchable.length > 1 && (
               <span className="region-seg" role="radiogroup" aria-label={translate("지역")}>
@@ -613,6 +661,21 @@ export function App() {
                 )))}
               </span>
             ))}
+            {cfg.parcelExplorer && <div className="champagne-controls">
+              <select className="chip appellation-select" aria-label={translate("상파뉴 지역 선택")} value="" onChange={e=>{
+                const id=e.target.value,box=districtBox(id);
+                if(box){clearExtra();setFeat({kind:"district",id});setCollapsed(false);fly(box);}
+              }}>
+                <option value="">{translate("주요 지역으로 이동")}</option>
+                {districts.map(d=><option key={d.id} value={d.id}>{locale==="ko"?d.ko:d.name}</option>)}
+              </select>
+              <select className="chip appellation-select" aria-label={translate("상파뉴 코뮌 선택")} value={cp.commune} onChange={e => selectCommune(e.target.value)}>
+                <option value="">{translate("코뮌으로 이동")}</option>
+                {cp.index?.communes.filter(c=>!mergedCommune(c.id)).map(c => <option key={c.id} value={c.id} disabled={c.status !== "ready"}>{communeName(c.name)}{c.status !== "ready" ? ` · ${translate(communeUnavailableLabel(c.id))}` : ""}</option>)}
+              </select>
+              {cp.status === "loading" && <span className="champagne-load-status" role="status">{translate("필지 불러오는 중…")}</span>}
+              {cp.status === "error" && <span className="champagne-load-status" role="alert">{translate("일부 필지를 불러오지 못했습니다.")} <button onClick={cp.retry}>{translate("다시 시도")}</button></span>}
+            </div>}
             {text(cfg.chips.flatMap((c) => {
               if (c === "appellations") return [
                 <select key="appellations" className="chip appellation-select" aria-label={translate(`${cfg.name} AOC 선택`)} value="" onChange={e => {
@@ -646,6 +709,7 @@ export function App() {
               ));
             }))}
           </nav>
+          </RegionNavigation>
         ))}
       </div>
 
@@ -731,6 +795,11 @@ export function App() {
         />
       ))}
 
+      {featPanel && (feat.kind==="district" || feat.kind==="commune") && <ChampagneGuidePanel kind={feat.kind} id={feat.id} index={cp.index} onCommune={selectCommune} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)} onPickWine={pickWine} onPickProducer={pickProducer}/>}
+      {featPanel && selectedParcel && cp.data && <ChampagnePanel onCommune={selectCommune} parcel={selectedParcel.properties} data={cp.details[selectedParcel.properties.commune]} collapsed={collapsed} onClose={clearExtra} onToggle={() => setCollapsed(c => !c)} onZoom={() => {
+        const coords = selectedParcel.geometry.type === "Polygon" ? selectedParcel.geometry.coordinates.flat() : selectedParcel.geometry.coordinates.flat(2);
+        fly([Math.min(...coords.map(p=>p[0])), Math.min(...coords.map(p=>p[1])), Math.max(...coords.map(p=>p[0])), Math.max(...coords.map(p=>p[1]))]);
+      }}/>}
       {featPanel && selectedRhone && (
         <RhonePanel places={rhPlaces.filter(p => p.parent === selectedRhone.id)} e={selectedRhone} collapsed={collapsed} onClose={clearExtra} onToggle={() => setCollapsed(c => !c)}
           parent={rhPlaces.find(e => e.id === selectedRhone.parent)} onPick={(id) => openFeature("rh",id,true)}
@@ -846,7 +915,7 @@ export function App() {
 
       {text(stats && <StatsPanel tree={tree} onClose={() => setStats(false)} onPickId={pickId} />)}
 
-      <LanguageSwitcher />
+      {!narrow && <LanguageSwitcher />}
       <HelpMenu
         onTour={() => {
           // the tour points at the chips, which only show with nothing selected

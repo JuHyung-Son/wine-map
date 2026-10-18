@@ -1,0 +1,287 @@
+{
+  "districts": [
+    {
+      "id": "montagne",
+      "ko": "몽타뉴 드 랭스",
+      "name": "Montagne de Reims",
+      "bbox": [
+        3.85,
+        49.04,
+        4.3,
+        49.28
+      ],
+      "center": [
+        4.15,
+        49.18
+      ],
+      "summary_ko": "베슬강과 마른강 사이의 숲 덮인 구릉 지대입니다. 피노 누아가 가장 많이 재배되며, 마을에 따라 입지가 달라집니다.",
+      "summary_en": "Wooded hills between the Vesle and Marne rivers. Pinot Noir is the most widely grown variety; vineyard settings vary between villages.",
+      "source": "https://www.champagne.fr/en/about-champagne/a-great-blended-wine/the-champagne-region",
+      "accessed": "2026-10-18",
+      "primary": true,
+      "color": "#8651a5"
+    },
+    {
+      "id": "marne",
+      "ko": "발레 드 라 마른",
+      "name": "Vallée de la Marne",
+      "bbox": [
+        3.25,
+        48.94,
+        4.1,
+        49.12
+      ],
+      "center": [
+        3.57,
+        49.04
+      ],
+      "summary_ko": "마른강 양쪽의 경사면을 따라 이어집니다. 에페르네에 가까운 동쪽에는 피노 누아가, 서쪽에는 뫼니에가 주로 재배됩니다.",
+      "summary_en": "Vineyards follow slopes on both banks of the Marne. Pinot Noir predominates near Épernay in the east, and Meunier farther west.",
+      "source": "https://www.champagne.fr/en/about-champagne/a-great-blended-wine/the-champagne-region",
+      "accessed": "2026-10-18",
+      "primary": true,
+      "color": "#218575"
+    },
+    {
+      "id": "blancs",
+      "ko": "코트 데 블랑",
+      "name": "Côte des Blancs",
+      "bbox": [
+        3.9,
+        48.81,
+        4.08,
+        49.05
+      ],
+      "center": [
+        4.04,
+        48.9
+      ],
+      "summary_ko": "샤르도네가 중심인 구릉과 경사면의 산지입니다. 백악질 지반이 주요 특징입니다.",
+      "summary_en": "Chardonnay predominates across this landscape of slopes and hilltops, characterised by chalk subsoil.",
+      "source": "https://www.champagne.fr/en/about-champagne/a-great-blended-wine/the-champagne-region",
+      "accessed": "2026-10-18",
+      "primary": true,
+      "color": "#b38a27"
+    },
+    {
+      "id": "bar",
+      "ko": "코트 데 바르",
+      "name": "Côte des Bar",
+      "bbox": [
+        4.15,
+        47.9,
+        4.9,
+        48.3
+      ],
+      "center": [
+        4.5,
+        48.13
+      ],
+      "summary_ko": "트루아 남동쪽에 있는 상파뉴 남부 산지입니다. 작은 계곡 사이에 포도밭이 이어지며 피노 누아가 주를 이룹니다.",
+      "summary_en": "In southern Champagne, southeast of Troyes, vineyards lie between small valleys and Pinot Noir predominates.",
+      "source": "https://www.champagne.fr/en/about-champagne/a-great-blended-wine/the-champagne-region",
+      "accessed": "2026-10-18",
+      "primary": true,
+      "color": "#bd5964"
+    },
+    {
+      "id": "sezanne",
+      "ko": "코트 드 세잔",
+      "name": "Côte de Sézanne",
+      "bbox": [
+        3.48,
+        48.55,
+        3.83,
+        48.79
+      ],
+      "center": [
+        3.68,
+        48.67
+      ],
+      "summary_ko": "샤르도네가 많이 재배되는 산지입니다. 상파뉴의 지반 다양성을 소개하는 Comité Champagne 자료에서 코트 데 블랑과 함께 언급됩니다.",
+      "summary_en": "An area where Chardonnay is widely grown, discussed alongside the Côte des Blancs in Comité Champagne’s account of the region’s varied subsoils.",
+      "source": "https://www.champagne.fr/en/about-champagne/the-champagne-terroir/champagne-and-its-soil",
+      "accessed": "2026-10-18",
+      "primary": false,
+      "color": "#c87835"
+    },
+    {
+      "id": "vitryat",
+      "ko": "비트리아",
+      "name": "Coteaux Vitryats",
+      "bbox": [
+        4.45,
+        48.7,
+        4.85,
+        49.0
+      ],
+      "center": [
+        4.65,
+        48.87
+      ],
+      "summary_ko": "샹파뉴 공식 관광 루트에 소개되는 비트리 주변 산지입니다.",
+      "summary_en": "The wine-growing area around Vitry, featured on an official Champagne wine trail.",
+      "source": "https://www.champagne.fr/fr/visiter-la-champagne/routes-touristiques-de-champagne/coteaux-vitryats",
+      "accessed": "2026-10-18",
+      "primary": false,
+      "color": "#427da7"
+    },
+    {
+      "id": "montgueux",
+      "ko": "몽괴",
+      "name": "Montgueux",
+      "bbox": [
+        3.96,
+        48.25,
+        4.03,
+        48.34
+      ],
+      "center": [
+        4.0,
+        48.3
+      ],
+      "summary_ko": "트루아 인근 평야 위로 솟은 백악질 언덕입니다. 현지 생산자 Jean Velut는 마을 포도밭에서 샤르도네가 주를 이룬다고 설명합니다.",
+      "summary_en": "A chalk hill above the plain near Troyes. Local producer Jean Velut describes Chardonnay as the dominant variety in the village’s vineyards.",
+      "source": "https://www.champagne-velut.fr/reveler/",
+      "accessed": "2026-10-18",
+      "primary": false,
+      "color": "#797b38"
+    }
+  ],
+  "villages": {
+    "51007": {
+      "ko": "앙보네",
+      "summary_ko": "Paul Déthune의 소재지입니다. 공식 목록에는 Blanc de Noirs NV Grand Cru와 Rosé Grand Cru가 있습니다.",
+      "summary_en": "Home to Paul Déthune, whose official range includes Blanc de Noirs NV Grand Cru and Rosé Grand Cru.",
+      "source": "https://www.champagne-dethune.fr/blanc-de-noirs-nv-grand-cru-fr/"
+    },
+    "51079": {
+      "ko": "부지",
+      "summary_ko": "Pierre Paillard의 Les Maillerettes는 피노 누아, Les Mottelettes는 샤르도네 리외디 뀌베입니다.",
+      "summary_en": "Pierre Paillard’s lieu-dit cuvées Les Maillerettes and Les Mottelettes use Pinot Noir and Chardonnay respectively.",
+      "source": "https://www.champagne-pierre-paillard.com/fr/terroir-de-bouzy/",
+      "designation": "Grand Cru"
+    },
+    "51613": {
+      "ko": "베르즈네"
+    },
+    "51614": {
+      "ko": "베르지"
+    },
+    "51030": {
+      "ko": "아이 샹파뉴",
+      "summary_ko": "Bollinger는 La Côte aux Enfants라는 지명으로 스틸 레드와 별도의 샴페인을 만듭니다. 같은 이름이라도 서로 다른 와인입니다.",
+      "summary_en": "Bollinger makes both a still red wine and a separate Champagne named La Côte aux Enfants. They are distinct wines.",
+      "source": "https://www.champagne-bollinger.com/en/the-collection/cote-enfants-champagne/"
+    },
+    "51287": {
+      "ko": "오빌레"
+    },
+    "51202": {
+      "ko": "퀴미에르"
+    },
+    "51153": {
+      "ko": "슈이",
+      "summary_ko": "Pierre Gimonnet의 CLUB Chouilly Grand Cru는 Montaigu 리외디에서 나옵니다.",
+      "summary_en": "Pierre Gimonnet’s CLUB Chouilly Grand Cru comes from the Montaigu lieu-dit.",
+      "source": "https://www.champagne-gimonnet.com/produit/chouilly-grand-cru/",
+      "designation": "Grand Cru"
+    },
+    "51196": {
+      "ko": "크라망",
+      "summary_ko": "Pascal Agrapart의 Terroirs에 사용되는 샤르도네 산지 중 하나입니다.",
+      "summary_en": "One of the Chardonnay origins in Pascal Agrapart’s Terroirs.",
+      "source": "https://www.champagnepascalagrapart.com/",
+      "designation": "Grand Cru"
+    },
+    "51029": {
+      "ko": "아비즈",
+      "summary_ko": "Pascal Agrapart가 자리한 마을입니다. Complantée는 이 마을에서 재배한 여섯 품종으로 만듭니다.",
+      "summary_en": "Home to Pascal Agrapart; Complantée uses six co-planted varieties from this village.",
+      "source": "https://www.champagnepascalagrapart.com/",
+      "designation": "Grand Cru"
+    },
+    "51367": {
+      "ko": "르 메닐 쉬르 오제",
+      "summary_ko": "Pierre Péters의 Les Chétillons는 이 마을의 동명 리외디에서 수확한 샤르도네로 만듭니다.",
+      "summary_en": "Pierre Péters makes Les Chétillons from Chardonnay grown in the namesake lieu-dit here.",
+      "source": "https://champagne-peters.com/fr/cuvee-les-chetillons",
+      "designation": "Grand Cru"
+    },
+    "10317": {
+      "ko": "레 리세",
+      "summary_ko": "Gallimard는 이 마을에서 샴페인과 스틸 와인 Rosé des Riceys를 소개합니다. 두 종류를 혼동하지 않습니다.",
+      "summary_en": "Gallimard presents Champagne and the still wine Rosé des Riceys from its base here. The two wine types are distinct.",
+      "source": "https://www.champagne-gallimard.com/accueil"
+    },
+    "10033": {
+      "ko": "바르 쉬르 오브"
+    },
+    "10034": {
+      "ko": "바르 쉬르 센"
+    },
+    "51535": {
+      "ko": "세잔"
+    },
+    "10248": {
+      "ko": "몽괴",
+      "summary_ko": "Jean Velut는 트루아 인근의 이 백악질 언덕에서 샤르도네가 주를 이룬다고 설명합니다.",
+      "summary_en": "Jean Velut describes this chalk hill near Troyes as predominantly planted with Chardonnay.",
+      "source": "https://www.champagne-velut.fr/reveler/"
+    },
+    "51647": {
+      "ko": "비트리 앙 페르투아"
+    },
+    "51200": {
+      "ko": "퀴",
+      "summary_ko": "Pierre Gimonnet의 소재지이며, Cuis 1er Cru의 253번 블렌드 테크시트가 이 마을을 원산지로 명시합니다.",
+      "summary_en": "Home to Pierre Gimonnet; its technical sheet for Cuis 1er Cru blend 253 explicitly identifies this village as the terroir.",
+      "source": "https://www.champagne-gimonnet.com/wp-content/uploads/2019/11/Cuis-SA-base-2023-253-EN.pdf",
+      "designation": "Premier Cru"
+    },
+    "51461": {
+      "ko": "릴리 라 몽타뉴",
+      "summary_ko": "Vilmart의 Grande Réserve와 Grand Cellier 테크시트는 이 마을의 피노 누아와 샤르도네를 명시합니다.",
+      "summary_en": "Vilmart’s Grande Réserve and Grand Cellier technical sheets identify Pinot Noir and Chardonnay from this village.",
+      "source": "https://www.champagnevilmart.fr/wp-content/uploads/2018/09/Grand-Cellier-FR-T22.pdf",
+      "designation": "Premier Cru"
+    },
+    "51249": {
+      "ko": "페스티니",
+      "summary_ko": "Christophe Mignon의 소재지입니다. ADN de Meunier의 공식 자료는 Festigny와 Le Breuil을 포도 재배지로 명시합니다.",
+      "summary_en": "Home to Christophe Mignon, whose ADN de Meunier technical sheet names Festigny and Le Breuil as vineyard origins.",
+      "source": "https://champagne-christophe-mignon.com/wp-content/uploads/2023/01/FT-CM-ADN-DE-MEUNIER-Brut-Nature-T20.pdf"
+    },
+    "51346": {
+      "ko": "마뢰이 르 포르",
+      "summary_ko": "Dehours의 Brisefer는 이 마을의 동명 리외디에 있는 샤르도네에서 나옵니다.",
+      "summary_en": "Dehours’ Brisefer comes from Chardonnay in the namesake lieu-dit here.",
+      "source": "https://champagne-dehours.fr/nos-parcelles"
+    },
+    "10390": {
+      "ko": "위르빌",
+      "summary_ko": "Drappier의 Brut Nature 공식 테크시트는 이 마을의 킴메리지안 석회질 토양과 피노 누아를 명시합니다.",
+      "summary_en": "Drappier’s Brut Nature technical sheet identifies Pinot Noir and the Kimmeridgian limestone soils of Urville.",
+      "source": "https://www.champagne-drappier.com/sites/drappier/files/upload/FT%20BRUT%20NATURE-FR_0.pdf"
+    },
+    "51254": {
+      "ko": "퐁텐 드니 뉘지",
+      "summary_ko": "Famille Collet의 Silex & Craie는 Fontaine Denis의 샤르도네로 만드는 블랑 드 블랑입니다.",
+      "summary_en": "Famille Collet’s Silex & Craie is a Chardonnay blanc de blancs from Fontaine Denis.",
+      "source": "https://famille-collet-champagne.fr/silex-et-craie/"
+    },
+    "51218": {
+      "ko": "발 드 비에르",
+      "summary_ko": "Oudit-Simonnet의 소재지입니다. 생산자는 Val-de-Vière와 Lisse-en-Champagne의 남향 경사면, 약간 이회질인 백악 토양을 설명합니다.",
+      "summary_en": "Home to Oudit-Simonnet, which describes south-facing slopes and slightly marly chalk soils at Val-de-Vière and Lisse-en-Champagne.",
+      "source": "https://www.champagne-oudit-simonnet.com/"
+    },
+    "51210": {
+      "ko": "디지",
+      "summary_ko": "Jacquesson의 Corne Bautray는 이 마을 남서향 상부 경사면의 샤르도네 뀌베입니다. 확인한 테크시트는 2014 수확분입니다.",
+      "summary_en": "Jacquesson’s Corne Bautray is a Chardonnay cuvée from an upper southwest-facing slope here; the checked sheet concerns the 2014 harvest.",
+      "source": "https://champagnejacquesson.com/wp-content/uploads/2025/11/Avize-Champ-Cain-2014-FR.pdf"
+    }
+  },
+  "classification_source": "https://www.champagne.fr/fr/foire-aux-questions-champagne"
+}

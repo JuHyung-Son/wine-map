@@ -14,6 +14,12 @@ function reliability(sources: Source[]): { label: string; cls: string } {
   return { label: "2차 자료", cls: "w2" };
 }
 
+function WineTrust({ wines }: { wines: { source_type?: string }[] }) {
+  useLocale();
+  const secondary = wines.some(w => w.source_type === "secondary");
+  return <span className={`trust ${secondary ? "w2" : "ok"}`}>{text(secondary ? "2차 자료 포함" : "생산자 공식")}</span>;
+}
+
 export function TrustTag({ sources, label }: { sources?: Source[]; label?: string }) {
   useLocale();
   const r = label ? { label, cls: "ok" } : reliability(sources ?? []);
@@ -83,7 +89,7 @@ export function ClimatContent({ detail, onPickProducer, onPickWine }: { detail: 
       ))}
       {text(wines.length > 0 && (
         <section className="place-sec">
-          <h3>{translate(" 이 밭의 뀌베 ")}{text(wines.length)} <TrustTag label="생산자 공식" />
+          <h3>{translate(" 이 밭의 뀌베 ")}{text(wines.length)} <WineTrust wines={wines} />
           </h3>
           <WineList wines={wines} lead="producer" onPickWine={onPickWine} onPickProducer={onPickProducer} />
           <p className="note">{translate("출처를 확인해 등록한 뀌베 목록입니다. 이 밭의 전체 생산자 목록이 아닙니다.")}</p>
@@ -151,7 +157,7 @@ export function PlaceWinesSection({ place, title, onPickWine, onPickProducer }: 
   return (
     <section className="place-sec">
       <h3>
-        {text(title)} {text(pw.wines.length)} <TrustTag label="생산자 공식" />
+        {text(title)} {text(pw.wines.length)} <WineTrust wines={pw.wines} />
       </h3>
       <WineList wines={pw.wines} lead={own ? "wine" : "producer"} onPickWine={onPickWine} onPickProducer={onPickProducer} />
     </section>
@@ -335,7 +341,7 @@ export function ProducerPanel({
         ))}
       </section>
       <section className="place-sec">
-        <h3>{translate(" 뀌베 ")}{text(p.wines.length)} <TrustTag label="생산자 공식" />
+        <h3>{translate(" 뀌베 ")}{text(p.wines.length)} <WineTrust wines={p.wines} />
         </h3>
         <ul className="cuvees">
           {text(p.wines.map((w) => {
@@ -346,7 +352,7 @@ export function ProducerPanel({
                   <span className="dot" style={{ background: COLOUR_DOT[w.colour] }} title={translate(COLOUR_KO[w.colour])} />
                   {text(w.name)}
                 </button>
-                <span className="muted">{text((w.vineyards?.length ?? 0) > 1 ? "여러 밭" : at.length ? placeGrade(at[at.length - 1]) : "장소 연결 없음")}</span>
+                <span className="muted">{text((w.vineyards?.length ?? 0) > 1 ? (w.vineyards!.every(p => p.kind === "commune") ? "확인된 원산 마을" : "여러 밭") : at.length ? placeGrade(at[at.length - 1]) : "장소 연결 없음")}</span>
               </li>
             );
           }))}
@@ -360,6 +366,7 @@ export function ProducerPanel({
 
 /** "그랑 크뤼", "리외디", "AOC" */
 function placeGrade(p: Place): string {
+  if (p.kind === "commune") return "확인된 원산 마을";
   if (p.kind === "lieudit") return "리외디";
   if (p.kind === "climat") return gradeLabel[p.grade as Grade] ?? "";
   if (p.kind === "chateau") return "샤토";
@@ -410,6 +417,7 @@ export function WinePanel({
   const { wine: w, producer: p } = d;
   const places = winePlaces(w);
   const blend = (w.vineyards?.length ?? 0) > 1;
+  const communeOrigins = !!w.vineyards?.length && w.vineyards.every(place => place.kind === "commune");
   const others = d.same_place.filter((x) => x.wines.length > 0);
   return (
     <PanelShell label={translate("뀌베 정보")} {...shell}>
@@ -425,7 +433,7 @@ export function WinePanel({
         <Close onClose={shell.onClose} />
       </header>
       <section className="place-sec">
-        <h3>{translate(" 생산자 ")}<TrustTag label="생산자 공식" />
+        <h3>{translate(" 생산자 ")}<WineTrust wines={[w]} />
         </h3>
         <p className="story">
           <button className="link" onClick={() => onPickProducer(p.id)}>
@@ -452,7 +460,7 @@ export function WinePanel({
               .filter((x) => x.ref !== w.appellation?.ref)
               .map((x, i) => (
                 <Fragment key={x.ref}>
-                  <dt>{text(i === 0 ? (blend ? "섞은 밭" : "밭") : "")}</dt>
+                  <dt>{text(i === 0 ? (communeOrigins ? "확인된 원산 마을" : blend ? "섞은 밭" : "밭") : "")}</dt>
                   <dd>
                     <PlaceLink p={x} onPickPlace={onPickPlace} /> <span className="muted">{text(placeGrade(x))}</span>
                   </dd>
@@ -470,13 +478,15 @@ export function WinePanel({
         ) : (
           <p className="muted">{translate("출처로 확인한 밭·AOC가 아직 연결되지 않았습니다.")}</p>
         ))}
-        {text(blend && <p className="note">{translate(`밭 ${w.vineyards!.length}곳의 포도를 섞은 뀌베입니다.`)}</p>)}
+        {text(w.note && <p className="note">{text(w.note)}</p>)}
+        {text(communeOrigins && <p className="note">{translate("출처에서 확인된 원산 마을입니다. 전체 산지나 개별 필지의 소유권을 뜻하지 않습니다.")}</p>)}
+        {text(blend && !communeOrigins && <p className="note">{translate(`밭 ${w.vineyards!.length}곳의 포도를 섞은 뀌베입니다.`)}</p>)}
       </section>
       {text(w.grapes && w.grapes.length > 0 && (
         <section className="place-sec">
           <h3>{translate("품종")}</h3>
           <p className="story">{text(w.grapes.join(", "))}</p>
-          <p className="note">{translate("생산자가 공개한 포도밭 식재 품종입니다. 해마다 블렌딩 비율은 다릅니다.")}</p>
+          <p className="note">{translate("출처에서 확인된 품종입니다. 출시분에 따라 구성과 비율이 달라질 수 있습니다.")}</p>
         </section>
       ))}
       {text(d.siblings.length > 0 && (

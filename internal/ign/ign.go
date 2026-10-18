@@ -38,7 +38,7 @@ import (
 const Upstream = "https://data.geopf.fr"
 
 // Bounds is the lon/lat box tiles must touch (the app's camera limits:
-// Gironde, Burgundy and Rhône, with a margin).
+// Gironde, Burgundy, Rhône and Champagne, with a margin).
 var Bounds = [4]float64{-2.0, 43.1, 6.3, 48.5}
 
 // HorizonBounds is the wider box allowed for low-zoom tiles (z <=
@@ -212,7 +212,11 @@ func inBounds(z, x, y int) bool {
 	if z <= horizonMaxZoom {
 		b = HorizonBounds
 	}
-	return e >= b[0] && w <= b[2] && nl >= b[1] && sl <= b[3]
+	if e >= b[0] && w <= b[2] && nl >= b[1] && sl <= b[3] {
+		return true
+	}
+	// Champagne is a separate extent: do not open the Paris high-zoom relay.
+	return z > horizonMaxZoom && e >= 2.95 && w <= 5.1 && nl >= 47.8 && sl <= 49.5
 }
 
 func (p *Proxy) serve(parse func(*http.Request) (resource, bool)) http.HandlerFunc {

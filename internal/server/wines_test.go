@@ -182,3 +182,24 @@ func TestWinesRejectBadContent(t *testing.T) {
 		}
 	}
 }
+
+func TestWineSourceProvenance(t *testing.T) {
+	s := openReal(t)
+	fixture := `[{"id":"p","name":"P","region":"burgundy","kind":"domaine","sources":["https://example.test"],"source_type":"secondary","wines":[{"id":"w","name":"Bonnes-Mares","colour":"rouge","appellation":"climat:bonnes-mares"},{"id":"official","name":"Official","colour":"rouge","source_type":"official"}]}]`
+	if err := s.LoadContent(writeContent(t, fixture)); err != nil {
+		t.Fatal(err)
+	}
+	var p ProducerView
+	json.Unmarshal(body(t, get(t, s.Handler(), "/api/producer/p", true)), &p)
+	if len(p.Wines) != 2 || p.Wines[0].SourceType != "secondary" || p.Wines[1].SourceType != "official" {
+		t.Fatalf("provenance not inherited or overridden: %+v", p)
+	}
+	var pw PlaceWines
+	json.Unmarshal(body(t, get(t, s.Handler(), "/api/wines?place=climat:bonnes-mares", true)), &pw)
+	if len(pw.Wines) != 1 || pw.Wines[0].SourceType != "secondary" {
+		t.Fatalf("place provenance: %+v", pw)
+	}
+	if err := s.LoadContent(writeContent(t, strings.Replace(fixture, `"secondary"`, `"unverified"`, 1))); err == nil {
+		t.Fatal("invalid source type accepted")
+	}
+}
