@@ -36,8 +36,9 @@ const IGN_ATTRIBUTION =
   '<a href="https://www.ign.fr/" target="_blank" rel="noopener noreferrer">IGN</a> · Géoplateforme';
 
 /** Camera limits (lon/lat), with room to look around. */
-export const MAX_BOUNDS: [number, number, number, number] = [-1.8, 43.9, 5.6, 48.3]; // Gironde to Burgundy
+export const MAX_BOUNDS: [number, number, number, number] = [-1.8, 43.3, 6.1, 48.3]; // Gironde, Burgundy and Rhône
 /** Extent of our own tiles; requests outside are skipped. */
+export const ELEVATION_BOUNDS: [number, number, number, number] = [3.25, 43.3, 6.1, 48.04];
 export const DATA_BOUNDS: [number, number, number, number] = [3.25, 46.19, 5.09, 48.04];
 export const BORDEAUX_BOUNDS: [number, number, number, number] = [-1.27, 44.19, 0.32, 45.58];
 
@@ -161,13 +162,14 @@ export interface Overlays {
 export interface Pick {
   lieuxdits: string[];
   bordeaux: string[];
+  rhone: string[];
   /** climats highlighted together (a domaine's vineyards, a history event) */
   climats: string[];
   point: FeatureCollection;
 }
 
 export const EMPTY_FC: FeatureCollection = { type: "FeatureCollection", features: [] };
-export const EMPTY_PICK: Pick = { lieuxdits: [], bordeaux: [], climats: [], point: EMPTY_FC };
+export const EMPTY_PICK: Pick = { lieuxdits: [], bordeaux: [], rhone: [], climats: [], point: EMPTY_FC };
 
 /** Filter matching any of the given climat ids. */
 export const idsFilter = (ids: string[]): FilterSpecification => ["in", ["get", "id"], ["literal", ids.length ? ids : [NO_SELECTION]]];
@@ -180,7 +182,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
     minzoom: 5,
     maxzoom: 13,
     encoding: "terrarium",
-    bounds: DATA_BOUNDS,
+    bounds: ELEVATION_BOUNDS,
     attribution: `${IGN_ATTRIBUTION} (RGE ALTI®)`,
   });
   return {
@@ -208,6 +210,12 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
       bounds: DATA_BOUNDS,
       attribution: "cadastre Etalab (lieux-dits)",
     },
+    "rhone-lieuxdits": { type: "vector", tiles: [`${o.origin}/tiles/rhone-lieuxdits/{z}/{x}/{y}.mvt`], minzoom: 12, maxzoom: 14, bounds: [3.8,43.3,6.1,45.7], attribution: "cadastre Etalab (Licence Ouverte)" },
+    rhone: {
+      type: "vector", tiles: [`${o.origin}/tiles/rhone/{z}/{x}/{y}.mvt`],
+      minzoom: 5, maxzoom: 14, bounds: [3.8,43.3,6.1,45.7],
+      attribution: 'INAO · Inter Rhône (참고용)',
+    },
     bordeaux: {
       type: "vector",
       tiles: [`${o.origin}/tiles/bordeaux/{z}/{x}/{y}.mvt`],
@@ -228,7 +236,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
           tileSize: 256,
           minzoom: 10,
           maxzoom: 16,
-          bounds: DATA_BOUNDS,
+          bounds: ELEVATION_BOUNDS,
           attribution: `${IGN_ATTRIBUTION} (RGE ALTI®)`,
         } satisfies SourceSpecification,
       ]),
@@ -386,6 +394,24 @@ function pickLayers(sat: boolean, p: Pick): LayerSpecification[] {
       filter: idsFilter(p.lieuxdits),
       layout: { "line-join": "round" },
       paint: { "line-color": sat ? "#fff4dc" : "#2b0d16", "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.2, 16, 2.6], "line-dasharray": [3, 1.5] },
+    },
+    {
+      id: "rh-ld-pick",
+      type: "line",
+      source: "rhone-lieuxdits",
+      "source-layer": "rh_ld",
+      filter: idsFilter(p.rhone),
+      layout: { "line-join": "round" },
+      paint: { "line-color": "#ffd166", "line-width": ["interpolate", ["linear"], ["zoom"], 7, 1.4, 14, 3.2] },
+    },
+    {
+      id: "rh-pick",
+      type: "line",
+      source: "rhone",
+      "source-layer": "rh",
+      filter: idsFilter(p.rhone),
+      layout: { "line-join": "round" },
+      paint: { "line-color": "#ffd166", "line-width": ["interpolate", ["linear"], ["zoom"], 7, 1.4, 14, 3.2] },
     },
     {
       id: "bx-pick",

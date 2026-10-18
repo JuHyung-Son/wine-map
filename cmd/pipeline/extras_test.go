@@ -156,7 +156,7 @@ func TestGeology(t *testing.T) {
 }
 
 func TestExtraTiles(t *testing.T) {
-	for _, name := range []string{"lieuxdits", "hydro", "geology", "bordeaux"} {
+	for _, name := range []string{"lieuxdits", "hydro", "geology", "bordeaux", "rhone", "rhone-lieuxdits"} {
 		path := filepath.Join(buildDir, name+".pmtiles")
 		if _, err := os.Stat(path); err != nil {
 			t.Logf("no %s.pmtiles", name)

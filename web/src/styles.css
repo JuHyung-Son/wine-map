@@ -340,6 +340,11 @@ input:focus-visible,
   transition: background 0.15s;
 }
 
+.appellation-select {
+  max-width: 320px;
+  min-width: 0;
+}
+
 .chip:hover {
   background: var(--paper-2);
 }
@@ -1420,6 +1425,12 @@ input:focus-visible,
     gap: 0;
   }
   .region-chips {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .appellation-select {
+    flex-basis: 100%;
+    width: 100%;
     max-width: 100%;
   }
   .place {

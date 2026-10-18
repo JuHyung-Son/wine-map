@@ -1,4 +1,5 @@
 import { text, translate, useLocale } from "../locale";
+import { RHONE_CATEGORIES } from "../rhone";
 import { useEffect, useRef, useState } from "react";
 import { track } from "../analytics";
 import { api, type Grade, type LabelResult, type LabelRole, type SearchResult } from "../api";
@@ -13,11 +14,12 @@ export interface ExtraPick {
   bbox?: [number, number, number, number];
   lieuxdits?: string[];
   bordeaux?: string[];
+  rhone?: string[];
   point?: [number, number];
   /** also select this Burgundy climat (a village with its lieux-dits) */
   selectId?: string;
   /** open the panel of this feature */
-  open?: { kind: "lieudit" | "chateau" | "bx" | "producer" | "wine"; id: string };
+  open?: { kind: "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wine"; id: string };
   /** region to switch to, for producers and wines (their data says it) */
   region?: string;
 }
@@ -58,6 +60,7 @@ function resultPick(r: SearchResult): ExtraPick | null {
   }
   // the wine panel outlines its places and frames them once loaded
   if (r.type === "wine") return { name: r.name, open: { kind: "wine", id: r.id }, region: r.region };
+  if (r.type === "rh") return { name: r.name, bbox: r.bbox, rhone: [r.id], open: {kind: "rh", id: r.id}, region: "rhone" };
   if (!r.type || !r.bbox) return null;
   switch (r.type) {
     case "lieudit":
@@ -73,6 +76,7 @@ function resultPick(r: SearchResult): ExtraPick | null {
 }
 
 const resultColor = (r: SearchResult) =>
+  r.type === "rh" ? RHONE_CATEGORIES[r.category ?? ""]?.color ?? "#803247" :
   r.type === "lieudit"
     ? LIEUDIT_COLOR
     : r.type === "producer"
@@ -85,6 +89,7 @@ const resultColor = (r: SearchResult) =>
 
 const resultMeta = (r: SearchResult) => {
   switch (r.type) {
+    case "rh": return `${r.category === "lieudit" ? "론 리외디" : "론 AOC"}${r.note ? ` · ${r.note}` : ""}`;
     case "lieudit":
       return `리외디 · ${r.village}`;
     case "bx":

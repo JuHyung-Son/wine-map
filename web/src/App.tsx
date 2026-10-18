@@ -1,10 +1,12 @@
 import { text, translate, useLocale } from "./locale";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
 import { BRAND, fullTitle } from "./brand";
+import { RhonePanel } from "./components/RhonePanel";
+import { RHONE_CATEGORIES } from "./rhone";
 import type { Feature, FeatureCollection } from "geojson";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { track } from "./analytics";
-import { api, type Bordeaux, type Entry, type Geology, type HistoryEvent, type Index, type LieuDitDetail, type Place, type ProducerBrief, type WineDetail, type Profile, type TourStop } from "./api";
+import { api, type Bordeaux, type RhoneIndex, type Entry, type Geology, type HistoryEvent, type Index, type LieuDitDetail, type Place, type ProducerBrief, type WineDetail, type Profile, type TourStop } from "./api";
 import { BxPanel, ChateauPanel, LieuDitPanel } from "./components/ExtraPanel";
 import { HistoryBar, PlaceWinesSection, ProducerPanel, TourCard, VillagePanel, WinePanel } from "./components/ContentPanel";
 import { fieldPlaces, winePlaces } from "./wines";
@@ -20,11 +22,10 @@ import { ProfilePanel } from "./components/ProfilePanel";
 import { SearchBox, type ExtraPick } from "./components/SearchBox";
 import { Sidebar } from "./components/Sidebar";
 import { StatsPanel } from "./components/StatsPanel";
-import { REGION_ORDER } from "./grades";
 import type { FeatureKind, FocusRequest } from "./map/MapView";
 const MapView = lazy(() => import("./map/MapView").then((m) => ({ default: m.MapView })));
 import { EMPTY_FC, EMPTY_PICK, type Analysis, type Basemap, type Pick } from "./map/style";
-import { buildTree, neighbours, regionBoxes, regionLabels, type BBox } from "./tree";
+import { buildTree, neighbours, regionLabels, type BBox } from "./tree";
 
 /** Width the place panel covers on the left of the map (see styles.css). */
 const PANEL_WIDTH = 408;
@@ -92,6 +93,9 @@ export function App() {
   const [layers, setLayers] = useState<LayerToggles>(DEFAULT_LAYERS);
   const [region, setRegion] = useState<RegionId>(CLIMAT_REGION);
   const cfg = REGIONS[region];
+  const [rh, setRh] = useState<RhoneIndex | null>(null);
+  const rhPlaces = useMemo(() => [...(rh?.entries ?? []), ...(rh?.lieuxdits ?? [])], [rh]);
+  const activeLayers = useMemo(() => ({ ...layers, soil: layers.soil && cfg.overlays.includes("soil"), hydro: layers.hydro && cfg.overlays.includes("hydro"), lieuxdits: layers.lieuxdits && cfg.overlays.includes("lieuxdits"), domaines: layers.domaines && cfg.overlays.includes("domaines") }), [layers, cfg]);
   const [bx, setBx] = useState<Bordeaux | null>(null);
   const [geology, setGeology] = useState<Geology | null>(null);
   const [feat, setFeat] = useState<{ kind: FeatureKind; id: string } | null>(null);
@@ -128,6 +132,7 @@ export function App() {
     api.index().then(setIndex).catch((e: Error) => setError(e.message));
     // optional layers: the app works without them
     api.bordeaux().then(setBx).catch(() => {});
+    api.rhone().then(setRh).catch(() => {});
     api.producers().then(setProducers).catch(() => {});
     api.tour().then(setTour).catch(() => {});
     api.history().then(setHistory).catch(() => {});
@@ -169,7 +174,7 @@ export function App() {
     }
   }, [layers]);
 
-  const names = useMemo(() => new Map((bx?.entries ?? []).map((e) => [e.id, e.name])), [bx]);
+  const names = useMemo(() => new Map([...(bx?.entries ?? []), ...rhPlaces].map((e) => [e.id, e.name])), [bx, rhPlaces]);
   const chateauFC = useMemo(() => {
     if (!bx) return EMPTY_FC;
     const top = (c: Bordeaux["chateaux"][number]) => chateauColor(c.class, c.tier) === CHATEAU_TOP;
@@ -208,12 +213,29 @@ export function App() {
   const byId = useMemo(() => new Map((index?.entries ?? []).map((e) => [e.id, e])), [index]);
   const tree = useMemo(() => (index ? buildTree(index.entries, index.regions) : []), [index]);
   const regions = useMemo(() => regionLabels(index?.entries ?? [], Object.fromEntries(Object.entries(index?.regions ?? {}).map(([id, name]) => [id, translate(name)]))), [index, locale]);
-  const boxes = useMemo(() => regionBoxes(index?.entries ?? []), [index]);
+  const appellations = useMemo(() => ({
+    climat: tree.map(r => ({
+      label: r.name,
+      entries: [...r.regional, ...r.villages.flatMap(v => [...(v.entry ? [v.entry] : []), ...v.grands])]
+        .map(e => ({ id: e.id, label: locale === "ko" ? e.ko ?? e.name : e.name })),
+    })),
+    bx: Object.entries(bx?.regions ?? {}).map(([id, label]) => ({
+      label,
+      entries: (bx?.entries ?? []).filter(e => e.region === id)
+        .map(e => ({ id: e.id, label: locale === "ko" ? e.ko || e.name : e.name })),
+    })),
+    rh: Object.entries(RHONE_CATEGORIES).map(([id, category]) => ({
+      label: category.label,
+      entries: (rh?.entries ?? []).filter(e => e.category === id)
+        .map(e => ({ id: e.id, label: (locale === "ko" ? e.ko || e.name : e.name) + (e.bbox ? "" : " · " + translate("경계 미제공")) })),
+    })),
+  }), [tree, bx, rh, locale]);
   const selected = selectedId ? (byId.get(selectedId) ?? null) : null;
   const near = useMemo(() => (selected ? neighbours(selected, byId.values()) : []), [selected, byId]);
   const compared = compareIds.map((id) => byId.get(id)).filter((e): e is Entry => !!e);
 
   const featPanel = !selected && !!feat;
+  const selectedRhone = feat?.kind === "rh" ? rhPlaces.find(e => e.id === feat.id) : undefined;
   const panelOpen = (!!selected || featPanel) && !collapsed;
   // the panel covers the left of the map on wide screens, the bottom on narrow ones
   const profileShown = drawing || !!line;
@@ -255,6 +277,7 @@ export function App() {
       setPickHL({
         lieuxdits: p.lieuxdits ?? [],
         bordeaux: p.bordeaux ?? [],
+        rhone: p.rhone ?? [],
         climats: [],
         point: { type: "FeatureCollection", features: p.point ? [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: p.point } }] : [] },
       });
@@ -292,6 +315,10 @@ export function App() {
         const e = bx?.entries.find((x) => x.id === id);
         name = e?.name ?? id;
         bbox = e?.bbox ?? null;
+      } else if (kind === "rh") {
+        const e = rhPlaces.find((x) => x.id === id);
+        name = e?.name ?? id;
+        bbox = e?.bbox ?? null;
       } else if (kind === "producer") {
         const d = producers.find((x) => x.id === id);
         // a producer that is a place (a classified château) opens as that place
@@ -309,6 +336,7 @@ export function App() {
       setPickHL({
         lieuxdits: kind === "lieudit" ? [id] : [],
         bordeaux: kind === "bx" ? [id] : [],
+        rhone: kind === "rh" ? [id] : [],
         climats: [],
         point: { type: "FeatureCollection", features: point.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } })) },
       });
@@ -316,7 +344,7 @@ export function App() {
       if (r) setRegion(r);
       if (flyTo && bbox) fly(bbox);
     },
-    [bx, producers, fly],
+    [bx, rhPlaces, producers, fly],
   );
   const pickProducer = useCallback((id: string) => openFeature("producer", id, true), [openFeature]);
   const pickWine = useCallback((id: string) => openFeature("wine", id), [openFeature]);
@@ -331,6 +359,7 @@ export function App() {
         climats: ids("climat"),
         lieuxdits: ids("lieudit"),
         bordeaux: ids("bx"),
+        rhone: ids("rh"),
         point: { type: "FeatureCollection", features: points.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } })) },
       });
       const boxes = [...places.flatMap((p) => (p.bbox ? [p.bbox] : [])), ...points.map(ptBox)];
@@ -363,6 +392,7 @@ export function App() {
       setPickHL({
         lieuxdits: [],
         bordeaux: [],
+        rhone: [],
         climats: ids,
         point: { type: "FeatureCollection", features: point.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } })) },
       });
@@ -506,16 +536,16 @@ export function App() {
   const toggleCompare = (id: string) =>
     setCompareIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : ids.length < MAX_COMPARE ? [...ids, id] : ids));
 
-  const chips = REGION_ORDER.filter((id) => boxes.has(id));
+  const appellationGroups = appellations[cfg.appellationKind].filter(g => g.entries.length);
   const legend = cfg.terrain.analysis ? (analysis === "slope" ? SLOPE_LEGEND : analysis === "aspect" ? ASPECT_LEGEND : null) : null;
   // Legend rows, stacked: what each colour on the map means right now.
   const legendRows: LegendRow[] = [];
   if (cfg.pointLegend) legendRows.push(cfg.pointLegend);
   if (legend) legendRows.push({ name: analysis === "slope" ? "경사" : "향", title: analysis === "slope" ? "경사" : "향", items: legend, note: "줌 10 이상" });
   else if (layers.grades) legendRows.push(cfg.areaLegend);
-  if (layers.soil) legendRows.push({ name: "토양", title: "토양", items: LITH_LEGEND.map(([k, l]) => [LITH_COLOR[k], l]) });
+  if (activeLayers.soil) legendRows.push({ name: "토양", title: "토양", items: LITH_LEGEND.map(([k, l]) => [LITH_COLOR[k], l]) });
   // a region shows in the switch once its data has loaded
-  const loaded: Record<RegionId, boolean> = { burgundy: !!index, bordeaux: !!bx };
+  const loaded: Record<RegionId, boolean> = { burgundy: !!index, bordeaux: !!bx, rhone: !!rh };
   const switchable = REGION_LIST.filter((r) => loaded[r.id]);
 
   return (
@@ -525,7 +555,8 @@ export function App() {
       <Suspense fallback={<div className="map" aria-busy="true" aria-label={translate("지도 불러오는 중")} />}>
       <MapView
         basemap={basemap}
-        terrain={terrain}
+        terrain={terrain && cfg.terrain.view3d}
+        terrainAvailable={cfg.terrain.view3d}
         flatTilt={!cfg.terrain.dem}
         selected={selectedId}
         focus={focus}
@@ -535,7 +566,7 @@ export function App() {
         analysis={analysis}
         compare={compareIds}
         pick={pickHL}
-        layers={layers}
+        layers={activeLayers}
         chateaux={chateauFC}
         domaines={domaineFC}
         names={names}
@@ -550,7 +581,7 @@ export function App() {
           }
           pick(id ? (byId.get(id) ?? null) : null, false);
         }}
-        onToggleTerrain={() => setTerrain((t) => !t)}
+        onToggleTerrain={() => { if(cfg.terrain.view3d) setTerrain((t) => !t); }}
         onToggleDraw={toggleDraw}
         onDrawClick={(p) => {
           if (!draftStart) setDraftStart(p);
@@ -583,12 +614,18 @@ export function App() {
               </span>
             ))}
             {text(cfg.chips.flatMap((c) => {
-              if (c === "subregions")
-                return chips.map((id) => (
-                  <button key={id} className="chip" onClick={() => fly(boxes.get(id)!)}>
-                    {text(index.regions[id] ?? id)}
-                  </button>
-                ));
+              if (c === "appellations") return [
+                <select key="appellations" className="chip appellation-select" aria-label={translate(`${cfg.name} AOC 선택`)} value="" onChange={e => {
+                  if (!e.target.value) return;
+                  if (cfg.appellationKind === "climat") pickId(e.target.value);
+                  else openFeature(cfg.appellationKind, e.target.value, true);
+                }}>
+                  <option value="">{translate(`${cfg.name} 전체 AOC · ${appellationGroups.reduce((n, g) => n + g.entries.length, 0)}개 항목`)}</option>
+                  {appellationGroups.map(g => <optgroup key={g.label} label={translate(g.label)}>
+                    {g.entries.map(e => <option key={e.id} value={e.id}>{e.label}</option>)}
+                  </optgroup>)}
+                </select>,
+              ];
               if (c === "tour")
                 return tour.length > 0 ? [
                   <button key="tour" className={`chip story-chip${story === "tour" ? " on" : ""}`} aria-pressed={story === "tour"} onClick={() => (story === "tour" ? closeStory() : openStory("tour"))}>{translate(" 그랑 크뤼 투어 ")}</button>,
@@ -694,6 +731,13 @@ export function App() {
         />
       ))}
 
+      {featPanel && selectedRhone && (
+        <RhonePanel places={rhPlaces.filter(p => p.parent === selectedRhone.id)} e={selectedRhone} collapsed={collapsed} onClose={clearExtra} onToggle={() => setCollapsed(c => !c)}
+          parent={rhPlaces.find(e => e.id === selectedRhone.parent)} onPick={(id) => openFeature("rh",id,true)}
+          onZoom={() => { if(selectedRhone.bbox) fly(selectedRhone.bbox); }}
+          wines={<PlaceWinesSection place={`rh:${selectedRhone.id}`} title={translate(selectedRhone.category === "lieudit" ? "이 리외디의 뀌베" : "이 AOC의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer} />} />
+      )}
+
       {text(featPanel && feat.kind === "producer" && (
         <ProducerPanel
           id={feat.id}
@@ -757,7 +801,7 @@ export function App() {
           onChange={setBasemap}
           analysis={analysis}
           onAnalysis={setAnalysis}
-          layers={layers}
+          layers={activeLayers}
           onLayers={setLayers}
           region={cfg}
         />
@@ -785,7 +829,7 @@ export function App() {
           hint={drawing ? (draftStart ? "끝점을 누르세요. Esc로 취소" : "지도에서 시작점을 누르세요. 동서 방향으로 그으면 경사면 단면이 보입니다.") : null}
           onClose={closeProfile}
           onHover={setHoverD}
-          onPickId={pickId}
+          onPickId={(id, kind) => kind ? openFeature(kind,id,true) : pickId(id)}
         />
       ))}
 

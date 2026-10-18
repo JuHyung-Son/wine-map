@@ -3530,5 +3530,452 @@
       }
     ],
     "estate": "chateau:ch-chateau-leoville-barton"
+  },
+  {
+    "id": "e-guigal",
+    "region": "rhone",
+    "kind": "maison",
+    "name": "E. Guigal",
+    "ko": "이 기갈",
+    "village": "Ampuis",
+    "site": "https://www.guigal.com/",
+    "sources": [
+      "https://www.guigal.com/tous-les-vins/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "e-guigal-hermitage-rouge-rouge",
+        "name": "Hermitage Rouge",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-1367",
+        "source_url": "https://www.guigal.com/vin/hermitage-rouge/"
+      },
+      {
+        "id": "e-guigal-hermitage-blanc-blanc",
+        "name": "Hermitage Blanc",
+        "ko": "",
+        "colour": "blanc",
+        "appellation": "rh:rh-1367",
+        "source_url": "https://www.guigal.com/vin/hermitage-blanc/"
+      },
+      {
+        "id": "e-guigal-saint-joseph-rouge-rouge",
+        "name": "Saint-Joseph Rouge",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-1369",
+        "source_url": "https://www.guigal.com/vin/saint-joseph-rouge/"
+      },
+      {
+        "id": "e-guigal-saint-joseph-blanc-blanc",
+        "name": "Saint-Joseph Blanc",
+        "ko": "",
+        "colour": "blanc",
+        "appellation": "rh:rh-1369",
+        "source_url": "https://www.guigal.com/vin/saint-joseph-blanc/"
+      },
+      {
+        "id": "e-guigal-crozes-hermitage-rouge-rouge",
+        "name": "Crozes-Hermitage Rouge",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-1365",
+        "source_url": "https://www.guigal.com/vin/crozes-hermitage-rouge/"
+      },
+      {
+        "id": "e-guigal-crozes-hermitage-blanc-blanc",
+        "name": "Crozes-Hermitage Blanc",
+        "ko": "",
+        "colour": "blanc",
+        "appellation": "rh:rh-1365",
+        "source_url": "https://www.guigal.com/vin/crozes-hermitage-blanc/"
+      },
+      {
+        "id": "e-guigal-chateauneuf-du-pape-rouge-rouge",
+        "name": "Châteauneuf-du-Pape Rouge",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-1336",
+        "source_url": "https://www.guigal.com/vin/chateauneuf-du-pape-rouge/"
+      },
+      {
+        "id": "e-guigal-chateauneuf-du-pape-blanc-blanc",
+        "name": "Châteauneuf-du-Pape Blanc",
+        "ko": "",
+        "colour": "blanc",
+        "appellation": "rh:rh-1336",
+        "source_url": "https://www.guigal.com/vin/chateauneuf-du-pape-blanc/"
+      },
+      {
+        "id": "e-guigal-cotes-du-rhone-rouge-rouge",
+        "name": "Côtes du Rhône Rouge",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-1344",
+        "source_url": "https://www.guigal.com/vin/cotes-du-rhone-rouge/"
+      },
+      {
+        "id": "e-guigal-cotes-du-rhone-blanc-blanc",
+        "name": "Côtes du Rhône Blanc",
+        "ko": "",
+        "colour": "blanc",
+        "appellation": "rh:rh-1344",
+        "source_url": "https://www.guigal.com/vin/cotes-du-rhone-blanc/"
+      },
+      {
+        "id": "e-guigal-cote-rotie-la-mouline-rouge",
+        "name": "Côte-Rôtie La Mouline",
+        "ko": "라 물린",
+        "colour": "rouge",
+        "appellation": "rh:rh-1341",
+        "source_url": "https://www.guigal.com/vin/cote-rotie-la-mouline/"
+      },
+      {
+        "id": "e-guigal-cote-rotie-la-turque-rouge",
+        "name": "Côte-Rôtie La Turque",
+        "ko": "라 튀르크",
+        "colour": "rouge",
+        "appellation": "rh:rh-1341",
+        "source_url": "https://www.guigal.com/vin/cote-rotie-la-turque/"
+      },
+      {
+        "id": "e-guigal-cote-rotie-la-landonne-rouge",
+        "name": "Côte-Rôtie La Landonne",
+        "ko": "라 랑돈",
+        "colour": "rouge",
+        "appellation": "rh:rh-1341",
+        "source_url": "https://www.guigal.com/vin/cote-rotie-la-landonne/"
+      },
+      {
+        "id": "e-guigal-cote-rotie-chateau-dampuis-rouge",
+        "name": "Côte-Rôtie Château d’Ampuis",
+        "ko": "샤토 당퓌",
+        "colour": "rouge",
+        "appellation": "rh:rh-1341",
+        "source_url": "https://www.guigal.com/vin/cote-rotie-chateau-dampuis/"
+      },
+      {
+        "id": "e-guigal-cote-rotie-brune-blonde-rouge",
+        "name": "Côte-Rôtie Brune & Blonde",
+        "ko": "브륀 에 블롱드",
+        "colour": "rouge",
+        "appellation": "rh:rh-1341",
+        "source_url": "https://www.guigal.com/vin/cote-rotie-brune-blonde/"
+      },
+      {
+        "id": "e-guigal-condrieu-la-doriane-blanc",
+        "name": "Condrieu La Doriane",
+        "ko": "콩드리외 라 도리안",
+        "colour": "blanc",
+        "appellation": "rh:rh-1339",
+        "source_url": "https://www.guigal.com/vin/condrieu-la-doriane/"
+      },
+      {
+        "id": "e-guigal-condrieu-blanc",
+        "name": "Condrieu",
+        "ko": "콩드리외",
+        "colour": "blanc",
+        "appellation": "rh:rh-1339",
+        "source_url": "https://www.guigal.com/vin/condrieu/"
+      },
+      {
+        "id": "e-guigal-gigondas-rouge-rouge",
+        "name": "Gigondas Rouge",
+        "ko": "지공다스 레드",
+        "colour": "rouge",
+        "appellation": "rh:rh-1366",
+        "source_url": "https://www.guigal.com/vin/gigondas-rouge/"
+      },
+      {
+        "id": "e-guigal-tavel-rose",
+        "name": "Tavel",
+        "ko": "타벨",
+        "colour": "rose",
+        "appellation": "rh:rh-1372",
+        "source_url": "https://www.guigal.com/vin/tavel/"
+      }
+    ]
+  },
+  {
+    "id": "famille-perrin",
+    "region": "rhone",
+    "kind": "maison",
+    "name": "Famille Perrin",
+    "ko": "파미유 페랭",
+    "village": "Orange",
+    "site": "https://www.familleperrin.com/",
+    "sources": [
+      "https://www.familleperrin.com/les-vins/domaines/",
+      "https://www.familleperrin.com/contact/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "famille-perrin-cairanne-peyre-blanche-rouge",
+        "name": "Cairanne Peyre Blanche",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-1996",
+        "source_url": "https://www.familleperrin.com/wine/famille-perrin-cairanne-peyre-blanche/"
+      },
+      {
+        "id": "famille-perrin-rasteau-landeol-rouge",
+        "name": "Rasteau L’Andéol",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-2899",
+        "source_url": "https://www.familleperrin.com/wine/famille-perrin-rasteau-landeol/"
+      },
+      {
+        "id": "famille-perrin-gigondas-la-gille-rouge",
+        "name": "Gigondas La Gille",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-1366",
+        "source_url": "https://www.familleperrin.com/wine/famille-perrin-gigondas-la-gille/"
+      },
+      {
+        "id": "famille-perrin-vinsobres-les-cornuds-rouge-rouge",
+        "name": "Vinsobres Les Cornuds Rouge",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-2770",
+        "source_url": "https://www.familleperrin.com/wine/famille-perrin-vinsobres-les-cornuds-rouge/"
+      },
+      {
+        "id": "famille-perrin-vacqueyras-les-christins-rouge-rouge",
+        "name": "Vacqueyras Les Christins Rouge",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-1373",
+        "source_url": "https://www.familleperrin.com/wine/famille-perrin-vacqueyras-les-christins-rouge/"
+      },
+      {
+        "id": "famille-perrin-vacqueyras-les-christins-blanc-blanc",
+        "name": "Vacqueyras Les Christins Blanc",
+        "ko": "",
+        "colour": "blanc",
+        "appellation": "rh:rh-1373",
+        "source_url": "https://www.familleperrin.com/wine/famille-perrin-vacqueyras-les-christins-blanc/"
+      },
+      {
+        "id": "famille-perrin-chateauneuf-du-pape-les-sinards-rouge-rouge",
+        "name": "Châteauneuf-du-Pape Les Sinards Rouge",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-1336",
+        "source_url": "https://www.familleperrin.com/wine/famille-perrin-chateauneuf-du-pape-les-sinards-rouge/"
+      },
+      {
+        "id": "famille-perrin-chateauneuf-du-pape-les-sinards-blanc-blanc",
+        "name": "Châteauneuf-du-Pape Les Sinards Blanc",
+        "ko": "",
+        "colour": "blanc",
+        "appellation": "rh:rh-1336",
+        "source_url": "https://www.familleperrin.com/wine/famille-perrin-chateauneuf-du-pape-les-sinards-blanc/"
+      },
+      {
+        "id": "famille-perrin-cotes-du-rhone-reserve-rouge-rouge",
+        "name": "Côtes du Rhône Réserve Rouge",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-1344",
+        "source_url": "https://www.familleperrin.com/wine/famille-perrin-cotes-du-rhone-reserve-rouge/"
+      },
+      {
+        "id": "famille-perrin-cotes-du-rhone-reserve-blanc-blanc",
+        "name": "Côtes du Rhône Réserve Blanc",
+        "ko": "",
+        "colour": "blanc",
+        "appellation": "rh:rh-1344",
+        "source_url": "https://www.familleperrin.com/wine/famille-perrin-cotes-du-rhone-reserve-blanc/"
+      }
+    ]
+  },
+  {
+    "id": "chateau-de-beaucastel",
+    "region": "rhone",
+    "kind": "chateau",
+    "name": "Château de Beaucastel",
+    "ko": "샤토 드 보카스텔",
+    "village": "Courthézon",
+    "site": "https://www.beaucastel.com/",
+    "sources": [
+      "https://www.beaucastel.com/pages/les-vins-de-beaucastel",
+      "https://www.beaucastel.com/pages/contact"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "chateau-de-beaucastel-chateau-de-beaucastel-rouge-rouge",
+        "name": "Château de Beaucastel Rouge",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-1336",
+        "source_url": "https://www.beaucastel.com/pages/les-vins-de-beaucastel"
+      },
+      {
+        "id": "chateau-de-beaucastel-chateau-de-beaucastel-blanc-blanc",
+        "name": "Château de Beaucastel Blanc",
+        "ko": "",
+        "colour": "blanc",
+        "appellation": "rh:rh-1336",
+        "source_url": "https://www.beaucastel.com/pages/les-vins-de-beaucastel"
+      },
+      {
+        "id": "chateau-de-beaucastel-coudoulet-de-beaucastel-rouge-rouge",
+        "name": "Coudoulet de Beaucastel Rouge",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-1344",
+        "source_url": "https://www.beaucastel.com/pages/les-vins-de-beaucastel"
+      },
+      {
+        "id": "chateau-de-beaucastel-coudoulet-de-beaucastel-blanc-blanc",
+        "name": "Coudoulet de Beaucastel Blanc",
+        "ko": "",
+        "colour": "blanc",
+        "appellation": "rh:rh-1344",
+        "source_url": "https://www.beaucastel.com/pages/les-vins-de-beaucastel"
+      },
+      {
+        "id": "chateau-de-beaucastel-roussanne-vieilles-vignes-blanc-blanc",
+        "name": "Roussanne Vieilles Vignes Blanc",
+        "ko": "",
+        "colour": "blanc",
+        "appellation": "rh:rh-1336",
+        "source_url": "https://www.beaucastel.com/pages/les-vins-de-beaucastel"
+      },
+      {
+        "id": "chateau-de-beaucastel-hommage-a-jacques-perrin-rouge-rouge",
+        "name": "Hommage à Jacques Perrin Rouge",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-1336",
+        "source_url": "https://www.beaucastel.com/pages/les-vins-de-beaucastel"
+      }
+    ]
+  },
+  {
+    "id": "chateau-pesquie",
+    "region": "rhone",
+    "kind": "chateau",
+    "name": "Château Pesquié",
+    "ko": "샤토 페스키에",
+    "village": "Mormoiron",
+    "site": "https://chateaupesquie.com/",
+    "sources": [
+      "https://chateaupesquie.com/les-vins/",
+      "https://chateaupesquie.com/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": [
+      5.188495,
+      44.074665
+    ],
+    "wines": [
+      {
+        "id": "chateau-pesquie-terrasses-rouge-rouge",
+        "name": "Terrasses Rouge",
+        "ko": "",
+        "colour": "rouge",
+        "appellation": "rh:rh-1363",
+        "source_url": "https://chateaupesquie.com/les-vins/"
+      },
+      {
+        "id": "chateau-pesquie-terrasses-blanc-blanc",
+        "name": "Terrasses Blanc",
+        "ko": "",
+        "colour": "blanc",
+        "appellation": "rh:rh-1363",
+        "source_url": "https://chateaupesquie.com/les-vins/"
+      },
+      {
+        "id": "chateau-pesquie-terrasses-rose-rose",
+        "name": "Terrasses Rose",
+        "ko": "",
+        "colour": "rose",
+        "appellation": "rh:rh-1363",
+        "source_url": "https://chateaupesquie.com/les-vins/"
+      }
+    ],
+    "address": "1365 bis Route de Flassan, 84570 Mormoiron",
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "Official address: https://chateaupesquie.com/; IGN Géoplateforme BAN geocoding https://data.geopf.fr/geocodage/search, housenumber match 84082_0151_01365_b, checked 2026-10-18. Wikidata lookup unavailable (HTTP 403)."
+  },
+  {
+    "id": "jaillance",
+    "region": "rhone",
+    "kind": "winery",
+    "name": "Jaillance",
+    "ko": "자이앙스",
+    "village": "Die",
+    "site": "https://jaillance.com/",
+    "sources": [
+      "https://jaillance.com/jaillance/",
+      "https://jaillance.com/cave/la-cave-de-die-jaillance/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": [
+      5.357791,
+      44.760252
+    ],
+    "wines": [
+      {
+        "id": "jaillance-clairette-de-die-tradition-doux-blanc",
+        "name": "Clairette de Die Tradition Doux",
+        "ko": "클레레트 드 디 트라디시옹 두",
+        "colour": "blanc",
+        "appellation": "rh:rh-1338",
+        "source_url": "https://jaillance.com/nos-vins-petillants/nos-cuvees-les-incontournables/clairette-de-die",
+        "style": "sparkling",
+        "note": "단맛이 있는 스파클링 와인.",
+        "grapes": [
+          "Muscat blanc à petits grains",
+          "Clairette blanche"
+        ]
+      }
+    ],
+    "address": "355 Avenue de la Clairette, 26150 Die",
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "Official address: https://jaillance.com/cave/la-cave-de-die-jaillance/; IGN Géoplateforme BAN geocoding https://data.geopf.fr/geocodage/search, housenumber match 26113_0467_00355, checked 2026-10-18. Wikidata lookup unavailable (HTTP 403)."
+  },
+  {
+    "id": "m-chapoutier",
+    "region": "rhone",
+    "kind": "maison",
+    "name": "M. Chapoutier",
+    "ko": "엠 샤푸티에",
+    "village": "Tain-l’Hermitage",
+    "site": "https://www.chapoutier.com/",
+    "sources": [
+      "https://www.chapoutier.com/fr/contact/"
+    ],
+    "accessed": "2026-10-18",
+    "lonlat": [
+      4.839434,
+      45.070982
+    ],
+    "wines": [
+      {
+        "id": "m-chapoutier-monier-de-la-sizeranne-rouge",
+        "name": "Monier de la Sizeranne",
+        "ko": "모니에 드 라 시즈란",
+        "colour": "rouge",
+        "appellation": "rh:rh-1367",
+        "source_url": "https://www.chapoutier.com/fr/boutique/monier-de-la-sizeranne/2018/144",
+        "grapes": [
+          "Syrah"
+        ]
+      }
+    ],
+    "address": "18 Avenue du Docteur Paul Durand, 26600 Tain-l’Hermitage",
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "Official address: https://www.chapoutier.com/fr/contact/; IGN Géoplateforme BAN geocoding https://data.geopf.fr/geocodage/search, housenumber match 26347_0153_00018, checked 2026-10-18. Wikidata lookup unavailable (HTTP 403)."
   }
 ]

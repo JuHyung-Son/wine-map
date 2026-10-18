@@ -62,7 +62,7 @@ func main() {
 		fs.StringVar(&c.hydro, "hydro", ".data/raw/hydro", "BD TOPO hydrography GeoJSON directory")
 		fs.StringVar(&c.geology, "geology", ".data/raw/geol", "BD Charm-50 directory")
 		fs.StringVar(&c.bordeaux, "bordeaux", ".data/raw/bordeaux", "Bordeaux raw directory (chateaux.json)")
-		only := fs.String("only", "", "comma-separated steps: geology,lieuxdits,hydro,bordeaux (default all)")
+		only := fs.String("only", "", "comma-separated steps: geology,lieuxdits,hydro,bordeaux,rhone,rhone-lieuxdits,terrain (default all)")
 		_ = fs.Parse(os.Args[2:])
 		c.only = map[string]bool{}
 		for _, s := range strings.Split(*only, ",") {

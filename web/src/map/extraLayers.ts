@@ -1,3 +1,4 @@
+import { RHONE_CATEGORIES } from "../rhone";
 import type { FeatureCollection } from "geojson";
 import { IGN_RELAY, viaRetry } from "./retry";
 import type { ExpressionSpecification, LayerSpecification, Map as MLMap, SourceSpecification } from "maplibre-gl";
@@ -171,6 +172,25 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
   return [
     {
       // invisible fill for picking; the dashed line carries the look
+      id: "rh-ld-hit",
+      type: "fill",
+      source: "rhone-lieuxdits",
+      "source-layer": "rh_ld",
+      minzoom: 12,
+      layout: { visibility: vis(l.lieuxdits) },
+      paint: { "fill-color": "#000", "fill-opacity": 0.01 },
+    },
+    {
+      id: "rh-ld-line",
+      type: "line",
+      source: "rhone-lieuxdits",
+      "source-layer": "rh_ld_line",
+      minzoom: 12,
+      layout: { visibility: vis(l.lieuxdits), "line-join": "round" },
+      paint: { "line-color": sat ? "#fff8ea" : "#4a3b2a", "line-opacity": 0.7, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 1.4], "line-dasharray": [3, 2] },
+    },
+    {
+      // invisible fill for picking; the dashed line carries the look
       id: "ld-hit",
       type: "fill",
       source: "lieuxdits",
@@ -187,6 +207,32 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       minzoom: 12,
       layout: { visibility: vis(l.lieuxdits), "line-join": "round" },
       paint: { "line-color": sat ? "#fff8ea" : "#4a3b2a", "line-opacity": 0.7, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 1.4], "line-dasharray": [3, 2] },
+    },
+    {
+      id: "rh-fill",
+      type: "fill",
+      source: "rhone",
+      "source-layer": "rh",
+      layout: { visibility: vis(l.grades), "fill-sort-key": ["get", "s"] },
+      paint: {
+        "fill-color": rhoneCategoryExpr,
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0.35, 13, 0.16],
+        "fill-antialias": false,
+      },
+    },
+    {
+      id: "rh-outline",
+      type: "line",
+      source: "rhone",
+      "source-layer": "rh_line",
+      layout: { visibility: vis(l.grades), "line-join": "round" },
+      // parcel-level outlines: faint far out (they draw every enclave),
+      // full close in
+      paint: {
+        "line-color": sat ? "#f4efe6" : rhoneCategoryExpr,
+        "line-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0.2, 11, 0.65, 13, 0.85],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.6, 13, 1.2],
+      },
     },
     {
       id: "bx-fill",
@@ -262,6 +308,25 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
     },
     {
       // lieux-dits sharing an INAO climat's name are labelled by the climat
+      id: "rh-ld-label",
+      type: "symbol",
+      source: "rhone-lieuxdits",
+      "source-layer": "rh_ld_label",
+      minzoom: 13,
+
+      layout: {
+        visibility: vis(l.lieuxdits),
+        "text-field": ["get", "n"],
+        "text-font": ["literal", ["Source Sans Pro Italic"]],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 13, 10.5, 16, 12.5],
+        "text-letter-spacing": 0.03,
+        "text-max-width": 7,
+        "text-padding": 2,
+      },
+      paint: { "text-color": sat ? "#fff3dc" : "#5a4630", "text-halo-color": halo, "text-halo-width": 1.2, "text-opacity": 0.92 },
+    },
+    {
+      // lieux-dits sharing an INAO climat's name are labelled by the climat
       id: "ld-label",
       type: "symbol",
       source: "lieuxdits",
@@ -278,6 +343,21 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
         "text-padding": 2,
       },
       paint: { "text-color": sat ? "#fff3dc" : "#5a4630", "text-halo-color": halo, "text-halo-width": 1.2, "text-opacity": 0.92 },
+    },
+    {
+      id: "rh-label",
+      type: "symbol",
+      source: "rhone",
+      "source-layer": "rh_label",
+      layout: {
+        visibility: vis(l.grades),
+        "text-field": ["format", ["upcase", ["get", "n"]], {}, "\n", {}, ["get", "ko"], { "font-scale": 0.85 }],
+        "text-font": ["literal", ["Source Sans Pro Semibold"]],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 8, 10, 13, 13],
+        "text-letter-spacing": 0.06,
+        "text-max-width": 10,
+      },
+      paint: { "text-color": sat ? "#f0e4ff" : "#3d1a5c", "text-halo-color": halo, "text-halo-width": 1.6 },
     },
     {
       id: "bx-label",
@@ -359,8 +439,8 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
 /** Applies the layer card's toggles to a live map. */
 export function applyToggles(map: MLMap, l: LayerToggles) {
   const set = (id: string, on: boolean) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", vis(on));
-  for (const id of ["aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label"]) set(id, l.grades);
-  for (const id of ["ld-hit", "ld-line", "ld-label"]) set(id, l.lieuxdits);
+  for (const id of ["aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label"]) set(id, l.grades);
+  for (const id of ["ld-hit", "ld-line", "ld-label", "rh-ld-hit", "rh-ld-line", "rh-ld-label"]) set(id, l.lieuxdits);
   for (const id of ["geol-fill", "geol-line"]) set(id, l.soil);
   for (const id of ["water-fill", "river-line", "river-label"]) set(id, l.hydro);
   for (const id of ["domaine-dot", "domaine-label"]) set(id, l.domaines);
@@ -374,3 +454,5 @@ export function syncBuildings(map: MLMap, l: LayerToggles) {
   const want = vis(l.buildings && map.getPitch() >= BUILDING_PITCH);
   if (map.getLayoutProperty("bati-3d", "visibility") !== want) map.setLayoutProperty("bati-3d", "visibility", want);
 }
+
+const rhoneCategoryExpr = ["match", ["get", "c"], ...Object.entries(RHONE_CATEGORIES).flatMap(([k, v]) => [k, v.color]), "#888"] as unknown as ExpressionSpecification;

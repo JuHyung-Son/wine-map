@@ -41,11 +41,13 @@ type Profile struct {
 // Segment is a stretch of the profile inside one climat (the most
 // specific one drawn there), or outside any when ID is empty.
 type Segment struct {
-	From  float64 `json:"from"`
-	To    float64 `json:"to"`
-	ID    string  `json:"id,omitempty"`
-	Name  string  `json:"name,omitempty"`
-	Grade string  `json:"grade,omitempty"`
+	From     float64 `json:"from"`
+	To       float64 `json:"to"`
+	ID       string  `json:"id,omitempty"`
+	Name     string  `json:"name,omitempty"`
+	Grade    string  `json:"grade,omitempty"`
+	Kind     string  `json:"kind,omitempty"`
+	Category string  `json:"category,omitempty"`
 }
 
 // climatAt finds the most specific drawn climat at a point, from the z14
@@ -59,12 +61,17 @@ func (s *Server) climatAt(lon, lat float64) string {
 	s.hitMu.Unlock()
 	if !ok {
 		feats = nil
-		if data, err := s.climats.Get(z, t.X, t.Y); err == nil && data != nil {
-			if layers, err := mvt.UnmarshalGzipped(data); err == nil {
-				layers.ProjectToWGS84(t)
-				for _, l := range layers {
-					if l.Name == "aoc" {
-						feats = l.Features
+		for _, reader := range []*tiles.Reader{s.climats, s.ext.vectors["rhone"]} {
+			if reader == nil {
+				continue
+			}
+			if data, err := reader.Get(z, t.X, t.Y); err == nil && data != nil {
+				if layers, err := mvt.UnmarshalGzipped(data); err == nil {
+					layers.ProjectToWGS84(t)
+					for _, l := range layers {
+						if l.Name == "aoc" || l.Name == "rh" {
+							feats = append(feats, l.Features...)
+						}
 					}
 				}
 			}
@@ -116,6 +123,11 @@ func (s *Server) segments(p *Profile) {
 		seg := Segment{From: from, ID: id}
 		if e := s.byID[id]; e != nil {
 			seg.Name, seg.Grade = e.Name, e.Grade
+		}
+		if e := s.ext.rhByID[id]; e != nil {
+			seg.Name = e.Name
+			seg.Kind = "rh"
+			seg.Category = e.Category
 		}
 		p.Segments = append(p.Segments, seg)
 	}

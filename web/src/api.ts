@@ -87,7 +87,7 @@ export interface Owners {
 }
 
 /** A place a wine or producer is tied to, by reference "kind:id". */
-export type PlaceKind = "climat" | "lieudit" | "bx" | "chateau";
+export type PlaceKind = "climat" | "lieudit" | "bx" | "rh" | "chateau";
 
 export interface Place {
   ref: string;
@@ -273,6 +273,7 @@ export interface Chateau {
 }
 
 export interface SearchResult {
+  category?: string;
   id: string;
   name: string;
   ko?: string;
@@ -281,7 +282,7 @@ export interface SearchResult {
   region: string;
   score: number;
   /** absent for Burgundy climats */
-  type?: "lieudit" | "bx" | "chateau" | "producer" | "wine";
+  type?: "lieudit" | "bx" | "rh" | "chateau" | "producer" | "wine";
   note?: string;
   bbox?: [number, number, number, number];
 }
@@ -306,7 +307,7 @@ export interface LabelResult {
 export interface Profile {
   length: number;
   points: { d: number; elev: number; lon: number; lat: number }[];
-  segments: { from: number; to: number; id?: string; name?: string; grade?: Grade }[];
+  segments: { from: number; to: number; id?: string; name?: string; grade?: Grade; kind?: "rh"; category?: string }[];
 }
 
 async function getJSON<T>(url: string, signal?: AbortSignal): Promise<T> {
@@ -328,6 +329,8 @@ export const api = {
     getJSON<Profile>(`/api/profile?from=${from[0].toFixed(6)},${from[1].toFixed(6)}&to=${to[0].toFixed(6)},${to[1].toFixed(6)}`, signal),
   label: (q: string, signal?: AbortSignal) => getJSON<LabelResult>(`/api/label?q=${encodeURIComponent(q)}`, signal),
   lieudit: (id: string, signal?: AbortSignal) => getJSON<LieuDitDetail>(`/api/lieudit/${encodeURIComponent(id)}`, signal),
+  rhone: () => getJSON<RhoneIndex>("/api/rhone"),
+ rhoneDetail: (id: string) => getJSON<{entry: RhoneEntry; geol: GeolBrief[]}>(`/api/rhone/${encodeURIComponent(id)}`),
   bordeaux: () => getJSON<Bordeaux>("/api/bordeaux"),
   geology: () => getJSON<Geology>("/api/geology"),
   producers: () => getJSON<ProducerBrief[]>("/api/producers"),
@@ -349,3 +352,11 @@ export const api = {
     throw new Error(msg ?? "보내지 못했습니다. 잠시 후 다시 시도해 주세요.");
   },
 };
+
+export interface RhoneEntry {
+ id: string; name: string; ko: string; official: string; category: string;
+ source_url: string; accessed: string; parent?: string; communes: string[];
+ bbox?: [number,number,number,number]; center?: [number,number]; area_ha?: number; vineyard?: number;
+ terrain?: {elev_min:number; elev_mean:number; elev_max:number; slope_mean:number; aspect:number; aspect_label:string; samples:number};
+}
+export interface RhoneIndex { source: string; built: string; entries: RhoneEntry[]; lieuxdits?: RhoneEntry[] }

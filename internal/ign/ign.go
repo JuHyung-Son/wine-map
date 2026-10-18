@@ -38,8 +38,8 @@ import (
 const Upstream = "https://data.geopf.fr"
 
 // Bounds is the lon/lat box tiles must touch (the app's camera limits:
-// Gironde to Burgundy, with a margin).
-var Bounds = [4]float64{-2.0, 43.7, 5.8, 48.5}
+// Gironde, Burgundy and Rhône, with a margin).
+var Bounds = [4]float64{-2.0, 43.1, 6.3, 48.5}
 
 // HorizonBounds is the wider box allowed for low-zoom tiles (z <=
 // horizonMaxZoom): a 3D view tilted to 75° sees well past the camera limits

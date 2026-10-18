@@ -52,8 +52,8 @@ const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
   return [
     ["grades", r.areaLabel, "", false],
     ["lieuxdits", "리외디 경계·이름", has("lieuxdits") ? "줌 12+" : "이 산지 데이터 없음", !has("lieuxdits")],
-    ["soil", "토양 (지표 지질)", "줌 10+", false],
-    ["hydro", "하천·수면", "", false],
+    ["soil", "토양 (지표 지질)", has("soil") ? "줌 10+" : "이 산지 데이터 없음", !has("soil")],
+    ["hydro", "하천·수면", has("hydro") ? "" : "이 산지 데이터 없음", !has("hydro")],
     ["buildings", "건물 높이", "기울여 볼 때·줌 15+", false],
     ["domaines", "도멘 위치", has("domaines") ? "셀러 주소 기준" : "이 산지 데이터 없음", !has("domaines")],
   ];

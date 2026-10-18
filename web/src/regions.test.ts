@@ -18,3 +18,10 @@ describe("regions", () => {
     for (const r of REGION_LIST) if (r.terrain.analysis || r.terrain.profile) expect(r.terrain.dem).toBe(true);
   });
 });
+
+it("keeps Rhône classifications and capabilities separate", () => {
+  expect(regionOf("rh")).toBe("rhone");
+  expect(REGIONS.rhone.areaLegend.items.map(([,label])=>label)).toContain("지명 빌라주");
+  expect(REGIONS.rhone.areaLegend.items.map(([,label])=>label)).not.toContain("1er 크뤼");
+  expect(REGIONS.rhone.terrain.dem).toBe(true);
+});

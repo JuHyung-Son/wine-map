@@ -20,7 +20,7 @@ import (
 // placeRegion: the region of each place kind.
 var placeRegion = map[string]string{
 	"climat": "burgundy", "lieudit": "burgundy",
-	"bx": "bordeaux", "chateau": "bordeaux",
+	"bx": "bordeaux", "chateau": "bordeaux", "rh": "rhone",
 }
 
 func set(v ...string) map[string]bool {
@@ -215,6 +215,10 @@ func (s *Server) resolvePlace(ref string) (Place, error) {
 	case "lieudit":
 		if l := s.ext.ldByID[id]; l != nil {
 			p.Name, p.Grade, p.BBox, found = l.Name, l.Grade, box(l.BBox), true
+		}
+	case "rh":
+		if e := s.ext.rhByID[id]; e != nil {
+			p.Name, p.BBox, found = e.Name, e.BBox, true
 		}
 	case "bx":
 		if e := s.ext.bxByID[id]; e != nil {

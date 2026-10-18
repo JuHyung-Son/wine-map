@@ -77,11 +77,28 @@ func extras(c extrasConfig) error {
 		}
 		log.Printf("extras: lieux-dits done (%s)", time.Since(start).Round(time.Millisecond))
 	}
+	// Only the Burgundy lieu-dit step consumes this temporary geology raster.
+	geolRasterMem.r, geolRasterMem.legend = nil, nil
 	if want("hydro") {
 		if err := buildHydro(c); err != nil {
 			return fmt.Errorf("hydro: %w", err)
 		}
 		log.Printf("extras: hydro done (%s)", time.Since(start).Round(time.Millisecond))
+	}
+	if want("rhone") {
+		if err := buildRhone(c); err != nil {
+			return fmt.Errorf("rhone: %w", err)
+		}
+	}
+	if want("rhone-lieuxdits") {
+		if err := buildRhoneLieuxDits(c); err != nil {
+			return err
+		}
+	}
+	if want("terrain") {
+		if err := buildRegionTerrain(c); err != nil {
+			return err
+		}
 	}
 	if want("bordeaux") {
 		if err := buildBordeaux(c); err != nil {
@@ -653,6 +670,17 @@ var geolRasterMem struct {
 }
 
 func buildGeology(c extrasConfig, bg *burgundy) error {
+	rhEntries, rhGeoms, _, err := loadRhoneGeometry(c)
+	if err != nil {
+		return err
+	}
+	rhMask := newRaster()
+	for _, g := range rhGeoms {
+		for _, rec := range g.records {
+			eachCell(rec, func(x, y int) { rhMask.set(x, y, 1) })
+		}
+	}
+
 	var legend []GeolUnit
 	legendIdx := map[string]int{}
 	layers := &tiles.VectorLayers{PolyLayer: "geol"}
@@ -660,7 +688,7 @@ func buildGeology(c extrasConfig, bg *burgundy) error {
 	pad := 2000.0
 	keepB := geo.Bounds{MinX: bg.bounds.MinX - pad, MinY: bg.bounds.MinY - pad, MaxX: bg.bounds.MaxX + pad, MaxY: bg.bounds.MaxY + pad}
 	bounds := geo.Empty()
-	depts := []string{"021", "071", "089", "033"}
+	depts := []string{"021", "071", "089", "033", "007", "026", "030", "042", "069", "084"}
 	type piece struct {
 		rings []shp.Ring
 		n     int
@@ -682,8 +710,12 @@ func buildGeology(c extrasConfig, bg *burgundy) error {
 				continue
 			}
 			b := geo.RingsBounds(rings)
-			// Burgundy: around the vineyards; Gironde: everything
-			if d != "033" && !b.Intersects(keepB) {
+			// Burgundy stays clipped to its vineyards; Rhône to the service extent.
+			rhoneDept := d != "021" && d != "071" && d != "089" && d != "033"
+			if rhoneDept && !b.Intersects(rhoneBoundsL93()) {
+				continue
+			}
+			if !rhoneDept && d != "033" && !b.Intersects(keepB) {
 				continue
 			}
 			a := attrs[i]
@@ -715,10 +747,10 @@ func buildGeology(c extrasConfig, bg *burgundy) error {
 		b := geo.RingsBounds(p.rings)
 		lonLatBounds(lonLatBox(b), &bounds)
 		// paint the legend raster only where the appellation raster has data
-		if b.Intersects(bg.bounds) {
+		if b.Intersects(bg.bounds) || b.Intersects(rhoneBoundsL93()) {
 			v := int16(p.n + 1)
 			eachCell(p.rings, func(i, j int) {
-				if bg.grades.hasChunk(i, j) {
+				if bg.grades.hasChunk(i, j) || rhMask.hasChunk(i, j) {
 					gr.set(i, j, v)
 				}
 			})
@@ -746,8 +778,21 @@ func buildGeology(c extrasConfig, bg *burgundy) error {
 			}
 		}
 	}
+
+	for i, e := range rhEntries {
+		counts := map[int16]int{}
+		total := 0
+		for _, rec := range rhGeoms[i].records {
+			eachCell(rec, func(x, y int) { total++; counts[gr.get(x, y)]++ })
+		}
+		if total > 0 {
+			if g := topGeology(counts, total, legend); len(g) > 0 {
+				perClimat[e.ID] = g
+			}
+		}
+	}
 	if err := writeJSON(filepath.Join(c.out, "geology.json"), map[string]interface{}{
-		"source":  "BRGM BD Charm-50 (carte géologique harmonisée 1/50 000, D21·D71·D89·D33), Etalab 2.0",
+		"source":  "BRGM BD Charm-50 (carte géologique harmonisée 1/50 000, D21·D71·D89·D33·D07·D26·D30·D42·D69·D84), Etalab 2.0",
 		"built":   time.Now().UTC().Format(time.RFC3339),
 		"liths":   geol.Liths,
 		"legend":  legend,
@@ -764,7 +809,7 @@ func buildGeology(c extrasConfig, bg *burgundy) error {
 func buildHydro(c extrasConfig) error {
 	layers := &tiles.VectorLayers{PolyLayer: "water", LineLayer: "river"}
 	bounds := geo.Empty()
-	for _, f := range []string{"cours_d_eau.geojson", "cours_d_eau-33.geojson"} {
+	for _, f := range []string{"cours_d_eau.geojson", "cours_d_eau-33.geojson", "cours_d_eau-rhone.geojson"} {
 		feats, err := readFeatures(filepath.Join(c.hydro, f))
 		if err != nil {
 			return err
@@ -802,7 +847,7 @@ func buildHydro(c extrasConfig) error {
 		}
 		log.Printf("hydro: %s %d rivers", f, len(feats))
 	}
-	for _, f := range []string{"surface.geojson", "surface-33.geojson"} {
+	for _, f := range []string{"surface.geojson", "surface-33.geojson", "surface-rhone.geojson"} {
 		feats, err := readFeatures(filepath.Join(c.hydro, f))
 		if err != nil {
 			return err

@@ -36,11 +36,12 @@ export interface Inset {
 }
 
 /** "producer" and "wine" belong to the region of their data, not of the kind */
-export type FeatureKind = "lieudit" | "chateau" | "bx" | "producer" | "wine";
+export type FeatureKind = "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wine";
 
 interface Props {
   basemap: Basemap;
   terrain: boolean;
+  terrainAvailable: boolean;
   /** no elevation grid for the region: 3D is a flat tilt that keeps the heading */
   flatTilt?: boolean;
   selected: string | null;
@@ -216,6 +217,7 @@ export function MapView(props: Props) {
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
     const tc = new TerrainControl(() => state.current.onToggleTerrain());
     tc.set(state.current.terrain);
+    tc.button.disabled = !state.current.terrainAvailable;
     map.addControl(tc, "bottom-right");
     terrainCtl.current = tc;
     const pc = new ProfileControl(() => state.current.onToggleDraw());
@@ -231,7 +233,7 @@ export function MapView(props: Props) {
     // château over lieu-dit over appellation; a lieu-dit named like an INAO
     // climat selects the climat
     const pickHit = (point: maplibregl.PointLike): Hit | null => {
-      const layers = ["domaine-dot", "chateau-dot", "ld-hit", "aoc-fill", "bx-fill"].filter(shown);
+      const layers = ["domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill"].filter(shown);
       if (!layers.length) return null;
       const feats = map.queryRenderedFeatures(point, { layers });
       const top = (layer: string) => {
@@ -250,6 +252,10 @@ export function MapView(props: Props) {
         const id = aoc.properties.id as string;
         return { kind: "climat", id, name: state.current.entries.get(id)?.name ?? id };
       }
+      const rld = top("rh-ld-hit");
+      if (rld) return {kind:"rh", id:rld.properties.id as string, name: `${rld.properties.n as string} · 리외디`};
+      const rh = top("rh-fill");
+      if (rh) { const id = rh.properties.id as string; return { kind: "rh", id, name: state.current.names.get(id) ?? id }; }
       const bx = top("bx-fill");
       if (bx) {
         const id = bx.properties.id as string;
@@ -369,7 +375,7 @@ export function MapView(props: Props) {
     const apply = () => {
       const on = state.current.terrain;
       map.setTerrain(on ? { source: "terrain", exaggeration: TERRAIN_EXAGGERATION } : null);
-      // the DEM covers Burgundy only (bounds), so other regions stay flat;
+      // Regions without an elevation grid keep a flat tilt;
       // keep their heading, the Côte d'Or view faces the slopes
       const cam = on ? (state.current.flatTilt ? { pitch: VIEW_3D.pitch } : VIEW_3D) : { pitch: 0, bearing: 0 };
       if (reduceMotion()) map.jumpTo(cam);
@@ -378,6 +384,14 @@ export function MapView(props: Props) {
     if (map.isStyleLoaded()) apply();
     else map.once("idle", apply);
   }, [terrain]);
+
+  useEffect(() => {
+    if (terrainCtl.current) {
+      terrainCtl.current.button.disabled = !props.terrainAvailable;
+      if (!props.terrainAvailable) terrainCtl.current.button.title = "이 산지 고도 데이터 준비 중";
+      else terrainCtl.current.set(state.current.terrain);
+    }
+  }, [props.terrainAvailable]);
 
   // Region labels data (the source exists once the style has loaded).
   useEffect(() => {
@@ -434,6 +448,7 @@ export function MapView(props: Props) {
     whenReady(map, () => {
       const p = state.current.pick;
       for (const id of ["ld-pick", "ld-pick-fill"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.lieuxdits));
+      for (const id of ["rh-pick", "rh-ld-pick"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.rhone));
       if (map.getLayer("bx-pick")) map.setFilter("bx-pick", idsFilter(p.bordeaux));
       if (map.getLayer("climat-pick")) map.setFilter("climat-pick", idsFilter(p.climats));
       (map.getSource("pick") as maplibregl.GeoJSONSource | undefined)?.setData(p.point);

@@ -170,6 +170,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/lieudit/{id}", s.handleLieuDit)
 	mux.HandleFunc("GET /api/geology", s.handleGeology)
 	mux.HandleFunc("GET /api/bordeaux", s.handleBordeaux)
+	mux.HandleFunc("GET /api/rhone", s.handleRhone)
+	mux.HandleFunc("GET /api/rhone/{id}", s.handleRhoneDetail)
 	mux.HandleFunc("GET /api/producers", s.handleProducers)
 	mux.HandleFunc("GET /api/producer/{id}", s.handleProducer)
 	mux.HandleFunc("GET /api/wine/{id}", s.handleWine)

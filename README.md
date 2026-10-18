@@ -1,6 +1,6 @@
 # wine-map
 
-부르고뉴 클리마 지도. Go 데이터 파이프라인·서버 + MapLibre 웹.
+부르고뉴·보르도·론 와인 산지 지도. Go 데이터 파이프라인·서버 + MapLibre 웹.
 
 ## 언어 지원
 
@@ -47,9 +47,9 @@ INAO 데이터는 참고용이다(공식 경계는 INAO 도면). 화면에 출�
 사실만 옮기고 항목마다 출처 URL을 남긴다. 서버가 시작할 때 읽고(`-content`), 존재하지 않는 클리마 id를 가리키면 시작하지 않는다.
 
 - `producers.json` — 생산자와 뀌베. 모든 산지가 같은 형식을 쓴다. 현재 생산자 55곳(부르고뉴 30·보르도 25), 뀌베 299개(2026-10-18).
-  - 생산자: `id`, `region`(burgundy | bordeaux), `kind`(domaine | chateau | maison | winery), `name`, `ko`(선택), `village`(셀러 코뮌), `estate`(생산자 자체가 장소일 때, 예: `chateau:ch-chateau-lafite-rothschild`), `site`, `sources`, `accessed`, 셀러 좌표, `wines`
+  - 생산자: `id`, `region`(burgundy | bordeaux | rhone), `kind`(domaine | chateau | maison | winery), `name`, `ko`(선택), `village`(셀러 코뮌), `estate`(생산자 자체가 장소일 때, 예: `chateau:ch-chateau-lafite-rothschild`), `site`, `sources`, `accessed`, 셀러 좌표, `wines`
   - 뀌베: `id`(전체에서 유일), `name`, `ko`, `role`(grand_vin | second | third, 보르도 샤토용), `colour`(rouge | blanc | rose), `style`(sweet | sparkling), `grapes`(생산자가 공개한 식재 품종), `appellation`(라벨의 AOC·클리마), `vineyards`(포도가 나오는 밭, 2곳 이상이면 블렌드), `monopole`, `source_url`, `note`
-  - 장소는 `종류:id` 참조로 적는다: `climat:`(INAO 클리마·AOC), `lieudit:`(지적도 리외디), `bx:`(보르도 AOC), `chateau:`(보르도 등급 샤토). 서버가 시작할 때 모든 참조와 산지 일치를 검사하고, 틀리면 시작하지 않는다. 새 산지는 `internal/server/wines.go`의 `placeRegion`·`resolvePlace`에 장소 종류를 더한다.
+  - 장소는 `종류:id` 참조로 적는다: `climat:`(INAO 클리마·AOC), `lieudit:`(지적도 리외디), `bx:`(보르도 AOC), `chateau:`(보르도 등급 샤토), `rh:`(론 AOC·세부 명칭·지적도 리외디). 서버가 시작할 때 모든 참조와 산지 일치를 검사하고, 틀리면 시작하지 않는다. 새 산지는 `internal/server/wines.go`의 `placeRegion`·`resolvePlace`에 장소 종류를 더한다.
   - 서버가 이 참조로 생산자 → 뀌베 → 장소, 장소 → 뀌베 → 생산자를 잇는다: `/api/producer/{id}`, `/api/wine/{id}`(같은 생산자의 다른 뀌베, 같은 밭의 다른 생산자 뀌베), `/api/wines?place=종류:id`. 검색은 생산자 이름, 생산자+뀌베("roumier amoureuses"), 장소 이름과 다른 뀌베 이름("Cuvée de l'Abeille")을 찾는다.
   - 출처는 생산자 공식 사이트·산지 공식 기관·인증기관 Demeter 자료(2026-10-17~18 열람). 빈티지별 블렌딩 비율은 상시 품종 정보로 일반화하지 않는다. 계획한 de Vogüé·Coche-Dury·William Fèvre는 공식 사이트를 열 수 없어 Liger-Belair·Clos de Tart·Ponsot로 대체했다. Drouhin은 maison으로 분류하며, 개별 와인의 자가 소유 밭 여부를 일괄 추정하지 않는다. Liger-Belair는 후속 조회에서 원문에 광고성 문구 혼입이 발견되어 재검증을 보류했다.
 - `owners.json` — 그랑 크뤼와 주요 1er 등 62곳의 모노폴 여부·소유자 수. 도멘 공식 출처는 일부이고 나머지는 위키백과·전문지 등 2차 자료(`sources[].type`). 출처마다 수치가 다르면 `owners_note`·`doubt`에 함께 적었다.
@@ -83,7 +83,7 @@ API: `/api/climats`(전체 색인, gzip·ETag), `/api/climat/{id}`(상위·하�
 배경 지도: IGN Géoplateforme WMTS `ORTHOIMAGERY.ORTHOPHOTOS`(위성), TMS `PLAN.IGN` 벡터 스타일(지도). 키 불필요, WMTS·TMS는 IP당 요청 제한 대상에서 제외(Géoplateforme 「Limites d’usage des API」, 2026-10 확인), CORS 허용. 출처 표기 필요.
 
 IGN 타일 중계·캐시 (`internal/ign`, `/ign/...`): 브라우저는 IGN에 직접 가지 않고 우리 서버를 거친다.
-- 경로: `/ign/wmts/{ORTHOIMAGERY.ORTHOPHOTOS|GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2}/{z}/{x}/{y}.{jpg|png}`, `/ign/tms/PLAN.IGN/{z}/{x}/{y}.pbf`(건물 높이 포함), `/ign/styles/PLAN.IGN/{standard.json|sprite/PlanIgn[@2x].{json|png}}`. 이 밖의 레이어·줌(z>19)·지역(지롱드~부르고뉴 밖)은 404로, IGN 범용 미러로 쓰이지 않게 한다.
+- 경로: `/ign/wmts/{ORTHOIMAGERY.ORTHOPHOTOS|GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2}/{z}/{x}/{y}.{jpg|png}`, `/ign/tms/PLAN.IGN/{z}/{x}/{y}.pbf`(건물 높이 포함), `/ign/styles/PLAN.IGN/{standard.json|sprite/PlanIgn[@2x].{json|png}}`. 이 밖의 레이어·줌(z>19)·지역(지롱드·부르고뉴·론 허용 범위 밖)은 404로, IGN 범용 미러로 쓰이지 않게 한다.
 - 디스크 캐시 `-ign-cache`(기본 `.data/cache/ign`), 30일 뒤 다시 받기. IGN이 실패하면 오래된 사본을 내준다(`X-Cache: hit|miss|stale|error`).
 - 일시 오류(400·404·408·429·5xx)는 0.3·1·3초 뒤 재시도(404는 1회, 최종 404는 10분 기억). 같은 타일 동시 요청은 IGN에 한 번만, IGN 동시 요청은 12개까지.
 - 이용 조건(2026-10-17 확인): 데이터는 Licence Ouverte 2.0(출처 표기 유지), Géoplateforme CGU는 서비스에 지장을 주지 않을 것을 요구한다. 캐시·재배포를 막는 조항은 없다. 공개 배포 시 캐시 디스크 용량을 모니터링할 것.
@@ -106,3 +106,29 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 - 두 스크립트 모두 `WINEMAP_BUCKET`, `WINEMAP_INSTANCE`, `WINEMAP_DISTRIBUTION`(terraform output)이 필요하고, 배포가 끝나면 CloudFront 캐시 전체(`/*`)를 무효화한다.
 - OS 보안 업데이트는 dnf-automatic, 서버 장애는 EC2 자동 복구.
 - 문의: `/contact` 폼 -> `POST /api/contact`(JSON, 내용 2,000자, 같은 IP 시간당 5건·하루 전체 200건, 숨은 필드로 봇 차단, IP는 저장하지 않음) -> 서버 `/srv/winemap/contact`에 파일로 쓰고 1분마다 S3 `contact/`로 옮김(1년 뒤 자동 삭제). 읽기: `AWS_PROFILE=sonju0427 WINEMAP_BUCKET=... deploy/contacts.sh`(새 문의만 출력, `.data/contact-inbox`에 보관). 로컬 서버는 `-contact-dir`(기본 `.data/contact`).
+
+## 론 (2026-10-18)
+
+- 범위: Inter Rhône 공식 목록의 와인 AOC 전체. 54개 **AOC·세부 명칭 항목**(AOC 54개라는 뜻은 아님): 코트 뒤 론 1, 빌라주 1, 지명 빌라주 21, 크뤼 18, 기타 론 계곡 AOC 11, 천연 감미 와인 2. 증류주(fine·marc)와 IGP는 이번 AOC 지도 범위에 포함하지 않는다.
+- 원천 목록·개별 공식 URL·확인일: `internal/aoc/rhone_catalog.json`. INAO 2026-10-12 공개본의 `id_denom`으로 연결한다. 부서 이름으로 고르지 않아 보졸레 등 인접 산지가 섞이지 않는다. Laudun은 크뤼이며 Rasteau 일반 와인·천연 감미 와인은 별도 항목이다.
+- 재현 명령(기존 부르고뉴·보르도 원본도 유지):
+  ```sh
+  python3 scripts/fetch_rhone_sources.py cadastre
+  python3 scripts/fetch_rhone_sources.py geology
+  python3 scripts/fetch_rhone_sources.py hydro
+  python3 scripts/fetch_rhone_sources.py dem  # 7zz 필요, 수 GB 다운로드·압축 해제
+  go run ./cmd/pipeline dem
+  go run ./cmd/pipeline extras -only geology,hydro,rhone,rhone-lieuxdits,terrain
+  ```
+  `dem` 변환은 도 경계의 NoData를 병합하므로 **기존 D021·D071·D089 ASC도 같은 입력 디렉터리에 유지**한다. `terrain`은 두 산지 인덱스의 범위를 합쳐 `terrain.pmtiles`를 다시 만든다. 부르고뉴 `build`를 다시 실행했다면 위 `extras ... terrain`을 마지막에 실행한다. 기대한 INAO 명칭·경계나 고도 표본이 사라지면 빌드를 실패시킨다.
+- 52개 항목은 INAO 필지 경계로 표시한다. **Visan·Duché d’Uzès는 이 공개본에 필지 경계가 없어** 검색·목록·상세 정보만 제공한다. 임의 중심점·0 면적·추정 도형을 만들지 않는다. 법적 경계나 실제 식재·소유 면적을 뜻하지 않는다.
+- API: `/api/rhone`(AOC 목록·리외디), `/api/rhone/{id}`(지질 상세), `/tiles/rhone/{z}/{x}/{y}.mvt`, `/tiles/rhone-lieuxdits/{z}/{x}/{y}.mvt`. 장소 참조 `rh:<id>`는 기존 생산자·뀌베 연결 형식을 그대로 사용한다. 공식 출처가 확인된 생산자 6곳·뀌베 40종을 등록했다. 전체 생산자·와인 목록은 아니며, 셀러 위치는 공식 주소와 BAN 번지 일치가 확인된 3곳만 표시한다.
+- UI: 기존 산지 전환·검색·상세 패널에 통합. AOC 목록에서 경계 없는 항목도 선택할 수 있다. 분류별 색상은 부르고뉴 등급과 별개이며 ‘기타 AOC’는 하위 등급이 아니다.
+- 지형: IGN RGE ALTI 5 m(D007·026·030·042·069·084), 고도·평균 경사·향, 3D, 경사/향 레이어, 직접 그리는 단면도를 제공한다. 단면의 론 AOC 분류는 부르고뉴 등급과 별개다. 기존 보르도 평면 기울임과 부르고뉴 3D는 유지한다.
+- 지질: [BRGM BD Charm-50](https://infoterre.brgm.fr/page/cartes-geologiques-departementales-150-000-bd-charm-50), 위 6개 도의 1:5만 지표 지질과 AOC별 면적 비율. 하천·수면: [IGN BD TOPO WFS](https://data.geopf.fr/wfs/ows), bbox 3.8,43.3–6.1,45.7. 리외디 12,160곳: [Etalab 지적도](https://cadastre.data.gouv.fr/datasets/cadastre-etalab), 같은 도의 지명 구역 중 AOC와 20% 이상 겹치는 곳(10 m 격자 추정). 리외디는 별도 등급·실제 식재·소유 경계가 아니다. 지도와 같은 분류 우선순위(광역보다 세부 분류 우선)를 적용한 뒤 가장 많이 겹치는 AOC를 연결하며, 생산자 와인과의 지적도 연결은 공식 근거 없이 추정하지 않는다.
+- IGN 5 m 원본 배포일: D007·026·030·084는 2022-12-16, D042·069는 2023-08-10. 이는 배포일이며 모든 지점의 측량일이 같다는 뜻은 아니다. 다운로드 스크립트는 공식 Atom 카탈로그에서 현재 파일명을 확인한다. 기초 고도는 [IGN RGE ALTI](https://geoservices.ign.fr/rgealti), Licence Ouverte.
+- 브라우저 검사: `CHROME=... node web/scripts/rhone.mjs http://127.0.0.1:8090 .tmp/shots`. 데스크톱·모바일, 54개 목록, 선택 강조, 경계 누락 안내, 검색과 산지 전환·실제 3D 고도를 확인한다. `rhone-enriched.mjs`는 리외디·지질·하천·뀌베/생산자 이동·그린 단면의 AOC 선택을 검사한다.
+- 운영 배포는 별도 승인 후 **데이터 → 코드** 순서로 실행한다. 이번 작업은 로컬 구현·검증만 수행했다.
+
+- 산지 선택은 세 산지 공통 AOC 드롭다운을 사용한다. 부르고뉴는 세부 지역별 마을·그랑 크뤼 AOC 및 지역 명칭, 보르도는 권역별 AOC, 론은 분류별 항목을 표시한다. 개별 1er 크뤼 밭·샤토는 검색과 지도에서 선택한다. 공통 선택·상세 이동·모바일 검사는 `CHROME=... node web/scripts/appellations.mjs http://127.0.0.1:8090`으로 실행한다.
+- 영어 회귀 검사: `CHROME=... node web/scripts/rhone-language.mjs http://127.0.0.1:8090`. 세 산지 드롭다운의 원문 지명·영문 분류, 론 AOC/리외디/경계 미제공 안내, 상세 화면에서 언어 전환과 새로고침 후 언어 유지, 모바일 넘침을 확인한다. 한글 독음은 기존 정책대로 상세 화면에 병기한다.

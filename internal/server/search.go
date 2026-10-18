@@ -19,13 +19,14 @@ type searchKey struct {
 
 // Result is one search hit.
 type Result struct {
-	ID      string  `json:"id"`
-	Name    string  `json:"name"`
-	Ko      string  `json:"ko,omitempty"`
-	Grade   string  `json:"grade"`
-	Village string  `json:"village"`
-	Region  string  `json:"region"`
-	Score   float64 `json:"score"`
+	ID       string  `json:"id"`
+	Name     string  `json:"name"`
+	Ko       string  `json:"ko,omitempty"`
+	Grade    string  `json:"grade"`
+	Category string  `json:"category,omitempty"`
+	Village  string  `json:"village"`
+	Region   string  `json:"region"`
+	Score    float64 `json:"score"`
 	// Type is empty for Burgundy climats; "lieudit", "bx" (Bordeaux
 	// appellation) or "chateau" otherwise, with BBox to frame it.
 	Type string      `json:"type,omitempty"`

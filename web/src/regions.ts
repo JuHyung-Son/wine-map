@@ -1,3 +1,4 @@
+import { RHONE_CATEGORIES } from "./rhone";
 import { GRADES, gradeColor, gradeLabel } from "./grades";
 import { BX_REGION_COLOR, BX_REGION_LEGEND, CHATEAU_CC, CHATEAU_LOW, CHATEAU_MID, CHATEAU_TOP } from "./map/extraLayers";
 import type { FeatureKind } from "./map/MapView";
@@ -9,13 +10,13 @@ import type { BBox } from "./tree";
  * the UI does differently by region is read from here instead of
  * `region === "..."` checks. A new region = a new entry (plus its data).
  */
-export type RegionId = "burgundy" | "bordeaux";
+export type RegionId = "burgundy" | "bordeaux" | "rhone";
 
 /** A map overlay that needs region-specific data. */
-export type RegionOverlay = "lieuxdits" | "domaines";
+export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro";
 
-/** Top chips: sub-region shortcuts, story cards, château class filters. */
-export type RegionChip = "subregions" | "tour" | "history" | "chateauClasses";
+/** Top navigation: AOC selector, story cards, château class filters. */
+export type RegionChip = "tour" | "history" | "chateauClasses" | "appellations";
 
 export interface LegendRow {
   name: string;
@@ -38,10 +39,12 @@ export interface RegionConfig {
   /** overlays whose data exists for this region */
   overlays: RegionOverlay[];
   chips: RegionChip[];
+  appellationKind: "climat" | "bx" | "rh";
   /** map features that live in this region (opening one switches to it);
    * producers and wines carry their region in their data */
   features: FeatureKind[];
   terrain: {
+    view3d: boolean;
     /** elevation grid: 3D relief faces the slopes; otherwise 3D is a flat tilt */
     dem: boolean;
     /** slope / aspect analysis */
@@ -60,10 +63,11 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     box: [3.55, 46.25, 5.15, 47.95],
     areaLabel: "등급 색칠",
     areaLegend: { name: "등급", title: "등급", items: GRADES.map((g) => [gradeColor[g], SHORT_GRADE[g] ?? gradeLabel[g]]) },
-    overlays: ["lieuxdits", "domaines"],
-    chips: ["subregions", "tour", "history"],
+    overlays: ["lieuxdits", "domaines", "soil", "hydro"],
+    chips: ["appellations", "tour", "history"],
+    appellationKind: "climat",
     features: ["lieudit"],
-    terrain: { dem: true, analysis: true, profile: true },
+    terrain: { view3d: true, dem: true, analysis: true, profile: true },
   },
   bordeaux: {
     id: "bordeaux",
@@ -82,10 +86,19 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
         [CHATEAU_CC, "그라브 CC"],
       ],
     },
-    overlays: [],
-    chips: ["chateauClasses"],
+    overlays: ["soil", "hydro"],
+    chips: ["appellations", "chateauClasses"],
+    appellationKind: "bx",
     features: ["chateau", "bx"],
-    terrain: { dem: false, analysis: false, profile: false },
+    terrain: { view3d: true, dem: false, analysis: false, profile: false },
+  },
+  rhone: {
+    id: "rhone", name: "론", box: [3.8, 43.45, 5.85, 45.65],
+    areaLabel: "AOC 구역 색칠",
+    areaLegend: { name: "론 AOC", title: "AOC 분류", items: Object.values(RHONE_CATEGORIES).map((c) => [c.color, c.label]), note: "기타 AOC는 낮은 등급을 뜻하지 않음" },
+    appellationKind: "rh",
+    overlays: ["soil", "hydro", "lieuxdits", "domaines"], chips: ["appellations"], features: ["rh"],
+    terrain: { view3d: true, dem: true, analysis: true, profile: true },
   },
 };
 

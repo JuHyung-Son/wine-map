@@ -25,17 +25,7 @@ import (
 )
 
 // Stats are the terrain figures of one entry.
-type Stats struct {
-	AreaHa      float64 `json:"area_ha"`
-	ElevMin     float64 `json:"elev_min"`
-	ElevMean    float64 `json:"elev_mean"`
-	ElevMax     float64 `json:"elev_max"`
-	SlopeMean   float64 `json:"slope_mean"`
-	SlopeP90    float64 `json:"slope_p90"`
-	Aspect      float64 `json:"aspect"` // downslope azimuth, -1 if flat
-	AspectLabel string  `json:"aspect_label"`
-	Samples     int     `json:"samples"`
-}
+type Stats = aoc.TerrainStats
 
 // IndexEntry is one record of climats.json.
 type IndexEntry struct {

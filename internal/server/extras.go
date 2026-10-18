@@ -14,6 +14,7 @@ import (
 	"sort"
 	"strings"
 
+	"winemap/internal/aoc"
 	"winemap/internal/tiles"
 )
 
@@ -114,6 +115,9 @@ type bordeauxFile struct {
 
 // extras holds the optional layers.
 type extras struct {
+	rh          *aoc.RhoneIndex
+	rhByID      map[string]*aoc.RhoneEntry
+	rhoneGz     []byte
 	lieux       []LieuDit
 	ldByID      map[string]*LieuDit
 	ldByVillage map[string][]*LieuDit // village appellation -> lieux-dits
@@ -208,7 +212,7 @@ func (s *Server) loadExtras(dataDir string) error {
 	x.vectors, x.vectorAttrs = map[string]*tiles.Reader{}, map[string]string{}
 	for name, attr := range map[string]string{
 		"lieuxdits": "cadastre Etalab", "geology": "BRGM BD Charm-50",
-		"hydro": "IGN BD TOPO", "bordeaux": "INAO",
+		"hydro": "IGN BD TOPO", "bordeaux": "INAO", "rhone": "INAO", "rhone-lieuxdits": "cadastre Etalab",
 	} {
 		p := filepath.Join(dataDir, name+".pmtiles")
 		if _, err := os.Stat(p); err != nil {
@@ -271,7 +275,7 @@ func (s *Server) loadExtras(dataDir string) error {
 		x.bordeauxGz = gz(b)
 		s.buildBxKeys()
 	}
-	return nil
+	return s.loadRhone(dataDir)
 }
 
 func (s *Server) closeExtras() {
@@ -401,7 +405,7 @@ func latinScore(key, nq string) float64 {
 // rank a little below Burgundy climats of the same score, lieux-dits
 // lowest (several communes share names).
 func (s *Server) searchExtras(nq, fq string) []Result {
-	var out []Result
+	out := s.searchRhone(nq, fq)
 	if s.ext.bx != nil {
 		for i := range s.ext.bx.Chateaux {
 			c := &s.ext.bx.Chateaux[i]

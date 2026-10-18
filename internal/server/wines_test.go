@@ -172,7 +172,7 @@ func TestWinesRejectBadContent(t *testing.T) {
 		}
 	}
 	for name, p := range map[string]string{
-		"unknown region": `[{"id": "p", "region": "rhone", "kind": "domaine", "name": "P", "wines": []}]`,
+		"unknown region": `[{"id": "p", "region": "unknown-region", "kind": "domaine", "name": "P", "wines": []}]`,
 		"unknown kind":   `[{"id": "p", "region": "burgundy", "kind": "estate", "name": "P", "wines": []}]`,
 		"no source":      `[{"id": "p", "region": "burgundy", "kind": "domaine", "name": "P", "wines": [{"id": "w", "name": "W", "colour": "rouge"}]}]`,
 		"estate region":  `[{"id": "p", "region": "burgundy", "kind": "domaine", "name": "P", "estate": "chateau:ch-chateau-lafite-rothschild", "wines": []}]`,

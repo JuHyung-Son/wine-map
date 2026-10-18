@@ -1,6 +1,7 @@
 import { text, translate, useLocale } from "../locale";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Profile } from "../api";
+import { RHONE_CATEGORIES } from "../rhone";
 import { gradeColor, gradeLabel } from "../grades";
 
 interface Props {
@@ -10,7 +11,7 @@ interface Props {
   hint: string | null;
   onClose: () => void;
   onHover: (d: number | null) => void;
-  onPickId: (id: string) => void;
+  onPickId: (id: string, kind?: "rh") => void;
 }
 
 const M = { left: 46, right: 14, top: 14, bottom: 44 };
@@ -91,7 +92,7 @@ export function ProfilePanel({ profile, loading, error, hint, onClose, onHover, 
         <h2>{translate("단면도")}</h2>
         {text(chart && profile && (
           <p className="muted">
-            {text(fmtD(profile.length))}{translate(" · 고도 ")}{text(Math.round(chart.lo))}–{text(Math.round(chart.hi))}{translate(" m · 끝점 사이 평균 경사 ")}{text(chart.grade.toFixed(1))}{translate("° · 클리마 ")}{text(distinct.size)}{translate("개 ")}</p>
+            {text(fmtD(profile.length))}{translate(" · 고도 ")}{text(Math.round(chart.lo))}–{text(Math.round(chart.hi))}{translate(" m · 끝점 사이 평균 경사 ")}{text(chart.grade.toFixed(1))}{translate("° · 구역 ")}{text(distinct.size)}{translate("개 ")}</p>
         ))}
         <button className="icon-btn" onClick={onClose} aria-label={translate("단면도 닫기")}>
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
@@ -144,10 +145,10 @@ export function ProfilePanel({ profile, loading, error, hint, onClose, onHover, 
                 x1 = chart.X(s.to);
               const y = M.top + chart.ih + 6;
               return (
-                <g key={i} className={s.id ? "pf-seg" : ""} onClick={() => s.id && onPickId(s.id)}>
-                  <rect x={x0} y={y} width={Math.max(0.5, x1 - x0)} height={BAND} fill={s.grade ? gradeColor[s.grade] : "transparent"} stroke={s.grade ? "rgba(255,255,255,.7)" : "none"} strokeWidth="0.5" />
+                <g key={i} className={s.id ? "pf-seg" : ""} onClick={() => s.id && onPickId(s.id,s.kind)}>
+                  <rect x={x0} y={y} width={Math.max(0.5, x1 - x0)} height={BAND} fill={s.category ? RHONE_CATEGORIES[s.category]?.color : s.grade ? gradeColor[s.grade] : "transparent"} stroke={s.grade || s.category ? "rgba(255,255,255,.7)" : "none"} strokeWidth="0.5" />
                   {text(s.name && x1 - x0 > 64 && (
-                    <text x={(x0 + x1) / 2} y={y + 11.5} textAnchor="middle" className={`pf-seg-label${s.grade === "regional" || s.grade === "village" ? " dark" : ""}`}>
+                    <text x={(x0 + x1) / 2} y={y + 11.5} textAnchor="middle" className={`pf-seg-label${s.grade === "regional" || s.grade === "village" || s.category === "regional" || s.category === "villages" ? " dark" : ""}`}>
                       {text(s.name.length * 6 > x1 - x0 ? `${s.name.slice(0, Math.floor((x1 - x0) / 6.2) - 1)}…` : s.name)}
                     </text>
                   ))}
@@ -173,7 +174,7 @@ export function ProfilePanel({ profile, loading, error, hint, onClose, onHover, 
             {text(hov.seg?.name && (
               <span>
                 {text(" ")}
-                · {text(hov.seg.name)} <span className="muted">{text(gradeLabel[hov.seg.grade!])}</span>
+                · {text(hov.seg.name)} <span className="muted">{text(hov.seg.category ? RHONE_CATEGORIES[hov.seg.category]?.label : gradeLabel[hov.seg.grade!])}</span>
               </span>
             ))}
           </div>
