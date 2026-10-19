@@ -26,6 +26,7 @@ type AVATerrainRegion struct {
 	Tiles  int        `json:"tiles"`
 }
 type AVA struct {
+	Broad     bool          `json:"broad"`
 	Regions   []string      `json:"regions,omitempty"`
 	Terrain   *AVAElevation `json:"terrain,omitempty"`
 	ID        string        `json:"id"`
@@ -119,6 +120,17 @@ func (s *Server) loadAVA(dir string) error {
 	}
 	if len(d.Entries) == 0 {
 		return fmt.Errorf("empty AVA dataset")
+	}
+	// Containment comes from the published AVA relations, never area or camera size.
+	parents := map[string]bool{}
+	for _, entry := range d.Entries {
+		for _, name := range entry.Within {
+			parents[name] = true
+		}
+	}
+	for i := range d.Entries {
+		d.Entries[i].Broad = parents[d.Entries[i].Name]
+		fc.Features[i].Properties["broad"] = d.Entries[i].Broad
 	}
 	var elevation struct {
 		Entries map[string]AVAElevation     `json:"entries"`

@@ -115,3 +115,57 @@ func TestNamedVineyardGeometryReferences(t *testing.T) {
 		t.Fatal("unknown geometry accepted")
 	}
 }
+
+func TestUSVineyardViewport(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.Mkdir(filepath.Join(dir, "us-vineyards"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	for i, region := range []string{"napa", "sonoma"} {
+		x := -122.5 + float64(i)*.02
+		fc := geojson.NewFeatureCollection()
+		fc.ExtraMembers = geojson.Properties{"provenance": map[string]string{"license": "ODbL-1.0"}}
+		f := geojson.NewFeature(orb.Polygon{{{x, 38.4}, {x + .01, 38.4}, {x + .01, 38.41}, {x, 38.4}}})
+		f.Properties = geojson.Properties{"id": region + "-test", "region": region, "source": "osm", "source_url": "https://www.openstreetmap.org/way/1"}
+		fc.Append(f)
+		raw, _ := json.Marshal(fc)
+		if err := os.WriteFile(filepath.Join(dir, "us-vineyards", region+".geojson"), raw, 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	s := &Server{}
+	if err := s.loadUSVineyards(dir); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		bbox        string
+		code, count int
+	}{
+		{"-122.51,38.39,-122.46,38.42", 200, 2},
+		{"-122.501,38.399,-122.489,38.411", 200, 1},
+		{"3,48,4,49", 200, 0},
+		{"", 400, 0}, {"NaN,38,-122,39", 400, 0}, {"-122,38,-123,39", 400, 0}, {"-200,38,-122,39", 400, 0},
+	} {
+		t.Run(tc.bbox, func(t *testing.T) {
+			request := httptest.NewRequest("GET", "/api/us-vineyards?bbox="+tc.bbox, nil)
+			response := httptest.NewRecorder()
+			s.handleUSVineyardViewport(response, request)
+			if response.Code != tc.code {
+				t.Fatalf("status %d", response.Code)
+			}
+			if tc.code != 200 {
+				return
+			}
+			var fc geojson.FeatureCollection
+			if err := json.Unmarshal(response.Body.Bytes(), &fc); err != nil {
+				t.Fatal(err)
+			}
+			if len(fc.Features) != tc.count {
+				t.Fatalf("got %d features, want %d", len(fc.Features), tc.count)
+			}
+			if fc.ExtraMembers["sources"] == nil {
+				t.Fatal("missing source provenance")
+			}
+		})
+	}
+}

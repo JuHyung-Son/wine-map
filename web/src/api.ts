@@ -367,6 +367,6 @@ export interface RhoneEntry {
 }
 export interface RhoneIndex { source: string; built: string; entries: RhoneEntry[]; lieuxdits?: RhoneEntry[] }
 
-export interface AVA { terrain?: {elev_min:number; elev_max:number; elev_mean:number; samples:number}; id: string; name: string; region: "napa" | "willamette" | "sonoma"; regions?: string[]; cfr: string; source_url: string; within: string[]; overlaps: string[]; area_ha: number; bbox: [number,number,number,number] }
+export interface AVA { broad: boolean; terrain?: {elev_min:number; elev_max:number; elev_mean:number; samples:number}; id: string; name: string; region: "napa" | "willamette" | "sonoma"; regions?: string[]; cfr: string; source_url: string; within: string[]; overlaps: string[]; area_ha: number; bbox: [number,number,number,number] }
 export interface AVAIndex {
  vineyard_regions?: string[]; terrain_regions?: Record<string,{bounds:[number,number,number,number];tiles:number}>; terrain_sources?: {title:string;publicationDate:string;downloadURL:string;vendorMetaUrl:string}[]; entries: AVA[]; accessed: string }

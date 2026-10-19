@@ -106,3 +106,33 @@ func TestAVASonomaWithoutTerrain(t *testing.T) {
 		t.Fatalf("unexpected Sonoma entry: %+v", e)
 	}
 }
+
+func TestAVAHierarchyUsesPublishedRelations(t *testing.T) {
+	s := openReal(t)
+	defer s.Close()
+	if s.ava == nil {
+		t.Skip("no AVA build")
+	}
+	var geometry struct {
+		Features []struct {
+			Properties struct {
+				ID    string `json:"id"`
+				Broad bool   `json:"broad"`
+			} `json:"properties"`
+		} `json:"features"`
+	}
+	if err := json.Unmarshal(body(t, get(t, s.Handler(), "/api/avas/geojson", false)), &geometry); err != nil {
+		t.Fatal(err)
+	}
+	parents := map[string]bool{}
+	for _, e := range s.ava.Entries {
+		for _, name := range e.Within {
+			parents[name] = true
+		}
+	}
+	for i, e := range s.ava.Entries {
+		if e.Broad != parents[e.Name] || geometry.Features[i].Properties.Broad != e.Broad {
+			t.Fatalf("wrong AVA hierarchy: %s", e.Name)
+		}
+	}
+}

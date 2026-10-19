@@ -3,10 +3,12 @@ package server
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"net/http"
 	"net/url"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/paulmach/orb"
@@ -14,13 +16,15 @@ import (
 )
 
 type vineyardData struct {
-	regions map[string][]byte
-	entries map[string][]byte
-	named   map[string]NamedVineyard
+	features   []*geojson.Feature
+	provenance map[string]interface{}
+	regions    map[string][]byte
+	entries    map[string][]byte
+	named      map[string]NamedVineyard
 }
 
 func (s *Server) loadUSVineyards(dir string) error {
-	d := &vineyardData{regions: map[string][]byte{}, entries: map[string][]byte{}, named: map[string]NamedVineyard{}}
+	d := &vineyardData{provenance: map[string]interface{}{}, regions: map[string][]byte{}, entries: map[string][]byte{}, named: map[string]NamedVineyard{}}
 	for _, region := range []string{"napa", "willamette", "sonoma"} {
 		var fc geojson.FeatureCollection
 		ok, _, err := readOptionalJSON(filepath.Join(dir, "us-vineyards", region+".geojson"), &fc)
@@ -86,6 +90,8 @@ func (s *Server) loadUSVineyards(dir string) error {
 			return err
 		}
 		d.regions[region] = gz(raw)
+		d.features = append(d.features, fc.Features...)
+		d.provenance[region] = fc.ExtraMembers
 	}
 	s.vineyards = d
 	return nil
@@ -99,6 +105,47 @@ func (s *Server) handleUSVineyards(w http.ResponseWriter, r *http.Request) {
 	}
 	http.NotFound(w, r)
 }
+
+// Map requests are viewport-based; region endpoints remain available for downloads.
+func (s *Server) handleUSVineyardViewport(w http.ResponseWriter, r *http.Request) {
+	parts := strings.Split(r.URL.Query().Get("bbox"), ",")
+	if len(parts) != 4 {
+		http.Error(w, "invalid bbox", http.StatusBadRequest)
+		return
+	}
+	var coords [4]float64
+	for i, part := range parts {
+		v, err := strconv.ParseFloat(part, 64)
+		if err != nil || math.IsNaN(v) || math.IsInf(v, 0) {
+			http.Error(w, "invalid bbox", http.StatusBadRequest)
+			return
+		}
+		coords[i] = v
+	}
+	if coords[0] < -180 || coords[2] > 180 || coords[1] < -90 || coords[3] > 90 || coords[0] >= coords[2] || coords[1] >= coords[3] {
+		http.Error(w, "invalid bbox", http.StatusBadRequest)
+		return
+	}
+	if s.vineyards == nil {
+		http.NotFound(w, r)
+		return
+	}
+	bounds := orb.Bound{Min: orb.Point{coords[0], coords[1]}, Max: orb.Point{coords[2], coords[3]}}
+	fc := geojson.NewFeatureCollection()
+	fc.ExtraMembers = geojson.Properties{"sources": s.vineyards.provenance}
+	for _, feature := range s.vineyards.features {
+		if feature.Geometry.Bound().Intersects(bounds) {
+			fc.Append(feature)
+		}
+	}
+	raw, err := json.Marshal(fc)
+	if err != nil {
+		http.Error(w, "geometry encoding failed", http.StatusInternalServerError)
+		return
+	}
+	serveGz(w, r, gz(raw))
+}
+
 func (s *Server) handleUSVineyard(w http.ResponseWriter, r *http.Request) {
 	if s.vineyards != nil {
 		if raw, ok := s.vineyards.entries[r.PathValue("id")]; ok {

@@ -195,7 +195,7 @@ func TestRhoneOverviewOutlines(t *testing.T) {
 	}
 	defer r.Close()
 	x, y := tiles.LonLatToWorld(4.9, 44.2)
-	for z := uint8(8); z <= 11; z++ {
+	for z := uint8(7); z <= 11; z++ {
 		n := float64(uint32(1) << z)
 		data, err := r.Get(z, uint32(x*n), uint32(y*n))
 		if err != nil {

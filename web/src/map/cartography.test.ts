@@ -1,0 +1,44 @@
+import {expect,it} from 'vitest';
+import {CARTOGRAPHY as C} from './cartography';
+import {avaLayers,vineyardLayers,compose,EMPTY_FC,EMPTY_PICK,type Overlays} from './style';
+import {DEFAULT_LAYERS} from './extraLayers';
+import {champagneLayers} from './champagneLayers';
+import {REGIONS} from '../regions';
+it('shares selected boundary semantics between AVAs, Champagne and vineyards',()=>{
+ for(const layer of [avaLayers(REGIONS.sonoma,true,[]).find(l=>l.id==='ava-pick'),vineyardLayers(true,[],'satellite').find(l=>l.id==='vineyard-pick'),champagneLayers(true,[],true).find(l=>l.id==='cp-pick')]){
+  expect(layer?.paint).toMatchObject({'line-color':C.selected,'line-width':C.selectedWidth});
+ }
+});
+it('preserves Burgundy strength and strengthens only Champagne satellite fills',()=>{
+ const overlays:Overlays={origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};
+ const style=compose({version:8,sources:{},layers:[]},'satellite',overlays);
+ const fill=style.layers.find(l=>l.id==='aoc-fill');
+ expect(fill?.type==='fill' && fill.paint?.['fill-opacity']).toContainEqual(['match',['get','g'],3,0.6,2,0.48,1,0.36,0]);
+ expect(champagneLayers(true,[],true).find(l=>l.id==='cp-commune')?.paint).toMatchObject({'fill-opacity':['interpolate',['linear'],['zoom'],8,.52,12,.32,15,.14]});
+ expect(champagneLayers(true,[],false).find(l=>l.id==='cp-commune')?.paint).toMatchObject({'fill-opacity':['interpolate',['linear'],['zoom'],8,.32,12,.18,15,.08]});
+});
+
+import { BURGUNDY_PALETTE } from './cartography';
+import { RHONE_CATEGORIES } from '../rhone';
+import { districts, communeColor, districtFeatures } from '../champagneGuide';
+import { gradeColor } from '../grades';
+import { areaLayers } from './extraLayers';
+it('shares the approved Burgundy hues with legends without changing classification membership',()=>{
+ expect(gradeColor).toEqual({regional:BURGUNDY_PALETTE.straw,village:BURGUNDY_PALETTE.ochre,premier:BURGUNDY_PALETTE.clay,grand:BURGUNDY_PALETTE.wine});
+ expect(Object.values(RHONE_CATEGORIES).map(c=>c.color)).toEqual([BURGUNDY_PALETTE.straw,BURGUNDY_PALETTE.ochre,BURGUNDY_PALETTE.clay,BURGUNDY_PALETTE.wine,BURGUNDY_PALETTE.rose,BURGUNDY_PALETTE.mutedWine]);
+ expect(districts).toHaveLength(7);
+
+ expect(communeColor('unclassified')).toBe('#a6a09a');
+ expect(areaLayers(true,DEFAULT_LAYERS).find(l=>l.id==='rh-fill')?.paint).toMatchObject({'fill-opacity':['interpolate',['linear'],['zoom'],7,.52,11,.48,14,.24,17,.08]});
+});
+
+it('locks the approved original Burgundy palette and its three extensions',()=>{
+ expect(BURGUNDY_PALETTE).toEqual({straw:'#d9c89e',ochre:'#e2a64f',clay:'#c4523e',wine:'#7a1631',bronze:'#aa7a3c',rose:'#d58d76',mutedWine:'#ad667a'});
+});
+
+it('uses the approved Champagne colours in geography and legends, not Burgundy grades',()=>{
+ expect(Object.fromEntries(districts.map(d=>[d.id,d.color]))).toEqual({montagne:'#729dea',marne:'#4fb9c5',blancs:'#b49be6',bar:'#d77daa',sezanne:'#9375cf',vitryat:'#e38d83',montgueux:'#7baabd'});
+ expect(REGIONS.champagne.areaLegend.items.slice(0,7)).toEqual(districts.map(d=>[d.color,d.ko]));
+ for(const locale of ['ko','en'])expect(districtFeatures(locale).features.map(f=>f.properties?.color)).toEqual(districts.map(d=>d.color));
+ expect(gradeColor.grand).toBe('#7a1631');
+});

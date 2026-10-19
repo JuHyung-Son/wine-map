@@ -1,12 +1,12 @@
+import {CARTOGRAPHY as C} from "./cartography";
 import type {Map as MLMap} from 'maplibre-gl';
-import {REGION_LIST, type LegendRow} from '../regions';
+import {AVA_REGIONS, REGION_LIST, type LegendRow} from '../regions';
 import {LITH_COLOR, LITH_LEGEND} from './extraLayers';
 import type {Basemap} from './style';
 
-export interface VisibleLegend {layers:string[]; parentAVA:boolean; childAVA:boolean}
-export const EMPTY_LEGEND:VisibleLegend={layers:[],parentAVA:false,childAVA:false};
+export interface VisibleLegend {layers:string[]; avaRegions:string[]}
+export const EMPTY_LEGEND:VisibleLegend={layers:[],avaRegions:[]};
 const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.pointLegendLayers??[])])), 'vineyard-fill','vineyard-line','geol-fill'];
-const PARENTS=new Set(REGION_LIST.flatMap(r=>r.parentAVA?[r.parentAVA]:[]));
 
 export function readVisibleLegend(map:MLMap):VisibleLegend {
  const ids=VECTOR_LAYERS.filter(id=>map.getLayer(id));
@@ -19,7 +19,7 @@ export function readVisibleLegend(map:MLMap):VisibleLegend {
   if(b.getWest()<e && b.getEast()>w && b.getSouth()<n && b.getNorth()>s) layers.add(id);
  }
  const avas=features.filter(f=>f.layer.id==='ava-fill'||f.layer.id==='ava-outline');
- return {layers:[...layers].sort(),parentAVA:avas.some(f=>PARENTS.has(f.properties.id)),childAVA:avas.some(f=>!PARENTS.has(f.properties.id))};
+ return {layers:[...layers].sort(),avaRegions:[...new Set(avas.map(f=>String(f.properties.region)))].sort()};
 }
 
 export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisItems:Record<string,[string,string][]>):LegendRow[] {
@@ -32,12 +32,10 @@ export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisI
  }
  if(analysis) rows.push({name:analysis==='slope'?'경사':'향',title:analysis==='slope'?'경사':'향',items:analysisItems[analysis]});
  if(has(['ava-fill','ava-outline'])) {
-  const items:[string,string][]=[];
-  if(visible.parentAVA) items.push([base==='satellite'?'#ffc857':'#986000','전체 AVA']);
-  if(visible.childAVA) items.push([base==='satellite'?'#55e6ff':'#006d88','하위·중첩 AVA']);
-  rows.push({name:'AVA',title:'AVA 구역',items,note:'색상은 품질 등급을 뜻하지 않습니다.'});
+  const items:[string,string][] = AVA_REGIONS.filter(r=>visible.avaRegions.includes(r.id)).map(r=>[r.avaColor!,r.name]);
+  if(items.length) rows.push({name:'AVA',title:'AVA 구역',items,note:'색상은 지역 구분이며 품질 등급이 아닙니다. 공동 AVA는 대표 지역색으로 표시합니다.'});
  }
- if(has(['vineyard-fill','vineyard-line'])) rows.push({name:'포도밭',title:'포도밭',items:[[base==='satellite'?'#ffe2a0':'#806020','포도밭 · 재배 등록 구역']],note:'포도밭은 수록된 구역만 표시합니다. 소유 경계가 아닙니다.'});
+ if(has(['vineyard-fill','vineyard-line'])) rows.push({name:'포도밭',title:'포도밭',items:[[base==='satellite'?C.parcel:C.ink,'포도밭 · 재배 등록 구역']],note:'포도밭은 수록된 구역만 표시합니다. 소유 경계가 아닙니다.'});
  if(has(['geol-fill'])) rows.push({name:'토양',title:'토양',items:LITH_LEGEND.map(([k,l])=>[LITH_COLOR[k],l])});
  return rows;
 }
