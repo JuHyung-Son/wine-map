@@ -1,4 +1,3 @@
-import { MapCatalog } from "./components/MapCatalog";
 import {EMPTY_LEGEND, visibleLegendRows, type VisibleLegend} from "./map/legend";
 import { Filming, waitForFilmMap } from "./components/Filming";
 import { setLocale } from "./locale";
@@ -329,7 +328,7 @@ export function App() {
   // the panel covers the left of the map on wide screens, the bottom on narrow ones
   const profileShown = drawing || !!line;
   const inset = {
-    ...(narrow ? (panelOpen ? { bottom: Math.round(window.innerHeight * 0.45) } : {}) : { left: (window.innerWidth > 900 ? 280 : 0) + (panelOpen ? PANEL_WIDTH : 0) }),
+    ...(panelOpen ? (narrow ? { bottom: Math.round(window.innerHeight * 0.45) } : { left: PANEL_WIDTH }) : {}),
     // the profile card covers the bottom of the map
     ...(profileShown && !narrow ? { bottom: 250 } : {}),
     // the tour / history card covers the bottom centre
@@ -831,7 +830,6 @@ export function App() {
       </Suspense>
 
       <div className="top-left">
-        {!narrow && <a className="explore-brand" href="/"><img src="/brand/winegis-mark.png" width="28" height="28" alt="" />WineGIS</a>}
         <SearchBox
           current={selected?.name ?? extraName}
           onPickId={(id) => { entryPoint.current = "search"; pickId(id); }}
@@ -842,7 +840,7 @@ export function App() {
             clearExtra();
           }}
         />
-        {text(index && (
+        {text((narrow || (!selected && !feat)) && index && (
           <RegionNavigation narrow={narrow} name={cfg.name}>
           <nav className="region-chips" aria-label={translate("지역 바로가기")}>
             {text(switchable.length > 1 && (
@@ -904,9 +902,6 @@ export function App() {
           </nav>
           </RegionNavigation>
         ))}
-        {!narrow && !cfg.parcelExplorer && <MapCatalog key={cfg.id} name={cfg.name} groups={appellationGroups} selected={selectedId ?? feat?.id ?? null} onPick={id=>{
-          if(cfg.appellationKind==='climat')pickId(id);else openFeature(cfg.appellationKind,id,true);
-        }} />}
       </div>
 
       {text(selected && isVillage(selected) && !villageDetail && (
