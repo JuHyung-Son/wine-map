@@ -139,7 +139,7 @@ export function Coach({ onClose }: Props) {
   }, [finish, i, last]);
 
   return (
-    <div className="coach" role="presentation">
+    <div className="coach" role="presentation" onClick={e=>{if(!tip.current?.contains(e.target as Node))finish();}}>
       {text(rect ? (
         <div className="coach-hole" style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h }} aria-hidden />
       ) : (

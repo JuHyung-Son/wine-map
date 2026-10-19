@@ -1,3 +1,4 @@
+import {readVisibleLegend, type VisibleLegend} from "./legend";
 import { track } from "../analytics";
 import type { Camera } from "../library";
 import type { ParcelViewport } from "../champagne";
@@ -13,7 +14,7 @@ import type { Entry } from "../api";
 import {
   compose,
   HANGUL_FONTS,
-  MAX_BOUNDS,
+  MAX_BOUNDS, usgsStyle,
   NO_SELECTION,
   PLAN_STYLE_URL,
   satelliteStyle,
@@ -41,14 +42,21 @@ export interface Inset {
 }
 
 /** "producer" and "wine" belong to the region of their data, not of the kind */
-export type FeatureKind = "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wine" | "parcel" | "commune" | "district";
+export type FeatureKind = "vineyard" | "ava" | "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wine" | "parcel" | "commune" | "district";
 
 interface Props {
+  filming?: boolean;
+  sceneVersion?: number;
+  sceneReload?: number;
+  onStyleBusy?: (busy:boolean) => void;
   initialCamera?: Camera;
+  initialTerrain?: boolean;
   onReady: (map: MLMap | null) => void;
   champagne?: ChampagneMapData;
   onViewport?: (view: ParcelViewport) => void;
+  onLegend?: (legend:VisibleLegend) => void;
   basemap: Basemap;
+  config: RegionConfig;
   terrain: boolean;
   terrainAvailable: boolean;
   /** no elevation grid for the region: 3D is a flat tilt that keeps the heading */
@@ -81,6 +89,8 @@ interface Props {
   onDrawClick: (p: [number, number]) => void;
   onDrawMove: (p: [number, number]) => void;
   onToggleDraw: () => void;
+  onExport: () => void;
+  onScene: () => void;
 }
 
 /** Elevation-profile tool button (Google Earth's ruler, simplified). */
@@ -178,6 +188,7 @@ export function MapView(props: Props) {
   const overlays = (): Overlays => ({
     origin: location.origin,
     champagne: state.current.champagne,
+    config: state.current.config,
     selected: state.current.selected,
     terrain: state.current.terrain,
     regions: state.current.regions,
@@ -195,7 +206,7 @@ export function MapView(props: Props) {
     if (!container.current) return;
     const map = new maplibregl.Map({
       container: container.current,
-      style: basemap === "satellite" ? compose(satelliteStyle(), "satellite", overlays()) : {version:8,sources:{},layers:[]},
+      style: props.config.basemapProvider === "usgs" ? compose(usgsStyle(basemap), basemap, overlays()) : basemap === "satellite" ? compose(satelliteStyle(), "satellite", overlays()) : {version:8,sources:{},layers:[]},
       center: [4.86, 47.12],
       zoom: 9.3,
       ...props.initialCamera,
@@ -224,7 +235,8 @@ export function MapView(props: Props) {
       (window as unknown as { __map: MLMap }).__map = map;
     }
     // bottom-right stack, Google-style: attribution, scale, zoom/compass, 3D
-    map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '<a href="https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd" target="_blank" rel="noopener noreferrer">IGN LiDAR HD · Licence Ouverte 2.0</a>' }), "bottom-right");
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+
     // On phones the expanded credits cover the layer tile; start them
     // folded behind the (i) button.
     if (window.matchMedia("(max-width: 720px)").matches) {
@@ -244,6 +256,31 @@ export function MapView(props: Props) {
     const pc = new ProfileControl(() => state.current.onToggleDraw());
     map.addControl(pc, "bottom-right");
     profileCtl.current = pc;
+    const exportControl = document.createElement("div");
+    exportControl.className = "maplibregl-ctrl maplibregl-ctrl-group export-ctrl";
+    const exportButton = document.createElement("button");
+    exportButton.type = "button";
+    exportButton.className = "maplibregl-ctrl-export";
+    exportButton.title = translate("이미지 내보내기");
+    exportButton.setAttribute("aria-label", exportButton.title);
+    exportButton.setAttribute("aria-haspopup", "dialog");
+    exportButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="7.5" r="1.5" fill="currentColor"/><path d="m3 15 5-5 3 3 3-4 4 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    exportButton.addEventListener("click", () => state.current.onExport());
+    exportControl.append(exportButton);
+    map.addControl({ onAdd: () => exportControl, onRemove: () => exportControl.remove() }, "bottom-right");
+    const sceneControl = document.createElement("div");
+    sceneControl.className = "maplibregl-ctrl maplibregl-ctrl-group scene-ctrl";
+    const sceneButton = document.createElement("button");
+    sceneButton.type = "button";
+    sceneButton.className = "maplibregl-ctrl-scene";
+    sceneButton.title = translate("장면 저장·공유");
+    sceneButton.setAttribute("aria-label", sceneButton.title);
+    sceneButton.setAttribute("aria-haspopup", "dialog");
+    sceneButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4M8.5 13.5l7 4"/></svg>';
+    sceneButton.addEventListener("click", () => state.current.onScene());
+    sceneControl.append(sceneButton);
+    map.addControl({ onAdd: () => sceneControl, onRemove: () => sceneControl.remove() }, "bottom-right");
+
 
     const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 14, className: "hover-popup" });
     let hovered: string | null = null;
@@ -254,7 +291,7 @@ export function MapView(props: Props) {
     // château over lieu-dit over appellation; a lieu-dit named like an INAO
     // climat selects the climat
     const pickHit = (point: maplibregl.PointLike): Hit | null => {
-      const layers = ["cp-lieu-label", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill"].filter(shown);
+      const layers = ["vineyard-fill", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill"].filter(shown);
       if (!layers.length) return null;
       const feats = map.queryRenderedFeatures(point, { layers });
       const top = (layer: string) => {
@@ -285,6 +322,10 @@ export function MapView(props: Props) {
       if (rld) return {kind:"rh", id:rld.properties.id as string, name: `${rld.properties.n as string} · 리외디`};
       const rh = top("rh-fill");
       if (rh) { const id = rh.properties.id as string; return { kind: "rh", id, name: state.current.names.get(id) ?? id }; }
+      const vineyard = top("vineyard-fill");
+      if (vineyard) return {kind:"vineyard",id:vineyard.properties.id as string,name:(vineyard.properties.name as string) || translate("포도밭 구역")};
+      const ava = top("ava-fill");
+      if (ava) return {kind:"ava",id:ava.properties.id as string,name:ava.properties.name as string};
       const bx = top("bx-fill");
       if (bx) {
         const id = bx.properties.id as string;
@@ -314,6 +355,7 @@ export function MapView(props: Props) {
 
     let frame = 0;
     map.on("mousemove", (e) => {
+      if(state.current.filming){popup.remove();return;}
       // coalesce to one pick per frame; queryRenderedFeatures is not free
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
@@ -327,6 +369,7 @@ export function MapView(props: Props) {
         const h = pickHit(e.point);
         map.getCanvas().style.cursor = h ? "pointer" : "";
         setHover(h?.kind === "climat" ? h.id : null);
+        if (map.getLayer("ava-hover")) map.setFilter("ava-hover",idsFilter(h?.kind === "ava" ? [h.id] : []));
         const text = [h?.name, soilAt(e.point)].filter(Boolean).join("\n");
         if (text) popup.setLngLat(e.lngLat).setText(translate(text)).addTo(map);
         else popup.remove();
@@ -336,8 +379,10 @@ export function MapView(props: Props) {
       cancelAnimationFrame(frame);
       popup.remove();
       setHover(null);
+      if (map.getLayer("ava-hover")) map.setFilter("ava-hover",idsFilter([]));
     });
     map.on("click", (e) => {
+      if(state.current.filming)return;
       if (state.current.drawing) state.current.onDrawClick([e.lngLat.lng, e.lngLat.lat]);
       else {
         const h = pickHit(e.point);
@@ -360,34 +405,44 @@ export function MapView(props: Props) {
   }, []);
 
   // Switch basemap, keeping overlays, selection and terrain.
-  const appliedBase = useRef<Basemap>("satellite");
+  const appliedReload = useRef(props.sceneReload);
+  const appliedBase = useRef(props.config.basemapProvider === "usgs" || basemap === "satellite" ? `${basemap}:${props.config.id}` : "");
   useEffect(() => {
-    if (basemap === appliedBase.current) return;
-    appliedBase.current = basemap;
+    const key = `${basemap}:${props.config.id}`;
+    if (key === appliedBase.current && props.sceneReload === appliedReload.current) { props.onStyleBusy?.(false); return; }
     let cancelled = false;
-    baseStyle(basemap).then((s) => {
+    props.onStyleBusy?.(true);
+    (props.config.basemapProvider === "usgs" ? Promise.resolve(usgsStyle(basemap)) : baseStyle(basemap)).then((s) => {
       if (cancelled || !mapRef.current) return;
       resetHover.current();
       mapRef.current.setStyle(compose(s, basemap, overlays()));
+      appliedBase.current = key;
+      appliedReload.current = props.sceneReload;
+      state.current.onStyleBusy?.(false);
       // a rebuilt source drops feature-state: put the selection fill back
       const map = mapRef.current;
       map.once("idle", () => {
         setFillState(map, "selected", null, state.current.selected);
         selFill.current = state.current.selected;
       });
+    }).catch((error: unknown) => {
+      if(cancelled)return;
+      appliedBase.current="";
+      state.current.onStyleBusy?.(false);
+      mapRef.current?.fire("error", {error:error instanceof Error ? error : new Error("style")});
     });
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [basemap]);
+  }, [basemap, props.config.id, props.sceneVersion, props.sceneReload]);
 
   // MapLibre owns these DOM controls; update their labels without recreating
   // the map or moving the camera when the language changes.
   useEffect(() => {
     terrainCtl.current?.set(terrain);
     profileCtl.current?.set(drawing);
-    const labels: [string, string][] = [["zoom-in", "확대"], ["zoom-out", "축소"], ["compass", "북쪽으로"], ["attrib-button", "데이터 출처"]];
+    const labels: [string, string][] = [["scene", "장면 저장·공유"], ["export", "이미지 내보내기"], ["zoom-in", "확대"], ["zoom-out", "축소"], ["compass", "북쪽으로"], ["attrib-button", "데이터 출처"]];
     for (const [cls, label] of labels) {
       const button = container.current?.querySelector<HTMLButtonElement>(`.maplibregl-ctrl-${cls}`);
       if (button) { button.title = translate(label); button.setAttribute("aria-label", translate(label)); }
@@ -397,7 +452,7 @@ export function MapView(props: Props) {
 
   // 3D terrain on/off with a camera move that shows the slopes.
   const appliedTerrain = useRef(false);
-  const initialTilt = useRef(props.terrain ? props.initialCamera : undefined);
+  const initialTilt = useRef(props.initialTerrain ? props.initialCamera : undefined);
   useEffect(() => {
     const map = mapRef.current;
     if (!map || terrain === appliedTerrain.current) return;
@@ -408,6 +463,7 @@ export function MapView(props: Props) {
       map.setTerrain(on ? { source: "terrain", exaggeration: TERRAIN_EXAGGERATION } : null);
       // Regions without an elevation grid keep a flat tilt;
       // keep their heading, the Côte d'Or view faces the slopes
+      if (state.current.filming) return;
       const restored = initialTilt.current;
       initialTilt.current = undefined;
       const cam = restored ?? (on ? (state.current.flatTilt ? { pitch: VIEW_3D.pitch } : VIEW_3D) : { pitch: 0, bearing: 0 });
@@ -453,6 +509,18 @@ export function MapView(props: Props) {
     map.on("resize",update);
     return ()=>{map.off("moveend",update);map.off("resize",update);};
   },[props.onViewport]);
+
+  useEffect(() => {
+    const map=mapRef.current;
+    if(!map || !props.onLegend) return;
+    const update=()=>{if(map.getStyle()) props.onLegend?.(readVisibleLegend(map));};
+    // Unavailable background tiles must not delay legends for loaded overlays.
+    let pending:ReturnType<typeof setTimeout> | undefined;
+    const schedule=()=>{if(pending===undefined) pending=setTimeout(()=>{pending=undefined;update();},100);};
+    map.on("idle",update); map.on("moveend",update); map.on("sourcedata",schedule);
+    update();
+    return ()=>{map.off("idle",update);map.off("moveend",update);map.off("sourcedata",schedule);clearTimeout(pending);};
+  },[props.onLegend]);
 
   // Load the forest automatically in supported regions while 3D terrain is active.
   useEffect(() => {
@@ -524,6 +592,8 @@ export function MapView(props: Props) {
       if (map.getLayer("cp-pick")) map.setFilter("cp-pick", idsFilter(p.champagne ?? []));
       for (const id of ["ld-pick", "ld-pick-fill"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.lieuxdits));
       for (const id of ["rh-pick", "rh-ld-pick"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.rhone));
+      if (map.getLayer("vineyard-pick")) map.setFilter("vineyard-pick",["all",["!=",["geometry-type"],"Point"],["in",["get","id"],["literal",p.vineyard ?? []]]]);
+      if (map.getLayer("ava-pick")) map.setFilter("ava-pick", idsFilter(p.ava));
       if (map.getLayer("bx-pick")) map.setFilter("bx-pick", idsFilter(p.bordeaux));
       if (map.getLayer("climat-pick")) map.setFilter("climat-pick", idsFilter(p.climats));
       (map.getSource("pick") as maplibregl.GeoJSONSource | undefined)?.setData(p.point);

@@ -1,0 +1,2740 @@
+[
+  {
+    "id": "named-cix",
+    "name": "CIX",
+    "region": "sonoma",
+    "producer": "Aubert",
+    "source": "official",
+    "source_url": "https://www.aubertwines.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "오베르",
+      "Aubert Wines"
+    ]
+  },
+  {
+    "id": "named-eastside",
+    "name": "Eastside",
+    "region": "sonoma",
+    "producer": "Aubert",
+    "source": "official",
+    "source_url": "https://www.aubertwines.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [
+      "오베르",
+      "Aubert Wines"
+    ]
+  },
+  {
+    "id": "named-hudson",
+    "name": "Hudson",
+    "region": "napa",
+    "producer": "Aubert",
+    "source": "official",
+    "source_url": "https://www.aubertwines.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Carneros",
+    "aliases": [
+      "오베르",
+      "Aubert Wines",
+      "Kistler",
+      "키슬러"
+    ],
+    "additional_sources": [
+      "https://kistlervineyards.com/press/"
+    ]
+  },
+  {
+    "id": "named-larry-hyde-sons",
+    "name": "Larry Hyde & Sons",
+    "region": "napa",
+    "producer": "Aubert",
+    "source": "official",
+    "source_url": "https://www.aubertwines.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Carneros",
+    "aliases": [
+      "오베르",
+      "Aubert Wines",
+      "Kistler",
+      "키슬러"
+    ],
+    "additional_sources": [
+      "https://kistlervineyards.com/press/"
+    ]
+  },
+  {
+    "id": "named-lauren",
+    "name": "Lauren",
+    "region": "sonoma",
+    "producer": "Aubert",
+    "source": "official",
+    "source_url": "https://www.aubertwines.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Forestville",
+    "aliases": [
+      "오베르",
+      "Aubert Wines"
+    ]
+  },
+  {
+    "id": "named-park-avenue",
+    "name": "Park Avenue",
+    "region": "sonoma",
+    "producer": "Aubert",
+    "source": "official",
+    "source_url": "https://www.aubertwines.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "오베르",
+      "Aubert Wines"
+    ]
+  },
+  {
+    "id": "named-powder-house",
+    "name": "Powder House",
+    "region": "sonoma",
+    "producer": "Aubert",
+    "source": "official",
+    "source_url": "https://www.aubertwines.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Forestville",
+    "aliases": [
+      "오베르",
+      "Aubert Wines"
+    ]
+  },
+  {
+    "id": "named-sugar-shack",
+    "name": "Sugar Shack",
+    "region": "napa",
+    "producer": "Aubert",
+    "source": "official",
+    "source_url": "https://www.aubertwines.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Rutherford",
+    "aliases": [
+      "오베르",
+      "Aubert Wines"
+    ]
+  },
+  {
+    "id": "named-uv",
+    "name": "UV",
+    "region": "sonoma",
+    "producer": "Aubert",
+    "source": "official",
+    "source_url": "https://www.aubertwines.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "오베르",
+      "Aubert Wines"
+    ]
+  },
+  {
+    "id": "named-uv-sl",
+    "name": "UV-SL",
+    "region": "sonoma",
+    "producer": "Aubert",
+    "source": "official",
+    "source_url": "https://www.aubertwines.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Sonoma Coast",
+    "aliases": [
+      "오베르",
+      "Aubert Wines"
+    ]
+  },
+  {
+    "id": "named-beckstoffer-to-kalon",
+    "name": "Beckstoffer To Kalon",
+    "region": "napa",
+    "producer": "Beckstoffer Vineyards",
+    "source": "official",
+    "source_url": "https://beckstoffervineyards.com/vineyard/heritage/dr-crane/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "벡스토퍼",
+      "To Kalon"
+    ]
+  },
+  {
+    "id": "named-beckstoffer-dr-crane",
+    "name": "Beckstoffer Dr. Crane",
+    "region": "napa",
+    "producer": "Beckstoffer Vineyards",
+    "source": "official",
+    "source_url": "https://beckstoffervineyards.com/vineyard/heritage/dr-crane/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "벡스토퍼",
+      "Dr. Crane"
+    ]
+  },
+  {
+    "id": "named-beckstoffer-bourn",
+    "name": "Beckstoffer Bourn",
+    "region": "napa",
+    "producer": "Beckstoffer Vineyards",
+    "source": "official",
+    "source_url": "https://beckstoffervineyards.com/vineyard/heritage/dr-crane/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "벡스토퍼",
+      "Bourn"
+    ]
+  },
+  {
+    "id": "named-beckstoffer-las-piedras",
+    "name": "Beckstoffer Las Piedras",
+    "region": "napa",
+    "producer": "Beckstoffer Vineyards",
+    "source": "official",
+    "source_url": "https://beckstoffervineyards.com/vineyard/heritage/dr-crane/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "벡스토퍼",
+      "Las Piedras"
+    ]
+  },
+  {
+    "id": "named-beckstoffer-georges-iii",
+    "name": "Beckstoffer Georges III",
+    "region": "napa",
+    "producer": "Beckstoffer Vineyards",
+    "source": "official",
+    "source_url": "https://beckstoffervineyards.com/vineyard/heritage/dr-crane/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "벡스토퍼",
+      "Georges III"
+    ]
+  },
+  {
+    "id": "named-beckstoffer-missouri-hopper",
+    "name": "Beckstoffer Missouri Hopper",
+    "region": "napa",
+    "producer": "Beckstoffer Vineyards",
+    "source": "official",
+    "source_url": "https://beckstoffervineyards.com/vineyard/heritage/dr-crane/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "벡스토퍼",
+      "Missouri Hopper"
+    ]
+  },
+  {
+    "id": "named-marthas-vineyard",
+    "name": "Martha’s Vineyard",
+    "region": "napa",
+    "producer": "Heitz Cellar",
+    "source": "official",
+    "source_url": "https://heitzcellar.com/holiday2025/",
+    "accessed": "2026-10-19",
+    "area": "Oakville",
+    "aliases": [
+      "하이츠"
+    ]
+  },
+  {
+    "id": "named-trailside-vineyard",
+    "name": "Trailside Vineyard",
+    "region": "napa",
+    "producer": "Heitz Cellar",
+    "source": "official",
+    "source_url": "https://heitzcellar.com/holiday2025/",
+    "accessed": "2026-10-19",
+    "area": "Rutherford",
+    "aliases": [
+      "하이츠"
+    ]
+  },
+  {
+    "id": "named-linda-falls-vineyard",
+    "name": "Linda Falls Vineyard",
+    "region": "napa",
+    "producer": "Heitz Cellar",
+    "source": "official",
+    "source_url": "https://heitzcellar.com/holiday2025/",
+    "accessed": "2026-10-19",
+    "area": "Howell Mountain",
+    "aliases": [
+      "하이츠"
+    ]
+  },
+  {
+    "id": "named-quartz-creek-vineyard",
+    "name": "Quartz Creek Vineyard",
+    "region": "napa",
+    "producer": "Heitz Cellar",
+    "source": "official",
+    "source_url": "https://heitzcellar.com/holiday2025/",
+    "accessed": "2026-10-19",
+    "area": "Oak Knoll",
+    "aliases": [
+      "하이츠"
+    ]
+  },
+  {
+    "id": "named-bracken-vineyard",
+    "name": "Bracken Vineyard",
+    "region": "willamette",
+    "producer": "Walter Scott Wines",
+    "source": "official",
+    "source_url": "https://www.walterscottwines.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "월터 스콧"
+    ]
+  },
+  {
+    "id": "named-hyland-vineyard",
+    "name": "Hyland Vineyard",
+    "region": "willamette",
+    "producer": "Walter Scott Wines",
+    "source": "official",
+    "source_url": "https://www.walterscottwines.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "McMinnville",
+    "aliases": [
+      "월터 스콧",
+      "Penner-Ash",
+      "페너 애쉬"
+    ],
+    "additional_sources": [
+      "https://www.pennerash.com/vineyards.html"
+    ]
+  },
+  {
+    "id": "named-sequitur-vineyard",
+    "name": "Sequitur Vineyard",
+    "region": "willamette",
+    "producer": "Walter Scott Wines",
+    "source": "official",
+    "source_url": "https://www.walterscottwines.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Ribbon Ridge",
+    "aliases": [
+      "월터 스콧"
+    ]
+  },
+  {
+    "id": "named-witness-tree-vineyard",
+    "name": "Witness Tree Vineyard",
+    "region": "willamette",
+    "producer": "Walter Scott Wines",
+    "source": "official",
+    "source_url": "https://www.walterscottwines.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "월터 스콧"
+    ]
+  },
+  {
+    "id": "named-fir-crest-vineyard",
+    "name": "Fir Crest Vineyard",
+    "region": "willamette",
+    "producer": "Walter Scott Wines",
+    "source": "official",
+    "source_url": "https://www.walterscottwines.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Yamhill-Carlton",
+    "aliases": [
+      "월터 스콧"
+    ],
+    "note": "얌힐-칼튼 남서쪽 해안 산기슭의 밭입니다. 오래된 퇴적암 토양과 남동향 사면에서 피노 누아를 재배합니다.",
+    "additional_sources": [
+      "https://goodfellowfamilycellars.com/vineyards"
+    ],
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-justice-vineyard",
+    "name": "Justice Vineyard",
+    "region": "willamette",
+    "producer": "Walter Scott Wines",
+    "source": "official",
+    "source_url": "https://www.walterscottwines.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "월터 스콧"
+    ]
+  },
+  {
+    "id": "named-sojeau-vineyard",
+    "name": "Sojeau Vineyard",
+    "region": "willamette",
+    "producer": "Walter Scott Wines",
+    "source": "official",
+    "source_url": "https://www.walterscottwines.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "월터 스콧"
+    ]
+  },
+  {
+    "id": "named-x-novo-vineyard",
+    "name": "X Novo Vineyard",
+    "region": "willamette",
+    "producer": "Walter Scott Wines",
+    "source": "official",
+    "source_url": "https://www.walterscottwines.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "월터 스콧"
+    ]
+  },
+  {
+    "id": "named-freedom-hill-vineyard",
+    "name": "Freedom Hill Vineyard",
+    "region": "willamette",
+    "producer": "Walter Scott Wines",
+    "source": "official",
+    "source_url": "https://www.walterscottwines.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Mt. Pisgah",
+    "aliases": [
+      "월터 스콧",
+      "Ken Wright Cellars"
+    ],
+    "additional_sources": [
+      "https://kenwrightcellars.com/trade/"
+    ]
+  },
+  {
+    "id": "named-koosah-vineyard",
+    "name": "Koosah Vineyard",
+    "region": "willamette",
+    "producer": "Walter Scott Wines",
+    "source": "official",
+    "source_url": "https://www.walterscottwines.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "월터 스콧"
+    ]
+  },
+  {
+    "id": "named-temperance-hill-vineyard",
+    "name": "Temperance Hill Vineyard",
+    "region": "willamette",
+    "producer": "Walter Scott Wines",
+    "source": "official",
+    "source_url": "https://www.walterscottwines.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "월터 스콧",
+      "Goodfellow Family Cellars"
+    ],
+    "additional_sources": [
+      "https://goodfellowfamilycellars.com/vintages/2024/8/13/2022",
+      "https://goodfellowfamilycellars.com/vineyards"
+    ],
+    "note": "에올라-아미티 힐스의 화산성 토양에 자리한 밭으로 1981년에 처음 식재했습니다. 굿펠로의 피노 누아는 1993년에 심은 동향 사면 구역에서 나옵니다.",
+    "planted": "1981",
+    "grapes": [
+      "Pinot Noir",
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-bergstrom-vineyard",
+    "name": "Bergström Vineyard",
+    "region": "willamette",
+    "producer": "Bergström Wines",
+    "source": "official",
+    "source_url": "https://bergstromwines.com/place/",
+    "accessed": "2026-10-19",
+    "area": "Dundee Hills",
+    "aliases": [
+      "베르그스트롬"
+    ],
+    "planted": "1999"
+  },
+  {
+    "id": "named-winery-block",
+    "name": "Winery Block",
+    "region": "willamette",
+    "producer": "Bergström Wines",
+    "source": "official",
+    "source_url": "https://bergstromwines.com/place/",
+    "accessed": "2026-10-19",
+    "area": "Chehalem Mountains",
+    "aliases": [
+      "베르그스트롬"
+    ],
+    "planted": "2002"
+  },
+  {
+    "id": "named-la-spirale-vineyard",
+    "name": "La Spirale Vineyard",
+    "region": "willamette",
+    "producer": "Bergström Wines",
+    "source": "official",
+    "source_url": "https://bergstromwines.com/place/",
+    "accessed": "2026-10-19",
+    "area": "Ribbon Ridge",
+    "aliases": [
+      "베르그스트롬"
+    ],
+    "planted": "2005"
+  },
+  {
+    "id": "named-le-pre-du-col-vineyard",
+    "name": "Le Pré du Col Vineyard",
+    "region": "willamette",
+    "producer": "Bergström Wines",
+    "source": "official",
+    "source_url": "https://bergstromwines.com/place/",
+    "accessed": "2026-10-19",
+    "area": "Ribbon Ridge",
+    "aliases": [
+      "베르그스트롬"
+    ],
+    "planted": "2006"
+  },
+  {
+    "id": "named-silice-vineyard",
+    "name": "Silice Vineyard",
+    "region": "willamette",
+    "producer": "Bergström Wines",
+    "source": "official",
+    "source_url": "https://bergstromwines.com/place/",
+    "accessed": "2026-10-19",
+    "area": "Chehalem Mountains",
+    "aliases": [
+      "베르그스트롬"
+    ],
+    "planted": "2001"
+  },
+  {
+    "id": "named-beaux-freres-vineyard",
+    "name": "Beaux Frères Vineyard",
+    "region": "willamette",
+    "producer": "Beaux Frères",
+    "source": "official",
+    "source_url": "https://beauxfreres.com/the-land/",
+    "accessed": "2026-10-19",
+    "area": "Ribbon Ridge",
+    "aliases": [
+      "보 프레르"
+    ]
+  },
+  {
+    "id": "named-upper-terrace-vineyard",
+    "name": "Upper Terrace Vineyard",
+    "region": "willamette",
+    "producer": "Beaux Frères",
+    "source": "official",
+    "source_url": "https://beauxfreres.com/the-land/",
+    "accessed": "2026-10-19",
+    "area": "Ribbon Ridge",
+    "aliases": [
+      "보 프레르"
+    ]
+  },
+  {
+    "id": "named-shea-vineyard",
+    "name": "Shea Vineyard",
+    "region": "willamette",
+    "producer": "Penner-Ash Wine Cellars",
+    "source": "official",
+    "source_url": "https://www.pennerash.com/vineyards.html",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "페너 애쉬",
+      "Ken Wright Cellars"
+    ],
+    "geometry_ids": [
+      "osm-way-33236860",
+      "osm-way-33236921"
+    ],
+    "additional_sources": [
+      "https://kenwrightcellars.com/trade/"
+    ]
+  },
+  {
+    "id": "named-ridgecrest-vineyard",
+    "name": "Ridgecrest Vineyard",
+    "region": "willamette",
+    "producer": "Penner-Ash Wine Cellars",
+    "source": "official",
+    "source_url": "https://www.pennerash.com/vineyards.html",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "페너 애쉬"
+    ]
+  },
+  {
+    "id": "named-brambill-hill-vineyard",
+    "name": "Brambill Hill Vineyard",
+    "region": "willamette",
+    "producer": "Penner-Ash Wine Cellars",
+    "source": "official",
+    "source_url": "https://www.pennerash.com/vineyards.html",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "페너 애쉬"
+    ]
+  },
+  {
+    "id": "named-elevee-vineyard",
+    "name": "Élevée Vineyard",
+    "region": "willamette",
+    "producer": "Penner-Ash Wine Cellars",
+    "source": "official",
+    "source_url": "https://www.pennerash.com/vineyards.html",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "페너 애쉬"
+    ]
+  },
+  {
+    "id": "named-bella-vida-vineyard",
+    "name": "Bella Vida Vineyard",
+    "region": "willamette",
+    "producer": "Penner-Ash Wine Cellars",
+    "source": "official",
+    "source_url": "https://www.pennerash.com/vineyards.html",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "페너 애쉬"
+    ]
+  },
+  {
+    "id": "named-knudsen-vineyard",
+    "name": "Knudsen Vineyard",
+    "region": "willamette",
+    "producer": "Penner-Ash Wine Cellars",
+    "source": "official",
+    "source_url": "https://www.pennerash.com/vineyards.html",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "페너 애쉬"
+    ]
+  },
+  {
+    "id": "named-aegrina-vineyard",
+    "name": "Aegrina Vineyard",
+    "region": "willamette",
+    "producer": "Penner-Ash Wine Cellars",
+    "source": "official",
+    "source_url": "https://www.pennerash.com/vineyards.html",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "페너 애쉬"
+    ]
+  },
+  {
+    "id": "named-palmer-creek-vineyard",
+    "name": "Palmer Creek Vineyard",
+    "region": "willamette",
+    "producer": "Penner-Ash Wine Cellars",
+    "source": "official",
+    "source_url": "https://www.pennerash.com/vineyards.html",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "페너 애쉬"
+    ]
+  },
+  {
+    "id": "named-zena-crown-vineyard",
+    "name": "Zena Crown Vineyard",
+    "region": "willamette",
+    "producer": "Penner-Ash Wine Cellars",
+    "source": "official",
+    "source_url": "https://www.pennerash.com/vineyards.html",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "페너 애쉬"
+    ]
+  },
+  {
+    "id": "named-elk-cove-winery-estate",
+    "name": "Elk Cove Winery Estate",
+    "region": "willamette",
+    "producer": "Elk Cove Vineyards",
+    "source": "official",
+    "source_url": "https://elkcove.com/our-vineyards/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "엘크 코브"
+    ]
+  },
+  {
+    "id": "named-clay-court",
+    "name": "Clay Court",
+    "region": "willamette",
+    "producer": "Elk Cove Vineyards",
+    "source": "official",
+    "source_url": "https://elkcove.com/our-vineyards/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "엘크 코브"
+    ],
+    "geometry_ids": [
+      "osm-relation-20201487"
+    ]
+  },
+  {
+    "id": "named-five-mountain",
+    "name": "Five Mountain",
+    "region": "willamette",
+    "producer": "Elk Cove Vineyards",
+    "source": "official",
+    "source_url": "https://elkcove.com/our-vineyards/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "엘크 코브"
+    ],
+    "geometry_ids": [
+      "osm-relation-20201452"
+    ]
+  },
+  {
+    "id": "named-mount-richmond",
+    "name": "Mount Richmond",
+    "region": "willamette",
+    "producer": "Elk Cove Vineyards",
+    "source": "official",
+    "source_url": "https://elkcove.com/our-vineyards/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "엘크 코브"
+    ],
+    "geometry_ids": [
+      "osm-way-753135246",
+      "osm-way-753135247",
+      "osm-way-753135248",
+      "osm-way-753135249",
+      "osm-way-753135250",
+      "osm-way-753135251",
+      "osm-way-753135252"
+    ]
+  },
+  {
+    "id": "named-goodrich",
+    "name": "Goodrich",
+    "region": "willamette",
+    "producer": "Elk Cove Vineyards",
+    "source": "official",
+    "source_url": "https://elkcove.com/our-vineyards/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "엘크 코브"
+    ]
+  },
+  {
+    "id": "named-windhill",
+    "name": "Windhill",
+    "region": "willamette",
+    "producer": "Elk Cove Vineyards",
+    "source": "official",
+    "source_url": "https://elkcove.com/our-vineyards/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "엘크 코브"
+    ]
+  },
+  {
+    "id": "named-madrona-ranch",
+    "name": "Madrona Ranch",
+    "region": "napa",
+    "producer": "Abreu Vineyards",
+    "source": "official",
+    "source_url": "https://www.abreuvineyards.com/wines/rothwell/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "아브레우"
+    ]
+  },
+  {
+    "id": "named-cappella",
+    "name": "Cappella",
+    "region": "napa",
+    "producer": "Abreu Vineyards",
+    "source": "official",
+    "source_url": "https://www.abreuvineyards.com/wines/rothwell/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "아브레우"
+    ]
+  },
+  {
+    "id": "named-la-boheme-block",
+    "name": "La Bohème Block",
+    "region": "willamette",
+    "producer": "Elk Cove Vineyards",
+    "source": "official",
+    "source_url": "https://elkcove.com/our-vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Yamhill-Carlton",
+    "geometry_ids": [
+      "osm-relation-20201416"
+    ],
+    "aliases": [
+      "엘크 코브"
+    ]
+  },
+  {
+    "id": "named-roosevelt-block",
+    "name": "Roosevelt Block",
+    "region": "willamette",
+    "producer": "Elk Cove Vineyards",
+    "source": "official",
+    "source_url": "https://elkcove.com/our-vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Yamhill-Carlton",
+    "geometry_ids": [
+      "osm-relation-20201417"
+    ],
+    "aliases": [
+      "엘크 코브"
+    ]
+  },
+  {
+    "id": "named-thorevilos",
+    "name": "Thorevilos",
+    "region": "napa",
+    "producer": "Abreu Vineyards",
+    "source": "official",
+    "source_url": "https://www.abreuvineyards.com/wines/thorevilos/",
+    "accessed": "2026-10-19",
+    "area": "Napa Valley",
+    "aliases": [
+      "아브레우"
+    ]
+  },
+  {
+    "id": "named-las-posadas",
+    "name": "Las Posadas",
+    "region": "napa",
+    "producer": "Abreu Vineyards",
+    "source": "official",
+    "source_url": "https://www.abreuvineyards.com/wines/howell/",
+    "accessed": "2026-10-19",
+    "area": "Howell Mountain",
+    "aliases": [
+      "아브레우"
+    ]
+  },
+  {
+    "id": "named-penner-ash-estate-vineyards",
+    "name": "Penner-Ash Estate Vineyards",
+    "region": "willamette",
+    "producer": "Penner-Ash Wine Cellars",
+    "source": "official",
+    "source_url": "https://www.pennerash.com/vineyards.html",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "페너 애쉬"
+    ]
+  },
+  {
+    "id": "named-durell-vineyard",
+    "name": "Durell Vineyard",
+    "region": "sonoma",
+    "producer": "Kistler",
+    "source": "official",
+    "source_url": "https://kistlervineyards.com/press/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "키슬러"
+    ],
+    "note": "소노마 밸리 남쪽의 밭으로, 키슬러가 사용하는 구역에는 해양성 양토와 돌이 많은 토양이 있습니다.",
+    "grapes": [
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-dutton-ranch",
+    "name": "Dutton Ranch",
+    "region": "sonoma",
+    "producer": "Kistler",
+    "source": "official",
+    "source_url": "https://kistlervineyards.com/press/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "키슬러"
+    ],
+    "note": "러시안 리버 밸리와 소노마 코스트가 겹치는 곳의 골드리지 토양에서 샤르도네를 재배합니다.",
+    "grapes": [
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-kistler-vineyard",
+    "name": "Kistler Vineyard",
+    "region": "sonoma",
+    "producer": "Kistler",
+    "source": "official",
+    "source_url": "https://kistlervineyards.com/press/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "키슬러"
+    ],
+    "note": "키슬러의 초기 식재지입니다. 깊은 붉은 화산성 토양의 산지 밭이며 관개 없이 재배하는 포도나무를 소개합니다.",
+    "grapes": [
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-laguna-ridge-vineyard",
+    "name": "Laguna Ridge Vineyard",
+    "region": "sonoma",
+    "producer": "Kistler",
+    "source": "official",
+    "source_url": "https://kistlervineyards.com/press/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "키슬러"
+    ],
+    "note": "사암과 퇴적층 위에 자리한 밭으로, 키슬러가 샤르도네와 피노 누아를 모두 병입하는 곳입니다.",
+    "grapes": [
+      "Chardonnay",
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-mccrea-vineyard",
+    "name": "McCrea Vineyard",
+    "region": "sonoma",
+    "producer": "Kistler",
+    "source": "official",
+    "source_url": "https://kistlervineyards.com/press/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "키슬러"
+    ],
+    "note": "소노마 마운틴 동쪽 사면의 밭으로, 생산자는 화산성 토양과 석회암이 함께 나타난다고 설명합니다.",
+    "grapes": [
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-stock-ranch",
+    "name": "Stock Ranch",
+    "region": "sonoma",
+    "producer": "Kistler",
+    "source": "official",
+    "source_url": "https://kistlervineyards.com/press/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "키슬러"
+    ],
+    "note": "소노마 서부 해안 산지에 위치해 내륙의 따뜻한 공기와 태평양의 바람·안개 영향을 함께 받습니다.",
+    "grapes": [
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-stone-flat-vineyard",
+    "name": "Stone Flat Vineyard",
+    "region": "sonoma",
+    "producer": "Kistler",
+    "source": "official",
+    "source_url": "https://kistlervineyards.com/press/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "키슬러"
+    ],
+    "note": "듀렐의 키슬러 구역 맞은편에 있는 밭입니다. 비슷한 자갈 섞인 해양성 양토에 다른 대목을 사용합니다.",
+    "grapes": [
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-trenton-roadhouse-vineyard",
+    "name": "Trenton Roadhouse Vineyard",
+    "region": "sonoma",
+    "producer": "Kistler",
+    "source": "official",
+    "source_url": "https://kistlervineyards.com/press/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "키슬러"
+    ],
+    "note": "남향 언덕 위의 밭으로, 입자가 고운 골드리지 모래 토양을 갖습니다.",
+    "grapes": [
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-vine-hill-vineyard",
+    "name": "Vine Hill Vineyard",
+    "region": "sonoma",
+    "producer": "Kistler",
+    "source": "official",
+    "source_url": "https://kistlervineyards.com/press/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "키슬러"
+    ],
+    "note": "그레이턴 북쪽 와이너리 주변의 밭으로, 모래 비중이 높은 골드리지 토양에 식재되어 있습니다.",
+    "grapes": [
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-silver-belt-vineyard",
+    "name": "Silver Belt Vineyard",
+    "region": "sonoma",
+    "producer": "Kistler",
+    "source": "official",
+    "source_url": "https://kistlervineyards.com/press/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "키슬러"
+    ],
+    "note": "철 성분이 많은 오래된 토양과 자갈이 있는 밭으로, 뀌베 나탈리 피노 누아의 원료를 공급합니다.",
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-hop-barn-hill",
+    "name": "Hop Barn Hill",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "1996",
+    "grapes": [
+      "Syrah"
+    ]
+  },
+  {
+    "id": "named-blue-slide-ridge",
+    "name": "Blue Slide Ridge",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Fort Ross-Seaview",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "1995",
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-bondi-home-ranch",
+    "name": "Bondi Home Ranch",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Green Valley of Russian River Valley",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "1998",
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-charles-ranch",
+    "name": "Charles Ranch",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Fort Ross-Seaview",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "1981",
+    "grapes": [
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-giuseppe-luisa",
+    "name": "Giuseppe & Luisa",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "1995",
+    "grapes": [
+      "Zinfandel"
+    ]
+  },
+  {
+    "id": "named-jackass-hill",
+    "name": "Jackass Hill",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "1890",
+    "grapes": [
+      "Zinfandel",
+      "Muscat"
+    ],
+    "note": "마르티넬리 가문이 재배하는 매우 가파른 비테라스식 밭입니다. 생산자는 가장 급한 구간의 경사를 60~65도로 설명합니다."
+  },
+  {
+    "id": "named-jackass-vineyard",
+    "name": "Jackass Vineyard",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "1883",
+    "grapes": [
+      "Zinfandel"
+    ]
+  },
+  {
+    "id": "named-sky-ridge-vineyard",
+    "name": "Sky Ridge Vineyard",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "2017",
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-lolita-ranch",
+    "name": "Lolita Ranch",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "2001",
+    "grapes": [
+      "Chardonnay",
+      "Pinot Noir",
+      "Zinfandel",
+      "Syrah"
+    ]
+  },
+  {
+    "id": "named-moonshine-ranch",
+    "name": "Moonshine Ranch",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "1995, 1996",
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-three-sisters-vineyard",
+    "name": "Three Sisters Vineyard",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Fort Ross-Seaview",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "1995, 1996",
+    "grapes": [
+      "Chardonnay",
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-vellutini-ranch",
+    "name": "Vellutini Ranch",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "2001, 2002, 2003",
+    "grapes": [
+      "Zinfandel",
+      "Syrah"
+    ]
+  },
+  {
+    "id": "named-wild-thyme-vineyard",
+    "name": "Wild Thyme Vineyard",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Fort Ross-Seaview",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "2010",
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-zio-tony-ranch",
+    "name": "Zio Tony Ranch",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "2000, 2001, 2006",
+    "grapes": [
+      "Chardonnay",
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-chico-s-hill",
+    "name": "Chico’s Hill",
+    "region": "sonoma",
+    "producer": "Martinelli",
+    "source": "official",
+    "source_url": "https://www.martinelliwinery.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [
+      "마르티넬리"
+    ],
+    "planted": "2001",
+    "grapes": [
+      "Syrah"
+    ]
+  },
+  {
+    "id": "named-lytton-springs",
+    "name": "Lytton Springs",
+    "region": "sonoma",
+    "producer": "Ridge Vineyards",
+    "source": "official",
+    "source_url": "https://www.ridgewine.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "리지"
+    ]
+  },
+  {
+    "id": "named-geyserville",
+    "name": "Geyserville",
+    "region": "sonoma",
+    "producer": "Ridge Vineyards",
+    "source": "official",
+    "source_url": "https://www.ridgewine.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "리지"
+    ]
+  },
+  {
+    "id": "named-pagani-ranch",
+    "name": "Pagani Ranch",
+    "region": "sonoma",
+    "producer": "Ridge Vineyards",
+    "source": "official",
+    "source_url": "https://www.ridgewine.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "리지"
+    ]
+  },
+  {
+    "id": "named-east-bench",
+    "name": "East Bench",
+    "region": "sonoma",
+    "producer": "Ridge Vineyards",
+    "source": "official",
+    "source_url": "https://www.ridgewine.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "리지"
+    ]
+  },
+  {
+    "id": "named-john-s-creek-vineyard",
+    "name": "John's Creek Vineyard",
+    "region": "napa",
+    "producer": "Far Niente",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Coombsville",
+    "aliases": [
+      "파 니엔테"
+    ],
+    "grapes": [
+      "Chardonnay"
+    ],
+    "planted": "1989, 1990, 1992, 1996, 1998, 2000, 2005, 2014, 2018"
+  },
+  {
+    "id": "named-john-c-sullenger-vineyard",
+    "name": "John C. Sullenger Vineyard",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Oakville",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "1989, 2003, 2016, 2019"
+  },
+  {
+    "id": "named-starling-crossing-vineyard",
+    "name": "Starling Crossing Vineyard",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Oak Knoll",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Merlot"
+    ],
+    "planted": "1990"
+  },
+  {
+    "id": "named-quicksilver-vineyard",
+    "name": "Quicksilver Vineyard",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Rutherford",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "1990, 2005"
+  },
+  {
+    "id": "named-state-ranch",
+    "name": "State Ranch",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Yountville",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "1990, 2005"
+  },
+  {
+    "id": "named-dragonfly-vineyard",
+    "name": "Dragonfly Vineyard",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "St. Helena",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "1990, 2020"
+  },
+  {
+    "id": "named-morisoli-vineyard",
+    "name": "Morisoli Vineyard",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Rutherford",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "1994"
+  },
+  {
+    "id": "named-carpenter-vineyard",
+    "name": "Carpenter Vineyard",
+    "region": "napa",
+    "producer": "Far Niente",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Coombsville",
+    "aliases": [
+      "파 니엔테"
+    ],
+    "grapes": [
+      "Chardonnay",
+      "Semillon"
+    ],
+    "planted": "1997, 1997, 2000, 2001, 2024"
+  },
+  {
+    "id": "named-barrow-lane-vineyard",
+    "name": "Barrow Lane Vineyard",
+    "region": "napa",
+    "producer": "Far Niente",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Coombsville",
+    "aliases": [
+      "파 니엔테"
+    ],
+    "grapes": [
+      "Chardonnay"
+    ],
+    "planted": "1997, 1999"
+  },
+  {
+    "id": "named-lattice-run",
+    "name": "Lattice Run",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Yountville",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "1998"
+  },
+  {
+    "id": "named-branding-iron-vineyard",
+    "name": "Branding Iron Vineyard",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Oakville",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "1998"
+  },
+  {
+    "id": "named-saxon-priest-vineyard",
+    "name": "Saxon Priest Vineyard",
+    "region": "sonoma",
+    "producer": "EnRoute",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [],
+    "grapes": [
+      "Pinot Noir"
+    ],
+    "planted": "1999, 2004, 2017, 2023"
+  },
+  {
+    "id": "named-hawk-s-cradle",
+    "name": "Hawk's Cradle",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Howell Mountain",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "2000"
+  },
+  {
+    "id": "named-c-c-ranch",
+    "name": "C.C. Ranch",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Rutherford",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "2000, 2001, 2002 and 2005"
+  },
+  {
+    "id": "named-mina-vineyard",
+    "name": "Mina Vineyard",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Coombsville",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "2001"
+  },
+  {
+    "id": "named-grand-sky-vineyard",
+    "name": "Grand Sky Vineyard",
+    "region": "napa",
+    "producer": "Far Niente / Nickel & Nickel / Bella Union / Post & Beam",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Carneros",
+    "aliases": [
+      "파 니엔테",
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Chardonnay",
+      "Merlot",
+      "Cabernet Sauvignon",
+      "Cabernet Franc",
+      "Roussane",
+      "Marsanne",
+      "Malbec",
+      "Pinot Blanc",
+      "Viognier",
+      "Semillon"
+    ],
+    "planted": "2001, 2003, 2005, 2006, 2007, 2014, 2017, 2022"
+  },
+  {
+    "id": "named-amber-ridge-vineyard",
+    "name": "Amber Ridge Vineyard",
+    "region": "sonoma",
+    "producer": "EnRoute",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [],
+    "grapes": [
+      "Pinot Noir"
+    ],
+    "planted": "2001, 2008, 2022"
+  },
+  {
+    "id": "named-pellet-ranch",
+    "name": "Pellet Ranch",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "St. Helena",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "2006"
+  },
+  {
+    "id": "named-northern-spy-vineyard",
+    "name": "Northern Spy Vineyard",
+    "region": "sonoma",
+    "producer": "EnRoute",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [],
+    "grapes": [
+      "Pinot Noir"
+    ],
+    "planted": "2006"
+  },
+  {
+    "id": "named-martin-stelling-vineyard",
+    "name": "Martin Stelling Vineyard",
+    "region": "napa",
+    "producer": "Far Niente / Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Oakville",
+    "aliases": [
+      "파 니엔테",
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "2006, 2009, 2015, 2018, 2022, 2023, 2025"
+  },
+  {
+    "id": "named-truchard-vineyard",
+    "name": "Truchard Vineyard",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Carneros",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Chardonnay"
+    ],
+    "planted": "2007"
+  },
+  {
+    "id": "named-fog-break-vineyard",
+    "name": "Fog Break Vineyard",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Atlas Peak",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "2007, 1998, 2019"
+  },
+  {
+    "id": "named-element-28",
+    "name": "Element 28",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Napa Valley",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "2009"
+  },
+  {
+    "id": "named-vaca-vista-vineyard",
+    "name": "Vaca Vista Vineyard",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Oak Knoll",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "2009"
+  },
+  {
+    "id": "named-decarle-vineyard",
+    "name": "DeCarle Vineyard",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Rutherford",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "2010, 2015"
+  },
+  {
+    "id": "named-kenefick-vineyard",
+    "name": "Kenefick Vineyard",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Calistoga",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "2014"
+  },
+  {
+    "id": "named-air-show-vineyard",
+    "name": "Air Show Vineyard",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Oakville",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "2015"
+  },
+  {
+    "id": "named-berlenbach-vineyard",
+    "name": "Berlenbach Vineyard",
+    "region": "napa",
+    "producer": "Far Niente / Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Coombsville",
+    "aliases": [
+      "파 니엔테",
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Chardonnay"
+    ],
+    "planted": "2016, 2018"
+  },
+  {
+    "id": "named-north-rancho",
+    "name": "North Rancho",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Rutherford",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "2017"
+  },
+  {
+    "id": "named-bella-union-estate-vineyard",
+    "name": "Bella Union Estate Vineyard",
+    "region": "napa",
+    "producer": "Bella Union",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Rutherford",
+    "aliases": [],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ],
+    "planted": "2024"
+  },
+  {
+    "id": "named-beatty-ranch",
+    "name": "Beatty Ranch",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Howell Mountain",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ]
+  },
+  {
+    "id": "named-hallberg-vineyard",
+    "name": "Hallberg Vineyard",
+    "region": "sonoma",
+    "producer": "EnRoute",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [],
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-bear-track-vineyard",
+    "name": "Bear Track Vineyard",
+    "region": "napa",
+    "producer": "Nickel & Nickel",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Howell Mountain",
+    "aliases": [
+      "니켈 앤 니켈"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ]
+  },
+  {
+    "id": "named-black-emerald-vineyard",
+    "name": "Black Emerald Vineyard",
+    "region": "sonoma",
+    "producer": "EnRoute",
+    "source": "official",
+    "source_url": "https://farniente.com/vineyards",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [],
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-bjornson-estate-vineyard",
+    "name": "Björnson Estate Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "크리스톰이 포도를 공급받는 협력 밭으로, 생산자 자료에 LIVE와 Salmon-Safe 인증을 소개합니다."
+  },
+  {
+    "id": "named-eola-springs-vineyard",
+    "name": "Eola Springs Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "1972년 식재가 시작된 밭으로, 반 두저 회랑을 통해 유입되는 바람의 영향을 받습니다."
+  },
+  {
+    "id": "named-holmes-hill-vineyard",
+    "name": "Holmes Hill Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "1999년 조성된 고지대 밭으로, 크리스톰의 Mt. Jefferson Cuvée에 포도를 공급합니다."
+  },
+  {
+    "id": "named-royer-vineyard",
+    "name": "Royer Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "이올라 힐스의 남서향 밭으로, 화산성 토양에서 백포도 품종을 재배합니다."
+  },
+  {
+    "id": "named-seven-springs-vineyard",
+    "name": "Seven Springs Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "태평양 바람의 영향을 받는 동향 밭으로, 깊은 화산성 토양이 특징입니다."
+  },
+  {
+    "id": "named-stiling-vineyard",
+    "name": "Stiling Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "이올라 힐스 동쪽 사면에 있는 밭입니다. 같은 가족의 소노마 밭과 구분합니다."
+  },
+  {
+    "id": "named-von-oehsen-vineyard",
+    "name": "Von Oehsen Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "동향 사면의 화산성 토양에서 샤르도네와 피노 누아를 재배합니다."
+  },
+  {
+    "id": "named-trisaetum-vineyard",
+    "name": "Trisaetum Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Ribbon Ridge",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "2005년 조성된 리본 리지 서쪽 사면의 밭으로, 오래된 해양 퇴적 토양에 자리합니다."
+  },
+  {
+    "id": "named-arcus-vineyard",
+    "name": "Arcus Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Dundee Hills",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "1973년 식재가 시작된 가파른 그릇 모양의 밭으로, 아처리 서밋의 재배지입니다."
+  },
+  {
+    "id": "named-durant-vineyard",
+    "name": "Durant Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Dundee Hills",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "1973년 듀랜트 가문이 남향 화산성 토양 사면에 피노 누아를 심기 시작했습니다."
+  },
+  {
+    "id": "named-meredith-mitchell-vineyard",
+    "name": "Meredith Mitchell Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "McMinnville",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "1988년 조성된 밭으로, 얕고 돌이 많은 현무암 토양의 자근 포마르 클론 피노 누아를 소개합니다."
+  },
+  {
+    "id": "named-stermer-vineyard",
+    "name": "Stermer Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Yamhill-Carlton",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "렘엘슨의 밭으로, 1997~1998년에 오래된 윌라켄지 토양에 여러 피노 누아 클론을 심었습니다."
+  },
+  {
+    "id": "named-eileen-vineyard",
+    "name": "Eileen Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/eileen-vineyard/",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "이올라 힐스 정상부의 밭으로, 태평양의 차가운 바람과 다양한 토양 깊이가 재배 조건을 만듭니다.",
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-jessie-vineyard",
+    "name": "Jessie Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/jessie-vineyard/",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "1994년 처음 심은 가파른 밭으로, 다양한 화산성 토양을 갖고 있습니다.",
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-louise-vineyard",
+    "name": "Louise Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/louise-vineyard/",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "크리스톰의 다섯 가족 이름 밭 중 하나로, 창립자 가족의 이름을 기립니다.",
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-marjorie-vineyard",
+    "name": "Marjorie Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/marjorie-vineyard/",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "창립자의 어머니 이름을 붙인 밭으로, 1994년 크리스톰의 첫 단일 밭 와인을 선보였습니다.",
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-paul-gerrie-vineyard",
+    "name": "Paul Gerrie Vineyard",
+    "region": "willamette",
+    "producer": "Cristom Vineyards",
+    "source": "official",
+    "source_url": "https://cristomvineyards.com/vineyards/paul-gerrie-vineyard/",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "크리스톰"
+    ],
+    "note": "2014년 식재를 시작한 밭입니다. 화산성 토양의 완만한 사면에서 피노 누아·샤르도네 등을 재배합니다.",
+    "grapes": [
+      "Pinot Noir",
+      "Chardonnay",
+      "Gamay"
+    ]
+  },
+  {
+    "id": "named-s-l-v-vineyard",
+    "name": "S.L.V. Vineyard",
+    "region": "napa",
+    "producer": "Stag’s Leap Wine Cellars",
+    "source": "official",
+    "source_url": "https://www.stagsleapwinecellars.com/estate/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Stags Leap District",
+    "aliases": [
+      "스태그스 립 와인 셀라"
+    ],
+    "note": "1970년 식재한 스태그스 립 디스트릭트의 화산성 토양 밭입니다. 이곳의 1973년 카베르네 소비뇽은 1976년 파리 시음회에서 우승했습니다.",
+    "grapes": [
+      "Cabernet Sauvignon",
+      "Cabernet Franc"
+    ]
+  },
+  {
+    "id": "named-fay-vineyard",
+    "name": "FAY Vineyard",
+    "region": "napa",
+    "producer": "Stag’s Leap Wine Cellars",
+    "source": "official",
+    "source_url": "https://www.stagsleapwinecellars.com/estate/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Stags Leap District",
+    "aliases": [
+      "스태그스 립 와인 셀라"
+    ],
+    "note": "네이선 페이가 1961년 조성한 밭으로, 1986년 스태그스 립 와인 셀라가 매입했습니다.",
+    "grapes": [
+      "Cabernet Sauvignon"
+    ]
+  },
+  {
+    "id": "named-roserock-vineyard",
+    "name": "Roserock Vineyard",
+    "region": "willamette",
+    "producer": "Drouhin Oregon",
+    "source": "official",
+    "source_url": "https://roserockoregon.com/our-vineyard/",
+    "accessed": "2026-10-19",
+    "area": "Eola-Amity Hills",
+    "aliases": [
+      "드루앵",
+      "로즈록"
+    ],
+    "grapes": [
+      "Pinot Noir",
+      "Chardonnay"
+    ],
+    "note": "이올라 아미티 힐스 남쪽의 남향 능선에 있는 밭입니다. 현무암에서 유래한 화산성 토양과 반 두저 회랑의 서늘한 바람이 특징입니다.",
+    "geometry_ids": [
+      "osm-way-738358693"
+    ]
+  },
+  {
+    "id": "named-charles-heintz-vineyard",
+    "name": "Charles Heintz Vineyard",
+    "region": "sonoma",
+    "producer": "Senses Wines",
+    "source": "official",
+    "source_url": "https://www.senseswines.com/wines",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Senses Wines"
+    ],
+    "grapes": [
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-kanzler-vineyard",
+    "name": "Kanzler Vineyard",
+    "region": "sonoma",
+    "producer": "Senses Wines",
+    "source": "official",
+    "source_url": "https://www.senseswines.com/wines",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Senses Wines"
+    ],
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-silver-eagle-vineyard",
+    "name": "Silver Eagle Vineyard",
+    "region": "sonoma",
+    "producer": "Senses Wines",
+    "source": "official",
+    "source_url": "https://www.senseswines.com/wines",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Senses Wines"
+    ],
+    "grapes": [
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-el-diablo-vineyard",
+    "name": "El Diablo Vineyard",
+    "region": "sonoma",
+    "producer": "Senses Wines",
+    "source": "official",
+    "source_url": "https://www.senseswines.com/wines",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Senses Wines"
+    ],
+    "grapes": [
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-b-a-thieriot-vineyard",
+    "name": "B.A. Thieriot Vineyard",
+    "region": "sonoma",
+    "producer": "Senses Wines",
+    "source": "official",
+    "source_url": "https://www.senseswines.com/wines",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Senses Wines"
+    ],
+    "grapes": [
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-terra-de-promissio",
+    "name": "Terra de Promissio",
+    "region": "sonoma",
+    "producer": "Senses Wines",
+    "source": "official",
+    "source_url": "https://www.senseswines.com/wines",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Senses Wines"
+    ],
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-perry-ranch",
+    "name": "Perry Ranch",
+    "region": "sonoma",
+    "producer": "Senses Wines",
+    "source": "official",
+    "source_url": "https://www.senseswines.com/wines",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Senses Wines"
+    ],
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-dutton-bodega-vineyard",
+    "name": "Dutton Bodega Vineyard",
+    "region": "sonoma",
+    "producer": "Senses Wines",
+    "source": "official",
+    "source_url": "https://www.senseswines.com/wines",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Senses Wines"
+    ],
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-bodega-thieriot-vineyard",
+    "name": "Bodega Thieriot Vineyard",
+    "region": "sonoma",
+    "producer": "Senses Wines",
+    "source": "official",
+    "source_url": "https://www.senseswines.com/wines",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Senses Wines"
+    ],
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-hillcrest-vineyard",
+    "name": "Hillcrest Vineyard",
+    "region": "sonoma",
+    "producer": "Senses Wines",
+    "source": "official",
+    "source_url": "https://www.senseswines.com/wines",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Senses Wines"
+    ],
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-lewman-vineyard",
+    "name": "Lewman Vineyard",
+    "region": "willamette",
+    "producer": "Bethel Heights Vineyard",
+    "source": "official",
+    "source_url": "https://www.bethelheights.com/wine-fact-sheets/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Bethel Heights Vineyard"
+    ],
+    "grapes": [
+      "Pinot Noir"
+    ]
+  },
+  {
+    "id": "named-kronos-vineyard",
+    "name": "Kronos Vineyard",
+    "region": "napa",
+    "producer": "Corison Winery",
+    "source": "official",
+    "source_url": "https://www.corison.com/all-wines/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Corison Winery"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon"
+    ]
+  },
+  {
+    "id": "named-sunbasket-vineyard",
+    "name": "Sunbasket Vineyard",
+    "region": "napa",
+    "producer": "Corison Winery",
+    "source": "official",
+    "source_url": "https://www.corison.com/all-wines/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Corison Winery"
+    ],
+    "grapes": [
+      "Cabernet Sauvignon",
+      "Cabernet Franc"
+    ]
+  },
+  {
+    "id": "named-spottswoode-marys-block",
+    "name": "Spottswoode Mary’s Block",
+    "region": "napa",
+    "producer": "Spottswoode Estate Vineyard & Winery",
+    "source": "official",
+    "source_url": "https://spottswoode.com/spottswoode-wines/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Spottswoode Estate Vineyard & Winery"
+    ],
+    "grapes": [
+      "Sauvignon Blanc"
+    ]
+  },
+  {
+    "id": "named-rossi-vineyard",
+    "name": "Rossi Vineyard",
+    "region": "napa",
+    "producer": "Spottswoode Estate Vineyard & Winery",
+    "source": "official",
+    "source_url": "https://spottswoode.com/spottswoode-wines/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Spottswoode Estate Vineyard & Winery"
+    ]
+  },
+  {
+    "id": "named-spring-creek-vineyard",
+    "name": "Spring Creek Vineyard",
+    "region": "napa",
+    "producer": "Spottswoode Estate Vineyard & Winery",
+    "source": "official",
+    "source_url": "https://spottswoode.com/spottswoode-wines/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Spottswoode Estate Vineyard & Winery"
+    ]
+  },
+  {
+    "id": "named-abbott-claim-vineyard",
+    "name": "Abbott Claim Vineyard",
+    "region": "willamette",
+    "producer": "Ken Wright Cellars",
+    "source": "official",
+    "source_url": "https://kenwrightcellars.com/trade/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Ken Wright Cellars"
+    ]
+  },
+  {
+    "id": "named-bonnie-jean-vineyard",
+    "name": "Bonnie Jean Vineyard",
+    "region": "willamette",
+    "producer": "Ken Wright Cellars",
+    "source": "official",
+    "source_url": "https://kenwrightcellars.com/trade/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Ken Wright Cellars"
+    ]
+  },
+  {
+    "id": "named-bryce-vineyard",
+    "name": "Bryce Vineyard",
+    "region": "willamette",
+    "producer": "Ken Wright Cellars",
+    "source": "official",
+    "source_url": "https://kenwrightcellars.com/trade/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Ken Wright Cellars"
+    ]
+  },
+  {
+    "id": "named-canary-hill-vineyard",
+    "name": "Canary Hill Vineyard",
+    "region": "willamette",
+    "producer": "Ken Wright Cellars",
+    "source": "official",
+    "source_url": "https://kenwrightcellars.com/trade/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Ken Wright Cellars"
+    ]
+  },
+  {
+    "id": "named-carter-vineyard",
+    "name": "Carter Vineyard",
+    "region": "willamette",
+    "producer": "Ken Wright Cellars",
+    "source": "official",
+    "source_url": "https://kenwrightcellars.com/trade/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Ken Wright Cellars"
+    ]
+  },
+  {
+    "id": "named-guadalupe-vineyard",
+    "name": "Guadalupe Vineyard",
+    "region": "willamette",
+    "producer": "Ken Wright Cellars",
+    "source": "official",
+    "source_url": "https://kenwrightcellars.com/trade/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Ken Wright Cellars"
+    ]
+  },
+  {
+    "id": "named-hirschy-vineyard",
+    "name": "Hirschy Vineyard",
+    "region": "willamette",
+    "producer": "Ken Wright Cellars",
+    "source": "official",
+    "source_url": "https://kenwrightcellars.com/trade/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Ken Wright Cellars"
+    ]
+  },
+  {
+    "id": "named-latchkey-vineyard",
+    "name": "Latchkey Vineyard",
+    "region": "willamette",
+    "producer": "Ken Wright Cellars",
+    "source": "official",
+    "source_url": "https://kenwrightcellars.com/trade/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Ken Wright Cellars"
+    ]
+  },
+  {
+    "id": "named-mccrone-vineyard",
+    "name": "McCrone Vineyard",
+    "region": "willamette",
+    "producer": "Ken Wright Cellars",
+    "source": "official",
+    "source_url": "https://kenwrightcellars.com/trade/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Ken Wright Cellars"
+    ]
+  },
+  {
+    "id": "named-savoya-vineyard",
+    "name": "Savoya Vineyard",
+    "region": "willamette",
+    "producer": "Ken Wright Cellars",
+    "source": "official",
+    "source_url": "https://kenwrightcellars.com/trade/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Ken Wright Cellars"
+    ]
+  },
+  {
+    "id": "named-tanager-vineyard",
+    "name": "Tanager Vineyard",
+    "region": "willamette",
+    "producer": "Ken Wright Cellars",
+    "source": "official",
+    "source_url": "https://kenwrightcellars.com/trade/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Ken Wright Cellars"
+    ]
+  },
+  {
+    "id": "named-tsai-vineyard",
+    "name": "Tsai Vineyard",
+    "region": "willamette",
+    "producer": "Goodfellow Family Cellars",
+    "source": "official",
+    "source_url": "https://goodfellowfamilycellars.com/vintages/2024/8/13/2022",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Goodfellow Family Cellars"
+    ]
+  },
+  {
+    "id": "named-whistling-ridge-vineyard",
+    "name": "Whistling Ridge Vineyard",
+    "region": "willamette",
+    "producer": "Goodfellow Family Cellars",
+    "source": "official",
+    "source_url": "https://goodfellowfamilycellars.com/vintages/2024/8/13/2022",
+    "accessed": "2026-10-19",
+    "area": "Ribbon Ridge",
+    "aliases": [
+      "Goodfellow Family Cellars"
+    ],
+    "note": "리본 리지의 퇴적암 토양에 자리한 밭으로 1990년에 처음 식재했습니다. 굿펠로는 이곳의 피노 누아와 화이트 품종을 사용합니다.",
+    "additional_sources": [
+      "https://goodfellowfamilycellars.com/vineyards"
+    ],
+    "planted": "1990",
+    "grapes": [
+      "Pinot Noir",
+      "Chardonnay",
+      "Pinot Gris",
+      "Riesling"
+    ]
+  },
+  {
+    "id": "named-williams-selyem-estate-vineyard",
+    "name": "Williams Selyem Estate Vineyard",
+    "region": "sonoma",
+    "producer": "Williams Selyem",
+    "source": "official",
+    "source_url": "https://www.williamsselyem.com/vineyards/williams-selyem-estate-vineyard/",
+    "accessed": "2026-10-19",
+    "area": "",
+    "aliases": [
+      "Williams Selyem"
+    ]
+  },
+  {
+    "id": "named-lewis-macgregor-estate-vineyard",
+    "name": "Lewis MacGregor Estate Vineyard",
+    "region": "sonoma",
+    "producer": "Williams Selyem",
+    "source": "official",
+    "source_url": "https://www.williamsselyem.com/vineyards/lewis-macgregor-estate-vineyard/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [
+      "Williams Selyem"
+    ],
+    "note": "이전 이름은 3-Starrs Vineyard입니다. 윌리엄스 셀리엄이 2014년 매입한 러시안 리버 밸리 밭으로, 피노 누아와 샤르도네를 재배합니다.",
+    "grapes": [
+      "Pinot Noir",
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-drake-estate-vineyard",
+    "name": "Drake Estate Vineyard",
+    "region": "sonoma",
+    "producer": "Williams Selyem",
+    "source": "official",
+    "source_url": "https://www.williamsselyem.com/vineyards/drake-estate-vineyard/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "aliases": [
+      "Williams Selyem"
+    ],
+    "note": "러시안 리버 밸리의 밭으로, 윌리엄스 셀리엄은 1998년 당시 사과 과수원이던 이 부지를 찾았습니다. 여름밤의 안개와 낮의 햇볕이 숙성 환경을 이룹니다.",
+    "grapes": [
+      "Pinot Noir",
+      "Chardonnay"
+    ]
+  },
+  {
+    "id": "named-mineral-springs-ranch",
+    "name": "Mineral Springs Ranch",
+    "region": "willamette",
+    "producer": "Soter Vineyards",
+    "source": "official",
+    "source_url": "https://www.sotervineyards.com/soter-vineyards-assets/",
+    "accessed": "2026-10-19",
+    "area": "Yamhill-Carlton",
+    "aliases": [
+      "Soter Vineyards"
+    ],
+    "note": "얌힐-칼튼의 농장과 포도밭입니다. 배수가 좋은 퇴적암 토양에서 피노 누아와 샤르도네를 재배하며, 소터의 Mineral Springs 와인에 연결됩니다.",
+    "grapes": [
+      "Pinot Noir",
+      "Chardonnay"
+    ]
+  }
+]

@@ -67,6 +67,42 @@ INAO 데이터는 참고용이다(공식 경계는 INAO 도면). 화면에 출�
 - 2026-10-18 수집 범위·보류 항목은 `docs/content-collection-2026-10-18.json`과 `docs/content-review-2026-10-18.json`에 기록했다. 신규 생산자는 셀러 좌표를 추측하지 않고 비워 두었으며, 보르도는 기존 샤토 위치에 연결한다. 모든 생산자의 전체 카탈로그를 확보한 것은 아니다.
 - 만든 방법: 조사 결과를 `.data/scripts/make_content.py`·`make_chablis1er.py`로 한 번 변환했다. 이후에는 이 파일을 직접 고친다.
 
+## 지도 이미지 내보내기 (로컬 구현)
+
+지도 오른쪽 단면도 버튼 위의 이미지 내보내기 버튼에서 현재 지도를 PNG로 저장한다. 제목 없이 자유 비율·현재 화면·16:9·1:1·9:16을 고르고, 영역을 이동하거나 네 모서리를 드래그해 자른다. 터치와 키보드 방향키(Shift: 큰 이동)를 지원한다. 미리보기와 출력 크기를 표시하며, 원래 지도·선택·설정을 변경하지 않는다.
+
+- 현재 WebGL 화면 해상도의 지도만 복사한다. 메뉴·상세 패널·DOM 컨트롤은 포함하지 않는다. 고해상도 재렌더링·비교표 내보내기·설명 붙이기는 미구현이다.
+- 출처와 참고용/추정 경계 안내는 출력 비율을 바꾸지 않고 이미지 내부 하단에 다시 그린다. 출처가 이미지 절반 이상을 차지할 만큼 작은 영역은 저장하지 않는다.
+- 타일 로딩과 지도 이동 종료를 기다린다(최대 20초). MapLibre 오류가 발생한 세션은 불완전한 지도 저장을 막고 새로고침을 안내한다. 촬영 모드·장면 저장/공유 확장은 별도 후속 작업이다.
+- 재현: `CHROME=<chrome-headless-shell> node web/scripts/export.mjs http://127.0.0.1:8090`. 결과 PNG와 화면은 `.tmp/shots/export/`.
+- 재사용 조건 원문 확인(2026-10-19): [IGN 공개 데이터](https://www.ign.fr/institut/des-donnees-et-logiciels-ouverts-au-service-de-la-nation), [BD ORTHO 메타데이터](https://www.data.gouv.fr/datasets/bd-ortho-r), [BRGM 데이터 조건](https://infoterre.brgm.fr/page/conditions-dutilisation-donnees), [USGS National Map](https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map), [OSM 출처 표기](https://www.openstreetmap.org/copyright). 원본 지도 소스의 출처를 유지하며 OSM이 포함되면 인쇄물에서도 읽을 수 있는 저작권 URL을 추가한다. 원본 자료별 갱신일 표기 보강은 별도 확인이 필요하며, 내보낸 이미지의 모든 외부 사용에 대한 포괄적인 권리 보증은 아니다.
+
+## 장면 저장·공유 (로컬 구현)
+
+지도 오른쪽 이미지 버튼 위의 공유 버튼으로 현재 장면의 링크를 복사하거나, 이름을 붙여 이 브라우저에 저장한다. 저장한 장면은 기존 보관함의 **장면** 탭에서 다시 열거나 삭제한다. 다시 열기는 검증된 장면 URL로 이동하는 방식이다.
+
+- 기존 `kind`/`id`/`view`/`lang`/`terrain` 공유 형식을 재사용하고 `scene` 파라미터(v1)에 산지 탐색 상태·배경·레이어·분석 설정을 추가한다. 기존 장소 링크는 그대로 동작한다. 장면 링크는 선택 대상 없이도 사용할 수 있다.
+- 저장 이름은 URL에 넣지 않는다. 수신자의 기본 배경·언어를 덮어쓰지 않고, 사용자가 직접 배경이나 언어를 바꿀 때만 기본 설정을 저장한다.
+- 로컬 키 `winegis.scenes.v1`에 이름과 검증된 장면 쿼리를 저장한다. 기존 즐겨찾기·최근 기록은 유지한다. 저장/삭제 실패 시 성공으로 표시하지 않으며, 클립보드 거부 시 직접 복사할 링크를 제공한다.
+- 기존 공유를 지원하지 않는 선택 객체는 UI에서 안내하고 지도 화면만 저장한다. 다중 비교·단면도 선·열린 패널 배치·데이터 버전 스냅샷·계정 동기화는 저장 대상이 아니다. 화면 비율이 다르면 보이는 영역도 달라질 수 있다.
+- 장면 탭은 한 단계 폴더로 정리한다. 기존 장면은 미분류에 보존하며, 폴더 생성·이름 변경·삭제, 장면 이름 변경·다른 폴더/미분류로 이동을 지원한다. 폴더 삭제는 내부 장면 수와 복구 불가 안내 후 함께 삭제한다. 미분류 자체는 삭제할 수 없다.
+- 저장 모달에서 폴더를 선택하고, 폴더 안의 ‘현재 화면 저장’은 해당 폴더를 기본값으로 사용한다. 그 외에는 마지막 저장 폴더를 사용한다. 폴더와 장면은 같은 로컬 키에 v2 구조로 한 번에 저장하고, 기존 v1 배열은 첫 성공한 쓰기 때 변환한다. 저장 실패 시 기존 데이터와 화면을 유지한다.
+- 폴더 브라우저 검증: `CHROME=… node web/scripts/scene-folders.mjs` (기존 데이터 보존·이동·이름 변경·저장·삭제 취소/실패·새로고침, PC 한국어/모바일 크기 영어). 촬영 재생·폴더 공유·계정 동기화는 아직 제공하지 않는다.
+- 재현: `CHROME=<chrome-headless-shell> node web/scripts/scenes.mjs http://127.0.0.1:8090`. 단위 검사는 `scenes.test.ts`, 기존 링크 회귀는 `web/scripts/library.mjs`.
+
+## 촬영 재생 (로컬 구현)
+
+보관함 → 장면 → 폴더 → **촬영하기**로 진입한다. 미분류는 일반 폴더로 옮긴 뒤 촬영하며, 비어 있는 폴더는 재생할 수 없다.
+
+- 폴더 안 장면 순서를 위/아래로 바꾸고 이동 시간(0–60초), 고정/계속 회전, 회전 방향·속도(1–30도/초), 재생 시간(1–600초)/무제한을 설정한다. 폴더의 로컬 저장 데이터에 촬영 설정을 보존한다.
+- 회전은 한 바퀴 뒤 멈추지 않는다. 무제한은 사용자가 다음 장면/일시정지/종료할 때까지 유지한다. 같은 산지·배경·2D/3D 설정은 카메라 이동, 설정이 다른 경우 컷 전환한다. 도착 후 타일 로딩을 확인한 다음 정지/회전 시간을 계산한다.
+- 현재 화면·16:9·9:16·1:1은 **전체 지도 크기를 바꾸지 않고 바깥을 가리는** 방식이다. 준비/촬영에서 같은 중앙 자르기 영역을 유지하고 필수 출처를 안쪽 하단에 다시 표시한다. 화면 녹화 도구로 테두리 안을 녹화해야 하며 영상 파일·고해상도 렌더링은 생성하지 않는다.
+- 3초 카운트다운(선택), 재생/일시정지·다음 장면·처음부터·종료를 제공한다. 마지막 장면은 유지한다. 촬영 화면의 조작부는 재생 중 2초 뒤 숨기고 포인터 이동/터치로 다시 보인다. Space로 재생/일시정지, Escape로 종료한다.
+- 지도 드래그·휠·터치 시작, 창 크기 변경, 탭 숨김은 자동 일시정지한다. 구도 조정만으로 저장된 장면을 바꾸지 않으며 **현재 구도로 장면 덮어쓰기**를 눌러야 이름·순서·재생 설정을 유지한 채 변경된다. 현재 화면을 새 장면으로 추가할 수도 있다.
+- 종료하면 진입 전 카메라·배경·언어·레이어·선택을 복원하고 폴더로 돌아간다. 브라우저 기본 배경/언어는 바꾸지 않는다. 로딩 오류는 중단·안내하며 재시도 시 지도 스타일/소스를 다시 로드한다. 대량 타일 선로딩은 하지 않는다.
+- 검증: 웹 build 및 단위 검사, `web/scripts/filming.mjs`(PC 한국어/모바일 크기 영어: 자르기 크기 유지, 카운트다운, 연속 회전, 사용자 조작 정지, 덮어쓰기, 다음 장면·마지막 유지, 종료 복원), `web/scripts/filming-errors.mjs`(일반 지도/3D/언어 복원, 저장 실패, 지도 오류 주입·재시도, Escape).
+- 한계: 실시간 지도이므로 이동 중 새 타일이 늦게 나타날 수 있고 로딩 대기로 실제 길이가 설정 시간보다 길어질 수 있다. 자동 MP4 저장·소리·자막·실기기 Safari·운영 배포는 포함하지 않는다. 검증은 대표 부르고뉴 장면이며 모든 산지/선택 대상 조합의 전수 검증은 아니다.
+
 ## 서버·웹
 
 SEO: `web/seo.ts`가 빌드 때 홈·소개·가이드·개인정보·문의의 초기 HTML 메타 정보와 `sitemap.xml`을 만든다. 안내 페이지 제목·설명은 `web/src/pages/meta.ts`를 화면과 공유한다. Go 서버가 해당 경로에 각 HTML을 제공하고 없는 경로는 404로 응답한다. 페이지 추가 시 `pages/routes.ts`·메타·서버 경로·SEO 검사를 함께 수정한다. 본문은 여전히 React 클라이언트 렌더링이며, 지도 개별 밭·샤토의 검색용 상세 페이지나 서버 렌더링은 포함하지 않는다.
@@ -133,7 +169,7 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
   ```
   `dem` 변환은 도 경계의 NoData를 병합하므로 **기존 D021·D071·D089 ASC도 같은 입력 디렉터리에 유지**한다. `terrain`은 두 산지 인덱스의 범위를 합쳐 `terrain.pmtiles`를 다시 만든다. 부르고뉴 `build`를 다시 실행했다면 위 `extras ... terrain`을 마지막에 실행한다. 기대한 INAO 명칭·경계나 고도 표본이 사라지면 빌드를 실패시킨다.
 - 52개 항목은 INAO 필지 경계로 표시한다. **Visan·Duché d’Uzès는 이 공개본에 필지 경계가 없어** 검색·목록·상세 정보만 제공한다. 임의 중심점·0 면적·추정 도형을 만들지 않는다. 법적 경계나 실제 식재·소유 면적을 뜻하지 않는다.
-- API: `/api/rhone`(AOC 목록·리외디), `/api/rhone/{id}`(지질 상세), `/tiles/rhone/{z}/{x}/{y}.mvt`, `/tiles/rhone-lieuxdits/{z}/{x}/{y}.mvt`. 장소 참조 `rh:<id>`는 기존 생산자·뀌베 연결 형식을 그대로 사용한다. 공식 출처가 확인된 생산자 6곳·뀌베 40종을 등록했다. 전체 생산자·와인 목록은 아니며, 셀러 위치는 공식 주소와 BAN 번지 일치가 확인된 3곳만 표시한다.
+- API: `/api/rhone`(AOC 목록·리외디), `/api/rhone/{id}`(지질 상세), `/tiles/rhone/{z}/{x}/{y}.mvt`, `/tiles/rhone-lieuxdits/{z}/{x}/{y}.mvt`. 장소 참조 `rh:<id>`는 기존 생산자·뀌베 연결 형식을 그대로 사용한다. 공식 출처가 확인된 생산자 26곳·뀌베 336종을 등록했다(2026-10-18, 북부·남부·디우아·코스티에르 포함, 공식 카탈로그가 없는 곳은 수입사 자료를 `secondary`로 표시). 전체 생산자·와인 목록은 아니며, 과거 생산만 확인된 뀌베는 넣지 않았다. 셀러 위치는 공식 주소와 BAN 번지 일치가 확인된 14곳만 표시한다.
 - UI: 기존 산지 전환·검색·상세 패널에 통합. AOC 목록에서 경계 없는 항목도 선택할 수 있다. 분류별 색상은 부르고뉴 등급과 별개이며 ‘기타 AOC’는 하위 등급이 아니다.
 - 지형: IGN RGE ALTI 5 m(D007·026·030·042·069·084), 고도·평균 경사·향, 3D, 경사/향 레이어, 직접 그리는 단면도를 제공한다. 단면의 론 AOC 분류는 부르고뉴 등급과 별개다. 기존 보르도 평면 기울임과 부르고뉴 3D는 유지한다.
 - 지질: [BRGM BD Charm-50](https://infoterre.brgm.fr/page/cartes-geologiques-departementales-150-000-bd-charm-50), 위 6개 도의 1:5만 지표 지질과 AOC별 면적 비율. 하천·수면: [IGN BD TOPO WFS](https://data.geopf.fr/wfs/ows), bbox 3.8,43.3–6.1,45.7. 리외디 12,160곳: [Etalab 지적도](https://cadastre.data.gouv.fr/datasets/cadastre-etalab), 같은 도의 지명 구역 중 AOC와 20% 이상 겹치는 곳(10 m 격자 추정). 리외디는 별도 등급·실제 식재·소유 경계가 아니다. 지도와 같은 분류 우선순위(광역보다 세부 분류 우선)를 적용한 뒤 가장 많이 겹치는 AOC를 연결하며, 생산자 와인과의 지적도 연결은 공식 근거 없이 추정하지 않는다.
@@ -197,3 +233,87 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 `uv run scripts/build_champagne.py`로 Cadastre Etalab(2026-09-01)과 IGN BD TOPO Vigne를 결합한 클릭 가능 지적 필지를 생성한다. `.data/build/champagne/index.json`이 있으면 샴파뉴 지역 선택이 활성화된다. 코뮌별 지연 로딩을 사용하며, `/api/champagne`와 `/api/champagne/{insee}`를 제공한다. 산출물은 기존과 같이 코드와 별도 배포 대상이다.
 
 이는 **공식 AOC 경계가 아니다.** 실제 지적 경계와 IGN 포도 재배 구역이 50% 이상 겹치는 탐색 후보이며, AOC·생산자 소유·크뤼 등급을 추정하지 않는다. 데이터 수집 범위·누락·라이선스·INAO 도면 조사 및 AOC 연결 제한은 [샴파뉴 데이터 기록](docs/champagne-data.md)을 따른다. 브라우저 검증: `CHROME=… node web/scripts/champagne.mjs [baseURL]`.
+
+### 나파·윌래밋 AVA (로컬 추가)
+
+- 기존 지도·검색·상세 패널에 나파 18개, 윌래밋 12개 AVA를 추가한다. AVA는 품질 등급이 아니다. 면적은 전체 경계의 면적이며 식재 면적·소유 경계가 아니다. Los Carneros와 Wild Horse Valley의 나파 외 경계도 보존한다.
+- 경계: [TTB AVA Map Explorer](https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer)의 Established만 수집한다(CC0). 법적 경계는 27 CFR Part 9가 우선한다. 원본 속성·조회 시각·요청 URL을 보존하고 NAD83 원본은 EPSG:4326으로 요청한다. Laurelwood/Tualatin CFR 중복 `9.` 오류는 정규화 필드만 교정한다.
+- 바탕지도: USGS The National Map의 USGSImageryOnly / USGSTopo. 미국 구역에는 IGN 타일을 사용하지 않는다.
+- 고도: USGS 3DEP 1/3 arc-second 약 10 m, NAVD88(m), public domain. 원본 7개 약 3.42 GB. 3D는 Web Mercator 재투영·쌍선형 보간·Terrarium PNG(z5–13, 512px), 구역 밖 원본 미포함 부분은 표시 연속성을 위해 보간한다. 요약은 UTM 10N 100 m 간격 내부 표본의 최소·최대·평균이며 정밀 극값/측량 결과가 아니다. 출처 발행일은 측량일을 의미하지 않는다. USGS는 가공 결과를 보증하지 않는다.
+- 경사·향·단면, 미국 토양·생산자·대표 와인은 이번 범위에 포함하지 않는다. 없는 정보를 추정하여 채우지 않는다. 고도 처리 완료 전에는 AVA 3D/고도 요약을 표시하지 않는다.
+
+```sh
+python3 scripts/fetch_ava_sources.py
+cp .data/raw/ava/established.geojson .data/build/ava.geojson
+uv run scripts/build_ava_terrain.py
+python3 -m unittest discover -s scripts -p 'test_fetch_ava_sources.py'
+uv run --with rasterio --with numpy --with pillow --with mercantile python -m unittest discover -s scripts -p 'test_ava_terrain.py'
+CHROME=<chrome-headless-shell> node web/scripts/ava.mjs http://127.0.0.1:18093
+```
+
+원본/카탈로그는 `.data/raw/ava/`, 서버 입력은 `.data/build/ava.geojson`, `ava-elevation.json`, `ava-terrain/`. 타일과 원본 해시가 일치하면 재실행 시 완료 파일을 재사용한다. 원본이 바뀌면 기존 `ava-terrain`을 별도 보관하고 새로 생성한다. 향후 배포는 데이터→코드 순서이며 별도 승인이 필요하다. 이번 작업은 운영을 변경하지 않는다.
+
+TNM 조회 장애 때는 자동으로 오래된 자료로 대체하지 않는다. 이번에 저장한 카탈로그를 명시적으로 재사용하려면 `uv run scripts/build_ava_terrain.py --catalog .data/raw/ava/dem/catalog.json`으로 실행한다. 중단된 TIFF 다운로드는 이어받는다.
+
+#### AVA 로컬 검증 (2026-10-18)
+
+- 경계 30개(나파 18/윌래밋 12), 고도 요약 30개. PNG 타일 4,553개(504/4,049), 총 1,854,041,031 bytes. 메타데이터와 실제 파일 수 일치 및 빈 파일 없음 확인.
+- `ava.mjs`: 한·영 패널, AVA 검색, 내부 영역 클릭, 선택 강조, 면 hover 미사용, 위성/지도 교체, 저장, 공유 링크 복원, 두 산지 3D 및 양수 지표 고도 조회, 부르고뉴 복귀, 모바일 390×844 지역/언어 버튼 겹침 없음 통과. AVA 타일 HTTP 오류/pageerror 0. 화면은 `.tmp/shots/ava-*.png`.
+- 기존 `hover.mjs`/`terrain.mjs` 회귀 통과. Python 9개, AVA Go 테스트, Go 전체 test/vet, staticcheck 2026.1, 웹 build 통과. 웹 전체는 42개 중 41개 통과: 별도 생산자 콘텐츠의 `Single-Vineyard collection.` 한국어 번역 누락에서 locale 검사 1개 실패. 해당 콘텐츠 변경은 이 작업에서 수정하지 않았다.
+- 실제 모바일 기기·운영 배포는 검증하지 않았다. 3D는 전처리한 지표 고도이며 건물/나무 높이를 포함하지 않는다.
+
+- 2026-10-19 AVA 표시 위계 보완: 전체 AVA는 금색 광역 경계·큰 이름, 하위/중첩 AVA는 밝은 청록색으로 구분한다. 위성사진에는 어두운 경계 외곽선과 글자 halo를 추가하며, 밝은 지도에는 같은 색 계열의 어두운 선과 밝은 halo를 사용한다. 전체 이름은 단일 지점으로 표시한다. 전체 채색은 줌 10.5부터 숨기지만 전체 이름은 11.5까지 유지하고 12.5까지 서서히 숨긴다. 세부 이름은 줌 10부터 10.5까지 서서히 표시한다(나파 3km 축척 화면에서 표시 확인). 품질 등급 구분은 아니다. 공통 AVA 렌더러로 나파·윌래밋에 적용한다. 웹 build/타입 검사, 관련 테스트 8개, AVA 브라우저 검증(3D·검색·클릭·저장·공유·언어·모바일·배경 전환) 통과.
+
+#### 미국 하위 재배 구역 (2026-10-19 로컬)
+
+- AVA 이름은 전체/하위를 모두 단일 Point로 표시한다. 폴리곤 타일마다 이름이 반복되던 문제를 제거했다. `ava-labels.mjs`는 McMinnville·Oakville의 줌 10.5/12/14/16, 평면/3D에서 ID별 라벨 1개를 검사한다.
+- 나파: [Napa County Permitted Agricultural Fields](https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0)의 `is_active=1 AND crop_list='GRAPE, WINE'` **등록 구역 2,051개**. 혼합 작물·비활성 구역은 제외한다. 실제 식재·지적·소유 경계로 해석하지 않는다. 원본에 밭 이름이 없으므로 추정 이름을 붙이지 않는다. 카운티 원본의 표시용 데이터 면책 조건을 유지한다.
+- 윌래밋: [Geofabrik Oregon 2026-10-17](https://download.geofabrik.de/north-america/us/oregon-261017.osm.pbf)에서 OSM `landuse=vineyard` 면을 추출해 수록된 AVA와 교차하는 **700개**를 표시한다(그중 이름 속성이 있는 면 145개). OSM의 수록 누락·오류가 있으며 최신 식재·소유권·공식 필지를 보증하지 않는다. © OpenStreetMap contributors / ODbL 1.0. `/api/us-vineyards/willamette`로 가공 좌표·출처·라이선스를 공개하며 TTB/카운티 원본과 분리한다.
+- [Oregon Wine Board Vineyard Atlas](https://industry.oregonwine.org/resources/toolkits/vineyard-atlas/)는 2027년 공개 예정이며 전체 DB/다운로드가 공개되지 않는다고 명시한다. 해당 데이터나 비공개 재배 블록은 사용하지 않았다. 확인하지 못한 더 작은 경계를 만들지 않는다.
+- 작은 구역은 줌 12부터 0.5–1.4px 경계, 있는 이름만 줌 14부터 단일 지점으로 표시한다. 클릭하면 출처·한계·경계 다운로드를 기존 상세 패널 형식으로 제공한다. AVA는 기존 굵기 유지. 면적/이름만으로 생산자 소유나 와인을 연결하지 않는다.
+- 원본은 `.data/raw/us-vineyards`, 산출물은 `.data/build/us-vineyards`. 카운티 원본에서 잘못된 도형 5개는 Shapely `make_valid`로 보정했고 각 feature의 `geometry_repaired`로 기록했다. 다운로드는 원본 건수/고유 ID, Oregon PBF는 제공 MD5를 검사한다. 데이터 게시·운영 배포는 별도 승인 대상.
+
+```sh
+python3 scripts/fetch_us_vineyards.py
+uv run scripts/build_us_vineyards.py
+uv run --with osmium==4.3.1 --with shapely==2.1.2 python -m unittest discover -s scripts -p test_us_vineyards.py
+CHROME=… node web/scripts/ava-labels.mjs http://127.0.0.1:18093
+CHROME=… node web/scripts/us-vineyards.mjs http://127.0.0.1:18093
+```
+
+### 산지 경계 표시 기준
+
+- 부르고뉴의 작은 밭과 미국 재배 구역·상파뉴 지적 필지는 얇은 선을 유지한다. 나파·윌래밋의 큰 AVA는 기존 2px(하위) / 3px(전체) 경계를 유지한다.
+- 보르도·론은 각 분류의 색을 유지하면서 위성사진에서 경계색을 밝게 하고, 확대 시 채색을 줄인다. 상파뉴는 큰 코뮌 경계(최대 2px + 대비용 외곽선)와 작은 지적 필지(0.5–1.6px)를 구분한다. 코뮌·지적 필지는 공식 AOC 경계가 아니다.
+- 론은 줌 8–10에도 간략화한 경계를 제공하고 줌 11부터 작은 조각을 포함한 원래 상세 경계로 전환한다. 저배율에서 작은 조각의 채색은 유지하며, 경계 타일은 기존 400 KiB 제한을 유지한다. 재생성: `go run ./cmd/pipeline extras -only rhone`. 화면 검증: `CHROME=… node web/scripts/boundary-consistency.mjs [baseURL]`.
+
+### 미국의 이름 있는 밭
+
+- `content/us-vineyards.json`: 공식 자료로 확인한 이름 143개(나파 48, 소노마 41, 윌래밋 54). 설명 31개, 품종 67개, 식재 연도 50개. 미국 전체 전수 목록이 아니며, 소유 관계나 현재 독점 공급을 의미하지 않는다. 수집 근거·한계는 `docs/us-content-2026-10-19.md`.
+- 이름만 확인한 밭에 좌표나 익명 카운티 구역을 임의로 붙이지 않는다. `geometry_ids`로 명시한 7개 밭/블록만 기존 OSM 경계와 연결한다. 나머지는 `위치 미확인`으로 검색되며 확대 버튼을 표시하지 않는다. 원래 OSM 출처·ODbL과 공식 이름 출처를 구분한다.
+- 나파 카운티 등록 구역 2,051개와 별도로, OSM에서 이름과 폴리곤이 있는 나파 구역 12개를 수록했다. `scripts/fetch_named_vineyards.py`는 나파·소노마 주변 원본을 수집하지만, `scripts/build_us_vineyards.py`는 현재 나파 AVA와 교차하는 닫힌 way만 지도에 넣는다. 와이너리 주소를 밭의 위치로 대신 쓰지 않는다.
+- 기존 오리건 OSM 데이터에서 `landuse=vineyard`로 태그된 AVA 전체 구역 56개를 개별 밭에서 제외했다. 수정 후 윌래밋 644개 구역, 이름 58개. 나파·윌래밋의 이름 있는 OSM 구역도 검색 가능하다.
+- 브라우저 확인: `CHROME=… node web/scripts/named-vineyards.mjs [baseURL]`. 공식 목록은 일부 조사분이며 나머지 생산자·과거 공급 밭·좌표·블록 경계 조사는 미완료다. 이름이 확인된 것과 지도 경계까지 확인된 것을 같은 완료 상태로 취급하지 않는다.
+
+#### 소노마와 개별 밭 이름 확대 (2026-10-19)
+
+- 소노마 TTB AVA 19개를 기존 탐색에 추가. 카르네로스는 나파·소노마 공유 단일 ID이며, 원본의 동일 West Sonoma Coast 중복 레코드는 하나로 유지한다. Sonoma County 자체를 AVA로 만들거나 Northern Sonoma를 전체 카운티 경계로 오인하지 않는다.
+- 재현: `python3 scripts/fetch_ava_sources.py --output .data/build/ava.geojson` → `python3 scripts/fetch_sonoma_avas.py` → `python3 scripts/fetch_named_vineyards.py` → `uv run scripts/build_us_vineyards.py`.
+- 소노마 OSM 이름 있는 면 37개, 고유 이름 27개(밭 내부 블록 포함)를 지도·검색·상세에 연결. 공식 출처 명칭 목록은 이후 콘텐츠 보강까지 총 143개로 확대했다. 이름 목록과 OSM geometry는 별개 출처이고 명시적으로 연결된 7곳 외에는 같은 위치로 추정하지 않는다.
+- 소노마는 USGS 3DEP 기반 고도·3D를 로컬 연결했다(2026-10-19, 19 AVA·1,202타일). 전체 미국 밭 전수 수록이 아니며, OSM 미등록 이름·공식 목록의 미연결 밭은 계속 조사 대상이다. 생산자 와인명/뀌베를 독립된 밭으로 부풀리지 않는다.
+
+미국 생산자 카탈로그(2026-10-19 로컬): 기본 등록 998곳(나파 526·소노마 121·윌래밋 351), 와인 확보 21곳·111종, 그중 78종은 이름 있는 밭과 연결된다. 생산자 탐색 지역과 포도 원산지는 별개이므로 미국 생산자는 다른 지원 미국 산지의 AVA·밭을 연결할 수 있으며, 밭의 원래 지역은 보존한다. 수집 범위와 공식 출처는 `docs/us-producers-2026-10-19.json` 및 `docs/us-content-2026-10-19.md`. 검증은 `CHROME=… node web/scripts/us-producers.mjs [baseURL]`.
+
+미국 공식 명부 확대: Napa Valley Vintners 524행, Sonoma County Vintners 127행, Oregon Wine Board 윌래밋 필터 429행을 검토해 977개 기본 항목을 추가했다. 중복 33행은 기존 항목에 대응하고, 시음장·행사·복합 브랜드 등 70행은 보류했다. 독립 양조장 998곳이나 전수 조사를 뜻하지 않는다. 이름·협회 제공 공식 사이트·출처만 추가했으며 신규 좌표·뀌베는 없다. 탐색 지역은 명부 소속이지 소재지·소유권의 증거가 아니다. 원본 해시와 항목별 처리 결과는 `docs/us-producer-directory-2026-10-19.json`, 재현 도구는 `scripts/import_us_producer_directories.py`, API·화면 검사는 `web/scripts/us-directory.mjs`. 기존 콘텐츠를 보존하며 운영 미배포.
+
+## 미국 상세 콘텐츠 후속 보강
+2026-10-19 로컬 후속분: Senses·Shea·Bethel Heights·Corison·Spottswoode 5곳에 공식 카탈로그 기반 54종을 추가했다. 미국 기본 등록 998개 중 와인 확보 26곳·165종, 이름 있는 밭 159곳(16곳 추가). 출처와 생산자별 건수는 `docs/us-enrichment-2026-10-19.json`, 회귀 검사는 `web/scripts/us-enrichment.mjs`. 과거 뀌베도 포함하며 현재 판매 목록이나 빈티지별 고정 배합을 뜻하지 않는다. 신규 좌표·경계 없음. 생산자 소개·나머지 972개 생산자 와인·하위 블록 경계는 미완료, 운영 미배포.
+
+### 미국 후속 검증 (2026-10-19, 로컬)
+
+- 최신 콘텐츠 합계: 기본 생산자/브랜드 항목 999개, 와인 확보 33곳·224종, 이름 있는 밭 176곳·설명 37곳. 이번 추가는 7곳의 와인 59종, 밭 이름 17곳, 설명 6곳이다. 출처/범위: `docs/us-content-wave3-2026-10-19.json`. 나머지 966개 항목의 와인 및 전체 생산자 소개는 미완료다. 현재 판매 전수 목록·독립 와이너리 수를 뜻하지 않으며 새 좌표·경계는 추정하지 않았다.
+- 범례는 선택한 산지가 아닌 실제 렌더링된 경계·포도밭·토양·생산자 레이어를 따른다. `web/scripts/visible-legends.mjs`로 산지 선택을 유지한 지도 이동 및 토글을 검사한다. 배경 공급자 자동 전환은 별도 미완료다.
+- 소노마 DEM 재현: `uv run scripts/build_ava_terrain.py --regions sonoma --output .tmp/sonoma-terrain-v2`. 원본은 USGS 3DEP 1/3 arc-second, 100m 표본 통계, 표시 줌 5–13. 19 AVA 전체에서 유효 표본 비율 99.9% 이상을 요구하며 통계에 보간 NoData를 넣지 않는다. 표시 범위 바깥 NoData는 가장자리 보간, 완전히 비어 있는 타일은 상위 타일의 표시용 보간을 이어 받는다. 해당 구간은 실측 고도가 아니다.
+- 기존 나파/윌래밋 데이터를 보존하고 소노마 타일 폴더·고도 메타데이터만 로컬 병합했다. 지역별 재생성은 새 출력 폴더에서 검증한 후 병합한다. 소노마 버전 마커는 `.data/build/ava-terrain/sonoma/version.txt`에 보관한다. 카르네로스 통계와 줌13 중첩 타일 4개가 나파와 동일함을 확인했다.
+- 정적 검사: `scripts/staticcheck.sh ./...` (v0.8.2 / 2026.2.2 고정). 실행 파일은 `.tmp/tools`에 설치하며 기존 전역 설치를 바꾸지 않는다. 도구 빌드에 필요한 Go 툴체인은 자동 다운로드될 수 있으며 저장소의 go.mod는 변경하지 않는다.
+- 브라우저: `us-content-wave3.mjs`, `sonoma.mjs`, `visible-legends.mjs`. 운영 배포는 하지 않았다.

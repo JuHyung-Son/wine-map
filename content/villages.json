@@ -1,486 +1,486 @@
 [
- {
-  "climat_id": "fixin",
-  "text_ko": "Fixin은 Dijon과 Gevrey-Chambertin 사이에 있는 마을이며, 1936년에 AOC로 인정되었고 Premier Cru 6곳을 포함한다. 생산은 대부분 Pinot Noir 레드이고 Chardonnay 화이트는 소량이다. BIVB는 이 레드를 병입 숙성이 필요한 ‘겨울 와인’으로 소개하며, 어릴 때는 탄닌이 강하고 다소 단단하다고 설명한다. Premier Cru는 동·남동향의 석회질 갈색 토양(해발 350~380m)에 자리한다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzA3Jnw=",
-    "type": "official",
-    "accessed": "2026-10-17"
-   }
-  ]
- },
- {
-  "climat_id": "gevrey-chambertin",
-  "text_ko": "Gevrey-Chambertin AOC는 Gevrey-Chambertin과 Brochon에서 생산되는 레드 전용 아펠라시옹으로, 1936년 9월에 제정되었고 Premier Cru 26곳을 포함한다. 마을에는 Chambertin, Chambertin-Clos de Bèze를 비롯한 Grand Cru 9곳이 있다. BIVB는 이 와인을 단단한 구조와 고운 탄닌을 지닌 강건한 와인이자 장기 숙성형 와인으로 설명한다. 해발 280~380m의 비탈에서 Premier Cru는 위쪽의 얕은 석회질 갈색 토양을 차지한다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzA5Jnw=",
-    "type": "official",
-    "accessed": "2026-10-17"
-   }
-  ]
- },
- {
-  "climat_id": "morey-saint-denis",
-  "text_ko": "Morey-Saint-Denis는 Gevrey-Chambertin과 Chambolle-Musigny 사이에 있으며, BIVB는 두 마을 와인 사이의 개성 있는 전이 지점으로 소개한다. 1936년에 AOC가 제정되었고 Premier Cru 20곳과 Grand Cru 5곳을 가진다. 대부분 Pinot Noir 레드이며 Chardonnay·Pinot Blanc 화이트가 소량 있다. 토양은 중기 쥐라기의 석회질·점토석회질이다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzU3Jnw=",
-    "type": "official",
-    "accessed": "2026-10-17"
-   }
-  ]
- },
- {
-  "climat_id": "chambolle-musigny",
-  "text_ko": "Chambolle-Musigny는 레드 전용 아펠라시옹으로 1936년 9월에 제정되었고 Premier Cru 24곳과 Grand Cru Musigny, Bonnes-Mares를 가진다. BIVB는 이 와인을 Côte de Nuits에서 흔히 가장 ‘여성적’이라 불리는 와인으로, 강도와 섬세함이 우아하게 어우러진다고 설명한다. 해발 250~300m의 동향 비탈은 토양이 얕고, 단단한 석회암 틈으로 뿌리가 깊이 내려간다. Premier Cru Les Amoureuses가 이 마을에 있다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MjY3Jnw=",
-    "type": "official",
-    "accessed": "2026-10-17"
-   }
-  ]
- },
- {
-  "climat_id": "vougeot",
-  "text_ko": "Vougeot는 작은 강 Vouge에서 이름을 얻었고, 12세기부터 이곳에 자리한 Cîteaux 수도원이 와인의 명성을 키웠다. 1936년에 AOC가 제정되었으며 Côte de Nuits에서는 드물게 레드(Pinot Noir)와 화이트(Chardonnay)를 모두 생산한다. Premier Cru는 4곳이고, 마을 면적의 큰 부분을 Grand Cru Clos de Vougeot가 차지한다. 위쪽은 얕은 석회질 갈색 토양, 아래쪽으로 내려가면 고운 점토 토양이다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9NDA5Jnw=",
-    "type": "official",
-    "accessed": "2026-10-17"
-   }
-  ]
- },
- {
-  "climat_id": "vosne-romanee",
-  "text_ko": "Vosne-Romanée AOC는 Vosne-Romanée와 Flagey-Échezeaux에서 생산되는 레드 전용 아펠라시옹이며 Premier Cru 14곳을 포함한다. Vosne-Romanée에는 Grand Cru 6곳, Flagey-Échezeaux에는 2곳이 있다. BIVB는 이 와인을 장기 숙성형으로 소개하며, 어릴 때는 엄격하게 느껴질 수 있고 병 속에서 구조와 풍성함이 발달한다고 설명한다. 마을급과 Premier Cru 포도밭은 Grand Cru의 위쪽 비탈이나 아래쪽 piémont에 자리하고, 토양은 석회질과 점토질 이회토가 섞여 있다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9NDA3Jnw=",
-    "type": "official",
-    "accessed": "2026-10-17"
-   }
-  ]
- },
- {
-  "climat_id": "nuits-saint-georges",
-  "text_ko": "Nuits-Saint-Georges는 Côte de Nuits라는 이름의 유래가 된 와인 도시로, AOC는 1936년 9월에 제정되었고 Premeaux-Prissey까지 포함한다. Premier Cru가 41곳이며, 생산은 대부분 Pinot Noir 레드이고 Chardonnay 화이트가 소량 있다. 포도밭은 Vosne-Romanée 쪽 북부와 남부의 두 구역으로 나뉘어 와인에 뉘앙스 차이가 있으며, BIVB는 몇 년 숙성 뒤에 진가를 드러내는 힘 있고 골격 있는 와인으로 설명한다. Confrérie des Chevaliers du Tastevin은 1934년 이곳에서 창설되었다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzYxJnw=",
-    "type": "official",
-    "accessed": "2026-10-17"
-   }
-  ]
- },
- {
-  "climat_id": "marsannay",
-  "text_ko": "Marsannay는 Côte de Nuits 북쪽 입구에 있어 ‘Côte de Nuits의 황금 문’으로 불리며, Chenôve, Marsannay-la-Côte, Couchey에 걸쳐 있다. 1987년에 AOC가 제정되었고, 레드·화이트·로제 세 가지 색을 모두 낼 수 있는 유일한 마을급 아펠라시옹이다. BIVB는 이 와인의 스타일이 이웃 Fixin, Gevrey-Chambertin과 비슷하다고 설명한다. 해발 255~390m 비탈과 piémont에 다양한 중기 쥐라기 토양이 분포한다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzM5Jnw=",
-    "type": "official",
-    "accessed": "2026-10-17"
-   }
-  ]
- },
- {
-  "climat_id": "beaune",
-  "text_ko": "본은 코트 드 본의 마을 AOC로 Pinot Noir 레드와 Chardonnay 화이트를 만든다. 오스피스 드 본의 와인 경매로도 알려져 있다. BIVB는 동쪽에서 남쪽을 향하는 해발 220~300m 비탈을 소개하며, 비탈 위의 얕은 석회질 토양과 아래쪽의 점토가 섞인 토양을 구분한다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/gallery_files/site/321/402/57486/57505.pdf",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "pommard",
-  "text_ko": "포마르는 본과 볼네 사이에 있는 Pinot Noir 레드 전용 AOC다. 1936년 인정되었다. BIVB는 강한 와인이라는 고정관념만으로 보기보다 밭·양조·숙성에 따른 차이를 살피라고 설명한다. 비탈에는 점토석회질 토양과 이회토가 나타나며, 산화철 때문에 붉은 토양이 보이는 곳도 있다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/gallery_files/site/321/402/77490/77725.pdf",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "chassagne-montrachet",
-  "text_ko": "샤사뉴 몽라셰는 Chardonnay 화이트뿐 아니라 Pinot Noir 레드도 만드는 코트 드 본의 마을 AOC다. 생산 구역에는 샤사뉴 몽라셰와 르미니가 포함된다. 마을 AOC와 별도로 Montrachet·Bâtard-Montrachet·Criots-Bâtard-Montrachet 그랑 크뤼가 있어 라벨의 정확한 산지명을 구별해서 읽는 것이 좋다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/chassagne-montrachet%2C2377%2C9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9Mjc1Jnw%3D",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "puligny-montrachet",
-  "text_ko": "퓔리니 몽라셰는 Chardonnay 화이트가 중심이지만 Pinot Noir 레드도 소량 생산하는 마을 AOC다. 1937년 인정되었으며, 동·남동향의 해발 230~320m 비탈에 밭들이 자리한다. BIVB는 석회질 갈색 토양과 이회토·점토석회질 토양이 나타나고, 깊이도 밭마다 다르다고 설명한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/puligny-montrachet%2C2458%2C9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9Mzc3Jnw%3D",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "saint-aubin",
-  "text_ko": "생토뱅은 코트 드 본 남부, 샤사뉴와 퓔리니 사이에 자리한 와인 마을이다. Chardonnay 화이트와 Pinot Noir 레드를 모두 만든다. 밭은 해발 300~350m에 있고 일부 비탈은 가파르다. BIVB는 화이트 재배지의 석회가 많은 밝은 점토와 레드 재배지의 갈색 점토를 구분해 소개한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/our-wines-our-terroir/the-bourgogne-winegrowing-region-and-its-appellations/saint-aubin%2C2458%2C9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzkwJnw%3D",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "mercurey",
-  "text_ko": "메르퀴레는 코트 샬로네즈의 마을 AOC로 Pinot Noir 레드가 중심이며 Chardonnay 화이트도 생산한다. 산지 조합은 해발 230~320m, 동쪽에서 남쪽을 향하는 비탈과 이회암·석회암 중심의 다양한 토양을 소개한다. AOC 구역은 메르퀴레 마을뿐 아니라 이웃 Saint-Martin-sous-Montaigu에도 걸쳐 있다.",
-  "sources": [
-   {
-    "url": "https://mercurey.com/appellation-mercurey-vins/",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "chablis",
-  "text_ko": "샤블리는 부르고뉴 북부 욘 지역, 오세르 가까이의 스랭강 주변에 펼쳐진 화이트 와인 산지다. 마을 AOC 구역은 샤블리 코뮌 하나에 한정되지 않는다. BIVB는 석회암과 작은 굴 화석이 나타나는 키메리지안 지층을 설명하며, 12세기부터 퐁티니 수도원의 수도사들이 포도 재배의 발전에 기여했다고 소개한다.",
-  "sources": [
-   {
-    "url": "https://www.chablis.fr/explorez/les-appellations-de-chablis/chablis/chablis,1246,6990.html",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "meursault",
-  "text_ko": "뫼르소는 코트 드 본의 마을 AOC로 Chardonnay 화이트가 중심이며 Pinot Noir 레드도 소량 생산한다. BIVB는 화이트의 견과류·꽃·감귤 계열 향과 풍부한 질감을 소개하면서도 클리마와 숙성에 따른 차이를 강조한다. 1937년 인정되었으며, 마을 이름 뒤에 Premier Cru와 밭 이름이 붙는 와인도 있다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/meursault,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzUwJnw=",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "volnay",
-  "text_ko": "볼네는 Pinot Noir 레드 전용 마을 AOC다. 코트 드 본의 동·남동향 비탈에 자리하며 밭의 높이는 대략 230~280m다. BIVB는 섬세한 향과 질감으로 소개하되 밭에 따라 더 힘찬 와인도 나온다고 설명한다. Santenots는 뫼르소 코뮌에서 생산되지만 Volnay 이름을 쓰는 구역이다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/volnay,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9NDAzJnw=",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "rully",
-  "text_ko": "륄리는 코트 샬로네즈에서 Chardonnay 화이트와 Pinot Noir 레드를 만드는 마을 AOC다. 생산 구역은 Rully와 Chagny 두 코뮌에 걸친다. 빌라주와 프르미에 크뤼가 모두 있으며, 마을은 크레망 드 부르고뉴 생산의 오랜 중심지이기도 하다. 라벨의 Rully와 Crémant de Bourgogne는 별도 아펠라시옹으로 구분한다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/rully,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9Mzg3Jnw=",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "givry",
-  "text_ko": "지브리는 Pinot Noir 레드가 중심이고 Chardonnay 화이트도 생산하는 코트 샬로네즈의 마을 AOC다. Givry·Dracy-le-Fort·Jambles가 생산 구역에 포함된다. BIVB는 레드가 젊을 때 탄닌과 구조가 뚜렷하고 병 숙성으로 부드러워지는 경향을 소개한다. 빌라주와 프르미에 크뤼를 구분해 살펴볼 수 있다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/givry,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzExJnw=",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "montagny",
-  "text_ko": "몽타니는 코트 샬로네즈 남쪽의 Chardonnay 화이트 전용 AOC다. Montagny-lès-Buxy·Buxy·Saint-Vallerin·Jully-lès-Buxy 네 마을의 밭을 포함한다. 1936년 인정되었으며 빌라주와 프르미에 크뤼가 있다. BIVB는 꽃·감귤·견과류 계열 향과 신선한 인상을 소개한다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/montagny,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzUxJnw=",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "bouzeron",
-  "text_ko": "부즈롱은 Chardonnay가 아닌 Aligoté로 만드는 화이트 전용 마을 AOC다. 코트 샬로네즈의 Bouzeron과 Chassey-le-Camp에서 생산한다. 1998년 마을 AOC가 되었으며, 이전의 Bourgogne Aligoté Bouzeron 명칭을 대신한다. 생산지 이름과 품종을 함께 읽으면 다른 부르고뉴 화이트와의 차이를 이해하기 쉽다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/bouzeron,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MjU4Jnw=",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "pouilly-fuisse",
-  "text_ko": "푸이 퓌세는 마코네의 Chardonnay 화이트 전용 AOC다. Fuissé·Solutré-Pouilly·Vergisson·Chaintré 네 마을에 걸쳐 있으며 솔뤼트레와 베르지송 암봉 주변의 비탈에 밭이 펼쳐진다. 2020년 프르미에 크뤼 22개 클리마가 인정되었다. 루아르의 Pouilly-Fumé와는 다른 산지다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/pouilly-fuisse,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzcyJnw=",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "pouilly-loche",
-  "text_ko": "푸이 로셰는 마코네의 Loché에서 만드는 Chardonnay 화이트 전용 마을 AOC다. 1940년 인정되었으며 생산 범위가 작은 산지다. BIVB는 밭에 따라 풍부하고 부드러운 표현부터 더 생기 있는 표현까지 나타난다고 설명한다. 공식 소개는 2024년 빈티지부터의 프르미에 크뤼 승격도 별도로 안내한다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/pouilly-loche,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9Mzc0Jnw=",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "pouilly-vinzelles",
-  "text_ko": "푸이 뱅젤은 마코네의 Vinzelles와 Loché에서 생산하는 Chardonnay 화이트 전용 AOC다. Chaintré와 이웃한 동향 비탈에 자리하며 점토석회질 토양이 중심이다. 푸이 퓌세나 푸이 로셰와 지리적으로 가깝지만 별도 아펠라시옹이다. 같은 산지 안에서도 비탈 위아래에 따라 토양 조건이 다르다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/pouilly-vinzelles,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9Mzc1Jnw=",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "saint-veran",
-  "text_ko": "생베랑은 푸이 퓌세 주변에 두 구역으로 나뉘어 펼쳐진 마코네의 Chardonnay 화이트 AOC다. 1971년 인정되었다. 북쪽 Prissé·Davayé와 남쪽 Chânes·Chasselas·Leynes·Saint-Vérand 등 여러 마을을 포함한다. 마을 이름 Saint-Vérand에는 끝의 d가 있지만 와인 AOC Saint-Véran에는 없다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/saint-veran,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9Mzk2Jnw=",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "vire-clesse",
-  "text_ko": "비레 클레세는 마코네의 Chardonnay 화이트 전용 마을 AOC다. Viré와 Clessé의 이름을 합쳤으며 두 마을을 포함한 주변 코뮌에서 생산한다. 공식 소개는 기존 Mâcon-Viré·Mâcon-Clessé 화이트 명칭을 대신하게 된 과정을 설명한다. 밭 이름을 덧붙일 수 있지만 프르미에 크뤼 등급과 같은 뜻은 아니다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/vire-clesse,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9NDAxJnw=",
-    "type": "official",
-    "accessed": "2026-10-18"
-   }
-  ]
- },
- {
-  "climat_id": "irancy",
-  "text_ko": "Irancy는 부르고뉴 북부 오세르 남쪽의 레드 전용 마을급 AOC다. 주품종은 Pinot Noir이며, 지역 전통 품종 César를 일부 섞기도 한다. BIVB는 체리·카시스 등 과실 향과 단단하면서도 벨벳 같은 구조를 특징으로 설명한다. 포도밭은 마을을 둘러싼 비탈의 이회토·석회질 토양에 자리한다.",
-  "sources": [
-   {
-    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/irancy,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzE4Jnw%3D",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "saint-bris",
-  "text_ko": "Saint-Bris는 오세르 인근의 화이트 전용 마을급 AOC다. Chardonnay가 아니라 Sauvignon Blanc·Sauvignon Gris를 사용하는 점이 특징이다. BIVB는 드라이하고 가볍고 신선한 스타일에 자몽·귤·복숭아와 잎사귀를 연상시키는 향을 소개한다. 포도밭에는 쥐라기 석회질 토양이 분포하며, 산지는 Saint-Bris-le-Vineux 마을 하나에 한정되지 않는다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/our-wines-our-terroir/bourgogne-and-its-appellations/gallery_files/site/321/402/57644/57712.pdf",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "vezelay",
-  "text_ko": "Vézelay는 욘 지역의 Chardonnay 화이트 전용 마을급 AOC로, Vézelay·Asquins·Saint-Père·Tharoiseau에서 생산된다. BIVB는 꽃·배·복숭아 향, 부드러운 과실감과 감귤류를 연상시키는 산뜻함을 특징으로 설명한다. 포도밭은 Cure 계곡 주변의 석회암·이회토 비탈에 자리한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/vezelay,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjU2Jnw%3D",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "cote-de-beaune",
-  "text_ko": "여기서 Côte de Beaune는 넓은 코트 드 본 지역 전체가 아니라 Beaune 코뮌의 마을급 AOC를 뜻하며, Côte de Beaune-Villages와도 다르다. Beaune 위쪽 비탈에서 Pinot Noir 레드와 Chardonnay 화이트를 생산한다. BIVB는 레드를 붉은 과실 향과 둥글면서 단단한 구조로, 화이트를 감귤 향과 부드러운 질감·생기 있는 산도의 조화로 소개한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/gallery_files/site/321/402/79294/79364.pdf",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "aloxe-corton",
-  "text_ko": "Aloxe-Corton은 코르통 언덕 주변의 마을급 AOC로, Pinot Noir 레드가 중심이며 Chardonnay 화이트는 드물다. BIVB는 레드의 붉고 검은 과실 향과 탄탄하고 풍부한 구조를 소개한다. 마을 이름에 Corton이 들어가지만 Corton 그랑 크뤼와 같은 등급은 아니다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/aloxe-corton,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjExJnw=",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "ladoix",
-  "text_ko": "Ladoix는 Ladoix-Serrigny의 마을급 AOC로 Pinot Noir 레드와 Chardonnay 화이트를 생산한다. BIVB는 레드를 딸기·체리 향과 둥글고 유연한 질감으로, 화이트를 아카시아·익은 과실 향과 신선함이 받쳐 주는 풍성함으로 설명한다. Ladoix 및 Ladoix Premier Cru는 Corton 그랑 크뤼와 구분된다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/ladoix,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzI1Jnw=",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "pernand-vergelesses",
-  "text_ko": "Pernand-Vergelesses는 Pinot Noir 레드와 Chardonnay 화이트를 생산하는 코트 드 본의 마을급 AOC다. BIVB는 레드의 딸기·라즈베리·제비꽃 향과 잘 녹아든 탄닌을, 화이트의 흰 꽃 향과 조화로운 미네랄 인상을 소개한다. 인근 Corton·Corton-Charlemagne 그랑 크뤼와 마을급 와인은 구분해야 한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/pernand-vergelesses,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzY0Jnw=",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "chorey-les-beaune",
-  "text_ko": "Chorey-lès-Beaune는 코트 드 본의 낮은 비탈에 자리한 마을급 AOC다. Pinot Noir 레드가 중심이며 Chardonnay 화이트도 생산한다. BIVB는 레드를 비교적 가볍고 유연하며 탄닌이 지나치지 않은 스타일로 설명한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/chorey-les-beaune,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjgwJnw=",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "auxey-duresses",
-  "text_ko": "Auxey-Duresses는 Pinot Noir 레드와 Chardonnay 화이트를 생산하는 코트 드 본의 마을급 AOC이며 Premier Cru도 포함한다. BIVB는 레드의 카시스·블랙베리 같은 검은 과실 향과 꽃 향, 유연하고 살집 있는 입안을 특징으로 소개한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/auxey-duresses,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjE0Jnw=",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "blagny",
-  "text_ko": "Blagny AOC는 Meursault와 Puligny-Montrachet 코뮌에서 생산하는 Pinot Noir 레드 전용 명칭이며 Premier Cru도 포함한다. BIVB는 짙은 루비빛에서 검붉은 체리빛을 띠는 레드로 소개한다. 같은 주변 지역의 화이트는 밭 위치에 따라 Meursault 또는 Puligny-Montrachet 명칭을 사용하므로 Blagny 레드와 혼동하지 않아야 한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/blagny,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjIyJnw=",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "maranges",
-  "text_ko": "Maranges는 Cheilly-lès-Maranges·Dezize-lès-Maranges·Sampigny-lès-Maranges의 마을급 AOC다. Pinot Noir 레드가 중심이며 Chardonnay 화이트도 있다. BIVB는 레드의 붉은 과실·향신료 향, 신선함과 부드럽게 녹아든 탄닌을 소개한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/maranges,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzM4Jnw=",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "monthelie",
-  "text_ko": "Monthélie는 Pinot Noir 레드와 Chardonnay 화이트를 생산하는 코트 드 본의 마을급 AOC다. BIVB는 레드의 체리·카시스 향과 단단하면서 벨벳 같은 질감을, 화이트의 레몬·사과·헤이즐넛 향과 산도가 받쳐 주는 부드러움을 소개한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/monthelie,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzU0Jnw=",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "saint-romain",
-  "text_ko": "Saint-Romain은 Pinot Noir 레드와 Chardonnay 화이트를 생산하는 코트 드 본의 마을급 AOC다. BIVB는 레드의 라즈베리·체리 같은 붉은 과실 향과 숙성에 따른 향신료 뉘앙스를, 화이트의 흰 꽃 향과 미네랄 인상을 소개한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/saint-romain,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzkzJnw=",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "santenay",
-  "text_ko": "Santenay는 Santenay와 Remigny에서 생산하는 마을급 AOC이며 Premier Cru도 포함한다. Pinot Noir 레드와 Chardonnay 화이트가 있다. BIVB는 레드의 꽃·붉은 과실 향과 단단하되 섬세한 탄닌을, 화이트의 신선하고 꽃 향이 나는 스타일을 소개한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/santenay,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9Mzk3Jnw=",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "savigny-les-beaune",
-  "text_ko": "Savigny-lès-Beaune는 코트 드 본의 마을급 AOC로 Pinot Noir 레드와 Chardonnay·Pinot Blanc 화이트를 생산한다. BIVB는 레드의 체리·라즈베리·제비꽃 향과 둥글고 균형 잡힌 구조를, 화이트의 꽃·감귤 향과 생기 있는 산도를 소개한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/savigny-les-beaune,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9NDAwJnw=",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "petit-chablis",
-  "text_ko": "Petit Chablis는 샤블리 지역의 Chardonnay 화이트 전용 마을급 AOC다. BIVB는 흰 꽃·레몬·자몽 향과 가볍고 생기 있는 입안, 균형 잡힌 산도를 특징으로 소개한다. 이름에 Chablis가 들어가지만 Chablis·Chablis Premier Cru·Chablis Grand Cru와는 별도 명칭이다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/petit-chablis,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzY1Jnw=",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "cote-de-beaune-villages",
-  "text_ko": "Côte de Beaune-Villages는 코트 드 본 여러 코뮌에 걸친 Pinot Noir 레드 전용 마을급 AOC다. Beaune 코뮌에 한정되는 Côte de Beaune AOC와 다르다. BIVB는 생산 지역에 따라 차이가 있으며, 북쪽의 와인에서는 붉고 검은 과실·꽃 향과 유연한 스타일을 소개한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/cote-de-beaune-villages,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9Mjk4Jnw=",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- },
- {
-  "climat_id": "cote-de-nuits-villages",
-  "text_ko": "Côte de Nuits-Villages는 Fixin·Brochon과 코트 드 뉘 남부의 여러 코뮌에 걸친 마을급 AOC다. Pinot Noir 레드가 중심이며 Chardonnay 화이트도 생산한다. BIVB는 레드의 체리·카시스 향과 살집 있는 구조를, 화이트의 흰 꽃·과실 향과 생기 있는 스타일을 소개한다.",
-  "sources": [
-   {
-    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/cote-de-nuits-villages,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9Mjk5Jnw=",
-    "type": "official",
-    "accessed": "2026-10-19"
-   }
-  ]
- }
+  {
+    "climat_id": "fixin",
+    "text_ko": "Fixin은 Dijon과 Gevrey-Chambertin 사이에 있는 마을이며, 1936년에 AOC로 인정되었고 Premier Cru 6곳을 포함한다. 생산은 대부분 Pinot Noir 레드이고 Chardonnay 화이트는 소량이다. BIVB는 이 레드를 병입 숙성이 필요한 ‘겨울 와인’으로 소개하며, 어릴 때는 탄닌이 강하고 다소 단단하다고 설명한다. Premier Cru는 동·남동향의 석회질 갈색 토양(해발 350~380m)에 자리한다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzA3Jnw=",
+        "type": "official",
+        "accessed": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "climat_id": "gevrey-chambertin",
+    "text_ko": "Gevrey-Chambertin AOC는 Gevrey-Chambertin과 Brochon에서 생산되는 레드 전용 아펠라시옹으로, 1936년 9월에 제정되었고 Premier Cru 26곳을 포함한다. 마을에는 Chambertin, Chambertin-Clos de Bèze를 비롯한 Grand Cru 9곳이 있다. BIVB는 이 와인을 단단한 구조와 고운 탄닌을 지닌 강건한 와인이자 장기 숙성형 와인으로 설명한다. 해발 280~380m의 비탈에서 Premier Cru는 위쪽의 얕은 석회질 갈색 토양을 차지한다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzA5Jnw=",
+        "type": "official",
+        "accessed": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "climat_id": "morey-saint-denis",
+    "text_ko": "Morey-Saint-Denis는 Gevrey-Chambertin과 Chambolle-Musigny 사이에 있으며, BIVB는 두 마을 와인 사이의 개성 있는 전이 지점으로 소개한다. 1936년에 AOC가 제정되었고 Premier Cru 20곳과 Grand Cru 5곳을 가진다. 대부분 Pinot Noir 레드이며 Chardonnay·Pinot Blanc 화이트가 소량 있다. 토양은 중기 쥐라기의 석회질·점토석회질이다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzU3Jnw=",
+        "type": "official",
+        "accessed": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "climat_id": "chambolle-musigny",
+    "text_ko": "Chambolle-Musigny는 레드 전용 아펠라시옹으로 1936년 9월에 제정되었고 Premier Cru 24곳과 Grand Cru Musigny, Bonnes-Mares를 가진다. BIVB는 이 와인을 Côte de Nuits에서 흔히 가장 ‘여성적’이라 불리는 와인으로, 강도와 섬세함이 우아하게 어우러진다고 설명한다. 해발 250~300m의 동향 비탈은 토양이 얕고, 단단한 석회암 틈으로 뿌리가 깊이 내려간다. Premier Cru Les Amoureuses가 이 마을에 있다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MjY3Jnw=",
+        "type": "official",
+        "accessed": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "climat_id": "vougeot",
+    "text_ko": "Vougeot는 작은 강 Vouge에서 이름을 얻었고, 12세기부터 이곳에 자리한 Cîteaux 수도원이 와인의 명성을 키웠다. 1936년에 AOC가 제정되었으며 Côte de Nuits에서는 드물게 레드(Pinot Noir)와 화이트(Chardonnay)를 모두 생산한다. Premier Cru는 4곳이고, 마을 면적의 큰 부분을 Grand Cru Clos de Vougeot가 차지한다. 위쪽은 얕은 석회질 갈색 토양, 아래쪽으로 내려가면 고운 점토 토양이다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9NDA5Jnw=",
+        "type": "official",
+        "accessed": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "climat_id": "vosne-romanee",
+    "text_ko": "Vosne-Romanée AOC는 Vosne-Romanée와 Flagey-Échezeaux에서 생산되는 레드 전용 아펠라시옹이며 Premier Cru 14곳을 포함한다. Vosne-Romanée에는 Grand Cru 6곳, Flagey-Échezeaux에는 2곳이 있다. BIVB는 이 와인을 장기 숙성형으로 소개하며, 어릴 때는 엄격하게 느껴질 수 있고 병 속에서 구조와 풍성함이 발달한다고 설명한다. 마을급과 Premier Cru 포도밭은 Grand Cru의 위쪽 비탈이나 아래쪽 piémont에 자리하고, 토양은 석회질과 점토질 이회토가 섞여 있다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9NDA3Jnw=",
+        "type": "official",
+        "accessed": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "climat_id": "nuits-saint-georges",
+    "text_ko": "Nuits-Saint-Georges는 Côte de Nuits라는 이름의 유래가 된 와인 도시로, AOC는 1936년 9월에 제정되었고 Premeaux-Prissey까지 포함한다. Premier Cru가 41곳이며, 생산은 대부분 Pinot Noir 레드이고 Chardonnay 화이트가 소량 있다. 포도밭은 Vosne-Romanée 쪽 북부와 남부의 두 구역으로 나뉘어 와인에 뉘앙스 차이가 있으며, BIVB는 몇 년 숙성 뒤에 진가를 드러내는 힘 있고 골격 있는 와인으로 설명한다. Confrérie des Chevaliers du Tastevin은 1934년 이곳에서 창설되었다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzYxJnw=",
+        "type": "official",
+        "accessed": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "climat_id": "marsannay",
+    "text_ko": "Marsannay는 Côte de Nuits 북쪽 입구에 있어 ‘Côte de Nuits의 황금 문’으로 불리며, Chenôve, Marsannay-la-Côte, Couchey에 걸쳐 있다. 1987년에 AOC가 제정되었고, 레드·화이트·로제 세 가지 색을 모두 낼 수 있는 유일한 마을급 아펠라시옹이다. BIVB는 이 와인의 스타일이 이웃 Fixin, Gevrey-Chambertin과 비슷하다고 설명한다. 해발 255~390m 비탈과 piémont에 다양한 중기 쥐라기 토양이 분포한다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzM5Jnw=",
+        "type": "official",
+        "accessed": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "climat_id": "beaune",
+    "text_ko": "본은 코트 드 본의 마을 AOC로 Pinot Noir 레드와 Chardonnay 화이트를 만든다. 오스피스 드 본의 와인 경매로도 알려져 있다. BIVB는 동쪽에서 남쪽을 향하는 해발 220~300m 비탈을 소개하며, 비탈 위의 얕은 석회질 토양과 아래쪽의 점토가 섞인 토양을 구분한다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/gallery_files/site/321/402/57486/57505.pdf",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "pommard",
+    "text_ko": "포마르는 본과 볼네 사이에 있는 Pinot Noir 레드 전용 AOC다. 1936년 인정되었다. BIVB는 강한 와인이라는 고정관념만으로 보기보다 밭·양조·숙성에 따른 차이를 살피라고 설명한다. 비탈에는 점토석회질 토양과 이회토가 나타나며, 산화철 때문에 붉은 토양이 보이는 곳도 있다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/gallery_files/site/321/402/77490/77725.pdf",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "chassagne-montrachet",
+    "text_ko": "샤사뉴 몽라셰는 Chardonnay 화이트뿐 아니라 Pinot Noir 레드도 만드는 코트 드 본의 마을 AOC다. 생산 구역에는 샤사뉴 몽라셰와 르미니가 포함된다. 마을 AOC와 별도로 Montrachet·Bâtard-Montrachet·Criots-Bâtard-Montrachet 그랑 크뤼가 있어 라벨의 정확한 산지명을 구별해서 읽는 것이 좋다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/chassagne-montrachet%2C2377%2C9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9Mjc1Jnw%3D",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "puligny-montrachet",
+    "text_ko": "퓔리니 몽라셰는 Chardonnay 화이트가 중심이지만 Pinot Noir 레드도 소량 생산하는 마을 AOC다. 1937년 인정되었으며, 동·남동향의 해발 230~320m 비탈에 밭들이 자리한다. BIVB는 석회질 갈색 토양과 이회토·점토석회질 토양이 나타나고, 깊이도 밭마다 다르다고 설명한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/puligny-montrachet%2C2458%2C9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9Mzc3Jnw%3D",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "saint-aubin",
+    "text_ko": "생토뱅은 코트 드 본 남부, 샤사뉴와 퓔리니 사이에 자리한 와인 마을이다. Chardonnay 화이트와 Pinot Noir 레드를 모두 만든다. 밭은 해발 300~350m에 있고 일부 비탈은 가파르다. BIVB는 화이트 재배지의 석회가 많은 밝은 점토와 레드 재배지의 갈색 점토를 구분해 소개한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/our-wines-our-terroir/the-bourgogne-winegrowing-region-and-its-appellations/saint-aubin%2C2458%2C9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzkwJnw%3D",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "mercurey",
+    "text_ko": "메르퀴레는 코트 샬로네즈의 마을 AOC로 Pinot Noir 레드가 중심이며 Chardonnay 화이트도 생산한다. 산지 조합은 해발 230~320m, 동쪽에서 남쪽을 향하는 비탈과 이회암·석회암 중심의 다양한 토양을 소개한다. AOC 구역은 메르퀴레 마을뿐 아니라 이웃 Saint-Martin-sous-Montaigu에도 걸쳐 있다.",
+    "sources": [
+      {
+        "url": "https://mercurey.com/appellation-mercurey-vins/",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "chablis",
+    "text_ko": "샤블리는 부르고뉴 북부 욘 지역, 오세르 가까이의 스랭강 주변에 펼쳐진 화이트 와인 산지다. 마을 AOC 구역은 샤블리 코뮌 하나에 한정되지 않는다. BIVB는 석회암과 작은 굴 화석이 나타나는 키메리지안 지층을 설명하며, 12세기부터 퐁티니 수도원의 수도사들이 포도 재배의 발전에 기여했다고 소개한다.",
+    "sources": [
+      {
+        "url": "https://www.chablis.fr/explorez/les-appellations-de-chablis/chablis/chablis,1246,6990.html",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "meursault",
+    "text_ko": "뫼르소는 코트 드 본의 마을 AOC로 Chardonnay 화이트가 중심이며 Pinot Noir 레드도 소량 생산한다. BIVB는 화이트의 견과류·꽃·감귤 계열 향과 풍부한 질감을 소개하면서도 클리마와 숙성에 따른 차이를 강조한다. 1937년 인정되었으며, 마을 이름 뒤에 Premier Cru와 밭 이름이 붙는 와인도 있다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/meursault,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzUwJnw=",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "volnay",
+    "text_ko": "볼네는 Pinot Noir 레드 전용 마을 AOC다. 코트 드 본의 동·남동향 비탈에 자리하며 밭의 높이는 대략 230~280m다. BIVB는 섬세한 향과 질감으로 소개하되 밭에 따라 더 힘찬 와인도 나온다고 설명한다. Santenots는 뫼르소 코뮌에서 생산되지만 Volnay 이름을 쓰는 구역이다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/volnay,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9NDAzJnw=",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "rully",
+    "text_ko": "륄리는 코트 샬로네즈에서 Chardonnay 화이트와 Pinot Noir 레드를 만드는 마을 AOC다. 생산 구역은 Rully와 Chagny 두 코뮌에 걸친다. 빌라주와 프르미에 크뤼가 모두 있으며, 마을은 크레망 드 부르고뉴 생산의 오랜 중심지이기도 하다. 라벨의 Rully와 Crémant de Bourgogne는 별도 아펠라시옹으로 구분한다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/rully,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9Mzg3Jnw=",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "givry",
+    "text_ko": "지브리는 Pinot Noir 레드가 중심이고 Chardonnay 화이트도 생산하는 코트 샬로네즈의 마을 AOC다. Givry·Dracy-le-Fort·Jambles가 생산 구역에 포함된다. BIVB는 레드가 젊을 때 탄닌과 구조가 뚜렷하고 병 숙성으로 부드러워지는 경향을 소개한다. 빌라주와 프르미에 크뤼를 구분해 살펴볼 수 있다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/givry,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzExJnw=",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "montagny",
+    "text_ko": "몽타니는 코트 샬로네즈 남쪽의 Chardonnay 화이트 전용 AOC다. Montagny-lès-Buxy·Buxy·Saint-Vallerin·Jully-lès-Buxy 네 마을의 밭을 포함한다. 1936년 인정되었으며 빌라주와 프르미에 크뤼가 있다. BIVB는 꽃·감귤·견과류 계열 향과 신선한 인상을 소개한다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/montagny,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzUxJnw=",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "bouzeron",
+    "text_ko": "부즈롱은 Chardonnay가 아닌 Aligoté로 만드는 화이트 전용 마을 AOC다. 코트 샬로네즈의 Bouzeron과 Chassey-le-Camp에서 생산한다. 1998년 마을 AOC가 되었으며, 이전의 Bourgogne Aligoté Bouzeron 명칭을 대신한다. 생산지 이름과 품종을 함께 읽으면 다른 부르고뉴 화이트와의 차이를 이해하기 쉽다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/bouzeron,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MjU4Jnw=",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "pouilly-fuisse",
+    "text_ko": "푸이 퓌세는 마코네의 Chardonnay 화이트 전용 AOC다. Fuissé·Solutré-Pouilly·Vergisson·Chaintré 네 마을에 걸쳐 있으며 솔뤼트레와 베르지송 암봉 주변의 비탈에 밭이 펼쳐진다. 2020년 프르미에 크뤼 22개 클리마가 인정되었다. 루아르의 Pouilly-Fumé와는 다른 산지다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/pouilly-fuisse,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzcyJnw=",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "pouilly-loche",
+    "text_ko": "푸이 로셰는 마코네의 Loché에서 만드는 Chardonnay 화이트 전용 마을 AOC다. 1940년 인정되었으며 생산 범위가 작은 산지다. BIVB는 밭에 따라 풍부하고 부드러운 표현부터 더 생기 있는 표현까지 나타난다고 설명한다. 공식 소개는 2024년 빈티지부터의 프르미에 크뤼 승격도 별도로 안내한다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/pouilly-loche,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9Mzc0Jnw=",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "pouilly-vinzelles",
+    "text_ko": "푸이 뱅젤은 마코네의 Vinzelles와 Loché에서 생산하는 Chardonnay 화이트 전용 AOC다. Chaintré와 이웃한 동향 비탈에 자리하며 점토석회질 토양이 중심이다. 푸이 퓌세나 푸이 로셰와 지리적으로 가깝지만 별도 아펠라시옹이다. 같은 산지 안에서도 비탈 위아래에 따라 토양 조건이 다르다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/pouilly-vinzelles,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9Mzc1Jnw=",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "saint-veran",
+    "text_ko": "생베랑은 푸이 퓌세 주변에 두 구역으로 나뉘어 펼쳐진 마코네의 Chardonnay 화이트 AOC다. 1971년 인정되었다. 북쪽 Prissé·Davayé와 남쪽 Chânes·Chasselas·Leynes·Saint-Vérand 등 여러 마을을 포함한다. 마을 이름 Saint-Vérand에는 끝의 d가 있지만 와인 AOC Saint-Véran에는 없다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/saint-veran,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9Mzk2Jnw=",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "vire-clesse",
+    "text_ko": "비레 클레세는 마코네의 Chardonnay 화이트 전용 마을 AOC다. Viré와 Clessé의 이름을 합쳤으며 두 마을을 포함한 주변 코뮌에서 생산한다. 공식 소개는 기존 Mâcon-Viré·Mâcon-Clessé 화이트 명칭을 대신하게 된 과정을 설명한다. 밭 이름을 덧붙일 수 있지만 프르미에 크뤼 등급과 같은 뜻은 아니다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/vire-clesse,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9NDAxJnw=",
+        "type": "official",
+        "accessed": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "climat_id": "irancy",
+    "text_ko": "Irancy는 부르고뉴 북부 오세르 남쪽의 레드 전용 마을급 AOC다. 주품종은 Pinot Noir이며, 지역 전통 품종 César를 일부 섞기도 한다. BIVB는 체리·카시스 등 과실 향과 단단하면서도 벨벳 같은 구조를 특징으로 설명한다. 포도밭은 마을을 둘러싼 비탈의 이회토·석회질 토양에 자리한다.",
+    "sources": [
+      {
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/irancy,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzE4Jnw%3D",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "saint-bris",
+    "text_ko": "Saint-Bris는 오세르 인근의 화이트 전용 마을급 AOC다. Chardonnay가 아니라 Sauvignon Blanc·Sauvignon Gris를 사용하는 점이 특징이다. BIVB는 드라이하고 가볍고 신선한 스타일에 자몽·귤·복숭아와 잎사귀를 연상시키는 향을 소개한다. 포도밭에는 쥐라기 석회질 토양이 분포하며, 산지는 Saint-Bris-le-Vineux 마을 하나에 한정되지 않는다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/our-wines-our-terroir/bourgogne-and-its-appellations/gallery_files/site/321/402/57644/57712.pdf",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "vezelay",
+    "text_ko": "Vézelay는 욘 지역의 Chardonnay 화이트 전용 마을급 AOC로, Vézelay·Asquins·Saint-Père·Tharoiseau에서 생산된다. BIVB는 꽃·배·복숭아 향, 부드러운 과실감과 감귤류를 연상시키는 산뜻함을 특징으로 설명한다. 포도밭은 Cure 계곡 주변의 석회암·이회토 비탈에 자리한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/vezelay,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjU2Jnw%3D",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "cote-de-beaune",
+    "text_ko": "여기서 Côte de Beaune는 넓은 코트 드 본 지역 전체가 아니라 Beaune 코뮌의 마을급 AOC를 뜻하며, Côte de Beaune-Villages와도 다르다. Beaune 위쪽 비탈에서 Pinot Noir 레드와 Chardonnay 화이트를 생산한다. BIVB는 레드를 붉은 과실 향과 둥글면서 단단한 구조로, 화이트를 감귤 향과 부드러운 질감·생기 있는 산도의 조화로 소개한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/gallery_files/site/321/402/79294/79364.pdf",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "aloxe-corton",
+    "text_ko": "Aloxe-Corton은 코르통 언덕 주변의 마을급 AOC로, Pinot Noir 레드가 중심이며 Chardonnay 화이트는 드물다. BIVB는 레드의 붉고 검은 과실 향과 탄탄하고 풍부한 구조를 소개한다. 마을 이름에 Corton이 들어가지만 Corton 그랑 크뤼와 같은 등급은 아니다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/aloxe-corton,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjExJnw=",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "ladoix",
+    "text_ko": "Ladoix는 Ladoix-Serrigny의 마을급 AOC로 Pinot Noir 레드와 Chardonnay 화이트를 생산한다. BIVB는 레드를 딸기·체리 향과 둥글고 유연한 질감으로, 화이트를 아카시아·익은 과실 향과 신선함이 받쳐 주는 풍성함으로 설명한다. Ladoix 및 Ladoix Premier Cru는 Corton 그랑 크뤼와 구분된다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/ladoix,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzI1Jnw=",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "pernand-vergelesses",
+    "text_ko": "Pernand-Vergelesses는 Pinot Noir 레드와 Chardonnay 화이트를 생산하는 코트 드 본의 마을급 AOC다. BIVB는 레드의 딸기·라즈베리·제비꽃 향과 잘 녹아든 탄닌을, 화이트의 흰 꽃 향과 조화로운 미네랄 인상을 소개한다. 인근 Corton·Corton-Charlemagne 그랑 크뤼와 마을급 와인은 구분해야 한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/pernand-vergelesses,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzY0Jnw=",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "chorey-les-beaune",
+    "text_ko": "Chorey-lès-Beaune는 코트 드 본의 낮은 비탈에 자리한 마을급 AOC다. Pinot Noir 레드가 중심이며 Chardonnay 화이트도 생산한다. BIVB는 레드를 비교적 가볍고 유연하며 탄닌이 지나치지 않은 스타일로 설명한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/chorey-les-beaune,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjgwJnw=",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "auxey-duresses",
+    "text_ko": "Auxey-Duresses는 Pinot Noir 레드와 Chardonnay 화이트를 생산하는 코트 드 본의 마을급 AOC이며 Premier Cru도 포함한다. BIVB는 레드의 카시스·블랙베리 같은 검은 과실 향과 꽃 향, 유연하고 살집 있는 입안을 특징으로 소개한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/auxey-duresses,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjE0Jnw=",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "blagny",
+    "text_ko": "Blagny AOC는 Meursault와 Puligny-Montrachet 코뮌에서 생산하는 Pinot Noir 레드 전용 명칭이며 Premier Cru도 포함한다. BIVB는 짙은 루비빛에서 검붉은 체리빛을 띠는 레드로 소개한다. 같은 주변 지역의 화이트는 밭 위치에 따라 Meursault 또는 Puligny-Montrachet 명칭을 사용하므로 Blagny 레드와 혼동하지 않아야 한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/blagny,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjIyJnw=",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "maranges",
+    "text_ko": "Maranges는 Cheilly-lès-Maranges·Dezize-lès-Maranges·Sampigny-lès-Maranges의 마을급 AOC다. Pinot Noir 레드가 중심이며 Chardonnay 화이트도 있다. BIVB는 레드의 붉은 과실·향신료 향, 신선함과 부드럽게 녹아든 탄닌을 소개한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/maranges,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzM4Jnw=",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "monthelie",
+    "text_ko": "Monthélie는 Pinot Noir 레드와 Chardonnay 화이트를 생산하는 코트 드 본의 마을급 AOC다. BIVB는 레드의 체리·카시스 향과 단단하면서 벨벳 같은 질감을, 화이트의 레몬·사과·헤이즐넛 향과 산도가 받쳐 주는 부드러움을 소개한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/monthelie,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzU0Jnw=",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "saint-romain",
+    "text_ko": "Saint-Romain은 Pinot Noir 레드와 Chardonnay 화이트를 생산하는 코트 드 본의 마을급 AOC다. BIVB는 레드의 라즈베리·체리 같은 붉은 과실 향과 숙성에 따른 향신료 뉘앙스를, 화이트의 흰 꽃 향과 미네랄 인상을 소개한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/saint-romain,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzkzJnw=",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "santenay",
+    "text_ko": "Santenay는 Santenay와 Remigny에서 생산하는 마을급 AOC이며 Premier Cru도 포함한다. Pinot Noir 레드와 Chardonnay 화이트가 있다. BIVB는 레드의 꽃·붉은 과실 향과 단단하되 섬세한 탄닌을, 화이트의 신선하고 꽃 향이 나는 스타일을 소개한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/santenay,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9Mzk3Jnw=",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "savigny-les-beaune",
+    "text_ko": "Savigny-lès-Beaune는 코트 드 본의 마을급 AOC로 Pinot Noir 레드와 Chardonnay·Pinot Blanc 화이트를 생산한다. BIVB는 레드의 체리·라즈베리·제비꽃 향과 둥글고 균형 잡힌 구조를, 화이트의 꽃·감귤 향과 생기 있는 산도를 소개한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/savigny-les-beaune,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9NDAwJnw=",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "petit-chablis",
+    "text_ko": "Petit Chablis는 샤블리 지역의 Chardonnay 화이트 전용 마을급 AOC다. BIVB는 흰 꽃·레몬·자몽 향과 가볍고 생기 있는 입안, 균형 잡힌 산도를 특징으로 소개한다. 이름에 Chablis가 들어가지만 Chablis·Chablis Premier Cru·Chablis Grand Cru와는 별도 명칭이다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/petit-chablis,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MzY1Jnw=",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "cote-de-beaune-villages",
+    "text_ko": "Côte de Beaune-Villages는 코트 드 본 여러 코뮌에 걸친 Pinot Noir 레드 전용 마을급 AOC다. Beaune 코뮌에 한정되는 Côte de Beaune AOC와 다르다. BIVB는 생산 지역에 따라 차이가 있으며, 북쪽의 와인에서는 붉고 검은 과실·꽃 향과 유연한 스타일을 소개한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/cote-de-beaune-villages,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9Mjk4Jnw=",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "climat_id": "cote-de-nuits-villages",
+    "text_ko": "Côte de Nuits-Villages는 Fixin·Brochon과 코트 드 뉘 남부의 여러 코뮌에 걸친 마을급 AOC다. Pinot Noir 레드가 중심이며 Chardonnay 화이트도 생산한다. BIVB는 레드의 체리·카시스 향과 살집 있는 구조를, 화이트의 흰 꽃·과실 향과 생기 있는 스타일을 소개한다.",
+    "sources": [
+      {
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/cote-de-nuits-villages,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9Mjk5Jnw=",
+        "type": "official",
+        "accessed": "2026-10-19"
+      }
+    ]
+  }
 ]

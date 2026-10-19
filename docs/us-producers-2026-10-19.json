@@ -1,0 +1,149 @@
+{
+  "accessed": "2026-10-19",
+  "scope": "US producer catalogue expansion; no inferred coordinates or ownership; no current-stock guarantee",
+  "producers": [
+    {
+      "id": "aubert",
+      "region": "napa",
+      "wines": 13,
+      "sources": [
+        "https://www.aubertwines.com/category-wines/chardonnay/",
+        "https://www.aubertwines.com/category-wines/pinot/"
+      ]
+    },
+    {
+      "id": "martinelli",
+      "region": "sonoma",
+      "wines": 4,
+      "sources": [
+        "https://www.martinelliwinery.com/trade-media/"
+      ]
+    },
+    {
+      "id": "heitz-cellar",
+      "region": "napa",
+      "wines": 10,
+      "sources": [
+        "https://heitzcellar.com/trade/"
+      ]
+    },
+    {
+      "id": "walter-scott-wines",
+      "region": "willamette",
+      "wines": 7,
+      "sources": [
+        "https://www.walterscottwines.com/event-listings"
+      ]
+    },
+    {
+      "id": "bergstrom-wines",
+      "region": "willamette",
+      "wines": 3,
+      "sources": [
+        "https://bergstromwines.com/place/",
+        "https://bergstromwines.com/farm/silice-vineyard/"
+      ]
+    },
+    {
+      "id": "beaux-freres",
+      "region": "willamette",
+      "wines": 2,
+      "sources": [
+        "https://beauxfreres.com/acquire/",
+        "https://beauxfreres.com/product/2017-beaux-freres-sequitur-pinot-noir-750ml/"
+      ]
+    },
+    {
+      "id": "elk-cove-vineyards",
+      "region": "willamette",
+      "wines": 10,
+      "sources": [
+        "https://elkcove.com/trade/wine-fact-sheets/",
+        "https://elkcove.com/wine-club/past-club-releases/"
+      ]
+    },
+    {
+      "id": "penner-ash-wine-cellars",
+      "region": "willamette",
+      "wines": 13,
+      "sources": [
+        "https://www.pennerash.com/shop-wines-pinot-noir/"
+      ]
+    },
+    {
+      "id": "ridge-vineyards",
+      "region": "sonoma",
+      "wines": 3,
+      "sources": [
+        "https://www.ridgewine.com/wines/"
+      ]
+    },
+    {
+      "id": "abreu-vineyards",
+      "region": "napa",
+      "wines": 6,
+      "sources": [
+        "https://www.abreuvineyards.com/wines/"
+      ]
+    },
+    {
+      "id": "far-niente",
+      "region": "napa",
+      "wines": 3,
+      "sources": [
+        "https://farniente.com/wineries/far-niente",
+        "https://farniente.com/shop/collections/cabernet-sauvignon"
+      ]
+    },
+    {
+      "id": "nickel-nickel",
+      "region": "napa",
+      "wines": 3,
+      "sources": [
+        "https://farniente.com/shop/collections/cabernet-sauvignon",
+        "https://farniente.com/wineries/nickel-and-nickel"
+      ]
+    },
+    {
+      "id": "bella-union",
+      "region": "napa",
+      "wines": 1,
+      "sources": [
+        "https://farniente.com/wineries/bella-union"
+      ]
+    },
+    {
+      "id": "post-beam",
+      "region": "napa",
+      "wines": 1,
+      "sources": [
+        "https://farniente.com/shop/collections/cabernet-sauvignon"
+      ]
+    },
+    {
+      "id": "enroute",
+      "region": "sonoma",
+      "wines": 1,
+      "sources": [
+        "https://farniente.com/shop/wines/2023-enroute-pinot-noir-russian-river-valley-les-pommiers"
+      ]
+    },
+    {
+      "id": "opus-one",
+      "region": "napa",
+      "wines": 2,
+      "sources": [
+        "https://www.opusonewinery.com/current-releases/"
+      ]
+    },
+    {
+      "id": "duckhorn-vineyards",
+      "region": "napa",
+      "wines": 6,
+      "sources": [
+        "https://www.duckhorn.com/collections/duckhorn-vineyards-red-wine?cursor=eyJsYXN0X2lkIjo4MjY4NzEyNTA5NTE0LCJvZmZzZXQiOjQ3fQ%3D%3D&direction=next",
+        "https://www.duckhorn.com/products/duckhorn-vineyards-napa-valley-merlot"
+      ]
+    }
+  ]
+}

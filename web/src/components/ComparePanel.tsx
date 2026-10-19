@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { useOutsideDismiss } from "./dismiss";
 import { text, translate, useLocale } from "../locale";
 import type { Entry } from "../api";
 import { gradeColor, gradeLabel } from "../grades";
@@ -48,6 +50,8 @@ function Arrow({ deg }: { deg: number }) {
 /** Compare tray (chips) and the side-by-side table it opens. */
 export function ComparePanel({ entries, open, onOpen, onClose, onRemove, onPickId }: Props) {
   useLocale();
+  const dismissRef=useRef<HTMLElement>(null);
+  useOutsideDismiss(dismissRef,onClose);
   if (entries.length === 0) return null;
   if (!open) {
     return (
@@ -68,7 +72,7 @@ export function ComparePanel({ entries, open, onOpen, onClose, onRemove, onPickI
   }
   const max = (r: Row) => Math.max(...entries.map((e) => r.num!(e)), 1e-9);
   return (
-    <section className="compare" role="dialog" aria-label={translate("클리마 비교")}>
+    <section ref={dismissRef} className="compare" role="dialog" aria-label={translate("클리마 비교")}>
       <header className="compare-head">
         <h2>{translate("클리마 비교")}</h2>
         <button className="icon-btn" onClick={onClose} aria-label={translate("비교 닫기")}>

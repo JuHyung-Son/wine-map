@@ -12,6 +12,9 @@ export const fullTitle = (page?: string) => (page ? `${translate(page)} · ${BRA
 
 /** Every data source on the map: [name, what it provides, licence, url]. */
 export const SOURCES: [string, string, string, string][] = [
+  ["TTB AVA Map Explorer", "나파·윌래밋 AVA 참고 경계", "CC0", "https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer"],
+  ["USGS 3DEP", "미국 지표 고도 약 10 m; 재투영·보간한 3D 및 100 m 표본 통계", "Public domain", "https://www.usgs.gov/3d-elevation-program"],
+  ["USGS The National Map / USDA NAIP", "미국 배경 지도·항공사진", "Public domain", "https://www.usgs.gov/the-national-map-data-delivery"],
   ["INAO", "AOC 밭 경계(부르고뉴·보르도), 등급", "Licence Ouverte 2.0", "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"],
   ["IGN Géoplateforme", "항공사진, Plan IGN 지도, 건물 높이, 하천(BD TOPO), 고도(RGE ALTI)", "Licence Ouverte 2.0", "https://geoservices.ign.fr/"],
   ["Etalab · 지적(PCI)", "리외디 경계와 이름", "Licence Ouverte 2.0", "https://cadastre.data.gouv.fr/"],

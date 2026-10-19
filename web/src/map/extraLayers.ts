@@ -214,7 +214,7 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       layout: { visibility: vis(l.grades), "fill-sort-key": ["get", "s"] },
       paint: {
         "fill-color": rhoneCategoryExpr,
-        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0.35, 13, 0.16],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0.4, 11, 0.32, 14, 0.12, 17, 0.05],
         "fill-antialias": false,
       },
     },
@@ -224,11 +224,10 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       source: "rhone",
       "source-layer": "rh_line",
       layout: { visibility: vis(l.grades), "line-join": "round" },
-      // parcel-level outlines: faint far out (they draw every enclave),
-      // full close in
+      // Fine parcel boundaries stay thin; brighten their own hue on satellite imagery.
       paint: {
-        "line-color": sat ? "#f4efe6" : rhoneCategoryExpr,
-        "line-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0.2, 11, 0.65, 13, 0.85],
+        "line-color": sat ? ["interpolate", ["linear"], 0.55, 0, rhoneCategoryExpr, 1, "#ffffff"] : rhoneCategoryExpr,
+        "line-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0.65, 11, 0.85, 13, 0.95],
         "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.6, 13, 1.2],
       },
     },
@@ -241,7 +240,7 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       paint: {
         "fill-color": bxRegionExpr,
         // communal AOCs (Margaux, Pomerol ...) stronger than the districts
-        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, ["match", ["get", "t"], 2, 0.55, 0.28], 13, ["match", ["get", "t"], 2, 0.3, 0.1]],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, ["match", ["get", "t"], 2, 0.55, 0.28], 11, ["match", ["get", "t"], 2, 0.4, 0.2], 14, ["match", ["get", "t"], 2, 0.16, 0.08], 17, 0.05],
         "fill-antialias": false,
       },
     },
@@ -251,11 +250,10 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       source: "bordeaux",
       "source-layer": "bx_line",
       layout: { visibility: vis(l.grades), "line-join": "round" },
-      // parcel-level outlines: faint far out (they draw every enclave),
-      // full close in
+      // Fine parcel boundaries stay thin; brighten their own hue on satellite imagery.
       paint: {
-        "line-color": sat ? "#f4efe6" : bxRegionExpr,
-        "line-opacity": ["interpolate", ["linear"], ["zoom"], 8, ["match", ["get", "t"], 2, 0.5, 0.12], 11, ["match", ["get", "t"], 2, 0.85, 0.5], 13, 0.85],
+        "line-color": sat ? ["interpolate", ["linear"], 0.55, 0, bxRegionExpr, 1, "#ffffff"] : bxRegionExpr,
+        "line-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0.65, 11, 0.85, 13, 0.95],
         "line-width": ["interpolate", ["linear"], ["zoom"], 8, ["match", ["get", "t"], 2, 0.9, 0.4], 13, ["match", ["get", "t"], 2, 1.6, 1]],
       },
     },
@@ -437,7 +435,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
 /** Applies the layer card's toggles to a live map. */
 export function applyToggles(map: MLMap, l: LayerToggles) {
   const set = (id: string, on: boolean) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", vis(on));
-  for (const id of ["cp-lieu-label", "cp-district-label", "cp-commune", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label"]) set(id, l.grades);
+  for (const id of ["vineyard-fill", "vineyard-line", "vineyard-label", "vineyard-pick", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
   for (const id of ["ld-hit", "ld-line", "ld-label", "rh-ld-hit", "rh-ld-line", "rh-ld-label"]) set(id, l.lieuxdits);
   for (const id of ["geol-fill", "geol-line"]) set(id, l.soil);
   for (const id of ["water-fill", "river-line", "river-label"]) set(id, l.hydro);

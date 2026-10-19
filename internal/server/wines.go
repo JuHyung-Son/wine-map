@@ -212,6 +212,21 @@ func (s *Server) resolvePlace(ref string) (Place, error) {
 	box := func(b [4]float64) *[4]float64 { return &b }
 	found := false
 	switch kind {
+	case "ava":
+		if s.ava != nil {
+			for _, e := range s.ava.Entries {
+				if e.ID == id {
+					p.Name, p.Region, p.BBox, found = e.Name, e.Region, box(e.BBox), true
+					break
+				}
+			}
+		}
+	case "vineyard":
+		if s.vineyards != nil {
+			if e, ok := s.vineyards.named[id]; ok {
+				p.Name, p.Region, p.BBox, found = e.Name, e.Region, e.BBox, true
+			}
+		}
 	case "commune":
 		if s.champagne != nil {
 			if c, ok := s.champagne.communes[id]; ok {
@@ -247,16 +262,22 @@ func (s *Server) resolvePlace(ref string) (Place, error) {
 	return p, nil
 }
 
-// placeIn resolves a reference that must lie in region.
+// placeIn validates the producer/place association. US wineries may source
+// named vineyards across the supported US regions (for example Napa and Sonoma).
 func (s *Server) placeIn(ref, region string) (Place, error) {
 	p, err := s.resolvePlace(ref)
-	if err == nil && p.Region != region {
+	usRegion := func(r string) bool { return r == "napa" || r == "sonoma" || r == "willamette" }
+	crossUS := (p.Kind == "vineyard" || p.Kind == "ava") && usRegion(region) && usRegion(p.Region)
+	if err == nil && p.Region != region && !crossUS {
 		err = fmt.Errorf("place %q is in %s, not %s", ref, p.Region, region)
 	}
 	return p, err
 }
 
 func knownRegion(r string) bool {
+	if r == "napa" || r == "sonoma" || r == "willamette" {
+		return true
+	}
 	for _, v := range placeRegion {
 		if v == r {
 			return true

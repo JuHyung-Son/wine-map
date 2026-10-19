@@ -82,7 +82,7 @@ function About() {
       <ul>
         <li>{translate("모든 정보에는 출처를 붙이고, 신뢰도를 배지로 표시합니다: 도멘 공식, 2차 자료, 추정.")}</li>
         <li>{translate("출처로 확인되지 않은 내용은 넣지 않습니다. 비어 있는 정보는 아직 확인하지 못한 것입니다.")}</li>
-        <li>{translate("경계와 등급은 학습용 참고 정보입니다. 공식 경계는 INAO 도면을 따릅니다.")}</li>
+        <li>{translate("경계와 등급은 학습용 참고 정보입니다. 프랑스 경계는 INAO 공식 자료, 미국 AVA 경계는 27 CFR Part 9가 우선합니다.")}</li>
       </ul>
 
       <h2>{translate("앞으로")}</h2>
@@ -157,7 +157,7 @@ function Guide() {
       </nav>
 
       <h2 id="start">{translate("시작하기")}</h2>
-      <p>{translate("첫 화면은 부르고뉴 전체입니다. 위쪽 칩으로 코트 드 뉘, 코트 드 본 같은 하위 지역으로 바로 이동하고, [부르고뉴 | 보르도] 전환 버튼으로 산지를 바꿉니다.")}</p>
+      <p>{translate("첫 화면은 부르고뉴 전체입니다. 위쪽 칩으로 코트 드 뉘, 코트 드 본 같은 하위 지역으로 바로 이동하고, 지역 전환 버튼으로 프랑스·미국 산지를 바꿉니다.")}</p>
 
       <h2 id="search">{translate("검색과 라벨 읽기")}</h2>
       <ul>
@@ -231,6 +231,8 @@ function Guide() {
 
       <h2 id="terms">{translate("용어")}</h2>
       <dl className="terms">
+        <dt>AVA</dt>
+        <dd>{translate("미국의 지정 와인 산지. 품질 등급이나 생산자 소유 경계가 아닙니다.")}</dd>
         <dt>AOC</dt>
         <dd>{translate("원산지 통제 명칭. 지역·마을·밭 단위로 정해진 생산 지역과 규정.")}</dd>
         <dt>{translate("클리마 (climat)")}</dt>

@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { useOutsideDismiss } from "./dismiss";
 import { text, translate, useLocale } from "../locale";
 import { useMemo } from "react";
 import type { Entry } from "../api";
@@ -46,10 +48,12 @@ export function villageStats(tree: RegionNode[]): { region: string; villages: Vi
 
 export function StatsPanel({ tree, onClose, onPickId }: Props) {
   useLocale();
+  const dismissRef=useRef<HTMLElement>(null);
+  useOutsideDismiss(dismissRef,onClose);
   const groups = useMemo(() => villageStats(tree), [tree]);
   const maxHa = Math.max(1, ...groups.flatMap((g) => g.villages.map((v) => Math.max(v.villageHa, v.premierHa + v.grandHa))));
   return (
-    <section className="stats" role="dialog" aria-label={translate("마을별 통계")}>
+    <section ref={dismissRef} className="stats" role="dialog" aria-label={translate("마을별 통계")}>
       <header className="compare-head">
         <h2>{translate("마을별 통계")}</h2>
         <button className="icon-btn" onClick={onClose} aria-label={translate("통계 닫기")}>
