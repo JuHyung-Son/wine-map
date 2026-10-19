@@ -1,27 +1,38 @@
-// Google Analytics 4. On only in the production build, on the public host, and
-// when VITE_GA_ID (the GA4 measurement ID, e.g. G-XXXXXXX) is set at build time
-// (web/.env.production). Local runs and the browser scripts send nothing.
+import { getLocale } from "./locale";
 
 type Params = Record<string, string | number | boolean | undefined>;
-
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
   }
 }
-
 const GA_ID = (import.meta.env.VITE_GA_ID as string | undefined)?.trim();
-const HOSTS = ["winegis.com"];
 let on = false;
+let selectedRegion: string | undefined;
+export function setAnalyticsRegion(region: string) { selectedRegion = region; }
 
-/** Load gtag.js once. Page views are sent by GA itself (each page is a full load). */
+// Never send free text (search queries, error messages, contact fields) to GA.
+const PARAMS = new Set(["climat_id", "feature_kind", "feature_id", "region", "selected_region", "entry_point", "layer", "enabled", "analysis", "story", "label", "step", "steps", "kind", "result_count", "result_position", "search_type", "section", "error_code", "resource_type"]);
+export function analyticsParams(params: Params): Params {
+  return Object.fromEntries(Object.entries(params).filter(([k,v]) => PARAMS.has(k) && v !== undefined && (typeof v !== "number" || Number.isFinite(v))).map(([k,v]) => [k, typeof v === "boolean" ? String(v) : typeof v === "string" ? v.slice(0,100) : v]));
+}
+export function analyticsLocation(href: string): string {
+  const u = new URL(href);
+  const query = new URLSearchParams();
+  // Campaign labels are controlled by our UTM naming convention; no share camera or arbitrary query values.
+  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "lang"]) {
+    const v = u.searchParams.get(key);
+    if (v && /^[a-zA-Z0-9_-]{1,100}$/.test(v)) query.set(key,v);
+  }
+  return u.origin + u.pathname + (query.size ? `?${query}` : "");
+}
 export function initAnalytics() {
-  if (on || !GA_ID || import.meta.env.DEV || !HOSTS.includes(location.hostname)) return;
+  if (on || !GA_ID || import.meta.env.DEV || location.hostname !== "winegis.com") return;
   on = true;
   window.dataLayer = window.dataLayer || [];
-  // gtag must push the arguments object, not an array
   window.gtag = function gtag() {
+    // gtag requires an arguments object, not an array.
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer!.push(arguments);
   };
@@ -29,26 +40,21 @@ export function initAnalytics() {
   window.gtag("config", GA_ID, {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
+    page_location: analyticsLocation(location.href),
+    page_referrer: document.referrer ? new URL(document.referrer).origin : "",
+    ui_language: getLocale(),
   });
   const s = document.createElement("script");
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
   document.head.appendChild(s);
-  trackErrors();
-}
-
-/** One custom event. No-op when analytics is off. */
-export function track(name: string, params: Params = {}) {
-  if (on) window.gtag?.("event", name, params);
-}
-
-/** Uncaught errors as GA "exception" events, at most a few per page. */
-function trackErrors() {
-  let left = 10;
-  const send = (msg: string) => {
-    if (left-- <= 0) return;
-    track("exception", { description: msg.slice(0, 150), fatal: false });
+  let errors = 0;
+  const send = (error_code: string) => {
+    if (errors++ < 10) track("exception", { error_code });
   };
-  window.addEventListener("error", (e) => send(`${e.message} @ ${(e.filename || "").split("/").pop()}:${e.lineno}`));
-  window.addEventListener("unhandledrejection", (e) => send(`promise: ${String((e.reason as Error)?.message ?? e.reason)}`));
+  window.addEventListener("error", () => send("uncaught_error"));
+  window.addEventListener("unhandledrejection", () => send("unhandled_rejection"));
+}
+export function track(name: string, params: Params = {}) {
+  if (on) window.gtag?.("event", name, { selected_region: selectedRegion, ui_language: getLocale(), measurement_version: "2", ...analyticsParams(params) });
 }

@@ -2,8 +2,8 @@
 # requires-python = ">=3.10"
 # dependencies = ["google-auth==2.38.0", "requests==2.32.3"]
 # ///
-"""Register WineGIS event parameters as GA4 custom dimensions and set data
-retention to 14 months, through the GA Admin API (v1beta).
+"""Configure WineGIS GA4 definitions, key events, audiences and collection settings.
+Uses the GA Admin API v1alpha; run --dry-run before applying.
 
     uv run deploy/ga_setup.py --key /path/outside/repo/sa.json [--dry-run]
 
@@ -14,6 +14,8 @@ already exist are skipped.
 """
 
 import argparse
+import json
+import re
 import pathlib
 import sys
 
@@ -22,13 +24,20 @@ from google.auth.transport.requests import Request
 from google.oauth2 import service_account
 
 MEASUREMENT_ID = "G-NME0XLZP09"
-API = "https://analyticsadmin.googleapis.com/v1beta"
+API = "https://analyticsadmin.googleapis.com/v1alpha"
 SCOPE = "https://www.googleapis.com/auth/analytics.edit"
 REPO = pathlib.Path(__file__).resolve().parent.parent
 
-# Event parameters sent by web/src (track(...) calls). search_term is a
-# built-in GA dimension and is not registered.
+# Controlled parameters sent by web/src. Raw search terms are not collected.
 DIMENSIONS = [
+    ("selected_region", "선택된 산지", "산지 탐색 메뉴 상태이며 객체 소속과 다를 수 있음"),
+    ("ui_language", "화면 언어", "ko 또는 en"),
+    ("entry_point", "상세 진입 경로", "map search shared_link navigation"),
+    ("measurement_version", "측정 버전", "이벤트 계약 버전"),
+    ("search_type", "검색 유형", "name 또는 label"),
+    ("section", "콘텐츠 섹션", "사용자가 연 콘텐츠 섹션"),
+    ("error_code", "오류 코드", "원문 메시지 없는 분류 코드"),
+    ("resource_type", "실패 자원 종류", "map 또는 source"),
     ("climat_id", "밭(클리마) ID", "select_climat: 연 클리마"),
     ("feature_kind", "지도 요소 종류", "select_feature: chateau/bx/producer/lieudit 등"),
     ("feature_id", "지도 요소 ID", "select_feature: 연 요소의 id"),
@@ -47,6 +56,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--key", required=True, help="service account JSON key (keep it outside the repo)")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--evidence", type=pathlib.Path, help="Write settings before/after (no credentials)")
     a = ap.parse_args()
 
     key = pathlib.Path(a.key).expanduser().resolve()
@@ -58,11 +68,18 @@ def main() -> int:
     s = requests.Session()
     s.headers["Authorization"] = f"Bearer {cred.token}"
 
+    evidence = []
+
     def call(method: str, path: str, **kw):
         r = s.request(method, f"{API}/{path}", timeout=30, **kw)
         if r.status_code >= 400:
             sys.exit(f"{method} {path}: {r.status_code} {r.text[:300]}")
-        return r.json()
+        data = r.json()
+        evidence.append({"method": method, "path": path, "status": r.status_code, "data": data})
+        if a.evidence:
+            a.evidence.parent.mkdir(parents=True, exist_ok=True)
+            a.evidence.write_text(json.dumps(evidence, ensure_ascii=False, indent=2))
+        return data
 
     def pages(path: str, field: str):
         token = None
@@ -75,11 +92,13 @@ def main() -> int:
 
     # find the property whose web stream carries our measurement id
     prop = None
+    stream = None
     for acct in pages("accountSummaries", "accountSummaries"):
         for p in acct.get("propertySummaries", []):
             for st in pages(f"{p['property']}/dataStreams", "dataStreams"):
                 if st.get("webStreamData", {}).get("measurementId") == MEASUREMENT_ID:
                     prop = p["property"]
+                    stream = st["name"]
     if not prop:
         sys.exit(f"no property visible to {cred.service_account_email} has stream {MEASUREMENT_ID}; "
                  "add the service account to the GA property as Editor")
@@ -100,6 +119,55 @@ def main() -> int:
     if not a.dry_run and ret.get("eventDataRetention") != "FOURTEEN_MONTHS":
         call("PATCH", f"{prop}/dataRetentionSettings", params={"updateMask": "eventDataRetention"},
              json={"eventDataRetention": "FOURTEEN_MONTHS"})
+    def ensure(collection, key, desired):
+        existing = {x[key]: x for x in pages(collection, collection.split("/")[-1])}
+        for body in desired:
+            old = existing.get(body[key])
+            if old:
+                if any(old.get(k) != v for k,v in body.items()):
+                    sys.exit(f"conflict: {collection} {body[key]} differs; inspect before changing")
+                print(f"  exists {collection.split('/')[-1]} {body[key]}")
+                continue
+            print(f"  create {collection.split('/')[-1]} {body[key]}")
+            if not a.dry_run:
+                created = call("POST", collection, json=body)
+                verified = call("GET", created["name"])
+                assert all(verified.get(k) == v for k,v in body.items()), body[key]
+
+    ensure(f"{prop}/customMetrics", "parameterName", [
+        {"parameterName": key, "displayName": name, "description": desc, "scope": "EVENT", "measurementUnit": "STANDARD"}
+        for key,name,desc in [("result_count", "검색 결과 수", "search_results 이벤트로 필터하여 평균을 계산"), ("result_position", "선택 결과 순위", "search_result_select의 1부터 시작하는 순위")]
+    ])
+    ensure(f"{stream}/eventCreateRules", "destinationEvent", [{
+        "destinationEvent": "detail_open", "sourceCopyParameters": True,
+        "eventConditions": [{"field": "event_name", "comparisonType": "REGULAR_EXPRESSION", "value": "^(select_climat|select_feature)$"}],
+    }])
+    ensure(f"{prop}/keyEvents", "eventName", [
+        {"eventName": name, "countingMethod": count} for name,count in [("detail_open", "ONCE_PER_SESSION"), ("contact_sent", "ONCE_PER_EVENT")]
+    ])
+    audiences = []
+    for name,events in [("WineGIS 검색 사용자", ["search_results", "search"]), ("WineGIS 상세 탐색 사용자", ["select_climat", "select_feature"]), ("WineGIS 콘텐츠 탐색 사용자", ["story_open", "content_section_open"])]:
+        audiences.append({"displayName": name, "description": "최근 30일 해당 행동 사용자. 광고 연동 없음.", "membershipDurationDays": 30,
+            "filterClauses": [{"clauseType": "INCLUDE", "simpleFilter": {"scope": "AUDIENCE_FILTER_SCOPE_ACROSS_ALL_SESSIONS", "filterExpression": {"andGroup": {"filterExpressions": [{"orGroup": {"filterExpressions": [{"eventFilter": {"eventName": event}} for event in events]}}]}}}}]})
+    ensure(f"{prop}/audiences", "displayName", audiences)
+    # Language/share replaceState is not a new page; autocomplete is not URL search.
+    settings = {
+        "enhancedMeasurementSettings": {"pageChangesEnabled": False, "siteSearchEnabled": False, "formInteractionsEnabled": False},
+        "dataRedactionSettings": {"emailRedactionEnabled": True, "queryParameterRedactionEnabled": True,
+            "queryParameterKeys": ["email", "reply", "message", "token", "access_token", "q", "search", "search_term"]},
+    }
+    for resource, desired in settings.items():
+        path = f"{stream}/{resource}"
+        old = call("GET", path)
+        if resource == "dataRedactionSettings":
+            desired["queryParameterKeys"] = sorted(set(old.get("queryParameterKeys", [])) | set(desired["queryParameterKeys"]))
+        changes = {k:v for k,v in desired.items() if old.get(k, False) != v}
+        print(f"  {resource}: {json.dumps(changes)}")
+        if changes and not a.dry_run:
+            mask = ",".join(re.sub(r"(?<!^)(?=[A-Z])", "_", k).lower() for k in changes)
+            call("PATCH", path, params={"updateMask": mask}, json=changes)
+            verified = call("GET", path)
+            assert all(verified.get(k, False) == v for k,v in changes.items()), path
     print("dry run, nothing changed" if a.dry_run else "done")
     return 0
 
