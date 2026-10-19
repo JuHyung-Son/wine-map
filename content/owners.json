@@ -447,17 +447,17 @@
  {
   "climat_id": "la-grande-rue",
   "monopole": true,
-  "owner": "Domaine François Lamarche",
+  "owner": null,
   "owners_count": 1,
-  "owners_note": "monopole (en.wikipedia); grand cru since 1992",
+  "owners_note": "BIVB의 현행 산지 소개는 La Grande Rue를 모노폴로 명시한다.",
   "sources": [
    {
-    "url": "https://en.wikipedia.org/wiki/La_Grande_Rue",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/grande-rue-la,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzIwJnw%3D",
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ],
-  "doubt": ""
+  "doubt": "모노폴 여부만 확인했다. 이 자료는 현재 소유자의 이름을 제시하지 않아 owner는 비워 두었다. François 또는 Nicole Lamarche로 임의 확정하지 않았다."
  },
  {
   "climat_id": "richebourg",
@@ -802,22 +802,22 @@
  {
   "climat_id": "pommard-premier-cru-clos-de-la-commaraine",
   "monopole": true,
-  "owner": "Jaboulet-Vercherre family (owner); farmed by Domaine de la Commaraine since 2017",
+  "owner": "Domaine de la Commaraine",
   "owners_count": 1,
-  "owners_note": "monopole",
+  "owners_note": "Domaine de la Commaraine의 공식 소개에서 Clos de la Commaraine를 모노폴로 명시한다.",
   "sources": [
    {
-    "url": "https://lacommaraine.com/fr/",
-    "type": "domaine",
-    "accessed": "2026-10-17"
+    "url": "https://lacommaraine.com/fr/le-domaine",
+    "type": "official",
+    "accessed": "2026-10-18"
    },
    {
-    "url": "https://www.larvf.com/vin-vigne-pommard-bourgogne-americains-chateau-commaraine-rachat,4563374.asp",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://lacommaraine.com/fr/histoire",
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ],
-  "doubt": "domaine site gives both 3.75 ha and 3.63 ha on different pages; wine-searcher 3.8 ha"
+  "doubt": "공식 연혁은 현재 소유자가 2017년에 인수했다고 설명하므로 기존 Jaboulet-Vercherre 소유 표기는 제외했다. 1은 단일 도멘 단위이며 투자자·주주 수가 아니다. 홈페이지 3.75 ha와 상세 3.63 ha가 달라 면적은 확정하지 않았다."
  },
  {
   "climat_id": "nuits-saint-georges-premier-cru-clos-de-la-marechale",
@@ -842,42 +842,32 @@
  {
   "climat_id": "nuits-saint-georges-premier-cru-clos-arlot",
   "monopole": true,
-  "owner": "Domaine de l'Arlot (AXA Millésimes)",
+  "owner": "Domaine de l'Arlot",
   "owners_count": 1,
-  "owners_note": "monopole",
+  "owners_note": "Domaine de l’Arlot의 공식 소개에서 Clos de l’Arlot를 모노폴로 명시한다.",
   "sources": [
    {
     "url": "https://www.arlot.com/fr/vin/7/clos-de-l-arlot-monopole",
-    "type": "domaine",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://winehog.org/clos-de-larlot-a-monopole-with-four-wines-25184/",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ],
-  "doubt": "area unclear: ~2 ha (retail) vs just under 4 ha incl. all parts (winehog)"
+  "doubt": "페이지의 2 ha는 적포도 구역 설명이므로 클리마 전체 면적으로 일반화하지 않았다."
  },
  {
   "climat_id": "nuits-saint-georges-premier-cru-clos-des-forets-saint-georges",
   "monopole": true,
-  "owner": "Domaine de l'Arlot (AXA Millésimes)",
+  "owner": "Domaine de l'Arlot",
   "owners_count": 1,
-  "owners_note": "monopole",
+  "owners_note": "Domaine de l’Arlot의 공식 소개에서 Clos des Forêts Saint Georges를 단독 소유 모노폴로 설명한다.",
   "sources": [
    {
     "url": "https://www.arlot.com/fr/vin/1/clos-des-forets-saint-georges-monopole",
-    "type": "domaine",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://www.hachette-vins.com/guide-vins/producteurs/226/dom-de-l-arlot/",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ],
-  "doubt": "area 7.2 ha from trade sources"
+  "doubt": "공식 소개의 7.2 ha는 지도 경계 면적을 변경하는 근거로 사용하지 않았다."
  },
  {
   "climat_id": "volnay-premier-cru-clos-des-ducs",
@@ -899,40 +889,30 @@
   "monopole": true,
   "owner": "Domaine de la Pousse d'Or",
   "owners_count": 1,
-  "owners_note": "monopole",
+  "owners_note": "La Pousse d’Or의 공식 목록에서 Clos de la Bousse d’Or를 모노폴로 명시한다.",
   "sources": [
    {
-    "url": "https://www.lecarredesvins.com/20007-domaine-de-la-pousse-dor-volnay-1er-cru-clos-de-la-bousse-d-or-2024-7377000.html",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
     "url": "https://lapoussedor.fr/",
-    "type": "domaine",
-    "accessed": "2026-10-17"
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ],
-  "doubt": "area varies 2.13–2.3 ha across trade notes"
+  "doubt": "면적과 법적 소유 지분은 이번 공식 목록에서 확인하지 않았다."
  },
  {
   "climat_id": "volnay-premier-cru-clos-des-60-ouvrees",
   "monopole": true,
   "owner": "Domaine de la Pousse d'Or",
   "owners_count": 1,
-  "owners_note": "monopole (walled plot inside Caillerets)",
+  "owners_note": "La Pousse d’Or의 공식 목록에서 Clos des 60 Ouvrées를 모노폴로 명시한다.",
   "sources": [
    {
-    "url": "https://www.idealwine.com/fr/acheter-vin/2403887-1-bouteille-Volnay-1er-Cru-Clos-des-60-ouvrees-La-Pousse-dOr-Domaine-de-2008-Rouge",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
     "url": "https://lapoussedor.fr/",
-    "type": "domaine",
-    "accessed": "2026-10-17"
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ],
-  "doubt": ""
+  "doubt": "면적과 법적 소유 지분은 이번 공식 목록에서 확인하지 않았다."
  },
  {
   "climat_id": "vougeot-premier-cru-le-clos-blanc",
@@ -959,40 +939,30 @@
   "monopole": true,
   "owner": "Domaine Bertagna",
   "owners_count": 1,
-  "owners_note": "monopole",
+  "owners_note": "Domaine Bertagna의 공식 소개에서 Clos de la Perrière를 모노폴로 명시한다.",
   "sources": [
    {
-    "url": "https://www.hachette-vins.com/guide-vins/producteurs/288/domaine-bertagna/",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://www.wine-searcher.com/regions-vougeot+clos+de+la+perriere",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://www.domainebertagna.com/vougeot-clos-de-la-perriere-pc",
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ],
-  "doubt": "2.2–2.26 ha"
+  "doubt": "공식 페이지의 면적은 2.158 ha이며, 지도 경계 면적을 변경하는 근거로 사용하지 않았다."
  },
  {
   "climat_id": "vosne-romanee-premier-cru-clos-des-reas",
   "monopole": true,
   "owner": "Domaine Michel Gros",
   "owners_count": 1,
-  "owners_note": "monopole (Gros family since 1860)",
+  "owners_note": "BIVB 생산자 소개는 Clos des Réas를 Gros 가문이 모노폴로 운영한다고 설명한다.",
   "sources": [
    {
-    "url": "https://grandsbourgognes.com/fr/domaine-michel-gros/vosne-romanee-1er-cru-clos-des-reas-monopole--20848.html",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://shop.klwines.com/products/details/1024054",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/gros-michel-vosne-romanee-21700,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMDYxMiZ8",
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ],
-  "doubt": ""
+  "doubt": "발행·수정일과 등기 지분은 미확인이다. 1은 단일 도멘 단위이며 가족 구성원 수가 아니다."
  },
  {
   "climat_id": "fixin-premier-cru-clos-de-la-perriere",
@@ -1019,20 +989,15 @@
   "monopole": true,
   "owner": "Domaine Pierre Gelin",
   "owners_count": 1,
-  "owners_note": "monopole",
+  "owners_note": "Domaine Pierre Gelin의 공식 도멘 소개는 Clos Napoléon을 모노폴로 명시한다.",
   "sources": [
    {
-    "url": "https://www.hachette-vins.com/guide-vins/les-vins/dom-pierre-gelin-clos-napoleon-2012-2016/201608833/",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://www.bienpublic.com/cote-d-or/2011/03/16/clos-napoleon-un-monopole-du-domaine-gelin",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://www.domaine-pierregelin.fr/vin-fixin-gevrey-chambertin/domaine-pierre-gelin.html",
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ],
-  "doubt": ""
+  "doubt": "발행·수정일과 등기 지분은 미확인이다. 특정 빈티지의 PDF가 아닌 현재 공개 도멘 소개를 근거로 하며, 별도의 최근 거래 확인은 하지 않았다."
  },
  {
   "climat_id": "fixin-premier-cru-clos-du-chapitre",
@@ -1056,18 +1021,18 @@
  },
  {
   "climat_id": "gevrey-chambertin-premier-cru-clos-du-chapitre",
-  "monopole": null,
+  "monopole": true,
   "owner": null,
   "owners_count": null,
-  "owners_note": "not verified",
+  "owners_note": "Nuiton-Beaunoy의 공식 소개에서 Clos du Chapitre를 자사의 모노폴로 명시한다.",
   "sources": [
    {
-    "url": "https://www.wine-searcher.com/regions-gevrey-chambertin+clos+du+chapitre",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://nuiton-beaunoy.fr/produit/gevrey-chambertin-monopole-clos-du-chapitre/",
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ],
-  "doubt": "one retailer labels a co-op bottling 'Monopole'; unverified — leave monopole null"
+  "doubt": "공식 모노폴 표기는 확인했으나 협동조합의 생산·판매 주체와 토지 소유자를 동일시하지 않았다. 법적 소유자와 소유자 수는 미확인이다."
  },
  {
   "climat_id": "aloxe-corton-premier-cru-clos-du-chapitre",
@@ -1081,22 +1046,17 @@
  {
   "climat_id": "gevrey-chambertin-premier-cru-clos-saint-jacques",
   "monopole": false,
-  "owner": "Rousseau 2.2 ha, Esmonin 1.6, Bruno Clair 1, Jadot 1, Fourrier ~0.9",
+  "owner": null,
   "owners_count": 5,
-  "owners_note": "5 owners (IWFS 2020; en.wikipedia history)",
+  "owners_note": "Domaine Armand Rousseau의 공식 자료는 Clos Saint-Jacques가 서로 다른 소유자 5곳에 나뉘어 있다고 설명한다.",
   "sources": [
    {
-    "url": "https://blog.iwfs.org/2020/10/gevrey-chambertin-clos-saint-jacques-vertical/",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://en.wikipedia.org/wiki/Clos_Saint-Jacques",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://mobile.domaine-rousseau.com/pdf.php?locale=fr&wine_id=gevrey-chambertin-clos-saint-jacques",
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ],
-  "doubt": ""
+  "doubt": "공식 자료의 발행일은 확인되지 않았다. 기존의 소유자별 이름·면적 전체 목록은 이 자료만으로 검증되지 않아 제외했다."
  },
  {
   "climat_id": "beaune-premier-cru-le-clos-des-mouches",

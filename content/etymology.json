@@ -12,28 +12,23 @@
  },
  {
   "climat_id": "chambertin-clos-de-beze",
-  "text_ko": "'클로(clos)'는 라틴어 clausum에서 온 말로, 울타리나 담장으로 둘러싼 땅을 뜻한다. '베즈(Bèze)'는 7세기부터 13세기까지 이 땅을 소유한 생피에르 드 베즈 수도원의 이름이며, 베즈라는 지명은 같은 이름의 작은 강에서 왔다(라틴어 bedus/bedum, '수로, 도랑'). 담장은 18세기 이후 남아 있지 않다.",
+  "text_ko": "Joseph Drouhin은 Clos de Bèze가 옛 소유자인 Bèze 수도원에서 이름을 얻었다고 설명한다.",
   "sources": [
    {
-    "url": "https://fr.wikipedia.org/wiki/Chambertin-clos-de-bèze",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
-    "type": "official",
-    "accessed": "2026-10-17"
+    "url": "https://www.drouhin.com/fr_FR/vin/chambertin-clos-de-beze-grand-cru/2016",
+    "type": "domaine",
+    "accessed": "2026-10-18"
    }
   ]
  },
  {
   "climat_id": "bonnes-mares",
-  "text_ko": "이름의 유래에 대해서는 여러 설이 있다. 첫째는 포도 재배자가 쓰던 굽은 삽을 가리키는 옛 프랑스어 'marre'에서 왔다는 설로, 옛 채석장을 메운 일과 관련된다고 본다(선인도유럽어 mer/mar는 '바위'를 뜻한다). 둘째는 '어머니들(mères)'에서 왔다는 설로, 이 '어머니'가 여신들(코르골루앵의 'Les Bonnes Maires'에서 세 여신상이 발견되었다)을 가리킨다는 해석과 노트르담 드 타르 수도원의 시토회 수녀들을 가리킨다는 해석이 있다.",
+  "text_ko": "BIVB는 Bonnes-Mares의 어원이 확실하지 않다고 밝힌다. 정성껏 경작한다는 뜻의 동사 marer와 연결하는 설을 소개하며, 고대 모신들과 연결하는 해석은 더 가능성이 낮다고 설명한다.",
   "sources": [
    {
-    "url": "https://fr.wikipedia.org/wiki/Bonnes-mares",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/gallery_files/site/321/402/57644/57650.pdf",
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ]
  },
@@ -50,17 +45,12 @@
  },
  {
   "climat_id": "clos-de-vougeot",
-  "text_ko": "'클로'는 돌담으로 둘러싼 땅을 뜻하고, '부조(Vougeot)'는 클로 옆 마을과 근처에서 발원하는 개울(부조 또는 부조트, 부즈강의 지류)의 이름이다. 1167년 'cellarium de Voget', 1212년 'clausum de Vouget', 1452년 'cloux de Vougeot'를 거쳐 18세기에 'clos de Vougeot'로 굳어졌다.",
+  "text_ko": "지역 관광청은 clos를 담장으로 둘러싸인 포도밭이라고 설명하며, Vougeot 마을의 이름은 Vouge라는 물길에서 왔다고 소개한다.",
   "sources": [
    {
-    "url": "https://fr.wikipedia.org/wiki/Clos-de-vougeot",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
+    "url": "https://www.gevreynuitstourisme.com/decouverte-vougeot/",
     "type": "official",
-    "accessed": "2026-10-17"
+    "accessed": "2026-10-18"
    }
   ]
  },
@@ -88,17 +78,12 @@
  },
  {
   "climat_id": "romanee-conti",
-  "text_ko": "'로마네(Romanée)'는 1651년 생비방 드 베르지 수도원 기록의 'En la Romanée'가 첫 기록이며, '로마의'를 뜻하는 라틴어 romanus에서 왔다. 공식 사이트는 이 이름이 로마 시대 길로 여겨지던 길과 가까운 데서 왔다고 설명한다. '콩티(Conti)'는 1794년에 붙은 이름으로, 1760~1790년에 이 밭을 소유한 콩티 공 부자를 가리키며, 콩티라는 칭호는 피카르디 지방 콩티(Conty) 영지에서 왔다.",
+  "text_ko": "도멘 드 라 로마네 콩티는 1760년 콩티 공이 Romanée를 매입했고, 이 가문과의 인연으로 Conti가 이름에 붙었다고 설명한다.",
   "sources": [
    {
-    "url": "https://fr.wikipedia.org/wiki/Romanée-conti",
-    "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
-    "type": "official",
-    "accessed": "2026-10-17"
+    "url": "https://www.romanee-conti.fr/fr/un-prince-de-sang",
+    "type": "domaine",
+    "accessed": "2026-10-18"
    }
   ]
  },
@@ -115,71 +100,66 @@
  },
  {
   "climat_id": "romanee-saint-vivant",
-  "text_ko": "1765년부터 'La Romanée de Saint-Vivant'로 불리다가 19세기 중반에 'Romanée Saint-Vivant'이 되었다. '로마네'는 라틴어 romanus에서 왔으며 로마 시대 것으로 여겨진 유적을 가리킨다고 하고, '생비방'은 혁명 때까지 이 밭을 소유한 생비방 드 베르지 수도원의 이름이다.",
+  "text_ko": "위키백과는 Romanée-Saint-Vivant의 Saint-Vivant를 옛 소유자인 Saint-Vivant de Vergy 수도원의 이름으로 설명한다.",
   "sources": [
    {
     "url": "https://fr.wikipedia.org/wiki/Romanée-saint-vivant",
     "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
-    "type": "official",
-    "accessed": "2026-10-17"
+    "accessed": "2026-10-18"
    }
   ]
  },
  {
   "climat_id": "clos-de-tart",
-  "text_ko": "1141년부터 1791년까지 이 밭을 소유한 시토회 최초의 여자 수도회, 노트르담 드 타르 수도원의 이름에서 왔다. '타르(Tart)'는 수도원이 선 언덕을 가리키는 어근 tor('높은 곳')가 변형된 것이라는 설명이 있다. 담장은 지금도 남아 있다.",
+  "text_ko": "Clos de Tart의 Tart는 옛 소유자인 Tart 수도원의 이름과 연결된다. 도멘 공식 사이트도 이 수도원 수녀들의 과거 소유를 확인한다.",
   "sources": [
    {
     "url": "https://fr.wikipedia.org/wiki/Clos-de-tart",
     "type": "secondary",
-    "accessed": "2026-10-17"
+    "accessed": "2026-10-18"
    },
    {
-    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
-    "type": "official",
-    "accessed": "2026-10-17"
+    "url": "https://www.clos-de-tart.com/en/",
+    "type": "domaine",
+    "accessed": "2026-10-18"
    }
   ]
  },
  {
   "climat_id": "clos-de-la-roche",
-  "text_ko": "돌담은 사라졌지만 '클로'는 울타리를 친 땅을 뜻한다. '라 로슈(la Roche)'는 지표에 드러난 단단한 회베이지색 프레모 석회암을 가리키며, 이 돌은 모레생드니와 즈브레샹베르탱 경계의 몽 뤼장에서 채석되었다.",
+  "text_ko": "BIVB는 Clos de la Roche의 이름을 밭에 있는 큰 바위들과 연결해 설명한다.",
   "sources": [
    {
-    "url": "https://fr.wikipedia.org/wiki/Clos-de-la-roche",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/clos-saint-denis,2458,9253.html?&args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9Mjg5Jnw%3D",
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ]
  },
  {
   "climat_id": "clos-saint-denis",
-  "text_ko": "옛 소유자인 베르지의 생드니 참사회 성당(1023년 베르지성에 세워졌고 1609년부터 혁명까지 뉘에 있었음)의 이름에서 왔다. 참사회를 세운 윙베르 드 베르지가 1030년부터 파리 주교였고 성 드니의 유해 일부를 베르지에 보냈기 때문에 성 드니에게 봉헌되었다고 한다.",
+  "text_ko": "Clos Saint-Denis의 이름은 옛 소유자인 Saint-Denis de Vergy 참사회와 연결된다. AOC 설명 문서도 이 밭이 프랑스 혁명까지 그 참사회에 속했다고 기록한다.",
   "sources": [
    {
     "url": "https://fr.wikipedia.org/wiki/Clos-saint-denis",
     "type": "secondary",
-    "accessed": "2026-10-17"
+    "accessed": "2026-10-18"
+   },
+   {
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/gallery_files/site/321/19990/20215.pdf",
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ]
  },
  {
   "climat_id": "griotte-chambertin",
-  "text_ko": "이름은 과일 그리오트(신맛 체리)가 아니라 클리마 'En la Griotte'의 돌이 많은 땅을 가리키는 '크레(crais)'가 '크리오트(criottes)'로 바뀐 것이라고 설명된다. 공식 사이트는 cras/crais가 '돌이 많은 언덕'을 뜻하는 켈트어 cracos에서 왔으며, 까마귀를 뜻하는 지역어 crâ와 소리가 같아 자주 혼동된다고 덧붙인다.",
+  "text_ko": "위키백과는 Griotte-Chambertin의 이름을 체리 향보다는 돌 많은 땅을 뜻하는 crais와 그 변형 criottes에 연결한다. 이는 해당 2차 자료가 제시하는 지명 해석이다.",
   "sources": [
    {
     "url": "https://fr.wikipedia.org/wiki/Griotte-chambertin",
     "type": "secondary",
-    "accessed": "2026-10-17"
-   },
-   {
-    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
-    "type": "official",
-    "accessed": "2026-10-17"
+    "accessed": "2026-10-18"
    }
   ]
  },
@@ -207,23 +187,23 @@
  },
  {
   "climat_id": "batard-montrachet",
-  "text_ko": "중세에 퓔리니의 영주가 땅을 넷으로 나누어 자기 몫(Montrachet), 십자군에 나간 장남 기사 몫(Chevalier), 딸들 몫(Les Pucelles), 사생아 몫(Bâtard)으로 주었다는 이야기가 전해진다. '바타르'는 혼외자를 뜻하는 중세 라틴어 bastardus에서 왔다. 위키백과는 실제로는 와인 품질에 따른 공간적 위계를 봉건 사회의 위계에 빗댄 이름일 가능성이 더 크다고 본다.",
+  "text_ko": "BIVB는 Bâtard-Montrachet를 포함한 몽라셰 계열 이름을 기억하기 위한 영주·기사·아이 이야기를 전설로 소개한다. 실제 토지 상속이나 이름의 역사적 기원을 입증하는 자료로 보지 않는다.",
   "sources": [
    {
-    "url": "https://fr.wikipedia.org/wiki/Bâtard-montrachet",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/notre-vignoble/cote-de-beaune-et-hautes-cotes-de-beaune/la-cote-de-beaune-et-les-hautes-cotes-de-beaune,2388,9308.html",
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ]
  },
  {
   "climat_id": "chevalier-montrachet",
-  "text_ko": "'슈발리에'는 '마부, 종자'를 뜻하는 중세 라틴어 caballarius에서 왔으며, 귀족의 장남이나 기사단원에게 주어지던 칭호다. 퓔리니 영주가 십자군에 나간 장남(기사)에게 이 땅을 주었다는 이야기가 전해지지만, 실제로는 품질에 따른 위계를 봉건 사회에 빗댄 이름일 가능성이 더 크다고 한다.",
+  "text_ko": "BIVB는 Chevalier-Montrachet라는 이름을 몽라셰 계열 이름에 얽힌 전설 속 기사와 함께 소개한다. 이 이야기는 이름을 기억하기 위한 전승이며 실제 기사에게 땅을 주었다는 증거는 아니다.",
   "sources": [
    {
-    "url": "https://fr.wikipedia.org/wiki/Chevalier-montrachet",
-    "type": "secondary",
-    "accessed": "2026-10-17"
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/notre-vignoble/cote-de-beaune-et-hautes-cotes-de-beaune/la-cote-de-beaune-et-les-hautes-cotes-de-beaune,2388,9308.html",
+    "type": "official",
+    "accessed": "2026-10-18"
    }
   ]
  },
@@ -415,6 +395,303 @@
    {
     "url": "https://www.domaine-trapet.fr/fr/vins-bourgogne/terroirs-et-vins/2/latricieres",
     "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "corton",
+  "text_ko": "Domaine de la Vougeraie는 Corton이 ‘Othon의 영지’를 뜻하는 Curtis othonis의 축약일 가능성을 소개한다. 확정된 어원이나 특정 황제의 소유 사실로 단정하지 않는다.",
+  "sources": [
+   {
+    "url": "https://www.domainedelavougeraie.com/fr/les-vins.r-693/corton-grand-cru.v-17126.html?id_millesime=44",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "mazis-chambertin",
+  "text_ko": "Joseph Drouhin은 Mazis-Chambertin의 이름을 예전에 이 밭에 있던 작은 돌 건물들과 연결한다. 생산자는 mazi 또는 masure가 작은 폐가를 가리키던 말이라고 설명한다.",
+  "sources": [
+   {
+    "url": "https://www.drouhin.com/fr_FR/vin/mazis-chambertin-grand-cru/2016",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-premier-cru-montee-de-tonnerre",
+  "text_ko": "BIVB는 Montée de Tonnerre라는 이름을 Tonnerre 방향으로 언덕을 오르던 옛 로마 길에서 유래한 것으로 설명한다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/le-terroir/les-climats-de-chablis-des-micro-terroirs/montee-de-tonnerre-chapelot-cote-de-brechain-pied-d-aloup,1269,15526.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-premier-cru-montmains",
+  "text_ko": "BIVB에 따르면 Montmains는 더 높은 두 언덕 사이에서 중간 높이에 자리한 언덕을 가리키는 이름이다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/les-climats-de-chablis-des-micro-terroirs/montmains-forets-butteaux,3509,18429.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-premier-cru-fourchaume",
+  "text_ko": "BIVB는 Fourchaume의 어원으로 석회 가마, 갈림길을 뜻하는 fourche, 또는 교수대를 가리키는 표현과 연결하는 설을 소개한다. 어느 하나로 확정하지 않는다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/explorez/les-climats-de-chablis-des-micro-terroirs/fourchaume-l-homme-mort-vaupulent-cote-de-fontenay-vaulorent,3509,18428.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-premier-cru-mont-de-milieu",
+  "text_ko": "Domaine Laroche는 Mont de Milieu라는 이름을 과거 샹파뉴와 부르고뉴의 경계가 놓였던 언덕의 위치에서 유래한 것으로 설명한다.",
+  "sources": [
+   {
+    "url": "https://larochewines.com/cuvee/mont-de-milieu/",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "pommard-premier-cru-les-grands-epenots",
+  "text_ko": "부르고뉴 클리마 협회는 Epenots라는 지명을 땅에 자라거나 생울타리를 이루던 가시 식물들과 연결한다.",
+  "sources": [
+   {
+    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chambolle-musigny-premier-cru-aux-beaux-bruns",
+  "text_ko": "부르고뉴 클리마 협회는 Aux Beaux Bruns라는 이름을 산사나무를 가리키는 지역어 ébaupin과 연결한다.",
+  "sources": [
+   {
+    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "vosne-romanee-premier-cru-les-chaumes",
+  "text_ko": "부르고뉴 클리마 협회는 Les Chaumes 같은 지명을 과거 묵정밭을 뜻하던 chaume과 연결한다.",
+  "sources": [
+   {
+    "url": "https://www.climats-bourgogne.com/fr/noms-des-climats_12.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "ruchottes-chambertin",
+  "text_ko": "Domaine Armand Rousseau는 Ruchottes를 바위를 가리키는 Ruchots에서 온 이름으로 설명하며, 밭 아래 길 입구에 드러나는 바위와 연결한다.",
+  "sources": [
+   {
+    "url": "https://mobile.domaine-rousseau.com/vins/ruchottes-chambertin-grand-cru",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "grands-echezeaux",
+  "text_ko": "Joseph Drouhin은 Grands-Échézeaux의 Échézeaux를 작은 마을을 뜻하는 cheza의 복수형 chezeaux와 연결한다.",
+  "sources": [
+   {
+    "url": "https://www.drouhin.com/en_US/wine/grands-echezeaux-grand-cru/2000",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "clos-des-lambrays",
+  "text_ko": "Domaine des Lambrays는 Lambrays의 기원과 의미가 확실하지 않다고 밝힌다. Lambreys라는 가문과 연결하는 설을 소개하며, 현재 클로 중심부 필지의 이름이 전체로 쓰였다고 설명한다.",
+  "sources": [
+   {
+    "url": "https://www.lambrays.com/en/from-a-to-z-lambrays/",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "corton-les-bressandes",
+  "text_ko": "Joseph Drouhin은 Bressandes라는 이름이 Bresse 출신의 옛 소유자들을 가리킬 가능성을 소개한다. 확정된 소유 이력으로 단정하지 않는다.",
+  "sources": [
+   {
+    "url": "https://www.drouhin.com/en_US/wine/corton-bressandes-grand-cru",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "corton-le-clos-du-roi",
+  "text_ko": "Domaine de la Vougeraie는 부르고뉴 공작들의 클로를 루이 11세가 몰수하면서 Clos du Roi라는 이름이 되었다고 설명한다.",
+  "sources": [
+   {
+    "url": "https://www.domainedelavougeraie.com/fr/les-vins.r-693/corton-grand-cru.v-17126.html?id_millesime=44",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "criots-batard-montrachet",
+  "text_ko": "AOC 설명 문서는 Criots를 바위와 관련된 켈트어 어근에서 온 이름으로 설명하며, 밭에 돌이 많은 것과 연결한다.",
+  "sources": [
+   {
+    "url": "https://www.bourgogne-wines.com/our-wines-our-terroir/the-bourgogne-winegrowing-region-and-its-appellations/gallery_files/site/321/19990/20223.pdf",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chapelle-chambertin",
+  "text_ko": "Guide Hachette는 Chapelle-Chambertin의 이름이 Notre-Dame de Bèze 예배당에서 유래했다고 설명한다.",
+  "sources": [
+   {
+    "url": "https://www.hachette-vins.com/tout-sur-le-vin/appellations-vins/181/chapelle-chambertin",
+    "type": "secondary",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "la-grande-rue",
+  "text_ko": "BIVB는 La Grande Rue를 길을 뜻하는 rue와 관련된 지명의 예로 소개한다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/nos-climats-et-lieux-dits/des-origines-tres-variees/patrimoine-et-savoir-faire/des-climats-inspires-par-le-patrimoine-et-les-savoir-faire,2431,9177.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "corton-les-marechaudes",
+  "text_ko": "Domaine Michel Mallard는 Maréchaudes를 옛 프랑스어로 습지를 뜻하는 maresche와 연결한다. 포도밭 조성 전에 습한 땅을 배수했다는 설명이다.",
+  "sources": [
+   {
+    "url": "https://www.domaine-mallard.com/vins/images/pdf_appellations/CortonGrandCruLesMarechaudes.pdf",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "corton-les-renardes",
+  "text_ko": "Domaine Michel Mallard는 Renardes의 유래로 이곳의 여우 굴과 옛 소유자의 성씨라는 두 가설을 소개한다. 어느 쪽인지 확정하지는 않는다.",
+  "sources": [
+   {
+    "url": "https://www.domaine-mallard.com/vins/images/pdf_appellations/CortonGrandCruLesRenardes.pdf",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "corton-les-paulands",
+  "text_ko": "Bouchard Aîné & Fils는 Paulands를 연못이나 실트를 뜻하는 옛 프랑스어 pol과 연결하며, 과거 습지와 관련됐을 가능성을 제시한다.",
+  "sources": [
+   {
+    "url": "https://www.bouchard-aine.fr/fr/nos-vins.r-2/nos-gammes-de-vins.r-12/aloxe-corton-premier-cru-les-paulands.v-20943.html?id_millesime=29",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "corton-les-pougets",
+  "text_ko": "Domaine Rapet는 Pougets를 Poisets의 지역형으로 설명하며, 프랑스어로 우물을 뜻하는 puits와 연결한다.",
+  "sources": [
+   {
+    "url": "https://domaine-rapet.com/fr-vins-de-bourgogne-rapet-corton-pougets-grand-cru",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "corton-les-perrieres",
+  "text_ko": "Les Parcellaires de Saulx는 이 클리마의 이름이 옛 Perrières 채석장에서 왔다고 설명한다.",
+  "sources": [
+   {
+    "url": "https://www.de-saulx.com/fr/les-vins/32/corton-grand-cru-quot-les-perrieres-quot",
+    "type": "domaine",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "corton-les-fietres",
+  "text_ko": "Patrick Essa는 Fiètres를 옛 프랑스어로 성유물함을 뜻하는 fiertre와 연결하며, 이곳이 과거 묘지였을 가능성을 제시한다.",
+  "sources": [
+   {
+    "url": "https://www.degustateurs.pro/2018/10/corton-perrieres-corton-greves-corton-clos-des-fietres.html",
+    "type": "secondary",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "corton-les-greves",
+  "text_ko": "Patrick Essa는 Corton의 Grèves라는 이름을 이곳의 자갈질 토양과 연결해 설명한다.",
+  "sources": [
+   {
+    "url": "https://www.degustateurs.pro/2018/10/corton-perrieres-corton-greves-corton-clos-des-fietres.html",
+    "type": "secondary",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "corton-les-chaumes",
+  "text_ko": "부르고뉴 클리마의 유네스코 등재 신청서는 Corton의 Les Chaumes를 포도밭으로 바꾸기 전 목초지로 쓰던, 돌 많은 비탈의 미경작지를 가리키는 이름의 사례로 든다.",
+  "sources": [
+   {
+    "url": "https://www.climats-bourgogne.com/fichiers/14candidature-climats-tome1_1413279760.pdf",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "chablis-grand-cru",
+  "text_ko": "샤블리 와인 공식 사이트는 Chablis라는 지명을 켈트어 cab(집)와 leya(숲 가까이)에서 유래했을 가능성이 있는 이름으로 소개한다. 이는 Grand Cru 등급명이 아니라 Chablis 지명에 대한 설명이다.",
+  "sources": [
+   {
+    "url": "https://www.chablis.fr/decouvrez/un-territoire-et-un-terroir-unique/une-histoire-millenaire/une-histoire-millenaire,1239,6983.html",
+    "type": "official",
+    "accessed": "2026-10-18"
+   }
+  ]
+ },
+ {
+  "climat_id": "charlemagne",
+  "text_ko": "Charlemagne 원산지 규정의 역사 설명은 775년 Charlemagne의 Saulieu 교회 기증과 Corton 언덕의 En Charlemagne 지명을 연결하되, 해당 지명이 기증한 땅에 대응한다는 점은 가능성으로 제시한다.",
+  "sources": [
+   {
+    "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/gallery_files/site/321/19990/20206.pdf",
+    "type": "official",
     "accessed": "2026-10-18"
    }
   ]

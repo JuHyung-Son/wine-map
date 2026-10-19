@@ -150,4 +150,12 @@ var koClimats = map[string]string{
 	"Berdiot":            "베르디오",
 	"Vaupulent":          "보퓔랑",
 	"Vaugiraut":          "보지로",
+	// Documented Korean spellings, not independently verified pronunciations.
+	// BIVB: https://elearning.vins-bourgogne.fr/KR/doc/kor/telechargeable_04_les_appellations_de_bourgogne.pdf
+	// Champ Gain / Charmes: https://www.wine21.com/11_news/news_view.html?Idx=21099
+	// Clos Napoléon: https://www.koreadaily.com/article/459559
+	"Les Frionnes":  "레 프리온",
+	"Champ Gain":    "샹 갱",
+	"Charmes":       "샤름",
+	"Clos Napoléon": "클로 나폴레옹",
 }
