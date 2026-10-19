@@ -779,6 +779,10 @@ export function App() {
         onStyleBusy={busy=>{styleBusy.current=busy;}}
         onReady={mapReady}
         onExport={() => setExportOpen(true)}
+        onFilm={() => {
+          setLibraryTab('scenes');scenes.setFolder(null);setDrawer(true);
+          document.querySelector('.drawer-body')?.scrollTo({top:0});
+        }}
         onScene={openScene}
         initialCamera={initialScene?.camera ?? shared?.camera}
         initialTerrain={initialScene?.terrain ?? shared?.terrain}
@@ -1038,7 +1042,7 @@ export function App() {
 
       {openError && <div className="library-error" role="alert">{translate(openError)} <button onClick={() => setOpenError("")}>{translate("닫기")}</button></div>}
       <Drawer open={drawer} onClose={closeDrawer} built={index?.built}>
-        <LibrarySection onSceneOpen={scene=>{void openSavedScene(scene);}} onFilm={beginFilm} onSaveScene={()=>{setDrawer(false);openScene();}} scenes={scenes} tab={libraryTab} onTab={setLibraryTab} onOpen={item => { void openItem(item); }} />
+        <LibrarySection onSceneOpen={scene=>{void openSavedScene(scene);}} onFilm={beginFilm} scenes={scenes} tab={libraryTab} onTab={setLibraryTab} onOpen={item => { void openItem(item); }} />
         <button
           className="drawer-action"
           onClick={() => {

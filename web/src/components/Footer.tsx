@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { text, translate, useLocale } from "../locale";
 import { BRAND } from "../brand";
 
@@ -19,6 +20,15 @@ export const NAV: [string, string][] = [
 /** Service footer: identity, links, data credits and the disclaimer. */
 export function Footer({ built, compact }: Props) {
   useLocale();
+  const [commit, setCommit] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/version", { cache: "no-store", signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(version => { if (typeof version?.commit === "string") setCommit(version.commit); })
+      .catch(() => {}); // Build identification must not interrupt map navigation.
+    return () => controller.abort();
+  }, []);
   return (
     <footer className={`site-foot${compact ? " compact" : ""}`}>
       <p className="site-foot-id">
@@ -38,6 +48,7 @@ export function Footer({ built, compact }: Props) {
         © {text(BRAND.year)} {text(BRAND.name)}
         {text(built ? ` · 데이터 ${built.slice(0, 10)}` : "")}
       </p>
+      {commit && <p><a href="/api/version">{translate("빌드")} <code>{commit.slice(0, 12)}</code></a></p>}
     </footer>
   );
 }

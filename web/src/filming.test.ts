@@ -6,9 +6,9 @@ it('normalizes saved playback settings',()=>{
  expect(s.shots.a).toMatchObject({speed:30,duration:1,move:0,direction:-1,rotate:true});
 });
 it('fits the crop in the available workspace without resizing the map',()=>{
- for(const [w,h] of [[1400,900],[390,844]]) for(const ratio of ['screen','16:9','9:16','1:1'] as const){
+ for(const [w,h] of [[1400,900],[390,844]]) for(const ratio of ['free','16:9','9:16','1:1'] as const){
   const c=filmCrop(w,h,ratio);
-  expect(c.x).toBeGreaterThanOrEqual(w>900?332:0);expect(c.x+c.w).toBeLessThanOrEqual(w);expect(c.y+c.h/2).toBeCloseTo(h/2);
+  expect(c.x).toBeGreaterThanOrEqual(w>900?332:0);expect(c.x+c.w).toBeLessThanOrEqual(w);expect(c.y).toBeGreaterThanOrEqual(80);expect(c.y+c.h).toBeLessThanOrEqual(h);
   expect(c.w).toBeLessThanOrEqual(w);expect(c.h).toBeLessThanOrEqual(h);
   if(ratio==='9:16')expect(c.w/c.h).toBeCloseTo(9/16);
  }
@@ -29,4 +29,9 @@ it('has translations for filming controls',async()=>{
  const en=(await import('./locales/en.json')).default as Record<string,string>,ko=(await import('./locales/ko.json')).default as Record<string,string>;
  const files=import.meta.glob('./components/Filming.tsx',{eager:true,query:'?raw',import:'default'});
  for(const file of Object.values(files))for(const m of String(file).matchAll(/translate\('([^']*)'\)/g)){expect(en[m[1]],m[1]).toBeTruthy();expect(ko[m[1]],m[1]).toBeTruthy();}
+});
+
+it('uses full map for current screen and preserves free ratio settings',()=>{
+ expect(filmCrop(1400,900,'screen')).toEqual({x:0,y:0,w:1400,h:900});
+ expect(readFilm({ratio:'free'}).ratio).toBe('free');
 });

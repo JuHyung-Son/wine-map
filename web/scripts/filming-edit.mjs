@@ -19,12 +19,16 @@ try {
  const crop=()=>p.locator('.film-crop').boundingBox();const initial=await crop();
  const handle=await p.locator('.film-frame-move').boundingBox();await p.mouse.move(handle.x+20,handle.y+20);await p.mouse.down();await p.mouse.move(handle.x+45,handle.y+40,{steps:4});await p.mouse.up();
  assert.ok((await crop()).x>initial.x);assert.ok((await crop()).y>initial.y);
- const beforeResize=await crop(),resize=await p.locator('.film-frame-resize').boundingBox();await p.mouse.move(resize.x+15,resize.y+15);await p.mouse.down();await p.mouse.move(resize.x-85,resize.y-40,{steps:4});await p.mouse.up();assert.ok((await crop()).width<beforeResize.width);
- await p.getByRole('button',{name:'촬영 영역 해제',exact:true}).click();assert.equal((await crop()).width,1400);
- await p.getByRole('button',{name:'촬영 영역 표시',exact:true}).click();
+ const beforeResize=await crop(),resize=await p.locator('.film-frame-resize').boundingBox();await p.mouse.move(resize.x+8,resize.y+8);await p.mouse.down();await p.mouse.move(resize.x-85,resize.y-40,{steps:4});await p.mouse.up();assert.ok((await crop()).width<beforeResize.width);
+ await p.getByRole('button',{name:'현재 화면',exact:true}).click();assert.equal((await crop()).width,1400);
+ await p.getByRole('button',{name:'자유',exact:true}).click();
+ await p.getByRole('spinbutton',{name:'촬영 영역 가로',exact:true}).fill('700');await p.getByRole('spinbutton',{name:'촬영 영역 가로',exact:true}).press('Tab');assert.equal(Math.round((await crop()).width),700);
+ await p.getByRole('spinbutton',{name:'촬영 영역 세로',exact:true}).fill('410');await p.getByRole('spinbutton',{name:'촬영 영역 세로',exact:true}).press('Tab');assert.equal(Math.round((await crop()).height),410);
+ await p.getByLabel('미리보기에 출처 표시',{exact:true}).uncheck();assert.equal(await p.locator('.film-credits').count(),0);
+ assert.equal(await p.getByRole('button',{name:'촬영 영역 표시',exact:true}).count(),0);
  await p.locator('.film-panel li').first().dragTo(p.locator('.film-panel li').nth(1));
  await p.waitForFunction(()=>document.querySelector('.film-panel li')?.textContent.includes('View B'));
- await p.locator('.film-panel li button').first().click();await p.waitForSelector('.filming-ui[data-status=ready]',{timeout:60000});
+ await p.locator('.film-scene-pick').first().click();await p.waitForSelector('.filming-ui[data-status=ready]',{timeout:60000});
  const dl=p.waitForEvent('download',{timeout:60000});await p.getByRole('button',{name:'영상 저장',exact:true}).click();
  await p.waitForSelector('.filming-ui[data-status=playing]');await p.waitForTimeout(500);assert.ok(Number(await p.locator('progress').getAttribute('value'))>0);
  const download=await dl;const path='.tmp/shots/filming/'+download.suggestedFilename();await download.saveAs(path);assert.ok(readFileSync(path).length>10000);
@@ -33,7 +37,7 @@ try {
  console.log('decoded',decoded);assert.ok(decoded.width>0&&decoded.height>0);assert.ok(decoded.colors>20,'video contains map pixels, not a blank frame');assert.ok(decoded.different>20,'video contains moving frames');
  let unexpectedDownload=false;p.on('download',()=>{unexpectedDownload=true;});await p.getByRole('button',{name:'영상 저장',exact:true}).click();await p.getByRole('button',{name:'영상 생성 취소',exact:true}).waitFor();await p.getByRole('button',{name:'영상 생성 취소',exact:true}).click();await p.waitForTimeout(500);assert.equal(unexpectedDownload,false);
  await p.screenshot({path:'.tmp/shots/filming/refined.png'});
- p.once('dialog',d=>d.accept());await p.getByRole('button',{name:'장면 삭제',exact:true}).click();assert.equal(await p.locator('.film-panel li').count(),1);
- p.once('dialog',d=>d.accept());await p.getByRole('button',{name:'장면 삭제',exact:true}).click();assert.equal(await p.locator('.film-panel li').count(),0);
+ p.once('dialog',d=>d.accept());await p.locator('.film-delete').first().click();assert.equal(await p.locator('.film-panel li').count(),1);
+ p.once('dialog',d=>d.accept());await p.locator('.film-delete').first().click();assert.equal(await p.locator('.film-panel li').count(),0);
  assert.deepEqual(errors,[]);console.log('PASS SPA navigation retention, crop drag/resize/remove, scene drag/delete, progress, actual decoded video',decoded,path);
 }finally{await b.close();}

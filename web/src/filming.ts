@@ -1,5 +1,5 @@
 import { fitCrop } from './mapExport';
-export type FilmRatio = 'screen' | '16:9' | '9:16' | '1:1';
+export type FilmRatio = 'free' | 'screen' | '16:9' | '9:16' | '1:1';
 export interface ShotSettings { move: number; duration: number; unlimited: boolean; rotate: boolean; speed: number; direction: 1 | -1 }
 export interface FilmSettings { ratio: FilmRatio; shots: Record<string, ShotSettings> }
 export const DEFAULT_SHOT: ShotSettings = {move:3,duration:5,unlimited:false,rotate:false,speed:6,direction:1};
@@ -12,14 +12,15 @@ export function readFilm(value: unknown): FilmSettings {
     if(!v || typeof v !== 'object') continue;
     shots[id]={move:number(v.move,3,0,60),duration:number(v.duration,5,1,600),unlimited:v.unlimited===true,rotate:v.rotate===true,speed:number(v.speed,6,1,30),direction:v.direction===-1?-1:1};
   }
-  return {ratio:['screen','16:9','9:16','1:1'].includes(s?.ratio ?? '') ? s!.ratio! : '16:9',shots};
+  return {ratio:['free','screen','16:9','9:16','1:1'].includes(s?.ratio ?? '') ? s!.ratio! : '16:9',shots};
 }
 export function filmCrop(width: number,height: number,ratio: FilmRatio) {
-  // The full map never resizes: reserve identical framing in setup and playback.
-  const w=Math.max(120,width-(width>900?344:24)), h=Math.max(120,height-130);
-  const r=ratio==='screen'?width/height:ratio==='16:9'?16/9:ratio==='9:16'?9/16:1;
+  if(ratio==='screen')return {x:0,y:0,w:width,h:height};
+  const left=width>900?340:16, top=80;
+  const w=Math.max(120,width-left-16), h=Math.max(120,width>900?height-200:height*.36-24);
+  const r=ratio==='free'?w/h:ratio==='16:9'?16/9:ratio==='9:16'?9/16:1;
   const c=fitCrop(w,h,r);
-  return {...c,x:c.x+(width>900?332:12),y:c.y+(height-h)/2};
+  return {...c,x:c.x+left,y:c.y+top};
 }
 export function turnBearing(bearing: number,seconds: number,shot: ShotSettings) {
   return bearing + (shot.rotate ? shot.direction * shot.speed * seconds : 0);

@@ -95,7 +95,8 @@ type Server struct {
 	ext       extras
 	content   content
 
-	mounts []func(*http.ServeMux)
+	dataVersion string
+	mounts      []func(*http.ServeMux)
 }
 
 // Mount adds routes registered by another package (the IGN tile relay).
@@ -107,7 +108,7 @@ func Open(dataDir, webDir string) (*Server, error) {
 	if err != nil {
 		return nil, err
 	}
-	s := &Server{byID: map[string]*Entry{}, children: map[string][]string{}, webDir: webDir, overzoom: newLRU(256), hitTiles: map[maptile.Tile][]*geojson.Feature{}}
+	s := &Server{dataVersion: dataVersion(dataDir), byID: map[string]*Entry{}, children: map[string][]string{}, webDir: webDir, overzoom: newLRU(256), hitTiles: map[maptile.Tile][]*geojson.Feature{}}
 	if err := json.Unmarshal(raw, &s.index); err != nil {
 		return nil, fmt.Errorf("climats.json: %w", err)
 	}
@@ -175,6 +176,7 @@ func (s *Server) Close() {
 // Handler returns the HTTP routes.
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/version", s.handleVersion)
 	mux.HandleFunc("GET /api/us-vineyards/{region}", s.handleUSVineyards)
 	mux.HandleFunc("GET /api/us-vineyard/{id}", s.handleUSVineyard)
 	mux.HandleFunc("GET /api/climats", s.handleIndex)

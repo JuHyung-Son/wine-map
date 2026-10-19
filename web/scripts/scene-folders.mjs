@@ -32,19 +32,19 @@ try{
  await p.locator('#scene-target').selectOption(video);await p.locator('.folder-dialog button.primary').click();
  assert.equal(await p.locator('.library .scene-open').count(),0);assert.equal((await data()).saved[0].folderId,video);
  await p.locator('.folder-back').click();await p.locator('.folder-open').filter({hasText:'Video'}).click();
- await p.locator('.folder-heading button').click();await p.locator('.scene-menu button').first().click();
+ await p.locator('.folder-heading button[aria-expanded]').click();await p.locator('.scene-menu button').first().click();
  await p.locator('#folder-name').fill('Video renamed');await p.locator('.folder-dialog button.primary').click();
  await p.locator('.scene-row button[aria-expanded]').click();await p.locator('.scene-menu button').nth(1).click();
  await p.locator('#folder-name').fill('Renamed scene');await p.locator('.folder-dialog button.primary').click();
  await p.screenshot({path:'.tmp/shots/scene-folders/'+lang+'.png'});
  // Save current view straight into the open folder.
- await p.locator('.folder-save').click();await p.locator('#scene-folder').waitFor();assert.equal(await p.locator('#scene-folder').inputValue(),video);
+ await p.locator('.drawer-head button').click();await p.locator('.scene-ctrl button').click();await p.locator('#scene-folder').waitFor();assert.equal(await p.locator('#scene-folder').inputValue(),video);
  await p.locator('#scene-name').fill('New view');await p.locator('.scene-actions .primary').click();await p.locator('.scene-dialog').waitFor({state:'detached'});
  assert.equal((await data()).saved.length,2);
-
+ await p.locator('.search-bar > button').first().click();
  assert.equal(await p.locator('.library .scene-open').count(),2);
  // Cancellation and failed storage must preserve folder and scenes.
- const deletion=async()=>{await p.locator('.folder-heading button').click();await p.locator('.scene-menu button').last().click();await p.locator('.folder-dialog[open]').waitFor();};
+ const deletion=async()=>{await p.locator('.folder-heading button[aria-expanded]').click();await p.locator('.scene-menu button').last().click();await p.locator('.folder-dialog[open]').waitFor();};
  await deletion();assert.match(await p.locator('.folder-dialog').innerText(),/2/);
  await p.locator('.folder-dialog .scene-actions button').first().click();assert.equal((await data()).saved.length,2);
  await p.evaluate(()=>{window.__originalSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='winegis.scenes.v1')throw Error('quota');return window.__originalSet.call(this,k,v)}});

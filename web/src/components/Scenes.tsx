@@ -58,7 +58,7 @@ function SceneEditDialog({edit,scenes,onClose}: {edit:Edit;scenes:ScenesState;on
     </form>
   </dialog>;
 }
-export function SceneList({ scenes, onSaveScene, onFilm, onSceneOpen }: {scenes: ScenesState; onSaveScene:()=>void; onFilm:(id:string)=>void;onSceneOpen:(scene:Scene)=>void}) {
+export function SceneList({ scenes, onFilm, onSceneOpen }: {scenes: ScenesState; onFilm:(id:string)=>void;onSceneOpen:(scene:Scene)=>void}) {
   useLocale();
   const [edit,setEdit]=useState<Edit|null>(null);
   const [menu,setMenu]=useState<string|null>(null);
@@ -70,14 +70,12 @@ export function SceneList({ scenes, onSaveScene, onFilm, onSceneOpen }: {scenes:
       <ul>{[{id:'',name:translate('미분류')},...scenes.folders].map(f=><li key={f.id}><button className="folder-open" onClick={()=>{scenes.setFolder(f.id);setMenu(null);}}><span aria-hidden="true">▱</span><span>{f.name}</span><small>{scenes.saved.filter(s=>(s.folderId ?? '') === f.id).length}</small><span aria-hidden="true">›</span></button></li>)}</ul>
     </> : <>
       <button className="folder-back" onClick={()=>{scenes.setFolder(null);setMenu(null);}}>‹ {translate('모든 폴더')}</button>
-      <div className="folder-heading"><h3>{folder?.name ?? translate('미분류')}</h3>{folder && <button aria-label={translate('폴더 메뉴')} aria-expanded={menu === 'folder'} onClick={()=>setMenu(menu === 'folder' ? null : 'folder')}>⋯</button>}</div>
+      <div className="folder-heading"><h3>{folder?.name ?? translate('미분류')}</h3>{folder && <button className="folder-film" disabled={!items.length} onClick={()=>onFilm(folder.id)}>{translate('촬영하기')} →</button>}{folder && <button aria-label={translate('폴더 메뉴')} aria-expanded={menu === 'folder'} onClick={()=>setMenu(menu === 'folder' ? null : 'folder')}>⋯</button>}</div>
       {menu === 'folder' && folder && <div className="scene-menu"><button onClick={()=>{setEdit({kind:'renameFolder',folder});setMenu(null);}}>{translate('이름 변경')}</button><button className="danger" onClick={()=>{setEdit({kind:'deleteFolder',folder});setMenu(null);}}>{translate('폴더 삭제')}</button></div>}
       {items.length ? <ul>{items.map(s=><li className="scene-row" key={s.id}>
         <div><button className="library-open scene-open" onClick={()=>onSceneOpen(s.scene)}>{s.name}</button><button aria-label={translate('장면 메뉴')+': '+s.name} aria-expanded={menu === s.id} onClick={()=>setMenu(menu === s.id ? null : s.id)}>⋯</button></div>
         {menu === s.id && <div className="scene-menu"><button onClick={()=>{setEdit({kind:'move',scene:s});setMenu(null);}}>{translate('다른 폴더로 이동')}</button><button onClick={()=>{setEdit({kind:'renameScene',scene:s});setMenu(null);}}>{translate('이름 변경')}</button><button className="danger" aria-label={translate('장면 삭제')+': '+s.name} onClick={()=>{if(scenes.remove(s.id)) setMenu(null);}}>{translate('장면 삭제')}</button></div>}
       </li>)}</ul> : <p className="muted">{translate('저장한 장면이 없습니다.')}</p>}
-      {folder && <button className="folder-film" disabled={!items.length} onClick={()=>onFilm(folder.id)}>{translate('촬영하기')}</button>}
-      <button className="folder-save" onClick={onSaveScene}>＋ {translate('현재 화면 저장')}</button>
     </>}
     {scenes.error && !edit && <p role="alert">{translate('장면을 저장하거나 삭제하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.')}</p>}
     {edit && <SceneEditDialog edit={edit} scenes={scenes} onClose={()=>setEdit(null)}/>}

@@ -10,6 +10,13 @@ try {
   for (const mobile of [false, true]) {
     for (const lang of ["ko", "en"]) {
       const page = await browser.newPage({ viewport: mobile ? { width: 390, height: 844 } : { width: 1360, height: 900 } });
+      const versionResponse = await page.request.get(base + "/api/version");
+      assert.equal(versionResponse.status(), 200);
+      assert.match(versionResponse.headers()["cache-control"], /no-store/);
+      const version = await versionResponse.json();
+      assert.equal(typeof version.commit, "string");
+      assert.ok(version.commit.length > 0);
+      assert.equal(typeof version.data_version, "string");
       const errors = [];
       page.on("pageerror", e => errors.push(String(e)));
       const label = lang === "ko" ? "업데이트 내역" : "Release notes";
@@ -17,10 +24,12 @@ try {
       await page.locator(".help-btn").click();
       await page.getByRole("menuitem", { name: label }).click();
       await page.locator(".release-note").first().waitFor();
+      await page.locator('.site-foot a[href="/api/version"]').waitFor();
+      assert.equal(await page.locator('.site-foot a[href="/api/version"] code').textContent(), version.commit.slice(0, 12));
       assert.equal(await page.locator("h1").textContent(), label);
       assert.equal(await page.locator("article time").first().getAttribute("datetime"), "2026-10-19");
       assert.equal(await page.locator(".release-note").count(), 2);
-      assert.equal(await page.locator(".release-note").first().locator("li").count(), 3);
+      assert.equal(await page.locator(".release-note").first().locator("li").count(), 9);
       assert.equal(await page.locator('.page-top [aria-current="page"]').textContent(), label);
       assert.equal(await page.locator('.site-foot a[href="/releases"]').textContent(), label);
       if (lang === "en") assert.doesNotMatch(await page.locator("main").innerText(), /[가-힣]/);

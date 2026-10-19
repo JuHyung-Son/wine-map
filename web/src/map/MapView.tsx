@@ -90,6 +90,7 @@ interface Props {
   onDrawMove: (p: [number, number]) => void;
   onToggleDraw: () => void;
   onExport: () => void;
+  onFilm: () => void;
   onScene: () => void;
 }
 
@@ -256,6 +257,18 @@ export function MapView(props: Props) {
     const pc = new ProfileControl(() => state.current.onToggleDraw());
     map.addControl(pc, "bottom-right");
     profileCtl.current = pc;
+    const filmControl = document.createElement("div");
+    filmControl.className = "maplibregl-ctrl maplibregl-ctrl-group film-ctrl";
+    const filmButton = document.createElement("button");
+    filmButton.type = "button";
+    filmButton.className = "maplibregl-ctrl-film";
+    filmButton.title = translate("촬영하기");
+    filmButton.setAttribute("aria-label", filmButton.title);
+    filmButton.setAttribute("aria-haspopup", "dialog");
+    filmButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-4v12l-7-4z"/></svg>';
+    filmButton.addEventListener("click", () => state.current.onFilm());
+    filmControl.append(filmButton);
+    map.addControl({ onAdd: () => filmControl, onRemove: () => filmControl.remove() }, "bottom-right");
     const exportControl = document.createElement("div");
     exportControl.className = "maplibregl-ctrl maplibregl-ctrl-group export-ctrl";
     const exportButton = document.createElement("button");
@@ -442,7 +455,7 @@ export function MapView(props: Props) {
   useEffect(() => {
     terrainCtl.current?.set(terrain);
     profileCtl.current?.set(drawing);
-    const labels: [string, string][] = [["scene", "장면 저장·공유"], ["export", "이미지 내보내기"], ["zoom-in", "확대"], ["zoom-out", "축소"], ["compass", "북쪽으로"], ["attrib-button", "데이터 출처"]];
+    const labels: [string, string][] = [["film", "촬영하기"], ["scene", "장면 저장·공유"], ["export", "이미지 내보내기"], ["zoom-in", "확대"], ["zoom-out", "축소"], ["compass", "북쪽으로"], ["attrib-button", "데이터 출처"]];
     for (const [cls, label] of labels) {
       const button = container.current?.querySelector<HTMLButtonElement>(`.maplibregl-ctrl-${cls}`);
       if (button) { button.title = translate(label); button.setAttribute("aria-label", translate(label)); }
