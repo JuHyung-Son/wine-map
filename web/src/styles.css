@@ -2310,7 +2310,12 @@ html[lang="en"] .r-ko, html[lang="en"] .place-ko { display: none; }
 .crop-stage img { width: 100%; height: 100%; display: block; pointer-events: none; }
 .crop-selection { position: absolute; box-sizing: border-box; outline: 2px solid white; outline-offset: -2px; box-shadow: 0 0 0 2000px #0009; touch-action: none; }
 .map-export .crop-move { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; min-height: 0; background: transparent; border: 0; border-radius: 0; cursor: move; touch-action: none; }
-.map-export .crop-handle { position: absolute; width: 28px; height: 28px; min-height: 28px; padding: 0; border: 2px solid white; border-radius: 3px; background: #7a1631; touch-action: none; }
+.map-export .crop-handle { position: absolute; width: 28px; height: 28px; min-height: 28px; padding: 0; border: 0; border-radius: 0; background: transparent; color: white; touch-action: none; }
+.crop-handle::after { content: ''; position: absolute; inset: 3px auto auto 3px; width: 16px; height: 16px; box-sizing: border-box; border-top: 3px solid currentColor; border-left: 3px solid currentColor; filter: drop-shadow(0 1px 2px #0009); pointer-events: none; }
+.crop-handle.ne::after { left: auto; right: 3px; transform: rotate(90deg); }
+.crop-handle.sw::after { top: auto; bottom: 3px; transform: rotate(-90deg); }
+.crop-handle.se::after { inset: auto 3px 3px auto; transform: rotate(180deg); }
+.map-export .crop-handle:hover, .map-export .crop-handle:active, .map-export .crop-handle:focus-visible { color: var(--wine, #7a1631); }
 .crop-handle.nw { top: 0; left: 0; cursor: nwse-resize; }.crop-handle.ne { top: 0; right: 0; cursor: nesw-resize; }.crop-handle.sw { bottom: 0; left: 0; cursor: nesw-resize; }.crop-handle.se { bottom: 0; right: 0; cursor: nwse-resize; }
 .map-export footer { margin: 16px 0; font-variant-numeric: tabular-nums; }
 .map-export footer button { background: #7a1631; border-color: #7a1631; color: white; }

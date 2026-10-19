@@ -26,6 +26,12 @@ try {
   await page.locator('#search-results button').first().click();await idle(page);
   await page.evaluate(()=>window.__map.jumpTo({zoom:14,pitch:35,bearing:15}));await idle(page);
   const before=await state(page);await open(page);
+  for (const handle of await page.locator('.crop-handle').all()) {
+   const style=await handle.evaluate(el=>{const s=getComputedStyle(el),p=getComputedStyle(el,'::after');return {background:s.backgroundColor,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,line:p.borderTopWidth,color:p.borderTopColor};});
+   assert.equal(style.background,'rgba(0, 0, 0, 0)','handle has no filled square');
+   assert.ok(style.width>=28 && style.height>=28,'resize hit area is preserved');
+   assert.equal(style.line,'3px');assert.equal(style.color,'rgb(255, 255, 255)');
+  }
   assert.equal(await page.locator('.map-export input').count(),0,'no title input');
   assert.equal(await page.locator('.export-ratios [data-ratio="free"]').getAttribute('aria-pressed'),'true','free ratio is the default');
   const choose=value=>page.locator(`.export-ratios button[data-ratio="${value}"]`).click();
