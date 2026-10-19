@@ -2505,3 +2505,7 @@ html[lang="en"] .r-ko, html[lang="en"] .place-ko { display: none; }
 
 .map-export .export-credits { display:flex; align-items:center; gap:8px; margin:16px 0; }
 .map-export .export-credits input { accent-color:var(--wine); }
+
+.media-save p {font-size:13px;line-height:1.5;margin:8px 0;color:var(--muted);}
+.map-export footer:has(.media-save) {flex-wrap:wrap;}
+.map-export footer .media-save {text-align:right;max-width:100%;}

@@ -1,3 +1,4 @@
+import {downloadMedia} from './mediaSave';
 import type { Map as MLMap } from 'maplibre-gl';
 import { captureMap, drawExport, mapCredits, type Crop } from './mapExport';
 
@@ -13,7 +14,7 @@ export function filmOutputSize(crop: Pick<Crop,'w'|'h'>, pixelRatio = 1) {
 }
 
 // Re-render map geometry at export resolution; never enlarge the preview bitmap.
-export async function recordFilm(map: MLMap, crop: Crop, note: string, signal: AbortSignal, onError: () => void, showCredits: boolean) {
+export async function recordFilm(map: MLMap, crop: Crop, note: string, signal: AbortSignal, onError: () => void, showCredits: boolean, onComplete: (file:File)=>void = downloadMedia) {
   const mimeType = filmMimeType();
   if (!mimeType) throw new Error('unsupported recorder');
   const originalRatio=map.getPixelRatio(), output=filmOutputSize(crop,originalRatio);
@@ -45,9 +46,9 @@ export async function recordFilm(map: MLMap, crop: Crop, note: string, signal: A
     recorder.onerror=()=>{stop(false);onError();};
     recorder.onstop=()=>{
       if(discard||!chunks.length){chunks.length=0;return;}
-      const url=URL.createObjectURL(new Blob(chunks,{type:mimeType})),a=document.createElement('a');
+      const file=new File(chunks,`WineGIS-${Date.now()}.mp4`,{type:'video/mp4'});
       chunks.length=0;
-      a.href=url;a.download=`WineGIS-${Date.now()}.mp4`;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+      onComplete(file);
     };
     map.on('render',draw);
     try{recorder.start(1000);}catch(e){cleanup();throw e;}

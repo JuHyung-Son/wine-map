@@ -1,3 +1,5 @@
+import {MediaSave} from './MediaSave';
+import {mobileMediaSave,downloadMedia} from '../mediaSave';
 import { dialogDismiss } from "./dismiss";
 import { useEffect, useMemo, useRef, useState, type PointerEvent, type KeyboardEvent } from 'react';
 import type { Map as MLMap } from 'maplibre-gl';
@@ -6,6 +8,8 @@ import { translate, useLocale } from '../locale';
 
 export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void }) {
   const locale = useLocale();
+  const mobile=mobileMediaSave();
+  const [prepared,setPrepared]=useState<{canvas:HTMLCanvasElement;file:File}|null>(null);
   const dialog = useRef<HTMLDialogElement>(null), stage = useRef<HTMLDivElement>(null), preview = useRef<HTMLDivElement>(null);
   const [source, setSource] = useState<HTMLCanvasElement | null>(null);
   const [credits, setCredits] = useState(''), [error, setError] = useState('');
@@ -31,6 +35,12 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
     setOutput(canvas);
     preview.current?.replaceChildren(...(canvas ? [canvas] : []));
   }, [source, crop, credits, locale, showCredits]);
+  useEffect(()=>{
+    if(!mobile||!output)return;
+    let active=true;
+    output.toBlob(blob=>{if(active&&blob)setPrepared({canvas:output,file:new File([blob],'winegis-map.png',{type:'image/png'})});},'image/png');
+    return()=>{active=false;};
+  },[mobile,output]);
   const start = (e: PointerEvent, corner?: Corner) => {
     e.preventDefault(); e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -54,9 +64,8 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
     try { output.toBlob(blob => {
       setSaving(false);
       if (!blob) { setError(translate('이미지 저장에 실패했습니다. 다시 시도해 주세요.')); return; }
-      const url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = 'winegis-map.png'; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const file=new File([blob],'winegis-map.png',{type:'image/png'});
+      downloadMedia(file);
     }, 'image/png'); } catch { setSaving(false); setError(translate('이미지 저장에 실패했습니다. 다시 시도해 주세요.')); }
   };
   return <dialog {...dialogDismiss(onClose)} className="map-export" aria-labelledby="export-heading" ref={dialog} onCancel={e => { e.preventDefault(); onClose(); }} onKeyDown={e => e.stopPropagation()}>
@@ -83,7 +92,7 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
         </div>
       </div>
       <label className="export-credits"><input type="checkbox" checked={showCredits} onChange={e => setShowCredits(e.target.checked)} />{translate('출처 표시')}</label>
-      <footer><span>{Math.round(crop.w)} × {Math.round(crop.h)} px</span><button onClick={save} disabled={!output || saving}>{translate('PNG 저장')}</button></footer>
+      <footer><span>{Math.round(crop.w)} × {Math.round(crop.h)} px</span>{mobile ? prepared?.canvas===output ? <MediaSave file={prepared.file}/> : <button disabled>{translate('이미지 준비 중…')}</button> : <button onClick={save} disabled={!output || saving}>{translate('PNG 저장')}</button>}</footer>
       {!output && <p role="status">{translate('영역을 더 크게 선택해 주세요.')}</p>}
       <details open><summary>{translate('저장 이미지 미리보기')}</summary><div className="export-preview" ref={preview} /></details>
       <p className="muted">{translate('선택 영역이 작을수록 해상도가 낮아집니다.')}</p>

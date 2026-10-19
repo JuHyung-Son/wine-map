@@ -150,3 +150,9 @@ final result: passed
 - 다운로드된 실제 파일을 시뮬레이터 Downloads에서 회수: H.264, 1920×1080, 4.990초, 2,337,318 bytes. ffmpeg 첫 프레임 디코딩 및 지도 이미지 확인. 근거: .tmp/shots/filming-ios/download.mp4, frame.png.
 - 앞선 실기기 Safari HTTP LAN 주소에서는 crypto.randomUUID가 undefined인 TypeError를 원격 검사기로 확인했다. 해당 HTTP 경로 오류는 아직 수정하지 않았으며 localhost 시뮬레이터 성공으로 해결됐다고 간주하지 않는다.
 - 이 검증은 기본 5초 고정 장면이다. 실기기 MP4 저장·재생, iOS 장시간·회전·메모리 성능은 미검증이다. 위의 실기기 연결 대기 기록은 당시 상태이며 현재는 연결 및 오류 확인까지 진행했다.
+
+## 모바일 사진 앱 저장 흐름
+- 모바일은 파일 다운로드 경로를 제거했다. PNG는 출력 변경마다 파일을 준비해 클릭에서 바로 시스템 공유창을 연다. MP4는 생성률·취소 후 같은 버튼을 사진 앱 저장으로 바꾼다. 취소해도 재시도 가능하며 편집 변경 시 결과를 무효화한다. 웹이 사진 저장 성공을 판정하거나 공유창의 다른 목적지를 제거하지는 않는다.
+- iOS 26.5 iPhone 17 Pro 시뮬레이터 Safari localhost: PNG 공유창의 이미지 저장 → DCIM IMG_0007.PNG, MP4 공유창의 비디오 저장 → DCIM IMG_0008.MP4 확인. MP4는 H.264 1920×1080 5.021667초. 시스템 공유창 근거 .tmp/shots/filming-ios/photos-share.png.
+- web/scripts/media-save.mjs: 모바일 UA에서 PNG/MP4 전달·취소/재시도·출력 변경 무효화·미지원 버튼 비활성·download 0 확인(공유 API stub, 실제 OS 검증과 구분).
+- 실기기 및 Android 사진 앱 저장은 미검증. HTTP LAN은 Web Share가 지원되지 않으므로 다운로드로 우회하지 않는다.

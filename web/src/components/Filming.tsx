@@ -1,3 +1,5 @@
+import {MediaSave} from './MediaSave';
+import {mobileMediaSave,downloadMedia} from '../mediaSave';
 import { dialogDismiss } from './dismiss';
 import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from 'react';
 import type { Map as MLMap } from 'maplibre-gl';
@@ -36,6 +38,8 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
   mapSettings:ReactNode;map:MLMap;scenes:ScenesState;folderId:string;apply:(scene:Scene,signal:AbortSignal,reload?:boolean)=>Promise<void>;capture:()=>Scene;onClose:()=>Promise<void>;
 }) {
   const locale=useLocale();
+  const mobile=mobileMediaSave();
+  const [savedFile,setSavedFile]=useState<File|null>(null);
   const folder=scenes.folders.find(f=>f.id===folderId);
   const [shots,setShots]=useState<SavedScene[]>(()=>folder
     ? structuredClone(scenes.saved.filter(s=>s.folderId===folderId))
@@ -68,6 +72,8 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
   const crop=cropOff?{x:0,y:0,w:size.w,h:size.h}:customCrop??filmCrop(size.w,size.h,settings.ratio);
   const displayPixelRatio=useRef(map.getPixelRatio()).current;
   const outputSize=filmOutputSize(crop,displayPixelRatio);
+  const exportKey=JSON.stringify({shots,settings,crop,showCredits});
+  useEffect(()=>{setSavedFile(null);},[exportKey,dirty]);
   const total=shots.reduce((sum,s,i)=>{const c=settings.shots[s.id]??DEFAULT_SHOT;return sum+c.duration+(i?c.move:0);},0);
   const unlimited=shots.some(s=>(settings.shots[s.id]??DEFAULT_SHOT).unlimited);
   const endRecording=(save=false)=>{recorder.current?.stop(save);recorder.current=null;setRecording(false);};
@@ -225,7 +231,7 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
     try{
       setElapsed(0);
       setStatus('loading');
-      recorder.current=await recordFilm(map,crop,translate('참고용 경계 · 추정 경계 포함'),run.current.abort.signal,()=>fail(run.current.abort.signal),showCredits);
+      recorder.current=await recordFilm(map,crop,translate('참고용 경계 · 추정 경계 포함'),run.current.abort.signal,()=>fail(run.current.abort.signal),showCredits,file=>{if(mobile)setSavedFile(file);else downloadMedia(file);});
       setRecording(true);hold();
     }catch{setStatus('ready');setMessage(translate('이 브라우저에서 영상을 저장하지 못했습니다. 촬영 영역을 넓히거나 다른 브라우저에서 시도해 주세요.'));}
   };
@@ -319,7 +325,7 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
       <p>{translate('미리보기와 저장 영상에 적용됩니다. 공개 시 필요한 출처는 게시물이나 설명란에 별도로 표기해 주세요.')}</p></section>
 </fieldset>
 
-      <div className="film-save-section"><button className="film-export" disabled={!current||status==='loading'||!supported} onClick={()=>recording?pause():void saveVideo()}>{translate(recording?'영상 생성 취소':'MP4 저장')}</button>
+      <div className="film-save-section">{savedFile ? <MediaSave file={savedFile} className="film-export"/> : <button className="film-export" aria-label={recording?translate('영상 생성 취소'):undefined} disabled={!current||status==='loading'||!supported} onClick={()=>recording?pause():void saveVideo()}>{recording ? `${translate('영상 생성 중')} ${Math.min(100,Math.round(elapsed/(total||1)*100))}% · ${translate('취소')}` : translate(mobile?'영상 만들기':'MP4 저장')}</button>}
       <small>{outputSize.w} × {outputSize.h} · H.264 · MP4</small><p>{translate('미리보기는 파일을 만들지 않습니다.')}</p>
       {!supported && <p role="alert">{translate('이 브라우저는 H.264 MP4 저장을 지원하지 않습니다. 다른 브라우저를 사용해 주세요.')}</p>}</div>
     </aside>
