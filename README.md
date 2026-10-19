@@ -67,6 +67,16 @@ INAO 데이터는 참고용이다(공식 경계는 INAO 도면). 화면에 출�
 - 2026-10-18 수집 범위·보류 항목은 `docs/content-collection-2026-10-18.json`과 `docs/content-review-2026-10-18.json`에 기록했다. 신규 생산자는 셀러 좌표를 추측하지 않고 비워 두었으며, 보르도는 기존 샤토 위치에 연결한다. 모든 생산자의 전체 카탈로그를 확보한 것은 아니다.
 - 만든 방법: 조사 결과를 `.data/scripts/make_content.py`·`make_chablis1er.py`로 한 번 변환했다. 이후에는 이 파일을 직접 고친다.
 
+## 지도 이미지 내보내기 (로컬 구현)
+
+지도 오른쪽 단면도 버튼 위의 이미지 내보내기 버튼에서 현재 지도를 PNG로 저장한다. 제목 없이 자유 비율·현재 화면·16:9·1:1·9:16을 고르고, 영역을 이동하거나 네 모서리를 드래그해 자른다. 터치와 키보드 방향키(Shift: 큰 이동)를 지원한다. 미리보기와 출력 크기를 표시하며, 원래 지도·선택·설정을 변경하지 않는다.
+
+- 현재 WebGL 화면 해상도의 지도만 복사한다. 메뉴·상세 패널·DOM 컨트롤은 포함하지 않는다. 고해상도 재렌더링·비교표 내보내기·설명 붙이기는 미구현이다.
+- 출처와 참고용/추정 경계 안내는 출력 비율을 바꾸지 않고 이미지 내부 하단에 다시 그린다. 출처가 이미지 절반 이상을 차지할 만큼 작은 영역은 저장하지 않는다.
+- 타일 로딩과 지도 이동 종료를 기다린다(최대 20초). MapLibre 오류가 발생한 세션은 불완전한 지도 저장을 막고 새로고침을 안내한다. 촬영 모드·장면 저장/공유 확장은 별도 후속 작업이다.
+- 재현: `CHROME=<chrome-headless-shell> node web/scripts/export.mjs http://127.0.0.1:8090`. 결과 PNG와 화면은 `.tmp/shots/export/`.
+- 재사용 조건 원문 확인(2026-10-19): [IGN 공개 데이터](https://www.ign.fr/institut/des-donnees-et-logiciels-ouverts-au-service-de-la-nation), [BD ORTHO 메타데이터](https://www.data.gouv.fr/datasets/bd-ortho-r), [BRGM 데이터 조건](https://infoterre.brgm.fr/page/conditions-dutilisation-donnees), [USGS National Map](https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map), [OSM 출처 표기](https://www.openstreetmap.org/copyright). 원본 지도 소스의 출처를 유지하며 OSM이 포함되면 인쇄물에서도 읽을 수 있는 저작권 URL을 추가한다. 원본 자료별 갱신일 표기 보강은 별도 확인이 필요하며, 내보낸 이미지의 모든 외부 사용에 대한 포괄적인 권리 보증은 아니다.
+
 ## 서버·웹
 
 SEO: `web/seo.ts`가 빌드 때 홈·소개·가이드·개인정보·문의의 초기 HTML 메타 정보와 `sitemap.xml`을 만든다. 안내 페이지 제목·설명은 `web/src/pages/meta.ts`를 화면과 공유한다. Go 서버가 해당 경로에 각 HTML을 제공하고 없는 경로는 404로 응답한다. 페이지 추가 시 `pages/routes.ts`·메타·서버 경로·SEO 검사를 함께 수정한다. 본문은 여전히 React 클라이언트 렌더링이며, 지도 개별 밭·샤토의 검색용 상세 페이지나 서버 렌더링은 포함하지 않는다.

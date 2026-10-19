@@ -969,7 +969,8 @@ input:focus-visible,
   color: var(--ink-soft);
 }
 
-.profile-ctrl button {
+.profile-ctrl button,
+.export-ctrl button {
   display: grid !important;
   place-items: center;
   color: var(--ink-soft);
@@ -2287,3 +2288,43 @@ html[lang="en"] .r-ko, html[lang="en"] .place-ko { display: none; }
 .release-note time { color: var(--muted); font-size: 14px; }
 .release-note h2 { margin-top: 8px; }
 .page-top nav { flex-wrap: wrap; }
+
+/* The export editor is a frozen map image, so cropping never changes navigation. */
+.map-export { width: min(920px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-sizing: border-box; padding: 20px; border: 1px solid #d4d8d3; border-radius: 12px; background: #fafbf8; color: #25302d; overflow: auto; }
+.map-export::backdrop { background: #122019b3; }
+.map-export header, .map-export footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.map-export header { position: sticky; top: -20px; z-index: 2; padding: 8px 0; background: #fafbf8; }
+.map-export h2 { margin: 0; font-size: 20px; }
+.map-export button { min-height: 40px; padding: 8px 14px; border: 1px solid #bfc9bf; border-radius: 6px; background: white; color: inherit; }
+.map-export button:focus-visible { outline: 3px solid #7a1631; outline-offset: 2px; }
+.map-export button:disabled { opacity: .5; }
+.export-ratios { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: min(100%, 520px); margin-top: 16px; }
+.map-export .export-ratios button { min-height: 44px; min-width: 0; padding: 8px 4px; font-size: 13px; }
+.map-export .export-ratios button[aria-pressed="true"] { background: var(--wine, #7a1631); border-color: var(--wine, #7a1631); color: white; }
+.map-export p { font-size: 13px; line-height: 1.5; }
+.crop-stage { position: relative; width: 100%; margin: 0 auto; overflow: hidden; background: #d2d8d0; }
+.crop-stage img { width: 100%; height: 100%; display: block; pointer-events: none; }
+.crop-selection { position: absolute; box-sizing: border-box; outline: 2px solid white; outline-offset: -2px; box-shadow: 0 0 0 2000px #0009; touch-action: none; }
+.map-export .crop-move { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; min-height: 0; background: transparent; border: 0; border-radius: 0; cursor: move; touch-action: none; }
+.map-export .crop-handle { position: absolute; width: 28px; height: 28px; min-height: 28px; padding: 0; border: 2px solid white; border-radius: 3px; background: #7a1631; touch-action: none; }
+.crop-handle.nw { top: 0; left: 0; cursor: nwse-resize; }.crop-handle.ne { top: 0; right: 0; cursor: nesw-resize; }.crop-handle.sw { bottom: 0; left: 0; cursor: nesw-resize; }.crop-handle.se { bottom: 0; right: 0; cursor: nwse-resize; }
+.map-export footer { margin: 16px 0; font-variant-numeric: tabular-nums; }
+.map-export footer button { background: #7a1631; border-color: #7a1631; color: white; }
+.export-preview canvas { display: block; max-width: 100%; max-height: 240px; width: auto; height: auto; margin-top: 10px; }
+@media (max-width: 600px) { .map-export { padding: 12px; } .map-export header { top: -12px; } .export-preview canvas { max-height: 160px; } }
+
+/* Keep export reachable when the mobile sheet hides the other map controls. */
+@media (max-width: 720px) {
+  .app.with-panel .maplibregl-ctrl-bottom-right {
+    display: block;
+    bottom: calc(45vh + 12px);
+  }
+  .app:has(.story-card) .maplibregl-ctrl-bottom-right {
+    display: block;
+    bottom: calc(40vh + 24px);
+  }
+  .app.with-panel .maplibregl-ctrl-bottom-right > .maplibregl-ctrl:not(.export-ctrl),
+  .app:has(.story-card) .maplibregl-ctrl-bottom-right > .maplibregl-ctrl:not(.export-ctrl) {
+    display: none;
+  }
+}

@@ -1,0 +1,95 @@
+import type { Map as MLMap } from 'maplibre-gl';
+
+export interface Crop { x: number; y: number; w: number; h: number }
+export type Corner = 'nw' | 'ne' | 'sw' | 'se';
+const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
+export function fitCrop(w: number, h: number, ratio: number): Crop {
+  const cw = Math.min(w, h * ratio), ch = cw / ratio;
+  return { x: (w - cw) / 2, y: (h - ch) / 2, w: cw, h: ch };
+}
+export function moveCrop(c: Crop, dx: number, dy: number, w: number, h: number): Crop {
+  return { ...c, x: clamp(c.x + dx, 0, w - c.w), y: clamp(c.y + dy, 0, h - c.h) };
+}
+export function resizeCrop(c: Crop, corner: Corner, dx: number, dy: number, w: number, h: number, ratio: number): Crop {
+  const left = corner.includes('w'), top = corner.includes('n');
+  const ax = left ? c.x + c.w : c.x, ay = top ? c.y + c.h : c.y;
+  const maxW = left ? ax : w - ax, maxH = top ? ay : h - ay;
+  let cw = clamp(c.w + (left ? -dx : dx), Math.min(64, maxW), maxW);
+  let ch = clamp(c.h + (top ? -dy : dy), Math.min(64, maxH), maxH);
+  if (ratio) {
+    const requested = Math.abs(dx) >= Math.abs(dy) ? cw : ch * ratio;
+    cw = clamp(requested, Math.min(64, maxW, maxH * ratio), Math.min(maxW, maxH * ratio));
+    ch = cw / ratio;
+  }
+  return { x: left ? ax - cw : ax, y: top ? ay - ch : ay, w: cw, h: ch };
+}
+
+// A failed source can count as loaded in MapLibre. Do not export that session
+// as a complete map; reloading gives the user an explicit retry path.
+const failedMaps = new WeakSet<MLMap>();
+export function watchExportErrors(map: MLMap) { map.on('error', () => failedMaps.add(map)); }
+export function captureMap(map: MLMap, signal: AbortSignal): Promise<HTMLCanvasElement> {
+  return new Promise((resolve, reject) => {
+    const cleanup = () => { clearTimeout(timer); map.off('render', render); map.off('idle', ready); map.off('error', fail); signal.removeEventListener('abort', fail); };
+    const fail = () => { cleanup(); reject(new Error('capture')); };
+    let settled = false;
+    const ready = () => { settled = true; map.triggerRepaint(); };
+    const render = () => {
+      if (failedMaps.has(map)) return fail();
+      if (!settled || !map.loaded() || !map.areTilesLoaded() || map.isMoving()) return;
+      try {
+        const source = map.getCanvas(), copy = document.createElement('canvas');
+        copy.width = source.width; copy.height = source.height;
+        // Copy synchronously in render, before WebGL clears its drawing buffer.
+        const ctx = copy.getContext('2d');
+        if (!ctx || !copy.width || !copy.height) return fail();
+        ctx.drawImage(source, 0, 0);
+        ctx.getImageData(0, 0, 1, 1); // Reject a canvas tainted by a non-CORS source.
+        cleanup(); resolve(copy);
+      } catch { fail(); }
+    };
+    const timer = setTimeout(fail, 20000);
+    map.on('render', render); map.once('idle', ready); map.on('error', fail); signal.addEventListener('abort', fail, { once: true });
+    if (signal.aborted) fail(); else map.triggerRepaint();
+  });
+}
+
+export function mapCredits(map: MLMap): string {
+  const style = map.getStyle(), zoom = map.getZoom();
+  const visible = new Set(style.layers.filter(l => l.layout?.visibility !== 'none' && zoom >= (l.minzoom ?? 0) && zoom < (l.maxzoom ?? 24)).flatMap(l => 'source' in l ? [l.source] : []));
+  const terrain = map.getTerrain();
+  if (terrain) visible.add(terrain.source);
+  const credits = Object.entries(style.sources).flatMap(([id, source]) => {
+    if (!visible.has(id)) return [];
+    if (!('attribution' in source) || !source.attribution) return [];
+    const el = document.createElement('div'); el.innerHTML = source.attribution;
+    // A printed OSM work needs a readable copyright URL, not just an embedded link.
+    const text = el.textContent?.trim() ?? '';
+    return text ? [text] : [];
+  });
+  const unique = [...new Set(credits)];
+  if (unique.some(x => /OpenStreetMap|OSM/.test(x))) unique.push('openstreetmap.org/copyright');
+  return unique.join(' · ');
+}
+
+export function drawExport(source: HTMLCanvasElement, crop: Crop, credits: string, note: string): HTMLCanvasElement | null {
+  const out = document.createElement('canvas');
+  out.width = Math.round(crop.w); out.height = Math.round(crop.h);
+  if (out.width < 160 || out.height < 120) return null;
+  const ctx = out.getContext('2d')!;
+  ctx.drawImage(source, crop.x, crop.y, crop.w, crop.h, 0, 0, out.width, out.height);
+  ctx.font = '12px sans-serif';
+  const lines: string[] = [];
+  let line = '';
+  for (const char of `WineGIS · winegis.com | ${note} | ${credits}`) {
+    if (ctx.measureText(line + char).width > out.width - 20) { lines.push(line); line = ''; }
+    line += char;
+  }
+  if (line) lines.push(line);
+  const height = lines.length * 16 + 12;
+  if (height > out.height / 2) return null;
+  ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.fillRect(0, out.height - height, out.width, height);
+  ctx.fillStyle = '#25302d';
+  lines.forEach((text, i) => ctx.fillText(text, 10, out.height - height + 19 + i * 16));
+  return out;
+}

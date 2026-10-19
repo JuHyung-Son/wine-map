@@ -80,6 +80,7 @@ interface Props {
   onDrawClick: (p: [number, number]) => void;
   onDrawMove: (p: [number, number]) => void;
   onToggleDraw: () => void;
+  onExport: () => void;
 }
 
 /** Elevation-profile tool button (Google Earth's ruler, simplified). */
@@ -236,6 +237,19 @@ export function MapView(props: Props) {
     const pc = new ProfileControl(() => state.current.onToggleDraw());
     map.addControl(pc, "bottom-right");
     profileCtl.current = pc;
+    const exportControl = document.createElement("div");
+    exportControl.className = "maplibregl-ctrl maplibregl-ctrl-group export-ctrl";
+    const exportButton = document.createElement("button");
+    exportButton.type = "button";
+    exportButton.className = "maplibregl-ctrl-export";
+    exportButton.title = translate("이미지 내보내기");
+    exportButton.setAttribute("aria-label", exportButton.title);
+    exportButton.setAttribute("aria-haspopup", "dialog");
+    exportButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="7.5" r="1.5" fill="currentColor"/><path d="m3 15 5-5 3 3 3-4 4 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    exportButton.addEventListener("click", () => state.current.onExport());
+    exportControl.append(exportButton);
+    map.addControl({ onAdd: () => exportControl, onRemove: () => exportControl.remove() }, "bottom-right");
+
 
     const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 14, className: "hover-popup" });
     let hovered: string | null = null;
@@ -379,7 +393,7 @@ export function MapView(props: Props) {
   useEffect(() => {
     terrainCtl.current?.set(terrain);
     profileCtl.current?.set(drawing);
-    const labels: [string, string][] = [["zoom-in", "확대"], ["zoom-out", "축소"], ["compass", "북쪽으로"], ["attrib-button", "데이터 출처"]];
+    const labels: [string, string][] = [["export", "이미지 내보내기"], ["zoom-in", "확대"], ["zoom-out", "축소"], ["compass", "북쪽으로"], ["attrib-button", "데이터 출처"]];
     for (const [cls, label] of labels) {
       const button = container.current?.querySelector<HTMLButtonElement>(`.maplibregl-ctrl-${cls}`);
       if (button) { button.title = translate(label); button.setAttribute("aria-label", translate(label)); }

@@ -1137,5 +1137,21 @@
   "샴파뉴 탐색과 와인 정보": "Champagne exploration and wine information",
   "샴파뉴 생산자와 와인을 검색하고 상세 정보를 확인할 수 있습니다.": "Search Champagne producers and wines and explore their details.",
   "샴파뉴 지역과 마을을 탐색하고, 지도에서 리외디 이름을 확인할 수 있습니다.": "Explore Champagne districts and villages and see lieu-dit names on the map.",
-  "확인된 배포 기록부터 안내합니다. 이전의 모든 변경을 포함하지는 않습니다.": "These notes start with documented releases and do not include every earlier change."
+  "확인된 배포 기록부터 안내합니다. 이전의 모든 변경을 포함하지는 않습니다.": "These notes start with documented releases and do not include every earlier change.",
+  "모서리 크기 조절": "Resize corner",
+  "이미지 내보내기": "Export image",
+  "선택 영역이 작을수록 해상도가 낮아집니다. 출처는 이미지 아래쪽에 표시됩니다.": "Smaller crops have lower resolution. Credits appear at the bottom of the image.",
+  "참고용 경계 · 추정 경계 포함": "Reference boundaries · includes approximate boundaries",
+  "비율": "Aspect ratio",
+  "지도를 저장할 수 없습니다. 로딩 상태를 확인하고 새로고침 후 다시 시도해 주세요.": "Cannot export the map. Check loading, reload the page and try again.",
+  "자르기 영역 선택용 지도": "Map for choosing a crop",
+  "지도 이미지 준비 중…": "Preparing map image…",
+  "출처를 읽을 수 있도록 영역을 더 크게 선택해 주세요.": "Choose a larger area so the credits remain readable.",
+  "자유 비율": "Free ratio",
+  "영역을 끌어 이동하고 모서리로 크기를 조절하세요. 키보드 방향키도 사용할 수 있습니다.": "Drag the area to move it and use the corners to resize. Arrow keys also work.",
+  "자르기 영역 이동": "Move crop area",
+  "현재 화면": "Current view",
+  "저장 이미지 미리보기": "Export preview",
+  "이미지 저장에 실패했습니다. 다시 시도해 주세요.": "Image export failed. Please try again.",
+  "PNG 저장": "Save PNG"
 }

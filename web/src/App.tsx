@@ -1,3 +1,5 @@
+import { MapExport } from "./components/MapExport";
+import { watchExportErrors } from "./mapExport";
 import type { Map as MLMap } from "maplibre-gl";
 import { readShare, shareURL, type LibraryItem } from "./library";
 import { LibraryContext, LibrarySection, useLibrary } from "./components/Library";
@@ -84,7 +86,8 @@ export function App() {
   const sharedOpened = useRef(false);
   const sharedWine = useRef(shared?.camera && shared.item.kind === "wine" ? shared.item.id : null);
   const mapHandle = useRef<MLMap | null>(null);
-  const mapReady = useCallback((map: MLMap | null) => { mapHandle.current = map; }, []);
+  const mapReady = useCallback((map: MLMap | null) => { mapHandle.current = map; if (map) watchExportErrors(map); }, []);
+  const [exportOpen, setExportOpen] = useState(false);
   const [openError, setOpenError] = useState("");
   const link = (item: LibraryItem) => {
     const m = mapHandle.current;
@@ -646,6 +649,7 @@ export function App() {
       <Suspense fallback={<div className="map" aria-busy="true" aria-label={translate("지도 불러오는 중")} />}>
       <MapView
         onReady={mapReady}
+        onExport={() => setExportOpen(true)}
         initialCamera={shared?.camera}
         basemap={basemap}
         terrain={terrain && cfg.terrain.view3d}
@@ -983,6 +987,7 @@ export function App() {
       />
       {text(coach && index && !selected && !feat && <Coach onClose={() => setCoach(false)} />)}
 
+      {exportOpen && mapHandle.current && <MapExport map={mapHandle.current} onClose={() => setExportOpen(false)} />}
       {text(error && <div className="error">{translate("데이터를 불러오지 못했습니다: ")}{text(error)}</div>)}
     </div>
     </LibraryContext.Provider>
