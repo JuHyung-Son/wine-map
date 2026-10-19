@@ -13,7 +13,7 @@ it("keeps documented releases newest first with complete bilingual content", () 
   for (const release of RELEASES) {
     expect(release.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(new Date(release.date).toISOString().slice(0, 10)).toBe(release.date);
-    const evidence = import.meta.glob("../../../docs/champagne-content/deployment-*.md", { eager: true, query: "?raw", import: "default" });
+    const evidence = import.meta.glob(["../../../docs/champagne-content/deployment-*.md", "../../../docs/releases/*.md"], { eager: true, query: "?raw", import: "default" });
     expect(evidence["../../../" + release.evidence]).toBeTruthy();
     expect(release.changes.length).toBeGreaterThan(0);
     for (const value of [release.title, ...release.changes]) {
