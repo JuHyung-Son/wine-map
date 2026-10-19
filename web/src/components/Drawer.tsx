@@ -17,8 +17,6 @@ export function Drawer({ open, onClose, built, children }: Props) {
   useEffect(() => {
     if (!open) return;
     ref.current?.focus();
-    // Open at the library, rather than a previously scrolled region.
-    ref.current?.querySelector(".drawer-body")?.scrollTo({ top: 0 });
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

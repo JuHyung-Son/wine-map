@@ -1,3 +1,4 @@
+import { dialogDismiss } from "./dismiss";
 import { useEffect, useMemo, useRef, useState, type PointerEvent, type KeyboardEvent } from 'react';
 import type { Map as MLMap } from 'maplibre-gl';
 import { captureMap, drawExport, fitCrop, mapCredits, moveCrop, resizeCrop, type Corner, type Crop } from '../mapExport';
@@ -57,7 +58,7 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }, 'image/png'); } catch { setSaving(false); setError(translate('이미지 저장에 실패했습니다. 다시 시도해 주세요.')); }
   };
-  return <dialog className="map-export" aria-labelledby="export-heading" ref={dialog} onCancel={e => { e.preventDefault(); onClose(); }} onKeyDown={e => e.stopPropagation()}>
+  return <dialog {...dialogDismiss(onClose)} className="map-export" aria-labelledby="export-heading" ref={dialog} onCancel={e => { e.preventDefault(); onClose(); }} onKeyDown={e => e.stopPropagation()}>
     <header><h2 id="export-heading">{translate('이미지 내보내기')}</h2><button autoFocus onClick={onClose} aria-label={translate('닫기')}>✕</button></header>
     {error && <p role="alert">{error}</p>}
     {!source && !error && <p role="status">{translate('지도 이미지 준비 중…')}</p>}
