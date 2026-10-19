@@ -1,3 +1,4 @@
+import type { Scene } from "../scenes";
 import { SceneList, type ScenesState } from "./Scenes";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { translate, useLocale } from "../locale";
@@ -42,8 +43,8 @@ export function ItemActions({ kind, id, name }: LibraryItem) {
     {ctx.storageError && <p role="status">{translate("브라우저에 저장하지 못했습니다. 현재 화면에서만 유지됩니다.")}</p>}
   </div>;
 }
-const labels = { climat: "밭·산지", lieudit: "밭", bx: "산지", chateau: "샤토", producer: "생산자", wine: "와인" };
-export function LibrarySection({ onOpen, scenes, tab, onTab }: { onOpen: (item: LibraryItem) => void; scenes: ScenesState; tab: "saved" | "recent" | "scenes"; onTab: (tab: "saved" | "recent" | "scenes") => void }) {
+const labels = { ava: "AVA", climat: "밭·산지", lieudit: "밭", bx: "산지", chateau: "샤토", producer: "생산자", wine: "와인" };
+export function LibrarySection({ onOpen, scenes, tab, onTab, onSaveScene, onFilm, onSceneOpen }: { onOpen: (item: LibraryItem) => void; scenes: ScenesState; onSaveScene: () => void; onFilm: (id:string) => void; onSceneOpen:(scene:Scene)=>void; tab: "saved" | "recent" | "scenes"; onTab: (tab: "saved" | "recent" | "scenes") => void }) {
   useLocale();
   const ctx = useContext(LibraryContext)!;
 
@@ -55,7 +56,7 @@ export function LibrarySection({ onOpen, scenes, tab, onTab }: { onOpen: (item: 
       <button aria-pressed={tab === "scenes"} onClick={() => onTab("scenes")}>{translate("장면")}</button>
       <button aria-pressed={tab === "recent"} onClick={() => onTab("recent")}>{translate("최근 본 항목")}</button>
     </div>
-    {tab === "scenes" ? <SceneList scenes={scenes} /> : items.length ? <ul>{items.map(item => <li key={item.kind + ":" + item.id}>
+    {tab === "scenes" ? <SceneList onSceneOpen={onSceneOpen} onFilm={onFilm} scenes={scenes} onSaveScene={onSaveScene} /> : items.length ? <ul>{items.map(item => <li key={item.kind + ":" + item.id}>
       <button className="library-open" onClick={() => onOpen(item)}><small>{translate(labels[item.kind])}</small>{item.name}</button>
       <button aria-label={translate("즐겨찾기 변경") + ": " + item.name} aria-pressed={ctx.data.saved.some(x => sameItem(x, item))} onClick={() => ctx.toggle(item)}>{ctx.data.saved.some(x => sameItem(x, item)) ? "★" : "☆"}</button>
     </li>)}</ul> : <p className="muted">{translate(tab === "saved" ? "저장한 항목이 없습니다." : "최근 본 항목이 없습니다.")}</p>}

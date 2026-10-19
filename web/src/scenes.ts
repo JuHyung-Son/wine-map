@@ -1,3 +1,4 @@
+import { readFilm, type FilmSettings } from './filming';
 import { readCamera, readShare, shareURL, type Camera, type LibraryItem } from './library';
 import { REGIONS, type RegionId } from './regions';
 import { DEFAULT_LAYERS, type LayerToggles } from './map/extraLayers';
@@ -7,7 +8,7 @@ export interface Scene {
   layers: LayerToggles; terrain: boolean; lang: 'ko' | 'en';
   item?: Pick<LibraryItem, 'kind' | 'id'>;
 }
-export interface SavedScene { id: string; name: string; scene: Scene }
+export interface SavedScene { id: string; name: string; scene: Scene; folderId?: string }
 export const SCENES_KEY = 'winegis.scenes.v1';
 export function sceneURL(origin: string, scene: Scene): string {
   const url = new URL(shareURL(origin, scene.item ? {...scene.item, name: ''} : null, scene.lang, scene.camera, scene.terrain));
@@ -35,10 +36,40 @@ export function readScenes(raw: string | null): SavedScene[] {
     return data.flatMap(x => {
       if (!x || typeof x.id !== 'string' || !x.id || typeof x.name !== 'string' || !x.name.trim() || x.name.length > 80 || typeof x.query !== 'string') return [];
       const scene = readScene(x.query);
-      return scene ? [{id:x.id, name:x.name, scene}] : [];
+      return scene ? [{id:x.id, name:x.name, scene, ...(typeof x.folderId === 'string' ? {folderId:x.folderId} : {})}] : [];
     }).filter((x,i,a) => a.findIndex(y => y.id === x.id) === i);
   } catch { return []; }
 }
 export function writeScenes(scenes: SavedScene[]): string {
-  return JSON.stringify(scenes.map(({id,name,scene}) => ({id,name,query:new URL(sceneURL('https://winegis.com',scene)).search})));
+  return JSON.stringify(scenes.map(({id,name,scene,folderId}) => ({id,name,...(folderId ? {folderId} : {}),query:new URL(sceneURL('https://winegis.com',scene)).search})));
+}
+
+
+export interface SceneFolder { id: string; name: string; film?: FilmSettings }
+export interface SceneLibrary { folders: SceneFolder[]; saved: SavedScene[]; lastFolder: string }
+export function readSceneLibrary(raw: string | null): SceneLibrary {
+  const empty: SceneLibrary = {folders:[], saved:[], lastFolder:''};
+  try {
+    const data = JSON.parse(raw ?? '[]');
+    // Existing v1 arrays migrate in place on the next successful write.
+    if (Array.isArray(data)) return {...empty, saved:readScenes(raw)};
+    if (data?.v !== 2 || !Array.isArray(data.folders) || !Array.isArray(data.saved)) return empty;
+    const folders: SceneFolder[] = data.folders.filter((f: SceneFolder) => f && typeof f.id === 'string' && f.id && typeof f.name === 'string' && f.name.trim() && f.name.length <= 80)
+      .filter((f: SceneFolder,i: number,a: SceneFolder[]) => a.findIndex(x => x.id === f.id) === i)
+      .map((f: SceneFolder) => ({id:f.id,name:f.name,...(f.film ? {film:readFilm(f.film)} : {})}));
+    const valid = (id: string) => folders.some(f => f.id === id);
+    const saved = readScenes(JSON.stringify(data.saved)).map(s => valid(s.folderId ?? '') ? s : {...s,folderId:undefined});
+    return {folders,saved,lastFolder:valid(data.lastFolder) ? data.lastFolder : ''};
+  } catch { return empty; }
+}
+export function writeSceneLibrary(data: SceneLibrary): string {
+  return JSON.stringify({v:2,folders:data.folders,saved:JSON.parse(writeScenes(data.saved)),lastFolder:data.lastFolder});
+}
+export function deleteSceneFolder(data: SceneLibrary, id: string): SceneLibrary {
+  if (!id || !data.folders.some(f => f.id === id)) return data;
+  return {...data,folders:data.folders.filter(f => f.id !== id),saved:data.saved.filter(s => s.folderId !== id),lastFolder:data.lastFolder === id ? '' : data.lastFolder};
+}
+export function moveScene(data: SceneLibrary, id: string, folderId: string): SceneLibrary {
+  if (folderId && !data.folders.some(f => f.id === folderId)) return data;
+  return {...data,saved:data.saved.map(s => s.id === id ? {...s,folderId:folderId || undefined} : s)};
 }
