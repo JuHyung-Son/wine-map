@@ -309,7 +309,7 @@ export function App() {
     bx: Object.entries(bx?.regions ?? {}).map(([id, label]) => ({
       label,
       entries: (bx?.entries ?? []).filter(e => e.region === id)
-        .map(e => ({ id: e.id, label: locale === "ko" ? e.ko || e.name : e.name })),
+        .map(e => ({ id: e.id, label: (locale === "ko" ? e.ko || e.name : e.name) + (e.bbox ? "" : " · " + translate("경계 미제공")) })),
     })),
     rh: Object.entries(RHONE_CATEGORIES).map(([id, category]) => ({
       label: category.label,
@@ -981,7 +981,7 @@ export function App() {
           onClose={clearExtra}
           onToggle={() => setCollapsed((c) => !c)}
           onPick={(k, id) => openFeature(k, id, true)}
-          onZoom={() => fly(bx.entries.find((x) => x.id === feat.id)!.bbox)}
+          onZoom={() => { const box = bx.entries.find((x) => x.id === feat.id)?.bbox; if (box) fly(box); }}
           wines={<PlaceWinesSection place={`bx:${feat.id}`} title={translate("이 AOC의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer} />}
         />
       ))}

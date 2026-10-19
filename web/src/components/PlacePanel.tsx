@@ -212,7 +212,7 @@ export function PlacePanel({ entry, neighbours, collapsed, regionName, onPickId,
           ))}
 
           {text(chablisNote && (
-            <p className="note">{translate("샤블리 1er Cru는 INAO 공개 데이터에 일부 클리마만 이름별로 디지털화되어 있습니다. 나머지는 \"1er Cru 전체 구역\"에 포함됩니다.")}</p>
+            <p className="note">{translate("샤블리 1er Cru의 일부 경계는 지적도와 INAO 지정 구역을 대조해 추정했습니다. 공식 경계 도면이 아니며, 자료가 부족한 밭은 표시하지 않습니다.")}</p>
           ))}
         </div>
       </aside>

@@ -78,19 +78,20 @@ type geologyFile struct {
 
 // BxEntry mirrors one Bordeaux appellation of bordeaux.json.
 type BxEntry struct {
-	ID       string     `json:"id"`
-	Name     string     `json:"name"`
-	Official string     `json:"official"`
-	Aliases  []string   `json:"aliases,omitempty"`
-	Ko       string     `json:"ko"`
-	Tier     int        `json:"tier"`
-	Region   string     `json:"region"`
-	Communes []string   `json:"communes"`
-	Drawn    bool       `json:"drawn"`
-	Parent   string     `json:"parent,omitempty"`
-	AreaHa   float64    `json:"area_ha"`
-	Center   [2]float64 `json:"center"`
-	BBox     [4]float64 `json:"bbox"`
+	ID        string      `json:"id"`
+	Name      string      `json:"name"`
+	Official  string      `json:"official"`
+	Aliases   []string    `json:"aliases,omitempty"`
+	Ko        string      `json:"ko"`
+	Tier      int         `json:"tier"`
+	Region    string      `json:"region"`
+	Communes  []string    `json:"communes"`
+	Drawn     bool        `json:"drawn"`
+	Parent    string      `json:"parent,omitempty"`
+	AreaHa    *float64    `json:"area_ha,omitempty"`
+	Center    *[2]float64 `json:"center,omitempty"`
+	BBox      *[4]float64 `json:"bbox,omitempty"`
+	SourceURL string      `json:"source_url,omitempty"`
 }
 
 // Chateau is one classified château.
@@ -445,9 +446,8 @@ func (s *Server) searchExtras(nq, fq string) []Result {
 				sc -= 10
 			}
 			if sc > 0 {
-				bb := e.BBox
 				out = append(out, Result{ID: e.ID, Name: e.Name, Ko: e.Ko, Grade: fmt.Sprint(e.Tier), Village: s.ext.bx.Regions[e.Region],
-					Region: "bordeaux", Score: sc - 0.5 + float64(e.Tier), Type: "bx", BBox: &bb})
+					Region: "bordeaux", Score: sc - 0.5 + float64(e.Tier), Type: "bx", BBox: e.BBox})
 			}
 		}
 	}

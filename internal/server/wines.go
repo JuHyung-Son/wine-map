@@ -247,7 +247,7 @@ func (s *Server) resolvePlace(ref string) (Place, error) {
 		}
 	case "bx":
 		if e := s.ext.bxByID[id]; e != nil {
-			p.Name, p.BBox, found = e.Name, box(e.BBox), true
+			p.Name, p.BBox, found = e.Name, e.BBox, true
 		}
 	case "chateau":
 		if c := s.ext.chByID[id]; c != nil {

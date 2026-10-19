@@ -182,7 +182,7 @@ function Guide() {
       </ul>
       <ul>
         <li>{translate("면적, 고도, 경사, 향, 지표 지질, 이웃 밭, 리외디 목록, 이름 유래, 모노폴·소유자, 이 밭의 뀌베를 보여줍니다.")}</li>
-        <li>{translate(" 배지의 뜻: ")}<span className="trust ok">{translate("공식 자료")}</span>·<span className="trust ok">{translate("도멘 공식")}</span>{translate(" 기관·생산자 공식 자료, ")}<span className="trust w2">{translate("2차 자료")}</span>{translate(" 위키백과·전문지 등, ")}<span className="trust">{translate("추정 경계")}</span>{translate(" INAO 도면 대신 지적도로 추정한 경계(샤블리 1er 8곳). ")}</li>
+        <li>{translate(" 배지의 뜻: ")}<span className="trust ok">{translate("공식 자료")}</span>·<span className="trust ok">{translate("도멘 공식")}</span>{translate(" 기관·생산자 공식 자료, ")}<span className="trust w2">{translate("2차 자료")}</span>{translate(" 위키백과·전문지 등, ")}<span className="trust">{translate("추정 경계")}</span>{translate(" INAO 도면 대신 지적도로 추정한 샤블리 1er 경계. ")}</li>
         <li>{translate("마을을 고르면 마을 카드가 먼저 열립니다. \"AOC 상세\"로 마을 AOC 패널로 바꿉니다.")}</li>
         <li>{translate("여러 밭을 \"비교에 추가\"해 고도·경사·면적을 나란히 봅니다. \"단면도\"는 그 밭을 동서로 가로지르는 고도 그래프입니다.")}</li>
       </ul>

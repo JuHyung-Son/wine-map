@@ -123,8 +123,7 @@ func loadBurgundy(c extrasConfig) (*burgundy, error) {
 	geoms := make([]entryGeom, len(entries))
 	for i, rings := range shapes {
 		g := &geoms[recEntry[i]]
-		g.rings = append(g.rings, rings...)
-		g.records = append(g.records, rings)
+		addGeometry(g, rings)
 	}
 	// same climats as climats.json, so lieux-dits and geology link to them
 	if entries, geoms, err = addChablisClimats(c.chablis, c.cadastre, entries, geoms); err != nil {
@@ -891,9 +890,9 @@ func buildHydro(c extrasConfig) error {
 // BxIndexEntry is one appellation of bordeaux.json.
 type BxIndexEntry struct {
 	*aoc.BxEntry
-	AreaHa float64    `json:"area_ha"`
-	Center [2]float64 `json:"center"`
-	BBox   [4]float64 `json:"bbox"`
+	AreaHa *float64    `json:"area_ha,omitempty"`
+	Center *[2]float64 `json:"center,omitempty"`
+	BBox   *[4]float64 `json:"bbox,omitempty"`
 }
 
 // Chateau is one classified château of bordeaux.json.
@@ -927,8 +926,7 @@ func buildBordeaux(c extrasConfig) error {
 			continue
 		}
 		g := &geoms[recEntry[i]]
-		g.rings = append(g.rings, rings...)
-		g.records = append(g.records, rings)
+		addGeometry(g, rings)
 	}
 	index := make([]BxIndexEntry, len(entries))
 	var wg sync.WaitGroup
@@ -936,9 +934,14 @@ func buildBordeaux(c extrasConfig) error {
 		wg.Add(1)
 		go func(i int) {
 			defer wg.Done()
+			if len(geoms[i].rings) == 0 {
+				index[i] = BxIndexEntry{BxEntry: entries[i]}
+				return
+			}
 			b := geo.RingsBounds(geoms[i].rings)
 			area := groundAreaHa(geoms[i].rings, b)
-			index[i] = BxIndexEntry{BxEntry: entries[i], AreaHa: round(area, 1), BBox: lonLatBox(b), Center: labelPoint(geoms[i].rings, area)}
+			ha, bb, center := round(area, 1), lonLatBox(b), labelPoint(geoms[i].rings, area)
+			index[i] = BxIndexEntry{BxEntry: entries[i], AreaHa: &ha, BBox: &bb, Center: &center}
 		}(i)
 	}
 	wg.Wait()
@@ -963,7 +966,7 @@ func buildBordeaux(c extrasConfig) error {
 			layers.Points = append(layers.Points, tiles.PointFeature{Geom: orb.Point{x, y},
 				Props: map[string]interface{}{"id": e.ID, "t": int(e.Tier), "n": e.Name, "ko": e.Ko}, MinZoom: map[aoc.BxTier]uint8{aoc.BxDistrict: 8, aoc.BxCommunal: 9}[e.Tier]})
 		}
-		lonLatBounds(e.BBox, &bounds)
+		lonLatBounds(*e.BBox, &bounds)
 	}
 
 	chateaux, err := loadChateaux(filepath.Join(c.bordeaux, "chateaux.json"), index, geoms)

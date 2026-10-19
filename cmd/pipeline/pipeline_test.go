@@ -79,8 +79,8 @@ func TestCounts(t *testing.T) {
 			approx++
 		}
 	}
-	if approx != 8 {
-		t.Errorf("reconstructed Chablis premier cru climats = %d, want 8", approx)
+	if approx != 27 {
+		t.Errorf("reconstructed Chablis premier cru climats = %d, want 27", approx)
 	}
 	t.Logf("entries %d, premier aggregates %d", len(idx.Entries), premierAgg)
 }

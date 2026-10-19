@@ -247,7 +247,7 @@ export interface LieuDitDetail extends LieuDit {
 export interface Bordeaux {
   source: string;
   regions: Record<string, string>;
-  entries: (BxEntry & { official: string; communes: string[]; area_ha: number; drawn: boolean; parent?: string })[];
+  entries: (BxEntry & { official: string; communes: string[]; area_ha?: number; source_url?: string; drawn: boolean; parent?: string })[];
   chateaux: (Chateau & { tier: string | number; coord_src?: string; wikidata?: string })[];
 }
 
@@ -263,8 +263,8 @@ export interface BxEntry {
   ko: string;
   tier: number;
   region: string;
-  bbox: [number, number, number, number];
-  center: [number, number];
+  bbox?: [number, number, number, number];
+  center?: [number, number];
 }
 
 export interface Chateau {

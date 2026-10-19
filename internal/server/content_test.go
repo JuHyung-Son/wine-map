@@ -112,9 +112,9 @@ func TestChablisPremierCru(t *testing.T) {
 			t.Errorf("%s: approx %v, %.1f ha, parent %s", id, e.Approx, e.AreaHa, e.Parent)
 		}
 	}
-	// an attached climat reads as its principal
+	// An attached climat retains its own identity, not the umbrella name.
 	r := s.ParseLabel("Chablis 1er Cru Butteaux")
-	if r.Match == nil || r.Match.ID != "chablis-premier-cru-montmains" {
+	if r.Match == nil || r.Match.ID != "chablis-premier-cru-butteaux" {
 		t.Errorf("butteaux: %+v", r.Match)
 	}
 	if r := s.ParseLabel("Chablis Premier Cru Montée de Tonnerre"); r.Match == nil || !strings.HasSuffix(r.Match.ID, "montee-de-tonnerre") {

@@ -77,8 +77,8 @@ func TestBordeaux(t *testing.T) {
 		Chateaux []Chateau
 	}
 	loadExtra(t, "bordeaux.json", &f)
-	if len(f.Entries) != 42 {
-		t.Errorf("%d Gironde denominations, want 42", len(f.Entries))
+	if len(f.Entries) != 43 {
+		t.Errorf("%d Gironde denominations, want 43", len(f.Entries))
 	}
 	perClass := map[string]int{}
 	perAOC := map[[2]string]int{}

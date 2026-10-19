@@ -39,7 +39,7 @@ go run ./cmd/pipeline extras  # -> geology·lieuxdits·hydro·bordeaux (.json/.p
 
 산출물:
 
-- `climats.json` — 클리마 851개(INAO 843 + 샤블리 1er 추정 8): 등급·마을·지역·별칭·면적·고도·경사·향·중심점·bbox
+- `climats.json` — 클리마 870개(INAO 843 + 샤블리 1er 추정 27): 등급·마을·지역·별칭·면적·고도·경사·향·중심점·bbox
 - `climats.pmtiles` — 벡터 z5–14, 레이어 `aoc`(면, `id` `g`=등급 0–3 `s`=정렬키), `outline`(공유 변 제거한 경계), `label`(점, `n` 이름)
 - `terrain.pmtiles` — Terrarium PNG 512px, z5–11 전역 + z12–13 마을급 이상 주변
 - `lieuxdits.json`/`.pmtiles` — 마을급 이상 구역에 20% 이상 걸친 지적도 lieu-dit 3,075개: 주 소속(`main`, 10 m 격자 겹침 비율 `overlaps`), 같은 이름 INAO 클리마(`climat`), 지형 통계, 지질 상위 3. 레이어 `ld`·`ld_line`·`ld_label`(`g` 등급, `c` 클리마 일치), z11–14
@@ -61,7 +61,7 @@ INAO 데이터는 참고용이다(공식 경계는 INAO 도면). 화면에 출�
   - `source_type`은 `official` 또는 `secondary`이며 와인 값이 없으면 생산자 값을 따른다. 기존 데이터의 생략값은 공식 출처다. 미쉐린 선정 생산자 177곳의 대조 결과와 미연결 사유는 `docs/michelin-coverage-2026-10-18.json`. 2차 자료(수입사 카탈로그·전문 매체·명단 정리 사이트)를 추가했으며, 와인 `note`에 과거 인터뷰 등 한계를 기록한다. 선정 명단 등록을 전체 와인·소유 필지 수집 완료로 해석하지 않는다.
   - 기존 출처는 생산자 공식 사이트·산지 공식 기관·인증기관 Demeter 자료(2026-10-17~18 열람). 빈티지별 블렌딩 비율은 상시 품종 정보로 일반화하지 않는다. 최초 수집 때 de Vogüé·Coche-Dury·William Fèvre는 공식 사이트를 열 수 없어 Liger-Belair·Clos de Tart·Ponsot로 대체했다. 이후 de Vogüé·Coche-Dury는 2차 자료로 추가했다. Drouhin은 maison으로 분류하며, 개별 와인의 자가 소유 밭 여부를 일괄 추정하지 않는다. Liger-Belair는 후속 조회에서 원문에 광고성 문구 혼입이 발견되어 재검증을 보류했다.
 - `owners.json` — 그랑 크뤼와 주요 1er 등 62곳의 모노폴 여부·소유자 수. 도멘 공식 출처는 일부이고 나머지는 위키백과·전문지 등 2차 자료(`sources[].type`). 출처마다 수치가 다르면 `owners_note`·`doubt`에 함께 적었다.
-- `chablis-premier-cru.json` — AOC Chablis 규정(cahier des charges)의 1er 대표 클리마 17개, 소속 클리마, 클리마별 지적도 lieu-dit. INAO 파일에 없는 대표 클리마 8개는 파이프라인이 해당 lieu-dit을 INAO 샤블리 1er 구역으로 5 m 격자 잘라 그린다(`approx: true`, 경계 추정). Côte de Vaubarousse는 지적도 lieu-dit이 1er 구역과 거의 겹치지 않아 그리지 않는다.
+- `chablis-premier-cru.json` — 샤블리 1er 40개 개별 클리마와 대표 명칭, 지적도 lieu-dit 연결을 보존한다. 대표 명칭의 합집합은 유지하고 소속 밭은 별도 경계로 표시한다. INAO 10개 + 지적도 추정 27개로 총 37개를 표시한다. Côte de Fontenay는 지적도 매칭 미확인, Côte des Prés Girots·Côte de Vaubarousse는 1er 교차 면적이 1 ha 미만이어서 경계를 그리지 않는다. 추정은 5 m 격자 교차이며 역사적 지적도 대응표를 사용하므로 법적 경계로 취급하지 않는다.
 - `villages.json`(마을 26곳), `tour.json`(그랑 크뤼 38곳: 코트 드 뉘 24·몽라셰군 5·샤블리 7·코르통군 2), `history.json`(사건 8개), `etymology.json`(클리마 이름 유래 35곳) — 한국어 글 `text_ko`와 출처 `sources[]`. 출처는 BIVB(vins-bourgogne.fr)·climats-bourgogne.com(`official`)과 위키백과 등(`secondary`). 화면은 출처 종류에 따라 "공식 자료"·"2차 자료" 배지를 붙인다. 글이 없거나 출처가 없는 항목은 서버가 거부한다.
 - `producers.json`의 `address`·`lonlat` — 도멘 공식 사이트(없으면 SIRENE 등록 주소)의 셀러 주소를 BAN(adresse.data.gouv.fr, Licence Ouverte)으로 좌표 변환. `coord_src`가 `ban-street`면 번지가 없어 거리 단위 위치다. Google Maps·OSM은 쓰지 않았다.
 - 2026-10-18 수집 범위·보류 항목은 `docs/content-collection-2026-10-18.json`과 `docs/content-review-2026-10-18.json`에 기록했다. 신규 생산자는 셀러 좌표를 추측하지 않고 비워 두었으며, 보르도는 기존 샤토 위치에 연결한다. 모든 생산자의 전체 카탈로그를 확보한 것은 아니다.
@@ -325,3 +325,9 @@ CHROME=… node web/scripts/us-vineyards.mjs http://127.0.0.1:18093
 - `GET /api/version`: `commit`(전체 SHA), `built_at`(UTC 빌드 시각), `data_version`(시작 시 실제 로드한 데이터 디렉터리 버전). 로컬 기본 빌드는 `local`, 시각은 빈 문자열, 기본 데이터는 `build`로 표시한다.
 - `deploy/release.sh`는 깨끗한 `master`에서만 실행되며 빌드에 SHA·시각을 주입한다. 미커밋 우회 배포는 지원하지 않는다.
 - 코드 배포 헬스 체크 성공 후 서버 `/srv/winemap/releases/deployments.log`에 UTC 빌드 시각, 이전 코드 경로, 신규 전체 SHA, 이전 데이터 경로, 신규 데이터 경로를 한 줄씩 남긴다. CDN 무효화·브라우저 검증 성공까지 보장하는 기록은 아니며 그 결과는 별도 릴리즈 문서에 남긴다. 기존 과거 배포·단독 데이터 전환 기록은 소급 생성하지 않는다.
+
+### 2026-10-20 산지 데이터 수정
+
+- 코트 드 본 7개 마을 AOC의 동일 도형을 명칭 변형 간 한 번만 합쳐 면적 이중 집계와 지형 표본 상쇄를 수정했다.
+- Sainte-Foy Côtes de Bordeaux는 공식 명칭·출처를 검색과 상세에 추가한다. 경계가 없어 면적·중심점·bbox는 생성하지 않는다.
+- 부르고뉴 지질·리외디 연결을 함께 재생성한다. 론·샴파뉴·미국의 기존 운영 데이터는 보존한다.

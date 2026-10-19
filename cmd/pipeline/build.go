@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"sort"
 	"sync"
 	"time"
@@ -48,6 +49,17 @@ type entryGeom struct {
 	records [][]shp.Ring
 }
 
+// Labelling variants can repeat the exact same geometry under one entry ID.
+func addGeometry(g *entryGeom, rings []shp.Ring) {
+	for _, rec := range g.records {
+		if slices.EqualFunc(rec, rings, slices.Equal[shp.Ring]) {
+			return
+		}
+	}
+	g.rings = append(g.rings, rings...)
+	g.records = append(g.records, rings)
+}
+
 // buildConfig holds the build command's inputs.
 type buildConfig struct {
 	inao, demDir, out string
@@ -70,8 +82,7 @@ func build(c buildConfig) error {
 	geoms := make([]entryGeom, len(entries))
 	for i, rings := range shapes {
 		g := &geoms[recEntry[i]]
-		g.rings = append(g.rings, rings...)
-		g.records = append(g.records, rings)
+		addGeometry(g, rings)
 	}
 	log.Printf("inao: %d records -> %d entries (%s)", len(attrs), len(entries), time.Since(start).Round(time.Millisecond))
 	if entries, geoms, err = addChablisClimats(c.chablis, c.cadastre, entries, geoms); err != nil {

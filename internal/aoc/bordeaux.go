@@ -50,6 +50,7 @@ var bxApps = map[string]bxApp{
 	"Côtes de Bordeaux Blaye":            {BxDistrict, "blaye-bourg", "코트 드 보르도 블라예", true},
 	"Côtes de Bordeaux Cadillac":         {BxDistrict, "entre-deux-mers", "코트 드 보르도 카디약", true},
 	"Côtes de Bordeaux Castillon":        {BxDistrict, "libournais", "코트 드 보르도 카스티용", true},
+	"Côtes de Bordeaux Sainte-Foy":       {BxDistrict, "entre-deux-mers", "생트푸아 코트 드 보르도", true},
 	"Côtes de Bordeaux Francs":           {BxDistrict, "libournais", "코트 드 보르도 프랑", true},
 	"Premières Côtes de Bordeaux":        {BxDistrict, "entre-deux-mers", "프르미에르 코트 드 보르도", false},
 	"Côtes de Bordeaux-Saint-Macaire":    {BxDistrict, "entre-deux-mers", "코트 드 보르도 생-마케르", true},
@@ -82,16 +83,17 @@ var bxApps = map[string]bxApp{
 
 // BxEntry is one Bordeaux appellation or denomination.
 type BxEntry struct {
-	ID       string   `json:"id"`
-	Name     string   `json:"name"`
-	Official string   `json:"official"`
-	Aliases  []string `json:"aliases,omitempty"`
-	Ko       string   `json:"ko"`
-	Tier     BxTier   `json:"tier"`
-	Region   string   `json:"region"`
-	Communes []string `json:"communes"`
-	Drawn    bool     `json:"drawn"`
-	Parent   string   `json:"parent,omitempty"`
+	ID        string   `json:"id"`
+	Name      string   `json:"name"`
+	Official  string   `json:"official"`
+	Aliases   []string `json:"aliases,omitempty"`
+	Ko        string   `json:"ko"`
+	Tier      BxTier   `json:"tier"`
+	Region    string   `json:"region"`
+	Communes  []string `json:"communes"`
+	Drawn     bool     `json:"drawn"`
+	SourceURL string   `json:"source_url,omitempty"`
+	Parent    string   `json:"parent,omitempty"`
 }
 
 // KeepBordeaux reports whether an INAO record is a Gironde wine denomination.
@@ -133,6 +135,10 @@ func GroupBordeaux(attrs []map[string]string) (entries []*BxEntry, recordEntry [
 			entries[k].Communes = append(entries[k].Communes, c)
 		}
 		recordEntry[i] = k
+	}
+	// This official denomination is missing from the current public parcel export.
+	if _, ok := byID["bx-cotes-de-bordeaux-sainte-foy"]; !ok {
+		entries = append(entries, &BxEntry{ID: "bx-cotes-de-bordeaux-sainte-foy", Name: "Sainte-Foy Côtes de Bordeaux", Communes: []string{}, Official: "Côtes de Bordeaux Sainte-Foy", Aliases: []string{"Sainte-Foy", "Sainte-Foy Bordeaux"}, Ko: "생트푸아 코트 드 보르도", Tier: BxDistrict, Region: "entre-deux-mers", Parent: "bx-cotes-de-bordeaux", SourceURL: "https://www.inao.gouv.fr/produit/cotes-de-bordeaux-sainte-foy-rouge-25277"})
 	}
 	return entries, recordEntry, unknown
 }

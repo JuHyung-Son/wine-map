@@ -156,6 +156,27 @@ var koClimats = map[string]string{
 	"Vaupulent":          "보퓔랑",
 	"Vaugiraut":          "보지로",
 
+	// Reading aids for independently indexed Chablis climats; French names are canonical.
+	"Beugnons":         "뵈뇽",
+	"Butteaux":         "뷔토",
+	"Chapelot":         "샤플로",
+	"Chatains":         "샤탱",
+	"Côte de Bréchain": "코트 드 브레생",
+	"Côte de Cuissy":   "코트 드 퀴시",
+	"Côte de Savant":   "코트 드 사방",
+	"Forêts":           "포레",
+	"L'Homme Mort":     "롬 모르",
+	"Les Epinottes":    "레 제피노트",
+	"Les Lys":          "레 리",
+	"Mélinots":         "멜리노",
+	"Morein":           "모랭",
+	"Pied d'Aloup":     "피에 달루",
+	"Roncières":        "롱시에르",
+	"Sécher":           "세셰",
+	"Troesmes":         "트뢰므",
+	"Vaulorent":        "보로랑",
+	"Vaux Ragons":      "보 라공",
+
 	// Additional readings of indexed climats; original French names remain canonical.
 	"Les Fournières":                   "레 푸르니에르",
 	"Les Guérets":                      "레 게레",

@@ -17,9 +17,8 @@ import (
 	"winemap/internal/shp"
 )
 
-// The INAO file names only 10 Chablis premier cru climats; the others are
-// drawn from content/chablis-premier-cru.json (cahier des charges grouping
-// -> cadastre lieux-dits), clipped to the INAO Chablis 1er Cru area.
+// The INAO file names only 10 Chablis premier cru climats; missing named
+// climats are reconstructed from cadastral lieux-dits and the full 1er area.
 
 const (
 	chablisAggregate = "chablis-premier-cru"
@@ -31,8 +30,8 @@ const (
 
 type chablisDoc struct {
 	Climats []struct {
-		Principal string   `json:"principal"`
-		Attached  []string `json:"attached"`
+		Name      string `json:"name"`
+		Principal string `json:"principal"`
 		LieuxDits []struct {
 			Insee    string `json:"insee"`
 			Commune  string `json:"commune"`
@@ -87,8 +86,8 @@ func cellRings(set cellSet) []shp.Ring {
 	return out
 }
 
-// addChablisClimats adds the attached climat names as aliases of the INAO
-// climats and appends the missing principal climats with their geometry.
+// addChablisClimats preserves independently named climats, including those
+// whose umbrella already has an INAO geometry.
 func addChablisClimats(contentPath, cadastreDir string, entries []*aoc.Entry, geoms []entryGeom) ([]*aoc.Entry, []entryGeom, error) {
 	raw, err := os.ReadFile(contentPath)
 	if errors.Is(err, fs.ErrNotExist) {
@@ -115,29 +114,17 @@ func addChablisClimats(contentPath, cadastreDir string, entries []*aoc.Entry, ge
 	if agg < 0 || tmpl < 0 {
 		return nil, nil, fmt.Errorf("chablis: INAO %s or its climats not found", chablisAggregate)
 	}
-	// the premier cru area not already claimed by an INAO climat
+	// Umbrella and attached climats may overlap; clip each to the full 1er area.
 	area := cellSet{}
 	fillCells(area, geoms[agg].rings, nil)
-	for _, i := range existing {
-		claimed := cellSet{}
-		fillCells(claimed, geoms[i].rings, nil)
-		for c := range claimed {
-			delete(area, c)
-		}
-	}
 	var feats []gjFeature
 	added := 0
 	for _, c := range doc.Climats {
-		var aliases []string
-		for _, a := range c.Attached {
-			aliases = append(aliases, "Chablis premier cru "+a)
-		}
-		if i, ok := existing[bareKey(c.Principal)]; ok {
-			entries[i].Aliases = append(entries[i].Aliases, aliases...)
+		if _, ok := existing[bareKey(c.Name)]; ok {
 			continue
 		}
 		if len(c.LieuxDits) == 0 {
-			log.Printf("chablis: %s has no lieu-dit, skipped", c.Principal)
+			log.Printf("chablis: %s has no lieu-dit, skipped", c.Name)
 			continue
 		}
 		if feats == nil {
@@ -167,19 +154,23 @@ func addChablisClimats(contentPath, cadastreDir string, entries []*aoc.Entry, ge
 			fillCells(cells, toL93Rings(p), func(i, j int) bool { return area[[2]int{i, j}] })
 		}
 		if len(cells) == 0 {
-			log.Printf("chablis: %s: no premier cru land in its %d lieux-dits, skipped", c.Principal, found)
+			log.Printf("chablis: %s: no premier cru land in its %d lieux-dits, skipped", c.Name, found)
 			continue
 		}
 		if ha := float64(len(cells)) * chablisCell * chablisCell / 1e4; ha < minChablisHa {
-			log.Printf("chablis: %s: only %.2f ha of premier cru land in its %d lieux-dits (lieu-dit match doubtful), skipped", c.Principal, ha, found)
+			log.Printf("chablis: %s: only %.2f ha of premier cru land in its %d lieux-dits (lieu-dit match doubtful), skipped", c.Name, ha, found)
 			continue
 		}
 		e := *entries[tmpl]
 		e.Approx = true
-		e.ID = chablisAggregate + "-" + aoc.Slug(c.Principal)
-		e.Name, e.Climat = c.Principal, c.Principal
-		e.Official = "Chablis premier cru " + c.Principal
-		e.Aliases = aliases
+		e.ID = chablisAggregate + "-" + aoc.Slug(c.Name)
+		e.Name, e.Climat = c.Name, c.Name
+		e.Official = "Chablis premier cru " + c.Name
+		e.Aliases = nil
+		e.Rank = 1
+		if c.Name != c.Principal {
+			e.Rank = 2
+		}
 		e.Communes = nil
 		for k := range communes {
 			e.Communes = append(e.Communes, k)
@@ -189,7 +180,7 @@ func addChablisClimats(contentPath, cadastreDir string, entries []*aoc.Entry, ge
 		entries = append(entries, &e)
 		geoms = append(geoms, entryGeom{rings: rings, records: [][]shp.Ring{rings}})
 		added++
-		log.Printf("chablis: %s %.1f ha from %d lieux-dits", c.Principal, float64(len(cells))*chablisCell*chablisCell/1e4, found)
+		log.Printf("chablis: %s %.1f ha from %d lieux-dits", c.Name, float64(len(cells))*chablisCell*chablisCell/1e4, found)
 	}
 	log.Printf("chablis: %d premier cru climats added", added)
 	return entries, geoms, nil

@@ -277,17 +277,18 @@ export function BxPanel({ e, bx, onPick, onZoom, wines, ...shell }: Common & { e
         <Close onClose={shell.onClose} />
       </header>
       <ItemActions kind="bx" id={e.id} name={e.name} />
-      <div className="actions">
+      {e.bbox && <div className="actions">
         <button className="action" onClick={onZoom}>
           <span className="action-icon" aria-hidden>⌖</span>{translate("확대 ")}</button>
-      </div>
+      </div>}
       <section className="place-sec">
         <h3>{translate("위치")}</h3>
+        {!e.bbox && <p>{translate("공개 INAO 데이터에 필지 경계가 제공되지 않았습니다. 경계를 임의로 그리지 않습니다.")}</p>}
         <dl className="facts">
-          <dt>{translate("면적")}</dt>
-          <dd>{text(fmt(e.area_ha))} ha <span className="muted">{translate("INAO 지정 구역")}</span></dd>
-          <dt>{translate("코뮌")}</dt>
-          <dd>{text(e.communes.length > 8 ? `${e.communes.length}개 코뮌` : e.communes.join(", "))}</dd>
+          {e.area_ha != null && <><dt>{translate("면적")}</dt>
+          <dd>{text(fmt(e.area_ha))} ha <span className="muted">{translate("INAO 지정 구역")}</span></dd></>}
+          {!!e.communes?.length && <><dt>{translate("코뮌")}</dt>
+          <dd>{text(e.communes.length > 8 ? `${e.communes.length}개 코뮌` : e.communes.join(", "))}</dd></>}
           {text(parent && (
             <>
               <dt>{translate("상위")}</dt>
@@ -300,6 +301,7 @@ export function BxPanel({ e, bx, onPick, onZoom, wines, ...shell }: Common & { e
           ))}
         </dl>
       </section>
+      {e.source_url && <section className="place-sec"><h3>{translate("출처")}</h3><a href={e.source_url} target="_blank" rel="noopener noreferrer">INAO</a></section>}
       {text(chs.length > 0 && (
         <section className="place-sec">
           <h3>{translate("등급 샤토 ")}{text(chs.length)}</h3>
