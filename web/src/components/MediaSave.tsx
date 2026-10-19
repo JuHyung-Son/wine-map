@@ -1,13 +1,13 @@
 import {useState} from 'react';
 import {translate} from '../locale';
-import {canShareMedia} from '../mediaSave';
+import {canShareMedia,shareMedia} from '../mediaSave';
 
 export function MediaSave({file,className}:{file:File;className?:string}) {
   const [busy,setBusy]=useState(false),[error,setError]=useState('');
   const supported=canShareMedia(file);
   const share=async()=>{
     setBusy(true);setError('');
-    try {await navigator.share({files:[file]});}
+    try {await shareMedia(file);}
     catch(e) {if(!(e instanceof Error && e.name==='AbortError'))setError(translate('공유창을 열지 못했습니다. 다시 시도해 주세요.'));}
     finally {setBusy(false);}
   };

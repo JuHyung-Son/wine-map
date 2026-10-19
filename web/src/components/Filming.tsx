@@ -1,3 +1,4 @@
+import {track} from '../analytics';
 import {MediaSave} from './MediaSave';
 import {mobileMediaSave,downloadMedia} from '../mediaSave';
 import { dialogDismiss } from './dismiss';
@@ -76,7 +77,13 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
   useEffect(()=>{setSavedFile(null);},[exportKey,dirty]);
   const total=shots.reduce((sum,s,i)=>{const c=settings.shots[s.id]??DEFAULT_SHOT;return sum+c.duration+(i?c.move:0);},0);
   const unlimited=shots.some(s=>(settings.shots[s.id]??DEFAULT_SHOT).unlimited);
-  const endRecording=(save=false)=>{recorder.current?.stop(save);recorder.current=null;setRecording(false);};
+  const exportActive=useRef(false);
+  const finishExport=(result:'generated'|'cancelled'|'error',error_code?:string)=>{
+    if(!exportActive.current)return;
+    exportActive.current=false;
+    track('media_export',{action:'generate',media_type:'video',export_method:mobile?'share':'download',result,error_code});
+  };
+  const endRecording=(save=false)=>{if(!save)finishExport('cancelled');recorder.current?.stop(save);recorder.current=null;setRecording(false);};
   const dragCrop=(e:PointerEvent<HTMLButtonElement>,resize=false)=>{
     pause();e.currentTarget.setPointerCapture(e.pointerId);drag.current={x:e.clientX,y:e.clientY,crop,resize};
   };
@@ -95,7 +102,7 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
   };
   const fail=(signal:AbortSignal)=>{
     if(signal.aborted || run.current.closing)return;
-    endRecording();cancel();setStatus('error');setMessage(translate('지도를 불러오지 못했습니다. 재시도하거나 촬영을 종료해 주세요.'));
+    finishExport('error','video_capture_failed');endRecording();cancel();setStatus('error');setMessage(translate('지도를 불러오지 못했습니다. 재시도하거나 촬영을 종료해 주세요.'));
   };
   const thumbnail=async(id:string,signal:AbortSignal)=>{
     try {const canvas=await captureMap(map,signal);if(signal.aborted)return;
@@ -202,6 +209,7 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
     await live.current.onClose();
   };
   useEffect(()=>{
+    track('media_open',{media_type:'video'});
     let initial=true;
     const resize=()=>{map.resize();setSize({w:map.getContainer().clientWidth,h:map.getContainer().clientHeight});setCustomCrop(null);if(initial){initial=false;void go(0);}else {pause();const id=live.current.shots[run.current.index]?.id;if(id)void thumbnail(id,run.current.abort.signal);}};
     const observer=new ResizeObserver(resize);observer.observe(map.getContainer());
@@ -227,13 +235,15 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
     if(!supported){setMessage(translate('이 브라우저는 H.264 MP4 저장을 지원하지 않습니다. 다른 브라우저를 사용해 주세요.'));return;}
     setStage('export');
     if(unlimited){setMessage(translate('영상 저장하려면 모든 장면의 유지 시간을 정하세요.'));return;}
-    if(!await go(0))return;
+    exportActive.current=true;
+    track('media_export',{action:'generate',media_type:'video',export_method:mobile?'share':'download',result:'start'});
+    if(!await go(0)){finishExport('error','map_load_failed');return;}
     try{
       setElapsed(0);
       setStatus('loading');
-      recorder.current=await recordFilm(map,crop,translate('참고용 경계 · 추정 경계 포함'),run.current.abort.signal,()=>fail(run.current.abort.signal),showCredits,file=>{if(mobile)setSavedFile(file);else downloadMedia(file);});
+      recorder.current=await recordFilm(map,crop,translate('참고용 경계 · 추정 경계 포함'),run.current.abort.signal,()=>fail(run.current.abort.signal),showCredits,file=>{finishExport('generated');if(mobile)setSavedFile(file);else {try{downloadMedia(file);}catch{setMessage(translate('이 브라우저에서 영상을 저장하지 못했습니다. 촬영 영역을 넓히거나 다른 브라우저에서 시도해 주세요.'));}}});
       setRecording(true);hold();
-    }catch{setStatus('ready');setMessage(translate('이 브라우저에서 영상을 저장하지 못했습니다. 촬영 영역을 넓히거나 다른 브라우저에서 시도해 주세요.'));}
+    }catch{finishExport('error','video_encode_failed');setStatus('ready');setMessage(translate('이 브라우저에서 영상을 저장하지 못했습니다. 촬영 영역을 넓히거나 다른 브라우저에서 시도해 주세요.'));}
   };
   const saveSettings=(next:FilmSettings)=>{
     pause();run.current.phase='hold';run.current.remaining=(next.shots[current?.id]??DEFAULT_SHOT).duration;setSettings(next);setStatus('ready');

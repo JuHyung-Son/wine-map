@@ -1,6 +1,7 @@
 // Checks the first-visit tour, the ? menu, the pages and the contact form.
 //   CHROME=... node scripts/guide.mjs   (server on :8090, started with
 //   -contact-dir pointing at CONTACT_DIR)
+import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { launch } from "./browser.mjs";
 
@@ -24,7 +25,8 @@ r.welcome = await page.locator("#coach-title").textContent();
 await page.screenshot({ path: SHOTS + "46-guide-welcome.png" });
 await page.getByRole("button", { name: "안내 시작" }).click();
 r.steps = [];
-for (let i = 1; i <= 6; i++) {
+const total = Number((await page.locator(".coach-count").textContent()).split("/").at(-1).trim());
+for (let i = 1; i <= total; i++) {
   await page.waitForTimeout(350);
   const title = await page.locator("#coach-title").textContent();
   const hole = await page.locator(".coach-hole").count();
@@ -34,8 +36,9 @@ for (let i = 1; i <= 6; i++) {
   r.steps.push({ title, hole, inside });
   if (i === 1) await page.screenshot({ path: SHOTS + "47-guide-search.png" });
   if (i === 4) await page.screenshot({ path: SHOTS + "48-guide-layers.png" });
-  if (i < 6) await page.getByRole("button", { name: "다음" }).click();
+  if (i < total) await page.getByRole("button", { name: "다음" }).click();
 }
+for (const title of ["사진 저장", "장면 저장과 공유", "영상 제작"]) assert.ok(r.steps.some(s => s.title === title));
 r.lastButton = await page.locator(".coach-actions .btn.primary").textContent();
 await page.keyboard.press("Escape");
 r.closedByEsc = (await page.locator(".coach").count()) === 0;

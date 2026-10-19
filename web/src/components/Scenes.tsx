@@ -1,3 +1,4 @@
+import {track} from '../analytics';
 import { dialogDismiss } from "./dismiss";
 import type { FilmSettings } from '../filming';
 import { useEffect, useRef, useState } from 'react';
@@ -12,7 +13,11 @@ export function useScenes() {
     catch { setError(true); return false; }
   };
   return {...data, error, folder, setFolder,
-    save: (name: string, scene: Scene, folderId: string) => persist({...data,lastFolder:folderId,saved:[{id:crypto.randomUUID(),name:name.trim(),scene,...(folderId ? {folderId} : {})},...data.saved]}),
+    save: (name: string, scene: Scene, folderId: string) => {
+      const ok=persist({...data,lastFolder:folderId,saved:[{id:crypto.randomUUID(),name:name.trim(),scene,...(folderId ? {folderId} : {})},...data.saved]});
+      track('scene_action',{action:'save',result:ok?'success':'error',...(ok?{}:{error_code:'storage_failed'})});
+      return ok;
+    },
     updateShot: (id: string, scene: Scene) => persist({...data,saved:data.saved.map(s=>s.id===id?{...s,scene}:s)}),
     setFilm: (id: string, film: FilmSettings) => persist({...data,folders:data.folders.map(f=>f.id===id?{...f,film}:f)}),
     reorder: (ids: string[]) => {
@@ -73,7 +78,7 @@ export function SceneList({ scenes, onFilm, onSceneOpen }: {scenes: ScenesState;
       <div className="folder-heading"><h3>{folder?.name ?? translate('미분류')}</h3>{folder && <button className="folder-film" disabled={!items.length} onClick={()=>onFilm(folder.id)}>{translate('촬영하기')} →</button>}{folder && <button aria-label={translate('폴더 메뉴')} aria-expanded={menu === 'folder'} onClick={()=>setMenu(menu === 'folder' ? null : 'folder')}>⋯</button>}</div>
       {menu === 'folder' && folder && <div className="scene-menu"><button onClick={()=>{setEdit({kind:'renameFolder',folder});setMenu(null);}}>{translate('이름 변경')}</button><button className="danger" onClick={()=>{setEdit({kind:'deleteFolder',folder});setMenu(null);}}>{translate('폴더 삭제')}</button></div>}
       {items.length ? <ul>{items.map(s=><li className="scene-row" key={s.id}>
-        <div><button className="library-open scene-open" onClick={()=>onSceneOpen(s.scene)}>{s.name}</button><button aria-label={translate('장면 메뉴')+': '+s.name} aria-expanded={menu === s.id} onClick={()=>setMenu(menu === s.id ? null : s.id)}>⋯</button></div>
+        <div><button className="library-open scene-open" onClick={()=>{onSceneOpen(s.scene);track('scene_action',{action:'load',result:'requested'});}}>{s.name}</button><button aria-label={translate('장면 메뉴')+': '+s.name} aria-expanded={menu === s.id} onClick={()=>setMenu(menu === s.id ? null : s.id)}>⋯</button></div>
         {menu === s.id && <div className="scene-menu"><button onClick={()=>{setEdit({kind:'move',scene:s});setMenu(null);}}>{translate('다른 폴더로 이동')}</button><button onClick={()=>{setEdit({kind:'renameScene',scene:s});setMenu(null);}}>{translate('이름 변경')}</button><button className="danger" aria-label={translate('장면 삭제')+': '+s.name} onClick={()=>{if(scenes.remove(s.id)) setMenu(null);}}>{translate('장면 삭제')}</button></div>}
       </li>)}</ul> : <p className="muted">{translate('저장한 장면이 없습니다.')}</p>}
     </>}
@@ -91,8 +96,8 @@ export function SceneDialog({scene, initialName, unsupportedSelection, scenes, o
   const [folderId,setFolderId] = useState(scenes.folder ?? scenes.lastFolder);
   const copy = async () => {
     const url = sceneURL(location.origin,scene);
-    try { await navigator.clipboard.writeText(url); setManual(''); setStatus(translate('링크를 복사했습니다.')); }
-    catch { setManual(url); setStatus(translate('아래 링크를 직접 복사해 주세요.')); }
+    try { await navigator.clipboard.writeText(url); setManual(''); setStatus(translate('링크를 복사했습니다.'));track('scene_action',{action:'share',result:'success'}); }
+    catch { track('scene_action',{action:'share',result:'error',error_code:'clipboard_failed'});setManual(url); setStatus(translate('아래 링크를 직접 복사해 주세요.')); }
   };
   return <dialog {...dialogDismiss(onClose)} ref={dialog} className="scene-dialog" aria-labelledby="scene-heading" onCancel={e=>{e.preventDefault();onClose();}} onKeyDown={e=>e.stopPropagation()}>
     <header><h2 id="scene-heading">{translate('장면 저장·공유')}</h2><button autoFocus aria-label={translate('닫기')} onClick={onClose}>×</button></header>

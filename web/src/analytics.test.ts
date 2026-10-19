@@ -6,6 +6,10 @@ describe("analytics privacy and event contract", () => {
   it("does not transmit free text and preserves zero and boolean values", () => {
     expect(analyticsParams({ search_term:"private@example.com", description:"secret token", message:"private", result_count:0, enabled:false, region:"burgundy", result_position:NaN })).toEqual({result_count:0,enabled:"false",region:"burgundy"});
   });
+  it("only accepts controlled categories for media, scene and guide parameters", () => {
+    expect(analyticsParams({media_type:"image",export_method:"share",action:"save",result:"share_resolved",guide_step:"video",scene_name:"private",folder_name:"private",file_name:"private",url:"private",coordinates:"private"})).toEqual({media_type:"image",export_method:"share",action:"save",result:"share_resolved",guide_step:"video"});
+    expect(analyticsParams({media_type:"private@example.com",export_method:"/private",action:"secret",result:"saved_to_photos",guide_step:"free text"})).toEqual({});
+  });
   it("removes camera, arbitrary query strings, fragment and unsafe campaign values", () => {
     expect(analyticsLocation("https://winegis.com/?utm_source=threads&utm_campaign=a@b.com&email=a@b.com&camera=1,2&lang=en#secret")).toBe("https://winegis.com/?utm_source=threads&lang=en");
   });

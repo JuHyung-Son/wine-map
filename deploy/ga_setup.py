@@ -30,6 +30,11 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 
 # Controlled parameters sent by web/src. Raw search terms are not collected.
 DIMENSIONS = [
+    ("media_type", "미디어 종류", "image 또는 video"),
+    ("export_method", "내보내기 방식", "download 또는 share"),
+    ("action", "기능 동작", "장면 save load share, 미디어 generate export"),
+    ("result", "동작 결과", "시작 생성 다운로드 요청 공유 반환 취소 실패 등을 구분"),
+    ("guide_step", "안내 단계 ID", "순서 변경과 무관한 고정 단계 식별자"),
     ("selected_region", "선택된 산지", "산지 탐색 메뉴 상태이며 객체 소속과 다를 수 있음"),
     ("ui_language", "화면 언어", "ko 또는 en"),
     ("entry_point", "상세 진입 경로", "map search shared_link navigation"),

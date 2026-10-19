@@ -1,3 +1,4 @@
+import {track} from '../analytics';
 import {MediaSave} from './MediaSave';
 import {mobileMediaSave,downloadMedia} from '../mediaSave';
 import { dialogDismiss } from "./dismiss";
@@ -24,9 +25,10 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
     const previous = document.activeElement as HTMLElement | null;
     dialog.current?.showModal();
     const abort = new AbortController();
+    track('media_open',{media_type:'image'});
     captureMap(map, abort.signal).then(canvas => {
       setSource(canvas); setCrop({ x: 0, y: 0, w: canvas.width, h: canvas.height }); setCredits(mapCredits(map));
-    }).catch(() => { if (!abort.signal.aborted) setError(translate('지도를 저장할 수 없습니다. 로딩 상태를 확인하고 새로고침 후 다시 시도해 주세요.')); });
+    }).catch(() => { if (!abort.signal.aborted) {track('media_export',{action:'generate',media_type:'image',result:'error',error_code:'map_capture_failed'});setError(translate('지도를 저장할 수 없습니다. 로딩 상태를 확인하고 새로고침 후 다시 시도해 주세요.'));} });
     return () => { abort.abort(); (previous?.closest('[inert]') ? document.querySelector<HTMLElement>('.search-bar > button') : previous)?.focus(); };
   }, [map]);
   useEffect(() => {
@@ -61,12 +63,14 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
   const save = () => {
     if (!output) return;
     setSaving(true); setError('');
+    track('media_export',{action:'generate',media_type:'image',export_method:'download',result:'start'});
     try { output.toBlob(blob => {
       setSaving(false);
-      if (!blob) { setError(translate('이미지 저장에 실패했습니다. 다시 시도해 주세요.')); return; }
+      if (!blob) { track('media_export',{action:'generate',media_type:'image',export_method:'download',result:'error',error_code:'image_encode_failed'});setError(translate('이미지 저장에 실패했습니다. 다시 시도해 주세요.')); return; }
       const file=new File([blob],'winegis-map.png',{type:'image/png'});
-      downloadMedia(file);
-    }, 'image/png'); } catch { setSaving(false); setError(translate('이미지 저장에 실패했습니다. 다시 시도해 주세요.')); }
+      track('media_export',{action:'generate',media_type:'image',export_method:'download',result:'generated'});
+      try {downloadMedia(file);} catch {setError(translate('이미지 저장에 실패했습니다. 다시 시도해 주세요.'));}
+    }, 'image/png'); } catch { track('media_export',{action:'generate',media_type:'image',export_method:'download',result:'error',error_code:'image_encode_failed'});setSaving(false); setError(translate('이미지 저장에 실패했습니다. 다시 시도해 주세요.')); }
   };
   return <dialog {...dialogDismiss(onClose)} className="map-export" aria-labelledby="export-heading" ref={dialog} onCancel={e => { e.preventDefault(); onClose(); }} onKeyDown={e => e.stopPropagation()}>
     <header><h2 id="export-heading">{translate('이미지 내보내기')}</h2><button autoFocus onClick={onClose} aria-label={translate('닫기')}>✕</button></header>

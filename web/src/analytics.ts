@@ -12,10 +12,17 @@ let on = false;
 let selectedRegion: string | undefined;
 export function setAnalyticsRegion(region: string) { selectedRegion = region; }
 
+const CATEGORIES: Record<string, readonly string[]> = {
+  media_type: ["image", "video"],
+  export_method: ["download", "share"],
+  action: ["save", "load", "share", "generate", "export"],
+  result: ["start", "generated", "download_requested", "share_resolved", "cancelled", "error", "success", "requested", "completed", "dismissed"],
+  guide_step: ["welcome", "search", "regions", "details", "layers", "terrain", "image", "scenes", "video", "help"],
+};
 // Never send free text (search queries, error messages, contact fields) to GA.
-const PARAMS = new Set(["climat_id", "feature_kind", "feature_id", "region", "selected_region", "entry_point", "layer", "enabled", "analysis", "story", "label", "step", "steps", "kind", "result_count", "result_position", "search_type", "section", "error_code", "resource_type"]);
+const PARAMS = new Set(["climat_id", "feature_kind", "feature_id", "region", "selected_region", "entry_point", "layer", "enabled", "analysis", "story", "label", "step", "steps", "kind", "result_count", "result_position", "search_type", "section", "error_code", "resource_type", ...Object.keys(CATEGORIES)]);
 export function analyticsParams(params: Params): Params {
-  return Object.fromEntries(Object.entries(params).filter(([k,v]) => PARAMS.has(k) && v !== undefined && (typeof v !== "number" || Number.isFinite(v))).map(([k,v]) => [k, typeof v === "boolean" ? String(v) : typeof v === "string" ? v.slice(0,100) : v]));
+  return Object.fromEntries(Object.entries(params).filter(([k,v]) => PARAMS.has(k) && v !== undefined && (!CATEGORIES[k] || (typeof v === "string" && CATEGORIES[k].includes(v))) && (typeof v !== "number" || Number.isFinite(v))).map(([k,v]) => [k, typeof v === "boolean" ? String(v) : typeof v === "string" ? v.slice(0,100) : v]));
 }
 export function analyticsLocation(href: string): string {
   const u = new URL(href);

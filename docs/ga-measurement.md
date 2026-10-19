@@ -123,3 +123,39 @@ GA 화면 유입 탭의 세션 주요 이벤트 비율은 모든 지정 핵심 �
 - https://support.google.com/analytics/answer/13296662
 - https://support.google.com/analytics/answer/9823238
 - https://docs.cloud.google.com/bigquery/docs/sandbox
+
+## 미디어·장면·가이드 계측 추가 (2026-10-19, 코드 로컬)
+
+| 이벤트 | 발생 시점 | 파라미터 |
+|---|---|---|
+| media_open | 이미지 내보내기 또는 촬영 편집기 열기 | media_type=image/video |
+| media_export | 저장 시도, 파일 생성, 다운로드 요청, 공유 반환·취소·실패 | media_type, action=generate/export, export_method=download/share, result, 오류 시 error_code |
+| scene_action | 로컬 장면 저장, 저장 장면 열기 요청, 링크 복사 | action=save/load/share, result, 오류 시 error_code |
+| guide_step | 둘러보기 단계 진입 | guide_step(고정 ID), 기존 step/steps |
+| guide_close | 둘러보기 종료(기존 이벤트 보강) | guide_step, result=completed/dismissed, 기존 step/steps |
+
+- `result`: start(시도), generated(파일 생성), download_requested(브라우저 다운로드 요청), share_resolved(파일 공유 API 반환), cancelled(취소), error(실패). 장면은 success/requested/error, 가이드 종료는 completed/dismissed.
+- generated는 저장 완료가 아니고, download_requested는 디스크 저장 완료가 아니다. share_resolved는 사진 앱 저장을 보장하지 않는다. 공유 취소는 오류와 별도로 집계한다.
+- 모바일 이미지 파일 준비는 영역 변경마다 실행되므로 generated를 보내지 않는다. 사용자 공유 시도부터 계측한다. 모바일 영상 생성은 action=generate, 이후 공유는 action=export로 구분한다. 전체 이벤트 수를 생성 횟수로 사용하지 않는다.
+- 장면 load는 적용 요청이며 지도 자원 로딩 성공을 뜻하지 않는다. 링크 자동 복사 실패 후 수동 복사 안내는 성공으로 집계하지 않는다.
+- 새 이벤트에도 기존 selected_region/ui_language/measurement_version=2를 재사용한다. selected_region은 카메라 위치로 추정하지 않는다.
+- guide_step: welcome/search/regions/details/layers/terrain/image/scenes/video/help. 순서 변경에 영향받지 않도록 고정 ID를 사용한다. 숫자 step의 과거·현재 순서는 직접 비교하지 않는다. 기존에 안내를 본 사람에게 강제로 다시 표시하지 않는다.
+- 새 맞춤 측정기준은 media_type/export_method/action/result/guide_step 5개만 필요하다. 사용자 속성·키 이벤트·잠재고객·광고 설정은 추가하지 않는다.
+- 장면명·폴더명·파일명·공유 URL·좌표·실제 미디어·오류 원문은 전송하지 않는다. 새 범주 파라미터는 코드의 고정 값만 허용한다. 개인정보 안내도 함께 갱신한다.
+- 코드 배포 전이므로 실사용 수집은 아직 검증하지 않았다. GA 정의 등록 결과와 로컬 검사 결과는 별도 기록한다.
+
+### 이번 작업에서 확인한 상태
+- GA Admin API 읽기 전용 dry-run에서 기존 설정 변경 없음과 새 정의 5개만 필요함을 확인했다.
+- 운영 속성 `559437537`에 media_type/export_method/action/result/guide_step 이벤트 범위 정의 5개를 생성하고 각각 GET으로 이름·범위를 검증했다. 새 정의 외 보관 기간·키 이벤트·잠재고객·광고/필터 설정은 변경하지 않았다.
+- `deploy/ga_setup.py`의 DIMENSIONS에도 같은 5개를 추가하여 이후 재실행 시 중복 생성하지 않도록 했다.
+- 별도 master 기반 검증본에서 웹 build/tsc와 단위 테스트 118개 통과. 실제 PNG/MP4 생성·생성 취소/실패·장면 저장/불러오기·클립보드 실패·개인정보 미전송을 PC 브라우저에서 assert했다. Google 요청은 로컬 프록시 검사에서 차단했다.
+- 코드 커밋·push·운영 배포는 아직 하지 않았으므로 새 이벤트의 실사용 수집은 미확인이다. 모바일 공유 반환은 실제 OS 사진 앱 저장과 구분한다.
+- 모바일(영어)도 실제 MP4 생성과 파일 공유 API 성공/취소/실패, 장면 처리, 가이드 단계 이벤트 검사 통과. 실제 OS 사진 앱은 조작하지 않고 공유 API를 모의했으며, 파일 생성·렌더링은 실제 실행했다.
+- 기존 `analytics.mjs` 검색·빈 결과·상세 진입·문의 성공/실패 검사도 한영 통과. 문의·Google 요청은 외부로 전송하지 않았다.
+- `guide_step`은 단계 표시이지 읽기 완료가 아니며, guide_close의 completed는 마지막 단계에서 종료했음을 뜻한다(Esc 종료 포함).
+- 오류 코드는 map_capture_failed/image_encode_failed/video_capture_failed/map_load_failed/video_encode_failed/download_failed/share_failed/storage_failed/clipboard_failed로 분류하며 원문은 보내지 않는다.
+
+### 2026-10-20 master 반영
+- 사용자 승인에 따라 사진·장면·영상 가이드와 신규 GA 계측을 하나의 master 커밋으로 반영한다.
+- 기존 미국 콘텐츠·위치·지도 작업과 출처 표시 변경은 포함하지 않는다. 공유 번역 파일에서도 이번 가이드·개인정보 문구만 선별한다.
+- 운영 GA 정의 5개는 이미 등록된 상태이며, 이번 요청은 코드 master 반영까지만이다. push·운영 코드 배포 및 실사용 수신 확인은 수행하지 않는다.
