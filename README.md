@@ -267,6 +267,7 @@ TNM 조회 장애 때는 자동으로 오래된 자료로 대체하지 않는다
 #### 미국 하위 재배 구역 (2026-10-19 로컬)
 
 - AVA 이름은 전체/하위를 모두 단일 Point로 표시한다. 폴리곤 타일마다 이름이 반복되던 문제를 제거했다. `ava-labels.mjs`는 McMinnville·Oakville의 줌 10.5/12/14/16, 평면/3D에서 ID별 라벨 1개를 검사한다.
+- AVA 색인 응답이 늦어도 최초 지도의 라벨 소스를 갱신한다. `ava-loading.mjs`는 응답을 지도 생성 뒤로 지연해 한영·PC/모바일에서 산지 전환 없이 라벨이 나타나고 카메라가 유지되는지 검사한다.
 - 나파: [Napa County Permitted Agricultural Fields](https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0)의 `is_active=1 AND crop_list='GRAPE, WINE'` **등록 구역 2,051개**. 혼합 작물·비활성 구역은 제외한다. 실제 식재·지적·소유 경계로 해석하지 않는다. 원본에 밭 이름이 없으므로 추정 이름을 붙이지 않는다. 카운티 원본의 표시용 데이터 면책 조건을 유지한다.
 - 윌래밋: [Geofabrik Oregon 2026-10-17](https://download.geofabrik.de/north-america/us/oregon-261017.osm.pbf)에서 OSM `landuse=vineyard` 면을 추출해 수록된 AVA와 교차하는 **700개**를 표시한다(그중 이름 속성이 있는 면 145개). OSM의 수록 누락·오류가 있으며 최신 식재·소유권·공식 필지를 보증하지 않는다. © OpenStreetMap contributors / ODbL 1.0. `/api/us-vineyards/willamette`로 가공 좌표·출처·라이선스를 공개하며 TTB/카운티 원본과 분리한다.
 - [Oregon Wine Board Vineyard Atlas](https://industry.oregonwine.org/resources/toolkits/vineyard-atlas/)는 2027년 공개 예정이며 전체 DB/다운로드가 공개되지 않는다고 명시한다. 해당 데이터나 비공개 재배 블록은 사용하지 않았다. 확인하지 못한 더 작은 경계를 만들지 않는다.

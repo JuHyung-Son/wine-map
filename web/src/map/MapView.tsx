@@ -13,6 +13,7 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import type { Entry } from "../api";
 import {
   compose,
+  overlaySources,
   HANGUL_FONTS,
   MAX_BOUNDS, usgsStyle,
   NO_SELECTION,
@@ -508,6 +509,19 @@ export function MapView(props: Props) {
     map.on("style.load", apply);
     return () => { map.off("style.load", apply); };
   }, [props.champagne]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const apply = () => {
+      const source = overlaySources(overlays())["ava-region-label"] as maplibregl.GeoJSONSourceSpecification;
+      (map.getSource("ava-region-label") as maplibregl.GeoJSONSource | undefined)?.setData(source.data);
+    };
+    // The AVA index can arrive after the initial style was created.
+    if (map.getSource("ava-region-label")) apply();
+    map.on("style.load", apply);
+    return () => { map.off("style.load", apply); };
+  }, [props.config.avaLabels]);
 
   useEffect(() => {
     const map=mapRef.current;
