@@ -44,6 +44,7 @@ export type FeatureKind = "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wi
 
 interface Props {
   initialCamera?: Camera;
+  initialTerrain?: boolean;
   onReady: (map: MLMap | null) => void;
   champagne?: ChampagneMapData;
   onViewport?: (view: ParcelViewport) => void;
@@ -81,6 +82,7 @@ interface Props {
   onDrawMove: (p: [number, number]) => void;
   onToggleDraw: () => void;
   onExport: () => void;
+  onScene: () => void;
 }
 
 /** Elevation-profile tool button (Google Earth's ruler, simplified). */
@@ -251,6 +253,20 @@ export function MapView(props: Props) {
     map.addControl({ onAdd: () => exportControl, onRemove: () => exportControl.remove() }, "bottom-right");
 
 
+    const sceneControl = document.createElement("div");
+    sceneControl.className = "maplibregl-ctrl maplibregl-ctrl-group scene-ctrl";
+    const sceneButton = document.createElement("button");
+    sceneButton.type = "button";
+    sceneButton.className = "maplibregl-ctrl-scene";
+    sceneButton.title = translate("장면 저장·공유");
+    sceneButton.setAttribute("aria-label", sceneButton.title);
+    sceneButton.setAttribute("aria-haspopup", "dialog");
+    sceneButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4M8.5 13.5l7 4"/></svg>';
+    sceneButton.addEventListener("click", () => state.current.onScene());
+    sceneControl.append(sceneButton);
+    map.addControl({ onAdd: () => sceneControl, onRemove: () => sceneControl.remove() }, "bottom-right");
+
+
     const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 14, className: "hover-popup" });
     let hovered: string | null = null;
     let hoverFill: string | null = null;
@@ -393,7 +409,7 @@ export function MapView(props: Props) {
   useEffect(() => {
     terrainCtl.current?.set(terrain);
     profileCtl.current?.set(drawing);
-    const labels: [string, string][] = [["export", "이미지 내보내기"], ["zoom-in", "확대"], ["zoom-out", "축소"], ["compass", "북쪽으로"], ["attrib-button", "데이터 출처"]];
+    const labels: [string, string][] = [["scene", "장면 저장·공유"], ["export", "이미지 내보내기"], ["zoom-in", "확대"], ["zoom-out", "축소"], ["compass", "북쪽으로"], ["attrib-button", "데이터 출처"]];
     for (const [cls, label] of labels) {
       const button = container.current?.querySelector<HTMLButtonElement>(`.maplibregl-ctrl-${cls}`);
       if (button) { button.title = translate(label); button.setAttribute("aria-label", translate(label)); }
@@ -403,7 +419,7 @@ export function MapView(props: Props) {
 
   // 3D terrain on/off with a camera move that shows the slopes.
   const appliedTerrain = useRef(false);
-  const initialTilt = useRef(props.terrain ? props.initialCamera : undefined);
+  const initialTilt = useRef(props.initialTerrain ? props.initialCamera : undefined);
   useEffect(() => {
     const map = mapRef.current;
     if (!map || terrain === appliedTerrain.current) return;

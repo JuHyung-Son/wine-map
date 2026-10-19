@@ -1,7 +1,9 @@
+import { SceneDialog, useScenes } from "./components/Scenes";
+import { readScene, type Scene } from "./scenes";
 import { MapExport } from "./components/MapExport";
 import { watchExportErrors } from "./mapExport";
 import type { Map as MLMap } from "maplibre-gl";
-import { readShare, shareURL, type LibraryItem } from "./library";
+import { ITEM_KINDS, readShare, shareURL, type LibraryItem } from "./library";
 import { LibraryContext, LibrarySection, useLibrary } from "./components/Library";
 import { mergedCommune, communeUnavailableLabel, districts, districtFeatures, districtBox, communeColor, communeName, placeName } from "./champagneGuide";
 import { ChampagneGuidePanel } from "./components/ChampagneGuidePanel";
@@ -82,7 +84,11 @@ function crossSection(e: Entry): [LngLat, LngLat] {
 export function App() {
   const locale = useLocale();
   const library = useLibrary();
-  const [shared] = useState(() => readShare(location.search));
+  const scenes = useScenes();
+  const [initialScene] = useState(() => readScene(location.search));
+  const [sceneDraft, setSceneDraft] = useState<{scene: Scene; name: string; unsupported: boolean} | null>(null);
+  const [libraryTab, setLibraryTab] = useState<"saved" | "recent" | "scenes">("saved");
+  const [shared] = useState(() => new URLSearchParams(location.search).has("scene") && !initialScene ? null : readShare(location.search));
   const sharedOpened = useRef(false);
   const sharedWine = useRef(shared?.camera && shared.item.kind === "wine" ? shared.item.id : null);
   const mapHandle = useRef<MLMap | null>(null);
@@ -102,10 +108,11 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [basemap, setBasemap] = useState<Basemap>(() => {
+    if (initialScene) return initialScene.basemap;
     try { return localStorage.getItem("winegis.basemap") === "plan" ? "plan" : "satellite"; } catch { return "satellite"; }
   });
-  const [analysis, setAnalysis] = useState<Analysis>("none");
-  const [terrain, setTerrain] = useState(shared?.terrain ?? false);
+  const [analysis, setAnalysis] = useState<Analysis>(initialScene?.analysis ?? "none");
+  const [terrain, setTerrain] = useState(initialScene?.terrain ?? shared?.terrain ?? false);
   const [focus, setFocus] = useState<FocusRequest | null>(null);
   const [drawer, setDrawer] = useState(false);
   const [stats, setStats] = useState(false);
@@ -114,9 +121,8 @@ export function App() {
   const [compareOpen, setCompareOpen] = useState(false);
   // profile: drawing state, the line and its data
   const [pickHL, setPickHL] = useState<Pick>(EMPTY_PICK);
-  const [layers, setLayers] = useState<LayerToggles>(DEFAULT_LAYERS);
-  useEffect(() => { try { localStorage.setItem("winegis.basemap", basemap); } catch { /* Storage may be disabled. */ } }, [basemap]);
-  const [region, setRegion] = useState<RegionId>(CLIMAT_REGION);
+  const [layers, setLayers] = useState<LayerToggles>(initialScene?.layers ?? DEFAULT_LAYERS);
+  const [region, setRegion] = useState<RegionId>(initialScene?.region ?? CLIMAT_REGION);
   const cfg = REGIONS[region];
   const [feat, setFeat] = useState<{ kind: FeatureKind; id: string } | null>(null);
   const cp = useChampagne(feat?.kind === "parcel" ? feat.id.slice(0,5) : undefined);
@@ -151,7 +157,7 @@ export function App() {
   const [hoverD, setHoverD] = useState<number | null>(null);
   const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 720px)").matches);
   // the spotlight tour: first visit, ?guide=1 (from the guide page), or the ? menu
-  const [coach, setCoach] = useState(() => new URLSearchParams(location.search).has("guide") || (!readShare(location.search) && !guideSeen()));
+  const [coach, setCoach] = useState(() => new URLSearchParams(location.search).has("guide") || (!initialScene && !readShare(location.search) && !guideSeen()));
   useEffect(() => {
     const u = new URL(location.href);
     if (u.searchParams.has("guide")) {
@@ -466,8 +472,8 @@ export function App() {
     if (["bx", "chateau"].includes(shared.item.kind) && !bx) return;
     if (shared.item.kind === "producer" && !producers.length) return;
     sharedOpened.current = true;
-    void openItem(shared.item, !shared.camera);
-  }, [shared, index, bx, producers, openItem]);
+    void openItem(shared.item, !shared.camera).then(() => { if (initialScene) setRegion(initialScene.region); });
+  }, [shared, initialScene, index, bx, producers, openItem]);
 
   useEffect(() => setVillageDetail(false), [selectedId]);
 
@@ -650,7 +656,14 @@ export function App() {
       <MapView
         onReady={mapReady}
         onExport={() => setExportOpen(true)}
-        initialCamera={shared?.camera}
+        onScene={() => {
+          const m = mapHandle.current;
+          if (!m) return;
+          const item = selectedId ? {kind: "climat" as const, id:selectedId} : feat && ITEM_KINDS.includes(feat.kind as LibraryItem["kind"]) ? {kind:feat.kind as LibraryItem["kind"],id:feat.id} : undefined;
+          setSceneDraft({scene:{camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},region,basemap,analysis,layers:{...layers},terrain,lang:locale,item},name:selected?.name || extraName || translate(cfg.name),unsupported:!!feat && !item});
+        }}
+        initialCamera={initialScene?.camera ?? shared?.camera}
+        initialTerrain={initialScene?.terrain ?? shared?.terrain}
         basemap={basemap}
         terrain={terrain && cfg.terrain.view3d}
         terrainAvailable={cfg.terrain.view3d}
@@ -898,7 +911,7 @@ export function App() {
 
       {openError && <div className="library-error" role="alert">{translate(openError)} <button onClick={() => setOpenError("")}>{translate("닫기")}</button></div>}
       <Drawer open={drawer} onClose={closeDrawer} built={index?.built}>
-        <LibrarySection onOpen={item => { void openItem(item); }} />
+        <LibrarySection scenes={scenes} tab={libraryTab} onTab={setLibraryTab} onOpen={item => { void openItem(item); }} />
         <button
           className="drawer-action"
           onClick={() => {
@@ -926,7 +939,7 @@ export function App() {
       <div className="bottom-left">
         <LayerSwitcher
           value={basemap}
-          onChange={setBasemap}
+          onChange={value => { setBasemap(value); try { localStorage.setItem("winegis.basemap",value); } catch { /* Explicit choice still works without storage. */ } }}
           analysis={analysis}
           onAnalysis={setAnalysis}
           layers={activeLayers}
@@ -987,6 +1000,8 @@ export function App() {
       />
       {text(coach && index && !selected && !feat && <Coach onClose={() => setCoach(false)} />)}
 
+      {sceneDraft && <SceneDialog scene={sceneDraft.scene} initialName={sceneDraft.name} unsupportedSelection={sceneDraft.unsupported} scenes={scenes} onClose={() => setSceneDraft(null)} onLibrary={() => {setSceneDraft(null);setLibraryTab("scenes");setDrawer(true);}} />}
+      {new URLSearchParams(location.search).has("scene") && !initialScene && <div className="library-error" role="alert">{translate("장면 링크가 올바르지 않습니다. 기본 지도로 열었습니다.")}</div>}
       {exportOpen && mapHandle.current && <MapExport map={mapHandle.current} onClose={() => setExportOpen(false)} />}
       {text(error && <div className="error">{translate("데이터를 불러오지 못했습니다: ")}{text(error)}</div>)}
     </div>

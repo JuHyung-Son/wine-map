@@ -22,9 +22,9 @@ const listeners = new Set<() => void>();
 const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
 export const getLocale = () => locale;
 export const useLocale = () => useSyncExternalStore(subscribe, getLocale, () => "ko" as Locale);
-export function setLocale(value: Locale) {
+export function setLocale(value: Locale, persist = true) {
   locale = value;
-  try { localStorage.setItem(KEY, value); } catch { /* selection still works without storage */ }
+  try { if (persist) localStorage.setItem(KEY, value); } catch { /* selection still works without storage */ }
   if (typeof document !== "undefined") {
     document.documentElement.lang = value;
     const url = new URL(location.href);

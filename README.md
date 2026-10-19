@@ -77,6 +77,16 @@ INAO 데이터는 참고용이다(공식 경계는 INAO 도면). 화면에 출�
 - 재현: `CHROME=<chrome-headless-shell> node web/scripts/export.mjs http://127.0.0.1:8090`. 결과 PNG와 화면은 `.tmp/shots/export/`.
 - 재사용 조건 원문 확인(2026-10-19): [IGN 공개 데이터](https://www.ign.fr/institut/des-donnees-et-logiciels-ouverts-au-service-de-la-nation), [BD ORTHO 메타데이터](https://www.data.gouv.fr/datasets/bd-ortho-r), [BRGM 데이터 조건](https://infoterre.brgm.fr/page/conditions-dutilisation-donnees), [USGS National Map](https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map), [OSM 출처 표기](https://www.openstreetmap.org/copyright). 원본 지도 소스의 출처를 유지하며 OSM이 포함되면 인쇄물에서도 읽을 수 있는 저작권 URL을 추가한다. 원본 자료별 갱신일 표기 보강은 별도 확인이 필요하며, 내보낸 이미지의 모든 외부 사용에 대한 포괄적인 권리 보증은 아니다.
 
+## 장면 저장·공유 (로컬 구현)
+
+지도 오른쪽 이미지 버튼 위의 공유 버튼으로 현재 장면의 링크를 복사하거나, 이름을 붙여 이 브라우저에 저장한다. 저장한 장면은 기존 보관함의 **장면** 탭에서 다시 열거나 삭제한다. 다시 열기는 검증된 장면 URL로 이동하는 방식이다.
+
+- 기존 `kind`/`id`/`view`/`lang`/`terrain` 공유 형식을 재사용하고 `scene` 파라미터(v1)에 산지 탐색 상태·배경·레이어·분석 설정을 추가한다. 기존 장소 링크는 그대로 동작한다. 장면 링크는 선택 대상 없이도 사용할 수 있다.
+- 저장 이름은 URL에 넣지 않는다. 수신자의 기본 배경·언어를 덮어쓰지 않고, 사용자가 직접 배경이나 언어를 바꿀 때만 기본 설정을 저장한다.
+- 로컬 키 `winegis.scenes.v1`에 이름과 검증된 장면 쿼리를 저장한다. 기존 즐겨찾기·최근 기록은 유지한다. 저장/삭제 실패 시 성공으로 표시하지 않으며, 클립보드 거부 시 직접 복사할 링크를 제공한다.
+- 기존 공유를 지원하지 않는 선택 객체는 UI에서 안내하고 지도 화면만 저장한다. 다중 비교·단면도 선·열린 패널 배치·데이터 버전 스냅샷·계정 동기화는 저장 대상이 아니다. 화면 비율이 다르면 보이는 영역도 달라질 수 있다.
+- 재현: `CHROME=<chrome-headless-shell> node web/scripts/scenes.mjs http://127.0.0.1:8090`. 단위 검사는 `scenes.test.ts`, 기존 링크 회귀는 `web/scripts/library.mjs`.
+
 ## 서버·웹
 
 SEO: `web/seo.ts`가 빌드 때 홈·소개·가이드·개인정보·문의의 초기 HTML 메타 정보와 `sitemap.xml`을 만든다. 안내 페이지 제목·설명은 `web/src/pages/meta.ts`를 화면과 공유한다. Go 서버가 해당 경로에 각 HTML을 제공하고 없는 경로는 404로 응답한다. 페이지 추가 시 `pages/routes.ts`·메타·서버 경로·SEO 검사를 함께 수정한다. 본문은 여전히 React 클라이언트 렌더링이며, 지도 개별 밭·샤토의 검색용 상세 페이지나 서버 렌더링은 포함하지 않는다.

@@ -12,7 +12,7 @@ import "./styles.css";
 // guide / about / privacy / contact load as their own chunk
 const Page = lazy(() => import("./pages/Pages").then((m) => ({ default: m.Page })));
 const page = PAGES[location.pathname.replace(/\/+$/, "")];
-setLocale(getLocale());
+setLocale(getLocale(), !new URLSearchParams(location.search).has("scene"));
 initAnalytics();
 
 createRoot(document.getElementById("root")!).render(

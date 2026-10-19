@@ -1153,5 +1153,18 @@
   "현재 화면": "Current view",
   "저장 이미지 미리보기": "Export preview",
   "이미지 저장에 실패했습니다. 다시 시도해 주세요.": "Image export failed. Please try again.",
-  "PNG 저장": "Save PNG"
+  "PNG 저장": "Save PNG",
+  "보관함의 장면 열기": "Open scenes in your library",
+  "장면을 저장하거나 삭제하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.": "Could not save or delete the scene. Check your browser storage.",
+  "지금 보고 있는 위치와 각도, 배경·레이어를 그대로 다시 열 수 있습니다.": "Reopen this view with its position, angle, basemap and layers.",
+  "장면 저장": "Save scene",
+  "장면 삭제": "Delete scene",
+  "보관함에 저장할 이름": "Name in your library",
+  "장면": "Scenes",
+  "저장한 장면이 없습니다.": "No saved scenes.",
+  "장면을 저장했습니다.": "Scene saved.",
+  "현재 선택한 대상은 공유를 지원하지 않아 지도 화면만 저장됩니다.": "Sharing this selected feature is not supported yet. Only the map view will be saved.",
+  "장면 링크가 올바르지 않습니다. 기본 지도로 열었습니다.": "Invalid scene link. Opened the default map.",
+  "이름은 내 보관함에서만 사용됩니다. 저장한 장면은 이 브라우저에만 남습니다.": "The name is only used in your library. Saved scenes stay in this browser.",
+  "장면 저장·공유": "Save and share scene"
 }

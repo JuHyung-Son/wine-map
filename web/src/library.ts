@@ -23,21 +23,23 @@ export function visit(list: LibraryItem[], item: LibraryItem) {
 export function toggleSaved(list: LibraryItem[], item: LibraryItem) {
   return list.some(x => sameItem(x, item)) ? list.filter(x => !sameItem(x, item)) : [item, ...list];
 }
+export function readCamera(view: string | null): Camera | undefined {
+  const parts = view?.split(",") ?? [];
+  const v = parts.map(Number);
+  return parts.length === 5 && parts.every(x => x.trim() !== "") && v.every(Number.isFinite) &&
+    v[0] >= -180 && v[0] <= 180 && v[1] >= -85 && v[1] <= 85 && v[2] >= 7 && v[2] <= 18 && Math.abs(v[3]) <= 360 && v[4] >= 0 && v[4] <= 75
+    ? { center: [v[0], v[1]] as [number, number], zoom: v[2], bearing: v[3], pitch: v[4] } : undefined;
+}
 export function readShare(search: string): { item: Pick<LibraryItem, "kind" | "id">; camera?: Camera; terrain: boolean } | null {
   const q = new URLSearchParams(search), kind = q.get("kind"), id = q.get("id");
   if (!validKind(kind) || !id || id.length > 300) return null;
-  const parts = q.get("view")?.split(",") ?? [];
-  const v = parts.map(Number);
-  const camera = parts.length === 5 && parts.every(x => x.trim() !== "") && v.every(Number.isFinite) &&
-    v[0] >= -180 && v[0] <= 180 && v[1] >= -85 && v[1] <= 85 && v[2] >= 7 && v[2] <= 18 && Math.abs(v[3]) <= 360 && v[4] >= 0 && v[4] <= 75
-    ? { center: [v[0], v[1]] as [number, number], zoom: v[2], bearing: v[3], pitch: v[4] } : undefined;
+  const camera = readCamera(q.get("view"));
   return { item: { kind, id }, camera, terrain: q.get("terrain") === "1" };
 }
-export function shareURL(origin: string, item: LibraryItem, lang: string, camera?: Camera, terrain = false) {
+export function shareURL(origin: string, item: LibraryItem | null, lang: string, camera?: Camera, terrain = false) {
   const url = new URL("/", origin);
   url.searchParams.set("lang", lang);
-  url.searchParams.set("kind", item.kind);
-  url.searchParams.set("id", item.id);
+  if (item) { url.searchParams.set("kind", item.kind); url.searchParams.set("id", item.id); }
   if (camera) url.searchParams.set("view", [...camera.center, camera.zoom, camera.bearing, camera.pitch].map(x => Number(x.toFixed(6))).join(","));
   if (terrain) url.searchParams.set("terrain", "1");
   return url.href;
