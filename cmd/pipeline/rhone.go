@@ -9,6 +9,8 @@ import (
 	"winemap/internal/dem"
 
 	"github.com/paulmach/orb"
+	"github.com/paulmach/orb/planar"
+	"github.com/paulmach/orb/simplify"
 	"winemap/internal/aoc"
 	"winemap/internal/geo"
 	"winemap/internal/l93"
@@ -90,8 +92,20 @@ func buildRhone(c extrasConfig) error {
 				layers.Polys = append(layers.Polys, tiles.PolyFeature{Geom: mp, Props: props, MinZoom: 5})
 			}
 		}
-		// Detailed parcel outlines start at z11 to keep overview tiles below 400 KiB.
-		layers.Lines = append(layers.Lines, tiles.LineFeature{Geom: worldLines(geo.Outline(g.rings)), Props: props, MinZoom: 11})
+		// Overview lines are simplified (~40 m here) to retain the 400 KiB tile budget.
+		// Detailed geometry takes over at z11; never simplify the source polygons.
+		lines := worldLines(geo.Outline(g.rings))
+		coarse := make(orb.MultiLineString, 0, len(lines))
+		for _, line := range lines {
+			// Tiny enclaves remain filled, but their detailed outlines wait until z11.
+			if planar.Length(line) < 0.0001 {
+				continue
+			}
+			coarse = append(coarse, simplify.DouglasPeucker(0.0000014).LineString(append(orb.LineString(nil), line...)))
+		}
+		layers.Lines = append(layers.Lines,
+			tiles.LineFeature{Geom: coarse, Props: props, MinZoom: 8, MaxZoom: 10},
+			tiles.LineFeature{Geom: lines, Props: props, MinZoom: 11})
 		x, y := tiles.LonLatToWorld(center[0], center[1])
 		layers.Points = append(layers.Points, tiles.PointFeature{Geom: orb.Point{x, y}, Props: map[string]interface{}{"id": e.ID, "n": e.Name, "ko": e.Ko}, MinZoom: 8})
 		lonLatBounds(bb, &bounds)

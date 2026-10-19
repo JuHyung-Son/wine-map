@@ -158,3 +158,44 @@ func TestBuildVectorClipsAndLabels(t *testing.T) {
 		t.Errorf("z13 layers %v", got[13])
 	}
 }
+
+func TestLineZoomTransition(t *testing.T) {
+	x0, y0 := LonLatToWorld(4.8, 44.2)
+	x1, y1 := LonLatToWorld(4.9, 44.1)
+	line := orb.MultiLineString{{{x0, y0}, {x1, y1}}}
+	v := &VectorLayers{LineLayer: "outline", Lines: []LineFeature{
+		{Geom: line, Props: map[string]interface{}{"detail": "overview"}, MinZoom: 8, MaxZoom: 10},
+		{Geom: line, Props: map[string]interface{}{"detail": "full"}, MinZoom: 11},
+	}}
+	seen := map[uint8]bool{}
+	err := BuildVector(v, 7, 12, func(tile Tile, data []byte) error {
+		layers, err := mvt.UnmarshalGzipped(data)
+		if err != nil {
+			return err
+		}
+		for _, layer := range layers {
+			for _, feature := range layer.Features {
+				seen[tile.Z] = true
+				want := "overview"
+				if tile.Z >= 11 {
+					want = "full"
+				}
+				if feature.Properties["detail"] != want {
+					t.Errorf("z%d: got %v, want %s", tile.Z, feature.Properties, want)
+				}
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if seen[7] {
+		t.Fatal("outline before its minimum zoom")
+	}
+	for z := uint8(8); z <= 12; z++ {
+		if !seen[z] {
+			t.Errorf("missing outline at z%d", z)
+		}
+	}
+}

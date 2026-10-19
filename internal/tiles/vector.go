@@ -28,6 +28,7 @@ type LineFeature struct {
 	Geom    orb.MultiLineString
 	Props   map[string]interface{}
 	MinZoom uint8
+	MaxZoom uint8 // inclusive; zero means no upper limit
 }
 
 // PointFeature is a label point in world coordinates.
@@ -251,7 +252,7 @@ func emitTile(v *VectorLayers, t Tile, polys []polyPiece, lines []linePiece, pts
 	if len(lines) > 0 {
 		l := &mvt.Layer{Name: v.LineLayer, Version: 2, Extent: Extent}
 		for _, p := range lines {
-			if t.Z < p.f.MinZoom {
+			if t.Z < p.f.MinZoom || (p.f.MaxZoom != 0 && t.Z > p.f.MaxZoom) {
 				continue
 			}
 			g := projectLines(t, p.g, tol, 1)

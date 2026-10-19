@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/paulmach/orb/encoding/mvt"
 	"winemap/internal/tiles"
 )
 
@@ -179,6 +180,39 @@ func TestExtraTiles(t *testing.T) {
 			if n > 400<<10 {
 				t.Errorf("%s z%d tile of %d KB", name, z, n>>10)
 			}
+		}
+	}
+}
+
+func TestRhoneOverviewOutlines(t *testing.T) {
+	path := filepath.Join(buildDir, "rhone.pmtiles")
+	if _, err := os.Stat(path); err != nil {
+		t.Skip("Rhône tiles not built")
+	}
+	r, err := tiles.OpenReader(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer r.Close()
+	x, y := tiles.LonLatToWorld(4.9, 44.2)
+	for z := uint8(8); z <= 11; z++ {
+		n := float64(uint32(1) << z)
+		data, err := r.Get(z, uint32(x*n), uint32(y*n))
+		if err != nil {
+			t.Fatal(err)
+		}
+		layers, err := mvt.UnmarshalGzipped(data)
+		if err != nil {
+			t.Fatal(err)
+		}
+		found := false
+		for _, layer := range layers {
+			if layer.Name == "rh_line" && len(layer.Features) > 0 {
+				found = true
+			}
+		}
+		if !found {
+			t.Errorf("Rhône overview has no boundaries at zoom %d", z)
 		}
 	}
 }
