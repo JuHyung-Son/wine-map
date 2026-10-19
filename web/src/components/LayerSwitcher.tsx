@@ -66,12 +66,16 @@ export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, o
   useLocale();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const thumbs = region.basemapProvider === "usgs" ? {
+    satellite: "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/10/393/163",
+    plan: "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/10/393/163",
+  } : THUMB;
   const other = value === "satellite" ? "plan" : "satellite";
 
   // IGN thumbnails take 1-3 s; fetch both before the card is first opened
   useEffect(() => {
-    for (const src of Object.values(THUMB)) new Image().src = src;
-  }, []);
+    for (const src of Object.values(thumbs)) new Image().src = src;
+  }, [region.basemapProvider]);
 
   // close on a click outside or Escape
   useEffect(() => {
@@ -91,7 +95,7 @@ export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, o
   return (
     <div className={`layers${open ? " open" : ""}`} ref={root}>
       <button className="layer-tile" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="layer-card" aria-label={translate("레이어")} title={translate("레이어")}>
-        <img key={other} src={THUMB[other]} alt="" width={68} height={68} onError={retryImg} />
+        <img key={other} src={thumbs[other]} alt="" width={68} height={68} onError={retryImg} />
         <span>{translate("레이어")}</span>
       </button>
       {text(open && (
@@ -100,7 +104,7 @@ export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, o
           <div className="layer-group" role="radiogroup" aria-label={translate("배경 지도")}>
             {text(ORDER.map((b) => (
               <button key={b} role="radio" aria-checked={value === b} className={value === b ? "on" : ""} onClick={() => onChange(b)}>
-                <img src={THUMB[b]} alt="" width={52} height={52} onError={retryImg} />
+                <img src={thumbs[b]} alt="" width={52} height={52} onError={retryImg} />
                 <span>{text(LABEL[b])}</span>
               </button>
             )))}

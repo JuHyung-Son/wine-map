@@ -15,11 +15,13 @@ export interface ExtraPick {
   lieuxdits?: string[];
   bordeaux?: string[];
   rhone?: string[];
+  ava?: string[];
+  vineyard?: string[];
   point?: [number, number];
   /** also select this Burgundy climat (a village with its lieux-dits) */
   selectId?: string;
   /** open the panel of this feature */
-  open?: { kind: "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wine"; id: string };
+  open?: { kind: "vineyard" | "lieudit" | "chateau" | "bx" | "ava" | "rh" | "producer" | "wine"; id: string };
   /** region to switch to, for producers and wines (their data says it) */
   region?: string;
 }
@@ -60,6 +62,8 @@ function resultPick(r: SearchResult): ExtraPick | null {
   }
   // the wine panel outlines its places and frames them once loaded
   if (r.type === "wine") return { name: r.name, open: { kind: "wine", id: r.id }, region: r.region };
+  if (r.type === "vineyard") return {name:r.name,bbox:r.bbox,vineyard:r.vineyards ?? [r.id],open:{kind:"vineyard",id:r.id},region:r.region};
+  if (r.type === "ava") return { name:r.name, bbox:r.bbox, ava:[r.id], open:{kind:"ava",id:r.id}, region:r.region };
   if (r.type === "rh") return { name: r.name, bbox: r.bbox, rhone: [r.id], open: {kind: "rh", id: r.id}, region: "rhone" };
   if (!r.type || !r.bbox) return null;
   switch (r.type) {
@@ -89,6 +93,8 @@ const resultColor = (r: SearchResult) =>
 
 const resultMeta = (r: SearchResult) => {
   switch (r.type) {
+    case "vineyard": return `${translate("포도밭")}${r.note ? ` · ${r.note}` : ""}${r.bbox ? "" : ` · ${translate("위치 미확인")}`}`;
+    case "ava": return "AVA";
     case "rh": return `${r.category === "lieudit" ? "론 리외디" : "론 AOC"}${r.note ? ` · ${r.note}` : ""}`;
     case "lieudit":
       return `리외디 · ${r.village}`;
@@ -205,6 +211,16 @@ export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: P
   const inputRef = useRef<HTMLInputElement>(null);
   // closing on blur waits for a click on a result; refocusing cancels it
   const blurTimer = useRef(0);
+  const searchMeasurement = useRef<{ query: string; count: number; type: string; sent: boolean } | null>(null);
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const measureSearch = () => {
+    const m = searchMeasurement.current;
+    if (m && !m.sent) {
+      m.sent = true;
+      track("search_results", { result_count: m.count, search_type: m.type });
+    }
+  };
+  useEffect(() => () => clearTimeout(searchTimer.current), []);
 
   // Mirror the selection into the box; typing replaces it.
   useEffect(() => {
@@ -214,6 +230,7 @@ export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: P
 
   useEffect(() => {
     const query = q.trim();
+    clearTimeout(searchTimer.current);
     if (!query || !open) {
       setResults([]);
       setLabel(null);
@@ -230,6 +247,13 @@ export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: P
           // ambiguous labels list their candidates as the results
           setResults(useful && !l.match && l.candidates.length ? l.candidates : s.results);
           setActive(0);
+          if (ctl.signal.aborted) return;
+          const shown = useful && !l.match && l.candidates.length ? l.candidates : s.results;
+          const a = useful ? labelAction(l, () => {}, () => {}) : null;
+          const takenId = l?.wine?.id ?? l?.chateau?.id ?? l?.bordeaux?.id ?? l?.lieudit?.id ?? l?.match?.id;
+          searchMeasurement.current = { query, count: a ? 1 + shown.filter(r => r.id !== takenId).length : shown.length, type: useful ? "label" : "name", sent: false };
+          // Wait for a settled result rather than counting every autocomplete request.
+          searchTimer.current = setTimeout(measureSearch, 800);
         })
         .catch(() => {});
     }, 140);
@@ -273,8 +297,12 @@ export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: P
   const offset = action ? 1 : 0;
   const count = offset + list.length;
   const choose = (i: number) => {
-    // GA4 recommended "search" event, sent when a result is chosen (not per keystroke)
-    track("search", { search_term: q.trim().slice(0, 100), label: !!label });
+    if (searchMeasurement.current?.query !== q.trim()) return;
+    if (!(action && i === 0) && !list[i - offset]) return;
+    measureSearch();
+    // Preserve the historical meaning of search = result chosen; never send raw input.
+    track("search", { label: !!label });
+    track("search_result_select", { result_count: count, result_position: i + 1, search_type: label ? "label" : "name", feature_kind: action && i === 0 ? "label_result" : list[i - offset]?.type ?? "climat" });
     if (action && i === 0) return action.run();
     const r = list[i - offset];
     if (!r) return;

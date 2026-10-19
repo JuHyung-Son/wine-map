@@ -1,7 +1,13 @@
+import {EMPTY_LEGEND, visibleLegendRows, type VisibleLegend} from "./map/legend";
+import { Filming, waitForFilmMap } from "./components/Filming";
+import { setLocale } from "./locale";
 import { SceneDialog, useScenes } from "./components/Scenes";
 import { readScene, type Scene } from "./scenes";
 import { MapExport } from "./components/MapExport";
 import { watchExportErrors } from "./mapExport";
+import { USVineyardPanel } from "./components/USVineyardPanel";
+import { AVAPanel } from "./components/AVAPanel";
+import type { AVAIndex } from "./api";
 import type { Map as MLMap } from "maplibre-gl";
 import { ITEM_KINDS, readShare, shareURL, type LibraryItem } from "./library";
 import { LibraryContext, LibrarySection, useLibrary } from "./components/Library";
@@ -17,13 +23,13 @@ import { RhonePanel } from "./components/RhonePanel";
 import { RHONE_CATEGORIES } from "./rhone";
 import type { Feature, FeatureCollection } from "geojson";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { track } from "./analytics";
+import { track, setAnalyticsRegion } from "./analytics";
 import { api, type Bordeaux, type RhoneIndex, type Entry, type Geology, type HistoryEvent, type Index, type LieuDitDetail, type Place, type ProducerBrief, type WineDetail, type Profile, type TourStop } from "./api";
 import { BxPanel, ChateauPanel, LieuDitPanel } from "./components/ExtraPanel";
 import { HistoryBar, PlaceWinesSection, ProducerPanel, TourCard, VillagePanel, WinePanel } from "./components/ContentPanel";
 import { fieldPlaces, winePlaces } from "./wines";
-import { CHATEAU_CLASSES, CHATEAU_MID, CHATEAU_TOP, chateauColor, DEFAULT_LAYERS, LITH_COLOR, LITH_LEGEND, type LayerToggles } from "./map/extraLayers";
-import { CLIMAT_REGION, REGION_LIST, REGIONS, regionOf, type LegendRow, type RegionId } from "./regions";
+import { CHATEAU_CLASSES, CHATEAU_MID, CHATEAU_TOP, chateauColor, DEFAULT_LAYERS, type LayerToggles } from "./map/extraLayers";
+import { CLIMAT_REGION, REGION_LIST, REGIONS, regionOf, type RegionId } from "./regions";
 import { ComparePanel, MAX_COMPARE } from "./components/ComparePanel";
 import { Drawer } from "./components/Drawer";
 import { Coach, guideSeen } from "./components/Coach";
@@ -85,6 +91,13 @@ export function App() {
   const locale = useLocale();
   const library = useLibrary();
   const scenes = useScenes();
+  const [sceneApplying,setSceneApplying]=useState(false);
+  const sceneNavigation=useRef<AbortController|null>(null);
+  const [filming,setFilming] = useState<string|null>(null);
+  const filmRestore = useRef<null | (()=>Promise<void>)>(null);
+  const styleBusy = useRef(false);
+  const [sceneVersion,setSceneVersion]=useState(0);
+  const [sceneReload,setSceneReload]=useState(0);
   const [initialScene] = useState(() => readScene(location.search));
   const [sceneDraft, setSceneDraft] = useState<{scene: Scene; name: string; unsupported: boolean} | null>(null);
   const [libraryTab, setLibraryTab] = useState<"saved" | "recent" | "scenes">("saved");
@@ -122,8 +135,20 @@ export function App() {
   // profile: drawing state, the line and its data
   const [pickHL, setPickHL] = useState<Pick>(EMPTY_PICK);
   const [layers, setLayers] = useState<LayerToggles>(initialScene?.layers ?? DEFAULT_LAYERS);
+
   const [region, setRegion] = useState<RegionId>(initialScene?.region ?? CLIMAT_REGION);
-  const cfg = REGIONS[region];
+  const [avas, setAVAs] = useState<AVAIndex | null>(null);
+  const cfg = useMemo(() => {
+    const c = {...REGIONS[region],
+      avaLabels: avas?.entries.map(e => ({id:e.id, name:e.name, center:[(e.bbox[0]+e.bbox[2])/2,(e.bbox[1]+e.bbox[3])/2] as [number,number]})),
+    };
+    if (c.appellationKind !== "ava") return c;
+    const data = avas?.terrain_regions?.[region];
+    return {...c, terrain:{...c.terrain,view3d:!!data,dem:!!data},
+      vineyardData: avas?.vineyard_regions?.includes(region),
+      areaLegend: avas?.vineyard_regions?.includes(region) ? {...c.areaLegend,note:"포도밭은 수록된 구역만 표시합니다. 소유 경계가 아닙니다.",items:[...c.areaLegend.items,["#ffe2a0","포도밭 · 재배 등록 구역"] as [string,string]]} : c.areaLegend,
+      elevation:data ? {tiles:`/tiles/ava-terrain/${region}/{z}/{x}/{y}.png`,bounds:data.bounds} : undefined};
+  },[region,avas]);
   const [feat, setFeat] = useState<{ kind: FeatureKind; id: string } | null>(null);
   const cp = useChampagne(feat?.kind === "parcel" ? feat.id.slice(0,5) : undefined);
   const cpMap = useMemo(() => ({
@@ -175,6 +200,7 @@ export function App() {
     api.producers().then(setProducers).catch(() => {
       if (shared?.item.kind === "producer") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.");
     });
+    api.avas().then(setAVAs).catch(() => { if(shared?.item.kind === "ava") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요."); });
     api.rhone().then(setRh).catch(() => {});
     api.tour().then(setTour).catch(() => {});
     api.history().then(setHistory).catch(() => {});
@@ -183,12 +209,25 @@ export function App() {
     if (layers.soil && !geology) api.geology().then(setGeology).catch(() => {});
   }, [layers.soil, geology]);
 
+  const entryPoint = useRef("navigation");
+  useEffect(() => { setAnalyticsRegion(region); }, [region]);
+  // Selection events describe opening a panel, not proof that its content was read.
+  // Unknown object regions stay unknown; selected_region is a separate UI state.
   // usage events (analytics.ts; no-op unless GA is on)
   useEffect(() => {
-    if (selectedId) track("select_climat", { climat_id: selectedId });
+    if (selectedId) {
+      track("select_climat", { climat_id: selectedId, region: CLIMAT_REGION, entry_point: entryPoint.current });
+      entryPoint.current = "navigation";
+    }
   }, [selectedId]);
   useEffect(() => {
-    if (feat) track("select_feature", { feature_kind: feat.kind, feature_id: feat.id });
+    if (feat) {
+      const objectRegion = feat.kind === "producer" ? producers.find(p => p.id === feat.id)?.region
+        : feat.kind === "ava" ? avas?.entries.find(a => a.id === feat.id)?.region
+        : feat.kind === "wine" || feat.kind === "vineyard" ? undefined : regionOf(feat.kind);
+      track("select_feature", { feature_kind: feat.kind, feature_id: feat.id, region: objectRegion ?? "unknown", entry_point: entryPoint.current });
+      entryPoint.current = "navigation";
+    }
   }, [feat]);
   const firstRegion = useRef(true);
   useEffect(() => {
@@ -202,7 +241,7 @@ export function App() {
     if (analysis !== "none") track("analysis_layer", { analysis });
   }, [analysis]);
   useEffect(() => {
-    if (story) track("story_open", { story });
+    if (story) { track("story_open", { story }); track("content_section_open", { section: story }); }
   }, [story]);
   useEffect(() => {
     if (line) track("profile_draw");
@@ -263,6 +302,7 @@ export function App() {
     return labels;
   }, [index, locale]);
   const appellations = useMemo(() => ({
+    ava: [{label:"AVA",entries:(avas?.entries ?? []).filter(e => (e.region === region || e.regions?.includes(region))).map(e => ({id:e.id,label:e.name}))}],
     climat: tree.map(r => ({
       label: r.name,
       entries: [...r.regional, ...r.villages.flatMap(v => [...(v.entry ? [v.entry] : []), ...v.grands])]
@@ -278,7 +318,7 @@ export function App() {
       entries: (rh?.entries ?? []).filter(e => e.category === id)
         .map(e => ({ id: e.id, label: (locale === "ko" ? e.ko || e.name : e.name) + (e.bbox ? "" : " · " + translate("경계 미제공")) })),
     })),
-  }), [tree, bx, rh, locale]);
+  }), [tree, bx, rh, avas, region, locale]);
   const selected = selectedId ? (byId.get(selectedId) ?? null) : null;
   const near = useMemo(() => (selected ? neighbours(selected, byId.values()) : []), [selected, byId]);
   const compared = compareIds.map((id) => byId.get(id)).filter((e): e is Entry => !!e);
@@ -328,6 +368,8 @@ export function App() {
         lieuxdits: p.lieuxdits ?? [],
         bordeaux: p.bordeaux ?? [],
         rhone: p.rhone ?? [],
+        ava: p.ava ?? [],
+        vineyard: p.vineyard ?? [],
         climats: [],
         point: { type: "FeatureCollection", features: p.point ? [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: p.point } }] : [] },
       });
@@ -343,7 +385,8 @@ export function App() {
         setFeat(p.open ?? null);
         setCollapsed(false);
         const r = (p.region && p.region in REGIONS ? (p.region as RegionId) : null) ?? (p.open && regionOf(p.open.kind));
-        if (r) setRegion(r);
+        // Name-only objects must not change the region at an unrelated map location.
+        if (r && ((p.open?.kind !== "vineyard" && p.open?.kind !== "producer") || p.bbox)) setRegion(r);
         if (p.bbox) fly(p.bbox);
       }
     },
@@ -354,7 +397,7 @@ export function App() {
   const openFeature = useCallback(
     (kind: FeatureKind, id: string, flyTo = false, exact = false) => {
       const point: LngLat[] = [];
-      let name = id;
+      let name = kind === "vineyard" ? translate("포도밭 구역") : id;
       let bbox: BBox | null = null;
       if (kind === "chateau") {
         const c = bx?.chateaux.find((x) => x.id === id);
@@ -374,6 +417,10 @@ export function App() {
         const p = cp.data?.features.find(f => f.properties.id === id);
         if (!p) return;
         name = p.properties.lieux.map(placeName).join(" · ") || translate("이름 미등록 밭");
+      } else if (kind === "ava") {
+        const e = avas?.entries.find(x => x.id === id);
+        name = e?.name ?? id; bbox = e?.bbox ?? null;
+        if (e && e.region !== region && !e.regions?.includes(region)) setRegion(e.region);
       } else if (kind === "rh") {
         const e = rhPlaces.find((x) => x.id === id);
         name = e?.name ?? id;
@@ -385,7 +432,7 @@ export function App() {
         if (d?.lonlat) point.push(d.lonlat);
         name = d?.name ?? id;
         bbox = d?.lonlat ? ptBox(d.lonlat) : null;
-        if (d && d.region in REGIONS) setRegion(d.region as RegionId);
+        if (d?.lonlat && d.region in REGIONS) setRegion(d.region as RegionId);
       }
       setSelectedId(null);
       setStats(false);
@@ -397,6 +444,8 @@ export function App() {
         bordeaux: kind === "bx" ? [id] : [],
         rhone: kind === "rh" ? [id] : [],
         champagne: kind === "parcel" ? [id] : [],
+        ava: kind === "ava" ? [id] : [],
+        vineyard: kind === "vineyard" ? [id] : [],
         climats: [],
         point: { type: "FeatureCollection", features: point.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } })) },
       });
@@ -404,7 +453,7 @@ export function App() {
       if (r) setRegion(r);
       if (flyTo && bbox) fly(bbox);
     },
-    [bx, rhPlaces, producers, fly, cp.data, cp.index, locale],
+    [bx, rhPlaces, avas, producers, fly, cp.data, cp.index, locale],
   );
   const pickProducer = useCallback((id: string) => openFeature("producer", id, true), [openFeature]);
   const pickWine = useCallback((id: string) => openFeature("wine", id), [openFeature]);
@@ -420,6 +469,7 @@ export function App() {
         lieuxdits: ids("lieudit"),
         bordeaux: ids("bx"),
         rhone: ids("rh"),
+        ava: ids("ava"),
         point: { type: "FeatureCollection", features: points.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } })) },
       });
       const boxes = [...places.flatMap((p) => (p.bbox ? [p.bbox] : [])), ...points.map(ptBox)];
@@ -431,21 +481,22 @@ export function App() {
   // the appellation, when no field is named; a regional AOC is too wide)
   const onWineLoaded = useCallback(
     (d: WineDetail) => {
-      if (d.producer.region in REGIONS) setRegion(d.producer.region as RegionId);
+      if (d.producer.region in REGIONS && winePlaces(d.wine).some(p => p.bbox || p.point)) setRegion(d.producer.region as RegionId);
       setExtraName(d.wine.name);
       const all = winePlaces(d.wine);
       const fields = fieldPlaces(all);
       const shown = fields.length ? fields : all.filter((p) => p.grade !== "regional");
       if (d.producer.estate) shown.push(d.producer.estate);
       // the cellar is not where the wine comes from: frame the places only
-      highlightPlaces(shown, [], sharedWine.current !== d.wine.id);
+      highlightPlaces(shown, [], !filming && sharedWine.current !== d.wine.id);
       sharedWine.current = null;
     },
-    [highlightPlaces],
+    [highlightPlaces, filming],
   );
   const onLieuDitLoaded = useCallback((d: LieuDitDetail) => setExtraName(d.name), []);
 
-  const openItem = useCallback(async (item: { kind: LibraryItem["kind"]; id: string }, move = true) => {
+  const openItem = useCallback(async (item: { kind: LibraryItem["kind"]; id: string }, move = true, signal?: AbortSignal) => {
+    if(signal?.aborted)return false;
     setOpenError("");
     try {
       if (item.kind === "climat") {
@@ -460,20 +511,25 @@ export function App() {
           const detail = await api.lieudit(item.id);
           if (move) fly(detail.bbox);
         }
+        else if (item.kind === "ava") { if (!avas?.entries.some(x => x.id === item.id)) throw new Error("missing"); }
         else if (item.kind === "chateau" ? !bx?.chateaux.some(x => x.id === item.id) : !bx?.entries.some(x => x.id === item.id)) throw new Error("missing");
+        if(signal?.aborted)return false;
         openFeature(item.kind, item.id, move, true);
       }
       setStory(null); setDrawer(false);
-    } catch { setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요."); }
-  }, [byId, bx, clearExtra, pick, openFeature, fly]);
+      return true;
+    } catch { setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요."); return false; }
+  }, [byId, bx, avas, clearExtra, pick, openFeature, fly]);
   useEffect(() => {
     if (!shared || sharedOpened.current) return;
     if (shared.item.kind === "climat" && !index) return;
     if (["bx", "chateau"].includes(shared.item.kind) && !bx) return;
+    if (shared.item.kind === "ava" && !avas) return;
     if (shared.item.kind === "producer" && !producers.length) return;
     sharedOpened.current = true;
+    entryPoint.current = "shared_link";
     void openItem(shared.item, !shared.camera).then(() => { if (initialScene) setRegion(initialScene.region); });
-  }, [shared, initialScene, index, bx, producers, openItem]);
+  }, [shared, initialScene, index, bx, avas, producers, openItem]);
 
   useEffect(() => setVillageDetail(false), [selectedId]);
 
@@ -484,6 +540,7 @@ export function App() {
         lieuxdits: [],
         bordeaux: [],
         rhone: [],
+        ava: [],
         climats: ids,
         point: { type: "FeatureCollection", features: point.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } })) },
       });
@@ -617,7 +674,7 @@ export function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // the layer card closes itself on Escape
-      if (e.key !== "Escape" || drawer || document.activeElement?.tagName === "INPUT" || document.querySelector(".layer-card, dialog[open]")) return;
+      if (filming || e.key !== "Escape" || drawer || document.activeElement?.tagName === "INPUT" || document.querySelector(".layer-card, dialog[open]")) return;
       if (drawing) {
         setDrawing(false);
         setDraftStart(null);
@@ -630,41 +687,103 @@ export function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [drawer, drawing, compareOpen, stats, story, selectedId]);
+  }, [filming, drawer, drawing, compareOpen, stats, story, selectedId]);
 
   const toggleCompare = (id: string) =>
     setCompareIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : ids.length < MAX_COMPARE ? [...ids, id] : ids));
 
   const appellationGroups = appellations[cfg.appellationKind].filter(g => g.entries.length);
-  const legend = cfg.terrain.analysis ? (analysis === "slope" ? SLOPE_LEGEND : analysis === "aspect" ? ASPECT_LEGEND : null) : null;
-  // Legend rows, stacked: what each colour on the map means right now.
-  const legendRows: LegendRow[] = [];
-  if (cfg.pointLegend) legendRows.push(cfg.pointLegend);
-  if (legend) legendRows.push({ name: analysis === "slope" ? "경사" : "향", title: analysis === "slope" ? "경사" : "향", items: legend, note: "줌 10 이상" });
-  else if (layers.grades) legendRows.push(cfg.areaLegend);
-  if (activeLayers.soil) legendRows.push({ name: "토양", title: "토양", items: LITH_LEGEND.map(([k, l]) => [LITH_COLOR[k], l]) });
+  const [visibleLegend, setVisibleLegend] = useState(EMPTY_LEGEND);
+  const updateLegend=useCallback((value:VisibleLegend)=>setVisibleLegend(old=>JSON.stringify(old)===JSON.stringify(value)?old:value),[]);
+  const legendRows=visibleLegendRows(visibleLegend,basemap,{slope:SLOPE_LEGEND,aspect:ASPECT_LEGEND});
   // a region shows in the switch once its data has loaded
-  const loaded: Record<RegionId, boolean> = { burgundy: !!index, bordeaux: !!bx, rhone: !!rh, champagne: !!cp.index };
+  const loaded: Record<RegionId, boolean> = { burgundy: !!index, bordeaux: !!bx, rhone: !!rh, champagne: !!cp.index, napa: !!avas, sonoma: !!avas, willamette: !!avas };
   const switchable = REGION_LIST.filter((r) => loaded[r.id]);
 
+  const captureScene = (): Scene => {
+    const m=mapHandle.current!;
+    const item=selectedId ? {kind:'climat' as const,id:selectedId} : feat && ITEM_KINDS.includes(feat.kind as LibraryItem['kind']) ? {kind:feat.kind as LibraryItem['kind'],id:feat.id} : undefined;
+    return {camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},region,basemap,analysis,layers:{...layers},terrain,lang:locale,item};
+  };
+  const settleStyle = async (signal:AbortSignal) => {
+    await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+    const start=performance.now();
+    while(styleBusy.current) {
+      if(signal.aborted || performance.now()-start>30000)throw new Error('style');
+      await new Promise(resolve=>setTimeout(resolve,50));
+    }
+    if(signal.aborted)throw new Error('aborted');
+  };
+  const applyFilmScene = async (scene:Scene,signal:AbortSignal,reload=false) => {
+    if(reload)setSceneReload(v=>v+1);
+    setSceneVersion(v=>v+1);
+    setBasemap(scene.basemap);setAnalysis(scene.analysis);setLayers({...scene.layers});setTerrain(scene.terrain);
+    setLocale(scene.lang,false);setSelectedId(null);clearExtra();
+    if(scene.item) {
+      if(scene.item.kind==='wine')sharedWine.current=scene.item.id;
+      if(!await openItem(scene.item,false,signal))throw new Error("selection");
+      if(signal.aborted)return;
+    }
+    setRegion(scene.region);
+    await settleStyle(signal);
+  };
+  const openSavedScene=async(scene:Scene)=>{
+    sceneNavigation.current?.abort();
+    const controller=new AbortController();sceneNavigation.current=controller;
+    setSceneApplying(true);setDrawer(false);setFocus(null);
+    try{
+      await applyFilmScene(scene,controller.signal);
+      if(controller.signal.aborted)return;
+      const map=mapHandle.current!;
+      map.stop();map.easeTo({...scene.camera,duration:900,essential:true});
+      await waitForFilmMap(map,controller.signal);
+    }catch{if(!controller.signal.aborted)setOpenError(translate('지도를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));}
+    finally{if(sceneNavigation.current===controller)setSceneApplying(false);}
+  };
+  const beginFilm = (folderId:string) => {
+    const m=mapHandle.current;
+    if(!m)return;
+    const camera=captureScene().camera;
+    const originalURL=location.href;
+    const padding=m.getPadding();
+    filmRestore.current=async()=>{
+      setSceneVersion(v=>v+1);
+      setRegion(region);setBasemap(basemap);setAnalysis(analysis);setLayers(layers);setTerrain(terrain);setLocale(locale,false);
+      setSelectedId(selectedId);setFeat(feat);setExtraName(extraName);setPickHL(pickHL);setCollapsed(collapsed);setStory(story);
+      setFocus(null);setDrawing(drawing);
+      const signal=new AbortController().signal;
+      try {await settleStyle(signal);m.stop();m.setPadding(padding);m.jumpTo(camera);await waitForFilmMap(m,signal);}
+      catch {setOpenError(translate('지도를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));}
+      window.history.replaceState(null,'',originalURL);
+      setFilming(null);setDrawer(true);
+    };
+    setFocus(null);setDrawing(false);m.stop();m.setPadding({top:0,bottom:0,left:0,right:0});
+    setDrawer(false);setFilming(folderId);
+  };
+  const openScene = () => {
+    const m = mapHandle.current;
+    if (!m) return;
+    const item = selectedId ? {kind: "climat" as const, id:selectedId} : feat && ITEM_KINDS.includes(feat.kind as LibraryItem["kind"]) ? {kind:feat.kind as LibraryItem["kind"],id:feat.id} : undefined;
+    setSceneDraft({scene:{camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},region,basemap,analysis,layers:{...layers},terrain,lang:locale,item},name:selected?.name || extraName || translate(cfg.name),unsupported:!!feat && !item});
+  };
   return (
     <LibraryContext.Provider value={{ ...library, link }}>
-    <div className={`app${cfg.parcelExplorer ? " parcel-explorer" : ""}${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile ? "" : " no-profile"}`}>
+    <div className={`app${filming ? " is-filming" : ""}${cfg.parcelExplorer ? " parcel-explorer" : ""}${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile ? "" : " no-profile"}`}>
       {/* The map (maplibre, ~1 MB) loads as its own chunk so the shell and
           data requests start while it downloads. */}
       <Suspense fallback={<div className="map" aria-busy="true" aria-label={translate("지도 불러오는 중")} />}>
       <MapView
+        sceneReload={sceneReload}
+        sceneVersion={sceneVersion}
+        filming={filming !== null || sceneApplying}
+        onStyleBusy={busy=>{styleBusy.current=busy;}}
         onReady={mapReady}
         onExport={() => setExportOpen(true)}
-        onScene={() => {
-          const m = mapHandle.current;
-          if (!m) return;
-          const item = selectedId ? {kind: "climat" as const, id:selectedId} : feat && ITEM_KINDS.includes(feat.kind as LibraryItem["kind"]) ? {kind:feat.kind as LibraryItem["kind"],id:feat.id} : undefined;
-          setSceneDraft({scene:{camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},region,basemap,analysis,layers:{...layers},terrain,lang:locale,item},name:selected?.name || extraName || translate(cfg.name),unsupported:!!feat && !item});
-        }}
+        onScene={openScene}
         initialCamera={initialScene?.camera ?? shared?.camera}
         initialTerrain={initialScene?.terrain ?? shared?.terrain}
         basemap={basemap}
+        config={cfg}
         terrain={terrain && cfg.terrain.view3d}
         terrainAvailable={cfg.terrain.view3d}
         flatTilt={!cfg.terrain.dem}
@@ -676,6 +795,7 @@ export function App() {
         regions={regions}
         champagne={cpMap}
         onViewport={cp.setViewport}
+        onLegend={updateLegend}
         analysis={analysis}
         compare={compareIds}
         pick={pickHL}
@@ -685,6 +805,7 @@ export function App() {
         names={names}
         geolLegend={geolLegend}
         onPickFeature={(k, id) => {
+          entryPoint.current = "map";
           if(k==="commune") selectCommune(id);
           else if(k==="district") {setRegion(regionOf(k)!);clearExtra();setFeat({kind:k,id});setCollapsed(false);const box=districtBox(id);if(box)fly(box);}
           else openFeature(k,id);
@@ -692,6 +813,7 @@ export function App() {
         profile={profileFC}
         drawing={drawing}
         onSelect={(id) => {
+          entryPoint.current = "map";
           if (id) {
             clearExtra();
             setRegion(CLIMAT_REGION);
@@ -711,8 +833,8 @@ export function App() {
       <div className="top-left">
         <SearchBox
           current={selected?.name ?? extraName}
-          onPickId={pickId}
-          onPickExtra={pickExtra}
+          onPickId={(id) => { entryPoint.current = "search"; pickId(id); }}
+          onPickExtra={(p) => { entryPoint.current = "search"; pickExtra(p); }}
           onMenu={() => setDrawer(true)}
           onClear={() => {
             setSelectedId(null);
@@ -748,12 +870,12 @@ export function App() {
             </div>}
             {text(cfg.chips.flatMap((c) => {
               if (c === "appellations") return [
-                <select key="appellations" className="chip appellation-select" aria-label={translate(`${cfg.name} AOC 선택`)} value="" onChange={e => {
+                <select key="appellations" className="chip appellation-select" aria-label={translate(`${cfg.name} ${cfg.appellationLabel ?? "AOC"} 선택`)} value="" onChange={e => {
                   if (!e.target.value) return;
                   if (cfg.appellationKind === "climat") pickId(e.target.value);
                   else openFeature(cfg.appellationKind, e.target.value, true);
                 }}>
-                  <option value="">{translate(`${cfg.name} 전체 AOC · ${appellationGroups.reduce((n, g) => n + g.entries.length, 0)}개 항목`)}</option>
+                  <option value="">{translate(`${cfg.name} 전체 ${cfg.appellationLabel ?? "AOC"} · ${appellationGroups.reduce((n, g) => n + g.entries.length, 0)}개 항목`)}</option>
                   {appellationGroups.map(g => <optgroup key={g.label} label={translate(g.label)}>
                     {g.entries.map(e => <option key={e.id} value={e.id}>{e.label}</option>)}
                   </optgroup>)}
@@ -870,6 +992,11 @@ export function App() {
         const coords = selectedParcel.geometry.type === "Polygon" ? selectedParcel.geometry.coordinates.flat() : selectedParcel.geometry.coordinates.flat(2);
         fly([Math.min(...coords.map(p=>p[0])), Math.min(...coords.map(p=>p[1])), Math.max(...coords.map(p=>p[0])), Math.max(...coords.map(p=>p[1]))]);
       }}/>}
+      {feat?.kind === "ava" && avas?.entries.filter(e => e.id === feat.id).map(e =>
+        <AVAPanel wines={<PlaceWinesSection place={`ava:${e.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} key={e.id} entry={e} entries={avas.entries} accessed={avas.accessed} onPick={id => openFeature("ava",id,true)}
+          onZoom={() => fly(e.bbox)} collapsed={collapsed} onClose={clearExtra} onToggle={() => setCollapsed(c => !c)} />)}
+
+      {featPanel && feat.kind === "vineyard" && <USVineyardPanel wines={<PlaceWinesSection place={`vineyard:${feat.id}`} title={translate("이 밭의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} key={feat.id} id={feat.id} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)} onZoom={fly}/>}
       {featPanel && selectedRhone && (
         <RhonePanel places={rhPlaces.filter(p => p.parent === selectedRhone.id)} e={selectedRhone} collapsed={collapsed} onClose={clearExtra} onToggle={() => setCollapsed(c => !c)}
           parent={rhPlaces.find(e => e.id === selectedRhone.parent)} onPick={(id) => openFeature("rh",id,true)}
@@ -911,7 +1038,7 @@ export function App() {
 
       {openError && <div className="library-error" role="alert">{translate(openError)} <button onClick={() => setOpenError("")}>{translate("닫기")}</button></div>}
       <Drawer open={drawer} onClose={closeDrawer} built={index?.built}>
-        <LibrarySection scenes={scenes} tab={libraryTab} onTab={setLibraryTab} onOpen={item => { void openItem(item); }} />
+        <LibrarySection onSceneOpen={scene=>{void openSavedScene(scene);}} onFilm={beginFilm} onSaveScene={()=>{setDrawer(false);openScene();}} scenes={scenes} tab={libraryTab} onTab={setLibraryTab} onOpen={item => { void openItem(item); }} />
         <button
           className="drawer-action"
           onClick={() => {
@@ -1002,6 +1129,7 @@ export function App() {
 
       {sceneDraft && <SceneDialog scene={sceneDraft.scene} initialName={sceneDraft.name} unsupportedSelection={sceneDraft.unsupported} scenes={scenes} onClose={() => setSceneDraft(null)} onLibrary={() => {setSceneDraft(null);setLibraryTab("scenes");setDrawer(true);}} />}
       {new URLSearchParams(location.search).has("scene") && !initialScene && <div className="library-error" role="alert">{translate("장면 링크가 올바르지 않습니다. 기본 지도로 열었습니다.")}</div>}
+      {filming && mapHandle.current && <Filming map={mapHandle.current} scenes={scenes} folderId={filming} capture={captureScene} apply={applyFilmScene} onClose={async()=>{await filmRestore.current?.();}} />}
       {exportOpen && mapHandle.current && <MapExport map={mapHandle.current} onClose={() => setExportOpen(false)} />}
       {text(error && <div className="error">{translate("데이터를 불러오지 못했습니다: ")}{text(error)}</div>)}
     </div>
