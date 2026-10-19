@@ -12,6 +12,7 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
   const [crop, setCrop] = useState<Crop>({ x: 0, y: 0, w: 1, h: 1 });
   const [format, setFormat] = useState('free'), [output, setOutput] = useState<HTMLCanvasElement | null>(null);
   const [saving, setSaving] = useState(false);
+  const [showCredits, setShowCredits] = useState(false);
   const drag = useRef<{ x: number; y: number; crop: Crop; corner?: Corner } | null>(null);
   const imageURL = useMemo(() => source?.toDataURL(), [source]);
   const ratio = format === 'free' ? 0 : format === 'screen' ? (source ? source.width / source.height : 1) : Number(format);
@@ -26,10 +27,10 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
   }, [map]);
   useEffect(() => {
     if (!source) return;
-    const canvas = drawExport(source, crop, credits, translate('참고용 경계 · 추정 경계 포함'));
+    const canvas = drawExport(source, crop, credits, translate('참고용 경계 · 추정 경계 포함'), showCredits);
     setOutput(canvas);
     preview.current?.replaceChildren(...(canvas ? [canvas] : []));
-  }, [source, crop, credits, locale]);
+  }, [source, crop, credits, locale, showCredits]);
   const start = (e: PointerEvent, corner?: Corner) => {
     e.preventDefault(); e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -81,10 +82,12 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
           {(['nw','ne','sw','se'] as const).map((corner, i) => <button key={corner} className={`crop-handle ${corner}`} aria-label={`${translate('모서리 크기 조절')} ${i+1}`} onPointerDown={e => start(e, corner)} onKeyDown={e => keyboard(e, corner)} />)}
         </div>
       </div>
+      <label className="export-credits"><input type="checkbox" checked={showCredits} onChange={e => setShowCredits(e.target.checked)} />{translate('출처 표시')}</label>
       <footer><span>{Math.round(crop.w)} × {Math.round(crop.h)} px</span><button onClick={save} disabled={!output || saving}>{translate('PNG 저장')}</button></footer>
-      {!output && <p role="status">{translate('출처를 읽을 수 있도록 영역을 더 크게 선택해 주세요.')}</p>}
+      {!output && <p role="status">{translate('영역을 더 크게 선택해 주세요.')}</p>}
       <details open><summary>{translate('저장 이미지 미리보기')}</summary><div className="export-preview" ref={preview} /></details>
-      <p className="muted">{translate('선택 영역이 작을수록 해상도가 낮아집니다. 출처는 이미지 아래쪽에 표시됩니다.')}</p>
+      <p className="muted">{translate('선택 영역이 작을수록 해상도가 낮아집니다.')}</p>
+      <p className="muted">{translate('공개 시 필요한 출처는 게시물이나 설명란에 별도로 표기해 주세요.')}</p>
     </>}
   </dialog>;
 }

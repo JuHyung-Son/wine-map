@@ -72,12 +72,14 @@ export function mapCredits(map: MLMap): string {
   return unique.join(' · ');
 }
 
-export function drawExport(source: HTMLCanvasElement, crop: Crop, credits: string, note: string): HTMLCanvasElement | null {
-  const out = document.createElement('canvas');
-  out.width = Math.round(crop.w); out.height = Math.round(crop.h);
+export function drawExport(source: HTMLCanvasElement, crop: Crop, credits: string, note: string, showCredits = false, out = document.createElement('canvas')): HTMLCanvasElement | null {
+  // Recording reuses its canvas; resetting width/height reallocates the backing buffer.
+  if (out.width !== Math.round(crop.w)) out.width = Math.round(crop.w);
+  if (out.height !== Math.round(crop.h)) out.height = Math.round(crop.h);
   if (out.width < 160 || out.height < 120) return null;
   const ctx = out.getContext('2d')!;
   ctx.drawImage(source, crop.x, crop.y, crop.w, crop.h, 0, 0, out.width, out.height);
+  if (!showCredits) return out;
   ctx.font = '12px sans-serif';
   const lines: string[] = [];
   let line = '';

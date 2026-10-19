@@ -740,7 +740,7 @@ export function App() {
     }catch{if(!controller.signal.aborted)setOpenError(translate('지도를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));}
     finally{if(sceneNavigation.current===controller)setSceneApplying(false);}
   };
-  const beginFilm = (folderId:string) => {
+  const beginFilm = (folderId = 'current') => {
     const m=mapHandle.current;
     if(!m)return;
     const camera=captureScene().camera;
@@ -755,7 +755,7 @@ export function App() {
       try {await settleStyle(signal);m.stop();m.setPadding(padding);m.jumpTo(camera);await waitForFilmMap(m,signal);}
       catch {setOpenError(translate('지도를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));}
       window.history.replaceState(null,'',originalURL);
-      setFilming(null);setDrawer(true);
+      setFilming(null);setDrawer(drawer);
     };
     setFocus(null);setDrawing(false);m.stop();m.setPadding({top:0,bottom:0,left:0,right:0});
     setDrawer(false);setFilming(folderId);
@@ -779,10 +779,7 @@ export function App() {
         onStyleBusy={busy=>{styleBusy.current=busy;}}
         onReady={mapReady}
         onExport={() => setExportOpen(true)}
-        onFilm={() => {
-          setLibraryTab('scenes');scenes.setFolder(null);setDrawer(true);
-          document.querySelector('.drawer-body')?.scrollTo({top:0});
-        }}
+        onFilm={() => beginFilm()}
         onScene={openScene}
         initialCamera={initialScene?.camera ?? shared?.camera}
         initialTerrain={initialScene?.terrain ?? shared?.terrain}
@@ -1133,7 +1130,13 @@ export function App() {
 
       {sceneDraft && <SceneDialog scene={sceneDraft.scene} initialName={sceneDraft.name} unsupportedSelection={sceneDraft.unsupported} scenes={scenes} onClose={() => setSceneDraft(null)} onLibrary={() => {setSceneDraft(null);setLibraryTab("scenes");setDrawer(true);}} />}
       {new URLSearchParams(location.search).has("scene") && !initialScene && <div className="library-error" role="alert">{translate("장면 링크가 올바르지 않습니다. 기본 지도로 열었습니다.")}</div>}
-      {filming && mapHandle.current && <Filming map={mapHandle.current} scenes={scenes} folderId={filming} capture={captureScene} apply={applyFilmScene} onClose={async()=>{await filmRestore.current?.();}} />}
+      {filming && mapHandle.current && <Filming map={mapHandle.current} scenes={scenes} folderId={filming} capture={captureScene} apply={applyFilmScene} mapSettings={<>
+        <div className="film-segment" role="group" aria-label={translate('지도 시점')}>
+          <button aria-pressed={!terrain} onClick={()=>{setTerrain(false);mapHandle.current?.jumpTo({pitch:0});}}>2D</button>
+          <button aria-pressed={terrain} disabled={!cfg.terrain.view3d} onClick={()=>{setTerrain(true);mapHandle.current?.jumpTo({pitch:60});}}>3D</button>
+        </div>
+        <LayerSwitcher inline value={basemap} onChange={setBasemap} analysis={analysis} onAnalysis={setAnalysis} layers={activeLayers} onLayers={setLayers} region={cfg}/>
+      </>} onClose={async()=>{await filmRestore.current?.();}} />}
       {exportOpen && mapHandle.current && <MapExport map={mapHandle.current} onClose={() => setExportOpen(false)} />}
       {text(error && <div className="error">{translate("데이터를 불러오지 못했습니다: ")}{text(error)}</div>)}
     </div>

@@ -1,71 +1,55 @@
-// Local filming acceptance checks.
+// Current editor contract: local draft, direct entry, explicit apply, instant selection.
 import {launch} from './browser.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
 const b=await launch(),base=process.argv[2]??'http://127.0.0.1:8090';
 mkdirSync('.tmp/shots/filming',{recursive:true});
-const ready=p=>p.waitForSelector('.filming-ui[data-status=ready]',{timeout:60000});
-const bearing=p=>p.evaluate(()=>window.__map.getBearing());
-const cam=p=>p.evaluate(()=>{const m=window.__map;return [m.getCenter().lng,m.getCenter().lat,m.getZoom(),m.getBearing(),m.getPitch()]});
-try{
-for(const mobile of [false,true]){
- const ctx=await b.newContext({viewport:mobile?{width:390,height:844}:{width:1400,height:940}});
- const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.goto(base+'/?debug&lang='+ (mobile?'en':'ko'));await p.waitForFunction(()=>window.__map?.loaded(),null,{timeout:60000});
- await p.evaluate((mobile)=>{
-  const q=(view)=>'?'+new URLSearchParams({lang:mobile?'en':'ko',view,scene:JSON.stringify({v:1,region:'burgundy',basemap:'satellite',analysis:'none',layers:{grades:true,lieuxdits:true,soil:false,soilOpacity:.6,hydro:false,domaines:false}})});
-  localStorage.setItem('winegis.scenes.v1',JSON.stringify({v:2,folders:[{id:'film',name:'Film',film:{ratio:'9:16',countdown:true,shots:{a:{move:1,duration:3,unlimited:true,rotate:true,speed:30,direction:1},b:{move:1,duration:1,unlimited:false,rotate:false,speed:6,direction:1}}}}],saved:[{id:'a',name:'View A',query:q('4.955,47.18,13.4,350,0'),folderId:'film'},{id:'b',name:'View B',query:q('4.956,47.181,13.4,0,0'),folderId:'film'}],lastFolder:'film'}));
- },mobile);
- await p.reload();await p.waitForFunction(()=>window.__map?.loaded()&&window.__map.areTilesLoaded(),null,{timeout:60000});
- const original=await cam(p),originalPrefs=await p.evaluate(()=>[localStorage.getItem('winegis.basemap'),localStorage.getItem('winegis.language')]);
- const open=async()=>{
- const image=await p.locator('.export-ctrl').boundingBox(),film=await p.locator('.film-ctrl').boundingBox(),profile=await p.locator('.profile-ctrl').boundingBox();
- assert.ok(image&&film&&profile);assert.ok(image.y+image.height<=film.y&&film.y+film.height<=profile.y,'film shortcut sits between export and profile');
- assert.equal(await p.locator('.film-ctrl button').getAttribute('aria-label'),mobile?'Film scenes':'촬영하기');
- await p.locator('.film-ctrl button').click();assert.equal(await p.locator('.library-tabs button').nth(1).getAttribute('aria-pressed'),'true');await p.locator('.folder-open').filter({hasText:'Film'}).click();await p.locator('.folder-film').click();await ready(p);};
- await open();
- assert.equal(await p.locator('.film-transport .film-export').count(),0);
- assert.equal(await p.locator('.film-grip').count(),2);
- await p.getByRole('button',{name:mobile?'Free':'자유',exact:true}).click();
- await p.getByRole('spinbutton',{name:mobile?'Capture width':'촬영 영역 가로',exact:true}).fill('240');
- await p.getByRole('spinbutton',{name:mobile?'Capture height':'촬영 영역 세로',exact:true}).fill('180');
- assert.equal(Math.round((await p.locator('.film-crop').boundingBox()).width),240);
- assert.equal(Math.round((await p.locator('.film-crop').boundingBox()).height),180);
- await p.getByRole('button',{name:mobile?'Current view':'현재 화면',exact:true}).click();
- assert.equal(Math.round((await p.locator('.film-crop').boundingBox()).width),mobile?390:1400);
- await p.getByRole('button',{name:'9:16',exact:true}).click();
- await p.screenshot({path:'.tmp/shots/filming/editor-'+(mobile?'mobile-en':'desktop-ko')+'.png'});
- const crop=await p.locator('.film-crop').boundingBox(),canvas=await p.locator('.maplibregl-canvas').boundingBox();
- assert.ok(Math.abs(crop.width/crop.height-9/16)<.01);assert.equal(canvas.width,mobile?390:1400);
- const raw=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('winegis.scenes.v1')));
- // Edit -> persists; ready must still run countdown, not resume immediately.
- await p.locator('.film-panel input[type=range]').fill('29');
- assert.equal((await raw()).folders[0].film.shots.a.speed,29);
- await p.locator('.film-topbar button').filter({hasText:mobile?'Hide settings':'설정 닫기'}).click();
- assert.deepEqual(await p.locator('.film-crop').boundingBox(),crop);
- const start=await bearing(p);await p.locator('.film-play').click();assert.equal(await p.locator('.film-count').count(),0);
- await p.waitForSelector('.filming-ui[data-status=playing]');await p.waitForTimeout(1300);
- assert.ok(Math.abs(await bearing(p)-start)>20,'continuous rotation crosses 360');
- // Move mouse to reveal controls; user interaction with the map pauses rotation.
- await p.mouse.move(crop.x+crop.width/2,crop.y+crop.height/2);
- await p.mouse.down();await p.mouse.move(crop.x+crop.width/2+15,crop.y+crop.height/2+8,{steps:3});await p.mouse.up();
- await p.waitForSelector('.filming-ui[data-status=paused]');
- await p.waitForTimeout(300);const stopped=await bearing(p);await p.waitForTimeout(400);assert.ok(Math.abs(await bearing(p)-stopped)<.01);
- const storedBefore=(await raw()).saved[0].query;
- await p.locator('.film-message button').click();
- assert.notEqual((await raw()).saved[0].query,storedBefore);
- assert.equal((await raw()).saved[0].name,'View A');assert.equal((await raw()).folders[0].film.shots.a.speed,29);
- await p.screenshot({path:'.tmp/shots/filming/'+(mobile?'mobile-en':'desktop-ko')+'.png'});
- // Next scene transitions and finishes without closing the filming UI.
- await p.locator('.film-play').click();
- await p.locator('.film-transport button').filter({hasText:mobile?'Next scene':'다음 장면'}).click();
- await p.waitForSelector('.filming-ui[data-status=ended]',{timeout:60000});
- assert.equal(await p.locator('.filming-ui').count(),1);
- await p.locator('.film-play').click();await p.waitForSelector('.filming-ui[data-status=playing]',{timeout:60000});
- await p.locator('.film-topbar button').filter({hasText:mobile?'Exit':'종료'}).click();
- await p.waitForSelector('.filming-ui',{state:'detached',timeout:60000});
- const restored=await cam(p);original.forEach((v,i)=>assert.ok(Math.abs(v-restored[i])<.001,'restore camera '+i));
- assert.deepEqual(await p.evaluate(()=>[localStorage.getItem('winegis.basemap'),localStorage.getItem('winegis.language')]),originalPrefs);
- assert.deepEqual(errors,[]);await ctx.close();console.log('PASS filming crop, immediate preview, rotation, pause, overwrite, next/end, exit restoration',mobile?'mobile en':'desktop ko');
-}
-}finally{await b.close();}
+try {
+ for(const mobile of [false,true]) {
+  const p=await b.newPage({viewport:mobile?{width:390,height:844}:{width:1400,height:940}});
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.goto(base+'/?debug&lang='+ (mobile?'en':'ko'));
+  await p.waitForFunction(()=>window.__map?.loaded()&&window.__map.areTilesLoaded(),null,{timeout:60000});
+  const original=await p.evaluate(()=>({camera:[...window.__map.getCenter().toArray(),window.__map.getZoom(),window.__map.getPitch()],saved:localStorage.getItem('winegis.scenes.v1')}));
+  await p.locator('.film-ctrl button').click();
+  await p.waitForSelector('.filming-ui[data-status=ready]',{timeout:60000});
+  assert.equal(await p.locator('.film-scene-pick').count(),1);
+  assert.equal(await p.getByRole('checkbox',{name:mobile?'Show credits':'출처 표시',exact:true}).isChecked(),false);
+  await p.getByRole('button',{name:'3D',exact:true}).click();
+  await p.locator('.film-play').click();
+  await p.locator('.film-message').filter({hasText:mobile?'Apply the current':'먼저 현재 구도로 반영'}).waitFor();
+  assert.notEqual(await p.locator('.filming-ui').getAttribute('data-status'),'playing');
+  await p.locator('.film-export').click();
+  assert.equal(await p.evaluate(()=>window.__map.getPitch()),60);
+  assert.equal(await p.getByRole('button',{name:mobile?'Cancel recording':'영상 생성 취소',exact:true}).count(),0);
+  await p.locator('.film-dirty button').click();
+  await p.getByRole('button',{name:mobile?'Current view':'현재 화면',exact:true}).click();
+  const crop=await p.locator('.film-crop').boundingBox(),map=await p.locator('.maplibregl-canvas').boundingBox();
+  assert.ok(Math.abs(crop.width-map.width)<1&&Math.abs(crop.height-map.height)<1);
+  await p.locator('.film-strip-actions button').first().click();
+  await p.waitForSelector('.filming-ui[data-status=ready]',{timeout:60000});
+  await p.getByRole('spinbutton',{name:mobile?'Transition time':'장면 전환 시간',exact:true}).fill('0');
+  await p.locator('.film-scene-pick').first().click();
+  await p.waitForSelector('.filming-ui[data-status=ready]',{timeout:60000});
+  assert.equal(await p.evaluate(()=>window.__map.isMoving()),false);
+  await p.locator('.film-play').click();
+  await p.waitForSelector('.filming-ui[data-status=playing]');
+  await p.getByRole('button',{name:mobile?'Next scene':'다음 장면',exact:true}).click();
+  await p.waitForSelector('.filming-ui[data-status=ended]',{timeout:30000});
+  assert.equal(Number(await p.locator('progress').getAttribute('value')),10);
+  await p.locator('.film-topbar > button').click();
+  await p.locator('dialog[open]').waitFor();
+  await p.mouse.click(5,150);
+  assert.equal(await p.locator('dialog[open]').count(),0,'backdrop cancels exit');
+  assert.equal(await p.locator('.filming-ui').count(),1);
+  await p.screenshot({path:'.tmp/shots/filming/current-'+(mobile?'mobile-en':'desktop-ko')+'.png'});
+  await p.locator('.film-topbar > button').click();
+  await p.getByRole('button',{name:mobile?'Exit':'종료',exact:true}).click();
+  await p.locator('.filming-ui').waitFor({state:'detached',timeout:60000});
+  const restored=await p.evaluate(()=>({camera:[...window.__map.getCenter().toArray(),window.__map.getZoom(),window.__map.getPitch()],saved:localStorage.getItem('winegis.scenes.v1')}));
+  assert.equal(restored.saved,original.saved,'editor never mutates saved library');
+  original.camera.forEach((v,i)=>assert.ok(Math.abs(v-restored.camera[i])<.001));
+  assert.deepEqual(errors,[]);await p.close();
+  console.log('PASS direct entry, apply guard, screen crop, instant selection, skip progress, backdrop, restore',mobile);
+ }
+} finally {await b.close();}

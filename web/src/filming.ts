@@ -10,18 +10,25 @@ export function readFilm(value: unknown): FilmSettings {
   const shots: Record<string,ShotSettings> = {};
   if(s?.shots && typeof s.shots === 'object') for(const [id,v] of Object.entries(s.shots)) {
     if(!v || typeof v !== 'object') continue;
-    shots[id]={move:number(v.move,3,0,60),duration:number(v.duration,5,1,600),unlimited:v.unlimited===true,rotate:v.rotate===true,speed:number(v.speed,6,1,30),direction:v.direction===-1?-1:1};
+    shots[id]={move:number(v.move,3,0,60),duration:number(v.duration,5,0.1,600),unlimited:v.unlimited===true,rotate:v.rotate===true,speed:number(v.speed,6,1,30),direction:v.direction===-1?-1:1};
   }
   return {ratio:['free','screen','16:9','9:16','1:1'].includes(s?.ratio ?? '') ? s!.ratio! : '16:9',shots};
 }
 export function filmCrop(width: number,height: number,ratio: FilmRatio) {
   if(ratio==='screen')return {x:0,y:0,w:width,h:height};
-  const left=width>900?340:16, top=80;
-  const w=Math.max(120,width-left-16), h=Math.max(120,width>900?height-200:height*.36-24);
+  const inset=Math.min(24,width*.05,height*.05);
+  const w=width-inset*2, h=height-inset*2;
   const r=ratio==='free'?w/h:ratio==='16:9'?16/9:ratio==='9:16'?9/16:1;
   const c=fitCrop(w,h,r);
-  return {...c,x:c.x+left,y:c.y+top};
+  return {...c,x:c.x+inset,y:c.y+inset};
 }
 export function turnBearing(bearing: number,seconds: number,shot: ShotSettings) {
   return bearing + (shot.rotate ? shot.direction * shot.speed * seconds : 0);
+}
+
+export function shotStartTime(ids: string[], settings: FilmSettings, index: number) {
+  return ids.slice(0,index+1).reduce((sum,id,i)=>{
+    const shot=settings.shots[id]??DEFAULT_SHOT;
+    return sum+(i?shot.move:0)+(i<index?shot.duration:0);
+  },0);
 }

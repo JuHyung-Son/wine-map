@@ -30,3 +30,33 @@ it('keeps every export UI message in both language catalogs', async () => {
   }
   expect(count).toBeGreaterThan(10);
 });
+
+it('omits credits by default and when disabled, and draws them only when enabled', async () => {
+  const { vi } = await import('vitest');
+  const { drawExport } = await import('./mapExport');
+  const ctx = { drawImage:vi.fn(), measureText:()=>({width:10}), fillRect:vi.fn(), fillText:vi.fn(), font:'', fillStyle:'' };
+  const canvas = {width:0,height:0,getContext:()=>ctx};
+  vi.stubGlobal('document',{createElement:()=>canvas});
+  try {
+    const source = {} as HTMLCanvasElement, crop = {x:0,y:0,w:800,h:450};
+    expect(drawExport(source,crop,'Source','Note',false)).toBe(canvas);
+    expect(ctx.drawImage).toHaveBeenCalledOnce();
+    expect(ctx.fillRect).not.toHaveBeenCalled();
+    expect(ctx.fillText).not.toHaveBeenCalled();
+    drawExport(source,crop,'Source','Note');
+    expect(ctx.fillRect).not.toHaveBeenCalled();
+    expect(ctx.fillText).not.toHaveBeenCalled();
+    drawExport(source,crop,'Source','Note',true);
+    expect(ctx.fillRect).toHaveBeenCalledOnce();
+    expect(ctx.fillText).toHaveBeenCalledOnce();
+  } finally { vi.unstubAllGlobals(); }
+});
+
+it('reuses recording canvas without allocation or clearing its backing buffer', async () => {
+  const {vi}=await import('vitest'); const {drawExport}=await import('./mapExport');
+  const create=vi.fn(()=>{throw Error('unexpected allocation');});
+  const drawImage=vi.fn();
+  const out={get width(){return 800;},set width(_n:number){throw Error('buffer reset');},get height(){return 450;},set height(_n:number){throw Error('buffer reset');},getContext:()=>({drawImage})} as unknown as HTMLCanvasElement;
+  vi.stubGlobal('document',{createElement:create});
+  try{for(let i=0;i<120;i++)expect(drawExport({} as HTMLCanvasElement,{x:0,y:0,w:800,h:450},'','',false,out)).toBe(out);expect(drawImage).toHaveBeenCalledTimes(120);expect(create).not.toHaveBeenCalled();}finally{vi.unstubAllGlobals();}
+});

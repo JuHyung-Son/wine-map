@@ -32,8 +32,14 @@ try {
    assert.ok(style.width>=28 && style.height>=28,'resize hit area is preserved');
    assert.equal(style.line,'3px');assert.equal(style.color,'rgb(255, 255, 255)');
   }
-  assert.equal(await page.locator('.map-export input').count(),0,'no title input');
+  assert.equal(await page.locator('.map-export input[type=text]').count(),0,'no title input');
   assert.equal(await page.locator('.export-ratios [data-ratio="free"]').getAttribute('aria-pressed'),'true','free ratio is the default');
+  assert.equal(await page.locator('.export-credits input').isChecked(),false,'credits default off');
+  const withoutCredits=await page.locator('.export-preview canvas').evaluate(c=>c.toDataURL());
+  await page.locator('.export-credits input').check();
+  assert.notEqual(await page.locator('.export-preview canvas').evaluate(c=>c.toDataURL()),withoutCredits);
+  await page.locator('.export-credits input').uncheck();
+  assert.equal(await page.locator('.export-preview canvas').evaluate(c=>c.toDataURL()),withoutCredits);
   const choose=value=>page.locator(`.export-ratios button[data-ratio="${value}"]`).click();
   assert.equal(await page.locator('.export-ratios button').count(),5);
   assert.equal(await page.locator('.map-export select').count(),0);
@@ -45,6 +51,7 @@ try {
    const download=await downloadPromise;await download.saveAs(`${out}/${mobile?'mobile':'desktop'}-${lang}-${value.replace('.','_')}.png`);
    const bytes=readFileSync(await download.path());assert.equal(bytes.toString('ascii',1,4),'PNG');
    assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],dimensions);
+   assert.equal('data:image/png;base64,'+bytes.toString('base64'),await page.locator('.export-preview canvas').evaluate(c=>c.toDataURL()),'download matches credits-off preview exactly');
   }
   await choose('1');
   const handle=page.locator('.crop-handle.se');await handle.focus();await page.keyboard.press('Shift+ArrowLeft');

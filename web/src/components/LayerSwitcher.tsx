@@ -28,6 +28,7 @@ const LABEL: Record<Basemap, string> = { satellite: "위성", plan: "지도" };
 const ORDER: Basemap[] = ["satellite", "plan"];
 
 interface Props {
+  inline?: boolean;
   value: Basemap;
   onChange: (b: Basemap) => void;
   analysis: Analysis;
@@ -62,7 +63,7 @@ const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
  * Google-Maps-style layer tile: a click opens the layer card (basemap,
  * overlays, terrain analysis).
  */
-export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, onLayers, region }: Props) {
+export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, onLayers, region, inline = false }: Props) {
   useLocale();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -93,13 +94,13 @@ export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, o
   }, [open]);
 
   return (
-    <div className={`layers${open ? " open" : ""}`} ref={root}>
-      <button className="layer-tile" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="layer-card" aria-label={translate("레이어")} title={translate("레이어")}>
+    <div className={`layers${inline ? " layers-inline" : ""}${open ? " open" : ""}`} ref={root}>
+      {!inline && <button className="layer-tile" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="layer-card" aria-label={translate("레이어")} title={translate("레이어")}>
         <img key={other} src={thumbs[other]} alt="" width={68} height={68} onError={retryImg} />
         <span>{translate("레이어")}</span>
-      </button>
-      {text(open && (
-        <div className="layer-card" id="layer-card" role="dialog" aria-label={translate("레이어")}>
+      </button>}
+      {text((inline || open) && (
+        <div className="layer-card" id={inline ? undefined : "layer-card"} role={inline ? undefined : "dialog"} aria-label={translate("레이어")}>
           <h4>{translate("배경")}</h4>
           <div className="layer-group" role="radiogroup" aria-label={translate("배경 지도")}>
             {text(ORDER.map((b) => (
