@@ -1,0 +1,63 @@
+{
+  "producers": [
+    {
+      "id": "us-senses-wines",
+      "name": "Senses Wines",
+      "ko": "센시스 와인스",
+      "source": "https://www.senseswines.com/wines",
+      "wines": 15
+    },
+    {
+      "id": "us-shea-wine-cellars",
+      "name": "Shea Wine Cellars",
+      "ko": "셰이 와인 셀라",
+      "source": "https://www.sheawinecellars.com/trade/",
+      "wines": 9
+    },
+    {
+      "id": "us-bethel-heights-vineyard",
+      "name": "Bethel Heights Vineyard",
+      "ko": "베델 하이츠 빈야드",
+      "source": "https://www.bethelheights.com/wine-fact-sheets/",
+      "wines": 19
+    },
+    {
+      "id": "us-corison-winery",
+      "name": "Corison Winery",
+      "ko": "코리슨 와이너리",
+      "source": "https://www.corison.com/all-wines/",
+      "wines": 5
+    },
+    {
+      "id": "us-spottswoode-estate-vineyard-winery",
+      "name": "Spottswoode Estate Vineyard & Winery",
+      "ko": "스파츠우드",
+      "source": "https://spottswoode.com/spottswoode-wines/",
+      "wines": 6
+    }
+  ],
+  "new_vineyards": [
+    "named-charles-heintz-vineyard",
+    "named-kanzler-vineyard",
+    "named-silver-eagle-vineyard",
+    "named-el-diablo-vineyard",
+    "named-b-a-thieriot-vineyard",
+    "named-terra-de-promissio",
+    "named-perry-ranch",
+    "named-dutton-bodega-vineyard",
+    "named-bodega-thieriot-vineyard",
+    "named-hillcrest-vineyard",
+    "named-lewman-vineyard",
+    "named-kronos-vineyard",
+    "named-sunbasket-vineyard",
+    "named-spottswoode-marys-block",
+    "named-rossi-vineyard",
+    "named-spring-creek-vineyard"
+  ],
+  "limitations": [
+    "Catalogue includes historic bottlings; not a current availability list.",
+    "No new coordinates or boundaries. Vineyard links are grape-source relationships, not ownership.",
+    "Dutton Ranch is a multi-site blend; no single-vineyard link inferred.",
+    "Shea block wines link to Shea Vineyard; block geometries remain unverified."
+  ]
+}

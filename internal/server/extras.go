@@ -405,7 +405,8 @@ func latinScore(key, nq string) float64 {
 // rank a little below Burgundy climats of the same score, lieux-dits
 // lowest (several communes share names).
 func (s *Server) searchExtras(nq, fq string) []Result {
-	out := s.searchRhone(nq, fq)
+	out := append(s.searchRhone(nq, fq), s.searchAVA(nq, fq)...)
+	out = append(out, s.searchVineyards(nq, fq)...)
 	if s.ext.bx != nil {
 		for i := range s.ext.bx.Chateaux {
 			c := &s.ext.bx.Chateaux[i]

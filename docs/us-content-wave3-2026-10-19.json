@@ -1,0 +1,107 @@
+{
+  "producers": [
+    {
+      "id": "us-ken-wright-cellars",
+      "name": "Ken Wright Cellars",
+      "ko": "켄 라이트 셀라",
+      "wines": 22,
+      "sources": [
+        "https://kenwrightcellars.com/trade/"
+      ]
+    },
+    {
+      "id": "us-goodfellow-family-cellars",
+      "name": "Goodfellow Family Cellars",
+      "ko": "굿펠로 패밀리 셀라",
+      "wines": 6,
+      "sources": [
+        "https://www.oregonwine.org/wineries/goodfellow-family-cellars/",
+        "https://goodfellowfamilycellars.com/vintages/2024/8/13/2022"
+      ]
+    },
+    {
+      "id": "us-evening-land-seven-springs-estate-vineyard",
+      "name": "Evening Land – Seven Springs Estate Vineyard",
+      "ko": "이브닝 랜드",
+      "wines": 10,
+      "sources": [
+        "https://www.oregonwine.org/wineries/evening-land-seven-springs-estate-vineyard/",
+        "https://elvwines.com/collections/the-wines"
+      ]
+    },
+    {
+      "id": "us-domaine-drouhin-oregon",
+      "name": "Domaine Drouhin Oregon",
+      "ko": "도멘 드루앵 오리건",
+      "wines": 6,
+      "sources": [
+        "https://www.oregonwine.org/wineries/domaine-drouhin-oregon/",
+        "https://domainedrouhin.com/our-wines/"
+      ]
+    },
+    {
+      "id": "us-rochioli-vineyards-winery",
+      "name": "Rochioli Vineyards & Winery",
+      "ko": "로키올리",
+      "wines": 4,
+      "sources": [
+        "https://sonomawine.com/sonoma-county-wineries/",
+        "https://www.rochioliwinery.com/visit/"
+      ]
+    },
+    {
+      "id": "us-williams-selyem",
+      "name": "Williams Selyem",
+      "ko": "윌리엄스 셀리엄",
+      "wines": 5,
+      "sources": [
+        "https://sonomawine.com/sonoma-county-wineries/",
+        "https://www.williamsselyem.com/vineyards/williams-selyem-estate-vineyard/",
+        "https://www.williamsselyem.com/vineyards/lewis-macgregor-estate-vineyard/",
+        "https://www.williamsselyem.com/vineyards/drake-estate-vineyard/"
+      ]
+    },
+    {
+      "id": "us-soter-vineyards-mineral-springs-ranch",
+      "name": "Soter Vineyards – Mineral Springs Ranch",
+      "ko": "소터 빈야드",
+      "wines": 6,
+      "sources": [
+        "https://www.oregonwine.org/wineries/soter-vineyards-mineral-springs-ranch/",
+        "https://www.sotervineyards.com/soter-vineyards-assets/"
+      ]
+    }
+  ],
+  "new_vineyards": [
+    "named-abbott-claim-vineyard",
+    "named-bonnie-jean-vineyard",
+    "named-bryce-vineyard",
+    "named-canary-hill-vineyard",
+    "named-carter-vineyard",
+    "named-guadalupe-vineyard",
+    "named-hirschy-vineyard",
+    "named-latchkey-vineyard",
+    "named-mccrone-vineyard",
+    "named-savoya-vineyard",
+    "named-tanager-vineyard",
+    "named-tsai-vineyard",
+    "named-whistling-ridge-vineyard",
+    "named-williams-selyem-estate-vineyard",
+    "named-lewis-macgregor-estate-vineyard",
+    "named-drake-estate-vineyard",
+    "named-mineral-springs-ranch"
+  ],
+  "new_notes": [
+    "named-whistling-ridge-vineyard",
+    "named-temperance-hill-vineyard",
+    "named-fir-crest-vineyard",
+    "named-lewis-macgregor-estate-vineyard",
+    "named-drake-estate-vineyard",
+    "named-mineral-springs-ranch"
+  ],
+  "limitations": [
+    "Public catalogues include historical wines; availability and vintage-specific sourcing are not guaranteed.",
+    "No new coordinates, vineyard/block polygons or ownership assertions.",
+    "Ken Wright producer identity is confirmed by its own official trade page, not inferred from a tasting-room listing."
+  ]
+}

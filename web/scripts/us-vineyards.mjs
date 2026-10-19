@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import {launch} from './browser.mjs';
+const base=process.argv[2]??'http://127.0.0.1:18093';
+const browser=await launch(),p=await browser.newPage({viewport:{width:1440,height:1000}});
+let last;
+const errors=[];p.on('pageerror',e=>errors.push(e.message));
+try {
+ await p.goto(base+'/?debug&lang=ko');
+ for(const [region,label,count] of [['napa','나파 밸리',2063],['willamette','오리건 · 윌래밋 밸리',644]]) {
+  const data=await (await p.request.get(base+'/api/us-vineyards/'+region)).json();
+  const polygons=data.features.filter(f=>f.geometry.type!=='Point'),names=data.features.filter(f=>f.geometry.type==='Point').map(f=>f.properties.name);
+  assert.equal(polygons.length,count);
+  assert.equal(names.length,new Set(names).size);
+  assert.ok(data.provenance);
+  await p.getByRole('radio',{name:label,exact:true}).click();
+  await p.waitForFunction(()=>window.__map?.getLayer('vineyard-fill'));
+  const chosen=polygons.find(f=>f.properties.name)||polygons[0];
+  last=chosen;
+  const id=chosen.properties.id;
+  await p.evaluate(center=>window.__map.jumpTo({center,zoom:16,pitch:0}),chosen.properties.center);
+  await p.waitForFunction(id=>window.__map.queryRenderedFeatures({layers:['vineyard-fill']}).some(f=>f.properties.id===id),id);
+  const attribution=await p.locator('.maplibregl-ctrl-attrib').innerText();
+  assert.ok(attribution.includes(region==='napa'?'Napa County':'OpenStreetMap'));
+  const hit=await p.evaluate(id=>{
+   const m=window.__map;
+   for(let y=180;y<850;y+=10)for(let x=420;x<1200;x+=10)if(m.queryRenderedFeatures([x,y],{layers:['vineyard-fill']})[0]?.properties.id===id)return{x,y};
+  },id);
+  assert.ok(hit,'visible vineyard');
+  await p.mouse.click(hit.x,hit.y);
+  const panel=p.getByLabel('포도밭 구역 정보');await panel.waitFor();
+  await panel.getByRole('link',{name:'경계 데이터 내려받기'}).waitFor();
+  assert.ok((await panel.innerText()).includes(chosen.properties.source==='napa-county'?'소유 경계와 다를':'소유 경계가 아닙니다'));
+  await p.screenshot({path:'.tmp/shots/vineyard-'+region+'.png'});
+  await p.getByRole('button',{name:'English',exact:true}).click();
+  const en=p.getByLabel('Vineyard area details');
+  assert.doesNotMatch(await en.innerText(),/[가-힣]/);
+  await en.getByRole('button',{name:'Close',exact:true}).click();
+  await p.getByRole('button',{name:'한국어',exact:true}).click();
+  await p.locator('.terrain-ctrl button').click();
+  await p.waitForFunction(()=>window.__map.getTerrain()&&window.__map.getPitch()>40);
+  await p.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['vineyard-line']}).length>0);
+  await p.screenshot({path:'.tmp/shots/vineyard-'+region+'-3d.png'});
+  await p.locator('.terrain-ctrl button').click();
+  await p.getByRole('button',{name:'레이어',exact:true}).click();
+  await p.getByRole('radio',{name:'지도',exact:true}).click();
+  await p.waitForFunction(()=>window.__map.isStyleLoaded()&&window.__map.getStyle().sources.usgs.tiles[0].includes('USGSTopo'));
+  assert.equal(await p.evaluate(()=>window.__map.getPaintProperty('vineyard-line','line-color')),'#806020');
+  await p.getByLabel('AVA 구역',{exact:true}).uncheck();
+  assert.equal(await p.evaluate(()=>window.__map.getLayoutProperty('vineyard-line','visibility')),'none');
+  await p.getByLabel('AVA 구역',{exact:true}).check();
+  await p.getByRole('radio',{name:'위성',exact:true}).click();
+  await p.keyboard.press('Escape');
+ }
+ await p.setViewportSize({width:390,height:844});
+ await p.evaluate(center=>window.__map.jumpTo({center,zoom:16,pitch:0,bearing:0}),last.properties.center);
+ await p.waitForFunction(()=>window.__map.isStyleLoaded()&&!window.__map.isMoving()&&window.__map.queryRenderedFeatures([195,422],{layers:['vineyard-fill']}).length>0);
+ await p.mouse.click(195,422);
+ await p.getByLabel('포도밭 구역 정보').getByRole('link',{name:'경계 데이터 내려받기'}).waitFor();
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ await p.screenshot({path:'.tmp/shots/vineyard-mobile.png'});
+ assert.deepEqual(errors,[]);
+ console.log('PASS: Napa 2063 / Willamette 644 polygons, unique names, click/detail/provenance/download, KO/EN, 3D, basemap and toggle');
+} finally {await browser.close();}

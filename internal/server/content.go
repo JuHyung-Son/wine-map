@@ -56,6 +56,9 @@ func readContent(path string, v interface{}) (bool, error) {
 // a reference to an unknown place is an error, so a content edit cannot
 // point at nothing.
 func (s *Server) LoadContent(dir string) error {
+	if err := s.loadNamedVineyards(dir); err != nil {
+		return err
+	}
 	c := content{owners: map[string]*Owners{}}
 	var producers []Producer
 	if _, err := readContent(filepath.Join(dir, "producers.json"), &producers); err != nil {

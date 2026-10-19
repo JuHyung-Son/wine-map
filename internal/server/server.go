@@ -63,6 +63,7 @@ type Index struct {
 
 // Server holds the loaded data.
 type Server struct {
+	vineyards *vineyardData
 	index     Index
 	byID      map[string]*Entry
 	children  map[string][]string
@@ -90,6 +91,7 @@ type Server struct {
 	gzCache map[string]gzEntry
 
 	champagne *champagneData
+	ava       *avaData
 	ext       extras
 	content   content
 
@@ -154,6 +156,12 @@ func Open(dataDir, webDir string) (*Server, error) {
 	if err := s.loadExtras(dataDir); err != nil {
 		return nil, err
 	}
+	if err := s.loadUSVineyards(dataDir); err != nil {
+		return nil, err
+	}
+	if err := s.loadAVA(dataDir); err != nil {
+		return nil, err
+	}
 	return s, nil
 }
 
@@ -167,6 +175,8 @@ func (s *Server) Close() {
 // Handler returns the HTTP routes.
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/us-vineyards/{region}", s.handleUSVineyards)
+	mux.HandleFunc("GET /api/us-vineyard/{id}", s.handleUSVineyard)
 	mux.HandleFunc("GET /api/climats", s.handleIndex)
 	mux.HandleFunc("GET /api/climat/{id}", s.handleClimat)
 	mux.HandleFunc("GET /api/search", s.handleSearch)
@@ -177,6 +187,9 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/bordeaux", s.handleBordeaux)
 	mux.HandleFunc("GET /api/champagne", s.handleChampagne)
 	mux.HandleFunc("GET /api/champagne/{id}", s.handleChampagneCommune)
+	mux.HandleFunc("GET /tiles/ava-terrain/{region}/{z}/{x}/{y}", s.handleAVATerrain)
+	mux.HandleFunc("GET /api/avas", s.handleAVA)
+	mux.HandleFunc("GET /api/avas/geojson", s.handleAVAGeometry)
 	mux.HandleFunc("GET /api/rhone", s.handleRhone)
 	mux.HandleFunc("GET /api/rhone/{id}", s.handleRhoneDetail)
 	mux.HandleFunc("GET /api/producers", s.handleProducers)
