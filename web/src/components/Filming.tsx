@@ -40,7 +40,7 @@ export function Filming({map,scenes,folderId,apply,capture,onClose}:{
   const current=shots[active], shot=settings.shots[current?.id] ?? DEFAULT_SHOT;
   const [customCrop,setCustomCrop]=useState<Crop|null>(null),[cropOff,setCropOff]=useState(false);
   const [elapsed,setElapsed]=useState(0),[recording,setRecording]=useState(false),[dirty,setDirty]=useState(false);
-  const recorder=useRef<ReturnType<typeof recordFilm>|null>(null);
+  const recorder=useRef<Awaited<ReturnType<typeof recordFilm>>|null>(null);
   const drag=useRef<{x:number;y:number;crop:Crop;resize:boolean}|null>(null);
   const draggedScene=useRef<string|null>(null);
   const crop=cropOff?{x:0,y:0,w:size.w,h:size.h}:customCrop??filmCrop(size.w,size.h,settings.ratio);
@@ -73,9 +73,9 @@ export function Filming({map,scenes,folderId,apply,capture,onClose}:{
     r.phase='hold';r.playing=true;r.last=performance.now();setStatus('playing');setMessage('');
     const tick=(now:number)=>{
       if(!r.playing)return;
-      const dt=(now-r.last)/1000;r.last=now;setElapsed(v=>v+dt);
+      const dt=(now-r.last)/1000;r.last=now;
       const s=live.current.shots[r.index], config=live.current.settings.shots[s.id] ?? DEFAULT_SHOT;
-      const seconds=config.unlimited?dt:Math.min(dt,r.remaining);
+      const seconds=config.unlimited?dt:Math.min(dt,r.remaining);setElapsed(v=>v+seconds);
       if(config.rotate) map.setBearing(turnBearing(map.getBearing(),seconds,config));
       if(!config.unlimited)r.remaining=Math.max(0,r.remaining-dt);
       if(!config.unlimited && r.remaining===0) {
@@ -93,7 +93,7 @@ export function Filming({map,scenes,folderId,apply,capture,onClose}:{
     setStatus('playing');r.phase='move';r.remaining=seconds;r.last=performance.now();
     map.easeTo({...s.scene.camera,duration:seconds*1000,easing:t=>t,essential:true});
     const clock=(now:number)=>{
-      const dt=(now-r.last)/1000;r.remaining=Math.max(0,r.remaining-dt);r.last=now;if(playAfter)setElapsed(v=>v+dt);
+      const dt=Math.min(r.remaining,(now-r.last)/1000);r.remaining=Math.max(0,r.remaining-dt);r.last=now;if(playAfter)setElapsed(v=>v+dt);
       if(!signal.aborted)r.frame=requestAnimationFrame(clock);
     };
     r.frame=requestAnimationFrame(clock);
@@ -175,9 +175,10 @@ export function Filming({map,scenes,folderId,apply,capture,onClose}:{
     if(!await go(0))return;
     try{
       setElapsed(0);
-      recorder.current=recordFilm(map,crop,translate('참고용 경계 · 추정 경계 포함'),()=>fail(run.current.abort.signal));
+      setStatus('loading');
+      recorder.current=await recordFilm(map,crop,translate('참고용 경계 · 추정 경계 포함'),run.current.abort.signal,()=>fail(run.current.abort.signal));
       setRecording(true);hold();
-    }catch{setMessage(translate('이 브라우저에서 영상을 저장하지 못했습니다. 촬영 영역을 넓히거나 다른 브라우저에서 시도해 주세요.'));}
+    }catch{setStatus('ready');setMessage(translate('이 브라우저에서 영상을 저장하지 못했습니다. 촬영 영역을 넓히거나 다른 브라우저에서 시도해 주세요.'));}
   };
   const saveSettings=(next:FilmSettings)=>{
     pause();run.current.phase='hold';run.current.remaining=(next.shots[current.id]??DEFAULT_SHOT).duration;setSettings(next);setStatus('ready');
@@ -191,12 +192,12 @@ export function Filming({map,scenes,folderId,apply,capture,onClose}:{
   };
   const dropScene=(target:string)=>{
     const from=draggedScene.current;draggedScene.current=null;if(!from||from===target)return;
-    const ids=shots.map(s=>s.id);ids.splice(ids.indexOf(from),1);ids.splice(ids.indexOf(target),0,from);
+    const ids=shots.map(s=>s.id),targetIndex=ids.indexOf(target);ids.splice(ids.indexOf(from),1);ids.splice(targetIndex,0,from);
     pause();if(scenes.reorder(ids)){const index=ids.indexOf(current.id);run.current.index=index;setActive(index);}
   };
   const removeScene=()=>{
     pause();if(!confirm(translate('이 장면을 삭제할까요?')))return;
-    scenes.remove(current.id);run.current.index=0;setActive(0);setStatus('ready');
+    if(scenes.remove(current.id)){run.current.index=0;setActive(0);setStatus('ready');}else setMessage(translate('설정을 저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.'));
   };
   const overwrite=()=>{
     pause();

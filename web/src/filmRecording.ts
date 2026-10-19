@@ -1,14 +1,17 @@
 import type { Map as MLMap } from 'maplibre-gl';
-import { drawExport, mapCredits, type Crop } from './mapExport';
+import { captureMap, drawExport, mapCredits, type Crop } from './mapExport';
 
 // Capture in MapLibre's render callback, before WebGL clears the buffer.
-export function recordFilm(map: MLMap, crop: Crop, note: string, onError: () => void) {
+export async function recordFilm(map: MLMap, crop: Crop, note: string, signal: AbortSignal, onError: () => void) {
   const mimeType = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t));
   if (!mimeType) throw new Error('unsupported recorder');
   const source = map.getCanvas(), scale = source.width / source.clientWidth;
   const pixels = {x:crop.x*scale,y:crop.y*scale,w:Math.floor(crop.w*scale/2)*2,h:Math.floor(crop.h*scale/2)*2};
   const canvas = document.createElement('canvas');canvas.width=pixels.w;canvas.height=pixels.h;
   const ctx=canvas.getContext('2d')!;
+  const initial=drawExport(await captureMap(map,signal),pixels,mapCredits(map),note);
+  if(!initial||signal.aborted)throw new Error('capture');
+  ctx.drawImage(initial,0,0);
   const stream=canvas.captureStream(30),recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:8_000_000});
   const chunks:BlobPart[]=[];let discard=false,closed=false;
   const draw=()=>{
