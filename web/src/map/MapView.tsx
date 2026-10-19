@@ -1,3 +1,4 @@
+import { track } from "../analytics";
 import type { Camera } from "../library";
 import type { ParcelViewport } from "../champagne";
 import type { ChampagneMapData } from "./champagneLayers";
@@ -209,6 +210,13 @@ export function MapView(props: Props) {
       canvasContextAttributes: { antialias: true },
       fadeDuration: 250,
       attributionControl: false,
+    });
+    const seenErrors = new Set<string>();
+    map.on("error", (event) => {
+      const resource = "sourceId" in event ? "source" : "map";
+      if (seenErrors.has(resource)) return;
+      seenErrors.add(resource);
+      track("map_load_error", { error_code: "map_resource_error", resource_type: resource });
     });
     mapRef.current = map;
     state.current.onReady(map);

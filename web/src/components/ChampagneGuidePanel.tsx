@@ -1,3 +1,4 @@
+import { track } from "../analytics";
 import {useLocale,translate} from "../locale";
 import {districts,communeDistrict,communeMembership,districtMembershipSource,villages,communeName,classificationSource} from "../champagneGuide";
 import type {ChampagneIndex} from "../champagne";
@@ -25,6 +26,6 @@ export function ChampagneGuidePanel({kind,id,index,onCommune,onPickWine,onPickPr
   {parent&&<section className="place-sec"><h3>{ko?parent.ko:parent.name}</h3><p>{ko?parent.summary_ko:parent.summary_en}</p><a href={parent.source} target="_blank" rel="noopener noreferrer">{translate("지역 설명 출처")}</a> · <a href={communeMembership(id)?.source} target="_blank" rel="noopener noreferrer">{translate("지역 분류 참고")}</a></section>}
   {kind==="commune"&&<PlaceWinesSection place={`commune:${id}`} title={translate("이 마을의 뀌베")} onPickWine={onPickWine} onPickProducer={onPickProducer}/>}
   {village?.designation&&<section className="place-sec"><h3>{village.designation}</h3><p>{translate("마을의 명칭입니다. 선택한 필지나 와인의 자격을 자동으로 판정하지 않습니다.")}</p></section>}
-  <section className="place-sec"><details><summary>{translate("등급과 지도 읽기")}</summary><p>{translate("그랑 크뤼·프르미에 크뤼는 역사적 마을 명칭이며, 지적 경계나 리외디 자체의 등급이 아닙니다. 지역 구분은 탐색용이며 법적 AOC 경계를 뜻하지 않습니다.")}</p><a href={classificationSource} target="_blank" rel="noopener noreferrer">Comité Champagne</a></details></section>
+  <section className="place-sec"><details onToggle={e => { if (e.currentTarget.open) track("content_section_open", { section: "classification" }); }}><summary>{translate("등급과 지도 읽기")}</summary><p>{translate("그랑 크뤼·프르미에 크뤼는 역사적 마을 명칭이며, 지적 경계나 리외디 자체의 등급이 아닙니다. 지역 구분은 탐색용이며 법적 AOC 경계를 뜻하지 않습니다.")}</p><a href={classificationSource} target="_blank" rel="noopener noreferrer">Comité Champagne</a></details></section>
  </PanelShell>;
 }

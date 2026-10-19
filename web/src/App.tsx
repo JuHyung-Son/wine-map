@@ -13,7 +13,7 @@ import { RhonePanel } from "./components/RhonePanel";
 import { RHONE_CATEGORIES } from "./rhone";
 import type { Feature, FeatureCollection } from "geojson";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { track } from "./analytics";
+import { track, setAnalyticsRegion } from "./analytics";
 import { api, type Bordeaux, type RhoneIndex, type Entry, type Geology, type HistoryEvent, type Index, type LieuDitDetail, type Place, type ProducerBrief, type WineDetail, type Profile, type TourStop } from "./api";
 import { BxPanel, ChateauPanel, LieuDitPanel } from "./components/ExtraPanel";
 import { HistoryBar, PlaceWinesSection, ProducerPanel, TourCard, VillagePanel, WinePanel } from "./components/ContentPanel";
@@ -174,12 +174,24 @@ export function App() {
     if (layers.soil && !geology) api.geology().then(setGeology).catch(() => {});
   }, [layers.soil, geology]);
 
+  const entryPoint = useRef("navigation");
+  useEffect(() => { setAnalyticsRegion(region); }, [region]);
+  // Selection events describe opening a panel, not proof that its content was read.
+  // Unknown object regions stay unknown; selected_region is a separate UI state.
   // usage events (analytics.ts; no-op unless GA is on)
   useEffect(() => {
-    if (selectedId) track("select_climat", { climat_id: selectedId });
+    if (selectedId) {
+      track("select_climat", { climat_id: selectedId, region: CLIMAT_REGION, entry_point: entryPoint.current });
+      entryPoint.current = "navigation";
+    }
   }, [selectedId]);
   useEffect(() => {
-    if (feat) track("select_feature", { feature_kind: feat.kind, feature_id: feat.id });
+    if (feat) {
+      const objectRegion = feat.kind === "producer" ? producers.find(p => p.id === feat.id)?.region
+        : feat.kind === "wine" ? undefined : regionOf(feat.kind);
+      track("select_feature", { feature_kind: feat.kind, feature_id: feat.id, region: objectRegion ?? "unknown", entry_point: entryPoint.current });
+      entryPoint.current = "navigation";
+    }
   }, [feat]);
   const firstRegion = useRef(true);
   useEffect(() => {
@@ -193,7 +205,7 @@ export function App() {
     if (analysis !== "none") track("analysis_layer", { analysis });
   }, [analysis]);
   useEffect(() => {
-    if (story) track("story_open", { story });
+    if (story) { track("story_open", { story }); track("content_section_open", { section: story }); }
   }, [story]);
   useEffect(() => {
     if (line) track("profile_draw");
@@ -463,6 +475,7 @@ export function App() {
     if (["bx", "chateau"].includes(shared.item.kind) && !bx) return;
     if (shared.item.kind === "producer" && !producers.length) return;
     sharedOpened.current = true;
+    entryPoint.current = "shared_link";
     void openItem(shared.item, !shared.camera);
   }, [shared, index, bx, producers, openItem]);
 
@@ -668,6 +681,7 @@ export function App() {
         names={names}
         geolLegend={geolLegend}
         onPickFeature={(k, id) => {
+          entryPoint.current = "map";
           if(k==="commune") selectCommune(id);
           else if(k==="district") {setRegion(regionOf(k)!);clearExtra();setFeat({kind:k,id});setCollapsed(false);const box=districtBox(id);if(box)fly(box);}
           else openFeature(k,id);
@@ -675,6 +689,7 @@ export function App() {
         profile={profileFC}
         drawing={drawing}
         onSelect={(id) => {
+          entryPoint.current = "map";
           if (id) {
             clearExtra();
             setRegion(CLIMAT_REGION);
@@ -694,8 +709,8 @@ export function App() {
       <div className="top-left">
         <SearchBox
           current={selected?.name ?? extraName}
-          onPickId={pickId}
-          onPickExtra={pickExtra}
+          onPickId={(id) => { entryPoint.current = "search"; pickId(id); }}
+          onPickExtra={(p) => { entryPoint.current = "search"; pickExtra(p); }}
           onMenu={() => setDrawer(true)}
           onClear={() => {
             setSelectedId(null);

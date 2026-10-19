@@ -282,7 +282,7 @@ function Privacy() {
           </tr>
           <tr>
             <td>{translate("방문 통계 (Google Analytics)")}</td>
-            <td>{translate("방문 페이지, 유입 경로, 브라우저·기기 종류, 대략적인 지역(국가·도시), 사이트 안의 동작(검색어, 고른 밭·샤토, 켠 레이어, 안내 진행), 화면 오류 메시지, 쿠키 식별자")}</td>
+            <td>{translate("방문 페이지, 유입 경로, 브라우저·기기 종류, 대략적인 지역(국가·도시), 화면 언어, 선택한 산지, 사이트 안의 동작(검색 결과 수·선택 순위, 고른 지도 요소와 진입 경로, 켠 레이어, 콘텐츠 열기, 안내 진행, 문의 전송 성공·실패), 분류된 오류 코드, 쿠키 식별자. 검색어 원문, 오류 메시지 원문, 문의 내용·이메일은 통계로 보내지 않습니다.")}</td>
             <td>{translate("방문자 수와 많이 쓰는 기능 파악, 오류 수정")}</td>
             <td>{translate("Google Analytics 보관 기간 설정에 따름(최대 14개월)")}</td>
           </tr>
@@ -338,6 +338,7 @@ function Contact() {
       track("contact_sent", { kind });
       setState({ sending: false, done: true, error: null });
     } catch (err) {
+      track("contact_error", { kind, error_code: "submission_failed" });
       setState({ sending: false, done: false, error: (err as Error).message });
     }
   };
