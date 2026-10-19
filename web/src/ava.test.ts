@@ -23,34 +23,26 @@ it('translates AVA controls and elevation summaries',()=>{
 });
 
 import { avaLayers } from './map/style';
-it('separates overall and local AVA labels, colors and zoom ranges',()=>{
- for(const id of ['napa','willamette'] as const) {
+it('paints each dissolved region once and keeps original AVAs as hit targets',()=>{
+ for(const id of ['napa','willamette','sonoma'] as const){
   const layers=avaLayers(REGIONS[id],true,['ava-9-134']);
   const parent=layers.find(l=>l.id==='ava-parent-label')!;
   const local=layers.find(l=>l.id==='ava-label')!;
-  expect(JSON.stringify(parent)).toContain(REGIONS[id].parentAVA);
-  expect(parent.maxzoom).toBe(12.5);
-  expect("source" in parent && parent.source).toBe("ava-region-label");
-  expect("source" in local && local.source).toBe("ava-region-label");
-  expect(local.minzoom).toBe(10);
-  expect(JSON.stringify(parent.paint)).toContain('11.5,1,12.5,0');
-  expect(JSON.stringify(local.paint)).toContain('10,0,10.5,1');
-  expect(JSON.stringify(local)).toContain('["!",["in"');
-  const fill=layers.find(l=>l.id==='ava-fill')!;
-  expect(JSON.stringify(fill.paint)).toContain('"#ffc857","#55e6ff"');
-  expect(JSON.stringify(fill.paint)).toContain('10.5,["case"');
-  expect(avaLayers(REGIONS[id],false,[]).filter(l=>['ava-fill','ava-outline-casing','ava-outline','ava-parent-label','ava-label'].includes(l.id)).every(l=>l.layout?.visibility==='none')).toBe(true);
+  expect('filter' in parent && parent.filter).toEqual(['boolean',['get','broad'],false]);
+  expect(parent.maxzoom).toBe(10.5);expect(local.minzoom).toBe(8);
+  expect(layers.find(l=>l.id==='ava-fill')?.paint).toEqual({'fill-opacity':0});
+  const fill=layers.find(l=>l.id==='ava-region-fill')?.paint;
+  expect(fill).toMatchObject({'fill-color':['match',['get','region'],'napa','#c66b4d','sonoma','#d78b4d','willamette','#ae7957','#888888']});
+  expect(fill).toMatchObject({'fill-opacity':['interpolate',['linear'],['zoom'],7,.42,9,.42,13,.25,17,.1]});
+  expect(layers.find(l=>l.id==='ava-selected-fill')?.paint).toMatchObject({'fill-opacity':0.14});
+  expect(avaLayers(REGIONS[id],false,[]).every(l=>l.layout?.visibility==='none')).toBe(true);
  }
- setLocale('en');
- expect(translate('전체 AVA')).toBe('Overall AVA');
- expect(translate('하위·중첩 AVA')).not.toMatch(/[가-힣]/);
 });
-it('uses dark outlines and a light halo on the light basemap',()=>{
+it('uses readable ink on the light basemap and no white hover outline',()=>{
  const layers=avaLayers(REGIONS.napa,true,[],'plan');
- const outline=layers.find(l=>l.id==='ava-outline')!;
- const label=layers.find(l=>l.id==='ava-label')!;
- expect(JSON.stringify(outline.paint)).toContain('"#986000","#006d88"');
- expect(JSON.stringify(label.paint)).toContain('"text-halo-color":"#fff"');
+ expect(JSON.stringify(layers.find(l=>l.id==='ava-outline')?.paint)).toContain('["get","region"]');
+ expect(JSON.stringify(layers.find(l=>l.id==='ava-label')?.paint)).toContain('"text-halo-color":"#fffdf9"');
+ expect(layers.find(l=>l.id==='ava-hover')?.paint).toMatchObject({'line-width':1.6});
 });
 
 import { vineyardLayers } from './map/style';
@@ -65,5 +57,5 @@ it('keeps fine vineyard outlines thin and uses point-only names',()=>{
 
 it("does not hide AVAs when navigating from another region",()=>{
  expect(avaLayers(REGIONS.burgundy,true,[])).toEqual(avaLayers(REGIONS.napa,true,[]));
- for(const layer of avaLayers(REGIONS.napa,true,[]).filter(l=>l.type==="fill" || ["ava-outline","ava-outline-casing"].includes(l.id))) expect("filter" in layer ? layer.filter : undefined).toBeUndefined();
+ for(const layer of avaLayers(REGIONS.napa,true,[]).filter(l=>["ava-fill","ava-outline","ava-outline-casing"].includes(l.id))) expect("filter" in layer ? layer.filter : undefined).toBeUndefined();
 });

@@ -178,6 +178,7 @@ func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/version", s.handleVersion)
 	mux.HandleFunc("GET /api/us-vineyards/{region}", s.handleUSVineyards)
+	mux.HandleFunc("GET /api/us-vineyards", s.handleUSVineyardViewport)
 	mux.HandleFunc("GET /api/us-vineyard/{id}", s.handleUSVineyard)
 	mux.HandleFunc("GET /api/climats", s.handleIndex)
 	mux.HandleFunc("GET /api/climat/{id}", s.handleClimat)

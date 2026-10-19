@@ -8,20 +8,51 @@ it('keeps fine AOC boundaries visible with the same opacity and their own hues',
   const layers=areaLayers(sat,DEFAULT_LAYERS);
   const rh=layers.find(l=>l.id==='rh-outline')!;
   const bx=layers.find(l=>l.id==='bx-outline')!;
-  expect(rh.paint).toMatchObject({'line-opacity':['interpolate',['linear'],['zoom'],8,.65,11,.85,13,.95]});
+  expect(rh.paint).toMatchObject({'line-opacity':.85,'line-width':['interpolate',['linear'],['zoom'],7,.45,11,1,14,1.25]});
   expect(bx.paint).toMatchObject({'line-opacity':['interpolate',['linear'],['zoom'],8,.65,11,.85,13,.95]});
-  expect(JSON.stringify(rh.paint)).toContain(sat?'#ffffff':'#803247');
+  expect(JSON.stringify(rh.paint)).toContain('"c"');
+  if(sat)expect(JSON.stringify(rh.paint)).toContain('#fff2d9');
   expect(areaLayers(sat,{...DEFAULT_LAYERS,grades:false}).filter(l=>['rh-outline','bx-outline'].includes(l.id)).every(l=>l.layout?.visibility==='none')).toBe(true);
  }
 });
 it('separates broad commune boundaries from fine cadastral boundaries on both basemaps',()=>{
  for(const sat of [true,false]) {
   const layers=champagneLayers(true,[],sat);
-  expect(layers.find(l=>l.id==='cp-commune-outline')?.paint).toMatchObject({'line-width':['interpolate',['linear'],['zoom'],8,.9,12,2]});
+  expect(layers.find(l=>l.id==='cp-commune-outline')?.paint).toMatchObject({'line-width':['interpolate',['linear'],['zoom'],8,.9,12,1.5]});
   expect(layers.find(l=>l.id==='cp-parcel-line')?.paint).toMatchObject({'line-width':['interpolate',['linear'],['zoom'],12,.5,17,1.6]});
   expect(layers.find(l=>l.id==='cp-commune-outline-casing')?.paint).toMatchObject({'line-color':sat?'#17232b':'#fff'});
   expect(champagneLayers(false,[],sat).every(l=>l.layout?.visibility==='none')).toBe(true);
  }
- // Approved large AVA stroke widths must not be reduced to parcel widths.
- expect(JSON.stringify(avaLayers(REGIONS.napa,true,[]).find(l=>l.id==='ava-outline')?.paint)).toContain(',3,2]');
+ // Preserve the original AVA stroke widths.
+ expect(JSON.stringify(avaLayers(REGIONS.napa,true,[]).find(l=>l.id==='ava-outline')?.paint)).toContain('["+",0.6,["match",["get","region"],"willamette",0.45,0]]');
+});
+
+import { extraLabelLayers } from './extraLayers';
+it('preserves the current Rhône bilingual lettering while recolouring the map',()=>{
+ const label=extraLabelLayers(true,DEFAULT_LAYERS).find(l=>l.id==='rh-label');
+ expect(label?.layout).toMatchObject({
+  'text-field':['format',['upcase',['get','n']],{},'\n',{},['get','ko'],{'font-scale':.85}],
+  'text-font':['literal',['Source Sans Pro Semibold']],
+  'text-size':['interpolate',['linear'],['zoom'],8,10,13,13],
+  'text-letter-spacing':.06,
+ });
+ expect(label?.paint).toMatchObject({'text-color':'#f0e4ff','text-halo-width':1.6});
+});
+
+it('only overrides Oregon satellite boundary colour, preserving the original casing',()=>{
+ const layers=avaLayers(REGIONS.napa,true,[]);
+ const paint=layers.find(l=>l.id==='ava-outline')!.paint!;
+ expect(paint).toHaveProperty('line-color',['match',['get','region'],'willamette','#ead5be',expect.any(Array)]);
+ expect(layers.find(l=>l.id==='ava-outline-casing')?.paint).toMatchObject({'line-color':'#26362f','line-width':['case',['boolean',['get','broad'],false],2.8,2],'line-opacity':.35});
+ expect(REGIONS.napa.avaBoundaryColor).toBeUndefined();
+ expect(REGIONS.sonoma.avaBoundaryColor).toBeUndefined();
+ expect(JSON.stringify(avaLayers(REGIONS.willamette,true,[],'plan'))).not.toContain('#ead5be');
+});
+
+it('adds only a small Oregon internal stroke boost, not a heavier casing',()=>{
+ expect(REGIONS.willamette.avaBoundaryWidthBoost).toBe(.45);
+ expect(REGIONS.napa.avaBoundaryWidthBoost).toBeUndefined();
+ expect(REGIONS.sonoma.avaBoundaryWidthBoost).toBeUndefined();
+ const plan=avaLayers(REGIONS.willamette,true,[],'plan').find(l=>l.id==='ava-outline')!;
+ expect(JSON.stringify(plan.paint)).not.toContain('0.45');
 });

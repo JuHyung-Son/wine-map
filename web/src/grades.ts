@@ -1,3 +1,4 @@
+import { BURGUNDY_PALETTE } from "./map/cartography";
 import type { Grade } from "./api";
 
 export const GRADES: Grade[] = ["grand", "premier", "village", "regional"];
@@ -11,10 +12,10 @@ export const gradeLabel: Record<Grade, string> = {
 
 /** Map colours: a wine palette from pale straw to deep burgundy. */
 export const gradeColor: Record<Grade, string> = {
-  regional: "#d9c89e",
-  village: "#e2a64f",
-  premier: "#c4523e",
-  grand: "#7a1631",
+  regional: BURGUNDY_PALETTE.straw,
+  village: BURGUNDY_PALETTE.ochre,
+  premier: BURGUNDY_PALETTE.clay,
+  grand: BURGUNDY_PALETTE.wine,
 };
 
 export const gradeIndex: Record<Grade, number> = {

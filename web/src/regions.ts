@@ -27,6 +27,8 @@ export interface LegendRow {
   note?: string;
 }
 
+const AVA_COLORS = {napa: "#c66b4d", sonoma: "#d78b4d", willamette: "#ae7957"};
+
 export interface RegionConfig {
   id: RegionId;
   name: string;
@@ -50,9 +52,10 @@ export interface RegionConfig {
   elevation?: {tiles:string; bounds:BBox};
   appellationLabel?: "AVA";
   parentAVA?: string;
-  vineyardData?: boolean;
-  vineyardAttribution?: string;
-  avaLabels?: { id: string; name: string; center: [number, number] }[];
+  avaColor?: string;
+  avaBoundaryColor?: string;
+  avaBoundaryWidthBoost?: number;
+  avaLabels?: { id: string; name: string; broad: boolean; within: string[]; center: [number, number] }[];
   parcelExplorer?: boolean;
   /** map features that live in this region (opening one switches to it);
    * producers and wines carry their region in their data */
@@ -141,28 +144,30 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain: { view3d: true, dem: true, analysis: true, profile: true },
   },
   napa: {
+    avaColor: AVA_COLORS.napa,
     legendLayers: ["ava-fill", "ava-outline"],
-    vineyardAttribution:'<a href="https://gis.napacounty.gov/">Napa County · registered agricultural fields</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a> · <a href="/api/us-vineyards/napa">GeoJSON</a>',
     id: "napa", parentAVA: "ava-9-23", name: "나파 밸리", box: [-122.8,38.1,-122.05,38.8],
-    areaLabel: "AVA 구역", areaLegend: {name:"AVA",title:"AVA 구역",items:[["#ffc857","전체 AVA"],["#55e6ff","하위·중첩 AVA"]],note:"색상은 품질 등급을 뜻하지 않습니다."},
+    areaLabel: "AVA 구역", areaLegend: {name:"AVA",title:"AVA 구역",items:[[AVA_COLORS.napa,"나파 밸리"]],note:"색상은 품질 등급을 뜻하지 않습니다."},
     appellationKind:"ava", appellationLabel:"AVA", basemapProvider:"usgs",
     overlays:[], chips:["appellations"], features:[],
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   sonoma: {
+    avaColor: AVA_COLORS.sonoma,
     legendLayers: ["ava-fill", "ava-outline"],
-    vineyardAttribution:'<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a> · <a href="/api/us-vineyards/sonoma">GeoJSON</a>',
     id: "sonoma", name: "소노마", box: [-123.6,38.05,-122.3,38.95],
-    areaLabel: "AVA 구역", areaLegend: {name:"AVA",title:"AVA 구역",items:[["#55e6ff","AVA 구역"]],note:"색상은 품질 등급을 뜻하지 않습니다."},
+    areaLabel: "AVA 구역", areaLegend: {name:"AVA",title:"AVA 구역",items:[[AVA_COLORS.sonoma,"소노마"]],note:"색상은 품질 등급을 뜻하지 않습니다."},
     appellationKind:"ava", appellationLabel:"AVA", basemapProvider:"usgs",
     overlays:[], chips:["appellations"], features:[],
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   willamette: {
+    avaColor: AVA_COLORS.willamette,
+    avaBoundaryColor: "#ead5be",
+    avaBoundaryWidthBoost: 0.45,
     legendLayers: ["ava-fill", "ava-outline"],
-    vineyardAttribution:'<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a> · <a href="/api/us-vineyards/willamette">GeoJSON</a>',
     id: "willamette", parentAVA: "ava-9-90", name: "오리건 · 윌래밋 밸리", box: [-123.8,43.5,-122.05,45.85],
-    areaLabel: "AVA 구역", areaLegend: {name:"AVA",title:"AVA 구역",items:[["#ffc857","전체 AVA"],["#55e6ff","하위·중첩 AVA"]],note:"색상은 품질 등급을 뜻하지 않습니다."},
+    areaLabel: "AVA 구역", areaLegend: {name:"AVA",title:"AVA 구역",items:[[AVA_COLORS.willamette,"오리건 · 윌래밋 밸리"]],note:"색상은 품질 등급을 뜻하지 않습니다."},
     appellationKind:"ava", appellationLabel:"AVA", basemapProvider:"usgs",
     overlays:[], chips:["appellations"], features:[],
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
@@ -170,6 +175,8 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
 };
 
 export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, REGIONS.napa, REGIONS.sonoma, REGIONS.willamette];
+
+export const AVA_REGIONS = REGION_LIST.filter(r => r.appellationKind === "ava");
 
 /** Region of the climat index (INAO Burgundy climats, tour, history, villages). */
 export const CLIMAT_REGION: RegionId = "burgundy";

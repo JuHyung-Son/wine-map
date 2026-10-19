@@ -4,22 +4,40 @@ import {setLocale,translate} from '../locale';
 afterEach(()=>setLocale('ko'));
 it('does not use the navigation region or show empty legends',()=>{
  expect(visibleLegendRows(EMPTY_LEGEND,'satellite',{})).toEqual([]);
- const rows=visibleLegendRows({layers:['ava-outline'],parentAVA:true,childAVA:true},'plan',{});
+ const rows=visibleLegendRows({layers:['ava-outline'],avaRegions:['napa','sonoma']},'plan',{});
  expect(rows.map(r=>r.name)).toEqual(['AVA']);
- expect(rows[0].items).toEqual([['#986000','전체 AVA'],['#006d88','하위·중첩 AVA']]);
+ expect(rows[0].items).toEqual([['#c66b4d','나파 밸리'],['#d78b4d','소노마']]);
 });
 it('shows visible French overlays together but no unrelated or hidden legend',()=>{
- const rows=visibleLegendRows({layers:['cp-commune-outline','aoc-outline'],parentAVA:false,childAVA:false},'satellite',{});
+ const rows=visibleLegendRows({layers:['cp-commune-outline','aoc-outline'],avaRegions:[]},'satellite',{});
  expect(rows.map(r=>r.name)).toEqual(['등급','경계 종류']);
  expect(rows.some(r=>r.name==='샤토 등급')).toBe(false);
 });
 it('shows only the visible point/soil/vineyard legends with localized wording',()=>{
- const rows=visibleLegendRows({layers:['chateau-dot','geol-fill','vineyard-line'],parentAVA:false,childAVA:false},'satellite',{});
+ const rows=visibleLegendRows({layers:['chateau-dot','geol-fill','vineyard-line'],avaRegions:[]},'satellite',{});
  expect(rows.map(r=>r.name)).toEqual(['샤토 등급','포도밭','토양']);
  setLocale('en');
  for(const row of rows){for(const t of [row.name,row.title,...row.items.map(x=>x[1]),...(row.note?[row.note]:[])])expect(translate(t)).not.toMatch(/[가-힣]/);}
 });
 it('only shows active raster analysis and suppresses its grade legend',()=>{
- const rows=visibleLegendRows({layers:['aoc-fill','analysis-slope'],parentAVA:false,childAVA:false},'satellite',{slope:[['red','2–5°']]});
+ const rows=visibleLegendRows({layers:['aoc-fill','analysis-slope'],avaRegions:[]},'satellite',{slope:[['red','2–5°']]});
  expect(rows.map(r=>r.name)).toEqual(['경사']);
+});
+
+it('only includes regions present in visible AVA features',()=>{
+ expect(visibleLegendRows({layers:['ava-fill'],avaRegions:['willamette']},'satellite',{})[0].items).toEqual([['#ae7957','오리건 · 윌래밋 밸리']]);
+ setLocale('en');
+ const rows=visibleLegendRows({layers:['ava-fill'],avaRegions:['napa','sonoma','willamette']},'satellite',{});
+ for(const row of rows)for(const message of [...row.items.map(i=>i[1]),row.note!])expect(translate(message)).not.toMatch(/[가-힣]/);
+});
+
+import { readVisibleLegend } from './legend';
+import type { Map as MLMap } from 'maplibre-gl';
+it('reads region colours from visible features rather than broad/local AVA status',()=>{
+ const map={
+  getLayer:(id:string)=>id==='ava-fill'?{}:undefined,
+  getStyle:()=>({sources:{}}),
+  queryRenderedFeatures:()=>['sonoma','napa','sonoma'].map(region=>({layer:{id:'ava-fill'},properties:{region,broad:false}})),
+ } as unknown as MLMap;
+ expect(readVisibleLegend(map)).toEqual({layers:['ava-fill'],avaRegions:['napa','sonoma']});
 });

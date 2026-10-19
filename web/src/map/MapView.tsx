@@ -1,3 +1,5 @@
+import {bindVineyardViewport} from "./vineyardViewport";
+import {specificAVAs} from "./avaSelection";
 import {readVisibleLegend, type VisibleLegend} from "./legend";
 import { track } from "../analytics";
 import type { Camera } from "../library";
@@ -185,6 +187,9 @@ export function MapView(props: Props) {
   state.current = props;
   const terrainCtl = useRef<TerrainControl | null>(null);
   const profileCtl = useRef<ProfileControl | null>(null);
+  const avaCoverage = useRef<FeatureCollection | null>(null);
+  const [avaFillError, setAVAFillError] = useState(false);
+  const [vineyardError,setVineyardError] = useState(false);
   const [canopyStatus, setCanopyStatus] = useState<"loading" | "ready" | "error">("loading");
 
   const overlays = (): Overlays => ({
@@ -297,6 +302,7 @@ export function MapView(props: Props) {
 
 
     const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 14, className: "hover-popup" });
+    const avaChoice = new maplibregl.Popup({closeButton:true,closeOnClick:true,offset:12,className:"ava-choice",maxWidth:"280px"});
     let hovered: string | null = null;
     let hoverFill: string | null = null;
 
@@ -369,7 +375,7 @@ export function MapView(props: Props) {
 
     let frame = 0;
     map.on("mousemove", (e) => {
-      if(state.current.filming){popup.remove();return;}
+      if(state.current.filming || avaChoice.isOpen()){popup.remove();return;}
       // coalesce to one pick per frame; queryRenderedFeatures is not free
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
@@ -384,7 +390,8 @@ export function MapView(props: Props) {
         map.getCanvas().style.cursor = h ? "pointer" : "";
         setHover(h?.kind === "climat" ? h.id : null);
         if (map.getLayer("ava-hover")) map.setFilter("ava-hover",idsFilter(h?.kind === "ava" ? [h.id] : []));
-        const text = [h?.name, soilAt(e.point)].filter(Boolean).join("\n");
+        const labelledAVA = h?.kind === "ava" && map.queryRenderedFeatures({layers:["ava-label","ava-parent-label","ava-selected-label"]}).some(f=>f.properties.id===h.id);
+        const text = [labelledAVA ? "" : h?.name, soilAt(e.point)].filter(Boolean).join("\n");
         if (text) popup.setLngLat(e.lngLat).setText(translate(text)).addTo(map);
         else popup.remove();
       });
@@ -400,17 +407,46 @@ export function MapView(props: Props) {
       if (state.current.drawing) state.current.onDrawClick([e.lngLat.lng, e.lngLat.lat]);
       else {
         const h = pickHit(e.point);
+        avaChoice.remove();
+        if (h?.kind === "ava") {
+          const labels = state.current.config.avaLabels ?? [];
+          const hits = specificAVAs(map.queryRenderedFeatures(e.point,{layers:["ava-fill"]}).map(f=>({
+            id:String(f.properties.id),name:String(f.properties.name),
+            within:labels.find(label=>label.id===f.properties.id)?.within ?? [],
+          })));
+          if (hits.length > 1) {
+            const content = document.createElement("div");
+            content.setAttribute("role","dialog");
+            content.setAttribute("aria-label",translate("이 위치의 AVA 선택"));
+            const title = document.createElement("h3");
+            title.textContent = translate("이 위치의 AVA 선택");
+            content.append(title);
+            for (const hit of hits) {
+              const button = document.createElement("button");
+              button.type="button";
+              button.textContent=hit.name;
+              button.onclick=()=>{avaChoice.remove();state.current.onPickFeature("ava",hit.id);};
+              content.append(button);
+            }
+            content.onkeydown=event=>{if(event.key==="Escape"){avaChoice.remove();map.getCanvas().focus();}};
+            avaChoice.setLngLat(e.lngLat).setDOMContent(content).addTo(map);
+            avaChoice.getElement()?.querySelector(".maplibregl-popup-close-button")?.setAttribute("aria-label",translate("닫기"));
+            return;
+          }
+        }
         if (h && h.kind !== "climat") state.current.onPickFeature(h.kind, h.id);
         else state.current.onSelect(h ? h.id : null);
       }
     });
     resetHover.current = () => {
+      avaChoice.remove();
       hovered = null;
       hoverFill = null;
     };
     return () => {
       cancelAnimationFrame(frame);
       popup.remove();
+      avaChoice.remove();
       map.remove();
       mapRef.current = null;
       state.current.onReady(null);
@@ -509,6 +545,35 @@ export function MapView(props: Props) {
     map.on("style.load", apply);
     return () => { map.off("style.load", apply); };
   }, [props.champagne]);
+
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(map)return bindVineyardViewport(map,props.layers.grades,setVineyardError);
+  },[props.layers.grades]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const apply = () => {
+      if (avaCoverage.current) (map.getSource("ava-region-fills") as maplibregl.GeoJSONSource | undefined)?.setData(avaCoverage.current);
+    };
+    map.on("style.load",apply);
+    let worker: Worker | undefined;
+    if (avaCoverage.current) apply();
+    else {
+      setAVAFillError(false);
+      worker = new Worker(new URL("./avaGeometry.worker.ts",import.meta.url),{type:"module"});
+      worker.onmessage = event => {
+        if (event.data.error) {setAVAFillError(true);worker?.terminate();return;}
+        avaCoverage.current=event.data.data;
+        apply();
+        worker?.terminate();
+      };
+      worker.onerror=()=>{setAVAFillError(true);worker?.terminate();};
+      worker.postMessage(`${window.location.origin}/api/avas/geojson`);
+    }
+    return ()=>{map.off("style.load",apply);worker?.terminate();};
+  },[]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -620,7 +685,7 @@ export function MapView(props: Props) {
       for (const id of ["ld-pick", "ld-pick-fill"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.lieuxdits));
       for (const id of ["rh-pick", "rh-ld-pick"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.rhone));
       if (map.getLayer("vineyard-pick")) map.setFilter("vineyard-pick",["all",["!=",["geometry-type"],"Point"],["in",["get","id"],["literal",p.vineyard ?? []]]]);
-      if (map.getLayer("ava-pick")) map.setFilter("ava-pick", idsFilter(p.ava));
+      for (const id of ["ava-pick", "ava-selected-fill", "ava-selected-label"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.ava));
       if (map.getLayer("bx-pick")) map.setFilter("bx-pick", idsFilter(p.bordeaux));
       if (map.getLayer("climat-pick")) map.setFilter("climat-pick", idsFilter(p.climats));
       (map.getSource("pick") as maplibregl.GeoJSONSource | undefined)?.setData(p.point);
@@ -683,6 +748,8 @@ export function MapView(props: Props) {
 
   return <>
     <div ref={container} className="map" role="application" aria-label={translate("부르고뉴 클리마 지도")} />
+    {vineyardError && <div className="canopy-error" role="alert">{translate("밭 데이터를 불러오지 못했습니다. 지도를 이동하거나 새로고침해 주세요.")}</div>}
+    {props.config.basemapProvider === "usgs" && avaFillError && <div className="canopy-error" role="alert">{translate("지역 색상을 불러오지 못했습니다. 새로고침해 주세요.")}</div>}
     {props.canopy && terrain && analysis === "none" && canopyStatus === "error" &&
       <div className="canopy-error" role="alert">{translate("숲을 불러오지 못했습니다. 3D를 껐다 켜서 다시 시도하세요.")}</div>}
   </>;

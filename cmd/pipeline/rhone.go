@@ -104,7 +104,7 @@ func buildRhone(c extrasConfig) error {
 			coarse = append(coarse, simplify.DouglasPeucker(0.0000014).LineString(append(orb.LineString(nil), line...)))
 		}
 		layers.Lines = append(layers.Lines,
-			tiles.LineFeature{Geom: coarse, Props: props, MinZoom: 8, MaxZoom: 10},
+			tiles.LineFeature{Geom: coarse, Props: props, MinZoom: 7, MaxZoom: 10},
 			tiles.LineFeature{Geom: lines, Props: props, MinZoom: 11})
 		x, y := tiles.LonLatToWorld(center[0], center[1])
 		layers.Points = append(layers.Points, tiles.PointFeature{Geom: orb.Point{x, y}, Props: map[string]interface{}{"id": e.ID, "n": e.Name, "ko": e.Ko}, MinZoom: 8})

@@ -3,7 +3,11 @@ import membership from "../../content/champagne-districts.json";
 import guide from "../../content/champagne-guide.json";
 import type { BBox } from "./tree";
 import type { FeatureCollection, Point } from "geojson";
-export const districts = guide.districts;
+const districtColors: Record<string, string> = {
+ montagne: "#729dea", marne: "#4fb9c5", blancs: "#b49be6",
+ bar: "#d77daa", sezanne: "#9375cf", vitryat: "#e38d83", montgueux: "#7baabd",
+};
+export const districts = guide.districts.map(d => ({...d, color: districtColors[d.id]}));
 export interface VillageGuide {ko:string;summary_ko?:string;summary_en?:string;source?:string;designation?:string}
 export const villages: Record<string,VillageGuide> = guide.villages;
 export const classificationSource = guide.classification_source;

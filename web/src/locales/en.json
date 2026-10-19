@@ -1508,5 +1508,12 @@
   "이 브라우저에서는 사진 앱 저장을 지원하지 않습니다. HTTPS로 접속하거나 Safari에서 열어 주세요.": "Saving to Photos is unavailable in this browser. Use HTTPS or open in Safari.",
   "공유창에서 비디오 저장을 선택하세요.": "Choose Save Video in the share sheet.",
   "공유창에서 이미지 저장을 선택하세요.": "Choose Save Image in the share sheet.",
-  "이미지 준비 중…": "Preparing image…"
+  "이미지 준비 중…": "Preparing image…",
+  "산지 탐색": "Explore appellations",
+  "넓은 AVA": "Broader AVA",
+  "세부 AVA": "Local AVA",
+  "색상은 지역 구분이며 품질 등급이 아닙니다. 공동 AVA는 대표 지역색으로 표시합니다.": "Colors distinguish regions, not quality grades. Shared AVAs use their primary region color.",
+  "이 위치의 AVA 선택": "Choose an AVA at this location",
+  "지역 색상을 불러오지 못했습니다. 새로고침해 주세요.": "Could not load region colors. Please refresh.",
+  "밭 데이터를 불러오지 못했습니다. 지도를 이동하거나 새로고침해 주세요.": "Could not load vineyard data. Move the map or refresh to retry."
 }

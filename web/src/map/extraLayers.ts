@@ -1,3 +1,4 @@
+import { BURGUNDY_PALETTE } from "./cartography";
 import { RHONE_CATEGORIES } from "../rhone";
 import type { FeatureCollection } from "geojson";
 import { IGN_RELAY, viaRetry } from "./retry";
@@ -23,12 +24,12 @@ export const BUILDING_PITCH = 20;
 
 /** Bordeaux sub-region colours (key = Go aoc.bxApp.region). */
 export const BX_REGION_COLOR: Record<string, string> = {
-  medoc: "#7b4ea8",
-  graves: "#2a9d8f",
-  libournais: "#3d6fb6",
-  "blaye-bourg": "#6a994e",
-  "entre-deux-mers": "#b07d4f",
-  bordeaux: "#9a8fa8",
+  medoc: BURGUNDY_PALETTE.wine,
+  graves: BURGUNDY_PALETTE.ochre,
+  libournais: BURGUNDY_PALETTE.rose,
+  "blaye-bourg": BURGUNDY_PALETTE.bronze,
+  "entre-deux-mers": BURGUNDY_PALETTE.clay,
+  bordeaux: BURGUNDY_PALETTE.mutedWine,
 };
 export const BX_REGION_LEGEND: [string, string][] = [
   ["medoc", "메독"],
@@ -72,10 +73,10 @@ export const LITH_LEGEND: [string, string][] = [
 const lithExpr = ["match", ["get", "k"], ...Object.entries(LITH_COLOR).flat(), LITH_COLOR.other] as unknown as ExpressionSpecification;
 
 /** Château marker colour: classification tier. */
-export const CHATEAU_TOP = "#7a1631";
-export const CHATEAU_MID = "#b8573f";
-export const CHATEAU_LOW = "#d79a52";
-export const CHATEAU_CC = "#e8c27a";
+export const CHATEAU_TOP = BURGUNDY_PALETTE.wine;
+export const CHATEAU_MID = BURGUNDY_PALETTE.clay;
+export const CHATEAU_LOW = BURGUNDY_PALETTE.ochre;
+export const CHATEAU_CC = BURGUNDY_PALETTE.straw;
 export const CHATEAU_CLASSES: [string, string][] = [
   ["medoc1855", "1855 메독"],
   ["sauternes1855", "소테른·바르삭"],
@@ -214,7 +215,7 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       layout: { visibility: vis(l.grades), "fill-sort-key": ["get", "s"] },
       paint: {
         "fill-color": rhoneCategoryExpr,
-        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0.4, 11, 0.32, 14, 0.12, 17, 0.05],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0.52, 11, 0.48, 14, 0.24, 17, 0.08],
         "fill-antialias": false,
       },
     },
@@ -224,11 +225,11 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       source: "rhone",
       "source-layer": "rh_line",
       layout: { visibility: vis(l.grades), "line-join": "round" },
-      // Fine parcel boundaries stay thin; brighten their own hue on satellite imagery.
+      // Keep the category hue so dense overview boundaries do not become a white mass.
       paint: {
-        "line-color": sat ? ["interpolate", ["linear"], 0.55, 0, rhoneCategoryExpr, 1, "#ffffff"] : rhoneCategoryExpr,
-        "line-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0.65, 11, 0.85, 13, 0.95],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.6, 13, 1.2],
+        "line-color": sat ? ["interpolate", ["linear"], 0.3, 0, rhoneCategoryExpr, 1, "#fff2d9"] : rhoneCategoryExpr,
+        "line-opacity": 0.85,
+        "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.45, 11, 1, 14, 1.25],
       },
     },
     {
@@ -250,9 +251,9 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       source: "bordeaux",
       "source-layer": "bx_line",
       layout: { visibility: vis(l.grades), "line-join": "round" },
-      // Fine parcel boundaries stay thin; brighten their own hue on satellite imagery.
+      // Boundaries follow the same geographic hues as their fills.
       paint: {
-        "line-color": sat ? ["interpolate", ["linear"], 0.55, 0, bxRegionExpr, 1, "#ffffff"] : bxRegionExpr,
+        "line-color": sat ? ["interpolate", ["linear"], 0.3, 0, bxRegionExpr, 1, "#fff2d9"] : bxRegionExpr,
         "line-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0.65, 11, 0.85, 13, 0.95],
         "line-width": ["interpolate", ["linear"], ["zoom"], 8, ["match", ["get", "t"], 2, 0.9, 0.4], 13, ["match", ["get", "t"], 2, 1.6, 1]],
       },
@@ -435,7 +436,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
 /** Applies the layer card's toggles to a live map. */
 export function applyToggles(map: MLMap, l: LayerToggles) {
   const set = (id: string, on: boolean) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", vis(on));
-  for (const id of ["vineyard-fill", "vineyard-line", "vineyard-label", "vineyard-pick", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
+  for (const id of ["vineyard-fill", "vineyard-line", "vineyard-label", "vineyard-pick", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-region-fill", "ava-selected-label", "ava-selected-fill", "ava-pick", "ava-hover", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
   for (const id of ["ld-hit", "ld-line", "ld-label", "rh-ld-hit", "rh-ld-line", "rh-ld-label"]) set(id, l.lieuxdits);
   for (const id of ["geol-fill", "geol-line"]) set(id, l.soil);
   for (const id of ["water-fill", "river-line", "river-label"]) set(id, l.hydro);

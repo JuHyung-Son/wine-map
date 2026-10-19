@@ -8,6 +8,7 @@ import { getLocale, setLocale } from "./locale";
 // is loaded here rather than with the lazily loaded MapView chunk.
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./styles.css";
+import "./map-design.css";
 
 // guide / about / privacy / contact load as their own chunk
 const Page = lazy(() => import("./pages/Pages").then((m) => ({ default: m.Page })));
