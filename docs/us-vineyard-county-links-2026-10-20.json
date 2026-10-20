@@ -1,0 +1,569 @@
+{
+  "date": "2026-10-20",
+  "complete": false,
+  "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+  "raw_sha256": "e5f093244f53be36ce7ed811722a5ffabae670255796fc16c5a480ad1feb003f",
+  "vineyards": [
+    {
+      "id": "named-marthas-vineyard",
+      "name": "Martha’s Vineyard",
+      "geometry_ids": [
+        "napa-field-3226739"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3226739,
+          "site_narrative": "MARTHA'S VINEYARD- TOM MAY",
+          "location_narrative": "1496 DWYER ROAD",
+          "size": 34,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226739&outFields=*&returnGeometry=false",
+      "identity_review": "County explicitly identifies Martha's Vineyard and Tom May; owner identifies May family, Oakville and 34 acres.",
+      "name_source": "https://heitzcellar.com/wp-content/uploads/2020/02/Heitz-Cellar-Vineyards.pdf",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-linda-falls-vineyard",
+      "name": "Linda Falls Vineyard",
+      "geometry_ids": [
+        "napa-field-3226745"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3226745,
+          "site_narrative": "HEITZ LINDA FALLS",
+          "location_narrative": "471 S HOWELL MTN ROAD",
+          "size": 9,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226745&outFields=*&returnGeometry=false",
+      "identity_review": "County explicitly identifies Heitz Linda Falls, Howell Mountain Road. Owner describes its site adjacent to Linda Falls Preserve; registered area is not the owner-reported seven planted acres.",
+      "name_source": "https://heitzcellar.com/holiday2025/",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-quartz-creek-vineyard",
+      "name": "Quartz Creek Vineyard",
+      "geometry_ids": [
+        "napa-field-3226758"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3226758,
+          "site_narrative": "HEITZ QUARTZ CREEK VINEYARD",
+          "location_narrative": "5445 SOLANO AVE",
+          "size": 50,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226758&outFields=*&returnGeometry=false",
+      "identity_review": "County explicitly identifies Heitz Quartz Creek Vineyard; preserve registered field meaning, not ownership survey.",
+      "name_source": "https://heitzcellar.com/holiday2025/",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-john-s-creek-vineyard",
+      "name": "John's Creek Vineyard",
+      "geometry_ids": [
+        "napa-field-3227249"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227249,
+          "site_narrative": "JOHNS CREEK VINEYARD VS",
+          "location_narrative": "2424 THIRD AVENUE",
+          "size": 42,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227249&outFields=*&returnGeometry=false",
+      "identity_review": "Explicit vineyard name in county site narrative, cross-checked against official producer description and named subregion. No matching by owner name, proximity, or permit holder.",
+      "name_source": "https://farniente.com/vineyards",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-dragonfly-vineyard",
+      "name": "Dragonfly Vineyard",
+      "geometry_ids": [
+        "napa-field-3227247"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227247,
+          "site_narrative": "DRAGONFLY VINEYARD VS",
+          "location_narrative": "1755 DEAN YORK LANE",
+          "size": 4,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227247&outFields=*&returnGeometry=false",
+      "identity_review": "Explicit vineyard name in county site narrative, cross-checked against official producer description and named subregion. No matching by owner name, proximity, or permit holder.",
+      "name_source": "https://farniente.com/vineyards",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-carpenter-vineyard",
+      "name": "Carpenter Vineyard",
+      "geometry_ids": [
+        "napa-field-3227244"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227244,
+          "site_narrative": "CARPENTER RANCH VS",
+          "location_narrative": "2310 THIRD AVENUE",
+          "size": 34,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227244&outFields=*&returnGeometry=false",
+      "identity_review": "Explicit vineyard name in county site narrative, cross-checked against official producer description and named subregion. No matching by owner name, proximity, or permit holder.",
+      "name_source": "https://farniente.com/vineyards",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-barrow-lane-vineyard",
+      "name": "Barrow Lane Vineyard",
+      "geometry_ids": [
+        "napa-field-3227246"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227246,
+          "site_narrative": "BARROW LANE",
+          "location_narrative": "1096 BARROW LANE",
+          "size": 17,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227246&outFields=*&returnGeometry=false",
+      "identity_review": "Explicit vineyard name in county site narrative, cross-checked against official producer description and named subregion. No matching by owner name, proximity, or permit holder.",
+      "name_source": "https://farniente.com/vineyards",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-martin-stelling-vineyard",
+      "name": "Martin Stelling Vineyard",
+      "geometry_ids": [
+        "napa-field-3227250"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227250,
+          "site_narrative": "STELLING VINEYARD VS",
+          "location_narrative": "1577 OAKVILLE GRADE",
+          "size": 67,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227250&outFields=*&returnGeometry=false",
+      "identity_review": "Explicit vineyard name in county site narrative, cross-checked against official producer description and named subregion. No matching by owner name, proximity, or permit holder.",
+      "name_source": "https://farniente.com/vineyards",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-berlenbach-vineyard",
+      "name": "Berlenbach Vineyard",
+      "geometry_ids": [
+        "napa-field-3227254"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227254,
+          "site_narrative": "BERLENBACH VINEYARD VS",
+          "location_narrative": "1100 BARROW LANE",
+          "size": 18,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227254&outFields=*&returnGeometry=false",
+      "identity_review": "Explicit vineyard name in county site narrative, cross-checked against official producer description and named subregion. No matching by owner name, proximity, or permit holder.",
+      "name_source": "https://farniente.com/vineyards",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-truchard-vineyard",
+      "name": "Truchard Vineyard",
+      "geometry_ids": [
+        "napa-field-3225738"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3225738,
+          "site_narrative": "TRUCHARD VINEYARDS",
+          "location_narrative": "3234 OLD SONOMA ROAD",
+          "size": 45,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3225738&outFields=*&returnGeometry=false",
+      "identity_review": "Explicit vineyard name in county site narrative, cross-checked against official producer description and named subregion. No matching by owner name, proximity, or permit holder.",
+      "name_source": "https://farniente.com/vineyards",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-fay-vineyard",
+      "name": "FAY Vineyard",
+      "geometry_ids": [
+        "napa-field-3227211"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227211,
+          "site_narrative": "FAY ESTATE VINEYARD",
+          "location_narrative": "5766 SILVERADO TRAIL",
+          "size": 67,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227211&outFields=*&returnGeometry=false",
+      "identity_review": "County explicitly names FAY Estate Vineyard, 67 acres on Silverado Trail; owner separately identifies the adjacent FAY and S.L.V. estate vineyards.",
+      "name_source": "https://www.stagsleapwinecellars.com/estate/vineyards/",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-s-l-v-vineyard",
+      "name": "S.L.V. Vineyard",
+      "geometry_ids": [
+        "napa-field-3227210"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227210,
+          "site_narrative": "STAG'S LEAP VINEYARD",
+          "location_narrative": "5630 SILVERADO TRAIL",
+          "size": 37,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227210&outFields=*&returnGeometry=false",
+      "identity_review": "Owner explicitly expands S.L.V. as Stag's Leap Vineyards. County identifies this named vineyard, 37 acres at 5630 Silverado Trail, next to the named FAY estate field.",
+      "name_source": "https://www.stagsleapwinecellars.com/wp-content/uploads/2023/12/SLV_2016.pdf",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-bear-track-vineyard",
+      "name": "Bear Track Vineyard",
+      "geometry_ids": [
+        "napa-field-3227256"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227256,
+          "site_narrative": "HOWELL MOUNTAIN ROAD VS",
+          "location_narrative": "1540 HOWELL MOUNTAIN ROAD",
+          "size": 23,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227256&outFields=*&returnGeometry=false",
+      "identity_review": "Current vineyard owner explicitly identifies Bear Track Vineyard at 1540 Howell Mountain Road. The county field independently records the same exact vineyard street location, 23 registered acres; owner reports 19.5 planted acres, which must not be confused with registered area. No ownership boundary inferred.",
+      "name_source": "https://www.revelettewines.com/post/revelette-wines-acquires-bear-track-vineyard-on-howell-mountain",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-kronos-vineyard",
+      "name": "Kronos Vineyard",
+      "geometry_ids": [
+        "napa-field-3227857"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227857,
+          "site_narrative": "RANCH 99A--CORISON WINERY",
+          "location_narrative": "987 ST HELENA WHY",
+          "size": 8,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227857&outFields=*&returnGeometry=false",
+      "identity_review": "Owner explicitly locates its estate Kronos vineyard surrounding/behind the winery at 987 St Helena Highway. County independently registers the wine-grape field, not the winery building, at that exact street address, with 8 acres consistent with owner-published vineyard description. This links the field polygon, not a winery coordinate.",
+      "name_source": "https://www.corison.com/visit/",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-larry-hyde-sons",
+      "name": "Larry Hyde & Sons",
+      "geometry_ids": [
+        "napa-field-3226228"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3226228,
+          "site_narrative": "LARRY HYDE AND SONS",
+          "location_narrative": "1044 LOS CARNEROS",
+          "size": 11.5,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226228&outFields=*&returnGeometry=false",
+      "identity_review": "County explicitly identifies Larry Hyde and Sons at Los Carneros, consistent with owner source identifying the Hyde grower site in Carneros. This is one named registered field, not all Hyde vineyard holdings or the winery.",
+      "name_source": "https://www.aubertwines.com/vineyards/larry-hyde-and-sons/",
+      "meaning": "Named registered agricultural field section; not necessarily the whole named vineyard, planted extent, cadastral parcel, ownership, or producer-exclusive blocks."
+    },
+    {
+      "id": "named-c-c-ranch",
+      "name": "C.C. Ranch",
+      "geometry_ids": [
+        "napa-field-3227523"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227523,
+          "site_narrative": "CARPY CONNELLY RANCH",
+          "location_narrative": "8891 CONN CREEK ROAD",
+          "size": 90,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227523&outFields=*&returnGeometry=false",
+      "identity_review": "Current owner explicitly expands C.C. Ranch as the Carpy-Conolly family ranch. County independently identifies Carpy Connelly Ranch on Conn Creek Road; producer identifies the 115-acre Rutherford site west of Silverado Trail. Registered polygon is not the full source acreage or exclusive Nickel & Nickel blocks.",
+      "name_source": "https://gambleestates.com/appellations/rutherford/",
+      "meaning": "Named registered agricultural field section; not necessarily the whole named vineyard, planted extent, cadastral parcel, ownership, or producer-exclusive blocks."
+    },
+    {
+      "id": "named-spring-creek-vineyard",
+      "name": "Spring Creek Vineyard",
+      "geometry_ids": [
+        "napa-field-3226317"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3226317,
+          "site_narrative": "SPRING CREEK VINEYARD",
+          "location_narrative": "1998 SPRING STREET",
+          "size": 3,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226317&outFields=*&returnGeometry=false",
+      "identity_review": "County explicitly names Spring Creek Vineyard. Primary describes a small field bordering the south edge of Spottswoode. County geometry at Spring Street lies immediately south of the estate, consistent with that independent location; registration area is not claimed to equal planted acreage.",
+      "name_source": "https://spottswoode.com/spottswoode-wines/field-book-spring-creek/",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-rossi-vineyard",
+      "name": "Rossi Vineyard",
+      "geometry_ids": [
+        "napa-field-3226319"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3226319,
+          "site_narrative": "ROSSI VINEYARD",
+          "location_narrative": "2126 MADRONA RD",
+          "size": 5,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226319&outFields=*&returnGeometry=false",
+      "identity_review": "Primary places Rossi along the northwest border of Spottswoode in St Helena, historically Sean Thackrey Orion. County names Rossi at Madrona Road in that position. Rejected other county Rossi at 5229 Big Ranch Road, in Oak Knoll; name alone is insufficient.",
+      "name_source": "https://spottswoode.com/spottswoode-wines/field-book-rossi-vineyard/",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-mina-vineyard",
+      "name": "Mina Vineyard",
+      "geometry_ids": [
+        "napa-field-3227337"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227337,
+          "site_narrative": "V-120 MINA VINEYARD",
+          "location_narrative": "2108 & 2108 DIAMOND MOUNTAIN ROAD",
+          "size": 5.5,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227337&outFields=*&returnGeometry=false",
+      "identity_review": "County explicitly names Mina Vineyard on Diamond Mountain Road. Primary 2023 single-vineyard wine explicitly specifies Diamond Mountain. Portfolio page incorrectly lists Coombsville in its structured appellation, so this link uses the explicit single-vineyard wine page, not that conflicting field. Registered extent is not exact sourced block or ownership extent.",
+      "name_source": "https://farniente.com/shop/wines/2023-nickel-and-nickel-mina-vineyard-cabernet-sauvignon-diamond-mountain",
+      "meaning": "Registered agricultural field, not measured planted extent, cadastral parcel or ownership boundary."
+    },
+    {
+      "id": "named-beatty-ranch",
+      "name": "Beatty Ranch",
+      "geometry_ids": [
+        "napa-field-3226493",
+        "napa-field-3226494"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3226493,
+          "site_narrative": "150 OLIVE AVE.  ANGWIN",
+          "location_narrative": "BEATTY RANCH",
+          "size": 17,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        },
+        {
+          "objectid_1": 3226494,
+          "site_narrative": "150 OLIVE AVE(N OF KEYES)ANGWN",
+          "location_narrative": "BEATTY RANCH II",
+          "size": 15,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226493,3226494&outFields=*&returnGeometry=false",
+      "identity_review": "County location_narrative explicitly names BEATTY RANCH and BEATTY RANCH II at Olive Avenue, north of Keyes. Primary grower names Beatty Ranch just off White Cottage Road and Keyes Avenue, 34 acres. These two active wine fields total 32 registered acres. This is not the Nickel & Nickel sourced subset, ownership proof or a tasting-room point.",
+      "name_source": "https://www.howellmountainvineyards.com/our-vineyard",
+      "meaning": "Registered agricultural fields, not full vineyard/cadastral/ownership boundary or producer-sourced block extent."
+    },
+    {
+      "id": "named-sunbasket-vineyard",
+      "name": "Sunbasket Vineyard",
+      "geometry_ids": [
+        "napa-field-3227856"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227856,
+          "site_narrative": "RANCH 99B--CORISON WINERY",
+          "location_narrative": "1500 INGLEWOOD AVENUE",
+          "size": 7,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227856&outFields=*&returnGeometry=false",
+      "identity_review": "Corison herself identifies Sunbasket on Inglewood in a published Shafer oral interview, while the owner site identifies the second estate acquired in 2015. County RANCH 99B--CORISON WINERY is the active wine field on Inglewood (1500), distinct from Kronos RANCH99A at the winery on St Helena Highway. This uses explicit named-road testimony, not proximity/permit-holder alone.",
+      "name_source": "https://shafervineyards.com/cathy-corison/",
+      "meaning": "Registered agricultural fields, not full vineyard/cadastral/ownership boundary or producer-sourced block extent."
+    },
+    {
+      "id": "named-bella-union-estate-vineyard",
+      "name": "Bella Union Estate Vineyard",
+      "geometry_ids": [
+        "napa-field-3227262"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227262,
+          "site_narrative": "PROVENANCE",
+          "location_narrative": "1695 ST. HELENA HWY",
+          "size": 46,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227262&outFields=*&returnGeometry=false",
+      "name_source": "https://farniente.com/vineyards",
+      "additional_identity_sources": [
+        "https://wineindustryadvisor.com/2023/05/18/bella-union-new-dedicated-winery-in-2024-to-showcase-far-niente-next-gen-winemaking/",
+        "https://www.winebusiness.com/wbm/article/311832"
+      ],
+      "identity_review": "Current owner describes Bella Union Estate as fanning out around its new winery, 35.57 planted acres. The 2023 company announcement explicitly identifies this winery as the former Provenance facility on Highway 29, not the old 25-acre Bella Oaks Lane site. County explicitly identifies PROVENANCE at 1695 St. Helena Hwy. The county registered agricultural field is 46 acres, which differs from current planted acreage: import only as a registered-area reference, not the exact 35.57-acre planted area or ownership boundary.",
+      "meaning": "Registered agricultural field associated with the renamed former Provenance estate, not exact current planted or cadastral extent."
+    },
+    {
+      "id": "named-state-ranch",
+      "name": "State Ranch",
+      "geometry_ids": [
+        "napa-field-3227303"
+      ],
+      "county_records": [
+        {
+          "objectid_1": 3227303,
+          "site_narrative": "KELLER YOUNTVILLE",
+          "location_narrative": "NE COR OF STATE LN & YOUNT XRD",
+          "size": 36,
+          "size_units": "ACRES",
+          "is_active": 1,
+          "crop_list": "GRAPE, WINE"
+        }
+      ],
+      "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0",
+      "query_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227303&outFields=*&returnGeometry=false",
+      "name_source": "https://farniente.com/vineyards",
+      "additional_identity_sources": [
+        "https://www.sfchronicle.com/food/wine/article/silver-oak-cellars-oakville-17802276.php",
+        "https://www.napawineproject.com/silver-oak-cellars/",
+        "https://napa.legistar.com/View.ashx?GUID=1B0919EC-99DD-4409-A409-0999426F434C&ID=14123967&M=F",
+        "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash%3D%27031-180-055-000%27&outFields=%2A&outSR=4326&f=geojson"
+      ],
+      "identity_review": "CurrentownerDavidDuncanandwinemakerNateWeis2023purchaseinterview identifiesStateRanch36plantedacres boughtfromJamesKeller, acrossStateLanefromKapcsandy, and expressly confirmsNickel&Nickelsingle-vineyardbottlingsfromsameproperty. CountyrecordKELLERYOUNTVILLE36acres atNEcornerStateLn/YountCrossRd confirms priorowner, acreage, roadintersection andknownvineyardlocation. CurrentFarNiente23acres/twoparcels and11sourcingacres is a different reportedextent, NOT grounds to claim this36-acreregisteredfield equals exactN&Nplanted/sourcedextent. IndependentacquisitionidentityresolvesearlierambiguousKellerlink; importONLYcountyregisteredarea, preserveacreagediscrepancy. NotKapcsandyStateLaneVineyard. NoGoogleMapscoordinates/place data used. Napa2025publicvineyardassessmentroll explicitly listsSilverOakWineCellarsLLC onAPN031-180-055-000 with35.89plantedacres; exactpublicparcelcontainsregisteredfield(overlap 96.55percent), independently corroboratingnewownerand36acres.",
+      "meaning": "Registered county winefieldassociated withStateRanch historicKellerproperty, not precise23acreproducerextent,11acrecontractedblocks,currentownership orsurveyedvineyardboundary."
+    }
+  ],
+  "excluded": "Similar names outside the official region, same permit holder, and winery street addresses alone do not establish vineyard identity.",
+  "rejected": [
+    {
+      "id": "named-thorevilos",
+      "county_objectid": 3225925,
+      "reason": "Name was reused: the original Thorevilos is now Ecotone; the current owner page describes a different site acquired in 2019. Same name does not establish identity. No geography retained.",
+      "sources": [
+        "https://www.abreuvineyards.com/wines/thorevilos/",
+        "https://www.napawineproject.com/abreu-vineyards/"
+      ]
+    }
+  ]
+}

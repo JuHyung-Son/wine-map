@@ -2,6 +2,7 @@ package server
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
@@ -165,6 +166,226 @@ func TestUSVineyardViewport(t *testing.T) {
 			}
 			if fc.ExtraMembers["sources"] == nil {
 				t.Fatal("missing source provenance")
+			}
+		})
+	}
+}
+
+func TestProducerVineyardGeography(t *testing.T) {
+	dir := t.TempDir()
+	polygon := geojson.NewFeature(orb.Polygon{{{-122.4, 38.4}, {-122.39, 38.4}, {-122.39, 38.41}, {-122.4, 38.4}}})
+	polygon.Properties = geojson.Properties{"id": "publisher-block-1", "name": "Source block", "region": "napa", "source": "official", "source_url": "https://maps.bcellars.com/", "center": []float64{-122.395, 38.402}}
+	point := geojson.NewFeature(orb.Point{-123.2499793, 38.5696316})
+	point.Properties = geojson.Properties{"id": "publisher-point", "name": "Hirsch Vineyard", "region": "sonoma", "source": "official", "source_url": "https://twomey.com/vineyards/north-coast/hirsch-vineyard/"}
+	fc := geojson.NewFeatureCollection()
+	fc.Append(polygon)
+	fc.Append(point)
+	raw, _ := json.Marshal(fc)
+	if err := os.WriteFile(filepath.Join(dir, "us-vineyard-geography.geojson"), raw, 0644); err != nil {
+		t.Fatal(err)
+	}
+	catalog := []NamedVineyard{
+		{ID: "named-boundary", Name: "Canonical Vineyard", Region: "napa", Source: "official", SourceURL: "https://www.bcellars.com/vineyard-maps/", Accessed: "2026-10-19", GeometryIDs: []string{"publisher-block-1"}},
+		{ID: "named-hirsch", Name: "Hirsch Vineyard", Region: "sonoma", Source: "official", SourceURL: "https://hirschvineyards.com/vineyards/", Accessed: "2026-10-19", GeometryIDs: []string{"publisher-point"}},
+	}
+	raw, _ = json.Marshal(catalog)
+	if err := os.WriteFile(filepath.Join(dir, "us-vineyards.json"), raw, 0644); err != nil {
+		t.Fatal(err)
+	}
+	s := &Server{}
+	if err := s.loadNamedVineyards(dir); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		query, id, kind string
+		count           int
+	}{{"canonical", "named-boundary", "boundary", 2}, {"hirsch", "named-hirsch", "point", 1}} {
+		t.Run(tc.query, func(t *testing.T) {
+			hits := s.searchVineyards(tc.query, "")
+			if len(hits) != 1 || hits[0].ID != tc.id || hits[0].BBox == nil {
+				t.Fatalf("unlocated or duplicate search: %+v", hits)
+			}
+			e := s.vineyards.named[tc.id]
+			if e.LocationKind != tc.kind {
+				t.Fatalf("location kind %s", e.LocationKind)
+			}
+			req := httptest.NewRequest("GET", "/api/us-vineyards/"+e.Region, nil)
+			req.SetPathValue("region", e.Region)
+			res := httptest.NewRecorder()
+			s.handleUSVineyards(res, req)
+			var data geojson.FeatureCollection
+			if err := json.Unmarshal(res.Body.Bytes(), &data); err != nil {
+				t.Fatal(err)
+			}
+			if len(data.Features) != tc.count {
+				t.Fatalf("feature count %d", len(data.Features))
+			}
+			for _, f := range data.Features {
+				if f.Properties["catalog_id"] != tc.id {
+					t.Fatal("map click does not open canonical vineyard")
+				}
+			}
+		})
+	}
+	// The map's point is the publisher's original GPS record, not a fabricated polygon.
+	if len(s.vineyards.features) != 3 {
+		t.Fatalf("unexpected geography: %d", len(s.vineyards.features))
+	}
+	polygon.Properties["source_url"] = "http://example.com/unverified"
+	raw, _ = json.Marshal(fc)
+	os.WriteFile(filepath.Join(dir, "us-vineyard-geography.geojson"), raw, 0644)
+	if err := (&Server{}).loadNamedVineyards(dir); err == nil {
+		t.Fatal("insecure geography source accepted")
+	}
+}
+
+func TestRegisteredVineyardPointUncertainty(t *testing.T) {
+	for _, tc := range []struct {
+		method string
+		radius float64
+		valid  bool
+	}{{"map-registration", 0, false}, {"map-registration", 100, true}, {"map-registration", 2001, false}, {"area-estimate", 9750, true}, {"area-estimate", 10001, false}, {"map-registration", 9750, false}} {
+		uncertainty := tc.radius
+		t.Run(tc.method+fmt.Sprint(uncertainty), func(t *testing.T) {
+			dir := t.TempDir()
+			fc := geojson.NewFeatureCollection()
+			f := geojson.NewFeature(orb.Point{-123.126357, 45.0335})
+			f.Properties = geojson.Properties{"id": "registered-jessie", "name": "Jessie Vineyard", "region": "willamette", "source": "official", "source_url": "https://cristomvineyards.com/vineyards/", "approx": true, "location_method": tc.method, "uncertainty_m": uncertainty}
+			fc.Append(f)
+			raw, _ := json.Marshal(fc)
+			os.WriteFile(filepath.Join(dir, "us-vineyard-geography.geojson"), raw, 0644)
+			catalog := []NamedVineyard{{ID: "named-jessie-vineyard", Name: "Jessie Vineyard", Region: "willamette", Source: "official", SourceURL: "https://cristomvineyards.com/vineyards/", Accessed: "2026-10-20", GeometryIDs: []string{"registered-jessie"}}}
+			raw, _ = json.Marshal(catalog)
+			os.WriteFile(filepath.Join(dir, "us-vineyards.json"), raw, 0644)
+			s := &Server{}
+			err := s.loadNamedVineyards(dir)
+			if !tc.valid {
+				if err == nil {
+					t.Fatal("invalid registration uncertainty accepted")
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			e := s.vineyards.named["named-jessie-vineyard"]
+			if e.LocationKind != "point" || e.LocationMethod != tc.method || e.UncertaintyM != uncertainty {
+				t.Fatalf("registration metadata lost: %+v", e)
+			}
+			if len(s.vineyards.features) != 1 {
+				t.Fatal("estimated point was turned into a boundary")
+			}
+			if e.BBox == nil || e.BBox[0] >= -123.127357 || e.BBox[2] <= -123.125357 || e.BBox[1] >= 45.0327 || e.BBox[3] <= 45.0343 {
+				t.Fatalf("camera excludes the point's indicative 100m range: %+v", e.BBox)
+			}
+			if p, ok := s.vineyards.features[0].Geometry.(orb.Point); !ok || p != (orb.Point{-123.126357, 45.0335}) {
+				t.Fatal("camera range changed source point geometry")
+			}
+		})
+	}
+}
+
+func TestVineyardOSMRepresentativeSource(t *testing.T) {
+	for _, host := range []string{"www.openstreetmap.org", "www.openstreetmap.org.example.com"} {
+		t.Run(host, func(t *testing.T) {
+			dir := t.TempDir()
+			f := geojson.NewFeature(orb.Point{-122.884447, 38.65975})
+			f.Properties = geojson.Properties{"id": "osm-representative-test", "name": "Lytton Springs", "region": "sonoma", "source": "osm", "source_url": "https://" + host + "/way/1373924764"}
+			fc := geojson.NewFeatureCollection()
+			fc.Append(f)
+			raw, _ := json.Marshal(fc)
+			if err := os.WriteFile(filepath.Join(dir, "us-vineyard-geography.geojson"), raw, 0644); err != nil {
+				t.Fatal(err)
+			}
+			s := &Server{vineyards: &vineyardData{entries: map[string][]byte{}, named: map[string]NamedVineyard{}}}
+			err := s.loadVineyardGeography(dir)
+			if host != "www.openstreetmap.org" {
+				if err == nil {
+					t.Fatal("non-OSM source host accepted")
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			if e := s.vineyards.named["osm-representative-test"]; e.LocationKind != "point" || e.Source != "osm" {
+				t.Fatalf("OSM provenance lost: %+v", e)
+			}
+		})
+	}
+}
+
+func TestAnonymousCountyFieldCatalogIdentity(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.Mkdir(filepath.Join(dir, "us-vineyards"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	fc := geojson.NewFeatureCollection()
+	for _, id := range []string{"napa-field-reviewed", "napa-field-anonymous"} {
+		f := geojson.NewFeature(orb.Polygon{{{-122.5, 38.5}, {-122.49, 38.5}, {-122.49, 38.51}, {-122.5, 38.5}}})
+		f.Properties = geojson.Properties{"id": id, "name": "", "region": "napa", "source": "napa-county", "source_url": "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0", "center": []float64{-122.495, 38.502}}
+		fc.Append(f)
+	}
+	raw, _ := json.Marshal(fc)
+	os.WriteFile(filepath.Join(dir, "us-vineyards", "napa.geojson"), raw, 0644)
+	catalog := []NamedVineyard{{ID: "named-reviewed", Name: "Reviewed Vineyard", Region: "napa", Source: "official", SourceURL: "https://example.com/vineyard", Accessed: "2026-10-20", GeometryIDs: []string{"napa-field-reviewed"}}}
+	raw, _ = json.Marshal(catalog)
+	os.WriteFile(filepath.Join(dir, "us-vineyards.json"), raw, 0644)
+	s := &Server{}
+	if err := s.loadUSVineyards(dir); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.loadNamedVineyards(dir); err != nil {
+		t.Fatal(err)
+	}
+	e := s.vineyards.named["named-reviewed"]
+	if e.BBox == nil || e.LocationKind != "boundary" {
+		t.Fatalf("county identity not linked: %+v", e)
+	}
+	hits := s.searchVineyards("reviewed", "")
+	if len(hits) != 1 || hits[0].ID != "named-reviewed" {
+		t.Fatalf("duplicate or anonymous search: %+v", hits)
+	}
+	labels := 0
+	for _, f := range s.vineyards.features {
+		if _, ok := f.Geometry.(orb.Point); ok {
+			labels++
+			if f.Properties["catalog_id"] != "named-reviewed" {
+				t.Fatal("anonymous label displayed")
+			}
+		}
+	}
+	if labels != 1 {
+		t.Fatalf("expected one canonical county label, got %d", labels)
+	}
+}
+
+func TestGoogleMapsVineyardPointSource(t *testing.T) {
+	for _, link := range []string{"https://www.google.com/maps/place/McCrea+Vineyard/", "https://www.google.com.example.com/maps/place/McCrea/", "https://www.google.com/search?q=McCrea"} {
+		t.Run(link, func(t *testing.T) {
+			dir := t.TempDir()
+			f := geojson.NewFeature(orb.Point{-122.533067, 38.3364793})
+			f.Properties = geojson.Properties{"id": "google-mccrea", "name": "McCrea Vineyard", "region": "sonoma", "source": "google-maps", "source_url": link, "location_method": "google-maps", "uncertainty_m": 250, "approx": true}
+			fc := geojson.NewFeatureCollection()
+			fc.Append(f)
+			raw, _ := json.Marshal(fc)
+			if err := os.WriteFile(filepath.Join(dir, "us-vineyard-geography.geojson"), raw, 0644); err != nil {
+				t.Fatal(err)
+			}
+			s := &Server{vineyards: &vineyardData{entries: map[string][]byte{}, named: map[string]NamedVineyard{}}}
+			err := s.loadVineyardGeography(dir)
+			if link != "https://www.google.com/maps/place/McCrea+Vineyard/" {
+				if err == nil {
+					t.Fatal("non-Maps source accepted")
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			e := s.vineyards.named["google-mccrea"]
+			if e.Source != "google-maps" || e.LocationMethod != "google-maps" || e.UncertaintyM != 250 || e.LocationKind != "point" {
+				t.Fatalf("Google source metadata lost: %+v", e)
 			}
 		})
 	}

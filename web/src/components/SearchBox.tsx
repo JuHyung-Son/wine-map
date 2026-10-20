@@ -241,14 +241,14 @@ export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: P
       const asLabel = looksLikeLabel(query);
       Promise.all([api.search(query, ctl.signal), asLabel ? api.label(query, ctl.signal) : Promise.resolve(null)])
         .then(([s, l]) => {
-          // a label card is worth showing when it found something
-          const useful = l && (l.match || l.wine || l.chateau || l.bordeaux || l.candidates.length > 0);
+          // An exact catalog name is a name search, not an ambiguous label.
+          const exactName = s.results.some(r => r.name.localeCompare(query, undefined, {sensitivity: "base"}) === 0);
+          const useful = l && (l.match || l.wine || l.chateau || l.bordeaux || (!exactName && l.candidates.length > 0));
           setLabel(useful ? l : null);
-          // ambiguous labels list their candidates as the results
-          setResults(useful && !l.match && l.candidates.length ? l.candidates : s.results);
+          const shown = useful && !l.match && !exactName && l.candidates.length ? l.candidates : s.results;
+          setResults(shown);
           setActive(0);
           if (ctl.signal.aborted) return;
-          const shown = useful && !l.match && l.candidates.length ? l.candidates : s.results;
           const a = useful ? labelAction(l, () => {}, () => {}) : null;
           const takenId = l?.wine?.id ?? l?.chateau?.id ?? l?.bordeaux?.id ?? l?.lieudit?.id ?? l?.match?.id;
           searchMeasurement.current = { query, count: a ? 1 + shown.filter(r => r.id !== takenId).length : shown.length, type: useful ? "label" : "name", sent: false };

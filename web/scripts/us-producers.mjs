@@ -3,12 +3,13 @@ import fs from 'node:fs';
 import {launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:18093';
 const manifest=JSON.parse(fs.readFileSync(new URL('../../docs/us-producers-2026-10-19.json',import.meta.url)));
+const current=JSON.parse(fs.readFileSync(new URL('../../content/producers.json',import.meta.url)));
 const browser=await launch(),page=await browser.newPage({viewport:{width:1440,height:1000}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 try {
  for(const row of manifest.producers){
   const res=await page.request.get(base+'/api/producer/'+row.id);assert.equal(res.status(),200,row.id);
-  const p=await res.json();assert.equal(p.wines.length,row.wines,row.id);assert.equal(p.lonlat,null);
+  const p=await res.json(),expected=current.find(x=>x.id===row.id);assert.ok(expected,row.id);assert.equal(p.wines.length,expected.wines.length,row.id);assert.ok(p.wines.length>=row.wines,row.id);assert.deepEqual(p.lonlat,expected.lonlat);
   assert.ok(p.ko && p.sources.length);assert.equal(p.source_type,'official');
   const search=await (await page.request.get(base+'/api/search?q='+encodeURIComponent(p.ko)+'&limit=12')).json();
   assert.ok(search.results.some(x=>x.type==='producer'&&x.id===row.id),'KO search '+row.id);
@@ -33,5 +34,5 @@ try {
  await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await page.screenshot({path:'.tmp/shots/us-producers-mobile.png'});
  assert.deepEqual(errors,[]);
- console.log('PASS: 17 producers, 88 sourced wines, Korean search, vineyard backlinks, cross-region identity, producer/wine round trips, mobile');
+ console.log(`PASS: ${manifest.producers.length} original producers preserved and matched to current catalog; Korean search, vineyard backlinks, cross-region identity, producer/wine round trips, mobile`);
 } finally{await browser.close();}

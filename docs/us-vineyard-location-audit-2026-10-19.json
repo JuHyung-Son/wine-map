@@ -1,0 +1,2816 @@
+{
+  "accessed": "2026-10-19",
+  "scope": "Existing US named-vineyard catalog, plus vineyard-specific records in the two newly verified publisher maps. Not a census of all US vineyards.",
+  "complete": false,
+  "counts": {
+    "unlocated": 159,
+    "mapped_boundary": 35,
+    "mapped_point": 8
+  },
+  "source_snapshots": {
+    "bcellars_features_sha256": "93060e095f91582ce3ffbf0c6d741fb55e1bfec10bed6fe75d1e9f6df4500d62",
+    "twomey_app_sha256": "8f389bd6a7534af4a58a0b30b3fad6da0195864b411fce5439c52e91358ca2e1"
+  },
+  "limitations": [
+    "Unlocated rows are NOT considered complete. A fetched identity page is not geographic verification.",
+    "Cristom has an official aerial block map; georeferencing Jessie and the other four estate vineyards is unfinished. No winery-coordinate substitution was made.",
+    "Hirsch is a publisher-provided representative point, not 67 block boundaries.",
+    "No Google Maps places, geocodes, or coordinates were used. Google Search was used to discover original publisher pages.",
+    "B Cellars source has 55 records. One winery record and Sugarloaf (missing vineyard classification) were excluded; 53 vineyard polygons covering 28 names were imported.",
+    "Some official pages returned HTTP 403. OSM statewide Oregon and the existing named California polygons were also examined; name/region similarity alone was not used to assign boundaries."
+  ],
+  "vineyards": [
+    {
+      "id": "named-cix",
+      "name": "CIX",
+      "region": "sonoma",
+      "producer": "Aubert",
+      "source_url": "https://www.aubertwines.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-eastside",
+      "name": "Eastside",
+      "region": "sonoma",
+      "producer": "Aubert",
+      "source_url": "https://www.aubertwines.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.aubertwines.com/vineyards/eastside/"
+      ]
+    },
+    {
+      "id": "named-hudson",
+      "name": "Hudson",
+      "region": "napa",
+      "producer": "Aubert",
+      "source_url": "https://www.aubertwines.com/vineyards/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-2ba64a5a387787ef987711999d0957e2",
+        "bcellars-34fadfc5b60083a8be65a5a69faee6ad",
+        "bcellars-7aff20c1ca738330141e92abc8aba2c1",
+        "bcellars-80a9c6eb7592e09112c8df798e331f32",
+        "bcellars-9089546d094b2bcf314a5d446d0a788a",
+        "bcellars-9a78bee7fb6e29ea526ed4e107764660",
+        "bcellars-9aa7fe5f5c1a731ba4c507570b22f6c5",
+        "bcellars-b96beb4aa861cb470cfa4af8af3c24ab",
+        "bcellars-cbff39ec436947622e41efa944d4140d",
+        "bcellars-e3b87873bf2ff6d4fcdda3707773fb88",
+        "bcellars-ec307eb46ed5f4b2d453bb14ef17e12e"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-larry-hyde-sons",
+      "name": "Larry Hyde & Sons",
+      "region": "napa",
+      "producer": "Aubert",
+      "source_url": "https://www.aubertwines.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.aubertwines.com/vineyards/larry-hyde-and-sons/"
+      ]
+    },
+    {
+      "id": "named-lauren",
+      "name": "Lauren",
+      "region": "sonoma",
+      "producer": "Aubert",
+      "source_url": "https://www.aubertwines.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.aubertwines.com/vineyards/lauren/"
+      ]
+    },
+    {
+      "id": "named-park-avenue",
+      "name": "Park Avenue",
+      "region": "sonoma",
+      "producer": "Aubert",
+      "source_url": "https://www.aubertwines.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.aubertwines.com/vineyards/parkavenue/"
+      ]
+    },
+    {
+      "id": "named-powder-house",
+      "name": "Powder House",
+      "region": "sonoma",
+      "producer": "Aubert",
+      "source_url": "https://www.aubertwines.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.aubertwines.com/vineyards/powderhouse/"
+      ]
+    },
+    {
+      "id": "named-sugar-shack",
+      "name": "Sugar Shack",
+      "region": "napa",
+      "producer": "Aubert",
+      "source_url": "https://www.aubertwines.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.aubertwines.com/vineyards/sugar-shack/"
+      ]
+    },
+    {
+      "id": "named-uv",
+      "name": "UV",
+      "region": "sonoma",
+      "producer": "Aubert",
+      "source_url": "https://www.aubertwines.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-uv-sl",
+      "name": "UV-SL",
+      "region": "sonoma",
+      "producer": "Aubert",
+      "source_url": "https://www.aubertwines.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.aubertwines.com/vineyards/uv-sl/"
+      ]
+    },
+    {
+      "id": "named-beckstoffer-to-kalon",
+      "name": "Beckstoffer To Kalon",
+      "region": "napa",
+      "producer": "Beckstoffer Vineyards",
+      "source_url": "https://beckstoffervineyards.com/vineyard/heritage/dr-crane/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-0859767a1695470fbc18b07241c9558c"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-beckstoffer-dr-crane",
+      "name": "Beckstoffer Dr. Crane",
+      "region": "napa",
+      "producer": "Beckstoffer Vineyards",
+      "source_url": "https://beckstoffervineyards.com/vineyard/heritage/dr-crane/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-51586981647e07aa0e46def50c466ddb"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-beckstoffer-bourn",
+      "name": "Beckstoffer Bourn",
+      "region": "napa",
+      "producer": "Beckstoffer Vineyards",
+      "source_url": "https://beckstoffervineyards.com/vineyard/heritage/dr-crane/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-1cb091261f8a3d53ada296db05ea02de"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-beckstoffer-las-piedras",
+      "name": "Beckstoffer Las Piedras",
+      "region": "napa",
+      "producer": "Beckstoffer Vineyards",
+      "source_url": "https://beckstoffervineyards.com/vineyard/heritage/dr-crane/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-06df67c3772e7ae82586d60ae30283b3"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-beckstoffer-georges-iii",
+      "name": "Beckstoffer Georges III",
+      "region": "napa",
+      "producer": "Beckstoffer Vineyards",
+      "source_url": "https://beckstoffervineyards.com/vineyard/heritage/dr-crane/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-1d119f5a615d84b11cdd598f7ef91c6a"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-beckstoffer-missouri-hopper",
+      "name": "Beckstoffer Missouri Hopper",
+      "region": "napa",
+      "producer": "Beckstoffer Vineyards",
+      "source_url": "https://beckstoffervineyards.com/vineyard/heritage/dr-crane/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-a2d08b699e527fb8b68d076a6ad1f39e"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-marthas-vineyard",
+      "name": "Martha’s Vineyard",
+      "region": "napa",
+      "producer": "Heitz Cellar",
+      "source_url": "https://heitzcellar.com/holiday2025/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://heitzcellar.com/purchase-2/marthas-vineyard-cabernet-sauvignon-oakville-napa-valley/"
+      ]
+    },
+    {
+      "id": "named-trailside-vineyard",
+      "name": "Trailside Vineyard",
+      "region": "napa",
+      "producer": "Heitz Cellar",
+      "source_url": "https://heitzcellar.com/holiday2025/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://heitzcellar.com/purchase-2/trailside-vineyard-cabernet-sauvignon-rutherford-napa-valley/"
+      ]
+    },
+    {
+      "id": "named-linda-falls-vineyard",
+      "name": "Linda Falls Vineyard",
+      "region": "napa",
+      "producer": "Heitz Cellar",
+      "source_url": "https://heitzcellar.com/holiday2025/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://heitzcellar.com/purchase-2/linda-falls-vineyard-cabernet-sauvignon-howell-mountain-napa-valley/"
+      ]
+    },
+    {
+      "id": "named-quartz-creek-vineyard",
+      "name": "Quartz Creek Vineyard",
+      "region": "napa",
+      "producer": "Heitz Cellar",
+      "source_url": "https://heitzcellar.com/holiday2025/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-bracken-vineyard",
+      "name": "Bracken Vineyard",
+      "region": "willamette",
+      "producer": "Walter Scott Wines",
+      "source_url": "https://www.walterscottwines.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-hyland-vineyard",
+      "name": "Hyland Vineyard",
+      "region": "willamette",
+      "producer": "Walter Scott Wines",
+      "source_url": "https://www.walterscottwines.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-sequitur-vineyard",
+      "name": "Sequitur Vineyard",
+      "region": "willamette",
+      "producer": "Walter Scott Wines",
+      "source_url": "https://www.walterscottwines.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-witness-tree-vineyard",
+      "name": "Witness Tree Vineyard",
+      "region": "willamette",
+      "producer": "Walter Scott Wines",
+      "source_url": "https://www.walterscottwines.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-fir-crest-vineyard",
+      "name": "Fir Crest Vineyard",
+      "region": "willamette",
+      "producer": "Walter Scott Wines",
+      "source_url": "https://www.walterscottwines.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-justice-vineyard",
+      "name": "Justice Vineyard",
+      "region": "willamette",
+      "producer": "Walter Scott Wines",
+      "source_url": "https://www.walterscottwines.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-sojeau-vineyard",
+      "name": "Sojeau Vineyard",
+      "region": "willamette",
+      "producer": "Walter Scott Wines",
+      "source_url": "https://www.walterscottwines.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-x-novo-vineyard",
+      "name": "X Novo Vineyard",
+      "region": "willamette",
+      "producer": "Walter Scott Wines",
+      "source_url": "https://www.walterscottwines.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-freedom-hill-vineyard",
+      "name": "Freedom Hill Vineyard",
+      "region": "willamette",
+      "producer": "Walter Scott Wines",
+      "source_url": "https://www.walterscottwines.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-koosah-vineyard",
+      "name": "Koosah Vineyard",
+      "region": "willamette",
+      "producer": "Walter Scott Wines",
+      "source_url": "https://www.walterscottwines.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-temperance-hill-vineyard",
+      "name": "Temperance Hill Vineyard",
+      "region": "willamette",
+      "producer": "Walter Scott Wines",
+      "source_url": "https://www.walterscottwines.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-bergstrom-vineyard",
+      "name": "Bergström Vineyard",
+      "region": "willamette",
+      "producer": "Bergström Wines",
+      "source_url": "https://bergstromwines.com/place/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-winery-block",
+      "name": "Winery Block",
+      "region": "willamette",
+      "producer": "Bergström Wines",
+      "source_url": "https://bergstromwines.com/place/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-la-spirale-vineyard",
+      "name": "La Spirale Vineyard",
+      "region": "willamette",
+      "producer": "Bergström Wines",
+      "source_url": "https://bergstromwines.com/place/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-le-pre-du-col-vineyard",
+      "name": "Le Pré du Col Vineyard",
+      "region": "willamette",
+      "producer": "Bergström Wines",
+      "source_url": "https://bergstromwines.com/place/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-silice-vineyard",
+      "name": "Silice Vineyard",
+      "region": "willamette",
+      "producer": "Bergström Wines",
+      "source_url": "https://bergstromwines.com/place/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-beaux-freres-vineyard",
+      "name": "Beaux Frères Vineyard",
+      "region": "willamette",
+      "producer": "Beaux Frères",
+      "source_url": "https://beauxfreres.com/the-land/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-upper-terrace-vineyard",
+      "name": "Upper Terrace Vineyard",
+      "region": "willamette",
+      "producer": "Beaux Frères",
+      "source_url": "https://beauxfreres.com/the-land/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-shea-vineyard",
+      "name": "Shea Vineyard",
+      "region": "willamette",
+      "producer": "Penner-Ash Wine Cellars",
+      "source_url": "https://www.pennerash.com/vineyards.html",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "osm-way-33236860",
+        "osm-way-33236921"
+      ],
+      "location_sources": [
+        "https://www.openstreetmap.org/way/33236860",
+        "https://www.openstreetmap.org/way/33236921"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-ridgecrest-vineyard",
+      "name": "Ridgecrest Vineyard",
+      "region": "willamette",
+      "producer": "Penner-Ash Wine Cellars",
+      "source_url": "https://www.pennerash.com/vineyards.html",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.pennerash.com/ridgecrest-vineyard.html"
+      ]
+    },
+    {
+      "id": "named-brambill-hill-vineyard",
+      "name": "Brambill Hill Vineyard",
+      "region": "willamette",
+      "producer": "Penner-Ash Wine Cellars",
+      "source_url": "https://www.pennerash.com/vineyards.html",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.pennerash.com/brambill-hill-vineyard.html"
+      ]
+    },
+    {
+      "id": "named-elevee-vineyard",
+      "name": "Élevée Vineyard",
+      "region": "willamette",
+      "producer": "Penner-Ash Wine Cellars",
+      "source_url": "https://www.pennerash.com/vineyards.html",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.pennerash.com/elevee-vineyard.html"
+      ]
+    },
+    {
+      "id": "named-bella-vida-vineyard",
+      "name": "Bella Vida Vineyard",
+      "region": "willamette",
+      "producer": "Penner-Ash Wine Cellars",
+      "source_url": "https://www.pennerash.com/vineyards.html",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.pennerash.com/bella-vida-vineyard.html"
+      ]
+    },
+    {
+      "id": "named-knudsen-vineyard",
+      "name": "Knudsen Vineyard",
+      "region": "willamette",
+      "producer": "Penner-Ash Wine Cellars",
+      "source_url": "https://www.pennerash.com/vineyards.html",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.pennerash.com/knudsen-vineyard.html"
+      ]
+    },
+    {
+      "id": "named-aegrina-vineyard",
+      "name": "Aegrina Vineyard",
+      "region": "willamette",
+      "producer": "Penner-Ash Wine Cellars",
+      "source_url": "https://www.pennerash.com/vineyards.html",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.pennerash.com/aegrina-vineyard.html"
+      ]
+    },
+    {
+      "id": "named-palmer-creek-vineyard",
+      "name": "Palmer Creek Vineyard",
+      "region": "willamette",
+      "producer": "Penner-Ash Wine Cellars",
+      "source_url": "https://www.pennerash.com/vineyards.html",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.pennerash.com/palmer-creek-vineyard.html"
+      ]
+    },
+    {
+      "id": "named-zena-crown-vineyard",
+      "name": "Zena Crown Vineyard",
+      "region": "willamette",
+      "producer": "Penner-Ash Wine Cellars",
+      "source_url": "https://www.pennerash.com/vineyards.html",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.pennerash.com/zena-crown-vineyard.html"
+      ]
+    },
+    {
+      "id": "named-elk-cove-winery-estate",
+      "name": "Elk Cove Winery Estate",
+      "region": "willamette",
+      "producer": "Elk Cove Vineyards",
+      "source_url": "https://elkcove.com/our-vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-clay-court",
+      "name": "Clay Court",
+      "region": "willamette",
+      "producer": "Elk Cove Vineyards",
+      "source_url": "https://elkcove.com/our-vineyards/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "osm-relation-20201487"
+      ],
+      "location_sources": [
+        "https://www.openstreetmap.org/relation/20201487"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-five-mountain",
+      "name": "Five Mountain",
+      "region": "willamette",
+      "producer": "Elk Cove Vineyards",
+      "source_url": "https://elkcove.com/our-vineyards/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "osm-relation-20201452"
+      ],
+      "location_sources": [
+        "https://www.openstreetmap.org/relation/20201452"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-mount-richmond",
+      "name": "Mount Richmond",
+      "region": "willamette",
+      "producer": "Elk Cove Vineyards",
+      "source_url": "https://elkcove.com/our-vineyards/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "osm-way-753135246",
+        "osm-way-753135247",
+        "osm-way-753135248",
+        "osm-way-753135249",
+        "osm-way-753135250",
+        "osm-way-753135251",
+        "osm-way-753135252"
+      ],
+      "location_sources": [
+        "https://www.openstreetmap.org/way/753135246",
+        "https://www.openstreetmap.org/way/753135247",
+        "https://www.openstreetmap.org/way/753135248",
+        "https://www.openstreetmap.org/way/753135249",
+        "https://www.openstreetmap.org/way/753135250",
+        "https://www.openstreetmap.org/way/753135251",
+        "https://www.openstreetmap.org/way/753135252"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-goodrich",
+      "name": "Goodrich",
+      "region": "willamette",
+      "producer": "Elk Cove Vineyards",
+      "source_url": "https://elkcove.com/our-vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://elkcove.com/our-vineyards/#goodrichvineyard",
+        "https://elkcove.com/our-wines/goodrich/"
+      ]
+    },
+    {
+      "id": "named-windhill",
+      "name": "Windhill",
+      "region": "willamette",
+      "producer": "Elk Cove Vineyards",
+      "source_url": "https://elkcove.com/our-vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://elkcove.com/our-vineyards/#windhillvineyard"
+      ]
+    },
+    {
+      "id": "named-madrona-ranch",
+      "name": "Madrona Ranch",
+      "region": "napa",
+      "producer": "Abreu Vineyards",
+      "source_url": "https://www.abreuvineyards.com/wines/rothwell/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.abreuvineyards.com/wines/madrona"
+      ]
+    },
+    {
+      "id": "named-cappella",
+      "name": "Cappella",
+      "region": "napa",
+      "producer": "Abreu Vineyards",
+      "source_url": "https://www.abreuvineyards.com/wines/rothwell/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.abreuvineyards.com/wines/cappella"
+      ]
+    },
+    {
+      "id": "named-la-boheme-block",
+      "name": "La Bohème Block",
+      "region": "willamette",
+      "producer": "Elk Cove Vineyards",
+      "source_url": "https://elkcove.com/our-vineyards/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "osm-relation-20201416"
+      ],
+      "location_sources": [
+        "https://www.openstreetmap.org/relation/20201416"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-roosevelt-block",
+      "name": "Roosevelt Block",
+      "region": "willamette",
+      "producer": "Elk Cove Vineyards",
+      "source_url": "https://elkcove.com/our-vineyards/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "osm-relation-20201417"
+      ],
+      "location_sources": [
+        "https://www.openstreetmap.org/relation/20201417"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-thorevilos",
+      "name": "Thorevilos",
+      "region": "napa",
+      "producer": "Abreu Vineyards",
+      "source_url": "https://www.abreuvineyards.com/wines/thorevilos/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.abreuvineyards.com/wines/thorevilos"
+      ]
+    },
+    {
+      "id": "named-las-posadas",
+      "name": "Las Posadas",
+      "region": "napa",
+      "producer": "Abreu Vineyards",
+      "source_url": "https://www.abreuvineyards.com/wines/howell/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-penner-ash-estate-vineyards",
+      "name": "Penner-Ash Estate Vineyards",
+      "region": "willamette",
+      "producer": "Penner-Ash Wine Cellars",
+      "source_url": "https://www.pennerash.com/vineyards.html",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.pennerash.com/penner-ash-estate-vineyard.html"
+      ]
+    },
+    {
+      "id": "named-durell-vineyard",
+      "name": "Durell Vineyard",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "source_url": "https://kistlervineyards.com/press/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-dutton-ranch",
+      "name": "Dutton Ranch",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "source_url": "https://kistlervineyards.com/press/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-kistler-vineyard",
+      "name": "Kistler Vineyard",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "source_url": "https://kistlervineyards.com/press/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-laguna-ridge-vineyard",
+      "name": "Laguna Ridge Vineyard",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "source_url": "https://kistlervineyards.com/press/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-mccrea-vineyard",
+      "name": "McCrea Vineyard",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "source_url": "https://kistlervineyards.com/press/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-stock-ranch",
+      "name": "Stock Ranch",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "source_url": "https://kistlervineyards.com/press/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-stone-flat-vineyard",
+      "name": "Stone Flat Vineyard",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "source_url": "https://kistlervineyards.com/press/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-trenton-roadhouse-vineyard",
+      "name": "Trenton Roadhouse Vineyard",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "source_url": "https://kistlervineyards.com/press/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-vine-hill-vineyard",
+      "name": "Vine Hill Vineyard",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "source_url": "https://kistlervineyards.com/press/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-silver-belt-vineyard",
+      "name": "Silver Belt Vineyard",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "source_url": "https://kistlervineyards.com/press/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-hop-barn-hill",
+      "name": "Hop Barn Hill",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/hop-barn-hill/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-blue-slide-ridge",
+      "name": "Blue Slide Ridge",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/blue-slide-ridge/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-bondi-home-ranch",
+      "name": "Bondi Home Ranch",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/bondi-home-ranch/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-charles-ranch",
+      "name": "Charles Ranch",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/charles-ranch/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-giuseppe-luisa",
+      "name": "Giuseppe & Luisa",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/giuseppe-luisa/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-jackass-hill",
+      "name": "Jackass Hill",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/jackass-hill/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-jackass-vineyard",
+      "name": "Jackass Vineyard",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/jackass-vineyard/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-sky-ridge-vineyard",
+      "name": "Sky Ridge Vineyard",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/sky-ridge-vineyard/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-lolita-ranch",
+      "name": "Lolita Ranch",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/lolita-ranch/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-moonshine-ranch",
+      "name": "Moonshine Ranch",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/moonshine-ranch/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-three-sisters-vineyard",
+      "name": "Three Sisters Vineyard",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/three-sisters-vineyard/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-vellutini-ranch",
+      "name": "Vellutini Ranch",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/vellutini-ranch/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-wild-thyme-vineyard",
+      "name": "Wild Thyme Vineyard",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/wild-thyme-vineyard/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-zio-tony-ranch",
+      "name": "Zio Tony Ranch",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/zio-tony-ranch/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-chico-s-hill",
+      "name": "Chico’s Hill",
+      "region": "sonoma",
+      "producer": "Martinelli",
+      "source_url": "https://www.martinelliwinery.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.martinelliwinery.com/vineyard/chicos-hill/"
+      ],
+      "candidate_map": "https://www.martinelliwinery.com/vineyards/"
+    },
+    {
+      "id": "named-lytton-springs",
+      "name": "Lytton Springs",
+      "region": "sonoma",
+      "producer": "Ridge Vineyards",
+      "source_url": "https://www.ridgewine.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.ridgewine.com/visit/lytton-springs/"
+      ]
+    },
+    {
+      "id": "named-geyserville",
+      "name": "Geyserville",
+      "region": "sonoma",
+      "producer": "Ridge Vineyards",
+      "source_url": "https://www.ridgewine.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-pagani-ranch",
+      "name": "Pagani Ranch",
+      "region": "sonoma",
+      "producer": "Ridge Vineyards",
+      "source_url": "https://www.ridgewine.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-east-bench",
+      "name": "East Bench",
+      "region": "sonoma",
+      "producer": "Ridge Vineyards",
+      "source_url": "https://www.ridgewine.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-john-s-creek-vineyard",
+      "name": "John's Creek Vineyard",
+      "region": "napa",
+      "producer": "Far Niente",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-john-c-sullenger-vineyard",
+      "name": "John C. Sullenger Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-starling-crossing-vineyard",
+      "name": "Starling Crossing Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-quicksilver-vineyard",
+      "name": "Quicksilver Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-state-ranch",
+      "name": "State Ranch",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-dragonfly-vineyard",
+      "name": "Dragonfly Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-morisoli-vineyard",
+      "name": "Morisoli Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-cfd8813c5263bff2d06216ee082e9229"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-carpenter-vineyard",
+      "name": "Carpenter Vineyard",
+      "region": "napa",
+      "producer": "Far Niente",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-barrow-lane-vineyard",
+      "name": "Barrow Lane Vineyard",
+      "region": "napa",
+      "producer": "Far Niente",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-lattice-run",
+      "name": "Lattice Run",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-branding-iron-vineyard",
+      "name": "Branding Iron Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-saxon-priest-vineyard",
+      "name": "Saxon Priest Vineyard",
+      "region": "sonoma",
+      "producer": "EnRoute",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-hawk-s-cradle",
+      "name": "Hawk's Cradle",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-c-c-ranch",
+      "name": "C.C. Ranch",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-mina-vineyard",
+      "name": "Mina Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-grand-sky-vineyard",
+      "name": "Grand Sky Vineyard",
+      "region": "napa",
+      "producer": "Far Niente / Nickel & Nickel / Bella Union / Post & Beam",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-amber-ridge-vineyard",
+      "name": "Amber Ridge Vineyard",
+      "region": "sonoma",
+      "producer": "EnRoute",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-pellet-ranch",
+      "name": "Pellet Ranch",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-northern-spy-vineyard",
+      "name": "Northern Spy Vineyard",
+      "region": "sonoma",
+      "producer": "EnRoute",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-martin-stelling-vineyard",
+      "name": "Martin Stelling Vineyard",
+      "region": "napa",
+      "producer": "Far Niente / Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-truchard-vineyard",
+      "name": "Truchard Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-fog-break-vineyard",
+      "name": "Fog Break Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-element-28",
+      "name": "Element 28",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-vaca-vista-vineyard",
+      "name": "Vaca Vista Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-decarle-vineyard",
+      "name": "DeCarle Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-kenefick-vineyard",
+      "name": "Kenefick Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-6b42d1efbe1d014928cc9722b50918fb",
+        "bcellars-a231e8688be78ec892147137d4a119a4"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-air-show-vineyard",
+      "name": "Air Show Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-berlenbach-vineyard",
+      "name": "Berlenbach Vineyard",
+      "region": "napa",
+      "producer": "Far Niente / Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-north-rancho",
+      "name": "North Rancho",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-bella-union-estate-vineyard",
+      "name": "Bella Union Estate Vineyard",
+      "region": "napa",
+      "producer": "Bella Union",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-beatty-ranch",
+      "name": "Beatty Ranch",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-hallberg-vineyard",
+      "name": "Hallberg Vineyard",
+      "region": "sonoma",
+      "producer": "EnRoute",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-bear-track-vineyard",
+      "name": "Bear Track Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-black-emerald-vineyard",
+      "name": "Black Emerald Vineyard",
+      "region": "sonoma",
+      "producer": "EnRoute",
+      "source_url": "https://farniente.com/vineyards",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-bjornson-estate-vineyard",
+      "name": "Björnson Estate Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-eola-springs-vineyard",
+      "name": "Eola Springs Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-holmes-hill-vineyard",
+      "name": "Holmes Hill Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-royer-vineyard",
+      "name": "Royer Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-seven-springs-vineyard",
+      "name": "Seven Springs Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-stiling-vineyard",
+      "name": "Stiling Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-von-oehsen-vineyard",
+      "name": "Von Oehsen Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-trisaetum-vineyard",
+      "name": "Trisaetum Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-arcus-vineyard",
+      "name": "Arcus Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-durant-vineyard",
+      "name": "Durant Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-meredith-mitchell-vineyard",
+      "name": "Meredith Mitchell Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-stermer-vineyard",
+      "name": "Stermer Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-eileen-vineyard",
+      "name": "Eileen Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/eileen-vineyard/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://cristomvineyards.com/vineyards/eileen-vineyard/",
+        "https://cristomvineyards.com/vineyards/eileen-vineyard"
+      ],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-jessie-vineyard",
+      "name": "Jessie Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/jessie-vineyard/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://cristomvineyards.com/vineyards/jessie-vineyard/",
+        "https://cristomvineyards.com/vineyards/jessie-vineyard"
+      ],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-louise-vineyard",
+      "name": "Louise Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/louise-vineyard/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://cristomvineyards.com/vineyards/louise-vineyard/",
+        "https://cristomvineyards.com/vineyards/louise-vineyard"
+      ],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-marjorie-vineyard",
+      "name": "Marjorie Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/marjorie-vineyard/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://cristomvineyards.com/vineyards/marjorie-vineyard/",
+        "https://cristomvineyards.com/vineyards/marjorie-vineyard"
+      ],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-paul-gerrie-vineyard",
+      "name": "Paul Gerrie Vineyard",
+      "region": "willamette",
+      "producer": "Cristom Vineyards",
+      "source_url": "https://cristomvineyards.com/vineyards/paul-gerrie-vineyard/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://cristomvineyards.com/vineyards/paul-gerrie-vineyard/",
+        "https://cristomvineyards.com/vineyards/paul-gerrie-vineyard"
+      ],
+      "candidate_map": "https://cristomvineyards.com/vineyards/"
+    },
+    {
+      "id": "named-s-l-v-vineyard",
+      "name": "S.L.V. Vineyard",
+      "region": "napa",
+      "producer": "Stag’s Leap Wine Cellars",
+      "source_url": "https://www.stagsleapwinecellars.com/estate/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-fay-vineyard",
+      "name": "FAY Vineyard",
+      "region": "napa",
+      "producer": "Stag’s Leap Wine Cellars",
+      "source_url": "https://www.stagsleapwinecellars.com/estate/vineyards/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-roserock-vineyard",
+      "name": "Roserock Vineyard",
+      "region": "willamette",
+      "producer": "Drouhin Oregon",
+      "source_url": "https://roserockoregon.com/our-vineyard/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "osm-way-738358693"
+      ],
+      "location_sources": [
+        "https://www.openstreetmap.org/way/738358693"
+      ],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-charles-heintz-vineyard",
+      "name": "Charles Heintz Vineyard",
+      "region": "sonoma",
+      "producer": "Senses Wines",
+      "source_url": "https://www.senseswines.com/wines",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-kanzler-vineyard",
+      "name": "Kanzler Vineyard",
+      "region": "sonoma",
+      "producer": "Senses Wines",
+      "source_url": "https://www.senseswines.com/wines",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.senseswines.com/wine/kanzler-vineyard"
+      ]
+    },
+    {
+      "id": "named-silver-eagle-vineyard",
+      "name": "Silver Eagle Vineyard",
+      "region": "sonoma",
+      "producer": "Senses Wines",
+      "source_url": "https://www.senseswines.com/wines",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-el-diablo-vineyard",
+      "name": "El Diablo Vineyard",
+      "region": "sonoma",
+      "producer": "Senses Wines",
+      "source_url": "https://www.senseswines.com/wines",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-b-a-thieriot-vineyard",
+      "name": "B.A. Thieriot Vineyard",
+      "region": "sonoma",
+      "producer": "Senses Wines",
+      "source_url": "https://www.senseswines.com/wines",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.senseswines.com/wine/ba-thieriot"
+      ]
+    },
+    {
+      "id": "named-terra-de-promissio",
+      "name": "Terra de Promissio",
+      "region": "sonoma",
+      "producer": "Senses Wines",
+      "source_url": "https://www.senseswines.com/wines",
+      "status": "mapped_point",
+      "geometry_ids": [
+        "wikidata-Q7703156"
+      ],
+      "location_sources": [
+        "https://www.wikidata.org/wiki/Q7703156"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-perry-ranch",
+      "name": "Perry Ranch",
+      "region": "sonoma",
+      "producer": "Senses Wines",
+      "source_url": "https://www.senseswines.com/wines",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-dutton-bodega-vineyard",
+      "name": "Dutton Bodega Vineyard",
+      "region": "sonoma",
+      "producer": "Senses Wines",
+      "source_url": "https://www.senseswines.com/wines",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.senseswines.com/wine/dutton-bodega"
+      ]
+    },
+    {
+      "id": "named-bodega-thieriot-vineyard",
+      "name": "Bodega Thieriot Vineyard",
+      "region": "sonoma",
+      "producer": "Senses Wines",
+      "source_url": "https://www.senseswines.com/wines",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.senseswines.com/wine/bodega-thieriot"
+      ]
+    },
+    {
+      "id": "named-hillcrest-vineyard",
+      "name": "Hillcrest Vineyard",
+      "region": "sonoma",
+      "producer": "Senses Wines",
+      "source_url": "https://www.senseswines.com/wines",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-lewman-vineyard",
+      "name": "Lewman Vineyard",
+      "region": "willamette",
+      "producer": "Bethel Heights Vineyard",
+      "source_url": "https://www.bethelheights.com/wine-fact-sheets/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-kronos-vineyard",
+      "name": "Kronos Vineyard",
+      "region": "napa",
+      "producer": "Corison Winery",
+      "source_url": "https://www.corison.com/all-wines/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-sunbasket-vineyard",
+      "name": "Sunbasket Vineyard",
+      "region": "napa",
+      "producer": "Corison Winery",
+      "source_url": "https://www.corison.com/all-wines/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-spottswoode-marys-block",
+      "name": "Spottswoode Mary’s Block",
+      "region": "napa",
+      "producer": "Spottswoode Estate Vineyard & Winery",
+      "source_url": "https://spottswoode.com/spottswoode-wines/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-rossi-vineyard",
+      "name": "Rossi Vineyard",
+      "region": "napa",
+      "producer": "Spottswoode Estate Vineyard & Winery",
+      "source_url": "https://spottswoode.com/spottswoode-wines/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-spring-creek-vineyard",
+      "name": "Spring Creek Vineyard",
+      "region": "napa",
+      "producer": "Spottswoode Estate Vineyard & Winery",
+      "source_url": "https://spottswoode.com/spottswoode-wines/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-abbott-claim-vineyard",
+      "name": "Abbott Claim Vineyard",
+      "region": "willamette",
+      "producer": "Ken Wright Cellars",
+      "source_url": "https://kenwrightcellars.com/trade/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-bonnie-jean-vineyard",
+      "name": "Bonnie Jean Vineyard",
+      "region": "willamette",
+      "producer": "Ken Wright Cellars",
+      "source_url": "https://kenwrightcellars.com/trade/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-bryce-vineyard",
+      "name": "Bryce Vineyard",
+      "region": "willamette",
+      "producer": "Ken Wright Cellars",
+      "source_url": "https://kenwrightcellars.com/trade/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-canary-hill-vineyard",
+      "name": "Canary Hill Vineyard",
+      "region": "willamette",
+      "producer": "Ken Wright Cellars",
+      "source_url": "https://kenwrightcellars.com/trade/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-carter-vineyard",
+      "name": "Carter Vineyard",
+      "region": "willamette",
+      "producer": "Ken Wright Cellars",
+      "source_url": "https://kenwrightcellars.com/trade/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-guadalupe-vineyard",
+      "name": "Guadalupe Vineyard",
+      "region": "willamette",
+      "producer": "Ken Wright Cellars",
+      "source_url": "https://kenwrightcellars.com/trade/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-hirschy-vineyard",
+      "name": "Hirschy Vineyard",
+      "region": "willamette",
+      "producer": "Ken Wright Cellars",
+      "source_url": "https://kenwrightcellars.com/trade/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-latchkey-vineyard",
+      "name": "Latchkey Vineyard",
+      "region": "willamette",
+      "producer": "Ken Wright Cellars",
+      "source_url": "https://kenwrightcellars.com/trade/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-mccrone-vineyard",
+      "name": "McCrone Vineyard",
+      "region": "willamette",
+      "producer": "Ken Wright Cellars",
+      "source_url": "https://kenwrightcellars.com/trade/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-savoya-vineyard",
+      "name": "Savoya Vineyard",
+      "region": "willamette",
+      "producer": "Ken Wright Cellars",
+      "source_url": "https://kenwrightcellars.com/trade/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-tanager-vineyard",
+      "name": "Tanager Vineyard",
+      "region": "willamette",
+      "producer": "Ken Wright Cellars",
+      "source_url": "https://kenwrightcellars.com/trade/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-tsai-vineyard",
+      "name": "Tsai Vineyard",
+      "region": "willamette",
+      "producer": "Goodfellow Family Cellars",
+      "source_url": "https://goodfellowfamilycellars.com/vintages/2024/8/13/2022",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-whistling-ridge-vineyard",
+      "name": "Whistling Ridge Vineyard",
+      "region": "willamette",
+      "producer": "Goodfellow Family Cellars",
+      "source_url": "https://goodfellowfamilycellars.com/vintages/2024/8/13/2022",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-williams-selyem-estate-vineyard",
+      "name": "Williams Selyem Estate Vineyard",
+      "region": "sonoma",
+      "producer": "Williams Selyem",
+      "source_url": "https://www.williamsselyem.com/vineyards/williams-selyem-estate-vineyard/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.williamsselyem.com/vineyards/williams-selyem-estate-vineyard/",
+        "https://www.williamsselyem.com/vineyards/williams-selyem-estate-vineyard/#top"
+      ]
+    },
+    {
+      "id": "named-lewis-macgregor-estate-vineyard",
+      "name": "Lewis MacGregor Estate Vineyard",
+      "region": "sonoma",
+      "producer": "Williams Selyem",
+      "source_url": "https://www.williamsselyem.com/vineyards/lewis-macgregor-estate-vineyard/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.williamsselyem.com/vineyards/lewis-macgregor-estate-vineyard/",
+        "https://www.williamsselyem.com/vineyards/lewis-macgregor-estate-vineyard/#top"
+      ]
+    },
+    {
+      "id": "named-drake-estate-vineyard",
+      "name": "Drake Estate Vineyard",
+      "region": "sonoma",
+      "producer": "Williams Selyem",
+      "source_url": "https://www.williamsselyem.com/vineyards/drake-estate-vineyard/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "ok",
+      "individual_pages": [
+        "https://www.williamsselyem.com/vineyards/drake-estate-vineyard/",
+        "https://www.williamsselyem.com/vineyards/drake-estate-vineyard/#top"
+      ]
+    },
+    {
+      "id": "named-mineral-springs-ranch",
+      "name": "Mineral Springs Ranch",
+      "region": "willamette",
+      "producer": "Soter Vineyards",
+      "source_url": "https://www.sotervineyards.com/soter-vineyards-assets/",
+      "status": "unlocated",
+      "geometry_ids": [],
+      "location_sources": [],
+      "identity_page_fetch": "HTTP Error 403: Forbidden",
+      "individual_pages": []
+    },
+    {
+      "id": "named-jewell-vineyard",
+      "name": "Jewell Vineyard",
+      "region": "sonoma",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-0d5ba085528ed818495d6318256737fb"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-monte-rosso-vineyard",
+      "name": "Monte Rosso Vineyard",
+      "region": "sonoma",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-167c09cc32458ef5f504ab20afd9a61a",
+        "bcellars-1d515c36571b5a26a70170ada0c61899",
+        "bcellars-3595c6bcfbfd90cd95d9f119ab33d89c",
+        "bcellars-f8176d74c16b90e76d4faee13245b771"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-manzana-vineyard",
+      "name": "Manzana Vineyard",
+      "region": "sonoma",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-29ae78da5d4453ec70f2d0254a1e0331"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-paradise-vineyard",
+      "name": "Paradise Vineyard",
+      "region": "sonoma",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-2d38c7ea860a32927cf5feba30f2d9d2"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-oakville-ranch",
+      "name": "Oakville Ranch",
+      "region": "napa",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-35dc12ca655019eea2068deec9fb6351",
+        "bcellars-60e9893b0e148c6eae9d5ede393328bf",
+        "bcellars-6e8645b7640f91a9df740ad338da482d",
+        "bcellars-da1c5538802a91871d73c2a3949feaf4",
+        "bcellars-fb70888cadfb0cb62bbb948ec7a4418d"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-stagecoach-vineyard",
+      "name": "Stagecoach Vineyard",
+      "region": "napa",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-43312cfd25596e6826cf6739abed5e47",
+        "bcellars-7c67590e5a8bde256c6c48b2b8afa7b7",
+        "bcellars-c99eaac00de0cda30978539b8fa5484c",
+        "bcellars-dbbad06b2e2f8b529ecdba7f911feebc",
+        "bcellars-eea590b94d11fbbdf930fd0892a843cc"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-brown-ranch",
+      "name": "Brown Ranch",
+      "region": "napa",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-5f58d612f2b94f8969510ea7a75674b2"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-ehrlich-vineyard",
+      "name": "Ehrlich Vineyard",
+      "region": "napa",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-7f98742adc48b66965a8ea04605626e3"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-beckstoffer-carneros-lake-vineyard",
+      "name": "Beckstoffer Carneros Lake Vineyard",
+      "region": "napa",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-8a1d945036b80c5f6c2d3d157f7a935a"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-giannone-vineyard",
+      "name": "Giannone Vineyard",
+      "region": "napa",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-921b428611d23d6eea712fbfef2dc061"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-grist-vineyard",
+      "name": "Grist Vineyard",
+      "region": "sonoma",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-97f1a829680e75826d59b4e5f978bd41"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-kick-ranch-vineyard",
+      "name": "Kick Ranch Vineyard",
+      "region": "sonoma",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-98c43a3e55567d600fd721c1e7fb8448"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-star-vineyard",
+      "name": "Star Vineyard",
+      "region": "napa",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-a4adcfad6011492c6cb22e717e6603f5"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-game-farm-vineyard",
+      "name": "Game Farm Vineyard",
+      "region": "napa",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-a667c688a3edf42d4feb0e4f7abb379a"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-calesa-vineyard",
+      "name": "Calesa Vineyard",
+      "region": "sonoma",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-b20c3db60f15934dccb9af1bcc194178",
+        "bcellars-be86dd63fa9eb1edc26cd0b56c66d173",
+        "bcellars-c6e77875a1ec73639ae29b1e350f0048"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-bridgeline-vineyard",
+      "name": "Bridgeline Vineyard",
+      "region": "napa",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-cae04a5c30476923665328eb17c6cf34"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-beckstoffer-orchard-avenue-vineyard",
+      "name": "Beckstoffer Orchard Avenue Vineyard",
+      "region": "napa",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-e28d4b917150ca15b852629e37533ce3",
+        "bcellars-e80153afb7db0882c11a95f67ad85e90"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-frediani-vineyard",
+      "name": "Frediani Vineyard",
+      "region": "napa",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-f0b8dae81b803ec5bf366529ff057ac0"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-nightwing-vineyard",
+      "name": "Nightwing Vineyard",
+      "region": "sonoma",
+      "producer": "B Cellars",
+      "source_url": "https://www.bcellars.com/vineyard-maps/",
+      "status": "mapped_boundary",
+      "geometry_ids": [
+        "bcellars-fe1e35de37f6eff6e907da65f7e788c8"
+      ],
+      "location_sources": [
+        "https://maps.bcellars.com/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-calistoga-estate-vineyard",
+      "name": "Calistoga Estate Vineyard",
+      "region": "napa",
+      "producer": "Twomey",
+      "source_url": "https://twomey.com/vineyards/north-coast/calistoga-estate-vineyard/",
+      "status": "mapped_point",
+      "geometry_ids": [
+        "twomey-calistoga-estate-vineyard"
+      ],
+      "location_sources": [
+        "https://twomey.com/vineyards/north-coast/calistoga-estate-vineyard/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-healdsburg-estate-vineyard",
+      "name": "Healdsburg Estate Vineyard",
+      "region": "sonoma",
+      "producer": "Twomey",
+      "source_url": "https://twomey.com/vineyards/north-coast/healdsburg-estate-vineyard/",
+      "status": "mapped_point",
+      "geometry_ids": [
+        "twomey-healdsburg-estate-vineyard"
+      ],
+      "location_sources": [
+        "https://twomey.com/vineyards/north-coast/healdsburg-estate-vineyard/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-hirsch-vineyard",
+      "name": "Hirsch Vineyard",
+      "region": "sonoma",
+      "producer": "Hirsch Vineyards",
+      "source_url": "https://hirschvineyards.com/vineyards/",
+      "status": "mapped_point",
+      "geometry_ids": [
+        "twomey-hirsch-vineyard"
+      ],
+      "location_sources": [
+        "https://twomey.com/vineyards/north-coast/hirsch-vineyard/"
+      ],
+      "identity_page_fetch": "ok",
+      "individual_pages": []
+    },
+    {
+      "id": "named-last-stop",
+      "name": "Last Stop",
+      "region": "sonoma",
+      "producer": "Twomey",
+      "source_url": "https://twomey.com/vineyards/north-coast/last-stop/",
+      "status": "mapped_point",
+      "geometry_ids": [
+        "twomey-last-stop"
+      ],
+      "location_sources": [
+        "https://twomey.com/vineyards/north-coast/last-stop/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-merino-vineyard",
+      "name": "Merino Vineyard",
+      "region": "sonoma",
+      "producer": "Twomey",
+      "source_url": "https://twomey.com/vineyards/north-coast/merino-vineyard/",
+      "status": "mapped_point",
+      "geometry_ids": [
+        "twomey-merino-vineyard"
+      ],
+      "location_sources": [
+        "https://twomey.com/vineyards/north-coast/merino-vineyard/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-oakville-estate-vineyard",
+      "name": "Oakville Estate Vineyard",
+      "region": "napa",
+      "producer": "Twomey",
+      "source_url": "https://twomey.com/vineyards/north-coast/oakville-estate-vineyard/",
+      "status": "mapped_point",
+      "geometry_ids": [
+        "twomey-oakville-estate-vineyard"
+      ],
+      "location_sources": [
+        "https://twomey.com/vineyards/north-coast/oakville-estate-vineyard/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    },
+    {
+      "id": "named-westpin-vineyard",
+      "name": "Westpin Vineyard",
+      "region": "sonoma",
+      "producer": "Twomey",
+      "source_url": "https://twomey.com/vineyards/north-coast/westpin-vineyard/",
+      "status": "mapped_point",
+      "geometry_ids": [
+        "twomey-westpin-vineyard"
+      ],
+      "location_sources": [
+        "https://twomey.com/vineyards/north-coast/westpin-vineyard/"
+      ],
+      "identity_page_fetch": "publisher map dataset",
+      "individual_pages": []
+    }
+  ],
+  "wikidata_name_search": {
+    "searched_unlocated": 160,
+    "request_errors": 0,
+    "exact_vineyard_entities": {
+      "named-durell-vineyard": "Q63866880",
+      "named-terra-de-promissio": "Q7703156"
+    },
+    "coordinate_available": [
+      "Q7703156"
+    ],
+    "note": "Exact names with vineyard descriptions only; winery locations were not substituted."
+  }
+}

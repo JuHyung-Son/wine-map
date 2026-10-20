@@ -33,7 +33,7 @@ try {
  await page.locator('.place-close').click();
  await page.evaluate(()=>window.__map.jumpTo({center:[4.842,45.077],zoom:13.5,pitch:0,bearing:0}));
  await page.locator('.layer-tile').click();
- for(const label of ['리외디 경계·이름','토양 (지표 지질)','하천·수면','도멘 위치']) await page.getByRole('checkbox',{name:new RegExp(label.replace(/[()]/g,'\\$&'))}).check();
+ for(const label of ['리외디 경계·이름','토양 (지표 지질)','하천·수면','생산자 위치']) await page.getByRole('checkbox',{name:new RegExp(label.replace(/[()]/g,'\\$&'))}).check();
  await page.locator('.layer-tile').click();
  await page.waitForFunction(()=>{const m=window.__map;return m.queryRenderedFeatures({layers:['geol-fill']}).length>0 && m.queryRenderedFeatures({layers:['rh-ld-hit']}).length>0 && m.queryRenderedFeatures({layers:['river-line','water-fill']}).length>0;},null,{timeout:60000});
  await page.screenshot({path:`${out}/rhone-layers.png`});

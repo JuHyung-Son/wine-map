@@ -1,0 +1,352 @@
+{
+  "accessed": "2026-10-20",
+  "scope": "The29 entries unlocated after Google recheck100. Distinct from rechecking existing estimates or all US vineyards.",
+  "initial_unlocated": 29,
+  "newly_located": 2,
+  "remaining_unlocated": 27,
+  "complete": false,
+  "previous_google_lookup_audit": "us-vineyard-google-maps-2026-10-20.json",
+  "entries": [
+    {
+      "id": "named-cix",
+      "name": "CIX",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Owner confirms adjacency west of Lauren and map parcel number109, but no reviewed public identity tying those estates to exact geographic parcels. Adjacency does not establish a coordinate.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-lauren",
+      "name": "Lauren",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Owner identifies Forestville golden hills, but town/county alone is not vineyard-specific geographic evidence. No winery or town center substituted.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-park-avenue",
+      "name": "Park Avenue",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer identifies neighboring Aubert estates, but their exact geographic identity remains unresolved. Cannot derive this point from unresolved neighbors.",
+      "status": "unlocated",
+      "finding": "Current producer Pinot description identifies Sebastopol Hills whereas Chardonnay sheet places its site between Lauren and CIX. Producer uses plural Estate Vineyards. Do not merge Chardonnay and Pinot locations based on shared wine name; both exact field identities remain unresolved.",
+      "followup_source": "https://www.aubertwines.com/wines/park-avenue-2/"
+    },
+    {
+      "id": "named-powder-house",
+      "name": "Powder House",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Named producer estate found; no reviewed coordinates or georeferenceable block map tied to exact public parcel. Generic vineyard photos are insufficient.",
+      "status": "located-estimated",
+      "finding": "New reviewed representative estimate imported. Not surveyed GPS or a boundary.",
+      "registration": {
+        "id": "named-powder-house",
+        "name": "Powder House",
+        "source_url": "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN%3D%27083-152-038%27&outFields=OBJECTID%2CAPN%2CSitusFormatted1%2CLandSizeAcres%2CLat%2CLong%2CUseCodeDescription&outSR=4326&f=geojson",
+        "lonlat": [
+          -122.89142683,
+          38.4819573
+        ],
+        "uncertainty_m": 250,
+        "reference_sources": [
+          "https://www.aubertwines.com/vineyards/powderhouse/",
+          "https://shop.klwines.com/auctions/bidding/1907772",
+          "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-122.900%2C38.476%2C-122.883%2C38.489&bboxSR=4326&imageSR=4326&size=1800%2C1800&format=jpg&f=json"
+        ],
+        "review": {
+          "method": "Inferred site match, not an explicit producer parcel declaration: producer locates Powder House in old Forestville; Wine Advocate2018review reproduced by K&L identifies8acres directly across from the high school. County candidate search found7070Covey Road/APN083-152-038,8.52acres,irrigated premium vineyard, directly west across Covey Road from El Molino High School7050. USGS imagery confirms the planted block rather than school buildings,playing fields or a tasting venue. County Lat/Long falls inside the planted block. Indicative250m allowance covers site-identification/point-placement uncertainty, not measured accuracy. Parcel ownership or exact field boundary not established.",
+          "parcel_apn": "083-152-038",
+          "parcel_address": "7070 COVEY RD",
+          "parcel_acres": 8.52,
+          "imagery_request": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-122.900%2C38.476%2C-122.883%2C38.489&bboxSR=4326&imageSR=4326&size=1800%2C1800&format=jpg&f=json",
+          "identity_confidence": "inferred-estimated-site",
+          "limitations": "Reviewed estimate permitted by user, not surveyed GPS, exact planted rows/blocks, or ownership boundary. County parcel polygon deliberately not imported as vineyard boundary."
+        }
+      },
+      "google_followup": {
+        "query": "7070 Covey Road vineyard Forestville",
+        "accessed": "2026-10-20",
+        "observed_places": [
+          "TWOMEY Russian River Valley (sponsored)",
+          "Thomas George Estates (sponsored)",
+          "Russian River Vineyards",
+          "Joseph Jewell Wines",
+          "Ryme Cellars Tasting Room",
+          "Hartford Family Winery"
+        ],
+        "finding": "These are not Powder House field coordinates. School7050Covey Google place used only as reference landmark; canonical vineyard representative from county public GIS."
+      }
+    },
+    {
+      "id": "named-uv",
+      "name": "UV",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer explicitly identifies the 2001 Sebastopol Clays site; it is distinct from UV-SL and must not be collapsed into another Valdez vineyard. No reviewed geographic identity imported.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-uv-sl",
+      "name": "UV-SL",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer identifies Valdez home estate on Stoetz Lane, distinct from original UV. Public parcels along this road contain multiple vineyards; road and grower name do not identify a unique field.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-dutton-ranch",
+      "name": "Dutton Ranch",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Owner describes a multi-site ranch (80 vineyards, about 1200 acres), not a single geographic vineyard. No headquarters point substituted; specific constituent blocks must be identified.",
+      "status": "unlocated",
+      "finding": "Published grower maps describe multiple distinct constituent ranches. Dutton Ranch is not one contiguous vineyard; headquarters or an arbitrary constituent cannot represent Kistler sourcing without block identity.",
+      "followup_source": "https://duttongoldfield.com/trade-old"
+    },
+    {
+      "id": "named-kistler-vineyard",
+      "name": "Kistler Vineyard",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Direct vintner history and independent vineyard visit identify original Nelligan Road/Moon Mountain planting, not later Vine Hill winery or former Pinot-designated Laguna Ridge. Exact road parcel/block not yet verified.",
+      "status": "unlocated",
+      "finding": "UCCE/SARE2013trial confirms Kistler Chardonnay along Nelligan Road at roughly1600ft; no unique georeferenced named field provided. Distinct from later winery in Sebastopol.",
+      "followup_source": "https://projects.sare.org/media/pdf/9/8/5/9857722013-frost-protection-trial-for-scwc.pdf",
+      "google_followup": {
+        "query": "Kistler vineyard Nelligan Road Glen Ellen",
+        "accessed": "2026-10-20",
+        "observed_places": [
+          "To Kalon Collective (sponsored)",
+          "Sonoma Wine Rides (sponsored)",
+          "Kistler Vineyards-Trenton Roadhouse Tastings by Appointment",
+          "Lasseter Family Winery"
+        ],
+        "finding": "No Nelligan field identity in inspected results. Trenton tasting place is in the wrong locality for original Nelligan vineyard and was not imported."
+      }
+    },
+    {
+      "id": "named-laguna-ridge-vineyard",
+      "name": "Laguna Ridge Vineyard",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer confirms renamed former Kistler Vineyard Pinot bottling, not original mountain Chardonnay vineyard. Exact geographic identity not yet verified.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-stock-ranch",
+      "name": "Stock Ranch",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer2023review identifies 2016planting on800ft ridgeaboveBohemianHighway northofOccidental. Public6188StoetzLanePriceproperty is an unproven candidate only; no exact Stock/Delaney identity verified.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-stone-flat-vineyard",
+      "name": "Stone Flat Vineyard",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer places it directly acrossfromitsDurellblock; historicalbottlelabelincludesParmeleeHill. ParmeleeHillpublic1695Sperringaddress matches only5.8propertyacres versus65acreestate, so it does not identify the preciseStoneFlatblock. No arbitraryneighborpoint imported.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-silver-belt-vineyard",
+      "name": "Silver Belt Vineyard",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Official Pinot site description/2006bottlingfound, but exact geographic parcel or referenceable named marker not verified. No winery point substituted.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-starling-crossing-vineyard",
+      "name": "Starling Crossing Vineyard",
+      "region": "napa",
+      "prior_status": "unlocated",
+      "prior_finding": "Rejected producer CMS gallery image: visibly labels Martin Stelling Vineyard, not Starling Crossing. Soil/grape images do not identify geographic position.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-quicksilver-vineyard",
+      "name": "Quicksilver Vineyard",
+      "region": "napa",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer identifies25acreBellaOaksLane westRutherfordestate. CurrentBellaUnion1695Hwy29andhistoricalBellaOaks25acre narratives differ; no proven exactparcel/name match.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-lattice-run",
+      "name": "Lattice Run",
+      "region": "napa",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer describes2acreswestYountville andspecialtrellis, but no verified cadastral match or coordinate. Yountvilletowncenter not used.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-branding-iron-vineyard",
+      "name": "Branding Iron Vineyard",
+      "region": "napa",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer annotates8.5acreWestOakvillefieldphoto withpond/creek. Reviewedpublicimagery candidates do not reliably match; no identity inferred fromname orsameacreage.",
+      "status": "unlocated",
+      "finding": "Re-inspected producer aerial-outline image and broad west-Oakville USGS imagery/county labels. Pond/creek pattern did not yield a sufficiently reliable match. Google query returned Nickel&Nickel winery,FarNiente winery and unrelated businesses,not named field.",
+      "followup_source": "https://farniente.com/vineyards"
+    },
+    {
+      "id": "named-saxon-priest-vineyard",
+      "name": "Saxon Priest Vineyard",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer describes12.72acresaboveOccidental but another blog uses inconsistentGraton/RRVdescription. Exact fieldidentity remains unresolved, no regionalcenter substituted.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-hawk-s-cradle",
+      "name": "Hawk's Cradle",
+      "region": "napa",
+      "prior_status": "unlocated",
+      "prior_finding": "Individual web discovery recorded; no vineyard-specific geographic evidence has passed review. This is unfinished work, not proof that the vineyard cannot be located.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-amber-ridge-vineyard",
+      "name": "Amber Ridge Vineyard",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer identifies24.82acres nearStarrRoad; federalvineyardlaborlisting1870AmberRidgeWay underRedMadroneLLC lacks explicitnamed-vineyard/FarNiente identity. Matchingroadname insufficient.",
+      "status": "located-estimated",
+      "finding": "New reviewed representative estimate imported. Not surveyed GPS or a boundary.",
+      "registration": {
+        "id": "named-amber-ridge-vineyard",
+        "name": "Amber Ridge Vineyard",
+        "source_url": "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN%3D%27066-200-033%27&outFields=OBJECTID%2CAPN%2CSitusFormatted1%2CLandSizeAcres%2CLat%2CLong%2CUseCodeDescription&outSR=4326&f=geojson",
+        "lonlat": [
+          -122.83011111,
+          38.53507022
+        ],
+        "uncertainty_m": 250,
+        "reference_sources": [
+          "https://www.rereader.com/pages/frankdarien-significant-sales",
+          "https://seasonaljobs.dol.gov/jobs/H-300-24092-845966",
+          "https://farniente.com/vineyards",
+          "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-122.836%2C38.531%2C-122.825%2C38.540&bboxSR=4326&imageSR=4326&size=1800%2C1800&format=jpg&f=json"
+        ],
+        "review": {
+          "method": "Transaction broker explicitly identifies Amber Ridge Vineyard at1870Amber Ridge Way,31acres,2007sale. County mapped same1870 address to APN066-200-033,30.8acres,irrigated premium vineyard. Federal vineyard-work listing independently confirms agricultural use at that address. Producer places named vineyard off Starr Road. County published Lat/Long falls on visible planted rows in USGS imagery. Use county coordinate as indicative site representative only; not winery/visitor address and not cadastral or planted boundary.",
+          "parcel_apn": "066-200-033",
+          "parcel_address": "1870 AMBER RIDGE WAY",
+          "parcel_acres": 30.8,
+          "imagery_request": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-122.836%2C38.531%2C-122.825%2C38.540&bboxSR=4326&imageSR=4326&size=1800%2C1800&format=jpg&f=json",
+          "identity_confidence": "corroborated-estimated-site",
+          "limitations": "Reviewed estimate permitted by user, not surveyed GPS, exact planted rows/blocks, or ownership boundary. County parcel polygon deliberately not imported as vineyard boundary."
+        }
+      }
+    },
+    {
+      "id": "named-pellet-ranch",
+      "name": "Pellet Ranch",
+      "region": "napa",
+      "prior_status": "unlocated",
+      "prior_finding": "County Pellet Estate and producer Pellet Ranch are not proven the same sourced block. Similar name/area is insufficient.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-northern-spy-vineyard",
+      "name": "Northern Spy Vineyard",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer describes17.55acreGreenValley formerappleorchard/pond. No verified exactparcelmatch or labeledgeoreferenceablemap imported.",
+      "status": "unlocated",
+      "finding": "Producer reaffirms southwest Green Valley,former orchard. Geographic description still does not identify a unique farm; no winery or regional center imported.",
+      "followup_source": "https://farniente.com/blog/our-best-russian-river-valley-vineyards-one-consummate-russian-river-pinot-noir"
+    },
+    {
+      "id": "named-fog-break-vineyard",
+      "name": "Fog Break Vineyard",
+      "region": "napa",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer describes30acreAtlasPeak abovefogline and provides hillsidephotos; exactnamedfield geographicidentity notverified. NoAVAcenter substituted.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-element-28",
+      "name": "Element 28",
+      "region": "napa",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer identifies13.82acreErikNickelproperty eastacrossLakeHennessey,2009planting. PublicNickelLandCompanyOakvilleparcel is geographically wrong and notimported.",
+      "status": "unlocated",
+      "finding": "Firsthand Decanter vineyard discussion places Erik Nickel site north of Lake Hennessey with Pritchard Hill view. Reviewed public imagery and county names north/east of lake; none establishes Element28 parcel identity. Generic Nickel property in Oakville is rejected.",
+      "followup_source": "https://shop.klwines.com/products/details/1658539"
+    },
+    {
+      "id": "named-vaca-vista-vineyard",
+      "name": "Vaca Vista Vineyard",
+      "region": "napa",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer identifies8acreOakKnoll2009planting, but no exactnamedparcel/blockmatch yet. Matchingacreage andAVA aloneinsufficient.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-air-show-vineyard",
+      "name": "Air Show Vineyard",
+      "region": "napa",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer namedOakvillevineyardcontent found; exactnamedfield geographicidentity notyetverified. Wineryorregionalcenter notused.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-north-rancho",
+      "name": "North Rancho",
+      "region": "napa",
+      "prior_status": "unlocated",
+      "prior_finding": "Producer describes selectedblocks in300acreRutherford historiclandgrant, notanexactsinglefield. No verified sourcingsubblocks/coordinate yet.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-black-emerald-vineyard",
+      "name": "Black Emerald Vineyard",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "PrimaryFreeman2010facts placesDennisMaryBlack17acre homevineyard onVineHillRoad acrossfromKistler. Exactcurrent15.48acrePinotidentity/parcel remainsunverified; arbitraryoppositefield notimported.",
+      "status": "unlocated",
+      "finding": "Primary grower customer confirms Vine Hill Road opposite Kistler and17acre historic site. Annual grower report supplies name only,not position. Exact property identity not resolved; no opposite-field guess imported.",
+      "followup_source": "https://www.freemanwinery.com/assets/upload/files/FMW_WN_Ryo-fu_10.pdf"
+    },
+    {
+      "id": "named-silver-eagle-vineyard",
+      "name": "Silver Eagle Vineyard",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "MultipleproducersconfirmValdezhomevineyard,2006plantingonStoetzLane behindHeintz/Hillcrest, nearLuckyWell. Severalvineyards sharethisridge; no uniqueparcel/namedmap verified. Do notassumeUV-SLsameexactblock withoutproof.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    },
+    {
+      "id": "named-dutton-bodega-vineyard",
+      "name": "Dutton Bodega Vineyard",
+      "region": "sonoma",
+      "prior_status": "unlocated",
+      "prior_finding": "Sensesdescribes18.14acresplanted2018,2.41milesfromBodegaChurch and900ft. Distanceand elevationalone define manypossiblelocations, notanidentifiedfield. No arbitrarypoint chosen.",
+      "status": "unlocated",
+      "finding": "This follow-up did not establish a reviewed vineyard-specific geographic identity. Earlier Google lookup and unresolved findings retained; search discovery is not location verification."
+    }
+  ]
+}

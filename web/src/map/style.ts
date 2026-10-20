@@ -194,7 +194,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
       })),
     } },
     "us-vineyards": {type:"geojson", data:EMPTY_FC,
-      attribution:'<a href="https://gis.napacounty.gov/">Napa County · registered agricultural fields</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a>'},
+      attribution:'<a href="https://gis.napacounty.gov/">Napa County · registered agricultural fields</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a> · <a href="https://maps.bcellars.com/">B Cellars vineyard map</a> · <a href="https://twomey.com/vineyards/">Twomey vineyard locations</a> · <a href="https://cristomvineyards.com/vineyards/">Cristom</a> · <a href="https://eolaamityhills.com/">Eola-Amity Hills</a> · <a href="https://ribbonridgeava.org/">Ribbon Ridge</a> · <a href="https://imagery.oregonexplorer.info/">Oregon OSIP</a>'},
     "ava-region-fills": {type:"geojson",data:EMPTY_FC},
     ava: { type:"geojson", data: `${o.origin}/api/avas/geojson`, attribution: '<a href="https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer">TTB AVA Map Explorer</a> · CC0 · reference boundaries' },
     climats: {
@@ -612,7 +612,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
   // credits on a US map (nor TTB credits on a French map).
   const us = o.config?.basemapProvider === "usgs";
   for (const [id, source] of Object.entries(sources)) {
-    if ((us && !["ava", "us-vineyards", ...(o.config?.elevation ? ["terrain", "hillshade"] : [])].includes(id)) || (!us && id === "ava")) {
+    if ((us && !["ava", "us-vineyards", "domaines", ...(o.config?.elevation ? ["terrain", "hillshade"] : [])].includes(id)) || (!us && id === "ava")) {
       if ("attribution" in source) delete source.attribution;
     }
   }
@@ -675,11 +675,18 @@ export function avaLayers(_config: RegionConfig | undefined, shown: boolean, pic
 export function vineyardLayers(shown:boolean, picked:string[], base:Basemap):LayerSpecification[] {
  const layout={visibility:shown ? "visible" as const : "none" as const};
  const polygon:FilterSpecification=["!=",["geometry-type"],"Point"];
+ const pointVisibility:FilterSpecification=["any",["==",["get","location_method"],"area-estimate"],[">=",["zoom"],12]];
  const color=base==="satellite" ? C.parcel : C.ink;
  return [
   {id:"vineyard-fill",type:"fill",source:"us-vineyards",minzoom:12,filter:polygon,layout,paint:{"fill-color":color,"fill-opacity":0.05}},
   {id:"vineyard-line",type:"line",source:"us-vineyards",minzoom:12,filter:polygon,layout,paint:{"line-color":color,"line-width":["interpolate",["linear"],["zoom"],12,0.5,17,1.4]}},
-  {id:"vineyard-label",type:"symbol",source:"us-vineyards",minzoom:14,filter:["==",["geometry-type"],"Point"],layout:{...layout,"text-field":["get","name"],"text-font":["Source Sans Pro Semibold"],"text-size":13,"text-padding":12},paint:{"text-color":base==="satellite"?"#fff":"#302426","text-halo-color":base==="satellite"?"#17232b":"#fff","text-halo-width":2}},
-  {id:"vineyard-pick",type:"line",source:"us-vineyards",minzoom:12,layout,filter:["all",polygon,["in",["get","id"],["literal",picked]]],paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
+  {id:"vineyard-dot",type:"circle",source:"us-vineyards",minzoom:9,filter:["all",["==",["get","location_kind"],"point"],pointVisibility],layout,paint:{"circle-radius":4,"circle-color":color,"circle-stroke-color":base==="satellite"?"#17232b":"#fff","circle-stroke-width":1.5}},
+  {id:"vineyard-label",type:"symbol",source:"us-vineyards",minzoom:9,filter:["all",["==",["geometry-type"],"Point"],pointVisibility],layout:{...layout,"text-field":["concat",["case",["==",["get","location_method"],"area-estimate"],"? ",["in",["get","location_method"],["literal",["map-registration","google-maps"]]],"≈ ",""],["coalesce",["get","catalog_name"],["get","name"]],["case",["!=",["coalesce",["get","location_label"],""],""],["concat"," · ",["get","location_label"]],""]],"text-font":["Source Sans Pro Semibold"],"text-size":13,"text-padding":12,"text-offset":[0,0.7],"text-anchor":"top"},paint:{"text-color":base==="satellite"?"#fff":"#302426","text-halo-color":base==="satellite"?"#17232b":"#fff","text-halo-width":2}},
+  {id:"vineyard-pick",type:"line",source:"us-vineyards",minzoom:12,layout,filter:["all",polygon,vineyardPickFilter(picked)],paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
+  {id:"vineyard-point-pick",type:"circle",source:"us-vineyards",minzoom:9,layout,filter:["all",["==",["get","location_kind"],"point"],vineyardPickFilter(picked)],paint:{"circle-radius":7,"circle-color":"transparent","circle-stroke-color":C.selected,"circle-stroke-width":C.selectedWidth}},
  ];
+}
+
+export function vineyardPickFilter(picked:string[]):ExpressionSpecification {
+ return ["any",["in",["get","id"],["literal",picked]],["in",["coalesce",["get","catalog_id"],""],["literal",picked]]];
 }

@@ -1,0 +1,3863 @@
+{
+  "accessed": "2026-10-19",
+  "source_url": "https://napacounty.maps.arcgis.com/home/item.html?id=2db1acd33d2e4187b5ff44310ca3983d",
+  "layer_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0",
+  "license": "PDDL-1.0",
+  "license_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+  "meaning": "Napa County winery registration points, not vineyard or ownership boundaries.",
+  "counts": {
+    "unmatched_or_ambiguous_name": 278,
+    "existing_location_preserved": 48,
+    "located": 120,
+    "not_in_production": 67
+  },
+  "rows": [
+    {
+      "objectid": 1,
+      "name": "ST. CLAIR-BROWN WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 2,
+      "name": "CHARLES KRUG WINERY",
+      "permit_status": "PROD",
+      "producer": "us-charles-krug",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 3,
+      "name": "SAINT HELENA WINERY",
+      "permit_status": "PROD",
+      "producer": "us-saint-helena-winery",
+      "status": "located",
+      "point": [
+        -122.475714047696,
+        38.5197406570711
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=3&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 4,
+      "name": "FULTON WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 5,
+      "name": "MERRYVALE VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-merryvale-vineyards",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 6,
+      "name": "SUTTER HOME WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 7,
+      "name": "BERINGER VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-beringer-vineyards",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 8,
+      "name": "DAVIES FAMILY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 9,
+      "name": "SALVESTRIN WINERY",
+      "permit_status": "PROD",
+      "producer": "us-salvestrin",
+      "status": "located",
+      "point": [
+        -122.461312441173,
+        38.4961992298665
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=9&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 10,
+      "name": "SULPHUR SPRINGS WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 11,
+      "name": "SPOTTSWOODE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 12,
+      "name": "VAROZZA",
+      "permit_status": "PROD",
+      "producer": "us-varozza-vineyards",
+      "status": "located",
+      "point": [
+        -122.474839561417,
+        38.5173639235638
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=12&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 13,
+      "name": "ANOMALY",
+      "permit_status": "PROD",
+      "producer": "us-anomaly-vineyards",
+      "status": "located",
+      "point": [
+        -122.472627427566,
+        38.4896186939581
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=13&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 14,
+      "name": "BRIAN ARDEN",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 15,
+      "name": "AUBERT WINERY",
+      "permit_status": "PROD",
+      "producer": "aubert",
+      "status": "located",
+      "point": [
+        -122.566210124363,
+        38.5819820790671
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=15&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 16,
+      "name": "LAVA VINE",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 17,
+      "name": "T-VINE CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 18,
+      "name": "VINCENT ARROYO WINERY #2",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 19,
+      "name": "TEDESCHI WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 20,
+      "name": "BRAGG VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 21,
+      "name": "JERICHO CANYON WINERY",
+      "permit_status": "PROD",
+      "producer": "us-jericho-canyon-vineyard",
+      "status": "located",
+      "point": [
+        -122.593723952505,
+        38.6202973640355
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=21&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 22,
+      "name": "TOM EDDY WINERY",
+      "permit_status": "PROD",
+      "producer": "us-tom-eddy-winery",
+      "status": "located",
+      "point": [
+        -122.642242332259,
+        38.6039669664464
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=22&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 23,
+      "name": "STORYBOOK MOUNTAIN VINEYARD",
+      "permit_status": "PROD",
+      "producer": "us-storybook-mountain-vineyards",
+      "status": "located",
+      "point": [
+        -122.642922066145,
+        38.5999230192569
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=23&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 24,
+      "name": "VICE VERSA WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 25,
+      "name": "HELENA VIEW - JOHNSTON VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 26,
+      "name": "CHATEAU MONTELENA WINERY",
+      "permit_status": "PROD",
+      "producer": "us-chateau-montelena",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 27,
+      "name": "AMICI CELLARS",
+      "permit_status": "PROD",
+      "producer": "us-amici-cellars",
+      "status": "located",
+      "point": [
+        -122.594823011574,
+        38.6116707488657
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=27&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 28,
+      "name": "MALDONADO WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 29,
+      "name": "CALISTOGA ARTISAN VILLAGE",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 30,
+      "name": "BENNETT LANE WINERY",
+      "permit_status": "PROD",
+      "producer": "us-bennett-lane",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 31,
+      "name": "TAMBER BEY VINEYARDS",
+      "permit_status": "PRODMD",
+      "producer": "us-tamber-bey",
+      "status": "located",
+      "point": [
+        -122.605167441093,
+        38.5948082105027
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=31&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 32,
+      "name": "BRASSWOOD WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 33,
+      "name": "ATALON WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 35,
+      "name": "COQUEREL FAMILY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 36,
+      "name": "ENVY WINES",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 37,
+      "name": "LAURA MICHAEL WINES",
+      "permit_status": "PROD",
+      "producer": "us-laura-michael-wines",
+      "status": "located",
+      "point": [
+        -122.57835430525,
+        38.5915361469125
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=37&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 38,
+      "name": "VINCENT ARROYO WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 39,
+      "name": "CANDLESTICK RIDGE VINEYARD",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 41,
+      "name": "PICKETT ROAD WINE CO.",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 42,
+      "name": "HOURGLASS WINERY",
+      "permit_status": "PRODMD",
+      "producer": "us-hourglass",
+      "status": "located",
+      "point": [
+        -122.515548943914,
+        38.579081128818
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=42&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 43,
+      "name": "BLACK SEARS WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 44,
+      "name": "CIMAROSSA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 45,
+      "name": "O'SHAUGHNESSY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 46,
+      "name": "ROBERT CRAIG WINERY",
+      "permit_status": "PROD",
+      "producer": "us-robert-craig-winery",
+      "status": "located",
+      "point": [
+        -122.46803113652,
+        38.5991912546853
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=46&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 47,
+      "name": "SHUTTERS WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 48,
+      "name": "PALISADES WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 49,
+      "name": "ADAMVS",
+      "permit_status": "PROD",
+      "producer": "us-adamvs",
+      "status": "located",
+      "point": [
+        -122.453732459467,
+        38.5841843393091
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=49&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 50,
+      "name": "NORMAN ALUMBAUGH WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 51,
+      "name": "WHISKEY RIVER RANCH VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 52,
+      "name": "ALKO RANCH, LLC",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 53,
+      "name": "DUNN VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 54,
+      "name": "SUMMIT LAKE VINEYARDS",
+      "permit_status": "PRODMD",
+      "producer": "us-summit-lake-vineyards-winery",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 55,
+      "name": "OUTPOST WINES",
+      "permit_status": "PROD",
+      "producer": "us-outpost-wines",
+      "status": "located",
+      "point": [
+        -122.463617928799,
+        38.5981451060491
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=55&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 56,
+      "name": "ROBERT FOLEY VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-robert-foley-vineyards",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 57,
+      "name": "RED LAKE WINERY",
+      "permit_status": "PEND",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 58,
+      "name": "LAST RESORT WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 59,
+      "name": "YOUNG WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 60,
+      "name": "AETNA SPRING CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 61,
+      "name": "POPE VALLEY WINERY",
+      "permit_status": "PROD",
+      "producer": "us-pope-valley-winery",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 62,
+      "name": "CALLA LILY ESTATE AND \r\nWINERY",
+      "permit_status": "PROD",
+      "producer": "us-calla-lily-estate-winery",
+      "status": "located",
+      "point": [
+        -122.445560574503,
+        38.625101511589
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=62&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 64,
+      "name": "DIAMOND MOUNTAIN WINERY",
+      "permit_status": "PROD",
+      "producer": "us-diamond-mountain-vineyard",
+      "status": "located",
+      "point": [
+        -122.5784346805,
+        38.5435587070243
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=64&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 66,
+      "name": "PARABLE WINERY",
+      "permit_status": "PEND",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 67,
+      "name": "FISHER WINERY",
+      "permit_status": "PROD",
+      "producer": "us-fisher-vineyards",
+      "status": "located",
+      "point": [
+        -122.558814521283,
+        38.5737792070274
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=67&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 68,
+      "name": "GIRARD NAPA VALLEY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 69,
+      "name": "PAOLETTI ESTATES WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 70,
+      "name": "STERLING VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 71,
+      "name": "BEAUTIFUL DAY WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 72,
+      "name": "TWOMEY CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 73,
+      "name": "JOSEPH CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 75,
+      "name": "LARKMEAD VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-larkmead-vineyards",
+      "status": "located",
+      "point": [
+        -122.524429738737,
+        38.5586850988997
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=75&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 76,
+      "name": "FRANK FAMILY VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-frank-family-vineyards",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 77,
+      "name": "SCHRAMSBERG VINEYARDS WINERY",
+      "permit_status": "PROD",
+      "producer": "us-schramsberg-vineyards",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 78,
+      "name": "ALTA VINEYARD CELLAR",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 79,
+      "name": "BEHRENS FAMILY WINERY",
+      "permit_status": "PROD",
+      "producer": "us-behrens-family-winery",
+      "status": "located",
+      "point": [
+        -122.558063608755,
+        38.5321811407205
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=79&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 80,
+      "name": "RITCHIE CREEK VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 81,
+      "name": "SHERWIN FAMILY VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-sherwin-family-vineyards",
+      "status": "located",
+      "point": [
+        -122.558648285049,
+        38.5300192862207
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=81&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 82,
+      "name": "BARNETT VINEYARDS",
+      "permit_status": "PRODMD",
+      "producer": "us-barnett-vineyards",
+      "status": "located",
+      "point": [
+        -122.551658893595,
+        38.5322285827914
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=82&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 83,
+      "name": "PRIDE MOUNTAIN VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-pride-mountain-vineyards",
+      "status": "located",
+      "point": [
+        -122.564948587886,
+        38.527831759406
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=83&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 84,
+      "name": "VINEYARD 7 AND 8",
+      "permit_status": "PROD",
+      "producer": "us-vineyard-7-8",
+      "status": "located",
+      "point": [
+        -122.552554586448,
+        38.5261668687956
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=84&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 85,
+      "name": "STONY HILL VINEYARD",
+      "permit_status": "PROD",
+      "producer": "us-stony-hill-vineyard",
+      "status": "located",
+      "point": [
+        -122.529225202588,
+        38.5355197248409
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=85&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 86,
+      "name": "SMITH MADRONE VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 87,
+      "name": "FLYNNVILLE WINE COMPANY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 88,
+      "name": "KENEFICK WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 89,
+      "name": "ARAUJO ESTATES WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 90,
+      "name": "FAIRVIEW ESTATES WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 91,
+      "name": "PHIFER PAVITT FAMILY VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 92,
+      "name": "VENGE VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-venge-vineyards",
+      "status": "located",
+      "point": [
+        -122.553282005145,
+        38.582457877049
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=92&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 93,
+      "name": "CASTELLO DI AMOROSA",
+      "permit_status": "PRODMD",
+      "producer": "us-castello-di-amorosa",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 94,
+      "name": "CHECKERBOARD VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 95,
+      "name": "1510 ACQUISITION LLC",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 96,
+      "name": "TEACHWORTH WINERY",
+      "permit_status": "PROD",
+      "producer": "us-teachworth-winery",
+      "status": "located",
+      "point": [
+        -122.55935604228,
+        38.5595475835563
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=96&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 97,
+      "name": "THE VINEYARDIST",
+      "permit_status": "PRODMD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 98,
+      "name": "DIAMOND CREEK VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-diamond-creek-vineyards",
+      "status": "located",
+      "point": [
+        -122.578472307752,
+        38.5646935925907
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=98&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 99,
+      "name": "1520 ACQUISITION LLC",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 100,
+      "name": "WALLIS FAMILY ESTATE",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 101,
+      "name": "DAVIS ESTATES",
+      "permit_status": "PROD",
+      "producer": "us-davis-estates",
+      "status": "located",
+      "point": [
+        -122.514189934577,
+        38.5700843394468
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=101&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 103,
+      "name": "LADERA WINERY",
+      "permit_status": "PROD",
+      "producer": "us-ladera-vineyards",
+      "status": "located",
+      "point": [
+        -122.510153049769,
+        38.5632281147109
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=103&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 104,
+      "name": "REVERIE II WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 105,
+      "name": "MENDING WALL WINERY",
+      "permit_status": "PROD",
+      "producer": "us-mending-wall",
+      "status": "located",
+      "point": [
+        -122.499703322496,
+        38.5560923391615
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=105&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 106,
+      "name": "WOODBRIDGE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 107,
+      "name": "BOESCHEN WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 108,
+      "name": "ARNS WINERY",
+      "permit_status": "PROD",
+      "producer": "us-arns",
+      "status": "located",
+      "point": [
+        -122.458432739168,
+        38.5348284142327
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=108&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 109,
+      "name": "MELKA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 110,
+      "name": "TITUS VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-titus-vineyards",
+      "status": "located",
+      "point": [
+        -122.485408609054,
+        38.5274497375873
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=110&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 111,
+      "name": "CASA NUESTRA",
+      "permit_status": "PROD",
+      "producer": "us-casa-nuestra",
+      "status": "located",
+      "point": [
+        -122.494454789003,
+        38.5431220285998
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=111&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 112,
+      "name": "BREMER FAMILY WINERY",
+      "permit_status": "PRODMD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 113,
+      "name": "BROMAN CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 114,
+      "name": "CHATEAU BOSWELL",
+      "permit_status": "PROD",
+      "producer": "us-chateau-boswell-winery",
+      "status": "located",
+      "point": [
+        -122.48911832554,
+        38.5444707406953
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=114&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 115,
+      "name": "HUNNICUTT WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 116,
+      "name": "ROMBAUER VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-rombauer-vineyards",
+      "status": "located",
+      "point": [
+        -122.492802870059,
+        38.5460113987658
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=116&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 117,
+      "name": "EHREN JORDAN WINE CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 118,
+      "name": "VINEYARD 22",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 119,
+      "name": "INK GRADE WINERY",
+      "permit_status": "PRODMD",
+      "producer": "us-ink-grade",
+      "status": "located",
+      "point": [
+        -122.475122391835,
+        38.5569039914462
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=119&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 120,
+      "name": "VIADER VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-viader-vineyards-winery",
+      "status": "located",
+      "point": [
+        -122.473627935124,
+        38.5600824625367
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=120&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 121,
+      "name": "MERUS WINES",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 122,
+      "name": "MADRIGAL VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 123,
+      "name": "BENESSERE",
+      "permit_status": "PROD",
+      "producer": "us-benessere-vineyards",
+      "status": "located",
+      "point": [
+        -122.505870966573,
+        38.5520244639669
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=123&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 124,
+      "name": "NAPA DE ORO WINERY",
+      "permit_status": "PROD",
+      "producer": "us-napa-de-oro",
+      "status": "located",
+      "point": [
+        -122.503399270375,
+        38.5488560442833
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=124&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 125,
+      "name": "BRASSWOOD NAPA VALLEY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 126,
+      "name": "SABINA VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-sabina-vineyards",
+      "status": "located",
+      "point": [
+        -122.50958042655,
+        38.5366713057059
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=126&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 127,
+      "name": "BERGMAN FAMILY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 128,
+      "name": "EL MOLINO WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 130,
+      "name": "AXR WINERY",
+      "permit_status": "PRODMD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 131,
+      "name": "TRINCHERO NAPA VALLEY",
+      "permit_status": "PROD",
+      "producer": "us-trinchero-napa-valley",
+      "status": "located",
+      "point": [
+        -122.497186445777,
+        38.5282055057682
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=131&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 132,
+      "name": "EHLERS ESTATE WINERY",
+      "permit_status": "PROD",
+      "producer": "us-ehlers-estate",
+      "status": "located",
+      "point": [
+        -122.498302152524,
+        38.5320199408049
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=132&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 133,
+      "name": "ALLORA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 134,
+      "name": "DUCKHORN VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "duckhorn-vineyards",
+      "status": "located",
+      "point": [
+        -122.490780208168,
+        38.5294832744929
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=134&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 135,
+      "name": "FREEMARK ABBEY",
+      "permit_status": "PROD",
+      "producer": "us-freemark-abbey",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 136,
+      "name": "FLYING LADY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 137,
+      "name": "LOKOYA",
+      "permit_status": "PROD",
+      "producer": "us-lokoya",
+      "status": "located",
+      "point": [
+        -122.539927765949,
+        38.5139940910784
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=137&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 138,
+      "name": "PALOMA VINEYARD",
+      "permit_status": "PRODMD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 139,
+      "name": "GUILLIAMS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 140,
+      "name": "DOMAINE CHARBAY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 141,
+      "name": "3646 SMR VINEYARD",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 142,
+      "name": "ROBERT KEENAN WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 143,
+      "name": "SCHWEIGER VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-schweiger-vineyards",
+      "status": "located",
+      "point": [
+        -122.546400195474,
+        38.5272507289693
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=143&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 145,
+      "name": "SPRING MOUNTAIN VINEYARDS",
+      "permit_status": "PRODMD",
+      "producer": "us-spring-mountain-vineyard",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 146,
+      "name": "NEWTON WINERY",
+      "permit_status": "PROD",
+      "producer": "us-newton-vineyard",
+      "status": "located",
+      "point": [
+        -122.497089400473,
+        38.5009647956312
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=146&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 147,
+      "name": "SPRING MOUNTAIN VINEYARDS #2",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 148,
+      "name": "BALLENTINE WINERY",
+      "permit_status": "PROD",
+      "producer": "us-ballentine-vineyards",
+      "status": "located",
+      "point": [
+        -122.489706932403,
+        38.5196558893374
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=148&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 149,
+      "name": "MARKHAM WINERY",
+      "permit_status": "PROD",
+      "producer": "us-markham-vineyards",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 150,
+      "name": "VINEYARD 29",
+      "permit_status": "PROD",
+      "producer": "us-vineyard-29",
+      "status": "located",
+      "point": [
+        -122.495937033883,
+        38.5196091848874
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=150&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 151,
+      "name": "MORLET FAMILY ESTATE",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 152,
+      "name": "REVANA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 153,
+      "name": "ST CLEMENT VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 154,
+      "name": "WILLIAM COLE WINERY",
+      "permit_status": "PRODMD",
+      "producer": "us-william-cole-vineyards",
+      "status": "located",
+      "point": [
+        -122.490559162666,
+        38.5180209168406
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=154&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 155,
+      "name": "TURLEY WINE CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 156,
+      "name": "FANTESCA ESTATE",
+      "permit_status": "PROD",
+      "producer": "us-fantesca-estate-winery",
+      "status": "located",
+      "point": [
+        -122.495253855272,
+        38.5126693570906
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=156&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 157,
+      "name": "TITANIUM WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 158,
+      "name": "CHATEAU CHEVALIER WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 159,
+      "name": "NEAL WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 160,
+      "name": "SPENCE VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 161,
+      "name": "DIOGENES RIDGE WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 162,
+      "name": "CADE AT THIRTEENTH",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 163,
+      "name": "ROCKY RIDGE WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 164,
+      "name": "ABREU VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "abreu-vineyards",
+      "status": "located",
+      "point": [
+        -122.431252218668,
+        38.5673337068028
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=164&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 165,
+      "name": "CADE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 166,
+      "name": "HOWELL AT THE MOON WINERY",
+      "permit_status": "PROD",
+      "producer": "us-howell-at-the-moon",
+      "status": "located",
+      "point": [
+        -122.430624924139,
+        38.5570591058827
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=166&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 168,
+      "name": "LA JOTA VINEYARD",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 169,
+      "name": "LAIL VINEYARDS",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 170,
+      "name": "BRAVANTE WINERY",
+      "permit_status": "PROD",
+      "producer": "us-bravante-vineyards",
+      "status": "located",
+      "point": [
+        -122.462955993239,
+        38.5683798593241
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=170&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 171,
+      "name": "ARKENSTONE VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 172,
+      "name": "MAXVILLE LAKE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 173,
+      "name": "W H SMITH WINES",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 174,
+      "name": "FORMAN VINEYARD",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 175,
+      "name": "JOSEPH PHELPS VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-joseph-phelps-vineyards",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 176,
+      "name": "SEVEN STONES WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 177,
+      "name": "PALLADIAN ESTATE",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 178,
+      "name": "MEADOWOOD LANE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 179,
+      "name": "NAPA VALLEY RESERVE",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 181,
+      "name": "CASTELLUCCI FAMILY WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 182,
+      "name": "SEAVEY VINEYARD",
+      "permit_status": "PROD",
+      "producer": "us-seavey-vineyard",
+      "status": "located",
+      "point": [
+        -122.400313264285,
+        38.5077406070687
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=182&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 183,
+      "name": "HEITZ WINE CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 184,
+      "name": "MANSFIELD WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 185,
+      "name": "ANDERSON'S CONN VALLEY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 187,
+      "name": "BUEHLER VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 188,
+      "name": "CASTLEVALE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 189,
+      "name": "VOLKER EISELE FAMILY ESTATE",
+      "permit_status": "PROD",
+      "producer": "us-volker-eisele-family-estate",
+      "status": "located",
+      "point": [
+        -122.326167173584,
+        38.5325250807598
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=189&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 190,
+      "name": "GREEN AND RED VINEYARD",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 191,
+      "name": "SOMERSTON WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 192,
+      "name": "NICHELINI VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 193,
+      "name": "BROWN ESTATE VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-brown-estate-vineyards",
+      "status": "located",
+      "point": [
+        -122.276738362331,
+        38.5051768386153
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=193&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 194,
+      "name": "AONAIR WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 195,
+      "name": "AMIZETTA VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-amizetta",
+      "status": "located",
+      "point": [
+        -122.382316661887,
+        38.5223524369715
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=195&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 196,
+      "name": "AUBURNJAMES WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 197,
+      "name": "KULETO VILLA VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 198,
+      "name": "CAIN CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 199,
+      "name": "MARCIANO WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 201,
+      "name": "EDGE HILL ESTATE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 202,
+      "name": "WHITEHALL LANE WINERY",
+      "permit_status": "PROD",
+      "producer": "us-whitehall-lane",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 203,
+      "name": "TOAD HALL CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 204,
+      "name": "FLORA SPRINGS WINE CO",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 205,
+      "name": "SINEGAL ESTATE WINERY",
+      "permit_status": "PROD",
+      "producer": "us-sinegal-estate-winery",
+      "status": "located",
+      "point": [
+        -122.460266199764,
+        38.4814757559827
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=205&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 206,
+      "name": "VILLA HELENA",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 207,
+      "name": "CORISON WINERY",
+      "permit_status": "PROD",
+      "producer": "us-corison-winery",
+      "status": "located",
+      "point": [
+        -122.447410762369,
+        38.4849791734302
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=207&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 208,
+      "name": "YOUNG INGLEWOOD VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-young-inglewood-vineyards",
+      "status": "located",
+      "point": [
+        -122.45549592447,
+        38.4829360904013
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=208&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 209,
+      "name": "HALL WINERY",
+      "permit_status": "PROD",
+      "producer": "us-hall",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 210,
+      "name": "SUTTER HOME WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 211,
+      "name": "PRAGER WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 212,
+      "name": "MILAT WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 213,
+      "name": "DEL DOTTO FAMILY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 214,
+      "name": "NIEBAUM COPPOLA ESTATE NIEBAUM LN",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 215,
+      "name": "NIEBAUM COPPOLA ESTATE HWY 29",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 216,
+      "name": "STAGLIN WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 217,
+      "name": "SWANSON VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 218,
+      "name": "FAR NIENTE WINERY",
+      "permit_status": "PROD",
+      "producer": "far-niente",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 219,
+      "name": "ROBERT MONDAVI WINERY",
+      "permit_status": "PROD",
+      "producer": "us-robert-mondavi-winery",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 220,
+      "name": "DRY CREEK/MT. VEEDER WINERY",
+      "permit_status": "PEND",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 222,
+      "name": "BOND ESTATES",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 223,
+      "name": "FUTO WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 224,
+      "name": "HARLAN ESTATE II",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 225,
+      "name": "THE VINEYARD HOUSE WINERY",
+      "permit_status": "PEND",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 226,
+      "name": "LONGMEADOW RANCH WINERY",
+      "permit_status": "PROD",
+      "producer": "us-long-meadow-ranch-winery",
+      "status": "located",
+      "point": [
+        -122.463371225185,
+        38.4623507757139
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=226&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 227,
+      "name": "DANA ESTATES",
+      "permit_status": "PROD",
+      "producer": "us-dana-estates",
+      "status": "located",
+      "point": [
+        -122.450152888238,
+        38.4725133625483
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=227&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 228,
+      "name": "PESTONI FAMILY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 229,
+      "name": "WHL WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 230,
+      "name": "TRES SABORES",
+      "permit_status": "PROD",
+      "producer": "us-tres-sabores",
+      "status": "located",
+      "point": [
+        -122.445149104248,
+        38.4621783515475
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=230&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 231,
+      "name": "BELLA UNION WINERY",
+      "permit_status": "PRODMD",
+      "producer": "bella-union",
+      "status": "located",
+      "point": [
+        -122.433227704887,
+        38.4701717035585
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=231&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 232,
+      "name": "GRGICH HILLS CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 233,
+      "name": "HARLAN ESTATE I",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 234,
+      "name": "PARADIGM WINERY",
+      "permit_status": "PROD",
+      "producer": "us-paradigm-winery",
+      "status": "located",
+      "point": [
+        -122.393794755022,
+        38.4205623434204
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=234&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 235,
+      "name": "FOLIE A DEUX",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 236,
+      "name": "COSENTINO WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 237,
+      "name": "DEL BONDIO WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 238,
+      "name": "LOUIS M MARTINI  WINERY",
+      "permit_status": "PROD",
+      "producer": "us-louis-m-martini-winery",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 239,
+      "name": "THE TERRACES",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 240,
+      "name": "THE RANCH WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 241,
+      "name": "QUINTESSA WINERY",
+      "permit_status": "PROD",
+      "producer": "us-quintessa",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 242,
+      "name": "THE PRISONER WINE COMPANY",
+      "permit_status": "PROD",
+      "producer": "us-the-prisoner-wine-company",
+      "status": "located",
+      "point": [
+        -122.432128317689,
+        38.4744923321853
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=242&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 243,
+      "name": "SULLIVAN FAMILY ESTATE",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 244,
+      "name": "FLEURY FAMILY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 246,
+      "name": "ALPHA OMEGA WINERY",
+      "permit_status": "PROD",
+      "producer": "us-alpha-omega",
+      "status": "located",
+      "point": [
+        -122.429273217536,
+        38.4704563808948
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=246&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 247,
+      "name": "HONIG CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 248,
+      "name": "FROGS LEAP WINERY",
+      "permit_status": "PROD",
+      "producer": "us-frog-s-leap",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 249,
+      "name": "LMR RUTHERFORD ESTATE WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 250,
+      "name": "BEAULIEU VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-beaulieu-vineyard",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 251,
+      "name": "BENJAMIN RANCH WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 252,
+      "name": "DAKOTA SHY WINERY",
+      "permit_status": "PROD",
+      "producer": "us-dakota-shy",
+      "status": "located",
+      "point": [
+        -122.401191449586,
+        38.4867077836171
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=252&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 253,
+      "name": "CONN CREEK WINERY",
+      "permit_status": "PROD",
+      "producer": "us-conn-creek-winery",
+      "status": "located",
+      "point": [
+        -122.404616905826,
+        38.4861718390465
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=253&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 254,
+      "name": "HEITZ WINE CELLARS 2",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 255,
+      "name": "ROUND POND WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 256,
+      "name": "PEJU PROVINCE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 258,
+      "name": "FOLEY JOHNSON WINERY",
+      "permit_status": "PROD",
+      "producer": "us-foley-johnson",
+      "status": "located",
+      "point": [
+        -122.413484799709,
+        38.4503085191818
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=258&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 259,
+      "name": "SEQUOIA GROVE VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-sequoia-grove-winery",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 260,
+      "name": "ST SUPERY VINEYARDS AND WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 261,
+      "name": "ZD WINES",
+      "permit_status": "PROD",
+      "producer": "us-zd-wines",
+      "status": "located",
+      "point": [
+        -122.389507141726,
+        38.4765693153724
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=261&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 262,
+      "name": "MUMM NAPA VALLEY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 263,
+      "name": "MARTIN ESTATE",
+      "permit_status": "PROD",
+      "producer": "us-martin-estate",
+      "status": "located",
+      "point": [
+        -122.397955815448,
+        38.4745546352656
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=263&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 264,
+      "name": "CAYMUS VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 265,
+      "name": "PINA CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 266,
+      "name": "PELOSI WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 267,
+      "name": "WILLIAM HARRISON",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 268,
+      "name": "WHEELER FARMS WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 269,
+      "name": "KELHAM WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 270,
+      "name": "V. SATTUI WINERY",
+      "permit_status": "PROD",
+      "producer": "us-v-sattui-winery",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 271,
+      "name": "RAYMOND VINEYARD AND CELLAR",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 272,
+      "name": "SCARLETT WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 273,
+      "name": "LIEFF WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 274,
+      "name": "ROUND HILL CELLARS (RUTHERFORD RANCH)",
+      "permit_status": "PRODMD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 275,
+      "name": "RUTHERFORD HILL WINERY",
+      "permit_status": "PROD",
+      "producer": "us-rutherford-hill-winery",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 276,
+      "name": "KATHRYN HALL WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 277,
+      "name": "SLOAN WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 278,
+      "name": "TURNBULL WINE CELLARS",
+      "permit_status": "PROD",
+      "producer": "us-turnbull-wine-cellars",
+      "status": "located",
+      "point": [
+        -122.408192380617,
+        38.4444472161408
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=278&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 279,
+      "name": "CAKEBREAD CELLARS",
+      "permit_status": "PROD",
+      "producer": "us-cakebread-cellars",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 280,
+      "name": "OPUS ONE WINERY",
+      "permit_status": "PROD",
+      "producer": "opus-one",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 281,
+      "name": "VILLA RAGAZZI",
+      "permit_status": "PROD",
+      "producer": "us-villa-ragazzi",
+      "status": "located",
+      "point": [
+        -122.385750622133,
+        38.4524686534615
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=281&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 282,
+      "name": "SADDLEBACK CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 283,
+      "name": "SWANSON WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 284,
+      "name": "PLUMP JACK WINERY",
+      "permit_status": "PROD",
+      "producer": "us-plumpjack-winery",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 285,
+      "name": "MINER FAMILY WINERY",
+      "permit_status": "PROD",
+      "producer": "us-miner-family-winery",
+      "status": "located",
+      "point": [
+        -122.37107062363,
+        38.4627988813333
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=285&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 286,
+      "name": "GROTH WINERY AND OAKCROSS VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 287,
+      "name": "RUDD ESTATE WINERY",
+      "permit_status": "PROD",
+      "producer": "us-rudd-estate",
+      "status": "located",
+      "point": [
+        -122.36672291357,
+        38.4575684713299
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=287&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 288,
+      "name": "DALLA VALLE VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-dalla-valle-vineyards",
+      "status": "located",
+      "point": [
+        -122.358654454209,
+        38.4564292154286
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=288&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 289,
+      "name": "TENCH WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 290,
+      "name": "SCREAMING EAGLE WINERY",
+      "permit_status": "PROD",
+      "producer": "us-screaming-eagle",
+      "status": "located",
+      "point": [
+        -122.362976936774,
+        38.4467496250575
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=290&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 291,
+      "name": "B CELLARS",
+      "permit_status": "PROD",
+      "producer": "us-b-cellars",
+      "status": "located",
+      "point": [
+        -122.373177624624,
+        38.4499985921015
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=291&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 292,
+      "name": "NEMEREVER WINERY",
+      "permit_status": "PROD",
+      "producer": "us-nemerever",
+      "status": "located",
+      "point": [
+        -122.375539536446,
+        38.4486884783537
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=292&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 293,
+      "name": "CARDINALE WINERY",
+      "permit_status": "PROD",
+      "producer": "us-cardinale",
+      "status": "located",
+      "point": [
+        -122.389075859649,
+        38.4296246099603
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=293&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 294,
+      "name": "ENTRE NOUS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 295,
+      "name": "SILVER OAK WINE CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 296,
+      "name": "NAPA WINE CO",
+      "permit_status": "PRODMD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 297,
+      "name": "GAMBLE FAMILY VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 299,
+      "name": "PERATA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 300,
+      "name": "PARADUXX VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 301,
+      "name": "GOOSECROSS CELLARS",
+      "permit_status": "PROD",
+      "producer": "us-goosecross-cellars",
+      "status": "located",
+      "point": [
+        -122.353490680988,
+        38.4270111372306
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=301&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 302,
+      "name": "KAPCSANDY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 304,
+      "name": "CLIFF LEDE VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-cliff-lede-vineyards",
+      "status": "located",
+      "point": [
+        -122.344642555528,
+        38.4240239357253
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=304&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 305,
+      "name": "BALDACCI FAMILY VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-baldacci-family-vineyards",
+      "status": "located",
+      "point": [
+        -122.338124965307,
+        38.4209287687054
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=305&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 306,
+      "name": "LEWIS CELLARS",
+      "permit_status": "PROD",
+      "producer": "us-lewis-cellars",
+      "status": "located",
+      "point": [
+        -122.336956323413,
+        38.4254133593589
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=306&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 307,
+      "name": "NEYERS VINEYARDS WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 308,
+      "name": "COLGIN PARTNERS WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 309,
+      "name": "LODESTONE VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 310,
+      "name": "DAVID ARTHUR VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-david-arthur-vineyards",
+      "status": "located",
+      "point": [
+        -122.34869143945,
+        38.4677629044958
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=310&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 311,
+      "name": "GANDONA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 312,
+      "name": "BRAND NAPA VALLEY",
+      "permit_status": "PROD",
+      "producer": "us-brand-napa-valley",
+      "status": "located",
+      "point": [
+        -122.357915786564,
+        38.4708257329818
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=312&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 313,
+      "name": "CHAPPELLET WINERY",
+      "permit_status": "PROD",
+      "producer": "us-chappellet-vineyard",
+      "status": "located",
+      "point": [
+        -122.335445642221,
+        38.4817905890991
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=313&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 315,
+      "name": "CONTINUUM WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 316,
+      "name": "VINE CLIFF WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 317,
+      "name": "OAKVILLE RANCH",
+      "permit_status": "PROD",
+      "producer": "us-oakville-ranch-vineyards",
+      "status": "located",
+      "point": [
+        -122.351733887655,
+        38.4552609294466
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=317&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 318,
+      "name": "OVID VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 319,
+      "name": "RELIC WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 320,
+      "name": "MOSS CREEK WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 321,
+      "name": "RIPE PEAK WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 322,
+      "name": "ASTRALE E TERRA  WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 324,
+      "name": "MALK FAMILY VINEYARDS",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 325,
+      "name": "CAVUS VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 326,
+      "name": "ODETTE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 327,
+      "name": "LINDSTROM WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 328,
+      "name": "ROBINSON FAMILY VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-robinson-family-vineyards",
+      "status": "located",
+      "point": [
+        -122.320853167557,
+        38.4113356068409
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=328&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 330,
+      "name": "VILLA DEL LAGO",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 331,
+      "name": "BRYANT FAMILY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 332,
+      "name": "WILDFOOTE WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 333,
+      "name": "QUIXOTE WINERY",
+      "permit_status": "PROD",
+      "producer": "us-quixote-winery",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 334,
+      "name": "STAG'S LEAP WINERY (RED TAIL FACILITY)",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 335,
+      "name": "SHAFER VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-shafer-vineyards",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 336,
+      "name": "STAGS LEAP WINE WINERY (DOUMANI 1)",
+      "permit_status": "PRODMD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 337,
+      "name": "BERINGER WINE ESTATES",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 338,
+      "name": "ELAN VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 340,
+      "name": "KONGSGAARD WINERY",
+      "permit_status": "PROD",
+      "producer": "us-kongsgaard",
+      "status": "located",
+      "point": [
+        -122.247029450161,
+        38.4369654231257
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=340&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 341,
+      "name": "KITOKO VINEYARDS WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 342,
+      "name": "PAHLMEYER WINERY",
+      "permit_status": "PROD",
+      "producer": "us-pahlmeyer",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 343,
+      "name": "ALTAMURA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 344,
+      "name": "ALTAMURA VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 345,
+      "name": "KENZO WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 346,
+      "name": "EAGLE EYE WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 347,
+      "name": "SHED CREEK WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 348,
+      "name": "NAPA HARVEST WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 350,
+      "name": "JARVIS VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-jarvis",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 351,
+      "name": "WING CANYON VINEYARD",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 352,
+      "name": "BLANKIET WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 353,
+      "name": "MAYACAMAS VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-mayacamas-vineyards",
+      "status": "located",
+      "point": [
+        -122.423478568944,
+        38.3652103284019
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=353&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 354,
+      "name": "SKY VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 355,
+      "name": "MT  VEEDER WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 356,
+      "name": "LAGIER MEREDITH WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 357,
+      "name": "DOMAINE CHANDON",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 358,
+      "name": "KEEVER WINERY",
+      "permit_status": "PRODMD",
+      "producer": "us-keever-vineyards",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 359,
+      "name": "ELYSE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 360,
+      "name": "HILL FAMILY ESTATE",
+      "permit_status": "PROD",
+      "producer": "us-hill-family-estate",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 361,
+      "name": "JOEL GOTT WINES",
+      "permit_status": "PROD",
+      "producer": "us-joel-gott-wines",
+      "status": "located",
+      "point": [
+        -122.353220142407,
+        38.38291451501
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=361&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 363,
+      "name": "CHATEAU CHEVRE WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 364,
+      "name": "SLEEPING LADY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 365,
+      "name": "OAK KNOLL WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 366,
+      "name": "DARMS LANE WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 367,
+      "name": "SHIFFLETT RANCH AND VINEYARD",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 368,
+      "name": "ARROW AND BRANCH WINERY",
+      "permit_status": "PRODMD",
+      "producer": "us-arrow-branch",
+      "status": "located",
+      "point": [
+        -122.340929281396,
+        38.3625125014133
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=368&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 369,
+      "name": "HILLVIEW VINEYARD",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 370,
+      "name": "SILENUS VINTNERS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 372,
+      "name": "CHATEAU POTELLE",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 373,
+      "name": "PROGENY WINERY",
+      "permit_status": "PROD",
+      "producer": "us-progeny-winery",
+      "status": "located",
+      "point": [
+        -122.362770622037,
+        38.3375682835978
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=373&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 374,
+      "name": "LAIRD FAMILY ESTATES",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 375,
+      "name": "OBRIEN FAMILY VINEYARD",
+      "permit_status": "PRODMD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 377,
+      "name": "HENDRY RANCH WINERY",
+      "permit_status": "PRODMD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 378,
+      "name": "OLNEY FAMILY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 379,
+      "name": "MATTHIASSON FAMILY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 380,
+      "name": "FRISINGER VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 381,
+      "name": "ANTHEM WINERY AND VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-anthem-winery-and-vineyards",
+      "status": "located",
+      "point": [
+        -122.352916290541,
+        38.3336625775668
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=381&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 383,
+      "name": "MIRA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 384,
+      "name": "HOPPER CREEK WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 385,
+      "name": "BELL WINE CELLARS",
+      "permit_status": "PROD",
+      "producer": "us-bell-wine-cellars",
+      "status": "located",
+      "point": [
+        -122.344779335326,
+        38.3905283519695
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=385&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 387,
+      "name": "H and L WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 388,
+      "name": "MATERRA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 389,
+      "name": "MONTICELLO CELLARS (CORLEY FAMILY)",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 390,
+      "name": "ANDRETTI WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 391,
+      "name": "FORTUNATI WINERY",
+      "permit_status": "PROD",
+      "producer": "us-fortunati-vineyards",
+      "status": "located",
+      "point": [
+        -122.308178768609,
+        38.3477680163141
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=391&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 392,
+      "name": "ASHES AND DIAMONDS",
+      "permit_status": "PROD",
+      "producer": "us-ashes-diamonds",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 393,
+      "name": "BOYD FAMILY VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-boyd-family-vineyards",
+      "status": "located",
+      "point": [
+        -122.298503698534,
+        38.3518498024453
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=393&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 394,
+      "name": "ROBERT BIALI VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 395,
+      "name": "KNOLLWOOD VINEYARDS",
+      "permit_status": "PRODMD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 396,
+      "name": "CELANI FAMILY VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-celani-family-vineyards",
+      "status": "located",
+      "point": [
+        -122.29132492676,
+        38.3355944618757
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=396&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 397,
+      "name": "HERMAN WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 398,
+      "name": "ELEVEN ELEVEN WINES",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 399,
+      "name": "SCIAMBRA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 400,
+      "name": "REGUSCI WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 401,
+      "name": "STAGS LEAP WINE CELLARS",
+      "permit_status": "PROD",
+      "producer": "stags-leap-wine-cellars",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 402,
+      "name": "REALM CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 403,
+      "name": "TAYLOR FAMILY VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 404,
+      "name": "SILVERADO VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-silverado-vineyards",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 405,
+      "name": "PINE RIDGE WINERY",
+      "permit_status": "PROD",
+      "producer": "us-pine-ridge-vineyards",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 406,
+      "name": "CHIMNEY ROCK VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-chimney-rock-winery",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 407,
+      "name": "ARDENTE ESTATE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 408,
+      "name": "HAGAFEN CELLARS",
+      "permit_status": "PRODMD",
+      "producer": "us-hagafen-cellars",
+      "status": "located",
+      "point": [
+        -122.289435986079,
+        38.3648005391786
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=408&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 409,
+      "name": "CORONA WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 410,
+      "name": "MADOROM WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 411,
+      "name": "JUDD'S HILL WINERY",
+      "permit_status": "PROD",
+      "producer": "us-judd-s-hill",
+      "status": "located",
+      "point": [
+        -122.279721837242,
+        38.3393361480168
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=411&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 412,
+      "name": "WILLIAM HILL WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 413,
+      "name": "LUNA VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 414,
+      "name": "KRUPP BROTHERS WINERY",
+      "permit_status": "PRODMD",
+      "producer": "us-krupp-brothers",
+      "status": "located",
+      "point": [
+        -122.279773387629,
+        38.3483637399643
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=414&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 415,
+      "name": "ALTA NAPA VALLEY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 416,
+      "name": "BEAUCANON ESTATE",
+      "permit_status": "PROD",
+      "producer": "us-beaucanon-estate",
+      "status": "located",
+      "point": [
+        -122.27264022479,
+        38.3285290204363
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=416&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 417,
+      "name": "HDV",
+      "permit_status": "PROD",
+      "producer": "us-hdv",
+      "status": "located",
+      "point": [
+        -122.283347688405,
+        38.3260527918875
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=417&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 418,
+      "name": "DEL DOTTO WINERY",
+      "permit_status": "PRODMD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 419,
+      "name": "BEAU VIGNE WINERY",
+      "permit_status": "PROD",
+      "producer": "us-beau-vigne",
+      "status": "located",
+      "point": [
+        -122.29023236179,
+        38.3570647074173
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=419&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 420,
+      "name": "BLACK STALLION",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 421,
+      "name": "SAM JASPER WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 422,
+      "name": "SIGNORELLO WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 423,
+      "name": "DARIOUSH  WINERY",
+      "permit_status": "PROD",
+      "producer": "us-darioush",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 424,
+      "name": "JAMES COLE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 425,
+      "name": "RAZI WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 426,
+      "name": "SILVERADO TRAIL WINE STUDIO",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 427,
+      "name": "ELLMAN FAMILY WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 428,
+      "name": "REYNOLDS WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 429,
+      "name": "REFUGE WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 430,
+      "name": "V-12 WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 431,
+      "name": "WHITE ROCK VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-white-rock-vineyards",
+      "status": "located",
+      "point": [
+        -122.286711235833,
+        38.3778550809871
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=431&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 432,
+      "name": "REID FAMILY VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 433,
+      "name": "TULOCAY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 434,
+      "name": "FAVIA ERICKSON WINEGROWERS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 435,
+      "name": "PORTER VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 436,
+      "name": "CALDWELL WINERY",
+      "permit_status": "PROD",
+      "producer": "us-caldwell-vineyard",
+      "status": "located",
+      "point": [
+        -122.227712356089,
+        38.2820665291103
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=436&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 437,
+      "name": "PAUL HOBBS - NATHAN COOMBS WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 438,
+      "name": "ARROYO CREEK VINEYARDS",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 439,
+      "name": "FALCOR WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 440,
+      "name": "SPELLETICH FAMILY WINE CO.",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 441,
+      "name": "TRUCHARD VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 442,
+      "name": "DOMAINE CARNEROS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 443,
+      "name": "ARTESA WINERY",
+      "permit_status": "PRODMD",
+      "producer": "us-artesa-vineyards-winery",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 444,
+      "name": "MAHONEY VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 445,
+      "name": "MADONNA ESTATE - MONT ST  JOHN CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 446,
+      "name": "ROBERT MONDAVI CARNEROS WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 447,
+      "name": "BRANDLIN / CUVAISON CARNEROS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 448,
+      "name": "SAINTSBURY",
+      "permit_status": "PROD",
+      "producer": "us-saintsbury",
+      "status": "located",
+      "point": [
+        -122.325389777592,
+        38.2499656164254
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=448&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 449,
+      "name": "HYDE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 450,
+      "name": "ETUDE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 451,
+      "name": "STARMONT (MERRYVALE)",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 452,
+      "name": "CEJA VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-ceja-vineyards",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 453,
+      "name": "LIANA ESTATES WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 454,
+      "name": "MCKENZIE MUELLER WINERY",
+      "permit_status": "PROD",
+      "producer": "us-mckenzie-mueller-vineyards-winery",
+      "status": "located",
+      "point": [
+        -122.331924798688,
+        38.2323449087349
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=454&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 455,
+      "name": "SLEEPING GIANT ",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 456,
+      "name": "BOUCHAINE VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-bouchaine-vineyards",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 457,
+      "name": "KIEU HOANG WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 458,
+      "name": "PALMAZ WINERY",
+      "permit_status": "PROD",
+      "producer": "us-palmaz-vineyards",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 459,
+      "name": "RENTERIA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 460,
+      "name": "FONTANELLA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 461,
+      "name": "HESS COLLECTION WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 463,
+      "name": "BRYSON ESTATE VINEYARD",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 464,
+      "name": "GRIEVE FAMILY WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 465,
+      "name": "FARELLA PARK VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 466,
+      "name": "DAVIANA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 467,
+      "name": "SODARO WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 468,
+      "name": "SHADYBROOK WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 469,
+      "name": "CHATEAU 15 WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 470,
+      "name": "ITALICS WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 473,
+      "name": "HAYNES WINERY",
+      "permit_status": "PROD",
+      "producer": "us-haynes-vineyard",
+      "status": "located",
+      "point": [
+        -122.235112836667,
+        38.2976324223803
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=473&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 474,
+      "name": "SAFE HARBOR 3.0",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 475,
+      "name": "REATA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 476,
+      "name": "BIN TO BOTTLE II",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 477,
+      "name": "BIN TO BOTTLE",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 478,
+      "name": "ROCCA FAMILY WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 480,
+      "name": "PEJU",
+      "permit_status": "PROD",
+      "producer": "us-peju",
+      "status": "located",
+      "point": [
+        -122.253752548936,
+        38.2269019295042
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=480&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 481,
+      "name": "RANG DONG WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 482,
+      "name": "VINUM CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 483,
+      "name": "SPELLETICH WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 484,
+      "name": "BARREL TEN QUARTER CIRCLE",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 485,
+      "name": "ROMBAUER VINEYARDS AIRPARK 1",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 486,
+      "name": "ROMBAUER VINEYARDS AIRPARK 2",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 487,
+      "name": "DAVID BUSBY WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 488,
+      "name": "ZAPOLSKI - RUDD WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 489,
+      "name": "GATEWAY WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 490,
+      "name": "BOURASSA WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 491,
+      "name": "LEAF AND VINE",
+      "permit_status": "PROD",
+      "producer": "us-leaf-and-vine",
+      "status": "located",
+      "point": [
+        -122.25345382532,
+        38.228005843599
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=491&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 492,
+      "name": "BLACK CAT VINEYARD",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 493,
+      "name": "FARM COLLECTIVE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 494,
+      "name": "SAWYER CELLARS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 495,
+      "name": "SONOMA WINE COMPANY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 496,
+      "name": "HESS COLLECTION WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 497,
+      "name": "THEOREM WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 498,
+      "name": "GRASSI WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 499,
+      "name": "NAPA CUSTOM CRUSH / CAVES AT SODA CYN",
+      "permit_status": "PRODMD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 500,
+      "name": "TREFETHEN VINEYARDS",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 501,
+      "name": "KATES VINEYARD",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 502,
+      "name": "GARGIULO WINERY",
+      "permit_status": "PROD",
+      "producer": "us-gargiulo-vineyards",
+      "status": "located",
+      "point": [
+        -122.366736669553,
+        38.4540801402316
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=502&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 503,
+      "name": "TRUCHARD WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 504,
+      "name": "HUDSON WINERY",
+      "permit_status": "PROD",
+      "producer": "us-hudson",
+      "status": "located",
+      "point": [
+        -122.365693840939,
+        38.2661491682699
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=504&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 505,
+      "name": "PHILIP VINEYARD",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 506,
+      "name": "CARVER SUTRO WINERY",
+      "permit_status": "PRODMD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 507,
+      "name": "ONE HOPE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 508,
+      "name": "CHANTICLEER WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 509,
+      "name": "PIAZZA DEL DOTTO",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 510,
+      "name": "TWO ROCKS WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 511,
+      "name": "VIN ROC WINERY",
+      "permit_status": "PROD",
+      "producer": "us-vinroc",
+      "status": "located",
+      "point": [
+        -122.249554438065,
+        38.4271299310889
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=511&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 512,
+      "name": "AMULET ESTATE",
+      "permit_status": "PROD",
+      "producer": "us-amulet-estate",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 513,
+      "name": "ROY ESTATE VINEYARDS",
+      "permit_status": "PROD",
+      "producer": "us-roy-estate",
+      "status": "located",
+      "point": [
+        -122.279561558261,
+        38.3661302759251
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=513&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 514,
+      "name": "CLOS DU VAL WINE CO",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 515,
+      "name": "GRACE FAMILY WINERY",
+      "permit_status": "PROD",
+      "producer": "us-grace-family-vineyards",
+      "status": "located",
+      "point": [
+        -122.496657535046,
+        38.522252971397
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=515&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 516,
+      "name": "PHELAN WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 517,
+      "name": "ANTICA NAPA VALLEY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 518,
+      "name": "DOMINUS ESTATE WINERY",
+      "permit_status": "PROD",
+      "producer": "us-dominus-estate",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 519,
+      "name": "NICKEL AND NICKEL WINERY",
+      "permit_status": "PROD",
+      "producer": "nickel-nickel",
+      "status": "existing_location_preserved"
+    },
+    {
+      "objectid": 520,
+      "name": "RUSTRIDGE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 521,
+      "name": "KENT RASSMUSSEN WINERY CARNEROS ESTATES",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 522,
+      "name": "CANARD WINERY",
+      "permit_status": "PROD",
+      "producer": "us-canard-vineyard",
+      "status": "located",
+      "point": [
+        -122.555511117036,
+        38.5755012373224
+      ],
+      "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Wineries_NapaCo_Public/FeatureServer/0/query?objectIds=522&outFields=Name%2CStatus%2CStreetAddr&outSR=4326&f=pjson"
+    },
+    {
+      "objectid": 523,
+      "name": "VINTEDGE WINERY",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 524,
+      "name": "ROGERS WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 525,
+      "name": "CLOS PEGASE  INC",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 526,
+      "name": "SODHANI WINERY",
+      "permit_status": "PRODMD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 528,
+      "name": "SHEEHY WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 534,
+      "name": "VIDA VALIENTE",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 536,
+      "name": "SHANTI WINES",
+      "permit_status": "PROD",
+      "status": "unmatched_or_ambiguous_name"
+    },
+    {
+      "objectid": 537,
+      "name": "CHATEAUNEUF DU POTT WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 538,
+      "name": "Taplin Cellars",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 540,
+      "name": "BONNY'S VINEYARD",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 541,
+      "name": "NIGHTS IN WHITE SATIN",
+      "permit_status": "PEND",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 542,
+      "name": "MOON RANCH WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 543,
+      "name": "PROMISE WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 544,
+      "name": "GOEL ESTATE WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 545,
+      "name": "SENEMAR RANCH WINERY",
+      "permit_status": "PEND",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 546,
+      "name": "HILLWALKER VINEYARDS",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 548,
+      "name": "HARCROSS WINERY",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 550,
+      "name": "CHAIX FAMILY VINEYARDS",
+      "permit_status": "APVD",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 551,
+      "name": "BATTUELO VINEYARDS",
+      "permit_status": "PEND",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 552,
+      "name": "CASTELLUCCI ESTATE WINERY",
+      "permit_status": "PEND",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 553,
+      "name": "PATLAND WINERY",
+      "permit_status": "PEND",
+      "status": "not_in_production"
+    },
+    {
+      "objectid": 554,
+      "name": "STEWART RANCH MICRO WINERY",
+      "permit_status": "PEND",
+      "status": "not_in_production"
+    }
+  ],
+  "sha256": "e818c0b9a1e6c9d5e2effbc4eb75f168a6abbb281b65719e2e6b7d784b1965b8"
+}

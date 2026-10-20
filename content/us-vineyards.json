@@ -11,6 +11,16 @@
     "aliases": [
       "오베르",
       "Aubert Wines"
+    ],
+    "additional_sources": [
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN+IN+%28%27084-080-027%27%2C%27084-080-023%27%2C%27084-080-002%27%2C%27084-070-003%27%29&outFields=APN%2CSitusFormatted1%2CLandSizeAcres%2CUseCodeDescription&outSR=4326&f=geojson",
+      "https://www.aubertwines.com/vineyards/cix/",
+      "https://www.aubertwines.com/reviews/521/",
+      "https://www.aubertwines.com/reviews/june-2018-jeb-dunnuck/",
+      "https://www.aubertwines.com/vineyards/"
+    ],
+    "geometry_ids": [
+      "area-cix"
     ]
   },
   {
@@ -25,6 +35,16 @@
     "aliases": [
       "오베르",
       "Aubert Wines"
+    ],
+    "geometry_ids": [
+      "registered-el-diablo-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.senseswines.com/wp-content/uploads/2020/02/2019-Senses-Wines-Chardonnay-UV-El-Diablo-Sheet-1.pdf",
+      "https://www.waterboards.ca.gov/northcoast/board_decisions/water_quality_certification/pdf/2012/120319_9020Eastside_Valdez_401_WWDR.pdf",
+      "https://domaineriviere.com/el-diablo-vineyards/",
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN%3D%27066-290-041%27+OR+%28UPPER%28SitusStreetName%29+LIKE+%27%25STOETZ%25%27%29+OR+%28UPPER%28SitusStreetName%29+LIKE+%27%25LAGUNA%25%27+AND+UseCodeType%3D%27Agricultural%27%29&outFields=OBJECTID%2CAPN%2CSitusFormatted1%2CLandSizeAcres%2CLat%2CLong%2CUseCodeDescription&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
     ]
   },
   {
@@ -44,6 +64,19 @@
     ],
     "additional_sources": [
       "https://kistlervineyards.com/press/"
+    ],
+    "geometry_ids": [
+      "bcellars-2ba64a5a387787ef987711999d0957e2",
+      "bcellars-34fadfc5b60083a8be65a5a69faee6ad",
+      "bcellars-7aff20c1ca738330141e92abc8aba2c1",
+      "bcellars-80a9c6eb7592e09112c8df798e331f32",
+      "bcellars-9089546d094b2bcf314a5d446d0a788a",
+      "bcellars-9a78bee7fb6e29ea526ed4e107764660",
+      "bcellars-9aa7fe5f5c1a731ba4c507570b22f6c5",
+      "bcellars-b96beb4aa861cb470cfa4af8af3c24ab",
+      "bcellars-cbff39ec436947622e41efa944d4140d",
+      "bcellars-e3b87873bf2ff6d4fcdda3707773fb88",
+      "bcellars-ec307eb46ed5f4b2d453bb14ef17e12e"
     ]
   },
   {
@@ -62,7 +95,12 @@
       "키슬러"
     ],
     "additional_sources": [
-      "https://kistlervineyards.com/press/"
+      "https://kistlervineyards.com/press/",
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226228&outFields=*&returnGeometry=false",
+      "https://www.aubertwines.com/vineyards/larry-hyde-and-sons/"
+    ],
+    "geometry_ids": [
+      "napa-field-3226228"
     ]
   },
   {
@@ -77,6 +115,17 @@
     "aliases": [
       "오베르",
       "Aubert Wines"
+    ],
+    "additional_sources": [
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN+IN+%28%27084-080-027%27%2C%27084-080-023%27%2C%27084-080-002%27%2C%27084-070-003%27%29&outFields=APN%2CSitusFormatted1%2CLandSizeAcres%2CUseCodeDescription&outSR=4326&f=geojson",
+      "https://www.aubertwines.com/vineyards/lauren/",
+      "https://top100.winespectator.com/2018/article/mark-auberts-ambition/",
+      "https://www.princeofpinot.com/media/pinotfile/08_09.pdf",
+      "https://princeofpinot.com/article/304/index.html",
+      "https://www.aubertwines.com/vineyards/"
+    ],
+    "geometry_ids": [
+      "area-lauren"
     ]
   },
   {
@@ -91,6 +140,19 @@
     "aliases": [
       "오베르",
       "Aubert Wines"
+    ],
+    "additional_sources": [
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN+IN+%28%27084-080-027%27%2C%27084-080-023%27%2C%27084-080-002%27%2C%27084-070-003%27%29&outFields=APN%2CSitusFormatted1%2CLandSizeAcres%2CUseCodeDescription&outSR=4326&f=geojson",
+      "https://www.aubertwines.com/wines/park-avenue/",
+      "https://www.aubertwines.com/wines/park-avenue-2/",
+      "https://www.aubertwines.com/vineyards/parkavenue/",
+      "https://thewineindependent.com/articles/aubert-2023s-playing-it-cool/",
+      "https://www.aubertwines.com/vineyards/",
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?geometry=-122.88%2C38.34%2C-122.79%2C38.39&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=%28UseCodeDescription+LIKE+%27%25VINE%25%27+OR+UseCodeDescription+LIKE+%27%25vine%25%27+OR+UseCodeDescription+LIKE+%27%25VINEYD%25%27%29&outFields=APN%2CSitusFormatted1%2CUseCodeDescription%2CLandSizeAcres&outSR=4326&f=geojson"
+    ],
+    "geometry_ids": [
+      "area-park-avenue-1",
+      "area-park-avenue-2"
     ]
   },
   {
@@ -105,6 +167,15 @@
     "aliases": [
       "오베르",
       "Aubert Wines"
+    ],
+    "geometry_ids": [
+      "registered-powder-house"
+    ],
+    "additional_sources": [
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN%3D%27083-152-038%27&outFields=OBJECTID%2CAPN%2CSitusFormatted1%2CLandSizeAcres%2CLat%2CLong%2CUseCodeDescription&outSR=4326&f=geojson",
+      "https://www.aubertwines.com/vineyards/powderhouse/",
+      "https://shop.klwines.com/auctions/bidding/1907772",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-122.900%2C38.476%2C-122.883%2C38.489&bboxSR=4326&imageSR=4326&size=1800%2C1800&format=jpg&f=json"
     ]
   },
   {
@@ -119,6 +190,17 @@
     "aliases": [
       "오베르",
       "Aubert Wines"
+    ],
+    "geometry_ids": [
+      "registered-sugar-shack"
+    ],
+    "additional_sources": [
+      "https://www.aubertwines.com/vineyards/",
+      "https://top100.winespectator.com/2018/article/mark-auberts-ambition/",
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3225908&outFields=*&returnGeometry=false",
+      "https://napa.legistar.com/View.ashx?GUID=1B0919EC-99DD-4409-A409-0999426F434C&ID=14123967&M=F",
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash+IN+%28%27027-160-063-000%27%2C%27018-132-003-000%27%2C%27027-470-007-000%27%2C%27027-470-025-000%27%2C%27027-480-033-000%27%2C%27027-480-034-000%27%2C%27031-010-013-000%27%2C%27031-020-013-000%27%2C%27047-030-005-000%27%2C%27047-080-001-000%27%2C%27047-080-027-000%27%2C%27052-130-046-000%27%2C%27052-130-049-000%27%2C%27052-130-064-000%27%2C%27018-040-019-000%27%2C%27018-310-025-000%27%2C%27022-031-001-000%27%2C%27024-332-021-000%27%2C%27025-180-013-000%27%2C%27030-020-002-000%27%2C%27030-020-023-000%27%2C%27030-120-020-000%27%2C%27030-120-033-000%27%2C%27030-120-034-000%27%2C%27034-170-016-000%27%2C%27030-200-030-000%27%2C%27018-310-003-000%27%2C%27030-020-022-000%27%2C%27009-470-025-000%27%2C%27009-450-010-000%27%2C%27009-392-017-000%27%2C%27036-090-002-000%27%29&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cdescr&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
     ]
   },
   {
@@ -133,6 +215,17 @@
     "aliases": [
       "오베르",
       "Aubert Wines"
+    ],
+    "additional_sources": [
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN+IN+%28%27078-090-027%27%2C%27078-100-030%27%2C%27078-100-036%27%2C%27078-100-057%27%2C%27078-130-028%27%29&outFields=APN%2CSitusFormatted1%2CLandSizeAcres%2CUseCodeDescription&outSR=4326&f=geojson",
+      "https://www.aubertwines.com/vineyards/",
+      "https://www.katsuda.com/c/cont02/usa01/usa0101/usa010117/usa01011702/2402-1-051-s",
+      "https://moduswines.com/uv-laguna/",
+      "https://princeofpinot.com/article/304/index.html",
+      "https://tamberbey.com/vineyards/uv/"
+    ],
+    "geometry_ids": [
+      "area-uv"
     ]
   },
   {
@@ -147,6 +240,16 @@
     "aliases": [
       "오베르",
       "Aubert Wines"
+    ],
+    "additional_sources": [
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN+IN+%28%27075-010-003%27%2C%27075-010-004%27%2C%27075-020-009%27%2C%27075-020-012%27%2C%27075-020-013%27%2C%27075-020-014%27%2C%27075-020-016%27%2C%27075-020-017%27%29&outFields=APN%2CSitusFormatted1%2CLandSizeAcres%2CUseCodeDescription&outSR=4326&f=geojson",
+      "https://www.aubertwines.com/vineyards/uv-sl/",
+      "https://top100.winespectator.com/2018/article/mark-auberts-ambition/",
+      "https://www.winespectator.com/articles/wine-tip-the-true-california-sonoma-coast",
+      "https://www.aubertwines.com/vineyards/"
+    ],
+    "geometry_ids": [
+      "area-uv-sl"
     ]
   },
   {
@@ -161,6 +264,9 @@
     "aliases": [
       "벡스토퍼",
       "To Kalon"
+    ],
+    "geometry_ids": [
+      "bcellars-0859767a1695470fbc18b07241c9558c"
     ]
   },
   {
@@ -175,6 +281,9 @@
     "aliases": [
       "벡스토퍼",
       "Dr. Crane"
+    ],
+    "geometry_ids": [
+      "bcellars-51586981647e07aa0e46def50c466ddb"
     ]
   },
   {
@@ -189,6 +298,9 @@
     "aliases": [
       "벡스토퍼",
       "Bourn"
+    ],
+    "geometry_ids": [
+      "bcellars-1cb091261f8a3d53ada296db05ea02de"
     ]
   },
   {
@@ -203,6 +315,9 @@
     "aliases": [
       "벡스토퍼",
       "Las Piedras"
+    ],
+    "geometry_ids": [
+      "bcellars-06df67c3772e7ae82586d60ae30283b3"
     ]
   },
   {
@@ -217,6 +332,9 @@
     "aliases": [
       "벡스토퍼",
       "Georges III"
+    ],
+    "geometry_ids": [
+      "bcellars-1d119f5a615d84b11cdd598f7ef91c6a"
     ]
   },
   {
@@ -231,6 +349,9 @@
     "aliases": [
       "벡스토퍼",
       "Missouri Hopper"
+    ],
+    "geometry_ids": [
+      "bcellars-a2d08b699e527fb8b68d076a6ad1f39e"
     ]
   },
   {
@@ -244,6 +365,13 @@
     "area": "Oakville",
     "aliases": [
       "하이츠"
+    ],
+    "geometry_ids": [
+      "napa-field-3226739"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226739&outFields=*&returnGeometry=false",
+      "https://heitzcellar.com/wp-content/uploads/2020/02/Heitz-Cellar-Vineyards.pdf"
     ]
   },
   {
@@ -257,6 +385,16 @@
     "area": "Rutherford",
     "aliases": [
       "하이츠"
+    ],
+    "geometry_ids": [
+      "registered-trailside-vineyard"
+    ],
+    "additional_sources": [
+      "https://demeineestates.com/winery/trailside/",
+      "https://www.acmefinewines.com/product/detail/A011888/",
+      "https://napa.legistar.com/View.ashx?GUID=1B0919EC-99DD-4409-A409-0999426F434C&ID=14123967&M=F",
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash+IN+%28%27027-160-063-000%27%2C%27018-132-003-000%27%2C%27027-470-007-000%27%2C%27027-470-025-000%27%2C%27027-480-033-000%27%2C%27027-480-034-000%27%2C%27031-010-013-000%27%2C%27031-020-013-000%27%2C%27047-030-005-000%27%2C%27047-080-001-000%27%2C%27047-080-027-000%27%2C%27052-130-046-000%27%2C%27052-130-049-000%27%2C%27052-130-064-000%27%2C%27018-040-019-000%27%2C%27018-310-025-000%27%2C%27022-031-001-000%27%2C%27024-332-021-000%27%2C%27025-180-013-000%27%2C%27030-020-002-000%27%2C%27030-020-023-000%27%2C%27030-120-020-000%27%2C%27030-120-033-000%27%2C%27030-120-034-000%27%2C%27034-170-016-000%27%2C%27030-200-030-000%27%2C%27018-310-003-000%27%2C%27030-020-022-000%27%2C%27009-470-025-000%27%2C%27009-450-010-000%27%2C%27009-392-017-000%27%2C%27036-090-002-000%27%29&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cdescr&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
     ]
   },
   {
@@ -270,6 +408,13 @@
     "area": "Howell Mountain",
     "aliases": [
       "하이츠"
+    ],
+    "geometry_ids": [
+      "napa-field-3226745"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226745&outFields=*&returnGeometry=false",
+      "https://heitzcellar.com/holiday2025/"
     ]
   },
   {
@@ -283,6 +428,13 @@
     "area": "Oak Knoll",
     "aliases": [
       "하이츠"
+    ],
+    "geometry_ids": [
+      "napa-field-3226758"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226758&outFields=*&returnGeometry=false",
+      "https://heitzcellar.com/holiday2025/"
     ]
   },
   {
@@ -296,6 +448,13 @@
     "area": "Eola-Amity Hills",
     "aliases": [
       "월터 스콧"
+    ],
+    "geometry_ids": [
+      "registered-bracken-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -313,7 +472,21 @@
       "페너 애쉬"
     ],
     "additional_sources": [
-      "https://www.pennerash.com/vineyards.html"
+      "https://www.pennerash.com/vineyards.html",
+      "https://www.walterscottwines.com/s/2022-Walter-Scott-Vintage-Booklet-SPREAD.pdf",
+      "https://www.openstreetmap.org/node/150947849",
+      "https://www.openstreetmap.org/node/150966324",
+      "https://www.openstreetmap.org/node/150980876",
+      "https://www.openstreetmap.org/node/150978230",
+      "https://www.openstreetmap.org/node/150933242",
+      "https://www.openstreetmap.org/node/150948784",
+      "https://www.openstreetmap.org/node/150940209",
+      "https://www.openstreetmap.org/node/150963743",
+      "https://www.openstreetmap.org/node/150934652",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer"
+    ],
+    "geometry_ids": [
+      "registered-hyland-vineyard"
     ]
   },
   {
@@ -327,6 +500,13 @@
     "area": "Ribbon Ridge",
     "aliases": [
       "월터 스콧"
+    ],
+    "geometry_ids": [
+      "registered-sequitur-vineyard"
+    ],
+    "additional_sources": [
+      "https://ribbonridgeava.org/wp-content/uploads/2024/12/ribbon-ridge-ava-map-1021.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -340,6 +520,13 @@
     "area": "Eola-Amity Hills",
     "aliases": [
       "월터 스콧"
+    ],
+    "geometry_ids": [
+      "registered-witness-tree-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -356,10 +543,17 @@
     ],
     "note": "얌힐-칼튼 남서쪽 해안 산기슭의 밭입니다. 오래된 퇴적암 토양과 남동향 사면에서 피노 누아를 재배합니다.",
     "additional_sources": [
-      "https://goodfellowfamilycellars.com/vineyards"
+      "https://goodfellowfamilycellars.com/vineyards",
+      "https://yamhillcarlton.org/vineyards/",
+      "https://www.walterscottwines.com/vineyards",
+      "https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/AT_Taxlots/FeatureServer/1/query?where=UPPER%28owner1%29+LIKE+%27%25MOSHIER%25%27+OR+UPPER%28owner1%29+LIKE+%27%25BERGSTROM%25%27+OR+situs1+LIKE+%2712401%25FIR%25%27+OR+situs1+LIKE+%2718215%25CALKINS%25%27+OR+situs1+LIKE+%278115%25WORDEN%25%27&outFields=objectid%2Cmaptaxlot%2Csitus1%2Cowner1%2Cowner2%2Caccount_acres%2Cparcel_acres&outSR=4326&f=geojson",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer"
     ],
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-fir-crest-vineyard"
     ]
   },
   {
@@ -373,6 +567,13 @@
     "area": "Eola-Amity Hills",
     "aliases": [
       "월터 스콧"
+    ],
+    "geometry_ids": [
+      "registered-justice-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -386,6 +587,13 @@
     "area": "Eola-Amity Hills",
     "aliases": [
       "월터 스콧"
+    ],
+    "geometry_ids": [
+      "registered-sojeau-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -399,6 +607,14 @@
     "area": "Eola-Amity Hills",
     "aliases": [
       "월터 스콧"
+    ],
+    "geometry_ids": [
+      "registered-x-novo-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.walterscottwines.com/s/2022-Walter-Scott-Vintage-Booklet-SPREAD.pdf",
+      "https://www.xnovo.com/vineyards/x-novo-vineyard",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer"
     ]
   },
   {
@@ -415,7 +631,12 @@
       "Ken Wright Cellars"
     ],
     "additional_sources": [
-      "https://kenwrightcellars.com/trade/"
+      "https://kenwrightcellars.com/trade/",
+      "https://kenwrightcellars.com/wp-content/uploads/2026/02/Freedom-Hill-Vineyard-Block-Map.pdf",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer"
+    ],
+    "geometry_ids": [
+      "registered-freedom-hill-vineyard"
     ]
   },
   {
@@ -429,6 +650,14 @@
     "area": "Eola-Amity Hills",
     "aliases": [
       "월터 스콧"
+    ],
+    "geometry_ids": [
+      "registered-koosah-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright",
+      "https://www.google.com/maps/place/Koosah+Vineyard/@45.0873386,-123.1421111,17z/data=!3m1!4b1!4m6!3m5!1s0x5495530011c87603:0x4e8a08986d99a0f0!8m2!3d45.0873386!4d-123.1421111!16s%2Fg%2F11x0ywyrt4"
     ]
   },
   {
@@ -446,13 +675,18 @@
     ],
     "additional_sources": [
       "https://goodfellowfamilycellars.com/vintages/2024/8/13/2022",
-      "https://goodfellowfamilycellars.com/vineyards"
+      "https://goodfellowfamilycellars.com/vineyards",
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
     ],
     "note": "에올라-아미티 힐스의 화산성 토양에 자리한 밭으로 1981년에 처음 식재했습니다. 굿펠로의 피노 누아는 1993년에 심은 동향 사면 구역에서 나옵니다.",
     "planted": "1981",
     "grapes": [
       "Pinot Noir",
       "Chardonnay"
+    ],
+    "geometry_ids": [
+      "registered-temperance-hill-vineyard"
     ]
   },
   {
@@ -467,7 +701,16 @@
     "aliases": [
       "베르그스트롬"
     ],
-    "planted": "1999"
+    "planted": "1999",
+    "geometry_ids": [
+      "registered-bergstrom-vineyard"
+    ],
+    "additional_sources": [
+      "https://bergstromwines.com/farm/bergstrom-vineyard/",
+      "https://bergstromwines.com/visit/private-wine-tasting/",
+      "https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/AT_Taxlots/FeatureServer/1/query?where=UPPER%28owner1%29+LIKE+%27%25MOSHIER%25%27+OR+UPPER%28owner1%29+LIKE+%27%25BERGSTROM%25%27+OR+situs1+LIKE+%2712401%25FIR%25%27+OR+situs1+LIKE+%2718215%25CALKINS%25%27+OR+situs1+LIKE+%278115%25WORDEN%25%27&outFields=objectid%2Cmaptaxlot%2Csitus1%2Cowner1%2Cowner2%2Caccount_acres%2Cparcel_acres&outSR=4326&f=geojson",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer"
+    ]
   },
   {
     "id": "named-winery-block",
@@ -481,7 +724,17 @@
     "aliases": [
       "베르그스트롬"
     ],
-    "planted": "2002"
+    "planted": "2002",
+    "geometry_ids": [
+      "registered-winery-block"
+    ],
+    "additional_sources": [
+      "https://bergstromwines.com/farm/winery-block/",
+      "https://bergstromwines.com/wp-content/uploads/2020/05/bergstrom-vineyard-winery-block-01.jpg",
+      "https://shop.klwines.com/products/details/1668973",
+      "https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/AT_Taxlots/FeatureServer/1/query?where=UPPER%28owner1%29+LIKE+%27%25MOSHIER%25%27+OR+UPPER%28owner1%29+LIKE+%27%25BERGSTROM%25%27+OR+situs1+LIKE+%2712401%25FIR%25%27+OR+situs1+LIKE+%2718215%25CALKINS%25%27+OR+situs1+LIKE+%278115%25WORDEN%25%27&outFields=objectid%2Cmaptaxlot%2Csitus1%2Cowner1%2Cowner2%2Caccount_acres%2Cparcel_acres&outSR=4326&f=geojson",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer"
+    ]
   },
   {
     "id": "named-la-spirale-vineyard",
@@ -495,7 +748,15 @@
     "aliases": [
       "베르그스트롬"
     ],
-    "planted": "2005"
+    "planted": "2005",
+    "geometry_ids": [
+      "registered-la-spirale-vineyard"
+    ],
+    "additional_sources": [
+      "https://ribbonridgeava.org/wp-content/uploads/2024/12/ribbon-ridge-ava-map-1021.pdf",
+      "https://www.openstreetmap.org/copyright",
+      "https://www.google.com/maps/place/La+Spirale+Vineyard/@45.3535946,-123.0739612,17z/data=!3m1!4b1!4m6!3m5!1s0x54953f3b117a7973:0xcd43fb13c06e95ac!8m2!3d45.3535946!4d-123.0739612!16s%2Fg%2F11t2fd4g4v"
+    ]
   },
   {
     "id": "named-le-pre-du-col-vineyard",
@@ -509,7 +770,14 @@
     "aliases": [
       "베르그스트롬"
     ],
-    "planted": "2006"
+    "planted": "2006",
+    "geometry_ids": [
+      "registered-le-pre-du-col-vineyard"
+    ],
+    "additional_sources": [
+      "https://ribbonridgeava.org/wp-content/uploads/2024/12/ribbon-ridge-ava-map-1021.pdf",
+      "https://www.openstreetmap.org/copyright"
+    ]
   },
   {
     "id": "named-silice-vineyard",
@@ -523,7 +791,17 @@
     "aliases": [
       "베르그스트롬"
     ],
-    "planted": "2001"
+    "planted": "2001",
+    "geometry_ids": [
+      "registered-silice-vineyard"
+    ],
+    "additional_sources": [
+      "https://bergstromwines.com/farm/silice-vineyard/",
+      "https://www.wineenthusiast.com/buying-guide/bergstrom-2012-silice-pinot-noir-willamette-valley-chehalem-mountains/",
+      "https://organicwinefind.com/organic-vineyards/de-lancellotti-family-vineyard/",
+      "https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/AT_Taxlots/FeatureServer/1/query?where=situs1+LIKE+%27%25CALKINS%25%27+OR+UPPER%28owner1%29+LIKE+%27%25LANCELLOTTI%25%27&outFields=objectid%2Cmaptaxlot%2Csitus1%2Cowner1%2Caccount_acres%2Cparcel_acres&outSR=4326&f=geojson",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer"
+    ]
   },
   {
     "id": "named-beaux-freres-vineyard",
@@ -536,6 +814,13 @@
     "area": "Ribbon Ridge",
     "aliases": [
       "보 프레르"
+    ],
+    "geometry_ids": [
+      "registered-beaux-freres-vineyard"
+    ],
+    "additional_sources": [
+      "https://ribbonridgeava.org/wp-content/uploads/2024/12/ribbon-ridge-ava-map-1021.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -549,6 +834,13 @@
     "area": "Ribbon Ridge",
     "aliases": [
       "보 프레르"
+    ],
+    "geometry_ids": [
+      "registered-upper-terrace-vineyard"
+    ],
+    "additional_sources": [
+      "https://ribbonridgeava.org/wp-content/uploads/2024/12/ribbon-ridge-ava-map-1021.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -583,11 +875,19 @@
     "area": "",
     "aliases": [
       "페너 애쉬"
+    ],
+    "geometry_ids": [
+      "registered-ridgecrest-vineyard"
+    ],
+    "additional_sources": [
+      "https://ribbonridgeava.org/wp-content/uploads/2024/12/ribbon-ridge-ava-map-1021.pdf",
+      "https://www.openstreetmap.org/copyright",
+      "https://www.google.com/maps/place/Ridgecrest+Vineyard/@45.3688001,-123.0810145,17z/data=!3m1!4b1!4m6!3m5!1s0x54953f229b5c65e5:0xbafd4968c60a4f9c!8m2!3d45.3688001!4d-123.0810145!16s%2Fg%2F11grvmg6b5"
     ]
   },
   {
     "id": "named-brambill-hill-vineyard",
-    "name": "Brambill Hill Vineyard",
+    "name": "Bramble Hill Vineyard",
     "region": "willamette",
     "producer": "Penner-Ash Wine Cellars",
     "source": "official",
@@ -595,7 +895,17 @@
     "accessed": "2026-10-19",
     "area": "",
     "aliases": [
-      "페너 애쉬"
+      "페너 애쉬",
+      "Brambill Hill Vineyard"
+    ],
+    "additional_sources": [
+      "https://www.pennerash.com/bramble-hill-vineyard.html",
+      "https://ribbonridgeava.org/wp-content/uploads/2024/12/ribbon-ridge-ava-brochure.pdf",
+      "https://ribbonridgeava.org/wp-content/uploads/2024/12/ribbon-ridge-ava-map-1021.pdf",
+      "https://www.openstreetmap.org/copyright"
+    ],
+    "geometry_ids": [
+      "registered-brambill-hill-vineyard"
     ]
   },
   {
@@ -609,6 +919,12 @@
     "area": "",
     "aliases": [
       "페너 애쉬"
+    ],
+    "geometry_ids": [
+      "official-point-elevee-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.eleveewines.com/Terroir/Place/leve-Vineyard"
     ]
   },
   {
@@ -622,6 +938,15 @@
     "area": "",
     "aliases": [
       "페너 애쉬"
+    ],
+    "geometry_ids": [
+      "registered-bella-vida-vineyard"
+    ],
+    "additional_sources": [
+      "https://livecertified.org/visit",
+      "https://lucidwildestate.com/about-lucidwild-estate/",
+      "https://livecertified.org/visit/certified-members",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer"
     ]
   },
   {
@@ -635,6 +960,15 @@
     "area": "",
     "aliases": [
       "페너 애쉬"
+    ],
+    "geometry_ids": [
+      "registered-knudsen-vineyard"
+    ],
+    "additional_sources": [
+      "https://livecertified.org/visit",
+      "https://knudsenvineyards.com/knudsen-vineyard/",
+      "https://livecertified.org/visit/certified-members",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer"
     ]
   },
   {
@@ -648,6 +982,15 @@
     "area": "",
     "aliases": [
       "페너 애쉬"
+    ],
+    "geometry_ids": [
+      "registered-aegrina-vineyard"
+    ],
+    "additional_sources": [
+      "https://livecertified.org/visit",
+      "https://www.northvalleyvineyards.com/aegrina-vineyard",
+      "https://livecertified.org/visit/certified-members",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer"
     ]
   },
   {
@@ -661,6 +1004,13 @@
     "area": "",
     "aliases": [
       "페너 애쉬"
+    ],
+    "geometry_ids": [
+      "registered-palmer-creek-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -674,6 +1024,13 @@
     "area": "",
     "aliases": [
       "페너 애쉬"
+    ],
+    "geometry_ids": [
+      "registered-zena-crown-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -687,6 +1044,13 @@
     "area": "",
     "aliases": [
       "엘크 코브"
+    ],
+    "geometry_ids": [
+      "osm-relation-20201416",
+      "osm-relation-20201417"
+    ],
+    "additional_sources": [
+      "https://elkcove.com/assets/2021/03/map-elk-cove-estate.png"
     ]
   },
   {
@@ -754,6 +1118,13 @@
     "area": "",
     "aliases": [
       "엘크 코브"
+    ],
+    "geometry_ids": [
+      "osm-way-753133808",
+      "osm-way-753137513"
+    ],
+    "additional_sources": [
+      "https://elkcove.com/assets/2021/03/map-goodrich.png"
     ]
   },
   {
@@ -767,6 +1138,15 @@
     "area": "",
     "aliases": [
       "엘크 코브"
+    ],
+    "geometry_ids": [
+      "registered-windhill"
+    ],
+    "additional_sources": [
+      "https://elkcove.com/assets/2021/03/map-windhill.png",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer",
+      "https://www.openstreetmap.org/way/5402141",
+      "https://www.openstreetmap.org/way/665993311"
     ]
   },
   {
@@ -780,6 +1160,18 @@
     "area": "",
     "aliases": [
       "아브레우"
+    ],
+    "geometry_ids": [
+      "registered-madrona-ranch"
+    ],
+    "additional_sources": [
+      "https://www.abreuvineyards.com/wines/madrona/",
+      "https://www.realmcellars.com/anecdotes/the-interview-david-and-matteo-abreu",
+      "https://cityofsthelena.gov/DocumentCenter/View/3331/Written-Statementpdf",
+      "https://cityofsthelena.gov/DocumentCenter/View/3333/SITE-MAP-2pdf",
+      "https://napa.legistar.com/View.ashx?GUID=1B0919EC-99DD-4409-A409-0999426F434C&ID=14123967&M=F",
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash+IN+%28%27027-160-063-000%27%2C%27018-132-003-000%27%2C%27027-470-007-000%27%2C%27027-470-025-000%27%2C%27027-480-033-000%27%2C%27027-480-034-000%27%2C%27031-010-013-000%27%2C%27031-020-013-000%27%2C%27047-030-005-000%27%2C%27047-080-001-000%27%2C%27047-080-027-000%27%2C%27052-130-046-000%27%2C%27052-130-049-000%27%2C%27052-130-064-000%27%2C%27018-040-019-000%27%2C%27018-310-025-000%27%2C%27022-031-001-000%27%2C%27024-332-021-000%27%2C%27025-180-013-000%27%2C%27030-020-002-000%27%2C%27030-020-023-000%27%2C%27030-120-020-000%27%2C%27030-120-033-000%27%2C%27030-120-034-000%27%2C%27034-170-016-000%27%2C%27030-200-030-000%27%2C%27018-310-003-000%27%2C%27030-020-022-000%27%2C%27009-470-025-000%27%2C%27009-450-010-000%27%2C%27009-392-017-000%27%2C%27036-090-002-000%27%29&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cdescr&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
     ]
   },
   {
@@ -793,6 +1185,16 @@
     "area": "",
     "aliases": [
       "아브레우"
+    ],
+    "geometry_ids": [
+      "registered-cappella"
+    ],
+    "additional_sources": [
+      "https://abreuvineyards.com/wines/cappella/",
+      "https://maitredechai.ca/wp-content/uploads/2016/12/Abreu-Cappella-2014.pdf",
+      "https://napa.legistar.com/View.ashx?GUID=1B0919EC-99DD-4409-A409-0999426F434C&ID=14123967&M=F",
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash+IN+%28%27027-160-063-000%27%2C%27018-132-003-000%27%2C%27027-470-007-000%27%2C%27027-470-025-000%27%2C%27027-480-033-000%27%2C%27027-480-034-000%27%2C%27031-010-013-000%27%2C%27031-020-013-000%27%2C%27047-030-005-000%27%2C%27047-080-001-000%27%2C%27047-080-027-000%27%2C%27052-130-046-000%27%2C%27052-130-049-000%27%2C%27052-130-064-000%27%2C%27018-040-019-000%27%2C%27018-310-025-000%27%2C%27022-031-001-000%27%2C%27024-332-021-000%27%2C%27025-180-013-000%27%2C%27030-020-002-000%27%2C%27030-020-023-000%27%2C%27030-120-020-000%27%2C%27030-120-033-000%27%2C%27030-120-034-000%27%2C%27034-170-016-000%27%2C%27030-200-030-000%27%2C%27018-310-003-000%27%2C%27030-020-022-000%27%2C%27009-470-025-000%27%2C%27009-450-010-000%27%2C%27009-392-017-000%27%2C%27036-090-002-000%27%29&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cdescr&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
     ]
   },
   {
@@ -838,6 +1240,16 @@
     "area": "Napa Valley",
     "aliases": [
       "아브레우"
+    ],
+    "geometry_ids": [
+      "registered-thorevilos"
+    ],
+    "additional_sources": [
+      "https://www.abreuvineyards.com/wines/thorevilos/",
+      "https://www.realmcellars.com/anecdotes/the-interview-david-and-matteo-abreu",
+      "https://www.napawineproject.com/arns-winery/",
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash+IN+%28%27009-450-010%27%2C%27024-300-077%27%2C%27021-320-004%27%29+OR+streetaddr+LIKE+%27%252366%25MADRONA%25%27+OR+streetaddr+LIKE+%27%252121%25SPRING%25%27+OR+streetaddr+LIKE+%27%251863%25CAB%25%27+OR+streetaddr+LIKE+%27%25365%25POSADAS%25%27+OR+streetaddr+LIKE+%27%25601%25MUND%25%27&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cnotes%2Cdescr&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
     ]
   },
   {
@@ -851,6 +1263,17 @@
     "area": "Howell Mountain",
     "aliases": [
       "아브레우"
+    ],
+    "geometry_ids": [
+      "registered-las-posadas"
+    ],
+    "additional_sources": [
+      "https://www.abreuvineyards.com/wines/howell/",
+      "https://seasonaljobs.dol.gov/es/jobs/H-300-22351-647491",
+      "https://services.napacounty.gov/AgendaNet/DownloadDocument.aspx?doctype=ATTACHMENT&id=46770&type=PlanningAgenda",
+      "https://napawinerieslawsuit.org/wp-content/uploads/Documents/001%20Complaint.pdf",
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash+LIKE+%27024-300-077%25%27+OR+%28streetaddr+LIKE+%27%25MADRONA%25%27+AND+acres%3E50%29+OR+%28streetaddr+LIKE+%27%25SPRING+ST%25%27+AND+acres%3E2%29&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cdescr&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
     ]
   },
   {
@@ -864,6 +1287,16 @@
     "area": "",
     "aliases": [
       "페너 애쉬"
+    ],
+    "geometry_ids": [
+      "registered-penner-ash-estate-vineyards"
+    ],
+    "additional_sources": [
+      "https://yamhillcarlton.org/wp-content/uploads/2019/12/Yamhill-Carlton-Map_2.0_freePDF.pdf",
+      "https://www.openstreetmap.org/node/38863299",
+      "https://www.openstreetmap.org/node/38862492",
+      "https://www.openstreetmap.org/way/753133808",
+      "https://www.openstreetmap.org/way/753135250"
     ]
   },
   {
@@ -881,6 +1314,19 @@
     "note": "소노마 밸리 남쪽의 밭으로, 키슬러가 사용하는 구역에는 해양성 양토와 돌이 많은 토양이 있습니다.",
     "grapes": [
       "Chardonnay"
+    ],
+    "geometry_ids": [
+      "registered-durell-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.dunstanwines.com/vineyards/",
+      "https://www.dunstanwines.com/visit/",
+      "https://www.dunstanwines.com/about/",
+      "https://sonoma-county.granicus.com/MetaViewer.php?clip_id=449&meta_id=148715&view_id=3",
+      "https://threestickswines.com/vineyard/durell/",
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?geometry=-122.5143%2C38.2725&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&outSR=4326&f=geojson",
+      "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1945+Felder+Road%2C+Sonoma%2C+CA+95476&benchmark=Public_AR_Current&format=json",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
     ]
   },
   {
@@ -898,6 +1344,17 @@
     "note": "러시안 리버 밸리와 소노마 코스트가 겹치는 곳의 골드리지 토양에서 샤르도네를 재배합니다.",
     "grapes": [
       "Chardonnay"
+    ],
+    "additional_sources": [
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN%3D%27104-070-001%27&outFields=*&outSR=4326&f=geojson",
+      "https://www.duttonranch.com/news/the-search-for-dutton-ranch",
+      "https://www.winespectator.com/articles/the-quiet-master-of-california-chardonnay-8770",
+      "https://www.freemanwinery.com/wine/details/2022+Ryo-fu+Chardonnay",
+      "https://www.princeofpinot.com/tastingnote/7106/",
+      "https://kistlervineyards.com/press/"
+    ],
+    "geometry_ids": [
+      "area-dutton-ranch"
     ]
   },
   {
@@ -915,6 +1372,17 @@
     "note": "키슬러의 초기 식재지입니다. 깊은 붉은 화산성 토양의 산지 밭이며 관개 없이 재배하는 포도나무를 소개합니다.",
     "grapes": [
       "Chardonnay"
+    ],
+    "geometry_ids": [
+      "registered-kistler-vineyard"
+    ],
+    "additional_sources": [
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN%3D%27051-200-012%27&outFields=APN%2CSitusFormatted1%2CLandSizeAcres&outSR=4326&f=geojson",
+      "https://www.kistlervineyards.com/wine/kistler-vineyard",
+      "https://parcelsearch.permitsonoma.org/api/parcels/051-200-012/permits",
+      "https://www.princeofpinot.com/media/pinotfile/08_22.pdf",
+      "https://sonomawinegrape.org/a-moon-mountain-master-class/",
+      "https://projects.sare.org/wp-content/uploads/9857722013-frost-protection-trial-for-scwc.pdf"
     ]
   },
   {
@@ -933,6 +1401,16 @@
     "grapes": [
       "Chardonnay",
       "Pinot Noir"
+    ],
+    "additional_sources": [
+      "https://parcelsearch.permitsonoma.org/api/parcels/078-090-074/permits",
+      "https://shop.klwines.com/products/details/1474900",
+      "https://www.kistlervineyards.com/press/2022-laguna-ridge-chardonnay-russian-river-valley/",
+      "https://www.kistlervineyards.com/wine/laguna-ridge-vineyard-pinot-noir",
+      "https://kistlervineyards.com/press/"
+    ],
+    "geometry_ids": [
+      "area-laguna-ridge-vineyard"
     ]
   },
   {
@@ -950,6 +1428,14 @@
     "note": "소노마 마운틴 동쪽 사면의 밭으로, 생산자는 화산성 토양과 석회암이 함께 나타난다고 설명합니다.",
     "grapes": [
       "Chardonnay"
+    ],
+    "geometry_ids": [
+      "registered-mccrea-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.google.com/maps/place/McCrea+Vineyard/@38.3364793,-122.5356419,17z/data=!3m1!4b1!4m6!3m5!1s0x8085ad004bc126d7:0x8bfd5138f80d68ab!8m2!3d38.3364793!4d-122.533067!16s%2Fg%2F11ldhkswd3",
+      "https://kistlervineyards.com/wine/mccrea-vineyard/",
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?geometry=-122.533067%2C38.3364793&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&outSR=4326&f=geojson"
     ]
   },
   {
@@ -967,6 +1453,15 @@
     "note": "소노마 서부 해안 산지에 위치해 내륙의 따뜻한 공기와 태평양의 바람·안개 영향을 함께 받습니다.",
     "grapes": [
       "Chardonnay"
+    ],
+    "additional_sources": [
+      "https://parcelsearch.permitsonoma.org/api/parcels/075-020-015/permits",
+      "https://parcelsearch.permitsonoma.org/api/parcels/078-090-074/permits",
+      "https://www.kistlervineyards.com/press/2023-stock-ranch-chardonnay-sonoma-coast/",
+      "https://kistlervineyards.com/press/"
+    ],
+    "geometry_ids": [
+      "area-stock-ranch"
     ]
   },
   {
@@ -984,6 +1479,17 @@
     "note": "듀렐의 키슬러 구역 맞은편에 있는 밭입니다. 비슷한 자갈 섞인 해양성 양토에 다른 대목을 사용합니다.",
     "grapes": [
       "Chardonnay"
+    ],
+    "additional_sources": [
+      "https://parcelsearch.permitsonoma.org/api/parcels/142-021-015/permits",
+      "https://www.kistlervineyards.com/wine/stone-flat-vineyard",
+      "https://www.kistlervineyards.com/press/2017-stone-flat-vineyard-chardonnay/",
+      "https://shop.klwines.com/products/details/1037662",
+      "https://napa.guides.winefolly.com/wineries/steele/wines/steele-chardonnay-parmelee-hill-vineyard/",
+      "https://kistlervineyards.com/press/"
+    ],
+    "geometry_ids": [
+      "area-stone-flat-vineyard"
     ]
   },
   {
@@ -1001,6 +1507,17 @@
     "note": "남향 언덕 위의 밭으로, 입자가 고운 골드리지 모래 토양을 갖습니다.",
     "grapes": [
       "Chardonnay"
+    ],
+    "geometry_ids": [
+      "registered-trenton-roadhouse-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.kistlervineyards.com/wine/trenton-roadhouse-vineyard",
+      "https://kistlervineyards.com/visit/",
+      "https://www.tripadvisor.com/Attraction_Review-g32397-d23638551-Reviews-Kistler_Vineyards_Trenton_Roadhouse-Forestville_Sonoma_County_California.html",
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=%28SitusStreetNo%3D%272109%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25SANDERS%25%27%29+OR+%28SitusStreetNo%3D%277095%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25TRENTON%25%27%29+OR+%28SitusStreetNo%3D%272500%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25GRAVENSTEIN%25%27%29+OR+%28SitusStreetNo%3D%274707%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25VINE%25%27%29&outFields=OBJECTID%2CAPN%2CSitusFormatted1%2CLandSizeAcres%2CLat%2CLong&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer"
     ]
   },
   {
@@ -1018,6 +1535,17 @@
     "note": "그레이턴 북쪽 와이너리 주변의 밭으로, 모래 비중이 높은 골드리지 토양에 식재되어 있습니다.",
     "grapes": [
       "Chardonnay"
+    ],
+    "geometry_ids": [
+      "registered-vine-hill-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.kistlervineyards.com/wine/vine-hill-vineyard",
+      "https://www.wikidata.org/wiki/Q6417327",
+      "https://ciwqs.waterboards.ca.gov/ciwqs/readOnly/CiwqsReportServlet?newPageNumber=19&reportID=4597487",
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=%28SitusStreetNo%3D%272109%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25SANDERS%25%27%29+OR+%28SitusStreetNo%3D%277095%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25TRENTON%25%27%29+OR+%28SitusStreetNo%3D%272500%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25GRAVENSTEIN%25%27%29+OR+%28SitusStreetNo%3D%274707%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25VINE%25%27%29&outFields=OBJECTID%2CAPN%2CSitusFormatted1%2CLandSizeAcres%2CLat%2CLong&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer"
     ]
   },
   {
@@ -1052,6 +1580,13 @@
     "planted": "1996",
     "grapes": [
       "Syrah"
+    ],
+    "geometry_ids": [
+      "registered-hop-barn-hill"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
     ]
   },
   {
@@ -1069,6 +1604,15 @@
     "planted": "1995",
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-blue-slide-ridge"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer",
+      "https://www.google.com/maps/place/Martinelli+Blue+Slide+Ridge+Vineyard/@38.5798626,-123.2324101,17z/data=!3m1!4b1!4m6!3m5!1s0x8086af42545fd123:0x147ecf07c4042e6e!8m2!3d38.5798626!4d-123.2324101!16s%2Fg%2F11v014ncs5",
+      "https://www.martinelliwinery.com/vineyard/blue-slide-ridge/"
     ]
   },
   {
@@ -1086,6 +1630,13 @@
     "planted": "1998",
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-bondi-home-ranch"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
     ]
   },
   {
@@ -1103,6 +1654,14 @@
     "planted": "1981",
     "grapes": [
       "Chardonnay"
+    ],
+    "geometry_ids": [
+      "registered-charles-ranch"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer",
+      "https://www.google.com/maps/place/Martinelli+Charles+Ranch+Vineyard/@38.5715174,-123.2314588,17z/data=!3m1!4b1!4m6!3m5!1s0x8086a5f44c7e0a37:0x54a72b933383165c!8m2!3d38.5715174!4d-123.2314588!16s%2Fg%2F11v014j9vq"
     ]
   },
   {
@@ -1120,6 +1679,13 @@
     "planted": "1995",
     "grapes": [
       "Zinfandel"
+    ],
+    "geometry_ids": [
+      "registered-giuseppe-luisa"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
     ]
   },
   {
@@ -1139,7 +1705,14 @@
       "Zinfandel",
       "Muscat"
     ],
-    "note": "마르티넬리 가문이 재배하는 매우 가파른 비테라스식 밭입니다. 생산자는 가장 급한 구간의 경사를 60~65도로 설명합니다."
+    "note": "마르티넬리 가문이 재배하는 매우 가파른 비테라스식 밭입니다. 생산자는 가장 급한 구간의 경사를 60~65도로 설명합니다.",
+    "geometry_ids": [
+      "registered-jackass-hill"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
+    ]
   },
   {
     "id": "named-jackass-vineyard",
@@ -1156,6 +1729,13 @@
     "planted": "1883",
     "grapes": [
       "Zinfandel"
+    ],
+    "geometry_ids": [
+      "registered-jackass-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
     ]
   },
   {
@@ -1173,6 +1753,13 @@
     "planted": "2017",
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-sky-ridge-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
     ]
   },
   {
@@ -1193,6 +1780,13 @@
       "Pinot Noir",
       "Zinfandel",
       "Syrah"
+    ],
+    "geometry_ids": [
+      "registered-lolita-ranch"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
     ]
   },
   {
@@ -1210,6 +1804,13 @@
     "planted": "1995, 1996",
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-moonshine-ranch"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
     ]
   },
   {
@@ -1228,6 +1829,15 @@
     "grapes": [
       "Chardonnay",
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-three-sisters-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer",
+      "https://www.google.com/maps/place/Martinelli+Three+Sisters+Vineyard/@38.559146,-123.2238093,17z/data=!3m1!4b1!4m6!3m5!1s0x8086a5b66f6ca157:0x7dce4d5988cd238a!8m2!3d38.559146!4d-123.2238093!16s%2Fg%2F11v0146l8b",
+      "https://martinelliwinery.com/vineyard/three-sisters"
     ]
   },
   {
@@ -1246,6 +1856,13 @@
     "grapes": [
       "Zinfandel",
       "Syrah"
+    ],
+    "geometry_ids": [
+      "registered-vellutini-ranch"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
     ]
   },
   {
@@ -1263,6 +1880,15 @@
     "planted": "2010",
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-wild-thyme-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer",
+      "https://www.google.com/maps/place/Martinelli+Wild+Thyme+Vineyard/@38.5708815,-123.2361867,17z/data=!3m1!4b1!4m6!3m5!1s0x8086a59e189cabfd:0xab228a608d11a93c!8m2!3d38.5708815!4d-123.2361867!16s%2Fg%2F11kphk21_s",
+      "https://martinelliwinery.com/vineyard/wild-thyme-vineyard"
     ]
   },
   {
@@ -1281,6 +1907,13 @@
     "grapes": [
       "Chardonnay",
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-zio-tony-ranch"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
     ]
   },
   {
@@ -1298,6 +1931,13 @@
     "planted": "2001",
     "grapes": [
       "Syrah"
+    ],
+    "geometry_ids": [
+      "registered-chico-s-hill"
+    ],
+    "additional_sources": [
+      "https://www.martinelliwinery.com/vineyards/",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
     ]
   },
   {
@@ -1311,6 +1951,13 @@
     "area": "",
     "aliases": [
       "리지"
+    ],
+    "geometry_ids": [
+      "osm-representative-way-1373924764"
+    ],
+    "additional_sources": [
+      "https://www.openstreetmap.org/way/1373924764",
+      "https://www.ridgewine.com/vineyards/lytton-springs/"
     ]
   },
   {
@@ -1324,6 +1971,18 @@
     "area": "",
     "aliases": [
       "리지"
+    ],
+    "geometry_ids": [
+      "registered-geyserville"
+    ],
+    "additional_sources": [
+      "https://www.ridgewine.com/wp-content/uploads/2015/10/2410-RDG-Sonoma-Cty-Map_Geyserville.jpg",
+      "https://www.openstreetmap.org/node/141031656",
+      "https://www.openstreetmap.org/node/150959136",
+      "https://www.openstreetmap.org/node/150953250",
+      "https://www.openstreetmap.org/node/150934574",
+      "https://www.openstreetmap.org/node/150959813",
+      "https://www.openstreetmap.org/node/150966243"
     ]
   },
   {
@@ -1337,6 +1996,17 @@
     "area": "",
     "aliases": [
       "리지"
+    ],
+    "geometry_ids": [
+      "registered-pagani-ranch"
+    ],
+    "additional_sources": [
+      "https://www.biale.com/wp-content/uploads/2024/01/Biale-2021-Pagani-Ranch-Zinfandel-Fact-Sheet.pdf",
+      "https://historicvineyardsociety.org/vineyard/pagani-ranch",
+      "https://www.ridgewine.com/vineyards/pagani-ranch/",
+      "https://www.dandb.com/businessdirectory/paganiranch-glenellen-ca-23186558.html",
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=SitusFormatted1+LIKE+%271945%25FELDER%25%27+OR+SitusFormatted1+LIKE+%271971%25FELDER%25%27+OR+SitusFormatted1+LIKE+%2710750%25SONOMA%25%27+OR+SitusFormatted1+LIKE+%2710750%25HWY%25%27+OR+SitusFormatted1+LIKE+%27%25GREEN+VALLEY+SCHOOL%25%27&outFields=%2A&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
     ]
   },
   {
@@ -1350,6 +2020,18 @@
     "area": "",
     "aliases": [
       "리지"
+    ],
+    "geometry_ids": [
+      "registered-east-bench"
+    ],
+    "additional_sources": [
+      "https://www.ridgewine.com/wp-content/uploads/2015/10/2410-RDG-Sonoma-Cty-Map_East-Bench-1.jpg",
+      "https://www.openstreetmap.org/node/141031656",
+      "https://www.openstreetmap.org/node/150959136",
+      "https://www.openstreetmap.org/node/150953250",
+      "https://www.openstreetmap.org/node/150934574",
+      "https://www.openstreetmap.org/node/150959813",
+      "https://www.openstreetmap.org/node/150966243"
     ]
   },
   {
@@ -1367,7 +2049,14 @@
     "grapes": [
       "Chardonnay"
     ],
-    "planted": "1989, 1990, 1992, 1996, 1998, 2000, 2005, 2014, 2018"
+    "planted": "1989, 1990, 1992, 1996, 1998, 2000, 2005, 2014, 2018",
+    "geometry_ids": [
+      "napa-field-3227249"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227249&outFields=*&returnGeometry=false",
+      "https://farniente.com/vineyards"
+    ]
   },
   {
     "id": "named-john-c-sullenger-vineyard",
@@ -1384,7 +2073,16 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "1989, 2003, 2016, 2019"
+    "planted": "1989, 2003, 2016, 2019",
+    "geometry_ids": [
+      "registered-john-c-sullenger-vineyard"
+    ],
+    "additional_sources": [
+      "https://cdn.sanity.io/images/cncla7g4/production-shopify/e23700faf1144dc6d11fe98218e228fe9d62e1e4-1200x927.jpg",
+      "https://farniente.com/vineyards",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
   },
   {
     "id": "named-starling-crossing-vineyard",
@@ -1401,7 +2099,14 @@
     "grapes": [
       "Merlot"
     ],
-    "planted": "1990"
+    "planted": "1990",
+    "additional_sources": [
+      "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Agriculture_Public/FeatureServer/0/query?geometry=-122.368543589523%2C38.33711099664374%2C-122.273953445201%2C38.359762998440466&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=YEAR_2024%3D%27Vineyard%27&outFields=OBJECTID%2CACRES&outSR=4326&f=geojson",
+      "https://farniente.com/vineyards"
+    ],
+    "geometry_ids": [
+      "area-starling-crossing-vineyard"
+    ]
   },
   {
     "id": "named-quicksilver-vineyard",
@@ -1418,7 +2123,17 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "1990, 2005"
+    "planted": "1990, 2005",
+    "geometry_ids": [
+      "registered-quicksilver-vineyard"
+    ],
+    "additional_sources": [
+      "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Napa_County_Public_Parcels/FeatureServer/1/query?where=ASMTWithDash%3D%27027-570-004-000%27&outFields=ASMTWithDash%2CFullSitusAddress1%2CAcres%2CLandUseDescription&returnGeometry=true&outSR=4326&f=geojson",
+      "https://web.archive.org/web/20150905084415im_/http://www.nickelandnickel.com/wp-content/uploads/2015/04/MapsZoom-Quicksilver-2.jpg",
+      "https://web.archive.org/web/20150905084415/http://www.nickelandnickel.com/wines-vineyards/single-vineyard-wines/2012-quicksilver-vineyard-cabernet-sauvignon/",
+      "https://farniente.com/vineyards?winery=Nickel+%26+Nickel",
+      "https://www.napawineproject.com/bella-union-winery/"
+    ]
   },
   {
     "id": "named-state-ranch",
@@ -1435,7 +2150,18 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "1990, 2005"
+    "planted": "1990, 2005",
+    "geometry_ids": [
+      "napa-field-3227303"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227303&outFields=*&returnGeometry=false",
+      "https://farniente.com/vineyards",
+      "https://www.sfchronicle.com/food/wine/article/silver-oak-cellars-oakville-17802276.php",
+      "https://www.napawineproject.com/silver-oak-cellars/",
+      "https://napa.legistar.com/View.ashx?GUID=1B0919EC-99DD-4409-A409-0999426F434C&ID=14123967&M=F",
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash%3D%27031-180-055-000%27&outFields=%2A&outSR=4326&f=geojson"
+    ]
   },
   {
     "id": "named-dragonfly-vineyard",
@@ -1452,7 +2178,14 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "1990, 2020"
+    "planted": "1990, 2020",
+    "geometry_ids": [
+      "napa-field-3227247"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227247&outFields=*&returnGeometry=false",
+      "https://farniente.com/vineyards"
+    ]
   },
   {
     "id": "named-morisoli-vineyard",
@@ -1469,7 +2202,10 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "1994"
+    "planted": "1994",
+    "geometry_ids": [
+      "bcellars-cfd8813c5263bff2d06216ee082e9229"
+    ]
   },
   {
     "id": "named-carpenter-vineyard",
@@ -1487,7 +2223,14 @@
       "Chardonnay",
       "Semillon"
     ],
-    "planted": "1997, 1997, 2000, 2001, 2024"
+    "planted": "1997, 1997, 2000, 2001, 2024",
+    "geometry_ids": [
+      "napa-field-3227244"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227244&outFields=*&returnGeometry=false",
+      "https://farniente.com/vineyards"
+    ]
   },
   {
     "id": "named-barrow-lane-vineyard",
@@ -1504,7 +2247,14 @@
     "grapes": [
       "Chardonnay"
     ],
-    "planted": "1997, 1999"
+    "planted": "1997, 1999",
+    "geometry_ids": [
+      "napa-field-3227246"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227246&outFields=*&returnGeometry=false",
+      "https://farniente.com/vineyards"
+    ]
   },
   {
     "id": "named-lattice-run",
@@ -1521,7 +2271,16 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "1998"
+    "planted": "1998",
+    "additional_sources": [
+      "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Napa_County_Public_Parcels/FeatureServer/1/query?where=ASMT+IN+%28%27034170005000%27%29&outFields=ASMT%2CFullSitusAddress1%2CAcres%2CLandUseDescription&outSR=4326&f=geojson",
+      "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Agriculture_Public/FeatureServer/0/query?geometry=-122.363921049514%2C38.3788101370234%2C-122.344298620553%2C38.3848101370234&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=YEAR_2024%3D%27Vineyard%27&outFields=OBJECTID%2CACRES%2CYEAR_2024&outSR=4326&f=geojson",
+      "https://farniente.com/shop/wines/2023-nickel-and-nickel-state-ranch-cabernet-sauvignon-yountville?id=003-NCSSR2331W",
+      "https://farniente.com/vineyards"
+    ],
+    "geometry_ids": [
+      "area-lattice-run"
+    ]
   },
   {
     "id": "named-branding-iron-vineyard",
@@ -1538,7 +2297,15 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "1998"
+    "planted": "1998",
+    "geometry_ids": [
+      "registered-branding-iron-vineyard"
+    ],
+    "additional_sources": [
+      "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Napa_County_Public_Parcels/FeatureServer/1/query?where=ASMTWithDash%3D%27027-500-002-000%27&outFields=ASMTWithDash%2CFullSitusAddress1%2CAcres%2CLandUseDescription&returnGeometry=true&outSR=4326&f=geojson",
+      "https://farniente.com/vineyards?winery=Nickel+%26+Nickel",
+      "https://cdn.sanity.io/images/cncla7g4/production-shopify/6e28fbbaef1a978fee89e90f01f35af40565ad75-1320x881.png"
+    ]
   },
   {
     "id": "named-saxon-priest-vineyard",
@@ -1553,7 +2320,15 @@
     "grapes": [
       "Pinot Noir"
     ],
-    "planted": "1999, 2004, 2017, 2023"
+    "planted": "1999, 2004, 2017, 2023",
+    "additional_sources": [
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?geometry=-122.965%2C38.405%2C-122.925%2C38.43&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=%28UseCodeDescription+LIKE+%27%25VINE%25%27+OR+UseCodeDescription+LIKE+%27%25vine%25%27+OR+UseCodeDescription+LIKE+%27%25VINEYD%25%27%29&outFields=APN%2CSitusFormatted1%2CUseCodeDescription%2CLandSizeAcres&outSR=4326&f=geojson",
+      "https://farniente.com/vineyards",
+      "https://farniente.com/blog/our-best-russian-river-valley-vineyards-one-consummate-russian-river-pinot-noir"
+    ],
+    "geometry_ids": [
+      "area-saxon-priest-vineyard"
+    ]
   },
   {
     "id": "named-hawk-s-cradle",
@@ -1570,7 +2345,15 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "2000"
+    "planted": "2000",
+    "additional_sources": [
+      "https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-9/section-9.94",
+      "https://farniente.com/vineyards",
+      "https://www.decanter.com/wine-reviews/usa/california/nickel-nickel-hawks-cradle-vineyard-cabernet-sauvignon-97357/"
+    ],
+    "geometry_ids": [
+      "area-hawk-s-cradle"
+    ]
   },
   {
     "id": "named-c-c-ranch",
@@ -1587,7 +2370,14 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "2000, 2001, 2002 and 2005"
+    "planted": "2000, 2001, 2002 and 2005",
+    "geometry_ids": [
+      "napa-field-3227523"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227523&outFields=*&returnGeometry=false",
+      "https://gambleestates.com/appellations/rutherford/"
+    ]
   },
   {
     "id": "named-mina-vineyard",
@@ -1596,15 +2386,22 @@
     "producer": "Nickel & Nickel",
     "source": "official",
     "source_url": "https://farniente.com/vineyards",
-    "accessed": "2026-10-19",
-    "area": "Coombsville",
+    "accessed": "2026-10-20",
+    "area": "Diamond Mountain District",
     "aliases": [
       "니켈 앤 니켈"
     ],
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "2001"
+    "planted": "2001",
+    "geometry_ids": [
+      "napa-field-3227337"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227337&outFields=*&returnGeometry=false",
+      "https://farniente.com/shop/wines/2023-nickel-and-nickel-mina-vineyard-cabernet-sauvignon-diamond-mountain"
+    ]
   },
   {
     "id": "named-grand-sky-vineyard",
@@ -1631,7 +2428,20 @@
       "Viognier",
       "Semillon"
     ],
-    "planted": "2001, 2003, 2005, 2006, 2007, 2014, 2017, 2022"
+    "planted": "2001, 2003, 2005, 2006, 2007, 2014, 2017, 2022",
+    "geometry_ids": [
+      "registered-grand-sky-vineyard"
+    ],
+    "additional_sources": [
+      "https://farniente.com/vineyards",
+      "https://www.winebusiness.com/wbm/article/311832",
+      "https://sommjournal.com/far-niente-sets-new-benchmarks-for-quality-in-napa-valley/",
+      "https://www.sfchronicle.com/food/wine/article/Historic-winery-Far-Niente-just-bought-a-major-16330340.php/",
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226058,3226059&outFields=*&returnGeometry=false",
+      "https://napa.legistar.com/View.ashx?GUID=1B0919EC-99DD-4409-A409-0999426F434C&ID=14123967&M=F",
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash+IN+%28%27027-160-063-000%27%2C%27018-132-003-000%27%2C%27027-470-007-000%27%2C%27027-470-025-000%27%2C%27027-480-033-000%27%2C%27027-480-034-000%27%2C%27031-010-013-000%27%2C%27031-020-013-000%27%2C%27047-030-005-000%27%2C%27047-080-001-000%27%2C%27047-080-027-000%27%2C%27052-130-046-000%27%2C%27052-130-049-000%27%2C%27052-130-064-000%27%2C%27018-040-019-000%27%2C%27018-310-025-000%27%2C%27022-031-001-000%27%2C%27024-332-021-000%27%2C%27025-180-013-000%27%2C%27030-020-002-000%27%2C%27030-020-023-000%27%2C%27030-120-020-000%27%2C%27030-120-033-000%27%2C%27030-120-034-000%27%2C%27034-170-016-000%27%2C%27030-200-030-000%27%2C%27018-310-003-000%27%2C%27030-020-022-000%27%2C%27009-470-025-000%27%2C%27009-450-010-000%27%2C%27009-392-017-000%27%2C%27036-090-002-000%27%29&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cdescr&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
   },
   {
     "id": "named-amber-ridge-vineyard",
@@ -1646,7 +2456,17 @@
     "grapes": [
       "Pinot Noir"
     ],
-    "planted": "2001, 2008, 2022"
+    "planted": "2001, 2008, 2022",
+    "geometry_ids": [
+      "registered-amber-ridge-vineyard"
+    ],
+    "additional_sources": [
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN%3D%27066-200-033%27&outFields=OBJECTID%2CAPN%2CSitusFormatted1%2CLandSizeAcres%2CLat%2CLong%2CUseCodeDescription&outSR=4326&f=geojson",
+      "https://www.rereader.com/pages/frankdarien-significant-sales",
+      "https://seasonaljobs.dol.gov/jobs/H-300-24092-845966",
+      "https://farniente.com/vineyards",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-122.836%2C38.531%2C-122.825%2C38.540&bboxSR=4326&imageSR=4326&size=1800%2C1800&format=jpg&f=json"
+    ]
   },
   {
     "id": "named-pellet-ranch",
@@ -1663,7 +2483,15 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "2006"
+    "planted": "2006",
+    "additional_sources": [
+      "https://farniente.com/vineyards",
+      "https://farniente.com/shop/wines/2023-nickel-and-nickel-pellet-vineyard-cabernet-sauvignon-st-helena?id=003-NCSPR2312C",
+      "https://robbreport.winesavage.com/producer-spotlight-pellet-estate/"
+    ],
+    "geometry_ids": [
+      "area-pellet-ranch"
+    ]
   },
   {
     "id": "named-northern-spy-vineyard",
@@ -1678,7 +2506,16 @@
     "grapes": [
       "Pinot Noir"
     ],
-    "planted": "2006"
+    "planted": "2006",
+    "additional_sources": [
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?geometry=-122.945222374545%2C38.3781269570212%2C-122.884711862397%2C38.44059732956245&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=%28UseCodeDescription+LIKE+%27%25VINE%25%27+OR+UseCodeDescription+LIKE+%27%25vine%25%27+OR+UseCodeDescription+LIKE+%27%25VINEYD%25%27%29&outFields=APN%2CSitusFormatted1%2CUseCodeDescription%2CLandSizeAcres&outSR=4326&f=geojson",
+      "https://farniente.com/vineyards",
+      "https://www.princeofpinot.com/winery/1005/",
+      "https://www.winefactor.com/pinot-noir/EnRoute-les-pommiers-pinot-noir-2022-red-wine"
+    ],
+    "geometry_ids": [
+      "area-northern-spy-vineyard"
+    ]
   },
   {
     "id": "named-martin-stelling-vineyard",
@@ -1696,7 +2533,14 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "2006, 2009, 2015, 2018, 2022, 2023, 2025"
+    "planted": "2006, 2009, 2015, 2018, 2022, 2023, 2025",
+    "geometry_ids": [
+      "napa-field-3227250"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227250&outFields=*&returnGeometry=false",
+      "https://farniente.com/vineyards"
+    ]
   },
   {
     "id": "named-truchard-vineyard",
@@ -1713,7 +2557,14 @@
     "grapes": [
       "Chardonnay"
     ],
-    "planted": "2007"
+    "planted": "2007",
+    "geometry_ids": [
+      "napa-field-3225738"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3225738&outFields=*&returnGeometry=false",
+      "https://farniente.com/vineyards"
+    ]
   },
   {
     "id": "named-fog-break-vineyard",
@@ -1730,7 +2581,15 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "2007, 1998, 2019"
+    "planted": "2007, 1998, 2019",
+    "additional_sources": [
+      "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Agriculture_Public/FeatureServer/0/query?geometry=-122.305%2C38.425%2C-122.27%2C38.445&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=YEAR_2024%3D%27Vineyard%27&outFields=OBJECTID%2CACRES%2CYEAR_2024&outSR=4326&f=geojson",
+      "https://farniente.com/vineyards",
+      "https://farniente.com/news-and-scores/reviews/2023-nickel-and-nickel-fog-break-vineyard-cabernet-sauvignon-atlas-peak"
+    ],
+    "geometry_ids": [
+      "area-fog-break-vineyard"
+    ]
   },
   {
     "id": "named-element-28",
@@ -1747,7 +2606,18 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "2009"
+    "planted": "2009",
+    "geometry_ids": [
+      "registered-element-28"
+    ],
+    "additional_sources": [
+      "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Napa_County_Public_Parcels/FeatureServer/1/query?f=geojson&outFields=ASMTWithDash%2CFullSitusAddress1%2CAcres%2CLandUseDescription%2CCurrentDocumentNumber&returnGeometry=true&where=ASMTWithDash%3D%27025-380-012-000%27&outSR=4326",
+      "https://demeter-usa.org/wp-content/uploads/2025/11/Biodynamic-Vineyard-and-Winery-List-Nov-2025.pdf",
+      "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Napa_County_Public_Parcels/FeatureServer/1/query?where=ASMTWithDash%3D%27025-380-012-000%27",
+      "https://ceqanet.lci.ca.gov/2008052072",
+      "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Erosion_Control_Plans_public/FeatureServer/0/query?where=PermitNum%3D%27P07-00662%27",
+      "https://farniente.com/vineyards"
+    ]
   },
   {
     "id": "named-vaca-vista-vineyard",
@@ -1764,7 +2634,14 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "2009"
+    "planted": "2009",
+    "additional_sources": [
+      "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Agriculture_Public/FeatureServer/0/query?geometry=-122.368543589523%2C38.314458994847%2C-122.335%2C38.3824150002372&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=YEAR_2024%3D%27Vineyard%27&outFields=OBJECTID%2CACRES%2CYEAR_2024&outSR=4326&f=geojson",
+      "https://farniente.com/vineyards"
+    ],
+    "geometry_ids": [
+      "area-vaca-vista-vineyard"
+    ]
   },
   {
     "id": "named-decarle-vineyard",
@@ -1781,7 +2658,17 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "2010, 2015"
+    "planted": "2010, 2015",
+    "geometry_ids": [
+      "registered-decarle-vineyard"
+    ],
+    "additional_sources": [
+      "https://farniente.com/vineyards",
+      "https://www.winebusiness.com/wbm/article/311832",
+      "https://napa.legistar.com/View.ashx?GUID=1B0919EC-99DD-4409-A409-0999426F434C&ID=14123967&M=F",
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash+IN+%28%27027-160-063-000%27%2C%27018-132-003-000%27%2C%27027-470-007-000%27%2C%27027-470-025-000%27%2C%27027-480-033-000%27%2C%27027-480-034-000%27%2C%27031-010-013-000%27%2C%27031-020-013-000%27%2C%27047-030-005-000%27%2C%27047-080-001-000%27%2C%27047-080-027-000%27%2C%27052-130-046-000%27%2C%27052-130-049-000%27%2C%27052-130-064-000%27%2C%27018-040-019-000%27%2C%27018-310-025-000%27%2C%27022-031-001-000%27%2C%27024-332-021-000%27%2C%27025-180-013-000%27%2C%27030-020-002-000%27%2C%27030-020-023-000%27%2C%27030-120-020-000%27%2C%27030-120-033-000%27%2C%27030-120-034-000%27%2C%27034-170-016-000%27%2C%27030-200-030-000%27%2C%27018-310-003-000%27%2C%27030-020-022-000%27%2C%27009-470-025-000%27%2C%27009-450-010-000%27%2C%27009-392-017-000%27%2C%27036-090-002-000%27%29&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cdescr&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
   },
   {
     "id": "named-kenefick-vineyard",
@@ -1798,7 +2685,11 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "2014"
+    "planted": "2014",
+    "geometry_ids": [
+      "bcellars-6b42d1efbe1d014928cc9722b50918fb",
+      "bcellars-a231e8688be78ec892147137d4a119a4"
+    ]
   },
   {
     "id": "named-air-show-vineyard",
@@ -1815,7 +2706,15 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "2015"
+    "planted": "2015",
+    "additional_sources": [
+      "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Agriculture_Public/FeatureServer/0/query?geometry=-122.4005996819289%2C38.4332697728958%2C-122.36468100246213%2C38.460889355888945&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=YEAR_2024%3D%27Vineyard%27&outFields=OBJECTID%2CACRES&outSR=4326&f=geojson",
+      "https://farniente.com/blog/the-dirt-on-nickel-and-nickel-top-oakville-cabernets",
+      "https://farniente.com/vineyards"
+    ],
+    "geometry_ids": [
+      "area-air-show-vineyard"
+    ]
   },
   {
     "id": "named-berlenbach-vineyard",
@@ -1833,7 +2732,14 @@
     "grapes": [
       "Chardonnay"
     ],
-    "planted": "2016, 2018"
+    "planted": "2016, 2018",
+    "geometry_ids": [
+      "napa-field-3227254"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227254&outFields=*&returnGeometry=false",
+      "https://farniente.com/vineyards"
+    ]
   },
   {
     "id": "named-north-rancho",
@@ -1850,7 +2756,15 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "2017"
+    "planted": "2017",
+    "additional_sources": [
+      "https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-9/section-9.133",
+      "https://farniente.com/vineyards?winery=Nickel+%26+Nickel",
+      "https://farniente.com/vineyards"
+    ],
+    "geometry_ids": [
+      "area-north-rancho"
+    ]
   },
   {
     "id": "named-bella-union-estate-vineyard",
@@ -1865,7 +2779,16 @@
     "grapes": [
       "Cabernet Sauvignon"
     ],
-    "planted": "2024"
+    "planted": "2024",
+    "geometry_ids": [
+      "napa-field-3227262"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227262&outFields=*&returnGeometry=false",
+      "https://farniente.com/vineyards",
+      "https://wineindustryadvisor.com/2023/05/18/bella-union-new-dedicated-winery-in-2024-to-showcase-far-niente-next-gen-winemaking/",
+      "https://www.winebusiness.com/wbm/article/311832"
+    ]
   },
   {
     "id": "named-beatty-ranch",
@@ -1881,6 +2804,14 @@
     ],
     "grapes": [
       "Cabernet Sauvignon"
+    ],
+    "geometry_ids": [
+      "napa-field-3226493",
+      "napa-field-3226494"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226493,3226494&outFields=*&returnGeometry=false",
+      "https://www.howellmountainvineyards.com/our-vineyard"
     ]
   },
   {
@@ -1895,6 +2826,17 @@
     "aliases": [],
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-hallberg-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.emeritusvineyards.com/vineyards/",
+      "https://www.charlescomm.com/our-clients/emeritus.html",
+      "https://farniente.com/vineyards",
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=%28SitusStreetNo%3D%272109%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25SANDERS%25%27%29+OR+%28SitusStreetNo%3D%277095%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25TRENTON%25%27%29+OR+%28SitusStreetNo%3D%272500%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25GRAVENSTEIN%25%27%29+OR+%28SitusStreetNo%3D%274707%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25VINE%25%27%29&outFields=OBJECTID%2CAPN%2CSitusFormatted1%2CLandSizeAcres%2CLat%2CLong&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer"
     ]
   },
   {
@@ -1911,6 +2853,13 @@
     ],
     "grapes": [
       "Cabernet Sauvignon"
+    ],
+    "geometry_ids": [
+      "napa-field-3227256"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227256&outFields=*&returnGeometry=false",
+      "https://www.revelettewines.com/post/revelette-wines-acquires-bear-track-vineyard-on-howell-mountain"
     ]
   },
   {
@@ -1925,6 +2874,15 @@
     "aliases": [],
     "grapes": [
       "Pinot Noir"
+    ],
+    "additional_sources": [
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN+IN+%28%27084-110-010%27%2C%27084-110-014%27%2C%27084-110-015%27%29&outFields=APN%2CSitusFormatted1%2CLandSizeAcres%2CUseCodeDescription&outSR=4326&f=geojson",
+      "https://www.freemanwinery.com/assets/upload/files/FMW_WN_Ryo-fu_10.pdf",
+      "https://www.freemanwinery.com/assets/upload/files/2007_Ryo-fu.pdf",
+      "https://farniente.com/vineyards"
+    ],
+    "geometry_ids": [
+      "area-black-emerald-vineyard"
     ]
   },
   {
@@ -1939,7 +2897,14 @@
     "aliases": [
       "크리스톰"
     ],
-    "note": "크리스톰이 포도를 공급받는 협력 밭으로, 생산자 자료에 LIVE와 Salmon-Safe 인증을 소개합니다."
+    "note": "크리스톰이 포도를 공급받는 협력 밭으로, 생산자 자료에 LIVE와 Salmon-Safe 인증을 소개합니다.",
+    "geometry_ids": [
+      "registered-bjornson-estate-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
+    ]
   },
   {
     "id": "named-eola-springs-vineyard",
@@ -1953,7 +2918,14 @@
     "aliases": [
       "크리스톰"
     ],
-    "note": "1972년 식재가 시작된 밭으로, 반 두저 회랑을 통해 유입되는 바람의 영향을 받습니다."
+    "note": "1972년 식재가 시작된 밭으로, 반 두저 회랑을 통해 유입되는 바람의 영향을 받습니다.",
+    "geometry_ids": [
+      "registered-eola-springs-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
+    ]
   },
   {
     "id": "named-holmes-hill-vineyard",
@@ -1967,7 +2939,14 @@
     "aliases": [
       "크리스톰"
     ],
-    "note": "1999년 조성된 고지대 밭으로, 크리스톰의 Mt. Jefferson Cuvée에 포도를 공급합니다."
+    "note": "1999년 조성된 고지대 밭으로, 크리스톰의 Mt. Jefferson Cuvée에 포도를 공급합니다.",
+    "geometry_ids": [
+      "registered-holmes-hill-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
+    ]
   },
   {
     "id": "named-royer-vineyard",
@@ -1981,7 +2960,14 @@
     "aliases": [
       "크리스톰"
     ],
-    "note": "이올라 힐스의 남서향 밭으로, 화산성 토양에서 백포도 품종을 재배합니다."
+    "note": "이올라 힐스의 남서향 밭으로, 화산성 토양에서 백포도 품종을 재배합니다.",
+    "geometry_ids": [
+      "registered-royer-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
+    ]
   },
   {
     "id": "named-seven-springs-vineyard",
@@ -1995,7 +2981,15 @@
     "aliases": [
       "크리스톰"
     ],
-    "note": "태평양 바람의 영향을 받는 동향 밭으로, 깊은 화산성 토양이 특징입니다."
+    "note": "태평양 바람의 영향을 받는 동향 밭으로, 깊은 화산성 토양이 특징입니다.",
+    "geometry_ids": [
+      "registered-seven-springs-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright",
+      "https://www.google.com/maps/place/Seven+Springs+Vineyard/@45.0685405,-123.1164119,17z/data=!3m1!4b1!4m6!3m5!1s0x5495538c8ecd01c1:0xd8bd56f221065323!8m2!3d45.0685405!4d-123.1164119!16s%2Fg%2F11txhdhpx1"
+    ]
   },
   {
     "id": "named-stiling-vineyard",
@@ -2009,7 +3003,14 @@
     "aliases": [
       "크리스톰"
     ],
-    "note": "이올라 힐스 동쪽 사면에 있는 밭입니다. 같은 가족의 소노마 밭과 구분합니다."
+    "note": "이올라 힐스 동쪽 사면에 있는 밭입니다. 같은 가족의 소노마 밭과 구분합니다.",
+    "geometry_ids": [
+      "registered-stiling-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
+    ]
   },
   {
     "id": "named-von-oehsen-vineyard",
@@ -2023,7 +3024,14 @@
     "aliases": [
       "크리스톰"
     ],
-    "note": "동향 사면의 화산성 토양에서 샤르도네와 피노 누아를 재배합니다."
+    "note": "동향 사면의 화산성 토양에서 샤르도네와 피노 누아를 재배합니다.",
+    "geometry_ids": [
+      "registered-von-oehsen-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
+    ]
   },
   {
     "id": "named-trisaetum-vineyard",
@@ -2037,7 +3045,14 @@
     "aliases": [
       "크리스톰"
     ],
-    "note": "2005년 조성된 리본 리지 서쪽 사면의 밭으로, 오래된 해양 퇴적 토양에 자리합니다."
+    "note": "2005년 조성된 리본 리지 서쪽 사면의 밭으로, 오래된 해양 퇴적 토양에 자리합니다.",
+    "geometry_ids": [
+      "registered-trisaetum-vineyard"
+    ],
+    "additional_sources": [
+      "https://ribbonridgeava.org/wp-content/uploads/2024/12/ribbon-ridge-ava-map-1021.pdf",
+      "https://www.openstreetmap.org/copyright"
+    ]
   },
   {
     "id": "named-arcus-vineyard",
@@ -2051,7 +3066,16 @@
     "aliases": [
       "크리스톰"
     ],
-    "note": "1973년 식재가 시작된 가파른 그릇 모양의 밭으로, 아처리 서밋의 재배지입니다."
+    "note": "1973년 식재가 시작된 가파른 그릇 모양의 밭으로, 아처리 서밋의 재배지입니다.",
+    "geometry_ids": [
+      "registered-arcus-vineyard"
+    ],
+    "additional_sources": [
+      "https://livecertified.org/visit",
+      "https://www.archerysummit.com/our-story/vineyards/",
+      "https://livecertified.org/visit/certified-members",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer"
+    ]
   },
   {
     "id": "named-durant-vineyard",
@@ -2065,7 +3089,16 @@
     "aliases": [
       "크리스톰"
     ],
-    "note": "1973년 듀랜트 가문이 남향 화산성 토양 사면에 피노 누아를 심기 시작했습니다."
+    "note": "1973년 듀랜트 가문이 남향 화산성 토양 사면에 피노 누아를 심기 시작했습니다.",
+    "geometry_ids": [
+      "registered-durant-vineyard"
+    ],
+    "additional_sources": [
+      "https://domaineglennon.com/the-wines/",
+      "https://www.owenroe.com/vineyards/",
+      "https://www.kelleyfoxwines.com/vineyards/",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer"
+    ]
   },
   {
     "id": "named-meredith-mitchell-vineyard",
@@ -2079,7 +3112,16 @@
     "aliases": [
       "크리스톰"
     ],
-    "note": "1988년 조성된 밭으로, 얕고 돌이 많은 현무암 토양의 자근 포마르 클론 피노 누아를 소개합니다."
+    "note": "1988년 조성된 밭으로, 얕고 돌이 많은 현무암 토양의 자근 포마르 클론 피노 누아를 소개합니다.",
+    "geometry_ids": [
+      "registered-meredith-mitchell-vineyard"
+    ],
+    "additional_sources": [
+      "https://livecertified.org/visit",
+      "https://winderlea.com/wp-content/uploads/2023/07/2018-Tech-WPNMM.pdf",
+      "https://livecertified.org/visit/certified-members",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer"
+    ]
   },
   {
     "id": "named-stermer-vineyard",
@@ -2093,7 +3135,17 @@
     "aliases": [
       "크리스톰"
     ],
-    "note": "렘엘슨의 밭으로, 1997~1998년에 오래된 윌라켄지 토양에 여러 피노 누아 클론을 심었습니다."
+    "note": "렘엘슨의 밭으로, 1997~1998년에 오래된 윌라켄지 토양에 여러 피노 누아 클론을 심었습니다.",
+    "geometry_ids": [
+      "registered-stermer-vineyard"
+    ],
+    "additional_sources": [
+      "https://yamhillcarlton.org/wp-content/uploads/2019/12/Yamhill-Carlton-Map_2.0_freePDF.pdf",
+      "https://www.openstreetmap.org/node/38863299",
+      "https://www.openstreetmap.org/node/38862492",
+      "https://www.openstreetmap.org/way/753133808",
+      "https://www.openstreetmap.org/way/753135250"
+    ]
   },
   {
     "id": "named-eileen-vineyard",
@@ -2110,6 +3162,14 @@
     "note": "이올라 힐스 정상부의 밭으로, 태평양의 차가운 바람과 다양한 토양 깊이가 재배 조건을 만듭니다.",
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-eileen-vineyard"
+    ],
+    "additional_sources": [
+      "https://cristomvineyards.com/wp-content/uploads/2025/10/Cristom-Vineyards-Estate-Map-Fast-Facts-October-2025.pdf",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer",
+      "https://epqs.nationalmap.gov/v1/json?x=-123.12635735512931&y=45.03910038962405&units=Feet&wkid=4326&includeDate=false"
     ]
   },
   {
@@ -2127,6 +3187,14 @@
     "note": "1994년 처음 심은 가파른 밭으로, 다양한 화산성 토양을 갖고 있습니다.",
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-jessie-vineyard"
+    ],
+    "additional_sources": [
+      "https://cristomvineyards.com/wp-content/uploads/2025/10/Cristom-Vineyards-Estate-Map-Fast-Facts-October-2025.pdf",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer",
+      "https://epqs.nationalmap.gov/v1/json?x=-123.12635735512931&y=45.033500321118744&units=Feet&wkid=4326&includeDate=false"
     ]
   },
   {
@@ -2144,6 +3212,14 @@
     "note": "크리스톰의 다섯 가족 이름 밭 중 하나로, 창립자 가족의 이름을 기립니다.",
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-louise-vineyard"
+    ],
+    "additional_sources": [
+      "https://cristomvineyards.com/wp-content/uploads/2025/10/Cristom-Vineyards-Estate-Map-Fast-Facts-October-2025.pdf",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer",
+      "https://epqs.nationalmap.gov/v1/json?x=-123.12301411589657&y=45.03551290882427&units=Feet&wkid=4326&includeDate=false"
     ]
   },
   {
@@ -2161,6 +3237,14 @@
     "note": "창립자의 어머니 이름을 붙인 밭으로, 1994년 크리스톰의 첫 단일 밭 와인을 선보였습니다.",
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-marjorie-vineyard"
+    ],
+    "additional_sources": [
+      "https://cristomvineyards.com/wp-content/uploads/2025/10/Cristom-Vineyards-Estate-Map-Fast-Facts-October-2025.pdf",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer",
+      "https://epqs.nationalmap.gov/v1/json?x=-123.12326176324714&y=45.03910038962405&units=Feet&wkid=4326&includeDate=false"
     ]
   },
   {
@@ -2180,6 +3264,14 @@
       "Pinot Noir",
       "Chardonnay",
       "Gamay"
+    ],
+    "geometry_ids": [
+      "registered-paul-gerrie-vineyard"
+    ],
+    "additional_sources": [
+      "https://cristomvineyards.com/wp-content/uploads/2025/10/Cristom-Vineyards-Estate-Map-Fast-Facts-October-2025.pdf",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer",
+      "https://epqs.nationalmap.gov/v1/json?x=-123.12450000000001&y=45.04312510034959&units=Feet&wkid=4326&includeDate=false"
     ]
   },
   {
@@ -2198,6 +3290,13 @@
     "grapes": [
       "Cabernet Sauvignon",
       "Cabernet Franc"
+    ],
+    "geometry_ids": [
+      "napa-field-3227210"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227210&outFields=*&returnGeometry=false",
+      "https://www.stagsleapwinecellars.com/wp-content/uploads/2023/12/SLV_2016.pdf"
     ]
   },
   {
@@ -2215,6 +3314,13 @@
     "note": "네이선 페이가 1961년 조성한 밭으로, 1986년 스태그스 립 와인 셀라가 매입했습니다.",
     "grapes": [
       "Cabernet Sauvignon"
+    ],
+    "geometry_ids": [
+      "napa-field-3227211"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227211&outFields=*&returnGeometry=false",
+      "https://www.stagsleapwinecellars.com/estate/vineyards/"
     ]
   },
   {
@@ -2253,6 +3359,14 @@
     ],
     "grapes": [
       "Chardonnay"
+    ],
+    "geometry_ids": [
+      "registered-charles-heintz-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.williamsselyem.com/wp-content/uploads/2026/06/Williams-Selyem-Russian-River-Valley-Vineyard-Map.pdf",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer",
+      "https://www.google.com/maps/place/Charles+Heintz+Vineyards/@38.4213259,-122.9339398,17z/data=!3m1!4b1!4m6!3m5!1s0x8084245420bf140b:0x5aaf4bd7fe90cc4c!8m2!3d38.4213259!4d-122.9339398!16s%2Fg%2F1tf6xkvs"
     ]
   },
   {
@@ -2269,6 +3383,16 @@
     ],
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-kanzler-vineyard"
+    ],
+    "additional_sources": [
+      "https://kanzlervineyards.com/pages/kanzler-estate-vineyard",
+      "https://kanzlervineyards.com/",
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=%28SitusStreetNo%3D%272109%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25SANDERS%25%27%29+OR+%28SitusStreetNo%3D%277095%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25TRENTON%25%27%29+OR+%28SitusStreetNo%3D%272500%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25GRAVENSTEIN%25%27%29+OR+%28SitusStreetNo%3D%274707%27+AND+UPPER%28SitusStreetName%29+LIKE+%27%25VINE%25%27%29&outFields=OBJECTID%2CAPN%2CSitusFormatted1%2CLandSizeAcres%2CLat%2CLong&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer"
     ]
   },
   {
@@ -2285,6 +3409,16 @@
     ],
     "grapes": [
       "Chardonnay"
+    ],
+    "additional_sources": [
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN+IN+%28%27075-010-003%27%2C%27075-010-004%27%2C%27075-020-009%27%2C%27075-020-012%27%2C%27075-020-013%27%2C%27075-020-014%27%2C%27075-020-016%27%2C%27075-020-017%27%29&outFields=APN%2CSitusFormatted1%2CLandSizeAcres%2CUseCodeDescription&outSR=4326&f=geojson",
+      "https://www.senseswines.com/vineyards",
+      "https://bwisevineyards.com/vineyard/silver-eagle",
+      "https://www.sfchronicle.com/wine/article/Honoring-the-wine-legend-Ulises-Valdez-15812593.php",
+      "https://www.senseswines.com/wines"
+    ],
+    "geometry_ids": [
+      "area-silver-eagle-vineyard"
     ]
   },
   {
@@ -2301,6 +3435,16 @@
     ],
     "grapes": [
       "Chardonnay"
+    ],
+    "geometry_ids": [
+      "registered-el-diablo-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.senseswines.com/wp-content/uploads/2020/02/2019-Senses-Wines-Chardonnay-UV-El-Diablo-Sheet-1.pdf",
+      "https://www.waterboards.ca.gov/northcoast/board_decisions/water_quality_certification/pdf/2012/120319_9020Eastside_Valdez_401_WWDR.pdf",
+      "https://domaineriviere.com/el-diablo-vineyards/",
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN%3D%27066-290-041%27+OR+%28UPPER%28SitusStreetName%29+LIKE+%27%25STOETZ%25%27%29+OR+%28UPPER%28SitusStreetName%29+LIKE+%27%25LAGUNA%25%27+AND+UseCodeType%3D%27Agricultural%27%29&outFields=OBJECTID%2CAPN%2CSitusFormatted1%2CLandSizeAcres%2CLat%2CLong%2CUseCodeDescription&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
     ]
   },
   {
@@ -2317,6 +3461,20 @@
     ],
     "grapes": [
       "Chardonnay"
+    ],
+    "geometry_ids": [
+      "registered-b-a-thieriot-vineyard"
+    ],
+    "additional_sources": [
+      "https://robert-parker-content-prod.s3.amazonaws.com/media/image/2018/05/10/ea73eab8db024f3688c146341c95ec7b_Senses+Wines+Vineyard+Map.jpg",
+      "https://www.openstreetmap.org/node/150972893",
+      "https://www.openstreetmap.org/node/150934574",
+      "https://www.openstreetmap.org/node/150956306",
+      "https://www.openstreetmap.org/node/150946361",
+      "https://www.wikidata.org/wiki/Q7402208",
+      "https://www.senseswines.com/wines",
+      "https://www.littorai.com/vineyards/bathieriot",
+      "https://www.senseswines.com/wine/mcm88"
     ]
   },
   {
@@ -2333,6 +3491,9 @@
     ],
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "wikidata-Q7703156"
     ]
   },
   {
@@ -2349,6 +3510,20 @@
     ],
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-perry-ranch"
+    ],
+    "additional_sources": [
+      "https://robert-parker-content-prod.s3.amazonaws.com/media/image/2018/05/10/ea73eab8db024f3688c146341c95ec7b_Senses+Wines+Vineyard+Map.jpg",
+      "https://www.openstreetmap.org/node/150972893",
+      "https://www.openstreetmap.org/node/150934574",
+      "https://www.openstreetmap.org/node/150956306",
+      "https://www.openstreetmap.org/node/150946361",
+      "https://www.wikidata.org/wiki/Q7402208",
+      "https://www.senseswines.com/wines",
+      "https://www.littorai.com/vineyards/bathieriot",
+      "https://www.senseswines.com/wine/mcm88"
     ]
   },
   {
@@ -2365,6 +3540,15 @@
     ],
     "grapes": [
       "Pinot Noir"
+    ],
+    "additional_sources": [
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?geometry=-123.03254%2C38.29636%2C-122.91253999999999%2C38.396359999999994&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=%28UseCodeDescription+LIKE+%27%25VINE%25%27+OR+UseCodeDescription+LIKE+%27%25vine%25%27+OR+UseCodeDescription+LIKE+%27%25VINEYD%25%27%29&outFields=APN%2CSitusFormatted1%2CUseCodeDescription%2CLandSizeAcres&outSR=4326&f=geojson",
+      "https://www.senseswines.com/vineyards",
+      "https://www.duttonranch.com/vineyards",
+      "https://www.senseswines.com/wines"
+    ],
+    "geometry_ids": [
+      "area-dutton-bodega-vineyard"
     ]
   },
   {
@@ -2381,6 +3565,14 @@
     ],
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-bodega-thieriot-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.google.com/maps/place/Bodega+Thieriot/@38.3671048,-122.9945334,13z/data=!4m10!1m2!2m1!1sBodega+Thieriot+Vineyard!3m6!1s0x80842f00234f6e4f:0x9c027f8a762ab7a!8m2!3d38.3671048!4d-122.9286154!15sChhCb2RlZ2EgVGhpZXJpb3QgVmluZXlhcmSSAQRmYXJt4AEA!16s%2Fg%2F11vrgd54w8",
+      "https://www.senseswines.com/wine/bodega-thieriot",
+      "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?geometry=-122.9286154%2C38.3671048&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=APN%2CSitusFormatted1%2CLandSizeAcres%2CUseCodeDescription&outSR=4326&f=geojson"
     ]
   },
   {
@@ -2397,6 +3589,20 @@
     ],
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-hillcrest-vineyard"
+    ],
+    "additional_sources": [
+      "https://robert-parker-content-prod.s3.amazonaws.com/media/image/2018/05/10/ea73eab8db024f3688c146341c95ec7b_Senses+Wines+Vineyard+Map.jpg",
+      "https://www.openstreetmap.org/node/150972893",
+      "https://www.openstreetmap.org/node/150934574",
+      "https://www.openstreetmap.org/node/150956306",
+      "https://www.openstreetmap.org/node/150946361",
+      "https://www.wikidata.org/wiki/Q7402208",
+      "https://www.senseswines.com/wines",
+      "https://www.littorai.com/vineyards/bathieriot",
+      "https://www.senseswines.com/wine/mcm88"
     ]
   },
   {
@@ -2413,6 +3619,13 @@
     ],
     "grapes": [
       "Pinot Noir"
+    ],
+    "geometry_ids": [
+      "registered-lewman-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -2429,6 +3642,13 @@
     ],
     "grapes": [
       "Cabernet Sauvignon"
+    ],
+    "geometry_ids": [
+      "napa-field-3227857"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227857&outFields=*&returnGeometry=false",
+      "https://www.corison.com/visit/"
     ]
   },
   {
@@ -2446,6 +3666,13 @@
     "grapes": [
       "Cabernet Sauvignon",
       "Cabernet Franc"
+    ],
+    "geometry_ids": [
+      "napa-field-3227856"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3227856&outFields=*&returnGeometry=false",
+      "https://shafervineyards.com/cathy-corison/"
     ]
   },
   {
@@ -2462,6 +3689,17 @@
     ],
     "grapes": [
       "Sauvignon Blanc"
+    ],
+    "geometry_ids": [
+      "registered-spottswoode-marys-block"
+    ],
+    "additional_sources": [
+      "https://spottswoode.com/wp-content/uploads/2025/02/SPW-Estate-Vineyard-Map-2025.jpg",
+      "https://spottswoode.com/media-trade/",
+      "https://spottswoode.com/spottswoode-wines/",
+      "https://spottswoode.com/estate-overview/",
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=streetaddr+LIKE+%27%25HUDSON%25%27+OR+streetaddr+LIKE+%271902%25MADRONA%25%27+OR+streetaddr+LIKE+%271910%25MADRONA%25%27&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cdescr&outSR=4326&f=geojson",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
     ]
   },
   {
@@ -2475,6 +3713,13 @@
     "area": "",
     "aliases": [
       "Spottswoode Estate Vineyard & Winery"
+    ],
+    "geometry_ids": [
+      "napa-field-3226319"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226319&outFields=*&returnGeometry=false",
+      "https://spottswoode.com/spottswoode-wines/field-book-rossi-vineyard/"
     ]
   },
   {
@@ -2488,6 +3733,13 @@
     "area": "",
     "aliases": [
       "Spottswoode Estate Vineyard & Winery"
+    ],
+    "geometry_ids": [
+      "napa-field-3226317"
+    ],
+    "additional_sources": [
+      "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0/query?f=json&objectIds=3226317&outFields=*&returnGeometry=false",
+      "https://spottswoode.com/spottswoode-wines/field-book-spring-creek/"
     ]
   },
   {
@@ -2501,6 +3753,13 @@
     "area": "",
     "aliases": [
       "Ken Wright Cellars"
+    ],
+    "geometry_ids": [
+      "registered-abbott-claim-vineyard"
+    ],
+    "additional_sources": [
+      "https://kenwrightcellars.com/wp-content/uploads/2020/05/KWC-Vineyard-Map-title.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -2514,6 +3773,13 @@
     "area": "",
     "aliases": [
       "Ken Wright Cellars"
+    ],
+    "geometry_ids": [
+      "registered-bonnie-jean-vineyard"
+    ],
+    "additional_sources": [
+      "https://kenwrightcellars.com/wp-content/uploads/2020/05/KWC-Vineyard-Map-title.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -2527,6 +3793,13 @@
     "area": "",
     "aliases": [
       "Ken Wright Cellars"
+    ],
+    "geometry_ids": [
+      "registered-bryce-vineyard"
+    ],
+    "additional_sources": [
+      "https://kenwrightcellars.com/wp-content/uploads/2020/05/KWC-Vineyard-Map-title.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -2540,6 +3813,13 @@
     "area": "",
     "aliases": [
       "Ken Wright Cellars"
+    ],
+    "geometry_ids": [
+      "registered-canary-hill-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -2553,6 +3833,13 @@
     "area": "",
     "aliases": [
       "Ken Wright Cellars"
+    ],
+    "geometry_ids": [
+      "registered-carter-vineyard"
+    ],
+    "additional_sources": [
+      "https://eolaamityhills.com/wp-content/uploads/2024/04/Eola-Amity-Hills-Map-2023-Web-OPT.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -2566,6 +3853,13 @@
     "area": "",
     "aliases": [
       "Ken Wright Cellars"
+    ],
+    "geometry_ids": [
+      "registered-guadalupe-vineyard"
+    ],
+    "additional_sources": [
+      "https://kenwrightcellars.com/wp-content/uploads/2020/05/KWC-Vineyard-Map-title.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -2579,6 +3873,16 @@
     "area": "",
     "aliases": [
       "Ken Wright Cellars"
+    ],
+    "geometry_ids": [
+      "registered-hirschy-vineyard"
+    ],
+    "additional_sources": [
+      "https://kenwrightcellars.com/wp-content/uploads/2020/05/KWC-Vineyard-Map-title.pdf",
+      "https://www.openstreetmap.org/copyright",
+      "https://kenwrightcellars.com/wp-content/uploads/2026/02/Hirschy-Vineyard-Block-Map.pdf",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer",
+      "https://www.openstreetmap.org/way/170539992"
     ]
   },
   {
@@ -2592,6 +3896,14 @@
     "area": "",
     "aliases": [
       "Ken Wright Cellars"
+    ],
+    "geometry_ids": [
+      "registered-latchkey-vineyard"
+    ],
+    "additional_sources": [
+      "https://kenwrightcellars.com/wp-content/uploads/2020/05/KWC-Vineyard-Map-title.pdf",
+      "https://www.openstreetmap.org/copyright",
+      "https://www.google.com/maps/place/Latchkey+Vineyard/@45.29202,-123.024546,17z/data=!3m1!4b1!4m6!3m5!1s0x549541147ac54b7d:0x9c00845e6a180beb!8m2!3d45.29202!4d-123.024546!16s%2Fg%2F11q4dlkclf"
     ]
   },
   {
@@ -2605,6 +3917,16 @@
     "area": "",
     "aliases": [
       "Ken Wright Cellars"
+    ],
+    "geometry_ids": [
+      "registered-mccrone-vineyard"
+    ],
+    "additional_sources": [
+      "https://kenwrightcellars.com/wp-content/uploads/2020/05/KWC-Vineyard-Map-title.pdf",
+      "https://www.openstreetmap.org/copyright",
+      "https://kenwrightcellars.com/wp-content/uploads/2026/02/McCrone-Vineyard-Block-Map.pdf",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer",
+      "https://www.openstreetmap.org/way/170539992"
     ]
   },
   {
@@ -2618,6 +3940,16 @@
     "area": "",
     "aliases": [
       "Ken Wright Cellars"
+    ],
+    "geometry_ids": [
+      "registered-savoya-vineyard"
+    ],
+    "additional_sources": [
+      "https://kenwrightcellars.com/wp-content/uploads/2020/05/KWC-Vineyard-Map-title.pdf",
+      "https://www.openstreetmap.org/copyright",
+      "https://kenwrightcellars.com/wp-content/uploads/2026/02/Savoya-Vineyard-Block-Map.pdf",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer",
+      "https://www.openstreetmap.org/way/170539992"
     ]
   },
   {
@@ -2631,6 +3963,13 @@
     "area": "",
     "aliases": [
       "Ken Wright Cellars"
+    ],
+    "geometry_ids": [
+      "registered-tanager-vineyard"
+    ],
+    "additional_sources": [
+      "https://kenwrightcellars.com/wp-content/uploads/2020/05/KWC-Vineyard-Map-title.pdf",
+      "https://www.openstreetmap.org/copyright"
     ]
   },
   {
@@ -2644,6 +3983,15 @@
     "area": "",
     "aliases": [
       "Goodfellow Family Cellars"
+    ],
+    "geometry_ids": [
+      "registered-tsai-vineyard"
+    ],
+    "additional_sources": [
+      "https://livecertified.org/visit",
+      "https://www.tsaivineyard.com/",
+      "https://livecertified.org/visit/certified-members",
+      "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer"
     ]
   },
   {
@@ -2660,7 +4008,9 @@
     ],
     "note": "리본 리지의 퇴적암 토양에 자리한 밭으로 1990년에 처음 식재했습니다. 굿펠로는 이곳의 피노 누아와 화이트 품종을 사용합니다.",
     "additional_sources": [
-      "https://goodfellowfamilycellars.com/vineyards"
+      "https://goodfellowfamilycellars.com/vineyards",
+      "https://ribbonridgeava.org/wp-content/uploads/2024/12/ribbon-ridge-ava-map-1021.pdf",
+      "https://www.openstreetmap.org/copyright"
     ],
     "planted": "1990",
     "grapes": [
@@ -2668,6 +4018,9 @@
       "Chardonnay",
       "Pinot Gris",
       "Riesling"
+    ],
+    "geometry_ids": [
+      "registered-whistling-ridge-vineyard"
     ]
   },
   {
@@ -2681,6 +4034,13 @@
     "area": "",
     "aliases": [
       "Williams Selyem"
+    ],
+    "geometry_ids": [
+      "registered-williams-selyem-estate-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.williamsselyem.com/wp-content/uploads/2026/06/Williams-Selyem-Russian-River-Valley-Vineyard-Map.pdf",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
     ]
   },
   {
@@ -2699,6 +4059,13 @@
     "grapes": [
       "Pinot Noir",
       "Chardonnay"
+    ],
+    "geometry_ids": [
+      "registered-lewis-macgregor-estate-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.williamsselyem.com/wp-content/uploads/2026/06/Williams-Selyem-Russian-River-Valley-Vineyard-Map.pdf",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
     ]
   },
   {
@@ -2717,6 +4084,13 @@
     "grapes": [
       "Pinot Noir",
       "Chardonnay"
+    ],
+    "geometry_ids": [
+      "registered-drake-estate-vineyard"
+    ],
+    "additional_sources": [
+      "https://www.williamsselyem.com/wp-content/uploads/2026/06/Williams-Selyem-Russian-River-Valley-Vineyard-Map.pdf",
+      "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
     ]
   },
   {
@@ -2735,6 +4109,366 @@
     "grapes": [
       "Pinot Noir",
       "Chardonnay"
+    ],
+    "geometry_ids": [
+      "registered-mineral-springs-ranch"
+    ],
+    "additional_sources": [
+      "https://yamhillcarlton.org/wp-content/uploads/2019/12/Yamhill-Carlton-Map_2.0_freePDF.pdf",
+      "https://www.openstreetmap.org/node/38863299",
+      "https://www.openstreetmap.org/node/38862492",
+      "https://www.openstreetmap.org/way/753133808",
+      "https://www.openstreetmap.org/way/753135250"
+    ]
+  },
+  {
+    "id": "named-jewell-vineyard",
+    "name": "Jewell Vineyard",
+    "region": "sonoma",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "geometry_ids": [
+      "bcellars-0d5ba085528ed818495d6318256737fb"
+    ]
+  },
+  {
+    "id": "named-monte-rosso-vineyard",
+    "name": "Monte Rosso Vineyard",
+    "region": "sonoma",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Moon Mountain District of Sonoma County",
+    "geometry_ids": [
+      "bcellars-167c09cc32458ef5f504ab20afd9a61a",
+      "bcellars-1d515c36571b5a26a70170ada0c61899",
+      "bcellars-3595c6bcfbfd90cd95d9f119ab33d89c",
+      "bcellars-f8176d74c16b90e76d4faee13245b771"
+    ]
+  },
+  {
+    "id": "named-manzana-vineyard",
+    "name": "Manzana Vineyard",
+    "region": "sonoma",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Russian River Valley",
+    "geometry_ids": [
+      "bcellars-29ae78da5d4453ec70f2d0254a1e0331"
+    ]
+  },
+  {
+    "id": "named-paradise-vineyard",
+    "name": "Paradise Vineyard",
+    "region": "sonoma",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Petaluma Gap",
+    "geometry_ids": [
+      "bcellars-2d38c7ea860a32927cf5feba30f2d9d2"
+    ]
+  },
+  {
+    "id": "named-oakville-ranch",
+    "name": "Oakville Ranch",
+    "region": "napa",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Oakville",
+    "geometry_ids": [
+      "bcellars-35dc12ca655019eea2068deec9fb6351",
+      "bcellars-60e9893b0e148c6eae9d5ede393328bf",
+      "bcellars-6e8645b7640f91a9df740ad338da482d",
+      "bcellars-da1c5538802a91871d73c2a3949feaf4",
+      "bcellars-fb70888cadfb0cb62bbb948ec7a4418d"
+    ]
+  },
+  {
+    "id": "named-stagecoach-vineyard",
+    "name": "Stagecoach Vineyard",
+    "region": "napa",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Atlas Peak",
+    "geometry_ids": [
+      "bcellars-43312cfd25596e6826cf6739abed5e47",
+      "bcellars-7c67590e5a8bde256c6c48b2b8afa7b7",
+      "bcellars-c99eaac00de0cda30978539b8fa5484c",
+      "bcellars-dbbad06b2e2f8b529ecdba7f911feebc",
+      "bcellars-eea590b94d11fbbdf930fd0892a843cc"
+    ]
+  },
+  {
+    "id": "named-brown-ranch",
+    "name": "Brown Ranch",
+    "region": "napa",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Los Carneros",
+    "geometry_ids": [
+      "bcellars-5f58d612f2b94f8969510ea7a75674b2"
+    ]
+  },
+  {
+    "id": "named-ehrlich-vineyard",
+    "name": "Ehrlich Vineyard",
+    "region": "napa",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Oakville",
+    "geometry_ids": [
+      "bcellars-7f98742adc48b66965a8ea04605626e3"
+    ]
+  },
+  {
+    "id": "named-beckstoffer-carneros-lake-vineyard",
+    "name": "Beckstoffer Carneros Lake Vineyard",
+    "region": "napa",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Los Carneros",
+    "geometry_ids": [
+      "bcellars-8a1d945036b80c5f6c2d3d157f7a935a"
+    ]
+  },
+  {
+    "id": "named-giannone-vineyard",
+    "name": "Giannone Vineyard",
+    "region": "napa",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Oakville",
+    "geometry_ids": [
+      "bcellars-921b428611d23d6eea712fbfef2dc061"
+    ]
+  },
+  {
+    "id": "named-grist-vineyard",
+    "name": "Grist Vineyard",
+    "region": "sonoma",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Dry Creek Valley",
+    "geometry_ids": [
+      "bcellars-97f1a829680e75826d59b4e5f978bd41"
+    ]
+  },
+  {
+    "id": "named-kick-ranch-vineyard",
+    "name": "Kick Ranch Vineyard",
+    "region": "sonoma",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Fountaingrove District",
+    "geometry_ids": [
+      "bcellars-98c43a3e55567d600fd721c1e7fb8448"
+    ]
+  },
+  {
+    "id": "named-star-vineyard",
+    "name": "Star Vineyard",
+    "region": "napa",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Rutherford",
+    "geometry_ids": [
+      "bcellars-a4adcfad6011492c6cb22e717e6603f5"
+    ]
+  },
+  {
+    "id": "named-game-farm-vineyard",
+    "name": "Game Farm Vineyard",
+    "region": "napa",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Oakville",
+    "geometry_ids": [
+      "bcellars-a667c688a3edf42d4feb0e4f7abb379a"
+    ]
+  },
+  {
+    "id": "named-calesa-vineyard",
+    "name": "Calesa Vineyard",
+    "region": "sonoma",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Petaluma Gap",
+    "geometry_ids": [
+      "bcellars-b20c3db60f15934dccb9af1bcc194178",
+      "bcellars-be86dd63fa9eb1edc26cd0b56c66d173",
+      "bcellars-c6e77875a1ec73639ae29b1e350f0048"
+    ]
+  },
+  {
+    "id": "named-bridgeline-vineyard",
+    "name": "Bridgeline Vineyard",
+    "region": "napa",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Oakville",
+    "geometry_ids": [
+      "bcellars-cae04a5c30476923665328eb17c6cf34"
+    ]
+  },
+  {
+    "id": "named-beckstoffer-orchard-avenue-vineyard",
+    "name": "Beckstoffer Orchard Avenue Vineyard",
+    "region": "napa",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Oak Knoll District Of Napa Valley",
+    "geometry_ids": [
+      "bcellars-e28d4b917150ca15b852629e37533ce3",
+      "bcellars-e80153afb7db0882c11a95f67ad85e90"
+    ]
+  },
+  {
+    "id": "named-frediani-vineyard",
+    "name": "Frediani Vineyard",
+    "region": "napa",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Calistoga",
+    "geometry_ids": [
+      "bcellars-f0b8dae81b803ec5bf366529ff057ac0"
+    ]
+  },
+  {
+    "id": "named-nightwing-vineyard",
+    "name": "Nightwing Vineyard",
+    "region": "sonoma",
+    "producer": "B Cellars",
+    "source": "official",
+    "source_url": "https://www.bcellars.com/vineyard-maps/",
+    "accessed": "2026-10-19",
+    "area": "Petaluma Gap",
+    "geometry_ids": [
+      "bcellars-fe1e35de37f6eff6e907da65f7e788c8"
+    ]
+  },
+  {
+    "id": "named-calistoga-estate-vineyard",
+    "name": "Calistoga Estate Vineyard",
+    "region": "napa",
+    "producer": "Twomey",
+    "source": "official",
+    "source_url": "https://twomey.com/vineyards/north-coast/calistoga-estate-vineyard/",
+    "accessed": "2026-10-19",
+    "geometry_ids": [
+      "twomey-calistoga-estate-vineyard"
+    ]
+  },
+  {
+    "id": "named-healdsburg-estate-vineyard",
+    "name": "Healdsburg Estate Vineyard",
+    "region": "sonoma",
+    "producer": "Twomey",
+    "source": "official",
+    "source_url": "https://twomey.com/vineyards/north-coast/healdsburg-estate-vineyard/",
+    "accessed": "2026-10-19",
+    "geometry_ids": [
+      "twomey-healdsburg-estate-vineyard"
+    ]
+  },
+  {
+    "id": "named-hirsch-vineyard",
+    "name": "Hirsch Vineyard",
+    "region": "sonoma",
+    "producer": "Hirsch Vineyards",
+    "source": "official",
+    "source_url": "https://hirschvineyards.com/vineyards/",
+    "accessed": "2026-10-19",
+    "area": "Fort Ross-Seaview",
+    "additional_sources": [
+      "https://twomey.com/vineyards/north-coast/hirsch-vineyard/",
+      "https://twomey.com/vineyards/"
+    ],
+    "geometry_ids": [
+      "twomey-hirsch-vineyard"
+    ]
+  },
+  {
+    "id": "named-last-stop",
+    "name": "Last Stop",
+    "region": "sonoma",
+    "producer": "Twomey",
+    "source": "official",
+    "source_url": "https://twomey.com/vineyards/north-coast/last-stop/",
+    "accessed": "2026-10-19",
+    "geometry_ids": [
+      "twomey-last-stop"
+    ]
+  },
+  {
+    "id": "named-merino-vineyard",
+    "name": "Merino Vineyard",
+    "region": "sonoma",
+    "producer": "Twomey",
+    "source": "official",
+    "source_url": "https://twomey.com/vineyards/north-coast/merino-vineyard/",
+    "accessed": "2026-10-19",
+    "geometry_ids": [
+      "twomey-merino-vineyard"
+    ]
+  },
+  {
+    "id": "named-oakville-estate-vineyard",
+    "name": "Oakville Estate Vineyard",
+    "region": "napa",
+    "producer": "Twomey",
+    "source": "official",
+    "source_url": "https://twomey.com/vineyards/north-coast/oakville-estate-vineyard/",
+    "accessed": "2026-10-19",
+    "geometry_ids": [
+      "twomey-oakville-estate-vineyard"
+    ]
+  },
+  {
+    "id": "named-westpin-vineyard",
+    "name": "Westpin Vineyard",
+    "region": "sonoma",
+    "producer": "Twomey",
+    "source": "official",
+    "source_url": "https://twomey.com/vineyards/north-coast/westpin-vineyard/",
+    "accessed": "2026-10-19",
+    "geometry_ids": [
+      "twomey-westpin-vineyard"
     ]
   }
 ]

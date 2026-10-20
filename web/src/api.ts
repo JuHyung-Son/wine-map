@@ -182,6 +182,8 @@ export interface ProducerBrief {
   village: string;
   wines: number;
   lonlat: [number, number] | null;
+  coord_src?: string;
+  coord_evidence?: string;
   /** the place the producer is (a Bordeaux classified château) */
   estate?: Place;
 }
@@ -199,6 +201,7 @@ export interface Producer {
   address?: string;
   lonlat: [number, number] | null;
   coord_src?: string;
+  coord_evidence?: string;
   estate?: Place;
   wines: WineView[];
 }

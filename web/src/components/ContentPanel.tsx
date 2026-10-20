@@ -315,7 +315,7 @@ export function ProducerPanel({
           <button className="action" onClick={() => onZoom(p.lonlat!)}>
             <span className="action-icon" aria-hidden>
               ⌖
-            </span>{translate(" 셀러 위치 ")}</button>
+            </span>{translate(" 생산자 위치 ")}</button>
         ))}
         {text(fields.length > 0 && (
           <button className="action" onClick={() => onHighlight(fields, p.lonlat ?? undefined)}>
@@ -338,7 +338,9 @@ export function ProducerPanel({
           </p>
         ) : p.lonlat ? (
           <p className="story">
-            {text(p.address)} <span className="muted">{translate("· 공식 주소를 BAN으로 좌표 변환한 셀러 위치")}{text(p.coord_src === "ban-street" ? " (번지 없이 거리 단위라 오차가 큼)" : "")}</span>
+            {text(p.address)} <span className="muted">{translate(p.coord_src?.startsWith("ban") ? "· 공식 주소를 BAN으로 좌표 변환한 셀러 위치" : p.coord_src === "napa-county" ? "나파 카운티의 와이너리 등록 위치입니다. 방문 장소·밭·소유 경계를 보장하지 않습니다." : "생산자·와이너리 대표 위치입니다. 밭이나 소유 경계가 아닙니다.")}{text(p.coord_src === "ban-street" ? " (번지 없이 거리 단위라 오차가 큼)" : "")}</span>
+            {p.coord_evidence && /^https?:\/\/\S+$/.test(p.coord_evidence) && <> <a href={p.coord_evidence} target="_blank" rel="noopener noreferrer">{translate("좌표 출처")}</a></>}
+            {p.coord_src === "osm" && <> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a> · <a href="/api/producers" target="_blank" rel="noopener noreferrer">{translate("생산자 위치 데이터 내려받기")}</a></>}
           </p>
         ) : (
           <p className="muted">{translate("셀러 위치를 확인하지 못했습니다.")}</p>

@@ -1,0 +1,591 @@
+{
+  "accessed": "2026-10-19",
+  "sources": [
+    {
+      "producer": "us-hirsch-vineyards",
+      "url": "https://hirschvineyards.com/",
+      "sha256": "5a0c65d24c121f9c56e07570a45292635e670f958cf534b9410fe993e12604ef"
+    },
+    {
+      "producer": "us-littorai-wines",
+      "url": "https://www.littorai.com/trade",
+      "sha256": "bef4b3f8763075cd41e38b4f43bdddcb9257250d5a4afaeafd793df8604864c0"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "url": "https://petermichaelwinery.com/wines",
+      "sha256": "14c1ef602e0415eb8d6171890d89370ca06eb904eb42b9f07af2ccf9d3e9845c"
+    },
+    {
+      "producer": "us-bond",
+      "url": "https://www.bond.wine/grand-crus/",
+      "additional_url": "https://www.bond.wine/matriarch/",
+      "accessed": "2026-10-20",
+      "method": "Public browser: five named wines, root Napa Valley red wine title, and Matriarch Napa Valley Red Wine title/second-wine description. No login or allocation data accessed."
+    }
+  ],
+  "added": [
+    {
+      "producer": "us-hirsch-vineyards",
+      "id": "us-hirsch-vineyards-san-andreas-fault-pinot-noir",
+      "name": "San Andreas Fault Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://hirschvineyards.com/wine/san-andreas-fault/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-hirsch-vineyards",
+      "id": "us-hirsch-vineyards-block-8-pinot-noir",
+      "name": "Block 8 Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://hirschvineyards.com/wine/block-8/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-hirsch-vineyards",
+      "id": "us-hirsch-vineyards-raschen-ridge-pinot-noir",
+      "name": "Raschen Ridge Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://hirschvineyards.com/wine/raschen-ridge/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-hirsch-vineyards",
+      "id": "us-hirsch-vineyards-chardonnay",
+      "name": "Chardonnay",
+      "colour": "blanc",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "source_url": "https://hirschvineyards.com/wine/chardonnay/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-hirsch-vineyards",
+      "id": "us-hirsch-vineyards-east-ridge-pinot-noir",
+      "name": "East Ridge Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://hirschvineyards.com/wine/east-ridge/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-hirsch-vineyards",
+      "id": "us-hirsch-vineyards-west-ridge-pinot-noir",
+      "name": "West Ridge Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://hirschvineyards.com/wine/west-ridge/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-hirsch-vineyards",
+      "id": "us-hirsch-vineyards-reserve-pinot-noir",
+      "name": "Reserve Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://hirschvineyards.com/wine/reserve/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-hirsch-vineyards",
+      "id": "us-hirsch-vineyards-maritime-pinot-noir",
+      "name": "Maritime Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://hirschvineyards.com/wine/maritime/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-hirsch-vineyards",
+      "id": "us-hirsch-vineyards-rose-pinot-noir",
+      "name": "Rosé Pinot Noir",
+      "colour": "rose",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://hirschvineyards.com/wine/rose/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-hirsch-vineyards",
+      "id": "us-hirsch-vineyards-bohan-dillon-pinot-noir",
+      "name": "Bohan-Dillon Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://hirschvineyards.com/wine/bohan-dillon/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-hirsch-vineyards",
+      "id": "us-hirsch-vineyards-family-blend-pinot-noir",
+      "name": "Family Blend Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://hirschvineyards.com/wine/family-blend/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-the-haven-vineyard-chenin-blanc",
+      "name": "The Haven Vineyard Chenin Blanc",
+      "colour": "blanc",
+      "grapes": [
+        "Chenin Blanc"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-The-Haven-Vineyard-Chenin-Blanc.pdf",
+      "source_type": "official",
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-sonoma-coast-chardonnay",
+      "name": "Sonoma Coast Chardonnay",
+      "colour": "blanc",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-Sonoma-Coast-Chardonnay.pdf",
+      "source_type": "official",
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-b-a-thieriot-vineyard-chardonnay",
+      "name": "B.A. Thieriot Vineyard Chardonnay",
+      "colour": "blanc",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-Thieriot-Vineyard-Chardonnay.pdf",
+      "source_type": "official",
+      "vineyards": [
+        "vineyard:named-b-a-thieriot-vineyard"
+      ],
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-charles-heintz-chardonnay",
+      "name": "Charles Heintz Chardonnay",
+      "colour": "blanc",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-Charles-Heintz-Chardonnay.pdf",
+      "source_type": "official",
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-mays-canyon-chardonnay",
+      "name": "Mays Canyon Chardonnay",
+      "colour": "blanc",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-Mays-Canyon-Chardonnay.pdf",
+      "source_type": "official",
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-les-larmes-anderson-valley-pinot-noir",
+      "name": "Les Larmes Anderson Valley Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-Les-Larmes-Anderson-Valley-Pinot-Noir.pdf",
+      "source_type": "official",
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-sonoma-coast-pinot-noir",
+      "name": "Sonoma Coast Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-Sonoma-Coast-Pinot-Noir.pdf",
+      "source_type": "official",
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-b-a-thieriot-vineyard-pinot-noir",
+      "name": "B.A. Thieriot Vineyard Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-Thieriot-Vineyard-Pinot-Noir.pdf",
+      "source_type": "official",
+      "vineyards": [
+        "vineyard:named-b-a-thieriot-vineyard"
+      ],
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-the-haven-vineyard-pinot-noir",
+      "name": "The Haven Vineyard Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-The-Haven-Pinot-Noir.pdf",
+      "source_type": "official",
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-hirsch-vineyard-pinot-noir",
+      "name": "Hirsch Vineyard Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-Hirsch-Vineyard-Pinot-Noir.pdf",
+      "source_type": "official",
+      "vineyards": [
+        "vineyard:named-hirsch-vineyard"
+      ],
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-mays-canyon-pinot-noir",
+      "name": "Mays Canyon Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-Mays-Canyon-Pinot-Noir.pdf",
+      "source_type": "official",
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-one-acre-pinot-noir",
+      "name": "One Acre Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-One-Acre-Pinot-Noir.pdf",
+      "source_type": "official",
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-the-pivot-vineyard-pinot-noir",
+      "name": "The Pivot Vineyard Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-The-Pivot-Vineyard-Pinot-Noir.pdf",
+      "source_type": "official",
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-richardson-ranch-pinot-noir",
+      "name": "Richardson Ranch Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-Richardson-Ranch-Vineyard-Pinot-Noir.pdf",
+      "source_type": "official",
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-roman-vineyard-pinot-noir",
+      "name": "Roman Vineyard Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-Roman-Vineyard-Pinot-Noir.pdf",
+      "source_type": "official",
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-savoy-vineyard-pinot-noir",
+      "name": "Savoy Vineyard Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-Savoy-Vineyard-Pinot-Noir.pdf",
+      "source_type": "official",
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-littorai-wines",
+      "id": "us-littorai-wines-wendling-vineyard-pinot-noir",
+      "name": "Wendling Vineyard Pinot Noir",
+      "colour": "rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_url": "https://www.littorai.com/s/2024-Wendling-Block-E-Pinot-Noir.pdf",
+      "source_type": "official",
+      "source_vintage": 2024
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-au-paradis",
+      "name": "Au Paradis",
+      "colour": "rouge",
+      "source_url": "https://petermichaelwinery.com/wines/au-paradis",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-lesprit-des-pavots",
+      "name": "L’Esprit des Pavots",
+      "colour": "rouge",
+      "source_url": "https://petermichaelwinery.com/wines/lesprit-des-pavots",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-le-chapeau-blanc",
+      "name": "Le Chapeau Blanc",
+      "colour": "rouge",
+      "source_url": "https://petermichaelwinery.com/wines/le-chapeau-blanc",
+      "grapes": [
+        "Cabernet Franc",
+        "Cabernet Sauvignon",
+        "Merlot"
+      ],
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-les-pavots",
+      "name": "Les Pavots",
+      "colour": "rouge",
+      "source_url": "https://petermichaelwinery.com/wines/les-pavots",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-clos-du-ciel",
+      "name": "Clos du Ciel",
+      "colour": "rouge",
+      "source_url": "https://petermichaelwinery.com/wines/clos-du-ciel",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-le-caprice",
+      "name": "Le Caprice",
+      "colour": "rouge",
+      "source_url": "https://petermichaelwinery.com/wines/le-caprice",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-le-moulin-rouge",
+      "name": "Le Moulin Rouge®",
+      "colour": "rouge",
+      "source_url": "https://petermichaelwinery.com/wines/le-moulin-rouge",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-ma-danseuse",
+      "name": "Ma Danseuse",
+      "colour": "rouge",
+      "source_url": "https://petermichaelwinery.com/wines/ma-danseuse",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-lapres-midi",
+      "name": "L’Après-Midi",
+      "colour": "blanc",
+      "source_url": "https://petermichaelwinery.com/wines/lapres-midi",
+      "grapes": [
+        "Sauvignon Blanc",
+        "Sémillon"
+      ],
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-coeur-a-coeur",
+      "name": "Coeur à Coeur",
+      "colour": "blanc",
+      "source_url": "https://petermichaelwinery.com/wines/coeur-a-coeur",
+      "grapes": [
+        "Sauvignon Blanc",
+        "Sémillon"
+      ],
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-belle-cote",
+      "name": "Belle Côte",
+      "colour": "blanc",
+      "source_url": "https://petermichaelwinery.com/wines/belle-cote",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-cuvee-indigene",
+      "name": "Cuvée Indigène",
+      "colour": "blanc",
+      "source_url": "https://petermichaelwinery.com/wines/cuvee-indigene",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-la-carriere",
+      "name": "La Carrière",
+      "colour": "blanc",
+      "source_url": "https://petermichaelwinery.com/wines/la-carriere",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-ma-belle-fille",
+      "name": "Ma Belle-Fille",
+      "colour": "blanc",
+      "source_url": "https://petermichaelwinery.com/wines/ma-belle-fille",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-mon-plaisir",
+      "name": "Mon Plaisir",
+      "colour": "blanc",
+      "source_url": "https://petermichaelwinery.com/wines/mon-plaisir",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "source_type": "official"
+    },
+    {
+      "producer": "us-peter-michael-winery",
+      "id": "us-peter-michael-winery-point-rouge",
+      "name": "Point Rouge",
+      "colour": "blanc",
+      "source_url": "https://petermichaelwinery.com/wines/point-rouge",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "source_type": "official"
+    },
+    {
+      "producer": "us-bond",
+      "id": "us-bond-quella",
+      "name": "Quella",
+      "colour": "rouge",
+      "appellation": "ava:ava-9-23",
+      "source_url": "https://www.bond.wine/grand-crus/quella/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-bond",
+      "id": "us-bond-melbury",
+      "name": "Melbury",
+      "colour": "rouge",
+      "appellation": "ava:ava-9-23",
+      "source_url": "https://www.bond.wine/grand-crus/melbury/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-bond",
+      "id": "us-bond-st-eden",
+      "name": "St. Eden",
+      "colour": "rouge",
+      "appellation": "ava:ava-9-23",
+      "source_url": "https://www.bond.wine/grand-crus/st-eden/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-bond",
+      "id": "us-bond-vecina",
+      "name": "Vecina",
+      "colour": "rouge",
+      "appellation": "ava:ava-9-23",
+      "source_url": "https://www.bond.wine/grand-crus/vecina/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-bond",
+      "id": "us-bond-pluribus",
+      "name": "Pluribus",
+      "colour": "rouge",
+      "appellation": "ava:ava-9-23",
+      "source_url": "https://www.bond.wine/grand-crus/pluribus/",
+      "source_type": "official"
+    },
+    {
+      "producer": "us-bond",
+      "id": "us-bond-matriarch",
+      "name": "Matriarch",
+      "colour": "rouge",
+      "appellation": "ava:ava-9-23",
+      "source_url": "https://www.bond.wine/matriarch/",
+      "source_type": "official"
+    }
+  ],
+  "limits": [
+    "Literal owner wine lists and latest published 2024 Littorai technical-sheet titles. No vineyard ownership or coordinates inferred."
+  ]
+}

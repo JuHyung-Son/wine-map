@@ -150,18 +150,20 @@ type ProducerView struct {
 
 // ProducerBrief is one line of /api/producers.
 type ProducerBrief struct {
-	ID      string      `json:"id"`
-	Name    string      `json:"name"`
-	Region  string      `json:"region"`
-	Kind    string      `json:"kind"`
-	Village string      `json:"village"`
-	Wines   int         `json:"wines"`
-	LonLat  *[2]float64 `json:"lonlat"`
-	Estate  *Place      `json:"estate,omitempty"`
+	ID            string      `json:"id"`
+	Name          string      `json:"name"`
+	Region        string      `json:"region"`
+	Kind          string      `json:"kind"`
+	Village       string      `json:"village"`
+	Wines         int         `json:"wines"`
+	LonLat        *[2]float64 `json:"lonlat"`
+	Estate        *Place      `json:"estate,omitempty"`
+	CoordSrc      string      `json:"coord_src,omitempty"`
+	CoordEvidence string      `json:"coord_evidence,omitempty"`
 }
 
 func (v *ProducerView) brief() ProducerBrief {
-	return ProducerBrief{v.ID, v.Name, v.Region, v.Kind, v.Village, len(v.Wines), v.LonLat, v.Estate}
+	return ProducerBrief{v.ID, v.Name, v.Region, v.Kind, v.Village, len(v.Wines), v.LonLat, v.Estate, v.CoordSrc, v.CoordEvidence}
 }
 
 type wines struct {

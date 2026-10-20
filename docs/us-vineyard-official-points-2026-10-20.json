@@ -1,0 +1,17 @@
+{
+  "accessed": "2026-10-20",
+  "vineyards": [
+    {
+      "id": "named-elevee-vineyard",
+      "name": "Élevée Vineyard",
+      "source_url": "https://www.eleveewines.com/Terroir/Place/leve-Vineyard",
+      "lonlat": [
+        -123.031389,
+        45.285556
+      ],
+      "coordinate_text": "Latitude 45N 17' 8\"; Longitude 123W 1' 53\"",
+      "review": "Explicit vineyard environmental facts on the proprietor page, separate from the footer visitor address and Google directions link. Numeric DMS converted directly; no Google coordinate or place information used. Publisher precision is not independently surveyed accuracy; a point does not describe field boundaries.",
+      "source_sha256": "97c435b12754308fc94f48bd02584efebc9c0f55bc93f072546102683424d6a0"
+    }
+  ]
+}

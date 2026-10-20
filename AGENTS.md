@@ -78,7 +78,7 @@ CHROME=<chrome-headless-shell 경로> node web/scripts/<name>.mjs [base_url]
 ## 데이터·출처 원칙
 
 - 사실만 옮기고 항목마다 출처 URL을 남긴다. 출처 종류(`official`/`secondary`)에 따라 화면 배지가 붙는다. 확인되지 않은 내용은 넣지 않고 비워 둔다.
-- 좌표: Google Maps에서 좌표·장소 정보를 가져오지 않는다(약관 위반, 손으로 옮겨도 동일). 순서는 Wikidata(CC0) -> IGN·BAN(Licence Ouverte) -> 소유자 공식 사이트 GPS(근거 URL을 `coord_evidence`에) -> OSM(ODbL, 출처 표기·좌표 공개 의무 생김).
+- 좌표: Wikidata(CC0)·공공 GIS·소유자 공식 GPS·OSM을 사용하며, 2026-10-20 사용자 지시에 따라 Google Maps 좌표·장소 정보도 조사에 사용할 수 있다. Google Maps는 공식 소유자 실측 자료와 구분하고 출처 URL·확인일·밭 이름/장소 대조 근거를 남긴다. 검색 결과의 와이너리·시음장·광고·유사 이름이나 지도 화면 중심을 밭 위치로 대체하지 않는다. 소유자 GPS는 `coord_evidence`에 근거 URL을 남기며, OSM은 ODbL 출처 표기·가공 좌표 공개 조건을 유지한다.
 - 경계는 INAO 데이터(참고용)이고, 추정 경계는 `approx: true`로 표시한다.
 - IGN 타일은 서비스에 지장을 주지 않게 쓴다. 대량 요청(캐시 미리 채우기)은 초당 5건 이하(`deploy/warm_ign.py`).
 
@@ -150,4 +150,4 @@ uv run deploy/ga_setup.py --key /Users/juhyung/.winegis/ga-sa.json
 - 비밀값(GA 키, AWS 자격 증명)을 코드·로그·문서·커밋에 남기기.
 - 사람의 승인 없이: 커밋·push, `terraform apply`(특히 IAM·EC2 교체), 운영 배포, S3 데이터·문의 삭제.
 - 로컬 서버를 `127.0.0.1` 밖으로 바인드하기.
-- 출처 없는 콘텐츠 추가, Google Maps 좌표 사용.
+- 출처 없는 콘텐츠 추가, 검증되지 않은 Google Maps 검색 결과를 밭 위치로 대체하기.

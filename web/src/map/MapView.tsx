@@ -22,7 +22,7 @@ import {
   PLAN_STYLE_URL,
   satelliteStyle,
   TERRAIN_EXAGGERATION,
-  idsFilter,
+  idsFilter, vineyardPickFilter,
   type Analysis,
   type Basemap,
   type Overlays,
@@ -311,7 +311,7 @@ export function MapView(props: Props) {
     // château over lieu-dit over appellation; a lieu-dit named like an INAO
     // climat selects the climat
     const pickHit = (point: maplibregl.PointLike): Hit | null => {
-      const layers = ["vineyard-fill", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill"].filter(shown);
+      const layers = ["vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill"].filter(shown);
       if (!layers.length) return null;
       const feats = map.queryRenderedFeatures(point, { layers });
       const top = (layer: string) => {
@@ -342,8 +342,8 @@ export function MapView(props: Props) {
       if (rld) return {kind:"rh", id:rld.properties.id as string, name: `${rld.properties.n as string} · 리외디`};
       const rh = top("rh-fill");
       if (rh) { const id = rh.properties.id as string; return { kind: "rh", id, name: state.current.names.get(id) ?? id }; }
-      const vineyard = top("vineyard-fill");
-      if (vineyard) return {kind:"vineyard",id:vineyard.properties.id as string,name:(vineyard.properties.name as string) || translate("포도밭 구역")};
+      const vineyard = top("vineyard-dot") ?? top("vineyard-label") ?? top("vineyard-fill");
+      if (vineyard) return {kind:"vineyard",id:(vineyard.properties.catalog_id ?? vineyard.properties.id) as string,name:((vineyard.properties.catalog_name ?? vineyard.properties.name) as string) || translate("포도밭 구역")};
       const ava = top("ava-fill");
       if (ava) return {kind:"ava",id:ava.properties.id as string,name:ava.properties.name as string};
       const bx = top("bx-fill");
@@ -684,7 +684,8 @@ export function MapView(props: Props) {
       if (map.getLayer("cp-pick")) map.setFilter("cp-pick", idsFilter(p.champagne ?? []));
       for (const id of ["ld-pick", "ld-pick-fill"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.lieuxdits));
       for (const id of ["rh-pick", "rh-ld-pick"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.rhone));
-      if (map.getLayer("vineyard-pick")) map.setFilter("vineyard-pick",["all",["!=",["geometry-type"],"Point"],["in",["get","id"],["literal",p.vineyard ?? []]]]);
+      if (map.getLayer("vineyard-point-pick")) map.setFilter("vineyard-point-pick",["all",["==",["get","location_kind"],"point"],vineyardPickFilter(p.vineyard ?? [])]);
+      if (map.getLayer("vineyard-pick")) map.setFilter("vineyard-pick",["all",["!=",["geometry-type"],"Point"],vineyardPickFilter(p.vineyard ?? [])]);
       for (const id of ["ava-pick", "ava-selected-fill", "ava-selected-label"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.ava));
       if (map.getLayer("bx-pick")) map.setFilter("bx-pick", idsFilter(p.bordeaux));
       if (map.getLayer("climat-pick")) map.setFilter("climat-pick", idsFilter(p.climats));

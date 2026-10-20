@@ -20,7 +20,8 @@ export const SOURCES: [string, string, string, string][] = [
   ["Etalab · 지적(PCI)", "리외디 경계와 이름", "Licence Ouverte 2.0", "https://cadastre.data.gouv.fr/"],
   ["BRGM BD Charm-50", "지표 지질(토양 레이어)", "Licence Ouverte 2.0", "https://infoterre.brgm.fr/"],
   ["Base Adresse Nationale", "도멘·샤토 주소 좌표", "Licence Ouverte 2.0", "https://adresse.data.gouv.fr/"],
-  ["Wikidata", "샤토 좌표", "CC0", "https://www.wikidata.org/"],
-  ["OpenStreetMap", "샤토 좌표 3곳", "ODbL 1.0 · © OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
+  ["Napa County PBES", "나파 와이너리 등록 위치", "PDDL 1.0", "https://napacounty.maps.arcgis.com/home/item.html?id=2db1acd33d2e4187b5ff44310ca3983d"],
+  ["Wikidata", "샤토·생산자·밭 좌표", "CC0", "https://www.wikidata.org/"],
+  ["OpenStreetMap", "샤토·생산자·밭 좌표 일부", "ODbL 1.0 · © OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
   ["도멘 공식 사이트, BIVB 등", "뀌베·소유·마을·역사·이름 유래 글 (항목마다 출처 표시)", "각 출처의 사실 정보 인용", ""],
 ];

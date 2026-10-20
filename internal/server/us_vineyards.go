@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/url"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -65,10 +66,9 @@ func (s *Server) loadUSVineyards(dir string) error {
 				return err
 			}
 			d.entries[id] = gz(raw)
-			if name != "" {
-				box := [4]float64{b.Min[0], b.Min[1], b.Max[0], b.Max[1]}
-				d.named[id] = NamedVineyard{ID: id, Name: name, Region: region, Source: source, SourceURL: url, BBox: &box}
-			}
+			// Anonymous county fields can receive a reviewed catalog identity later.
+			box := [4]float64{b.Min[0], b.Min[1], b.Max[0], b.Max[1]}
+			d.named[id] = NamedVineyard{ID: id, Name: name, Region: region, Source: source, SourceURL: url, BBox: &box}
 			if name != "" && !labels[name] {
 				coords, ok := f.Properties["center"].([]interface{})
 				if !ok || len(coords) != 2 {
@@ -134,6 +134,9 @@ func (s *Server) handleUSVineyardViewport(w http.ResponseWriter, r *http.Request
 	fc := geojson.NewFeatureCollection()
 	fc.ExtraMembers = geojson.Properties{"sources": s.vineyards.provenance}
 	for _, feature := range s.vineyards.features {
+		if r.URL.Query().Get("area_estimates") == "1" && feature.Properties["location_method"] != "area-estimate" {
+			continue
+		}
 		if feature.Geometry.Bound().Intersects(bounds) {
 			fc.Append(feature)
 		}
@@ -157,23 +160,34 @@ func (s *Server) handleUSVineyard(w http.ResponseWriter, r *http.Request) {
 }
 
 // A verified name does not imply a verified location or planting boundary.
+type VineyardAreaEstimate struct {
+	Label        string     `json:"label,omitempty"`
+	UncertaintyM float64    `json:"uncertainty_m"`
+	BBox         [4]float64 `json:"bbox"`
+}
+
 type NamedVineyard struct {
-	Note              string      `json:"note,omitempty"`
-	Grapes            []string    `json:"grapes,omitempty"`
-	Planted           string      `json:"planted,omitempty"`
-	ID                string      `json:"id"`
-	Name              string      `json:"name"`
-	Region            string      `json:"region"`
-	Producer          string      `json:"producer,omitempty"`
-	Source            string      `json:"source"`
-	SourceURL         string      `json:"source_url"`
-	Accessed          string      `json:"accessed"`
-	Area              string      `json:"area,omitempty"`
-	Aliases           []string    `json:"aliases,omitempty"`
-	AdditionalSources []string    `json:"additional_sources,omitempty"`
-	GeometryIDs       []string    `json:"geometry_ids,omitempty"`
-	GeometrySources   []string    `json:"geometry_sources,omitempty"`
-	BBox              *[4]float64 `json:"bbox,omitempty"`
+	LocationLabel     string                 `json:"location_label,omitempty"`
+	AreaEstimates     []VineyardAreaEstimate `json:"area_estimates,omitempty"`
+	Note              string                 `json:"note,omitempty"`
+	Grapes            []string               `json:"grapes,omitempty"`
+	Planted           string                 `json:"planted,omitempty"`
+	ID                string                 `json:"id"`
+	Name              string                 `json:"name"`
+	Region            string                 `json:"region"`
+	Producer          string                 `json:"producer,omitempty"`
+	Source            string                 `json:"source"`
+	SourceURL         string                 `json:"source_url"`
+	Accessed          string                 `json:"accessed"`
+	Area              string                 `json:"area,omitempty"`
+	Aliases           []string               `json:"aliases,omitempty"`
+	AdditionalSources []string               `json:"additional_sources,omitempty"`
+	GeometryIDs       []string               `json:"geometry_ids,omitempty"`
+	GeometrySources   []string               `json:"geometry_sources,omitempty"`
+	BBox              *[4]float64            `json:"bbox,omitempty"`
+	LocationKind      string                 `json:"location_kind,omitempty"`
+	LocationMethod    string                 `json:"location_method,omitempty"`
+	UncertaintyM      float64                `json:"uncertainty_m,omitempty"`
 }
 
 func (s *Server) loadNamedVineyards(dir string) error {
@@ -185,13 +199,16 @@ func (s *Server) loadNamedVineyards(dir string) error {
 		s.vineyards = &vineyardData{regions: map[string][]byte{}, entries: map[string][]byte{}, named: map[string]NamedVineyard{}}
 	}
 	d := s.vineyards
+	if err := s.loadVineyardGeography(dir); err != nil {
+		return err
+	}
 	seen := map[string]bool{}
 	for _, e := range entries {
 		u, err := url.Parse(e.SourceURL)
 		if err != nil || u.Scheme != "https" || u.Host == "" || e.Source != "official" || e.Accessed == "" || e.Name == "" || !strings.HasPrefix(e.ID, "named-") || seen[e.ID] || (e.Region != "napa" && e.Region != "willamette" && e.Region != "sonoma") {
 			return fmt.Errorf("invalid named vineyard %q", e.ID)
 		}
-		if e.BBox != nil || len(e.GeometrySources) > 0 {
+		if e.BBox != nil || len(e.GeometrySources) > 0 || e.LocationMethod != "" || e.UncertaintyM != 0 || len(e.AreaEstimates) > 0 || e.LocationLabel != "" {
 			return fmt.Errorf("named vineyard %s requires explicit geometry references, not invented bounds", e.ID)
 		}
 		seen[e.ID] = true
@@ -200,23 +217,168 @@ func (s *Server) loadNamedVineyards(dir string) error {
 			if !ok || g.BBox == nil || g.Region != e.Region {
 				return fmt.Errorf("unknown vineyard geometry %s", id)
 			}
+			// Expand each candidate separately before combining distant sub-sites.
+			b := *g.BBox
+			if g.UncertaintyM > 0 {
+				dy := g.UncertaintyM / 111320
+				dx := dy / math.Cos((b[1]+b[3])/2*math.Pi/180)
+				b = [4]float64{b[0] - dx, b[1] - dy, b[2] + dx, b[3] + dy}
+			}
+			if g.LocationMethod == "area-estimate" {
+				e.AreaEstimates = append(e.AreaEstimates, VineyardAreaEstimate{Label: g.LocationLabel, UncertaintyM: g.UncertaintyM, BBox: b})
+			}
 			if e.BBox == nil {
-				b := *g.BBox
 				e.BBox = &b
 			} else {
-				e.BBox[0] = min(e.BBox[0], g.BBox[0])
-				e.BBox[1] = min(e.BBox[1], g.BBox[1])
-				e.BBox[2] = max(e.BBox[2], g.BBox[2])
-				e.BBox[3] = max(e.BBox[3], g.BBox[3])
+				e.BBox[0] = min(e.BBox[0], b[0])
+				e.BBox[1] = min(e.BBox[1], b[1])
+				e.BBox[2] = max(e.BBox[2], b[2])
+				e.BBox[3] = max(e.BBox[3], b[3])
 			}
-			e.GeometrySources = append(e.GeometrySources, g.SourceURL)
+			if !slices.Contains(e.GeometrySources, g.SourceURL) {
+				e.GeometrySources = append(e.GeometrySources, g.SourceURL)
+			}
+			e.LocationKind = g.LocationKind
+			e.LocationMethod = g.LocationMethod
+			e.UncertaintyM = max(e.UncertaintyM, g.UncertaintyM)
+			if e.LocationKind == "" {
+				e.LocationKind = "boundary"
+			}
 		}
+
 		raw, err := json.Marshal(e)
 		if err != nil {
 			return err
 		}
 		d.entries[e.ID] = gz(raw)
 		d.named[e.ID] = e
+	}
+	return s.nameVineyardGeography(entries)
+}
+
+// Curated producer maps are independent of the anonymous county/OSM layer.
+func (s *Server) loadVineyardGeography(dir string) error {
+	var fc geojson.FeatureCollection
+	if _, err := readContent(filepath.Join(dir, "us-vineyard-geography.geojson"), &fc); err != nil {
+		return err
+	}
+	d := s.vineyards
+	for _, f := range fc.Features {
+		if f == nil || f.Geometry == nil {
+			return fmt.Errorf("missing vineyard geography")
+		}
+		id, _ := f.Properties["id"].(string)
+		name, _ := f.Properties["name"].(string)
+		region, _ := f.Properties["region"].(string)
+		source, _ := f.Properties["source"].(string)
+		link, _ := f.Properties["source_url"].(string)
+		u, err := url.Parse(link)
+		if id == "" || d.entries[id] != nil || name == "" || (region != "napa" && region != "sonoma" && region != "willamette") || err != nil || u.Scheme != "https" || u.Host == "" || (source != "official" && !(source == "wikidata" && u.Host == "www.wikidata.org") && !(source == "osm" && u.Host == "www.openstreetmap.org") && !(source == "google-maps" && u.Host == "www.google.com" && strings.HasPrefix(u.Path, "/maps/"))) {
+			return fmt.Errorf("invalid vineyard geography %q", id)
+		}
+		kind := "boundary"
+		switch f.Geometry.(type) {
+		case orb.Point:
+			kind = "point"
+		case orb.Polygon, orb.MultiPolygon:
+		default:
+			return fmt.Errorf("invalid vineyard geography type %q", id)
+		}
+		b := f.Geometry.Bound()
+		if b.IsEmpty() || b.Min[0] < -125 || b.Max[0] > -121 || b.Min[1] < 37 || b.Max[1] > 47 {
+			return fmt.Errorf("invalid vineyard geography bounds %q", id)
+		}
+		method, _ := f.Properties["location_method"].(string)
+		uncertainty, _ := f.Properties["uncertainty_m"].(float64)
+		if method != "" || uncertainty != 0 {
+			approx, _ := f.Properties["approx"].(bool)
+			limit := 2000.0
+			if method == "area-estimate" {
+				limit = 10000
+			}
+			if (method != "map-registration" && method != "area-estimate" && !(method == "google-maps" && source == "google-maps")) || kind != "point" || !approx || math.IsNaN(uncertainty) || math.IsInf(uncertainty, 0) || uncertainty < 10 || uncertainty > limit {
+				return fmt.Errorf("invalid vineyard registration uncertainty %q", id)
+			}
+		}
+		f.Properties["location_kind"] = kind
+		box := [4]float64{b.Min[0], b.Min[1], b.Max[0], b.Max[1]}
+		raw, err := json.Marshal(f.Properties)
+		if err != nil {
+			return err
+		}
+		d.entries[id] = gz(raw)
+		label, _ := f.Properties["location_label"].(string)
+		d.named[id] = NamedVineyard{ID: id, Name: name, Region: region, Source: source, SourceURL: link, BBox: &box, LocationKind: kind, LocationMethod: method, LocationLabel: label, UncertaintyM: uncertainty}
+		d.features = append(d.features, f)
+	}
+	return nil
+}
+
+// Keep source geometry IDs for highlighting, but open the named vineyard and
+// show its canonical name. One label per vineyard, not one per planting block.
+func (s *Server) nameVineyardGeography(entries []NamedVineyard) error {
+	d := s.vineyards
+	linked := map[string]NamedVineyard{}
+	for _, e := range entries {
+		for _, id := range e.GeometryIDs {
+			linked[id] = e
+		}
+	}
+	features := []*geojson.Feature{}
+	labels := map[string]bool{}
+	for _, f := range d.features {
+		_, point := f.Geometry.(orb.Point)
+		// Existing OSM point features are generated labels, not source points.
+		if point && f.Properties["location_kind"] != "point" {
+			continue
+		}
+		id, _ := f.Properties["id"].(string)
+		name, _ := f.Properties["name"].(string)
+		region, _ := f.Properties["region"].(string)
+		key := region + "/" + name
+		if e, ok := linked[id]; ok {
+			name, key = e.Name, e.ID
+			f.Properties["catalog_id"] = e.ID
+			f.Properties["catalog_name"] = e.Name
+		}
+		features = append(features, f)
+		if name == "" || labels[key] {
+			continue
+		}
+		labels[key] = true
+		if point {
+			continue
+		}
+		coords, ok := f.Properties["center"].([]interface{})
+		if !ok || len(coords) != 2 {
+			return fmt.Errorf("missing vineyard anchor %q", id)
+		}
+		x, xok := coords[0].(float64)
+		y, yok := coords[1].(float64)
+		if !xok || !yok || !f.Geometry.Bound().Contains(orb.Point{x, y}) {
+			return fmt.Errorf("invalid vineyard anchor %q", id)
+		}
+		label := geojson.NewFeature(orb.Point{x, y})
+		label.Properties = f.Properties
+		features = append(features, label)
+	}
+	d.features = features
+	for _, region := range []string{"napa", "sonoma", "willamette"} {
+		fc := geojson.NewFeatureCollection()
+		fc.ExtraMembers = geojson.Properties{"provenance": d.provenance[region], "additional_geography": "Source and source_url are provided on each feature; producer maps are reference boundaries, not cadastral or ownership surveys."}
+		for _, f := range features {
+			if f.Properties["region"] == region {
+				fc.Append(f)
+			}
+		}
+		if len(fc.Features) == 0 {
+			continue
+		}
+		raw, err := json.Marshal(fc)
+		if err != nil {
+			return err
+		}
+		d.regions[region] = gz(raw)
 	}
 	return nil
 }
@@ -238,7 +400,7 @@ func (s *Server) searchVineyards(nq, fq string) []Result {
 	out := []Result{}
 	for _, id := range ids {
 		e := s.vineyards.named[id]
-		if linked[id] {
+		if e.Name == "" || linked[id] {
 			continue
 		}
 		key := e.Region + "/" + normalize(e.Name)

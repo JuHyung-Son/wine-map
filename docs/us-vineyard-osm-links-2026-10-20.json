@@ -1,0 +1,94 @@
+{
+  "date": "2026-10-20",
+  "vineyards": [
+    {
+      "id": "named-goodrich",
+      "name": "Goodrich",
+      "geometry_ids": [
+        "osm-way-753133808",
+        "osm-way-753137513"
+      ],
+      "source_url": "https://elkcove.com/assets/2021/03/map-goodrich.png",
+      "identity_review": "Owner map labels Goodrich beside NW Goodrich Road, NW Russell Creek Road and Yamhill Creek. The existing OSM Groodrich spelling is a typo; two mapped vineyard polygons match that exact road/creek configuration and block shapes. Source names are retained, canonical label uses owner spelling."
+    },
+    {
+      "id": "named-elk-cove-winery-estate",
+      "name": "Elk Cove Winery Estate",
+      "geometry_ids": [
+        "osm-relation-20201416",
+        "osm-relation-20201417"
+      ],
+      "source_url": "https://elkcove.com/assets/2021/03/map-elk-cove-estate.png",
+      "identity_review": "Owner estate block map explicitly identifies La Boheme northwest of the winery and Roosevelt southwest of it, with Olson Road and the pond as references. Existing OSM relations identify those same blocks. These two source blocks are not a claim to the full estate or ownership boundary."
+    },
+    {
+      "id": "named-lytton-springs",
+      "name": "Lytton Springs",
+      "geometry_ids": [
+        "osm-representative-way-1373924764"
+      ],
+      "source_url": "https://www.openstreetmap.org/way/1373924764",
+      "identity_review": "Interior representative point of explicitly named OSM grape-growing farmland operated by Ridge Vineyards. Not a winery coordinate, GPS measurement, ownership boundary or complete estate extent.",
+      "source_tags": {
+        "crop": "grape",
+        "landuse": "farmland",
+        "name": "Lytton Springs",
+        "operator": "Ridge Vineyards"
+      },
+      "source_polygon": [
+        [
+          -122.8849067,
+          38.659887
+        ],
+        [
+          -122.8843434,
+          38.6601592
+        ],
+        [
+          -122.8842308,
+          38.6601425
+        ],
+        [
+          -122.8839626,
+          38.6595519
+        ],
+        [
+          -122.8840269,
+          38.6594471
+        ],
+        [
+          -122.8841342,
+          38.6593759
+        ],
+        [
+          -122.8844454,
+          38.6592963
+        ],
+        [
+          -122.8845151,
+          38.6593675
+        ],
+        [
+          -122.8846975,
+          38.6594136
+        ],
+        [
+          -122.8848262,
+          38.6597152
+        ],
+        [
+          -122.8848585,
+          38.6597844
+        ],
+        [
+          -122.8849067,
+          38.659887
+        ]
+      ],
+      "representative_point": [
+        -122.8844474096258,
+        38.6597498
+      ]
+    }
+  ]
+}

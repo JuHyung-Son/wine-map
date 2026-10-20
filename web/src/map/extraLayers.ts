@@ -117,7 +117,7 @@ export function extraSources(origin: string, chateaux: FeatureCollection, domain
       attribution: "IGN BD TOPO® (bâti)",
     },
     chateaux: { type: "geojson", data: chateaux, attribution: "Wikidata · IGN · © OpenStreetMap" },
-    domaines: { type: "geojson", data: domaines, attribution: "BAN (adresse.data.gouv.fr)" },
+    domaines: { type: "geojson", data: domaines, attribution: 'BAN · Wikidata (CC0) · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors (ODbL)</a> · <a href="https://napacounty.maps.arcgis.com/home/item.html?id=2db1acd33d2e4187b5ff44310ca3983d">Napa County (PDDL)</a> · producer websites' },
   };
 }
 
@@ -436,7 +436,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
 /** Applies the layer card's toggles to a live map. */
 export function applyToggles(map: MLMap, l: LayerToggles) {
   const set = (id: string, on: boolean) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", vis(on));
-  for (const id of ["vineyard-fill", "vineyard-line", "vineyard-label", "vineyard-pick", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-region-fill", "ava-selected-label", "ava-selected-fill", "ava-pick", "ava-hover", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
+  for (const id of ["vineyard-fill", "vineyard-line", "vineyard-dot", "vineyard-label", "vineyard-pick", "vineyard-point-pick", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-region-fill", "ava-selected-label", "ava-selected-fill", "ava-pick", "ava-hover", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
   for (const id of ["ld-hit", "ld-line", "ld-label", "rh-ld-hit", "rh-ld-line", "rh-ld-label"]) set(id, l.lieuxdits);
   for (const id of ["geol-fill", "geol-line"]) set(id, l.soil);
   for (const id of ["water-fill", "river-line", "river-label"]) set(id, l.hydro);

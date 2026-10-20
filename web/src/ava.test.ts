@@ -51,11 +51,46 @@ it('keeps fine vineyard outlines thin and uses point-only names',()=>{
  expect(layers.find(l=>l.id==='vineyard-line')?.minzoom).toBe(12);
  expect(JSON.stringify(layers.find(l=>l.id==='vineyard-line')?.paint)).toContain('12,0.5,17,1.4');
  const label=layers.find(l=>l.id==='vineyard-label')!;
- expect('filter' in label && label.filter).toEqual(['==',['geometry-type'],'Point']);
+ expect('filter' in label && label.filter).toEqual(['all',['==',['geometry-type'],'Point'],['any',['==',['get','location_method'],'area-estimate'],['>=',['zoom'],12]]]);
  expect(vineyardLayers(false,[],'plan').every(l=>l.layout?.visibility==='none')).toBe(true);
 });
 
 it("does not hide AVAs when navigating from another region",()=>{
  expect(avaLayers(REGIONS.burgundy,true,[])).toEqual(avaLayers(REGIONS.napa,true,[]));
  for(const layer of avaLayers(REGIONS.napa,true,[]).filter(l=>["ava-fill","ava-outline","ava-outline-casing"].includes(l.id))) expect("filter" in layer ? layer.filter : undefined).toBeUndefined();
+});
+
+import { vineyardPickFilter } from './map/style';
+it('shows named vineyards before selection and preserves canonical point/outline picks',()=>{
+ const layers=vineyardLayers(true,['named-test'],'plan');
+ expect(layers.find(l=>l.id==='vineyard-label')?.minzoom).toBe(9);
+ const dot=layers.find(l=>l.id==='vineyard-dot')!;
+ expect('filter' in dot && dot.filter).toEqual(['all',['==',['get','location_kind'],'point'],['any',['==',['get','location_method'],'area-estimate'],['>=',['zoom'],12]]]);
+ const pick=layers.find(l=>l.id==='vineyard-pick')!;
+ expect('filter' in pick && pick.filter).toEqual(['all',['!=',['geometry-type'],'Point'],vineyardPickFilter(['named-test'])]);
+ expect(vineyardPickFilter(['named-test'])).toContainEqual(['in',['coalesce',['get','catalog_id'],''],['literal',['named-test']]]);
+});
+
+it('marks registered estimates on the map and translates their uncertainty notice',()=>{
+ const label=vineyardLayers(true,[],'plan').find(l=>l.id==='vineyard-label');
+ expect(JSON.stringify(label?.layout)).toContain('map-registration');
+ expect(JSON.stringify(label?.layout)).toContain('≈ ');
+ setLocale('en');
+ for(const message of ['공식 지도와 공공 지리 자료를 대조한 추정 대표점입니다. GPS 실측점이 아니며 오차 범위는 참고용 추정입니다.','추정 위치 오차:'])expect(translate(message)).not.toMatch(/[가-힣]/);
+});
+
+it('translates the county field extent limitation without implying ownership',()=>{
+ setLocale('en');
+ const note=translate('밭 이름과 나파 카운티의 활성 와인용 포도 재배 등록 구역을 대조했습니다. 등록 구역은 해당 밭 전체·실제 식재 범위·지적 필지·소유 경계와 다를 수 있습니다.');
+ expect(note).not.toMatch(/[가-힣]/);
+ expect(note).toMatch(/ownership/);
+});
+
+it('distinguishes candidate-area centres from located vineyard estimates',()=>{
+ const label=vineyardLayers(true,[],'plan').find(l=>l.id==='vineyard-label');
+ expect(JSON.stringify(label?.layout)).toContain('area-estimate');
+ expect(JSON.stringify(label?.layout)).toContain('? ');
+ expect(JSON.stringify(label?.layout)).toContain('location_label');
+ setLocale('en');
+ expect(translate('후보 범위 반경:')).toBe('Candidate-area radius:');
 });

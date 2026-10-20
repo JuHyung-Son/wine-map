@@ -20,9 +20,9 @@ it('loads by geographic viewport, not selected region, and reloads after style c
  const signal=fetcher.mock.calls[2][1].signal;
  dispose();expect(signal.aborted).toBe(true);expect(events.size).toBe(0);
 });
-it('does not request heavy fields below zoom 12 or when the layer is hidden',()=>{
+it('does not request geometry below zoom 9 or when the layer is hidden',()=>{
  const fetcher=vi.fn();vi.stubGlobal('fetch',fetcher);
- for(const [zoom,shown] of [[11,true],[15,false]] as const){
+ for(const [zoom,shown] of [[8,true],[15,false]] as const){
   const {map,source}=fixture(zoom);const dispose=bindVineyardViewport(map,shown,vi.fn());
   expect(fetcher).not.toHaveBeenCalled();expect(source.setData).toHaveBeenCalledWith(empty);dispose();
  }
@@ -32,4 +32,11 @@ it('surfaces a load failure instead of silently showing no vineyards',async()=>{
  const {map,source}=fixture();const error=vi.fn();const dispose=bindVineyardViewport(map,true,error);
  await vi.waitFor(()=>expect(error).toHaveBeenLastCalledWith(true));
  expect(source.setData).toHaveBeenCalledWith(empty);dispose();
+});
+
+it('requests only candidate points below zoom 12, not heavy field polygons',async()=>{
+ const fetcher=vi.fn().mockResolvedValue({ok:true,json:async()=>empty});vi.stubGlobal('fetch',fetcher);
+ const {map,source}=fixture(11);const dispose=bindVineyardViewport(map,true,vi.fn());
+ await vi.waitFor(()=>expect(source.setData).toHaveBeenCalledWith(empty));
+ expect(fetcher.mock.calls[0][0]).toBe('/api/us-vineyards?bbox=-122.5,38.4,-122.3,38.5&area_estimates=1');dispose();
 });

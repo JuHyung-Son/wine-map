@@ -42,7 +42,7 @@ export function Footer({ built, compact }: Props) {
         )))}
         <a href="/about#sources">{translate("데이터 출처")}</a>
       </nav>
-      <p>{translate(" 데이터: INAO · IGN Géoplateforme · Etalab · BRGM · BAN (Licence Ouverte 2.0) · Wikidata (CC0) · 샤토 좌표 일부 © OpenStreetMap contributors (ODbL) ")}</p>
+      <p>{translate(" 데이터: INAO · IGN Géoplateforme · Etalab · BRGM · BAN (Licence Ouverte 2.0) · Wikidata (CC0) · 좌표 일부 © OpenStreetMap contributors (ODbL) ")}</p>
       <p>{translate("지도의 경계·등급·글은 학습용 참고 정보이며 법적 효력이 없습니다. 공식 경계는 INAO 도면을 따릅니다.")}</p>
       <p>
         © {text(BRAND.year)} {text(BRAND.name)}

@@ -53,8 +53,8 @@ INAO 데이터는 참고용이다(공식 경계는 INAO 도면). 화면에 출�
 
 사실만 옮기고 항목마다 출처 URL을 남긴다. 서버가 시작할 때 읽고(`-content`), 존재하지 않는 클리마 id를 가리키면 시작하지 않는다.
 
-- `producers.json` — 생산자와 뀌베. 모든 산지가 같은 형식을 쓴다. 현재 생산자 420곳(부르고뉴 126·보르도 86·론 184·상파뉴 24), 뀌베 3775개(2026-10-19).
-  - 생산자: `id`, `region`(burgundy | bordeaux | rhone), `kind`(domaine | chateau | maison | winery), `name`, `ko`(선택), `search_aliases`(선택, 확인한 생산자 축약명; 검색 전용이며 라벨 해석에는 사용하지 않음), `village`(셀러 코뮌), `estate`(생산자 자체가 장소일 때, 예: `chateau:ch-chateau-lafite-rothschild`), `site`, `sources`, `accessed`, 셀러 좌표, `wines`
+- `producers.json` — 생산자와 뀌베. 모든 산지가 같은 형식을 쓴다. 현재 생산자 1,419곳(프랑스 420·미국 999), 뀌베 9,836개(2026-10-20 로컬). 미국은 나파·소노마·윌래밋 명부의 468곳에 6,061종·309곳에 대표 좌표를 연결했으며 전체 완성은 아니다. [검증·남은 범위](docs/us-producer-enrichment-2026-10-20.md).
+  - 생산자: `id`, `region`(burgundy | bordeaux | rhone | champagne | napa | sonoma | willamette), `kind`(domaine | chateau | maison | winery), `name`, `ko`(선택), `search_aliases`(선택, 확인한 생산자 축약명; 검색 전용이며 라벨 해석에는 사용하지 않음), `village`(셀러 코뮌), `estate`(생산자 자체가 장소일 때, 예: `chateau:ch-chateau-lafite-rothschild`), `site`, `sources`, `accessed`, 셀러 좌표, `wines`
   - 뀌베: `id`(전체에서 유일), `name`, `ko`, `role`(grand_vin | second | third, 보르도 샤토용), `colour`(rouge | blanc | rose), `style`(sweet | sparkling), `grapes`(생산자가 공개한 식재 품종), `appellation`(라벨의 AOC·클리마), `vineyards`(포도가 나오는 밭, 2곳 이상이면 블렌드), `monopole`, `source_url`, `note`
   - 장소는 `종류:id` 참조로 적는다: `climat:`(INAO 클리마·AOC), `lieudit:`(지적도 리외디), `bx:`(보르도 AOC), `chateau:`(보르도 등급 샤토), `rh:`(론 AOC·세부 명칭·지적도 리외디). 서버가 시작할 때 모든 참조와 산지 일치를 검사하고, 틀리면 시작하지 않는다. 새 산지는 `internal/server/wines.go`의 `placeRegion`·`resolvePlace`에 장소 종류를 더한다.
   - 서버가 이 참조로 생산자 → 뀌베 → 장소, 장소 → 뀌베 → 생산자를 잇는다: `/api/producer/{id}`, `/api/wine/{id}`(같은 생산자의 다른 뀌베, 같은 밭의 다른 생산자 뀌베), `/api/wines?place=종류:id`. 검색은 생산자 이름, 생산자+뀌베("roumier amoureuses"), 장소 이름과 다른 뀌베 이름("Cuvée de l'Abeille")을 찾는다.
@@ -268,10 +268,10 @@ TNM 조회 장애 때는 자동으로 오래된 자료로 대체하지 않는다
 
 - AVA 이름은 전체/하위를 모두 단일 Point로 표시한다. 폴리곤 타일마다 이름이 반복되던 문제를 제거했다. `ava-labels.mjs`는 McMinnville·Oakville의 줌 10.5/12/14/16, 평면/3D에서 ID별 라벨 1개를 검사한다.
 - AVA 색인 응답이 늦어도 최초 지도의 라벨 소스를 갱신한다. `ava-loading.mjs`는 응답을 지도 생성 뒤로 지연해 한영·PC/모바일에서 산지 전환 없이 라벨이 나타나고 카메라가 유지되는지 검사한다.
-- 나파: [Napa County Permitted Agricultural Fields](https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0)의 `is_active=1 AND crop_list='GRAPE, WINE'` **등록 구역 2,051개**. 혼합 작물·비활성 구역은 제외한다. 실제 식재·지적·소유 경계로 해석하지 않는다. 원본에 밭 이름이 없으므로 추정 이름을 붙이지 않는다. 카운티 원본의 표시용 데이터 면책 조건을 유지한다.
+- 나파: [Napa County Permitted Agricultural Fields](https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0)의 `is_active=1 AND crop_list='GRAPE, WINE'` **등록 구역 2,051개**. 혼합 작물·비활성 구역은 제외한다. 실제 식재·지적·소유 경계로 해석하지 않는다. 기존 지도 산출물에는 이름을 넣지 않았지만 원본의 `site_narrative`·`location_narrative`에는 일부 밭 이름·주소가 있다. 2026-10-20에 원본 속성을 다시 조회해 공식 이름·위치 설명과 대조한 23곳만 연결했다. 이름·소유자·주소가 비슷하다는 이유만으로 연결하지 않는다. 카운티 원본의 표시용 데이터 면책 조건을 유지한다.
 - 윌래밋: [Geofabrik Oregon 2026-10-17](https://download.geofabrik.de/north-america/us/oregon-261017.osm.pbf)에서 OSM `landuse=vineyard` 면을 추출해 수록된 AVA와 교차하는 **700개**를 표시한다(그중 이름 속성이 있는 면 145개). OSM의 수록 누락·오류가 있으며 최신 식재·소유권·공식 필지를 보증하지 않는다. © OpenStreetMap contributors / ODbL 1.0. `/api/us-vineyards/willamette`로 가공 좌표·출처·라이선스를 공개하며 TTB/카운티 원본과 분리한다.
 - [Oregon Wine Board Vineyard Atlas](https://industry.oregonwine.org/resources/toolkits/vineyard-atlas/)는 2027년 공개 예정이며 전체 DB/다운로드가 공개되지 않는다고 명시한다. 해당 데이터나 비공개 재배 블록은 사용하지 않았다. 확인하지 못한 더 작은 경계를 만들지 않는다.
-- 작은 구역은 줌 12부터 0.5–1.4px 경계, 있는 이름만 줌 14부터 단일 지점으로 표시한다. 클릭하면 출처·한계·경계 다운로드를 기존 상세 패널 형식으로 제공한다. AVA는 기존 굵기 유지. 면적/이름만으로 생산자 소유나 와인을 연결하지 않는다.
+- 작은 구역은 줌 12부터 0.5–1.4px 경계, 있는 이름은 줌 12부터 단일 지점으로 표시한다. 클릭하면 출처·한계·경계 다운로드를 기존 상세 패널 형식으로 제공한다. AVA는 기존 굵기 유지. 면적/이름만으로 생산자 소유나 와인을 연결하지 않는다.
 - 원본은 `.data/raw/us-vineyards`, 산출물은 `.data/build/us-vineyards`. 카운티 원본에서 잘못된 도형 5개는 Shapely `make_valid`로 보정했고 각 feature의 `geometry_repaired`로 기록했다. 다운로드는 원본 건수/고유 ID, Oregon PBF는 제공 MD5를 검사한다. 데이터 게시·운영 배포는 별도 승인 대상.
 
 ```sh
@@ -289,6 +289,8 @@ CHROME=… node web/scripts/us-vineyards.mjs http://127.0.0.1:18093
 - 론은 줌 8–10에도 간략화한 경계를 제공하고 줌 11부터 작은 조각을 포함한 원래 상세 경계로 전환한다. 저배율에서 작은 조각의 채색은 유지하며, 경계 타일은 기존 400 KiB 제한을 유지한다. 재생성: `go run ./cmd/pipeline extras -only rhone`. 화면 검증: `CHROME=… node web/scripts/boundary-consistency.mjs [baseURL]`.
 
 ### 미국의 이름 있는 밭
+
+- **2026-10-20 위치 연결 후속(로컬, 식별 미완료)**: 기존202개목록 중 기존출처 연결179개(경계/등록60·대표점119)를 보존하고, 사용자요청에따라 **위치미확인 후보22개/23점**을 추가했다. Silver Belt1곳은 좌표가없다. 지도 연결201개는201개 실제밭위치확인이 아니다. 새후보는 `?`와상세의위치미확인안내·후보반경(최대9.75km)으로기존추정점 `≈`와구분한다. 기존물리적추정점108개(지도정합96·Google12),같은밭별칭1개는변경하지않았다. 카운티등록구역은밭전체·식재·소유경계와다를수있다. 전체미국/세산지전수완료가아니다. 근거·한계는 `docs/us-vineyard-registration-2026-10-20.md`,새후보는 `docs/us-vineyard-area-estimates-2026-10-20.md`,현재202개대장은 `docs/us-vineyard-coverage-2026-10-20.json`. 기존100곳Google재검색10수정/9동일부지대조/81기존추정유지기록은그대로보존한다. 아래143개/7곳은이전수집단계snapshot이다.
 
 - `content/us-vineyards.json`: 공식 자료로 확인한 이름 143개(나파 48, 소노마 41, 윌래밋 54). 설명 31개, 품종 67개, 식재 연도 50개. 미국 전체 전수 목록이 아니며, 소유 관계나 현재 독점 공급을 의미하지 않는다. 수집 근거·한계는 `docs/us-content-2026-10-19.md`.
 - 이름만 확인한 밭에 좌표나 익명 카운티 구역을 임의로 붙이지 않는다. `geometry_ids`로 명시한 7개 밭/블록만 기존 OSM 경계와 연결한다. 나머지는 `위치 미확인`으로 검색되며 확대 버튼을 표시하지 않는다. 원래 OSM 출처·ODbL과 공식 이름 출처를 구분한다.

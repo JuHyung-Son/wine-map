@@ -93,7 +93,7 @@ r.historyClosed = (await page.locator(".history-card").count()) === 0;
 // 6. domaine layer and click on a marker
 await page.evaluate(() => window.__map.jumpTo({ center: [4.955, 47.18], zoom: 12.5 }));
 await page.click(".layer-tile");
-await page.click(".layer-card .check:has-text('도멘 위치')");
+await page.click(".layer-card .check:has-text('생산자 위치')");
 await page.click(".layer-tile");
 await idle();
 r.domaineDots = await page.evaluate(() => window.__map.queryRenderedFeatures({ layers: ["domaine-dot"] }).length);

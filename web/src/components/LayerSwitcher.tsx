@@ -55,7 +55,8 @@ const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
     ["lieuxdits", "리외디 경계·이름", has("lieuxdits") ? "줌 12+" : "이 산지 데이터 없음", !has("lieuxdits")],
     ["soil", "토양 (지표 지질)", has("soil") ? "줌 10+" : "이 산지 데이터 없음", !has("soil")],
     ["hydro", "하천·수면", has("hydro") ? "" : "이 산지 데이터 없음", !has("hydro")],
-    ["domaines", "도멘 위치", has("domaines") ? "셀러 주소 기준" : "이 산지 데이터 없음", !has("domaines")],
+    // One global producer source, independent of the selected region.
+    ["domaines", "생산자 위치", "공개 자료의 대표 위치", false],
   ];
 };
 

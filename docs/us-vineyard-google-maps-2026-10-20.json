@@ -1,0 +1,471 @@
+{
+  "accessed": "2026-10-20",
+  "user_authorization": "User explicitly allowed Google Maps coordinates/place information for this task, superseding previous project prohibition.",
+  "scope": "31 entries unlocated immediately before Google Maps authorization. Ordinary Google Maps UI searches, not a Google-wide absence claim. Ads and similar names, winery/headquarters/tasting-room points and viewport centers are not vineyard locations.",
+  "queried": 31,
+  "newly_located": 2,
+  "remaining_unlocated": 29,
+  "entries": [
+    {
+      "id": "named-lauren",
+      "name": "Lauren",
+      "query": "Lauren Vineyard Forestville",
+      "source_url": "https://www.google.com/maps/search/Lauren+Vineyard+Forestville/",
+      "observed_places": [
+        "Russian River Vineyards",
+        "Laurel Glen Vineyard Tasting Room",
+        "Joseph Swan Vineyards",
+        "Reuling Vineyard"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "No matching Lauren vineyard entry in inspected results; earlier query including Aubert opened Calistoga winery333SilveradoTrail.",
+      "additional_queries": [
+        {
+          "query": "Lauren Vineyard Aubert Forestville",
+          "observed_places": [
+            "Aubert Wines",
+            "Russian River Vineyards",
+            "Joseph Swan Vineyards",
+            "Laurel Glen Vineyard Tasting Room"
+          ],
+          "status": "no-verified-field-in-inspected-results"
+        }
+      ]
+    },
+    {
+      "id": "named-cix",
+      "name": "CIX",
+      "query": "CIX Vineyard Sonoma",
+      "source_url": "https://www.google.com/maps/search/CIX+Vineyard+Sonoma/",
+      "observed_places": [
+        "Winery Sixteen 600 Tasting House"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "Automatic result was a different producer tasting house at5891stStW, notCIX.",
+      "additional_queries": [
+        {
+          "query": "CIX Vineyard Forestville",
+          "observed_places": [
+            "Aubert Wines",
+            "Radio-Coteau",
+            "Reuling Vineyard"
+          ],
+          "status": "no-verified-field-in-inspected-results"
+        }
+      ]
+    },
+    {
+      "id": "named-park-avenue",
+      "name": "Park Avenue",
+      "query": "Park Avenue Vineyard Aubert",
+      "source_url": "https://www.google.com/maps/search/Park+Avenue+Vineyard+Aubert/",
+      "observed_places": [
+        "Aubert Wines"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "Calistogawinery333SilveradoTrail is notSonomaParkAvenuevineyard."
+    },
+    {
+      "id": "named-powder-house",
+      "name": "Powder House",
+      "query": "Powder House Vineyard Forestville",
+      "source_url": "https://www.google.com/maps/search/Powder+House+Vineyard+Forestville/",
+      "observed_places": [
+        "Purple Pachyderm wines at Claypool Cellars"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "Differentproducer/tastingvenue5425CA116, noPowderHouseidentity."
+    },
+    {
+      "id": "named-uv",
+      "name": "UV",
+      "query": "UV Vineyard Sebastopol",
+      "source_url": "https://www.google.com/maps/search/UV+Vineyard+Sebastopol/",
+      "observed_places": [
+        "Naidu Wines & Vineyards",
+        "Aubert Wines",
+        "Radio-Coteau"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "Visible results do notidentifyUVfield; Aubertentryisoffsitewinery."
+    },
+    {
+      "id": "named-uv-sl",
+      "name": "UV-SL",
+      "query": "UV-SL Vineyard",
+      "source_url": "https://www.google.com/maps/search/UV-SL+Vineyard/",
+      "observed_places": [
+        "Aubert Wines"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "Calistogawinery333SilveradoTrail, notValdezStoetzLanehomevineyard."
+    },
+    {
+      "id": "named-dutton-ranch",
+      "name": "Dutton Ranch",
+      "query": "Dutton Ranch Kistler vineyard",
+      "source_url": "https://www.google.com/maps/search/Dutton+Ranch+Kistler+vineyard/",
+      "observed_places": [
+        "Dutton Ranch Corporation"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "Corporateheadquarters10717GratonRd doesnotlocateKistlercontractedblocksacrossmultisiteDuttonRanch."
+    },
+    {
+      "id": "named-kistler-vineyard",
+      "name": "Kistler Vineyard",
+      "query": "Kistler Vineyard Nelligan Road",
+      "source_url": "https://www.google.com/maps/search/Kistler+Vineyard+Nelligan+Road/",
+      "observed_places": [
+        "Kistler Vineyards-Trenton Roadhouse Tastings by Appointment"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "7095TrentonHealdsburgvisitorvenue, notoriginalNelliganRoadmountainvineyard."
+    },
+    {
+      "id": "named-laguna-ridge-vineyard",
+      "name": "Laguna Ridge Vineyard",
+      "query": "Laguna Ridge Vineyard Kistler",
+      "source_url": "https://www.google.com/maps/search/Laguna+Ridge+Vineyard+Kistler/",
+      "observed_places": [
+        "Kistler Vineyards-Trenton Roadhouse Tastings by Appointment",
+        "Ridge Vineyards - Lytton Springs"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "VisitorvenuesnotidentifiedLagunaRidgevineyard."
+    },
+    {
+      "id": "named-mccrea-vineyard",
+      "name": "McCrea Vineyard",
+      "query": "McCrea Vineyard Sonoma Mountain",
+      "source_url": "https://www.google.com/maps/search/McCrea+Vineyard+Sonoma+Mountain/",
+      "observed_places": [
+        "McCrea Vineyard"
+      ],
+      "status": "reviewed-place-point",
+      "finding": "Distinctvineyardplace,GlenEllen,categoryvineyardandKistlerofficialwebsitelink; publicparcelpremiumvineyardcorroboration.",
+      "coordinate_evidence": {
+        "id": "named-mccrea-vineyard",
+        "name": "McCrea Vineyard",
+        "source": "google-maps",
+        "location_method": "google-maps",
+        "source_url": "https://www.google.com/maps/place/McCrea+Vineyard/@38.3364793,-122.5356419,17z/data=!3m1!4b1!4m6!3m5!1s0x8085ad004bc126d7:0x8bfd5138f80d68ab!8m2!3d38.3364793!4d-122.533067!16s%2Fg%2F11ldhkswd3",
+        "lonlat": [
+          -122.533067,
+          38.3364793
+        ],
+        "uncertainty_m": 250,
+        "reference_sources": [
+          "https://kistlervineyards.com/wine/mccrea-vineyard/",
+          "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?geometry=-122.533067%2C38.3364793&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&outSR=4326&f=geojson"
+        ],
+        "review": {
+          "method": "Google Maps has a distinct McCrea Vineyard place classified as vineyard, Glen Ellen, linked to the actual Kistler official website. Producer identifies Athearn Estate on eastern bench of Sonoma Mountain. Maps marker falls within public Sonoma parcel054-110-042, classifiedpremium irrigatedvineyard. This corroborates vineyardlandratherthanTrentonRoadhousevisitorvenue. Marker identity and surroundinggeography reviewed; not independent surveyedGPS or exact contractual/plantedblock. Use !3d38.3364793!4d-122.533067 placecoordinate, NOT viewport @ longitude-122.5356419. User explicitlyauthorizedGoogleMapsuse2026-10-20, supersedingpreviousrepositoryban. ManualpublicUIread; noaccountchanges. Googleplaceevidence isthirdparty, notownerpublishedorofficialsurvey. IndicativeallowanceisnotstatisticallymeasuredRMSE. No cadastralboundary imported.",
+          "identity_parcel": {
+            "APN": "054-110-042",
+            "SitusFormatted1": "2500 MORNINGSIDE MOUNTAIN DR",
+            "LandSizeAcres": 55.52,
+            "UseCodeDescription": "IRR VINEYD/PREMIUM W/RES"
+          }
+        }
+      }
+    },
+    {
+      "id": "named-stock-ranch",
+      "name": "Stock Ranch",
+      "query": "Stock Ranch Vineyard Occidental",
+      "source_url": "https://www.google.com/maps/search/Stock+Ranch+Vineyard+Occidental/",
+      "observed_places": [
+        "독스 랜치 바인야드",
+        "Croix Estate Winery",
+        "Kistler Vineyards-Trenton Roadhouse Tastings by Appointment"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "NoexactStockRanchentryverifiedinvisible returnedresults."
+    },
+    {
+      "id": "named-stone-flat-vineyard",
+      "name": "Stone Flat Vineyard",
+      "query": "Stone Flat Vineyard Sonoma",
+      "source_url": "https://www.google.com/maps/search/Stone+Flat+Vineyard+Sonoma/",
+      "observed_places": [
+        "Stone Edge Farm, Silver Cloud",
+        "Stonemason Cellars",
+        "Kistler Vineyards-Trenton Roadhouse Tastings by Appointment"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "Similarnamebusinessesandoffsitevisitorvenues, notStoneFlatblock."
+    },
+    {
+      "id": "named-silver-belt-vineyard",
+      "name": "Silver Belt Vineyard",
+      "query": "Silver Belt Vineyard Kistler",
+      "source_url": "https://www.google.com/maps/search/Silver+Belt+Vineyard+Kistler/",
+      "observed_places": [
+        "Kistler Vineyards-Trenton Roadhouse Tastings by Appointment"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "TrentonRoadhousevisitorvenue, notSilverBeltfield."
+    },
+    {
+      "id": "named-starling-crossing-vineyard",
+      "name": "Starling Crossing Vineyard",
+      "query": "Starling Crossing Vineyard Napa",
+      "source_url": "https://www.google.com/maps/search/Starling+Crossing+Vineyard+Napa/",
+      "observed_places": [
+        "Sterling Vineyards"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "WrongvintnerSterling1111DunawealLn, notStarlingCrossingOakKnollfield."
+    },
+    {
+      "id": "named-quicksilver-vineyard",
+      "name": "Quicksilver Vineyard",
+      "query": "Quicksilver Vineyard Rutherford",
+      "source_url": "https://www.google.com/maps/search/Quicksilver+Vineyard+Rutherford/",
+      "observed_places": [
+        "Nickel & Nickel",
+        "Fleury Estate Winery"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "NoQuicksilvervineyardidentityininspectedresults."
+    },
+    {
+      "id": "named-lattice-run",
+      "name": "Lattice Run",
+      "query": "Lattice Run Vineyard Yountville",
+      "source_url": "https://www.google.com/maps/search/Lattice+Run+Vineyard+Yountville/",
+      "observed_places": [
+        "Handwritten Wines",
+        "Nickel & Nickel",
+        "Cliff Lede Vineyards",
+        "Trailside Vineyard"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "Differentbusinesses/vineyardsnotLatticeRun."
+    },
+    {
+      "id": "named-branding-iron-vineyard",
+      "name": "Branding Iron Vineyard",
+      "query": "Branding Iron Vineyard Oakville",
+      "source_url": "https://www.google.com/maps/search/Branding+Iron+Vineyard+Oakville/",
+      "observed_places": [
+        "Nickel & Nickel",
+        "Branding Iron Management",
+        "Far Niente Winery",
+        "Groth Vineyards & Winery"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "SimilarnameTexasmanagementbusinessandoffsitewineryvenuesnotfield."
+    },
+    {
+      "id": "named-saxon-priest-vineyard",
+      "name": "Saxon Priest Vineyard",
+      "query": "Saxon Priest Vineyard Occidental",
+      "source_url": "https://www.google.com/maps/search/Saxon+Priest+Vineyard+Occidental/",
+      "observed_places": [
+        "Priest Ranch Tasting Room",
+        "Seppa Vineyard"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "Tastingvenueanddifferentvineyard, noexactSaxonPriestidentity."
+    },
+    {
+      "id": "named-hawk-s-cradle",
+      "name": "Hawk's Cradle",
+      "query": "Hawk's Cradle Vineyard Howell Mountain",
+      "source_url": "https://www.google.com/maps/search/Hawk%27s+Cradle+Vineyard+Howell+Mountain/",
+      "observed_places": [
+        "Hawk Hill Vineyard",
+        "Howell Mountain Vineyards",
+        "Hook & Ladder Vineyards & Winery"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "DifferentHawkHill/HookLadderandbroadproducerlisting, notHawksCradle."
+    },
+    {
+      "id": "named-amber-ridge-vineyard",
+      "name": "Amber Ridge Vineyard",
+      "query": "Amber Ridge Vineyard Windsor",
+      "source_url": "https://www.google.com/maps/search/Amber+Ridge+Vineyard+Windsor/",
+      "observed_places": [
+        "Windsor | Wine Country | Pool & Vineyards | 2BR Twin",
+        "Bricoleur Vineyards"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "AccommodationanddifferentvineyardnotAmberRidge."
+    },
+    {
+      "id": "named-pellet-ranch",
+      "name": "Pellet Ranch",
+      "query": "Pellet Ranch Vineyard Saint Helena",
+      "source_url": "https://www.google.com/maps/search/Pellet+Ranch+Vineyard+Saint+Helena/",
+      "observed_places": [
+        "Pellet Estate"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "1241AdamsSt1002office/tastingbusiness isnotproducerPelletRanchfield. EarlierPelletEstatevsRanchidentityuncertaintyremains."
+    },
+    {
+      "id": "named-northern-spy-vineyard",
+      "name": "Northern Spy Vineyard",
+      "query": "Northern Spy Vineyard Green Valley",
+      "source_url": "https://www.google.com/maps/search/Northern+Spy+Vineyard+Green+Valley/",
+      "observed_places": [
+        "Russian River Valley Winegrowers"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "Associationlistingwithobviouslywrongoffshore46.423669/-129.9427086point,notNorthernSpy. Neitherassociationnorviewportcenterimported."
+    },
+    {
+      "id": "named-fog-break-vineyard",
+      "name": "Fog Break Vineyard",
+      "query": "Fog Break Vineyard Atlas Peak",
+      "source_url": "https://www.google.com/maps/search/Fog+Break+Vineyard+Atlas+Peak/",
+      "observed_places": [
+        "Fog Crest Vineyard"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "DifferentFogCrestwinery7606OccidentalRoadSebastopol, notAtlasPeakFogBreak."
+    },
+    {
+      "id": "named-element-28",
+      "name": "Element 28",
+      "query": "Element 28 Vineyard Napa",
+      "source_url": "https://www.google.com/maps/search/Element+28+Vineyard+Napa/",
+      "observed_places": [
+        "Napa"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "Genericcityresultnotnamedfield."
+    },
+    {
+      "id": "named-vaca-vista-vineyard",
+      "name": "Vaca Vista Vineyard",
+      "query": "Vaca Vista Vineyard Oak Knoll",
+      "source_url": "https://www.google.com/maps/search/Vaca+Vista+Vineyard+Oak+Knoll/",
+      "observed_places": [
+        "Nickel & Nickel",
+        "Blue Oak Vineyard",
+        "Oak Knoll Winery",
+        "Bella Oaks Vineyard",
+        "Buena Vista Winery & Chateau Buena Vista"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "Differentvineyards, OregonOakKnollwineryandvisitorvenuesnotVacaVista."
+    },
+    {
+      "id": "named-air-show-vineyard",
+      "name": "Air Show Vineyard",
+      "query": "Air Show Vineyard Oakville",
+      "source_url": "https://www.google.com/maps/search/Air+Show+Vineyard+Oakville/",
+      "observed_places": [
+        "Oakville AVA",
+        "Nickel & Nickel"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "AppellationandwinerynotAirShowfield."
+    },
+    {
+      "id": "named-north-rancho",
+      "name": "North Rancho",
+      "query": "North Rancho Vineyard Rutherford",
+      "source_url": "https://www.google.com/maps/search/North+Rancho+Vineyard+Rutherford/",
+      "observed_places": [
+        "Rutherford Ranch Winery",
+        "Long Meadow Ranch - Rutherford Estate",
+        "Rutherford Hill Winery",
+        "HALL Rutherford"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "Differentnamedranches/venues, noexactNorthRanchosourcedblocksidentified."
+    },
+    {
+      "id": "named-black-emerald-vineyard",
+      "name": "Black Emerald Vineyard",
+      "query": "Black Emerald Vineyard Sonoma",
+      "source_url": "https://www.google.com/maps/search/Black+Emerald+Vineyard+Sonoma/",
+      "observed_places": [
+        "Black Stallion Estate Winery",
+        "Bedrock Wine Co. - By Appointment",
+        "Hanzell Vineyards"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "Differentproducer/vineyardresultsnotBlackEmerald."
+    },
+    {
+      "id": "named-silver-eagle-vineyard",
+      "name": "Silver Eagle Vineyard",
+      "query": "Silver Eagle Vineyard Sonoma",
+      "source_url": "https://www.google.com/maps/search/Silver+Eagle+Vineyard+Sonoma/",
+      "observed_places": [
+        "Silver Oak Napa Valley",
+        "Silver Oak Cellars Alexander Valley",
+        "Silver Stag Winery",
+        "Sojourn Cellars"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "SimilarSilver-namedwineriesandSojournoffsitevenue, noSilverEaglefieldverified.",
+      "additional_queries": [
+        {
+          "query": "Silver Eagle Vineyard Stoetz Lane",
+          "observed_places": [
+            "Silver Oak Cellars Alexander Valley"
+          ],
+          "status": "no-verified-field-in-inspected-results"
+        }
+      ]
+    },
+    {
+      "id": "named-dutton-bodega-vineyard",
+      "name": "Dutton Bodega Vineyard",
+      "query": "Dutton Bodega Vineyard",
+      "source_url": "https://www.google.com/maps/search/Dutton+Bodega+Vineyard/",
+      "observed_places": [
+        "Dutton Estate Winery",
+        "Dutton-Goldfield Winery",
+        "Dutton Ranch Corporation",
+        "Dutton Winery House"
+      ],
+      "status": "no-verified-field-in-inspected-results",
+      "finding": "MultipleDuttonbusinessvenuesnot2018Bodegavineyard."
+    },
+    {
+      "id": "named-bodega-thieriot-vineyard",
+      "name": "Bodega Thieriot Vineyard",
+      "query": "Bodega Thieriot Vineyard",
+      "source_url": "https://www.google.com/maps/search/Bodega+Thieriot+Vineyard/",
+      "observed_places": [
+        "Bodega Thieriot",
+        "Littorai"
+      ],
+      "status": "reviewed-place-point",
+      "finding": "SelectedexactBodegaThieriotfarmentry,publicparcelclassifiedpremiumvineyard; keepdistinctfromB.A.ThieriotandLittoraiwinery.",
+      "coordinate_evidence": {
+        "id": "named-bodega-thieriot-vineyard",
+        "name": "Bodega Thieriot Vineyard",
+        "source": "google-maps",
+        "location_method": "google-maps",
+        "source_url": "https://www.google.com/maps/place/Bodega+Thieriot/@38.3671048,-122.9945334,13z/data=!4m10!1m2!2m1!1sBodega+Thieriot+Vineyard!3m6!1s0x80842f00234f6e4f:0x9c027f8a762ab7a!8m2!3d38.3671048!4d-122.9286154!15sChhCb2RlZ2EgVGhpZXJpb3QgVmluZXlhcmSSAQRmYXJt4AEA!16s%2Fg%2F11vrgd54w8",
+        "lonlat": [
+          -122.9286154,
+          38.3671048
+        ],
+        "uncertainty_m": 500,
+        "reference_sources": [
+          "https://www.senseswines.com/wine/bodega-thieriot",
+          "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?geometry=-122.9286154%2C38.3671048&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=APN%2CSitusFormatted1%2CLandSizeAcres%2CUseCodeDescription&outSR=4326&f=geojson"
+        ],
+        "review": {
+          "method": "Google Maps distinct BodegaThieriot farmplace inOccidental, not B.A.Thieriot. ProduceridentifiesMaxLexi90acreranchplanted2016, nearOccidentalWINERY. MapsOccidentalwinery at14715BodegaHwy isaround940msouth ofnamedfarmmarker, consistentregionalcontextnotproofexactfenceline. Marker liesonpublicparcel073-130-027 at14485BodegaHwy29.7acres, classifiedirrigatedpremiumvineyard. Parcelarea29.7 DOESNOT equalwhole90acreproducerestateanddoesnotproveownership; retainGoogleMapsnameaslocationevidenceonly, primarysourceasidentitycontext. Thefarmmarker mayrepresentaccessratherthanactual9acreplantedrows; indicative500mallowance, notGPSaccuracy or exactvineyard/ownershipboundary. Use!3d38.3671048!4d-122.9286154placecoordinate, NEVER mapviewport longitude-122.9945334. User explicitlyauthorizedGoogleMapsuse2026-10-20, supersedingpreviousrepositoryban. ManualpublicUIread; noaccountchanges. Googleplaceevidence isthirdparty, notownerpublishedorofficialsurvey. IndicativeallowanceisnotstatisticallymeasuredRMSE. No cadastralboundary imported.",
+          "identity_parcel": {
+            "APN": "073-130-027",
+            "SitusFormatted1": "14485 BODEGA HWY",
+            "LandSizeAcres": 29.7,
+            "UseCodeDescription": "IRRIGATED VINEYD/PREMIUM VAR"
+          }
+        }
+      }
+    }
+  ]
+}

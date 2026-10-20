@@ -157,7 +157,7 @@ export function App() {
   }), [cp.data, cp.index, locale]);
   const [rh, setRh] = useState<RhoneIndex | null>(null);
   const rhPlaces = useMemo(() => [...(rh?.entries ?? []), ...(rh?.lieuxdits ?? [])], [rh]);
-  const activeLayers = useMemo(() => ({ ...layers, soil: layers.soil && cfg.overlays.includes("soil"), hydro: layers.hydro && cfg.overlays.includes("hydro"), lieuxdits: layers.lieuxdits && cfg.overlays.includes("lieuxdits"), domaines: layers.domaines && cfg.overlays.includes("domaines") }), [layers, cfg]);
+  const activeLayers = useMemo(() => ({ ...layers, soil: layers.soil && cfg.overlays.includes("soil"), hydro: layers.hydro && cfg.overlays.includes("hydro"), lieuxdits: layers.lieuxdits && cfg.overlays.includes("lieuxdits") }), [layers, cfg]);
   const [bx, setBx] = useState<Bordeaux | null>(null);
   const [geology, setGeology] = useState<Geology | null>(null);
   const [chClasses, setChClasses] = useState<string[]>([]);

@@ -1,0 +1,1331 @@
+{
+  "date": "2026-10-20",
+  "scope": "Review of the original 27 unlocated vineyard contractor delivery; local content only, no deployment.",
+  "complete": false,
+  "delivery_directory": ".tmp/vineyard-27/deliverable/",
+  "delivery_files": {
+    "vineyards-27-boundaries.geojson": "7eae2f4f2fd0f2cd352a3d090cdff2ce7363a14cfd8b7aee07330971053d2a52",
+    "vineyards-27.json": "00170654cd97f97cd01c1114cce3a3574563d9680a25cb7f056c9b2f56bd1fc2",
+    "vineyards-27.csv": "4249b31af54f28d31bd1b8ae53046bf1455072a6c82d5fec128a8a26cc6d89a7",
+    "BRIEF.md": "aaff58fe36c7763fec6d4b553dc5e50a85b61495be2c3c7dcc8f74ec1a928208",
+    "vineyards-27-points.geojson": "d88943c798ad741ad8e795bf1caa626cc86eba1038d3eae6f4e98b1697e248cf"
+  },
+  "contractor_status_counts": {
+    "unlocated": 19,
+    "probable": 6,
+    "confirmed": 1,
+    "aggregate": 1
+  },
+  "accepted_estimated_points": 4,
+  "held_probable": 3,
+  "aggregate_without_point": 1,
+  "still_unlocated": 19,
+  "remaining_unlocated": 23,
+  "imported_boundaries": 0,
+  "known_export_mismatch": "Dutton Ranch is aggregate/null coordinates in canonical JSON but probable/point in points GeoJSON; point rejected.",
+  "live_verification": {
+    "element-ecp": {
+      "url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Erosion_Control_Plans_public/FeatureServer/0/query?f=geojson&outFields=%2A&returnGeometry=true&where=PermitNum%3D%27P07-00662%27&outSR=4326",
+      "http_status": 200,
+      "sha256": "6fca1537c28a3b5608697e16647cf1be0815235fded23ea9663c70789e700a85",
+      "bytes": 9936
+    },
+    "element-parcel": {
+      "url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Napa_County_Public_Parcels/FeatureServer/1/query?f=geojson&outFields=ASMTWithDash%2CFullSitusAddress1%2CAcres%2CLandUseDescription%2CCurrentDocumentNumber&returnGeometry=true&where=ASMTWithDash%3D%27025-380-012-000%27&outSR=4326",
+      "http_status": 200,
+      "sha256": "a317b230ab8a72bc0105bddf0f3260bfb55555f5cb7c80ab4a25ddb345ba9e4d",
+      "bytes": 2030
+    },
+    "kistler-permits": {
+      "url": "https://parcelsearch.permitsonoma.org/api/parcels/051-200-012/permits",
+      "http_status": 200,
+      "sha256": "49ae8e9be91a7f6e568e36fab7932dbc9c88b5e67ea46bc7814238e76c2c7554",
+      "bytes": 4703
+    },
+    "ceqa": {
+      "url": "https://ceqanet.lci.ca.gov/2008052072",
+      "http_status": 200,
+      "sha256": "6a5cc475e33551e0bf9fc1acf8f9ebeb44619f0728f108df90f093a63f467ab2",
+      "bytes": 25562
+    },
+    "kistler-producer": {
+      "url": "https://www.kistlervineyards.com/wine/kistler-vineyard",
+      "http_status": 200,
+      "sha256": "ea0239f8ae5f708b7267c74c924b1d30c01bef29ce33eb746abf713f0afee3cf",
+      "bytes": 31915
+    },
+    "kistler-grower": {
+      "url": "https://sonomawinegrape.org/a-moon-mountain-master-class/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "element-demeter": {
+      "url": "https://demeter-usa.org/wp-content/uploads/2025/11/Biodynamic-Vineyard-and-Winery-List-Nov-2025.pdf",
+      "http_status": 200,
+      "sha256": "f19e9ea6f9e4975c6b98bc7280a55885b6c49dc870fb1969b95c0da7f3645376",
+      "bytes": 111288
+    },
+    "quicksilver-map": {
+      "url": "https://web.archive.org/web/20150905084415im_/http://www.nickelandnickel.com/wp-content/uploads/2015/04/MapsZoom-Quicksilver-2.jpg",
+      "http_status": 200,
+      "sha256": "7b0d864ffe03ce890f3e20a9a2277e95cb7322e2a8d0f344f77f766013148201",
+      "bytes": 91699
+    },
+    "branding-image": {
+      "url": "https://cdn.sanity.io/images/cncla7g4/production-shopify/6e28fbbaef1a978fee89e90f01f35af40565ad75-1320x881.png",
+      "http_status": 200,
+      "sha256": "e9ddd22635bf032a08af5be50b50e51098fea88d0fce251282659529e3ac20bd",
+      "bytes": 3050554
+    },
+    "quicksilver-parcel": {
+      "url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Napa_County_Public_Parcels/FeatureServer/1/query?where=ASMTWithDash%3D%27027-570-004-000%27&outFields=ASMTWithDash%2CFullSitusAddress1%2CAcres%2CLandUseDescription&returnGeometry=true&outSR=4326&f=geojson",
+      "http_status": 200,
+      "sha256": "c8b0dbde846497c18cffa91a2c71513f5c7a7f249073d8a517a70a7744b43174",
+      "bytes": 1360
+    },
+    "branding-parcel": {
+      "url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Napa_County_Public_Parcels/FeatureServer/1/query?where=ASMTWithDash%3D%27027-500-002-000%27&outFields=ASMTWithDash%2CFullSitusAddress1%2CAcres%2CLandUseDescription&returnGeometry=true&outSR=4326&f=geojson",
+      "http_status": 200,
+      "sha256": "0870a27106f74c87913010167c7c0bfca23cb324417cf8ac3bb43d55956c180b",
+      "bytes": 2168
+    },
+    "kistler-parcel": {
+      "url": "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN%3D%27051-200-012%27&outFields=APN%2CSitusFormatted1%2CLandSizeAcres&outSR=4326&f=geojson",
+      "http_status": 200,
+      "sha256": "097fad287d066a62e4112e3b32f58dcab3fd2ee394b64787a23faa001f5f2477",
+      "bytes": 1141
+    }
+  },
+  "prior_unmodified_catalog_sha256": "0c2e49d08637adfd81e9e9ebf8846108fb90af722146fea645e62b0e1bc8a4bb",
+  "prior_unmodified_geometry_sha256": "c48d21c1dce997c028d95b33a1c48e8fd5cb5b9a0f8ea702456295b47ae5cc0e",
+  "entries": [
+    {
+      "id": "named-starling-crossing-vineyard",
+      "name": "Starling Crossing Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "Grower and parcel are unknown. A 55.67-acre Merlot block from 1990 in central Oak Knoll should be identifiable from a grower's site, a COLA back label or a county permit, but none was found. Matching acreage alone is not allowed.",
+      "evidence_urls": [],
+      "contractor_remaining_issues": "Grower and parcel are unknown. A 55.67-acre Merlot block from 1990 in central Oak Knoll should be identifiable from a grower's site, a COLA back label or a county permit, but none was found. Matching acreage alone is not allowed.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-starling-crossing-vineyard/producer_cms_record.txt",
+          "sha256": "74c19dc7fa8a6f5bb4bf8d418f3dc06163f75e71b43f0544d132e7ac5c66e846"
+        }
+      ],
+      "needed_data_ko": "재배자명과 밭 이름을 함께 명시한 주소·APN·허가 또는 공식 블록 지도. 면적·품종만 일치하는 후보는 제외."
+    },
+    {
+      "id": "named-quicksilver-vineyard",
+      "name": "Quicksilver Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "contractor_status": "probable",
+      "decision": "accepted-estimated",
+      "finding": "Archived producer map explicitly labels Quicksilver. Its distinctive notched north edge and narrow southwest extension match the public Bella Oaks Lane parcel and agricultural pattern. The two-control stylized-map registration supports approximate site placement, not measured residual accuracy. Current producer description independently places the named 25-acre vineyard on Bella Oaks Lane. No direct name-to-APN document; the 31.1-acre parcel is larger than the named planting. Do not identify modern Bella Union winery as this vineyard.",
+      "evidence_urls": [
+        "http://web.archive.org/web/20150905084415im_/http://www.nickelandnickel.com/wp-content/uploads/2015/04/MapsZoom-Quicksilver-2.jpg",
+        "http://web.archive.org/web/20150905084415/http://www.nickelandnickel.com/wines-vineyards/single-vineyard-wines/2012-quicksilver-vineyard-cabernet-sauvignon/",
+        "https://farniente.com/vineyards?winery=Nickel+%26+Nickel",
+        "https://www.napawineproject.com/bella-union-winery/"
+      ],
+      "contractor_remaining_issues": "No document states the APN or address together with the name Quicksilver, so the result stays probable. The identification rests on a stylized producer map (two-point georeference) plus acreage and age consistency. The planted boundary may not be the whole parcel; the Del Bondio winery buildings occupy its east corner. A Bella Union or Far Niente document naming the 1315/1333 Bella Oaks Ln vineyard would upgrade this to confirmed.",
+      "registration": {
+        "id": "named-quicksilver-vineyard",
+        "name": "Quicksilver Vineyard",
+        "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Napa_County_Public_Parcels/FeatureServer/1/query?where=ASMTWithDash%3D%27027-570-004-000%27&outFields=ASMTWithDash%2CFullSitusAddress1%2CAcres%2CLandUseDescription&returnGeometry=true&outSR=4326&f=geojson",
+        "lonlat": [
+          -122.4172,
+          38.44657
+        ],
+        "uncertainty_m": 250,
+        "reference_sources": [
+          "https://web.archive.org/web/20150905084415im_/http://www.nickelandnickel.com/wp-content/uploads/2015/04/MapsZoom-Quicksilver-2.jpg",
+          "https://web.archive.org/web/20150905084415/http://www.nickelandnickel.com/wines-vineyards/single-vineyard-wines/2012-quicksilver-vineyard-cabernet-sauvignon/",
+          "https://farniente.com/vineyards?winery=Nickel+%26+Nickel",
+          "https://www.napawineproject.com/bella-union-winery/"
+        ],
+        "review": {
+          "method": "Archived producer map explicitly labels Quicksilver. Its distinctive notched north edge and narrow southwest extension match the public Bella Oaks Lane parcel and agricultural pattern. The two-control stylized-map registration supports approximate site placement, not measured residual accuracy. Current producer description independently places the named 25-acre vineyard on Bella Oaks Lane. No direct name-to-APN document; the 31.1-acre parcel is larger than the named planting. Do not identify modern Bella Union winery as this vineyard.",
+          "identity_confidence": "inferred-estimated-site",
+          "parcel_apn": [
+            "027570004000"
+          ],
+          "county_parcel_properties": {
+            "ASMTWithDash": "027-570-004-000",
+            "FullSitusAddress1": "1333 BELLA OAKS LN, NAPA CA  ",
+            "Acres": 31.1,
+            "LandUseDescription": "CONT VINE W/ WINERY W/1 RES"
+          },
+          "point_within_live_parcel": true,
+          "limitations": "Reviewed estimated representative point only, not surveyed GPS, exact source block, boundary or ownership. Indicative uncertainty is a conservative visual/site allowance, not measured RMSE or statistical confidence.",
+          "outsourced_review": "docs/us-vineyard-outsourced-review-2026-10-20.json"
+        }
+      },
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-quicksilver-vineyard/bella_oaks_ln_parcels.geojson",
+          "sha256": "90d248b33eb6c20bb358ab2d06bbfe3fcb74e500ff73756d2c70b8a2912af83b"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-quicksilver-vineyard/georeference_calc.txt",
+          "sha256": "2df7ab8fff81b5dfc859e73099352f758a60a30d06bd42a5c651849a20ef19e9"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-quicksilver-vineyard/napawineproject_bella_union_excerpt.txt",
+          "sha256": "a5a97537b5f772704fc68638dbdf77a936d26bc98ea6d578355a81335710b541"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-quicksilver-vineyard/parcel.geojson",
+          "sha256": "209c8f122b33cfd14cc54a71b950225d90245f7ce05033f9c15e18a32d332ff2"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-quicksilver-vineyard/producer_cms_record.txt",
+          "sha256": "fb42e469583be9866ef8b43d0397c8c310698be645ab42f105c449de16a6740c"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-quicksilver-vineyard/producer_estate_map_Map-Nickel-and-Nickel.jpg",
+          "sha256": "e61bd919341411202db6071602b572b2e807d773a0000b2d432a99623606c613"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-quicksilver-vineyard/producer_map_MapsZoom-Quicksilver-2_wayback20150905.jpg",
+          "sha256": "7b0d864ffe03ce890f3e20a9a2277e95cb7322e2a8d0f344f77f766013148201"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-quicksilver-vineyard/producer_map_crop_4x.jpg",
+          "sha256": "eaed1482ba616f97af79483c0a72a44052290564712cb3830145e8a26ef3d3b5"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-quicksilver-vineyard/usgs_imagery_area_overlay.jpg",
+          "sha256": "d12eb22e3a2a2ecb9c13bb9acd44a885ade23c8441d0b26195ba844987915b65"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-quicksilver-vineyard/usgs_imagery_parcel_ag_overlay.jpg",
+          "sha256": "02bd3a25797c66f61ba8b86915a3f8e4e4b8f1543fd66ad44d136b96b8559e98"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-quicksilver-vineyard/wayback_2012_quicksilver_page_excerpt.txt",
+          "sha256": "09b148ff3e415bb1fae35670b1fa2201b94ac38ec4fa38199acff0453c37e0ac"
+        }
+      ]
+    },
+    {
+      "id": "named-lattice-run",
+      "name": "Lattice Run",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "Search area: the vineyard parcels immediately north of Sleeping Lady (034170005000), around Mast Ranch Rd and Solano Ave. A 2-acre lattice- or divided-canopy block from 1998 has to be tied to a specific parcel by an owner record, Bettinelli or grower text, or a permit. Imagery alone is not enough. No coordinate is entered.",
+      "evidence_urls": [
+        "https://farniente.com/shop/wines/2023-nickel-and-nickel-state-ranch-cabernet-sauvignon-yountville?id=003-NCSSR2331W"
+      ],
+      "contractor_remaining_issues": "Search area: the vineyard parcels immediately north of Sleeping Lady (034170005000), around Mast Ranch Rd and Solano Ave. A 2-acre lattice- or divided-canopy block from 1998 has to be tied to a specific parcel by an owner record, Bettinelli or grower text, or a permit. Imagery alone is not enough. No coordinate is entered.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-lattice-run/bettinelli_mast.txt",
+          "sha256": "84d640a64de9cfe8d31850ac88317877ee5016ba077da70cac9e22edc8bc8783"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-lattice-run/bettinelli_mitchell.txt",
+          "sha256": "154558597e212179c6acb5ffd2128bc4f4e2c25dd529cd71b6185d927d9f98d0"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-lattice-run/bettinelli_sleeping-lady.txt",
+          "sha256": "ee34f03f69c022813337dc3de8fabcb57a784d787fac10b5074dd8467e9472ab"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-lattice-run/farniente_shop_state_ranch_page_lattice_run_text.txt",
+          "sha256": "c3c95f581c24a27743e6753c8f72f02423302bd90e34bfe5eb782097487152f0"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-lattice-run/producer_cms_record.txt",
+          "sha256": "27a5316e19c70b1e4dd5531719bba30928cabc90004d8b507464680b26b71880"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-lattice-run/producer_gallery_Vineyards_LatticeRun-1.jpg",
+          "sha256": "edb6312aa79cac9f9fd4397fb880d533f2a2de18a7421de86e72eee38d055f8f"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-lattice-run/producer_gallery_Vineyards_LatticeRun-3.jpg",
+          "sha256": "fc7c0701cc3b2c4132555e7140da46ef8faffd7d74b32fb00b7082830391bf3e"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-lattice-run/sleeping_lady_parcel_034170005000.geojson",
+          "sha256": "7af336d9fb3fd9097e82da01faa39c7fa5f05244899373f36dff1e349e17ee16"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-lattice-run/usgs_imagery_sleeping_lady_area.jpg",
+          "sha256": "464c5f914995a84d583b56ceb06485e96ac925f5e5b056eca99e33d10ae810b1"
+        }
+      ],
+      "needed_data_ko": "Sleeping Lady 북쪽 후보를 특정하는 재배자 문서나 이름 붙은 2에이커 블록 지도. 인접성·식재 형태만으로 결정하지 않음."
+    },
+    {
+      "id": "named-branding-iron-vineyard",
+      "name": "Branding Iron Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "contractor_status": "probable",
+      "decision": "accepted-estimated",
+      "finding": "Official named vineyard image is byte-identical on live re-fetch. Creek bends, northwest stub, house/oak grove, northeast road/farm compound and northern rectangular reservoir match the USGS scene and county parcel shape. Accept representative site location only. The producer's 8.5-acre source block within the 26.92-acre parcel is unresolved; no cadastral boundary imported.",
+      "evidence_urls": [
+        "https://farniente.com/vineyards?winery=Nickel+%26+Nickel",
+        "https://cdn.sanity.io/images/cncla7g4/production-shopify/6e28fbbaef1a978fee89e90f01f35af40565ad75-1320x881.png"
+      ],
+      "contractor_remaining_issues": "Visual match only. No source names the APN, the Dwyer Rd address and Branding Iron together. The 8.5 ac vineyard is a subset of the 26.92 ac parcel outline, and the dashed section(s) were not identified. The parcel situs address is for the parcel, not a winery or tasting room.",
+      "registration": {
+        "id": "named-branding-iron-vineyard",
+        "name": "Branding Iron Vineyard",
+        "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Napa_County_Public_Parcels/FeatureServer/1/query?where=ASMTWithDash%3D%27027-500-002-000%27&outFields=ASMTWithDash%2CFullSitusAddress1%2CAcres%2CLandUseDescription&returnGeometry=true&outSR=4326&f=geojson",
+        "lonlat": [
+          -122.394431,
+          38.416918
+        ],
+        "uncertainty_m": 300,
+        "reference_sources": [
+          "https://farniente.com/vineyards?winery=Nickel+%26+Nickel",
+          "https://cdn.sanity.io/images/cncla7g4/production-shopify/6e28fbbaef1a978fee89e90f01f35af40565ad75-1320x881.png"
+        ],
+        "review": {
+          "method": "Official named vineyard image is byte-identical on live re-fetch. Creek bends, northwest stub, house/oak grove, northeast road/farm compound and northern rectangular reservoir match the USGS scene and county parcel shape. Accept representative site location only. The producer's 8.5-acre source block within the 26.92-acre parcel is unresolved; no cadastral boundary imported.",
+          "identity_confidence": "inferred-estimated-site",
+          "parcel_apn": [
+            "027500002000"
+          ],
+          "county_parcel_properties": {
+            "ASMTWithDash": "027-500-002-000",
+            "FullSitusAddress1": "1327 DWYER RD, NAPA CA ",
+            "Acres": 26.92,
+            "LandUseDescription": "CONTRACT VINEYARD W/2 SFRS"
+          },
+          "point_within_live_parcel": true,
+          "limitations": "Reviewed estimated representative point only, not surveyed GPS, exact source block, boundary or ownership. Indicative uncertainty is a conservative visual/site allowance, not measured RMSE or statistical confidence.",
+          "outsourced_review": "docs/us-vineyard-outsourced-review-2026-10-20.json"
+        }
+      },
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-branding-iron-vineyard/farniente_blog_oakville.txt",
+          "sha256": "ea8f364d787b685ac1b6ecc54e180f7ca793bb8faccdbf339e73d1ddea38574d"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-branding-iron-vineyard/imagery_match_notes.txt",
+          "sha256": "80ca95599ddd137c1e146e393562c31504aa0494e7c9eafd1e329ece6c443e7d"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-branding-iron-vineyard/napa_parcels_bbox_query.json",
+          "sha256": "57a9fed6dbaff4e77be0d2eabdb3b4ecff75685c342d45b80c5bca07a5540342"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-branding-iron-vineyard/parcel.geojson",
+          "sha256": "eaec47e84ee92f1d4e82635a86bfb0f0fa5b39873a9884912f341315bd9a30ad"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-branding-iron-vineyard/producer_aerial_outline_Vineyards_BrandingIron-1.png",
+          "sha256": "e9ddd22635bf032a08af5be50b50e51098fea88d0fce251282659529e3ac20bd"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-branding-iron-vineyard/producer_vineyard_record.json",
+          "sha256": "f8f49e546476d774a0015f0463339e953710728e1b4795da490279846155f959"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-branding-iron-vineyard/usgs_imagery_-122.3985_38.4125_-122.3885_38.4225.jpg",
+          "sha256": "032a1254aca98bfd463b7f957f735c5958ee6ca86e2672ee1f6db94beb74782c"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-branding-iron-vineyard/usgs_imagery_wide_-122.404_38.411_-122.388_38.427.jpg",
+          "sha256": "3cd81d17c0c3cf95579848a2902328bb8d729cce83b7fa81f0606b730f80da5f"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-branding-iron-vineyard/usgs_parcel_027500002000_overlay.jpg",
+          "sha256": "2c4422b709e14007d53bbdc5253e9df45bf5a0e264110f3cb13019d922239f63"
+        }
+      ]
+    },
+    {
+      "id": "named-hawk-s-cradle",
+      "name": "Hawk's Cradle",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "Next leads: CCOF organic operation records for Howell Mountain sellers of ~5.5 ac clone 337 planted 2000-2001, Dunn Vineyards' current or former contract growers, and TTB COLA labels (expected to give only the name and AVA). Do not map Dunn's own parcels or Beatty Ranch without a document that names Hawk's Cradle.",
+      "evidence_urls": [
+        "https://farniente.com/vineyards",
+        "https://www.decanter.com/wine-reviews/usa/california/nickel-nickel-hawks-cradle-vineyard-cabernet-sauvignon-97357/"
+      ],
+      "contractor_remaining_issues": "Next leads: CCOF organic operation records for Howell Mountain sellers of ~5.5 ac clone 337 planted 2000-2001, Dunn Vineyards' current or former contract growers, and TTB COLA labels (expected to give only the name and AVA). Do not map Dunn's own parcels or Beatty Ranch without a document that names Hawk's Cradle.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-hawk-s-cradle/decanter_review.txt",
+          "sha256": "2b93d3e684a5190ca4986e61b8f50d73d35a7b79d71209e15952923ee2d2868d"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-hawk-s-cradle/producer_record.txt",
+          "sha256": "f7e332d5119054d0d8dc45788c3818faf0cffb2b21ea5b404a1a29ed700a773f"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-hawk-s-cradle/rejected_ecp_P06-01441.geojson",
+          "sha256": "6e9449c3b4bf2fb95b16bf247316c899b6b7daf1e066ebcee60e5fa59d750277"
+        }
+      ],
+      "needed_data_ko": "Hawk’s Cradle 이름과 재배자·필지를 연결하는 유기농 인증·계약재배·허가 자료. Dunn/Beatty 필지로 임의 대체 금지."
+    },
+    {
+      "id": "named-pellet-ranch",
+      "name": "Pellet Ranch",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "Probably the same vineyard as Pellet Estate's Pellet Vineyard® (shared trademark name, image filename, matching replant year, clones and acreage), but this is not stated outright. The vineyard parcel/APN was not found. Next steps: the Pellet Estate COLA or USPTO 'Pellet Vineyard' filing, a Krill property record, or a match of the white farmhouse plus windmill along Sulphur Springs Ave against parcel data.",
+      "evidence_urls": [
+        "https://farniente.com/shop/wines/2023-nickel-and-nickel-pellet-vineyard-cabernet-sauvignon-st-helena?id=003-NCSPR2312C",
+        "http://pelletestate.com/our-story/vineyards",
+        "https://robbreport.winesavage.com/producer-spotlight-pellet-estate/"
+      ],
+      "contractor_remaining_issues": "Probably the same vineyard as Pellet Estate's Pellet Vineyard® (shared trademark name, image filename, matching replant year, clones and acreage), but this is not stated outright. The vineyard parcel/APN was not found. Next steps: the Pellet Estate COLA or USPTO 'Pellet Vineyard' filing, a Krill property record, or a match of the white farmhouse plus windmill along Sulphur Springs Ave against parcel data.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-pellet-ranch/nwp_pellet.txt",
+          "sha256": "5cceb4ba7114c3f617cc731b2f329a66281ee2b20c2cc87d823f9b8ee397aaae"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-pellet-ranch/pellet_2017.pdf.txt",
+          "sha256": "3b229dec079988e7172ec0dbc0a346db1b732cb1a4368ef4506fc458d29f73f3"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-pellet-ranch/pelletestate_vineyards.html",
+          "sha256": "4d63004db2676d4a90d093b7c6c4b6f1a70c78f4a392d05bed50a8a09cef1b5d"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-pellet-ranch/producer_photo_Pellet-Estate-Vineyard-2.jpg",
+          "sha256": "59eb1b38408c7faa2e0188bb860000b828d5e61b8af85c09422bef098bfb4236"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-pellet-ranch/producer_photo_pellet_vineyard_03-5.jpg",
+          "sha256": "7b05b5d96a778e836ebade771514c19a3233a8a4fec5428c6f5df3d05a5eee4c"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-pellet-ranch/producer_vineyard_record.json",
+          "sha256": "ed7fdeec74092270dbbbdd206d7a4a2f02762335fe6f68eecba4108fdd0ce975"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-pellet-ranch/usgs_sw_st_helena.jpg",
+          "sha256": "30a532161a1311d6200f683ae60bac94fb38f85913709ec7b03d4524d6f50d8e"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-pellet-ranch/ws_pellet.html.txt",
+          "sha256": "64cc2cc9c2115880a2ef45b57e0df245ef00924656cfeb2c1ec0bd52395f2744"
+        }
+      ],
+      "needed_data_ko": "Pellet Estate/Pellet Vineyard와의 동일성 근거 및 해당 밭 APN·주소. 사진 파일명과 재식재 연도 일치만으로 확정하지 않음."
+    },
+    {
+      "id": "named-fog-break-vineyard",
+      "name": "Fog Break Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "'Southeast of Stagecoach' plus ~1,800 ft, mixed 1998/2007/2019 plantings and 101-14/110R rootstock narrows the search area but does not pick out one parcel. Many ECP blocks border Stagecoach, so an area-and-elevation match would be guesswork. A grower name is needed (from a CEQA/ECP owner, a sale, or the grower's own site).",
+      "evidence_urls": [
+        "https://farniente.com/vineyards",
+        "https://farniente.com/news-and-scores/reviews/2023-nickel-and-nickel-fog-break-vineyard-cabernet-sauvignon-atlas-peak"
+      ],
+      "contractor_remaining_issues": "'Southeast of Stagecoach' plus ~1,800 ft, mixed 1998/2007/2019 plantings and 101-14/110R rootstock narrows the search area but does not pick out one parcel. Many ECP blocks border Stagecoach, so an area-and-elevation match would be guesswork. A grower name is needed (from a CEQA/ECP owner, a sale, or the grower's own site).",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-fog-break-vineyard/producer_record.txt",
+          "sha256": "2e6e4cbe25676824d50a00d5df6b4e620ea5bbd2e154d0d60033f7d5a1276a44"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-fog-break-vineyard/review_2022.txt",
+          "sha256": "4668aabecf55ab308bc0469318be2d56fe48fdfaa6e5e54b31ba81032279f471"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-fog-break-vineyard/review_2023.txt",
+          "sha256": "cc075b84ec84cee9aa9bbdbc4266168fb5342042bae99b590406e7502b2619fd"
+        }
+      ],
+      "needed_data_ko": "실제 재배자명 및 그 이름이 연결된 CEQA/ECP·필지 자료. Stagecoach 남동쪽·고도만으로 위치 선정 금지."
+    },
+    {
+      "id": "named-element-28",
+      "name": "Element 28",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "contractor_status": "confirmed",
+      "decision": "accepted-estimated",
+      "finding": "Demeter vineyard certification identifies Element 28 at 1730 Conn Valley Road. Live county parcel resolves that address to APN025-380-012-000. Live state CEQA record identifies Nickel Vineyard P07-00662-ECPA on the same APN, 13.5 net acres in eight blocks; live county ECP query returns eight permitted block polygons. Producer's Lake Hennessey setting, 2009 planting and 13.82 acres corroborate. Point is within the parcel but between permit blocks: it represents the block group, NOT a point certified inside planted rows. Permit polygons are not current planting or ownership boundaries; no polygon imported.",
+      "evidence_urls": [
+        "http://demeter-usa.org/wp-content/uploads/2025/11/Biodynamic-Vineyard-and-Winery-List-Nov-2025.pdf",
+        "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Napa_County_Public_Parcels/FeatureServer/1/query?where=ASMTWithDash%3D%27025-380-012-000%27",
+        "https://ceqanet.lci.ca.gov/2008052072",
+        "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Erosion_Control_Plans_public/FeatureServer/0/query?where=PermitNum%3D%27P07-00662%27",
+        "https://farniente.com/vineyards"
+      ],
+      "contractor_remaining_issues": "The parcel polygon is a cadastral boundary (77.9 ac); it is neither the planted boundary nor an ownership statement for the vines. The ECP polygons are permitted 2008 blocks and may differ from the current planting (e.g. the 2024 replant). The producer's 'western exposure' was not checked against terrain.",
+      "registration": {
+        "id": "named-element-28",
+        "name": "Element 28",
+        "source_url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Napa_County_Public_Parcels/FeatureServer/1/query?f=geojson&outFields=ASMTWithDash%2CFullSitusAddress1%2CAcres%2CLandUseDescription%2CCurrentDocumentNumber&returnGeometry=true&where=ASMTWithDash%3D%27025-380-012-000%27&outSR=4326",
+        "lonlat": [
+          -122.3862,
+          38.50599
+        ],
+        "uncertainty_m": 400,
+        "reference_sources": [
+          "https://demeter-usa.org/wp-content/uploads/2025/11/Biodynamic-Vineyard-and-Winery-List-Nov-2025.pdf",
+          "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Napa_County_Public_Parcels/FeatureServer/1/query?where=ASMTWithDash%3D%27025-380-012-000%27",
+          "https://ceqanet.lci.ca.gov/2008052072",
+          "https://services1.arcgis.com/Ko5rxt00spOfjMqj/ArcGIS/rest/services/Erosion_Control_Plans_public/FeatureServer/0/query?where=PermitNum%3D%27P07-00662%27",
+          "https://farniente.com/vineyards"
+        ],
+        "review": {
+          "method": "Demeter vineyard certification identifies Element 28 at 1730 Conn Valley Road. Live county parcel resolves that address to APN025-380-012-000. Live state CEQA record identifies Nickel Vineyard P07-00662-ECPA on the same APN, 13.5 net acres in eight blocks; live county ECP query returns eight permitted block polygons. Producer's Lake Hennessey setting, 2009 planting and 13.82 acres corroborate. Point is within the parcel but between permit blocks: it represents the block group, NOT a point certified inside planted rows. Permit polygons are not current planting or ownership boundaries; no polygon imported.",
+          "identity_confidence": "corroborated-estimated-site",
+          "parcel_apn": [
+            "025-380-012-000"
+          ],
+          "county_parcel_properties": {
+            "ASMTWithDash": "025-380-012-000",
+            "FullSitusAddress1": "1730 CONN VALLEY RD, ST HELENA CA ",
+            "Acres": 77.9,
+            "LandUseDescription": "VINEYARD > 5 AC W/1 RES",
+            "CurrentDocumentNumber": "2007-0004426"
+          },
+          "point_within_live_parcel": true,
+          "limitations": "Reviewed estimated representative point only, not surveyed GPS, exact source block, boundary or ownership. Indicative uncertainty is a conservative visual/site allowance, not measured RMSE or statistical confidence.",
+          "outsourced_review": "docs/us-vineyard-outsourced-review-2026-10-20.json"
+        }
+      },
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/Agriculture_Public_envelope.geojson",
+          "sha256": "9e677b0cb8f403dfbe444c285d25cd1eabb7057bf076293e6753891bfb94a588"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/Agriculture_Public_envelope_url.txt",
+          "sha256": "17d595e18c2b82a6ccf539ab71f1943dd625f74dc6e29ad37bf59baa25b6b70a"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/Erosion_Control_Plans_public_envelope.geojson",
+          "sha256": "ab1287ccd2c0499d8ffc5221b58083e558305ed308f6a292170ff43fe5a6c683"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/Erosion_Control_Plans_public_envelope_url.txt",
+          "sha256": "c787ead62c832a9d576396cc9551edc80f661ae1bbdcb279faeedb7027c91847"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/ceqa_2008052072_MND.txt",
+          "sha256": "a92634172c07276d5f903a3986e490088c6ed4af8e8b018b92feae3d8af6b2e8"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/ceqa_2008052072_NOD.txt",
+          "sha256": "2a415b90e88aef7b2f6e33d7425ba4f0a732f79cdfa3d6a452642d1609961650"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/demeter_biodynamic_list_nov2025.pdf",
+          "sha256": "f19e9ea6f9e4975c6b98bc7280a55885b6c49dc870fb1969b95c0da7f3645376"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/demeter_excerpt.txt",
+          "sha256": "1dd62e0c4a47289da195cb6339e79226b73ee547446f1b5e7ceb2401ae137b65"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/ecp_P07-00662.geojson",
+          "sha256": "7b7564242aa4a97788930fba1b014031adcc6e435a0bfd47838ae6a146dc7bbb"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/ecp_P07-00662_url.txt",
+          "sha256": "3e94e912063663c4718189a44c0bea7642e95f700624fdd571236dd3dc53d5c1"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/parcel.geojson",
+          "sha256": "44f54d3fee418e663298b9afee42506c7ad93bd66ee01269962d649ca49cee0f"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/parcel_query_url.txt",
+          "sha256": "2fd1a8c954928a810350772f1efab0d8dde87ad79175aaa4ebd3b27e3663e711"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/producer_record.txt",
+          "sha256": "3673a6c9275bf068c97488ed7b81d1850a94293f4c2ad7421a30d22f0a32bc9d"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/usgs_context_lake_hennessey.jpg",
+          "sha256": "7b8d8857dd300203ad42ab74d39437e0bf95026aaa291393611d7b379f4d8927"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/usgs_context_url.txt",
+          "sha256": "8bd5817207a54fc6f4ce0de9953220f9af31bd75ec2ca2e6c5f5b984fc02dbef"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/usgs_imagery.jpg",
+          "sha256": "a0457153d723cee0bdc7f1191bf3ad93796f83dc441eaa2f523eb6fe6398dae3"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-element-28/usgs_imagery_url.txt",
+          "sha256": "5de269e75353f4b16d8e684ff6fd12c348561b0407fbad993ce919015ddf6ac5"
+        }
+      ]
+    },
+    {
+      "id": "named-vaca-vista-vineyard",
+      "name": "Vaca Vista Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "The western Oak Knoll alluvial-fan description and the soil names narrow the area but do not identify a parcel. The acreage/planting conflict (30 ac 1989/2003 vs 8 ac 2009) suggests the source block or its description changed. A grower name, a COLA back label or an archived MapsZoom-VacaVista image is needed.",
+      "evidence_urls": [],
+      "contractor_remaining_issues": "The western Oak Knoll alluvial-fan description and the soil names narrow the area but do not identify a parcel. The acreage/planting conflict (30 ac 1989/2003 vs 8 ac 2009) suggests the source block or its description changed. A grower name, a COLA back label or an archived MapsZoom-VacaVista image is needed.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-vaca-vista-vineyard/producer_cms_record.txt",
+          "sha256": "654984c6ba2e8e24d712d50d2a6c4927dfea49737dfc2a35b16592e21f30e7f4"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-vaca-vista-vineyard/tech_note_2017_NNW-WN-CS-2017-Vaca-Vista.txt",
+          "sha256": "b1a2a31886aa46ce02dfa30a20ad47906eb50a32e48611648aca9ac9433b7bcb"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-vaca-vista-vineyard/tech_note_2023_NN_WN_CS_2023_VacaVista.txt",
+          "sha256": "067067076bb6790dfa6a1be41ff1c056f4944bd4d169accc54971d6ac168cd45"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-vaca-vista-vineyard/wayback_2017_vaca_vista_vineyard_notes.txt",
+          "sha256": "c57760e33980fc34cc0a9ab467f3c2ceec70fde1b695cfd1f94359f8ef410a2a"
+        }
+      ],
+      "needed_data_ko": "재배자·필지 문서 또는 이름 붙은 과거 지도. 30에이커/8에이커와 식재 연도 차이가 블록 변경인지 해명."
+    },
+    {
+      "id": "named-air-show-vineyard",
+      "name": "Air Show Vineyard",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "Need a source with the parcel or address (permit, sale record, grower map) or a producer image with an outline. The acreage conflict (5.5 ac vs 18 ac) is unresolved.",
+      "evidence_urls": [
+        "https://farniente.com/blog/the-dirt-on-nickel-and-nickel-top-oakville-cabernets"
+      ],
+      "contractor_remaining_issues": "Need a source with the parcel or address (permit, sale record, grower map) or a producer image with an outline. The acreage conflict (5.5 ac vs 18 ac) is unresolved.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-air-show-vineyard/farniente_blog_oakville.txt",
+          "sha256": "ea8f364d787b685ac1b6ecc54e180f7ca793bb8faccdbf339e73d1ddea38574d"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-air-show-vineyard/producer_photo_Vineyards_Airshow-1.png",
+          "sha256": "a71652ab37a32257f03212aa57a9d198f59c57cb3b2c0ddcfc7f5e9ba82a5b88"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-air-show-vineyard/producer_vineyard_record.json",
+          "sha256": "f67fb3f49e629399f0ebda90d3550b7c4deee8af2338206e9110313e29575808"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-air-show-vineyard/usgs_oakville_cross_e.jpg",
+          "sha256": "8190015432569a911f5fbb9ae305fa354018b0addd6f3e671ca22bca5b6152ae"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-air-show-vineyard/usgs_oakville_cross_w.jpg",
+          "sha256": "0b9fa8a6c44de9f3ca776b41d3cd5cd9ec27c21b70f1315a0071cc9e76e4d26c"
+        }
+      ],
+      "needed_data_ko": "이름과 필지·주소를 연결하는 허가·매매·재배자 지도. 5.5/18에이커 차이 해명."
+    },
+    {
+      "id": "named-north-rancho",
+      "name": "North Rancho",
+      "region": "napa",
+      "producer": "Nickel & Nickel",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "The farm-level location is not established (the land grant is not named; Rancho Caymus is an inference, not stated). Not enough even for an 'aggregate' point. Need the farm name, owner, or a grower or permit document.",
+      "evidence_urls": [
+        "https://farniente.com/vineyards?winery=Nickel+%26+Nickel"
+      ],
+      "contractor_remaining_issues": "The farm-level location is not established (the land grant is not named; Rancho Caymus is an inference, not stated). Not enough even for an 'aggregate' point. Need the farm name, owner, or a grower or permit document.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-north-rancho/producer_photo_North_Rancho_FNWE.jpg",
+          "sha256": "02d8f2206127ea3102a9e424350621a576527c833f7bdc84726e1637ef3f391f"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-north-rancho/producer_vineyard_record.json",
+          "sha256": "d2fd373da21f83cbc656799960deac3d3ce11e0c4c0e0d2d4cd7fa4022aa7876"
+        }
+      ],
+      "needed_data_ko": "농장명·재배자·소유자 및 실제 공급 블록. 추정 토지 양도 구역이나 300에이커 전체의 중심점은 불가."
+    },
+    {
+      "id": "named-cix",
+      "name": "CIX",
+      "region": "sonoma",
+      "producer": "Aubert",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "Needs one of these: a parcel, address, permit or map that names CIX; Lauren's location first, then the parcel immediately west of it plus imagery; or a 'parcel 109' subdivision/record-of-survey map. Two problems also need resolving. Producer text says CIX shares its eastern fence with Lauren, yet Park Avenue is described as 'nestled between' Lauren and CIX. Planting year is given as 2007 by Wine Advocate and 2008 by Jeb Dunnuck.",
+      "evidence_urls": [
+        "https://www.aubertwines.com/vineyards/cix/",
+        "https://www.aubertwines.com/reviews/521/",
+        "https://www.aubertwines.com/reviews/june-2018-jeb-dunnuck/"
+      ],
+      "contractor_remaining_issues": "Needs one of these: a parcel, address, permit or map that names CIX; Lauren's location first, then the parcel immediately west of it plus imagery; or a 'parcel 109' subdivision/record-of-survey map. Two problems also need resolving. Producer text says CIX shares its eastern fence with Lauren, yet Park Avenue is described as 'nestled between' Lauren and CIX. Planting year is given as 2007 by Wine Advocate and 2008 by Jeb Dunnuck.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-cix/aubert_cix.txt",
+          "sha256": "06df3a6554c5a5df99c42eab940c11e2693de8b50e98aba687bf1e2878a2b72a"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-cix/gis_apn_109_search.json",
+          "sha256": "5e9bd4d3d270218aa1b0fc47bb4df526a692285e1fa21396c95e36765416439f"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-cix/jeb_dunnuck_2018.txt",
+          "sha256": "f43ffbb7ba94ca16b24aa686fff9b8873ca4fec3651fe2c284da92872ba5fc6f"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-cix/wine_advocate_2013.txt",
+          "sha256": "76a76b18b9d2010f4b8ce2cab67fa220f458bcc6fe102f9b35bf7e8a3f6279a0"
+        }
+      ],
+      "needed_data_ko": "CIX 명시 APN·주소·공식 지도 또는 parcel109 측량도. Lauren/CIX/Park Avenue의 동서·사이 관계 충돌 해명."
+    },
+    {
+      "id": "named-lauren",
+      "name": "Lauren",
+      "region": "sonoma",
+      "producer": "Aubert",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "Sources disagree on acreage (7 vs 8) and purchase year (2000 vs 2001). Lauren must be matched to a parcel by owner, address or permit, for example Sonoma County Recorder grant deeds to Aubert in 2000/2001 or an Ag Commissioner VESCO/planting permit. Imagery and acreage alone cannot separate it from the many former-orchard vineyard parcels in the Vine Hill / Templeman / Hwy 116 area.",
+      "evidence_urls": [
+        "https://www.aubertwines.com/vineyards/lauren/",
+        "https://top100.winespectator.com/2018/article/mark-auberts-ambition/",
+        "https://www.princeofpinot.com/media/pinotfile/08_09.pdf",
+        "https://princeofpinot.com/article/304/index.html"
+      ],
+      "contractor_remaining_issues": "Sources disagree on acreage (7 vs 8) and purchase year (2000 vs 2001). Lauren must be matched to a parcel by owner, address or permit, for example Sonoma County Recorder grant deeds to Aubert in 2000/2001 or an Ag Commissioner VESCO/planting permit. Imagery and acreage alone cannot separate it from the many former-orchard vineyard parcels in the Vine Hill / Templeman / Hwy 116 area.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-lauren/aubert_lauren.txt",
+          "sha256": "6bb46e1bfa9cd01bcf243d54bbb6bd6f43e370b60a0924143de667625c2a2603"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-lauren/gis_templeman_road_parcels.geojson",
+          "sha256": "75b6f845802aedced74ae6987c280ec90af78497e526c44dc33888cc267cec2a"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-lauren/prince_of_pinot_2007.txt",
+          "sha256": "2dd2f281ca63d3ecf51f906e8dc53163e917e9b5bbd0d4d8325cb5c11f2c2441"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-lauren/prince_of_pinot_2009.txt",
+          "sha256": "3c190ae715523bdb444c3db352fded43a9380f09d9b0c43b78827943dca29424"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-lauren/wine_spectator_2018.txt",
+          "sha256": "031fe8cbc116ef27e7c823b0fd38a9f113ac33ff1075d9a597ac30efdf4823b0"
+        }
+      ],
+      "needed_data_ko": "2000/2001년 Aubert 취득 기록·식재 허가 등 Lauren과 특정 필지의 연결. 7/8에이커 차이는 보조 검토."
+    },
+    {
+      "id": "named-park-avenue",
+      "name": "Park Avenue",
+      "region": "sonoma",
+      "producer": "Aubert",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "The Chardonnay site cannot be placed until Lauren and CIX are. Who sold or bought the 12-acre parcel in 2013 (Recorder) would identify it. The Pinot description ('Sebastopol Hills', 'in Sebastopol') may refer to the same parcel, since Forestville/Sebastopol postal areas overlap here, or to a second acquisition. Keep the two sub-locations separate until that is resolved.",
+      "evidence_urls": [
+        "https://www.aubertwines.com/wines/park-avenue/",
+        "https://www.aubertwines.com/wines/park-avenue-2/",
+        "https://www.aubertwines.com/vineyards/parkavenue/",
+        "https://thewineindependent.com/articles/aubert-2023s-playing-it-cool/"
+      ],
+      "contractor_remaining_issues": "The Chardonnay site cannot be placed until Lauren and CIX are. Who sold or bought the 12-acre parcel in 2013 (Recorder) would identify it. The Pinot description ('Sebastopol Hills', 'in Sebastopol') may refer to the same parcel, since Forestville/Sebastopol postal areas overlap here, or to a second acquisition. Keep the two sub-locations separate until that is resolved.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-park-avenue/aubert_park_avenue_chardonnay.txt",
+          "sha256": "1ad144e10d80e11afe060ad13d559d6d9ad6891fdc4aac522d0b620954535548"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-park-avenue/aubert_park_avenue_pinot.txt",
+          "sha256": "c9471cb2ed89f0785eba5d17b207785795fe9fc956e3dad5076053d3b1414d48"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-park-avenue/aubert_park_avenue_vineyard.txt",
+          "sha256": "55a81d259fe8dfa48d791bcd593e4249f5911bbf48ab4021dd617a4dc4604449"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-park-avenue/wine_independent_2024.txt",
+          "sha256": "dbb146c39e00bdb54c070efdcb80c887b154bddf6294e6d94a62fa009581f277"
+        }
+      ],
+      "needed_data_ko": "2013년 12에이커 취득 필지와 Park Avenue 이름의 연결. Chardonnay/Pinot 설명이 같은 부지인지 별개인지 확인."
+    },
+    {
+      "id": "named-uv",
+      "name": "UV",
+      "region": "sonoma",
+      "producer": "Aubert",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "Sources conflict on ownership. Prince of Pinot (2007) says 'leased by Mark Aubert and ... Valdez', WineSaint says the Valdez family owns it, and the Bassins retail note says 'Aubert-owned UV vineyard'. Also, 'Laguna Road' (Wine Advocate) and 'juxtaposed to Lauren and Reuling' (Aubert, 2007) are about 1.5-2 km apart if Reuling is on Templeman Rd. Either Lauren is nearer Laguna Rd, or 'juxtaposed' is loose. A Valdez-named record (deed, permit, water-right report, Vineyard Order enrolment) on a Laguna Road APN is still needed.",
+      "evidence_urls": [
+        "https://www.aubertwines.com/vineyards/",
+        "https://www.katsuda.com/c/cont02/usa01/usa0101/usa010117/usa01011702/2402-1-051-s",
+        "https://moduswines.com/uv-laguna/",
+        "https://princeofpinot.com/article/304/index.html",
+        "https://tamberbey.com/vineyards/uv/"
+      ],
+      "contractor_remaining_issues": "Sources conflict on ownership. Prince of Pinot (2007) says 'leased by Mark Aubert and ... Valdez', WineSaint says the Valdez family owns it, and the Bassins retail note says 'Aubert-owned UV vineyard'. Also, 'Laguna Road' (Wine Advocate) and 'juxtaposed to Lauren and Reuling' (Aubert, 2007) are about 1.5-2 km apart if Reuling is on Templeman Rd. Either Lauren is nearer Laguna Rd, or 'juxtaposed' is loose. A Valdez-named record (deed, permit, water-right report, Vineyard Order enrolment) on a Laguna Road APN is still needed.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-uv/aubert_uv.txt",
+          "sha256": "2e270d5cea8bc8b843a23f8506dbf0297ca21dc3fda1aecdd847b8f075e8b825"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-uv/gis_laguna_road_parcels.geojson",
+          "sha256": "73fcf84f704dd7856af058681f2840c33a7c81e77333a17b395dbd9606e30103"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-uv/modus_uv_laguna.txt",
+          "sha256": "e350ec291ba3735caa0d24920237daf51c40ea91437536ec43bec8a90afc54c0"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-uv/prince_of_pinot_2007.txt",
+          "sha256": "17d091f9c4f96b60357867233877e314ea9573e3be86caaf81270b75d75e091a"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-uv/tamber_bey_uv.txt",
+          "sha256": "b84be92cf91af6d2064aae64c9f0999498c2ce0e35cefe1245422b940500fb67"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-uv/wine_advocate_2021_uv_via_katsuda.txt",
+          "sha256": "e521ba75e33fa9b93eb4a1317f62dccf9e89cc5107119a410bc2bf7ac806ba24"
+        }
+      ],
+      "needed_data_ko": "UV 이름과 Laguna Road의 실제 필지를 연결하는 Valdez 문서·허가·수자원 등록. Lauren/Reuling 인접 설명 및 소유/임차 차이 확인."
+    },
+    {
+      "id": "named-uv-sl",
+      "name": "UV-SL",
+      "region": "sonoma",
+      "producer": "Aubert",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "To identify the parcel, find the 2012 grant deed from the bankrupt owner to Ulises Valdez (Sonoma Recorder / bankruptcy docket), a Valdez Family winery or VESCO permit naming an APN, or the North Coast Vineyard Order enrolment. Do not merge with Silver Eagle or UV Lucky Well without explicit evidence. Note that Wine Spectator says '7 miles from the Pacific' and the producer says 'six miles'.",
+      "evidence_urls": [
+        "https://www.aubertwines.com/vineyards/uv-sl/",
+        "https://top100.winespectator.com/2018/article/mark-auberts-ambition/",
+        "https://www.winespectator.com/articles/wine-tip-the-true-california-sonoma-coast"
+      ],
+      "contractor_remaining_issues": "To identify the parcel, find the 2012 grant deed from the bankrupt owner to Ulises Valdez (Sonoma Recorder / bankruptcy docket), a Valdez Family winery or VESCO permit naming an APN, or the North Coast Vineyard Order enrolment. Do not merge with Silver Eagle or UV Lucky Well without explicit evidence. Note that Wine Spectator says '7 miles from the Pacific' and the producer says 'six miles'.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-uv-sl/aubert_uv_sl.txt",
+          "sha256": "84ef1efc0f8af6681ce7cc6afaa7a5b3a8dd5853d7f3b74cea1e05d0da92ee9a"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-uv-sl/bwise_silver_eagle_context.txt",
+          "sha256": "25e1378c749f650c0984a740e3a616dcdb52471a75b89c080136536ad1ebfa22"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-uv-sl/ceqa_NOE_ACO24-0068_6005_Stoetz.pdf",
+          "sha256": "a75798082196b02914bc6f472fcf58524221e23b395e02b1a5c88d80a9db32a7"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-uv-sl/gis_stoetz_lane_parcels.geojson",
+          "sha256": "39daebfa5b3a475883e992c8d53a6d23f2467e0ff932723e329179d2049280ee"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-uv-sl/senses_silver_eagle_context.txt",
+          "sha256": "ca061520da3de6533d29872b46383d9369647e7dd9718068b4bea4aeb3efc5b4"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-uv-sl/wine_spectator_2018.txt",
+          "sha256": "079040c4976e7b0f39efb8aa706b9516343b2eaeb0fd21a01fe19b91b06a7e6e"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-uv-sl/wine_spectator_true_sonoma_coast.txt",
+          "sha256": "9e943aecf3e5b45be91262fea28897c7e4252ad21ea3c3557e515a899bfb8e4e"
+        }
+      ],
+      "needed_data_ko": "2012년 Valdez 취득 문서·허가·명시 APN. Silver Eagle·UV·Lucky Well과 같은 밭이라고 임의 통합하지 않음."
+    },
+    {
+      "id": "named-dutton-ranch",
+      "name": "Dutton Ranch",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "contractor_status": "aggregate",
+      "decision": "aggregate-no-point",
+      "finding": "Canonical JSON is aggregate with null coordinates, but point GeoJSON exports a probable headquarters-parcel point. Reject inconsistent point and associated aggregate parcel. Historic Shop Block sourcing is not confirmation of present Kistler source block. Need current constituent block identity and vineyard-specific geometry.",
+      "evidence_urls": [
+        "https://www.duttonranch.com/news/the-search-for-dutton-ranch",
+        "https://www.winespectator.com/articles/the-quiet-master-of-california-chardonnay-8770",
+        "https://www.freemanwinery.com/wine/details/2022+Ryo-fu+Chardonnay",
+        "https://www.princeofpinot.com/tastingnote/7106/",
+        "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN%3D%27104-070-001%27&outFields=*&outSR=4326&f=geojson"
+      ],
+      "contractor_remaining_issues": "The Shop Block = Kistler source evidence dates from about 2000. No current (2020s) Kistler statement names the block. The Shop Block polygon inside parcel 104-070-001 was not drawn: there is no named map, and the Dutton Ranch HQ parcel holds several blocks (Old Rome Block, Pinot Blanc replant). Do not use the headquarters point for the whole Dutton Ranch.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-dutton-ranch/duttonranch-search-for-dutton-ranch.txt",
+          "sha256": "465f89e342608db5af5a11d580e78741c0de56aebd12fa01a17627e1cb16257b"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-dutton-ranch/duttonranch-vineyards.txt",
+          "sha256": "593e0b7e8274a7752fb13b8a2a3516b613a6826408c1c65ee389bb93986c0ed7"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-dutton-ranch/freeman-shop-block.txt",
+          "sha256": "82c2f60ad45d0a4f32fe84421f4672245ddb08448fe359d3148c6093474debb6"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-dutton-ranch/kistler-wine-page.txt",
+          "sha256": "8c20098bc7d61fd7ef3c0698cee688cee1924d767a304dc49d535bfe583a8141"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-dutton-ranch/parcel.geojson",
+          "sha256": "1cf70367d5d43c74002184038649eb5f5a43844037976566ac9e14020d0d2690"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-dutton-ranch/princeofpinot-shop-block.txt",
+          "sha256": "455d2ceea76df4abf99c46e63e1f0b6253641bc09a6ee2b40b8dbb39a13fa6da"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-dutton-ranch/winespectator-2000-quiet-master.txt",
+          "sha256": "3dd6f82c39ec9ead72363cf0184e91e9e210280f2a6caf1a7ec7bd78c7632069"
+        }
+      ],
+      "needed_data_ko": "현행 Kistler 공급 블록의 이름·경계 또는 대표점. 약2000년 Shop Block 기록의 현재 유효성 확인. JSON/GeoJSON 상태·좌표 불일치 수정."
+    },
+    {
+      "id": "named-kistler-vineyard",
+      "name": "Kistler Vineyard",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "contractor_status": "probable",
+      "decision": "accepted-estimated",
+      "finding": "Producer identifies original mountain Chardonnay planting, not later Vine Hill winery or former Pinot-labelled Laguna Ridge. Grower association history places the original estate and winery on Nelligan Road; county parcel at 2995 Nelligan Road has 1979 WINERY permits and 2019 vineyard application by the Kistler winemaker. USGS parcel imagery shows vineyards at the selected southern site point. Accept approximate estate vineyard area only. Original 1980s block is not established. ACO19-0056 status is Expired Application, NOT completed planting; permit-cluster association alone is not proof of ownership.",
+      "evidence_urls": [
+        "https://parcelsearch.permitsonoma.org/api/parcels/051-200-012/permits",
+        "https://www.princeofpinot.com/media/pinotfile/08_22.pdf",
+        "https://sonomawinegrape.org/a-moon-mountain-master-class/",
+        "https://projects.sare.org/wp-content/uploads/9857722013-frost-protection-trial-for-scwc.pdf",
+        "https://www.kistlervineyards.com/wine/kistler-vineyard"
+      ],
+      "contractor_remaining_issues": "Block-level identity of the original 1980s Chardonnay planting is unverified. The 2019 permit (20.2 ac development) means some planted area may be newer. 051-200-007 (85 ac, Adobe Canyon Rd) is in the same Kistler permit cluster, but no vineyard was seen there. The 2017 Nuns Fire hit the parcel (EVT17-05319 'Complete - Red').",
+      "registration": {
+        "id": "named-kistler-vineyard",
+        "name": "Kistler Vineyard",
+        "source_url": "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=APN%3D%27051-200-012%27&outFields=APN%2CSitusFormatted1%2CLandSizeAcres&outSR=4326&f=geojson",
+        "lonlat": [
+          -122.51,
+          38.4241
+        ],
+        "uncertainty_m": 300,
+        "reference_sources": [
+          "https://www.kistlervineyards.com/wine/kistler-vineyard",
+          "https://parcelsearch.permitsonoma.org/api/parcels/051-200-012/permits",
+          "https://www.princeofpinot.com/media/pinotfile/08_22.pdf",
+          "https://sonomawinegrape.org/a-moon-mountain-master-class/",
+          "https://projects.sare.org/wp-content/uploads/9857722013-frost-protection-trial-for-scwc.pdf",
+          "https://www.kistlervineyards.com/wine/kistler-vineyard"
+        ],
+        "review": {
+          "method": "Producer identifies original mountain Chardonnay planting, not later Vine Hill winery or former Pinot-labelled Laguna Ridge. Grower association history places the original estate and winery on Nelligan Road; county parcel at 2995 Nelligan Road has 1979 WINERY permits and 2019 vineyard application by the Kistler winemaker. USGS parcel imagery shows vineyards at the selected southern site point. Accept approximate estate vineyard area only. Original 1980s block is not established. ACO19-0056 status is Expired Application, NOT completed planting; permit-cluster association alone is not proof of ownership.",
+          "identity_confidence": "inferred-estimated-site",
+          "parcel_apn": [
+            "051-200-012"
+          ],
+          "county_parcel_properties": {
+            "APN": "051-200-012",
+            "SitusFormatted1": "2995 NELLIGAN RD",
+            "LandSizeAcres": 280
+          },
+          "point_within_live_parcel": true,
+          "limitations": "Reviewed estimated representative point only, not surveyed GPS, exact source block, boundary or ownership. Indicative uncertainty is a conservative visual/site allowance, not measured RMSE or statistical confidence.",
+          "outsourced_review": "docs/us-vineyard-outsourced-review-2026-10-20.json"
+        }
+      },
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-kistler-vineyard/kistler-wine-page.txt",
+          "sha256": "fc99d2d63311c6ce0f7a60966579885ee16119502ad19b46dd97e0a1e894ab4b"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-kistler-vineyard/parcel.geojson",
+          "sha256": "92e6678057f3972b1519e56c5c437d9539118b236232ae2ef72ddfce396c60e7"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-kistler-vineyard/permitsonoma-kistler-parcel-cluster.json",
+          "sha256": "e123d8abc7ff3cd5be75c1c33a048ccdb021f8c4812f13033226cec2651517cc"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-kistler-vineyard/princeofpinot-08_22.txt",
+          "sha256": "2e8beeb456dab6cb947509809b5f8bcb4e5138e6d72e3097b525ad7fd0ac8db1"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-kistler-vineyard/sare-frost-trial.txt",
+          "sha256": "67b3435d8947d54bdd2cade0c2db6a7f2238f63dade33cb544c1efaa0f97a16b"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-kistler-vineyard/sonomawinegrape-moon-mountain.txt",
+          "sha256": "af069861d82a5c2b88f0f12c00dddd21bf0c4a2317583f2e1de388591739bbbe"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-kistler-vineyard/usgs-imagery-blocks.jpg",
+          "sha256": "8f1e44484eda456db825fe3420f9bc0b1fd26550e25ac268ffb3de9faeb8118d"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-kistler-vineyard/usgs-imagery-parcel.jpg",
+          "sha256": "20890afda6811d882e5e8c525a2d5d644482e5cb6a06314d74db413bfae2b947"
+        }
+      ]
+    },
+    {
+      "id": "named-laguna-ridge-vineyard",
+      "name": "Laguna Ridge Vineyard",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "contractor_status": "probable",
+      "decision": "held-insufficient-identity",
+      "finding": "Kistler-associated permit parcel list plus 'between Vine Hill and Trenton' does not uniquely identify the named vineyard. Need a named block map or direct producer/grower address/APN declaration; no coordinate imported.",
+      "evidence_urls": [
+        "https://shop.klwines.com/products/details/1474900",
+        "https://www.kistlervineyards.com/press/2022-laguna-ridge-chardonnay-russian-river-valley/",
+        "https://parcelsearch.permitsonoma.org/api/parcels/078-090-074/permits",
+        "https://www.kistlervineyards.com/wine/laguna-ridge-vineyard-pinot-noir"
+      ],
+      "contractor_remaining_issues": "The name-to-parcel link is inferred (Kistler-associated parcel + 'between Vine Hill and Trenton' + 'just south of Trenton'); no named map, label or permit reads 'Laguna Ridge'. Kistler ownership of 078-020-056 is shown only by inclusion in the OPR95-1247 parcel list (no owner field in public data). The 2002 vineyard grading by George Dutton vs 'source since 2006' is consistent but not explained. It does not overlap the registered Vine Hill (winery) or Trenton Roadhouse points.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-laguna-ridge-vineyard/kistler-press-2016-pinot.txt",
+          "sha256": "e67a5e7f979a08e9dcf42521b1a588378527b0eb4db6c609070490b6e593ff4c"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-laguna-ridge-vineyard/kistler-press-2022.txt",
+          "sha256": "819361ab31ddf268e7c1977652d32df765a1826f4f0a53806cb8e29a0bd24720"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-laguna-ridge-vineyard/kistler-wine-page-pinot.txt",
+          "sha256": "84245c1ea983f294801a8c85dac3454ceeb2d5693a2d84c6dbd46d08f01223f2"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-laguna-ridge-vineyard/kistler-wine-page.txt",
+          "sha256": "374008334f3235b4c7dada222d94fdc40891793411071ff4c395d5999bf15b5b"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-laguna-ridge-vineyard/klwines-2017-chardonnay.txt",
+          "sha256": "5263f77bc40e6c53652bd8edaca67d95b8cc3af86fe675a6c63187eddd7baab2"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-laguna-ridge-vineyard/parcel.geojson",
+          "sha256": "450d695d4e612200245afc20ae85cbfab3ce6b270c4f2786dce439d863beddca"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-laguna-ridge-vineyard/permitsonoma-kistler-parcel-cluster.json",
+          "sha256": "e123d8abc7ff3cd5be75c1c33a048ccdb021f8c4812f13033226cec2651517cc"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-laguna-ridge-vineyard/usgs-imagery-parcels.jpg",
+          "sha256": "13340241949f91e1e74ba81a1de3c3745d5d445b9e3cd21dcfb476d236cf928e"
+        }
+      ],
+      "needed_data_ko": "Laguna Ridge라는 밭 이름을 078-020-056/059 등 실제 필지에 직접 연결하는 지도·재배자 문서. 관련 허가의 필지 목록은 단독 증거 아님."
+    },
+    {
+      "id": "named-stock-ranch",
+      "name": "Stock Ranch",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "contractor_status": "probable",
+      "decision": "held-insufficient-identity",
+      "finding": "Ownership/altitude/planting-year/vicinity match is not a vineyard-name link. Cited permit is on 075-020-015 while point parcels include 075-020-019/020/021 and084-250-003; subdivision/lot-line lineage and named Stock Ranch link need verification. No coordinate imported.",
+      "evidence_urls": [
+        "https://www.kistlervineyards.com/press/2023-stock-ranch-chardonnay-sonoma-coast/",
+        "https://parcelsearch.permitsonoma.org/api/parcels/075-020-015/permits",
+        "https://parcelsearch.permitsonoma.org/api/parcels/078-090-074/permits"
+      ],
+      "contractor_remaining_issues": "No document names this parcel 'Stock Ranch'. The link rests on Kistler ownership + elevation + 2014-15 vineyard permit + 2016 planting + north of Occidental. The site is about 4.5 km north of Occidental and about 1 km east of the Bohemian Hwy corridor ('just north' is loose). Planted blocks may extend into 075-020-021; the parcel/block boundary was not resolved.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stock-ranch/kistler-press-2023.txt",
+          "sha256": "f1e1601480a52ac9805242e171e455877d5acc7667bacd479fa7716206383fd9"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stock-ranch/kistler-wine-page.txt",
+          "sha256": "20bbdb68179d2c7d1c13ac3039b831df0e1fdea64bf44191186391e597393174"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stock-ranch/klwines-2022.txt",
+          "sha256": "506fcfcd2bb152384241c8678837bd6186712ebfcbdfc1215a5f3d4d92fdf3e6"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stock-ranch/parcel.geojson",
+          "sha256": "716f34fda48bc93e6cc56651661a04931f5851510ed3483ff5c6c7442aad3d38"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stock-ranch/permitsonoma-kistler-parcel-cluster.json",
+          "sha256": "e123d8abc7ff3cd5be75c1c33a048ccdb021f8c4812f13033226cec2651517cc"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stock-ranch/usgs-imagery-parcels.jpg",
+          "sha256": "053318b5362afd7dfc8e72244ac1a87e099ec6d6d9ca4a11e4ffbd0e5e1b647b"
+        }
+      ],
+      "needed_data_ko": "Stock Ranch 이름과 필지의 직접 연결. 075-020-015 허가와 후보019/020/021·084-250-003 사이 분할·경계조정 이력도 해명."
+    },
+    {
+      "id": "named-stone-flat-vineyard",
+      "name": "Stone Flat Vineyard",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "contractor_status": "probable",
+      "decision": "held-insufficient-identity",
+      "finding": "Parmelee-Hill / Durell family and across-road context does not locate the specific Stone Flat sourcing block. Need a named block map/lease/source parcel declaration. No coordinate imported.",
+      "evidence_urls": [
+        "https://www.kistlervineyards.com/wine/stone-flat-vineyard",
+        "https://www.kistlervineyards.com/press/2017-stone-flat-vineyard-chardonnay/",
+        "https://shop.klwines.com/products/details/1037662",
+        "https://napa.guides.winefolly.com/wineries/steele/wines/steele-chardonnay-parmelee-hill-vineyard/",
+        "https://parcelsearch.permitsonoma.org/api/parcels/142-021-015/permits"
+      ],
+      "contractor_remaining_issues": "Block identity is unresolved. Parmelee-Hill may span several Hill parcels (e.g. 142-021-014/-011, now retired or merged), and 'now technically in Durell' suggests the blocks may have been re-assigned to Durell ownership/lease. The Durell registered point (-122.5143, 38.2726) and 142-021-015 are about 500 m apart. Treat as parcel-level only.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stone-flat-vineyard/kistler-press-2017.txt",
+          "sha256": "c164490e39c5d1080d7aa98c62be1a0ea5384b45f20c77256c05eec391472ec3"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stone-flat-vineyard/kistler-press-2020.txt",
+          "sha256": "c323a44bf6234ebe24d810feeccb97eda00137fed53bb633576120786a33c663"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stone-flat-vineyard/kistler-wine-page.txt",
+          "sha256": "6725a084130ea9648acd13e767fafc0c3a6cfdfd8e7fca17a2f9e3d33c7ab15e"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stone-flat-vineyard/klwines-2005-parmelee-hill.txt",
+          "sha256": "bfb475ded5ab49ea7c57a5342995a600ad5bf1c2bc7d1da774664c6a10c9fb02"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stone-flat-vineyard/klwines-2018.txt",
+          "sha256": "7bb4bdfc868709c88709bb02eec48f6ecb67ee7c6b382d827f23af09dbb3ab4c"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stone-flat-vineyard/parcel.geojson",
+          "sha256": "e0b862946b3fbdbfba0b8d917466d416c88a99af34036daee0a66271f45787c9"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stone-flat-vineyard/permitsonoma-durell-area.json",
+          "sha256": "cc01fb5b949e088a2972bce131e700473a6578cf639f73abb793e69a5a9094d8"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stone-flat-vineyard/usgs-imagery-parcels.jpg",
+          "sha256": "ca81cec35c13091b7bc0ead6f6643b37155036e69752dff3b98f483c8955a083"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-stone-flat-vineyard/winefolly-steele-parmelee-hill.txt",
+          "sha256": "25b9d6ef65a6b9de1cef5456ff104f54166f1c7bd0a87c6d3e65267a6aea4032"
+        }
+      ],
+      "needed_data_ko": "Parmelee-Hill/Durell 중 Stone Flat 공급 블록의 명시 지도·임차/재배 자료. 인접 필지·Hill 성씨만으로 식별 불가."
+    },
+    {
+      "id": "named-silver-belt-vineyard",
+      "name": "Silver Belt Vineyard",
+      "region": "sonoma",
+      "producer": "Kistler",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "Needs a grower name, TTB COLA label image or named map. Not tried: TTB COLA (needs an interactive search), wine-searcher grower info.",
+      "evidence_urls": [],
+      "contractor_remaining_issues": "Needs a grower name, TTB COLA label image or named map. Not tried: TTB COLA (needs an interactive search), wine-searcher grower info.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-silver-belt-vineyard/kistler-press-pages.txt",
+          "sha256": "6734695b165778db0a4261cdebeaec9fb7ba525a357022e54fa706b40bbce541"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-silver-belt-vineyard/kistler-wine-page.txt",
+          "sha256": "ae4501501ba47b42cc51caf081445e1c51472ad1ed0581b9c39f5510bf70dd29"
+        }
+      ],
+      "needed_data_ko": "재배자명, 이름 붙은 지도 또는 라벨/기술자료에서 이어지는 필지 근거."
+    },
+    {
+      "id": "named-saxon-priest-vineyard",
+      "name": "Saxon Priest Vineyard",
+      "region": "sonoma",
+      "producer": "EnRoute (Far Niente Wine Estates)",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "The plantings from 1999 and 2004 predate EnRoute's 2019 first vintage, so the site was probably bottled earlier under another name or sold to other buyers. Finding that earlier name, a grower credit on a tech sheet, a TTB COLA, or a Sonoma Ag VESCO notice for the 2017/2023 replants would identify the parcel. Town-level location only, so no coordinate.",
+      "evidence_urls": [
+        "https://farniente.com/vineyards",
+        "https://farniente.com/blog/our-best-russian-river-valley-vineyards-one-consummate-russian-river-pinot-noir"
+      ],
+      "contractor_remaining_issues": "The plantings from 1999 and 2004 predate EnRoute's 2019 first vintage, so the site was probably bottled earlier under another name or sold to other buyers. Finding that earlier name, a grower credit on a tech sheet, a TTB COLA, or a Sonoma Ag VESCO notice for the 2017/2023 replants would identify the parcel. Town-level location only, so no coordinate.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-saxon-priest-vineyard/farniente_blog_rrv.txt",
+          "sha256": "c4ff09aaf65517b628e00ce03d3b84600750f7a2b4a8de9b48b5135d9ae50f0e"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-saxon-priest-vineyard/farniente_vineyards.txt",
+          "sha256": "9589ed05a067006511f4b01f2c0245d8cea0da394de1bad067eff3acdd04b8e9"
+        }
+      ],
+      "needed_data_ko": "이전 밭 이름·재배자 및 2017/2023 재식재 허가와 현행 이름의 연결."
+    },
+    {
+      "id": "named-northern-spy-vineyard",
+      "name": "Northern Spy Vineyard",
+      "region": "sonoma",
+      "producer": "EnRoute (Far Niente Wine Estates)",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "An EnRoute/Far Niente-owned parcel near Graton bought around 2005-06 is needed: a recorder deed, an entity-named permit, a Red Madrone/EnRoute H-2A job order with the worksite address, or a Far Niente vineyard map. The 2008 'Graton Vineyard' (21.5 ac) and the current 17.55 ac differ, which may reflect a replant or acreage restatement. That gap is unexplained.",
+      "evidence_urls": [
+        "https://farniente.com/vineyards",
+        "https://www.princeofpinot.com/winery/1005/",
+        "https://www.winefactor.com/pinot-noir/EnRoute-les-pommiers-pinot-noir-2022-red-wine"
+      ],
+      "contractor_remaining_issues": "An EnRoute/Far Niente-owned parcel near Graton bought around 2005-06 is needed: a recorder deed, an entity-named permit, a Red Madrone/EnRoute H-2A job order with the worksite address, or a Far Niente vineyard map. The 2008 'Graton Vineyard' (21.5 ac) and the current 17.55 ac differ, which may reflect a replant or acreage restatement. That gap is unexplained.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-northern-spy-vineyard/farniente_blog_rrv.txt",
+          "sha256": "fc4361e1b64b84e4e9ad0366cd9ddcc90b4d01ce6741f57f591894044e44f63a"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-northern-spy-vineyard/farniente_vineyards.txt",
+          "sha256": "43bff776376e9fddade8199af950aaead5f08f53c962113050eb776f7f10727c"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-northern-spy-vineyard/prince_of_pinot_enroute_graton_vineyard.txt",
+          "sha256": "33ac8da24728060b266656b154af4ac469a26fa006323099e05294ffeecc54e4"
+        }
+      ],
+      "needed_data_ko": "Graton 인근 Far Niente/EnRoute 취득 필지와 Northern Spy 이름의 연결. 과거21.5/현행17.55에이커 차이 확인."
+    },
+    {
+      "id": "named-black-emerald-vineyard",
+      "name": "Black Emerald Vineyard",
+      "region": "sonoma",
+      "producer": "EnRoute (Far Niente Wine Estates); also Freeman, Ernest Vineyards",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "Needs an owner record (Recorder grantee 'Black', or the full city-data/assessor owner page) or a permit naming Black Emerald with an APN. 'Just outside of Forestville' (EnRoute) points to the north end of Vine Hill Rd, which may mean a different Kistler frontage than 4707. Not resolved.",
+      "evidence_urls": [
+        "https://www.freemanwinery.com/assets/upload/files/FMW_WN_Ryo-fu_10.pdf",
+        "https://www.freemanwinery.com/assets/upload/files/2007_Ryo-fu.pdf",
+        "https://farniente.com/vineyards"
+      ],
+      "contractor_remaining_issues": "Needs an owner record (Recorder grantee 'Black', or the full city-data/assessor owner page) or a permit naming Black Emerald with an APN. 'Just outside of Forestville' (EnRoute) points to the north end of Vine Hill Rd, which may mean a different Kistler frontage than 4707. Not resolved.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-black-emerald-vineyard/farniente_vineyards.txt",
+          "sha256": "d7c35d4793a7679d49cf8c5ce71d15c5be1edaccf4c3c8fde1e8185e2c4eda08"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-black-emerald-vineyard/freeman_ryofu_2007.txt",
+          "sha256": "1bd01d8ff52c688e6e52c6ecae55f53b8e2b29a25aebf5ffbd255d84cebaf66b"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-black-emerald-vineyard/freeman_ryofu_2010.txt",
+          "sha256": "969d0df390f44ab8136ddb61eb413455393f52a772b8492da4ab1beb6b268472"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-black-emerald-vineyard/freeman_ryofu_2015.txt",
+          "sha256": "382c3371dd2e7d4ced25f6a804db50724e7e1243f5cdcb97a26fcf83e3512c8f"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-black-emerald-vineyard/usgs_vinehill_kistler_parcels.jpg",
+          "sha256": "d21a3325ba2947b370cc51b47dec06814c598107be7adb1876cdb961244b5968"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-black-emerald-vineyard/vinehill_kistler_parcels.geojson",
+          "sha256": "1bd1da56d98dff3d4f266580dcc2d53004aa82ccfa1c4734a59d820423ca8f9b"
+        }
+      ],
+      "needed_data_ko": "Black 소유자 또는 Black Emerald 이름이 명시된 필지·허가. Kistler 맞은편이라는 설명만으로 임의 선정 금지."
+    },
+    {
+      "id": "named-silver-eagle-vineyard",
+      "name": "Silver Eagle Vineyard",
+      "region": "sonoma",
+      "producer": "Senses Wines (also B. Wise, Relic, Ferren, Maxem, Sojourn, Valdez Family)",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "Needs the Valdez-named deed or permit, or an explicit producer statement that UV-SL and Silver Eagle are the same ranch. If such a statement turns up, both records should take the same parcel once one is found. A Heintz/Hillcrest parcel identity would also narrow which Stoetz Lane parcel is 'behind' them.",
+      "evidence_urls": [
+        "https://www.senseswines.com/vineyards",
+        "https://bwisevineyards.com/vineyard/silver-eagle",
+        "https://www.sfchronicle.com/wine/article/Honoring-the-wine-legend-Ulises-Valdez-15812593.php"
+      ],
+      "contractor_remaining_issues": "Needs the Valdez-named deed or permit, or an explicit producer statement that UV-SL and Silver Eagle are the same ranch. If such a statement turns up, both records should take the same parcel once one is found. A Heintz/Hillcrest parcel identity would also narrow which Stoetz Lane parcel is 'behind' them.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-silver-eagle-vineyard/bwise_silver_eagle.txt",
+          "sha256": "9826f4c58a76cadef35f9397a87178bd13122993dcbfa42721656b283a221fd0"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-silver-eagle-vineyard/ceqa_NOE_ACO24-0068_6005_Stoetz_DuttonRanch.pdf",
+          "sha256": "a75798082196b02914bc6f472fcf58524221e23b395e02b1a5c88d80a9db32a7"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-silver-eagle-vineyard/relic_silver_eagle.txt",
+          "sha256": "5e041906abba253b58fdf27f7f62dba3f4c705fef318fa1b89114605fc8339fa"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-silver-eagle-vineyard/senses_vineyards.txt",
+          "sha256": "e5601d1ffa520d6f9373cca068f24fbb75d0dc0ab0fdaa30481809549fb09d17"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-silver-eagle-vineyard/stoetz_ln_parcels.geojson",
+          "sha256": "13e59aae0276a1d7511a5298e1a03242fcc0d47509491cefe8fde42ccf176ab9"
+        }
+      ],
+      "needed_data_ko": "Valdez 필지 문서·허가 또는 UV-SL과의 동일성 직접 선언 및 정확한 공급 블록. Stoetz Lane이라는 도로명만으로 불가."
+    },
+    {
+      "id": "named-dutton-bodega-vineyard",
+      "name": "Dutton Bodega Vineyard",
+      "region": "sonoma",
+      "producer": "Senses Wines (grower: Dutton Ranch, Steve & Joe Dutton)",
+      "contractor_status": "unlocated",
+      "decision": "unlocated",
+      "finding": "Needs the 2017-18 Sonoma Ag VESCO permit (Permit Sonoma/Ag Commissioner records request), a Dutton Ranch H-2A job order listing 'Bodega' with an address, or a producer map. A candidate screen (vineyard-use parcels about 2.4 mi from Bodega with 2018-era young vines in time-series imagery) was not run, because by itself it would not pass the identity rule.",
+      "evidence_urls": [
+        "https://www.senseswines.com/vineyards",
+        "https://www.duttonranch.com/vineyards"
+      ],
+      "contractor_remaining_issues": "Needs the 2017-18 Sonoma Ag VESCO permit (Permit Sonoma/Ag Commissioner records request), a Dutton Ranch H-2A job order listing 'Bodega' with an address, or a producer map. A candidate screen (vineyard-use parcels about 2.4 mi from Bodega with 2018-era young vines in time-series imagery) was not run, because by itself it would not pass the identity rule.",
+      "evidence_files": [
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-dutton-bodega-vineyard/duttonranch_vineyards.txt",
+          "sha256": "fedae174ebb053832da9649aa620acbdfa3a0e77985df7c409353de3d3adaa62"
+        },
+        {
+          "path": ".tmp/vineyard-27/deliverable/evidence/named-dutton-bodega-vineyard/senses_vineyards.txt",
+          "sha256": "74b2e2ad9e5e5278d6fc9c366aedbd024c5b5ee35df8f50f1835676aeea364df"
+        }
+      ],
+      "needed_data_ko": "2017~2018년 식재 허가·주소가 적힌 재배 작업 문서·공식 밭 지도. 교회와 거리·고도만 일치하는 후보는 제외."
+    }
+  ],
+  "delivery_point_features": 8,
+  "delivery_polygon_features": 21,
+  "verification_scope": "Accepted four primary/public GIS sources rechecked; nineteen contractor-unlocated web research trails not independently rerun in full. No polygons imported."
+}
