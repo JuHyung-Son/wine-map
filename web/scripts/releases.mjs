@@ -27,11 +27,12 @@ try {
       await page.locator('.site-foot a[href="/api/version"]').waitFor();
       assert.equal(await page.locator('.site-foot a[href="/api/version"] code').textContent(), version.commit.slice(0, 12));
       assert.equal(await page.locator("h1").textContent(), label);
-      assert.equal(await page.locator("article time").first().getAttribute("datetime"), "2026-10-19");
-      assert.equal(await page.locator(".release-note").count(), 2);
-      assert.equal(await page.locator(".release-note").first().locator("li").count(), 9);
+      assert.equal(await page.locator("article time").first().getAttribute("datetime"), "2026-10-20");
+      assert.equal(await page.locator(".release-note").count(), 3);
+      assert.equal(await page.locator(".release-note").first().locator("li").count(), 4);
       assert.equal(await page.locator('.page-top [aria-current="page"]').textContent(), label);
       assert.equal(await page.locator('.site-foot a[href="/releases"]').textContent(), label);
+      assert.doesNotMatch(await page.locator(".release-note").first().innerText(), /배포 전|not yet released/);
       if (lang === "en") assert.doesNotMatch(await page.locator("main").innerText(), /[가-힣]/);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await page.reload();

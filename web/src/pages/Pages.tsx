@@ -86,7 +86,7 @@ function About() {
       </ul>
 
       <h2>{translate("앞으로")}</h2>
-      <p>{translate("론, 나파 밸리, 오리건을 추가할 예정입니다. 데이터 오류나 제안은 ")}<a href="/contact">{translate("문의")}</a>{translate("로 보내 주세요.")}</p>
+      <p>{translate("프랑스 산지와 미국의 나파·소노마·윌래밋을 탐색할 수 있습니다. 데이터와 출처를 계속 보강하고 있습니다. 오류나 제안은 ")}<a href="/contact">{translate("문의")}</a>{translate("로 보내 주세요.")}</p>
 
       <h2 id="sources">{translate("데이터 출처")}</h2>
       <table className="info-table">
@@ -131,6 +131,7 @@ function Card({ title, children }: { title: string; children: ReactNode }) {
 const GUIDE_TOC: [string, string][] = [
   ["start", "시작하기"],
   ["search", "검색과 라벨 읽기"],
+  ["us-regions", "미국 산지 탐색"],
   ["panel", "밭 정보 읽기"],
   ["layers", "레이어"],
   ["terrain", "3D와 단면"],
@@ -164,8 +165,17 @@ function Guide() {
 
       <h2 id="search">{translate("검색과 라벨 읽기")}</h2>
       <ul>
-        <li>{translate("밭·마을·도멘 이름을 한글(예: 뮈지니)이나 프랑스어(Musigny)로 찾습니다. 악센트는 없어도 됩니다.")}</li>
+        <li>{translate("밭·마을·생산자·와인 이름을 한글이나 원어로 찾습니다. 예: 뮈지니, Musigny, Hirsch. 악센트는 없어도 됩니다.")}</li>
         <li>{translate(" 와인 라벨 문구를 그대로 넣으면 해석해 줍니다. 예: ")}<code>Roumier Bonnes-Mares Grand Cru</code>{translate("는 본 마르 밭과 Roumier의 뀌베로, ")}<code>Chablis 1er Cru Butteaux</code>{translate("는 몽맹으로 연결됩니다. ")}</li>
+      </ul>
+
+      <h2 id="us-regions">{translate("미국 산지 탐색")}</h2>
+      <ul>
+        <li>{translate("산지 선택에서 나파·소노마·윌래밋으로 이동합니다. 생산자·와인·밭 이름을 검색하고 상세에서 연결된 와인이나 밭을 눌러 이어서 탐색합니다. 위치가 없는 항목도 검색과 상세로 확인할 수 있습니다.")}</li>
+        <li>{translate("AVA는 지정 와인 산지이며 품질 등급이나 소유 경계가 아닙니다. 재배·등록 구역, 밭의 대표점, 생산자 위치는 서로 다른 자료입니다. 생산자 위치가 원료 밭이나 방문 가능한 시음장을 뜻하지는 않습니다.")}</li>
+        <li>{translate("레이어에서 생산자 위치를 켜면 좌표가 연결된 생산자를 지도에서 선택할 수 있습니다. 밭 경계와 일반 대표점은 확대하면 표시됩니다. 산지 선택은 탐색 위치를 바꾸며 다른 산지의 자료를 숨기는 필터가 아닙니다.")}</li>
+        <li>{translate("밭 이름 앞 ≈는 추정 대표점, ?는 실제 밭 위치가 확인되지 않은 지역 후보입니다. 점은 밭의 경계가 아니며, 후보 범위 반경은 측정된 위치 정확도가 아닙니다. 상세의 위치 설명과 출처를 함께 확인하세요.")}</li>
+        <li>{translate("일부 생산자·와인·밭만 상세 자료와 위치가 연결되어 있습니다. 와인 목록에는 과거 상품도 포함되며 전체 카탈로그나 현재 판매 목록을 보장하지 않습니다.")}</li>
       </ul>
 
       <h2 id="panel">{translate("밭 정보 읽기")}</h2>
@@ -181,7 +191,7 @@ function Guide() {
         </li>
       </ul>
       <ul>
-        <li>{translate("면적, 고도, 경사, 향, 지표 지질, 이웃 밭, 리외디 목록, 이름 유래, 모노폴·소유자, 이 밭의 뀌베를 보여줍니다.")}</li>
+        <li>{translate("산지와 자료에 따라 면적, 고도, 경사, 향, 지표 지질, 이웃 밭, 리외디, 이름 유래, 소유자, 연결된 뀌베를 보여줍니다. 모든 항목이 모든 산지에 제공되지는 않습니다.")}</li>
         <li>{translate(" 배지의 뜻: ")}<span className="trust ok">{translate("공식 자료")}</span>·<span className="trust ok">{translate("도멘 공식")}</span>{translate(" 기관·생산자 공식 자료, ")}<span className="trust w2">{translate("2차 자료")}</span>{translate(" 위키백과·전문지 등, ")}<span className="trust">{translate("추정 경계")}</span>{translate(" INAO 도면 대신 지적도로 추정한 샤블리 1er 경계. ")}</li>
         <li>{translate("마을을 고르면 마을 카드가 먼저 열립니다. \"AOC 상세\"로 마을 AOC 패널로 바꿉니다.")}</li>
         <li>{translate("여러 밭을 \"비교에 추가\"해 고도·경사·면적을 나란히 봅니다. \"단면도\"는 그 밭을 동서로 가로지르는 고도 그래프입니다.")}</li>
@@ -197,7 +207,7 @@ function Guide() {
       <h2 id="terrain">{translate("3D와 단면")}</h2>
       <ul>
         <li>{translate("오른쪽 아래 3D 버튼으로 지형을 세웁니다. 부르고뉴는 실제 고도로, 보르도는 평지 기울기로 보입니다. 줌 15 이상에서 기울이면 건물이 올라옵니다.")}</li>
-        <li>{translate("단면 버튼을 누르고 지도에 두 점을 찍으면 그 선을 따라 고도와 지나는 밭이 그래프로 나옵니다.")}</li>
+        <li>{translate("단면 지원 산지에서는 단면 버튼을 누르고 지도에 두 점을 찍으면 고도와 지나는 밭이 그래프로 나옵니다. 미국 산지는 3D 고도를 지원하지만 경사·향 분석과 단면은 지원하지 않습니다.")}</li>
       </ul>
 
       <h2 id="photos">{translate("사진 저장")}</h2>
