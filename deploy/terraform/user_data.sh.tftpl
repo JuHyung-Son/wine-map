@@ -27,6 +27,7 @@ ConditionPathExists=/srv/winemap/current/server
 ConditionPathExists=/srv/winemap/data/current
 
 [Service]
+Environment=GOMEMLIMIT=1GiB
 User=winemap
 Group=winemap
 WorkingDirectory=/srv/winemap
