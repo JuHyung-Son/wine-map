@@ -211,6 +211,8 @@ export function MapView(props: Props) {
   // Create the map once.
   useEffect(() => {
     if (!container.current) return;
+    // Touch devices have much smaller GPU budgets, especially with 3D terrain.
+    const touch = window.matchMedia("(pointer: coarse)").matches;
     const map = new maplibregl.Map({
       container: container.current,
       style: props.config.basemapProvider === "usgs" ? compose(usgsStyle(basemap), basemap, overlays()) : basemap === "satellite" ? compose(satelliteStyle(), "satellite", overlays()) : {version:8,sources:{},layers:[]},
@@ -225,7 +227,11 @@ export function MapView(props: Props) {
         [MAX_BOUNDS[2], MAX_BOUNDS[3]],
       ],
       localIdeographFontFamily: HANGUL_FONTS,
-      canvasContextAttributes: { antialias: true },
+      canvasContextAttributes: { antialias: !touch },
+      ...(touch ? {
+        pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        maxTileCacheZoomLevels: 2,
+      } : {}),
       fadeDuration: 250,
       attributionControl: false,
     });
