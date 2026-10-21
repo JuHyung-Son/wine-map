@@ -140,7 +140,7 @@ EOF
 
 cat > /usr/local/bin/winemap-health <<'EOF'
 #!/bin/bash
-for _ in $(seq 1 30); do
+for _ in $(seq 1 90); do
   curl -fsS -o /dev/null --max-time 3 http://127.0.0.1:8090/api/climats && exit 0
   sleep 2
 done

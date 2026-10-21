@@ -8,11 +8,13 @@ import (
 	"compress/gzip"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"path/filepath"
 	"sort"
 	"strings"
+	"sync"
 
 	"winemap/internal/aoc"
 	"winemap/internal/tiles"
@@ -169,11 +171,20 @@ func readOptionalJSON(path string, v interface{}) (bool, []byte, error) {
 	return true, raw, nil
 }
 
+// Reuse gzip work buffers: startup encodes tens of thousands of parcel entries.
+var gzipWriters = sync.Pool{New: func() any {
+	writer, _ := gzip.NewWriterLevel(io.Discard, gzip.BestCompression)
+	return writer
+}}
+
 func gz(b []byte) []byte {
 	var buf bytes.Buffer
-	zw, _ := gzip.NewWriterLevel(&buf, gzip.BestCompression)
+	zw := gzipWriters.Get().(*gzip.Writer)
+	zw.Reset(&buf)
 	zw.Write(b)
 	zw.Close()
+	zw.Reset(io.Discard)
+	gzipWriters.Put(zw)
 	return buf.Bytes()
 }
 
