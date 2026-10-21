@@ -1,0 +1,1512 @@
+[
+  {
+    "source": "https://www.riberadelduero.es/bodegas/41-norte-sl",
+    "file": ".data/raw/ribera/details/41-norte-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/aalto-bodegas-y-vinedos",
+    "file": ".data/raw/ribera/details/aalto-bodegas-y-vinedos.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/abadia-de-acon-sl",
+    "file": ".data/raw/ribera/details/abadia-de-acon-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/ade-gumiel-sl",
+    "file": ".data/raw/ribera/details/ade-gumiel-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/agricola-riova-sl",
+    "file": ".data/raw/ribera/details/agricola-riova-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/alberto-y-benito-sa",
+    "file": ".data/raw/ribera/details/alberto-y-benito-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/alejandro-fernandez-tinto-pesquera-sl",
+    "file": ".data/raw/ribera/details/alejandro-fernandez-tinto-pesquera-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/alejandro-herrero-alvarez",
+    "file": ".data/raw/ribera/details/alejandro-herrero-alvarez.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/altos-del-enebro-sl",
+    "file": ".data/raw/ribera/details/altos-del-enebro-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/altos-del-terral-slu",
+    "file": ".data/raw/ribera/details/altos-del-terral-slu.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/arbasreina-sl",
+    "file": ".data/raw/ribera/details/arbasreina-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/arco-de-curiel",
+    "file": ".data/raw/ribera/details/arco-de-curiel.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/ausas-bodegas-y-vinedos-slu",
+    "file": ".data/raw/ribera/details/ausas-bodegas-y-vinedos-slu.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/avelino-vegas-sa",
+    "file": ".data/raw/ribera/details/avelino-vegas-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/benito-rodrigo-sl",
+    "file": ".data/raw/ribera/details/benito-rodrigo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-ascension-repiso-bocos-sl",
+    "file": ".data/raw/ribera/details/bodega-ascension-repiso-bocos-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-bardos-sl",
+    "file": ".data/raw/ribera/details/bodega-bardos-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-convento-san-francisco-sl",
+    "file": ".data/raw/ribera/details/bodega-convento-san-francisco-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-coop-nuestra-senora-de-nava",
+    "file": ".data/raw/ribera/details/bodega-coop-nuestra-senora-de-nava.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-coop-san-andres",
+    "file": ".data/raw/ribera/details/bodega-coop-san-andres.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-coop-san-pedro-regalado",
+    "file": ".data/raw/ribera/details/bodega-coop-san-pedro-regalado.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-coop-santa-ana",
+    "file": ".data/raw/ribera/details/bodega-coop-santa-ana.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-dario-lubiano",
+    "file": ".data/raw/ribera/details/bodega-dario-lubiano.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-doble-r",
+    "file": ".data/raw/ribera/details/bodega-doble-r.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-emina-sl",
+    "file": ".data/raw/ribera/details/bodega-emina-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-la-asuncion-de-nuestra-senora-sociedad-cooperativa",
+    "file": ".data/raw/ribera/details/bodega-la-asuncion-de-nuestra-senora-sociedad-cooperativa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-la-milagrosa-sdad-coop",
+    "file": ".data/raw/ribera/details/bodega-la-milagrosa-sdad-coop.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-los-imposibles-sl",
+    "file": ".data/raw/ribera/details/bodega-los-imposibles-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-los-matucos-sl",
+    "file": ".data/raw/ribera/details/bodega-los-matucos-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-los-olmos-sociedad-cooperativa",
+    "file": ".data/raw/ribera/details/bodega-los-olmos-sociedad-cooperativa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-matarromera",
+    "file": ".data/raw/ribera/details/bodega-matarromera.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-quintafiel-sl",
+    "file": ".data/raw/ribera/details/bodega-quintafiel-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-renacimiento",
+    "file": ".data/raw/ribera/details/bodega-renacimiento.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-roquesan-sociedad-cooperativa",
+    "file": ".data/raw/ribera/details/bodega-roquesan-sociedad-cooperativa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-san-gabriel",
+    "file": ".data/raw/ribera/details/bodega-san-gabriel.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-san-roque-de-la-encina-sdad-coop",
+    "file": ".data/raw/ribera/details/bodega-san-roque-de-la-encina-sdad-coop.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-severino-sanz-sl",
+    "file": ".data/raw/ribera/details/bodega-severino-sanz-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-tierra-aranda",
+    "file": ".data/raw/ribera/details/bodega-tierra-aranda.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-tomas-postigo",
+    "file": ".data/raw/ribera/details/bodega-tomas-postigo.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-valdrinal",
+    "file": ".data/raw/ribera/details/bodega-valdrinal.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-y-vinedos-artio-sl",
+    "file": ".data/raw/ribera/details/bodega-y-vinedos-artio-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-y-vinedos-martin-berdugo-sl",
+    "file": ".data/raw/ribera/details/bodega-y-vinedos-martin-berdugo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodega-y-vinedos-milenico-sl",
+    "file": ".data/raw/ribera/details/bodega-y-vinedos-milenico-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-abadia-la-arroyada-sl",
+    "file": ".data/raw/ribera/details/bodegas-abadia-la-arroyada-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-abadia-san-quirce-sl",
+    "file": ".data/raw/ribera/details/bodegas-abadia-san-quirce-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-alto-miraltares-sl",
+    "file": ".data/raw/ribera/details/bodegas-alto-miraltares-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-antidoto-sl",
+    "file": ".data/raw/ribera/details/bodegas-antidoto-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-arrocal-sl",
+    "file": ".data/raw/ribera/details/bodegas-arrocal-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-arzuaga-navarro-sl",
+    "file": ".data/raw/ribera/details/bodegas-arzuaga-navarro-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-asenjo-manso-sl",
+    "file": ".data/raw/ribera/details/bodegas-asenjo-manso-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-baden-numen-sl",
+    "file": ".data/raw/ribera/details/bodegas-baden-numen-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-balbas-sl",
+    "file": ".data/raw/ribera/details/bodegas-balbas-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-bohorquez-sl",
+    "file": ".data/raw/ribera/details/bodegas-bohorquez-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-briones-abad-sl",
+    "file": ".data/raw/ribera/details/bodegas-briones-abad-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-cantamora-sl",
+    "file": ".data/raw/ribera/details/bodegas-cantamora-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-carramimbre-sa",
+    "file": ".data/raw/ribera/details/bodegas-carramimbre-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-castillejo-de-robledo-sa",
+    "file": ".data/raw/ribera/details/bodegas-castillejo-de-robledo-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-cepa-21-sa",
+    "file": ".data/raw/ribera/details/bodegas-cepa-21-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-convento-de-las-claras-sl",
+    "file": ".data/raw/ribera/details/bodegas-convento-de-las-claras-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-cruz-de-alba-sl",
+    "file": ".data/raw/ribera/details/bodegas-cruz-de-alba-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-de-los-rios-prieto-sl",
+    "file": ".data/raw/ribera/details/bodegas-de-los-rios-prieto-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-de-postin-sl",
+    "file": ".data/raw/ribera/details/bodegas-de-postin-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-del-campo-sl",
+    "file": ".data/raw/ribera/details/bodegas-del-campo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-diez-llorente-sl",
+    "file": ".data/raw/ribera/details/bodegas-diez-llorente-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-dominio-de-atauta",
+    "file": ".data/raw/ribera/details/bodegas-dominio-de-atauta.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-el-inicio",
+    "file": ".data/raw/ribera/details/bodegas-el-inicio.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-el-lagar-de-isilla-sa",
+    "file": ".data/raw/ribera/details/bodegas-el-lagar-de-isilla-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-emilio-moro-sl",
+    "file": ".data/raw/ribera/details/bodegas-emilio-moro-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-epifanio-rivera-sl",
+    "file": ".data/raw/ribera/details/bodegas-epifanio-rivera-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-federico-slu",
+    "file": ".data/raw/ribera/details/bodegas-federico-slu.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-felix-callejo-sa",
+    "file": ".data/raw/ribera/details/bodegas-felix-callejo-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-finca-la-capilla",
+    "file": ".data/raw/ribera/details/bodegas-finca-la-capilla.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-francisco-barona-sl",
+    "file": ".data/raw/ribera/details/bodegas-francisco-barona-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-fuentenarro-sl-0",
+    "file": ".data/raw/ribera/details/bodegas-fuentenarro-sl-0.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-garcia-de-aranda-sa",
+    "file": ".data/raw/ribera/details/bodegas-garcia-de-aranda-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-hacienda-monasterio-sl",
+    "file": ".data/raw/ribera/details/bodegas-hacienda-monasterio-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-hemar-slu",
+    "file": ".data/raw/ribera/details/bodegas-hemar-slu.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-hercal-sl",
+    "file": ".data/raw/ribera/details/bodegas-hercal-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-hesvera-cb",
+    "file": ".data/raw/ribera/details/bodegas-hesvera-cb.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-hnos-paramo-arroyo-sl",
+    "file": ".data/raw/ribera/details/bodegas-hnos-paramo-arroyo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-hnos-sastre-sl",
+    "file": ".data/raw/ribera/details/bodegas-hnos-sastre-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-ismael-arroyo-sl",
+    "file": ".data/raw/ribera/details/bodegas-ismael-arroyo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-izquierdo-sl",
+    "file": ".data/raw/ribera/details/bodegas-izquierdo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-j-calvo-casajus-sl",
+    "file": ".data/raw/ribera/details/bodegas-j-calvo-casajus-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-jose-cabestrero-sl",
+    "file": ".data/raw/ribera/details/bodegas-jose-cabestrero-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-la-cepa-alta-sl",
+    "file": ".data/raw/ribera/details/bodegas-la-cepa-alta-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-la-horra-sl",
+    "file": ".data/raw/ribera/details/bodegas-la-horra-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-lambuena-sc",
+    "file": ".data/raw/ribera/details/bodegas-lambuena-sc.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-lleiroso",
+    "file": ".data/raw/ribera/details/bodegas-lleiroso.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-lopez-cristobal-sl",
+    "file": ".data/raw/ribera/details/bodegas-lopez-cristobal-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-los-astrales-sl",
+    "file": ".data/raw/ribera/details/bodegas-los-astrales-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-malacuera-sl",
+    "file": ".data/raw/ribera/details/bodegas-malacuera-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-marta-mate-sl",
+    "file": ".data/raw/ribera/details/bodegas-marta-mate-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-martin-medina-sl",
+    "file": ".data/raw/ribera/details/bodegas-martin-medina-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-monastasia-duero-sl",
+    "file": ".data/raw/ribera/details/bodegas-monastasia-duero-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-montegaredo",
+    "file": ".data/raw/ribera/details/bodegas-montegaredo.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-nabal",
+    "file": ".data/raw/ribera/details/bodegas-nabal.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-nuestro-de-diaz-bayo-sl",
+    "file": ".data/raw/ribera/details/bodegas-nuestro-de-diaz-bayo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-olimarum-sl",
+    "file": ".data/raw/ribera/details/bodegas-olimarum-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-pagos-de-mogar-sl",
+    "file": ".data/raw/ribera/details/bodegas-pagos-de-mogar-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-pascual-sa",
+    "file": ".data/raw/ribera/details/bodegas-pascual-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-penafalcon-sl",
+    "file": ".data/raw/ribera/details/bodegas-penafalcon-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-penafiel",
+    "file": ".data/raw/ribera/details/bodegas-penafiel.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-penalba-lopez-sl",
+    "file": ".data/raw/ribera/details/bodegas-penalba-lopez-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-piedras-de-san-pedro-sl",
+    "file": ".data/raw/ribera/details/bodegas-piedras-de-san-pedro-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-pinea-del-duero-sl",
+    "file": ".data/raw/ribera/details/bodegas-pinea-del-duero-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-pinord-sa",
+    "file": ".data/raw/ribera/details/bodegas-pinord-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-portia-sl",
+    "file": ".data/raw/ribera/details/bodegas-portia-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-prado-de-olmedo-sl",
+    "file": ".data/raw/ribera/details/bodegas-prado-de-olmedo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-raiz-y-quesos-paramo-de-guzman-sl",
+    "file": ".data/raw/ribera/details/bodegas-raiz-y-quesos-paramo-de-guzman-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-requiem-hispania-sl",
+    "file": ".data/raw/ribera/details/bodegas-requiem-hispania-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-resalte-de-penafiel-sau",
+    "file": ".data/raw/ribera/details/bodegas-resalte-de-penafiel-sau.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-riberalta-sa",
+    "file": ".data/raw/ribera/details/bodegas-riberalta-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-rodero-sl",
+    "file": ".data/raw/ribera/details/bodegas-rodero-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-s-arroyo-sl",
+    "file": ".data/raw/ribera/details/bodegas-s-arroyo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-santa-eulalia-sa",
+    "file": ".data/raw/ribera/details/bodegas-santa-eulalia-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-senorio-de-nava-sa",
+    "file": ".data/raw/ribera/details/bodegas-senorio-de-nava-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-servilio-arranz-sl",
+    "file": ".data/raw/ribera/details/bodegas-servilio-arranz-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-tarsus-sa",
+    "file": ".data/raw/ribera/details/bodegas-tarsus-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-teofilo-reyes-sl",
+    "file": ".data/raw/ribera/details/bodegas-teofilo-reyes-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-thesaurus-sl",
+    "file": ".data/raw/ribera/details/bodegas-thesaurus-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-tierras-de-penafiel-sl",
+    "file": ".data/raw/ribera/details/bodegas-tierras-de-penafiel-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-torrederos-sl",
+    "file": ".data/raw/ribera/details/bodegas-torrederos-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-torremoron-sdad-coop",
+    "file": ".data/raw/ribera/details/bodegas-torremoron-sdad-coop.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-traslascuestas-sl",
+    "file": ".data/raw/ribera/details/bodegas-traslascuestas-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-trus-sl",
+    "file": ".data/raw/ribera/details/bodegas-trus-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-valdaya",
+    "file": ".data/raw/ribera/details/bodegas-valdaya.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-valdevinas-sl",
+    "file": ".data/raw/ribera/details/bodegas-valdevinas-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-valdubon-sl",
+    "file": ".data/raw/ribera/details/bodegas-valdubon-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-valduero",
+    "file": ".data/raw/ribera/details/bodegas-valduero.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-valle-de-monzon-sl",
+    "file": ".data/raw/ribera/details/bodegas-valle-de-monzon-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-valparaiso-sl",
+    "file": ".data/raw/ribera/details/bodegas-valparaiso-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-valreinas",
+    "file": ".data/raw/ribera/details/bodegas-valreinas.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-vega-de-yuso",
+    "file": ".data/raw/ribera/details/bodegas-vega-de-yuso.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-vega-sicilia-sa",
+    "file": ".data/raw/ribera/details/bodegas-vega-sicilia-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-veganzones-sl",
+    "file": ".data/raw/ribera/details/bodegas-veganzones-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-vetusta",
+    "file": ".data/raw/ribera/details/bodegas-vetusta.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-vilano",
+    "file": ".data/raw/ribera/details/bodegas-vilano.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-vinum-vitae-sl",
+    "file": ".data/raw/ribera/details/bodegas-vinum-vitae-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-virtus-sl",
+    "file": ".data/raw/ribera/details/bodegas-virtus-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-vitulia-sl",
+    "file": ".data/raw/ribera/details/bodegas-vitulia-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-viyuela-sl",
+    "file": ".data/raw/ribera/details/bodegas-viyuela-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-vizcarra-sl",
+    "file": ".data/raw/ribera/details/bodegas-vizcarra-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-acena-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-acena-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-alilian-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-alilian-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-alion-sa",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-alion-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-alnardo-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-alnardo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-alto-sotillo-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-alto-sotillo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-c-acebes-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-c-acebes-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-de-hoz-sualdea-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-de-hoz-sualdea-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-escudero-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-escudero-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-frutos-aragon-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-frutos-aragon-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-gallego-zapatero-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-gallego-zapatero-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-juan-manuel-burgos-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-juan-manuel-burgos-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-monte-aixa-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-monte-aixa-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-monteabellon-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-monteabellon-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-montecastro-sa",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-montecastro-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-neo-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-neo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-rauda-sdad-coop",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-rauda-sdad-coop.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-roberik-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-roberik-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-sanz-moneo-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-sanz-moneo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-senorio-de-villalvaro",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-senorio-de-villalvaro.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-tabula-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-tabula-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-tamaral",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-tamaral.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-valdebodega-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-valdebodega-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-valderiz-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-valderiz-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-valtravieso-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-valtravieso-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-vega-real-sl",
+    "file": ".data/raw/ribera/details/bodegas-y-vinedos-vega-real-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bodegas-zifar-sl",
+    "file": ".data/raw/ribera/details/bodegas-zifar-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/bosque-de-mata-asnos-sa",
+    "file": ".data/raw/ribera/details/bosque-de-mata-asnos-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/cantovera",
+    "file": ".data/raw/ribera/details/cantovera.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/carlos-galdon-cabrera",
+    "file": ".data/raw/ribera/details/carlos-galdon-cabrera.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/casa-rojo-bodegas-y-vinedos-sl",
+    "file": ".data/raw/ribera/details/casa-rojo-bodegas-y-vinedos-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/casado-alvides-sl",
+    "file": ".data/raw/ribera/details/casado-alvides-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/castellana-de-vinos-de-crianza-sl",
+    "file": ".data/raw/ribera/details/castellana-de-vinos-de-crianza-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/centum-cadus-sl",
+    "file": ".data/raw/ribera/details/centum-cadus-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/cepas-de-castilla-slu",
+    "file": ".data/raw/ribera/details/cepas-de-castilla-slu.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/cid-bermudez-sl",
+    "file": ".data/raw/ribera/details/cid-bermudez-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/cillar-de-silos-sl",
+    "file": ".data/raw/ribera/details/cillar-de-silos-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/cocope-sc",
+    "file": ".data/raw/ribera/details/cocope-sc.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/comenge-bodegas-y-vinedos-sa",
+    "file": ".data/raw/ribera/details/comenge-bodegas-y-vinedos-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/compania-de-vinos-telmo-rodriguez-sl",
+    "file": ".data/raw/ribera/details/compania-de-vinos-telmo-rodriguez-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/compania-vinicola-solterra",
+    "file": ".data/raw/ribera/details/compania-vinicola-solterra.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/condado-de-haza-sl",
+    "file": ".data/raw/ribera/details/condado-de-haza-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/consejo-regulador-de-la-denominacion-de-origen-ribera-del-duero",
+    "file": ".data/raw/ribera/details/consejo-regulador-de-la-denominacion-de-origen-ribera-del-duero.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/convento-oreja",
+    "file": ".data/raw/ribera/details/convento-oreja.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/cuarto-lagar-sl",
+    "file": ".data/raw/ribera/details/cuarto-lagar-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dani-mabe-wines-slu",
+    "file": ".data/raw/ribera/details/dani-mabe-wines-slu.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/de-blas-serrano-sl",
+    "file": ".data/raw/ribera/details/de-blas-serrano-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dehesa-de-los-canonigos",
+    "file": ".data/raw/ribera/details/dehesa-de-los-canonigos.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dehesa-valdelaguna-sl",
+    "file": ".data/raw/ribera/details/dehesa-valdelaguna-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/distribuciones-y-exclusivas-david-sebastian-sl",
+    "file": ".data/raw/ribera/details/distribuciones-y-exclusivas-david-sebastian-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dominio-basconcillos-sl",
+    "file": ".data/raw/ribera/details/dominio-basconcillos-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dominio-de-adrada",
+    "file": ".data/raw/ribera/details/dominio-de-adrada.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dominio-de-cair-sl",
+    "file": ".data/raw/ribera/details/dominio-de-cair-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dominio-de-calogia",
+    "file": ".data/raw/ribera/details/dominio-de-calogia.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dominio-de-echauz-slu",
+    "file": ".data/raw/ribera/details/dominio-de-echauz-slu.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dominio-de-montelahorra",
+    "file": ".data/raw/ribera/details/dominio-de-montelahorra.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dominio-de-pingus-sl",
+    "file": ".data/raw/ribera/details/dominio-de-pingus-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dominio-de-salvatierra-sl",
+    "file": ".data/raw/ribera/details/dominio-de-salvatierra-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dominio-del-aguila-sl",
+    "file": ".data/raw/ribera/details/dominio-del-aguila-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dominio-del-pidio-sl",
+    "file": ".data/raw/ribera/details/dominio-del-pidio-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dominio-fournier",
+    "file": ".data/raw/ribera/details/dominio-fournier.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/dominio-romano-sl",
+    "file": ".data/raw/ribera/details/dominio-romano-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/ebano-vinedos-y-bodegas",
+    "file": ".data/raw/ribera/details/ebano-vinedos-y-bodegas.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/el-mosaico-de-baco-sl",
+    "file": ".data/raw/ribera/details/el-mosaico-de-baco-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/entrecanales-domecq-e-hijos-sa",
+    "file": ".data/raw/ribera/details/entrecanales-domecq-e-hijos-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/explotaciones-garcia-semova-sl",
+    "file": ".data/raw/ribera/details/explotaciones-garcia-semova-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/fercyser-sl",
+    "file": ".data/raw/ribera/details/fercyser-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/ferratus-bodegas-cuevas-jimenez-sl",
+    "file": ".data/raw/ribera/details/ferratus-bodegas-cuevas-jimenez-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/finca-rodma-bodegas-y-vinedos-sl",
+    "file": ".data/raw/ribera/details/finca-rodma-bodegas-y-vinedos-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/finca-villacreces-sl",
+    "file": ".data/raw/ribera/details/finca-villacreces-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/formaciones-tripartitas-sdad-coop",
+    "file": ".data/raw/ribera/details/formaciones-tripartitas-sdad-coop.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/fresvino-sl",
+    "file": ".data/raw/ribera/details/fresvino-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/garcia-carrion-1890-sl-vina-arnaiz",
+    "file": ".data/raw/ribera/details/garcia-carrion-1890-sl-vina-arnaiz.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/grandes-bodegas-sl",
+    "file": ".data/raw/ribera/details/grandes-bodegas-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/grupo-solar-de-samaniego-slu",
+    "file": ".data/raw/ribera/details/grupo-solar-de-samaniego-slu.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/grupo-vinicola-marques-de-vargas-sl",
+    "file": ".data/raw/ribera/details/grupo-vinicola-marques-de-vargas-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/hacienda-solano-sl",
+    "file": ".data/raw/ribera/details/hacienda-solano-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/hijos-de-antonio-polo-sl",
+    "file": ".data/raw/ribera/details/hijos-de-antonio-polo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/hnos-benito-olmos-cb",
+    "file": ".data/raw/ribera/details/hnos-benito-olmos-cb.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/hornillos-ballesteros-sl",
+    "file": ".data/raw/ribera/details/hornillos-ballesteros-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/hoyada-de-los-lobos-slu",
+    "file": ".data/raw/ribera/details/hoyada-de-los-lobos-slu.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/jesus-cristobal-villanueva",
+    "file": ".data/raw/ribera/details/jesus-cristobal-villanueva.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/jesus-leandro-rivera-fernandez",
+    "file": ".data/raw/ribera/details/jesus-leandro-rivera-fernandez.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/jorge-granado-fuente",
+    "file": ".data/raw/ribera/details/jorge-granado-fuente.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/jose-maria-rojo-ortega",
+    "file": ".data/raw/ribera/details/jose-maria-rojo-ortega.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/juan-miguel-andres-matey",
+    "file": ".data/raw/ribera/details/juan-miguel-andres-matey.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/la-loba",
+    "file": ".data/raw/ribera/details/la-loba.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/la-luz-del-duero-sl",
+    "file": ".data/raw/ribera/details/la-luz-del-duero-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/la-manca-de-salamanca-sl",
+    "file": ".data/raw/ribera/details/la-manca-de-salamanca-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/la-noguera-viticultura-sl",
+    "file": ".data/raw/ribera/details/la-noguera-viticultura-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/la-quinta-vendimia-sl",
+    "file": ".data/raw/ribera/details/la-quinta-vendimia-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/laderas-de-valverde-sl",
+    "file": ".data/raw/ribera/details/laderas-de-valverde-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/lagar-de-proventus-sl",
+    "file": ".data/raw/ribera/details/lagar-de-proventus-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/legaris-sl",
+    "file": ".data/raw/ribera/details/legaris-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/linaje-garsea",
+    "file": ".data/raw/ribera/details/linaje-garsea.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/lopez-morenas-sl",
+    "file": ".data/raw/ribera/details/lopez-morenas-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/lunas-de-castromoro-sl",
+    "file": ".data/raw/ribera/details/lunas-de-castromoro-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/lynus-vinedos-y-bodegas-sl",
+    "file": ".data/raw/ribera/details/lynus-vinedos-y-bodegas-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/m-chapoutier-espana-sl",
+    "file": ".data/raw/ribera/details/m-chapoutier-espana-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/manchon-mieres-sl",
+    "file": ".data/raw/ribera/details/manchon-mieres-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/maria-amparo-repiso-vallejo",
+    "file": ".data/raw/ribera/details/maria-amparo-repiso-vallejo.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/melida-wines-sl",
+    "file": ".data/raw/ribera/details/melida-wines-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/montebaco-sl",
+    "file": ".data/raw/ribera/details/montebaco-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/moral-diez-vinos-y-vinas-sl",
+    "file": ".data/raw/ribera/details/moral-diez-vinos-y-vinas-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/munoz-y-mazon-sl",
+    "file": ".data/raw/ribera/details/munoz-y-mazon-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/my-updated-title",
+    "status": "failed",
+    "error": "Unexpected detail page"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/nexus-bodegas-sl",
+    "file": ".data/raw/ribera/details/nexus-bodegas-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/nietas-de-bernabe",
+    "file": ".data/raw/ribera/details/nietas-de-bernabe.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/pago-de-carraovejas-slu",
+    "file": ".data/raw/ribera/details/pago-de-carraovejas-slu.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/pago-de-ina-sl",
+    "file": ".data/raw/ribera/details/pago-de-ina-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/pago-de-los-capellanes",
+    "file": ".data/raw/ribera/details/pago-de-los-capellanes.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/pagos-de-anguix",
+    "file": ".data/raw/ribera/details/pagos-de-anguix.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/pagos-de-matanegra-sl",
+    "file": ".data/raw/ribera/details/pagos-de-matanegra-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/pagos-de-vallejo-sl",
+    "file": ".data/raw/ribera/details/pagos-de-vallejo-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/pagos-del-rey-sl",
+    "file": ".data/raw/ribera/details/pagos-del-rey-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/paramo-de-corcos-sl",
+    "file": ".data/raw/ribera/details/paramo-de-corcos-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/paris-trimino-sl",
+    "file": ".data/raw/ribera/details/paris-trimino-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/pena-quebrada-sc",
+    "file": ".data/raw/ribera/details/pena-quebrada-sc.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/pico-cuadro-sl",
+    "file": ".data/raw/ribera/details/pico-cuadro-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/pomar-vinedos-sl",
+    "file": ".data/raw/ribera/details/pomar-vinedos-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/protos-b-ribera-duero-de-penafiel-sl",
+    "file": ".data/raw/ribera/details/protos-b-ribera-duero-de-penafiel-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/prueba-0",
+    "file": ".data/raw/ribera/details/prueba-0.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/prueba2",
+    "file": ".data/raw/ribera/details/prueba2.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/rafael-asenjo-arranz",
+    "file": ".data/raw/ribera/details/rafael-asenjo-arranz.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/ramos-ducher-slu",
+    "file": ".data/raw/ribera/details/ramos-ducher-slu.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/raul-calvo-beltran",
+    "file": ".data/raw/ribera/details/raul-calvo-beltran.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/real-sitio-de-ventosilla-sa",
+    "file": ".data/raw/ribera/details/real-sitio-de-ventosilla-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/renalterra-cb",
+    "file": ".data/raw/ribera/details/renalterra-cb.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/sat-san-pablo",
+    "file": ".data/raw/ribera/details/sat-san-pablo.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/sei-solo-bodegas-y-vinedos-slne",
+    "file": ".data/raw/ribera/details/sei-solo-bodegas-y-vinedos-slne.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/seleccion-de-torres-sl",
+    "file": ".data/raw/ribera/details/seleccion-de-torres-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/senorio-de-bocos-sa",
+    "file": ".data/raw/ribera/details/senorio-de-bocos-sa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/sociedad-vinicola-villalba-sl",
+    "file": ".data/raw/ribera/details/sociedad-vinicola-villalba-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/territorio-luthier-sl",
+    "file": ".data/raw/ribera/details/territorio-luthier-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/tiempo-vivo-s-coop",
+    "file": ".data/raw/ribera/details/tiempo-vivo-s-coop.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/tierras-el-guijarral-rudeles",
+    "file": ".data/raw/ribera/details/tierras-el-guijarral-rudeles.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/trespiedras-fuentecen-sl",
+    "file": ".data/raw/ribera/details/trespiedras-fuentecen-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/uvaguilera-sl",
+    "file": ".data/raw/ribera/details/uvaguilera-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/valdemonjas-sl",
+    "file": ".data/raw/ribera/details/valdemonjas-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/valtonar-sl",
+    "file": ".data/raw/ribera/details/valtonar-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vegaclara-sl",
+    "file": ".data/raw/ribera/details/vegaclara-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/velvety-wines",
+    "file": ".data/raw/ribera/details/velvety-wines.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vina-aguilera-sl",
+    "file": ".data/raw/ribera/details/vina-aguilera-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vina-buena",
+    "file": ".data/raw/ribera/details/vina-buena.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vina-gumiel-sl",
+    "file": ".data/raw/ribera/details/vina-gumiel-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vina-mambrilla-sl",
+    "file": ".data/raw/ribera/details/vina-mambrilla-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vina-pedrosa",
+    "file": ".data/raw/ribera/details/vina-pedrosa.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vina-solorca-sl",
+    "file": ".data/raw/ribera/details/vina-solorca-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vina-tuelda-sl",
+    "file": ".data/raw/ribera/details/vina-tuelda-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vina-valdemazon-sl",
+    "file": ".data/raw/ribera/details/vina-valdemazon-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vinas-del-jaro-sl",
+    "file": ".data/raw/ribera/details/vinas-del-jaro-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vince-john-sl",
+    "file": ".data/raw/ribera/details/vince-john-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vinedos-alonso-del-yerro-sl",
+    "file": ".data/raw/ribera/details/vinedos-alonso-del-yerro-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vinedos-y-bodegas-aster-sl",
+    "file": ".data/raw/ribera/details/vinedos-y-bodegas-aster-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vinedos-y-bodegas-garcia-figuero-sl",
+    "file": ".data/raw/ribera/details/vinedos-y-bodegas-garcia-figuero-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vinedos-y-bodegas-ribon-sl",
+    "file": ".data/raw/ribera/details/vinedos-y-bodegas-ribon-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vinos-santos-arranz-sl",
+    "file": ".data/raw/ribera/details/vinos-santos-arranz-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vinos-themera-sl",
+    "file": ".data/raw/ribera/details/vinos-themera-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/vitivinicola-de-valbuena-sl",
+    "file": ".data/raw/ribera/details/vitivinicola-de-valbuena-sl.html",
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.riberadelduero.es/bodegas/yllera-bodegas-vinedos",
+    "file": ".data/raw/ribera/details/yllera-bodegas-vinedos.html",
+    "status": "downloaded"
+  }
+]

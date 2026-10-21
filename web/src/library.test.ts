@@ -29,6 +29,12 @@ describe("personal library and sharing", () => {
     expect(url.searchParams.has("private")).toBe(false);
     expect(readShare(url.search)).toEqual({ item: { kind: item.kind, id: item.id }, camera, terrain: true });
   });
+  it("round-trips a named vineyard link", () => {
+    const vineyard: LibraryItem={kind:"vineyard",id:"named-ribera-montecastro",name:"Viñedos de Montecastro"};
+    const url=new URL(shareURL("https://winegis.com",vineyard,"ko"));
+    expect(readShare(url.search)?.item).toEqual({kind:"vineyard",id:vineyard.id});
+    expect(readLibrary(JSON.stringify({saved:[vineyard]})).saved).toEqual([vineyard]);
+  });
   it("rejects invalid targets and unsafe cameras", () => {
     expect(readShare("?kind=unknown&id=a")).toBeNull();
     expect(readShare("?kind=wine")).toBeNull();

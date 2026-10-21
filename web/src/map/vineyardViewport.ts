@@ -13,7 +13,7 @@ export function bindVineyardViewport(map:MLMap, shown:boolean, onError:(failed:b
   const b=map.getBounds(),bbox=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];
   const request=new AbortController();controller=request;
   onError(false);
-  fetch(`/api/us-vineyards?bbox=${bbox.join(',')}${map.getZoom()<12?'&area_estimates=1':''}`,{signal:request.signal})
+  fetch(`/api/us-vineyards?bbox=${bbox.join(',')}&zoom=${map.getZoom()}${map.getZoom()<12?'&area_estimates=1':''}`,{signal:request.signal})
    .then(response=>{if(!response.ok)throw new Error(String(response.status));return response.json() as Promise<FeatureCollection>;})
    .then(data=>{if(!request.signal.aborted)(map.getSource('us-vineyards') as GeoJSONSource | undefined)?.setData(data);})
    .catch(()=>{if(!request.signal.aborted){(map.getSource('us-vineyards') as GeoJSONSource | undefined)?.setData(empty);onError(true);}});

@@ -272,3 +272,9 @@ func TestMichelinFollowupAppellations(t *testing.T) {
 		}
 	}
 }
+
+func TestUnknownWineColour(t *testing.T) {
+	if !wineColours["unknown"] || wineColours["guessed-red"] {
+		t.Fatal("unverified brands need explicit unknown colour, not an inferred red")
+	}
+}

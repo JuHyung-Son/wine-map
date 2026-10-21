@@ -1,0 +1,2113 @@
+[
+  {
+    "id": "ribera-41-norte-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-aalto-bodegas-y-vinedos",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-abadia-de-acon-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-ade-gumiel-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-agricola-riova-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-alberto-y-benito-sa",
+    "status": "structured-facts-imported",
+    "brands": 10,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-alejandro-fernandez-tinto-pesquera-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-alejandro-herrero-alvarez",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-altos-del-enebro-sl",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-altos-del-terral-slu",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-arbasreina-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-arco-de-curiel",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-ausas-bodegas-y-vinedos-slu",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-avelino-vegas-sa",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-benito-rodrigo-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodega-ascension-repiso-bocos-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-bardos-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-convento-san-francisco-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-coop-nuestra-senora-de-nava",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodega-coop-san-andres",
+    "status": "structured-facts-imported",
+    "brands": 9,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodega-coop-san-pedro-regalado",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodega-coop-santa-ana",
+    "status": "structured-facts-imported",
+    "brands": 10,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodega-dario-lubiano",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-doble-r",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-emina-sl",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-la-asuncion-de-nuestra-senora-sociedad-cooperativa",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodega-la-milagrosa-sdad-coop",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-los-imposibles-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodega-los-matucos-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodega-los-olmos-sociedad-cooperativa",
+    "status": "structured-facts-imported",
+    "brands": 12,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodega-matarromera",
+    "status": "structured-facts-imported",
+    "brands": 13,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-quintafiel-sl",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodega-renacimiento",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-roquesan-sociedad-cooperativa",
+    "status": "structured-facts-imported",
+    "brands": 13,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodega-san-gabriel",
+    "status": "structured-facts-imported",
+    "brands": 10,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-san-roque-de-la-encina-sdad-coop",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-severino-sanz-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-tierra-aranda",
+    "status": "structured-facts-imported",
+    "brands": 9,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-tomas-postigo",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-valdrinal",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-y-vinedos-artio-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-y-vinedos-martin-berdugo-sl",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodega-y-vinedos-milenico-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-abadia-la-arroyada-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-abadia-san-quirce-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-alto-miraltares-sl",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-antidoto-sl",
+    "status": "structured-facts-imported",
+    "brands": 9,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-arrocal-sl",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-arzuaga-navarro-sl",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-asenjo-manso-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-baden-numen-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-balbas-sl",
+    "status": "structured-facts-imported",
+    "brands": 11,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-bohorquez-sl",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-briones-abad-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-cantamora-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-carramimbre-sa",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-castillejo-de-robledo-sa",
+    "status": "structured-facts-imported",
+    "brands": 22,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-cepa-21-sa",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-convento-de-las-claras-sl",
+    "status": "structured-facts-imported",
+    "brands": 10,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-cruz-de-alba-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-de-los-rios-prieto-sl",
+    "status": "structured-facts-imported",
+    "brands": 9,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-de-postin-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-del-campo-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-diez-llorente-sl",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-dominio-de-atauta",
+    "status": "structured-facts-imported",
+    "brands": 17,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-el-inicio",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-el-lagar-de-isilla-sa",
+    "status": "structured-facts-imported",
+    "brands": 9,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-emilio-moro-sl",
+    "status": "structured-facts-imported",
+    "brands": 11,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-epifanio-rivera-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-federico-slu",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-felix-callejo-sa",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-finca-la-capilla",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-francisco-barona-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-fuentenarro-sl-0",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-garcia-de-aranda-sa",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-hacienda-monasterio-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-hemar-slu",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-hercal-sl",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-hesvera-cb",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-hnos-paramo-arroyo-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-hnos-sastre-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-ismael-arroyo-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-izquierdo-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-j-calvo-casajus-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-jose-cabestrero-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-la-cepa-alta-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-la-horra-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-lambuena-sc",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-lleiroso",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-lopez-cristobal-sl",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-los-astrales-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-malacuera-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-marta-mate-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-martin-medina-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-monastasia-duero-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-montegaredo",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-nabal",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-nuestro-de-diaz-bayo-sl",
+    "status": "structured-facts-imported",
+    "brands": 21,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-olimarum-sl",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-pagos-de-mogar-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-pascual-sa",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-penafalcon-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-penafiel",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-penalba-lopez-sl",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-piedras-de-san-pedro-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-pinea-del-duero-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-pinord-sa",
+    "status": "structured-facts-imported",
+    "brands": 11,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-portia-sl",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-prado-de-olmedo-sl",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-raiz-y-quesos-paramo-de-guzman-sl",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-requiem-hispania-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-resalte-de-penafiel-sau",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-riberalta-sa",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-rodero-sl",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-s-arroyo-sl",
+    "status": "structured-facts-imported",
+    "brands": 12,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-santa-eulalia-sa",
+    "status": "structured-facts-imported",
+    "brands": 22,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-senorio-de-nava-sa",
+    "status": "structured-facts-imported",
+    "brands": 18,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-servilio-arranz-sl",
+    "status": "structured-facts-imported",
+    "brands": 9,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-tarsus-sa",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-teofilo-reyes-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-thesaurus-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-tierras-de-penafiel-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-torrederos-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-torremoron-sdad-coop",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-traslascuestas-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-trus-sl",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-valdaya",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-valdevinas-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-valdubon-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-valduero",
+    "status": "structured-facts-imported",
+    "brands": 9,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-valle-de-monzon-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-valparaiso-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-valreinas",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-vega-de-yuso",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-vega-sicilia-sa",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-veganzones-sl",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-vetusta",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-vilano",
+    "status": "structured-facts-imported",
+    "brands": 27,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-vinum-vitae-sl",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-virtus-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-vitulia-sl",
+    "status": "structured-facts-imported",
+    "brands": 10,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-viyuela-sl",
+    "status": "structured-facts-imported",
+    "brands": 13,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-vizcarra-sl",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-acena-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-alilian-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-alion-sa",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-alnardo-sl",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-alto-sotillo-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-c-acebes-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-de-hoz-sualdea-sl",
+    "status": "structured-facts-imported",
+    "brands": 11,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-escudero-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-frutos-aragon-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-gallego-zapatero-sl",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-juan-manuel-burgos-sl",
+    "status": "structured-facts-imported",
+    "brands": 12,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-monte-aixa-sl",
+    "status": "structured-facts-imported",
+    "brands": 12,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-monteabellon-sl",
+    "status": "structured-facts-imported",
+    "brands": 15,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-montecastro-sa",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-neo-sl",
+    "status": "structured-facts-imported",
+    "brands": 29,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-rauda-sdad-coop",
+    "status": "structured-facts-imported",
+    "brands": 9,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-roberik-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-sanz-moneo-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-senorio-de-villalvaro",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-tabula-sl",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-tamaral",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-valdebodega-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-valderiz-sl",
+    "status": "structured-facts-imported",
+    "brands": 12,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-valtravieso-sl",
+    "status": "structured-facts-imported",
+    "brands": 11,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-vega-real-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bodegas-zifar-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-bosque-de-mata-asnos-sa",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-cantovera",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-carlos-galdon-cabrera",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-casa-rojo-bodegas-y-vinedos-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-casado-alvides-sl",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-castellana-de-vinos-de-crianza-sl",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-centum-cadus-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-cepas-de-castilla-slu",
+    "status": "structured-facts-imported",
+    "brands": 11,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-cid-bermudez-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-cillar-de-silos-sl",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-cocope-sc",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-comenge-bodegas-y-vinedos-sa",
+    "status": "structured-facts-imported",
+    "brands": 9,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-compania-de-vinos-telmo-rodriguez-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-compania-vinicola-solterra",
+    "status": "structured-facts-imported",
+    "brands": 12,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-condado-de-haza-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-consejo-regulador-de-la-denominacion-de-origen-ribera-del-duero",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-convento-oreja",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-cuarto-lagar-sl",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-dani-mabe-wines-slu",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-de-blas-serrano-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-dehesa-de-los-canonigos",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-dehesa-valdelaguna-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-distribuciones-y-exclusivas-david-sebastian-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-dominio-basconcillos-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-dominio-de-adrada",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-dominio-de-cair-sl",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-dominio-de-calogia",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-dominio-de-echauz-slu",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-dominio-de-montelahorra",
+    "status": "structured-facts-imported",
+    "brands": 10,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-dominio-de-pingus-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-dominio-de-salvatierra-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-dominio-del-aguila-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-dominio-del-pidio-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-dominio-fournier",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-dominio-romano-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-ebano-vinedos-y-bodegas",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-el-mosaico-de-baco-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-entrecanales-domecq-e-hijos-sa",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-explotaciones-garcia-semova-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-fercyser-sl",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-ferratus-bodegas-cuevas-jimenez-sl",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-finca-rodma-bodegas-y-vinedos-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-finca-villacreces-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-formaciones-tripartitas-sdad-coop",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-fresvino-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-garcia-carrion-1890-sl-vina-arnaiz",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-grandes-bodegas-sl",
+    "status": "structured-facts-imported",
+    "brands": 18,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-grupo-solar-de-samaniego-slu",
+    "status": "structured-facts-imported",
+    "brands": 11,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-grupo-vinicola-marques-de-vargas-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-hacienda-solano-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-hijos-de-antonio-polo-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-hnos-benito-olmos-cb",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-hornillos-ballesteros-sl",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-hoyada-de-los-lobos-slu",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-jesus-cristobal-villanueva",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-jesus-leandro-rivera-fernandez",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-jorge-granado-fuente",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-jose-maria-rojo-ortega",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-juan-miguel-andres-matey",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-la-loba",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-la-luz-del-duero-sl",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-la-manca-de-salamanca-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-la-noguera-viticultura-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-la-quinta-vendimia-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-laderas-de-valverde-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-lagar-de-proventus-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-legaris-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-linaje-garsea",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-lopez-morenas-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-lunas-de-castromoro-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-lynus-vinedos-y-bodegas-sl",
+    "status": "structured-facts-imported",
+    "brands": 10,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-m-chapoutier-espana-sl",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-manchon-mieres-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-maria-amparo-repiso-vallejo",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-melida-wines-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-montebaco-sl",
+    "status": "structured-facts-imported",
+    "brands": 16,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-moral-diez-vinos-y-vinas-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-munoz-y-mazon-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-my-updated-title",
+    "status": "detail-unavailable"
+  },
+  {
+    "id": "ribera-nexus-bodegas-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-nietas-de-bernabe",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-pago-de-carraovejas-slu",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-pago-de-ina-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-pago-de-los-capellanes",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-pagos-de-anguix",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-pagos-de-matanegra-sl",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-pagos-de-vallejo-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-pagos-del-rey-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-paramo-de-corcos-sl",
+    "status": "structured-facts-imported",
+    "brands": 9,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-paris-trimino-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-pena-quebrada-sc",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-pico-cuadro-sl",
+    "status": "structured-facts-imported",
+    "brands": 9,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-pomar-vinedos-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-protos-b-ribera-duero-de-penafiel-sl",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-prueba-0",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-prueba2",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-rafael-asenjo-arranz",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-ramos-ducher-slu",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-raul-calvo-beltran",
+    "status": "structured-facts-imported",
+    "brands": 19,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-real-sitio-de-ventosilla-sa",
+    "status": "structured-facts-imported",
+    "brands": 17,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-renalterra-cb",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-sat-san-pablo",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-sei-solo-bodegas-y-vinedos-slne",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-seleccion-de-torres-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-senorio-de-bocos-sa",
+    "status": "structured-facts-imported",
+    "brands": 13,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-sociedad-vinicola-villalba-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-territorio-luthier-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-tiempo-vivo-s-coop",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-tierras-el-guijarral-rudeles",
+    "status": "structured-facts-imported",
+    "brands": 6,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-trespiedras-fuentecen-sl",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-uvaguilera-sl",
+    "status": "structured-facts-imported",
+    "brands": 9,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-valdemonjas-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-valtonar-sl",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-vegaclara-sl",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-velvety-wines",
+    "status": "structured-facts-imported",
+    "brands": 0,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-vina-aguilera-sl",
+    "status": "structured-facts-imported",
+    "brands": 7,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-vina-buena",
+    "status": "structured-facts-imported",
+    "brands": 50,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-vina-gumiel-sl",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-vina-mambrilla-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-vina-pedrosa",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-vina-solorca-sl",
+    "status": "structured-facts-imported",
+    "brands": 19,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-vina-tuelda-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-vina-valdemazon-sl",
+    "status": "structured-facts-imported",
+    "brands": 1,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-vinas-del-jaro-sl",
+    "status": "structured-facts-imported",
+    "brands": 5,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-vince-john-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-vinedos-alonso-del-yerro-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-vinedos-y-bodegas-aster-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-vinedos-y-bodegas-garcia-figuero-sl",
+    "status": "structured-facts-imported",
+    "brands": 8,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-vinedos-y-bodegas-ribon-sl",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  },
+  {
+    "id": "ribera-vinos-santos-arranz-sl",
+    "status": "structured-facts-imported",
+    "brands": 3,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-vinos-themera-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-vitivinicola-de-valbuena-sl",
+    "status": "structured-facts-imported",
+    "brands": 2,
+    "address": true,
+    "site": false
+  },
+  {
+    "id": "ribera-yllera-bodegas-vinedos",
+    "status": "structured-facts-imported",
+    "brands": 4,
+    "address": true,
+    "site": true
+  }
+]

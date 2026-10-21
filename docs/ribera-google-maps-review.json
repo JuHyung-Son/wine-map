@@ -1,0 +1,826 @@
+[
+  {
+    "id": "ribera-bodegas-cantamora-sl",
+    "status": "verified-place",
+    "maps_name": "Bodegas Cantamora",
+    "maps_address": "Tr.ª de las Eras, 2, 47315 Pesquera de Duero",
+    "maps_website": "bodegascantamora.com",
+    "source_url": "https://www.google.com/maps/place/Bodegas+Cantamora/data=!4m6!3m5!1s0xd46ee8150000001:0xb220703b7fc5c566!8m2!3d41.6389599!4d-4.156912!16s%2Fg%2F1tf6t2xc",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.156912,
+      41.6389599
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-cantamora-sl",
+    "official_address": "Travesía de las Eras, 2, 47315, Pesquera de Duero, Valladolid, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-bodegas-felix-callejo-sa",
+    "status": "verified-place",
+    "maps_name": "Bodegas Félix Callejo - Ribera del Duero",
+    "maps_address": "Av. del Cid, km 16, 09441 Sotillo de la Ribera",
+    "maps_website": "bodegasfelixcallejo.com",
+    "source_url": "https://www.google.com/maps/place/Bodegas+F%C3%A9lix+Callejo+-+Ribera+del+Duero/data=!4m6!3m5!1s0xd4683fff99380bd:0xad77998b235db8e8!8m2!3d41.7771156!4d-3.8327995!16s%2Fg%2F1q5bprz40",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.8327995,
+      41.7771156
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-felix-callejo-sa",
+    "official_address": "Avenida del Cid, km. 16, 09441, Sotillo de la Ribera, Burgos, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-bodegas-lopez-cristobal-sl",
+    "status": "verified-place",
+    "maps_name": "Bodegas López Cristóbal",
+    "maps_address": "BU-122 Km 1.5, Ctra. Estación s/n, 09300 Burgos",
+    "maps_website": "lopezcristobal.com",
+    "source_url": "https://www.google.com/maps/place/Bodegas+L%C3%B3pez+Crist%C3%B3bal/data=!4m6!3m5!1s0xd4690110834d587:0x1a83fbab51e86862!8m2!3d41.6804744!4d-3.9190413!16s%2Fg%2F11bymt8yh_",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.9190413,
+      41.6804744
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-lopez-cristobal-sl",
+    "official_address": "Barrio Estación s/n, 09300, ROA, Burgos, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-bodegas-penafalcon-sl",
+    "status": "verified-place",
+    "maps_name": "Bodegas Peñafalcón SL",
+    "maps_address": "C. Pisuerga 42, 47300 Peñafiel",
+    "maps_website": "bodegaspenafalcon.com",
+    "source_url": "https://www.google.com/maps/place/Bodegas+Pe%C3%B1afalc%C3%B3n+SL/data=!4m6!3m5!1s0xd46eb78b800cc35:0x100bfe40a7dbfee!8m2!3d41.6020942!4d-4.1090662!16s%2Fg%2F1tn072w1",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.1090662,
+      41.6020942
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-penafalcon-sl",
+    "official_address": "C/ PISUERGA, PARCELA 42 DEL POLÍGONO IND. VA 35, 47300, PEÑAFIEL, Valladolid, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-bodegas-piedras-de-san-pedro-sl",
+    "status": "verified-place",
+    "maps_name": "Bodegas Piedras de San Pedro",
+    "maps_address": "C. Arrabal Eras 40, 47315 Pesquera de Duero",
+    "maps_website": "piedrasdesanpedro.com",
+    "source_url": "https://www.google.com/maps/place/Bodegas+Piedras+de+San+Pedro/data=!4m6!3m5!1s0xd46ee844a430c25:0x9587961e7f6b8d3d!8m2!3d41.6396889!4d-4.1588547!16s%2Fg%2F119tbyfh8",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.1588547,
+      41.6396889
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-piedras-de-san-pedro-sl",
+    "official_address": "C/ ARRABALERAS, 14, 47315, PESQUERA DE DUERO, Valladolid, España",
+    "match_evidence": "Google street number 40 differs from directory 14; owner technical sheet confirms Arrabaleras 40. Coordinates from Google place !3d/!4d, not map camera.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary.",
+    "identity_source": "https://piedrasdesanpedro.com/wp-content/uploads/2023/02/ESPANOL-FICHA-LOCULTO-CRIANZA_V2.pdf"
+  },
+  {
+    "id": "ribera-bodegas-riberalta-sa",
+    "status": "verified-place",
+    "maps_name": "Riberalta-Ribera del Duero",
+    "maps_address": "Autovía NI Madrid-Irun km 168, 09370 Gumiel de Izán",
+    "maps_website": "bodegasriberalta.com",
+    "source_url": "https://www.google.com/maps/place/Riberalta-Ribera+del+Duero/data=!4m6!3m5!1s0xd4429710b9128ef:0xa83e9037e6d24bd8!8m2!3d41.755626!4d-3.686513!16s%2Fg%2F1vr1xyn8",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.686513,
+      41.755626
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-riberalta-sa",
+    "official_address": "Autovía NI Madrid-Irun km 168, 09370, GUMIEL DE IZAN, Burgos, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-bodegas-tarsus-sa",
+    "status": "verified-place",
+    "maps_name": "Bodegas Tarsus - Ribera del Duero",
+    "maps_address": "09300 Burgos",
+    "maps_website": "tarsusvino.com",
+    "source_url": "https://www.google.com/maps/place/Bodegas+Tarsus+-+Ribera+del+Duero/data=!4m6!3m5!1s0xd468f3c85ba4217:0xe27c53f7909c45ba!8m2!3d41.7322731!4d-3.9211497!16s%2Fg%2F1tjh0p98",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.9211497,
+      41.7322731
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-tarsus-sa",
+    "official_address": "Ctra. Roa-Anguix, Km.3, 09313, ANGUIX, Burgos, España",
+    "match_evidence": "Google name and owner website match; owner contact page confirms Ctra. Roa-Anguix Km 3. Google address itself only names Burgos. Coordinates from Google place !3d/!4d, not map camera.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary.",
+    "identity_source": "https://www.tarsusvino.com/es/contacto"
+  },
+  {
+    "id": "ribera-bodegas-trus-sl",
+    "status": "verified-place",
+    "maps_name": "Bodegas Trus",
+    "maps_address": "Crta. Pesquera Duero, Carr. de Encinas Km 3, 47316 Piñel de Abajo",
+    "maps_website": "palaciosvinosdefinca.com",
+    "source_url": "https://www.google.com/maps/place/Bodegas+Trus/data=!4m6!3m5!1s0xd47131ee01a6e2d:0xeeeeaa6d1a1a7a1e!8m2!3d41.6681916!4d-4.1480975!16s%2Fg%2F1hc1b5nkp",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.1480975,
+      41.6681916
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-trus-sl",
+    "official_address": "CTRA. PESQUERA DE DUERO-ENCINAS, KM. 3, 47316, PIÑEL DE ABAJO, Valladolid, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-bodegas-valparaiso-sl",
+    "status": "verified-place",
+    "maps_name": "Marqués de Valparaíso - Ribera del Duero",
+    "maps_address": "Paraje Los Llanillos S/N, 09370 Quintana del Pidio",
+    "maps_website": "bodegasvalparaiso.com",
+    "source_url": "https://www.google.com/maps/place/Marqu%C3%A9s+de+Valpara%C3%ADso+-+Ribera+del+Duero/data=!4m6!3m5!1s0xd46820b91ea8185:0xe6af576a4ed66194!8m2!3d41.7631422!4d-3.7493948!16s%2Fg%2F1vn9qd5t",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.7493948,
+      41.7631422
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-valparaiso-sl",
+    "official_address": "BODEGAS VALPARAISO, S.L., 09370, QUINTANA DEL PIDIO, Burgos, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-sanz-moneo-sl",
+    "status": "verified-place",
+    "maps_name": "Moneo - Ribera del Duero",
+    "maps_address": "Tr.ª Cam. Solegar 1B, 09442 Terradillos de Esgueva",
+    "maps_website": "terradillosdeesgueva.es/empresas-y-negocios/bodegas-y-vinedos-sanz-moneo-sl-do-ribera-del-duero",
+    "source_url": "https://www.google.com/maps/place/Moneo+-+Ribera+del+Duero/data=!4m6!3m5!1s0xd4687205489a13d:0xec12239014602731!8m2!3d41.8182305!4d-3.8429072!16s%2Fg%2F11dxl9d0bf",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.8429072,
+      41.8182305
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-sanz-moneo-sl",
+    "official_address": "C/ EL SALGAR, 09350, TERRADILLOS DE ESGUEVA, Burgos, España",
+    "match_evidence": "Google Moneo place links directly to municipality page naming Bodegas y Viñedos Sanz Moneo SL; locality matches. Coordinates from Google place !3d/!4d, not map camera.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary.",
+    "identity_source": "https://terradillosdeesgueva.es/empresas-y-negocios/bodegas-y-vinedos-sanz-moneo-sl-do-ribera-del-duero"
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-valdebodega-sl",
+    "status": "verified-place",
+    "maps_name": "Bodegas y Viñedos Valdebodega S.L. - Ribera del Duero",
+    "maps_address": "C. Valbuena 19, 47359 San Bernardo",
+    "maps_website": "valdebodega.com",
+    "source_url": "https://www.google.com/maps/place/Bodegas+y+Vi%C3%B1edos+Valdebodega+S.L.+-+Ribera+del+Duero/data=!4m6!3m5!1s0xd46e5b016b7941d:0x1b669cc9ba3b29b5!8m2!3d41.6365475!4d-4.2608275!16s%2Fg%2F1trvmrdv",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.2608275,
+      41.6365475
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-valdebodega-sl",
+    "official_address": "C/VALBUENA, 47359, VALBUENA DE DUERO, Valladolid, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-bodegas-y-vinedos-valderiz-sl",
+    "status": "verified-place",
+    "maps_name": "bodegas y viñedos valderiz sl",
+    "maps_address": "Ctra. Pedrosa Km 1, 09300 Roa",
+    "maps_website": "valderiz.com",
+    "source_url": "https://www.google.com/maps/place/bodegas+y+vi%C3%B1edos+valderiz+sl/data=!4m6!3m5!1s0xd468fd957658451:0xe9cfbe6c2e1b11ae!8m2!3d41.7000442!4d-3.9407404!16s%2Fg%2F1tf6hyxq",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.9407404,
+      41.7000442
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-valderiz-sl",
+    "official_address": "Ctra. Pedrosa, Km 1, 09300, Roa, Burgos, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-compania-vinicola-solterra",
+    "status": "verified-place",
+    "maps_name": "Bodega Solterra (Compañía Vinícola Solterra)",
+    "maps_address": "Carretera de Pedrosa km 1.5, 09300 Roa",
+    "maps_website": "cvsolterra.com",
+    "source_url": "https://www.google.com/maps/place/Bodega+Solterra+%28Compa%C3%B1%C3%ADa+Vin%C3%ADcola+Solterra%29/data=!4m6!3m5!1s0xd468fd2cc59025d:0x75cd384d61257d01!8m2!3d41.701355!4d-3.94687!16s%2Fg%2F11cnc9lx40",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.94687,
+      41.701355
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/compania-vinicola-solterra",
+    "official_address": "CTRA. ROA-PEDROSA, KM1,2, 09300, ROA, Burgos, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-cuarto-lagar-sl",
+    "status": "verified-place",
+    "maps_name": "Cuarto Lagar S.L.U",
+    "maps_address": "Cam. Fuentecambron 10, 42328 Miño de San Esteban",
+    "maps_website": "cuartolagar.com",
+    "source_url": "https://www.google.com/maps/place/Cuarto+Lagar+S.L.U/data=!4m6!3m5!1s0xd446b72f461d04b:0xb71b8b6c1721c0e3!8m2!3d41.5357117!4d-3.3446572!16s%2Fg%2F11vr97ywfr",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.3446572,
+      41.5357117
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/cuarto-lagar-sl",
+    "official_address": "Camino de Fuentecambrón nº10, 42328, Miño de San Esteban, Soria, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-dominio-de-echauz-slu",
+    "status": "verified-place",
+    "maps_name": "Dominio de Echauz",
+    "maps_address": "Carr. Zayas, 42351 Zayas de Báscones",
+    "maps_website": "echauz.com",
+    "source_url": "https://www.google.com/maps/place/Dominio+de+Echauz/data=!4m6!3m5!1s0xd44456b7e0302fd:0x6fc7a642e7df2e61!8m2!3d41.6836221!4d-3.2656288!16s%2Fg%2F11wqczk749",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.2656288,
+      41.6836221
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/dominio-de-echauz-slu",
+    "official_address": "Zayas de Báscones s/n., 42351, ZAYAS DE BASCONES, Soria, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-la-loba",
+    "status": "verified-place",
+    "maps_name": "La Loba",
+    "maps_address": "Pl. Frontón 7, 42351 Matanza de Soria",
+    "maps_website": "laloba.es",
+    "source_url": "https://www.google.com/maps/place/La+Loba/data=!4m6!3m5!1s0xd445d041c514ac7:0x2564c12f63f8eda!8m2!3d41.6345134!4d-3.2134878!16s%2Fg%2F11fpjn60z0",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.2134878,
+      41.6345134
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/la-loba",
+    "official_address": "Plaza Frontón, 7, 42351, Matanza de Soria, Soria, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-linaje-garsea",
+    "status": "verified-place",
+    "maps_name": "Bodegas y Viñedos Linaje Garsea - Ribera del Duero",
+    "maps_address": "Carr. Valladolid Km 273, 09391 Burgos",
+    "maps_website": "linajegarsea.com",
+    "source_url": "https://www.google.com/maps/place/Bodegas+y+Vi%C3%B1edos+Linaje+Garsea+-+Ribera+del+Duero/data=!4m6!3m5!1s0xd442725d27db6ab:0x92d28ba50f5c68b9!8m2!3d41.6644524!4d-3.7430579!16s%2Fg%2F11fj5cfz6n",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.7430579,
+      41.6644524
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/linaje-garsea",
+    "official_address": "Ctra. Valladolid-Soria km 273, 09391, Castrillo de la Vega, Burgos, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-lynus-vinedos-y-bodegas-sl",
+    "status": "verified-place",
+    "maps_name": "Lynus Viñedos y Bodegas",
+    "maps_address": "Camino Cotarras s/n, 47360 Quintanilla de Arriba",
+    "maps_website": "lynus.es",
+    "source_url": "https://www.google.com/maps/place/Lynus+Vi%C3%B1edos+y+Bodegas/data=!4m6!3m5!1s0xd46e245c1187589:0xa3407e780b4523f!8m2!3d41.6185061!4d-4.2316799!16s%2Fg%2F11gff4qn5d",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.2316799,
+      41.6185061
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/lynus-vinedos-y-bodegas-sl",
+    "official_address": "Camino Cotarras, s/n, 47360, Quintanilla de Arriba, Valladolid, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-munoz-y-mazon-sl",
+    "status": "verified-place",
+    "maps_name": "Bodegas Muñoz y Mazón, S.L. - Ribera del Duero",
+    "maps_address": "Valle de Esgueva 12, 09310 Villatuelda",
+    "maps_website": "riberadelduero.es/bodegas/munoz-y-mazon-sl",
+    "source_url": "https://www.google.com/maps/place/Bodegas+Mu%C3%B1oz+y+Maz%C3%B3n%2C+S.L.+-+Ribera+del+Duero/data=!4m6!3m5!1s0xd4687b48e8e78a3:0x1a65f90ddde4a742!8m2!3d41.8166803!4d-3.8820568!16s%2Fg%2F11gd1s102w",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.8820568,
+      41.8166803
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/munoz-y-mazon-sl",
+    "official_address": "Carretera Tortoles - Bahabon de Esgueva, s/n, 09310, Villatuelda, Burgos, España",
+    "match_evidence": "Google links directly to this exact official DO directory entry. Street differs; directory address is retained. Coordinates from Google place !3d/!4d, not map camera.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-vina-solorca-sl",
+    "status": "verified-place",
+    "maps_name": "Bodega Viña Solorca",
+    "maps_address": "BU-134 S/N, 09300 Roa",
+    "maps_website": "bodegassolorca.com",
+    "source_url": "https://www.google.com/maps/place/Bodega+Vi%C3%B1a+Solorca/data=!4m6!3m5!1s0xd468fe6019b700f:0xdfc0ab25f48fd8d1!8m2!3d41.7045081!4d-3.9213868!16s%2Fg%2F11c58rk_6n",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.9213868,
+      41.7045081
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/vina-solorca-sl",
+    "official_address": "Camino de Solorca, s/n, 09300, ROA, Burgos, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-vina-valdemazon-sl",
+    "status": "verified-place",
+    "maps_name": "Bodega Viña Valdemazón",
+    "maps_address": "Plaza Sur 3, 47359 Olivares de Duero",
+    "maps_website": "valdemazon.com",
+    "source_url": "https://www.google.com/maps/place/Bodega+Vi%C3%B1a+Valdemaz%C3%B3n/data=!4m6!3m5!1s0xd46e256352d3cb7:0x8f9828316e4017d9!8m2!3d41.6370247!4d-4.3645009!16s%2Fg%2F1tfqbjpw",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.3645009,
+      41.6370247
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/vina-valdemazon-sl",
+    "official_address": "PLAZA SUR, 47359, OLIVARES DE DUERO, Valladolid, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-bodegas-thesaurus-sl",
+    "status": "verified-place",
+    "maps_name": "Bodegas Thesaurus",
+    "maps_address": "Ctra. Valladolid 14, 47270 Cigales",
+    "maps_website": "bodegasthesaurus.com",
+    "source_url": "https://www.google.com/maps/place/Bodegas+Thesaurus/data=!4m6!3m5!1s0xd470cc218e7469d:0x86dddd5c58fde503!8m2!3d41.7200275!4d-4.7096851!16s%2Fg%2F11hd9nzxhk",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.7096851,
+      41.7200275
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-thesaurus-sl",
+    "official_address": "Ctra. Valladolid, 14, 47270, Cigales, Valladolid, España",
+    "match_evidence": "Exact producer name, website and Ctra. Valladolid 14 Cigales address match. This is outside the reference DO boundary; retained as actual business location, not vineyard or DO coverage. Coordinates from Google place !3d/!4d, not map camera.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-bodegas-de-postin-sl",
+    "status": "verified-place",
+    "maps_name": "BODEGAS DE POSTÍN S.L.",
+    "maps_address": "Zayas de Báscones s/n, 42351 Zayas de Báscones",
+    "maps_website": "depostin.es",
+    "source_url": "https://www.google.com/maps/place/BODEGAS+DE+POST%C3%8DN+S.L./data=!4m6!3m5!1s0xd444511aa9f54ef:0x5430be0f5d348530!8m2!3d41.6860504!4d-3.2751364!16s%2Fg%2F11y47bgwhf",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.2751364,
+      41.6860504
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-de-postin-sl",
+    "official_address": "C/ Zayas de Báscones s/n., 42351, Zayas de Báscones, Soria, España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-lagar-de-proventus-sl",
+    "status": "verified-place",
+    "maps_name": "Bodega Tr3smano - Ribera del Duero",
+    "maps_address": "Pago de las Bodegas s/n, 47314 Padilla de Duero",
+    "maps_website": "tresmano.com",
+    "source_url": "https://www.google.com/maps/place/Bodega+Tr3smano+-+Ribera+del+Duero/data=!4m6!3m5!1s0xd46eeb0046264bb:0x5736f475a817f9af!8m2!3d41.6157822!4d-4.1633637!16s%2Fg%2F11c562gqqd",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.1633637,
+      41.6157822
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/lagar-de-proventus-sl",
+    "official_address": "PAGO DE LAS BODEGAS, 47300, PADILLA DE DUERO, Valladolid, España",
+    "match_evidence": "Google Tr3smano matches TR3SMANO/LAGAR TR3SMANO brands in official directory and Pago de las Bodegas address. Coordinates from Google place !3d/!4d, not map camera.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-grupo-solar-de-samaniego-slu",
+    "status": "verified-place",
+    "maps_name": "Bodegas Durón - Ribera del Duero",
+    "maps_address": "Roa Km 3.800, 09300 La Horra",
+    "maps_website": "bodegasduron.com",
+    "source_url": "https://www.google.com/maps/place/Bodegas+Dur%C3%B3n+-+Ribera+del+Duero/data=!4m6!3m5!1s0xd468fe20309f64f:0x81a7c5dd0621a703!8m2!3d41.7227342!4d-3.9036319!16s%2Fg%2F1tnl2qbb",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.9036319,
+      41.7227342
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/grupo-solar-de-samaniego-slu",
+    "official_address": "CARRETERA ROA-LA HORRA KM 3,800, 09300, ROA, Burgos, España",
+    "match_evidence": "Used Durón winery: matches official registered DURÓN brand and road km 3.800. Rejected Solar de Samaniego winery in Laguardia (different region). Coordinates from Google place !3d/!4d, not map camera.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-grupo-vinicola-marques-de-vargas-sl",
+    "status": "verified-place",
+    "maps_name": "Bodegas y Viñedos del Conde San Cristóbal",
+    "maps_address": "N-122 303, 47300 Peñafiel",
+    "maps_website": "marquesdevargas.com/es/bodegas/bodega-conde-san-cristobal/",
+    "source_url": "https://www.google.com/maps/place/Bodegas+y+Vi%C3%B1edos+del+Conde+San+Crist%C3%B3bal/data=!4m6!3m5!1s0xd46eb841c9ea20d:0x38adc33add95884f!8m2!3d41.608927!4d-4.0692803!16s%2Fg%2F1tj4jc7m",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.0692803,
+      41.608927
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/grupo-vinicola-marques-de-vargas-sl",
+    "official_address": "CTRA. VALLADOLID-SORIA, KM. 303, 47300, PEÑAFIEL, Valladolid, España",
+    "match_evidence": "Used Conde San Cristóbal winery: matches official registered CONDE DE SAN CRISTOBAL brand and N-122 km303. Rejected Rioja branch. Coordinates from Google place !3d/!4d, not map camera.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-alejandro-herrero-alvarez",
+    "status": "verified-place",
+    "maps_name": "Bodega Alejandro Herrero (Vinos Valbuena)",
+    "maps_address": "C. José Antonio, 47359 Valbuena de Duero",
+    "maps_website": "vinosvalbuena.es",
+    "source_url": "https://www.google.com/maps/place/Bodega+Alejandro+Herrero+%28Vinos+Valbuena%29/data=!4m6!3m5!1s0xd46e5ce5629d80d:0xc87d98a016bd343!8m2!3d41.642464!4d-4.2936363!16s%2Fg%2F11sgz150_6",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.2936363,
+      41.642464
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/alejandro-herrero-alvarez",
+    "official_address": "España",
+    "match_evidence": "Google Alejandro Herrero winery and Vinos Valbuena owner site match. Owner site links to press profile identifying Alejandro Herrero Álvarez; no official street address was available. Coordinates from Google place !3d/!4d, not map camera. Official directory lacks a street address; Google business identity match is not independently GPS verified.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary.",
+    "identity_source": "https://vinosvalbuena.es/"
+  },
+  {
+    "id": "ribera-bodegas-francisco-barona-sl",
+    "status": "verified-place",
+    "maps_name": "BODEGAS FRANCISCO BARONA S.L. - Ribera del Duero",
+    "maps_address": "Carretera circunvalación s/n, 09300 Roa",
+    "maps_website": "franciscobarona.com",
+    "source_url": "https://www.google.com/maps/place/BODEGAS+FRANCISCO+BARONA+S.L.+-+Ribera+del+Duero/data=!4m6!3m5!1s0xd45fca0e73e1aa1:0x24f0450dcb55e75c!8m2!3d41.6999586!4d-3.9264449!16s%2Fg%2F11qs7sfzqj",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.9264449,
+      41.6999586
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-francisco-barona-sl",
+    "official_address": "España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport. Official directory lacks a street address; Google business identity match is not independently GPS verified.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-bodegas-monastasia-duero-sl",
+    "status": "verified-place",
+    "maps_name": "Finca Monastasia (Bodega Monastasia Duero)",
+    "maps_address": "Carretera de Valoria km 7, 47315 Pesquera de Duero",
+    "maps_website": "",
+    "source_url": "https://www.google.com/maps/place/Finca+Monastasia+%28Bodega+Monastasia+Duero%29/data=!4m6!3m5!1s0xd46ee88ad0fb011:0x3363fac2306a0cdb!8m2!3d41.6407599!4d-4.1616517!16s%2Fg%2F11bv1p6zqg",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.1616517,
+      41.6407599
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-monastasia-duero-sl",
+    "official_address": "España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport. Official directory lacks a street address; Google business identity match is not independently GPS verified.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-bodegas-teofilo-reyes-sl",
+    "status": "verified-place",
+    "maps_name": "Bodegas Teófilo Reyes",
+    "maps_address": "Av. Valladolid Soria 54, 47300 Peñafiel",
+    "maps_website": "teofiloreyes.com",
+    "source_url": "https://www.google.com/maps/place/Bodegas+Te%C3%B3filo+Reyes/data=!4m6!3m5!1s0xd46eb818342d1ef:0x837b26b61cee376!8m2!3d41.6070376!4d-4.1456132!16s%2Fg%2F11btlqh1wk",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.1456132,
+      41.6070376
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/bodegas-teofilo-reyes-sl",
+    "official_address": "España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport. Official directory lacks a street address; Google business identity match is not independently GPS verified.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-dominio-de-salvatierra-sl",
+    "status": "verified-place",
+    "maps_name": "Dominio de Salvatierra sl",
+    "maps_address": "Granja la Macarena, Extrarradio Diseminados 33, 47300 Peñafiel",
+    "maps_website": "",
+    "source_url": "https://www.google.com/maps/place/Dominio+de+Salvatierra+sl/data=!4m6!3m5!1s0xd46eb0042af1c77:0x45600eaeb180597!8m2!3d41.5643659!4d-4.1210733!16s%2Fg%2F11yct8w2gz",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.1210733,
+      41.5643659
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/dominio-de-salvatierra-sl",
+    "official_address": "España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport. Official directory lacks a street address; Google business identity match is not independently GPS verified.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-finca-rodma-bodegas-y-vinedos-sl",
+    "status": "verified-place",
+    "maps_name": "Finca Rodma",
+    "maps_address": "CTRA N-122 KM 321.5, 47360 Quintanilla de Arriba",
+    "maps_website": "fincarodma.com",
+    "source_url": "https://www.google.com/maps/place/Finca+Rodma/data=!4m6!3m5!1s0xd46e5f45c88983f:0x64ea39df590b15d0!8m2!3d41.6283952!4d-4.2795152!16s%2Fg%2F11jbfhlbf6",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -4.2795152,
+      41.6283952
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/finca-rodma-bodegas-y-vinedos-sl",
+    "official_address": "España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport. Official directory lacks a street address; Google business identity match is not independently GPS verified.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-sociedad-vinicola-villalba-sl",
+    "status": "verified-place",
+    "maps_name": "Bodega Bela - Ribera del Duero",
+    "maps_address": "CL-619 km 68, 09443 Villalba de Duero",
+    "maps_website": "bodegabela.com",
+    "source_url": "https://www.google.com/maps/place/Bodega+Bela+-+Ribera+del+Duero/data=!4m6!3m5!1s0xd469d91f1b2a1c7:0x2f64fba74d1920e6!8m2!3d41.6869972!4d-3.7709226!16s%2Fg%2F11hdvl19h9",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.7709226,
+      41.6869972
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/sociedad-vinicola-villalba-sl",
+    "official_address": "España",
+    "match_evidence": "Bela owner legal notice explicitly identifies SOCIEDAD VINÍCOLA VILLALBA SL. Used winery in Villalba de Duero, not legal headquarters in Laguardia. Coordinates from Google place !3d/!4d, not map camera. Official directory lacks a street address; Google business identity match is not independently GPS verified.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary.",
+    "identity_source": "https://bodegabela.com/aviso-legal/"
+  },
+  {
+    "id": "ribera-tiempo-vivo-s-coop",
+    "status": "verified-place",
+    "maps_name": "Bodegas tiempo Vivo",
+    "maps_address": "Cam. de Aranda, 09370 Quintana del Pidio",
+    "maps_website": "",
+    "source_url": "https://www.google.com/maps/place/Bodegas+tiempo+Vivo/data=!4m6!3m5!1s0xd468347d5d5bff7:0x2f93d1f866c0449d!8m2!3d41.7540243!4d-3.7466444!16s%2Fg%2F11hdxxprmp",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.7466444,
+      41.7540243
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/tiempo-vivo-s-coop",
+    "official_address": "España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport. Official directory lacks a street address; Google business identity match is not independently GPS verified.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-trespiedras-fuentecen-sl",
+    "status": "verified-place",
+    "maps_name": "TresPiedras",
+    "maps_address": "C. Real 69, 09315 Fuentecén",
+    "maps_website": "bodegastrespiedras.com",
+    "source_url": "https://www.google.com/maps/place/TresPiedras/data=!4m6!3m5!1s0xd469b489938bd8f:0x581f9603acbcc8c5!8m2!3d41.63007!4d-3.86949!16s%2Fg%2F11nghsv_x3",
+    "source_type": "secondary",
+    "accessed": "2026-10-21",
+    "lonlat": [
+      -3.86949,
+      41.63007
+    ],
+    "official_source": "https://www.riberadelduero.es/bodegas/trespiedras-fuentecen-sl",
+    "official_address": "España",
+    "match_evidence": "DO directory producer identity compared with Google Maps place name and locality/address; owner website compared where present. Coordinates taken from !3d/!4d place feature, not @ map viewport. Official directory lacks a street address; Google business identity match is not independently GPS verified.",
+    "location_kind": "producer-place",
+    "limitations": "Google Maps representative business location, not owner GPS, vineyard location or ownership boundary."
+  },
+  {
+    "id": "ribera-ade-gumiel-sl",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google Maps results did not establish a unique matching winery; similar names and sponsored results were not used.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-agricola-riova-sl",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google Maps results did not establish a unique matching winery; similar names and sponsored results were not used.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-bodega-los-imposibles-sl",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google Maps results did not establish a unique matching winery; similar names and sponsored results were not used.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-bodegas-martin-medina-sl",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google Maps results did not establish a unique matching winery; similar names and sponsored results were not used.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-carlos-galdon-cabrera",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google Maps results did not establish a unique matching winery; similar names and sponsored results were not used.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-castellana-de-vinos-de-crianza-sl",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google Maps results did not establish a unique matching winery; similar names and sponsored results were not used.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-cocope-sc",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "COCOPE cooperative premises found; winery versus general agricultural facility not confirmed.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-compania-de-vinos-telmo-rodriguez-sl",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google Maps results did not establish a unique matching winery; similar names and sponsored results were not used.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-distribuciones-y-exclusivas-david-sebastian-sl",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google returned Burgos distributor premises, inconsistent with official Olmedillo de Roa winery address.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-entrecanales-domecq-e-hijos-sa",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google returned Madrid headquarters, not Ribera winery.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-explotaciones-garcia-semova-sl",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google Maps results did not establish a unique matching winery; similar names and sponsored results were not used.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-fresvino-sl",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google returned Fresnillo de las Dueñas municipality, not winery. Municipal center rejected.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-garcia-carrion-1890-sl-vina-arnaiz",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google returned Viña Arnaiz winery shop. Hold until the exact production/visitor-site distinction is confirmed.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-hnos-benito-olmos-cb",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google Maps results did not establish a unique matching winery; similar names and sponsored results were not used.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-jorge-granado-fuente",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Jorge Granado Viticultor candidate in Curiel; full identity/source linkage not independently established.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-la-quinta-vendimia-sl",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google returned La Quinta Vendimia in Soria city; insufficient evidence connecting this site to the DO directory winery.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-lopez-morenas-sl",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google returned winery in Fuente del Maestre, Badajoz, not Ribera premises.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-my-updated-title",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Directory placeholder title; no real producer identity confirmed.",
+    "search_method": "directory identity review"
+  },
+  {
+    "id": "ribera-nietas-de-bernabe",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google returned Bodega La Nieta in Fuensaldaña; identity mismatch.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  },
+  {
+    "id": "ribera-prueba-0",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Directory test name Prueba; no real producer identity confirmed.",
+    "search_method": "directory identity review"
+  },
+  {
+    "id": "ribera-prueba2",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Directory test name prueba2; no real producer identity confirmed.",
+    "search_method": "directory identity review"
+  },
+  {
+    "id": "ribera-rafael-asenjo-arranz",
+    "status": "withheld",
+    "accessed": "2026-10-21",
+    "reason": "Google Maps results did not establish a unique matching winery; similar names and sponsored results were not used.",
+    "search_method": "Google Maps place search by directory identity and locality"
+  }
+]

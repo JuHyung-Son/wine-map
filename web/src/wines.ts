@@ -1,8 +1,8 @@
 import type { Place, ProducerKind, WineColour, WineRef, WineRole, WineView } from "./api";
 
 /** Korean labels and colours for producers and wines, shared by every region. */
-export const COLOUR_KO: Record<WineColour, string> = { rouge: "레드", blanc: "화이트", rose: "로제" };
-export const COLOUR_DOT: Record<WineColour, string> = { rouge: "#8e1b2e", blanc: "#d9b84a", rose: "#e08a9a" };
+export const COLOUR_KO: Record<WineColour, string> = { unknown: "색상 미확인", rouge: "레드", blanc: "화이트", rose: "로제" };
+export const COLOUR_DOT: Record<WineColour, string> = { unknown: "#777777", rouge: "#8e1b2e", blanc: "#d9b84a", rose: "#e08a9a" };
 export const ROLE_KO: Record<WineRole, string> = { grand_vin: "그랑 뱅", second: "세컨드 와인", third: "서드 와인" };
 export const STYLE_KO: Record<string, string> = { sweet: "스위트", sparkling: "스파클링" };
 export const KIND_KO: Record<ProducerKind, string> = { domaine: "도멘", chateau: "샤토", maison: "메종", winery: "와이너리" };
@@ -22,5 +22,5 @@ export function winePlaces(w: Pick<WineView, "appellation" | "vineyards">): Plac
 
 /** Places worth outlining on the map: named fields, not a whole commune or region. */
 export function fieldPlaces(places: Place[]): Place[] {
-  return places.filter((p) => p.kind === "lieudit" || (p.kind === "climat" && (p.grade === "grand" || p.grade === "premier")));
+  return places.filter((p) => (p.kind === "vineyard" && !!p.bbox) || p.kind === "lieudit" || (p.kind === "climat" && (p.grade === "grand" || p.grade === "premier")));
 }

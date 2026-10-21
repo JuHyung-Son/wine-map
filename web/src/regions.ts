@@ -1,3 +1,5 @@
+import riberaInfo from "./data/ribera.json";
+import {PRIORAT_COLORS,PRIORAT_VILLAGES,type PrioratIndex} from "./priorat";
 import { districts } from "./champagneGuide";
 import { RHONE_CATEGORIES } from "./rhone";
 import { GRADES, gradeColor, gradeLabel } from "./grades";
@@ -11,7 +13,7 @@ import type { BBox } from "./tree";
  * the UI does differently by region is read from here instead of
  * `region === "..."` checks. A new region = a new entry (plus its data).
  */
-export type RegionId = "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma";
+export type RegionId = "ribera" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma";
 
 /** A map overlay that needs region-specific data. */
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro";
@@ -31,6 +33,10 @@ const AVA_COLORS = {napa: "#c66b4d", sonoma: "#d78b4d", willamette: "#ae7957"};
 
 export interface RegionConfig {
   id: RegionId;
+  priorat?: PrioratIndex;
+  boundary?: {url:string; color:string; attribution:string};
+  municipalBoundary?: {url:string; attribution:string; sourceUrl:string};
+  originInfo?: typeof riberaInfo;
   name: string;
   /** camera box when switching to the region */
   box: BBox;
@@ -47,10 +53,10 @@ export interface RegionConfig {
   /** overlays whose data exists for this region */
   overlays: RegionOverlay[];
   chips: RegionChip[];
-  appellationKind: "climat" | "bx" | "rh" | "ava";
+  appellationKind: "priorat" | "climat" | "bx" | "rh" | "ava";
   basemapProvider?: "usgs";
-  elevation?: {tiles:string; bounds:BBox};
-  appellationLabel?: "AVA";
+  elevation?: {tiles:string; bounds:BBox; attribution:string; encoding?:"mapbox" | "terrarium"; maxzoom?:number};
+  appellationLabel?: "AVA" | "와인 마을" | "원산지 5단계";
   parentAVA?: string;
   avaColor?: string;
   avaBoundaryColor?: string;
@@ -76,6 +82,28 @@ export interface RegionConfig {
 const SHORT_GRADE: Record<string, string> = { premier: "1er 크뤼" };
 
 export const REGIONS: Record<RegionId, RegionConfig> = {
+  ribera: {
+    municipalBoundary:{sourceUrl:"https://servicios.itacyl.es/arcgis/rest/services/MCSNCyL/MapServer/1",url:"/data/ribera-municipalities.geojson",attribution:"ITACyL · SIGPAC municipal reference boundaries"},
+    originInfo:riberaInfo, id:"ribera", name:"리베라 델 두에로", box:[-4.43,41.41,-3.09,41.88],
+    boundary:{url:"/data/ribera-boundary.geojson",color:"#b48aee",attribution:'<a href="https://atlas.itacyl.es/descarga">©Junta de Castilla y León · ITACyL · 2020</a>'},
+    areaLabel:"DO 산지 경계",areaLegend:{name:"DO 산지 경계",title:"DO 산지 경계",items:[["#b48aee","Ribera del Duero DO"]],note:"2020년 공식 참고 경계입니다. 개별 포도밭·소유 경계가 아닙니다."},
+    legendLayers:["ribera-boundary-fill","ribera-boundary-outline"],
+    pointLegendLayers:["ribera-municipal-boundary-outline"],
+    pointLegend:{name:"행정 경계·재배 구획",title:"행정 경계·재배 구획",items:[["#d6baff","행정 경계"],["#eee3cd","포도 재배 구획 · SIGPAC 2025"]],note:"행정 경계와 재배 구획은 DO 등급·생산자 소유 경계가 아닙니다."},
+    overlays:["domaines"],chips:[],appellationKind:"climat",features:[],
+    terrain:{view3d:false,dem:false,analysis:false,profile:false},
+  },
+  priorat: {
+    id:"priorat", name:"프리오랏", box:[0.70,41.13,0.93,41.29],
+    areaLabel:"원산지 5단계", appellationLabel:"원산지 5단계",
+    areaLegend:{name:"와인 마을 구역",title:"와인 마을 구역",items:PRIORAT_VILLAGES.map((v,i)=>[PRIORAT_COLORS[i],v.name]),note:"색상은 품질 등급을 뜻하지 않습니다."},
+    legendLayers:["priorat-fill","priorat-outline"], overlays:["domaines"], chips:["appellations"],
+    pointLegendLayers:["priorat-paratge-outline","priorat-paratge-label","priorat-classified-fill","priorat-classified-outline"],
+    pointLegend:{name:"원산지 5단계",title:"원산지 5단계",items:[["#d85548","DOQ 외곽·제외 구역"],["#eee3cd","파라헤 경계"],["#cf794c","Vinya Classificada"],["#8d2946","Gran Vinya Classificada"],["#f4c75e","도형 확인 필요"]],note:"상위 등급 경계는 2022년 명부와 대조한 참고 자료입니다."},
+    appellationKind:"priorat",features:["priorat"],
+    elevation:{tiles:"https://geoserveis.icgc.cat/servei/catalunya/contextmaps-terreny-5m-rgb/wmts/{z}/{x}/{y}.png",bounds:[0.15,40.4,3.4,42.9],encoding:"mapbox",maxzoom:16,attribution:'<a href="https://www.icgc.cat/en/Tools-and-viewers/Viewers/ContextMaps">ICGC · terrain 5 m · CC BY 4.0</a>'},
+    terrain:{view3d:true,dem:true,analysis:false,profile:false},
+  },
   champagne: {
     legendLayers: ["cp-commune", "cp-commune-outline", "cp-parcel-line"],
     id: "champagne", name: "상파뉴", box: [3.2, 47.85, 4.95, 49.4],
@@ -174,7 +202,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   },
 };
 
-export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, REGIONS.napa, REGIONS.sonoma, REGIONS.willamette];
+export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera];
 
 export const AVA_REGIONS = REGION_LIST.filter(r => r.appellationKind === "ava");
 

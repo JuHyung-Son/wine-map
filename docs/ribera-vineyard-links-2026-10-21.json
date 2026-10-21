@@ -1,0 +1,245 @@
+{
+  "status": "partial",
+  "links": [
+    {
+      "vineyard_id": "named-ribera-valderramiro",
+      "name": "Pago de Valderramiro",
+      "producer_id": "ribera-bodegas-emilio-moro-sl",
+      "wine_ids": [
+        "ribera-bodegas-emilio-moro-sl-cfb10d83e942"
+      ],
+      "source_url": "https://www.emiliomoro.com/nuestros-vinos/malleolus-valderramiro/",
+      "accessed": "2026-10-21",
+      "relationship": "producer-declared-grape-source",
+      "geometry_status": "unlocated",
+      "sigpac_ids": []
+    },
+    {
+      "vineyard_id": "named-ribera-sanchomartin",
+      "name": "Pago de Sanchomartín",
+      "producer_id": "ribera-bodegas-emilio-moro-sl",
+      "wine_ids": [
+        "ribera-bodegas-emilio-moro-sl-5ca92bba2de5"
+      ],
+      "source_url": "https://www.emiliomoro.com/visitas-catas/visita-exclusiva-para-socios/",
+      "accessed": "2026-10-21",
+      "relationship": "producer-declared-grape-source",
+      "geometry_status": "unlocated",
+      "sigpac_ids": []
+    },
+    {
+      "vineyard_id": "named-ribera-valdegatiles",
+      "name": "Valdegatiles",
+      "producer_id": "ribera-bodegas-dominio-de-atauta",
+      "wine_ids": [
+        "ribera-bodegas-dominio-de-atauta-2cfeb4636dfe"
+      ],
+      "source_url": "https://www.dominiodeatauta.com/vino/valdegatiles/",
+      "accessed": "2026-10-21",
+      "relationship": "producer-declared-grape-source",
+      "geometry_status": "unlocated",
+      "sigpac_ids": []
+    },
+    {
+      "vineyard_id": "named-ribera-san-juan",
+      "name": "San Juan",
+      "producer_id": "ribera-bodegas-dominio-de-atauta",
+      "wine_ids": [
+        "ribera-bodegas-dominio-de-atauta-57453c1051ae"
+      ],
+      "source_url": "https://www.dominiodeatauta.com/vino/san-juan/",
+      "accessed": "2026-10-21",
+      "relationship": "producer-declared-grape-source",
+      "geometry_status": "unlocated",
+      "sigpac_ids": []
+    },
+    {
+      "vineyard_id": "named-ribera-la-roza",
+      "name": "La Roza",
+      "producer_id": "ribera-bodegas-dominio-de-atauta",
+      "wine_ids": [
+        "ribera-bodegas-dominio-de-atauta-358eae878c40"
+      ],
+      "source_url": "https://www.dominiodeatauta.com/vino/la-roza/",
+      "accessed": "2026-10-21",
+      "relationship": "producer-declared-grape-source",
+      "geometry_status": "unlocated",
+      "sigpac_ids": []
+    },
+    {
+      "vineyard_id": "named-ribera-la-mala",
+      "name": "La Mala",
+      "producer_id": "ribera-bodegas-dominio-de-atauta",
+      "wine_ids": [
+        "ribera-bodegas-dominio-de-atauta-1719b4f01352"
+      ],
+      "source_url": "https://www.dominiodeatauta.com/vino/la-mala/",
+      "accessed": "2026-10-21",
+      "relationship": "producer-declared-grape-source",
+      "geometry_status": "unlocated",
+      "sigpac_ids": []
+    },
+    {
+      "vineyard_id": "named-ribera-llanos-del-almendro",
+      "name": "Llanos del Almendro",
+      "producer_id": "ribera-bodegas-dominio-de-atauta",
+      "wine_ids": [
+        "ribera-bodegas-dominio-de-atauta-801729d5fe19"
+      ],
+      "source_url": "https://www.dominiodeatauta.com/vino/llanos-del-almendro/",
+      "accessed": "2026-10-21",
+      "relationship": "producer-declared-grape-source",
+      "geometry_status": "unlocated",
+      "sigpac_ids": []
+    },
+    {
+      "vineyard_id": "named-ribera-aster-fuentecojo",
+      "name": "Fuentecojo",
+      "producer_id": "ribera-vinedos-y-bodegas-aster-sl",
+      "wine_ids": [
+        "ribera-vinedos-y-bodegas-aster-sl-0c2a438dd987"
+      ],
+      "source_url": "https://riojalta.com/vinos_aster/aster/",
+      "accessed": "2026-10-21",
+      "relationship": "producer-declared-grape-source",
+      "geometry_status": "unlocated",
+      "sigpac_ids": []
+    },
+    {
+      "vineyard_id": "named-ribera-aster-la-cueva",
+      "name": "La Cueva",
+      "producer_id": "ribera-vinedos-y-bodegas-aster-sl",
+      "wine_ids": [
+        "ribera-vinedos-y-bodegas-aster-sl-0c2a438dd987"
+      ],
+      "source_url": "https://riojalta.com/vinos_aster/aster/",
+      "accessed": "2026-10-21",
+      "relationship": "producer-declared-grape-source",
+      "geometry_status": "unlocated",
+      "sigpac_ids": []
+    },
+    {
+      "vineyard_id": "named-ribera-aster-otero-joven",
+      "name": "Otero Joven",
+      "producer_id": "ribera-vinedos-y-bodegas-aster-sl",
+      "wine_ids": [
+        "ribera-vinedos-y-bodegas-aster-sl-0c2a438dd987"
+      ],
+      "source_url": "https://riojalta.com/vinos_aster/aster/",
+      "accessed": "2026-10-21",
+      "relationship": "producer-declared-grape-source",
+      "geometry_status": "unlocated",
+      "sigpac_ids": []
+    },
+    {
+      "vineyard_id": "named-ribera-aster-el-otero",
+      "name": "El Otero",
+      "producer_id": "ribera-vinedos-y-bodegas-aster-sl",
+      "wine_ids": [
+        "ribera-vinedos-y-bodegas-aster-sl-20f94810b0db"
+      ],
+      "source_url": "https://www.riojalta.com/media/Aster_Finca_El_Otero_2019.pdf",
+      "accessed": "2026-10-21",
+      "relationship": "producer-declared-grape-source",
+      "geometry_status": "unlocated",
+      "sigpac_ids": []
+    },
+    {
+      "vineyard_id": "named-ribera-santa-cruz",
+      "name": "Pago de Santa Cruz",
+      "producer_id": "ribera-bodegas-hnos-sastre-sl",
+      "wine_ids": [
+        "ribera-bodegas-hnos-sastre-sl-fbdc351aefe2"
+      ],
+      "source_url": "https://www.vinasastre.com/en/pago-de-santa-cruz",
+      "accessed": "2026-10-21",
+      "relationship": "producer-declared-grape-source",
+      "geometry_status": "unlocated",
+      "sigpac_ids": []
+    },
+    {
+      "vineyard_id": "named-ribera-las-solanas",
+      "name": "Pago de las Solanas",
+      "producer_id": "ribera-bodega-matarromera",
+      "wine_ids": [
+        "ribera-bodega-matarromera-26779aefe78a"
+      ],
+      "source_url": "https://matarromera.es/pago-de-las-solanas",
+      "accessed": "2026-10-21",
+      "relationship": "producer-declared-grape-source",
+      "geometry_status": "unlocated",
+      "sigpac_ids": []
+    },
+    {
+      "vineyard_id": "named-ribera-montecastro",
+      "name": "Viñedos de Montecastro",
+      "producer_id": "ribera-bodegas-y-vinedos-montecastro-sa",
+      "wine_ids": [],
+      "source_url": "https://www.bodegasmontecastro.es/maps",
+      "accessed": "2026-10-21",
+      "relationship": "producer-published-vineyard-map",
+      "geometry_status": "two-matched-reference-parcels-not-entire-estate",
+      "sigpac_ids": [
+        "ribera-sigpac-47107000000010003300001",
+        "ribera-sigpac-47039000000100006100004"
+      ],
+      "evidence": [
+        {
+          "sigpac_id": "ribera-sigpac-47107000000010003300001",
+          "official_image": "tinto fino vaso 2.jpg",
+          "match": "West-side track, curved north edge with drainage, rectangular east end, diagonal southern field, and the two-tree vineyard immediately north all match the published diagram and PNOA."
+        },
+        {
+          "sigpac_id": "ribera-sigpac-47039000000100006100004",
+          "official_image": "tinto fino vaso.jpg",
+          "match": "Distinctive notches in the southwest and southeast edges, rounded northern road junction, adjoining northern planted rectangle, and bare eastern field/track all match the published diagram and PNOA."
+        }
+      ]
+    }
+  ],
+  "unresolved": "No named site has yet been matched to individual SIGPAC enclosures. Not all producers researched.",
+  "google_maps_checks": [
+    {
+      "query": "Viñedo Valderramiro Emilio Moro",
+      "result": "Bodegas Emilio Moro S.L.",
+      "accepted": false,
+      "reason": "Winery, not named vineyard"
+    },
+    {
+      "query": "Llanos del Almendro viñedo Atauta",
+      "result": "Dominio de Atauta",
+      "accepted": false,
+      "reason": "Winery, not named vineyard"
+    }
+  ],
+  "verification": {
+    "scope": "local-only",
+    "catalog_entries": 14,
+    "producer_links": 6,
+    "existing_wines_linked": 11,
+    "matched_sigpac_polygons": 2,
+    "unlocated_catalog_entries": 13,
+    "checks": [
+      "14 live API bidirectional producer/catalog links",
+      "2 live viewport polygon catalog identifiers",
+      "web build and 150 Vitest tests",
+      "3 targeted Go tests including invalid and cross-region producer link rejection, polygon/multipolygon label anchors",
+      "go vet ./internal/server",
+      "desktop browser producer to vineyard to producer; direct polygon click; direct vineyard URL reload; Korean and English detail text"
+    ],
+    "not_completed": [
+      "full Go package test run stopped after over 7 minutes; targeted tests used instead",
+      "mobile browser verification",
+      "all 302 producers manual review",
+      "remaining 13 named vineyard coordinates",
+      "all 69644 SIGPAC identities and ownership",
+      "deployment"
+    ],
+    "inventory_status": {
+      "candidate_evidence": 88,
+      "no_official_site": 142,
+      "fetch_failed": 30,
+      "no_evidence_on_checked_pages": 42
+    }
+  }
+}

@@ -1,6 +1,8 @@
 package server
 
 import (
+	"bytes"
+	"compress/gzip"
 	"encoding/json"
 	"fmt"
 	"net/http/httptest"
@@ -388,5 +390,141 @@ func TestGoogleMapsVineyardPointSource(t *testing.T) {
 				t.Fatalf("Google source metadata lost: %+v", e)
 			}
 		})
+	}
+}
+
+func TestRiberaSIGPAC(t *testing.T) {
+	dir := t.TempDir()
+	os.MkdirAll(filepath.Join(dir, "us-vineyards"), 0755)
+	f := geojson.NewFeature(orb.Polygon{{{-3.8, 41.6}, {-3.79, 41.6}, {-3.79, 41.61}, {-3.8, 41.6}}})
+	f.Properties = geojson.Properties{"id": "ribera-sigpac-test", "name": "", "region": "ribera", "source": "sigpac", "source_url": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/test.zip", "year": 2025, "usage_code": "VI", "min_display_zoom": 13}
+	fc := geojson.NewFeatureCollection()
+	fc.Append(f)
+	save := func() {
+		raw, _ := json.Marshal(fc)
+		os.WriteFile(filepath.Join(dir, "us-vineyards", "ribera.geojson"), raw, 0644)
+	}
+	save()
+	s := &Server{}
+	if err := s.loadUSVineyards(dir); err != nil {
+		t.Fatal(err)
+	}
+	if len(s.vineyards.features) != 1 {
+		t.Fatal("anonymous parcel must not create a label")
+	}
+	for _, z := range []string{"12", "13", "NaN"} {
+		w := httptest.NewRecorder()
+		r := httptest.NewRequest("GET", "/api/us-vineyards?bbox=-3.81,41.59,-3.78,41.62&zoom="+z, nil)
+		r.Header.Set("Accept-Encoding", "gzip")
+		s.handleUSVineyardViewport(w, r)
+		if z == "NaN" {
+			if w.Code != 400 {
+				t.Fatal(w.Code)
+			}
+			continue
+		}
+		var got geojson.FeatureCollection
+		reader, err := gzip.NewReader(bytes.NewReader(w.Body.Bytes()))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = json.NewDecoder(reader).Decode(&got); err != nil {
+			t.Fatal(err)
+		}
+		reader.Close()
+		want := 0
+		if z == "13" {
+			want = 1
+		}
+		if len(got.Features) != want {
+			t.Fatalf("zoom %s: %d", z, len(got.Features))
+		}
+	}
+	f.Properties["usage_code"] = "TA"
+	save()
+	if s.loadUSVineyards(dir) == nil {
+		t.Fatal("non-vineyard use accepted")
+	}
+}
+
+func TestNamedRiberaVineyardUnlocated(t *testing.T) {
+	dir := t.TempDir()
+	catalog := []NamedVineyard{{ID: "named-ribera-valderramiro", Name: "Pago de Valderramiro", Region: "ribera", Producer: "Emilio Moro", Source: "official", SourceURL: "https://www.emiliomoro.com/nuestros-vinos/malleolus-valderramiro/", Accessed: "2026-10-21"}}
+	raw, _ := json.Marshal(catalog)
+	if err := os.WriteFile(filepath.Join(dir, "us-vineyards.json"), raw, 0644); err != nil {
+		t.Fatal(err)
+	}
+	s := &Server{}
+	if err := s.loadNamedVineyards(dir); err != nil {
+		t.Fatal(err)
+	}
+	p, err := s.placeIn("vineyard:named-ribera-valderramiro", "ribera")
+	if err != nil || p.Name != "Pago de Valderramiro" || p.BBox != nil {
+		t.Fatalf("unexpected unlocated Ribera place: %+v %v", p, err)
+	}
+}
+
+func TestNamedVineyardProducerLinks(t *testing.T) {
+	for _, tc := range []struct {
+		name, producerID, region string
+		fail                     bool
+	}{
+		{"reviewed", "test-producer", "ribera", false},
+		{"unknown", "unknown", "ribera", true},
+		{"cross-region", "test-producer", "napa", true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := t.TempDir()
+			write := func(name string, value any) {
+				t.Helper()
+				raw, err := json.Marshal(value)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if err = os.WriteFile(filepath.Join(dir, name), raw, 0644); err != nil {
+					t.Fatal(err)
+				}
+			}
+			write("us-vineyards.json", []NamedVineyard{{ID: "named-reviewed", Name: "Reviewed Vineyard", Region: "ribera", ProducerID: tc.producerID, Producer: "Producer", Source: "official", SourceURL: "https://example.org/vineyard", Accessed: "2026-10-21"}})
+			write("producers.json", []Producer{{ID: "test-producer", Name: "Producer", Region: tc.region, Kind: "winery"}})
+			s := &Server{}
+			err := s.LoadContent(dir)
+			if tc.fail {
+				if err == nil {
+					t.Fatal("invalid producer link accepted")
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			v := s.content.views["test-producer"]
+			if len(v.Vineyards) != 1 || v.Vineyards[0].ID != "named-reviewed" || v.Vineyards[0].BBox != nil {
+				t.Fatalf("bad unlocated producer link: %+v", v.Vineyards)
+			}
+			if s.vineyards.named["named-reviewed"].ProducerID != "test-producer" {
+				t.Fatal("reverse link missing")
+			}
+		})
+	}
+}
+
+func TestNamedAnonymousVineyardAnchor(t *testing.T) {
+	polygon := orb.Polygon{{{-4, 41}, {-3.99, 41}, {-3.99, 41.01}, {-4, 41.01}, {-4, 41}}}
+	for _, geometry := range []orb.Geometry{polygon, orb.MultiPolygon{polygon}} {
+		f := geojson.NewFeature(geometry)
+		f.Properties = geojson.Properties{"id": "sigpac-test", "region": "ribera", "source": "sigpac"}
+		s := &Server{vineyards: &vineyardData{features: []*geojson.Feature{f}, regions: map[string][]byte{}, provenance: map[string]interface{}{}}}
+		err := s.nameVineyardGeography([]NamedVineyard{{ID: "named-test", Name: "Reviewed", Region: "ribera", GeometryIDs: []string{"sigpac-test"}}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(s.vineyards.features) != 2 {
+			t.Fatal("missing label")
+		}
+		point, ok := s.vineyards.features[1].Geometry.(orb.Point)
+		if !ok || !polygon.Bound().Contains(point) || s.vineyards.features[0].Properties["catalog_id"] != "named-test" {
+			t.Fatal("missing linked interior anchor")
+		}
 	}
 }

@@ -1,0 +1,959 @@
+{
+  "source": "https://www.riberadelduero.es/sites/default/files/2023-08/PLIEGO_DOUE%2031-07-23_0.pdf",
+  "source_pages": [
+    14,
+    15,
+    16,
+    17
+  ],
+  "compared_to": "https://riberadelduero.es/sites/default/files/2021-07/PLIEGO%20DE%20CONDICIONES%20DOP%20RIBERA%20DEL%20DUERO_rev%204_web.pdf",
+  "same_as_2021": true,
+  "count": 118,
+  "entries": [
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "003",
+      "municipality": "Adrada de Haza",
+      "population_unit_code": "000000",
+      "name": "ADRADA DE HAZA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "017",
+      "municipality": "Anguix",
+      "population_unit_code": "000000",
+      "name": "ANGUIX"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "018",
+      "municipality": "Aranda de Duero",
+      "population_unit_code": "000000",
+      "name": "ARANDA DE DUERO"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "018",
+      "municipality": "Aranda de Duero",
+      "population_unit_code": "000100",
+      "name": "AGUILERA (LA)"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "018",
+      "municipality": "Aranda de Duero",
+      "population_unit_code": "000300",
+      "name": "SINOVAS"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "035",
+      "municipality": "Baños de Valdearados",
+      "population_unit_code": "000000",
+      "name": "BAÑOS DE VALDEARADOS"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "051",
+      "municipality": "Berlangas de Roa",
+      "population_unit_code": "000000",
+      "name": "BERLANGAS DE ROA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "064",
+      "municipality": "Caleruega",
+      "population_unit_code": "000101",
+      "name": "CALERUEGA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "065",
+      "municipality": "Campillo de Aranda",
+      "population_unit_code": "000000",
+      "name": "CAMPILLO DE ARANDA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "085",
+      "municipality": "Castrillo de la Vega",
+      "population_unit_code": "000000",
+      "name": "CASTRILLO DE LA VEGA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "117",
+      "municipality": "Cueva de Roa (La)",
+      "population_unit_code": "000000",
+      "name": "CUEVA DE ROA (LA)"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "131",
+      "municipality": "Fresnillo de las Dueñas",
+      "population_unit_code": "000000",
+      "name": "FRESNILLO DE LAS DUEÑAS"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "136",
+      "municipality": "Fuentecén",
+      "population_unit_code": "000000",
+      "name": "FUENTECEN"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "137",
+      "municipality": "Fuentelcésped",
+      "population_unit_code": "000000",
+      "name": "FUENTELCESPED"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "138",
+      "municipality": "Fuentelisendo",
+      "population_unit_code": "000101",
+      "name": "FUENTELISENDO"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "139",
+      "municipality": "Fuentemolinos",
+      "population_unit_code": "000000",
+      "name": "FUENTEMOLINOS"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "140",
+      "municipality": "Fuentenebro",
+      "population_unit_code": "000101",
+      "name": "FUENTENEBRO"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "141",
+      "municipality": "Fuentespina",
+      "population_unit_code": "000000",
+      "name": "FUENTESPINA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "151",
+      "municipality": "Gumiel de Izán",
+      "population_unit_code": "000000",
+      "name": "GUMIEL DE IZÁN"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "451",
+      "municipality": "Villanueva de Gumiel",
+      "population_unit_code": "000000",
+      "name": "VILLANUEVA DE GUMIEL"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "464",
+      "municipality": "Villatuelda",
+      "population_unit_code": "000000",
+      "name": "VILLATUELDA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "483",
+      "municipality": "Zazuar",
+      "population_unit_code": "000000",
+      "name": "ZAZUAR"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "152",
+      "municipality": "Gumiel de Mercado",
+      "population_unit_code": "000000",
+      "name": "GUMIEL DE MERCADO"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "155",
+      "municipality": "Haza",
+      "population_unit_code": "000101",
+      "name": "HAZA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "160",
+      "municipality": "Hontangas",
+      "population_unit_code": "000000",
+      "name": "HONTANGAS"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "164",
+      "municipality": "Hontoria de Valdearados",
+      "population_unit_code": "000000",
+      "name": "HONTORIA DE VALDEARADOS"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "168",
+      "municipality": "Horra (La)",
+      "population_unit_code": "000000",
+      "name": "HORRA (LA)"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "170",
+      "municipality": "Hoyales de Roa",
+      "population_unit_code": "000101",
+      "name": "HOYALES DE ROA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "199",
+      "municipality": "Mambrilla de Castrejón",
+      "population_unit_code": "000000",
+      "name": "MAMBRILLA DE CASTREJÓN"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "218",
+      "municipality": "Milagros",
+      "population_unit_code": "000101",
+      "name": "MILAGROS"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "228",
+      "municipality": "Moradillo de Roa",
+      "population_unit_code": "000000",
+      "name": "MORADILLO DE ROA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "229",
+      "municipality": "Nava de Roa",
+      "population_unit_code": "000101",
+      "name": "NAVA DE ROA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "235",
+      "municipality": "Olmedillo de Roa",
+      "population_unit_code": "000000",
+      "name": "OLMEDILLO DE ROA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "253",
+      "municipality": "Pardilla",
+      "population_unit_code": "000000",
+      "name": "PARDILLA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "256",
+      "municipality": "Pedrosa de Duero",
+      "population_unit_code": "000000",
+      "name": "PEDROSA DE DUERO"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "256",
+      "municipality": "Pedrosa de Duero",
+      "population_unit_code": "000100",
+      "name": "BOADA DE ROA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "256",
+      "municipality": "Pedrosa de Duero",
+      "population_unit_code": "000201",
+      "name": "GUZMÁN"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "256",
+      "municipality": "Pedrosa de Duero",
+      "population_unit_code": "000401",
+      "name": "QUINTANAMANVIRGO"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "256",
+      "municipality": "Pedrosa de Duero",
+      "population_unit_code": "000500",
+      "name": "VALCABADO DE ROA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "261",
+      "municipality": "Peñaranda de Duero",
+      "population_unit_code": "000000",
+      "name": "PEÑARANDA DE DUERO"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "261",
+      "municipality": "Peñaranda de Duero",
+      "population_unit_code": "000101",
+      "name": "CASANOVA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "279",
+      "municipality": "Quemada",
+      "population_unit_code": "000000",
+      "name": "QUEMADA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "281",
+      "municipality": "Quintana del Pidio",
+      "population_unit_code": "000101",
+      "name": "QUINTANA DEL PIDIO"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "321",
+      "municipality": "Roa",
+      "population_unit_code": "000101",
+      "name": "ROA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "337",
+      "municipality": "San Juan del Monte",
+      "population_unit_code": "000000",
+      "name": "SAN JUAN DEL MONTE"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "339",
+      "municipality": "San Martín de Rubiales",
+      "population_unit_code": "000101",
+      "name": "SAN MARTÍN DE RUBIALES"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "345",
+      "municipality": "Santa Cruz de la Salceda",
+      "population_unit_code": "000101",
+      "name": "SANTA CRUZ DE LA SALCEDA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "365",
+      "municipality": "Sequera de Haza (La)",
+      "population_unit_code": "000000",
+      "name": "SEQUERA DE HAZA (LA)"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "369",
+      "municipality": "Sotillo de la Ribera",
+      "population_unit_code": "000000",
+      "name": "SOTILLO DE LA RIBERA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "369",
+      "municipality": "Sotillo de la Ribera",
+      "population_unit_code": "000100",
+      "name": "PINILLOS DE ESGUEVA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "380",
+      "municipality": "Terradillos de Esgueva",
+      "population_unit_code": "000000",
+      "name": "TERRADILLOS DE ESGUEVA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "387",
+      "municipality": "Torregalindo",
+      "population_unit_code": "000000",
+      "name": "TORREGALINDO"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "391",
+      "municipality": "Tórtoles de Esgueva",
+      "population_unit_code": "000101",
+      "name": "TÓRTOLES DE ESGUEVA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "391",
+      "municipality": "Tórtoles de Esgueva",
+      "population_unit_code": "000201",
+      "name": "VILLOVELA DE ESGUEVA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "396",
+      "municipality": "Tubilla del Lago",
+      "population_unit_code": "000000",
+      "name": "TUBILLA DEL LAGO"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "400",
+      "municipality": "Vadocondes",
+      "population_unit_code": "000000",
+      "name": "VADOCONDES"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "403",
+      "municipality": "Valdeande",
+      "population_unit_code": "000000",
+      "name": "VALDEANDE"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "405",
+      "municipality": "Valdezate",
+      "population_unit_code": "000000",
+      "name": "VALDEZATE"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "421",
+      "municipality": "Vid y Barrios (La)",
+      "population_unit_code": "000000",
+      "name": "VID Y BARRIOS (LA)"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "421",
+      "municipality": "Vid y Barrios (La)",
+      "population_unit_code": "000100",
+      "name": "GUMA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "421",
+      "municipality": "Vid y Barrios (La)",
+      "population_unit_code": "000301",
+      "name": "ZUZONES"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "428",
+      "municipality": "Villaescusa de Roa",
+      "population_unit_code": "000000",
+      "name": "VILLAESCUSA DE ROA"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "438",
+      "municipality": "Villalba de Duero",
+      "population_unit_code": "000101",
+      "name": "VILLALBA DE DUERO"
+    },
+    {
+      "province_code": "09",
+      "province": "Burgos",
+      "municipality_code": "440",
+      "municipality": "Villalbilla de Gumiel",
+      "population_unit_code": "000101",
+      "name": "VILLALBILLA DE GUMIEL"
+    },
+    {
+      "province_code": "40",
+      "province": "Segovia",
+      "municipality_code": "014",
+      "municipality": "Aldehorno",
+      "population_unit_code": "000000",
+      "name": "ALDEHORNO"
+    },
+    {
+      "province_code": "40",
+      "province": "Segovia",
+      "municipality_code": "099",
+      "municipality": "Honrubia de la Cuesta",
+      "population_unit_code": "000000",
+      "name": "HONRUBIA DE LA CUESTA"
+    },
+    {
+      "province_code": "40",
+      "province": "Segovia",
+      "municipality_code": "130",
+      "municipality": "Montejo de la Vega de la Serrezuela",
+      "population_unit_code": "000000",
+      "name": "MONTEJO DE LA VEGA DE LA SERREZUELA"
+    },
+    {
+      "province_code": "40",
+      "province": "Segovia",
+      "municipality_code": "229",
+      "municipality": "Villaverde de Montejo",
+      "population_unit_code": "000000",
+      "name": "VILLAVERDE DE MONTEJO"
+    },
+    {
+      "province_code": "40",
+      "province": "Segovia",
+      "municipality_code": "229",
+      "municipality": "Villaverde de Montejo",
+      "population_unit_code": "000100",
+      "name": "VILLALVILLA DE MONTEJO"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "007",
+      "municipality": "Alcubilla de Avellaneda",
+      "population_unit_code": "000000",
+      "name": "ALCUBILLA DE AVELLANEDA"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "007",
+      "municipality": "Alcubilla de Avellaneda",
+      "population_unit_code": "000100",
+      "name": "ALCOBA DE LA TORRE"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "007",
+      "municipality": "Alcubilla de Avellaneda",
+      "population_unit_code": "000301",
+      "name": "ZAYAS DE BÁSCONES"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "043",
+      "municipality": "Burgo de Osma-Ciudad de Osma",
+      "population_unit_code": "000100",
+      "name": "ALCUBILLA DEL MARQUÉS"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "058",
+      "municipality": "Castillejo de Robledo",
+      "population_unit_code": "000100",
+      "name": "CASTILLEJO DE ROBLEDO"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "103",
+      "municipality": "Langa de Duero",
+      "population_unit_code": "000000",
+      "name": "LANGA DE DUERO"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "103",
+      "municipality": "Langa de Duero",
+      "population_unit_code": "000100",
+      "name": "ALCOZAR"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "103",
+      "municipality": "Langa de Duero",
+      "population_unit_code": "000201",
+      "name": "BOCIGAS DE PERALES"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "103",
+      "municipality": "Langa de Duero",
+      "population_unit_code": "000401",
+      "name": "VALDANZO"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "103",
+      "municipality": "Langa de Duero",
+      "population_unit_code": "000501",
+      "name": "VALDANZUELO"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "103",
+      "municipality": "Langa de Duero",
+      "population_unit_code": "000600",
+      "name": "ZAYAS DE TORRE"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "116",
+      "municipality": "Miño de San Esteban",
+      "population_unit_code": "000101",
+      "name": "MIÑO DE SAN ESTEBAN"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "162",
+      "municipality": "San Esteban de Gormaz",
+      "population_unit_code": "000000",
+      "name": "SAN ESTEBAN DE GORMAZ"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "162",
+      "municipality": "San Esteban de Gormaz",
+      "population_unit_code": "000100",
+      "name": "ALDEA DE SAN ESTEBAN"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "162",
+      "municipality": "San Esteban de Gormaz",
+      "population_unit_code": "000200",
+      "name": "ATAUTA"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "162",
+      "municipality": "San Esteban de Gormaz",
+      "population_unit_code": "000300",
+      "name": "INES"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "162",
+      "municipality": "San Esteban de Gormaz",
+      "population_unit_code": "000400",
+      "name": "MATANZA DE SORIA"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "162",
+      "municipality": "San Esteban de Gormaz",
+      "population_unit_code": "000600",
+      "name": "OLMILLOS"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "162",
+      "municipality": "San Esteban de Gormaz",
+      "population_unit_code": "000700",
+      "name": "PEDRAJA DE SAN ESTEBAN"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "162",
+      "municipality": "San Esteban de Gormaz",
+      "population_unit_code": "000800",
+      "name": "PEÑALBA DE SAN ESTEBAN"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "162",
+      "municipality": "San Esteban de Gormaz",
+      "population_unit_code": "001200",
+      "name": "QUINTANILLA DE TRES BARRIOS"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "162",
+      "municipality": "San Esteban de Gormaz",
+      "population_unit_code": "001300",
+      "name": "REJAS DE SAN ESTEBAN"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "162",
+      "municipality": "San Esteban de Gormaz",
+      "population_unit_code": "001500",
+      "name": "SOTO DE SAN ESTEBAN"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "162",
+      "municipality": "San Esteban de Gormaz",
+      "population_unit_code": "001800",
+      "name": "VELILLA DE SAN ESTEBAN"
+    },
+    {
+      "province_code": "42",
+      "province": "Soria",
+      "municipality_code": "162",
+      "municipality": "San Esteban de Gormaz",
+      "population_unit_code": "001901",
+      "name": "VILLÁLVARO"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "022",
+      "municipality": "Bocos de Duero",
+      "population_unit_code": "000000",
+      "name": "BOCOS DE DUERO"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "033",
+      "municipality": "Canalejas de Peñafiel",
+      "population_unit_code": "000000",
+      "name": "CANALEJAS DE PEÑAFIEL"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "038",
+      "municipality": "Castrillo de Duero",
+      "population_unit_code": "000000",
+      "name": "CASTRILLO DE DUERO"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "059",
+      "municipality": "Curiel de Duero",
+      "population_unit_code": "000000",
+      "name": "CURIEL DE DUERO"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "063",
+      "municipality": "Fompedraza",
+      "population_unit_code": "000000",
+      "name": "FOMPEDRAZA"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "080",
+      "municipality": "Manzanillo",
+      "population_unit_code": "000000",
+      "name": "MANZANILLO"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "103",
+      "municipality": "Olivares de Duero",
+      "population_unit_code": "000000",
+      "name": "OLIVARES DE DUERO"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "106",
+      "municipality": "Olmos de Peñafiel",
+      "population_unit_code": "000000",
+      "name": "OLMOS DE PEÑAFIEL"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "114",
+      "municipality": "Peñafiel",
+      "population_unit_code": "000000",
+      "name": "PEÑAFIEL"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "114",
+      "municipality": "Peñafiel",
+      "population_unit_code": "000100",
+      "name": "ALDEAYUSO"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "114",
+      "municipality": "Peñafiel",
+      "population_unit_code": "000200",
+      "name": "MÉLIDA"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "114",
+      "municipality": "Peñafiel",
+      "population_unit_code": "000300",
+      "name": "PADILLA DE DUERO"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "116",
+      "municipality": "Pesquera de Duero",
+      "population_unit_code": "000000",
+      "name": "PESQUERA DE DUERO"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "118",
+      "municipality": "Piñel de Abajo",
+      "population_unit_code": "000000",
+      "name": "PIÑEL DE ABAJO"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "119",
+      "municipality": "Piñel de Arriba",
+      "population_unit_code": "000000",
+      "name": "PIÑEL DE ARRIBA"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "127",
+      "municipality": "Quintanilla de Arriba",
+      "population_unit_code": "000000",
+      "name": "QUINTANILLA DE ARRIBA"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "129",
+      "municipality": "Quintanilla de Onésimo",
+      "population_unit_code": "000000",
+      "name": "QUINTANILLA DE ONÉSIMO"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "131",
+      "municipality": "Rábano",
+      "population_unit_code": "000000",
+      "name": "RÁBANO"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "137",
+      "municipality": "Roturas",
+      "population_unit_code": "000000",
+      "name": "ROTURAS"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "170",
+      "municipality": "Torre de Peñafiel",
+      "population_unit_code": "000000",
+      "name": "TORRE DE PEÑAFIEL"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "170",
+      "municipality": "Torre de Peñafiel",
+      "population_unit_code": "000100",
+      "name": "MOLPECERES"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "179",
+      "municipality": "Valbuena de Duero",
+      "population_unit_code": "000000",
+      "name": "VALBUENA DE DUERO"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "179",
+      "municipality": "Valbuena de Duero",
+      "population_unit_code": "000200",
+      "name": "SAN BERNARDO"
+    },
+    {
+      "province_code": "47",
+      "province": "Valladolid",
+      "municipality_code": "180",
+      "municipality": "Valdearcos de la Vega",
+      "population_unit_code": "000000",
+      "name": "VALDEARCOS DE LA VEGA"
+    }
+  ],
+  "limitation": "List equality is not a geometric comparison and does not certify the 2020 polygon against legal boundaries."
+}

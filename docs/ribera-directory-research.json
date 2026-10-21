@@ -1,0 +1,3973 @@
+{
+  "collected_at": "2026-10-21T11:07:47.318309+00:00",
+  "source": "https://www.riberadelduero.es/bodegas/resultados",
+  "status": "research-only-not-integrated",
+  "pages": 26,
+  "entries": 302,
+  "with_coordinates": 272,
+  "limitations": [
+    "Directory entries may represent legal entities or facilities, not unique brands.",
+    "Official map markers have not been individually cross-checked against winery GPS.",
+    "Cached source files are a snapshot, not a live registration count."
+  ],
+  "producers": [
+    {
+      "name": "41 Norte, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/41-norte-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.100395,
+        41.643055
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "AALTO BODEGAS Y VIÑEDOS.",
+      "source": "https://www.riberadelduero.es/bodegas/aalto-bodegas-y-vinedos",
+      "source_type": "official",
+      "coordinates": [
+        -4.25687,
+        41.62417
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Abadía de Acón, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/abadia-de-acon-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.7824728414732,
+        41.644954346697
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "ADE GUMIEL, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/ade-gumiel-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "AGRICOLA RIOVA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/agricola-riova-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "ALBERTO Y BENITO, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/alberto-y-benito-sa",
+      "source_type": "official",
+      "coordinates": [
+        -4.145627,
+        41.535403
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Alejandro Fernández - Tinto Pesquera, S.L",
+      "source": "https://www.riberadelduero.es/bodegas/alejandro-fernandez-tinto-pesquera-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.154663,
+        41.64204
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "ALEJANDRO HERRERO ALVAREZ",
+      "source": "https://www.riberadelduero.es/bodegas/alejandro-herrero-alvarez",
+      "source_type": "official"
+    },
+    {
+      "name": "Altos del Enebro, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/altos-del-enebro-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.690886,
+        41.595398
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "ALTOS DEL TERRAL, S.L.U.",
+      "source": "https://www.riberadelduero.es/bodegas/altos-del-terral-slu",
+      "source_type": "official",
+      "coordinates": [
+        -3.687754,
+        41.672128
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "ARBASREINA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/arbasreina-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.12432,
+        41.70124
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "ARCO DE CURIEL",
+      "source": "https://www.riberadelduero.es/bodegas/arco-de-curiel",
+      "source_type": "official",
+      "coordinates": [
+        -4.101306,
+        41.639156
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "AUSAS BODEGAS Y VIÑEDOS, S.L.U.",
+      "source": "https://www.riberadelduero.es/bodegas/ausas-bodegas-y-vinedos-slu",
+      "source_type": "official",
+      "coordinates": [
+        -4.362206,
+        41.625746
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Avelino Vegas, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/avelino-vegas-sa",
+      "source_type": "official",
+      "coordinates": [
+        -3.689142,
+        41.635562
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BENITO RODRIGO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/benito-rodrigo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.900675,
+        41.620977
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGA ASCENSION REPISO BOCOS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-ascension-repiso-bocos-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.162246,
+        41.639274
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodega Bardos SL",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-bardos-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.5897038,
+        41.6179752
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodega Convento San Francisco, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-convento-san-francisco-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.124583,
+        41.596235
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGA COOP. NUESTRA SEÑORA DE NAVA",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-coop-nuestra-senora-de-nava",
+      "source_type": "official",
+      "coordinates": [
+        -3.687008,
+        41.631322
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodega Coop. San Andrés",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-coop-san-andres",
+      "source_type": "official",
+      "coordinates": [
+        -3.559054,
+        41.695837
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGA COOP. SAN PEDRO REGALADO",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-coop-san-pedro-regalado",
+      "source_type": "official",
+      "coordinates": [
+        -3.693063,
+        41.651673
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodega Coop. Santa Ana",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-coop-santa-ana",
+      "source_type": "official",
+      "coordinates": [
+        -3.473215,
+        41.690949
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodega Darío Lubiano",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-dario-lubiano",
+      "source_type": "official",
+      "coordinates": [
+        -4.1561898610158,
+        41.644615933187
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodega Doble R",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-doble-r",
+      "source_type": "official",
+      "coordinates": [
+        -3.876979820819,
+        41.625936560964
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGA EMINA S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-emina-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.2590456503668,
+        41.639632460866
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGA LA ASUNCION DE NUESTRA SEÑORA SOCIEDAD COOPERATIVA",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-la-asuncion-de-nuestra-senora-sociedad-cooperativa",
+      "source_type": "official",
+      "coordinates": [
+        -3.693716,
+        41.644637
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodega La Milagrosa Sdad. Coop.",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-la-milagrosa-sdad-coop",
+      "source_type": "official",
+      "coordinates": [
+        -3.704626,
+        41.574217
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGA LOS IMPOSIBLES S.L",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-los-imposibles-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "BODEGA LOS MATUCOS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-los-matucos-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.975275,
+        41.629038
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGA LOS OLMOS SOCIEDAD COOPERATIVA",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-los-olmos-sociedad-cooperativa",
+      "source_type": "official",
+      "coordinates": [
+        -3.750258,
+        41.757634
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodega Matarromera",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-matarromera",
+      "source_type": "official",
+      "coordinates": [
+        -4.3181625767323,
+        41.643749619886
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGA QUINTAFIEL, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-quintafiel-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.216152,
+        41.620375
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodega Renacimiento",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-renacimiento",
+      "source_type": "official",
+      "coordinates": [
+        -4.36604,
+        41.638071
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGA ROQUESAN, SOCIEDAD COOPERATIVA",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-roquesan-sociedad-cooperativa",
+      "source_type": "official",
+      "coordinates": [
+        -3.576899,
+        41.701444
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGA SAN GABRIEL",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-san-gabriel",
+      "source_type": "official",
+      "coordinates": [
+        -3.750751,
+        41.70645
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodega San Roque de la Encina, SDAD. COOP.",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-san-roque-de-la-encina-sdad-coop",
+      "source_type": "official",
+      "coordinates": [
+        -3.776515,
+        41.65389
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodega Severino Sanz, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-severino-sanz-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.653819166578087,
+        41.54704518220055
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGA TIERRA ARANDA",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-tierra-aranda",
+      "source_type": "official",
+      "coordinates": [
+        -3.685794,
+        41.674853
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodega Tomás Postigo",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-tomas-postigo",
+      "source_type": "official",
+      "coordinates": [
+        -4.1132766868765,
+        41.604385475674
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodega Valdrinal",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-valdrinal",
+      "source_type": "official",
+      "coordinates": [
+        -3.783813,
+        41.513905
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGA Y VIÑEDOS ARTIO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-y-vinedos-artio-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.684658,
+        41.669436
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGA Y VIÑEDOS MARTÍN BERDUGO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-y-vinedos-martin-berdugo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.6719192887323,
+        41.660369332213
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGA Y VIÑEDOS MILENICO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodega-y-vinedos-milenico-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.93012,
+        41.697107
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Abadía La Arroyada, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-abadia-la-arroyada-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.846363,
+        41.819575
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS ABADÍA SAN QUIRCE, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-abadia-san-quirce-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.7000161441807,
+        41.782292304446
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS ALTO MIRALTARES, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-alto-miraltares-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.754668,
+        41.753539
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS ANTIDOTO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-antidoto-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.208819,
+        41.565294
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Arrocal, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-arrocal-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.803788,
+        41.752533
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Arzuaga Navarro, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-arzuaga-navarro-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.323948,
+        41.689721
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS ASENJO & MANSO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-asenjo-manso-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.870654,
+        41.744646
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS BADEN NUMEN, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-baden-numen-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.258607,
+        41.634181
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Balbás, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-balbas-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.87129,
+        41.74034
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Bohórquez, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-bohorquez-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.059655,
+        41.531575
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS BRIONES ABAD, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-briones-abad-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.9194999,
+        41.682428
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Cantamora, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-cantamora-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.755819,
+        41.526877
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Carramimbre, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-carramimbre-sa",
+      "source_type": "official",
+      "coordinates": [
+        -4.15546,
+        41.61136
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS CASTILLEJO DE ROBLEDO, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-castillejo-de-robledo-sa",
+      "source_type": "official",
+      "coordinates": [
+        -3.494692,
+        41.560355
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS CEPA 21, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-cepa-21-sa",
+      "source_type": "official",
+      "coordinates": [
+        -3.9958844306852,
+        41.608567538085
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Convento de Las Claras, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-convento-de-las-claras-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.118389,
+        41.604637
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS CRUZ DE ALBA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-cruz-de-alba-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.368274,
+        41.625236
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS DE LOS RÍOS PRIETO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-de-los-rios-prieto-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.164671,
+        41.640265
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS DE POSTIN, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-de-postin-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "BODEGAS DEL CAMPO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-del-campo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.744878,
+        41.755194
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS DIEZ LLORENTE, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-diez-llorente-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.924535,
+        41.701001
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS DOMINIO DE ATAUTA",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-dominio-de-atauta",
+      "source_type": "official",
+      "coordinates": [
+        -3.206969,
+        41.528416
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS EL INICIO",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-el-inicio",
+      "source_type": "official",
+      "coordinates": [
+        -4.1163,
+        41.59596
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas El Lagar De Isilla S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-el-lagar-de-isilla-sa",
+      "source_type": "official",
+      "coordinates": [
+        -3.4888042848233,
+        41.629934436795
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS EMILIO MORO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-emilio-moro-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.150907,
+        41.643375
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Epifanio Rivera, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-epifanio-rivera-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.156895,
+        41.644453
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS FEDERICO, S.L.U.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-federico-slu",
+      "source_type": "official",
+      "coordinates": [
+        -4.154663,
+        41.64204
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Félix Callejo, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-felix-callejo-sa",
+      "source_type": "official",
+      "coordinates": [
+        -3.785927,
+        41.830533
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Finca La Capilla",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-finca-la-capilla",
+      "source_type": "official",
+      "coordinates": [
+        -3.920683,
+        41.713373
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS FRANCISCO BARONA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-francisco-barona-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "Bodegas Fuentenarro, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-fuentenarro-sl-0",
+      "source_type": "official",
+      "coordinates": [
+        -3.873312,
+        41.746613
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS GARCÍA DE ARANDA, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-garcia-de-aranda-sa",
+      "source_type": "official",
+      "coordinates": [
+        -3.681266,
+        41.653533
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS HACIENDA MONASTERIO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-hacienda-monasterio-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.147805,
+        41.67333
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Hemar, S.L.U.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-hemar-slu",
+      "source_type": "official",
+      "coordinates": [
+        -3.8668180257277,
+        41.627273339437
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS HERCAL, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-hercal-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.928954,
+        41.698009
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS HESVERA, C.B.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-hesvera-cb",
+      "source_type": "official",
+      "coordinates": [
+        -4.156087,
+        41.642171
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Hnos. Páramo Arroyo, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-hnos-paramo-arroyo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.975498,
+        41.707501
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Hnos. Sastre, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-hnos-sastre-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.873817,
+        41.739964
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS ISMAEL ARROYO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-ismael-arroyo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.824242,
+        41.777173
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS IZQUIERDO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-izquierdo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.74374,
+        41.703801
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas J. A. Calvo Casajús, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-j-calvo-casajus-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.771732,
+        41.732234
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas José Cabestrero, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-jose-cabestrero-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.790751,
+        41.552439
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS LA CEPA ALTA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-la-cepa-alta-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.364688,
+        41.634381
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS LA HORRA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-la-horra-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.8877213748059,
+        41.746821121389
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS LAMBUENA, S.C.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-lambuena-sc",
+      "source_type": "official",
+      "coordinates": [
+        -3.918138,
+        41.677668
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Lleiroso",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-lleiroso",
+      "source_type": "official",
+      "coordinates": [
+        -4.2640696613735,
+        41.636959882637
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS LÓPEZ CRISTÓBAL, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-lopez-cristobal-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.705935,
+        42.331673
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS LOS ASTRALES, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-los-astrales-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.932271,
+        41.763957
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS MALACUERA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-malacuera-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.012448,
+        41.574978
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS MARTA & MATE, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-marta-mate-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.582072,
+        41.800483
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS MARTIN MEDINA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-martin-medina-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "BODEGAS MONASTASIA DUERO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-monastasia-duero-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "BODEGAS MONTEGAREDO",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-montegaredo",
+      "source_type": "official",
+      "coordinates": [
+        -3.9752919600037,
+        41.725639418634
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Nabal",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-nabal",
+      "source_type": "official",
+      "coordinates": [
+        -3.68198,
+        41.75394
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS NUESTRO DE DIAZ BAYO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-nuestro-de-diaz-bayo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.649063,
+        41.591212
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Olimarum, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-olimarum-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.1182483949,
+        41.524047903286
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS PAGOS DE MOGAR, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-pagos-de-mogar-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.116202,
+        41.606424
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS PASCUAL, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-pascual-sa",
+      "source_type": "official",
+      "coordinates": [
+        -3.644175,
+        41.598334
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS PEÑAFALCÓN, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-penafalcon-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.707228,
+        41.66663
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Peñafiel",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-penafiel",
+      "source_type": "official",
+      "coordinates": [
+        -4.1545377316379,
+        41.608626185601
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS PEÑALBA LÓPEZ, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-penalba-lopez-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.683387,
+        41.672751
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS PIEDRAS DE SAN PEDRO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-piedras-de-san-pedro-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.753959,
+        41.519178
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS PINEA DEL DUERO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-pinea-del-duero-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.972842,
+        41.750116
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS PINORD, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-pinord-sa",
+      "source_type": "official",
+      "coordinates": [
+        -4.116202,
+        41.606424
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS PORTIA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-portia-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.694261,
+        41.768097
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Prado De Olmedo, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-prado-de-olmedo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.749227,
+        41.762323
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS RAIZ Y QUESOS PARAMO DE GUZMAN, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-raiz-y-quesos-paramo-de-guzman-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.924535,
+        41.701001
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Requiem Hispania, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-requiem-hispania-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.11494,
+        41.604142
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS RESALTE DE PEÑAFIEL, S.A.U.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-resalte-de-penafiel-sau",
+      "source_type": "official",
+      "coordinates": [
+        -4.163782,
+        41.609284
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS RIBERALTA, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-riberalta-sa",
+      "source_type": "official",
+      "coordinates": [
+        -3.532741,
+        42.407664
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Rodero, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-rodero-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.957555,
+        41.746603
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS S. ARROYO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-s-arroyo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.830255,
+        41.775859
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Santa Eulalia, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-santa-eulalia-sa",
+      "source_type": "official",
+      "coordinates": [
+        -3.874924,
+        41.744489
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Señorío de Nava, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-senorio-de-nava-sa",
+      "source_type": "official",
+      "coordinates": [
+        -3.9604,
+        41.61155
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS SERVILIO-ARRANZ, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-servilio-arranz-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.15805,
+        41.642782
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS TARSUS, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-tarsus-sa",
+      "source_type": "official",
+      "coordinates": [
+        -3.973627,
+        42.127416
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS TEOFILO REYES, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-teofilo-reyes-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "Bodegas Thesaurus, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-thesaurus-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.70914,
+        41.727714
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS TIERRAS DE PEÑAFIEL, S.L",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-tierras-de-penafiel-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.105571,
+        41.611105
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS TORREDEROS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-torrederos-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.9067111886911,
+        41.618892947674
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Torremorón Sdad. Coop.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-torremoron-sdad-coop",
+      "source_type": "official",
+      "coordinates": [
+        -3.959222,
+        41.744761
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Traslascuestas, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-traslascuestas-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.985964,
+        41.684892
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS TRUS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-trus-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.626644,
+        41.652354
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Valdaya",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-valdaya",
+      "source_type": "official",
+      "coordinates": [
+        -3.8200556175552,
+        41.784887378941
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Valdeviñas, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-valdevinas-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.421104,
+        41.612619
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Valdubón S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-valdubon-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.68705,
+        41.61016
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Valduero",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-valduero",
+      "source_type": "official",
+      "coordinates": [
+        -3.782329,
+        41.751284
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS VALLE DE MONZÓN, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-valle-de-monzon-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.749945,
+        41.7602
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS VALPARAISO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-valparaiso-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.571797,
+        42.333315
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Valreinas",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-valreinas",
+      "source_type": "official",
+      "coordinates": [
+        -3.9644574576718,
+        41.611758099888
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Vega de Yuso",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-vega-de-yuso",
+      "source_type": "official",
+      "coordinates": [
+        -4.3620432208364,
+        41.625158674213
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Vega Sicilia, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-vega-sicilia-sa",
+      "source_type": "official",
+      "coordinates": [
+        -4.2948495004041,
+        41.629578349885
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS VEGANZONES, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-veganzones-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.1460421883028,
+        41.535086662991
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Vetusta",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-vetusta",
+      "source_type": "official",
+      "coordinates": [
+        -3.7198985273196,
+        41.667568804147
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS VILANO",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-vilano",
+      "source_type": "official",
+      "coordinates": [
+        -3.99125,
+        41.74323
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS VINUM VITAE, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-vinum-vitae-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.688214,
+        41.77232
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Virtus S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-virtus-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.12959,
+        41.562044
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS VITULIA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-vitulia-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.704112,
+        41.671041
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Viyuela, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-viyuela-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.971428,
+        41.731626
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Vizcarra, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-vizcarra-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.991643,
+        41.640931
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas y Viñedos Aceña, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-acena-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.189687,
+        41.564956
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS ALILIAN, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-alilian-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.690236,
+        41.66708
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas y Viñedos Alión, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-alion-sa",
+      "source_type": "official",
+      "coordinates": [
+        -4.172369,
+        41.613104
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS ALNARDO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-alnardo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.704915,
+        41.670474
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS ALTO SOTILLO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-alto-sotillo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.824192,
+        41.7799
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS C. ACEBES, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-c-acebes-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.154633,
+        41.642663
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas y Viñedos de Hoz Sualdea, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-de-hoz-sualdea-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.84371,
+        41.608785
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas y Viñedos Escudero S.L",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-escudero-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.932646,
+        41.785605
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS FRUTOS ARAGON, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-frutos-aragon-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.925626,
+        41.697505
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas y Viñedos Gallego Zapatero, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-gallego-zapatero-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.93149,
+        41.75153
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas Y Viñedos Juan Manuel Burgos S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-juan-manuel-burgos-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.641581,
+        41.592463
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS MONTE AIXA S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-monte-aixa-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.69301,
+        41.672712
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS MONTEABELLÓN, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-monteabellon-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.96365,
+        41.611917
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas y Viñedos Montecastro, S.A",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-montecastro-sa",
+      "source_type": "official",
+      "coordinates": [
+        -4.006121,
+        41.613969
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS NEO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-neo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.74683,
+        41.661944
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS RAUDA, SDAD. COOP.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-rauda-sdad-coop",
+      "source_type": "official",
+      "coordinates": [
+        -3.932412,
+        41.698339
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas y Viñedos Roberik, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-roberik-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.6865276892631,
+        41.593882329414
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS SANZ MONEO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-sanz-moneo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.787607,
+        41.83149
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas y Viñedos Señorío de Villálvaro",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-senorio-de-villalvaro",
+      "source_type": "official",
+      "coordinates": [
+        -3.214901,
+        41.660424
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS TÁBULA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-tabula-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.164671,
+        41.640265
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas y Viñedos Tamaral",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-tamaral",
+      "source_type": "official",
+      "coordinates": [
+        -4.1505972518772,
+        41.609238573748
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS VALDEBODEGA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-valdebodega-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.753959,
+        41.519178
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS VALDERIZ, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-valderiz-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.706155,
+        42.332067
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas y Viñedos Valtravieso, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-valtravieso-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.16,
+        41.72
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas y Viñedos Vega Real, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-vega-real-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.018681,
+        41.610002
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bodegas ZIFAR, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-zifar-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.119667,
+        41.591306
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Bosque de Mata Asnos, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bosque-de-mata-asnos-sa",
+      "source_type": "official",
+      "coordinates": [
+        -3.469247,
+        41.72193
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Cantovera",
+      "source": "https://www.riberadelduero.es/bodegas/cantovera",
+      "source_type": "official",
+      "coordinates": [
+        -4.0792751326855,
+        41.627408670215
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "CARLOS GALDON CABRERA",
+      "source": "https://www.riberadelduero.es/bodegas/carlos-galdon-cabrera",
+      "source_type": "official"
+    },
+    {
+      "name": "CASA ROJO BODEGAS Y VIÑEDOS S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/casa-rojo-bodegas-y-vinedos-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.102980766435,
+        41.634166310786
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Casado Alvides, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/casado-alvides-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.74125,
+        41.682942
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Castellana de Vinos de Crianza, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/castellana-de-vinos-de-crianza-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.463555,
+        41.663971
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "CENTUM CADUS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/centum-cadus-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.099501,
+        41.641573
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "CEPAS DE CASTILLA, S.L.U.",
+      "source": "https://www.riberadelduero.es/bodegas/cepas-de-castilla-slu",
+      "source_type": "official",
+      "coordinates": [
+        -3.823678,
+        41.77543
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "CID BERMÚDEZ, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/cid-bermudez-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.819714,
+        41.593096
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "CILLAR DE SILOS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/cillar-de-silos-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.749945,
+        41.7602
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "COCOPE, S.C.",
+      "source": "https://www.riberadelduero.es/bodegas/cocope-sc",
+      "source_type": "official"
+    },
+    {
+      "name": "Comenge Bodegas y Viñedos, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/comenge-bodegas-y-vinedos-sa",
+      "source_type": "official",
+      "coordinates": [
+        -4.104029,
+        41.637807
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "COMPAÑIA DE VINOS TELMO RODRIGUEZ, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/compania-de-vinos-telmo-rodriguez-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "COMPAÑIA VINÍCOLA SOLTERRA",
+      "source": "https://www.riberadelduero.es/bodegas/compania-vinicola-solterra",
+      "source_type": "official",
+      "coordinates": [
+        -3.973627,
+        42.127416
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Condado de Haza, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/condado-de-haza-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.883539,
+        41.704822
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Consejo Regulador de la Denominación de Origen \"Ribera del Duero\"",
+      "source": "https://www.riberadelduero.es/bodegas/consejo-regulador-de-la-denominacion-de-origen-ribera-del-duero",
+      "source_type": "official",
+      "coordinates": [
+        -3.927121,
+        41.699728
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Convento Oreja",
+      "source": "https://www.riberadelduero.es/bodegas/convento-oreja",
+      "source_type": "official",
+      "coordinates": [
+        -4.078985,
+        41.579649
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "CUARTO LAGAR S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/cuarto-lagar-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "DANI MABE WINES, S.L.U.",
+      "source": "https://www.riberadelduero.es/bodegas/dani-mabe-wines-slu",
+      "source_type": "official",
+      "coordinates": [
+        -3.5790971961665,
+        41.697718191455
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "DE BLAS SERRANO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/de-blas-serrano-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.636844,
+        41.595407
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Dehesa de los Canónigos",
+      "source": "https://www.riberadelduero.es/bodegas/dehesa-de-los-canonigos",
+      "source_type": "official",
+      "coordinates": [
+        -4.290025,
+        41.641648
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "DEHESA VALDELAGUNA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/dehesa-valdelaguna-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.230426,
+        41.677811
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Distribuciones y Exclusivas David Sebastian, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/distribuciones-y-exclusivas-david-sebastian-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.719694,
+        42.371977
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "DOMINIO BASCONCILLOS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/dominio-basconcillos-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.692858,
+        41.775541
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Dominio de Adrada",
+      "source": "https://www.riberadelduero.es/bodegas/dominio-de-adrada",
+      "source_type": "official",
+      "coordinates": [
+        -3.8242090496495,
+        41.594996129542
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Dominio de Cair, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/dominio-de-cair-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.766585,
+        41.723508
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Dominio de Calogía",
+      "source": "https://www.riberadelduero.es/bodegas/dominio-de-calogia",
+      "source_type": "official",
+      "coordinates": [
+        -3.9373176306878,
+        41.699344369006
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "DOMINIO DE ECHAUZ S.L.U.",
+      "source": "https://www.riberadelduero.es/bodegas/dominio-de-echauz-slu",
+      "source_type": "official"
+    },
+    {
+      "name": "Dominio de Montelahorra",
+      "source": "https://www.riberadelduero.es/bodegas/dominio-de-montelahorra",
+      "source_type": "official",
+      "coordinates": [
+        -3.87407,
+        41.74685
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "DOMINIO DE PINGUS S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/dominio-de-pingus-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.363524,
+        41.627002
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "DOMINIO DE SALVATIERRA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/dominio-de-salvatierra-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "DOMINIO DEL AGUILA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/dominio-del-aguila-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.749814,
+        41.583061
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "DOMINIO DEL PIDIO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/dominio-del-pidio-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.824242,
+        41.777173
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "DOMINIO FOURNIER",
+      "source": "https://www.riberadelduero.es/bodegas/dominio-fournier",
+      "source_type": "official",
+      "coordinates": [
+        -3.8867249077326,
+        41.701383045544
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "DOMINIO ROMANO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/dominio-romano-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.116498,
+        41.525703
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Ébano Viñedos y Bodegas",
+      "source": "https://www.riberadelduero.es/bodegas/ebano-vinedos-y-bodegas",
+      "source_type": "official",
+      "coordinates": [
+        -4.0290694292783,
+        41.608053953249
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "EL MOSAICO DE BACO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/el-mosaico-de-baco-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.68815,
+        41.662801
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "ENTRECANALES DOMECQ E HIJOS, S.A",
+      "source": "https://www.riberadelduero.es/bodegas/entrecanales-domecq-e-hijos-sa",
+      "source_type": "official"
+    },
+    {
+      "name": "EXPLOTACIONES GARCIA SEMOVA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/explotaciones-garcia-semova-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "FERCYSER, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/fercyser-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.116331,
+        41.600982
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "FERRATUS, BODEGAS CUEVAS JIMÉNEZ, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/ferratus-bodegas-cuevas-jimenez-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.68803,
+        41.72855
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "FINCA RODMA BODEGAS Y VIÑEDOS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/finca-rodma-bodegas-y-vinedos-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "FINCA VILLACRECES, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/finca-villacreces-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.128006,
+        41.599257
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "FORMACIONES TRIPARTITAS SDAD. COOP.",
+      "source": "https://www.riberadelduero.es/bodegas/formaciones-tripartitas-sdad-coop",
+      "source_type": "official",
+      "coordinates": [
+        -4.113133,
+        41.525699
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "FRESVINO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/fresvino-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.672857,
+        42.352512
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "GARCIA CARRION 1890, S.L. VIÑA ARNAIZ",
+      "source": "https://www.riberadelduero.es/bodegas/garcia-carrion-1890-sl-vina-arnaiz",
+      "source_type": "official"
+    },
+    {
+      "name": "Grandes Bodegas, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/grandes-bodegas-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.874149,
+        41.749088
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "GRUPO SOLAR DE SAMANIEGO, S.L.U.",
+      "source": "https://www.riberadelduero.es/bodegas/grupo-solar-de-samaniego-slu",
+      "source_type": "official",
+      "coordinates": [
+        -3.973627,
+        42.127416
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "GRUPO VINICOLA MARQUES DE VARGAS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/grupo-vinicola-marques-de-vargas-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.60489,
+        41.591776
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Hacienda Solano, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/hacienda-solano-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.768951,
+        41.730801
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "HIJOS DE ANTONIO POLO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/hijos-de-antonio-polo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.122073,
+        41.598118
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "HNOS. BENITO OLMOS, C.B.",
+      "source": "https://www.riberadelduero.es/bodegas/hnos-benito-olmos-cb",
+      "source_type": "official"
+    },
+    {
+      "name": "Hornillos Ballesteros, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/hornillos-ballesteros-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.93104,
+        41.693389
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "HOYADA DE LOS LOBOS, S.L.U.",
+      "source": "https://www.riberadelduero.es/bodegas/hoyada-de-los-lobos-slu",
+      "source_type": "official",
+      "coordinates": [
+        -3.684033,
+        41.672128
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "JESUS CRISTOBAL VILLANUEVA",
+      "source": "https://www.riberadelduero.es/bodegas/jesus-cristobal-villanueva",
+      "source_type": "official",
+      "coordinates": [
+        -3.684915,
+        41.702892
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "JESÚS LEANDRO RIVERA FERNÁNDEZ",
+      "source": "https://www.riberadelduero.es/bodegas/jesus-leandro-rivera-fernandez",
+      "source_type": "official",
+      "coordinates": [
+        -4.156194,
+        41.642406
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "JORGE GRANADO FUENTE",
+      "source": "https://www.riberadelduero.es/bodegas/jorge-granado-fuente",
+      "source_type": "official"
+    },
+    {
+      "name": "José María Rojo Ortega",
+      "source": "https://www.riberadelduero.es/bodegas/jose-maria-rojo-ortega",
+      "source_type": "official",
+      "coordinates": [
+        -3.7147323460216,
+        41.547260501441
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "JUAN MIGUEL ANDRÉS MATEY",
+      "source": "https://www.riberadelduero.es/bodegas/juan-miguel-andres-matey",
+      "source_type": "official",
+      "coordinates": [
+        -3.687651,
+        41.62319
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "La Loba",
+      "source": "https://www.riberadelduero.es/bodegas/la-loba",
+      "source_type": "official",
+      "coordinates": [
+        -3.2108255878233,
+        41.722550427344
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "LA LUZ DEL DUERO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/la-luz-del-duero-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.077542,
+        41.580774
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "LA MANCA DE SALAMANCA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/la-manca-de-salamanca-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.967119,
+        41.612956
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "LA NOGUERA VITICULTURA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/la-noguera-viticultura-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.864407,
+        41.658914
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "LA QUINTA VENDIMIA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/la-quinta-vendimia-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "LADERAS DE VALVERDE, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/laderas-de-valverde-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.157443,
+        41.64172
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "LAGAR DE PROVENTUS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/lagar-de-proventus-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.6847,
+        41.612508
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Legaris, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/legaris-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.100419,
+        41.638619
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "LINAJE GARSEA",
+      "source": "https://www.riberadelduero.es/bodegas/linaje-garsea",
+      "source_type": "official",
+      "coordinates": [
+        -4.588338,
+        41.569648
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "LOPEZ MORENAS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/lopez-morenas-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "Lunas de Castromoro, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/lunas-de-castromoro-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.221289,
+        41.576258
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "LYNUS VIÑEDOS Y BODEGAS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/lynus-vinedos-y-bodegas-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.561848,
+        41.583243
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "M. CHAPOUTIER ESPAÑA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/m-chapoutier-espana-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.824192,
+        41.7799
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Manchon Mieres, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/manchon-mieres-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.158004,
+        41.642772
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "María Amparo Repiso Vallejo",
+      "source": "https://www.riberadelduero.es/bodegas/maria-amparo-repiso-vallejo",
+      "source_type": "official",
+      "coordinates": [
+        -4.211683,
+        41.619296
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Melida Wines, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/melida-wines-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.076957980385,
+        41.580732412826
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "MONTEBACO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/montebaco-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.353094,
+        41.626984
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Moral Díez Vinos y Viñas, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/moral-diez-vinos-y-vinas-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.35667,
+        41.624484
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Muñoz y Mazón, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/munoz-y-mazon-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.184421,
+        41.766113
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "My updated title",
+      "source": "https://www.riberadelduero.es/bodegas/my-updated-title",
+      "source_type": "official"
+    },
+    {
+      "name": "Nexus Bodegas, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/nexus-bodegas-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.1653255379712,
+        41.639005063652
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Nietas de Bernabé",
+      "source": "https://www.riberadelduero.es/bodegas/nietas-de-bernabe",
+      "source_type": "official",
+      "coordinates": [
+        2.194535355819,
+        41.431364285884
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Pago de Carraovejas, S.L.U.",
+      "source": "https://www.riberadelduero.es/bodegas/pago-de-carraovejas-slu",
+      "source_type": "official",
+      "coordinates": [
+        -4.087876,
+        41.594701
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Pago de Ina, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/pago-de-ina-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.34536,
+        41.64018
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Pago de los Capellanes",
+      "source": "https://www.riberadelduero.es/bodegas/pago-de-los-capellanes",
+      "source_type": "official",
+      "coordinates": [
+        -3.973402,
+        41.708951
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "PAGOS DE ANGUIX",
+      "source": "https://www.riberadelduero.es/bodegas/pagos-de-anguix",
+      "source_type": "official",
+      "coordinates": [
+        -3.939779,
+        41.754401
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Pagos de Matanegra, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/pagos-de-matanegra-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.933159,
+        41.782683
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Pagos de Vallejo, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/pagos-de-vallejo-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.023133,
+        41.817425
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Pagos del Rey, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/pagos-del-rey-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.93258,
+        41.782176
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Páramo de Corcos, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/paramo-de-corcos-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.789026,
+        41.552931
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "PARÍS TRIMIÑO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/paris-trimino-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.778716,
+        41.651168
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "PEÑA QUEBRADA, S.C.",
+      "source": "https://www.riberadelduero.es/bodegas/pena-quebrada-sc",
+      "source_type": "official",
+      "coordinates": [
+        -3.665159,
+        41.701033
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "PICO CUADRO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/pico-cuadro-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.362355,
+        41.627196
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Pomar Viñedos, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/pomar-vinedos-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.944151,
+        41.612659
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "PROTOS B. RIBERA DUERO DE PEÑAFIEL, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/protos-b-ribera-duero-de-penafiel-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.115081,
+        41.599152
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Prueba",
+      "source": "https://www.riberadelduero.es/bodegas/prueba-0",
+      "source_type": "official"
+    },
+    {
+      "name": "prueba2",
+      "source": "https://www.riberadelduero.es/bodegas/prueba2",
+      "source_type": "official"
+    },
+    {
+      "name": "RAFAEL ASENJO ARRANZ",
+      "source": "https://www.riberadelduero.es/bodegas/rafael-asenjo-arranz",
+      "source_type": "official"
+    },
+    {
+      "name": "Ramos Ducher, S.L.U.",
+      "source": "https://www.riberadelduero.es/bodegas/ramos-ducher-slu",
+      "source_type": "official",
+      "coordinates": [
+        -3.630089,
+        41.67457
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Raúl Calvo Beltrán",
+      "source": "https://www.riberadelduero.es/bodegas/raul-calvo-beltran",
+      "source_type": "official",
+      "coordinates": [
+        -3.804221,
+        41.751862
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Real Sitio de Ventosilla, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/real-sitio-de-ventosilla-sa",
+      "source_type": "official",
+      "coordinates": [
+        -3.790284,
+        41.7031
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "RENALTERRA, C.B.",
+      "source": "https://www.riberadelduero.es/bodegas/renalterra-cb",
+      "source_type": "official",
+      "coordinates": [
+        -3.686225,
+        41.724652
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "S.A.T. SAN PABLO",
+      "source": "https://www.riberadelduero.es/bodegas/sat-san-pablo",
+      "source_type": "official",
+      "coordinates": [
+        -3.680381,
+        41.661167
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "SEI SOLO Bodegas y Viñedos, S.L.N.E.",
+      "source": "https://www.riberadelduero.es/bodegas/sei-solo-bodegas-y-vinedos-slne",
+      "source_type": "official",
+      "coordinates": [
+        -3.917239,
+        41.703516
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "SELECCIÓN DE TORRES, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/seleccion-de-torres-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.1413041883431,
+        41.536976065164
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Señorío de Bocos, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/senorio-de-bocos-sa",
+      "source_type": "official",
+      "coordinates": [
+        -4.073651,
+        41.626026
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "SOCIEDAD VINICOLA VILLALBA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/sociedad-vinicola-villalba-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "Territorio Luthier, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/territorio-luthier-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.682346613742,
+        41.722080063101
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "TIEMPO VIVO, S. COOP.",
+      "source": "https://www.riberadelduero.es/bodegas/tiempo-vivo-s-coop",
+      "source_type": "official"
+    },
+    {
+      "name": "Tierras el Guijarral - Rudeles",
+      "source": "https://www.riberadelduero.es/bodegas/tierras-el-guijarral-rudeles",
+      "source_type": "official",
+      "coordinates": [
+        -3.259358,
+        41.538146
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "TRESPIEDRAS FUENTECEN S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/trespiedras-fuentecen-sl",
+      "source_type": "official"
+    },
+    {
+      "name": "UVAGUILERA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/uvaguilera-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.689766,
+        41.671985
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Valdemonjas, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/valdemonjas-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.281603,
+        41.625991
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Valtoñar, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/valtonar-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.932728,
+        41.747136
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Vegaclara, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vegaclara-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.351876,
+        41.621413
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "VELVETY WINES",
+      "source": "https://www.riberadelduero.es/bodegas/velvety-wines",
+      "source_type": "official",
+      "coordinates": [
+        -4.147805,
+        41.67333
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Viña Aguilera, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vina-aguilera-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.771427,
+        41.728292
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Viña Buena",
+      "source": "https://www.riberadelduero.es/bodegas/vina-buena",
+      "source_type": "official",
+      "coordinates": [
+        -3.71486,
+        41.667722
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "VIÑA GUMIEL S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vina-gumiel-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.693716,
+        41.644637
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Viña Mambrilla, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vina-mambrilla-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.983063,
+        41.667813
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Viña Pedrosa",
+      "source": "https://www.riberadelduero.es/bodegas/vina-pedrosa",
+      "source_type": "official",
+      "coordinates": [
+        -3.986068,
+        41.711615
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "VIÑA SOLORCA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vina-solorca-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.705777,
+        42.33163
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "VIÑA TUELDA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vina-tuelda-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.881235,
+        41.815289
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "VIÑA VALDEMAZÓN, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vina-valdemazon-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.697734,
+        41.757089
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "VIÑAS DEL JARO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vinas-del-jaro-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.2033729909282,
+        41.641636203079
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Vince John, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vince-john-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.015766,
+        41.5759
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "VIÑEDOS ALONSO DEL YERRO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vinedos-alonso-del-yerro-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.9302260406755,
+        41.724339124412
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Viñedos y Bodegas Áster, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vinedos-y-bodegas-aster-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.902522,
+        41.760497
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Viñedos y Bodegas García Figuero, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vinedos-y-bodegas-garcia-figuero-sl",
+      "source_type": "official",
+      "coordinates": [
+        -3.8843439,
+        41.729421
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "VIÑEDOS Y BODEGAS RIBÓN, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vinedos-y-bodegas-ribon-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.3628659,
+        41.6245852
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "VINOS SANTOS ARRANZ, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vinos-santos-arranz-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.164671,
+        41.640265
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "VINOS THEMERA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vinos-themera-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.117914,
+        41.603176
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "VITIVINÍCOLA DE VALBUENA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vitivinicola-de-valbuena-sl",
+      "source_type": "official",
+      "coordinates": [
+        -4.294731,
+        41.642703
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    },
+    {
+      "name": "Yllera Bodegas & Viñedos",
+      "source": "https://www.riberadelduero.es/bodegas/yllera-bodegas-vinedos",
+      "source_type": "official",
+      "coordinates": [
+        -4.100437,
+        41.638661
+      ],
+      "coord_evidence": {
+        "source": "https://www.riberadelduero.es/bodegas/resultados",
+        "type": "official_directory_marker",
+        "scope": "winery location; not a vineyard boundary or ownership assertion"
+      }
+    }
+  ]
+}

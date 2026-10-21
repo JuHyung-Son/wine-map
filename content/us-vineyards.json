@@ -4470,5 +4470,210 @@
     "geometry_ids": [
       "twomey-westpin-vineyard"
     ]
+  },
+  {
+    "id": "named-ribera-valderramiro",
+    "name": "Pago de Valderramiro",
+    "region": "ribera",
+    "producer": "BODEGAS EMILIO MORO, S.L.",
+    "source": "official",
+    "source_url": "https://www.emiliomoro.com/nuestros-vinos/malleolus-valderramiro/",
+    "accessed": "2026-10-21",
+    "area": "Pesquera de Duero",
+    "aliases": [
+      "BODEGAS EMILIO MORO, S.L."
+    ],
+    "producer_id": "ribera-bodegas-emilio-moro-sl"
+  },
+  {
+    "id": "named-ribera-sanchomartin",
+    "name": "Pago de Sanchomartín",
+    "region": "ribera",
+    "producer": "BODEGAS EMILIO MORO, S.L.",
+    "source": "official",
+    "source_url": "https://www.emiliomoro.com/visitas-catas/visita-exclusiva-para-socios/",
+    "accessed": "2026-10-21",
+    "area": "Pesquera de Duero",
+    "aliases": [
+      "BODEGAS EMILIO MORO, S.L."
+    ],
+    "producer_id": "ribera-bodegas-emilio-moro-sl"
+  },
+  {
+    "id": "named-ribera-valdegatiles",
+    "name": "Valdegatiles",
+    "region": "ribera",
+    "producer": "BODEGAS DOMINIO DE ATAUTA",
+    "source": "official",
+    "source_url": "https://www.dominiodeatauta.com/vino/valdegatiles/",
+    "accessed": "2026-10-21",
+    "area": "Valle de Atauta",
+    "aliases": [
+      "BODEGAS DOMINIO DE ATAUTA"
+    ],
+    "producer_id": "ribera-bodegas-dominio-de-atauta"
+  },
+  {
+    "id": "named-ribera-san-juan",
+    "name": "San Juan",
+    "region": "ribera",
+    "producer": "BODEGAS DOMINIO DE ATAUTA",
+    "source": "official",
+    "source_url": "https://www.dominiodeatauta.com/vino/san-juan/",
+    "accessed": "2026-10-21",
+    "area": "Valle de Atauta",
+    "aliases": [
+      "BODEGAS DOMINIO DE ATAUTA"
+    ],
+    "producer_id": "ribera-bodegas-dominio-de-atauta"
+  },
+  {
+    "id": "named-ribera-la-roza",
+    "name": "La Roza",
+    "region": "ribera",
+    "producer": "BODEGAS DOMINIO DE ATAUTA",
+    "source": "official",
+    "source_url": "https://www.dominiodeatauta.com/vino/la-roza/",
+    "accessed": "2026-10-21",
+    "area": "Valle de Atauta",
+    "aliases": [
+      "BODEGAS DOMINIO DE ATAUTA"
+    ],
+    "producer_id": "ribera-bodegas-dominio-de-atauta"
+  },
+  {
+    "id": "named-ribera-la-mala",
+    "name": "La Mala",
+    "region": "ribera",
+    "producer": "BODEGAS DOMINIO DE ATAUTA",
+    "source": "official",
+    "source_url": "https://www.dominiodeatauta.com/vino/la-mala/",
+    "accessed": "2026-10-21",
+    "area": "Valle de Atauta",
+    "aliases": [
+      "BODEGAS DOMINIO DE ATAUTA"
+    ],
+    "producer_id": "ribera-bodegas-dominio-de-atauta"
+  },
+  {
+    "id": "named-ribera-llanos-del-almendro",
+    "name": "Llanos del Almendro",
+    "region": "ribera",
+    "producer": "BODEGAS DOMINIO DE ATAUTA",
+    "source": "official",
+    "source_url": "https://www.dominiodeatauta.com/vino/llanos-del-almendro/",
+    "accessed": "2026-10-21",
+    "area": "Valle de Atauta",
+    "aliases": [
+      "BODEGAS DOMINIO DE ATAUTA"
+    ],
+    "producer_id": "ribera-bodegas-dominio-de-atauta"
+  },
+  {
+    "id": "named-ribera-aster-fuentecojo",
+    "name": "Fuentecojo",
+    "region": "ribera",
+    "producer": "Viñedos y Bodegas Áster, S.L.",
+    "source": "official",
+    "source_url": "https://riojalta.com/vinos_aster/aster/",
+    "accessed": "2026-10-21",
+    "area": "Anguix",
+    "aliases": [
+      "Viñedos y Bodegas Áster, S.L."
+    ],
+    "producer_id": "ribera-vinedos-y-bodegas-aster-sl"
+  },
+  {
+    "id": "named-ribera-aster-la-cueva",
+    "name": "La Cueva",
+    "region": "ribera",
+    "producer": "Viñedos y Bodegas Áster, S.L.",
+    "source": "official",
+    "source_url": "https://riojalta.com/vinos_aster/aster/",
+    "accessed": "2026-10-21",
+    "area": "Anguix",
+    "aliases": [
+      "Viñedos y Bodegas Áster, S.L."
+    ],
+    "producer_id": "ribera-vinedos-y-bodegas-aster-sl"
+  },
+  {
+    "id": "named-ribera-aster-otero-joven",
+    "name": "Otero Joven",
+    "region": "ribera",
+    "producer": "Viñedos y Bodegas Áster, S.L.",
+    "source": "official",
+    "source_url": "https://riojalta.com/vinos_aster/aster/",
+    "accessed": "2026-10-21",
+    "area": "Anguix",
+    "aliases": [
+      "Viñedos y Bodegas Áster, S.L."
+    ],
+    "producer_id": "ribera-vinedos-y-bodegas-aster-sl"
+  },
+  {
+    "id": "named-ribera-aster-el-otero",
+    "name": "El Otero",
+    "region": "ribera",
+    "producer": "Viñedos y Bodegas Áster, S.L.",
+    "source": "official",
+    "source_url": "https://www.riojalta.com/media/Aster_Finca_El_Otero_2019.pdf",
+    "accessed": "2026-10-21",
+    "area": "Anguix",
+    "aliases": [
+      "Viñedos y Bodegas Áster, S.L."
+    ],
+    "producer_id": "ribera-vinedos-y-bodegas-aster-sl"
+  },
+  {
+    "id": "named-ribera-santa-cruz",
+    "name": "Pago de Santa Cruz",
+    "region": "ribera",
+    "producer": "Bodegas Hnos. Sastre, S.L.",
+    "source": "official",
+    "source_url": "https://www.vinasastre.com/en/pago-de-santa-cruz",
+    "accessed": "2026-10-21",
+    "area": "La Horra",
+    "aliases": [
+      "Bodegas Hnos. Sastre, S.L."
+    ],
+    "producer_id": "ribera-bodegas-hnos-sastre-sl"
+  },
+  {
+    "id": "named-ribera-las-solanas",
+    "name": "Pago de las Solanas",
+    "region": "ribera",
+    "producer": "Bodega Matarromera",
+    "source": "official",
+    "source_url": "https://matarromera.es/pago-de-las-solanas",
+    "accessed": "2026-10-21",
+    "area": "Olivares de Duero",
+    "aliases": [
+      "Bodega Matarromera"
+    ],
+    "producer_id": "ribera-bodega-matarromera"
+  },
+  {
+    "id": "named-ribera-montecastro",
+    "name": "Viñedos de Montecastro",
+    "region": "ribera",
+    "producer": "Bodegas y Viñedos Montecastro",
+    "producer_id": "ribera-bodegas-y-vinedos-montecastro-sa",
+    "source": "official",
+    "source_url": "https://www.bodegasmontecastro.es/maps",
+    "accessed": "2026-10-21",
+    "area": "Olmos de Peñafiel · Castrillo de Duero",
+    "additional_sources": [
+      "https://www.bodegasmontecastro.es/welcome"
+    ],
+    "aliases": [
+      "Montecastro",
+      "몬테카스트로"
+    ],
+    "geometry_ids": [
+      "ribera-sigpac-47107000000010003300001",
+      "ribera-sigpac-47039000000100006100004"
+    ],
+    "note": "공식 밭 도면의 구획 모양·진입로·주변 지형을 SIGPAC 2025 및 항공사진과 대조한 두 재배 구획입니다. 몬테카스트로의 전체 포도밭을 표시한 것은 아니며 현재 소유권이나 특정 와인의 원료 배합을 뜻하지 않습니다."
   }
 ]

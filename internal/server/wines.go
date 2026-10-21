@@ -19,7 +19,7 @@ import (
 
 // placeRegion: the region of each place kind.
 var placeRegion = map[string]string{
-	"climat": "burgundy", "lieudit": "burgundy",
+	"priorat": "priorat", "climat": "burgundy", "lieudit": "burgundy",
 	"commune": "champagne", "bx": "bordeaux", "chateau": "bordeaux", "rh": "rhone",
 }
 
@@ -33,20 +33,27 @@ func set(v ...string) map[string]bool {
 
 var (
 	producerKinds = set("domaine", "chateau", "maison", "winery")
-	wineColours   = set("rouge", "blanc", "rose")
+	wineColours   = set("rouge", "blanc", "rose", "unknown")
 	// grand_vin, second, third: a Bordeaux château's wines; empty elsewhere
 	wineRoles  = set("", "grand_vin", "second", "third")
 	wineStyles = set("", "sweet", "sparkling")
 )
 
+// ProducerProfile is sourced prose shared by producers in every region.
+type ProducerProfile struct {
+	Text    string   `json:"text_ko"`
+	Sources []Source `json:"sources"`
+}
+
 // Producer is a domaine, château, maison or winery.
 type Producer struct {
-	SearchAliases []string `json:"search_aliases,omitempty"`
-	ID            string   `json:"id"`
-	Region        string   `json:"region"`
-	Kind          string   `json:"kind"`
-	Name          string   `json:"name"`
-	Ko            string   `json:"ko,omitempty"`
+	Profile       *ProducerProfile `json:"profile,omitempty"`
+	SearchAliases []string         `json:"search_aliases,omitempty"`
+	ID            string           `json:"id"`
+	Region        string           `json:"region"`
+	Kind          string           `json:"kind"`
+	Name          string           `json:"name"`
+	Ko            string           `json:"ko,omitempty"`
 	// commune of the cellar
 	Village string `json:"village"`
 	// the place the producer is, when it is one ("chateau:ch-…")
@@ -63,15 +70,16 @@ type Producer struct {
 	Wines         []Wine      `json:"wines"`
 }
 
-// Wine is one wine (cuvée) of a producer.
+// Wine is a producer wine (cuvée), or an explicitly marked registry brand.
 type Wine struct {
-	ID     string   `json:"id"`
-	Name   string   `json:"name"`
-	Ko     string   `json:"ko,omitempty"`
-	Role   string   `json:"role,omitempty"`
-	Colour string   `json:"colour"`
-	Style  string   `json:"style,omitempty"`
-	Grapes []string `json:"grapes,omitempty"`
+	RecordKind string   `json:"record_kind,omitempty"`
+	ID         string   `json:"id"`
+	Name       string   `json:"name"`
+	Ko         string   `json:"ko,omitempty"`
+	Role       string   `json:"role,omitempty"`
+	Colour     string   `json:"colour"`
+	Style      string   `json:"style,omitempty"`
+	Grapes     []string `json:"grapes,omitempty"`
 	// the appellation (or Burgundy climat) its label names
 	Appellation string `json:"appellation,omitempty"`
 	// the named vineyards its grapes come from; two or more is a blend
@@ -96,6 +104,7 @@ type Place struct {
 
 // WineRef is a wine in a list.
 type WineRef struct {
+	RecordKind   string `json:"record_kind,omitempty"`
 	ID           string `json:"id"`
 	Name         string `json:"name"`
 	Colour       string `json:"colour"`
@@ -120,7 +129,7 @@ type WineView struct {
 }
 
 func (v *WineView) ref(via string) WineRef {
-	r := WineRef{ID: v.ID, Name: v.Name, Colour: v.Colour, Role: v.Role, Style: v.Style, Producer: v.Producer, ProducerName: v.ProducerName, Via: via, SourceType: v.SourceType}
+	r := WineRef{RecordKind: v.RecordKind, ID: v.ID, Name: v.Name, Colour: v.Colour, Role: v.Role, Style: v.Style, Producer: v.Producer, ProducerName: v.ProducerName, Via: via, SourceType: v.SourceType}
 	if v.Appellation != nil {
 		r.Grade = v.Appellation.Grade
 	}
@@ -143,6 +152,7 @@ func (v *WineView) places() []Place {
 
 // ProducerView is /api/producer/{id}.
 type ProducerView struct {
+	Vineyards []Place `json:"vineyards,omitempty"`
 	Producer
 	Estate *Place     `json:"estate,omitempty"`
 	Wines  []WineView `json:"wines"`
@@ -214,6 +224,15 @@ func (s *Server) resolvePlace(ref string) (Place, error) {
 	box := func(b [4]float64) *[4]float64 { return &b }
 	found := false
 	switch kind {
+	case "priorat":
+		if s.priorat != nil {
+			for _, e := range s.priorat.Entries {
+				if e.ID == id {
+					p.Name, p.BBox, found = e.Name, box(e.BBox), true
+					break
+				}
+			}
+		}
 	case "ava":
 		if s.ava != nil {
 			for _, e := range s.ava.Entries {
@@ -277,7 +296,7 @@ func (s *Server) placeIn(ref, region string) (Place, error) {
 }
 
 func knownRegion(r string) bool {
-	if r == "napa" || r == "sonoma" || r == "willamette" {
+	if r == "ribera" || r == "napa" || r == "sonoma" || r == "willamette" {
 		return true
 	}
 	for _, v := range placeRegion {
@@ -309,6 +328,16 @@ func (s *Server) buildWines(producers []Producer) (wines, error) {
 		case !producerKinds[p.Kind]:
 			return ws, fail("unknown kind %q", p.Kind)
 		}
+		if p.Profile != nil {
+			if strings.TrimSpace(p.Profile.Text) == "" || len(p.Profile.Sources) == 0 {
+				return ws, fail("profile requires text and sources")
+			}
+			for _, source := range p.Profile.Sources {
+				if (!strings.HasPrefix(source.URL, "https://") && !strings.HasPrefix(source.URL, "http://")) || source.Accessed == "" || (source.Type != "official" && source.Type != "secondary") {
+					return ws, fail("invalid profile source")
+				}
+			}
+		}
 		v := &ProducerView{Producer: *p, Wines: make([]WineView, len(p.Wines))}
 		if p.Estate != "" {
 			pl, err := s.placeIn(p.Estate, p.Region)
@@ -330,6 +359,8 @@ func (s *Server) buildWines(producers []Producer) (wines, error) {
 				return ws, fail("duplicate wine id")
 			case w.SourceType != "" && w.SourceType != "official" && w.SourceType != "secondary":
 				return ws, fail("unknown source type %q", w.SourceType)
+			case w.RecordKind != "" && w.RecordKind != "brand":
+				return ws, fail("unknown record kind %q", w.RecordKind)
 			case !wineColours[w.Colour]:
 				return ws, fail("unknown colour %q", w.Colour)
 			case !wineRoles[w.Role]:

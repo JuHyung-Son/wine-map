@@ -1,0 +1,21 @@
+{
+  "municipal_packages": 82,
+  "vineyard_enclosures": 69644,
+  "invalid_skipped": [
+    "ribera-sigpac-09017000005050038300001",
+    "ribera-sigpac-09017000005040029400001",
+    "ribera-sigpac-09018008001010041200003",
+    "ribera-sigpac-09036000005080001500001",
+    "ribera-sigpac-09155000005010000200001",
+    "ribera-sigpac-09163000005030049900001",
+    "ribera-sigpac-09289000005030024300001",
+    "ribera-sigpac-09332000000040013400012",
+    "ribera-sigpac-47117000000070511500001",
+    "ribera-sigpac-47180000000090004400006"
+  ],
+  "outside_reference_boundary_skipped": 748,
+  "usage": "VI",
+  "year": 2025,
+  "geometry": "original enclosure, not clipped; selected by intersection with 2020 DO boundary",
+  "source_kind": "agricultural land use, not DO registration or ownership"
+}

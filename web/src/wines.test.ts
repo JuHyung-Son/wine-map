@@ -17,6 +17,10 @@ describe("wines", () => {
     const ps = [pl("climat:meursault", "village"), pl("lieudit:en-luraule", "village"), pl("climat:bonnes-mares", "grand"), pl("bx:bx-pauillac")];
     expect(fieldPlaces(ps).map((p) => p.id)).toEqual(["en-luraule", "bonnes-mares"]);
   });
+  it("highlights only located vineyard catalog entries", () => {
+    const located = {...pl("vineyard:named-located"), bbox: [-4,41,-3.99,41.01] as [number,number,number,number]};
+    expect(fieldPlaces([located, pl("vineyard:named-unlocated")])).toEqual([located]);
+  });
   it("tags colour, style and role", () => {
     expect(wineTags({ colour: "rouge", role: "second" })).toBe("레드 · 세컨드 와인");
     expect(wineTags({ colour: "blanc", style: "sweet" })).toBe("화이트 · 스위트");

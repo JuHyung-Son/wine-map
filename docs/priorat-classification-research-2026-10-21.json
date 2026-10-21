@@ -1,0 +1,590 @@
+{
+  "accessed": "2026-10-21",
+  "status": "integrated-locally-not-deployed",
+  "levels": [
+    {
+      "level": 1,
+      "name": "DOQ Priorat"
+    },
+    {
+      "level": 2,
+      "name": "Vi de Vila"
+    },
+    {
+      "level": 3,
+      "name": "Vi de Paratge"
+    },
+    {
+      "level": 4,
+      "name": "Vinya Classificada"
+    },
+    {
+      "level": 5,
+      "name": "Gran Vinya Classificada"
+    }
+  ],
+  "classification_source": "https://www.doqpriorat.org/els-noms-de-la-terra/",
+  "level_1": {
+    "status": "official-raster-boundary-and-exclusion-zones-collected; vector-unavailable-in-advertised-WFS",
+    "source": "https://gis2.moval.es/doqpriorat/visor/",
+    "requests": [
+      {
+        "layer": "limits",
+        "url": "https://gis2.moval.es/wms/doqpriorat?service=WMS&version=1.3.0&request=GetMap&layers=limits&styles=&crs=EPSG%3A25831&bbox=306000%2C4555000%2C327000%2C4577000&width=1600&height=1600&format=image%2Fpng&transparent=TRUE",
+        "crs": "EPSG:25831",
+        "bbox": [
+          306000,
+          4555000,
+          327000,
+          4577000
+        ],
+        "width": 1600,
+        "height": 1600,
+        "file": ".data/raw/priorat/classification/limits.png",
+        "accessed": "2026-10-21"
+      },
+      {
+        "layer": "exclusion_zone",
+        "url": "https://gis2.moval.es/wms/doqpriorat?service=WMS&version=1.3.0&request=GetMap&layers=exclusion_zone&styles=&crs=EPSG%3A25831&bbox=306000%2C4555000%2C327000%2C4577000&width=1600&height=1600&format=image%2Fpng&transparent=TRUE",
+        "crs": "EPSG:25831",
+        "bbox": [
+          306000,
+          4555000,
+          327000,
+          4577000
+        ],
+        "width": 1600,
+        "height": 1600,
+        "file": ".data/raw/priorat/classification/exclusion_zone.png",
+        "accessed": "2026-10-21"
+      }
+    ]
+  },
+  "level_2": {
+    "count": 12,
+    "file": ".data/build/priorat-classification/origin-units.geojson"
+  },
+  "level_3": {
+    "count": 469,
+    "file": ".data/build/priorat-classification/origin-units.geojson",
+    "note": "Current GIS count; not the 459 count announced in 2019."
+  },
+  "vineyards": [
+    {
+      "id": "clos-mogador",
+      "name": "Clos Mogador",
+      "level": 4,
+      "classification": "Vinya Classificada",
+      "source_url": "https://www.doqpriorat.org/wp-content/uploads/2022/06/VinyaClassificada.pdf",
+      "source_pages": [
+        1,
+        2
+      ],
+      "registry_date": "2022-06-01",
+      "accessed": "2026-10-21",
+      "effective_vintage": null,
+      "registered_area_ha": 25.1965,
+      "registry_codes": [
+        "IE904",
+        "IE903",
+        "CG256",
+        "DI144",
+        "IQ465",
+        "CG257",
+        "CG258",
+        "CG273",
+        "CG260",
+        "IV744",
+        "IS910",
+        "CG259",
+        "IA741",
+        "KC492",
+        "IS913",
+        "IA736",
+        "CG275",
+        "CG274",
+        "IQ473",
+        "CG270",
+        "CG266",
+        "CG267",
+        "JP030",
+        "CG268",
+        "CG269",
+        "CG271",
+        "DI166",
+        "CG345",
+        "JM252",
+        "JM092",
+        "IR429",
+        "IR430",
+        "CG344",
+        "IR432",
+        "IR431",
+        "CG346",
+        "IR415",
+        "IR423",
+        "IR416",
+        "IR424",
+        "IR417",
+        "CG371",
+        "IQ486",
+        "JY573",
+        "IQ481",
+        "CG372",
+        "IQ488",
+        "IQ485",
+        "CG373",
+        "IQ487",
+        "KC374",
+        "CG418",
+        "CG420",
+        "CG177"
+      ],
+      "matched_codes": [
+        "IE904",
+        "IE903",
+        "CG256",
+        "DI144",
+        "IQ465",
+        "CG257",
+        "CG258",
+        "CG273",
+        "CG260",
+        "IV744",
+        "IS910",
+        "CG259",
+        "IA741",
+        "KC492",
+        "IS913",
+        "IA736",
+        "CG275",
+        "CG274",
+        "IQ473",
+        "CG267",
+        "JP030",
+        "CG268",
+        "CG269",
+        "CG271",
+        "DI166",
+        "CG345",
+        "JM252",
+        "JM092",
+        "IR429",
+        "IR430",
+        "CG344",
+        "IR432",
+        "IR431",
+        "CG346",
+        "IR415",
+        "IR423",
+        "IR416",
+        "IR424",
+        "IR417",
+        "CG371",
+        "IQ486",
+        "JY573",
+        "IQ481",
+        "CG372",
+        "IQ488",
+        "IQ485",
+        "CG373",
+        "IQ487",
+        "KC374",
+        "CG418",
+        "CG420",
+        "CG177"
+      ],
+      "missing_codes": [
+        "CG270",
+        "CG266"
+      ],
+      "ambiguous_codes": [],
+      "invalid_geometry_codes": [
+        "DI144",
+        "KC492",
+        "CG275",
+        "CG274",
+        "IQ473",
+        "CG267",
+        "CG271",
+        "DI166",
+        "IQ481",
+        "IQ488",
+        "CG373",
+        "IQ487",
+        "KC374",
+        "CG418"
+      ],
+      "matched_gis_area_ha": 22.794713,
+      "area_difference_ha": -2.401787,
+      "status": "partial-listed-codes-matched",
+      "current_certification_verified": false
+    },
+    {
+      "id": "coma-blanca",
+      "name": "Coma Blanca",
+      "level": 4,
+      "classification": "Vinya Classificada",
+      "source_url": "https://www.doqpriorat.org/wp-content/uploads/2022/06/VinyaClassificada.pdf",
+      "source_pages": [
+        3
+      ],
+      "registry_date": "2022-06-01",
+      "accessed": "2026-10-21",
+      "effective_vintage": null,
+      "registered_area_ha": 2.826,
+      "registry_codes": [
+        "IQ833",
+        "BS300",
+        "IB683",
+        "IB684",
+        "CB330"
+      ],
+      "matched_codes": [
+        "IQ833",
+        "BS300",
+        "IB683",
+        "IB684",
+        "CB330"
+      ],
+      "missing_codes": [],
+      "ambiguous_codes": [],
+      "invalid_geometry_codes": [],
+      "matched_gis_area_ha": 2.825964,
+      "area_difference_ha": -3.6e-05,
+      "status": "all-listed-codes-matched",
+      "current_certification_verified": false
+    },
+    {
+      "id": "clos-fonta",
+      "name": "Clos Fontà",
+      "level": 4,
+      "classification": "Vinya Classificada",
+      "source_url": "https://www.doqpriorat.org/wp-content/uploads/2022/06/VinyaClassificada.pdf",
+      "source_pages": [
+        4
+      ],
+      "registry_date": "2022-06-01",
+      "accessed": "2026-10-21",
+      "effective_vintage": null,
+      "registered_area_ha": 5.9367,
+      "registry_codes": [
+        "IB680",
+        "IB679",
+        "BS266",
+        "IP300",
+        "JH014",
+        "BS268",
+        "IX114",
+        "BS260",
+        "BS287",
+        "CB326",
+        "CB325"
+      ],
+      "matched_codes": [
+        "IB680",
+        "IB679",
+        "BS266",
+        "IP300",
+        "JH014",
+        "BS268",
+        "IX114",
+        "BS260",
+        "BS287",
+        "CB326",
+        "CB325"
+      ],
+      "missing_codes": [],
+      "ambiguous_codes": [],
+      "invalid_geometry_codes": [],
+      "matched_gis_area_ha": 5.950691,
+      "area_difference_ha": 0.013991,
+      "status": "all-listed-codes-matched",
+      "current_certification_verified": false
+    },
+    {
+      "id": "ermita",
+      "name": "L’Ermita",
+      "level": 5,
+      "classification": "Gran Vinya Classificada",
+      "source_url": "https://www.doqpriorat.org/wp-content/uploads/2022/06/GranVinyaClassificada.pdf",
+      "source_pages": [
+        1
+      ],
+      "registry_date": "2022-06-01",
+      "accessed": "2026-10-21",
+      "effective_vintage": null,
+      "registered_area_ha": 1.9793,
+      "registry_codes": [
+        "CU540",
+        "JH515",
+        "CU537",
+        "IU830",
+        "JL760",
+        "JJ637"
+      ],
+      "matched_codes": [
+        "CU540",
+        "JH515",
+        "CU537",
+        "JL760",
+        "JJ637"
+      ],
+      "missing_codes": [
+        "IU830"
+      ],
+      "ambiguous_codes": [],
+      "invalid_geometry_codes": [
+        "CU540"
+      ],
+      "matched_gis_area_ha": 1.735501,
+      "area_difference_ha": -0.243799,
+      "status": "partial-listed-codes-matched",
+      "current_certification_verified": false
+    },
+    {
+      "id": "mas-de-la-rosa",
+      "name": "Vall Llach Mas de la Rosa",
+      "level": 5,
+      "classification": "Gran Vinya Classificada",
+      "source_url": "https://www.doqpriorat.org/wp-content/uploads/2022/06/GranVinyaClassificada.pdf",
+      "source_pages": [
+        2
+      ],
+      "registry_date": "2022-06-01",
+      "accessed": "2026-10-21",
+      "effective_vintage": null,
+      "registered_area_ha": 3.7644,
+      "registry_codes": [
+        "CO55",
+        "CO056",
+        "CO066",
+        "IX788",
+        "IX789",
+        "IX790"
+      ],
+      "matched_codes": [
+        "CO056",
+        "CO066",
+        "IX788",
+        "IX789",
+        "IX790"
+      ],
+      "missing_codes": [
+        "CO55"
+      ],
+      "ambiguous_codes": [],
+      "invalid_geometry_codes": [
+        "CO056",
+        "IX790"
+      ],
+      "matched_gis_area_ha": 2.9141,
+      "area_difference_ha": -0.8503,
+      "status": "partial-listed-codes-matched",
+      "current_certification_verified": false
+    },
+    {
+      "id": "tossal-den-bou",
+      "name": "1902 Tossal del Bou",
+      "level": 5,
+      "classification": "Gran Vinya Classificada",
+      "source_url": "https://www.doqpriorat.org/wp-content/uploads/2022/06/GranVinyaClassificada.pdf",
+      "source_pages": [
+        3
+      ],
+      "registry_date": "2022-06-01",
+      "accessed": "2026-10-21",
+      "effective_vintage": null,
+      "registered_area_ha": 3.2195,
+      "registry_codes": [
+        "CN725",
+        "IP960",
+        "IP962",
+        "CN727",
+        "IQ134",
+        "IQ133",
+        "JX761",
+        "JX762",
+        "JX763",
+        "CN742"
+      ],
+      "matched_codes": [
+        "CN725",
+        "IP960",
+        "IP962",
+        "CN727",
+        "IQ134",
+        "IQ133",
+        "JX761",
+        "JX762",
+        "JX763",
+        "CN742"
+      ],
+      "missing_codes": [],
+      "ambiguous_codes": [],
+      "invalid_geometry_codes": [
+        "JX761",
+        "JX762",
+        "JX763"
+      ],
+      "matched_gis_area_ha": 3.219583,
+      "area_difference_ha": 8.3e-05,
+      "status": "all-listed-codes-matched",
+      "current_certification_verified": false
+    }
+  ],
+  "geometry_file": ".data/build/priorat-classification/classified-parcels.geojson",
+  "limitations": [
+    "2022 register is historical, not a verified complete 2026 register.",
+    "Current GIS geometries matched to historical registry codes; area differences retained, no boundary gap filled.",
+    "Invalid source geometries are preserved and flagged, not repaired or certified for rendering.",
+    "CO55 in official PDF is not silently converted to CO055.",
+    "Paratge and village boundaries do not establish wine certification or ownership.",
+    "No Google place coordinates used to infer vineyard polygons."
+  ],
+  "producer_grade_records": [
+    {
+      "name": "1903 Coma de Cases",
+      "vintage": 2023,
+      "level": 4,
+      "source": "https://masdoix.com/es/nuestros-vinos/",
+      "accessed": "2026-10-21",
+      "geometry": null,
+      "status": "producer-confirmed wine classification; no registry parcel codes"
+    },
+    {
+      "name": "1902 Tossal d’en Bou",
+      "vintage": 2023,
+      "level": 5,
+      "source": "https://masdoix.com/es/nuestros-vinos/",
+      "accessed": "2026-10-21",
+      "status": "producer-confirmed wine classification; not a new boundary certification"
+    }
+  ],
+  "unresolved_candidates": [
+    {
+      "name": "Les Aubaguetes",
+      "source": "https://enoturista.cat/article/vinya-classificada-priorat/",
+      "status": "conflicting secondary classification claims; no accepted grade or polygon"
+    }
+  ],
+  "raw_files": [
+    {
+      "path": ".data/raw/priorat/classification/GranVinyaClassificada.pdf",
+      "sha256": "331fc81feb95ec61f5cd386524ecd6af572fa7525199d17df7b3307dff432b0d"
+    },
+    {
+      "path": ".data/raw/priorat/classification/GranVinyaClassificada.txt",
+      "sha256": "ef3d384be312605f75c212632f614acba9b8f3176eda16e4b088e6ff7acac8f7"
+    },
+    {
+      "path": ".data/raw/priorat/classification/PARATGES_220524.pdf",
+      "sha256": "277ba247783a4b78689f6b03d4f1ee4241ab3995cce9da0457fc94db41d37122"
+    },
+    {
+      "path": ".data/raw/priorat/classification/PARATGES_220524.txt",
+      "sha256": "08e16663b63e8cd3fdff18688c6759661fbdb6815ace6db6fd1db8f086d6511a"
+    },
+    {
+      "path": ".data/raw/priorat/classification/VILES_220524.pdf",
+      "sha256": "c9a8d936c43b2a102af2f0ca62c1ae6982f118303ad0d5797efaa4cec812a719"
+    },
+    {
+      "path": ".data/raw/priorat/classification/VILES_220524.txt",
+      "sha256": "a354f136abd7c4c15f53b80f3ee7a9597ec98bfd705b64757ce7c077b3a0cf62"
+    },
+    {
+      "path": ".data/raw/priorat/classification/VinyaClassificada.pdf",
+      "sha256": "0220d2f359f2e42e7edbdf9d0d762f3bae403f77f627b5dd8d4527604f216aba"
+    },
+    {
+      "path": ".data/raw/priorat/classification/VinyaClassificada.txt",
+      "sha256": "4a3fbe2821be915619b69867aeaaf8b15a27f2b0a5e06a558f3c28bdcbb1e8fb"
+    },
+    {
+      "path": ".data/raw/priorat/classification/exclusion_zone.pgw",
+      "sha256": "bd250d3fc1f51a70043a4cbc7c2c1af9769c0d3eedf4d9e3fba7ca3f87fa8b9c"
+    },
+    {
+      "path": ".data/raw/priorat/classification/exclusion_zone.png",
+      "sha256": "4bc6fd7b027031259a4fc37d8cea8c032749288813f33d6c004a4e2a89010cf7"
+    },
+    {
+      "path": ".data/raw/priorat/classification/limits.pgw",
+      "sha256": "bd250d3fc1f51a70043a4cbc7c2c1af9769c0d3eedf4d9e3fba7ca3f87fa8b9c"
+    },
+    {
+      "path": ".data/raw/priorat/classification/limits.png",
+      "sha256": "a519c40ee4039f17f18b8e15e9f7ea7244a0c6f8e24698b6eb2e57f387db2221"
+    },
+    {
+      "path": ".data/raw/priorat/classification/masdoix-wines.html",
+      "sha256": "cd11b0e6efd9e676a024551123f518b310e5e11be627f06edf71e57d1b0de884"
+    },
+    {
+      "path": ".data/raw/priorat/classification/media.json",
+      "sha256": "2d5549ee7d3a908534f279e3e6ee9576beef4cfdffbd8d6c3c30b9ba127f287d"
+    },
+    {
+      "path": ".data/raw/priorat/classification/reglament.html",
+      "sha256": "2bc8d7ad628de6b3bc77006e0ffff6f4ed48af4b3ddb486746758f26617e4d17"
+    },
+    {
+      "path": ".data/raw/priorat/classification/specification-2022.pdf",
+      "sha256": "6e63e8342833ad5b201fcaa8491685c2f0aa392ee6dd83325ba8f4fcf194ffa7"
+    },
+    {
+      "path": ".data/raw/priorat/classification/wfs-capabilities.xml",
+      "sha256": "aa5396f623839ac20c8a9ae2a2477d6df93b3b7bc82a44493738516078cf25ff"
+    },
+    {
+      "path": ".data/raw/priorat/classification/wms-capabilities.xml",
+      "sha256": "07a016ecd17717b94dd929bbf2d7e2863e523cc3ce6e030750fef2967423bdf5"
+    },
+    {
+      "path": ".data/raw/priorat/classification/wms-requests.json",
+      "sha256": "10d30827801a2861253031adfc2d5051a303b9b03588972562c0db63dbde48e6"
+    }
+  ],
+  "application": {
+    "status": "integrated-locally-not-deployed",
+    "accessed": "2026-10-21",
+    "display_file": ".data/build/priorat-classification/display.json",
+    "entries": {
+      "region": 1,
+      "village": 12,
+      "paratge": 469,
+      "classified_vineyard": 6
+    },
+    "display_geometries": {
+      "valid_filled_parcels": 68,
+      "invalid_outline_only_parcels": 20,
+      "missing_parcels_not_invented": 4
+    },
+    "wine_origin_links": 6,
+    "producer_vintage_records": 2,
+    "unresolved_candidate": "Les Aubaguetes; no grade or polygon assigned",
+    "workflow": [
+      "search",
+      "unselected map click",
+      "five-level navigation",
+      "source and date details",
+      "wine origin links",
+      "share/reload",
+      "KO/EN desktop/mobile"
+    ],
+    "verification": [
+      "Go TestPriorat/TestProducer passed; go vet ./internal/server passed",
+      "Python classification tests: 3 passed",
+      "Web build and 139 tests passed",
+      "priorat-classification.mjs: five-level map/detail flows passed",
+      "priorat-content.mjs and priorat-parcels.mjs: producer/parcel regression passed"
+    ],
+    "limitations": [
+      "Official register date is 2022-06-01, not a verified complete current register.",
+      "Invalid polygon interiors are not displayed; raw ring outlines are retained as dashed lines.",
+      "DOQ boundary/exclusions are georeferenced raster images, hidden at zoom 14 and above.",
+      "No production deployment or commit."
+    ]
+  }
+}

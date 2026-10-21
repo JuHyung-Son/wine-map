@@ -333,3 +333,93 @@ CHROME=… node web/scripts/us-vineyards.mjs http://127.0.0.1:18093
 - 코트 드 본 7개 마을 AOC의 동일 도형을 명칭 변형 간 한 번만 합쳐 면적 이중 집계와 지형 표본 상쇄를 수정했다.
 - Sainte-Foy Côtes de Bordeaux는 공식 명칭·출처를 검색과 상세에 추가한다. 경계가 없어 면적·중심점·bbox는 생성하지 않는다.
 - 부르고뉴 지질·리외디 연결을 함께 재생성한다. 론·샴파뉴·미국의 기존 운영 데이터는 보존한다.
+
+## 프리오랏 (로컬 구현, 운영 미배포)
+
+- DOQ Priorat 공식 사이트가 연결한 GIS에서 12개 **와인 마을 구역**을 가져온다. 행정 경계·개별 포도밭·소유 경계가 아니다. 다른 산지를 선택한 채 이동해도 표시하며, 색상은 마을 구분이지 품질 등급이 아니다.
+- 공통 검색·상세·저장·공유, 한국어·영어, ICGC 일반 지도·정사영상·5 m Terrain RGB 3D를 연결한다. 지형은 외부 ICGC 서비스를 직접 조회하므로 네트워크 가용성에 의존한다. 경사·향·단면은 아직 지원하지 않는다. 이름 있는 지역인 파라헤 469개의 경계·단일 라벨은 줌 13.5 이상에서 표시한다. 전체 보기에서는 마을을 우선하고 파라헤 라벨 간격을 확보한다. 파라헤는 개별 밭 이름·생산자 소유 경계가 아니다. 개별 포도 재배 필지 5,188개는 공통 viewport API로 현재 화면 범위를 불러오며, 데이터의 `min_display_zoom: 15`에 따라 줌 15 이상에서만 표시한다. 다른 산지의 기존 표시 배율은 유지한다. 필지명 필드는 등록 코드이므로 밭 이름으로 노출하지 않는다.
+- 공식 디렉터리 114곳 모두 출처 있는 한영 생산자 소개를 제공하며, 111곳에서 확인한 와인 474종을 수록했다(2026-10-21 조사). 3곳은 검증 가능한 와인 목록을 찾지 못해 비워 두었다. 총 107곳의 대표 위치를 연결했다(GIS 70 + DOQ Google 마커 33 + 관광청이 연결한 Google 장소 좌표 3 + 관광청 지도점 1). 7곳은 위치 미확인이다. 지도 중심을 장소 좌표로 대체하지 않았으며, 실측 GPS·방문 입구·밭 위치를 보장하지 않는다. 와인은 현재 판매 중인 전체 목록을 뜻하지 않는다. 명시된 마을 원산지만 연결하며 이름으로 필지 소유 관계를 추정하지 않았다. 항목별 출처·미확인 사항은 `docs/priorat-content-research-2026-10-21.json`에 기록했다.
+- 경계 출처: https://gis2.moval.es/doqpriorat/visor/ (공식 사이트 https://www.doqpriorat.org/en/map/ 에서 연결). 공식 사이트 일반 약관에 권리 유보가 있어 공개 라이선스로 표시하지 않는다. 2026-10-21 사용자의 사용 동의 확인에 근거해 연결했으며, 별도 허가 문서·범위는 독립적으로 검증하지 않았다. ICGC 자료의 CC BY 4.0과 DOQ 경계의 사용 근거는 별개다.
+- 고도 연결은 ICGC 공식 MapLibre 예제 https://openicgc.github.io/exemples/maplibre/icgc-terrain-rgb-maplibre-map.html 를 따른다(512 px, Mapbox RGB encoding, 최대 z16). 원본 DEM 자체를 다운로드하거나 필지별 통계를 산출한 것은 아니다.
+
+```sh
+mkdir -p .data/raw/priorat
+curl --fail --location --max-time 60 \
+  'https://gis2.moval.es/wfs/doqpriorat?service=WFS&version=1.1.0&request=GetFeature&typeName=fes:winevillage&srsName=EPSG:4326&maxFeatures=12' \
+  -o .data/raw/priorat/winevillages.gml
+python3 scripts/build_priorat.py .data/raw/priorat/winevillages.gml --accessed 2026-10-21
+python3 scripts/test_priorat.py
+CHROME=<chrome-headless-shell 경로> node web/scripts/priorat.mjs http://127.0.0.1:8090
+```
+
+확인일은 실제 다운로드 날짜로 지정한다. GML의 위도·경도 순서를 변환하고 12개 마을과 469개 파라헤의 고유 ID·닫힌 링·좌표 범위를 검사한다. 파라헤 원본은 `.data/raw/priorat/rurallocation.json`이며 `msGeometry,gid,name`만 수집한다. 필지 5,188개의 `rural_lo`와 파라헤 `name`이 정확히 일치함을 확인해 `locality_id`로 연결한다. 유사 이름·거리·소유 관계로 추정하지 않는다. 필지 상세의 파라헤 버튼과 검색·저장·공유로 이동할 수 있다. 서버가 가장 큰 polygon 내부에 단일 라벨 지점을 계산한다. `priorat.json`은 배포 데이터이며, 해당 마을을 참조하는 콘텐츠보다 먼저 서버에 준비되어야 한다. **이 작업은 운영 데이터 업로드·코드 배포를 수행하지 않았다.**
+
+필지·생산자 확장 재생성: `python3 scripts/build_priorat_parcels.py --accessed 2026-10-21`, `python3 scripts/import_priorat_producers.py`. 원본은 `.data/raw/priorat/parcel.json`·`storehouse.json`, 공식 디렉터리 HTML은 `directory/`에 보관한다. WFS GeoJSON outputFormat은 `application/json; subtype=geojson`이며 필지는 `msGeometry,gid,name,rural_lo,county`, 셀러는 `msGeometry,gid,name,website,street`만 요청한다. 새 snapshot 갱신 시 원본·확인일·건수를 함께 검토한다. 필지 산출물 `.data/build/us-vineyards/priorat.geojson`은 기존 공통 필지 전송 경로를 사용하며 미국 자료로 분류하지 않는다.
+
+### 프리오랏 5단계 분류 조사 자료 (2026-10-21)
+
+- `docs/priorat-classification-research-2026-10-21.json`: 등급·출처·기준일·결측·면적 차이 대장. 로컬 지도·검색·상세에 반영, 운영 미배포.
+- `.data/raw/priorat/classification/`: 2022년 공식 상위 등급 명부 2개, 2024년 지적 필지-마을/파라헤 대조표 2개, 공식 DOQ 외곽/제외 구역 WMS PNG와 좌표 월드 파일.
+- `.data/build/priorat-classification/`: 마을 12개·파라헤 469개 원산 구역 GeoJSON, 상위 6개 밭의 명부 코드 92개 중 정확히 일치한 88개 필지 GeoJSON. 4개 코드는 미일치하며 임의 보정하지 않았다.
+- 상위 등급 명부는 **2022-06-01 snapshot**이다. 현행 전체 명부나 현재 인증 경계로 단정하지 않는다. 원본 GIS의 유효하지 않은 도형 20개는 원형 보존·표시했으며 자동 보정하지 않았다. 모든 코드가 일치하는 밭도 등록 면적과 GIS 면적 차이를 별도로 기록한다.
+- 1단계 외곽/제외 구역은 공식 래스터만 확보했다. 마을 합집합을 법적 DOQ 경계로 대체하지 않는다. 2·3단계 지리 구역 자체가 개별 와인의 인증 증거는 아니다.
+- 재생성: `uv run --with pymupdf --with shapely --with pyproj python scripts/collect_priorat_classification.py`; 검증: 같은 환경에서 `python scripts/test_priorat_classification.py`.
+
+- 지도용 변환: `uv run --with shapely --with pyproj python scripts/build_priorat_classification.py`. `display.json`과 PNG 2개가 서버에 필요하다. 원본 오류 도형 20개는 면 대신 점선만 표시하며, 빠진 4개 필지는 만들지 않는다. 상위 6개 밭은 검색·공유·상세와 6개 와인 원산지 링크로 연결했다. 개별 와인의 모든 빈티지가 해당 등급이라는 뜻은 아니다. DOQ 상세에 빈티지별 생산자 확인 자료와 미확정 Les Aubaguetes도 구분해 표시한다.
+
+#### 리베라 델 두에로 (로컬 초기 데이터)
+`docs/ribera-research-2026-10-21.json`에 원본과 검증 범위를 기록했다.
+ITACyL 2020 DO 경계는 `web/public/data/ribera-boundary.geojson`에 있으며,
+산지 선택과 무관하게 표시한다. 숙성 표현을 밭 품질 등급으로 사용하지 않는다.
+공식 명부 302개를 공통 생산자 데이터에 연결했고, 공식 지도 좌표 272개 중
+2020 경계 밖 27개는 위치 표시를 보류했다(오류·부적격 판정 아님).
+나머지 30개는 좌표가 없다. 245개 표시 좌표도 독립 GPS 검증은 하지 않았다.
+공식 상세 301개에서 주소와 등록 브랜드 1,537건을 연결했다. 브랜드는 `record_kind: brand`,
+`colour: unknown`으로 구분하며 빈티지별 뀌베·색상·숙성 정보를 추정하지 않는다.
+상세 1개는 원본 확인 실패로 보류했다.
+82개 지방자치단체의 SIGPAC 행정 참고 경계는 점선으로, SIGPAC 2025의
+포도 재배 구획(VI) 69,644개는 줌 13부터 화면 범위에 한해 표시한다.
+행정 경계는 118개 DO 지리 단위의 경계가 아니며, 재배 구획은 DO 인증·생산자 소유 경계가 아니다.
+2020 DO 경계와 교차하는 원래 구획을 보존했다(잘라내지 않음).
+잘못된 도형 10개와 기준 경계 밖 748개는 제외했고, VI 외 혼합 용도는 수록하지 않았다.
+SIGPAC 코드는 INE 코드와 달라 이름+주로 82개를 대조했다.
+좌표 보류 57개는 공식 사이트 구조화 좌표 재조사에서도 추가 근거를 얻지 못했다.
+118개 지리 단위의 정확한 개별 경계·밭 고유명·소유 연결·빈티지별 전체 와인 카탈로그는 미확인이다.
+
+```sh
+python3 scripts/collect_ribera_directory.py
+uv run --with pymupdf python scripts/check_ribera_geography.py
+python3 scripts/import_ribera_producers.py
+CHROME=<chrome-headless-shell> node web/scripts/ribera.mjs http://127.0.0.1:8099
+```
+
+리베라 DO 면을 클릭하면 공식 지리 단위 118개를 검색하고 숙성 구분을 확인할 수 있다.
+지리 단위의 개별 경계는 없으므로 이름 목록을 지도 구역으로 오인하지 않게 설명한다.
+위성 배경은 공통 Esri World Imagery 위에 줌 10–12에서 지역 고해상도 영상을
+점진적으로 표시한다. 프랑스 IGN, 스페인 PNOA, 카탈루냐 ICGC의 자료 범위 밖은
+공통 영상이 유지된다. 일반지도 선택은 이 위성 전환의 영향을 받지 않는다.
+`web/scripts/iberia-overview.mjs`가 광역 배경과 산지 상세를 검사한다.
+
+
+리베라 보강 재현: `collect_ribera_details.py`, `enrich_ribera_details.py`,
+`collect_ribera_sigpac.py`, `build_ribera_sigpac.py`, `build_ribera_municipalities.py`.
+각 스크립트의 실행 의존성과 원본 캐시 경로를 따른다. 초기 생산자 importer를 재실행하면
+상세 보강을 다시 실행해야 한다. 원본 ZIP은 .data/raw/ribera, 지도 산출물은
+.data/build/us-vineyards/ribera.geojson이며 운영에는 아직 업로드하지 않았다.
+검증: `web/scripts/ribera-data.mjs` (실제 브랜드·행정 경계·재배 구획 선택과 출처, 새로고침).
+
+
+2026-10-21 Google Maps 대조 보강: 보류 57개 중 실제 생산자명 54개를 지도 검색했고,
+실체가 확인되지 않은 테스트형 명칭 3개는 좌표를 만들지 않았다.
+이름·주소/공식 웹사이트·공식 등록 브랜드를 대조한 35개 장소를 추가하여 지도 위치는 280개,
+보류는 22개다. 자세한 채택/보류 근거는 `docs/ribera-google-maps-review.json`.
+`scripts/import_ribera_google_coordinates.py`는 검토된 장소만 반영하며
+Google URL의 !3d/!4d 장소 좌표를 사용한다(@ 뒤 화면 중심은 사용하지 않는다).
+기존 245개 좌표와 콘텐츠는 보존한다. Thesaurus는 공식 주소와 같은 Cigales 사업장으로 확인되어
+DO 참고 경계 밖의 실제 위치를 그대로 표시한다. 이 위치가 DO 재배 구역임을 뜻하지 않는다.
+Google 좌표는 소유자 GPS와 구분하며 화면의 좌표 출처 링크로 확인할 수 있다.
+`python scripts/test_ribera_google_coordinates.py`가 검색/카메라 URL 거부를 검사한다.
+
+리베라 실명 밭 콘텐츠(2026-10-21): 공식 자료 기반 14개 밭 카탈로그를 6개 생산자와 양방향 연결했다. 기존 13개 밭과 등록 와인/브랜드 11개의 포도 사용 관계를 유지한다. 추가된 Montecastro는 공식 도면의 모양·진입로·주변 지형을 항공사진과 대조하여 SIGPAC 2025 재배 구획 2개에 연결했다. 이는 전체 밭/소유권/개별 와인의 원료 배합 확인이 아니다. 나머지 13개 밭 위치는 미확인이다. 생산자 → 밭 상세 → 지도 및 역방향, 확인된 와인 관계는 공통 코드로 제공한다. 항목별 근거는 `docs/ribera-vineyard-links-2026-10-21.json`.
+
+전체 302개 생산자에 대한 웹 자료 1차 수집 목록은 `docs/ribera-vineyard-source-inventory.json`이다. 공식 홈페이지/밭 관련 최대 2개 링크를 검사한 연구 후보이며, 실제 밭/위치/소유 관계를 검증한 목록이 아니다. 88개 후보 자료, 142개 공식 사이트 미등록, 30개 접근 실패, 42개 검사 페이지에서 관련 근거 없음. 조사 스크립트는 `scripts/collect_ribera_vineyard_sources.py`이며 후보를 콘텐츠에 자동 반영하지 않는다.

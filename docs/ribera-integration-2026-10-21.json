@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-21",
+  "scope": "local only, not deployed",
+  "producer_directory_entries": 302,
+  "details_imported": 301,
+  "detail_unavailable": 1,
+  "registered_brand_entries": 1537,
+  "brand_semantics": "official registry brand, not verified vintage cuvee; colour unknown",
+  "producer_locations_shown": 280,
+  "producer_locations_pending": 22,
+  "municipality_reference_boundaries": 82,
+  "do_population_unit_names": 118,
+  "do_population_unit_boundaries": 0,
+  "sigpac_year": 2025,
+  "sigpac_usage_code": "VI",
+  "sigpac_vineyard_enclosures": 69644,
+  "invalid_enclosures_excluded": 10,
+  "outside_reference_boundary_excluded": 748,
+  "viewport_min_zoom": 13,
+  "unverified": [
+    "DO certification of individual enclosures",
+    "vineyard names and producer ownership links",
+    "mixed vineyard use codes",
+    "full vintage wine catalogue"
+  ],
+  "evidence": [
+    "docs/ribera-enrichment.json",
+    "docs/ribera-owner-coordinate-review.json",
+    "docs/ribera-sigpac-collection.json",
+    "docs/ribera-sigpac-build.json"
+  ],
+  "verification": {
+    "web": "build + 144 vitest tests passed",
+    "go": "TestRiberaSIGPAC, TestUnknownWineColour, TestUSVineyards passed; go vet ./internal/server passed",
+    "content": "latest local server started and validated 1835 producers / 11847 wine or brand records",
+    "browser": "ribera.mjs and ribera-data.mjs passed desktop 1440 / mobile 390, ko / en; screenshots manually inspected",
+    "sample_viewport": "18 SIGPAC enclosures, HTTP 200, 37346 bytes, 0.053s (single local sample, not load test)",
+    "not_run": "full repository test suite, production load test, deployment"
+  },
+  "google_maps_followup": {
+    "new_locations": 35,
+    "real_name_searches": 54,
+    "unverified_placeholder_names": 3,
+    "ledger": "docs/ribera-google-maps-review.json",
+    "note": "Place coordinates, not owner GPS or vineyard ownership. Original directory audit is retained as historical snapshot.",
+    "verification": {
+      "python": "2 place-coordinate parser tests passed; importer repeat changed 0",
+      "web": "production build and 145 tests passed",
+      "live_api": "302 directory entries, 280 located, 35 google-maps evidence URLs",
+      "browser": "Lopez Cristobal selected marker visually checked on latest localhost:8099; KO/EN source disclaimer and source link; EN selection/provenance retained after reload",
+      "not_checked": "new mobile-specific visual check, GPS ground survey, production deployment"
+    }
+  }
+}

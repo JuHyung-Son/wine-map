@@ -1,0 +1,226 @@
+{
+  "reference_boundary": ".data/raw/ribera/ribera-boundary-2020.geojson",
+  "checked": 272,
+  "inside_or_on_boundary": 245,
+  "outside": 27,
+  "unlocated": 30,
+  "outside_markers": [
+    {
+      "name": "Bodegas Cantamora, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-cantamora-sl",
+      "coordinates": [
+        -4.755819,
+        41.526877
+      ]
+    },
+    {
+      "name": "Bodegas Félix Callejo, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-felix-callejo-sa",
+      "coordinates": [
+        -3.785927,
+        41.830533
+      ]
+    },
+    {
+      "name": "BODEGAS LÓPEZ CRISTÓBAL, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-lopez-cristobal-sl",
+      "coordinates": [
+        -3.705935,
+        42.331673
+      ]
+    },
+    {
+      "name": "BODEGAS PEÑAFALCÓN, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-penafalcon-sl",
+      "coordinates": [
+        -4.707228,
+        41.66663
+      ]
+    },
+    {
+      "name": "BODEGAS PIEDRAS DE SAN PEDRO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-piedras-de-san-pedro-sl",
+      "coordinates": [
+        -4.753959,
+        41.519178
+      ]
+    },
+    {
+      "name": "BODEGAS RIBERALTA, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-riberalta-sa",
+      "coordinates": [
+        -3.532741,
+        42.407664
+      ]
+    },
+    {
+      "name": "BODEGAS TARSUS, S.A.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-tarsus-sa",
+      "coordinates": [
+        -3.973627,
+        42.127416
+      ]
+    },
+    {
+      "name": "Bodegas Thesaurus, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-thesaurus-sl",
+      "coordinates": [
+        -4.70914,
+        41.727714
+      ]
+    },
+    {
+      "name": "BODEGAS TRUS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-trus-sl",
+      "coordinates": [
+        -4.626644,
+        41.652354
+      ]
+    },
+    {
+      "name": "BODEGAS VALPARAISO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-valparaiso-sl",
+      "coordinates": [
+        -3.571797,
+        42.333315
+      ]
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS SANZ MONEO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-sanz-moneo-sl",
+      "coordinates": [
+        -3.787607,
+        41.83149
+      ]
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS VALDEBODEGA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-valdebodega-sl",
+      "coordinates": [
+        -4.753959,
+        41.519178
+      ]
+    },
+    {
+      "name": "BODEGAS Y VIÑEDOS VALDERIZ, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/bodegas-y-vinedos-valderiz-sl",
+      "coordinates": [
+        -3.706155,
+        42.332067
+      ]
+    },
+    {
+      "name": "Castellana de Vinos de Crianza, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/castellana-de-vinos-de-crianza-sl",
+      "coordinates": [
+        -4.463555,
+        41.663971
+      ]
+    },
+    {
+      "name": "COMPAÑIA VINÍCOLA SOLTERRA",
+      "source": "https://www.riberadelduero.es/bodegas/compania-vinicola-solterra",
+      "coordinates": [
+        -3.973627,
+        42.127416
+      ]
+    },
+    {
+      "name": "Distribuciones y Exclusivas David Sebastian, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/distribuciones-y-exclusivas-david-sebastian-sl",
+      "coordinates": [
+        -3.719694,
+        42.371977
+      ]
+    },
+    {
+      "name": "FRESVINO, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/fresvino-sl",
+      "coordinates": [
+        -3.672857,
+        42.352512
+      ]
+    },
+    {
+      "name": "GRUPO SOLAR DE SAMANIEGO, S.L.U.",
+      "source": "https://www.riberadelduero.es/bodegas/grupo-solar-de-samaniego-slu",
+      "coordinates": [
+        -3.973627,
+        42.127416
+      ]
+    },
+    {
+      "name": "GRUPO VINICOLA MARQUES DE VARGAS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/grupo-vinicola-marques-de-vargas-sl",
+      "coordinates": [
+        -4.60489,
+        41.591776
+      ]
+    },
+    {
+      "name": "La Loba",
+      "source": "https://www.riberadelduero.es/bodegas/la-loba",
+      "coordinates": [
+        -3.2108255878233,
+        41.722550427344
+      ]
+    },
+    {
+      "name": "LAGAR DE PROVENTUS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/lagar-de-proventus-sl",
+      "coordinates": [
+        -4.6847,
+        41.612508
+      ]
+    },
+    {
+      "name": "LINAJE GARSEA",
+      "source": "https://www.riberadelduero.es/bodegas/linaje-garsea",
+      "coordinates": [
+        -4.588338,
+        41.569648
+      ]
+    },
+    {
+      "name": "LYNUS VIÑEDOS Y BODEGAS, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/lynus-vinedos-y-bodegas-sl",
+      "coordinates": [
+        -4.561848,
+        41.583243
+      ]
+    },
+    {
+      "name": "Muñoz y Mazón, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/munoz-y-mazon-sl",
+      "coordinates": [
+        -4.184421,
+        41.766113
+      ]
+    },
+    {
+      "name": "Nietas de Bernabé",
+      "source": "https://www.riberadelduero.es/bodegas/nietas-de-bernabe",
+      "coordinates": [
+        2.194535355819,
+        41.431364285884
+      ]
+    },
+    {
+      "name": "VIÑA SOLORCA, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vina-solorca-sl",
+      "coordinates": [
+        -3.705777,
+        42.33163
+      ]
+    },
+    {
+      "name": "VIÑA VALDEMAZÓN, S.L.",
+      "source": "https://www.riberadelduero.es/bodegas/vina-valdemazon-sl",
+      "coordinates": [
+        -4.697734,
+        41.757089
+      ]
+    }
+  ],
+  "interpretation": "Triage only: winery facilities can be outside the zone, markers may be wrong, and the polygon is dated 2020. No coordinate correction or eligibility inference is made."
+}

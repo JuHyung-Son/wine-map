@@ -45,7 +45,7 @@ export interface Inset {
 }
 
 /** "producer" and "wine" belong to the region of their data, not of the kind */
-export type FeatureKind = "vineyard" | "ava" | "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wine" | "parcel" | "commune" | "district";
+export type FeatureKind = "municipality" | "region" | "priorat" | "vineyard" | "ava" | "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wine" | "parcel" | "commune" | "district";
 
 interface Props {
   filming?: boolean;
@@ -311,7 +311,9 @@ export function MapView(props: Props) {
     // château over lieu-dit over appellation; a lieu-dit named like an INAO
     // climat selects the climat
     const pickHit = (point: maplibregl.PointLike): Hit | null => {
-      const layers = ["vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill"].filter(shown);
+      const regionLayers=map.getStyle().layers.filter(l=>l.id.endsWith("-boundary-fill")).map(l=>l.id);
+      const municipalLayers=map.getStyle().layers.filter(l=>/-municipal-boundary-(hit|label|outline)$/.test(l.id)).map(l=>l.id);
+      const layers = [...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill"].filter(shown);
       if (!layers.length) return null;
       const feats = map.queryRenderedFeatures(point, { layers });
       const top = (layer: string) => {
@@ -342,10 +344,21 @@ export function MapView(props: Props) {
       if (rld) return {kind:"rh", id:rld.properties.id as string, name: `${rld.properties.n as string} · 리외디`};
       const rh = top("rh-fill");
       if (rh) { const id = rh.properties.id as string; return { kind: "rh", id, name: state.current.names.get(id) ?? id }; }
+      const classified=top("priorat-classified-label") ?? top("priorat-classified-fill") ?? top("priorat-classified-outline");
+      if(classified)return {kind:"priorat",id:classified.properties.id as string,name:classified.properties.name as string};
+      const paratgeLabel=top("priorat-paratge-label");
+      if(paratgeLabel)return {kind:"priorat",id:paratgeLabel.properties.id as string,name:paratgeLabel.properties.name as string};
       const vineyard = top("vineyard-dot") ?? top("vineyard-label") ?? top("vineyard-fill");
       if (vineyard) return {kind:"vineyard",id:(vineyard.properties.catalog_id ?? vineyard.properties.id) as string,name:((vineyard.properties.catalog_name ?? vineyard.properties.name) as string) || translate("포도밭 구역")};
+      const priorat = top("priorat-paratge-fill") ?? top("priorat-fill");
+      if(priorat) return {kind:"priorat",id:priorat.properties.id as string,name:priorat.properties.name as string};
       const ava = top("ava-fill");
       if (ava) return {kind:"ava",id:ava.properties.id as string,name:ava.properties.name as string};
+      for (const layer of municipalLayers) {
+        const f=top(layer);
+        if(f) return {kind:"municipality",id:JSON.stringify([layer.split("-municipal-boundary-")[0],String(f.properties.name)]),name:String(f.properties.name)};
+      }
+      for (const id of regionLayers) {const f=top(id);if(f)return {kind:"region",id:id.replace("-boundary-fill",""),name:String(f.properties.D_DO)};}
       const bx = top("bx-fill");
       if (bx) {
         const id = bx.properties.id as string;
@@ -456,9 +469,9 @@ export function MapView(props: Props) {
 
   // Switch basemap, keeping overlays, selection and terrain.
   const appliedReload = useRef(props.sceneReload);
-  const appliedBase = useRef(props.config.basemapProvider === "usgs" || basemap === "satellite" ? `${basemap}:${props.config.id}` : "");
+  const appliedBase = useRef(props.config.basemapProvider === "usgs" || basemap === "satellite" ? `${basemap}:${props.config.id}:${!!props.config.priorat}` : "");
   useEffect(() => {
-    const key = `${basemap}:${props.config.id}`;
+    const key = `${basemap}:${props.config.id}:${!!props.config.priorat}`;
     if (key === appliedBase.current && props.sceneReload === appliedReload.current) { props.onStyleBusy?.(false); return; }
     let cancelled = false;
     props.onStyleBusy?.(true);
@@ -485,7 +498,7 @@ export function MapView(props: Props) {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [basemap, props.config.id, props.sceneVersion, props.sceneReload]);
+  }, [basemap, props.config.id, props.config.priorat, props.sceneVersion, props.sceneReload]);
 
   // MapLibre owns these DOM controls; update their labels without recreating
   // the map or moving the camera when the language changes.
@@ -520,8 +533,10 @@ export function MapView(props: Props) {
       if (restored || reduceMotion()) map.jumpTo(cam);
       else map.easeTo({ ...cam, duration: 1600, essential: true });
     };
-    if (map.isStyleLoaded()) apply();
-    else map.once("idle", apply);
+    // A failed background tile must not prevent switching terrain.
+    if (map.getLayer("aoc-fill")) apply();
+    else map.once("style.load", apply);
+    return () => { map.off("style.load", apply); };
   }, [terrain]);
 
   useEffect(() => {
@@ -681,6 +696,7 @@ export function MapView(props: Props) {
     if (!map) return;
     whenReady(map, () => {
       const p = state.current.pick;
+      for(const id of ["priorat-pick","priorat-paratge-pick","priorat-classified-pick"]) if(map.getLayer(id)) map.setFilter(id,idsFilter(p.priorat ?? []));
       if (map.getLayer("cp-pick")) map.setFilter("cp-pick", idsFilter(p.champagne ?? []));
       for (const id of ["ld-pick", "ld-pick-fill"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.lieuxdits));
       for (const id of ["rh-pick", "rh-ld-pick"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.rhone));

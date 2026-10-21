@@ -8,6 +8,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"sort"
 )
 
 // Hand-maintained content (content/*.json in the repo): producers and their
@@ -67,6 +68,24 @@ func (s *Server) LoadContent(dir string) error {
 	w, err := s.buildWines(producers)
 	if err != nil {
 		return err
+	}
+	// Only explicit source-reviewed catalog relationships create producer links.
+	for _, vineyard := range s.vineyards.named {
+		if vineyard.ProducerID == "" {
+			continue
+		}
+		producer, ok := w.views[vineyard.ProducerID]
+		if !ok || producer.Region != vineyard.Region {
+			return fmt.Errorf("vineyard %s has unknown or cross-region producer %s", vineyard.ID, vineyard.ProducerID)
+		}
+		place, err := s.placeIn("vineyard:"+vineyard.ID, vineyard.Region)
+		if err != nil {
+			return err
+		}
+		producer.Vineyards = append(producer.Vineyards, place)
+	}
+	for _, producer := range w.views {
+		sort.Slice(producer.Vineyards, func(i, j int) bool { return producer.Vineyards[i].Name < producer.Vineyards[j].Name })
 	}
 	c.wines = w
 	var owners []Owners

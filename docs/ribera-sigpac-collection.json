@@ -1,0 +1,576 @@
+[
+  {
+    "code": "09003",
+    "name": "Adrada de Haza",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09003_Adrada-de-Haza.zip",
+    "file": ".data/raw/ribera/sigpac/09003.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09017",
+    "name": "Anguix",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09017_Anguix.zip",
+    "file": ".data/raw/ribera/sigpac/09017.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09018",
+    "name": "Aranda de Duero",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09018_Aranda-de-Duero.zip",
+    "file": ".data/raw/ribera/sigpac/09018.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09036",
+    "name": "Baños de Valdearados",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09036_Ba%c2%b1os-de-Valdearados.zip",
+    "file": ".data/raw/ribera/sigpac/09036.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09053",
+    "name": "Berlangas de Roa",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09053_Berlangas-de-Roa.zip",
+    "file": ".data/raw/ribera/sigpac/09053.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09066",
+    "name": "Caleruega",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09066_Caleruega.zip",
+    "file": ".data/raw/ribera/sigpac/09066.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09068",
+    "name": "Campillo de Aranda",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09068_Campillo-de-Aranda.zip",
+    "file": ".data/raw/ribera/sigpac/09068.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09088",
+    "name": "Castrillo de la Vega",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09088_Castrillo-de-la-Vega.zip",
+    "file": ".data/raw/ribera/sigpac/09088.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09120",
+    "name": "Cueva de Roa (La)",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09120_Cueva-de-Roa.zip",
+    "file": ".data/raw/ribera/sigpac/09120.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09134",
+    "name": "Fresnillo de las Dueñas",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09134_Fresnillo-de-las-Due%c2%b1as.zip",
+    "file": ".data/raw/ribera/sigpac/09134.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09139",
+    "name": "Fuentecén",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09139_Fuentecen.zip",
+    "file": ".data/raw/ribera/sigpac/09139.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09140",
+    "name": "Fuentelcésped",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09140_Fuentelcesped.zip",
+    "file": ".data/raw/ribera/sigpac/09140.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09141",
+    "name": "Fuentelisendo",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09141_Fuentelisendo.zip",
+    "file": ".data/raw/ribera/sigpac/09141.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09142",
+    "name": "Fuentemolinos",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09142_Fuentemolinos.zip",
+    "file": ".data/raw/ribera/sigpac/09142.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09143",
+    "name": "Fuentenebro",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09143_Fuentenebro.zip",
+    "file": ".data/raw/ribera/sigpac/09143.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09144",
+    "name": "Fuentespina",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09144_Fuentespina.zip",
+    "file": ".data/raw/ribera/sigpac/09144.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09154",
+    "name": "Gumiel de Izán",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09154_Gumiel-de-Izan.zip",
+    "file": ".data/raw/ribera/sigpac/09154.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09466",
+    "name": "Villanueva de Gumiel",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09466_Villanueva-de-Gumiel.zip",
+    "file": ".data/raw/ribera/sigpac/09466.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09481",
+    "name": "Villatuelda",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09481_Villatuelda.zip",
+    "file": ".data/raw/ribera/sigpac/09481.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09501",
+    "name": "Zazuar",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09501_Zazuar.zip",
+    "file": ".data/raw/ribera/sigpac/09501.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09155",
+    "name": "Gumiel de Mercado",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09155_Gumiel-de-Mercado.zip",
+    "file": ".data/raw/ribera/sigpac/09155.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09158",
+    "name": "Haza",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09158_Haza.zip",
+    "file": ".data/raw/ribera/sigpac/09158.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09163",
+    "name": "Hontangas",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09163_Hontangas.zip",
+    "file": ".data/raw/ribera/sigpac/09163.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09167",
+    "name": "Hontoria de Valdearados",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09167_Hontoria-de-Valdearados.zip",
+    "file": ".data/raw/ribera/sigpac/09167.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09171",
+    "name": "Horra (La)",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09171_Horra.zip",
+    "file": ".data/raw/ribera/sigpac/09171.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09173",
+    "name": "Hoyales de Roa",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09173_Hoyales-de-Roa.zip",
+    "file": ".data/raw/ribera/sigpac/09173.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09203",
+    "name": "Mambrilla de Castrejón",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09203_Mambrilla-de-Castrejon.zip",
+    "file": ".data/raw/ribera/sigpac/09203.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09223",
+    "name": "Milagros",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09223_Milagros.zip",
+    "file": ".data/raw/ribera/sigpac/09223.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09233",
+    "name": "Moradillo de Roa",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09233_Moradillo-de-Roa.zip",
+    "file": ".data/raw/ribera/sigpac/09233.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09235",
+    "name": "Nava de Roa",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09235_Nava-de-Roa.zip",
+    "file": ".data/raw/ribera/sigpac/09235.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09241",
+    "name": "Olmedillo de Roa",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09241_Olmedillo-de-Roa.zip",
+    "file": ".data/raw/ribera/sigpac/09241.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09261",
+    "name": "Pardilla",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09261_Pardilla.zip",
+    "file": ".data/raw/ribera/sigpac/09261.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09264",
+    "name": "Pedrosa de Duero",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09264_Pedrosa-de-Duero.zip",
+    "file": ".data/raw/ribera/sigpac/09264.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09269",
+    "name": "Peñaranda de Duero",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09269_Pe%c2%b1aranda-de-Duero.zip",
+    "file": ".data/raw/ribera/sigpac/09269.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09287",
+    "name": "Quemada",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09287_Quemada.zip",
+    "file": ".data/raw/ribera/sigpac/09287.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09289",
+    "name": "Quintana del Pidio",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09289_Quintana-del-Pidio.zip",
+    "file": ".data/raw/ribera/sigpac/09289.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09332",
+    "name": "Roa",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09332_Roa.zip",
+    "file": ".data/raw/ribera/sigpac/09332.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09348",
+    "name": "San Juan del Monte",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09348_San-Juan-del-Monte.zip",
+    "file": ".data/raw/ribera/sigpac/09348.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09350",
+    "name": "San Martín de Rubiales",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09350_San-Martin-de-Rubiales.zip",
+    "file": ".data/raw/ribera/sigpac/09350.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09356",
+    "name": "Santa Cruz de la Salceda",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09356_Santa-Cruz-de-la-Salceda.zip",
+    "file": ".data/raw/ribera/sigpac/09356.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09377",
+    "name": "Sequera de Haza (La)",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09377_Sequera-de-Haza.zip",
+    "file": ".data/raw/ribera/sigpac/09377.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09381",
+    "name": "Sotillo de la Ribera",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09381_Sotillo-de-la-Ribera.zip",
+    "file": ".data/raw/ribera/sigpac/09381.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09392",
+    "name": "Terradillos de Esgueva",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09392_Terradillos-de-Esgueva.zip",
+    "file": ".data/raw/ribera/sigpac/09392.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09399",
+    "name": "Torregalindo",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09399_Torregalindo.zip",
+    "file": ".data/raw/ribera/sigpac/09399.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09403",
+    "name": "Tórtoles de Esgueva",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09403_Tortoles-de-Esgueva.zip",
+    "file": ".data/raw/ribera/sigpac/09403.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09408",
+    "name": "Tubilla del Lago",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09408_Tubilla-del-Lago.zip",
+    "file": ".data/raw/ribera/sigpac/09408.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09412",
+    "name": "Vadocondes",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09412_Vadocondes.zip",
+    "file": ".data/raw/ribera/sigpac/09412.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09415",
+    "name": "Valdeande",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09415_Valdeande.zip",
+    "file": ".data/raw/ribera/sigpac/09415.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09417",
+    "name": "Valdezate",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09417_Valdezate.zip",
+    "file": ".data/raw/ribera/sigpac/09417.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09433",
+    "name": "Vid y Barrios (La)",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09433_Vid-y-Barrios.zip",
+    "file": ".data/raw/ribera/sigpac/09433.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09440",
+    "name": "Villaescusa de Roa",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09440_Villaescusa-de-Roa.zip",
+    "file": ".data/raw/ribera/sigpac/09440.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09451",
+    "name": "Villalba de Duero",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09451_Villalba-de-Duero.zip",
+    "file": ".data/raw/ribera/sigpac/09451.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "09453",
+    "name": "Villalbilla de Gumiel",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Burgos/09453_Villalbilla-de-Gumiel.zip",
+    "file": ".data/raw/ribera/sigpac/09453.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "40014",
+    "name": "Aldehorno",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Segovia/40014_Aldehorno.zip",
+    "file": ".data/raw/ribera/sigpac/40014.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "40114",
+    "name": "Honrubia de la Cuesta",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Segovia/40114_Honrubia-de-la-Cuesta.zip",
+    "file": ".data/raw/ribera/sigpac/40114.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "40151",
+    "name": "Montejo de la Vega de la Serrezuela",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Segovia/40151_Montejo-de-la-Vega-de-la-Serrezuela.zip",
+    "file": ".data/raw/ribera/sigpac/40151.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "40269",
+    "name": "Villaverde de Montejo",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Segovia/40269_Villaverde-de-Montejo.zip",
+    "file": ".data/raw/ribera/sigpac/40269.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "42014",
+    "name": "Alcubilla de Avellaneda",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Soria/42014_Alcubilla-de-Avellaneda.zip",
+    "file": ".data/raw/ribera/sigpac/42014.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "42071",
+    "name": "Burgo de Osma-Ciudad de Osma",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Soria/42071_Burgo-de-Osma-Ciudad-de-Osma.zip",
+    "file": ".data/raw/ribera/sigpac/42071.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "42094",
+    "name": "Castillejo de Robledo",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Soria/42094_Castillejo-de-Robledo.zip",
+    "file": ".data/raw/ribera/sigpac/42094.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "42169",
+    "name": "Langa de Duero",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Soria/42169_Langa-de-Duero.zip",
+    "file": ".data/raw/ribera/sigpac/42169.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "42191",
+    "name": "Miño de San Esteban",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Soria/42191_Mi%c2%b1o-de-San-Esteban.zip",
+    "file": ".data/raw/ribera/sigpac/42191.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "42263",
+    "name": "San Esteban de Gormaz",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Soria/42263_San-Esteban-de-Gormaz.zip",
+    "file": ".data/raw/ribera/sigpac/42263.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47023",
+    "name": "Bocos de Duero",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47023_Bocos-de-Duero.zip",
+    "file": ".data/raw/ribera/sigpac/47023.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47034",
+    "name": "Canalejas de Peñafiel",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47034_Canalejas-de-Pe%c2%b1afiel.zip",
+    "file": ".data/raw/ribera/sigpac/47034.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47039",
+    "name": "Castrillo de Duero",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47039_Castrillo-de-Duero.zip",
+    "file": ".data/raw/ribera/sigpac/47039.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47060",
+    "name": "Curiel de Duero",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47060_Curiel-de-Duero.zip",
+    "file": ".data/raw/ribera/sigpac/47060.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47064",
+    "name": "Fompedraza",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47064_Fompedraza.zip",
+    "file": ".data/raw/ribera/sigpac/47064.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47081",
+    "name": "Manzanillo",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47081_Manzanillo.zip",
+    "file": ".data/raw/ribera/sigpac/47081.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47104",
+    "name": "Olivares de Duero",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47104_Olivares-de-Duero.zip",
+    "file": ".data/raw/ribera/sigpac/47104.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47107",
+    "name": "Olmos de Peñafiel",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47107_Olmos-de-Pe%c2%b1afiel.zip",
+    "file": ".data/raw/ribera/sigpac/47107.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47115",
+    "name": "Peñafiel",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47115_Pe%c2%b1afiel.zip",
+    "file": ".data/raw/ribera/sigpac/47115.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47117",
+    "name": "Pesquera de Duero",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47117_Pesquera-de-Duero.zip",
+    "file": ".data/raw/ribera/sigpac/47117.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47119",
+    "name": "Piñel de Abajo",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47119_Pi%c3%b1el-de-Abajo.zip",
+    "file": ".data/raw/ribera/sigpac/47119.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47120",
+    "name": "Piñel de Arriba",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47120_Pi%c3%b1el-de-Arriba.zip",
+    "file": ".data/raw/ribera/sigpac/47120.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47128",
+    "name": "Quintanilla de Arriba",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47128_Quintanilla-de-Arriba.zip",
+    "file": ".data/raw/ribera/sigpac/47128.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47130",
+    "name": "Quintanilla de Onésimo",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47130_Quintanilla-de-Onesimo.zip",
+    "file": ".data/raw/ribera/sigpac/47130.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47132",
+    "name": "Rábano",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47132_Rabano.zip",
+    "file": ".data/raw/ribera/sigpac/47132.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47138",
+    "name": "Roturas",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47138_Roturas.zip",
+    "file": ".data/raw/ribera/sigpac/47138.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47171",
+    "name": "Torre de Peñafiel",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47171_Torre-de-Pe%c3%b1afiel.zip",
+    "file": ".data/raw/ribera/sigpac/47171.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47180",
+    "name": "Valbuena de Duero",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47180_Valbuena-de-Duero.zip",
+    "file": ".data/raw/ribera/sigpac/47180.zip",
+    "status": "downloaded"
+  },
+  {
+    "code": "47181",
+    "name": "Valdearcos de la Vega",
+    "source": "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/Valladolid/47181_Valdearcos-de-la-Vega.zip",
+    "file": ".data/raw/ribera/sigpac/47181.zip",
+    "status": "downloaded"
+  }
+]

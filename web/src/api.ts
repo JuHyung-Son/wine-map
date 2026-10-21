@@ -1,3 +1,4 @@
+import type { BBox } from "./tree";
 export type Grade = "regional" | "village" | "premier" | "grand";
 
 export interface Entry {
@@ -87,7 +88,7 @@ export interface Owners {
 }
 
 /** A place a wine or producer is tied to, by reference "kind:id". */
-export type PlaceKind = "vineyard" | "commune" | "ava" | "climat" | "lieudit" | "bx" | "rh" | "chateau";
+export type PlaceKind = "priorat" | "vineyard" | "commune" | "ava" | "climat" | "lieudit" | "bx" | "rh" | "chateau";
 
 export interface Place {
   ref: string;
@@ -100,11 +101,12 @@ export interface Place {
   point?: [number, number];
 }
 
-export type WineColour = "rouge" | "blanc" | "rose";
+export type WineColour = "rouge" | "blanc" | "rose" | "unknown";
 export type WineRole = "grand_vin" | "second" | "third";
 
 /** A wine in a list. */
 export interface WineRef {
+  record_kind?: "brand";
   source_type?: "official" | "secondary";
   id: string;
   name: string;
@@ -121,6 +123,7 @@ export interface WineRef {
 
 /** A wine with its places resolved. */
 export interface WineView {
+  record_kind?: "brand";
   source_type?: "official" | "secondary";
   id: string;
   name: string;
@@ -189,6 +192,8 @@ export interface ProducerBrief {
 }
 
 export interface Producer {
+  vineyards?: Place[];
+  profile?: { text_ko: string; sources: Source[] };
   source_type?: "official" | "secondary";
   id: string;
   name: string;
@@ -290,7 +295,7 @@ export interface SearchResult {
   region: string;
   score: number;
   /** absent for Burgundy climats */
-  type?: "vineyard" | "lieudit" | "bx" | "ava" | "rh" | "chateau" | "producer" | "wine";
+  type?: "priorat" | "vineyard" | "lieudit" | "bx" | "ava" | "rh" | "chateau" | "producer" | "wine";
   note?: string;
   bbox?: [number, number, number, number];
 }
@@ -325,6 +330,7 @@ async function getJSON<T>(url: string, signal?: AbortSignal): Promise<T> {
 }
 
 export const api = {
+  vineyard: (id: string, signal?: AbortSignal) => getJSON<{id:string;name:string;region:string;bbox?:BBox}>(`/api/us-vineyard/${encodeURIComponent(id)}`, signal),
   index: () => getJSON<Index>("/api/climats"),
   climat: (id: string, signal?: AbortSignal) =>
     getJSON<ClimatDetail>(`/api/climat/${encodeURIComponent(id)}`, signal),
@@ -337,6 +343,7 @@ export const api = {
     getJSON<Profile>(`/api/profile?from=${from[0].toFixed(6)},${from[1].toFixed(6)}&to=${to[0].toFixed(6)},${to[1].toFixed(6)}`, signal),
   label: (q: string, signal?: AbortSignal) => getJSON<LabelResult>(`/api/label?q=${encodeURIComponent(q)}`, signal),
   lieudit: (id: string, signal?: AbortSignal) => getJSON<LieuDitDetail>(`/api/lieudit/${encodeURIComponent(id)}`, signal),
+  priorat: () => getJSON<import("./priorat").PrioratIndex>("/api/priorat"),
   avas: () => getJSON<AVAIndex>("/api/avas"),
   rhone: () => getJSON<RhoneIndex>("/api/rhone"),
  rhoneDetail: (id: string) => getJSON<{entry: RhoneEntry; geol: GeolBrief[]}>(`/api/rhone/${encodeURIComponent(id)}`),

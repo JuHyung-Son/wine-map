@@ -3,6 +3,7 @@ package server
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/paulmach/orb/planar"
 	"math"
 	"net/http"
 	"net/url"
@@ -11,6 +12,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"winemap/internal/geo"
 
 	"github.com/paulmach/orb"
 	"github.com/paulmach/orb/geojson"
@@ -26,7 +28,7 @@ type vineyardData struct {
 
 func (s *Server) loadUSVineyards(dir string) error {
 	d := &vineyardData{provenance: map[string]interface{}{}, regions: map[string][]byte{}, entries: map[string][]byte{}, named: map[string]NamedVineyard{}}
-	for _, region := range []string{"napa", "willamette", "sonoma"} {
+	for _, region := range []string{"napa", "willamette", "sonoma", "priorat", "ribera"} {
 		var fc geojson.FeatureCollection
 		ok, _, err := readOptionalJSON(filepath.Join(dir, "us-vineyards", region+".geojson"), &fc)
 		if err != nil {
@@ -49,7 +51,8 @@ func (s *Server) loadUSVineyards(dir string) error {
 			if id == "" || d.entries[id] != nil || f.Properties["region"] != region {
 				return fmt.Errorf("invalid vineyard ID %q", id)
 			}
-			if !((source == "napa-county" && region == "napa" && url == "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0") || (source == "osm" && strings.HasPrefix(url, "https://www.openstreetmap.org/"))) {
+			sigpac := source == "sigpac" && region == "ribera" && strings.HasPrefix(url, "https://ftp.itacyl.es/cartografia/05_SIGPAC/2025_ETRS89/Parcelario_SIGPAC_CyL_Municipios/") && f.Properties["year"] == float64(2025) && f.Properties["usage_code"] == "VI"
+			if !(sigpac || (source == "napa-county" && region == "napa" && url == "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Permitted_Agricultural_Fields/FeatureServer/0") || (source == "osm" && strings.HasPrefix(url, "https://www.openstreetmap.org/")) || (source == "doq-priorat" && region == "priorat" && url == "https://gis2.moval.es/doqpriorat/visor/" && fc.ExtraMembers["usage"] == "user-approved")) {
 				return fmt.Errorf("invalid vineyard source %q", id)
 			}
 			switch f.Geometry.(type) {
@@ -58,7 +61,14 @@ func (s *Server) loadUSVineyards(dir string) error {
 				return fmt.Errorf("invalid vineyard polygon")
 			}
 			b := f.Geometry.Bound()
-			if b.IsEmpty() || b.Min[0] < -125 || b.Max[0] > -121 || b.Min[1] < 37 || b.Max[1] > 47 {
+			validBounds := b.Min[0] >= -125 && b.Max[0] <= -121 && b.Min[1] >= 37 && b.Max[1] <= 47
+			if region == "priorat" {
+				validBounds = b.Min[0] >= .6 && b.Max[0] <= 1 && b.Min[1] >= 41 && b.Max[1] <= 41.4
+			}
+			if region == "ribera" {
+				validBounds = b.Min[0] >= -5 && b.Max[0] <= -2.5 && b.Min[1] >= 41 && b.Max[1] <= 42
+			}
+			if b.IsEmpty() || !validBounds {
 				return fmt.Errorf("invalid vineyard bounds")
 			}
 			raw, err := json.Marshal(f.Properties)
@@ -130,10 +140,22 @@ func (s *Server) handleUSVineyardViewport(w http.ResponseWriter, r *http.Request
 		http.NotFound(w, r)
 		return
 	}
+	zoom := math.Inf(1)
+	if z := r.URL.Query().Get("zoom"); z != "" {
+		var err error
+		zoom, err = strconv.ParseFloat(z, 64)
+		if err != nil || math.IsNaN(zoom) || math.IsInf(zoom, 0) || zoom < 0 || zoom > 24 {
+			http.Error(w, "invalid zoom", http.StatusBadRequest)
+			return
+		}
+	}
 	bounds := orb.Bound{Min: orb.Point{coords[0], coords[1]}, Max: orb.Point{coords[2], coords[3]}}
 	fc := geojson.NewFeatureCollection()
 	fc.ExtraMembers = geojson.Properties{"sources": s.vineyards.provenance}
 	for _, feature := range s.vineyards.features {
+		if minZoom, ok := feature.Properties["min_display_zoom"].(float64); ok && zoom < minZoom {
+			continue
+		}
 		if r.URL.Query().Get("area_estimates") == "1" && feature.Properties["location_method"] != "area-estimate" {
 			continue
 		}
@@ -167,6 +189,7 @@ type VineyardAreaEstimate struct {
 }
 
 type NamedVineyard struct {
+	ProducerID        string                 `json:"producer_id,omitempty"`
 	LocationLabel     string                 `json:"location_label,omitempty"`
 	AreaEstimates     []VineyardAreaEstimate `json:"area_estimates,omitempty"`
 	Note              string                 `json:"note,omitempty"`
@@ -205,7 +228,7 @@ func (s *Server) loadNamedVineyards(dir string) error {
 	seen := map[string]bool{}
 	for _, e := range entries {
 		u, err := url.Parse(e.SourceURL)
-		if err != nil || u.Scheme != "https" || u.Host == "" || e.Source != "official" || e.Accessed == "" || e.Name == "" || !strings.HasPrefix(e.ID, "named-") || seen[e.ID] || (e.Region != "napa" && e.Region != "willamette" && e.Region != "sonoma") {
+		if err != nil || u.Scheme != "https" || u.Host == "" || e.Source != "official" || e.Accessed == "" || e.Name == "" || !strings.HasPrefix(e.ID, "named-") || seen[e.ID] || (e.Region != "napa" && e.Region != "willamette" && e.Region != "sonoma" && e.Region != "ribera") {
 			return fmt.Errorf("invalid named vineyard %q", e.ID)
 		}
 		if e.BBox != nil || len(e.GeometrySources) > 0 || e.LocationMethod != "" || e.UncertaintyM != 0 || len(e.AreaEstimates) > 0 || e.LocationLabel != "" {
@@ -340,6 +363,31 @@ func (s *Server) nameVineyardGeography(entries []NamedVineyard) error {
 			name, key = e.Name, e.ID
 			f.Properties["catalog_id"] = e.ID
 			f.Properties["catalog_name"] = e.Name
+			// Anonymous SIGPAC polygons have no label anchor until a name is reviewed.
+			if !point && f.Properties["center"] == nil {
+				var polygon orb.Polygon
+				switch g := f.Geometry.(type) {
+				case orb.Polygon:
+					polygon = g
+				case orb.MultiPolygon:
+					for _, p := range g {
+						if math.Abs(planar.Area(p)) > math.Abs(planar.Area(polygon)) {
+							polygon = p
+						}
+					}
+				}
+				rings := make([]geo.Ring, len(polygon))
+				for i, ring := range polygon {
+					for _, p := range ring {
+						rings[i] = append(rings[i], geo.Pt{X: p[0], Y: p[1]})
+					}
+				}
+				if len(rings) == 0 {
+					return fmt.Errorf("empty named vineyard polygon %q", id)
+				}
+				anchor, _ := geo.PoleOfInaccessibility(rings, 0.00001)
+				f.Properties["center"] = []interface{}{anchor.X, anchor.Y}
+			}
 		}
 		features = append(features, f)
 		if name == "" || labels[key] {
@@ -363,7 +411,7 @@ func (s *Server) nameVineyardGeography(entries []NamedVineyard) error {
 		features = append(features, label)
 	}
 	d.features = features
-	for _, region := range []string{"napa", "sonoma", "willamette"} {
+	for _, region := range []string{"napa", "sonoma", "willamette", "priorat", "ribera"} {
 		fc := geojson.NewFeatureCollection()
 		fc.ExtraMembers = geojson.Properties{"provenance": d.provenance[region], "additional_geography": "Source and source_url are provided on each feature; producer maps are reference boundaries, not cadastral or ownership surveys."}
 		for _, f := range features {

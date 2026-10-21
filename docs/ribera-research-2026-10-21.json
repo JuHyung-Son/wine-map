@@ -1,0 +1,202 @@
+{
+  "region": "Ribera del Duero",
+  "name_ko": "리베라 델 두에로",
+  "checked_at": "2026-10-21",
+  "status": "initial-local-map-integrated-not-deployed",
+  "classification": {
+    "source": "https://www.riberadelduero.es/sites/default/files/2023-08/PLIEGO_DOUE%2031-07-23_0.pdf",
+    "pages": [
+      12,
+      14,
+      29
+    ],
+    "geographic_designation": "DOP / DO Ribera del Duero",
+    "population_units": 118,
+    "population_unit_counts": {
+      "Burgos": 64,
+      "Segovia": 5,
+      "Soria": 25,
+      "Valladolid": 24
+    },
+    "smaller_geographic_unit_label_minimum_grape_origin_percent": 85,
+    "interpretation": "Geographic units and wine aging terms are separate attributes; do not map aging terms to vineyard quality ranks. No Priorat-like five-level vineyard hierarchy established by this research.",
+    "aging_terms": [
+      {
+        "name": "Crianza",
+        "red": {
+          "total_months_min": 24,
+          "oak_months_min": 12
+        },
+        "white_rose": {
+          "total_months_min": 18,
+          "oak_months_min": 6
+        }
+      },
+      {
+        "name": "Reserva",
+        "red": {
+          "total_months_min": 36,
+          "oak_months_min": 12
+        },
+        "white_rose": {
+          "total_months_min": 24,
+          "oak_months_min": 6
+        }
+      },
+      {
+        "name": "Gran Reserva",
+        "red": {
+          "total_months_min": 60,
+          "oak_months_min": 24
+        },
+        "white_rose": {
+          "total_months_min": 48,
+          "oak_months_min": 6
+        }
+      },
+      {
+        "name": "Roble / Barrica",
+        "barrel_months_min": 3
+      }
+    ],
+    "aging_note": "Reserva and Gran Reserva require the remainder of the minimum aging period in bottle. Other production and labeling requirements still apply."
+  },
+  "official_documents": {
+    "legislation_index": "https://www.riberadelduero.es/en/node/2468",
+    "specification": "https://www.riberadelduero.es/sites/default/files/2023-08/PLIEGO_DOUE%2031-07-23_0.pdf",
+    "consolidated_regulation": "https://www.riberadelduero.es/sites/default/files/2026-05/REGLAMENTO%20RIBERA%20DEL%20DUERO_2021_BOCYL%20v%20consolidada.pdf",
+    "map": "https://www.riberadelduero.es/sites/default/files/2023-09/mapa-ribera-duero-2023-esp.pdf",
+    "currency_note": "Official index links 2023 specification and May 2026 consolidated regulation. The linked authentic April 2026 amendment was checked; it does not amend the geographical list."
+  },
+  "boundary": {
+    "source": "https://atlas.itacyl.es/descarga",
+    "declared_geometry_type": "esriGeometryPolygon",
+    "declared_crs": "EPSG:25830",
+    "query_records": 1,
+    "usable_geometries": 1,
+    "status": "official-2020-reference-boundary-integrated-locally",
+    "reuse_status": "noncommercial-purpose-confirmed-atlas-license-applicability-and-redistribution-unresolved",
+    "terms": "https://www.itacyl.es/terms.html",
+    "terms_note": "General website restriction is not the only evidence: specific download instructions support own-project use. Exact public redistribution conditions remain unverified.",
+    "not_done": [
+      "No polygon reconstructed from the PDF map.",
+      "No administrative boundary union substituted for the protected production area."
+    ],
+    "rest_query_finding": "GeoJSON and native JSON queries with returnGeometry=true return an attribute record but no geometry. Layer metadata alone is not a usable boundary.",
+    "download": "https://ftp.itacyl.es/Atlas_Agroclimatico/03_ActividadAgraria/Industria_Agroalimentaria/Figuras_Calidad_Vino/20200813_FC_Vino.zip",
+    "source_year": 2020,
+    "local_geojson": ".data/raw/ribera/ribera-boundary-2020.geojson",
+    "geometry_type": "Polygon",
+    "exterior_coordinate_count": 2434,
+    "source_crs": "EPSG:25830",
+    "output_crs": "EPSG:4326",
+    "geometry_valid": true,
+    "area_km2": 2974.8073907041676,
+    "area_note": "Area of the DO zone polygon, NOT planted vineyard area.",
+    "bounds": [
+      -4.426214300885536,
+      41.41292857204085,
+      -3.0998567436382007,
+      41.87711704395321
+    ],
+    "currency_status": "2021 and 2023 population-unit lists match; April 2026 amendment does not change geographic list. Polygon-edge equivalence remains unverified.",
+    "reuse_evidence": [
+      {
+        "url": "https://atlas.itacyl.es/descarga",
+        "finding": "Dataset download page explicitly describes incorporating raw data into user software and own projects."
+      },
+      {
+        "url": "https://www.itacyl.es/agro-y-geo-tecnologia/descarga-datos-geograficos",
+        "finding": "Official cartography page states an open data policy allowing dissemination."
+      },
+      {
+        "url": "https://ftp.itacyl.es/cartografia/LICENCIA-IGCYL-NC-2012.pdf",
+        "finding": "Noncommercial license candidate in separate cartografia directory; applicability to Atlas dataset has NOT been established."
+      }
+    ],
+    "license_review": {
+      "source": "https://ftp.itacyl.es/cartografia/LICENCIA-IGCYL-NC-2012.pdf",
+      "findings": [
+        "Noncommercial use excludes direct, indirect or deferred economic benefit.",
+        "Attribution must read ©Junta de Castilla y León.",
+        "Spanish clause 4 requires explicit acceptance of conditions by recipients of redistributed digital information."
+      ],
+      "limitations": [
+        "License is in cartografia directory; exact application to Atlas download not confirmed.",
+        "Public redistribution conditions, including recipient acceptance requirements, remain to be resolved."
+      ],
+      "service_use": {
+        "purpose": "noncommercial",
+        "confirmed_by": "user",
+        "confirmed_on": "2026-10-21",
+        "statement": "수익 목적 없는 비상업 서비스",
+        "scope": "Service purpose only; not permission from the data rights holder."
+      }
+    }
+  },
+  "next_steps": [
+    "Confirm Atlas license applicability and public redistribution conditions; user confirmed noncommercial service.",
+    "Obtain current authoritative geometry for edge-level comparison.",
+    "Individually verify 27 outside-zone markers and locate 30 missing entries before publishing them.",
+    "Collect official producer profiles and wines, then integrate verified data in the existing shared UI."
+  ],
+  "directory": {
+    "ledger": "docs/ribera-directory-research.json",
+    "pages_checked": 26,
+    "entries": 302,
+    "official_map_markers": 272,
+    "without_map_marker": 30,
+    "status": "collected-not-integrated",
+    "validation": "Nonempty pages, unique record URLs, all map markers matched to directory records, coordinate ranges checked. Individual location accuracy remains unverified."
+  },
+  "geographic_verification": {
+    "unit_ledger": "docs/ribera-population-units.json",
+    "units_extracted": 118,
+    "unique_ids": 118,
+    "provincial_counts_verified": true,
+    "2021_vs_2023_lists_identical": true,
+    "2026_amendment_source": "https://bocyl.jcyl.es/boletines/2026/04/16/pdf/BOCYL-D-16042026-72-1.pdf",
+    "2026_amendment_finding": "Amends articles 19, 26, 32 and 33 (registration, certification labels and reporting), not the production-area list.",
+    "limitation": "List comparison and this amendment do not certify every edge of the 2020 GIS polygon. No current authoritative vector or population-unit boundary geometry has been acquired for an edge-by-edge comparison."
+  },
+  "coordinate_audit": {
+    "ledger": "docs/ribera-coordinate-audit.json",
+    "checked": 272,
+    "inside_or_on_2020_boundary": 245,
+    "outside": 27,
+    "missing": 30,
+    "note": "Not a declaration of coordinate accuracy or winery eligibility; no markers silently moved."
+  },
+  "application": {
+    "region": "ribera",
+    "producer_entries": 302,
+    "displayed_official_directory_coordinates": 245,
+    "withheld_outside_boundary": 27,
+    "without_coordinates": 30,
+    "boundary": "web/public/data/ribera-boundary.geojson",
+    "behavior": [
+      "Shared region navigation and producer search/detail",
+      "Spatial boundary independent of selected region",
+      "Shared grades and producer visibility toggles",
+      "Spanish satellite and plan backgrounds",
+      "Continuous Esri World Imagery overview with regional detail fading in between zoom 10 and 12",
+      "Purple DO boundary and matching legend",
+      "Clickable DO boundary opens all 118 official population units with name search and separately labeled aging categories"
+    ],
+    "limitations": [
+      "No vineyard-level or 118-unit boundary geometries; all 118 unit names are exposed in the region panel",
+      "No wine catalog or detailed producer profiles yet",
+      "2020 boundary not certified against current legal edges",
+      "Displayed coordinates not individually GPS-verified"
+    ],
+    "validation": [
+      "Web build and 141 tests passed",
+      "Go TestProducer and TestWine checks passed",
+      "Actual server reloaded and accepted 1835 total producers",
+      "Browser desktop/mobile KO/EN navigation, cross-region boundary, producer click and reload passed",
+      "Web build and 143 tests passed",
+      "Iberia-wide screenshot inspected: no rectangular local-background gaps",
+      "Desktop/mobile KO/EN: overview, boundary click, 118-unit count and search, background persistence passed"
+    ]
+  }
+}

@@ -407,6 +407,7 @@ func latinScore(key, nq string) float64 {
 // lowest (several communes share names).
 func (s *Server) searchExtras(nq, fq string) []Result {
 	out := append(s.searchRhone(nq, fq), s.searchAVA(nq, fq)...)
+	out = append(out, s.searchPriorat(nq, fq)...)
 	out = append(out, s.searchVineyards(nq, fq)...)
 	if s.ext.bx != nil {
 		for i := range s.ext.bx.Chateaux {

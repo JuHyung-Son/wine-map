@@ -1,6 +1,8 @@
+import {regionBoundaries,spainBasemap,overviewSatellite,DETAIL_OPACITY} from "./regionBoundaryLayers";
+import {prioratSources,prioratLayers,prioratBasemap} from "./prioratLayers";
 import { CARTOGRAPHY as C } from "./cartography";
 import { champagneSources, champagneLayers, type ChampagneMapData } from "./champagneLayers";
-import { AVA_REGIONS, type RegionConfig } from "../regions";
+import { REGION_LIST, AVA_REGIONS, type RegionConfig } from "../regions";
 import type { FeatureCollection } from "geojson";
 import type {
   ExpressionSpecification,
@@ -157,6 +159,7 @@ export interface Overlays {
 
 /** Highlight of a searched lieu-dit, Bordeaux appellation or château. */
 export interface Pick {
+  priorat?: string[];
   vineyard?: string[];
   champagne?: string[];
   lieuxdits: string[];
@@ -177,15 +180,16 @@ export const idsFilter = (ids: string[]): FilterSpecification => ["in", ["get", 
 export function overlaySources(o: Overlays): Record<string, SourceSpecification> {
   const dem = (): SourceSpecification => ({
     type: "raster-dem",
-    tiles: [o.config?.elevation ? `${o.origin}${o.config.elevation.tiles}` : `${o.origin}/tiles/terrain/{z}/{x}/{y}.png`],
+    tiles: [o.config?.elevation ? (o.config.elevation.tiles.startsWith("/") ? o.origin + o.config.elevation.tiles : o.config.elevation.tiles) : `${o.origin}/tiles/terrain/{z}/{x}/{y}.png`],
     tileSize: 512,
     minzoom: 5,
-    maxzoom: 13,
-    encoding: "terrarium",
+    maxzoom: o.config?.elevation?.maxzoom ?? 13,
+    encoding: o.config?.elevation?.encoding ?? "terrarium",
     bounds: o.config?.elevation?.bounds ?? ELEVATION_BOUNDS,
-    attribution: o.config?.elevation ? '<a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a> · ~10 m · public domain · resampled' : `${IGN_ATTRIBUTION} (RGE ALTI®)${o.config?.canopy ? ' · <a href="https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd">IGN LiDAR HD · Licence Ouverte 2.0</a>' : ""}`,
+    attribution: o.config?.elevation ? o.config.elevation.attribution : `${IGN_ATTRIBUTION} (RGE ALTI®)${o.config?.canopy ? ' · <a href="https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd">IGN LiDAR HD · Licence Ouverte 2.0</a>' : ""}`,
   });
   return {
+    ...prioratSources(o.config?.priorat),
     // One anchor per AVA: polygon symbols repeat across clipped tiles in 2D and 3D.
     "ava-region-label": { type: "geojson", data: {
       type: "FeatureCollection", features: (o.config?.avaLabels ?? []).map(label => ({
@@ -194,7 +198,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
       })),
     } },
     "us-vineyards": {type:"geojson", data:EMPTY_FC,
-      attribution:'<a href="https://gis.napacounty.gov/">Napa County · registered agricultural fields</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a> · <a href="https://maps.bcellars.com/">B Cellars vineyard map</a> · <a href="https://twomey.com/vineyards/">Twomey vineyard locations</a> · <a href="https://cristomvineyards.com/vineyards/">Cristom</a> · <a href="https://eolaamityhills.com/">Eola-Amity Hills</a> · <a href="https://ribbonridgeava.org/">Ribbon Ridge</a> · <a href="https://imagery.oregonexplorer.info/">Oregon OSIP</a>'},
+      attribution:'<a href="https://ftp.itacyl.es/cartografia/05_SIGPAC/">ITACyL · SIGPAC 2025</a> · <a href="https://gis2.moval.es/doqpriorat/visor/">DOQ Priorat GIS · Moval</a> · <a href="https://gis.napacounty.gov/">Napa County · registered agricultural fields</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a> · <a href="https://maps.bcellars.com/">B Cellars vineyard map</a> · <a href="https://twomey.com/vineyards/">Twomey vineyard locations</a> · <a href="https://cristomvineyards.com/vineyards/">Cristom</a> · <a href="https://eolaamityhills.com/">Eola-Amity Hills</a> · <a href="https://ribbonridgeava.org/">Ribbon Ridge</a> · <a href="https://imagery.oregonexplorer.info/">Oregon OSIP</a>'},
     "ava-region-fills": {type:"geojson",data:EMPTY_FC},
     ava: { type:"geojson", data: `${o.origin}/api/avas/geojson`, attribution: '<a href="https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer">TTB AVA Map Explorer</a> · CC0 · reference boundaries' },
     climats: {
@@ -334,6 +338,7 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
     {
       id: "aoc-outline",
       type: "line",
+      minzoom: 11.5, // About 1 km on the 90 px scale bar in Burgundy.
       source: "climats",
       "source-layer": "outline",
       layout: { "line-join": "round", "line-cap": "round", "line-sort-key": ["get", "s"], visibility: gradesVis },
@@ -601,18 +606,23 @@ function retryTiles(s: SourceSpecification): SourceSpecification {
  */
 export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlays): StyleSpecification {
   const sel = o.selected ?? NO_SELECTION;
+  const overview = base === "satellite" ? overviewSatellite() : {sources:{},layers:[]};
+  const detailLayer = (layer: LayerSpecification): LayerSpecification => base === "satellite" && layer.type === "raster" ? {...layer,minzoom:Math.max(10,layer.minzoom??0),paint:{...layer.paint,"raster-opacity":DETAIL_OPACITY}} : layer;
   const baseSources = Object.fromEntries(
-    Object.entries(baseStyle.sources).map(([k, s]) => [
+    Object.entries(baseStyle.sources).map(([k, source]) => {
+      // Match the IGN relay horizon coverage; do not retry French tiles in Spain.
+      const s = o.config?.basemapProvider !== "usgs" && (source.type === "raster" || source.type === "vector") ? {...source,bounds:[-4.5,42.3,8.5,50] as [number,number,number,number]} : source;
+      return [
       k,
       retryTiles(base === "plan" && !("attribution" in s && s.attribution) ? ({ ...s, attribution: `${IGN_ATTRIBUTION} (Plan IGN)` } as SourceSpecification) : s),
-    ]),
+    ]; }),
   ) as Record<string, SourceSpecification>;
   const sources = overlaySources(o);
   // Shared French layers stay inert outside their bounds; do not show their
   // credits on a US map (nor TTB credits on a French map).
   const us = o.config?.basemapProvider === "usgs";
   for (const [id, source] of Object.entries(sources)) {
-    if ((us && !["ava", "us-vineyards", "domaines", ...(o.config?.elevation ? ["terrain", "hillshade"] : [])].includes(id)) || (!us && id === "ava")) {
+    if ((us && !["priorat", "priorat-labels", "priorat-paratges", "priorat-paratges-labels", "priorat-classified", "priorat-classified-labels", "priorat-limits", "priorat-exclusion_zone", "ava", "us-vineyards", "domaines", ...(o.config?.elevation ? ["terrain", "hillshade"] : [])].includes(id)) || (!us && id === "ava")) {
       if ("attribution" in source) delete source.attribution;
     }
   }
@@ -623,16 +633,24 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
     ...(typeof baseStyle.sprite === "string" ? { sprite: toRelay(baseStyle.sprite) } : {}),
     // self-hosted Source Sans Pro glyphs (public/fonts) for both basemaps
     glyphs: `${o.origin}/fonts/{fontstack}/{range}.pbf`,
-    sources: { ...baseSources, ...sources },
+    sources: { ...overview.sources, ...baseSources, ...sources, ...spainBasemap(base).sources, ...regionBoundaries(REGION_LIST,o.layers.grades).sources, ...(o.config?.priorat ? prioratBasemap(base).sources : {}) },
     layers: [
-      ...baseStyle.layers.slice(0, split),
+      ...baseStyle.layers.slice(0, split).filter(l=>l.type==="background"),
+      ...overview.layers,
+      ...baseStyle.layers.slice(0, split).filter(l=>l.type!=="background").map(detailLayer),
+      ...spainBasemap(base).layers,
+      ...(o.config?.priorat ? prioratBasemap(base).layers.map(detailLayer) : []),
+      ...regionBoundaries(REGION_LIST,o.layers.grades).layers,
+      ...prioratLayers(o.layers.grades,o.pick.priorat ?? [],base,!!o.config?.priorat?.rasters?.length).filter(l=>!l.id.startsWith("priorat-classified")),
       ...underLayers(base, sel, o),
       ...baseStyle.layers.slice(split),
       ...labelLayers(base),
-      ...extraLabelLayers(base === "satellite", o.layers),
+      ...extraLabelLayers(base === "satellite", o.layers).filter(l=>!l.id.startsWith("domaine-")),
       ...champagneLayers(o.layers.grades, o.pick.champagne, base === "satellite").filter(l=>l.type==="symbol"),
       ...avaLayers(o.config, o.layers.grades, o.pick.ava, base),
       ...vineyardLayers(o.layers.grades, o.pick.vineyard ?? [], base),
+      ...prioratLayers(o.layers.grades,o.pick.priorat ?? [],base).filter(l=>l.id.startsWith("priorat-classified")),
+      ...extraLabelLayers(base === "satellite", o.layers).filter(l=>l.id.startsWith("domaine-")),
       ...profileLayers(),
     ],
     sky: sky(base),
@@ -675,11 +693,12 @@ export function avaLayers(_config: RegionConfig | undefined, shown: boolean, pic
 export function vineyardLayers(shown:boolean, picked:string[], base:Basemap):LayerSpecification[] {
  const layout={visibility:shown ? "visible" as const : "none" as const};
  const polygon:FilterSpecification=["!=",["geometry-type"],"Point"];
+ const visiblePolygon:FilterSpecification=["all",polygon,[">=",["zoom"],["coalesce",["get","min_display_zoom"],12]]];
  const pointVisibility:FilterSpecification=["any",["==",["get","location_method"],"area-estimate"],[">=",["zoom"],12]];
  const color=base==="satellite" ? C.parcel : C.ink;
  return [
-  {id:"vineyard-fill",type:"fill",source:"us-vineyards",minzoom:12,filter:polygon,layout,paint:{"fill-color":color,"fill-opacity":0.05}},
-  {id:"vineyard-line",type:"line",source:"us-vineyards",minzoom:12,filter:polygon,layout,paint:{"line-color":color,"line-width":["interpolate",["linear"],["zoom"],12,0.5,17,1.4]}},
+  {id:"vineyard-fill",type:"fill",source:"us-vineyards",minzoom:12,filter:visiblePolygon,layout,paint:{"fill-color":color,"fill-opacity":0.05}},
+  {id:"vineyard-line",type:"line",source:"us-vineyards",minzoom:12,filter:visiblePolygon,layout,paint:{"line-color":color,"line-width":["interpolate",["linear"],["zoom"],12,0.5,17,1.4]}},
   {id:"vineyard-dot",type:"circle",source:"us-vineyards",minzoom:9,filter:["all",["==",["get","location_kind"],"point"],pointVisibility],layout,paint:{"circle-radius":4,"circle-color":color,"circle-stroke-color":base==="satellite"?"#17232b":"#fff","circle-stroke-width":1.5}},
   {id:"vineyard-label",type:"symbol",source:"us-vineyards",minzoom:9,filter:["all",["==",["geometry-type"],"Point"],pointVisibility],layout:{...layout,"text-field":["concat",["case",["==",["get","location_method"],"area-estimate"],"? ",["in",["get","location_method"],["literal",["map-registration","google-maps"]]],"≈ ",""],["coalesce",["get","catalog_name"],["get","name"]],["case",["!=",["coalesce",["get","location_label"],""],""],["concat"," · ",["get","location_label"]],""]],"text-font":["Source Sans Pro Semibold"],"text-size":13,"text-padding":12,"text-offset":[0,0.7],"text-anchor":"top"},paint:{"text-color":base==="satellite"?"#fff":"#302426","text-halo-color":base==="satellite"?"#17232b":"#fff","text-halo-width":2}},
   {id:"vineyard-pick",type:"line",source:"us-vineyards",minzoom:12,layout,filter:["all",polygon,vineyardPickFilter(picked)],paint:{"line-color":C.selected,"line-width":C.selectedWidth}},

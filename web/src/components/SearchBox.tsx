@@ -15,13 +15,14 @@ export interface ExtraPick {
   lieuxdits?: string[];
   bordeaux?: string[];
   rhone?: string[];
+  priorat?: string[];
   ava?: string[];
   vineyard?: string[];
   point?: [number, number];
   /** also select this Burgundy climat (a village with its lieux-dits) */
   selectId?: string;
   /** open the panel of this feature */
-  open?: { kind: "vineyard" | "lieudit" | "chateau" | "bx" | "ava" | "rh" | "producer" | "wine"; id: string };
+  open?: { kind: "priorat" | "vineyard" | "lieudit" | "chateau" | "bx" | "ava" | "rh" | "producer" | "wine"; id: string };
   /** region to switch to, for producers and wines (their data says it) */
   region?: string;
 }
@@ -63,6 +64,7 @@ function resultPick(r: SearchResult): ExtraPick | null {
   // the wine panel outlines its places and frames them once loaded
   if (r.type === "wine") return { name: r.name, open: { kind: "wine", id: r.id }, region: r.region };
   if (r.type === "vineyard") return {name:r.name,bbox:r.bbox,vineyard:r.vineyards ?? [r.id],open:{kind:"vineyard",id:r.id},region:r.region};
+  if (r.type === "priorat") return {name:r.name,bbox:r.bbox,priorat:[r.id],open:{kind:"priorat",id:r.id},region:r.region};
   if (r.type === "ava") return { name:r.name, bbox:r.bbox, ava:[r.id], open:{kind:"ava",id:r.id}, region:r.region };
   if (r.type === "rh") return { name: r.name, bbox: r.bbox, rhone: [r.id], open: {kind: "rh", id: r.id}, region: "rhone" };
   if (!r.type || !r.bbox) return null;
@@ -94,6 +96,7 @@ const resultColor = (r: SearchResult) =>
 const resultMeta = (r: SearchResult) => {
   switch (r.type) {
     case "vineyard": return `${translate("포도밭")}${r.note ? ` · ${r.note}` : ""}${r.bbox ? "" : ` · ${translate("위치 미확인")}`}`;
+    case "priorat": return "프리오랏 지역";
     case "ava": return "AVA";
     case "rh": return `${r.category === "lieudit" ? "론 리외디" : "론 AOC"}${r.note ? ` · ${r.note}` : ""}`;
     case "lieudit":

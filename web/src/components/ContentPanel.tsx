@@ -19,7 +19,7 @@ function WineTrust({ wines }: { wines: { source_type?: string }[] }) {
   useLocale();
   if (!wines.length) return null;
   const secondary = wines.some((w) => w.source_type === "secondary");
-  return <span className={`trust ${secondary ? "w2" : "ok"}`}>{text(secondary ? "2차 자료 포함" : "생산자 공식")}</span>;
+  return <span className={`trust ${secondary ? "w2" : "ok"}`}>{text(secondary ? "2차 자료 포함" : "공식 자료")}</span>;
 }
 
 export function TrustTag({ sources, label }: { sources?: Source[]; label?: string }) {
@@ -294,7 +294,7 @@ export function ProducerPanel({
         <p className="muted" style={{ padding: 24 }}>{translate(" 불러오는 중… ")}</p>
       </PanelShell>
     );
-  const fields = fieldPlaces(p.wines.flatMap(winePlaces));
+  const fields = fieldPlaces([...p.wines.flatMap(winePlaces), ...(p.vineyards ?? [])]);
   const kind = KIND_KO[p.kind];
   return (
     <PanelShell label={`${kind} 정보`} {...shell}>
@@ -328,6 +328,15 @@ export function ProducerPanel({
             ↗
           </span>{translate(" 공식 사이트 ")}</a>)}
       </div>
+      {!!p.vineyards?.length && <section className="place-sec">
+        <h3>{translate("생산자가 소개한 포도밭")}</h3>
+        <ul className="plain-list">{p.vineyards.map(place => <li key={place.id}><button className="link" onClick={() => onPickPlace(place)}>{place.name}</button></li>)}</ul>
+      </section>}
+      {p.profile && <section className="place-sec">
+        <h3>{translate("생산자 이야기")} <TrustTag sources={p.profile.sources} /></h3>
+        <p className="story">{text(p.profile.text_ko)}</p>
+        <SourceLinks sources={p.profile.sources} />
+      </section>}
       <section className="place-sec">
         <h3>{translate("위치")}</h3>
         {text(p.estate ? (
@@ -338,7 +347,7 @@ export function ProducerPanel({
           </p>
         ) : p.lonlat ? (
           <p className="story">
-            {text(p.address)} <span className="muted">{translate(p.coord_src?.startsWith("ban") ? "· 공식 주소를 BAN으로 좌표 변환한 셀러 위치" : p.coord_src === "napa-county" ? "나파 카운티의 와이너리 등록 위치입니다. 방문 장소·밭·소유 경계를 보장하지 않습니다." : "생산자·와이너리 대표 위치입니다. 밭이나 소유 경계가 아닙니다.")}{text(p.coord_src === "ban-street" ? " (번지 없이 거리 단위라 오차가 큼)" : "")}</span>
+            {text(p.address)} <span className="muted">{translate(p.coord_src?.startsWith("ban") ? "· 공식 주소를 BAN으로 좌표 변환한 셀러 위치" : p.coord_src === "google-maps" ? "Google Maps에서 이름·주소를 대조한 생산자 대표 위치입니다. 소유자 GPS 실측점·밭·소유 경계가 아닙니다." : p.coord_src === "napa-county" ? "나파 카운티의 와이너리 등록 위치입니다. 방문 장소·밭·소유 경계를 보장하지 않습니다." : "생산자·와이너리 대표 위치입니다. 밭이나 소유 경계가 아닙니다.")}{text(p.coord_src === "ban-street" ? " (번지 없이 거리 단위라 오차가 큼)" : "")}</span>
             {p.coord_evidence && /^https?:\/\/\S+$/.test(p.coord_evidence) && <> <a href={p.coord_evidence} target="_blank" rel="noopener noreferrer">{translate("좌표 출처")}</a></>}
             {p.coord_src === "osm" && <> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a> · <a href="/api/producers" target="_blank" rel="noopener noreferrer">{translate("생산자 위치 데이터 내려받기")}</a></>}
           </p>
@@ -347,7 +356,7 @@ export function ProducerPanel({
         ))}
       </section>
       <section className="place-sec">
-        <h3>{translate(" 뀌베 ")}{text(p.wines.length)} <WineTrust wines={p.wines} />
+        <h3>{translate(p.wines.some(w=>w.record_kind==="brand") ? "등록 브랜드·와인" : " 뀌베 ")}{" "}{text(p.wines.length)} <WineTrust wines={p.wines} />
         </h3>
         <ul className="cuvees">
           {text(p.wines.map((w) => {
@@ -372,6 +381,7 @@ export function ProducerPanel({
 
 /** "그랑 크뤼", "리외디", "AOC" */
 function placeGrade(p: Place): string {
+  if (p.kind === "vineyard") return "포도밭 구역";
   if (p.kind === "commune") return "확인된 원산 마을";
   if (p.kind === "lieudit") return "리외디";
   if (p.kind === "climat") return gradeLabel[p.grade as Grade] ?? "";
@@ -416,7 +426,7 @@ export function WinePanel({
   }, [id, onLoaded]);
   if (!d)
     return (
-      <PanelShell label={translate("뀌베 정보")} {...shell}>
+      <PanelShell label={translate("와인 정보")} {...shell}>
         <p className="muted" style={{ padding: 24 }}>{translate(" 불러오는 중… ")}</p>
       </PanelShell>
     );
@@ -426,7 +436,7 @@ export function WinePanel({
   const communeOrigins = !!w.vineyards?.length && w.vineyards.every(place => place.kind === "commune");
   const others = d.same_place.filter((x) => x.wines.length > 0);
   return (
-    <PanelShell label={translate("뀌베 정보")} {...shell}>
+    <PanelShell label={translate("와인 정보")} {...shell}>
       <header className="place-head">
         <h2>{text(w.name)}</h2>
         {text(w.ko && <p className="place-ko">{text(w.ko)}</p>)}
@@ -487,6 +497,7 @@ export function WinePanel({
         ))}
         {text(w.note && <p className="note">{text(w.note)}</p>)}
         {text(communeOrigins && <p className="note">{translate("출처에서 확인된 원산 마을입니다. 전체 산지나 개별 필지의 소유권을 뜻하지 않습니다.")}</p>)}
+        {w.record_kind === "brand" && <p className="note">{translate("공식 등록 브랜드")}</p>}
         {text(blend && !communeOrigins && <p className="note">{translate(`밭 ${w.vineyards!.length}곳의 포도를 섞은 뀌베입니다.`)}</p>)}
       </section>
       {text(w.grapes && w.grapes.length > 0 && (

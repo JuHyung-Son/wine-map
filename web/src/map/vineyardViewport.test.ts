@@ -14,7 +14,7 @@ it('loads by geographic viewport, not selected region, and reloads after style c
  const fetcher=vi.fn().mockResolvedValue({ok:true,json:async()=>empty});vi.stubGlobal('fetch',fetcher);
  const {map,source,events}=fixture();const dispose=bindVineyardViewport(map,true,vi.fn());
  await vi.waitFor(()=>expect(source.setData).toHaveBeenCalledWith(empty));
- expect(fetcher.mock.calls[0][0]).toBe('/api/us-vineyards?bbox=-122.5,38.4,-122.3,38.5');
+ expect(fetcher.mock.calls[0][0]).toBe('/api/us-vineyards?bbox=-122.5,38.4,-122.3,38.5&zoom=14');
  events.get('style.load')!();expect(fetcher).toHaveBeenCalledTimes(2);
  events.get('moveend')!();expect(fetcher).toHaveBeenCalledTimes(3);
  const signal=fetcher.mock.calls[2][1].signal;
@@ -38,5 +38,5 @@ it('requests only candidate points below zoom 12, not heavy field polygons',asyn
  const fetcher=vi.fn().mockResolvedValue({ok:true,json:async()=>empty});vi.stubGlobal('fetch',fetcher);
  const {map,source}=fixture(11);const dispose=bindVineyardViewport(map,true,vi.fn());
  await vi.waitFor(()=>expect(source.setData).toHaveBeenCalledWith(empty));
- expect(fetcher.mock.calls[0][0]).toBe('/api/us-vineyards?bbox=-122.5,38.4,-122.3,38.5&area_estimates=1');dispose();
+ expect(fetcher.mock.calls[0][0]).toBe('/api/us-vineyards?bbox=-122.5,38.4,-122.3,38.5&zoom=11&area_estimates=1');dispose();
 });

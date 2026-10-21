@@ -1,3 +1,6 @@
+import {RegionInfoPanel} from "./components/RegionInfoPanel";
+import {PrioratPanel} from "./components/PrioratPanel";
+import {PRIORAT_LEVELS,type PrioratIndex} from "./priorat";
 import {EMPTY_LEGEND, visibleLegendRows, type VisibleLegend} from "./map/legend";
 import { Filming, waitForFilmMap } from "./components/Filming";
 import { setLocale } from "./locale";
@@ -137,16 +140,17 @@ export function App() {
   const [layers, setLayers] = useState<LayerToggles>(initialScene?.layers ?? DEFAULT_LAYERS);
 
   const [region, setRegion] = useState<RegionId>(initialScene?.region ?? CLIMAT_REGION);
+  const [priorat,setPriorat] = useState<PrioratIndex | null>(null);
   const [avas, setAVAs] = useState<AVAIndex | null>(null);
   const cfg = useMemo(() => {
-    const c = {...REGIONS[region],
+    const c = {...REGIONS[region], priorat:priorat ?? undefined,
       avaLabels: avas?.entries.map(e => ({id:e.id, name:e.name, broad:e.broad, within:e.within, center:[(e.bbox[0]+e.bbox[2])/2,(e.bbox[1]+e.bbox[3])/2] as [number,number]})),
     };
     if (c.appellationKind !== "ava") return c;
     const data = avas?.terrain_regions?.[region];
     return {...c, terrain:{...c.terrain,view3d:!!data,dem:!!data},
-      elevation:data ? {tiles:`/tiles/ava-terrain/${region}/{z}/{x}/{y}.png`,bounds:data.bounds} : undefined};
-  },[region,avas]);
+      elevation:data ? {tiles:`/tiles/ava-terrain/${region}/{z}/{x}/{y}.png`,bounds:data.bounds,attribution:'<a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a> · ~10 m · public domain · resampled'} : undefined};
+  },[region,avas,priorat]);
   const [feat, setFeat] = useState<{ kind: FeatureKind; id: string } | null>(null);
   const cp = useChampagne(feat?.kind === "parcel" ? feat.id.slice(0,5) : undefined);
   const cpMap = useMemo(() => ({
@@ -198,6 +202,7 @@ export function App() {
     api.producers().then(setProducers).catch(() => {
       if (shared?.item.kind === "producer") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.");
     });
+    api.priorat().then(setPriorat).catch(() => {if(shared?.item.kind === "priorat") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.");});
     api.avas().then(setAVAs).catch(() => { if(shared?.item.kind === "ava") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요."); });
     api.rhone().then(setRh).catch(() => {});
     api.tour().then(setTour).catch(() => {});
@@ -300,6 +305,7 @@ export function App() {
     return labels;
   }, [index, locale]);
   const appellations = useMemo(() => ({
+    priorat:PRIORAT_LEVELS.map((label,i)=>({label,entries:(priorat?.entries??[]).filter(e=>e.level===i+1).map(e=>({id:e.id,label:e.name}))})),
     ava: [{label:"AVA",entries:(avas?.entries ?? []).filter(e => (e.region === region || e.regions?.includes(region))).map(e => ({id:e.id,label:e.name}))}],
     climat: tree.map(r => ({
       label: r.name,
@@ -316,7 +322,7 @@ export function App() {
       entries: (rh?.entries ?? []).filter(e => e.category === id)
         .map(e => ({ id: e.id, label: (locale === "ko" ? e.ko || e.name : e.name) + (e.bbox ? "" : " · " + translate("경계 미제공")) })),
     })),
-  }), [tree, bx, rh, avas, region, locale]);
+  }), [tree, bx, rh, avas, priorat, region, locale]);
   const selected = selectedId ? (byId.get(selectedId) ?? null) : null;
   const near = useMemo(() => (selected ? neighbours(selected, byId.values()) : []), [selected, byId]);
   const compared = compareIds.map((id) => byId.get(id)).filter((e): e is Entry => !!e);
@@ -366,6 +372,7 @@ export function App() {
         lieuxdits: p.lieuxdits ?? [],
         bordeaux: p.bordeaux ?? [],
         rhone: p.rhone ?? [],
+        priorat:p.priorat ?? [],
         ava: p.ava ?? [],
         vineyard: p.vineyard ?? [],
         climats: [],
@@ -397,7 +404,13 @@ export function App() {
       const point: LngLat[] = [];
       let name = kind === "vineyard" ? translate("포도밭 구역") : id;
       let bbox: BBox | null = null;
-      if (kind === "chateau") {
+      if (kind === "municipality") {
+        const [regionId,municipality]=JSON.parse(id) as [RegionId,string];
+        name=municipality;
+        setRegion(regionId);
+      } else if (kind === "region" && id in REGIONS) {
+        const entry=REGIONS[id as RegionId]; name=entry.name;bbox=entry.box;setRegion(entry.id);
+      } else if (kind === "chateau") {
         const c = bx?.chateaux.find((x) => x.id === id);
         if (c?.lonlat) point.push(c.lonlat);
         name = c?.name ?? id;
@@ -415,6 +428,8 @@ export function App() {
         const p = cp.data?.features.find(f => f.properties.id === id);
         if (!p) return;
         name = p.properties.lieux.map(placeName).join(" · ") || translate("이름 미등록 밭");
+      } else if (kind === "priorat") {
+        const e=priorat?.entries.find(x=>x.id===id); name=e?.name ?? id; bbox=e?.bbox ?? null;
       } else if (kind === "ava") {
         const e = avas?.entries.find(x => x.id === id);
         name = e?.name ?? id; bbox = e?.bbox ?? null;
@@ -442,6 +457,7 @@ export function App() {
         bordeaux: kind === "bx" ? [id] : [],
         rhone: kind === "rh" ? [id] : [],
         champagne: kind === "parcel" ? [id] : [],
+        priorat:kind === "priorat" ? [id] : [],
         ava: kind === "ava" ? [id] : [],
         vineyard: kind === "vineyard" ? [id] : [],
         climats: [],
@@ -451,12 +467,16 @@ export function App() {
       if (r) setRegion(r);
       if (flyTo && bbox) fly(bbox);
     },
-    [bx, rhPlaces, avas, producers, fly, cp.data, cp.index, locale],
+    [bx, rhPlaces, avas, priorat, producers, fly, cp.data, cp.index, locale],
   );
   const pickProducer = useCallback((id: string) => openFeature("producer", id, true), [openFeature]);
   const pickWine = useCallback((id: string) => openFeature("wine", id), [openFeature]);
   // a place a wine or producer names
-  const openPlace = useCallback((p: Place) => (p.kind === "climat" ? pickId(p.id) : openFeature(p.kind, p.id, true)), [pickId, openFeature]);
+  const openPlace = useCallback((p: Place) => {
+    if (p.kind === "climat") { pickId(p.id); return; }
+    openFeature(p.kind, p.id, true);
+    if (p.kind === "vineyard") { setExtraName(p.name); if(p.bbox) fly(p.bbox); }
+  }, [pickId, openFeature, fly]);
   // places outlined together: climats, lieux-dits, Bordeaux AOCs, château points
   const highlightPlaces = useCallback(
     (places: Place[], at: LngLat[] = [], move = true) => {
@@ -467,6 +487,8 @@ export function App() {
         lieuxdits: ids("lieudit"),
         bordeaux: ids("bx"),
         rhone: ids("rh"),
+        priorat:ids("priorat"),
+        vineyard:ids("vineyard"),
         ava: ids("ava"),
         point: { type: "FeatureCollection", features: points.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } })) },
       });
@@ -503,12 +525,22 @@ export function App() {
         clearExtra(); setRegion(CLIMAT_REGION); pick(entry, move);
       } else {
         // Validate stored/shared IDs before opening an asynchronous panel.
+        if (item.kind === "vineyard") {
+          const vineyard = await api.vineyard(item.id, signal);
+          if (signal?.aborted) return false;
+          openFeature("vineyard",item.id,false,true);
+          setExtraName(vineyard.name);
+          if (vineyard.bbox && move) fly(vineyard.bbox);
+          setStory(null); setDrawer(false);
+          return true;
+        }
         if (item.kind === "wine") await api.wine(item.id);
         else if (item.kind === "producer") await api.producer(item.id);
         else if (item.kind === "lieudit") {
           const detail = await api.lieudit(item.id);
           if (move) fly(detail.bbox);
         }
+        else if (item.kind === "priorat") {if(!priorat?.entries.some(x=>x.id===item.id)) throw new Error("missing");}
         else if (item.kind === "ava") { if (!avas?.entries.some(x => x.id === item.id)) throw new Error("missing"); }
         else if (item.kind === "chateau" ? !bx?.chateaux.some(x => x.id === item.id) : !bx?.entries.some(x => x.id === item.id)) throw new Error("missing");
         if(signal?.aborted)return false;
@@ -517,17 +549,18 @@ export function App() {
       setStory(null); setDrawer(false);
       return true;
     } catch { setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요."); return false; }
-  }, [byId, bx, avas, clearExtra, pick, openFeature, fly]);
+  }, [byId, bx, avas, priorat, clearExtra, pick, openFeature, fly]);
   useEffect(() => {
     if (!shared || sharedOpened.current) return;
     if (shared.item.kind === "climat" && !index) return;
     if (["bx", "chateau"].includes(shared.item.kind) && !bx) return;
+    if (shared.item.kind === "priorat" && !priorat) return;
     if (shared.item.kind === "ava" && !avas) return;
     if (shared.item.kind === "producer" && !producers.length) return;
     sharedOpened.current = true;
     entryPoint.current = "shared_link";
     void openItem(shared.item, !shared.camera).then(() => { if (initialScene) setRegion(initialScene.region); });
-  }, [shared, initialScene, index, bx, avas, producers, openItem]);
+  }, [shared, initialScene, index, bx, avas, priorat, producers, openItem]);
 
   useEffect(() => setVillageDetail(false), [selectedId]);
 
@@ -695,7 +728,7 @@ export function App() {
   const updateLegend=useCallback((value:VisibleLegend)=>setVisibleLegend(old=>JSON.stringify(old)===JSON.stringify(value)?old:value),[]);
   const legendRows=visibleLegendRows(visibleLegend,basemap,{slope:SLOPE_LEGEND,aspect:ASPECT_LEGEND});
   // a region shows in the switch once its data has loaded
-  const loaded: Record<RegionId, boolean> = { burgundy: !!index, bordeaux: !!bx, rhone: !!rh, champagne: !!cp.index, napa: !!avas, sonoma: !!avas, willamette: !!avas };
+  const loaded: Record<RegionId, boolean> = { ribera: true, burgundy: !!index, bordeaux: !!bx, rhone: !!rh, champagne: !!cp.index, napa: !!avas, sonoma: !!avas, willamette: !!avas, priorat:!!priorat };
   const switchable = REGION_LIST.filter((r) => loaded[r.id]);
 
   const captureScene = (): Scene => {
@@ -991,11 +1024,17 @@ export function App() {
         const coords = selectedParcel.geometry.type === "Polygon" ? selectedParcel.geometry.coordinates.flat() : selectedParcel.geometry.coordinates.flat(2);
         fly([Math.min(...coords.map(p=>p[0])), Math.min(...coords.map(p=>p[1])), Math.max(...coords.map(p=>p[0])), Math.max(...coords.map(p=>p[1]))]);
       }}/>}
+      {feat?.kind === "municipality" && (() => {
+        const [regionId,municipality]=JSON.parse(feat.id) as [RegionId,string];
+        return <RegionInfoPanel key={feat.id} config={REGIONS[regionId]} municipality={municipality} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>;
+      })()}
+      {feat?.kind === "region" && feat.id in REGIONS && <RegionInfoPanel config={REGIONS[feat.id as RegionId]} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>}
+      {feat?.kind === "priorat" && priorat?.entries.filter(e=>e.id===feat.id).map(e=><PrioratPanel wines={<PlaceWinesSection place={`priorat:${e.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} key={e.id} entry={e} data={priorat} onPick={id=>openFeature("priorat",id)} onZoom={()=>fly(e.bbox)} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>)}
       {feat?.kind === "ava" && avas?.entries.filter(e => e.id === feat.id).map(e =>
         <AVAPanel wines={<PlaceWinesSection place={`ava:${e.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} key={e.id} entry={e} entries={avas.entries} accessed={avas.accessed} onPick={id => openFeature("ava",id,true)}
           onZoom={() => fly(e.bbox)} collapsed={collapsed} onClose={clearExtra} onToggle={() => setCollapsed(c => !c)} />)}
 
-      {featPanel && feat.kind === "vineyard" && <USVineyardPanel wines={<PlaceWinesSection place={`vineyard:${feat.id}`} title={translate("이 밭의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} key={feat.id} id={feat.id} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)} onZoom={fly}/>}
+      {featPanel && feat.kind === "vineyard" && <USVineyardPanel onName={setExtraName} onPickProducer={pickProducer} onPickLocality={id=>openFeature("priorat",id)} wines={<PlaceWinesSection place={`vineyard:${feat.id}`} title={translate("이 밭의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} key={feat.id} id={feat.id} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)} onZoom={fly}/>}
       {featPanel && selectedRhone && (
         <RhonePanel places={rhPlaces.filter(p => p.parent === selectedRhone.id)} e={selectedRhone} collapsed={collapsed} onClose={clearExtra} onToggle={() => setCollapsed(c => !c)}
           parent={rhPlaces.find(e => e.id === selectedRhone.parent)} onPick={(id) => openFeature("rh",id,true)}

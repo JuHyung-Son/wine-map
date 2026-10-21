@@ -42,3 +42,15 @@ it('uses the approved Champagne colours in geography and legends, not Burgundy g
  for(const locale of ['ko','en'])expect(districtFeatures(locale).features.map(f=>f.properties?.color)).toEqual(districts.map(d=>d.color));
  expect(gradeColor.grand).toBe('#7a1631');
 });
+
+it('shows Burgundy default solid boundaries only from the 1 km overview scale',()=>{
+ const o:Overlays={origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};
+ for(const base of ['satellite','plan'] as const){
+  const style=compose({version:8,sources:{},layers:[]},base,o);
+  const line=style.layers.find(l=>l.id==='aoc-outline');
+  if(line?.type!=='line')throw Error('missing outline');
+  expect(line.minzoom).toBe(11.5);
+  expect(line.paint?.['line-dasharray']).toBeUndefined();
+  expect(style.layers.find(l=>l.id==='aoc-fill')?.minzoom).toBeUndefined();
+ }
+});
