@@ -659,8 +659,8 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
 }
 
 export function usgsStyle(base: Basemap): StyleSpecification {
- const service = base === "satellite" ? "USGSImageryOnly" : "USGSTopo";
- return {version:8, sources:{usgs:{type:"raster",tiles:[`https://basemap.nationalmap.gov/arcgis/rest/services/${service}/MapServer/tile/{z}/{y}/{x}`],tileSize:256,maxzoom:16,
+ const service = base === "satellite" ? "us-imagery" : "us-topo";
+ return {version:8, sources:{usgs:{type:"raster",tiles:[`/ign/maps/${service}/{z}/{x}/{y}`],tileSize:256,maxzoom:16,bounds:[-126,24,-66,50],
  attribution:'<a href="https://www.usgs.gov/the-national-map-data-delivery">USGS The National Map / USDA NAIP</a>'}},
  layers:[{id:"usgs-base",type:"raster",source:"usgs"}]};
 }

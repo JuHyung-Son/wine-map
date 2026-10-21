@@ -30,10 +30,9 @@ export function regionBoundaries(regions: RegionConfig[], enabled: boolean) {
 }
 
 export function spainBasemap(base:'satellite'|'plan') {
-  const endpoint=base==='satellite'?'pnoa-ma':'ign-base';
-  const layer=base==='satellite'?'OI.OrthoimageCoverage':'IGNBaseTodo';
+  const provider=base==='satellite'?'es-imagery':'es-plan';
   const sources:Record<string,SourceSpecification>={'spain-base':{type:'raster',tileSize:256,bounds:[-4.6,41.3,-2.9,42],maxzoom:19,
-    tiles:[`https://www.ign.es/wms-inspire/${endpoint}?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=${layer}&STYLES=&FORMAT=image/png&SRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=256&HEIGHT=256`],
+    tiles:[`/ign/maps/${provider}/{z}/{x}/{y}`],
     attribution:'<a href="https://www.ign.es/">© IGN España · PNOA</a>'}};
   const layers:LayerSpecification[]=[{id:'spain-base',type:'raster',source:'spain-base',...(base==='satellite'?{minzoom:10,paint:{'raster-opacity':DETAIL_OPACITY}}:{})}];
   return {sources,layers};
@@ -43,5 +42,5 @@ export function spainBasemap(base:'satellite'|'plan') {
 // imagery at high zoom too, so provider coverage gaps never reveal black canvas.
 export const DETAIL_OPACITY: import('maplibre-gl').ExpressionSpecification = ['interpolate',['linear'],['zoom'],10,0,12,1];
 export function overviewSatellite(): {sources:Record<string,SourceSpecification>;layers:LayerSpecification[]} {
- return {sources:{'world-imagery':{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community'}},layers:[{id:'world-imagery',type:'raster',source:'world-imagery'}]};
+ return {sources:{'world-imagery':{type:'raster',tiles:['/ign/maps/world/{z}/{x}/{y}'],tileSize:256,maxzoom:19,attribution:'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community'}},layers:[{id:'world-imagery',type:'raster',source:'world-imagery'}]};
 }

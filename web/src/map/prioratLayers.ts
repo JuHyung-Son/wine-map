@@ -39,6 +39,6 @@ export function prioratLayers(shown:boolean,selected:string[],base:'satellite'|'
 // Spatial background coverage, independent of the selected region. The user's
 // satellite/plan preference remains unchanged when panning across countries.
 export function prioratBasemap(base:'satellite'|'plan'):{sources:Record<string,SourceSpecification>;layers:LayerSpecification[]}{
- const layer=base==='satellite'?'orto':'topografic';
- return {sources:{'priorat-base':{type:'raster',tiles:[`https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=${layer}&STYLES=&FORMAT=image/png&SRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=256&HEIGHT=256`],tileSize:256,bounds:[0.15,40.4,3.4,42.9],maxzoom:18,attribution:'<a href="https://www.icgc.cat/ca/Geoinformacio-i-mapes/Servei-de-Mapa-Base">ICGC · CC BY 4.0</a>'}},layers:[{id:'priorat-base',type:'raster',source:'priorat-base'}]};
+ const provider=base==='satellite'?'cat-imagery':'cat-plan';
+ return {sources:{'priorat-base':{type:'raster',tiles:[`/ign/maps/${provider}/{z}/{x}/{y}`],tileSize:256,bounds:[0.15,40.4,3.4,42.9],maxzoom:18,attribution:'<a href="https://www.icgc.cat/ca/Geoinformacio-i-mapes/Servei-de-Mapa-Base">ICGC · CC BY 4.0</a>'}},layers:[{id:'priorat-base',type:'raster',source:'priorat-base'}]};
 }

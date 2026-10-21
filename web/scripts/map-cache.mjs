@@ -1,0 +1,26 @@
+// All imagery and terrain must use our origin, including Bordeaux's overview.
+import assert from 'node:assert/strict';
+import {launch} from './browser.mjs';
+const base=process.argv[2]??'http://127.0.0.1:8101';
+const browser=await launch();
+try {
+ const page=await browser.newPage({viewport:{width:1280,height:900}});
+ const external=[];
+ page.on('request',r=>{
+  if (/arcgisonline|nationalmap|geoserveis|ign\.es|data\.geopf/.test(new URL(r.url()).hostname)) external.push(r.url());
+ });
+ for(const [name,lon,lat] of [['bordeaux',-.58,44.85],['priorat',.775,41.195],['ribera',-3.8,41.65],['napa',-122.3,38.5]]){
+  await page.goto(base+'/?debug&lang=ko&view='+[lon,lat,12,0,0].join(','));
+  await page.waitForFunction(()=>!!window.__map,{},{timeout:120000});
+  await page.evaluate(([lon,lat])=>window.__map.jumpTo({center:[lon,lat],zoom:12}),[lon,lat]);
+  await page.waitForFunction(()=>window.__map.loaded()&&window.__map.areTilesLoaded(),{},{timeout:120000});
+  const center=await page.evaluate(()=>window.__map.getCenter().toArray());
+  assert.ok(Math.abs(center[0]-lon)<.001 && Math.abs(center[1]-lat)<.001,name+' wrong camera');
+  const sources=await page.evaluate(()=>window.__map.getStyle().sources);
+  assert.ok(sources['world-imagery'],name+' missing overview');
+  for(const s of Object.values(sources))for(const tile of s.tiles??[]) assert.ok(!/^https?:/.test(tile)||new URL(tile).origin===new URL(base).origin,name+': '+tile);
+  await page.screenshot({path:`../.tmp/shots/cache-${name}.png`});
+  console.log(name,'same-origin map sources verified');
+ }
+ assert.deepEqual(external,[]);
+}finally{await browser.close()}

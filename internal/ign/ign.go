@@ -31,6 +31,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 )
 
@@ -111,6 +112,7 @@ func New(dir string) *Proxy {
 
 // resource is one validated request.
 type resource struct {
+	host     string // fixed provider origin; empty uses the IGN origin
 	key      string // cache path, relative, built from validated parts only
 	upstream string // path and query on the upstream host
 	ctype    string
@@ -120,6 +122,7 @@ type resource struct {
 
 // Routes registers the relay under /ign/ on mux.
 func (p *Proxy) Routes(mux *http.ServeMux) {
+	mux.HandleFunc("GET /ign/maps/{provider}/{z}/{x}/{y}", p.externalTile)
 	mux.HandleFunc("GET /ign/wmts/{layer}/{z}/{x}/{y}", p.serve(p.wmts))
 	mux.HandleFunc("GET /ign/tms/PLAN.IGN/{z}/{x}/{y}", p.serve(p.tms))
 	mux.HandleFunc("GET /ign/styles/PLAN.IGN/{file...}", p.serve(p.style))
@@ -334,7 +337,11 @@ func (p *Proxy) fetchRetry(ctx context.Context, res resource) result {
 func (p *Proxy) fetchOnce(ctx context.Context, res resource) result {
 	p.sem <- struct{}{}
 	defer func() { <-p.sem }()
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, p.Upstream+res.upstream, nil)
+	host := p.Upstream
+	if res.host != "" {
+		host = res.host
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, host+res.upstream, nil)
 	if err != nil {
 		return result{err: err}
 	}
@@ -389,6 +396,12 @@ func (p *Proxy) read(key string) ([]byte, bool) {
 // write stores body atomically (temp file + rename).
 func (p *Proxy) write(key string, body []byte) {
 	if p.Dir == "" {
+		return
+	}
+	// Preserve existing tiles and reserve 10 GiB for releases, data and the OS.
+	var fs syscall.Statfs_t
+	if err := syscall.Statfs(p.Dir, &fs); err == nil && uint64(fs.Bavail)*uint64(fs.Bsize) < 10<<30 {
+		p.Logf("map cache: skipping write with less than 10 GiB free")
 		return
 	}
 	path := filepath.Join(p.Dir, filepath.FromSlash(key))

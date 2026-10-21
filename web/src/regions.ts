@@ -101,7 +101,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     pointLegendLayers:["priorat-paratge-outline","priorat-paratge-label","priorat-classified-fill","priorat-classified-outline"],
     pointLegend:{name:"원산지 5단계",title:"원산지 5단계",items:[["#d85548","DOQ 외곽·제외 구역"],["#eee3cd","파라헤 경계"],["#cf794c","Vinya Classificada"],["#8d2946","Gran Vinya Classificada"],["#f4c75e","도형 확인 필요"]],note:"상위 등급 경계는 2022년 명부와 대조한 참고 자료입니다."},
     appellationKind:"priorat",features:["priorat"],
-    elevation:{tiles:"https://geoserveis.icgc.cat/servei/catalunya/contextmaps-terreny-5m-rgb/wmts/{z}/{x}/{y}.png",bounds:[0.15,40.4,3.4,42.9],encoding:"mapbox",maxzoom:16,attribution:'<a href="https://www.icgc.cat/en/Tools-and-viewers/Viewers/ContextMaps">ICGC · terrain 5 m · CC BY 4.0</a>'},
+    elevation:{tiles:"/ign/maps/cat-terrain/{z}/{x}/{y}",bounds:[0.15,40.4,3.4,42.9],encoding:"mapbox",maxzoom:16,attribution:'<a href="https://www.icgc.cat/en/Tools-and-viewers/Viewers/ContextMaps">ICGC · terrain 5 m · CC BY 4.0</a>'},
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   champagne: {

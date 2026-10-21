@@ -18,7 +18,7 @@ it('provides geographically bounded plan and satellite without changing preferen
   const source=prioratBasemap(base).sources['priorat-base'];
   if(source.type!=='raster')throw Error('not raster');
   expect(source.bounds).toEqual([0.15,40.4,3.4,42.9]);
-  expect(source.tiles?.[0]).toContain(base==='plan'?'LAYERS=topografic':'LAYERS=orto');
+  expect(source.tiles?.[0]).toContain(base==='plan'?'/ign/maps/cat-plan/':'/ign/maps/cat-imagery/');
  }
 });
 it('round trips village shares and translates new UI',()=>{
@@ -27,13 +27,13 @@ it('round trips village shares and translates new UI',()=>{
  setLocale('en');expect(translate('프리오랏')).toBe('Priorat');expect(translate('와인 마을 구역')).toBe('Wine village areas');setLocale('ko');
 });
 
-it('preserves remote DEM placeholders, encoding, and source attribution',async()=>{
+it('preserves relayed DEM placeholders, encoding, and source attribution',async()=>{
  const {overlaySources,EMPTY_FC,EMPTY_PICK}=await import('./style');
  const {DEFAULT_LAYERS}=await import('./extraLayers');
  const sources=overlaySources({config:REGIONS.priorat,origin:'http://localhost',selected:null,terrain:true,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC});
  expect(sources.terrain).toMatchObject({type:'raster-dem',encoding:'mapbox',maxzoom:16,tileSize:512});
  if(sources.terrain.type!=='raster-dem')throw Error('DEM');
- expect(sources.terrain.tiles?.[0]).toContain('/{z}/{x}/{y}.png');
+ expect(sources.terrain.tiles?.[0]).toBe('http://localhost/ign/maps/cat-terrain/{z}/{x}/{y}');
  expect(sources.terrain.attribution).toContain('ICGC');
 });
 

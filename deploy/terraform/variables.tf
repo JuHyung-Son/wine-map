@@ -23,9 +23,9 @@ variable "instance_type" {
 }
 
 variable "root_volume_gb" {
-  description = "Root volume: OS + releases + pipeline data (~2.3 GB) + IGN tile cache."
+  description = "Root volume: OS + releases + pipeline data + shared map tile cache."
   type        = number
-  default     = 30
+  default     = 100
 }
 
 variable "availability_zone" {

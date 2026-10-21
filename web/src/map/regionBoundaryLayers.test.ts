@@ -11,7 +11,7 @@ describe('shared region boundaries',()=>{
  });
  it('uses Spanish coverage for both background choices',()=>{
   expect(spainBasemap('satellite').sources['spain-base']).toMatchObject({bounds:[-4.6,41.3,-2.9,42]});
-  expect(JSON.stringify(spainBasemap('plan'))).toContain('IGNBaseTodo');
+  expect(JSON.stringify(spainBasemap('plan'))).toContain('/ign/maps/es-plan/');
  });
 });
 
