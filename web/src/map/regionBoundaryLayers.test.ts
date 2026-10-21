@@ -18,6 +18,7 @@ describe('shared region boundaries',()=>{
 import {overviewSatellite,DETAIL_OPACITY} from './regionBoundaryLayers';
 it('keeps continuous global imagery below zoom-gated regional detail',()=>{
  expect(overviewSatellite().sources['world-imagery']).not.toHaveProperty('bounds');
+ expect(overviewSatellite().sources['world-imagery']).toMatchObject({type:'raster',maxzoom:11});
  expect(overviewSatellite().layers[0]).not.toHaveProperty('maxzoom');
  expect(spainBasemap('satellite').layers[0]).toMatchObject({minzoom:10,paint:{'raster-opacity':DETAIL_OPACITY}});
  expect(spainBasemap('plan').layers[0]).not.toHaveProperty('minzoom');

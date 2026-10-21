@@ -40,7 +40,9 @@ export function spainBasemap(base:'satellite'|'plan') {
 
 // One continuous overview beneath all regional imagery. Keep it beneath detailed
 // imagery at high zoom too, so provider coverage gaps never reveal black canvas.
+// Cap overview resolution: regional detail replaces it by z12, so fetching a
+// second high-resolution imagery set only doubles traffic underneath opaque tiles.
 export const DETAIL_OPACITY: import('maplibre-gl').ExpressionSpecification = ['interpolate',['linear'],['zoom'],10,0,12,1];
 export function overviewSatellite(): {sources:Record<string,SourceSpecification>;layers:LayerSpecification[]} {
- return {sources:{'world-imagery':{type:'raster',tiles:['/ign/maps/world/{z}/{x}/{y}'],tileSize:256,maxzoom:19,attribution:'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community'}},layers:[{id:'world-imagery',type:'raster',source:'world-imagery'}]};
+ return {sources:{'world-imagery':{type:'raster',tiles:['/ign/maps/world/{z}/{x}/{y}'],tileSize:256,maxzoom:11,attribution:'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community'}},layers:[{id:'world-imagery',type:'raster',source:'world-imagery'}]};
 }
