@@ -1,0 +1,935 @@
+{
+  "checked_at": "2026-10-23",
+  "before_file_sha256": {
+    "content/producers.json": "36c76c344245eafca4b52f501525ec6e0c4325fd97422436e70c36c999f3292c",
+    "content/origins.json": "1918f2499dc1a0370d76cf82b79bc76801acb3b64cb9a5db547b5bf6f3dd5734",
+    "content/us-vineyards.json": "5019d33de6a77f1480a8f341d96a00e384294e2ba8549ab35af6479a9166bc82",
+    "content/us-vineyard-geography.geojson": "fbd84a5cccb4b595be2ba3a6b75d0064a543325cef5e4a41eea57b3dba2237f9"
+  },
+  "before_records": {
+    "producers": {
+      "it-chianti-catalog-giacomo-grassi": {
+        "id": "it-chianti-catalog-giacomo-grassi",
+        "name": "Giacomo Grassi",
+        "region": "chianti-classico",
+        "kind": "winery",
+        "village": "",
+        "site": "https://www.giacomograssi.it",
+        "sources": [
+          "https://www.chianticlassico.com/wp-content/uploads/2026/02/Chianti-Classico-Collection-2026-catalogo-web-1.pdf#page=64"
+        ],
+        "source_type": "official",
+        "accessed": "2026-10-22",
+        "lonlat": null,
+        "wines": [
+          {
+            "id": "it-wine-giacomo-grassi-igt-toscana-bianco-canto-delle-sabbie",
+            "name": "IGT Toscana Bianco Canto delle Sabbie",
+            "colour": "blanc",
+            "source_url": "https://www.chianticlassico.com/wp-content/uploads/2026/02/Chianti-Classico-Collection-2026-catalogo-web-1.pdf#page=64",
+            "source_type": "official",
+            "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+            "appellation": "origin:toscana"
+          },
+          {
+            "id": "it-wine-giacomo-grassi-chianti-classico-rolando-2009",
+            "name": "Chianti Classico Rolando 2009",
+            "colour": "unknown",
+            "source_url": "https://www.chianticlassico.com/wp-content/uploads/2026/02/Chianti-Classico-Collection-2026-catalogo-web-1.pdf#page=64",
+            "source_type": "official",
+            "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+            "appellation": "origin:chianti-classico"
+          },
+          {
+            "id": "it-wine-giacomo-grassi-chianti-classico-riserva-rolando-2009",
+            "name": "Chianti Classico Riserva Rolando 2009",
+            "colour": "unknown",
+            "source_url": "https://www.chianticlassico.com/wp-content/uploads/2026/02/Chianti-Classico-Collection-2026-catalogo-web-1.pdf#page=64",
+            "source_type": "official",
+            "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+            "appellation": "origin:chianti-classico",
+            "wine_terms": [
+              "Riserva"
+            ]
+          }
+        ]
+      }
+    },
+    "vineyards": {
+      "named-it-vineyard-felsina-quercione": {
+        "id": "named-it-vineyard-felsina-quercione",
+        "name": "Quercione",
+        "region": "chianti-classico",
+        "source": "official",
+        "source_url": "https://felsinawines.com/materia-prima/",
+        "accessed": "2026-10-22",
+        "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+        "geometry_ids": [],
+        "producer": "Fèlsina",
+        "producer_id": "it-chianti-felsina"
+      },
+      "named-it-vineyard-felsina-quadri": {
+        "id": "named-it-vineyard-felsina-quadri",
+        "name": "Quadri",
+        "region": "chianti-classico",
+        "source": "official",
+        "source_url": "https://felsinawines.com/materia-prima/",
+        "accessed": "2026-10-22",
+        "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+        "geometry_ids": [],
+        "producer": "Fèlsina",
+        "producer_id": "it-chianti-felsina"
+      }
+    },
+    "origins": {
+      "etna": {
+        "id": "etna",
+        "country": "IT",
+        "region_id": "etna",
+        "name": "Etna",
+        "designation": "DOC",
+        "geography": {
+          "term": "Contrada",
+          "description": "Contrada는 규정에 명시된 추가 지리 명칭입니다. 화산의 사면, 행정 마을, 개별 밭과 같은 단위로 취급하지 않습니다."
+        },
+        "wine": {
+          "terms": [
+            "Rosso Riserva",
+            "Bianco Superiore"
+          ],
+          "description": "Etna의 Riserva는 Rosso에, Superiore는 Bianco에 적용됩니다. Bianco Superiore는 Milo의 지정 생산 구역과도 연결되므로 단순 숙성 표기로만 설명하지 않습니다."
+        },
+        "sources": [
+          {
+            "name": "Consorzio · Etna",
+            "url": "https://thewinesofetna.com/wp-content/uploads/2023/03/DOC_ETNA___Disciplinare_28_02_23.pdf",
+            "type": "official",
+            "accessed": "2026-10-22"
+          }
+        ],
+        "units_status": "complete",
+        "boundary": null
+      }
+    }
+  },
+  "added_geography_ids": [
+    "registered-it-vineyard-felsina-quercione",
+    "registered-it-vineyard-felsina-quadri"
+  ],
+  "producer_candidates": [
+    {
+      "id": "it-chianti-az-colombaio",
+      "name": "Az. Colombaio",
+      "accessed": "2026-10-23",
+      "status": "conflict",
+      "lonlat": null,
+      "coord_src": "",
+      "coord_evidence": "",
+      "source_url": "https://www.chianticlassico.com/aziende/az-colombaio/",
+      "coordinate_kind": null,
+      "identity_evidence": "협회 Az.Colombaio 페이지가 여전히 이름만 제공. Google Fattoria Il Colombaio를 반환하지만 기존 ID와 동일 사업체라는 새 근거 없음. Colombaio di Cencio라는 별도 기존 업체도 있어 이름만으로 병합 불가.",
+      "research_paths": [
+        {
+          "url": "https://www.chianticlassico.com/aziende/az-colombaio/",
+          "final_url": "https://www.chianticlassico.com/aziende/az-colombaio/",
+          "status": 200,
+          "raw": "87f3e3e26a49164843ff.html.gz",
+          "sha256": "87f3e3e26a49164843ff546ab591acb8c8fe2848f9531c90a04c7bafd71ace75"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Az.+Colombaio+winery+Chianti+Italy&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sAz.+Colombaio+winery+Chianti+Italy",
+          "status": 200,
+          "raw": "f7d5a31d808ab50649be.html.gz",
+          "sha256": "f7d5a31d808ab50649be4e864f42449f96f38edcc016609be484f27f35fe1563"
+        }
+      ],
+      "observed_place_candidates": [
+        {
+          "url": "https://maps.google.com/maps?q=Az.+Colombaio+winery+Chianti+Italy&output=embed",
+          "tuples": [
+            [
+              "0x132a2ebc327917d1:0x8074ebd416c9ecb5",
+              "Fattoria Il Colombaio, Str. di Serfignano, 3, 53035 Monteriggioni SI, Italy",
+              "43.394364",
+              "11.2011918"
+            ]
+          ]
+        }
+      ],
+      "limitations": "확정 좌표 외에는 지도에 표시하지 않음. 밭·시설·주소점·화면중심을 구별. Google 공개 열람은 오픈라이선스를 의미하지 않음."
+    },
+    {
+      "id": "it-chianti-baciateme",
+      "name": "Baciateme",
+      "accessed": "2026-10-23",
+      "status": "unresolved",
+      "lonlat": null,
+      "coord_src": "",
+      "coord_evidence": "",
+      "source_url": "https://www.chianticlassico.com/aziende/baciateme/",
+      "coordinate_kind": null,
+      "identity_evidence": "공식 사이트·contatti 재조회: 법인주소 Piazza Zannoni7와 Montefiridolfi 밭 설명만. Google 정확 업체 조회 및 OSM 결과 없음. 마을/밭/법인주소를 winery로 추정하지 않음.",
+      "research_paths": [
+        {
+          "url": "https://www.baciateme.it",
+          "final_url": "https://baciateme.it/",
+          "status": 200,
+          "raw": "f5d1d6be254313fbc73c.html.gz",
+          "sha256": "f5d1d6be254313fbc73ca6a8bff68321439d61d4fb8940dba8d41e3b89c39038"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Baciateme+winery+Chianti+Italy&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sBaciateme+winery+Chianti+Italy",
+          "status": 200,
+          "raw": "befb1bef59dcee2c8cf6.html.gz",
+          "sha256": "befb1bef59dcee2c8cf6df7dee9d04d7e21124fa913ee7d284df915aa2ebb94a"
+        },
+        {
+          "url": "https://baciateme.it/contatti/",
+          "final_url": "https://baciateme.it/contatti/",
+          "status": 200,
+          "raw": "cdcdde95177836f93aa8.html.gz",
+          "sha256": "cdcdde95177836f93aa8a1fcc8f852643350dce0a4c4f31b71eedb3f3b47ab6e"
+        }
+      ],
+      "observed_place_candidates": [],
+      "limitations": "확정 좌표 외에는 지도에 표시하지 않음. 밭·시설·주소점·화면중심을 구별. Google 공개 열람은 오픈라이선스를 의미하지 않음."
+    },
+    {
+      "id": "it-chianti-capraia",
+      "name": "Capraia",
+      "accessed": "2026-10-23",
+      "status": "conflict",
+      "lonlat": null,
+      "coord_src": "",
+      "coord_evidence": "",
+      "source_url": "https://www.chianticlassico.com/aziende/capraia/",
+      "coordinate_kind": null,
+      "identity_evidence": "Google Tenuta di Capraia Castellina 점은 있으나 현재 공식 Tenute Calì 페이지는 Capraia 별도 estate 없이 상품선택을 안내. 협회 주소는 Castagnoli 그룹본사. 현행 cellar/역사적 tenuta/그룹 사무소의 의미가 해소되지 않음.",
+      "research_paths": [
+        {
+          "url": "https://www.roccadicastagnoli.com",
+          "final_url": "https://www.roccadicastagnoli.com",
+          "status": 200,
+          "raw": "32e25ee4232dff5743d0.html.gz",
+          "sha256": "32e25ee4232dff5743d0d1571795979dad9132c261bae3b600e6e3e1d54c07ed"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Capraia+winery+Chianti+Italy&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sCapraia+winery+Chianti+Italy",
+          "status": 200,
+          "raw": "0e82cb67148000eab7ab.html.gz",
+          "sha256": "0e82cb67148000eab7abf824fb74bf666c8542d06c9d3aaf9ce4ee7825bbb877"
+        }
+      ],
+      "observed_place_candidates": [
+        {
+          "url": "https://maps.google.com/maps?q=Capraia+winery+Chianti+Italy&output=embed",
+          "tuples": [
+            [
+              "0x132a315c161ec927:0xedc94a96ccc38811",
+              "Tenuta di Capraia, Unnamed Road,, 53011 Castellina in Chianti SI, Italy",
+              "43.4496202",
+              "11.245722"
+            ]
+          ]
+        }
+      ],
+      "limitations": "확정 좌표 외에는 지도에 표시하지 않음. 밭·시설·주소점·화면중심을 구별. Google 공개 열람은 오픈라이선스를 의미하지 않음."
+    },
+    {
+      "id": "it-chianti-castello-di-lucignano",
+      "name": "Castello di Lucignano",
+      "accessed": "2026-10-23",
+      "status": "unresolved",
+      "lonlat": null,
+      "coord_src": "",
+      "coord_evidence": "",
+      "source_url": "https://www.chianticlassico.com/aziende/castello-di-lucignano/",
+      "coordinate_kind": null,
+      "identity_evidence": "공식 HTTP b_dove_siamo 접근 재성공해 Lucignano 마을 진입 안내 확인. OSM은 성 건물. Google는 Lucignano Arezzo의 Castello Calcione라는 다른 대상을 반환하여 기각. 기존 공식신설셀러 원문을 고려하면 성/마을중심을 winery로 대체 불가.",
+      "research_paths": [
+        {
+          "url": "https://www.chianticlassico.com/aziende/castello-di-lucignano/",
+          "final_url": "https://www.chianticlassico.com/aziende/castello-di-lucignano/",
+          "status": 200,
+          "raw": "997f9b688b3cfaa7e917.html.gz",
+          "sha256": "997f9b688b3cfaa7e91797d6accd045fdab3e4d2823099ce717eb2076bb211d6"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Castello+di+Lucignano+winery+Chianti+Italy&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sCastello+di+Lucignano+winery+Chianti+Italy",
+          "status": 200,
+          "raw": "eebf2304eeb0e2b92d7f.html.gz",
+          "sha256": "eebf2304eeb0e2b92d7fd4d665d52dbf02241f0e3ec04f1fbae799ced29c3116"
+        },
+        {
+          "url": "http://www.castellodilucignano.com/azienda/b_dove_siamo.htm",
+          "final_url": "http://www.castellodilucignano.com/azienda/b_dove_siamo.htm",
+          "status": 200,
+          "raw": "6231cb4b9bc6041e3eb8.html.gz",
+          "sha256": "6231cb4b9bc6041e3eb87da4cabba24a0727ef46f5d669843f916ab575bba194"
+        }
+      ],
+      "observed_place_candidates": [
+        {
+          "url": "https://maps.google.com/maps?q=Castello+di+Lucignano+winery+Chianti+Italy&output=embed",
+          "tuples": [
+            [
+              "0x132bdd9640955939:0xce9f61b7921c1f55",
+              "Castle of Calcione, Strada Provinciale del Calcione, 101, 52046 Lucignano AR, Italy",
+              "43.2934871",
+              "11.6855111"
+            ]
+          ]
+        }
+      ],
+      "limitations": "확정 좌표 외에는 지도에 표시하지 않음. 밭·시설·주소점·화면중심을 구별. Google 공개 열람은 오픈라이선스를 의미하지 않음."
+    },
+    {
+      "id": "it-chianti-cennatoio-inter-vineas",
+      "name": "Cennatoio Inter Vineas",
+      "accessed": "2026-10-23",
+      "status": "unresolved",
+      "lonlat": null,
+      "coord_src": "",
+      "coord_evidence": "",
+      "source_url": "https://www.chianticlassico.com/aziende/cennatoio-inter-vineas/",
+      "coordinate_kind": null,
+      "identity_evidence": "공식 새 emilianoalessi.it 홈페이지/contatti 직접조회403. 웹열람 공식contact는 Calenzano의 회사·상점과 Panzano 농장을 명확히 분리. Google Alessi Firenze Calenzano 반환은 농장점이 아니므로 기각. 협회 주소 및 방향점 독립 실체 확인 부족.",
+      "research_paths": [
+        {
+          "url": "https://www.chianticlassico.com/aziende/cennatoio-inter-vineas/",
+          "final_url": "https://www.chianticlassico.com/aziende/cennatoio-inter-vineas/",
+          "status": 200,
+          "raw": "8fdd9a2fae5b30ac232b.html.gz",
+          "sha256": "8fdd9a2fae5b30ac232bd4f6781205b26eb124c5bb9930b346d419ddf08870ee"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Cennatoio+Inter+Vineas+winery+Chianti+Italy&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sCennatoio+Inter+Vineas+winery+Chianti+Italy",
+          "status": 200,
+          "raw": "4916d222b963ff8a0749.html.gz",
+          "sha256": "4916d222b963ff8a0749802640d24dcc2254546291a8ab1e88450d393aafe813"
+        },
+        {
+          "url": "https://www.beverfood.com/cantina/cennatoio",
+          "final_url": "https://www.beverfood.com/cantina/cennatoio",
+          "status": 200,
+          "raw": "a617a6b4ff6237c6d0a3.html.gz",
+          "sha256": "a617a6b4ff6237c6d0a342da6d9687c0563b070c039dc72f932b45cfb37a6862"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Emiliano+Alessi+Cennatoio+Panzano&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sEmiliano+Alessi+Cennatoio+Panzano",
+          "status": 200,
+          "raw": "963f695bf871e74b6078.html.gz",
+          "sha256": "963f695bf871e74b6078c06fb75680213fc465834f48d664fd412b7a9b99c80e"
+        },
+        {
+          "url": "https://emilianoalessi.it/",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://emilianoalessi.it/contatti/",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://www.winetourism.com/winery/cennatoio/",
+          "error": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://www.winetourism.com/it/azienda-vinicola/cennatoio/",
+          "error": "<urlopen error timed out>"
+        }
+      ],
+      "observed_place_candidates": [
+        {
+          "url": "https://maps.google.com/maps?q=Emiliano+Alessi+Cennatoio+Panzano&output=embed",
+          "tuples": [
+            [
+              "0x132a57de8c5a84d3:0xc5a036c4220172b7",
+              "Alessi Firenze S.r.l, Via Dante Alighieri, 72, 50041 Calenzano FI, Italy",
+              "43.8463702",
+              "11.1795214"
+            ]
+          ]
+        }
+      ],
+      "limitations": "확정 좌표 외에는 지도에 표시하지 않음. 밭·시설·주소점·화면중심을 구별. Google 공개 열람은 오픈라이선스를 의미하지 않음."
+    },
+    {
+      "id": "it-chianti-lacero",
+      "name": "L’Acero",
+      "accessed": "2026-10-23",
+      "status": "unresolved",
+      "lonlat": null,
+      "coord_src": "",
+      "coord_evidence": "",
+      "source_url": "https://www.chianticlassico.com/aziende/lacero/",
+      "coordinate_kind": null,
+      "identity_evidence": "공식 홈페이지와 recapiti는 Via Roma11 Radda. Google L’Acero Winery Calleno는 확인되나 같은 사업체라는 연결 출처/현행 cellar주소가 없음. 전화결합 재검색에도 이름만 같은 결과로 동일성 확정 못함.",
+      "research_paths": [
+        {
+          "url": "https://www.lacerowine.it",
+          "final_url": "https://lacerowine.it/",
+          "status": 200,
+          "raw": "66ee312ff503534fe020.html.gz",
+          "sha256": "66ee312ff503534fe020d3c9df4da5d23fd522d221d2ab18de4c74b69fa9dc23"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=L%E2%80%99Acero+winery+Chianti+Italy&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sL%E2%80%99Acero+winery+Chianti+Italy",
+          "status": 200,
+          "raw": "18c4f16d2cc26a62bc2e.html.gz",
+          "sha256": "18c4f16d2cc26a62bc2e706835db8d66c6b889cb3a397930bb1e50c50bd3fa19"
+        },
+        {
+          "url": "https://lacerowine.it/recapiti/",
+          "final_url": "https://lacerowine.it/recapiti/",
+          "status": 200,
+          "raw": "054c2549c861e82655e7.html.gz",
+          "sha256": "054c2549c861e82655e79833e2c1636ddd86472667c2313a919971ccbd831b44"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=L+Acero+Winery+0577+738242&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sL+Acero+Winery+0577+738242",
+          "status": 200,
+          "raw": "ca5c4b33a64610775801.html.gz",
+          "sha256": "ca5c4b33a6461077580103df51215efb7dad0c8545862ba238fc7689b18e1d58"
+        },
+        {
+          "url": "https://www.google.com/maps?cid=16518183118399951563",
+          "final_url": "https://www.google.com/maps?cid=16518183118399951563",
+          "status": 200,
+          "raw": "5b672a3f72881731e5d5.html.gz",
+          "sha256": "5b672a3f72881731e5d52b8e59a8ce95fd8b69e45a51afd3591195319180cc45"
+        }
+      ],
+      "observed_place_candidates": [
+        {
+          "url": "https://maps.google.com/maps?q=L%E2%80%99Acero+winery+Chianti+Italy&output=embed",
+          "tuples": [
+            [
+              "0x132bd30063342f89:0xe63e32bbd26093cb",
+              "L'Acero Winery, Calleno, 53019 Castelnuovo Berardenga SI, Italy",
+              "43.3583611",
+              "11.4298056"
+            ]
+          ]
+        },
+        {
+          "url": "https://maps.google.com/maps?q=L+Acero+Winery+0577+738242&output=embed",
+          "tuples": [
+            [
+              "0x132bd30063342f89:0xe63e32bbd26093cb",
+              "L'Acero Winery, Calleno, 53019 Castelnuovo Berardenga SI, Italy",
+              "43.3583611",
+              "11.4298056"
+            ]
+          ]
+        }
+      ],
+      "limitations": "확정 좌표 외에는 지도에 표시하지 않음. 밭·시설·주소점·화면중심을 구별. Google 공개 열람은 오픈라이선스를 의미하지 않음."
+    },
+    {
+      "id": "it-chianti-maurizio-alongi",
+      "name": "Maurizio Alongi",
+      "accessed": "2026-10-23",
+      "status": "unresolved",
+      "lonlat": null,
+      "coord_src": "",
+      "coord_evidence": "",
+      "source_url": "https://www.chianticlassico.com/aziende/maurizio-alongi/",
+      "coordinate_kind": null,
+      "identity_evidence": "공식 La Casetta30 Gaiole 주소 확인. 독립판매처 iframe도 해당 주소 검색이며 실측 위치 아님. Google는 Gaiole 마을중심을 반환하고 OSM 업체없음. 구자료 Monti di Sotto25와 현주소도 달라 임의 지오코딩 금지.",
+      "research_paths": [
+        {
+          "url": "https://www.maurizioalongi.it",
+          "final_url": "https://www.maurizioalongi.it",
+          "status": 200,
+          "raw": "935933160f48dd9c61e5.html.gz",
+          "sha256": "935933160f48dd9c61e53e7d8ead4d40de553d77a31c3e55092360b936305bf9"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Maurizio+Alongi+winery+Chianti+Italy&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sMaurizio+Alongi+winery+Chianti+Italy",
+          "status": 200,
+          "raw": "0cbb7c901a8d00bb46dc.html.gz",
+          "sha256": "0cbb7c901a8d00bb46dca28010da3b4a1d38a2c28fd2d9a937c52a57f128b328"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Maurizio+Alongi+La+Casetta+30+Gaiole&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sMaurizio+Alongi+La+Casetta+30+Gaiole",
+          "status": 200,
+          "raw": "2dba1a283ed9676bc340.html.gz",
+          "sha256": "2dba1a283ed9676bc340f6dbf50447e0a41c204f3e261bbb8fee64e67ba8ecf5"
+        },
+        {
+          "url": "https://www.divinegolositatoscane.it/it/cantina/170-maurizio-alongi",
+          "final_url": "https://www.divinegolositatoscane.it/it/cantina/170-maurizio-alongi",
+          "status": 200,
+          "raw": "6f7d7d49b2474a7c29ad.html.gz",
+          "sha256": "6f7d7d49b2474a7c29ad0624931c2c4b2495e063f9a03fc4c87c186f58aa2994"
+        }
+      ],
+      "observed_place_candidates": [
+        {
+          "url": "https://maps.google.com/maps?q=Maurizio+Alongi+La+Casetta+30+Gaiole&output=embed",
+          "tuples": [
+            [
+              "0x132bc96027659b4b:0x4d19fe0d315dcfb2",
+              "53013 Gaiole in Chianti, Province of Siena, Italy",
+              "43.4674997",
+              "11.4342716"
+            ]
+          ]
+        }
+      ],
+      "limitations": "확정 좌표 외에는 지도에 표시하지 않음. 밭·시설·주소점·화면중심을 구별. Google 공개 열람은 오픈라이선스를 의미하지 않음."
+    },
+    {
+      "id": "it-chianti-poggio-niccolini",
+      "name": "Poggio Niccolini",
+      "accessed": "2026-10-23",
+      "status": "conflict",
+      "lonlat": null,
+      "coord_src": "",
+      "coord_evidence": "",
+      "source_url": "https://www.chianticlassico.com/aziende/poggio-niccolini/",
+      "coordinate_kind": null,
+      "identity_evidence": "새 공식 San Casciano 생산자협회가 Capaccioli–Poggio Niccolini/Via di Campoli140/3381500973을 확인. 협회 명시 주소점 [11.235133,43.605711]과 Google 동일이름·동일주소 업체점 [11.2284415,43.6032481]이 약600m 상이. 본점과 영업시설인지 미해소. 두 대안을 보존하며 자동적용 보류.",
+      "research_paths": [
+        {
+          "url": "https://www.chianticlassico.com/aziende/poggio-niccolini/",
+          "final_url": "https://www.chianticlassico.com/aziende/poggio-niccolini/",
+          "status": 200,
+          "raw": "4d22f747c8919e6b8526.html.gz",
+          "sha256": "4d22f747c8919e6b8526a875183d111a516b93226b2ed3520d516c2b31ad46c9"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Poggio+Niccolini+winery+Chianti+Italy&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sPoggio+Niccolini+winery+Chianti+Italy",
+          "status": 200,
+          "raw": "862b2277fc6d9da25f68.html.gz",
+          "sha256": "862b2277fc6d9da25f68a51eabebece9946a36b4f4cadaa1dbdaa53eb7c93f95"
+        },
+        {
+          "url": "https://sancascianoclassico.wine/directory/listing/capaccioli-poggio-niccolini",
+          "final_url": "https://sancascianoclassico.wine/directory/listing/capaccioli-poggio-niccolini",
+          "status": 200,
+          "raw": "1b3f80f1b6f8f46d4904.html.gz",
+          "sha256": "1b3f80f1b6f8f46d4904b7a7ad13d7023b4a932308af051cfa8ecd295e692812"
+        },
+        {
+          "url": "https://www.doppiag.wine/it/catalogo-articoli/capaccioli-poggio-niccolini",
+          "final_url": "https://www.doppiag.wine/it/catalogo-articoli/capaccioli-poggio-niccolini",
+          "status": 200,
+          "raw": "72ffe24e15e8b446e7a0.html.gz",
+          "sha256": "72ffe24e15e8b446e7a0e7cd318eb169a6a7c989c0a342fad6a70084b34bb00b"
+        }
+      ],
+      "observed_place_candidates": [
+        {
+          "url": "https://maps.google.com/maps?q=Poggio+Niccolini+winery+Chianti+Italy&output=embed",
+          "tuples": [
+            [
+              "0x132a4986bc77080d:0x4bc0f299541ed625",
+              "Capaccioli - Poggio Niccolini, Via Campoli, 140, 50026 San Casciano in Val di Pesa FI, Italy",
+              "43.60324809999999",
+              "11.2284415"
+            ]
+          ]
+        }
+      ],
+      "limitations": "확정 좌표 외에는 지도에 표시하지 않음. 밭·시설·주소점·화면중심을 구별. Google 공개 열람은 오픈라이선스를 의미하지 않음.",
+      "explicit_official_candidate": {
+        "lonlat": [
+          11.235133,
+          43.605711
+        ],
+        "source_url": "https://sancascianoclassico.wine/directory/listing/capaccioli-poggio-niccolini",
+        "coordinate_kind": "association_contact_map_marker"
+      }
+    },
+    {
+      "id": "it-chianti-catalog-giacomo-grassi",
+      "name": "Giacomo Grassi",
+      "accessed": "2026-10-23",
+      "status": "verified",
+      "lonlat": [
+        11.3815581,
+        43.6029227
+      ],
+      "coord_src": "google-maps",
+      "coord_evidence": "https://maps.google.com/maps?q=Localit%C3%A0%20Dudda%2C%2033%2C%2050022%20Case%20di%20Dudda%20%28FI%29&t=m&z=8&output=embed&iwloc=near",
+      "source_url": "https://www.giacomograssi.it/contatti/",
+      "coordinate_kind": "official_contact_address_point",
+      "identity_evidence": "공식 contact에 직접 삽입된 iframe의 실제 주소 place tuple: Località Dudda33. 공식 현재 homepage와 Greve생산자협회가 운영주소·이메일·전화 동일성을 지지. Google 이름검색은 멀리 떨어진 다른 점을 반환해 기각.",
+      "research_paths": [
+        {
+          "url": "https://www.giacomograssi.it",
+          "final_url": "https://www.giacomograssi.it",
+          "status": 200,
+          "raw": "913e1e26fab34ac8c3fe.html.gz",
+          "sha256": "913e1e26fab34ac8c3fefe55dc2620c600f226d38a79014e0159b03be6cfed55"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Giacomo+Grassi+winery+Chianti+Italy&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sGiacomo+Grassi+winery+Chianti+Italy",
+          "status": 200,
+          "raw": "e6370ceee84bb387a289.html.gz",
+          "sha256": "e6370ceee84bb387a289048a72ba4d00c9eddeb9f2f1f776066e3ba7dd79d30c"
+        },
+        {
+          "url": "https://www.viticoltorigreveinchianti.com/viticoltori/azienda-agricola-giacomo-grassi/",
+          "final_url": "https://www.viticoltorigreveinchianti.com/viticoltori/azienda-agricola-giacomo-grassi/",
+          "status": 200,
+          "raw": "4d084f123babfdf328b0.html.gz",
+          "sha256": "4d084f123babfdf328b0ae8bdfb891ad0eb279e916cc028d7a0d467aae4879b4"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Azienda+Agricola+Giacomo+Grassi+Dudda+33+Greve&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sAzienda+Agricola+Giacomo+Grassi+Dudda+33+Greve",
+          "status": 200,
+          "raw": "676510a77bbf73de11cf.html.gz",
+          "sha256": "676510a77bbf73de11cfd9f47911fcabd265e65a177c0daeb8f49daa98834127"
+        },
+        {
+          "url": "https://www.sviluppohoreca.it/listing/giacomo-grassi/",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "url": "https://www.giacomograssi.it/contatti/",
+          "final_url": "https://www.giacomograssi.it/contatti/",
+          "status": 200,
+          "raw": "943456449251b3022ab1.html.gz",
+          "sha256": "943456449251b3022ab1b95301276ea18e6cd142bde4ba94c3508900861fd0cb"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Localit%C3%A0%20Dudda%2C%2033%2C%2050022%20Case%20di%20Dudda%20%28FI%29&t=m&z=8&output=embed&iwloc=near",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m4!2m1!1sLocalit%C3%A0+Dudda,+33,+50022+Case+di+Dudda!5e0!6i8",
+          "status": 200,
+          "raw": "b5ac7183e91524247588.html.gz",
+          "sha256": "b5ac7183e915242475887d8df51f046c4a93a92be5e640e3b706e82a397966b0"
+        }
+      ],
+      "observed_place_candidates": [
+        {
+          "url": "https://maps.google.com/maps?q=Giacomo+Grassi+winery+Chianti+Italy&output=embed",
+          "tuples": [
+            [
+              "0x132bb4820d93f33d:0xa89baaae20fadf6b",
+              "Az. Agr. Giacomo Grassi",
+              "43.5212183",
+              "11.0720559"
+            ]
+          ]
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Azienda+Agricola+Giacomo+Grassi+Dudda+33+Greve&output=embed",
+          "tuples": [
+            [
+              "0x132bb4820d93f33d:0xa89baaae20fadf6b",
+              "Az. Agr. Giacomo Grassi",
+              "43.5212183",
+              "11.0720559"
+            ]
+          ]
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Localit%C3%A0%20Dudda%2C%2033%2C%2050022%20Case%20di%20Dudda%20%28FI%29&t=m&z=8&output=embed&iwloc=near",
+          "tuples": [
+            [
+              "0x132bb4820d7a3d27:0xfc3db19610033a5a",
+              "Località Dudda, 33, 50022 Case di Dudda FI, Italy",
+              "43.6029227",
+              "11.3815581"
+            ]
+          ]
+        }
+      ],
+      "limitations": "확정 좌표 외에는 지도에 표시하지 않음. 밭·시설·주소점·화면중심을 구별. Google 공개 열람은 오픈라이선스를 의미하지 않음.",
+      "place_identity": "0x132bb4820d7a3d27:0xfc3db19610033a5a",
+      "place_label": "Località Dudda, 33, 50022 Case di Dudda FI, Italy",
+      "raw_evidence": [
+        "943456449251b3022ab1.html.gz",
+        "b5ac7183e91524247588.html.gz"
+      ]
+    },
+    {
+      "id": "it-chianti-catalog-innesto-sofia-ricasoli-ricasoli-distribuzione",
+      "name": "Innesto - Sofia Ricasoli (Ricasoli Distribuzione)",
+      "accessed": "2026-10-23",
+      "status": "unresolved",
+      "lonlat": null,
+      "coord_src": "",
+      "coord_evidence": "",
+      "source_url": "https://www.chianticlassico.com/wp-content/uploads/2026/02/Chianti-Classico-Collection-2026-catalogo-web-1.pdf#page=68",
+      "coordinate_kind": null,
+      "identity_evidence": "공식 홈페이지가 연결한 Google Drive 8쪽 소개PDF 실제 확보. 4쪽 Santa Lucia in Monti in Chianti의 vineyards를 명시하나 cellar/방문시설 주소·점은 없음. 가족 Ricasoli/Brolio 위치를 임의 대입하지 않음.",
+      "research_paths": [
+        {
+          "url": "https://www.innestowines.com",
+          "final_url": "https://drive.google.com/file/d/1bHvggQ5vfegdQVZNm2c6j0VqkVb6eBAf/preview",
+          "status": 200,
+          "raw": "056eb7ec3b52fa8ab1a5.html.gz",
+          "sha256": "056eb7ec3b52fa8ab1a590018cce26b27f45257977f47eaafc293559e86fc7bb"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Innesto+-+Sofia+Ricasoli+%28Ricasoli+Distribuzione%29+winery+Chianti+Italy&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sInnesto+-+Sofia+Ricasoli+winery+Chianti+Italy",
+          "status": 200,
+          "raw": "a6d3d893153c8010a008.html.gz",
+          "sha256": "a6d3d893153c8010a008a8f66dcf1175464290cc33b81bce723cf7806b0a88e5"
+        }
+      ],
+      "observed_place_candidates": [],
+      "limitations": "확정 좌표 외에는 지도에 표시하지 않음. 밭·시설·주소점·화면중심을 구별. Google 공개 열람은 오픈라이선스를 의미하지 않음.",
+      "pdf_evidence": {
+        "url": "https://drive.google.com/uc?export=download&id=1bHvggQ5vfegdQVZNm2c6j0VqkVb6eBAf",
+        "raw": "innesto-official-presentation.pdf",
+        "pages": [
+          2,
+          4,
+          8
+        ],
+        "text": "innesto-presentation-text.json"
+      }
+    },
+    {
+      "id": "it-chianti-catalog-jurij-fiore-figlie",
+      "name": "Jurij Fiore & Figlie",
+      "accessed": "2026-10-23",
+      "status": "unresolved",
+      "lonlat": null,
+      "coord_src": "",
+      "coord_evidence": "",
+      "source_url": "https://www.chianticlassico.com/wp-content/uploads/2026/02/Chianti-Classico-Collection-2026-catalogo-web-1.pdf#page=70",
+      "coordinate_kind": null,
+      "identity_evidence": "공식 jurijfiore.com DNS 실패. 수입사 원문이 Lamole 마을 교회 아래 셀러 사용을 명시하고 별도2026기사도 parish cellar라고 확인. Google Via Lamole1 주소점은 법인주소 후보일뿐 cellar 아님. 교회건물점/입구를 cellar로 직접확정할 공공GIS 또는 소유자 위치근거 미확보.",
+      "research_paths": [
+        {
+          "url": "https://www.jurijfiore.com",
+          "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Jurij+Fiore+%26+Figlie+winery+Chianti+Italy&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sJurij+Fiore+%26+Figlie+winery+Chianti+Italy",
+          "status": 200,
+          "raw": "f75ec7bad574bdf8247a.html.gz",
+          "sha256": "f75ec7bad574bdf8247af929b45332953373397274681dd30c91745a6ceb48ab"
+        },
+        {
+          "url": "https://jandamorewines.com/product-category/toscana/jurij-fiore-figlie/",
+          "final_url": "https://jandamorewines.com/product-category/toscana/jurij-fiore-figlie/",
+          "status": 200,
+          "raw": "658176c35c447b40a330.html.gz",
+          "sha256": "658176c35c447b40a3300c464f7029f1b2e12c6642f20a57e6a68856b34cc3d8"
+        },
+        {
+          "url": "https://profumidilamole.it/",
+          "final_url": "https://profumidilamole.it/",
+          "status": 200,
+          "raw": "4af63dd896a8ee2e093b.html.gz",
+          "sha256": "4af63dd896a8ee2e093b0209e4cc710f466c49c718cf3c87ca2ae8a08b71fd86"
+        },
+        {
+          "url": "https://maps.google.com/maps?q=Jurij+Fiore+Figlie+Via+Lamole+1F&output=embed",
+          "final_url": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sJurij+Fiore+Figlie+Via+Lamole+1F",
+          "status": 200,
+          "raw": "e4cc8aeece1e81676721.html.gz",
+          "sha256": "e4cc8aeece1e81676721f1e9fd8d48196c78a9ea202911c40f0a2e523ab0b5b0"
+        },
+        {
+          "url": "https://www.gamberorosso.it/notizie/vino/jurij-fiore-lamole-chianti-classico-vini/",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "observed_place_candidates": [
+        {
+          "url": "https://maps.google.com/maps?q=Jurij+Fiore+Figlie+Via+Lamole+1F&output=embed",
+          "tuples": [
+            [
+              "0x132bb54615890a01:0x50666217f9214fec",
+              "Via Lamole, 1, 50022 Case Poggio FI, Italy",
+              "43.5455717",
+              "11.3556331"
+            ]
+          ]
+        }
+      ],
+      "limitations": "확정 좌표 외에는 지도에 표시하지 않음. 밭·시설·주소점·화면중심을 구별. Google 공개 열람은 오픈라이선스를 의미하지 않음."
+    }
+  ],
+  "etna_doc": {
+    "registration": {
+      "source": "https://wineinsicilycom.cdn-immedia.net/wp-content/uploads/2022/02/EXE_MAPPA_DOC_ETNA_IT.pdf",
+      "public_gis_request": {
+        "url": "https://map.sitr.regione.sicilia.it/gis/rest/services/ambiti_amministrativi/confini_istat/MapServer/0/query?where=1%3D1&geometry=14.8%2C37.5%2C15.3%2C38&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=1000",
+        "checked_at": "2026-10-23"
+      },
+      "method": "3 disjoint municipality junction fit, 3 withheld junctions; EPSG32633 affine; pixels at3x PDF",
+      "matrix": [
+        [
+          31.6444234499447,
+          0.07765115075944885
+        ],
+        [
+          -0.3576702588403914,
+          -33.47854958537813
+        ],
+        [
+          480856.18301788555,
+          4207080.366968918
+        ]
+      ],
+      "anchors": [
+        {
+          "name": "Randazzo / Castiglione / Roccella",
+          "source_pixel": [
+            669,
+            377
+          ],
+          "wgs84": [
+            15.021513756471359,
+            37.89811426673263
+          ],
+          "role": "fit",
+          "error_m": 7.873637787131994e-08
+        },
+        {
+          "name": "Castiglione / Linguaglossa / Calatabiano",
+          "source_pixel": [
+            1097,
+            550
+          ],
+          "wgs84": [
+            15.174736322987647,
+            37.84608419177405
+          ],
+          "role": "fit",
+          "error_m": 1.4389066816548545e-07
+        },
+        {
+          "name": "Nicolosi / Mascalucia / Belpasso",
+          "source_pixel": [
+            669,
+            1375
+          ],
+          "wgs84": [
+            15.01738311461802,
+            37.59696666113394
+          ],
+          "role": "fit",
+          "error_m": 1.5186810431147006e-07
+        },
+        {
+          "name": "Etna municipal radial junction",
+          "source_pixel": [
+            609,
+            864
+          ],
+          "wgs84": [
+            14.994398261654403,
+            37.75121614456751
+          ],
+          "role": "holdout",
+          "error_m": 312.2556812450332
+        },
+        {
+          "name": "Biancavilla / Santa Maria di Licodia / Ragalna",
+          "source_pixel": [
+            443,
+            1114
+          ],
+          "wgs84": [
+            14.930398105533648,
+            37.67637332697317
+          ],
+          "role": "holdout",
+          "error_m": 620.6284877554576
+        },
+        {
+          "name": "Milo / Giarre / Sant'Alfio",
+          "source_pixel": [
+            1007,
+            933
+          ],
+          "wgs84": [
+            15.141944917511532,
+            37.732866955756094
+          ],
+          "role": "holdout",
+          "error_m": 288.81134116504546
+        }
+      ],
+      "holdout_rmse_m": 434.39433738980307,
+      "holdout_max_m": 620.6284877554576
+    },
+    "note": "협회 개요 지도를 지리보정한 근사 산지 범위입니다. 독립 대조점에서 약 289~621m 차이가 확인됐으며 이 값이 전체 오차 상한은 아닙니다. 법정 경계·밭의 인증·소유 경계가 아닙니다.",
+    "valid_source_fills": 23,
+    "degenerate_source_fills_excluded": 1,
+    "reference_only": true,
+    "maxzoom": 11
+  },
+  "after_file_sha256": {
+    "content/producers.json": "1dab673d4cef32666f00960edf49bbfc8e26528038090aad0051080a108c5d57",
+    "content/origins.json": "1ffd0d88d04c18c24d46e6bbdcb604b82d86f0acdf0f4dc9ef3e73d00d75c4c0",
+    "content/us-vineyards.json": "8800dad7ca0a334afe449888e00f773a734d2ca18f87f3f2936272c0cc78f38b",
+    "content/us-vineyard-geography.geojson": "c03435e6d27e335988ff9229e707cfed2f9e29fa7dbf873a3d1c9bd473a5cfc9"
+  },
+  "vineyard_candidates": [
+    {
+      "id": "named-it-vineyard-felsina-quercione",
+      "name": "Quercione",
+      "number": 2,
+      "element_index": 3340,
+      "source_attributes": {
+        "class": "st27",
+        "points": "188.2 174.47 140.55 281.44 135.28 307.78 141.11 309.72 240.38 269.61 193.38 175.44 188.2 174.47"
+      },
+      "status": "approximate_reference_recommended_for_main_review",
+      "recommended_for_main_review": true,
+      "approx": true,
+      "geometry_meaning": "georeferenced producer schematic reference footprint; not current full planting, ownership, cadastral or legal boundary",
+      "source_url": "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "source_page": "https://felsinawines.com/materia-prima/",
+      "checked_on": "2026-10-23",
+      "method": "Source SVG exact polygon transformed by fixed local affine using 2023 Regione Toscana orthophoto, with 7 held-out features",
+      "validation": "pagliarese-validation.json",
+      "source_area_ha": 6.5,
+      "reference_geometry_area_ha": 5.460984412159192,
+      "uncertainty_m": 100,
+      "uncertainty_meaning": "conservative display guidance only, not measured confidence interval or maximum error",
+      "counterevidence": "Reference footprint covers a triangular portion of the identifiable planted parcel, but excludes its southern planted continuation. Source extent is not the whole present vineyard.",
+      "license": "Producer map reuse license not specified. Regione Toscana orthophoto retained for research validation, not app redistribution."
+    },
+    {
+      "id": "named-it-vineyard-felsina-quadri",
+      "name": "Quadri",
+      "number": 3,
+      "element_index": 2839,
+      "source_attributes": {
+        "class": "st27",
+        "points": "322.88 129.01 348.97 132.57 359.18 125.28 380.33 123.58 398.28 153.44 398.33 171.88 364.61 173.09 325.31 190.68 324.66 162.88 319.52 143.96 322.88 129.01"
+      },
+      "status": "approximate_reference_recommended_for_main_review",
+      "recommended_for_main_review": true,
+      "approx": true,
+      "geometry_meaning": "georeferenced producer schematic reference footprint; not current full planting, ownership, cadastral or legal boundary",
+      "source_url": "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "source_page": "https://felsinawines.com/materia-prima/",
+      "checked_on": "2026-10-23",
+      "method": "Source SVG exact polygon transformed by fixed local affine using 2023 Regione Toscana orthophoto, with 7 held-out features",
+      "validation": "pagliarese-validation.json",
+      "source_area_ha": 2.27,
+      "reference_geometry_area_ha": 2.864762372734168,
+      "uncertainty_m": 100,
+      "uncertainty_meaning": "conservative display guidance only, not measured confidence interval or maximum error",
+      "counterevidence": "Western schematic edge extends into woodland/track margin and northeast edge is inset relative to visible planting. 26.2% area excess and local distortion remain; source illustration only, not a planted-rows boundary.",
+      "license": "Producer map reuse license not specified. Regione Toscana orthophoto retained for research validation, not app redistribution."
+    }
+  ]
+}

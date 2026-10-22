@@ -102,7 +102,7 @@ func New(dir string) *Proxy {
 		Dir:      dir,
 		Client:   &http.Client{Timeout: 20 * time.Second},
 		Delays:   []time.Duration{300 * time.Millisecond, time.Second, 3 * time.Second},
-		TTL:      30 * 24 * time.Hour,
+		TTL:      90 * 24 * time.Hour,
 		Logf:     log.Printf,
 		sem:      make(chan struct{}, upstreamCap),
 		calls:    map[string]*call{},
@@ -112,6 +112,7 @@ func New(dir string) *Proxy {
 
 // resource is one validated request.
 type resource struct {
+	referer  string // Preserve the web origin for the OSM relay, never manufacture one.
 	host     string // fixed provider origin; empty uses the IGN origin
 	key      string // cache path, relative, built from validated parts only
 	upstream string // path and query on the upstream host
@@ -345,7 +346,10 @@ func (p *Proxy) fetchOnce(ctx context.Context, res resource) result {
 	if err != nil {
 		return result{err: err}
 	}
-	req.Header.Set("User-Agent", "winemap-tile-relay/1.0")
+	req.Header.Set("User-Agent", "WineGIS/1.0 (+https://winegis.com/contact)")
+	if res.referer != "" {
+		req.Header.Set("Referer", res.referer)
+	}
 	resp, err := p.Client.Do(req)
 	if err != nil {
 		return result{err: err}

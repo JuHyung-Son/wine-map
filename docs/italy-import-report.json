@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-10-22",
+  "input_sha256": {
+    "piemonte": "e23d40cabd83fe37462cd046c60b3a7a04893366effe6579778333f0075e6171",
+    "chianti": "a56ce4e90dc311c77070878e99599d4b53621cfa1c9833b6622e8a71b08219d5",
+    "etna": "8a67aa7cd8fba5835788a32c4d5395debb0692edbdaec3a2583431cf6226720f"
+  },
+  "producers": 523,
+  "wines": 788,
+  "winery_coordinates": 250,
+  "geographical_units": 387,
+  "by_origin": {
+    "origin:barolo": 74,
+    "origin:barbaresco": 140,
+    "origin:chianti-classico": 513,
+    "origin:etna": 61
+  },
+  "legal_geometry": 0,
+  "notes": [
+    "Same-name annata/Riserva/Gran Selezione label styles are separate wines; vintages and bottle sizes are not.",
+    "Directory-only producers have no inferred wines or vineyard ownership.",
+    "Unmatched producer aliases, unknown/unsupported origin wines, spelling issues and unverified vineyard positions remain in research candidates."
+  ]
+}

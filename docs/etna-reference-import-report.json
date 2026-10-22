@@ -1,0 +1,590 @@
+{
+  "source_url": "https://oraziocampoli.com/wp-content/uploads/oc-maps/sicily-sicilia/etna-doc-crus.json",
+  "source_type": "secondary",
+  "license": "not-specified",
+  "sha256": "d2c26a8ca69b36b33dcfa8f971711aa487d9b583d6efc015aedf278c312c73ac",
+  "accessed": "2026-10-22",
+  "included": [
+    "etna-contrada-castiglione-di-sicilia-dafara-galluzzo",
+    "etna-contrada-castiglione-di-sicilia-malpasso",
+    "etna-contrada-castiglione-di-sicilia-mantra-murata",
+    "etna-contrada-castiglione-di-sicilia-muganazzi",
+    "etna-contrada-castiglione-di-sicilia-rampante",
+    "etna-contrada-castiglione-di-sicilia-sciambro",
+    "etna-contrada-castiglione-di-sicilia-verzella"
+  ],
+  "excluded": [
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-arcuria",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Arcuria",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 92.7,
+        "sheets": [
+          21
+        ],
+        "bounds_used": 3,
+        "bounds_total": 4,
+        "lon": 15.0479,
+        "lat": 37.87842,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-barbabecchi",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Barbabecchi",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 101.5,
+        "sheets": [
+          77
+        ],
+        "bounds_used": 1,
+        "bounds_total": 3,
+        "lon": 15.05083,
+        "lat": 37.85067,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-collabbasso",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Collabbasso",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 168.4,
+        "sheets": [
+          74,
+          75
+        ],
+        "bounds_used": 1,
+        "bounds_total": 3,
+        "lon": 15.03708,
+        "lat": 37.84321,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-cottanera",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Cottanera",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 3.5,
+        "sheets": [
+          1,
+          2,
+          20
+        ],
+        "bounds_used": 3,
+        "bounds_total": 4,
+        "lon": 15.01968,
+        "lat": 37.89728,
+        "partial": true
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-dragala-gualtieri",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Dragala Gualtieri",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 232.8,
+        "sheets": [
+          90,
+          91,
+          92
+        ],
+        "bounds_used": 2,
+        "bounds_total": 4,
+        "lon": 15.09814,
+        "lat": 37.83861,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-fossa-san-marco",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Fossa san Marco",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 63.4,
+        "sheets": [
+          67
+        ],
+        "bounds_used": 1,
+        "bounds_total": 2,
+        "lon": 15.10093,
+        "lat": 37.863,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-gras",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Grasà",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 88.3,
+        "sheets": [
+          46
+        ],
+        "bounds_used": 2,
+        "bounds_total": 3,
+        "lon": 15.08894,
+        "lat": 37.87254,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-grotta-della-paglia",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Grotta della Paglia",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 192.9,
+        "sheets": [
+          86
+        ],
+        "bounds_used": 3,
+        "bounds_total": 4,
+        "lon": 15.07392,
+        "lat": 37.84628,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-iriti",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Iriti",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 104.7,
+        "sheets": [
+          47,
+          48
+        ],
+        "bounds_used": 2,
+        "bounds_total": 3,
+        "lon": 15.10261,
+        "lat": 37.87779,
+        "partial": true
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-mille-cocchita",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Mille Cocchita",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 199.6,
+        "sheets": [
+          3,
+          5
+        ],
+        "bounds_used": 2,
+        "bounds_total": 4,
+        "lon": 15.05883,
+        "lat": 37.88983,
+        "partial": true
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-montedolce",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Montedolce",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 28.3,
+        "sheets": [
+          63,
+          77
+        ],
+        "bounds_used": 3,
+        "bounds_total": 4,
+        "lon": 15.0644,
+        "lat": 37.86017,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-palmellata",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Palmellata",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 6.2,
+        "sheets": [
+          85
+        ],
+        "bounds_used": 3,
+        "bounds_total": 3,
+        "lon": 15.1176,
+        "lat": 37.85169,
+        "partial": true
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-passo-chianche",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Passo Chianche",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 183.2,
+        "sheets": [
+          60
+        ],
+        "bounds_used": 3,
+        "bounds_total": 4,
+        "lon": 15.01702,
+        "lat": 37.85484,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-pettinociarelle",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Pettinociarelle",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 97.3,
+        "sheets": [
+          64
+        ],
+        "bounds_used": 2,
+        "bounds_total": 3,
+        "lon": 15.06938,
+        "lat": 37.85767,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-piano-dei-daini",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Piano dei daini",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 93.5,
+        "sheets": [
+          45,
+          42
+        ],
+        "bounds_used": 2,
+        "bounds_total": 4,
+        "lon": 15.07883,
+        "lat": 37.87129,
+        "partial": true
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-piano-filici",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Piano filici",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 49.0,
+        "sheets": [
+          84,
+          85
+        ],
+        "bounds_used": 2,
+        "bounds_total": 3,
+        "lon": 15.10776,
+        "lat": 37.84944,
+        "partial": true
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-picciolo",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Picciolo",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 95.4,
+        "sheets": [
+          83
+        ],
+        "bounds_used": 3,
+        "bounds_total": 4,
+        "lon": 15.09975,
+        "lat": 37.85242,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-pie-tra-marina",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Pietra Marina",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 56.6,
+        "sheets": [
+          24
+        ],
+        "bounds_used": 3,
+        "bounds_total": 4,
+        "lon": 15.07237,
+        "lat": 37.88626,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-pietrarizzo",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Pietrarizzo",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 107.8,
+        "sheets": [
+          44
+        ],
+        "bounds_used": 2,
+        "bounds_total": 3,
+        "lon": 15.08306,
+        "lat": 37.87969,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-pontale-palino",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Pontale Palino",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 91.9,
+        "sheets": [
+          65,
+          80
+        ],
+        "bounds_used": 1,
+        "bounds_total": 4,
+        "lon": 15.08743,
+        "lat": 37.86328,
+        "partial": true
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-santo-spirito",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Santo Spirito",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 197.9,
+        "sheets": [
+          36,
+          37,
+          61
+        ],
+        "bounds_used": 3,
+        "bounds_total": 3,
+        "lon": 15.03804,
+        "lat": 37.86811,
+        "partial": true
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-schigliatore",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Schigliatore",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 71.0,
+        "sheets": [
+          79
+        ],
+        "bounds_used": 3,
+        "bounds_total": 4,
+        "lon": 15.07563,
+        "lat": 37.85557,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-trimarchisa",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Trimarchisa",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 61.5,
+        "sheets": [
+          6,
+          7,
+          25
+        ],
+        "bounds_used": 3,
+        "bounds_total": 4,
+        "lon": 15.0755,
+        "lat": 37.89062,
+        "partial": true
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-vena",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Vena",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 82.6,
+        "sheets": [
+          28
+        ],
+        "bounds_used": 2,
+        "bounds_total": 3,
+        "lon": 15.11344,
+        "lat": 37.88698,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-zottorinotto",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Zottorinotto",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 104.9,
+        "sheets": [
+          42,
+          43
+        ],
+        "bounds_used": 3,
+        "bounds_total": 4,
+        "lon": 15.06926,
+        "lat": 37.87465,
+        "partial": true
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-zucconer",
+      "source_properties": {
+        "kind": "cru",
+        "name": "Zucconerò",
+        "comuni": [
+          "Castiglione di Sicilia"
+        ],
+        "ha": 224.9,
+        "sheets": [
+          68,
+          73
+        ],
+        "bounds_used": 2,
+        "bounds_total": 4,
+        "lon": 15.01892,
+        "lat": 37.84042,
+        "partial": false
+      },
+      "reason": "Incomplete source reconstruction; no boundary substitution"
+    }
+  ],
+  "zero_area_geometry_repairs": [
+    {
+      "name": "Malpasso",
+      "roundoff_area_change_deg2": 0.0
+    },
+    {
+      "name": "Muganazzi",
+      "roundoff_area_change_deg2": 0.0
+    },
+    {
+      "name": "Rampante",
+      "roundoff_area_change_deg2": 0.0
+    },
+    {
+      "name": "Sciambro",
+      "roundoff_area_change_deg2": 1.8973538018496328e-19
+    },
+    {
+      "name": "Verzella",
+      "roundoff_area_change_deg2": 1.3552527156068805e-20
+    }
+  ],
+  "source_provenance": {
+    "kind": "cru",
+    "units_label": "Contrade",
+    "source": "Etna DOC production rules, Allegato 1 (the contrade of Castiglione di Sicilia and the cadastral sheets they lie in); Agenzia delle Entrate cadastral sheets (INSPIRE WFS); OpenStreetMap for the roads, railways and rivers the rules name (ODbL); ISTAT 2024 commune limits"
+  },
+  "legal_text_entries": 133,
+  "legal_boundary_description_entries": 99,
+  "limits": [
+    "Source coverage counters do not establish legal correctness.",
+    "Seven approximate references, not all 133 Contrada.",
+    "The source approximate Etna DOC envelope was rejected: it omits road, valley and lava-flow boundary conditions.",
+    "Source compilation terms unresolved; upstream OSM is ODbL, cadastral sources have their own terms."
+  ]
+}

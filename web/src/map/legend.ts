@@ -6,7 +6,7 @@ import type {Basemap} from './style';
 
 export interface VisibleLegend {layers:string[]; avaRegions:string[]}
 export const EMPTY_LEGEND:VisibleLegend={layers:[],avaRegions:[]};
-const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.pointLegendLayers??[])])), 'vineyard-fill','vineyard-line','vineyard-dot','geol-fill'];
+const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.municipalBoundary?.legend?[`${r.id}-municipal-boundary-outline`]:[]),...(r.geographicalBoundaries?[`${r.geographicalBoundaries.id}-geography-fill`,`${r.geographicalBoundaries.id}-geography-outline`]:[]),...(r.pointLegendLayers??[]),...(r.contextMap?[`${r.contextMap.id}-outline`,`${r.contextMap.id}-label`]:[])])), 'vineyard-fill','vineyard-line','vineyard-dot','geol-fill'];
 
 export function readVisibleLegend(map:MLMap):VisibleLegend {
  const ids=VECTOR_LAYERS.filter(id=>map.getLayer(id));
@@ -26,7 +26,11 @@ export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisI
  const has=(ids:string[])=>ids.some(id=>visible.layers.includes(id));
  const analysis=Object.keys(analysisItems).find(k=>has([`analysis-${k}`]));
  const rows:LegendRow[]=[];
+ const contexts=new Set<string>();
  for(const r of REGION_LIST) {
+  if(r.contextMap&&!contexts.has(r.contextMap.id)&&has([`${r.contextMap.id}-outline`,`${r.contextMap.id}-label`])) {rows.push(r.contextMap.legend);contexts.add(r.contextMap.id);}
+  if(r.geographicalBoundaries&&has([`${r.geographicalBoundaries.id}-geography-fill`,`${r.geographicalBoundaries.id}-geography-outline`]))rows.push({...r.geographicalBoundaries.legend,items:r.geographicalBoundaries.legend.items.map(([,label])=>[r.geographicalBoundaries!.color??(base==='satellite'?'#e9ddc8':'#6e5b4b'),label])});
+  if(r.municipalBoundary?.legend&&has([`${r.id}-municipal-boundary-outline`]))rows.push(r.municipalBoundary.legend);
   if(r.pointLegend && has(r.pointLegendLayers??[])) rows.push(r.pointLegend);
   if(!analysis && r.appellationKind!=='ava' && has(r.legendLayers)) rows.push(r.areaLegend);
  }
@@ -37,5 +41,12 @@ export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisI
  }
  if(has(['vineyard-fill','vineyard-line','vineyard-dot'])) rows.push({name:'포도밭',title:'포도밭',items:[[base==='satellite'?C.parcel:C.ink,'포도밭 위치 · 재배 구역']],note:'포도밭은 수록된 구역만 표시합니다. 소유 경계가 아닙니다. ? 표식은 위치 미확인 지역 추정입니다.'});
  if(has(['geol-fill'])) rows.push({name:'토양',title:'토양',items:LITH_LEGEND.map(([k,l])=>[LITH_COLOR[k],l])});
- return rows;
+ // Merge the same cartographic meaning, not different regions' map features.
+ const merged=new Map<string,LegendRow>();
+ for(const row of rows) {
+  const key=JSON.stringify([row.name,row.title,row.note,row.round]);
+  const previous=merged.get(key);
+  merged.set(key,{...row,items:[...new Map([...(previous?.items??[]),...row.items].map(item=>[JSON.stringify(item),item])).values()]});
+ }
+ return [...merged.values()];
 }

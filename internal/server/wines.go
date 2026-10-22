@@ -72,14 +72,16 @@ type Producer struct {
 
 // Wine is a producer wine (cuvée), or an explicitly marked registry brand.
 type Wine struct {
-	RecordKind string   `json:"record_kind,omitempty"`
-	ID         string   `json:"id"`
-	Name       string   `json:"name"`
-	Ko         string   `json:"ko,omitempty"`
-	Role       string   `json:"role,omitempty"`
-	Colour     string   `json:"colour"`
-	Style      string   `json:"style,omitempty"`
-	Grapes     []string `json:"grapes,omitempty"`
+	GeographicalUnits []string `json:"geographical_units,omitempty"`
+	WineTerms         []string `json:"wine_terms,omitempty"`
+	RecordKind        string   `json:"record_kind,omitempty"`
+	ID                string   `json:"id"`
+	Name              string   `json:"name"`
+	Ko                string   `json:"ko,omitempty"`
+	Role              string   `json:"role,omitempty"`
+	Colour            string   `json:"colour"`
+	Style             string   `json:"style,omitempty"`
+	Grapes            []string `json:"grapes,omitempty"`
 	// the appellation (or Burgundy climat) its label names
 	Appellation string `json:"appellation,omitempty"`
 	// the named vineyards its grapes come from; two or more is a blend
@@ -92,14 +94,15 @@ type Wine struct {
 
 // Place is a resolved place reference.
 type Place struct {
-	Ref    string      `json:"ref"`
-	Kind   string      `json:"kind"`
-	ID     string      `json:"id"`
-	Name   string      `json:"name"`
-	Grade  string      `json:"grade,omitempty"`
-	Region string      `json:"region"`
-	BBox   *[4]float64 `json:"bbox,omitempty"`
-	Point  *[2]float64 `json:"point,omitempty"`
+	Designation string      `json:"designation,omitempty"`
+	Ref         string      `json:"ref"`
+	Kind        string      `json:"kind"`
+	ID          string      `json:"id"`
+	Name        string      `json:"name"`
+	Grade       string      `json:"grade,omitempty"`
+	Region      string      `json:"region"`
+	BBox        *[4]float64 `json:"bbox,omitempty"`
+	Point       *[2]float64 `json:"point,omitempty"`
 }
 
 // WineRef is a wine in a list.
@@ -224,6 +227,32 @@ func (s *Server) resolvePlace(ref string) (Place, error) {
 	box := func(b [4]float64) *[4]float64 { return &b }
 	found := false
 	switch kind {
+	case "origin-unit":
+		if s.origins != nil {
+			for _, u := range s.origins.Units {
+				if u.ID == id {
+					for _, o := range s.origins.Origins {
+						if o.ID == u.OriginID {
+							p.Name, p.Region, found = u.Name, o.RegionID, true
+							if u.Boundary != nil {
+								p.BBox = u.Boundary.BBox
+							}
+							break
+						}
+					}
+					break
+				}
+			}
+		}
+	case "origin":
+		if s.origins != nil {
+			for _, o := range s.origins.Origins {
+				if o.ID == id {
+					p.Name, p.Region, p.Designation, found = o.Name, o.RegionID, o.Designation, true
+					break
+				}
+			}
+		}
 	case "priorat":
 		if s.priorat != nil {
 			for _, e := range s.priorat.Entries {
@@ -289,14 +318,28 @@ func (s *Server) placeIn(ref, region string) (Place, error) {
 	p, err := s.resolvePlace(ref)
 	usRegion := func(r string) bool { return r == "napa" || r == "sonoma" || r == "willamette" }
 	crossUS := (p.Kind == "vineyard" || p.Kind == "ava") && usRegion(region) && usRegion(p.Region)
-	if err == nil && p.Region != region && !crossUS {
+	// A winery can make wines in several protected origins in the same country.
+	crossOrigin := false
+	if p.Kind == "origin" && s.origins != nil {
+		var producerCountry, originCountry string
+		for _, o := range s.origins.Origins {
+			if o.RegionID == region {
+				producerCountry = o.Country
+			}
+			if o.ID == p.ID {
+				originCountry = o.Country
+			}
+		}
+		crossOrigin = producerCountry != "" && producerCountry == originCountry
+	}
+	if err == nil && p.Region != region && !crossUS && !crossOrigin {
 		err = fmt.Errorf("place %q is in %s, not %s", ref, p.Region, region)
 	}
 	return p, err
 }
 
 func knownRegion(r string) bool {
-	if r == "ribera" || r == "napa" || r == "sonoma" || r == "willamette" {
+	if r == "barolo" || r == "barbaresco" || r == "chianti-classico" || r == "etna" || r == "ribera" || r == "napa" || r == "sonoma" || r == "willamette" {
 		return true
 	}
 	for _, v := range placeRegion {
@@ -383,8 +426,48 @@ func (s *Server) buildWines(producers []Producer) (wines, error) {
 				wv.Appellation = &pl
 				ws.byPlace[pl.Ref] = append(ws.byPlace[pl.Ref], wv.ref("appellation"))
 			}
+			if len(w.GeographicalUnits) > 0 || len(w.WineTerms) > 0 {
+				if s.origins == nil || wv.Appellation == nil || wv.Appellation.Kind != "origin" || w.SourceURL == "" {
+					return ws, fail("origin units and wine terms require a sourced origin")
+				}
+				var origin *OriginDefinition
+				for i := range s.origins.Origins {
+					if s.origins.Origins[i].ID == wv.Appellation.ID {
+						origin = &s.origins.Origins[i]
+						break
+					}
+				}
+				if origin == nil {
+					return ws, fail("unknown wine origin")
+				}
+				seen := map[string]bool{}
+				for _, id := range w.GeographicalUnits {
+					found := false
+					for _, u := range s.origins.Units {
+						if u.ID == id && u.OriginID == origin.ID {
+							found = true
+							break
+						}
+					}
+					if !found || seen[id] {
+						return ws, fail("invalid or duplicate geographical unit %q", id)
+					}
+					seen[id] = true
+					ws.byPlace["origin-unit:"+id] = append(ws.byPlace["origin-unit:"+id], wv.ref("geography"))
+				}
+				terms := set(origin.Wine.Terms...)
+				for _, term := range w.WineTerms {
+					if !terms[term] {
+						return ws, fail("unknown wine term %q", term)
+					}
+				}
+			}
 			for _, r := range w.Vineyards {
-				pl, err := s.placeIn(r, p.Region)
+				vineyardRegion := p.Region
+				if wv.Appellation != nil && wv.Appellation.Kind == "origin" {
+					vineyardRegion = wv.Appellation.Region
+				}
+				pl, err := s.placeIn(r, vineyardRegion)
 				if err != nil {
 					return ws, fail("vineyard: %v", err)
 				}

@@ -1,3 +1,5 @@
+import {OriginUnitPanel,OriginPanel} from "./components/OriginUnitPanel";
+import {ORIGIN_CATALOG,ORIGINS} from "./origins";
 import {RegionInfoPanel} from "./components/RegionInfoPanel";
 import {PrioratPanel} from "./components/PrioratPanel";
 import {PRIORAT_LEVELS,type PrioratIndex} from "./priorat";
@@ -19,7 +21,7 @@ import { ChampagneGuidePanel } from "./components/ChampagneGuidePanel";
 import { useChampagne } from "./champagne";
 import { ChampagnePanel } from "./components/ChampagnePanel";
 import { text, translate, useLocale } from "./locale";
-import { RegionNavigation } from "./components/RegionNavigation";
+import { RegionNavigation, regionChipsRef } from "./components/RegionNavigation";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
 import { BRAND, fullTitle } from "./brand";
 import { RhonePanel } from "./components/RhonePanel";
@@ -227,7 +229,7 @@ export function App() {
     if (feat) {
       const objectRegion = feat.kind === "producer" ? producers.find(p => p.id === feat.id)?.region
         : feat.kind === "ava" ? avas?.entries.find(a => a.id === feat.id)?.region
-        : feat.kind === "wine" || feat.kind === "vineyard" ? undefined : regionOf(feat.kind);
+        : feat.kind === "region" ? feat.id : feat.kind === "wine" || feat.kind === "vineyard" ? undefined : regionOf(feat.kind);
       track("select_feature", { feature_kind: feat.kind, feature_id: feat.id, region: objectRegion ?? "unknown", entry_point: entryPoint.current });
       entryPoint.current = "navigation";
     }
@@ -281,7 +283,7 @@ export function App() {
         .filter((p) => p.lonlat && !p.estate)
         .map((p) => ({
           type: "Feature" as const,
-          properties: { id: p.id, name: p.name, short: p.name.replace(/^Domaine (du |de la |des |de )?/, "") },
+          properties: { id: p.id, name: p.name, min_display_zoom: REGIONS[p.region as RegionId]?.detailZoom ?? 0, short: p.name.replace(/^Domaine (du |de la |des |de )?/, "") },
           geometry: { type: "Point" as const, coordinates: p.lonlat! },
         })),
     }),
@@ -299,12 +301,13 @@ export function App() {
   const regions = useMemo(() => {
     const labels = regionLabels(index?.entries ?? [], Object.fromEntries(Object.entries(index?.regions ?? {}).map(([id, name]) => [id, translate(name)])));
     for (const r of REGION_LIST) for (const label of r.overviewLabels ?? []) labels.features.push({
-      type: "Feature", properties: { id: `${r.id}-${label.id}`, name: translate(label.name) },
+      type: "Feature", properties: { id: `${r.id}-${label.id}`, name: translate(label.name), ...(r.originClassification ? {regionId:r.id, designation:r.originClassification.designation} : {}) },
       geometry: { type: "Point", coordinates: label.center },
     });
     return labels;
   }, [index, locale]);
   const appellations = useMemo(() => ({
+    none: [],
     priorat:PRIORAT_LEVELS.map((label,i)=>({label,entries:(priorat?.entries??[]).filter(e=>e.level===i+1).map(e=>({id:e.id,label:e.name}))})),
     ava: [{label:"AVA",entries:(avas?.entries ?? []).filter(e => (e.region === region || e.regions?.includes(region))).map(e => ({id:e.id,label:e.name}))}],
     climat: tree.map(r => ({
@@ -404,7 +407,12 @@ export function App() {
       const point: LngLat[] = [];
       let name = kind === "vineyard" ? translate("포도밭 구역") : id;
       let bbox: BBox | null = null;
-      if (kind === "municipality") {
+      if (kind === "origin") {
+        const o=ORIGINS[id];if(!o)return;name=o.name;bbox=o.boundary?.bbox??null;setRegion(o.region_id as RegionId);
+      } else if (kind === "origin-unit") {
+        const u=ORIGIN_CATALOG.units.find(u=>u.id===id); if(!u)return;
+        name=u.name; bbox=u.boundary?.bbox??u.context_boundary?.bbox??null; setRegion(ORIGINS[u.origin_id].region_id as RegionId);
+      } else if (kind === "municipality") {
         const [regionId,municipality]=JSON.parse(id) as [RegionId,string];
         name=municipality;
         setRegion(regionId);
@@ -441,7 +449,7 @@ export function App() {
       } else if (kind === "producer") {
         const d = producers.find((x) => x.id === id);
         // a producer that is a place (a classified château) opens as that place
-        if (!exact && d?.estate && d.estate.kind !== "climat") return openFeature(d.estate.kind, d.estate.id, flyTo);
+        if (!exact && d?.estate && d.estate.kind !== "climat" && d.estate.kind !== "origin") return openFeature(d.estate.kind, d.estate.id, flyTo);
         if (d?.lonlat) point.push(d.lonlat);
         name = d?.name ?? id;
         bbox = d?.lonlat ? ptBox(d.lonlat) : null;
@@ -460,6 +468,7 @@ export function App() {
         priorat:kind === "priorat" ? [id] : [],
         ava: kind === "ava" ? [id] : [],
         vineyard: kind === "vineyard" ? [id] : [],
+        geography: kind === "origin-unit" ? [id] : [],
         climats: [],
         point: { type: "FeatureCollection", features: point.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } })) },
       });
@@ -473,6 +482,7 @@ export function App() {
   const pickWine = useCallback((id: string) => openFeature("wine", id), [openFeature]);
   // a place a wine or producer names
   const openPlace = useCallback((p: Place) => {
+    if (p.kind === "origin") { openFeature("origin", p.id, true); return; }
     if (p.kind === "climat") { pickId(p.id); return; }
     openFeature(p.kind, p.id, true);
     if (p.kind === "vineyard") { setExtraName(p.name); if(p.bbox) fly(p.bbox); }
@@ -727,9 +737,9 @@ export function App() {
   const [visibleLegend, setVisibleLegend] = useState(EMPTY_LEGEND);
   const updateLegend=useCallback((value:VisibleLegend)=>setVisibleLegend(old=>JSON.stringify(old)===JSON.stringify(value)?old:value),[]);
   const legendRows=visibleLegendRows(visibleLegend,basemap,{slope:SLOPE_LEGEND,aspect:ASPECT_LEGEND});
-  // a region shows in the switch once its data has loaded
-  const loaded: Record<RegionId, boolean> = { ribera: true, burgundy: !!index, bordeaux: !!bx, rhone: !!rh, champagne: !!cp.index, napa: !!avas, sonoma: !!avas, willamette: !!avas, priorat:!!priorat };
-  const switchable = REGION_LIST.filter((r) => loaded[r.id]);
+  // Data-backed regions wait for their index; classification-only destinations are ready immediately.
+  const loaded: Partial<Record<RegionId, boolean>> = { ribera: true, burgundy: !!index, bordeaux: !!bx, rhone: !!rh, champagne: !!cp.index, napa: !!avas, sonoma: !!avas, willamette: !!avas, priorat:!!priorat };
+  const switchable = REGION_LIST.filter((r) => r.originClassification || loaded[r.id]);
 
   const captureScene = (): Scene => {
     const m=mapHandle.current!;
@@ -864,7 +874,7 @@ export function App() {
 
       <div className="top-left">
         <SearchBox
-          current={selected?.name ?? extraName}
+          current={feat?.kind === "region" ? translate(cfg.name) : selected?.name ?? extraName}
           onPickId={(id) => { entryPoint.current = "search"; pickId(id); }}
           onPickExtra={(p) => { entryPoint.current = "search"; pickExtra(p); }}
           onMenu={() => setDrawer(true)}
@@ -873,9 +883,9 @@ export function App() {
             clearExtra();
           }}
         />
-        {text((narrow || (!selected && !feat)) && index && (
+        {text((narrow || (!selected && (!feat || feat.kind === "region"))) && index && (
           <RegionNavigation narrow={narrow} name={cfg.name}>
-          <nav className="region-chips" aria-label={translate("지역 바로가기")}>
+          <nav ref={regionChipsRef} className="region-chips" aria-label={translate("지역 바로가기")}>
             {text(switchable.length > 1 && (
               <span className="region-seg" role="radiogroup" aria-label={translate("지역")}>
                 {text(switchable.map((r) => (
@@ -901,11 +911,12 @@ export function App() {
               {cp.status === "error" && <span className="champagne-load-status" role="alert">{translate("일부 필지를 불러오지 못했습니다.")} <button onClick={cp.retry}>{translate("다시 시도")}</button></span>}
             </div>}
             {text(cfg.chips.flatMap((c) => {
+              if (c === "origin") return [<button key="origin" className="chip" onClick={() => openFeature("region", cfg.id)}>{translate("산지 정보")}</button>];
               if (c === "appellations") return [
                 <select key="appellations" className="chip appellation-select" aria-label={translate(`${cfg.name} ${cfg.appellationLabel ?? "AOC"} 선택`)} value="" onChange={e => {
                   if (!e.target.value) return;
                   if (cfg.appellationKind === "climat") pickId(e.target.value);
-                  else openFeature(cfg.appellationKind, e.target.value, true);
+                  else if (cfg.appellationKind !== "none") openFeature(cfg.appellationKind, e.target.value, true);
                 }}>
                   <option value="">{translate(`${cfg.name} 전체 ${cfg.appellationLabel ?? "AOC"} · ${appellationGroups.reduce((n, g) => n + g.entries.length, 0)}개 항목`)}</option>
                   {appellationGroups.map(g => <optgroup key={g.label} label={translate(g.label)}>
@@ -1024,11 +1035,13 @@ export function App() {
         const coords = selectedParcel.geometry.type === "Polygon" ? selectedParcel.geometry.coordinates.flat() : selectedParcel.geometry.coordinates.flat(2);
         fly([Math.min(...coords.map(p=>p[0])), Math.min(...coords.map(p=>p[1])), Math.max(...coords.map(p=>p[0])), Math.max(...coords.map(p=>p[1]))]);
       }}/>}
+      {feat?.kind === "origin" && ORIGINS[feat.id] && <OriginPanel origin={ORIGINS[feat.id]} onPickUnit={id=>openFeature("origin-unit",id,true)} wines={<PlaceWinesSection place={`origin:${feat.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>}
+      {feat?.kind === "origin-unit" && (()=>{const unit=ORIGIN_CATALOG.units.find(u=>u.id===feat.id);return unit&&<OriginUnitPanel unit={unit} onOrigin={()=>openFeature("origin",unit.origin_id)} wines={<PlaceWinesSection place={`origin-unit:${unit.id}`} title={translate("이 지리 구역의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>;})()}
       {feat?.kind === "municipality" && (() => {
         const [regionId,municipality]=JSON.parse(feat.id) as [RegionId,string];
         return <RegionInfoPanel key={feat.id} config={REGIONS[regionId]} municipality={municipality} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>;
       })()}
-      {feat?.kind === "region" && feat.id in REGIONS && <RegionInfoPanel config={REGIONS[feat.id as RegionId]} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>}
+      {feat?.kind === "region" && feat.id in REGIONS && <RegionInfoPanel config={REGIONS[feat.id as RegionId]} onPickUnit={id=>openFeature("origin-unit",id,true)} wines={REGIONS[feat.id as RegionId].originClassification ? <PlaceWinesSection place={`origin:${REGIONS[feat.id as RegionId].originClassification!.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer} /> : undefined} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>}
       {feat?.kind === "priorat" && priorat?.entries.filter(e=>e.id===feat.id).map(e=><PrioratPanel wines={<PlaceWinesSection place={`priorat:${e.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} key={e.id} entry={e} data={priorat} onPick={id=>openFeature("priorat",id)} onZoom={()=>fly(e.bbox)} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>)}
       {feat?.kind === "ava" && avas?.entries.filter(e => e.id === feat.id).map(e =>
         <AVAPanel wines={<PlaceWinesSection place={`ava:${e.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} key={e.id} entry={e} entries={avas.entries} accessed={avas.accessed} onPick={id => openFeature("ava",id,true)}
@@ -1113,15 +1126,15 @@ export function App() {
         />
         <div className="legends">
           {text(legendRows.map((row) => (
-            <ul key={row.name} className="legend" aria-label={translate(`${row.name} 범례`)}>
-              {text(legendRows.length > 1 && <li className="legend-title">{text(row.title)}</li>)}
+            <ul key={JSON.stringify([row.name,row.title,row.note,row.round])} className="legend" aria-label={translate(`${row.name} 범례`)}>
+              {text(row.items.length > 1 && <li className="legend-title">{text(row.title)}</li>)}
               {text(row.items.map(([c, l]) => (
                 <li key={l}>
                   <span className={`swatch${row.round ? " round" : ""}`} style={{ background: c }} />
                   {text(l)}
                 </li>
               )))}
-              {text(row.note && <li className="muted">{text(row.note)}</li>)}
+              {row.note && <li className="legend-info"><details><summary aria-label={translate("지도 안내")}>{translate("지도 안내")}</summary><p>{text(row.note)}</p></details></li>}
             </ul>
           )))}
         </div>

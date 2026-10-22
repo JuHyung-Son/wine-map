@@ -5,6 +5,7 @@ import (
 	"compress/gzip"
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
@@ -526,5 +527,107 @@ func TestNamedAnonymousVineyardAnchor(t *testing.T) {
 		if !ok || !polygon.Bound().Contains(point) || s.vineyards.features[0].Properties["catalog_id"] != "named-test" {
 			t.Fatal("missing linked interior anchor")
 		}
+	}
+}
+
+func TestItalianVineyardViewport(t *testing.T) {
+	dir := t.TempDir()
+	os.Mkdir(filepath.Join(dir, "us-vineyards"), 0755)
+	f := geojson.NewFeature(orb.Polygon{{{11.35, 43.5}, {11.36, 43.5}, {11.36, 43.51}, {11.35, 43.5}}})
+	f.Properties = geojson.Properties{"id": "it-osm-way-1", "name": "", "region": "chianti-classico", "source": "osm", "source_url": "https://www.openstreetmap.org/way/1", "min_display_zoom": 12, "license": "ODbL-1.0"}
+	fc := geojson.NewFeatureCollection()
+	fc.Append(f)
+	raw, _ := json.Marshal(fc)
+	os.WriteFile(filepath.Join(dir, "us-vineyards/chianti-classico.geojson"), raw, 0644)
+	s := &Server{}
+	if err := s.loadUSVineyards(dir); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		query string
+		want  int
+	}{{"bbox=11.3,43.4,11.5,43.6&zoom=12", 1}, {"bbox=11.3,43.4,11.5,43.6&zoom=11", 0}, {"bbox=7.9,44.5,8.1,44.7&zoom=12", 0}} {
+		w := httptest.NewRecorder()
+		s.handleUSVineyardViewport(w, httptest.NewRequest("GET", "/api/us-vineyards?"+tc.query, nil))
+		var result geojson.FeatureCollection
+		if err := json.Unmarshal(w.Body.Bytes(), &result); err != nil {
+			t.Fatal(err)
+		}
+		if w.Code != 200 || len(result.Features) != tc.want {
+			t.Fatalf("%s: %d features", tc.query, len(result.Features))
+		}
+	}
+}
+
+func TestRemovedPiemonteVineyardsAreNotLoaded(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.Mkdir(filepath.Join(dir, "us-vineyards"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	// Old generated files must not become active again on another checkout/server.
+	for _, region := range []string{"barolo", "barbaresco"} {
+		if err := os.WriteFile(filepath.Join(dir, "us-vineyards", region+".geojson"), []byte("obsolete data"), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var all, catalog []NamedVineyard
+	if _, err := readContent("../../content/us-vineyards.json", &all); err != nil {
+		t.Fatal(err)
+	}
+	for _, v := range all {
+		if v.Region == "barolo" || v.Region == "barbaresco" {
+			t.Fatalf("removed catalog entry: %s", v.ID)
+		}
+		// Chianti is self-contained; US entries also depend on external county datasets.
+		if v.Region == "chianti-classico" {
+			catalog = append(catalog, v)
+		}
+	}
+	if len(catalog) != 35 {
+		t.Fatal("missing Chianti catalog")
+	}
+	raw, err := json.Marshal(catalog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "us-vineyards.json"), raw, 0644); err != nil {
+		t.Fatal(err)
+	}
+	raw, err = os.ReadFile("../../content/us-vineyard-geography.geojson")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "us-vineyard-geography.geojson"), raw, 0644); err != nil {
+		t.Fatal(err)
+	}
+	s := &Server{}
+	if err := s.loadUSVineyards(dir); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.loadNamedVineyards(dir); err != nil {
+		t.Fatal(err)
+	}
+	for _, v := range s.vineyards.named {
+		if v.Region == "barolo" || v.Region == "barbaresco" {
+			t.Fatalf("removed vineyard loaded: %s", v.ID)
+		}
+	}
+	for _, region := range []string{"barolo", "barbaresco"} {
+		r := httptest.NewRequest("GET", "/api/us-vineyards/"+region, nil)
+		r.SetPathValue("region", region)
+		w := httptest.NewRecorder()
+		s.handleUSVineyards(w, r)
+		if w.Code != http.StatusNotFound {
+			t.Fatalf("%s download status: %d", region, w.Code)
+		}
+	}
+	w := httptest.NewRecorder()
+	s.handleUSVineyardViewport(w, httptest.NewRequest("GET", "/api/us-vineyards?bbox=7.7,44.4,8.3,44.9&zoom=16", nil))
+	var fc geojson.FeatureCollection
+	if err := json.Unmarshal(w.Body.Bytes(), &fc); err != nil {
+		t.Fatal(err)
+	}
+	if w.Code != http.StatusOK || len(fc.Features) != 0 {
+		t.Fatal("Piemonte vineyard viewport is not empty")
 	}
 }

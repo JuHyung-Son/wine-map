@@ -1,3 +1,4 @@
+import {ORIGIN_CATALOG} from "../origins";
 import { ItemActions } from "./Library";
 import { text, translate, useLocale } from "../locale";
 import { Fragment, useEffect, useState } from "react";
@@ -347,7 +348,7 @@ export function ProducerPanel({
           </p>
         ) : p.lonlat ? (
           <p className="story">
-            {text(p.address)} <span className="muted">{translate(p.coord_src?.startsWith("ban") ? "· 공식 주소를 BAN으로 좌표 변환한 셀러 위치" : p.coord_src === "google-maps" ? "Google Maps에서 이름·주소를 대조한 생산자 대표 위치입니다. 소유자 GPS 실측점·밭·소유 경계가 아닙니다." : p.coord_src === "napa-county" ? "나파 카운티의 와이너리 등록 위치입니다. 방문 장소·밭·소유 경계를 보장하지 않습니다." : "생산자·와이너리 대표 위치입니다. 밭이나 소유 경계가 아닙니다.")}{text(p.coord_src === "ban-street" ? " (번지 없이 거리 단위라 오차가 큼)" : "")}</span>
+            {text(p.address)} <span className="muted">{translate(p.coord_src?.startsWith("ban") ? "· 공식 주소를 BAN으로 좌표 변환한 셀러 위치" : p.coord_src === "google-maps" ? "Google Maps에서 이름·주소를 대조한 생산자 대표 위치입니다. 소유자 GPS 실측점·밭·소유 경계가 아닙니다." : p.coord_src === "official-directory" ? "협회가 제공한 와이너리 대표 위치입니다. 실제 출입구·밭·소유 경계는 확인하지 않았습니다." : p.coord_src === "napa-county" ? "나파 카운티의 와이너리 등록 위치입니다. 방문 장소·밭·소유 경계를 보장하지 않습니다." : "생산자·와이너리 대표 위치입니다. 밭이나 소유 경계가 아닙니다.")}{text(p.coord_src === "ban-street" ? " (번지 없이 거리 단위라 오차가 큼)" : "")}</span>
             {p.coord_evidence && /^https?:\/\/\S+$/.test(p.coord_evidence) && <> <a href={p.coord_evidence} target="_blank" rel="noopener noreferrer">{translate("좌표 출처")}</a></>}
             {p.coord_src === "osm" && <> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a> · <a href="/api/producers" target="_blank" rel="noopener noreferrer">{translate("생산자 위치 데이터 내려받기")}</a></>}
           </p>
@@ -381,6 +382,7 @@ export function ProducerPanel({
 
 /** "그랑 크뤼", "리외디", "AOC" */
 function placeGrade(p: Place): string {
+  if (p.kind === "origin") return p.designation ?? "";
   if (p.kind === "vineyard") return "포도밭 구역";
   if (p.kind === "commune") return "확인된 원산 마을";
   if (p.kind === "lieudit") return "리외디";
@@ -467,7 +469,7 @@ export function WinePanel({
           <dl className="facts">
             {text(w.appellation && (
               <>
-                <dt>{text(w.appellation.kind === "climat" && (w.appellation.grade === "grand" || w.appellation.grade === "premier") ? "밭 (AOC)" : "AOC")}</dt>
+                <dt>{text(w.appellation.kind === "origin" ? "원산지 분류" : w.appellation.kind === "climat" && (w.appellation.grade === "grand" || w.appellation.grade === "premier") ? "밭 (AOC)" : "AOC")}</dt>
                 <dd>
                   <PlaceLink p={w.appellation} onPickPlace={onPickPlace} /> <span className="muted">{text(placeGrade(w.appellation))}</span>
                 </dd>
@@ -495,6 +497,8 @@ export function WinePanel({
         ) : (
           <p className="muted">{translate("출처로 확인한 밭·AOC가 아직 연결되지 않았습니다.")}</p>
         ))}
+        {w.geographical_units && w.geographical_units.length > 0 && <p>{translate("지리 구분")} · {w.geographical_units.map(id => {const u=ORIGIN_CATALOG.units.find(u=>u.id===id)!;return <button key={id} className="link" onClick={()=>onPickPlace({ref:`origin-unit:${id}`,id,kind:"origin-unit",name:u.name,region:p.region,bbox:u.boundary?.bbox})}>{u.name} </button>;})}</p>}
+        {w.wine_terms && w.wine_terms.length > 0 && <p>{translate("와인별 규정")} · {w.wine_terms.join(" · ")}</p>}
         {text(w.note && <p className="note">{text(w.note)}</p>)}
         {text(communeOrigins && <p className="note">{translate("출처에서 확인된 원산 마을입니다. 전체 산지나 개별 필지의 소유권을 뜻하지 않습니다.")}</p>)}
         {w.record_kind === "brand" && <p className="note">{translate("공식 등록 브랜드")}</p>}

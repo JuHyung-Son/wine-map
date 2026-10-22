@@ -1,0 +1,378 @@
+{
+  "source_url": "https://indigenousselections.com/wp-content/uploads/2024/08/Cottanera-Contrade-Map-2-page.pdf",
+  "pdf_sha256": "22b9888264c540d11805efa392ed9526279dc7d724d6c034c7121ca51c6f6e52",
+  "parser": "pdfplumber 0.11.9",
+  "source_type": "secondary",
+  "license": "not-specified",
+  "affine_lonlat_from_page_xy": [
+    0.00022522056091892558,
+    -3.023343454404389e-06,
+    -3.555582591426631e-08,
+    -0.0001746319771499515,
+    14.817247041168686,
+    37.93961506682314
+  ],
+  "fit_units": [
+    "Verzella",
+    "Muganazzi",
+    "Rampante"
+  ],
+  "fit_method": "Same-name bidirectional boundary nearest points; affine least squares, 21 iterations; fixed transform retained for reproducibility",
+  "held_out_reference": "Malpasso: mean boundary discrepancy 42.17 m, 95th percentile 126.01 m, max190.31m; clipped source, not independent survey truth",
+  "screening": "Five areas: >=95% within legally referenced sheets and sampled departure <=150m. Four Randazzo areas: matching official CTR toponym inside. These are separate location screens, not legal certification.",
+  "included": [
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-acquafredda",
+      "name": "Acquafredda",
+      "pdf_number": 8,
+      "curve_index": 1803,
+      "number_outline_center": [
+        924.637,
+        255.5549
+      ],
+      "reference_sheets": [
+        1
+      ],
+      "source_path_repair": null,
+      "sheet_area_inclusion": 0.9510578166152853,
+      "sampled_max_sheet_departure_m": 61.06981674736431,
+      "sheet_sources": [
+        {
+          "sheet": 1,
+          "url": "https://map.sitr.regione.sicilia.it/gis/rest/services/catasto/cartografia_catastale/MapServer/8/query?where=COMUNE%3D%27C297%27+AND+FOGLIO%3D%271%27+AND+ALLEGATO%3D%27+%27+AND+SVILUPPO%3D%27+%27&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson",
+          "accessed": "2026-10-22",
+          "sha256": "fd67731e1ea1ce6c0bfa9b5415e76f88373695c6c3a1cadc09e48215e61bb6b1"
+        }
+      ],
+      "validation_kind": "cadastral_sheet",
+      "official_toponym": null,
+      "legal_text": {
+        "text": "1. Contrada Acquafredda : è compresa all'interno del foglio di mappa 1, ed è delimitata a nord con il comune di Moio Alcantara ad ovest e sud con il comune di Randazzo è ad Est con la strada comunale denominata \"Croce Monaci\";",
+        "source": {
+          "name": "DOC Etna · Disciplinare 28/02/2023 · Allegato",
+          "url": "https://thewinesofetna.com/wp-content/uploads/2023/03/DOC_ETNA___Disciplinare_28_02_23.pdf",
+          "type": "official",
+          "accessed": "2026-10-22"
+        }
+      }
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-mille-cocchita",
+      "name": "Mille Cocchita",
+      "pdf_number": 13,
+      "curve_index": 1815,
+      "number_outline_center": [
+        1074.24315,
+        285.61445
+      ],
+      "reference_sheets": [
+        3,
+        5
+      ],
+      "source_path_repair": null,
+      "sheet_area_inclusion": 0.9950056473965244,
+      "sampled_max_sheet_departure_m": 34.342454999846055,
+      "sheet_sources": [
+        {
+          "sheet": 3,
+          "url": "https://map.sitr.regione.sicilia.it/gis/rest/services/catasto/cartografia_catastale/MapServer/8/query?where=COMUNE%3D%27C297%27+AND+FOGLIO%3D%273%27+AND+ALLEGATO%3D%27+%27+AND+SVILUPPO%3D%27+%27&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson",
+          "accessed": "2026-10-22",
+          "sha256": "db7f7df2383461f305f754a57c5a9753cf7a1e1454bbdb4414ce6cf2e599d9f6"
+        },
+        {
+          "sheet": 5,
+          "url": "https://map.sitr.regione.sicilia.it/gis/rest/services/catasto/cartografia_catastale/MapServer/8/query?where=COMUNE%3D%27C297%27+AND+FOGLIO%3D%275%27+AND+ALLEGATO%3D%27+%27+AND+SVILUPPO%3D%27+%27&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson",
+          "accessed": "2026-10-22",
+          "sha256": "cd79e6afc733667cc79d2a6858d7c50e24bf1ad97f90f0cbe04e54c2b0303496"
+        }
+      ],
+      "validation_kind": "cadastral_sheet",
+      "official_toponym": null,
+      "legal_text": {
+        "text": "4. Contrada Mille Cocchita: è compresa all'interno dei fogli di mappa 3 -5 ed è delimitata a nord con strada comunale denominata Moio Torreguarino, a Sud con la S.P.7 -II, ad ovest con la S.P.7 -III, ad Est con la strada comunale denominata Paneferrara;",
+        "source": {
+          "name": "DOC Etna · Disciplinare 28/02/2023 · Allegato",
+          "url": "https://thewinesofetna.com/wp-content/uploads/2023/03/DOC_ETNA___Disciplinare_28_02_23.pdf",
+          "type": "official",
+          "accessed": "2026-10-22"
+        }
+      }
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-arcuria",
+      "name": "Arcuria",
+      "pdf_number": 16,
+      "curve_index": 1818,
+      "number_outline_center": [
+        1035.36735,
+        342.52075
+      ],
+      "reference_sheets": [
+        21
+      ],
+      "source_path_repair": {
+        "method": "make_valid",
+        "area_change_page_points_squared": 0.18974313095077378,
+        "reason": "small self-crossing in original filled PDF path"
+      },
+      "sheet_area_inclusion": 0.9755664608236547,
+      "sampled_max_sheet_departure_m": 32.94450827087304,
+      "sheet_sources": [
+        {
+          "sheet": 21,
+          "url": "https://map.sitr.regione.sicilia.it/gis/rest/services/catasto/cartografia_catastale/MapServer/8/query?where=COMUNE%3D%27C297%27+AND+FOGLIO%3D%2721%27+AND+ALLEGATO%3D%27+%27+AND+SVILUPPO%3D%27+%27&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson",
+          "accessed": "2026-10-22",
+          "sha256": "cff96dea24173015410cbfd14d770f41dea387f953c5b4e6d0f07962db5223f0"
+        }
+      ],
+      "validation_kind": "cadastral_sheet",
+      "official_toponym": null,
+      "legal_text": {
+        "text": "36. Contrada Arcuria : è compresa all'interno del foglio di mappa 21, ed è delimitata a Sud con la ferrovia Circumetnea, ad est con strada denominata Arcuria ,a nord con la S.P.7-II, ad ovest con la con la S.P.7-III;",
+        "source": {
+          "name": "DOC Etna · Disciplinare 28/02/2023 · Allegato",
+          "url": "https://thewinesofetna.com/wp-content/uploads/2023/03/DOC_ETNA___Disciplinare_28_02_23.pdf",
+          "type": "official",
+          "accessed": "2026-10-22"
+        }
+      }
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-santo-spirito",
+      "name": "Santo Spirito",
+      "pdf_number": 20,
+      "curve_index": 1830,
+      "number_outline_center": [
+        936.6692,
+        417.5107
+      ],
+      "reference_sheets": [
+        36,
+        37,
+        61
+      ],
+      "source_path_repair": null,
+      "sheet_area_inclusion": 0.9800169959413478,
+      "sampled_max_sheet_departure_m": 40.949205610025885,
+      "sheet_sources": [
+        {
+          "sheet": 36,
+          "url": "https://map.sitr.regione.sicilia.it/gis/rest/services/catasto/cartografia_catastale/MapServer/8/query?where=COMUNE%3D%27C297%27+AND+FOGLIO%3D%2736%27+AND+ALLEGATO%3D%27+%27+AND+SVILUPPO%3D%27+%27&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson",
+          "accessed": "2026-10-22",
+          "sha256": "77e46da95eabb758a7f1738213bc08ac82faa376bb71d68bfba906d37ea367ba"
+        },
+        {
+          "sheet": 37,
+          "url": "https://map.sitr.regione.sicilia.it/gis/rest/services/catasto/cartografia_catastale/MapServer/8/query?where=COMUNE%3D%27C297%27+AND+FOGLIO%3D%2737%27+AND+ALLEGATO%3D%27+%27+AND+SVILUPPO%3D%27+%27&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson",
+          "accessed": "2026-10-22",
+          "sha256": "bf9592b44e228f149a55a709d9d807e5cdcfeea284aedb71a73bc49e1bb1e540"
+        },
+        {
+          "sheet": 61,
+          "url": "https://map.sitr.regione.sicilia.it/gis/rest/services/catasto/cartografia_catastale/MapServer/8/query?where=COMUNE%3D%27C297%27+AND+FOGLIO%3D%2761%27+AND+ALLEGATO%3D%27+%27+AND+SVILUPPO%3D%27+%27&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson",
+          "accessed": "2026-10-22",
+          "sha256": "a21fbd9fc447404be7a679f43c1175e09aaaa834aa4ff40e1727a58f5d985265"
+        }
+      ],
+      "validation_kind": "cadastral_sheet",
+      "official_toponym": null,
+      "legal_text": {
+        "text": "8. Contrada Santo Spirito : è compresa all'interno dei fogli di mappa 36 -37-61 è delimitata a nord con la SS.]20, a Sud e ad Est con la strada comunale denominata Panebianco -Guardiola, ad ovest con il limite di confine comunale di Randazzo;",
+        "source": {
+          "name": "DOC Etna · Disciplinare 28/02/2023 · Allegato",
+          "url": "https://thewinesofetna.com/wp-content/uploads/2023/03/DOC_ETNA___Disciplinare_28_02_23.pdf",
+          "type": "official",
+          "accessed": "2026-10-22"
+        }
+      }
+    },
+    {
+      "id": "etna-contrada-castiglione-di-sicilia-guardiola",
+      "name": "Guardiola",
+      "pdf_number": 25,
+      "curve_index": 1860,
+      "number_outline_center": [
+        952.5882,
+        480.24215
+      ],
+      "reference_sheets": [
+        61
+      ],
+      "source_path_repair": null,
+      "sheet_area_inclusion": 0.9871922501707568,
+      "sampled_max_sheet_departure_m": 58.39467645378436,
+      "sheet_sources": [
+        {
+          "sheet": 61,
+          "url": "https://map.sitr.regione.sicilia.it/gis/rest/services/catasto/cartografia_catastale/MapServer/8/query?where=COMUNE%3D%27C297%27+AND+FOGLIO%3D%2761%27+AND+ALLEGATO%3D%27+%27+AND+SVILUPPO%3D%27+%27&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson",
+          "accessed": "2026-10-22",
+          "sha256": "a21fbd9fc447404be7a679f43c1175e09aaaa834aa4ff40e1727a58f5d985265"
+        }
+      ],
+      "validation_kind": "cadastral_sheet",
+      "official_toponym": null,
+      "legal_text": {
+        "text": "11. Contrada Guardiola: è compresa all'interno del foglio di mappa 61, ed è delimitata a nord con la strada comunale denominata Panebianco -Guardiola, ad ovest con il torrente della Guardiola, a Sud ed Est con la strada comunale denominata Passopisciaro-collebbasso;",
+        "source": {
+          "name": "DOC Etna · Disciplinare 28/02/2023 · Allegato",
+          "url": "https://thewinesofetna.com/wp-content/uploads/2023/03/DOC_ETNA___Disciplinare_28_02_23.pdf",
+          "type": "official",
+          "accessed": "2026-10-22"
+        }
+      }
+    },
+    {
+      "id": "etna-contrada-randazzo-allegracore",
+      "name": "Allegracore",
+      "pdf_number": 3,
+      "curve_index": 1788,
+      "number_outline_center": null,
+      "reference_sheets": [],
+      "source_path_repair": null,
+      "sheet_area_inclusion": null,
+      "sampled_max_sheet_departure_m": null,
+      "sheet_sources": [],
+      "validation_kind": "official_toponym",
+      "official_toponym": {
+        "url": "https://map.sitr.regione.sicilia.it/gis/rest/services/ctr_10000/ctr_2013_dbtrs/MapServer/0/query?where=OBJECTID+IN+%28184676%2C184623%2C198066%2C198068%29&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson",
+        "accessed": "2026-10-22",
+        "sha256": "58f57758fe29e76e8dbd9e48b49cad7b4da07e931f5782dedd98a32c3f9370f2",
+        "objectid": 184676,
+        "source_text": "ALLEGRACORI",
+        "location_inside": true,
+        "limits": "An official toponym point independently supports location, not the surrounding boundary or all legal conditions."
+      },
+      "legal_text": {
+        "text": "5. Contrada Allegracore Confini: NORD fiume Alcantara SUD str. Prov.le S.P. 89 EST str. Comunale Ciarambella OVEST str. Comunale Campo Rè Allegracore-Trazzera Randazzo Rocella",
+        "source": {
+          "name": "DOC Etna · Disciplinare 28/02/2023 · Allegato",
+          "url": "https://thewinesofetna.com/wp-content/uploads/2023/03/DOC_ETNA___Disciplinare_28_02_23.pdf",
+          "type": "official",
+          "accessed": "2026-10-22"
+        }
+      }
+    },
+    {
+      "id": "etna-contrada-randazzo-ciarambella",
+      "name": "Ciarambella",
+      "pdf_number": 4,
+      "curve_index": 1791,
+      "number_outline_center": null,
+      "reference_sheets": [],
+      "source_path_repair": null,
+      "sheet_area_inclusion": null,
+      "sampled_max_sheet_departure_m": null,
+      "sheet_sources": [],
+      "validation_kind": "official_toponym",
+      "official_toponym": {
+        "url": "https://map.sitr.regione.sicilia.it/gis/rest/services/ctr_10000/ctr_2013_dbtrs/MapServer/0/query?where=OBJECTID+IN+%28184676%2C184623%2C198066%2C198068%29&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson",
+        "accessed": "2026-10-22",
+        "sha256": "58f57758fe29e76e8dbd9e48b49cad7b4da07e931f5782dedd98a32c3f9370f2",
+        "objectid": 184623,
+        "source_text": "CIARAMBELLA",
+        "location_inside": true,
+        "limits": "An official toponym point independently supports location, not the surrounding boundary or all legal conditions."
+      },
+      "legal_text": {
+        "text": "4. Contrada Ciarambella Confini: NORD fiume Alcantara SUD str. Prov.le S.P. 89 EST str. Comunale S. Teodoro , Mischi e Acquafredda OVEST str. Comunale Ciarambella",
+        "source": {
+          "name": "DOC Etna · Disciplinare 28/02/2023 · Allegato",
+          "url": "https://thewinesofetna.com/wp-content/uploads/2023/03/DOC_ETNA___Disciplinare_28_02_23.pdf",
+          "type": "official",
+          "accessed": "2026-10-22"
+        }
+      }
+    },
+    {
+      "id": "etna-contrada-randazzo-feudo",
+      "name": "Feudo",
+      "pdf_number": 6,
+      "curve_index": 1800,
+      "number_outline_center": null,
+      "reference_sheets": [],
+      "source_path_repair": null,
+      "sheet_area_inclusion": null,
+      "sampled_max_sheet_departure_m": null,
+      "sheet_sources": [],
+      "validation_kind": "official_toponym",
+      "official_toponym": {
+        "url": "https://map.sitr.regione.sicilia.it/gis/rest/services/ctr_10000/ctr_2013_dbtrs/MapServer/0/query?where=OBJECTID+IN+%28184676%2C184623%2C198066%2C198068%29&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson",
+        "accessed": "2026-10-22",
+        "sha256": "58f57758fe29e76e8dbd9e48b49cad7b4da07e931f5782dedd98a32c3f9370f2",
+        "objectid": 198066,
+        "source_text": "FEUDO",
+        "location_inside": true,
+        "limits": "An official toponym point independently supports location, not the surrounding boundary or all legal conditions."
+      },
+      "legal_text": {
+        "text": "3. Contrada Feudo Confini:NORD str. Comunale S. Teodoro, Mischi e Acquafredda SUD str. Ferrata FF. SS EST str. Comunale S. Teodoro, Mischi e Acquafredda OVEST str. Comunale S. Teodoro, Mischi e Acquafredda",
+        "source": {
+          "name": "DOC Etna · Disciplinare 28/02/2023 · Allegato",
+          "url": "https://thewinesofetna.com/wp-content/uploads/2023/03/DOC_ETNA___Disciplinare_28_02_23.pdf",
+          "type": "official",
+          "accessed": "2026-10-22"
+        }
+      }
+    },
+    {
+      "id": "etna-contrada-randazzo-imbischi",
+      "name": "Imbischi",
+      "pdf_number": 7,
+      "curve_index": 1797,
+      "number_outline_center": null,
+      "reference_sheets": [],
+      "source_path_repair": null,
+      "sheet_area_inclusion": null,
+      "sampled_max_sheet_departure_m": null,
+      "sheet_sources": [],
+      "validation_kind": "official_toponym",
+      "official_toponym": {
+        "url": "https://map.sitr.regione.sicilia.it/gis/rest/services/ctr_10000/ctr_2013_dbtrs/MapServer/0/query?where=OBJECTID+IN+%28184676%2C184623%2C198066%2C198068%29&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson",
+        "accessed": "2026-10-22",
+        "sha256": "58f57758fe29e76e8dbd9e48b49cad7b4da07e931f5782dedd98a32c3f9370f2",
+        "objectid": 198068,
+        "source_text": "IMBISCHI",
+        "location_inside": true,
+        "limits": "An official toponym point independently supports location, not the surrounding boundary or all legal conditions."
+      },
+      "legal_text": {
+        "text": "1. Contrada Imbischi Confini: NORD fiume Alcantara SUD str. Prov.le S.P. 89 ESTconfine territorio Comune di Castiglione di Sicilia OVESTstr. Comunale S. Teodoro, Mischi e Acquafredda",
+        "source": {
+          "name": "DOC Etna · Disciplinare 28/02/2023 · Allegato",
+          "url": "https://thewinesofetna.com/wp-content/uploads/2023/03/DOC_ETNA___Disciplinare_28_02_23.pdf",
+          "type": "official",
+          "accessed": "2026-10-22"
+        }
+      }
+    }
+  ],
+  "excluded_pdf_numbers": {
+    "1": "circular inset clipping",
+    "2": "circular inset clipping",
+    "5": "official SAN / TEODORO place points lie outside this shape and inside neighbouring Ciarambella",
+    "9": "sheet inclusion about 60%; substantial mismatch",
+    "10": "sheet inclusion about 82%; mismatch",
+    "11": "circular inset clipping",
+    "12": "circular inset clipping",
+    "14": "circular inset clipping",
+    "15": "maximum sheet departure about 173 m exceeds 150 m screening limit",
+    "17": "existing reference retained",
+    "18": "circular inset clipping; existing reference retained",
+    "19": "Calderara identity ambiguous and independent location not verified",
+    "21": "sheet inclusion about 77%; substantial mismatch",
+    "22": "existing reference retained",
+    "23": "circular inset clipping",
+    "24": "independent sheet comparison not performed",
+    "26": "existing reference retained",
+    "27": "sheet inclusion about 86%; mismatch",
+    "28": "independent sheet comparison not performed",
+    "29": "circular inset clipping",
+    "30": "sheet inclusion about 79%; mismatch",
+    "31": "sheet inclusion about 55%; substantial mismatch"
+  },
+  "limits": [
+    "All nine areas are approximate promotional-map references, not official Contrada geometry.",
+    "Official sheets verify broad location only; road/stream legal conditions and historical cadastral changes have not been validated.",
+    "CC BY4.0 cadastral validation data does not grant rights to the source PDF."
+  ]
+}

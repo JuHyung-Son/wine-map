@@ -1,0 +1,38 @@
+{
+  "source_url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/AGRICOLTURA/Aree_vini_DOC_DOCG/aree_produzione_vini.zip",
+  "metadata_url": "https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67",
+  "accessed": "2026-10-22",
+  "dataset_revision": "2025-10-14",
+  "license": "CC-BY-4.0",
+  "sha256": "1289c6e2b3508b59496ea97c5bc2d02d1110ba8a4afd99012e652757b974ed5a",
+  "source_crs": "EPSG:32632",
+  "output_crs": "EPSG:4326",
+  "features": [
+    {
+      "id": "barbaresco",
+      "area_km2": 39.93227108928515,
+      "bbox": [
+        8.057040783335777,
+        44.657911787990464,
+        8.152922516564173,
+        44.757243947079665
+      ],
+      "vertices": 2788
+    },
+    {
+      "id": "barolo",
+      "area_km2": 70.85207972542416,
+      "bbox": [
+        7.893691723295003,
+        44.572082625153186,
+        8.011741941351238,
+        44.677676980576905
+      ],
+      "vertices": 1916
+    }
+  ],
+  "limits": [
+    "Production zones only: not MGA, vineyard registration/suitability or ownership.",
+    "MGA vectors are not imported: OIKOS redistribution terms remain unconfirmed."
+  ]
+}

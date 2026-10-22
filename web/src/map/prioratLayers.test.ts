@@ -60,7 +60,7 @@ it('retains paratge sources and labels when a US navigation region is selected',
 
 it('keeps parcel density source-driven without changing existing vineyard zooms',async()=>{
  const {vineyardLayers}=await import('./style');
- for(const id of ['vineyard-fill','vineyard-line']){const layer=vineyardLayers(true,[],'satellite').find(l=>l.id===id);if(!layer || !('filter' in layer))throw Error('missing filter');expect(layer.filter).toEqual(['all',['!=',['geometry-type'],'Point'],['>=',['zoom'],['coalesce',['get','min_display_zoom'],12]]]);}
+ for(const id of ['vineyard-fill','vineyard-line']){const layer=vineyardLayers(true,[],'satellite').find(l=>l.id===id);if(!layer || !('filter' in layer))throw Error('missing filter');expect(layer.filter).toEqual(['all',['!=',['geometry-type'],'Point'],['>=',['zoom'],['max',['coalesce',['get','min_display_zoom'],12],['match',['get','region'],'barolo',13,'barbaresco',13,'chianti-classico',13,'etna',13,12]]]]);}
 });
 
 it('shows solid paratge boundaries without selection on either basemap',()=>{

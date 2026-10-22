@@ -1,0 +1,92 @@
+{
+  "source_url": "https://www.chianticlassico.com/territorio/uga/",
+  "svg_sha256": "88b0b68b22d96ec74a435fbf778edb09a253a7a0ce51dee0a2ce1b9465583d27",
+  "affine_svg_to_epsg32632": [
+    99.9675987251,
+    0.1550357642,
+    -0.0301715557,
+    -100.302855361,
+    653723.79164,
+    4856627.075979
+  ],
+  "fit_method": "Powell maximum IoU fit of 11 SVG faces against five known UGA (reference simplified 20m), six parameters; calibration not independent validation.",
+  "curve_sampling": "4 samples per SVG curve segment; no extra geographic precision implied",
+  "validation_on_unsimplified_reference": [
+    {
+      "name": "Castellina",
+      "fit_area_iou": 0.9857362475175183,
+      "fit_boundary_hausdorff_m": 161.6698159227353
+    },
+    {
+      "name": "Gaiole",
+      "fit_area_iou": 0.9862018562974109,
+      "fit_boundary_hausdorff_m": 212.84489252188175
+    },
+    {
+      "name": "Radda",
+      "fit_area_iou": 0.9828686099066529,
+      "fit_boundary_hausdorff_m": 149.00044511778418
+    },
+    {
+      "name": "San Casciano",
+      "fit_area_iou": 0.9828032057926412,
+      "fit_boundary_hausdorff_m": 141.05314029864593
+    },
+    {
+      "name": "San Donato in Poggio",
+      "fit_area_iou": 0.9823925677630252,
+      "fit_boundary_hausdorff_m": 421.4795277344806
+    }
+  ],
+  "reference_units": [
+    "Greve",
+    "Montefioralle",
+    "Panzano",
+    "Lamole",
+    "Vagliagli",
+    "Castelnuovo Berardenga"
+  ],
+  "preserved_gis_units": [
+    "Castellina",
+    "Gaiole",
+    "Radda",
+    "San Casciano",
+    "San Donato in Poggio"
+  ],
+  "repairs": [
+    {
+      "class": "st7",
+      "area_change_svg_units": -9.094947017729282e-13
+    },
+    {
+      "class": "st1",
+      "area_change_svg_units": -1.8189894035458565e-12
+    },
+    {
+      "class": "st11",
+      "area_change_svg_units": 1.8189894035458565e-12
+    },
+    {
+      "class": "st12",
+      "area_change_svg_units": 0.0
+    },
+    {
+      "class": "st13",
+      "area_change_svg_units": 1.8189894035458565e-12
+    },
+    {
+      "class": "st14",
+      "area_change_svg_units": 1.2732925824820995e-11
+    },
+    {
+      "name": "Greve",
+      "projected_roundoff_area_change_deg2": 1.214306433183765e-17
+    },
+    {
+      "name": "Vagliagli",
+      "projected_roundoff_area_change_deg2": -9.540979117872439e-18
+    }
+  ],
+  "license": "not-specified",
+  "approx": true
+}

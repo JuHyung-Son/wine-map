@@ -45,7 +45,7 @@ export interface Inset {
 }
 
 /** "producer" and "wine" belong to the region of their data, not of the kind */
-export type FeatureKind = "municipality" | "region" | "priorat" | "vineyard" | "ava" | "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wine" | "parcel" | "commune" | "district";
+export type FeatureKind = "origin" | "origin-unit" | "municipality" | "region" | "priorat" | "vineyard" | "ava" | "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wine" | "parcel" | "commune" | "district";
 
 interface Props {
   filming?: boolean;
@@ -219,7 +219,7 @@ export function MapView(props: Props) {
       center: [4.86, 47.12],
       zoom: 9.3,
       ...props.initialCamera,
-      minZoom: 7,
+      minZoom: 5,
       maxZoom: 18,
       maxPitch: 75,
       maxBounds: [
@@ -246,15 +246,29 @@ export function MapView(props: Props) {
     state.current.onReady(map);
     if (import.meta.env.DEV || new URLSearchParams(location.search).has("debug")) {
       (window as unknown as { __map: MLMap }).__map = map;
+      if (new URLSearchParams(location.search).has("benchmark") && ["127.0.0.1", "localhost"].includes(location.hostname)) {
+        void import("./benchmark").then(({installBenchmark}) => installBenchmark(map));
+      }
     }
     // bottom-right stack, Google-style: attribution, scale, zoom/compass, 3D
     map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
 
-    // On phones the expanded credits cover the layer tile; start them
-    // folded behind the (i) button.
-    if (window.matchMedia("(max-width: 720px)").matches) {
-      map.once("idle", () => container.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
-    }
+    // Start with compact credits so long multi-region attribution does not cover
+    // map legends; users can reopen it. Fold again when entering phone layout.
+    const mobileCredits = window.matchMedia("(max-width: 720px)");
+    const foldCredits = () => {
+      const credits = container.current?.querySelector<HTMLDetailsElement>(".maplibregl-ctrl-attrib");
+      if (credits) {
+        credits.classList.remove("maplibregl-compact-show");
+        credits.open = false;
+      }
+    };
+    foldCredits();
+    map.once("render", foldCredits);
+    map.once("idle", foldCredits);
+    const foldMobileCredits = () => { if (mobileCredits.matches) foldCredits(); };
+    mobileCredits.addEventListener("change", foldMobileCredits);
+    map.once("remove", () => mobileCredits.removeEventListener("change", foldMobileCredits));
     // buildings rise when the map tilts (also after a basemap switch)
     const buildings = () => syncBuildings(map);
     map.on("pitch", buildings);
@@ -319,7 +333,8 @@ export function MapView(props: Props) {
     const pickHit = (point: maplibregl.PointLike): Hit | null => {
       const regionLayers=map.getStyle().layers.filter(l=>l.id.endsWith("-boundary-fill")).map(l=>l.id);
       const municipalLayers=map.getStyle().layers.filter(l=>/-municipal-boundary-(hit|label|outline)$/.test(l.id)).map(l=>l.id);
-      const layers = [...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill"].filter(shown);
+      const geoLayers=map.getStyle().layers.filter(l=>/-geography-(fill|label)$/.test(l.id)).map(l=>l.id);
+      const layers = [...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill"].filter(shown);
       if (!layers.length) return null;
       const feats = map.queryRenderedFeatures(point, { layers });
       const top = (layer: string) => {
@@ -327,6 +342,8 @@ export function MapView(props: Props) {
         for (const f of feats) if (f.layer.id === layer && (!best || ((f.properties.s as number) ?? 0) > ((best.properties.s as number) ?? 0))) best = f;
         return best;
       };
+      const origin = top("region-origin-label");
+      if(origin) return {kind:"region",id:String(origin.properties.regionId),name:String(origin.properties.name)};
       const label = top("cp-lieu-label");
       if (label) return {kind:"parcel",id:label.properties.parcel_id as string,name:label.properties.name as string};
       const district = top("cp-district-label");
@@ -354,8 +371,14 @@ export function MapView(props: Props) {
       if(classified)return {kind:"priorat",id:classified.properties.id as string,name:classified.properties.name as string};
       const paratgeLabel=top("priorat-paratge-label");
       if(paratgeLabel)return {kind:"priorat",id:paratgeLabel.properties.id as string,name:paratgeLabel.properties.name as string};
+      // A visible geographical label wins over underlying vineyard fills;
+      // unlabeled area clicks still prefer the more detailed vineyard.
+      for(const layer of geoLayers.filter(id=>id.endsWith("-geography-label"))) {
+        const f=top(layer);if(f)return {kind:"origin-unit",id:String(f.properties.id),name:String(f.properties.name)};
+      }
       const vineyard = top("vineyard-dot") ?? top("vineyard-label") ?? top("vineyard-fill");
       if (vineyard) return {kind:"vineyard",id:(vineyard.properties.catalog_id ?? vineyard.properties.id) as string,name:((vineyard.properties.catalog_name ?? vineyard.properties.name) as string) || translate("포도밭 구역")};
+      for(const layer of geoLayers){ const f=top(layer); if(f)return {kind:"origin-unit",id:String(f.properties.id),name:String(f.properties.name)}; }
       const priorat = top("priorat-paratge-fill") ?? top("priorat-fill");
       if(priorat) return {kind:"priorat",id:priorat.properties.id as string,name:priorat.properties.name as string};
       const ava = top("ava-fill");
@@ -409,6 +432,7 @@ export function MapView(props: Props) {
         map.getCanvas().style.cursor = h ? "pointer" : "";
         setHover(h?.kind === "climat" ? h.id : null);
         if (map.getLayer("ava-hover")) map.setFilter("ava-hover",idsFilter(h?.kind === "ava" ? [h.id] : []));
+        for (const layer of map.getStyle().layers) if(layer.id.endsWith("-geography-hover")) map.setFilter(layer.id,idsFilter(h?.kind === "origin-unit" ? [h.id] : []));
         const labelledAVA = h?.kind === "ava" && map.queryRenderedFeatures({layers:["ava-label","ava-parent-label","ava-selected-label"]}).some(f=>f.properties.id===h.id);
         const text = [labelledAVA ? "" : h?.name, soilAt(e.point)].filter(Boolean).join("\n");
         if (text) popup.setLngLat(e.lngLat).setText(translate(text)).addTo(map);
@@ -420,6 +444,7 @@ export function MapView(props: Props) {
       popup.remove();
       setHover(null);
       if (map.getLayer("ava-hover")) map.setFilter("ava-hover",idsFilter([]));
+      for (const layer of map.getStyle().layers) if(layer.id.endsWith("-geography-hover")) map.setFilter(layer.id,idsFilter([]));
     });
     map.on("click", (e) => {
       if(state.current.filming)return;
@@ -709,6 +734,7 @@ export function MapView(props: Props) {
       if (map.getLayer("vineyard-point-pick")) map.setFilter("vineyard-point-pick",["all",["==",["get","location_kind"],"point"],vineyardPickFilter(p.vineyard ?? [])]);
       if (map.getLayer("vineyard-pick")) map.setFilter("vineyard-pick",["all",["!=",["geometry-type"],"Point"],vineyardPickFilter(p.vineyard ?? [])]);
       for (const id of ["ava-pick", "ava-selected-fill", "ava-selected-label"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.ava));
+      for (const layer of map.getStyle().layers) if(layer.id.endsWith("-geography-pick")) map.setFilter(layer.id,idsFilter(p.geography ?? []));
       if (map.getLayer("bx-pick")) map.setFilter("bx-pick", idsFilter(p.bordeaux));
       if (map.getLayer("climat-pick")) map.setFilter("climat-pick", idsFilter(p.climats));
       (map.getSource("pick") as maplibregl.GeoJSONSource | undefined)?.setData(p.point);
@@ -771,6 +797,7 @@ export function MapView(props: Props) {
 
   return <>
     <div ref={container} className="map" role="application" aria-label={translate("부르고뉴 클리마 지도")} />
+    <a className="map-source-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
     {vineyardError && <div className="canopy-error" role="alert">{translate("밭 데이터를 불러오지 못했습니다. 지도를 이동하거나 새로고침해 주세요.")}</div>}
     {props.config.basemapProvider === "usgs" && avaFillError && <div className="canopy-error" role="alert">{translate("지역 색상을 불러오지 못했습니다. 새로고침해 주세요.")}</div>}
     {props.canopy && terrain && analysis === "none" && canopyStatus === "error" &&

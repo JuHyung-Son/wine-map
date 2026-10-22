@@ -1,0 +1,448 @@
+{
+  "provenance": {
+    "admin_url": "https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:7560d0b2-7ae9-421d-94f7-5fac2791f5b9",
+    "admin_request": {
+      "url": "https://geoservices.csi.it/ms/wfs/taims/rp-01/taimswfs/bdtre_amm?service=WFS&request=GetFeature&version=1.0.0&typename=comune&filter=%3CFilter+xmlns%3D%22http%3A%2F%2Fwww.opengis.net%2Fogc%22%3E%3COr%3E%3CPropertyIsEqualTo+matchCase%3D%22false%22%3E%3CPropertyName%3Ecomune_nom%3C%2FPropertyName%3E%3CLiteral%3EBarolo%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3CPropertyIsEqualTo+matchCase%3D%22false%22%3E%3CPropertyName%3Ecomune_nom%3C%2FPropertyName%3E%3CLiteral%3ECastiglione+Falletto%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3CPropertyIsEqualTo+matchCase%3D%22false%22%3E%3CPropertyName%3Ecomune_nom%3C%2FPropertyName%3E%3CLiteral%3ECherasco%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3CPropertyIsEqualTo+matchCase%3D%22false%22%3E%3CPropertyName%3Ecomune_nom%3C%2FPropertyName%3E%3CLiteral%3EDiano+d%27Alba%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3CPropertyIsEqualTo+matchCase%3D%22false%22%3E%3CPropertyName%3Ecomune_nom%3C%2FPropertyName%3E%3CLiteral%3EGrinzane+Cavour%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3CPropertyIsEqualTo+matchCase%3D%22false%22%3E%3CPropertyName%3Ecomune_nom%3C%2FPropertyName%3E%3CLiteral%3ELa+Morra%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3CPropertyIsEqualTo+matchCase%3D%22false%22%3E%3CPropertyName%3Ecomune_nom%3C%2FPropertyName%3E%3CLiteral%3EMonforte+d%27Alba%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3CPropertyIsEqualTo+matchCase%3D%22false%22%3E%3CPropertyName%3Ecomune_nom%3C%2FPropertyName%3E%3CLiteral%3ENovello%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3CPropertyIsEqualTo+matchCase%3D%22false%22%3E%3CPropertyName%3Ecomune_nom%3C%2FPropertyName%3E%3CLiteral%3ERoddi%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3CPropertyIsEqualTo+matchCase%3D%22false%22%3E%3CPropertyName%3Ecomune_nom%3C%2FPropertyName%3E%3CLiteral%3ESerralunga+d%27Alba%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3CPropertyIsEqualTo+matchCase%3D%22false%22%3E%3CPropertyName%3Ecomune_nom%3C%2FPropertyName%3E%3CLiteral%3EVerduno%3C%2FLiteral%3E%3C%2FPropertyIsEqualTo%3E%3C%2FOr%3E%3C%2FFilter%3E",
+      "names": [
+        "Barolo",
+        "Castiglione Falletto",
+        "Cherasco",
+        "Diano d'Alba",
+        "Grinzane Cavour",
+        "La Morra",
+        "Monforte d'Alba",
+        "Novello",
+        "Roddi",
+        "Serralunga d'Alba",
+        "Verduno"
+      ],
+      "accessed": "2026-10-22"
+    },
+    "admin_sha256": "1f46615a1b3c9f109578643bbf3c7b3ab00d2ba0559cdc7fd39e5533de03f7ff",
+    "production_sha256": "a98444c7590b9e53e2c16690ec1ff6aed77978099b2845531559a0d0b632c5b5",
+    "source_crs": "EPSG:32632",
+    "output_crs": "EPSG:4326",
+    "license": "CC-BY-4.0",
+    "method": "intersection of official DOCG production area and official administrative polygons",
+    "meaning": "municipal_production_context",
+    "uncovered_docg_fraction": 0.013002143745605507,
+    "unassigned_fragments": [
+      {
+        "area_ha": 89.88954269496878,
+        "centroid": [
+          7.97656261557891,
+          44.65494513677936
+        ]
+      },
+      {
+        "area_ha": 0.6386175363023217,
+        "centroid": [
+          7.933403807488737,
+          44.580571238822884
+        ]
+      },
+      {
+        "area_ha": 0.4727608085622178,
+        "centroid": [
+          7.915197217154641,
+          44.60558503550464
+        ]
+      },
+      {
+        "area_ha": 0.2720602180143261,
+        "centroid": [
+          7.918556322021928,
+          44.60665188869382
+        ]
+      },
+      {
+        "area_ha": 0.2141695588171474,
+        "centroid": [
+          7.934792681441473,
+          44.57742851103753
+        ]
+      },
+      {
+        "area_ha": 0.12459724967830511,
+        "centroid": [
+          7.9127452207657445,
+          44.6231051302577
+        ]
+      },
+      {
+        "area_ha": 0.0802510428234864,
+        "centroid": [
+          7.934918847528261,
+          44.57494071808857
+        ]
+      },
+      {
+        "area_ha": 0.06909671145950003,
+        "centroid": [
+          7.935628156681423,
+          44.57400390572849
+        ]
+      },
+      {
+        "area_ha": 0.06380554165341161,
+        "centroid": [
+          7.971371836534122,
+          44.66328772916493
+        ]
+      },
+      {
+        "area_ha": 0.039141408795701056,
+        "centroid": [
+          7.910051743026361,
+          44.62337127638857
+        ]
+      },
+      {
+        "area_ha": 0.03511589279926915,
+        "centroid": [
+          8.01126790961457,
+          44.61406843935008
+        ]
+      },
+      {
+        "area_ha": 0.0311824068939582,
+        "centroid": [
+          7.927433295502857,
+          44.57935758252067
+        ]
+      },
+      {
+        "area_ha": 0.02344117254941987,
+        "centroid": [
+          7.973673710211057,
+          44.6647140398681
+        ]
+      },
+      {
+        "area_ha": 0.023172001660602,
+        "centroid": [
+          7.929392734214687,
+          44.58010636097577
+        ]
+      },
+      {
+        "area_ha": 0.022455966966923483,
+        "centroid": [
+          7.969846543841672,
+          44.66135306317695
+        ]
+      },
+      {
+        "area_ha": 0.01732326228280843,
+        "centroid": [
+          7.966891632759655,
+          44.6600560182496
+        ]
+      },
+      {
+        "area_ha": 0.016236350256474574,
+        "centroid": [
+          7.967959566031543,
+          44.66121498268209
+        ]
+      },
+      {
+        "area_ha": 0.015410860704788797,
+        "centroid": [
+          7.919537069969951,
+          44.610749045780054
+        ]
+      },
+      {
+        "area_ha": 0.015390916649211247,
+        "centroid": [
+          7.938442088325529,
+          44.57269142450536
+        ]
+      },
+      {
+        "area_ha": 0.012386259891904113,
+        "centroid": [
+          8.011316351867594,
+          44.61468546731939
+        ]
+      },
+      {
+        "area_ha": 0.01112213353494749,
+        "centroid": [
+          7.970011799113058,
+          44.662832878899266
+        ]
+      },
+      {
+        "area_ha": 0.0076166253652471825,
+        "centroid": [
+          7.937404232449512,
+          44.57332905018841
+        ]
+      },
+      {
+        "area_ha": 0.005532533542239645,
+        "centroid": [
+          7.97337331265677,
+          44.66372195843136
+        ]
+      },
+      {
+        "area_ha": 0.004866853865888133,
+        "centroid": [
+          7.910758195601739,
+          44.6233738099022
+        ]
+      },
+      {
+        "area_ha": 0.004082497473252312,
+        "centroid": [
+          7.931255204393506,
+          44.58161451972105
+        ]
+      },
+      {
+        "area_ha": 0.0026507683088001083,
+        "centroid": [
+          7.967242937097573,
+          44.65606211316553
+        ]
+      },
+      {
+        "area_ha": 0.00244882172782319,
+        "centroid": [
+          7.930756068212943,
+          44.58126032202574
+        ]
+      },
+      {
+        "area_ha": 0.001942664419893741,
+        "centroid": [
+          7.91486871358921,
+          44.622893205463996
+        ]
+      },
+      {
+        "area_ha": 0.0017278965561361623,
+        "centroid": [
+          7.968534780910575,
+          44.656467096573344
+        ]
+      },
+      {
+        "area_ha": 0.0014739370058148963,
+        "centroid": [
+          7.9751406496038975,
+          44.66363128276445
+        ]
+      },
+      {
+        "area_ha": 0.0011330582832061004,
+        "centroid": [
+          7.926531207310826,
+          44.57928510034024
+        ]
+      },
+      {
+        "area_ha": 0.0005465804863564618,
+        "centroid": [
+          7.969010003229509,
+          44.65853461251559
+        ]
+      },
+      {
+        "area_ha": 0.0004180149456905253,
+        "centroid": [
+          7.974005023601557,
+          44.66455918663887
+        ]
+      },
+      {
+        "area_ha": 0.00033297418014667464,
+        "centroid": [
+          7.9339752485207455,
+          44.57797235342328
+        ]
+      },
+      {
+        "area_ha": 0.00026182980977378946,
+        "centroid": [
+          7.938937488090096,
+          44.57215498650205
+        ]
+      },
+      {
+        "area_ha": 0.00025430062094657557,
+        "centroid": [
+          7.969885238356885,
+          44.66256518639475
+        ]
+      }
+    ],
+    "alba_conflict_ha": 90.05665399865106,
+    "alba_sha256": "7244955ae05cec8be097385b3cbcfd1931f7d82d0f977ee954ed1c06bf47a432",
+    "legal_source": "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24322",
+    "legal_basis": "Article 3 production area municipalities and Article 8 municipal names. No claim of independently verified municipal MGA geometry.",
+    "limits": [
+      "공식 코뮌 경계와 DOCG 생산구역을 겹쳐 만든 참고 구역입니다. 해당 코뮌 안의 생산구역을 보여 주며, 별도로 확인된 MGA 법정 경계·재배 적격 필지·소유권을 뜻하지 않습니다.",
+      "The official DOCG and eleven municipal datasets leave 1.30% unassigned. The largest ~89.89 ha fragment is within current BDTRE Alba and outside OIKOS DOCG/MGA; this is a source conflict, not rounding. No gap is filled by proximity."
+    ]
+  },
+  "features": [
+    {
+      "id": "it-barolo-mga-del-comune-di-verduno",
+      "municipality": "Verduno",
+      "administrative_area_ha": 731.8835497569136,
+      "production_context_ha": 320.98548743650235,
+      "outside_docg_removed_ha": 410.89806232041076,
+      "bbox": [
+        7.916179570726454,
+        44.655699346542406,
+        7.956679891173543,
+        44.67727279110282
+      ],
+      "projection_roundoff_repair_deg2": 0
+    },
+    {
+      "id": "it-barolo-mga-del-comune-di-manforte-d-alba",
+      "municipality": "Monforte d'Alba",
+      "administrative_area_ha": 2562.562114461082,
+      "production_context_ha": 1538.5594192410394,
+      "outside_docg_removed_ha": 1024.002695220044,
+      "bbox": [
+        7.931467903026338,
+        44.57208262515319,
+        8.000787781056767,
+        44.62648893554334
+      ],
+      "projection_roundoff_repair_deg2": 1.1104398650596536e-15
+    },
+    {
+      "id": "it-barolo-mga-del-comune-di-barolo",
+      "municipality": "Barolo",
+      "administrative_area_ha": 558.2293670809034,
+      "production_context_ha": 558.2293670701256,
+      "outside_docg_removed_ha": 1.0777167782029506e-08,
+      "bbox": [
+        7.9190428307903,
+        44.59947680669943,
+        7.958072079340546,
+        44.627816634932834
+      ],
+      "projection_roundoff_repair_deg2": 0
+    },
+    {
+      "id": "it-barolo-mga-del-comune-di-roddi",
+      "municipality": "Roddi",
+      "administrative_area_ha": 941.8467064666141,
+      "production_context_ha": 59.328233517907,
+      "outside_docg_removed_ha": 882.5184729487062,
+      "bbox": [
+        7.9405769766726655,
+        44.65933693156761,
+        7.975969076252439,
+        44.677676980576905
+      ],
+      "projection_roundoff_repair_deg2": 0
+    },
+    {
+      "id": "it-barolo-mga-del-comune-di-diano-d-alba",
+      "municipality": "Diano d'Alba",
+      "administrative_area_ha": 1773.7198918749045,
+      "production_context_ha": 177.45004739599315,
+      "outside_docg_removed_ha": 1596.2698444789044,
+      "bbox": [
+        7.978905033445236,
+        44.629141817538404,
+        8.007937661811951,
+        44.657581184514314
+      ],
+      "projection_roundoff_repair_deg2": -2.710505431213761e-20
+    },
+    {
+      "id": "it-barolo-mga-del-comune-di-grinzane-cavour",
+      "municipality": "Grinzane Cavour",
+      "administrative_area_ha": 367.48624106662555,
+      "production_context_ha": 285.22021977798664,
+      "outside_docg_removed_ha": 82.26602128863857,
+      "bbox": [
+        7.979433531886332,
+        44.64837418238233,
+        8.00793732639501,
+        44.668147695409324
+      ],
+      "projection_roundoff_repair_deg2": 0
+    },
+    {
+      "id": "it-barolo-mga-del-comune-di-serralunga-dalba",
+      "municipality": "Serralunga d'Alba",
+      "administrative_area_ha": 842.5692824664295,
+      "production_context_ha": 842.3325315960186,
+      "outside_docg_removed_ha": 0.2367508704142101,
+      "bbox": [
+        7.9775583302301865,
+        44.586234080536684,
+        8.011741941351238,
+        44.647956594132765
+      ],
+      "projection_roundoff_repair_deg2": 0
+    },
+    {
+      "id": "it-barolo-mga-del-comune-di-la-morra",
+      "municipality": "La Morra",
+      "administrative_area_ha": 2435.7445523485417,
+      "production_context_ha": 2178.725975686452,
+      "outside_docg_removed_ha": 257.01857666209554,
+      "bbox": [
+        7.896853033854034,
+        44.61819398107584,
+        7.9732147637447675,
+        44.67430564943358
+      ],
+      "projection_roundoff_repair_deg2": 0
+    },
+    {
+      "id": "it-barolo-mga-del-comune-di-novello",
+      "municipality": "Novello",
+      "administrative_area_ha": 1156.1445371714524,
+      "production_context_ha": 525.4381123149703,
+      "outside_docg_removed_ha": 630.70642485648,
+      "bbox": [
+        7.911647542257073,
+        44.579091963407436,
+        7.950430756631843,
+        44.61022604484309
+      ],
+      "projection_roundoff_repair_deg2": 0
+    },
+    {
+      "id": "it-barolo-mga-del-comune-di-cherasco",
+      "municipality": "Cherasco",
+      "administrative_area_ha": 8106.170103880138,
+      "production_context_ha": 34.86107097851188,
+      "outside_docg_removed_ha": 8071.309032901613,
+      "bbox": [
+        7.893691723295003,
+        44.62219617932658,
+        7.907803369280782,
+        44.66895693537795
+      ],
+      "projection_roundoff_repair_deg2": 0
+    },
+    {
+      "id": "it-barolo-mga-del-comune-di-castiglione-falletto",
+      "municipality": "Castiglione Falletto",
+      "administrative_area_ha": 471.9546149207857,
+      "production_context_ha": 471.95461492078465,
+      "outside_docg_removed_ha": 0.0,
+      "bbox": [
+        7.958929738754196,
+        44.613604499393766,
+        7.987323455676433,
+        44.64890855043641
+      ],
+      "projection_roundoff_repair_deg2": 0
+    }
+  ]
+}

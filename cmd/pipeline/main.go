@@ -22,6 +22,7 @@ import (
 	"time"
 
 	"winemap/internal/dem"
+	"winemap/internal/geography"
 )
 
 func main() {
@@ -30,11 +31,17 @@ func main() {
 	// is shared.
 	debug.SetMemoryLimit(2 << 30)
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: pipeline dem|build|extras [flags]")
+		fmt.Fprintln(os.Stderr, "usage: pipeline dem|build|extras|geography [flags]")
 		os.Exit(2)
 	}
 	var err error
 	switch os.Args[1] {
+	case "geography":
+		fs := flag.NewFlagSet("geography", flag.ExitOnError)
+		input := fs.String("src", "", "source geographical GeoJSON")
+		output := fs.String("out", "", "output PMTiles path")
+		_ = fs.Parse(os.Args[2:])
+		err = geography.Build(*input, *output)
 	case "dem":
 		fs := flag.NewFlagSet("dem", flag.ExitOnError)
 		src := fs.String("src", ".data/raw/dem/asc", "directory of per-department ASC folders")

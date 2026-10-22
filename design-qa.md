@@ -357,3 +357,107 @@ final result: passed (local viewport vineyard rendering; catalog locations remai
 - 검증: 작업 브랜치 go test ./... / go vet ./... / staticcheck ./... 통과. 병합 상태 master go build ./... / go vet ./... / staticcheck ./... 통과. master npm ci, 웹 build/tsc, 22 파일 112 테스트 통과.
 - 커밋 대상은 코드·콘텐츠·문서. .data 및 .tmp의 지도 산출물/캡처는 git 제외 상태 유지. 론 줌7 경계는 이후 배포 시 재생성 데이터 업로드가 필요함.
 - push 및 운영 배포는 수행하지 않음. 실명 밭 명부의 미연결 데이터 문제는 별도 미완료 상태 유지.
+
+# 2026-10-22 이탈리아 지도 — 사용자 선택 1번안
+
+final result: passed
+
+이 판정은 아래 지도 표현/상호작용 범위에 한정한다. 전체 산지 데이터 완성, 모든 원본의 법정 정확도, 운영 배포 또는 FPS 동등성 판정이 아니다. 앞의 다른 기능 검증 기록은 보존한다.
+
+## 비교 근거
+
+- Source visual truth: `/Users/juhyung/.codex/generated_images/01a16275-b841-7e02-b25a-19d5446fc432/exec-ffb42240-81a8-4567-8d2a-aa75d6dc5d23.png` — 가장 최근 제시한 독립 이미지 중 첫 번째, 사용자 ‘1번’ 승인.
+- 최종 구현: `/Users/juhyung/projects/wine-map/.tmp/shots/italy-round3/final-overview.png`.
+- 원본1488×1056, 구현1440×1024 CSS 및 캡처. 거의 같은 화면 비율의 전체 보기, 비율 왜곡/강제 확대 없이 함께 비교. CSS density1로 비교했으며 원본의 가상 지리 형상과 제품의 실제 도형은 같지 않다.
+- State: 한국어, 위성, 키안티 클라시코 전체 보기, 미선택, 2D, 지도 안내/출처 접힘.
+- 최종 source와 구현을 같은 도구 입력에서 함께 열어 외곽/내부/이름/범례의 위계를 비교했다. 지도 형상의 픽셀 일치가 아니라 승인한 표현 위계를 적용했다.
+- 별도 상세 상태: `.tmp/shots/italy-round3/selected-guide.png` — 선택 강조/패널/지도 안내. `.tmp/shots/italy-round3/barolo-en.png` — 영어 상세 확대.
+- Mobile: `.tmp/shots/italy-round3/mobile-overview.png`, `mobile-3d.png`. 390×844, touch, deviceScaleFactor3; 실제 canvas backing780/CSS390으로 지도의 DPR2 상한 확인. 캡처 비교는 CSS 크기로 정규화했다. 실제 기기 검증 아님.
+- 전체 화면에서 지도 제목·범례·컨트롤 글자가 읽혀 추가 crop은 만들지 않았다. 선택 상태의 상세 안내는 별도 캡처에서 평가했다.
+
+## Findings / 수정 이력
+
+- [P1, 해결] 전체 보기의 생산자 점·MGA 접미사·밭 선이 산지 외곽보다 강함. 확대 조건과 작은 생산자 점, 약한 내부 경계, 접미사 없는 이름으로 변경. 최종 전체 보기에서 키안티 외곽과 제목이 먼저 읽히고 생산자 점 벽이 없음.
+- [P2, 해결] UGA 이름이 과도하게 작음. 첫 구현 캡처 `overview.png`에서 확인하여 zoom10 기준12→14px, zoom13 15px/zoom16 16px로 보강. 최종 캡처에서 확인.
+- [P2, 해결] 상시 긴 범례 설명과 반복 행정 구분. 같은 의미 병합, ‘지도 안내’ 접이식 표시. 전체 보기 UGA/DOCG2개만 존재하는 DOM assertion 통과; 필수 한계/출처 내용 유지.
+- [P2, 해결] 출처 목록의 class만 제거해도 HTML details가 열린 채 남아 하단 범례를 가림. 실제 최신 빌드에서 발견 후 `credits.open=false`와 초기 로딩 후 접힘을 함께 적용. 재빌드·새로고침 이후 기본 접힘 assertion, 실제 출처 펼침→닫기, 최종 캡처로 확인.
+- [P2, 해결] 지리 구역 클릭 때 영역 강조 부족. gold selected outline과 hover outline 추가. Montefioralle 클릭→8개 와인 상세→닫기 및 안내 팝오버 확인.
+- 남은 actionable P0/P1/P2 없음(이 검증 범위).
+
+## Required fidelity surfaces
+
+1. **Fonts/typography:** 기존 제품 sans-serif와 지도 글리프 사용. 생성 시안의 serif 대제목은 서비스 폰트 일관성 때문에 복제하지 않았다. 중심 이름+작은 DOCG, 하위 이름 순서와 대비 유지. 라벨 충돌 회피 때문에 전체 보기에서11개를 전부 강제 노출하지 않으며 확대하면 추가로 나타난다.
+2. **Spacing/layout:** 기존 검색/가로 스크롤 산지 메뉴/우측 조작 유지. 시안보다 실제 산지 도형이 세로로 길고 폭이 좁은 것은 실제 GIS 외곽과 fitBounds 결과다. 이름 잘림·고정 조작부 가림 없음. 범례는 기존 밝은 토큰으로 작게2행, 안내는 필요할 때만 펼침. 패널 상태 안내가 지도 밖으로 넘지 않음.
+3. **Colors/tokens:** 키안티 외곽 gold `#e8bf69`, 위성 내부선 cream `#e9ddc8`, 일반지도 내부선 `#6e5b4b`; 범례와 같은 선색. 실제 위성 색상은 변경하지 않음. 산지 전체보다 내부 면을 약하게 유지하여 원본보다 절제된 표현. 바롤로/바르바레스코의 기존 산지색 유지는 의도적.
+4. **Image quality/assets:** 실제 위성·정사영상과 출처 있는 GIS만 사용. mock의 재구성된 경계/도시점/나무 질감은 제품 데이터로 생성하지 않았다. 기존 아이콘과 지도 라이브러리 사용. 확대 배경 해상도는 제공 원본에 따르며 전역 위성 색 필터 없음.
+5. **Copy/content:** MGA/UGA는 지리 구분, DOCG와 분리. 지도 접미사 반복 제거, 상세에는 approx와 출처·오차·비법정 경계 안내 유지. 역사적 지적 참고는 현재 필지/식재/소유로 설명하지 않음. 한국어·영어 번역 및 누락 검사 통과.
+
+## 실제 흐름 및 체크리스트
+
+- [x] 최초 진입 → Chianti 이동 → 전체 보기 → 선택/안내 → 닫기.
+- [x] 바롤로/바르바레스코 이동, 영어 화면, 확대 시 정보 밀도.
+- [x] 일반지도 선택 후 새로고침 유지 확인. 테스트 종료 때 한국어·위성 복원.
+- [x] 모바일 touch/DPR3, 3D 확대, 가로 넘침 없음, 지도 캔버스 DPR2.
+- [x] 최신 서버 데이터, 최신 웹 build/tsc, 관련 단위검사, 최종 브라우저 error 로그 빈 배열.
+- [x] 기본 출처 접힘/재열기/닫기 및 범례 중복 assertion.
+- [x] 자료 및 미완료 항목을 `docs/italy-round3-status.md`로 분리.
+
+## Follow-up / 미검증
+
+- 전체 GeoJSON 로딩은 유지; 타일/범위 LOD, FPS·메모리 계측, 실제 모바일 기기는 미검증.
+- 참고면의 법정 정확도·재배포 허가가 이 QA로 확보되는 것은 아니다.
+- 남은 P3: 더 넓은 화면에서의 산지 메뉴 가로 스크롤 구성은 기존 제품 방식이며 이번에 재설계하지 않음.
+- 커밋·push·운영 배포 없음.
+
+## 2026-10-22 — 에트나 제외 위치 보완 4차
+
+- 범위: 기존 지도/상세 패널에 생산자41·참고면16·추정점4 반영. 새 화면/디자인 방향 변경 없음.
+- Istine 한국어 데스크톱 검색·상세·확대: 원본 도형과 ≈ 라벨 및 한계/출처 확인. 선택 강조는 기존 금색 유지, 일반 참고면 경계는 점선 적용.
+- Fèlsina Santa Maria 영어390×844: Colli Senesi 문구, 본문 줄바꿈, 가로 넘침 없음 확인. Ricasoli Colledilà: 대표점이며 polygon unconfirmed 문구 확인.
+- `.tmp/shots/italy-round4/istine-ko.png`, `felsina-mobile-en.png`, `ricasoli-point-en.png`.
+- 현재 지도에 16개 모두를 동시에 켜서 원본과 시각 대조한 검증은 아님. 전체20개 API/도형 유효성 검증과 대표 화면검증을 구분. FPS/실기기 재측정 없음.
+
+## 2026-10-22 — 산지 버튼 줄 휠 스크롤 수정
+
+- 원인 재현: 데스크톱 region-chips에 가로 overflow가 있으나 세로 휠은 scrollLeft=0 유지. 가로 제스처는 기존에도 작동했다.
+- 최소 수정: 네이티브 non-passive wheel listener로 넘치는 줄에서만 우세한 휠 축을 가로 이동에 적용. Ctrl 확대·넘치지 않는 모바일 메뉴는 가로채지 않는다. React ref 해제 때 listener 제거.
+- 최신 로컬 build/tsc, RegionNavigation 회귀4개, diff whitespace 검사 통과.
+- 실제 IAB 휠 down/up/right 순서 scrollLeft 0→625→0→625 assert. 키안티 산지 선택 정상. 모바일390px 시트 menuWidth=scrollWidth=350, 문서 가로 넘침 없음. 기본 데스크톱 크기로 복귀. console error 0건.
+- `.tmp/shots/region-navigation-scroll.png`. 운영 배포 없음. 실제 물리 마우스 모델별 검사는 하지 않았고 브라우저 입력 자동화로 검증했다.
+
+## 2026-10-22 — 바롤로 일반 재배 구역 숨김
+
+- 사용자 요청에 따라 바롤로의 catalog 미연결 일반 재배 구역을 지도 면·선·라벨·선택/클릭 대상에서 제외. 원본/다운로드 자료 삭제 아님. DOCG·MGA·catalog 연결 Vigna는 유지. 산지 선택이 아니라 feature의 region 속성과 REGIONS 설정으로 처리.
+- 웹 build/tsc 및 관련5파일32검사 통과. MapLibre 실제 필터 평가로 위성/일반, 면/점/라벨/선택 모두 바롤로 무명 구역 제외·연결 밭 유지·다른 산지 불변 검사.
+- 최신 로컬 IAB: 바롤로 최초 이동→2단계 확대→일반 포도밭 범례 없음/등록 Vigna 범례 있음 확인→Vigna Paradiso 라벨 직접 클릭→상세 heading assert→닫기. DOCG/MGA 유지. console error 0건.
+- 캡처 `.tmp/shots/barolo-no-growing-area.png`. 이번 필터 변경에 대한 모바일 별도 재검증 및 운영 배포는 미실시.
+- 별도 앞선 요청: 에트나 개요에서 색 면/범례 없이 이름만 보이는 것을 확인하고 `docs/new-region-checklist.md`에 원인과 새 산지 절차를 정리. 에트나 화면 수정 완료로 보고하지 않음.
+
+## 2026-10-22 바롤로·바르바레스코 포도밭 구역 데이터 제거
+
+- 앞선 바롤로 일반 재배 구역 숨김을 대체하는 명시적 삭제 요청. 두 산지 OSM 도형 4,464개, Vigna 필지 도형 613개, 카탈로그 95개와 뀌베의 밭 참조 21개를 제거했다. 뀌베 자체·생산자·DOCG/MGA와 다른 산지 데이터는 유지했다.
+- OSM 빌드 대상에서 두 산지를 제외하고 Vigna 생성기를 제거했다. 후속 importer도 Vigna/과거 지적필지를 재추가하지 않는다. 서버는 이전 OSM 파일이 남아 있어도 읽지 않는다. 단순 숨김 옵션과 폐기된 지적도 표시 코드는 제거했다.
+- 삭제 기록: `docs/piemonte-vineyard-removal-report.json` (원본 전체가 아닌 삭제 레코드 해시·건수·보존 파일 해시). 기존 원본 조사·과거 보고서는 이력이며 현재 서비스 데이터가 아니다.
+- 검증: 웹 build/타입 검사, 관련 Vitest 28개, Go 대상 4개 테스트와 `go vet ./internal/server`, Python 삭제/round3/round4 총 6개 통과. OSM 생성기를 다시 실행해 두 산지가 생성되지 않고 키안티·에트나 파일 해시가 유지됨을 확인했다. 전체 서버 테스트는 수정 전 테스트 바이너리로 시작한 장시간 실행을 중단하고, 실패한 테스트 픽스처·기대 개수를 수정한 후 영향 대상 테스트를 재실행했다. 전체 suite 통과로 보고하지 않는다.
+- 최신 로컬 서버 PID 46873: 두 산지 다운로드와 삭제된 Vigna 상세 API 404, Piemonte bbox 줌 11/13/16 모두 도형 0. 바롤로 와인 81개·바르바레스코 와인 376개 유지. 키안티·에트나 포도밭 API 유지.
+- 실제 IAB: 새로고침 → 바롤로 확대 → 바르바레스코 확대에서 일반 포도밭/Vigna 선·라벨·범례가 없고 DOCG/MGA·생산자 표시 유지 확인. Vigna Borgese 검색에는 뀌베만 남고 상세를 열어도 삭제된 밭 연결 없음. 패널 닫기 확인. 콘솔 error 0.
+- 화면: `.tmp/shots/barolo-vineyards-removed.png`, `.tmp/shots/barbaresco-vineyards-removed.png`. 이번 변경의 모바일·영어 전체 흐름 및 운영 배포는 수행하지 않았다.
+
+## 2026-10-23 이탈리아 완료 기준 감사
+
+- 결과와 미검증 범위: `docs/italy-checklist-audit.md`, 개별 미확보 ID: `docs/italy-checklist-audit.json`.
+- 에트나 참고면 표시 시작·색/범례를 산지 설정으로 보정했다. 전체 DOC 경계를 만들지 않았다.
+- 일반지도를 기존 서버 90일 디스크 캐시에 연결하고 OSM 출처를 상시 표시했다. 실제 일반지도 디스크 hit 확인, 대량 선취득 없음.
+- 최신 웹 build, 전체 Vitest 176개 및 최종 영향 범위 24개, IGN 패키지와 서버 대상 검사, Python 데이터/삭제 회귀 통과. 전체 Go suite·전후 성능·실기기 검증은 미실시.
+- IAB 한국어 데스크톱 개요/산지 정보 열기·닫기, 영어 모바일 메뉴·일반/위성 전환·새로고침 배경 유지·확대/축소 확인. 모바일 개요에서도 확보 참고면이 보이며 일반지도에서는 대비가 약하다. 캡처 `.tmp/shots/italy-checklist-etna-overview.png`, `.tmp/shots/italy-checklist-etna-mobile.png`.
+- 모바일 에트나 3D 전환에서 실제 화산 지형과 참고면을 확인하고 2D로 복귀했다. 캡처 `.tmp/shots/italy-checklist-etna-mobile-3d.png`. FPS 측정을 의미하지 않는다.
+
+## 2026-10-23 Round5 데이터·벡터 타일
+
+- 추가: Giacomo Grassi 공식 주소점1, Quercione·Quadri 도식 참고면2, 에트나 DOC 근사 개요. 정확한 식재/소유/법정 경계로 표시하지 않는다.
+- 3개 지리 구분 소스를 PMTiles/MVT로 변경. z7–14 LOD, 원래 경계선 분리, 출처 원본 보존. Piemonte 삭제 밭 복구 없음.
+- 최신 웹 build 및 Vitest177개, Go geography/server 대상 검사, Python round5/round4/followup/Piemonte 삭제 회귀 통과. 전체 Go suite는 이번 범위에서 실행하지 않았다.
+- 실제 IAB 데스크톱 KO: 최신 새로고침, 에트나 전체 참고 윤곽 표시, 확대 시 개요 숨김, 바르바레스코 Asili 클릭→MGA 상세/뀌베10개→닫기 정상. 콘솔 error0. 모바일390×844 EN: 메뉴에서 Etna 이동, 위성 위 근사 DOC 윤곽 표시 확인.
+- 캡처: `.tmp/shots/italy-round5-etna-doc.png`, `.tmp/shots/italy-round5-mobile-en.png`.
+- 1340×1494 DPR2 동일 환경, 4개 산지 각2D/3D 3회, 3초 회전 실제 렌더 측정. before/after 모든24개행 loaded=true 확인. 상세는 `docs/italy-performance-round5.json`. main-thread heap만이며 GPU/프로세스/워커 메모리, 실기기, 운영 냉캐시 성능은 미검증. 데이터도 일부 바뀌어 완전한 단일변수 실험은 아니다.
+- 미확보를 숨기지 않음: 키안티 위치10/밭17, 에트나 법정 DOC/Contrada115. 운영 배포 없음.

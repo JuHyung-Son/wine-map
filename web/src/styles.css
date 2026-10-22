@@ -1965,6 +1965,29 @@ html.page-mode #root {
   color: var(--ink-soft);
 }
 
+.italy-guide { margin-block: 32px; }
+.italy-guide .origin-status { padding: 12px 16px; background: var(--paper-2); color: var(--ink-soft); }
+.origin-classes, .origin-facts { margin: 16px 0; }
+.origin-classes > div, .origin-facts > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.origin-classes dt, .origin-facts dt { color: var(--ink-soft); }
+.origin-classes dd, .origin-facts dd { margin: 0; }
+.origin-classes p, .origin-facts p { margin: 4px 0 0; }
+.origin-facts dd > span { margin-left: 12px; color: var(--ink-soft); }
+.origin-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 28px 0 16px; font-weight: 600; }
+.origin-picker select { max-width: 100%; min-height: 44px; padding: 8px 32px 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; }
+.origin-picker select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.origin-example { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); }
+.origin-sources, .origin-terms { color: var(--ink-soft); }
+.origin-sources summary, .origin-terms summary, .origin-units summary { min-height: 44px; padding-block: 10px; cursor: pointer; color: var(--ink); }
+.origin-units ul { max-height: 280px; overflow-y: auto; padding-left: 20px; }
+.origin-terms { margin-top: 16px; }
+.origin-terms dt { margin-top: 16px; font-weight: 600; color: var(--ink); }
+.origin-terms dd { margin: 4px 0 12px; }
+@media (max-width: 520px) {
+  .origin-classes > div, .origin-facts > div { grid-template-columns: 1fr; gap: 4px; }
+  .origin-example { padding: 16px; }
+}
+
 .page-body ul {
   padding-left: 20px;
 }
@@ -2509,3 +2532,18 @@ html[lang="en"] .r-ko, html[lang="en"] .place-ko { display: none; }
 .media-save p {font-size:13px;line-height:1.5;margin:8px 0;color:var(--muted);}
 .map-export footer:has(.media-save) {flex-wrap:wrap;}
 .map-export footer .media-save {text-align:right;max-width:100%;}
+
+/* Reuse the classification fields inside the existing narrow map detail panel. */
+.place .origin-example { padding: 0; border: 0; border-radius: 0; }
+.place .origin-facts > div { grid-template-columns: 1fr; gap: 4px; }
+
+/* Keep provenance accessible without permanent text strips over the map. */
+.legends { max-width: min(620px, calc(100vw - 210px)); }
+.legend { flex-wrap: wrap; max-width: 100%; white-space: normal; align-items: center; }
+.legend-info details { position: relative; }
+.legend-info summary { cursor: pointer; color: var(--muted); font-size: 11px; }
+.legend-info p { position: absolute; bottom: 24px; left: 0; width: min(320px, 55vw); padding: 12px; margin: 0; border-radius: 8px; background: var(--paper); box-shadow: var(--float-shadow); line-height: 1.6; }
+.app.with-panel .legends { max-width: max(180px, calc(100vw - 700px)); }
+
+/* OSM credit stays visible even while the longer source list is collapsed. */
+.map-source-credit { position: absolute; bottom: 0; right: 28px; z-index: 3; padding: 2px 6px; background: #fffffff0; color: #333; font-size: 10px; line-height: 18px; text-decoration: underline; border-radius: 4px 0 0 0; }

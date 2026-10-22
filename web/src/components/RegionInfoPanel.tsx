@@ -1,14 +1,22 @@
-import {useState} from 'react';
+import {useState,type ReactNode} from 'react';
 import type {RegionConfig} from '../regions';
 import {translate} from '../locale';
 import {PanelShell,Close} from './ExtraPanel';
-export function RegionInfoPanel({config,municipality,...shell}:{config:RegionConfig;municipality?:string;collapsed:boolean;onClose:()=>void;onToggle:()=>void}){
+import {OriginClassification} from './ItalyGuide';
+export function RegionInfoPanel({config,municipality,wines,onPickUnit,...shell}:{config:RegionConfig;municipality?:string;wines?:ReactNode;onPickUnit?:(id:string)=>void;collapsed:boolean;onClose:()=>void;onToggle:()=>void}){
  const [query,setQuery]=useState('');
  const info=config.originInfo;
  const units=info?.units.filter(u=>(!municipality||u.municipality===municipality)).filter(u=>`${u.name} ${u.municipality} ${u.province}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()))??[];
  return <PanelShell label="산지 정보" {...shell}>
   <header className="place-head"><h2>{municipality??translate(config.name)}</h2><Close onClose={shell.onClose}/></header>
-  <section className="place-sec"><p>{translate(municipality?'행정 경계와 재배 구획은 DO 등급·생산자 소유 경계가 아닙니다.':config.areaLegend.note??'')}</p></section>
+  <section className="place-sec"><p>{translate(municipality?(config.municipalBoundary?.note??'행정 경계와 재배 구획은 DO 등급·생산자 소유 경계가 아닙니다.'):config.areaLegend.note??'')}</p></section>
+  {config.originClassification?.boundary?.note&&<p className="place-sec note">{translate(config.originClassification.boundary.note)}</p>}
+  {config.originClassification&&<section className="place-sec">
+   <OriginClassification example={config.originClassification} onPickUnit={onPickUnit}/>
+   <p className="note">{translate('지도 위 산지 이름은 탐색용 위치 표기입니다. 정사영상은 촬영 연도의 모습이며 현재 재배 상태나 소유권을 뜻하지 않습니다.')}</p>
+  </section>}
+  {config.elevation?.note&&<details className="place-sec"><summary>{translate("지형 자료")}</summary><p>{translate(config.elevation.note)}</p></details>}
+  {wines}
   {municipality&&config.municipalBoundary&&<section className="place-sec"><a href={config.municipalBoundary.sourceUrl} target="_blank" rel="noreferrer">{translate('행정 경계')}</a></section>}
   {info&&<>
    <section className="place-sec"><h3>{translate('공식 지리 단위')}</h3>

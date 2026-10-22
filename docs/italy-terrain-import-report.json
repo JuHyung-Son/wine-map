@@ -1,0 +1,79 @@
+{
+  "source": "TINITALY 1.1 (2023), INGV",
+  "native_resolution_m": 10,
+  "license": "CC-BY-4.0",
+  "source_url": "https://tinitaly.pi.ingv.it/Download_Area1_1.html",
+  "minzoom": 10,
+  "maxzoom": 14,
+  "tile_size": 256,
+  "encoding": "terrarium",
+  "vertical_datum": null,
+  "processing": "EPSG:32632 to EPSG:3857, bilinear resampling, Terrarium encoding. Complete tiles with a one-pixel valid guard only. Other tiles use separate Mapzen context, never zero-fill.",
+  "inputs": [
+    {
+      "region": "barolo",
+      "sha256": "589cb393562127617a0b8825adf15a3593df66f42be957e7024fd7c9a8631326",
+      "url": "https://tinitaly.pi.ingv.it/TINItaly_1_1/wcs?service=WCS&version=1.0.0&request=GetCoverage&coverage=TINItaly_1_1%3Atinitaly_dem&crs=EPSG%3A32632&bbox=411020%2C4932260%2C427100%2C4949130&resx=10&resy=10&format=GeoTIFF",
+      "requested_geographic_box": [
+        7.88,
+        44.54,
+        8.08,
+        44.69
+      ]
+    },
+    {
+      "region": "barbaresco",
+      "sha256": "d647207f2da1a0578f6d7eb54bb43b65a5636f8eb400d2c11c8cf5194225f17a",
+      "url": "https://tinitaly.pi.ingv.it/TINItaly_1_1/wcs?service=WCS&version=1.0.0&request=GetCoverage&coverage=TINItaly_1_1%3Atinitaly_dem&crs=EPSG%3A32632&bbox=421490%2C4944420%2C432720%2C4955660&resx=10&resy=10&format=GeoTIFF",
+      "requested_geographic_box": [
+        8.01,
+        44.65,
+        8.15,
+        44.75
+      ]
+    },
+    {
+      "region": "chianti-classico",
+      "sha256": "5053d12c213267d34c42bc94b98569526c80fadade3cab076e90b2ebd951d9b1",
+      "url": "https://tinitaly.pi.ingv.it/TINItaly_1_1/wcs?service=WCS&version=1.0.0&request=GetCoverage&coverage=TINItaly_1_1%3Atinitaly_dem&crs=EPSG%3A32632&bbox=669120%2C4796270%2C710900%2C4845180&resx=10&resy=10&format=GeoTIFF",
+      "requested_geographic_box": [
+        11.1,
+        43.3,
+        11.6,
+        43.73
+      ]
+    },
+    {
+      "region": "etna",
+      "sha256": "a6987f2556ed2b0fae8cde0959a260544a9754d96da2ff6c2362e9d342804050",
+      "url": "https://tinitaly.pi.ingv.it/TINItaly_1_1/wcs?service=WCS&version=1.0.0&request=GetCoverage&coverage=TINItaly_1_1%3Atinitaly_dem&crs=EPSG%3A32632&bbox=1007740%2C4172730%2C1052280%2C4223190&resx=10&resy=10&format=GeoTIFF",
+      "requested_geographic_box": [
+        14.78,
+        37.56,
+        15.25,
+        37.99
+      ]
+    }
+  ],
+  "regions": {
+    "barolo": {
+      "tiles": 92,
+      "skipped_incomplete": 63
+    },
+    "barbaresco": {
+      "tiles": 43,
+      "skipped_incomplete": 45
+    },
+    "chianti-classico": {
+      "tiles": 763,
+      "skipped_incomplete": 118
+    },
+    "etna": {
+      "tiles": 639,
+      "skipped_incomplete": 173
+    }
+  },
+  "tiles": 1519,
+  "bytes": 156198437,
+  "citation": "Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023). TINITALY, a digital elevation model of Italy with a 10 meters cell size (Version 1.1). INGV. https://doi.org/10.13127/tinitaly/1.1"
+}

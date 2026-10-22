@@ -1,0 +1,233 @@
+package server
+
+import (
+	"encoding/json"
+	"os"
+	"strings"
+	"testing"
+)
+
+func originFixture(t *testing.T) OriginCatalog {
+	t.Helper()
+	b, e := os.ReadFile("../../content/origins.json")
+	if e != nil {
+		t.Fatal(e)
+	}
+	var c OriginCatalog
+	if e = json.Unmarshal(b, &c); e != nil {
+		t.Fatal(e)
+	}
+	return c
+}
+func TestOriginCatalog(t *testing.T) {
+	c := originFixture(t)
+	if err := validateOriginCatalog(c); err != nil {
+		t.Fatal(err)
+	}
+	if len(c.Origins) != 8 || len(c.Units) != 391 {
+		t.Fatal("unexpected collection scope")
+	}
+	for _, o := range c.Origins {
+		if (o.Boundary != nil) != set("barolo", "barbaresco", "chianti-classico")[o.ID] || !set("not_collected", "partial", "complete")[o.UnitsStatus] {
+			t.Fatal("unreviewed boundary or collection claim")
+		}
+	}
+	if c.Origins[3].Designation != "DOC" || c.Origins[3].Geography.Term != "Contrada" {
+		t.Fatal("Etna classification")
+	}
+}
+func TestOriginCatalogRejectsInvalidRelationships(t *testing.T) {
+	cases := map[string]func(*OriginCatalog){
+		"duplicate origin":               func(c *OriginCatalog) { c.Origins = append(c.Origins, c.Origins[0]) },
+		"cru is not a legal designation": func(c *OriginCatalog) { c.Origins[0].Designation = "Grand Cru" },
+		"wine term is not geography": func(c *OriginCatalog) {
+			c.Units = []GeographicalUnit{{ID: "unit", Name: "Riserva", Kind: "Riserva", OriginID: "barolo", Sources: c.Origins[0].Sources}}
+		},
+		"missing source":       func(c *OriginCatalog) { c.Origins[0].Sources = nil },
+		"missing checked date": func(c *OriginCatalog) { c.Origins[0].Sources[0].Accessed = "" },
+		"unknown origin": func(c *OriginCatalog) {
+			c.Units = []GeographicalUnit{{ID: "unit", Name: "Example", Kind: "MGA", OriginID: "missing", Sources: c.Origins[0].Sources}}
+		},
+		"partial without units":  func(c *OriginCatalog) { c.Origins[0].UnitsStatus = "partial" },
+		"complete without units": func(c *OriginCatalog) { c.Origins[0].UnitsStatus = "complete" },
+		"administration is not legal origin": func(c *OriginCatalog) {
+			c.Origins[0].Boundary = &OriginBoundary{URL: "/data/admin.geojson", Meaning: "administrative", License: "CC-BY-4.0", Source: c.Origins[0].Sources[0]}
+		},
+		"unlicensed geometry": func(c *OriginCatalog) {
+			c.Origins[0].Boundary = &OriginBoundary{URL: "/data/origin.geojson", Meaning: "appellation", Source: c.Origins[0].Sources[0]}
+		},
+	}
+	for name, change := range cases {
+		t.Run(name, func(t *testing.T) {
+			c := originFixture(t)
+			c.Units = nil
+			for i := range c.Origins {
+				c.Origins[i].UnitsStatus = "not_collected"
+			}
+			change(&c)
+			if validateOriginCatalog(c) == nil {
+				t.Fatal("invalid content accepted")
+			}
+		})
+	}
+	c := originFixture(t)
+	c.Units = nil
+	for i := range c.Origins {
+		c.Origins[i].UnitsStatus = "not_collected"
+	}
+	c.Origins[0].UnitsStatus = "partial"
+	c.Units = []GeographicalUnit{{ID: "example", Name: "Example fixture", Kind: "MGA", OriginID: "barolo", Sources: c.Origins[0].Sources}}
+	if err := validateOriginCatalog(c); err != nil {
+		t.Fatal(err)
+	}
+	c.Units = append(c.Units, c.Units[0])
+	if validateOriginCatalog(c) == nil {
+		t.Fatal("duplicate unit accepted")
+	}
+}
+func TestOriginContentAPI(t *testing.T) {
+	c, err := loadOriginCatalog("../../content")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := &Server{origins: c}
+	r := get(t, s.Handler(), "/api/origins", false)
+	if r.Code != 200 || !strings.Contains(r.Body.String(), `"designation":"DOCG"`) {
+		t.Fatalf("%d %s", r.Code, r.Body.String())
+	}
+	missing, err := loadOriginCatalog(t.TempDir())
+	if err != nil || missing != nil {
+		t.Fatal("optional content should stay absent")
+	}
+}
+
+// Synthetic fixtures exercise the joins independently of optional local map data.
+func TestOriginWineJoins(t *testing.T) {
+	c := originFixture(t)
+	s := &Server{origins: &c}
+	p := Producer{ID: "fixture-winery", Name: "Fixture Winery", Region: "barolo", Kind: "winery", Sources: []string{"https://example.test/winery"}, Wines: []Wine{{ID: "fixture-wine", Name: "Rabajà Riserva", Colour: "rouge", Appellation: "origin:barbaresco", GeographicalUnits: []string{"barbaresco-mga-rabaja"}, WineTerms: []string{"Riserva"}, SourceURL: "https://example.test/wine"}}}
+	ws, err := s.buildWines([]Producer{p})
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := ws.wineByID["fixture-wine"]
+	if w.Appellation.Designation != "DOCG" || w.Appellation.Grade != "" || w.Appellation.BBox != nil || w.Appellation.Point != nil {
+		t.Fatalf("legal origin mistaken for mapped rank: %+v", w.Appellation)
+	}
+	if len(ws.byPlace["origin:barbaresco"]) != 1 || len(ws.byPlace["origin-unit:barbaresco-mga-rabaja"]) != 1 || w.Producer != p.ID {
+		t.Fatal("missing origin/wine/producer join")
+	}
+	for _, tc := range []struct {
+		name   string
+		mutate func(*Producer)
+	}{
+		{"foreign unit", func(p *Producer) { p.Wines[0].GeographicalUnits = []string{"barolo-mga-rocche-di-castiglione"} }},
+		{"invented rank", func(p *Producer) { p.Wines[0].WineTerms = []string{"Grand Cru"} }},
+		{"unsourced link", func(p *Producer) { p.Wines[0].SourceURL = "" }},
+		{"unrelated country", func(p *Producer) { p.Region = "burgundy" }},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			q := p
+			q.Wines = append([]Wine(nil), p.Wines...)
+			tc.mutate(&q)
+			if _, err := s.buildWines([]Producer{q}); err == nil {
+				t.Fatal("invalid relationship accepted")
+			}
+		})
+	}
+}
+
+func TestItalianCollectedContent(t *testing.T) {
+	c := originFixture(t)
+	var all []Producer
+	if _, err := readContent("../../content/producers.json", &all); err != nil {
+		t.Fatal(err)
+	}
+	var ps []Producer
+	for _, p := range all {
+		if set("barolo", "barbaresco", "chianti-classico", "etna")[p.Region] {
+			ps = append(ps, p)
+		}
+	}
+	if len(ps) != 626 {
+		t.Fatalf("Italian producers: %d", len(ps))
+	}
+	s := &Server{origins: &c, vineyards: &vineyardData{named: map[string]NamedVineyard{}}}
+	var vineyards []NamedVineyard
+	if _, err := readContent("../../content/us-vineyards.json", &vineyards); err != nil {
+		t.Fatal(err)
+	}
+	for _, v := range vineyards {
+		if set("barolo", "barbaresco", "chianti-classico", "etna")[v.Region] {
+			s.vineyards.named[v.ID] = v
+		}
+	}
+	if len(s.vineyards.named) != 46 {
+		t.Fatal("named vineyard scope")
+	}
+
+	ws, err := s.buildWines(ps)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.content.wines = ws
+	if len(ws.wineByID) != 1423 {
+		t.Fatalf("Italian wines: %d", len(ws.wineByID))
+	}
+	for _, p := range ps {
+		if len(p.Sources) == 0 || p.Accessed == "" {
+			t.Fatalf("missing producer provenance: %s", p.ID)
+		}
+		if p.LonLat != nil && p.CoordEvidence == "" {
+			t.Fatal("unsourced winery coordinate")
+		}
+	}
+	for ref, want := range map[string]int{"origin:barolo": 81, "origin:barbaresco": 376, "origin:chianti-classico": 624, "origin:etna": 192, "origin:toscana": 103, "origin:terre-siciliane": 17} {
+		r := get(t, s.Handler(), "/api/wines?place="+ref, false)
+		var body PlaceWines
+		if err := json.Unmarshal(r.Body.Bytes(), &body); err != nil {
+			t.Fatal(err)
+		}
+		if r.Code != 200 || len(body.Wines) != want {
+			t.Fatalf("%s: status%d count%d", ref, r.Code, len(body.Wines))
+		}
+	}
+	unknown := 0
+	for _, w := range ws.wineByID {
+		if w.Appellation == nil {
+			unknown++
+			if !strings.Contains(w.Note, "원산지 표기는") {
+				t.Fatal("missing uncertainty note", w.ID)
+			}
+		}
+		if w.SourceURL == "" || (w.Appellation != nil && (w.Appellation.Kind != "origin" || w.Appellation.Grade != "")) {
+			t.Fatalf("invalid origin wine: %s", w.ID)
+		}
+	}
+	if unknown != 21 {
+		t.Fatal("unexpected unclassified wines", unknown)
+	}
+}
+
+func TestOriginContextIsNotCertifiedBoundary(t *testing.T) {
+	c := originFixture(t)
+	for _, u := range c.Units {
+		if u.ContextBoundary == nil {
+			continue
+		}
+		if u.Boundary != nil {
+			t.Fatal("municipal context replaced legal geometry")
+		}
+		u.ContextBoundary.Approx = false
+		if validateOriginCatalog(c) == nil {
+			t.Fatal("certified context accepted")
+		}
+		u.ContextBoundary.Approx = true
+		u.ContextBoundary.Meaning = "geographical_unit"
+		if validateOriginCatalog(c) == nil {
+			t.Fatal("context relabeled as MGA")
+		}
+		return
+	}
+	t.Fatal("missing municipal context fixture")
+}

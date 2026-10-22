@@ -1,0 +1,375 @@
+{
+  "checked_on": "2026-10-23",
+  "scope": "19 missing Chianti named vineyard boundaries; research only",
+  "counts": {
+    "targets_investigated": 19,
+    "new_approx_reference_polygon_candidates_for_main_review": 2,
+    "remaining_without_recommended_boundary_candidate": 17,
+    "new_surveyed_or_legal_boundaries": 0,
+    "new_points": 0
+  },
+  "candidate_contract": "Only pagliarese-candidates.geojson two features may be reviewed for integration. pagliarese-all-reviewed.geojson includes rejected Pozzi and must not be bulk imported.",
+  "items": [
+    {
+      "id": "named-it-vineyard-fontodi-vigna-del-sorbo",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.fontodi.com/Vigna-del-Sorbo.html",
+      "paths_checked": [
+        "Fresh official Italian product page and correct Italian PDF, rendered and visually inspected",
+        "Fresh homepage/about-page map and public download links",
+        "Round4 importer company PDF / terrace description reused",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "One-page official technical sheets contain product data and bottle image, no geographic polygon, GPS, cadastral key or map. Embedded q=Fontodi Google map is winery only. Church/terrace descriptions do not identify a unique current parcel.",
+      "new_correction": "Italian Terrazze page correctly links files/schedaterrazze.pdf. Prior English-page Sorbo link failure must not be generalized to all language pages.",
+      "raw_evidence": "raw/fontodi-sorbo.pdf"
+    },
+    {
+      "id": "named-it-vineyard-fontodi-terrazze-san-leolino",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.fontodi.com/Terrazze-San-Leolino.html",
+      "paths_checked": [
+        "Fresh official Italian product page and correct Italian PDF, rendered and visually inspected",
+        "Fresh homepage/about-page map and public download links",
+        "Round4 importer company PDF / terrace description reused",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "One-page official technical sheets contain product data and bottle image, no geographic polygon, GPS, cadastral key or map. Embedded q=Fontodi Google map is winery only. Church/terrace descriptions do not identify a unique current parcel.",
+      "new_correction": "Italian Terrazze page correctly links files/schedaterrazze.pdf. Prior English-page Sorbo link failure must not be generalized to all language pages.",
+      "raw_evidence": "raw/fontodi-terrazze.pdf"
+    },
+    {
+      "id": "named-it-vineyard-ricasoli-colledila",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.ricasoli.com/wp-content/uploads/2022/02/cartina-modificata-feb-2022-1.jpg",
+      "paths_checked": [
+        "Fresh public WordPress media indexes for mappa/colledila/roncicone/ceniprimo",
+        "New2020cru map,2018 visitor/front maps,2021-2025named images inspected",
+        "Official2025 sustainability map reused and actual CTR feature matching attempted",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "Map colored regions describe soil groups, not complete wine-vineyard boundaries. New photos are oblique landscapes or bottles with no closed verified boundary. Visitor map is facilities/animal itinerary.2025 geology map toCTR SIFT gave84tentative matches but only5RANSAC inliers with implausible reflected transform; rejected, not exported.",
+      "existing_points": "Round4 four location points remain separate and are not new boundaries. No Roncicone/CeniPrimo point created.",
+      "raw_evidence": "raw/ricasoli-alternatives-sheet.jpg; ricasoli-ctr-attempt.json"
+    },
+    {
+      "id": "named-it-vineyard-ricasoli-roncicone",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.ricasoli.com/wp-content/uploads/2022/02/cartina-modificata-feb-2022-1.jpg",
+      "paths_checked": [
+        "Fresh public WordPress media indexes for mappa/colledila/roncicone/ceniprimo",
+        "New2020cru map,2018 visitor/front maps,2021-2025named images inspected",
+        "Official2025 sustainability map reused and actual CTR feature matching attempted",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "Map colored regions describe soil groups, not complete wine-vineyard boundaries. New photos are oblique landscapes or bottles with no closed verified boundary. Visitor map is facilities/animal itinerary.2025 geology map toCTR SIFT gave84tentative matches but only5RANSAC inliers with implausible reflected transform; rejected, not exported.",
+      "existing_points": "Round4 four location points remain separate and are not new boundaries. No Roncicone/CeniPrimo point created.",
+      "raw_evidence": "raw/ricasoli-alternatives-sheet.jpg; ricasoli-ctr-attempt.json"
+    },
+    {
+      "id": "named-it-vineyard-ricasoli-ceniprimo",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.ricasoli.com/wp-content/uploads/2022/02/cartina-modificata-feb-2022-1.jpg",
+      "paths_checked": [
+        "Fresh public WordPress media indexes for mappa/colledila/roncicone/ceniprimo",
+        "New2020cru map,2018 visitor/front maps,2021-2025named images inspected",
+        "Official2025 sustainability map reused and actual CTR feature matching attempted",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "Map colored regions describe soil groups, not complete wine-vineyard boundaries. New photos are oblique landscapes or bottles with no closed verified boundary. Visitor map is facilities/animal itinerary.2025 geology map toCTR SIFT gave84tentative matches but only5RANSAC inliers with implausible reflected transform; rejected, not exported.",
+      "existing_points": "Round4 four location points remain separate and are not new boundaries. No Roncicone/CeniPrimo point created.",
+      "raw_evidence": "raw/ricasoli-alternatives-sheet.jpg; ricasoli-ctr-attempt.json"
+    },
+    {
+      "id": "named-it-vineyard-ricasoli-vigna-casalferro",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.ricasoli.com/wp-content/uploads/2022/02/cartina-modificata-feb-2022-1.jpg",
+      "paths_checked": [
+        "Fresh public WordPress media indexes for mappa/colledila/roncicone/ceniprimo",
+        "New2020cru map,2018 visitor/front maps,2021-2025named images inspected",
+        "Official2025 sustainability map reused and actual CTR feature matching attempted",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "Map colored regions describe soil groups, not complete wine-vineyard boundaries. New photos are oblique landscapes or bottles with no closed verified boundary. Visitor map is facilities/animal itinerary.2025 geology map toCTR SIFT gave84tentative matches but only5RANSAC inliers with implausible reflected transform; rejected, not exported.",
+      "existing_points": "Round4 four location points remain separate and are not new boundaries. No Roncicone/CeniPrimo point created.",
+      "raw_evidence": "raw/ricasoli-alternatives-sheet.jpg; ricasoli-ctr-attempt.json"
+    },
+    {
+      "id": "named-it-vineyard-ricasoli-vigna-pecchierino",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.ricasoli.com/wp-content/uploads/2022/02/cartina-modificata-feb-2022-1.jpg",
+      "paths_checked": [
+        "Fresh public WordPress media indexes for mappa/colledila/roncicone/ceniprimo",
+        "New2020cru map,2018 visitor/front maps,2021-2025named images inspected",
+        "Official2025 sustainability map reused and actual CTR feature matching attempted",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "Map colored regions describe soil groups, not complete wine-vineyard boundaries. New photos are oblique landscapes or bottles with no closed verified boundary. Visitor map is facilities/animal itinerary.2025 geology map toCTR SIFT gave84tentative matches but only5RANSAC inliers with implausible reflected transform; rejected, not exported.",
+      "existing_points": "Round4 four location points remain separate and are not new boundaries. No Roncicone/CeniPrimo point created.",
+      "raw_evidence": "raw/ricasoli-alternatives-sheet.jpg; ricasoli-ctr-attempt.json"
+    },
+    {
+      "id": "named-it-vineyard-ricasoli-vigna-sodacci",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.ricasoli.com/wp-content/uploads/2022/02/cartina-modificata-feb-2022-1.jpg",
+      "paths_checked": [
+        "Fresh public WordPress media indexes for mappa/colledila/roncicone/ceniprimo",
+        "New2020cru map,2018 visitor/front maps,2021-2025named images inspected",
+        "Official2025 sustainability map reused and actual CTR feature matching attempted",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "Map colored regions describe soil groups, not complete wine-vineyard boundaries. New photos are oblique landscapes or bottles with no closed verified boundary. Visitor map is facilities/animal itinerary.2025 geology map toCTR SIFT gave84tentative matches but only5RANSAC inliers with implausible reflected transform; rejected, not exported.",
+      "existing_points": "Round4 four location points remain separate and are not new boundaries. No Roncicone/CeniPrimo point created.",
+      "raw_evidence": "raw/ricasoli-alternatives-sheet.jpg; ricasoli-ctr-attempt.json"
+    },
+    {
+      "id": "named-it-vineyard-castello-di-meleto-vigna-meleto",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.castellomeleto.it/it/vigneti-nel-chianti/vigna-meleto",
+      "paths_checked": [
+        "Fresh individual page, named map and all-site map",
+        "New producer-branded38page catalogue p12 map of7named vineyards (third-partyhost)",
+        "Official2023ortho two extents and OSM hamlet/corner context",
+        "Official Netsens case-description route",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "PNG opaque-preview large polygons are invisible alpha0 RGB remnants, not displayed boundaries. Visible sketch contains scattered crop markings and cartoon roads; individual pin establishes broad name placement, not a complete independently registered polygon. Named OSM Casi/Poggiarso/Vertine are settlement nodes, never substituted as vineyard coordinates.",
+      "raw_evidence": "raw/meleto-meleto.png",
+      "remaining_gap": "Need full named parcel export or independently registered visible outline; protected Netsens/GIS login not accessed."
+    },
+    {
+      "id": "named-it-vineyard-castello-di-meleto-vigna-casi",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.castellomeleto.it/it/vigneti-nel-chianti/vigna-casi",
+      "paths_checked": [
+        "Fresh individual page, named map and all-site map",
+        "New producer-branded38page catalogue p12 map of7named vineyards (third-partyhost)",
+        "Official2023ortho two extents and OSM hamlet/corner context",
+        "Official Netsens case-description route",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "PNG opaque-preview large polygons are invisible alpha0 RGB remnants, not displayed boundaries. Visible sketch contains scattered crop markings and cartoon roads; individual pin establishes broad name placement, not a complete independently registered polygon. Named OSM Casi/Poggiarso/Vertine are settlement nodes, never substituted as vineyard coordinates.",
+      "raw_evidence": "raw/meleto-casi.png",
+      "remaining_gap": "Need full named parcel export or independently registered visible outline; protected Netsens/GIS login not accessed."
+    },
+    {
+      "id": "named-it-vineyard-castello-di-meleto-vigna-trebbio",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.castellomeleto.it/it/vigneti-nel-chianti/vigna-trebbio",
+      "paths_checked": [
+        "Fresh individual page, named map and all-site map",
+        "New producer-branded38page catalogue p12 map of7named vineyards (third-partyhost)",
+        "Official2023ortho two extents and OSM hamlet/corner context",
+        "Official Netsens case-description route",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "PNG opaque-preview large polygons are invisible alpha0 RGB remnants, not displayed boundaries. Visible sketch contains scattered crop markings and cartoon roads; individual pin establishes broad name placement, not a complete independently registered polygon. Named OSM Casi/Poggiarso/Vertine are settlement nodes, never substituted as vineyard coordinates.",
+      "raw_evidence": "raw/meleto-trebbio.png",
+      "remaining_gap": "Need full named parcel export or independently registered visible outline; protected Netsens/GIS login not accessed."
+    },
+    {
+      "id": "named-it-vineyard-castello-di-meleto-vigna-poggiarso",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.castellomeleto.it/it/vigneti-nel-chianti/vigna-poggiarso",
+      "paths_checked": [
+        "Fresh individual page, named map and all-site map",
+        "New producer-branded38page catalogue p12 map of7named vineyards (third-partyhost)",
+        "Official2023ortho two extents and OSM hamlet/corner context",
+        "Official Netsens case-description route",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "PNG opaque-preview large polygons are invisible alpha0 RGB remnants, not displayed boundaries. Visible sketch contains scattered crop markings and cartoon roads; individual pin establishes broad name placement, not a complete independently registered polygon. Named OSM Casi/Poggiarso/Vertine are settlement nodes, never substituted as vineyard coordinates.",
+      "raw_evidence": "raw/meleto-poggiarso.png",
+      "remaining_gap": "Need full named parcel export or independently registered visible outline; protected Netsens/GIS login not accessed."
+    },
+    {
+      "id": "named-it-vineyard-castello-di-meleto-vigna-san-piero",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.castellomeleto.it/it/vigneti-nel-chianti/vigna-san-piero",
+      "paths_checked": [
+        "Fresh individual page, named map and all-site map",
+        "New producer-branded38page catalogue p12 map of7named vineyards (third-partyhost)",
+        "Official2023ortho two extents and OSM hamlet/corner context",
+        "Official Netsens case-description route",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "PNG opaque-preview large polygons are invisible alpha0 RGB remnants, not displayed boundaries. Visible sketch contains scattered crop markings and cartoon roads; individual pin establishes broad name placement, not a complete independently registered polygon. Named OSM Casi/Poggiarso/Vertine are settlement nodes, never substituted as vineyard coordinates.",
+      "raw_evidence": "raw/meleto-san-piero.png",
+      "remaining_gap": "Need full named parcel export or independently registered visible outline; protected Netsens/GIS login not accessed."
+    },
+    {
+      "id": "named-it-vineyard-castello-di-meleto-vigna-cerreta",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.castellomeleto.it/it/vigneti-nel-chianti/vigna-cerreta",
+      "paths_checked": [
+        "Fresh individual page, named map and all-site map",
+        "New producer-branded38page catalogue p12 map of7named vineyards (third-partyhost)",
+        "Official2023ortho two extents and OSM hamlet/corner context",
+        "Official Netsens case-description route",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "PNG opaque-preview large polygons are invisible alpha0 RGB remnants, not displayed boundaries. Visible sketch contains scattered crop markings and cartoon roads; individual pin establishes broad name placement, not a complete independently registered polygon. Named OSM Casi/Poggiarso/Vertine are settlement nodes, never substituted as vineyard coordinates.",
+      "raw_evidence": "raw/meleto-cerreta.png",
+      "remaining_gap": "Need full named parcel export or independently registered visible outline; protected Netsens/GIS login not accessed."
+    },
+    {
+      "id": "named-it-vineyard-castello-di-meleto-vigna-parabuio",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://www.castellomeleto.it/it/vigneti-nel-chianti/vigna-parabuio",
+      "paths_checked": [
+        "Fresh individual page, named map and all-site map",
+        "New producer-branded38page catalogue p12 map of7named vineyards (third-partyhost)",
+        "Official2023ortho two extents and OSM hamlet/corner context",
+        "Official Netsens case-description route",
+        "Public ARTEA menzioni2012 PDF and2025 datastore schema"
+      ],
+      "counterevidence": "PNG opaque-preview large polygons are invisible alpha0 RGB remnants, not displayed boundaries. Visible sketch contains scattered crop markings and cartoon roads; individual pin establishes broad name placement, not a complete independently registered polygon. Named OSM Casi/Poggiarso/Vertine are settlement nodes, never substituted as vineyard coordinates.",
+      "raw_evidence": "raw/meleto-parabuio.png",
+      "remaining_gap": "Need full named parcel export or independently registered visible outline; protected Netsens/GIS login not accessed."
+    },
+    {
+      "id": "named-it-vineyard-felsina-pozzi",
+      "checked_on": "2026-10-23",
+      "geometry_file": "pagliarese-all-reviewed.geojson (HELD, DO NOT IMPORT)",
+      "status": "held_local_distortion",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "recommended_for_main_review": false,
+      "source_url": "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "source_element_index": 2831,
+      "method": "Source SVG exact polygon transformed by fixed local affine using 2023 Regione Toscana orthophoto, with 7 held-out features",
+      "independent_validation": "pagliarese-validation.json: 3 fit controls + 7 withheld physical corners/roof centers, RMSE34.276m/max56.477m; not a surveyed accuracy bound",
+      "source_area_ha": 1.67,
+      "reference_geometry_area_ha": 2.4149875806187704,
+      "counterevidence": "Transformed schematic crosses the farm road and includes olive/non-planted land on its western side. 44.6% area excess is not explained by planting-date changes. Do not import this polygon.",
+      "uncertainty_m": 100,
+      "uncertainty_meaning": "conservative display guidance only, not measured confidence interval or maximum error"
+    },
+    {
+      "id": "named-it-vineyard-felsina-quercione",
+      "checked_on": "2026-10-23",
+      "geometry_file": "pagliarese-candidates.geojson",
+      "status": "approximate_reference_recommended_for_main_review",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "recommended_for_main_review": true,
+      "source_url": "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "source_element_index": 3340,
+      "method": "Source SVG exact polygon transformed by fixed local affine using 2023 Regione Toscana orthophoto, with 7 held-out features",
+      "independent_validation": "pagliarese-validation.json: 3 fit controls + 7 withheld physical corners/roof centers, RMSE34.276m/max56.477m; not a surveyed accuracy bound",
+      "source_area_ha": 6.5,
+      "reference_geometry_area_ha": 5.460984412159192,
+      "counterevidence": "Reference footprint covers a triangular portion of the identifiable planted parcel, but excludes its southern planted continuation. Source extent is not the whole present vineyard.",
+      "uncertainty_m": 100,
+      "uncertainty_meaning": "conservative display guidance only, not measured confidence interval or maximum error"
+    },
+    {
+      "id": "named-it-vineyard-felsina-quadri",
+      "checked_on": "2026-10-23",
+      "geometry_file": "pagliarese-candidates.geojson",
+      "status": "approximate_reference_recommended_for_main_review",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "recommended_for_main_review": true,
+      "source_url": "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "source_element_index": 2839,
+      "method": "Source SVG exact polygon transformed by fixed local affine using 2023 Regione Toscana orthophoto, with 7 held-out features",
+      "independent_validation": "pagliarese-validation.json: 3 fit controls + 7 withheld physical corners/roof centers, RMSE34.276m/max56.477m; not a surveyed accuracy bound",
+      "source_area_ha": 2.27,
+      "reference_geometry_area_ha": 2.864762372734168,
+      "counterevidence": "Western schematic edge extends into woodland/track margin and northeast edge is inset relative to visible planting. 26.2% area excess and local distortion remain; source illustration only, not a planted-rows boundary.",
+      "uncertainty_m": 100,
+      "uncertainty_meaning": "conservative display guidance only, not measured confidence interval or maximum error"
+    },
+    {
+      "id": "named-it-vineyard-felsina-casale",
+      "checked_on": "2026-10-23",
+      "geometry_file": null,
+      "status": "unresolved",
+      "not_legal_or_ownership_boundary": true,
+      "new_point_exported": false,
+      "source_url": "https://felsinawines.com/materia-prima/",
+      "paths_checked": [
+        "Current producer SVG freshly downloaded and SHA256 unchanged from round4",
+        "Official older estate PDF page2, Casale number22, re-inspected",
+        "Round4 georeferenced overlay on official2023ortho re-inspected"
+      ],
+      "counterevidence": "Current source diagram footprint includes olive groves and unplanted land; 4.864ha vs official2.43ha. Older map shows same broader block and does not establish a new exact boundary. No clipping to visible planted area or arbitrary local shrinking was applied.",
+      "raw_evidence": "../../round4/vineyards-b/raw/felsina-ortho2023-overlay.png (reused snapshot)"
+    }
+  ],
+  "public_registry_validation": {
+    "catalog": "raw/artea-catalog.json",
+    "csv_downloads": "Four2025/2024/2023/2016 URLs gaveHTTP403; this alone was not treated as conclusion",
+    "alternative_api": "Official CKAN datastore API success true:2025base127510records;2025albi6140records",
+    "join_gap": "base has cultivation/matricola/anonymous beneficiary/variety/area/municipality, no named vineyard or CUAA. albi has beneficiary/DOP area only.2012named-vineyard list has company/CUAA/name but no parcel or anonymous beneficiary. No direct name→shape join established.",
+    "legacy_search": "www1.artea.toscana.it HTTPS search endpoints timed out; no credentialed/protected GIS attempted"
+  },
+  "limitations": [
+    "Approximate reference footprints are producer illustrations, not currently fully planted areas or cadastral/ownership/DOC boundaries.",
+    "No unlicensed-source absence used alone to stop investigation; source reuse license and geometric validity tracked separately.",
+    "No external app code/content/docs modifications, no deployment. Main independent review/integration remains required.",
+    "No application build/browser tests because no product code/data changed by this agent."
+  ],
+  "sources_file": "manifest.json"
+}

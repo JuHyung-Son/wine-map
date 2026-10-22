@@ -1,0 +1,890 @@
+{
+  "checked_at": "2026-10-23",
+  "regions": {
+    "barolo": {
+      "producers": 15,
+      "located_producers": 15,
+      "missing_producers": [],
+      "wines_by_producer_region": 104,
+      "geographical_units": 181,
+      "unit_boundaries": 170,
+      "missing_unit_boundaries": [
+        "it-barolo-mga-del-comune-di-barolo",
+        "it-barolo-mga-del-comune-di-castiglione-falletto",
+        "it-barolo-mga-del-comune-di-cherasco",
+        "it-barolo-mga-del-comune-di-diano-d-alba",
+        "it-barolo-mga-del-comune-di-grinzane-cavour",
+        "it-barolo-mga-del-comune-di-la-morra",
+        "it-barolo-mga-del-comune-di-novello",
+        "it-barolo-mga-del-comune-di-roddi",
+        "it-barolo-mga-del-comune-di-serralunga-dalba",
+        "it-barolo-mga-del-comune-di-verduno",
+        "it-barolo-mga-del-comune-di-manforte-d-alba"
+      ],
+      "named_vineyards": 0,
+      "vineyard_boundaries": 0,
+      "vineyard_points_only": 0,
+      "missing_vineyard_boundaries": [],
+      "vineyard_scope": "excluded_by_user"
+    },
+    "barbaresco": {
+      "producers": 146,
+      "located_producers": 146,
+      "missing_producers": [],
+      "wines_by_producer_region": 353,
+      "geographical_units": 66,
+      "unit_boundaries": 66,
+      "missing_unit_boundaries": [],
+      "named_vineyards": 0,
+      "vineyard_boundaries": 0,
+      "vineyard_points_only": 0,
+      "missing_vineyard_boundaries": [],
+      "vineyard_scope": "excluded_by_user"
+    },
+    "chianti-classico": {
+      "producers": 315,
+      "located_producers": 305,
+      "missing_producers": [
+        {
+          "id": "it-chianti-az-colombaio",
+          "name": "Az. Colombaio",
+          "sources": [
+            "https://www.chianticlassico.com/aziende/az-colombaio/"
+          ]
+        },
+        {
+          "id": "it-chianti-baciateme",
+          "name": "Baciateme",
+          "sources": [
+            "https://www.chianticlassico.com/aziende/baciateme/"
+          ]
+        },
+        {
+          "id": "it-chianti-capraia",
+          "name": "Capraia",
+          "sources": [
+            "https://www.chianticlassico.com/aziende/capraia/"
+          ]
+        },
+        {
+          "id": "it-chianti-castello-di-lucignano",
+          "name": "Castello di Lucignano",
+          "sources": [
+            "https://www.chianticlassico.com/aziende/castello-di-lucignano/"
+          ]
+        },
+        {
+          "id": "it-chianti-cennatoio-inter-vineas",
+          "name": "Cennatoio Inter Vineas",
+          "sources": [
+            "https://www.chianticlassico.com/aziende/cennatoio-inter-vineas/"
+          ]
+        },
+        {
+          "id": "it-chianti-lacero",
+          "name": "L’Acero",
+          "sources": [
+            "https://www.chianticlassico.com/aziende/lacero/"
+          ]
+        },
+        {
+          "id": "it-chianti-maurizio-alongi",
+          "name": "Maurizio Alongi",
+          "sources": [
+            "https://www.chianticlassico.com/aziende/maurizio-alongi/"
+          ]
+        },
+        {
+          "id": "it-chianti-poggio-niccolini",
+          "name": "Poggio Niccolini",
+          "sources": [
+            "https://www.chianticlassico.com/aziende/poggio-niccolini/"
+          ]
+        },
+        {
+          "id": "it-chianti-catalog-innesto-sofia-ricasoli-ricasoli-distribuzione",
+          "name": "Innesto - Sofia Ricasoli (Ricasoli Distribuzione)",
+          "sources": [
+            "https://www.chianticlassico.com/wp-content/uploads/2026/02/Chianti-Classico-Collection-2026-catalogo-web-1.pdf#page=68"
+          ]
+        },
+        {
+          "id": "it-chianti-catalog-jurij-fiore-figlie",
+          "name": "Jurij Fiore & Figlie",
+          "sources": [
+            "https://www.chianticlassico.com/wp-content/uploads/2026/02/Chianti-Classico-Collection-2026-catalogo-web-1.pdf#page=70"
+          ]
+        }
+      ],
+      "wines_by_producer_region": 736,
+      "geographical_units": 11,
+      "unit_boundaries": 11,
+      "missing_unit_boundaries": [],
+      "named_vineyards": 35,
+      "vineyard_boundaries": 18,
+      "vineyard_points_only": 4,
+      "missing_vineyard_boundaries": [
+        "named-it-vineyard-fontodi-vigna-del-sorbo",
+        "named-it-vineyard-fontodi-terrazze-san-leolino",
+        "named-it-vineyard-ricasoli-colledila",
+        "named-it-vineyard-ricasoli-roncicone",
+        "named-it-vineyard-ricasoli-ceniprimo",
+        "named-it-vineyard-castello-di-meleto-vigna-meleto",
+        "named-it-vineyard-castello-di-meleto-vigna-casi",
+        "named-it-vineyard-castello-di-meleto-vigna-trebbio",
+        "named-it-vineyard-castello-di-meleto-vigna-poggiarso",
+        "named-it-vineyard-castello-di-meleto-vigna-san-piero",
+        "named-it-vineyard-castello-di-meleto-vigna-cerreta",
+        "named-it-vineyard-castello-di-meleto-vigna-parabuio",
+        "named-it-vineyard-felsina-pozzi",
+        "named-it-vineyard-felsina-casale",
+        "named-it-vineyard-ricasoli-vigna-casalferro",
+        "named-it-vineyard-ricasoli-vigna-pecchierino",
+        "named-it-vineyard-ricasoli-vigna-sodacci"
+      ],
+      "vineyard_scope": "partial"
+    },
+    "etna": {
+      "producers": 150,
+      "located_producers": 91,
+      "missing_producers": [
+        {
+          "id": "etna-directory-terre-di-nuna",
+          "name": "TERRE DI NUNA",
+          "sources": [
+            "https://thewinesofetna.com/producers/terre-di-nuna/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2242"
+          ]
+        },
+        {
+          "id": "etna-directory-sciare-dellalba",
+          "name": "SCIARE DELL’ALBA",
+          "sources": [
+            "https://thewinesofetna.com/producers/sciare-dellalba/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2239"
+          ]
+        },
+        {
+          "id": "etna-directory-oro-detna",
+          "name": "ORO D’ETNA",
+          "sources": [
+            "https://thewinesofetna.com/producers/oro-detna/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2238"
+          ]
+        },
+        {
+          "id": "etna-directory-alfio-cosentino",
+          "name": "ALFIO COSENTINO",
+          "sources": [
+            "https://thewinesofetna.com/producers/alfio-cosentino/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2224"
+          ]
+        },
+        {
+          "id": "etna-directory-francica-nava-di-bondife",
+          "name": "FRANCICA NAVA DI BONDIFÈ",
+          "sources": [
+            "https://thewinesofetna.com/producers/francica-nava-di-bondife/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2225"
+          ]
+        },
+        {
+          "id": "etna-directory-monaci-delle-terre-nere",
+          "name": "MONACI DELLE TERRE NERE",
+          "sources": [
+            "https://thewinesofetna.com/producers/monaci-delle-terre-nere/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2227"
+          ]
+        },
+        {
+          "id": "etna-directory-eduardo-torres-acosta",
+          "name": "EDUARDO TORRES ACOSTA",
+          "sources": [
+            "https://thewinesofetna.com/producers/eduardo-torres-acosta/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2213"
+          ]
+        },
+        {
+          "id": "etna-directory-terre-di-giurfo",
+          "name": "TERRE DI GIURFO",
+          "sources": [
+            "https://thewinesofetna.com/producers/terre-di-giurfo/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2212"
+          ]
+        },
+        {
+          "id": "etna-directory-gl",
+          "name": "GL",
+          "sources": [
+            "https://thewinesofetna.com/producers/gl/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2206"
+          ]
+        },
+        {
+          "id": "etna-directory-judeka",
+          "name": "JUDEKA",
+          "sources": [
+            "https://thewinesofetna.com/producers/judeka/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2205"
+          ]
+        },
+        {
+          "id": "etna-directory-idda",
+          "name": "IDDA",
+          "sources": [
+            "https://thewinesofetna.com/producers/idda/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2204"
+          ]
+        },
+        {
+          "id": "etna-directory-etna-barrus",
+          "name": "ETNA BARRUS",
+          "sources": [
+            "https://thewinesofetna.com/producers/etna-barrus/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2203"
+          ]
+        },
+        {
+          "id": "etna-directory-distilleria-giovi",
+          "name": "DISTILLERIA GIOVI",
+          "sources": [
+            "https://thewinesofetna.com/producers/distilleria-giovi/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2202"
+          ]
+        },
+        {
+          "id": "etna-directory-contino-maria",
+          "name": "CONTINO MARIA",
+          "sources": [
+            "https://thewinesofetna.com/producers/contino-maria/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2194"
+          ]
+        },
+        {
+          "id": "etna-directory-patri",
+          "name": "PATRÌ",
+          "sources": [
+            "https://thewinesofetna.com/producers/patri/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2190"
+          ]
+        },
+        {
+          "id": "etna-directory-tenuta-incarrozza",
+          "name": "TENUTA INCARROZZA",
+          "sources": [
+            "https://thewinesofetna.com/producers/tenuta-incarrozza/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2191"
+          ]
+        },
+        {
+          "id": "etna-directory-vita-nova",
+          "name": "VITA NOVA",
+          "sources": [
+            "https://thewinesofetna.com/producers/vita-nova/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2192"
+          ]
+        },
+        {
+          "id": "etna-directory-federico-curtaz",
+          "name": "FEDERICO CURTAZ",
+          "sources": [
+            "https://thewinesofetna.com/producers/federico-curtaz/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2195"
+          ]
+        },
+        {
+          "id": "etna-directory-gulfi",
+          "name": "GULFI",
+          "sources": [
+            "https://thewinesofetna.com/producers/gulfi/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2176"
+          ]
+        },
+        {
+          "id": "etna-directory-tenute-mannino-di-plachi",
+          "name": "TENUTE MANNINO DI PLACHI",
+          "sources": [
+            "https://thewinesofetna.com/producers/tenute-mannino-di-plachi/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2160"
+          ]
+        },
+        {
+          "id": "etna-directory-cantine-di-nessuno",
+          "name": "CANTINE DI NESSUNO",
+          "sources": [
+            "https://thewinesofetna.com/producers/cantine-di-nessuno/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2156"
+          ]
+        },
+        {
+          "id": "etna-directory-caruso",
+          "name": "CARUSO",
+          "sources": [
+            "https://thewinesofetna.com/producers/caruso/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2145"
+          ]
+        },
+        {
+          "id": "etna-directory-az-agr-vincenzo-trigona",
+          "name": "AZ. AGR. VINCENZO TRIGONA",
+          "sources": [
+            "https://thewinesofetna.com/producers/az-agr-vincenzo-trigona/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2144"
+          ]
+        },
+        {
+          "id": "etna-directory-natura-divina",
+          "name": "NATURA DIVINA",
+          "sources": [
+            "https://thewinesofetna.com/producers/natura-divina/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2143"
+          ]
+        },
+        {
+          "id": "etna-directory-santa-maria-la-nave",
+          "name": "SANTA MARIA LA NAVE",
+          "sources": [
+            "https://thewinesofetna.com/producers/santa-maria-la-nave/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2138"
+          ]
+        },
+        {
+          "id": "etna-directory-neri",
+          "name": "NERI",
+          "sources": [
+            "https://thewinesofetna.com/producers/neri/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2135"
+          ]
+        },
+        {
+          "id": "etna-directory-berdivino",
+          "name": "BERDIVINO",
+          "sources": [
+            "https://thewinesofetna.com/producers/berdivino/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2118"
+          ]
+        },
+        {
+          "id": "etna-directory-tenute-orestiadi",
+          "name": "TENUTE ORESTIADI",
+          "sources": [
+            "https://thewinesofetna.com/producers/tenute-orestiadi/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2122"
+          ]
+        },
+        {
+          "id": "etna-directory-cantine-don-saro",
+          "name": "CANTINE DON SARO",
+          "sources": [
+            "https://thewinesofetna.com/producers/cantine-don-saro/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2117"
+          ]
+        },
+        {
+          "id": "etna-directory-antichi-vini-di-sicilia",
+          "name": "ANTICHI VINI DI SICILIA",
+          "sources": [
+            "https://thewinesofetna.com/producers/antichi-vini-di-sicilia/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2115"
+          ]
+        },
+        {
+          "id": "etna-directory-tenuta-benedetta",
+          "name": "TENUTA BENEDETTA",
+          "sources": [
+            "https://thewinesofetna.com/producers/tenuta-benedetta/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/2108"
+          ]
+        },
+        {
+          "id": "etna-directory-terrazze-delletna",
+          "name": "TERRAZZE DELL’ETNA",
+          "sources": [
+            "https://thewinesofetna.com/producers/terrazze-delletna/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1940"
+          ]
+        },
+        {
+          "id": "etna-directory-tenuta-vinca",
+          "name": "TENUTA VINCA",
+          "sources": [
+            "https://thewinesofetna.com/producers/tenuta-vinca/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1937"
+          ]
+        },
+        {
+          "id": "etna-directory-tenuta-bastonaca",
+          "name": "TENUTA BASTONACA",
+          "sources": [
+            "https://thewinesofetna.com/producers/tenuta-bastonaca/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1935"
+          ]
+        },
+        {
+          "id": "etna-directory-stagnitta",
+          "name": "STAGNITTA",
+          "sources": [
+            "https://thewinesofetna.com/producers/stagnitta/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1934"
+          ]
+        },
+        {
+          "id": "etna-directory-le-fonti",
+          "name": "LE FONTI",
+          "sources": [
+            "https://thewinesofetna.com/producers/le-fonti/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1929"
+          ]
+        },
+        {
+          "id": "etna-directory-azienda-agricola-siciliano",
+          "name": "AZIENDA AGRICOLA SICILIANO",
+          "sources": [
+            "https://thewinesofetna.com/producers/azienda-agricola-siciliano/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1923"
+          ]
+        },
+        {
+          "id": "etna-directory-pennisi",
+          "name": "PENNISI",
+          "sources": [
+            "https://thewinesofetna.com/producers/pennisi/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1928"
+          ]
+        },
+        {
+          "id": "etna-directory-piano-dei-daini",
+          "name": "PIANO DEI DAINI",
+          "sources": [
+            "https://thewinesofetna.com/producers/piano-dei-daini/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1915"
+          ]
+        },
+        {
+          "id": "etna-directory-papa-maria",
+          "name": "PAPA MARIA",
+          "sources": [
+            "https://thewinesofetna.com/producers/papa-maria/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1914"
+          ]
+        },
+        {
+          "id": "etna-directory-palmento-carranco",
+          "name": "PALMENTO CARRANCO",
+          "sources": [
+            "https://thewinesofetna.com/producers/palmento-carranco/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1913"
+          ]
+        },
+        {
+          "id": "etna-directory-monteleone",
+          "name": "MONTELEONE",
+          "sources": [
+            "https://thewinesofetna.com/producers/monteleone/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1911"
+          ]
+        },
+        {
+          "id": "etna-directory-firriato",
+          "name": "FIRRIATO",
+          "sources": [
+            "https://thewinesofetna.com/producers/firriato/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1899"
+          ]
+        },
+        {
+          "id": "etna-directory-azienda-agricola-grasso-salvatore",
+          "name": "AZIENDA AGRICOLA GRASSO SALVATORE",
+          "sources": [
+            "https://thewinesofetna.com/producers/azienda-agricola-grasso-salvatore/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1900"
+          ]
+        },
+        {
+          "id": "etna-directory-nicolagumina",
+          "name": "NICOLAGUMINA",
+          "sources": [
+            "https://thewinesofetna.com/producers/nicolagumina/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1903"
+          ]
+        },
+        {
+          "id": "etna-directory-masseria-del-pino",
+          "name": "MASSERIA DEL PINO",
+          "sources": [
+            "https://thewinesofetna.com/producers/masseria-del-pino/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1908"
+          ]
+        },
+        {
+          "id": "etna-directory-cottanera",
+          "name": "COTTANERA",
+          "sources": [
+            "https://thewinesofetna.com/producers/cottanera/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1889"
+          ]
+        },
+        {
+          "id": "etna-directory-vino-nibali",
+          "name": "VINO NIBALI",
+          "sources": [
+            "https://thewinesofetna.com/producers/vino-nibali/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1891"
+          ]
+        },
+        {
+          "id": "etna-directory-di-francesco",
+          "name": "DI FRANCESCO",
+          "sources": [
+            "https://thewinesofetna.com/producers/di-francesco/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1894"
+          ]
+        },
+        {
+          "id": "etna-directory-feudo-vagliasindi",
+          "name": "FEUDO VAGLIASINDI",
+          "sources": [
+            "https://thewinesofetna.com/producers/feudo-vagliasindi/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1897"
+          ]
+        },
+        {
+          "id": "etna-directory-statella",
+          "name": "STATELLA",
+          "sources": [
+            "https://thewinesofetna.com/producers/statella/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1895"
+          ]
+        },
+        {
+          "id": "etna-directory-valenti",
+          "name": "VALENTI",
+          "sources": [
+            "https://thewinesofetna.com/producers/valenti/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1886"
+          ]
+        },
+        {
+          "id": "etna-directory-settesoli",
+          "name": "SETTESOLI ",
+          "sources": [
+            "https://thewinesofetna.com/producers/settesoli/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1885"
+          ]
+        },
+        {
+          "id": "etna-directory-giovanni-rosso",
+          "name": "GIOVANNI ROSSO",
+          "sources": [
+            "https://thewinesofetna.com/producers/giovanni-rosso/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1882"
+          ]
+        },
+        {
+          "id": "etna-directory-cantina-battiati",
+          "name": "CANTINA BATTIATI",
+          "sources": [
+            "https://thewinesofetna.com/producers/cantina-battiati/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1880"
+          ]
+        },
+        {
+          "id": "etna-directory-madaudo",
+          "name": "MADAUDO",
+          "sources": [
+            "https://thewinesofetna.com/producers/madaudo/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1878"
+          ]
+        },
+        {
+          "id": "etna-directory-spuches",
+          "name": "SPUCHES",
+          "sources": [
+            "https://thewinesofetna.com/producers/spuches/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1874"
+          ]
+        },
+        {
+          "id": "etna-directory-palmento-di-levante",
+          "name": "PALMENTO DI LEVANTE",
+          "sources": [
+            "https://thewinesofetna.com/producers/palmento-di-levante/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1269"
+          ]
+        },
+        {
+          "id": "etna-directory-ayunta",
+          "name": "AYUNTA ",
+          "sources": [
+            "https://thewinesofetna.com/producers/ayunta/",
+            "https://thewinesofetna.com/wp-json/wp/v2/producers/1165"
+          ]
+        }
+      ],
+      "wines_by_producer_region": 230,
+      "geographical_units": 133,
+      "unit_boundaries": 18,
+      "missing_unit_boundaries": [
+        "etna-contrada-castiglione-di-sicilia-cottanera",
+        "etna-contrada-castiglione-di-sicilia-diciasettesalme",
+        "etna-contrada-castiglione-di-sicilia-carranco",
+        "etna-contrada-castiglione-di-sicilia-torreguarino",
+        "etna-contrada-castiglione-di-sicilia-marchesa",
+        "etna-contrada-castiglione-di-sicilia-montedolce",
+        "etna-contrada-castiglione-di-sicilia-zucconer",
+        "etna-contrada-castiglione-di-sicilia-pettinociarelle",
+        "etna-contrada-castiglione-di-sicilia-schigliatore",
+        "etna-contrada-castiglione-di-sicilia-imboscamento",
+        "etna-contrada-castiglione-di-sicilia-grotta-della-paglia",
+        "etna-contrada-castiglione-di-sicilia-dragala-gualtieri",
+        "etna-contrada-castiglione-di-sicilia-palmellata",
+        "etna-contrada-castiglione-di-sicilia-piano-filici",
+        "etna-contrada-castiglione-di-sicilia-picciolo",
+        "etna-contrada-castiglione-di-sicilia-caristia",
+        "etna-contrada-castiglione-di-sicilia-moscamento",
+        "etna-contrada-castiglione-di-sicilia-fossa-san-marco",
+        "etna-contrada-castiglione-di-sicilia-pontale-palino",
+        "etna-contrada-castiglione-di-sicilia-gras",
+        "etna-contrada-castiglione-di-sicilia-piano-dei-daini",
+        "etna-contrada-castiglione-di-sicilia-zottorinotto",
+        "etna-contrada-castiglione-di-sicilia-pie-tra-marina",
+        "etna-contrada-castiglione-di-sicilia-pietrarizzo",
+        "etna-contrada-castiglione-di-sicilia-bragaseggi",
+        "etna-contrada-castiglione-di-sicilia-vena",
+        "etna-contrada-castiglione-di-sicilia-iriti",
+        "etna-contrada-castiglione-di-sicilia-trimarchisa",
+        "etna-contrada-castiglione-di-sicilia-vignagrande",
+        "etna-contrada-castiglione-di-sicilia-canne",
+        "etna-contrada-castiglione-di-sicilia-barbabecchi",
+        "etna-contrada-castiglione-di-sicilia-collabbasso",
+        "etna-contrada-linguaglossa-pomiciaro",
+        "etna-contrada-linguaglossa-lavina",
+        "etna-contrada-linguaglossa-martinella",
+        "etna-contrada-linguaglossa-arrigo",
+        "etna-contrada-linguaglossa-friera",
+        "etna-contrada-linguaglossa-vaccarile",
+        "etna-contrada-linguaglossa-valle-galfina",
+        "etna-contrada-linguaglossa-alboretto-chiuse-del-signore",
+        "etna-contrada-linguaglossa-panella-petto-dragone",
+        "etna-contrada-linguaglossa-baldazza",
+        "etna-contrada-milo-villagrande",
+        "etna-contrada-milo-pianogrande",
+        "etna-contrada-milo-caselle",
+        "etna-milo-rinazzo",
+        "etna-contrada-milo-fornazzo",
+        "etna-contrada-milo-praino",
+        "etna-contrada-milo-volpare",
+        "etna-contrada-milo-salice",
+        "etna-contrada-randazzo-san-teodoro",
+        "etna-contrada-randazzo-citt-vecchia",
+        "etna-contrada-randazzo-giunta",
+        "etna-contrada-randazzo-campo-re",
+        "etna-contrada-randazzo-san-lorenzo",
+        "etna-contrada-randazzo-crocitt",
+        "etna-contrada-randazzo-scimonetta",
+        "etna-contrada-randazzo-bocca-d-orzo",
+        "etna-contrada-randazzo-arena",
+        "etna-contrada-randazzo-pignatuni",
+        "etna-contrada-randazzo-chiusa-politi",
+        "etna-contrada-randazzo-pianodario",
+        "etna-contrada-randazzo-statella",
+        "etna-contrada-randazzo-pignatone",
+        "etna-contrada-randazzo-montelaguardia",
+        "etna-contrada-randazzo-pino",
+        "etna-contrada-randazzo-sciara-nuova",
+        "etna-randazzo-calderara",
+        "etna-contrada-randazzo-croce-monaci",
+        "etna-contrada-randazzo-taccione",
+        "etna-randazzo-calderara-sottana",
+        "etna-contrada-santa-maria-di-licodia-cavaliere",
+        "etna-contrada-trecastagni-cavotta",
+        "etna-contrada-trecastagni-monte-ilice",
+        "etna-contrada-trecastagni-carpene",
+        "etna-contrada-trecastagni-grotta-comune",
+        "etna-contrada-trecastagni-eremo-di-s-emilia",
+        "etna-contrada-trecastagni-monte-gorna",
+        "etna-contrada-trecastagni-ronzini",
+        "etna-contrada-trecastagni-monte-s-nicolo",
+        "etna-contrada-trecastagni-tre-monti",
+        "etna-contrada-viagrande-blandano",
+        "etna-contrada-viagrande-cannarozzo",
+        "etna-contrada-viagrande-monaci",
+        "etna-contrada-viagrande-monte-rosso",
+        "etna-contrada-viagrande-monte-serra",
+        "etna-contrada-viagrande-muri-antichi",
+        "etna-contrada-viagrande-paternostro",
+        "etna-contrada-viagrande-sciarelle",
+        "etna-contrada-viagrande-viscalori",
+        "etna-contrada-biancavilla-maiorca",
+        "etna-contrada-biancavilla-torretta",
+        "etna-contrada-biancavilla-rapilli",
+        "etna-contrada-biancavilla-stella",
+        "etna-contrada-biancavilla-spadatrappo",
+        "etna-contrada-zafferana-fleri",
+        "etna-contrada-zafferana-san-giovannello",
+        "etna-contrada-zafferana-cavotta",
+        "etna-contrada-zafferana-pietralunga",
+        "etna-contrada-zafferana-pisano",
+        "etna-contrada-zafferana-pisanello",
+        "etna-contrada-zafferana-fossa-gelata",
+        "etna-contrada-zafferana-scacchieri",
+        "etna-contrada-zafferana-sarro",
+        "etna-contrada-zafferana-piricoco",
+        "etna-contrada-zafferana-civita",
+        "etna-contrada-zafferana-passo-pomo",
+        "etna-contrada-zafferana-rocca-d-api",
+        "etna-contrada-zafferana-cancelliere-spuligni",
+        "etna-contrada-zafferana-airone",
+        "etna-contrada-zafferana-valle-san-giacomo",
+        "etna-contrada-zafferana-piano-dell-acqua",
+        "etna-contrada-zafferana-petrulli",
+        "etna-contrada-zafferana-primoti",
+        "etna-contrada-zafferana-algerazzi"
+      ],
+      "named_vineyards": 11,
+      "vineyard_boundaries": 0,
+      "vineyard_points_only": 0,
+      "missing_vineyard_boundaries": [
+        "named-etna-vineyard-graci-sopra-il-pozzo",
+        "named-etna-vineyard-terrenere-don-peppino",
+        "named-etna-vineyard-terrenere-dagala-bocca-dorzo",
+        "named-etna-vineyard-cornelissen-chiusa-spagnolo",
+        "named-etna-vineyard-cornelissen-porcaria",
+        "named-etna-vineyard-cornelissen-barbabecchi",
+        "named-etna-vineyard-cornelissen-campo-re",
+        "named-etna-vineyard-benanti-serra-contessa-587",
+        "named-etna-vineyard-benanti-rovittello-341",
+        "named-etna-vineyard-icustodi-moganazzi-cantina",
+        "named-etna-vineyard-icustodi-moganazzi-casa"
+      ],
+      "vineyard_scope": "partial",
+      "doc_boundary": "approximate_2022_map_overview_only_not_legal"
+    }
+  },
+  "transport": [
+    {
+      "file": "web/public/data/piemonte-mga.geojson",
+      "bytes": 2759023,
+      "gzip_bytes": 993409,
+      "delivery": "whole GeoJSON, not tiled LOD"
+    },
+    {
+      "file": "web/public/data/italy-geographical-units.geojson",
+      "bytes": 922578,
+      "gzip_bytes": 358634,
+      "delivery": "whole GeoJSON, not tiled LOD"
+    },
+    {
+      "file": "web/public/data/etna-contrada-reference.geojson",
+      "bytes": 65055,
+      "gzip_bytes": 12833,
+      "delivery": "whole GeoJSON, not tiled LOD"
+    }
+  ],
+  "cache_hits": [
+    {
+      "provider": "it-piemonte-imagery",
+      "tile": "18/136867/94670",
+      "status": 200,
+      "cache": "hit",
+      "same_disk_bytes": true
+    },
+    {
+      "provider": "it-toscana-imagery",
+      "tile": "18/139313/95782",
+      "status": 200,
+      "cache": "hit",
+      "same_disk_bytes": true
+    },
+    {
+      "provider": "world",
+      "tile": "9/95/192",
+      "status": 200,
+      "cache": "hit",
+      "same_disk_bytes": true
+    },
+    {
+      "provider": "italy-terrain",
+      "tile": "9/280/198",
+      "status": 200,
+      "cache": "hit",
+      "same_disk_bytes": true
+    },
+    {
+      "provider": "italy-plan",
+      "tile": "9/277/198",
+      "status": 200,
+      "cache": "hit",
+      "same_disk_bytes": true
+    }
+  ],
+  "terrain": [
+    {
+      "region": "barolo",
+      "tile": "13/4277/2959",
+      "source": "TINITALY-1.1-10m",
+      "bytes": 116064
+    },
+    {
+      "region": "barbaresco",
+      "tile": "13/4279/2956",
+      "source": "TINITALY-1.1-10m",
+      "bytes": 109423
+    },
+    {
+      "region": "chianti-classico",
+      "tile": "13/4354/2993",
+      "source": "TINITALY-1.1-10m",
+      "bytes": 116649
+    },
+    {
+      "region": "etna",
+      "tile": "13/4438/3165",
+      "source": "TINITALY-1.1-10m",
+      "bytes": 113453
+    }
+  ],
+  "api": [
+    {
+      "region": "barolo",
+      "zoom": 13,
+      "features": 0,
+      "bytes": 2893,
+      "local_elapsed_ms": 49.7
+    },
+    {
+      "region": "barbaresco",
+      "zoom": 13,
+      "features": 0,
+      "bytes": 2893,
+      "local_elapsed_ms": 49.2
+    },
+    {
+      "region": "chianti-classico",
+      "zoom": 13,
+      "features": 2981,
+      "bytes": 3847838,
+      "local_elapsed_ms": 260.2
+    },
+    {
+      "region": "etna",
+      "zoom": 13,
+      "features": 64,
+      "bytes": 87801,
+      "local_elapsed_ms": 57.9
+    }
+  ],
+  "limits": [
+    "Counts describe the current collected catalog, not every producer or vineyard in each origin.",
+    "Eleven Barolo del comune di units use municipal DOCG context, not verified MGA boundaries.",
+    "No deployment performed.",
+    "Etna DOC overview is approximate; verified legal geometry and 115/133 Contrada boundaries remain unavailable.",
+    "Round5 warm desktop FPS and main-thread JS heap measured. Physical-device, GPU/process memory and end-to-end cold-network measurements remain unverified.",
+    "transport/cache_hits/terrain/api entries are previous audit snapshots, not round5 remeasurements."
+  ],
+  "round5_reports": [
+    "italy-round5-import-report.json",
+    "italy-round5-vineyard-research.json",
+    "italy-performance-round5.json"
+  ]
+}

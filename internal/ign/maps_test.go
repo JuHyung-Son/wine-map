@@ -25,6 +25,9 @@ func TestExternalMapsCache(t *testing.T) {
 				if r.URL.Scheme+"://"+r.URL.Host != provider.host {
 					t.Fatalf("unexpected origin %s", r.URL)
 				}
+				if id == "it-toscana-imagery" && r.URL.Query().Get("map") != "owsofc_rt" {
+					t.Fatal("lost WMS endpoint query")
+				}
 				if provider.layer != "" {
 					if r.URL.Query().Get("LAYERS") != provider.layer || r.URL.Query().Get("BBOX") != "-20037508.342789244,-20037508.342789244,20037508.342789244,20037508.342789244" {
 						t.Fatalf("bad WMS: %s", r.URL)
@@ -67,7 +70,7 @@ func TestExternalMapsRejectInvalid(t *testing.T) {
 	})}
 	mux := http.NewServeMux()
 	p.Routes(mux)
-	for _, path := range []string{"ribera-terrain/16/0/0", "ribera-terrain/10/0/0", "unknown/0/0/0", "world/20/0/0", "world/1/2/0", "world/1/0/-1", "world/x/0/0", "cat-terrain/17/0/0", "cat-plan/10/0/0", "us-imagery/10/0/0"} {
+	for _, path := range []string{"italy-plan/20/0/0", "italy-plan/12/0/0", "it-piemonte-imagery/19/0/0", "it-piemonte-imagery/12/0/0", "it-toscana-imagery/12/0/0", "italy-terrain/16/0/0", "italy-terrain/12/0/0", "ribera-terrain/16/0/0", "ribera-terrain/10/0/0", "unknown/0/0/0", "world/20/0/0", "world/1/2/0", "world/1/0/-1", "world/x/0/0", "cat-terrain/17/0/0", "cat-plan/10/0/0", "us-imagery/10/0/0"} {
 		w := httptest.NewRecorder()
 		mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/"+path, nil))
 		if w.Code != 404 {
@@ -90,5 +93,49 @@ func TestRiberaTerrainXYZ(t *testing.T) {
 	mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/ribera-terrain/10/501/381", nil))
 	if w.Code != 200 {
 		t.Fatalf("status %d", w.Code)
+	}
+}
+
+func TestItalyTerrainXYZ(t *testing.T) {
+	p := New(t.TempDir())
+	p.Client = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		if r.URL.String() != "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2138/1479.png" {
+			t.Fatalf("wrong Italy XYZ: %s", r.URL)
+		}
+		return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"image/png"}}, Body: io.NopCloser(strings.NewReader("tile"))}, nil
+	})}
+	mux := http.NewServeMux()
+	p.Routes(mux)
+	w := httptest.NewRecorder()
+	mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/italy-terrain/12/2138/1479", nil))
+	if w.Code != 200 {
+		t.Fatalf("status %d", w.Code)
+	}
+}
+
+func TestItalyPlanIdentityAndXYZ(t *testing.T) {
+	p := New(t.TempDir())
+	p.Client = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		if r.URL.String() != "https://tile.openstreetmap.org/12/2138/1479.png" {
+			t.Fatalf("wrong plan tile: %s", r.URL)
+		}
+		if r.Referer() != "https://winegis.com/" || r.UserAgent() != "WineGIS/1.0 (+https://winegis.com/contact)" {
+			t.Fatal("missing service identity / original referrer")
+		}
+		if r.Header.Get("Cache-Control") != "" || r.Header.Get("Pragma") != "" {
+			t.Fatal("must not bypass upstream caches")
+		}
+		return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"image/png"}}, Body: io.NopCloser(strings.NewReader("plan tile"))}, nil
+	})}
+	mux := http.NewServeMux()
+	p.Routes(mux)
+	for _, want := range []string{"miss", "hit"} {
+		r := httptest.NewRequest("GET", "/ign/maps/italy-plan/12/2138/1479", nil)
+		r.Header.Set("Referer", "https://winegis.com/?scene=private-page-state")
+		w := httptest.NewRecorder()
+		mux.ServeHTTP(w, r)
+		if w.Code != 200 || w.Header().Get("X-Cache") != want {
+			t.Fatalf("%d %s", w.Code, w.Header().Get("X-Cache"))
+		}
 	}
 }

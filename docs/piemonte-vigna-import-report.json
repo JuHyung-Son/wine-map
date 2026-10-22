@@ -1,0 +1,1270 @@
+{
+  "source_url": "https://www.agenziaentrate.gov.it/portale/download-massivo-cartografia-catastale",
+  "download_url": "https://wfs.cartografia.agenziaentrate.gov.it/inspire/wfs/GetDataset.php?dataset=PIEMONTE.zip",
+  "license": "CC-BY-4.0",
+  "license_evidence": "https://wfs.cartografia.agenziaentrate.gov.it/inspire/wfs/owfs01.php?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0",
+  "accessed": "2026-10-22",
+  "source_crs": "EPSG:6706 (latitude, longitude)",
+  "output_crs": "EPSG:4326 (longitude, latitude)",
+  "archive_sha256": "8baa37254ec9205e6800b457625d93ff163f0434ec45f358e670f08cd87435d3",
+  "register_sha256": "30e982ccd389985f0a1f5238f37b5099d9729fc6f0bf93c4103f48d412150f9a",
+  "snapshots": {
+    "A124": {
+      "timestamp": "2026-09-22T14:13:34",
+      "sha256": "773d3044f92f6f7ebaff450916dc72b4afec2cecb6a0598651ed4a284d14d585"
+    },
+    "A629": {
+      "timestamp": "2026-09-22T14:14:45",
+      "sha256": "a3e48f4d79ebe123a432819b9cd534c66e6411e3f007f3601c2e77a6cad17b2f"
+    },
+    "A671": {
+      "timestamp": "2026-09-22T14:15:08",
+      "sha256": "7c1783b4975e9043910eeeaa984d45da4d22e0dbdccdcf6a7ddf51263dafee2f"
+    },
+    "C314": {
+      "timestamp": "2026-09-22T14:20:44",
+      "sha256": "4d676a3cb36b23a6a6b2193c238da15aa6f9064054f8539c6ad457483c3b1655"
+    },
+    "E430": {
+      "timestamp": "2026-09-22T14:28:12",
+      "sha256": "f6d69b01defe0548eaced52c6ebe013d25cd12350e9aef4ee991840aa4ad2bcb"
+    },
+    "F358": {
+      "timestamp": "2026-09-22T14:31:57",
+      "sha256": "7e89ef90c8897771d0152a6abeacc07b82a89c814bbca38213e7818c14eb6878"
+    },
+    "F863": {
+      "timestamp": "2026-09-22T14:34:15",
+      "sha256": "a5eba147a9c1507ded2a6a4a3364b26f035e2706fc853571d6d9b5a72e056110"
+    },
+    "F961": {
+      "timestamp": "2026-09-22T14:34:47",
+      "sha256": "bf9368cb871c1f37570a01dcbbb7e1dcd2605233a3c946b5fa210aaf2289c459"
+    },
+    "I646": {
+      "timestamp": "2026-09-22T14:44:58",
+      "sha256": "6fa808a03c7a9482a9e722ae07c8e6b216b46d7731b5ad959111520b35b38ffd"
+    },
+    "L367": {
+      "timestamp": "2026-09-22T14:46:31",
+      "sha256": "c756722b4fecd8727089e45dffb85bdf25f6577d987af4bdfde04aff7603338c"
+    }
+  },
+  "counts": {
+    "vigna": 95,
+    "located_vigna": 92,
+    "fully_matched_vigna": 77,
+    "register_references": 616,
+    "matched_references": 580,
+    "unique_matched_parcels": 569,
+    "missing_references": 36
+  },
+  "units": [
+    {
+      "id": "named-it-barbaresco-vigna-boito-treiso",
+      "matched": [
+        "L367_000500.112",
+        "L367_000500.139",
+        "L367_000500.140",
+        "L367_000500.57",
+        "L367_000600.119",
+        "L367_000600.567",
+        "L367_000600.568",
+        "L367_000600.614",
+        "L367_000600.615"
+      ],
+      "missing": [
+        "L367_000500.241",
+        "L367_000500.53"
+      ]
+    },
+    {
+      "id": "named-it-barbaresco-vigna-borgese-neive",
+      "matched": [
+        "F863_001000.205",
+        "F863_001000.206",
+        "F863_001000.207",
+        "F863_001000.317"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-bric-mentina-barbaresco",
+      "matched": [
+        "A629_000100.202",
+        "A629_000100.291"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-brichet-neive",
+      "matched": [
+        "F863_001200.253",
+        "F863_001200.260",
+        "F863_001200.316",
+        "F863_001200.317",
+        "F863_001200.617",
+        "F863_001200.736",
+        "F863_001200.842",
+        "F863_001200.899",
+        "F863_001200.901",
+        "F863_001200.903",
+        "F863_001200.905",
+        "F863_001200.907",
+        "F863_001200.909",
+        "F863_001200.911"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-camp-gros-barbaresco",
+      "matched": [
+        "A629_000500.689"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-campo-quadro-neive",
+      "matched": [
+        "F863_001300.200",
+        "F863_001300.201",
+        "F863_001300.505"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-del-salto-neive",
+      "matched": [
+        "F863_001100.148",
+        "F863_001100.353",
+        "F863_001100.354",
+        "F863_001100.445",
+        "F863_001100.451"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-ferracavallo-neive",
+      "matched": [
+        "F863_001300.633",
+        "F863_001300.635",
+        "F863_001300.641"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-fondetta-treiso",
+      "matched": [
+        "L367_000800.12",
+        "L367_000800.13",
+        "L367_000800.14",
+        "L367_000800.343",
+        "L367_000800.54"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-gaiun-barbaresco",
+      "matched": [
+        "A629_000500.299",
+        "A629_000500.431",
+        "A629_000500.629",
+        "A629_000600.338",
+        "A629_000600.422"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-giaia-treiso",
+      "matched": [
+        "L367_000800.260",
+        "L367_000800.263",
+        "L367_000800.86"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-gianmate-neive",
+      "matched": [
+        "F863_001200.437",
+        "F863_001200.461",
+        "F863_001200.462",
+        "F863_001200.481",
+        "F863_001200.506",
+        "F863_001200.751"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-l-ciaciaret-neive",
+      "matched": [
+        "F863_001000.117",
+        "F863_001000.118",
+        "F863_001000.338",
+        "F863_001000.407",
+        "F863_001000.91",
+        "F863_001000.93",
+        "F863_001000.95"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-loreto-barbaresco",
+      "matched": [
+        "A629_000100.128"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-lunetta-treiso",
+      "matched": [
+        "L367_000300.389",
+        "L367_000300.51",
+        "L367_000300.542",
+        "L367_000300.543",
+        "L367_000300.96",
+        "L367_000300.97"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-masue-neive",
+      "matched": [
+        "F863_001200.196",
+        "F863_001200.688",
+        "F863_001200.689",
+        "F863_001200.690",
+        "F863_001200.879",
+        "F863_001200.880"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-messoirano-neive",
+      "matched": [
+        "F863_000600.451",
+        "F863_000600.489",
+        "F863_000600.84"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-montesommo-neive",
+      "matched": [
+        "F863_000800.186",
+        "F863_000800.187",
+        "F863_000800.188",
+        "F863_000800.190",
+        "F863_000800.259"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-moretta-neive",
+      "matched": [
+        "F863_001300.1011",
+        "F863_001300.1013",
+        "F863_001300.1015",
+        "F863_001300.1021",
+        "F863_001300.239",
+        "F863_001300.247",
+        "F863_001300.248",
+        "F863_001300.249",
+        "F863_001300.250",
+        "F863_001300.465",
+        "F863_001300.571"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-santo-stefano-neive",
+      "matched": [
+        "F863_001000.183",
+        "F863_001000.184",
+        "F863_001000.331",
+        "F863_001000.520"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-slizza-neive",
+      "matched": [
+        "F863_001100.307"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-sori-paitin-neive",
+      "matched": [
+        "F863_001800.112",
+        "F863_001800.140",
+        "F863_001800.147",
+        "F863_001800.150",
+        "F863_001800.610",
+        "F863_001800.611",
+        "F863_001800.612",
+        "F863_001800.613",
+        "F863_001800.615",
+        "F863_001800.656",
+        "F863_001800.657",
+        "F863_001800.681",
+        "F863_001800.740",
+        "F863_001800.796",
+        "F863_001800.797",
+        "F863_001800.811",
+        "F863_001800.969",
+        "F863_001800.971"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-valtorta-neive",
+      "matched": [
+        "F863_001300.46",
+        "F863_001300.855"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barbaresco-vigna-vigna-fratin-alba",
+      "matched": [
+        "A124_006900.700"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-bettola-monforte-d-alba",
+      "matched": [
+        "F358A000400.173",
+        "F358A000400.174",
+        "F358A000400.213",
+        "F358A000400.239",
+        "F358A000400.390",
+        "F358A000400.393",
+        "F358A000400.64"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-bianca-serralunga-d-alba",
+      "matched": [
+        "I646_000100.11",
+        "I646_000100.4",
+        "I646_000100.42",
+        "I646_000100.58",
+        "I646_000100.59",
+        "I646_000100.60"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-bofani-monforte-d-alba",
+      "matched": [
+        "F358A000100.110",
+        "F358A000100.111",
+        "F358A000100.114",
+        "F358A000100.134",
+        "F358A000100.138",
+        "F358A000100.139",
+        "F358A000100.140",
+        "F358A000100.142",
+        "F358A000100.143",
+        "F358A000100.283",
+        "F358A000100.285",
+        "F358A000100.64",
+        "F358A000100.65",
+        "F358A000100.67",
+        "F358A000100.68",
+        "F358A000100.70"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-bricco-barolo",
+      "matched": [
+        "A671_000900.150"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-bricco-serralunga-d-alba",
+      "matched": [
+        "I646_000400.397",
+        "I646_000400.647",
+        "I646_000400.649",
+        "I646_000400.650",
+        "I646_000400.655"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-bricco-dei-gancia-la-morra",
+      "matched": [
+        "E430_001300.281",
+        "E430_001300.365",
+        "E430_001300.366",
+        "E430_001300.526"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-bricco-fontanile-la-morra",
+      "matched": [
+        "E430_001300.327",
+        "E430_001300.388",
+        "E430_001300.513",
+        "E430_001300.80",
+        "E430_001300.82",
+        "E430_001300.83",
+        "E430_001300.84",
+        "E430_001300.86",
+        "E430_001300.87"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-bricco-mirasole-castiglione-falletto",
+      "matched": [
+        "C314_000400.155",
+        "C314_000400.156",
+        "C314_000400.163",
+        "C314_000400.165",
+        "C314_000400.166",
+        "C314_000400.297",
+        "C314_000400.300",
+        "C314_000400.331",
+        "C314_000400.333"
+      ],
+      "missing": [
+        "C314_000400.299",
+        "C314_000400.332"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-bricco-visette-monforte-d-alba",
+      "matched": [
+        "F358A000700.208",
+        "F358A000700.218",
+        "F358A000700.224",
+        "F358A000700.243",
+        "F358A000700.246",
+        "F358A000700.60",
+        "F358A000700.65",
+        "F358A000700.66"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-briccotto-monforte-d-alba",
+      "matched": [
+        "F358A000200.108",
+        "F358A000200.113",
+        "F358A000200.114",
+        "F358A000200.115"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-ca-mia-serralunga-d-alba",
+      "matched": [
+        "I646_000500.165",
+        "I646_000500.191",
+        "I646_000500.311",
+        "I646_000500.359",
+        "I646_000500.360",
+        "I646_000500.381",
+        "I646_000500.409",
+        "I646_000500.411",
+        "I646_000500.488",
+        "I646_000500.489"
+      ],
+      "missing": [
+        "I646_000500.192",
+        "I646_000500.428"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-campo-dei-buoi-monforte-d-alba",
+      "matched": [],
+      "missing": [
+        "F358A000700.74"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-cappella-di-santo-stefano-monforte-d-alba",
+      "matched": [
+        "F358C000200.109",
+        "F358C000200.73"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-cascina-fontana-castiglione-falletto",
+      "matched": [
+        "C314_000700.336"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-ceretta-di-perno-monforte-d-alba",
+      "matched": [
+        "F358C000100.188",
+        "F358C000100.227",
+        "F358C000100.263"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-ciabot-d-agust-monforte-d-alba",
+      "matched": [
+        "F358A000900.178",
+        "F358A000900.179",
+        "F358A000900.180",
+        "F358A000900.181",
+        "F358A000900.182",
+        "F358A000900.183",
+        "F358A000900.184",
+        "F358A000900.185",
+        "F358A000900.186",
+        "F358A000900.244",
+        "F358A000900.269",
+        "F358A000900.270",
+        "F358A000900.295",
+        "F358A000900.321",
+        "F358A000900.347",
+        "F358A000900.348",
+        "F358A000900.350",
+        "F358A000900.352",
+        "F358A000900.354",
+        "F358A000900.392",
+        "F358A000900.393"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-ciabot-mentin-monforte-d-alba",
+      "matched": [
+        "F358A000900.98",
+        "F358A001500.46",
+        "F358A001500.50",
+        "F358A001500.51",
+        "F358A001500.690",
+        "F358A001500.692"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-cicala-monforte-d-alba",
+      "matched": [
+        "F358A000200.315",
+        "F358A000200.316",
+        "F358A000200.367",
+        "F358A000200.390",
+        "F358A000200.62",
+        "F358A000200.81",
+        "F358A000200.87",
+        "F358A000200.88",
+        "F358A000200.89",
+        "F358A000200.90",
+        "F358A000200.91",
+        "F358A000200.92",
+        "F358A000200.93"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-colonnello-monforte-d-alba",
+      "matched": [
+        "F358A000300.208",
+        "F358A000300.219",
+        "F358A000300.251",
+        "F358A000300.253",
+        "F358A000300.254",
+        "F358A000300.256",
+        "F358A000300.258",
+        "F358A000300.276",
+        "F358A000300.278",
+        "F358A000300.40",
+        "F358A000300.42",
+        "F358A000300.43",
+        "F358A000300.48",
+        "F358A000300.52",
+        "F358A000300.60",
+        "F358A000300.61",
+        "F358A000300.62",
+        "F358A000300.63",
+        "F358A000300.65"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-costa-grimaldi-barolo",
+      "matched": [],
+      "missing": [
+        "A671_000300.68"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-croce-monforte-d-alba",
+      "matched": [
+        "F358C000100.92",
+        "F358C000100.93"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-cucco-serralunga-d-alba",
+      "matched": [
+        "I646_000500.439"
+      ],
+      "missing": [
+        "I646_000600.162"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-d-vai-monforte-d-alba",
+      "matched": [
+        "F358A001800.281",
+        "F358A001800.282"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-dei-fantini-monforte-d-alba",
+      "matched": [
+        "F358A000800.23",
+        "F358A000800.283"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-del-gris-monforte-d-alba",
+      "matched": [
+        "F358A000900.202",
+        "F358A000900.203",
+        "F358A000900.229",
+        "F358A000900.230",
+        "F358A000900.234",
+        "F358A000900.276",
+        "F358A000900.279",
+        "F358A000900.420",
+        "F358A000900.422",
+        "F358A000900.426",
+        "F358A000900.490",
+        "F358A000900.501",
+        "F358A000900.506",
+        "F358A000900.507",
+        "F358A000900.509",
+        "F358A000900.511",
+        "F358A000900.512",
+        "F358A000900.521"
+      ],
+      "missing": [
+        "F358A000900.414",
+        "F358A000900.418"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-disa-monforte-d-alba",
+      "matched": [
+        "F358C000100.156",
+        "F358C000100.157",
+        "F358C000100.182",
+        "F358C000100.183",
+        "F358C000100.184",
+        "F358C000100.185",
+        "F358C000100.186",
+        "F358C000100.187",
+        "F358C000100.188",
+        "F358C000100.189",
+        "F358C000100.190",
+        "F358C000100.193",
+        "F358C000100.222",
+        "F358C000100.223",
+        "F358C000100.227",
+        "F358C000100.254",
+        "F358C000100.257",
+        "F358C000100.263"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-d-la-roul-monforte-d-alba",
+      "matched": [
+        "F358A001800.208"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-elena-novello",
+      "matched": [
+        "F961_000700.201"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-fantini-monforte-d-alba",
+      "matched": [
+        "F358A000700.89",
+        "F358A000700.90",
+        "F358A000800.247",
+        "F358A000800.26",
+        "F358A000800.286",
+        "F358A000800.47",
+        "F358A000800.51",
+        "F358A000800.52"
+      ],
+      "missing": [
+        "F358A000800.21",
+        "F358A000800.46",
+        "F358A000800.48",
+        "F358A000800.49",
+        "F358A000800.50"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-fiurin-monforte-d-alba",
+      "matched": [
+        "F358A000100.107",
+        "F358A000100.108",
+        "F358A000100.171",
+        "F358A000100.172",
+        "F358A000100.177",
+        "F358A000100.214",
+        "F358A000100.216",
+        "F358A000100.235"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-gabutti-della-bussia-monforte-d-alba",
+      "matched": [
+        "F358A000200.160",
+        "F358A000200.161",
+        "F358A000200.162",
+        "F358A000200.356",
+        "F358A000200.420",
+        "F358A000200.426",
+        "F358A000200.429",
+        "F358A000200.430",
+        "F358A000200.431",
+        "F358A000200.433"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-gallinotto-la-morra",
+      "matched": [
+        "E430_001200.169",
+        "E430_001200.312",
+        "E430_001200.358"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-giblin-monforte-d-alba",
+      "matched": [
+        "F358A000800.130",
+        "F358A000800.138",
+        "F358A000800.229",
+        "F358A000800.242"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-la-corda-della-briccolina-serralunga-d-alba",
+      "matched": [
+        "I646_000900.151",
+        "I646_000900.312"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-la-delizia-serralunga-d-alba",
+      "matched": [
+        "I646_000700.10",
+        "I646_000700.2",
+        "I646_000700.270",
+        "I646_000700.288",
+        "I646_000700.3",
+        "I646_000700.305",
+        "I646_000700.315",
+        "I646_000700.316",
+        "I646_000700.5",
+        "I646_000700.51"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-la-rosa-serralunga-d-alba",
+      "matched": [
+        "I646_000200.1",
+        "I646_000200.255",
+        "I646_000200.49"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-la-villa-barolo",
+      "matched": [
+        "A671_000300.18",
+        "A671_000300.204"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-la-villa-monforte-d-alba",
+      "matched": [
+        "F358B000300.258",
+        "F358B000300.56",
+        "F358B000300.57",
+        "F358B000300.59",
+        "F358B000300.61",
+        "F358B000300.65"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-le-rocche-serralunga-d-alba",
+      "matched": [
+        "I646_000900.216",
+        "I646_000900.246",
+        "I646_000900.275",
+        "I646_000900.325"
+      ],
+      "missing": [
+        "I646_000900.264",
+        "I646_000900.271",
+        "I646_000900.281",
+        "I646_000900.329"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-madonna-assunta-la-villa-monforte-d-alba",
+      "matched": [
+        "F358B000300.46",
+        "F358B000300.48"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-mandorlo-castiglione-falletto",
+      "matched": [
+        "C314_000500.136",
+        "C314_000500.137",
+        "C314_000500.154",
+        "C314_000500.155",
+        "C314_000500.158",
+        "C314_000500.162",
+        "C314_000500.200",
+        "C314_000500.235"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-merenda-barolo",
+      "matched": [
+        "A671_000900.103",
+        "A671_000900.105",
+        "A671_000900.117",
+        "A671_000900.135",
+        "A671_000900.136",
+        "A671_000900.138",
+        "A671_000900.161",
+        "A671_000900.162",
+        "A671_000900.166",
+        "A671_000900.167",
+        "A671_000900.252",
+        "A671_000900.253",
+        "A671_000900.254",
+        "A671_000900.255",
+        "A671_000900.280",
+        "A671_000900.281",
+        "A671_000900.282",
+        "A671_000900.288",
+        "A671_000900.333"
+      ],
+      "missing": [
+        "A671_000900.287"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-mesdi-monforte-d-alba",
+      "matched": [
+        "F358A000200.128",
+        "F358A000200.135",
+        "F358A000200.502"
+      ],
+      "missing": [
+        "F358A000200.127",
+        "F358A000200.343"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-mondoca-monforte-d-alba",
+      "matched": [
+        "F358A000200.178",
+        "F358A000200.407"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-munie-monforte-d-alba",
+      "matched": [
+        "F358A000100.136",
+        "F358A000100.156",
+        "F358A000100.163",
+        "F358A000100.165",
+        "F358A000100.166",
+        "F358A000100.168",
+        "F358A000100.169",
+        "F358A000100.170",
+        "F358A000100.173",
+        "F358A000100.175",
+        "F358A000100.219",
+        "F358A000100.220",
+        "F358A000100.221",
+        "F358A000100.223",
+        "F358A000100.252",
+        "F358A000100.253",
+        "F358A000100.254"
+      ],
+      "missing": [
+        "F358A000100.164",
+        "F358A000100.167"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-pajana-monforte-d-alba",
+      "matched": [
+        "F358A000900.170",
+        "F358A000900.171",
+        "F358A000900.172",
+        "F358A000900.173",
+        "F358A000900.174",
+        "F358A000900.20",
+        "F358A000900.314",
+        "F358A000900.343",
+        "F358A000900.71",
+        "F358A000900.72"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-paradiso-serralunga-d-alba",
+      "matched": [
+        "I646_000300.89"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-ped-monforte-d-alba",
+      "matched": [
+        "F358A001400.8"
+      ],
+      "missing": [
+        "F358A001000.280"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-percristina-monforte-d-alba",
+      "matched": [
+        "F358A000900.219",
+        "F358A001000.20",
+        "F358A001000.21",
+        "F358A001000.29",
+        "F358A001000.34",
+        "F358A001000.50"
+      ],
+      "missing": [
+        "F358A001000.357"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-pianpolvere-monforte-d-alba",
+      "matched": [
+        "F358A000700.167",
+        "F358A000700.173",
+        "F358A000700.18",
+        "F358A000700.180",
+        "F358A000700.19",
+        "F358A000700.196",
+        "F358A000700.197",
+        "F358A000700.201",
+        "F358A000700.22",
+        "F358A000700.226",
+        "F358A000700.229",
+        "F358A000700.230",
+        "F358A000700.232",
+        "F358A000700.31",
+        "F358A000700.32",
+        "F358A000700.35"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-pianpolvere-soprano-monforte-d-alba",
+      "matched": [
+        "F358A000700.196",
+        "F358A000700.201",
+        "F358A000700.229",
+        "F358A000700.230",
+        "F358A000700.232",
+        "F358A000700.31",
+        "F358A000700.32",
+        "F358A000700.35"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-plicotti-la-morra",
+      "matched": [
+        "E430_001600.158",
+        "E430_001600.159",
+        "E430_001600.56",
+        "E430_001600.57"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-plucotti-la-morra",
+      "matched": [
+        "E430_001500.337",
+        "E430_001500.473",
+        "E430_001500.477",
+        "E430_001500.479",
+        "E430_001500.481",
+        "E430_001500.483"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-pressenda-monforte-d-alba",
+      "matched": [
+        "F358B000200.117",
+        "F358B000200.274",
+        "F358B000200.333",
+        "F358B000200.73"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-preve-serralunga-d-alba",
+      "matched": [
+        "I646_000300.214",
+        "I646_000300.215",
+        "I646_000300.355"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-regnola-serralunga-d-alba",
+      "matched": [
+        "I646_001100.129",
+        "I646_001100.132"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-rocche-monforte-d-alba",
+      "matched": [
+        "F358A000200.19",
+        "F358A000200.20",
+        "F358A000200.21",
+        "F358A000200.22",
+        "F358A000200.23",
+        "F358A000200.3",
+        "F358A000200.348",
+        "F358A000200.349",
+        "F358A000200.4",
+        "F358A000200.5",
+        "F358A000200.7",
+        "F358A000200.9"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-rocche-rivera-castiglione-falletto",
+      "matched": [
+        "C314_000600.149",
+        "C314_000600.150",
+        "C314_000600.151",
+        "C314_000600.152",
+        "C314_000600.153",
+        "C314_000600.314"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-rocchette-la-morra",
+      "matched": [
+        "E430_001200.10"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-romirasco-monforte-d-alba",
+      "matched": [
+        "F358A000200.116",
+        "F358A000200.121",
+        "F358A000200.289",
+        "F358A000200.298",
+        "F358A000200.299",
+        "F358A000200.300",
+        "F358A000200.341",
+        "F358A000200.346",
+        "F358A000200.438",
+        "F358A000200.439",
+        "F358A000200.440",
+        "F358A000200.441"
+      ],
+      "missing": [
+        "F358A000200.453"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-saffiri-monforte-d-alba",
+      "matched": [
+        "F358B000300.13",
+        "F358B000300.5",
+        "F358B000300.79"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-san-giuseppe-castiglione-falletto",
+      "matched": [
+        "C314_000300.134",
+        "C314_000300.244",
+        "C314_000300.245",
+        "C314_000300.276"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-san-pietro-serralunga-d-alba",
+      "matched": [
+        "I646_000100.155",
+        "I646_000100.157",
+        "I646_000100.50",
+        "I646_000100.56",
+        "I646_000100.57",
+        "I646_000100.61"
+      ],
+      "missing": [
+        "I646_000100.5",
+        "I646_000100.65"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-san-sebastiano-barolo",
+      "matched": [],
+      "missing": [
+        "A671_000300.195",
+        "A671_000300.222",
+        "A671_000300.229",
+        "A671_000300.258",
+        "A671_000300.29"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-santo-stefano-monforte-d-alba",
+      "matched": [
+        "F358C000200.120",
+        "F358C000200.171",
+        "F358C000200.233",
+        "F358C000200.236",
+        "F358C000200.321",
+        "F358C000200.322",
+        "F358C000200.355",
+        "F358C000200.40",
+        "F358C000200.41",
+        "F358C000200.43",
+        "F358C000200.77",
+        "F358C000200.80",
+        "F358C000200.81",
+        "F358C000200.82",
+        "F358C000200.83",
+        "F358C000200.84",
+        "F358C000200.85",
+        "F358C000200.86",
+        "F358C000200.87",
+        "F358C000200.88",
+        "F358C000200.89",
+        "F358C000200.90",
+        "F358C000200.92"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-serra-monforte-d-alba",
+      "matched": [
+        "F358C000200.244",
+        "F358C000200.245",
+        "F358C000200.304"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-sori-ginestra-monforte-d-alba",
+      "matched": [
+        "F358A000900.116",
+        "F358A000900.134",
+        "F358A000900.135",
+        "F358A000900.139",
+        "F358A000900.266",
+        "F358A000900.316",
+        "F358A000900.403",
+        "F358A000900.406",
+        "F358A000900.408",
+        "F358A000900.411"
+      ],
+      "missing": [
+        "F358A000900.413"
+      ]
+    },
+    {
+      "id": "named-it-barolo-vigna-specola-la-morra",
+      "matched": [
+        "E430_001800.19",
+        "E430_001800.946"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-vecchia-serralunga-d-alba",
+      "matched": [
+        "I646_000900.152",
+        "I646_000900.194"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-venola-novello",
+      "matched": [
+        "F961_000700.126",
+        "F961_000700.127",
+        "F961_000700.128",
+        "F961_000700.129",
+        "F961_000700.134",
+        "F961_000700.136",
+        "F961_000700.172",
+        "F961_000700.184",
+        "F961_001600.14"
+      ],
+      "missing": []
+    },
+    {
+      "id": "named-it-barolo-vigna-vigna-crosa-monforte-d-alba",
+      "matched": [
+        "F358C000200.222"
+      ],
+      "missing": []
+    }
+  ],
+  "limits": [
+    "Exact cadastral identity only, not a spatial or name-based guess.",
+    "Whole referenced cadastral parcels, not vineyard planting, ownership, MGA or certification boundaries.",
+    "September cadastral snapshot predates October naming register; unmatched references are omitted, never substituted."
+  ]
+}

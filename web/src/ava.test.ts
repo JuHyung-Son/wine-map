@@ -51,7 +51,7 @@ it('keeps fine vineyard outlines thin and uses point-only names',()=>{
  expect(layers.find(l=>l.id==='vineyard-line')?.minzoom).toBe(12);
  expect(JSON.stringify(layers.find(l=>l.id==='vineyard-line')?.paint)).toContain('12,0.5,17,1.4');
  const label=layers.find(l=>l.id==='vineyard-label')!;
- expect('filter' in label && label.filter).toEqual(['all',['==',['geometry-type'],'Point'],['any',['==',['get','location_method'],'area-estimate'],['>=',['zoom'],12]]]);
+ expect('filter' in label && label.filter).toEqual(['all',['==',['geometry-type'],'Point'],['any',['==',['get','location_method'],'area-estimate'],['>=',['zoom'],['match',['get','region'],'barolo',13,'barbaresco',13,'chianti-classico',13,'etna',13,12]]]]);
  expect(vineyardLayers(false,[],'plan').every(l=>l.layout?.visibility==='none')).toBe(true);
 });
 
@@ -65,7 +65,7 @@ it('shows named vineyards before selection and preserves canonical point/outline
  const layers=vineyardLayers(true,['named-test'],'plan');
  expect(layers.find(l=>l.id==='vineyard-label')?.minzoom).toBe(9);
  const dot=layers.find(l=>l.id==='vineyard-dot')!;
- expect('filter' in dot && dot.filter).toEqual(['all',['==',['get','location_kind'],'point'],['any',['==',['get','location_method'],'area-estimate'],['>=',['zoom'],12]]]);
+ expect('filter' in dot && dot.filter).toEqual(['all',['==',['get','location_kind'],'point'],['any',['==',['get','location_method'],'area-estimate'],['>=',['zoom'],['match',['get','region'],'barolo',13,'barbaresco',13,'chianti-classico',13,'etna',13,12]]]]);
  const pick=layers.find(l=>l.id==='vineyard-pick')!;
  expect('filter' in pick && pick.filter).toEqual(['all',['!=',['geometry-type'],'Point'],vineyardPickFilter(['named-test'])]);
  expect(vineyardPickFilter(['named-test'])).toContainEqual(['in',['coalesce',['get','catalog_id'],''],['literal',['named-test']]]);

@@ -63,6 +63,7 @@ type Index struct {
 
 // Server holds the loaded data.
 type Server struct {
+	origins   *OriginCatalog
 	vineyards *vineyardData
 	index     Index
 	byID      map[string]*Entry
@@ -73,9 +74,10 @@ type Server struct {
 	indexGz   []byte
 	indexETag string
 
-	climats *tiles.Reader
-	terrain *tiles.Reader
-	webDir  string
+	climats   *tiles.Reader
+	geography map[string]*tiles.Reader
+	terrain   *tiles.Reader
+	webDir    string
 
 	overzoom *lru
 
@@ -126,7 +128,10 @@ func Open(dataDir, webDir string) (*Server, error) {
 			s.children[e.Parent] = append(s.children[e.Parent], e.ID)
 		}
 	}
-	s.mounts = append(s.mounts, canopyMount(filepath.Join(dataDir, "canopy-grand-cru")))
+	s.mounts = append(s.mounts, canopyMount(filepath.Join(dataDir, "canopy-grand-cru")), italyTerrainMount(filepath.Join(dataDir, "italy-terrain")))
+	if err := s.loadGeography(dataDir); err != nil {
+		return nil, err
+	}
 	s.buildSearch()
 	s.buildLabelKeys()
 	// served index = pipeline output plus the Korean readings
@@ -175,6 +180,9 @@ func (s *Server) Close() {
 	s.climats.Close()
 	s.terrain.Close()
 	s.closeExtras()
+	for _, reader := range s.geography {
+		reader.Close()
+	}
 }
 
 // Handler returns the HTTP routes.
@@ -202,6 +210,13 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/rhone", s.handleRhone)
 	mux.HandleFunc("GET /api/rhone/{id}", s.handleRhoneDetail)
 	mux.HandleFunc("GET /api/producers", s.handleProducers)
+	mux.HandleFunc("GET /api/origins", func(w http.ResponseWriter, r *http.Request) {
+		if s.origins == nil {
+			http.NotFound(w, r)
+			return
+		}
+		writeJSON(w, r, s.origins)
+	})
 	mux.HandleFunc("GET /api/producer/{id}", s.handleProducer)
 	mux.HandleFunc("GET /api/wine/{id}", s.handleWine)
 	mux.HandleFunc("GET /api/wines", s.handleWines)
@@ -209,6 +224,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/tour", s.handleTour)
 	mux.HandleFunc("GET /api/history", s.handleHistory)
 	mux.HandleFunc("GET /tiles/{kind}/{z}/{x}/{y}", s.handleAnalysis)
+	mux.HandleFunc("GET /tiles/italy-geography/{name}/{z}/{x}/{y}", s.handleGeography)
 	mux.HandleFunc("GET /tiles/climats/{z}/{x}/{y}", s.handleVector)
 	mux.HandleFunc("GET /tiles/terrain/{z}/{x}/{y}", s.handleTerrain)
 	mux.HandleFunc("GET /tiles/{name}/tile.json", s.handleTileJSON)

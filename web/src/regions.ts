@@ -6,6 +6,7 @@ import { GRADES, gradeColor, gradeLabel } from "./grades";
 import { BX_REGION_COLOR, BX_REGION_LEGEND, CHATEAU_CC, CHATEAU_LOW, CHATEAU_MID, CHATEAU_TOP } from "./map/extraLayers";
 import type { FeatureKind } from "./map/MapView";
 import type { BBox } from "./tree";
+import { ORIGINS, type OriginDefinition } from "./origins";
 
 /**
  * Per-region settings. Each wine region grades differently (Burgundy grades
@@ -13,13 +14,13 @@ import type { BBox } from "./tree";
  * the UI does differently by region is read from here instead of
  * `region === "..."` checks. A new region = a new entry (plus its data).
  */
-export type RegionId = "ribera" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma";
+export type RegionId = "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma";
 
 /** A map overlay that needs region-specific data. */
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro";
 
 /** Top navigation: AOC selector, story cards, château class filters. */
-export type RegionChip = "tour" | "history" | "chateauClasses" | "appellations";
+export type RegionChip = "origin" | "tour" | "history" | "chateauClasses" | "appellations";
 
 export interface LegendRow {
   name: string;
@@ -34,9 +35,16 @@ const AVA_COLORS = {napa: "#c66b4d", sonoma: "#d78b4d", willamette: "#ae7957"};
 export interface RegionConfig {
   id: RegionId;
   priorat?: PrioratIndex;
-  boundary?: {url:string; color:string; attribution:string};
-  municipalBoundary?: {url:string; attribution:string; sourceUrl:string};
+  boundary?: {url:string; color:string; attribution:string; approx?:boolean;maxzoom?:number};
+  municipalBoundary?: {url:string; attribution:string; sourceUrl:string; note?:string; legend?:LegendRow};
   originInfo?: typeof riberaInfo;
+  originClassification?: OriginDefinition;
+  /** On-screen base tiles only; independent of the active navigation region. */
+  planBackground?: { id: string; tiles: string; bounds: BBox; attribution: string; maxzoom: number };
+  satelliteBackground?: RegionConfig["planBackground"];
+  geographicalBoundaries?: {id:string;url:string;tiles?:string;bounds?:[number,number,number,number];attribution:string;legend:LegendRow;minzoom?:number;labelMinzoom?:number;color?:string;fillOpacity?:number};
+  contextMap?: { id: string; url: string; attribution: string; legend: LegendRow };
+  detailZoom?: number;
   name: string;
   /** camera box when switching to the region */
   box: BBox;
@@ -44,6 +52,7 @@ export interface RegionConfig {
   overviewLabels?: { id: string; name: string; center: [number, number] }[];
   /** the "grades" overlay: its layer-card label and legend */
   areaLabel: string;
+  areaHint?: string;
   areaLegend: LegendRow;
   /** Rendered layers that make this region’s area legend relevant. */
   legendLayers: string[];
@@ -53,9 +62,9 @@ export interface RegionConfig {
   /** overlays whose data exists for this region */
   overlays: RegionOverlay[];
   chips: RegionChip[];
-  appellationKind: "priorat" | "climat" | "bx" | "rh" | "ava";
+  appellationKind: "priorat" | "climat" | "bx" | "rh" | "ava" | "none";
   basemapProvider?: "usgs";
-  elevation?: {tiles:string; bounds:BBox; attribution:string; encoding?:"mapbox" | "terrarium"; maxzoom?:number; tileSize?:number};
+  elevation?: {note?:string; tiles:string; bounds:BBox; attribution:string; encoding?:"mapbox" | "terrarium"; maxzoom?:number; tileSize?:number};
   appellationLabel?: "AVA" | "와인 마을" | "원산지 5단계";
   parentAVA?: string;
   avaColor?: string;
@@ -81,7 +90,67 @@ export interface RegionConfig {
 
 const SHORT_GRADE: Record<string, string> = { premier: "1er 크뤼" };
 
+// Background coverage and editorial navigation extents, NOT appellation boundaries.
+const ITALY_PLAN: NonNullable<RegionConfig["planBackground"]> = {
+  id: "italy-plan", tiles: "/ign/maps/italy-plan/{z}/{x}/{y}",
+  bounds: [6.6, 35.4, 18.6, 47.2], maxzoom: 19,
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+};
+const PIEMONTE_IMAGERY: NonNullable<RegionConfig["satelliteBackground"]> = {
+ id:"it-piemonte-imagery", tiles:"/ign/maps/it-piemonte-imagery/{z}/{x}/{y}", bounds:[7.5,44.2,8.6,45.1], maxzoom:18,
+ attribution:'<a href="https://www.geoportale.piemonte.it/">Regione Piemonte · ortofoto 2010 · CC BY 4.0</a>',
+};
+const ITALY_EXPLORATION = {
+  areaLabel: "포도밭 참고면", areaHint: "줌 12+", areaLegend: {name:"산지 경계",title:"산지 경계",items:[],note:"DOC·DOCG 및 세부 구역의 법정 경계는 아직 연결하지 않았습니다. 포도밭 참고면은 공동 편집 자료이며 소유 경계가 아닙니다."},
+  legendLayers: [], overlays: [], chips: ["origin"], appellationKind: "none", features: [],
+  planBackground: ITALY_PLAN, detailZoom: 12,
+  contextMap: {id:"italy-context",url:"/data/italy-context.geojson",attribution:'<a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth · Public domain</a>',legend:{name:"행정 참고 경계",title:"행정 참고 경계",items:[["#8899a5","이탈리아 주 · 개요"]],note:"Natural Earth의 소축척 행정 참고 경계입니다. DOC·DOCG 경계나 밭 경계가 아닙니다."}},
+  elevation:{note:"확대 시 수집 범위의 완전한 타일에 INGV TINITALY 1.1(2023) 10m 지형을 사용합니다. 개요·범위 밖·결측 타일은 Mapzen 지형입니다. 좌표 변환·재표본화한 탐색용 자료이며 정밀 측량이나 최신 화산 지형을 보장하지 않습니다.",tiles:"/tiles/italy-terrain/{z}/{x}/{y}",bounds:[6.6,35.4,18.6,47.2],encoding:"terrarium",maxzoom:14,tileSize:256,attribution:'<a href="https://tinitaly.pi.ingv.it/Download_Area1_1.html">Tarquini et al. (2023), INGV · TINITALY 1.1, 10 m · reprojected</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
+  terrain: {view3d:true,dem:true,analysis:false,profile:false},
+} satisfies Partial<RegionConfig>;
+
+const PIEMONTE_MGA: NonNullable<RegionConfig["geographicalBoundaries"]> = {
+ id:"piemonte-mga",tiles:"/tiles/italy-geography/piemonte-mga/{z}/{x}/{y}.mvt",bounds:[7.82,44.48,8.17,44.8],url:"/data/piemonte-mga.geojson",attribution:'<a href="https://gis.oikosweb.com/consorziotutela/">Consorzio · OIKOS public GIS · reference MGA boundaries</a> · <a href="https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:7560d0b2-7ae9-421d-94f7-5fac2791f5b9">Regione Piemonte · BDTRE × DOCG context · CC BY 4.0</a>',
+ legend:{name:"MGA",title:"MGA · 지리 구분",items:[["#60a6b4","MGA·코뮌 참고 경계"]],note:"MGA는 품질 등급이 아닙니다. Comune · DOCG는 법정 MGA가 아닌 참고면입니다."},
+};
+
 export const REGIONS: Record<RegionId, RegionConfig> = {
+  barolo: {
+    ...ITALY_EXPLORATION, satelliteBackground:PIEMONTE_IMAGERY, id:"barolo", name:"바롤로", box:[7.88,44.54,8.08,44.69],
+    overviewLabels:[{id:"origin",name:"바롤로",center:[7.96,44.61]}],
+    municipalBoundary:{url:"/data/barolo-municipalities.geojson",sourceUrl:"https://geoservices.csi.it/ms/wfs/taims/rp-01/taimswfs/bdtre_amm",attribution:"Regione Piemonte · BDTRE · CC BY 4.0",note:"규정의 생산구역에 전부 포함되는 3개 코뮌의 행정 경계만 표시합니다. 전체 DOCG 경계·포도밭 재배 적격성·소유 경계가 아닙니다.",legend:{name:"행정 경계",title:"코뮌 행정 경계",items:[["#d6baff","Comune"]],note:"생산구역에 전부 포함되는 코뮌만 표시합니다. 일부만 포함되는 코뮌은 생략되어 있으며, 전체 DOCG·MGA·개별 밭·소유 경계가 아닙니다."}},
+    boundary:{url:"/data/barolo-boundary.geojson",color:"#c9794d",attribution:'<a href="https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67">Regione Piemonte · DOC/DOCG production zones · CC BY 4.0</a>'},
+    legendLayers:["barolo-boundary-outline","barolo-boundary-fill"],areaLabel:"산지·지리 구역",areaHint:"",
+    areaLegend:{name:"산지 경계",title:"DOCG 생산구역",items:[["#c9794d","Barolo DOCG"]],note:"공식 생산구역 경계입니다. MGA 세부 구역·개별 밭의 재배 적격성·소유 경계와는 다릅니다."},
+    geographicalBoundaries:PIEMONTE_MGA, originClassification:ORIGINS["barolo"],
+  },
+  barbaresco: {
+    ...ITALY_EXPLORATION, satelliteBackground:PIEMONTE_IMAGERY, id:"barbaresco", name:"바르바레스코", box:[8.01,44.65,8.15,44.75],
+    overviewLabels:[{id:"origin",name:"바르바레스코",center:[8.08,44.70]}],
+    municipalBoundary:{url:"/data/barbaresco-municipalities.geojson",sourceUrl:"https://geoservices.csi.it/ms/wfs/taims/rp-01/taimswfs/bdtre_amm",attribution:"Regione Piemonte · BDTRE · CC BY 4.0",note:"규정의 생산구역에 전부 포함되는 3개 코뮌의 행정 경계만 표시합니다. 전체 DOCG 경계·포도밭 재배 적격성·소유 경계가 아닙니다.",legend:{name:"행정 경계",title:"코뮌 행정 경계",items:[["#d6baff","Comune"]],note:"생산구역에 전부 포함되는 코뮌만 표시합니다. 일부만 포함되는 코뮌은 생략되어 있으며, 전체 DOCG·MGA·개별 밭·소유 경계가 아닙니다."}},
+    boundary:{url:"/data/barbaresco-boundary.geojson",color:"#659d85",attribution:'<a href="https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67">Regione Piemonte · DOC/DOCG production zones · CC BY 4.0</a>'},
+    legendLayers:["barbaresco-boundary-outline","barbaresco-boundary-fill"],areaLabel:"산지·지리 구역",areaHint:"",
+    areaLegend:{name:"산지 경계",title:"DOCG 생산구역",items:[["#659d85","Barbaresco DOCG"]],note:"공식 생산구역 경계입니다. MGA 세부 구역·개별 밭의 재배 적격성·소유 경계와는 다릅니다."},
+    geographicalBoundaries:PIEMONTE_MGA, originClassification:ORIGINS["barbaresco"],
+  },
+  "chianti-classico": {
+    ...ITALY_EXPLORATION,
+    boundary:{url:"/data/chianti-classico-boundary.geojson",color:"#e8bf69",attribution:'<a href="https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip">Regione Toscana · Zone di produzione vini · CC BY 4.0</a>'},
+    geographicalBoundaries:{id:"italy-units",tiles:"/tiles/italy-geography/italy-geographical-units/{z}/{x}/{y}.mvt",bounds:[11.0,43.2,11.7,43.85],url:"/data/italy-geographical-units.geojson",attribution:'<a href="https://www502.regione.toscana.it/geoscopio/download/tematici/ambiti_amministrativi/ambiti_amministrativi.zip">Regione Toscana · Ambiti Amministrativi · CC BY 4.0 · five derived UGA</a> · <a href="https://www.chianticlassico.com/territorio/uga/">Consorzio · six georeferenced reference UGA</a>',legend:{name:"UGA",title:"UGA · 지리 구분",items:[["#e9ddc8","UGA · 지리 구분"]],note:"5개 구역은 GIS 경계, ≈ 6개 구역은 협회 도식 지도를 옮긴 추정 경계입니다. 품질 등급이나 소유 경계가 아닙니다."}},
+    areaLabel:"산지·지리 구역",areaHint:"",legendLayers:["chianti-classico-boundary-outline"],areaLegend:{name:"산지 경계",title:"산지 경계",items:[["#e8bf69","Chianti Classico DOCG"]],note:"공식 생산구역 GIS입니다. 개별 포도밭의 등록·재배 적격성이나 소유 경계를 뜻하지 않습니다."},
+    satelliteBackground:{id:"it-toscana-imagery",tiles:"/ign/maps/it-toscana-imagery/{z}/{x}/{y}",bounds:[10.5,42.9,12.0,44.1],maxzoom:19,attribution:'<a href="https://www.regione.toscana.it/-/ortofoto">Regione Toscana · ortofoto 2021, 20 cm · CC BY 4.0</a>'}, id:"chianti-classico", name:"키안티 클라시코", box:[11.10,43.30,11.60,43.73],
+    overviewLabels:[{id:"origin",name:"키안티 클라시코",center:[11.35,43.52]}],
+    originClassification:ORIGINS["chianti-classico"],
+  },
+  etna: {
+    boundary:{url:"/data/etna-doc-reference.geojson",color:"#e8bf69",approx:true,maxzoom:11,attribution:'<a href="https://wineinsicilycom.cdn-immedia.net/wp-content/uploads/2022/02/EXE_MAPPA_DOC_ETNA_IT.pdf">Consorzio Etna DOC · georeferenced overview reference</a>'},
+    ...ITALY_EXPLORATION, satelliteBackground:{id:"it-etna-imagery",tiles:"/ign/maps/world/{z}/{x}/{y}",bounds:[14.78,37.56,15.25,37.99],maxzoom:19,attribution:'Source: Esri, Microsoft, Vantor, Earthstar Geographics, and the GIS User Community'}, id:"etna", name:"에트나", box:[14.78,37.56,15.25,37.99],
+    overviewLabels:[{id:"origin",name:"에트나",center:[15.04,37.80]}],
+    geographicalBoundaries:{id:"etna-contrada",tiles:"/tiles/italy-geography/etna-contrada-reference/{z}/{x}/{y}.mvt",bounds:[14.78,37.56,15.25,37.99],minzoom:7,labelMinzoom:8,color:"#f0b56d",fillOpacity:0.25,url:"/data/etna-contrada-reference.geojson",attribution:'<a href="https://oraziocampoli.com/italian-wine-map/">Orazio Campoli · reconstructed reference Contrada</a> · <a href="https://indigenousselections.com/wp-content/uploads/2024/08/Cottanera-Contrade-Map-2-page.pdf">Cottanera · georeferenced promotional map</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a>',legend:{name:"Contrada",title:"Contrada · 참고 경계",items:[["#f0b56d","≈ 재구성 참고 구역"]],note:"제3자가 재구성한 일부 참고 구역입니다. 공식 법정 경계·품질 등급·소유 경계가 아닙니다."}},
+    areaLabel:"산지·지리 구역",areaHint:"",
+    legendLayers:["etna-boundary-outline"],areaLegend:{name:"산지 참고 범위",title:"산지 참고 범위",items:[["#e8bf69","≈ Etna DOC · 개요"]],note:"협회 개요 지도를 옮긴 근사 범위입니다. 대조점에서 약 289~621m 차이가 있으며 법정 경계나 밭의 인증·소유 경계가 아닙니다. 상세 확대에서는 숨깁니다."},
+    originClassification:ORIGINS["etna"],
+  },
   ribera: {
     municipalBoundary:{sourceUrl:"https://servicios.itacyl.es/arcgis/rest/services/MCSNCyL/MapServer/1",url:"/data/ribera-municipalities.geojson",attribution:"ITACyL · SIGPAC municipal reference boundaries"},
     originInfo:riberaInfo, id:"ribera", name:"리베라 델 두에로", box:[-4.43,41.41,-3.09,41.88],
@@ -203,7 +272,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   },
 };
 
-export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera];
+export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna];
 
 export const AVA_REGIONS = REGION_LIST.filter(r => r.appellationKind === "ava");
 

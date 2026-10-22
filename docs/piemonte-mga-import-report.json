@@ -1,0 +1,3320 @@
+{
+  "provenance": {
+    "source_url": "https://gis.oikosweb.com/consorziotutela/",
+    "license": "not-specified",
+    "accessed": "2026-10-22",
+    "crs_basis": "Public MapDefinition UTM32N/WGS84 ellipsoid parameters equivalent to EPSG:32632; raw FeatureSource CRS unspecified; viewer override EPSG:25832. Reference geometry only.",
+    "use_scope": "User requested local inclusion despite unresolved reuse conditions on 2026-10-22. No open license or production publication permission inferred.",
+    "limits": [
+      "MGA is a geographic name, not a vineyard quality grade or ownership boundary.",
+      "11 municipal MGA names lack an explicit MGA vector; administrative boundaries are not substituted.",
+      "Minor mismatch with the independently sourced DOCG production zone is retained, not silently clipped."
+    ]
+  },
+  "regions": [
+    {
+      "region": "barolo",
+      "raw_features": 186,
+      "mapped_units": 170,
+      "unmapped_units": [
+        "it-barolo-mga-del-comune-di-barolo",
+        "it-barolo-mga-del-comune-di-castiglione-falletto",
+        "it-barolo-mga-del-comune-di-cherasco",
+        "it-barolo-mga-del-comune-di-diano-d-alba",
+        "it-barolo-mga-del-comune-di-grinzane-cavour",
+        "it-barolo-mga-del-comune-di-la-morra",
+        "it-barolo-mga-del-comune-di-novello",
+        "it-barolo-mga-del-comune-di-roddi",
+        "it-barolo-mga-del-comune-di-serralunga-dalba",
+        "it-barolo-mga-del-comune-di-verduno",
+        "it-barolo-mga-del-comune-di-manforte-d-alba"
+      ],
+      "outside_production_zone_fraction": 0.0008976501551957191,
+      "source_url": "https://map.portalecomuni.net/mapguide/wgis/ddd.html?Cfg=ConsorzioBaroloAccessolibero",
+      "raw_sha256": "0adbd3d71bc5c82c8ebd470d339d2c66a5882c70878112d97d12fca5658400c8",
+      "mapdefinition_sha256": "19b895c9da1c1bd97fe9811cdf3b8c5a8cb08357744c8ed3ca201fd7cf125890",
+      "source_properties": {
+        "briccosanpietro": [
+          {
+            "gid": "71",
+            "COMUNE": "Monforte d Alba",
+            "COD_COM": "F358",
+            "Ricerche": "Bricco San Pietro",
+            "Menzione": "Bricco San Pietro",
+            "ET_ID": "70",
+            "ETICHETTE": "BRICCO SAN PIETRO",
+            "Area": "3800922.0809999998",
+            "Perimetro": "10725.414000000001"
+          }
+        ],
+        "bussia": [
+          {
+            "gid": "72",
+            "COMUNE": "Monforte d Alba",
+            "COD_COM": "F358",
+            "Ricerche": "Bussia",
+            "Menzione": "Bussia",
+            "ET_ID": "71",
+            "ETICHETTE": "BUSSIA",
+            "Area": "2923054.6490000002",
+            "Perimetro": "12465.078"
+          },
+          {
+            "gid": "185",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Bussia",
+            "Menzione": "Bussia",
+            "ET_ID": "183",
+            "ETICHETTE": "BUSSIA",
+            "Area": "47171.374000000003",
+            "Perimetro": "1309.1210000000001"
+          }
+        ],
+        "annunziata": [
+          {
+            "gid": "73",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Annunziata",
+            "Menzione": "Annunziata",
+            "ET_ID": "72",
+            "ETICHETTE": "ANNUNZIATA",
+            "Area": "1094201.8060000001",
+            "Perimetro": "11132.57"
+          }
+        ],
+        "briccochiesa": [
+          {
+            "gid": "80",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Bricco Chiesa",
+            "Menzione": "Bricco Chiesa",
+            "ET_ID": "79",
+            "ETICHETTE": "BRICCO CHIESA",
+            "Area": "17563.384999999998",
+            "Perimetro": "663.17700000000002"
+          },
+          {
+            "gid": "81",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Bricco Chiesa",
+            "Menzione": "Bricco Chiesa",
+            "ET_ID": "80",
+            "ETICHETTE": "BRICCO CHIESA",
+            "Area": "119891.35799999999",
+            "Perimetro": "2974.192"
+          }
+        ],
+        "santamaria": [
+          {
+            "gid": "109",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Santa Maria",
+            "Menzione": "Santa Maria",
+            "ET_ID": "108",
+            "ETICHETTE": "SANTA MARIA",
+            "Area": "5261.0680000000002",
+            "Perimetro": "322.87799999999999"
+          },
+          {
+            "gid": "110",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Santa Maria",
+            "Menzione": "Santa Maria",
+            "ET_ID": "109",
+            "ETICHETTE": "SANTA MARIA",
+            "Area": "120856.948",
+            "Perimetro": "2475.3119999999999"
+          },
+          {
+            "gid": "111",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Santa Maria",
+            "Menzione": "Santa Maria",
+            "ET_ID": "110",
+            "ETICHETTE": "SANTA MARIA",
+            "Area": "581563.37600000005",
+            "Perimetro": "4863.25"
+          }
+        ],
+        "briccorocche": [
+          {
+            "gid": "139",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Bricco Rocche",
+            "Menzione": "Bricco Rocche",
+            "ET_ID": "138",
+            "ETICHETTE": "BRICCO ROCCHE",
+            "Area": "14622.156000000001",
+            "Perimetro": "593.93399999999997"
+          }
+        ],
+        "campasso": [
+          {
+            "gid": "1",
+            "COMUNE": "Verduno",
+            "COD_COM": "L758",
+            "Ricerche": "Campasso",
+            "Menzione": "Campasso",
+            "ET_ID": "0",
+            "ETICHETTE": "CAMPASSO",
+            "Area": "139479.986",
+            "Perimetro": "1557.1579999999999"
+          }
+        ],
+        "pisapola": [
+          {
+            "gid": "3",
+            "COMUNE": "Verduno",
+            "COD_COM": "L758",
+            "Ricerche": "Pisapola",
+            "Menzione": "Pisapola",
+            "ET_ID": "2",
+            "ETICHETTE": "PISAPOLA",
+            "Area": "97286.532000000007",
+            "Perimetro": "1647.828"
+          }
+        ],
+        "sanlorenzodiverduno": [
+          {
+            "gid": "2",
+            "COMUNE": "Verduno",
+            "COD_COM": "L758",
+            "Ricerche": "San Lorenzo di Verduno",
+            "Menzione": "San Lorenzo di Verduno",
+            "ET_ID": "1",
+            "ETICHETTE": "SAN LORENZO DI VERDUNO",
+            "Area": "324580.12400000001",
+            "Perimetro": "2274.069"
+          }
+        ],
+        "parafada": [
+          {
+            "gid": "14",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Parafada",
+            "Menzione": "Parafada",
+            "ET_ID": "13",
+            "ETICHETTE": "PARAFADA",
+            "Area": "79212.112999999998",
+            "Perimetro": "1600.3510000000001"
+          }
+        ],
+        "collaretto": [
+          {
+            "gid": "15",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Collaretto",
+            "Menzione": "Collaretto",
+            "ET_ID": "14",
+            "ETICHETTE": "COLLARETTO",
+            "Area": "96.275999999999996",
+            "Perimetro": "51.920999999999999"
+          },
+          {
+            "gid": "16",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Collaretto",
+            "Menzione": "Collaretto",
+            "ET_ID": "15",
+            "ETICHETTE": "COLLARETTO",
+            "Area": "143626.91200000001",
+            "Perimetro": "2413.3150000000001"
+          }
+        ],
+        "manocino": [
+          {
+            "gid": "17",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Manocino",
+            "Menzione": "Manocino",
+            "ET_ID": "16",
+            "ETICHETTE": "MANOCINO",
+            "Area": "55499.639999999999",
+            "Perimetro": "1597.0139999999999"
+          }
+        ],
+        "massara": [
+          {
+            "gid": "4",
+            "COMUNE": "Verduno",
+            "COD_COM": "L758",
+            "Ricerche": "Massara",
+            "Menzione": "Massara",
+            "ET_ID": "3",
+            "ETICHETTE": "MASSARA",
+            "Area": "503126.46600000001",
+            "Perimetro": "3066.2269999999999"
+          }
+        ],
+        "colombaro": [
+          {
+            "gid": "29",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Colombaro",
+            "Menzione": "Colombaro",
+            "ET_ID": "28",
+            "ETICHETTE": "COLOMBARO",
+            "Area": "35556.557000000001",
+            "Perimetro": "907.71799999999996"
+          }
+        ],
+        "monvigliero": [
+          {
+            "gid": "7",
+            "COMUNE": "Verduno",
+            "COD_COM": "L758",
+            "Ricerche": "Monvigliero",
+            "Menzione": "Monvigliero",
+            "ET_ID": "6",
+            "ETICHETTE": "MONVIGLIERO",
+            "Area": "255128.264",
+            "Perimetro": "2691.6350000000002"
+          }
+        ],
+        "breri": [
+          {
+            "gid": "5",
+            "COMUNE": "Verduno",
+            "COD_COM": "L758",
+            "Ricerche": "Breri",
+            "Menzione": "Breri",
+            "ET_ID": "4",
+            "ETICHETTE": "BRERI",
+            "Area": "539432.054",
+            "Perimetro": "3737.3409999999999"
+          }
+        ],
+        "rodasca": [
+          {
+            "gid": "6",
+            "COMUNE": "Verduno",
+            "COD_COM": "L758",
+            "Ricerche": "Rodasca",
+            "Menzione": "Rodasca",
+            "ET_ID": "5",
+            "ETICHETTE": "RODASCA",
+            "Area": "64057.553999999996",
+            "Perimetro": "1276.182"
+          }
+        ],
+        "briccolina": [
+          {
+            "gid": "19",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Briccolina",
+            "Menzione": "Briccolina",
+            "ET_ID": "18",
+            "ETICHETTE": "BRICCOLINA",
+            "Area": "179324.584",
+            "Perimetro": "2023.1369999999999"
+          }
+        ],
+        "rivarocca": [
+          {
+            "gid": "8",
+            "COMUNE": "Verduno",
+            "COD_COM": "L758",
+            "Ricerche": "Riva Rocca",
+            "Menzione": "Riva Rocca",
+            "ET_ID": "7",
+            "ETICHETTE": "RIVA ROCCA",
+            "Area": "135480.76199999999",
+            "Perimetro": "1691.4169999999999"
+          }
+        ],
+        "falletto": [
+          {
+            "gid": "20",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Falletto",
+            "Menzione": "Falletto",
+            "ET_ID": "19",
+            "ETICHETTE": "FALLETTO",
+            "Area": "89039.309999999998",
+            "Perimetro": "1558.451"
+          }
+        ],
+        "boscatto": [
+          {
+            "gid": "9",
+            "COMUNE": "Verduno",
+            "COD_COM": "L758",
+            "Ricerche": "Boscatto",
+            "Menzione": "Boscatto",
+            "ET_ID": "8",
+            "ETICHETTE": "BOSCATTO",
+            "Area": "279601.64399999997",
+            "Perimetro": "3023.3150000000001"
+          }
+        ],
+        "rocchedellolmo": [
+          {
+            "gid": "10",
+            "COMUNE": "Verduno",
+            "COD_COM": "L758",
+            "Ricerche": "Rocche dell Olmo",
+            "Menzione": "Rocche dell'Olmo",
+            "ET_ID": "9",
+            "ETICHETTE": "ROCCHE DELL'OLMO",
+            "Area": "368801.37199999997",
+            "Perimetro": "2562.7579999999998"
+          }
+        ],
+        "neirane": [
+          {
+            "gid": "11",
+            "COMUNE": "Verduno",
+            "COD_COM": "L758",
+            "Ricerche": "Neirane",
+            "Menzione": "Neirane",
+            "ET_ID": "10",
+            "ETICHETTE": "NEIRANE",
+            "Area": "375882.67499999999",
+            "Perimetro": "3015.9140000000002"
+          }
+        ],
+        "prabon": [
+          {
+            "gid": "12",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Prabon",
+            "Menzione": "Prabon",
+            "ET_ID": "11",
+            "ETICHETTE": "PRABON",
+            "Area": "38392.805999999997",
+            "Perimetro": "1027.2249999999999"
+          }
+        ],
+        "briccovoghera": [
+          {
+            "gid": "13",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Bricco Voghera",
+            "Menzione": "Bricco Voghera",
+            "ET_ID": "12",
+            "ETICHETTE": "BRICCO VOGHERA",
+            "Area": "71453.070999999996",
+            "Perimetro": "1595.9739999999999"
+          }
+        ],
+        "ornato": [
+          {
+            "gid": "18",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Ornato",
+            "Menzione": "Ornato",
+            "ET_ID": "17",
+            "ETICHETTE": "ORNATO",
+            "Area": "67041.153999999995",
+            "Perimetro": "1469.9280000000001"
+          }
+        ],
+        "margheria": [
+          {
+            "gid": "30",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Margheria",
+            "Menzione": "Margheria",
+            "ET_ID": "29",
+            "ETICHETTE": "MARGHERIA",
+            "Area": "81011.395000000004",
+            "Perimetro": "1214.4059999999999"
+          }
+        ],
+        "boscareto": [
+          {
+            "gid": "21",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Boscareto",
+            "Menzione": "Boscareto",
+            "ET_ID": "20",
+            "ETICHETTE": "BOSCARETO",
+            "Area": "531492.10400000005",
+            "Perimetro": "4704.0259999999998"
+          }
+        ],
+        "vignarionda": [
+          {
+            "gid": "25",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Vignarionda",
+            "Menzione": "Vignarionda",
+            "ET_ID": "24",
+            "ETICHETTE": "VIGNARIONDA",
+            "Area": "102362.535",
+            "Perimetro": "1836.912"
+          }
+        ],
+        "badarina": [
+          {
+            "gid": "22",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Badarina",
+            "Menzione": "Badarina",
+            "ET_ID": "21",
+            "ETICHETTE": "BADARINA",
+            "Area": "210149.25599999999",
+            "Perimetro": "2852.4070000000002"
+          }
+        ],
+        "arione": [
+          {
+            "gid": "23",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Arione",
+            "Menzione": "Arione",
+            "ET_ID": "22",
+            "ETICHETTE": "ARIONE",
+            "Area": "57185.048000000003",
+            "Perimetro": "1084.7660000000001"
+          }
+        ],
+        "lirano": [
+          {
+            "gid": "24",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Lirano",
+            "Menzione": "Lirano",
+            "ET_ID": "23",
+            "ETICHETTE": "LIRANO",
+            "Area": "127668.16899999999",
+            "Perimetro": "1941.479"
+          }
+        ],
+        "fontanafredda": [
+          {
+            "gid": "26",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Fontanafredda",
+            "Menzione": "Fontanafredda",
+            "ET_ID": "25",
+            "ETICHETTE": "FONTANAFREDDA",
+            "Area": "584158.12800000003",
+            "Perimetro": "6368.6769999999997"
+          }
+        ],
+        "carpegna": [
+          {
+            "gid": "27",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Carpegna",
+            "Menzione": "Carpegna",
+            "ET_ID": "26",
+            "ETICHETTE": "CARPEGNA",
+            "Area": "71226.036999999997",
+            "Perimetro": "1365.646"
+          }
+        ],
+        "rivette": [
+          {
+            "gid": "28",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Rivette",
+            "Menzione": "Rivette",
+            "ET_ID": "27",
+            "ETICHETTE": "RIVETTE",
+            "Area": "84172.626999999993",
+            "Perimetro": "1354.569"
+          }
+        ],
+        "damiano": [
+          {
+            "gid": "31",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Damiano",
+            "Menzione": "Damiano",
+            "ET_ID": "30",
+            "ETICHETTE": "DAMIANO",
+            "Area": "159806.32699999999",
+            "Perimetro": "2138.2829999999999"
+          }
+        ],
+        "marenca": [
+          {
+            "gid": "32",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Marenca",
+            "Menzione": "Marenca",
+            "ET_ID": "31",
+            "ETICHETTE": "MARENCA",
+            "Area": "74600.781000000003",
+            "Perimetro": "1173.5250000000001"
+          }
+        ],
+        "leturne": [
+          {
+            "gid": "33",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Le Turne",
+            "Menzione": "Le Turne",
+            "ET_ID": "32",
+            "ETICHETTE": "LE TURNE",
+            "Area": "73996.404999999999",
+            "Perimetro": "1340.0909999999999"
+          }
+        ],
+        "sanbernardo": [
+          {
+            "gid": "34",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "San Bernardo",
+            "Menzione": "San Bernardo",
+            "ET_ID": "33",
+            "ETICHETTE": "SAN BERNARDO",
+            "Area": "44352.021999999997",
+            "Perimetro": "969.32899999999995"
+          }
+        ],
+        "lazzarito": [
+          {
+            "gid": "35",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Lazzarito",
+            "Menzione": "Lazzarito",
+            "ET_ID": "34",
+            "ETICHETTE": "LAZZARITO",
+            "Area": "84833.144",
+            "Perimetro": "1944.0550000000001"
+          },
+          {
+            "gid": "49",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Lazzarito",
+            "Menzione": "Lazzarito",
+            "ET_ID": "48",
+            "ETICHETTE": "LAZZARITO",
+            "Area": "210523.75",
+            "Perimetro": "2488.1030000000001"
+          }
+        ],
+        "gabutti": [
+          {
+            "gid": "36",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Gabutti",
+            "Menzione": "Gabutti",
+            "ET_ID": "35",
+            "ETICHETTE": "GABUTTI",
+            "Area": "142424.35699999999",
+            "Perimetro": "1754.7539999999999"
+          }
+        ],
+        "cappallotto": [
+          {
+            "gid": "39",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Cappallotto",
+            "Menzione": "Cappallotto",
+            "ET_ID": "38",
+            "ETICHETTE": "CAPPALLOTTO",
+            "Area": "75206.167000000001",
+            "Perimetro": "2006.376"
+          }
+        ],
+        "meriame": [
+          {
+            "gid": "37",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Meriame",
+            "Menzione": "Meriame",
+            "ET_ID": "36",
+            "ETICHETTE": "MERIAME",
+            "Area": "171392.791",
+            "Perimetro": "3007.3910000000001"
+          }
+        ],
+        "baudana": [
+          {
+            "gid": "38",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Baudana",
+            "Menzione": "Baudana",
+            "ET_ID": "37",
+            "ETICHETTE": "BAUDANA",
+            "Area": "152871.886",
+            "Perimetro": "2553.6509999999998"
+          },
+          {
+            "gid": "44",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Baudana",
+            "Menzione": "Baudana",
+            "ET_ID": "43",
+            "ETICHETTE": "BAUDANA",
+            "Area": "43381.406000000003",
+            "Perimetro": "1354.884"
+          }
+        ],
+        "costabella": [
+          {
+            "gid": "40",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Costabella",
+            "Menzione": "Costabella",
+            "ET_ID": "39",
+            "ETICHETTE": "COSTABELLA",
+            "Area": "82867.127999999997",
+            "Perimetro": "2243.8159999999998"
+          }
+        ],
+        "sorano": [
+          {
+            "gid": "41",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Sorano",
+            "Menzione": "Sorano",
+            "ET_ID": "40",
+            "ETICHETTE": "SORANO",
+            "Area": "99364.029999999999",
+            "Perimetro": "2164.8780000000002"
+          },
+          {
+            "gid": "125",
+            "COMUNE": "Diano d Alba",
+            "COD_COM": "D291",
+            "Ricerche": "Sorano",
+            "Menzione": "Sorano",
+            "ET_ID": "124",
+            "ETICHETTE": "SORANO",
+            "Area": "47612.546999999999",
+            "Perimetro": "1229.348"
+          }
+        ],
+        "vignane": [
+          {
+            "gid": "175",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Vignane",
+            "Menzione": "Vignane",
+            "ET_ID": "174",
+            "ETICHETTE": "VIGNANE",
+            "Area": "115604.239",
+            "Perimetro": "1400.55"
+          }
+        ],
+        "sanrocco": [
+          {
+            "gid": "42",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "San Rocco",
+            "Menzione": "San Rocco",
+            "ET_ID": "41",
+            "ETICHETTE": "SAN ROCCO",
+            "Area": "64281.273999999998",
+            "Perimetro": "2212.1529999999998"
+          }
+        ],
+        "brunate": [
+          {
+            "gid": "151",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Brunate",
+            "Menzione": "Brunate",
+            "ET_ID": "150",
+            "ETICHETTE": "BRUNATE",
+            "Area": "91561.660999999993",
+            "Perimetro": "1762.6969999999999"
+          },
+          {
+            "gid": "88",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Brunate",
+            "Menzione": "Brunate",
+            "ET_ID": "87",
+            "ETICHETTE": "BRUNATE",
+            "Area": "191875.087",
+            "Perimetro": "2187.9929999999999"
+          }
+        ],
+        "prapo": [
+          {
+            "gid": "43",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Prapo",
+            "Menzione": "Prapo'",
+            "ET_ID": "42",
+            "ETICHETTE": "PRAPO'",
+            "Area": "83282.619999999995",
+            "Perimetro": "1617.5799999999999"
+          }
+        ],
+        "serra": [
+          {
+            "gid": "45",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Serra",
+            "Menzione": "Serra",
+            "ET_ID": "44",
+            "ETICHETTE": "SERRA",
+            "Area": "102770.576",
+            "Perimetro": "1901.0899999999999"
+          }
+        ],
+        "lecoste": [
+          {
+            "gid": "170",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Le Coste",
+            "Menzione": "Le Coste",
+            "ET_ID": "169",
+            "ETICHETTE": "LE COSTE",
+            "Area": "60129.222000000002",
+            "Perimetro": "1120.1410000000001"
+          }
+        ],
+        "castellero": [
+          {
+            "gid": "156",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Castellero",
+            "Menzione": "Castellero",
+            "ET_ID": "155",
+            "ETICHETTE": "CASTELLERO",
+            "Area": "130710.871",
+            "Perimetro": "1679.998"
+          }
+        ],
+        "francia": [
+          {
+            "gid": "46",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Francia",
+            "Menzione": "Francia",
+            "ET_ID": "45",
+            "ETICHETTE": "FRANCIA",
+            "Area": "158022.45199999999",
+            "Perimetro": "2375.7800000000002"
+          }
+        ],
+        "cerretta": [
+          {
+            "gid": "47",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Cerretta",
+            "Menzione": "Cerretta",
+            "ET_ID": "46",
+            "ETICHETTE": "CERRETTA",
+            "Area": "399267.538",
+            "Perimetro": "6000.0439999999999"
+          }
+        ],
+        "teodoro": [
+          {
+            "gid": "48",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Teodoro",
+            "Menzione": "Teodoro",
+            "ET_ID": "47",
+            "ETICHETTE": "TEODORO",
+            "Area": "235804.96799999999",
+            "Perimetro": "3437.826"
+          }
+        ],
+        "broglio": [
+          {
+            "gid": "50",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Broglio",
+            "Menzione": "Broglio",
+            "ET_ID": "49",
+            "ETICHETTE": "BROGLIO",
+            "Area": "121531.269",
+            "Perimetro": "1999.963"
+          }
+        ],
+        "cerrati": [
+          {
+            "gid": "51",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Cerrati",
+            "Menzione": "Cerrati",
+            "ET_ID": "50",
+            "ETICHETTE": "CERRATI",
+            "Area": "129628.985",
+            "Perimetro": "2332.7049999999999"
+          }
+        ],
+        "rivassi": [
+          {
+            "gid": "171",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Rivassi",
+            "Menzione": "Rivassi",
+            "ET_ID": "170",
+            "ETICHETTE": "RIVASSI",
+            "Area": "67248.038",
+            "Perimetro": "1283.02"
+          }
+        ],
+        "brea": [
+          {
+            "gid": "52",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Brea",
+            "Menzione": "Brea",
+            "ET_ID": "51",
+            "ETICHETTE": "BREA",
+            "Area": "109892.379",
+            "Perimetro": "1972.204"
+          }
+        ],
+        "gianetto": [
+          {
+            "gid": "53",
+            "COMUNE": "Serralunga d Alba",
+            "COD_COM": "I646",
+            "Ricerche": "Gianetto",
+            "Menzione": "Gianetto",
+            "ET_ID": "52",
+            "ETICHETTE": "GIANETTO",
+            "Area": "223951.60200000001",
+            "Perimetro": "3435.194"
+          }
+        ],
+        "zoccolaio": [
+          {
+            "gid": "172",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Zoccolaio",
+            "Menzione": "Zoccolaio",
+            "ET_ID": "171",
+            "ETICHETTE": "ZOCCOLAIO",
+            "Area": "59485.563999999998",
+            "Perimetro": "1005.173"
+          }
+        ],
+        "briccoambrogio": [
+          {
+            "gid": "54",
+            "COMUNE": "Roddi",
+            "COD_COM": "C314",
+            "Ricerche": "Bricco Ambrogio",
+            "Menzione": "Bricco Ambrogio",
+            "ET_ID": "53",
+            "ETICHETTE": "BRICCO AMBROGIO",
+            "Area": "482407.02100000001",
+            "Perimetro": "4662.1940000000004"
+          }
+        ],
+        "raveradimonforte": [
+          {
+            "gid": "62",
+            "COMUNE": "Monforte d Alba",
+            "COD_COM": "F358",
+            "Ricerche": "Ravera di Monforte",
+            "Menzione": "Ravera di Monforte",
+            "ET_ID": "61",
+            "ETICHETTE": "RAVERA DI MONFORTE",
+            "Area": "366264.80099999998",
+            "Perimetro": "2960.7139999999999"
+          }
+        ],
+        "ciocchiniloschetto": [
+          {
+            "gid": "55",
+            "COMUNE": "Novello",
+            "COD_COM": "F961",
+            "Ricerche": "Ciocchini Loschetto",
+            "Menzione": "Ciocchini-Loschetto",
+            "ET_ID": "54",
+            "ETICHETTE": "CIOCCHINI-LOSCHETTO",
+            "Area": "500977.37900000002",
+            "Perimetro": "2977.0749999999998"
+          }
+        ],
+        "panerole": [
+          {
+            "gid": "56",
+            "COMUNE": "Novello",
+            "COD_COM": "F961",
+            "Ricerche": "Panerole",
+            "Menzione": "Panerole",
+            "ET_ID": "55",
+            "ETICHETTE": "PANEROLE",
+            "Area": "415247.489",
+            "Perimetro": "2679.1889999999999"
+          }
+        ],
+        "ravera": [
+          {
+            "gid": "57",
+            "COMUNE": "Novello",
+            "COD_COM": "F961",
+            "Ricerche": "Ravera",
+            "Menzione": "Ravera",
+            "ET_ID": "56",
+            "ETICHETTE": "RAVERA",
+            "Area": "1249547.412",
+            "Perimetro": "6139.0529999999999"
+          },
+          {
+            "gid": "169",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Ravera",
+            "Menzione": "Ravera",
+            "ET_ID": "168",
+            "ETICHETTE": "RAVERA",
+            "Area": "54586.531000000003",
+            "Perimetro": "1136.0429999999999"
+          }
+        ],
+        "raviole": [
+          {
+            "gid": "120",
+            "COMUNE": "Grinzane Cavour",
+            "COD_COM": "E182",
+            "Ricerche": "Raviole",
+            "Menzione": "Raviole",
+            "ET_ID": "119",
+            "ETICHETTE": "RAVIOLE",
+            "Area": "113943.711",
+            "Perimetro": "2484.8560000000002"
+          }
+        ],
+        "cervianomerli": [
+          {
+            "gid": "58",
+            "COMUNE": "Novello",
+            "COD_COM": "F961",
+            "Ricerche": "Cerviano Merli",
+            "Menzione": "Cerviano-Merli",
+            "ET_ID": "57",
+            "ETICHETTE": "CERVIANO-MERLI",
+            "Area": "651697.49300000002",
+            "Perimetro": "4150.9319999999998"
+          }
+        ],
+        "gramolere": [
+          {
+            "gid": "69",
+            "COMUNE": "Monforte d Alba",
+            "COD_COM": "F358",
+            "Ricerche": "Gramolere",
+            "Menzione": "Gramolere",
+            "ET_ID": "68",
+            "ETICHETTE": "GRAMOLERE",
+            "Area": "414022.13699999999",
+            "Perimetro": "3381.0830000000001"
+          }
+        ],
+        "sottocastellodinovello": [
+          {
+            "gid": "59",
+            "COMUNE": "Novello",
+            "COD_COM": "F961",
+            "Ricerche": "Sottocastello di Novello",
+            "Menzione": "Sottocastello di Novello",
+            "ET_ID": "58",
+            "ETICHETTE": "SOTTOCASTELLO DI NOVELLO",
+            "Area": "597321.80200000003",
+            "Perimetro": "4414.4870000000001"
+          }
+        ],
+        "lacorte": [
+          {
+            "gid": "121",
+            "COMUNE": "Grinzane Cavour",
+            "COD_COM": "E182",
+            "Ricerche": "La Corte",
+            "Menzione": "La Corte",
+            "ET_ID": "120",
+            "ETICHETTE": "LA CORTE",
+            "Area": "78688.184999999998",
+            "Perimetro": "1686.7070000000001"
+          }
+        ],
+        "briccosangiovanni": [
+          {
+            "gid": "173",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Bricco San Giovanni",
+            "Menzione": "Bricco San Giovanni",
+            "ET_ID": "172",
+            "ETICHETTE": "BRICCO SAN GIOVANNI",
+            "Area": "38408.231",
+            "Perimetro": "1066.3800000000001"
+          }
+        ],
+        "bergerapezzole": [
+          {
+            "gid": "60",
+            "COMUNE": "Novello",
+            "COD_COM": "F961",
+            "Ricerche": "Bergera Pezzole",
+            "Menzione": "Bergera-Pezzole",
+            "ET_ID": "59",
+            "ETICHETTE": "BERGERA-PEZZOLE",
+            "Area": "486919.69400000002",
+            "Perimetro": "4156.8280000000004"
+          }
+        ],
+        "garretti": [
+          {
+            "gid": "122",
+            "COMUNE": "Grinzane Cavour",
+            "COD_COM": "E182",
+            "Ricerche": "Garretti",
+            "Menzione": "Garretti",
+            "ET_ID": "121",
+            "ETICHETTE": "GARRETTI",
+            "Area": "90027.721000000005",
+            "Perimetro": "1690.739"
+          }
+        ],
+        "gustava": [
+          {
+            "gid": "123",
+            "COMUNE": "Grinzane Cavour",
+            "COD_COM": "E182",
+            "Ricerche": "Gustava",
+            "Menzione": "Gustava",
+            "ET_ID": "122",
+            "ETICHETTE": "GUSTAVA",
+            "Area": "83076.129000000001",
+            "Perimetro": "1180.5150000000001"
+          }
+        ],
+        "corinipallaretta": [
+          {
+            "gid": "61",
+            "COMUNE": "Novello",
+            "COD_COM": "F961",
+            "Ricerche": "Corini Pallaretta",
+            "Menzione": "Corini-Pallaretta",
+            "ET_ID": "60",
+            "ETICHETTE": "CORINI-PALLARETTA",
+            "Area": "1058836.736",
+            "Perimetro": "4641.9070000000002"
+          }
+        ],
+        "castello": [
+          {
+            "gid": "124",
+            "COMUNE": "Grinzane Cavour",
+            "COD_COM": "E182",
+            "Ricerche": "Castello",
+            "Menzione": "Castello",
+            "ET_ID": "123",
+            "ETICHETTE": "CASTELLO",
+            "Area": "70993.445999999996",
+            "Perimetro": "1318.6690000000001"
+          }
+        ],
+        "lecostedimonforte": [
+          {
+            "gid": "63",
+            "COMUNE": "Monforte d Alba",
+            "COD_COM": "F358",
+            "Ricerche": "Le Coste di Monforte",
+            "Menzione": "Le Coste di Monforte",
+            "ET_ID": "62",
+            "ETICHETTE": "LE COSTE DI MONFORTE",
+            "Area": "503388.48300000001",
+            "Perimetro": "4764.5240000000003"
+          }
+        ],
+        "mosconi": [
+          {
+            "gid": "64",
+            "COMUNE": "Monforte d Alba",
+            "COD_COM": "F358",
+            "Ricerche": "Mosconi",
+            "Menzione": "Mosconi",
+            "ET_ID": "63",
+            "ETICHETTE": "MOSCONI",
+            "Area": "759527.22100000002",
+            "Perimetro": "3874.8629999999998"
+          }
+        ],
+        "briccomanescotto": [
+          {
+            "gid": "84",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Bricco Manescotto",
+            "Menzione": "Bricco Manescotto",
+            "ET_ID": "83",
+            "ETICHETTE": "BRICCO MANESCOTTO",
+            "Area": "270122.40000000002",
+            "Perimetro": "3364.9699999999998"
+          }
+        ],
+        "ginestra": [
+          {
+            "gid": "65",
+            "COMUNE": "Monforte d Alba",
+            "COD_COM": "F358",
+            "Ricerche": "Ginestra",
+            "Menzione": "Ginestra",
+            "ET_ID": "64",
+            "ETICHETTE": "GINESTRA",
+            "Area": "1143566.2879999999",
+            "Perimetro": "5767.0029999999997"
+          }
+        ],
+        "briccomanzoni": [
+          {
+            "gid": "85",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Bricco Manzoni",
+            "Menzione": "Bricco Manzoni",
+            "ET_ID": "84",
+            "ETICHETTE": "BRICCO MANZONI",
+            "Area": "119757.917",
+            "Perimetro": "2127.1599999999999"
+          }
+        ],
+        "perno": [
+          {
+            "gid": "66",
+            "COMUNE": "Monforte d Alba",
+            "COD_COM": "F358",
+            "Ricerche": "Perno",
+            "Menzione": "Perno",
+            "ET_ID": "65",
+            "ETICHETTE": "PERNO",
+            "Area": "1909596.149",
+            "Perimetro": "6145.8119999999999"
+          }
+        ],
+        "rocchedicastiglione": [
+          {
+            "gid": "67",
+            "COMUNE": "Monforte d Alba",
+            "COD_COM": "F358",
+            "Ricerche": "Rocche di Castiglione",
+            "Menzione": "Rocche di Castiglione",
+            "ET_ID": "66",
+            "ETICHETTE": "ROCCHE DI CASTIGLIONE",
+            "Area": "19741.794000000002",
+            "Perimetro": "816.76499999999999"
+          },
+          {
+            "gid": "144",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Rocche di Castiglione",
+            "Menzione": "Rocche di Castiglione",
+            "ET_ID": "143",
+            "ETICHETTE": "ROCCHE DI CASTIGLIONE",
+            "Area": "143602.049",
+            "Perimetro": "3030.893"
+          }
+        ],
+        "briccorocca": [
+          {
+            "gid": "86",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Bricco Rocca",
+            "Menzione": "Bricco Rocca",
+            "ET_ID": "85",
+            "ETICHETTE": "BRICCO ROCCA",
+            "Area": "109442.45299999999",
+            "Perimetro": "1653.6130000000001"
+          }
+        ],
+        "castelletto": [
+          {
+            "gid": "68",
+            "COMUNE": "Monforte d Alba",
+            "COD_COM": "F358",
+            "Ricerche": "Castelletto",
+            "Menzione": "Castelletto",
+            "ET_ID": "67",
+            "ETICHETTE": "CASTELLETTO",
+            "Area": "1285146.798",
+            "Perimetro": "6295.2790000000005"
+          }
+        ],
+        "ciocchini": [
+          {
+            "gid": "94",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Ciocchini",
+            "Menzione": "Ciocchini",
+            "ET_ID": "93",
+            "ETICHETTE": "CIOCCHINI",
+            "Area": "118696.503",
+            "Perimetro": "1910.8150000000001"
+          },
+          {
+            "gid": "93",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Ciocchini",
+            "Menzione": "Ciocchini",
+            "ET_ID": "92",
+            "ETICHETTE": "CIOCCHINI",
+            "Area": "2965.0999999999999",
+            "Perimetro": "244.33500000000001"
+          }
+        ],
+        "sangiovanni": [
+          {
+            "gid": "70",
+            "COMUNE": "Monforte d Alba",
+            "COD_COM": "F358",
+            "Ricerche": "San Giovanni",
+            "Menzione": "San Giovanni",
+            "ET_ID": "69",
+            "ETICHETTE": "SAN GIOVANNI",
+            "Area": "684759.13199999998",
+            "Perimetro": "4444.9210000000003"
+          }
+        ],
+        "arborina": [
+          {
+            "gid": "74",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Arborina",
+            "Menzione": "Arborina",
+            "ET_ID": "73",
+            "ETICHETTE": "ARBORINA",
+            "Area": "108113.84699999999",
+            "Perimetro": "1851.278"
+          }
+        ],
+        "conca": [
+          {
+            "gid": "95",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Conca",
+            "Menzione": "Conca",
+            "ET_ID": "94",
+            "ETICHETTE": "CONCA",
+            "Area": "24520.232",
+            "Perimetro": "701.50699999999995"
+          }
+        ],
+        "ascheri": [
+          {
+            "gid": "75",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Ascheri",
+            "Menzione": "Ascheri",
+            "ET_ID": "74",
+            "ETICHETTE": "ASCHERI",
+            "Area": "839566.26100000006",
+            "Perimetro": "5271.6840000000002"
+          }
+        ],
+        "fossati": [
+          {
+            "gid": "96",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Fossati",
+            "Menzione": "Fossati",
+            "ET_ID": "95",
+            "ETICHETTE": "FOSSATI",
+            "Area": "105997.177",
+            "Perimetro": "1457.903"
+          },
+          {
+            "gid": "163",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Fossati",
+            "Menzione": "Fossati",
+            "ET_ID": "162",
+            "ETICHETTE": "FOSSATI",
+            "Area": "231860.20499999999",
+            "Perimetro": "2903.9349999999999"
+          }
+        ],
+        "berri": [
+          {
+            "gid": "76",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Berri",
+            "Menzione": "Berri",
+            "ET_ID": "75",
+            "ETICHETTE": "BERRI",
+            "Area": "878871.96200000006",
+            "Perimetro": "4889.8869999999997"
+          }
+        ],
+        "galina": [
+          {
+            "gid": "97",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Galina",
+            "Menzione": "Galina",
+            "ET_ID": "96",
+            "ETICHETTE": "GALINA",
+            "Area": "87390.119000000006",
+            "Perimetro": "1504.6949999999999"
+          }
+        ],
+        "gattera": [
+          {
+            "gid": "98",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Gattera",
+            "Menzione": "Gattera",
+            "ET_ID": "97",
+            "ETICHETTE": "GATTERA",
+            "Area": "374.13299999999998",
+            "Perimetro": "107.631"
+          },
+          {
+            "gid": "99",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Gattera",
+            "Menzione": "Gattera",
+            "ET_ID": "98",
+            "ETICHETTE": "GATTERA",
+            "Area": "300203.674",
+            "Perimetro": "3340.2930000000001"
+          }
+        ],
+        "bettolotti": [
+          {
+            "gid": "77",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Bettolotti",
+            "Menzione": "Bettolotti",
+            "ET_ID": "76",
+            "ETICHETTE": "BETTOLOTTI",
+            "Area": "587569.59699999995",
+            "Perimetro": "4846.4489999999996"
+          }
+        ],
+        "laserra": [
+          {
+            "gid": "101",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "La Serra",
+            "Menzione": "La Serra",
+            "ET_ID": "100",
+            "ETICHETTE": "LA SERRA",
+            "Area": "177933.65299999999",
+            "Perimetro": "2324.047"
+          }
+        ],
+        "boiolo": [
+          {
+            "gid": "78",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Boiolo",
+            "Menzione": "Boiolo",
+            "ET_ID": "77",
+            "ETICHETTE": "BOIOLO",
+            "Area": "877951.39099999995",
+            "Perimetro": "5873.1620000000003"
+          }
+        ],
+        "zuncai": [
+          {
+            "gid": "182",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Zuncai",
+            "Menzione": "Zuncai",
+            "ET_ID": "181",
+            "ETICHETTE": "ZUNCAI",
+            "Area": "78124.767000000007",
+            "Perimetro": "1550.4179999999999"
+          }
+        ],
+        "brandini": [
+          {
+            "gid": "79",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Brandini",
+            "Menzione": "Brandini",
+            "ET_ID": "78",
+            "ETICHETTE": "BRANDINI",
+            "Area": "871359.89599999995",
+            "Perimetro": "6571.0389999999998"
+          }
+        ],
+        "monrobiolodibussia": [
+          {
+            "gid": "183",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Monrobiolo di Bussia",
+            "Menzione": "Monrobiolo di Bussia",
+            "ET_ID": "182",
+            "ETICHETTE": "MONROBIOLO DI BUSSIA",
+            "Area": "18618.976999999999",
+            "Perimetro": "654.06399999999996"
+          },
+          {
+            "gid": "184",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Monrobiolo di Bussia",
+            "Menzione": "Monrobiolo di Bussia",
+            "ET_ID": "182",
+            "ETICHETTE": "MONROBIOLO DI BUSSIA",
+            "Area": "42312.002",
+            "Perimetro": "1128.76"
+          }
+        ],
+        "briccocogni": [
+          {
+            "gid": "82",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Bricco Cogni",
+            "Menzione": "Bricco Cogni",
+            "ET_ID": "81",
+            "ETICHETTE": "BRICCO COGNI",
+            "Area": "439104.87199999997",
+            "Perimetro": "3613.5300000000002"
+          }
+        ],
+        "briccoluciani": [
+          {
+            "gid": "83",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Bricco Luciani",
+            "Menzione": "Bricco Luciani",
+            "ET_ID": "82",
+            "ETICHETTE": "BRICCO LUCIANI",
+            "Area": "160859.04699999999",
+            "Perimetro": "1970.25"
+          }
+        ],
+        "cannubi": [
+          {
+            "gid": "153",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Cannubi",
+            "Menzione": "Cannubi",
+            "ET_ID": "152",
+            "ETICHETTE": "CANNUBI",
+            "Area": "195303.557",
+            "Perimetro": "2005.355"
+          }
+        ],
+        "briccosanbiagio": [
+          {
+            "gid": "87",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Bricco San Biagio",
+            "Menzione": "Bricco San Biagio",
+            "ET_ID": "86",
+            "ETICHETTE": "BRICCO SAN BIAGIO",
+            "Area": "288362.21600000001",
+            "Perimetro": "2926.9180000000001"
+          }
+        ],
+        "capalot": [
+          {
+            "gid": "89",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Capalot",
+            "Menzione": "Capalot",
+            "ET_ID": "88",
+            "ETICHETTE": "CAPALOT",
+            "Area": "349418.76699999999",
+            "Perimetro": "3930.7570000000001"
+          }
+        ],
+        "casenere": [
+          {
+            "gid": "90",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Case Nere",
+            "Menzione": "Case Nere",
+            "ET_ID": "89",
+            "ETICHETTE": "CASE NERE",
+            "Area": "102055.424",
+            "Perimetro": "1501.5650000000001"
+          }
+        ],
+        "gallaretto": [
+          {
+            "gid": "126",
+            "COMUNE": "Diano d Alba",
+            "COD_COM": "D291",
+            "Ricerche": "Gallaretto",
+            "Menzione": "Gallaretto",
+            "ET_ID": "125",
+            "ETICHETTE": "GALLARETTO",
+            "Area": "153645.55100000001",
+            "Perimetro": "4140.5219999999999"
+          }
+        ],
+        "castagni": [
+          {
+            "gid": "91",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Castagni",
+            "Menzione": "Castagni",
+            "ET_ID": "90",
+            "ETICHETTE": "CASTAGNI",
+            "Area": "645074.51399999997",
+            "Perimetro": "4462.4369999999999"
+          }
+        ],
+        "cerequio": [
+          {
+            "gid": "92",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Cerequio",
+            "Menzione": "Cerequio",
+            "ET_ID": "91",
+            "ETICHETTE": "CEREQUIO",
+            "Area": "176849.285",
+            "Perimetro": "2236.1979999999999"
+          },
+          {
+            "gid": "157",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Cerequio",
+            "Menzione": "Cerequio",
+            "ET_ID": "156",
+            "ETICHETTE": "CEREQUIO",
+            "Area": "64327.379999999997",
+            "Perimetro": "1309.664"
+          }
+        ],
+        "giachini": [
+          {
+            "gid": "100",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Giachini",
+            "Menzione": "Giachini",
+            "ET_ID": "99",
+            "ETICHETTE": "GIACHINI",
+            "Area": "148680.39300000001",
+            "Perimetro": "1929.037"
+          }
+        ],
+        "lavigna": [
+          {
+            "gid": "127",
+            "COMUNE": "Diano d Alba",
+            "COD_COM": "D291",
+            "Ricerche": "La Vigna",
+            "Menzione": "La Vigna",
+            "ET_ID": "126",
+            "ETICHETTE": "LA VIGNA",
+            "Area": "44780.978000000003",
+            "Perimetro": "1199.2059999999999"
+          }
+        ],
+        "rive": [
+          {
+            "gid": "102",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Rive",
+            "Menzione": "Rive",
+            "ET_ID": "101",
+            "ETICHETTE": "RIVE",
+            "Area": "381634.16800000001",
+            "Perimetro": "3973.7469999999998"
+          }
+        ],
+        "mantoetto": [
+          {
+            "gid": "128",
+            "COMUNE": "Cherasco",
+            "COD_COM": "C599",
+            "Ricerche": "Mantoetto",
+            "Menzione": "Mantoetto",
+            "ET_ID": "127",
+            "ETICHETTE": "MANTOETTO",
+            "Area": "27613.973000000002",
+            "Perimetro": "953.702"
+          }
+        ],
+        "vignolo": [
+          {
+            "gid": "129",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Vignolo",
+            "Menzione": "Vignolo",
+            "ET_ID": "128",
+            "ETICHETTE": "VIGNOLO",
+            "Area": "35657.137999999999",
+            "Perimetro": "900.28099999999995"
+          }
+        ],
+        "solanotto": [
+          {
+            "gid": "130",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Solanotto",
+            "Menzione": "Solanotto",
+            "ET_ID": "129",
+            "ETICHETTE": "SOLANOTTO",
+            "Area": "28604.949000000001",
+            "Perimetro": "742.11699999999996"
+          }
+        ],
+        "rocchedellannunziata": [
+          {
+            "gid": "103",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Rocche dellAnnunziata",
+            "Menzione": "Rocche dell'Annunziata",
+            "ET_ID": "102",
+            "ETICHETTE": "ROCCHE DELL'ANNUNZIATA",
+            "Area": "299160.72399999999",
+            "Perimetro": "2920.6799999999998"
+          }
+        ],
+        "rocchettevino": [
+          {
+            "gid": "104",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Rocchettevino",
+            "Menzione": "Rocchettevino",
+            "ET_ID": "103",
+            "ETICHETTE": "ROCCHETTEVINO",
+            "Area": "349801.28899999999",
+            "Perimetro": "3438.9259999999999"
+          }
+        ],
+        "roeredisantamaria": [
+          {
+            "gid": "105",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Roere di Santa Maria",
+            "Menzione": "Roere di Santa Maria",
+            "ET_ID": "104",
+            "ETICHETTE": "ROERE DI SANTA MARIA",
+            "Area": "354114.13",
+            "Perimetro": "4011.9070000000002"
+          }
+        ],
+        "roggeri": [
+          {
+            "gid": "106",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Roggeri",
+            "Menzione": "Roggeri",
+            "ET_ID": "105",
+            "ETICHETTE": "ROGGERI",
+            "Area": "213089.34700000001",
+            "Perimetro": "2917.8220000000001"
+          }
+        ],
+        "roncaglie": [
+          {
+            "gid": "107",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Roncaglie",
+            "Menzione": "Roncaglie",
+            "ET_ID": "106",
+            "ETICHETTE": "RONCAGLIE",
+            "Area": "364237.99400000001",
+            "Perimetro": "4781.3959999999997"
+          }
+        ],
+        "pugnane": [
+          {
+            "gid": "131",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Pugnane",
+            "Menzione": "Pugnane",
+            "ET_ID": "130",
+            "ETICHETTE": "PUGNANE",
+            "Area": "49669.093999999997",
+            "Perimetro": "1458.52"
+          }
+        ],
+        "cannubiboschisocannubi": [
+          {
+            "gid": "152",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Cannubi Boschis o Cannubi",
+            "Menzione": "Cannubi Boschis o Cannubi",
+            "ET_ID": "151",
+            "ETICHETTE": "CANNUBI BOSCHIS O CANNUBI",
+            "Area": "124104.73699999999",
+            "Perimetro": "1836.818"
+          }
+        ],
+        "sangiacomo": [
+          {
+            "gid": "108",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "San Giacomo",
+            "Menzione": "San Giacomo",
+            "ET_ID": "107",
+            "ETICHETTE": "SAN GIACOMO",
+            "Area": "692396.93400000001",
+            "Perimetro": "5275.0959999999995"
+          }
+        ],
+        "cannubisanlorenzoocannubi": [
+          {
+            "gid": "154",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Cannubi San Lorenzo o Cannubi",
+            "Menzione": "Cannubi San Lorenzo o Cannubi",
+            "ET_ID": "153",
+            "ETICHETTE": "CANNUBI SAN LORENZO O CANNUBI",
+            "Area": "23770.785",
+            "Perimetro": "987.14300000000003"
+          }
+        ],
+        "parussi": [
+          {
+            "gid": "132",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Parussi",
+            "Menzione": "Parussi",
+            "ET_ID": "131",
+            "ETICHETTE": "PARUSSI",
+            "Area": "134108.09299999999",
+            "Perimetro": "2571.0900000000001"
+          }
+        ],
+        "serradeiturchi": [
+          {
+            "gid": "113",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Serra dei Turchi",
+            "Menzione": "Serra dei Turchi",
+            "ET_ID": "112",
+            "ETICHETTE": "SERRA DEI TURCHI",
+            "Area": "220348.33600000001",
+            "Perimetro": "2920.373"
+          }
+        ],
+        "santanna": [
+          {
+            "gid": "112",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "SantAnna",
+            "Menzione": "SantAnna",
+            "ET_ID": "111",
+            "ETICHETTE": "SANT'ANNA",
+            "Area": "732982.77500000002",
+            "Perimetro": "3918.9200000000001"
+          }
+        ],
+        "borzone": [
+          {
+            "gid": "117",
+            "COMUNE": "Grinzane Cavour",
+            "COD_COM": "E182",
+            "Ricerche": "Borzone",
+            "Menzione": "Borzone",
+            "ET_ID": "116",
+            "ETICHETTE": "BORZONE",
+            "Area": "70762.816000000006",
+            "Perimetro": "1658.9929999999999"
+          }
+        ],
+        "canova": [
+          {
+            "gid": "118",
+            "COMUNE": "Grinzane Cavour",
+            "COD_COM": "E182",
+            "Ricerche": "Canova",
+            "Menzione": "Canova",
+            "ET_ID": "117",
+            "ETICHETTE": "CANOVA",
+            "Area": "57478.381999999998",
+            "Perimetro": "1945.2570000000001"
+          }
+        ],
+        "serradenari": [
+          {
+            "gid": "114",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Serradenari",
+            "Menzione": "Serradenari",
+            "ET_ID": "113",
+            "ETICHETTE": "SERRADENARI",
+            "Area": "1011919.9669999999",
+            "Perimetro": "6476.0600000000004"
+          }
+        ],
+        "bablino": [
+          {
+            "gid": "119",
+            "COMUNE": "Grinzane Cavour",
+            "COD_COM": "E182",
+            "Ricerche": "Bablino",
+            "Menzione": "Bablino",
+            "ET_ID": "118",
+            "ETICHETTE": "BABLINO",
+            "Area": "26787.462",
+            "Perimetro": "763.18399999999997"
+          }
+        ],
+        "altenassoogarbletsueogarbellettosuperiore": [
+          {
+            "gid": "136",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Altenasso o Garblet Sue o Garbelletto Superiore",
+            "Menzione": "Altenasso o Garblet Sue' o Garbelletto Superiore",
+            "ET_ID": "135",
+            "ETICHETTE": "ALTENASSO O GARBLET SUE' O GARBELLETTO SUPERIORE",
+            "Area": "42666.156999999999",
+            "Perimetro": "861.62400000000002"
+          }
+        ],
+        "silio": [
+          {
+            "gid": "115",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Silio",
+            "Menzione": "Silio",
+            "ET_ID": "114",
+            "ETICHETTE": "SILIO",
+            "Area": "415583.10100000002",
+            "Perimetro": "5171.4080000000004"
+          }
+        ],
+        "torriglione": [
+          {
+            "gid": "116",
+            "COMUNE": "La Morra",
+            "COD_COM": "E430",
+            "Ricerche": "Torriglione",
+            "Menzione": "Torriglione",
+            "ET_ID": "115",
+            "ETICHETTE": "TORRIGLIONE",
+            "Area": "76248.131999999998",
+            "Perimetro": "1419.9780000000001"
+          }
+        ],
+        "bergeisa": [
+          {
+            "gid": "150",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Bergeisa",
+            "Menzione": "Bergeisa",
+            "ET_ID": "149",
+            "ETICHETTE": "BERGEISA",
+            "Area": "56908.748",
+            "Perimetro": "1069.1379999999999"
+          }
+        ],
+        "montanello": [
+          {
+            "gid": "133",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Montanello",
+            "Menzione": "Montanello",
+            "ET_ID": "132",
+            "ETICHETTE": "MONTANELLO",
+            "Area": "234759.74299999999",
+            "Perimetro": "3208.2139999999999"
+          }
+        ],
+        "fiasco": [
+          {
+            "gid": "134",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Fiasco",
+            "Menzione": "Fiasco",
+            "ET_ID": "133",
+            "ETICHETTE": "FIASCO",
+            "Area": "83043.088000000003",
+            "Perimetro": "1855.6020000000001"
+          }
+        ],
+        "codana": [
+          {
+            "gid": "135",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Codana",
+            "Menzione": "Codana",
+            "ET_ID": "134",
+            "ETICHETTE": "CODANA",
+            "Area": "96634.176999999996",
+            "Perimetro": "1432.5060000000001"
+          }
+        ],
+        "briccoboschis": [
+          {
+            "gid": "137",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Bricco Boschis",
+            "Menzione": "Bricco Boschis",
+            "ET_ID": "136",
+            "ETICHETTE": "BRICCO BOSCHIS",
+            "Area": "176547.35399999999",
+            "Perimetro": "2243.877"
+          }
+        ],
+        "brunella": [
+          {
+            "gid": "138",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Brunella",
+            "Menzione": "Brunella",
+            "ET_ID": "137",
+            "ETICHETTE": "BRUNELLA",
+            "Area": "50092.805999999997",
+            "Perimetro": "1169.837"
+          }
+        ],
+        "mariondinoomonriondinoorocchemoriondino": [
+          {
+            "gid": "140",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Mariondino o Monriondino o Rocche Moriondino",
+            "Menzione": "Mariondino o Monriondino o Rocche Moriondino",
+            "ET_ID": "139",
+            "ETICHETTE": "MARIONDINO O MONRIONDINO O ROCCHE MORIONDINO",
+            "Area": "131069.819",
+            "Perimetro": "1741.5599999999999"
+          }
+        ],
+        "cannubivallettaocannubi": [
+          {
+            "gid": "155",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Cannubi Valletta o Cannubi",
+            "Menzione": "Cannubi Valletta o Cannubi",
+            "ET_ID": "154",
+            "ETICHETTE": "CANNUBI VALLETTA O CANNUBI",
+            "Area": "62363.076999999997",
+            "Perimetro": "1134.2080000000001"
+          }
+        ],
+        "pernanno": [
+          {
+            "gid": "141",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Pernanno",
+            "Menzione": "Pernanno",
+            "ET_ID": "140",
+            "ETICHETTE": "PERNANNO",
+            "Area": "159817.87",
+            "Perimetro": "2855.4169999999999"
+          }
+        ],
+        "pianta": [
+          {
+            "gid": "142",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Pianta",
+            "Menzione": "Pianta'",
+            "ET_ID": "141",
+            "ETICHETTE": "PIANTA'",
+            "Area": "62656.307999999997",
+            "Perimetro": "2132.029"
+          }
+        ],
+        "pira": [
+          {
+            "gid": "143",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Pira",
+            "Menzione": "Pira",
+            "ET_ID": "142",
+            "ETICHETTE": "PIRA",
+            "Area": "66552.281000000003",
+            "Perimetro": "1335.394"
+          }
+        ],
+        "monprivato": [
+          {
+            "gid": "145",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Monprivato",
+            "Menzione": "Monprivato",
+            "ET_ID": "144",
+            "ETICHETTE": "MONPRIVATO",
+            "Area": "71165.014999999999",
+            "Perimetro": "1467.6110000000001"
+          }
+        ],
+        "valentino": [
+          {
+            "gid": "146",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Valentino",
+            "Menzione": "Valentino",
+            "ET_ID": "145",
+            "ETICHETTE": "VALENTINO",
+            "Area": "116767.89599999999",
+            "Perimetro": "1654.568"
+          }
+        ],
+        "villero": [
+          {
+            "gid": "147",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Villero",
+            "Menzione": "Villero",
+            "ET_ID": "146",
+            "ETICHETTE": "VILLERO",
+            "Area": "220683.03200000001",
+            "Perimetro": "2632.0940000000001"
+          }
+        ],
+        "scarrone": [
+          {
+            "gid": "148",
+            "COMUNE": "Castiglione Falletto",
+            "COD_COM": "C314",
+            "Ricerche": "Scarrone",
+            "Menzione": "Scarrone",
+            "ET_ID": "147",
+            "ETICHETTE": "SCARRONE",
+            "Area": "205457.23699999999",
+            "Perimetro": "2696.7820000000002"
+          }
+        ],
+        "albarella": [
+          {
+            "gid": "149",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Albarella",
+            "Menzione": "Albarella",
+            "ET_ID": "148",
+            "ETICHETTE": "ALBARELLA",
+            "Area": "99561.937999999995",
+            "Perimetro": "1545.5630000000001"
+          }
+        ],
+        "crosia": [
+          {
+            "gid": "158",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Crosia",
+            "Menzione": "Crosia",
+            "ET_ID": "157",
+            "ETICHETTE": "CROSIA",
+            "Area": "96220.850000000006",
+            "Perimetro": "1600.9659999999999"
+          }
+        ],
+        "zonchetta": [
+          {
+            "gid": "159",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Zonchetta",
+            "Menzione": "Zonchetta",
+            "ET_ID": "158",
+            "ETICHETTE": "ZONCHETTA",
+            "Area": "122758.633",
+            "Perimetro": "1951.1859999999999"
+          }
+        ],
+        "druca": [
+          {
+            "gid": "166",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Druca",
+            "Menzione": "Druca'",
+            "ET_ID": "165",
+            "ETICHETTE": "DRUCA'",
+            "Area": "50292.978000000003",
+            "Perimetro": "1202.1880000000001"
+          }
+        ],
+        "sanponzio": [
+          {
+            "gid": "160",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "San Ponzio",
+            "Menzione": "San Ponzio",
+            "ET_ID": "159",
+            "ETICHETTE": "SAN PONZIO",
+            "Area": "175416.27799999999",
+            "Perimetro": "2564.0630000000001"
+          }
+        ],
+        "costedivergne": [
+          {
+            "gid": "161",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Coste di Vergne",
+            "Menzione": "Coste di Vergne",
+            "ET_ID": "160",
+            "ETICHETTE": "COSTE DI VERGNE",
+            "Area": "105206.942",
+            "Perimetro": "1641.0119999999999"
+          }
+        ],
+        "briccodelleviole": [
+          {
+            "gid": "162",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Bricco delle Viole",
+            "Menzione": "Bricco delle Viole",
+            "ET_ID": "161",
+            "ETICHETTE": "BRICCO DELLE VIOLE",
+            "Area": "457443.62699999998",
+            "Perimetro": "3467.9009999999998"
+          }
+        ],
+        "paiagallo": [
+          {
+            "gid": "167",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Paiagallo",
+            "Menzione": "Paiagallo",
+            "ET_ID": "166",
+            "ETICHETTE": "PAIAGALLO",
+            "Area": "123492.064",
+            "Perimetro": "1650.0609999999999"
+          }
+        ],
+        "sanpietro": [
+          {
+            "gid": "164",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "San Pietro",
+            "Menzione": "San Pietro",
+            "ET_ID": "163",
+            "ETICHETTE": "SAN PIETRO",
+            "Area": "173647.03700000001",
+            "Perimetro": "2236.9879999999998"
+          }
+        ],
+        "lavolta": [
+          {
+            "gid": "165",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "La Volta",
+            "Menzione": "La Volta",
+            "ET_ID": "164",
+            "ETICHETTE": "LA VOLTA",
+            "Area": "463384.10700000002",
+            "Perimetro": "3154.328"
+          }
+        ],
+        "terlo": [
+          {
+            "gid": "168",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Terlo",
+            "Menzione": "Terlo",
+            "ET_ID": "167",
+            "ETICHETTE": "TERLO",
+            "Area": "220281.82500000001",
+            "Perimetro": "2452.201"
+          }
+        ],
+        "boschetti": [
+          {
+            "gid": "174",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Boschetti",
+            "Menzione": "Boschetti",
+            "ET_ID": "173",
+            "ETICHETTE": "BOSCHETTI",
+            "Area": "238671.69500000001",
+            "Perimetro": "2478.6559999999999"
+          }
+        ],
+        "cannubimuscatelocannubi": [
+          {
+            "gid": "176",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Cannubi Muscatel o Cannubi",
+            "Menzione": "Cannubi Muscatel o Cannubi",
+            "ET_ID": "175",
+            "ETICHETTE": "CANNUBI MUSCATEL O CANNUBI",
+            "Area": "62367.264000000003",
+            "Perimetro": "1146.0170000000001"
+          }
+        ],
+        "rue": [
+          {
+            "gid": "177",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Rue",
+            "Menzione": "Rue'",
+            "ET_ID": "176",
+            "ETICHETTE": "RUE'",
+            "Area": "84900.028999999995",
+            "Perimetro": "1470.6800000000001"
+          }
+        ],
+        "sanlorenzo": [
+          {
+            "gid": "178",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "San Lorenzo",
+            "Menzione": "San Lorenzo",
+            "ET_ID": "177",
+            "ETICHETTE": "SAN LORENZO",
+            "Area": "21313.294999999998",
+            "Perimetro": "893.88900000000001"
+          }
+        ],
+        "liste": [
+          {
+            "gid": "179",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Liste",
+            "Menzione": "Liste",
+            "ET_ID": "178",
+            "ETICHETTE": "LISTE",
+            "Area": "124498.47",
+            "Perimetro": "1688.6020000000001"
+          }
+        ],
+        "sarmassa": [
+          {
+            "gid": "180",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Sarmassa",
+            "Menzione": "Sarmassa",
+            "ET_ID": "179",
+            "ETICHETTE": "SARMASSA",
+            "Area": "337420.505",
+            "Perimetro": "2951.7089999999998"
+          }
+        ],
+        "preda": [
+          {
+            "gid": "181",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Preda",
+            "Menzione": "Preda",
+            "ET_ID": "180",
+            "ETICHETTE": "PREDA",
+            "Area": "206780.573",
+            "Perimetro": "2465.5540000000001"
+          }
+        ],
+        "costedirose": [
+          {
+            "gid": "186",
+            "COMUNE": "Barolo",
+            "COD_COM": "A671",
+            "Ricerche": "Coste di Rose",
+            "Menzione": "Coste di Rose",
+            "ET_ID": "184",
+            "ETICHETTE": "COSTE DI ROSE",
+            "Area": "168266.315",
+            "Perimetro": "2188.1120000000001"
+          }
+        ]
+      }
+    },
+    {
+      "region": "barbaresco",
+      "raw_features": 75,
+      "mapped_units": 66,
+      "unmapped_units": [],
+      "outside_production_zone_fraction": 0.00275548097948143,
+      "source_url": "https://map.portalecomuni.net/mapguide/wgis/ddd.html?Cfg=ConsorzioBarbarescoAccessolibero",
+      "raw_sha256": "a754fd4c50a4b5893d626036ce33b9d5f3af9be202a172156510183ed42988bc",
+      "mapdefinition_sha256": "59e996075a1c5b8bb52d71a01edd4954eacd46d60709b024962ba13ee840b202",
+      "source_properties": {
+        "roncaglie": [
+          {
+            "gid": "57",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Roncaglie",
+            "Menzione": "Roncaglie",
+            "Area": "18585.447199999999",
+            "ET_ID": "56",
+            "Perimetro": "793.19200000000001"
+          },
+          {
+            "gid": "58",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Roncaglie",
+            "Menzione": "Roncaglie",
+            "Area": "112390.7798",
+            "ET_ID": "57",
+            "Perimetro": "1886.1030000000001"
+          }
+        ],
+        "roccalini": [
+          {
+            "gid": "56",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Roccalini",
+            "Menzione": "Roccalini",
+            "Area": "345826.13750000001",
+            "ET_ID": "55",
+            "Perimetro": "2957.0770000000002"
+          }
+        ],
+        "ausario": [
+          {
+            "gid": "2",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Ausario",
+            "Menzione": "Ausario",
+            "Area": "462332.72889999999",
+            "ET_ID": "1",
+            "Perimetro": "4899.2139999999999"
+          }
+        ],
+        "marcarini": [
+          {
+            "gid": "1",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Marcarini",
+            "Menzione": "Marcarini",
+            "Area": "486714.9792",
+            "ET_ID": "0",
+            "Perimetro": "4132.9690000000001"
+          }
+        ],
+        "casot": [
+          {
+            "gid": "6",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Casot",
+            "Menzione": "Casot",
+            "Area": "182631.93109999999",
+            "ET_ID": "5",
+            "Perimetro": "2192.2689999999998"
+          }
+        ],
+        "bernadot": [
+          {
+            "gid": "3",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Bernadot",
+            "Menzione": "Bernadot",
+            "Area": "115341.5099",
+            "ET_ID": "2",
+            "Perimetro": "1635.7439999999999"
+          }
+        ],
+        "briccoditreiso": [
+          {
+            "gid": "4",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Bricco di Treiso",
+            "Menzione": "Bricco di Treiso",
+            "Area": "308698.08720000001",
+            "ET_ID": "3",
+            "Perimetro": "3186.3780000000002"
+          }
+        ],
+        "castellizzano": [
+          {
+            "gid": "5",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Castellizzano",
+            "Menzione": "Castellizzano",
+            "Area": "182426.18100000001",
+            "ET_ID": "4",
+            "Perimetro": "1851.8130000000001"
+          }
+        ],
+        "giacosa": [
+          {
+            "gid": "9",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Giacosa",
+            "Menzione": "Giacosa",
+            "Area": "226451.61199999999",
+            "ET_ID": "8",
+            "Perimetro": "3303.5839999999998"
+          },
+          {
+            "gid": "73",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Giacosa",
+            "Menzione": "Giacosa",
+            "Area": "88359.093200000003",
+            "ET_ID": "72",
+            "Perimetro": "1507.8679999999999"
+          }
+        ],
+        "giacone": [
+          {
+            "gid": "7",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Giacone",
+            "Menzione": "Giacone",
+            "Area": "908781.98369999998",
+            "ET_ID": "6",
+            "Perimetro": "6783.3310000000001"
+          }
+        ],
+        "ferrere": [
+          {
+            "gid": "8",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Ferrere",
+            "Menzione": "Ferrere",
+            "Area": "683794.88359999994",
+            "ET_ID": "7",
+            "Perimetro": "5610.6270000000004"
+          }
+        ],
+        "montestefano": [
+          {
+            "gid": "49",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Montestefano",
+            "Menzione": "Montestefano",
+            "Area": "101573.53419999999",
+            "ET_ID": "48",
+            "Perimetro": "1479.1089999999999"
+          }
+        ],
+        "garassino": [
+          {
+            "gid": "10",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Garassino",
+            "Menzione": "Garassino",
+            "Area": "174219.951",
+            "ET_ID": "9",
+            "Perimetro": "1917.7719999999999"
+          }
+        ],
+        "manzola": [
+          {
+            "gid": "11",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Manzola",
+            "Menzione": "Manzola",
+            "Area": "78135.324999999997",
+            "ET_ID": "10",
+            "Perimetro": "2147.8330000000001"
+          },
+          {
+            "gid": "74",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Manzola",
+            "Menzione": "Manzola",
+            "Area": "12070.461499999999",
+            "ET_ID": "0",
+            "Perimetro": "551.08600000000001"
+          }
+        ],
+        "vallegrande": [
+          {
+            "gid": "12",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Vallegrande",
+            "Menzione": "Vallegrande",
+            "Area": "285001.96230000001",
+            "ET_ID": "11",
+            "Perimetro": "3396.1300000000001"
+          }
+        ],
+        "valeirano": [
+          {
+            "gid": "15",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Valeirano",
+            "Menzione": "Valeirano",
+            "Area": "202918.64170000001",
+            "ET_ID": "14",
+            "Perimetro": "2626.8099999999999"
+          }
+        ],
+        "nervo": [
+          {
+            "gid": "13",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Nervo",
+            "Menzione": "Nervo",
+            "Area": "216952.31950000001",
+            "ET_ID": "12",
+            "Perimetro": "2273.578"
+          }
+        ],
+        "montersino": [
+          {
+            "gid": "14",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Montersino",
+            "Menzione": "Montersino",
+            "Area": "315755.55969999998",
+            "ET_ID": "13",
+            "Perimetro": "3209.7829999999999"
+          },
+          {
+            "gid": "69",
+            "COMUNE": "Alba",
+            "COD_COM": "A124",
+            "Ricerche": "Montersino",
+            "Menzione": "Montersino",
+            "Area": "496885.81640000001",
+            "ET_ID": "68",
+            "Perimetro": "3503.5569999999998"
+          }
+        ],
+        "sanstunet": [
+          {
+            "gid": "16",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "San Stunet",
+            "Menzione": "San Stunet",
+            "Area": "368679.3199",
+            "ET_ID": "15",
+            "Perimetro": "3992.0839999999998"
+          }
+        ],
+        "sancristoforo": [
+          {
+            "gid": "22",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "San Cristoforo",
+            "Menzione": "San Cristoforo",
+            "Area": "692199.55319999997",
+            "ET_ID": "21",
+            "Perimetro": "4736.9440000000004"
+          }
+        ],
+        "pajore": [
+          {
+            "gid": "17",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Pajore",
+            "Menzione": "Pajore'",
+            "Area": "414691.17790000001",
+            "ET_ID": "16",
+            "Perimetro": "3615.9650000000001"
+          }
+        ],
+        "sangiuliano": [
+          {
+            "gid": "24",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "San Giuliano",
+            "Menzione": "San Giuliano",
+            "Area": "180863.5514",
+            "ET_ID": "23",
+            "Perimetro": "1852.8489999999999"
+          }
+        ],
+        "serraboella": [
+          {
+            "gid": "25",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Serraboella",
+            "Menzione": "Serraboella",
+            "Area": "21724.496299999999",
+            "ET_ID": "24",
+            "Perimetro": "831.21600000000001"
+          },
+          {
+            "gid": "72",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Serraboella",
+            "Menzione": "Serraboella",
+            "Area": "524771.53929999995",
+            "ET_ID": "71",
+            "Perimetro": "3559.3870000000002"
+          }
+        ],
+        "rizzi": [
+          {
+            "gid": "18",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Rizzi",
+            "Menzione": "Rizzi",
+            "Area": "376513.75780000002",
+            "ET_ID": "17",
+            "Perimetro": "3070.3359999999998"
+          },
+          {
+            "gid": "68",
+            "COMUNE": "Alba",
+            "COD_COM": "A124",
+            "Ricerche": "Rizzi",
+            "Menzione": "Rizzi",
+            "Area": "322462.8027",
+            "ET_ID": "67",
+            "Perimetro": "2929.8020000000001"
+          }
+        ],
+        "serragrilli": [
+          {
+            "gid": "28",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Serragrilli",
+            "Menzione": "Serragrilli",
+            "Area": "861405.6102",
+            "ET_ID": "27",
+            "Perimetro": "5265.8289999999997"
+          }
+        ],
+        "meruzzano": [
+          {
+            "gid": "19",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Meruzzano",
+            "Menzione": "Meruzzano",
+            "Area": "1286978.5311",
+            "ET_ID": "18",
+            "Perimetro": "6392.308"
+          },
+          {
+            "gid": "70",
+            "COMUNE": "Alba",
+            "COD_COM": "A124",
+            "Ricerche": "Meruzzano",
+            "Menzione": "Meruzzano",
+            "Area": "272820.0344",
+            "ET_ID": "69",
+            "Perimetro": "3246.7779999999998"
+          }
+        ],
+        "rombone": [
+          {
+            "gid": "20",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Rombone",
+            "Menzione": "Rombone",
+            "Area": "476559.25309999997",
+            "ET_ID": "19",
+            "Perimetro": "3969.7109999999998"
+          },
+          {
+            "gid": "75",
+            "COMUNE": "Treiso",
+            "COD_COM": "L367",
+            "Ricerche": "Rombone",
+            "Menzione": "Rombone",
+            "Area": "2426.1244999999999",
+            "ET_ID": "0",
+            "Perimetro": "281.87200000000001"
+          }
+        ],
+        "fausoni": [
+          {
+            "gid": "33",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Fausoni",
+            "Menzione": "Fausoni",
+            "Area": "296840.61099999998",
+            "ET_ID": "32",
+            "Perimetro": "2525.6559999999999"
+          }
+        ],
+        "briccodineive": [
+          {
+            "gid": "21",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Bricco di Neive",
+            "Menzione": "Bricco di Neive",
+            "Area": "1556336.6004000001",
+            "ET_ID": "20",
+            "Perimetro": "9404.3019999999997"
+          }
+        ],
+        "gaiaprincipe": [
+          {
+            "gid": "23",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Gaia Principe",
+            "Menzione": "Gaia-Principe",
+            "Area": "751866.98129999998",
+            "ET_ID": "22",
+            "Perimetro": "5525.1610000000001"
+          }
+        ],
+        "serracapelli": [
+          {
+            "gid": "26",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Serracapelli",
+            "Menzione": "Serracapelli",
+            "Area": "1425001.8160000001",
+            "ET_ID": "25",
+            "Perimetro": "5355.0479999999998"
+          }
+        ],
+        "marcorino": [
+          {
+            "gid": "27",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Marcorino",
+            "Menzione": "Marcorino",
+            "Area": "243716.78899999999",
+            "ET_ID": "26",
+            "Perimetro": "3143.2809999999999"
+          }
+        ],
+        "albesani": [
+          {
+            "gid": "29",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Albesani",
+            "Menzione": "Albesani",
+            "Area": "726837.45400000003",
+            "ET_ID": "28",
+            "Perimetro": "4451.2579999999998"
+          }
+        ],
+        "bricmicca": [
+          {
+            "gid": "30",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Bric Micca",
+            "Menzione": "Bric-Micca",
+            "Area": "1019326.3927",
+            "ET_ID": "29",
+            "Perimetro": "5850.9539999999997"
+          }
+        ],
+        "martinenga": [
+          {
+            "gid": "46",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Martinenga",
+            "Menzione": "Martinenga",
+            "Area": "171203.16390000001",
+            "ET_ID": "45",
+            "Perimetro": "2075.529"
+          }
+        ],
+        "starderi": [
+          {
+            "gid": "31",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Starderi",
+            "Menzione": "Starderi",
+            "Area": "956821.34479999996",
+            "ET_ID": "30",
+            "Perimetro": "4846.2179999999998"
+          }
+        ],
+        "basarin": [
+          {
+            "gid": "34",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Basarin",
+            "Menzione": "Basarin",
+            "Area": "665736.05500000005",
+            "ET_ID": "33",
+            "Perimetro": "5494.1400000000003"
+          }
+        ],
+        "canova": [
+          {
+            "gid": "32",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Canova",
+            "Menzione": "Canova",
+            "Area": "1585348.1928000001",
+            "ET_ID": "31",
+            "Perimetro": "7592.0519999999997"
+          }
+        ],
+        "bordini": [
+          {
+            "gid": "35",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Bordini",
+            "Menzione": "Bordini",
+            "Area": "736421.52249999996",
+            "ET_ID": "34",
+            "Perimetro": "5180.5569999999998"
+          }
+        ],
+        "cagrossa": [
+          {
+            "gid": "41",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Ca Grossa",
+            "Menzione": "Ca' Grossa",
+            "Area": "385234.0624",
+            "ET_ID": "40",
+            "Perimetro": "3090.1010000000001"
+          }
+        ],
+        "balluri": [
+          {
+            "gid": "36",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Balluri",
+            "Menzione": "Balluri",
+            "Area": "1136638.9856",
+            "ET_ID": "35",
+            "Perimetro": "5110.5950000000003"
+          }
+        ],
+        "asili": [
+          {
+            "gid": "42",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Asili",
+            "Menzione": "Asili",
+            "Area": "142531.1078",
+            "ET_ID": "41",
+            "Perimetro": "1951.3399999999999"
+          }
+        ],
+        "gallina": [
+          {
+            "gid": "37",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Gallina",
+            "Menzione": "Gallina",
+            "Area": "519946.28320000001",
+            "ET_ID": "36",
+            "Perimetro": "4303.5659999999998"
+          }
+        ],
+        "cavanna": [
+          {
+            "gid": "43",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Cavanna",
+            "Menzione": "Cavanna",
+            "Area": "82050.830799999996",
+            "ET_ID": "42",
+            "Perimetro": "1206.712"
+          }
+        ],
+        "cole": [
+          {
+            "gid": "44",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Cole",
+            "Menzione": "Cole",
+            "Area": "43097.501300000004",
+            "ET_ID": "43",
+            "Perimetro": "933.90099999999995"
+          }
+        ],
+        "rivetti": [
+          {
+            "gid": "38",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Rivetti",
+            "Menzione": "Rivetti",
+            "Area": "795266.6237",
+            "ET_ID": "37",
+            "Perimetro": "5776.5259999999998"
+          }
+        ],
+        "faset": [
+          {
+            "gid": "45",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Faset",
+            "Menzione": "Faset",
+            "Area": "151540.9792",
+            "ET_ID": "44",
+            "Perimetro": "2981.7190000000001"
+          }
+        ],
+        "cotta": [
+          {
+            "gid": "39",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Cotta",
+            "Menzione": "Cotta'",
+            "Area": "851603.17500000005",
+            "ET_ID": "38",
+            "Perimetro": "5073.768"
+          }
+        ],
+        "curra": [
+          {
+            "gid": "40",
+            "COMUNE": "Neive",
+            "COD_COM": "F863",
+            "Ricerche": "Curra",
+            "Menzione": "Curra'",
+            "Area": "226755.38020000001",
+            "ET_ID": "39",
+            "Perimetro": "2421.8490000000002"
+          }
+        ],
+        "montaribaldi": [
+          {
+            "gid": "47",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Montaribaldi",
+            "Menzione": "Montaribaldi",
+            "Area": "156119.95869999999",
+            "ET_ID": "46",
+            "Perimetro": "3128.6030000000001"
+          }
+        ],
+        "montefico": [
+          {
+            "gid": "48",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Montefico",
+            "Menzione": "Montefico",
+            "Area": "80451.140299999999",
+            "ET_ID": "47",
+            "Perimetro": "1424.915"
+          }
+        ],
+        "pora": [
+          {
+            "gid": "52",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Pora",
+            "Menzione": "Pora",
+            "Area": "224793.7879",
+            "ET_ID": "51",
+            "Perimetro": "2926.7199999999998"
+          }
+        ],
+        "ovello": [
+          {
+            "gid": "50",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Ovello",
+            "Menzione": "Ovello",
+            "Area": "784378.01560000004",
+            "ET_ID": "49",
+            "Perimetro": "5071.8710000000001"
+          }
+        ],
+        "paje": [
+          {
+            "gid": "51",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Paje",
+            "Menzione": "Paje'",
+            "Area": "78219.7745",
+            "ET_ID": "50",
+            "Perimetro": "1472.826"
+          }
+        ],
+        "rabaja": [
+          {
+            "gid": "53",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Rabaja",
+            "Menzione": "Rabaja'",
+            "Area": "152646.44219999999",
+            "ET_ID": "52",
+            "Perimetro": "2415.201"
+          }
+        ],
+        "rabajabas": [
+          {
+            "gid": "54",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Rabaja Bas",
+            "Menzione": "Rabaja-Bas",
+            "Area": "18114.2732",
+            "ET_ID": "53",
+            "Perimetro": "693.28300000000002"
+          }
+        ],
+        "riosordo": [
+          {
+            "gid": "55",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Rio Sordo",
+            "Menzione": "Rio Sordo",
+            "Area": "250585.27299999999",
+            "ET_ID": "54",
+            "Perimetro": "2883.1840000000002"
+          }
+        ],
+        "roncagliette": [
+          {
+            "gid": "59",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Roncagliette",
+            "Menzione": "Roncagliette",
+            "Area": "216907.788",
+            "ET_ID": "58",
+            "Perimetro": "2721.6640000000002"
+          }
+        ],
+        "ronchi": [
+          {
+            "gid": "60",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Ronchi",
+            "Menzione": "Ronchi",
+            "Area": "179971.4344",
+            "ET_ID": "59",
+            "Perimetro": "2479.1619999999998"
+          }
+        ],
+        "secondine": [
+          {
+            "gid": "61",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Secondine",
+            "Menzione": "Secondine",
+            "Area": "149391.23560000001",
+            "ET_ID": "60",
+            "Perimetro": "2014.3399999999999"
+          }
+        ],
+        "trestelle": [
+          {
+            "gid": "62",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Tre Stelle",
+            "Menzione": "Tre Stelle",
+            "Area": "230934.04319999999",
+            "ET_ID": "61",
+            "Perimetro": "3603.7510000000002"
+          }
+        ],
+        "trifolera": [
+          {
+            "gid": "63",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Trifolera",
+            "Menzione": "Trifolera",
+            "Area": "251937.29019999999",
+            "ET_ID": "62",
+            "Perimetro": "2515.2550000000001"
+          }
+        ],
+        "vicenziana": [
+          {
+            "gid": "64",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Vicenziana",
+            "Menzione": "Vicenziana",
+            "Area": "163694.36559999999",
+            "ET_ID": "63",
+            "Perimetro": "1901.7819999999999"
+          }
+        ],
+        "cars": [
+          {
+            "gid": "65",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Cars",
+            "Menzione": "Cars",
+            "Area": "20706.419099999999",
+            "ET_ID": "64",
+            "Perimetro": "989.29200000000003"
+          },
+          {
+            "gid": "66",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Cars",
+            "Menzione": "Cars",
+            "Area": "245345.73759999999",
+            "ET_ID": "65",
+            "Perimetro": "3230.8090000000002"
+          }
+        ],
+        "muncagota": [
+          {
+            "gid": "67",
+            "COMUNE": "Barbaresco",
+            "COD_COM": "A629",
+            "Ricerche": "Muncagota",
+            "Menzione": "Muncagota",
+            "Area": "96516.374500000005",
+            "ET_ID": "66",
+            "Perimetro": "2048.9929999999999"
+          }
+        ],
+        "rocchemassalupo": [
+          {
+            "gid": "71",
+            "COMUNE": "Alba",
+            "COD_COM": "A124",
+            "Ricerche": "Rocche Massalupo",
+            "Menzione": "Rocche Massalupo",
+            "Area": "607080.99800000002",
+            "ET_ID": "70",
+            "Perimetro": "4556.3339999999998"
+          }
+        ]
+      }
+    }
+  ]
+}

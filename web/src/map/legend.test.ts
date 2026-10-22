@@ -41,3 +41,31 @@ it('reads region colours from visible features rather than broad/local AVA statu
  } as unknown as MLMap;
  expect(readVisibleLegend(map)).toEqual({layers:['ava-fill'],avaRegions:['napa','sonoma']});
 });
+
+it('shows a shared municipal legend once when both Piemonte regions are visible',()=>{
+ const layers=['barolo-municipal-boundary-outline','barbaresco-municipal-boundary-outline'];
+ for(const visible of [layers,[layers[0]],[layers[1]]]){
+  const rows=visibleLegendRows({layers:[...visible,'vineyard-line'],avaRegions:[]},'satellite',{});
+  expect(rows.map(r=>r.title)).toEqual(['코뮌 행정 경계','포도밭']);
+  expect(rows[0].note).toContain('일부만 포함되는 코뮌은 생략');
+  expect(rows[0].note).not.toContain('3개');
+  setLocale('en');expect(translate(rows[0].note!)).not.toMatch(/[가-힣]/);setLocale('ko');
+ }
+});
+
+it('combines visible DOCG colours without merging them into administrative boundaries',()=>{
+ const rows=visibleLegendRows({layers:['barolo-boundary-fill','barbaresco-boundary-fill','barolo-municipal-boundary-outline','barbaresco-municipal-boundary-outline'],avaRegions:[]},'satellite',{});
+ expect(rows).toHaveLength(2);
+ expect(rows.find(r=>r.title==='DOCG 생산구역')?.items).toEqual([['#c9794d','Barolo DOCG'],['#659d85','Barbaresco DOCG']]);
+ expect(rows.find(r=>r.title==='코뮌 행정 경계')?.items).toEqual([['#d6baff','Comune']]);
+ const single=visibleLegendRows({layers:['barolo-boundary-fill'],avaRegions:[]},'satellite',{});
+ expect(single[0].items).toEqual([['#c9794d','Barolo DOCG']]);
+});
+it('uses the same Etna reference colour in map and legend, not a DOC classification colour',()=>{
+ for(const base of ['satellite','plan'] as const){
+  const rows=visibleLegendRows({layers:['etna-contrada-geography-fill'],avaRegions:[]},base,{});
+  expect(rows).toHaveLength(1);
+  expect(rows[0].items).toEqual([['#f0b56d','≈ 재구성 참고 구역']]);
+  expect(rows[0].note).toContain('일부');
+ }
+});

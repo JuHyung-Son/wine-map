@@ -9,6 +9,7 @@ import { GRADES, gradeColor, gradeLabel } from "../grades";
 import type { PageId } from "./routes";
 import { META } from "./meta";
 import { Releases } from "./Releases";
+import { ItalyGuide } from "../components/ItalyGuide";
 
 export type { PageId };
 
@@ -132,6 +133,7 @@ const GUIDE_TOC: [string, string][] = [
   ["start", "시작하기"],
   ["search", "검색과 라벨 읽기"],
   ["us-regions", "미국 산지 탐색"],
+  ["italy", "이탈리아 산지 읽기"],
   ["panel", "밭 정보 읽기"],
   ["layers", "레이어"],
   ["terrain", "3D와 단면"],
@@ -177,6 +179,8 @@ function Guide() {
         <li>{translate("밭 이름 앞 ≈는 추정 대표점, ?는 실제 밭 위치가 확인되지 않은 지역 후보입니다. 점은 밭의 경계가 아니며, 후보 범위 반경은 측정된 위치 정확도가 아닙니다. 상세의 위치 설명과 출처를 함께 확인하세요.")}</li>
         <li>{translate("일부 생산자·와인·밭만 상세 자료와 위치가 연결되어 있습니다. 와인 목록에는 과거 상품도 포함되며 전체 카탈로그나 현재 판매 목록을 보장하지 않습니다.")}</li>
       </ul>
+
+      <ItalyGuide />
 
       <h2 id="panel">{translate("밭 정보 읽기")}</h2>
       <p>{translate("지도에서 밭을 누르면 왼쪽(휴대폰은 아래쪽)에 정보 패널이 열립니다.")}</p>

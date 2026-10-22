@@ -401,21 +401,23 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
       paint: { "text-color": sat ? "#fff6e8" : "#2b1020", "text-halo-color": halo, "text-halo-width": 1.5 },
     },
     {
-      // domaine cellars: blue with a thick ring, unlike the château dots
+      // Cellars keep existing styling; dense regional catalogs use smaller markers.
       id: "domaine-dot",
+      filter: [">=", ["zoom"], ["coalesce", ["get", "min_display_zoom"], 0]],
       type: "circle",
       source: "domaines",
       layout: { visibility: vis(l.domaines) },
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 4, 14, 7],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, ["case", [">", ["coalesce", ["get", "min_display_zoom"], 0], 0], 2.5, 4], 14, ["case", [">", ["coalesce", ["get", "min_display_zoom"], 0], 0], 4.5, 7]],
         "circle-color": DOMAINE_DOT,
         "circle-stroke-color": "#ffffff",
-        "circle-stroke-width": 2.2,
+        "circle-stroke-width": ["case", [">", ["coalesce", ["get", "min_display_zoom"], 0], 0], 1.3, 2.2],
         "circle-pitch-alignment": "map",
       },
     },
     {
       id: "domaine-label",
+      filter: [">=", ["zoom"], ["+", ["coalesce", ["get", "min_display_zoom"], 0], 1]],
       type: "symbol",
       source: "domaines",
       minzoom: 11.5,
@@ -437,7 +439,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
 export function applyToggles(map: MLMap, l: LayerToggles) {
   const set = (id: string, on: boolean) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", vis(on));
   for (const layer of map.getStyle().layers) {
-    if (/-boundary-(fill|outline|label)$/.test(layer.id)) set(layer.id, l.grades);
+    if (/-(?:boundary|geography)-(fill|outline|label|hit|casing|pick|hover)$/.test(layer.id)) set(layer.id, l.grades);
   }
   for (const id of ["priorat-classified-fill", "priorat-classified-outline", "priorat-classified-warning", "priorat-classified-label", "priorat-classified-pick", "priorat-limits", "priorat-exclusion", "priorat-paratge-fill", "priorat-paratge-outline", "priorat-paratge-label", "priorat-paratge-pick", "priorat-fill", "priorat-outline-casing", "priorat-outline", "priorat-label", "priorat-pick", "vineyard-fill", "vineyard-line", "vineyard-dot", "vineyard-label", "vineyard-pick", "vineyard-point-pick", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-region-fill", "ava-selected-label", "ava-selected-fill", "ava-pick", "ava-hover", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
   for (const id of ["ld-hit", "ld-line", "ld-label", "rh-ld-hit", "rh-ld-line", "rh-ld-label"]) set(id, l.lieuxdits);

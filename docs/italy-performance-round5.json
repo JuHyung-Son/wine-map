@@ -1,0 +1,661 @@
+{
+  "checked_at": "2026-10-23",
+  "viewport": [
+    1340,
+    1494
+  ],
+  "dpr": 2,
+  "runs_per_region_mode": 3,
+  "sample_duration_ms": 3000,
+  "rows": [
+    {
+      "region": "barolo",
+      "axis_aligned_2d_tile_bytes": 87449,
+      "tile_requests": 12,
+      "nonempty_tiles": 8,
+      "previous_full_geojson_bytes": 2759023,
+      "transfer_reduction_percent": 96.83,
+      "fps": {
+        "2d": {
+          "before_median": 113.9050791224569,
+          "after_median": 120.10513356428909,
+          "before_heap_median_bytes": 147121693,
+          "after_heap_median_bytes": 140601330
+        },
+        "3d": {
+          "before_median": 108.16387661393524,
+          "after_median": 118.59550937612143,
+          "before_heap_median_bytes": 204252624,
+          "after_heap_median_bytes": 153169953
+        }
+      }
+    },
+    {
+      "region": "barbaresco",
+      "axis_aligned_2d_tile_bytes": 93645,
+      "tile_requests": 16,
+      "nonempty_tiles": 7,
+      "previous_full_geojson_bytes": 2759023,
+      "transfer_reduction_percent": 96.61,
+      "fps": {
+        "2d": {
+          "before_median": 119.80431961130178,
+          "after_median": 120.06918113483646,
+          "before_heap_median_bytes": 181303674,
+          "after_heap_median_bytes": 126808266
+        },
+        "3d": {
+          "before_median": 112.39680382661007,
+          "after_median": 117.61569984844294,
+          "before_heap_median_bytes": 158385341,
+          "after_heap_median_bytes": 166168006
+        }
+      }
+    },
+    {
+      "region": "chianti-classico",
+      "axis_aligned_2d_tile_bytes": 17064,
+      "tile_requests": 16,
+      "nonempty_tiles": 9,
+      "previous_full_geojson_bytes": 922578,
+      "transfer_reduction_percent": 98.15,
+      "fps": {
+        "2d": {
+          "before_median": 120.24915892208764,
+          "after_median": 120.23714362607647,
+          "before_heap_median_bytes": 224548776,
+          "after_heap_median_bytes": 168280957
+        },
+        "3d": {
+          "before_median": 106.85396625291482,
+          "after_median": 119.28561909327999,
+          "before_heap_median_bytes": 284156863,
+          "after_heap_median_bytes": 264460962
+        }
+      }
+    },
+    {
+      "region": "etna",
+      "axis_aligned_2d_tile_bytes": 3243,
+      "tile_requests": 12,
+      "nonempty_tiles": 2,
+      "previous_full_geojson_bytes": 65055,
+      "transfer_reduction_percent": 95.01,
+      "fps": {
+        "2d": {
+          "before_median": 120.21312023602637,
+          "after_median": 120.1891064209106,
+          "before_heap_median_bytes": 205602991,
+          "after_heap_median_bytes": 159134996
+        },
+        "3d": {
+          "before_median": 117.74096989617196,
+          "after_median": 120.36575230121868,
+          "before_heap_median_bytes": 192864485,
+          "after_heap_median_bytes": 178462991
+        }
+      }
+    }
+  ],
+  "before": {
+    "status": "complete",
+    "started": "2026-10-22T15:41:01.439Z",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+    "dpr": 2,
+    "viewport": [
+      1340,
+      1494
+    ],
+    "rows": [
+      {
+        "region": "barolo",
+        "mode": "2d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 113.9050791224569,
+        "renderFPS": 113.9050791224569,
+        "p95FrameMs": 9.299999999999272,
+        "heapBefore": 173613632,
+        "heapAfter": 142539352
+      },
+      {
+        "region": "barolo",
+        "mode": "2d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 118.66773036252972,
+        "renderFPS": 118.66773036252972,
+        "p95FrameMs": 9.30000000000291,
+        "heapBefore": 133921094,
+        "heapAfter": 147121693
+      },
+      {
+        "region": "barolo",
+        "mode": "2d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 102.20727771031848,
+        "renderFPS": 102.20727771031848,
+        "p95FrameMs": 16.700000000004366,
+        "heapBefore": 166149926,
+        "heapAfter": 154710729
+      },
+      {
+        "region": "barolo",
+        "mode": "3d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 108.16387661393524,
+        "renderFPS": 108.16387661393524,
+        "p95FrameMs": 16.60000000000582,
+        "heapBefore": 123963593,
+        "heapAfter": 155972838
+      },
+      {
+        "region": "barolo",
+        "mode": "3d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 90.6213560001895,
+        "renderFPS": 90.6213560001895,
+        "p95FrameMs": 16.80000000000291,
+        "heapBefore": 190652333,
+        "heapAfter": 204252624
+      },
+      {
+        "region": "barolo",
+        "mode": "3d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 110.99630012332901,
+        "renderFPS": 110.99630012332901,
+        "p95FrameMs": 16.60000000000582,
+        "heapBefore": 201602332,
+        "heapAfter": 237426258
+      },
+      {
+        "region": "barbaresco",
+        "mode": "2d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 119.80431961130178,
+        "renderFPS": 119.80431961130178,
+        "p95FrameMs": 9.400000000008731,
+        "heapBefore": 227002090,
+        "heapAfter": 250798917
+      },
+      {
+        "region": "barbaresco",
+        "mode": "2d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 119.04761907027098,
+        "renderFPS": 119.04761907027098,
+        "p95FrameMs": 9.900000000023283,
+        "heapBefore": 151802287,
+        "heapAfter": 163000557
+      },
+      {
+        "region": "barbaresco",
+        "mode": "2d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 120.2852192762132,
+        "renderFPS": 120.2852192762132,
+        "p95FrameMs": 9.699999999982538,
+        "heapBefore": 150386039,
+        "heapAfter": 181303674
+      },
+      {
+        "region": "barbaresco",
+        "mode": "3d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 115.31197192285477,
+        "renderFPS": 115.31197192285477,
+        "p95FrameMs": 10.10000000000582,
+        "heapBefore": 161449154,
+        "heapAfter": 158385341
+      },
+      {
+        "region": "barbaresco",
+        "mode": "3d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 104.13894066395687,
+        "renderFPS": 104.13894066395687,
+        "p95FrameMs": 16.79999999998836,
+        "heapBefore": 147305341,
+        "heapAfter": 171459872
+      },
+      {
+        "region": "barbaresco",
+        "mode": "3d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 112.39680382661007,
+        "renderFPS": 112.39680382661007,
+        "p95FrameMs": 10.400000000023283,
+        "heapBefore": 165926904,
+        "heapAfter": 155441051
+      },
+      {
+        "region": "chianti-classico",
+        "mode": "2d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 119.26177627515047,
+        "renderFPS": 119.26177627515047,
+        "p95FrameMs": 9.60000000000582,
+        "heapBefore": 173088659,
+        "heapAfter": 188779360
+      },
+      {
+        "region": "chianti-classico",
+        "mode": "2d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 120.24915892208764,
+        "renderFPS": 120.24915892208764,
+        "p95FrameMs": 10,
+        "heapBefore": 188779360,
+        "heapAfter": 224548776
+      },
+      {
+        "region": "chianti-classico",
+        "mode": "2d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 120.27319676553715,
+        "renderFPS": 120.27319676553715,
+        "p95FrameMs": 9.200000000011642,
+        "heapBefore": 224548776,
+        "heapAfter": 241720794
+      },
+      {
+        "region": "chianti-classico",
+        "mode": "3d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 106.85396625291482,
+        "renderFPS": 106.85396625291482,
+        "p95FrameMs": 16.800000000017462,
+        "heapBefore": 241720794,
+        "heapAfter": 284156863
+      },
+      {
+        "region": "chianti-classico",
+        "mode": "3d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 105.82362730800445,
+        "renderFPS": 105.82362730800445,
+        "p95FrameMs": 16.70000000001164,
+        "heapBefore": 260683688,
+        "heapAfter": 307677806
+      },
+      {
+        "region": "chianti-classico",
+        "mode": "3d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 118.77432878286403,
+        "renderFPS": 118.77432878286403,
+        "p95FrameMs": 9.89999999999418,
+        "heapBefore": 300104337,
+        "heapAfter": 176933685
+      },
+      {
+        "region": "etna",
+        "mode": "2d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 120.30125302213928,
+        "renderFPS": 120.30125302213928,
+        "p95FrameMs": 9.299999999988358,
+        "heapBefore": 176933685,
+        "heapAfter": 183712984
+      },
+      {
+        "region": "etna",
+        "mode": "2d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 120.19710995733222,
+        "renderFPS": 120.19710995733222,
+        "p95FrameMs": 9.700000000011642,
+        "heapBefore": 183712984,
+        "heapAfter": 205602991
+      },
+      {
+        "region": "etna",
+        "mode": "2d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 120.21312023602637,
+        "renderFPS": 120.21312023602637,
+        "p95FrameMs": 9.60000000000582,
+        "heapBefore": 205602991,
+        "heapAfter": 213355464
+      },
+      {
+        "region": "etna",
+        "mode": "3d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 117.74096989617196,
+        "renderFPS": 117.74096989617196,
+        "p95FrameMs": 10,
+        "heapBefore": 213355464,
+        "heapAfter": 273130726
+      },
+      {
+        "region": "etna",
+        "mode": "3d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 117.259069256138,
+        "renderFPS": 117.259069256138,
+        "p95FrameMs": 9.60000000000582,
+        "heapBefore": 273130726,
+        "heapAfter": 152071356
+      },
+      {
+        "region": "etna",
+        "mode": "3d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 119.65868944352661,
+        "renderFPS": 119.65868944352661,
+        "p95FrameMs": 9.200000000011642,
+        "heapBefore": 152071356,
+        "heapAfter": 192864485
+      }
+    ],
+    "requests": []
+  },
+  "after": {
+    "status": "complete",
+    "started": "2026-10-22T15:50:40.379Z",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+    "dpr": 2,
+    "viewport": [
+      1340,
+      1494
+    ],
+    "rows": [
+      {
+        "region": "barolo",
+        "mode": "2d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 119.88011988011988,
+        "renderFPS": 119.88011988011988,
+        "p95FrameMs": 9.700000000000728,
+        "heapBefore": 155066834,
+        "heapAfter": 140601330
+      },
+      {
+        "region": "barolo",
+        "mode": "2d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 120.53006594059352,
+        "renderFPS": 120.53006594059352,
+        "p95FrameMs": 9.599999999998545,
+        "heapBefore": 158370872,
+        "heapAfter": 171422574
+      },
+      {
+        "region": "barolo",
+        "mode": "2d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 120.10513356428909,
+        "renderFPS": 120.10513356428909,
+        "p95FrameMs": 9.900000000001455,
+        "heapBefore": 186919583,
+        "heapAfter": 139294621
+      },
+      {
+        "region": "barolo",
+        "mode": "3d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 118.0892821577153,
+        "renderFPS": 118.0892821577153,
+        "p95FrameMs": 9.400000000001455,
+        "heapBefore": 131871616,
+        "heapAfter": 141666598
+      },
+      {
+        "region": "barolo",
+        "mode": "3d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 118.74667376263993,
+        "renderFPS": 118.74667376263993,
+        "p95FrameMs": 9.80000000000291,
+        "heapBefore": 103463166,
+        "heapAfter": 172830746
+      },
+      {
+        "region": "barolo",
+        "mode": "3d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 118.59550937612143,
+        "renderFPS": 118.59550937612143,
+        "p95FrameMs": 9.80000000000291,
+        "heapBefore": 102891738,
+        "heapAfter": 153169953
+      },
+      {
+        "region": "barbaresco",
+        "mode": "2d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 119.61483356451714,
+        "renderFPS": 119.61483356451714,
+        "p95FrameMs": 10,
+        "heapBefore": 138465688,
+        "heapAfter": 121375650
+      },
+      {
+        "region": "barbaresco",
+        "mode": "2d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 120.18110394264666,
+        "renderFPS": 120.18110394264666,
+        "p95FrameMs": 9.400000000008731,
+        "heapBefore": 131863040,
+        "heapAfter": 126808266
+      },
+      {
+        "region": "barbaresco",
+        "mode": "2d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 120.06918113483646,
+        "renderFPS": 120.06918113483646,
+        "p95FrameMs": 9.400000000023283,
+        "heapBefore": 117210140,
+        "heapAfter": 154555329
+      },
+      {
+        "region": "barbaresco",
+        "mode": "3d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 117.2668821001428,
+        "renderFPS": 117.2668821001428,
+        "p95FrameMs": 10.10000000000582,
+        "heapBefore": 144919446,
+        "heapAfter": 166168006
+      },
+      {
+        "region": "barbaresco",
+        "mode": "3d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 117.61569984844294,
+        "renderFPS": 117.61569984844294,
+        "p95FrameMs": 9.900000000023283,
+        "heapBefore": 110445339,
+        "heapAfter": 137803141
+      },
+      {
+        "region": "barbaresco",
+        "mode": "3d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 119.41192122712323,
+        "renderFPS": 119.41192122712323,
+        "p95FrameMs": 9.299999999988358,
+        "heapBefore": 142790511,
+        "heapAfter": 166173991
+      },
+      {
+        "region": "chianti-classico",
+        "mode": "2d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 120.15710293097999,
+        "renderFPS": 120.15710293097999,
+        "p95FrameMs": 9.799999999988358,
+        "heapBefore": 166019421,
+        "heapAfter": 155741396
+      },
+      {
+        "region": "chianti-classico",
+        "mode": "2d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 120.26918977310109,
+        "renderFPS": 120.26918977310109,
+        "p95FrameMs": 9.299999999988358,
+        "heapBefore": 155741396,
+        "heapAfter": 168280957
+      },
+      {
+        "region": "chianti-classico",
+        "mode": "2d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 120.23714362607647,
+        "renderFPS": 120.23714362607647,
+        "p95FrameMs": 9.300000000017462,
+        "heapBefore": 168280957,
+        "heapAfter": 198567380
+      },
+      {
+        "region": "chianti-classico",
+        "mode": "3d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 120.1171224975645,
+        "renderFPS": 120.1171224975645,
+        "p95FrameMs": 9.099999999976717,
+        "heapBefore": 198567380,
+        "heapAfter": 237181664
+      },
+      {
+        "region": "chianti-classico",
+        "mode": "3d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 119.28561909327999,
+        "renderFPS": 119.28561909327999,
+        "p95FrameMs": 9.5,
+        "heapBefore": 237181664,
+        "heapAfter": 264460962
+      },
+      {
+        "region": "chianti-classico",
+        "mode": "3d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 118.08535409723657,
+        "renderFPS": 118.08535409723657,
+        "p95FrameMs": 9.60000000000582,
+        "heapBefore": 264460962,
+        "heapAfter": 281132054
+      },
+      {
+        "region": "etna",
+        "mode": "2d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 120.17310253759075,
+        "renderFPS": 120.17310253759075,
+        "p95FrameMs": 9.200000000011642,
+        "heapBefore": 281132054,
+        "heapAfter": 300232948
+      },
+      {
+        "region": "etna",
+        "mode": "2d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 120.1891064209106,
+        "renderFPS": 120.1891064209106,
+        "p95FrameMs": 9.400000000023283,
+        "heapBefore": 300232948,
+        "heapAfter": 142158209
+      },
+      {
+        "region": "etna",
+        "mode": "2d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 120.24114846813079,
+        "renderFPS": 120.24114846813079,
+        "p95FrameMs": 9.39999999999418,
+        "heapBefore": 142158209,
+        "heapAfter": 159134996
+      },
+      {
+        "region": "etna",
+        "mode": "3d",
+        "trial": 0,
+        "settled": true,
+        "rafFPS": 120.39777827986536,
+        "renderFPS": 120.39777827986536,
+        "p95FrameMs": 9.60000000000582,
+        "heapBefore": 159134996,
+        "heapAfter": 178462991
+      },
+      {
+        "region": "etna",
+        "mode": "3d",
+        "trial": 1,
+        "settled": true,
+        "rafFPS": 119.51925958744098,
+        "renderFPS": 119.51925958744098,
+        "p95FrameMs": 9.39999999999418,
+        "heapBefore": 178462991,
+        "heapAfter": 160823848
+      },
+      {
+        "region": "etna",
+        "mode": "3d",
+        "trial": 2,
+        "settled": true,
+        "rafFPS": 120.36575230121868,
+        "renderFPS": 120.36575230121868,
+        "p95FrameMs": 9.200000000011642,
+        "heapBefore": 160823848,
+        "heapAfter": 187760868
+      }
+    ],
+    "requests": []
+  },
+  "limits": [
+    "FPS warm-render samples, not independent cold starts; source tiles and terrain must settle before samples.",
+    "JS heap includes main thread only, not GPU/process/worker memory; GC is not forced.",
+    "Transfer is an axis-aligned 2D local HTTP tile sample at the benchmark centers, not browser network capture or 3D frustum traffic.",
+    "New approximate Etna DOC overview and one producer address were added between runs; not a perfectly isolated experiment.",
+    "No mobile physical device or production measurements."
+  ]
+}

@@ -51,7 +51,7 @@ type Overlay = "grades" | "lieuxdits" | "soil" | "hydro" | "domaines";
 const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
   const has = (o: RegionOverlay) => r.overlays.includes(o);
   return [
-    ["grades", r.areaLabel, "", false],
+    ["grades", r.areaLabel, r.areaHint ?? (r.legendLayers.length ? "" : "이 산지 데이터 없음"), false],
     ["lieuxdits", "리외디 경계·이름", has("lieuxdits") ? "줌 12+" : "이 산지 데이터 없음", !has("lieuxdits")],
     ["soil", "토양 (지표 지질)", has("soil") ? "줌 10+" : "이 산지 데이터 없음", !has("soil")],
     ["hydro", "하천·수면", has("hydro") ? "" : "이 산지 데이터 없음", !has("hydro")],

@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-10-22",
+  "unique_osm_objects": 3006,
+  "named_objects": 3,
+  "input_sha256": {
+    "chianti-classico": "50c152b95487ae392e8b1b328840bee6cf2faf9de42ad201ea08046d968bd3d2",
+    "etna": "7ccb3838994b11c25366889e9babb6231984ea04c46fee582d68406062d72500"
+  },
+  "regions": {
+    "chianti-classico": 2942,
+    "etna": 64
+  },
+  "meaning": "OSM vineyard landuse, not legal appellation or cadastral/ownership boundaries",
+  "license": "ODbL-1.0"
+}

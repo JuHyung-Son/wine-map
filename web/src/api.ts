@@ -88,9 +88,10 @@ export interface Owners {
 }
 
 /** A place a wine or producer is tied to, by reference "kind:id". */
-export type PlaceKind = "priorat" | "vineyard" | "commune" | "ava" | "climat" | "lieudit" | "bx" | "rh" | "chateau";
+export type PlaceKind = "origin-unit" | "origin" | "priorat" | "vineyard" | "commune" | "ava" | "climat" | "lieudit" | "bx" | "rh" | "chateau";
 
 export interface Place {
+  designation?: "DOCG" | "DOC" | "IGT";
   ref: string;
   kind: PlaceKind;
   id: string;
@@ -118,11 +119,13 @@ export interface WineRef {
   /** grade of its appellation place */
   grade?: string;
   /** how it is tied to the place listing it */
-  via?: "appellation" | "vineyard" | "estate";
+  via?: "geography" | "appellation" | "vineyard" | "estate";
 }
 
 /** A wine with its places resolved. */
 export interface WineView {
+  geographical_units?: string[];
+  wine_terms?: string[];
   record_kind?: "brand";
   source_type?: "official" | "secondary";
   id: string;

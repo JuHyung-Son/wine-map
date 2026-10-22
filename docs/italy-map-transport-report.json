@@ -1,0 +1,60 @@
+{
+  "before": 12082167,
+  "after": 5146452,
+  "files": [
+    {
+      "file": "web/public/data/italy-context.geojson",
+      "before_bytes": 253791,
+      "after_bytes": 253791,
+      "features": 40
+    },
+    {
+      "file": "web/public/data/chianti-classico-boundary.geojson",
+      "before_bytes": 1462148,
+      "after_bytes": 600683,
+      "features": 1
+    },
+    {
+      "file": "web/public/data/barolo-boundary.geojson",
+      "before_bytes": 181733,
+      "after_bytes": 74161,
+      "features": 1
+    },
+    {
+      "file": "web/public/data/etna-contrada-reference.geojson",
+      "before_bytes": 65055,
+      "after_bytes": 65055,
+      "features": 36
+    },
+    {
+      "file": "web/public/data/barolo-municipalities.geojson",
+      "before_bytes": 415820,
+      "after_bytes": 157136,
+      "features": 6
+    },
+    {
+      "file": "web/public/data/piemonte-mga.geojson",
+      "before_bytes": 6637182,
+      "after_bytes": 2759023,
+      "features": 494
+    },
+    {
+      "file": "web/public/data/italy-geographical-units.geojson",
+      "before_bytes": 2252397,
+      "after_bytes": 922578,
+      "features": 22
+    },
+    {
+      "file": "web/public/data/barbaresco-municipalities.geojson",
+      "before_bytes": 550528,
+      "after_bytes": 206916,
+      "features": 6
+    },
+    {
+      "file": "web/public/data/barbaresco-boundary.geojson",
+      "before_bytes": 263513,
+      "after_bytes": 107109,
+      "features": 1
+    }
+  ]
+}

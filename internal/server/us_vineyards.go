@@ -28,7 +28,7 @@ type vineyardData struct {
 
 func (s *Server) loadUSVineyards(dir string) error {
 	d := &vineyardData{provenance: map[string]interface{}{}, regions: map[string][]byte{}, entries: map[string][]byte{}, named: map[string]NamedVineyard{}}
-	for _, region := range []string{"napa", "willamette", "sonoma", "priorat", "ribera"} {
+	for _, region := range []string{"napa", "willamette", "sonoma", "priorat", "ribera", "chianti-classico", "etna"} {
 		var fc geojson.FeatureCollection
 		ok, _, err := readOptionalJSON(filepath.Join(dir, "us-vineyards", region+".geojson"), &fc)
 		if err != nil {
@@ -67,6 +67,9 @@ func (s *Server) loadUSVineyards(dir string) error {
 			}
 			if region == "ribera" {
 				validBounds = b.Min[0] >= -5 && b.Max[0] <= -2.5 && b.Min[1] >= 41 && b.Max[1] <= 42
+			}
+			if region == "chianti-classico" || region == "etna" {
+				validBounds = source == "osm" && b.Min[0] >= 6 && b.Max[0] <= 19 && b.Min[1] >= 35 && b.Max[1] <= 48
 			}
 			if b.IsEmpty() || !validBounds {
 				return fmt.Errorf("invalid vineyard bounds")
@@ -228,7 +231,7 @@ func (s *Server) loadNamedVineyards(dir string) error {
 	seen := map[string]bool{}
 	for _, e := range entries {
 		u, err := url.Parse(e.SourceURL)
-		if err != nil || u.Scheme != "https" || u.Host == "" || e.Source != "official" || e.Accessed == "" || e.Name == "" || !strings.HasPrefix(e.ID, "named-") || seen[e.ID] || (e.Region != "napa" && e.Region != "willamette" && e.Region != "sonoma" && e.Region != "ribera") {
+		if err != nil || u.Scheme != "https" || u.Host == "" || e.Source != "official" || e.Accessed == "" || e.Name == "" || !strings.HasPrefix(e.ID, "named-") || seen[e.ID] || (e.Region != "napa" && e.Region != "willamette" && e.Region != "sonoma" && e.Region != "ribera" && e.Region != "chianti-classico" && e.Region != "etna") {
 			return fmt.Errorf("invalid named vineyard %q", e.ID)
 		}
 		if e.BBox != nil || len(e.GeometrySources) > 0 || e.LocationMethod != "" || e.UncertaintyM != 0 || len(e.AreaEstimates) > 0 || e.LocationLabel != "" {
@@ -295,8 +298,10 @@ func (s *Server) loadVineyardGeography(dir string) error {
 		region, _ := f.Properties["region"].(string)
 		source, _ := f.Properties["source"].(string)
 		link, _ := f.Properties["source_url"].(string)
+		method, _ := f.Properties["location_method"].(string)
+		registeredChianti := region == "chianti-classico" && method == "map-registration" && source == "official"
 		u, err := url.Parse(link)
-		if id == "" || d.entries[id] != nil || name == "" || (region != "napa" && region != "sonoma" && region != "willamette") || err != nil || u.Scheme != "https" || u.Host == "" || (source != "official" && !(source == "wikidata" && u.Host == "www.wikidata.org") && !(source == "osm" && u.Host == "www.openstreetmap.org") && !(source == "google-maps" && u.Host == "www.google.com" && strings.HasPrefix(u.Path, "/maps/"))) {
+		if id == "" || d.entries[id] != nil || name == "" || (!registeredChianti && region != "napa" && region != "sonoma" && region != "willamette") || err != nil || u.Scheme != "https" || u.Host == "" || (source != "official" && !(source == "wikidata" && u.Host == "www.wikidata.org") && !(source == "osm" && u.Host == "www.openstreetmap.org") && !(source == "google-maps" && u.Host == "www.google.com" && strings.HasPrefix(u.Path, "/maps/"))) {
 			return fmt.Errorf("invalid vineyard geography %q", id)
 		}
 		kind := "boundary"
@@ -308,10 +313,13 @@ func (s *Server) loadVineyardGeography(dir string) error {
 			return fmt.Errorf("invalid vineyard geography type %q", id)
 		}
 		b := f.Geometry.Bound()
-		if b.IsEmpty() || b.Min[0] < -125 || b.Max[0] > -121 || b.Min[1] < 37 || b.Max[1] > 47 {
+		validBounds := b.Min[0] >= -125 && b.Max[0] <= -121 && b.Min[1] >= 37 && b.Max[1] <= 47
+		if registeredChianti {
+			validBounds = b.Min[0] > 10.8 && b.Max[0] < 11.8 && b.Min[1] > 43 && b.Max[1] < 44
+		}
+		if b.IsEmpty() || !validBounds {
 			return fmt.Errorf("invalid vineyard geography bounds %q", id)
 		}
-		method, _ := f.Properties["location_method"].(string)
 		uncertainty, _ := f.Properties["uncertainty_m"].(float64)
 		if method != "" || uncertainty != 0 {
 			approx, _ := f.Properties["approx"].(bool)
@@ -319,8 +327,14 @@ func (s *Server) loadVineyardGeography(dir string) error {
 			if method == "area-estimate" {
 				limit = 10000
 			}
-			if (method != "map-registration" && method != "area-estimate" && !(method == "google-maps" && source == "google-maps")) || kind != "point" || !approx || math.IsNaN(uncertainty) || math.IsInf(uncertainty, 0) || uncertainty < 10 || uncertainty > limit {
+			if (method != "map-registration" && method != "area-estimate" && !(method == "google-maps" && source == "google-maps")) || (kind != "point" && !registeredChianti) || !approx || math.IsNaN(uncertainty) || math.IsInf(uncertainty, 0) || uncertainty < 10 || uncertainty > limit {
 				return fmt.Errorf("invalid vineyard registration uncertainty %q", id)
+			}
+			if registeredChianti && kind == "boundary" {
+				references, _ := f.Properties["reference_sources"].([]interface{})
+				if len(references) == 0 || f.Properties["meaning"] != "georeferenced_vineyard_reference" || f.Properties["source_snapshot"] == nil {
+					return fmt.Errorf("missing vineyard map registration evidence %q", id)
+				}
 			}
 		}
 		f.Properties["location_kind"] = kind
@@ -411,9 +425,9 @@ func (s *Server) nameVineyardGeography(entries []NamedVineyard) error {
 		features = append(features, label)
 	}
 	d.features = features
-	for _, region := range []string{"napa", "sonoma", "willamette", "priorat", "ribera"} {
+	for _, region := range []string{"napa", "sonoma", "willamette", "priorat", "ribera", "chianti-classico", "etna"} {
 		fc := geojson.NewFeatureCollection()
-		fc.ExtraMembers = geojson.Properties{"provenance": d.provenance[region], "additional_geography": "Source and source_url are provided on each feature; producer maps are reference boundaries, not cadastral or ownership surveys."}
+		fc.ExtraMembers = geojson.Properties{"provenance": d.provenance[region], "additional_geography": "Source, meaning and license are provided per feature. Source maps are reference boundaries, not cadastral surveys or ownership."}
 		for _, f := range features {
 			if f.Properties["region"] == region {
 				fc.Append(f)

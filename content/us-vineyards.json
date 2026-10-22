@@ -4675,5 +4675,756 @@
       "ribera-sigpac-47039000000100006100004"
     ],
     "note": "공식 밭 도면의 구획 모양·진입로·주변 지형을 SIGPAC 2025 및 항공사진과 대조한 두 재배 구획입니다. 몬테카스트로의 전체 포도밭을 표시한 것은 아니며 현재 소유권이나 특정 와인의 원료 배합을 뜻하지 않습니다."
+  },
+  {
+    "id": "named-it-vineyard-castello-di-ama-bellavista",
+    "name": "Bellavista",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://castellodiama.com/en/our-vineyards",
+    "accessed": "2026-10-22",
+    "note": "2017년 수확 기준 생산자 항공지도에서 명시된 구획을 지리보정한 참고면입니다. 원문 면적과 추출 면적이 다르며 현재 식재·소유 경계가 아닙니다. 색칠 구획만 포함한 부분 도형이며 회색 구획은 제외했습니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-castello-di-ama-bellavista"
+    ],
+    "producer": "Castello di Ama",
+    "producer_id": "it-chianti-castello-di-ama",
+    "additional_sources": [
+      "https://castellodiama.com/en/wines/castello-di-ama-san-lorenzo",
+      "https://castellodiama.com/images/maps-afe5feca.svg",
+      "https://www.datocms-assets.com/11287/1589267605-san-lorenzo-2015-eng.pdf",
+      "https://www502.regione.toscana.it/wmsraster/com.rt.wms.RTmap/wms?map=wmsofc&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.10k13&STYLES=&SRS=EPSG%3A32632&BBOX=691433.2565303093%2C4810839.852609664%2C694714.2472570721%2C4815046.54235374&WIDTH=1800&HEIGHT=2100&FORMAT=image%2Fjpeg"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-castello-di-ama-san-lorenzo",
+    "name": "San Lorenzo",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://castellodiama.com/en/our-vineyards",
+    "accessed": "2026-10-22",
+    "note": "2017년 수확 기준 생산자 항공지도에서 명시된 구획을 지리보정한 참고면입니다. 원문 면적과 추출 면적이 다르며 현재 식재·소유 경계가 아닙니다. 색칠 구획만 포함한 부분 도형이며 회색 구획은 제외했습니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-castello-di-ama-san-lorenzo"
+    ],
+    "producer": "Castello di Ama",
+    "producer_id": "it-chianti-castello-di-ama",
+    "additional_sources": [
+      "https://castellodiama.com/en/wines/castello-di-ama-san-lorenzo",
+      "https://castellodiama.com/images/maps-afe5feca.svg",
+      "https://www.datocms-assets.com/11287/1589267605-san-lorenzo-2015-eng.pdf",
+      "https://www502.regione.toscana.it/wmsraster/com.rt.wms.RTmap/wms?map=wmsofc&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.10k13&STYLES=&SRS=EPSG%3A32632&BBOX=691433.2565303093%2C4810839.852609664%2C694714.2472570721%2C4815046.54235374&WIDTH=1800&HEIGHT=2100&FORMAT=image%2Fjpeg"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-castello-di-ama-la-casuccia",
+    "name": "La Casuccia",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://castellodiama.com/en/our-vineyards",
+    "accessed": "2026-10-22",
+    "note": "2017년 수확 기준 생산자 항공지도에서 명시된 구획을 지리보정한 참고면입니다. 원문 면적과 추출 면적이 다르며 현재 식재·소유 경계가 아닙니다. 색칠 구획만 포함한 부분 도형이며 회색 구획은 제외했습니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-castello-di-ama-la-casuccia"
+    ],
+    "producer": "Castello di Ama",
+    "producer_id": "it-chianti-castello-di-ama",
+    "additional_sources": [
+      "https://castellodiama.com/en/wines/castello-di-ama-san-lorenzo",
+      "https://castellodiama.com/images/maps-afe5feca.svg",
+      "https://www.datocms-assets.com/11287/1589267605-san-lorenzo-2015-eng.pdf",
+      "https://www502.regione.toscana.it/wmsraster/com.rt.wms.RTmap/wms?map=wmsofc&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.10k13&STYLES=&SRS=EPSG%3A32632&BBOX=691433.2565303093%2C4810839.852609664%2C694714.2472570721%2C4815046.54235374&WIDTH=1800&HEIGHT=2100&FORMAT=image%2Fjpeg"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-castello-di-ama-montebuoni",
+    "name": "Montebuoni",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://castellodiama.com/en/our-vineyards",
+    "accessed": "2026-10-22",
+    "note": "2017년 수확 기준 생산자 항공지도에서 명시된 구획을 지리보정한 참고면입니다. 원문 면적과 추출 면적이 다르며 현재 식재·소유 경계가 아닙니다. 색칠 구획만 포함한 부분 도형이며 회색 구획은 제외했습니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-castello-di-ama-montebuoni"
+    ],
+    "producer": "Castello di Ama",
+    "producer_id": "it-chianti-castello-di-ama",
+    "additional_sources": [
+      "https://castellodiama.com/en/wines/castello-di-ama-san-lorenzo",
+      "https://castellodiama.com/en/magazine/wine/haiku/",
+      "https://castellodiama.com/images/maps-afe5feca.svg",
+      "https://www.datocms-assets.com/11287/1589267605-san-lorenzo-2015-eng.pdf",
+      "https://www502.regione.toscana.it/wmsraster/com.rt.wms.RTmap/wms?map=wmsofc&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.10k13&STYLES=&SRS=EPSG%3A32632&BBOX=691433.2565303093%2C4810839.852609664%2C694714.2472570721%2C4815046.54235374&WIDTH=1800&HEIGHT=2100&FORMAT=image%2Fjpeg"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-castello-di-ama-lapparita",
+    "name": "L’Apparita",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://castellodiama.com/en/our-vineyards",
+    "accessed": "2026-10-22",
+    "note": "2017년 수확 기준 생산자 항공지도에서 명시된 구획을 지리보정한 참고면입니다. 원문 면적과 추출 면적이 다르며 현재 식재·소유 경계가 아닙니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-castello-di-ama-lapparita"
+    ],
+    "producer": "Castello di Ama",
+    "producer_id": "it-chianti-castello-di-ama",
+    "additional_sources": [
+      "https://castellodiama.com/en/wines/l-apparita",
+      "https://castellodiama.com/images/maps-afe5feca.svg",
+      "https://www.datocms-assets.com/11287/1589267605-san-lorenzo-2015-eng.pdf",
+      "https://www502.regione.toscana.it/wmsraster/com.rt.wms.RTmap/wms?map=wmsofc&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.10k13&STYLES=&SRS=EPSG%3A32632&BBOX=691433.2565303093%2C4810839.852609664%2C694714.2472570721%2C4815046.54235374&WIDTH=1800&HEIGHT=2100&FORMAT=image%2Fjpeg"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-fontodi-vigna-del-sorbo",
+    "name": "Vigna del Sorbo",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.fontodi.com/en/Vigna-del-Sorbo.html",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Fontodi",
+    "producer_id": "it-chianti-fontodi"
+  },
+  {
+    "id": "named-it-vineyard-fontodi-terrazze-san-leolino",
+    "name": "Terrazze San Leolino",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.fontodi.com/en/Terrazze-San-Leolino.html",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Fontodi",
+    "producer_id": "it-chianti-fontodi"
+  },
+  {
+    "id": "named-it-vineyard-istine-vigna-istine",
+    "name": "Vigna Istine",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.istine.it/istine/",
+    "accessed": "2026-10-22",
+    "note": "2020년 생산자 지도의 색칠 구획을 공공 지형도에 맞춘 참고면입니다. 최근 공식 면적보다 작으며 현재 밭 전체·식재·소유 경계가 아닙니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-istine-vigna-istine"
+    ],
+    "producer": "Istine",
+    "producer_id": "it-chianti-istine",
+    "additional_sources": [
+      "https://www.istine.it/wp-content/uploads/doc/scheda%20Vigna%20Istine%20Gran%20Selezione%20CC%20ITA.pdf",
+      "https://www.istine.it/wp-content/uploads/doc/levigne_riserva_it.pdf",
+      "https://www.istine.it/wp-content/uploads/2020/05/mappa-istine-2020.jpg",
+      "https://www502.regione.toscana.it/ows_ctr/com.rt.wms.RTmap/ows?map=owsctr&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ctr.10k&STYLES=&SRS=EPSG%3A32632&BBOX=687685.4526994572%2C4814513.529619027%2C698039.1444211064%2C4820368.000916454&WIDTH=2200&HEIGHT=1400&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-istine-vigna-casanova-dellaia",
+    "name": "Vigna Casanova dell’Aia",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.istine.it/istine/",
+    "accessed": "2026-10-22",
+    "note": "2020년 생산자 지도의 색칠 구획을 공공 지형도에 맞춘 참고면입니다. 최근 공식 면적보다 작으며 현재 밭 전체·식재·소유 경계가 아닙니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-istine-vigna-casanova-dellaia"
+    ],
+    "producer": "Istine",
+    "producer_id": "it-chianti-istine",
+    "additional_sources": [
+      "https://www.istine.it/wp-content/uploads/doc/scheda%20Vigna%20Casanova%20dell'Aia%20Gran%20Selezione%20CC%20ITA.pdf",
+      "https://www.istine.it/wp-content/uploads/doc/levigne_riserva_it.pdf",
+      "https://www.istine.it/wp-content/uploads/2020/05/mappa-istine-2020.jpg",
+      "https://www502.regione.toscana.it/ows_ctr/com.rt.wms.RTmap/ows?map=owsctr&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ctr.10k&STYLES=&SRS=EPSG%3A32632&BBOX=687685.4526994572%2C4814513.529619027%2C698039.1444211064%2C4820368.000916454&WIDTH=2200&HEIGHT=1400&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-istine-vigna-cavarchione",
+    "name": "Vigna Cavarchione",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.istine.it/istine/",
+    "accessed": "2026-10-22",
+    "note": "2020년 생산자 지도의 색칠 구획을 공공 지형도에 맞춘 참고면입니다. 최근 공식 면적보다 작으며 현재 밭 전체·식재·소유 경계가 아닙니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-istine-vigna-cavarchione"
+    ],
+    "producer": "Istine",
+    "producer_id": "it-chianti-istine",
+    "additional_sources": [
+      "https://www.istine.it/wp-content/uploads/doc/scheda%20Vigna%20Cavarchione%20Gran%20Selezione%20CC%20ITA.pdf",
+      "https://www.istine.it/wp-content/uploads/doc/levigne_riserva_it.pdf",
+      "https://www.istine.it/wp-content/uploads/2020/05/mappa-istine-2020.jpg",
+      "https://www502.regione.toscana.it/ows_ctr/com.rt.wms.RTmap/ows?map=owsctr&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ctr.10k&STYLES=&SRS=EPSG%3A32632&BBOX=687685.4526994572%2C4814513.529619027%2C698039.1444211064%2C4820368.000916454&WIDTH=2200&HEIGHT=1400&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-ricasoli-colledila",
+    "name": "Colledilà",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.ricasoli.com/en/news-en/colledila-roncicone-and-ceniprimo/",
+    "accessed": "2026-10-22",
+    "note": "2022년 생산자 지도에 표시된 밭 이름의 지시점을 공공 정사영상에 맞춘 추정 대표점입니다. GPS 실측점·밭의 중심·식재 범위·소유 경계가 아닙니다. 밭 도형은 확인하지 못했습니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-ricasoli-colledila"
+    ],
+    "producer": "Ricasoli",
+    "producer_id": "it-chianti-ricasoli",
+    "additional_sources": [
+      "https://eshop.ricasoli.com/it/shop/vini/",
+      "https://www.ricasoli.com/wp-content/uploads/2022/02/cartina-modificata-feb-2022-1.jpg",
+      "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.5k23.32bit&STYLES=&SRS=EPSG%3A4326&BBOX=11.415%2C43.37%2C11.48%2C43.43&WIDTH=2300&HEIGHT=2900&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-ricasoli-roncicone",
+    "name": "Roncicone",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.ricasoli.com/en/news-en/colledila-roncicone-and-ceniprimo/",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Ricasoli",
+    "producer_id": "it-chianti-ricasoli",
+    "additional_sources": [
+      "https://eshop.ricasoli.com/it/shop/vini/"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-ricasoli-ceniprimo",
+    "name": "CeniPrimo",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.ricasoli.com/en/news-en/colledila-roncicone-and-ceniprimo/",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Ricasoli",
+    "producer_id": "it-chianti-ricasoli",
+    "additional_sources": [
+      "https://eshop.ricasoli.com/it/shop/vini/"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-castello-di-meleto-vigna-meleto",
+    "name": "Vigna Meleto",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.castellomeleto.it/it/il-progetto-cru",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Castello di Meleto",
+    "producer_id": "it-chianti-castello-di-meleto",
+    "additional_sources": [
+      "https://cdn.blastness.biz/media/1134/gallery/thumbs/full/prova2.png"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-castello-di-meleto-vigna-casi",
+    "name": "Vigna Casi",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.castellomeleto.it/it/il-progetto-cru",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Castello di Meleto",
+    "producer_id": "it-chianti-castello-di-meleto",
+    "additional_sources": [
+      "https://wineclub.castellomeleto.it/it/shop/",
+      "https://cdn.blastness.biz/media/1134/gallery/thumbs/full/prova2.png"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-castello-di-meleto-vigna-trebbio",
+    "name": "Vigna Trebbio",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.castellomeleto.it/it/il-progetto-cru",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Castello di Meleto",
+    "producer_id": "it-chianti-castello-di-meleto",
+    "additional_sources": [
+      "https://wineclub.castellomeleto.it/it/shop/",
+      "https://cdn.blastness.biz/media/1134/gallery/thumbs/full/prova2.png"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-castello-di-meleto-vigna-poggiarso",
+    "name": "Vigna Poggiarso",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.castellomeleto.it/it/il-progetto-cru",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Castello di Meleto",
+    "producer_id": "it-chianti-castello-di-meleto",
+    "additional_sources": [
+      "https://wineclub.castellomeleto.it/it/shop/",
+      "https://cdn.blastness.biz/media/1134/gallery/thumbs/full/prova2.png"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-castello-di-meleto-vigna-san-piero",
+    "name": "Vigna San Piero",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.castellomeleto.it/it/il-progetto-cru",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Castello di Meleto",
+    "producer_id": "it-chianti-castello-di-meleto",
+    "additional_sources": [
+      "https://cdn.blastness.biz/media/1134/gallery/thumbs/full/prova2.png"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-castello-di-meleto-vigna-cerreta",
+    "name": "Vigna Cerreta",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.castellomeleto.it/it/il-progetto-cru",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Castello di Meleto",
+    "producer_id": "it-chianti-castello-di-meleto",
+    "additional_sources": [
+      "https://cdn.blastness.biz/media/1134/gallery/thumbs/full/prova2.png"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-castello-di-meleto-vigna-parabuio",
+    "name": "Vigna Parabuio",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://www.castellomeleto.it/it/il-progetto-cru",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Castello di Meleto",
+    "producer_id": "it-chianti-castello-di-meleto",
+    "additional_sources": [
+      "https://wineclub.castellomeleto.it/it/shop/i-cru/parabuio/",
+      "https://cdn.blastness.biz/media/1134/gallery/thumbs/full/prova2.png"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-felsina-pozzi",
+    "name": "Pozzi",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://felsinawines.com/materia-prima/",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Fèlsina",
+    "producer_id": "it-chianti-felsina"
+  },
+  {
+    "id": "named-it-vineyard-felsina-quercione",
+    "name": "Quercione",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://felsinawines.com/materia-prima/",
+    "accessed": "2026-10-22",
+    "note": "생산자의 도식 지도를 옮긴 근사 참고면입니다. 실제 재배 구획 전체와 일치하지 않으며 소유 경계가 아닙니다. 지리보정 대조점 오차는 약 34m RMS이며 전체 오차 상한은 아닙니다. 남쪽 식재 연장 부분이 빠져 있습니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-felsina-quercione"
+    ],
+    "producer": "Fèlsina",
+    "producer_id": "it-chianti-felsina",
+    "additional_sources": [
+      "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "https://pagliarese.com/wp-content/uploads/2018/07/piantina.jpg",
+      "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.5k23.32bit&STYLES=&SRS=EPSG%3A4326&BBOX=11.472%2C43.359%2C11.49%2C43.372&WIDTH=1800&HEIGHT=1700&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-felsina-quadri",
+    "name": "Quadri",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://felsinawines.com/materia-prima/",
+    "accessed": "2026-10-22",
+    "note": "생산자의 도식 지도를 옮긴 근사 참고면입니다. 실제 재배 구획 전체와 일치하지 않으며 소유 경계가 아닙니다. 지리보정 대조점 오차는 약 34m RMS이며 전체 오차 상한은 아닙니다. 서쪽 숲·농로 가장자리가 포함되는 등 원본 도식의 왜곡이 있습니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-felsina-quadri"
+    ],
+    "producer": "Fèlsina",
+    "producer_id": "it-chianti-felsina",
+    "additional_sources": [
+      "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "https://pagliarese.com/wp-content/uploads/2018/07/piantina.jpg",
+      "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.5k23.32bit&STYLES=&SRS=EPSG%3A4326&BBOX=11.472%2C43.359%2C11.49%2C43.372&WIDTH=1800&HEIGHT=1700&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-felsina-malena",
+    "name": "Malena",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://felsinawines.com/materia-prima/",
+    "accessed": "2026-10-22",
+    "note": "생산자의 도식 지도와 이름을 공공 지명·정사영상에 대조한 참고면입니다. 원문 재배면적과 도형 면적이 달라 밭 전체를 나타내지 않으며 현재 식재·소유 경계가 아닙니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-felsina-malena"
+    ],
+    "producer": "Fèlsina",
+    "producer_id": "it-chianti-felsina",
+    "additional_sources": [
+      "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "https://api.openstreetmap.org/api/0.6/map?bbox=11.495,43.345,11.54,43.375",
+      "https://www.openstreetmap.org/copyright",
+      "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.5k23.32bit&STYLES=&SRS=EPSG%3A4326&BBOX=11.498%2C43.349%2C11.521%2C43.361&WIDTH=2048&HEIGHT=1468&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-felsina-santa-maria",
+    "name": "Santa Maria",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://felsinawines.com/materia-prima/",
+    "accessed": "2026-10-22",
+    "note": "생산자의 도식 지도와 이름을 공공 지명·정사영상에 대조한 참고면입니다. 원문 재배면적과 도형 면적이 달라 밭 전체를 나타내지 않으며 현재 식재·소유 경계가 아닙니다. 공식 소개의 원산지는 Colli Senesi입니다. 키안티 클라시코 DOCG 경계로 해석하면 안 됩니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-felsina-santa-maria"
+    ],
+    "producer": "Fèlsina",
+    "producer_id": "it-chianti-felsina",
+    "additional_sources": [
+      "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "https://api.openstreetmap.org/api/0.6/map?bbox=11.495,43.345,11.54,43.375",
+      "https://www.openstreetmap.org/copyright",
+      "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.5k23.32bit&STYLES=&SRS=EPSG%3A4326&BBOX=11.498%2C43.349%2C11.521%2C43.361&WIDTH=2048&HEIGHT=1468&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-felsina-mandorli",
+    "name": "Mandorli",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://felsinawines.com/materia-prima/",
+    "accessed": "2026-10-22",
+    "note": "생산자의 도식 지도와 이름을 공공 지명·정사영상에 대조한 참고면입니다. 원문 재배면적과 도형 면적이 달라 밭 전체를 나타내지 않으며 현재 식재·소유 경계가 아닙니다. 공식 소개의 원산지는 Colli Senesi입니다. 키안티 클라시코 DOCG 경계로 해석하면 안 됩니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-felsina-mandorli"
+    ],
+    "producer": "Fèlsina",
+    "producer_id": "it-chianti-felsina",
+    "additional_sources": [
+      "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "https://api.openstreetmap.org/api/0.6/map?bbox=11.495,43.345,11.54,43.375",
+      "https://www.openstreetmap.org/copyright",
+      "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.5k23.32bit&STYLES=&SRS=EPSG%3A4326&BBOX=11.498%2C43.349%2C11.521%2C43.361&WIDTH=2048&HEIGHT=1468&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-felsina-fornace",
+    "name": "Fornace",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://felsinawines.com/materia-prima/",
+    "accessed": "2026-10-22",
+    "note": "생산자의 도식 지도와 이름을 공공 지명·정사영상에 대조한 참고면입니다. 원문 재배면적과 도형 면적이 달라 밭 전체를 나타내지 않으며 현재 식재·소유 경계가 아닙니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-felsina-fornace"
+    ],
+    "producer": "Fèlsina",
+    "producer_id": "it-chianti-felsina",
+    "additional_sources": [
+      "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "https://api.openstreetmap.org/api/0.6/map?bbox=11.495,43.345,11.54,43.375",
+      "https://www.openstreetmap.org/copyright",
+      "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.5k23.32bit&STYLES=&SRS=EPSG%3A4326&BBOX=11.498%2C43.349%2C11.521%2C43.361&WIDTH=2048&HEIGHT=1468&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-felsina-sambra",
+    "name": "Sambra",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://felsinawines.com/materia-prima/",
+    "accessed": "2026-10-22",
+    "note": "생산자의 도식 지도와 이름을 공공 지명·정사영상에 대조한 참고면입니다. 원문 재배면적과 도형 면적이 달라 밭 전체를 나타내지 않으며 현재 식재·소유 경계가 아닙니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-felsina-sambra"
+    ],
+    "producer": "Fèlsina",
+    "producer_id": "it-chianti-felsina",
+    "additional_sources": [
+      "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "https://api.openstreetmap.org/api/0.6/map?bbox=11.495,43.345,11.54,43.375",
+      "https://www.openstreetmap.org/copyright",
+      "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.5k23.32bit&STYLES=&SRS=EPSG%3A4326&BBOX=11.498%2C43.349%2C11.521%2C43.361&WIDTH=2048&HEIGHT=1468&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-felsina-vigna-del-lago",
+    "name": "Vigna del Lago",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://felsinawines.com/materia-prima/",
+    "accessed": "2026-10-22",
+    "note": "생산자의 도식 지도와 이름을 공공 지명·정사영상에 대조한 참고면입니다. 원문 재배면적과 도형 면적이 달라 밭 전체를 나타내지 않으며 현재 식재·소유 경계가 아닙니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-felsina-vigna-del-lago"
+    ],
+    "producer": "Fèlsina",
+    "producer_id": "it-chianti-felsina",
+    "additional_sources": [
+      "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "https://api.openstreetmap.org/api/0.6/map?bbox=11.495,43.345,11.54,43.375",
+      "https://www.openstreetmap.org/copyright",
+      "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.5k23.32bit&STYLES=&SRS=EPSG%3A4326&BBOX=11.498%2C43.349%2C11.521%2C43.361&WIDTH=2048&HEIGHT=1468&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-felsina-ruzzatoio-del-lago",
+    "name": "Ruzzatoio del Lago",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://felsinawines.com/materia-prima/",
+    "accessed": "2026-10-22",
+    "note": "생산자의 도식 지도와 이름을 공공 지명·정사영상에 대조한 참고면입니다. 원문 재배면적과 도형 면적이 달라 밭 전체를 나타내지 않으며 현재 식재·소유 경계가 아닙니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-felsina-ruzzatoio-del-lago"
+    ],
+    "producer": "Fèlsina",
+    "producer_id": "it-chianti-felsina",
+    "additional_sources": [
+      "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "https://api.openstreetmap.org/api/0.6/map?bbox=11.495,43.345,11.54,43.375",
+      "https://www.openstreetmap.org/copyright",
+      "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.5k23.32bit&STYLES=&SRS=EPSG%3A4326&BBOX=11.498%2C43.349%2C11.521%2C43.361&WIDTH=2048&HEIGHT=1468&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-felsina-ruzzatoio-dombrone",
+    "name": "Ruzzatoio d’Ombrone",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://felsinawines.com/materia-prima/",
+    "accessed": "2026-10-22",
+    "note": "생산자의 도식 지도와 이름을 공공 지명·정사영상에 대조한 참고면입니다. 원문 재배면적과 도형 면적이 달라 밭 전체를 나타내지 않으며 현재 식재·소유 경계가 아닙니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-felsina-ruzzatoio-dombrone"
+    ],
+    "producer": "Fèlsina",
+    "producer_id": "it-chianti-felsina",
+    "additional_sources": [
+      "https://felsinawines.com/wp-content/uploads/2026/07/2-materia-prima-felsina-wine-tuscany-winery.svg",
+      "https://api.openstreetmap.org/api/0.6/map?bbox=11.495,43.345,11.54,43.375",
+      "https://www.openstreetmap.org/copyright",
+      "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.5k23.32bit&STYLES=&SRS=EPSG%3A4326&BBOX=11.498%2C43.349%2C11.521%2C43.361&WIDTH=2048&HEIGHT=1468&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-felsina-casale",
+    "name": "Casale",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://felsinawines.com/materia-prima/",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Fèlsina",
+    "producer_id": "it-chianti-felsina"
+  },
+  {
+    "id": "named-it-vineyard-ricasoli-vigna-casalferro",
+    "name": "Vigna Casalferro",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://eshop.ricasoli.com/it/shop/vini/",
+    "accessed": "2026-10-22",
+    "note": "2022년 생산자 지도에 표시된 밭 이름의 지시점을 공공 정사영상에 맞춘 추정 대표점입니다. GPS 실측점·밭의 중심·식재 범위·소유 경계가 아닙니다. 밭 도형은 확인하지 못했습니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-ricasoli-vigna-casalferro"
+    ],
+    "producer": "Ricasoli",
+    "producer_id": "it-chianti-ricasoli",
+    "additional_sources": [
+      "https://www.ricasoli.com/wp-content/uploads/2022/02/cartina-modificata-feb-2022-1.jpg",
+      "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.5k23.32bit&STYLES=&SRS=EPSG%3A4326&BBOX=11.415%2C43.37%2C11.48%2C43.43&WIDTH=2300&HEIGHT=2900&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-ricasoli-vigna-pecchierino",
+    "name": "Vigna Pecchierino",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://eshop.ricasoli.com/it/shop/vini/",
+    "accessed": "2026-10-22",
+    "note": "2022년 생산자 지도에 표시된 밭 이름의 지시점을 공공 정사영상에 맞춘 추정 대표점입니다. GPS 실측점·밭의 중심·식재 범위·소유 경계가 아닙니다. 밭 도형은 확인하지 못했습니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-ricasoli-vigna-pecchierino"
+    ],
+    "producer": "Ricasoli",
+    "producer_id": "it-chianti-ricasoli",
+    "additional_sources": [
+      "https://www.ricasoli.com/wp-content/uploads/2022/02/cartina-modificata-feb-2022-1.jpg",
+      "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.5k23.32bit&STYLES=&SRS=EPSG%3A4326&BBOX=11.415%2C43.37%2C11.48%2C43.43&WIDTH=2300&HEIGHT=2900&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-it-vineyard-ricasoli-vigna-sodacci",
+    "name": "Vigna Sodacci",
+    "region": "chianti-classico",
+    "source": "official",
+    "source_url": "https://eshop.ricasoli.com/it/shop/vini/",
+    "accessed": "2026-10-22",
+    "note": "2022년 생산자 지도에 표시된 밭 이름의 지시점을 공공 정사영상에 맞춘 추정 대표점입니다. GPS 실측점·밭의 중심·식재 범위·소유 경계가 아닙니다. 밭 도형은 확인하지 못했습니다.",
+    "geometry_ids": [
+      "registered-it-vineyard-ricasoli-vigna-sodacci"
+    ],
+    "producer": "Ricasoli",
+    "producer_id": "it-chianti-ricasoli",
+    "additional_sources": [
+      "https://www.ricasoli.com/wp-content/uploads/2022/02/cartina-modificata-feb-2022-1.jpg",
+      "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=rt_ofc.5k23.32bit&STYLES=&SRS=EPSG%3A4326&BBOX=11.415%2C43.37%2C11.48%2C43.43&WIDTH=2300&HEIGHT=2900&FORMAT=image%2Fpng"
+    ]
+  },
+  {
+    "id": "named-etna-vineyard-graci-sopra-il-pozzo",
+    "name": "Sopra il Pozzo",
+    "region": "etna",
+    "source": "official",
+    "source_url": "https://www.graci.eu/etna-rosso-doc-arcuria-sopra-il-pozzo/",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "GRACI",
+    "producer_id": "etna-directory-graci"
+  },
+  {
+    "id": "named-etna-vineyard-terrenere-don-peppino",
+    "name": "La Vigna di Don Peppino",
+    "region": "etna",
+    "source": "official",
+    "source_url": "https://www.tenutaterrenere.com/en/grand-crus-en/calderarasottana-rosso-pre/",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "TENUTA DELLE TERRE NERE",
+    "producer_id": "etna-directory-tenuta-delle-terre-nere"
+  },
+  {
+    "id": "named-etna-vineyard-terrenere-dagala-bocca-dorzo",
+    "name": "Dagala di Bocca d’Orzo",
+    "region": "etna",
+    "source": "official",
+    "source_url": "https://www.tenutaterrenere.com/en/grand-crus-en/dagala-of-bocca-dorzo/",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "TENUTA DELLE TERRE NERE",
+    "producer_id": "etna-directory-tenuta-delle-terre-nere"
+  },
+  {
+    "id": "named-etna-vineyard-cornelissen-chiusa-spagnolo",
+    "name": "Chiusa Spagnolo",
+    "region": "etna",
+    "source": "official",
+    "source_url": "https://www.frankcornelissen.it/munjebel-rosso-cs-contrada-zottorinoto-chiusa-spagnolo",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Frank Cornelissen",
+    "producer_id": "etna-producer-frank-cornelissen"
+  },
+  {
+    "id": "named-etna-vineyard-cornelissen-porcaria",
+    "name": "Porcaria",
+    "region": "etna",
+    "source": "official",
+    "source_url": "https://www.frankcornelissen.it/munjebel-rosso-pa-contrada-feudo-di-mezzo-porcaria",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Frank Cornelissen",
+    "producer_id": "etna-producer-frank-cornelissen"
+  },
+  {
+    "id": "named-etna-vineyard-cornelissen-barbabecchi",
+    "name": "Barbabecchi — Frank Cornelissen",
+    "region": "etna",
+    "source": "official",
+    "source_url": "https://www.frankcornelissen.it/magma-rosso-contrada-barbabecchi",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Frank Cornelissen",
+    "producer_id": "etna-producer-frank-cornelissen"
+  },
+  {
+    "id": "named-etna-vineyard-cornelissen-campo-re",
+    "name": "Campo Re — Frank Cornelissen",
+    "region": "etna",
+    "source": "official",
+    "source_url": "https://www.frankcornelissen.it/munjebel-rosso-cr-contrada-campo-re",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "Frank Cornelissen",
+    "producer_id": "etna-producer-frank-cornelissen"
+  },
+  {
+    "id": "named-etna-vineyard-benanti-serra-contessa-587",
+    "name": "Serra della Contessa — Particella No. 587",
+    "region": "etna",
+    "source": "official",
+    "source_url": "https://www.benanti.it/prodotto/serra-della-contessa/",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "BENANTI",
+    "producer_id": "etna-directory-benanti"
+  },
+  {
+    "id": "named-etna-vineyard-benanti-rovittello-341",
+    "name": "Rovittello — Particella No. 341",
+    "region": "etna",
+    "source": "official",
+    "source_url": "https://www.benanti.it/prodotto/rovitello-etna-rosso-riserva/",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "BENANTI",
+    "producer_id": "etna-directory-benanti"
+  },
+  {
+    "id": "named-etna-vineyard-icustodi-moganazzi-cantina",
+    "name": "Moganazzi Cantina",
+    "region": "etna",
+    "source": "official",
+    "source_url": "https://icustodi.it/alnus",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "I CUSTODI DELLE VIGNE DELL’ETNA",
+    "producer_id": "etna-directory-i-custodi-delle-vigne-delletna"
+  },
+  {
+    "id": "named-etna-vineyard-icustodi-moganazzi-casa",
+    "name": "Moganazzi Casa",
+    "region": "etna",
+    "source": "official",
+    "source_url": "https://icustodi.it/aetneus",
+    "accessed": "2026-10-22",
+    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
+    "geometry_ids": [],
+    "producer": "I CUSTODI DELLE VIGNE DELL’ETNA",
+    "producer_id": "etna-directory-i-custodi-delle-vigne-delletna"
   }
 ]

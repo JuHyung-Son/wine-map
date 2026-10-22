@@ -61,6 +61,11 @@ func (s *Server) LoadContent(dir string) error {
 		return err
 	}
 	c := content{owners: map[string]*Owners{}}
+	origins, err := loadOriginCatalog(dir)
+	if err != nil {
+		return err
+	}
+	s.origins = origins
 	var producers []Producer
 	if _, err := readContent(filepath.Join(dir, "producers.json"), &producers); err != nil {
 		return err

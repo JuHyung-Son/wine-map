@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-10-22",
+  "inputs": {
+    ".data/raw/italy/collection/piemonte/followup/all-enoteca-producer-candidates.json": "5c391903321bf735b106a56be192536fbf1e2d39356c5bf2636540b81923fbee",
+    ".data/raw/italy/collection/chianti/followup/igt-origins.json": "26302313498bd6740312d7223029ec2e2f23c810ccb3354921e70a85186dc3a5",
+    ".data/raw/italy/collection/chianti/followup/followup-candidates.json": "354add72b5046075f0a5d673c6365df0f533d21de4fa439f462f536bafc0e8e8",
+    ".data/raw/italy/collection/chianti/followup/producer-matches-final.json": "2436beb9f991155037a9c5bc7ba1f4c715306fe9822944e562f4d7da24677a07",
+    ".data/raw/italy/collection/etna/bulk-candidates.json": "8a67aa7cd8fba5835788a32c4d5395debb0692edbdaec3a2583431cf6226720f",
+    ".data/raw/italy/collection/etna/followup/wine-origin-followup.json": "a7c930a0b835eee6690f80545f3b2f1848ecc7f7caed214100a155e61f8578a1",
+    ".data/raw/italy/collection/etna/followup/directory-enrichment.json": "76974d55d6de41780baf9f049784ad9efee25100e28b42c99e93f0cc172ce144",
+    ".data/raw/italy/collection/etna/followup/producer-locations-confirmed.json": "d922c3d912ee38f86395b2ebe58e2ce7c3a416f3626bf6ac226f53e0f4cec7d2",
+    ".data/raw/italy/collection/piemonte/followup/supplemental-winery-coordinates.json": "b16408efad7b60eeb45937b722f7f39e5a42d05a65c46680733c5c01c8fb5e8b",
+    ".data/raw/italy/collection/piemonte/followup/mga-name-resolution.json": "41c65c129381e7cf49b78a44587d05e48b233118e25605a33f3a33d38f9c9bd1",
+    ".data/raw/italy/collection/piemonte/bulk-candidates.json": "e23d40cabd83fe37462cd046c60b3a7a04893366effe6579778333f0075e6171",
+    ".data/raw/italy/collection/piemonte/followup/vigna-register-structured.json": "30e982ccd389985f0a1f5238f37b5099d9729fc6f0bf93c4103f48d412150f9a",
+    ".data/raw/italy/collection/chianti/followup/vineyard-wine-links.json": "80e85974c135a035a9a438fc853ab767a71ef6033782c4f8e296159584870427",
+    ".data/raw/italy/collection/etna/followup/named-vineyard-catalog.json": "6090cd94ea0f4eeffeab0717058d226748789a2d388fb24b8e2497e4d9a13532",
+    ".data/raw/italy/collection/piemonte/followup/verified-wine-vigna-links.json": "150bdef4e3bf4be2d9f17080397dd58f3b53dbe02c548bfea2290d1145848f11",
+    ".data/raw/italy/collection/chianti/followup/boundary-text-comparison.json": "e61394bcbe45f7d28df9c1e6c19da3cea0814d0199e6e225f5d658a260bab78e",
+    ".data/raw/italy/collection/chianti/chianti-classico-boundary.candidate.geojson": "e6b552f0233ac3e88b58191280f4521218672f55edf08e9933842d1f5b7ebe88",
+    ".data/raw/italy/collection/chianti/followup/chianti-uga-five.geojson": "8840f34a96c25de085b8364121a26f04d2b9b1331ca0552ec7c093f541f7975e",
+    ".data/raw/italy/collection/piemonte/followup/partial-production-area-six-communes.geojson": "2a775a09e0de9bf4d3ab91f7dbbea28607b9012b466405c5fa830cddbbcb699f"
+  },
+  "changes": {
+    "piemonte_directory_coordinates": 154
+  },
+  "producers": 626,
+  "wines": 1274,
+  "winery_coordinates": 433,
+  "administrative_commune_boundaries": 6,
+  "geographical_unit_names": 391,
+  "appellation_boundaries": 3,
+  "geographical_unit_boundaries": 5,
+  "named_vineyards": 141,
+  "vineyard_wine_links": 58,
+  "unclassified_wines": 21,
+  "limits": [
+    "UGA polygons are legal geographical units, not cadastral vineyard suitability or ownership.",
+    "Six UGA and Etna legal polygons remain uncollected; Piemonte MGA vectors are held for unresolved reuse rights/CRS; full DOCG zones use the separate licensed Piemonte importer.",
+    "Named vineyards have no verified geometry; source relations never infer ownership."
+  ]
+}

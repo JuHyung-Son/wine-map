@@ -128,7 +128,7 @@ API: `/api/climats`(전체 색인, gzip·ETag), `/api/climat/{id}`(상위·하�
 
 IGN 타일 중계·캐시 (`internal/ign`, `/ign/...`): 브라우저는 IGN에 직접 가지 않고 우리 서버를 거친다.
 - 경로: `/ign/wmts/{ORTHOIMAGERY.ORTHOPHOTOS|GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2}/{z}/{x}/{y}.{jpg|png}`, `/ign/tms/PLAN.IGN/{z}/{x}/{y}.pbf`(건물 높이 포함), `/ign/styles/PLAN.IGN/{standard.json|sprite/PlanIgn[@2x].{json|png}}`. 이 밖의 레이어·줌(z>19)·지역(지롱드·부르고뉴·론 허용 범위 밖)은 404로, IGN 범용 미러로 쓰이지 않게 한다.
-- 디스크 캐시 `-ign-cache`(기본 `.data/cache/ign`), 30일 뒤 다시 받기. IGN이 실패하면 오래된 사본을 내준다(`X-Cache: hit|miss|stale|error`).
+- 디스크 캐시 `-ign-cache`(기본 `.data/cache/ign`), 90일 뒤 다시 받기. IGN이 실패하면 오래된 사본을 내준다(`X-Cache: hit|miss|stale|error`).
 - 일시 오류(400·404·408·429·5xx)는 0.3·1·3초 뒤 재시도(404는 1회, 최종 404는 10분 기억). 같은 타일 동시 요청은 IGN에 한 번만, IGN 동시 요청은 12개까지.
 - 이용 조건(2026-10-17 확인): 데이터는 Licence Ouverte 2.0(출처 표기 유지), Géoplateforme CGU는 서비스에 지장을 주지 않을 것을 요구한다. 캐시·재배포를 막는 조항은 없다. 공개 배포 시 캐시 디스크 용량을 모니터링할 것.
 - 측정(로컬): 캐시 적중 타일 응답 <1 ms, 첫 화면 idle 0.41–0.67 s(캐시 전 3.2 s, 이전 IGN 직결 0.8–6.1 s).
@@ -434,7 +434,7 @@ IGN은 기존 `/ign/wmts`·`/ign/tms` 경로를, Esri World Imagery·USGS 위성
 WMS의 BBOX는 타일 좌표에서 서버가 계산한다.
 
 캐시는 기존 `-ign-cache` 디렉터리 아래 유지되므로 배포·재시작으로 지워지지 않는다.
-조회한 정상 타일은 디스크에 보관하고 30일 이후 요청 시 갱신하며,
+조회한 정상 타일은 디스크에 보관하고 90일 이후 요청 시 갱신하며,
 갱신 실패 시 기존 타일을 제공한다. 만료는 삭제를 뜻하지 않는다.
 동시 동일 요청은 합치고 외부 요청 동시성은 기존 12개 제한을 공유한다.
 파일시스템 여유 공간이 10 GiB 미만이면 기존 캐시를 삭제하지 않고 새 파일 저장만
@@ -455,3 +455,29 @@ Terraform 기본값도 100으로 맞췄지만 기존 user_data 차이로 EC2 교
 - 기존 `/ign/maps/ribera-terrain/{z}/{x}/{y}` 중계·디스크 캐시를 사용한다. 허용 범위는 두에로 주변 `[-4.6, 41.3, -2.9, 42]`이며 외부 URL이나 임의 지역을 중계하지 않는다. 대량 사전 다운로드는 하지 않는다.
 - 실제 높낮이를 표시하며 기존 지형 과장 배율을 적용한다. [출처 표기](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)는 EU Copernicus EU-DEM·USGS SRTM/GMTED2010·NOAA ETOPO1을 포함한다. 필지별 측량·법적 경계 자료가 아니며 경사 분석·단면도 기능은 활성화하지 않는다.
 - 회귀 검사: `CHROME=… node web/scripts/mobile-ribera-3d.mjs http://127.0.0.1:8090`. 모바일 한국어·영어에서 줌 14/16/18의 실제 고도, 3D/2D 터치 전환, 이동, 산지 전환, 새로고침을 검사한다. 실기기 iOS 검증과 운영 배포는 별도다.
+
+## 새 산지 추가 절차
+
+기존 산지 비교 → 분류/표시 계약 → 기본 지도 → 병렬 상세 수집 → 취합 → 지도 위계 → 캐시/성능 → 실제 흐름 검증 순서와 완료 기준은 [새 산지 체크리스트](docs/new-region-checklist.md)를 따른다. 데이터 수집량과 지도 사용성 완료를 구분한다.
+
+### 바롤로·바르바레스코 포도밭 데이터 범위 (2026-10-22)
+
+사용자 요청으로 두 산지의 일반 포도밭 구역과 Vigna 목록·필지 데이터를 제품에서 제거했다. DOCG·MGA, 생산자 위치·뀌베는 유지한다. `build_italy_vineyards.py`는 키안티 클라시코·에트나만 생성하며, 피에몬테 Vigna 생성기는 제거했다. 이전 조사 문서·원본은 기록용이며 현재 서비스 범위가 아니다. 삭제 건수와 보존 해시는 `docs/piemonte-vineyard-removal-report.json`, 회귀 검사는 `scripts/test_piemonte_vineyard_removal.py`를 참고한다.
+
+### 이탈리아 완료 기준 점검 (2026-10-23)
+
+[산지별 점검·미확보 목록](docs/italy-checklist-audit.md). 일반지도는 `/ign/maps/italy-plan/{z}/{x}/{y}`를 통해 기존 서버 디스크 캐시(90일)를 사용한다. 위성·DEM과 같은 캐시 경로를 재사용하며 전체 지역을 선취득하지 않는다. 바롤로·바르바레스코의 제거한 포도밭 구역은 복구하지 않는다.
+
+### 이탈리아 지리 구분 벡터 타일
+
+MGA/UGA/Contrada는 전체 GeoJSON 대신 화면 범위의 서버 MVT를 사용한다. 원본 출처/상세 콘텐츠는 유지한다. 다음 세 아카이브를 **코드 전환 전에** 생성하고 승인된 데이터 배포에 포함해야 한다. 아카이브가 없으면 해당 지도 소스는 404이며 전체 GeoJSON으로 자동 대체하지 않는다.
+
+```sh
+for name in piemonte-mga italy-geographical-units etna-contrada-reference; do
+  go run ./cmd/pipeline geography -src web/public/data/$name.geojson -out .data/build/geography/$name.pmtiles
+done
+```
+
+줌7–14, 면/원래 외곽선/라벨 분리, 타일 단순화 및 gzip 응답. 빌드는 임시 파일을 완성한 뒤 원자적으로 교체하며 새 서버 프로세스에서 연다. 원본 SHA256을 PMTiles 메타데이터에 기록한다. 에트나 DOC는 별도의 저배율 근사 개요이며 법정 경계가 아니다.
+
+로컬 `?debug&benchmark`에서만 성능 검사 패널이 나타난다. 4개 산지 2D/3D 각3회 렌더 FPS·main-thread JS heap을 측정하고 화면에 JSON을 제공한다. 측정 JSON을 `.tmp/italy-performance-before.json`, `.tmp/italy-performance-after.json`에 저장한 뒤 `python3 scripts/measure_italy_tiles.py`로 로컬 타일 표본을 비교한다. 결과와 한계: `docs/italy-performance-round5.json`. 운영 배포·실기기 성능 보증을 의미하지 않는다.
