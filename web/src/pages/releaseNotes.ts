@@ -1,6 +1,15 @@
 /** Document each release scope, newest first. Text keys live in locales/. */
 export const RELEASES = [
 {
+  "date": "2026-10-22",
+  "evidence": "docs/releases/2026-10-22-mobile-terrain.md",
+  "title": "모바일 지도 최적화와 두에로 3D 지형",
+  "changes": [
+    "모바일에서 지도 렌더링과 3D 지형의 메모리 사용을 줄였습니다. 고해상도 화면에서는 지도 선명도가 일부 낮아질 수 있으며, 모든 기기의 종료 현상이 해결되었다는 뜻은 아닙니다.",
+    "리베라 델 두에로에 실제 고도 기반 3D 지형을 추가했습니다. 확대 상태에서도 3D와 2D를 전환할 수 있습니다. 공개 고도 자료를 사용하며, 확대해도 원본 지형의 정밀도가 높아지지는 않습니다."
+  ]
+},
+{
   "date": "2026-10-21",
   "evidence": "docs/releases/2026-10-21-iberia.md",
   "title": "프리오랏·리베라 델 두에로 지도와 포도밭 탐색",

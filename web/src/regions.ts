@@ -55,7 +55,7 @@ export interface RegionConfig {
   chips: RegionChip[];
   appellationKind: "priorat" | "climat" | "bx" | "rh" | "ava";
   basemapProvider?: "usgs";
-  elevation?: {tiles:string; bounds:BBox; attribution:string; encoding?:"mapbox" | "terrarium"; maxzoom?:number};
+  elevation?: {tiles:string; bounds:BBox; attribution:string; encoding?:"mapbox" | "terrarium"; maxzoom?:number; tileSize?:number};
   appellationLabel?: "AVA" | "와인 마을" | "원산지 5단계";
   parentAVA?: string;
   avaColor?: string;
@@ -91,7 +91,8 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     pointLegendLayers:["ribera-municipal-boundary-outline"],
     pointLegend:{name:"행정 경계·재배 구획",title:"행정 경계·재배 구획",items:[["#d6baff","행정 경계"],["#eee3cd","포도 재배 구획 · SIGPAC 2025"]],note:"행정 경계와 재배 구획은 DO 등급·생산자 소유 경계가 아닙니다."},
     overlays:["domaines"],chips:[],appellationKind:"climat",features:[],
-    terrain:{view3d:false,dem:false,analysis:false,profile:false},
+    elevation:{tiles:"/ign/maps/ribera-terrain/{z}/{x}/{y}",bounds:[-4.6,41.3,-2.9,42],encoding:"terrarium",maxzoom:15,tileSize:256,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
+    terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   priorat: {
     id:"priorat", name:"프리오랏", box:[0.70,41.13,0.93,41.29],

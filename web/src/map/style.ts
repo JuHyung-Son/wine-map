@@ -184,7 +184,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
   const dem = (): SourceSpecification => ({
     type: "raster-dem",
     tiles: [o.config?.elevation ? (o.config.elevation.tiles.startsWith("/") ? o.origin + o.config.elevation.tiles : o.config.elevation.tiles) : `${o.origin}/tiles/terrain/{z}/{x}/{y}.png`],
-    tileSize: 512,
+    tileSize: o.config?.elevation?.tileSize ?? 512,
     minzoom: 5,
     maxzoom: o.config?.elevation?.maxzoom ?? 13,
     encoding: o.config?.elevation?.encoding ?? "terrarium",

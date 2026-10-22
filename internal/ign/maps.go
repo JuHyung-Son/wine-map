@@ -16,14 +16,15 @@ type mapProvider struct {
 }
 
 var mapProviders = map[string]mapProvider{
-	"world":       {"https://services.arcgisonline.com", "/ArcGIS/rest/services/World_Imagery/MapServer/tile", "", "image/jpeg", 19, [4]float64{-180, -90, 180, 90}},
-	"us-imagery":  {"https://basemap.nationalmap.gov", "/arcgis/rest/services/USGSImageryOnly/MapServer/tile", "", "image/jpeg", 16, [4]float64{-126, 24, -66, 50}},
-	"us-topo":     {"https://basemap.nationalmap.gov", "/arcgis/rest/services/USGSTopo/MapServer/tile", "", "image/jpeg", 16, [4]float64{-126, 24, -66, 50}},
-	"es-imagery":  {"https://www.ign.es", "/wms-inspire/pnoa-ma", "OI.OrthoimageCoverage", "image/png", 19, [4]float64{-4.6, 41.3, -2.9, 42}},
-	"es-plan":     {"https://www.ign.es", "/wms-inspire/ign-base", "IGNBaseTodo", "image/png", 19, [4]float64{-4.6, 41.3, -2.9, 42}},
-	"cat-imagery": {"https://geoserveis.icgc.cat", "/servei/catalunya/mapa-base/wms", "orto", "image/png", 18, [4]float64{0.15, 40.4, 3.4, 42.9}},
-	"cat-plan":    {"https://geoserveis.icgc.cat", "/servei/catalunya/mapa-base/wms", "topografic", "image/png", 18, [4]float64{0.15, 40.4, 3.4, 42.9}},
-	"cat-terrain": {"https://geoserveis.icgc.cat", "/servei/catalunya/contextmaps-terreny-5m-rgb/wmts", "", "image/png", 16, [4]float64{0.15, 40.4, 3.4, 42.9}},
+	"ribera-terrain": {"https://s3.amazonaws.com", "/elevation-tiles-prod/terrarium", "", "image/png", 15, [4]float64{-4.6, 41.3, -2.9, 42}},
+	"world":          {"https://services.arcgisonline.com", "/ArcGIS/rest/services/World_Imagery/MapServer/tile", "", "image/jpeg", 19, [4]float64{-180, -90, 180, 90}},
+	"us-imagery":     {"https://basemap.nationalmap.gov", "/arcgis/rest/services/USGSImageryOnly/MapServer/tile", "", "image/jpeg", 16, [4]float64{-126, 24, -66, 50}},
+	"us-topo":        {"https://basemap.nationalmap.gov", "/arcgis/rest/services/USGSTopo/MapServer/tile", "", "image/jpeg", 16, [4]float64{-126, 24, -66, 50}},
+	"es-imagery":     {"https://www.ign.es", "/wms-inspire/pnoa-ma", "OI.OrthoimageCoverage", "image/png", 19, [4]float64{-4.6, 41.3, -2.9, 42}},
+	"es-plan":        {"https://www.ign.es", "/wms-inspire/ign-base", "IGNBaseTodo", "image/png", 19, [4]float64{-4.6, 41.3, -2.9, 42}},
+	"cat-imagery":    {"https://geoserveis.icgc.cat", "/servei/catalunya/mapa-base/wms", "orto", "image/png", 18, [4]float64{0.15, 40.4, 3.4, 42.9}},
+	"cat-plan":       {"https://geoserveis.icgc.cat", "/servei/catalunya/mapa-base/wms", "topografic", "image/png", 18, [4]float64{0.15, 40.4, 3.4, 42.9}},
+	"cat-terrain":    {"https://geoserveis.icgc.cat", "/servei/catalunya/contextmaps-terreny-5m-rgb/wmts", "", "image/png", 16, [4]float64{0.15, 40.4, 3.4, 42.9}},
 }
 
 func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
@@ -49,7 +50,7 @@ func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	path := fmt.Sprintf("%s/%d/%d/%d", provider.path, z, y, x)
-	if id == "cat-terrain" {
+	if id == "cat-terrain" || id == "ribera-terrain" {
 		path = fmt.Sprintf("%s/%d/%d/%d.png", provider.path, z, x, y)
 	}
 	if provider.layer != "" {

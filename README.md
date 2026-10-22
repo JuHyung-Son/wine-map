@@ -448,3 +448,10 @@ Terraform 기본값도 100으로 맞췄지만 기존 user_data 차이로 EC2 교
 검증: `go test -race ./internal/ign`, 웹 Vitest와 build,
 `CHROME=... node web/scripts/map-cache.mjs http://127.0.0.1:8101`.
 브라우저 스크립트는 web 디렉터리에서 실행한다.
+
+## 리베라 델 두에로 3D 지형 (로컬 구현)
+
+- `REGIONS.ribera.elevation`에 [Mapzen Terrain Tiles / AWS Open Data](https://registry.opendata.aws/terrain-tiles/)를 연결했다(출처 확인: 2026-10-22). [Terrarium 인코딩](https://github.com/tilezen/joerd/blob/master/docs/formats.md)의 256px PNG, 최대 줌 15를 사용하며 더 확대하면 기존 고도 타일을 확대 표시한다. 확대가 원본 지형의 정밀도를 높이지는 않는다.
+- 기존 `/ign/maps/ribera-terrain/{z}/{x}/{y}` 중계·디스크 캐시를 사용한다. 허용 범위는 두에로 주변 `[-4.6, 41.3, -2.9, 42]`이며 외부 URL이나 임의 지역을 중계하지 않는다. 대량 사전 다운로드는 하지 않는다.
+- 실제 높낮이를 표시하며 기존 지형 과장 배율을 적용한다. [출처 표기](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)는 EU Copernicus EU-DEM·USGS SRTM/GMTED2010·NOAA ETOPO1을 포함한다. 필지별 측량·법적 경계 자료가 아니며 경사 분석·단면도 기능은 활성화하지 않는다.
+- 회귀 검사: `CHROME=… node web/scripts/mobile-ribera-3d.mjs http://127.0.0.1:8090`. 모바일 한국어·영어에서 줌 14/16/18의 실제 고도, 3D/2D 터치 전환, 이동, 산지 전환, 새로고침을 검사한다. 실기기 iOS 검증과 운영 배포는 별도다.

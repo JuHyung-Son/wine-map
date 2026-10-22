@@ -67,11 +67,28 @@ func TestExternalMapsRejectInvalid(t *testing.T) {
 	})}
 	mux := http.NewServeMux()
 	p.Routes(mux)
-	for _, path := range []string{"unknown/0/0/0", "world/20/0/0", "world/1/2/0", "world/1/0/-1", "world/x/0/0", "cat-terrain/17/0/0", "cat-plan/10/0/0", "us-imagery/10/0/0"} {
+	for _, path := range []string{"ribera-terrain/16/0/0", "ribera-terrain/10/0/0", "unknown/0/0/0", "world/20/0/0", "world/1/2/0", "world/1/0/-1", "world/x/0/0", "cat-terrain/17/0/0", "cat-plan/10/0/0", "us-imagery/10/0/0"} {
 		w := httptest.NewRecorder()
 		mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/"+path, nil))
 		if w.Code != 404 {
 			t.Fatalf("%s: %d", path, w.Code)
 		}
+	}
+}
+
+func TestRiberaTerrainXYZ(t *testing.T) {
+	p := New(t.TempDir())
+	p.Client = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		if r.URL.String() != "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/501/381.png" {
+			t.Fatalf("wrong XYZ order: %s", r.URL)
+		}
+		return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"image/png"}}, Body: io.NopCloser(strings.NewReader("tile"))}, nil
+	})}
+	mux := http.NewServeMux()
+	p.Routes(mux)
+	w := httptest.NewRecorder()
+	mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/ribera-terrain/10/501/381", nil))
+	if w.Code != 200 {
+		t.Fatalf("status %d", w.Code)
 	}
 }
