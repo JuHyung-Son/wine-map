@@ -54,3 +54,19 @@ it('shows Burgundy default solid boundaries only from the 1 km overview scale',(
   expect(style.layers.find(l=>l.id==='aoc-fill')?.minzoom).toBeUndefined();
  }
 });
+
+
+it('keeps all terrain drapes below labels and markers across regions and backgrounds',()=>{
+ const draped=new Set(['background','fill','line','raster','hillshade','color-relief']);
+ for(const config of Object.values(REGIONS))for(const base of ['satellite','plan'] as const){
+  const o:Overlays={config,origin:'',selected:null,terrain:true,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};
+  const style=compose({version:8,sources:{},layers:[]},base,o);
+  const firstLabel=style.layers.findIndex(l=>!draped.has(l.type));
+  expect(firstLabel).toBeGreaterThan(0);
+  expect(style.layers.slice(firstLabel).every(l=>!draped.has(l.type))).toBe(true);
+  const ids=style.layers.map(l=>l.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  expect(ids.indexOf('aoc-fill')).toBeLessThan(ids.indexOf('aoc-selected'));
+  expect(ids.indexOf('priorat-classified-fill')).toBeLessThan(ids.indexOf('priorat-classified-pick'));
+ }
+});

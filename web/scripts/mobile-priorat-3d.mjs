@@ -28,6 +28,8 @@ try{
    return {zoom:m.getZoom(),pitch:m.getPitch(),canvas:[c.width,c.height],pixelRatio:m.getPixelRatio(),antialias:gl?.getContextAttributes()?.antialias,lost:window.__lost};
   });
   console.log(JSON.stringify(state));
+  const stacks=await page.evaluate(()=>window.__map.painter.renderToTexture._stacks.length);
+  assert.equal(stacks,1,'terrain drapes must use one texture stack');
   assert.ok(Number.isFinite(state.zoom) && state.zoom <= 18);
   assert.ok(state.pitch >= 50);
   if(process.argv.includes('--budget')){assert.equal(state.pixelRatio,2);assert.equal(state.antialias,false);assert.ok(state.canvas[0]<=780&&state.canvas[1]<=1688);}

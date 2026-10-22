@@ -19,6 +19,9 @@ import { IGN_RELAY, viaRetry } from "./retry";
 
 export type Basemap = "satellite" | "plan";
 
+// Keep draped layers contiguous: each label interruption allocates another terrain texture per tile.
+const DRAPED_LAYER_TYPES = new Set(["background", "fill", "line", "raster", "hillshade", "color-relief"]);
+
 const IGN = "https://data.geopf.fr";
 export const GLYPHS = `${IGN}/annexes/ressources/vectorTiles/fonts/{fontstack}/{range}.pbf`;
 /** Plan IGN style, through our caching relay (internal/ign). */
@@ -652,7 +655,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
       ...prioratLayers(o.layers.grades,o.pick.priorat ?? [],base).filter(l=>l.id.startsWith("priorat-classified")),
       ...extraLabelLayers(base === "satellite", o.layers).filter(l=>l.id.startsWith("domaine-")),
       ...profileLayers(),
-    ],
+    ].sort((a, b) => Number(!DRAPED_LAYER_TYPES.has(a.type)) - Number(!DRAPED_LAYER_TYPES.has(b.type))),
     sky: sky(base),
     terrain: o.terrain ? { source: "terrain", exaggeration: TERRAIN_EXAGGERATION } : undefined,
   };
