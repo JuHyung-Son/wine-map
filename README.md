@@ -166,9 +166,11 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
   python3 scripts/fetch_rhone_sources.py dem  # 7zz 필요, 수 GB 다운로드·압축 해제
   go run ./cmd/pipeline dem
   go run ./cmd/pipeline extras -only geology,hydro,rhone,rhone-lieuxdits,terrain
+  uv run scripts/build_rhone_outlines.py  # 론 선택 강조용 표시 요약선
   ```
   `dem` 변환은 도 경계의 NoData를 병합하므로 **기존 D021·D071·D089 ASC도 같은 입력 디렉터리에 유지**한다. `terrain`은 두 산지 인덱스의 범위를 합쳐 `terrain.pmtiles`를 다시 만든다. 부르고뉴 `build`를 다시 실행했다면 위 `extras ... terrain`을 마지막에 실행한다. 기대한 INAO 명칭·경계나 고도 표본이 사라지면 빌드를 실패시킨다.
 - 52개 항목은 INAO 필지 경계로 표시한다. **Visan·Duché d’Uzès는 이 공개본에 필지 경계가 없어** 검색·목록·상세 정보만 제공한다. 임의 중심점·0 면적·추정 도형을 만들지 않는다. 법적 경계나 실제 식재·소유 면적을 뜻하지 않는다.
+- **표시용 통합 외곽선(2026-10-23)**: 원래 INAO 필지 면과 상세 경계는 그대로 두고, 선택 강조에만 아펠라시옹별 concave hull 외곽선만 사용한다. `uv run scripts/build_rhone_outlines.py`가 같은 원본의 `id_denom`으로 묶고, Lambert-93에서 5 m 입력 단순화·concave hull ratio 0.12·내부 구멍 제거 후 `rhone.json.outlines`를 만든다. 모든 선은 `approx:true`, `meaning:display-summary`, 출처 URL·방법을 가지며, 실제 인정·식재·소유 경계로 사용하면 안 된다. 경계 없는 두 항목에는 선을 만들지 않는다. `extras ... rhone` 재생성 뒤 이 스크립트를 반드시 실행하고, 새 데이터 → 코드 순서로 배포한다(각각 별도 승인 필요).
 - API: `/api/rhone`(AOC 목록·리외디), `/api/rhone/{id}`(지질 상세), `/tiles/rhone/{z}/{x}/{y}.mvt`, `/tiles/rhone-lieuxdits/{z}/{x}/{y}.mvt`. 장소 참조 `rh:<id>`는 기존 생산자·뀌베 연결 형식을 그대로 사용한다. 공식 출처가 확인된 생산자 26곳·뀌베 336종을 등록했다(2026-10-18, 북부·남부·디우아·코스티에르 포함, 공식 카탈로그가 없는 곳은 수입사 자료를 `secondary`로 표시). 전체 생산자·와인 목록은 아니며, 과거 생산만 확인된 뀌베는 넣지 않았다. 셀러 위치는 공식 주소와 BAN 번지 일치가 확인된 14곳만 표시한다.
 - UI: 기존 산지 전환·검색·상세 패널에 통합. AOC 목록에서 경계 없는 항목도 선택할 수 있다. 분류별 색상은 부르고뉴 등급과 별개이며 ‘기타 AOC’는 하위 등급이 아니다.
 - 지형: IGN RGE ALTI 5 m(D007·026·030·042·069·084), 고도·평균 경사·향, 3D, 경사/향 레이어, 직접 그리는 단면도를 제공한다. 단면의 론 AOC 분류는 부르고뉴 등급과 별개다. 기존 보르도 평면 기울임과 부르고뉴 3D는 유지한다.

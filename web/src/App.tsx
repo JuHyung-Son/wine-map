@@ -330,6 +330,14 @@ export function App() {
   const near = useMemo(() => (selected ? neighbours(selected, byId.values()) : []), [selected, byId]);
   const compared = compareIds.map((id) => byId.get(id)).filter((e): e is Entry => !!e);
 
+  const mapPick = useMemo(() => {
+    if(feat?.kind==="commune")return {...pickHL,communes:[feat.id]};
+    if(feat?.kind!=="producer" && feat?.kind!=="chateau")return pickHL;
+    const producer=feat.kind==="producer"?producers.find(p=>p.id===feat.id):bx?.chateaux.find(p=>p.id===feat.id);
+    return {...pickHL,producer:feat.id,point:{type:"FeatureCollection" as const,features:producer?.lonlat?[{
+      type:"Feature" as const,properties:{name:producer.name},geometry:{type:"Point" as const,coordinates:producer.lonlat},
+    }]:[]}};
+  },[pickHL,feat,producers,bx]);
   const featPanel = !selected && !!feat;
   const selectedRhone = feat?.kind === "rh" ? rhPlaces.find(e => e.id === feat.id) : undefined;
   const selectedParcel = feat?.kind === "parcel" ? cp.data?.features.find(f => f.properties.id === feat.id) : undefined;
@@ -836,11 +844,12 @@ export function App() {
         entries={byId}
         regions={regions}
         champagne={cpMap}
+        rhoneOutlines={rh?.outlines}
         onViewport={cp.setViewport}
         onLegend={updateLegend}
         analysis={analysis}
         compare={compareIds}
-        pick={pickHL}
+        pick={mapPick}
         layers={activeLayers}
         chateaux={chateauFC}
         domaines={domaineFC}

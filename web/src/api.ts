@@ -378,7 +378,7 @@ export interface RhoneEntry {
  bbox?: [number,number,number,number]; center?: [number,number]; area_ha?: number; vineyard?: number;
  terrain?: {elev_min:number; elev_mean:number; elev_max:number; slope_mean:number; aspect:number; aspect_label:string; samples:number};
 }
-export interface RhoneIndex { source: string; built: string; entries: RhoneEntry[]; lieuxdits?: RhoneEntry[] }
+export interface RhoneIndex { outlines?: import("geojson").FeatureCollection; source: string; built: string; entries: RhoneEntry[]; lieuxdits?: RhoneEntry[] }
 
 export interface AVA { broad: boolean; terrain?: {elev_min:number; elev_max:number; elev_mean:number; samples:number}; id: string; name: string; region: "napa" | "willamette" | "sonoma"; regions?: string[]; cfr: string; source_url: string; within: string[]; overlaps: string[]; area_ha: number; bbox: [number,number,number,number] }
 export interface AVAIndex {

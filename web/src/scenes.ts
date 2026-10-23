@@ -21,6 +21,8 @@ export function readScene(search: string): Scene | null {
     if (!raw || raw.length > 3000) return null;
     const s = JSON.parse(raw), camera = readCamera(q.get('view')), lang = q.get('lang');
     if (!s || s.v !== 1 || !Object.hasOwn(REGIONS,s.region) || !camera || !['ko','en'].includes(lang ?? '') || !['satellite','plan'].includes(s.basemap) || !['none','slope','aspect'].includes(s.analysis)) return null;
+    // Preserve existing saved scenes when adding the vineyard layer control.
+    if(s.layers && !Object.hasOwn(s.layers,'vineyards'))s.layers.vineyards=DEFAULT_LAYERS.vineyards;
     if (!s.layers || Object.entries(DEFAULT_LAYERS).some(([k,v]) => typeof s.layers[k] !== typeof v) || !Number.isFinite(s.layers.soilOpacity) || s.layers.soilOpacity < 0 || s.layers.soilOpacity > 1) return null;
     if (q.has('terrain') && q.get('terrain') !== '1') return null;
     const item = readShare(search)?.item;

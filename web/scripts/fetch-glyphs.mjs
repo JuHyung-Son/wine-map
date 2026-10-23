@@ -8,8 +8,8 @@ import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 const SRC = "https://data.geopf.fr/annexes/ressources/vectorTiles/fonts";
 const STACKS = ["Source Sans Pro Regular", "Source Sans Pro Italic", "Source Sans Pro Bold", "Source Sans Pro Semibold", "Source Sans Pro"];
 // Latin, Latin-1, Latin Extended A/B, IPA/spacing, Greek, Latin Extended
-// Additional, general punctuation and currency/letterlike symbols.
-const RANGES = [0, 256, 512, 768, 7680, 7936, 8192, 8448];
+// Additional, general punctuation, currency/letterlike and mathematical symbols (≈).
+const RANGES = [0, 256, 512, 768, 7680, 7936, 8192, 8448, 8704];
 
 let kept = 0;
 for (const stack of STACKS) {

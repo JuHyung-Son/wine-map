@@ -490,3 +490,24 @@ func (s *Server) searchVineyards(nq, fq string) []Result {
 	}
 	return out
 }
+
+// Selected fields bypass viewport and minimum-display-zoom filtering.
+func (s *Server) handleSelectedVineyard(w http.ResponseWriter, r *http.Request) {
+	if s.vineyards == nil {
+		http.NotFound(w, r)
+		return
+	}
+	id := r.PathValue("id")
+	fc := geojson.NewFeatureCollection()
+	fc.ExtraMembers = geojson.Properties{"sources": s.vineyards.provenance}
+	for _, f := range s.vineyards.features {
+		if f.Properties["id"] == id || f.Properties["catalog_id"] == id {
+			fc.Append(f)
+		}
+	}
+	if len(fc.Features) == 0 && s.vineyards.entries[id] == nil {
+		http.NotFound(w, r)
+		return
+	}
+	writeJSON(w, r, fc)
+}

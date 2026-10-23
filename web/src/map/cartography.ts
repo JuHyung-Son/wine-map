@@ -12,6 +12,6 @@ export const CARTOGRAPHY = {
   ink: '#514638',
   text: '#fff5e5',
   halo: '#283029',
-  selectedWidth: 2.5,
+  selectedWidth: 3.5,
   hoverWidth: 1.6,
 };

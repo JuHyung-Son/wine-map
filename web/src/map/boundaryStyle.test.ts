@@ -8,6 +8,8 @@ it('keeps fine AOC boundaries visible with the same opacity and their own hues',
   const layers=areaLayers(sat,DEFAULT_LAYERS);
   const rh=layers.find(l=>l.id==='rh-outline')!;
   const bx=layers.find(l=>l.id==='bx-outline')!;
+  expect(rh.minzoom).toBeUndefined();
+  expect(layers.find(l=>l.id==='rh-outer-outline')).toBeUndefined();
   expect(rh.paint).toMatchObject({'line-opacity':.85,'line-width':['interpolate',['linear'],['zoom'],7,.45,11,1,14,1.25]});
   expect(bx.paint).toMatchObject({'line-opacity':['interpolate',['linear'],['zoom'],8,.65,11,.85,13,.95]});
   expect(JSON.stringify(rh.paint)).toContain('"c"');

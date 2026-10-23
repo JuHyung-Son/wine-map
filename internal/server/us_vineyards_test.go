@@ -631,3 +631,36 @@ func TestRemovedPiemonteVineyardsAreNotLoaded(t *testing.T) {
 		t.Fatal("Piemonte vineyard viewport is not empty")
 	}
 }
+
+func TestSelectedVineyardGeometry(t *testing.T) {
+	polygon := geojson.NewFeature(orb.Polygon{{{1, 1}, {2, 1}, {2, 2}, {1, 1}}})
+	polygon.Properties = geojson.Properties{"id": "parcel-1", "catalog_id": "vineyard-1", "min_display_zoom": 16}
+	point := geojson.NewFeature(orb.Point{1.5, 1.5})
+	point.Properties = geojson.Properties{"id": "vineyard-1", "location_kind": "point"}
+	other := geojson.NewFeature(orb.Point{3, 3})
+	other.Properties = geojson.Properties{"id": "other"}
+	s := &Server{vineyards: &vineyardData{features: []*geojson.Feature{polygon, point, other}, entries: map[string][]byte{"unlocated": gz([]byte("{}"))}}}
+	for _, tc := range []struct {
+		id            string
+		count, status int
+	}{
+		{"vineyard-1", 2, 200}, {"parcel-1", 1, 200}, {"missing", 0, 404}, {"unlocated", 0, 200},
+	} {
+		r := httptest.NewRequest("GET", "/api/us-vineyard/"+tc.id+"/geometry", nil)
+		r.SetPathValue("id", tc.id)
+		w := httptest.NewRecorder()
+		s.handleSelectedVineyard(w, r)
+		if w.Code != tc.status {
+			t.Fatalf("%s: status %d", tc.id, w.Code)
+		}
+		if tc.status == 200 {
+			var got geojson.FeatureCollection
+			if err := json.Unmarshal(w.Body.Bytes(), &got); err != nil {
+				t.Fatal(err)
+			}
+			if len(got.Features) != tc.count {
+				t.Fatalf("%s: got %d features", tc.id, len(got.Features))
+			}
+		}
+	}
+}

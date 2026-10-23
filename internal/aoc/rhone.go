@@ -4,6 +4,7 @@ import (
 	"embed"
 	"encoding/json"
 	"fmt"
+	"github.com/paulmach/orb/geojson"
 	"sort"
 )
 
@@ -31,10 +32,11 @@ type RhoneEntry struct {
 }
 
 type RhoneIndex struct {
-	Source    string       `json:"source"`
-	Built     string       `json:"built"`
-	Entries   []RhoneEntry `json:"entries"`
-	LieuxDits []RhoneEntry `json:"lieuxdits,omitempty"`
+	Outlines  *geojson.FeatureCollection `json:"outlines,omitempty"`
+	Source    string                     `json:"source"`
+	Built     string                     `json:"built"`
+	Entries   []RhoneEntry               `json:"entries"`
+	LieuxDits []RhoneEntry               `json:"lieuxdits,omitempty"`
 }
 
 func RhoneCatalog() []RhoneEntry {

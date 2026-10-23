@@ -30,6 +30,7 @@ export function RhonePanel({ e, parent, places, onPick, onZoom, wines, ...shell 
   <section className="place-sec"><h3>{translate(lieu ? "지적도 구역" : "AOC 구역")}</h3>
    {e.bbox ? <dl className="facts"><dt>{translate("면적")}</dt><dd>{e.area_ha?.toLocaleString(locale,{maximumFractionDigits:1})} ha · {translate(lieu ? "지적도" : "INAO 지정 구역")}</dd><dt>{translate("코뮌")}</dt><dd>{e.communes.length > 8 ? translate(`${e.communes.length}개 코뮌`) : e.communes.join(", ")}</dd></dl> : <p>{translate("공개 INAO 데이터에 필지 경계가 제공되지 않았습니다. 경계를 임의로 그리지 않습니다.")}</p>}
    {parent && <p>{translate("주요 중첩 AOC: ")}<button className="action" onClick={() => onPick(parent.id)}>{parent.name}</button></p>}
+   {!lieu && e.bbox && <p className="note">{translate("선택한 노란 외곽선은 분리된 인정 필지를 감싼 표시용 요약선입니다. 실제 인정 경계·식재·소유 경계가 아닙니다.")}</p>}
    <p className="note">{translate(lieu ? `지적도 지명이며 별도 등급이나 생산자 소유지가 아닙니다. 구역의 약 ${Math.round((e.vineyard ?? 0)*100)}%가 AOC 지정 구역과 겹칩니다(10 m 격자 추정).` : "생산 허용 구역이며 실제 식재 면적이나 생산자 소유 경계가 아닙니다. ‘기타 론 계곡 AOC’는 낮은 등급을 뜻하지 않습니다.")}</p>
   </section>
   {t && <section className="place-sec"><h3>{translate("지형")}</h3><dl className="facts">

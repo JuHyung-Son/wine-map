@@ -1,3 +1,6 @@
+import {bindParcelScale} from "./parcelScale";
+import {bindProducerScale} from "./producerScale";
+import {bindSelection,type SelectionGeometry} from "./selection";
 import {bindVineyardViewport} from "./vineyardViewport";
 import {specificAVAs} from "./avaSelection";
 import {readVisibleLegend, type VisibleLegend} from "./legend";
@@ -14,7 +17,7 @@ import type { FeatureCollection } from "geojson";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import type { Entry } from "../api";
 import {
-  compose,
+  compose, EMPTY_FC,
   overlaySources,
   HANGUL_FONTS,
   MAX_BOUNDS, usgsStyle,
@@ -28,7 +31,7 @@ import {
   type Overlays,
   type Pick,
 } from "./style";
-import { applyToggles, syncBuildings, type LayerToggles } from "./extraLayers";
+import { applyToggles, syncBuildings, extraLabelLayers, type LayerToggles } from "./extraLayers";
 import { registerRetryProtocol } from "./retry";
 
 export interface FocusRequest {
@@ -56,6 +59,7 @@ interface Props {
   initialTerrain?: boolean;
   onReady: (map: MLMap | null) => void;
   champagne?: ChampagneMapData;
+  rhoneOutlines?: FeatureCollection;
   onViewport?: (view: ParcelViewport) => void;
   onLegend?: (legend:VisibleLegend) => void;
   basemap: Basemap;
@@ -170,7 +174,7 @@ const VIEW_3D = { pitch: 60, bearing: -78 };
 const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
 /** Move a boolean feature-state flag on the climat polygons from one id to another. */
-function setFillState(map: maplibregl.Map, key: "hover" | "selected", from: string | null, to: string | null) {
+function setFillState(map: maplibregl.Map, key: "hover", from: string | null, to: string | null) {
   if (from === to || !map.getSource("climats")) return;
   if (from) map.setFeatureState({ source: "climats", sourceLayer: "aoc", id: from }, { [key]: false });
   if (to) map.setFeatureState({ source: "climats", sourceLayer: "aoc", id: to }, { [key]: true });
@@ -181,8 +185,8 @@ export function MapView(props: Props) {
   const { basemap, terrain, selected, focus, analysis, compare, profile, drawing, regions } = props;
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
+  const selectionGeometry=useRef<SelectionGeometry>({area:EMPTY_FC,line:EMPTY_FC});
   const resetHover = useRef(() => {});
-  const selFill = useRef<string | null>(null);
   const state = useRef(props);
   state.current = props;
   const terrainCtl = useRef<TerrainControl | null>(null);
@@ -190,11 +194,14 @@ export function MapView(props: Props) {
   const avaCoverage = useRef<FeatureCollection | null>(null);
   const [avaFillError, setAVAFillError] = useState(false);
   const [vineyardError,setVineyardError] = useState(false);
+  const [selectionError,setSelectionError] = useState(false);
   const [canopyStatus, setCanopyStatus] = useState<"loading" | "ready" | "error">("loading");
 
   const overlays = (): Overlays => ({
     origin: location.origin,
+    selectionGeometry:selectionGeometry.current,
     champagne: state.current.champagne,
+    rhoneOutlines: state.current.rhoneOutlines,
     config: state.current.config,
     selected: state.current.selected,
     terrain: state.current.terrain,
@@ -513,12 +520,6 @@ export function MapView(props: Props) {
       appliedBase.current = key;
       appliedReload.current = props.sceneReload;
       state.current.onStyleBusy?.(false);
-      // a rebuilt source drops feature-state: put the selection fill back
-      const map = mapRef.current;
-      map.once("idle", () => {
-        setFillState(map, "selected", null, state.current.selected);
-        selFill.current = state.current.selected;
-      });
     }).catch((error: unknown) => {
       if(cancelled)return;
       appliedBase.current="";
@@ -594,8 +595,18 @@ export function MapView(props: Props) {
 
   useEffect(()=>{
     const map=mapRef.current;
-    if(map)return bindVineyardViewport(map,props.layers.grades,setVineyardError);
+    if(map)return bindProducerScale(map,props.layers.domaines);
+  },[props.layers.domaines]);
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(map)return bindParcelScale(map,props.layers.grades);
   },[props.layers.grades]);
+
+
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(map)return bindVineyardViewport(map,props.layers.vineyards,setVineyardError);
+  },[props.layers.vineyards]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -727,19 +738,36 @@ export function MapView(props: Props) {
     if (!map) return;
     whenReady(map, () => {
       const p = state.current.pick;
+      for(const layer of extraLabelLayers(state.current.basemap==="satellite",state.current.layers,!!p.producer)) {
+        if(["domaine-dot","domaine-label","chateau-dot","chateau-label"].includes(layer.id) && map.getLayer(layer.id))
+          map.setFilter(layer.id,("filter" in layer ? layer.filter : null) ?? null);
+      }
       for(const id of ["priorat-pick","priorat-paratge-pick","priorat-classified-pick"]) if(map.getLayer(id)) map.setFilter(id,idsFilter(p.priorat ?? []));
       if (map.getLayer("cp-pick")) map.setFilter("cp-pick", idsFilter(p.champagne ?? []));
-      for (const id of ["ld-pick", "ld-pick-fill"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.lieuxdits));
+      if (map.getLayer("ld-pick")) map.setFilter("ld-pick",idsFilter(p.lieuxdits));
       for (const id of ["rh-pick", "rh-ld-pick"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.rhone));
       if (map.getLayer("vineyard-point-pick")) map.setFilter("vineyard-point-pick",["all",["==",["get","location_kind"],"point"],vineyardPickFilter(p.vineyard ?? [])]);
       if (map.getLayer("vineyard-pick")) map.setFilter("vineyard-pick",["all",["!=",["geometry-type"],"Point"],vineyardPickFilter(p.vineyard ?? [])]);
-      for (const id of ["ava-pick", "ava-selected-fill", "ava-selected-label"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.ava));
+      for (const id of ["ava-pick", "ava-selected-label"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.ava));
       for (const layer of map.getStyle().layers) if(layer.id.endsWith("-geography-pick")) map.setFilter(layer.id,idsFilter(p.geography ?? []));
       if (map.getLayer("bx-pick")) map.setFilter("bx-pick", idsFilter(p.bordeaux));
       if (map.getLayer("climat-pick")) map.setFilter("climat-pick", idsFilter(p.climats));
       (map.getSource("pick") as maplibregl.GeoJSONSource | undefined)?.setData(p.point);
     });
   }, [props.pick]);
+
+  useEffect(() => {
+    const map=mapRef.current;
+    if(map)return bindSelection(map,selected,props.pick,setSelectionError,data=>{selectionGeometry.current=data;});
+  },[selected,props.pick]);
+
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(!map)return;
+    const apply=()=>(map.getSource("rhone-outlines") as maplibregl.GeoJSONSource|undefined)?.setData(state.current.rhoneOutlines??EMPTY_FC);
+    apply();map.on("style.load",apply);
+    return ()=>{map.off("style.load",apply);};
+  },[props.rhoneOutlines]);
 
   // Profile line and marker.
   useEffect(() => {
@@ -764,8 +792,6 @@ export function MapView(props: Props) {
       if (!map.getLayer("aoc-selected")) return;
       const f: maplibregl.FilterSpecification = ["==", ["get", "id"], state.current.selected ?? NO_SELECTION];
       for (const id of ["aoc-selected", "aoc-selected-glow"]) map.setFilter(id, f);
-      setFillState(map, "selected", selFill.current, state.current.selected);
-      selFill.current = state.current.selected;
     };
     if (map.isStyleLoaded()) apply();
     else map.once("idle", apply);
@@ -798,6 +824,7 @@ export function MapView(props: Props) {
   return <>
     <div ref={container} className="map" role="application" aria-label={translate("부르고뉴 클리마 지도")} />
     <a className="map-source-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+    {selectionError && <div className="canopy-error" role="alert">{translate("데이터를 불러오지 못했습니다.")}</div>}
     {vineyardError && <div className="canopy-error" role="alert">{translate("밭 데이터를 불러오지 못했습니다. 지도를 이동하거나 새로고침해 주세요.")}</div>}
     {props.config.basemapProvider === "usgs" && avaFillError && <div className="canopy-error" role="alert">{translate("지역 색상을 불러오지 못했습니다. 새로고침해 주세요.")}</div>}
     {props.canopy && terrain && analysis === "none" && canopyStatus === "error" &&

@@ -1,3 +1,5 @@
+import {applyParcelVisibility} from "./parcelScale";
+import {applyProducerVisibility} from "./producerScale";
 import { BURGUNDY_PALETTE } from "./cartography";
 import { RHONE_CATEGORIES } from "../rhone";
 import type { FeatureCollection } from "geojson";
@@ -7,6 +9,7 @@ import type { ExpressionSpecification, LayerSpecification, Map as MLMap, SourceS
 /** Layers the user switches in the layer card. */
 export interface LayerToggles {
   grades: boolean;
+  vineyards: boolean;
   lieuxdits: boolean;
   soil: boolean;
   soilOpacity: number;
@@ -15,7 +18,7 @@ export interface LayerToggles {
   domaines: boolean;
 }
 
-export const DEFAULT_LAYERS: LayerToggles = { grades: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, domaines: true };
+export const DEFAULT_LAYERS: LayerToggles = { grades: true, vineyards: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, domaines: true };
 
 export const DOMAINE_DOT = "#2f5d8a";
 
@@ -283,7 +286,7 @@ export function buildingLayers(sat: boolean): LayerSpecification[] {
 }
 
 /** Labels: lieux-dits, rivers, Bordeaux appellations and châteaux. */
-export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecification[] {
+export function extraLabelLayers(sat: boolean, l: LayerToggles, isolated = false): LayerSpecification[] {
   const halo = sat ? "rgba(18,14,12,0.88)" : "rgba(255,252,245,0.96)";
   return [
     {
@@ -374,6 +377,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
     },
     {
       id: "chateau-dot",
+      filter: isolated ? ["==",["get","id"],"__none__"] : ["has","id"],
       type: "circle",
       source: "chateaux",
       paint: {
@@ -386,9 +390,9 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
     },
     {
       id: "chateau-label",
+      filter: isolated ? ["==",["get","id"],"__none__"] : ["has","id"],
       type: "symbol",
       source: "chateaux",
-      minzoom: 11,
       layout: {
         "text-field": ["get", "short"],
         "text-font": ["literal", ["Source Sans Pro Semibold"]],
@@ -403,7 +407,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
     {
       // Cellars keep existing styling; dense regional catalogs use smaller markers.
       id: "domaine-dot",
-      filter: [">=", ["zoom"], ["coalesce", ["get", "min_display_zoom"], 0]],
+      filter: isolated ? ["==",["get","id"],"__none__"] : [">=", ["zoom"], ["coalesce", ["get", "min_display_zoom"], 0]],
       type: "circle",
       source: "domaines",
       layout: { visibility: vis(l.domaines) },
@@ -417,10 +421,9 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
     },
     {
       id: "domaine-label",
-      filter: [">=", ["zoom"], ["+", ["coalesce", ["get", "min_display_zoom"], 0], 1]],
+      filter: isolated ? ["==",["get","id"],"__none__"] : [">=", ["zoom"], ["+", ["coalesce", ["get", "min_display_zoom"], 0], 1]],
       type: "symbol",
       source: "domaines",
-      minzoom: 11.5,
       layout: {
         visibility: vis(l.domaines),
         "text-field": ["get", "short"],
@@ -441,11 +444,13 @@ export function applyToggles(map: MLMap, l: LayerToggles) {
   for (const layer of map.getStyle().layers) {
     if (/-(?:boundary|geography)-(fill|outline|label|hit|casing|pick|hover)$/.test(layer.id)) set(layer.id, l.grades);
   }
-  for (const id of ["priorat-classified-fill", "priorat-classified-outline", "priorat-classified-warning", "priorat-classified-label", "priorat-classified-pick", "priorat-limits", "priorat-exclusion", "priorat-paratge-fill", "priorat-paratge-outline", "priorat-paratge-label", "priorat-paratge-pick", "priorat-fill", "priorat-outline-casing", "priorat-outline", "priorat-label", "priorat-pick", "vineyard-fill", "vineyard-line", "vineyard-dot", "vineyard-label", "vineyard-pick", "vineyard-point-pick", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-region-fill", "ava-selected-label", "ava-selected-fill", "ava-pick", "ava-hover", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
+  for (const id of ["priorat-classified-fill", "priorat-classified-outline", "priorat-classified-warning", "priorat-classified-label", "priorat-classified-pick", "priorat-limits", "priorat-exclusion", "priorat-paratge-fill", "priorat-paratge-outline", "priorat-paratge-label", "priorat-paratge-pick", "priorat-fill", "priorat-outline-casing", "priorat-outline", "priorat-label", "priorat-pick", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-region-fill", "ava-selected-label", "ava-pick", "ava-hover", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
+  for(const id of ["vineyard-fill","vineyard-line","vineyard-dot","vineyard-label"])set(id,l.vineyards);
   for (const id of ["ld-hit", "ld-line", "ld-label", "rh-ld-hit", "rh-ld-line", "rh-ld-label"]) set(id, l.lieuxdits);
   for (const id of ["geol-fill", "geol-line"]) set(id, l.soil);
   for (const id of ["water-fill", "river-line", "river-label"]) set(id, l.hydro);
-  for (const id of ["domaine-dot", "domaine-label"]) set(id, l.domaines);
+  applyProducerVisibility(map,l.domaines);
+  applyParcelVisibility(map,l.grades);
   if (map.getLayer("geol-fill")) map.setPaintProperty("geol-fill", "fill-opacity", l.soilOpacity);
   syncBuildings(map);
 }

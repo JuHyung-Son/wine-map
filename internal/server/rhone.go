@@ -3,9 +3,11 @@ package server
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/paulmach/orb"
 	"net/http"
 	"path/filepath"
 	"strings"
+
 	"winemap/internal/aoc"
 )
 
@@ -17,6 +19,9 @@ func (s *Server) loadRhone(dir string) error {
 	}
 	if s.ext.vectors["rhone"] == nil {
 		return fmt.Errorf("rhone.json requires rhone.pmtiles")
+	}
+	if err := validateRhoneOutlines(&data); err != nil {
+		return err
 	}
 	s.ext.rhByID = map[string]*aoc.RhoneEntry{}
 	for i := range data.Entries {
@@ -90,4 +95,35 @@ func (s *Server) handleRhoneDetail(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Cache-Control", "public, max-age=300")
 	writeJSON(w, r, map[string]interface{}{"entry": e, "geol": geol})
+}
+
+// Reject incomplete data migrations rather than silently dropping Rhône selection boundaries.
+func validateRhoneOutlines(data *aoc.RhoneIndex) error {
+	if data.Outlines == nil {
+		return fmt.Errorf("missing Rhône display outlines: run uv run scripts/build_rhone_outlines.py after rebuilding rhone.json")
+	}
+	expected := map[string]bool{}
+	for _, entry := range data.Entries {
+		if entry.BBox != nil {
+			expected[entry.ID] = true
+		}
+	}
+	seen := map[string]bool{}
+	for _, feature := range data.Outlines.Features {
+		if feature == nil {
+			return fmt.Errorf("missing Rhône display outline")
+		}
+		id, _ := feature.Properties["id"].(string)
+		line, ok := feature.Geometry.(orb.LineString)
+		url, _ := feature.Properties["source_url"].(string)
+		if !expected[id] || seen[id] || !ok || len(line) < 4 || line[0] != line[len(line)-1] ||
+			feature.Properties["approx"] != true || feature.Properties["meaning"] != "display-summary" || url == "" {
+			return fmt.Errorf("invalid Rhône display outline %q", id)
+		}
+		seen[id] = true
+	}
+	if len(seen) != len(expected) {
+		return fmt.Errorf("missing Rhône display outlines: %d of %d", len(seen), len(expected))
+	}
+	return nil
 }

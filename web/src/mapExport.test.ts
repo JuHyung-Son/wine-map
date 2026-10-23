@@ -60,3 +60,24 @@ it('reuses recording canvas without allocation or clearing its backing buffer', 
   vi.stubGlobal('document',{createElement:create});
   try{for(let i=0;i<120;i++)expect(drawExport({} as HTMLCanvasElement,{x:0,y:0,w:800,h:450},'','',false,out)).toBe(out);expect(drawImage).toHaveBeenCalledTimes(120);expect(create).not.toHaveBeenCalled();}finally{vi.unstubAllGlobals();}
 });
+
+it('blocks an active map error but permits capture after a successfully rebuilt style',async()=>{
+ const {vi}=await import('vitest');
+ const {captureMap,watchExportErrors}=await import('./mapExport');
+ const handlers=new Map<string,Set<()=>void>>();
+ const on=(event:string,fn:()=>void)=>{const set=handlers.get(event)??new Set();set.add(fn);handlers.set(event,set);};
+ const off=(event:string,fn:()=>void)=>{handlers.get(event)?.delete(fn);};
+ const emit=(event:string)=>{for(const fn of [...(handlers.get(event)??[])])fn();};
+ const canvas={width:800,height:600,getContext:()=>({drawImage:vi.fn(),getImageData:()=>({data:[]})})};
+ const map={on,off,once:(event:string,fn:()=>void)=>{const once=()=>{off(event,once);fn();};on(event,once);},
+  loaded:()=>true,areTilesLoaded:()=>true,isMoving:()=>false,getCanvas:()=>canvas,
+  triggerRepaint:()=>queueMicrotask(()=>{emit('render');emit('idle');}),
+ } as unknown as import('maplibre-gl').Map;
+ vi.stubGlobal('document',{createElement:()=>canvas});
+ try {
+  watchExportErrors(map);emit('error');
+  await expect(captureMap(map,new AbortController().signal)).rejects.toThrow('capture');
+  emit('style.load');
+  await expect(captureMap(map,new AbortController().signal)).resolves.toBe(canvas);
+ }finally{vi.unstubAllGlobals();}
+});

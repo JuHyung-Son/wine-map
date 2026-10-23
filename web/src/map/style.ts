@@ -1,3 +1,4 @@
+import type {SelectionGeometry} from "./selection";
 import {regionBoundaries,geographicalBoundaries,spainBasemap,overviewSatellite,regionalBackgrounds,regionalContext,DETAIL_OPACITY} from "./regionBoundaryLayers";
 import {prioratSources,prioratLayers,prioratBasemap} from "./prioratLayers";
 import { CARTOGRAPHY as C } from "./cartography";
@@ -145,6 +146,8 @@ export const NO_SELECTION = "__none__";
 export type Analysis = "none" | "slope" | "aspect";
 
 export interface Overlays {
+  rhoneOutlines?: FeatureCollection;
+  selectionGeometry?: SelectionGeometry;
   champagne?: ChampagneMapData;
   config?: RegionConfig;
   origin: string;
@@ -162,6 +165,8 @@ export interface Overlays {
 
 /** Highlight of a searched lieu-dit, Bordeaux appellation or château. */
 export interface Pick {
+  communes?: string[];
+  producer?: string;
   geography?: string[];
   priorat?: string[];
   vineyard?: string[];
@@ -208,7 +213,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
     climats: {
       type: "vector",
       tiles: [`${o.origin}/tiles/climats/{z}/{x}/{y}.mvt`],
-      // feature-state keys (hover / selected fills; see MapView setFillState)
+      // feature-state key for hover fills (see MapView setFillState)
       promoteId: "id",
       minzoom: 5,
       maxzoom: 14,
@@ -244,6 +249,9 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
       attribution: '<a href="https://www.inao.gouv.fr/" target="_blank" rel="noopener noreferrer">INAO</a> (Gironde)',
     },
     pick: { type: "geojson", data: o.pick.point },
+    "rhone-outlines": {type:"geojson",data:o.rhoneOutlines??EMPTY_FC,attribution:"INAO · Licence Ouverte · exterior display lines"},
+    "selection-area": {type:"geojson",data:o.selectionGeometry?.area??EMPTY_FC,tolerance:0},
+    "selection-line": {type:"geojson",data:o.selectionGeometry?.line??EMPTY_FC,tolerance:0},
     ...extraSources(o.origin, o.chateaux, o.domaines),
     ...champagneSources(o.champagne),
     // slope / aspect computed by the server from the 5 m grid
@@ -321,7 +329,7 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
         paint: { "raster-opacity": 0.78, "raster-fade-duration": 200, "raster-resampling": "nearest" },
       }),
     ),
-    // Hover and selected fills keep a fixed filter and switch on through
+    // Hover fills keep a fixed filter and switch on through
     // feature-state: changing a fill layer's filter with 3D terrain on left
     // stale triangles of other polygons in the draped texture.
     {
@@ -331,13 +339,6 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
       "source-layer": "aoc",
       filter: [">=", ["get", "g"], 2], // 1er and grand cru: see MapView setHover
       paint: { "fill-color": sat ? "#fff4dc" : "#7a1631", "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], sat ? 0.22 : 0.14, 0] },
-    },
-    {
-      id: "aoc-selected-fill",
-      type: "fill",
-      source: "climats",
-      "source-layer": "aoc",
-      paint: { "fill-color": "#ffe9a8", "fill-opacity": ["case", ["boolean", ["feature-state", "selected"], false], sat ? 0.14 : 0.4, 0] },
     },
     {
       id: "aoc-outline",
@@ -401,14 +402,6 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
 function pickLayers(sat: boolean, p: Pick): LayerSpecification[] {
   return [
     {
-      id: "ld-pick-fill",
-      type: "fill",
-      source: "lieuxdits",
-      "source-layer": "ld",
-      filter: idsFilter(p.lieuxdits),
-      paint: { "fill-color": "#ffe9a8", "fill-opacity": sat ? 0.18 : 0.35 },
-    },
-    {
       id: "ld-pick",
       type: "line",
       source: "lieuxdits",
@@ -429,8 +422,7 @@ function pickLayers(sat: boolean, p: Pick): LayerSpecification[] {
     {
       id: "rh-pick",
       type: "line",
-      source: "rhone",
-      "source-layer": "rh",
+      source: "rhone-outlines",
       filter: idsFilter(p.rhone),
       layout: { "line-join": "round" },
       paint: { "line-color": C.selected, "line-width": C.selectedWidth },
@@ -454,10 +446,16 @@ function pickLayers(sat: boolean, p: Pick): LayerSpecification[] {
       paint: { "line-color": C.selected, "line-width": C.selectedWidth },
     },
     {
+      id: "pick-label", type:"symbol",source:"pick",
+      filter:["has","name"],
+      layout:{"text-field":["get","name"],"text-font":["Source Sans Pro Semibold"],"text-size":15,"text-offset":[0,1.1],"text-anchor":"top","text-allow-overlap":true},
+      paint:{"text-color":sat?C.text:C.ink,"text-halo-color":sat?C.halo:"#fff","text-halo-width":2},
+    },
+    {
       id: "pick-point",
       type: "circle",
       source: "pick",
-      paint: { "circle-radius": 7, "circle-color": "#7a1631", "circle-stroke-color": "#ffd166", "circle-stroke-width": 2.5 },
+      paint: { "circle-radius": 9, "circle-color": "#32658a", "circle-stroke-color": C.selected, "circle-stroke-width": 3 },
     },
   ];
 }
@@ -662,14 +660,17 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
       ...baseStyle.layers.slice(split),
       ...context.layers,
       ...labelLayers(base).filter(l=>l.id!=="region-origin-label"),
-      ...extraLabelLayers(base === "satellite", o.layers).filter(l=>!l.id.startsWith("domaine-")),
+      ...extraLabelLayers(base === "satellite", o.layers, !!o.pick.producer).filter(l=>!l.id.startsWith("domaine-")),
       ...champagneLayers(o.layers.grades, o.pick.champagne, base === "satellite").filter(l=>l.type==="symbol"),
       ...avaLayers(o.config, o.layers.grades, o.pick.ava, base),
-      ...vineyardLayers(o.layers.grades, o.pick.vineyard ?? [], base),
+      ...vineyardLayers(o.layers.vineyards, o.pick.vineyard ?? [], base),
       ...prioratLayers(o.layers.grades,o.pick.priorat ?? [],base).filter(l=>l.id.startsWith("priorat-classified")),
-      ...extraLabelLayers(base === "satellite", o.layers).filter(l=>l.id.startsWith("domaine-")),
+      ...extraLabelLayers(base === "satellite", o.layers, !!o.pick.producer).filter(l=>l.id.startsWith("domaine-")),
       // Keep navigation-scale origin names readable above denser local labels.
       ...labelLayers(base).filter(l=>l.id==="region-origin-label"),
+      {id:"selection-fill",type:"fill" as const,source:"selection-area",paint:{"fill-color":C.selected,"fill-opacity":0.22}},
+      {id:"selection-outline-casing",type:"line" as const,source:"selection-line",paint:{"line-color":"#26362f","line-width":6,"line-opacity":0.7}},
+      {id:"selection-outline",type:"line" as const,source:"selection-line",paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
       ...profileLayers(),
     ].sort((a, b) => Number(!DRAPED_LAYER_TYPES.has(a.type)) - Number(!DRAPED_LAYER_TYPES.has(b.type))),
     sky: sky(base),
@@ -703,7 +704,6 @@ export function avaLayers(_config: RegionConfig | undefined, shown: boolean, pic
   {id:"ava-label",type:"symbol",source:"ava-region-label",filter:["!",broad],minzoom:8,layout:{visibility,"text-field":["get","name"],"text-font":["Source Sans Pro Semibold"],"text-size":14,"text-padding":10},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
   {id:"ava-parent-label",type:"symbol",source:"ava-region-label",filter:broad,maxzoom:10.5,layout:{visibility,"text-field":["get","name"],"text-font":["Source Sans Pro Semibold"],"text-size":16,"text-padding":12},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
   {id:"ava-selected-label",type:"symbol",source:"ava-region-label",filter:idsFilter(picked),layout:{visibility,"text-field":["get","name"],"text-font":["Source Sans Pro Semibold"],"text-size":16,"text-padding":12},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
-  {id:"ava-selected-fill",type:"fill",source:"ava",layout:{visibility},filter:idsFilter(picked),paint:{"fill-color":C.selected,"fill-opacity":0.14}},
   {id:"ava-pick",type:"line",source:"ava",layout:{visibility},filter:idsFilter(picked),paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
   {id:"ava-hover",type:"line",source:"ava",layout:{visibility},filter:idsFilter([]),paint:{"line-color":sat?C.hover:C.ink,"line-width":C.hoverWidth}},
  ];
@@ -721,8 +721,8 @@ export function vineyardLayers(shown:boolean, picked:string[], base:Basemap):Lay
   {id:"vineyard-line",type:"line",source:"us-vineyards",minzoom:12,filter:visiblePolygon,layout,paint:{"line-color":color,"line-width":["interpolate",["linear"],["zoom"],12,0.5,17,1.4],"line-dasharray":["case",["==",["get","location_method"],"map-registration"],["literal",[3,2]],["literal",[1,0]]]}},
   {id:"vineyard-dot",type:"circle",source:"us-vineyards",minzoom:9,filter:["all",["==",["get","location_kind"],"point"],pointVisibility],layout,paint:{"circle-radius":4,"circle-color":color,"circle-stroke-color":base==="satellite"?"#17232b":"#fff","circle-stroke-width":1.5}},
   {id:"vineyard-label",type:"symbol",source:"us-vineyards",minzoom:9,filter:["all",["==",["geometry-type"],"Point"],pointVisibility],layout:{...layout,"text-field":["concat",["case",["==",["get","location_method"],"area-estimate"],"? ",["in",["get","location_method"],["literal",["map-registration","google-maps"]]],"≈ ",""],["coalesce",["get","catalog_name"],["get","name"]],["case",["!=",["coalesce",["get","location_label"],""],""],["concat"," · ",["get","location_label"]],""]],"text-font":["Source Sans Pro Semibold"],"text-size":13,"text-padding":12,"text-offset":[0,0.7],"text-anchor":"top"},paint:{"text-color":base==="satellite"?"#fff":"#302426","text-halo-color":base==="satellite"?"#17232b":"#fff","text-halo-width":2}},
-  {id:"vineyard-pick",type:"line",source:"us-vineyards",minzoom:12,layout,filter:["all",polygon,vineyardPickFilter(picked)],paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
-  {id:"vineyard-point-pick",type:"circle",source:"us-vineyards",minzoom:9,layout,filter:["all",["==",["get","location_kind"],"point"],vineyardPickFilter(picked)],paint:{"circle-radius":7,"circle-color":"transparent","circle-stroke-color":C.selected,"circle-stroke-width":C.selectedWidth}},
+  {id:"vineyard-pick",type:"line" as const,source:"selection-line",layout:{visibility:"visible"},filter:["all",polygon,vineyardPickFilter(picked)],paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
+  {id:"vineyard-point-pick",type:"circle",source:"selection-area",layout:{visibility:"visible"},filter:["all",["==",["get","location_kind"],"point"],vineyardPickFilter(picked)],paint:{"circle-radius":7,"circle-color":"transparent","circle-stroke-color":C.selected,"circle-stroke-width":C.selectedWidth}},
  ];
 }
 

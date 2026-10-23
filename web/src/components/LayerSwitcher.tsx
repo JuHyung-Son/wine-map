@@ -45,18 +45,19 @@ const ANALYSIS: [Analysis, string, string][] = [
   ["aspect", "향", "conic-gradient(#3b6fb6, #4fa3c7, #f2c14e, #f08a3c, #d9534f, #b05aa7, #6a5acd, #4a6fa5, #3b6fb6)"],
 ];
 
-type Overlay = "grades" | "lieuxdits" | "soil" | "hydro" | "domaines";
+type Overlay = "vineyards" | "grades" | "lieuxdits" | "soil" | "hydro" | "domaines";
 
 /** [toggle, label, hint, disabled]; region data decides the label and what is available. */
 const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
   const has = (o: RegionOverlay) => r.overlays.includes(o);
   return [
     ["grades", r.areaLabel, r.areaHint ?? (r.legendLayers.length ? "" : "이 산지 데이터 없음"), false],
+    ["vineyards", "포도밭 경계·위치", "수록된 포도밭", false],
     ["lieuxdits", "리외디 경계·이름", has("lieuxdits") ? "줌 12+" : "이 산지 데이터 없음", !has("lieuxdits")],
     ["soil", "토양 (지표 지질)", has("soil") ? "줌 10+" : "이 산지 데이터 없음", !has("soil")],
     ["hydro", "하천·수면", has("hydro") ? "" : "이 산지 데이터 없음", !has("hydro")],
     // One global producer source, independent of the selected region.
-    ["domaines", "생산자 위치", "공개 자료의 대표 위치", false],
+    ["domaines", "생산자 위치", "축척 1km 이하", false],
   ];
 };
 

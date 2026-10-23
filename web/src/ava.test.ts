@@ -34,7 +34,7 @@ it('paints each dissolved region once and keeps original AVAs as hit targets',()
   const fill=layers.find(l=>l.id==='ava-region-fill')?.paint;
   expect(fill).toMatchObject({'fill-color':['match',['get','region'],'napa','#c66b4d','sonoma','#d78b4d','willamette','#ae7957','#888888']});
   expect(fill).toMatchObject({'fill-opacity':['interpolate',['linear'],['zoom'],7,.42,9,.42,13,.25,17,.1]});
-  expect(layers.find(l=>l.id==='ava-selected-fill')?.paint).toMatchObject({'fill-opacity':0.14});
+  expect(layers.find(l=>l.id==='ava-selected-fill')).toBeUndefined(); // Shared retained selection fill replaces regional stacking.
   expect(avaLayers(REGIONS[id],false,[]).every(l=>l.layout?.visibility==='none')).toBe(true);
  }
 });
@@ -52,7 +52,7 @@ it('keeps fine vineyard outlines thin and uses point-only names',()=>{
  expect(JSON.stringify(layers.find(l=>l.id==='vineyard-line')?.paint)).toContain('12,0.5,17,1.4');
  const label=layers.find(l=>l.id==='vineyard-label')!;
  expect('filter' in label && label.filter).toEqual(['all',['==',['geometry-type'],'Point'],['any',['==',['get','location_method'],'area-estimate'],['>=',['zoom'],['match',['get','region'],'barolo',13,'barbaresco',13,'chianti-classico',13,'etna',13,12]]]]);
- expect(vineyardLayers(false,[],'plan').every(l=>l.layout?.visibility==='none')).toBe(true);
+ expect(vineyardLayers(false,[],'plan').filter(l=>!['vineyard-pick','vineyard-point-pick'].includes(l.id)).every(l=>l.layout?.visibility==='none')).toBe(true);
 });
 
 it("does not hide AVAs when navigating from another region",()=>{

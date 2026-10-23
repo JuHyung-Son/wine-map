@@ -52,3 +52,12 @@ it('keeps orphaned scenes in unfiled when loading storage',()=>{
  expect(readSceneLibrary(raw).saved[0].folderId).toBeUndefined();
  expect(readSceneLibrary(raw).lastFolder).toBe('');
 });
+
+it('preserves older scenes missing the new vineyard switch without accepting malformed values',()=>{
+ const url=new URL(sceneURL('https://winegis.com',scene));
+ const state=JSON.parse(url.searchParams.get('scene')!);delete state.layers.vineyards;
+ url.searchParams.set('scene',JSON.stringify(state));
+ expect(readScene(url.search)?.layers.vineyards).toBe(true);
+ state.layers.vineyards='false';url.searchParams.set('scene',JSON.stringify(state));
+ expect(readScene(url.search)).toBeNull();
+});

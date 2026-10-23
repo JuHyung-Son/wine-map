@@ -70,3 +70,11 @@ it('keeps all terrain drapes below labels and markers across regions and backgro
   expect(ids.indexOf('priorat-classified-fill')).toBeLessThan(ids.indexOf('priorat-classified-pick'));
  }
 });
+
+it('keeps selected vineyard points visible when the normal vineyard overlay is disabled or styles rebuild',()=>{
+ const layers=vineyardLayers(false,['chosen'],'satellite');
+ for(const id of ['vineyard-fill','vineyard-line','vineyard-dot','vineyard-label'])
+  expect(layers.find(l=>l.id===id)?.layout?.visibility).toBe('none');
+ for(const id of ['vineyard-pick','vineyard-point-pick'])
+  expect(layers.find(l=>l.id===id)?.layout?.visibility).toBe('visible');
+});

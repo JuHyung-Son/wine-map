@@ -25,9 +25,13 @@ export function resizeCrop(c: Crop, corner: Corner, dx: number, dy: number, w: n
 }
 
 // A failed source can count as loaded in MapLibre. Do not export that session
-// as a complete map; reloading gives the user an explicit retry path.
+// as a complete map. A successfully rebuilt style or reload starts a new session.
 const failedMaps = new WeakSet<MLMap>();
-export function watchExportErrors(map: MLMap) { map.on('error', () => failedMaps.add(map)); }
+export function watchExportErrors(map: MLMap) {
+ map.on('error', () => failedMaps.add(map));
+ // A successfully rebuilt style is a new capture session; past regions must not poison it.
+ map.on('style.load', () => failedMaps.delete(map));
+}
 export function captureMap(map: MLMap, signal: AbortSignal): Promise<HTMLCanvasElement> {
   return new Promise((resolve, reject) => {
     const cleanup = () => { clearTimeout(timer); map.off('render', render); map.off('idle', ready); map.off('error', fail); signal.removeEventListener('abort', fail); };
