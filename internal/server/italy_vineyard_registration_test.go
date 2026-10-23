@@ -115,7 +115,7 @@ func TestChiantiCollectedLocations(t *testing.T) {
 			t.Fatalf("unexpected geometry kind: %s", v.ID)
 		}
 	}
-	if boundaries != 16 || points != 4 {
+	if boundaries != 18 || points != 4 {
 		t.Fatalf("got %d boundaries and %d points", boundaries, points)
 	}
 }

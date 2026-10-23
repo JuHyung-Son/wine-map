@@ -28,9 +28,12 @@ func TestOriginCatalog(t *testing.T) {
 		t.Fatal("unexpected collection scope")
 	}
 	for _, o := range c.Origins {
-		if (o.Boundary != nil) != set("barolo", "barbaresco", "chianti-classico")[o.ID] || !set("not_collected", "partial", "complete")[o.UnitsStatus] {
+		if (o.Boundary != nil) != set("barolo", "barbaresco", "chianti-classico", "etna")[o.ID] || !set("not_collected", "partial", "complete")[o.UnitsStatus] {
 			t.Fatal("unreviewed boundary or collection claim")
 		}
+	}
+	if c.Origins[3].Boundary == nil || !c.Origins[3].Boundary.Approx {
+		t.Fatal("Etna overview must remain approximate")
 	}
 	if c.Origins[3].Designation != "DOC" || c.Origins[3].Geography.Term != "Contrada" {
 		t.Fatal("Etna classification")
