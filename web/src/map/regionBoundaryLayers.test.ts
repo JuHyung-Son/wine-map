@@ -33,9 +33,20 @@ it('includes all 118 official units and separates aging from geography',()=>{
 });
 
 import {geographicalBoundaries} from './regionBoundaryLayers';
-import {compose, EMPTY_PICK, EMPTY_FC, type Overlays} from './style';
+import {compose, satelliteStyle, EMPTY_PICK, EMPTY_FC, type Overlays} from './style';
 import {DEFAULT_LAYERS} from './extraLayers';
 import {REGIONS} from '../regions';
+it('keeps French background requests outside Piemonte regardless of selected region',()=>{
+ for(const config of [REGIONS.burgundy,REGIONS.barolo,REGIONS.barbaresco]) {
+  const o:Overlays={config,origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};
+  for(const base of ['satellite','plan'] as const) {
+   const input=base==='satellite'?satelliteStyle():{version:8 as const,sources:{ortho:{type:'vector' as const,tiles:['/ign/tms/PLAN.IGN/{z}/{x}/{y}.pbf']}},layers:[]};
+   const style=compose(input,base,o);
+   expect(style.sources.ortho).toMatchObject({bounds:[-4.5,42.3,6.3,50]});
+   expect(style.sources[base==='satellite'?'it-piemonte-imagery':'italy-plan']).toBeDefined();
+  }
+ }
+});
 it('keeps selected geography through style rebuild and parent outline above geography',()=>{
  const selected='chianti-uga-montefioralle';
  const o:Overlays={config:REGIONS.burgundy,origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:{...EMPTY_PICK,geography:[selected]},layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};

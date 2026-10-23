@@ -623,8 +623,8 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
   const detailLayer = (layer: LayerSpecification): LayerSpecification => base === "satellite" && layer.type === "raster" ? {...layer,minzoom:Math.max(10,layer.minzoom??0),paint:{...layer.paint,"raster-opacity":DETAIL_OPACITY}} : layer;
   const baseSources = Object.fromEntries(
     Object.entries(baseStyle.sources).map(([k, source]) => {
-      // Match the IGN relay horizon coverage; do not retry French tiles in Spain.
-      const s = o.config?.basemapProvider !== "usgs" && (source.type === "raster" || source.type === "vector") ? {...source,bounds:[-4.5,42.3,8.5,50] as [number,number,number,number]} : source;
+      // Keep French detail west of Piemonte; world imagery covers the distant horizon.
+      const s = o.config?.basemapProvider !== "usgs" && (source.type === "raster" || source.type === "vector") ? {...source,bounds:[-4.5,42.3,6.3,50] as [number,number,number,number]} : source;
       return [
       k,
       retryTiles(base === "plan" && !("attribution" in s && s.attribution) ? ({ ...s, attribution: `${IGN_ATTRIBUTION} (Plan IGN)` } as SourceSpecification) : s),
