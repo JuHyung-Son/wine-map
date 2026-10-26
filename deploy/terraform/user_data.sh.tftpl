@@ -12,7 +12,7 @@ sed -i 's/^upgrade_type.*/upgrade_type = security/; s/^apply_updates.*/apply_upd
 systemctl enable --now dnf-automatic.timer
 
 id winemap >/dev/null 2>&1 || useradd --system --home-dir /srv/winemap --shell /sbin/nologin winemap
-install -d -o winemap -g winemap /srv/winemap /srv/winemap/releases /srv/winemap/data /srv/winemap/cache /srv/winemap/cache/ign /srv/winemap/contact /srv/winemap/shares
+install -d -o winemap -g winemap /srv/winemap /srv/winemap/releases /srv/winemap/data /srv/winemap/cache /srv/winemap/cache/ign /srv/winemap/contact
 
 cat > /etc/winemap.env <<'EOF'
 WINEMAP_BUCKET=${bucket}
@@ -31,42 +31,21 @@ Environment=GOMEMLIMIT=1GiB
 User=winemap
 Group=winemap
 WorkingDirectory=/srv/winemap
-ExecStart=/srv/winemap/current/server -addr 0.0.0.0:8090 -data /srv/winemap/data/current -web /srv/winemap/current/web -content /srv/winemap/current/content -ign-cache /srv/winemap/cache/ign -contact-dir /srv/winemap/contact -share-dir /srv/winemap/shares
+ExecStart=/srv/winemap/current/server -addr 0.0.0.0:8090 -data /srv/winemap/data/current -web /srv/winemap/current/web -content /srv/winemap/current/content -ign-cache /srv/winemap/cache/ign -contact-dir /srv/winemap/contact
 Restart=always
 RestartSec=3
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
-ReadWritePaths=/srv/winemap/cache /srv/winemap/contact /srv/winemap/shares
+ReadWritePaths=/srv/winemap/cache /srv/winemap/contact
 
 [Install]
 WantedBy=multi-user.target
 EOF
 
-# Restore complete shared snapshots before serving requests.
-aws s3 sync --only-show-errors --exclude "*" --include "*.json" "s3://${bucket}/shares/" /srv/winemap/shares/
-chown -R winemap:winemap /srv/winemap/shares
-
-cat > /etc/systemd/system/winemap-shares.service <<'EOF'
-[Unit]
-Description=back up immutable wine-map snapshots to S3
-[Service]
-Type=oneshot
-EnvironmentFile=/etc/winemap.env
-ExecStart=/usr/bin/aws s3 sync --only-show-errors --exclude "*" --include "*.json" /srv/winemap/shares/ s3://$${WINEMAP_BUCKET}/shares/
-EOF
-cat > /etc/systemd/system/winemap-shares.timer <<'EOF'
-[Unit]
-Description=back up wine-map snapshots every minute
-[Timer]
-OnBootSec=1min
-OnUnitActiveSec=1min
-[Install]
-WantedBy=timers.target
-EOF
-
-# Contact messages move to S3; partial files remain under .tmp/.
+# Contact-form messages: move the spool to S3 every minute (the server
+# writes each file atomically, half-written ones stay under .tmp/).
 cat > /etc/systemd/system/winemap-contact.service <<'EOF'
 [Unit]
 Description=move wine-map contact messages to S3
@@ -171,4 +150,4 @@ EOF
 
 chmod 755 /usr/local/bin/winemap-deploy /usr/local/bin/winemap-data /usr/local/bin/winemap-health
 systemctl daemon-reload
-systemctl enable --now winemap-contact.timer winemap-shares.timer
+systemctl enable --now winemap-contact.timer

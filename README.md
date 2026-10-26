@@ -489,9 +489,10 @@ done
 - 오른쪽 핀 모양 **위치 표시** 버튼 → 지도에서 위치 선택으로 제목 없는 마커가 즉시 저장된다. 마커를 눌러 메모창을 열며 제목·메모는 모두 선택사항이다. 버튼을 다시 누르거나 취소·Escape로 위치 선택을 끝낼 수 있다. 지도 우클릭(모바일은 길게 누르기) → **이 위치에 마커 추가**도 보조 경로로 유지한다. 키보드는 지도에 포커스 후 Shift+F10으로 지도 중심에 추가할 수 있다. 작은 핀을 선택하면 데스크톱 왼쪽 패널/모바일 하단 시트에서 메모를 편집하고 하단 삭제 버튼으로 지울 수 있다. 저장 후 옵션 메뉴에서 수정·이동·삭제할 수도 있다. 개인 표시(최대 50개, 제목 80자·메모 2,000자)는 `winegis.annotations.v1` localStorage에 남는다.
 - **장면 저장·공유 → 링크 복사**는 카메라·레이어·선택 대상·현재 위치 표시와 메모를 서버에 불변 사본으로 저장한다. `/s/<16자 무작위 ID>`를 받은 사람은 로그인 없이 읽을 수 있다. 이후 개인 수정은 기존 공유본을 바꾸지 않는다. 공유본은 개인 표시를 덮어쓰지 않으며 기존 긴 `?scene=...` 링크도 읽는다.
 - `POST /api/shares` JSON `{query: "?scene=...&view=...&lang=..."}` → 201 `{id}`; `GET /api/shares/{id}` → `{query}`. IP당 하루 50회, 전체 하루 500회 생성 제한(메모리, 서버 재시작 시 초기화). 본문 최대 1.3 MB. 디렉터리 목록·수정 API는 없다. 제목·메모·공유 식별자는 GA로 보내지 않는다.
-- 로컬 서버 `-share-dir .data/shares`(기본값), 운영 `/srv/winemap/shares`는 릴리스와 분리한다. 공유 사본은 자동 만료하지 않는다. 링크를 아는 누구나 접근하므로 민감한 정보를 넣지 않도록 UI에 알린다. 삭제 요청 처리 시 디스크와 S3 `shares/<id>.json`을 함께 삭제해야 한다(별도 운영 승인 필요).
-- **배포 전 별도 운영 준비 필요:** CloudFront `/api/shares*` POST 허용/캐시 비활성화, 서비스 `-share-dir` 및 `ReadWritePaths`, 영구 저장 디렉터리, S3 `shares/` 읽기·쓰기 권한과 백업 timer. Terraform 정의는 준비되어 있지만 적용하지 않았다. `user_data` 변경을 그대로 apply하면 EC2가 교체되므로 기존 인스턴스는 승인 후 비파괴 systemd 설정 변경으로 전환하고 plan을 검토한다. 코드 배포만으로 이 준비를 대체할 수 없다.
-- 백업은 1분마다 완성된 JSON 파일만 S3에 sync한다(삭제 동기화 없음). 신규 서버는 S3에서 복구한다. 디스크 손실 시 마지막 성공한 백업 이후 사본은 복구되지 않을 수 있다. 운영 전 백업·복구와 실패 알림을 확인해야 한다.
+- 로컬 서버 `-share-dir .data/shares`(기본값), 운영 `/srv/winemap/shares`는 릴리스와 분리한다. 공유 사본은 자동 만료하지 않는다. 링크를 아는 누구나 접근하므로 민감한 정보를 넣지 않도록 UI에 알린다. 삭제 요청 처리 시 서버의 해당 공유 파일을 삭제해야 한다(별도 운영 승인 필요).
+- 기존 서버에서 승인 후 `deploy/prepare-shares.sh`로 저장 디렉터리와 systemd drop-in을 준비하고 새 바이너리를 배포한다. 준비 스크립트는 재시작하지 않는다. 이전 바이너리로 복구할 때는 shares.conf만 제거하고 daemon-reload 후 재시작한다. 공유 디렉터리는 보존한다.
+- CloudFront `/api/shares*` POST 허용·캐시 비활성화가 필요하다. IAM·S3 백업·user_data 변경은 포함하지 않는다. 기존 Terraform drift 때문에 EC2 교체가 나오는 전체 apply는 하지 않는다.
+- 공유 사본은 기존 서버 디스크에만 저장한다. 일반 코드 배포에는 유지되지만 디스크 손실 시 복구할 수 없다. 백업은 별도 설계·승인 대상이다.
 - 로컬 회귀: `go test ./internal/share`, `cd web && npx vitest run src/annotations.test.ts src/scenes.test.ts src/locale.test.ts src/analytics.test.ts`; `CHROME=... node web/scripts/annotations.mjs http://127.0.0.1:18094`.
 
 ### GA 측정 v3 (로컬 구현, 운영 적용 별도)

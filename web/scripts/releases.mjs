@@ -32,7 +32,7 @@ try {
       assert.equal(await page.locator(".release-note").first().locator("li").count(), 4);
       assert.equal(await page.locator('.page-top [aria-current="page"]').textContent(), label);
       assert.equal(await page.locator('.site-foot a[href="/releases"]').textContent(), label);
-      assert.match(await page.locator(".release-note").first().innerText(), /배포 전|not yet deployed/);
+      assert.doesNotMatch(await page.locator(".release-note").first().innerText(), /배포 전|not yet deployed/);
       if (lang === "en") assert.doesNotMatch(await page.locator("main").innerText(), /[가-힣]/);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await page.reload();

@@ -46,7 +46,7 @@ resource "aws_cloudfront_distribution" "site" {
     }
   }
 
-  # The contact form: the only POST, never cached.
+  # The contact form: POST allowed, never cached.
   ordered_cache_behavior {
     path_pattern             = "/api/contact"
     target_origin_id         = "server"
