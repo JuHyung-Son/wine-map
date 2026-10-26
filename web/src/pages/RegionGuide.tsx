@@ -1,0 +1,27 @@
+import ko from '../locales/regionGuides.ko.json';
+import en from '../locales/regionGuides.en.json';
+import { GUIDE_LANGUAGES, REGION_GUIDES, guidePath, type GuideLanguage, type RegionGuide as Guide } from './regionGuides';
+
+export const guideCatalogs = {ko,en};
+export function RegionGuide({lang,guide}:{lang:GuideLanguage;guide:Guide}) {
+  const {common:c,regions}=guideCatalogs[lang], copy=regions[guide.slug];
+  const mapHref=`/?lang=${lang}&region=${guide.region}`;
+  return <div className="page region-guide">
+    <a className="region-skip" href="#content">{c.skip}</a>
+    <header className="page-top">
+      <a className="brand" href={`/?lang=${lang}`}><img className="mark" src="/brand/winegis-mark.png" width="32" height="32" alt=""/>WineGIS<span className="brand-tag">{c.map}</span></a>
+      <nav aria-label={c.language}>{GUIDE_LANGUAGES.map(l=><a key={l} href={guidePath(l,guide.slug)} hrefLang={l} lang={l} aria-current={lang===l?'page':undefined}>{l==='ko'?'한국어':'English'}</a>)}</nav>
+    </header>
+    <main id="content" className="page-body">
+      <h1>{copy.title}</h1>
+      <p className="lead">{copy.intro}</p>
+      <a className="region-map-link" href={mapHref}>{c.open}<span aria-hidden="true"> →</span></a>
+      {copy.sections.map(section=><section key={section.title}><h2>{section.title}</h2><p>{section.text}</p></section>)}
+      <section><h2>{c.explore}</h2><ol>{c.steps.map(step=><li key={step}>{step}</li>)}</ol></section>
+      <section><h2>{c.limits}</h2><p>{copy.limitations}</p></section>
+      <nav aria-label={c.related}><h2>{c.related}</h2><ul>{REGION_GUIDES.filter(g=>g.slug!==guide.slug).map(g=><li key={g.slug}><a href={guidePath(lang,g.slug)}>{regions[g.slug].title}</a></li>)}</ul></nav>
+      <section><h2>{c.sources}</h2><ul>{guide.sources.map(source=><li key={source.url}><a href={source.url}>{source.name}</a></li>)}</ul><p>{c.reviewed}: <time dateTime="2026-10-27">2026-10-27</time></p></section>
+    </main>
+    <footer className="site-foot"><p><b>WineGIS</b> · {c.map}</p><nav><a href={mapHref}>{c.map}</a><a href={`/guide?lang=${lang}`}>{c.guide}</a><a href={`/about?lang=${lang}`}>{c.about}</a><a href={`/contact?lang=${lang}`}>{c.contact}</a><a href={`/privacy?lang=${lang}`}>{c.privacy}</a></nav><p>{c.disclaimer}</p></footer>
+  </div>;
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { text, translate, useLocale } from "../locale";
 import { BRAND } from "../brand";
+import { REGION_GUIDES, guidePath } from "../pages/regionGuides";
 
 interface Props {
   /** data build date from /api/climats */
@@ -19,7 +20,7 @@ export const NAV: [string, string][] = [
 
 /** Service footer: identity, links, data credits and the disclaimer. */
 export function Footer({ built, compact }: Props) {
-  useLocale();
+  const locale = useLocale();
   const [commit, setCommit] = useState("");
   useEffect(() => {
     const controller = new AbortController();
@@ -40,6 +41,7 @@ export function Footer({ built, compact }: Props) {
             {text(label)}
           </a>
         )))}
+        {REGION_GUIDES.map(g=><a key={g.slug} href={guidePath(locale,g.slug)}>{translate(g.label)}</a>)}
         <a href="/about#sources">{translate("데이터 출처")}</a>
       </nav>
       <p>{translate(" 데이터: INAO · IGN Géoplateforme · Etalab · BRGM · BAN (Licence Ouverte 2.0) · Wikidata (CC0) · 좌표 일부 © OpenStreetMap contributors (ODbL) ")}</p>

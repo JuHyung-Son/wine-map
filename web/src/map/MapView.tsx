@@ -57,6 +57,7 @@ interface Props {
   sceneReload?: number;
   onStyleBusy?: (busy:boolean) => void;
   initialCamera?: Camera;
+  initialBounds?: [number, number, number, number];
   initialTerrain?: boolean;
   onReady: (map: MLMap | null) => void;
   champagne?: ChampagneMapData;
@@ -226,6 +227,7 @@ export function MapView(props: Props) {
       style: props.config.basemapProvider === "usgs" ? compose(usgsStyle(basemap), basemap, overlays()) : basemap === "satellite" ? compose(satelliteStyle(), "satellite", overlays()) : {version:8,sources:{},layers:[]},
       center: [4.86, 47.12],
       zoom: 9.3,
+      ...(props.initialBounds ? {bounds:props.initialBounds,fitBoundsOptions:{padding:40}} : {}),
       ...props.initialCamera,
       minZoom: 5,
       maxZoom: 18,

@@ -505,3 +505,14 @@ done
 - 공유 생성/복사와 수신자 열기는 서로 다른 사용자 집단의 집계이며 공유 ID로 연결하지 않는다. 새 이벤트/파라미터는 `measurement_version=3`부터 해석한다.
 - 신규 맞춤 측정기준 3개는 `deploy/ga_setup.py`에 포함했다. 운영 등록·향상된 측정 설정 확인 및 GA 실수신 확인은 별도 승인 후 진행한다. 등록 전 과거 데이터가 소급 구성된다고 가정하지 않는다.
 - 회귀 검사는 `CHROME=... node web/scripts/ga-sharing.mjs http://127.0.0.1:18094`. 브라우저의 `winegis.com` 요청을 전부 로컬 서버 응답으로 대체하고 Google 태그/수집 요청을 차단하여 운영 트래픽 없이 production gate와 dataLayer 계약을 검사한다. 실제 GA 수신 검사를 대신하지 않는다.
+
+### 검색용 한국어·영어 산지 페이지
+
+- 부르고뉴·바롤로·나파 소개를 각각 `/ko/regions/{burgundy,barolo,napa-valley}`, `/en/regions/{burgundy,barolo,napa-valley}`에서 제공한다. 페이지 제공과 검색엔진의 실제 색인·노출 완료는 별개다.
+- 기존 Vite SEO 플러그인이 React 서버 렌더러로 본문까지 HTML로 생성한다. 지도 앱 JS는 싣지 않으며 언어별 URL이 문서 언어를 결정한다. 새 프레임워크·인프라는 추가하지 않는다.
+- 본문은 `web/src/locales/regionGuides.{ko,en}.json`, 출처·경로는 `web/src/pages/regionGuides.ts`, 레이아웃은 `RegionGuide.tsx`에서 관리한다. 개인 공유 메모는 산지 콘텐츠에 포함하지 않는다.
+- 각 페이지의 self canonical·상호 ko/en hreflang·제목·설명을 생성하고 사이트맵에 6개 URL을 추가한다. 기존 안내 페이지 전체를 다국어 정적 렌더링으로 전환한 것은 아니다.
+- 지도 버튼은 `/?lang=…&region=…`로 해당 산지를 열며 저장된 배경 설정을 유지한다. 공유 장면·객체 링크가 있으면 해당 링크가 우선한다. 개인 공유 링크는 사이트맵에서 제외하고 짧은 링크와 기존 scene 링크 모두 HTTP noindex를 반환한다.
+- 정적 산지 페이지에는 분석 스크립트를 넣지 않았다. 지도에 들어온 이후의 기존 GA 측정은 유지하며, 랜딩 페이지 전환 측정은 별도 범위다.
+- 검증: `cd web && npm run build && npx vitest run seo.test.ts src/locale.test.ts src/scenes.test.ts`; 서버 route 테스트와 `CHROME=… node web/scripts/seo-guides.mjs http://127.0.0.1:8090`. 서버를 다시 빌드·시작해야 새 URL을 제공한다.
+- 검색 관리자 실제 진단과 한계는 `docs/seo-audit-2026-10-27.json`. 배포 후 사이트맵 수집·색인 상태를 확인하며, 광고·블로그 게시·검색 순위 상승을 이번 구현의 완료로 주장하지 않는다.

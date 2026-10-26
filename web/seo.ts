@@ -1,13 +1,34 @@
 import type { Plugin } from "vite";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { RegionGuide, guideCatalogs } from "./src/pages/RegionGuide";
+import { findGuide, GUIDE_PATHS, GUIDE_LANGUAGES, guidePath } from "./src/pages/regionGuides";
 import { BRAND, fullTitle } from "./src/brand";
 import { META } from "./src/pages/meta";
 import { PAGES } from "./src/pages/routes";
 
 const origin = "https://winegis.com";
-const paths = ["/", ...Object.keys(PAGES)];
+const paths = ["/", ...Object.keys(PAGES), ...GUIDE_PATHS];
 const escape = (s: string) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 export function pageHTML(html: string, path: string): string {
+  const found = findGuide(path);
+  if (found) {
+    const {lang,guide} = found, copy=guideCatalogs[lang].regions[guide.slug];
+    const title=escape(copy.title+" · WineGIS"), description=escape(copy.description), url=origin+path;
+    const styles=html.match(/<link\b[^>]*rel="stylesheet"[^>]*>/g)?.join("\n") ?? '<link rel="stylesheet" href="/src/styles.css" />';
+    return `<!doctype html><html lang="${lang}" class="page-mode"><head>
+      <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>${title}</title><meta name="description" content="${description}" />
+      <link rel="canonical" href="${url}" />
+      ${GUIDE_LANGUAGES.map(l=>`<link rel="alternate" hreflang="${l}" href="${origin}${guidePath(l,guide.slug)}" />`).join('\n')}
+      <meta property="og:title" content="${title}" /><meta property="og:description" content="${description}" />
+      <meta property="og:type" content="website" /><meta property="og:url" content="${url}" />
+      <meta property="og:locale" content="${lang==='ko'?'ko_KR':'en_US'}" /><meta property="og:site_name" content="WineGIS" />
+      <link rel="icon" type="image/png" href="/brand/winegis-mark.png" />
+      ${styles}
+    </head><body>${renderToStaticMarkup(createElement(RegionGuide,{lang,guide}))}</body></html>`;
+  }
   const meta = META[PAGES[path]];
   const title = escape(fullTitle(meta?.[0]));
   const description = escape(meta?.[1] ?? BRAND.description);

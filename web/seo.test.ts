@@ -27,3 +27,30 @@ describe("initial HTML SEO", () => {
     });
   }
 });
+
+import {GUIDE_PATHS, findGuide, guidePath} from './src/pages/regionGuides';
+import {guideCatalogs} from './src/pages/RegionGuide';
+describe('bilingual static region guides',()=>{
+ const shell='<html lang="ko"><head><link rel="stylesheet" href="/assets/site.css" /><!--seo:start--><!--seo:end--></head><body><div id="root"></div><script type="module" src="/assets/app.js"></script></body></html>';
+ for(const path of GUIDE_PATHS) it(path,()=>{
+  const {lang,guide}=findGuide(path)!;
+  const copy=guideCatalogs[lang].regions[guide.slug];
+  const html=pageHTML(shell,path);
+  expect(html).toContain(`<html lang="${lang}"`);
+  expect(html).toContain(`<h1>${copy.title}</h1>`);
+  expect(html).toContain(copy.intro);
+  expect(html).toContain(copy.limitations);
+  expect(html).toContain(`rel="canonical" href="https://winegis.com${path}"`);
+  for(const l of ['ko','en'] as const) expect(html).toContain(`hreflang="${l}" href="https://winegis.com${guidePath(l,guide.slug)}"`);
+  expect(html).toContain(`href="/?lang=${lang}&amp;region=${guide.region}"`);
+  expect(html).toContain('href="/assets/site.css"');
+  expect(html).not.toContain('<script');
+  expect(html).not.toContain('/api/climats');
+  for(const source of guide.sources) expect(html).toContain(source.url);
+ });
+ it('has matching complete language catalogs',()=>{
+  function shape(x:unknown):unknown {return Array.isArray(x)?x.map(shape):typeof x==='object'&&x?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,shape(v)])):typeof x;}
+  expect(shape(guideCatalogs.en)).toEqual(shape(guideCatalogs.ko));
+  expect(findGuide('/en/regions/missing')).toBeNull();
+ });
+});

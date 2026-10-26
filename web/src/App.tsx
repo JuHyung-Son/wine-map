@@ -157,7 +157,11 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [pickHL, setPickHL] = useState<Pick>(EMPTY_PICK);
   const [layers, setLayers] = useState<LayerToggles>(initialScene?.layers ?? DEFAULT_LAYERS);
 
-  const [region, setRegion] = useState<RegionId>(initialScene?.region ?? CLIMAT_REGION);
+  const [landingRegion] = useState<RegionId | undefined>(() => {
+    const requested = new URLSearchParams(location.search).get('region');
+    return !initialScene && !shared && requested && Object.hasOwn(REGIONS,requested) ? requested as RegionId : undefined;
+  });
+  const [region, setRegion] = useState<RegionId>(initialScene?.region ?? landingRegion ?? CLIMAT_REGION);
   const [priorat,setPriorat] = useState<PrioratIndex | null>(null);
   const [avas, setAVAs] = useState<AVAIndex | null>(null);
   const cfg = useMemo(() => {
@@ -853,6 +857,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         onExport={() => setExportOpen(true)}
         onFilm={() => beginFilm()}
         onScene={openScene}
+        initialBounds={landingRegion ? REGIONS[landingRegion].box : undefined}
         initialCamera={initialScene?.camera ?? shared?.camera}
         initialTerrain={initialScene?.terrain ?? shared?.terrain}
         basemap={basemap}

@@ -1,0 +1,107 @@
+{
+  "checked_at": "2026-10-27",
+  "status": "local implementation verified; not deployed",
+  "google_search_console": {
+    "property": "sc-domain:winegis.com",
+    "index_report_updated": "2026-10-23",
+    "indexed": 1,
+    "not_indexed": 7,
+    "exclusions": {
+      "redirect": 2,
+      "discovered_not_indexed": 5
+    },
+    "discovered_not_indexed_urls": [
+      "https://winegis.com/about",
+      "https://winegis.com/contact",
+      "https://winegis.com/guide",
+      "https://winegis.com/privacy",
+      "https://winegis.com/releases"
+    ],
+    "performance": {
+      "selected_period": "3 months",
+      "chart_data_range": [
+        "2026-10-17",
+        "2026-10-24"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr_percent": 0,
+      "average_position": 2,
+      "query_table": "no data; do not infer absent searches from hidden query rows"
+    },
+    "sitemap": {
+      "url": "https://winegis.com/sitemap.xml",
+      "submitted": "2026-10-18",
+      "last_read": "2026-10-25",
+      "status": "success",
+      "discovered_pages": 6
+    },
+    "evidence": "Read-only Search Console UI inspection using the authorised existing browser session; tiny impression count is not evidence of strong rankings."
+  },
+  "naver_search_advisor": {
+    "site": "https://winegis.com",
+    "registered": "2026-10-18",
+    "sitemap": "registered",
+    "https_redirect": "normal",
+    "certificate": "checking, not a confirmed certificate failure",
+    "exposure_and_clicks": "no report data",
+    "site_diagnostics": "no report data",
+    "crawl_report_updated": "2026-10-27",
+    "crawl_counts": "not extracted; no numeric claim",
+    "evidence": "Read-only Search Advisor UI inspection; normal TLS requests also succeeded."
+  },
+  "production_http": {
+    "sitemap_urls": 6,
+    "short_share_headers": {
+      "X-Robots-Tag": "noindex, nofollow",
+      "Referrer-Policy": "no-referrer"
+    },
+    "robots": "allows public pages; disallows /api/ and /tiles/"
+  },
+  "implemented": {
+    "guides": [
+      "/ko/regions/burgundy",
+      "/ko/regions/barolo",
+      "/ko/regions/napa-valley",
+      "/en/regions/burgundy",
+      "/en/regions/barolo",
+      "/en/regions/napa-valley"
+    ],
+    "rendering": "build-time HTML via the existing Vite plugin and React server renderer; no application JavaScript needed",
+    "metadata": [
+      "language-specific title and description",
+      "self canonical",
+      "reciprocal ko/en hreflang",
+      "html lang",
+      "Open Graph"
+    ],
+    "sitemap_urls": 12,
+    "links": "cross-language, related guides, existing app/footer links, and region-specific map links preserving saved basemap",
+    "privacy": "legacy scene query links now also receive noindex/nofollow and no-referrer; short links already had these headers"
+  },
+  "verification": {
+    "web_build": "passed",
+    "vitest": {
+      "files": 3,
+      "tests": 27
+    },
+    "go": "TestRegionGuideStaticRoutes, TestLegacySharedMapNoIndex, TestSharedMapShell passed",
+    "browser": "All six pages on desktop/mobile with JS disabled: body, language, canonical, hreflang, language links, overflow. All three map entries: correct region, English, saved plan basemap retained. Screenshots inspected.",
+    "limits": [
+      "not deployed or submitted to search engines",
+      "no promise of indexing or rankings",
+      "existing non-guide pages still use their existing language/SSR model",
+      "no advertising, GA conversion configuration or blog publication",
+      "no application JS or GA tracking on the new static guide pages; map analytics remain unchanged"
+    ]
+  },
+  "next": [
+    "Review and approve commit/deployment separately",
+    "After deployment verify six public URLs and expanded sitemap, then request indexing as appropriate",
+    "Compare non-brand impressions and clicks after search engines recrawl; do not treat immediate absence as failure"
+  ],
+  "references": [
+    "https://developers.google.com/search/docs/advanced/crawling/managing-multi-regional-sites",
+    "https://searchadvisor.naver.com/guide/seo-help"
+  ]
+}

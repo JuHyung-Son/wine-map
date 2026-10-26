@@ -1978,5 +1978,8 @@
   "제목 없이 마커를 추가하고, 마커를 눌러 메모를 작성하거나 삭제할 수 있습니다.": "Add markers without titles. Click a marker to write a note or delete it.",
   "위치와 메모는 브라우저에 보관하며 공유할 때만 서버에 사본을 저장합니다. 짧은 링크를 받은 사람은 공유 당시의 마커와 메모를 읽을 수 있습니다.": "Locations and notes stay in your browser until shared. Sharing saves a snapshot on the server; recipients can read its markers and notes through a short link.",
   "이미지 저장에 마커를 포함하고 PNG 저장 옆에 이미지 복사를 추가했습니다. 자르기와 출처 설정도 동일하게 적용됩니다. 복사에는 브라우저의 클립보드 지원과 권한이 필요합니다.": "Saved images now include markers. Copy image, next to Save PNG, uses the same crop and attribution settings. Copying requires browser clipboard support and permission.",
-  "나파·소노마의 미확인·근사 위치 72개 지점을 재검토해 2곳을 수정했습니다. 모든 밭의 정확한 위치 확인이 완료된 것은 아닙니다.": "Reviewed 72 uncertain or approximate vineyard points in Napa and Sonoma and corrected two locations. Not all vineyard locations have been precisely verified."
+  "나파·소노마의 미확인·근사 위치 72개 지점을 재검토해 2곳을 수정했습니다. 모든 밭의 정확한 위치 확인이 완료된 것은 아닙니다.": "Reviewed 72 uncertain or approximate vineyard points in Napa and Sonoma and corrected two locations. Not all vineyard locations have been precisely verified.",
+  "부르고뉴 와인 지도": "Burgundy wine map",
+  "바롤로 와인 지도": "Barolo wine map",
+  "나파 밸리 와인 지도": "Napa Valley wine map"
 }

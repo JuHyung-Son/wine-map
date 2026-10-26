@@ -530,6 +530,25 @@ func (s *Server) handleTileJSON(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	p := filepath.Clean("/" + r.URL.Path)
+	// Region guides are generated HTML, never an SPA fallback for unknown slugs.
+	if strings.HasPrefix(p, "/ko/regions/") || strings.HasPrefix(p, "/en/regions/") {
+		canonical := strings.TrimSuffix(p, ".html")
+		if _, err := os.Stat(filepath.Join(s.webDir, canonical+".html")); err == nil {
+			if r.URL.Path != canonical {
+				target := canonical
+				if r.URL.RawQuery != "" {
+					target += "?" + r.URL.RawQuery
+				}
+				http.Redirect(w, r, target, http.StatusMovedPermanently)
+				return
+			}
+			p = canonical + ".html"
+		}
+	}
+	if r.URL.Query().Has("scene") {
+		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
+		w.Header().Set("Referrer-Policy", "no-referrer")
+	}
 	// Only real app routes receive an HTML shell; unknown URLs must be 404s.
 	switch p {
 	case "/index.html", "/about.html", "/guide.html", "/privacy.html", "/contact.html", "/releases.html":

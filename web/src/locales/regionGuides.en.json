@@ -1,0 +1,58 @@
+{
+  "common": {
+    "map": "Wine map",
+    "language": "Language",
+    "skip": "Skip to content",
+    "open": "Explore this region on the map",
+    "explore": "How to explore with WineGIS",
+    "steps": [
+      "Start with the region, then zoom in to compare names and boundaries. Click a mapped feature to read its details and available sources.",
+      "Switch between the base maps or use terrain tools where available. A mapped boundary, vineyard location and winery address describe different things.",
+      "Add your own location markers and optional notes. They stay in your browser until you explicitly share a snapshot."
+    ],
+    "limits": "Coverage and limitations",
+    "related": "Explore another wine region",
+    "sources": "Sources",
+    "reviewed": "Content reviewed",
+    "guide": "User guide",
+    "about": "About",
+    "privacy": "Privacy",
+    "contact": "Report a correction",
+    "disclaimer": "An educational reference, not a legal boundary or ownership survey. Consult the original sources for official definitions."
+  },
+  "regions": {
+    "burgundy": {
+      "title": "Burgundy wine map: villages, climats and appellations",
+      "description": "Explore Burgundy villages and vineyard climats on an interactive wine map. Understand Regional, Village, Premier Cru and Grand Cru labels, with sources and coverage notes.",
+      "intro": "A Burgundy label can name a broad appellation, a village or a particular vineyard site. Use the map to put those names in place before comparing nearby vineyards.",
+      "sections": [
+        {"title":"Read the appellation before comparing vineyards","text":"Burgundy is commonly explained through Regional, Village, Premier Cru and Grand Cru levels. Premier Cru sites belong to village appellations; Grand Cru names identify their own appellations. A similar-sounding place name does not establish the same classification."},
+        {"title":"Explore the Côte de Nuits and Côte de Beaune","text":"Start with village names such as Gevrey-Chambertin, Meursault and Puligny-Montrachet, then zoom in to the mapped vineyard sites. WineGIS lets you compare their relative positions without treating a producer's address as the location of every vineyard it uses."},
+        {"title":"What does a climat mean?","text":"In Burgundy, a climat is a named vineyard site. Locate the name, read the mapped feature's appellation and check the source rather than assuming every named plot has the same status. The map is a starting point for understanding the label, not a substitute for the appellation rules."}
+      ],
+      "limitations":"The detailed vineyard view focuses on the coverage present in WineGIS, particularly the Côte d’Or. It is not a complete parcel inventory for all Burgundy. INAO reference boundaries, locality names and producer information have different meanings; they do not establish current ownership."
+    },
+    "barolo": {
+      "title": "Barolo wine map: MGA areas and villages",
+      "description": "Explore Barolo's villages and MGA geographical mentions on a wine map. Learn what MGA names mean and distinguish appellations, administrative areas and producer locations.",
+      "intro": "Barolo comes from the Langhe in Piedmont, Italy. Its place names become easier to follow when you separate the DOCG, villages, additional geographical mentions and individual producers.",
+      "sections": [
+        {"title":"What is an MGA?","text":"MGA means Menzione Geografica Aggiuntiva: an additional geographical mention. Barolo's MGA names were formally recognised in the production rules in 2010. They identify geography; WineGIS does not present them as Burgundy-style Premier Cru or Grand Cru rankings."},
+        {"title":"Start with the villages","text":"Explore names such as Barolo, La Morra and Serralunga d’Alba to get your bearings, then read the available geographical and producer details. The production zone includes all or part of several municipalities, so a municipal outline is not automatically the DOCG boundary."},
+        {"title":"Separate producer and vineyard locations","text":"A producer marker can help locate the winery, but it does not prove ownership or identify every vineyard supplying a wine. Use the detail panel and its sources to distinguish a producer's address from a named geographical area."}
+      ],
+      "limitations":"WineGIS currently emphasises appellation information, MGA names and producers in Barolo. Municipal reference boundaries shown for some places are not the complete DOCG boundary or a vineyard ownership map. Missing geometry is not filled with an invented vineyard outline."
+    },
+    "napa-valley": {
+      "title": "Napa Valley wine map: AVAs, wineries and vineyard locations",
+      "description": "Explore Napa Valley AVAs and available winery and vineyard locations. Distinguish appellation boundaries from winery addresses and uncertain vineyard points.",
+      "intro": "Napa Valley is both a familiar wine name and an American Viticultural Area. Use the map to understand the smaller named AVAs and how winery addresses relate to the surrounding geography.",
+      "sections": [
+        {"title":"Read an AVA as a geographical area","text":"An American Viticultural Area identifies a defined grape-growing region. Napa Valley contains smaller, nested AVAs. These geographical boundaries are not individual vineyard ownership lines or a Burgundy-style quality ranking."},
+        {"title":"Compare places along the valley and hills","text":"Search for names such as Oakville, Rutherford and Stags Leap District, then compare their locations on the map. Check each detail panel for the meaning and source of its boundary rather than assuming the same thing is represented by every outline."},
+        {"title":"A winery pin is not a vineyard boundary","text":"A winery or tasting-room address may differ from the land where grapes are grown. WineGIS distinguishes producer locations, vineyard points and reference boundaries. An uncertain or approximate point remains labelled as such; a search result alone does not establish a vineyard's exact position."}
+      ],
+      "limitations":"Not every Napa Valley vineyard has a verified location in WineGIS. Approximate and unresolved locations remain distinct from confirmed information. AVA map layers are references; the official federal descriptions take precedence. Personal markers are your notes, not verified vineyard records."
+    }
+  }
+}
