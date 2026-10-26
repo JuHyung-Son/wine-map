@@ -12,6 +12,9 @@ class GoogleRecheckTest(unittest.TestCase):
         audit = json.loads((ROOT / 'docs/us-vineyard-google-recheck-2026-10-20.json').read_text())
         registry = json.loads((ROOT / 'docs/us-vineyard-registration-2026-10-20.json').read_text())
         current = {v['id']: v for v in registry['vineyards']}
+        # Compare the historical audit to the state before the later reviewed corrections.
+        later = json.loads((ROOT / 'docs/us-vineyard-google-recheck-2026-10-26.json').read_text())
+        current.update({e['catalog_id']: e['before_registration'] for e in later['entries'] if e['status'] == 'corrected-google-place'})
         self.assertEqual(len(audit['entries']), audit['initial_target_count'])
         self.assertEqual(len({e['id'] for e in audit['entries']}), 100)
         self.assertEqual(dict(collections.Counter(e['status'] for e in audit['entries'])), audit['result_counts'])

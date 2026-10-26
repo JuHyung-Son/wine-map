@@ -2997,51 +2997,31 @@
     {
       "id": "named-cappella",
       "name": "Cappella",
-      "source_url": "https://abreuvineyards.com/wines/cappella/",
+      "source_url": "https://www.google.com/maps/place/Capella+Vineyard/@38.4956378,-122.4744763,672m/data=!3m2!1e3!4b1!4m6!3m5!1s0x808451a4e9f6a52b:0xb6ffc0f906460ea4!8m2!3d38.4956378!4d-122.4744763!16s%2Fg%2F11s51b13qp",
       "lonlat": [
-        -122.4731055,
-        38.4950125
+        -122.4744763,
+        38.4956378
       ],
       "uncertainty_m": 250,
       "reference_sources": [
+        "https://abreuvineyards.com/wines/cappella/",
         "https://maitredechai.ca/wp-content/uploads/2016/12/Abreu-Cappella-2014.pdf",
         "https://napa.legistar.com/View.ashx?GUID=1B0919EC-99DD-4409-A409-0999426F434C&ID=14123967&M=F",
         "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash+IN+%28%27027-160-063-000%27%2C%27018-132-003-000%27%2C%27027-470-007-000%27%2C%27027-470-025-000%27%2C%27027-480-033-000%27%2C%27027-480-034-000%27%2C%27031-010-013-000%27%2C%27031-020-013-000%27%2C%27047-030-005-000%27%2C%27047-080-001-000%27%2C%27047-080-027-000%27%2C%27052-130-046-000%27%2C%27052-130-049-000%27%2C%27052-130-064-000%27%2C%27018-040-019-000%27%2C%27018-310-025-000%27%2C%27022-031-001-000%27%2C%27024-332-021-000%27%2C%27025-180-013-000%27%2C%27030-020-002-000%27%2C%27030-020-023-000%27%2C%27030-120-020-000%27%2C%27030-120-033-000%27%2C%27030-120-034-000%27%2C%27034-170-016-000%27%2C%27030-200-030-000%27%2C%27018-310-003-000%27%2C%27030-020-022-000%27%2C%27009-470-025-000%27%2C%27009-450-010-000%27%2C%27009-392-017-000%27%2C%27036-090-002-000%27%29&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cdescr&outSR=4326&f=geojson",
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
       ],
       "review": {
-        "method": "Owner explicitly identifies six-acre vineyard leased from Catholic Church next to cemetery and Spring Creek. County vineyard assessment names Roman Catholic Bishop of Santa Rosa, APN009-392-017, 5.41 planted acres. Parcel directly borders Holy Cross Catholic cemetery on Spring Street. Select actual planted rows in this parcel, NOT cemetery grounds, public-cemetery registered field3227812 or neighboring Hayne/Bourn vines. Indicative uncertainty, not measured survey accuracy. Cadastral outline used only for registration QA, never imported as vineyard/ownership boundary. No Google Maps coordinates/place data used.",
-        "pixel": [
-          620,
-          690
+        "accessed": "2026-10-26",
+        "method": "Google Maps 표기 Capella Vineyard. Abreu 공식 Cappella 설명의 St. Helena 서쪽, 가톨릭 묘지에 인접한 6에이커 밭과 대조했다. 위성영상에서 Spring Street와 Spring Brook Court 부근 밭의 서쪽 진입부에 표식이 있으며 Holy Cross Catholic Cemetery가 바로 남쪽에 있다. 기존 밭 내부 추정점 대신 해당 밭 장소 표식을 사용한다. 표식은 입구 부근 대표점이지 밭 중심점·실측 GPS·소유 경계가 아니다. Google의 폐업 표시는 장소 등록 상태일 뿐 포도밭 소멸이나 생산 중단의 근거로 사용하지 않는다.",
+        "coord_evidence": "https://www.google.com/maps/place/Capella+Vineyard/@38.4956378,-122.4744763,672m/data=!3m2!1e3!4b1!4m6!3m5!1s0x808451a4e9f6a52b:0xb6ffc0f906460ea4!8m2!3d38.4956378!4d-122.4744763!16s%2Fg%2F11s51b13qp",
+        "identity_sources": [
+          "https://abreuvineyards.com/wines/cappella/"
         ],
-        "reference": {
-          "href": "https://server.arcgisonline.com/arcgis/rest/directories/arcgisoutput/World_Imagery_MapServer/_ags_map48ce74ee05644698833650bfe6df92ee.jpg",
-          "width": 1600,
-          "height": 1600,
-          "extent": {
-            "xmin": -13633988.834691647,
-            "ymin": 4649085.925867457,
-            "xmax": -13633098.278765298,
-            "ymax": 4649976.481793806,
-            "spatialReference": {
-              "wkid": 102100,
-              "latestWkid": 3857
-            }
-          },
-          "scale": 2103.6712092216408,
-          "request": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.4762055371841%2C38.491581961975555%2C-122.46820553718409%2C38.497581961975555&bboxSR=4326&imageSR=3857&size=1600%2C1600&format=jpg&f=json"
-        },
-        "identity_parcel": {
-          "streetaddr": null,
-          "descr": "VINEYARD LAND >5 AC",
-          "gis_acres": 7.87,
-          "asmtwithdash": "009-392-017-000",
-          "acres": 7.85,
-          "objectid": 29870367
-        },
-        "reference_image_sha256": "8f3aab98e359f56554d938c6914a26376718fa37cbd6693c9509ce946c25898b"
-      }
+        "previous_registration": "docs/us-vineyard-google-recheck-2026-10-26.json"
+      },
+      "source": "google-maps",
+      "location_method": "google-maps",
+      "accessed": "2026-10-26"
     },
     {
       "id": "named-madrona-ranch",
@@ -3339,13 +3319,14 @@
     {
       "id": "named-pagani-ranch",
       "name": "Pagani Ranch",
-      "source_url": "https://www.biale.com/wp-content/uploads/2024/01/Biale-2021-Pagani-Ranch-Zinfandel-Fact-Sheet.pdf",
+      "source_url": "https://www.google.com/maps/place/Pagani+Ranch/@38.3938501,-122.5338435,17z/data=!3m1!4b1!4m6!3m5!1s0x80845276fb6172cb:0x8825e34c4d25289a!8m2!3d38.3938501!4d-122.5338435!16s%2Fg%2F113hgl8d_",
       "lonlat": [
-        -122.5338052,
-        38.3903794
+        -122.5338435,
+        38.3938501
       ],
       "uncertainty_m": 250,
       "reference_sources": [
+        "https://www.biale.com/wp-content/uploads/2024/01/Biale-2021-Pagani-Ranch-Zinfandel-Fact-Sheet.pdf",
         "https://historicvineyardsociety.org/vineyard/pagani-ranch",
         "https://www.ridgewine.com/vineyards/pagani-ranch/",
         "https://www.dandb.com/businessdirectory/paganiranch-glenellen-ca-23186558.html",
@@ -3353,129 +3334,18 @@
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
       ],
       "review": {
-        "method": "Primary sourcingproducer Biale explicitly identifies intersection DunbarRd/Highway12 and iconicwhitebarn amongst vines. HVS owner-submitted site description independently identifies same intersection. County exact10750Highway12 estateparcel053-150-001 (181.71totalpropertyacres, NOT vineyardacreage), consistentbusinessgrapegroweraddressLouisPagani. Currentimagery matches intersection,whitebarnand distinctiveheadtrainedolderblockswestofHighway12/northDunbar. Select oldvineplantedblocknorthwestwhitebarn withinmatchedproperty. PoorfitofolderregionalRidgemapnotused. Indicative250mallowance,not surveyGPS. Cadastraloutline not imported as vineyardboundary; noGoogleMapscoordinates/place data used.",
-        "pixel": [
-          1050,
-          1150
+        "accessed": "2026-10-26",
+        "method": "Google Maps의 Pagani Ranch 포도 농장 장소 표식. Biale 자료와 소유자 제출 HVS 설명의 Highway 12와 Dunbar Road 교차로, 흰 헛간 및 오래된 포도밭을 대조했다. Google 위성영상에서 표식은 Highway 12 서쪽의 오래된 포도나무 식재 블록 안에 있다. 기존 수동 추정점보다 북쪽에 있는 명시된 밭 장소 좌표로 보정한다. 실측 GPS·필지 경계·품질 등급을 뜻하지 않으며 기존 250m 참고 오차를 임의로 줄이지 않는다.",
+        "coord_evidence": "https://www.google.com/maps/place/Pagani+Ranch/@38.3938501,-122.5338435,17z/data=!3m1!4b1!4m6!3m5!1s0x80845276fb6172cb:0x8825e34c4d25289a!8m2!3d38.3938501!4d-122.5338435!16s%2Fg%2F113hgl8d_",
+        "identity_sources": [
+          "https://www.biale.com/wp-content/uploads/2024/01/Biale-2021-Pagani-Ranch-Zinfandel-Fact-Sheet.pdf",
+          "https://historicvineyardsociety.org/vineyard/pagani-ranch"
         ],
-        "reference": {
-          "href": "https://server.arcgisonline.com/arcgis/rest/directories/arcgisoutput/World_Imagery_MapServer/_ags_map3489b6c1400847259b8c46bd2fce34e8.jpg",
-          "width": 1600,
-          "height": 1600,
-          "extent": {
-            "xmin": -13641423.55210062,
-            "ymin": 4634282.742762101,
-            "xmax": -13639865.079229511,
-            "ymax": 4635841.215633209,
-            "spatialReference": {
-              "wkid": 102100,
-              "latestWkid": 3857
-            }
-          },
-          "scale": 3681.4246161312713,
-          "request": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.54299274%2C38.38777957%2C-122.52899273999999%2C38.397779570000004&bboxSR=4326&imageSR=3857&size=1600%2C1600&format=jpg&f=json"
-        },
-        "identity_parcel": {
-          "OBJECTID": 79659,
-          "APN": "053-150-001",
-          "Asmt": "053150001000",
-          "TaxRateArea": "158009",
-          "UseCode": "0521",
-          "SitusFormatted1": "10750 HWY 12",
-          "SitusFormatted2": "GLEN ELLEN* CA",
-          "Taxability": 1,
-          "TaxRateAreaDescription": "Unincorporated",
-          "UseCodeDescription": "NON-IRRIGATED VINEYARD W/RES",
-          "UseCodeType": "Agricultural",
-          "LandSizeAcres": 181.71,
-          "LandSizeSqft": 0,
-          "Value601RollYear": 2026,
-          "Value601Land": 1183076,
-          "Value601Structure": 446548,
-          "Value601Fixtures": 160550,
-          "Value601FixturesRP": 224768,
-          "Value601Growing": 166687,
-          "Value601TotalLI": 2254089,
-          "Value601PPBusiness": 72460,
-          "Value601PPMobileHome": 0,
-          "Value601ExemptionHomeowner": 0,
-          "Value601ExemptionOther": 0,
-          "Value601NetValue": 2254089,
-          "Value601ExemptionCodeOther": "",
-          "Shape__Area": 8083088.306175592,
-          "Shape__Length": 12267.884328421087,
-          "LevelNum": "1",
-          "Type": "PCL",
-          "POCity": "Glen Ellen",
-          "CityType": "Unincorporated",
-          "SOI": null,
-          "UGB": null,
-          "SupNum": 1,
-          "Supervisor": "Rebecca Hermosillo",
-          "URL": "https://sonomacounty.ca.gov/Board-of-Supervisors/District-1/",
-          "Book": "053",
-          "SecuredAsmt": 1,
-          "LowValue": 0,
-          "AsmtStatus": "A",
-          "AsmtDescription": "",
-          "UnsecAsmtDesc": null,
-          "CurrentDocNum": "2024R027393",
-          "CurrentDocDate": 1719298800000,
-          "TaxabilityFull": "051",
-          "TaxabilityDescription": "PROPERTY UNDER CLCA/BUS",
-          "HasPool": 0,
-          "SitusStreetNo": "10750",
-          "SitusDirection": "",
-          "SitusStreetName": "HWY 12",
-          "SitusStreetType": "",
-          "SitusUnitNumber": "",
-          "SitusCity": "UGE",
-          "IsRestricted": 1,
-          "ContractNo": "",
-          "ContractEffDate": 5126400000,
-          "ContractExpDate": null,
-          "NonRenewal": 1,
-          "BuildingIsPrimary": 1,
-          "BuildingPrimarySize": 2366,
-          "BuildingPrimaryCount": 1,
-          "BuildingPrimaryUnitCount": 1,
-          "BuildingPrimaryGrgeAttached": 648,
-          "BuildingPrimaryCarport": null,
-          "BuildingPrimaryStories": 2,
-          "BuildingPrimaryQualityClass": "CD060C",
-          "BuildingPrimaryYearBuilt": 1892,
-          "BuildingPrimaryEffectiveYear": 1960,
-          "BuildingPrimaryTotalRooms": 6,
-          "BuildingPrimaryBedRooms": 4,
-          "BuildingPrimaryBaths": 1,
-          "BuildingPrimaryHalfBaths": 0,
-          "BuildingPrimaryFirePlaces": 2,
-          "BuildingIsSecondary": 1,
-          "BuildingSecondarySize": 10866,
-          "BuildingSecondaryCount": 7,
-          "BuildingSecondaryUnitCount": 2,
-          "BuildingSecondaryGrgeAttached": null,
-          "BuildingSecondaryGrgeDetached": null,
-          "BuildingSecondaryCarport": null,
-          "SaleRecordingDate": null,
-          "SaleDocNum": null,
-          "SaleSalesPrice": null,
-          "SaleTranserType": null,
-          "SaleMultiParcel": 0,
-          "SalePriorRecordingDate": null,
-          "SalePriorDocNum": null,
-          "SalePriorSalesPrice": null,
-          "SalePriorTransferType": null,
-          "SalePriorMultiParcel": 0,
-          "XCoord": 6408043.43200423,
-          "YCoord": 1905316.44814027,
-          "Lat": 38.39277957,
-          "Long": -122.53599274,
-          "last_edited_date": 1782394755000,
-          "MegabyteUpdated": 1792404178000
-        },
-        "reference_image_sha256": "a307e2b60acb83b422f179ec0fe81dd468fc3d636f679f03eb740d26fbc4f84d"
-      }
+        "previous_registration": "docs/us-vineyard-google-recheck-2026-10-26.json"
+      },
+      "source": "google-maps",
+      "location_method": "google-maps",
+      "accessed": "2026-10-26"
     },
     {
       "id": "named-durell-vineyard",

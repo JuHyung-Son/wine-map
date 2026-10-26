@@ -1194,7 +1194,8 @@
       "https://maitredechai.ca/wp-content/uploads/2016/12/Abreu-Cappella-2014.pdf",
       "https://napa.legistar.com/View.ashx?GUID=1B0919EC-99DD-4409-A409-0999426F434C&ID=14123967&M=F",
       "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash+IN+%28%27027-160-063-000%27%2C%27018-132-003-000%27%2C%27027-470-007-000%27%2C%27027-470-025-000%27%2C%27027-480-033-000%27%2C%27027-480-034-000%27%2C%27031-010-013-000%27%2C%27031-020-013-000%27%2C%27047-030-005-000%27%2C%27047-080-001-000%27%2C%27047-080-027-000%27%2C%27052-130-046-000%27%2C%27052-130-049-000%27%2C%27052-130-064-000%27%2C%27018-040-019-000%27%2C%27018-310-025-000%27%2C%27022-031-001-000%27%2C%27024-332-021-000%27%2C%27025-180-013-000%27%2C%27030-020-002-000%27%2C%27030-020-023-000%27%2C%27030-120-020-000%27%2C%27030-120-033-000%27%2C%27030-120-034-000%27%2C%27034-170-016-000%27%2C%27030-200-030-000%27%2C%27018-310-003-000%27%2C%27030-020-022-000%27%2C%27009-470-025-000%27%2C%27009-450-010-000%27%2C%27009-392-017-000%27%2C%27036-090-002-000%27%29&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cdescr&outSR=4326&f=geojson",
-      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "https://www.google.com/maps/place/Capella+Vineyard/@38.4956378,-122.4744763,672m/data=!3m2!1e3!4b1!4m6!3m5!1s0x808451a4e9f6a52b:0xb6ffc0f906460ea4!8m2!3d38.4956378!4d-122.4744763!16s%2Fg%2F11s51b13qp"
     ]
   },
   {
@@ -2006,7 +2007,8 @@
       "https://www.ridgewine.com/vineyards/pagani-ranch/",
       "https://www.dandb.com/businessdirectory/paganiranch-glenellen-ca-23186558.html",
       "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=SitusFormatted1+LIKE+%271945%25FELDER%25%27+OR+SitusFormatted1+LIKE+%271971%25FELDER%25%27+OR+SitusFormatted1+LIKE+%2710750%25SONOMA%25%27+OR+SitusFormatted1+LIKE+%2710750%25HWY%25%27+OR+SitusFormatted1+LIKE+%27%25GREEN+VALLEY+SCHOOL%25%27&outFields=%2A&outSR=4326&f=geojson",
-      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "https://www.google.com/maps/place/Pagani+Ranch/@38.3938501,-122.5338435,17z/data=!3m1!4b1!4m6!3m5!1s0x80845276fb6172cb:0x8825e34c4d25289a!8m2!3d38.3938501!4d-122.5338435!16s%2Fg%2F113hgl8d_"
     ]
   },
   {

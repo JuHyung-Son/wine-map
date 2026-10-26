@@ -15,8 +15,11 @@ export function setAnalyticsRegion(region: string) { selectedRegion = region; }
 const CATEGORIES: Record<string, readonly string[]> = {
   media_type: ["image", "video"],
   export_method: ["download", "share"],
-  action: ["save", "load", "share", "generate", "export"],
+  action: ["create", "update", "delete", "open", "save", "load", "share", "generate", "export"],
   result: ["start", "generated", "download_requested", "share_resolved", "cancelled", "error", "success", "requested", "completed", "dismissed"],
+  interaction_source: ["user", "initial", "shared_link", "saved_scene", "film"],
+  pin_count_bucket: ["0", "1", "2-5", "6-20", "21-50"],
+  link_format: ["short", "legacy"],
   guide_step: ["welcome", "search", "regions", "details", "layers", "terrain", "image", "scenes", "video", "help"],
 };
 // Never send free text (search queries, error messages, contact fields) to GA.
@@ -32,7 +35,7 @@ export function analyticsLocation(href: string): string {
     const v = u.searchParams.get(key);
     if (v && /^[a-zA-Z0-9_-]{1,100}$/.test(v)) query.set(key,v);
   }
-  return u.origin + u.pathname + (query.size ? `?${query}` : "");
+  return u.origin + (u.pathname.startsWith("/s/") ? "/s/shared" : u.pathname) + (query.size ? `?${query}` : "");
 }
 export function initAnalytics() {
   if (on || !GA_ID || import.meta.env.DEV || location.hostname !== "winegis.com") return;
@@ -63,5 +66,9 @@ export function initAnalytics() {
   window.addEventListener("unhandledrejection", () => send("unhandled_rejection"));
 }
 export function track(name: string, params: Params = {}) {
-  if (on) window.gtag?.("event", name, { selected_region: selectedRegion, ui_language: getLocale(), measurement_version: "2", ...analyticsParams(params) });
+  if (on) window.gtag?.("event", name, { selected_region: selectedRegion, ui_language: getLocale(), measurement_version: "3", ...analyticsParams(params) });
+}
+
+export function pinCountBucket(count: number): string {
+  return count <= 0 ? "0" : count === 1 ? "1" : count <= 5 ? "2-5" : count <= 20 ? "6-20" : "21-50";
 }

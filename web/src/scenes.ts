@@ -1,3 +1,4 @@
+import {readAnnotations, type Annotation} from './annotations';
 import { readFilm, type FilmSettings } from './filming';
 import { readCamera, readShare, shareURL, type Camera, type LibraryItem } from './library';
 import { REGIONS, type RegionId } from './regions';
@@ -6,19 +7,20 @@ import type { Basemap, Analysis } from './map/style';
 export interface Scene {
   camera: Camera; region: RegionId; basemap: Basemap; analysis: Analysis;
   layers: LayerToggles; terrain: boolean; lang: 'ko' | 'en';
+  annotations?: Annotation[];
   item?: Pick<LibraryItem, 'kind' | 'id'>;
 }
 export interface SavedScene { id: string; name: string; scene: Scene; folderId?: string }
 export const SCENES_KEY = 'winegis.scenes.v1';
 export function sceneURL(origin: string, scene: Scene): string {
   const url = new URL(shareURL(origin, scene.item ? {...scene.item, name: ''} : null, scene.lang, scene.camera, scene.terrain));
-  url.searchParams.set('scene', JSON.stringify({v:1, region:scene.region, basemap:scene.basemap, analysis:scene.analysis, layers:scene.layers}));
+  url.searchParams.set('scene', JSON.stringify({v:1, region:scene.region, basemap:scene.basemap, analysis:scene.analysis, layers:scene.layers, ...(scene.annotations ? {annotations:scene.annotations} : {})}));
   return url.href;
 }
 export function readScene(search: string): Scene | null {
   try {
     const q = new URLSearchParams(search), raw = q.get('scene');
-    if (!raw || raw.length > 3000) return null;
+    if (!raw || raw.length > 700000) return null;
     const s = JSON.parse(raw), camera = readCamera(q.get('view')), lang = q.get('lang');
     if (!s || s.v !== 1 || !Object.hasOwn(REGIONS,s.region) || !camera || !['ko','en'].includes(lang ?? '') || !['satellite','plan'].includes(s.basemap) || !['none','slope','aspect'].includes(s.analysis)) return null;
     // Preserve existing saved scenes when adding the vineyard layer control.
@@ -27,8 +29,10 @@ export function readScene(search: string): Scene | null {
     if (q.has('terrain') && q.get('terrain') !== '1') return null;
     const item = readShare(search)?.item;
     if ((q.has('kind') || q.has('id')) && !item) return null;
+    const annotations = readAnnotations(s.annotations ?? []);
+    if (!annotations) return null;
     const layers = Object.fromEntries(Object.keys(DEFAULT_LAYERS).map(k => [k,s.layers[k]])) as unknown as LayerToggles;
-    return {camera, region:s.region, basemap:s.basemap, analysis:s.analysis, layers, lang:lang as Scene['lang'], terrain:q.get('terrain') === '1', ...(item ? {item} : {})};
+    return {...(s.annotations ? {annotations} : {}), camera, region:s.region, basemap:s.basemap, analysis:s.analysis, layers, lang:lang as Scene['lang'], terrain:q.get('terrain') === '1', ...(item ? {item} : {})};
   } catch { return null; }
 }
 export function readScenes(raw: string | null): SavedScene[] {

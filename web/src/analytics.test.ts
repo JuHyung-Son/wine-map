@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { analyticsLocation, analyticsParams } from "./analytics";
+import { analyticsLocation, analyticsParams, pinCountBucket } from "./analytics";
 
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.resetModules(); });
 describe("analytics privacy and event contract", () => {
@@ -34,8 +34,15 @@ describe("analytics privacy and event contract", () => {
     const calls=win.dataLayer.map(x=>Array.from(x as ArrayLike<unknown>));
     expect(append).toHaveBeenCalledTimes(1);
     expect(calls[1][2]).toMatchObject({page_location:"https://winegis.com/",page_referrer:"https://example.com",allow_google_signals:false});
-    expect(calls[2]).toEqual(["event","select_feature",{selected_region:"burgundy",ui_language:"ko",measurement_version:"2",region:"bordeaux",entry_point:"map"}]);
+    expect(calls[2]).toEqual(["event","select_feature",{selected_region:"burgundy",ui_language:"ko",measurement_version:"3",region:"bordeaux",entry_point:"map"}]);
     for(let i=0;i<12;i++) listeners.error();
     expect(win.dataLayer).toHaveLength(13);
   });
+});
+
+it('only sends controlled sharing metadata, never pin text, coordinates or identifiers',()=>{
+ expect(analyticsParams({interaction_source:'saved_scene',pin_count_bucket:'2-5',link_format:'short',title:'secret',memo:'private',position:'1,2',share_id:'secret',annotation_id:'secret'})).toEqual({interaction_source:'saved_scene',pin_count_bucket:'2-5',link_format:'short'});
+ expect(analyticsParams({interaction_source:'private',pin_count_bucket:'37',link_format:'secret'})).toEqual({});
+ expect([0,1,2,5,6,20,21,50].map(pinCountBucket)).toEqual(['0','1','2-5','2-5','6-20','6-20','21-50','21-50']);
+ expect(analyticsLocation('https://winegis.com/s/secret?scene=private&lang=ko')).toBe('https://winegis.com/s/shared?lang=ko');
 });

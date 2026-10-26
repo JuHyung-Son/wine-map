@@ -1,0 +1,2265 @@
+{
+  "accessed": "2026-10-26",
+  "scope": "나파·소노마의 ? / ≈ 표시 Point 72개 지점(71개 이름, Park Avenue 2개 품종 후보). 다른 산지와 기존 경계는 제외.",
+  "method": "일반 Google Maps UI의 로딩 완료 후 보이는 장소·주소를 관찰. 검색 결과 목록에는 광고가 포함될 수 있어 이름·위치 근거 없이 채택하지 않음. 변경한 2곳만 Google 위성영상과 생산자 위치 설명까지 대조. 로그인 계정·리뷰 작성자 등 개인 정보는 저장하지 않음.",
+  "target_count": 72,
+  "result_counts": {
+    "not-resolved": 63,
+    "corrected-google-place": 2,
+    "existing-google-place-found": 7
+  },
+  "all_searches_completed": true,
+  "all_locations_resolved": false,
+  "entries": [
+    {
+      "geometry_id": "registered-hop-barn-hill",
+      "name": "Hop Barn Hill",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.832345,
+        38.486316
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "6ee21c2f0a5bef683166a10ab7ada23bf0572acb5415b78cc6ae13e250d3249f",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Hop Barn Hill Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Hop%20Barn%20Hill%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Sonoma Wine Rides",
+            "To Kalon Collective",
+            "Tin Barn Vineyards",
+            "BarnHill Vineyards",
+            "Gundlach Bundschu Winery"
+          ]
+        },
+        {
+          "query": "Martinelli Hop Barn Hill Vineyard",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Hop%20Barn%20Hill%20Vineyard",
+          "observed_results": [
+            "BarnHill Vineyards (Anna, Texas)"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-bondi-home-ranch",
+      "name": "Bondi Home Ranch",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.853733,
+        38.384947
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "ec6c7648c0e8c357c1d3cb356b3d63f946c0bde4fd85c227d88a20d568a7c16a",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Bondi Home Ranch Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Bondi%20Home%20Ranch%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Buena Vista Winery & Chateau Buena Vista",
+            "바르톨로뮤 에스타테 와이너리",
+            "Martinelli Vineyards & Winery",
+            "Homewood Winery",
+            "Bennett Valley Cellars",
+            "Bedrock Wine Co. - By Appointment"
+          ]
+        },
+        {
+          "query": "Martinelli Bondi Home Ranch",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Bondi%20Home%20Ranch",
+          "observed_results": [
+            "결과 없음"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-giuseppe-luisa",
+      "name": "Giuseppe & Luisa",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.82101,
+        38.491899
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "9352f8eb601031df044ab0054a2eded1f5cadcc03f90dbb44924b9e81f7ad003",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Giuseppe Luisa Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Giuseppe%20Luisa%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Bartholomew Estate Winery",
+            "To Kalon Collective",
+            "Jacuzzi Family Vineyards",
+            "Sosie Wines"
+          ]
+        },
+        {
+          "query": "Martinelli Giuseppe Luisa vineyard",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Giuseppe%20Luisa%20vineyard",
+          "observed_results": [
+            "Martinelli Vineyards & Winery"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-jackass-hill",
+      "name": "Jackass Hill",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.915042,
+        38.495693
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "6c5e708fd0aa259dfeabe7f4fa0ff2078fa67bf35a87c595f2e6feb33352dfe3",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Jackass Hill vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Jackass%20Hill%20vineyard%20Sonoma",
+          "observed_results": [
+            "소노마"
+          ]
+        },
+        {
+          "query": "Martinelli Jackass Hill vineyard",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Jackass%20Hill%20vineyard",
+          "observed_results": [
+            "결과 없음"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-jackass-vineyard",
+      "name": "Jackass Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.930101,
+        38.479693
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "7b2e794e9e47d32e9e4df5845a065089d5463697e339cdb182600746dd8feae5",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Jackass Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Jackass%20Vineyard%20Sonoma",
+          "observed_results": [
+            "소노마"
+          ]
+        },
+        {
+          "query": "Martinelli Jackass vineyard",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Jackass%20vineyard",
+          "observed_results": [
+            "Martinelli Vineyards & Winery"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-sky-ridge-vineyard",
+      "name": "Sky Ridge Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.939759,
+        38.492516
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "47f86a2a8fbc9cd75f26231c1330e26a77aaeea45a840b1a1fda30b2f7f60199",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Sky Ridge Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Sky%20Ridge%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Sonoma Wine Rides",
+            "TWOMEY Russian River Valley",
+            "Ridge Vineyards - Lytton Springs",
+            "Sky Vineyards"
+          ]
+        },
+        {
+          "query": "Martinelli Sky Ridge Vineyard",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Sky%20Ridge%20Vineyard",
+          "observed_results": [
+            "Martinelli Vineyards & Winery",
+            "Martinelli Blue Slide Ridge Vineyard"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-lolita-ranch",
+      "name": "Lolita Ranch",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.919251,
+        38.508908
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "67f8e6994ed83d9df3fb881052a4251bfc86f40b671cf9f5fb9d2bfc6ce982e3",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Lolita Ranch vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Lolita%20Ranch%20vineyard%20Sonoma",
+          "observed_results": [
+            "소노마"
+          ]
+        },
+        {
+          "query": "Martinelli Lolita Ranch",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Lolita%20Ranch",
+          "observed_results": [
+            "결과 없음"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-moonshine-ranch",
+      "name": "Moonshine Ranch",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.801926,
+        38.512645
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "c5b6c51e3719b2f13f4c00fe2fecebc1cf9f80c32a5a90c9909aee233f64d47f",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Moonshine Ranch vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Moonshine%20Ranch%20vineyard%20Sonoma",
+          "observed_results": [
+            "Sonoma Wine Rides",
+            "Bartholomew Estate Winery",
+            "Moon Hollow Estate Wines",
+            "Nicholson Ranch Winery",
+            "Repris / Moon Mountain Vineyard"
+          ]
+        },
+        {
+          "query": "Martinelli Moonshine Ranch",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Moonshine%20Ranch",
+          "observed_results": [
+            "Martinelli Charles Ranch Vineyard"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-vellutini-ranch",
+      "name": "Vellutini Ranch",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.941861,
+        38.504354
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "64136e9ed8b2f01ff5895aefe4785b3262019b400f2b34d740c4c36af35ccc5a",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Vellutini Ranch vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Vellutini%20Ranch%20vineyard%20Sonoma",
+          "observed_results": [
+            "Martinelli Vineyards & Winery"
+          ]
+        },
+        {
+          "query": "Martinelli Vellutini Ranch",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Vellutini%20Ranch",
+          "observed_results": [
+            "Martinelli Charles Ranch Vineyard"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-zio-tony-ranch",
+      "name": "Zio Tony Ranch",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.85445,
+        38.432575
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "ec64679a9cc9299b54b44b9247a6ef19c5c6ab83eb2fbd19dfba1df9060d3a1a",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Zio Tony Ranch vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Zio%20Tony%20Ranch%20vineyard%20Sonoma",
+          "observed_results": [
+            "Lazy Dog Vineyards"
+          ]
+        },
+        {
+          "query": "Martinelli Zio Tony Ranch",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Zio%20Tony%20Ranch",
+          "observed_results": [
+            "Martinelli Charles Ranch Vineyard"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-chico-s-hill",
+      "name": "Chico’s Hill",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.931524,
+        38.507756
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "56950df5643b73cee56cacfc29bef31aec7aed407fbdb06461490deefff0dd8e",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Chico Hill vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Chico%20Hill%20vineyard%20Sonoma",
+          "observed_results": [
+            "Fifth Hill Wines"
+          ]
+        },
+        {
+          "query": "Martinelli Chicos Hill",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Chicos%20Hill",
+          "observed_results": [
+            "결과 없음"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-geyserville",
+      "name": "Geyserville",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.863038,
+        38.67763
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "1f69b3373a237a91e9e2ff7324e68ce70b6c434bc91e7ffd66b251828c5c0454",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Geyserville Ridge vineyard",
+          "search_url": "https://www.google.com/maps/search/Geyserville%20Ridge%20vineyard",
+          "observed_results": [
+            "가이저빌",
+            "프란치스 포드 코폴라 와이너리",
+            "Trione Vineyards and Winery"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-east-bench",
+      "name": "East Bench",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.889634,
+        38.652802
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "c1a5ac2f29f84ed1f670d9dae4e96253c107a3646b56a74035f42fb182673945",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "East Bench vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/East%20Bench%20vineyard%20Sonoma",
+          "observed_results": [
+            "Three Sticks Wines at the Adobe",
+            "Sebastiani Vineyards & Winery",
+            "Sonoma Coast Vineyards",
+            "Buena Vista Winery & Chateau Buena Vista",
+            "B.R. 콘 와이너리",
+            "Scribe Winery"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-drake-estate-vineyard",
+      "name": "Drake Estate Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.978574,
+        38.518069
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "4156de554274d47f123058e38717d0f9fd2312fcc000879b9fe075ed72c31b0a",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Drake Estate Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Drake%20Estate%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Bartholomew Estate Winery",
+            "Sonoma Wine Rides",
+            "The Donum Estate",
+            "Roche Winery & Vineyards",
+            "램스 게이트 와이너리"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-lewis-macgregor-estate-vineyard",
+      "name": "Lewis MacGregor Estate Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.834518,
+        38.509404
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "636d7475fd5e345e1769cc8110743293b63b292b8c87ea1cc57670ab9ee001ba",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Lewis MacGregor Estate Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Lewis%20MacGregor%20Estate%20Vineyard%20Sonoma",
+          "observed_results": [
+            "소노마"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-williams-selyem-estate-vineyard",
+      "name": "Williams Selyem Estate Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.869569,
+        38.519501
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "9998fe9cc8123f27544f53733f7a9b8a087902aeec397e8c0292c2b7665f7347",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Williams Selyem Estate Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Williams%20Selyem%20Estate%20Vineyard%20Sonoma",
+          "observed_results": [
+            "윌리엄스 셀옘 와이너리"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-john-c-sullenger-vineyard",
+      "name": "John C. Sullenger Vineyard",
+      "region": "napa",
+      "before_lonlat": [
+        -122.404625,
+        38.442795
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "8b8514c8afcf3eca29f1b50bd2e3d0c7487322dec64f68516bd09872c8f39d64",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "John C Sullenger Vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/John%20C%20Sullenger%20Vineyard%20Napa",
+          "observed_results": [
+            "니켈 & 니켈",
+            "Silenus Winery"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-kanzler-vineyard",
+      "name": "Kanzler Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.8401491,
+        38.3733501
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "e5506044e20af9258919a66f4feb1d17a1a44b3125e6076649a71e17d1d3da66",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Kanzler Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Kanzler%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Kanzler Family Vineyards"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-trenton-roadhouse-vineyard",
+      "name": "Trenton Roadhouse Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.8549064,
+        38.5004536
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "e0c1ddc96abfef5f1c6fab88be899568f45451ec2f2d28586d47d28771f42732",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Trenton Roadhouse Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Trenton%20Roadhouse%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Kistler Vineyards-Trenton Roadhouse Tastings by Appointment"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-vine-hill-vineyard",
+      "name": "Vine Hill Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.8618815,
+        38.4607394
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "b775993cb2bbdc2c43badf94edf41574858c189c01022b40aee904bcc0fa032d",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Vine Hill Vineyard Kistler Sonoma",
+          "search_url": "https://www.google.com/maps/search/Vine%20Hill%20Vineyard%20Kistler%20Sonoma",
+          "observed_results": [
+            "Kistler Vineyards-Trenton Roadhouse Tastings by Appointment"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-hallberg-vineyard",
+      "name": "Hallberg Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.855698,
+        38.4294426
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "0026e41ae3ae5932b99bf211350631402cc80ed830ed530c3bfb24a110ab9b09",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Hallberg Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Hallberg%20Vineyard%20Sonoma",
+          "observed_results": [
+            "에머리터스 빈야즈"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-thorevilos",
+      "name": "Thorevilos",
+      "region": "napa",
+      "before_lonlat": [
+        -122.45366,
+        38.5334927
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "cddcfc793a3a063033bb59598568e161f8dc9173cc7362ee4c449c01952c2684",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Thorevilos vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Thorevilos%20vineyard%20Napa",
+          "observed_results": [
+            "David Abreu Vineyard Management"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-las-posadas",
+      "name": "Las Posadas",
+      "region": "napa",
+      "before_lonlat": [
+        -122.4305203,
+        38.5663927
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "7d49d1636394328aec615f7b27269853077285c0e2487a7feeda0aac64d7e194",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Las Posadas Abreu vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Las%20Posadas%20Abreu%20vineyard%20Napa",
+          "observed_results": [
+            "나파"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-el-diablo-vineyard",
+      "name": "El Diablo Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.8399084,
+        38.5395186
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "d046009a06c1d872293daa6ea2db200a3c88cde682d5ffe6e9a8f63b0aee2793",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "El Diablo Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/El%20Diablo%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Diablo Paso"
+          ]
+        },
+        {
+          "query": "El Diablo Vineyard Eastside Road",
+          "search_url": "https://www.google.com/maps/search/El%20Diablo%20Vineyard%20Eastside%20Road",
+          "observed_results": [
+            "Diablo Paso"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-cappella",
+      "name": "Cappella",
+      "region": "napa",
+      "before_lonlat": [
+        -122.4731055,
+        38.4950125
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "e0a2ad92d001a7a035cb81ff169a3c0e7b89c218b1957f23bcfe20fad7d8fcde",
+      "status": "corrected-google-place",
+      "google_reviews": [
+        {
+          "query": "Cappella Abreu vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Cappella%20Abreu%20vineyard%20Napa",
+          "observed_results": [
+            "Wild Diamond Vineyards",
+            "HALL Wines St. Helena",
+            "David Abreu Vineyard Management",
+            "Capella Vineyard"
+          ]
+        },
+        {
+          "query": "Capella Vineyard St Helena",
+          "search_url": "https://www.google.com/maps/search/Capella%20Vineyard%20St%20Helena",
+          "observed_results": [
+            "Capella Vineyard"
+          ]
+        }
+      ],
+      "catalog_id": "named-cappella",
+      "before_registration": {
+        "id": "named-cappella",
+        "name": "Cappella",
+        "source_url": "https://abreuvineyards.com/wines/cappella/",
+        "lonlat": [
+          -122.4731055,
+          38.4950125
+        ],
+        "uncertainty_m": 250,
+        "reference_sources": [
+          "https://maitredechai.ca/wp-content/uploads/2016/12/Abreu-Cappella-2014.pdf",
+          "https://napa.legistar.com/View.ashx?GUID=1B0919EC-99DD-4409-A409-0999426F434C&ID=14123967&M=F",
+          "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash+IN+%28%27027-160-063-000%27%2C%27018-132-003-000%27%2C%27027-470-007-000%27%2C%27027-470-025-000%27%2C%27027-480-033-000%27%2C%27027-480-034-000%27%2C%27031-010-013-000%27%2C%27031-020-013-000%27%2C%27047-030-005-000%27%2C%27047-080-001-000%27%2C%27047-080-027-000%27%2C%27052-130-046-000%27%2C%27052-130-049-000%27%2C%27052-130-064-000%27%2C%27018-040-019-000%27%2C%27018-310-025-000%27%2C%27022-031-001-000%27%2C%27024-332-021-000%27%2C%27025-180-013-000%27%2C%27030-020-002-000%27%2C%27030-020-023-000%27%2C%27030-120-020-000%27%2C%27030-120-033-000%27%2C%27030-120-034-000%27%2C%27034-170-016-000%27%2C%27030-200-030-000%27%2C%27018-310-003-000%27%2C%27030-020-022-000%27%2C%27009-470-025-000%27%2C%27009-450-010-000%27%2C%27009-392-017-000%27%2C%27036-090-002-000%27%29&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cdescr&outSR=4326&f=geojson",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+        ],
+        "review": {
+          "method": "Owner explicitly identifies six-acre vineyard leased from Catholic Church next to cemetery and Spring Creek. County vineyard assessment names Roman Catholic Bishop of Santa Rosa, APN009-392-017, 5.41 planted acres. Parcel directly borders Holy Cross Catholic cemetery on Spring Street. Select actual planted rows in this parcel, NOT cemetery grounds, public-cemetery registered field3227812 or neighboring Hayne/Bourn vines. Indicative uncertainty, not measured survey accuracy. Cadastral outline used only for registration QA, never imported as vineyard/ownership boundary. No Google Maps coordinates/place data used.",
+          "pixel": [
+            620,
+            690
+          ],
+          "reference": {
+            "href": "https://server.arcgisonline.com/arcgis/rest/directories/arcgisoutput/World_Imagery_MapServer/_ags_map48ce74ee05644698833650bfe6df92ee.jpg",
+            "width": 1600,
+            "height": 1600,
+            "extent": {
+              "xmin": -13633988.834691647,
+              "ymin": 4649085.925867457,
+              "xmax": -13633098.278765298,
+              "ymax": 4649976.481793806,
+              "spatialReference": {
+                "wkid": 102100,
+                "latestWkid": 3857
+              }
+            },
+            "scale": 2103.6712092216408,
+            "request": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.4762055371841%2C38.491581961975555%2C-122.46820553718409%2C38.497581961975555&bboxSR=4326&imageSR=3857&size=1600%2C1600&format=jpg&f=json"
+          },
+          "identity_parcel": {
+            "streetaddr": null,
+            "descr": "VINEYARD LAND >5 AC",
+            "gis_acres": 7.87,
+            "asmtwithdash": "009-392-017-000",
+            "acres": 7.85,
+            "objectid": 29870367
+          },
+          "reference_image_sha256": "8f3aab98e359f56554d938c6914a26376718fa37cbd6693c9509ce946c25898b"
+        }
+      },
+      "after_registration": {
+        "id": "named-cappella",
+        "name": "Cappella",
+        "source_url": "https://www.google.com/maps/place/Capella+Vineyard/@38.4956378,-122.4744763,672m/data=!3m2!1e3!4b1!4m6!3m5!1s0x808451a4e9f6a52b:0xb6ffc0f906460ea4!8m2!3d38.4956378!4d-122.4744763!16s%2Fg%2F11s51b13qp",
+        "lonlat": [
+          -122.4744763,
+          38.4956378
+        ],
+        "uncertainty_m": 250,
+        "reference_sources": [
+          "https://abreuvineyards.com/wines/cappella/",
+          "https://maitredechai.ca/wp-content/uploads/2016/12/Abreu-Cappella-2014.pdf",
+          "https://napa.legistar.com/View.ashx?GUID=1B0919EC-99DD-4409-A409-0999426F434C&ID=14123967&M=F",
+          "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash+IN+%28%27027-160-063-000%27%2C%27018-132-003-000%27%2C%27027-470-007-000%27%2C%27027-470-025-000%27%2C%27027-480-033-000%27%2C%27027-480-034-000%27%2C%27031-010-013-000%27%2C%27031-020-013-000%27%2C%27047-030-005-000%27%2C%27047-080-001-000%27%2C%27047-080-027-000%27%2C%27052-130-046-000%27%2C%27052-130-049-000%27%2C%27052-130-064-000%27%2C%27018-040-019-000%27%2C%27018-310-025-000%27%2C%27022-031-001-000%27%2C%27024-332-021-000%27%2C%27025-180-013-000%27%2C%27030-020-002-000%27%2C%27030-020-023-000%27%2C%27030-120-020-000%27%2C%27030-120-033-000%27%2C%27030-120-034-000%27%2C%27034-170-016-000%27%2C%27030-200-030-000%27%2C%27018-310-003-000%27%2C%27030-020-022-000%27%2C%27009-470-025-000%27%2C%27009-450-010-000%27%2C%27009-392-017-000%27%2C%27036-090-002-000%27%29&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cdescr&outSR=4326&f=geojson",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+        ],
+        "review": {
+          "accessed": "2026-10-26",
+          "method": "Google Maps 표기 Capella Vineyard. Abreu 공식 Cappella 설명의 St. Helena 서쪽, 가톨릭 묘지에 인접한 6에이커 밭과 대조했다. 위성영상에서 Spring Street와 Spring Brook Court 부근 밭의 서쪽 진입부에 표식이 있으며 Holy Cross Catholic Cemetery가 바로 남쪽에 있다. 기존 밭 내부 추정점 대신 해당 밭 장소 표식을 사용한다. 표식은 입구 부근 대표점이지 밭 중심점·실측 GPS·소유 경계가 아니다. Google의 폐업 표시는 장소 등록 상태일 뿐 포도밭 소멸이나 생산 중단의 근거로 사용하지 않는다.",
+          "coord_evidence": "https://www.google.com/maps/place/Capella+Vineyard/@38.4956378,-122.4744763,672m/data=!3m2!1e3!4b1!4m6!3m5!1s0x808451a4e9f6a52b:0xb6ffc0f906460ea4!8m2!3d38.4956378!4d-122.4744763!16s%2Fg%2F11s51b13qp",
+          "identity_sources": [
+            "https://abreuvineyards.com/wines/cappella/"
+          ],
+          "previous_registration": "docs/us-vineyard-google-recheck-2026-10-26.json"
+        },
+        "source": "google-maps",
+        "location_method": "google-maps",
+        "accessed": "2026-10-26"
+      },
+      "identity_basis": "Google Maps 표기 Capella Vineyard. Abreu 공식 Cappella 설명의 St. Helena 서쪽, 가톨릭 묘지에 인접한 6에이커 밭과 대조했다. 위성영상에서 Spring Street와 Spring Brook Court 부근 밭의 서쪽 진입부에 표식이 있으며 Holy Cross Catholic Cemetery가 바로 남쪽에 있다. 기존 밭 내부 추정점 대신 해당 밭 장소 표식을 사용한다. 표식은 입구 부근 대표점이지 밭 중심점·실측 GPS·소유 경계가 아니다. Google의 폐업 표시는 장소 등록 상태일 뿐 포도밭 소멸이나 생산 중단의 근거로 사용하지 않는다.",
+      "before_catalog": {
+        "id": "named-cappella",
+        "name": "Cappella",
+        "region": "napa",
+        "producer": "Abreu Vineyards",
+        "source": "official",
+        "source_url": "https://www.abreuvineyards.com/wines/rothwell/",
+        "accessed": "2026-10-19",
+        "area": "",
+        "aliases": [
+          "아브레우"
+        ],
+        "geometry_ids": [
+          "registered-cappella"
+        ],
+        "additional_sources": [
+          "https://abreuvineyards.com/wines/cappella/",
+          "https://maitredechai.ca/wp-content/uploads/2016/12/Abreu-Cappella-2014.pdf",
+          "https://napa.legistar.com/View.ashx?GUID=1B0919EC-99DD-4409-A409-0999426F434C&ID=14123967&M=F",
+          "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash+IN+%28%27027-160-063-000%27%2C%27018-132-003-000%27%2C%27027-470-007-000%27%2C%27027-470-025-000%27%2C%27027-480-033-000%27%2C%27027-480-034-000%27%2C%27031-010-013-000%27%2C%27031-020-013-000%27%2C%27047-030-005-000%27%2C%27047-080-001-000%27%2C%27047-080-027-000%27%2C%27052-130-046-000%27%2C%27052-130-049-000%27%2C%27052-130-064-000%27%2C%27018-040-019-000%27%2C%27018-310-025-000%27%2C%27022-031-001-000%27%2C%27024-332-021-000%27%2C%27025-180-013-000%27%2C%27030-020-002-000%27%2C%27030-020-023-000%27%2C%27030-120-020-000%27%2C%27030-120-033-000%27%2C%27030-120-034-000%27%2C%27034-170-016-000%27%2C%27030-200-030-000%27%2C%27018-310-003-000%27%2C%27030-020-022-000%27%2C%27009-470-025-000%27%2C%27009-450-010-000%27%2C%27009-392-017-000%27%2C%27036-090-002-000%27%29&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cdescr&outSR=4326&f=geojson",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+        ]
+      },
+      "before_feature": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -122.4731055,
+            38.4950125
+          ]
+        },
+        "properties": {
+          "id": "registered-cappella",
+          "name": "Cappella",
+          "region": "napa",
+          "source": "official",
+          "source_url": "https://abreuvineyards.com/wines/cappella/",
+          "accessed": "2026-10-20",
+          "location_kind": "point",
+          "location_method": "map-registration",
+          "approx": true,
+          "uncertainty_m": 250,
+          "reference_sources": [
+            "https://maitredechai.ca/wp-content/uploads/2016/12/Abreu-Cappella-2014.pdf",
+            "https://napa.legistar.com/View.ashx?GUID=1B0919EC-99DD-4409-A409-0999426F434C&ID=14123967&M=F",
+            "https://gis.napacounty.gov/arcgis/rest/services/Hosted/Parcels_Public/FeatureServer/0/query?where=asmtwithdash+IN+%28%27027-160-063-000%27%2C%27018-132-003-000%27%2C%27027-470-007-000%27%2C%27027-470-025-000%27%2C%27027-480-033-000%27%2C%27027-480-034-000%27%2C%27031-010-013-000%27%2C%27031-020-013-000%27%2C%27047-030-005-000%27%2C%27047-080-001-000%27%2C%27047-080-027-000%27%2C%27052-130-046-000%27%2C%27052-130-049-000%27%2C%27052-130-064-000%27%2C%27018-040-019-000%27%2C%27018-310-025-000%27%2C%27022-031-001-000%27%2C%27024-332-021-000%27%2C%27025-180-013-000%27%2C%27030-020-002-000%27%2C%27030-020-023-000%27%2C%27030-120-020-000%27%2C%27030-120-033-000%27%2C%27030-120-034-000%27%2C%27034-170-016-000%27%2C%27030-200-030-000%27%2C%27018-310-003-000%27%2C%27030-020-022-000%27%2C%27009-470-025-000%27%2C%27009-450-010-000%27%2C%27009-392-017-000%27%2C%27036-090-002-000%27%29&outFields=objectid%2Casmtwithdash%2Cstreetaddr%2Cacres%2Cgis_acres%2Cdescr&outSR=4326&f=geojson",
+            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+          ]
+        }
+      }
+    },
+    {
+      "geometry_id": "registered-madrona-ranch",
+      "name": "Madrona Ranch",
+      "region": "napa",
+      "before_lonlat": [
+        -122.4828425,
+        38.497154
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "2028d9ebfdaa96869840862fdce92bef1052492fe56a0906291dffc36950485b",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Madrona Ranch vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Madrona%20Ranch%20vineyard%20Napa",
+          "observed_results": [
+            "Madroña Vineyards",
+            "Madonna Estate Winery",
+            "Maldonado Vineyards",
+            "Darms Lane Vineyard",
+            "David Abreu Vineyard Management",
+            "Lokoya Winery"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-sugar-shack",
+      "name": "Sugar Shack",
+      "region": "napa",
+      "before_lonlat": [
+        -122.4469169,
+        38.4749539
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "7e03b83c2605147e63fb52bb7045acd52020da59156761d7da99672ee3fa80cc",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Sugar Shack Aubert vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Sugar%20Shack%20Aubert%20vineyard%20Napa",
+          "observed_results": [
+            "Aubert Wines"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-decarle-vineyard",
+      "name": "DeCarle Vineyard",
+      "region": "napa",
+      "before_lonlat": [
+        -122.434203,
+        38.4646374
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "5290c776089584fca0c3271015bfdba85afdbfb4cf1a035d46236f78ca12a76c",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "DeCarle Vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/DeCarle%20Vineyard%20Napa",
+          "observed_results": [
+            "Robert Mondavi Winery",
+            "Sonoma Wine Rides",
+            "니켈 & 니켈",
+            "클리프 리드 빈야즈",
+            "Caldwell Vineyard & Winery"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-grand-sky-vineyard",
+      "name": "Grand Sky Vineyard",
+      "region": "napa",
+      "before_lonlat": [
+        -122.3348924,
+        38.2719681
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "02e47effc0439eed116b3a4cee9e81af4352161efb498bf363b3d50a4ed55006",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Grand Sky Vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Grand%20Sky%20Vineyard%20Napa",
+          "observed_results": [
+            "Robert Mondavi Winery",
+            "Sonoma Wine Rides",
+            "Sky Vineyards",
+            "Grand Napa Vineyards",
+            "Wing Canyon Vineyard",
+            "Robert Sinskey Vineyards"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-trailside-vineyard",
+      "name": "Trailside Vineyard",
+      "region": "napa",
+      "before_lonlat": [
+        -122.4008317,
+        38.482209
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "55eb8697a38563efd176f481c733dd53f34e5145f45dbf35a6be950086cc6533",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Trailside Vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Trailside%20Vineyard%20Napa",
+          "observed_results": [
+            "Trailside Vineyard"
+          ]
+        }
+      ],
+      "disposition": "Google Trailside Vineyard는 500 Taplin Road의 사업장 표식이다. 기존 밭은 Rutherford의 Silverado Trail과 Conn Creek 사이이며 Heitz 공식 설명과 부합한다. 이름이 일치해도 사업장 주소로 밭을 옮기지 않는다."
+    },
+    {
+      "geometry_id": "registered-spottswoode-marys-block",
+      "name": "Spottswoode Mary’s Block",
+      "region": "napa",
+      "before_lonlat": [
+        -122.4766576,
+        38.4970364
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "6d94491a4a683f3fc6360019d71b2adf6f2898bb627d54b55c826d8e54430ddd",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Spottswoode Marys Block vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Spottswoode%20Marys%20Block%20vineyard%20Napa",
+          "observed_results": [
+            "스포츠우드 와이너리"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-pagani-ranch",
+      "name": "Pagani Ranch",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.5338052,
+        38.3903794
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "73f5a581b12a4e058f07d66c7140892f215fa58ad8d82cef8c54f2f7c62f0201",
+      "status": "corrected-google-place",
+      "google_reviews": [
+        {
+          "query": "Pagani Ranch Sonoma",
+          "search_url": "https://www.google.com/maps/search/Pagani%20Ranch%20Sonoma",
+          "observed_results": [
+            "Pagani Ranch"
+          ]
+        }
+      ],
+      "catalog_id": "named-pagani-ranch",
+      "before_registration": {
+        "id": "named-pagani-ranch",
+        "name": "Pagani Ranch",
+        "source_url": "https://www.biale.com/wp-content/uploads/2024/01/Biale-2021-Pagani-Ranch-Zinfandel-Fact-Sheet.pdf",
+        "lonlat": [
+          -122.5338052,
+          38.3903794
+        ],
+        "uncertainty_m": 250,
+        "reference_sources": [
+          "https://historicvineyardsociety.org/vineyard/pagani-ranch",
+          "https://www.ridgewine.com/vineyards/pagani-ranch/",
+          "https://www.dandb.com/businessdirectory/paganiranch-glenellen-ca-23186558.html",
+          "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=SitusFormatted1+LIKE+%271945%25FELDER%25%27+OR+SitusFormatted1+LIKE+%271971%25FELDER%25%27+OR+SitusFormatted1+LIKE+%2710750%25SONOMA%25%27+OR+SitusFormatted1+LIKE+%2710750%25HWY%25%27+OR+SitusFormatted1+LIKE+%27%25GREEN+VALLEY+SCHOOL%25%27&outFields=%2A&outSR=4326&f=geojson",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+        ],
+        "review": {
+          "method": "Primary sourcingproducer Biale explicitly identifies intersection DunbarRd/Highway12 and iconicwhitebarn amongst vines. HVS owner-submitted site description independently identifies same intersection. County exact10750Highway12 estateparcel053-150-001 (181.71totalpropertyacres, NOT vineyardacreage), consistentbusinessgrapegroweraddressLouisPagani. Currentimagery matches intersection,whitebarnand distinctiveheadtrainedolderblockswestofHighway12/northDunbar. Select oldvineplantedblocknorthwestwhitebarn withinmatchedproperty. PoorfitofolderregionalRidgemapnotused. Indicative250mallowance,not surveyGPS. Cadastraloutline not imported as vineyardboundary; noGoogleMapscoordinates/place data used.",
+          "pixel": [
+            1050,
+            1150
+          ],
+          "reference": {
+            "href": "https://server.arcgisonline.com/arcgis/rest/directories/arcgisoutput/World_Imagery_MapServer/_ags_map3489b6c1400847259b8c46bd2fce34e8.jpg",
+            "width": 1600,
+            "height": 1600,
+            "extent": {
+              "xmin": -13641423.55210062,
+              "ymin": 4634282.742762101,
+              "xmax": -13639865.079229511,
+              "ymax": 4635841.215633209,
+              "spatialReference": {
+                "wkid": 102100,
+                "latestWkid": 3857
+              }
+            },
+            "scale": 3681.4246161312713,
+            "request": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.54299274%2C38.38777957%2C-122.52899273999999%2C38.397779570000004&bboxSR=4326&imageSR=3857&size=1600%2C1600&format=jpg&f=json"
+          },
+          "identity_parcel": {
+            "OBJECTID": 79659,
+            "APN": "053-150-001",
+            "Asmt": "053150001000",
+            "TaxRateArea": "158009",
+            "UseCode": "0521",
+            "SitusFormatted1": "10750 HWY 12",
+            "SitusFormatted2": "GLEN ELLEN* CA",
+            "Taxability": 1,
+            "TaxRateAreaDescription": "Unincorporated",
+            "UseCodeDescription": "NON-IRRIGATED VINEYARD W/RES",
+            "UseCodeType": "Agricultural",
+            "LandSizeAcres": 181.71,
+            "LandSizeSqft": 0,
+            "Value601RollYear": 2026,
+            "Value601Land": 1183076,
+            "Value601Structure": 446548,
+            "Value601Fixtures": 160550,
+            "Value601FixturesRP": 224768,
+            "Value601Growing": 166687,
+            "Value601TotalLI": 2254089,
+            "Value601PPBusiness": 72460,
+            "Value601PPMobileHome": 0,
+            "Value601ExemptionHomeowner": 0,
+            "Value601ExemptionOther": 0,
+            "Value601NetValue": 2254089,
+            "Value601ExemptionCodeOther": "",
+            "Shape__Area": 8083088.306175592,
+            "Shape__Length": 12267.884328421087,
+            "LevelNum": "1",
+            "Type": "PCL",
+            "POCity": "Glen Ellen",
+            "CityType": "Unincorporated",
+            "SOI": null,
+            "UGB": null,
+            "SupNum": 1,
+            "Supervisor": "Rebecca Hermosillo",
+            "URL": "https://sonomacounty.ca.gov/Board-of-Supervisors/District-1/",
+            "Book": "053",
+            "SecuredAsmt": 1,
+            "LowValue": 0,
+            "AsmtStatus": "A",
+            "AsmtDescription": "",
+            "UnsecAsmtDesc": null,
+            "CurrentDocNum": "2024R027393",
+            "CurrentDocDate": 1719298800000,
+            "TaxabilityFull": "051",
+            "TaxabilityDescription": "PROPERTY UNDER CLCA/BUS",
+            "HasPool": 0,
+            "SitusStreetNo": "10750",
+            "SitusDirection": "",
+            "SitusStreetName": "HWY 12",
+            "SitusStreetType": "",
+            "SitusUnitNumber": "",
+            "SitusCity": "UGE",
+            "IsRestricted": 1,
+            "ContractNo": "",
+            "ContractEffDate": 5126400000,
+            "ContractExpDate": null,
+            "NonRenewal": 1,
+            "BuildingIsPrimary": 1,
+            "BuildingPrimarySize": 2366,
+            "BuildingPrimaryCount": 1,
+            "BuildingPrimaryUnitCount": 1,
+            "BuildingPrimaryGrgeAttached": 648,
+            "BuildingPrimaryCarport": null,
+            "BuildingPrimaryStories": 2,
+            "BuildingPrimaryQualityClass": "CD060C",
+            "BuildingPrimaryYearBuilt": 1892,
+            "BuildingPrimaryEffectiveYear": 1960,
+            "BuildingPrimaryTotalRooms": 6,
+            "BuildingPrimaryBedRooms": 4,
+            "BuildingPrimaryBaths": 1,
+            "BuildingPrimaryHalfBaths": 0,
+            "BuildingPrimaryFirePlaces": 2,
+            "BuildingIsSecondary": 1,
+            "BuildingSecondarySize": 10866,
+            "BuildingSecondaryCount": 7,
+            "BuildingSecondaryUnitCount": 2,
+            "BuildingSecondaryGrgeAttached": null,
+            "BuildingSecondaryGrgeDetached": null,
+            "BuildingSecondaryCarport": null,
+            "SaleRecordingDate": null,
+            "SaleDocNum": null,
+            "SaleSalesPrice": null,
+            "SaleTranserType": null,
+            "SaleMultiParcel": 0,
+            "SalePriorRecordingDate": null,
+            "SalePriorDocNum": null,
+            "SalePriorSalesPrice": null,
+            "SalePriorTransferType": null,
+            "SalePriorMultiParcel": 0,
+            "XCoord": 6408043.43200423,
+            "YCoord": 1905316.44814027,
+            "Lat": 38.39277957,
+            "Long": -122.53599274,
+            "last_edited_date": 1782394755000,
+            "MegabyteUpdated": 1792404178000
+          },
+          "reference_image_sha256": "a307e2b60acb83b422f179ec0fe81dd468fc3d636f679f03eb740d26fbc4f84d"
+        }
+      },
+      "after_registration": {
+        "id": "named-pagani-ranch",
+        "name": "Pagani Ranch",
+        "source_url": "https://www.google.com/maps/place/Pagani+Ranch/@38.3938501,-122.5338435,17z/data=!3m1!4b1!4m6!3m5!1s0x80845276fb6172cb:0x8825e34c4d25289a!8m2!3d38.3938501!4d-122.5338435!16s%2Fg%2F113hgl8d_",
+        "lonlat": [
+          -122.5338435,
+          38.3938501
+        ],
+        "uncertainty_m": 250,
+        "reference_sources": [
+          "https://www.biale.com/wp-content/uploads/2024/01/Biale-2021-Pagani-Ranch-Zinfandel-Fact-Sheet.pdf",
+          "https://historicvineyardsociety.org/vineyard/pagani-ranch",
+          "https://www.ridgewine.com/vineyards/pagani-ranch/",
+          "https://www.dandb.com/businessdirectory/paganiranch-glenellen-ca-23186558.html",
+          "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=SitusFormatted1+LIKE+%271945%25FELDER%25%27+OR+SitusFormatted1+LIKE+%271971%25FELDER%25%27+OR+SitusFormatted1+LIKE+%2710750%25SONOMA%25%27+OR+SitusFormatted1+LIKE+%2710750%25HWY%25%27+OR+SitusFormatted1+LIKE+%27%25GREEN+VALLEY+SCHOOL%25%27&outFields=%2A&outSR=4326&f=geojson",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+        ],
+        "review": {
+          "accessed": "2026-10-26",
+          "method": "Google Maps의 Pagani Ranch 포도 농장 장소 표식. Biale 자료와 소유자 제출 HVS 설명의 Highway 12와 Dunbar Road 교차로, 흰 헛간 및 오래된 포도밭을 대조했다. Google 위성영상에서 표식은 Highway 12 서쪽의 오래된 포도나무 식재 블록 안에 있다. 기존 수동 추정점보다 북쪽에 있는 명시된 밭 장소 좌표로 보정한다. 실측 GPS·필지 경계·품질 등급을 뜻하지 않으며 기존 250m 참고 오차를 임의로 줄이지 않는다.",
+          "coord_evidence": "https://www.google.com/maps/place/Pagani+Ranch/@38.3938501,-122.5338435,17z/data=!3m1!4b1!4m6!3m5!1s0x80845276fb6172cb:0x8825e34c4d25289a!8m2!3d38.3938501!4d-122.5338435!16s%2Fg%2F113hgl8d_",
+          "identity_sources": [
+            "https://www.biale.com/wp-content/uploads/2024/01/Biale-2021-Pagani-Ranch-Zinfandel-Fact-Sheet.pdf",
+            "https://historicvineyardsociety.org/vineyard/pagani-ranch"
+          ],
+          "previous_registration": "docs/us-vineyard-google-recheck-2026-10-26.json"
+        },
+        "source": "google-maps",
+        "location_method": "google-maps",
+        "accessed": "2026-10-26"
+      },
+      "identity_basis": "Google Maps의 Pagani Ranch 포도 농장 장소 표식. Biale 자료와 소유자 제출 HVS 설명의 Highway 12와 Dunbar Road 교차로, 흰 헛간 및 오래된 포도밭을 대조했다. Google 위성영상에서 표식은 Highway 12 서쪽의 오래된 포도나무 식재 블록 안에 있다. 기존 수동 추정점보다 북쪽에 있는 명시된 밭 장소 좌표로 보정한다. 실측 GPS·필지 경계·품질 등급을 뜻하지 않으며 기존 250m 참고 오차를 임의로 줄이지 않는다.",
+      "before_catalog": {
+        "id": "named-pagani-ranch",
+        "name": "Pagani Ranch",
+        "region": "sonoma",
+        "producer": "Ridge Vineyards",
+        "source": "official",
+        "source_url": "https://www.ridgewine.com/vineyards/",
+        "accessed": "2026-10-19",
+        "area": "",
+        "aliases": [
+          "리지"
+        ],
+        "geometry_ids": [
+          "registered-pagani-ranch"
+        ],
+        "additional_sources": [
+          "https://www.biale.com/wp-content/uploads/2024/01/Biale-2021-Pagani-Ranch-Zinfandel-Fact-Sheet.pdf",
+          "https://historicvineyardsociety.org/vineyard/pagani-ranch",
+          "https://www.ridgewine.com/vineyards/pagani-ranch/",
+          "https://www.dandb.com/businessdirectory/paganiranch-glenellen-ca-23186558.html",
+          "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=SitusFormatted1+LIKE+%271945%25FELDER%25%27+OR+SitusFormatted1+LIKE+%271971%25FELDER%25%27+OR+SitusFormatted1+LIKE+%2710750%25SONOMA%25%27+OR+SitusFormatted1+LIKE+%2710750%25HWY%25%27+OR+SitusFormatted1+LIKE+%27%25GREEN+VALLEY+SCHOOL%25%27&outFields=%2A&outSR=4326&f=geojson",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+        ]
+      },
+      "before_feature": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -122.5338052,
+            38.3903794
+          ]
+        },
+        "properties": {
+          "id": "registered-pagani-ranch",
+          "name": "Pagani Ranch",
+          "region": "sonoma",
+          "source": "official",
+          "source_url": "https://www.biale.com/wp-content/uploads/2024/01/Biale-2021-Pagani-Ranch-Zinfandel-Fact-Sheet.pdf",
+          "accessed": "2026-10-20",
+          "location_kind": "point",
+          "location_method": "map-registration",
+          "approx": true,
+          "uncertainty_m": 250,
+          "reference_sources": [
+            "https://historicvineyardsociety.org/vineyard/pagani-ranch",
+            "https://www.ridgewine.com/vineyards/pagani-ranch/",
+            "https://www.dandb.com/businessdirectory/paganiranch-glenellen-ca-23186558.html",
+            "https://socogis.sonomacounty.ca.gov/map/rest/services/AGCOMMPublic/Sonoma_County_Parcels/FeatureServer/0/query?where=SitusFormatted1+LIKE+%271945%25FELDER%25%27+OR+SitusFormatted1+LIKE+%271971%25FELDER%25%27+OR+SitusFormatted1+LIKE+%2710750%25SONOMA%25%27+OR+SitusFormatted1+LIKE+%2710750%25HWY%25%27+OR+SitusFormatted1+LIKE+%27%25GREEN+VALLEY+SCHOOL%25%27&outFields=%2A&outSR=4326&f=geojson",
+            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+          ]
+        }
+      }
+    },
+    {
+      "geometry_id": "registered-durell-vineyard",
+      "name": "Durell Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.5142954,
+        38.2726191
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "d60bdc94b7d35ea2be25c4cbb98c6bef3b01e5b8fc54357604e2924604a783b1",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Durell Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Durell%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Dunstan Wines - Durell Vineyard"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-b-a-thieriot-vineyard",
+      "name": "B.A. Thieriot Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.9714276,
+        38.3847737
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "7068e07f238f24151864ee4c88fdb18f9d7904a1ab1a15dcf24e92f99fb8dfd7",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "BA Thieriot Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/BA%20Thieriot%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Littorai"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-hillcrest-vineyard",
+      "name": "Hillcrest Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.9427655,
+        38.4223401
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "e8b849f13e7c0c01c4fe62053cfce635ccc21c0cd01355d9bb515bacfda49b79",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Hillcrest Vineyard Senses Sonoma",
+          "search_url": "https://www.google.com/maps/search/Hillcrest%20Vineyard%20Senses%20Sonoma",
+          "observed_results": [
+            "소노마"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-perry-ranch",
+      "name": "Perry Ranch",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.8961608,
+        38.4401901
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "077e9acb9d205031cfdc42080e98a119390858d05ab768108a2522602f848ab1",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Perry Ranch vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Perry%20Ranch%20vineyard%20Sonoma",
+          "observed_results": [
+            "화이트 페리 바인야드"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-amber-ridge-vineyard",
+      "name": "Amber Ridge Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.83011111,
+        38.53507022
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "06430476af69ee1f202ba7fd324e8332922c6bdb03d7c34cc3bb6419a8bba288",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Amber Ridge Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Amber%20Ridge%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Sonoma Wine Rides",
+            "Heimark Vineyard",
+            "Ridge Vineyards - Lytton Springs",
+            "Imagery Estate Winery",
+            "Repris / Moon Mountain Vineyard",
+            "램버트 브리지",
+            "Merriam Vineyards",
+            "Robert Young Estate Winery"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-powder-house",
+      "name": "Powder House",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.89142683,
+        38.4819573
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "0da8dc61a1df4faa0dae9dc6d0670376a9b6a07a42f22df34650ef86b9cb04c2",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Powder House Aubert vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Powder%20House%20Aubert%20vineyard%20Sonoma",
+          "observed_results": [
+            "Aubert Wines"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-quicksilver-vineyard",
+      "name": "Quicksilver Vineyard",
+      "region": "napa",
+      "before_lonlat": [
+        -122.4172,
+        38.44657
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "81ecae8a45d6a3f531adc569bf6e37fdf93668a67af87dc49c00f4c044d5caa9",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Quicksilver Vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Quicksilver%20Vineyard%20Napa",
+          "observed_results": [
+            "Robert Mondavi Winery",
+            "Silver Oak Napa Valley",
+            "니켈 & 니켈",
+            "White Rock Vineyards",
+            "실버 오크 나파 밸리"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-branding-iron-vineyard",
+      "name": "Branding Iron Vineyard",
+      "region": "napa",
+      "before_lonlat": [
+        -122.394431,
+        38.416918
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "54e3d058d447471f16af980123d72edb2c2e1483cb63e311d0e7e164b82d4ab5",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Branding Iron Vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Branding%20Iron%20Vineyard%20Napa",
+          "observed_results": [
+            "Alpha Omega Collective Napa",
+            "Robert Mondavi Winery",
+            "니켈 & 니켈",
+            "Prime Solum Tasting Barn",
+            "The Wine Foundry",
+            "Signorello Estate",
+            "파 니엔테 와이너리",
+            "Napa Valley Distillery"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-element-28",
+      "name": "Element 28",
+      "region": "napa",
+      "before_lonlat": [
+        -122.3862,
+        38.50599
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "1942be247a8bc3c26c503c66456ec2d7a70e300e5324ab4494a9539b2b9bbb69",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Element 28 vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Element%2028%20vineyard%20Napa",
+          "observed_results": [
+            "나파"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-kistler-vineyard",
+      "name": "Kistler Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.51,
+        38.4241
+      ],
+      "before_method": "map-registration",
+      "before_feature_sha256": "594cca4f2fa50006f3543c0e10e21a887cdd8b7f402df829a0e977c7ed76e8d9",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Kistler Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Kistler%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Kistler Vineyards-Trenton Roadhouse Tastings by Appointment"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-starling-crossing-vineyard",
+      "name": "Starling Crossing Vineyard",
+      "region": "napa",
+      "before_lonlat": [
+        -122.31518,
+        38.35044
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "2eee6b47302a3e735566c59d3fac808a247756925711f8c86268ae59a7a1aa7e",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Starling Crossing Vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Starling%20Crossing%20Vineyard%20Napa",
+          "observed_results": [
+            "스털링 빈야즈"
+          ]
+        },
+        {
+          "query": "\"Starling Crossing\" Oak Knoll",
+          "search_url": "https://www.google.com/maps/search/%22Starling%20Crossing%22%20Oak%20Knoll",
+          "observed_results": [
+            "결과 없음"
+          ]
+        }
+      ],
+      "disposition": "검색은 Sterling Vineyards(1111 Dunaweal Ln, Calistoga)로 연결된다. 공식 Starling Crossing은 Oak Knoll의 별도 밭이므로 다른 장소로 판정해 제외했다."
+    },
+    {
+      "geometry_id": "area-lattice-run",
+      "name": "Lattice Run",
+      "region": "napa",
+      "before_lonlat": [
+        -122.35027,
+        38.383
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "47ad26ae0c89bbd017b2044deace1e5bdadfb61853de3fd3136706ddd93964a6",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Lattice Run Vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Lattice%20Run%20Vineyard%20Napa",
+          "observed_results": [
+            "Roots Run Deep Winery"
+          ]
+        },
+        {
+          "query": "\"Lattice Run\" Yountville",
+          "search_url": "https://www.google.com/maps/search/%22Lattice%20Run%22%20Yountville",
+          "observed_results": [
+            "To Kalon Collective",
+            "Alpha Omega Winery",
+            "RH Yountville Wine Vault"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-hawk-s-cradle",
+      "name": "Hawk's Cradle",
+      "region": "napa",
+      "before_lonlat": [
+        -122.45983,
+        38.58636
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "35e41bcb8880d37fbc4b995c9255c157ff188fa77bab1ecd7eb03f2bf985ce59",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Hawk's Cradle vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Hawk%27s%20Cradle%20vineyard%20Napa",
+          "observed_results": [
+            "HALL Wines St. Helena",
+            "Sonoma Wine Rides",
+            "니켈 & 니켈",
+            "Kelleher Family Vineyard",
+            "Hawk and Horse Vineyards"
+          ]
+        },
+        {
+          "query": "\"Hawk's Cradle\" Howell Mountain",
+          "search_url": "https://www.google.com/maps/search/%22Hawk%27s%20Cradle%22%20Howell%20Mountain",
+          "observed_results": [
+            "Howell Mountain Vineyards (150 Olive Ave)"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-pellet-ranch",
+      "name": "Pellet Ranch",
+      "region": "napa",
+      "before_lonlat": [
+        -122.47106,
+        38.49289
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "f043061b5b9abf51c6a95eef5dcb65f464ba2812d532e4e4335b5e08b313928b",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Pellet Ranch vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Pellet%20Ranch%20vineyard%20Napa",
+          "observed_results": [
+            "Pellet Estate",
+            "더 랜치 와이너리",
+            "니켈 & 니켈",
+            "Chappellet Winery",
+            "파 니엔테 와이너리",
+            "Porter Family Vineyards",
+            "Spelletich Family Wine Company"
+          ]
+        },
+        {
+          "query": "\"Pellet Ranch\" St Helena",
+          "search_url": "https://www.google.com/maps/search/%22Pellet%20Ranch%22%20St%20Helena",
+          "observed_results": [
+            "Pellet Estate (1241 Adams St #1002)"
+          ]
+        }
+      ],
+      "disposition": "Google Pellet Estate는 1241 Adams St #1002 사업장 주소다. Pellet Ranch의 실제 재배 블록 좌표가 확인되지 않아 가져오지 않는다."
+    },
+    {
+      "geometry_id": "area-fog-break-vineyard",
+      "name": "Fog Break Vineyard",
+      "region": "napa",
+      "before_lonlat": [
+        -122.28312,
+        38.43448
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "340560d7b488dc29a889e93a950245f6c59ac02e4ade6bd28daec312e1350c5c",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Fog Break Vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Fog%20Break%20Vineyard%20Napa",
+          "observed_results": [
+            "HALL Wines St. Helena",
+            "Sonoma Wine Rides",
+            "니켈 & 니켈"
+          ]
+        },
+        {
+          "query": "\"Fog Break\" Atlas Peak",
+          "search_url": "https://www.google.com/maps/search/%22Fog%20Break%22%20Atlas%20Peak",
+          "observed_results": [
+            "아틀라스 피크"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-vaca-vista-vineyard",
+      "name": "Vaca Vista Vineyard",
+      "region": "napa",
+      "before_lonlat": [
+        -122.34156,
+        38.35428
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "ff9bf4edbcc0d435e03a569952cae2307ddea58e0da4ae128d2aec78bd38a98c",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Vaca Vista Vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Vaca%20Vista%20Vineyard%20Napa",
+          "observed_results": [
+            "Robert Mondavi Winery",
+            "HALL Wines St. Helena",
+            "니켈 & 니켈",
+            "AvinoDos Wines",
+            "Favia Wines"
+          ]
+        },
+        {
+          "query": "\"Vaca Vista\" Oak Knoll",
+          "search_url": "https://www.google.com/maps/search/%22Vaca%20Vista%22%20Oak%20Knoll",
+          "observed_results": [
+            "결과 없음"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-air-show-vineyard",
+      "name": "Air Show Vineyard",
+      "region": "napa",
+      "before_lonlat": [
+        -122.38309,
+        38.44741
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "44a82fc12d1676626961a27b0ee159147eab783d51c941ef97726cea9b3ff8bf",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Air Show Vineyard Napa",
+          "search_url": "https://www.google.com/maps/search/Air%20Show%20Vineyard%20Napa",
+          "observed_results": [
+            "Alpha Omega Collective Napa",
+            "North Bay Wine Tours",
+            "Aonair Winery & Caves",
+            "Live In The Vineyard",
+            "John Anthony Vineyards"
+          ]
+        },
+        {
+          "query": "\"Air Show Vineyard\" Oakville",
+          "search_url": "https://www.google.com/maps/search/%22Air%20Show%20Vineyard%22%20Oakville",
+          "observed_results": [
+            "Oakville AVA",
+            "니켈 & 니켈",
+            "Aerosports Trampoline Parks - Oakville-Mississauga"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-north-rancho",
+      "name": "North Rancho",
+      "region": "napa",
+      "before_lonlat": [
+        -122.41947,
+        38.46823
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "812b54c689c417460b43035b1bc3271c2f8f6b502a702adb64b0e13f620bc1ee",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "North Rancho vineyard Rutherford",
+          "search_url": "https://www.google.com/maps/search/North%20Rancho%20vineyard%20Rutherford",
+          "observed_results": [
+            "러더퍼드 랜치 와이너리",
+            "Rutherford Hill Winery"
+          ]
+        },
+        {
+          "query": "\"North Rancho\" Rutherford",
+          "search_url": "https://www.google.com/maps/search/%22North%20Rancho%22%20Rutherford",
+          "observed_results": [
+            "러더퍼드 랜치 와이너리 (1680 Silverado Trail S)"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-cix",
+      "name": "CIX",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.87546,
+        38.46606
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "3e0ab63a795ad12e936d312665d73047761050876abdc507bdf048f00e724752",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "CIX vineyard Aubert Sonoma",
+          "search_url": "https://www.google.com/maps/search/CIX%20vineyard%20Aubert%20Sonoma",
+          "observed_results": [
+            "Aubert Wines"
+          ]
+        },
+        {
+          "query": "Aubert CIX Vineyard Forestville",
+          "search_url": "https://www.google.com/maps/search/Aubert%20CIX%20Vineyard%20Forestville",
+          "observed_results": [
+            "Aubert Wines"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-lauren",
+      "name": "Lauren",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.87546,
+        38.46606
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "98d7ff00809dd456104983f895a85af3da8ba24187a59777c9f35ea9d3533976",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Lauren vineyard Aubert Sonoma",
+          "search_url": "https://www.google.com/maps/search/Lauren%20vineyard%20Aubert%20Sonoma",
+          "observed_results": [
+            "Aubert Wines",
+            "Auteur Wines",
+            "Hanzell Vineyards"
+          ]
+        },
+        {
+          "query": "Aubert Lauren Vineyard Forestville",
+          "search_url": "https://www.google.com/maps/search/Aubert%20Lauren%20Vineyard%20Forestville",
+          "observed_results": [
+            "Aubert Wines"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-park-avenue-1",
+      "name": "Park Avenue",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.87546,
+        38.46606
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "85e6c3250a276ecc643c2c4da51c10432750e11ba5346b4e045fa78596ad7554",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Park Avenue vineyard Aubert Chardonnay Sonoma",
+          "search_url": "https://www.google.com/maps/search/Park%20Avenue%20vineyard%20Aubert%20Chardonnay%20Sonoma",
+          "observed_results": [
+            "Aubert Wines"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-park-avenue-2",
+      "name": "Park Avenue",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.83521,
+        38.36308
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "118592e13eb7c2ff59cf7debd422d75372e7d3ddd05042d5d99357b273e1deda",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Park Avenue vineyard Aubert Pinot Noir Sonoma",
+          "search_url": "https://www.google.com/maps/search/Park%20Avenue%20vineyard%20Aubert%20Pinot%20Noir%20Sonoma",
+          "observed_results": [
+            "Aubert Wines"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-uv",
+      "name": "UV",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.85065,
+        38.46602
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "3fe03457433e21013eb31562ad0b5945d33fe9e7b0ae14d83ea16be5022b5358",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "UV Laguna vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/UV%20Laguna%20vineyard%20Sonoma",
+          "observed_results": [
+            "To Kalon Collective",
+            "Sonoma Wine Rides",
+            "Viansa Winery",
+            "Gundlach Bundschu Winery",
+            "Calluna Vineyards"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-uv-sl",
+      "name": "UV-SL",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.94787,
+        38.44322
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "c530b302f9359f4613e63405beaee854c1978755a481f761f4e67ade05fca7ee",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "UV SL vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/UV%20SL%20vineyard%20Sonoma",
+          "observed_results": [
+            "결과 없음"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-dutton-ranch",
+      "name": "Dutton Ranch",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.8908,
+        38.43161
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "78e51c835de006eb16f0bbda419b162a4de533133e42197a0f54ed2d800a8a0f",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Dutton Ranch Shop Block Sonoma",
+          "search_url": "https://www.google.com/maps/search/Dutton%20Ranch%20Shop%20Block%20Sonoma",
+          "observed_results": [
+            "소노마"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-laguna-ridge-vineyard",
+      "name": "Laguna Ridge Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.8544,
+        38.482
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "b86b19c782778e038a47a35de2ceb7b468c1eafb55989aab69f64eede7ac3b0c",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Laguna Ridge Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Laguna%20Ridge%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Ridge Vineyards - Lytton Springs"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-stock-ranch",
+      "name": "Stock Ranch",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.9535,
+        38.447
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "0b1d4c605d0bda09341d02762a70b7bc87ddc3df69f211df74d99e824631f316",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Stock Ranch vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Stock%20Ranch%20vineyard%20Sonoma",
+          "observed_results": [
+            "Robert Mondavi Winery",
+            "Nicholson Ranch Winery",
+            "Serres Ranch Wine",
+            "Kick Ranch Vineyard",
+            "Tin Barn Vineyards",
+            "Winery Sixteen 600 Tasting House"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-stone-flat-vineyard",
+      "name": "Stone Flat Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.50821,
+        38.27608
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "e63bd1a951c1cd33c188c5e365a6b18477f6236343574b6e8cf10922f987a2a3",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Stone Flat Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Stone%20Flat%20Vineyard%20Sonoma",
+          "observed_results": [
+            "To Kalon Collective",
+            "Bartholomew Estate Winery",
+            "Stone Edge Farm, Silver Cloud",
+            "Kistler Vineyards-Trenton Roadhouse Tastings by Appointment",
+            "Stonestreet Winery",
+            "Larson Family Winery",
+            "Three Sticks Wines at the Adobe",
+            "Homewood Winery"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-saxon-priest-vineyard",
+      "name": "Saxon Priest Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.94531,
+        38.4246
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "fa5f95643dfc606e38bee5af14df085b5c95e81709fba15993326ab9a593d5a1",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Saxon Priest Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Saxon%20Priest%20Vineyard%20Sonoma",
+          "observed_results": [
+            "To Kalon Collective",
+            "Bartholomew Estate Winery",
+            "Sangiacomo Vineyards",
+            "Sojourn Cellars",
+            "Seppa Vineyard"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-northern-spy-vineyard",
+      "name": "Northern Spy Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.91992,
+        38.4162
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "568cc4f3f3ebdded9547df49ccbfaf2a6a14b4e9d45a26fc8a41dc8ab4ec13a8",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Northern Spy Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Northern%20Spy%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Sonoma Wine Rides",
+            "North Bay Wine Tours",
+            "Sol Rei Wine Tasting Room",
+            "Tin Barn Vineyards"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-black-emerald-vineyard",
+      "name": "Black Emerald Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.86535,
+        38.45948
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "f4ae90dff90010dba60f53e3743ffc5fd1503e78e4c7066aeb43cda50e32e30f",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Black Emerald Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Black%20Emerald%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Bartholomew Estate Winery",
+            "Alpha Omega Collective Napa",
+            "블랙 스탈리온 에스타테 와이너리",
+            "Bedrock Wine Co. - By Appointment",
+            "Obsidian Wine Co. Base Camp (Tasting Room)",
+            "Hanzell Vineyards"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-silver-eagle-vineyard",
+      "name": "Silver Eagle Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.94787,
+        38.44322
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "bdcde8aa362678e2f49e51a72f3eb63001a77a57d4c9ddf4b96f92f245560e89",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Silver Eagle Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Silver%20Eagle%20Vineyard%20Sonoma",
+          "observed_results": [
+            "To Kalon Collective",
+            "Sonoma Wine Rides",
+            "실버 오크 나파 밸리",
+            "Silver Oak Cellars Alexander Valley",
+            "Sojourn Cellars"
+          ]
+        },
+        {
+          "query": "Silver Eagle Vineyard Occidental",
+          "search_url": "https://www.google.com/maps/search/Silver%20Eagle%20Vineyard%20Occidental",
+          "observed_results": [
+            "Occidental (14715 Bodega Hwy)"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "area-dutton-bodega-vineyard",
+      "name": "Dutton Bodega Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.95201,
+        38.37139
+      ],
+      "before_method": "area-estimate",
+      "before_feature_sha256": "15061216fa32e02ab8867fb5cc94a80dc9ea53b94cdef7af3245bcfe55ff5732",
+      "status": "not-resolved",
+      "google_reviews": [
+        {
+          "query": "Dutton Bodega Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Dutton%20Bodega%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Sonoma Wine Rides",
+            "To Kalon Collective",
+            "더턴 에스타테 와이너리",
+            "Dutton-Goldfield Winery"
+          ]
+        }
+      ],
+      "disposition": "밭 자체의 좌표를 확인하지 못했다. 검색 결과의 와이너리·시음장·동명 장소·광고 또는 지도 중심을 밭 위치로 대체하지 않고 기존 좌표와 추정 표시를 보존한다."
+    },
+    {
+      "geometry_id": "registered-charles-ranch",
+      "name": "Charles Ranch",
+      "region": "sonoma",
+      "before_lonlat": [
+        -123.2314588,
+        38.5715174
+      ],
+      "before_method": "google-maps",
+      "before_feature_sha256": "417d332ae3169a1478b790dbebe2d04fadb90af8e1ca9fc744b66789aeea2c73",
+      "status": "existing-google-place-found",
+      "google_reviews": [
+        {
+          "query": "Martinelli Charles Ranch Vineyard",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Charles%20Ranch%20Vineyard",
+          "observed_results": [
+            "Martinelli Charles Ranch Vineyard"
+          ]
+        }
+      ],
+      "disposition": "동일 명칭의 기존 Google 밭 장소가 검색됨. 기존 좌표·출처·참고 오차를 유지한다. 이번 검색만으로 기존 좌표의 실측 정확도를 새로 검증했다는 뜻은 아니다."
+    },
+    {
+      "geometry_id": "registered-charles-heintz-vineyard",
+      "name": "Charles Heintz Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.9339398,
+        38.4213259
+      ],
+      "before_method": "google-maps",
+      "before_feature_sha256": "cd1c84e611bd257d54f101b1a24bbdf1ac545510b6d6cfcd8327038ab56f858c",
+      "status": "existing-google-place-found",
+      "google_reviews": [
+        {
+          "query": "Charles Heintz Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Charles%20Heintz%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Charles Heintz Vineyards"
+          ]
+        }
+      ],
+      "disposition": "동일 명칭의 기존 Google 밭 장소가 검색됨. 기존 좌표·출처·참고 오차를 유지한다. 이번 검색만으로 기존 좌표의 실측 정확도를 새로 검증했다는 뜻은 아니다."
+    },
+    {
+      "geometry_id": "registered-mccrea-vineyard",
+      "name": "McCrea Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.533067,
+        38.3364793
+      ],
+      "before_method": "google-maps",
+      "before_feature_sha256": "f049c1a3857a41f85f029ed93878af425ad699584b6dbf239962186568d9fb8f",
+      "status": "existing-google-place-found",
+      "google_reviews": [
+        {
+          "query": "McCrea Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/McCrea%20Vineyard%20Sonoma",
+          "observed_results": [
+            "McCrea Vineyard"
+          ]
+        }
+      ],
+      "disposition": "동일 명칭의 기존 Google 밭 장소가 검색됨. 기존 좌표·출처·참고 오차를 유지한다. 이번 검색만으로 기존 좌표의 실측 정확도를 새로 검증했다는 뜻은 아니다."
+    },
+    {
+      "geometry_id": "registered-bodega-thieriot-vineyard",
+      "name": "Bodega Thieriot Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -122.9286154,
+        38.3671048
+      ],
+      "before_method": "google-maps",
+      "before_feature_sha256": "c0955522c379f8b2fd1ed132397b99ff0acd1213f4b3698d57dd4fe5f23d81c1",
+      "status": "existing-google-place-found",
+      "google_reviews": [
+        {
+          "query": "Bodega Thieriot Vineyard Sonoma",
+          "search_url": "https://www.google.com/maps/search/Bodega%20Thieriot%20Vineyard%20Sonoma",
+          "observed_results": [
+            "Bodega Thieriot"
+          ]
+        }
+      ],
+      "disposition": "동일 명칭의 기존 Google 밭 장소가 검색됨. 기존 좌표·출처·참고 오차를 유지한다. 이번 검색만으로 기존 좌표의 실측 정확도를 새로 검증했다는 뜻은 아니다."
+    },
+    {
+      "geometry_id": "registered-blue-slide-ridge",
+      "name": "Blue Slide Ridge",
+      "region": "sonoma",
+      "before_lonlat": [
+        -123.2324101,
+        38.5798626
+      ],
+      "before_method": "google-maps",
+      "before_feature_sha256": "694b70c9dea66f458891f2e3e9da37dda5499466034e5f124ee20c60a08da475",
+      "status": "existing-google-place-found",
+      "google_reviews": [
+        {
+          "query": "Martinelli Blue Slide Ridge Vineyard",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Blue%20Slide%20Ridge%20Vineyard",
+          "observed_results": [
+            "Martinelli Blue Slide Ridge Vineyard"
+          ]
+        }
+      ],
+      "disposition": "동일 명칭의 기존 Google 밭 장소가 검색됨. 기존 좌표·출처·참고 오차를 유지한다. 이번 검색만으로 기존 좌표의 실측 정확도를 새로 검증했다는 뜻은 아니다."
+    },
+    {
+      "geometry_id": "registered-three-sisters-vineyard",
+      "name": "Three Sisters Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -123.2238093,
+        38.559146
+      ],
+      "before_method": "google-maps",
+      "before_feature_sha256": "b0371d6d1c0dd9b67472bba099d37164b7a351f26d9eced7946f3343ab2aafcd",
+      "status": "existing-google-place-found",
+      "google_reviews": [
+        {
+          "query": "Martinelli Three Sisters Vineyard",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Three%20Sisters%20Vineyard",
+          "observed_results": [
+            "Martinelli Three Sisters Vineyard"
+          ]
+        }
+      ],
+      "disposition": "동일 명칭의 기존 Google 밭 장소가 검색됨. 기존 좌표·출처·참고 오차를 유지한다. 이번 검색만으로 기존 좌표의 실측 정확도를 새로 검증했다는 뜻은 아니다."
+    },
+    {
+      "geometry_id": "registered-wild-thyme-vineyard",
+      "name": "Wild Thyme Vineyard",
+      "region": "sonoma",
+      "before_lonlat": [
+        -123.2361867,
+        38.5708815
+      ],
+      "before_method": "google-maps",
+      "before_feature_sha256": "ad4ffe20e7c29a054ac208465a7a39c989eac59fd6451e1045d98ff4833058be",
+      "status": "existing-google-place-found",
+      "google_reviews": [
+        {
+          "query": "Martinelli Wild Thyme Vineyard",
+          "search_url": "https://www.google.com/maps/search/Martinelli%20Wild%20Thyme%20Vineyard",
+          "observed_results": [
+            "Martinelli Wild Thyme Vineyard"
+          ]
+        }
+      ],
+      "disposition": "동일 명칭의 기존 Google 밭 장소가 검색됨. 기존 좌표·출처·참고 오차를 유지한다. 이번 검색만으로 기존 좌표의 실측 정확도를 새로 검증했다는 뜻은 아니다."
+    }
+  ],
+  "verification": {
+    "python_focused": "PASS: 7 tests across import_registered_vineyard_points, google_recheck, google_recheck_20261026, unlocated_followup",
+    "go_focused": "PASS: TestRegisteredVineyardPointUncertainty and TestGoogleMapsVineyardPointSource",
+    "build": "PASS: go build ./cmd/server and web npm run build (tsc + vite)",
+    "local_server": "PASS: full content loaded and served on 127.0.0.1:18094",
+    "browser": "PASS: all 72 API coordinates/methods, Cappella/Pagani search and rendered point coordinates, Google source and 250m note, close, Napa-to-Sonoma navigation and reload. Desktop screenshots visually inspected.",
+    "limitations": [
+      "No new mobile-specific test; UI code and layout were unchanged.",
+      "Historical outsourced review SHA256 test fails on both HEAD baseline and current normalized historical state; not fixed in this scope.",
+      "Full internal/server run observed TestSainteFoySearchWithoutInventedBoundary failure (Sainte-Foy absent from search), then was interrupted after 230 seconds. Its baseline was not separately executed. Focused vineyard tests passed.",
+      "Not committed, pushed or deployed."
+    ]
+  }
+}

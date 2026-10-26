@@ -1,4 +1,4 @@
-import {track} from '../analytics';
+import {track,pinCountBucket} from '../analytics';
 import { dialogDismiss } from "./dismiss";
 import type { FilmSettings } from '../filming';
 import { useEffect, useRef, useState } from 'react';
@@ -78,7 +78,7 @@ export function SceneList({ scenes, onFilm, onSceneOpen }: {scenes: ScenesState;
       <div className="folder-heading"><h3>{folder?.name ?? translate('미분류')}</h3>{folder && <button className="folder-film" disabled={!items.length} onClick={()=>onFilm(folder.id)}>{translate('촬영하기')} →</button>}{folder && <button aria-label={translate('폴더 메뉴')} aria-expanded={menu === 'folder'} onClick={()=>setMenu(menu === 'folder' ? null : 'folder')}>⋯</button>}</div>
       {menu === 'folder' && folder && <div className="scene-menu"><button onClick={()=>{setEdit({kind:'renameFolder',folder});setMenu(null);}}>{translate('이름 변경')}</button><button className="danger" onClick={()=>{setEdit({kind:'deleteFolder',folder});setMenu(null);}}>{translate('폴더 삭제')}</button></div>}
       {items.length ? <ul>{items.map(s=><li className="scene-row" key={s.id}>
-        <div><button className="library-open scene-open" onClick={()=>{onSceneOpen(s.scene);track('scene_action',{action:'load',result:'requested'});}}>{s.name}</button><button aria-label={translate('장면 메뉴')+': '+s.name} aria-expanded={menu === s.id} onClick={()=>setMenu(menu === s.id ? null : s.id)}>⋯</button></div>
+        <div><button className="library-open scene-open" onClick={()=>{onSceneOpen(s.scene);}}>{s.name}</button><button aria-label={translate('장면 메뉴')+': '+s.name} aria-expanded={menu === s.id} onClick={()=>setMenu(menu === s.id ? null : s.id)}>⋯</button></div>
         {menu === s.id && <div className="scene-menu"><button onClick={()=>{setEdit({kind:'move',scene:s});setMenu(null);}}>{translate('다른 폴더로 이동')}</button><button onClick={()=>{setEdit({kind:'renameScene',scene:s});setMenu(null);}}>{translate('이름 변경')}</button><button className="danger" aria-label={translate('장면 삭제')+': '+s.name} onClick={()=>{if(scenes.remove(s.id)) setMenu(null);}}>{translate('장면 삭제')}</button></div>}
       </li>)}</ul> : <p className="muted">{translate('저장한 장면이 없습니다.')}</p>}
     </>}
@@ -94,21 +94,39 @@ export function SceneDialog({scene, initialName, unsupportedSelection, scenes, o
   const [name,setName] = useState(initialName.slice(0,80)), [status,setStatus] = useState(''), [manual,setManual] = useState('');
   useEffect(() => { const previous = document.activeElement as HTMLElement | null; dialog.current?.showModal(); return () => {previous?.focus();}; }, []);
   const [folderId,setFolderId] = useState(scenes.folder ?? scenes.lastFolder);
+  const [busy,setBusy] = useState(false);
+  const shortURL = useRef('');
   const copy = async () => {
-    const url = sceneURL(location.origin,scene);
-    try { await navigator.clipboard.writeText(url); setManual(''); setStatus(translate('링크를 복사했습니다.'));track('scene_action',{action:'share',result:'success'}); }
-    catch { track('scene_action',{action:'share',result:'error',error_code:'clipboard_failed'});setManual(url); setStatus(translate('아래 링크를 직접 복사해 주세요.')); }
+    if(busy) return;
+    setBusy(true);
+    let url = shortURL.current;
+    try {
+      if(!url) {
+        track('share_create',{result:'start',pin_count_bucket:pinCountBucket(scene.annotations?.length ?? 0)});
+        const response = await fetch('/api/shares', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:new URL(sceneURL(location.origin,scene)).search})});
+        if(!response.ok) throw new Error('share');
+        const data = await response.json();
+        if(typeof data.id !== 'string' || !/^[A-Za-z0-9_-]{16}$/.test(data.id)) throw new Error('id');
+        url = location.origin + '/s/' + data.id;
+        shortURL.current = url;
+        track('share_create',{result:'success',pin_count_bucket:pinCountBucket(scene.annotations?.length ?? 0)});
+      }
+    } catch {track('share_create',{result:'error',error_code:'share_create_failed'});setStatus(translate('공유 링크를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.'));setBusy(false);return;}
+    setBusy(false);
+    try { await navigator.clipboard.writeText(url); setManual(''); setStatus(translate('링크를 복사했습니다.'));track('share_copy',{result:'success'}); }
+    catch { track('share_copy',{result:'error',error_code:'clipboard_failed'});setManual(url); setStatus(translate('아래 링크를 직접 복사해 주세요.')); }
   };
   return <dialog {...dialogDismiss(onClose)} ref={dialog} className="scene-dialog" aria-labelledby="scene-heading" onCancel={e=>{e.preventDefault();onClose();}} onKeyDown={e=>e.stopPropagation()}>
     <header><h2 id="scene-heading">{translate('장면 저장·공유')}</h2><button autoFocus aria-label={translate('닫기')} onClick={onClose}>×</button></header>
     <div className="scene-body">
       <p>{translate('지금 보고 있는 위치와 각도, 배경·레이어를 그대로 다시 열 수 있습니다.')}</p>
       {unsupportedSelection && <p role="note">{translate('현재 선택한 대상은 공유를 지원하지 않아 지도 화면만 저장됩니다.')}</p>}
+      <p>{translate("공유하면 위치 표시와 메모가 서버에 저장됩니다. 링크를 아는 누구나 볼 수 있으며, 이후 수정은 기존 링크에 반영되지 않습니다.")}</p>
       <label htmlFor="scene-name">{translate('보관함에 저장할 이름')}</label>
       <input id="scene-name" maxLength={80} value={name} onChange={e=>{setName(e.target.value);setStatus('');}} />
       <label htmlFor="scene-folder">{translate('저장할 폴더')}</label>
       <select id="scene-folder" value={folderId} onChange={e=>setFolderId(e.target.value)}><FolderOptions scenes={scenes}/></select>
-      <div className="scene-actions"><button onClick={copy}>{translate('링크 복사')}</button><button className="primary" disabled={!name.trim()} onClick={()=>{
+      <div className="scene-actions"><button disabled={busy} onClick={copy}>{translate('링크 복사')}</button><button className="primary" disabled={!name.trim()} onClick={()=>{
         if(scenes.save(name,scene,folderId)) onClose(); else setStatus(translate('장면을 저장하거나 삭제하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.'));
       }}>{translate('장면 저장')}</button></div>
       <p role="status">{status}</p>

@@ -60,7 +60,7 @@ resource "aws_iam_role_policy_attachment" "server_ssm" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
-# Read-only access to its own artifacts; write-only into contact/.
+# Read artifacts, write contacts, and back up / restore shared snapshots.
 resource "aws_iam_role_policy" "server_artifacts" {
   name = "read-artifacts"
   role = aws_iam_role.server.id
@@ -70,12 +70,12 @@ resource "aws_iam_role_policy" "server_artifacts" {
       {
         Effect   = "Allow"
         Action   = ["s3:GetObject"]
-        Resource = ["${aws_s3_bucket.artifacts.arn}/releases/*", "${aws_s3_bucket.artifacts.arn}/data/*"]
+        Resource = ["${aws_s3_bucket.artifacts.arn}/releases/*", "${aws_s3_bucket.artifacts.arn}/data/*", "${aws_s3_bucket.artifacts.arn}/shares/*"]
       },
       {
         Effect   = "Allow"
         Action   = ["s3:PutObject"]
-        Resource = "${aws_s3_bucket.artifacts.arn}/contact/*"
+        Resource = ["${aws_s3_bucket.artifacts.arn}/contact/*", "${aws_s3_bucket.artifacts.arn}/shares/*"]
       },
       {
         Effect   = "Allow"

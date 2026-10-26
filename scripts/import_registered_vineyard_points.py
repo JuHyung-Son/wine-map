@@ -21,7 +21,7 @@ def apply(catalog, geo, report):
         geo['features'].append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [lon, lat]},
             'properties': {'id': gid, 'name': entry['name'], 'region': entry['region'],
                            'source': row.get('source', 'official'), 'source_url': row['source_url'],
-                           'accessed': report['accessed'], 'location_kind': 'point',
+                           'accessed': row.get('accessed', report['accessed']), 'location_kind': 'point',
                            'location_method': row.get('location_method', 'map-registration'), 'approx': True,
                            'uncertainty_m': row['uncertainty_m'],
                            'reference_sources': row['reference_sources']}})

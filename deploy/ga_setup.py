@@ -30,9 +30,12 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 
 # Controlled parameters sent by web/src. Raw search terms are not collected.
 DIMENSIONS = [
+    ("interaction_source", "조작 원인", "user initial shared_link saved_scene film 구분"),
+    ("pin_count_bucket", "위치 표시 개수 구간", "0 1 2-5 6-20 21-50; 정확한 위치와 메모는 수집하지 않음"),
+    ("link_format", "공유 링크 형식", "short 또는 legacy; 실제 식별자는 수집하지 않음"),
     ("media_type", "미디어 종류", "image 또는 video"),
     ("export_method", "내보내기 방식", "download 또는 share"),
-    ("action", "기능 동작", "장면 save load share, 미디어 generate export"),
+    ("action", "기능 동작", "장면 save load, 위치 create update delete open, 미디어 generate export"),
     ("result", "동작 결과", "시작 생성 다운로드 요청 공유 반환 취소 실패 등을 구분"),
     ("guide_step", "안내 단계 ID", "순서 변경과 무관한 고정 단계 식별자"),
     ("selected_region", "선택된 산지", "산지 탐색 메뉴 상태이며 객체 소속과 다를 수 있음"),

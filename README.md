@@ -483,3 +483,24 @@ done
 줌7–14, 면/원래 외곽선/라벨 분리, 타일 단순화 및 gzip 응답. 빌드는 임시 파일을 완성한 뒤 원자적으로 교체하며 새 서버 프로세스에서 연다. 원본 SHA256을 PMTiles 메타데이터에 기록한다. 에트나 DOC는 별도의 저배율 근사 개요이며 법정 경계가 아니다.
 
 로컬 `?debug&benchmark`에서만 성능 검사 패널이 나타난다. 4개 산지 2D/3D 각3회 렌더 FPS·main-thread JS heap을 측정하고 화면에 JSON을 제공한다. 측정 JSON을 `.tmp/italy-performance-before.json`, `.tmp/italy-performance-after.json`에 저장한 뒤 `python3 scripts/measure_italy_tiles.py`로 로컬 타일 표본을 비교한다. 결과와 한계: `docs/italy-performance-round5.json`. 운영 배포·실기기 성능 보증을 의미하지 않는다.
+
+### 위치 표시·메모와 짧은 공유 링크
+
+- 오른쪽 핀 모양 **위치 표시** 버튼 → 지도에서 위치 선택으로 제목 없는 마커가 즉시 저장된다. 마커를 눌러 메모창을 열며 제목·메모는 모두 선택사항이다. 버튼을 다시 누르거나 취소·Escape로 위치 선택을 끝낼 수 있다. 지도 우클릭(모바일은 길게 누르기) → **이 위치에 마커 추가**도 보조 경로로 유지한다. 키보드는 지도에 포커스 후 Shift+F10으로 지도 중심에 추가할 수 있다. 작은 핀을 선택하면 데스크톱 왼쪽 패널/모바일 하단 시트에서 메모를 편집하고 하단 삭제 버튼으로 지울 수 있다. 저장 후 옵션 메뉴에서 수정·이동·삭제할 수도 있다. 개인 표시(최대 50개, 제목 80자·메모 2,000자)는 `winegis.annotations.v1` localStorage에 남는다.
+- **장면 저장·공유 → 링크 복사**는 카메라·레이어·선택 대상·현재 위치 표시와 메모를 서버에 불변 사본으로 저장한다. `/s/<16자 무작위 ID>`를 받은 사람은 로그인 없이 읽을 수 있다. 이후 개인 수정은 기존 공유본을 바꾸지 않는다. 공유본은 개인 표시를 덮어쓰지 않으며 기존 긴 `?scene=...` 링크도 읽는다.
+- `POST /api/shares` JSON `{query: "?scene=...&view=...&lang=..."}` → 201 `{id}`; `GET /api/shares/{id}` → `{query}`. IP당 하루 50회, 전체 하루 500회 생성 제한(메모리, 서버 재시작 시 초기화). 본문 최대 1.3 MB. 디렉터리 목록·수정 API는 없다. 제목·메모·공유 식별자는 GA로 보내지 않는다.
+- 로컬 서버 `-share-dir .data/shares`(기본값), 운영 `/srv/winemap/shares`는 릴리스와 분리한다. 공유 사본은 자동 만료하지 않는다. 링크를 아는 누구나 접근하므로 민감한 정보를 넣지 않도록 UI에 알린다. 삭제 요청 처리 시 디스크와 S3 `shares/<id>.json`을 함께 삭제해야 한다(별도 운영 승인 필요).
+- **배포 전 별도 운영 준비 필요:** CloudFront `/api/shares*` POST 허용/캐시 비활성화, 서비스 `-share-dir` 및 `ReadWritePaths`, 영구 저장 디렉터리, S3 `shares/` 읽기·쓰기 권한과 백업 timer. Terraform 정의는 준비되어 있지만 적용하지 않았다. `user_data` 변경을 그대로 apply하면 EC2가 교체되므로 기존 인스턴스는 승인 후 비파괴 systemd 설정 변경으로 전환하고 plan을 검토한다. 코드 배포만으로 이 준비를 대체할 수 없다.
+- 백업은 1분마다 완성된 JSON 파일만 S3에 sync한다(삭제 동기화 없음). 신규 서버는 S3에서 복구한다. 디스크 손실 시 마지막 성공한 백업 이후 사본은 복구되지 않을 수 있다. 운영 전 백업·복구와 실패 알림을 확인해야 한다.
+- 로컬 회귀: `go test ./internal/share`, `cd web && npx vitest run src/annotations.test.ts src/scenes.test.ts src/locale.test.ts src/analytics.test.ts`; `CHROME=... node web/scripts/annotations.mjs http://127.0.0.1:18094`.
+
+### GA 측정 v3 (로컬 구현, 운영 적용 별도)
+
+- `share_create`: `start/success/error`. 서버에 새 사본 생성 시에만 기록. `share_copy`: `success/error`; 클립보드 실패 후 수동 복사는 추정하지 않는다. 기존 `scene_action(action=share)`는 v3부터 이 두 이벤트로 분리한다.
+- `share_open`: 짧은 링크의 `start/success/error`는 사본 조회·검증 결과다. 기존 긴 링크는 로컬 해석 `success/error`. `shared_map_ready`: 지도 스타일·타일 안정화 `success/error`(최대 30초 대기). 상세 패널 전체 데이터 로딩 완료를 뜻하지 않는다.
+- `annotation_action`: `action=create/update/delete/open`, `result=success/error`. 저장 성공은 localStorage 쓰기 완료이며, `open`은 메모 화면을 연 것일 뿐 읽음 증명이 아니다. `pin_count_bucket=0|1|2-5|6-20|21-50`; 제목·메모·좌표·핀/공유 ID를 전송하지 않는다.
+- `scene_action(action=load)`: `requested/success/error/cancelled`; 성공은 저장 장면 적용 후 지도 안정화 완료.
+- 선택·산지·3D·분석·레이어 변경은 `interaction_source=user|initial|shared_link|saved_scene|film`으로 직접 조작과 자동 복원을 구분한다. 직접 탐색 분석은 `user`로 필터한다. 공유 메모 열기의 `shared_link`는 공유본 맥락을 뜻한다.
+- 공유 생성/복사와 수신자 열기는 서로 다른 사용자 집단의 집계이며 공유 ID로 연결하지 않는다. 새 이벤트/파라미터는 `measurement_version=3`부터 해석한다.
+- 신규 맞춤 측정기준 3개는 `deploy/ga_setup.py`에 포함했다. 운영 등록·향상된 측정 설정 확인 및 GA 실수신 확인은 별도 승인 후 진행한다. 등록 전 과거 데이터가 소급 구성된다고 가정하지 않는다.
+- 회귀 검사는 `CHROME=... node web/scripts/ga-sharing.mjs http://127.0.0.1:18094`. 브라우저의 `winegis.com` 요청을 전부 로컬 서버 응답으로 대체하고 Google 태그/수집 요청을 차단하여 운영 트래픽 없이 production gate와 dataLayer 계약을 검사한다. 실제 GA 수신 검사를 대신하지 않는다.

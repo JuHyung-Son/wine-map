@@ -8,7 +8,7 @@ class RegistrationTest(unittest.TestCase):
         catalog = [{'id': 'named-mccrea', 'name': 'McCrea Vineyard', 'region': 'sonoma'}]
         geo = {'features': []}
         report = {'accessed': '2026-10-20', 'vineyards': [
-            {'id': 'named-mccrea', 'name': 'McCrea Vineyard', 'lonlat': [-122.533067, 38.3364793],
+            {'id': 'named-mccrea', 'name': 'McCrea Vineyard', 'lonlat': [-122.533067, 38.3364793], 'accessed': '2026-10-26',
              'source': 'google-maps', 'location_method': 'google-maps', 'uncertainty_m': 250,
              'source_url': 'https://www.google.com/maps/place/McCrea+Vineyard/', 'reference_sources': []}]}
         apply(catalog, geo, report)
@@ -16,6 +16,7 @@ class RegistrationTest(unittest.TestCase):
         self.assertEqual(point['properties']['source'], 'google-maps')
         self.assertEqual(point['properties']['location_method'], 'google-maps')
         self.assertTrue(point['properties']['approx'])
+        self.assertEqual(point['properties']['accessed'], '2026-10-26')
         self.assertEqual(point['geometry']['coordinates'], [-122.533067, 38.3364793])
 
     def test_verified_synonym_uses_one_physical_location(self):

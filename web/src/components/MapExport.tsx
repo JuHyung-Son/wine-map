@@ -17,6 +17,7 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
   const [crop, setCrop] = useState<Crop>({ x: 0, y: 0, w: 1, h: 1 });
   const [format, setFormat] = useState('free'), [output, setOutput] = useState<HTMLCanvasElement | null>(null);
   const [saving, setSaving] = useState(false);
+  const [copying, setCopying] = useState(false), [copied, setCopied] = useState(false);
   const [showCredits, setShowCredits] = useState(false);
   const drag = useRef<{ x: number; y: number; crop: Crop; corner?: Corner } | null>(null);
   const imageURL = useMemo(() => source?.toDataURL(), [source]);
@@ -26,12 +27,13 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
     dialog.current?.showModal();
     const abort = new AbortController();
     track('media_open',{media_type:'image'});
-    captureMap(map, abort.signal).then(canvas => {
+    captureMap(map, abort.signal, true).then(canvas => {
       setSource(canvas); setCrop({ x: 0, y: 0, w: canvas.width, h: canvas.height }); setCredits(mapCredits(map));
     }).catch(() => { if (!abort.signal.aborted) {track('media_export',{action:'generate',media_type:'image',result:'error',error_code:'map_capture_failed'});setError(translate('지도를 저장할 수 없습니다. 로딩 상태를 확인하고 새로고침 후 다시 시도해 주세요.'));} });
     return () => { abort.abort(); (previous?.closest('[inert]') ? document.querySelector<HTMLElement>('.search-bar > button') : previous)?.focus(); };
   }, [map]);
   useEffect(() => {
+    setCopied(false);
     if (!source) return;
     const canvas = drawExport(source, crop, credits, translate('참고용 경계 · 추정 경계 포함'), showCredits);
     setOutput(canvas);
@@ -59,6 +61,19 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
     e.preventDefault(); e.stopPropagation();
     const step = e.shiftKey ? 20 : 2, dx = e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0, dy = e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0;
     setCrop(c => corner ? resizeCrop(c, corner, dx, dy, source.width, source.height, ratio) : moveCrop(c, dx, dy, source.width, source.height));
+  };
+  const copy = async () => {
+    if (!output) return;
+    setCopying(true); setCopied(false); setError('');
+    try {
+      if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') throw new Error('unsupported');
+      // Start clipboard.write in the click handler to preserve Safari user activation.
+      const blob = new Promise<Blob>((resolve, reject) => output.toBlob(value => value ? resolve(value) : reject(new Error('encode')), 'image/png'));
+      await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
+      setCopied(true);
+    } catch {
+      setError(translate('이미지를 복사하지 못했습니다. 클립보드 권한을 확인하거나 이미지 저장을 이용해 주세요.'));
+    } finally { setCopying(false); }
   };
   const save = () => {
     if (!output) return;
@@ -96,7 +111,8 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
         </div>
       </div>
       <label className="export-credits"><input type="checkbox" checked={showCredits} onChange={e => setShowCredits(e.target.checked)} />{translate('출처 표시')}</label>
-      <footer><span>{Math.round(crop.w)} × {Math.round(crop.h)} px</span>{mobile ? prepared?.canvas===output ? <MediaSave file={prepared.file}/> : <button disabled>{translate('이미지 준비 중…')}</button> : <button onClick={save} disabled={!output || saving}>{translate('PNG 저장')}</button>}</footer>
+      <footer><span>{Math.round(crop.w)} × {Math.round(crop.h)} px</span>{mobile ? prepared?.canvas===output ? <MediaSave file={prepared.file}/> : <button disabled>{translate('이미지 준비 중…')}</button> : <button onClick={save} disabled={!output || saving}>{translate('PNG 저장')}</button>}<button onClick={() => void copy()} disabled={!output || copying}>{translate(copying ? '이미지 복사 중…' : '이미지 복사')}</button></footer>
+      {copied && <p role="status">{translate('이미지를 복사했습니다. 붙여넣기해서 사용하세요.')}</p>}
       {!output && <p role="status">{translate('영역을 더 크게 선택해 주세요.')}</p>}
       <details open><summary>{translate('저장 이미지 미리보기')}</summary><div className="export-preview" ref={preview} /></details>
       <p className="muted">{translate('선택 영역이 작을수록 해상도가 낮아집니다.')}</p>

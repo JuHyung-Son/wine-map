@@ -1,3 +1,4 @@
+import {personalAnnotations} from './annotations';
 import {OriginUnitPanel,OriginPanel} from "./components/OriginUnitPanel";
 import {ORIGIN_CATALOG,ORIGINS} from "./origins";
 import {RegionInfoPanel} from "./components/RegionInfoPanel";
@@ -92,7 +93,9 @@ function crossSection(e: Entry): [LngLat, LngLat] {
   ];
 }
 
-export function App() {
+const Annotations = lazy(() => import('./components/Annotations').then(m=>({default:m.Annotations})));
+
+export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const locale = useLocale();
   const library = useLibrary();
   const scenes = useScenes();
@@ -103,14 +106,27 @@ export function App() {
   const styleBusy = useRef(false);
   const [sceneVersion,setSceneVersion]=useState(0);
   const [sceneReload,setSceneReload]=useState(0);
-  const [initialScene] = useState(() => readScene(location.search));
+  const [initialScene] = useState(() => incomingScene ?? readScene(location.search));
   const [sceneDraft, setSceneDraft] = useState<{scene: Scene; name: string; unsupported: boolean} | null>(null);
   const [libraryTab, setLibraryTab] = useState<"saved" | "recent" | "scenes">("saved");
-  const [shared] = useState(() => new URLSearchParams(location.search).has("scene") && !initialScene ? null : readShare(location.search));
+  const [shared] = useState(() => incomingScene?.item ? {item:incomingScene.item,camera:incomingScene.camera,terrain:incomingScene.terrain} : new URLSearchParams(location.search).has("scene") && !initialScene ? null : readShare(location.search));
   const sharedOpened = useRef(false);
   const sharedWine = useRef(shared?.camera && shared.item.kind === "wine" ? shared.item.id : null);
   const mapHandle = useRef<MLMap | null>(null);
-  const mapReady = useCallback((map: MLMap | null) => { mapHandle.current = map; if (map) watchExportErrors(map); }, []);
+  const [annotationMap,setAnnotationMap] = useState<MLMap|null>(null);
+  const [pins,setPins] = useState(()=>initialScene ? initialScene.annotations ?? [] : personalAnnotations());
+  const [viewingSnapshot,setViewingSnapshot] = useState(!!initialScene);
+  const [pickingPin,setPickingPin] = useState(false);
+  const mapReady = useCallback((map: MLMap | null) => { mapHandle.current = map; setAnnotationMap(map); if (map) watchExportErrors(map); }, []);
+  useEffect(()=>{
+    if(!annotationMap || !initialScene) return;
+    const controller=new AbortController();
+    const link_format=incomingScene ? 'short' : 'legacy';
+    void waitForFilmMap(annotationMap,controller.signal).then(()=>{
+      track('shared_map_ready',{result:'success',link_format,interaction_source:'shared_link'});
+    }).catch(()=>{if(!controller.signal.aborted)track('shared_map_ready',{result:'error',link_format,error_code:'map_restore_failed',interaction_source:'shared_link'});});
+    return ()=>controller.abort();
+  },[annotationMap,initialScene,incomingScene]);
   const [exportOpen, setExportOpen] = useState(false);
   const [openError, setOpenError] = useState("");
   const link = (item: LibraryItem) => {
@@ -215,13 +231,15 @@ export function App() {
   }, [layers.soil, geology]);
 
   const entryPoint = useRef("navigation");
+  const firstMeasurement = useRef(true);
+  const interactionSource = filming ? 'film' : sceneApplying ? 'saved_scene' : firstMeasurement.current ? (initialScene ? 'shared_link' : 'initial') : 'user';
   useEffect(() => { setAnalyticsRegion(region); }, [region]);
   // Selection events describe opening a panel, not proof that its content was read.
   // Unknown object regions stay unknown; selected_region is a separate UI state.
   // usage events (analytics.ts; no-op unless GA is on)
   useEffect(() => {
     if (selectedId) {
-      track("select_climat", { climat_id: selectedId, region: CLIMAT_REGION, entry_point: entryPoint.current });
+      track("select_climat", { climat_id: selectedId, region: CLIMAT_REGION, entry_point: entryPoint.current, interaction_source:entryPoint.current === "shared_link" ? "shared_link" : interactionSource });
       entryPoint.current = "navigation";
     }
   }, [selectedId]);
@@ -230,20 +248,20 @@ export function App() {
       const objectRegion = feat.kind === "producer" ? producers.find(p => p.id === feat.id)?.region
         : feat.kind === "ava" ? avas?.entries.find(a => a.id === feat.id)?.region
         : feat.kind === "region" ? feat.id : feat.kind === "wine" || feat.kind === "vineyard" ? undefined : regionOf(feat.kind);
-      track("select_feature", { feature_kind: feat.kind, feature_id: feat.id, region: objectRegion ?? "unknown", entry_point: entryPoint.current });
+      track("select_feature", { feature_kind: feat.kind, feature_id: feat.id, region: objectRegion ?? "unknown", entry_point: entryPoint.current, interaction_source:entryPoint.current === "shared_link" ? "shared_link" : interactionSource });
       entryPoint.current = "navigation";
     }
   }, [feat]);
   const firstRegion = useRef(true);
   useEffect(() => {
     if (firstRegion.current) firstRegion.current = false;
-    else track("region_change", { region });
+    else track("region_change", { region, interaction_source:interactionSource });
   }, [region]);
   useEffect(() => {
-    if (terrain) track("terrain_3d");
+    if (terrain) track("terrain_3d", {interaction_source:interactionSource});
   }, [terrain]);
   useEffect(() => {
-    if (analysis !== "none") track("analysis_layer", { analysis });
+    if (analysis !== "none") track("analysis_layer", { analysis, interaction_source:interactionSource });
   }, [analysis]);
   useEffect(() => {
     if (story) { track("story_open", { story }); track("content_section_open", { section: story }); }
@@ -256,9 +274,10 @@ export function App() {
     const prev = prevLayers.current;
     prevLayers.current = layers;
     for (const k of Object.keys(layers) as (keyof LayerToggles)[]) {
-      if (typeof layers[k] === "boolean" && layers[k] !== prev[k]) track("layer_toggle", { layer: k, enabled: layers[k] as boolean });
+      if (typeof layers[k] === "boolean" && layers[k] !== prev[k]) track("layer_toggle", { layer: k, enabled: layers[k] as boolean, interaction_source:interactionSource });
     }
   }, [layers]);
+  useEffect(()=>{firstMeasurement.current=false;},[]);
 
   const names = useMemo(() => new Map([...(bx?.entries ?? []), ...rhPlaces].map((e) => [e.id, e.name])), [bx, rhPlaces]);
   const chateauFC = useMemo(() => {
@@ -752,7 +771,7 @@ export function App() {
   const captureScene = (): Scene => {
     const m=mapHandle.current!;
     const item=selectedId ? {kind:'climat' as const,id:selectedId} : feat && ITEM_KINDS.includes(feat.kind as LibraryItem['kind']) ? {kind:feat.kind as LibraryItem['kind'],id:feat.id} : undefined;
-    return {camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},region,basemap,analysis,layers:{...layers},terrain,lang:locale,item};
+    return {camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},region,basemap,analysis,layers:{...layers},terrain,lang:locale,item,annotations:pins};
   };
   const settleStyle = async (signal:AbortSignal) => {
     await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
@@ -766,6 +785,7 @@ export function App() {
   const applyFilmScene = async (scene:Scene,signal:AbortSignal,reload=false) => {
     if(reload)setSceneReload(v=>v+1);
     setSceneVersion(v=>v+1);
+    setPins(scene.annotations ?? []);setViewingSnapshot(true);
     setBasemap(scene.basemap);setAnalysis(scene.analysis);setLayers({...scene.layers});setTerrain(scene.terrain);
     setLocale(scene.lang,false);setSelectedId(null);clearExtra();
     if(scene.item) {
@@ -780,13 +800,15 @@ export function App() {
     sceneNavigation.current?.abort();
     const controller=new AbortController();sceneNavigation.current=controller;
     setSceneApplying(true);setDrawer(false);setFocus(null);
+    track('scene_action',{action:'load',result:'requested',interaction_source:'saved_scene'});
     try{
       await applyFilmScene(scene,controller.signal);
-      if(controller.signal.aborted)return;
+      if(controller.signal.aborted)throw new Error('aborted');
       const map=mapHandle.current!;
       map.stop();map.easeTo({...scene.camera,duration:900,essential:true});
       await waitForFilmMap(map,controller.signal);
-    }catch{if(!controller.signal.aborted)setOpenError(translate('지도를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));}
+      track('scene_action',{action:'load',result:'success',interaction_source:'saved_scene'});
+    }catch{track('scene_action',{action:'load',result:controller.signal.aborted?'cancelled':'error',interaction_source:'saved_scene',...(controller.signal.aborted?{}:{error_code:'scene_restore_failed'})});if(!controller.signal.aborted)setOpenError(translate('지도를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));}
     finally{if(sceneNavigation.current===controller)setSceneApplying(false);}
   };
   const beginFilm = (folderId = 'current') => {
@@ -799,7 +821,7 @@ export function App() {
       setSceneVersion(v=>v+1);
       setRegion(region);setBasemap(basemap);setAnalysis(analysis);setLayers(layers);setTerrain(terrain);setLocale(locale,false);
       setSelectedId(selectedId);setFeat(feat);setExtraName(extraName);setPickHL(pickHL);setCollapsed(collapsed);setStory(story);
-      setFocus(null);setDrawing(drawing);
+      setFocus(null);setDrawing(drawing);setPins(pins);setViewingSnapshot(viewingSnapshot);
       const signal=new AbortController().signal;
       try {await settleStyle(signal);m.stop();m.setPadding(padding);m.jumpTo(camera);await waitForFilmMap(m,signal);}
       catch {setOpenError(translate('지도를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));}
@@ -813,7 +835,7 @@ export function App() {
     const m = mapHandle.current;
     if (!m) return;
     const item = selectedId ? {kind: "climat" as const, id:selectedId} : feat && ITEM_KINDS.includes(feat.kind as LibraryItem["kind"]) ? {kind:feat.kind as LibraryItem["kind"],id:feat.id} : undefined;
-    setSceneDraft({scene:{camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},region,basemap,analysis,layers:{...layers},terrain,lang:locale,item},name:selected?.name || extraName || translate(cfg.name),unsupported:!!feat && !item});
+    setSceneDraft({scene:{camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},region,basemap,analysis,layers:{...layers},terrain,lang:locale,item,annotations:pins},name:selected?.name || extraName || translate(cfg.name),unsupported:!!feat && !item});
   };
   return (
     <LibraryContext.Provider value={{ ...library, link }}>
@@ -822,6 +844,7 @@ export function App() {
           data requests start while it downloads. */}
       <Suspense fallback={<div className="map" aria-busy="true" aria-label={translate("지도 불러오는 중")} />}>
       <MapView
+        pickingAnnotation={pickingPin}
         sceneReload={sceneReload}
         sceneVersion={sceneVersion}
         filming={filming !== null || sceneApplying}
@@ -1188,6 +1211,7 @@ export function App() {
       {text(coach && index && !selected && !feat && <Coach onClose={() => setCoach(false)} />)}
 
       {sceneDraft && <SceneDialog scene={sceneDraft.scene} initialName={sceneDraft.name} unsupportedSelection={sceneDraft.unsupported} scenes={scenes} onClose={() => setSceneDraft(null)} onLibrary={() => {setSceneDraft(null);setLibraryTab("scenes");setDrawer(true);}} />}
+      {!filming && <Suspense fallback={null}><Annotations map={annotationMap} pins={pins} setPins={setPins} shared={viewingSnapshot} onPersonal={()=>{setPins(personalAnnotations());setViewingSnapshot(false);}} setPicking={setPickingPin} onOpen={()=>{setSelectedId(null);clearExtra();setDrawer(false);}} onShare={openScene} otherSelection={selectedId ?? feat?.id ?? ""}/></Suspense>}
       {new URLSearchParams(location.search).has("scene") && !initialScene && <div className="library-error" role="alert">{translate("장면 링크가 올바르지 않습니다. 기본 지도로 열었습니다.")}</div>}
       {filming && mapHandle.current && <Filming map={mapHandle.current} scenes={scenes} folderId={filming} capture={captureScene} apply={applyFilmScene} mapSettings={<>
         <div className="film-segment" role="group" aria-label={translate('지도 시점')}>

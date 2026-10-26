@@ -18,6 +18,7 @@ import (
 	"winemap/internal/contact"
 	"winemap/internal/ign"
 	"winemap/internal/server"
+	"winemap/internal/share"
 )
 
 func main() {
@@ -28,6 +29,7 @@ func main() {
 	ignUpstream := flag.String("ign-upstream", ign.Upstream, "IGN Géoplateforme base URL")
 	contentDir := flag.String("content", "content", "hand-maintained content directory (producers.json, owners.json)")
 	contactDir := flag.String("contact-dir", ".data/contact", "spool directory of contact-form messages (moved to S3 on the server)")
+	shareDir := flag.String("share-dir", ".data/shares", "persistent immutable map snapshots")
 	flag.Parse()
 
 	s, err := server.Open(*data, *web)
@@ -42,6 +44,7 @@ func main() {
 	relay.Upstream = *ignUpstream
 	s.Mount(relay.Routes)
 	s.Mount(contact.New(*contactDir).Routes)
+	s.Mount(share.New(*shareDir).Routes)
 	srv := &http.Server{
 		Addr:              *addr,
 		Handler:           s.Handler(),

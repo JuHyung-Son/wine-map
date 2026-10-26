@@ -21,6 +21,11 @@ class OutsourcedReviewTest(unittest.TestCase):
         catalog = read('content/us-vineyards.json')
         geo = read('content/us-vineyard-geography.geojson')
         registry = {r['id']: r for r in read('docs/us-vineyard-registration-2026-10-20.json')['vineyards']}
+        corrections = [e for e in read('docs/us-vineyard-google-recheck-2026-10-26.json')['entries'] if e['status'] == 'corrected-google-place']
+        previous_catalog = {e['catalog_id']: e['before_catalog'] for e in corrections}
+        previous_features = {e['geometry_id']: e['before_feature'] for e in corrections}
+        catalog = [previous_catalog.get(c['id'], c) for c in catalog]
+        geo['features'] = [previous_features.get(f['properties']['id'], f) for f in geo['features']]
         later = read('docs/us-vineyard-area-estimates-2026-10-20.json')
         # Review is a historical snapshot; restore only explicitly approved later candidates.
         prior = {e['id']: e for e in later['prior_catalog_entries']}

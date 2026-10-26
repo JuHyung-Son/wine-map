@@ -47,7 +47,7 @@ try {
    await choose(value);
    await page.waitForFunction(r=>{const c=document.querySelector('.export-preview canvas');return c&&Math.abs(c.width/c.height-r)<.01},ratio);
    const dimensions=await page.locator('.export-preview canvas').evaluate(c=>[c.width,c.height]);
-   const downloadPromise=page.waitForEvent('download');await page.locator('.map-export footer button').click();
+   const downloadPromise=page.waitForEvent('download');await page.locator('.map-export footer button').first().click();
    const download=await downloadPromise;await download.saveAs(`${out}/${mobile?'mobile':'desktop'}-${lang}-${value.replace('.','_')}.png`);
    const bytes=readFileSync(await download.path());assert.equal(bytes.toString('ascii',1,4),'PNG');
    assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],dimensions);

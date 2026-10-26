@@ -1,8 +1,10 @@
-import { lazy, StrictMode, Suspense } from "react";
+import { lazy, StrictMode, Suspense, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { readScene, type Scene } from "./scenes";
+import { translate } from "./locale";
 import { App } from "./App";
 import { PAGES } from "./pages/routes";
-import { initAnalytics } from "./analytics";
+import { initAnalytics, track, pinCountBucket } from "./analytics";
 import { getLocale, setLocale } from "./locale";
 // maplibre's CSS must precede ours (styles.css overrides its controls), so it
 // is loaded here rather than with the lazily loaded MapView chunk.
@@ -13,8 +15,39 @@ import "./map-design.css";
 // guide / about / privacy / contact load as their own chunk
 const Page = lazy(() => import("./pages/Pages").then((m) => ({ default: m.Page })));
 const page = PAGES[location.pathname.replace(/\/+$/, "")];
-setLocale(getLocale(), !new URLSearchParams(location.search).has("scene"));
+setLocale(getLocale(), !new URLSearchParams(location.search).has("scene") && !location.pathname.startsWith("/s/"));
 initAnalytics();
+if (!location.pathname.startsWith('/s/') && new URLSearchParams(location.search).has('scene')) {
+  const value=readScene(location.search);
+  track('share_open',{result:value?'success':'error',link_format:'legacy',...(value?{}:{error_code:'share_resolve_failed'})});
+}
+
+function SharedApp() {
+  const [scene, setScene] = useState<Scene | null>(null);
+  const [error, setError] = useState(false);
+  const id = location.pathname.slice(3);
+  useEffect(() => {
+    const controller = new AbortController();
+    track('share_open',{result:'start',link_format:'short'});
+    void (async () => {
+      try {
+        if (!/^[A-Za-z0-9_-]{16}$/.test(id)) throw new Error('id');
+        const response = await fetch('/api/shares/' + id, {signal:controller.signal});
+        if (!response.ok) throw new Error('fetch');
+        const data = await response.json();
+        if(controller.signal.aborted) return;
+        const value = typeof data.query === 'string' ? readScene(data.query) : null;
+        if (!value) throw new Error('scene');
+        track('share_open',{result:'success',link_format:'short',pin_count_bucket:pinCountBucket(value.annotations?.length ?? 0)});
+        setLocale(value.lang, false);
+        setScene(value);
+      } catch { if (!controller.signal.aborted) {track('share_open',{result:'error',link_format:'short',error_code:'share_resolve_failed'});setError(true);} }
+    })();
+    return () => controller.abort();
+  }, [id]);
+  if (error) return <main className="scene-body"><h1>{translate('공유 지도를 열 수 없습니다.')}</h1><p>{translate('링크를 확인하거나 잠시 후 다시 시도해 주세요.')}</p><button onClick={()=>location.reload()}>{translate('다시 시도')}</button><a href="/">{translate('지도 열기')}</a></main>;
+  return scene ? <App incomingScene={scene}/> : <p role="status">{translate('공유 지도를 불러오는 중…')}</p>;
+}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -23,7 +56,7 @@ createRoot(document.getElementById("root")!).render(
         <Page id={page} />
       </Suspense>
     ) : (
-      <App />
+      location.pathname.startsWith("/s/") ? <SharedApp /> : <App />
     )}
   </StrictMode>,
 );

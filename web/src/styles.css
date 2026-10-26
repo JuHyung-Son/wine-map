@@ -2340,7 +2340,8 @@ html[lang="en"] .r-ko, html[lang="en"] .place-ko { display: none; }
 .crop-handle.se::after { inset: auto 3px 3px auto; transform: rotate(180deg); }
 .map-export .crop-handle:hover, .map-export .crop-handle:active, .map-export .crop-handle:focus-visible { color: var(--wine, #7a1631); }
 .crop-handle.nw { top: 0; left: 0; cursor: nwse-resize; }.crop-handle.ne { top: 0; right: 0; cursor: nesw-resize; }.crop-handle.sw { bottom: 0; left: 0; cursor: nesw-resize; }.crop-handle.se { bottom: 0; right: 0; cursor: nwse-resize; }
-.map-export footer { margin: 16px 0; font-variant-numeric: tabular-nums; }
+.map-export footer { margin: 16px 0; font-variant-numeric: tabular-nums; justify-content: flex-end; }
+.map-export footer > span { margin-right: auto; }
 .map-export footer button { background: #7a1631; border-color: #7a1631; color: white; }
 .export-preview canvas { display: block; max-width: 100%; max-height: 240px; width: auto; height: auto; margin-top: 10px; }
 @media (max-width: 600px) { .map-export { padding: 12px; } .map-export header { top: -12px; } .export-preview canvas { max-height: 160px; } }

@@ -32,7 +32,7 @@ export function watchExportErrors(map: MLMap) {
  // A successfully rebuilt style is a new capture session; past regions must not poison it.
  map.on('style.load', () => failedMaps.delete(map));
 }
-export function captureMap(map: MLMap, signal: AbortSignal): Promise<HTMLCanvasElement> {
+export function captureMap(map: MLMap, signal: AbortSignal, includeMarkers = false): Promise<HTMLCanvasElement> {
   return new Promise((resolve, reject) => {
     const cleanup = () => { clearTimeout(timer); map.off('render', render); map.off('idle', ready); map.off('error', fail); signal.removeEventListener('abort', fail); };
     const fail = () => { cleanup(); reject(new Error('capture')); };
@@ -48,6 +48,26 @@ export function captureMap(map: MLMap, signal: AbortSignal): Promise<HTMLCanvasE
         const ctx = copy.getContext('2d');
         if (!ctx || !copy.width || !copy.height) return fail();
         ctx.drawImage(source, 0, 0);
+        if (includeMarkers) {
+          const bounds = source.getBoundingClientRect();
+          // DOM marker positions include MapLibre's terrain projection and anchor offsets.
+          for (const marker of map.getContainer().querySelectorAll<HTMLElement>('.annotation-marker')) {
+            const svg = marker.querySelector('svg'), path = svg?.querySelector('path');
+            if (!svg || !path) continue;
+            const style = getComputedStyle(marker), rect = svg.getBoundingClientRect();
+            if (style.visibility === 'hidden' || style.display === 'none' || !rect.width) continue;
+            ctx.save();
+            ctx.scale(source.width / bounds.width, source.height / bounds.height);
+            ctx.translate(rect.left - bounds.left, rect.top - bounds.top);
+            ctx.scale(rect.width / 32, rect.height / 40);
+            ctx.globalAlpha = Number(style.opacity);
+            ctx.fillStyle = style.color; ctx.strokeStyle = 'white'; ctx.lineWidth = 2;
+            const outline = new Path2D(path.getAttribute('d')!);
+            ctx.fill(outline); ctx.stroke(outline);
+            ctx.beginPath(); ctx.arc(16, 15, 5, 0, Math.PI * 2); ctx.fillStyle = 'white'; ctx.fill();
+            ctx.restore();
+          }
+        }
         ctx.getImageData(0, 0, 1, 1); // Reject a canvas tainted by a non-CORS source.
         cleanup(); resolve(copy);
       } catch { fail(); }

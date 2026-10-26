@@ -51,6 +51,7 @@ export interface Inset {
 export type FeatureKind = "origin" | "origin-unit" | "municipality" | "region" | "priorat" | "vineyard" | "ava" | "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wine" | "parcel" | "commune" | "district";
 
 interface Props {
+  pickingAnnotation?: boolean;
   filming?: boolean;
   sceneVersion?: number;
   sceneReload?: number;
@@ -428,6 +429,7 @@ export function MapView(props: Props) {
       // coalesce to one pick per frame; queryRenderedFeatures is not free
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        if(state.current.pickingAnnotation) {map.getCanvas().style.cursor="crosshair";popup.remove();return;}
         if (state.current.drawing) {
           map.getCanvas().style.cursor = "crosshair";
           popup.remove();
@@ -454,7 +456,7 @@ export function MapView(props: Props) {
       for (const layer of map.getStyle().layers) if(layer.id.endsWith("-geography-hover")) map.setFilter(layer.id,idsFilter([]));
     });
     map.on("click", (e) => {
-      if(state.current.filming)return;
+      if(state.current.filming || state.current.pickingAnnotation)return;
       if (state.current.drawing) state.current.onDrawClick([e.lngLat.lng, e.lngLat.lat]);
       else {
         const h = pickHit(e.point);
@@ -558,7 +560,7 @@ export function MapView(props: Props) {
       map.setTerrain(on ? { source: "terrain", exaggeration: TERRAIN_EXAGGERATION } : null);
       // Regions without an elevation grid keep a flat tilt;
       // keep their heading, the Côte d'Or view faces the slopes
-      if (state.current.filming) return;
+      if (state.current.filming || state.current.pickingAnnotation) return;
       const restored = initialTilt.current;
       initialTilt.current = undefined;
       const cam = restored ?? (on ? (state.current.flatTilt ? { pitch: VIEW_3D.pitch } : VIEW_3D) : { pitch: 0, bearing: 0 });

@@ -16,6 +16,7 @@ import (
 	"strings"
 	"sync"
 	"time"
+	"winemap/internal/share"
 
 	"github.com/paulmach/orb/geojson"
 	"github.com/paulmach/orb/maptile"
@@ -553,6 +554,11 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 		p += ".html"
 	case "/":
 		p = "/index.html"
+	}
+	if strings.HasPrefix(p, "/s/") && share.ValidID(strings.TrimPrefix(p, "/s/")) {
+		p = "/index.html"
+		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
+		w.Header().Set("Referrer-Policy", "no-referrer")
 	}
 	full := filepath.Join(s.webDir, p)
 	st, err := os.Stat(full)
