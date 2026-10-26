@@ -1,6 +1,6 @@
 {
   "checked_at": "2026-10-27",
-  "status": "local implementation verified; not deployed",
+  "status": "deployed and production-verified; search-engine indexing of new URLs not yet verified",
   "google_search_console": {
     "property": "sc-domain:winegis.com",
     "index_report_updated": "2026-10-23",
@@ -88,7 +88,7 @@
     "go": "TestRegionGuideStaticRoutes, TestLegacySharedMapNoIndex, TestSharedMapShell passed",
     "browser": "All six pages on desktop/mobile with JS disabled: body, language, canonical, hreflang, language links, overflow. All three map entries: correct region, English, saved plan basemap retained. Screenshots inspected.",
     "limits": [
-      "not deployed or submitted to search engines",
+      "Production deployed; new search-engine indexing not yet verified and no manual resubmission performed",
       "no promise of indexing or rankings",
       "existing non-guide pages still use their existing language/SSR model",
       "no advertising, GA conversion configuration or blog publication",
@@ -96,12 +96,26 @@
     ]
   },
   "next": [
-    "Review and approve commit/deployment separately",
-    "After deployment verify six public URLs and expanded sitemap, then request indexing as appropriate",
-    "Compare non-brand impressions and clicks after search engines recrawl; do not treat immediate absence as failure"
+    "Check actual Google and Naver recrawl and indexing after deployment; existing sitemap URL remains registered",
+    "Compare non-brand impressions and clicks after recrawl; do not treat immediate absence as failure"
   ],
   "references": [
     "https://developers.google.com/search/docs/advanced/crawling/managing-multi-regional-sites",
     "https://searchadvisor.naver.com/guide/seo-help"
-  ]
+  ],
+  "deployment": {
+    "date_kst": "2026-10-27",
+    "commit": "fefd1436b48861aa31020e156f4522a0707238aa",
+    "data_version": "20261023-selection-d0054e3",
+    "cdn_invalidation": "completed",
+    "verification": [
+      "production version matches deployed commit",
+      "six guide URLs return HTTP 200, full HTML body, correct language, canonical and reciprocal hreflang",
+      "sitemap contains 12 URLs",
+      "short and legacy scene links return noindex/nofollow and no-referrer",
+      "desktop/mobile JavaScript-disabled production browser checks passed, including language links and overflow"
+    ],
+    "infrastructure_changes": false,
+    "remote_push": false
+  }
 }
