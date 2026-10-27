@@ -3,7 +3,7 @@
     "map": "Wine map",
     "language": "Language",
     "skip": "Skip to content",
-    "open": "Explore this region on the map",
+    "open": "Explore on the map",
     "explore": "How to explore with WineGIS",
     "steps": [
       "Start with the region, then zoom in to compare names and boundaries. Click a mapped feature to read its details and available sources.",
@@ -11,7 +11,7 @@
       "Add your own location markers and optional notes. They stay in your browser until you explicitly share a snapshot."
     ],
     "limits": "Coverage and limitations",
-    "related": "Explore another wine region",
+    "related": "Explore regions, vineyards and producers",
     "sources": "Sources",
     "reviewed": "Content reviewed",
     "guide": "User guide",

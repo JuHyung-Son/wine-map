@@ -1,3 +1,5 @@
+import entities from './entityGuides.json';
+
 export const GUIDE_LANGUAGES = ['ko', 'en'] as const;
 export type GuideLanguage = typeof GUIDE_LANGUAGES[number];
 export const REGION_GUIDES = [
@@ -13,12 +15,19 @@ export const REGION_GUIDES = [
     {name:'Napa Valley Vintners · Nested AVAs', url:'https://wine.napavintners.com/articles/the-evolution-of-napa-valley-s-nested-avas--291'},
   ]},
 ] as const;
-export type RegionGuide = typeof REGION_GUIDES[number];
-export const guidePath = (lang:GuideLanguage, slug:RegionGuide['slug']) => `/${lang}/regions/${slug}`;
-export const GUIDE_PATHS = GUIDE_LANGUAGES.flatMap(lang => REGION_GUIDES.map(g => guidePath(lang,g.slug)));
+export type RegionGuide = {slug:string; label:string; region:string; sources:readonly {name:string;url:string}[]; item?:{kind:string;id:string}};
+export const ALL_GUIDES: readonly RegionGuide[] = [...REGION_GUIDES, ...entities];
+export const guidePath = (lang:GuideLanguage, slug:RegionGuide['slug']) => `/${lang}/${ALL_GUIDES.find(g=>g.slug===slug)?.item?.kind==='producer'?'producers':'regions'}/${slug}`;
+export const GUIDE_PATHS = GUIDE_LANGUAGES.flatMap(lang => ALL_GUIDES.map(g => guidePath(lang,g.slug)));
 export function findGuide(path:string) {
-  for (const lang of GUIDE_LANGUAGES) for (const guide of REGION_GUIDES) {
+  for (const lang of GUIDE_LANGUAGES) for (const guide of ALL_GUIDES) {
     if (path === guidePath(lang,guide.slug)) return {lang,guide};
   }
   return null;
+}
+
+export function guideMapHref(lang:GuideLanguage, guide:RegionGuide) {
+  const params=new URLSearchParams({lang,region:guide.region});
+  if(guide.item){params.set("kind",guide.item.kind);params.set("id",guide.item.id);}
+  return `/?${params}`;
 }

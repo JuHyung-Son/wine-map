@@ -1,0 +1,808 @@
+{
+  "status": "LOCAL_DRAFT_NOT_UPLOADED",
+  "reviewed": "2026-10-27",
+  "purpose": "Google 검색 광고용 편집 초안. 계정·캠페인·결제는 변경하지 않음. 사이트 배포와 예산·기간·대상국 승인 및 정책 검토 후에만 업로드/집행.",
+  "countries": [
+    "KR",
+    "GB",
+    "US"
+  ],
+  "country_note": "비교 후보이며 실제 타겟 국가 승인 아님. 국가별 캠페인 분리, 현지 거주/현재 위치 중심 설정 검토.",
+  "network": "Google Search only (proposed)",
+  "match_type": "Exact (proposed; close variants may match)",
+  "budget": null,
+  "measurement": "클릭수만 아니라 지도 진입과 객체 탐색을 평가. 현재 정적 안내 페이지에는 GA가 없으므로 광고 전환 측정 준비 완료로 간주하지 않음. GA 광고 기능/리마케팅 활성화는 포함하지 않음.",
+  "negative_keyword_candidates": {
+    "ko": [
+      "구매",
+      "배송",
+      "직구",
+      "중고",
+      "채용"
+    ],
+    "en": [
+      "buy",
+      "shipping",
+      "delivery",
+      "jobs",
+      "careers"
+    ]
+  },
+  "negative_note": "후보일 뿐 계정 반영하지 않음. 가격/빈티지/리뷰는 일괄 제외하지 않고 실제 검색어를 보고 판단.",
+  "policy_sources": [
+    "https://support.google.com/google-ads/answer/7684791?hl=en",
+    "https://support.google.com/google-ads/answer/7478529",
+    "https://support.google.com/adspolicy/answer/6012382?hl=en"
+  ],
+  "groups": [
+    {
+      "slug": "montrachet",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "primary",
+      "keywords": [
+        "몽라셰",
+        "몽라쉐"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/regions/montrachet",
+      "headlines": [
+        "몽라셰 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "몽라셰의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "montrachet",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "primary",
+      "keywords": [
+        "Montrachet"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/regions/montrachet",
+      "headlines": [
+        "Montrachet Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Montrachet and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "chambertin",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "샹베르탱"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/regions/chambertin",
+      "headlines": [
+        "샹베르탱 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "샹베르탱의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "chambertin",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "Chambertin"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/regions/chambertin",
+      "headlines": [
+        "Chambertin Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Chambertin and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "clos-de-vougeot",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "클로 드 부조"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/regions/clos-de-vougeot",
+      "headlines": [
+        "클로 드 부조 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "클로 드 부조의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "clos-de-vougeot",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "Clos de Vougeot"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/regions/clos-de-vougeot",
+      "headlines": [
+        "Clos de Vougeot Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Clos de Vougeot and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "corton-charlemagne",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "코르통 샤를마뉴"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/regions/corton-charlemagne",
+      "headlines": [
+        "코르통 샤를마뉴 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "코르통 샤를마뉴의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "corton-charlemagne",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "Corton-Charlemagne"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/regions/corton-charlemagne",
+      "headlines": [
+        "Corton-Charlemagne Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Corton-Charlemagne and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "meursault",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "primary",
+      "keywords": [
+        "뫼르소",
+        "뫼르쏘"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/regions/meursault",
+      "headlines": [
+        "뫼르소 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "뫼르소의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "meursault",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "primary",
+      "keywords": [
+        "Meursault"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/regions/meursault",
+      "headlines": [
+        "Meursault Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Meursault and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "chablis",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "primary",
+      "keywords": [
+        "샤블리"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/regions/chablis",
+      "headlines": [
+        "샤블리 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "샤블리의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "chablis",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "primary",
+      "keywords": [
+        "Chablis"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/regions/chablis",
+      "headlines": [
+        "Chablis Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Chablis and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "puligny-montrachet",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "퓔리니 몽라셰",
+        "풀리니 몽라쉐"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/regions/puligny-montrachet",
+      "headlines": [
+        "퓔리니 몽라셰 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "퓔리니 몽라셰의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "puligny-montrachet",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "Puligny-Montrachet"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/regions/puligny-montrachet",
+      "headlines": [
+        "Puligny-Montrachet Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Puligny-Montrachet and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "chassagne-montrachet",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "샤샤뉴 몽라셰",
+        "샤사뉴 몽라셰",
+        "샤샤뉴 몽라쉐"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/regions/chassagne-montrachet",
+      "headlines": [
+        "샤샤뉴 몽라셰 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "샤샤뉴 몽라셰의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "chassagne-montrachet",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "Chassagne-Montrachet"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/regions/chassagne-montrachet",
+      "headlines": [
+        "Chassagne-Montrachet Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Chassagne-Montrachet and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "gevrey-chambertin",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "쥬브레 샹베르탱",
+        "주브레 샹베르탱"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/regions/gevrey-chambertin",
+      "headlines": [
+        "쥬브레 샹베르탱 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "쥬브레 샹베르탱의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "gevrey-chambertin",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "Gevrey-Chambertin"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/regions/gevrey-chambertin",
+      "headlines": [
+        "Gevrey-Chambertin Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Gevrey-Chambertin and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "vosne-romanee",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "본 로마네"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/regions/vosne-romanee",
+      "headlines": [
+        "본 로마네 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "본 로마네의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "vosne-romanee",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "Vosne-Romanée"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/regions/vosne-romanee",
+      "headlines": [
+        "Vosne-Romanée Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Vosne-Romanée and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "chambolle-musigny",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "샹볼 뮈지니",
+        "샹볼 뮤지니"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/regions/chambolle-musigny",
+      "headlines": [
+        "샹볼 뮈지니 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "샹볼 뮈지니의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "chambolle-musigny",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "Chambolle-Musigny"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/regions/chambolle-musigny",
+      "headlines": [
+        "Chambolle-Musigny Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Chambolle-Musigny and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "louis-jadot",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "primary",
+      "keywords": [
+        "루이 자도"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/producers/louis-jadot",
+      "headlines": [
+        "루이 자도 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "루이 자도의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "louis-jadot",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "primary",
+      "keywords": [
+        "Louis Jadot"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/producers/louis-jadot",
+      "headlines": [
+        "Louis Jadot Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Louis Jadot and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "domaine-joseph-drouhin",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "primary",
+      "keywords": [
+        "조셉 드루앵",
+        "조셉 드루앙"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/producers/domaine-joseph-drouhin",
+      "headlines": [
+        "조셉 드루앵 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "조셉 드루앵의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "domaine-joseph-drouhin",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "primary",
+      "keywords": [
+        "Joseph Drouhin"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/producers/domaine-joseph-drouhin",
+      "headlines": [
+        "Joseph Drouhin Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Joseph Drouhin and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "duckhorn-vineyards",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "primary",
+      "keywords": [
+        "덕혼",
+        "덕혼 메를로"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/producers/duckhorn-vineyards",
+      "headlines": [
+        "덕혼 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "덕혼의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "duckhorn-vineyards",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "primary",
+      "keywords": [
+        "Duckhorn Vineyards"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/producers/duckhorn-vineyards",
+      "headlines": [
+        "Duckhorn Vineyards Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Duckhorn Vineyards and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "vietti",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "비에티"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/producers/vietti",
+      "headlines": [
+        "비에티 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "비에티의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "vietti",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "Vietti"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/producers/vietti",
+      "headlines": [
+        "Vietti Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Vietti and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "chateau-talbot",
+      "language": "ko",
+      "country_candidates": [
+        "KR"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "샤토 탈보",
+        "샤또 탈보"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/ko/producers/chateau-talbot",
+      "headlines": [
+        "샤토 탈보 지도",
+        "와인 이름을 지도에서",
+        "WineGIS 와인 지도"
+      ],
+      "descriptions": [
+        "샤토 탈보의 산지 정보를 확인하고 지도에서 탐색하세요.",
+        "독립적인 와인 지도 안내입니다. 와인 판매·가격 비교는 제공하지 않습니다."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    },
+    {
+      "slug": "chateau-talbot",
+      "language": "en",
+      "country_candidates": [
+        "GB",
+        "US"
+      ],
+      "priority": "secondary",
+      "keywords": [
+        "Château Talbot"
+      ],
+      "match": "exact",
+      "final_url": "https://winegis.com/en/producers/chateau-talbot",
+      "headlines": [
+        "Château Talbot Map",
+        "Explore Wine Regions",
+        "WineGIS Wine Map"
+      ],
+      "descriptions": [
+        "Explore Château Talbot and its wine geography on WineGIS.",
+        "An independent wine map guide, not a retailer or the producer’s official website."
+      ],
+      "metrics_status": "not_researched_for_this_keyword_set"
+    }
+  ],
+  "deferred": [
+    {
+      "name": "Caymus / 케이머스",
+      "reason": "현재 생산자 데이터 미확인. 페이지를 임의 생성하거나 다른 생산자로 연결하지 않음."
+    }
+  ],
+  "historical_research": "기존 2026-10-27 플래너 조회는 일부 초고급 키워드에 한정. 아래 신규 키워드 검색량/입찰가는 미검증이며 0으로 해석하지 말 것."
+}

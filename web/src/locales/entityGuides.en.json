@@ -1,0 +1,258 @@
+{
+  "montrachet": {
+    "title": "Montrachet wine map: location and appellation",
+    "description": "Locate Montrachet on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
+    "intro": "Montrachet is a Grand Cru shared by Puligny-Montrachet and Chassagne-Montrachet. The village appellations contain the word Montrachet, but are not the Montrachet Grand Cru.",
+    "sections": [
+      {
+        "title": "Compare Montrachet with Puligny and Chassagne",
+        "text": "Montrachet, Puligny-Montrachet and Chassagne-Montrachet are distinct appellation names. The word Montrachet on a label does not by itself mean Montrachet Grand Cru. Zoom in to compare the village appellations with the Grand Cru."
+      },
+      {
+        "title": "A producer and a vineyard are different things",
+        "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      }
+    ],
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+  },
+  "chambertin": {
+    "title": "Chambertin wine map: location and appellation",
+    "description": "Locate Chambertin on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
+    "intro": "Chambertin is a Grand Cru in Gevrey-Chambertin. Gevrey-Chambertin Village, Chambertin and Chambertin-Clos de Bèze are distinct appellation names, not interchangeable labels.",
+    "sections": [
+      {
+        "title": "Distinguish the village from the Grand Cru",
+        "text": "Chambertin is a Grand Cru; Gevrey-Chambertin is a village appellation. Chambertin-Clos de Bèze is another distinct name. Even when a producer offers several of these wines, check the full appellation on the bottle."
+      },
+      {
+        "title": "A producer and a vineyard are different things",
+        "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      }
+    ],
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+  },
+  "clos-de-vougeot": {
+    "title": "Clos de Vougeot wine map: location and appellation",
+    "description": "Locate Clos de Vougeot on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
+    "intro": "Clos de Vougeot is a Grand Cru in Vougeot. The same vineyard name can appear on wines from different producers: the vineyard and the producer are separate parts of the label.",
+    "sections": [
+      {
+        "title": "One vineyard name, different producers",
+        "text": "Clos de Vougeot alone does not identify a producer. Check the producer and vintage, and compare the Vougeot village appellation with the Grand Cru boundary. A mapped vineyard boundary is not a division into producer ownership parcels."
+      },
+      {
+        "title": "A producer and a vineyard are different things",
+        "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      }
+    ],
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+  },
+  "corton-charlemagne": {
+    "title": "Corton-Charlemagne wine map: location and appellation",
+    "description": "Locate Corton-Charlemagne on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
+    "intro": "Corton-Charlemagne is a white Grand Cru in the Côte de Beaune, spanning Aloxe-Corton, Ladoix-Serrigny and Pernand-Vergelesses. Read the full appellation name rather than treating it as interchangeable with Corton.",
+    "sections": [
+      {
+        "title": "Read the names around the hill of Corton",
+        "text": "Corton-Charlemagne is a white-wine appellation. Distinguish the hill of Corton as a landform from the appellations Corton and Corton-Charlemagne. Sharing the hill does not make their mapped areas or wine names identical."
+      },
+      {
+        "title": "A producer and a vineyard are different things",
+        "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      }
+    ],
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+  },
+  "meursault": {
+    "title": "Meursault wine map: location and appellation",
+    "description": "Locate Meursault on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
+    "intro": "Meursault names a village and appellation in the Côte de Beaune, not one individual vineyard. It mainly produces Chardonnay whites, with a small amount of Pinot Noir red. A label with Premier Cru and a climat name is different from one carrying only the village appellation.",
+    "sections": [
+      {
+        "title": "Is Meursault the same classification as Montrachet?",
+        "text": "No. Meursault is a village appellation, while Montrachet is a separate Grand Cru. A Premier Cru site within Meursault is not part of Montrachet. Open each name on the map to compare its location and boundary."
+      },
+      {
+        "title": "A producer and a vineyard are different things",
+        "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      }
+    ],
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+  },
+  "chablis": {
+    "title": "Chablis wine map: location and appellation",
+    "description": "Locate Chablis on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
+    "intro": "Chablis is a white-wine area around the Serein river in the Yonne, northern Burgundy. Its appellation is not confined to the commune of Chablis. Distinguish Chablis, Premier Cru and Grand Cru wording when reading a label.",
+    "sections": [
+      {
+        "title": "A commune is not the whole appellation",
+        "text": "Do not read the administrative boundary of the town as the whole wine-growing area. Check whether the label says Chablis, Chablis Premier Cru with a climat, or Chablis Grand Cru, then select that specific feature on the map."
+      },
+      {
+        "title": "A producer and a vineyard are different things",
+        "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      }
+    ],
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+  },
+  "puligny-montrachet": {
+    "title": "Puligny-Montrachet wine map: location and appellation",
+    "description": "Locate Puligny-Montrachet on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
+    "intro": "Puligny-Montrachet is a village appellation mainly producing Chardonnay whites, with a small amount of Pinot Noir red. Puligny-Montrachet and Puligny-Montrachet Premier Cru can be followed by a climat name.",
+    "sections": [
+      {
+        "title": "Puligny-Montrachet versus Montrachet",
+        "text": "Puligny-Montrachet Village and Montrachet Grand Cru are different appellations. Puligny-Montrachet Premier Cru is not Montrachet Grand Cru either. Read the full appellation and any climat name rather than matching only the shared word."
+      },
+      {
+        "title": "A producer and a vineyard are different things",
+        "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      }
+    ],
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+  },
+  "chassagne-montrachet": {
+    "title": "Chassagne-Montrachet wine map: location and appellation",
+    "description": "Locate Chassagne-Montrachet on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
+    "intro": "Chassagne-Montrachet is a Côte de Beaune village appellation making both Chardonnay white and Pinot Noir red wines. Its production area includes Chassagne-Montrachet and Remigny. The village appellation is distinct from Montrachet Grand Cru.",
+    "sections": [
+      {
+        "title": "Does Chassagne only produce white wine?",
+        "text": "No. Chassagne-Montrachet produces both white and red wines. Do not infer the colour from the village or producer name alone; check the wine and its full appellation. It must also be distinguished from Montrachet Grand Cru."
+      },
+      {
+        "title": "A producer and a vineyard are different things",
+        "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      }
+    ],
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+  },
+  "gevrey-chambertin": {
+    "title": "Gevrey-Chambertin wine map: location and appellation",
+    "description": "Locate Gevrey-Chambertin on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
+    "intro": "Gevrey-Chambertin is a red-only village appellation produced in Gevrey-Chambertin and Brochon. Nearby Chambertin and Chambertin-Clos de Bèze are separate Grand Cru appellations.",
+    "sections": [
+      {
+        "title": "Compare the village appellation with Chambertin",
+        "text": "Gevrey-Chambertin Village is not interchangeable with Chambertin Grand Cru. Distinguish a label with the village name alone, one with Premier Cru and a climat, and one carrying the Grand Cru name Chambertin."
+      },
+      {
+        "title": "A producer and a vineyard are different things",
+        "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      }
+    ],
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+  },
+  "vosne-romanee": {
+    "title": "Vosne-Romanée wine map: location and appellation",
+    "description": "Locate Vosne-Romanée on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
+    "intro": "Vosne-Romanée is a red-only village appellation produced in Vosne-Romanée and Flagey-Échezeaux. Nearby Grand Cru names such as Romanée-Conti do not describe the entire village appellation.",
+    "sections": [
+      {
+        "title": "Vosne-Romanée and Romanée-Conti",
+        "text": "Vosne-Romanée identifies a village appellation, while Romanée-Conti identifies a separate Grand Cru. Domaine de la Romanée-Conti is a producer name. Read village, vineyard and producer as separate pieces of information."
+      },
+      {
+        "title": "A producer and a vineyard are different things",
+        "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      }
+    ],
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+  },
+  "chambolle-musigny": {
+    "title": "Chambolle-Musigny wine map: location and appellation",
+    "description": "Locate Chambolle-Musigny on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
+    "intro": "Chambolle-Musigny is a red-only village appellation in the Côte de Nuits. Explore the distinction between the village appellation, the Musigny and Bonnes-Mares Grands Crus, and Les Amoureuses Premier Cru.",
+    "sections": [
+      {
+        "title": "Musigny and Les Amoureuses are different classifications",
+        "text": "Musigny is a Grand Cru, while Les Amoureuses is a Premier Cru of Chambolle-Musigny. Both differ from a wine labelled only with the village appellation. Similar names do not identify the same site or classification."
+      },
+      {
+        "title": "A producer and a vineyard are different things",
+        "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      }
+    ],
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+  },
+  "louis-jadot": {
+    "title": "Louis Jadot: wines and regions on a map",
+    "description": "Explore Louis Jadot wine records and their regions with WineGIS, an independent wine map. Read sources and distinguish winery addresses from vineyard locations.",
+    "intro": "The Louis Jadot records in WineGIS include Beaune 1er Cru Celebration and Chambolle Musigny 1er Cru Les Feusselottes. Compare the village and vineyard names after the producer name.",
+    "sections": [
+      {
+        "title": "Read the place name on the label",
+        "text": "A producer name alone does not determine an appellation or classification. Select a wine in the detail panel to check its available appellation and vineyard links. WineGIS does not assign a vineyard when the connection is missing."
+      },
+      {
+        "title": "An independent wine map guide",
+        "text": "WineGIS is not the producer’s official website or a retailer. It does not provide prices, stock or bookings, and winery addresses are not vineyard ownership boundaries. Consult the original sources below for current wine information."
+      }
+    ],
+    "limitations": "The listed wines are not a complete catalogue. Names, appellations and availability can vary by vintage. Some Louis Jadot records use vintage-specific retailer sources, not an official complete catalogue."
+  },
+  "domaine-joseph-drouhin": {
+    "title": "Joseph Drouhin: wines and regions on a map",
+    "description": "Explore Joseph Drouhin wine records and their regions with WineGIS, an independent wine map. Read sources and distinguish winery addresses from vineyard locations.",
+    "intro": "WineGIS lists separate white and red entries for Joseph Drouhin’s Beaune Premier Cru Clos des Mouches. Check the wine colour and exact label even when the producer and site names match.",
+    "sections": [
+      {
+        "title": "Read the place name on the label",
+        "text": "A producer name alone does not determine an appellation or classification. Select a wine in the detail panel to check its available appellation and vineyard links. WineGIS does not assign a vineyard when the connection is missing."
+      },
+      {
+        "title": "An independent wine map guide",
+        "text": "WineGIS is not the producer’s official website or a retailer. It does not provide prices, stock or bookings, and winery addresses are not vineyard ownership boundaries. Consult the original sources below for current wine information."
+      }
+    ],
+    "limitations": "The listed wines are not a complete catalogue. Names, appellations and availability can vary by vintage. Check each wine’s sources and reference dates in its detail panel."
+  },
+  "duckhorn-vineyards": {
+    "title": "Duckhorn Vineyards: wines and regions on a map",
+    "description": "Explore Duckhorn Vineyards wine records and their regions with WineGIS, an independent wine map. Read sources and distinguish winery addresses from vineyard locations.",
+    "intro": "Compare Duckhorn’s Napa Valley Merlot with Three Palms Vineyard Merlot. Napa Valley names a broader growing region, while Three Palms identifies a vineyard; they describe different geographical scales.",
+    "sections": [
+      {
+        "title": "Read the place name on the label",
+        "text": "A producer name alone does not determine an appellation or classification. Select a wine in the detail panel to check its available appellation and vineyard links. WineGIS does not assign a vineyard when the connection is missing."
+      },
+      {
+        "title": "An independent wine map guide",
+        "text": "WineGIS is not the producer’s official website or a retailer. It does not provide prices, stock or bookings, and winery addresses are not vineyard ownership boundaries. Consult the original sources below for current wine information."
+      }
+    ],
+    "limitations": "The listed wines are not a complete catalogue. Names, appellations and availability can vary by vintage. Check each wine’s sources and reference dates in its detail panel."
+  },
+  "vietti": {
+    "title": "Vietti: wines and regions on a map",
+    "description": "Explore Vietti wine records and their regions with WineGIS, an independent wine map. Read sources and distinguish winery addresses from vineyard locations.",
+    "intro": "WineGIS lists Vietti’s Barolo alongside Barolo Brunate, Cerequio and Lazzarito. Barolo geographical mentions are not the same classification system as Burgundy’s Premier Cru and Grand Cru levels.",
+    "sections": [
+      {
+        "title": "Read the place name on the label",
+        "text": "A producer name alone does not determine an appellation or classification. Select a wine in the detail panel to check its available appellation and vineyard links. WineGIS does not assign a vineyard when the connection is missing."
+      },
+      {
+        "title": "An independent wine map guide",
+        "text": "WineGIS is not the producer’s official website or a retailer. It does not provide prices, stock or bookings, and winery addresses are not vineyard ownership boundaries. Consult the original sources below for current wine information."
+      }
+    ],
+    "limitations": "The listed wines are not a complete catalogue. Names, appellations and availability can vary by vintage. Check each wine’s sources and reference dates in its detail panel."
+  },
+  "chateau-talbot": {
+    "title": "Château Talbot: wines and regions on a map",
+    "description": "Explore Château Talbot wine records and their regions with WineGIS, an independent wine map. Read sources and distinguish winery addresses from vineyard locations.",
+    "intro": "Château Talbot and Connétable Talbot link to Saint-Julien in WineGIS. The white Caillou Blanc is a separate wine; check the official technical sheet for the appellation of a particular vintage.",
+    "sections": [
+      {
+        "title": "Read the place name on the label",
+        "text": "A producer name alone does not determine an appellation or classification. Select a wine in the detail panel to check its available appellation and vineyard links. WineGIS does not assign a vineyard when the connection is missing."
+      },
+      {
+        "title": "An independent wine map guide",
+        "text": "WineGIS is not the producer’s official website or a retailer. It does not provide prices, stock or bookings, and winery addresses are not vineyard ownership boundaries. Consult the original sources below for current wine information."
+      }
+    ],
+    "limitations": "The listed wines are not a complete catalogue. Names, appellations and availability can vary by vintage. Check each wine’s sources and reference dates in its detail panel."
+  }
+}

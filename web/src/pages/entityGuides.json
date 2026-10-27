@@ -1,0 +1,290 @@
+[
+  {
+    "slug": "montrachet",
+    "label": "몽라셰",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "montrachet"
+    },
+    "sources": [
+      {
+        "name": "BIVB · Montrachet",
+        "url": "https://www.bourgogne-wines.com/our-wines-our-terroir/all-bourgogne-wines/gallery_files/site/321/402/19992/20741.pdf"
+      },
+      {
+        "name": "INAO · Vineyard parcel boundaries",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      }
+    ]
+  },
+  {
+    "slug": "chambertin",
+    "label": "샹베르탱",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "chambertin"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      }
+    ]
+  },
+  {
+    "slug": "clos-de-vougeot",
+    "label": "클로 드 부조",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "clos-de-vougeot"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      }
+    ]
+  },
+  {
+    "slug": "corton-charlemagne",
+    "label": "코르통 샤를마뉴",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "corton-charlemagne"
+    },
+    "sources": [
+      {
+        "name": "BIVB · Corton-Charlemagne",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/gallery_files/site/321/402/57644/57675.pdf"
+      },
+      {
+        "name": "INAO · Vineyard parcel boundaries",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      }
+    ]
+  },
+  {
+    "slug": "meursault",
+    "label": "뫼르소",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "meursault"
+    },
+    "sources": [
+      {
+        "name": "BIVB · Meursault",
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/meursault,2377,9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzUwJnw="
+      },
+      {
+        "name": "INAO · Vineyard parcel boundaries",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      }
+    ]
+  },
+  {
+    "slug": "chablis",
+    "label": "샤블리",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "chablis"
+    },
+    "sources": [
+      {
+        "name": "BIVB · Chablis",
+        "url": "https://www.chablis.fr/explorez/les-appellations-de-chablis/chablis/chablis,1246,6990.html"
+      },
+      {
+        "name": "INAO · Vineyard parcel boundaries",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      }
+    ]
+  },
+  {
+    "slug": "puligny-montrachet",
+    "label": "퓔리니 몽라셰",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "puligny-montrachet"
+    },
+    "sources": [
+      {
+        "name": "BIVB · Puligny-Montrachet",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/puligny-montrachet%2C2458%2C9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9Mzc3Jnw%3D"
+      },
+      {
+        "name": "INAO · Vineyard parcel boundaries",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      }
+    ]
+  },
+  {
+    "slug": "chassagne-montrachet",
+    "label": "샤샤뉴 몽라셰",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "chassagne-montrachet"
+    },
+    "sources": [
+      {
+        "name": "BIVB · Chassagne-Montrachet",
+        "url": "https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations/chassagne-montrachet%2C2377%2C9170.html?args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9Mjc1Jnw%3D"
+      },
+      {
+        "name": "INAO · Vineyard parcel boundaries",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      }
+    ]
+  },
+  {
+    "slug": "gevrey-chambertin",
+    "label": "쥬브레 샹베르탱",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "gevrey-chambertin"
+    },
+    "sources": [
+      {
+        "name": "BIVB · Gevrey-Chambertin",
+        "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MzA5Jnw="
+      },
+      {
+        "name": "INAO · Vineyard parcel boundaries",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      }
+    ]
+  },
+  {
+    "slug": "vosne-romanee",
+    "label": "본 로마네",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "vosne-romanee"
+    },
+    "sources": [
+      {
+        "name": "BIVB · Vosne-Romanée",
+        "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9NDA3Jnw="
+      },
+      {
+        "name": "INAO · Vineyard parcel boundaries",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      }
+    ]
+  },
+  {
+    "slug": "chambolle-musigny",
+    "label": "샹볼 뮈지니",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "chambolle-musigny"
+    },
+    "sources": [
+      {
+        "name": "BIVB · Chambolle-Musigny",
+        "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9MjY3Jnw="
+      },
+      {
+        "name": "INAO · Vineyard parcel boundaries",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      }
+    ]
+  },
+  {
+    "slug": "louis-jadot",
+    "label": "루이 자도",
+    "region": "burgundy",
+    "item": {
+      "kind": "producer",
+      "id": "louis-jadot"
+    },
+    "sources": [
+      {
+        "name": "Louis Jadot · Beaune 1er Cru Celebration",
+        "url": "https://www.vistavin.fr/fr/bourgogne/8821-louis-jadot-beaune-1er-cru-celebration-2020.html"
+      },
+      {
+        "name": "Louis Jadot · Chambolle Musigny 1er Cru Les Feusselottes",
+        "url": "https://www.vistavin.fr/fr/bourgogne/8822-louis-jadot-chambolle-musigny-1er-cru-les-feusselottes-2014.html"
+      }
+    ]
+  },
+  {
+    "slug": "domaine-joseph-drouhin",
+    "label": "조셉 드루앵",
+    "region": "burgundy",
+    "item": {
+      "kind": "producer",
+      "id": "domaine-joseph-drouhin"
+    },
+    "sources": [
+      {
+        "name": "Joseph Drouhin · Beaune Premier Cru Clos des Mouches blanc",
+        "url": "https://www.drouhin.com/fr_FR/vin/beaune-clos-des-mouches-premier-cru-blanc/2024"
+      }
+    ]
+  },
+  {
+    "slug": "duckhorn-vineyards",
+    "label": "덕혼",
+    "region": "napa",
+    "item": {
+      "kind": "producer",
+      "id": "duckhorn-vineyards"
+    },
+    "sources": [
+      {
+        "name": "Duckhorn Vineyards · Napa Valley Cabernet Sauvignon",
+        "url": "https://www.duckhorn.com/collections/duckhorn-vineyards-red-wine?cursor=eyJsYXN0X2lkIjo4MjY4NzEyNTA5NTE0LCJvZmZzZXQiOjQ3fQ%3D%3D&direction=next"
+      },
+      {
+        "name": "Duckhorn Vineyards · Napa Valley Merlot",
+        "url": "https://www.duckhorn.com/products/duckhorn-vineyards-napa-valley-merlot"
+      }
+    ]
+  },
+  {
+    "slug": "vietti",
+    "label": "비에티",
+    "region": "barolo",
+    "item": {
+      "kind": "producer",
+      "id": "vietti"
+    },
+    "sources": [
+      {
+        "name": "Vietti · Barolo",
+        "url": "https://www.vietti.com/en/wines"
+      }
+    ]
+  },
+  {
+    "slug": "chateau-talbot",
+    "label": "샤토 탈보",
+    "region": "bordeaux",
+    "item": {
+      "kind": "producer",
+      "id": "chateau-talbot"
+    },
+    "sources": [
+      {
+        "name": "Château Talbot · Château Talbot",
+        "url": "https://www.chateau-talbot.com/les-vins/"
+      },
+      {
+        "name": "Château Talbot · Caillou Blanc",
+        "url": "https://www.chateau-talbot.com/wp-content/uploads/2025/04/Fiche-technique-Caillou-Blanc-de-Talbot-2022.pdf"
+      }
+    ]
+  }
+]

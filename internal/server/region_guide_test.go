@@ -13,7 +13,7 @@ func TestRegionGuideStaticRoutes(t *testing.T) {
 		if err := os.MkdirAll(filepath.Join(dir, lang, "regions"), 0700); err != nil {
 			t.Fatal(err)
 		}
-		for _, slug := range []string{"burgundy", "barolo", "napa-valley"} {
+		for _, slug := range []string{"burgundy", "barolo", "napa-valley", "meursault", "montrachet"} {
 			body := "<html lang=" + lang + "><h1>" + slug + "</h1></html>"
 			if err := os.WriteFile(filepath.Join(dir, lang, "regions", slug+".html"), []byte(body), 0600); err != nil {
 				t.Fatal(err)
@@ -39,6 +39,35 @@ func TestRegionGuideStaticRoutes(t *testing.T) {
 		(&Server{webDir: dir}).handleStatic(w, httptest.NewRequest("GET", path, nil))
 		if w.Code != 404 {
 			t.Fatal(path, w.Code)
+		}
+	}
+}
+func TestProducerGuideStaticRoutes(t *testing.T) {
+	dir := t.TempDir()
+	for _, lang := range []string{"ko", "en"} {
+		path := "/" + lang + "/producers/vietti"
+		file := filepath.Join(dir, lang, "producers", "vietti.html")
+		if err := os.MkdirAll(filepath.Dir(file), 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(file, []byte("Vietti guide"), 0600); err != nil {
+			t.Fatal(err)
+		}
+		for _, suffix := range []string{"", "/", ".html"} {
+			w := httptest.NewRecorder()
+			(&Server{webDir: dir}).handleStatic(w, httptest.NewRequest("GET", path+suffix, nil))
+			if suffix == "" {
+				if w.Code != 200 || w.Body.String() != "Vietti guide" {
+					t.Fatal(w.Code, w.Body.String())
+				}
+			} else if w.Code != 301 || w.Header().Get("Location") != path {
+				t.Fatal(w.Code, w.Header())
+			}
+		}
+		w := httptest.NewRecorder()
+		(&Server{webDir: dir}).handleStatic(w, httptest.NewRequest("GET", "/"+lang+"/producers/missing", nil))
+		if w.Code != 404 {
+			t.Fatal(w.Code)
 		}
 	}
 }
