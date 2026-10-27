@@ -26,6 +26,7 @@ export function pageHTML(html: string, path: string): string {
       <meta property="og:type" content="website" /><meta property="og:url" content="${url}" />
       <meta property="og:locale" content="${lang==='ko'?'ko_KR':'en_US'}" /><meta property="og:site_name" content="WineGIS" />
       <link rel="icon" type="image/png" href="/brand/winegis-mark.png" />
+      <script src="/google-tag.js"></script>
       ${styles}
     </head><body>${renderToStaticMarkup(createElement(RegionGuide,{lang,guide}))}</body></html>`;
   }

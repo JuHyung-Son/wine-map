@@ -19,6 +19,19 @@ describe("analytics privacy and event contract", () => {
     const {initAnalytics,track}=await import("./analytics");
     expect(() => { initAnalytics(); track("search_results"); }).not.toThrow();
   });
+  it("reuses the Ads loader and routes app events only to GA", async () => {
+    vi.stubEnv("DEV",false); vi.stubEnv("VITE_GA_ID","G-TEST");
+    const gtag=vi.fn(), append=vi.fn();
+    vi.stubGlobal("window",{gtag,dataLayer:[],addEventListener:()=>{}});
+    vi.stubGlobal("location",{hostname:"winegis.com",href:"https://winegis.com/?lang=en",search:"?lang=en"});
+    vi.stubGlobal("navigator",{language:"en"});
+    vi.stubGlobal("document",{referrer:"",querySelector:()=>({}),head:{appendChild:append},createElement:()=>({dataset:{}})});
+    const {initAnalytics,track}=await import("./analytics");
+    initAnalytics(); track("select_feature");
+    expect(append).not.toHaveBeenCalled();
+    expect(gtag.mock.calls.filter(c=>c[0]==="js")).toHaveLength(0);
+    expect(gtag).toHaveBeenCalledWith("event","select_feature",expect.objectContaining({send_to:"G-TEST"}));
+  });
   it("sends one initialization and sanitized context on production", async () => {
     vi.stubEnv("DEV",false); vi.stubEnv("VITE_GA_ID","G-TEST");
     const listeners: Record<string,()=>void> = {};
@@ -27,14 +40,14 @@ describe("analytics privacy and event contract", () => {
     vi.stubGlobal("location",{hostname:"winegis.com",href:"https://winegis.com/?token=secret",search:""});
     vi.stubGlobal("navigator",{language:"ko"});
     const append=vi.fn();
-    vi.stubGlobal("document",{referrer:"https://example.com/?secret=yes",head:{appendChild:append},createElement:()=>({})});
+    vi.stubGlobal("document",{referrer:"https://example.com/?secret=yes",head:{appendChild:append},querySelector:()=>null,createElement:()=>({dataset:{}})});
     const {initAnalytics,track,setAnalyticsRegion}=await import("./analytics");
     initAnalytics(); initAnalytics(); setAnalyticsRegion("burgundy");
     track("select_feature",{region:"bordeaux",entry_point:"map",search_term:"secret"});
     const calls=win.dataLayer.map(x=>Array.from(x as ArrayLike<unknown>));
     expect(append).toHaveBeenCalledTimes(1);
     expect(calls[1][2]).toMatchObject({page_location:"https://winegis.com/",page_referrer:"https://example.com",allow_google_signals:false});
-    expect(calls[2]).toEqual(["event","select_feature",{selected_region:"burgundy",ui_language:"ko",measurement_version:"3",region:"bordeaux",entry_point:"map"}]);
+    expect(calls[2]).toEqual(["event","select_feature",{send_to:"G-TEST",selected_region:"burgundy",ui_language:"ko",measurement_version:"3",region:"bordeaux",entry_point:"map"}]);
     for(let i=0;i<12;i++) listeners.error();
     expect(win.dataLayer).toHaveLength(13);
   });

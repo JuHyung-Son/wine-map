@@ -1,0 +1,45 @@
+{
+  "status": "FILES_ONLY_NOT_IMPORTED",
+  "reviewed": "2026-10-27",
+  "campaign_candidates": [
+    {
+      "country": "KR",
+      "language": "ko"
+    },
+    {
+      "country": "GB",
+      "language": "en"
+    },
+    {
+      "country": "US",
+      "language": "en"
+    }
+  ],
+  "campaign_type": "Search",
+  "networks": "Google Search",
+  "campaign_status": "Paused",
+  "ad_group_status": "Paused",
+  "ad_status": "Paused",
+  "keyword_status": "Paused",
+  "budget": null,
+  "max_cpc": null,
+  "start_date": null,
+  "end_date": null,
+  "instructions_ko": [
+    "전체 CSV는 아직 가져오지 않은 업로드용 초안입니다. 2026-10-27 별도 확인: 한국 캠페인은 사용자가 게시해 운영중·광고 검토중이며, 영국·미국은 Montrachet 시작 광고만 신규 캠페인 생성 초안으로 저장했습니다. 기존 캠페인과 중복 생성하지 말고 현재 상태를 재확인하세요. 전체 CSV의 예산·기간은 승인되지 않았습니다.",
+    "CSV의 캠페인 이름은 국가 타겟팅 설정이 아닙니다. 가져오기 전에 같은 이름의 일시중지 검색 캠페인을 만들고 각 국가와 언어를 별도로 설정해야 합니다.",
+    "검색 파트너와 디스플레이 네트워크는 제외하는 구성입니다. 위치 옵션은 해당 지역에 실제 거주하거나 있는 사용자 중심으로 검토하세요.",
+    "광고·키워드 CSV를 Editor로 가져온 뒤 열 매핑과 오류를 확인하세요. 실제 Editor 가져오기 검증은 아직 하지 않았습니다.",
+    "모든 캠페인·광고그룹·광고·키워드를 일시중지로 유지하고 게시·활성화는 별도 승인 전 하지 마세요.",
+    "2026-10-27 재확인 당시 계정 해지 알림은 사라졌고 한국 캠페인은 심사 통과 후 게재될 수 있는 상태였습니다. 영어 초안은 게시하지 않았습니다. 계정 상태 변경이나 한국 캠페인 중지는 이번 작업에서 하지 않았습니다.",
+    "정보성 와인 광고도 주류 정책에 해당할 수 있습니다. 대상국 법정 연령·광고 정책·상표 사용 검토가 필요하며 공식 생산자 사이트로 오인시키면 안 됩니다.",
+    "정적 도착 페이지와 지도에 Google Ads 기본 태그를 공통 적용합니다. 광고 저장·사용자 데이터·개인화 동의는 기본 거부입니다. 정적 페이지의 GA 및 지도 탐색의 광고 전환 연결은 아직 구성하지 않았습니다.",
+    "검색량·입찰가 미확인 신규 키워드는 기존 초고급 키워드 수치로 대체하지 않습니다. 제외 키워드는 기존 JSON 후보를 검토 후 별도로 반영하세요."
+  ],
+  "sources": [
+    "https://support.google.com/google-ads/editor/answer/57747?hl=en",
+    "https://support.google.com/google-ads/editor/answer/30564?hl=en",
+    "https://support.google.com/google-ads/answer/7684791?hl=en",
+    "https://support.google.com/adspolicy/answer/6012382?hl=en"
+  ]
+}

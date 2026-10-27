@@ -41,12 +41,12 @@ export function initAnalytics() {
   if (on || !GA_ID || import.meta.env.DEV || location.hostname !== "winegis.com") return;
   on = true;
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() {
+  window.gtag ??= function gtag() {
     // gtag requires an arguments object, not an array.
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer!.push(arguments);
   };
-  window.gtag("js", new Date());
+  if (!document.querySelector("script[data-google-tag]")) window.gtag("js", new Date());
   window.gtag("config", GA_ID, {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
@@ -57,7 +57,10 @@ export function initAnalytics() {
   const s = document.createElement("script");
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
-  document.head.appendChild(s);
+  if (!document.querySelector("script[data-google-tag]")) {
+    s.dataset.googleTag = "";
+    document.head.appendChild(s);
+  }
   let errors = 0;
   const send = (error_code: string) => {
     if (errors++ < 10) track("exception", { error_code });
@@ -66,7 +69,7 @@ export function initAnalytics() {
   window.addEventListener("unhandledrejection", () => send("unhandled_rejection"));
 }
 export function track(name: string, params: Params = {}) {
-  if (on) window.gtag?.("event", name, { selected_region: selectedRegion, ui_language: getLocale(), measurement_version: "3", ...analyticsParams(params) });
+  if (on) window.gtag?.("event", name, { send_to: GA_ID, selected_region: selectedRegion, ui_language: getLocale(), measurement_version: "3", ...analyticsParams(params) });
 }
 
 export function pinCountBucket(count: number): string {
