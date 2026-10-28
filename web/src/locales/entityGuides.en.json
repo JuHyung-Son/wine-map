@@ -5,6 +5,14 @@
     "intro": "Montrachet is a Grand Cru shared by Puligny-Montrachet and Chassagne-Montrachet. The village appellations contain the word Montrachet, but are not the Montrachet Grand Cru.",
     "sections": [
       {
+        "title": "Which villages contain Montrachet?",
+        "text": "The Montrachet Grand Cru spans Puligny-Montrachet and Chassagne-Montrachet. Distinguishing this vineyard from the two village appellations explains why similarly named wines do not represent the same geographical area."
+      },
+      {
+        "title": "Compare the neighbouring Grands Crus",
+        "text": "Bâtard-Montrachet also spans both villages. Chevalier-Montrachet and Bienvenues-Bâtard-Montrachet are in Puligny; Criots-Bâtard-Montrachet is in Chassagne. These five names identify distinct Grand Cru appellations, not alternative names for one vineyard."
+      },
+      {
         "title": "Compare Montrachet with Puligny and Chassagne",
         "text": "Montrachet, Puligny-Montrachet and Chassagne-Montrachet are distinct appellation names. The word Montrachet on a label does not by itself mean Montrachet Grand Cru. Zoom in to compare the village appellations with the Grand Cru."
       },
@@ -69,6 +77,14 @@
     "intro": "Meursault names a village and appellation in the Côte de Beaune, not one individual vineyard. It mainly produces Chardonnay whites, with a small amount of Pinot Noir red. A label with Premier Cru and a climat name is different from one carrying only the village appellation.",
     "sections": [
       {
+        "title": "Where is Meursault?",
+        "text": "Meursault is in Burgundy’s Côte de Beaune, France. Compare it with Puligny-Montrachet to the south and Volnay and Monthélie to the north. The village centre and the boundary of its wine-growing area are not interchangeable."
+      },
+      {
+        "title": "Reading Premier Cru vineyard names",
+        "text": "Charmes and Genevrières are examples of Meursault Premier Cru names. Read the appellation, Premier Cru designation and vineyard name separately on the label. On the map, distinguish the wider village appellation from individual sites and from the producer’s name."
+      },
+      {
         "title": "Is Meursault the same classification as Montrachet?",
         "text": "No. Meursault is a village appellation, while Montrachet is a separate Grand Cru. A Premier Cru site within Meursault is not part of Montrachet. Open each name on the map to compare its location and boundary."
       },
@@ -85,6 +101,14 @@
     "intro": "Chablis is a white-wine area around the Serein river in the Yonne, northern Burgundy. Its appellation is not confined to the commune of Chablis. Distinguish Chablis, Premier Cru and Grand Cru wording when reading a label.",
     "sections": [
       {
+        "title": "The seven Chablis Grand Cru climats",
+        "text": "The seven climats are Blanchot, Bougros, Les Clos, Grenouilles, Preuses, Valmur and Vaudésir. Distinguish the Chablis Grand Cru appellation from the individual climat name that can follow it."
+      },
+      {
+        "title": "Check the map’s coverage",
+        "text": "Listing the seven climats does not mean WineGIS provides detailed boundaries for all of them. Consult the official Chablis source below for geometry not available on the map. Start by distinguishing Chablis from Chablis Grand Cru rather than treating them as the same area."
+      },
+      {
         "title": "A commune is not the whole appellation",
         "text": "Do not read the administrative boundary of the town as the whole wine-growing area. Check whether the label says Chablis, Chablis Premier Cru with a climat, or Chablis Grand Cru, then select that specific feature on the map."
       },
@@ -100,6 +124,14 @@
     "description": "Locate Puligny-Montrachet on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
     "intro": "Puligny-Montrachet is a village appellation mainly producing Chardonnay whites, with a small amount of Pinot Noir red. Puligny-Montrachet and Puligny-Montrachet Premier Cru can be followed by a climat name.",
     "sections": [
+      {
+        "title": "Village wine versus Premier Cru",
+        "text": "Distinguish a label reading Puligny-Montrachet from one also carrying Premier Cru and a vineyard name. Clavoillon is one Premier Cru example. The word Montrachet within the village name does not make the wine Montrachet Grand Cru."
+      },
+      {
+        "title": "Montrachet and the neighbouring Grands Crus",
+        "text": "Montrachet and Bâtard-Montrachet span Puligny and Chassagne, while Chevalier-Montrachet and Bienvenues-Bâtard-Montrachet lie in Puligny. They are separate appellations even where they share a village; compare both the names and boundaries."
+      },
       {
         "title": "Puligny-Montrachet versus Montrachet",
         "text": "Puligny-Montrachet Village and Montrachet Grand Cru are different appellations. Puligny-Montrachet Premier Cru is not Montrachet Grand Cru either. Read the full appellation and any climat name rather than matching only the shared word."

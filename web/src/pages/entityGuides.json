@@ -16,7 +16,8 @@
         "name": "INAO · Vineyard parcel boundaries",
         "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
       }
-    ]
+    ],
+    "reviewed": "2026-10-28"
   },
   {
     "slug": "chambertin",
@@ -83,8 +84,13 @@
       {
         "name": "INAO · Vineyard parcel boundaries",
         "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "Hospices de Beaune / Albert Bichot · Meursault",
+        "url": "https://hospices-beaune.com/appellations/meursault"
       }
-    ]
+    ],
+    "reviewed": "2026-10-28"
   },
   {
     "slug": "chablis",
@@ -102,8 +108,13 @@
       {
         "name": "INAO · Vineyard parcel boundaries",
         "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "Chablis · Grand Cru climats",
+        "url": "https://www.chablis-wines.com/explore/chablis-appellations/chablis-grand-cru/chablis-grand-cru%2C1820%2C7663.html"
       }
-    ]
+    ],
+    "reviewed": "2026-10-28"
   },
   {
     "slug": "puligny-montrachet",
@@ -121,8 +132,17 @@
       {
         "name": "INAO · Vineyard parcel boundaries",
         "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "Domaine Leflaive · Clavoillon",
+        "url": "https://www.leflaive.fr/fr_FR/wine/puligny-montrachet-clavoillon"
+      },
+      {
+        "name": "BIVB · Montrachet family",
+        "url": "https://www.bourgogne-wines.com/our-wines-our-terroir/all-bourgogne-wines/gallery_files/site/321/402/19992/20741.pdf"
       }
-    ]
+    ],
+    "reviewed": "2026-10-28"
   },
   {
     "slug": "chassagne-montrachet",

@@ -10,12 +10,15 @@ export const REGION_GUIDES = [
   {slug:'barolo', label:'바롤로 와인 지도', region:'barolo', sources:[
     {name:'Consorzio · Barolo DOCG', url:'https://www.langhevini.it/en/le-denominazioni-tutelate-dal-consorzio/barolo-docg/'},
   ]},
-  {slug:'napa-valley', label:'나파 밸리 와인 지도', region:'napa', sources:[
+  {slug:'napa-valley', reviewed:'2026-10-28', label:'나파 밸리 와인 지도', region:'napa', sources:[
+    {name:'Opus One · Official address', url:'https://www.opusonewinery.com/contact/'},
+    {name:'Aubert · Official address', url:'https://www.aubertwines.com/contact/'},
+    {name:'Far Niente · Official address', url:'https://farniente.com/contact-us'},
     {name:'TTB · AVA Map Explorer', url:'https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer'},
     {name:'Napa Valley Vintners · Nested AVAs', url:'https://wine.napavintners.com/articles/the-evolution-of-napa-valley-s-nested-avas--291'},
   ]},
 ] as const;
-export type RegionGuide = {slug:string; label:string; region:string; sources:readonly {name:string;url:string}[]; item?:{kind:string;id:string}};
+export type RegionGuide = {slug:string; label:string; region:string; sources:readonly {name:string;url:string}[]; reviewed?:string; item?:{kind:string;id:string}};
 export const ALL_GUIDES: readonly RegionGuide[] = [...REGION_GUIDES, ...entities];
 export const guidePath = (lang:GuideLanguage, slug:RegionGuide['slug']) => `/${lang}/${ALL_GUIDES.find(g=>g.slug===slug)?.item?.kind==='producer'?'producers':'regions'}/${slug}`;
 export const GUIDE_PATHS = GUIDE_LANGUAGES.flatMap(lang => ALL_GUIDES.map(g => guidePath(lang,g.slug)));

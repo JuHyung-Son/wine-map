@@ -45,7 +45,7 @@ describe('bilingual static region guides',()=>{
   for(const l of ['ko','en'] as const) expect(html).toContain(`hreflang="${l}" href="https://winegis.com${guidePath(l,guide.slug)}"`);
   expect(html).toContain(`href="${guideMapHref(lang,guide).replaceAll("&","&amp;")}"`);
   expect(html).toContain('href="/assets/site.css"');
-  expect(html).toContain('<script src="/google-tag.js"></script>');
+  expect(html).toContain('<script src="/google-tag.js" data-ga-id="G-NME0XLZP09"></script>');
   expect(html).not.toContain('/assets/app.js');
   expect(html).not.toContain('/api/climats');
   for(const source of guide.sources) expect(html).toContain(escaped(source.url));

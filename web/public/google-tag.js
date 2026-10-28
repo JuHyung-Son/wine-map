@@ -14,6 +14,23 @@
     page_location: location.origin + (location.pathname.startsWith("/s/") ? "/s/shared" : location.pathname),
     page_referrer: document.referrer ? new URL(document.referrer).origin : ""
   });
+  // Static guides have no React entry point; the map configures GA in analytics.ts.
+  const gaId = document.currentScript?.dataset.gaId;
+  if (gaId) {
+    const url = new URL(location.href);
+    const query = new URLSearchParams();
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "lang"]) {
+      const value = url.searchParams.get(key);
+      if (value && /^[a-zA-Z0-9_-]{1,100}$/.test(value)) query.set(key, value);
+    }
+    window.gtag("config", gaId, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: location.origin + location.pathname + (query.size ? "?" + query : ""),
+      page_referrer: document.referrer ? new URL(document.referrer).origin : "",
+      ui_language: document.documentElement.lang
+    });
+  }
   const script = document.createElement("script");
   script.async = true;
   script.dataset.googleTag = "";
