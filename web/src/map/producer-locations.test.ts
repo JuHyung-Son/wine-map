@@ -15,10 +15,10 @@ it('keeps global producer markers and their source credits on US and French maps
 
 it('enables producer locations by default',()=>{expect(DEFAULT_LAYERS.domaines).toBe(true);});
 
-it('isolates producer and château markers without changing the global source or normal filters',()=>{
- const o:Overlays={origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:{...EMPTY_PICK,producer:'chosen'},layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};
+it('keeps other producers clickable while highlights are selected',()=>{
+ const o:Overlays={origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:{...EMPTY_PICK,climats:['chosen']},layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};
  const style=compose({version:8,sources:{},layers:[]},'satellite',o);
- for(const id of ['domaine-dot','domaine-label','chateau-dot','chateau-label'])expect(style.layers.find(l=>l.id===id)).toHaveProperty('filter',['==',['get','id'],'__none__']);
+ for(const id of ['domaine-dot','domaine-label','chateau-dot','chateau-label'])expect(style.layers.find(l=>l.id===id)).not.toHaveProperty('filter',['==',['get','id'],'__none__']);
  for(const id of ['pick-point','pick-label','selection-outline','selection-fill']) {
   const layer=style.layers.find(l=>l.id===id);
   expect(layer).toBeDefined();expect(layer?.minzoom).toBeUndefined();expect(layer?.maxzoom).toBeUndefined();

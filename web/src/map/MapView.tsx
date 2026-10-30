@@ -1,6 +1,6 @@
 import {bindParcelScale} from "./parcelScale";
 import {bindProducerScale} from "./producerScale";
-import {bindSelection,type SelectionGeometry} from "./selection";
+import {bindSelection,type SelectionCache,type SelectionGeometry} from "./selection";
 import {bindVineyardViewport} from "./vineyardViewport";
 import {specificAVAs} from "./avaSelection";
 import {readVisibleLegend, type VisibleLegend} from "./legend";
@@ -187,6 +187,7 @@ export function MapView(props: Props) {
   const { basemap, terrain, selected, focus, analysis, compare, profile, drawing, regions } = props;
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
+  const selectionCache=useRef<SelectionCache>({areas:new Map(),lines:new Map()});
   const selectionGeometry=useRef<SelectionGeometry>({area:EMPTY_FC,line:EMPTY_FC});
   const resetHover = useRef(() => {});
   const state = useRef(props);
@@ -742,7 +743,7 @@ export function MapView(props: Props) {
     if (!map) return;
     whenReady(map, () => {
       const p = state.current.pick;
-      for(const layer of extraLabelLayers(state.current.basemap==="satellite",state.current.layers,!!p.producer)) {
+      for(const layer of extraLabelLayers(state.current.basemap==="satellite",state.current.layers)) {
         if(["domaine-dot","domaine-label","chateau-dot","chateau-label"].includes(layer.id) && map.getLayer(layer.id))
           map.setFilter(layer.id,("filter" in layer ? layer.filter : null) ?? null);
       }
@@ -762,7 +763,7 @@ export function MapView(props: Props) {
 
   useEffect(() => {
     const map=mapRef.current;
-    if(map)return bindSelection(map,selected,props.pick,setSelectionError,data=>{selectionGeometry.current=data;});
+    if(map)return bindSelection(map,selected,props.pick,setSelectionError,data=>{selectionGeometry.current=data;},selectionCache.current);
   },[selected,props.pick]);
 
   useEffect(()=>{

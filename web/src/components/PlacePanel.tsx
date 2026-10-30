@@ -1,3 +1,4 @@
+import {HighlightButton} from "./Highlights";
 import { ItemActions } from "./Library";
 import { text, translate, useLocale } from "../locale";
 import { useEffect, useState, type ReactNode } from "react";
@@ -81,6 +82,7 @@ export function PlacePanel({ entry, neighbours, collapsed, regionName, onPickId,
               </svg>
             </button>
           </header>
+      <HighlightButton />
       <ItemActions kind="climat" id={e.id} name={e.name} />
 
           <div className="actions">

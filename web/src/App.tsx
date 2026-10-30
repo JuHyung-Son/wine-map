@@ -1,3 +1,5 @@
+import {HighlightContext,HighlightList} from "./components/Highlights";
+import {mergeHighlights,hasHighlight,type KeptHighlight} from "./highlights";
 import {personalAnnotations} from './annotations';
 import {OriginUnitPanel,OriginPanel} from "./components/OriginUnitPanel";
 import {ORIGIN_CATALOG,ORIGINS} from "./origins";
@@ -155,6 +157,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [compareOpen, setCompareOpen] = useState(false);
   // profile: drawing state, the line and its data
   const [pickHL, setPickHL] = useState<Pick>(EMPTY_PICK);
+  const [keptHighlights,setKeptHighlights]=useState<KeptHighlight[]>([]);
   const [layers, setLayers] = useState<LayerToggles>(initialScene?.layers ?? DEFAULT_LAYERS);
 
   const [landingRegion] = useState<RegionId | undefined>(() => {
@@ -353,14 +356,29 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const near = useMemo(() => (selected ? neighbours(selected, byId.values()) : []), [selected, byId]);
   const compared = compareIds.map((id) => byId.get(id)).filter((e): e is Entry => !!e);
 
-  const mapPick = useMemo(() => {
+  const activePick = useMemo(() => {
     if(feat?.kind==="commune")return {...pickHL,communes:[feat.id]};
     if(feat?.kind!=="producer" && feat?.kind!=="chateau")return pickHL;
     const producer=feat.kind==="producer"?producers.find(p=>p.id===feat.id):bx?.chateaux.find(p=>p.id===feat.id);
-    return {...pickHL,producer:feat.id,point:{type:"FeatureCollection" as const,features:producer?.lonlat?[{
+    return {...pickHL,point:{type:"FeatureCollection" as const,features:producer?.lonlat?[{
       type:"Feature" as const,properties:{name:producer.name},geometry:{type:"Point" as const,coordinates:producer.lonlat},
     }]:[]}};
   },[pickHL,feat,producers,bx]);
+  const currentHighlight = useMemo(()=>{
+    const key=selectedId ? 'climat:'+selectedId : feat ? feat.kind+':'+feat.id : '';
+    const pick=selectedId ? mergeHighlights([activePick,{...EMPTY_PICK,climats:[selectedId]}]) : activePick;
+    return key && hasHighlight(pick) ? {key,name:selected?.name ?? extraName ?? feat?.id ?? '',pick} : null;
+  },[selectedId,selected,feat,activePick,extraName]);
+  useEffect(()=>{
+    if(!currentHighlight || filming)return;
+    setKeptHighlights(items=>[...items.filter(item=>item.key!==currentHighlight.key),currentHighlight]);
+  },[currentHighlight,filming]);
+  const mapPick=useMemo(()=>mergeHighlights([activePick,...(filming?[]:keptHighlights.map(h=>h.pick))]),[activePick,keptHighlights,filming]);
+  const removeHighlight=(key:string)=>{
+    setKeptHighlights(items=>items.filter(item=>item.key!==key));
+    if(currentHighlight?.key===key){setSelectedId(null);setPickHL(EMPTY_PICK);setFeat(null);setExtraName(null);}
+  };
+  const highlightControl=currentHighlight ? {remove:()=>removeHighlight(currentHighlight.key)} : null;
   const featPanel = !selected && !!feat;
   const selectedRhone = feat?.kind === "rh" ? rhPlaces.find(e => e.id === feat.id) : undefined;
   const selectedParcel = feat?.kind === "parcel" ? cp.data?.features.find(f => f.properties.id === feat.id) : undefined;
@@ -843,6 +861,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   };
   return (
     <LibraryContext.Provider value={{ ...library, link }}>
+    <HighlightContext.Provider value={highlightControl}>
     <div className={`app${filming ? " is-filming" : ""}${cfg.parcelExplorer ? " parcel-explorer" : ""}${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile ? "" : " no-profile"}`}>
       {/* The map (maplibre, ~1 MB) loads as its own chunk so the shell and
           data requests start while it downloads. */}
@@ -884,6 +903,9 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         names={names}
         geolLegend={geolLegend}
         onPickFeature={(k, id) => {
+          const estate=k==="producer" ? producers.find(p=>p.id===id)?.estate : undefined;
+          const key=estate && estate.kind!=="climat" && estate.kind!=="origin" ? estate.kind+':'+estate.id : k+':'+id;
+          if(keptHighlights.some(item=>item.key===key)){removeHighlight(key);return;}
           entryPoint.current = "map";
           if(k==="commune") selectCommune(id);
           else if(k==="district") {setRegion(regionOf(k)!);clearExtra();setFeat({kind:k,id});setCollapsed(false);const box=districtBox(id);if(box)fly(box);}
@@ -892,6 +914,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         profile={profileFC}
         drawing={drawing}
         onSelect={(id) => {
+          if(id && keptHighlights.some(item=>item.key==='climat:'+id)){removeHighlight('climat:'+id);return;}
           entryPoint.current = "map";
           if (id) {
             clearExtra();
@@ -1225,9 +1248,11 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         </div>
         <LayerSwitcher inline value={basemap} onChange={setBasemap} analysis={analysis} onAnalysis={setAnalysis} layers={activeLayers} onLayers={setLayers} region={cfg}/>
       </>} onClose={async()=>{await filmRestore.current?.();}} />}
+      {!filming && <HighlightList items={keptHighlights} remove={removeHighlight} clear={()=>{setKeptHighlights([]);setSelectedId(null);clearExtra();}}/>}
       {exportOpen && mapHandle.current && <MapExport map={mapHandle.current} onClose={() => setExportOpen(false)} />}
       {text(error && <div className="error">{translate("데이터를 불러오지 못했습니다: ")}{text(error)}</div>)}
     </div>
+    </HighlightContext.Provider>
     </LibraryContext.Provider>
   );
 }

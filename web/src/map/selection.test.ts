@@ -76,3 +76,18 @@ it('retains real fill holes but highlights only the exterior ring',async()=>{
  expect(area.setData.mock.lastCall![0].features[0].geometry.coordinates).toHaveLength(2);
  dispose();
 });
+it('keeps offscreen vector selections across additions and removes only unselected geometry',()=>{
+ const cache={areas:new Map(),lines:new Map()};
+ const {map,line}=fixture({climats:{type:'vector'}});
+ vi.mocked(map.querySourceFeatures).mockReturnValue([polygon] as never);
+ const first=bindSelection(map,'field',EMPTY_PICK,vi.fn(),undefined,cache);first();
+ const second={...polygon,properties:{id:'second'}};
+ vi.mocked(map.querySourceFeatures).mockReturnValue([second] as never);
+ const next=bindSelection(map,'second',{...EMPTY_PICK,climats:['field']},vi.fn(),undefined,cache);
+ expect(line.setData.mock.lastCall![0].features.map((f:any)=>f.properties.id)).toEqual(['field','second']);next();
+ vi.mocked(map.querySourceFeatures).mockReturnValue([]);
+ const last=bindSelection(map,null,{...EMPTY_PICK,climats:['field']},vi.fn(),undefined,cache);
+ expect(line.setData.mock.lastCall![0].features.map((f:any)=>f.properties.id)).toEqual(['field']);last();
+ bindSelection(map,null,EMPTY_PICK,vi.fn(),undefined,cache)();
+ expect(line.setData.mock.lastCall![0].features).toHaveLength(0);
+});

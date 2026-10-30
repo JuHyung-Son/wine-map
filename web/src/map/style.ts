@@ -166,7 +166,6 @@ export interface Overlays {
 /** Highlight of a searched lieu-dit, Bordeaux appellation or château. */
 export interface Pick {
   communes?: string[];
-  producer?: string;
   geography?: string[];
   priorat?: string[];
   vineyard?: string[];
@@ -660,12 +659,12 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
       ...baseStyle.layers.slice(split),
       ...context.layers,
       ...labelLayers(base).filter(l=>l.id!=="region-origin-label"),
-      ...extraLabelLayers(base === "satellite", o.layers, !!o.pick.producer).filter(l=>!l.id.startsWith("domaine-")),
+      ...extraLabelLayers(base === "satellite", o.layers).filter(l=>!l.id.startsWith("domaine-")),
       ...champagneLayers(o.layers.grades, o.pick.champagne, base === "satellite").filter(l=>l.type==="symbol"),
       ...avaLayers(o.config, o.layers.grades, o.pick.ava, base),
       ...vineyardLayers(o.layers.vineyards, o.pick.vineyard ?? [], base),
       ...prioratLayers(o.layers.grades,o.pick.priorat ?? [],base).filter(l=>l.id.startsWith("priorat-classified")),
-      ...extraLabelLayers(base === "satellite", o.layers, !!o.pick.producer).filter(l=>l.id.startsWith("domaine-")),
+      ...extraLabelLayers(base === "satellite", o.layers).filter(l=>l.id.startsWith("domaine-")),
       // Keep navigation-scale origin names readable above denser local labels.
       ...labelLayers(base).filter(l=>l.id==="region-origin-label"),
       {id:"selection-fill",type:"fill" as const,source:"selection-area",paint:{"fill-color":C.selected,"fill-opacity":0.22}},

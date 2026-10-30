@@ -1,3 +1,4 @@
+import {HighlightButton} from "./Highlights";
 import { ItemActions } from "./Library";
 import { text, translate, useLocale } from "../locale";
 import { useEffect, useState, type ReactNode } from "react";
@@ -78,6 +79,7 @@ export function PanelShell({ label, children, collapsed, onToggle }: { label: st
     <>
       <aside className={`place${collapsed ? " collapsed" : ""}`} aria-label={translate(label)} aria-hidden={collapsed || undefined}>
         <div className="place-scroll">
+          <HighlightButton />
           {text(children)}
         </div>
       </aside>

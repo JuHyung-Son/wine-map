@@ -286,7 +286,7 @@ export function buildingLayers(sat: boolean): LayerSpecification[] {
 }
 
 /** Labels: lieux-dits, rivers, Bordeaux appellations and châteaux. */
-export function extraLabelLayers(sat: boolean, l: LayerToggles, isolated = false): LayerSpecification[] {
+export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecification[] {
   const halo = sat ? "rgba(18,14,12,0.88)" : "rgba(255,252,245,0.96)";
   return [
     {
@@ -377,7 +377,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, isolated = false
     },
     {
       id: "chateau-dot",
-      filter: isolated ? ["==",["get","id"],"__none__"] : ["has","id"],
+      filter: ["has","id"],
       type: "circle",
       source: "chateaux",
       paint: {
@@ -390,7 +390,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, isolated = false
     },
     {
       id: "chateau-label",
-      filter: isolated ? ["==",["get","id"],"__none__"] : ["has","id"],
+      filter: ["has","id"],
       type: "symbol",
       source: "chateaux",
       layout: {
@@ -407,7 +407,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, isolated = false
     {
       // Cellars keep existing styling; dense regional catalogs use smaller markers.
       id: "domaine-dot",
-      filter: isolated ? ["==",["get","id"],"__none__"] : [">=", ["zoom"], ["coalesce", ["get", "min_display_zoom"], 0]],
+      filter: [">=", ["zoom"], ["coalesce", ["get", "min_display_zoom"], 0]],
       type: "circle",
       source: "domaines",
       layout: { visibility: vis(l.domaines) },
@@ -421,7 +421,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, isolated = false
     },
     {
       id: "domaine-label",
-      filter: isolated ? ["==",["get","id"],"__none__"] : [">=", ["zoom"], ["+", ["coalesce", ["get", "min_display_zoom"], 0], 1]],
+      filter: [">=", ["zoom"], ["+", ["coalesce", ["get", "min_display_zoom"], 0], 1]],
       type: "symbol",
       source: "domaines",
       layout: {

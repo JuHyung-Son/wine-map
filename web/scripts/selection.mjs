@@ -1,4 +1,4 @@
-// Local regression: retained selection geometry, producer isolation, close/reset and style changes.
+// Local regression: retained selection geometry, producer visibility, close/reset and style changes.
 import assert from 'node:assert/strict';
 import {mkdirSync,readFileSync} from 'node:fs';
 import {launch} from './browser.mjs';
@@ -93,22 +93,22 @@ try {
     return {filters:['domaine-dot','domaine-label','chateau-dot','chateau-label'].map(id=>m.getFilter(id)),
      points:(await source.getData()).features,radius:m.getPaintProperty('pick-point','circle-radius'),moving:m.isMoving()};
    });
-   if(!isolated?.moving && isolated?.points[0]?.properties.name===producer.name &&
-    isolated.filters.every(f=>JSON.stringify(f)==='["==",["get","id"],"__none__"]'))break;
+   if(!isolated?.moving && isolated?.points.some(p=>p.properties.name===producer.name) &&
+    isolated.filters.every(f=>JSON.stringify(f)!=='["==",["get","id"],"__none__"]'))break;
    await page.waitForTimeout(250);
   }
   assert.ok(isolated);
-  for(const filter of isolated.filters)assert.deepEqual(filter,['==',['get','id'],'__none__']);
-  assert.equal(isolated.points.length,1);assert.equal(isolated.points[0].properties.name,producer.name);
+  for(const filter of isolated.filters)assert.notDeepEqual(filter,['==',['get','id'],'__none__']);
+  assert.ok(isolated.points.some(p=>p.properties.name===producer.name));
   assert.equal(isolated.radius,9);
   await page.waitForFunction(()=>window.__map.isSourceLoaded('pick'));
   await page.screenshot({path:'.tmp/shots/selection/producer-'+lang+'.png'});
-  console.log('PASS producer isolation',lang,width);
+  console.log('PASS producer visibility',lang,width);
   const close=page.locator('.place-close');
   await close.click();
   await page.waitForFunction(()=>JSON.stringify(window.__map.getFilter('domaine-dot'))!=='["==",["get","id"],"__none__"]');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  }
  assert.deepEqual(errors,[]);
- console.log('PASS selection persistence and producer isolation desktop/mobile KO/EN');
+ console.log('PASS selection persistence and producer visibility desktop/mobile KO/EN');
 } finally {await browser.close();}
