@@ -2,6 +2,18 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      if (location.hostname === "winegis.com" && !window.oaiq) {
+        const q = window.oaiq = function () { q.q.push(arguments); };
+        q.q = [];
+        q("consent", false);
+        q("init", { pixelId: "D6AXpwYc8vpwS9fuQmrRWm", debug: true });
+        const sdk = document.createElement("script");
+        sdk.async = true;
+        sdk.src = "https://bzrcdn.openai.com/sdk/oaiq.min.js";
+        document.head.appendChild(sdk);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="naver-site-verification" content="79ee5bb41e70b07c6da910a2b3d8885f79f37cd7" />
     <!--seo:start-->
