@@ -46,6 +46,17 @@ resource "aws_cloudfront_distribution" "site" {
     }
   }
 
+  # Country-dependent responses must never be shared between visitors.
+  ordered_cache_behavior {
+    path_pattern             = "/api/locale"
+    target_origin_id         = "server"
+    viewer_protocol_policy   = "https-only"
+    allowed_methods          = ["GET", "HEAD", "OPTIONS"]
+    cached_methods           = ["GET", "HEAD"]
+    cache_policy_id          = data.aws_cloudfront_cache_policy.disabled.id
+    origin_request_policy_id = aws_cloudfront_origin_request_policy.locale.id
+  }
+
   # The contact form: POST allowed, never cached.
   ordered_cache_behavior {
     path_pattern             = "/api/contact"
@@ -79,5 +90,23 @@ resource "aws_cloudfront_distribution" "site" {
     acm_certificate_arn      = aws_acm_certificate_validation.site.certificate_arn
     ssl_support_method       = "sni-only"
     minimum_protocol_version = "TLSv1.2_2021"
+  }
+}
+
+# Only the first-visit language lookup needs geolocation. Do not forward IPs,
+# cookies, or country headers on the shared map/tile cache behaviors.
+resource "aws_cloudfront_origin_request_policy" "locale" {
+  name = "${var.name}-locale"
+  cookies_config {
+    cookie_behavior = "none"
+  }
+  query_strings_config {
+    query_string_behavior = "none"
+  }
+  headers_config {
+    header_behavior = "whitelist"
+    headers {
+      items = ["CloudFront-Viewer-Country"]
+    }
   }
 }

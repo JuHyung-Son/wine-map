@@ -1,21 +1,40 @@
 import { useSyncExternalStore, type ReactNode } from "react";
 import en from "./locales/en.json";
 import ko from "./locales/ko.json";
+import ja from "./locales/ja.json";
 
-export const LANGUAGES = { ko: "한국어", en: "English" } as const;
+export const LANGUAGES = { ko: "한국어", en: "English", ja: "日本語" } as const;
 export type Locale = keyof typeof LANGUAGES;
 const KEY = "winegis.language";
 const valid = (v: string | null | undefined): v is Locale => !!v && Object.hasOwn(LANGUAGES, v);
-export function preferredLocale(saved: string | null, browser: string): Locale {
-  return valid(saved) ? saved : browser.toLowerCase().startsWith("ko") ? "ko" : "en";
+export function preferredLocale(saved: string | null, country: string): Locale {
+  return valid(saved) ? saved : country === "KR" ? "ko" : country === "JP" ? "ja" : "en";
+}
+function savedLocale(): string | null {
+  try { return localStorage.getItem(KEY); } catch { return null; }
 }
 function initial(): Locale {
   if (typeof window === "undefined") return "ko";
   const explicit = new URLSearchParams(location.search).get("lang");
-  if (valid(explicit)) return explicit;
-  let saved: string | null = null;
-  try { saved = localStorage.getItem(KEY); } catch { /* private browsing */ }
-  return preferredLocale(saved, navigator.language);
+  return valid(explicit) ? explicit : preferredLocale(savedLocale(), "");
+}
+// Resolve the first visit before rendering so the map does not flash another language.
+// URL/shared-map language is explicit; it must not be replaced by geolocation.
+export async function initializeLocale(): Promise<void> {
+  const explicit = new URLSearchParams(location.search).get("lang");
+  const saved = savedLocale();
+  if (valid(explicit)) { locale = explicit; return; }
+  if (valid(saved)) { locale = saved; return; }
+  let country = "";
+  try {
+    const response = await fetch("/api/locale", { cache: "no-store", signal: AbortSignal.timeout(2000) });
+    if (response.ok) {
+      const data = await response.json();
+      if (typeof data.country === "string") country = data.country;
+    }
+  } catch { /* Unknown country (including local/offline access) uses English. */ }
+  locale = preferredLocale(null, country);
+  try { localStorage.setItem(KEY, locale); } catch { /* private browsing */ }
 }
 let locale = initial();
 const listeners = new Set<() => void>();
@@ -36,7 +55,7 @@ export function setLocale(value: Locale, persist = true) {
 
 // Korean source messages are stable catalog keys. Place names and source URLs
 // remain unchanged; translations never mutate API data or map feature IDs.
-const catalogs: Record<Locale, Record<string, string>> = { ko, en };
+const catalogs: Record<Locale, Record<string, string>> = { ko, en, ja };
 const normalize = (s: string) => s.replace(/\s+/g, " ").trim();
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const patterns = Object.fromEntries(Object.entries(catalogs).map(([language, catalog]) => [language,

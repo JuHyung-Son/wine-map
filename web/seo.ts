@@ -24,7 +24,7 @@ export function pageHTML(html: string, path: string): string {
       ${GUIDE_LANGUAGES.map(l=>`<link rel="alternate" hreflang="${l}" href="${origin}${guidePath(l,guide.slug)}" />`).join('\n')}
       <meta property="og:title" content="${title}" /><meta property="og:description" content="${description}" />
       <meta property="og:type" content="website" /><meta property="og:url" content="${url}" />
-      <meta property="og:locale" content="${lang==='ko'?'ko_KR':'en_US'}" /><meta property="og:site_name" content="WineGIS" />
+      <meta property="og:locale" content="${{ko:'ko_KR',en:'en_US',ja:'ja_JP'}[lang]}" /><meta property="og:site_name" content="WineGIS" />
       <link rel="icon" type="image/png" href="/brand/winegis-mark.png" />
       <script src="/google-tag.js" data-ga-id="G-NME0XLZP09"></script>
       ${styles}

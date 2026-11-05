@@ -190,6 +190,7 @@ func (s *Server) Close() {
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/version", s.handleVersion)
+	mux.HandleFunc("GET /api/locale", handleLocale)
 	mux.HandleFunc("GET /api/us-vineyards/{region}", s.handleUSVineyards)
 	mux.HandleFunc("GET /api/us-vineyards", s.handleUSVineyardViewport)
 	mux.HandleFunc("GET /api/us-vineyard/{id}", s.handleUSVineyard)
@@ -531,8 +532,8 @@ func (s *Server) handleTileJSON(w http.ResponseWriter, r *http.Request) {
 func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	p := filepath.Clean("/" + r.URL.Path)
 	// Region guides are generated HTML, never an SPA fallback for unknown slugs.
-	if strings.HasPrefix(p, "/ko/regions/") || strings.HasPrefix(p, "/en/regions/") ||
-		strings.HasPrefix(p, "/ko/producers/") || strings.HasPrefix(p, "/en/producers/") {
+	if strings.HasPrefix(p, "/ko/regions/") || strings.HasPrefix(p, "/en/regions/") || strings.HasPrefix(p, "/ja/regions/") ||
+		strings.HasPrefix(p, "/ko/producers/") || strings.HasPrefix(p, "/en/producers/") || strings.HasPrefix(p, "/ja/producers/") {
 		canonical := strings.TrimSuffix(p, ".html")
 		if _, err := os.Stat(filepath.Join(s.webDir, canonical+".html")); err == nil {
 			if r.URL.Path != canonical {

@@ -2248,7 +2248,7 @@ html.page-mode #root {
 .language-switcher button[aria-pressed="true"] { background: #542c3d; color: #fff; }
 .language-switcher button:focus-visible { outline: 2px solid #286a9f; outline-offset: 2px; }
 .page-top .language-switcher { position: static; box-shadow: none; flex-shrink: 0; }
-html[lang="en"] .r-ko, html[lang="en"] .place-ko { display: none; }
+html:not([lang="ko"]) .r-ko, html:not([lang="ko"]) .place-ko { display: none; }
 @media (max-width: 720px) {
   .language-switcher { top: 64px; bottom: auto; right: 12px; flex-direction: row; }
   .page-top { flex-wrap: wrap; }
@@ -2567,3 +2567,5 @@ html[lang="en"] .r-ko, html[lang="en"] .place-ko { display: none; }
 .kept-highlights li {display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .kept-highlights button {background:none;border:0;padding:6px;cursor:pointer;color:inherit;}
 @media(max-width:720px){.kept-highlights,.with-panel .kept-highlights {left:12px;bottom:auto;top:112px;max-width:calc(100vw - 76px);}.kept-highlights ul{max-height:120px;}}
+
+html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif; }

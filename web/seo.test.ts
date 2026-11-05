@@ -30,7 +30,7 @@ describe("initial HTML SEO", () => {
 
 import {GUIDE_PATHS, findGuide, guidePath, guideMapHref} from './src/pages/regionGuides';
 import {guideCatalogs} from './src/pages/RegionGuide';
-describe('bilingual static region guides',()=>{
+describe('multilingual static region guides',()=>{
  const shell='<html lang="ko"><head><link rel="stylesheet" href="/assets/site.css" /><!--seo:start--><!--seo:end--></head><body><div id="root"></div><script type="module" src="/assets/app.js"></script></body></html>';
  for(const path of GUIDE_PATHS) it(path,()=>{
   const {lang,guide}=findGuide(path)!;
@@ -42,7 +42,7 @@ describe('bilingual static region guides',()=>{
   expect(html).toContain(escaped(copy.intro));
   expect(html).toContain(escaped(copy.limitations));
   expect(html).toContain(`rel="canonical" href="https://winegis.com${path}"`);
-  for(const l of ['ko','en'] as const) expect(html).toContain(`hreflang="${l}" href="https://winegis.com${guidePath(l,guide.slug)}"`);
+  for(const l of ['ko','en','ja'] as const) expect(html).toContain(`hreflang="${l}" href="https://winegis.com${guidePath(l,guide.slug)}"`);
   expect(html).toContain(`href="${guideMapHref(lang,guide).replaceAll("&","&amp;")}"`);
   expect(html).toContain('href="/assets/site.css"');
   expect(html).toContain('<script src="/google-tag.js" data-ga-id="G-NME0XLZP09"></script>');
@@ -53,6 +53,7 @@ describe('bilingual static region guides',()=>{
  it('has matching complete language catalogs',()=>{
   function shape(x:unknown):unknown {return Array.isArray(x)?x.map(shape):typeof x==='object'&&x?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,shape(v)])):typeof x;}
   expect(shape(guideCatalogs.en)).toEqual(shape(guideCatalogs.ko));
+  expect(shape(guideCatalogs.ja)).toEqual(shape(guideCatalogs.ko));
   expect(findGuide('/en/regions/missing')).toBeNull();
  });
 });

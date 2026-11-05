@@ -19,11 +19,11 @@ export function ChampagneGuidePanel({kind,id,index,onCommune,onPickWine,onPickPr
  const source=district?.source??village?.source;
  return <PanelShell label={translate("상파뉴 지역 정보")} {...shell}>
   <header className="place-head"><h2>{name}</h2><p className="muted">{district && ko ? district.name : null}</p><Close onClose={shell.onClose}/></header>
-  {summary&&<section className="place-sec"><p>{summary}</p>{source&&<a href={source} target="_blank" rel="noopener noreferrer">{translate("출처")}</a>}</section>}
+  {summary&&<section className="place-sec"><p>{translate(summary)}</p>{source&&<a href={source} target="_blank" rel="noopener noreferrer">{translate("출처")}</a>}</section>}
   {district&&<section className="place-sec"><h3>{translate("마을 둘러보기")}</h3><div className="champagne-villages">
    {index?.communes.filter(c=>c.status==="ready" && communeDistrict(c.id)?.id===district.id).sort((a,b)=>a.name.localeCompare(b.name,"fr")).map(c=><button key={c.id} onClick={()=>onCommune(c.id)}>{communeName(c.name)}</button>)}
   </div><a href={districtMembershipSource} target="_blank" rel="noopener noreferrer">{translate("지역 분류 참고")}</a></section>}
-  {parent&&<section className="place-sec"><h3>{ko?parent.ko:parent.name}</h3><p>{ko?parent.summary_ko:parent.summary_en}</p><a href={parent.source} target="_blank" rel="noopener noreferrer">{translate("지역 설명 출처")}</a> · <a href={communeMembership(id)?.source} target="_blank" rel="noopener noreferrer">{translate("지역 분류 참고")}</a></section>}
+  {parent&&<section className="place-sec"><h3>{ko?parent.ko:parent.name}</h3><p>{translate(ko?parent.summary_ko:parent.summary_en)}</p><a href={parent.source} target="_blank" rel="noopener noreferrer">{translate("지역 설명 출처")}</a> · <a href={communeMembership(id)?.source} target="_blank" rel="noopener noreferrer">{translate("지역 분류 참고")}</a></section>}
   {kind==="commune"&&<PlaceWinesSection place={`commune:${id}`} title={translate("이 마을의 뀌베")} onPickWine={onPickWine} onPickProducer={onPickProducer}/>}
   {village?.designation&&<section className="place-sec"><h3>{village.designation}</h3><p>{translate("마을의 명칭입니다. 선택한 필지나 와인의 자격을 자동으로 판정하지 않습니다.")}</p></section>}
   <section className="place-sec"><details onToggle={e => { if (e.currentTarget.open) track("content_section_open", { section: "classification" }); }}><summary>{translate("등급과 지도 읽기")}</summary><p>{translate("그랑 크뤼·프르미에 크뤼는 역사적 마을 명칭이며, 지적 경계나 리외디 자체의 등급이 아닙니다. 지역 구분은 탐색용이며 법적 AOC 경계를 뜻하지 않습니다.")}</p><a href={classificationSource} target="_blank" rel="noopener noreferrer">Comité Champagne</a></details></section>

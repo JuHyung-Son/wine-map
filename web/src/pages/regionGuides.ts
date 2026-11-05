@@ -1,6 +1,6 @@
 import entities from './entityGuides.json';
 
-export const GUIDE_LANGUAGES = ['ko', 'en'] as const;
+export const GUIDE_LANGUAGES = ['ko', 'en', 'ja'] as const;
 export type GuideLanguage = typeof GUIDE_LANGUAGES[number];
 export const REGION_GUIDES = [
   {slug:'burgundy', label:'부르고뉴 와인 지도', region:'burgundy', sources:[

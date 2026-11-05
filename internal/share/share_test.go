@@ -88,3 +88,13 @@ func TestUntitledMarker(t *testing.T) {
 		t.Fatal("untitled marker rejected")
 	}
 }
+
+func TestJapaneseLanguage(t *testing.T) {
+	for _, lang := range []string{"ko", "en", "ja", "fr", "constructor"} {
+		query := "?lang=" + lang + "&view=0,0,12,0,0&scene=" + url.QueryEscape(`{"v":1}`)
+		want := lang == "ko" || lang == "en" || lang == "ja"
+		if validQuery(query) != want {
+			t.Fatal(lang)
+		}
+	}
+}

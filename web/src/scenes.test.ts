@@ -61,3 +61,10 @@ it('preserves older scenes missing the new vineyard switch without accepting mal
  state.layers.vineyards='false';url.searchParams.set('scene',JSON.stringify(state));
  expect(readScene(url.search)).toBeNull();
 });
+
+it('preserves Japanese in shared and saved scenes', () => {
+ const japanese:Scene={...scene,lang:'ja'};
+ expect(readScene(new URL(sceneURL('https://winegis.com',japanese)).search)).toEqual(japanese);
+ const saved=[{id:'ja',name:'日本語の地図',scene:japanese}];
+ expect(readScenes(writeScenes(saved))).toEqual(saved);
+});

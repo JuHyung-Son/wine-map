@@ -1,18 +1,37 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { LANGUAGES, preferredLocale, setLocale, translate } from "./locale";
 import en from "./locales/en.json";
+import ja from "./locales/ja.json";
 
 afterEach(() => setLocale("ko"));
 describe("languages", () => {
-  it("chooses a supported saved preference before the browser language", () => {
-    expect(preferredLocale("ko", "en-US")).toBe("ko");
-    expect(preferredLocale("en", "ko-KR")).toBe("en");
-    expect(preferredLocale(null, "ko-KR")).toBe("ko");
-    expect(preferredLocale(null, "fr-FR")).toBe("en");
-    expect(preferredLocale("constructor", "ko-KR")).toBe("ko");
+  it("uses the country only when there is no saved language", () => {
+    for (const country of ["KR", "JP", "US", "FR", ""]) {
+      for (const saved of ["ko", "en", "ja"] as const) expect(preferredLocale(saved, country)).toBe(saved);
+    }
+    expect(preferredLocale(null, "KR")).toBe("ko");
+    expect(preferredLocale(null, "JP")).toBe("ja");
+    expect(preferredLocale(null, "US")).toBe("en");
+    expect(preferredLocale(null, "FR")).toBe("en");
+    expect(preferredLocale(null, "")).toBe("en");
+    expect(preferredLocale("constructor", "JP")).toBe("ja");
+    expect(preferredLocale(null, "ko-KR")).toBe("en"); // not a browser-language lookup
+  });
+  it("has Japanese for every message and preserves interpolation placeholders", () => {
+    expect(Object.keys(ja).sort()).toEqual(Object.keys(en).sort());
+    setLocale("ja");
+    for (const [key, value] of Object.entries(ja)) {
+      expect(value.trim(), key).not.toBe("");
+      expect(value, key).not.toMatch(/[가-힣]/);
+      expect(value.match(/\{\d+\}/g)?.sort() ?? [], key).toEqual((en[key as keyof typeof en].match(/\{\d+\}/g) ?? []).sort());
+      if (!/\{\d+\}/.test(key)) expect(translate(key), key).toBe(value);
+    }
+    expect(translate("Château Margaux")).toBe("Château Margaux");
+    expect(translate("지도")).toBe("地図");
+    expect(translate("Domaine A의 뀌베 12개가 등록되어 있습니다. 밭 이름을 함께 넣으면 해당 밭을 찾습니다.")).toContain("Domaine A");
   });
   it("has an English translation for every catalog entry, preserving proper names", () => {
-    expect(Object.keys(LANGUAGES)).toEqual(["ko", "en"]);
+    expect(Object.keys(LANGUAGES)).toEqual(["ko", "en", "ja"]);
     setLocale("en");
     for (const [key, value] of Object.entries(en)) {
       expect(value.trim(), key).not.toBe("");

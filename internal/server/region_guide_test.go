@@ -9,7 +9,7 @@ import (
 
 func TestRegionGuideStaticRoutes(t *testing.T) {
 	dir := t.TempDir()
-	for _, lang := range []string{"ko", "en"} {
+	for _, lang := range []string{"ko", "en", "ja"} {
 		if err := os.MkdirAll(filepath.Join(dir, lang, "regions"), 0700); err != nil {
 			t.Fatal(err)
 		}
@@ -44,7 +44,7 @@ func TestRegionGuideStaticRoutes(t *testing.T) {
 }
 func TestProducerGuideStaticRoutes(t *testing.T) {
 	dir := t.TempDir()
-	for _, lang := range []string{"ko", "en"} {
+	for _, lang := range []string{"ko", "en", "ja"} {
 		path := "/" + lang + "/producers/vietti"
 		file := filepath.Join(dir, lang, "producers", "vietti.html")
 		if err := os.MkdirAll(filepath.Dir(file), 0700); err != nil {

@@ -1,3 +1,4 @@
+import { LANGUAGES, type Locale } from './locale';
 import {readAnnotations, type Annotation} from './annotations';
 import { readFilm, type FilmSettings } from './filming';
 import { readCamera, readShare, shareURL, type Camera, type LibraryItem } from './library';
@@ -6,7 +7,7 @@ import { DEFAULT_LAYERS, type LayerToggles } from './map/extraLayers';
 import type { Basemap, Analysis } from './map/style';
 export interface Scene {
   camera: Camera; region: RegionId; basemap: Basemap; analysis: Analysis;
-  layers: LayerToggles; terrain: boolean; lang: 'ko' | 'en';
+  layers: LayerToggles; terrain: boolean; lang: Locale;
   annotations?: Annotation[];
   item?: Pick<LibraryItem, 'kind' | 'id'>;
 }
@@ -22,7 +23,7 @@ export function readScene(search: string): Scene | null {
     const q = new URLSearchParams(search), raw = q.get('scene');
     if (!raw || raw.length > 700000) return null;
     const s = JSON.parse(raw), camera = readCamera(q.get('view')), lang = q.get('lang');
-    if (!s || s.v !== 1 || !Object.hasOwn(REGIONS,s.region) || !camera || !['ko','en'].includes(lang ?? '') || !['satellite','plan'].includes(s.basemap) || !['none','slope','aspect'].includes(s.analysis)) return null;
+    if (!s || s.v !== 1 || !Object.hasOwn(REGIONS,s.region) || !camera || !Object.hasOwn(LANGUAGES, lang ?? '') || !['satellite','plan'].includes(s.basemap) || !['none','slope','aspect'].includes(s.analysis)) return null;
     // Preserve existing saved scenes when adding the vineyard layer control.
     if(s.layers && !Object.hasOwn(s.layers,'vineyards'))s.layers.vineyards=DEFAULT_LAYERS.vineyards;
     if (!s.layers || Object.entries(DEFAULT_LAYERS).some(([k,v]) => typeof s.layers[k] !== typeof v) || !Number.isFinite(s.layers.soilOpacity) || s.layers.soilOpacity < 0 || s.layers.soilOpacity > 1) return null;

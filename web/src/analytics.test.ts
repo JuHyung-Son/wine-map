@@ -47,7 +47,7 @@ describe("analytics privacy and event contract", () => {
     const calls=win.dataLayer.map(x=>Array.from(x as ArrayLike<unknown>));
     expect(append).toHaveBeenCalledTimes(1);
     expect(calls[1][2]).toMatchObject({page_location:"https://winegis.com/",page_referrer:"https://example.com",allow_google_signals:false});
-    expect(calls[2]).toEqual(["event","select_feature",{send_to:"G-TEST",selected_region:"burgundy",ui_language:"ko",measurement_version:"3",region:"bordeaux",entry_point:"map"}]);
+    expect(calls[2]).toEqual(["event","select_feature",{send_to:"G-TEST",selected_region:"burgundy",ui_language:"en",measurement_version:"3",region:"bordeaux",entry_point:"map"}]);
     for(let i=0;i<12;i++) listeners.error();
     expect(win.dataLayer).toHaveLength(13);
   });

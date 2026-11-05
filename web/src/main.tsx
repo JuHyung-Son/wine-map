@@ -5,7 +5,7 @@ import { translate } from "./locale";
 import { App } from "./App";
 import { PAGES } from "./pages/routes";
 import { initAnalytics, track, pinCountBucket } from "./analytics";
-import { getLocale, setLocale } from "./locale";
+import { getLocale, setLocale, initializeLocale } from "./locale";
 // maplibre's CSS must precede ours (styles.css overrides its controls), so it
 // is loaded here rather than with the lazily loaded MapView chunk.
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -15,12 +15,6 @@ import "./map-design.css";
 // guide / about / privacy / contact load as their own chunk
 const Page = lazy(() => import("./pages/Pages").then((m) => ({ default: m.Page })));
 const page = PAGES[location.pathname.replace(/\/+$/, "")];
-setLocale(getLocale(), !new URLSearchParams(location.search).has("scene") && !location.pathname.startsWith("/s/"));
-initAnalytics();
-if (!location.pathname.startsWith('/s/') && new URLSearchParams(location.search).has('scene')) {
-  const value=readScene(location.search);
-  track('share_open',{result:value?'success':'error',link_format:'legacy',...(value?{}:{error_code:'share_resolve_failed'})});
-}
 
 function SharedApp() {
   const [scene, setScene] = useState<Scene | null>(null);
@@ -49,14 +43,26 @@ function SharedApp() {
   return scene ? <App incomingScene={scene}/> : <p role="status">{translate('공유 지도를 불러오는 중…')}</p>;
 }
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    {page ? (
-      <Suspense fallback={null}>
-        <Page id={page} />
-      </Suspense>
-    ) : (
-      location.pathname.startsWith("/s/") ? <SharedApp /> : <App />
-    )}
-  </StrictMode>,
-);
+async function start() {
+  await initializeLocale();
+  setLocale(getLocale(), !new URLSearchParams(location.search).has("scene") && !location.pathname.startsWith("/s/"));
+  initAnalytics();
+  if (!location.pathname.startsWith('/s/') && new URLSearchParams(location.search).has('scene')) {
+    const value=readScene(location.search);
+    track('share_open',{result:value?'success':'error',link_format:'legacy',...(value?{}:{error_code:'share_resolve_failed'})});
+  }
+
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      {page ? (
+        <Suspense fallback={null}>
+          <Page id={page} />
+        </Suspense>
+      ) : (
+        location.pathname.startsWith("/s/") ? <SharedApp /> : <App />
+      )}
+    </StrictMode>,
+  );
+
+}
+void start();

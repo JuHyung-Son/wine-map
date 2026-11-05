@@ -516,3 +516,13 @@ done
 - 정적 산지 페이지에는 분석 스크립트를 넣지 않았다. 지도에 들어온 이후의 기존 GA 측정은 유지하며, 랜딩 페이지 전환 측정은 별도 범위다.
 - 검증: `cd web && npm run build && npx vitest run seo.test.ts src/locale.test.ts src/scenes.test.ts`; 서버 route 테스트와 `CHROME=… node web/scripts/seo-guides.mjs http://127.0.0.1:8090`. 서버를 다시 빌드·시작해야 새 URL을 제공한다.
 - 검색 관리자 실제 진단과 한계는 `docs/seo-audit-2026-10-27.json`. 배포 후 사이트맵 수집·색인 상태를 확인하며, 광고·블로그 게시·검색 순위 상승을 이번 구현의 완료로 주장하지 않는다.
+
+
+### 일본어와 최초 방문 국가별 언어
+
+- 지도 UI·콘텐츠 번역과 산지/생산자 정적 안내 페이지에 일본어(`ja`, `日本語`)를 추가했다. 원어 지명·생산자명·출처는 유지한다. 번역 카탈로그는 `web/src/locales/{ko,en,ja}.json` 및 `{regionGuides,entityGuides}.{ko,en,ja}.json`이다.
+- 지도·일반 페이지의 우선순위는 유효한 URL `lang` → 브라우저에 저장된 `winegis.language` → 최초 접속 국가다. 한국(`KR`)은 한국어, 일본(`JP`)은 일본어, 그 외·확인 불가·조회 실패는 영어다. 브라우저 언어를 국가로 추정하지 않는다.
+- 최초 자동 선택도 저장하므로 이후 국가가 달라져도 언어는 유지된다. 사용자는 언제든 직접 변경할 수 있다. 브라우저 저장소를 삭제하거나 사용할 수 없으면 새 방문처럼 판별한다. `/ko/`, `/en/`, `/ja/` 정적 안내는 URL 언어를 유지한다. 공유 장면에 지정된 언어는 기존대로 개인 언어 설정을 덮어쓰지 않는다.
+- `GET /api/locale`는 CloudFront의 `CloudFront-Viewer-Country`만 반환한다. `private, no-store`이며 국가/IP를 저장하지 않는다. 전용 CloudFront behavior는 캐시를 끄고 국가 헤더만 origin에 전달한다. 지도·타일 캐시 정책은 그대로다. 위치 권한이나 외부 IP 조회 서비스는 사용하지 않는다.
+- 운영에서는 코드 배포와 `deploy/terraform/cloudfront.tf`의 전용 behavior/origin request policy 반영이 모두 필요하다. Terraform plan 확인·별도 운영 변경 승인을 거쳐야 하며, 로컬 구현만으로 실제 접속 국가 판별이 배포된 것은 아니다. 헤더 없는 로컬 접속은 영어다.
+- 국가 판별/재방문/일본어 회귀: `CHROME=… node web/scripts/language-country.mjs http://127.0.0.1:8090`. 국가 값은 브라우저 검사에서 주입하며 실제 CloudFront IP 판별 검증과 구분한다.

@@ -48,6 +48,14 @@ try{
   await page.waitForFunction(async name=>(await window.__map.getSource('pick').getData()).features.some(f=>f.properties.name===name),producer.name);
 
  }
+ // A previously selected producer also toggles off, without clearing the current one.
+ const previous=producers[0],current=producers[1];
+ await page.evaluate(point=>window.__map.jumpTo({center:point,zoom:16,pitch:0}),previous.point);
+ await page.waitForFunction(id=>window.__map.queryRenderedFeatures({layers:['domaine-dot']}).some(f=>f.properties.id===id),previous.id);
+ const point=await page.evaluate(coords=>{const p=window.__map.project(coords);return {x:p.x,y:p.y};},previous.point);
+ await page.mouse.click(point.x,point.y);
+ await page.waitForFunction(async name=>!(await window.__map.getSource('pick').getData()).features.some(f=>f.properties.name===name),previous.name);
+ assert.ok(await page.evaluate(async name=>(await window.__map.getSource('pick').getData()).features.some(f=>f.properties.name===name),current.name));
  await page.locator('.kept-highlights summary').click();
  await page.screenshot({path:'.tmp/shots/highlights/direct-clicks.png'});
  console.log('PASS actual canvas clicks',fields,producers.map(p=>p.name));
