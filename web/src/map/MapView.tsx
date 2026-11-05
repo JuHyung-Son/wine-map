@@ -492,6 +492,17 @@ export function MapView(props: Props) {
         }
         if (h && h.kind !== "climat") state.current.onPickFeature(h.kind, h.id);
         else state.current.onSelect(h ? h.id : null);
+        // A newly opened mobile sheet can cover the field that was just tapped.
+        // Keep neighbouring fields in reach without changing the user's zoom.
+        if (h && window.matchMedia("(max-width: 720px)").matches) {
+          requestAnimationFrame(() => {
+            const sheet = container.current?.parentElement?.querySelector(".place:not(.collapsed)");
+            if (!sheet || map.isMoving()) return;
+            const top = sheet.getBoundingClientRect().top - map.getCanvas().getBoundingClientRect().top;
+            const y = map.project(e.lngLat).y;
+            if (y >= top) map.panBy([0, y - top + 80], { duration: reduceMotion() ? 0 : 240 });
+          });
+        }
       }
     });
     resetHover.current = () => {
