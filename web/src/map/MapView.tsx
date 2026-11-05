@@ -328,7 +328,10 @@ export function MapView(props: Props) {
     sceneButton.setAttribute("aria-haspopup", "dialog");
     sceneButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4M8.5 13.5l7 4"/></svg>';
     sceneButton.addEventListener("click", () => state.current.onScene());
-    sceneControl.append(sceneButton);
+    const toolsLabel = document.createElement("span");
+    toolsLabel.className = "creation-tools-label";
+    toolsLabel.textContent = translate("저장·제작");
+    sceneControl.append(toolsLabel, sceneButton);
     map.addControl({ onAdd: () => sceneControl, onRemove: () => sceneControl.remove() }, "bottom-right");
 
 
@@ -558,6 +561,8 @@ export function MapView(props: Props) {
       const button = container.current?.querySelector<HTMLButtonElement>(`.maplibregl-ctrl-${cls}`);
       if (button) { button.title = translate(label); button.setAttribute("aria-label", translate(label)); }
     }
+    const toolsLabel = container.current?.querySelector(".creation-tools-label");
+    if (toolsLabel) toolsLabel.textContent = translate("저장·제작");
     resetHover.current();
   }, [locale, terrain, drawing]);
 

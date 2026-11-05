@@ -319,6 +319,7 @@ input:focus-visible,
 }
 
 .region-chips {
+  min-width: 0;
   display: flex;
   gap: 8px;
   padding-top: 8px;
@@ -1456,9 +1457,7 @@ input:focus-visible,
   .app.with-panel .maplibregl-ctrl-bottom-right {
     display: none;
   }
-  .legend {
-    display: none;
-  }
+
 }
 
 /* ---------- region switch, Bordeaux, extra panels ---------- */
@@ -1713,7 +1712,7 @@ a.action {
 
 /* ---------- help menu, spotlight tour ---------- */
 .top-left {
-  right: 188px; /* room for language and help controls */
+  right: 248px; /* reserve language controls in all three locales plus separation */
 }
 
 .help {
@@ -2569,3 +2568,26 @@ html:not([lang="ko"]) .r-ko, html:not([lang="ko"]) .place-ko { display: none; }
 @media(max-width:720px){.kept-highlights,.with-panel .kept-highlights {left:12px;bottom:auto;top:112px;max-width:calc(100vw - 76px);}.kept-highlights ul{max-height:120px;}}
 
 html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif; }
+
+/* Open settings take precedence over the retained-selection shortcut. */
+.app:has(.layers.open) .kept-highlights { visibility: hidden; }
+.scene-ctrl { position: relative; }
+.creation-tools-label { display: none; }
+
+@media (max-width: 720px) {
+  .place-tools { border-bottom: 1px solid var(--line); }
+  .place-tools > summary { padding: 10px 24px; min-height: 44px; cursor: pointer; color: var(--wine); }
+  .place-tools > summary:focus-visible, .mobile-legend > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  .mobile-legend { position: absolute; left: 94px; bottom: 22px; z-index: 7; }
+  .mobile-legend > summary { padding: 12px; min-height: 44px; border-radius: var(--radius); background: var(--paper); box-shadow: var(--float-shadow); cursor: pointer; }
+  .mobile-legend .legends { position: absolute; bottom: 54px; left: 0; width: min(280px, calc(100vw - 164px)); max-width: none; max-height: 35dvh; overflow: auto; padding: 8px; background: var(--paper); border-radius: var(--radius); box-shadow: var(--float-shadow); }
+  .mobile-legend .legend { display: flex; padding: 6px; box-shadow: none; background: none; backdrop-filter: none; border-radius: 0; }
+  .mobile-legend .legend-info p { position: static; width: auto; padding: 8px 0; box-shadow: none; }
+  .app.with-panel .mobile-legend { left: 12px; bottom: calc(45vh + 12px); }
+  .app:has(.layers.open) .mobile-legend, .app:has(.annotation-panel) .mobile-legend { visibility: hidden; }
+  .maplibregl-ctrl-group button { width: 44px !important; height: 44px !important; }
+  .maplibregl-ctrl-bottom-right .scene-ctrl { margin-top: 18px; margin-bottom: 0; border-radius: 10px 10px 0 0 !important; overflow: visible; }
+  .maplibregl-ctrl-bottom-right .export-ctrl { margin-bottom: 0; border-radius: 0 !important; }
+  .maplibregl-ctrl-bottom-right .film-ctrl { margin-bottom: 18px; border-radius: 0 0 10px 10px !important; }
+  .creation-tools-label { display: block; position: absolute; right: 0; bottom: 100%; white-space: nowrap; background: var(--paper); color: var(--ink-soft); padding: 2px 6px; border-radius: 4px; font-size: 11px; line-height: 16px; }
+}

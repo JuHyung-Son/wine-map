@@ -1,3 +1,4 @@
+import { MapLegend } from "./components/MapLegend";
 import {HighlightContext,HighlightList} from "./components/Highlights";
 import {mergeHighlights,hasHighlight,type KeptHighlight} from "./highlights";
 import {personalAnnotations} from './annotations';
@@ -1022,6 +1023,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
 
       {text(selected && (!isVillage(selected) || villageDetail) && (
         <PlacePanel
+          narrow={narrow}
           entry={selected}
           neighbours={near}
           collapsed={collapsed}
@@ -1184,21 +1186,10 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           onLayers={setLayers}
           region={cfg}
         />
-        <div className="legends">
-          {text(legendRows.map((row) => (
-            <ul key={JSON.stringify([row.name,row.title,row.note,row.round])} className="legend" aria-label={translate(`${row.name} 범례`)}>
-              {text(row.items.length > 1 && <li className="legend-title">{text(row.title)}</li>)}
-              {text(row.items.map(([c, l]) => (
-                <li key={l}>
-                  <span className={`swatch${row.round ? " round" : ""}`} style={{ background: c }} />
-                  {text(l)}
-                </li>
-              )))}
-              {row.note && <li className="legend-info"><details><summary aria-label={translate("지도 안내")}>{translate("지도 안내")}</summary><p>{text(row.note)}</p></details></li>}
-            </ul>
-          )))}
-        </div>
+        {!narrow && <MapLegend rows={legendRows} narrow={false} />}
       </div>
+
+      {narrow && !filming && <MapLegend rows={legendRows} narrow />}
 
       {text(profileShown && (
         <ProfilePanel

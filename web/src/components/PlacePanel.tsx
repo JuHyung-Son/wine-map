@@ -9,6 +9,7 @@ import { ClimatContent } from "./ContentPanel";
 
 interface Props {
   entry: Entry;
+  narrow: boolean;
   neighbours: Entry[];
   collapsed: boolean;
   regionName: (id: string) => string;
@@ -45,7 +46,7 @@ function Action({ label, onClick, children, disabled, pressed }: { label: string
 }
 
 /** Google-Maps-style place panel on the left, under the search box. */
-export function PlacePanel({ entry, neighbours, collapsed, regionName, onPickId, onPickLieuDit, onPickProducer, onPickWine, onClose, onToggle, onZoom, onView3D, onProfile, comparing, compareFull, onCompare }: Props) {
+export function PlacePanel({ narrow, entry, neighbours, collapsed, regionName, onPickId, onPickLieuDit, onPickProducer, onPickWine, onClose, onToggle, onZoom, onView3D, onProfile, comparing, compareFull, onCompare }: Props) {
   useLocale();
   const [detail, setDetail] = useState<ClimatDetail | null>(null);
   useEffect(() => {
@@ -58,30 +59,7 @@ export function PlacePanel({ entry, neighbours, collapsed, regionName, onPickId,
   const e = detail ?? entry;
   const chablisNote = e.village === "Chablis" && e.grade === "premier";
   const place = [e.village && e.village !== e.name ? e.village : null, regionName(e.region)].filter(Boolean).join(" · ");
-  return (
-    <>
-      <aside className={`place${collapsed ? " collapsed" : ""}`} aria-label={translate("클리마 정보")} aria-hidden={collapsed || undefined}>
-        <div className="place-scroll">
-          <header className="place-head">
-            <h2>{text(e.name)}</h2>
-            {text(e.ko && <p className="place-ko">{text(e.ko)}</p>)}
-            <div className="place-sub">
-              <span className="badge" style={{ background: gradeColor[e.grade], color: e.grade === "regional" ? "#3a2a10" : "#fff" }}>
-                {text(gradeLabel[e.grade])}
-              </span>
-              {text(e.kind === "aggregate" && <span className="badge ghost">{translate("마을 1er 전체 구역")}</span>)}
-              {text(e.approx && (
-                <span className="trust" title={translate("INAO 도면이 아니라 규정에 적힌 지적도 리외디로 추정한 경계입니다")}>{translate(" 추정 경계 ")}</span>
-              ))}
-              <span className="muted">{text(place)}</span>
-            </div>
-            {text(e.official !== e.name && <p className="official">{text(e.official)}</p>)}
-            <button className="place-close" onClick={onClose} aria-label={translate("닫기")}>
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
-                <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-              </svg>
-            </button>
-          </header>
+  const tools = <>
       <HighlightButton />
       <ItemActions kind="climat" id={e.id} name={e.name} />
 
@@ -110,6 +88,32 @@ export function PlacePanel({ entry, neighbours, collapsed, regionName, onPickId,
               </svg>
             </Action>
           </div>
+  </>;
+  return (
+    <>
+      <aside className={`place${collapsed ? " collapsed" : ""}`} aria-label={translate("클리마 정보")} aria-hidden={collapsed || undefined}>
+        <div className="place-scroll">
+          <header className="place-head">
+            <h2>{text(e.name)}</h2>
+            {text(e.ko && <p className="place-ko">{text(e.ko)}</p>)}
+            <div className="place-sub">
+              <span className="badge" style={{ background: gradeColor[e.grade], color: e.grade === "regional" ? "#3a2a10" : "#fff" }}>
+                {text(gradeLabel[e.grade])}
+              </span>
+              {text(e.kind === "aggregate" && <span className="badge ghost">{translate("마을 1er 전체 구역")}</span>)}
+              {text(e.approx && (
+                <span className="trust" title={translate("INAO 도면이 아니라 규정에 적힌 지적도 리외디로 추정한 경계입니다")}>{translate(" 추정 경계 ")}</span>
+              ))}
+              <span className="muted">{text(place)}</span>
+            </div>
+            {text(e.official !== e.name && <p className="official">{text(e.official)}</p>)}
+            <button className="place-close" onClick={onClose} aria-label={translate("닫기")}>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
+                <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+              </svg>
+            </button>
+          </header>
+          {narrow ? <details className="place-tools" key={e.id}><summary>{translate("저장·지도 도구")}</summary>{tools}</details> : tools}
 
           {text(e.elev_max > 0 && (
             <section className="place-sec">
