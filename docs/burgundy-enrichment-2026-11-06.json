@@ -1,0 +1,3737 @@
+{
+  "checked_at": "2026-11-06",
+  "scope": "Burgundy content enrichment; no production deployment or legal/ownership boundaries",
+  "added_producers": [
+    "millebuis-vignerons-de-buxy",
+    "domaine-berthenet",
+    "domaine-laurent-mouton",
+    "domaine-charton",
+    "domaine-ragot",
+    "domaine-feuillat-juillot",
+    "domaine-coffinet-duvernay",
+    "chateau-de-chamirey"
+  ],
+  "added_wines": [
+    {
+      "producer_id": "millebuis-vignerons-de-buxy",
+      "id": "millebuis-vignerons-de-buxy-montagny-premier-cru-les-coeres-blanc",
+      "name": "Montagny Premier Cru Les Coères",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru-les-coeres",
+      "source_url": "https://www.millebuis.fr/vins/la-gamme/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "millebuis-vignerons-de-buxy",
+      "id": "millebuis-vignerons-de-buxy-montagny-premier-cru-montcuchot-blanc",
+      "name": "Montagny Premier Cru Montcuchot",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru-montcuchot",
+      "source_url": "https://www.millebuis.fr/vins/la-gamme/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "millebuis-vignerons-de-buxy",
+      "id": "millebuis-vignerons-de-buxy-montagny-premier-cru-les-chaniots-blanc",
+      "name": "Montagny Premier Cru Les Chaniots",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru-les-chaniots",
+      "source_url": "https://www.millebuis.fr/vins/la-gamme/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "millebuis-vignerons-de-buxy",
+      "id": "millebuis-vignerons-de-buxy-montagny-premier-cru-saint-morille-blanc",
+      "name": "Montagny Premier Cru Saint-Morille",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru-sainte-morille",
+      "source_url": "https://www.millebuis.fr/vins/la-gamme/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "millebuis-vignerons-de-buxy",
+      "id": "millebuis-vignerons-de-buxy-montagny-premier-cru-vigne-du-soleil-blanc",
+      "name": "Montagny Premier Cru Vigne du Soleil",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru-vigne-du-soleil",
+      "source_url": "https://www.millebuis.fr/vins/la-gamme/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "millebuis-vignerons-de-buxy",
+      "id": "millebuis-vignerons-de-buxy-givry-premier-cru-clos-jus-rouge",
+      "name": "Givry Premier Cru Clos Jus",
+      "colour": "rouge",
+      "appellation": "climat:givry-premier-cru-clos-jus",
+      "source_url": "https://www.millebuis.fr/vins/la-gamme/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "millebuis-vignerons-de-buxy",
+      "id": "millebuis-vignerons-de-buxy-givry-premier-cru-clos-marceaux-rouge",
+      "name": "Givry Premier Cru Clos Marceaux",
+      "colour": "rouge",
+      "appellation": "climat:givry-premier-cru-clos-marceaux",
+      "source_url": "https://www.millebuis.fr/vins/la-gamme/",
+      "source_type": "official",
+      "monopole": true
+    },
+    {
+      "producer_id": "millebuis-vignerons-de-buxy",
+      "id": "millebuis-vignerons-de-buxy-mercurey-premier-cru-clos-l-eveque-rouge",
+      "name": "Mercurey Premier Cru Clos l'Évêque",
+      "colour": "rouge",
+      "appellation": "climat:mercurey-premier-cru-le-clos-l-eveque",
+      "source_url": "https://www.millebuis.fr/vins/la-gamme/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-berthenet",
+      "id": "domaine-berthenet-montagny-premier-cru-saint-morille-blanc",
+      "name": "Montagny Premier Cru Saint Morille",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru-sainte-morille",
+      "source_url": "https://www.vinsberthenet.com/nos-vins-blancs/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-berthenet",
+      "id": "domaine-berthenet-montagny-premier-cru-les-platieres-blanc",
+      "name": "Montagny Premier Cru Les Platières",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru-les-platieres",
+      "source_url": "https://www.vinsberthenet.com/nos-vins-blancs/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-berthenet",
+      "id": "domaine-berthenet-montagny-premier-cru-mont-cuchot-blanc",
+      "name": "Montagny Premier Cru Mont-Cuchot",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru-montcuchot",
+      "source_url": "https://www.vinsberthenet.com/nos-vins-blancs/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-berthenet",
+      "id": "domaine-berthenet-montagny-premier-cru-les-perrieres-blanc",
+      "name": "Montagny Premier Cru Les Perrières",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru-les-perrieres",
+      "source_url": "https://www.vinsberthenet.com/nos-vins-blancs/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-berthenet",
+      "id": "domaine-berthenet-montagny-premier-cru-les-bonneveaux-blanc",
+      "name": "Montagny Premier Cru Les Bonneveaux",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru-les-bonneveaux",
+      "source_url": "https://www.vinsberthenet.com/nos-vins-blancs/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-berthenet",
+      "id": "domaine-berthenet-montagny-les-coeres-blanc",
+      "name": "Montagny Les Coères",
+      "colour": "blanc",
+      "appellation": "climat:montagny",
+      "source_url": "https://www.vinsberthenet.com/nos-vins-blancs/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-berthenet",
+      "id": "domaine-berthenet-montagny-les-macles-blanc",
+      "name": "Montagny Les Macles",
+      "colour": "blanc",
+      "appellation": "climat:montagny",
+      "source_url": "https://www.vinsberthenet.com/nos-vins-blancs/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-berthenet",
+      "id": "domaine-berthenet-montagny-tete-de-cuvee-blanc",
+      "name": "Montagny Tête de Cuvée",
+      "colour": "blanc",
+      "appellation": "climat:montagny",
+      "source_url": "https://www.vinsberthenet.com/nos-vins-blancs/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-laurent-mouton",
+      "id": "domaine-laurent-mouton-givry-premier-cru-clos-charle-rouge",
+      "name": "Givry Premier Cru Clos Charlé",
+      "colour": "rouge",
+      "appellation": "climat:givry-premier-cru-clos-charle",
+      "source_url": "https://www.domainelaurentmouton.com/nos-vins/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-laurent-mouton",
+      "id": "domaine-laurent-mouton-givry-premier-cru-la-grande-berge-rouge",
+      "name": "Givry Premier Cru La Grande Berge",
+      "colour": "rouge",
+      "appellation": "climat:givry-premier-cru-la-grande-berge",
+      "source_url": "https://www.domainelaurentmouton.com/nos-vins/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-laurent-mouton",
+      "id": "domaine-laurent-mouton-givry-premier-cru-clos-jus-rouge",
+      "name": "Givry Premier Cru Clos Jus",
+      "colour": "rouge",
+      "appellation": "climat:givry-premier-cru-clos-jus",
+      "source_url": "https://www.domainelaurentmouton.com/nos-vins/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-laurent-mouton",
+      "id": "domaine-laurent-mouton-givry-premier-cru-les-grands-pretans-rouge",
+      "name": "Givry Premier Cru Les Grands Prétans",
+      "colour": "rouge",
+      "appellation": "climat:givry-premier-cru-les-grands-pretans",
+      "source_url": "https://www.domainelaurentmouton.com/nos-vins/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-charton",
+      "id": "domaine-charton-mercurey-premier-cru-clos-du-roy-rouge",
+      "name": "Mercurey Premier Cru Clos du Roy",
+      "colour": "rouge",
+      "appellation": "climat:mercurey-premier-cru-le-clos-du-roy",
+      "source_url": "https://www.domainecharton.com/nos-vins-mercurey/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-charton",
+      "id": "domaine-charton-mercurey-premier-cru-la-chassiere-rouge",
+      "name": "Mercurey Premier Cru La Chassière",
+      "colour": "rouge",
+      "appellation": "climat:mercurey-premier-cru-la-chassiere",
+      "source_url": "https://www.domainecharton.com/nos-vins-mercurey/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-charton",
+      "id": "domaine-charton-mercurey-premier-cru-les-naugues-rouge",
+      "name": "Mercurey Premier Cru Les Naugues",
+      "colour": "rouge",
+      "appellation": "climat:mercurey-premier-cru-les-naugues",
+      "source_url": "https://www.domainecharton.com/nos-vins-mercurey/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-charton",
+      "id": "domaine-charton-mercurey-premier-cru-clos-du-roy-blanc",
+      "name": "Mercurey Premier Cru Clos du Roy",
+      "colour": "blanc",
+      "appellation": "climat:mercurey-premier-cru-le-clos-du-roy",
+      "source_url": "https://www.domainecharton.com/nos-vins-mercurey/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-ragot",
+      "id": "domaine-ragot-givry-premier-cru-clos-jus-rouge",
+      "name": "Givry Premier Cru Clos Jus",
+      "colour": "rouge",
+      "appellation": "climat:givry-premier-cru-clos-jus",
+      "source_url": "https://domaine-ragot.com/domaine-ragot/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-ragot",
+      "id": "domaine-ragot-givry-premier-cru-la-grande-berge-rouge",
+      "name": "Givry Premier Cru La Grande Berge",
+      "colour": "rouge",
+      "appellation": "climat:givry-premier-cru-la-grande-berge",
+      "source_url": "https://domaine-ragot.com/domaine-ragot/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-ragot",
+      "id": "domaine-ragot-givry-premier-cru-crausot-blanc",
+      "name": "Givry Premier Cru Crausot",
+      "colour": "blanc",
+      "appellation": "climat:givry-premier-cru-crausot",
+      "source_url": "https://domaine-ragot.com/domaine-ragot/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-feuillat-juillot",
+      "id": "domaine-feuillat-juillot-montagny-premier-cru-les-coeres-blanc",
+      "name": "Montagny Premier Cru Les Coères",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru-les-coeres",
+      "source_url": "https://www.feuillat-juillot.com/vins/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-feuillat-juillot",
+      "id": "domaine-feuillat-juillot-montagny-premier-cru-victor-blanc",
+      "name": "Montagny Premier Cru Victor",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru",
+      "source_url": "https://www.feuillat-juillot.com/vins/",
+      "source_type": "official",
+      "vineyards": [
+        "climat:montagny-premier-cru-les-coeres"
+      ]
+    },
+    {
+      "producer_id": "domaine-feuillat-juillot",
+      "id": "domaine-feuillat-juillot-montagny-premier-cru-la-naturelles-blanc",
+      "name": "Montagny Premier Cru La Natur’Elles",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru",
+      "source_url": "https://www.feuillat-juillot.com/vins/",
+      "source_type": "official",
+      "vineyards": [
+        "climat:montagny-premier-cru-les-burnins"
+      ]
+    },
+    {
+      "producer_id": "domaine-coffinet-duvernay",
+      "id": "domaine-coffinet-duvernay-chassagne-montrachet-premier-cru-clos-st-jean-blanc",
+      "name": "Chassagne-Montrachet Premier Cru Clos St Jean",
+      "colour": "blanc",
+      "appellation": "climat:chassagne-montrachet-premier-cru-clos-saint-jean",
+      "source_url": "https://www.chassagne-montrachet.com/producteurs/domaine-coffinet-duvernay/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-coffinet-duvernay",
+      "id": "domaine-coffinet-duvernay-chassagne-montrachet-premier-cru-la-maltroie-blanc",
+      "name": "Chassagne-Montrachet Premier Cru La Maltroie",
+      "colour": "blanc",
+      "appellation": "climat:chassagne-montrachet-premier-cru-la-maltroie",
+      "source_url": "https://www.chassagne-montrachet.com/producteurs/domaine-coffinet-duvernay/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-coffinet-duvernay",
+      "id": "domaine-coffinet-duvernay-chassagne-montrachet-premier-cru-les-champgains-blanc",
+      "name": "Chassagne-Montrachet Premier Cru Les Champgains",
+      "colour": "blanc",
+      "appellation": "climat:chassagne-montrachet-premier-cru-les-champs-gain",
+      "source_url": "https://www.chassagne-montrachet.com/producteurs/domaine-coffinet-duvernay/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-coffinet-duvernay",
+      "id": "domaine-coffinet-duvernay-chassagne-montrachet-premier-cru-les-grands-clos-blanc",
+      "name": "Chassagne-Montrachet Premier Cru Les Grands Clos",
+      "colour": "blanc",
+      "appellation": "climat:chassagne-montrachet-premier-cru-les-grands-clos",
+      "source_url": "https://www.chassagne-montrachet.com/producteurs/domaine-coffinet-duvernay/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-coffinet-duvernay",
+      "id": "domaine-coffinet-duvernay-chassagne-montrachet-premier-cru-les-fairendes-blanc",
+      "name": "Chassagne-Montrachet Premier Cru Les Fairendes",
+      "colour": "blanc",
+      "appellation": "climat:chassagne-montrachet-premier-cru-les-fairendes",
+      "source_url": "https://www.chassagne-montrachet.com/producteurs/domaine-coffinet-duvernay/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-coffinet-duvernay",
+      "id": "domaine-coffinet-duvernay-chassagne-montrachet-premier-cru-les-caillerets-blanc",
+      "name": "Chassagne-Montrachet Premier Cru Les Caillerets",
+      "colour": "blanc",
+      "appellation": "climat:chassagne-montrachet-premier-cru-cailleret",
+      "source_url": "https://www.chassagne-montrachet.com/producteurs/domaine-coffinet-duvernay/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-coffinet-duvernay",
+      "id": "domaine-coffinet-duvernay-chassagne-montrachet-premier-cru-dent-de-chien-blanc",
+      "name": "Chassagne-Montrachet Premier Cru Dent De Chien",
+      "colour": "blanc",
+      "appellation": "climat:chassagne-montrachet-premier-cru-dent-de-chien",
+      "source_url": "https://www.chassagne-montrachet.com/producteurs/domaine-coffinet-duvernay/",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "chateau-de-chamirey",
+      "id": "chateau-de-chamirey-mercurey-premier-cru-la-mission-blanc",
+      "name": "Mercurey Premier Cru La Mission",
+      "colour": "blanc",
+      "appellation": "climat:mercurey-premier-cru-la-mission",
+      "source_url": "https://www.chamirey.com/fr/vins/nos-vins",
+      "source_type": "official",
+      "monopole": true
+    },
+    {
+      "producer_id": "chateau-de-chamirey",
+      "id": "chateau-de-chamirey-mercurey-premier-cru-clos-des-ruelles-rouge",
+      "name": "Mercurey Premier Cru Clos des Ruelles",
+      "colour": "rouge",
+      "appellation": "climat:mercurey-premier-cru-les-ruelles",
+      "source_url": "https://www.chamirey.com/fr/vins/nos-vins",
+      "source_type": "official",
+      "monopole": true
+    },
+    {
+      "producer_id": "chateau-de-chamirey",
+      "id": "chateau-de-chamirey-mercurey-premier-cru-clos-leveque-rouge",
+      "name": "Mercurey Premier Cru Clos l’Évêque",
+      "colour": "rouge",
+      "appellation": "climat:mercurey-premier-cru-le-clos-l-eveque",
+      "source_url": "https://www.chamirey.com/fr/vins/nos-vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "chateau-de-chamirey",
+      "id": "chateau-de-chamirey-mercurey-premier-cru-champs-martin-rouge",
+      "name": "Mercurey Premier Cru Champs Martin",
+      "colour": "rouge",
+      "appellation": "climat:mercurey-premier-cru-les-champs-martin",
+      "source_url": "https://www.chamirey.com/fr/vins/nos-vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "chateau-de-chamirey",
+      "id": "chateau-de-chamirey-mercurey-premier-cru-clos-du-roi-rouge",
+      "name": "Mercurey Premier Cru Clos du Roi",
+      "colour": "rouge",
+      "appellation": "climat:mercurey-premier-cru-le-clos-du-roy",
+      "source_url": "https://www.chamirey.com/fr/vins/nos-vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "chateau-de-chamirey",
+      "id": "chateau-de-chamirey-mercurey-premier-cru-en-sazenay-rouge",
+      "name": "Mercurey Premier Cru En Sazenay",
+      "colour": "rouge",
+      "appellation": "climat:mercurey-premier-cru-sazenay",
+      "source_url": "https://www.chamirey.com/fr/vins/nos-vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "chateau-de-chamirey",
+      "id": "chateau-de-chamirey-mercurey-premier-cru-les-cinq-rouge",
+      "name": "Mercurey Premier Cru Les Cinq",
+      "colour": "rouge",
+      "appellation": "climat:mercurey-premier-cru",
+      "source_url": "https://www.chamirey.com/fr/vin/6/mercurey-rouge-premier-cru-les-cinq/2022",
+      "source_type": "official",
+      "vineyards": [
+        "climat:mercurey-premier-cru-les-ruelles",
+        "climat:mercurey-premier-cru-sazenay",
+        "climat:mercurey-premier-cru-le-clos-du-roy",
+        "climat:mercurey-premier-cru-le-clos-l-eveque",
+        "climat:mercurey-premier-cru-les-champs-martin"
+      ]
+    },
+    {
+      "producer_id": "domaine-gaston-et-pierre-ravaut",
+      "id": "domaine-gaston-et-pierre-ravaut-ladoix-premier-cru-basses-mourottes-blanc",
+      "name": "Ladoix Premier Cru Basses Mourottes",
+      "colour": "blanc",
+      "appellation": "climat:ladoix-premier-cru-basses-mourottes",
+      "source_url": "https://domaine-ravaut.fr/produit/ladoix-blanc-1er-cru-basses-mourottes/",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ]
+    },
+    {
+      "producer_id": "capitain-gagnerot",
+      "id": "capitain-gagnerot-aloxe-corton-premier-cru-les-moutottes-rouge",
+      "name": "Aloxe-Corton Premier Cru Les Moutottes",
+      "colour": "rouge",
+      "appellation": "climat:aloxe-corton-premier-cru-les-moutottes",
+      "source_url": "https://www.capitain-gagnerot.com/fichiers/2015/10/Aloxe-Corton-1er-Cru-Les-Moutottes.pdf",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ]
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-aloxe-corton-1er-cru-domaine-latour-rouge",
+      "name": "Aloxe-Corton 1er Cru \"Domaine Latour\"",
+      "colour": "rouge",
+      "appellation": "climat:aloxe-corton-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/207/aloxe-corton-1er-cru-domaine-latour/2025",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-aloxe-corton-1er-cru-les-chaillots-rouge",
+      "name": "Aloxe-Corton 1er Cru \"Les Chaillots\"",
+      "colour": "rouge",
+      "appellation": "climat:aloxe-corton-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/12/aloxe-corton-1er-cru-les-chaillots/2024",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-beaune-1er-cru-aux-cras-blanc",
+      "name": "Beaune 1er Cru \"Aux Cras\"",
+      "colour": "blanc",
+      "appellation": "climat:beaune-premier-cru-aux-cras",
+      "source_url": "https://www.louislatour.com/en/wines/147/beaune-1er-cru-aux-cras/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-beaune-1er-cru-clos-des-mouches-blanc",
+      "name": "Beaune 1er Cru \"Clos des Mouches\"",
+      "colour": "blanc",
+      "appellation": "climat:beaune-premier-cru-le-clos-des-mouches",
+      "source_url": "https://www.louislatour.com/en/wines/359/beaune-1er-cru-clos-des-mouches/2025",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-beaune-1er-cru-clos-du-roi-rouge",
+      "name": "Beaune 1er Cru \"Clos du Roi\"",
+      "colour": "rouge",
+      "appellation": "climat:beaune-premier-cru-clos-du-roi",
+      "source_url": "https://www.louislatour.com/en/wines/198/beaune-1er-cru-clos-du-roi/2025",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-beaune-1er-cru-domaine-latour-rouge",
+      "name": "Beaune 1er Cru \"Domaine Latour\"",
+      "colour": "rouge",
+      "appellation": "climat:beaune-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/20/beaune-1er-cru-domaine-latour/2023",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "vineyards": [
+        "climat:beaune-premier-cru-les-perrieres",
+        "climat:beaune-premier-cru-clos-du-roi"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-beaune-1er-cru-greves-blanc",
+      "name": "Beaune 1er Cru \"Grèves\"",
+      "colour": "blanc",
+      "appellation": "climat:beaune-premier-cru-les-greves",
+      "source_url": "https://www.louislatour.com/en/wines/185/beaune-1er-cru-greves-blanc/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-beaune-1er-cru-perrieres-rouge",
+      "name": "Beaune 1er Cru \"Perrières\"",
+      "colour": "rouge",
+      "appellation": "climat:beaune-premier-cru-les-perrieres",
+      "source_url": "https://www.louislatour.com/en/wines/171/beaune-1er-cru-perrieres/2025",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-beaune-1er-cru-vignes-franches-rouge",
+      "name": "Beaune 1er Cru \"Vignes Franches\"",
+      "colour": "rouge",
+      "appellation": "climat:beaune-premier-cru-les-vignes-franches",
+      "source_url": "https://www.louislatour.com/en/wines/22/beaune-1er-cru-vignes-franches/2025",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-beaune-1er-cru-blanc",
+      "name": "Beaune 1er Cru",
+      "colour": "blanc",
+      "appellation": "climat:beaune-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/140/beaune-1er-cru-blanc/2021",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-blagny-1er-cru-sous-le-dos-d-ane-rouge",
+      "name": "Blagny 1er Cru \"Sous le Dos d'Ane\"",
+      "colour": "rouge",
+      "appellation": "climat:blagny-premier-cru-sous-le-dos-d-ane",
+      "source_url": "https://www.louislatour.com/en/wines/316/blagny-1er-cru-sous-le-dos-d-ane/2024",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-chablis-1er-cru-blanc",
+      "name": "Chablis 1er Cru",
+      "colour": "blanc",
+      "appellation": "climat:chablis-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/35/chablis-1er-cru/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-chablis-1er-cru-fourchaume-blanc",
+      "name": "Chablis 1er Cru \"Fourchaume\"",
+      "colour": "blanc",
+      "appellation": "climat:chablis-premier-cru-fourchaume",
+      "source_url": "https://www.louislatour.com/en/wines/33/chablis-1er-cru-fourchaume/2023",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-chablis-1er-cru-montmains-blanc",
+      "name": "Chablis 1er Cru \"Montmains\"",
+      "colour": "blanc",
+      "appellation": "climat:chablis-premier-cru-montmains",
+      "source_url": "https://www.louislatour.com/en/wines/34/chablis-1er-cru-montmains/2023",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-chambolle-musigny-1er-cru-rouge",
+      "name": "Chambolle-Musigny 1er Cru",
+      "colour": "rouge",
+      "appellation": "climat:chambolle-musigny-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/169/chambolle-musigny-1er-cru/2016",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-chambolle-musigny-1er-cru-les-charmes-rouge",
+      "name": "Chambolle-Musigny 1er Cru \"Les Charmes\"",
+      "colour": "rouge",
+      "appellation": "climat:chambolle-musigny-premier-cru-les-charmes",
+      "source_url": "https://www.louislatour.com/en/wines/157/chambolle-musigny-1er-cru-les-charmes/2024",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-chambolle-musigny-1er-cru-les-chatelots-rouge",
+      "name": "Chambolle-Musigny 1er Cru \"Les Chatelots\"",
+      "colour": "rouge",
+      "appellation": "climat:chambolle-musigny-premier-cru-les-chatelots",
+      "source_url": "https://www.louislatour.com/en/wines/184/chambolle-musigny-1er-cru-les-chatelots/2024",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-chassagne-montrachet-1er-cru-cailleret-blanc",
+      "name": "Chassagne-Montrachet 1er Cru \"Cailleret\"",
+      "colour": "blanc",
+      "appellation": "climat:chassagne-montrachet-premier-cru-cailleret",
+      "source_url": "https://www.louislatour.com/en/wines/138/chassagne-montrachet-1er-cru-cailleret/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-chassagne-montrachet-1er-cru-clos-saint-jean-blanc",
+      "name": "Chassagne-Montrachet 1er Cru \"Clos Saint-Jean\"",
+      "colour": "blanc",
+      "appellation": "climat:chassagne-montrachet-premier-cru-clos-saint-jean",
+      "source_url": "https://www.louislatour.com/en/wines/313/chassagne-montrachet-1er-cru-clos-saint-jean/2023",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-chassagne-montrachet-1er-cru-la-grande-montagne-blanc",
+      "name": "Chassagne-Montrachet 1er Cru \"La Grande Montagne\"",
+      "colour": "blanc",
+      "appellation": "climat:chassagne-montrachet-premier-cru-la-grande-montagne",
+      "source_url": "https://www.louislatour.com/en/wines/189/chassagne-montrachet-1er-cru-la-grande-montagne/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-chassagne-montrachet-1er-cru-la-maltroie-blanc",
+      "name": "Chassagne-Montrachet 1er Cru \"La Maltroie\"",
+      "colour": "blanc",
+      "appellation": "climat:chassagne-montrachet-premier-cru-la-maltroie",
+      "source_url": "https://www.louislatour.com/en/wines/191/chassagne-montrachet-1er-cru-la-maltroie/2019",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-chassagne-montrachet-1er-cru-les-chenevottes-blanc",
+      "name": "Chassagne-Montrachet 1er Cru \"Les Chenevottes\"",
+      "colour": "blanc",
+      "appellation": "climat:chassagne-montrachet-premier-cru-les-chenevottes",
+      "source_url": "https://www.louislatour.com/en/wines/48/chassagne-montrachet-1er-cru-les-chenevottes/2022",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-chassagne-montrachet-1er-cru-morgeot-blanc",
+      "name": "Chassagne-Montrachet 1er Cru \"Morgeot\"",
+      "colour": "blanc",
+      "appellation": "climat:chassagne-montrachet-premier-cru-morgeot",
+      "source_url": "https://www.louislatour.com/en/wines/49/chassagne-montrachet-1er-cru-morgeot-blanc/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-chassagne-montrachet-1er-cru-morgeot-rouge",
+      "name": "Chassagne-Montrachet 1er Cru \"Morgeot\"",
+      "colour": "rouge",
+      "appellation": "climat:chassagne-montrachet-premier-cru-morgeot",
+      "source_url": "https://www.louislatour.com/en/wines/155/chassagne-montrachet-1er-cru-morgeot-rouge/2024",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-chassagne-montrachet-1er-cru-blanc",
+      "name": "Chassagne-Montrachet 1er Cru",
+      "colour": "blanc",
+      "appellation": "climat:chassagne-montrachet-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/46/chassagne-montrachet-1er-cru-blanc/2023",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-meursault-1er-cru-charmes-blanc",
+      "name": "Meursault 1er Cru \"Charmes\"",
+      "colour": "blanc",
+      "appellation": "climat:meursault-premier-cru-charmes",
+      "source_url": "https://www.louislatour.com/en/wines/74/meursault-1er-cru-charmes/2023",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-meursault-1er-cru-chateau-de-blagny-blanc",
+      "name": "Meursault 1er Cru \"Château de Blagny\"",
+      "colour": "blanc",
+      "appellation": "climat:meursault-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/72/meursault-1er-cru-chateau-de-blagny/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-meursault-1er-cru-genevrieres-blanc",
+      "name": "Meursault 1er Cru \"Genevrières\"",
+      "colour": "blanc",
+      "appellation": "climat:meursault-premier-cru-genevrieres",
+      "source_url": "https://www.louislatour.com/en/wines/75/meursault-1er-cru-genevrieres/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-meursault-1er-cru-goutte-d-or-blanc",
+      "name": "Meursault 1er Cru \"Goutte d'Or\"",
+      "colour": "blanc",
+      "appellation": "climat:meursault-premier-cru-les-gouttes-d-or",
+      "source_url": "https://www.louislatour.com/en/wines/76/meursault-1er-cru-goutte-d-or/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-meursault-1er-cru-perrieres-blanc",
+      "name": "Meursault 1er Cru \"Perrières\"",
+      "colour": "blanc",
+      "appellation": "climat:meursault-premier-cru-perrieres",
+      "source_url": "https://www.louislatour.com/en/wines/77/meursault-1er-cru-perrieres/2023",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-meursault-1er-cru-poruzots-blanc",
+      "name": "Meursault 1er Cru \"Poruzots\"",
+      "colour": "blanc",
+      "appellation": "climat:meursault-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/78/meursault-1er-cru-poruzots/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-montagny-1er-cru-blanc",
+      "name": "Montagny 1er Cru",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/258/montagny-1er-cru/2018",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-montagny-1er-cru-la-grande-roche-blanc",
+      "name": "Montagny 1er Cru \"La Grande Roche\"",
+      "colour": "blanc",
+      "appellation": "climat:montagny-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/80/montagny-1er-cru-la-grande-roche/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-monthelie-1er-cru-clos-des-toisieres-blanc",
+      "name": "Monthélie 1er Cru \"Clos des Toisières\"",
+      "colour": "blanc",
+      "appellation": "climat:monthelie-premier-cru-clos-des-toisieres",
+      "source_url": "https://www.louislatour.com/en/wines/172/monthelie-1er-cru-clos-des-toisieres-blanc/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-monthelie-1er-cru-clos-des-toisieres-rouge",
+      "name": "Monthélie 1er Cru \"Clos des Toisières\"",
+      "colour": "rouge",
+      "appellation": "climat:monthelie-premier-cru-clos-des-toisieres",
+      "source_url": "https://www.louislatour.com/en/wines/136/monthelie-1er-cru-clos-des-toisieres-rouge/2024",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-nuits-saint-georges-1er-cru-les-crots-rouge",
+      "name": "Nuits-Saint-Georges 1er Cru \"Les Crots\"",
+      "colour": "rouge",
+      "appellation": "climat:nuits-saint-georges-premier-cru-les-crots",
+      "source_url": "https://www.louislatour.com/en/wines/156/nuits-saint-georges-1er-cru-les-crots/2017",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-nuits-saint-georges-1er-cru-les-damodes-rouge",
+      "name": "Nuits-Saint-Georges 1er Cru \"Les Damodes\"",
+      "colour": "rouge",
+      "appellation": "climat:nuits-saint-georges-premier-cru-les-damodes",
+      "source_url": "https://www.louislatour.com/en/wines/183/nuits-saint-georges-1er-cru-les-damodes/2017",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-pernand-vergelesses-1er-cru-en-caradeux-blanc",
+      "name": "Pernand-Vergelesses 1er Cru \"En Caradeux\"",
+      "colour": "blanc",
+      "appellation": "climat:pernand-vergelesses-premier-cru-en-caradeux",
+      "source_url": "https://www.louislatour.com/en/wines/203/pernand-vergelesses-1er-cru-en-caradeux/2023",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-pernand-vergelesses-1er-cru-ile-des-vergelesses-rouge",
+      "name": "Pernand-Vergelesses 1er Cru \"Ile des Vergelesses\"",
+      "colour": "rouge",
+      "appellation": "climat:pernand-vergelesses-premier-cru-ile-des-vergelesses",
+      "source_url": "https://www.louislatour.com/en/wines/92/pernand-vergelesses-1er-cru-ile-des-vergelesses/2025",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-pommard-1er-cru-rouge",
+      "name": "Pommard 1er Cru",
+      "colour": "rouge",
+      "appellation": "climat:pommard-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/96/pommard-1er-cru/2023",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-pommard-1er-cru-epenots-rouge",
+      "name": "Pommard 1er Cru \"Epenots\"",
+      "colour": "rouge",
+      "appellation": "climat:pommard-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/95/pommard-1er-cru-epenots/2024",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-pommard-1er-cru-les-arvelets-rouge",
+      "name": "Pommard 1er Cru \"Les Arvelets\"",
+      "colour": "rouge",
+      "appellation": "climat:pommard-premier-cru-les-arvelets",
+      "source_url": "https://www.louislatour.com/en/wines/192/pommard-1er-cru-les-arvelets/2023",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-pouilly-fuisse-1er-cru-blanc",
+      "name": "Pouilly-Fuissé 1er Cru",
+      "colour": "blanc",
+      "appellation": "climat:pouilly-fuisse-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/327/pouilly-fuisse-1er-cru/2023",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-puligny-montrachet-1er-cru-blanc",
+      "name": "Puligny-Montrachet 1er Cru",
+      "colour": "blanc",
+      "appellation": "climat:puligny-montrachet-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/132/puligny-montrachet-1er-cru/2015",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-puligny-montrachet-1er-cru-la-garenne-blanc",
+      "name": "Puligny-Montrachet 1er Cru \"La Garenne\"",
+      "colour": "blanc",
+      "appellation": "climat:puligny-montrachet-premier-cru-la-garenne",
+      "source_url": "https://www.louislatour.com/en/wines/105/puligny-montrachet-1er-cru-la-garenne/2023",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-puligny-montrachet-1er-cru-les-chalumeaux-blanc",
+      "name": "Puligny-Montrachet 1er Cru \"Les Chalumeaux\"",
+      "colour": "blanc",
+      "appellation": "climat:puligny-montrachet-premier-cru-les-chalumaux",
+      "source_url": "https://www.louislatour.com/en/wines/218/puligny-montrachet-1er-cru-les-chalumeaux/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-puligny-montrachet-1er-cru-les-referts-blanc",
+      "name": "Puligny-Montrachet 1er Cru \"Les Referts\"",
+      "colour": "blanc",
+      "appellation": "climat:puligny-montrachet-premier-cru-les-referts",
+      "source_url": "https://www.louislatour.com/en/wines/102/puligny-montrachet-1er-cru-les-referts/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-puligny-montrachet-1er-cru-sous-le-puits-blanc",
+      "name": "Puligny-Montrachet 1er Cru \"Sous le Puits\"",
+      "colour": "blanc",
+      "appellation": "climat:puligny-montrachet-premier-cru-sous-le-puits",
+      "source_url": "https://www.louislatour.com/en/wines/142/puligny-montrachet-1er-cru-sous-le-puits/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-saint-aubin-1er-cru-blanc",
+      "name": "Saint-Aubin 1er Cru",
+      "colour": "blanc",
+      "appellation": "climat:saint-aubin-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/233/saint-aubin-1er-cru/2024",
+      "source_type": "official",
+      "grapes": [
+        "Chardonnay"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-santenay-1er-cru-la-comme-rouge",
+      "name": "Santenay 1er Cru \"La Comme\"",
+      "colour": "rouge",
+      "appellation": "climat:santenay-premier-cru-la-comme",
+      "source_url": "https://www.louislatour.com/en/wines/148/santenay-1er-cru-la-comme/2024",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-santenay-1er-cru-rouge",
+      "name": "Santenay 1er Cru",
+      "colour": "rouge",
+      "appellation": "climat:santenay-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/127/santenay-1er-cru-rouge/2016",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-savigny-les-beaune-1er-cru-aux-guettes-rouge",
+      "name": "Savigny-les-Beaune 1er Cru \"Aux Guettes\"",
+      "colour": "rouge",
+      "appellation": "climat:savigny-les-beaune-premier-cru-aux-guettes",
+      "source_url": "https://www.louislatour.com/en/wines/246/savigny-les-beaune-1er-cru-aux-guettes/2017",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-savigny-les-beaune-1er-cru-les-marconnets-rouge",
+      "name": "Savigny-les-Beaune 1er Cru \"Les Marconnets\"",
+      "colour": "rouge",
+      "appellation": "climat:savigny-les-beaune-premier-cru-les-marconnets",
+      "source_url": "https://www.louislatour.com/en/wines/264/savigny-les-beaune-1er-cru-les-marconnets/2019",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-volnay-1er-cru-en-chevret-rouge",
+      "name": "Volnay 1er Cru \"En Chevret\"",
+      "colour": "rouge",
+      "appellation": "climat:volnay-premier-cru-en-chevret",
+      "source_url": "https://www.louislatour.com/en/wines/151/volnay-1er-cru-en-chevret/2024",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-volnay-1er-cru-les-mitans-rouge",
+      "name": "Volnay 1er Cru \"Les Mitans\"",
+      "colour": "rouge",
+      "appellation": "climat:volnay-premier-cru-les-mitans",
+      "source_url": "https://www.louislatour.com/en/wines/163/volnay-1er-cru-les-mitans/2023",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-vosne-romanee-1er-cru-rouge",
+      "name": "Vosne-Romanée 1er Cru",
+      "colour": "rouge",
+      "appellation": "climat:vosne-romanee-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/121/vosne-romanee-1er-cru/2014",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-vosne-romanee-1er-cru-les-beaux-monts-rouge",
+      "name": "Vosne-Romanée 1er Cru \"Les Beaux Monts\"",
+      "colour": "rouge",
+      "appellation": "climat:vosne-romanee-premier-cru-les-beaux-monts",
+      "source_url": "https://www.louislatour.com/en/wines/122/vosne-romanee-1er-cru-les-beaux-monts/2024",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-vosne-romanee-1er-cru-les-chaumes-rouge",
+      "name": "Vosne-Romanée 1er Cru \"Les Chaumes\"",
+      "colour": "rouge",
+      "appellation": "climat:vosne-romanee-premier-cru-les-chaumes",
+      "source_url": "https://www.louislatour.com/en/wines/175/vosne-romanee-1er-cru-les-chaumes/2024",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-vosne-romanee-1er-cru-les-petits-monts-rouge",
+      "name": "Vosne-Romanée 1er Cru \"Les Petits Monts\"",
+      "colour": "rouge",
+      "appellation": "climat:vosne-romanee-premier-cru",
+      "source_url": "https://www.louislatour.com/en/wines/195/vosne-romanee-1er-cru-les-petits-monts/2021",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    },
+    {
+      "producer_id": "maison-louis-latour",
+      "id": "maison-louis-latour-vosne-romanee-1er-cru-les-suchots-rouge",
+      "name": "Vosne-Romanée 1er Cru \"Les Suchots\"",
+      "colour": "rouge",
+      "appellation": "climat:vosne-romanee-premier-cru-les-suchots",
+      "source_url": "https://www.louislatour.com/en/wines/123/vosne-romanee-1er-cru-les-suchots/2024",
+      "source_type": "official",
+      "grapes": [
+        "Pinot Noir"
+      ],
+      "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+    }
+  ],
+  "locations": [
+    {
+      "producer_id": "domaine-laroche",
+      "address": "22 rue Louis Bro 89800 Chablis",
+      "source_url": "https://larochewines.com/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=22+rue+Louis+Bro+89800+Chablis&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            3.800293,
+            47.816215
+          ]
+        },
+        "properties": {
+          "label": "22 Rue Louis Bro 89800 Chablis",
+          "score": 0.9509545454545453,
+          "housenumber": "22",
+          "id": "89068_0500_00022",
+          "banId": "d7fee67d-19b5-4837-9688-4538e93c2e00",
+          "name": "22 Rue Louis Bro",
+          "postcode": "89800",
+          "citycode": "89068",
+          "x": 759891.47,
+          "y": 6746505.76,
+          "city": "Chablis",
+          "context": "89, Yonne, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.4605,
+          "depcode": "89",
+          "street": "Rue Louis Bro",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-chanson",
+      "address": "12 Rue Paul Chanson 21200 Beaune",
+      "source_url": "https://www.domaine-chanson.com/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=12+Rue+Paul+Chanson+21200+Beaune&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.837408,
+            47.026766
+          ]
+        },
+        "properties": {
+          "label": "12 Rue Paul Chanson 21200 Beaune",
+          "score": 0.9615027272727271,
+          "housenumber": "12",
+          "id": "21054_3302_00012",
+          "banId": "86eb530a-6254-4796-aa82-5d1774f41af5",
+          "name": "12 Rue Paul Chanson",
+          "postcode": "21200",
+          "citycode": "21054",
+          "x": 839536.42,
+          "y": 6660127.29,
+          "city": "Beaune",
+          "context": "21, Côte-d'Or, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.57653,
+          "depcode": "21",
+          "street": "Rue Paul Chanson",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "louis-michel-et-fils",
+      "address": "9 Boulevard Ferrières 89800 Chablis",
+      "source_url": "https://www.louismicheletfils.com/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=9+Boulevard+Ferri%C3%A8res+89800+Chablis&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            3.801529,
+            47.813986
+          ]
+        },
+        "properties": {
+          "label": "9 Boulevard de Ferrieres 89800 Chablis",
+          "score": 0.7943127518427519,
+          "housenumber": "9",
+          "id": "89068_0280_00009",
+          "banId": "76a77265-45f3-4184-b4ce-65734f6452cf",
+          "name": "9 Boulevard de Ferrieres",
+          "postcode": "89800",
+          "citycode": "89068",
+          "x": 759986.48,
+          "y": 6746259.05,
+          "city": "Chablis",
+          "context": "89, Yonne, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.46717,
+          "depcode": "89",
+          "street": "Boulevard de Ferrieres",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-joblot",
+      "address": "12 Rue Pasteur 71640 Givry",
+      "source_url": "https://domaine-joblot.com/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=12+Rue+Pasteur+71640+Givry&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.743454,
+            46.782009
+          ]
+        },
+        "properties": {
+          "label": "12 Rue Pasteur 71640 Givry",
+          "score": 0.958520909090909,
+          "housenumber": "12",
+          "id": "71221_0320_00012",
+          "banId": "7ee75c92-421b-471f-987a-f7aaac44bc89",
+          "name": "12 Rue Pasteur",
+          "postcode": "71640",
+          "citycode": "71221",
+          "x": 833002.73,
+          "y": 6632787.93,
+          "city": "Givry",
+          "context": "71, Saône-et-Loire, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.54373,
+          "depcode": "71",
+          "street": "Rue Pasteur",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-jacqueson",
+      "address": "12 rue Saint Laurent 71150 Rully",
+      "source_url": "https://www.jacqueson-vins.fr/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=12+rue+Saint+Laurent+71150+Rully&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.740833,
+            46.872647
+          ]
+        },
+        "properties": {
+          "label": "12 Rue Saint-laurent 71150 Rully",
+          "score": 0.9508045454545453,
+          "housenumber": "12",
+          "id": "71378_0121_00012",
+          "banId": "a4b1a289-0286-4e08-81db-3d03a279d4e1",
+          "name": "12 Rue Saint-laurent",
+          "postcode": "71150",
+          "citycode": "71378",
+          "x": 832580.9,
+          "y": 6642847.66,
+          "city": "Rully",
+          "context": "71, Saône-et-Loire, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.45885,
+          "depcode": "71",
+          "street": "Rue Saint-laurent",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "la-chablisienne",
+      "address": "8 Boulevard Pasteur 89800 Chablis",
+      "source_url": "https://chablisienne.com/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=8+Boulevard+Pasteur+89800+Chablis&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            3.796418,
+            47.812281
+          ]
+        },
+        "properties": {
+          "label": "8 Boulevard Pasteur 89800 Chablis",
+          "score": 0.9523427272727272,
+          "housenumber": "8",
+          "id": "89068_0640_00008",
+          "banId": "4333b228-bf34-4921-855d-14feeca46437",
+          "name": "8 Boulevard Pasteur",
+          "postcode": "89800",
+          "citycode": "89068",
+          "x": 759605.9,
+          "y": 6746065.75,
+          "city": "Chablis",
+          "context": "89, Yonne, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.47577,
+          "depcode": "89",
+          "street": "Boulevard Pasteur",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-henri-gouges",
+      "address": "7 rue du Moulin 21700 Nuits-Saint-Georges",
+      "source_url": "https://www.gouges.com/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=7+rue+du+Moulin+21700+Nuits-Saint-Georges&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.945958,
+            47.137502
+          ]
+        },
+        "properties": {
+          "label": "7 Rue du Moulin 21700 Nuits-Saint-Georges",
+          "score": 0.9568618181818181,
+          "housenumber": "7",
+          "id": "21464_1780_00007",
+          "banId": "32c9cc4e-0768-46e1-9a11-01b8781acc95",
+          "name": "7 Rue du Moulin",
+          "postcode": "21700",
+          "citycode": "21464",
+          "x": 847475.22,
+          "y": 6672620.75,
+          "city": "Nuits-Saint-Georges",
+          "context": "21, Côte-d'Or, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.52548,
+          "depcode": "21",
+          "street": "Rue du Moulin",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-bruno-lorenzon",
+      "address": "14 rue du Reu 71640 Mercurey",
+      "source_url": "https://www.domainelorenzon.com/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=14+rue+du+Reu+71640+Mercurey&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.719858,
+            46.840217
+          ]
+        },
+        "properties": {
+          "label": "14 Rue du Reu 71640 Mercurey",
+          "score": 0.9486872727272726,
+          "housenumber": "14",
+          "id": "71294_0147_00014",
+          "banId": "c56fdf27-748e-4d00-845f-30452935496f",
+          "name": "14 Rue du Reu",
+          "postcode": "71640",
+          "citycode": "71294",
+          "x": 831062.15,
+          "y": 6639211.69,
+          "city": "Mercurey",
+          "context": "71, Saône-et-Loire, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.43556,
+          "depcode": "71",
+          "street": "Rue du Reu",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "bret-brothers",
+      "address": "125 rue aux Bourgeois 71680 Vinzelles",
+      "source_url": "https://www.bretbrothers.com/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=125+rue+aux+Bourgeois+71680+Vinzelles&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.765246,
+            46.270614
+          ]
+        },
+        "properties": {
+          "label": "125 Rue aux Bourgeois 71680 Vinzelles",
+          "score": 0.9430999999999998,
+          "housenumber": "125",
+          "id": "71583_0019_00125",
+          "banId": "dc623565-a353-4105-9cf7-9fdadf070596",
+          "name": "125 Rue aux Bourgeois",
+          "postcode": "71680",
+          "citycode": "71583",
+          "x": 835934.44,
+          "y": 6576045.33,
+          "city": "Vinzelles",
+          "context": "71, Saône-et-Loire, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.3741,
+          "depcode": "71",
+          "street": "Rue aux Bourgeois",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-la-soufrandiere",
+      "address": "125 rue aux Bourgeois 71680 Vinzelles",
+      "source_url": "https://www.bretbrothers.com/en/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=125+rue+aux+Bourgeois+71680+Vinzelles&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.765246,
+            46.270614
+          ]
+        },
+        "properties": {
+          "label": "125 Rue aux Bourgeois 71680 Vinzelles",
+          "score": 0.9430999999999998,
+          "housenumber": "125",
+          "id": "71583_0019_00125",
+          "banId": "dc623565-a353-4105-9cf7-9fdadf070596",
+          "name": "125 Rue aux Bourgeois",
+          "postcode": "71680",
+          "citycode": "71583",
+          "x": 835934.44,
+          "y": 6576045.33,
+          "city": "Vinzelles",
+          "context": "71, Saône-et-Loire, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.3741,
+          "depcode": "71",
+          "street": "Rue aux Bourgeois",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-felix",
+      "address": "17 Rue de Paris 89530 Saint-Bris-le-Vineux",
+      "source_url": "https://domaine-felix.com/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=17+Rue+de+Paris+89530+Saint-Bris-le-Vineux&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            3.650882,
+            47.744173
+          ]
+        },
+        "properties": {
+          "label": "17 Rue de Paris 89530 Saint-Bris-le-Vineux",
+          "score": 0.951370909090909,
+          "housenumber": "17",
+          "id": "89337_0370_00017",
+          "banId": "0e430d8c-32d4-4fca-a6aa-954baeaf3927",
+          "name": "17 Rue de Paris",
+          "postcode": "89530",
+          "citycode": "89337",
+          "x": 748776.27,
+          "y": 6738398.88,
+          "city": "Saint-Bris-le-Vineux",
+          "context": "89, Yonne, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.46508,
+          "depcode": "89",
+          "street": "Rue de Paris",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-la-croix-montjoie",
+      "address": "50 grande rue 89450 Tharoiseau",
+      "source_url": "https://www.lacroixmontjoie.com/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=50+grande+rue+89450+Tharoiseau&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            3.804621,
+            47.460192
+          ]
+        },
+        "properties": {
+          "label": "50 Grande Rue 89450 Tharoiseau",
+          "score": 0.9410336363636362,
+          "housenumber": "50",
+          "id": "89409_0070_00050",
+          "banId": "dd40ee0b-3b14-4ae5-bd50-1e8f8e84a702",
+          "name": "50 Grande Rue",
+          "postcode": "89450",
+          "citycode": "89409",
+          "x": 760618.4,
+          "y": 6706957.23,
+          "city": "Tharoiseau",
+          "context": "89, Yonne, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.35137,
+          "depcode": "89",
+          "street": "Grande Rue",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-gaston-et-pierre-ravaut",
+      "address": "16 Grande Rue de Buisson 21550 Ladoix-Serrigny",
+      "source_url": "https://domaine-ravaut.fr/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=16+Grande+Rue+de+Buisson+21550+Ladoix-Serrigny&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.886206,
+            47.079376
+          ]
+        },
+        "properties": {
+          "label": "16 Grande Rue de Buisson 21550 Ladoix-Serrigny",
+          "score": 0.95273,
+          "housenumber": "16",
+          "id": "21606_0346_00016",
+          "banId": "3c168296-f7a8-40aa-8737-372f6eb053b1",
+          "name": "16 Grande Rue de Buisson",
+          "postcode": "21550",
+          "citycode": "21606",
+          "x": 843101.97,
+          "y": 6666056.46,
+          "city": "Ladoix-Serrigny",
+          "context": "21, Côte-d'Or, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.48003,
+          "depcode": "21",
+          "street": "Grande Rue de Buisson",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-berthenet",
+      "address": "2 Rue du Lavoir 71390 Montagny-lès-Buxy",
+      "source_url": "https://www.vinsberthenet.com/visites-et-contact/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=2+Rue+du+Lavoir+71390+Montagny-l%C3%A8s-Buxy&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.671108,
+            46.705955
+          ]
+        },
+        "properties": {
+          "label": "2 Rue du Lavoir 71390 Montagny-lès-Buxy",
+          "score": 0.9415645454545455,
+          "housenumber": "2",
+          "id": "71302_0050_00002",
+          "banId": "d5744c63-68f9-402c-be55-9a2635de7c17",
+          "name": "2 Rue du Lavoir",
+          "postcode": "71390",
+          "citycode": "71302",
+          "x": 827663.26,
+          "y": 6624223.84,
+          "city": "Montagny-lès-Buxy",
+          "context": "71, Saône-et-Loire, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.35721,
+          "depcode": "71",
+          "street": "Rue du Lavoir",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-laurent-mouton",
+      "address": "6 rue de l’Orcène 71640 Givry",
+      "source_url": "https://www.domainelaurentmouton.com/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=6+rue+de+l%E2%80%99Orc%C3%A8ne+71640+Givry&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.724828,
+            46.771716
+          ]
+        },
+        "properties": {
+          "label": "6 Rue de l'Orcène 71640 Givry",
+          "score": 0.9567800000000001,
+          "housenumber": "6",
+          "id": "71221_0310_00006",
+          "banId": "0dfae16a-dce2-4e50-9e21-69d0773cb851",
+          "name": "6 Rue de l'Orcène",
+          "postcode": "71640",
+          "citycode": "71221",
+          "x": 831607,
+          "y": 6631613.84,
+          "city": "Givry",
+          "context": "71, Saône-et-Loire, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.52458,
+          "depcode": "71",
+          "street": "Rue de l'Orcène",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-charton",
+      "address": "8 rue de Jamproyes 71640 Mercurey",
+      "source_url": "https://www.domainecharton.com/nous-contacter/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=8+rue+de+Jamproyes+71640+Mercurey&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.722036,
+            46.83891
+          ]
+        },
+        "properties": {
+          "label": "8 Rue de Jamproyes 71640 Mercurey",
+          "score": 0.9522709090909091,
+          "housenumber": "8",
+          "id": "71294_0103_00008",
+          "banId": "1d72559d-2a81-4f0d-bcb4-573831c5f6d2",
+          "name": "8 Rue de Jamproyes",
+          "postcode": "71640",
+          "citycode": "71294",
+          "x": 831231.27,
+          "y": 6639070.18,
+          "city": "Mercurey",
+          "context": "71, Saône-et-Loire, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.47498,
+          "depcode": "71",
+          "street": "Rue de Jamproyes",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-ragot",
+      "address": "4 rue de l’école 71640 Givry",
+      "source_url": "https://domaine-ragot.com/domaine-ragot/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=4+rue+de+l%E2%80%99%C3%A9cole+71640+Givry&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.72673,
+            46.772726
+          ]
+        },
+        "properties": {
+          "label": "4 Rue de l'Ecole 71640 Givry",
+          "score": 0.9539227272727272,
+          "housenumber": "4",
+          "id": "71221_0180_00004",
+          "banId": "bc34c0f3-9385-4ba5-8687-c2cb19e31066",
+          "name": "4 Rue de l'Ecole",
+          "postcode": "71640",
+          "citycode": "71221",
+          "x": 831749.65,
+          "y": 6631729.16,
+          "city": "Givry",
+          "context": "71, Saône-et-Loire, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.49315,
+          "depcode": "71",
+          "street": "Rue de l'Ecole",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-feuillat-juillot",
+      "address": "11 route de Montorge 71390 Montagny-lès-Buxy",
+      "source_url": "https://www.feuillat-juillot.com/boutique/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=11+route+de+Montorge+71390+Montagny-l%C3%A8s-Buxy&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.672008,
+            46.703546
+          ]
+        },
+        "properties": {
+          "label": "11 Route de Montorge 71390 Montagny-lès-Buxy",
+          "score": 0.9381681818181816,
+          "housenumber": "11",
+          "id": "71302_0055_00011",
+          "banId": "197be9b0-b295-4fc3-93ac-2ecf67f5d0ce",
+          "name": "11 Route de Montorge",
+          "postcode": "71390",
+          "citycode": "71302",
+          "x": 827737.67,
+          "y": 6623957.82,
+          "city": "Montagny-lès-Buxy",
+          "context": "71, Saône-et-Loire, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.31985,
+          "depcode": "71",
+          "street": "Route de Montorge",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "domaine-coffinet-duvernay",
+      "address": "7 place Saint Martin 21190 Chassagne-Montrachet",
+      "source_url": "https://www.chassagne-montrachet.com/producteurs/domaine-coffinet-duvernay/",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=7+place+Saint+Martin+21190+Chassagne-Montrachet&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.728235,
+            46.938596
+          ]
+        },
+        "properties": {
+          "label": "7 Place Saint-Martin 21190 Chassagne-Montrachet",
+          "score": 0.93943,
+          "housenumber": "7",
+          "id": "21150_0275_00007",
+          "banId": "b0cb2ce9-66c2-4f97-b602-229ff83a48ff",
+          "name": "7 Place Saint-Martin",
+          "postcode": "21190",
+          "citycode": "21150",
+          "x": 831461.29,
+          "y": 6650149.52,
+          "city": "Chassagne-Montrachet",
+          "context": "21, Côte-d'Or, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.33373,
+          "depcode": "21",
+          "street": "Place Saint-Martin",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    },
+    {
+      "producer_id": "capitain-gagnerot",
+      "address": "38 route de Dijon 21550 Ladoix-Serrigny",
+      "source_url": "https://www.capitain-gagnerot.com/fichiers/2015/10/Aloxe-Corton-1er-Cru-Les-Moutottes.pdf",
+      "geocoder_url": "https://data.geopf.fr/geocodage/search?q=38+route+de+Dijon+21550+Ladoix-Serrigny&index=address&limit=3",
+      "result": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.878686,
+            47.073799
+          ]
+        },
+        "properties": {
+          "label": "38 Route de Dijon 21550 Ladoix-Serrigny",
+          "score": 0.9551954545454545,
+          "housenumber": "38",
+          "id": "21606_0260_00038",
+          "banId": "b3e8f210-fa9a-420e-a5bb-94ac01b68aed",
+          "name": "38 Route de Dijon",
+          "postcode": "21550",
+          "citycode": "21606",
+          "x": 842546.29,
+          "y": 6665423.58,
+          "city": "Ladoix-Serrigny",
+          "context": "21, Côte-d'Or, Bourgogne-Franche-Comté",
+          "type": "housenumber",
+          "importance": 0.50715,
+          "depcode": "21",
+          "street": "Route de Dijon",
+          "_type": "address"
+        }
+      },
+      "meaning": "Official address geocoded with BAN; not a surveyed cellar entrance."
+    }
+  ],
+  "stories": [
+    {
+      "climat_id": "beaune-premier-cru-aux-cras",
+      "text_ko": "Louis Latour는 Aux Cras의 이름을 바위 언덕을 뜻하는 C(a)racos와 연결한다. 생산자는 이 밭이 옛 채석장 자리에 있고 석회암 담장으로 나뉜 세 단으로 이루어진다고 설명한다.",
+      "sources": [
+        {
+          "url": "https://www.louislatour.com/en/wines/147/beaune-1er-cru-aux-cras/2024",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "beaune-premier-cru-clos-du-roi",
+      "text_ko": "Louis Latour는 Clos du Roi라는 이름을 부르고뉴 공작의 밭이 15세기에 왕실 쪽으로 넘어간 역사와 연결한다. 이름은 왕의 담장 친 밭이라는 뜻으로 소개된다.",
+      "sources": [
+        {
+          "url": "https://www.louislatour.com/en/wines/198/beaune-1er-cru-clos-du-roi/2025",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "beaune-premier-cru-les-vignes-franches",
+      "text_ko": "Louis Latour는 Vignes Franches를 과거 토지세를 내지 않았던 밭이라는 뜻으로 설명한다. 현재의 세금이나 소유 관계에 관한 설명은 아니다.",
+      "sources": [
+        {
+          "url": "https://www.louislatour.com/en/wines/22/beaune-1er-cru-vignes-franches/2025",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "beaune-premier-cru-les-greves",
+      "text_ko": "Louis Latour는 부르고뉴의 Grèves라는 지명을 잘게 부서진 돌·모래·자갈이 있는 토양과 연결한다. 본의 이 밭은 레 튀롱 인근의 완만한 경사면에 있다고 설명한다.",
+      "sources": [
+        {
+          "url": "https://www.louislatour.com/en/wines/185/beaune-1er-cru-greves-blanc/2024",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "chassagne-montrachet-premier-cru-les-chenevottes",
+      "text_ko": "Louis Latour는 Chenevottes가 옛 프랑스어로 대마를 뜻하는 cheneve에서 왔으며 과거 대마밭이었음을 가리킨다고 설명한다. 생산자가 소개하는 지명 해석이다.",
+      "sources": [
+        {
+          "url": "https://www.louislatour.com/en/wines/48/chassagne-montrachet-1er-cru-les-chenevottes/2022",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "chassagne-montrachet-premier-cru-cailleret",
+      "text_ko": "Louis Latour는 Cailleret라는 이름을 돌을 뜻하는 caille와 연결한다. 돌이 많은 언덕이라는 밭의 성격을 설명하는 지명으로 소개한다.",
+      "sources": [
+        {
+          "url": "https://www.louislatour.com/en/wines/138/chassagne-montrachet-1er-cru-cailleret/2024",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "chambolle-musigny-premier-cru-les-charmes",
+      "text_ko": "Louis Latour는 Charmes가 드문드문 식물이 자라는 미경작지나 서어나무 숲을 가리킬 수 있다고 설명한다. 샹볼 뮈지니의 이 밭에 대해서는 미경작지와 연결하는 해석을 제시한다.",
+      "sources": [
+        {
+          "url": "https://www.louislatour.com/en/wines/157/chambolle-musigny-1er-cru-les-charmes/2024",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "chambolle-musigny-premier-cru-les-chatelots",
+      "text_ko": "Louis Latour는 Les Chatelots를 라틴어 castellum과 연결하고, 이곳에서는 물을 저장하는 시설의 의미로 풀이한다. 생산자가 소개하는 해석이며 지명만으로 옛 시설의 위치를 확정하지 않는다.",
+      "sources": [
+        {
+          "url": "https://www.louislatour.com/en/wines/184/chambolle-musigny-1er-cru-les-chatelots/2024",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "puligny-montrachet-premier-cru-la-garenne",
+      "text_ko": "Louis Latour는 La Garenne를 영주가 토끼 같은 작은 사냥감을 위해 남겨 둔 담장 친 숲을 뜻하는 옛 표현으로 설명한다. 밭은 Champgains 위쪽의 이회암·석회암 토양에 있다고 소개한다.",
+      "sources": [
+        {
+          "url": "https://www.louislatour.com/en/wines/105/puligny-montrachet-1er-cru-la-garenne/2023",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "puligny-montrachet-premier-cru-les-chalumaux",
+      "text_ko": "Louis Latour는 Les Chalumeaux라는 이름이 이곳을 소유하거나 경작했던 Chalumeau 가문에서 왔을 가능성을 제시한다. 확정된 소유 이력으로 보지는 않는다.",
+      "sources": [
+        {
+          "url": "https://www.louislatour.com/en/wines/218/puligny-montrachet-1er-cru-les-chalumeaux/2024",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "nuits-saint-georges-premier-cru-les-damodes",
+      "text_ko": "Louis Latour는 Les Damodes의 이름을 여성을 뜻하는 dame와 연결한다. 요정 전설과 긴 옷을 입은 여인처럼 보이는 바위라는 해석을 함께 소개하며, 둘 다 지명에 관한 이야기로 구분한다.",
+      "sources": [
+        {
+          "url": "https://www.louislatour.com/en/wines/183/nuits-saint-georges-1er-cru-les-damodes/2017",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "monthelie-premier-cru-clos-des-toisieres",
+      "text_ko": "Louis Latour는 Clos des Toisières가 과거 작은 채석장이었으며, Toisières를 지붕을 뜻하는 toit와 연결한다고 설명한다. 그곳에서 나온 넓고 평평한 돌이 지붕 재료로 쓰였다는 생산자의 설명이다.",
+      "sources": [
+        {
+          "url": "https://www.louislatour.com/en/wines/136/monthelie-1er-cru-clos-des-toisieres-rouge/2024",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "montagny-premier-cru-sainte-morille",
+      "text_ko": "Millebuis는 Saint-Morille의 이름과 관련해 이 밭에 앙제의 주교 Saint Maurille에게 봉헌한 예배당이 17세기까지 있었다는 이야기를 소개한다. 생산자도 전해지는 이야기로 표현하므로 확정된 유적 정보와 구분한다.",
+      "sources": [
+        {
+          "url": "https://www.millebuis.fr/wp-content/uploads/2026/01/Millebuis_Saint_Morille_Montagny-1er-Cru_FR.pdf",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    }
+  ],
+  "owner_facts": [
+    {
+      "climat_id": "mercurey-premier-cru-la-mission",
+      "monopole": true,
+      "owner": "Château de Chamirey",
+      "owners_count": null,
+      "owners_note": "생산자의 공식 자료에 모노폴로 소개되어 있습니다. 법적 소유 명의와 필지 경계는 별도로 확인하지 않았습니다.",
+      "sources": [
+        {
+          "url": "https://www.chamirey.com/fr/vin/3/mercurey-blanc-premier-cru-la-mission-monopole/2023",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "mercurey-premier-cru-les-ruelles",
+      "monopole": true,
+      "owner": "Château de Chamirey",
+      "owners_count": null,
+      "owners_note": "생산자의 공식 자료에 모노폴로 소개되어 있습니다. 법적 소유 명의와 필지 경계는 별도로 확인하지 않았습니다.",
+      "sources": [
+        {
+          "url": "https://www.chamirey.com/fr/vin/4/mercurey-rouge-premier-cru-clos-des-ruelles-monopole/2023",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "monthelie-premier-cru-clos-des-toisieres",
+      "monopole": true,
+      "owner": "Maison Louis Latour",
+      "owners_count": null,
+      "owners_note": "생산자의 공식 자료에 모노폴로 소개되어 있습니다. 법적 소유 명의와 필지 경계는 별도로 확인하지 않았습니다.",
+      "sources": [
+        {
+          "url": "https://www.louislatour.com/en/wines/136/monthelie-1er-cru-clos-des-toisieres-rouge/2024",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "climat_id": "givry-premier-cru-clos-marceaux",
+      "monopole": true,
+      "owner": null,
+      "owners_count": null,
+      "owners_note": "생산자의 공식 자료에 모노폴로 소개되어 있습니다. 법적 소유 명의와 필지 경계는 별도로 확인하지 않았습니다.",
+      "sources": [
+        {
+          "url": "https://www.millebuis.fr/les-pepites/",
+          "type": "domaine",
+          "accessed": "2026-11-06"
+        }
+      ]
+    }
+  ],
+  "link_updates": [
+    {
+      "producer_id": "domaine-jean-paul-benoit-droin",
+      "wine_id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-vaillons",
+      "wine_name": "Chablis Premier Cru Vaillons",
+      "before": "climat:chablis-premier-cru",
+      "after": "climat:chablis-premier-cru-vaillons",
+      "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-jean-paul-benoit-droin",
+      "wine_id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-vosgros",
+      "wine_name": "Chablis Premier Cru Vosgros",
+      "before": "climat:chablis-premier-cru",
+      "after": "climat:chablis-premier-cru-vosgros",
+      "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-jean-paul-benoit-droin",
+      "wine_id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-cote-de-lechet",
+      "wine_name": "Chablis Premier Cru Côte de Léchet",
+      "before": "climat:chablis-premier-cru",
+      "after": "climat:chablis-premier-cru-cote-de-lechet",
+      "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-jean-paul-benoit-droin",
+      "wine_id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-montmains",
+      "wine_name": "Chablis Premier Cru Montmains",
+      "before": "climat:chablis-premier-cru",
+      "after": "climat:chablis-premier-cru-montmains",
+      "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-jean-paul-benoit-droin",
+      "wine_id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-vaucoupin",
+      "wine_name": "Chablis Premier Cru Vaucoupin",
+      "before": "climat:chablis-premier-cru",
+      "after": "climat:chablis-premier-cru-vaucoupin",
+      "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-jean-paul-benoit-droin",
+      "wine_id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-mont-de-milieu",
+      "wine_name": "Chablis Premier Cru Mont de Milieu",
+      "before": "climat:chablis-premier-cru",
+      "after": "climat:chablis-premier-cru-mont-de-milieu",
+      "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-jean-paul-benoit-droin",
+      "wine_id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-fourchaume",
+      "wine_name": "Chablis Premier Cru Fourchaume",
+      "before": "climat:chablis-premier-cru",
+      "after": "climat:chablis-premier-cru-fourchaume",
+      "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-jean-paul-benoit-droin",
+      "wine_id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-montee-de-tonnerre",
+      "wine_name": "Chablis Premier Cru Montée de Tonnerre",
+      "before": "climat:chablis-premier-cru",
+      "after": "climat:chablis-premier-cru-montee-de-tonnerre",
+      "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-jean-paul-benoit-droin",
+      "wine_id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-blanchot",
+      "wine_name": "Chablis Grand Cru Blanchot",
+      "before": "climat:chablis-grand-cru",
+      "after": "climat:chablis-grand-cru-blanchot",
+      "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+      "source_type": "official"
+    },
+    {
+      "producer_id": "domaine-jean-paul-benoit-droin",
+      "wine_id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-vaudesir",
+      "wine_name": "Chablis Grand Cru Vaudésir",
+      "before": "climat:chablis-grand-cru",
+      "after": "climat:chablis-grand-cru-vaudesir",
+      "source_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+      "source_type": "official"
+    }
+  ],
+  "deferred": [
+    {
+      "name": "Coffinet-Duvernay Premier Cru Les Blanchots Dessous",
+      "source_url": "https://www.chassagne-montrachet.com/producteurs/domaine-coffinet-duvernay/",
+      "reason": "Official directory repeats Dessous at village and premier level; do not silently change to Blanchot Dessus."
+    },
+    {
+      "producer_id": "domaine-louis-lequin",
+      "reason": "Street wording differs from geocoder; no coordinate added",
+      "source_url": "https://www.louis-lequin.com/",
+      "candidate": "2 Rue du Paquier du Pont 21590 Santenay"
+    },
+    {
+      "producer_id": "domaine-jean-fery",
+      "reason": "Street wording differs from geocoder; no coordinate added",
+      "source_url": "https://www.fery-vin.fr/",
+      "candidate": "1 Rue de Marey 21420 Échevronne"
+    },
+    {
+      "topic": "Corton Grand Cru names",
+      "ids": [
+        "corton-basses-mourottes",
+        "corton-la-toppe-au-vert",
+        "corton-le-meix-lallemand",
+        "corton-les-moutottes"
+      ],
+      "reason": "No exact Grand Cru wine association established. Same-name Ladoix/Aloxe-Corton Premier Cru wines must not be reassigned.",
+      "sources": [
+        "https://domaine-ravaut.fr/produit/ladoix-blanc-1er-cru-basses-mourottes/",
+        "https://www.capitain-gagnerot.com/fichiers/2015/10/Aloxe-Corton-1er-Cru-Les-Moutottes.pdf",
+        "https://www.domaine-mallard.com/vins/images/pdf_appellations/AloxeCorton1erCruLaToppeauVert.pdf",
+        "https://pop.culture.gouv.fr/notice/merimee/IA21004647"
+      ]
+    },
+    {
+      "topic": "Chablis missing boundaries",
+      "names": [
+        "Côte de Fontenay",
+        "Côte des Prés Girots",
+        "Côte de Vaubarousse"
+      ],
+      "reason": "Fontenay has no matched cadastre name; other intersections are 0.45 ha and 0.01 ha, below existing 1 ha safeguard. No invented geometry.",
+      "sources": [
+        "https://www.chablis.fr/explorez/les-climats-de-chablis-des-micro-terroirs/fourchaume-l-homme-mort-vaupulent-cote-de-fontenay-vaulorent,3509,18428.html",
+        "https://www.chablis.fr/explorez/les-climats-de-chablis-des-micro-terroirs/les-fourneaux-morein-cote-des-pres-girots,3509,18426.html",
+        "https://www.chablis-wines.com/explore/the-terroir/the-climats-of-chablis-micro-terroirs/berdiot-and-cote-de-vaubarousse,3251,15626.html"
+      ]
+    },
+    {
+      "topic": "Unknown ownership counts",
+      "reason": "Existing 29 unknown counts remain unknown. Four new monopole declarations are not a verified land-register count. No ownership boundaries added."
+    },
+    {
+      "topic": "de Villaine Les Perrières",
+      "reason": "Official source locates this wine within Les Frionnes. Existing link retained, not normalized by name.",
+      "source_url": "https://www.de-villaine.com/fr/les-vins/13/saint-aubin-1er-cru-les-perrieres"
+    },
+    {
+      "topic": "Further catalogue work",
+      "reason": "Not an exhaustive producer survey. Additional fetched candidates (Prudhon, Chevillon-Chezeaux, Lescure, Parent) are not added without completing per-wine checks. Tours and village cards unchanged; no unsupported new travel or historical claims."
+    }
+  ],
+  "before": {
+    "producers": 126,
+    "wines": 1665,
+    "without_coordinates": 114,
+    "directly_unlinked_premier_ids": [
+      "aloxe-corton-premier-cru-clos-des-marechaudes",
+      "aloxe-corton-premier-cru-clos-du-chapitre",
+      "aloxe-corton-premier-cru-la-coutiere",
+      "aloxe-corton-premier-cru-la-marechaude",
+      "aloxe-corton-premier-cru-la-toppe-au-vert",
+      "aloxe-corton-premier-cru-les-chaillots-blanc",
+      "aloxe-corton-premier-cru-les-fournieres",
+      "aloxe-corton-premier-cru-les-guerets",
+      "aloxe-corton-premier-cru-les-marechaudes",
+      "aloxe-corton-premier-cru-les-moutottes",
+      "aloxe-corton-premier-cru-les-paulands",
+      "aloxe-corton-premier-cru-les-petites-folieres",
+      "aloxe-corton-premier-cru-les-valozieres",
+      "aloxe-corton-premier-cru-les-vercots",
+      "auxey-duresses-premier-cru-bas-des-duresses",
+      "auxey-duresses-premier-cru-climat-du-val",
+      "auxey-duresses-premier-cru-clos-du-val",
+      "auxey-duresses-premier-cru-la-chapelle",
+      "auxey-duresses-premier-cru-les-breterins",
+      "auxey-duresses-premier-cru-les-ecussaux",
+      "auxey-duresses-premier-cru-les-grands-champs",
+      "auxey-duresses-premier-cru-reugne",
+      "beaune-premier-cru-a-l-ecu",
+      "beaune-premier-cru-aux-coucherias",
+      "beaune-premier-cru-aux-cras",
+      "beaune-premier-cru-belissand",
+      "beaune-premier-cru-blanches-fleurs",
+      "beaune-premier-cru-clos-de-la-feguine",
+      "beaune-premier-cru-clos-des-ursules",
+      "beaune-premier-cru-clos-saint-landry",
+      "beaune-premier-cru-en-genet",
+      "beaune-premier-cru-en-l-orme",
+      "beaune-premier-cru-la-mignotte",
+      "beaune-premier-cru-les-avaux",
+      "beaune-premier-cru-les-boucherottes",
+      "beaune-premier-cru-les-chouacheux",
+      "beaune-premier-cru-les-marconnets",
+      "beaune-premier-cru-les-reverses",
+      "beaune-premier-cru-les-sceaux",
+      "beaune-premier-cru-les-seurey",
+      "beaune-premier-cru-les-teurons",
+      "beaune-premier-cru-les-toussaints",
+      "beaune-premier-cru-les-vignes-franches",
+      "beaune-premier-cru-montee-rouge",
+      "beaune-premier-cru-sur-les-greves",
+      "beaune-premier-cru-sur-les-greves-clos-saint-anne",
+      "blagny-premier-cru-hameau-de-blagny",
+      "blagny-premier-cru-la-garenne",
+      "blagny-premier-cru-la-jeunellotte",
+      "blagny-premier-cru-sous-blagny",
+      "blagny-premier-cru-sous-le-dos-d-ane",
+      "blagny-premier-cru-sous-le-puits",
+      "chablis-premier-cru-berdiot",
+      "chablis-premier-cru-chaume-de-talvat",
+      "chablis-premier-cru-cote-de-jouan",
+      "chablis-premier-cru-les-beauregards",
+      "chablis-premier-cru-vau-ligneau",
+      "chablis-premier-cru-vaucoupin",
+      "chablis-premier-cru-vaugiraut",
+      "chablis-premier-cru-vaupulent",
+      "chablis-premier-cru-vosgros",
+      "chambolle-musigny-premier-cru-aux-echanges",
+      "chambolle-musigny-premier-cru-derriere-la-grange",
+      "chambolle-musigny-premier-cru-les-borniques",
+      "chambolle-musigny-premier-cru-les-feusselottes",
+      "chambolle-musigny-premier-cru-les-groseilles",
+      "chambolle-musigny-premier-cru-les-hauts-doix",
+      "chambolle-musigny-premier-cru-les-sentiers",
+      "chassagne-montrachet-premier-cru-bois-de-chassagne",
+      "chassagne-montrachet-premier-cru-cailleret",
+      "chassagne-montrachet-premier-cru-champs-jendreau",
+      "chassagne-montrachet-premier-cru-chassagne",
+      "chassagne-montrachet-premier-cru-chassagne-du-clos-saint-jean",
+      "chassagne-montrachet-premier-cru-clos-chareau",
+      "chassagne-montrachet-premier-cru-clos-pitois",
+      "chassagne-montrachet-premier-cru-dent-de-chien",
+      "chassagne-montrachet-premier-cru-en-remilly",
+      "chassagne-montrachet-premier-cru-en-virondot",
+      "chassagne-montrachet-premier-cru-ez-crets",
+      "chassagne-montrachet-premier-cru-ez-crottes",
+      "chassagne-montrachet-premier-cru-francemont",
+      "chassagne-montrachet-premier-cru-guerchere",
+      "chassagne-montrachet-premier-cru-la-chapelle",
+      "chassagne-montrachet-premier-cru-la-grande-borne",
+      "chassagne-montrachet-premier-cru-la-roquemaure",
+      "chassagne-montrachet-premier-cru-les-boirettes",
+      "chassagne-montrachet-premier-cru-les-bondues",
+      "chassagne-montrachet-premier-cru-les-brussonnes",
+      "chassagne-montrachet-premier-cru-les-chaumees",
+      "chassagne-montrachet-premier-cru-les-chaumes",
+      "chassagne-montrachet-premier-cru-les-combards",
+      "chassagne-montrachet-premier-cru-les-commes",
+      "chassagne-montrachet-premier-cru-les-grands-clos",
+      "chassagne-montrachet-premier-cru-les-murees",
+      "chassagne-montrachet-premier-cru-les-pasquelles",
+      "chassagne-montrachet-premier-cru-les-petites-fairendes",
+      "chassagne-montrachet-premier-cru-les-petits-clos",
+      "chassagne-montrachet-premier-cru-les-places",
+      "chassagne-montrachet-premier-cru-les-rebichets",
+      "chassagne-montrachet-premier-cru-petingeret",
+      "chassagne-montrachet-premier-cru-tonton-marcel",
+      "chassagne-montrachet-premier-cru-vigne-derriere",
+      "fixin-premier-cru-arvelets",
+      "fixin-premier-cru-clos-du-chapitre",
+      "fixin-premier-cru-clos-napoleon",
+      "fixin-premier-cru-hervelets",
+      "fixin-premier-cru-les-meix-bas",
+      "gevrey-chambertin-premier-cru-au-closeau",
+      "gevrey-chambertin-premier-cru-bel-air",
+      "gevrey-chambertin-premier-cru-champonnet",
+      "gevrey-chambertin-premier-cru-clos-des-varoilles",
+      "gevrey-chambertin-premier-cru-clos-du-chapitre",
+      "gevrey-chambertin-premier-cru-craipillot",
+      "gevrey-chambertin-premier-cru-en-ergot",
+      "gevrey-chambertin-premier-cru-issarts",
+      "gevrey-chambertin-premier-cru-la-bossiere",
+      "gevrey-chambertin-premier-cru-la-romanee",
+      "gevrey-chambertin-premier-cru-petits-cazetiers",
+      "gevrey-chambertin-premier-cru-poissenot",
+      "givry-premier-cru-a-vigne-rouge",
+      "givry-premier-cru-champ-nalot",
+      "givry-premier-cru-clos-charle",
+      "givry-premier-cru-clos-de-la-baraude",
+      "givry-premier-cru-clos-du-cras-long",
+      "givry-premier-cru-clos-du-vernoy",
+      "givry-premier-cru-clos-jus",
+      "givry-premier-cru-clos-marceaux",
+      "givry-premier-cru-clos-saint-paul",
+      "givry-premier-cru-clos-saint-pierre",
+      "givry-premier-cru-clos-salomon",
+      "givry-premier-cru-crausot",
+      "givry-premier-cru-cremillons",
+      "givry-premier-cru-en-choue",
+      "givry-premier-cru-la-brulee",
+      "givry-premier-cru-la-grande-berge",
+      "givry-premier-cru-la-matrosse",
+      "givry-premier-cru-la-petite-berge",
+      "givry-premier-cru-la-plante",
+      "givry-premier-cru-le-champ-lalot",
+      "givry-premier-cru-le-medenchot",
+      "givry-premier-cru-le-paradis",
+      "givry-premier-cru-le-petit-pretan",
+      "givry-premier-cru-le-pied-de-chaume",
+      "givry-premier-cru-le-pied-du-clou",
+      "givry-premier-cru-le-vigron",
+      "givry-premier-cru-les-bois-gautiers",
+      "givry-premier-cru-les-combes",
+      "givry-premier-cru-les-galaffres",
+      "givry-premier-cru-les-grandes-vignes",
+      "givry-premier-cru-les-grands-pretans",
+      "givry-premier-cru-petit-marole",
+      "ladoix-premier-cru-basses-mourottes",
+      "ladoix-premier-cru-bois-roussot",
+      "ladoix-premier-cru-en-naget",
+      "ladoix-premier-cru-hautes-mourottes",
+      "ladoix-premier-cru-la-corvee",
+      "ladoix-premier-cru-la-micaude",
+      "ladoix-premier-cru-le-clou-d-orge",
+      "ladoix-premier-cru-le-rognet-et-corton",
+      "ladoix-premier-cru-les-buis",
+      "ladoix-premier-cru-les-grechons-et-foutrieres",
+      "ladoix-premier-cru-les-joyeuses",
+      "maranges-premier-cru-clos-de-la-fussiere",
+      "maranges-premier-cru-le-croix-moines",
+      "mercurey-premier-cru-clos-de-paradis",
+      "mercurey-premier-cru-clos-des-grands-voyens",
+      "mercurey-premier-cru-clos-des-montaigus",
+      "mercurey-premier-cru-clos-du-chateau-de-montaigu",
+      "mercurey-premier-cru-clos-marcilly",
+      "mercurey-premier-cru-clos-tonnerre",
+      "mercurey-premier-cru-clos-voyens",
+      "mercurey-premier-cru-grand-clos-fortoul",
+      "mercurey-premier-cru-grifferes",
+      "mercurey-premier-cru-la-bondue",
+      "mercurey-premier-cru-la-cailloute",
+      "mercurey-premier-cru-la-chassiere",
+      "mercurey-premier-cru-la-levriere",
+      "mercurey-premier-cru-la-mission",
+      "mercurey-premier-cru-le-clos-du-roy",
+      "mercurey-premier-cru-le-clos-l-eveque",
+      "mercurey-premier-cru-les-byots",
+      "mercurey-premier-cru-les-combins",
+      "mercurey-premier-cru-les-crets",
+      "mercurey-premier-cru-les-fourneaux",
+      "mercurey-premier-cru-les-montaigus",
+      "mercurey-premier-cru-les-puillets",
+      "mercurey-premier-cru-les-ruelles",
+      "mercurey-premier-cru-les-saumonts",
+      "mercurey-premier-cru-les-vasees",
+      "mercurey-premier-cru-sazenay",
+      "meursault-premier-cru-clos-des-perrieres",
+      "meursault-premier-cru-la-jeunellotte",
+      "meursault-premier-cru-la-piece-sous-le-bois",
+      "meursault-premier-cru-les-plures",
+      "meursault-premier-cru-les-ravelles",
+      "meursault-premier-cru-les-santenots-blancs",
+      "meursault-premier-cru-les-santenots-du-milieu",
+      "meursault-premier-cru-porusot",
+      "meursault-premier-cru-sous-blagny",
+      "montagny-premier-cru-champ-toizeau",
+      "montagny-premier-cru-chazelle",
+      "montagny-premier-cru-cornevent",
+      "montagny-premier-cru-creux-de-beaux-champs",
+      "montagny-premier-cru-l-epaule",
+      "montagny-premier-cru-la-condemine-du-vieux-chateau",
+      "montagny-premier-cru-la-grande-piece",
+      "montagny-premier-cru-le-clos-chaudron",
+      "montagny-premier-cru-le-cloux",
+      "montagny-premier-cru-le-clouzot",
+      "montagny-premier-cru-le-vieux-chateau",
+      "montagny-premier-cru-les-beaux-champs",
+      "montagny-premier-cru-les-bonneveaux",
+      "montagny-premier-cru-les-bordes",
+      "montagny-premier-cru-les-bouchots",
+      "montagny-premier-cru-les-burnins",
+      "montagny-premier-cru-les-chaniots",
+      "montagny-premier-cru-les-chaumelottes",
+      "montagny-premier-cru-les-coeres",
+      "montagny-premier-cru-les-combes",
+      "montagny-premier-cru-les-coudrettes",
+      "montagny-premier-cru-les-craboulettes",
+      "montagny-premier-cru-les-garcheres",
+      "montagny-premier-cru-les-gouresses",
+      "montagny-premier-cru-les-jardins",
+      "montagny-premier-cru-les-macles",
+      "montagny-premier-cru-les-maroques",
+      "montagny-premier-cru-les-paquiers",
+      "montagny-premier-cru-les-perrieres",
+      "montagny-premier-cru-les-pidances",
+      "montagny-premier-cru-les-platieres",
+      "montagny-premier-cru-les-resses",
+      "montagny-premier-cru-les-treufferes",
+      "montagny-premier-cru-les-vignes-derriere",
+      "montagny-premier-cru-les-vignes-des-pres",
+      "montagny-premier-cru-mont-laurent",
+      "montagny-premier-cru-montcuchot",
+      "montagny-premier-cru-montorge",
+      "montagny-premier-cru-saint-ytages",
+      "montagny-premier-cru-sainte-morille",
+      "montagny-premier-cru-sous-les-feilles",
+      "montagny-premier-cru-vigne-du-soleil",
+      "montagny-premier-cru-vignes-couland",
+      "montagny-premier-cru-vignes-saint-pierre",
+      "montagny-premier-cru-vignes-sur-le-cloux",
+      "monthelie-premier-cru-clos-des-toisieres",
+      "monthelie-premier-cru-la-taupine",
+      "monthelie-premier-cru-le-cas-rougeot",
+      "monthelie-premier-cru-le-chateau-gaillard",
+      "monthelie-premier-cru-le-clos-gauthey",
+      "monthelie-premier-cru-le-clou-des-chenes",
+      "monthelie-premier-cru-le-meix-bataille",
+      "monthelie-premier-cru-le-village",
+      "monthelie-premier-cru-les-barbieres",
+      "monthelie-premier-cru-les-clous",
+      "monthelie-premier-cru-les-riottes",
+      "monthelie-premier-cru-les-vignes-rondes",
+      "morey-saint-denis-premier-cru-aux-charmes",
+      "morey-saint-denis-premier-cru-aux-cheseaux",
+      "morey-saint-denis-premier-cru-clos-baulet",
+      "morey-saint-denis-premier-cru-clos-des-ormes",
+      "morey-saint-denis-premier-cru-cote-rotie",
+      "morey-saint-denis-premier-cru-le-village",
+      "morey-saint-denis-premier-cru-les-faconnieres",
+      "morey-saint-denis-premier-cru-les-genavrieres",
+      "morey-saint-denis-premier-cru-les-gruenchers",
+      "nuits-saint-georges-premier-cru-aux-bousselots",
+      "nuits-saint-georges-premier-cru-aux-champs-perdrix",
+      "nuits-saint-georges-premier-cru-aux-perdrix",
+      "nuits-saint-georges-premier-cru-aux-vignerondes",
+      "nuits-saint-georges-premier-cru-chaines-carteaux",
+      "nuits-saint-georges-premier-cru-chateau-gris",
+      "nuits-saint-georges-premier-cru-clos-arlot",
+      "nuits-saint-georges-premier-cru-clos-des-corvees",
+      "nuits-saint-georges-premier-cru-clos-des-forets-saint-georges",
+      "nuits-saint-georges-premier-cru-clos-saint-marc",
+      "nuits-saint-georges-premier-cru-en-la-perriere-noblot",
+      "nuits-saint-georges-premier-cru-la-richemone",
+      "nuits-saint-georges-premier-cru-les-argillieres",
+      "nuits-saint-georges-premier-cru-les-chaboeufs",
+      "nuits-saint-georges-premier-cru-les-crots",
+      "nuits-saint-georges-premier-cru-les-hauts-pruliers",
+      "nuits-saint-georges-premier-cru-les-poulettes",
+      "nuits-saint-georges-premier-cru-les-terres-blanches",
+      "nuits-saint-georges-premier-cru-les-vallerots",
+      "nuits-saint-georges-premier-cru-les-vaucrains",
+      "nuits-saint-georges-premier-cru-ronciere",
+      "nuits-saint-georges-premier-cru-rue-de-chaux",
+      "pernand-vergelesses-premier-cru-clos-berthet",
+      "pernand-vergelesses-premier-cru-creux-de-la-net",
+      "pernand-vergelesses-premier-cru-les-fichots",
+      "pernand-vergelesses-premier-cru-vergelesses",
+      "pernand-vergelesses-premier-cru-village-de-pernand",
+      "pommard-premier-cru-clos-blanc",
+      "pommard-premier-cru-clos-de-la-commaraine",
+      "pommard-premier-cru-clos-de-verger",
+      "pommard-premier-cru-clos-des-epeneaux",
+      "pommard-premier-cru-derriere-saint-jean",
+      "pommard-premier-cru-en-largilliere",
+      "pommard-premier-cru-la-chaniere",
+      "pommard-premier-cru-la-platiere",
+      "pommard-premier-cru-le-clos-micot",
+      "pommard-premier-cru-le-village",
+      "pommard-premier-cru-les-arvelets",
+      "pommard-premier-cru-les-bertins",
+      "pommard-premier-cru-les-boucherottes",
+      "pommard-premier-cru-les-chaponnieres",
+      "pommard-premier-cru-les-charmots",
+      "pommard-premier-cru-les-croix-noires",
+      "pommard-premier-cru-les-jarolieres",
+      "pommard-premier-cru-les-petits-epenots",
+      "pommard-premier-cru-les-poutures",
+      "pommard-premier-cru-les-saussilles",
+      "pouilly-fuisse-premier-cru-au-vignerais",
+      "pouilly-fuisse-premier-cru-aux-bouthieres",
+      "pouilly-fuisse-premier-cru-aux-chailloux",
+      "pouilly-fuisse-premier-cru-aux-quarts",
+      "pouilly-fuisse-premier-cru-en-france",
+      "pouilly-fuisse-premier-cru-en-servy",
+      "pouilly-fuisse-premier-cru-la-frerie",
+      "pouilly-fuisse-premier-cru-le-clos-de-monsieur-noly",
+      "pouilly-fuisse-premier-cru-le-clos-de-solutre",
+      "pouilly-fuisse-premier-cru-le-clos-reyssier",
+      "pouilly-fuisse-premier-cru-les-chevrieres",
+      "pouilly-fuisse-premier-cru-les-crays",
+      "pouilly-fuisse-premier-cru-les-vignes-blanches",
+      "pouilly-fuisse-premier-cru-pouilly",
+      "pouilly-fuisse-premier-cru-sur-la-roche",
+      "pouilly-fuisse-premier-cru-vers-cras",
+      "pouilly-loche-premier-cru-les-mures",
+      "pouilly-vinzelles-premier-cru-les-longeays",
+      "pouilly-vinzelles-premier-cru-les-petaux",
+      "pouilly-vinzelles-premier-cru-les-quarts",
+      "puligny-montrachet-premier-cru-clavaillon",
+      "puligny-montrachet-premier-cru-clos-de-la-garenne",
+      "puligny-montrachet-premier-cru-la-truffiere",
+      "puligny-montrachet-premier-cru-les-chalumaux",
+      "puligny-montrachet-premier-cru-les-demoiselles",
+      "rully-premier-cru-agneux",
+      "rully-premier-cru-clos-du-chaigne",
+      "rully-premier-cru-clos-st-jacques",
+      "rully-premier-cru-la-bressande",
+      "rully-premier-cru-la-renarde",
+      "rully-premier-cru-le-meix-caillet",
+      "rully-premier-cru-les-pierres",
+      "rully-premier-cru-marissou",
+      "rully-premier-cru-molesme",
+      "rully-premier-cru-pillot",
+      "rully-premier-cru-preaux",
+      "saint-aubin-premier-cru-bas-de-vermarain-a-l-est",
+      "saint-aubin-premier-cru-derriere-la-tour",
+      "saint-aubin-premier-cru-echaille",
+      "saint-aubin-premier-cru-en-creot",
+      "saint-aubin-premier-cru-en-la-ranche",
+      "saint-aubin-premier-cru-en-montceau",
+      "saint-aubin-premier-cru-en-vollon-a-l-est",
+      "saint-aubin-premier-cru-es-champs",
+      "saint-aubin-premier-cru-le-bas-de-gamay-a-l-est",
+      "saint-aubin-premier-cru-le-puits",
+      "saint-aubin-premier-cru-les-combes-au-sud",
+      "saint-aubin-premier-cru-les-cortons",
+      "saint-aubin-premier-cru-les-travers-de-marinot",
+      "saint-aubin-premier-cru-marinot",
+      "saint-aubin-premier-cru-pitangeret",
+      "saint-aubin-premier-cru-sur-gamay",
+      "saint-aubin-premier-cru-vignes-moingeon",
+      "saint-aubin-premier-cru-village",
+      "santenay-premier-cru-clos-de-tavannes",
+      "santenay-premier-cru-clos-des-mouches",
+      "santenay-premier-cru-clos-faubard",
+      "santenay-premier-cru-clos-rousseau",
+      "santenay-premier-cru-grand-clos-rousseau",
+      "santenay-premier-cru-la-comme",
+      "santenay-premier-cru-la-maladiere",
+      "santenay-premier-cru-les-gravieres-clos-de-tavannes",
+      "savigny-les-beaune-premier-cru-aux-clous",
+      "savigny-les-beaune-premier-cru-aux-fourneaux",
+      "savigny-les-beaune-premier-cru-aux-guettes",
+      "savigny-les-beaune-premier-cru-basses-vergelesses",
+      "savigny-les-beaune-premier-cru-bataillere",
+      "savigny-les-beaune-premier-cru-champ-chevrey",
+      "savigny-les-beaune-premier-cru-les-charnieres",
+      "savigny-les-beaune-premier-cru-les-hauts-marconnets",
+      "savigny-les-beaune-premier-cru-les-rouvrettes",
+      "savigny-les-beaune-premier-cru-les-talmettes",
+      "savigny-les-beaune-premier-cru-petits-godeaux",
+      "savigny-les-beaune-premier-cru-redrescul",
+      "volnay-premier-cru-clos-de-l-audignac",
+      "volnay-premier-cru-clos-de-la-barre",
+      "volnay-premier-cru-clos-de-la-bousse-d-or",
+      "volnay-premier-cru-clos-de-la-chapelle",
+      "volnay-premier-cru-clos-de-la-rougeotte",
+      "volnay-premier-cru-clos-des-60-ouvrees",
+      "volnay-premier-cru-en-chevret",
+      "volnay-premier-cru-la-gigotte",
+      "volnay-premier-cru-lassolle",
+      "volnay-premier-cru-le-ronceret",
+      "volnay-premier-cru-le-village",
+      "volnay-premier-cru-les-lurets",
+      "volnay-premier-cru-pitures-dessus",
+      "volnay-premier-cru-robardelle",
+      "vosne-romanee-premier-cru-clos-des-reas",
+      "vosne-romanee-premier-cru-la-croix-rameau",
+      "vosne-romanee-premier-cru-les-gaudichots",
+      "vougeot-premier-cru-clos-de-la-perriere",
+      "vougeot-premier-cru-le-clos-blanc",
+      "vougeot-premier-cru-les-cras"
+    ]
+  },
+  "after": {
+    "producers": 134,
+    "wines": 1771,
+    "without_coordinates": 102,
+    "directly_unlinked_premier_ids": [
+      "aloxe-corton-premier-cru-clos-des-marechaudes",
+      "aloxe-corton-premier-cru-clos-du-chapitre",
+      "aloxe-corton-premier-cru-la-coutiere",
+      "aloxe-corton-premier-cru-la-marechaude",
+      "aloxe-corton-premier-cru-la-toppe-au-vert",
+      "aloxe-corton-premier-cru-les-chaillots-blanc",
+      "aloxe-corton-premier-cru-les-fournieres",
+      "aloxe-corton-premier-cru-les-guerets",
+      "aloxe-corton-premier-cru-les-marechaudes",
+      "aloxe-corton-premier-cru-les-paulands",
+      "aloxe-corton-premier-cru-les-petites-folieres",
+      "aloxe-corton-premier-cru-les-valozieres",
+      "aloxe-corton-premier-cru-les-vercots",
+      "auxey-duresses-premier-cru-bas-des-duresses",
+      "auxey-duresses-premier-cru-climat-du-val",
+      "auxey-duresses-premier-cru-clos-du-val",
+      "auxey-duresses-premier-cru-la-chapelle",
+      "auxey-duresses-premier-cru-les-breterins",
+      "auxey-duresses-premier-cru-les-ecussaux",
+      "auxey-duresses-premier-cru-les-grands-champs",
+      "auxey-duresses-premier-cru-reugne",
+      "beaune-premier-cru-a-l-ecu",
+      "beaune-premier-cru-aux-coucherias",
+      "beaune-premier-cru-belissand",
+      "beaune-premier-cru-blanches-fleurs",
+      "beaune-premier-cru-clos-de-la-feguine",
+      "beaune-premier-cru-clos-des-ursules",
+      "beaune-premier-cru-clos-saint-landry",
+      "beaune-premier-cru-en-genet",
+      "beaune-premier-cru-en-l-orme",
+      "beaune-premier-cru-la-mignotte",
+      "beaune-premier-cru-les-avaux",
+      "beaune-premier-cru-les-boucherottes",
+      "beaune-premier-cru-les-chouacheux",
+      "beaune-premier-cru-les-marconnets",
+      "beaune-premier-cru-les-reverses",
+      "beaune-premier-cru-les-sceaux",
+      "beaune-premier-cru-les-seurey",
+      "beaune-premier-cru-les-teurons",
+      "beaune-premier-cru-les-toussaints",
+      "beaune-premier-cru-montee-rouge",
+      "beaune-premier-cru-sur-les-greves",
+      "beaune-premier-cru-sur-les-greves-clos-saint-anne",
+      "blagny-premier-cru-hameau-de-blagny",
+      "blagny-premier-cru-la-garenne",
+      "blagny-premier-cru-la-jeunellotte",
+      "blagny-premier-cru-sous-blagny",
+      "blagny-premier-cru-sous-le-puits",
+      "chablis-premier-cru-berdiot",
+      "chablis-premier-cru-chaume-de-talvat",
+      "chablis-premier-cru-cote-de-jouan",
+      "chablis-premier-cru-les-beauregards",
+      "chablis-premier-cru-vau-ligneau",
+      "chablis-premier-cru-vaugiraut",
+      "chablis-premier-cru-vaupulent",
+      "chambolle-musigny-premier-cru-aux-echanges",
+      "chambolle-musigny-premier-cru-derriere-la-grange",
+      "chambolle-musigny-premier-cru-les-borniques",
+      "chambolle-musigny-premier-cru-les-feusselottes",
+      "chambolle-musigny-premier-cru-les-groseilles",
+      "chambolle-musigny-premier-cru-les-hauts-doix",
+      "chambolle-musigny-premier-cru-les-sentiers",
+      "chassagne-montrachet-premier-cru-bois-de-chassagne",
+      "chassagne-montrachet-premier-cru-champs-jendreau",
+      "chassagne-montrachet-premier-cru-chassagne",
+      "chassagne-montrachet-premier-cru-chassagne-du-clos-saint-jean",
+      "chassagne-montrachet-premier-cru-clos-chareau",
+      "chassagne-montrachet-premier-cru-clos-pitois",
+      "chassagne-montrachet-premier-cru-en-remilly",
+      "chassagne-montrachet-premier-cru-en-virondot",
+      "chassagne-montrachet-premier-cru-ez-crets",
+      "chassagne-montrachet-premier-cru-ez-crottes",
+      "chassagne-montrachet-premier-cru-francemont",
+      "chassagne-montrachet-premier-cru-guerchere",
+      "chassagne-montrachet-premier-cru-la-chapelle",
+      "chassagne-montrachet-premier-cru-la-grande-borne",
+      "chassagne-montrachet-premier-cru-la-roquemaure",
+      "chassagne-montrachet-premier-cru-les-boirettes",
+      "chassagne-montrachet-premier-cru-les-bondues",
+      "chassagne-montrachet-premier-cru-les-brussonnes",
+      "chassagne-montrachet-premier-cru-les-chaumees",
+      "chassagne-montrachet-premier-cru-les-chaumes",
+      "chassagne-montrachet-premier-cru-les-combards",
+      "chassagne-montrachet-premier-cru-les-commes",
+      "chassagne-montrachet-premier-cru-les-murees",
+      "chassagne-montrachet-premier-cru-les-pasquelles",
+      "chassagne-montrachet-premier-cru-les-petites-fairendes",
+      "chassagne-montrachet-premier-cru-les-petits-clos",
+      "chassagne-montrachet-premier-cru-les-places",
+      "chassagne-montrachet-premier-cru-les-rebichets",
+      "chassagne-montrachet-premier-cru-petingeret",
+      "chassagne-montrachet-premier-cru-tonton-marcel",
+      "chassagne-montrachet-premier-cru-vigne-derriere",
+      "fixin-premier-cru-arvelets",
+      "fixin-premier-cru-clos-du-chapitre",
+      "fixin-premier-cru-clos-napoleon",
+      "fixin-premier-cru-hervelets",
+      "fixin-premier-cru-les-meix-bas",
+      "gevrey-chambertin-premier-cru-au-closeau",
+      "gevrey-chambertin-premier-cru-bel-air",
+      "gevrey-chambertin-premier-cru-champonnet",
+      "gevrey-chambertin-premier-cru-clos-des-varoilles",
+      "gevrey-chambertin-premier-cru-clos-du-chapitre",
+      "gevrey-chambertin-premier-cru-craipillot",
+      "gevrey-chambertin-premier-cru-en-ergot",
+      "gevrey-chambertin-premier-cru-issarts",
+      "gevrey-chambertin-premier-cru-la-bossiere",
+      "gevrey-chambertin-premier-cru-la-romanee",
+      "gevrey-chambertin-premier-cru-petits-cazetiers",
+      "gevrey-chambertin-premier-cru-poissenot",
+      "givry-premier-cru-a-vigne-rouge",
+      "givry-premier-cru-champ-nalot",
+      "givry-premier-cru-clos-de-la-baraude",
+      "givry-premier-cru-clos-du-cras-long",
+      "givry-premier-cru-clos-du-vernoy",
+      "givry-premier-cru-clos-saint-paul",
+      "givry-premier-cru-clos-saint-pierre",
+      "givry-premier-cru-clos-salomon",
+      "givry-premier-cru-cremillons",
+      "givry-premier-cru-en-choue",
+      "givry-premier-cru-la-brulee",
+      "givry-premier-cru-la-matrosse",
+      "givry-premier-cru-la-petite-berge",
+      "givry-premier-cru-la-plante",
+      "givry-premier-cru-le-champ-lalot",
+      "givry-premier-cru-le-medenchot",
+      "givry-premier-cru-le-paradis",
+      "givry-premier-cru-le-petit-pretan",
+      "givry-premier-cru-le-pied-de-chaume",
+      "givry-premier-cru-le-pied-du-clou",
+      "givry-premier-cru-le-vigron",
+      "givry-premier-cru-les-bois-gautiers",
+      "givry-premier-cru-les-combes",
+      "givry-premier-cru-les-galaffres",
+      "givry-premier-cru-les-grandes-vignes",
+      "givry-premier-cru-petit-marole",
+      "ladoix-premier-cru-bois-roussot",
+      "ladoix-premier-cru-en-naget",
+      "ladoix-premier-cru-hautes-mourottes",
+      "ladoix-premier-cru-la-corvee",
+      "ladoix-premier-cru-la-micaude",
+      "ladoix-premier-cru-le-clou-d-orge",
+      "ladoix-premier-cru-le-rognet-et-corton",
+      "ladoix-premier-cru-les-buis",
+      "ladoix-premier-cru-les-grechons-et-foutrieres",
+      "ladoix-premier-cru-les-joyeuses",
+      "maranges-premier-cru-clos-de-la-fussiere",
+      "maranges-premier-cru-le-croix-moines",
+      "mercurey-premier-cru-clos-de-paradis",
+      "mercurey-premier-cru-clos-des-grands-voyens",
+      "mercurey-premier-cru-clos-des-montaigus",
+      "mercurey-premier-cru-clos-du-chateau-de-montaigu",
+      "mercurey-premier-cru-clos-marcilly",
+      "mercurey-premier-cru-clos-tonnerre",
+      "mercurey-premier-cru-clos-voyens",
+      "mercurey-premier-cru-grand-clos-fortoul",
+      "mercurey-premier-cru-grifferes",
+      "mercurey-premier-cru-la-bondue",
+      "mercurey-premier-cru-la-cailloute",
+      "mercurey-premier-cru-la-levriere",
+      "mercurey-premier-cru-les-byots",
+      "mercurey-premier-cru-les-combins",
+      "mercurey-premier-cru-les-crets",
+      "mercurey-premier-cru-les-fourneaux",
+      "mercurey-premier-cru-les-montaigus",
+      "mercurey-premier-cru-les-puillets",
+      "mercurey-premier-cru-les-saumonts",
+      "mercurey-premier-cru-les-vasees",
+      "meursault-premier-cru-clos-des-perrieres",
+      "meursault-premier-cru-la-jeunellotte",
+      "meursault-premier-cru-la-piece-sous-le-bois",
+      "meursault-premier-cru-les-plures",
+      "meursault-premier-cru-les-ravelles",
+      "meursault-premier-cru-les-santenots-blancs",
+      "meursault-premier-cru-les-santenots-du-milieu",
+      "meursault-premier-cru-porusot",
+      "meursault-premier-cru-sous-blagny",
+      "montagny-premier-cru-champ-toizeau",
+      "montagny-premier-cru-chazelle",
+      "montagny-premier-cru-cornevent",
+      "montagny-premier-cru-creux-de-beaux-champs",
+      "montagny-premier-cru-l-epaule",
+      "montagny-premier-cru-la-condemine-du-vieux-chateau",
+      "montagny-premier-cru-la-grande-piece",
+      "montagny-premier-cru-le-clos-chaudron",
+      "montagny-premier-cru-le-cloux",
+      "montagny-premier-cru-le-clouzot",
+      "montagny-premier-cru-le-vieux-chateau",
+      "montagny-premier-cru-les-beaux-champs",
+      "montagny-premier-cru-les-bordes",
+      "montagny-premier-cru-les-bouchots",
+      "montagny-premier-cru-les-chaumelottes",
+      "montagny-premier-cru-les-combes",
+      "montagny-premier-cru-les-coudrettes",
+      "montagny-premier-cru-les-craboulettes",
+      "montagny-premier-cru-les-garcheres",
+      "montagny-premier-cru-les-gouresses",
+      "montagny-premier-cru-les-jardins",
+      "montagny-premier-cru-les-macles",
+      "montagny-premier-cru-les-maroques",
+      "montagny-premier-cru-les-paquiers",
+      "montagny-premier-cru-les-pidances",
+      "montagny-premier-cru-les-resses",
+      "montagny-premier-cru-les-treufferes",
+      "montagny-premier-cru-les-vignes-derriere",
+      "montagny-premier-cru-les-vignes-des-pres",
+      "montagny-premier-cru-mont-laurent",
+      "montagny-premier-cru-montorge",
+      "montagny-premier-cru-saint-ytages",
+      "montagny-premier-cru-sous-les-feilles",
+      "montagny-premier-cru-vignes-couland",
+      "montagny-premier-cru-vignes-saint-pierre",
+      "montagny-premier-cru-vignes-sur-le-cloux",
+      "monthelie-premier-cru-la-taupine",
+      "monthelie-premier-cru-le-cas-rougeot",
+      "monthelie-premier-cru-le-chateau-gaillard",
+      "monthelie-premier-cru-le-clos-gauthey",
+      "monthelie-premier-cru-le-clou-des-chenes",
+      "monthelie-premier-cru-le-meix-bataille",
+      "monthelie-premier-cru-le-village",
+      "monthelie-premier-cru-les-barbieres",
+      "monthelie-premier-cru-les-clous",
+      "monthelie-premier-cru-les-riottes",
+      "monthelie-premier-cru-les-vignes-rondes",
+      "morey-saint-denis-premier-cru-aux-charmes",
+      "morey-saint-denis-premier-cru-aux-cheseaux",
+      "morey-saint-denis-premier-cru-clos-baulet",
+      "morey-saint-denis-premier-cru-clos-des-ormes",
+      "morey-saint-denis-premier-cru-cote-rotie",
+      "morey-saint-denis-premier-cru-le-village",
+      "morey-saint-denis-premier-cru-les-faconnieres",
+      "morey-saint-denis-premier-cru-les-genavrieres",
+      "morey-saint-denis-premier-cru-les-gruenchers",
+      "nuits-saint-georges-premier-cru-aux-bousselots",
+      "nuits-saint-georges-premier-cru-aux-champs-perdrix",
+      "nuits-saint-georges-premier-cru-aux-perdrix",
+      "nuits-saint-georges-premier-cru-aux-vignerondes",
+      "nuits-saint-georges-premier-cru-chaines-carteaux",
+      "nuits-saint-georges-premier-cru-chateau-gris",
+      "nuits-saint-georges-premier-cru-clos-arlot",
+      "nuits-saint-georges-premier-cru-clos-des-corvees",
+      "nuits-saint-georges-premier-cru-clos-des-forets-saint-georges",
+      "nuits-saint-georges-premier-cru-clos-saint-marc",
+      "nuits-saint-georges-premier-cru-en-la-perriere-noblot",
+      "nuits-saint-georges-premier-cru-la-richemone",
+      "nuits-saint-georges-premier-cru-les-argillieres",
+      "nuits-saint-georges-premier-cru-les-chaboeufs",
+      "nuits-saint-georges-premier-cru-les-hauts-pruliers",
+      "nuits-saint-georges-premier-cru-les-poulettes",
+      "nuits-saint-georges-premier-cru-les-terres-blanches",
+      "nuits-saint-georges-premier-cru-les-vallerots",
+      "nuits-saint-georges-premier-cru-les-vaucrains",
+      "nuits-saint-georges-premier-cru-ronciere",
+      "nuits-saint-georges-premier-cru-rue-de-chaux",
+      "pernand-vergelesses-premier-cru-clos-berthet",
+      "pernand-vergelesses-premier-cru-creux-de-la-net",
+      "pernand-vergelesses-premier-cru-les-fichots",
+      "pernand-vergelesses-premier-cru-vergelesses",
+      "pernand-vergelesses-premier-cru-village-de-pernand",
+      "pommard-premier-cru-clos-blanc",
+      "pommard-premier-cru-clos-de-la-commaraine",
+      "pommard-premier-cru-clos-de-verger",
+      "pommard-premier-cru-clos-des-epeneaux",
+      "pommard-premier-cru-derriere-saint-jean",
+      "pommard-premier-cru-en-largilliere",
+      "pommard-premier-cru-la-chaniere",
+      "pommard-premier-cru-la-platiere",
+      "pommard-premier-cru-le-clos-micot",
+      "pommard-premier-cru-le-village",
+      "pommard-premier-cru-les-bertins",
+      "pommard-premier-cru-les-boucherottes",
+      "pommard-premier-cru-les-chaponnieres",
+      "pommard-premier-cru-les-charmots",
+      "pommard-premier-cru-les-croix-noires",
+      "pommard-premier-cru-les-jarolieres",
+      "pommard-premier-cru-les-petits-epenots",
+      "pommard-premier-cru-les-poutures",
+      "pommard-premier-cru-les-saussilles",
+      "pouilly-fuisse-premier-cru-au-vignerais",
+      "pouilly-fuisse-premier-cru-aux-bouthieres",
+      "pouilly-fuisse-premier-cru-aux-chailloux",
+      "pouilly-fuisse-premier-cru-aux-quarts",
+      "pouilly-fuisse-premier-cru-en-france",
+      "pouilly-fuisse-premier-cru-en-servy",
+      "pouilly-fuisse-premier-cru-la-frerie",
+      "pouilly-fuisse-premier-cru-le-clos-de-monsieur-noly",
+      "pouilly-fuisse-premier-cru-le-clos-de-solutre",
+      "pouilly-fuisse-premier-cru-le-clos-reyssier",
+      "pouilly-fuisse-premier-cru-les-chevrieres",
+      "pouilly-fuisse-premier-cru-les-crays",
+      "pouilly-fuisse-premier-cru-les-vignes-blanches",
+      "pouilly-fuisse-premier-cru-pouilly",
+      "pouilly-fuisse-premier-cru-sur-la-roche",
+      "pouilly-fuisse-premier-cru-vers-cras",
+      "pouilly-loche-premier-cru-les-mures",
+      "pouilly-vinzelles-premier-cru-les-longeays",
+      "pouilly-vinzelles-premier-cru-les-petaux",
+      "pouilly-vinzelles-premier-cru-les-quarts",
+      "puligny-montrachet-premier-cru-clavaillon",
+      "puligny-montrachet-premier-cru-clos-de-la-garenne",
+      "puligny-montrachet-premier-cru-la-truffiere",
+      "puligny-montrachet-premier-cru-les-demoiselles",
+      "rully-premier-cru-agneux",
+      "rully-premier-cru-clos-du-chaigne",
+      "rully-premier-cru-clos-st-jacques",
+      "rully-premier-cru-la-bressande",
+      "rully-premier-cru-la-renarde",
+      "rully-premier-cru-le-meix-caillet",
+      "rully-premier-cru-les-pierres",
+      "rully-premier-cru-marissou",
+      "rully-premier-cru-molesme",
+      "rully-premier-cru-pillot",
+      "rully-premier-cru-preaux",
+      "saint-aubin-premier-cru-bas-de-vermarain-a-l-est",
+      "saint-aubin-premier-cru-derriere-la-tour",
+      "saint-aubin-premier-cru-echaille",
+      "saint-aubin-premier-cru-en-creot",
+      "saint-aubin-premier-cru-en-la-ranche",
+      "saint-aubin-premier-cru-en-montceau",
+      "saint-aubin-premier-cru-en-vollon-a-l-est",
+      "saint-aubin-premier-cru-es-champs",
+      "saint-aubin-premier-cru-le-bas-de-gamay-a-l-est",
+      "saint-aubin-premier-cru-le-puits",
+      "saint-aubin-premier-cru-les-combes-au-sud",
+      "saint-aubin-premier-cru-les-cortons",
+      "saint-aubin-premier-cru-les-travers-de-marinot",
+      "saint-aubin-premier-cru-marinot",
+      "saint-aubin-premier-cru-pitangeret",
+      "saint-aubin-premier-cru-sur-gamay",
+      "saint-aubin-premier-cru-vignes-moingeon",
+      "saint-aubin-premier-cru-village",
+      "santenay-premier-cru-clos-de-tavannes",
+      "santenay-premier-cru-clos-des-mouches",
+      "santenay-premier-cru-clos-faubard",
+      "santenay-premier-cru-clos-rousseau",
+      "santenay-premier-cru-grand-clos-rousseau",
+      "santenay-premier-cru-la-maladiere",
+      "santenay-premier-cru-les-gravieres-clos-de-tavannes",
+      "savigny-les-beaune-premier-cru-aux-clous",
+      "savigny-les-beaune-premier-cru-aux-fourneaux",
+      "savigny-les-beaune-premier-cru-basses-vergelesses",
+      "savigny-les-beaune-premier-cru-bataillere",
+      "savigny-les-beaune-premier-cru-champ-chevrey",
+      "savigny-les-beaune-premier-cru-les-charnieres",
+      "savigny-les-beaune-premier-cru-les-hauts-marconnets",
+      "savigny-les-beaune-premier-cru-les-rouvrettes",
+      "savigny-les-beaune-premier-cru-les-talmettes",
+      "savigny-les-beaune-premier-cru-petits-godeaux",
+      "savigny-les-beaune-premier-cru-redrescul",
+      "volnay-premier-cru-clos-de-l-audignac",
+      "volnay-premier-cru-clos-de-la-barre",
+      "volnay-premier-cru-clos-de-la-bousse-d-or",
+      "volnay-premier-cru-clos-de-la-chapelle",
+      "volnay-premier-cru-clos-de-la-rougeotte",
+      "volnay-premier-cru-clos-des-60-ouvrees",
+      "volnay-premier-cru-la-gigotte",
+      "volnay-premier-cru-lassolle",
+      "volnay-premier-cru-le-ronceret",
+      "volnay-premier-cru-le-village",
+      "volnay-premier-cru-les-lurets",
+      "volnay-premier-cru-pitures-dessus",
+      "volnay-premier-cru-robardelle",
+      "vosne-romanee-premier-cru-clos-des-reas",
+      "vosne-romanee-premier-cru-la-croix-rameau",
+      "vosne-romanee-premier-cru-les-gaudichots",
+      "vougeot-premier-cru-clos-de-la-perriere",
+      "vougeot-premier-cru-le-clos-blanc",
+      "vougeot-premier-cru-les-cras"
+    ]
+  },
+  "coverage_basis": "Same original local climats index for before/after. Direct appellation/vineyards references only, not aliases or parent fanout. Does not measure legal ownership or completeness of the whole region.",
+  "chablis_validation": {
+    "original_index_entries": 851,
+    "rebuilt_index_entries": 870,
+    "named_premier_geometry": 37,
+    "inao": 10,
+    "approximate": 27,
+    "missing": 3,
+    "production_changed": false,
+    "local_default_build_changed": false
+  },
+  "retrieved_sources": [
+    {
+      "url": "https://chablisienne.com/",
+      "final_url": "https://chablisienne.com/",
+      "status": 200,
+      "sha256": "75ef97aeb643128b42ef0e700cd8b75ea69efe8762a379dcc9d42b00b415747a"
+    },
+    {
+      "url": "https://domaine-felix.com/",
+      "final_url": "https://domaine-felix.com/public/index.php",
+      "status": 200,
+      "sha256": "4de6c32cf7d4795b81ff965a359d6db43079cbf59e07ace42744c33187a3633a"
+    },
+    {
+      "url": "https://domaine-joblot.com/",
+      "final_url": "https://domaine-joblot.com/",
+      "status": 200,
+      "sha256": "932b595784282d017cdc6b83f25fdac3f597d8e5161cacfe1e7c0e1fcecd0fd2"
+    },
+    {
+      "url": "https://domaine-ragot.com/domaine-ragot/",
+      "final_url": "https://domaine-ragot.com/domaine-ragot/",
+      "status": 200,
+      "sha256": "6e47a743f0f27f01cb33b4c20af6637ce5ccae9351dd24771341bd9ec63186f1"
+    },
+    {
+      "url": "https://domaine-ravaut.fr/",
+      "final_url": "https://domaine-ravaut.fr/",
+      "status": 200,
+      "sha256": "1f9ecbd266482e9831ac989790873d80f681e85e0aad7fafbe4ebc1da76eb19c"
+    },
+    {
+      "url": "https://domaine-ravaut.fr/produit/ladoix-blanc-1er-cru-basses-mourottes/",
+      "final_url": "https://domaine-ravaut.fr/produit/ladoix-blanc-1er-cru-basses-mourottes/",
+      "status": 200,
+      "sha256": "dcd95da982d6b005c1fe53b3670544bcd3f1b75e7432ed0ac562fc93ac0507d8"
+    },
+    {
+      "url": "https://larochewines.com/",
+      "final_url": "https://larochewines.com/",
+      "status": 200,
+      "sha256": "29fb48b45ecd327fe0b9d07ebd10718256cb67c47d39a52eb6f75de7b1320dfe"
+    },
+    {
+      "url": "https://www.bretbrothers.com/",
+      "final_url": "https://www.bretbrothers.com/",
+      "status": 200,
+      "sha256": "ec0d5dceeeb7d9104a4ec3f8a34294a7565594cf225649a92accd5a9dde194e2"
+    },
+    {
+      "url": "https://www.bretbrothers.com/en/",
+      "final_url": "https://www.bretbrothers.com/en/",
+      "status": 200,
+      "sha256": "9c749dcc067fa8fefd8e926a86760a1dc40f5eec578f5a6d45b0df76449b4fe9"
+    },
+    {
+      "url": "https://www.chamirey.com/fr/vin/3/mercurey-blanc-premier-cru-la-mission-monopole/2023",
+      "final_url": "https://www.chamirey.com/fr/vin/3/mercurey-blanc-premier-cru-la-mission-monopole/2023",
+      "status": 200,
+      "sha256": "c8d4acd40b3df4f3c6a16a038b660490fca29de3c903a1bf553032c11cafccfe"
+    },
+    {
+      "url": "https://www.chamirey.com/fr/vin/4/mercurey-rouge-premier-cru-clos-des-ruelles-monopole/2023",
+      "final_url": "https://www.chamirey.com/fr/vin/4/mercurey-rouge-premier-cru-clos-des-ruelles-monopole/2023",
+      "status": 200,
+      "sha256": "91a0ffeeda25fed80b9e36eb4954b652045a3a1d6a9e0078bba4a0c57fbea8ea"
+    },
+    {
+      "url": "https://www.chamirey.com/fr/vin/6/mercurey-rouge-premier-cru-les-cinq/2022",
+      "final_url": "https://www.chamirey.com/fr/vin/6/mercurey-rouge-premier-cru-les-cinq/2022",
+      "status": 200,
+      "sha256": "d5c67e3733d94bea4b2538d436e89e8fcee52b310ca6aa1412fd27134138b8b9"
+    },
+    {
+      "url": "https://www.chamirey.com/fr/vins/nos-vins",
+      "final_url": "https://www.chamirey.com/fr/vins/nos-vins",
+      "status": 200,
+      "sha256": "fa6bed4a1ebeac1d63fe5b1634a2f998efd79bb8e1de4a7506eebff499038280"
+    },
+    {
+      "url": "https://www.chassagne-montrachet.com/producteurs/domaine-coffinet-duvernay/",
+      "final_url": "https://www.chassagne-montrachet.com/producteurs/domaine-coffinet-duvernay/",
+      "status": 200,
+      "sha256": "f30b3d280d32fee584913b98dd03a200cf4b30d4d525aeb4980b94cf7abc1dc0"
+    },
+    {
+      "url": "https://www.de-villaine.com/fr/les-vins/13/saint-aubin-1er-cru-les-perrieres",
+      "final_url": "https://www.de-villaine.com/fr/les-vins/13/saint-aubin-1er-cru-les-perrieres",
+      "status": 200,
+      "sha256": "5271f521ff69d18c7c8a19c413ac022744f0fed5a995a152ff4a6f2b41e0182a"
+    },
+    {
+      "url": "https://www.domaine-chanson.com/",
+      "final_url": "https://www.domaine-chanson.com/",
+      "status": 200,
+      "sha256": "ce05cc312ca6e8c73b8bc015de1e5b0cd6338b7d39473d7c3d89ac485acbc279"
+    },
+    {
+      "url": "https://www.domainecharton.com/nos-vins-mercurey/",
+      "final_url": "https://www.domainecharton.com/nos-vins-mercurey/",
+      "status": 200,
+      "sha256": "479288ec6bead75f0b636dda714562b2b07117164ddd932c3ddd991555e9d9a2"
+    },
+    {
+      "url": "https://www.domainecharton.com/nous-contacter/",
+      "final_url": "https://www.domainecharton.com/nous-contacter/",
+      "status": 200,
+      "sha256": "1fb4947fda3c1a8ea9efcca598f101e58c9f1e3e8fb602ed0c50fe8e651777cc"
+    },
+    {
+      "url": "https://www.domainelaurentmouton.com/nos-vins/",
+      "final_url": "https://www.domainelaurentmouton.com/nos-vins/",
+      "status": 200,
+      "sha256": "5be8ec6e8c61d9f31cf42d1d4ea20c01f341d9f44aaf921870a9cc206d4b845f"
+    },
+    {
+      "url": "https://www.domainelorenzon.com/",
+      "final_url": "https://www.domainelorenzon.com/",
+      "status": 200,
+      "sha256": "733505a5070c6ea74fe67357e84736059750d0c737f618e3ac68210d82a72f74"
+    },
+    {
+      "url": "https://www.fery-vin.fr/",
+      "final_url": "https://www.fery-vin.fr/",
+      "status": 200,
+      "sha256": "56d4fc777082f7b39a705ff43f3a78fec5769e390aeeff0f1722218a96cf2210"
+    },
+    {
+      "url": "https://www.feuillat-juillot.com/boutique/",
+      "final_url": "https://www.feuillat-juillot.com/boutique/",
+      "status": 200,
+      "sha256": "8332164fc8816ac7bffdcd54f8454ee24ff6469afff0b4c7172d2835c4b8461a"
+    },
+    {
+      "url": "https://www.feuillat-juillot.com/vins/",
+      "final_url": "https://www.feuillat-juillot.com/vins/",
+      "status": 200,
+      "sha256": "b6f9a3a2fb83b182206ba6744f699cf68ec83323a8fa5b1eaedc4de17eead5e6"
+    },
+    {
+      "url": "https://www.gouges.com/",
+      "final_url": "https://www.gouges.com/",
+      "status": 200,
+      "sha256": "3dcbbc38043d55a0cd27efa5bfa57168b5367a9ac8be9545539c96df1238430a"
+    },
+    {
+      "url": "https://www.jacqueson-vins.fr/",
+      "final_url": "https://www.jacqueson-vins.fr/",
+      "status": 200,
+      "sha256": "8f1b92c0a2ae03e2c8172e581461ec7330222cbb855b68334d457a972c2266b5"
+    },
+    {
+      "url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+      "final_url": "https://www.jeanpaulbenoit-droin.fr/fr/vins",
+      "status": 200,
+      "sha256": "075fc596c767e0b055d9a4aaee8e6f1f1b5ce6edc5d92414e988076185fec0c7"
+    },
+    {
+      "url": "https://www.lacroixmontjoie.com/",
+      "final_url": "https://www.lacroixmontjoie.com/",
+      "status": 200,
+      "sha256": "fec20365f035ab0c1518d305c487c5a228eedbbbe7be1606c34bb7a1201915cc"
+    },
+    {
+      "url": "https://www.louis-lequin.com/",
+      "final_url": "https://www.louis-lequin.com/",
+      "status": 200,
+      "sha256": "638fb1620731bb9c81ff7ee9a7eb9016e0f1c2c86848ccc37a5cd2c8245024b4"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/102/puligny-montrachet-1er-cru-les-referts/2024",
+      "final_url": "https://www.louislatour.com/en/wines/102/puligny-montrachet-1er-cru-les-referts/2024",
+      "status": 200,
+      "sha256": "df8c41091e77d3d7e9d95598c723620b797e8ab1c0c3a64d66abbb476b1edacc"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/105/puligny-montrachet-1er-cru-la-garenne/2023",
+      "final_url": "https://www.louislatour.com/en/wines/105/puligny-montrachet-1er-cru-la-garenne/2023",
+      "status": 200,
+      "sha256": "5b646dc22a07017722a0b61299a08217deb42e6d869944ad921bbaa9f131f1c1"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/12/aloxe-corton-1er-cru-les-chaillots/2024",
+      "final_url": "https://www.louislatour.com/en/wines/12/aloxe-corton-1er-cru-les-chaillots/2024",
+      "status": 200,
+      "sha256": "05ab8ced451a3b1627f90f95235bd90c2c0e9116b8a0679da9305621ab096dfc"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/121/vosne-romanee-1er-cru/2014",
+      "final_url": "https://www.louislatour.com/en/wines/121/vosne-romanee-1er-cru/2014",
+      "status": 200,
+      "sha256": "eebaf0fe56c7f0b5efc89b6620ef4bc7213b83299d04900b085bb34d68b736c2"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/122/vosne-romanee-1er-cru-les-beaux-monts/2024",
+      "final_url": "https://www.louislatour.com/en/wines/122/vosne-romanee-1er-cru-les-beaux-monts/2024",
+      "status": 200,
+      "sha256": "b6d8c9f1952a2a9d5c77c25d76561a3b12658ddddaa14447fbbbde1b5926a8d1"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/123/vosne-romanee-1er-cru-les-suchots/2024",
+      "final_url": "https://www.louislatour.com/en/wines/123/vosne-romanee-1er-cru-les-suchots/2024",
+      "status": 200,
+      "sha256": "a1b1a4b3f188ba0069f80d87e734ff120fcc5ac434ec859484ee2800c6aaf1cf"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/127/santenay-1er-cru-rouge/2016",
+      "final_url": "https://www.louislatour.com/en/wines/127/santenay-1er-cru-rouge/2016",
+      "status": 200,
+      "sha256": "bc2c61365ceae90a475b7ea732450db01fc9af7c2e656de030db122b3c40e905"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/132/puligny-montrachet-1er-cru/2015",
+      "final_url": "https://www.louislatour.com/en/wines/132/puligny-montrachet-1er-cru/2015",
+      "status": 200,
+      "sha256": "ebbda29efa0aebd421972feb99bce3c6849ef2ccbe2414c0a38174acf5b31334"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/136/monthelie-1er-cru-clos-des-toisieres-rouge/2024",
+      "final_url": "https://www.louislatour.com/en/wines/136/monthelie-1er-cru-clos-des-toisieres-rouge/2024",
+      "status": 200,
+      "sha256": "6a97d2d4f058ecb89ffd59d370edfe5c160872d8b985f3aac3a451ee03d76d13"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/138/chassagne-montrachet-1er-cru-cailleret/2024",
+      "final_url": "https://www.louislatour.com/en/wines/138/chassagne-montrachet-1er-cru-cailleret/2024",
+      "status": 200,
+      "sha256": "e74defcf39a2293ff27c9774bc1ba3a752a3b5a4788e184d4044de48816c54e5"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/140/beaune-1er-cru-blanc/2021",
+      "final_url": "https://www.louislatour.com/en/wines/140/beaune-1er-cru-blanc/2021",
+      "status": 200,
+      "sha256": "4f144ef561f1a3a9c442c791452bcc54ab5045dce4eba0129b9362e3e70b6a09"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/142/puligny-montrachet-1er-cru-sous-le-puits/2024",
+      "final_url": "https://www.louislatour.com/en/wines/142/puligny-montrachet-1er-cru-sous-le-puits/2024",
+      "status": 200,
+      "sha256": "da221780dc2a7216262c78c2d19808e5da0fa27a02f4e67b1a22c207c4d3aa3d"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/147/beaune-1er-cru-aux-cras/2024",
+      "final_url": "https://www.louislatour.com/en/wines/147/beaune-1er-cru-aux-cras/2024",
+      "status": 200,
+      "sha256": "bdd8800c3e44f41b16701cb603493c3654ad51a85033749e44e5aaa5023e4939"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/148/santenay-1er-cru-la-comme/2024",
+      "final_url": "https://www.louislatour.com/en/wines/148/santenay-1er-cru-la-comme/2024",
+      "status": 200,
+      "sha256": "0806e43a3655f402a91c4947df28e6a58d5a60d62d83f026409147439edf98bc"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/151/volnay-1er-cru-en-chevret/2024",
+      "final_url": "https://www.louislatour.com/en/wines/151/volnay-1er-cru-en-chevret/2024",
+      "status": 200,
+      "sha256": "aca2a6f601f5f6261a5981e9fa6dfa315349383b34525ca2e2a0a7c6e3a14759"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/155/chassagne-montrachet-1er-cru-morgeot-rouge/2024",
+      "final_url": "https://www.louislatour.com/en/wines/155/chassagne-montrachet-1er-cru-morgeot-rouge/2024",
+      "status": 200,
+      "sha256": "24785b190463c8a4dc015a4de1174369abd24a1a583b248860d9392fd68d004f"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/156/nuits-saint-georges-1er-cru-les-crots/2017",
+      "final_url": "https://www.louislatour.com/en/wines/156/nuits-saint-georges-1er-cru-les-crots/2017",
+      "status": 200,
+      "sha256": "d91a1c01fa67f052a253c36d19090fd6811526ea6c5cb544fb3e4cc06f218af7"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/157/chambolle-musigny-1er-cru-les-charmes/2024",
+      "final_url": "https://www.louislatour.com/en/wines/157/chambolle-musigny-1er-cru-les-charmes/2024",
+      "status": 200,
+      "sha256": "cc9333612b9683778573bbdd8f0253c4e00aa730be65344269b2fab56ab2148e"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/163/volnay-1er-cru-les-mitans/2023",
+      "final_url": "https://www.louislatour.com/en/wines/163/volnay-1er-cru-les-mitans/2023",
+      "status": 200,
+      "sha256": "ae13b4a36d8178f0c8618f0cbda469fbc0eac5bebd515e46728b416dbbabf181"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/169/chambolle-musigny-1er-cru/2016",
+      "final_url": "https://www.louislatour.com/en/wines/169/chambolle-musigny-1er-cru/2016",
+      "status": 200,
+      "sha256": "9a7bdeec099419b51136e0e7f29551f3fdb87424f145cfc1e082e97d1edafe28"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/171/beaune-1er-cru-perrieres/2025",
+      "final_url": "https://www.louislatour.com/en/wines/171/beaune-1er-cru-perrieres/2025",
+      "status": 200,
+      "sha256": "61e830265a9e8f32fe7ce57bae9b6c4608875fa0f4ee5b714f6a4a56a8ef6eb3"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/172/monthelie-1er-cru-clos-des-toisieres-blanc/2024",
+      "final_url": "https://www.louislatour.com/en/wines/172/monthelie-1er-cru-clos-des-toisieres-blanc/2024",
+      "status": 200,
+      "sha256": "f5b96ff53626e33c7ee87276aedb6076c25932fcb605d6316730028d3b7679fa"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/175/vosne-romanee-1er-cru-les-chaumes/2024",
+      "final_url": "https://www.louislatour.com/en/wines/175/vosne-romanee-1er-cru-les-chaumes/2024",
+      "status": 200,
+      "sha256": "9aa3a228103f973d3dcbe504f22d74d94c1f1bfb72ce4c31dcf277859ce85e04"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/183/nuits-saint-georges-1er-cru-les-damodes/2017",
+      "final_url": "https://www.louislatour.com/en/wines/183/nuits-saint-georges-1er-cru-les-damodes/2017",
+      "status": 200,
+      "sha256": "4b4a22d2115052eda4d1bd18860c4cdd6924609b4137f6798e9107a113fa3839"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/184/chambolle-musigny-1er-cru-les-chatelots/2024",
+      "final_url": "https://www.louislatour.com/en/wines/184/chambolle-musigny-1er-cru-les-chatelots/2024",
+      "status": 200,
+      "sha256": "c514e8b1dab2e2293c03a70f53d8c734a7498983f348325d94fac041d239a422"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/185/beaune-1er-cru-greves-blanc/2024",
+      "final_url": "https://www.louislatour.com/en/wines/185/beaune-1er-cru-greves-blanc/2024",
+      "status": 200,
+      "sha256": "ba7c1b70d595bf064439fc7d765f0e347b3662f47e79dfe2e01cedd8b864d002"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/189/chassagne-montrachet-1er-cru-la-grande-montagne/2024",
+      "final_url": "https://www.louislatour.com/en/wines/189/chassagne-montrachet-1er-cru-la-grande-montagne/2024",
+      "status": 200,
+      "sha256": "a94505e12068621c7f6e873808ce3f804727b9bb16b7cabdf549cf6672858f22"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/191/chassagne-montrachet-1er-cru-la-maltroie/2019",
+      "final_url": "https://www.louislatour.com/en/wines/191/chassagne-montrachet-1er-cru-la-maltroie/2019",
+      "status": 200,
+      "sha256": "db47b01a23c484e1e10f215e37581b7d44af3ea542640eb38f6ee83c9f510cd5"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/192/pommard-1er-cru-les-arvelets/2023",
+      "final_url": "https://www.louislatour.com/en/wines/192/pommard-1er-cru-les-arvelets/2023",
+      "status": 200,
+      "sha256": "36812910c5993162e4bf8b82cbcbf394c144edd53a56f662d5e1e5c8ac3c9e2c"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/195/vosne-romanee-1er-cru-les-petits-monts/2021",
+      "final_url": "https://www.louislatour.com/en/wines/195/vosne-romanee-1er-cru-les-petits-monts/2021",
+      "status": 200,
+      "sha256": "e816bff52dd72e62b627eebc18ab7ab0ae3994165a8895339e5aecc45249e3b2"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/198/beaune-1er-cru-clos-du-roi/2025",
+      "final_url": "https://www.louislatour.com/en/wines/198/beaune-1er-cru-clos-du-roi/2025",
+      "status": 200,
+      "sha256": "0d90a21181678cad731b0349a7b01b0edbcbd40f5fe0730e2b68f16d9e7900a1"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/20/beaune-1er-cru-domaine-latour/2023",
+      "final_url": "https://www.louislatour.com/en/wines/20/beaune-1er-cru-domaine-latour/2023",
+      "status": 200,
+      "sha256": "f5a6515bc101cb36afa3dacd5a12346ae74e71c42fc041a7dd3531acf931b514"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/203/pernand-vergelesses-1er-cru-en-caradeux/2023",
+      "final_url": "https://www.louislatour.com/en/wines/203/pernand-vergelesses-1er-cru-en-caradeux/2023",
+      "status": 200,
+      "sha256": "40f155b7cb2c8485cd2f0d98dfbee2301ba4c5844673b481c6f56dcb52b20b2f"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/207/aloxe-corton-1er-cru-domaine-latour/2025",
+      "final_url": "https://www.louislatour.com/en/wines/207/aloxe-corton-1er-cru-domaine-latour/2025",
+      "status": 200,
+      "sha256": "670c5052d189a5af59e6aea087fd88eead9a79a939da92d0c421c158faaa6453"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/218/puligny-montrachet-1er-cru-les-chalumeaux/2024",
+      "final_url": "https://www.louislatour.com/en/wines/218/puligny-montrachet-1er-cru-les-chalumeaux/2024",
+      "status": 200,
+      "sha256": "285c6278e1b12fef400b42ba16ddaf6fc405cddba2fd39c1e1864c4ec45af529"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/22/beaune-1er-cru-vignes-franches/2025",
+      "final_url": "https://www.louislatour.com/en/wines/22/beaune-1er-cru-vignes-franches/2025",
+      "status": 200,
+      "sha256": "c1ac82ce73e2a46adb623dc4b0221a9714f563ee632e0cad578959a11a742f6e"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/233/saint-aubin-1er-cru/2024",
+      "final_url": "https://www.louislatour.com/en/wines/233/saint-aubin-1er-cru/2024",
+      "status": 200,
+      "sha256": "d018414ea1be91aafb20a2f8e3ff264f47cbd5c230ee3b82356cac4d60406cb1"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/246/savigny-les-beaune-1er-cru-aux-guettes/2017",
+      "final_url": "https://www.louislatour.com/en/wines/246/savigny-les-beaune-1er-cru-aux-guettes/2017",
+      "status": 200,
+      "sha256": "ee8c7971ee59cf5a31a2c41c59a5cb8bf254d2b1e1cbc91e69fa59e512ac87d0"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/258/montagny-1er-cru/2018",
+      "final_url": "https://www.louislatour.com/en/wines/258/montagny-1er-cru/2018",
+      "status": 200,
+      "sha256": "dac0898cee47a2bc4bf486d8c02d1904ca2620d88bf425586e9e2fc0ef6542f7"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/264/savigny-les-beaune-1er-cru-les-marconnets/2019",
+      "final_url": "https://www.louislatour.com/en/wines/264/savigny-les-beaune-1er-cru-les-marconnets/2019",
+      "status": 200,
+      "sha256": "ad7b2caa4ded9615717942d36eb6e2d5f7785848edde6dc1f0f2df56391f4a32"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/313/chassagne-montrachet-1er-cru-clos-saint-jean/2023",
+      "final_url": "https://www.louislatour.com/en/wines/313/chassagne-montrachet-1er-cru-clos-saint-jean/2023",
+      "status": 200,
+      "sha256": "09eb6297f1bc520af4eb3cbd55e3aa89c6860f357e684466ce1a148983fc4a7f"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/316/blagny-1er-cru-sous-le-dos-d-ane/2024",
+      "final_url": "https://www.louislatour.com/en/wines/316/blagny-1er-cru-sous-le-dos-d-ane/2024",
+      "status": 200,
+      "sha256": "f85a63722f9169c677742ab0b4ba12211ec2bd5b217ab8c4bc88312908335440"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/327/pouilly-fuisse-1er-cru/2023",
+      "final_url": "https://www.louislatour.com/en/wines/327/pouilly-fuisse-1er-cru/2023",
+      "status": 200,
+      "sha256": "a7a1a54c90d1c4ad3faa887016f9bb4b015c9e6faf7fc1918757db123dd87ece"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/33/chablis-1er-cru-fourchaume/2023",
+      "final_url": "https://www.louislatour.com/en/wines/33/chablis-1er-cru-fourchaume/2023",
+      "status": 200,
+      "sha256": "6adb17123d3ca47eda7fd5388fd55c3345b5848dd0d3d24fae2e3dadf226e198"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/34/chablis-1er-cru-montmains/2023",
+      "final_url": "https://www.louislatour.com/en/wines/34/chablis-1er-cru-montmains/2023",
+      "status": 200,
+      "sha256": "ee49a28d3de1aa6b8802acf50193b493ab7e4c72df3a2567a356a7f20edc8334"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/35/chablis-1er-cru/2024",
+      "final_url": "https://www.louislatour.com/en/wines/35/chablis-1er-cru/2024",
+      "status": 200,
+      "sha256": "0858738f70d3bab08479808a14db1327545d39cbbf0dc58a7ad617c7c52e038a"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/359/beaune-1er-cru-clos-des-mouches/2025",
+      "final_url": "https://www.louislatour.com/en/wines/359/beaune-1er-cru-clos-des-mouches/2025",
+      "status": 200,
+      "sha256": "0600e780258298dae9fcc2867df08a06ed4d1a77679801e55e77be0e737ef193"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/46/chassagne-montrachet-1er-cru-blanc/2023",
+      "final_url": "https://www.louislatour.com/en/wines/46/chassagne-montrachet-1er-cru-blanc/2023",
+      "status": 200,
+      "sha256": "56489bbda1bb30419f51565a4320a9db88e0c441cdd1b76930f2a95edcf99694"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/48/chassagne-montrachet-1er-cru-les-chenevottes/2022",
+      "final_url": "https://www.louislatour.com/en/wines/48/chassagne-montrachet-1er-cru-les-chenevottes/2022",
+      "status": 200,
+      "sha256": "1330ff4100fcba4ddfb43d19762b0dc505fbb94adf6a70ef63813e5dd3c1b874"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/49/chassagne-montrachet-1er-cru-morgeot-blanc/2024",
+      "final_url": "https://www.louislatour.com/en/wines/49/chassagne-montrachet-1er-cru-morgeot-blanc/2024",
+      "status": 200,
+      "sha256": "6eaf85535bc6d4ae226c81f9142b526c614e829ce1cbc0b7c8645f206bcb72d4"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/72/meursault-1er-cru-chateau-de-blagny/2024",
+      "final_url": "https://www.louislatour.com/en/wines/72/meursault-1er-cru-chateau-de-blagny/2024",
+      "status": 200,
+      "sha256": "176c18fda234040df8e8a5e85b92ff244d267487d08d464af9edbfa866654ca3"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/74/meursault-1er-cru-charmes/2023",
+      "final_url": "https://www.louislatour.com/en/wines/74/meursault-1er-cru-charmes/2023",
+      "status": 200,
+      "sha256": "a5a4603a3778a0c430ac5457fd853a15377555f480ecb8c0c302a32944240562"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/75/meursault-1er-cru-genevrieres/2024",
+      "final_url": "https://www.louislatour.com/en/wines/75/meursault-1er-cru-genevrieres/2024",
+      "status": 200,
+      "sha256": "111a142abcea7d54534ea212d4479e36c30b7b801080e156bc4f30189dc204bd"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/76/meursault-1er-cru-goutte-d-or/2024",
+      "final_url": "https://www.louislatour.com/en/wines/76/meursault-1er-cru-goutte-d-or/2024",
+      "status": 200,
+      "sha256": "b4c8a2913233ac5bda5dec7166dcb23b4b5fb41ee25f0e13c8adc9a72f6b1496"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/77/meursault-1er-cru-perrieres/2023",
+      "final_url": "https://www.louislatour.com/en/wines/77/meursault-1er-cru-perrieres/2023",
+      "status": 200,
+      "sha256": "6c4359d66bd427469d67ab01cbad520561d87d49f7ce34987d77e37d70b87dce"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/78/meursault-1er-cru-poruzots/2024",
+      "final_url": "https://www.louislatour.com/en/wines/78/meursault-1er-cru-poruzots/2024",
+      "status": 200,
+      "sha256": "a5b38e50ed04d9a881807de3f76e2517675e2f882bc6f4fa9de2bb79957e483b"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/80/montagny-1er-cru-la-grande-roche/2024",
+      "final_url": "https://www.louislatour.com/en/wines/80/montagny-1er-cru-la-grande-roche/2024",
+      "status": 200,
+      "sha256": "86becb35d4b1c9fdf4fe5399a5487c11a187a430a8cd46f38491233dd1a68f85"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/92/pernand-vergelesses-1er-cru-ile-des-vergelesses/2025",
+      "final_url": "https://www.louislatour.com/en/wines/92/pernand-vergelesses-1er-cru-ile-des-vergelesses/2025",
+      "status": 200,
+      "sha256": "68726cf7b44a271d15d3f4570de786c90489de3218f1e1b8b95c97ffabf84987"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/95/pommard-1er-cru-epenots/2024",
+      "final_url": "https://www.louislatour.com/en/wines/95/pommard-1er-cru-epenots/2024",
+      "status": 200,
+      "sha256": "bd89136f133c2c9528fcc270ca34e0e347eb83ff1ec37d0f0f4afc8775e6e3ef"
+    },
+    {
+      "url": "https://www.louislatour.com/en/wines/96/pommard-1er-cru/2023",
+      "final_url": "https://www.louislatour.com/en/wines/96/pommard-1er-cru/2023",
+      "status": 200,
+      "sha256": "88ff953087627f829cdb5a80d2dfe6e76018bd49cc558ea7ec6241f54834f6fb"
+    },
+    {
+      "url": "https://www.louismicheletfils.com/",
+      "final_url": "https://www.louismicheletfils.com/",
+      "status": 200,
+      "sha256": "c3eae45244e245e65f1ad26126307ce041c3f752a93c079f360634404d1d73bd"
+    },
+    {
+      "url": "https://www.millebuis.fr/les-pepites/",
+      "final_url": "https://www.millebuis.fr/les-pepites/",
+      "status": 200,
+      "sha256": "09a93569892117730b6c88632b5c79ae8fbcf153be18c180ca4af523a9f831ef"
+    },
+    {
+      "url": "https://www.millebuis.fr/vins/la-gamme/",
+      "final_url": "https://www.millebuis.fr/vins/la-gamme/",
+      "status": 200,
+      "sha256": "6ceb7225913d885f8fc1bb561f533317e04273498bb21b9aaf465cba603aa130"
+    },
+    {
+      "url": "https://www.vinsberthenet.com/nos-vins-blancs/",
+      "final_url": "https://www.vinsberthenet.com/nos-vins-blancs/",
+      "status": 200,
+      "sha256": "efa6f102e9621315b5055ff1772882bd85e4b2a0f6ba1688202b7cef03103817"
+    }
+  ],
+  "validation": {
+    "web_build": "passed (TypeScript + Vite)",
+    "unit_tests": "9 passed: burgundy-enrichment.test.ts and locale.test.ts",
+    "local_server": "127.0.0.1:8097; current web/dist, current content, separate rebuilt Burgundy data, other assets symlinked from original build",
+    "api": "106 added wines and reverse climat links; 4 monopole declarations with unknown owner counts; 13 etymologies passed",
+    "browser": {
+      "results": [
+        {
+          "lang": "ko",
+          "mobile": false,
+          "producerWines": 8,
+          "story": true,
+          "reload": true
+        },
+        {
+          "lang": "ko",
+          "mobile": true,
+          "producerWines": 8,
+          "story": true,
+          "reload": true
+        },
+        {
+          "lang": "en",
+          "mobile": false,
+          "producerWines": 8,
+          "story": true,
+          "reload": true
+        },
+        {
+          "lang": "en",
+          "mobile": true,
+          "producerWines": 8,
+          "story": true,
+          "reload": true
+        },
+        {
+          "lang": "ja",
+          "mobile": false,
+          "producerWines": 8,
+          "story": true,
+          "reload": true
+        },
+        {
+          "lang": "ja",
+          "mobile": true,
+          "producerWines": 8,
+          "story": true,
+          "reload": true
+        }
+      ],
+      "errors": []
+    },
+    "screenshots": "Local temporary artifacts: .tmp/shots/burgundy-enrichment/",
+    "git_diff_check": "passed",
+    "production_deployed": false,
+    "go_full_suite": "Incomplete: stopped after 394.646 seconds of repeated whole-dataset loads. TestChablisPremierCru failed against the unchanged old .data/build: Butteaux resolved to Montmains because its named geometry is absent. That test does not load edited content. The same test passed against the separately rebuilt current pipeline data. Full suite is not reported as passing.",
+    "go_focused": {
+      "status": "passed",
+      "tests": [
+        "TestContentAPI",
+        "TestContentLabelAndSearch",
+        "TestChablisPremierCru",
+        "TestCortonRepresentativeWines",
+        "TestOwnerEnrichmentPreservesUnknowns"
+      ],
+      "elapsed_seconds": 144.903,
+      "data": "Separate rebuilt index selected by temporary Go overlay of test buildDir only; repository test source and original .data/build unchanged."
+    }
+  }
+}

@@ -8,8 +8,9 @@ await mkdir(shots, { recursive: true });
 const browser = await launch();
 try {
   for (const mobile of [false, true]) {
-    for (const lang of ["ko", "en"]) {
+    for (const lang of ["ko", "en", "ja"]) {
       const page = await browser.newPage({ viewport: mobile ? { width: 390, height: 844 } : { width: 1360, height: 900 } });
+      await page.route(/google-analytics\.com|googletagmanager\.com|analytics\.google\.com/, route => route.abort());
       const versionResponse = await page.request.get(base + "/api/version");
       assert.equal(versionResponse.status(), 200);
       assert.match(versionResponse.headers()["cache-control"], /no-store/);
@@ -19,7 +20,7 @@ try {
       assert.equal(typeof version.data_version, "string");
       const errors = [];
       page.on("pageerror", e => errors.push(String(e)));
-      const label = lang === "ko" ? "업데이트 내역" : "Release notes";
+      const label = { ko: "업데이트 내역", en: "Release notes", ja: "リリースノート" }[lang];
       await page.goto(base + "/?lang=" + lang);
       await page.locator(".help-btn").click();
       await page.getByRole("menuitem", { name: label }).click();
@@ -27,13 +28,13 @@ try {
       await page.locator('.site-foot a[href="/api/version"]').waitFor();
       assert.equal(await page.locator('.site-foot a[href="/api/version"] code').textContent(), version.commit.slice(0, 12));
       assert.equal(await page.locator("h1").textContent(), label);
-      assert.equal(await page.locator("article time").first().getAttribute("datetime"), "2026-10-27");
-      assert.equal(await page.locator(".release-note").count(), 7);
+      assert.equal(await page.locator("article time").first().getAttribute("datetime"), "2026-11-07");
+      assert.equal(await page.locator(".release-note").count(), 8);
       assert.equal(await page.locator(".release-note").first().locator("li").count(), 4);
       assert.equal(await page.locator('.page-top [aria-current="page"]').textContent(), label);
       assert.equal(await page.locator('.site-foot a[href="/releases"]').textContent(), label);
       assert.doesNotMatch(await page.locator(".release-note").first().innerText(), /배포 전|not yet deployed/);
-      if (lang === "en") assert.doesNotMatch(await page.locator("main").innerText(), /[가-힣]/);
+      if (lang !== "ko") assert.doesNotMatch(await page.locator("main").innerText(), /[가-힣]/);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await page.reload();
       await page.locator(".release-note").first().waitFor();
@@ -46,5 +47,5 @@ try {
       await page.close();
     }
   }
-  console.log("PASS: release notes menu, footer, content, reload, map return, KO/EN, desktop/mobile");
+  console.log("PASS: release notes menu, footer, content, reload, map return, KO/EN/JA, desktop/mobile");
 } finally { await browser.close(); }

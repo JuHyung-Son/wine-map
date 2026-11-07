@@ -144,7 +144,7 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 ```
 
 - 인프라: `deploy/terraform` (AWS 프로필 `sonju0427`, state는 로컬). `github_repo`를 정하면 GitHub OIDC 배포 역할이 생긴다. 도메인 `winegis.com`(Route 53 등록, 호스팅 영역은 등록 시 생성된 것을 읽기만 함): ACM 인증서(us-east-1, DNS 검증), apex·www의 A/AAAA 별칭, www는 CloudFront Function으로 apex에 301.
-- 코드 배포: `deploy/release.sh`(커밋된 HEAD를 빌드해 S3에 올리고 SSM으로 `winemap-deploy <sha>`, 커밋 전에는 `ALLOW_UNCOMMITTED=1`로 묶음 내용 해시를 릴리스 이름으로 씀). 서버는 링크를 바꾸고 `/api/climats` 헬스 체크가 실패하면 직전 릴리스로 되돌린다. main push 때 `.github/workflows/deploy.yml`이 같은 스크립트를 실행한다(저장소 변수 `WINEMAP_BUCKET`·`WINEMAP_INSTANCE`·`WINEMAP_DISTRIBUTION`·`AWS_DEPLOY_ROLE`).
+- 코드 배포: `deploy/release.sh`는 별도 배포 승인을 받은 깨끗한 `master`에서만 실행한다. 현재 커밋의 서버·웹·content를 빌드해 S3에 올리고 SSM으로 전환하며, 헬스 체크 실패 시 직전 릴리스로 복구한다. 미커밋 우회 배포는 지원하지 않는다. `.github/workflows/deploy.yml`의 `main` 자동 배포 설정은 현재 정책과 불일치하므로 정상 배포 경로로 사용하지 않는다.
 - 방문 통계: Google Analytics 4. `web/.env.production`에 `VITE_GA_ID=G-...`(측정 ID, 공개값)를 넣고 빌드하면 켜진다. 운영 호스트(`winegis.com`)의 프로덕션 빌드에서만 동작하고, 로컬·브라우저 스크립트에서는 아무것도 보내지 않는다(`web/src/analytics.ts`). 이벤트: `search`, `select_climat`, `select_feature`, `region_change`, `layer_toggle`, `analysis_layer`, `terrain_3d`, `profile_draw`, `story_open`, `guide_close`, `contact_sent`, `exception`(화면 오류, 페이지당 최대 10건).
 - 데이터 배포: 파이프라인을 돌린 뒤 `AWS_PROFILE=sonju0427 deploy/upload-data.sh [버전]`. 현재와 직전 데이터만 서버에 남긴다. 첫 배포는 데이터 -> 코드 순서다(데이터가 없으면 서버가 뜨지 않는다).
 - 두 스크립트 모두 `WINEMAP_BUCKET`, `WINEMAP_INSTANCE`, `WINEMAP_DISTRIBUTION`(terraform output)이 필요하고, 배포가 끝나면 CloudFront 캐시 전체(`/*`)를 무효화한다.
@@ -526,3 +526,19 @@ done
 - `GET /api/locale`는 CloudFront의 `CloudFront-Viewer-Country`만 반환한다. `private, no-store`이며 국가/IP를 저장하지 않는다. 전용 CloudFront behavior는 캐시를 끄고 국가 헤더만 origin에 전달한다. 지도·타일 캐시 정책은 그대로다. 위치 권한이나 외부 IP 조회 서비스는 사용하지 않는다.
 - 운영에서는 코드 배포와 `deploy/terraform/cloudfront.tf`의 전용 behavior/origin request policy 반영이 모두 필요하다. Terraform plan 확인·별도 운영 변경 승인을 거쳐야 하며, 로컬 구현만으로 실제 접속 국가 판별이 배포된 것은 아니다. 헤더 없는 로컬 접속은 영어다.
 - 국가 판별/재방문/일본어 회귀: `CHROME=… node web/scripts/language-country.mjs http://127.0.0.1:8090`. 국가 값은 브라우저 검사에서 주입하며 실제 CloudFront IP 판별 검증과 구분한다.
+
+### 부르고뉴 콘텐츠 보강 (2026-11-06, 로컬)
+
+- 생산자 8곳·와인 106개, 공식 주소를 BAN으로 지오코딩한 좌표 20곳, 지명 이야기 13건, 모노폴 선언 4건을 추가하고 기존 Droin 와인 10개의 밭 연결을 구체화했다. 새 이야기·한계 문구는 한국어·영어·일본어로 제공한다.
+- 부르고뉴 등록 생산자 134곳·와인 1,771개. 좌표 없는 생산자는 102곳이다. 같은 기존 로컬 인덱스의 프리미에 크뤼 명칭 645개 중 와인의 직접 참조가 없는 항목은 406개에서 368개로 감소했다. 별칭·상위 AOC 확장 연결을 포함한 화면 집계나 전체 산지의 완성도를 뜻하지 않는다.
+- 출처와 보류 사유는 `docs/burgundy-enrichment-2026-11-06.json`. BAN 좌표는 공식 주소의 지오코딩 결과이며 실측 출입구·밭 좌표가 아니다. 빈티지 자료는 현재 판매를 보장하지 않으며 모노폴 선언은 등기 소유자 수·소유 경계를 확인한 것이 아니다.
+- 샤블리 파이프라인을 별도 출력 경로에서 재검증했다. 현재 코드로 37개 명칭(INAO 10·추정 27)을 생성하며 3개는 근거 부족으로 제외한다. 기존 `.data/build`와 운영 데이터는 바꾸지 않았다. 투어·마을 카드는 이번에 변경하지 않았다.
+- 회귀 검사: `cd web && npx vitest run src/burgundy-enrichment.test.ts src/locale.test.ts`; 최신 웹 빌드와 콘텐츠를 제공하는 로컬 서버에서 `CHROME=… node web/scripts/burgundy-enrichment.mjs http://127.0.0.1:8097`.
+
+### 부르고뉴 공식 생산자 명부 전수 대조 (2026-11-07, 로컬)
+
+- BIVB 공개 생산자·네고시앙·협동조합 목록과 Bourgogne Maps를 합친 **고유 출처 ID 1,344건**을 대조했다. 상세 1,343건을 읽었으며 1건은 일반 목록으로 리다이렉트되어 공식 목록에 명시된 이름·마을만 등록했다. 법적 사업자 명부나 부르고뉴의 모든 실재 생산자를 망라한 조사라는 뜻은 아니다.
+- 기존 생산자 63곳을 재사용하고 동일 생산자의 중복·판매장 항목 20건을 통합하여 **1,140곳 추가, 총 1,274곳**이다. 이번 명부에 없는 기존 71곳도 삭제하지 않았다. 신규 좌표 1,138곳은 공식 명부의 대표 위치이며 출입구·밭·소유 경계를 보장하지 않는다.
+- 제외 121건: 부르고뉴 소속 미확인 타 산지 항목 98, 별도 생산자가 아닌 판매·관광 시설 21, 테스트 데이터 1, 기본 정체성 정보 부족 1. 항목별 결정·출처 URL·원문 해시·중복 연결은 `docs/burgundy-directory-2026-11-07.json`에 남겼다. 주소가 다른 사업장이나 같은 그룹의 사이트를 쓴다는 이유만으로 별도 도멘을 합치지 않았다.
+- 새 항목은 명부 기본 정보이며 **와인 목록은 비워 두었다**. 기존 와인 1,771개·좌표·이름은 보존하고, 기존 생산자에는 대조한 명부 출처와 확인한 검색 별칭만 추가했다. 명부의 AOC 목록으로 개별 와인이나 소유 관계를 만들어 넣지 않았다. 카탈로그 미등록 안내는 한·영·일로 제공한다.
+- 오프라인 재적용: `python3 scripts/import_burgundy_directory.py`(미리보기), 검토 후 `--apply`. 재실행해도 생산자를 중복 추가하지 않는다. 검사: `python3 -m unittest discover -s scripts -p test_import_burgundy_directory.py -v`, 로컬 서버에서 `CHROME=… node web/scripts/burgundy-directory.mjs http://127.0.0.1:8097`.

@@ -706,5 +706,148 @@
         "accessed": "2026-10-19"
       }
     ]
+  },
+  {
+    "climat_id": "beaune-premier-cru-aux-cras",
+    "text_ko": "Louis Latour는 Aux Cras의 이름을 바위 언덕을 뜻하는 C(a)racos와 연결한다. 생산자는 이 밭이 옛 채석장 자리에 있고 석회암 담장으로 나뉜 세 단으로 이루어진다고 설명한다.",
+    "sources": [
+      {
+        "url": "https://www.louislatour.com/en/wines/147/beaune-1er-cru-aux-cras/2024",
+        "type": "domaine",
+        "accessed": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "climat_id": "beaune-premier-cru-clos-du-roi",
+    "text_ko": "Louis Latour는 Clos du Roi라는 이름을 부르고뉴 공작의 밭이 15세기에 왕실 쪽으로 넘어간 역사와 연결한다. 이름은 왕의 담장 친 밭이라는 뜻으로 소개된다.",
+    "sources": [
+      {
+        "url": "https://www.louislatour.com/en/wines/198/beaune-1er-cru-clos-du-roi/2025",
+        "type": "domaine",
+        "accessed": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "climat_id": "beaune-premier-cru-les-vignes-franches",
+    "text_ko": "Louis Latour는 Vignes Franches를 과거 토지세를 내지 않았던 밭이라는 뜻으로 설명한다. 현재의 세금이나 소유 관계에 관한 설명은 아니다.",
+    "sources": [
+      {
+        "url": "https://www.louislatour.com/en/wines/22/beaune-1er-cru-vignes-franches/2025",
+        "type": "domaine",
+        "accessed": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "climat_id": "beaune-premier-cru-les-greves",
+    "text_ko": "Louis Latour는 부르고뉴의 Grèves라는 지명을 잘게 부서진 돌·모래·자갈이 있는 토양과 연결한다. 본의 이 밭은 레 튀롱 인근의 완만한 경사면에 있다고 설명한다.",
+    "sources": [
+      {
+        "url": "https://www.louislatour.com/en/wines/185/beaune-1er-cru-greves-blanc/2024",
+        "type": "domaine",
+        "accessed": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "climat_id": "chassagne-montrachet-premier-cru-les-chenevottes",
+    "text_ko": "Louis Latour는 Chenevottes가 옛 프랑스어로 대마를 뜻하는 cheneve에서 왔으며 과거 대마밭이었음을 가리킨다고 설명한다. 생산자가 소개하는 지명 해석이다.",
+    "sources": [
+      {
+        "url": "https://www.louislatour.com/en/wines/48/chassagne-montrachet-1er-cru-les-chenevottes/2022",
+        "type": "domaine",
+        "accessed": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "climat_id": "chassagne-montrachet-premier-cru-cailleret",
+    "text_ko": "Louis Latour는 Cailleret라는 이름을 돌을 뜻하는 caille와 연결한다. 돌이 많은 언덕이라는 밭의 성격을 설명하는 지명으로 소개한다.",
+    "sources": [
+      {
+        "url": "https://www.louislatour.com/en/wines/138/chassagne-montrachet-1er-cru-cailleret/2024",
+        "type": "domaine",
+        "accessed": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "climat_id": "chambolle-musigny-premier-cru-les-charmes",
+    "text_ko": "Louis Latour는 Charmes가 드문드문 식물이 자라는 미경작지나 서어나무 숲을 가리킬 수 있다고 설명한다. 샹볼 뮈지니의 이 밭에 대해서는 미경작지와 연결하는 해석을 제시한다.",
+    "sources": [
+      {
+        "url": "https://www.louislatour.com/en/wines/157/chambolle-musigny-1er-cru-les-charmes/2024",
+        "type": "domaine",
+        "accessed": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "climat_id": "chambolle-musigny-premier-cru-les-chatelots",
+    "text_ko": "Louis Latour는 Les Chatelots를 라틴어 castellum과 연결하고, 이곳에서는 물을 저장하는 시설의 의미로 풀이한다. 생산자가 소개하는 해석이며 지명만으로 옛 시설의 위치를 확정하지 않는다.",
+    "sources": [
+      {
+        "url": "https://www.louislatour.com/en/wines/184/chambolle-musigny-1er-cru-les-chatelots/2024",
+        "type": "domaine",
+        "accessed": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "climat_id": "puligny-montrachet-premier-cru-la-garenne",
+    "text_ko": "Louis Latour는 La Garenne를 영주가 토끼 같은 작은 사냥감을 위해 남겨 둔 담장 친 숲을 뜻하는 옛 표현으로 설명한다. 밭은 Champgains 위쪽의 이회암·석회암 토양에 있다고 소개한다.",
+    "sources": [
+      {
+        "url": "https://www.louislatour.com/en/wines/105/puligny-montrachet-1er-cru-la-garenne/2023",
+        "type": "domaine",
+        "accessed": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "climat_id": "puligny-montrachet-premier-cru-les-chalumaux",
+    "text_ko": "Louis Latour는 Les Chalumeaux라는 이름이 이곳을 소유하거나 경작했던 Chalumeau 가문에서 왔을 가능성을 제시한다. 확정된 소유 이력으로 보지는 않는다.",
+    "sources": [
+      {
+        "url": "https://www.louislatour.com/en/wines/218/puligny-montrachet-1er-cru-les-chalumeaux/2024",
+        "type": "domaine",
+        "accessed": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "climat_id": "nuits-saint-georges-premier-cru-les-damodes",
+    "text_ko": "Louis Latour는 Les Damodes의 이름을 여성을 뜻하는 dame와 연결한다. 요정 전설과 긴 옷을 입은 여인처럼 보이는 바위라는 해석을 함께 소개하며, 둘 다 지명에 관한 이야기로 구분한다.",
+    "sources": [
+      {
+        "url": "https://www.louislatour.com/en/wines/183/nuits-saint-georges-1er-cru-les-damodes/2017",
+        "type": "domaine",
+        "accessed": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "climat_id": "monthelie-premier-cru-clos-des-toisieres",
+    "text_ko": "Louis Latour는 Clos des Toisières가 과거 작은 채석장이었으며, Toisières를 지붕을 뜻하는 toit와 연결한다고 설명한다. 그곳에서 나온 넓고 평평한 돌이 지붕 재료로 쓰였다는 생산자의 설명이다.",
+    "sources": [
+      {
+        "url": "https://www.louislatour.com/en/wines/136/monthelie-1er-cru-clos-des-toisieres-rouge/2024",
+        "type": "domaine",
+        "accessed": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "climat_id": "montagny-premier-cru-sainte-morille",
+    "text_ko": "Millebuis는 Saint-Morille의 이름과 관련해 이 밭에 앙제의 주교 Saint Maurille에게 봉헌한 예배당이 17세기까지 있었다는 이야기를 소개한다. 생산자도 전해지는 이야기로 표현하므로 확정된 유적 정보와 구분한다.",
+    "sources": [
+      {
+        "url": "https://www.millebuis.fr/wp-content/uploads/2026/01/Millebuis_Saint_Morille_Montagny-1er-Cru_FR.pdf",
+        "type": "domaine",
+        "accessed": "2026-11-06"
+      }
+    ]
   }
 ]

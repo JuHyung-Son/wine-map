@@ -1147,5 +1147,61 @@
    }
   ],
   "doubt": null
+ },
+ {
+  "climat_id": "mercurey-premier-cru-la-mission",
+  "monopole": true,
+  "owner": "Château de Chamirey",
+  "owners_count": null,
+  "owners_note": "생산자의 공식 자료에 모노폴로 소개되어 있습니다. 법적 소유 명의와 필지 경계는 별도로 확인하지 않았습니다.",
+  "sources": [
+   {
+    "url": "https://www.chamirey.com/fr/vin/3/mercurey-blanc-premier-cru-la-mission-monopole/2023",
+    "type": "domaine",
+    "accessed": "2026-11-06"
+   }
+  ]
+ },
+ {
+  "climat_id": "mercurey-premier-cru-les-ruelles",
+  "monopole": true,
+  "owner": "Château de Chamirey",
+  "owners_count": null,
+  "owners_note": "생산자의 공식 자료에 모노폴로 소개되어 있습니다. 법적 소유 명의와 필지 경계는 별도로 확인하지 않았습니다.",
+  "sources": [
+   {
+    "url": "https://www.chamirey.com/fr/vin/4/mercurey-rouge-premier-cru-clos-des-ruelles-monopole/2023",
+    "type": "domaine",
+    "accessed": "2026-11-06"
+   }
+  ]
+ },
+ {
+  "climat_id": "monthelie-premier-cru-clos-des-toisieres",
+  "monopole": true,
+  "owner": "Maison Louis Latour",
+  "owners_count": null,
+  "owners_note": "생산자의 공식 자료에 모노폴로 소개되어 있습니다. 법적 소유 명의와 필지 경계는 별도로 확인하지 않았습니다.",
+  "sources": [
+   {
+    "url": "https://www.louislatour.com/en/wines/136/monthelie-1er-cru-clos-des-toisieres-rouge/2024",
+    "type": "domaine",
+    "accessed": "2026-11-06"
+   }
+  ]
+ },
+ {
+  "climat_id": "givry-premier-cru-clos-marceaux",
+  "monopole": true,
+  "owner": null,
+  "owners_count": null,
+  "owners_note": "생산자의 공식 자료에 모노폴로 소개되어 있습니다. 법적 소유 명의와 필지 경계는 별도로 확인하지 않았습니다.",
+  "sources": [
+   {
+    "url": "https://www.millebuis.fr/les-pepites/",
+    "type": "domaine",
+    "accessed": "2026-11-06"
+   }
+  ]
  }
 ]
