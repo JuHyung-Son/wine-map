@@ -28,9 +28,9 @@ try {
       await page.locator('.site-foot a[href="/api/version"]').waitFor();
       assert.equal(await page.locator('.site-foot a[href="/api/version"] code').textContent(), version.commit.slice(0, 12));
       assert.equal(await page.locator("h1").textContent(), label);
-      assert.equal(await page.locator("article time").first().getAttribute("datetime"), "2026-11-07");
-      assert.equal(await page.locator(".release-note").count(), 8);
-      assert.equal(await page.locator(".release-note").first().locator("li").count(), 4);
+      assert.equal(await page.locator("article time").first().getAttribute("datetime"), "2026-11-10");
+      assert.equal(await page.locator(".release-note").count(), 9);
+      assert.equal(await page.locator(".release-note").first().locator("li").count(), 2);
       assert.equal(await page.locator('.page-top [aria-current="page"]').textContent(), label);
       assert.equal(await page.locator('.site-foot a[href="/releases"]').textContent(), label);
       assert.doesNotMatch(await page.locator(".release-note").first().innerText(), /배포 전|not yet deployed/);

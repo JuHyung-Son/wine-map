@@ -34,7 +34,7 @@ export TMPDIR="$PWD/.tmp"
 go run ./cmd/pipeline dem     # ASC -> .data/build/dem/*.bin (int16 dm, 부서 경계 타일 병합)
 go run ./cmd/pipeline build   # -> .data/build/{climats.json,climats.pmtiles,terrain.pmtiles}
 go test ./...                 # 빌드 결과 검증 포함 (결과 없으면 skip)
-go run ./cmd/pipeline extras  # -> geology·lieuxdits·hydro·bordeaux (.json/.pmtiles), 약 1분, -only로 단계 선택
+go run ./cmd/pipeline extras  # 원본을 준비한 뒤 실행. -only로 단계 선택
 ```
 
 산출물:
@@ -46,8 +46,27 @@ go run ./cmd/pipeline extras  # -> geology·lieuxdits·hydro·bordeaux (.json/.p
 - `geology.json`/`.pmtiles` — BD Charm-50 범례(`legend`: 원문·암상 `lith`·한국어 `ko`·색), 클리마별 지질 상위 3(`climats`). 레이어 `geol`(`n` 범례, `k` 암상, `c` 색), z10–14. 1:5만 지표 지질이라 붕적층이 기반암을 덮은 곳은 붕적층으로 나온다
 - `hydro.pmtiles` — `river`(`n` 이름, `i` 중요도 1–6), `water`(수면 0.1 ha 이상), z6–14
 - `bordeaux.json`/`.pmtiles` — 지롱드 명칭 42개(`tier` 0 광역·1 지구·2 코뮌, 광역 Bordeaux는 타일 크기 때문에 그리지 않음), 등급 샤토 191곳(`aoc` 소속, 범위 밖 좌표는 `rejected:`로 버림). 레이어 `bx`·`bx_line`·`bx_label`, z5–14
+- `bordeaux-terrain.pmtiles` — [IGN RGE ALTI 5 m](https://www.data.gouv.fr/datasets/rge-alti-r/) 지롱드(D033) 지표 고도를 가공한 별도 3D 타일. Terrarium PNG 512px, z5–11 개요 + z12–13 AOC 주변. 경계 밖·결측 픽셀은 표시 연속성을 위해 보간하므로 실측으로 해석하지 않는다. AOC별 고도 통계·경사/향 레이어·단면은 제공하지 않는다.
 
 INAO 데이터는 참고용이다(공식 경계는 INAO 도면). 화면에 출처와 갱신일을 표기한다.
+
+### 보르도 3D 지형
+
+원본은 IGN Géoplateforme의 D033 5 m ASC 배포본(2021-04-19, Lambert-93/IGN69, Licence Ouverte 2.0)이다. 배포일은 측량일이 아니다. 보르도 DEM 변환은 기존 부르고뉴·론 DEM과 분리한다.
+
+```sh
+mkdir -p .tmp .data/raw/dem/bordeaux-asc/D033
+export TMPDIR="$PWD/.tmp"
+name=RGEALTI_2-0_5M_ASC_LAMB93-IGN69_D033_2021-04-19
+archive=".data/raw/dem/$name.7z"
+curl -fL --retry 2 "https://data.geopf.fr/telechargement/download/RGEALTI/$name/$name.7z" -o "$archive"
+7zz e -y "$archive" '*.asc' -r -o.data/raw/dem/bordeaux-asc/D033
+go run ./cmd/pipeline dem -src .data/raw/dem/bordeaux-asc -out .data/raw/dem/bordeaux-bin
+go run ./cmd/pipeline extras -only bordeaux-terrain  # 기존 bordeaux.json 필요(없으면 -only bordeaux 먼저)
+CHROME=… node web/scripts/bordeaux-ui.mjs http://127.0.0.1:8090 .tmp/shots  # 최신 웹 빌드·로컬 서버 사용
+```
+
+웹은 `/tiles/bordeaux-terrain/{z}/{x}/{y}.png`를 사용한다. 운영 반영은 별도 승인 후 신규 지도 데이터 → 코드 순서로 한다.
 
 ## 직접 편집 콘텐츠 (`content/`, 저장소에 포함)
 
@@ -173,7 +192,7 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 - **표시용 통합 외곽선(2026-10-23)**: 원래 INAO 필지 면과 상세 경계는 그대로 두고, 선택 강조에만 아펠라시옹별 concave hull 외곽선만 사용한다. `uv run scripts/build_rhone_outlines.py`가 같은 원본의 `id_denom`으로 묶고, Lambert-93에서 5 m 입력 단순화·concave hull ratio 0.12·내부 구멍 제거 후 `rhone.json.outlines`를 만든다. 모든 선은 `approx:true`, `meaning:display-summary`, 출처 URL·방법을 가지며, 실제 인정·식재·소유 경계로 사용하면 안 된다. 경계 없는 두 항목에는 선을 만들지 않는다. `extras ... rhone` 재생성 뒤 이 스크립트를 반드시 실행하고, 새 데이터 → 코드 순서로 배포한다(각각 별도 승인 필요).
 - API: `/api/rhone`(AOC 목록·리외디), `/api/rhone/{id}`(지질 상세), `/tiles/rhone/{z}/{x}/{y}.mvt`, `/tiles/rhone-lieuxdits/{z}/{x}/{y}.mvt`. 장소 참조 `rh:<id>`는 기존 생산자·뀌베 연결 형식을 그대로 사용한다. 공식 출처가 확인된 생산자 26곳·뀌베 336종을 등록했다(2026-10-18, 북부·남부·디우아·코스티에르 포함, 공식 카탈로그가 없는 곳은 수입사 자료를 `secondary`로 표시). 전체 생산자·와인 목록은 아니며, 과거 생산만 확인된 뀌베는 넣지 않았다. 셀러 위치는 공식 주소와 BAN 번지 일치가 확인된 14곳만 표시한다.
 - UI: 기존 산지 전환·검색·상세 패널에 통합. AOC 목록에서 경계 없는 항목도 선택할 수 있다. 분류별 색상은 부르고뉴 등급과 별개이며 ‘기타 AOC’는 하위 등급이 아니다.
-- 지형: IGN RGE ALTI 5 m(D007·026·030·042·069·084), 고도·평균 경사·향, 3D, 경사/향 레이어, 직접 그리는 단면도를 제공한다. 단면의 론 AOC 분류는 부르고뉴 등급과 별개다. 기존 보르도 평면 기울임과 부르고뉴 3D는 유지한다.
+- 지형: IGN RGE ALTI 5 m(D007·026·030·042·069·084), 고도·평균 경사·향, 3D, 경사/향 레이어, 직접 그리는 단면도를 제공한다. 단면의 론 AOC 분류는 부르고뉴 등급과 별개다.
 - 지질: [BRGM BD Charm-50](https://infoterre.brgm.fr/page/cartes-geologiques-departementales-150-000-bd-charm-50), 위 6개 도의 1:5만 지표 지질과 AOC별 면적 비율. 하천·수면: [IGN BD TOPO WFS](https://data.geopf.fr/wfs/ows), bbox 3.8,43.3–6.1,45.7. 리외디 12,160곳: [Etalab 지적도](https://cadastre.data.gouv.fr/datasets/cadastre-etalab), 같은 도의 지명 구역 중 AOC와 20% 이상 겹치는 곳(10 m 격자 추정). 리외디는 별도 등급·실제 식재·소유 경계가 아니다. 지도와 같은 분류 우선순위(광역보다 세부 분류 우선)를 적용한 뒤 가장 많이 겹치는 AOC를 연결하며, 생산자 와인과의 지적도 연결은 공식 근거 없이 추정하지 않는다.
 - IGN 5 m 원본 배포일: D007·026·030·084는 2022-12-16, D042·069는 2023-08-10. 이는 배포일이며 모든 지점의 측량일이 같다는 뜻은 아니다. 다운로드 스크립트는 공식 Atom 카탈로그에서 현재 파일명을 확인한다. 기초 고도는 [IGN RGE ALTI](https://geoservices.ign.fr/rgealti), Licence Ouverte.
 - 브라우저 검사: `CHROME=... node web/scripts/rhone.mjs http://127.0.0.1:8090 .tmp/shots`. 데스크톱·모바일, 54개 목록, 선택 강조, 경계 누락 안내, 검색과 산지 전환·실제 3D 고도를 확인한다. `rhone-enriched.mjs`는 리외디·지질·하천·뀌베/생산자 이동·그린 단면의 AOC 선택을 검사한다.

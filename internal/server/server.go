@@ -75,12 +75,11 @@ type Server struct {
 	indexGz   []byte
 	indexETag string
 
-	climats   *tiles.Reader
-	geography map[string]*tiles.Reader
-	terrain   *tiles.Reader
-	webDir    string
-
-	overzoom *lru
+	climats         *tiles.Reader
+	geography       map[string]*tiles.Reader
+	terrain         terrainArchive
+	bordeauxTerrain terrainArchive
+	webDir          string
 
 	// 5 m elevation grid for profiles and slope/aspect tiles (optional)
 	dem         *dem.Store
@@ -112,7 +111,7 @@ func Open(dataDir, webDir string) (*Server, error) {
 	if err != nil {
 		return nil, err
 	}
-	s := &Server{dataVersion: dataVersion(dataDir), byID: map[string]*Entry{}, children: map[string][]string{}, webDir: webDir, overzoom: newLRU(256), hitTiles: map[maptile.Tile][]*geojson.Feature{}}
+	s := &Server{dataVersion: dataVersion(dataDir), byID: map[string]*Entry{}, children: map[string][]string{}, webDir: webDir, hitTiles: map[maptile.Tile][]*geojson.Feature{}}
 	if err := json.Unmarshal(raw, &s.index); err != nil {
 		return nil, fmt.Errorf("climats.json: %w", err)
 	}
@@ -149,7 +148,13 @@ func Open(dataDir, webDir string) (*Server, error) {
 	if s.climats, err = tiles.OpenReader(filepath.Join(dataDir, "climats.pmtiles")); err != nil {
 		return nil, err
 	}
-	if s.terrain, err = tiles.OpenReader(filepath.Join(dataDir, "terrain.pmtiles")); err != nil {
+	if s.terrain.Reader, err = tiles.OpenReader(filepath.Join(dataDir, "terrain.pmtiles")); err != nil {
+		return nil, err
+	}
+	s.terrain.overzoom = newLRU(256)
+	if s.bordeauxTerrain.Reader, err = tiles.OpenReader(filepath.Join(dataDir, "bordeaux-terrain.pmtiles")); err == nil {
+		s.bordeauxTerrain.overzoom = newLRU(256)
+	} else if !os.IsNotExist(err) {
 		return nil, err
 	}
 	if st, err := os.Stat(filepath.Join(dataDir, "dem")); err == nil && st.IsDir() {
@@ -180,6 +185,9 @@ func Open(dataDir, webDir string) (*Server, error) {
 func (s *Server) Close() {
 	s.climats.Close()
 	s.terrain.Close()
+	if s.bordeauxTerrain.Reader != nil {
+		s.bordeauxTerrain.Close()
+	}
 	s.closeExtras()
 	for _, reader := range s.geography {
 		reader.Close()
@@ -229,7 +237,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /tiles/{kind}/{z}/{x}/{y}", s.handleAnalysis)
 	mux.HandleFunc("GET /tiles/italy-geography/{name}/{z}/{x}/{y}", s.handleGeography)
 	mux.HandleFunc("GET /tiles/climats/{z}/{x}/{y}", s.handleVector)
-	mux.HandleFunc("GET /tiles/terrain/{z}/{x}/{y}", s.handleTerrain)
+	mux.HandleFunc("GET /tiles/terrain/{z}/{x}/{y}", s.terrain.serve)
+	mux.HandleFunc("GET /tiles/bordeaux-terrain/{z}/{x}/{y}", s.bordeauxTerrain.serve)
 	mux.HandleFunc("GET /tiles/{name}/tile.json", s.handleTileJSON)
 	for _, m := range s.mounts {
 		m(mux)
@@ -390,13 +399,22 @@ func (s *Server) handleVector(w http.ResponseWriter, r *http.Request) {
 	w.Write(data)
 }
 
-func (s *Server) handleTerrain(w http.ResponseWriter, r *http.Request) {
+type terrainArchive struct {
+	*tiles.Reader
+	overzoom *lru
+}
+
+func (t terrainArchive) serve(w http.ResponseWriter, r *http.Request) {
+	if t.Reader == nil {
+		http.NotFound(w, r)
+		return
+	}
 	z, x, y, ok := parseZXY(r)
 	if !ok {
 		http.Error(w, "bad tile", http.StatusBadRequest)
 		return
 	}
-	data, err := s.TerrainTile(z, x, y)
+	data, err := t.tile(z, x, y)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
@@ -410,22 +428,22 @@ func (s *Server) handleTerrain(w http.ResponseWriter, r *http.Request) {
 	w.Write(data)
 }
 
-// TerrainTile returns a stored terrain tile or, where the archive has no
+// tile returns a stored terrain tile or, where the archive has no
 // tile at that zoom, an upsampled crop of the nearest stored ancestor.
-func (s *Server) TerrainTile(z uint8, x, y uint32) ([]byte, error) {
-	if data, err := s.terrain.Get(z, x, y); err != nil || data != nil {
+func (t terrainArchive) tile(z uint8, x, y uint32) ([]byte, error) {
+	if data, err := t.Get(z, x, y); err != nil || data != nil {
 		return data, err
 	}
-	if z <= s.terrain.Header.MinZoom || z > 16 {
+	if z <= t.Header.MinZoom || z > 16 {
 		return nil, nil
 	}
 	key := tiles.Tile{Z: z, X: x, Y: y}
-	if v, ok := s.overzoom.get(key); ok {
+	if v, ok := t.overzoom.get(key); ok {
 		return v, nil
 	}
-	for dz := uint8(1); z-dz >= s.terrain.Header.MinZoom; dz++ {
+	for dz := uint8(1); z-dz >= t.Header.MinZoom; dz++ {
 		pz, px, py := z-dz, x>>dz, y>>dz
-		parent, err := s.terrain.Get(pz, px, py)
+		parent, err := t.Get(pz, px, py)
 		if err != nil {
 			return nil, err
 		}
@@ -452,7 +470,7 @@ func (s *Server) TerrainTile(z uint8, x, y uint32) ([]byte, error) {
 		if err != nil {
 			return nil, err
 		}
-		s.overzoom.put(key, data)
+		t.overzoom.put(key, data)
 		return data, nil
 	}
 	return nil, nil
@@ -507,9 +525,16 @@ func (s *Server) handleTileJSON(w http.ResponseWriter, r *http.Request) {
 		rd = s.climats
 		tj.Tiles = []string{"/tiles/climats/{z}/{x}/{y}.mvt"}
 		tj.Attribution = "INAO"
-	case "terrain":
-		rd = s.terrain
-		tj.Tiles = []string{"/tiles/terrain/{z}/{x}/{y}.png"}
+	case "terrain", "bordeaux-terrain":
+		rd = s.terrain.Reader
+		if name == "bordeaux-terrain" {
+			rd = s.bordeauxTerrain.Reader
+		}
+		if rd == nil {
+			http.NotFound(w, r)
+			return
+		}
+		tj.Tiles = []string{"/tiles/" + name + "/{z}/{x}/{y}.png"}
 		tj.Attribution = "IGN RGE ALTI"
 		tj.TileSize = tiles.TerrainSize
 		tj.Encoding = "terrarium"

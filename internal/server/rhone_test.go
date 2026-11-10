@@ -125,7 +125,7 @@ func TestRhoneTerrainTiles(t *testing.T) {
 		wx, wy := tiles.LonLatToWorld(lon, lat)
 		const n = 8192
 		x, y := uint32(wx*n), uint32(wy*n)
-		data, err := s.TerrainTile(13, x, y)
+		data, err := s.terrain.tile(13, x, y)
 		if err != nil || len(data) == 0 {
 			t.Errorf("missing terrain tile %s: %v", e.Name, err)
 			continue

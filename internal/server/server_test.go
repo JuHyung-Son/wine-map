@@ -194,6 +194,36 @@ func TestStatic(t *testing.T) {
 	}
 }
 
+func TestBordeauxTerrainHTTP(t *testing.T) {
+	if _, err := os.Stat(filepath.Join(buildDir, "bordeaux-terrain.pmtiles")); os.IsNotExist(err) {
+		t.Skip("build Bordeaux terrain first")
+	}
+	h := openReal(t).Handler()
+	for _, z := range []int{13, 15} {
+		height := func(lon, lat float64) float32 {
+			t.Helper()
+			wx, wy := tiles.LonLatToWorld(lon, lat)
+			n := float64(int(1) << z)
+			x, y := int(wx*n), int(wy*n)
+			r := get(t, h, pathf("/tiles/bordeaux-terrain", z, x, y, "png"), false)
+			if r.Code != http.StatusOK {
+				t.Fatalf("Bordeaux terrain z%d: HTTP %d", z, r.Code)
+			}
+			v, size, err := tiles.DecodeTerrarium(r.Body.Bytes())
+			if err != nil || size != tiles.TerrainSize {
+				t.Fatalf("Bordeaux Terrarium: size %d, error %v", size, err)
+			}
+			px := int((wx*n - float64(x)) * float64(size))
+			py := int((wy*n - float64(y)) * float64(size))
+			return v[py*size+px]
+		}
+		upper, lower := height(-0.155, 44.894), height(-0.152, 44.892)
+		if lower <= 0 || upper-lower < 8 {
+			t.Errorf("Saint-Émilion z%d: expected plateau above slope, got %.1f m and %.1f m", z, upper, lower)
+		}
+	}
+}
+
 // TestOverzoomSynthetic checks the crop arithmetic on a gradient tile.
 func TestOverzoomSynthetic(t *testing.T) {
 	dir := t.TempDir()
@@ -211,9 +241,9 @@ func TestOverzoomSynthetic(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s := &Server{terrain: r, overzoom: newLRU(4)}
+	s := terrainArchive{Reader: r, overzoom: newLRU(4)}
 	// z7 tile x=67 is the 4th of 4 columns (16*4+3): columns 384..511.
-	data, err := s.TerrainTile(7, 67, 44)
+	data, err := s.tile(7, 67, 44)
 	if err != nil || data == nil {
 		t.Fatal(err)
 	}
@@ -222,7 +252,7 @@ func TestOverzoomSynthetic(t *testing.T) {
 	if first < 383 || first > 385 || last < 510 || last > 512 {
 		t.Fatalf("overzoom crop %v..%v", first, last)
 	}
-	if d, _ := s.TerrainTile(7, 0, 0); d != nil {
+	if d, _ := s.tile(7, 0, 0); d != nil {
 		t.Fatal("tile outside the archive synthesised")
 	}
 }

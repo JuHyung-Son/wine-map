@@ -35,6 +35,7 @@ import (
 type extrasConfig struct {
 	inao, demDir, out                  string
 	cadastre, hydro, geology, bordeaux string
+	bordeauxDEM                        string
 	chablis                            string // content/chablis-premier-cru.json
 	only                               map[string]bool
 }
@@ -105,6 +106,11 @@ func extras(c extrasConfig) error {
 			return fmt.Errorf("bordeaux: %w", err)
 		}
 		log.Printf("extras: bordeaux done (%s)", time.Since(start).Round(time.Millisecond))
+	}
+	if want("bordeaux-terrain") {
+		if err := buildBordeauxTerrain(c); err != nil {
+			return fmt.Errorf("bordeaux-terrain: %w", err)
+		}
 	}
 	return nil
 }
@@ -893,6 +899,42 @@ type BxIndexEntry struct {
 	AreaHa *float64    `json:"area_ha,omitempty"`
 	Center *[2]float64 `json:"center,omitempty"`
 	BBox   *[4]float64 `json:"bbox,omitempty"`
+}
+
+func buildBordeauxTerrain(c extrasConfig) error {
+	store, err := dem.Open(c.bordeauxDEM)
+	if err != nil {
+		return err
+	}
+	// Catch missing or misplaced DEM input before the mosaic fills NoData.
+	x, y := l93.FromLonLat(-0.155, 44.894)
+	if _, ok := store.Elevation(x, y); !ok {
+		return fmt.Errorf("missing Saint-Émilion DEM sample in %s", c.bordeauxDEM)
+	}
+	raw, err := os.ReadFile(filepath.Join(c.out, "bordeaux.json"))
+	if err != nil {
+		return err
+	}
+	var index struct{ Entries []BxIndexEntry }
+	if err := json.Unmarshal(raw, &index); err != nil {
+		return err
+	}
+	bounds := geo.Empty()
+	var detail []geo.Bounds
+	for _, e := range index.Entries {
+		if e.BBox == nil {
+			continue
+		}
+		bb := *e.BBox
+		lonLatBounds(bb, &bounds)
+		if e.Drawn {
+			detail = append(detail, geo.Bounds{MinX: bb[0] - .04, MinY: bb[1] - .03, MaxX: bb[2] + .04, MaxY: bb[3] + .03})
+		}
+	}
+	if len(detail) == 0 {
+		return fmt.Errorf("no Bordeaux appellation bounds")
+	}
+	return buildTerrain(c.bordeauxDEM, bounds, detail, filepath.Join(c.out, "bordeaux-terrain.pmtiles"))
 }
 
 // Chateau is one classified château of bordeaux.json.

@@ -2,10 +2,11 @@ import { afterEach, expect, it } from "vitest";
 import { setLocale, translate } from "../locale";
 import ko from "../locales/ko.json";
 import en from "../locales/en.json";
+import ja from "../locales/ja.json";
 import { RELEASES } from "./releaseNotes";
 
 afterEach(() => setLocale("ko"));
-it("keeps documented releases newest first with complete bilingual content", () => {
+it("keeps documented releases newest first with complete Korean, English and Japanese content", () => {
   expect(RELEASES.length).toBeGreaterThan(0);
   const dates = RELEASES.map(r => r.date);
   expect(dates).toEqual([...dates].sort().reverse());
@@ -19,8 +20,11 @@ it("keeps documented releases newest first with complete bilingual content", () 
     for (const value of [release.title, ...release.changes]) {
       expect(ko).toHaveProperty(value);
       expect(en).toHaveProperty(value);
-      setLocale("en");
-      expect(translate(value)).not.toMatch(/[가-힣]/);
+      expect(ja).toHaveProperty(value);
+      for (const lang of ["en", "ja"] as const) {
+        setLocale(lang);
+        expect(translate(value)).not.toMatch(/[가-힣]/);
+      }
     }
   }
 });

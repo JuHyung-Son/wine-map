@@ -226,7 +226,12 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     chips: ["appellations", "chateauClasses"],
     appellationKind: "bx",
     features: ["chateau", "bx"],
-    terrain: { view3d: true, dem: false, analysis: false, profile: false },
+    elevation: {
+      tiles: "/tiles/bordeaux-terrain/{z}/{x}/{y}.png",
+      bounds: [-1.12, 44.30, 0.39, 45.55],
+      attribution: '<a href="https://geoservices.ign.fr/rgealti">IGN RGE ALTI® · 5 m · Licence Ouverte</a>',
+    },
+    terrain: { view3d: true, dem: true, analysis: false, profile: false },
   },
   rhone: {
     legendLayers: ["rh-fill", "rh-outline"],

@@ -535,7 +535,15 @@ export function MapView(props: Props) {
     (props.config.basemapProvider === "usgs" ? Promise.resolve(usgsStyle(basemap)) : baseStyle(basemap)).then((s) => {
       if (cancelled || !mapRef.current) return;
       resetHover.current();
-      mapRef.current.setStyle(compose(s, basemap, overlays()));
+      const map = mapRef.current;
+      const next = compose(s, basemap, overlays());
+      const before = map.getStyle()?.sources.terrain;
+      const after = next.sources.terrain;
+      // Rebind active terrain before a style diff replaces its DEM source.
+      if (map.getTerrain() && before?.type === "raster-dem" && after?.type === "raster-dem" && before.tiles?.[0] !== after.tiles?.[0]) {
+        map.setTerrain(null);
+      }
+      map.setStyle(next);
       appliedBase.current = key;
       appliedReload.current = props.sceneReload;
       state.current.onStyleBusy?.(false);

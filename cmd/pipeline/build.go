@@ -160,7 +160,7 @@ func build(c buildConfig) error {
 			detail = append(detail, geo.Bounds{MinX: e.BBox[0] - 0.04, MinY: e.BBox[1] - 0.03, MaxX: e.BBox[2] + 0.04, MaxY: e.BBox[3] + 0.03})
 		}
 	}
-	if err := buildTerrain(demDir, bounds, detail, out); err != nil {
+	if err := buildTerrain(demDir, bounds, detail, filepath.Join(out, "terrain.pmtiles")); err != nil {
 		return err
 	}
 	log.Printf("terrain: done (%s)", time.Since(start).Round(time.Millisecond))
@@ -440,7 +440,7 @@ func buildVector(entries []*aoc.Entry, geoms []entryGeom, byID map[string]*Index
 	return bounds, w.Finish(filepath.Join(out, "climats.pmtiles"))
 }
 
-func buildTerrain(demDir string, b geo.Bounds, detail []geo.Bounds, out string) error {
+func buildTerrain(demDir string, b geo.Bounds, detail []geo.Bounds, path string) error {
 	const baseZ, detailZ = 11, 13
 	pad := 0.05
 	x0, y0, x1, y1 := tiles.Range(baseZ, b.MinX-pad, b.MinY-pad, b.MaxX+pad, b.MaxY+pad)
@@ -461,12 +461,12 @@ func buildTerrain(demDir string, b geo.Bounds, detail []geo.Bounds, out string) 
 	base.Fill()
 	log.Printf("terrain: base mosaic sampled")
 
-	w, err := tiles.NewWriter(out, pmtiles.Png, pmtiles.NoCompression)
+	w, err := tiles.NewWriter(filepath.Dir(path), pmtiles.Png, pmtiles.NoCompression)
 	if err != nil {
 		return err
 	}
 	w.Bounds = [4]float64{b.MinX - pad, b.MinY - pad, b.MaxX + pad, b.MaxY + pad}
-	w.Center = [3]float64{4.86, 47.12, 10}
+	w.Center = [3]float64{(b.MinX + b.MaxX) / 2, (b.MinY + b.MaxY) / 2, 10}
 	w.Metadata = map[string]interface{}{
 		"name":        "terrain",
 		"encoding":    "terrarium",
@@ -562,5 +562,5 @@ func buildTerrain(demDir string, b geo.Bounds, detail []geo.Bounds, out string) 
 		}
 		log.Printf("terrain: z%d %d detail tiles", z, len(list))
 	}
-	return w.Finish(filepath.Join(out, "terrain.pmtiles"))
+	return w.Finish(path)
 }

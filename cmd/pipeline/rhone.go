@@ -172,5 +172,5 @@ func buildRegionTerrain(c extrasConfig) error {
 			add(*e.BBox, e.Category != "regional" && e.Category != "villages")
 		}
 	}
-	return buildTerrain(c.demDir, bounds, detail, c.out)
+	return buildTerrain(c.demDir, bounds, detail, filepath.Join(c.out, "terrain.pmtiles"))
 }

@@ -63,13 +63,14 @@ func main() {
 		c := extrasConfig{}
 		fs.StringVar(&c.inao, "inao", ".data/raw/aoc/2026-10-12_delim-parcellaire-aoc-shp", "INAO shapefile base path")
 		fs.StringVar(&c.demDir, "dem", ".data/build/dem", "converted DEM directory")
+		fs.StringVar(&c.bordeauxDEM, "bordeaux-dem", ".data/raw/dem/bordeaux-bin", "converted Gironde DEM directory")
 		fs.StringVar(&c.out, "out", ".data/build", "output directory")
 		fs.StringVar(&c.cadastre, "cadastre", ".data/raw/cadastre", "cadastre lieux_dits-<dept>.json.gz directory")
 		fs.StringVar(&c.chablis, "chablis", "content/chablis-premier-cru.json", "Chablis 1er Cru climats (cahier des charges -> lieux-dits)")
 		fs.StringVar(&c.hydro, "hydro", ".data/raw/hydro", "BD TOPO hydrography GeoJSON directory")
 		fs.StringVar(&c.geology, "geology", ".data/raw/geol", "BD Charm-50 directory")
 		fs.StringVar(&c.bordeaux, "bordeaux", ".data/raw/bordeaux", "Bordeaux raw directory (chateaux.json)")
-		only := fs.String("only", "", "comma-separated steps: geology,lieuxdits,hydro,bordeaux,rhone,rhone-lieuxdits,terrain (default all)")
+		only := fs.String("only", "", "comma-separated steps: geology,lieuxdits,hydro,bordeaux,bordeaux-terrain,rhone,rhone-lieuxdits,terrain (default all)")
 		_ = fs.Parse(os.Args[2:])
 		c.only = map[string]bool{}
 		for _, s := range strings.Split(*only, ",") {

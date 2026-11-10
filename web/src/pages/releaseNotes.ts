@@ -1,6 +1,15 @@
 /** Document each release scope, newest first. Text keys live in locales/. */
 export const RELEASES = [
 {
+  "date": "2026-11-10",
+  "evidence": "docs/releases/2026-11-10-bordeaux-terrain.md",
+  "title": "보르도 3D 지형 추가",
+  "changes": [
+    "보르도에서 3D를 켜면 IGN 5m 고도 자료를 바탕으로 생테밀리옹의 언덕과 경사를 볼 수 있습니다. 기존 건물 입체 표시는 유지됩니다.",
+    "공유 링크로 보르도 3D 장면을 다시 열 수 있습니다. AOC별 고도 통계와 단면도는 제공하지 않습니다."
+  ]
+},
+{
   "date": "2026-11-07",
   "evidence": "docs/releases/2026-11-07-burgundy.md",
   "title": "부르고뉴 생산자 명부와 와인 정보 보강",

@@ -8,8 +8,12 @@ const out = process.argv[3] ?? "../.tmp/shots";
 const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const errors = [];
+const failedDEM = [];
 page.on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && errors.push(m.text().slice(0, 160)));
 page.on("pageerror", (e) => errors.push(e.message));
+page.on("response", (res) => {
+  if (res.url().includes("/tiles/bordeaux-terrain/") && res.status() >= 400) failedDEM.push(res.url());
+});
 const idle = () =>
   page.waitForFunction(() => { const m = window.__map; return m?.loaded() && m.areTilesLoaded() && !m.isMoving(); }, null, { timeout: 60000, polling: 100 });
 const fps = () =>
@@ -27,7 +31,7 @@ const fps = () =>
 const legends = () => page.$$eval(".legends .legend", (uls) => uls.map((u) => u.getAttribute("aria-label")));
 const r = {};
 
-await page.goto(`${base}/?debug`);
+await page.goto(`${base}/?debug&lang=ko`);
 await page.waitForSelector(".region-chips .chip");
 await page.waitForFunction(() => !!window.__map, null, { timeout: 30000 }); // map chunk loads lazily
 await idle();
@@ -71,7 +75,7 @@ await page.screenshot({ path: `${out}/33-bx-aoc-colours.png` });
 await page.evaluate(() => window.__map.jumpTo({ center: [-0.5715, 44.8425], zoom: 16.4, pitch: 0 }));
 await idle();
 r.flatBuildings = await page.evaluate(() => window.__map.getLayoutProperty("bati-3d", "visibility"));
-// the 3D button in Bordeaux: flat tilt, buildings rise
+// The 3D button adds ground relief as well as extruded buildings.
 await page.click(".terrain-ctrl button");
 await page.waitForTimeout(2000);
 await idle();
@@ -84,6 +88,16 @@ r.renderedBuildings = await page.evaluate(() => window.__map.queryRenderedFeatur
 await page.screenshot({ path: `${out}/34-bx-buildings.png` });
 r.fpsBuildings = await fps();
 
+const heights = () => page.evaluate(() =>
+  [[-0.155, 44.894], [-0.152, 44.892]].map((point) => window.__map.queryTerrainElevation(point)),
+);
+await page.evaluate(() => window.__map.jumpTo({ center: [-0.154, 44.893], zoom: 14.5, pitch: 55, bearing: 0 }));
+await idle();
+r.saintEmilionHeights = await heights();
+assert.ok(r.saintEmilionHeights.every((h) => Number.isFinite(h) && h > 0), `Saint-Émilion ground heights: ${r.saintEmilionHeights}`);
+assert.ok(Math.abs(r.saintEmilionHeights[0] - r.saintEmilionHeights[1]) > 8, `expected Saint-Émilion relief: ${r.saintEmilionHeights}`);
+await page.screenshot({ path: `${out}/34-bx-saint-emilion-terrain.png` });
+
 // Burgundy village with 3D terrain: buildings sit on the relief
 await page.click(".region-seg button:has-text('부르고뉴')");
 await page.waitForTimeout(1500);
@@ -95,9 +109,31 @@ await page.evaluate(() => window.__map.jumpTo({ center: [4.9585, 47.1605], zoom:
 await idle();
 await page.waitForTimeout(500);
 r.terrainBuildings = await page.evaluate(() => window.__map.queryRenderedFeatures({ layers: ["bati-3d"] }).length);
+r.burgundyElevation = await page.evaluate(() => window.__map.queryTerrainElevation([4.9585, 47.1605]));
 await page.screenshot({ path: `${out}/35-burgundy-buildings.png` });
 r.fpsTerrainBuildings = await fps();
+
+// A shared 3D view starts with the default region, then loads the Bordeaux DEM.
+const shared = `${base}/?debug&lang=ko&kind=bx&id=bx-saint-emilion&terrain=1&view=-0.154,44.893,14.5,0,55`;
+const sharedRelief = async () => {
+  await page.waitForFunction(() => {
+    const m = window.__map;
+    if (!m?.getTerrain() || !m.isSourceLoaded("terrain")) return false;
+    const upper = m.queryTerrainElevation([-0.155, 44.894]);
+    const lower = m.queryTerrainElevation([-0.152, 44.892]);
+    return lower > 0 && upper - lower > 8;
+  }, null, { timeout: 60000 });
+};
+await page.goto(shared);
+await sharedRelief();
+await page.reload();
+await sharedRelief();
+r.sharedTerrainRestored = true;
+
 r.errors = errors;
 console.log(JSON.stringify(r, null, 1));
 await browser.close();
+assert.deepEqual(failedDEM, []);
+assert.ok(r.renderedBuildings > 0, "보르도 3D 건물이 유지되어야 합니다");
 assert.ok(r.terrainOffAfterSwitch, "산지 전환 후 지형과 카메라가 2D로 초기화되어야 합니다");
+assert.ok(r.burgundyElevation > 100, "부르고뉴의 지형이 유지되어야 합니다");
