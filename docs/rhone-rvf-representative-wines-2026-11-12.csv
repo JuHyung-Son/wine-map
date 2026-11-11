@@ -1,0 +1,51 @@
+producer_id,producer_name,wine_id,wine,colour,appellation,lieu_dit,source_type,source_url
+rhone-rvf-409138,Château de la Font du Loup,rhone-rvf-409138-puy-rolland,Le Puy Rolland,rouge,rh-1336,,official,https://lafontduloup.com/fiches-techniques
+rhone-rvf-407974,Clos du Calvaire,rhone-rvf-407974-tradition,Clos du Calvaire,rouge,rh-1336,,official,https://www.clos-du-calvaire.fr/nos-vins-de-chateauneuf-du-pape/
+rhone-rvf-407974,Clos du Calvaire,rhone-rvf-407974-pere-pape,Le Père Pape,rouge,rh-1336,,official,https://www.clos-du-calvaire.fr/
+rhone-rvf-407974,Clos du Calvaire,rhone-rvf-407974-terres-de-la-crau-blanc,Les Terres de la Crau,blanc,rh-1336,,official,https://www.clos-du-calvaire.fr/
+rhone-rvf-407519,Domaine Bois de Boursan,rhone-rvf-407519-cuvee-des-felix,Cuvée des Félix,rouge,rh-1336,,official,https://www.boisdeboursan.fr/vinsgb.html
+rhone-rvf-407519,Domaine Bois de Boursan,rhone-rvf-407519-chateauneuf-du-pape-rouge,Châteauneuf-du-Pape,rouge,rh-1336,,official,https://www.boisdeboursan.fr/vinsgb.html
+rhone-rvf-402691,Domaine Bonnefond,rhone-rvf-402691-cote-rozier,Côte Rozier,rouge,rh-1341,69007-cote-rozier,official,https://www.domaine-pcbonnefond.fr/categorie-produit/cote-rotie/
+rhone-rvf-4497138,Domaine Chambeyron,rhone-rvf-4497138-chavaroche,Chavaroche,rouge,rh-1341,69007-chavaroche,official,https://www.cote-rotie-chambeyron.com/domaine-Cote-Rotie-.G.htm
+rhone-rvf-4518732,Domaine d'Ouréa,rhone-rvf-4518732-gigondas-rouge,Gigondas,rouge,rh-1366,,official,https://domainedourea.fr/nos-vins
+rhone-rvf-4518732,Domaine d'Ouréa,rhone-rvf-4518732-la-belle-cime,La Belle Cime,blanc,rh-1366,,official,https://domainedourea.fr/nos-vins
+rhone-rvf-4518732,Domaine d'Ouréa,rhone-rvf-4518732-vacqueyras-rouge,Vacqueyras,rouge,rh-1373,,official,https://domainedourea.fr/nos-vins
+rhone-rvf-403749,Domaine de Panisse,rhone-rvf-403749-le-mas,Le Mas,rouge,rh-1336,,official,https://www.domainedepanisse.fr/nos-vins/
+rhone-rvf-405276,Domaine des Escaravailles,rhone-rvf-405276-la-ponce,La Ponce,rouge,rh-2899,,official,https://www.domaine-escaravailles.com/appelation/rasteau/
+rhone-rvf-405276,Domaine des Escaravailles,rhone-rvf-405276-heritage-1924,Héritage 1924,rouge,rh-2899,,official,https://www.domaine-escaravailles.com/produit/heritage-1924/
+rhone-rvf-403757,Domaine du Banneret,rhone-rvf-403757-chateauneuf-du-pape-rouge,Châteauneuf-du-Pape,rouge,rh-1336,,official,https://www.domaine-banneret.fr/le-vin
+rhone-rvf-403757,Domaine du Banneret,rhone-rvf-403757-chateauneuf-du-pape-blanc,Châteauneuf-du-Pape,blanc,rh-1336,,official,https://www.domaine-banneret.fr/le-vin
+rhone-rvf-407520,Domaine Féraud et Fils,rhone-rvf-407520-chateauneuf-du-pape-rouge,Châteauneuf-du-Pape,rouge,rh-1336,,official,https://domaineferaudetfils.fr/lesvins/
+rhone-rvf-4584129,Domaine François et Fils,rhone-rvf-4584129-cote-rotie,Côte-Rôtie,rouge,rh-1341,,official,https://www.coterotie-francoisetfils.com/vins
+rhone-rvf-4697573,Domaine Graeme et Julie Bott,rhone-rvf-4697573-lancement,Lieu-Dit Lancement,rouge,rh-1341,69007-lancement,official,https://www.domaine-gjbott.fr/fr/nos-vins/
+rhone-rvf-4697573,Domaine Graeme et Julie Bott,rhone-rvf-4697573-fongeant,Lieu-Dit Fongeant,rouge,rh-1341,69007-fongeant,official,https://www.domaine-gjbott.fr/fr/nos-vins/
+rhone-rvf-4697573,Domaine Graeme et Julie Bott,rhone-rvf-4697573-cote-bodin,Lieu-Dit Côte-Bodin,rouge,rh-1341,69007-cote-bodin,official,https://www.domaine-gjbott.fr/fr/nos-vins/
+rhone-rvf-4697573,Domaine Graeme et Julie Bott,rhone-rvf-4697573-l-aleau,Lieu-Dit L’Aleau,blanc,rh-1339,42327-l-aleau,official,https://www.domaine-gjbott.fr/fr/nos-vins/condrieu-laleau-blanc/
+rhone-rvf-4467555,Domaine Jean-François Jacouton,rhone-rvf-4467555-pierres-d-iserand,Pierres d’Iserand,rouge,rh-1369,,official,https://domainejacouton.fr/boutique/produit/pierre-iserand/
+rhone-rvf-4467555,Domaine Jean-François Jacouton,rhone-rvf-4467555-souvenirs-d-andre,Souvenirs d’André,blanc,rh-1369,,official,https://domainejacouton.fr/
+rhone-rvf-4253308,Domaine L'Or de Line,rhone-rvf-4253308-paule-courtil,Paule Courtil,rouge,rh-1336,,official,https://www.lordeline.com/domaine-et-vins-de-chateauneuf-du-pape-bio/chateauneuf-du-pape-bio-rouge-blanc/
+rhone-rvf-4253308,Domaine L'Or de Line,rhone-rvf-4253308-chateauneuf-du-pape-blanc,L’Or de Line,blanc,rh-1336,,official,https://www.lordeline.com/domaine-et-vins-de-chateauneuf-du-pape-bio/chateauneuf-du-pape-bio-rouge-blanc/
+rhone-rvf-408570,Domaine La Roubine,rhone-rvf-408570-gigondas,Gigondas,rouge,rh-1366,,official,https://www.domainelaroubine.com/en/gigondas.html
+rhone-rvf-408570,Domaine La Roubine,rhone-rvf-408570-vacqueyras,Vacqueyras,rouge,rh-1373,,official,https://www.domainelaroubine.com/vacqueyras.html
+rhone-rvf-4584111,Domaine Lionnet,rhone-rvf-4584111-terre-brulee,Terre Brûlée,rouge,rh-1340,,official,https://domainelionnet.com/nos-vins/
+rhone-rvf-4584111,Domaine Lionnet,rhone-rvf-4584111-pur-granit,Pur Granit,rouge,rh-1340,,official,https://domainelionnet.com/nos-vins/
+rhone-rvf-4853283,Domaine Vendome,rhone-rvf-4853283-baryte,Baryte,rouge,rh-1340,,official,https://domaine-vendome.fr/cave-en-ligne/
+rhone-rvf-4853283,Domaine Vendome,rhone-rvf-4853283-ergeron,Ergeron,rouge,rh-1365,,official,https://domaine-vendome.fr/cave-en-ligne/
+rhone-rvf-4853283,Domaine Vendome,rhone-rvf-4853283-lehm,Lehm,blanc,rh-1365,,official,https://domaine-vendome.fr/cave-en-ligne/
+rhone-rvf-4594549,Éric Texier,rhone-rvf-4594549-brezeme-vieille-serine,Brézème Vieille Serine,rouge,rh-1344,,official,https://www.eric-texier.com/lesvins/p/brzme-vieille-serine-2015
+rhone-rvf-4257852,Martinelle,rhone-rvf-4257852-ventoux-rouge,Ventoux,rouge,rh-1363,,official,https://martinelle.com/fr/vins/
+rhone-rvf-400878,Vignobles André Brunel,rhone-rvf-400878-cuvee-centenaire,Cuvée Centenaire,rouge,rh-1336,,official,https://andre-brunel.fr/nos.vins-79.php
+rhone-rvf-400878,Vignobles André Brunel,rhone-rvf-400878-les-cailloux-rouge,Les Cailloux,rouge,rh-1336,,official,https://andre-brunel.fr/nos.vins-79.php
+rhone-rvf-400878,Vignobles André Brunel,rhone-rvf-400878-les-cailloux-blanc,Les Cailloux,blanc,rh-1336,,official,https://andre-brunel.fr/nos.vins-79.php
+rhone-rvf-4572133,Vignobles Chirat,rhone-rvf-4572133-la-rose-brune,La Rose Brune,rouge,rh-1341,,official,https://www.vignobles-chirat.com/fr/12-nos-vins
+rhone-rvf-4572133,Vignobles Chirat,rhone-rvf-4572133-les-chays,Les Chays,blanc,rh-1339,,official,https://www.vignobles-chirat.com/fr/12-nos-vins
+rhone-rvf-409138,Château de la Font du Loup,rhone-rvf-409138-chateau-rouge,Château de la Font du Loup,rouge,rh-1336,,official,https://lafontduloup.com/fiches-techniques
+rhone-rvf-409138,Château de la Font du Loup,rhone-rvf-409138-chateau-blanc,Château de la Font du Loup,blanc,rh-1336,,official,https://lafontduloup.com/fiches-techniques
+rhone-rvf-400696,Domaine des Espiers,rhone-rvf-400696-les-blaches,Les Blaches,rouge,rh-1366,,official,https://domainedesespiers.com/nos-vins/
+rhone-rvf-4633426,Domaine du Bienheureux,rhone-rvf-4633426-chateauneuf-du-pape-rouge,Châteauneuf-du-Pape,rouge,rh-1336,,secondary,https://www.vinadea.com/fr/vins-aoc-chateauneuf-du-pape-rouge-blanc/2717-chateauneuf-du-pape-domaine-du-bienheureux-rouge-2023-75-cl.html
+rhone-rvf-4697170,Domaine Font de Courtedune,rhone-rvf-4697170-chateauneuf-du-pape-rouge,Châteauneuf-du-Pape,rouge,rh-1336,,secondary,"https://www.larvf.com/domaine-font-de-courtedune,4697170.asp"
+rhone-rvf-4389945,Domaine Pique-Basse,rhone-rvf-4389945-l-atout-du-pique,L’Atout du Pique,blanc,rh-1351,,secondary,https://www.demeter.fr/adherents/earl-desplans/
+rhone-rvf-405289,Pierre Amadieu,rhone-rvf-405289-grand-romane-rouge,Domaine Grand Romane,rouge,rh-1366,,official,https://www.pierre-amadieu.com/produit/domaine-grand-romane-gigondas-rouge/
+rhone-rvf-405289,Pierre Amadieu,rhone-rvf-405289-grand-romane-blanc,Domaine Grand Romane,blanc,rh-1366,,official,https://www.pierre-amadieu.com/produit/domaine-grand-romane-gigondas-blanc/
+rhone-rvf-405289,Pierre Amadieu,rhone-rvf-405289-romane-machotte-rouge,Romane Machotte,rouge,rh-1366,,official,https://www.pierre-amadieu.com/
+rhone-rvf-407706,Domaine de Boisseyt,rhone-rvf-407706-cote-blonde,Côte Blonde,rouge,rh-1341,,official,https://www.deboisseyt.com/domaine/

@@ -105,6 +105,10 @@ func buildRhoneLieuxDits(c extrasConfig) error {
 		center := labelPoint(rings, area)
 		name := prettyName(g.name)
 		id := "rh-ld-" + g.insee + "-" + aoc.Slug(name)
+		// Tain-l'Hermitage's cadastral BESSAR is known in wine as Les Bessards.
+		if id == "rh-ld-26347-bessar" {
+			name = "Les Bessards"
+		}
 		if ids[id] {
 			return fmt.Errorf("duplicate cadastral id %s", id)
 		}

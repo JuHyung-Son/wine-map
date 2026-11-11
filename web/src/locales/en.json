@@ -1,4 +1,5 @@
 {
+  "· RVF에 공개된 생산자 주소를 BAN으로 확인한 위치입니다. 방문 가능 여부나 양조장 출입구를 보장하지 않습니다.": "· Producer address published by RVF and matched against BAN. This does not confirm visitor access or the cellar entrance.",
   "뀌베 {0}개": "Cuvées: {0}",
   "프리오랏 원산지 5단계 선택": "Select a Priorat origin level",
   "프리오랏 전체 원산지 5단계 · {0}개 항목": "All Priorat origin levels · {0} entries",
@@ -6,6 +7,8 @@
   "샹파뉴의 리외디 8,730곳을 지도에 추가했습니다. 확대하면 구역 이름과 경계가 나타나고, 선택한 구역만 강조됩니다. 리외디 경계는 AOC 인정 경계나 생산자 소유 경계가 아닙니다.": "The map now shows 8,730 named cadastral areas (lieux-dits) in Champagne. Zoom in to see their names and boundaries, and select one to highlight it. These are not official AOC or producer property boundaries.",
   "Bollinger의 La Côte aux Enfants 와인에서 포도가 나온 구역으로 이동하고, 지도에서 해당 구역과 연결된 와인을 볼 수 있습니다.": "Open the grape source area from Bollinger’s La Côte aux Enfants wines, or select the area on the map to see the linked wines.",
   "RVF 공개 명부의 샹파뉴 생산자 535곳을 검색할 수 있습니다. 그중 등록 유형과 셀러 주소가 확인된 207곳만 가까이 확대했을 때 RM·NM 핀으로 표시합니다.": "Search 535 Champagne producers from the public RVF directory. Zoom in to see RM and NM pins for the 207 whose registration category and cellar address were both verified.",
+  "Guigal sources La Mouline from a vineyard in Côte Blonde. The producer’s technical sheet lists 89% Syrah, 11% Viognier and 40 months in new oak (no vintage stated).": "Guigal sources La Mouline from a vineyard in Côte Blonde. The producer’s technical sheet lists 89% Syrah, 11% Viognier and 40 months in new oak (no vintage stated).",
+  "A blend from Le Grand Coulet (Sorgues), Les Serres and La Crau Est (Châteauneuf-du-Pape), and Le Pointu (Courthézon). The producer places its La Crau Est plot near the boundary of two cadastral lieux-dits; no exact map link is shown.": "A blend from Le Grand Coulet (Sorgues), Les Serres and La Crau Est (Châteauneuf-du-Pape), and Le Pointu (Courthézon). The producer places its La Crau Est plot near the boundary of two cadastral lieux-dits; no exact map link is shown.",
   "북": "N",
   "동": "E",
   "남동": "SE",

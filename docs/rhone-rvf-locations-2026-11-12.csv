@@ -1,0 +1,947 @@
+producer_id,producer_name,status,reason,address,source_url,coordinate_source,ban_id,longitude,latitude
+e-guigal,E. Guigal,existing,existing_location_preserved,,,,,,
+famille-perrin,Famille Perrin,held,no_complete_numbered_rvf_address,,,,,,
+chateau-de-beaucastel,Château de Beaucastel,added,appellation_directory_gps_in_commune,"730 CHEMIN DE BEAUCASTEL, 84350 Courthézon",https://www.chateauneuf.com/domaines/chateau-beaucastel-vins-chateauneuf-du-pape/,official-directory,,4.8516,44.1046
+chateau-pesquie,Château Pesquié,existing,existing_location_preserved,,,,,,
+jaillance,Jaillance,existing,existing_location_preserved,,,,,,
+m-chapoutier,M. Chapoutier,existing,existing_location_preserved,,,,,,
+cave-de-tain,Cave de Tain,existing,existing_location_preserved,,,,,,
+chateau-d-aqueria,Château d'Aqueria,held,no_complete_numbered_rvf_address,,,,,,
+chateau-grillet,Château-Grillet,held,no_complete_numbered_rvf_address,,,,,,
+chateau-mourgues-du-gres,Château Mourgues du Grès,held,no_ban_housenumber,,,,,,
+chateau-rayas,Château Rayas,held,no_complete_numbered_rvf_address,,,,,,
+clos-des-papes,Clos des Papes,added,appellation_directory_gps_in_commune,"13, avenue Pierre de Luxembourg, 84230 Châteauneuf-du-Pape",https://www.chateauneuf.com/domaines/clos-des-papes-vins-chateauneuf-du-pape/,official-directory,,4.8352,44.0519
+domaine-alain-graillot,Domaine Alain Graillot,added,rvf_address_exact_ban,105 Chemin des Chenes Verts 26600 Pont-de-l'Isère,"https://www.larvf.com/,domaine-alain-graillot,10627,400529.asp",rvf-ban-housenumber,26250_0038_00105,4.881431,45.031054
+domaine-auguste-clape,Domaine Auguste Clape,held,no_complete_numbered_rvf_address,,,,,,
+domaine-de-la-janasse,Domaine de la Janasse,existing,existing_location_preserved,,,,,,
+domaine-de-la-mordoree,Domaine de la Mordorée,existing,existing_location_preserved,,,,,,
+domaine-des-bernardins,Domaine des Bernardins,existing,existing_location_preserved,,,,,,
+domaine-du-vieux-telegraphe,Domaine du Vieux Télégraphe,existing,existing_location_preserved,,,,,,
+domaine-georges-vernay,Domaine Georges Vernay,existing,existing_location_preserved,,,,,,
+domaine-jamet,Domaine Jamet,existing,existing_location_preserved,,,,,,
+domaine-jean-louis-chave,Domaine Jean-Louis Chave,held,no_complete_numbered_rvf_address,,,,,,
+domaine-marcel-richaud,Domaine Marcel Richaud,existing,existing_location_preserved,,,,,,
+domaine-saint-prefert,Domaine Saint-Préfert,existing,existing_location_preserved,,,,,,
+domaine-santa-duc,Domaine Santa Duc,existing,existing_location_preserved,,,,,,
+domaine-yves-cuilleron,Cave Yves Cuilleron,existing,existing_location_preserved,,,,,,
+paul-jaboulet-aine,Paul Jaboulet Aîné,added,rvf_address_exact_ban,25 Place du Taurobole 26600 Tain-l'Hermitage,"https://www.larvf.com/,paul-jaboulet-aine,10610,401151.asp",rvf-ban-housenumber,26347_0580_00025,4.836916,45.070626
+delas-freres,Delas Frères,existing,existing_location_preserved,,,,,,
+domaine-alain-voge,Domaine Alain Voge,existing,existing_location_preserved,,,,,,
+domaine-andre-perret,Domaine André Perret,existing,existing_location_preserved,,,,,,
+domaine-belle,Domaine Belle,existing,existing_location_preserved,,,,,,
+domaine-bernard-faurie,Domaine Bernard Faurie,held,weak_ban_match,,,,,,
+domaine-bernard-gripa,Domaine Bernard Gripa,held,no_complete_numbered_rvf_address,,,,,,
+domaine-bernard-levet,Vignobles Levet,existing,existing_location_preserved,,,,,,
+domaine-christophe-pichon,Maison Christophe Pichon,existing,existing_location_preserved,,,,,,
+domaine-clusel-roch,Clusel-Roch,existing,existing_location_preserved,,,,,,
+domaine-combier,Domaine Combier,existing,existing_location_preserved,,,,,,
+domaine-courbis,Domaine Courbis,held,no_complete_numbered_rvf_address,,,,,,
+domaine-coursodon,Domaine Coursodon,existing,existing_location_preserved,,,,,,
+domaine-de-la-chapelle-hermitage,Domaine de La Chapelle,existing,existing_location_preserved,,,,,,
+domaine-des-entrefaux,Domaine des Entrefaux,existing,existing_location_preserved,,,,,,
+domaine-des-remizieres,Domaine des Remizières,existing,existing_location_preserved,,,,,,
+domaine-du-colombier,Domaine du Colombier,added,rvf_address_exact_ban,175 Route des Alpes 26600 Mercurol-Veaunes,"https://www.larvf.com/domaine-du-colombier,10627,402517.asp",rvf-ban-housenumber,26179_0012_00175,4.876396,45.069792
+domaine-du-coulet,Domaine du Coulet,existing,existing_location_preserved,,,,,,
+domaine-du-monteillet,Domaine du Monteillet,existing,existing_location_preserved,,,,,,
+domaine-du-pegau,Domaine du Pegau,existing,existing_location_preserved,,,,,,
+domaine-du-tunnel,Domaine du Tunnel,existing,existing_location_preserved,,,,,,
+domaine-eric-et-joel-durand,Domaine Eric et Joël Durand,held,no_complete_numbered_rvf_address,,,,,,
+domaine-faury,Domaine Viticole Lionel Faury,held,no_ban_housenumber,,,,,,
+domaine-franck-balthazar,Domaine Franck Balthazar,held,no_complete_numbered_rvf_address,,,,,,
+domaine-francois-villard,Domaine François Villard,existing,existing_location_preserved,,,,,,
+domaine-garon,Domaine Garon,existing,existing_location_preserved,,,,,,
+domaine-gilles-barge,Domaine Barge,existing,existing_location_preserved,,,,,,
+domaine-gonon,Domaine Pierre Gonon,held,no_complete_numbered_rvf_address,,,,,,
+domaine-guillaume-gilles,Domaine Guillaume Gilles,held,no_complete_numbered_rvf_address,,,,,,
+domaine-jean-claude-marsanne,Domaine Jean-Claude Marsanne,added,rvf_address_exact_ban,25 Avenue Ozier 07300 Mauves,"https://www.larvf.com/,domaine-jean-claude-marsanne,12670,4258141.asp",rvf-ban-housenumber,07152_0058_00025,4.830252,45.037629
+domaine-jean-michel-gerin,Domaine Jean-Michel Gerin,existing,existing_location_preserved,,,,,,
+domaine-les-bruyeres,Domaine Les Bruyères,existing,existing_location_preserved,,,,,,
+domaine-louis-cheze,Domaine Louis Chèze,held,no_complete_numbered_rvf_address,,,,,,
+domaine-marc-sorrel,Domaine Marc Sorrel,existing,existing_location_preserved,,,,,,
+domaine-niero,Domaine Niero,existing,existing_location_preserved,,,,,,
+domaine-pierre-gaillard,Domaine Pierre Gaillard,existing,existing_location_preserved,,,,,,
+domaine-pierre-jean-villa,Domaine Pierre-Jean Villa,existing,existing_location_preserved,,,,,,
+domaine-thierry-allemand,Domaine Thierry Allemand,added,rvf_address_exact_ban,22 Impasse des Granges 07130 Cornas,"https://www.larvf.com/domaine-thierry-allemand,10616,401021.asp",rvf-ban-housenumber,07070_0095_00022,4.848731,44.96198
+domaine-vincent-paris,Domaine Vincent Paris,held,no_complete_numbered_rvf_address,,,,,,
+domaine-yann-chave,Domaine Yann Chave,held,no_ban_housenumber,,,,,,
+ferraton-pere-et-fils,Ferraton Père & Fils,existing,existing_location_preserved,,,,,,
+jean-luc-colombo,Vins Jean-Luc Colombo,existing,existing_location_preserved,,,,,,
+les-vins-de-vienne,Les Vins de Vienne,existing,existing_location_preserved,,,,,,
+michel-et-stephane-ogier,Stéphane Ogier,existing,existing_location_preserved,,,,,,
+rene-rostaing,Domaine Rostaing,existing,existing_location_preserved,,,,,,
+vidal-fleury,Vidal-Fleury,existing,existing_location_preserved,,,,,,
+moulin-de-la-gardette,Moulin de la Gardette,added,rvf_address_exact_ban,11 Place Gabrielle Andéol 84190 Gigondas,"https://www.larvf.com/,moulin-de-la-gardette,10628,401143.asp",rvf-ban-housenumber,84049_0117_00011,5.004466,44.163402
+domaine-de-l-oratoire-saint-martin,Domaine de l’Oratoire Saint-Martin,existing,existing_location_preserved,,,,,,
+tardieu-laurent,Maison Tardieu-Laurent,held,no_complete_numbered_rvf_address,,,,,,
+domaine-font-de-michelle,Domaine Font de Michelle,added,rvf_address_exact_ban,14 Impasse des Vignerons 84370 Bédarrides,"https://www.larvf.com/,domaine-font-de-michelle,10612,401231.asp",rvf-ban-housenumber,84016_0389_00014,4.888221,44.044479
+chateau-la-nerthe,Château La Nerthe,existing,existing_location_preserved,,,,,,
+chateau-d-or-et-de-gueules,Château d’Or et de Gueules,held,no_complete_numbered_rvf_address,,,,,,
+domaine-jaume,Domaine Jaume,existing,existing_location_preserved,,,,,,
+domaine-achard-vincent,Domaine Achard-Vincent,held,no_complete_numbered_rvf_address,,,,,,
+chateau-mont-redon,Château Mont-Redon,added,appellation_directory_gps_in_commune,"Chemin de Maucoil, 84230 Châteauneuf-du-Pape",https://www.chateauneuf.com/domaines/chateau-mont-redon-vins-chateauneuf-du-pape/,official-directory,,4.8112,44.0824
+chateau-val-joanis,Château Val Joanis,held,no_complete_numbered_rvf_address,,,,,,
+domaine-de-fondreche,Domaine de Fondrèche,existing,existing_location_preserved,,,,,,
+domaine-les-pallieres,Domaine Les Pallières,existing,existing_location_preserved,,,,,,
+chateau-de-fonsalette,Château de Fonsalette,held,no_complete_numbered_rvf_address,,,,,,
+chateau-de-segries,Château de Ségriès,held,no_complete_numbered_rvf_address,,,,,,
+domaine-de-marcoux,Domaine de Marcoux,existing,existing_location_preserved,,,,,,
+domaine-de-cristia,Château Cristia (Domaine de Cristia),existing,existing_location_preserved,,,,,,
+domaine-de-la-charbonniere,Domaine de la Charbonnière,held,appellation_gps_commune_not_confirmed,,,,,,
+domaine-barroche,Domaine la Barroche,added,rvf_address_exact_ban,16 Chemin du Clos 84230 Châteauneuf-du-Pape,"https://www.larvf.com/,domaine-de-la-barroche,10612,2010665.asp",rvf-ban-housenumber,84037_0132_00016,4.834323,44.052242
+domaine-d-andezon,Domaine d’Andezon,held,no_complete_numbered_rvf_address,,,,,,
+domaine-du-cayron,Domaine du Cayron,held,no_complete_numbered_rvf_address,,,,,,
+domaine-de-fenouillet,Domaine de Fenouillet,existing,existing_location_preserved,,,,,,
+domaine-du-pere-caboche,Domaine du Père Caboche,added,rvf_address_exact_ban,5 Impasse Martial Imbart 84230 Châteauneuf-du-Pape,"https://www.larvf.com/domaine-du-pere-caboche,10612,407971.asp",rvf-ban-housenumber,84037_0545_00005,4.838355,44.059715
+le-clos-du-caillou,Le Clos du Caillou,held,shared_coordinate,,,,,,
+domaine-du-gour-de-chaule,Domaine Gour de Chaule,existing,existing_location_preserved,,,,,,
+clos-du-mont-olivet,Clos du Mont-Olivet,added,appellation_directory_gps_in_commune,"3 CHEMIN DU BOIS DE LA VILLE, 84230 Châteauneuf-du-Pape",https://www.chateauneuf.com/domaines/clos-mont-olivet-vins-chateauneuf-du-pape/,official-directory,,4.829,44.0553
+domaine-du-coriancon,Domaine Vallot — Le Coriançon,held,no_complete_numbered_rvf_address,,,,,,
+domaine-de-la-ferme-saint-martin,Domaine de la Ferme Saint-Martin,existing,existing_location_preserved,,,,,,
+chateau-de-la-verrerie,Château de la Verrerie,added,rvf_address_exact_ban,1810 Route du Luberon 84360 Puget,"https://www.larvf.com/chateau-la-verrerie,10621,400316.asp",rvf-ban-housenumber,84093_i3jp1n_01810,5.263763,43.760004
+domaine-pelaquie,Domaine Pélaquié,existing,existing_location_preserved,,,,,,
+cellier-des-dauphins,Cellier des Dauphins,held,no_complete_numbered_rvf_address,,,,,,
+chateau-fortia,Château Fortia,held,appellation_gps_commune_not_confirmed,,,,,,
+arnoux-et-fils,Arnoux & Fils,existing,existing_location_preserved,,,,,,
+domaine-lafond-roc-epine,Domaine Lafond Roc-Epine,added,appellation_directory_gps_in_commune,"ROUTE DES VIGNOBLES, 30126 Tavel",https://www.chateauneuf.com/domaines/domaine-lafond-roc-epine-vins-chateauneuf-du-pape/,official-directory,,4.6947,44.0119
+domaine-carod,Domaine Carod,held,no_complete_numbered_rvf_address,,,,,,
+domaine-alary,Domaine Alary,existing,existing_location_preserved,,,,,,
+domaine-charvin,Domaine Charvin,held,no_complete_numbered_rvf_address,,,,,,
+maison-sinnae,Maison Sinnae (Laudun cooperative),held,no_complete_numbered_rvf_address,,,,,,
+domaine-de-beaurenard,Domaine de Beaurenard,held,no_ban_housenumber,,,,,,
+chateau-de-nages,Château de Nages,held,no_complete_numbered_rvf_address,,,,,,
+domaine-des-bosquets,Domaine des Bosquets,existing,existing_location_preserved,,,,,,
+domaine-montirius,Domaine Montirius,added,rvf_address_exact_ban,1536 Route de Sainte-Edwige 84260 Sarrians,"https://www.larvf.com/,domaine-montirius,10637,405097.asp",rvf-ban-housenumber,84122_0142_01536,4.958193,44.105001
+chateau-unang,Château Unang,held,no_complete_numbered_rvf_address,,,,,,
+le-vieux-donjon,Le Vieux Donjon,held,no_complete_numbered_rvf_address,,,,,,
+domaine-grand-veneur,Domaine Grand Veneur,existing,existing_location_preserved,,,,,,
+vignerons-d-estezargues,Les Vignerons d’Estézargues,added,rvf_address_exact_ban,478 Route des Grés 30390 Estézargues,"https://www.larvf.com/,cave-des-vignerons-d-estezargues,10622,400032.asp",rvf-ban-housenumber,30107_0054_00478,4.638509,43.947475
+clos-saint-jean,Clos Saint-Jean,held,no_complete_numbered_rvf_address,,,,,,
+ogier,Maison Ogier,existing,existing_location_preserved,,,,,,
+domaine-rabasse-charavin,Domaine Rabasse Charavin,existing,existing_location_preserved,,,,,,
+domaine-roger-sabon,Domaine Roger Sabon,existing,existing_location_preserved,,,,,,
+domaine-de-la-solitude,Domaine de la Solitude,held,no_complete_numbered_rvf_address,,,,,,
+gabriel-meffre,Maison Gabriel Meffre,existing,existing_location_preserved,,,,,,
+domaine-raymond-usseglio,Domaine Usseglio Raymond & Fils,held,no_ban_housenumber,,,,,,
+chateau-des-tours,Château des Tours,held,no_ban_housenumber,,,,,,
+domaine-giraud,Domaine Giraud,held,no_ban_housenumber,,,,,,
+ortas-cave-de-rasteau,Ortas — La Cave de Rasteau,held,no_complete_numbered_rvf_address,,,,,,
+domaine-de-la-monardiere,Domaine de la Monardière,added,rvf_address_exact_ban,930 Chemin des Abreuvoirs 84190 Vacqueyras,"https://www.larvf.com/,domaine-de-la-monardiere,10637,400655.asp",rvf-ban-housenumber,84136_30vnal_00930,4.979663,44.147405
+domaine-de-l-espigouette,Domaine de l’Espigouette,held,no_complete_numbered_rvf_address,,,,,,
+chateau-de-la-gardine,Château de la Gardine,added,appellation_directory_gps_in_commune,"ROUTE DE ROQUEMAURE, 84230 Châteauneuf-du-Pape",https://www.chateauneuf.com/domaines/chateau-gardine-vins-chateauneuf-du-pape/,official-directory,,4.813699,44.062981
+domaine-brusset,Domaine Brusset,existing,existing_location_preserved,,,,,,
+domaine-de-font-sane,Domaine de Font-Sane,held,no_complete_numbered_rvf_address,,,,,,
+domaine-pierre-usseglio,Domaine Pierre Usseglio & Fils,existing,existing_location_preserved,,,,,,
+clos-des-cazaux,Le Clos des Cazaux,existing,existing_location_preserved,,,,,,
+chateau-de-valcombe,Château de Valcombe,held,no_complete_numbered_rvf_address,,,,,,
+domaine-le-sang-des-cailloux,Domaine Le Sang des Cailloux,existing,existing_location_preserved,,,,,,
+chateau-la-canorgue,Château la Canorgue,added,rvf_address_exact_ban,850 Route du Pont Julien 84480 Bonnieux,"https://www.larvf.com/,chateau-la-canorgue,10621,400165.asp",rvf-ban-housenumber,84020_0700_00850,5.31477,43.830853
+domaine-du-trapadis,Domaine du Trapadis,existing,existing_location_preserved,,,,,,
+domaine-des-amouriers,Domaine des Amouriers,added,rvf_address_exact_ban,5801 Route de la Garrigue de l'Etang 84260 Sarrians,"https://www.larvf.com/,domaine-des-armouriers,10622,2015733.asp",rvf-ban-housenumber,84122_0058_05801,4.965554,44.141084
+clos-de-trias,Domaine Clos de Trias,existing,existing_location_preserved,,,,,,
+domaine-raspail-ay,Domaine Raspail-Ay,added,rvf_address_exact_ban,737 Route des Princes d'Orange 84190 Gigondas,"https://www.larvf.com/,domaine-raspail-ay,10628,400974.asp",rvf-ban-housenumber,84049_0070_00737,4.994062,44.165854
+domaine-maby,Domaine Maby,added,rvf_address_exact_ban,249 Rue Saint-Vincent 30126 Tavel,"https://www.larvf.com/domaine-maby,10630,403001.asp",rvf-ban-housenumber,30326_0112_00249,4.697792,44.013896
+domaine-de-la-citadelle,Domaine de la Citadelle,added,rvf_address_exact_ban,601 Route de Cavaillon 84560 Ménerbes,"https://www.larvf.com/domaine-de-la-citadelle,10621,400652.asp",rvf-ban-housenumber,84073_0029_00601,5.197821,43.84477
+domaine-gramenon,Domaine Gramenon,existing,existing_location_preserved,,,,,,
+chateau-de-vaudieu,Château de Vaudieu,added,appellation_directory_gps_in_commune,"501 ROUTE DE COURTHEZON, 84230 Châteauneuf-du-Pape",https://www.chateauneuf.com/domaines/chateau-vaudieu-vins-chateauneuf-du-pape/,official-directory,,4.8458,44.07
+domaine-de-longue-toque,Domaine de Longue Toque,existing,existing_location_preserved,,,,,,
+chateau-de-saint-cosme,Château de Saint Cosme,added,rvf_address_exact_ban,126 Route des Florêts 84190 Gigondas,"https://www.larvf.com/chateau-de-saint-cosme,10628,402902.asp",rvf-ban-housenumber,84049_0072_00126,5.007161,44.167396
+domaine-henri-bonneau,Domaine Henri Bonneau,added,rvf_address_exact_ban,35 Rue Joseph Ducos 84230 Châteauneuf-du-Pape,"https://www.larvf.com/domaine-henri-bonneau,10612,401164.asp",rvf-ban-housenumber,84037_0438_00035,4.830159,44.056613
+prieure-de-montezargues,Prieuré de Montézargues,held,no_complete_numbered_rvf_address,,,,,,
+domaine-de-durban,Domaine de Durban,existing,existing_location_preserved,,,,,,
+chateau-de-montfaucon,Château de Montfaucon,held,weak_ban_match,,,,,,
+domaine-de-montine,Domaine de Montine,held,no_complete_numbered_rvf_address,,,,,,
+maison-nicolas-perrin,Maison Les Alexandrins (anciennement Nicolas Perrin),existing,existing_location_preserved,,,,,,
+domaine-les-hautes-cances,Domaine Les Hautes Cances,held,no_complete_numbered_rvf_address,,,,,,
+domaine-saint-damien,Domaine Saint Damien,held,no_complete_numbered_rvf_address,,,,,,
+chateau-redortier,Château Redortier,held,no_complete_numbered_rvf_address,,,,,,
+domaine-bosquet-des-papes,Domaine Bosquet des Papes,held,no_complete_numbered_rvf_address,,,,,,
+domaine-de-montvac,Domaine de Montvac,existing,existing_location_preserved,,,,,,
+domaine-de-la-remejeanne,Domaine La Réméjeanne,held,no_complete_numbered_rvf_address,,,,,,
+domaine-la-garrigue,Domaine La Garrigue,held,no_complete_numbered_rvf_address,,,,,,
+domaine-paul-autard,Domaine Paul Autard,held,no_complete_numbered_rvf_address,,,,,,
+domaine-du-grapillon-d-or,Domaine du Grapillon d’Or,held,no_complete_numbered_rvf_address,,,,,,
+domaine-de-la-vieille-julienne,Domaine de la Vieille Julienne,added,appellation_directory_gps_in_commune,"750 ROUTE DE COURTHEZON, 84100 Orange",https://www.chateauneuf.com/domaines/domaine-vieille-julienne-vins-chateauneuf-du-pape/,official-directory,,4.8161,44.0956
+domaine-la-bouissiere,Domaine La Bouïssière,existing,existing_location_preserved,,,,,,
+domaine-du-vieux-lazaret,Domaine du Vieux Lazaret,existing,existing_location_preserved,,,,,,
+domaine-chaume-arnaud,Domaine Chaume-Arnaud,held,no_complete_numbered_rvf_address,,,,,,
+maison-brotte,Maison Brotte,held,no_complete_numbered_rvf_address,,,,,,
+chateau-de-nalys,Château de Nalys,held,no_complete_numbered_rvf_address,,,,,,
+les-vignerons-createurs,Les Vignerons Créateurs,held,weak_ban_match,,,,,,
+domaine-de-grangeneuve,Domaine de Grangeneuve,added,rvf_address_exact_ban,1200 Route des Esplanes 26230 Roussas,"https://www.larvf.com/domaine-de-grangeneuve,10620,408561.asp",rvf-ban-housenumber,26284_0004_01200,4.775027,44.431858
+chateau-dorsan,Château d’Orsan,held,no_complete_numbered_rvf_address,,,,,,
+chateau-de-fontsegugne,Château de Fontségugne,held,no_complete_numbered_rvf_address,,,,,,
+domaine-la-cabotte,Domaine La Cabotte,held,street_or_number_mismatch,,,,,,
+vignolis,Vignolis,held,no_complete_numbered_rvf_address,,,,,,
+cave-la-comtadine,Cave La Comtadine,held,no_complete_numbered_rvf_address,,,,,,
+terroir-daronton,Terroir Daronton,held,no_complete_numbered_rvf_address,,,,,,
+domaine-de-la-chesnay,Domaine de la Chesnay,held,no_complete_numbered_rvf_address,,,,,,
+les-vignerons-de-valleon,Les Vignerons de Valléon,held,no_complete_numbered_rvf_address,,,,,,
+domaine-saladin,Domaine Saladin,held,no_complete_numbered_rvf_address,,,,,,
+domaine-sainte-anne,Domaine Sainte Anne,held,no_complete_numbered_rvf_address,,,,,,
+cave-de-saint-maurice,Cave de Saint-Maurice,held,no_complete_numbered_rvf_address,,,,,,
+domaine-les-grands-bois,Domaine Les Grands Bois,added,rvf_address_exact_ban,55 Avenue Jean Jaurés 84290 Sainte-Cécile-les-Vignes,"https://www.larvf.com/domaine-les-grands-bois,10622,404457.asp",rvf-ban-housenumber,84106_0423_00055,4.883799,44.23933
+domaine-des-gravennes,Domaine des Gravennes,held,no_complete_numbered_rvf_address,,,,,,
+clos-bellane,Clos Bellane,held,no_complete_numbered_rvf_address,,,,,,
+domaine-de-cousignac,Domaine de Cousignac,held,no_complete_numbered_rvf_address,,,,,,
+domaine-billon-christophe,Domaine Christophe Billon,existing,existing_location_preserved,,,,,,
+domaine-duclaux,Domaine Benjamin et David Duclaux,existing,existing_location_preserved,,,,,,
+domaine-burgaud,Domaine Burgaud,existing,existing_location_preserved,,,,,,
+domaine-mayard,Domaine Mayard,existing,existing_location_preserved,,,,,,
+domaine-la-graveirette,Domaine de la Graveirette,existing,existing_location_preserved,,,,,,
+domaine-jerome-gradassi,Domaine Jérôme Gradassi,existing,existing_location_preserved,,,,,,
+domaine-semaska,Domaine Christophe Semaska,existing,existing_location_preserved,,,,,,
+rhone-rvf-4291454,Alyssas,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407127,Andéol Salavert,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-401366,Arbalestrier,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403780,Bouachon,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4469051,Caroline Bonnefoy,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408505,Cave Coopérative de Valdèze,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407989,Cave Coopérative des Vignerons,added,rvf_address_exact_ban,48 Avenue du Général de Gaulle 30200 Bagnols-sur-Cèze,"https://www.larvf.com/cave-cooperative-des-vignerons,10623,407989.asp",rvf-ban-housenumber,30028_0540_00048,4.626051,44.162091
+rhone-rvf-4021172,Cave Coopérative Intercommunale d'Alba-la-Romaine,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404443,Cave Coopérative La Gaillarde,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402583,Cave Coopérative Saint-Marc,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407998,Cave Coopérative Victor Contis,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4342957,Cave coopérative vinicole Beaumont du Ventoux,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407113,Cave de Bonnieux,added,rvf_address_exact_ban,4290 Route de la Gare 84480 Bonnieux,"https://www.larvf.com/cave-de-bonnieux,10621,407113.asp",rvf-ban-housenumber,84020_zfry2d_04290,5.275832,43.853654
+rhone-rvf-404047,Cave de Cairanne,held,shared_coordinate,,,,,,
+rhone-rvf-406407,Cave de Clairmont,added,rvf_address_exact_ban,755 Route des Vignes 26600 Beaumont-Monteux,"https://www.larvf.com/cave-des-clairmonts,10627,406407.asp",rvf-ban-housenumber,26038_0111_00755,4.914252,45.027331
+rhone-rvf-403011,Cave de Costebelle,added,rvf_address_exact_ban,2 Avenue des Alpes 26790 Tulette,"https://www.larvf.com/cave-de-costebelle,10622,403011.asp",rvf-ban-housenumber,26357_0004_00002,4.930638,44.286002
+rhone-rvf-404395,Cave de La Suzienne,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402993,Cave de Lourmarin Cadenet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404432,Cave de Maubec,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407535,Cave de Péage-de-Roussillon,added,rvf_address_exact_ban,35 Rue du Port Vieux 38550 Le Péage-de-Roussillon,"https://www.larvf.com/cave-de-peage-de-roussillon,10633,407535.asp",rvf-ban-housenumber,38298_0590_00035,4.791702,45.375565
+rhone-rvf-405000,Cave de Saint-Désirat,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4287871,Cave de Saint Montan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403073,Cave de Saint-Pantaléon-les-Vignes,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404360,Cave de Saint-Paulet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403037,Cave de Sarras,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404361,Cave de Vacqueyras,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404447,Cave des Coteaux de Visan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405975,Cave des Grand Grés,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405298,Cave des Roches Blanches,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403074,Cave des Vignerons d’Orsan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402986,Cave des Vignerons de Rochegude,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405288,Cave des Vignerons de Saint-Étienne des Sorts,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400019,Cave des Vignerons de Saint-Gervais,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015700,Cave des Vignerons de Saint Laurent de Carnols,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4406845,Cave des Vignerons de Sainte-Cécile des Vignes,held,conflicting_directory_addresses,,,,,,
+rhone-rvf-407994,Cave des Vignerons de Vénéjan Saint-Nazaire,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408773,Cave des Vignerons Rhôdaniens,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403785,Cave des Vins du Cru de Lirac,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408763,Cave La Courtoise,added,rvf_address_exact_ban,1030 Route de la Courtoise 84210 Saint-Didier,"https://www.larvf.com/cave-la-courtoise,10624,408763.asp",rvf-ban-housenumber,84108_nzobf8_01030,5.106641,44.024392
+rhone-rvf-4288548,Cave La Romaine,added,rvf_address_exact_ban,95 Chemin de Saumelongue 84110 Vaison-la-Romaine,"https://www.larvf.com/cave-la-romaine,10014,4288548.asp",rvf-ban-housenumber,84137_0812_00095,5.071256,44.245512
+rhone-rvf-407982,Cave Le Gravillas,added,rvf_address_exact_ban,76 Chemin de la Diffre 84110 Sablet,"https://www.larvf.com/cave-le-gravillas,10622,407982.asp",rvf-ban-housenumber,84104_0011_00076,5.006677,44.199274
+rhone-rvf-407981,Cave Les Vignerons de Megier,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402582,Cave Les Vignerons de Tavel,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405990,Cave Terraventoux,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402919,Caves des Vignerons de Laudun,held,weak_ban_match,,,,,,
+rhone-rvf-403790,Cellier des Chartreux,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403762,Cellier des Princes,added,appellation_directory_gps_in_commune,"758 ROUTE D'ORANGE, 84350 Courthezon",https://www.chateauneuf.com/domaines/cellier-des-princes-vins-chateauneuf-du-pape/,official-directory,,4.8723,44.0965
+rhone-rvf-403778,Cellier Saint-Valentin,held,commune_mismatch,,,,,,
+rhone-rvf-408730,Chantecôtes,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404451,Chartreuse de Valbonne,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404039,Château Beaubois,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403079,Château Beauchêne,held,appellation_gps_conflicts_with_ban,,,,,,
+rhone-rvf-403086,Château Belair-Lafage,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408757,Château Bizard,added,rvf_address_exact_ban,460 Chemin de Bizard 26780 Allan,"https://www.larvf.com/chateau-bizard,10620,408757.asp",rvf-ban-housenumber,26005_0015_00460,4.785694,44.476461
+rhone-rvf-400069,Château Bouchassy,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400079,Château Cabrières,added,appellation_directory_gps_in_commune,"ROUTE D'ORANGE, 84230 Châteauneuf-du-Pape",https://www.chateauneuf.com/domaines/chateauneuf-com-annuaire-vignerons-chateau-cabrieres/,official-directory,,4.8269,44.0808
+rhone-rvf-4468604,Château Campagne Bacchus,held,weak_ban_match,,,,,,
+rhone-rvf-4254181,Château Correnson,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4021376,Château d'Hugues,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404362,Château de Bastet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407116,Château de Bourdines,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400148,Château de Campuget,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407788,Château de Clapier,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-401195,Château de l’Amarine,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407661,Château de la Croix des Pins,added,rvf_address_exact_ban,902 Chemin de la Combe 84380 Mazan,"https://www.larvf.com/chateau-de-la-croix-des-pins,10624,407661.asp",rvf-ban-housenumber,84072_0560_00902,5.11927,44.081389
+rhone-rvf-409138,Château de la Font du Loup,added,appellation_directory_public_gps,"Route de Châteauneuf-du-Pape, 84350 Courthézon",https://www.chateauneuf.com/domaines/chateau-font-loup-vins-chateauneuf-du-pape/,official-directory,,4.8739,44.0604
+rhone-rvf-4253773,Château de la Selve,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400173,Château de la Tuilerie,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4285027,Château de Manissy,held,appellation_gps_commune_not_confirmed,,,,,,
+rhone-rvf-400179,Château de Marjolet,added,rvf_address_exact_ban,184 Allee des Platanes 30330 Gaujac,"https://www.larvf.com/chateau-de-marjolet,10623,400179.asp",rvf-ban-housenumber,30127_0068_00184,4.580226,44.078876
+rhone-rvf-406559,Château de Mille,added,rvf_address_exact_ban,2650 Route de Bonnieux 84400 Apt,"https://www.larvf.com/,chateau-de-mille,12670,406559.asp",rvf-ban-housenumber,84003_0108_02650,5.34967,43.867378
+rhone-rvf-407124,Château de Montmirail,added,rvf_address_exact_ban,204 Cours Stassart 84190 Vacqueyras,"https://www.larvf.com/chateau-de-montmirail,10628,407124.asp",rvf-ban-housenumber,84136_0024_00204,4.983157,44.138904
+rhone-rvf-403084,Château de Panery,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402599,Château de Rouanne,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4347233,Château de Ruth,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403800,Château de Trinquevedel,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408734,Château des Coccinelles,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402923,Château des Fines Roches,held,street_or_number_mismatch,,,,,,
+rhone-rvf-4350905,Château des Roques,added,rvf_address_exact_ban,774 Route des Roques 84260 Sarrians,"https://www.larvf.com/,chateau-des-roques,12670,4350905.asp",rvf-ban-housenumber,84122_0232_00774,4.976458,44.127134
+rhone-rvf-402554,Château des Tourettes,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402918,Château du Bord,added,appellation_directory_gps_in_commune,"Avenue Saint Pierre de Luxembourg, 84230 Châteauneuf-du-Pape",https://www.chateauneuf.com/domaines/chateau-bord-vins-chateauneuf-du-pape/,official-directory,,4.8352,44.0521
+rhone-rvf-405274,Château du Mont Aigu,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408514,Château du Mont Thabor,added,appellation_directory_gps_in_commune,"16 Route Départementale 907, 84370 Bédarrides",https://www.chateauneuf.com/domaines/chateau-mont-thabor-vins-chateauneuf-du-pape/,official-directory,,4.8908,44.0461
+rhone-rvf-4602728,Château du Mourre du Tendre,added,rvf_address_exact_ban,1028 Route de la Plaine 84350 Courthézon,"https://www.larvf.com/chateau-du-mourre-du-tendre,4602728.asp",rvf-ban-housenumber,84039_0303_01028,4.879326,44.09921
+rhone-rvf-400217,Château du Trignon,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405286,Château du Vieux Tinel,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405296,Château Edem,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-406231,Château Fontvert,added,rvf_address_exact_ban,15 Chemin de Pierrouret 84160 Lourmarin,"https://www.larvf.com/chateau-fontvert,10621,406231.asp",rvf-ban-housenumber,84068_0695_00015,5.35289,43.767787
+rhone-rvf-403754,Château Gigognan,added,appellation_directory_gps_in_commune,"1180 CHEMIN DU CASTILLON, 84700 Sorgues",https://www.chateauneuf.com/domaines/chateau-gigognan-vins-chateauneuf-du-pape/,official-directory,,4.9023,44.0144
+rhone-rvf-404488,Château Grand-Escalion,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405292,Château Grande Cassagne,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4285067,Château Haut-Musiel,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4253311,Château Husson,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404453,Château Joanny,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4408020,Château Juvenal,added,rvf_address_exact_ban,1080 Route de Caromb 84330 Saint-Hippolyte-le-Graveyron,"https://www.larvf.com/,chateau-juvenal,12670,4408020.asp",rvf-ban-housenumber,84109_0020_01080,5.084863,44.119514
+rhone-rvf-4251702,Château l’Ermitage - Saint-Gilles,held,no_ban_housenumber,,,,,,
+rhone-rvf-404144,Château La Courançonne,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407109,Château La Courbade,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405978,Château La Decelle,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4251565,Château La Dorgonne,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4314776,Château La Rolière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-409155,Château La Tour de Beraud,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404038,Château Lamargue,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4251664,Château Landra,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4865052,Château le Devay,held,street_or_number_mismatch,,,,,,
+rhone-rvf-402925,Château Le Devoy,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4460926,Château Le Plaisir,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405158,Château Les Amoureuses,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-409149,Château Les Eydins,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407662,Château Les Quatre Filles,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404414,Château les Sources de la Marine,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405272,Château Malijay,added,rvf_address_exact_ban,1511 Chemin des Plumes 84150 Jonquières,"https://www.larvf.com/chateau-malijay,10622,405272.asp",rvf-ban-housenumber,84056_0695_01511,4.931692,44.144628
+rhone-rvf-404037,Château Mas Neuf,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015108,Château Maucoil,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402909,Château Mongin,added,appellation_directory_gps_in_commune,"2260 ROUTE DU GRÈS, 84100 Orange",https://www.chateauneuf.com/domaines/chateau-mongin/,official-directory,,4.8021,44.1029
+rhone-rvf-405976,Château Mourier,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405974,Château Moussié,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4740320,Château Pegau,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402613,Château Raspail,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405275,Château Rochecolombe,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407108,Château Roubaud,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400455,Château Saint-Estève d’Uchaux,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-409130,Château Saint-Jean - Travaillan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408614,Château Saint-Louis La Perdrix,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408728,Château Saint-Maurice,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403759,Château Saint-Roch - Roquemaure,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015738,Château Saint-Sauveur,added,rvf_address_exact_ban,1451 Avenue Joseph Vernet 84810 Aubignan,"https://www.larvf.com/,chateau-saint-sauveur,10610,2015738.asp",rvf-ban-housenumber,84004_0450_01451,5.045097,44.102507
+rhone-rvf-400464,Château Signac,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403082,Château Simian,held,appellation_gps_conflicts_with_ban,,,,,,
+rhone-rvf-4460647,Château Sixtine,added,appellation_directory_gps_in_commune,"10 ROUTE DE COURTHÉZON, 84230 Châteauneuf-du-Pape",https://www.chateauneuf.com/domaines/chateau-sixtine-vins-chateauneuf-du-pape/,official-directory,,4.8375,44.0599
+rhone-rvf-408504,Château Terre Forte,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015678,Château Tour des Genêts,held,no_ban_housenumber,,,,,,
+rhone-rvf-408270,Château Turcan,held,no_ban_housenumber,,,,,,
+rhone-rvf-401346,Château Valcombe,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4020288,Chêne Bleu,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4500201,Christophe Curtat,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4251570,Clos de l'Abbé Dubois,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4293075,Clos de L'Oratoire des papes,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408630,Clos de Taman,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-409160,Clos des Boutes,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407526,Clos des Brusquières,added,appellation_directory_gps_in_commune,"23 Route d'Orange, 84230 Chateauneuf-du-Pape",https://www.chateauneuf.com/domaines/clos-des-brusquieres-vins-chateauneuf-du-pape/,official-directory,,4.8303,44.0585
+rhone-rvf-407974,Clos du Calvaire,added,rvf_address_exact_ban,1973 Route de Châteauneuf-du-Pape 84700 Sorgues,"https://www.larvf.com/,vignobles-mayard,10612,407974.asp",rvf-ban-housenumber,84129_0280_01973,4.859019,44.032757
+rhone-rvf-402922,Clos du Joncuas,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4555727,Clos du Père Clément,held,weak_ban_match,,,,,,
+rhone-rvf-401368,Clos Saint-Michel,added,appellation_directory_gps_in_commune,"2505 ROUTE DE CHÂTEAUNEUF-DU-PAPE, 84700 Sorgues",https://www.chateauneuf.com/domaines/clos-saint-michel-vins-chateauneuf-du-pape/,official-directory,,4.8551,44.0369
+rhone-rvf-407111,Collet d'Aygues,held,shared_coordinate,,,,,,
+rhone-rvf-405781,Compagnie Rhodanienne,held,no_ban_housenumber,,,,,,
+rhone-rvf-403774,Cuvée du Vatican,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4386726,Dauvergne Ranvier,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4294292,Domaine Alain Dumarcher,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402985,Domaine Alain Gallety,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-409242,Domaine Albin Jacumin,added,appellation_directory_gps_in_commune,"1 CHEMIN MONSEIGNEUR JULES AVRIL, 84230 Châteauneuf-du-Pape",https://www.chateauneuf.com/domaines/domaine-albin-jacumin-vins-chateauneuf-du-pape/,official-directory,,4.8319,44.0598
+rhone-rvf-4020358,Domaine Aléofane,added,rvf_address_exact_ban,745 Avenue du Vercors 26600 Mercurol-Veaunes,"https://www.larvf.com/,domaine-aleofane,12670,4020358.asp",rvf-ban-housenumber,26179_0131_00745,4.87317,45.068719
+rhone-rvf-408760,Domaine Almoric,added,rvf_address_exact_ban,3 Route de Montelimar 26780 Allan,"https://www.larvf.com/domaine-almoric,10620,408760.asp",rvf-ban-housenumber,26005_0083_00003,4.786265,44.499235
+rhone-rvf-402578,Domaine Amido,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4909064,Domaine Antoine Armanet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4388596,Domaine Armand,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4258214,Domaine Aurélien Chatagnier,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4251671,Domaine Aureto,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402585,Domaine Aymard,held,commune_mismatch,,,,,,
+rhone-rvf-404042,Domaine Balaquère,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408351,Domaine Barou,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4388637,Domaine Bastide Jourdan,added,rvf_address_exact_ban,1414 Avenue Emile Lachaux 84500 Bollène,"https://www.larvf.com/,domaine-bastide-jourdan,12670,4388637.asp",rvf-ban-housenumber,84019_0233_01414,4.768412,44.277617
+rhone-rvf-405283,Domaine Beau Mistral,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404454,Domaine Beaumont,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408751,Domaine Beauvalcinte,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405983,Domaine Belle Feuille,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402586,Domaine Belle-Vue,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4522548,Domaine Benedetti,added,rvf_address_exact_ban,25 Chemin de la Roquette 84370 Bédarrides,"https://www.larvf.com/domaine-benedetti,4522548.asp",rvf-ban-housenumber,84016_0320_00025,4.890757,44.05301
+rhone-rvf-4349318,Domaine Benoît Roseau,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403162,Domaine Bernard Ange,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4292017,Domaine Bernard Chave,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407518,Domaine Berthet-Rayne,added,rvf_address_exact_ban,2334 Route de Caderousse 84350 Courthézon,"https://www.larvf.com/domaine-berthet-rayne,10612,407518.asp",rvf-ban-housenumber,84039_0018_02334,4.853884,44.097363
+rhone-rvf-4346107,Domaine Bertrand Stehelin,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408559,Domaine Bessac,held,weak_ban_match,,,,,,
+rhone-rvf-407964,Domaine Betton,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4410039,Domaine Blachon,added,rvf_address_exact_ban,31 Chemin des Goules 07300 Mauves,"https://www.larvf.com/,domaine-blachon,12670,4410039.asp",rvf-ban-housenumber,07152_0012_00031,4.831554,45.040188
+rhone-rvf-407519,Domaine Bois de Boursan,added,official_address_ban,44 Chemin du Clos 84230 Châteauneuf-du-Pape,https://www.boisdeboursan.fr/indexgb.html,ban-housenumber,84037_0132_00044,4.835364,44.049387
+rhone-rvf-405285,Domaine Boisson,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405002,Domaine Boissonnet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405979,Domaine Bonetto-Fabrol,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402691,Domaine Bonnefond,added,rvf_address_exact_ban,250 Chemin de Mornas 69420 Ampuis,"https://www.larvf.com/,domaine-bonnefond,10618,402691.asp",rvf-ban-housenumber,69007_0372_00250,4.806711,45.517375
+rhone-rvf-403070,Domaine Bouche,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407178,Domaine Boucher,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4469025,Domaine Bouletin,held,street_or_number_mismatch,,,,,,
+rhone-rvf-400583,Domaine Bressy-Masson,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402898,Domaine Bruno et Vincent Delubac,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408568,Domaine Cabassole,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408909,Domaine Calendal,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405287,Domaine Castan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403779,Domaine Castel Oualou,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2009634,Domaine Catherine Cuchet-Béliando,held,street_or_number_mismatch,,,,,,
+rhone-rvf-403173,Domaine Catherine et Pascal Jamet,held,weak_ban_match,,,,,,
+rhone-rvf-4347056,Domaine Catherine Le Goeuil,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403171,Domaine Chaboud,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4497138,Domaine Chambeyron,added,rvf_address_exact_ban,197 Impasse de la Mine 69420 Ampuis,"https://www.larvf.com/,domaine-chambeyron,4497138.asp",rvf-ban-housenumber,69007_0370_00197,4.785182,45.494412
+rhone-rvf-405291,Domaine Chamfort,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-406028,Domaine Champ-Long,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403743,Domaine Chante Cigale,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403763,Domaine Chante-Perdrix,added,appellation_directory_gps_in_commune,"VIGNOBLE NICOLET, 84230 Châteauneuf-du-Pape",https://www.chateauneuf.com/domaines/domaine-chante-perdrix-vins-chateauneuf-du-pape/,official-directory,,4.846864,44.038053
+rhone-rvf-407118,Domaine Chapoton,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405006,Domaine Château Vieux,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4283454,Domaine Chaumard,added,rvf_address_exact_ban,475 Route d’Aubignan 84330 Caromb,"https://www.larvf.com/domaine-chaumard,10014,4283454.asp",rvf-ban-housenumber,84030_0060_00475,5.100858,44.108992
+rhone-rvf-403046,Domaine Chazalis,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408350,Domaine Chez Basile,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4575227,Domaine Christophe Blanc,added,rvf_address_exact_ban,40 Impasse de la Maraze 42410 Saint-Michel-sur-Rhône,"https://www.larvf.com/domaine-christophe-blanc,4575227.asp",rvf-ban-housenumber,42265_0032_00040,4.745246,45.443773
+rhone-rvf-2015101,Domaine Christophe Mestre,added,rvf_address_exact_ban,5 Route de Bédarrides 84230 Châteauneuf-du-Pape,"https://www.larvf.com/,domaine-christophe-mestre,10612,2015101.asp",rvf-ban-housenumber,84037_0063_00005,4.836234,44.054886
+rhone-rvf-4291457,Domaine Claude Dumarcher,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404455,Domaine Clavel - Saint-Gervais,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-401409,Domaine Collonge,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407997,Domaine Combe-Julière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403769,Domaine Comte de Lauze,added,appellation_directory_gps_in_commune,"8 AVENUE DES BOSQUETS, 84230 Châteauneuf-du-Pape",https://www.chateauneuf.com/domaines/domaine-comte-lauze-vins-chateauneuf-du-pape/,official-directory,,4.8323,44.0572
+rhone-rvf-4254594,Domaine Constant-Duquesnoy,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4872117,Domaine Corinne Depeyre,added,rvf_address_exact_ban,872 Chemin du Marquis de Cabassole 26790 Tulette,"https://www.larvf.com/domaine-corinne-depeyre,4872117.asp",rvf-ban-housenumber,26357_0169_00872,4.938557,44.27575
+rhone-rvf-403083,Domaine Corne-Loup,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403783,Domaine Coudoulis,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403075,Domaine Coulange,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4354390,Domaine Courtil-Thibaut,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400518,Domaine Cros de la Mûre,added,appellation_directory_gps_in_commune,"DERBOUX, 84430 Mondragon",https://www.chateauneuf.com/domaines/domaine-cros-mure-vins-chateauneuf-du-pape/,official-directory,,4.7927,44.2575
+rhone-rvf-403781,Domaine Croze-Granier,held,appellation_gps_commune_not_confirmed,,,,,,
+rhone-rvf-404046,Domaine d'Aéria,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408000,Domaine d'Auzières,added,rvf_address_exact_ban,1792 Chemin des Ouzieres 84110 Roaix,"https://www.larvf.com/domaine-d-auzieres,10623,408000.asp",rvf-ban-housenumber,84098_0035_01792,4.999777,44.25743
+rhone-rvf-4518732,Domaine d'Ouréa,added,rvf_address_exact_ban,470 Chemin de Fontbonne 84190 Vacqueyras,"https://www.larvf.com/,domaine-d-ourea,4518732.asp",rvf-ban-housenumber,84136_0039_00470,4.963076,44.147405
+rhone-rvf-4460990,Domaine Darricau-Vaillé,added,rvf_address_exact_ban,47 Boulevard de la Tournelle 84380 Mazan,"https://www.larvf.com/,domaine-darricau-vaille,12670,4460990.asp",rvf-ban-housenumber,84072_0688_00047,5.126529,44.056778
+rhone-rvf-402007,Domaine de Beauchêne,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408005,Domaine de Beaumalric,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408770,Domaine de Bérane,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400577,Domaine de Boissan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4289233,Domaine de Boisserelle,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407706,Domaine de Boisseyt,held,no_ban_housenumber,,,,,,
+rhone-rvf-4389380,Domaine de Boissière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407532,Domaine de Bonserine,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400625,Domaine de Cabasse,added,rvf_address_exact_ban,626 Chemin des Ramières 84110 Séguret,"https://www.larvf.com/domaine-de-cabasse,10623,400625.asp",rvf-ban-housenumber,84126_0083_00626,5.009362,44.235164
+rhone-rvf-404430,Domaine de Campagnol,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408767,Domaine de Caravinserail,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403975,Domaine de Cascavel,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403080,Domaine de Cassan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403155,Domaine de Champal,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4258282,Domaine de Chasselvin,added,rvf_address_exact_ban,10 Chemin des Bosquets 26600 Beaumont-Monteux,"https://www.larvf.com/,domaine-de-chasselvin-,12670,4258282.asp",rvf-ban-housenumber,26038_0016_00010,4.894329,45.033963
+rhone-rvf-404045,Domaine de Coste Chaude,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400632,Domaine de Coyeux,held,no_ban_housenumber,,,,,,
+rhone-rvf-4022753,Domaine de Cressance,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400633,Domaine de Deurre,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4344286,Domaine de Donadille,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407965,Domaine de Fauterie,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402999,Domaine de Fontavin,added,rvf_address_exact_ban,1468 Route de la Plaine 84350 Courthézon,"https://www.larvf.com/domaine-de-fontavin,10637,402999.asp",rvf-ban-housenumber,84039_0303_01468,4.877933,44.102996
+rhone-rvf-4522549,Domaine de Fontbonau,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402927,Domaine de Fontenille,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402575,Domaine de l'Amandine,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402915,Domaine de l'Ameillaud,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4407679,Domaine de l'Ancienne Ecole,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4518717,Domaine de l'Anglore,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4850282,Domaine de l'Argentière,added,rvf_address_exact_ban,100 Chemin de l’Argentiere 84820 Visan,"https://www.larvf.com/domaine-de-l-argentiere,4850282.asp",rvf-ban-housenumber,84150_0070_00100,4.973602,44.305621
+rhone-rvf-4352889,Domaine de l'Arnesque,added,appellation_directory_gps_in_commune,"423 chemin de la Dame, 84150 Jonquières",https://www.chateauneuf.com/domaines/domaine-arnesque-vins-chateauneuf-du-pape/,official-directory,,4.9042,44.1175
+rhone-rvf-408732,Domaine de L'Aure,added,rvf_address_exact_ban,11 Avenue de la Tour 30210 Saint-Hilaire-d'Ozilhan,"https://www.larvf.com/domaine-de-l-aure,10623,408732.asp",rvf-ban-housenumber,30260_0120_00011,4.589365,43.96872
+rhone-rvf-4251659,Domaine de l'Auvières,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4285509,Domaine de l'Echevin,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404397,Domaine de L'Espérouze,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4522544,Domaine de L'Harmas,added,appellation_directory_gps_in_commune,"Quartier Bois Lauzon, 84100 Orange",https://www.chateauneuf.com/domaines/domaine-harmas-vins-chateauneuf-du-pape/,official-directory,,4.8075,44.1381
+rhone-rvf-4296010,Domaine de l'Obrieu,held,street_or_number_mismatch,,,,,,
+rhone-rvf-405985,Domaine de La Bastide,held,shared_coordinate,,,,,,
+rhone-rvf-402992,Domaine de la Bastidonne,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407120,Domaine de la Berthète,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015759,Domaine de la Biscarelle,added,rvf_address_exact_ban,2835 Route du Grès 84100 Orange,"https://www.larvf.com/,domaine-de-la-biscarelle,10612,2015759.asp",rvf-ban-housenumber,84087_1235_02835,4.805293,44.097306
+rhone-rvf-402987,Domaine de la Camarette,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407094,Domaine de La Charité,added,appellation_directory_gps_in_commune,"5 Chemin des Issarts, 30650 Saze",https://www.chateauneuf.com/domaines/domaine-charite-vins-chateauneuf-du-pape/,official-directory,,4.6837,43.941
+rhone-rvf-2409118,Domaine de la Colline Saint-Jean,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403741,Domaine de la Côte de l'Ange,added,appellation_directory_gps_in_commune,"9 CHEMIN LA FONT DU PAPE, 84230 Châteauneuf-du-Pape",https://www.chateauneuf.com/domaines/domaine-cote-ange-vins-chateauneuf-du-pape/,official-directory,,4.8368,44.0563
+rhone-rvf-405007,Domaine de la Côte Sainte-Epine,added,rvf_address_exact_ban,17 Chemin de la Cote Sainte-epine 07300 Saint-Jean-de-Muzols,"https://www.larvf.com/domaine-de-la-cote-sainte-epine,10633,405007.asp",rvf-ban-housenumber,07245_0062_00017,4.805865,45.08016
+rhone-rvf-402906,Domaine de la Croix Blanche,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407985,Domaine de la Crompe,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402636,Domaine de la Garelle,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408766,Domaine de la Gasqui,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402618,Domaine de la Gayère,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403787,Domaine de La Genestière,added,appellation_directory_gps_in_commune,"Chemin de Cravailleux, 30126 Tavel",https://www.chateauneuf.com/domaines/chateau-genestiere-vins-chateauneuf-du-pape/,official-directory,,4.7032,44.009
+rhone-rvf-409128,Domaine de la Grand'Ribe,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-409124,Domaine de la Grande Bellane,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4021383,Domaine de La Grangette Saint Joseph,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403089,Domaine de la Guicharde,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4314773,Domaine de la Lôyane,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404437,Domaine de la Maurelle,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408617,Domaine de la Mavette,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407099,Domaine de la Millière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404490,Domaine de la Miravine,held,no_ban_housenumber,,,,,,
+rhone-rvf-408555,Domaine de la Péquelette,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4468651,Domaine de la Pigeade,added,rvf_address_exact_ban,2439 Route de Caromb 84190 Beaumes-de-Venise,"https://www.larvf.com/,domaine-de-la-pigeade,12670,4468651.asp",rvf-ban-housenumber,84012_0105_02439,5.05187,44.121119
+rhone-rvf-404448,Domaine de la Présidente,held,appellation_gps_commune_not_confirmed,,,,,,
+rhone-rvf-402522,Domaine de la Renjarde,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402579,Domaine de la Rocalière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4021720,Domaine de la Roncière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015716,Domaine de la Rouette,held,street_or_number_mismatch,,,,,,
+rhone-rvf-408506,Domaine de la Royère,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015763,Domaine de la Tamarissière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015728,Domaine de la Tête-Noire,added,rvf_address_exact_ban,392 Route des Princes d'Orange 84190 Gigondas,"https://www.larvf.com/,domaine-de-la-tete-noire,10622,2015728.asp",rvf-ban-housenumber,84049_0070_00392,4.997999,44.167156
+rhone-rvf-400665,Domaine de la Tourade,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404134,Domaine de la Valeriane,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402584,Domaine de la Verrière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408558,Domaine de la Vieille Fontaine,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408774,Domaine de la Ville Rouge,held,conflicting_directory_addresses,,,,,,
+rhone-rvf-4022736,Domaine de Lucéna,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407721,Domaine de Lumian,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402894,Domaine de Luth,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408557,Domaine de Magalanne,added,rvf_address_exact_ban,431 Route de Signargues 30390 Domazan,"https://www.larvf.com/domaine-de-magalanne,10622,408557.asp",rvf-ban-housenumber,30103_0180_00431,4.651672,43.933895
+rhone-rvf-2015674,Domaine de Marie,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4852526,Domaine de Marsaleix,added,rvf_address_exact_ban,7000 Route de Gordes 84440 Robion,"https://www.larvf.com/domaine-marsaleix,4852526.asp",rvf-ban-housenumber,84099_0330_07000,5.130435,43.870015
+rhone-rvf-4874093,Domaine de Mas Caron,added,rvf_address_exact_ban,1187 Route de Carpentras 84330 Caromb,"https://www.larvf.com/domaine-de-mas-caron,4874093.asp",rvf-ban-housenumber,84030_0116_01187,5.10109,44.092417
+rhone-rvf-408733,Domaine de Mayran,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404445,Domaine de Mourchon,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403749,Domaine de Panisse,added,appellation_directory_gps_in_commune,"1600 chemin Saint-Dominique, 84350 Courthézon",https://www.chateauneuf.com/domaines/domaine-panisse-vins-chateauneuf-du-pape/,official-directory,,4.8568,44.0841
+rhone-rvf-403008,Domaine de Périllière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400672,Domaine de Piaugier,held,no_ban_housenumber,,,,,,
+rhone-rvf-4575432,Domaine de Pierre Blanche - Chavanay,held,no_ban_housenumber,,,,,,
+rhone-rvf-403088,Domaine de Pierredon,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407521,Domaine de Pignan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405284,Domaine de Pisan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-409158,Domaine de Poulvarel,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4022740,Domaine de Puechcamp,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4828233,Domaine de Rosiers,added,rvf_address_exact_ban,3 Rue des Moutonnes 69420 Ampuis,"https://www.larvf.com/domaine-de-rosiers,4828233.asp",rvf-ban-housenumber,69007_0046_00003,4.813629,45.492078
+rhone-rvf-400675,Domaine de Saint-Benoît,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407970,Domaine de Saint Paul,added,appellation_directory_gps_in_commune,"ROUTE DE SORGUES, 84230 Châteauneuf du Pape",https://www.chateauneuf.com/domaines/domaine-saint-paul-vins-chateauneuf-du-pape/,official-directory,,4.8547,44.0373
+rhone-rvf-407523,Domaine de Soustet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408641,Domaine de Tara,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4872461,Domaine de Taumassou,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400678,Domaine de Tourtouil,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-401251,Domaine de Verquière,added,rvf_address_exact_ban,45 Rue Georges Bonnefoy 84110 Sablet,"https://www.larvf.com/domaine-de-verquiere,10623,401251.asp",rvf-ban-housenumber,84104_0270_00045,5.003987,44.192469
+rhone-rvf-400198,Domaine de Villeneuve,added,appellation_directory_gps_in_commune,"ROUTE DE COURTHEZON, 84100 Orange",https://www.chateauneuf.com/domaines/domaine-villeneuve-vins-chateauneuf-du-pape/,official-directory,,4.8294,44.0961
+rhone-rvf-403034,Domaine Delacroix,held,weak_ban_match,,,,,,
+rhone-rvf-4407410,Domaine Deleuze-Rochetin,added,rvf_address_exact_ban,20 Chemin du Moulin 30700 Arpaillargues-et-Aureillac,"https://www.larvf.com/,domaine-deleuze-rochetin,12670,4407410.asp",rvf-ban-housenumber,30014_0086_00020,4.38575,44.001839
+rhone-rvf-4252056,Domaine des 3 Cellier,added,rvf_address_exact_ban,1 Chemin des Plagnes 84230 Châteauneuf-du-Pape,"https://www.larvf.com/,domaine-des-3-cellier,12670,4252056.asp",rvf-ban-housenumber,84037_0036_00001,4.835965,44.048154
+rhone-rvf-403172,Domaine des 7 Chemins,added,rvf_address_exact_ban,200 Route des 7 Chemins 26600 Pont-de-l'Isère,"https://www.larvf.com/domaine-des-sept-chemins,10627,403172.asp",rvf-ban-housenumber,26250_0211_00200,4.88809,45.037823
+rhone-rvf-405295,Domaine des Agates,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-401121,Domaine des Amadieu,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403166,Domaine des Amphores,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404591,Domaine des Bacchantes,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4386680,Domaine des Baies Goûts,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408004,Domaine des Banquettes,added,rvf_address_exact_ban,1360 Route d’Orange 84110 Rasteau,"https://www.larvf.com/domaine-des-banquettes,10632,408004.asp",rvf-ban-housenumber,84096_0006_01360,4.974714,44.217508
+rhone-rvf-403087,Domaine des Boumianes,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400692,Domaine des Buisserons,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403784,Domaine des Carabiniers,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408634,Domaine des Carbonnières,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403004,Domaine des Causses et Saint Eynes,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-409244,Domaine des Chanssaud,added,appellation_directory_gps_in_commune,"Chemin Jaumes de Cabrières, 84100 Orange",https://www.chateauneuf.com/domaines/domaine-des-chanssaud-vins-chateauneuf-du-pape/,official-directory,,4.8232,44.0913
+rhone-rvf-404147,Domaine des Coteaux des Travers,added,rvf_address_exact_ban,15 Route de la Cave 84110 Rasteau,"https://www.larvf.com/domaine-des-coteaux-des-travers,10622,404147.asp",rvf-ban-housenumber,84096_0069_00015,4.98627,44.229257
+rhone-rvf-4254478,Domaine des Enchanteurs,held,street_or_number_mismatch,,,,,,
+rhone-rvf-405276,Domaine des Escaravailles,added,rvf_address_exact_ban,111 Combe de l’Eoune 84110 Rasteau,"https://www.larvf.com/domaine-des-escaravailles,10622,405276.asp",rvf-ban-housenumber,84096_b020_00111,4.992502,44.25424
+rhone-rvf-400696,Domaine des Espiers,held,official_address_shared_coordinate,,,,,,
+rhone-rvf-408731,Domaine des Favards,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408753,Domaine des Florets,added,rvf_address_exact_ban,1467 Route des Florêts 84190 Gigondas,"https://www.larvf.com/domaine-des-florets,10628,408753.asp",rvf-ban-housenumber,84049_0072_01467,5.017365,44.161658
+rhone-rvf-408002,Domaine des Garances,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407125,Domaine des Genêts,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-409162,Domaine des Grands Devers,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404431,Domaine des Hautes Roches,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407711,Domaine des Hauts-Chassis,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4468521,Domaine des Hauts Traversiers,held,commune_mismatch,,,,,,
+rhone-rvf-405988,Domaine des Lauribert,held,street_or_number_mismatch,,,,,,
+rhone-rvf-403076,Domaine des Moulins,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4254586,Domaine des Nymphes,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407096,Domaine des Pasquiers,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015749,Domaine des Pères de l'Eglise,added,appellation_directory_gps_in_commune,"2 AVENUE IMPERIALE, 84230 Châteauneuf du Pape",https://www.chateauneuf.com/domaines/domaine-des-peres-eglise-vins-chateauneuf-du-pape/,official-directory,,4.8342,44.0597
+rhone-rvf-4346646,Domaine des Pierres Sèches,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015689,Domaine des Roches Fortes,added,rvf_address_exact_ban,40 Chemin des Fontaines 84110 Vaison-la-Romaine,"https://www.larvf.com/,domaine-des-roches-fortes,10622,2015689.asp",rvf-ban-housenumber,84137_0275_00040,5.073645,44.235327
+rhone-rvf-402901,Domaine des Romarins,added,rvf_address_exact_ban,113 Route d’Estézargues 30390 Domazan,"https://www.larvf.com/domaine-des-romarins,10622,402901.asp",rvf-ban-housenumber,30103_0015_00113,4.649118,43.930343
+rhone-rvf-405977,Domaine des Rosiers - Chantemerle les Grignan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403751,Domaine des Saumades,added,appellation_directory_gps_in_commune,"20 FG SAINT GEORGES, 84350 Courthezon",https://www.chateauneuf.com/domaines/domaine-des-saumades-vins-chateauneuf-du-pape/,official-directory,,4.8819,44.0848
+rhone-rvf-403734,Domaine des Sénéchaux,added,rvf_address_exact_ban,3 Rue de la Nouvelle Poste 84230 Châteauneuf-du-Pape,"https://www.larvf.com/domaine-des-senechaux,10612,403734.asp",rvf-ban-housenumber,84037_0610_00003,4.832926,44.057917
+rhone-rvf-402606,Domaine des Tourelles,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404483,Domaine des Trois Pierres,added,rvf_address_exact_ban,20 Rue de Nimes 30300 Jonquières-Saint-Vincent,"https://www.larvf.com/domaine-des-trois-pierres,10617,404483.asp",rvf-ban-housenumber,30135_0178_00020,4.556622,43.830647
+rhone-rvf-2015658,Domaine des Vaudois,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408554,Domaine Diamant Noir,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400711,Domaine Didier Charavin,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403167,Domaine Didier Morion,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407980,Domaine Dionysos - Uchaux,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-401258,Domaine Dominique Rocher,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403757,Domaine du Banneret,added,rvf_address_exact_ban,35 Rue Porte Rouge 84230 Châteauneuf-du-Pape,"https://www.larvf.com/domaine-du-banneret,10612,403757.asp",rvf-ban-housenumber,84037_0702_00035,4.830559,44.05813
+rhone-rvf-402892,Domaine du Belvezet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4633426,Domaine du Bienheureux,added,official_address_ban,1904 Route de Sorgues 84230 Châteauneuf-du-Pape,https://www.chateauneuf.com/domaines/domaine-du-bienheureux/,ban-housenumber,84037_0832_01904,4.853165,44.039106
+rhone-rvf-400716,Domaine du Biguet,added,rvf_address_exact_ban,725 Route de Biguet 07130 Toulaud,"https://www.larvf.com/domaine-du-biguet,10634,400716.asp",rvf-ban-housenumber,07323_0206_00725,4.809814,44.917536
+rhone-rvf-402893,Domaine du Bois de Garn,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408556,Domaine du Bois de Saint-Jean,added,rvf_address_exact_ban,126 Avenue De La République 84450 Jonquerettes,"https://www.larvf.com/,domaine-du-bois-saint-jean,12670,4407628.asp",rvf-ban-housenumber,84055_0158_00126,4.934288,43.947307
+rhone-rvf-404135,Domaine du Bois des Mèges,added,rvf_address_exact_ban,607 Route d'Orange 84150 Violès,"https://www.larvf.com/domaine-du-bois-des-meges,10622,404135.asp",rvf-ban-housenumber,84149_0011_00607,4.944436,44.163266
+rhone-rvf-402989,Domaine du Bon Remède,added,rvf_address_exact_ban,1248 Route de Malemort 84380 Mazan,"https://www.larvf.com/domaine-du-bon-remede,10624,402989.asp",rvf-ban-housenumber,84072_0606_01248,5.136915,44.044315
+rhone-rvf-4388538,Domaine du Cabanon,added,rvf_address_exact_ban,5 Place de la Fontaine 30650 Saze,"https://www.larvf.com/,domaine-du-cabanon,12670,4388538.asp",rvf-ban-housenumber,30315_0065_00005,4.681943,43.941123
+rhone-rvf-408735,Domaine du Chapitre (Touraine),held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405011,Domaine du Chêne,added,rvf_address_exact_ban,8 Le Pêcher 42410 Chavanay,"https://www.larvf.com/domaine-du-chene,10633,405011.asp",rvf-ban-housenumber,42056_8r7lkz_00008,4.722877,45.421233
+rhone-rvf-2015710,Domaine du Clos de Lascamp,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4469352,Domaine du Clos de Sixte,held,street_or_number_mismatch,,,,,,
+rhone-rvf-407112,Domaine du Douvain,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408509,Domaine du Galet des Papes,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4295159,Domaine du Grand Bourjassot,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403746,Domaine du Grand Tinel,added,rvf_address_exact_ban,3 Route de Bédarrides 84230 Châteauneuf-du-Pape,"https://www.larvf.com/domaine-du-grand-tinel,10612,403746.asp",rvf-ban-housenumber,84037_0063_00003,4.835696,44.055031
+rhone-rvf-408631,Domaine du Grès Saint-Vincent,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405277,Domaine du Gros Pata,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4460678,Domaine du Haut des Terres Blanches,added,rvf_address_exact_ban,16 Avenue Impériale 84230 Châteauneuf-du-Pape,"https://www.larvf.com/,domaine-du-haut-des-terres-blanches,12670,4460678.asp",rvf-ban-housenumber,84037_0398_00016,4.834503,44.062892
+rhone-rvf-402926,Domaine du Joncier,added,rvf_address_exact_ban,5 Rue de la Combe 30126 Tavel,"https://www.larvf.com/domaine-du-joncier,10630,402926.asp",rvf-ban-housenumber,30326_0040_00005,4.700531,44.010517
+rhone-rvf-408729,Domaine du Mas de Sainte Croix,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404140,Domaine du Moulin - Vinsobres,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403161,Domaine du Murinais,added,rvf_address_exact_ban,1890 Route du Laboureur 26600 Beaumont-Monteux,"https://www.larvf.com/domaine-du-murinais,10627,403161.asp",rvf-ban-housenumber,26038_0048_01890,4.921762,45.043365
+rhone-rvf-408620,Domaine du Parandou,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4251681,Domaine du Pastre,held,weak_ban_match,,,,,,
+rhone-rvf-4411024,Domaine du Pavillon,added,rvf_address_exact_ban,250 Chemin des Ecoles 26600 Mercurol-Veaunes,"https://www.larvf.com/,domaine-pavillon,12670,4411024.asp",rvf-ban-housenumber,26179_0055_00250,4.869642,45.043669
+rhone-rvf-4588471,Domaine du Père Benoît,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404428,Domaine du Père Guillot,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408619,Domaine du Petit Bouigard,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402917,Domaine du Pourra,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404129,Domaine du Sablas,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015713,Domaine du Séminaire,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408567,Domaine du Serre Biau,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407966,Domaine du Serre des Vignes,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015639,Domaine du Serre Rouge,held,no_ban_housenumber,,,,,,
+rhone-rvf-2015697,Domaine du Tave,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407128,Domaine du Terme,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407969,Domaine du Val d'Aéria,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4251828,Domaine du Val des Rois,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403736,Domaine du Val frais,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403044,Domaine du Vieux Chêne - Camaret,held,no_ban_housenumber,,,,,,
+rhone-rvf-402888,Domaine du Vieux Micocoulier,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403169,Domaine Dumien-Serrette,added,rvf_address_exact_ban,18 Rue du Ruisseau 07130 Cornas,"https://www.larvf.com/domaine-dumien-serrette,10616,403169.asp",rvf-ban-housenumber,07070_0043_00018,4.846049,44.963921
+rhone-rvf-404440,Domaine Duplessis,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403006,Domaine Duseigneur,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4920395,Domaine Élodie Balme,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-406406,Domaine Emmanuel Darnaud,added,rvf_address_exact_ban,21 Rue du Stade 26600 La Roche-de-Glun,"https://www.larvf.com/,domaine-emmanuel-darnaud,10627,406406.asp",rvf-ban-housenumber,26271_0229_00021,4.851293,45.008049
+rhone-rvf-4259717,Domaine Eric Barnel,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4289791,Domaine Éric et David Martin,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2009509,Domaine Eric Rocher,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4352501,Domaine Escalin,held,weak_ban_match,,,,,,
+rhone-rvf-400750,Domaine Etienne Pochon,added,rvf_address_exact_ban,80 Chemin des Pierres 26600 Chanos-Curson,"https://www.larvf.com/domaine-etienne-pochon,10627,400750.asp",rvf-ban-housenumber,26071_0072_00080,4.921325,45.058027
+rhone-rvf-408769,Domaine Farge,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405149,Domaine Fayolle Fils et Fille,added,rvf_address_exact_ban,9 Rue du Ruisseau 26600 Gervans,"https://www.larvf.com/domaine-fayolle-fils-et-filles,10627,405149.asp",rvf-ban-housenumber,26380_0095_00009,4.834202,45.109373
+rhone-rvf-407520,Domaine Féraud et Fils,added,rvf_address_exact_ban,9 Avenue du Général de Gaulle 84230 Châteauneuf-du-Pape,"https://www.larvf.com/,domaine-eddie-feraud,10612,407520.asp",rvf-ban-housenumber,84037_fjni0n_00009,4.832635,44.056994
+rhone-rvf-407723,Domaine Ferbras,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4561342,Domaine Florence Mejan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400756,Domaine Florentin,added,rvf_address_exact_ban,32 Avenue Saint Joseph 07300 Mauves,"https://www.larvf.com/domaine-florentin,10633,400756.asp",rvf-ban-housenumber,07152_0057_00032,4.830252,45.039637
+rhone-rvf-404008,Domaine Fond-Croze,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4697170,Domaine Font de Courtedune,added,official_address_ban,1198 Chemin des Sourcières 84350 Courthézon,https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-font-de-courtedune,ban-housenumber,84039_0340_01198,4.864569,44.082302
+rhone-rvf-407129,Domaine Font-Sarade,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4292448,Domaine Fontaine du Clos,held,weak_ban_match,,,,,,
+rhone-rvf-4584129,Domaine François et Fils,held,no_ban_housenumber,,,,,,
+rhone-rvf-405005,Domaine François Merlin,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4899552,Domaine Galevan,added,rvf_address_exact_ban,127 Route de Vaison 84350 Courthézon,"https://www.larvf.com/domaine-galevan,4899552.asp",rvf-ban-housenumber,84039_0400_00127,4.870879,44.102171
+rhone-rvf-408507,Domaine Galuval,added,rvf_address_exact_ban,1720 Route de Vaison 84290 Cairanne,"https://www.larvf.com/domaine-galuval,10623,408507.asp",rvf-ban-housenumber,84028_0012_01720,4.951449,44.226099
+rhone-rvf-4386434,Domaine Gaylord Machon,added,rvf_address_exact_ban,4 Route des Vignes 26600 Beaumont-Monteux,"https://www.larvf.com/,domaine-gaylord-machon,12670,4386434.asp",rvf-ban-housenumber,26038_0111_00004,4.917772,45.021209
+rhone-rvf-4633439,Domaine Georges-Lombrière,added,rvf_address_exact_ban,620 Route de Bédarrides 84230 Châteauneuf-du-Pape,"https://www.larvf.com/domaine-georges-lombriere,4633439.asp",rvf-ban-housenumber,84037_0063_00620,4.850467,44.053145
+rhone-rvf-401302,Domaine Gilles Flacher,added,rvf_address_exact_ban,971 Rue Principale 07340 Charnas,"https://www.larvf.com/domaine-gilles-flacher,10633,401302.asp",rvf-ban-housenumber,07056_0179_00971,4.742771,45.335623
+rhone-rvf-400785,Domaine Gilles Robin,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407983,Domaine Gilphine,added,rvf_address_exact_ban,1 Rue du Marché 30390 Théziers,"https://www.larvf.com/domaine-gilphine,10622,407983.asp",rvf-ban-housenumber,30328_0033_00001,4.621082,43.901894
+rhone-rvf-4460849,Domaine Giniès,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408744,Domaine Giuliani,added,appellation_directory_gps_in_commune,"9 chemin St laurent, 84370 Bedarrides",https://www.chateauneuf.com/domaines/domaine-giuliani-vins-chateauneuf-du-pape/,official-directory,,4.911,44.0542
+rhone-rvf-400789,Domaine Gourt de Mautens,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4697573,Domaine Graeme et Julie Bott,added,official_address_ban,19 Rue du Pont Royal 69420 Ampuis,https://www.domaine-gjbott.fr/,ban-housenumber,69007_0090_00019,4.804034,45.488166
+rhone-rvf-4884720,Domaine Gramiller,added,rvf_address_exact_ban,99 Route du Stade 84110 Rasteau,"https://www.larvf.com/domaine-gramiller,4884720.asp",rvf-ban-housenumber,84096_0010_00099,4.984844,44.229148
+rhone-rvf-408761,Domaine Grand Jacquet,added,rvf_address_exact_ban,2869 La Venue de Carpentras 84380 Mazan,"https://www.larvf.com/domaine-grand-jacquet,10624,408761.asp",rvf-ban-housenumber,84072_0548_02869,5.091116,44.061489
+rhone-rvf-402899,Domaine Grand Nicolet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403085,Domaine Grand Prieur,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4022720,Domaine Grand Romane,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405273,Domaine Grange Blanche,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015727,Domaine Gris des Bauries,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4257891,Domaine Guillaume Gros,added,rvf_address_exact_ban,325 Chemin du Carraire 84660 Maubec,"https://www.larvf.com/,domaine-guillaume-gros,12670,4257891.asp",rvf-ban-housenumber,84071_0070_00325,5.124136,43.847786
+rhone-rvf-406410,Domaine Guy Bernard,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-401374,Domaine Guy Mousset,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4410864,Domaine Haute Marone,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400800,Domaine Henri et Philippe Gallet,added,rvf_address_exact_ban,53 Chemin du Combard 69420 Ampuis,"https://www.larvf.com/domaine-henri-et-philippe-gallet,10618,400800.asp",rvf-ban-housenumber,69007_0325_00053,4.789365,45.494895
+rhone-rvf-407179,Domaine Hervé Borde,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4283565,Domaine Jacques Faure,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4410956,Domaine Jean-Claude et Nicolas Fayolle,held,weak_ban_match,,,,,,
+rhone-rvf-4409233,Domaine Jean David,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4467555,Domaine Jean-François Jacouton,added,official_address_ban,1760 Route de Bertholand 07370 Ozon,https://domainejacouton.fr/wp-content/uploads/2020/06/Pierres-dIserand-Jacouton-UK.pdf,ban-housenumber,07169_0103_01760,4.776671,45.167719
+rhone-rvf-400840,Domaine Jean-Louis Grippat,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402690,Domaine Jean Lyonnet,added,rvf_address_exact_ban,48 Rue Pied la Vigne 07130 Cornas,"https://www.larvf.com/domaine-jean-lyonnet,10616,402690.asp",rvf-ban-housenumber,07070_0058_00048,4.849891,44.968827
+rhone-rvf-402693,Domaine Jean-Michel Stephan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407093,Domaine Jean-Paul Benoit,added,rvf_address_exact_ban,584 Avenue Voltaire Garcin 84470 Châteauneuf-de-Gadagne,"https://www.larvf.com/domaine-jean-paul-benoit,10622,407093.asp",rvf-ban-housenumber,84036_0365_00584,4.937251,43.933988
+rhone-rvf-407972,Domaine Jean Royer,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407180,Domaine Johann Michel,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4575430,Domaine Jolivet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4520463,Domaine Julien Delhomme,held,street_or_number_mismatch,,,,,,
+rhone-rvf-4460718,Domaine Julien Masquin,added,rvf_address_exact_ban,1408 Chemin Saint-Dominique 84350 Courthézon,"https://www.larvf.com/,domaine-julien-masquin,12670,4460718.asp",rvf-ban-housenumber,84039_0322_01408,4.859157,44.084989
+rhone-rvf-408743,Domaine Juliette Avril,added,rvf_address_exact_ban,8 Avenue Louis Pasteur 84230 Châteauneuf-du-Pape,"https://www.larvf.com/domaine-juliette-avril,10612,408743.asp",rvf-ban-housenumber,84037_0442_00008,4.834958,44.05751
+rhone-rvf-4469137,Domaine l'Abbé Dîne,added,rvf_address_exact_ban,1480 Chemin des Mulets 84350 Courthézon,"https://www.larvf.com/,domaine-l-abbe-dine,12670,4469137.asp",rvf-ban-housenumber,84039_0241_01480,4.859455,44.08312
+rhone-rvf-4295174,Domaine l'Estagnol,held,weak_ban_match,,,,,,
+rhone-rvf-4253308,Domaine L'Or de Line,added,official_address_ban,22 Route de Sorgues 84230 Châteauneuf-du-Pape,https://www.lordeline.com/contact/,ban-housenumber,84037_0832_00022,4.838216,44.048882
+rhone-rvf-402628,Domaine L'Oustau des Lecques,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407527,Domaine La Boutinière,added,rvf_address_exact_ban,17 Route de Bédarrides 84230 Châteauneuf-du-Pape,"https://www.larvf.com/domaine-la-boutiniere,10612,407527.asp",rvf-ban-housenumber,84037_0063_00017,4.843334,44.054138
+rhone-rvf-407126,Domaine La Brunely,added,rvf_address_exact_ban,1272 Route de la Brunelly 84260 Sarrians,"https://www.larvf.com/domaine-la-brunely,10637,407126.asp",rvf-ban-housenumber,84122_0055_01272,4.96202,44.099965
+rhone-rvf-408513,Domaine La Collière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015132,Domaine La Consonniere,added,rvf_address_exact_ban,25 Rue Joseph Ducos 84230 Châteauneuf-du-Pape,"https://www.larvf.com/,domaine-la-consonniere,10612,2015132.asp",rvf-ban-housenumber,84037_0438_00025,4.830614,44.056651
+rhone-rvf-407996,Domaine La Coste du Puy,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4387505,Domaine La Fagotière,added,appellation_directory_gps_in_commune,"IMPASSE N°554 CR S46 PALESTOR, 84100 Orange",https://www.chateauneuf.com/domaines/fagotiere-vins-chateauneuf-du-pape/,official-directory,,4.8352,44.0923
+rhone-rvf-409129,Domaine La Florane,added,rvf_address_exact_ban,199 Chemin des Bourdeaux 84820 Visan,"https://www.larvf.com/domaine-la-florane,10623,409129.asp",rvf-ban-housenumber,84150_0084_00199,4.96598,44.319223
+rhone-rvf-408464,Domaine La Fourmente,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402627,Domaine la Fourmone,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402580,Domaine La Grivelière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404007,Domaine La Guintrandy,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-409120,Domaine La Ligière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407743,Domaine La Lorentine,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402570,Domaine La Mereuille,added,appellation_directory_gps_in_commune,"IMPASSE 2580 QUARTIER DU GRES, 84100 Orange",https://www.chateauneuf.com/domaines/domaine-mereuille-vins-chateauneuf-du-pape/,official-directory,,4.8042,44.1
+rhone-rvf-4410955,Domaine La Roizelière,added,appellation_directory_gps_in_commune,"14 RUE FREDERIC SOUMILLE, 84350 Courthézon",https://www.chateauneuf.com/domaines/domaine-roizeliere-vins-chateauneuf-du-pape/,official-directory,,4.8863,44.0897
+rhone-rvf-4251846,Domaine La Romance,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-401375,Domaine La Roquète,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408570,Domaine La Roubine,added,rvf_address_exact_ban,613 Chemin du Goujar 84190 Gigondas,"https://www.larvf.com/,domaine-la-roubine,10628,408570.asp",rvf-ban-housenumber,84049_0092_00613,4.996237,44.180848
+rhone-rvf-400864,Domaine La Soumade,added,rvf_address_exact_ban,1655 Route d’Orange 84110 Rasteau,"https://www.larvf.com/domaine-la-soumade,10622,400864.asp",rvf-ban-housenumber,84096_0006_01655,4.972369,44.216309
+rhone-rvf-402897,Domaine Labruge,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4386317,Domaine Laurent Habrard,held,no_ban_housenumber,,,,,,
+rhone-rvf-409119,Domaine Lavau,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4410796,Domaine Le Bois des Dentelles,added,rvf_address_exact_ban,595 Chemin des Ormeaux 84290 Cairanne,"https://www.larvf.com/,domaine-le-bois-des-dentelles,12670,4410796.asp",rvf-ban-housenumber,84028_0014_00595,4.929765,44.235068
+rhone-rvf-4351326,Domaine le Cellier des Templiers,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4285270,Domaine Le Clos de Caveau,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402905,Domaine Le Couroulu,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403782,Domaine Le Malaven,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4407682,Domaine Le Mirabeau,held,weak_ban_match,,,,,,
+rhone-rvf-407973,Domaine Le Moulin des Saints,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4022750,Domaine Le Plan-Vermeersch,held,weak_ban_match,,,,,,
+rhone-rvf-403000,Domaine le Pont du Rieu,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4254605,Domaine Le Puy du Maupas,added,rvf_address_exact_ban,1678 Route de Nyons 84110 Puyméras,"https://www.larvf.com/,domaine-le-puy-du-maupas,12670,4254605.asp",rvf-ban-housenumber,84094_0003_01678,5.110654,44.277172
+rhone-rvf-404433,Domaine le Van,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403786,Domaine Le Vieux Moulin,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4460681,Domaine Leplan-Vermeersch,added,rvf_address_exact_ban,100 Chemin du Grand Bois 26790 Suze-la-Rousse,"https://www.larvf.com/,domaine-leplan-vermeersch,12670,4460681.asp",rvf-ban-housenumber,26345_0131_00100,4.889477,44.280661
+rhone-rvf-4907178,Domaine Les 4 Vents,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4386420,Domaine Les Alexandrins,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015282,Domaine Les Chênes Blancs,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403163,Domaine Les Chenêts,added,rvf_address_exact_ban,235 Route des Alpes 26600 Mercurol-Veaunes,"https://www.larvf.com/domaine-les-chenets,10627,403163.asp",rvf-ban-housenumber,26179_0012_00235,4.87717,45.070042
+rhone-rvf-4348927,Domaine Les Cinq Sens,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4387545,Domaine les Clefs d'Or,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407119,Domaine Les Genestas,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400879,Domaine Les Goubert,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407984,Domaine Les Grandes Serres,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407787,Domaine Les Grimaudes,held,shared_coordinate,,,,,,
+rhone-rvf-408765,Domaine les Hautes Briguières,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4574730,Domaine Les Hauts de Mercurol,held,street_or_number_mismatch,,,,,,
+rhone-rvf-4386687,Domaine les Ondines,held,commune_mismatch,,,,,,
+rhone-rvf-4406832,Domaine Les Patys,added,rvf_address_exact_ban,2969 Route des Héritiers 84410 Bédoin,"https://www.larvf.com/,domaine-les-patys,12670,4406832.asp",rvf-ban-housenumber,84017_0171_02969,5.2287,44.102617
+rhone-rvf-4022730,Domaine Les Serines d'Or,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4584111,Domaine Lionnet,added,official_address_ban,160 Avenue du Colonel Rousset 07130 Cornas,https://www.cornas.fr/tourisme/viticulteurs-vignobles-decouvertes/domaine-lionnet/,ban-housenumber,07070_0022_00160,4.84882,44.963316
+rhone-rvf-408746,Domaine Lou Dévet,added,appellation_directory_gps_in_commune,"7 Chemin du Grand Plantier, 84370 Bedarrides",https://www.chateauneuf.com/domaines/domaine-lou-devet/,official-directory,,4.8866,44.0574
+rhone-rvf-403773,Domaine Lou Fréjau,added,rvf_address_exact_ban,1858 Chemin de la Gironde 84100 Orange,"https://www.larvf.com/domaine-lou-frejau,10612,403773.asp",rvf-ban-housenumber,84087_1161_01858,4.842222,44.103093
+rhone-rvf-402991,Domaine Lou Magnan,added,rvf_address_exact_ban,283 Route de Modène 84330 Caromb,"https://www.larvf.com/domaine-lou-magnan,10624,402991.asp",rvf-ban-housenumber,84030_0350_00283,5.112499,44.109495
+rhone-rvf-408864,Domaine Lucien Tramier,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4460799,Domaine Manzone,added,rvf_address_exact_ban,531 Chemin du Paradis 30127 Bellegarde,"https://www.larvf.com/,domaine-manzone,12670,4460799.asp",rvf-ban-housenumber,30034_0286_00531,4.514818,43.763491
+rhone-rvf-4389393,Domaine Marc et Emmanuelle Kreydenweiss,held,shared_coordinate,,,,,,
+rhone-rvf-4349736,Domaine Marie-Blanche,added,rvf_address_exact_ban,19 Allée des Platanes 30650 Saze,"https://www.larvf.com/,domaine-marie-blanche,12670,4349736.asp",rvf-ban-housenumber,30315_0135_00019,4.682184,43.943656
+rhone-rvf-4252099,Domaine Marius Pradal,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4349612,Domaine Marlène et Nicolas Chevalier,held,weak_ban_match,,,,,,
+rhone-rvf-4294971,Domaine Martin,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403756,Domaine Mathieu,held,no_ban_housenumber,,,,,,
+rhone-rvf-408562,Domaine Matthieu Dumarcher,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402665,Domaine Meillan-Pagès,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4346228,Domaine Melody,added,rvf_address_exact_ban,570 Chemin des Limites 26600 Mercurol-Veaunes,"https://www.larvf.com/,domaine-melody,12670,4346228.asp",rvf-ban-housenumber,26179_0009_00570,4.879533,45.040156
+rhone-rvf-4474631,Domaine Michel Gassier,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407963,Domaine Michel Poinard,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405012,Domaine Michelas,added,rvf_address_exact_ban,264 Chemin du Marquis 07300 Tournon-sur-Rhône,"https://www.larvf.com/domaine-michelas,10633,405012.asp",rvf-ban-housenumber,07324_0675_00264,4.809083,45.070297
+rhone-rvf-406403,Domaine Michelas Saint-Jemms,added,rvf_address_exact_ban,557 Route de Bellevue 26600 Mercurol-Veaunes,"https://www.larvf.com/domaine-michelas-saint-jemms,10627,406403.asp",rvf-ban-housenumber,26179_0018_00557,4.866687,45.053356
+rhone-rvf-401370,Domaine Monpertuis,added,rvf_address_exact_ban,14 Chemin des Garrigues 84230 Châteauneuf-du-Pape,"https://www.larvf.com/domaine-monpertuis,10612,401370.asp",rvf-ban-housenumber,84037_0301_00014,4.824597,44.054131
+rhone-rvf-405980,Domaine Montmartel,held,weak_ban_match,,,,,,
+rhone-rvf-403797,Domaine Moulin la Viguerie,added,rvf_address_exact_ban,104 Rue de la Combe 30126 Tavel,"https://www.larvf.com/domaine-moulin-la-viguerie,10636,403797.asp",rvf-ban-housenumber,30326_0040_00104,4.699462,44.010486
+rhone-rvf-4464643,Domaine Moulin-Tacussel,added,rvf_address_exact_ban,10 Avenue des Bosquets 84230 Châteauneuf-du-Pape,"https://www.larvf.com/,domaine-moulin-tacussel,12670,4464643.asp",rvf-ban-housenumber,84037_0090_00010,4.832381,44.057386
+rhone-rvf-404044,Domaine Moun Pantai,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4293048,Domaine Mouton Père et Fils,held,street_or_number_mismatch,,,,,,
+rhone-rvf-407176,Domaine Mucyn,held,no_ban_housenumber,,,,,,
+rhone-rvf-402916,Domaine Notre-Dame des Pallières,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4407635,Domaine Paillère & Pied-Gû,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408643,Domaine Palon,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407967,Domaine Pascal Marthouret,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015647,Domaine Passion d'une Femme,added,rvf_address_exact_ban,980 Chemin des Plaines Sud 26770 Roche-Saint-Secret-Béconne,"https://www.larvf.com/,domaine-passion-d-une-femme,10620,2015647.asp",rvf-ban-housenumber,26276_0029_00980,5.035303,44.465207
+rhone-rvf-408510,Domaine Patrice Magni,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4468576,Domaine Perreal,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407999,Domaine Peysson,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408352,Domaine Philippe et Vincent Jaboulet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400953,Domaine Philippe Pichon,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403009,Domaine Philippe Plantevin,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4345827,Domaine Pichat,held,ambiguous_ban_match,,,,,,
+rhone-rvf-4021353,Domaine Pierre André,added,rvf_address_exact_ban,30 Faubourg Saint-Georges 84350 Courthézon,"https://www.larvf.com/,domaine-pierre-andre,10612,4021353.asp",rvf-ban-housenumber,84039_0121_00030,4.881386,44.084066
+rhone-rvf-407534,Domaine Pierre Finon,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4831888,Domaine Pierre Teissonière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4389945,Domaine Pique-Basse,added,rvf_address_exact_ban,445 Route de Buisson 84110 Roaix,"https://www.larvf.com/,domaine-pique-basse,12670,4389945.asp",rvf-ban-housenumber,84098_0006_00445,5.025075,44.254037
+rhone-rvf-403747,Domaine Pontifical,added,appellation_directory_gps_in_commune,"19 AVENUE SAINT JOSEPH, 84230 Chateauneuf-du-Pape",https://www.chateauneuf.com/domaines/domaine-pontifical-vins-chateauneuf-du-pape/,official-directory,,4.8275,44.0563
+rhone-rvf-2015098,Domaine Porte Rouge,added,rvf_address_exact_ban,9 Avenue des Bosquets 84230 Châteauneuf-du-Pape,"https://www.larvf.com/,domaine-porte-rouge,10612,2015098.asp",rvf-ban-housenumber,84037_0090_00009,4.832292,44.057452
+rhone-rvf-405112,Domaine Pradelle,added,rvf_address_exact_ban,5 Rue du Riou 26600 Chanos-Curson,"https://www.larvf.com/domaine-pradelle,10627,405112.asp",rvf-ban-housenumber,26071_0090_00005,4.913011,45.061822
+rhone-rvf-408750,Domaine Ravardel,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408764,Domaine Regarde moi venir,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404703,Domaine Reméage,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4407464,Domaine Rémy Estournel,added,rvf_address_exact_ban,13 Rue de Plaineautier 30290 Saint-Victor-la-Coste,"https://www.larvf.com/,domaine-remy-estournel,12670,4407464.asp",rvf-ban-housenumber,30302_0064_00013,4.640122,44.062075
+rhone-rvf-408747,Domaine Reveirolles,added,rvf_address_exact_ban,11bis Chemin des Poudries 84370 Bédarrides,"https://www.larvf.com/domaine-reveirolles,10612,408747.asp",rvf-ban-housenumber,84016_0296_00011_bis,4.900137,44.043919
+rhone-rvf-405294,Domaine Rhodarès,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405010,Domaine Richard,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400992,Domaine Robert Michel,added,rvf_address_exact_ban,19 Grande Rue 07130 Cornas,"https://www.larvf.com/domaine-robert-michel,10616,400992.asp",rvf-ban-housenumber,07070_0031_00019,4.847284,44.962827
+rhone-rvf-403794,Domaine Roc de l'Olivet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404592,Domaine Roc-Folassière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4355523,Domaine Roche,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4287227,Domaine Roche-Audran,held,appellation_gps_commune_not_confirmed,,,,,,
+rhone-rvf-400997,Domaine Rochepertuis,held,street_or_number_mismatch,,,,,,
+rhone-rvf-4350745,Domaine Roger Perrin,added,appellation_directory_gps_in_commune,"2316 Route de Châteauneuf-du-Pape, 84100 Orange",https://www.chateauneuf.com/domaines/domaine-roger-perrin-vins-chateauneuf-du-pape/,official-directory,,4.8213,44.1017
+rhone-rvf-4409952,Domaine Rouchier,added,rvf_address_exact_ban,3685 Route de Saint Felicien 07300 Saint-Jean-de-Muzols,"https://www.larvf.com/,domaine-martine-rouchier,12670,4409952.asp",rvf-ban-housenumber,07245_0153_03685,4.778853,45.080598
+rhone-rvf-404301,Domaine Rouge Garance,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408762,Domaine Ruffinatto,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407660,Domaine Saint-Amant,added,rvf_address_exact_ban,883 Chemin de la Bory 84190 Suzette,"https://www.larvf.com/domaine-saint-amant,10622,407660.asp",rvf-ban-housenumber,84130_82chu4_00883,5.065812,44.175909
+rhone-rvf-405986,Domaine Saint-Andéol,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405270,Domaine Saint-Anthelme,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4283653,Domaine Saint-Clair,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4287063,Domaine Saint Claude de Vacquière,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402965,Domaine Saint-Cyrgue,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404043,Domaine Saint-Etienne,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4561346,Domaine Saint-Ferréol,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408553,Domaine Saint François-Xavier,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-401007,Domaine Saint-Gayan,held,appellation_gps_commune_not_confirmed,,,,,,
+rhone-rvf-401268,Domaine Saint-Luc,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4461043,Domaine Saint-Michel,held,weak_ban_match,,,,,,
+rhone-rvf-405353,Domaine Saint-Pierre,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4291200,Domaine Saint-Pierre d'Escarvaillac,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4389967,Domaine Saint Roch,held,street_or_number_mismatch,,,,,,
+rhone-rvf-403732,Domaine Saint-Siffrein,added,appellation_directory_gps_in_commune,"3587 Route de Châteauneuf-du-Pape, 84100 Orange",https://www.chateauneuf.com/domaines/domaine-saint-siffrein-vins-chateauneuf-du-pape/,official-directory,,4.8269,44.0916
+rhone-rvf-4407676,Domaine Saint Vincent,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015755,Domaine Samson,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403007,Domaine Sarrelon,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4902466,Domaine Serre Besson,added,rvf_address_exact_ban,520 Chemin Serre Besson 26110 Vinsobres,"https://www.larvf.com/domaine-serre-besson,4902466.asp",rvf-ban-housenumber,26377_5urqjd_00520,5.049645,44.328589
+rhone-rvf-2009741,Domaine Sylvain Morey en Luberon,added,rvf_address_exact_ban,401 Chemin du Claux 84240 La Motte-d'Aigues,"https://www.larvf.com/,bastide-de-claux,12644,2009741.asp",rvf-ban-housenumber,84084_5d88zz_00401,5.517283,43.74945
+rhone-rvf-406029,Domaine Terrus,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402692,Domaine Thierry Farjon,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403775,Domaine Tour des Chênes,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4022726,Domaine Tour Saint-Michel,added,rvf_address_exact_ban,1700 Chemin rural de Sorgues 84230 Châteauneuf-du-Pape,"https://www.larvf.com/,domaine-tour-saint-michel,10612,4022726.asp",rvf-ban-housenumber,84037_0046_01700,4.848715,44.037052
+rhone-rvf-4518724,Domaine Tourbillon,added,appellation_directory_gps_in_commune,"101 D-24, 84800 Lagnes",https://www.chateauneuf.com/domaines/domaine-tourbillon-vins-chateauneuf-du-pape/,official-directory,,5.1149,43.8941
+rhone-rvf-4874484,Domaine Trelus,added,rvf_address_exact_ban,1825 Route de l'Isle 84800 Saumane-de-Vaucluse,"https://www.larvf.com/domaine-trelus,4874484.asp",rvf-ban-housenumber,84124_0054_01825,5.103819,43.924692
+rhone-rvf-405003,Domaine Vallet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4294517,Domaine Varenne,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4853283,Domaine Vendome,held,no_ban_housenumber,,,,,,
+rhone-rvf-403777,Domaine Verda,held,no_ban_housenumber,,,,,,
+rhone-rvf-2009645,Domaine Verrier,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4406912,Domaine Villa Safranier,held,weak_ban_match,,,,,,
+rhone-rvf-404006,Domaine Viret,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407121,Domaine Wilfried,added,rvf_address_exact_ban,25 Hameau de Blovac 84110 Rasteau,"https://www.larvf.com/domaine-wilfried,10623,407121.asp",rvf-ban-housenumber,84096_uvo8nm_00025,4.961157,44.213928
+rhone-rvf-407530,Domaine Yves Gangloff,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400636,Domaines Bour,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402632,Domaines les Vadons,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407786,Domaines Viticoles Renouard,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-409123,Equis et Domaine des Lises,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4594549,Éric Texier,added,official_address_ban,210 Route d'Alix 69380 Charnay,https://www.eric-texier.com/contact,ban-housenumber,69047_0001_00210,4.666145,45.892833
+rhone-rvf-4389445,Famille Bréchet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403733,Félicien Diffonty,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4296874,Ferme Saint Antonin,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4791244,G.R Vins,added,rvf_address_exact_ban,12 Chemin du Belvedere 84450 Saint-Saturnin-lès-Avignon,"https://www.larvf.com/g-r-vins,4791244.asp",rvf-ban-housenumber,84119_0078_00012,4.918588,43.954817
+rhone-rvf-404444,Gigondas la Cave,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-401278,Granier Père et fils,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4602726,Guillaume Gonnet,added,rvf_address_exact_ban,10 Impasse des Vignerons 84370 Bédarrides,"https://www.larvf.com/guillaume-gonnet,4602726.asp",rvf-ban-housenumber,84016_0389_00010,4.888474,44.044484
+rhone-rvf-403272,Hermitage du Rhône,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-401074,Jasmin,added,rvf_address_exact_ban,14 Rue des Maraichers 69420 Ampuis,"https://www.larvf.com/jasmin,10618,401074.asp",rvf-ban-housenumber,69007_0036_00014,4.80827,45.487174
+rhone-rvf-407550,Jean-Louis Thiers,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4350771,Julien Pilon,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403729,La Bastide Saint-Dominique,added,rvf_address_exact_ban,1358 Chemin Saint-Dominique 84350 Courthézon,"https://www.larvf.com/la-bastide-saint-dominique,10612,403729.asp",rvf-ban-housenumber,84039_0322_01358,4.860528,44.085276
+rhone-rvf-402907,La Bastide Saint-Vincent,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405299,La Cave de Lumières,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4407416,La Cave Durfort,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4252077,La Celestière,added,appellation_directory_gps_in_commune,"1956 RTE DE ROQUEMAURE, 84230 Chateauneuf-du-Pape",https://www.chateauneuf.com/domaines/celestiere-vins-chateauneuf-du-pape/,official-directory,,4.7985,44.0622
+rhone-rvf-404525,La Châsse du Pape,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4468665,La Ferme des Arnaud,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407536,La Ferme des Sept Lunes,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405352,La Nyonaise,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4908462,La Petite Verdière,held,shared_coordinate,,,,,,
+rhone-rvf-402600,La Vinsobraise,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4760213,Lafoy,added,rvf_address_exact_ban,8 Rue du Vagnot 69420 Ampuis,"https://www.larvf.com/lafoy,4760213.asp",rvf-ban-housenumber,69007_0260_00008,4.809776,45.486052
+rhone-rvf-4522551,Laurens Deblaere,held,no_ban_housenumber,,,,,,
+rhone-rvf-4258251,Le Clos des Grillons,added,rvf_address_exact_ban,25 Rue du Grand Pont 30650 Rochefort-du-Gard,"https://www.larvf.com/,le-clos-des-grillons,12670,4258251.asp",rvf-ban-housenumber,30217_0043_00025,4.687531,43.973998
+rhone-rvf-4386415,Le domaine de Lucie,added,rvf_address_exact_ban,485 Route des Berges 26600 Mercurol-Veaunes,"https://www.larvf.com/,le-domaine-de-lucie,12670,4386415.asp",rvf-ban-housenumber,26179_0019_00485,4.861055,45.051056
+rhone-rvf-404398,Le Dôme d'Elyssas,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-409136,Le Mas des Flauzières,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4561337,Le Mas Duclaux,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4407981,Le Puy des Arts,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015705,Les Asseyras,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4251578,Les Caves Amedée,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403768,Les Caves Saint-Pierre,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4346112,Les Girard du Boucou,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408508,Les Terrasses du Belvédère,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4724942,Les Terriens,held,no_ban_housenumber,,,,,,
+rhone-rvf-2015244,Les Vignerons de Balma Venitia,held,shared_coordinate,,,,,,
+rhone-rvf-402997,Les Vignerons de Beaumes de Venise,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405300,Les Vignerons de Canteperdrix,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405282,Les Vignerons de Roaix Séguret,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408632,Les Vignerons de Roquemaure,held,weak_ban_match,,,,,,
+rhone-rvf-403081,Les Vignerons de Saint-Hilaire d’Ozilhan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015706,Les Vignerons de Villedieu Buisson,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404480,Les Vignerons des Coteaux d’Avignon,added,rvf_address_exact_ban,583 Route de la Gare 84470 Châteauneuf-de-Gadagne,"https://www.larvf.com/les-vignerons-des-coteaux-d-avignon,10622,404480.asp",rvf-ban-housenumber,84036_0126_00583,4.95495,43.92917
+rhone-rvf-4251560,Les Vignerons des Gorges de l'Ardèche - Chai d'Orgnac - l'Aven,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405281,Les Vignerons des Quatre Chemins,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-402995,Les Vignerons du Castelas,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405782,Les Vignerons du Mont Ventoux,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4407419,Les Vins Philippe Nusswitz,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4460690,Les Vins Pierre Rougon,added,rvf_address_exact_ban,142 Chemin de Font Sante 84190 Beaumes-de-Venise,"https://www.larvf.com/,les-vins-pierre-rougon,12670,4460690.asp",rvf-ban-housenumber,84012_0794_00142,5.058643,44.126786
+rhone-rvf-405271,Louis Mousset,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405004,Maison Alain Paret,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4346475,Maison Camille Cayran,held,shared_coordinate,,,,,,
+rhone-rvf-4461074,Maison Cohola,added,rvf_address_exact_ban,1699 Chemin des Combes 84110 Sablet,"https://www.larvf.com/,maison-cohola,12670,4461074.asp",rvf-ban-housenumber,84104_0006_01699,5.023771,44.18739
+rhone-rvf-4469183,Maison Denuzière,held,street_or_number_mismatch,,,,,,
+rhone-rvf-401135,Maison Louis Bernard,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4466746,Maison Luyton-Fleury,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4259727,Maison Phetisson-Bonnefoy,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4411093,Maison Pierre Vidal,added,rvf_address_exact_ban,631 Route de Sorgues 84230 Châteauneuf-du-Pape,"https://www.larvf.com/,eurl-pierre-vidal,12670,4411093.asp",rvf-ban-housenumber,84037_0832_00631,4.845029,44.04666
+rhone-rvf-4469046,Maison Plantevin,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408463,Maison Trévier,held,weak_ban_match,,,,,,
+rhone-rvf-4259692,Maison Ughetto-Audoin,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4602721,Manon de L'Arnesque,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405293,Marrenon - Vignobles en Luberon,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4257852,Martinelle,held,weak_ban_match,,,,,,
+rhone-rvf-402934,Mas Carlot,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408564,Mas Carlot - Château Paul Blanc,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-401125,Mas Chante Mistral,added,rvf_address_exact_ban,1880 Route de Caderousse 84350 Courthézon,"https://www.larvf.com/mas-chante-mistral,10622,401125.asp",rvf-ban-housenumber,84039_0018_01880,4.859037,44.096299
+rhone-rvf-405982,Mas de Boislauzon,added,appellation_directory_gps_in_commune,"QUARTIER BOISLAUZON, 84100 Orange",https://www.chateauneuf.com/domaines/mas-boislauzon-vins-chateauneuf-du-pape/,official-directory,,4.8292,44.1
+rhone-rvf-2015401,Mas de la Lionne,added,rvf_address_exact_ban,948 Chemin de la Lionne 84700 Sorgues,"https://www.larvf.com/,mas-de-la-lionne,10622,2015401.asp",rvf-ban-housenumber,84129_0771_00948,4.840439,44.030033
+rhone-rvf-403090,Mas de Libian,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4251580,Mas des Bagnols,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408616,Mas des Bressades,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4724402,Mas des Centenaires,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408642,Mas des Restanques,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405992,Mas du Bouquet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-406924,Mas du Bruchet,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408768,Mas du Fadan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4522546,Mas Grange Blanche,held,appellation_gps_commune_not_confirmed,,,,,,
+rhone-rvf-4469339,Mas Meyrieux,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4522547,Mas Oncle Ernest,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4407009,Mas Saint-Louis,held,no_ban_housenumber,,,,,,
+rhone-rvf-408758,Mas Théo,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4522550,Maxime-François Laurent,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4389411,Michel Grassier,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-407095,Michel Mourier,held,no_ban_housenumber,,,,,,
+rhone-rvf-4602723,Mouriesse Vinum,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4469170,Nicolas Père et Fils,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-406401,Olivier Dumaine,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-2015295,Olivier Ravoire,held,no_ban_housenumber,,,,,,
+rhone-rvf-404702,Pascal Chalon,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405289,Pierre Amadieu,added,official_address_ban,201 Route des Princes d'Orange 84190 Gigondas,https://www.pierre-amadieu.com/gigondas-tourisme-visite-cave-degustation/,ban-housenumber,84049_0070_00201,5.000184,44.16691
+rhone-rvf-407098,Plan de Dieu,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4407653,Rhône Rive Gauche,added,rvf_address_exact_ban,667 Avenue de l’Europe 84330 Caromb,"https://www.larvf.com/,rhone-rive-gauche,12670,4407653.asp",rvf-ban-housenumber,84030_0196_00667,5.103776,44.103527
+rhone-rvf-4574732,Robert & Stéphane Rousset,held,weak_ban_match,,,,,,
+rhone-rvf-4786811,Saint-Antonin,held,shared_coordinate,,,,,,
+rhone-rvf-2015631,Saint Guery,held,street_or_number_mismatch,,,,,,
+rhone-rvf-402990,SCA Le Vin de Sylla,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4285048,SCEA Château Blanc - Domaine Chasson,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-406399,Terracaillou,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408736,Terre d'Avignon,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4251693,Terre des Chardons,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408566,Terres de Solence,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4407976,Terres Valdèze,held,shared_coordinate,,,,,,
+rhone-rvf-407978,Union des Jeunes Vignerons Récoltants,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4293971,Union des producteurs d’Orgnac l’Aven,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4410773,Vallée Haute Vallée Basse,held,street_or_number_mismatch,,,,,,
+rhone-rvf-403041,Vignerons Ardéchois (UVICA),held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408006,Vignerons de Caractère,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-403077,Vignerons de Chusclan,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-405987,Vignerons de la Porte d'Or,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-404139,Vignerons de Vauvert,held,no_ban_housenumber,,,,,,
+rhone-rvf-4873812,Vignerons Propriétés Associés,added,rvf_address_exact_ban,32 Route de la Cave 30420 Calvisson,"https://www.larvf.com/vignerons-proprietes-associes,4873812.asp",rvf-ban-housenumber,30062_0023_00032,4.197616,43.781924
+rhone-rvf-4347633,Vignoble Alain Ignace,added,rvf_address_exact_ban,1727 Route de Vacqueyras 84190 Beaumes-de-Venise,"https://www.larvf.com/,vignoble-alain-ignace,12670,4347633.asp",rvf-ban-housenumber,84012_0920_01727,5.000802,44.123759
+rhone-rvf-407975,Vignoble Famille Quiot,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-400878,Vignobles André Brunel,added,official_address_ban,2648 Chemin Ile d'Oiselay 84700 Sorgues,https://andre-brunel.fr/contact-4.php,ban-housenumber,84129_0899_02648,4.845385,44.023739
+rhone-rvf-4572133,Vignobles Chirat,added,rvf_address_exact_ban,125 Rue du Piaton 42410 Saint-Michel-sur-Rhône,"https://www.larvf.com/vignobles-chirat,4572133.asp",rvf-ban-housenumber,42265_0041_00125,4.745573,45.445036
+rhone-rvf-407114,Vignobles du Peloux,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-4387473,Vignobles La Coterie,held,shared_coordinate,,,,,,
+rhone-rvf-4387608,Vignobles Mousset-Barrot,held,street_or_number_mismatch,,,,,,
+rhone-rvf-4022747,Vino Vallis,held,no_complete_numbered_rvf_address,,,,,,
+rhone-rvf-408771,Wiedmann Chatain Sélections,held,no_complete_numbered_rvf_address,,,,,,
