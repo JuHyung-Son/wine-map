@@ -8,9 +8,11 @@ it("keeps cadastral parcels separate from AOC and unsupported terrain", () => {
  expect(REGIONS.champagne.areaLegend.note).toBe("공식 AOC 경계가 아닙니다");
 });
 it("starts empty, highlights only the selected parcel and respects layer toggle", () => {
- expect(Object.keys(champagneSources())).toHaveLength(5);
+ expect(Object.keys(champagneSources())).toHaveLength(6);
  const layers=champagneLayers(false,["510290000A0984"]);
- expect(layers.find(l=>l.id==="cp-parcel-hit")?.layout?.visibility).toBe("none");
+ expect(layers.find(l=>l.id==="cp-parcel-hit")).toMatchObject({minzoom:17,layout:{visibility:"none"}});
+ expect(champagneLayers(true).find(l=>l.id==="cp-lieu-outline")).toMatchObject({minzoom:14,type:"line"});
+ expect(layers.find(l=>l.id==="cp-lieu-pick")).toMatchObject({filter:["in",["get","id"],["literal",["510290000A0984"]]]});
  expect(layers.find(l=>l.id==="cp-pick")).toMatchObject({filter:["in",["get","id"],["literal",["510290000A0984"]]],layout:{visibility:"none"}});
 });
 

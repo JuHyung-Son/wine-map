@@ -5,7 +5,9 @@ import type { BBox } from "./tree";
 export interface ChampagneCommune { id: string; name: string; status: "ready" | "unavailable"; count?: number; bbox?: BBox; plan_status: string }
 export interface ChampagneIndex { cadastre_date: string; min_vine_share: number; communes: ChampagneCommune[]; boundaries: FeatureCollection<Polygon | MultiPolygon, {id: string; name: string}> }
 export interface Parcel { id: string; name: string; commune: string; commune_name: string; lieux: string[]; area_ha: number; vine_share: number; precision_m: number[]; aoc_status: "unverified" }
-export type ChampagneParcels = FeatureCollection<Polygon | MultiPolygon, Parcel> & { vegetation: FeatureCollection; lieux: FeatureCollection; cadastre_date: string; vegetation_accessed: string };
+export interface ChampagneLieu { id: string; name: string; commune: string; bbox: BBox }
+type LieuAreas = FeatureCollection<Polygon | MultiPolygon, ChampagneLieu>;
+export type ChampagneParcels = FeatureCollection<Polygon | MultiPolygon, Parcel> & { vegetation: FeatureCollection; lieux: FeatureCollection; lieu_areas?: LieuAreas; cadastre_date: string; vegetation_accessed: string };
 async function get<T>(url: string, signal?: AbortSignal): Promise<T> {
  const r = await fetch(url, { signal });
  if (!r.ok) throw new Error(String(r.status));
@@ -70,7 +72,7 @@ export function useChampagne(pinnedCommune?: string) {
   const vegetation=new Map();
   for(const d of sets) for(const f of d.vegetation.features)
    vegetation.set(f.properties?.cleabs ?? f.id ?? JSON.stringify(f.geometry),f);
-  return {...sets[0],features:sets.flatMap(d=>d.features),vegetation:{type:"FeatureCollection" as const,features:[...vegetation.values()]},lieux:{type:"FeatureCollection" as const,features:sets.flatMap(d=>d.lieux.features)}};
+  return {...sets[0],features:sets.flatMap(d=>d.features),vegetation:{type:"FeatureCollection" as const,features:[...vegetation.values()]},lieux:{type:"FeatureCollection" as const,features:sets.flatMap(d=>d.lieux.features)},lieu_areas:{type:"FeatureCollection" as const,features:sets.flatMap(d=>d.lieu_areas?.features ?? [])}};
  },[details]);
  return {index,commune,setCommune,setViewport,data,details,status,retry:()=>setAttempt(n=>n+1)};
 }

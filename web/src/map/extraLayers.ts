@@ -412,8 +412,8 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
       source: "domaines",
       layout: { visibility: vis(l.domaines) },
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, ["case", [">", ["coalesce", ["get", "min_display_zoom"], 0], 0], 2.5, 4], 14, ["case", [">", ["coalesce", ["get", "min_display_zoom"], 0], 0], 4.5, 7]],
-        "circle-color": DOMAINE_DOT,
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, ["case", [">", ["coalesce", ["get", "min_display_zoom"], 0], 0], 2.5, 4], 14, ["match", ["get", "registration"], ["RM","NM"], 10, ["case", [">", ["coalesce", ["get", "min_display_zoom"], 0], 0], 4.5, 7]]],
+        "circle-color": ["match", ["get","registration"], "RM", "#795614", "NM", "#862c48", DOMAINE_DOT],
         "circle-stroke-color": "#ffffff",
         "circle-stroke-width": ["case", [">", ["coalesce", ["get", "min_display_zoom"], 0], 0], 1.3, 2.2],
         "circle-pitch-alignment": "map",
@@ -429,11 +429,25 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
         "text-field": ["get", "short"],
         "text-font": ["literal", ["Source Sans Pro Semibold"]],
         "text-size": 11,
-        "text-offset": [0, 1.1],
+        "text-offset": ["case", ["in", ["get","registration"], ["literal",["RM","NM"]]], ["literal",[0,1.35]], ["literal",[0,1.1]]],
         "text-anchor": "top",
         "text-max-width": 9,
       },
       paint: { "text-color": sat ? "#e6f0ff" : "#173a5c", "text-halo-color": halo, "text-halo-width": 1.5 },
+    },
+    {
+      id: "domaine-registration",
+      type: "symbol",
+      source: "domaines",
+      filter: ["all", ["in", ["get","registration"], ["literal",["RM","NM"]]], [">=", ["zoom"], ["get","min_display_zoom"]]],
+      layout: {
+        visibility: vis(l.domaines),
+        "text-field": ["get","registration"],
+        "text-font": ["literal",["Source Sans Pro Semibold"]],
+        "text-size": 10,
+        "text-allow-overlap": true,
+      },
+      paint: {"text-color": "#fff"},
     },
   ];
 }
@@ -444,7 +458,7 @@ export function applyToggles(map: MLMap, l: LayerToggles) {
   for (const layer of map.getStyle().layers) {
     if (/-(?:boundary|geography)-(fill|outline|label|hit|casing|pick|hover)$/.test(layer.id)) set(layer.id, l.grades);
   }
-  for (const id of ["priorat-classified-fill", "priorat-classified-outline", "priorat-classified-warning", "priorat-classified-label", "priorat-classified-pick", "priorat-limits", "priorat-exclusion", "priorat-paratge-fill", "priorat-paratge-outline", "priorat-paratge-label", "priorat-paratge-pick", "priorat-fill", "priorat-outline-casing", "priorat-outline", "priorat-label", "priorat-pick", "cp-lieu-label", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-region-fill", "ava-selected-label", "ava-pick", "ava-hover", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
+  for (const id of ["priorat-classified-fill", "priorat-classified-outline", "priorat-classified-warning", "priorat-classified-label", "priorat-classified-pick", "priorat-limits", "priorat-exclusion", "priorat-paratge-fill", "priorat-paratge-outline", "priorat-paratge-label", "priorat-paratge-pick", "priorat-fill", "priorat-outline-casing", "priorat-outline", "priorat-label", "priorat-pick", "cp-lieu-label", "cp-lieu-fill", "cp-lieu-outline", "cp-lieu-pick", "cp-lieu-pick-fill", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-region-fill", "ava-selected-label", "ava-pick", "ava-hover", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
   for(const id of ["vineyard-fill","vineyard-line","vineyard-dot","vineyard-label"])set(id,l.vineyards);
   for (const id of ["ld-hit", "ld-line", "ld-label", "rh-ld-hit", "rh-ld-line", "rh-ld-label"]) set(id, l.lieuxdits);
   for (const id of ["geol-fill", "geol-line"]) set(id, l.soil);

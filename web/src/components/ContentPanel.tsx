@@ -1,3 +1,4 @@
+import { placeName } from "../champagneGuide";
 import {ORIGIN_CATALOG} from "../origins";
 import { ItemActions } from "./Library";
 import { text, translate, useLocale } from "../locale";
@@ -308,6 +309,10 @@ export function ProducerPanel({
           </span>
           <span className="muted">{text(p.village)}</span>
         </div>
+          {p.registration && p.registration_source && <a className="link" href={p.registration_source}
+            target="_blank" rel="noopener noreferrer" title={translate("등록 유형 출처")}>
+            {p.registration} · {p.registration === "RM" ? "Récoltant Manipulant" : "Négociant Manipulant"}
+          </a>}
         <Close onClose={shell.onClose} />
       </header>
       <ItemActions kind="producer" id={p.id} name={p.name} />
@@ -385,7 +390,7 @@ function placeGrade(p: Place): string {
   if (p.kind === "origin") return p.designation ?? "";
   if (p.kind === "vineyard") return "포도밭 구역";
   if (p.kind === "commune") return "확인된 원산 마을";
-  if (p.kind === "lieudit") return "리외디";
+  if (p.kind === "lieudit" || p.kind === "champagne-lieu") return "리외디";
   if (p.kind === "climat") return gradeLabel[p.grade as Grade] ?? "";
   if (p.kind === "chateau") return "샤토";
   return "AOC";
@@ -397,7 +402,7 @@ function PlaceLink({ p, onPickPlace }: { p: Place; onPickPlace: (p: Place) => vo
   return (
     <button className="link" onClick={() => onPickPlace(p)}>
       <span className="dot" style={{ background: color }} />
-      {text(p.name)}
+      {text(p.kind === "champagne-lieu" ? placeName(p.name) : p.name)}
     </button>
   );
 }
@@ -479,7 +484,7 @@ export function WinePanel({
               .filter((x) => x.ref !== w.appellation?.ref)
               .map((x, i) => (
                 <Fragment key={x.ref}>
-                  <dt>{text(i === 0 ? (communeOrigins ? "확인된 원산 마을" : blend ? "섞은 밭" : "밭") : "")}</dt>
+                  <dt>{text(i === 0 ? (communeOrigins ? "확인된 원산 마을" : x.kind === "champagne-lieu" ? "포도가 나온 밭" : blend ? "섞은 밭" : "밭") : "")}</dt>
                   <dd>
                     <PlaceLink p={x} onPickPlace={onPickPlace} /> <span className="muted">{text(placeGrade(x))}</span>
                   </dd>

@@ -21,7 +21,8 @@ it('separates broad commune boundaries from fine cadastral boundaries on both ba
  for(const sat of [true,false]) {
   const layers=champagneLayers(true,[],sat);
   expect(layers.find(l=>l.id==='cp-commune-outline')?.paint).toMatchObject({'line-width':['interpolate',['linear'],['zoom'],8,.9,12,1.5]});
-  expect(layers.find(l=>l.id==='cp-parcel-line')?.paint).toMatchObject({'line-width':['interpolate',['linear'],['zoom'],12,.5,17,1.6]});
+  expect(layers.find(l=>l.id==='cp-lieu-outline')).toMatchObject({minzoom:14,paint:{'line-width':1}});
+  expect(layers.find(l=>l.id==='cp-parcel-line')).toMatchObject({minzoom:17,paint:{'line-width':.8}});
   expect(layers.find(l=>l.id==='cp-commune-outline-casing')?.paint).toMatchObject({'line-color':sat?'#17232b':'#fff'});
   expect(champagneLayers(false,[],sat).every(l=>l.layout?.visibility==='none')).toBe(true);
  }

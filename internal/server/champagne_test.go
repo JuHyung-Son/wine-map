@@ -69,3 +69,49 @@ func TestChampagneWinePlace(t *testing.T) {
 		t.Fatal("unknown commune accepted")
 	}
 }
+
+func TestChampagneNamedLieuWines(t *testing.T) {
+	s := &Server{champagne: &champagneData{
+		lieux:    map[string]champagneLieu{"51030-la-cote": {ID: "51030-la-cote", Name: "La Côte", BBox: [4]float64{4, 49, 4.01, 49.01}}},
+		communes: map[string]champagneCommune{"51030": {ID: "51030", Name: "Aÿ-Champagne"}},
+	}}
+	const lieu = "champagne-lieu:51030-la-cote"
+	ws, err := s.buildWines([]Producer{{ID: "test", Name: "Test", Region: "champagne", Kind: "maison",
+		Wines: []Wine{{ID: "test-cuvee", Name: "Test Cuvée", Colour: "blanc", SourceURL: "https://example.org", Vineyards: []string{lieu}}}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	v := ws.wineByID["test-cuvee"]
+	if v == nil || len(v.Vineyards) != 1 || v.Vineyards[0].Ref != lieu || v.Vineyards[0].BBox == nil {
+		t.Fatalf("wrong wine origin: %+v", v)
+	}
+	for _, ref := range []string{lieu, "commune:51030"} {
+		if got := ws.byPlace[ref]; len(got) != 1 || got[0].ID != "test-cuvee" {
+			t.Fatalf("%s: %+v", ref, got)
+		}
+	}
+}
+
+func TestChampagneProducerRegistration(t *testing.T) {
+	p := Producer{ID: "cellar", Name: "Cellar", Kind: "domaine", Region: "champagne",
+		Registration: "RM", RegistrationSource: "https://example.org/registration",
+		LonLat: &[2]float64{3.95, 49.18}, Address: "16 Rue des Aillys",
+		CoordSrc: "ban-housenumber", CoordEvidence: "https://example.org/cellar"}
+	s := &Server{}
+	ws, err := s.buildWines([]Producer{p})
+	if err != nil || ws.views[p.ID].brief().Registration != "RM" {
+		t.Fatalf("verified registration not published: %v", err)
+	}
+	for _, change := range []func(*Producer){
+		func(q *Producer) { q.RegistrationSource = "" },
+		func(q *Producer) { q.LonLat = nil },
+		func(q *Producer) { q.CoordSrc = "ban-street" },
+		func(q *Producer) { q.Registration = "RC" },
+	} {
+		q := p
+		change(&q)
+		if _, err := s.buildWines([]Producer{q}); err == nil {
+			t.Fatalf("unverified RM/NM pin accepted: %+v", q)
+		}
+	}
+}

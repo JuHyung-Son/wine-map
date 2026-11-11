@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strings"
 )
 
 type champagneCommune struct {
@@ -21,6 +22,13 @@ type champagneData struct {
 	indexGz  []byte
 	ready    map[string]bool
 	communes map[string]champagneCommune
+	lieux    map[string]champagneLieu
+}
+
+type champagneLieu struct {
+	ID   string     `json:"id"`
+	Name string     `json:"name"`
+	BBox [4]float64 `json:"bbox"`
 }
 
 func (s *Server) loadChampagne(dir string) error {
@@ -32,7 +40,7 @@ func (s *Server) loadChampagne(dir string) error {
 	if err != nil || !ok {
 		return err
 	}
-	data := &champagneData{dir: dir, indexGz: gz(raw), ready: map[string]bool{}, communes: map[string]champagneCommune{}}
+	data := &champagneData{dir: dir, indexGz: gz(raw), ready: map[string]bool{}, communes: map[string]champagneCommune{}, lieux: map[string]champagneLieu{}}
 	code := regexp.MustCompile(`^[0-9]{5}$`)
 	for _, c := range index.Communes {
 		if !code.MatchString(c.ID) {
@@ -46,6 +54,16 @@ func (s *Server) loadChampagne(dir string) error {
 		}
 		data.ready[c.ID] = true
 		data.communes[c.ID] = c
+		var lieux []champagneLieu
+		if _, _, err := readOptionalJSON(filepath.Join(dir, c.ID+".lieux.json"), &lieux); err != nil {
+			return err
+		}
+		for _, l := range lieux {
+			if !strings.HasPrefix(l.ID, c.ID+"-") || l.Name == "" || l.BBox[0] >= l.BBox[2] || l.BBox[1] >= l.BBox[3] || data.lieux[l.ID].ID != "" {
+				return fmt.Errorf("invalid Champagne lieu %q", l.ID)
+			}
+			data.lieux[l.ID] = l
+		}
 	}
 	s.champagne = data
 	return nil

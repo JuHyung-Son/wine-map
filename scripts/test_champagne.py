@@ -1,9 +1,27 @@
 """uv run --with shapely --with pyproj python -m unittest discover -s scripts -p test_champagne.py"""
 import unittest
 from shapely.geometry import box, shape
-from build_champagne import eligible, MIN_SHARE
+from unittest.mock import patch
+from shapely.geometry import mapping
+from build_champagne import add_lieux, eligible, MIN_SHARE
 
 class OverlayTest(unittest.TestCase):
+    def test_named_area_preserves_geometry_and_parcel(self):
+        area = mapping(box(0, 0, 2, 2))
+        parcel = dict(properties=dict(id='51030-parcel', lieux=['LA  CÔTE AUX ENFANTS']), geometry=mapping(box(1, 1, 3, 3)))
+        with patch('build_champagne.cadastre', return_value={'features': [
+            dict(properties={'nom': 'LA  CÔTE AUX ENFANTS'}, geometry=area),
+            dict(properties={'nom': 'UNRELATED'}, geometry=mapping(box(5, 5, 6, 6))),
+        ]}):
+            data = add_lieux({'features': [parcel]}, '51030')
+        [lieu] = data['lieu_areas']['features']
+        [label] = data['lieux']['features']
+        self.assertEqual(lieu['geometry'], area)
+        self.assertEqual(lieu['properties']['id'], '51030-la-cote-aux-enfants')
+        self.assertEqual(label['properties']['id'], lieu['properties']['id'])
+        self.assertTrue(shape(parcel['geometry']).intersection(shape(area)).covers(shape(label['geometry'])))
+        self.assertEqual(data['features'], [parcel])
+
     def test_overlap_does_not_cut_parcel(self):
         parcel=box(0,0,100,100)
         before=parcel.wkb

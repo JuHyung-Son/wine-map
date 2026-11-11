@@ -10,6 +10,7 @@ it('keeps global producer markers and their source credits on US and French maps
   expect(style.sources.domaines).toMatchObject({attribution:expect.stringContaining('OpenStreetMap')});
   expect(style.sources.domaines).toMatchObject({attribution:expect.stringContaining('Napa County')});
   expect(style.layers.find(l=>l.id==='domaine-dot')?.layout?.visibility).toBe('visible');
+  expect(style.layers.findIndex(l=>l.id==='domaine-registration')).toBeGreaterThan(style.layers.findIndex(l=>l.id==='domaine-label'));
  }
 });
 

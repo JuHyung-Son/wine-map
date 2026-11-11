@@ -6,7 +6,8 @@
 Cadastre + IGN mapped vine cover, NOT AOC eligibility. Downloads are cached,
 requests bounded to four workers at no more than four requests/second; failed communes stay visible in the manifest.
 """
-import argparse, concurrent.futures, datetime, gzip, json, time, threading, urllib.parse, urllib.request
+import argparse, concurrent.futures, datetime, gzip, json, time, threading, unicodedata, urllib.parse, urllib.request
+from collections import Counter
 from pathlib import Path
 from shapely.geometry import shape
 from shapely.ops import transform, unary_union
@@ -70,14 +71,19 @@ def add_lieux(data, code):
     for f in data['features']:
         for name in f['properties']['lieux']:
             by_name.setdefault(name, []).append(f)
-    labels = []
-    for i, f in enumerate(cadastre(code, 'lieux_dits')['features']):
+    labels, areas = [], []
+    features = cadastre(code, 'lieux_dits')['features']
+    def place_id(f):
+        name = unicodedata.normalize('NFKD', f['properties'].get('nom', '').lower())
+        return code + '-' + '-'.join(''.join(c for c in name if not unicodedata.combining(c)).split())
+    ids = Counter(map(place_id, features))
+    for i, f in enumerate(features):
         name = f['properties'].get('nom', '')
         candidates = by_name.get(name, [])
         if not candidates:
             continue
         geom = shape(f['geometry'])
-        if not geom.is_valid:
+        if geom.geom_type not in ('Polygon', 'MultiPolygon') or geom.is_empty or not geom.is_valid:
             continue
         matches = [(p, shape(p['geometry']).intersection(geom).area) for p in candidates]
         parcel, area = max(matches, key=lambda item: item[1])
@@ -85,10 +91,15 @@ def add_lieux(data, code):
             continue
         # Anchor inside the named area AND a mapped vine parcel, never its bbox.
         anchor = shape(parcel['geometry']).intersection(geom).representative_point()
-        labels.append(dict(type='Feature', properties=dict(id=f'{code}-{i}', name=name,
-            commune=code, parcel_id=parcel['properties']['id']),
+        id = place_id(f)
+        # Homonyms within a commune render separately but must not be linked to wine.
+        key = id if ids[id] == 1 else f'{id}~{i}'
+        props = dict(id=key, name=' '.join(name.split()), commune=code, bbox=geom.bounds)
+        areas.append(dict(type='Feature', properties=props, geometry=f['geometry']))
+        labels.append(dict(type='Feature', properties=dict(**props, parcel_id=parcel['properties']['id']),
             geometry=dict(type='Point',coordinates=[anchor.x,anchor.y])))
     data['lieux'] = dict(type='FeatureCollection',features=labels)
+    data['lieu_areas'] = dict(type='FeatureCollection',features=areas)
     return data
 
 def refresh_labels(c):
@@ -98,7 +109,14 @@ def refresh_labels(c):
     tmp = path.with_suffix('.tmp'); tmp.write_bytes(raw); tmp.replace(path)
     zipped = path.with_suffix('.json.gz')
     tmp = zipped.with_suffix('.tmp'); tmp.write_bytes(gzip.compress(raw)); tmp.replace(zipped)
+    write_lieu_index(c['id'], data)
     return len(data['lieux']['features'])
+
+def write_lieu_index(code, data):
+    path = OUT / f'{code}.lieux.json'
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps([f['properties'] for f in data['lieu_areas']['features']], ensure_ascii=False, separators=(',', ':')))
+    tmp.replace(path)
 
 def build(c):
     code = c['id']
@@ -139,6 +157,7 @@ def build(c):
         add_lieux(data, code)
         tmp = target.with_suffix('.tmp'); tmp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))); tmp.replace(target)
         target.with_suffix('.json.gz').write_bytes(gzip.compress(target.read_bytes()))
+        write_lieu_index(code, data)
         print(code,c['name'],len(fs),'parcels',flush=True)
         result = dict(**c, status='ready', count=len(fs), excluded_invalid=invalid, bbox=box, vegetation_accessed=fetched)
         meta.write_text(json.dumps(result,ensure_ascii=False))
@@ -166,12 +185,17 @@ def add_boundaries(manifest):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--communes')
-    p.add_argument('--labels-only', action='store_true', help='Add named-place label points to existing parcel files')
+    p.add_argument('--labels-only', action='store_true', help='Refresh named-place labels and boundaries in existing parcel files')
     p.add_argument('--boundaries-only', action='store_true', help='Add commune outlines to the existing parcel manifest')
     args=p.parse_args()
     if args.labels_only:
         manifest=json.loads((OUT/'index.json').read_text())
         cs=[c for c in manifest['communes'] if c['status']=='ready']
+        if args.communes:
+            ids = set(args.communes.split(','))
+            cs = [c for c in cs if c['id'] in ids]
+            if {c['id'] for c in cs} != ids:
+                p.error('--labels-only --communes requires available communes in the existing manifest')
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             counts=list(pool.map(refresh_labels,cs))
         print('LIEUX',sum(counts),'COMMUNES',len(cs))

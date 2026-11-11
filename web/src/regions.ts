@@ -175,11 +175,11 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   champagne: {
-    legendLayers: ["cp-commune", "cp-commune-outline", "cp-parcel-line"],
+    legendLayers: ["cp-commune", "cp-commune-outline", "cp-lieu-outline", "cp-parcel-line"],
     id: "champagne", name: "상파뉴", box: [3.2, 47.85, 4.95, 49.4],
     areaLabel: "코뮌·지적 필지·포도 재배 구역",
     areaLegend: { name: "경계 종류", title: "경계 종류", items: [...districts.map(d=>[d.color,d.ko] as [string,string]), ["#a6a09a", "지역 분류 미확인"]], note: "공식 AOC 경계가 아닙니다" },
-    appellationKind: "climat", parcelExplorer: true, overlays: [], chips: [], features: ["parcel", "commune", "district"],
+    appellationKind: "climat", parcelExplorer: true, overlays: [], chips: [], features: ["parcel", "champagne-lieu", "commune", "district"],
     terrain: { view3d: false, dem: false, analysis: false, profile: false },
   },
   burgundy: {

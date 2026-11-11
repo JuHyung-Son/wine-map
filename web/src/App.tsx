@@ -23,7 +23,7 @@ import { LibraryContext, LibrarySection, useLibrary } from "./components/Library
 import { mergedCommune, communeUnavailableLabel, districts, districtFeatures, districtBox, communeColor, communeName, placeName } from "./champagneGuide";
 import { ChampagneGuidePanel } from "./components/ChampagneGuidePanel";
 import { useChampagne } from "./champagne";
-import { ChampagnePanel } from "./components/ChampagnePanel";
+import { ChampagneLieuPanel, ChampagnePanel } from "./components/ChampagnePanel";
 import { text, translate, useLocale } from "./locale";
 import { RegionNavigation, regionChipsRef } from "./components/RegionNavigation";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
@@ -178,11 +178,12 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       elevation:data ? {tiles:`/tiles/ava-terrain/${region}/{z}/{x}/{y}.png`,bounds:data.bounds,attribution:'<a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a> · ~10 m · public domain · resampled'} : undefined};
   },[region,avas,priorat]);
   const [feat, setFeat] = useState<{ kind: FeatureKind; id: string } | null>(null);
-  const cp = useChampagne(feat?.kind === "parcel" ? feat.id.slice(0,5) : undefined);
+  const cp = useChampagne(feat?.kind === "parcel" || feat?.kind === "champagne-lieu" ? feat.id.slice(0,5) : undefined);
   const cpMap = useMemo(() => ({
     parcels: cp.data ? {type: "FeatureCollection" as const, features: cp.data.features.map(f=>({...f,properties:{...f.properties,color:communeColor(f.properties.commune),display_name:f.properties.lieux.map(placeName).join(" · ") || translate("이름 미등록 밭")}}))} : EMPTY_FC, vegetation: cp.data?.vegetation ?? EMPTY_FC,
     communes: cp.index ? {...cp.index.boundaries,features:cp.index.boundaries.features.map(f=>({...f,properties:{...f.properties,color:communeColor(f.properties.id),label:communeName(f.properties.name)}}))} : EMPTY_FC,
     lieux: cp.data ? {...cp.data.lieux,features:cp.data.lieux.features.map(f=>({...f,properties:{...f.properties,name:placeName(String(f.properties?.name??""))}}))} : EMPTY_FC,
+    lieuAreas: cp.data?.lieu_areas ?? EMPTY_FC,
     districts: districtFeatures(locale),
   }), [cp.data, cp.index, locale]);
   const [rh, setRh] = useState<RhoneIndex | null>(null);
@@ -310,7 +311,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         .filter((p) => p.lonlat && !p.estate)
         .map((p) => ({
           type: "Feature" as const,
-          properties: { id: p.id, name: p.name, min_display_zoom: REGIONS[p.region as RegionId]?.detailZoom ?? 0, short: p.name.replace(/^Domaine (du |de la |des |de )?/, "") },
+          properties: { id: p.id, name: p.name, registration: p.registration ?? "", min_display_zoom: p.registration ? 16 : REGIONS[p.region as RegionId]?.detailZoom ?? 0, short: p.name.replace(/^Domaine (du |de la |des |de )?/, "") },
           geometry: { type: "Point" as const, coordinates: p.lonlat! },
         })),
     }),
@@ -371,7 +372,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     return key && hasHighlight(pick) ? {key,name:selected?.name ?? extraName ?? feat?.id ?? '',pick} : null;
   },[selectedId,selected,feat,activePick,extraName]);
   useEffect(()=>{
-    if(!currentHighlight || filming)return;
+    if(!currentHighlight || currentHighlight.key.startsWith("champagne-lieu:") || filming)return;
     setKeptHighlights(items=>[...items.filter(item=>item.key!==currentHighlight.key),currentHighlight]);
   },[currentHighlight,filming]);
   const mapPick=useMemo(()=>mergeHighlights([activePick,...(filming?[]:keptHighlights.map(h=>h.pick))]),[activePick,keptHighlights,filming]);
@@ -383,6 +384,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const featPanel = !selected && !!feat;
   const selectedRhone = feat?.kind === "rh" ? rhPlaces.find(e => e.id === feat.id) : undefined;
   const selectedParcel = feat?.kind === "parcel" ? cp.data?.features.find(f => f.properties.id === feat.id) : undefined;
+  const selectedLieu = feat?.kind === "champagne-lieu" ? cp.data?.lieu_areas?.features.find(f => f.properties.id === feat.id)?.properties : undefined;
   const panelOpen = (!!selected || featPanel) && !collapsed;
   // the panel covers the left of the map on wide screens, the bottom on narrow ones
   const profileShown = drawing || !!line;
@@ -486,6 +488,9 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         const p = cp.data?.features.find(f => f.properties.id === id);
         if (!p) return;
         name = p.properties.lieux.map(placeName).join(" · ") || translate("이름 미등록 밭");
+      } else if (kind === "champagne-lieu") {
+        const p = cp.data?.lieu_areas?.features.find(f=>f.properties.id===id)?.properties;
+        if (p) { name=placeName(p.name); bbox=p.bbox; }
       } else if (kind === "priorat") {
         const e=priorat?.entries.find(x=>x.id===id); name=e?.name ?? id; bbox=e?.bbox ?? null;
       } else if (kind === "ava") {
@@ -514,7 +519,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         lieuxdits: kind === "lieudit" ? [id] : [],
         bordeaux: kind === "bx" ? [id] : [],
         rhone: kind === "rh" ? [id] : [],
-        champagne: kind === "parcel" ? [id] : [],
+        champagne: kind === "parcel" || kind === "champagne-lieu" ? [id] : [],
         priorat:kind === "priorat" ? [id] : [],
         ava: kind === "ava" ? [id] : [],
         vineyard: kind === "vineyard" ? [id] : [],
@@ -534,8 +539,9 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const openPlace = useCallback((p: Place) => {
     if (p.kind === "origin") { openFeature("origin", p.id, true); return; }
     if (p.kind === "climat") { pickId(p.id); return; }
-    openFeature(p.kind, p.id, true);
+    openFeature(p.kind, p.id, p.kind !== "champagne-lieu");
     if (p.kind === "vineyard") { setExtraName(p.name); if(p.bbox) fly(p.bbox); }
+    if (p.kind === "champagne-lieu") { setExtraName(placeName(p.name)); if(p.bbox) fly(p.bbox); }
   }, [pickId, openFeature, fly]);
   // places outlined together: climats, lieux-dits, Bordeaux AOCs, château points
   const highlightPlaces = useCallback(
@@ -1097,6 +1103,12 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         const coords = selectedParcel.geometry.type === "Polygon" ? selectedParcel.geometry.coordinates.flat() : selectedParcel.geometry.coordinates.flat(2);
         fly([Math.min(...coords.map(p=>p[0])), Math.min(...coords.map(p=>p[1])), Math.max(...coords.map(p=>p[0])), Math.max(...coords.map(p=>p[1]))]);
       }}/>}
+      {featPanel && selectedLieu && <ChampagneLieuPanel key={selectedLieu.id} lieu={selectedLieu}
+        commune={cp.index?.communes.find(c=>c.id===selectedLieu.commune)?.name}
+        cadastreDate={cp.details[selectedLieu.commune].cadastre_date}
+        collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}
+        onZoom={()=>fly(selectedLieu.bbox)}
+        wines={<PlaceWinesSection place={`champagne-lieu:${selectedLieu.id}`} title={translate("이 밭의 포도를 쓴 와인")} onPickWine={pickWine} onPickProducer={pickProducer}/>}/>}
       {feat?.kind === "origin" && ORIGINS[feat.id] && <OriginPanel origin={ORIGINS[feat.id]} onPickUnit={id=>openFeature("origin-unit",id,true)} wines={<PlaceWinesSection place={`origin:${feat.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>}
       {feat?.kind === "origin-unit" && (()=>{const unit=ORIGIN_CATALOG.units.find(u=>u.id===feat.id);return unit&&<OriginUnitPanel unit={unit} onOrigin={()=>openFeature("origin",unit.origin_id)} wines={<PlaceWinesSection place={`origin-unit:${unit.id}`} title={translate("이 지리 구역의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>;})()}
       {feat?.kind === "municipality" && (() => {

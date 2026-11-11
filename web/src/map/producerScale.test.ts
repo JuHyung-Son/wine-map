@@ -14,8 +14,9 @@ it('uses the same 90 px metric scale as the UI and hides producers beyond 1 km',
   const map=fixture(metres);expect(producerScaleVisible(map)).toBe(visible);
   expect(map.unproject).toHaveBeenCalledWith([675,450]);expect(map.unproject).toHaveBeenCalledWith([765,450]);
   applyProducerVisibility(map,true);
-  expect(map.setLayoutProperty).toHaveBeenCalledTimes(4);
+  expect(map.setLayoutProperty).toHaveBeenCalledTimes(5);
   expect(map.setLayoutProperty).toHaveBeenCalledWith('domaine-dot','visibility',visible?'visible':'none');
+  expect(map.setLayoutProperty).toHaveBeenCalledWith('domaine-registration','visibility',visible?'visible':'none');
   expect(map.setLayoutProperty).not.toHaveBeenCalledWith('pick-point',expect.anything(),expect.anything());
  }
 });

@@ -3,6 +3,7 @@ package server
 import (
 	"fmt"
 	"net/http"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -20,7 +21,7 @@ import (
 // placeRegion: the region of each place kind.
 var placeRegion = map[string]string{
 	"priorat": "priorat", "climat": "burgundy", "lieudit": "burgundy",
-	"commune": "champagne", "bx": "bordeaux", "chateau": "bordeaux", "rh": "rhone",
+	"commune": "champagne", "champagne-lieu": "champagne", "bx": "bordeaux", "chateau": "bordeaux", "rh": "rhone",
 }
 
 func set(v ...string) map[string]bool {
@@ -63,11 +64,13 @@ type Producer struct {
 	SourceType string   `json:"source_type,omitempty"`
 	Accessed   string   `json:"accessed"`
 	// cellar location: official address geocoded with BAN (null if unknown)
-	Address       string      `json:"address,omitempty"`
-	LonLat        *[2]float64 `json:"lonlat"`
-	CoordSrc      string      `json:"coord_src,omitempty"`
-	CoordEvidence string      `json:"coord_evidence,omitempty"`
-	Wines         []Wine      `json:"wines"`
+	Address            string      `json:"address,omitempty"`
+	LonLat             *[2]float64 `json:"lonlat"`
+	CoordSrc           string      `json:"coord_src,omitempty"`
+	CoordEvidence      string      `json:"coord_evidence,omitempty"`
+	Registration       string      `json:"registration,omitempty"`
+	RegistrationSource string      `json:"registration_source,omitempty"`
+	Wines              []Wine      `json:"wines"`
 }
 
 // Wine is a producer wine (cuvée), or an explicitly marked registry brand.
@@ -173,10 +176,11 @@ type ProducerBrief struct {
 	Estate        *Place      `json:"estate,omitempty"`
 	CoordSrc      string      `json:"coord_src,omitempty"`
 	CoordEvidence string      `json:"coord_evidence,omitempty"`
+	Registration  string      `json:"registration,omitempty"`
 }
 
 func (v *ProducerView) brief() ProducerBrief {
-	return ProducerBrief{v.ID, v.Name, v.Region, v.Kind, v.Village, len(v.Wines), v.LonLat, v.Estate, v.CoordSrc, v.CoordEvidence}
+	return ProducerBrief{v.ID, v.Name, v.Region, v.Kind, v.Village, len(v.Wines), v.LonLat, v.Estate, v.CoordSrc, v.CoordEvidence, v.Registration}
 }
 
 type wines struct {
@@ -283,6 +287,12 @@ func (s *Server) resolvePlace(ref string) (Place, error) {
 				p.Name, p.BBox, found = c.Name, box(c.BBox), true
 			}
 		}
+	case "champagne-lieu":
+		if s.champagne != nil {
+			if l, ok := s.champagne.lieux[id]; ok {
+				p.Name, p.BBox, found = l.Name, box(l.BBox), true
+			}
+		}
 	case "climat":
 		if e := s.byID[id]; e != nil {
 			p.Name, p.Grade, p.BBox, found = e.Name, e.Grade, box(e.BBox), true
@@ -370,6 +380,14 @@ func (s *Server) buildWines(producers []Producer) (wines, error) {
 			return ws, fail("unknown source type %q", p.SourceType)
 		case !producerKinds[p.Kind]:
 			return ws, fail("unknown kind %q", p.Kind)
+		}
+		if p.Registration != "" {
+			if p.Region != "champagne" || (p.Registration != "RM" && p.Registration != "NM") || !strings.HasPrefix(p.RegistrationSource, "https://") {
+				return ws, fail("RM/NM registration requires a Champagne producer and a source URL")
+			}
+			if p.LonLat == nil || p.Address == "" || p.CoordSrc != "ban-housenumber" || !strings.HasPrefix(p.CoordEvidence, "https://") {
+				return ws, fail("RM/NM pin requires a sourced cellar address and a BAN house-number match")
+			}
 		}
 		if p.Profile != nil {
 			if strings.TrimSpace(p.Profile.Text) == "" || len(p.Profile.Sources) == 0 {
@@ -462,6 +480,7 @@ func (s *Server) buildWines(producers []Producer) (wines, error) {
 					}
 				}
 			}
+			var lieuCommunes []string
 			for _, r := range w.Vineyards {
 				vineyardRegion := p.Region
 				if wv.Appellation != nil && wv.Appellation.Kind == "origin" {
@@ -474,6 +493,17 @@ func (s *Server) buildWines(producers []Producer) (wines, error) {
 				wv.Vineyards = append(wv.Vineyards, pl)
 				if r != w.Appellation {
 					ws.byPlace[r] = append(ws.byPlace[r], wv.ref("vineyard"))
+				}
+				if pl.Kind == "champagne-lieu" {
+					ref := "commune:" + pl.ID[:5]
+					if !slices.Contains(lieuCommunes, ref) {
+						lieuCommunes = append(lieuCommunes, ref)
+					}
+				}
+			}
+			for _, ref := range lieuCommunes {
+				if ref != w.Appellation && !slices.Contains(w.Vineyards, ref) {
+					ws.byPlace[ref] = append(ws.byPlace[ref], wv.ref("vineyard"))
 				}
 			}
 			if p.Estate != "" {

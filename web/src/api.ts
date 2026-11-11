@@ -88,7 +88,7 @@ export interface Owners {
 }
 
 /** A place a wine or producer is tied to, by reference "kind:id". */
-export type PlaceKind = "origin-unit" | "origin" | "priorat" | "vineyard" | "commune" | "ava" | "climat" | "lieudit" | "bx" | "rh" | "chateau";
+export type PlaceKind = "origin-unit" | "origin" | "priorat" | "vineyard" | "commune" | "champagne-lieu" | "ava" | "climat" | "lieudit" | "bx" | "rh" | "chateau";
 
 export interface Place {
   designation?: "DOCG" | "DOC" | "IGT";
@@ -179,6 +179,7 @@ export interface HistoryEvent {
 }
 
 export type ProducerKind = "domaine" | "chateau" | "maison" | "winery";
+export type ProducerRegistration = "RM" | "NM";
 
 export interface ProducerBrief {
   id: string;
@@ -190,6 +191,7 @@ export interface ProducerBrief {
   lonlat: [number, number] | null;
   coord_src?: string;
   coord_evidence?: string;
+  registration?: ProducerRegistration;
   /** the place the producer is (a Bordeaux classified château) */
   estate?: Place;
 }
@@ -210,6 +212,8 @@ export interface Producer {
   lonlat: [number, number] | null;
   coord_src?: string;
   coord_evidence?: string;
+  registration?: ProducerRegistration;
+  registration_source?: string;
   estate?: Place;
   wines: WineView[];
 }

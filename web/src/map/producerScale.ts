@@ -1,6 +1,6 @@
 import type {Map as MLMap} from 'maplibre-gl';
 
-const producerLayers=['domaine-dot','domaine-label','chateau-dot','chateau-label'];
+export const producerLayers=['domaine-dot','domaine-label','domaine-registration','chateau-dot','chateau-label'];
 /** Same centre-of-screen 90 px measurement as the metric scale control. */
 export function scaleDistance(map:MLMap):number {
  const {clientWidth:w,clientHeight:h}=map.getContainer();

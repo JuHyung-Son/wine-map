@@ -22,5 +22,5 @@ export function winePlaces(w: Pick<WineView, "appellation" | "vineyards">): Plac
 
 /** Places worth outlining on the map: named fields, not a whole commune or region. */
 export function fieldPlaces(places: Place[]): Place[] {
-  return places.filter((p) => (p.kind === "vineyard" && !!p.bbox) || p.kind === "lieudit" || (p.kind === "climat" && (p.grade === "grand" || p.grade === "premier")));
+  return places.filter((p) => (p.kind === "vineyard" && !!p.bbox) || p.kind === "lieudit" || p.kind === "champagne-lieu" || (p.kind === "climat" && (p.grade === "grand" || p.grade === "premier")));
 }

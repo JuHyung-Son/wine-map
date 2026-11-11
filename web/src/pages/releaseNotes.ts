@@ -1,6 +1,16 @@
 /** Document each release scope, newest first. Text keys live in locales/. */
 export const RELEASES = [
 {
+  "date": "2026-11-12",
+  "evidence": "docs/releases/2026-11-12-champagne.md",
+  "title": "샹파뉴 리외디 지도와 생산자 핀 추가",
+  "changes": [
+    "샹파뉴의 리외디 8,730곳을 지도에 추가했습니다. 확대하면 구역 이름과 경계가 나타나고, 선택한 구역만 강조됩니다. 리외디 경계는 AOC 인정 경계나 생산자 소유 경계가 아닙니다.",
+    "Bollinger의 La Côte aux Enfants 와인에서 포도가 나온 구역으로 이동하고, 지도에서 해당 구역과 연결된 와인을 볼 수 있습니다.",
+    "RVF 공개 명부의 샹파뉴 생산자 535곳을 검색할 수 있습니다. 그중 등록 유형과 셀러 주소가 확인된 207곳만 가까이 확대했을 때 RM·NM 핀으로 표시합니다."
+  ]
+},
+{
   "date": "2026-11-10",
   "evidence": "docs/releases/2026-11-10-bordeaux-terrain.md",
   "title": "보르도 3D 지형 추가",

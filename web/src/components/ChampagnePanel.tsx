@@ -1,8 +1,27 @@
 import { track } from "../analytics";
 import {translate,useLocale} from "../locale";
-import type {ChampagneParcels,Parcel} from "../champagne";
+import type {ReactNode} from "react";
+import type {ChampagneLieu,ChampagneParcels,Parcel} from "../champagne";
 import {communeName,placeName} from "../champagneGuide";
 import {Close,PanelShell} from "./ExtraPanel";
+
+export function ChampagneLieuPanel({lieu,commune,cadastreDate,wines,onZoom,...shell}: {
+ lieu:ChampagneLieu; commune?:string; cadastreDate:string; wines:ReactNode; onZoom:()=>void;
+ collapsed:boolean; onClose:()=>void; onToggle:()=>void;
+}) {
+ useLocale();
+ const code=lieu.commune;
+ return <PanelShell label={translate("리외디")} {...shell}>
+  <header className="place-head"><h2>{placeName(lieu.name)}</h2>{commune && <p className="muted">{communeName(commune)}</p>}<Close onClose={shell.onClose}/></header>
+  <div className="actions"><button className="action" onClick={onZoom}>{translate("⌖ 확대")}</button></div>
+  {wines}
+  <section className="place-sec"><details><summary>{translate("자료와 출처")}</summary>
+   <p>{translate("지적도 지명 구역입니다. AOC 인정 경계나 생산자 소유 경계가 아닙니다.")}</p>
+   <p><a href={`https://cadastre.data.gouv.fr/data/etalab-cadastre/${cadastreDate}/geojson/communes/${code.slice(0,2)}/${code}/cadastre-${code}-lieux_dits.json.gz`} target="_blank" rel="noopener noreferrer">DGFiP / Etalab Cadastre</a> · {cadastreDate} · Licence Ouverte 2.0</p>
+  </details></section>
+ </PanelShell>;
+}
+
 export function ChampagnePanel({parcel:p,data,onZoom,onCommune,...shell}:{parcel:Parcel;data:ChampagneParcels;onZoom:()=>void;onCommune:(id:string)=>void;collapsed:boolean;onClose:()=>void;onToggle:()=>void}) {
  const locale=useLocale();
  return <PanelShell label={translate("상파뉴 필지 정보")} {...shell}>

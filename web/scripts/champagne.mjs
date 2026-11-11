@@ -5,6 +5,7 @@ import { launch } from './browser.mjs';
 const base=process.argv[2] ?? 'http://127.0.0.1:8092';
 const browser=await launch();
 let page=await browser.newPage({viewport:{width:1440,height:1000}});
+page.setDefaultTimeout(30000);
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 mkdirSync('.tmp/shots',{recursive:true});
 try {
@@ -40,6 +41,8 @@ try {
  await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['cp-lieu-label']}).length>0);
  assert.equal(await page.getByLabel('상파뉴 필지 정보').count(),0);
  await page.screenshot({path:'.tmp/shots/champagne-unselected-live.png'});
+ await page.evaluate(()=>window.__map.jumpTo({center:[4.004,48.973],zoom:17.3}));
+ await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['cp-parcel-hit']}).length>0);
  const hit=await page.evaluate(()=> {
   const m=window.__map;
   for(let y=220;y<800;y+=20)for(let x=500;x<1150;x+=20){
@@ -88,6 +91,7 @@ try {
  await page.waitForFunction(async()=>(await window.__map.getSource('cp-parcels').getData()).features.length===0);
  await page.close();
  page=await browser.newPage({viewport:{width:390,height:844}});
+ page.setDefaultTimeout(30000);
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(`${base}/?debug&lang=ko`);
  await page.getByRole('button',{name:/지역 탐색/}).click();
@@ -107,7 +111,7 @@ try {
  await page.screenshot({path:'.tmp/shots/champagne-mobile.png'});
  await page.keyboard.press('Escape');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
- await page.evaluate(()=>window.__map.jumpTo({center:[4.004,48.973],zoom:16}));
+ await page.evaluate(()=>window.__map.jumpTo({center:[4.004,48.973],zoom:17.3}));
  await page.waitForFunction(()=>window.__map.isSourceLoaded('cp-parcels'));
  const mobileHit=await page.evaluate(()=>{
   const m=window.__map;
