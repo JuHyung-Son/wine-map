@@ -1,8 +1,9 @@
-// Both languages, live switching without losing selection, mobile, static pages.
+// English UI, live switching without losing selection, mobile, static pages.
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { launch } from "./browser.mjs";
 const base=process.argv[2]??"http://127.0.0.1:8090";
+assert.ok(['127.0.0.1','localhost'].includes(new URL(base).hostname),'Use a local server');
 const browser=await launch();
 const errors=[];
 mkdirSync('.tmp/shots/language',{recursive:true});
@@ -20,8 +21,8 @@ try {
  };
  await page.goto(base+'/?debug');await page.waitForFunction(()=>!!window.__map);
  assert.equal(await page.locator('html').getAttribute('lang'),'en');await english();
- const search=page.getByRole('combobox');
- await search.fill('Bonnes-Mares');await page.waitForTimeout(200);await search.press('Enter');
+ const search=page.locator('input[role=combobox]');
+ await search.fill('Bonnes-Mares');await page.locator('#search-results [role=option] button').filter({hasText:'Bonnes-Mares'}).click();
  await page.locator('.place h3').filter({hasText:'Name origin'}).waitFor();await english();
  await page.waitForFunction(()=>!window.__map.isMoving());
  const before=await page.evaluate(()=>({center:window.__map.getCenter().toArray(),zoom:window.__map.getZoom()}));
@@ -43,18 +44,21 @@ try {
   if(route==='privacy') await page.screenshot({path:'.tmp/shots/language/privacy.png',fullPage:true});
  }
  const mobile=await ctx.newPage();
+ mobile.on('pageerror',e=>errors.push(e.message));
  await mobile.setViewportSize({width:390,height:844});
  await mobile.goto(base+'/?debug');await mobile.waitForFunction(()=>!!window.__map);
  assert.equal(await mobile.locator('html').getAttribute('lang'),'en');
+ await mobile.locator('.region-explore').click();
  await mobile.getByRole('button',{name:'한국어',exact:true}).click();
  await mobile.getByRole('button',{name:'English',exact:true}).click();
  await english(mobile);
+ await mobile.keyboard.press('Escape');
  assert.ok(await mobile.locator('.maplibregl-ctrl-zoom-in').isVisible());
  const overlaps=await mobile.evaluate(()=>{
-   const a=document.querySelector('.language-switcher').getBoundingClientRect();
+   const a=document.querySelector('.region-explore').getBoundingClientRect();
    return [...document.querySelectorAll('.maplibregl-ctrl button')].some(el=>{const b=el.getBoundingClientRect();return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;});
  });
- assert.equal(overlaps,false,'language selector covers map controls');
+ assert.equal(overlaps,false,'region/language menu covers map controls');
  await mobile.screenshot({path:'.tmp/shots/language/mobile.png'});
  assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile overflow');
  assert.deepEqual(errors,[]);

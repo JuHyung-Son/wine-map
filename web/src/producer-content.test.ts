@@ -21,7 +21,7 @@ it('translates every published producer profile and Priorat wine note',()=>{
 it('keeps Ribera registry brands distinct from verified cuvées and colours',()=>{
  const rows=data.filter(p=>p.region==='ribera');
  expect(rows).toHaveLength(302);
- const brands=rows.flatMap(p=>p.wines) as {id:string;record_kind?:string;colour:string;source_url?:string;note?:string}[];
+ const brands=rows.flatMap<{id:string;record_kind?:string;colour:string;source_url?:string;note?:string}>(p=>p.wines);
  expect(brands).toHaveLength(1537);
  for(const w of brands){
   expect(w.record_kind).toBe('brand');

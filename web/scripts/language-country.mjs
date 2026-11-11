@@ -19,12 +19,12 @@ async function noKorean(page) {
  assert.deepEqual(leaks,[]);
 }
 try {
- for(const [country,expected] of [['KR','ko'],['JP','ja'],['US','en'],['FR','en'],['','en']]){
+ for(const [country,expected] of [['KR','ko'],['JP','ja'],['US','en'],['FR','en'],['','en'],[null,'en']]){
   const ctx=await browser.newContext({locale:country==='KR'?'ja-JP':'ko-KR'});
   let current=country,requests=0;
-  await ctx.route('**/api/locale',route=>{requests++;return route.fulfill({json:{country:current}});});
+  await ctx.route('**/api/locale',route=>{requests++;return current===null?route.fulfill({status:503}):route.fulfill({json:{country:current}});});
   const p=await ctx.newPage();p.setDefaultTimeout(30000);p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(base+'/about');await p.locator('h1').waitFor();
+  await p.goto(base+'/about?lang=unsupported');await p.locator('h1').waitFor();
   assert.equal(await p.locator('html').getAttribute('lang'),expected);
   assert.equal(await p.evaluate(()=>localStorage.getItem('winegis.language')),expected);
   current=country==='KR'?'JP':'KR';
@@ -52,7 +52,7 @@ try {
  await noKorean(p);await p.screenshot({path:'.tmp/shots/language-ja/desktop.png'});
  await p.getByRole('button',{name:'閉じる',exact:true}).first().click();
  // Move to a different region, retaining language and the selected basemap.
- await p.evaluate(()=>window.__map.jumpTo({center:[-0.58,44.84],zoom:11}));
+ await p.evaluate(()=>{window.__map.jumpTo({center:[-0.58,44.84],zoom:11});});
  await p.waitForFunction(()=>window.__map.areTilesLoaded());await noKorean(p);
  await p.reload();await p.waitForFunction(()=>!!window.__map);
  assert.equal(await p.locator('html').getAttribute('lang'),'ja');

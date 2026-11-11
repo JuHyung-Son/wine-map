@@ -243,6 +243,8 @@
   "해석 못 함": "Unrecognised",
   "리외디 · {0}": "Lieu-dit · {0}",
   "보르도 AOC{0}": "Bordeaux AOC{0}",
+  "보르도 AOC 선택": "Select a Bordeaux AOC",
+  "AOC 분류": "AOC classification",
   "뀌베 · {0}{1}": "Cuvée · {0}{1}",
   "· 위치 미확인": "· Location unconfirmed",
   "{0} · 뀌베 보기": "{0} · View wine",

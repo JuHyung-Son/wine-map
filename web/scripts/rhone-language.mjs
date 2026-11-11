@@ -46,15 +46,29 @@ try {
     for (const [index, lang] of ['en', 'ja'].entries()) {
       await page.goto(base + '/?debug&lang=' + lang);
       await page.waitForFunction(() => !!window.__map?.getLayer('bx-label'));
+      const plan = lang === 'en';
+      const source = plan ? 'plan_ign' : 'ortho';
+      const previousSource = plan ? 'ortho' : 'plan_ign';
+      assert.ok(await page.evaluate(id => !!window.__map.getSource(id), previousSource));
+      await page.getByRole('button', { name: plan ? 'Layers' : 'レイヤー', exact: true }).click();
+      const background = page.locator('#layer-card').getByRole('radio', { name: plan ? 'Map' : '衛星写真', exact: true });
+      await background.click();
+      assert.equal(await background.getAttribute('aria-checked'), 'true');
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(id => !!window.__map.getSource(id), source);
+      for (const { layer } of cases) assert.deepEqual(await layout(page, layer), frenchLabel, layer + ': background switch changed label language');
+
       for (const { region, name, id, layer, center, japanese } of cases) {
         await navigation();
         await page.getByRole('radio', { name: region[index], exact: true }).click();
         const select = page.locator('.appellation-select');
+        if (layer === 'bx-label') assert.equal(await select.getAttribute('aria-label'),
+          lang === 'en' ? 'Select a Bordeaux AOC' : 'ボルドーのAOCを選択');
         assert.equal(await select.locator('option[value="' + id + '"]').textContent(), name);
         await noKorean(select);
         await dismiss();
 
-        await page.evaluate(center => window.__map.jumpTo({ center, zoom: 11 }), center);
+        await page.evaluate(center => { window.__map.jumpTo({ center, zoom: 11 }); }, center);
         await page.waitForFunction(({ layer, name }) => window.__map.queryRenderedFeatures({ layers: [layer] }).some(f => f.properties.n === name), { layer, name });
         assert.deepEqual(await layout(page, layer), frenchLabel);
 
@@ -101,12 +115,19 @@ try {
           await panel.locator('.place-close').click();
         }
       }
+      // Reload without the explicit URL override so the saved language is exercised.
+      await page.evaluate(() => {
+        const url = new URL(location.href);
+        url.searchParams.delete('lang');
+        history.replaceState(null, '', url);
+      });
       await page.reload();
       await page.waitForFunction(() => !!window.__map?.getLayer('rh-label'));
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
+      assert.ok(await page.evaluate(id => !!window.__map.getSource(id), source), 'background preference did not survive region/language changes and reload');
       assert.deepEqual(await layout(page, 'rh-label'), frenchLabel);
       assert.deepEqual(await layout(page, 'bx-label'), frenchLabel);
-      console.log(`PASS: ${lang}, ${width}px — both regions`);
+      console.log(`PASS: ${lang}, ${width}px — both regions, ${plan ? 'map' : 'satellite'} background`);
     }
     assert.deepEqual(errors, []);
     await page.close();
