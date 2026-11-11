@@ -1,7 +1,7 @@
 import { placeName } from "../champagneGuide";
 import {ORIGIN_CATALOG} from "../origins";
 import { ItemActions } from "./Library";
-import { text, translate, useLocale } from "../locale";
+import { nameAlias, text, translate, useLocale } from "../locale";
 import { Fragment, useEffect, useState } from "react";
 import { api, type ClimatDetail, type Entry, type Grade, type HistoryEvent, type Place, type PlaceWines, type Producer, type Source, type TourStop, type VillageCard, type WineDetail, type WineRef } from "../api";
 import { gradeColor, gradeLabel } from "../grades";
@@ -298,11 +298,12 @@ export function ProducerPanel({
     );
   const fields = fieldPlaces([...p.wines.flatMap(winePlaces), ...(p.vineyards ?? [])]);
   const kind = KIND_KO[p.kind];
+  const alias = nameAlias(p.name, p.ko);
   return (
     <PanelShell label={`${kind} 정보`} {...shell}>
       <header className="place-head">
         <h2>{text(p.name)}</h2>
-        {text(p.ko && <p className="place-ko">{text(p.ko)}</p>)}
+        {alias && <p className="place-alias">{alias}</p>}
         <div className="place-sub">
           <span className="badge" style={{ background: PRODUCER_COLOR, color: "#fff" }}>
             {text(kind)}
@@ -438,6 +439,7 @@ export function WinePanel({
       </PanelShell>
     );
   const { wine: w, producer: p } = d;
+  const alias = nameAlias(w.name, w.ko);
   const places = winePlaces(w);
   const blend = (w.vineyards?.length ?? 0) > 1;
   const communeOrigins = !!w.vineyards?.length && w.vineyards.every(place => place.kind === "commune");
@@ -446,7 +448,7 @@ export function WinePanel({
     <PanelShell label={translate("와인 정보")} {...shell}>
       <header className="place-head">
         <h2>{text(w.name)}</h2>
-        {text(w.ko && <p className="place-ko">{text(w.ko)}</p>)}
+        {alias && <p className="place-alias">{alias}</p>}
         <div className="place-sub">
           <span className="badge" style={{ background: COLOUR_DOT[w.colour], color: "#fff" }}>
             {text(wineTags(w))}
@@ -603,8 +605,8 @@ export function HistoryBar({ events, index, onStep, onClose }: { events: History
             className={`tl-pt${i === index ? " on" : ""}`}
             style={{ left: `${pos(i)}%` }}
             onClick={() => onStep(i)}
-            aria-label={translate(`${e.year_label || e.year} ${e.title_ko}`)}
-            title={translate(`${e.year_label || e.year} ${e.title_ko}`)}
+            aria-label={`${translate(e.year_label || String(e.year))} ${translate(e.title_ko)}`}
+            title={`${translate(e.year_label || String(e.year))} ${translate(e.title_ko)}`}
           />
         )))}
       </div>

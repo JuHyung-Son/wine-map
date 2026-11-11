@@ -285,8 +285,16 @@ export function buildingLayers(sat: boolean): LayerSpecification[] {
   ];
 }
 
-/** Labels: lieux-dits, rivers, Bordeaux appellations and châteaux. */
-export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecification[] {
+export const appellationLabelLayers = ["rh-label", "bx-label"] as const;
+
+export function appellationLabel(korean: boolean): ExpressionSpecification {
+  const name: ExpressionSpecification = ["upcase", ["get", "n"]];
+  // These vector tiles provide the French name and a Korean alias only.
+  return korean ? ["format", name, {}, "\n", {}, ["get", "ko"], { "font-scale": 0.85 }] : name;
+}
+
+/** Labels: lieux-dits, rivers, Rhône and Bordeaux appellations and châteaux. */
+export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): LayerSpecification[] {
   const halo = sat ? "rgba(18,14,12,0.88)" : "rgba(255,252,245,0.96)";
   return [
     {
@@ -345,13 +353,13 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
       paint: { "text-color": sat ? "#fff3dc" : "#5a4630", "text-halo-color": halo, "text-halo-width": 1.2, "text-opacity": 0.92 },
     },
     {
-      id: "rh-label",
+      id: appellationLabelLayers[0],
       type: "symbol",
       source: "rhone",
       "source-layer": "rh_label",
       layout: {
         visibility: vis(l.grades),
-        "text-field": ["format", ["upcase", ["get", "n"]], {}, "\n", {}, ["get", "ko"], { "font-scale": 0.85 }],
+        "text-field": appellationLabel(korean),
         "text-font": ["literal", ["Source Sans Pro Semibold"]],
         "text-size": ["interpolate", ["linear"], ["zoom"], 8, 10, 13, 13],
         "text-letter-spacing": 0.06,
@@ -360,13 +368,13 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles): LayerSpecificat
       paint: { "text-color": sat ? "#f0e4ff" : "#3d1a5c", "text-halo-color": halo, "text-halo-width": 1.6 },
     },
     {
-      id: "bx-label",
+      id: appellationLabelLayers[1],
       type: "symbol",
       source: "bordeaux",
       "source-layer": "bx_label",
       layout: {
         visibility: vis(l.grades),
-        "text-field": ["format", ["upcase", ["get", "n"]], {}, "\n", {}, ["get", "ko"], { "font-scale": 0.85 }],
+        "text-field": appellationLabel(korean),
         "text-font": ["literal", ["Source Sans Pro Semibold"]],
         "text-size": ["interpolate", ["linear"], ["zoom"], 8, ["match", ["get", "t"], 2, 11, 10], 13, ["match", ["get", "t"], 2, 15, 12]],
         "text-letter-spacing": 0.06,

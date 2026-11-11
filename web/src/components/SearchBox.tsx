@@ -1,4 +1,4 @@
-import { text, translate, useLocale } from "../locale";
+import { nameAlias, text, translate, useLocale } from "../locale";
 import { RHONE_CATEGORIES } from "../rhone";
 import { useEffect, useRef, useState } from "react";
 import { track } from "../analytics";
@@ -139,7 +139,8 @@ function labelAction(l: LabelResult, onPickId: (id: string) => void, onPickExtra
   }
   if (l.bordeaux) {
     const bx = l.bordeaux;
-    return { text: bx.name, sub: `보르도 AOC · ${bx.ko} · 지도에서 보기`, color: BORDEAUX_COLOR, run: () => onPickExtra({ name: bx.name, bbox: bx.bbox, bordeaux: [bx.id], open: { kind: "bx", id: bx.id } }) };
+    const alias = nameAlias(bx.name, bx.ko);
+    return { text: bx.name, sub: ["보르도 AOC", alias, "지도에서 보기"].filter(Boolean).join(" · "), color: BORDEAUX_COLOR, run: () => onPickExtra({ name: bx.name, bbox: bx.bbox, bordeaux: [bx.id], open: { kind: "bx", id: bx.id } }) };
   }
   if (l.lieudit) {
     const ld = l.lieudit;
@@ -385,23 +386,26 @@ export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: P
       {text(showResults && (
         <ul id="search-results" className="results" role="listbox">
           {text(label && <LabelCard label={label} action={action} active={!!action && active === 0} onHover={() => action && setActive(0)} />)}
-          {text(list.map((r, i) => (
-            <li key={r.id} role="option" aria-selected={i + offset === active}>
-              <button
-                className={i + offset === active ? "active" : ""}
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => choose(i + offset)}
-                onMouseMove={() => setActive(i + offset)}
-              >
-                <span className="dot" style={{ background: resultColor(r) }} />
-                <span className="r-name">
-                  {text(r.name)}
-                  {text(r.ko && <span className="r-ko">{text(r.ko)}</span>)}
-                </span>
-                <span className="r-meta">{text(resultMeta(r))}</span>
-              </button>
-            </li>
-          )))}
+          {list.map((r, i) => {
+            const alias = nameAlias(r.name, r.ko);
+            return (
+              <li key={r.id} role="option" aria-selected={i + offset === active}>
+                <button
+                  className={i + offset === active ? "active" : ""}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => choose(i + offset)}
+                  onMouseMove={() => setActive(i + offset)}
+                >
+                  <span className="dot" style={{ background: resultColor(r) }} />
+                  <span className="r-name">
+                    {text(r.name)}
+                    {alias && <span className="r-alias">{alias}</span>}
+                  </span>
+                  <span className="r-meta">{text(resultMeta(r))}</span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
       ))}
     </div>

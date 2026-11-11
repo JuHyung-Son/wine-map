@@ -193,7 +193,7 @@ input:focus-visible,
   white-space: nowrap;
 }
 
-.r-ko {
+.r-alias {
   margin-left: 8px;
   font-weight: 400;
   font-size: 12px;
@@ -393,7 +393,7 @@ input:focus-visible,
   gap: 6px 8px;
 }
 
-.place-ko {
+.place-ko, .place-alias {
   margin: -2px 0 8px;
   color: var(--ink-soft);
   font-size: 14px;
@@ -2247,7 +2247,7 @@ html.page-mode #root {
 .language-switcher button[aria-pressed="true"] { background: #542c3d; color: #fff; }
 .language-switcher button:focus-visible { outline: 2px solid #286a9f; outline-offset: 2px; }
 .page-top .language-switcher { position: static; box-shadow: none; flex-shrink: 0; }
-html:not([lang="ko"]) .r-ko, html:not([lang="ko"]) .place-ko { display: none; }
+html:not([lang="ko"]) .place-ko { display: none; }
 @media (max-width: 720px) {
   .language-switcher { top: 64px; bottom: auto; right: 12px; flex-direction: row; }
   .page-top { flex-wrap: wrap; }

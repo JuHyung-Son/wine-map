@@ -85,6 +85,13 @@ export function translate(value: string | undefined, depth = 0): string | undefi
   return value;
 }
 
+// English uses the original name alone; Korean and Japanese may add a local spelling.
+export function nameAlias(name: string, korean?: string): string | undefined {
+  if (locale === "en" || !korean) return;
+  const alias = translate(korean);
+  if (alias !== name && (locale === "ko" || !/[가-힣]/u.test(alias))) return alias;
+}
+
 /** Translate display text only, never React elements, callbacks or attributes such as IDs. */
 export function text(value: ReactNode): ReactNode {
   if (typeof value === "string") return translate(value);

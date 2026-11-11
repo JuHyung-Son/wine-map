@@ -1,6 +1,6 @@
 import {HighlightButton} from "./Highlights";
 import { ItemActions } from "./Library";
-import { text, translate, useLocale } from "../locale";
+import { nameAlias, text, translate, useLocale } from "../locale";
 import { useEffect, useState, type ReactNode } from "react";
 import { api, type Bordeaux, type Entry, type GeolBrief, type LieuDitDetail } from "../api";
 import { gradeColor, gradeLabel } from "../grades";
@@ -204,6 +204,7 @@ const TIER_LABEL = ["광역", "지구", "코뮌"];
 export function ChateauPanel({ ch, bx, onPick, onZoom, wines, ...shell }: Common & { ch: Ch; bx: Bordeaux; onPick: (kind: "chateau" | "bx", id: string) => void; onZoom: (c: [number, number]) => void; wines?: ReactNode }) {
   useLocale();
   const aoc = bx.entries.find((e) => e.id === ch.aoc);
+  const aocAlias = aoc && nameAlias(aoc.name, aoc.ko);
   const same = bx.chateaux.filter((c) => c.aoc && c.aoc === ch.aoc && c.id !== ch.id && c.class === ch.class);
   const cls = CHATEAU_CLASSES.find(([k]) => k === ch.class)?.[1] ?? ch.class;
   const src: Record<string, string> = { wikidata: "Wikidata", "ign-bdtopo": "IGN 지명", "ban-address": "주소 지오코딩 (BAN)", "official-site": "샤토 공식 사이트 GPS", osm: "OpenStreetMap" };
@@ -213,7 +214,7 @@ export function ChateauPanel({ ch, bx, onPick, onZoom, wines, ...shell }: Common
         <h2>{text(ch.name)}</h2>
         <div className="place-sub">
           <span className="badge" style={{ background: chateauColor(ch.class, ch.tier), color: "#fff" }}>{text(ch.rank)}</span>
-          {text(aoc && <span className="muted">{text(aoc.name)} · {text(aoc.ko)}</span>)}
+          {aoc && <span className="muted">{aoc.name}{aocAlias && ` · ${aocAlias}`}</span>}
         </div>
         <Close onClose={shell.onClose} />
       </header>
@@ -238,7 +239,7 @@ export function ChateauPanel({ ch, bx, onPick, onZoom, wines, ...shell }: Common
         <h3>{translate("위치")}</h3>
         <dl className="facts">
           <dt>AOC</dt>
-          <dd>{text(aoc ? `${aoc.name} (${TIER_LABEL[aoc.tier]} AOC)` : "—")}</dd>
+          <dd>{aoc ? `${aoc.name} (${translate(TIER_LABEL[aoc.tier])} AOC)` : "—"}</dd>
           <dt>{translate("좌표")}</dt>
           <dd>{text(ch.lonlat ? `샤토 건물 기준 · ${src[ch.coord_src ?? ""] ?? "출처 미상"}` : "위치 미확인")}</dd>
         </dl>
@@ -264,13 +265,14 @@ export function ChateauPanel({ ch, bx, onPick, onZoom, wines, ...shell }: Common
 
 export function BxPanel({ e, bx, onPick, onZoom, wines, ...shell }: Common & { e: Bx; bx: Bordeaux; onPick: (kind: "chateau" | "bx", id: string) => void; onZoom: () => void; wines?: ReactNode }) {
   useLocale();
+  const alias = nameAlias(e.name, e.ko);
   const chs = bx.chateaux.filter((c) => c.aoc === e.id);
   const parent = e.parent ? bx.entries.find((x) => x.id === e.parent) : undefined;
   return (
     <PanelShell label={translate("보르도 AOC 정보")} {...shell}>
       <header className="place-head">
         <h2>{text(e.name)}</h2>
-        <p className="place-ko">{text(e.ko)}</p>
+        {alias && <p className="place-alias">{alias}</p>}
         <div className="place-sub">
           <span className="badge" style={{ background: BORDEAUX_COLOR, color: "#fff" }}>{translate("보르도 ")}{text(TIER_LABEL[e.tier])} AOC</span>
           <span className="muted">{text(bx.regions[e.region])}</span>

@@ -146,6 +146,7 @@ export const NO_SELECTION = "__none__";
 export type Analysis = "none" | "slope" | "aspect";
 
 export interface Overlays {
+  koreanLabels?: boolean;
   rhoneOutlines?: FeatureCollection;
   selectionGeometry?: SelectionGeometry;
   champagne?: ChampagneMapData;
@@ -659,7 +660,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
       ...baseStyle.layers.slice(split),
       ...context.layers,
       ...labelLayers(base).filter(l=>l.id!=="region-origin-label"),
-      ...extraLabelLayers(base === "satellite", o.layers).filter(l=>!l.id.startsWith("domaine-")),
+      ...extraLabelLayers(base === "satellite", o.layers, o.koreanLabels).filter(l=>!l.id.startsWith("domaine-")),
       ...champagneLayers(o.layers.grades, o.pick.champagne, base === "satellite").filter(l=>l.type==="symbol"),
       ...avaLayers(o.config, o.layers.grades, o.pick.ava, base),
       ...vineyardLayers(o.layers.vineyards, o.pick.vineyard ?? [], base),

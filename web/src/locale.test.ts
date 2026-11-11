@@ -1,10 +1,21 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { LANGUAGES, preferredLocale, setLocale, translate } from "./locale";
+import { LANGUAGES, nameAlias, preferredLocale, setLocale, translate } from "./locale";
 import en from "./locales/en.json";
 import ja from "./locales/ja.json";
 
 afterEach(() => setLocale("ko"));
 describe("languages", () => {
+  it("uses only the original name in English and allows localized aliases in Korean and Japanese", () => {
+    setLocale("ko");
+    expect(nameAlias("Hermitage", "에르미타주")).toBe("에르미타주");
+    setLocale("en");
+    expect(nameAlias("Hermitage", "에르미타주")).toBeUndefined();
+    expect(nameAlias("Pauillac", "포이약")).toBeUndefined();
+    expect(nameAlias("Saint-Emilion", "생테밀리옹")).toBeUndefined();
+    setLocale("ja");
+    expect(nameAlias("Hermitage", "에르미타주")).toBeUndefined();
+    expect(nameAlias("Pauillac", "포이약")).toBe("ポイヤック");
+  });
   it("uses the country only when there is no saved language", () => {
     for (const country of ["KR", "JP", "US", "FR", ""]) {
       for (const saved of ["ko", "en", "ja"] as const) expect(preferredLocale(saved, country)).toBe(saved);
@@ -69,6 +80,12 @@ describe("languages", () => {
       else if (typeof value === "string" && value && ["note", "owners_note"].includes(field) && !/[가-힣]/.test(value)) expect(translate(value), value).toMatch(/[가-힣]/);
     }
     Object.values(content).forEach(v => check(v));
+  });
+  it("localizes producer search counts with the Korean counter suffix", () => {
+    setLocale("en");
+    expect(translate("와이너리 · 뀌베 11개 · Castiglione Falletto")).toBe("Winery · Cuvées: 11 · Castiglione Falletto");
+    setLocale("ja");
+    expect(translate("와이너리 · 뀌베 0개 · Oakville")).toBe("ワイナリー · キュヴェ数：0 · Oakville");
   });
   it("translates interpolated server explanations without changing their facts", () => {
     setLocale("en");

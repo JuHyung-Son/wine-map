@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useOutsideDismiss } from "./dismiss";
-import { text, translate, useLocale } from "../locale";
+import { nameAlias, text, translate, useLocale } from "../locale";
 import type { Entry } from "../api";
 import { gradeColor, gradeLabel } from "../grades";
 
@@ -86,17 +86,18 @@ export function ComparePanel({ entries, open, onOpen, onClose, onRemove, onPickI
           <thead>
             <tr>
               <th scope="col" />
-              {text(entries.map((e) => (
-                <th key={e.id} scope="col">
+              {entries.map((e) => {
+                const alias = nameAlias(e.name, e.ko);
+                return <th key={e.id} scope="col">
                   <button className="link" onClick={() => onPickId(e.id)}>
                     <span className="dot" style={{ background: gradeColor[e.grade] }} /> {text(e.name)}
                   </button>
-                  {text(e.ko && <div className="muted">{text(e.ko)}</div>)}
+                  {alias && <div className="muted">{alias}</div>}
                   <button className="mini-x" onClick={() => onRemove(e.id)} aria-label={translate(`${e.name} 비교에서 빼기`)}>
                     ×
                   </button>
-                </th>
-              )))}
+                </th>;
+              })}
             </tr>
           </thead>
           <tbody>

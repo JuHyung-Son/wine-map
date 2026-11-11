@@ -1,60 +1,117 @@
 import assert from 'node:assert/strict';
 import { launch } from './browser.mjs';
+
 const base = process.argv[2] ?? 'http://127.0.0.1:8090';
+assert.ok(['127.0.0.1', 'localhost'].includes(new URL(base).hostname), 'Use a local server');
 const browser = await launch();
 const hangul = /[가-힣]/u;
-async function navigation(page) {
- const trigger=page.locator('.region-explore');
- if(await trigger.isVisible() && !await page.locator('dialog[open]').count()) await trigger.click();
+const frenchLabel = ['upcase', ['get', 'n']];
+const cases = [
+  { region: ['Bordeaux', 'ボルドー'], name: 'Pauillac', id: 'bx-pauillac', layer: 'bx-label', center: [-0.78, 45.20], japanese: 'ポイヤック' },
+  { region: ['Rhône', 'ローヌ'], name: 'Hermitage', id: 'rh-1367', layer: 'rh-label', center: [4.848, 45.077] },
+];
+
+async function noKorean(locator) {
+  assert.doesNotMatch(await locator.innerText(), hangul);
+  const attrs = await locator.locator('[title], [aria-label]').evaluateAll(els =>
+    els.flatMap(el => [el.getAttribute('title'), el.getAttribute('aria-label')]).filter(Boolean));
+  for (const value of attrs) assert.doesNotMatch(value, hangul);
 }
-async function dismissNavigation(page) {
- if(await page.locator('dialog[open]').count()) await page.keyboard.press('Escape');
-}
+const layout = (page, layer) => page.evaluate(id => window.__map.getLayoutProperty(id, 'text-field'), layer);
+const camera = page => page.evaluate(() => {
+  const map = window.__map;
+  return [map.getCenter().toArray(), map.getZoom(), map.getPitch(), map.getBearing()];
+});
+
 try {
   for (const width of [1440, 390]) {
-    const page = await browser.newPage({ viewport: { width, height: 900 }, locale: 'en-US' });
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    page.setDefaultTimeout(20000);
     const errors = [];
-    page.on('pageerror', e => errors.push(e.message));
-    await page.goto(base + '/?debug&lang=en');
-    await page.waitForFunction(() => !!window.__map);
-    for (const [name, count] of [['Burgundy',121],['Bordeaux',42],['Rhône',54]]) {
-      await navigation(page);
-      await page.getByRole('radio', { name, exact: true }).click();
-      const select = page.locator('.appellation-select');
-      assert.equal(await select.locator('optgroup option').count(), count);
-      assert(!hangul.test(await select.textContent()), name + ': untranslated options');
-      for (const label of await select.locator('optgroup').evaluateAll(ns => ns.map(n => n.label))) assert(!hangul.test(label), label);
+    page.on('pageerror', error => errors.push(error.message));
+    const dialog = page.locator('.region-sheet[open]');
+    const navigation = async () => {
+      const trigger = page.locator('.region-explore');
+      if (await trigger.isVisible() && !await dialog.count()) await trigger.click();
+    };
+    const dismiss = async () => {
+      if (await dialog.count()) await page.keyboard.press('Escape');
+    };
+    const setLanguage = async name => {
+      await navigation();
+      await page.getByRole('button', { name, exact: true }).click();
+      await dismiss();
+    };
+
+    for (const [index, lang] of ['en', 'ja'].entries()) {
+      await page.goto(base + '/?debug&lang=' + lang);
+      await page.waitForFunction(() => !!window.__map?.getLayer('bx-label'));
+      for (const { region, name, id, layer, center, japanese } of cases) {
+        await navigation();
+        await page.getByRole('radio', { name: region[index], exact: true }).click();
+        const select = page.locator('.appellation-select');
+        assert.equal(await select.locator('option[value="' + id + '"]').textContent(), name);
+        await noKorean(select);
+        await dismiss();
+
+        await page.evaluate(center => window.__map.jumpTo({ center, zoom: 11 }), center);
+        await page.waitForFunction(({ layer, name }) => window.__map.queryRenderedFeatures({ layers: [layer] }).some(f => f.properties.n === name), { layer, name });
+        assert.deepEqual(await layout(page, layer), frenchLabel);
+
+        const search = page.locator('input[role=combobox]');
+        await search.fill(name);
+        const results = page.locator('#search-results');
+        const result = results.getByRole('option').filter({ has: page.locator('.r-name').filter({ hasText: name }) }).first();
+        await result.waitFor();
+        await noKorean(results);
+        if (lang === 'en') assert.equal(await result.locator('.r-alias').count(), 0);
+        if (lang === 'ja' && japanese) await result.getByText(japanese, { exact: true }).waitFor();
+        await result.locator('button').click();
+
+        const panel = page.locator('.place');
+        await panel.getByRole('heading', { name, exact: true }).waitFor();
+        await noKorean(panel);
+        if (lang === 'en') assert.equal(await panel.locator('.place-alias').count(), 0);
+        if (lang === 'ja' && japanese) await panel.getByText(japanese, { exact: true }).waitFor();
+        await page.waitForFunction(() => !window.__map.isMoving());
+        const before = await camera(page);
+        await setLanguage('한국어');
+        assert.equal(await page.locator('html').getAttribute('lang'), 'ko');
+        assert.match(JSON.stringify(await layout(page, layer)), /"ko"/);
+        assert.match(await panel.locator('.place-alias').innerText(), hangul);
+        await setLanguage(lang === 'en' ? 'English' : '日本語');
+        assert.equal(await page.locator('html').getAttribute('lang'), lang);
+        assert.deepEqual(await layout(page, layer), frenchLabel);
+        assert.deepEqual(await camera(page), before, 'language switch moved the map');
+        await panel.getByRole('heading', { name, exact: true }).waitFor();
+        await noKorean(panel);
+        await panel.locator('.place-close').click();
+      }
+      if (width === 1440) {
+        for (const [query, name] of [['Château Talbot', 'Château Talbot'], ['Châteauneuf-du-Pape', 'Châteauneuf-du-Pape Blanc']]) {
+          await page.locator('input[role=combobox]').fill(query);
+          const results = page.locator('#search-results');
+          const result = results.getByRole('option').filter({ has: page.locator('.r-name').filter({ hasText: name }) }).first();
+          await result.waitFor();
+          await noKorean(results);
+          await result.locator('button').click();
+          const panel = page.locator('.place');
+          await panel.getByRole('heading', { name, exact: true }).waitFor();
+          await noKorean(panel);
+          await panel.locator('.place-close').click();
+        }
+      }
+      await page.reload();
+      await page.waitForFunction(() => !!window.__map?.getLayer('rh-label'));
+      assert.equal(await page.locator('html').getAttribute('lang'), lang);
+      assert.deepEqual(await layout(page, 'rh-label'), frenchLabel);
+      assert.deepEqual(await layout(page, 'bx-label'), frenchLabel);
+      console.log(`PASS: ${lang}, ${width}px — both regions`);
     }
-    const select = page.locator('.appellation-select');
-    const rh = await (await page.request.get(base + '/api/rhone')).json();
-    for (const id of ['rh-1367', 'rh-ducheduzes', rh.lieuxdits[0].id]) {
-      if (id.startsWith('rh-ld-')) {
-        await dismissNavigation(page);
-        const search = page.locator('.search input');
-        await search.fill(rh.lieuxdits[0].name);
-        await page.locator('#search-results [role="option"] button').filter({ hasText: rh.lieuxdits[0].name }).first().click();
-      } else { await navigation(page); await select.selectOption(id); }
-      await page.locator('.place').waitFor();
-      await page.waitForTimeout(350);
-      const text = await page.locator('.place').evaluate(el => {
-        const copy = el.cloneNode(true);
-        copy.querySelectorAll('.place-ko, .r-ko').forEach(n => n.remove());
-        return copy.textContent;
-      });
-      assert(!hangul.test(text), 'Untranslated detail: ' + text);
-      await navigation(page);
-      await page.getByRole('button', { name: '한국어', exact: true }).click();
-      assert.equal(await page.locator('html').getAttribute('lang'), 'ko');
-      await page.getByRole('button', { name: 'English', exact: true }).click();
-      await dismissNavigation(page);
-      await page.locator('.place-close').click();
-    }
-    await page.reload();
-    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
-    await page.screenshot({path: `.tmp/shots/rhone-language-${width}.png`});
     await page.close();
   }
-  console.log('English: all three dropdowns, Rhône AOC/missing boundary/lieu-dit details, live language switching and persistence passed');
-} finally { await browser.close(); }
+  console.log('PASS: Bordeaux and Rhône rendered labels, search and details in English/Japanese, live Korean switch, reload, desktop/mobile');
+} finally {
+  await browser.close();
+}

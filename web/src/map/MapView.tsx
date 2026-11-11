@@ -8,7 +8,7 @@ import { track } from "../analytics";
 import type { Camera } from "../library";
 import type { ParcelViewport } from "../champagne";
 import type { ChampagneMapData } from "./champagneLayers";
-import { translate, useLocale } from "../locale";
+import { getLocale, translate, useLocale } from "../locale";
 import { useEffect, useRef, useState } from "react";
 import type { RegionConfig } from "../regions";
 import * as maplibregl from "maplibre-gl";
@@ -31,7 +31,7 @@ import {
   type Overlays,
   type Pick,
 } from "./style";
-import { applyToggles, syncBuildings, extraLabelLayers, type LayerToggles } from "./extraLayers";
+import { appellationLabel, appellationLabelLayers, applyToggles, syncBuildings, extraLabelLayers, type LayerToggles } from "./extraLayers";
 import { registerRetryProtocol } from "./retry";
 
 export interface FocusRequest {
@@ -202,6 +202,7 @@ export function MapView(props: Props) {
 
   const overlays = (): Overlays => ({
     origin: location.origin,
+    koreanLabels: getLocale() === "ko",
     selectionGeometry:selectionGeometry.current,
     champagne: state.current.champagne,
     rhoneOutlines: state.current.rhoneOutlines,
@@ -577,6 +578,13 @@ export function MapView(props: Props) {
     if (toolsLabel) toolsLabel.textContent = translate("저장·제작");
     resetHover.current();
   }, [locale, terrain, drawing]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    for (const id of appellationLabelLayers) {
+      if (map?.getLayer(id)) map.setLayoutProperty(id, "text-field", appellationLabel(locale === "ko"));
+    }
+  }, [locale]);
 
   // 3D terrain on/off with a camera move that shows the slopes.
   const appliedTerrain = useRef(false);

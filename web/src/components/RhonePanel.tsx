@@ -1,5 +1,5 @@
 import { track } from "../analytics";
-import { translate, useLocale } from "../locale";
+import { nameAlias, translate, useLocale } from "../locale";
 import { useEffect, useState, type ReactNode } from "react";
 import { api, type GeolBrief, type RhoneEntry } from "../api";
 import { RHONE_CATEGORIES } from "../rhone";
@@ -11,6 +11,7 @@ export function RhonePanel({ e, parent, places, onPick, onZoom, wines, ...shell 
  collapsed: boolean; onClose: () => void; onToggle: () => void;
 }) {
  const locale = useLocale();
+ const alias = nameAlias(e.name, e.ko);
  const lieu = e.category === "lieudit";
  const category = lieu ? {label:"지적도 리외디",color:"#8a6d3b"} : RHONE_CATEGORIES[e.category];
  const [geol,setGeol] = useState<GeolBrief[]>([]);
@@ -22,7 +23,7 @@ export function RhonePanel({ e, parent, places, onPick, onZoom, wines, ...shell 
  },[e.id]);
  const t=e.terrain;
  return <PanelShell label={translate("론 AOC 정보")} {...shell}>
-  <header className="place-head"><h2>{e.name}</h2>{e.ko && <p className="place-ko">{e.ko}</p>}
+  <header className="place-head"><h2>{e.name}</h2>{alias && <p className="place-alias">{alias}</p>}
    <span className="badge" style={{ background: category.color, color: "#fff" }}>{translate(category.label)}</span>
    <Close onClose={shell.onClose} />
   </header>
