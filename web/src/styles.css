@@ -2565,7 +2565,6 @@ html:not([lang="ko"]) .place-ko { display: none; }
 .kept-highlights ul {list-style:none;padding:0;margin:8px 0;max-height:180px;overflow:auto;}
 .kept-highlights li {display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .kept-highlights button {background:none;border:0;padding:6px;cursor:pointer;color:inherit;}
-@media(max-width:720px){.kept-highlights,.with-panel .kept-highlights {left:12px;bottom:auto;top:112px;max-width:calc(100vw - 76px);}.kept-highlights ul{max-height:120px;}}
 
 html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif; }
 

@@ -469,7 +469,9 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         name=municipality;
         setRegion(regionId);
       } else if (kind === "region" && id in REGIONS) {
-        const entry=REGIONS[id as RegionId]; name=entry.name;bbox=entry.box;setRegion(entry.id);
+        const entry=REGIONS[id as RegionId];
+        if (entry.id !== region) setKeptHighlights([]);
+        name=entry.name;bbox=entry.box;setRegion(entry.id);
       } else if (kind === "chateau") {
         const c = bx?.chateaux.find((x) => x.id === id);
         if (c?.lonlat) point.push(c.lonlat);
@@ -531,7 +533,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       if (r) setRegion(r);
       if (flyTo && bbox) fly(bbox);
     },
-    [bx, rhPlaces, avas, priorat, producers, fly, cp.data, cp.index, locale],
+    [bx, rhPlaces, avas, priorat, producers, fly, cp.data, cp.index, locale, region],
   );
   const pickProducer = useCallback((id: string) => openFeature("producer", id, true), [openFeature]);
   const pickWine = useCallback((id: string) => openFeature("wine", id), [openFeature]);
@@ -691,6 +693,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   };
   const switchRegion = (r: RegionId) => {
     const next = REGIONS[r];
+    if (r !== region) setKeptHighlights([]);
     setRegion(r);
     setSelectedId(null);
     clearExtra();
@@ -950,7 +953,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
             clearExtra();
           }}
         />
-        {text((narrow || (!selected && (!feat || feat.kind === "region"))) && index && (
+        {text((narrow || !panelOpen || feat?.kind === "region") && index && (
           <RegionNavigation narrow={narrow} name={cfg.name}>
           <nav ref={regionChipsRef} className="region-chips" aria-label={translate("지역 바로가기")}>
             {text(switchable.length > 1 && (
@@ -1251,7 +1254,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         </div>
         <LayerSwitcher inline value={basemap} onChange={setBasemap} analysis={analysis} onAnalysis={setAnalysis} layers={activeLayers} onLayers={setLayers} region={cfg}/>
       </>} onClose={async()=>{await filmRestore.current?.();}} />}
-      {!filming && <HighlightList items={keptHighlights} remove={removeHighlight} clear={()=>{setKeptHighlights([]);setSelectedId(null);clearExtra();}}/>}
+      {!narrow && !filming && <HighlightList items={keptHighlights} remove={removeHighlight} clear={()=>{setKeptHighlights([]);setSelectedId(null);clearExtra();}}/>}
       {exportOpen && mapHandle.current && <MapExport map={mapHandle.current} onClose={() => setExportOpen(false)} />}
       {text(error && <div className="error">{translate("데이터를 불러오지 못했습니다: ")}{text(error)}</div>)}
     </div>

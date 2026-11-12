@@ -1,7 +1,9 @@
 // Real canvas clicks: vineyard -> producer -> another vineyard -> another producer.
 import assert from 'node:assert/strict';
+import {mkdirSync} from 'node:fs';
 import {launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:8090',browser=await launch();
+mkdirSync('.tmp/shots/highlights',{recursive:true});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}});
  await page.goto(base+'/?debug&lang=ko');await page.waitForFunction(()=>!!window.__map);
@@ -58,5 +60,18 @@ try{
  assert.ok(await page.evaluate(async name=>(await window.__map.getSource('pick').getData()).features.some(f=>f.properties.name===name),current.name));
  await page.locator('.kept-highlights summary').click();
  await page.screenshot({path:'.tmp/shots/highlights/direct-clicks.png'});
- console.log('PASS actual canvas clicks',fields,producers.map(p=>p.name));
+ // Panning across regions preserves highlights; clicking a different region clears them.
+ await page.evaluate(()=>window.__map.jumpTo({center:[7.96,44.61],zoom:10.5,pitch:0}));
+ await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['region-origin-label']}).some(f=>f.properties.regionId==='barolo'));
+ assert.ok(await page.locator('.kept-highlights').isVisible());
+ const barolo=await page.evaluate(()=>{
+  const map=window.__map;
+  const f=map.queryRenderedFeatures({layers:['region-origin-label']}).find(f=>f.properties.regionId==='barolo');
+  const p=map.project(f.geometry.coordinates);return {x:p.x,y:p.y};
+ });
+ await page.mouse.click(barolo.x,barolo.y);
+ await page.getByRole('heading',{name:'바롤로',exact:true}).waitFor();
+ await page.waitForFunction(async()=> (await window.__map.getSource('selection-line').getData()).features.length===0 && (await window.__map.getSource('pick').getData()).features.length===0);
+ assert.equal(await page.locator('.kept-highlights').count(),0);
+ console.log('PASS actual canvas clicks and region reset',fields,producers.map(p=>p.name));
 }finally{await browser.close();}

@@ -24,13 +24,26 @@ try {
   await p.locator('#search-results button').first().click();
   await p.locator('.place').waitFor();
   const panel=await p.locator('.place').boundingBox();assert.ok(panel&&panel.x===0,'detail panel starts at left edge');
-  if(width===1440) assert.equal(await p.locator('.region-chips').count(),0,'desktop region controls yield to detail');
-  await p.locator('.place-close').click();
-  if(width===390) await p.locator('.region-explore').click();
+  if(width===1440) {
+   assert.equal(await p.locator('.region-chips').count(),0,'desktop region controls yield to open detail');
+   const toggle=p.locator('.place-toggle');
+   await toggle.click();
+   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+   await p.locator('.region-seg').waitFor({state:'visible'});
+   await toggle.click();
+   assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+   assert.equal(await p.locator('.region-chips').count(),0);
+   await toggle.click();
+  } else {
+   await p.locator('.place-close').click();
+   await p.locator('.region-explore').click();
+  }
   await p.getByRole('radio',{name:lang==='ko'?'론':'Rhône',exact:true}).click();
+  assert.equal(await p.locator('.place-toggle').count(),0,'switching region clears the collapsed selection');
   if(width===390) await p.locator('.region-sheet header button').click();
   await p.evaluate(()=>window.__map.jumpTo({center:[4.9,44.2],zoom:7}));
-  await p.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['rh-outline']}).length>0);
+  // At overview scale the region fills are visible, not the parcel outlines.
+  await p.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['rh-fill']}).length>0);
   await p.waitForFunction(()=>window.__map.areTilesLoaded(),null,{timeout:90000});
   await p.screenshot({path:`.tmp/shots/navigation-layout/${width}-${lang}.png`});
   await p.reload();await p.waitForFunction(()=>window.__map?.isStyleLoaded());
