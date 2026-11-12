@@ -1,0 +1,20 @@
+[
+  {
+    "wine": "echezeaux",
+    "imageURL": "https://www.gros-frere-et-soeur.com/media/cache/card_large/media/vins/image/millesimes/gros-f-s-echezeaux-grand-cru-2022-7000.png",
+    "page": "https://www.gros-frere-et-soeur.com/en_US/wines",
+    "rights": "public reuse not verified"
+  },
+  {
+    "wine": "vougeot",
+    "imageURL": "https://www.gros-frere-et-soeur.com/media/cache/card_large/media/vins/image/millesimes/gros-f-s-clos-vougeot-grand-cru-2022-7269.png",
+    "page": "https://www.gros-frere-et-soeur.com/en_US/wines",
+    "rights": "public reuse not verified"
+  },
+  {
+    "wine": "richebourg",
+    "imageURL": "https://www.gros-frere-et-soeur.com/media/cache/card_large/media/vins/image/millesimes/gros-f-s-richebourg-grand-cru-2022-2057.png",
+    "page": "https://www.gros-frere-et-soeur.com/en_US/wines",
+    "rights": "public reuse not verified"
+  }
+]

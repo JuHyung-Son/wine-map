@@ -1,0 +1,102 @@
+{
+  "title": "Coche-Dury: Three wines to know",
+  "language": "en",
+  "duration": 49,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "basemap": "satellite",
+  "terrain": true,
+  "terrain_exaggeration": 1.6,
+  "voice": "Arthur",
+  "audio_model": "seed_audio",
+  "audio_job": "663cbd1e-c392-4720-9aea-289a90014312",
+  "quoted_credits": 3.7,
+  "captions": "External SRT only; no burned-in sentence captions",
+  "pronunciation": "Not native-French listener audited",
+  "published": false,
+  "timeline": [
+    {
+      "start": 0,
+      "end": 16.5,
+      "clip": "meursault.mp4"
+    },
+    {
+      "start": 16.5,
+      "end": 29,
+      "clip": "meursault-premier-cru-perrieres.mp4"
+    },
+    {
+      "start": 29,
+      "end": 33.1,
+      "clip": "transition/corton-charlemagne.mp4"
+    },
+    {
+      "start": 33.1,
+      "end": 49,
+      "clip": "corton-charlemagne.mp4"
+    }
+  ],
+  "bottle_images": "Three actual reference photos; original labels preserved",
+  "photo_rights": "Public reuse not verified",
+  "extra_generation_cost": 0,
+  "schemaStatus": "Episode record, not an executable runner contract",
+  "approvedHook": "Three wines to know from Coche-Dury.",
+  "styleReference": "docs/media/design-tokens.json",
+  "cuvees": [
+    {
+      "name": "Meursault",
+      "grade": "Village",
+      "mapItem": "meursault"
+    },
+    {
+      "name": "Meursault Premier Cru Perrières",
+      "grade": "Premier Cru",
+      "mapItem": "meursault-premier-cru-perrieres"
+    },
+    {
+      "name": "Corton-Charlemagne",
+      "grade": "Grand Cru",
+      "mapItem": "corton-charlemagne"
+    }
+  ],
+  "assetsRoot": ".tmp/coche-dury-three",
+  "renderScript": ".tmp/coche-dury-three/render.mjs",
+  "transitionScript": ".tmp/coche-dury-three/transition.mjs",
+  "composeScript": ".tmp/coche-dury-three/compose-final.py",
+  "output": ".tmp/coche-dury-three/coche-dury-three-cuvees-final.mp4",
+  "photoSources": {
+    "photos": [
+      {
+        "cuvee": "Meursault",
+        "file": "layout/meursault-bottle.png",
+        "source": "https://closcachet.com.au/pages/domaine-coche-dury",
+        "visible_vintage": "2016"
+      },
+      {
+        "cuvee": "Meursault Premier Cru Perrières",
+        "file": "layout/perrieres-bottle.png",
+        "source": "https://btc-wine.com/products/domaine-jean-francois-coche-dury-2016-meursault-1er-cru-perrieres",
+        "visible_vintage": "not legible"
+      },
+      {
+        "cuvee": "Corton-Charlemagne Grand Cru",
+        "file": "layout/corton-real.png",
+        "source": "https://caskcartel.com/en-es/products/1990-coche-dury-corton-charlemagne",
+        "visible_vintage": "1990"
+      }
+    ],
+    "public_reuse_permission": "Not verified",
+    "usage": "User-approved local video composition; not published",
+    "vintage_scope": "Photographs illustrate cuvee identity, not a single-vintage tasting"
+  },
+  "checks": {
+    "fullDecode": "passed in production turn",
+    "representativeFrames": "viewed in production turn",
+    "nativeFrenchPronunciation": "not verified",
+    "instagramDeviceSafeArea": "not verified",
+    "publicPhotoReuse": "not verified"
+  }
+}

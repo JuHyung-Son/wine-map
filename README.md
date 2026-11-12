@@ -2,6 +2,16 @@
 
 부르고뉴·보르도·론 와인 산지 및 샴파뉴 지적 필지 지도. Go 데이터 파이프라인·서버 + MapLibre 웹.
 
+## 영상 콘텐츠 제작
+
+WineGIS 위성·3D 지도 기반 쇼츠의 제작 절차와 승인된 룩앤필은 [미디어 제작 가이드](docs/media/README.md)에 정리했다.
+
+- [제작 파이프라인](docs/media/pipeline.md): 대본·시안 승인, 지도 캡처, Higgsfield 음성, FFmpeg 편집, 검증·전달.
+- [룩앤필 v1](docs/media/look-and-feel.md) / [디자인 토큰](docs/media/design-tokens.json): 색상·타이포·병 카드·비교 엔딩 규격.
+- [꼬슈 듀리 에피소드 기록](docs/media/coche-dury.episode.json): 세 뀌베 구성과 제작·출처·검증 한계.
+
+제작은 로컬 반자동 방식이다. Instagram API 게시는 [게시 절차](docs/instagram-publishing.md)와 [OAuth 설정](docs/instagram-oauth.md)을 따른다. 저장소에는 제작 기록만 보관한다. 기록에 언급된 영상·중간 렌더·`.tmp` 파일은 로컬 산출물이며 Git에 포함하지 않는다.
+
 ## 언어 지원
 
 - 한국어·영어·일본어: 유효한 URL `?lang=ko|en|ja`, 저장한 선택, 최초 접속 국가 순으로 결정한다. 한국은 한국어, 일본은 일본어, 그 외와 확인 불가는 영어로 시작한다. 전환 시 지도와 선택 항목을 유지한다.

@@ -22,6 +22,32 @@
 - 코르통 미연결 17개 조사: 신규 와인 10종·생산자 8곳, 기존 와인 3종 연결 보강. 13개 연결, 4개 미연결 유지(동명 1er Cru 오연결 방지 및 Meix Lallemand 관계 미확인). 과거 Jacob 상품은 현재 생산·판매 미검증을 표시. 근거: `docs/corton-wines-2026-10-19.json`.
 - 전체 미연결 목록·집계 기준: `docs/content-coverage-2026-10-19.json`. 이번 4개 원산지의 출처·판단 기록: `docs/four-appellation-wines-2026-10-19.json`. 론 미연결 23개 명칭의 대표 와인 수집·검증 완료.
 
+## 릴스 콘텐츠 기획 (2026-11-08 요청)
+
+- [x] **Bordeaux, Mapped — 주요 산지 8곳** (2026-11-10 제작·API 게시 완료): Margaux → Saint-Julien → Pauillac → Saint-Estèphe → Pomerol → Saint-Émilion → Pessac-Léognan → Sauternes. 승인 디자인·시나리오, 실제 WineGIS 지도·Arthur 영어 음성, 45초·1080×1920·30fps. 1,350프레임 렌더 준비·전체 디코딩·8곳 강조·3D 엔딩 검증. [제작·검증·출처](outputs/bordeaux-eight/README.md). [게시 릴스](https://www.instagram.com/reel/DfjNF_Vijrn/).
+
+- [x] **부르고뉴 등급, 지도 한 장으로 이해하기** (제안 2, 2026-11-09 로컬 영상 제작 완료): Bourgogne → Gevrey-Chambertin → Clos Saint-Jacques → Chambertin. 승인된 실제 WineGIS 지도·도식·Arthur 영어 내레이션으로 45초·1080×1920·30fps v3 제작. 부르고뉴 appellation 등급 명시·마우스 없는 두 크뤼 강조 반영. 1,350개 고유 프레임·클릭/전환 표본·전체 디코딩 검증. [결과·검증·한계](outputs/burgundy-classification/v3/README.md). 2026-11-09 @wine.gis 게시 완료: [릴스](https://www.instagram.com/reel/DfhAKF_h59P/).
+- [ ] **샤블리는 부르고뉴 어디에 있을까?** (제안 4): 부르고뉴 전체에서 샤블리로 이동하며 위치와 거리감을 보여준다.
+- [ ] **보르도 좌안·우안, 어느 강의 어느 쪽일까?** (제안 7): 강줄기를 따라 두 지역과 주요 산지를 설명한다.
+- [ ] **샴페인은 샹파뉴 어디에서 만들어질까?** (제안 8): 랭스·에페르네를 출발점으로 포도 재배 지역의 분포를 소개한다.
+- [x] **같은 이름인데 서로 다른 와인?** (제안 9): 샤사뉴 몽라셰 Les Caillerets / PYCM × Ramonet. [시나리오](docs/reel-caillerets-producers-plan.md)·디자인 승인, 실제 WineGIS 지도 45초·1080×1920 영상 제작 완료. 렌더 준비 1,350프레임·이동 구간 고유 프레임·강조 위치·전체 디코딩 검증 통과. [제작 기록](outputs/caillerets-producers/README.md). 2026-11-10 실제 병·라벨 사진을 넣은 [v2 검토본](outputs/caillerets-producers/v2/README.md) 제작·검증 완료. 2026-11-10 사용자 사진 사용 허가 확인 후 @wine.gis [게시 완료](https://www.instagram.com/reel/DfilyyHuvp9/).
+- [x] **왜 포도밭은 언덕에 있을까?** (제안 3, 로컬 영상 제작 완료): 햇빛·물·찬 공기를 3D 지형으로 설명한다. [시나리오](docs/reel-why-hillsides-plan.md)와 코르통·40~45초·WineGIS 지도+도식·Arthur 영어 내레이션 승인 완료. 43초·1080×1920·30 fps 영상 제작 및 1,290프레임·이동 구간·전체 디코딩 검증 완료. [결과·검증·한계](outputs/corton-hillsides/README.md). 게시 미실시.
+
+- [ ] **두 밭 비교 콘텐츠**: 유명한 두 밭을 지도에서 나란히 비교하는 릴스를 기획한다. 참고: [Burgundy Atlas — La Tâche vs Richebourg](https://www.instagram.com/reel/De7_6Q-OlNr/). 비교 대상은 추후 확정한다.
+  - 구성 방향: 비교 질문으로 시작 → 두 밭의 위치·경계 표시 → 핵심 차이 또는 뜻밖의 사실을 지도로 설명 → 시청자 선택 질문과 WineGIS 탐색 유도. 한 편의 중심 이야기를 정하고 수치 나열은 줄인다.
+  - 제작 전 역사·경계·면적 등 사용할 사실과 출처를 독립 검증한다. 참고 릴스의 수치를 검증된 사실로 재사용하지 않는다. 장면·영어 내레이션·자막 시나리오를 먼저 제시하고 승인 후 제작한다.
+  - 상태: 아이디어 TODO 등록만 완료. 대상 선정·시나리오 승인·영상 제작은 미실시.
+
+### 보르도 레드 2등급 시리즈 (2026-11-11)
+
+기본 게시 순서. 1·2편부터 제작하고, 이후 실제 반응을 보고 3·4편의 순서를 조정한다. 성과는 아직 조회하지 않았다.
+
+1. [ ] **왜 Léoville은 셋일까?** — 생줄리앵의 세 2등급 샤토가 하나의 옛 영지에서 갈라진 이야기. [25초 시나리오](docs/reel-leoville-plan.md) 승인, [지도 중심 무음 시안](outputs/leoville-storyboard/map-first/leoville-map-preview-v2.mp4) 제작. 본영상·내레이션 미제작.
+2. [ ] **Second Growth ≠ Second Wine** — 1855년 분류의 2등급과 생산자의 세컨드 와인을 실제 라벨 문구로 구분하는 짧은 릴스.
+3. [ ] **Pichon Baron과 Pichon Comtesse** — 두 라벨과 포이약 고정 지도 한 컷으로 1850년 영지 분할을 설명. [생산자 연혁](https://www.pichonbaron.com/en/heritage).
+4. [ ] **레드 2등급 14곳 한눈에** — 저장용 지도 캐러셀: Saint-Julien 5, Margaux 5, Pauillac 2, Saint-Estèphe 2. [1855 공식 명단](https://gcc-1855.fr/ListingGCC1855-es.pdf).
+5. [ ] **Pomerol은 왜 1855 지도에 없을까?** — 1855 레드 분류 범위와 등급이 낮다는 말을 구분한다. 기존 Pauillac vs Pomerol 릴스와 연결. [1855 분류 위원회](https://gcc-1855.fr/en/) · [Pomerol 산지 안내](https://www.bordeaux.com/en/designations/saint-emilion-pomerol-fronsac/pomerol/).
+
 ## 콘텐츠 제작 도구 (2026-10-19 요청)
 
 진행 순서: 이미지 내보내기 → 장면 저장·공유 → 촬영 모드. 각 단계의 화면 모형 승인 후 구현·로컬 검증을 완료하고 다음 단계로 간다. 아래는 기획 초안이며 구현·운영 배포 완료를 뜻하지 않는다.
@@ -200,3 +226,8 @@
 - [ ] 목록의 이름·마을만 등록한 상세 미제공 1건과 제외한 기본 정보 부족 1건 재확인; 부르고뉴 소속이 확인되지 않은 타 산지 98건은 임의 분류하지 않음. 명부 좌표는 실측 출입구가 아님.
 - [x] 사용자 승인 후 master `eb2c6cb4a858` 운영 배포, CDN 무효화 및 공개 API/브라우저 사후 검증 완료. 지도 데이터·인프라·원격 push는 변경하지 않음.
 - 검증 완료: Python 6건·Vitest 9건·웹 build·Go 콘텐츠 API/기존 검색 회귀 2건, 신규 1,140곳 전체 API 및 한·영·일 × PC/모바일 6조합(각 4개 생산자 유형) 통과. 재적용 추가 0건 및 기존 와인·좌표·비부르고뉴 데이터 보존 확인.
+
+## Instagram API 게시 (2026-11-10)
+
+- [x] 재사용 API 게시 도구 구현: 업로드·처리·게시·검증 분리, 오류 단계 확인, 중복 재시도 차단, AI 표시. [사용 절차와 조사 기록](docs/instagram-publishing.md).
+- [x] 2026-11-10 Bordeaux, Mapped를 표준 video_url API로 공개 게시·사후 조회 검증 완료. 승인 캡션 일치·wine.gis·AI 표시 확인. 이전 직접 업로드 오류 기록은 보존.

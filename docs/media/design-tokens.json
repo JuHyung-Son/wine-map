@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "status": "Specification extracted from final video; not consumed by renderer",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "colors": {
+    "background": "#0C1818",
+    "text": "#F6F1E4",
+    "accent": "#E5C888",
+    "bottleCard": "#FFFFFF"
+  },
+  "fonts": {
+    "title": "Georgia",
+    "label": "Arial",
+    "labelBold": "Arial Bold"
+  },
+  "scene": {
+    "brand": {
+      "y": 150,
+      "fontSize": 25
+    },
+    "producer": {
+      "y": 225,
+      "fontSize": 28
+    },
+    "title": {
+      "y": 290,
+      "fontSize": 60,
+      "longTitleSize": 53
+    },
+    "classification": {
+      "y": 390,
+      "fontSize": 26
+    },
+    "bottle": {
+      "x": 72,
+      "y": 1280,
+      "width": 220,
+      "height": 420,
+      "cornerRadius": 0
+    },
+    "bottleName": {
+      "x": 330,
+      "y": 1300,
+      "fontSize": 43,
+      "lineHeight": 57
+    },
+    "url": {
+      "y": 1780,
+      "fontSize": 26
+    }
+  },
+  "summary": {
+    "panel": {
+      "x": 50,
+      "y": 580,
+      "width": 980,
+      "height": 740,
+      "radius": 24,
+      "alpha": 220
+    },
+    "bottleXs": [
+      90,
+      430,
+      770
+    ],
+    "bottleY": 640,
+    "bottleSize": [
+      220,
+      420
+    ],
+    "nameCenters": [
+      200,
+      540,
+      880
+    ],
+    "nameY": 1120,
+    "nameFontSize": 32,
+    "gradeY": 1245,
+    "gradeFontSize": 23
+  },
+  "captions": {
+    "burnIn": false,
+    "sidecar": "srt"
+  },
+  "map": {
+    "basemap": "satellite",
+    "terrain": true,
+    "language": "en",
+    "observedExaggeration": 1.6
+  },
+  "motion": {
+    "implemented": "linear camera movement and hard cuts",
+    "bottleFadeImplemented": false
+  },
+  "platformSafeAreaVerified": false
+}

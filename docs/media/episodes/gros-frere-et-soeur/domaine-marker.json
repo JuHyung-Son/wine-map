@@ -1,0 +1,19 @@
+{
+  "checked": "2026-11-06",
+  "source": "https://www.bourgogne-wines.com/winegrowers-and-expertise/passionate-men-and-women/gros-frere-et-soeur-vosne-romanee-21700%2C2507%2C9363.html?args=Y29tcF9pZD0xNTAyJmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMDYxMSZ8",
+  "sourceType": "BIVB official grower directory",
+  "officialAddress": "6 rue des Grands Crus, 21700 Vosne-Romanée",
+  "coordinateMeaning": "Domaine representative location, not vineyard ownership or surveyed entrance",
+  "localOnly": true,
+  "annotations": [
+    {
+      "id": "edbbe5cb-ac2a-4f23-b518-176bc9dfe06f",
+      "title": "Domaine Gros Frère et Sœur",
+      "memo": "6 rue des Grands Crus, Vosne-Romanée.\nDomaine location, not vineyard ownership.\nSource: BIVB official grower directory (2026-11-06).",
+      "position": [
+        4.953873400001953,
+        47.1606493999999
+      ]
+    }
+  ]
+}

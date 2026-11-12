@@ -1,0 +1,129 @@
+{
+  "tests": [
+    {
+      "test": "urllib",
+      "container_id": "17892483555477760",
+      "sha256": "5f41053448105129b48ff0985a55f7ef23e28cdc43b67491f5a081d954650c0d",
+      "bytes": 31810081,
+      "phase": null,
+      "status": {
+        "id": "17892483555477760",
+        "status": "Finished: Media has been uploaded and it is ready to be published.",
+        "status_code": "FINISHED",
+        "video_status": {
+          "uploading_phase": {
+            "status": "complete",
+            "bytes_transferred": 31810081
+          },
+          "processing_phase": {
+            "status": "complete"
+          }
+        }
+      },
+      "publish_called": false,
+      "ai_generated": null
+    },
+    {
+      "test": "original",
+      "container_id": "17892483708477760",
+      "sha256": "2cbcbcde250b0dbb49680085321860fcf1a7b51e6dffaf353191e63f299aa4d1",
+      "bytes": 50845386,
+      "phase": null,
+      "status": {
+        "id": "17892483708477760",
+        "status": "Finished: Media has been uploaded and it is ready to be published.",
+        "status_code": "FINISHED",
+        "video_status": {
+          "uploading_phase": {
+            "status": "complete",
+            "bytes_transferred": 50845386
+          },
+          "processing_phase": {
+            "status": "complete"
+          }
+        }
+      },
+      "publish_called": false,
+      "ai_generated": null
+    },
+    {
+      "test": "cli-validation",
+      "container_id": "17892484647477760",
+      "sha256": "5f41053448105129b48ff0985a55f7ef23e28cdc43b67491f5a081d954650c0d",
+      "bytes": 31810081,
+      "phase": "failed",
+      "status": {
+        "status_code": "IN_PROGRESS",
+        "status": "In Progress: Media is still being processed.",
+        "video_status": {
+          "uploading_phase": {
+            "status": "error",
+            "bytes_transferred": 0,
+            "source_file_size": 0,
+            "errors": [
+              {
+                "code": 1363008,
+                "message": "OIL Error[FILE_NOT_FOUND: 6]: File not found.Caused by exception: [REDACTED]"
+              }
+            ]
+          },
+          "processing_phase": {
+            "status": "error",
+            "errors": []
+          }
+        }
+      },
+      "publish_called": false,
+      "ai_generated": true
+    },
+    {
+      "test": "cli-noai",
+      "container_id": "17892484917477760",
+      "sha256": "5f41053448105129b48ff0985a55f7ef23e28cdc43b67491f5a081d954650c0d",
+      "bytes": 31810081,
+      "phase": "ready",
+      "status": {
+        "status_code": "FINISHED",
+        "status": "Finished: Media has been uploaded and it is ready to be published.",
+        "video_status": {
+          "uploading_phase": {
+            "status": "complete",
+            "bytes_transferred": 31810081,
+            "errors": []
+          },
+          "processing_phase": {
+            "status": "complete",
+            "errors": []
+          }
+        }
+      },
+      "publish_called": false,
+      "ai_generated": false
+    },
+    {
+      "test": "cli-ai-retest",
+      "container_id": "17892485046477760",
+      "sha256": "5f41053448105129b48ff0985a55f7ef23e28cdc43b67491f5a081d954650c0d",
+      "bytes": 31810081,
+      "phase": "ready",
+      "status": {
+        "status_code": "FINISHED",
+        "status": "Finished: Media has been uploaded and it is ready to be published.",
+        "video_status": {
+          "uploading_phase": {
+            "status": "complete",
+            "bytes_transferred": 31810081,
+            "errors": []
+          },
+          "processing_phase": {
+            "status": "complete",
+            "errors": []
+          }
+        }
+      },
+      "publish_called": false,
+      "ai_generated": true
+    }
+  ],
+  "public_publish_tested": false
+}

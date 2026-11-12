@@ -1,0 +1,79 @@
+{
+  "status": "local_video_completed_rights_unverified",
+  "producer": "Domaine Gros Frère et Sœur",
+  "language": "en",
+  "title": "Three Grand Crus to know",
+  "targetSeconds": [
+    45,
+    55
+  ],
+  "styleReference": "docs/media/design-tokens.json",
+  "cuvees": [
+    {
+      "name": "Échezeaux",
+      "grade": "Grand Cru",
+      "mapItem": "echezeaux"
+    },
+    {
+      "name": "Clos de Vougeot",
+      "grade": "Grand Cru",
+      "mapItem": "clos-de-vougeot"
+    },
+    {
+      "name": "Richebourg",
+      "grade": "Grand Cru",
+      "mapItem": "richebourg"
+    }
+  ],
+  "mapGeometry": "Appellation boundary, not estate ownership",
+  "bottlePhotos": "Official domaine website: three 2022 bottle images",
+  "rights": "not verified",
+  "videoGenerated": true,
+  "audioGenerated": true,
+  "published": false,
+  "captionStatus": "final with actual source and AI disclosures",
+  "audioJob": "27ac9198-0cf9-421a-a256-0fd47b924a55",
+  "quotedAudioCredits": 3.5,
+  "durationSeconds": 46,
+  "motion": {
+    "easing": "smootherstep",
+    "continuousCameraEndpoints": true,
+    "overlayFadeSeconds": 0.4,
+    "estateOwnershipPolygons": false
+  },
+  "artifacts": {
+    "video": ".tmp/gros-frere-et-soeur/winegis-gros-frere-et-soeur-final.mp4",
+    "preview": ".tmp/gros-frere-et-soeur/final-preview.jpg",
+    "captions": ".tmp/gros-frere-et-soeur/captions.en.srt",
+    "qa": ".tmp/gros-frere-et-soeur/qa.json"
+  },
+  "verification": {
+    "fullDecode": "passed",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "cameraJoinFramePairs": 6,
+    "nativeFrenchPronunciation": "not audited"
+  },
+  "latestRevision": {
+    "version": 8,
+    "status": "local_completed_rights_unverified",
+    "durationSeconds": 30,
+    "audioJob": "eff4f723-cdc5-4c87-a7fc-d1fe4fb167f3",
+    "speechRate": 8,
+    "quotedAudioCredits": 2,
+    "persistentGeographicMarker": true,
+    "dedicatedDomaineShot": false,
+    "fullBrowserUI": false,
+    "nativeClickSelections": [
+      "echezeaux",
+      "grands-echezeaux",
+      "clos-de-vougeot",
+      "richebourg",
+      "vosne-romanee-premier-cru-cros-parantoux"
+    ],
+    "nativeProfileUI": true,
+    "audioTimeStretch": false,
+    "video": ".tmp/gros-frere-et-soeur-v8/winegis-gros-frere-et-soeur-v8-final.mp4",
+    "qa": ".tmp/gros-frere-et-soeur-v8/qa.json"
+  }
+}
