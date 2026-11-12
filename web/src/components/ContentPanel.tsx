@@ -316,11 +316,11 @@ export function ProducerPanel({
             {text(kind)}
           </span>
           <span className="muted">{text(p.village)}</span>
-        </div>
           {p.registration && p.registration_source && <a className="link" href={p.registration_source}
             target="_blank" rel="noopener noreferrer" title={translate("등록 유형 출처")}>
             {p.registration} · {p.registration === "RM" ? "Récoltant Manipulant" : "Négociant Manipulant"}
           </a>}
+        </div>
         <Close onClose={shell.onClose} />
       </header>
       <ItemActions kind="producer" id={p.id} name={p.name} />
