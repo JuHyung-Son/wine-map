@@ -6787,14 +6787,17 @@
     "name": "Vieux Château Certan",
     "region": "bordeaux",
     "kind": "chateau",
-    "village": "",
+    "village": "Pomerol",
     "site": "",
     "sources": [
       "https://bordeauxreviews.com/chateau/vieux-chateau-certan/"
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.1977539,
+      44.9269211
+    ],
     "wines": [
       {
         "id": "vieux-chateau-certan-vieux-chateau-certan",
@@ -6813,7 +6816,10 @@
         "source_type": "secondary",
         "appellation": "bx:bx-pomerol"
       }
-    ]
+    ],
+    "address": "1 route de Lussac, 33500 Pomerol",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.vins-pomerol.fr/pages/fr/vinHomme/ChateauDetail.aspx?id=39"
   },
   {
     "id": "chateau-la-mission-haut-brion",
@@ -242969,5 +242975,5101 @@
     "accessed": "2026-11-12",
     "lonlat": null,
     "wines": []
+  },
+  {
+    "id": "bordeaux-rvf-401972",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Bardins",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-bardins,10493,401972.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-401972-pessac-leognan-blanc",
+        "name": "Château Bardins",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/chateau-bardins,10493,401972.asp",
+        "source_type": "secondary"
+      },
+      {
+        "id": "bordeaux-rvf-401972-pessac-leognan-rouge",
+        "name": "Château Bardins",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/chateau-bardins,10493,401972.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400054",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Batailley",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-batailley,10492,400054.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400054-pauillac-rouge",
+        "name": "Château Batailley",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.larvf.com/,chateau-batailley,10492,400054.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-batailley"
+  },
+  {
+    "id": "bordeaux-rvf-400057",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Beauregard",
+    "village": "Pomerol",
+    "site": "https://www.chateau-beauregard.com/fr/contact.html",
+    "sources": [
+      "https://www.larvf.com/,chateau-beauregard,10495,400057.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.201002,
+      44.929837
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400057-pomerol-rouge",
+        "name": "Château Beauregard",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-beauregard,10495,400057.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "73 rue de Catusseau, 33500 Pomerol",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.chateau-beauregard.com/fr/contact.html"
+  },
+  {
+    "id": "bordeaux-rvf-403417",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Bellevue",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-bellevue,10502,403417.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403417-saint-emilion-grand-cru-rouge",
+        "name": "Château Bellevue",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-bellevue,10502,403417.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-bellevue"
+  },
+  {
+    "id": "bordeaux-rvf-400067",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Bonalgue",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-bonalgue,10495,400067.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400067-pomerol-rouge",
+        "name": "Château Bonalgue",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-bonalgue,10495,400067.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400071",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Bouscaut",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-bouscaut,10493,400071.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400071-pessac-leognan-blanc",
+        "name": "Château Bouscaut",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-bouscaut,10493,400071.asp",
+        "source_type": "secondary"
+      },
+      {
+        "id": "bordeaux-rvf-400071-pessac-leognan-rouge",
+        "name": "Château Bouscaut",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-bouscaut,10493,400071.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-bouscaut"
+  },
+  {
+    "id": "bordeaux-rvf-400072",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Boyd-Cantenac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-boyd-cantenac,10487,400072.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400072-margaux-rouge",
+        "name": "Château Boyd-Cantenac",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-boyd-cantenac,10487,400072.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-boyd-cantenac"
+  },
+  {
+    "id": "bordeaux-rvf-400077",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Brown",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-brown,10493,400077.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400077-pessac-leognan-blanc",
+        "name": "Château Brown",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-brown,10493,400077.asp",
+        "source_type": "secondary"
+      },
+      {
+        "id": "bordeaux-rvf-400077-pessac-leognan-rouge",
+        "name": "Château Brown",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-brown,10493,400077.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400081",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Caillou",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-caillou,10461,400081.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400081-sauternes-blanc",
+        "name": "Château Caillou",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.larvf.com/,chateau-caillou,10461,400081.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ],
+    "estate": "chateau:ch-chateau-caillou"
+  },
+  {
+    "id": "bordeaux-rvf-400096",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Carbonnieux",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-carbonnieux,10493,400096.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400096-pessac-leognan-blanc",
+        "name": "Château Carbonnieux",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-carbonnieux,10493,400096.asp",
+        "source_type": "secondary"
+      },
+      {
+        "id": "bordeaux-rvf-400096-pessac-leognan-rouge",
+        "name": "Château Carbonnieux",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-carbonnieux,10493,400096.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-carbonnieux"
+  },
+  {
+    "id": "bordeaux-rvf-400100",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Certan de May",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-certan-de-may,10495,400100.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400100-pomerol-rouge",
+        "name": "Château Certan de May",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-certan-de-may,10495,400100.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400111",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Climens",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-climens,10461,400111.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400111-barsac-blanc",
+        "name": "Château Climens",
+        "colour": "blanc",
+        "appellation": "bx:bx-barsac",
+        "source_url": "https://www.larvf.com/,chateau-climens,10461,400111.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ],
+    "estate": "chateau:ch-chateau-climens"
+  },
+  {
+    "id": "bordeaux-rvf-404982",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Corbin",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-corbin,10502,404982.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-404982-saint-emilion-grand-cru-rouge",
+        "name": "Château Corbin",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-corbin,10502,404982.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-corbin"
+  },
+  {
+    "id": "bordeaux-rvf-400116",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Cos Labory",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-cos-labory,10503,400116.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400116-saint-estephe-rouge",
+        "name": "Château Cos Labory",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://www.larvf.com/,chateau-cos-labory,10503,400116.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-cos-labory"
+  },
+  {
+    "id": "bordeaux-rvf-400119",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Couhins-Lurton",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-couhins-lurton,10493,400119.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400119-pessac-leognan-blanc",
+        "name": "Château Couhins-Lurton",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-couhins-lurton,10493,400119.asp",
+        "source_type": "secondary"
+      },
+      {
+        "id": "bordeaux-rvf-400119-pessac-leognan-rouge",
+        "name": "Château Couhins-Lurton",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-couhins-lurton,10493,400119.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-couhins-lurton"
+  },
+  {
+    "id": "bordeaux-rvf-404152",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Côte de Baleau",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-cote-de-baleau,10502,404152.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-404152-saint-emilion-grand-cru-rouge",
+        "name": "Château Côte de Baleau",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/chateau-cote-de-baleau,10502,404152.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-cote-de-baleau"
+  },
+  {
+    "id": "bordeaux-rvf-400140",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Dassault",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-dassault,10502,400140.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400140-saint-emilion-grand-cru-rouge",
+        "name": "Château Dassault",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-dassault,10502,400140.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-dassault"
+  },
+  {
+    "id": "bordeaux-rvf-400141",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Dauzac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-dauzac,10487,400141.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400141-margaux-rouge",
+        "name": "Château Dauzac",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-dauzac,10487,400141.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-dauzac"
+  },
+  {
+    "id": "bordeaux-rvf-405840",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château de Ferrand",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-de-ferrand,12670,405840.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-405840-saint-emilion-grand-cru-rouge",
+        "name": "Château de Ferrand",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/chateau-de-ferrand,12670,405840.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-de-ferrand"
+  },
+  {
+    "id": "bordeaux-rvf-400182",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château de Myrat",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-de-myrat,10461,400182.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400182-sauternes-blanc",
+        "name": "Château de Myrat",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.larvf.com/,chateau-de-myrat,10461,400182.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ],
+    "estate": "chateau:ch-chateau-de-myrat"
+  },
+  {
+    "id": "bordeaux-rvf-400184",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château de Pez",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-de-pez,10503,400184.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400184-saint-estephe-rouge",
+        "name": "Château de Pez",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://www.larvf.com/,chateau-de-pez,10503,400184.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-402020",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château de Pressac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-de-pressac,10502,402020.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-402020-saint-emilion-grand-cru-rouge",
+        "name": "Château de Pressac",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-de-pressac,10502,402020.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-de-pressac"
+  },
+  {
+    "id": "bordeaux-rvf-400189",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château de Rayne Vigneau",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-de-rayne-vigneau,10506,400189.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400189-sauternes-blanc",
+        "name": "Château de Rayne Vigneau",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.larvf.com/,chateau-de-rayne-vigneau,10506,400189.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ],
+    "estate": "chateau:ch-chateau-de-rayne-vigneau"
+  },
+  {
+    "id": "bordeaux-rvf-401738",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château de Rouillac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-de-rouillac,10493,401738.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-401738-pessac-leognan-blanc",
+        "name": "Château de Rouillac",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-de-rouillac,10493,401738.asp",
+        "source_type": "secondary"
+      },
+      {
+        "id": "bordeaux-rvf-401738-pessac-leognan-rouge",
+        "name": "Château de Rouillac",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-de-rouillac,10493,401738.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-402206",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château de Sales",
+    "village": "Libourne",
+    "site": "https://www.chateau-de-sales.com/contact/",
+    "sources": [
+      "https://www.larvf.com/chateau-de-sales,10495,402206.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.22710257354129,
+      44.945008405507
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-402206-pomerol-rouge",
+        "name": "Château de Sales",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/chateau-de-sales,10495,402206.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "11 chemin de Sales, 33500 Libourne",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.chateau-de-sales.com/contact/"
+  },
+  {
+    "id": "bordeaux-rvf-403610",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château de Valois",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-de-valois,10495,403610.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403610-pomerol-rouge",
+        "name": "Château de Valois",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/chateau-de-valois,10495,403610.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403971",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château des Eyrins",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-des-eyrins,10487,403971.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403971-margaux-rouge",
+        "name": "Château des Eyrins",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-des-eyrins,10487,403971.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400206",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Desmirail",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-desmirail,10487,400206.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400206-margaux-rouge",
+        "name": "Château Desmirail",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-desmirail,10487,400206.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-desmirail"
+  },
+  {
+    "id": "bordeaux-rvf-400208",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Doisy-Daëne",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-doisy-daene,10461,400208.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400208-barsac-blanc",
+        "name": "Château Doisy-Daëne",
+        "colour": "blanc",
+        "appellation": "bx:bx-barsac",
+        "source_url": "https://www.larvf.com/,chateau-doisy-daene,10461,400208.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ],
+    "estate": "chateau:ch-chateau-doisy-daene"
+  },
+  {
+    "id": "bordeaux-rvf-400209",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Doisy-Védrines",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-doisy-vedrines,10506,400209.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400209-sauternes-blanc",
+        "name": "Château Doisy-Védrines",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.larvf.com/,chateau-doisy-vedrines,10506,400209.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ],
+    "estate": "chateau:ch-chateau-doisy-vedrines"
+  },
+  {
+    "id": "bordeaux-rvf-403972",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Domeyne",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-domeyne,10503,403972.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403972-saint-estephe-rouge",
+        "name": "Château Domeyne",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://www.larvf.com/chateau-domeyne,10503,403972.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-404983",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château du Domaine de l'Église",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-du-domaine-de-l-eglise,10495,404983.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-404983-pomerol-rouge",
+        "name": "Château du Domaine de l'Église",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-du-domaine-de-l-eglise,10495,404983.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400216",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château du Tertre",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-du-tertre,10487,400216.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400216-margaux-rouge",
+        "name": "Château du Tertre",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-du-tertre,10487,400216.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-du-tertre"
+  },
+  {
+    "id": "bordeaux-rvf-400221",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Durfort-Vivens",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-durfort-vivens,10487,400221.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400221-margaux-rouge",
+        "name": "Château Durfort-Vivens",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-durfort-vivens,10487,400221.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-durfort-vivens"
+  },
+  {
+    "id": "bordeaux-rvf-400136",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château d’Issan",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-d-issan,10487,400136.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400136-margaux-rouge",
+        "name": "Château d’Issan",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-d-issan,10487,400136.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400226",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Ferrière",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-ferriere,10487,400226.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400226-margaux-rouge",
+        "name": "Château Ferrière",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-ferriere,10487,400226.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-ferriere"
+  },
+  {
+    "id": "bordeaux-rvf-403948",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Feytit-Clinet",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-feytit-clinet,10495,403948.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403948-pomerol-rouge",
+        "name": "Château Feytit-Clinet",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-feytit-clinet,10495,403948.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400229",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Fleur Cardinale",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-fleur-cardinale,10502,400229.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400229-saint-emilion-grand-cru-rouge",
+        "name": "Château Fleur Cardinale",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-fleur-cardinale,10502,400229.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-fleur-cardinale"
+  },
+  {
+    "id": "bordeaux-rvf-400231",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Fonplégade",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-fonplegade,10502,400231.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400231-saint-emilion-grand-cru-rouge",
+        "name": "Château Fonplégade",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-fonplegade,10502,400231.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-fonplegade"
+  },
+  {
+    "id": "bordeaux-rvf-403526",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Fonroque",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-fonroque,10502,403526.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403526-saint-emilion-grand-cru-rouge",
+        "name": "Château Fonroque",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-fonroque,10502,403526.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-fonroque"
+  },
+  {
+    "id": "bordeaux-rvf-400239",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Gazin",
+    "village": "Pomerol",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-gazin,10495,400239.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.1864528,
+      44.931896
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400239-pomerol-rouge",
+        "name": "Château Gazin",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-gazin,10495,400239.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "1 chemin de Chantecaille, 33500 Pomerol",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.vins-pomerol.fr/pages/fr/vinHomme/ChateauDetail.aspx?id=68"
+  },
+  {
+    "id": "bordeaux-rvf-400241",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Gilette",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-gilette,10506,400241.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400241-sauternes-blanc",
+        "name": "Château Gilette",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.larvf.com/,chateau-gilette,10506,400241.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400243",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Gloria",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-gloria,10505,400243.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400243-saint-julien-rouge",
+        "name": "Château Gloria",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://www.larvf.com/,chateau-gloria,10505,400243.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400244",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Gombaude Guillot",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-gombaude-guillot,10495,400244.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400244-pomerol-rouge",
+        "name": "Château Gombaude Guillot",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-gombaude-guillot,10495,400244.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400246",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Grand Corbin-Despagne",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-grand-corbin-despagne,10502,400246.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400246-saint-emilion-grand-cru-rouge",
+        "name": "Château Grand Corbin-Despagne",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-grand-corbin-despagne,10502,400246.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-grand-corbin-despagne"
+  },
+  {
+    "id": "bordeaux-rvf-400247",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Grand Mayne",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-grand-mayne,10502,400247.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400247-saint-emilion-grand-cru-rouge",
+        "name": "Château Grand Mayne",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-grand-mayne,10502,400247.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-grand-mayne"
+  },
+  {
+    "id": "bordeaux-rvf-400251",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Grand-Puy Ducasse",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-grand-puy-ducasse,10492,400251.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400251-pauillac-rouge",
+        "name": "Château Grand-Puy Ducasse",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.larvf.com/,chateau-grand-puy-ducasse,10492,400251.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-grand-puy-ducasse"
+  },
+  {
+    "id": "bordeaux-rvf-407538",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Guadet",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-guadet-saint-julien,10502,407538.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-407538-saint-emilion-grand-cru-rouge",
+        "name": "Château Guadet",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-guadet-saint-julien,10502,407538.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-guadet"
+  },
+  {
+    "id": "bordeaux-rvf-400258",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Guillot Clauzel",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-guillot-clauzel,10495,400258.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400258-pomerol-rouge",
+        "name": "Château Guillot Clauzel",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/chateau-guillot-clauzel,10495,400258.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400263",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Haut Segottes",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-haut-segottes,10502,400263.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400263-saint-emilion-grand-cru-rouge",
+        "name": "Château Haut Segottes",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/chateau-haut-segottes,10502,400263.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400266",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Haut-Bages Libéral",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-haut-bages-liberal,10492,400266.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400266-pauillac-rouge",
+        "name": "Château Haut-Bages Libéral",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.larvf.com/,chateau-haut-bages-liberal,10492,400266.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-haut-bages-liberal"
+  },
+  {
+    "id": "bordeaux-rvf-400268",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Haut-Batailley",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-haut-batailley,10492,400268.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400268-pauillac-rouge",
+        "name": "Château Haut-Batailley",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.larvf.com/,chateau-haut-batailley,10492,400268.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-haut-batailley"
+  },
+  {
+    "id": "bordeaux-rvf-400269",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Haut-Bergeron",
+    "village": "Preignac",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-haut-bergeron,10506,400269.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.320032,
+      44.5669946
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400269-sauternes-blanc",
+        "name": "Château Haut-Bergeron",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.larvf.com/,chateau-haut-bergeron,10506,400269.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ],
+    "address": "427 route du Haire, 33210 Preignac",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.bordeaux-tourisme.com/degustation/chateau-haut-bergeron.html"
+  },
+  {
+    "id": "bordeaux-rvf-400270",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Haut-Bergey",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-haut-bergey,10493,400270.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400270-pessac-leognan-blanc",
+        "name": "Château Haut-Bergey",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/chateau-haut-bergey,10493,400270.asp",
+        "source_type": "secondary"
+      },
+      {
+        "id": "bordeaux-rvf-400270-pessac-leognan-rouge",
+        "name": "Château Haut-Bergey",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/chateau-haut-bergey,10493,400270.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403414",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Hosanna",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-hosanna,10495,403414.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403414-pomerol-rouge",
+        "name": "Château Hosanna",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-hosanna,10495,403414.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-404984",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château L'Enclos",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-l-enclos,10495,404984.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-404984-pomerol-rouge",
+        "name": "Château L'Enclos",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/chateau-l-enclos,10495,404984.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400278",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château L'Église-Clinet",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-l-eglise-clinet,10495,400278.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400278-pomerol-rouge",
+        "name": "Château L'Église-Clinet",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-l-eglise-clinet,10495,400278.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-405892",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Clotte-Cazalis",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-la-clotte-cazalis,10506,405892.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-405892-sauternes-blanc",
+        "name": "Château La Clotte-Cazalis",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.larvf.com/chateau-la-clotte-cazalis,10506,405892.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403950",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Clémence",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-la-clemence,10495,403950.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403950-pomerol-rouge",
+        "name": "Château La Clémence",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-la-clemence,10495,403950.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400289",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Dominique",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-la-dominique,10502,400289.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400289-saint-emilion-grand-cru-rouge",
+        "name": "Château La Dominique",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-la-dominique,10502,400289.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-la-dominique"
+  },
+  {
+    "id": "bordeaux-rvf-400294",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Gaffelière",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-la-gaffeliere,10502,400294.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400294-saint-emilion-grand-cru-rouge",
+        "name": "Château La Gaffelière",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-la-gaffeliere,10502,400294.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-la-gaffeliere"
+  },
+  {
+    "id": "bordeaux-rvf-400298",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Gurgue",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-la-gurgue,10487,400298.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400298-margaux-rouge",
+        "name": "Château La Gurgue",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/chateau-la-gurgue,10487,400298.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400300",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Louvière",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-la-louviere,10493,400300.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400300-pessac-leognan-blanc",
+        "name": "Château La Louvière",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-la-louviere,10493,400300.asp",
+        "source_type": "secondary"
+      },
+      {
+        "id": "bordeaux-rvf-400300-pessac-leognan-rouge",
+        "name": "Château La Louvière",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-la-louviere,10493,400300.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400304",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Pointe",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-la-pointe,10495,400304.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400304-pomerol-rouge",
+        "name": "Château La Pointe",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-la-pointe,10495,400304.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-405798",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Rose Figeac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-la-rose-figeac,10495,405798.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-405798-pomerol-rouge",
+        "name": "Château La Rose Figeac",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-la-rose-figeac,10495,405798.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-401695",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Serre",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-la-serre,10502,401695.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-401695-saint-emilion-grand-cru-rouge",
+        "name": "Château La Serre",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-la-serre,10502,401695.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-la-serre"
+  },
+  {
+    "id": "bordeaux-rvf-400312",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Tour Figeac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-la-tour-figeac,10502,400312.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400312-saint-emilion-grand-cru-rouge",
+        "name": "Château La Tour Figeac",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-la-tour-figeac,10502,400312.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-la-tour-figeac"
+  },
+  {
+    "id": "bordeaux-rvf-408114",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Violette",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-la-violette,10495,408114.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-408114-pomerol-rouge",
+        "name": "Château La Violette",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-la-violette,10495,408114.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400319",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Labégorce",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-labegorce-zede,10487,400319.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400319-margaux-rouge",
+        "name": "Château Labégorce",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-labegorce-zede,10487,400319.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400321",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Lafaurie-Peyraguey",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-lafaurie-peyraguey,10506,400321.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400321-sauternes-blanc",
+        "name": "Château Lafaurie-Peyraguey",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.larvf.com/,chateau-lafaurie-peyraguey,10506,400321.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ],
+    "estate": "chateau:ch-chateau-lafaurie-peyraguey"
+  },
+  {
+    "id": "bordeaux-rvf-405015",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Lafleur-Gazin",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-lafleur-gazin,10495,405015.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-405015-pomerol-rouge",
+        "name": "Château Lafleur-Gazin",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/chateau-lafleur-gazin,10495,405015.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403509",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Laroque",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-laroque,10502,403509.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403509-saint-emilion-grand-cru-rouge",
+        "name": "Château Laroque",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-laroque,10502,403509.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-laroque"
+  },
+  {
+    "id": "bordeaux-rvf-400339",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Larrivet Haut-Brion",
+    "village": "",
+    "site": "https://www.larrivethautbrion.fr/contact/",
+    "sources": [
+      "https://www.larvf.com/,chateau-larrivet-haut-brion,10493,400339.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400339-pessac-leognan-blanc",
+        "name": "Château Larrivet Haut-Brion",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-larrivet-haut-brion,10493,400339.asp",
+        "source_type": "secondary"
+      },
+      {
+        "id": "bordeaux-rvf-400339-pessac-leognan-rouge",
+        "name": "Château Larrivet Haut-Brion",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-larrivet-haut-brion,10493,400339.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400342",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Latour à Pomerol",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-latour-a-pomerol,10495,400342.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400342-pomerol-rouge",
+        "name": "Château Latour à Pomerol",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-latour-a-pomerol,10495,400342.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400343",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Latour-Martillac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-latour-martillac,10493,400343.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400343-pessac-leognan-blanc",
+        "name": "Château Latour-Martillac",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-latour-martillac,10493,400343.asp",
+        "source_type": "secondary"
+      },
+      {
+        "id": "bordeaux-rvf-400343-pessac-leognan-rouge",
+        "name": "Château Latour-Martillac",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-latour-martillac,10493,400343.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-latour-martillac"
+  },
+  {
+    "id": "bordeaux-rvf-400346",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Le Bon Pasteur",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-le-bon-pasteur,10495,400346.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400346-pomerol-rouge",
+        "name": "Château Le Bon Pasteur",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-le-bon-pasteur,10495,400346.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-4555722",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Le Châtelet",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-le-chatelet,4555722.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-4555722-saint-emilion-grand-cru-rouge",
+        "name": "Château Le Châtelet",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/chateau-le-chatelet,4555722.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-le-chatelet"
+  },
+  {
+    "id": "bordeaux-rvf-400348",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Le Crock",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-le-crock,10503,400348.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400348-saint-estephe-rouge",
+        "name": "Château Le Crock",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://www.larvf.com/,chateau-le-crock,10503,400348.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-404750",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Le Gay",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-le-gay,10495,404750.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-404750-pomerol-rouge",
+        "name": "Château Le Gay",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-le-gay,10495,404750.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403510",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Le Prieuré",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-le-prieure,10502,403510.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403510-saint-emilion-grand-cru-rouge",
+        "name": "Château Le Prieuré",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-le-prieure,10502,403510.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-le-prieure"
+  },
+  {
+    "id": "bordeaux-rvf-400360",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Les Justices",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-les-justices,10506,400360.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400360-sauternes-blanc",
+        "name": "Château Les Justices",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.larvf.com/,chateau-les-justices,10506,400360.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400368",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Lilian Ladouys",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-lilian-ladouys,10503,400368.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400368-saint-estephe-rouge",
+        "name": "Château Lilian Ladouys",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://www.larvf.com/,chateau-lilian-ladouys,10503,400368.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-404070",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Liot",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-liot,10506,404070.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-404070-sauternes-blanc",
+        "name": "Château Liot",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.larvf.com/chateau-liot,10506,404070.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400371",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Lynch-Moussas",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-lynch-moussas,10492,400371.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400371-pauillac-rouge",
+        "name": "Château Lynch-Moussas",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.larvf.com/,chateau-lynch-moussas,10492,400371.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-lynch-moussas"
+  },
+  {
+    "id": "bordeaux-rvf-400356",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Léoville Poyferré",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-leoville-poyferre,10505,400356.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400356-saint-julien-rouge",
+        "name": "Château Léoville Poyferré",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://www.larvf.com/,chateau-leoville-poyferre,10505,400356.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-leoville-poyferre"
+  },
+  {
+    "id": "bordeaux-rvf-400374",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Malartic-Lagravière",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-malartic-lagraviere,10493,400374.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400374-pessac-leognan-blanc",
+        "name": "Château Malartic-Lagravière",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-malartic-lagraviere,10493,400374.asp",
+        "source_type": "secondary"
+      },
+      {
+        "id": "bordeaux-rvf-400374-pessac-leognan-rouge",
+        "name": "Château Malartic-Lagravière",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-malartic-lagraviere,10493,400374.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-malartic-lagraviere"
+  },
+  {
+    "id": "bordeaux-rvf-400383",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Marquis de Terme",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-marquis-de-terme,10487,400383.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400383-margaux-rouge",
+        "name": "Château Marquis de Terme",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-marquis-de-terme,10487,400383.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-marquis-de-terme"
+  },
+  {
+    "id": "bordeaux-rvf-400382",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Marquis d’Alesme",
+    "village": "",
+    "site": "https://www.marquisdalesme.wine/",
+    "sources": [
+      "https://www.larvf.com/,chateau-marquis-d-alesme-becker,10487,400382.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400382-margaux-rouge",
+        "name": "Château Marquis d’Alesme",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-marquis-d-alesme-becker,10487,400382.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-marquis-d-alesme-becker"
+  },
+  {
+    "id": "bordeaux-rvf-401778",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Mazeyres",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-mazeyres,10495,401778.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-401778-pomerol-rouge",
+        "name": "Château Mazeyres",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/chateau-mazeyres,10495,401778.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400388",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Meyney",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-meyney,10503,400388.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400388-saint-estephe-rouge",
+        "name": "Château Meyney",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://www.larvf.com/,chateau-meyney,10503,400388.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400390",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Monbrison",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-monbrison,10487,400390.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400390-margaux-rouge",
+        "name": "Château Monbrison",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-monbrison,10487,400390.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403214",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Montviel",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-montviel,10495,403214.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403214-pomerol-rouge",
+        "name": "Château Montviel",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-montviel,10495,403214.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-2013117",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Moulin Riche",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-moulin-riche,10505,2013117.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-2013117-saint-julien-rouge",
+        "name": "Château Moulin Riche",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://www.larvf.com/,chateau-moulin-riche,10505,2013117.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400397",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Moulin Saint-Georges",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-moulin-saint-georges,10502,400397.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400397-saint-emilion-grand-cru-rouge",
+        "name": "Château Moulin Saint-Georges",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-moulin-saint-georges,10502,400397.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400402",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Olivier",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-olivier,10493,400402.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400402-pessac-leognan-blanc",
+        "name": "Château Olivier",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-olivier,10493,400402.asp",
+        "source_type": "secondary"
+      },
+      {
+        "id": "bordeaux-rvf-400402-pessac-leognan-rouge",
+        "name": "Château Olivier",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-olivier,10493,400402.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-olivier"
+  },
+  {
+    "id": "bordeaux-rvf-400362",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Ormes de Pez",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-ormes-de-pez,10503,400362.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400362-saint-estephe-rouge",
+        "name": "Château Ormes de Pez",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://www.larvf.com/,chateau-ormes-de-pez,10503,400362.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400404",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Pape Clément",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-pape-clement,10493,400404.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400404-pessac-leognan-blanc",
+        "name": "Château Pape Clément",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-pape-clement,10493,400404.asp",
+        "source_type": "secondary"
+      },
+      {
+        "id": "bordeaux-rvf-400404-pessac-leognan-rouge",
+        "name": "Château Pape Clément",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/,chateau-pape-clement,10493,400404.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-pape-clement"
+  },
+  {
+    "id": "bordeaux-rvf-400406",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Pavie",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-pavie,10502,400406.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400406-saint-emilion-grand-cru-rouge",
+        "name": "Château Pavie",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-pavie,10502,400406.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-pavie"
+  },
+  {
+    "id": "bordeaux-rvf-400408",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Pavie-Macquin",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-pavie-macquin,10502,400408.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400408-saint-emilion-grand-cru-rouge",
+        "name": "Château Pavie-Macquin",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-pavie-macquin,10502,400408.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-pavie-macquin"
+  },
+  {
+    "id": "bordeaux-rvf-404998",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Petit Faurie de Soutard",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-petit-faurie-de-soutard,10502,404998.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-404998-saint-emilion-grand-cru-rouge",
+        "name": "Château Petit Faurie de Soutard",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/chateau-petit-faurie-de-soutard,10502,404998.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-petit-faurie-de-soutard"
+  },
+  {
+    "id": "bordeaux-rvf-400414",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Petit-Village",
+    "village": "Pomerol",
+    "site": "https://www.petit-village.com/fr/contact",
+    "sources": [
+      "https://www.larvf.com/,chateau-petit-village,10495,400414.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.200393,
+      44.923913
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400414-pomerol-rouge",
+        "name": "Château Petit-Village",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-petit-village,10495,400414.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "126 route de Catusseau, 33500 Pomerol",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.petit-village.com/fr/contact"
+  },
+  {
+    "id": "bordeaux-rvf-400415",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Phélan Ségur",
+    "village": "",
+    "site": "https://www.phelansegur.com/nous-contacter/",
+    "sources": [
+      "https://www.larvf.com/,chateau-phelan-segur,10503,400415.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400415-saint-estephe-rouge",
+        "name": "Château Phélan Ségur",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://www.larvf.com/,chateau-phelan-segur,10503,400415.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400416",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Pibran",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-pibran,10492,400416.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400416-pauillac-rouge",
+        "name": "Château Pibran",
+        "colour": "rouge",
+        "appellation": "bx:bx-pauillac",
+        "source_url": "https://www.larvf.com/,chateau-pibran,10492,400416.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400424",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Pouget",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-pouget,10487,400424.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400424-margaux-rouge",
+        "name": "Château Pouget",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-pouget,10487,400424.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-pouget"
+  },
+  {
+    "id": "bordeaux-rvf-400429",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Prieuré-Lichine",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-prieure-lichine,10487,400429.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400429-margaux-rouge",
+        "name": "Château Prieuré-Lichine",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-prieure-lichine,10487,400429.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-prieure-lichine"
+  },
+  {
+    "id": "bordeaux-rvf-403936",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Quinault l'Enclos",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-quinault-l-enclos,10501,403936.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403936-saint-emilion-grand-cru-rouge",
+        "name": "Château Quinault l'Enclos",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-quinault-l-enclos,10501,403936.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400432",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Rabaud-Promis",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-rabaud-promis,10506,400432.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400432-sauternes-blanc",
+        "name": "Château Rabaud-Promis",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.larvf.com/chateau-rabaud-promis,10506,400432.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ],
+    "estate": "chateau:ch-chateau-rabaud-promis"
+  },
+  {
+    "id": "bordeaux-rvf-400437",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Raymond-Lafon",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-raymond-lafon,10506,400437.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400437-sauternes-blanc",
+        "name": "Château Raymond-Lafon",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.larvf.com/,chateau-raymond-lafon,10506,400437.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403511",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Rochebelle",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-rochebelle,10502,403511.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403511-saint-emilion-grand-cru-rouge",
+        "name": "Château Rochebelle",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-rochebelle,10502,403511.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-rochebelle"
+  },
+  {
+    "id": "bordeaux-rvf-400450",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Rouget",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-rouget,10495,400450.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400450-pomerol-rouge",
+        "name": "Château Rouget",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-rouget,10495,400450.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-405806",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Saint-Pierre (Pomerol)",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-saint-pierre,10495,405806.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-405806-pomerol-rouge",
+        "name": "Château Saint-Pierre (Pomerol)",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/chateau-saint-pierre,10495,405806.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-404979",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Sansonnet",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-sansonnet,10502,404979.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-404979-saint-emilion-grand-cru-rouge",
+        "name": "Château Sansonnet",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-sansonnet,10502,404979.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-sansonnet"
+  },
+  {
+    "id": "bordeaux-rvf-400466",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Siran",
+    "village": "",
+    "site": "https://chateausiran.com/contact/",
+    "sources": [
+      "https://www.larvf.com/,chateau-siran,10487,400466.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400466-margaux-rouge",
+        "name": "Château Siran",
+        "colour": "rouge",
+        "appellation": "bx:bx-margaux",
+        "source_url": "https://www.larvf.com/,chateau-siran,10487,400466.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400485",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Tronquoy",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-tronquoy-lalande,10503,400485.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400485-saint-estephe-rouge",
+        "name": "Château Tronquoy",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-estephe",
+        "source_url": "https://www.larvf.com/,chateau-tronquoy-lalande,10503,400485.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400488",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château TrotteVieille",
+    "village": "",
+    "site": "https://www.trottevieille.com/",
+    "sources": [
+      "https://www.larvf.com/,chateau-trottevieille,10502,400488.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400488-saint-emilion-grand-cru-rouge",
+        "name": "Château TrotteVieille",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-trottevieille,10502,400488.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-trottevieille"
+  },
+  {
+    "id": "bordeaux-rvf-400196",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Valandraud",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-valandraud,10502,400196.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400196-saint-emilion-grand-cru-rouge",
+        "name": "Château Valandraud",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-valandraud,10502,400196.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-valandraud"
+  },
+  {
+    "id": "bordeaux-rvf-401774",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Villemaurine",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-villemaurine,10502,401774.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-401774-saint-emilion-grand-cru-rouge",
+        "name": "Château Villemaurine",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,chateau-villemaurine,10502,401774.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-villemaurine"
+  },
+  {
+    "id": "bordeaux-rvf-403523",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Vray Croix de Gay",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-vray-croix-de-gay,10495,403523.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403523-pomerol-rouge",
+        "name": "Château Vray Croix de Gay",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,chateau-vray-croix-de-gay,10495,403523.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400497",
+    "region": "bordeaux",
+    "kind": "domaine",
+    "name": "Clos de L’Oratoire",
+    "village": "",
+    "site": "https://www.neipperg.com/fr/chateaux/clos-de-l-oratoire.html",
+    "sources": [
+      "https://www.larvf.com/,clos-de-l-oratoire,10502,400497.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400497-saint-emilion-grand-cru-rouge",
+        "name": "Clos de L’Oratoire",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,clos-de-l-oratoire,10502,400497.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-clos-de-l-oratoire"
+  },
+  {
+    "id": "bordeaux-rvf-400501",
+    "region": "bordeaux",
+    "kind": "domaine",
+    "name": "Clos des Jacobins",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,clos-des-jacobins,10502,400501.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400501-saint-emilion-grand-cru-rouge",
+        "name": "Clos des Jacobins",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,clos-des-jacobins,10502,400501.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-clos-des-jacobins"
+  },
+  {
+    "id": "bordeaux-rvf-403517",
+    "region": "bordeaux",
+    "kind": "domaine",
+    "name": "Clos du Clocher",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,clos-du-clocher,10495,403517.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403517-pomerol-rouge",
+        "name": "Clos du Clocher",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/,clos-du-clocher,10495,403517.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-2004231",
+    "region": "bordeaux",
+    "kind": "domaine",
+    "name": "Clos du Marquis",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,clos-du-marquis,10505,2004231.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-2004231-saint-julien-rouge",
+        "name": "Clos du Marquis",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-julien",
+        "source_url": "https://www.larvf.com/,clos-du-marquis,10505,2004231.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403496",
+    "region": "bordeaux",
+    "kind": "domaine",
+    "name": "Clos René",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/clos-rene,10495,403496.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403496-pomerol-rouge",
+        "name": "Clos René",
+        "colour": "rouge",
+        "appellation": "bx:bx-pomerol",
+        "source_url": "https://www.larvf.com/clos-rene,10495,403496.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403515",
+    "region": "bordeaux",
+    "kind": "domaine",
+    "name": "Clos Saint-Martin",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,clos-saint-martin,10502,403515.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403515-saint-emilion-grand-cru-rouge",
+        "name": "Clos Saint-Martin",
+        "colour": "rouge",
+        "appellation": "bx:bx-saint-emilion-grand-cru",
+        "source_url": "https://www.larvf.com/,clos-saint-martin,10502,403515.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-clos-saint-martin"
+  },
+  {
+    "id": "bordeaux-rvf-2006875",
+    "region": "bordeaux",
+    "kind": "domaine",
+    "name": "Domaine de L'Alliance",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,domaine-de-l-alliance,10506,2006875.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-2006875-sauternes-blanc",
+        "name": "Domaine de L'Alliance",
+        "colour": "blanc",
+        "appellation": "bx:bx-sauternes",
+        "source_url": "https://www.larvf.com/,domaine-de-l-alliance,10506,2006875.asp",
+        "source_type": "secondary",
+        "style": "sweet"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-401331",
+    "region": "bordeaux",
+    "kind": "domaine",
+    "name": "Domaine de la Solitude",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/domaine-de-la-solitude,10493,401331.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-401331-pessac-leognan-blanc",
+        "name": "Domaine de la Solitude",
+        "colour": "blanc",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/domaine-de-la-solitude,10493,401331.asp",
+        "source_type": "secondary"
+      },
+      {
+        "id": "bordeaux-rvf-401331-pessac-leognan-rouge",
+        "name": "Domaine de la Solitude",
+        "colour": "rouge",
+        "appellation": "bx:bx-pessac-leognan",
+        "source_url": "https://www.larvf.com/domaine-de-la-solitude,10493,401331.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403842",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Anthonic",
+    "village": "Moulis-En-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-anthonic,10490,403842.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.7668,
+      45.0643
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403842-moulis-rouge",
+        "name": "Château Anthonic",
+        "colour": "rouge",
+        "appellation": "bx:bx-moulis",
+        "source_url": "https://www.larvf.com/chateau-anthonic,10490,403842.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "Route du Maliney 33480 MOULIS-EN-MÉDOC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=82"
+  },
+  {
+    "id": "bordeaux-rvf-400056",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Beaumont",
+    "village": "Cussac-Fort-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-beaumont,10482,400056.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.743101,
+      45.108605
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400056-haut-medoc-rouge",
+        "name": "Château Beaumont",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-beaumont,10482,400056.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "33460 CUSSAC-FORT-MÉDOC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=53"
+  },
+  {
+    "id": "bordeaux-rvf-400061",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Belgrave",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-belgrave,10482,400061.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400061-haut-medoc-rouge",
+        "name": "Château Belgrave",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-belgrave,10482,400061.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-belgrave"
+  },
+  {
+    "id": "bordeaux-rvf-2010979",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Bellegrave",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-bellegrave,10488,2010979.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-2010979-medoc-rouge",
+        "name": "Château Bellegrave",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/,chateau-bellegrave,10488,2010979.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-401271",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Biston-Brillette",
+    "village": "Moulis-En-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-biston-brillette,10490,401271.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.766034,
+      45.054282
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-401271-moulis-rouge",
+        "name": "Château Biston-Brillette",
+        "colour": "rouge",
+        "appellation": "bx:bx-moulis",
+        "source_url": "https://www.larvf.com/chateau-biston-brillette,10490,401271.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "91 route de Tiquetorte 33480 MOULIS-EN-MÉDOC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=82"
+  },
+  {
+    "id": "bordeaux-rvf-403135",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Bournac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-bournac,10488,403135.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403135-medoc-rouge",
+        "name": "Château Bournac",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-bournac,10488,403135.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-406937",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Branas Grand Poujeaux",
+    "village": "Moulis-En-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-branas-grand-poujeaux,10490,406937.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.741926,
+      45.076538
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-406937-moulis-rouge",
+        "name": "Château Branas Grand Poujeaux",
+        "colour": "rouge",
+        "appellation": "bx:bx-moulis",
+        "source_url": "https://www.larvf.com/,chateau-branas-grand-poujeaux,10490,406937.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "23 chemin de la Raze 33480 MOULIS-EN-MÉDOC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=83"
+  },
+  {
+    "id": "bordeaux-rvf-407034",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Bégadan",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-begadan,10488,407034.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-407034-medoc-rouge",
+        "name": "Château Bégadan",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-begadan,10488,407034.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400092",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Cantemerle",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-cantemerle,10482,400092.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400092-haut-medoc-rouge",
+        "name": "Château Cantemerle",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-cantemerle,10482,400092.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-cantemerle"
+  },
+  {
+    "id": "bordeaux-rvf-400103",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Chasse-Spleen",
+    "village": "Moulis-En-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-chasse-spleen,10482,400103.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.7410983,
+      45.0754581
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400103-moulis-rouge",
+        "name": "Château Chasse-Spleen",
+        "colour": "rouge",
+        "appellation": "bx:bx-moulis",
+        "source_url": "https://www.larvf.com/,chateau-chasse-spleen,10482,400103.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "32 chemin de la Raze 33480 MOULIS-EN-MÉDOC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=83"
+  },
+  {
+    "id": "bordeaux-rvf-400106",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Cissac",
+    "village": "Cissac-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-cissac,10482,400106.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.82884,
+      45.225828
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400106-haut-medoc-rouge",
+        "name": "Château Cissac",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-cissac,10482,400106.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "33250 CISSAC-MÉDOC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=55"
+  },
+  {
+    "id": "bordeaux-rvf-400107",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Citran",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-citran,10482,400107.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400107-haut-medoc-rouge",
+        "name": "Château Citran",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-citran,10482,400107.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400108",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Clarke",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-clarke,10484,400108.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400108-listrac-medoc-rouge",
+        "name": "Château Clarke",
+        "colour": "rouge",
+        "appellation": "bx:bx-listrac-medoc",
+        "source_url": "https://www.larvf.com/,chateau-clarke,10484,400108.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400118",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Coufran",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-coufran,10482,400118.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400118-haut-medoc-rouge",
+        "name": "Château Coufran",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-coufran,10482,400118.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403448",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château d'Agassac",
+    "village": "Ludon-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-d-agassac,10482,403448.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.607531,
+      44.968555
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403448-haut-medoc-rouge",
+        "name": "Château d'Agassac",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-d-agassac,10482,403448.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "33290 LUDON-MÉDOC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=52"
+  },
+  {
+    "id": "bordeaux-rvf-2011142",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Dasvin-Bel-Air",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-dasvin-bel-air,10482,2011142.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-2011142-haut-medoc-rouge",
+        "name": "Château Dasvin-Bel-Air",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-dasvin-bel-air,10482,2011142.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-406422",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château de Bensse",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-de-bensse,10488,406422.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-406422-medoc-rouge",
+        "name": "Château de Bensse",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-de-bensse,10488,406422.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-406438",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château de Braude",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-de-braude,10482,406438.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-406438-haut-medoc-rouge",
+        "name": "Château de Braude",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-de-braude,10482,406438.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400085",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château de Camensac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-camensac,10482,400085.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400085-haut-medoc-rouge",
+        "name": "Château de Camensac",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-camensac,10482,400085.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-camensac"
+  },
+  {
+    "id": "bordeaux-rvf-401746",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château de Lamarque",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-de-lamarque,10482,401746.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-401746-haut-medoc-rouge",
+        "name": "Château de Lamarque",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-de-lamarque,10482,401746.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-4016531",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château de Malleret",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-de-malleret,10482,4016531.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-4016531-haut-medoc-rouge",
+        "name": "Château de Malleret",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-de-malleret,10482,4016531.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-408844",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Devise d'Ardilley",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-devise-d-ardilley,10482,408844.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-408844-haut-medoc-rouge",
+        "name": "Château Devise d'Ardilley",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-devise-d-ardilley,10482,408844.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-405232",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château du Taillan",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-du-taillan,10482,405232.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-405232-haut-medoc-rouge",
+        "name": "Château du Taillan",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-du-taillan,10482,405232.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-4018099",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Fleur La Mothe",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-fleur-la-mothe,10488,4018099.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-4018099-medoc-rouge",
+        "name": "Château Fleur La Mothe",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/,chateau-fleur-la-mothe,10488,4018099.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403446",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Fonréaud",
+    "village": "Listrac-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-fonreaud,10484,403446.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.797024,
+      45.058471
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403446-listrac-medoc-rouge",
+        "name": "Château Fonréaud",
+        "colour": "rouge",
+        "appellation": "bx:bx-listrac-medoc",
+        "source_url": "https://www.larvf.com/chateau-fonreaud,10484,403446.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "33480 LISTRAC-MÉDOC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=91"
+  },
+  {
+    "id": "bordeaux-rvf-400233",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Fourcas Hosten",
+    "village": "Listrac-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-fourcas-hosten,10484,400233.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.790003,
+      45.075915
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400233-listrac-medoc-rouge",
+        "name": "Château Fourcas Hosten",
+        "colour": "rouge",
+        "appellation": "bx:bx-listrac-medoc",
+        "source_url": "https://www.larvf.com/,chateau-fourcas-hosten,10484,400233.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "5 rue Odilon Redon F-33480 LISTRAC-MÉDOC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=92"
+  },
+  {
+    "id": "bordeaux-rvf-400234",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Fourcas-Dupré",
+    "village": "Listrac-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-fourcas-dupre,10484,400234.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.79653,
+      45.087502
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400234-listrac-medoc-rouge",
+        "name": "Château Fourcas-Dupré",
+        "colour": "rouge",
+        "appellation": "bx:bx-listrac-medoc",
+        "source_url": "https://www.larvf.com/,chateau-fourcas-dupre,10484,400234.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "33480 LISTRAC-MÉDOC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=91"
+  },
+  {
+    "id": "bordeaux-rvf-403127",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Grandis",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-grandis,10482,403127.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403127-haut-medoc-rouge",
+        "name": "Château Grandis",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-grandis,10482,403127.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400254",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Greysac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-greysac,10488,400254.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400254-medoc-rouge",
+        "name": "Château Greysac",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-greysac,10488,400254.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-405231",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Haut-Beyzac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-haut-beyzac,10482,405231.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-405231-haut-medoc-rouge",
+        "name": "Château Haut-Beyzac",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-haut-beyzac,10482,405231.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403824",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Haut-Madrac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-haut-madrac,10482,403824.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403824-haut-medoc-rouge",
+        "name": "Château Haut-Madrac",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-haut-madrac,10482,403824.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-406425",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Haut-Maurac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-haut-maurac,10488,406425.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-406425-medoc-rouge",
+        "name": "Château Haut-Maurac",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-haut-maurac,10488,406425.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-404417",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Branne",
+    "village": "Begadan",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-la-branne,10488,404417.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.932315,
+      45.377319
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-404417-medoc-rouge",
+        "name": "Château La Branne",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-la-branne,10488,404417.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "2 route de Peyrere – 33340 BEGADAN",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=37"
+  },
+  {
+    "id": "bordeaux-rvf-401315",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Cardonne",
+    "village": "Blaignan",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-la-cardonne,10488,401315.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.881621,
+      45.308896
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-401315-medoc-rouge",
+        "name": "Château La Cardonne",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-la-cardonne,10488,401315.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "Route de la Cardonne 33340 BLAIGNAN",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=37"
+  },
+  {
+    "id": "bordeaux-rvf-403132",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Chandellière",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-la-chandelliere,10488,403132.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403132-medoc-rouge",
+        "name": "Château La Chandellière",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-la-chandelliere,10488,403132.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-404411",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Fon du Berger",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-la-fon-du-berger,10482,404411.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-404411-haut-medoc-rouge",
+        "name": "Château La Fon du Berger",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-la-fon-du-berger,10482,404411.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400299",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Lagune",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-la-lagune,10482,400299.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400299-haut-medoc-rouge",
+        "name": "Château La Lagune",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-la-lagune,10482,400299.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-la-lagune"
+  },
+  {
+    "id": "bordeaux-rvf-400309",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Tour Carnet",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-la-tour-carnet,10482,400309.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400309-haut-medoc-rouge",
+        "name": "Château La Tour Carnet",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-la-tour-carnet,10482,400309.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "estate": "chateau:ch-chateau-la-tour-carnet"
+  },
+  {
+    "id": "bordeaux-rvf-400310",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château La Tour de By",
+    "village": "Begadan",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-la-tour-de-by,10488,400310.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.84981,
+      45.377292
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400310-medoc-rouge",
+        "name": "Château La Tour de By",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/,chateau-la-tour-de-by,10488,400310.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "5 rue de la Tour de By – 33340 BEGADAN",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=38"
+  },
+  {
+    "id": "bordeaux-rvf-407924",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Lalaudey",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-lalaudey,10490,407924.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-407924-moulis-rouge",
+        "name": "Château Lalaudey",
+        "colour": "rouge",
+        "appellation": "bx:bx-moulis",
+        "source_url": "https://www.larvf.com/chateau-lalaudey,10490,407924.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-4018118",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Lamothe-Bergeron",
+    "village": "Cussac-Fort-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-lamothe-bergeron,10482,4018118.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.7267,
+      45.1169
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-4018118-haut-medoc-rouge",
+        "name": "Château Lamothe-Bergeron",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-lamothe-bergeron,10482,4018118.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "49 chemin des Graves 33460 CUSSAC-FORT-MÉDOC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=62"
+  },
+  {
+    "id": "bordeaux-rvf-403820",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Le Bourdieu Vertheuil",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-le-bourdieu-vertheuil,10482,403820.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403820-haut-medoc-rouge",
+        "name": "Château Le Bourdieu Vertheuil",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-le-bourdieu-vertheuil,10482,403820.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400367",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Lestage-Simon",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-lestage-simon,10482,400367.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400367-haut-medoc-rouge",
+        "name": "Château Lestage-Simon",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-lestage-simon,10482,400367.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-407883",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Lestruelle",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-lestruelle,10488,407883.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-407883-medoc-rouge",
+        "name": "Château Lestruelle",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-lestruelle,10488,407883.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403846",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Liouner",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-liouner,10484,403846.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403846-listrac-medoc-rouge",
+        "name": "Château Liouner",
+        "colour": "rouge",
+        "appellation": "bx:bx-listrac-medoc",
+        "source_url": "https://www.larvf.com/chateau-liouner,10484,403846.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403813",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Lousteauneuf",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-lousteauneuf,10488,403813.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403813-medoc-rouge",
+        "name": "Château Lousteauneuf",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-lousteauneuf,10488,403813.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400384",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Maucaillou",
+    "village": "Moulis-En-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-maucaillou,10490,400384.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.74483,
+      45.08576
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400384-moulis-rouge",
+        "name": "Château Maucaillou",
+        "colour": "rouge",
+        "appellation": "bx:bx-moulis",
+        "source_url": "https://www.larvf.com/chateau-maucaillou,10490,400384.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "Quartier de la gare 33480 MOULIS-EN-MÉDOC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=85"
+  },
+  {
+    "id": "bordeaux-rvf-4016517",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Moulin de Blanchon",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-moulin-de-blanchon,10482,4016517.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-4016517-haut-medoc-rouge",
+        "name": "Château Moulin de Blanchon",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-moulin-de-blanchon,10482,4016517.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-2010947",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Moulin de Taffard",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-moulin-de-taffard,10488,2010947.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-2010947-medoc-rouge",
+        "name": "Château Moulin de Taffard",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/,chateau-moulin-de-taffard,10488,2010947.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403994",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Moutte Blanc",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-moutte-blanc,10482,403994.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403994-haut-medoc-rouge",
+        "name": "Cuvée Marguerite Dejean",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-moutte-blanc,10482,403994.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-408294",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Méric",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-meric,10488,408294.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-408294-medoc-rouge",
+        "name": "Château Méric",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-meric,10488,408294.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-405066",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Paloumey",
+    "village": "Ludon-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-paloumey,10482,405066.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.632926,
+      44.98504
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-405066-haut-medoc-rouge",
+        "name": "Château Paloumey",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-paloumey,10482,405066.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "50 rue du Pouge de Beau 33290 LUDON-MÉDOC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=65"
+  },
+  {
+    "id": "bordeaux-rvf-408799",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Pey de Pont",
+    "village": "Civrac-En-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-pey-de-pont,10488,408799.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.916253,
+      45.346373
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-408799-medoc-rouge",
+        "name": "Château Pey de Pont",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-pey-de-pont,10488,408799.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "Lieu-dit Trembleaux – 3-5 Route Port de Goulée 33340 CIVRAC-EN-MÉDOC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=42"
+  },
+  {
+    "id": "bordeaux-rvf-401387",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Peyrabon",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-peyrabon,10482,401387.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-401387-haut-medoc-rouge",
+        "name": "Château Peyrabon",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-peyrabon,10482,401387.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-408283",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Peyrat-Fourthon",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-peyrat-fourthon,10482,408283.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-408283-haut-medoc-rouge",
+        "name": "Château Peyrat-Fourthon",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-peyrat-fourthon,10482,408283.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-406788",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Pierre de Montignac",
+    "village": "Civrac-en-Médoc",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-pierre-de-montignac,10488,406788.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.9203582,
+      45.3357085
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-406788-medoc-rouge",
+        "name": "Château Pierre de Montignac",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-pierre-de-montignac,10488,406788.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "1 route de Montignac, 33340 Civrac-en-Médoc",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=42"
+  },
+  {
+    "id": "bordeaux-rvf-409192",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Pontoise-Cabarrus",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-pontoise-cabarrus,10482,409192.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-409192-haut-medoc-rouge",
+        "name": "Château Pontoise-Cabarrus",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-pontoise-cabarrus,10482,409192.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400423",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Potensac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-potensac,10488,400423.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400423-medoc-rouge",
+        "name": "Château Potensac",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/,chateau-potensac,10488,400423.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400425",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Poujeaux",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-poujeaux,10490,400425.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400425-moulis-rouge",
+        "name": "Château Poujeaux",
+        "colour": "rouge",
+        "appellation": "bx:bx-moulis",
+        "source_url": "https://www.larvf.com/,chateau-poujeaux,10490,400425.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-405229",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Preuillac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-preuillac,10488,405229.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-405229-medoc-rouge",
+        "name": "Château Preuillac",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-preuillac,10488,405229.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403122",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Puy Castéra",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-puy-castera,10482,403122.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403122-haut-medoc-rouge",
+        "name": "Château Puy Castéra",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-puy-castera,10482,403122.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-401755",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Ramafort",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-ramafort,10488,401755.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-401755-medoc-rouge",
+        "name": "Château Ramafort",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-ramafort,10488,401755.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-401750",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Ramage La Batisse",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-ramage-la-batisse,10482,401750.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-401750-haut-medoc-rouge",
+        "name": "Château Ramage La Batisse",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-ramage-la-batisse,10482,401750.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-405067",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Reysson",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-reysson,10488,405067.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-405067-haut-medoc-rouge",
+        "name": "Château Reysson",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/chateau-reysson,10488,405067.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-405832",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Saint-Hilaire",
+    "village": "Queyrac",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-saint-hilaire,10488,405832.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.971075,
+      45.3638088
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-405832-medoc-rouge",
+        "name": "Château Saint-Hilaire",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-saint-hilaire,10488,405832.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "13 rue de la Rivière – 33340 QUEYRAC",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=44"
+  },
+  {
+    "id": "bordeaux-rvf-400468",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Sociando-Mallet",
+    "village": "Saint-Seurin-de-Cadourne",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-sociando-mallet,10482,400468.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": [
+      -0.772763,
+      45.283406
+    ],
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400468-haut-medoc-rouge",
+        "name": "Château Sociando-Mallet",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-sociando-mallet,10482,400468.asp",
+        "source_type": "secondary"
+      }
+    ],
+    "address": "33180 Saint-Seurin-de-Cadourne",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.medoc-bordeaux.com/wp-content/uploads/2023/02/GDV_2023_web-definitif-.pdf#page=66"
+  },
+  {
+    "id": "bordeaux-rvf-401385",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Sénéjac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,chateau-senejac,10482,401385.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-401385-haut-medoc-rouge",
+        "name": "Château Sénéjac",
+        "colour": "rouge",
+        "appellation": "bx:bx-haut-medoc",
+        "source_url": "https://www.larvf.com/,chateau-senejac,10482,401385.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-408297",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Tour Castillon",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-tour-castillon,10488,408297.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-408297-medoc-rouge",
+        "name": "Château Tour Castillon",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-tour-castillon,10488,408297.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403136",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Tour Prignac",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-tour-prignac,10488,403136.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403136-medoc-rouge",
+        "name": "Château Tour Prignac",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-tour-prignac,10488,403136.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-401390",
+    "region": "bordeaux",
+    "kind": "chateau",
+    "name": "Château Vieux Robin",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/chateau-vieux-robin,10488,401390.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-401390-medoc-rouge",
+        "name": "Château Vieux Robin",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/chateau-vieux-robin,10488,401390.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-403968",
+    "region": "bordeaux",
+    "kind": "domaine",
+    "name": "Clos Manou",
+    "village": "",
+    "site": "",
+    "sources": [
+      "https://www.larvf.com/,clos-manou,10488,403968.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-403968-medoc-rouge",
+        "name": "Clos Manou",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.larvf.com/,clos-manou,10488,403968.asp",
+        "source_type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux-rvf-400446",
+    "region": "bordeaux",
+    "kind": "domaine",
+    "name": "Domaines Rollan de By - Jean Guyon",
+    "village": "",
+    "site": "https://www.domaines-rollandeby.com/vins/",
+    "sources": [
+      "https://www.larvf.com/,domaines-rollan-de-by-jean-guyon-haut-condissas,10488,400446.asp"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-11-12",
+    "lonlat": null,
+    "wines": [
+      {
+        "id": "bordeaux-rvf-400446-medoc-rouge",
+        "name": "Château Rollan de By",
+        "colour": "rouge",
+        "appellation": "bx:bx-medoc",
+        "source_url": "https://www.domaines-rollandeby.com/vins/",
+        "source_type": "official"
+      }
+    ]
   }
 ]

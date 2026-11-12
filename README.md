@@ -85,6 +85,8 @@ CHROME=… node web/scripts/bordeaux-ui.mjs http://127.0.0.1:8090 .tmp/shots  # 
 - `villages.json`(마을 26곳), `tour.json`(그랑 크뤼 38곳: 코트 드 뉘 24·몽라셰군 5·샤블리 7·코르통군 2), `history.json`(사건 8개), `etymology.json`(클리마 이름 유래 35곳) — 한국어 글 `text_ko`와 출처 `sources[]`. 출처는 BIVB(vins-bourgogne.fr)·climats-bourgogne.com(`official`)과 위키백과 등(`secondary`). 화면은 출처 종류에 따라 "공식 자료"·"2차 자료" 배지를 붙인다. 글이 없거나 출처가 없는 항목은 서버가 거부한다.
 - `producers.json`의 `address`·`lonlat` — 도멘 공식 사이트(없으면 SIRENE 등록 주소)의 셀러 주소를 BAN(adresse.data.gouv.fr, Licence Ouverte)으로 좌표 변환. `coord_src`가 `ban-street`면 번지가 없어 거리 단위 위치다. Google Maps·OSM은 쓰지 않았다.
 - 2026-10-18 수집 범위·보류 항목은 `docs/content-collection-2026-10-18.json`과 `docs/content-review-2026-10-18.json`에 기록했다. 신규 생산자는 셀러 좌표를 추측하지 않고 비워 두었으며, 보르도는 기존 샤토 위치에 연결한다. 모든 생산자의 전체 카탈로그를 확보한 것은 아니다.
+- 2026-11-12 로컬 기준: [RVF 공개 프로필을 대조해](docs/bordeaux-rvf-producers-2026-11-12.md) 보르도 주요 8개 산지와 Barsac에 생산자 126곳과 대표 와인 140종을 추가했다. 좌표가 확인된 곳만 기존 샤토 핀에 연결하거나 생산자 핀으로 표시한다.
+- 같은 날 [메독 권역의 Médoc·Haut-Médoc·Moulis·Listrac-Médoc](docs/medoc-rvf-producers-2026-11-12.md)에 RVF 중심으로 생산자 72곳과 대표 레드 와인 72종을 추가했다.
 - 만든 방법: 조사 결과를 `.data/scripts/make_content.py`·`make_chablis1er.py`로 한 번 변환했다. 이후에는 이 파일을 직접 고친다.
 
 ## 지도 이미지 내보내기 (로컬 구현)
