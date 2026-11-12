@@ -73,6 +73,13 @@ type Producer struct {
 	Wines              []Wine      `json:"wines"`
 }
 
+// WineClassification is a sourced classification for a specific vintage range.
+type WineClassification struct {
+	Label     string `json:"label"`
+	Vintages  string `json:"vintages"`
+	SourceURL string `json:"source_url"`
+}
+
 // Wine is a producer wine (cuvée), or an explicitly marked registry brand.
 type Wine struct {
 	GeographicalUnits []string `json:"geographical_units,omitempty"`
@@ -93,6 +100,8 @@ type Wine struct {
 	SourceURL  string   `json:"source_url,omitempty"`
 	SourceType string   `json:"source_type,omitempty"`
 	Note       string   `json:"note,omitempty"`
+
+	Classification *WineClassification `json:"classification,omitempty"`
 }
 
 // Place is a resolved place reference.
@@ -430,6 +439,9 @@ func (s *Server) buildWines(producers []Producer) (wines, error) {
 				return ws, fail("unknown style %q", w.Style)
 			case w.SourceURL == "" && len(p.Sources) == 0:
 				return ws, fail("no source")
+			}
+			if c := w.Classification; c != nil && (strings.TrimSpace(c.Label) == "" || strings.TrimSpace(c.Vintages) == "" || !strings.HasPrefix(c.SourceURL, "https://") || w.RecordKind != "" || w.Appellation == "") {
+				return ws, fail("classification requires a wine, appellation, label, vintage range and source")
 			}
 			wv := &v.Wines[j]
 			*wv = WineView{Wine: *w, Producer: p.ID, ProducerName: p.Name}

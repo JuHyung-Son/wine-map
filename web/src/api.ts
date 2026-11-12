@@ -124,6 +124,7 @@ export interface WineRef {
 
 /** A wine with its places resolved. */
 export interface WineView {
+  classification?: { label: string; vintages: string; source_url: string };
   geographical_units?: string[];
   wine_terms?: string[];
   record_kind?: "brand";

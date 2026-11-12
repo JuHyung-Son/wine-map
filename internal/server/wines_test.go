@@ -183,6 +183,20 @@ func TestWinesRejectBadContent(t *testing.T) {
 	}
 }
 
+func TestWineClassificationRequiresSource(t *testing.T) {
+	_, err := (&Server{}).buildWines([]Producer{{
+		ID: "p", Name: "Producer", Region: "bordeaux", Kind: "chateau",
+		Sources: []string{"https://example.test"},
+		Wines: []Wine{{
+			ID: "w", Name: "Wine", Colour: "rouge", Appellation: "bx:bx-medoc",
+			Classification: &WineClassification{Label: "Cru Bourgeois", Vintages: "2023–2027"},
+		}},
+	}})
+	if err == nil || !strings.Contains(err.Error(), "classification requires") {
+		t.Fatalf("expected rejection of unsourced classification, got %v", err)
+	}
+}
+
 func TestWineSourceProvenance(t *testing.T) {
 	s := openReal(t)
 	fixture := `[{"id":"p","name":"P","region":"burgundy","kind":"domaine","sources":["https://example.test"],"source_type":"secondary","wines":[{"id":"w","name":"Bonnes-Mares","colour":"rouge","appellation":"climat:bonnes-mares"},{"id":"official","name":"Official","colour":"rouge","source_type":"official"}]}]`

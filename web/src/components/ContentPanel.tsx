@@ -3,7 +3,7 @@ import {ORIGIN_CATALOG} from "../origins";
 import { ItemActions } from "./Library";
 import { nameAlias, text, translate, useLocale } from "../locale";
 import { Fragment, useEffect, useState } from "react";
-import { api, type ClimatDetail, type Entry, type Grade, type HistoryEvent, type Place, type PlaceWines, type Producer, type Source, type TourStop, type VillageCard, type WineDetail, type WineRef } from "../api";
+import { api, type ClimatDetail, type Entry, type Grade, type HistoryEvent, type Place, type PlaceWines, type Producer, type Source, type TourStop, type VillageCard, type WineDetail, type WineRef, type WineView } from "../api";
 import { gradeColor, gradeLabel } from "../grades";
 import { COLOUR_DOT, COLOUR_KO, fieldPlaces, KIND_KO, PRODUCER_COLOR, ROLE_KO, winePlaces, wineTags } from "../wines";
 import { Close, PanelShell } from "./ExtraPanel";
@@ -104,6 +104,13 @@ export function ClimatContent({ detail, onPickProducer, onPickWine }: { detail: 
 }
 
 const viaNote = (w: WineRef) => (w.via === "vineyard" ? "이 밭 포도 사용" : "");
+
+function ClassificationLink({ classification }: Pick<WineView, "classification">) {
+  if (!classification) return null;
+  return <a className="link" href={classification.source_url} target="_blank" rel="noopener noreferrer">
+    {classification.label} · {translate(`적용 빈티지: ${classification.vintages}`)}
+  </a>;
+}
 
 /** Wines in a list. lead="producer": producer first (a place's wines,
  * where the names repeat); lead="wine": the wine first (a producer's). */
@@ -354,7 +361,7 @@ export function ProducerPanel({
           </p>
         ) : p.lonlat ? (
           <p className="story">
-            {text(p.address)} <span className="muted">{translate(p.coord_src === "rvf-ban-housenumber" ? "· RVF에 공개된 생산자 주소를 BAN으로 확인한 위치입니다. 방문 가능 여부나 양조장 출입구를 보장하지 않습니다." : p.coord_src?.startsWith("ban") ? "· 공식 주소를 BAN으로 좌표 변환한 셀러 위치" : p.coord_src === "google-maps" ? "Google Maps에서 이름·주소를 대조한 생산자 대표 위치입니다. 소유자 GPS 실측점·밭·소유 경계가 아닙니다." : p.coord_src === "official-directory" ? "협회가 제공한 와이너리 대표 위치입니다. 실제 출입구·밭·소유 경계는 확인하지 않았습니다." : p.coord_src === "napa-county" ? "나파 카운티의 와이너리 등록 위치입니다. 방문 장소·밭·소유 경계를 보장하지 않습니다." : "생산자·와이너리 대표 위치입니다. 밭이나 소유 경계가 아닙니다.")}{text(p.coord_src === "ban-street" ? " (번지 없이 거리 단위라 오차가 큼)" : "")}</span>
+            {text(p.address)} <span className="muted">{translate(p.coord_src === "rvf-ban-housenumber" ? "· RVF에 공개된 생산자 주소를 BAN으로 확인한 위치입니다. 방문 가능 여부나 양조장 출입구를 보장하지 않습니다." : p.coord_src?.startsWith("ban") ? "· 공식 주소를 BAN으로 좌표 변환한 셀러 위치" : p.coord_src === "google-maps" ? "Google Maps에서 이름·주소를 대조한 생산자 대표 위치입니다. 소유자 GPS 실측점·밭·소유 경계가 아닙니다." : p.coord_src === "official-directory" ? "공식 자료로 확인한 생산자 대표 위치입니다. 실제 출입구·밭·소유 경계는 확인하지 않았습니다." : p.coord_src === "napa-county" ? "나파 카운티의 와이너리 등록 위치입니다. 방문 장소·밭·소유 경계를 보장하지 않습니다." : "생산자·와이너리 대표 위치입니다. 밭이나 소유 경계가 아닙니다.")}{text(p.coord_src === "ban-street" ? " (번지 없이 거리 단위라 오차가 큼)" : "")}</span>
             {p.coord_evidence && /^https?:\/\/\S+$/.test(p.coord_evidence) && <> <a href={p.coord_evidence} target="_blank" rel="noopener noreferrer">{translate("좌표 출처")}</a></>}
             {p.coord_src === "osm" && <> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a> · <a href="/api/producers" target="_blank" rel="noopener noreferrer">{translate("생산자 위치 데이터 내려받기")}</a></>}
           </p>
@@ -374,7 +381,8 @@ export function ProducerPanel({
                   <span className="dot" style={{ background: COLOUR_DOT[w.colour] }} title={translate(COLOUR_KO[w.colour])} />
                   {text(w.name)}
                 </button>
-                <span className="muted">{text((w.vineyards?.length ?? 0) > 1 ? (w.vineyards!.every(p => p.kind === "commune") ? "확인된 원산 마을" : "여러 밭") : at.length ? placeGrade(at[at.length - 1]) : "장소 연결 없음")}</span>
+                {w.classification ? <ClassificationLink classification={w.classification} /> :
+                  <span className="muted">{text((w.vineyards?.length ?? 0) > 1 ? (w.vineyards!.every(p => p.kind === "commune") ? "확인된 원산 마을" : "여러 밭") : at.length ? placeGrade(at[at.length - 1]) : "장소 연결 없음")}</span>}
               </li>
             );
           }))}
@@ -454,6 +462,7 @@ export function WinePanel({
             {text(wineTags(w))}
           </span>
           {text(w.monopole && <span className="muted">{translate("모노폴")}</span>)}
+          <ClassificationLink classification={w.classification} />
         </div>
         <Close onClose={shell.onClose} />
       </header>

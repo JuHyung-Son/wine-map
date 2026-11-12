@@ -6439,14 +6439,17 @@
     "name": "Petrus",
     "region": "bordeaux",
     "kind": "chateau",
-    "village": "",
+    "village": "Pomerol",
     "site": "",
     "sources": [
       "https://bordeauxreviews.com/chateau/petrus/"
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.1927543,
+      44.9307038
+    ],
     "wines": [
       {
         "id": "petrus-petrus",
@@ -6457,21 +6460,28 @@
         "appellation": "bx:bx-pomerol",
         "role": "grand_vin"
       }
-    ]
+    ],
+    "ko": "페트뤼스",
+    "address": "3 Route de Lussac, 33500 Pomerol",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.cirkwi.com/fr/point-interet/243414-petrus"
   },
   {
     "id": "chateau-la-conseillante",
     "name": "Château La Conseillante",
     "region": "bordeaux",
     "kind": "chateau",
-    "village": "Pomerol, on the boundary with Saint-Émilion",
+    "village": "Pomerol",
     "site": "",
     "sources": [
       "https://bordeauxreviews.com/chateau/la-conseillante/"
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.196174844,
+      44.924702336
+    ],
     "wines": [
       {
         "id": "chateau-la-conseillante-chateau-la-conseillante",
@@ -6490,7 +6500,11 @@
         "source_type": "secondary",
         "appellation": "bx:bx-pomerol"
       }
-    ]
+    ],
+    "ko": "라 콩세이앙트",
+    "address": "130 Rue de Catusseau, 33500 Pomerol",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=781967195"
   },
   {
     "id": "chateau-lafleur",
@@ -7606,7 +7620,8 @@
         "source_type": "secondary",
         "appellation": "bx:bx-pomerol"
       }
-    ]
+    ],
+    "ko": "클리네"
   },
   {
     "id": "chateau-la-fleur-petrus",
@@ -7664,21 +7679,25 @@
         "source_type": "secondary",
         "appellation": "bx:bx-pomerol"
       }
-    ]
+    ],
+    "ko": "트로타누아"
   },
   {
     "id": "chateau-l-evangile",
     "name": "Château L’Évangile",
     "region": "bordeaux",
     "kind": "chateau",
-    "village": "Pomerol, the southeastern plateau, between Petrus and Cheval Blanc",
+    "village": "Pomerol",
     "site": "",
     "sources": [
       "https://bordeauxreviews.com/chateau/l-evangile/"
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.192465613,
+      44.925660527
+    ],
     "wines": [
       {
         "id": "chateau-l-evangile-chateau-l-evangile",
@@ -7697,21 +7716,28 @@
         "source_type": "secondary",
         "appellation": "bx:bx-pomerol"
       }
-    ]
+    ],
+    "ko": "레방질",
+    "address": "2 Chemin de Maillet, 33500 Pomerol",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=781966957"
   },
   {
     "id": "chateau-le-pin",
     "name": "Château Le Pin",
     "region": "bordeaux",
     "kind": "chateau",
-    "village": "",
+    "village": "Pomerol",
     "site": "",
     "sources": [
       "https://bordeauxreviews.com/chateau/le-pin/"
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.206652868,
+      44.925217304
+    ],
     "wines": [
       {
         "id": "chateau-le-pin-chateau-le-pin",
@@ -7722,7 +7748,11 @@
         "appellation": "bx:bx-pomerol",
         "role": "grand_vin"
       }
-    ]
+    ],
+    "ko": "르 팽",
+    "address": "11 Rue de la Fontaine, 33500 Pomerol",
+    "coord_src": "official-directory",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=315668665"
   },
   {
     "id": "chateau-sigalas-rabaud",
@@ -244998,7 +245028,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-saint-estephe",
         "source_url": "https://www.larvf.com/,chateau-le-crock,10503,400348.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Exceptionnel",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -246272,7 +246307,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-beaumont,10482,400056.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ],
     "address": "33460 CUSSAC-FORT-MÉDOC",
@@ -246324,7 +246364,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/,chateau-bellegrave,10488,2010979.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -246351,7 +246396,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-moulis",
         "source_url": "https://www.larvf.com/chateau-biston-brillette,10490,401271.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ],
     "address": "91 route de Tiquetorte 33480 MOULIS-EN-MÉDOC",
@@ -246378,7 +246428,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-bournac,10488,403135.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -246432,7 +246487,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-begadan,10488,407034.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -246514,7 +246574,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-cissac,10482,400106.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ],
     "address": "33250 CISSAC-MÉDOC",
@@ -246643,7 +246708,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/,chateau-dasvin-bel-air,10482,2011142.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -246667,7 +246737,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-de-bensse,10488,406422.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -246691,7 +246766,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-de-braude,10482,406438.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -246764,7 +246844,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/,chateau-de-malleret,10482,4016531.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Exceptionnel",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -246788,7 +246873,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-devise-d-ardilley,10482,408844.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -246812,7 +246902,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-du-taillan,10482,405232.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Exceptionnel",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -246836,7 +246931,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/,chateau-fleur-la-mothe,10488,4018099.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -246950,7 +247050,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-grandis,10482,403127.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -246974,7 +247079,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-greysac,10488,400254.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -246998,7 +247108,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-haut-beyzac,10482,405231.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247022,7 +247137,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-haut-madrac,10482,403824.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247046,7 +247166,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-haut-maurac,10488,406425.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247073,7 +247198,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-la-branne,10488,404417.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ],
     "address": "2 route de Peyrere – 33340 BEGADAN",
@@ -247103,7 +247233,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-la-cardonne,10488,401315.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Exceptionnel",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ],
     "address": "Route de la Cardonne 33340 BLAIGNAN",
@@ -247130,7 +247265,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-la-chandelliere,10488,403132.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247154,7 +247294,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-la-fon-du-berger,10482,404411.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247258,7 +247403,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-moulis",
         "source_url": "https://www.larvf.com/chateau-lalaudey,10490,407924.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247285,7 +247435,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/,chateau-lamothe-bergeron,10482,4018118.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ],
     "address": "49 chemin des Graves 33460 CUSSAC-FORT-MÉDOC",
@@ -247312,7 +247467,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-le-bourdieu-vertheuil,10482,403820.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247336,7 +247496,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/,chateau-lestage-simon,10482,400367.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247360,7 +247525,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-lestruelle,10488,407883.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247384,7 +247554,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-listrac-medoc",
         "source_url": "https://www.larvf.com/chateau-liouner,10484,403846.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247408,7 +247583,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-lousteauneuf,10488,403813.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247462,7 +247642,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/,chateau-moulin-de-blanchon,10482,4016517.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247486,7 +247671,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/,chateau-moulin-de-taffard,10488,2010947.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247534,7 +247724,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-meric,10488,408294.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247561,7 +247756,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-paloumey,10482,405066.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Exceptionnel",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ],
     "address": "50 rue du Pouge de Beau 33290 LUDON-MÉDOC",
@@ -247591,7 +247791,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-pey-de-pont,10488,408799.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ],
     "address": "Lieu-dit Trembleaux – 3-5 Route Port de Goulée 33340 CIVRAC-EN-MÉDOC",
@@ -247618,7 +247823,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/,chateau-peyrabon,10482,401387.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247642,7 +247852,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-peyrat-fourthon,10482,408283.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247669,7 +247884,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-pierre-de-montignac,10488,406788.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ],
     "address": "1 route de Montignac, 33340 Civrac-en-Médoc",
@@ -247696,7 +247916,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-pontoise-cabarrus,10482,409192.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247768,7 +247993,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-preuillac,10488,405229.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247792,7 +248022,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-puy-castera,10482,403122.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247816,7 +248051,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-ramafort,10488,401755.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247840,7 +248080,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-ramage-la-batisse,10482,401750.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247864,7 +248109,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-haut-medoc",
         "source_url": "https://www.larvf.com/chateau-reysson,10488,405067.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Exceptionnel",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247891,7 +248141,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-saint-hilaire,10488,405832.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois Supérieur",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ],
     "address": "13 rue de la Rivière – 33340 QUEYRAC",
@@ -247972,7 +248227,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-tour-castillon,10488,408297.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -247996,7 +248256,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-tour-prignac,10488,403136.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
@@ -248020,7 +248285,12 @@
         "colour": "rouge",
         "appellation": "bx:bx-medoc",
         "source_url": "https://www.larvf.com/chateau-vieux-robin,10488,401390.asp",
-        "source_type": "secondary"
+        "source_type": "secondary",
+        "classification": {
+          "label": "Cru Bourgeois",
+          "vintages": "2023–2027",
+          "source_url": "https://www.crus-bourgeois.com/wp-content/uploads/2025/02/Liste-Classement-2025-Crus-Bourgeois-du-Medoc-web.pdf"
+        }
       }
     ]
   },
