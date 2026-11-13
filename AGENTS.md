@@ -113,6 +113,7 @@ CHROME=<chrome-headless-shell 경로> node web/scripts/<name>.mjs [base_url]
 - Instagram 게시는 사용자 승인 후 `scripts/instagram_publish.py`를 사용한다([절차](docs/instagram-publishing.md)). API 실패 시 브라우저로 임의 우회하지 않는다. `prepare`의 업로드 완료와 `publish`의 공개 게시 완료를 구분하고, 결과 불명 시 재게시하지 말고 `status`/`verify`로 확인한다.
 
 - 릴스 디자인은 흰색 글자와 금색 강조로 통일한다.
+- 지도 장면은 [제작 가이드의 실제 서비스 UI 규칙](docs/media/look-and-feel.md#실제-서비스-ui-사용-규칙)에 따라 WineGIS 본 화면의 지도 캔버스를 그대로 촬영한다. 촬영용으로 기본 지도 스타일을 바꾸지 않고, 3D는 실제 지형 위에서 카메라 각도로 보여준다.
 - 지도 중심 영상은 항상 전체 산지(예: 보르도 전체)를 먼저 보여주고, 그다음 이번 편의 지역이나 샤토로 확대한다. 첫 화면부터 특정 지역만 확대해 시작하지 않는다.
 - 마우스 커서·클릭 효과·프로그레스바 없이 구성한다.
 - 생산자별 소유 구획은 표시하지 않는다. 밭 전체 경계 강조와 생산자 관계 도식은 구분한다.
