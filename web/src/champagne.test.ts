@@ -106,3 +106,14 @@ it("resolves merged communes without inventing parcel coverage or Serval members
  expect(communeUnavailableLabel("unknown")).toBe("데이터 미제공");
  expect(communeDistrict("02715")).toBeUndefined();
 });
+
+import {designationSource,villages} from "./champagneGuide";
+it("uses approved historic designations only for independently matched communes",()=>{
+ expect(villages["51007"].designation).toBe("Grand Cru");
+ expect(villages["51225"].designation).toBe("Premier Cru");
+ expect(villages["51030"].designation).toBeUndefined(); // Aÿ-Champagne merged Grand and Premier Cru territories.
+ expect(villages["51158"]?.designation).toBeUndefined(); // Coligny is not all of Val-des-Marais.
+ expect(Object.values(villages).filter(v=>v.designation==="Grand Cru")).toHaveLength(14);
+ expect(Object.values(villages).filter(v=>v.designation==="Premier Cru")).toHaveLength(33);
+ expect(designationSource).toMatch(/^https:\/\/info\.agriculture\.gouv\.fr\//);
+});

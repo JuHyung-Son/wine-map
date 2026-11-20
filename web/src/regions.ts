@@ -7,6 +7,7 @@ import { BX_REGION_COLOR, BX_REGION_LEGEND, CHATEAU_CC, CHATEAU_LOW, CHATEAU_MID
 import type { FeatureKind } from "./map/MapView";
 import type { BBox } from "./tree";
 import { ORIGINS, type OriginDefinition } from "./origins";
+import franceBounds from "../../internal/ign/france_bounds.json";
 
 /**
  * Per-region settings. Each wine region grades differently (Burgundy grades
@@ -14,7 +15,20 @@ import { ORIGINS, type OriginDefinition } from "./origins";
  * the UI does differently by region is read from here instead of
  * `region === "..."` checks. A new region = a new entry (plus its data).
  */
-export type RegionId = "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma";
+const FRANCE_REGION_SPECS = [
+  ["alsace", "알자스", [7.47,48.48], "#e6b966"],
+  ["beaujolais", "보졸레", [4.57,46.07], "#e89589"],
+  ["loire", "루아르", [0.35,47.43], "#78c7b4"],
+  ["jura", "쥐라", [5.69,46.73], "#c6a2df"],
+  ["languedoc", "랑그도크", [3.16,43.43], "#eead75"],
+  ["roussillon", "루시용", [2.8,42.62], "#d982a4"],
+  ["provence", "프로방스", [6.05,43.45], "#dabb94"],
+  ["sud-ouest", "남서부", [0.48,43.83], "#99b8d4"],
+  ["savoie", "사부아", [6.03,45.76], "#96bf90"],
+  ["corse", "코르시카", [9.05,42.26], "#adaee7"],
+] as const;
+export type FranceRegionId = typeof FRANCE_REGION_SPECS[number][0];
+export type RegionId = "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
 
 /** A map overlay that needs region-specific data. */
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro";
@@ -34,6 +48,7 @@ const AVA_COLORS = {napa: "#c66b4d", sonoma: "#d78b4d", willamette: "#ae7957"};
 
 export interface RegionConfig {
   id: RegionId;
+  france?: { color: string; detailColor?: string };
   priorat?: PrioratIndex;
   boundary?: {url:string; color:string; attribution:string; approx?:boolean;maxzoom?:number};
   municipalBoundary?: {url:string; attribution:string; sourceUrl:string; note?:string; legend?:LegendRow};
@@ -62,7 +77,7 @@ export interface RegionConfig {
   /** overlays whose data exists for this region */
   overlays: RegionOverlay[];
   chips: RegionChip[];
-  appellationKind: "priorat" | "climat" | "bx" | "rh" | "ava" | "none";
+  appellationKind: "priorat" | "climat" | "bx" | "rh" | "fr" | "ava" | "none";
   basemapProvider?: "usgs";
   elevation?: {note?:string; tiles:string; bounds:BBox; attribution:string; encoding?:"mapbox" | "terrarium"; maxzoom?:number; tileSize?:number};
   appellationLabel?: "AVA" | "와인 마을" | "원산지 5단계";
@@ -113,6 +128,21 @@ const PIEMONTE_MGA: NonNullable<RegionConfig["geographicalBoundaries"]> = {
  id:"piemonte-mga",tiles:"/tiles/italy-geography/piemonte-mga/{z}/{x}/{y}.mvt",bounds:[7.82,44.48,8.17,44.8],url:"/data/piemonte-mga.geojson",attribution:'<a href="https://gis.oikosweb.com/consorziotutela/">Consorzio · OIKOS public GIS · reference MGA boundaries</a> · <a href="https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:7560d0b2-7ae9-421d-94f7-5fac2791f5b9">Regione Piemonte · BDTRE × DOCG context · CC BY 4.0</a>',
  legend:{name:"MGA",title:"MGA · 지리 구분",items:[["#60a6b4","MGA·코뮌 참고 경계"]],note:"MGA는 품질 등급이 아닙니다. Comune · DOCG는 법정 MGA가 아닌 참고면입니다."},
 };
+
+const FRANCE_REGIONS = Object.fromEntries(FRANCE_REGION_SPECS.map(([id, name, center, color]): [FranceRegionId, RegionConfig] => [
+  id, {
+    id, name, box: franceBounds.newRegions[id] as BBox, france: { color, ...(id === "alsace" ? { detailColor: "#887852" } : {}) },
+    overviewLabels: [{ id: "overview", name, center: [...center] }],
+    areaLabel: "AOC 참고 경계",
+    areaLegend: {
+      name: "AOC 참고 경계", title: "AOC 참고 경계", items: [[color, name], ...(id === "alsace" ? [["#f3cd7a", "그랑 크뤼 AOC"] as [string, string]] : [])],
+      note: "INAO 공개 참고 경계입니다. 실제 재배 구역이나 소유 경계가 아닙니다.",
+    },
+    legendLayers: ["france-fill", "france-outline"],
+    appellationKind: "fr", chips: ["appellations"], features: [], overlays: [],
+    terrain: { view3d: false, dem: false, analysis: false, profile: false },
+  },
+])) as Record<FranceRegionId, RegionConfig>;
 
 export const REGIONS: Record<RegionId, RegionConfig> = {
   barolo: {
@@ -246,6 +276,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     overlays: ["soil", "hydro", "lieuxdits", "domaines"], chips: ["appellations"], features: ["rh"],
     terrain: { view3d: true, dem: true, analysis: true, profile: true },
   },
+  ...FRANCE_REGIONS,
   napa: {
     avaColor: AVA_COLORS.napa,
     legendLayers: ["ava-fill", "ava-outline"],
@@ -277,7 +308,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   },
 };
 
-export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna];
+export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna];
 
 export const AVA_REGIONS = REGION_LIST.filter(r => r.appellationKind === "ava");
 

@@ -60,6 +60,27 @@ func addGeometry(g *entryGeom, rings []shp.Ring) {
 	g.records = append(g.records, rings)
 }
 
+func groupBurgundy(attrs []map[string]string, shapes [][]shp.Ring) ([]*aoc.Entry, []entryGeom, []int, error) {
+	entries, recEntry := aoc.Group(attrs)
+	geoms := make([]entryGeom, len(entries))
+	ladoix := map[[2]string][]shp.Ring{}
+	for i, rings := range shapes {
+		entry := recEntry[i]
+		if attrs[i]["app"] == "Ladoix" {
+			id, commune := entries[entry].ID, aoc.BurgundyCommuneCode(attrs[i])
+			key := [2]string{id, commune}
+			// The November INAO export mixes conflicting contours for the same
+			// Ladoix place and commune. Adding them would double-count land.
+			if prev, ok := ladoix[key]; ok && !slices.EqualFunc(prev, rings, slices.Equal[shp.Ring]) {
+				return nil, nil, nil, fmt.Errorf("ambiguous Ladoix geometries for %s in %s; verify INAO plans before replacing the verified Burgundy input", id, commune)
+			}
+			ladoix[key] = rings
+		}
+		addGeometry(&geoms[entry], rings)
+	}
+	return entries, geoms, recEntry, nil
+}
+
 // buildConfig holds the build command's inputs.
 type buildConfig struct {
 	inao, demDir, out string
@@ -78,11 +99,9 @@ func build(c buildConfig) error {
 	if err != nil {
 		return err
 	}
-	entries, recEntry := aoc.Group(attrs)
-	geoms := make([]entryGeom, len(entries))
-	for i, rings := range shapes {
-		g := &geoms[recEntry[i]]
-		addGeometry(g, rings)
+	entries, geoms, _, err := groupBurgundy(attrs, shapes)
+	if err != nil {
+		return err
 	}
 	log.Printf("inao: %d records -> %d entries (%s)", len(attrs), len(entries), time.Since(start).Round(time.Millisecond))
 	if entries, geoms, err = addChablisClimats(c.chablis, c.cadastre, entries, geoms); err != nil {

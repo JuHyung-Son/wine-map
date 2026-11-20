@@ -1,10 +1,28 @@
 package main
 
 import (
+	"strings"
 	"testing"
 	"winemap/internal/geo"
 	"winemap/internal/shp"
 )
+
+func TestGroupBurgundyRejectsAmbiguousLadoixGeometry(t *testing.T) {
+	attrs := []map[string]string{
+		{"app": "Ladoix", "denom": "Ladoix", "insee2011": "21368", "nomcom": "MAGNY-LES-VILLERS"},
+		{"app": "Ladoix", "denom": "Ladoix", "insee2011": "21606", "nomcom": "LADOIX-SERRIGNY"},
+		{"app": "Ladoix", "denom": "Ladoix ou Ladoix Côte de Beaune", "insee": "21606", "nomcom": "LADOIX-SERRIGNY"},
+	}
+	a := sq(0, 0, 100, 100)
+	b := sq(100, 0, 200, 100)
+	entries, geom, _, err := groupBurgundy(attrs, [][]shp.Ring{{a}, {b}, {b}})
+	if err != nil || len(entries) != 1 || len(entries[0].Communes) != 2 || geo.Area(geom[0].rings) != 20000 {
+		t.Fatalf("two communes and an identical alias must group without duplication: %v, %v", entries, err)
+	}
+	if _, _, _, err := groupBurgundy(attrs, [][]shp.Ring{{a}, {b}, {sq(100, 0, 180, 100)}}); err == nil || !strings.Contains(err.Error(), "ladoix in 21606") {
+		t.Fatalf("expected Ladoix ambiguity error, got %v", err)
+	}
+}
 
 func TestAddGeometryDeduplicatesLabellingVariants(t *testing.T) {
 	var g entryGeom

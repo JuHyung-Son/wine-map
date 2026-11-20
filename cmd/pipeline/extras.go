@@ -125,11 +125,9 @@ func loadBurgundy(c extrasConfig) (*burgundy, error) {
 	if err != nil {
 		return nil, err
 	}
-	entries, recEntry := aoc.Group(attrs)
-	geoms := make([]entryGeom, len(entries))
-	for i, rings := range shapes {
-		g := &geoms[recEntry[i]]
-		addGeometry(g, rings)
+	entries, geoms, recEntry, err := groupBurgundy(attrs, shapes)
+	if err != nil {
+		return nil, err
 	}
 	// same climats as climats.json, so lieux-dits and geology link to them
 	if entries, geoms, err = addChablisClimats(c.chablis, c.cadastre, entries, geoms); err != nil {
@@ -138,7 +136,7 @@ func loadBurgundy(c extrasConfig) (*burgundy, error) {
 	bg := &burgundy{entries: entries, geoms: geoms, grades: newRaster(), communes: map[string]string{}, bounds: geo.Empty()}
 	for i, a := range attrs {
 		if e := entries[recEntry[i]]; e.Grade >= aoc.Village {
-			bg.communes[a["insee"]] = communeName(a["nomcom"])
+			bg.communes[aoc.BurgundyCommuneCode(a)] = communeName(a["nomcom"])
 		}
 	}
 	// paint in drawing order so the top feature wins, as on the map
@@ -606,7 +604,16 @@ func linkLieuDit(g *ldGroup, rings []shp.Ring, bg *burgundy, climatName map[stri
 			ld.Name, ld.Climat = e.Climat, e.ID
 		}
 	}
-	ld.ID = "ld-" + g.insee + "-" + aoc.Slug(ld.Name)
+	idName := ld.Name
+	if g.insee == "89068" {
+		// The newly linked climats omit the cadastral article; keep saved
+		// links to the four existing lieu-dit IDs valid.
+		switch g.name {
+		case "LES BEUGNONS", "LES CHATAINS", "LES FORETS", "LES RONCIERES":
+			idName = g.name
+		}
+	}
+	ld.ID = "ld-" + g.insee + "-" + aoc.Slug(idName)
 	ld.Geology = topGeology(gcounts, total, geolRasterMem.legend)
 	return ld
 }

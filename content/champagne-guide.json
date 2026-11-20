@@ -153,7 +153,8 @@
       "ko": "앙보네",
       "summary_ko": "Paul Déthune의 소재지입니다. 공식 목록에는 Blanc de Noirs NV Grand Cru와 Rosé Grand Cru가 있습니다.",
       "summary_en": "Home to Paul Déthune, whose official range includes Blanc de Noirs NV Grand Cru and Rosé Grand Cru.",
-      "source": "https://www.champagne-dethune.fr/blanc-de-noirs-nv-grand-cru-fr/"
+      "source": "https://www.champagne-dethune.fr/blanc-de-noirs-nv-grand-cru-fr/",
+      "designation": "Grand Cru"
     },
     "51079": {
       "ko": "부지",
@@ -163,10 +164,12 @@
       "designation": "Grand Cru"
     },
     "51613": {
-      "ko": "베르즈네"
+      "ko": "베르즈네",
+      "designation": "Grand Cru"
     },
     "51614": {
-      "ko": "베르지"
+      "ko": "베르지",
+      "designation": "Grand Cru"
     },
     "51030": {
       "ko": "아이 샹파뉴",
@@ -175,10 +178,12 @@
       "source": "https://www.champagne-bollinger.com/en/the-collection/cote-enfants-champagne/"
     },
     "51287": {
-      "ko": "오빌레"
+      "ko": "오빌레",
+      "designation": "Premier Cru"
     },
     "51202": {
-      "ko": "퀴미에르"
+      "ko": "퀴미에르",
+      "designation": "Premier Cru"
     },
     "51153": {
       "ko": "슈이",
@@ -280,8 +285,112 @@
       "ko": "디지",
       "summary_ko": "Jacquesson의 Corne Bautray는 이 마을 남서향 상부 경사면의 샤르도네 뀌베입니다. 확인한 테크시트는 2014 수확분입니다.",
       "summary_en": "Jacquesson’s Corne Bautray is a Chardonnay cuvée from an upper southwest-facing slope here; the checked sheet concerns the 2014 harvest.",
-      "source": "https://champagnejacquesson.com/wp-content/uploads/2025/11/Avize-Champ-Cain-2014-FR.pdf"
+      "source": "https://champagnejacquesson.com/wp-content/uploads/2025/11/Avize-Champ-Cain-2014-FR.pdf",
+      "designation": "Premier Cru"
+    },
+    "51044": {
+      "designation": "Grand Cru"
+    },
+    "51338": {
+      "designation": "Grand Cru"
+    },
+    "51413": {
+      "designation": "Grand Cru"
+    },
+    "51450": {
+      "designation": "Grand Cru"
+    },
+    "51536": {
+      "designation": "Grand Cru"
+    },
+    "51576": {
+      "designation": "Grand Cru"
+    },
+    "51028": {
+      "designation": "Premier Cru"
+    },
+    "51049": {
+      "designation": "Premier Cru"
+    },
+    "51061": {
+      "designation": "Premier Cru"
+    },
+    "51112": {
+      "designation": "Premier Cru"
+    },
+    "51119": {
+      "designation": "Premier Cru"
+    },
+    "51152": {
+      "designation": "Premier Cru"
+    },
+    "51172": {
+      "designation": "Premier Cru"
+    },
+    "51177": {
+      "designation": "Premier Cru"
+    },
+    "51225": {
+      "designation": "Premier Cru"
+    },
+    "51239": {
+      "designation": "Premier Cru"
+    },
+    "51281": {
+      "designation": "Premier Cru"
+    },
+    "51310": {
+      "designation": "Premier Cru"
+    },
+    "51333": {
+      "designation": "Premier Cru"
+    },
+    "51365": {
+      "designation": "Premier Cru"
+    },
+    "51375": {
+      "designation": "Premier Cru"
+    },
+    "51392": {
+      "designation": "Premier Cru"
+    },
+    "51422": {
+      "designation": "Premier Cru"
+    },
+    "51431": {
+      "designation": "Premier Cru"
+    },
+    "51471": {
+      "designation": "Premier Cru"
+    },
+    "51532": {
+      "designation": "Premier Cru"
+    },
+    "51562": {
+      "designation": "Premier Cru"
+    },
+    "51580": {
+      "designation": "Premier Cru"
+    },
+    "51584": {
+      "designation": "Premier Cru"
+    },
+    "51622": {
+      "designation": "Premier Cru"
+    },
+    "51629": {
+      "designation": "Premier Cru"
+    },
+    "51631": {
+      "designation": "Premier Cru"
+    },
+    "51636": {
+      "designation": "Premier Cru"
+    },
+    "51657": {
+      "designation": "Premier Cru"
     }
   },
-  "classification_source": "https://www.champagne.fr/fr/foire-aux-questions-champagne"
+  "classification_source": "https://www.champagne.fr/fr/foire-aux-questions-champagne",
+  "designation_source": "https://info.agriculture.gouv.fr/boagri/document_administratif-677d59b2-d392-4220-9fa3-e65dbc723244/telechargement"
 }

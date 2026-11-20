@@ -95,6 +95,7 @@ type Server struct {
 	champagne *champagneData
 	ava       *avaData
 	priorat   *prioratData
+	france    franceData
 	ext       extras
 	content   content
 
@@ -169,6 +170,10 @@ func Open(dataDir, webDir string) (*Server, error) {
 	if err := s.loadExtras(dataDir); err != nil {
 		return nil, err
 	}
+	if err := s.loadFrance(dataDir); err != nil {
+		s.Close()
+		return nil, err
+	}
 	if err := s.loadUSVineyards(dataDir); err != nil {
 		return nil, err
 	}
@@ -220,6 +225,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/avas/geojson", s.handleAVAGeometry)
 	mux.HandleFunc("GET /api/rhone", s.handleRhone)
 	mux.HandleFunc("GET /api/rhone/{id}", s.handleRhoneDetail)
+	mux.HandleFunc("GET /api/france", s.handleFrance)
 	mux.HandleFunc("GET /api/producers", s.handleProducers)
 	mux.HandleFunc("GET /api/origins", func(w http.ResponseWriter, r *http.Request) {
 		if s.origins == nil {

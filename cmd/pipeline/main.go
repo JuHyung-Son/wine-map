@@ -31,11 +31,17 @@ func main() {
 	// is shared.
 	debug.SetMemoryLimit(2 << 30)
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: pipeline dem|build|extras|geography [flags]")
+		fmt.Fprintln(os.Stderr, "usage: pipeline dem|build|extras|geography|france [flags]")
 		os.Exit(2)
 	}
 	var err error
 	switch os.Args[1] {
+	case "france":
+		fs := flag.NewFlagSet("france", flag.ExitOnError)
+		input := fs.String("inao", "", "INAO shapefile base path (without the extension)")
+		output := fs.String("out", "", "output directory for the French region preview")
+		_ = fs.Parse(os.Args[2:])
+		err = buildFrance(*input, *output)
 	case "geography":
 		fs := flag.NewFlagSet("geography", flag.ExitOnError)
 		input := fs.String("src", "", "source geographical GeoJSON")

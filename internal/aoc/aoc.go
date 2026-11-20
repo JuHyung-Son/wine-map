@@ -103,14 +103,28 @@ var regionalApps = map[string]bool{
 // Departments are the INSEE prefixes of Burgundy's wine departments.
 var Departments = []string{"21", "71", "89"}
 
+// BurgundyCommuneCode recovers the two unchanged Ladoix codes omitted from the
+// INAO 2026-11-09 export. Do not apply the historical code to other communes.
+func BurgundyCommuneCode(a map[string]string) string {
+	code := a["insee"]
+	if code == "" && a["app"] == "Ladoix" {
+		switch a["insee2011"] {
+		case "21368", "21606":
+			return a["insee2011"]
+		}
+	}
+	return code
+}
+
 // Keep reports whether an INAO record belongs to the Burgundy map.
 func Keep(a map[string]string) bool {
 	if a["type_prod"] != "Vins" {
 		return false
 	}
 	ok := false
+	code := BurgundyCommuneCode(a)
 	for _, d := range Departments {
-		if strings.HasPrefix(a["insee"], d) {
+		if strings.HasPrefix(code, d) {
 			ok = true
 		}
 	}

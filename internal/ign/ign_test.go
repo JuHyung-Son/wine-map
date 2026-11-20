@@ -3,6 +3,7 @@ package ign
 import (
 	"compress/gzip"
 	"io"
+	"math"
 	"net/http"
 	"net/http/httptest"
 	"sync"
@@ -277,6 +278,30 @@ func TestInBounds(t *testing.T) {
 	for _, c := range cases {
 		if got := inBounds(c.z, c.x, c.y); got != c.want {
 			t.Errorf("inBounds(%d,%d,%d) = %v", c.z, c.x, c.y, got)
+		}
+	}
+}
+
+func TestFrenchRegionalTileCoverage(t *testing.T) {
+	const z, n = 16, 1 << 16
+	tile := func(lon, lat float64) (x, y int) {
+		return int((lon + 180) / 360 * n), int((1 - math.Asinh(math.Tan(lat*math.Pi/180))/math.Pi) / 2 * n)
+	}
+	for region, b := range coverage.NewRegions {
+		x, y := tile((b[0]+b[2])/2, (b[1]+b[3])/2)
+		if !inBounds(z, x, y) {
+			t.Errorf("%s: high zoom is not relayed", region)
+		}
+	}
+	for _, place := range []struct {
+		name     string
+		lon, lat float64
+	}{
+		{"Paris", 2.35, 48.85}, {"Turin", 7.69, 45.07}, {"open Mediterranean", 7.7, 42.4},
+	} {
+		x, y := tile(place.lon, place.lat)
+		if inBounds(z, x, y) {
+			t.Errorf("%s: expanded relay outside accepted regions", place.name)
 		}
 	}
 }

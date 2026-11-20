@@ -102,7 +102,7 @@ func TestContentLabelAndSearch(t *testing.T) {
 // The Chablis premier cru climats added from the cahier des charges.
 func TestChablisPremierCru(t *testing.T) {
 	s := openReal(t)
-	for _, id := range []string{"chablis-premier-cru-montee-de-tonnerre", "chablis-premier-cru-vaillons", "chablis-premier-cru-montmains"} {
+	for _, id := range []string{"chablis-premier-cru-montee-de-tonnerre", "chablis-premier-cru-vaillons", "chablis-premier-cru-montmains", "chablis-premier-cru-butteaux"} {
 		e, ok := s.byID[id]
 		if !ok {
 			t.Errorf("%s missing", id)
@@ -116,6 +116,19 @@ func TestChablisPremierCru(t *testing.T) {
 	r := s.ParseLabel("Chablis 1er Cru Butteaux")
 	if r.Match == nil || r.Match.ID != "chablis-premier-cru-butteaux" {
 		t.Errorf("butteaux: %+v", r.Match)
+	}
+	var results struct {
+		Results []Result `json:"results"`
+	}
+	if err := json.Unmarshal(body(t, get(t, s.Handler(), "/api/search?q=Butteaux", true)), &results); err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, result := range results.Results {
+		found = found || result.ID == "chablis-premier-cru-butteaux" && result.Type == ""
+	}
+	if !found {
+		t.Errorf("butteaux missing as a distinct climat search result: %+v", results.Results)
 	}
 	if r := s.ParseLabel("Chablis Premier Cru Montée de Tonnerre"); r.Match == nil || !strings.HasSuffix(r.Match.ID, "montee-de-tonnerre") {
 		t.Errorf("montée de tonnerre: %+v", r.Match)

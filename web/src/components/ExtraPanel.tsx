@@ -11,6 +11,12 @@ const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 const LIEUDIT_COLOR = "#8a6d3b";
 const BORDEAUX_COLOR = "#5b2a86";
+const BX_RULES: Record<string, { source: string; summary: string }> = {
+  "bx-pessac-leognan": {
+    source: "https://info.agriculture.gouv.fr/boagri/document_administratif-e28efa61-5405-45cc-a24d-28f73e6589f6/telechargement",
+    summary: "2026년 11월 승인 규정은 별도 협약에 따라 백포도 Floréal·Sauvignac·Souvignier gris, 적포도 Arinarnoa·Castets의 사용을 허용합니다. 개별 와인에 이 품종이 들어갔다는 뜻은 아닙니다.",
+  },
+};
 
 /** Share bar with a caption line per segment. */
 export function ShareBar({ parts, rest }: { parts: { label: ReactNode; color: string; share: number; key: string }[]; rest?: string }) {
@@ -268,6 +274,8 @@ export function BxPanel({ e, bx, onPick, onZoom, wines, ...shell }: Common & { e
   const alias = nameAlias(e.name, e.ko);
   const chs = bx.chateaux.filter((c) => c.aoc === e.id);
   const parent = e.parent ? bx.entries.find((x) => x.id === e.parent) : undefined;
+  const rules = BX_RULES[e.id];
+  const source = rules?.source ?? e.source_url;
   return (
     <PanelShell label={translate("보르도 AOC 정보")} {...shell}>
       <header className="place-head">
@@ -305,7 +313,13 @@ export function BxPanel({ e, bx, onPick, onZoom, wines, ...shell }: Common & { e
           ))}
         </dl>
       </section>
-      {e.source_url && <section className="place-sec"><h3>{translate("출처")}</h3><a href={e.source_url} target="_blank" rel="noopener noreferrer">INAO</a></section>}
+      {source && (
+        <section className="place-sec">
+          <h3>{translate("출처")}</h3>
+          {rules && <p>{translate(rules.summary)}</p>}
+          <a href={source} target="_blank" rel="noopener noreferrer">{rules ? translate("공식 자료") : "INAO"}</a>
+        </section>
+      )}
       {text(chs.length > 0 && (
         <section className="place-sec">
           <h3>{translate("등급 샤토 ")}{text(chs.length)}</h3>

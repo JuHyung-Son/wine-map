@@ -43,7 +43,7 @@ export function ItemActions({ kind, id, name }: LibraryItem) {
     {ctx.storageError && <p role="status">{translate("브라우저에 저장하지 못했습니다. 현재 화면에서만 유지됩니다.")}</p>}
   </div>;
 }
-const labels = { vineyard:"포도밭 구역", priorat:"프리오랏 지역", ava: "AVA", climat: "밭·산지", lieudit: "밭", bx: "산지", chateau: "샤토", producer: "생산자", wine: "와인" };
+const labels = { vineyard:"포도밭 구역", priorat:"프리오랏 지역", ava: "AVA", climat: "밭·산지", lieudit: "밭", bx: "산지", fr: "산지", chateau: "샤토", producer: "생산자", wine: "와인" };
 export function LibrarySection({ onOpen, scenes, tab, onTab, onFilm, onSceneOpen }: { onOpen: (item: LibraryItem) => void; scenes: ScenesState; onFilm: (id:string) => void; onSceneOpen:(scene:Scene)=>void; tab: "saved" | "recent" | "scenes"; onTab: (tab: "saved" | "recent" | "scenes") => void }) {
   useLocale();
   const ctx = useContext(LibraryContext)!;

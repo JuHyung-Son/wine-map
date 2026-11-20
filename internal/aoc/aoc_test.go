@@ -61,6 +61,26 @@ func TestKeep(t *testing.T) {
 	}
 }
 
+func TestKeepLadoixWithoutCurrentCommuneCode(t *testing.T) {
+	for _, c := range []struct {
+		app, current, historical, want string
+		keep                           bool
+	}{
+		{"Ladoix", "", "21368", "21368", true},
+		{"Ladoix", "", "21606", "21606", true},
+		{"Ladoix", "", "21295", "", false},
+		{"Ladoix", "69001", "21606", "69001", false},
+		{"Ladoix", "", "", "", false},
+		{"Chambertin", "", "21606", "", false},
+	} {
+		row := rec(c.app, c.app)
+		row["insee"], row["insee2011"] = c.current, c.historical
+		if got := BurgundyCommuneCode(row); got != c.want || Keep(row) != c.keep {
+			t.Errorf("%s (%q, %q): code %q, keep %v; want %q, %v", c.app, c.current, c.historical, got, Keep(row), c.want, c.keep)
+		}
+	}
+}
+
 func TestGroupMergesCommunes(t *testing.T) {
 	a := rec("Charlemagne", "")
 	b := rec("Charlemagne", "")

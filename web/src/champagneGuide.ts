@@ -8,9 +8,10 @@ const districtColors: Record<string, string> = {
  bar: "#d77daa", sezanne: "#9375cf", vitryat: "#e38d83", montgueux: "#7baabd",
 };
 export const districts = guide.districts.map(d => ({...d, color: districtColors[d.id]}));
-export interface VillageGuide {ko:string;summary_ko?:string;summary_en?:string;source?:string;designation?:string}
+export interface VillageGuide {ko?:string;summary_ko?:string;summary_en?:string;source?:string;designation?:string}
 export const villages: Record<string,VillageGuide> = guide.villages;
 export const classificationSource = guide.classification_source;
+export const designationSource = guide.designation_source;
 export function placeName(name:string) {
  return name.toLocaleLowerCase("fr").replace(/(^|[\s-])\p{L}/gu, s=>s.toLocaleUpperCase("fr")).replace(/\bD'/g,"d’");
 }

@@ -26,6 +26,28 @@ func loadExtra(t *testing.T, name string, v interface{}) {
 	}
 }
 
+func TestChablisLieuDitStableIDs(t *testing.T) {
+	var f struct{ Entries []LieuDit }
+	loadExtra(t, "lieuxdits.json", &f)
+	want := map[string]string{
+		"ld-89068-les-beugnons":  "chablis-premier-cru-beugnons",
+		"ld-89068-les-chatains":  "chablis-premier-cru-chatains",
+		"ld-89068-les-forets":    "chablis-premier-cru-forets",
+		"ld-89068-les-roncieres": "chablis-premier-cru-roncieres",
+	}
+	for _, ld := range f.Entries {
+		if climat, ok := want[ld.ID]; ok {
+			if ld.Climat != climat {
+				t.Errorf("%s: climat = %q, want %q", ld.ID, ld.Climat, climat)
+			}
+			delete(want, ld.ID)
+		}
+	}
+	if len(want) > 0 {
+		t.Fatalf("old cadastral IDs missing: %v", want)
+	}
+}
+
 func TestLieuxDits(t *testing.T) {
 	var f struct{ Entries []LieuDit }
 	loadExtra(t, "lieuxdits.json", &f)

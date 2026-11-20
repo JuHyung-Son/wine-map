@@ -1,0 +1,479 @@
+[
+  {
+    "id": "languedoc",
+    "name": {
+      "ko": "랑그도크",
+      "en": "Languedoc",
+      "ja": "ラングドック"
+    },
+    "source_url": "https://languedoc-wines.com/",
+    "entries": [
+      {
+        "id": "languedoc-aoc",
+        "name": "Languedoc",
+        "kind": "appellation",
+        "inao_ids": [
+          "1309"
+        ],
+        "inao_denom": "Languedoc",
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-ec0fa131-4766-401d-9f09-aa0f942d6504",
+        "note": {
+          "ko": "광역 명칭의 공통 공개 경계입니다. 색상별 생산 자격을 표시하는 지도가 아닙니다.",
+          "en": "Public reference boundary for the regional appellation. This is not a map of eligibility by wine colour.",
+          "ja": "広域呼称の公開参考境界です。ワインの色別の生産資格を示す地図ではありません。"
+        }
+      },
+      {
+        "id": "pic-saint-loup",
+        "name": "Pic Saint-Loup",
+        "kind": "appellation",
+        "inao_ids": [
+          "2013"
+        ],
+        "source_url": "https://languedoc-wines.com/appellations/pic-saint-loup/"
+      },
+      {
+        "id": "terrasses-du-larzac",
+        "name": "Terrasses du Larzac",
+        "kind": "appellation",
+        "inao_ids": [
+          "2534"
+        ],
+        "source_url": "https://languedoc-wines.com/appellations/terrasses-du-larzac/"
+      },
+      {
+        "id": "montpeyroux",
+        "name": "Montpeyroux",
+        "kind": "appellation",
+        "inao_ids": [
+          "2951"
+        ],
+        "source_url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000054683406",
+        "note": {
+          "ko": "2026년 프랑스에서 독립 명칭으로 승인돼 잠정 국내 보호를 받습니다. 별도 EU 등록 완료는 확인되지 않았습니다.",
+          "en": "Recognised in France in 2026 with transitional national protection. Separate EU registration has not been verified.",
+          "ja": "2026年にフランスで独立した呼称として承認され、暫定的な国内保護の対象です。EUでの個別登録完了は未確認です。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "roussillon",
+    "name": {
+      "ko": "루시용",
+      "en": "Roussillon",
+      "ja": "ルーション"
+    },
+    "source_url": "https://www.roussillon.wine/vins-et-terroirs/nos-aoc-et-igp/",
+    "entries": [
+      {
+        "id": "cotes-du-roussillon",
+        "name": "Côtes du Roussillon",
+        "kind": "appellation",
+        "inao_ids": [
+          "1323"
+        ],
+        "source_url": "https://www.roussillon.wine/vins-et-terroirs/nos-aoc-et-igp/"
+      },
+      {
+        "id": "cotes-du-roussillon-villages",
+        "name": "Côtes du Roussillon Villages",
+        "kind": "appellation",
+        "inao_ids": [
+          "1324"
+        ],
+        "source_url": "https://www.roussillon.wine/vins-et-terroirs/nos-aoc-et-igp/"
+      },
+      {
+        "id": "collioure",
+        "name": "Collioure",
+        "kind": "appellation",
+        "inao_ids": [
+          "1306"
+        ],
+        "source_url": "https://www.roussillon.wine/vins-et-terroirs/nos-aoc-et-igp/"
+      },
+      {
+        "id": "banyuls",
+        "name": "Banyuls",
+        "kind": "appellation",
+        "inao_ids": [
+          "1392"
+        ],
+        "source_url": "https://www.roussillon.wine/vins-et-terroirs/nos-aoc-et-igp/"
+      },
+      {
+        "id": "banyuls-grand-cru",
+        "name": "Banyuls Grand Cru",
+        "kind": "appellation",
+        "inao_ids": [
+          "1393"
+        ],
+        "source_url": "https://www.roussillon.wine/vins-et-terroirs/nos-aoc-et-igp/",
+        "note": {
+          "ko": "Banyuls와 별도 명칭인 주정 강화 와인입니다. 이 경계는 개별 밭의 등급이나 소유권을 뜻하지 않습니다.",
+          "en": "A fortified wine appellation distinct from Banyuls. Its boundary does not grade or identify ownership of individual vineyards.",
+          "ja": "Banyulsとは別の酒精強化ワインの呼称です。この境界は個々の畑の等級や所有権を示しません。"
+        }
+      },
+      {
+        "id": "maury",
+        "name": "Maury",
+        "kind": "appellation",
+        "inao_ids": [
+          "1396"
+        ],
+        "source_url": "https://www.inao.gouv.fr/en/node/2589",
+        "note": {
+          "ko": "같은 원산지 명칭에 드라이 레드인 Maury Sec과 주정 강화 와인인 Maury Doux가 있습니다.",
+          "en": "The appellation includes dry red Maury Sec and fortified sweet Maury Doux.",
+          "ja": "同じ原産地呼称に、辛口赤のMaury Secと酒精強化甘口のMaury Douxがあります。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "provence",
+    "name": {
+      "ko": "프로방스",
+      "en": "Provence",
+      "ja": "プロヴァンス"
+    },
+    "source_url": "https://www.vinsdeprovence.com/les-appellations/carte-des-appellations",
+    "entries": [
+      {
+        "id": "cotes-de-provence",
+        "name": "Côtes de Provence",
+        "kind": "appellation",
+        "inao_ids": [
+          "1382"
+        ],
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-87705d16-5cc6-4a06-b9a6-0d72813a3371/telechargement"
+      },
+      {
+        "id": "coteaux-daix-en-provence",
+        "name": "Coteaux d’Aix-en-Provence",
+        "kind": "appellation",
+        "inao_ids": [
+          "1380"
+        ],
+        "source_url": "https://www.vinsdeprovence.com/les-appellations/carte-des-appellations"
+      },
+      {
+        "id": "coteaux-varois-en-provence",
+        "name": "Coteaux Varois en Provence",
+        "kind": "appellation",
+        "inao_ids": [
+          "1707"
+        ],
+        "source_url": "https://www.vinsdeprovence.com/les-appellations/carte-des-appellations"
+      },
+      {
+        "id": "bandol",
+        "name": "Bandol",
+        "kind": "appellation",
+        "inao_ids": [
+          "1377"
+        ],
+        "source_url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000054683427"
+      },
+      {
+        "id": "cassis",
+        "name": "Cassis",
+        "kind": "appellation",
+        "inao_ids": [],
+        "source_url": "https://eur-lex.europa.eu/eli/C/2026/2476/oj",
+        "note": {
+          "ko": "공개 INAO 벡터에 필지 경계가 없어 지도에 면으로 표시하지 않습니다.",
+          "en": "The public INAO vector release does not include a parcel boundary for this name.",
+          "ja": "公開INAOベクターデータに区画境界がないため、地図上に面を表示しません。"
+        }
+      },
+      {
+        "id": "cotes-de-provence-cru-sainte-victoire",
+        "name": "Côtes de Provence Cru Sainte-Victoire",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1702"
+        ],
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-87705d16-5cc6-4a06-b9a6-0d72813a3371/telechargement"
+      },
+      {
+        "id": "cotes-de-provence-la-londe",
+        "name": "Côtes de Provence La Londe",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1839"
+        ],
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-87705d16-5cc6-4a06-b9a6-0d72813a3371/telechargement"
+      },
+      {
+        "id": "cotes-de-provence-frejus",
+        "name": "Côtes de Provence Fréjus",
+        "kind": "geographical-denomination",
+        "inao_ids": [],
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-87705d16-5cc6-4a06-b9a6-0d72813a3371/telechargement",
+        "note": {
+          "ko": "공개 INAO 벡터에 필지 경계가 없어 지도에 면으로 표시하지 않습니다.",
+          "en": "The public INAO vector release does not include a parcel boundary for this name.",
+          "ja": "公開INAOベクターデータに区画境界がないため、地図上に面を表示しません。"
+        }
+      },
+      {
+        "id": "cotes-de-provence-pierrefeu",
+        "name": "Côtes de Provence Pierrefeu",
+        "kind": "geographical-denomination",
+        "inao_ids": [],
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-87705d16-5cc6-4a06-b9a6-0d72813a3371/telechargement",
+        "note": {
+          "ko": "공개 INAO 벡터에 필지 경계가 없어 지도에 면으로 표시하지 않습니다.",
+          "en": "The public INAO vector release does not include a parcel boundary for this name.",
+          "ja": "公開INAOベクターデータに区画境界がないため、地図上に面を表示しません。"
+        }
+      },
+      {
+        "id": "cotes-de-provence-notre-dame-des-anges",
+        "name": "Côtes de Provence Notre-Dame des Anges",
+        "kind": "geographical-denomination",
+        "inao_ids": [],
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-87705d16-5cc6-4a06-b9a6-0d72813a3371/telechargement",
+        "note": {
+          "ko": "공개 INAO 벡터에 필지 경계가 없어 지도에 면으로 표시하지 않습니다.",
+          "en": "The public INAO vector release does not include a parcel boundary for this name.",
+          "ja": "公開INAOベクターデータに区画境界がないため、地図上に面を表示しません。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sud-ouest",
+    "name": {
+      "ko": "남서부",
+      "en": "South West France",
+      "ja": "シュド・ウエスト"
+    },
+    "source_url": "https://www.vignobles-sudouest.fr/carte-interactive/",
+    "entries": [
+      {
+        "id": "cahors",
+        "name": "Cahors",
+        "kind": "appellation",
+        "inao_ids": [
+          "77"
+        ],
+        "source_url": "https://www.vignobles-sudouest.fr/carte-interactive/"
+      },
+      {
+        "id": "madiran",
+        "name": "Madiran",
+        "kind": "appellation",
+        "inao_ids": [
+          "107"
+        ],
+        "source_url": "https://www.vignobles-sudouest.fr/carte-interactive/"
+      },
+      {
+        "id": "pacherenc-du-vic-bilh",
+        "name": "Pacherenc du Vic-Bilh",
+        "kind": "appellation",
+        "inao_ids": [
+          "108"
+        ],
+        "source_url": "https://www.inao.gouv.fr/node/9138"
+      },
+      {
+        "id": "jurancon",
+        "name": "Jurançon",
+        "kind": "appellation",
+        "inao_ids": [
+          "101"
+        ],
+        "source_url": "https://www.vignobles-sudouest.fr/carte-interactive/"
+      }
+    ]
+  },
+  {
+    "id": "savoie",
+    "name": {
+      "ko": "사부아",
+      "en": "Savoie",
+      "ja": "サヴォワ"
+    },
+    "source_url": "https://vindesavoie.fr/en/geographical-designations",
+    "entries": [
+      {
+        "id": "vin-de-savoie",
+        "name": "Vin de Savoie ou Savoie",
+        "kind": "appellation",
+        "inao_ids": [
+          "1204"
+        ],
+        "source_url": "https://vindesavoie.fr/en/geographical-designations"
+      },
+      {
+        "id": "roussette-de-savoie",
+        "name": "Roussette de Savoie",
+        "kind": "appellation",
+        "inao_ids": [
+          "1199"
+        ],
+        "source_url": "https://www.inao.gouv.fr/produit/roussette-de-savoie-monthoux-16757"
+      },
+      {
+        "id": "seyssel",
+        "name": "Seyssel",
+        "kind": "appellation",
+        "inao_ids": [
+          "1197"
+        ],
+        "source_url": "https://www.inao.gouv.fr/produit/seyssel-13180"
+      },
+      {
+        "id": "vin-de-savoie-apremont",
+        "name": "Vin de Savoie Apremont",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1206"
+        ],
+        "source_url": "https://vindesavoie.fr/en/geographical-designations"
+      },
+      {
+        "id": "vin-de-savoie-chignin-bergeron",
+        "name": "Vin de Savoie Chignin-Bergeron",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1212"
+        ],
+        "source_url": "https://inao.gouv.fr/produit/vin-de-savoie-chignin-bergeron-17469"
+      },
+      {
+        "id": "roussette-de-savoie-frangy",
+        "name": "Roussette de Savoie Frangy",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1200"
+        ],
+        "source_url": "https://www.inao.gouv.fr/produit/roussette-de-savoie-monthoux-16757"
+      },
+      {
+        "id": "roussette-de-savoie-marestel",
+        "name": "Roussette de Savoie Marestel",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1201"
+        ],
+        "source_url": "https://www.inao.gouv.fr/produit/roussette-de-savoie-monthoux-16757"
+      },
+      {
+        "id": "roussette-de-savoie-monterminod",
+        "name": "Roussette de Savoie Monterminod",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1202"
+        ],
+        "source_url": "https://www.inao.gouv.fr/produit/roussette-de-savoie-monthoux-16757"
+      },
+      {
+        "id": "roussette-de-savoie-monthoux",
+        "name": "Roussette de Savoie Monthoux",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1203"
+        ],
+        "source_url": "https://www.inao.gouv.fr/produit/roussette-de-savoie-monthoux-16757"
+      }
+    ]
+  },
+  {
+    "id": "corse",
+    "name": {
+      "ko": "코르시카",
+      "en": "Corsica",
+      "ja": "コルシカ"
+    },
+    "source_url": "https://www.vinsdecorse.com/en/naturally-singular/aop-igp-and-vsig",
+    "entries": [
+      {
+        "id": "vin-de-corse",
+        "name": "Vin de Corse ou Corse",
+        "kind": "appellation",
+        "inao_ids": [
+          "1385"
+        ],
+        "source_url": "https://inao.gouv.fr/produit/vin-de-corse-ou-corse-figari-blanc-16064"
+      },
+      {
+        "id": "patrimonio",
+        "name": "Patrimonio",
+        "kind": "appellation",
+        "inao_ids": [
+          "1384"
+        ],
+        "source_url": "https://www.vinsdecorse.com/en/naturally-singular/aop-igp-and-vsig"
+      },
+      {
+        "id": "ajaccio",
+        "name": "Ajaccio",
+        "kind": "appellation",
+        "inao_ids": [
+          "1376"
+        ],
+        "source_url": "https://www.vinsdecorse.com/en/naturally-singular/aop-igp-and-vsig"
+      },
+      {
+        "id": "muscat-du-cap-corse",
+        "name": "Muscat du Cap Corse",
+        "kind": "appellation",
+        "inao_ids": [
+          "1402"
+        ],
+        "source_url": "https://www.vinsdecorse.com/en/naturally-singular/aop-igp-and-vsig"
+      },
+      {
+        "id": "corse-calvi",
+        "name": "Corse Calvi",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1386"
+        ],
+        "source_url": "https://inao.gouv.fr/produit/vin-de-corse-ou-corse-figari-blanc-16064"
+      },
+      {
+        "id": "corse-coteaux-du-cap-corse",
+        "name": "Corse Coteaux du Cap Corse",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1387"
+        ],
+        "source_url": "https://inao.gouv.fr/produit/vin-de-corse-ou-corse-figari-blanc-16064"
+      },
+      {
+        "id": "corse-figari",
+        "name": "Corse Figari",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1388"
+        ],
+        "source_url": "https://inao.gouv.fr/produit/vin-de-corse-ou-corse-figari-blanc-16064"
+      },
+      {
+        "id": "corse-porto-vecchio",
+        "name": "Corse Porto-Vecchio",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1389"
+        ],
+        "source_url": "https://inao.gouv.fr/produit/vin-de-corse-ou-corse-figari-blanc-16064"
+      },
+      {
+        "id": "corse-sartene",
+        "name": "Corse Sartène",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1390"
+        ],
+        "source_url": "https://inao.gouv.fr/produit/vin-de-corse-ou-corse-figari-blanc-16064"
+      }
+    ]
+  }
+]

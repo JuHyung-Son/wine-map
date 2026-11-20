@@ -16,7 +16,8 @@ import type {
 import type { FeatureCollection as FC } from "geojson";
 import { gradeColor } from "../grades";
 import { areaLayers, buildingLayers, extraLabelLayers, extraSources, groundLayers, type LayerToggles } from "./extraLayers";
-import { IGN_RELAY, viaRetry } from "./retry";
+import { expandedIGNBounds, IGN_RELAY, viaRetry } from "./retry";
+import { franceStyle } from "./franceLayers";
 
 export type Basemap = "satellite" | "plan";
 
@@ -147,6 +148,7 @@ export type Analysis = "none" | "slope" | "aspect";
 
 export interface Overlays {
   koreanLabels?: boolean;
+  franceAvailable?: boolean;
   rhoneOutlines?: FeatureCollection;
   selectionGeometry?: SelectionGeometry;
   champagne?: ChampagneMapData;
@@ -168,6 +170,7 @@ export interface Overlays {
 export interface Pick {
   communes?: string[];
   geography?: string[];
+  france?: string[];
   priorat?: string[];
   vineyard?: string[];
   champagne?: string[];
@@ -618,11 +621,13 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
   const overview = base === "satellite" ? overviewSatellite() : {sources:{},layers:[]};
   const plans = regionalBackgrounds(REGION_LIST, base);
   const context = regionalContext(REGION_LIST, base === "satellite");
+  const france = franceStyle(!!o.franceAvailable, o.layers.grades, o.pick.france ?? [], base);
   const detailLayer = (layer: LayerSpecification): LayerSpecification => base === "satellite" && layer.type === "raster" ? {...layer,minzoom:Math.max(10,layer.minzoom??0),paint:{...layer.paint,"raster-opacity":DETAIL_OPACITY}} : layer;
   const baseSources = Object.fromEntries(
     Object.entries(baseStyle.sources).map(([k, source]) => {
-      // Keep French detail west of Piemonte; world imagery covers the distant horizon.
-      const s = o.config?.basemapProvider !== "usgs" && (source.type === "raster" || source.type === "vector") ? {...source,bounds:[-4.5,42.3,6.3,50] as [number,number,number,number]} : source;
+      // The relay's per-region coverage mask keeps the gaps in this bbox inert.
+      const bounds = o.franceAvailable ? expandedIGNBounds : [-4.5,42.3,6.3,50] as const;
+      const s = o.config?.basemapProvider !== "usgs" && (source.type === "raster" || source.type === "vector") ? {...source,bounds:[...bounds] as [number,number,number,number]} : source;
       return [
       k,
       retryTiles(base === "plan" && !("attribution" in s && s.attribution) ? ({ ...s, attribution: `${IGN_ATTRIBUTION} (Plan IGN)` } as SourceSpecification) : s),
@@ -644,7 +649,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
     ...(typeof baseStyle.sprite === "string" ? { sprite: toRelay(baseStyle.sprite) } : {}),
     // self-hosted Source Sans Pro glyphs (public/fonts) for both basemaps
     glyphs: `${o.origin}/fonts/{fontstack}/{range}.pbf`,
-    sources: { ...overview.sources, ...baseSources, ...sources, ...plans.sources, ...context.sources, ...spainBasemap(base).sources, ...regionBoundaries(REGION_LIST,o.layers.grades).sources, ...geographicalBoundaries(REGION_LIST,o.layers.grades,o.pick.geography,base === "satellite").sources, ...(o.config?.priorat ? prioratBasemap(base).sources : {}) },
+    sources: { ...overview.sources, ...baseSources, ...sources, ...plans.sources, ...context.sources, ...spainBasemap(base).sources, ...regionBoundaries(REGION_LIST,o.layers.grades).sources, ...geographicalBoundaries(REGION_LIST,o.layers.grades,o.pick.geography,base === "satellite").sources, ...france.sources, ...(o.config?.priorat ? prioratBasemap(base).sources : {}) },
     layers: [
       ...baseStyle.layers.slice(0, split).filter(l=>l.type==="background"),
       ...overview.layers,
@@ -654,6 +659,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
       ...(o.config?.priorat ? prioratBasemap(base).layers.map(detailLayer) : []),
       ...regionBoundaries(REGION_LIST,o.layers.grades).layers.filter(l=>!l.id.endsWith("-boundary-outline")),
       ...geographicalBoundaries(REGION_LIST,o.layers.grades,o.pick.geography,base === "satellite").layers,
+      ...france.layers.filter(l=>l.type!=="symbol"),
       ...regionBoundaries(REGION_LIST,o.layers.grades).layers.filter(l=>l.id.endsWith("-boundary-outline")),
       ...prioratLayers(o.layers.grades,o.pick.priorat ?? [],base,!!o.config?.priorat?.rasters?.length).filter(l=>!l.id.startsWith("priorat-classified")),
       ...underLayers(base, sel, o),
@@ -668,6 +674,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
       ...extraLabelLayers(base === "satellite", o.layers).filter(l=>l.id.startsWith("domaine-")),
       // Keep navigation-scale origin names readable above denser local labels.
       ...labelLayers(base).filter(l=>l.id==="region-origin-label"),
+      ...france.layers.filter(l=>l.type==="symbol"),
       {id:"selection-fill",type:"fill" as const,source:"selection-area",paint:{"fill-color":C.selected,"fill-opacity":0.22}},
       {id:"selection-outline-casing",type:"line" as const,source:"selection-line",paint:{"line-color":"#26362f","line-width":6,"line-opacity":0.7}},
       {id:"selection-outline",type:"line" as const,source:"selection-line",paint:{"line-color":C.selected,"line-width":C.selectedWidth}},

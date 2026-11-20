@@ -5,6 +5,7 @@ import { track } from "../analytics";
 import { api, type Grade, type LabelResult, type LabelRole, type SearchResult } from "../api";
 import { gradeColor, gradeLabel } from "../grades";
 import { COLOUR_DOT, PRODUCER_COLOR } from "../wines";
+import { REGIONS, type RegionId } from "../regions";
 
 /** A place that is not a Burgundy climat: a lieu-dit, a Bordeaux
  * appellation or a château, with what to highlight. */
@@ -15,6 +16,7 @@ export interface ExtraPick {
   lieuxdits?: string[];
   bordeaux?: string[];
   rhone?: string[];
+  france?: string[];
   priorat?: string[];
   ava?: string[];
   vineyard?: string[];
@@ -22,7 +24,7 @@ export interface ExtraPick {
   /** also select this Burgundy climat (a village with its lieux-dits) */
   selectId?: string;
   /** open the panel of this feature */
-  open?: { kind: "priorat" | "vineyard" | "lieudit" | "chateau" | "bx" | "ava" | "rh" | "producer" | "wine"; id: string };
+  open?: { kind: "priorat" | "vineyard" | "lieudit" | "chateau" | "bx" | "ava" | "rh" | "fr" | "producer" | "wine"; id: string };
   /** region to switch to, for producers and wines (their data says it) */
   region?: string;
 }
@@ -66,13 +68,13 @@ function resultPick(r: SearchResult): ExtraPick | null {
   if (r.type === "vineyard") return {name:r.name,bbox:r.bbox,vineyard:r.vineyards ?? [r.id],open:{kind:"vineyard",id:r.id},region:r.region};
   if (r.type === "priorat") return {name:r.name,bbox:r.bbox,priorat:[r.id],open:{kind:"priorat",id:r.id},region:r.region};
   if (r.type === "ava") return { name:r.name, bbox:r.bbox, ava:[r.id], open:{kind:"ava",id:r.id}, region:r.region };
-  if (r.type === "rh") return { name: r.name, bbox: r.bbox, rhone: [r.id], open: {kind: "rh", id: r.id}, region: "rhone" };
+  if (r.type === "rh") return { name: r.name, bbox: r.bbox, rhone: r.bbox ? [r.id] : [], open: {kind: "rh", id: r.id}, region: "rhone" };
+  if (r.type === "fr") return { name: r.name, bbox: r.bbox, france: r.bbox ? [r.id] : [], open: {kind: "fr", id: r.id}, region: r.region };
+  if (r.type === "bx") return { name: r.name, bbox: r.bbox, bordeaux: r.bbox ? [r.id] : [], open: { kind: "bx", id: r.id } };
   if (!r.type || !r.bbox) return null;
   switch (r.type) {
     case "lieudit":
       return { name: r.name, bbox: r.bbox, lieuxdits: [r.id], open: { kind: "lieudit", id: r.id } };
-    case "bx":
-      return { name: r.name, bbox: r.bbox, bordeaux: [r.id], open: { kind: "bx", id: r.id } };
     case "chateau": {
       const c: [number, number] = [(r.bbox[0] + r.bbox[2]) / 2, (r.bbox[1] + r.bbox[3]) / 2];
       return { name: r.name, bbox: r.bbox, point: c, open: { kind: "chateau", id: r.id } };
@@ -82,6 +84,7 @@ function resultPick(r: SearchResult): ExtraPick | null {
 }
 
 const resultColor = (r: SearchResult) =>
+  r.type === "fr" ? REGIONS[r.region as RegionId]?.france?.color ?? "#999" :
   r.type === "rh" ? RHONE_CATEGORIES[r.category ?? ""]?.color ?? "#803247" :
   r.type === "lieudit"
     ? LIEUDIT_COLOR
@@ -99,6 +102,7 @@ const resultMeta = (r: SearchResult) => {
     case "priorat": return "프리오랏 지역";
     case "ava": return "AVA";
     case "rh": return `${r.category === "lieudit" ? "론 리외디" : "론 AOC"}${r.note ? ` · ${r.note}` : ""}`;
+    case "fr": return [r.category === "geographical-denomination" ? "보완 지리 명칭" : "AOC", REGIONS[r.region as RegionId]?.name, !r.bbox && "경계 미제공"].filter(Boolean).join(" · ");
     case "lieudit":
       return `리외디 · ${r.village}`;
     case "bx":
@@ -140,7 +144,7 @@ function labelAction(l: LabelResult, onPickId: (id: string) => void, onPickExtra
   if (l.bordeaux) {
     const bx = l.bordeaux;
     const alias = nameAlias(bx.name, bx.ko);
-    return { text: bx.name, sub: ["보르도 AOC", alias, "지도에서 보기"].filter(Boolean).join(" · "), color: BORDEAUX_COLOR, run: () => onPickExtra({ name: bx.name, bbox: bx.bbox, bordeaux: [bx.id], open: { kind: "bx", id: bx.id } }) };
+    return { text: bx.name, sub: ["보르도 AOC", alias, bx.bbox ? "지도에서 보기" : translate("경계 미제공")].filter(Boolean).join(" · "), color: BORDEAUX_COLOR, run: () => onPickExtra({ name: bx.name, bbox: bx.bbox, bordeaux: bx.bbox ? [bx.id] : [], open: { kind: "bx", id: bx.id } }) };
   }
   if (l.lieudit) {
     const ld = l.lieudit;

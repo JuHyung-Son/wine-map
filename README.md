@@ -495,6 +495,10 @@ Terraform 기본값도 100으로 맞췄지만 기존 user_data 차이로 EC2 교
 
 기존 산지 비교 → 분류/표시 계약 → 기본 지도 → 병렬 상세 수집 → 취합 → 지도 위계 → 캐시/성능 → 실제 흐름 검증 순서와 완료 기준은 [새 산지 체크리스트](docs/new-region-checklist.md)를 따른다. 데이터 수집량과 지도 사용성 완료를 구분한다.
 
+### 프랑스 10개 산지 확장 (로컬 구현)
+
+알자스·보졸레·루아르·쥐라·랑그도크·루시용·프로방스·남서부·사부아·코르시카의 164개 명칭을 탐색할 수 있다. INAO 공개 도형을 확인한 155개는 지도로, 나머지 9개는 검색·상세에서만 제공한다. `go run ./cmd/pipeline france -inao <SHP 공통 경로> -out <데이터 디렉터리>`로 `france.json`·`france.pmtiles`를 함께 생성한다. [출처·미확보·검증 기록](docs/france-expansion-2026-11-20.md) · [타일 경량화와 원본 한계](docs/france-tile-qa-2026-11-20.md). 운영 배포는 별도다.
+
 ### 바롤로·바르바레스코 포도밭 데이터 범위 (2026-10-22)
 
 사용자 요청으로 두 산지의 일반 포도밭 구역과 Vigna 목록·필지 데이터를 제품에서 제거했다. DOCG·MGA, 생산자 위치·뀌베는 유지한다. `build_italy_vineyards.py`는 키안티 클라시코·에트나만 생성하며, 피에몬테 Vigna 생성기는 제거했다. 이전 조사 문서·원본은 기록용이며 현재 서비스 범위가 아니다. 삭제 건수와 보존 해시는 `docs/piemonte-vineyard-removal-report.json`, 회귀 검사는 `scripts/test_piemonte_vineyard_removal.py`를 참고한다.

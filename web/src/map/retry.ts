@@ -1,4 +1,5 @@
 import type * as maplibregl from "maplibre-gl";
+import coverage from "../../../internal/ign/france_bounds.json";
 
 /**
  * IGN tiles come through our server's caching relay (/ign/..., see
@@ -20,6 +21,31 @@ export const RETRY_DELAYS = [300, 1000, 3000];
 /** Rewrites an http(s) URL to go through the retrying protocol. */
 export const viaRetry = (url: string) => url.replace(/^https?:\/\//, `${RETRY_PROTOCOL}://`);
 const fromRetry = (url: string) => url.replace(`${RETRY_PROTOCOL}://`, `${typeof location === "undefined" ? "http:" : location.protocol}//`);
+
+const newBoxes = Object.values(coverage.newRegions);
+/** A style source accepts one bbox; the relay and protocol keep its gaps inert. */
+export const expandedIGNBounds = newBoxes.reduce<[number, number, number, number]>(
+  (b, n) => [Math.min(b[0], n[0]), Math.min(b[1], n[1]), Math.max(b[2], n[2]), Math.max(b[3], n[3])],
+  [-4.5, 42.3, 6.3, 50],
+);
+
+/** Unchanged non-tile resources flow through; a disallowed tile is rendered empty. */
+export function emptyIGNTile(url: string): "vector" | "raster" | undefined {
+  const path = new URL(url).pathname;
+  const match = path.match(/^\/ign\/(tms\/PLAN\.IGN|wmts\/(?:ORTHOIMAGERY\.ORTHOPHOTOS|GEOGRAPHICALGRIDSYSTEMS\.PLANIGNV2))\/(\d+)\/(\d+)\/(\d+)\.(?:pbf|png|jpg)$/);
+  if (!match) return undefined;
+  const [, route, tz, tx, ty] = match;
+  const [z, x, y] = [Number(tz), Number(tx), Number(ty)];
+  const n = 2 ** z;
+  const lon = (col: number) => col / n * 360 - 180;
+  const lat = (row: number) => Math.atan(Math.sinh(Math.PI * (1 - 2 * row / n))) * 180 / Math.PI;
+  const [w, s, e, t] = [lon(x), lat(y + 1), lon(x + 1), lat(y)];
+  const covers = z <= coverage.horizonMaxZoom ? [coverage.horizon] : [coverage.detail, coverage.champagne];
+  if ([...covers, ...newBoxes].some(b => e >= b[0] && w <= b[2] && t >= b[1] && s <= b[3])) return undefined;
+  return route.startsWith("tms") ? "vector" : "raster";
+}
+
+const transparentPNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=";
 
 const sleep = (ms: number, signal: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
@@ -79,6 +105,9 @@ export function registerRetryProtocol(ml: Pick<typeof maplibregl, "addProtocol">
   registered = true;
   ml.addProtocol(RETRY_PROTOCOL, async (params, abortController) => {
     const url = fromRetry(params.url);
+    const empty = emptyIGNTile(url);
+    if (empty === "vector") return { data: new ArrayBuffer(0) };
+    if (empty === "raster") return { data: Uint8Array.from(atob(transparentPNG), c => c.charCodeAt(0)).buffer };
     const res = await fetchWithRetry(url, { signal: abortController.signal, headers: params.headers as HeadersInit | undefined });
     return { data: await res.arrayBuffer(), cacheControl: res.headers.get("Cache-Control"), expires: res.headers.get("Expires") };
   });

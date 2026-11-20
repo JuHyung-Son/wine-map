@@ -1,0 +1,1180 @@
+[
+  {
+    "id": "alsace",
+    "name": {
+      "ko": "알자스",
+      "en": "Alsace",
+      "ja": "アルザス"
+    },
+    "source_url": "https://www.vinsalsace.com/fr/grands-crus/",
+    "entries": [
+      {
+        "id": "alsace-aoc",
+        "name": "Alsace",
+        "kind": "appellation",
+        "inao_ids": [
+          "1"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"
+      },
+      {
+        "id": "alsace-cremant-d-alsace",
+        "name": "Crémant d’Alsace",
+        "kind": "appellation",
+        "inao_ids": [
+          "3"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-cremant-dalsace/"
+      },
+      {
+        "id": "alsace-grand-cru-altenberg-de-bergbieten",
+        "name": "Alsace Grand Cru Altenberg de Bergbieten",
+        "kind": "appellation",
+        "inao_ids": [
+          "4"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-altenberg-de-bergheim",
+        "name": "Alsace Grand Cru Altenberg de Bergheim",
+        "kind": "appellation",
+        "inao_ids": [
+          "5"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-altenberg-de-wolxheim",
+        "name": "Alsace Grand Cru Altenberg de Wolxheim",
+        "kind": "appellation",
+        "inao_ids": [
+          "6"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-brand",
+        "name": "Alsace Grand Cru Brand",
+        "kind": "appellation",
+        "inao_ids": [
+          "7"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-bruderthal",
+        "name": "Alsace Grand Cru Bruderthal",
+        "kind": "appellation",
+        "inao_ids": [
+          "8"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-eichberg",
+        "name": "Alsace Grand Cru Eichberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "9"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-engelberg",
+        "name": "Alsace Grand Cru Engelberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "10"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-florimont",
+        "name": "Alsace Grand Cru Florimont",
+        "kind": "appellation",
+        "inao_ids": [
+          "11"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-frankstein",
+        "name": "Alsace Grand Cru Frankstein",
+        "kind": "appellation",
+        "inao_ids": [
+          "12"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-froehn",
+        "name": "Alsace Grand Cru Froehn",
+        "kind": "appellation",
+        "inao_ids": [
+          "13"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-furstentum",
+        "name": "Alsace Grand Cru Furstentum",
+        "kind": "appellation",
+        "inao_ids": [
+          "14"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-geisberg",
+        "name": "Alsace Grand Cru Geisberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "15"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-gloeckelberg",
+        "name": "Alsace Grand Cru Gloeckelberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "16"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-goldert",
+        "name": "Alsace Grand Cru Goldert",
+        "kind": "appellation",
+        "inao_ids": [
+          "17"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-hatschbourg",
+        "name": "Alsace Grand Cru Hatschbourg",
+        "kind": "appellation",
+        "inao_ids": [
+          "18"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-hengst",
+        "name": "Alsace Grand Cru Hengst",
+        "kind": "appellation",
+        "inao_ids": [
+          "19"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-kaefferkopf",
+        "name": "Alsace Grand Cru Kaefferkopf",
+        "kind": "appellation",
+        "inao_ids": [
+          "1765"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-kanzlerberg",
+        "name": "Alsace Grand Cru Kanzlerberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "20"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-kastelberg",
+        "name": "Alsace Grand Cru Kastelberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "2481"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-kessler",
+        "name": "Alsace Grand Cru Kessler",
+        "kind": "appellation",
+        "inao_ids": [
+          "22"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-kirchberg-de-barr",
+        "name": "Alsace Grand Cru Kirchberg de Barr",
+        "kind": "appellation",
+        "inao_ids": [
+          "23"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-kirchberg-de-ribeauville",
+        "name": "Alsace Grand Cru Kirchberg de Ribeauvillé",
+        "kind": "appellation",
+        "inao_ids": [
+          "24"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-kitterle",
+        "name": "Alsace Grand Cru Kitterlé",
+        "kind": "appellation",
+        "inao_ids": [
+          "25"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-mambourg",
+        "name": "Alsace Grand Cru Mambourg",
+        "kind": "appellation",
+        "inao_ids": [
+          "26"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-mandelberg",
+        "name": "Alsace Grand Cru Mandelberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "27"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-marckrain",
+        "name": "Alsace Grand Cru Marckrain",
+        "kind": "appellation",
+        "inao_ids": [
+          "28"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-moenchberg",
+        "name": "Alsace Grand Cru Moenchberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "29"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-muenchberg",
+        "name": "Alsace Grand Cru Muenchberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "30"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-ollwiller",
+        "name": "Alsace Grand Cru Ollwiller",
+        "kind": "appellation",
+        "inao_ids": [
+          "31"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-osterberg",
+        "name": "Alsace Grand Cru Osterberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "32"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-pfersigberg",
+        "name": "Alsace Grand Cru Pfersigberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "33"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-pfingstberg",
+        "name": "Alsace Grand Cru Pfingstberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "34"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-praelatenberg",
+        "name": "Alsace Grand Cru Praelatenberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "35"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-rangen",
+        "name": "Alsace Grand Cru Rangen",
+        "kind": "appellation",
+        "inao_ids": [
+          "36"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-rosacker",
+        "name": "Alsace Grand Cru Rosacker",
+        "kind": "appellation",
+        "inao_ids": [
+          "37"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-saering",
+        "name": "Alsace Grand Cru Saering",
+        "kind": "appellation",
+        "inao_ids": [
+          "38"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-schlossberg",
+        "name": "Alsace Grand Cru Schlossberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "39"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-schoenenbourg",
+        "name": "Alsace Grand Cru Schoenenbourg",
+        "kind": "appellation",
+        "inao_ids": [
+          "40"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-sommerberg",
+        "name": "Alsace Grand Cru Sommerberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "41"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-sonnenglanz",
+        "name": "Alsace Grand Cru Sonnenglanz",
+        "kind": "appellation",
+        "inao_ids": [
+          "42"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-spiegel",
+        "name": "Alsace Grand Cru Spiegel",
+        "kind": "appellation",
+        "inao_ids": [
+          "43"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-sporen",
+        "name": "Alsace Grand Cru Sporen",
+        "kind": "appellation",
+        "inao_ids": [
+          "44"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-steinert",
+        "name": "Alsace Grand Cru Steinert",
+        "kind": "appellation",
+        "inao_ids": [
+          "45"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-steingrubler",
+        "name": "Alsace Grand Cru Steingrubler",
+        "kind": "appellation",
+        "inao_ids": [
+          "46"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-steinklotz",
+        "name": "Alsace Grand Cru Steinklotz",
+        "kind": "appellation",
+        "inao_ids": [
+          "47"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-vorbourg",
+        "name": "Alsace Grand Cru Vorbourg",
+        "kind": "appellation",
+        "inao_ids": [
+          "48"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-wiebelsberg",
+        "name": "Alsace Grand Cru Wiebelsberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "49"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-wineck-schlossberg",
+        "name": "Alsace Grand Cru Wineck-Schlossberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "50"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-winzenberg",
+        "name": "Alsace Grand Cru Winzenberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "51"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-zinnkoepfle",
+        "name": "Alsace Grand Cru Zinnkoepfle",
+        "kind": "appellation",
+        "inao_ids": [
+          "52"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-grand-cru-zotzenberg",
+        "name": "Alsace Grand Cru Zotzenberg",
+        "kind": "appellation",
+        "inao_ids": [
+          "53"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+      },
+      {
+        "id": "alsace-bergheim",
+        "name": "Alsace Bergheim",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2842"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"
+      },
+      {
+        "id": "alsace-blienschwiller",
+        "name": "Alsace Blienschwiller",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2450"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"
+      },
+      {
+        "id": "alsace-coteaux-du-haut-koenigsbourg",
+        "name": "Alsace Coteaux du Haut Koenigsbourg",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2843"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"
+      },
+      {
+        "id": "alsace-cote-de-rouffach",
+        "name": "Alsace Côte de Rouffach",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2456"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"
+      },
+      {
+        "id": "alsace-cotes-de-barr",
+        "name": "Alsace Côtes de Barr",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2454"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"
+      },
+      {
+        "id": "alsace-klevener-de-heiligenstein",
+        "name": "Alsace Klevener de Heiligenstein",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"
+      },
+      {
+        "id": "alsace-ottrott",
+        "name": "Alsace Ottrott",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2459"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"
+      },
+      {
+        "id": "alsace-rodern",
+        "name": "Alsace Rodern",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2460"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"
+      },
+      {
+        "id": "alsace-saint-hippolyte",
+        "name": "Alsace Saint-Hippolyte",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2461"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"
+      },
+      {
+        "id": "alsace-scherwiller",
+        "name": "Alsace Scherwiller",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2462"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"
+      },
+      {
+        "id": "alsace-val-saint-gregoire",
+        "name": "Alsace Val Saint Grégoire",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2484"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"
+      },
+      {
+        "id": "alsace-vallee-noble",
+        "name": "Alsace Vallée Noble",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2482"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"
+      },
+      {
+        "id": "alsace-wolxheim",
+        "name": "Alsace Wolxheim",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2485"
+        ],
+        "source_url": "https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"
+      }
+    ]
+  },
+  {
+    "id": "beaujolais",
+    "name": {
+      "ko": "보졸레",
+      "en": "Beaujolais",
+      "ja": "ボージョレ"
+    },
+    "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/",
+    "entries": [
+      {
+        "id": "beaujolais-aoc",
+        "name": "Beaujolais",
+        "kind": "appellation",
+        "inao_ids": [
+          "2518"
+        ],
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-587d5ea5-ef21-44d1-ad87-80a5851ec807/telechargement"
+      },
+      {
+        "id": "beaujolais-villages",
+        "name": "Beaujolais Villages",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2487"
+        ],
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-587d5ea5-ef21-44d1-ad87-80a5851ec807/telechargement",
+        "note": {
+          "ko": "Beaujolais AOC 규정 내 지리 명칭입니다.",
+          "en": "A geographical denomination under the Beaujolais AOC rules.",
+          "ja": "Beaujolais AOCの規定に基づく地理的名称です。"
+        }
+      },
+      {
+        "id": "beaujolais-brouilly",
+        "name": "Brouilly",
+        "kind": "appellation",
+        "inao_ids": [
+          "395"
+        ],
+        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+      },
+      {
+        "id": "beaujolais-chenas",
+        "name": "Chénas",
+        "kind": "appellation",
+        "inao_ids": [
+          "536"
+        ],
+        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+      },
+      {
+        "id": "beaujolais-chiroubles",
+        "name": "Chiroubles",
+        "kind": "appellation",
+        "inao_ids": [
+          "540"
+        ],
+        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+      },
+      {
+        "id": "beaujolais-cote-de-brouilly",
+        "name": "Côte de Brouilly",
+        "kind": "appellation",
+        "inao_ids": [
+          "553"
+        ],
+        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+      },
+      {
+        "id": "beaujolais-fleurie",
+        "name": "Fleurie",
+        "kind": "appellation",
+        "inao_ids": [
+          "575"
+        ],
+        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+      },
+      {
+        "id": "beaujolais-julienas",
+        "name": "Juliénas",
+        "kind": "appellation",
+        "inao_ids": [
+          "647"
+        ],
+        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+      },
+      {
+        "id": "beaujolais-morgon",
+        "name": "Morgon",
+        "kind": "appellation",
+        "inao_ids": [
+          "950"
+        ],
+        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+      },
+      {
+        "id": "beaujolais-moulin-a-vent",
+        "name": "Moulin-à-Vent",
+        "kind": "appellation",
+        "inao_ids": [
+          "958"
+        ],
+        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+      },
+      {
+        "id": "beaujolais-regnie",
+        "name": "Régnié",
+        "kind": "appellation",
+        "inao_ids": [
+          "1080"
+        ],
+        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+      },
+      {
+        "id": "beaujolais-saint-amour",
+        "name": "Saint-Amour",
+        "kind": "appellation",
+        "inao_ids": [
+          "1112"
+        ],
+        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+      }
+    ]
+  },
+  {
+    "id": "loire",
+    "name": {
+      "ko": "루아르",
+      "en": "Loire Valley",
+      "ja": "ロワール渓谷"
+    },
+    "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf",
+    "entries": [
+      {
+        "id": "loire-sancerre",
+        "name": "Sancerre",
+        "kind": "appellation",
+        "inao_ids": [
+          "223"
+        ],
+        "source_url": "https://www.vins-centre-loire.com/fr/nos-appellations/"
+      },
+      {
+        "id": "loire-pouilly-fume",
+        "name": "Pouilly-Fumé",
+        "kind": "appellation",
+        "inao_ids": [
+          "215"
+        ],
+        "source_url": "https://www.vins-centre-loire.com/fr/nos-appellations/"
+      },
+      {
+        "id": "loire-pouilly-sur-loire",
+        "name": "Pouilly-sur-Loire",
+        "kind": "appellation",
+        "inao_ids": [
+          "216"
+        ],
+        "source_url": "https://www.vins-centre-loire.com/fr/nos-appellations/"
+      },
+      {
+        "id": "loire-menetou-salon",
+        "name": "Menetou-Salon",
+        "kind": "appellation",
+        "inao_ids": [
+          "197"
+        ],
+        "source_url": "https://www.vins-centre-loire.com/fr/nos-appellations/"
+      },
+      {
+        "id": "loire-quincy",
+        "name": "Quincy",
+        "kind": "appellation",
+        "inao_ids": [
+          "218"
+        ],
+        "source_url": "https://www.vins-centre-loire.com/fr/nos-appellations/"
+      },
+      {
+        "id": "loire-reuilly",
+        "name": "Reuilly",
+        "kind": "appellation",
+        "inao_ids": [
+          "219"
+        ],
+        "source_url": "https://www.vins-centre-loire.com/fr/nos-appellations/"
+      },
+      {
+        "id": "loire-coteaux-du-giennois",
+        "name": "Coteaux du Giennois",
+        "kind": "appellation",
+        "inao_ids": [
+          "241"
+        ],
+        "source_url": "https://www.vins-centre-loire.com/fr/nos-appellations/"
+      },
+      {
+        "id": "loire-chateaumeillant",
+        "name": "Châteaumeillant",
+        "kind": "appellation",
+        "inao_ids": [
+          "2016"
+        ],
+        "source_url": "https://www.vins-centre-loire.com/fr/nos-appellations/"
+      },
+      {
+        "id": "loire-touraine",
+        "name": "Touraine",
+        "kind": "appellation",
+        "inao_ids": [
+          "229"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-chinon",
+        "name": "Chinon",
+        "kind": "appellation",
+        "inao_ids": [
+          "182"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-bourgueil",
+        "name": "Bourgueil",
+        "kind": "appellation",
+        "inao_ids": [
+          "178"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-vouvray",
+        "name": "Vouvray",
+        "kind": "appellation",
+        "inao_ids": [
+          "235"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-montlouis-sur-loire",
+        "name": "Montlouis-sur-Loire",
+        "kind": "appellation",
+        "inao_ids": [
+          "208"
+        ],
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-d11da416-e7a4-49fb-9bee-386efe795e68/telechargement"
+      },
+      {
+        "id": "loire-anjou",
+        "name": "Anjou",
+        "kind": "appellation",
+        "inao_ids": [
+          "173"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-savennieres",
+        "name": "Savennières",
+        "kind": "appellation",
+        "inao_ids": [
+          "226"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-coulee-de-serrant",
+        "name": "Coulée de Serrant",
+        "kind": "appellation",
+        "inao_ids": [
+          "2814"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-coteaux-du-layon",
+        "name": "Coteaux du Layon",
+        "kind": "appellation",
+        "inao_ids": [
+          "185"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-coteaux-du-layon-premier-cru-chaume",
+        "name": "Coteaux du Layon premier cru Chaume",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "187"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-quarts-de-chaume",
+        "name": "Quarts de Chaume",
+        "kind": "appellation",
+        "inao_ids": [
+          "217"
+        ],
+        "source_url": "https://www.inao.gouv.fr/node/6384/printable/print",
+        "note": {
+          "ko": "이 AOC에는 Grand Cru 표기를 덧붙일 수 있습니다.",
+          "en": "This AOC can use the Grand Cru designation.",
+          "ja": "このAOCにはGrand Cruの表示を付けることができます。"
+        }
+      },
+      {
+        "id": "loire-bonnezeaux",
+        "name": "Bonnezeaux",
+        "kind": "appellation",
+        "inao_ids": [
+          "177"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-saumur",
+        "name": "Saumur",
+        "kind": "appellation",
+        "inao_ids": [
+          "224"
+        ],
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-8acb7143-49ca-4e68-a032-d947fa576460",
+        "note": {
+          "ko": "Saumur의 일반 와인 구역입니다. 별도 스파클링 와인 구역은 포함하지 않습니다.",
+          "en": "The still-wine area of Saumur. The separate sparkling-wine area is not included.",
+          "ja": "Saumurのスティルワインの区域です。別のスパークリングワインの区域は含みません。"
+        },
+        "inao_denom": "Saumur"
+      },
+      {
+        "id": "loire-saumur-champigny",
+        "name": "Saumur-Champigny",
+        "kind": "appellation",
+        "inao_ids": [
+          "238"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-coteaux-de-saumur",
+        "name": "Coteaux de Saumur",
+        "kind": "appellation",
+        "inao_ids": [
+          "184"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-saumur-puy-notre-dame",
+        "name": "Saumur Puy-Notre-Dame",
+        "kind": "geographical-denomination",
+        "inao_ids": [],
+        "source_url": "https://www.inao.gouv.fr/produit/saumur-puy-notre-dame-24309",
+        "note": {
+          "ko": "INAO 2026-11-09 공개본에 필지 경계가 없습니다.",
+          "en": "The 2026-11-09 INAO release does not include its parcel boundary.",
+          "ja": "INAOの2026-11-09公開版には区画境界が収録されていません。"
+        }
+      },
+      {
+        "id": "loire-muscadet",
+        "name": "Muscadet",
+        "kind": "appellation",
+        "inao_ids": [
+          "211"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-muscadet-coteaux-de-la-loire",
+        "name": "Muscadet Coteaux de la Loire",
+        "kind": "appellation",
+        "inao_ids": [
+          "212"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-muscadet-cotes-de-grandlieu",
+        "name": "Muscadet Côtes de Grandlieu",
+        "kind": "appellation",
+        "inao_ids": [
+          "213"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-muscadet-sevre-et-maine",
+        "name": "Muscadet Sèvre et Maine",
+        "kind": "appellation",
+        "inao_ids": [
+          "214"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-muscadet-sevre-et-maine-clisson",
+        "name": "Muscadet Sèvre et Maine Clisson",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2521"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-muscadet-sevre-et-maine-gorges",
+        "name": "Muscadet Sèvre et Maine Gorges",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2522"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-muscadet-sevre-et-maine-le-pallet",
+        "name": "Muscadet Sèvre et Maine Le Pallet",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "2523"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-muscadet-sevre-et-maine-chateau-thebaud",
+        "name": "Muscadet Sèvre et Maine Château-Thébaud",
+        "kind": "geographical-denomination",
+        "inao_ids": [],
+        "source_url": "https://www.inao.gouv.fr/node/37672/printable/pdf",
+        "note": {
+          "ko": "INAO 2026-11-09 공개본에 필지 경계가 없습니다.",
+          "en": "The 2026-11-09 INAO release does not include its parcel boundary.",
+          "ja": "INAOの2026-11-09公開版には区画境界が収録されていません。"
+        }
+      },
+      {
+        "id": "loire-muscadet-sevre-et-maine-goulaine",
+        "name": "Muscadet Sèvre et Maine Goulaine",
+        "kind": "geographical-denomination",
+        "inao_ids": [],
+        "source_url": "https://www.inao.gouv.fr/node/6600/printable/pdf",
+        "note": {
+          "ko": "INAO 2026-11-09 공개본에 필지 경계가 없습니다.",
+          "en": "The 2026-11-09 INAO release does not include its parcel boundary.",
+          "ja": "INAOの2026-11-09公開版には区画境界が収録されていません。"
+        }
+      },
+      {
+        "id": "loire-muscadet-sevre-et-maine-monnieres-saint-fiacre",
+        "name": "Muscadet Sèvre et Maine Monnières - Saint-Fiacre",
+        "kind": "geographical-denomination",
+        "inao_ids": [],
+        "source_url": "https://www.inao.gouv.fr/node/37677/printable/pdf",
+        "note": {
+          "ko": "INAO 2026-11-09 공개본에 필지 경계가 없습니다.",
+          "en": "The 2026-11-09 INAO release does not include its parcel boundary.",
+          "ja": "INAOの2026-11-09公開版には区画境界が収録されていません。"
+        }
+      },
+      {
+        "id": "loire-muscadet-sevre-et-maine-mouzillon-tillieres",
+        "name": "Muscadet Sèvre et Maine Mouzillon - Tillières",
+        "kind": "geographical-denomination",
+        "inao_ids": [],
+        "source_url": "https://www.inao.gouv.fr/node/37678/printable/print",
+        "note": {
+          "ko": "INAO 2026-11-09 공개본에 필지 경계가 없습니다.",
+          "en": "The 2026-11-09 INAO release does not include its parcel boundary.",
+          "ja": "INAOの2026-11-09公開版には区画境界が収録されていません。"
+        }
+      },
+      {
+        "id": "loire-gros-plant-du-pays-nantais",
+        "name": "Gros Plant du Pays Nantais",
+        "kind": "appellation",
+        "inao_ids": [
+          "2023"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      },
+      {
+        "id": "loire-coteaux-d-ancenis",
+        "name": "Coteaux d'Ancenis",
+        "kind": "appellation",
+        "inao_ids": [
+          "2020"
+        ],
+        "source_url": "https://www.vinsdeloire.fr/sites/interloire/files/2026-04/gs-gi-0203-livret-pro-210x210-fr-2025_bd-1-compressed.pdf"
+      }
+    ]
+  },
+  {
+    "id": "jura",
+    "name": {
+      "ko": "쥐라",
+      "en": "Jura",
+      "ja": "ジュラ"
+    },
+    "source_url": "https://www.jura-vins.com/medias/nos-vins/1-appellations/1-carte-appellations/VDJ-Carte-aoc.pdf",
+    "entries": [
+      {
+        "id": "jura-arbois",
+        "name": "Arbois",
+        "kind": "appellation",
+        "inao_ids": [
+          "258"
+        ],
+        "source_url": "https://www.jura-vins.com/medias/nos-vins/1-appellations/1-carte-appellations/VDJ-Carte-aoc.pdf"
+      },
+      {
+        "id": "jura-arbois-pupillin",
+        "name": "Arbois Pupillin",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "259"
+        ],
+        "source_url": "https://www.jura-vins.com/medias/documents-a-telecharger/docs-utiles/CIVJ_PLQ_Pro_2009_FR.pdf",
+        "note": {
+          "ko": "Arbois AOC의 지리 명칭입니다.",
+          "en": "A geographical denomination of Arbois AOC.",
+          "ja": "Arbois AOCの地理的名称です。"
+        }
+      },
+      {
+        "id": "jura-chateau-chalon",
+        "name": "Château-Chalon",
+        "kind": "appellation",
+        "inao_ids": [
+          "535"
+        ],
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-80d3d5a7-3798-4166-b191-9373c5690bbb/telechargement"
+      },
+      {
+        "id": "jura-l-etoile",
+        "name": "L’Étoile",
+        "kind": "appellation",
+        "inao_ids": [
+          "652"
+        ],
+        "source_url": "https://www.jura-vins.com/medias/nos-vins/1-appellations/1-carte-appellations/VDJ-Carte-aoc.pdf"
+      },
+      {
+        "id": "jura-cotes-du-jura",
+        "name": "Côtes du Jura",
+        "kind": "appellation",
+        "inao_ids": [
+          "559"
+        ],
+        "source_url": "https://www.jura-vins.com/medias/nos-vins/1-appellations/1-carte-appellations/VDJ-Carte-aoc.pdf"
+      },
+      {
+        "id": "jura-cremant-du-jura",
+        "name": "Crémant du Jura",
+        "kind": "appellation",
+        "inao_ids": [
+          "562"
+        ],
+        "source_url": "https://www.jura-vins.com/medias/nos-vins/1-appellations/1-carte-appellations/VDJ-Carte-aoc.pdf"
+      },
+      {
+        "id": "jura-macvin-du-jura",
+        "name": "Macvin du Jura",
+        "kind": "appellation",
+        "inao_ids": [
+          "1285"
+        ],
+        "source_url": "https://www.jura-vins.com/medias/documents-a-telecharger/docs-utiles/CIVJ_PLQ_Pro_2009_FR.pdf"
+      }
+    ]
+  }
+]

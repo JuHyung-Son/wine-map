@@ -240,6 +240,10 @@ func (s *Server) resolvePlace(ref string) (Place, error) {
 	box := func(b [4]float64) *[4]float64 { return &b }
 	found := false
 	switch kind {
+	case "fr":
+		if e, ok := s.france.places[id]; ok {
+			p.Name, p.Region, p.BBox, found = e.Name, e.Region, e.BBox, true
+		}
 	case "origin-unit":
 		if s.origins != nil {
 			for _, u := range s.origins.Units {
@@ -383,7 +387,7 @@ func (s *Server) buildWines(producers []Producer) (wines, error) {
 			return ws, fail("missing id or name")
 		case ws.views[p.ID] != nil:
 			return ws, fail("duplicate producer id")
-		case !knownRegion(p.Region):
+		case !knownRegion(p.Region) && s.france.regions[p.Region].ID == "":
 			return ws, fail("unknown region %q", p.Region)
 		case p.SourceType != "" && p.SourceType != "official" && p.SourceType != "secondary":
 			return ws, fail("unknown source type %q", p.SourceType)

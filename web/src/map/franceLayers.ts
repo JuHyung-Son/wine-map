@@ -1,0 +1,65 @@
+import type { ExpressionSpecification, LayerSpecification, SourceSpecification } from "maplibre-gl";
+import { REGION_LIST } from "../regions";
+import { translate } from "../locale";
+import { CARTOGRAPHY as C } from "./cartography";
+import type { Basemap } from "./style";
+
+export const FRANCE_BOUNDS: [number, number, number, number] = [-2.1, 41.4, 9.6, 49.1];
+export const FRANCE_OVERVIEW_END = 9;
+export const FRANCE_OUTLINE_ZOOM = 12;
+export const FRANCE_GRAND_CRU_COLOR = "#f3cd7a";
+
+export function franceOverview(): SourceSpecification {
+  return {
+    type: "geojson",
+    data: {
+      type: "FeatureCollection",
+      features: REGION_LIST.flatMap(r => r.france ? (r.overviewLabels ?? []).map(label => ({
+        type: "Feature" as const,
+        properties: { region: r.id, name: translate(label.name) },
+        geometry: { type: "Point" as const, coordinates: label.center },
+      })) : []),
+    },
+  };
+}
+
+export function franceStyle(available: boolean, shown: boolean, picked: string[], base: Basemap): {sources: Record<string, SourceSpecification>; layers: LayerSpecification[]} {
+  if (!available) return { sources: {}, layers: [] };
+  const colors = REGION_LIST.flatMap(r => r.france ? [r.id, r.france.color] : []);
+  const regional = colors.length ? ["match", ["get", "region"], ...colors, "#d9c7a4"] as unknown as ExpressionSpecification : "#d9c7a4";
+  const detailColors = REGION_LIST.flatMap(r => r.france?.detailColor ? [r.id, r.france.detailColor] : []);
+  const detailed = detailColors.length ? ["match", ["get", "region"], ...detailColors, regional] as unknown as ExpressionSpecification : regional;
+  const grandCru: ExpressionSpecification = ["boolean", ["get", "grand_cru"], false];
+  const local: ExpressionSpecification = ["case", grandCru, FRANCE_GRAND_CRU_COLOR, detailed];
+  const layout = { visibility: shown ? "visible" as const : "none" as const };
+  const sat = base === "satellite";
+  // Paint broad production zones first and smaller, verified subdivisions on top.
+  const bySize: ExpressionSpecification = ["-", ["coalesce", ["get", "area"], 0]];
+  const filter: ExpressionSpecification = ["in", ["get", "id"], ["literal", picked]];
+  return {
+    sources: {
+      france: {
+        type: "vector", tiles: ["/tiles/france/{z}/{x}/{y}.mvt"], minzoom: 6, maxzoom: 14, bounds: FRANCE_BOUNDS,
+        attribution: '<a href="https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao">INAO · Licence Ouverte · reference boundaries</a>',
+      },
+      "france-overview": franceOverview(),
+    },
+    layers: [
+      { id: "france-fill", type: "fill", source: "france", "source-layer": "areas", minzoom: 6, layout: { ...layout, "fill-sort-key": bySize }, paint: {
+        "fill-color": ["step", ["zoom"], regional, FRANCE_OVERVIEW_END, local],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, sat ? 0.43 : 0.53, 10, sat ? 0.31 : 0.43, 15, 0.08],
+      } },
+      { id: "france-outline", type: "line", source: "france", "source-layer": "outlines", minzoom: FRANCE_OUTLINE_ZOOM, layout, paint: { "line-color": local, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.1, 16, 1.6], "line-opacity": 0.9 } },
+      { id: "france-hover-fill", type: "fill", source: "france", "source-layer": "areas", filter: ["==", ["get", "id"], ""], minzoom: FRANCE_OVERVIEW_END, maxzoom: FRANCE_OUTLINE_ZOOM, layout, paint: { "fill-color": C.hover, "fill-opacity": 0.32 } },
+      { id: "france-hover-line", type: "line", source: "france", "source-layer": "outlines", filter: ["==", ["get", "id"], ""], minzoom: FRANCE_OUTLINE_ZOOM, layout, paint: { "line-color": C.hover, "line-width": C.hoverWidth } },
+      { id: "france-pick-fill", type: "fill", source: "france", "source-layer": "areas", filter, minzoom: 6, maxzoom: FRANCE_OUTLINE_ZOOM, layout, paint: { "fill-color": C.selected, "fill-opacity": 0.53 } },
+      { id: "france-pick-line", type: "line", source: "france", "source-layer": "outlines", filter, minzoom: FRANCE_OUTLINE_ZOOM, layout: { ...layout, "line-join": "round" }, paint: { "line-color": C.selected, "line-width": C.selectedWidth } },
+      { id: "france-overview-label", type: "symbol", source: "france-overview", minzoom: 6, maxzoom: FRANCE_OVERVIEW_END, layout: { ...layout, "text-field": ["get", "name"], "text-font": ["Source Sans Pro Semibold"], "text-size": ["interpolate", ["linear"], ["zoom"], 6, 13, 9, 18], "text-padding": 12 }, paint: {
+        "text-color": sat ? regional : C.ink, "text-halo-color": sat ? C.halo : "#fffdf9", "text-halo-width": 1.8,
+      } },
+      { id: "france-label", type: "symbol", source: "france", "source-layer": "labels", minzoom: FRANCE_OVERVIEW_END, layout: { ...layout, "text-field": ["get", "name"], "text-font": ["Source Sans Pro Semibold"], "text-size": ["interpolate", ["linear"], ["zoom"], 9, 12, 13, 15, 16, 16], "text-padding": 8 }, paint: {
+        "text-color": sat ? ["case", grandCru, FRANCE_GRAND_CRU_COLOR, C.text] : C.ink, "text-halo-color": sat ? C.halo : "#fffdf9", "text-halo-width": 1.5,
+      } },
+    ],
+  };
+}

@@ -19,6 +19,8 @@ import (
 	"bytes"
 	"compress/gzip"
 	"context"
+	_ "embed"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -38,17 +40,21 @@ import (
 // Upstream is the Géoplateforme base URL.
 const Upstream = "https://data.geopf.fr"
 
-// Bounds is the lon/lat box tiles must touch (the app's camera limits:
-// Gironde, Burgundy, Rhône and Champagne, with a margin).
-var Bounds = [4]float64{-2.0, 43.1, 6.3, 48.5}
+// Browser and relay share the same navigation bounds; they are not AOC limits.
+//
+//go:embed france_bounds.json
+var boundsJSON []byte
 
-// HorizonBounds is the wider box allowed for low-zoom tiles (z <=
-// horizonMaxZoom): a 3D view tilted to 75° sees well past the camera limits
-// (e.g. east to the Jura from the Côte de Beaune), and those far tiles are
-// only fetched at low zoom. Refusing them left grey holes on the horizon.
-var HorizonBounds = [4]float64{-4.5, 42.3, 8.5, 50.0}
-
-const horizonMaxZoom = 11
+var coverage = func() (b struct {
+	Detail, Horizon, Champagne [4]float64
+	HorizonMaxZoom             int
+	NewRegions                 map[string][4]float64
+}) {
+	if err := json.Unmarshal(boundsJSON, &b); err != nil {
+		panic(err) // embedded, versioned source, not a user-supplied file
+	}
+	return b
+}()
 
 // wmtsLayers are the raster layers relayed, with their image format.
 var wmtsLayers = map[string]string{
@@ -204,23 +210,28 @@ func tileXYZ(r *http.Request, ext string) (z, x, y int, ok bool) {
 	return z, x, y, inBounds(z, x, y)
 }
 
-// inBounds reports whether the web-mercator tile touches Bounds, or
-// HorizonBounds for low zooms.
+// inBounds reports whether the tile touches an allowed detail box, or the
+// wider 3D horizon at low zoom. It never enables the gaps between new regions.
 func inBounds(z, x, y int) bool {
 	n := float64(int(1) << z)
 	lon := func(x int) float64 { return float64(x)/n*360 - 180 }
 	lat := func(y int) float64 { return math.Atan(math.Sinh(math.Pi*(1-2*float64(y)/n))) * 180 / math.Pi }
 	w, e := lon(x), lon(x+1)
 	nl, sl := lat(y), lat(y+1)
-	b := Bounds
-	if z <= horizonMaxZoom {
-		b = HorizonBounds
-	}
-	if e >= b[0] && w <= b[2] && nl >= b[1] && sl <= b[3] {
+	touches := func(b [4]float64) bool { return e >= b[0] && w <= b[2] && nl >= b[1] && sl <= b[3] }
+	if z <= coverage.HorizonMaxZoom && touches(coverage.Horizon) {
 		return true
 	}
 	// Champagne is a separate extent: do not open the Paris high-zoom relay.
-	return z > horizonMaxZoom && e >= 2.95 && w <= 5.1 && nl >= 47.8 && sl <= 49.5
+	if z > coverage.HorizonMaxZoom && (touches(coverage.Detail) || touches(coverage.Champagne)) {
+		return true
+	}
+	for _, b := range coverage.NewRegions {
+		if touches(b) {
+			return true
+		}
+	}
+	return false
 }
 
 func (p *Proxy) serve(parse func(*http.Request) (resource, bool)) http.HandlerFunc {

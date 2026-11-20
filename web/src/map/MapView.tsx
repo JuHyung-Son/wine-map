@@ -10,7 +10,7 @@ import type { ParcelViewport } from "../champagne";
 import type { ChampagneMapData } from "./champagneLayers";
 import { getLocale, translate, useLocale } from "../locale";
 import { useEffect, useRef, useState } from "react";
-import type { RegionConfig } from "../regions";
+import { REGION_LIST, type RegionConfig } from "../regions";
 import * as maplibregl from "maplibre-gl";
 import type { Map as MLMap, StyleSpecification } from "maplibre-gl";
 import type { FeatureCollection } from "geojson";
@@ -33,6 +33,7 @@ import {
 } from "./style";
 import { appellationLabel, appellationLabelLayers, applyToggles, syncBuildings, extraLabelLayers, type LayerToggles } from "./extraLayers";
 import { registerRetryProtocol } from "./retry";
+import { FRANCE_OVERVIEW_END, franceOverview } from "./franceLayers";
 
 export interface FocusRequest {
   bbox: [number, number, number, number];
@@ -48,9 +49,10 @@ export interface Inset {
 }
 
 /** "producer" and "wine" belong to the region of their data, not of the kind */
-export type FeatureKind = "origin" | "origin-unit" | "municipality" | "region" | "priorat" | "vineyard" | "ava" | "lieudit" | "chateau" | "bx" | "rh" | "producer" | "wine" | "parcel" | "champagne-lieu" | "commune" | "district";
+export type FeatureKind = "origin" | "origin-unit" | "municipality" | "region" | "priorat" | "vineyard" | "ava" | "lieudit" | "chateau" | "bx" | "rh" | "fr" | "producer" | "wine" | "parcel" | "champagne-lieu" | "commune" | "district";
 
 interface Props {
+  franceAvailable?: boolean;
   pickingAnnotation?: boolean;
   filming?: boolean;
   sceneVersion?: number;
@@ -203,6 +205,7 @@ export function MapView(props: Props) {
   const overlays = (): Overlays => ({
     origin: location.origin,
     koreanLabels: getLocale() === "ko",
+    franceAvailable: state.current.franceAvailable,
     selectionGeometry:selectionGeometry.current,
     champagne: state.current.champagne,
     rhoneOutlines: state.current.rhoneOutlines,
@@ -271,6 +274,8 @@ export function MapView(props: Props) {
     const foldCredits = () => {
       const credits = container.current?.querySelector<HTMLDetailsElement>(".maplibregl-ctrl-attrib");
       if (credits) {
+        // A blank first-frame plan style has no attributions yet.
+        credits.classList.add("maplibregl-compact");
         credits.classList.remove("maplibregl-compact-show");
         credits.open = false;
       }
@@ -340,6 +345,12 @@ export function MapView(props: Props) {
     const avaChoice = new maplibregl.Popup({closeButton:true,closeOnClick:true,offset:12,className:"ava-choice",maxWidth:"280px"});
     let hovered: string | null = null;
     let hoverFill: string | null = null;
+    let hoveredFrance: string | null = null;
+    const setFranceHover = (id: string | null) => {
+      if (hoveredFrance === id) return;
+      hoveredFrance = id;
+      for (const layer of ["france-hover-fill", "france-hover-line"]) if (map.getLayer(layer)) map.setFilter(layer, idsFilter(id ? [id] : []));
+    };
 
     type Hit = { kind: "climat" | FeatureKind; id: string; name: string };
     const shown = (id: string) => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none";
@@ -349,7 +360,7 @@ export function MapView(props: Props) {
       const regionLayers=map.getStyle().layers.filter(l=>l.id.endsWith("-boundary-fill")).map(l=>l.id);
       const municipalLayers=map.getStyle().layers.filter(l=>/-municipal-boundary-(hit|label|outline)$/.test(l.id)).map(l=>l.id);
       const geoLayers=map.getStyle().layers.filter(l=>/-geography-(fill|label)$/.test(l.id)).map(l=>l.id);
-      const layers = [...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill"].filter(shown);
+      const layers = [...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill", "france-overview-label", "france-label", "france-fill"].filter(shown);
       if (!layers.length) return null;
       const feats = map.queryRenderedFeatures(point, { layers });
       const top = (layer: string) => {
@@ -359,6 +370,8 @@ export function MapView(props: Props) {
       };
       const origin = top("region-origin-label");
       if(origin) return {kind:"region",id:String(origin.properties.regionId),name:String(origin.properties.name)};
+      const franceRegion = top("france-overview-label");
+      if (franceRegion) return {kind:"region", id:String(franceRegion.properties.region), name:String(franceRegion.properties.name)};
       const label = top("cp-lieu-label");
       const dm = top("domaine-dot");
       // A registered cellar pin sits on top of the commune/lieu polygons.
@@ -373,6 +386,8 @@ export function MapView(props: Props) {
       if (lieu) return {kind:"champagne-lieu",id:String(lieu.properties.id),name:String(lieu.properties.name)};
       if (cc) return { kind: "commune", id: cc.properties.id as string, name: cc.properties.name as string };
       if (dm) return { kind: "producer", id: dm.properties.id as string, name: dm.properties.name as string };
+      const franceLabel = top("france-label");
+      if (franceLabel) return { kind: "fr", id: String(franceLabel.properties.id), name: String(franceLabel.properties.name) };
       const ch = top("chateau-dot");
       if (ch) return { kind: "chateau", id: ch.properties.id as string, name: ch.properties.name as string };
       const ld = top("ld-hit");
@@ -412,6 +427,15 @@ export function MapView(props: Props) {
         const id = bx.properties.id as string;
         return { kind: "bx", id, name: state.current.names.get(id) ?? id };
       }
+      const france = feats.filter(f => f.layer.id === "france-fill").sort((a, b) =>
+        Number(a.properties.area ?? Infinity) - Number(b.properties.area ?? Infinity)
+        || Number(!!b.properties.grand_cru) - Number(!!a.properties.grand_cru)
+        || String(a.properties.id).localeCompare(String(b.properties.id)))[0];
+      if (france) {
+        if (map.getZoom() >= FRANCE_OVERVIEW_END) return { kind:"fr", id:String(france.properties.id), name:String(france.properties.name) };
+        const region = REGION_LIST.find(r => r.id === france.properties.region);
+        if (region) return { kind:"region", id:region.id, name:region.name };
+      }
       return null;
     };
     const soilAt = (point: maplibregl.PointLike) => {
@@ -445,6 +469,7 @@ export function MapView(props: Props) {
           map.getCanvas().style.cursor = "crosshair";
           popup.remove();
           setHover(null);
+          setFranceHover(null);
           state.current.onDrawMove([e.lngLat.lng, e.lngLat.lat]);
           return;
         }
@@ -452,6 +477,7 @@ export function MapView(props: Props) {
         map.getCanvas().style.cursor = h ? "pointer" : "";
         setHover(h?.kind === "climat" ? h.id : null);
         if (map.getLayer("ava-hover")) map.setFilter("ava-hover",idsFilter(h?.kind === "ava" ? [h.id] : []));
+        setFranceHover(h?.kind === "fr" ? h.id : null);
         for (const layer of map.getStyle().layers) if(layer.id.endsWith("-geography-hover")) map.setFilter(layer.id,idsFilter(h?.kind === "origin-unit" ? [h.id] : []));
         const labelledAVA = h?.kind === "ava" && map.queryRenderedFeatures({layers:["ava-label","ava-parent-label","ava-selected-label"]}).some(f=>f.properties.id===h.id);
         const text = [labelledAVA || h?.kind === "champagne-lieu" ? "" : h?.name, soilAt(e.point)].filter(Boolean).join("\n");
@@ -464,6 +490,7 @@ export function MapView(props: Props) {
       popup.remove();
       setHover(null);
       if (map.getLayer("ava-hover")) map.setFilter("ava-hover",idsFilter([]));
+      setFranceHover(null);
       for (const layer of map.getStyle().layers) if(layer.id.endsWith("-geography-hover")) map.setFilter(layer.id,idsFilter([]));
     });
     map.on("click", (e) => {
@@ -517,6 +544,7 @@ export function MapView(props: Props) {
       avaChoice.remove();
       hovered = null;
       hoverFill = null;
+      hoveredFrance = null;
     };
     return () => {
       cancelAnimationFrame(frame);
@@ -531,9 +559,10 @@ export function MapView(props: Props) {
 
   // Switch basemap, keeping overlays, selection and terrain.
   const appliedReload = useRef(props.sceneReload);
-  const appliedBase = useRef(props.config.basemapProvider === "usgs" || basemap === "satellite" ? `${basemap}:${props.config.id}:${!!props.config.priorat}` : "");
+  const styleKey = `${basemap}:${props.config.id}:${!!props.config.priorat}:${!!props.franceAvailable}`;
+  const appliedBase = useRef(props.config.basemapProvider === "usgs" || basemap === "satellite" ? styleKey : "");
   useEffect(() => {
-    const key = `${basemap}:${props.config.id}:${!!props.config.priorat}`;
+    const key = styleKey;
     if (key === appliedBase.current && props.sceneReload === appliedReload.current) { props.onStyleBusy?.(false); return; }
     let cancelled = false;
     props.onStyleBusy?.(true);
@@ -562,7 +591,7 @@ export function MapView(props: Props) {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [basemap, props.config.id, props.config.priorat, props.sceneVersion, props.sceneReload]);
+  }, [styleKey, props.sceneVersion, props.sceneReload]);
 
   // MapLibre owns these DOM controls; update their labels without recreating
   // the map or moving the camera when the language changes.
@@ -766,6 +795,14 @@ export function MapView(props: Props) {
   }, [props.layers]);
   useEffect(() => {
     const map = mapRef.current;
+    if (!map || !props.franceAvailable) return;
+    whenReady(map, () => {
+      const overview = franceOverview();
+      if (overview.type === "geojson") (map.getSource("france-overview") as maplibregl.GeoJSONSource | undefined)?.setData(overview.data);
+    });
+  }, [locale, props.franceAvailable]);
+  useEffect(() => {
+    const map = mapRef.current;
     if (map) whenReady(map, () => (map.getSource("chateaux") as maplibregl.GeoJSONSource | undefined)?.setData(state.current.chateaux));
   }, [props.chateaux]);
   useEffect(() => {
@@ -787,6 +824,7 @@ export function MapView(props: Props) {
       for (const id of ["cp-pick", "cp-lieu-pick", "cp-lieu-pick-fill"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.champagne ?? []));
       if (map.getLayer("ld-pick")) map.setFilter("ld-pick",idsFilter(p.lieuxdits));
       for (const id of ["rh-pick", "rh-ld-pick"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.rhone));
+      for (const id of ["france-pick-fill", "france-pick-line"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.france ?? []));
       if (map.getLayer("vineyard-point-pick")) map.setFilter("vineyard-point-pick",["all",["==",["get","location_kind"],"point"],vineyardPickFilter(p.vineyard ?? [])]);
       if (map.getLayer("vineyard-pick")) map.setFilter("vineyard-pick",["all",["!=",["geometry-type"],"Point"],vineyardPickFilter(p.vineyard ?? [])]);
       for (const id of ["ava-pick", "ava-selected-label"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.ava));

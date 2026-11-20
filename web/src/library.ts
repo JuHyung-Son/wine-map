@@ -1,4 +1,4 @@
-export const ITEM_KINDS = ["vineyard", "priorat", "climat", "ava", "lieudit", "bx", "chateau", "producer", "wine"] as const;
+export const ITEM_KINDS = ["vineyard", "priorat", "climat", "ava", "lieudit", "bx", "fr", "chateau", "producer", "wine"] as const;
 export type ItemKind = typeof ITEM_KINDS[number];
 export interface LibraryItem { kind: ItemKind; id: string; name: string }
 export interface Library { saved: LibraryItem[]; recent: LibraryItem[] }

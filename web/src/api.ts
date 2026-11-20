@@ -1,4 +1,5 @@
 import type { BBox } from "./tree";
+import type { FranceRegionId } from "./regions";
 export type Grade = "regional" | "village" | "premier" | "grand";
 
 export interface Entry {
@@ -88,7 +89,7 @@ export interface Owners {
 }
 
 /** A place a wine or producer is tied to, by reference "kind:id". */
-export type PlaceKind = "origin-unit" | "origin" | "priorat" | "vineyard" | "commune" | "champagne-lieu" | "ava" | "climat" | "lieudit" | "bx" | "rh" | "chateau";
+export type PlaceKind = "origin-unit" | "origin" | "priorat" | "vineyard" | "commune" | "champagne-lieu" | "ava" | "climat" | "lieudit" | "bx" | "rh" | "fr" | "chateau";
 
 export interface Place {
   designation?: "DOCG" | "DOC" | "IGT";
@@ -267,6 +268,22 @@ export interface Bordeaux {
   chateaux: (Chateau & { tier: string | number; coord_src?: string; wikidata?: string })[];
 }
 
+export interface FranceEntry {
+  id: string;
+  region: FranceRegionId;
+  name: string;
+  kind: "appellation" | "geographical-denomination";
+  source_url: string;
+  note?: Record<"ko" | "en" | "ja", string>;
+  bbox?: BBox;
+}
+
+export interface FranceIndex {
+  source: string;
+  source_file: string;
+  regions: { id: FranceRegionId; entries: FranceEntry[] }[];
+}
+
 export interface Geology {
   source: string;
   liths: { key: string; ko: string }[];
@@ -303,7 +320,7 @@ export interface SearchResult {
   region: string;
   score: number;
   /** absent for Burgundy climats */
-  type?: "priorat" | "vineyard" | "lieudit" | "bx" | "ava" | "rh" | "chateau" | "producer" | "wine";
+  type?: "priorat" | "vineyard" | "lieudit" | "bx" | "ava" | "rh" | "fr" | "chateau" | "producer" | "wine";
   note?: string;
   bbox?: [number, number, number, number];
 }
@@ -356,6 +373,7 @@ export const api = {
   rhone: () => getJSON<RhoneIndex>("/api/rhone"),
  rhoneDetail: (id: string) => getJSON<{entry: RhoneEntry; geol: GeolBrief[]}>(`/api/rhone/${encodeURIComponent(id)}`),
   bordeaux: () => getJSON<Bordeaux>("/api/bordeaux"),
+  france: () => getJSON<FranceIndex>("/api/france"),
   geology: () => getJSON<Geology>("/api/geology"),
   producers: () => getJSON<ProducerBrief[]>("/api/producers"),
   producer: (id: string, signal?: AbortSignal) => getJSON<Producer>(`/api/producer/${encodeURIComponent(id)}`, signal),

@@ -3,8 +3,9 @@ import type {Map as MLMap} from 'maplibre-gl';
 import {AVA_REGIONS, REGION_LIST, type LegendRow} from '../regions';
 import {LITH_COLOR, LITH_LEGEND} from './extraLayers';
 import type {Basemap} from './style';
+import {FRANCE_GRAND_CRU_COLOR, FRANCE_OVERVIEW_END} from './franceLayers';
 
-export interface VisibleLegend {layers:string[]; avaRegions:string[]}
+export interface VisibleLegend {layers:string[]; avaRegions:string[]; franceRegions?:string[]; franceDetail?:boolean; franceGrandCru?:boolean}
 export const EMPTY_LEGEND:VisibleLegend={layers:[],avaRegions:[]};
 const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.municipalBoundary?.legend?[`${r.id}-municipal-boundary-outline`]:[]),...(r.geographicalBoundaries?[`${r.geographicalBoundaries.id}-geography-fill`,`${r.geographicalBoundaries.id}-geography-outline`]:[]),...(r.pointLegendLayers??[]),...(r.contextMap?[`${r.contextMap.id}-outline`,`${r.contextMap.id}-label`]:[])])), 'vineyard-fill','vineyard-line','vineyard-dot','geol-fill'];
 
@@ -19,7 +20,10 @@ export function readVisibleLegend(map:MLMap):VisibleLegend {
   if(b.getWest()<e && b.getEast()>w && b.getSouth()<n && b.getNorth()>s) layers.add(id);
  }
  const avas=features.filter(f=>f.layer.id==='ava-fill'||f.layer.id==='ava-outline');
- return {layers:[...layers].sort(),avaRegions:[...new Set(avas.map(f=>String(f.properties.region)))].sort()};
+ const france=features.filter(f=>f.layer.id==='france-fill'||f.layer.id==='france-outline');
+ const franceDetail=france.length>0&&map.getZoom()>=FRANCE_OVERVIEW_END;
+ return {layers:[...layers].sort(),avaRegions:[...new Set(avas.map(f=>String(f.properties.region)))].sort(),
+  ...(france.length?{franceRegions:[...new Set(france.map(f=>String(f.properties.region)))].sort(),franceDetail,franceGrandCru:franceDetail&&france.some(f=>f.properties.grand_cru===true)}:{})};
 }
 
 export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisItems:Record<string,[string,string][]>):LegendRow[] {
@@ -32,7 +36,13 @@ export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisI
   if(r.geographicalBoundaries&&has([`${r.geographicalBoundaries.id}-geography-fill`,`${r.geographicalBoundaries.id}-geography-outline`]))rows.push({...r.geographicalBoundaries.legend,items:r.geographicalBoundaries.legend.items.map(([,label])=>[r.geographicalBoundaries!.color??(base==='satellite'?'#e9ddc8':'#6e5b4b'),label])});
   if(r.municipalBoundary?.legend&&has([`${r.id}-municipal-boundary-outline`]))rows.push(r.municipalBoundary.legend);
   if(r.pointLegend && has(r.pointLegendLayers??[])) rows.push(r.pointLegend);
-  if(!analysis && r.appellationKind!=='ava' && has(r.legendLayers)) rows.push(r.areaLegend);
+  if(!analysis && r.appellationKind!=='ava' && has(r.legendLayers)) {
+   const fr=r.france;
+   if(!fr) rows.push(r.areaLegend);
+   else if(visible.franceRegions?.includes(r.id)) rows.push({...r.areaLegend,items:r.areaLegend.items
+    .filter(([color])=>visible.franceGrandCru || color!==FRANCE_GRAND_CRU_COLOR)
+    .map(([color,label])=>[visible.franceDetail&&color===fr.color ? fr.detailColor??color : color,label])});
+  }
  }
  if(analysis) rows.push({name:analysis==='slope'?'경사':'향',title:analysis==='slope'?'경사':'향',items:analysisItems[analysis]});
  if(has(['ava-fill','ava-outline'])) {
