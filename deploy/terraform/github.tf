@@ -1,5 +1,8 @@
 # GitHub Actions deploys with short-lived OIDC credentials (no stored keys).
-# Created only once var.github_repo is set.
+# Created only once var.github_repo is set (see terraform.tfvars.example).
+# The trust subject is the master branch. Jobs that set `environment:`
+# receive a different subject (`repo:<github_repo>:environment:<name>`)
+# and would not match this condition.
 locals {
   github = var.github_repo != ""
 }
@@ -22,8 +25,8 @@ resource "aws_iam_role" "deploy" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          # main branch only
-          "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}:ref:refs/heads/main"
+          # master branch only. workflow_dispatch on any other ref must not match.
+          "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}:ref:refs/heads/master"
         }
       }
     }]

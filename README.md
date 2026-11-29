@@ -167,7 +167,7 @@ IGN 타일 중계·캐시 (`internal/ign`, `/ign/...`): 브라우저는 IGN에 �
 
 ## 배포 (AWS 서울, `deploy/`)
 
-개발 환경 없이 운영 하나만 둔다. 확인은 로컬(서버 + 브라우저 스크립트)에서 하고 main에 올리면 운영에 나간다.
+개발 환경 없이 운영 하나만 둔다. 확인은 로컬(서버 + 브라우저 스크립트)에서 하고, 테스트는 pull request와 `master` push에서 CI가 자동으로 실행한다. 운영 배포는 머지된 최신 `master`에서 소유자가 승인한 뒤 수동으로만 한다.
 
 ```
 사용자 ─ CloudFront(HTTPS, 원본 Cache-Control 따름) ─ EC2 t4g.small :8090 (CloudFront 대역만 허용, SSH 없음·SSM)
@@ -175,8 +175,8 @@ IGN 타일 중계·캐시 (`internal/ign`, `/ign/...`): 브라우저는 IGN에 �
 S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파이프라인 결과 2.3GB)
 ```
 
-- 인프라: `deploy/terraform` (AWS 프로필 `sonju0427`, state는 로컬). `github_repo`를 정하면 GitHub OIDC 배포 역할이 생긴다. 도메인 `winegis.com`(Route 53 등록, 호스팅 영역은 등록 시 생성된 것을 읽기만 함): ACM 인증서(us-east-1, DNS 검증), apex·www의 A/AAAA 별칭, www는 CloudFront Function으로 apex에 301.
-- 코드 배포: `deploy/release.sh`는 별도 배포 승인을 받은 깨끗한 `master`에서만 실행한다. 현재 커밋의 서버·웹·content를 빌드해 S3에 올리고 SSM으로 전환하며, 헬스 체크 실패 시 직전 릴리스로 복구한다. 미커밋 우회 배포는 지원하지 않는다. `.github/workflows/deploy.yml`의 `main` 자동 배포 설정은 현재 정책과 불일치하므로 정상 배포 경로로 사용하지 않는다.
+- 인프라: `deploy/terraform` (AWS 프로필 `sonju0427`, state는 로컬). `github_repo`를 정하면 GitHub OIDC 배포 역할이 생긴다. 예시 값은 `JuHyung-Son/wine-map`(`deploy/terraform/terraform.tfvars.example`)이고, 신뢰 `sub`는 `repo:JuHyung-Son/wine-map:ref:refs/heads/master`다. 이 조건을 반영하는 apply는 소유자가 `plan -out`으로 IAM 변경을 확인한 뒤에 한다. 도메인 `winegis.com`(Route 53 등록, 호스팅 영역은 등록 시 생성된 것을 읽기만 함): ACM 인증서(us-east-1, DNS 검증), apex·www의 A/AAAA 별칭, www는 CloudFront Function으로 apex에 301.
+- 코드 배포: `deploy/release.sh`는 별도 배포 승인을 받은 깨끗한 `master`에서만 실행한다. 현재 커밋의 서버·웹·content를 빌드해 S3에 올리고 SSM으로 전환하며, 헬스 체크 실패 시 직전 릴리스로 복구한다. 미커밋 우회 배포는 지원하지 않는다. GitHub Actions에서는 `.github/workflows/deploy.yml`을 `workflow_dispatch`로만 실행한다. 대상이 `refs/heads/master`이고 그 커밋의 CI가 성공한 경우에만 `release.sh`로 진행한다. CI 성공이나 master 머지는 배포 승인이 아니며, 배포할 때마다 소유자의 승인이 필요하다.
 - 방문 통계: Google Analytics 4. `web/.env.production`에 `VITE_GA_ID=G-...`(측정 ID, 공개값)를 넣고 빌드하면 켜진다. 운영 호스트(`winegis.com`)의 프로덕션 빌드에서만 동작하고, 로컬·브라우저 스크립트에서는 아무것도 보내지 않는다(`web/src/analytics.ts`). 이벤트: `search`, `select_climat`, `select_feature`, `region_change`, `layer_toggle`, `analysis_layer`, `terrain_3d`, `profile_draw`, `story_open`, `guide_close`, `contact_sent`, `exception`(화면 오류, 페이지당 최대 10건).
 - 데이터 배포: 파이프라인을 돌린 뒤 `AWS_PROFILE=sonju0427 deploy/upload-data.sh [버전]`. 현재와 직전 데이터만 서버에 남긴다. 첫 배포는 데이터 -> 코드 순서다(데이터가 없으면 서버가 뜨지 않는다).
 - 두 스크립트 모두 `WINEMAP_BUCKET`, `WINEMAP_INSTANCE`, `WINEMAP_DISTRIBUTION`(terraform output)이 필요하고, 배포가 끝나면 CloudFront 캐시 전체(`/*`)를 무효화한다.

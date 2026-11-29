@@ -126,9 +126,17 @@ func TestPrioratParcelsUseSharedViewport(t *testing.T) {
 }
 
 func TestPrioratClassification(t *testing.T) {
+	// Pipeline output is gitignored. Other build tests skip when it is absent
+	// so a clean checkout (CI) does not panic on a nil catalog.
+	if _, err := os.Stat(filepath.Join(buildDir, "priorat.json")); os.IsNotExist(err) {
+		t.Skip("no build output; run the pipeline first")
+	}
 	s := &Server{}
-	if err := s.loadPriorat("../../.data/build"); err != nil {
+	if err := s.loadPriorat(buildDir); err != nil {
 		t.Fatal(err)
+	}
+	if s.priorat == nil || s.priorat.Boundaries == nil {
+		t.Fatal("priorat data missing")
 	}
 	if len(s.priorat.Entries) != 488 || len(s.priorat.Boundaries.Features) != 569 {
 		t.Fatal("classification missing")

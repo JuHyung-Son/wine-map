@@ -1,47 +1,122 @@
 name: deploy
 
-# Every push to main goes to production (there is no staging); the server
-# health-checks the new release and rolls back on failure.
+# Production only. There is no staging environment.
+# Run by hand from the latest master, after the owner approves that deploy.
+# A green CI run is required and is not approval.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
+# One production deploy at a time. A later run waits; it is not cancelled.
 concurrency:
   group: deploy
   cancel-in-progress: false
 
 permissions:
   contents: read
-  id-token: write # OIDC to AWS
 
 jobs:
+  guard:
+    name: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Require master and a successful CI run for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF" != "refs/heads/master" ]; then
+            echo "::error::운영 배포는 refs/heads/master 에서만 실행할 수 있습니다 (현재 ${GITHUB_REF})."
+            exit 1
+          fi
+          resp=$(gh api -H "Accept: application/vnd.github+json" \
+            "/repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${GITHUB_SHA}&per_page=100")
+          result=$(jq -r --arg sha "$GITHUB_SHA" '
+            [.workflow_runs[] | select(.head_sha == $sha)]
+            | sort_by(.run_number)
+            | if length == 0 then
+                "MISSING"
+              else
+                (last | "\(.status)|\(.conclusion // "")|\(.html_url)")
+              end
+          ' <<<"$resp")
+          if [ "$result" = "MISSING" ]; then
+            echo "::error::이 커밋(${GITHUB_SHA})의 CI 실행이 없습니다. master에 올라간 뒤 CI가 성공해야 배포할 수 있습니다."
+            exit 1
+          fi
+          status=${result%%|*}
+          rest=${result#*|}
+          conclusion=${rest%%|*}
+          url=${rest#*|}
+          if [ "$status" != "completed" ] || [ "$conclusion" != "success" ]; then
+            echo "::error::이 커밋의 최신 CI가 성공이 아닙니다 (${status}/${conclusion}). ${url}"
+            exit 1
+          fi
+          echo "CI succeeded for ${GITHUB_SHA}: ${url}"
+
   deploy:
+    name: deploy
+    needs: guard
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    # environment: production
+    # 비공개 저장소의 environment protection rules는 GitHub Pro·Team·Enterprise가
+    # 필요하다. Free 비공개 저장소에서 environment 키를 켜면 job이 시작되지
+    # 않을 수 있어 주석으로 둔다. 배포 승인은 GitHub environment가 아니라
+    # 소유자가 최신 master에서 이 워크플로를 직접 실행하는 절차로 남긴다.
+    # 이 줄을 켤 경우 OIDC sub는 repo:JuHyung-Son/wine-map:environment:production
+    # 으로 바뀐다. deploy/terraform/github.tf의 sub를 그 값으로 맞추고 apply하기
+    # 전에는 켜지 않는다.
     env:
       AWS_REGION: ap-northeast-2
       WINEMAP_BUCKET: ${{ vars.WINEMAP_BUCKET }}
       WINEMAP_INSTANCE: ${{ vars.WINEMAP_INSTANCE }}
       WINEMAP_DISTRIBUTION: ${{ vars.WINEMAP_DISTRIBUTION }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v5
+
+      - name: Attach HEAD to master
+        run: git checkout -B master "${GITHUB_SHA}"
+
+      - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
-      - uses: actions/setup-node@v4
+
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - name: Test
-        run: |
-          go vet ./...
-          go test ./...
-          cd web && npm ci --no-audit --no-fund && npx vitest run
-      - uses: aws-actions/configure-aws-credentials@v4
+
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE }}
           aws-region: ap-northeast-2
+
+      - name: Confirm release.sh can run
+        run: |
+          set -euo pipefail
+          branch=$(git branch --show-current)
+          if [ "$branch" != master ]; then
+            echo "::error::release.sh는 현재 브랜치가 master인지 확인합니다 (현재 ${branch:-detached})."
+            exit 1
+          fi
+          if [ "$(git rev-parse HEAD)" != "${GITHUB_SHA}" ]; then
+            echo "::error::체크아웃된 커밋이 배포 대상과 다릅니다."
+            exit 1
+          fi
+          dirty=$(git status --porcelain)
+          if [ -n "$dirty" ]; then
+            echo "::error::작업 트리가 깨끗하지 않아 release.sh가 배포를 거부합니다."
+            printf '%s\n' "$dirty"
+            exit 1
+          fi
+
       - name: Deploy
         run: deploy/release.sh

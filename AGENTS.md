@@ -152,8 +152,8 @@ CHROME=<chrome-headless-shell 경로> node web/scripts/<name>.mjs [base_url]
 
 - **운영 배포는 `master` 브랜치에서만 허용한다.** 다른 브랜치와 detached HEAD에서는 코드·콘텐츠 배포 및 지도 데이터 업로드·전환을 하지 않는다.
 - 배포 직전에 실제 배포할 워크트리에서 `git branch --show-current`가 정확히 `master`인지 확인한다. 다른 브랜치라면 배포를 중단하고, 승인된 범위에서 커밋·master 머지와 검증을 완료한다.
-- `ALLOW_UNCOMMITTED=1`, 직접 AWS/SSM 호출 또는 CI를 이용해 이 제한을 우회하지 않는다. 스크립트에 차단 장치가 없더라도 이 규칙을 적용한다.
-- master 머지는 운영 배포 승인이 아니다. 배포는 사용자의 별도 승인이 있을 때만 수행한다.
+- `ALLOW_UNCOMMITTED=1`, 직접 AWS/SSM 호출 또는 CI를 이용해 이 제한을 우회하지 않는다. 스크립트에 차단 장치가 없더라도 이 규칙을 적용한다. `.github/workflows/ci.yml`은 pull request와 `master` push에서 테스트와 비밀 검사만 실행한다. CI는 배포하지 않으며 이 제한을 넘지 않는다.
+- master 머지는 운영 배포 승인이 아니다. 운영 코드 배포는 머지된 최신 `master`에서 `.github/workflows/deploy.yml`을 수동으로 실행할 때만 Actions에서 이루어지고, 실행할 때마다 소유자의 별도 승인이 필요하다. 그 커밋의 CI 성공은 배포 조건일 뿐 승인을 대신하지 않는다.
 - 현재 `release.sh`는 `master`와 깨끗한 작업 트리를 검사하지만 `upload-data.sh`에는 브랜치 검사가 없다. 데이터 업로드 전에도 위 조건을 직접 확인한다.
 - AWS SSO가 만료되면 `sjh` 프로필을 사용한다. 프로필 전환 후 대상 계정·리소스가 맞는지 확인하며, 인증 갱신은 운영 변경 승인을 대신하지 않는다.
 
@@ -183,7 +183,7 @@ deploy/contacts.sh         # 새 문의 읽기 (.data/contact-inbox에 보관)
 - `release.sh`는 커밋되지 않은 변경이 있으면 거부하고, 현재 작업 트리의 서버·웹·content를 빌드해 묶는다. 검사 이후 빌드 중에도 같은 작업 트리를 수정하지 않는다. 배포 전에 `go build ./...`, 웹 build, 관련 브라우저 스크립트를 통과시킨다.
 - 서버의 `winemap-deploy`는 링크를 바꾼 뒤 `/api/climats` 헬스 체크가 실패하면 직전 릴리스로 되돌린다. 두 스크립트 모두 끝에 CloudFront `/*` 무효화를 한다(월 1,000경로 무료, `/*`는 1건).
 - 서버 명령은 `. deploy/lib.sh && on_server "<cmd>"`(SSM). 서버 유닛: `winemap`(서버), `winemap-contact.timer`, `winemap-warm`(IGN 캐시 미리 채우기, 낮은 우선순위).
-- CI 주의: `.github/workflows/deploy.yml`은 현재 `main` push 및 수동 실행에서 `release.sh`를 호출하도록 남아 있어 `master` 전용·별도 배포 승인 정책과 불일치한다. 정상 배포 경로로 간주하거나 우회하지 않는다. CI를 활성화·수정할 때는 브랜치와 승인 절차를 먼저 정합화한다. 로컬 설정만으로 원격 CI의 활성 여부를 단정하지 않는다.
+- CI는 `.github/workflows/ci.yml`이 pull request와 `master` push에서 Go `vet`/`test`, 웹 typecheck·vitest, gitleaks 비밀 검사를 실행한다. 운영 배포 워크플로 `.github/workflows/deploy.yml`은 `workflow_dispatch`만 받는다. `github.ref`가 `refs/heads/master`이고 그 커밋의 CI가 성공한 뒤에만 `release.sh`를 실행하며, 배포끼리는 겹치지 않게 한 번에 하나만 진행한다. 자격은 저장소 변수 `AWS_DEPLOY_ROLE`(OIDC, 정적 키 없음)과 `WINEMAP_BUCKET`/`WINEMAP_INSTANCE`/`WINEMAP_DISTRIBUTION`이다. Actions에서도 `release.sh`의 master·깨끗한 작업 트리 검사를 유지한다. CI 성공으로 이 승인 절차를 건너뛰지 않는다.
 
 ### terraform (`deploy/terraform`)
 
@@ -191,6 +191,7 @@ deploy/contacts.sh         # 새 문의 읽기 (.data/contact-inbox에 보관)
 - Route 53 호스팅 영역은 도메인 구매 때 생긴 것을 data로 읽기만 한다. 관리 대상 레코드: ACM 검증 CNAME, apex·www A/AAAA 별칭, apex TXT(Google Search Console `google-site-verification`, 지우면 인증이 풀린다).
 - `ec2.tf`는 `user_data_replace_on_change = true`다. `user_data.sh.tftpl`을 고치고 apply하면 EC2가 교체되어 IGN 캐시와 서버 디스크가 사라진다. plan에서 replace 여부를 반드시 확인한다.
 - apply 전 항상 `plan -out`으로 변경 목록을 확인한다. IAM·보안 그룹·EC2 교체가 포함되면 사람의 승인을 받는다.
+- GitHub 배포 역할의 OIDC `sub`는 `repo:<github_repo>:ref:refs/heads/master`다. `github_repo` 예시는 `deploy/terraform/terraform.tfvars.example`의 `JuHyung-Son/wine-map`이다. 로컬 `terraform.tfvars`가 없으면 그 파일을 복사하고, 이미 값이 있으면 유지한다. 신뢰 조건을 코드에서 바꾼 뒤에는 승인된 `plan -out`으로 IAM 변경만 확인한 다음 apply 한다.
 
 ## 검색 등록·분석
 
@@ -214,6 +215,6 @@ uv run deploy/ga_setup.py --key /Users/juhyung/.winegis/ga-sa.json
 ## 하지 말 것
 
 - 비밀값(GA 키, AWS 자격 증명)을 코드·로그·문서·커밋에 남기기.
-- 사람의 승인 없이: 커밋·push, `terraform apply`(특히 IAM·EC2 교체), 운영 배포, S3 데이터·문의 삭제.
+- 사람의 승인 없이: 커밋·push, `terraform apply`(특히 IAM·EC2 교체), 운영 배포, S3 데이터·문의 삭제. CI가 성공했거나 배포 워크플로를 실행할 권한이 있다는 이유만으로 운영 배포를 시작하지 않는다.
 - 로컬 서버를 `127.0.0.1` 밖으로 바인드하기.
 - 출처 없는 콘텐츠 추가, 검증되지 않은 Google Maps 검색 결과를 밭 위치로 대체하기.
