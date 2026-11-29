@@ -121,7 +121,9 @@ resource "aws_instance" "server" {
   # A newer AMI must not replace the server on every plan; OS packages
   # update in place (dnf-automatic, see user_data).
   lifecycle {
-    ignore_changes = [ami]
+    # user_data_replace_on_change = true이므로 템플릿과 실제 서버 값이 다르면 plan이 EC2 교체(디스크·IGN 캐시 소실)를 잡는다.
+    # 다른 리소스(IAM 등) apply가 서버 교체에 끌려가지 않도록 무시한다. user_data 변경은 의도적으로 -replace로만 반영한다.
+    ignore_changes = [ami, user_data]
   }
 
   tags = {
