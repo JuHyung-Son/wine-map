@@ -1,0 +1,6 @@
+# GitHub Actions가 master에서 운영 배포 역할을 맡도록 할 때 사용한다.
+# 로컬 terraform.tfvars가 없으면 복사한다.
+#   cp deploy/terraform/terraform.tfvars.example deploy/terraform/terraform.tfvars
+# 이미 github_repo가 있으면 그 값을 유지한다. 이 값은 저장소 이름이며 비밀이 아니다.
+# apply는 소유자 승인 후 `terraform plan -out`으로 IAM 변경을 확인한 다음에만 한다.
+github_repo = "JuHyung-Son/wine-map"

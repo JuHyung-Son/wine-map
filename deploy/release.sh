@@ -1,7 +1,9 @@
 #!/bin/bash
 # Build and deploy the code (server + web + content) at the current commit.
 #   deploy/release.sh            build, upload, switch on the server
-# CI runs the same script on every push to main.
+# Refuses anything other than a clean master checkout.
+# GitHub Actions runs this only from the manual deploy workflow, and only
+# after that workflow has checked the ref and the CI result for this commit.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . deploy/lib.sh

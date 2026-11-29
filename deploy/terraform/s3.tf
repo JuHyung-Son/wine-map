@@ -1,4 +1,4 @@
-# Artifacts: releases/<sha>.tar.gz (server + web + content, from CI) and
+# Artifacts: releases/<sha>.tar.gz (server + web + content, from deploy/release.sh) and
 # data/<version>/ (pipeline output, uploaded by deploy/upload-data.sh).
 resource "aws_s3_bucket" "artifacts" {
   bucket_prefix = "${var.name}-artifacts-"

@@ -35,7 +35,7 @@ variable "availability_zone" {
 }
 
 variable "github_repo" {
-  description = "owner/name of the private GitHub repo allowed to deploy. Empty: no GitHub deploy role yet."
+  description = "owner/name of the private GitHub repo allowed to deploy from master. Example: JuHyung-Son/wine-map (deploy/terraform/terraform.tfvars.example). Empty: no GitHub deploy role yet."
   type        = string
   default     = ""
 }
