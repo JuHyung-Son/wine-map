@@ -7,3 +7,11 @@ dist/
 *.tfstate
 *.tfstate.*
 *.tfplan
+
+# 릴스·리서치 산출물과 미디어는 저장소에 넣지 않는다 (로컬 또는 S3 보관)
+outputs/
+output/
+*.mp4
+*.mov
+*.zip
+.DS_Store
