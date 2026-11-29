@@ -5,6 +5,7 @@
 - 기존 4개 산지는 [경계·검색 복구](france-existing-geometry-2026-11-20.md)와 [생산자·뀌베 보강](france-existing-content-2026-11-20.md)을 분리해 로컬에 반영했다. 보르도의 Pessac-Léognan 상세에는 [2026년 11월 승인 규정](https://info.agriculture.gouv.fr/boagri/document_administratif-e28efa61-5405-45cc-a24d-28f73e6589f6/telechargement)을 연결했다. 조건부 허용 품종은 개별 와인의 실제 블렌딩과 별개다.
 - 신규 10개 산지는 승인된 시안대로 **로컬 서비스 지도·검색·상세·산지 메뉴**에 연결했다. [대표 생산자 23곳과 뀌베 28종](france-new-producers-2026-11-20.md)을 26개 원산지에 직접 연결했다. 전체 생산자 목록이나 전체 카탈로그가 아니다. 후속 [RVF 중심 생산자·뀌베 보강](france-rvf-content-2026-11-20.md)은 별도로 기록했다.
 - 운영 지도/데이터·배포 설정 변경, 배포·커밋·push는 하지 않았다.
+- 이후 커밋 `9d28fd0`으로 2026-11-20 운영에 반영되었다. 위 문장은 작업 시점의 기록이며, 운영 확인 값은 [릴리스 노트](releases/2026-11-20-france-regions.md)에 있다.
 
 ## 신규 1차 카탈로그
 
