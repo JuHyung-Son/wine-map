@@ -7,10 +7,11 @@ locals {
   github = var.github_repo != ""
 }
 
-resource "aws_iam_openid_connect_provider" "github" {
-  count          = local.github ? 1 : 0
-  url            = "https://token.actions.githubusercontent.com"
-  client_id_list = ["sts.amazonaws.com"]
+# The account already has the GitHub OIDC provider (it is one per account and
+# other projects use it), so read it instead of creating or owning it here.
+data "aws_iam_openid_connect_provider" "github" {
+  count = local.github ? 1 : 0
+  url   = "https://token.actions.githubusercontent.com"
 }
 
 resource "aws_iam_role" "deploy" {
@@ -20,7 +21,7 @@ resource "aws_iam_role" "deploy" {
     Version = "2012-10-17"
     Statement = [{
       Effect    = "Allow"
-      Principal = { Federated = aws_iam_openid_connect_provider.github[0].arn }
+      Principal = { Federated = data.aws_iam_openid_connect_provider.github[0].arn }
       Action    = "sts:AssumeRoleWithWebIdentity"
       Condition = {
         StringEquals = {
