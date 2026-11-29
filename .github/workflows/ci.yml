@@ -5,6 +5,8 @@ on:
   pull_request:
   push:
     branches: [master]
+  # Lets the owner rerun CI by hand without a commit.
+  workflow_dispatch:
 
 # A newer commit on the same PR or branch cancels the older run.
 concurrency:
