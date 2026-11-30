@@ -89,6 +89,9 @@ func (s *Server) LoadContent(dir string) error {
 		}
 		producer.Vineyards = append(producer.Vineyards, place)
 	}
+	if err := s.linkProducerVillages(&w); err != nil {
+		return err
+	}
 	for _, producer := range w.views {
 		sort.Slice(producer.Vineyards, func(i, j int) bool { return producer.Vineyards[i].Name < producer.Vineyards[j].Name })
 	}

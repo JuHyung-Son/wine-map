@@ -284,11 +284,12 @@ export function VillagePanel({ entry, onPickId, onPickProducer, onZoom, ...shell
 export function ProducerPanel({
   id,
   onPickWine,
+  onPickProducer,
   onPickPlace,
   onHighlight,
   onZoom,
   ...shell
-}: Common & { id: string; onPickWine: (id: string) => void; onPickPlace: (p: Place) => void; onHighlight: (places: Place[], at?: [number, number]) => void; onZoom: (c: [number, number]) => void }) {
+}: Common & { id: string; onPickWine: (id: string) => void; onPickProducer: (id: string) => void; onPickPlace: (p: Place) => void; onHighlight: (places: Place[], at?: [number, number]) => void; onZoom: (c: [number, number]) => void }) {
   useLocale();
   const [p, setP] = useState<Producer | null>(null);
   useEffect(() => {
@@ -369,28 +370,97 @@ export function ProducerPanel({
           <p className="muted">{translate("셀러 위치를 확인하지 못했습니다.")}</p>
         ))}
       </section>
-      <section className="place-sec">
-        <h3>{translate(p.wines.some(w=>w.record_kind==="brand") ? "등록 브랜드·와인" : " 뀌베 ")}{" "}{text(p.wines.length)} <WineTrust wines={p.wines} />
-        </h3>
-        <ul className="cuvees">
-          {text(p.wines.map((w) => {
-            const at = winePlaces(w);
-            return (
-              <li key={w.id}>
-                <button className="link" onClick={() => onPickWine(w.id)}>
-                  <span className="dot" style={{ background: COLOUR_DOT[w.colour] }} title={translate(COLOUR_KO[w.colour])} />
-                  {text(w.name)}
-                </button>
-                {w.classification ? <ClassificationLink classification={w.classification} /> :
-                  <span className="muted">{text((w.vineyards?.length ?? 0) > 1 ? (w.vineyards!.every(p => p.kind === "commune") ? "확인된 원산 마을" : "여러 밭") : at.length ? placeGrade(at[at.length - 1]) : "장소 연결 없음")}</span>}
+      {p.wines.length > 0 ? (
+        <section className="place-sec">
+          <h3>{translate(p.wines.some(w=>w.record_kind==="brand") ? "등록 브랜드·와인" : " 뀌베 ")}{" "}{text(p.wines.length)} <WineTrust wines={p.wines} />
+          </h3>
+          <ul className="cuvees">
+            {text(p.wines.map((w) => {
+              const at = winePlaces(w);
+              return (
+                <li key={w.id}>
+                  <button className="link" onClick={() => onPickWine(w.id)}>
+                    <span className="dot" style={{ background: COLOUR_DOT[w.colour] }} title={translate(COLOUR_KO[w.colour])} />
+                    {text(w.name)}
+                  </button>
+                  {w.classification ? <ClassificationLink classification={w.classification} /> :
+                    <span className="muted">{text((w.vineyards?.length ?? 0) > 1 ? (w.vineyards!.every(p => p.kind === "commune") ? "확인된 원산 마을" : "여러 밭") : at.length ? placeGrade(at[at.length - 1]) : "장소 연결 없음")}</span>}
+                </li>
+              );
+            }))}
+          </ul>
+          <SourceLinks sources={p.sources} />
+        </section>
+      ) : (
+        <ProducerOnward p={p} onPickPlace={onPickPlace} onPickProducer={onPickProducer} onZoom={onZoom} />
+      )}
+    </PanelShell>
+  );
+}
+
+/** A producer without catalogued wines: what it lists with the BIVB, its
+ * village AOC, its map position and neighbours with wines. */
+export function ProducerOnward({ p, onPickPlace, onPickProducer, onZoom }: {
+  p: Producer; onPickPlace: (p: Place) => void; onPickProducer: (id: string) => void; onZoom: (c: [number, number]) => void;
+}) {
+  useLocale();
+  const villages = p.village_places ?? [], peers = p.peers ?? [];
+  return (
+    <>
+      {p.produced && (
+        <section className="place-sec" data-testid="produced">
+          <h3>{translate("생산 아펠라시옹")} {text(p.produced.items.length)} <TrustTag sources={[{ url: p.produced.source_url, type: "official", accessed: p.produced.accessed }]} /></h3>
+          <ul className="produced-list">
+            {p.produced.items.map((it) => (
+              <li key={it.label + it.colour}>
+                <span>
+                  <span className="dot" style={{ background: COLOUR_DOT[it.colour] }} title={translate(COLOUR_KO[it.colour])} />
+                  {it.place ? <button className="link" onClick={() => onPickPlace(it.place!)}>{it.label}</button> : it.label}
+                </span>
+                {!it.place && <span className="muted">{translate("지도에 없는 명칭")}</span>}
               </li>
-            );
-          }))}
-        </ul>
-        {text(!p.wines.length && <p className="muted">{translate("생산자는 등록되어 있지만 뀌베 목록은 아직 수집하지 않았습니다.")}</p>)}
+            ))}
+          </ul>
+          <p className="note">{translate("생산자가 부르고뉴 와인 협회(BIVB) 명부에 등록한 아펠라시옹과 색입니다. 개별 뀌베명, 빈티지, 현재 판매 여부, 밭 소유를 뜻하지 않습니다.")}</p>
+          <SourceLinks sources={[p.produced.source_url]} />
+        </section>
+      )}
+      <section className="place-sec" data-testid="producer-onward">
+        <h3>{translate(" 뀌베 ")}</h3>
+        <p className="muted">{translate("이 생산자의 개별 뀌베는 아직 등록하지 않았습니다. 셀러가 있는 마을과 같은 마을 생산자의 뀌베로 이어서 볼 수 있습니다.")}</p>
+        {(villages.length > 0 || p.lonlat) && (
+          <ul className="chips-list">
+            {villages.map((v) => (
+              <li key={v.id}>
+                <button className="mini-chip" onClick={() => onPickPlace(v)}>
+                  <span className="dot" style={{ background: gradeColor.village }} />
+                  {v.name} · {translate("마을 AOC")}
+                </button>
+              </li>
+            ))}
+            {p.lonlat && (
+              <li>
+                <button className="mini-chip" onClick={() => onZoom(p.lonlat!)}>{translate("생산자 위치로 지도 이동")}</button>
+              </li>
+            )}
+          </ul>
+        )}
+        {p.village_by_commune && <p className="note">{translate("셀러가 있는 코뮌에 밭이 걸쳐 있는 마을 AOC입니다. 생산자가 이 AOC를 만든다는 뜻은 아닙니다.")}</p>}
+        {peers.length > 0 && (
+          <>
+            <h4>{translate("같은 마을의 뀌베 등록 생산자")}</h4>
+            <ul className="kids">
+              {peers.map((d) => (
+                <li key={d.id}>
+                  <button className="link" onClick={() => onPickProducer(d.id)}>{d.name}</button> <span className="muted">{text(d.wines)}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         <SourceLinks sources={p.sources} />
       </section>
-    </PanelShell>
+    </>
   );
 }
 

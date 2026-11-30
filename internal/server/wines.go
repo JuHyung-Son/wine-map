@@ -70,7 +70,9 @@ type Producer struct {
 	CoordEvidence      string      `json:"coord_evidence,omitempty"`
 	Registration       string      `json:"registration,omitempty"`
 	RegistrationSource string      `json:"registration_source,omitempty"`
-	Wines              []Wine      `json:"wines"`
+	// appellations listed in an official directory, not cuvées
+	Produced *ProducedList `json:"produced,omitempty"`
+	Wines    []Wine        `json:"wines"`
 }
 
 // WineClassification is a sourced classification for a specific vintage range.
@@ -171,6 +173,12 @@ type ProducerView struct {
 	Producer
 	Estate *Place     `json:"estate,omitempty"`
 	Wines  []WineView `json:"wines"`
+	// Burgundy: the village AOC(s) of the cellar commune; by_commune when
+	// only linked through classified places in that commune
+	VillagePlaces    []Place         `json:"village_places,omitempty"`
+	VillageByCommune bool            `json:"village_by_commune,omitempty"`
+	Peers            []ProducerBrief `json:"peers,omitempty"`
+	Produced         *ProducedView   `json:"produced,omitempty"`
 }
 
 // ProducerBrief is one line of /api/producers.
@@ -413,6 +421,11 @@ func (s *Server) buildWines(producers []Producer) (wines, error) {
 			}
 		}
 		v := &ProducerView{Producer: *p, Wines: make([]WineView, len(p.Wines))}
+		produced, err := s.producedView(p)
+		if err != nil {
+			return ws, fail("%v", err)
+		}
+		v.Produced = produced
 		if p.Estate != "" {
 			pl, err := s.placeIn(p.Estate, p.Region)
 			if err != nil {

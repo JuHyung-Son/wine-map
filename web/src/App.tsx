@@ -1176,6 +1176,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           onClose={clearExtra}
           onToggle={() => setCollapsed((c) => !c)}
           onPickWine={pickWine}
+          onPickProducer={pickProducer}
           onPickPlace={openPlace}
           onHighlight={(places, at) => highlightPlaces(places, at ? [at] : [])}
           onZoom={(c) => fly(ptBox(c))}
