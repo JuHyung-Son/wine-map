@@ -40,7 +40,8 @@ let locale = initial();
 const listeners = new Set<() => void>();
 const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
 export const getLocale = () => locale;
-export const useLocale = () => useSyncExternalStore(subscribe, getLocale, () => "ko" as Locale);
+// The server snapshot follows the module locale so static pages render in the language being built.
+export const useLocale = () => useSyncExternalStore(subscribe, getLocale, getLocale);
 export function setLocale(value: Locale, persist = true) {
   locale = value;
   try { if (persist) localStorage.setItem(KEY, value); } catch { /* selection still works without storage */ }

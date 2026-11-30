@@ -17,6 +17,27 @@ export const REGION_GUIDES = [
     {name:'TTB · AVA Map Explorer', url:'https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer'},
     {name:'Napa Valley Vintners · Nested AVAs', url:'https://wine.napavintners.com/articles/the-evolution-of-napa-valley-s-nested-avas--291'},
   ]},
+  // #12: map regions with enough mapped data for a standalone guide.
+  {slug:'bordeaux', reviewed:'2026-11-30', label:'보르도 와인 지도', region:'bordeaux', sources:[
+    {name:'Bordeaux Wine Council · Classifications', url:'https://www.bordeaux.com/en/classifications/'},
+    {name:'INAO · Vineyard parcel boundaries', url:'https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/'},
+  ]},
+  {slug:'champagne', reviewed:'2026-11-30', label:'샹파뉴 와인 지도', region:'champagne', sources:[
+    {name:'Comité Champagne · The Champagne region', url:'https://www.champagne.fr/en/about-champagne/a-great-blended-wine/the-champagne-region'},
+    {name:'Etalab · Cadastre (PCI)', url:'https://cadastre.data.gouv.fr/'},
+  ]},
+  {slug:'rhone', reviewed:'2026-11-30', label:'론 와인 지도', region:'rhone', sources:[
+    {name:'Inter Rhône · Côtes du Rhône Villages', url:'https://www.vins-rhone.com/en/aoc-cotes-du-rhone-villages'},
+    {name:'INAO · Vineyard parcel boundaries', url:'https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/'},
+  ]},
+  {slug:'sonoma', reviewed:'2026-11-30', label:'소노마 와인 지도', region:'sonoma', sources:[
+    {name:'TTB · AVA Map Explorer', url:'https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer'},
+    {name:'eCFR · 27 CFR Part 9 Subpart C', url:'https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-9/subpart-C'},
+  ]},
+  {slug:'willamette-valley', reviewed:'2026-11-30', label:'윌래밋 밸리 와인 지도', region:'willamette', sources:[
+    {name:'TTB · AVA Map Explorer', url:'https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer'},
+    {name:'eCFR · 27 CFR 9.90 Willamette Valley', url:'https://www.ecfr.gov/current/title-27/section-9.90'},
+  ]},
 ] as const;
 export type RegionGuide = {slug:string; label:string; region:string; sources:readonly {name:string;url:string}[]; reviewed?:string; item?:{kind:string;id:string}};
 export const ALL_GUIDES: readonly RegionGuide[] = [...REGION_GUIDES, ...entities];
@@ -33,4 +54,14 @@ export function guideMapHref(lang:GuideLanguage, guide:RegionGuide) {
   const params=new URLSearchParams({lang,region:guide.region});
   if(guide.item){params.set("kind",guide.item.kind);params.set("id",guide.item.id);}
   return `/?${params}`;
+}
+
+/** Map-free pages with a static, language-specific URL (#2). The bare /guide and /about redirect here. */
+export const INFO_PAGES = ['guide', 'about'] as const;
+export type InfoPage = typeof INFO_PAGES[number];
+export const infoPath = (lang:GuideLanguage, id:InfoPage) => `/${lang}/${id}`;
+export const INFO_PATHS = GUIDE_LANGUAGES.flatMap(lang => INFO_PAGES.map(id => infoPath(lang,id)));
+export function findInfoPage(path:string) {
+  for (const lang of GUIDE_LANGUAGES) for (const id of INFO_PAGES) if (path === infoPath(lang,id)) return {lang,id};
+  return null;
 }

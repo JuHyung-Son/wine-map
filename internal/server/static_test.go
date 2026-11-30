@@ -99,3 +99,53 @@ func TestStaticPageRoutes(t *testing.T) {
 		}
 	}
 }
+
+// /{lang}/guide and /{lang}/about are generated per language; /guide and /about stay the
+// locale-following app pages (TestStaticPageRoutes) and point crawlers here by canonical.
+func TestInfoPageStaticRoutes(t *testing.T) {
+	dir := t.TempDir()
+	for _, lang := range []string{"ko", "en", "ja"} {
+		if err := os.MkdirAll(filepath.Join(dir, lang), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		for _, id := range []string{"guide", "about"} {
+			if err := os.WriteFile(filepath.Join(dir, lang, id+".html"), []byte(lang+" "+id), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	h := http.HandlerFunc((&Server{webDir: dir}).handleStatic)
+	for _, lang := range []string{"ko", "en", "ja"} {
+		for _, id := range []string{"guide", "about"} {
+			path := "/" + lang + "/" + id
+			if rec := get(t, h, path, false); rec.Code != 200 || string(body(t, rec)) != lang+" "+id || rec.Header().Get("Content-Type") != "text/html; charset=utf-8" {
+				t.Fatalf("%s: %d %s", path, rec.Code, rec.Body.String())
+			}
+			for _, suffix := range []string{"/", ".html"} {
+				if rec := get(t, h, path+suffix+"?lang=en", false); rec.Code != 301 || rec.Header().Get("Location") != path+"?lang=en" {
+					t.Fatalf("%s%s: %d %s", path, suffix, rec.Code, rec.Header().Get("Location"))
+				}
+			}
+		}
+	}
+	for _, path := range []string{"/fr/guide", "/en/privacy", "/en/guide/extra"} {
+		if rec := get(t, h, path, false); rec.Code != 404 {
+			t.Fatalf("%s: %d", path, rec.Code)
+		}
+	}
+}
+
+// Serves the built web/dist through the real static handler and runs the crawler-view
+// check (no JS) on every sitemap URL. Run with SEO_STATIC=1 after `npm run build`.
+func TestBuiltStaticSEO(t *testing.T) {
+	if os.Getenv("SEO_STATIC") == "" {
+		t.Skip("set SEO_STATIC=1 and build web first")
+	}
+	srv := httptest.NewServer(http.HandlerFunc((&Server{webDir: "../../web/dist"}).handleStatic))
+	defer srv.Close()
+	output, err := exec.Command("node", "../../web/scripts/seo-static-check.mjs", srv.URL).CombinedOutput()
+	if err != nil {
+		t.Fatalf("static SEO check: %v\n%s", err, output)
+	}
+	t.Log(string(output))
+}

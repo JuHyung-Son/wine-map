@@ -31,6 +31,14 @@ body,
   overflow: hidden;
 }
 
+/* Static guide links in the map shell; React replaces them when the app mounts. */
+.boot-links {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  line-height: 1.6;
+}
+
 button {
   font: inherit;
   color: inherit;
