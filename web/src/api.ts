@@ -218,6 +218,19 @@ export interface Producer {
   registration_source?: string;
   estate?: Place;
   wines: WineView[];
+  /** Burgundy: village AOC(s) of the cellar commune; by_commune when linked only through its classified places */
+  village_places?: Place[];
+  village_by_commune?: boolean;
+  /** producers with wines in the same cellar commune */
+  peers?: ProducerBrief[];
+  /** appellations the producer lists in an official directory; not cuvées */
+  produced?: ProducedList;
+}
+
+export interface ProducedList {
+  source_url: string;
+  accessed: string;
+  items: { label: string; colour: WineColour; place?: Place }[];
 }
 
 export interface VillageCard {

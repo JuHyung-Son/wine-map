@@ -152,7 +152,7 @@ func (s *Server) handleVillage(w http.ResponseWriter, r *http.Request) {
 	}
 	v.Lieux = len(s.villageLieux(e.ID))
 	for _, p := range s.content.producers {
-		if p.Region == "burgundy" && p.Village == e.Name {
+		if p.Region == "burgundy" && sameVillage(p.Village, e.Name) {
 			v.Domaines = append(v.Domaines, s.content.views[p.ID].brief())
 		}
 	}

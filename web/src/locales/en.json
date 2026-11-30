@@ -2098,5 +2098,12 @@
   "샤블리 프르미에 크뤼 재구성을 다시 적용해 부르고뉴 클리마 색인이 851개에서 870개가 되었고, Butteaux를 별도 클리마로 검색·선택할 수 있습니다. Butteaux 경계는 지적도로 재구성한 추정 경계입니다.": "Re-applying the Chablis Premier Cru reconstruction expanded the Burgundy climat index from 851 to 870, and Butteaux can now be searched and selected as its own climat. The Butteaux boundary is an estimate reconstructed from the cadastre.",
   "보르도의 Sainte-Foy Côtes de Bordeaux를 검색과 상세에서 볼 수 있습니다. 공개 경계가 없어 지도 이동이나 강조는 하지 않습니다. 페삭-레오냥 상세에는 2026년 11월 승인 규정을 연결했습니다.": "Sainte-Foy Côtes de Bordeaux is now available in search and detail views. It has no published boundary, so the map does not move to or highlight it. The Pessac-Léognan detail now links to the specification approved in November 2026.",
   "보르도 샤토 6곳을 추가하고, 보르도·부르고뉴·론·샹파뉴에 생산자 공식 자료로 확인한 뀌베 93종을 연결했습니다. 생산자 소재지를 원료 밭 위치로 사용하지 않습니다.": "Added 6 Bordeaux châteaux and linked 93 cuvées in Bordeaux, Burgundy, the Rhône and Champagne, verified against official producer sources. A producer's address is not used as the location of its source vineyards.",
-  "샹파뉴 코뮌 상세에 승인 규정의 그랑 크뤼 14곳과 프르미에 크뤼 33곳 역사 명칭을 표시합니다. 해당 코뮌의 모든 필지나 와인이 크뤼 자격을 갖는다는 뜻은 아닙니다.": "Champagne commune details now show the historical Grand Cru (14) and Premier Cru (33) names from the approved specification. This does not mean every parcel or wine in those communes qualifies as a cru."
+  "샹파뉴 코뮌 상세에 승인 규정의 그랑 크뤼 14곳과 프르미에 크뤼 33곳 역사 명칭을 표시합니다. 해당 코뮌의 모든 필지나 와인이 크뤼 자격을 갖는다는 뜻은 아닙니다.": "Champagne commune details now show the historical Grand Cru (14) and Premier Cru (33) names from the approved specification. This does not mean every parcel or wine in those communes qualifies as a cru.",
+  "생산 아펠라시옹": "Appellations produced",
+  "지도에 없는 명칭": "Not on the map",
+  "생산자가 부르고뉴 와인 협회(BIVB) 명부에 등록한 아펠라시옹과 색입니다. 개별 뀌베명, 빈티지, 현재 판매 여부, 밭 소유를 뜻하지 않습니다.": "Appellations and colours the producer lists in the Bourgogne wine board (BIVB) directory. They are not cuvée names, vintages, current availability or vineyard holdings.",
+  "이 생산자의 개별 뀌베는 아직 등록하지 않았습니다. 셀러가 있는 마을과 같은 마을 생산자의 뀌베로 이어서 볼 수 있습니다.": "This producer’s individual wines are not listed yet. Continue with the village where its cellar is, or with wines from producers in the same village.",
+  "생산자 위치로 지도 이동": "Move the map to the producer",
+  "셀러가 있는 코뮌에 밭이 걸쳐 있는 마을 AOC입니다. 생산자가 이 AOC를 만든다는 뜻은 아닙니다.": "Village AOCs with vineyards in the cellar’s commune. This does not mean the producer makes them.",
+  "같은 마을의 뀌베 등록 생산자": "Producers in the same village with listed wines"
 }
