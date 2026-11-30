@@ -70,7 +70,7 @@ jobs:
     # 필요하다. Free 비공개 저장소에서 environment 키를 켜면 job이 시작되지
     # 않을 수 있어 주석으로 둔다. 배포 승인은 GitHub environment가 아니라
     # 소유자가 최신 master에서 이 워크플로를 직접 실행하는 절차로 남긴다.
-    # 이 줄을 켤 경우 OIDC sub는 repo:JuHyung-Son/wine-map:environment:production
+    # 이 줄을 켤 경우 OIDC sub는 repo:JuHyung-Son@20140126/wine-map@1476513331:environment:production
     # 으로 바뀐다. deploy/terraform/github.tf의 sub를 그 값으로 맞추고 apply하기
     # 전에는 켜지 않는다.
     env:

@@ -1,10 +1,17 @@
 # GitHub Actions deploys with short-lived OIDC credentials (no stored keys).
 # Created only once var.github_repo is set (see terraform.tfvars.example).
 # The trust subject is the master branch. Jobs that set `environment:`
-# receive a different subject (`repo:<github_repo>:environment:<name>`)
-# and would not match this condition.
+# receive a different subject (`<prefix>:environment:<name>`) and would not
+# match this condition.
+#
+# This repo has GitHub's immutable OIDC subject enabled
+# (GET /repos/JuHyung-Son/wine-map/actions/oidc/customization/sub ->
+# use_immutable_subject: true), so the sub claim carries the owner and repo
+# IDs: repo:<owner>@<owner_id>/<repo>@<repo_id>. The IDs stay fixed if the
+# repo is renamed, and a new repo reusing the name cannot match.
 locals {
-  github = var.github_repo != ""
+  github            = var.github_repo != ""
+  github_sub_prefix = "repo:JuHyung-Son@20140126/wine-map@1476513331"
 }
 
 # The account already has the GitHub OIDC provider (it is one per account and
@@ -27,7 +34,7 @@ resource "aws_iam_role" "deploy" {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
           # master branch only. workflow_dispatch on any other ref must not match.
-          "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}:ref:refs/heads/master"
+          "token.actions.githubusercontent.com:sub" = "${local.github_sub_prefix}:ref:refs/heads/master"
         }
       }
     }]

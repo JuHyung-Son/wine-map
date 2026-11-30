@@ -191,7 +191,7 @@ deploy/contacts.sh         # 새 문의 읽기 (.data/contact-inbox에 보관)
 - Route 53 호스팅 영역은 도메인 구매 때 생긴 것을 data로 읽기만 한다. 관리 대상 레코드: ACM 검증 CNAME, apex·www A/AAAA 별칭, apex TXT(Google Search Console `google-site-verification`, 지우면 인증이 풀린다).
 - `ec2.tf`는 `user_data_replace_on_change = true`다. `user_data.sh.tftpl`을 고치고 apply하면 EC2가 교체되어 IGN 캐시와 서버 디스크가 사라진다. plan에서 replace 여부를 반드시 확인한다.
 - apply 전 항상 `plan -out`으로 변경 목록을 확인한다. IAM·보안 그룹·EC2 교체가 포함되면 사람의 승인을 받는다.
-- GitHub 배포 역할의 OIDC `sub`는 `repo:<github_repo>:ref:refs/heads/master`다. `github_repo` 예시는 `deploy/terraform/terraform.tfvars.example`의 `JuHyung-Son/wine-map`이다. 로컬 `terraform.tfvars`가 없으면 그 파일을 복사하고, 이미 값이 있으면 유지한다. 신뢰 조건을 코드에서 바꾼 뒤에는 승인된 `plan -out`으로 IAM 변경만 확인한 다음 apply 한다.
+- GitHub 배포 역할의 OIDC `sub`는 `repo:JuHyung-Son@20140126/wine-map@1476513331:ref:refs/heads/master`다. 이 저장소는 GitHub의 immutable subject(소유자·저장소 ID 포함)가 켜져 있어 `repo:<github_repo>:...` 형식으로는 assume이 거부된다. 값은 `deploy/terraform/github.tf`의 `local.github_sub_prefix`에 있다. `github_repo` 예시는 `deploy/terraform/terraform.tfvars.example`의 `JuHyung-Son/wine-map`이다. 로컬 `terraform.tfvars`가 없으면 그 파일을 복사하고, 이미 값이 있으면 유지한다. 신뢰 조건을 코드에서 바꾼 뒤에는 승인된 `plan -out`으로 IAM 변경만 확인한 다음 apply 한다.
 
 ## 검색 등록·분석
 
