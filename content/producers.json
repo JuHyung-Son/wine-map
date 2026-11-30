@@ -22818,6 +22818,521 @@
     ]
   },
   {
+    "id": "lacourte-godbillon",
+    "region": "champagne",
+    "kind": "domaine",
+    "name": "Lacourte-Godbillon",
+    "village": "Écueil",
+    "site": "https://www.champagne-lacourte-godbillon.com/",
+    "sources": [
+      "https://www.champagne-lacourte-godbillon.com/contact.aspx",
+      "https://www.champagne-lacourte-godbillon.com/Medias/FICHE-LACOURTE-MILLESIME2009-FR.p1.pdf",
+      "https://www.larvf.com/,lacourte-godbillon,12670,4354568.asp"
+    ],
+    "accessed": "2026-11-11",
+    "address": "16 Rue des Aillys, 51500 Écueil",
+    "lonlat": [
+      3.954022,
+      49.187841
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.champagne-lacourte-godbillon.com/contact.aspx",
+    "registration": "RM",
+    "registration_source": "https://www.champagne-lacourte-godbillon.com/Medias/FICHE-LACOURTE-MILLESIME2009-FR.p1.pdf",
+    "wines": [
+      {
+        "id": "lacourte-godbillon-terroirs-d-ecueil",
+        "name": "Terroirs d’Écueil",
+        "colour": "blanc",
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay"
+        ],
+        "style": "sparkling",
+        "vineyards": [
+          "commune:51225"
+        ],
+        "source_url": "https://www.champagne-lacourte-godbillon.com/fr/cuvee-terroirs-d-ecueil-1.aspx",
+        "source_type": "official"
+      },
+      {
+        "id": "lacourte-godbillon-mi-pentes",
+        "name": "Mi-pentes",
+        "colour": "blanc",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "style": "sparkling",
+        "vineyards": [
+          "commune:51225"
+        ],
+        "source_url": "https://www.champagne-lacourte-godbillon.com/fr/cuvee-mi-pentes-15.aspx",
+        "source_type": "official"
+      },
+      {
+        "id": "lacourte-godbillon-chaillots",
+        "name": "Chaillots",
+        "colour": "blanc",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "style": "sparkling",
+        "vineyards": [
+          "champagne-lieu:51225-les-chaillots"
+        ],
+        "source_url": "https://www.champagne-lacourte-godbillon.com/Medias/Chaillots%202015%20FRpdf.pdf",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "louis-brochet",
+    "region": "champagne",
+    "kind": "domaine",
+    "name": "Louis Brochet",
+    "village": "Écueil",
+    "site": "https://www.champagne-brochet.com/",
+    "sources": [
+      "https://www.champagne-brochet.com/oenotourisme/",
+      "https://www.champagne-brochet.com/"
+    ],
+    "accessed": "2026-11-11",
+    "address": "12 Rue de Villers aux Noeuds, 51500 Écueil",
+    "lonlat": [
+      3.957073,
+      49.187632
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.champagne-brochet.com/oenotourisme/",
+    "registration": "RM",
+    "registration_source": "https://www.champagne-brochet.com/",
+    "wines": [
+      {
+        "id": "louis-brochet-les-chaillots",
+        "name": "Les Chaillots",
+        "colour": "blanc",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "style": "sparkling",
+        "vineyards": [
+          "champagne-lieu:51225-les-chaillots"
+        ],
+        "source_url": "https://www.champagne-brochet.com/collection/signature/",
+        "source_type": "official"
+      },
+      {
+        "id": "louis-brochet-les-plantes",
+        "name": "Les Plantes Blanc de Blancs",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "style": "sparkling",
+        "vineyards": [
+          "commune:51225"
+        ],
+        "source_url": "https://www.champagne-brochet.com/collection/signature/",
+        "source_type": "official"
+      },
+      {
+        "id": "louis-brochet-extra-blanc",
+        "name": "Extra Blanc",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "style": "sparkling",
+        "vineyards": [
+          "champagne-lieu:51225-les-vouagnes",
+          "champagne-lieu:51631-le-mont-benoit"
+        ],
+        "source_url": "https://www.champagne-brochet.com/fichiers/extra-blanc-en.pdf",
+        "source_type": "official"
+      },
+      {
+        "id": "louis-brochet-brut-premier-cru",
+        "name": "Brut Premier Cru",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-brochet.com/collection/heritage/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "nicolas-maillart",
+    "region": "champagne",
+    "kind": "maison",
+    "name": "Nicolas Maillart",
+    "village": "Écueil",
+    "site": "https://champagne-maillart.fr/",
+    "sources": [
+      "https://www.champagne.fr/fr/visiter-la-champagne/annuaire-caves-champagne/champagne-nicolas-maillart",
+      "https://www.toyotsu-shokuryo.com/wp-content/uploads/2207_wine_list_1.pdf",
+      "https://www.larvf.com/maillart,10601,401137.asp"
+    ],
+    "accessed": "2026-11-11",
+    "address": "5 Rue de Villers aux Noeuds, 51500 Écueil",
+    "lonlat": [
+      3.956467,
+      49.187667
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.champagne.fr/fr/visiter-la-champagne/annuaire-caves-champagne/champagne-nicolas-maillart",
+    "registration": "NM",
+    "registration_source": "https://www.toyotsu-shokuryo.com/wp-content/uploads/2207_wine_list_1.pdf",
+    "wines": [
+      {
+        "id": "nicolas-maillart-platine",
+        "name": "Platine Premier Cru",
+        "colour": "blanc",
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay",
+          "Meunier"
+        ],
+        "style": "sparkling",
+        "vineyards": [
+          "commune:51629",
+          "commune:51079",
+          "commune:51225"
+        ],
+        "source_url": "https://champagne-maillart.fr/gamme/platine-premier-cru-en/",
+        "source_type": "official"
+      },
+      {
+        "id": "nicolas-maillart-mont-martin",
+        "name": "Mont Martin Premier Cru",
+        "colour": "blanc",
+        "grapes": [
+          "Meunier"
+        ],
+        "style": "sparkling",
+        "vineyards": [
+          "commune:51629"
+        ],
+        "source_url": "https://champagne-maillart.fr/gamme/mont-martin-1er-cru/",
+        "source_type": "official"
+      },
+      {
+        "id": "nicolas-maillart-montchenot",
+        "name": "Montchenot Premier Cru",
+        "colour": "blanc",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "style": "sparkling",
+        "vineyards": [
+          "commune:51629"
+        ],
+        "source_url": "https://champagne-maillart.fr/gamme/montchenot-1er-cru-en/",
+        "source_type": "official"
+      },
+      {
+        "id": "nicolas-maillart-les-chaillots-gillis",
+        "name": "Les Chaillots Gillis Premier Cru",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "style": "sparkling",
+        "vineyards": [
+          "champagne-lieu:51225-les-chaillots",
+          "champagne-lieu:51225-les-gillis"
+        ],
+        "source_url": "https://champagne-maillart.fr/gamme/les-chaillots-gillis/",
+        "source_type": "official"
+      },
+      {
+        "id": "nicolas-maillart-les-coupes",
+        "name": "Les Coupés Premier Cru",
+        "colour": "blanc",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "style": "sparkling",
+        "vineyards": [
+          "champagne-lieu:51225-les-coupes"
+        ],
+        "source_url": "https://champagne-maillart.fr/gamme/les-coupes-1er-cru/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "brice-allouchery",
+    "region": "champagne",
+    "kind": "domaine",
+    "name": "Brice Allouchery",
+    "village": "Écueil",
+    "site": "https://www.champagnebriceallouchery.fr/",
+    "sources": [
+      "https://www.champagnebriceallouchery.fr/rencontre/",
+      "https://succul.fr/en/pages/champagne-brice-allouchery",
+      "https://champagne-allouchery-courleux.fr/contact-acces.html/fr"
+    ],
+    "accessed": "2026-11-11",
+    "address": "14 Rue de Villers aux Noeuds, 51500 Écueil",
+    "lonlat": [
+      3.957694,
+      49.187706
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.champagnebriceallouchery.fr/rencontre/",
+    "registration": "RM",
+    "registration_source": "https://succul.fr/en/pages/champagne-brice-allouchery",
+    "wines": []
+  },
+  {
+    "id": "a-perrard",
+    "region": "champagne",
+    "kind": "domaine",
+    "name": "A. Perrard",
+    "village": "Écueil",
+    "site": "https://www.champagneperrard.fr/",
+    "sources": [
+      "https://www.vin-vigne.com/vin-champagne/champagne-perrard-trichet.html",
+      "https://www.champagneperrard.fr/"
+    ],
+    "accessed": "2026-11-11",
+    "address": "1 Rue de l’Église, 51500 Écueil",
+    "lonlat": [
+      3.951973,
+      49.186671
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vin-vigne.com/vin-champagne/champagne-perrard-trichet.html",
+    "registration": "RM",
+    "registration_source": "https://www.champagneperrard.fr/",
+    "wines": [
+      {
+        "id": "a-perrard-blanc-de-blancs",
+        "name": "Blanc de Blancs",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagneperrard.fr/",
+        "source_type": "official"
+      },
+      {
+        "id": "a-perrard-blanc-de-noirs",
+        "name": "Blanc de Noirs",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagneperrard.fr/",
+        "source_type": "official"
+      },
+      {
+        "id": "a-perrard-brut-tradition",
+        "name": "Brut Tradition",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagneperrard.fr/",
+        "source_type": "official"
+      },
+      {
+        "id": "a-perrard-extra-brut",
+        "name": "Extra-Brut",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagneperrard.fr/",
+        "source_type": "official"
+      },
+      {
+        "id": "a-perrard-brut-rose",
+        "name": "Brut Rosé",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.champagneperrard.fr/",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "meyel-bernardon",
+    "region": "champagne",
+    "kind": "domaine",
+    "name": "Meyel-Bernardon",
+    "village": "Écueil",
+    "site": "https://www.champagne-meyel-bernardon.com/",
+    "sources": [
+      "https://www.champagne-meyel-bernardon.com/pour-venir-nous-voir",
+      "https://www.champagne-meyel-bernardon.fr/"
+    ],
+    "accessed": "2026-11-11",
+    "address": "6 Rue de l’Église, 51500 Écueil",
+    "lonlat": [
+      3.951951,
+      49.186751
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.champagne-meyel-bernardon.com/pour-venir-nous-voir",
+    "registration": "RM",
+    "registration_source": "https://www.champagne-meyel-bernardon.fr/",
+    "wines": []
+  },
+  {
+    "id": "frederic-savart",
+    "region": "champagne",
+    "kind": "domaine",
+    "name": "Frédéric Savart",
+    "village": "Écueil",
+    "site": "https://champagne-savart.com/",
+    "sources": [
+      "https://www.plus-de-bulles.com/fr/128-champagne-savart/c/le-champagne-savart-en-chiffres",
+      "https://www.bodacc.fr/telechargements/COMMERCIALES/PDF/B/BODACC-B_20150213_0001_p000.pdf",
+      "https://lesartisansduchampagne.com/wp-content/uploads/2025/03/Livret2024-20240326.pdf",
+      "https://www.capobiancowine.it/wp-content/uploads/2025/10/Listino-Ottobre-Distribuition-2025.pdf",
+      "https://www.larvf.com/,daniel-savart-et-fils,10601,406333.asp"
+    ],
+    "accessed": "2026-11-11",
+    "address": "1 Chemin de Sacy, 51500 Écueil",
+    "lonlat": [
+      3.955583,
+      49.188467
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.plus-de-bulles.com/fr/128-champagne-savart/c/le-champagne-savart-en-chiffres",
+    "registration": "NM",
+    "registration_source": "https://www.bodacc.fr/telechargements/COMMERCIALES/PDF/B/BODACC-B_20150213_0001_p000.pdf",
+    "wines": [
+      {
+        "id": "frederic-savart-l-ouverture",
+        "name": "L’Ouverture Premier Cru",
+        "colour": "blanc",
+        "grapes": [
+          "Pinot Noir"
+        ],
+        "style": "sparkling",
+        "source_url": "https://champagne-savart.com/l-ouverture",
+        "source_type": "official"
+      },
+      {
+        "id": "frederic-savart-l-accomplie",
+        "name": "L’Accomplie Premier Cru",
+        "colour": "blanc",
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay"
+        ],
+        "style": "sparkling",
+        "vineyards": [
+          "commune:51225",
+          "commune:51631"
+        ],
+        "source_url": "https://champagne-savart.com/l-accomplie",
+        "source_type": "official"
+      },
+      {
+        "id": "frederic-savart-le-mont-benoit",
+        "name": "Le Mont Benoît Premier Cru",
+        "colour": "blanc",
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay"
+        ],
+        "style": "sparkling",
+        "vineyards": [
+          "champagne-lieu:51631-le-mont-benoit"
+        ],
+        "source_url": "https://champagne-savart.com/le-mont-benoit",
+        "source_type": "official"
+      },
+      {
+        "id": "frederic-savart-le-mont-des-chretiens",
+        "name": "Le Mont des Chrétiens Premier Cru",
+        "colour": "blanc",
+        "grapes": [
+          "Chardonnay"
+        ],
+        "style": "sparkling",
+        "vineyards": [
+          "champagne-lieu:51225-le-mont-des-chretiens"
+        ],
+        "source_url": "https://champagne-savart.com/le-mont-des-chretiens",
+        "source_type": "official"
+      }
+    ]
+  },
+  {
+    "id": "emilien-allouchery",
+    "region": "champagne",
+    "kind": "domaine",
+    "name": "Émilien Allouchery",
+    "village": "Écueil",
+    "site": "https://alloucheryperseval.com/accueil.php",
+    "sources": [
+      "https://alloucheryperseval.com/accueil.php",
+      "https://www.marne.gouv.fr/content/download/14045/96826/file/liste_attestations_ma",
+      "https://succul.fr/pages/champagne-emilien-allouchery",
+      "https://lesbulles.wine/pages/champagne-emilien-allouchery-winzerportrat",
+      "https://www.larvf.com/allouchery-perseval,10601,400005.asp"
+    ],
+    "accessed": "2026-11-11",
+    "address": "11 Rue de l’Église, 51500 Écueil",
+    "lonlat": [
+      3.950616,
+      49.186555
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://alloucheryperseval.com/accueil.php",
+    "registration": "RM",
+    "registration_source": "https://succul.fr/pages/champagne-emilien-allouchery",
+    "wines": [
+      {
+        "id": "emilien-allouchery-la-reserve",
+        "name": "La Réserve Brut",
+        "colour": "blanc",
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay"
+        ],
+        "style": "sparkling",
+        "source_url": "https://alloucheryperseval.com/cuvees.php",
+        "source_type": "official"
+      },
+      {
+        "id": "emilien-allouchery-le-rose",
+        "name": "Le Rosé Brut",
+        "colour": "rose",
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay"
+        ],
+        "style": "sparkling",
+        "source_url": "https://alloucheryperseval.com/cuvees.php",
+        "source_type": "official"
+      },
+      {
+        "id": "emilien-allouchery-millesime-2016",
+        "name": "Millésime 2016 Extra-Brut",
+        "colour": "blanc",
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay"
+        ],
+        "style": "sparkling",
+        "source_url": "https://alloucheryperseval.com/cuvees.php",
+        "source_type": "official"
+      },
+      {
+        "id": "emilien-allouchery-epilogue-2016",
+        "name": "Épilogue 2016 Rosé Millésimé",
+        "colour": "rose",
+        "grapes": [
+          "Pinot Noir",
+          "Chardonnay"
+        ],
+        "style": "sparkling",
+        "source_url": "https://alloucheryperseval.com/cuvees.php",
+        "source_type": "official"
+      }
+    ],
+    "search_aliases": [
+      "Allouchery-Perseval"
+    ]
+  },
+  {
     "id": "pierre-peters",
     "region": "champagne",
     "kind": "domaine",
@@ -274545,521 +275060,6 @@
         }
       ]
     }
-  },
-  {
-    "id": "lacourte-godbillon",
-    "region": "champagne",
-    "kind": "domaine",
-    "name": "Lacourte-Godbillon",
-    "village": "Écueil",
-    "site": "https://www.champagne-lacourte-godbillon.com/",
-    "sources": [
-      "https://www.champagne-lacourte-godbillon.com/contact.aspx",
-      "https://www.champagne-lacourte-godbillon.com/Medias/FICHE-LACOURTE-MILLESIME2009-FR.p1.pdf",
-      "https://www.larvf.com/,lacourte-godbillon,12670,4354568.asp"
-    ],
-    "accessed": "2026-11-11",
-    "address": "16 Rue des Aillys, 51500 Écueil",
-    "lonlat": [
-      3.954022,
-      49.187841
-    ],
-    "coord_src": "ban-housenumber",
-    "coord_evidence": "https://www.champagne-lacourte-godbillon.com/contact.aspx",
-    "registration": "RM",
-    "registration_source": "https://www.champagne-lacourte-godbillon.com/Medias/FICHE-LACOURTE-MILLESIME2009-FR.p1.pdf",
-    "wines": [
-      {
-        "id": "lacourte-godbillon-terroirs-d-ecueil",
-        "name": "Terroirs d’Écueil",
-        "colour": "blanc",
-        "grapes": [
-          "Pinot Noir",
-          "Chardonnay"
-        ],
-        "style": "sparkling",
-        "vineyards": [
-          "commune:51225"
-        ],
-        "source_url": "https://www.champagne-lacourte-godbillon.com/fr/cuvee-terroirs-d-ecueil-1.aspx",
-        "source_type": "official"
-      },
-      {
-        "id": "lacourte-godbillon-mi-pentes",
-        "name": "Mi-pentes",
-        "colour": "blanc",
-        "grapes": [
-          "Pinot Noir"
-        ],
-        "style": "sparkling",
-        "vineyards": [
-          "commune:51225"
-        ],
-        "source_url": "https://www.champagne-lacourte-godbillon.com/fr/cuvee-mi-pentes-15.aspx",
-        "source_type": "official"
-      },
-      {
-        "id": "lacourte-godbillon-chaillots",
-        "name": "Chaillots",
-        "colour": "blanc",
-        "grapes": [
-          "Pinot Noir"
-        ],
-        "style": "sparkling",
-        "vineyards": [
-          "champagne-lieu:51225-les-chaillots"
-        ],
-        "source_url": "https://www.champagne-lacourte-godbillon.com/Medias/Chaillots%202015%20FRpdf.pdf",
-        "source_type": "official"
-      }
-    ]
-  },
-  {
-    "id": "louis-brochet",
-    "region": "champagne",
-    "kind": "domaine",
-    "name": "Louis Brochet",
-    "village": "Écueil",
-    "site": "https://www.champagne-brochet.com/",
-    "sources": [
-      "https://www.champagne-brochet.com/oenotourisme/",
-      "https://www.champagne-brochet.com/"
-    ],
-    "accessed": "2026-11-11",
-    "address": "12 Rue de Villers aux Noeuds, 51500 Écueil",
-    "lonlat": [
-      3.957073,
-      49.187632
-    ],
-    "coord_src": "ban-housenumber",
-    "coord_evidence": "https://www.champagne-brochet.com/oenotourisme/",
-    "registration": "RM",
-    "registration_source": "https://www.champagne-brochet.com/",
-    "wines": [
-      {
-        "id": "louis-brochet-les-chaillots",
-        "name": "Les Chaillots",
-        "colour": "blanc",
-        "grapes": [
-          "Pinot Noir"
-        ],
-        "style": "sparkling",
-        "vineyards": [
-          "champagne-lieu:51225-les-chaillots"
-        ],
-        "source_url": "https://www.champagne-brochet.com/collection/signature/",
-        "source_type": "official"
-      },
-      {
-        "id": "louis-brochet-les-plantes",
-        "name": "Les Plantes Blanc de Blancs",
-        "colour": "blanc",
-        "grapes": [
-          "Chardonnay"
-        ],
-        "style": "sparkling",
-        "vineyards": [
-          "commune:51225"
-        ],
-        "source_url": "https://www.champagne-brochet.com/collection/signature/",
-        "source_type": "official"
-      },
-      {
-        "id": "louis-brochet-extra-blanc",
-        "name": "Extra Blanc",
-        "colour": "blanc",
-        "grapes": [
-          "Chardonnay"
-        ],
-        "style": "sparkling",
-        "vineyards": [
-          "champagne-lieu:51225-les-vouagnes",
-          "champagne-lieu:51631-le-mont-benoit"
-        ],
-        "source_url": "https://www.champagne-brochet.com/fichiers/extra-blanc-en.pdf",
-        "source_type": "official"
-      },
-      {
-        "id": "louis-brochet-brut-premier-cru",
-        "name": "Brut Premier Cru",
-        "colour": "blanc",
-        "style": "sparkling",
-        "source_url": "https://www.champagne-brochet.com/collection/heritage/",
-        "source_type": "official"
-      }
-    ]
-  },
-  {
-    "id": "nicolas-maillart",
-    "region": "champagne",
-    "kind": "maison",
-    "name": "Nicolas Maillart",
-    "village": "Écueil",
-    "site": "https://champagne-maillart.fr/",
-    "sources": [
-      "https://www.champagne.fr/fr/visiter-la-champagne/annuaire-caves-champagne/champagne-nicolas-maillart",
-      "https://www.toyotsu-shokuryo.com/wp-content/uploads/2207_wine_list_1.pdf",
-      "https://www.larvf.com/maillart,10601,401137.asp"
-    ],
-    "accessed": "2026-11-11",
-    "address": "5 Rue de Villers aux Noeuds, 51500 Écueil",
-    "lonlat": [
-      3.956467,
-      49.187667
-    ],
-    "coord_src": "ban-housenumber",
-    "coord_evidence": "https://www.champagne.fr/fr/visiter-la-champagne/annuaire-caves-champagne/champagne-nicolas-maillart",
-    "registration": "NM",
-    "registration_source": "https://www.toyotsu-shokuryo.com/wp-content/uploads/2207_wine_list_1.pdf",
-    "wines": [
-      {
-        "id": "nicolas-maillart-platine",
-        "name": "Platine Premier Cru",
-        "colour": "blanc",
-        "grapes": [
-          "Pinot Noir",
-          "Chardonnay",
-          "Meunier"
-        ],
-        "style": "sparkling",
-        "vineyards": [
-          "commune:51629",
-          "commune:51079",
-          "commune:51225"
-        ],
-        "source_url": "https://champagne-maillart.fr/gamme/platine-premier-cru-en/",
-        "source_type": "official"
-      },
-      {
-        "id": "nicolas-maillart-mont-martin",
-        "name": "Mont Martin Premier Cru",
-        "colour": "blanc",
-        "grapes": [
-          "Meunier"
-        ],
-        "style": "sparkling",
-        "vineyards": [
-          "commune:51629"
-        ],
-        "source_url": "https://champagne-maillart.fr/gamme/mont-martin-1er-cru/",
-        "source_type": "official"
-      },
-      {
-        "id": "nicolas-maillart-montchenot",
-        "name": "Montchenot Premier Cru",
-        "colour": "blanc",
-        "grapes": [
-          "Pinot Noir"
-        ],
-        "style": "sparkling",
-        "vineyards": [
-          "commune:51629"
-        ],
-        "source_url": "https://champagne-maillart.fr/gamme/montchenot-1er-cru-en/",
-        "source_type": "official"
-      },
-      {
-        "id": "nicolas-maillart-les-chaillots-gillis",
-        "name": "Les Chaillots Gillis Premier Cru",
-        "colour": "blanc",
-        "grapes": [
-          "Chardonnay"
-        ],
-        "style": "sparkling",
-        "vineyards": [
-          "champagne-lieu:51225-les-chaillots",
-          "champagne-lieu:51225-les-gillis"
-        ],
-        "source_url": "https://champagne-maillart.fr/gamme/les-chaillots-gillis/",
-        "source_type": "official"
-      },
-      {
-        "id": "nicolas-maillart-les-coupes",
-        "name": "Les Coupés Premier Cru",
-        "colour": "blanc",
-        "grapes": [
-          "Pinot Noir"
-        ],
-        "style": "sparkling",
-        "vineyards": [
-          "champagne-lieu:51225-les-coupes"
-        ],
-        "source_url": "https://champagne-maillart.fr/gamme/les-coupes-1er-cru/",
-        "source_type": "official"
-      }
-    ]
-  },
-  {
-    "id": "brice-allouchery",
-    "region": "champagne",
-    "kind": "domaine",
-    "name": "Brice Allouchery",
-    "village": "Écueil",
-    "site": "https://www.champagnebriceallouchery.fr/",
-    "sources": [
-      "https://www.champagnebriceallouchery.fr/rencontre/",
-      "https://succul.fr/en/pages/champagne-brice-allouchery",
-      "https://champagne-allouchery-courleux.fr/contact-acces.html/fr"
-    ],
-    "accessed": "2026-11-11",
-    "address": "14 Rue de Villers aux Noeuds, 51500 Écueil",
-    "lonlat": [
-      3.957694,
-      49.187706
-    ],
-    "coord_src": "ban-housenumber",
-    "coord_evidence": "https://www.champagnebriceallouchery.fr/rencontre/",
-    "registration": "RM",
-    "registration_source": "https://succul.fr/en/pages/champagne-brice-allouchery",
-    "wines": []
-  },
-  {
-    "id": "a-perrard",
-    "region": "champagne",
-    "kind": "domaine",
-    "name": "A. Perrard",
-    "village": "Écueil",
-    "site": "https://www.champagneperrard.fr/",
-    "sources": [
-      "https://www.vin-vigne.com/vin-champagne/champagne-perrard-trichet.html",
-      "https://www.champagneperrard.fr/"
-    ],
-    "accessed": "2026-11-11",
-    "address": "1 Rue de l’Église, 51500 Écueil",
-    "lonlat": [
-      3.951973,
-      49.186671
-    ],
-    "coord_src": "ban-housenumber",
-    "coord_evidence": "https://www.vin-vigne.com/vin-champagne/champagne-perrard-trichet.html",
-    "registration": "RM",
-    "registration_source": "https://www.champagneperrard.fr/",
-    "wines": [
-      {
-        "id": "a-perrard-blanc-de-blancs",
-        "name": "Blanc de Blancs",
-        "colour": "blanc",
-        "style": "sparkling",
-        "source_url": "https://www.champagneperrard.fr/",
-        "source_type": "official"
-      },
-      {
-        "id": "a-perrard-blanc-de-noirs",
-        "name": "Blanc de Noirs",
-        "colour": "blanc",
-        "style": "sparkling",
-        "source_url": "https://www.champagneperrard.fr/",
-        "source_type": "official"
-      },
-      {
-        "id": "a-perrard-brut-tradition",
-        "name": "Brut Tradition",
-        "colour": "blanc",
-        "style": "sparkling",
-        "source_url": "https://www.champagneperrard.fr/",
-        "source_type": "official"
-      },
-      {
-        "id": "a-perrard-extra-brut",
-        "name": "Extra-Brut",
-        "colour": "blanc",
-        "style": "sparkling",
-        "source_url": "https://www.champagneperrard.fr/",
-        "source_type": "official"
-      },
-      {
-        "id": "a-perrard-brut-rose",
-        "name": "Brut Rosé",
-        "colour": "rose",
-        "style": "sparkling",
-        "source_url": "https://www.champagneperrard.fr/",
-        "source_type": "official"
-      }
-    ]
-  },
-  {
-    "id": "meyel-bernardon",
-    "region": "champagne",
-    "kind": "domaine",
-    "name": "Meyel-Bernardon",
-    "village": "Écueil",
-    "site": "https://www.champagne-meyel-bernardon.com/",
-    "sources": [
-      "https://www.champagne-meyel-bernardon.com/pour-venir-nous-voir",
-      "https://www.champagne-meyel-bernardon.fr/"
-    ],
-    "accessed": "2026-11-11",
-    "address": "6 Rue de l’Église, 51500 Écueil",
-    "lonlat": [
-      3.951951,
-      49.186751
-    ],
-    "coord_src": "ban-housenumber",
-    "coord_evidence": "https://www.champagne-meyel-bernardon.com/pour-venir-nous-voir",
-    "registration": "RM",
-    "registration_source": "https://www.champagne-meyel-bernardon.fr/",
-    "wines": []
-  },
-  {
-    "id": "frederic-savart",
-    "region": "champagne",
-    "kind": "domaine",
-    "name": "Frédéric Savart",
-    "village": "Écueil",
-    "site": "https://champagne-savart.com/",
-    "sources": [
-      "https://www.plus-de-bulles.com/fr/128-champagne-savart/c/le-champagne-savart-en-chiffres",
-      "https://www.bodacc.fr/telechargements/COMMERCIALES/PDF/B/BODACC-B_20150213_0001_p000.pdf",
-      "https://lesartisansduchampagne.com/wp-content/uploads/2025/03/Livret2024-20240326.pdf",
-      "https://www.capobiancowine.it/wp-content/uploads/2025/10/Listino-Ottobre-Distribuition-2025.pdf",
-      "https://www.larvf.com/,daniel-savart-et-fils,10601,406333.asp"
-    ],
-    "accessed": "2026-11-11",
-    "address": "1 Chemin de Sacy, 51500 Écueil",
-    "lonlat": [
-      3.955583,
-      49.188467
-    ],
-    "coord_src": "ban-housenumber",
-    "coord_evidence": "https://www.plus-de-bulles.com/fr/128-champagne-savart/c/le-champagne-savart-en-chiffres",
-    "registration": "NM",
-    "registration_source": "https://www.bodacc.fr/telechargements/COMMERCIALES/PDF/B/BODACC-B_20150213_0001_p000.pdf",
-    "wines": [
-      {
-        "id": "frederic-savart-l-ouverture",
-        "name": "L’Ouverture Premier Cru",
-        "colour": "blanc",
-        "grapes": [
-          "Pinot Noir"
-        ],
-        "style": "sparkling",
-        "source_url": "https://champagne-savart.com/l-ouverture",
-        "source_type": "official"
-      },
-      {
-        "id": "frederic-savart-l-accomplie",
-        "name": "L’Accomplie Premier Cru",
-        "colour": "blanc",
-        "grapes": [
-          "Pinot Noir",
-          "Chardonnay"
-        ],
-        "style": "sparkling",
-        "vineyards": [
-          "commune:51225",
-          "commune:51631"
-        ],
-        "source_url": "https://champagne-savart.com/l-accomplie",
-        "source_type": "official"
-      },
-      {
-        "id": "frederic-savart-le-mont-benoit",
-        "name": "Le Mont Benoît Premier Cru",
-        "colour": "blanc",
-        "grapes": [
-          "Pinot Noir",
-          "Chardonnay"
-        ],
-        "style": "sparkling",
-        "vineyards": [
-          "champagne-lieu:51631-le-mont-benoit"
-        ],
-        "source_url": "https://champagne-savart.com/le-mont-benoit",
-        "source_type": "official"
-      },
-      {
-        "id": "frederic-savart-le-mont-des-chretiens",
-        "name": "Le Mont des Chrétiens Premier Cru",
-        "colour": "blanc",
-        "grapes": [
-          "Chardonnay"
-        ],
-        "style": "sparkling",
-        "vineyards": [
-          "champagne-lieu:51225-le-mont-des-chretiens"
-        ],
-        "source_url": "https://champagne-savart.com/le-mont-des-chretiens",
-        "source_type": "official"
-      }
-    ]
-  },
-  {
-    "id": "emilien-allouchery",
-    "region": "champagne",
-    "kind": "domaine",
-    "name": "Émilien Allouchery",
-    "village": "Écueil",
-    "site": "https://alloucheryperseval.com/accueil.php",
-    "sources": [
-      "https://alloucheryperseval.com/accueil.php",
-      "https://www.marne.gouv.fr/content/download/14045/96826/file/liste_attestations_ma",
-      "https://succul.fr/pages/champagne-emilien-allouchery",
-      "https://lesbulles.wine/pages/champagne-emilien-allouchery-winzerportrat",
-      "https://www.larvf.com/allouchery-perseval,10601,400005.asp"
-    ],
-    "accessed": "2026-11-11",
-    "address": "11 Rue de l’Église, 51500 Écueil",
-    "lonlat": [
-      3.950616,
-      49.186555
-    ],
-    "coord_src": "ban-housenumber",
-    "coord_evidence": "https://alloucheryperseval.com/accueil.php",
-    "registration": "RM",
-    "registration_source": "https://succul.fr/pages/champagne-emilien-allouchery",
-    "wines": [
-      {
-        "id": "emilien-allouchery-la-reserve",
-        "name": "La Réserve Brut",
-        "colour": "blanc",
-        "grapes": [
-          "Pinot Noir",
-          "Chardonnay"
-        ],
-        "style": "sparkling",
-        "source_url": "https://alloucheryperseval.com/cuvees.php",
-        "source_type": "official"
-      },
-      {
-        "id": "emilien-allouchery-le-rose",
-        "name": "Le Rosé Brut",
-        "colour": "rose",
-        "grapes": [
-          "Pinot Noir",
-          "Chardonnay"
-        ],
-        "style": "sparkling",
-        "source_url": "https://alloucheryperseval.com/cuvees.php",
-        "source_type": "official"
-      },
-      {
-        "id": "emilien-allouchery-millesime-2016",
-        "name": "Millésime 2016 Extra-Brut",
-        "colour": "blanc",
-        "grapes": [
-          "Pinot Noir",
-          "Chardonnay"
-        ],
-        "style": "sparkling",
-        "source_url": "https://alloucheryperseval.com/cuvees.php",
-        "source_type": "official"
-      },
-      {
-        "id": "emilien-allouchery-epilogue-2016",
-        "name": "Épilogue 2016 Rosé Millésimé",
-        "colour": "rose",
-        "grapes": [
-          "Pinot Noir",
-          "Chardonnay"
-        ],
-        "style": "sparkling",
-        "source_url": "https://alloucheryperseval.com/cuvees.php",
-        "source_type": "official"
-      }
-    ],
-    "search_aliases": [
-      "Allouchery-Perseval"
-    ]
   },
   {
     "id": "champagne-rvf-4746065",
