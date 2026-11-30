@@ -560,11 +560,29 @@ func (s *Server) handleTileJSON(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, r, tj)
 }
 
+// isStaticGuidePath reports whether p is under a per-language generated page tree:
+// /{ko,en,ja}/regions/…, /{ko,en,ja}/producers/…, or /{ko,en,ja}/guide and /about.
+func isStaticGuidePath(p string) bool {
+	for _, lang := range []string{"/ko", "/en", "/ja"} {
+		rest, ok := strings.CutPrefix(p, lang)
+		if !ok {
+			continue
+		}
+		if strings.HasPrefix(rest, "/regions/") || strings.HasPrefix(rest, "/producers/") {
+			return true
+		}
+		switch strings.TrimSuffix(strings.TrimSuffix(rest, "/"), ".html") {
+		case "/guide", "/about":
+			return true
+		}
+	}
+	return false
+}
+
 func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	p := filepath.Clean("/" + r.URL.Path)
-	// Region guides are generated HTML, never an SPA fallback for unknown slugs.
-	if strings.HasPrefix(p, "/ko/regions/") || strings.HasPrefix(p, "/en/regions/") || strings.HasPrefix(p, "/ja/regions/") ||
-		strings.HasPrefix(p, "/ko/producers/") || strings.HasPrefix(p, "/en/producers/") || strings.HasPrefix(p, "/ja/producers/") {
+	// Region guides and info pages are generated HTML, never an SPA fallback for unknown slugs.
+	if isStaticGuidePath(p) {
 		canonical := strings.TrimSuffix(p, ".html")
 		if _, err := os.Stat(filepath.Join(s.webDir, canonical+".html")); err == nil {
 			if r.URL.Path != canonical {

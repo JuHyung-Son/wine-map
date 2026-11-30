@@ -2,7 +2,7 @@ import ko from '../locales/regionGuides.ko.json';
 import en from '../locales/regionGuides.en.json';
 import ja from '../locales/regionGuides.ja.json';
 import { LANGUAGES } from '../locale';
-import { GUIDE_LANGUAGES, ALL_GUIDES, guidePath, guideMapHref, type GuideLanguage, type RegionGuide as Guide } from './regionGuides';
+import { GUIDE_LANGUAGES, ALL_GUIDES, guidePath, guideMapHref, infoPath, type GuideLanguage, type RegionGuide as Guide } from './regionGuides';
 
 import entityKo from '../locales/entityGuides.ko.json';
 import entityEn from '../locales/entityGuides.en.json';
@@ -32,6 +32,6 @@ export function RegionGuide({lang,guide}:{lang:GuideLanguage;guide:Guide}) {
       <nav aria-label={c.related}><h2>{c.related}</h2><ul>{ALL_GUIDES.filter(g=>g.slug!==guide.slug && (!guide.item || g.region===guide.region || !g.item)).slice(0,guide.item?8:ALL_GUIDES.length).map(g=><li key={g.slug}><a href={guidePath(lang,g.slug)}>{regions[g.slug].title}</a></li>)}</ul></nav>
       <section><h2>{c.sources}</h2><ul>{guide.sources.map(source=><li key={source.url}><a href={source.url}>{source.name}</a></li>)}</ul><p>{c.reviewed}: <time dateTime={guide.reviewed ?? '2026-10-27'}>{guide.reviewed ?? '2026-10-27'}</time></p></section>
     </main>
-    <footer className="site-foot"><p><b>WineGIS</b> · {c.map}</p><nav><a href={mapHref}>{c.map}</a><a href={`/guide?lang=${lang}`}>{c.guide}</a><a href={`/about?lang=${lang}`}>{c.about}</a><a href={`/contact?lang=${lang}`}>{c.contact}</a><a href={`/privacy?lang=${lang}`}>{c.privacy}</a></nav><p>{c.disclaimer}</p></footer>
+    <footer className="site-foot"><p><b>WineGIS</b> · {c.map}</p><nav><a href={mapHref}>{c.map}</a><a href={infoPath(lang,'guide')}>{c.guide}</a><a href={infoPath(lang,'about')}>{c.about}</a><a href={`/contact?lang=${lang}`}>{c.contact}</a><a href={`/privacy?lang=${lang}`}>{c.privacy}</a></nav><p>{c.disclaimer}</p></footer>
   </div>;
 }

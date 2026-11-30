@@ -7,7 +7,7 @@ interface Props {
 
 /** "?" at the top right: the tour again, and the guide/about/contact pages. */
 export function HelpMenu({ onTour }: Props) {
-  useLocale();
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
@@ -39,10 +39,10 @@ export function HelpMenu({ onTour }: Props) {
               onTour();
             }}
           >{translate(" 둘러보기 안내 ")}</button>
-          <a role="menuitem" href="/guide">{translate(" 사용 가이드 ")}</a>
-          <a role="menuitem" href="/guide#italy">{translate("이탈리아 산지 읽기")}</a>
+          <a role="menuitem" href={`/${locale}/guide`}>{translate(" 사용 가이드 ")}</a>
+          <a role="menuitem" href={`/${locale}/guide#italy`}>{translate("이탈리아 산지 읽기")}</a>
           <a role="menuitem" href="/releases">{translate("업데이트 내역")}</a>
-          <a role="menuitem" href="/about">{translate(" 소개 ")}</a>
+          <a role="menuitem" href={`/${locale}/about`}>{translate(" 소개 ")}</a>
           <a role="menuitem" href={`/contact?from=${encodeURIComponent(location.pathname + location.search)}`}>{translate(" 문의 ")}</a>
         </div>
       ))}

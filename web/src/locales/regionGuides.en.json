@@ -1,5 +1,8 @@
 {
   "common": {
+    "home": "Wine map home",
+    "guides": "Region and producer guides",
+    "languages": "Read in another language",
     "map": "Wine map",
     "language": "Language",
     "skip": "Skip to content",
@@ -54,6 +57,106 @@
         {"title":"Where are Opus One, Aubert and Far Niente?","text":"Their official addresses place Opus One at 7900 Saint Helena Highway, Oakville; Far Niente at 1350 Acacia Drive, Oakville; and Aubert at 333 Silverado Trail, Calistoga. These locate the wineries, not every vineyard supplying their wines or the extent of vineyard ownership."}
       ],
       "limitations":"Not every Napa Valley vineyard has a verified location in WineGIS. Approximate and unresolved locations remain distinct from confirmed information. AVA map layers are references; the official federal descriptions take precedence. Personal markers are your notes, not verified vineyard records."
+    },
+    "bordeaux": {
+      "title": "Bordeaux wine map: appellations, banks and classified châteaux",
+      "description": "Explore Bordeaux appellations and classified châteaux on an interactive wine map. Separate the Left and Right Bank, AOC zones and Bordeaux's different classifications.",
+      "intro": "A Bordeaux label can name a regional appellation, a commune appellation such as Pauillac or Saint-Émilion, and sometimes a classification. Use the map to place the château and its appellation before comparing them.",
+      "sections": [
+        {
+          "title": "Left Bank, Right Bank and the rivers",
+          "text": "The Garonne and the Dordogne meet to form the Gironde estuary. The Médoc and the Graves lie on the western side, often called the Left Bank; Saint-Émilion and Pomerol lie around Libourne on the Right Bank. Use the AOC zone colours to see where each appellation sits."
+        },
+        {
+          "title": "Classifications are separate systems",
+          "text": "Bordeaux has several classifications, including the 1855 classification, the Graves classification and the Saint-Émilion classification. They were drawn up at different times under different rules, so a rank in one is not equivalent to a rank in another. Many estates are not classified at all."
+        },
+        {
+          "title": "A château is not a vineyard outline",
+          "text": "A château marker shows where the estate is located; it does not outline every plot the estate farms. Check the appellation in the detail panel and its sources rather than inferring it from the nearest boundary."
+        }
+      ],
+      "limitations": "WineGIS shows INAO reference boundaries for Bordeaux appellations and a selection of classified châteaux. It is not a complete list of Bordeaux estates or a map of vineyard ownership. Classifications can change between editions; consult the official sources for current status."
+    },
+    "champagne": {
+      "title": "Champagne wine map: districts, villages and vineyard plots",
+      "description": "Explore Champagne's districts, villages and cadastral vineyard plots on an interactive wine map. Learn what each boundary on the map does and does not represent.",
+      "intro": "The Champagne appellation covers about 34,300 hectares across 319 villages, known as crus, some 90 miles east of Paris. Use the map to locate a village named on a label and see the district around it.",
+      "sections": [
+        {
+          "title": "Start with the districts",
+          "text": "Montagne de Reims, Vallée de la Marne, Côte des Blancs and Côte des Bar are useful starting points. Pinot Noir is the most widely grown variety in the Montagne de Reims, while Chardonnay predominates in the Côte des Blancs; vineyard settings still vary from village to village."
+        },
+        {
+          "title": "Villages, lieux-dits and plots",
+          "text": "A village, a lieu-dit and a cadastral plot are different levels of geography. Zoom from a commune outline to the named sites and parcels within it, and read each feature's details before treating two names as the same place."
+        },
+        {
+          "title": "Houses, growers and blends",
+          "text": "A producer marker shows a winery location, not the source of every grape in a wine. Champagne is often blended across villages, so check the detail panel and its sources before linking a wine to one place."
+        }
+      ],
+      "limitations": "District colours and commune outlines in WineGIS are reference layers, not the official AOC boundary. Cadastral parcels show land divisions; on their own they do not prove that a plot is planted or entitled to the appellation."
+    },
+    "rhone": {
+      "title": "Rhône wine map: northern and southern appellations",
+      "description": "Explore Rhône Valley appellations on an interactive wine map, from Côte-Rôtie and Hermitage to Châteauneuf-du-Pape. Separate the crus, Côtes du Rhône Villages and other AOCs.",
+      "intro": "Rhône Valley labels range from the regional Côtes du Rhône to village names and individual crus. Placing the name on the map is a useful first step before comparing styles or producers.",
+      "sections": [
+        {
+          "title": "Northern and southern Rhône",
+          "text": "The northern Rhône is a narrow valley of steep slopes, home to appellations such as Côte-Rôtie, Condrieu, Hermitage and Cornas. The southern Rhône opens into a broader landscape that includes Châteauneuf-du-Pape, Gigondas and Vacqueyras. Syrah is the red grape of the north, while southern reds are usually blends, often led by Grenache."
+        },
+        {
+          "title": "Read the appellation level",
+          "text": "Rhône appellations include the regional Côtes du Rhône, Côtes du Rhône Villages with or without a village name, and the named crus. The map colours these categories; appellations shown as other AOCs sit outside that hierarchy and are not a lower grade."
+        },
+        {
+          "title": "Lieux-dits and producers",
+          "text": "Where data is available, zoom in to see lieux-dits and producer locations. A producer marker locates the estate; it does not outline all the vineyards it farms."
+        }
+      ],
+      "limitations": "WineGIS uses INAO reference boundaries for Rhône appellations. Coverage of lieux-dits and producers is partial, and the map does not show vineyard ownership. Check the official rules for the exact definition of each appellation."
+    },
+    "sonoma": {
+      "title": "Sonoma wine map: AVAs and producers",
+      "description": "Explore Sonoma County's American Viticultural Areas and producer locations on an interactive wine map. Learn what an AVA boundary does and does not mean.",
+      "intro": "Sonoma County, north of San Francisco, contains many nested American Viticultural Areas (AVAs), including the Sonoma Coast, Russian River Valley, Dry Creek Valley and Alexander Valley. The map shows how these names fit together.",
+      "sections": [
+        {
+          "title": "What is an AVA?",
+          "text": "An AVA is a grape-growing region defined under US federal rules administered by the Alcohol and Tobacco Tax and Trade Bureau (TTB). It identifies geography, not quality, and AVAs can overlap or sit inside one another."
+        },
+        {
+          "title": "Compare nested areas",
+          "text": "Start with a broad name, then zoom in to the smaller AVAs inside it. The map colours show AVA areas only; a colour is not a quality ranking."
+        },
+        {
+          "title": "Separate wineries and vineyards",
+          "text": "A producer marker locates a winery, not every vineyard supplying its wines. Use the detail panel and its sources to tell a winery address from a vineyard location."
+        }
+      ],
+      "limitations": "AVA outlines in WineGIS are reference boundaries from the TTB AVA Map Explorer; the legal definitions in 27 CFR Part 9 take precedence. Producer and vineyard coverage is partial and does not represent ownership."
+    },
+    "willamette-valley": {
+      "title": "Willamette Valley wine map: AVAs and producers",
+      "description": "Explore Oregon's Willamette Valley AVA, its nested AVAs and producer locations on an interactive wine map.",
+      "intro": "The Willamette Valley in western Oregon is best known for Pinot Noir. Within the broader Willamette Valley AVA sit smaller AVAs such as the Dundee Hills and the Eola-Amity Hills.",
+      "sections": [
+        {
+          "title": "Read nested AVAs",
+          "text": "A smaller AVA inside the Willamette Valley names a narrower area with its own federal definition. It is not a higher grade of the broader AVA; it identifies a more specific place."
+        },
+        {
+          "title": "Compare hills and the valley floor",
+          "text": "Turn on 3D to compare the hills where many vineyards sit with the valley floor. Elevation comes from public data and does not show which land is planted."
+        },
+        {
+          "title": "Separate wineries and vineyards",
+          "text": "A producer marker locates a winery, not every vineyard supplying its wines. Use the detail panel and its sources to tell a winery address from a vineyard location."
+        }
+      ],
+      "limitations": "AVA outlines in WineGIS are reference boundaries from the TTB AVA Map Explorer; the legal definitions in 27 CFR Part 9 take precedence. Producer and vineyard coverage is partial and does not represent ownership."
     }
   }
 }
