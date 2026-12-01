@@ -28,7 +28,7 @@
 | contact_sent | 문의 API 성공 응답 후 | kind |
 | contact_error | 문의 API 실패 | kind, error_code=submission_failed |
 | map_load_error | 지도 자원 오류, map/source별 페이지당 최초 1회 | error_code, resource_type |
-| exception | 처리되지 않은 오류/Promise 실패, 페이지당 최대 10회 | error_code만 |
+| exception | 처리되지 않은 오류/Promise 실패, 페이지당 최대 10회. WebGL2 미지원·컨텍스트 손실은 MapView가 잡아 같은 이벤트로 보내고 대체 UI를 보여 준다. | error_code만. 허용 값: webgl2_unavailable, extension, script_error, chunk_load, resize_observer, maplibre_uncaught, uncaught_error, unhandled_rejection. 원문 메시지·파일명·스택은 전송하지 않는다. |
 | region_change, terrain_3d, analysis_layer, story_open, profile_draw, layer_toggle, guide_close | 기존 기능 상태 전환 | 기존 파라미터 유지 |
 
 `entry_point`: map / search / shared_link / navigation(패널·목록 등 기타 탐색).
@@ -159,3 +159,8 @@ GA 화면 유입 탭의 세션 주요 이벤트 비율은 모든 지정 핵심 �
 - 사용자 승인에 따라 사진·장면·영상 가이드와 신규 GA 계측을 하나의 master 커밋으로 반영한다.
 - 기존 미국 콘텐츠·위치·지도 작업과 출처 표시 변경은 포함하지 않는다. 공유 번역 파일에서도 이번 가이드·개인정보 문구만 선별한다.
 - 운영 GA 정의 5개는 이미 등록된 상태이며, 이번 요청은 코드 master 반영까지만이다. push·운영 코드 배포 및 실사용 수신 확인은 수행하지 않는다.
+
+
+### 2026-12-01 exception 코드 세분과 WebGL2 대체 UI
+- `exception`의 `error_code`를 허용 목록으로 분류한다: `webgl2_unavailable`, `extension`, `script_error`, `chunk_load`, `resize_observer`, `maplibre_uncaught`, `uncaught_error`, `unhandled_rejection`. 오류 메시지 원문·검색어·이메일은 보내지 않는다. `measurement_version`은 3을 유지한다.
+- MapLibre 6는 WebGL2가 필요하다. 생성 전 지원을 확인하고, 생성 실패와 `webglcontextlost`는 앱을 무너뜨리지 않으며 `webgl2_unavailable`을 전송한 뒤 Chrome 또는 Safari에서 열라는 안내를 보여 준다.

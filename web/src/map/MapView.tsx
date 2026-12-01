@@ -5,6 +5,8 @@ import {bindVineyardViewport} from "./vineyardViewport";
 import {specificAVAs} from "./avaSelection";
 import {readVisibleLegend, type VisibleLegend} from "./legend";
 import { track } from "../analytics";
+import { webgl2Available } from "./webgl";
+import { WebglFallback } from "./WebglFallback";
 import type { Camera } from "../library";
 import type { ParcelViewport } from "../champagne";
 import type { ChampagneMapData } from "./champagneLayers";
@@ -201,6 +203,15 @@ export function MapView(props: Props) {
   const [vineyardError,setVineyardError] = useState(false);
   const [selectionError,setSelectionError] = useState(false);
   const [canopyStatus, setCanopyStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [webglError, setWebglError] = useState(false);
+  const webglFailed = useRef(false);
+  const reportWebglFailure = () => {
+    if (!webglFailed.current) {
+      webglFailed.current = true;
+      track("exception", { error_code: "webgl2_unavailable" });
+    }
+    setWebglError(true);
+  };
 
   const overlays = (): Overlays => ({
     origin: location.origin,
@@ -225,9 +236,15 @@ export function MapView(props: Props) {
   // Create the map once.
   useEffect(() => {
     if (!container.current) return;
+    if (!webgl2Available()) {
+      reportWebglFailure();
+      return;
+    }
     // Touch devices have much smaller GPU budgets, especially with 3D terrain.
     const touch = window.matchMedia("(pointer: coarse)").matches;
-    const map = new maplibregl.Map({
+    let map: MLMap;
+    try {
+      map = new maplibregl.Map({
       container: container.current,
       style: props.config.basemapProvider === "usgs" ? compose(usgsStyle(basemap), basemap, overlays()) : basemap === "satellite" ? compose(satelliteStyle(), "satellite", overlays()) : {version:8,sources:{},layers:[]},
       center: [4.86, 47.12],
@@ -250,6 +267,25 @@ export function MapView(props: Props) {
       fadeDuration: 250,
       attributionControl: false,
     });
+    } catch {
+      reportWebglFailure();
+      return;
+    }
+    let removed = false;
+    const removeMap = () => {
+      if (removed) return;
+      removed = true;
+      map.getCanvas().removeEventListener("webglcontextlost", onContextLost);
+      try { map.remove(); } catch { /* already removed after context loss */ }
+      mapRef.current = null;
+    };
+    const onContextLost = (event: Event) => {
+      event.preventDefault();
+      reportWebglFailure();
+      removeMap();
+      state.current.onReady(null);
+    };
+    map.getCanvas().addEventListener("webglcontextlost", onContextLost);
     const seenErrors = new Set<string>();
     map.on("error", (event) => {
       const resource = "sourceId" in event ? "source" : "map";
@@ -550,8 +586,7 @@ export function MapView(props: Props) {
       cancelAnimationFrame(frame);
       popup.remove();
       avaChoice.remove();
-      map.remove();
-      mapRef.current = null;
+      removeMap();
       state.current.onReady(null);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -901,12 +936,14 @@ export function MapView(props: Props) {
   }, [focus]);
 
   return <>
-    <div ref={container} className="map" role="application" aria-label={translate("부르고뉴 클리마 지도")} />
+    <div ref={container} className="map" role={webglError ? undefined : "application"} aria-hidden={webglError || undefined} aria-label={webglError ? undefined : translate("부르고뉴 클리마 지도")} />
+    {webglError ? <WebglFallback /> : <>
     <a className="map-source-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
     {selectionError && <div className="canopy-error" role="alert">{translate("데이터를 불러오지 못했습니다.")}</div>}
     {vineyardError && <div className="canopy-error" role="alert">{translate("밭 데이터를 불러오지 못했습니다. 지도를 이동하거나 새로고침해 주세요.")}</div>}
     {props.config.basemapProvider === "usgs" && avaFillError && <div className="canopy-error" role="alert">{translate("지역 색상을 불러오지 못했습니다. 새로고침해 주세요.")}</div>}
     {props.canopy && terrain && analysis === "none" && canopyStatus === "error" &&
       <div className="canopy-error" role="alert">{translate("숲을 불러오지 못했습니다. 3D를 껐다 켜서 다시 시도하세요.")}</div>}
+    </>}
   </>;
 }

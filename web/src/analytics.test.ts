@@ -59,3 +59,52 @@ it('only sends controlled sharing metadata, never pin text, coordinates or ident
  expect([0,1,2,5,6,20,21,50].map(pinCountBucket)).toEqual(['0','1','2-5','2-5','6-20','6-20','21-50','21-50']);
  expect(analyticsLocation('https://winegis.com/s/secret?scene=private&lang=ko')).toBe('https://winegis.com/s/shared?lang=ko');
 });
+
+describe("exception error_code classification", () => {
+  it("maps known patterns to allow-listed codes and never returns raw text", async () => {
+    const {classifyException, EXCEPTION_CODES, analyticsParams} = await import("./analytics");
+    const cases: [string, Parameters<typeof classifyException>[0], Parameters<typeof classifyException>[1]][] = [
+      ["webgl2_unavailable", {error:{name:"GPUInitializationError",message:"WebGL2 is required to display this map"}}, "error"],
+      ["webgl2_unavailable", {reason:{message:"Failed to initialize WebGL"}}, "rejection"],
+      ["extension", {filename:"chrome-extension://abcdef/inject.js",message:"Cannot read properties of undefined"}, "error"],
+      ["extension", {error:{stack:"Error\\n    at chrome-extension://abc/x.js:1:1"}}, "error"],
+      ["script_error", {message:"Script error."}, "error"],
+      ["chunk_load", {error:{name:"ChunkLoadError",message:"Loading chunk MapView failed"}}, "error"],
+      ["chunk_load", {reason:{message:"Failed to fetch dynamically imported module: https://winegis.com/assets/a.js"}}, "rejection"],
+      ["resize_observer", {message:"ResizeObserver loop completed with undelivered notifications."}, "error"],
+      ["maplibre_uncaught", {filename:"https://winegis.com/assets/maplibre-gl-KdgAsoxL.js",message:"Style is not done loading",error:{message:"Style is not done loading",stack:"Error: Style is not done loading\\n    at https://winegis.com/assets/maplibre-gl-KdgAsoxL.js:1:1"}}, "error"],
+      ["uncaught_error", {message:"Cannot read properties of undefined",error:{message:"Cannot read properties of undefined"}}, "error"],
+      ["unhandled_rejection", {reason:{message:"network failed"}}, "rejection"],
+    ];
+    for (const [code, event, kind] of cases) {
+      expect(classifyException(event, kind), code).toBe(code);
+    }
+    expect(classifyException(undefined, "error")).toBe("uncaught_error");
+    expect(EXCEPTION_CODES).toEqual([
+      "webgl2_unavailable","extension","script_error","chunk_load","resize_observer","maplibre_uncaught","uncaught_error","unhandled_rejection",
+    ]);
+    expect(analyticsParams({error_code:"webgl2_unavailable",message:"WebGL2 is required",filename:"https://winegis.com/assets/maplibre-gl.js",stack:"secret",description:"secret"})).toEqual({error_code:"webgl2_unavailable"});
+  });
+
+  it("sends only allow-listed exception codes to GA, never the original message", async () => {
+    vi.stubEnv("DEV",false); vi.stubEnv("VITE_GA_ID","G-TEST");
+    const listeners: Record<string, (event?: object) => void> = {};
+    const win = {dataLayer: [] as unknown[],addEventListener:(n:string,f:(event?: object)=>void)=>{listeners[n]=f;}};
+    vi.stubGlobal("window",win);
+    vi.stubGlobal("location",{hostname:"winegis.com",href:"https://winegis.com/",search:""});
+    vi.stubGlobal("navigator",{language:"en"});
+    vi.stubGlobal("document",{referrer:"",head:{appendChild:vi.fn()},querySelector:()=>null,createElement:()=>({dataset:{}})});
+    const {initAnalytics}=await import("./analytics");
+    initAnalytics();
+    listeners.error?.({message:"GPUInitializationError: WebGL2 is required to display this map",error:{name:"GPUInitializationError",message:"WebGL2 is required to display this map"}});
+    listeners.error?.({message:"Script error."});
+    listeners.unhandledrejection?.({reason:{message:"Failed to fetch dynamically imported module"}});
+    const events=win.dataLayer.map(x=>Array.from(x as ArrayLike<unknown>)).filter(c=>c[0]==="event"&&c[1]==="exception");
+    expect(events.map(c=>(c[2] as {error_code:string}).error_code)).toEqual(["webgl2_unavailable","script_error","chunk_load"]);
+    for (const call of events) {
+      const payload=JSON.stringify(call);
+      expect(payload).not.toMatch(/WebGL2 is required|Script error|dynamically imported|maplibre|secret|@/);
+      expect(Object.keys(call[2] as object).sort()).toEqual(["error_code","measurement_version","selected_region","send_to","ui_language"].sort());
+    }
+  });
+});
