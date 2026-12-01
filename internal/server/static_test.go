@@ -100,23 +100,43 @@ func TestStaticPageRoutes(t *testing.T) {
 	}
 }
 
-// /{lang}/guide and /{lang}/about are generated per language; /guide and /about stay the
-// locale-following app pages (TestStaticPageRoutes) and point crawlers here by canonical.
+// Korean and Japanese info pages are generated under /{lang}/… . English lives at
+// the unprefixed path; the former /en/… URLs redirect there.
 func TestInfoPageStaticRoutes(t *testing.T) {
 	dir := t.TempDir()
-	for _, lang := range []string{"ko", "en", "ja"} {
+	ids := []string{"guide", "about", "privacy", "contact", "releases"}
+	for _, name := range ids {
+		if err := os.WriteFile(filepath.Join(dir, name+".html"), []byte("en "+name), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, lang := range []string{"ko", "ja"} {
 		if err := os.MkdirAll(filepath.Join(dir, lang), 0o700); err != nil {
 			t.Fatal(err)
 		}
-		for _, id := range []string{"guide", "about"} {
+		for _, id := range ids {
 			if err := os.WriteFile(filepath.Join(dir, lang, id+".html"), []byte(lang+" "+id), 0o644); err != nil {
 				t.Fatal(err)
 			}
 		}
 	}
 	h := http.HandlerFunc((&Server{webDir: dir}).handleStatic)
-	for _, lang := range []string{"ko", "en", "ja"} {
-		for _, id := range []string{"guide", "about"} {
+	for _, id := range ids {
+		path := "/" + id
+		if rec := get(t, h, path, false); rec.Code != 200 || string(body(t, rec)) != "en "+id || rec.Header().Get("Content-Type") != "text/html; charset=utf-8" {
+			t.Fatalf("%s: %d %s", path, rec.Code, rec.Body.String())
+		}
+		for _, from := range []string{"/en/" + id, "/en/" + id + "/", "/en/" + id + ".html"} {
+			if rec := get(t, h, from+"?utm=1", false); rec.Code != 301 || rec.Header().Get("Location") != path+"?utm=1" {
+				t.Fatalf("%s: %d %s", from, rec.Code, rec.Header().Get("Location"))
+			}
+		}
+		if rec := get(t, h, path+"?lang=ko&from=menu", false); rec.Code != 301 || rec.Header().Get("Location") != "/ko"+path+"?from=menu" {
+			t.Fatalf("query lang %s: %d %s", path, rec.Code, rec.Header().Get("Location"))
+		}
+	}
+	for _, lang := range []string{"ko", "ja"} {
+		for _, id := range ids {
 			path := "/" + lang + "/" + id
 			if rec := get(t, h, path, false); rec.Code != 200 || string(body(t, rec)) != lang+" "+id || rec.Header().Get("Content-Type") != "text/html; charset=utf-8" {
 				t.Fatalf("%s: %d %s", path, rec.Code, rec.Body.String())
@@ -128,7 +148,7 @@ func TestInfoPageStaticRoutes(t *testing.T) {
 			}
 		}
 	}
-	for _, path := range []string{"/fr/guide", "/en/privacy", "/en/guide/extra"} {
+	for _, path := range []string{"/fr/guide", "/en/guide/extra", "/en/missing"} {
 		if rec := get(t, h, path, false); rec.Code != 404 {
 			t.Fatalf("%s: %d", path, rec.Code)
 		}

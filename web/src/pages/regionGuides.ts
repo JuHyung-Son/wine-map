@@ -56,10 +56,10 @@ export function guideMapHref(lang:GuideLanguage, guide:RegionGuide) {
   return `/?${params}`;
 }
 
-/** Map-free pages with a static, language-specific URL (#2). The bare /guide and /about redirect here. */
-export const INFO_PAGES = ['guide', 'about'] as const;
+/** Map-free pages with a static, language-specific URL (#2). English is the default at the unprefixed path (x-default); Korean and Japanese use /{lang}/…. */
+export const INFO_PAGES = ['guide', 'about', 'privacy', 'contact', 'releases'] as const;
 export type InfoPage = typeof INFO_PAGES[number];
-export const infoPath = (lang:GuideLanguage, id:InfoPage) => `/${lang}/${id}`;
+export const infoPath = (lang:GuideLanguage, id:InfoPage) => lang === 'en' ? `/${id}` : `/${lang}/${id}`;
 export const INFO_PATHS = GUIDE_LANGUAGES.flatMap(lang => INFO_PAGES.map(id => infoPath(lang,id)));
 export function findInfoPage(path:string) {
   for (const lang of GUIDE_LANGUAGES) for (const id of INFO_PAGES) if (path === infoPath(lang,id)) return {lang,id};

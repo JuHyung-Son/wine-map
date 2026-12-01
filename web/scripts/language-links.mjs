@@ -9,10 +9,10 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   for (const [lang, saved] of [['ko', 'en'], ['en', 'ja'], ['ja', 'ko']]) {
-    await page.goto(base + '/about?lang=' + saved);
+    await page.goto(base + '/?lang=' + saved);
     await page.locator('.language-switcher button[lang="' + saved + '"]').click();
-    await page.goto(base + '/guide');
-    await page.locator('main h1').waitFor();
+    await page.goto(base + '/');
+    await page.locator('.language-switcher button[aria-pressed="true"]').waitFor();
     assert.equal(await page.locator('html').getAttribute('lang'), saved);
 
     for (const path of ['regions/burgundy', 'producers/chateau-talbot']) {
@@ -35,7 +35,7 @@ try {
 
     // Ordinary explicit links set a preference; an immutable shared scene must not.
     const scene = new URL(page.url());
-    await page.goto(base + '/about?lang=' + saved);
+    await page.goto(base + '/?lang=' + saved);
     await page.locator('.language-switcher button[lang="' + saved + '"][aria-pressed="true"]').waitFor();
     scene.searchParams.set('debug', '');
     scene.searchParams.set('view', '-0.75,45.15,11,0,0');
@@ -47,7 +47,7 @@ try {
     await page.locator('.place').getByRole('heading', { name: 'Château Talbot', exact: true }).waitFor();
     assert.equal(await page.locator('html').getAttribute('lang'), lang);
     assert.equal(await page.getByRole('alert').count(), 0, 'the shared scene must be valid');
-    await page.goto(base + '/about');
+    await page.goto(base + '/');
     await page.locator('.language-switcher button[lang="' + saved + '"][aria-pressed="true"]').waitFor();
     assert.equal(await page.locator('html').getAttribute('lang'), saved, 'shared map link must not change the visitor preference');
   }

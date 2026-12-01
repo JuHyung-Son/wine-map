@@ -1,33 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { pageHTML } from "./seo";
-import { PAGES } from "./src/pages/routes";
-import { META } from "./src/pages/meta";
 
 describe("initial HTML SEO", () => {
   const shell = '<html><head><!--seo:start--><!--seo:end--></head><body><div id="root"></div></body></html>';
   it("provides homepage metadata and website identity", () => {
     const html = pageHTML(shell, "/");
+    expect(html).toContain('<html lang="en">');
     expect(html).toContain('<link rel="canonical" href="https://winegis.com/"');
     expect(html).toContain('"@type":"WebSite"');
-    expect(html).toContain('<title>WineGIS · 와인 산지 지도</title>');
+    expect(html).toContain('"inLanguage":"en"');
+    expect(html).toContain('<title>WineGIS · Wine region map</title>');
+    expect(html).toContain('content="Explore Burgundy vineyards and classified Bordeaux estates through terrain, geology, history and wine classifications."');
+    expect(html).toContain('property="og:locale" content="en_US"');
     expect(html).toContain('rel="icon" type="image/png" href="/brand/winegis-mark.png"');
     expect(html).toContain('property="og:image" content="https://winegis.com/brand/winegis-mark.png"');
   });
-  for (const [path, id] of Object.entries(PAGES)) {
-    it(`replaces the homepage metadata for ${path}`, () => {
-      const html = pageHTML(pageHTML(shell, "/"), path);
-      expect(html).toContain(`<title>${META[id][0]} · WineGIS</title>`);
-      expect(html).toContain(`content="${META[id][1]}"`);
-      const canonical = id === "guide" || id === "about" ? `/en/${id}` : path;
-      expect(html).toContain(`<link rel="canonical" href="https://winegis.com${canonical}"`);
-      expect(html).toContain(`property="og:url" content="https://winegis.com${canonical}"`);
-      if (canonical !== path) for (const l of ["ko", "en", "ja", "x-default"]) expect(html).toContain(`hreflang="${l}" href="https://winegis.com/${l === "x-default" ? "en" : l}/${id}"`);
-      expect(html.match(/rel="canonical"/g)).toHaveLength(1);
-      expect(html.match(/<title>/g)).toHaveLength(1);
-      expect(html).not.toContain('"@type":"WebSite"');
-      expect(html).toContain('<div id="root"></div>');
-    });
-  }
+  // /privacy, /contact and /releases are static English info pages, covered with /ko and /ja below.
 });
 
 import {GUIDE_PATHS, findGuide, guidePath, guideMapHref} from './src/pages/regionGuides';
@@ -65,7 +53,14 @@ import {SITEMAP_PATHS} from './seo';
 import {getLocale} from './src/locale';
 describe('crawlable guide and about pages (#1, #2, #12)',()=>{
  const shell='<html lang="ko"><head><link rel="stylesheet" href="/assets/site.css" /><!--seo:start--><!--seo:end--></head><body><div id="root"></div><script type="module" src="/assets/app.js"></script></body></html>';
- const titles={guide:{ko:'사용 가이드',en:'User guide',ja:'ユーザーガイド'},about:{ko:'소개',en:'About',ja:'このアプリについて'}} as const;
+ const titles={
+  guide:{ko:'사용 가이드',en:'User guide',ja:'ユーザーガイド'},
+  about:{ko:'소개',en:'About',ja:'このアプリについて'},
+  privacy:{ko:'개인정보처리방침',en:'Privacy policy',ja:'プライバシーポリシー'},
+  contact:{ko:'문의',en:'Contact',ja:'連絡先'},
+  releases:{ko:'업데이트 내역',en:'Release notes',ja:'リリースノート'},
+ } as const;
+ const minLength={guide:2000,about:2000,privacy:2000,contact:400,releases:400} as const;
  for(const path of INFO_PATHS) it(path,()=>{
   const {lang,id}=findInfoPage(path)!;
   const html=pageHTML(shell,path);
@@ -76,10 +71,16 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
   for(const l of ['ko','en','ja'] as const) expect(html).toContain(`hreflang="${l}" href="https://winegis.com${infoPath(l,id)}"`);
   expect(html).toContain(`hreflang="x-default" href="https://winegis.com${infoPath('en',id)}"`);
   expect(html).not.toMatch(/noindex/);
-  expect(html).not.toContain('/assets/app.js');
+  if(id==='contact'){
+    expect(html).toContain('<div id="root">');
+    expect(html).toContain('/assets/app.js');
+    expect(html).toContain('contact-form');
+  }else{
+    expect(html).not.toContain('/assets/app.js');
+  }
   // Real content in the initial HTML, in the page's language (only the language switch names Korean).
   const text=html.replace(/<head>[\s\S]*<\/head>/,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-  expect(text.length).toBeGreaterThan(2000);
+  expect(text.length).toBeGreaterThan(minLength[id]);
   if(lang!=='ko') expect(text.replaceAll('한국어','')).not.toMatch(/[가-힣]/);
   if(id==='about') expect(html).toContain('id="sources"');
   for(const g of REGION_GUIDES) expect(html).toContain(`href="${guidePath(lang,g.slug)}"`);
@@ -89,19 +90,41 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
  it('links the homepage shell to the guides for crawlers',()=>{
   const html=pageHTML(shell,'/');
   for(const g of REGION_GUIDES) expect(html).toContain(`<a href="${guidePath('en',g.slug)}">`);
-  for(const path of ['/en/guide','/en/about','/ko/guide','/ja/guide']) expect(html).toContain(`href="${path}"`);
-  // Pages generated from the built homepage get an empty #root again.
-  expect(pageHTML(html,'/releases')).toContain('<div id="root"></div>');
-  expect(pageHTML(html,'/releases')).not.toContain('boot-links');
+  for(const path of ['/guide','/about','/ko/guide','/ja/guide']) expect(html).toContain(`href="${path}"`);
+  expect(pageHTML(shell,'/releases')).toContain('<html lang="en"');
+  expect(pageHTML(shell,'/releases')).toContain('<title>Release notes · WineGIS</title>');
+  expect(pageHTML(shell,'/releases')).not.toContain('boot-links');
+  expect(pageHTML(shell,'/privacy')).toContain('hreflang="x-default" href="https://winegis.com/privacy"');
+  expect(pageHTML(shell,'/contact')).toContain('hreflang="x-default" href="https://winegis.com/contact"');
  });
  it('adds x-default to region guides',()=>{
   expect(pageHTML(shell,'/ja/regions/bordeaux')).toContain('hreflang="x-default" href="https://winegis.com/en/regions/bordeaux"');
  });
  it('lists one URL per language in the sitemap',()=>{
-  expect(SITEMAP_PATHS).not.toContain('/guide');
-  expect(SITEMAP_PATHS).not.toContain('/about');
+  expect(SITEMAP_PATHS).toContain('/guide');
+  expect(SITEMAP_PATHS).toContain('/about');
+  expect(SITEMAP_PATHS).toContain('/privacy');
+  expect(SITEMAP_PATHS).toContain('/contact');
+  expect(SITEMAP_PATHS).toContain('/releases');
+  for(const id of ['guide','about','privacy','contact','releases']) expect(SITEMAP_PATHS).not.toContain(`/en/${id}`);
   for(const path of [...INFO_PATHS,...GUIDE_PATHS]) expect(SITEMAP_PATHS).toContain(path);
   for(const region of ['bordeaux','champagne','rhone','sonoma','willamette-valley']) expect(SITEMAP_PATHS).toContain(`/en/regions/${region}`);
   expect(new Set(SITEMAP_PATHS).size).toBe(SITEMAP_PATHS.length);
+ });
+ it('treats /guide as the English default',()=>{
+  expect(infoPath('en','guide')).toBe('/guide');
+  expect(infoPath('en','about')).toBe('/about');
+  expect(infoPath('ko','guide')).toBe('/ko/guide');
+  expect(findInfoPage('/guide')).toEqual({lang:'en',id:'guide'});
+  expect(findInfoPage('/en/guide')).toBeNull();
+  const html=pageHTML(shell,'/guide');
+  expect(html).toContain('<html lang="en"');
+  expect(html).toContain('<title>User guide · WineGIS</title>');
+  expect(html).toContain('hreflang="en" href="https://winegis.com/guide"');
+  expect(html).toContain('hreflang="x-default" href="https://winegis.com/guide"');
+  expect(html).toContain('hreflang="ko" href="https://winegis.com/ko/guide"');
+  expect(html).toContain('hreflang="ja" href="https://winegis.com/ja/guide"');
+  expect(html).toContain('<link rel="canonical" href="https://winegis.com/guide" />');
+  expect(html).not.toMatch(/noindex/);
  });
 });
