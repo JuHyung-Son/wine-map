@@ -12,6 +12,18 @@ let on = false;
 let selectedRegion: string | undefined;
 export function setAnalyticsRegion(region: string) { selectedRegion = region; }
 
+export const EXCEPTION_CODES = [
+  "webgl2_unavailable",
+  "extension",
+  "script_error",
+  "chunk_load",
+  "resize_observer",
+  "maplibre_uncaught",
+  "uncaught_error",
+  "unhandled_rejection",
+] as const;
+export type ExceptionCode = (typeof EXCEPTION_CODES)[number];
+
 const CATEGORIES: Record<string, readonly string[]> = {
   media_type: ["image", "video"],
   export_method: ["download", "share"],
@@ -37,6 +49,34 @@ export function analyticsLocation(href: string): string {
   }
   return u.origin + (u.pathname.startsWith("/s/") ? "/s/shared" : u.pathname) + (query.size ? `?${query}` : "");
 }
+
+export type ExceptionInput = {
+  message?: string;
+  filename?: string;
+  error?: unknown;
+  reason?: unknown;
+};
+
+function fieldText(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (!value || typeof value !== "object") return "";
+  const err = value as { name?: unknown; message?: unknown; stack?: unknown; filename?: unknown; fileName?: unknown; sourceURL?: unknown };
+  return [err.name, err.message, err.filename, err.fileName, err.sourceURL, err.stack].filter((part): part is string => typeof part === "string").join("\n");
+}
+
+/** Classify a window error or unhandled rejection. Inspects the event locally; never returns raw messages. */
+export function classifyException(event: ExceptionInput | undefined, kind: "error" | "rejection"): ExceptionCode {
+  const text = [event?.message, event?.filename, fieldText(event?.error), fieldText(event?.reason)].join("\n");
+  if (/(?:chrome|moz|safari-web|safari|ms-browser)-extension:\/\/|webkit-masked-url:\/\//i.test(text)) return "extension";
+  const message = typeof event?.message === "string" ? event.message : "";
+  if (kind === "error" && /^Script error\.?$/.test(message) && event?.error == null) return "script_error";
+  if (/resizeobserver loop/i.test(text)) return "resize_observer";
+  if (/loading chunk [\w./-]+ failed|failed to fetch dynamically imported module|error loading dynamically imported module|importing a module script failed|chunkloaderror/i.test(text)) return "chunk_load";
+  if (/gpuinitializationerror|webgl2 is required|failed to initialize webgl|does not support webgl2/i.test(text)) return "webgl2_unavailable";
+  if (/maplibre-gl|\/assets\/maplibre/i.test(text)) return "maplibre_uncaught";
+  return kind === "rejection" ? "unhandled_rejection" : "uncaught_error";
+}
+
 export function initAnalytics() {
   if (on || !GA_ID || import.meta.env.DEV || location.hostname !== "winegis.com") return;
   on = true;
@@ -62,11 +102,11 @@ export function initAnalytics() {
     document.head.appendChild(s);
   }
   let errors = 0;
-  const send = (error_code: string) => {
+  const send = (error_code: ExceptionCode) => {
     if (errors++ < 10) track("exception", { error_code });
   };
-  window.addEventListener("error", () => send("uncaught_error"));
-  window.addEventListener("unhandledrejection", () => send("unhandled_rejection"));
+  window.addEventListener("error", event => send(classifyException(event, "error")));
+  window.addEventListener("unhandledrejection", event => send(classifyException(event, "rejection")));
 }
 export function track(name: string, params: Params = {}) {
   if (on) window.gtag?.("event", name, { send_to: GA_ID, selected_region: selectedRegion, ui_language: getLocale(), measurement_version: "3", ...analyticsParams(params) });
