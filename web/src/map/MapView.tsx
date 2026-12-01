@@ -105,6 +105,8 @@ interface Props {
   onExport: () => void;
   onFilm: () => void;
   onScene: () => void;
+  /** true while the WebGL fallback is shown (unsupported or context lost) */
+  onWebglFallback?: (failed: boolean) => void;
 }
 
 /** Elevation-profile tool button (Google Earth's ruler, simplified). */
@@ -212,6 +214,10 @@ export function MapView(props: Props) {
     }
     setWebglError(true);
   };
+
+  useEffect(() => {
+    state.current.onWebglFallback?.(webglError);
+  }, [webglError]);
 
   const overlays = (): Overlays => ({
     origin: location.origin,

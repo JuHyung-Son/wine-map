@@ -14,6 +14,18 @@ export const guideSeen = () => {
   }
 };
 
+/** The first-visit tour mounts only when the map can show. A WebGL fallback
+ *  holds it back without calling markSeen, so it can still appear later in a
+ *  browser that supports WebGL2. */
+export function showCoach(opts: {
+  requested: boolean;
+  catalogReady: boolean;
+  hasSelection: boolean;
+  webglFallback: boolean;
+}): boolean {
+  return opts.requested && opts.catalogReady && !opts.hasSelection && !opts.webglFallback;
+}
+
 const markSeen = () => {
   try {
     localStorage.setItem(GUIDE_KEY, "done");

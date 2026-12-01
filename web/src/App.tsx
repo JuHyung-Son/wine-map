@@ -42,7 +42,7 @@ import { CHATEAU_CLASSES, CHATEAU_MID, CHATEAU_TOP, chateauColor, DEFAULT_LAYERS
 import { CLIMAT_REGION, REGION_LIST, REGIONS, regionOf, type RegionId } from "./regions";
 import { ComparePanel, MAX_COMPARE } from "./components/ComparePanel";
 import { Drawer } from "./components/Drawer";
-import { Coach, guideSeen } from "./components/Coach";
+import { Coach, guideSeen, showCoach } from "./components/Coach";
 import { HelpMenu } from "./components/HelpMenu";
 import { LayerSwitcher } from "./components/LayerSwitcher";
 import { PlacePanel } from "./components/PlacePanel";
@@ -51,6 +51,7 @@ import { SearchBox, type ExtraPick } from "./components/SearchBox";
 import { Sidebar } from "./components/Sidebar";
 import { StatsPanel } from "./components/StatsPanel";
 import type { FeatureKind, FocusRequest } from "./map/MapView";
+import { webgl2Available } from "./map/webgl";
 const MapView = lazy(() => import("./map/MapView").then((m) => ({ default: m.MapView })));
 import { EMPTY_FC, EMPTY_PICK, type Analysis, type Basemap, type Pick } from "./map/style";
 import { buildTree, neighbours, regionLabels, type BBox } from "./tree";
@@ -216,6 +217,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 720px)").matches);
   // the spotlight tour: first visit, ?guide=1 (from the guide page), or the ? menu
   const [coach, setCoach] = useState(() => new URLSearchParams(location.search).has("guide") || (!initialScene && !readShare(location.search) && !guideSeen()));
+  const [webglFallback, setWebglFallback] = useState(() => !webgl2Available());
   useEffect(() => {
     const u = new URL(location.href);
     if (u.searchParams.has("guide")) {
@@ -913,6 +915,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         filming={filming !== null || sceneApplying}
         onStyleBusy={busy=>{styleBusy.current=busy;}}
         onReady={mapReady}
+        onWebglFallback={setWebglFallback}
         onExport={() => setExportOpen(true)}
         onFilm={() => beginFilm()}
         onScene={openScene}
@@ -1280,7 +1283,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           setCoach(true);
         }}
       />
-      {text(coach && index && !selected && !feat && <Coach onClose={() => setCoach(false)} />)}
+      {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback }) && <Coach onClose={() => setCoach(false)} />)}
 
       {sceneDraft && <SceneDialog scene={sceneDraft.scene} initialName={sceneDraft.name} unsupportedSelection={sceneDraft.unsupported} scenes={scenes} onClose={() => setSceneDraft(null)} onLibrary={() => {setSceneDraft(null);setLibraryTab("scenes");setDrawer(true);}} />}
       {!filming && <Suspense fallback={null}><Annotations map={annotationMap} pins={pins} setPins={setPins} shared={viewingSnapshot} onPersonal={()=>{setPins(personalAnnotations());setViewingSnapshot(false);}} setPicking={setPickingPin} onOpen={()=>{setSelectedId(null);clearExtra();setDrawer(false);}} onShare={openScene} otherSelection={selectedId ?? feat?.id ?? ""}/></Suspense>}
