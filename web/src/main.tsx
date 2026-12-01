@@ -4,6 +4,7 @@ import { readScene, type Scene } from "./scenes";
 import { translate } from "./locale";
 import { App } from "./App";
 import { PAGES } from "./pages/routes";
+import { findInfoPage } from "./pages/regionGuides";
 import { initAnalytics, track, pinCountBucket } from "./analytics";
 import { getLocale, setLocale, initializeLocale } from "./locale";
 // maplibre's CSS must precede ours (styles.css overrides its controls), so it
@@ -14,7 +15,9 @@ import "./map-design.css";
 
 // guide / about / privacy / contact load as their own chunk
 const Page = lazy(() => import("./pages/Pages").then((m) => ({ default: m.Page })));
-const page = PAGES[location.pathname.replace(/\/+$/, "")];
+const path = location.pathname.replace(/\/+$/, "") || "/";
+const info = findInfoPage(path);
+const page = info?.id ?? PAGES[path];
 
 function SharedApp() {
   const [scene, setScene] = useState<Scene | null>(null);
@@ -44,8 +47,12 @@ function SharedApp() {
 }
 
 async function start() {
-  await initializeLocale();
-  setLocale(getLocale(), !new URLSearchParams(location.search).has("scene") && !location.pathname.startsWith("/s/"));
+  if (info) {
+    setLocale(info.lang, false);
+  } else {
+    await initializeLocale();
+    setLocale(getLocale(), !new URLSearchParams(location.search).has("scene") && !location.pathname.startsWith("/s/"));
+  }
   initAnalytics();
   if (!location.pathname.startsWith('/s/') && new URLSearchParams(location.search).has('scene')) {
     const value=readScene(location.search);

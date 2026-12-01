@@ -10,7 +10,6 @@ const target = process.argv[2] ?? "dist";
 const origin = "https://winegis.com";
 const remote = /^https?:\/\//.test(target);
 // SPA shells: metadata only, no static body text yet.
-const SHELLS = new Set(["/releases", "/privacy", "/contact"]);
 
 async function load(path) {
   if (remote) {
@@ -30,10 +29,15 @@ const sitemap = await load("/sitemap.xml");
 const urls = attr(sitemap.html, /<loc>([^<]+)<\/loc>/g);
 if (urls.length === 0) fail("/sitemap.xml", "no URLs");
 const listed = new Set(urls);
-for (const legacy of ["/guide", "/about"]) {
-  if (listed.has(origin + legacy)) fail("/sitemap.xml", `lists ${legacy}; it canonicalises to /en${legacy}`);
-  const { status, html } = await load(legacy);
-  if (status === 200 && !html.includes(`<link rel="canonical" href="${origin}/en${legacy}"`)) fail(legacy, `canonical is not /en${legacy}`);
+for (const english of ["/guide", "/about", "/privacy", "/contact", "/releases"]) {
+  if (!listed.has(origin + english)) fail("/sitemap.xml", `missing English default ${english}`);
+}
+for (const retired of ["/en/guide", "/en/about", "/en/privacy", "/en/contact", "/en/releases"]) {
+  if (listed.has(origin + retired)) fail("/sitemap.xml", `lists retired ${retired}; English lives at ${retired.slice(3)}`);
+  if (remote) {
+    const { status } = await load(retired);
+    if (status !== 301) fail(retired, `expected 301 to ${retired.slice(3)}, got ${status}`);
+  }
 }
 
 for (const url of urls) {
@@ -51,14 +55,14 @@ for (const url of urls) {
     const guides = [...links].filter((href) => /^\/en\/regions\/[^/]+$/.test(href));
     if (guides.length < 5) fail(path, `only ${guides.length} static links to /en/regions guides`);
     for (const href of guides) if (!listed.has(origin + href)) fail(path, `links ${href}, not in sitemap`);
-    if (!links.has("/en/guide")) fail(path, "no link to /en/guide");
+    if (!links.has("/guide")) fail(path, "no link to /guide");
     continue;
   }
-  if (SHELLS.has(path)) continue;
   if (text.length < 800) fail(path, `thin static body (${text.length} chars)`);
   if (!/<h1>/.test(html)) fail(path, "missing h1");
   const lang = attr(html, /<html lang="([^"]+)"/g)[0];
-  if (!path.startsWith(`/${lang}/`)) fail(path, `html lang ${lang}`);
+  const englishDefault = ["/guide", "/about", "/privacy", "/contact", "/releases"].includes(path);
+  if (englishDefault ? lang !== "en" : !path.startsWith(`/${lang}/`)) fail(path, `html lang ${lang}`);
   const alternates = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
   for (const l of ["ko", "en", "ja", "x-default"]) if (!alternates[l]) fail(path, `missing hreflang ${l}`);
   if (alternates[lang] !== url) fail(path, "hreflang does not include itself");

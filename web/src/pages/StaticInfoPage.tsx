@@ -3,9 +3,12 @@ import { BRAND } from '../brand';
 import { guideCatalogs } from './RegionGuide';
 import { GUIDE_LANGUAGES, REGION_GUIDES, ALL_GUIDES, guidePath, infoPath, type GuideLanguage, type InfoPage } from './regionGuides';
 import { About, Guide } from './InfoContent';
+import { Privacy } from './Privacy';
+import { Contact } from './Contact';
+import { Releases } from './Releases';
 
 /**
- * Static HTML for /{lang}/guide and /{lang}/about. Rendered at build time with the
+ * Static HTML for unprefixed English info pages and /{ko,ja}/… equivalents. Rendered at build time with the
  * module locale set to `lang`, so the copy matches the URL without client JS.
  */
 export function StaticInfoPage({lang,id}:{lang:GuideLanguage;id:InfoPage}) {
@@ -18,10 +21,10 @@ export function StaticInfoPage({lang,id}:{lang:GuideLanguage;id:InfoPage}) {
       <nav aria-label={c.language}>{GUIDE_LANGUAGES.map(l=><a key={l} href={infoPath(l,id)} hrefLang={l} lang={l} aria-current={lang===l?'page':undefined}>{LANGUAGES[l]}</a>)}</nav>
     </header>
     <main id="content" className="page-body">
-      {id==='guide' ? <Guide/> : <About/>}
+      {id==='guide' ? <Guide/> : id==='about' ? <About/> : id==='privacy' ? <Privacy/> : id==='contact' ? <Contact/> : <Releases/>}
       <nav aria-label={c.guides}><h2>{c.guides}</h2><ul>{ALL_GUIDES.map(g=><li key={g.slug}><a href={guidePath(lang,g.slug)}>{regions[g.slug].title}</a></li>)}</ul></nav>
     </main>
-    <footer className="site-foot"><p><b>{BRAND.name}</b> · {c.map}</p><nav><a href={map}>{c.map}</a><a href={infoPath(lang,'guide')}>{c.guide}</a><a href={infoPath(lang,'about')}>{c.about}</a><a href={`/contact?lang=${lang}`}>{c.contact}</a><a href={`/privacy?lang=${lang}`}>{c.privacy}</a></nav><p>{c.disclaimer}</p></footer>
+    <footer className="site-foot"><p><b>{BRAND.name}</b> · {c.map}</p><nav><a href={map}>{c.map}</a><a href={infoPath(lang,'guide')}>{c.guide}</a><a href={infoPath(lang,'about')}>{c.about}</a><a href={infoPath(lang,'contact')}>{c.contact}</a><a href={infoPath(lang,'privacy')}>{c.privacy}</a></nav><p>{c.disclaimer}</p></footer>
   </div>;
 }
 

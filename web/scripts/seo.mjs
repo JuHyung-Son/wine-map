@@ -5,8 +5,8 @@ import { mkdirSync } from "node:fs";
 import { launch } from "./browser.mjs";
 
 const base = process.argv[2] ?? "http://127.0.0.1:8090";
-// /guide and /about canonicalise to the static /{lang}/guide and /{lang}/about pages.
-const paths = ["/", "/en/about", "/en/guide", "/ko/guide", "/ja/about", "/privacy", "/contact"];
+// /guide and /about are the English defaults; /ko and /ja keep localized static pages.
+const paths = ["/", "/about", "/guide", "/ko/guide", "/ja/about", "/privacy", "/ko/privacy", "/contact", "/ja/contact", "/releases"];
 const sitemapResponse = await fetch(base + "/sitemap.xml");
 assert.equal(sitemapResponse.status, 200);
 assert.match(sitemapResponse.headers.get("content-type") ?? "", /^(application|text)\/xml\b/);
@@ -39,14 +39,14 @@ try {
       return logo?.complete && logo.naturalWidth === 1254;
     });
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), canonical);
-    // App pages (/privacy, /contact) translate document.title on the client; static pages must keep theirs.
-    if (/^\/(ko|en|ja)\//.test(path)) {
+    // Info pages keep the build-time title; the map homepage is skipped above.
+    if (path !== "/") {
       assert.equal(await page.title(), html.match(/<title>(.*?)<\/title>/)[1]);
       assert.equal(await page.locator('meta[property="og:title"]').getAttribute("content"), await page.title());
     } else assert.match(await page.title(), / · WineGIS$/);
   }
   mkdirSync(new URL("../../.tmp/shots/", import.meta.url), { recursive: true });
-  await page.goto(base + "/en/about");
+  await page.goto(base + "/about");
   await page.locator("h1").waitFor();
   await page.screenshot({ path: new URL("../../.tmp/shots/seo-logo-desktop.png", import.meta.url).pathname });
   await page.setViewportSize({ width: 390, height: 844 });

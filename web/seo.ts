@@ -2,7 +2,7 @@ import type { Plugin } from "vite";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { RegionGuide, guideCatalogs } from "./src/pages/RegionGuide";
-import { findGuide, findInfoPage, GUIDE_PATHS, GUIDE_LANGUAGES, INFO_PATHS, guidePath, infoPath, type GuideLanguage } from "./src/pages/regionGuides";
+import { findGuide, findInfoPage, GUIDE_PATHS, GUIDE_LANGUAGES, INFO_PAGES, INFO_PATHS, guidePath, infoPath, type GuideLanguage } from "./src/pages/regionGuides";
 import { HomeLinks, StaticInfoPage } from "./src/pages/StaticInfoPage";
 import { getLocale, setLocale, translate } from "./src/locale";
 import { BRAND, fullTitle } from "./src/brand";
@@ -10,10 +10,10 @@ import { META } from "./src/pages/meta";
 import { PAGES } from "./src/pages/routes";
 
 const origin = "https://winegis.com";
-/** Every generated HTML file. */
-const paths = ["/", ...Object.keys(PAGES), ...INFO_PATHS, ...GUIDE_PATHS];
-/** Indexable URLs: one URL per language for guides and info pages; /guide and /about canonicalise to /en/…. */
-export const SITEMAP_PATHS = ["/", ...Object.keys(PAGES).filter(p => p !== "/guide" && p !== "/about"), ...INFO_PATHS, ...GUIDE_PATHS];
+/** Every generated HTML file. /guide and /about are in both PAGES and INFO_PATHS; emit once. */
+const paths = [...new Set(["/", ...Object.keys(PAGES), ...INFO_PATHS, ...GUIDE_PATHS])];
+/** Indexable URLs. English info pages live at the unprefixed path (x-default); Korean and Japanese stay at /{ko,ja}/…. */
+export const SITEMAP_PATHS = ["/", ...Object.keys(PAGES).filter(p => !(INFO_PAGES as readonly string[]).includes(PAGES[p])), ...INFO_PATHS, ...GUIDE_PATHS];
 const LOCALES = {ko:'ko_KR',en:'en_US',ja:'ja_JP'} as const;
 const alternates = (href: (lang: GuideLanguage) => string) =>
   [...GUIDE_LANGUAGES.map(l=>`<link rel="alternate" hreflang="${l}" href="${origin}${href(l)}" />`), `<link rel="alternate" hreflang="x-default" href="${origin}${href("en")}" />`].join("\n      ");
@@ -23,9 +23,12 @@ function inLocale<T>(lang: GuideLanguage, render: () => T): T {
   setLocale(lang, false);
   try { return render(); } finally { setLocale(previous, false); }
 }
-function staticPage(html: string, {lang, path, title, description, links, body}: {lang: GuideLanguage; path: string; title: string; description: string; links: string; body: string}) {
+function staticPage(html: string, {lang, path, title, description, links, body, hydrate}: {lang: GuideLanguage; path: string; title: string; description: string; links: string; body: string; hydrate?: boolean}) {
   const url = origin + path;
   const styles = html.match(/<link\b[^>]*rel="stylesheet"[^>]*>/g)?.join("\n") ?? '<link rel="stylesheet" href="/src/styles.css" />';
+  // Contact keeps the app bundle so the form can mount; crawlers still see the static markup in #root.
+  const scripts = hydrate ? (html.match(/<script type="module"[^>]*><\/script>|<script\b[^>]*src="\/assets\/[^"]+"[^>]*><\/script>/g)?.join("\n      ") ?? "") : "";
+  const content = hydrate ? `<div id="root">${body}</div>\n      ${scripts}` : body;
   return `<!doctype html><html lang="${lang}" class="page-mode"><head>
       <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>${title}</title><meta name="description" content="${description}" />
@@ -38,9 +41,17 @@ function staticPage(html: string, {lang, path, title, description, links, body}:
       <link rel="icon" type="image/png" href="/brand/winegis-mark.png" />
       <script src="/google-tag.js" data-ga-id="G-NME0XLZP09"></script>
       ${styles}
-    </head><body>${body}</body></html>`;
+    </head><body>${content}</body></html>`;
 }
 const escape = (s: string) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const IMAGE_ALT = "WineGIS — 와인잔과 등고선을 결합한 로고";
+/** Set or replace the root lang on an existing HTML shell. */
+function withHtmlLang(html: string, lang: GuideLanguage): string {
+  return html.replace(/<html\b([^>]*)>/i, (_match, attrs: string) => {
+    const rest = String(attrs).replace(/\s*lang=(["']).*?\1/i, "").replace(/\s*lang=[^\s>]*/i, "");
+    return `<html lang="${lang}"${rest}>`;
+  });
+}
 
 export function pageHTML(html: string, path: string): string {
   const found = findGuide(path);
@@ -53,19 +64,22 @@ export function pageHTML(html: string, path: string): string {
   if (info) {
     const {lang,id} = info, [name, desc] = META[id];
     return inLocale(lang, () => staticPage(html, {lang, path, title: escape(`${translate(name)} · WineGIS`), description: escape(translate(desc)),
-      links: alternates(l => infoPath(l, id)), body: renderToStaticMarkup(createElement(StaticInfoPage,{lang,id}))}));
+      links: alternates(l => infoPath(l, id)), body: renderToStaticMarkup(createElement(StaticInfoPage,{lang,id})), hydrate: id === "contact"}));
   }
-  const id = PAGES[path], meta = META[id];
-  const title = escape(fullTitle(meta?.[0]));
-  const description = escape(meta?.[1] ?? BRAND.description);
-  // /guide and /about follow the visitor's saved language in the app, so crawlers are
-  // pointed at the static page per language instead (#2).
-  const legacy = id === "guide" || id === "about" ? id : undefined;
-  const url = origin + (legacy ? infoPath("en", legacy) : path);
-  return html.replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, `<!--seo:start-->
+  // Remaining shell: the homepage is English-first. Info pages are handled above.
+  const id = PAGES[path];
+  const lang: GuideLanguage = "en";
+  return inLocale(lang, () => {
+    const meta = id ? META[id] : undefined;
+    const title = escape(fullTitle(meta?.[0]));
+    const description = escape(translate(meta?.[1] ?? BRAND.description));
+    const url = origin + path;
+    const alt = escape(translate(IMAGE_ALT));
+    const jsonLd = path === "/" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: BRAND.name, alternateName: translate(BRAND.tagline), url: origin + "/", inLanguage: "en", description: translate(BRAND.description) })}</script>` : "";
+    return withHtmlLang(html, lang).replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, `<!--seo:start-->
     <title>${title}</title>
     <meta name="description" content="${description}" />
-    <link rel="canonical" href="${url}" />${legacy ? "\n    " + alternates(l => infoPath(l, legacy)) : ""}
+    <link rel="canonical" href="${url}" />
     <link rel="icon" type="image/png" href="/brand/winegis-mark.png" />
     <link rel="apple-touch-icon" href="/brand/winegis-mark.png" />
     <meta property="og:title" content="${title}" />
@@ -73,20 +87,21 @@ export function pageHTML(html: string, path: string): string {
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${url}" />
     <meta property="og:site_name" content="${BRAND.name}" />
-    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale" content="${LOCALES[lang]}" />
     <meta property="og:image" content="${origin}/brand/winegis-mark.png" />
     <meta property="og:image:width" content="1254" />
     <meta property="og:image:height" content="1254" />
-    <meta property="og:image:alt" content="WineGIS — 와인잔과 등고선을 결합한 로고" />
+    <meta property="og:image:alt" content="${alt}" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${description}" />
     <meta name="twitter:image" content="${origin}/brand/winegis-mark.png" />
-    <meta name="twitter:image:alt" content="WineGIS — 와인잔과 등고선을 결합한 로고" />
-    ${path === "/" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: BRAND.name, alternateName: "와인 산지 지도", url: origin + "/", inLanguage: "ko", description: BRAND.description })}</script>` : ""}
+    <meta name="twitter:image:alt" content="${alt}" />
+    ${jsonLd}
     <!--seo:end-->`)
-    // Other pages are generated from the built homepage, so always reset #root (HomeLinks contains no <div>).
-    .replace(/<div id="root">[\s\S]*?<\/div>/, path === "/" ? `<div id="root">${renderToStaticMarkup(createElement(HomeLinks))}</div>` : '<div id="root"></div>');
+      // Other pages are generated from the built homepage, so always reset #root (HomeLinks contains no <div>).
+      .replace(/<div id="root">[\s\S]*?<\/div>/, path === "/" ? `<div id="root">${renderToStaticMarkup(createElement(HomeLinks))}</div>` : '<div id="root"></div>');
+  });
 }
 
 /** Reuse Vite's built shell; only the head differs, not the React application. */

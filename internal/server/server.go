@@ -560,8 +560,42 @@ func (s *Server) handleTileJSON(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, r, tj)
 }
 
+// englishInfoRedirect returns the unprefixed English URL for /en/{guide,about,privacy,contact,releases}.
+func englishInfoRedirect(p string) string {
+	rest, ok := strings.CutPrefix(p, "/en/")
+	if !ok {
+		return ""
+	}
+	id := strings.TrimSuffix(strings.TrimSuffix(rest, "/"), ".html")
+	switch id {
+	case "guide", "about", "privacy", "contact", "releases":
+		return "/" + id
+	}
+	return ""
+}
+
+// infoQueryLangRedirect sends /privacy?lang=ko to /ko/privacy (and the same for the other info pages).
+func infoQueryLangRedirect(p string, r *http.Request) string {
+	switch p {
+	case "/guide", "/about", "/privacy", "/contact", "/releases":
+	default:
+		return ""
+	}
+	lang := r.URL.Query().Get("lang")
+	if lang != "ko" && lang != "ja" {
+		return ""
+	}
+	q := r.URL.Query()
+	q.Del("lang")
+	target := "/" + lang + p
+	if enc := q.Encode(); enc != "" {
+		target += "?" + enc
+	}
+	return target
+}
+
 // isStaticGuidePath reports whether p is under a per-language generated page tree:
-// /{ko,en,ja}/regions/…, /{ko,en,ja}/producers/…, or /{ko,en,ja}/guide and /about.
+// /{ko,en,ja}/regions/…, /{ko,en,ja}/producers/…, or /{ko,ja}/guide, /about, /privacy, /contact and /releases.
 func isStaticGuidePath(p string) bool {
 	for _, lang := range []string{"/ko", "/en", "/ja"} {
 		rest, ok := strings.CutPrefix(p, lang)
@@ -571,8 +605,11 @@ func isStaticGuidePath(p string) bool {
 		if strings.HasPrefix(rest, "/regions/") || strings.HasPrefix(rest, "/producers/") {
 			return true
 		}
+		if lang == "/en" {
+			continue // /en/guide and /en/about redirect to the unprefixed English URLs.
+		}
 		switch strings.TrimSuffix(strings.TrimSuffix(rest, "/"), ".html") {
-		case "/guide", "/about":
+		case "/guide", "/about", "/privacy", "/contact", "/releases":
 			return true
 		}
 	}
@@ -581,6 +618,17 @@ func isStaticGuidePath(p string) bool {
 
 func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	p := filepath.Clean("/" + r.URL.Path)
+	if target := englishInfoRedirect(p); target != "" {
+		if r.URL.RawQuery != "" {
+			target += "?" + r.URL.RawQuery
+		}
+		http.Redirect(w, r, target, http.StatusMovedPermanently)
+		return
+	}
+	if target := infoQueryLangRedirect(p, r); target != "" {
+		http.Redirect(w, r, target, http.StatusMovedPermanently)
+		return
+	}
 	// Region guides and info pages are generated HTML, never an SPA fallback for unknown slugs.
 	if isStaticGuidePath(p) {
 		canonical := strings.TrimSuffix(p, ".html")

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { text, translate, useLocale } from "../locale";
 import { BRAND } from "../brand";
-import { REGION_GUIDES, guidePath } from "../pages/regionGuides";
+import { REGION_GUIDES, guidePath, infoPath } from "../pages/regionGuides";
 
 interface Props {
   /** data build date from /api/climats */
@@ -10,13 +10,13 @@ interface Props {
   compact?: boolean;
 }
 
-/** Guide and About have one static URL per language (/en/guide); the bare paths redirect there. */
-export const NAV: [string, string][] = [
-  ["/releases", "업데이트 내역"],
-  ["/{lang}/guide", "가이드"],
-  ["/{lang}/about", "소개"],
-  ["/contact", "문의"],
-  ["/privacy", "개인정보처리방침"],
+/** Info pages use infoPath: English at the unprefixed path, Korean/Japanese at /{lang}/…. */
+const NAV: {href: (lang: "ko" | "en" | "ja") => string; label: string}[] = [
+  {href: lang => infoPath(lang, "releases"), label: "업데이트 내역"},
+  {href: lang => infoPath(lang, "guide"), label: "가이드"},
+  {href: lang => infoPath(lang, "about"), label: "소개"},
+  {href: lang => infoPath(lang, "contact"), label: "문의"},
+  {href: lang => infoPath(lang, "privacy"), label: "개인정보처리방침"},
 ];
 
 /** Service footer: identity, links, data credits and the disclaimer. */
@@ -37,13 +37,13 @@ export function Footer({ built, compact }: Props) {
         <b>{text(BRAND.name)}</b> · {text(BRAND.made)}
       </p>
       <nav aria-label={translate("서비스 안내")}>
-        {text(NAV.map(([href, label]) => (
-          <a key={href} href={href.replace("{lang}", locale)}>
+        {text(NAV.map(({href, label}) => (
+          <a key={label} href={href(locale)}>
             {text(label)}
           </a>
         )))}
         {REGION_GUIDES.map(g=><a key={g.slug} href={guidePath(locale,g.slug)}>{translate(g.label)}</a>)}
-        <a href={`/${locale}/about#sources`}>{translate("데이터 출처")}</a>
+        <a href={`${infoPath(locale, "about")}#sources`}>{translate("데이터 출처")}</a>
       </nav>
       <p>{translate(" 데이터: INAO · IGN Géoplateforme · Etalab · BRGM · BAN (Licence Ouverte 2.0) · Wikidata (CC0) · 좌표 일부 © OpenStreetMap contributors (ODbL) ")}</p>
       <p>{translate("지도의 경계·등급·글은 학습용 참고 정보이며 법적 효력이 없습니다. 공식 경계는 INAO 도면을 따릅니다.")}</p>
