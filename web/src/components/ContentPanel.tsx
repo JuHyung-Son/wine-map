@@ -2,7 +2,7 @@ import { placeName } from "../champagneGuide";
 import {ORIGIN_CATALOG} from "../origins";
 import { ItemActions } from "./Library";
 import { nameAlias, text, translate, useLocale } from "../locale";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { api, type ClimatDetail, type Entry, type Grade, type HistoryEvent, type Place, type PlaceWines, type Producer, type Source, type TourStop, type VillageCard, type WineDetail, type WineRef, type WineView } from "../api";
 import { gradeColor, gradeLabel } from "../grades";
 import { COLOUR_DOT, COLOUR_KO, fieldPlaces, KIND_KO, PRODUCER_COLOR, ROLE_KO, winePlaces, wineTags } from "../wines";
@@ -183,7 +183,7 @@ interface Common {
 
 const fmt = (v: number) => v.toLocaleString("ko-KR", { maximumFractionDigits: 0 });
 
-export function VillagePanel({ entry, onPickId, onPickProducer, onZoom, ...shell }: Common & { entry: Entry; onPickId: (id: string) => void; onPickProducer: (id: string) => void; onZoom: () => void }) {
+export function VillagePanel({ entry, onPickId, onPickProducer, onZoom, storyEntry, ...shell }: Common & { entry: Entry; onPickId: (id: string) => void; onPickProducer: (id: string) => void; onZoom: () => void; storyEntry?: ReactNode }) {
   useLocale();
   const [v, setV] = useState<VillageCard | null>(null);
   useEffect(() => {
@@ -214,6 +214,7 @@ export function VillagePanel({ entry, onPickId, onPickProducer, onZoom, ...shell
             ▦
           </span>{translate(" AOC 상세 ")}</button>
       </div>
+      {storyEntry}
       {text(!v ? (
         <p className="muted" style={{ padding: 24 }}>{translate(" 불러오는 중… ")}</p>
       ) : (

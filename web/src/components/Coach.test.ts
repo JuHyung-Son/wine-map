@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
-import { showCoach } from "./Coach";
+import { afterEach, describe, expect, it } from "vitest";
+import { showCoach, STEPS } from "./Coach";
+import { setLocale, translate } from "../locale";
+
+afterEach(() => setLocale("ko"));
 
 const ready = { requested: true, catalogReady: true, hasSelection: false, webglFallback: false };
 
@@ -16,5 +19,26 @@ describe("showCoach", () => {
     expect(showCoach({ ...ready, catalogReady: false })).toBe(false);
     expect(showCoach({ ...ready, hasSelection: true })).toBe(false);
     expect(showCoach({ ...ready, requested: false })).toBe(false);
+  });
+});
+
+describe("STEPS", () => {
+  it("points the stories step at the fixed tour and history chips", () => {
+    const stories = STEPS.find((s) => s.id === "stories");
+    expect(stories?.target).toBe(".story-entry");
+    expect(stories?.title).toBe("투어와 역사");
+    expect(stories?.body).toContain("지역 탐색");
+    expect(stories?.body).toContain("이어서 보기");
+  });
+  it("translates the stories step in English and Japanese", () => {
+    const body = STEPS.find((s) => s.id === "stories")?.body ?? "";
+    setLocale("en");
+    expect(translate(body)).toContain("Explore regions");
+    expect(translate(body)).toContain("Keep exploring");
+    expect(translate(body)).not.toMatch(/[가-힣]/);
+    setLocale("ja");
+    expect(translate(body)).toContain("地域を探す");
+    expect(translate(body)).toContain("続きを見る");
+    expect(translate(body)).not.toMatch(/[가-힣]/);
   });
 });

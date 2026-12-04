@@ -164,3 +164,10 @@ GA 화면 유입 탭의 세션 주요 이벤트 비율은 모든 지정 핵심 �
 ### 2026-12-01 exception 코드 세분과 WebGL2 대체 UI
 - `exception`의 `error_code`를 허용 목록으로 분류한다: `webgl2_unavailable`, `extension`, `script_error`, `chunk_load`, `resize_observer`, `maplibre_uncaught`, `uncaught_error`, `unhandled_rejection`. 오류 메시지 원문·검색어·이메일은 보내지 않는다. `measurement_version`은 3을 유지한다.
 - MapLibre 6는 WebGL2가 필요하다. 생성 전 지원을 확인하고, 생성 실패와 `webglcontextlost`는 앱을 무너뜨리지 않으며 `webgl2_unavailable`을 전송한 뒤 Chrome 또는 Safari에서 열라는 안내를 보여 준다.
+
+### 2026-12-04 이슈 #3: 투어·역사 진입점과 섹션 계측 보완
+- 투어·역사 칩을 모바일의 「지역 탐색」 버튼 옆, 데스크톱의 산지 줄 앞으로 옮겼다. 산지 줄의 가로 스크롤이나 지역 시트 안에 두지 않는다. 부르고뉴 클리마·마을 상세 패널 위쪽에도 같은 진입점(「이어서 보기」)을 둔다.
+- `story_open`에 `entry_point`를 추가한다: `region_chip`(칩) / `detail_panel`(상세 패널). `content_section_open(section=tour|history)`는 기존대로 같이 나가며 `entry_point`는 붙이지 않는다.
+- `content_section_open.section` 값을 늘렸다: `lieu_sources`(상파뉴 리외디 자료와 출처), `priorat_sources`, `origin_legal_text`, `origin_sources`, `region_terrain_note`, `italy_units`, `italy_sources`, `italy_terms`. 기존 값(`tour`, `history`, `classification`, `related_places`, `sources`)의 의미는 그대로다.
+- 해석 주의: 새 값은 이 변경 이전에는 측정되지 않았으므로 이전 기간의 0은 "열리지 않음"이 아니라 "측정 안 됨"이다. 이슈 #3의 기준(상세 세션 대비 섹션 5.3%, 스토리 2.6%)과 비교할 때는 `tour`·`history`(스토리와 중복)를 빼고, 기존 값 네 가지(tour, history, classification, related_places)와 신규 값을 따로 본다.
+- 모바일 상세 시트 높이는 45vh에서 56vh로 올렸다(`--sheet-h`, `SHEET_RATIO`). 상파뉴 「등급과 지도 읽기」는 마을 목록 위로, 론 「연관 리외디」는 AOC 구역 바로 아래로 옮겼다. 모바일 「저장·지도 도구」(`place-tools`)는 콘텐츠 섹션이 아니므로 계측하지 않는다.

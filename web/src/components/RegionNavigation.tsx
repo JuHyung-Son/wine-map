@@ -4,7 +4,7 @@ import { translate, useLocale } from "../locale";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 /** One navigation tree: inline on desktop, a modal sheet on mobile. */
-export function RegionNavigation({ narrow, name, children }: { narrow: boolean; name: string; children: ReactNode }) {
+export function RegionNavigation({ narrow, name, lead, children }: { narrow: boolean; name: string; lead?: ReactNode; children: ReactNode }) {
   useLocale();
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -13,12 +13,16 @@ export function RegionNavigation({ narrow, name, children }: { narrow: boolean; 
     if (open && narrow) el?.showModal();
     else el?.close();
   }, [open, narrow]);
-  if (!narrow) return children;
+  // `lead` stays outside the scrolling strip and the sheet so it is always reachable.
+  if (!narrow) return <>{lead}{children}</>;
   const close = () => setOpen(false);
   return <>
-    <button className="region-explore" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
-      <strong>{translate(name)}</strong><span>{translate("지역 탐색")}</span><span aria-hidden>⌄</span>
-    </button>
+    <div className="region-row">
+      <button className="region-explore" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
+        <strong>{translate(name)}</strong><span>{translate("지역 탐색")}</span><span aria-hidden>⌄</span>
+      </button>
+      {lead}
+    </div>
     <dialog ref={dialog} className="region-sheet" aria-label={translate("지역 탐색")} onCancel={close} onClose={close} {...dialogDismiss(close)}>
       <div className="region-sheet-handle" aria-hidden />
       <header><h2>{translate("지역 탐색")}</h2><button autoFocus aria-label={translate("닫기")} onClick={close}>×</button></header>

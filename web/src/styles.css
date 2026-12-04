@@ -1494,6 +1494,8 @@ input:focus-visible,
 @media (max-width: 720px) {
   :root {
     --panel-w: 100vw;
+    /* detail sheet height; App.tsx SHEET_RATIO must match */
+    --sheet-h: 56vh;
   }
   .search {
     width: 100%;
@@ -1514,7 +1516,7 @@ input:focus-visible,
   }
   .place {
     top: auto;
-    height: 45vh;
+    height: var(--sheet-h);
     width: 100%;
     border-radius: 16px 16px 0 0;
     box-shadow: 0 -4px 18px rgba(30, 15, 18, 0.2);
@@ -2425,7 +2427,7 @@ html:not([lang="ko"]) .place-ko { display: none; }
 @media (max-width: 720px) {
   .app.with-panel .maplibregl-ctrl-bottom-right {
     display: block;
-    bottom: calc(45vh + 12px);
+    bottom: calc(var(--sheet-h) + 12px);
   }
   .app:has(.story-card) .maplibregl-ctrl-bottom-right {
     display: block;
@@ -2658,7 +2660,7 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
   .mobile-legend .legends { position: absolute; bottom: 54px; left: 0; width: min(280px, calc(100vw - 164px)); max-width: none; max-height: 35dvh; overflow: auto; padding: 8px; background: var(--paper); border-radius: var(--radius); box-shadow: var(--float-shadow); }
   .mobile-legend .legend { display: flex; padding: 6px; box-shadow: none; background: none; backdrop-filter: none; border-radius: 0; }
   .mobile-legend .legend-info p { position: static; width: auto; padding: 8px 0; box-shadow: none; }
-  .app.with-panel .mobile-legend { left: 12px; bottom: calc(45vh + 12px); }
+  .app.with-panel .mobile-legend { left: 12px; bottom: calc(var(--sheet-h) + 12px); }
   .app:has(.layers.open) .mobile-legend, .app:has(.annotation-panel) .mobile-legend { visibility: hidden; }
   .maplibregl-ctrl-group button { width: 44px !important; height: 44px !important; }
   .maplibregl-ctrl-bottom-right .scene-ctrl { margin-top: 18px; margin-bottom: 0; border-radius: 10px 10px 0 0 !important; overflow: visible; }
@@ -2666,3 +2668,17 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
   .maplibregl-ctrl-bottom-right .film-ctrl { margin-bottom: 18px; border-radius: 0 0 10px 10px !important; }
   .creation-tools-label { display: block; position: absolute; right: 0; bottom: 100%; white-space: nowrap; background: var(--paper); color: var(--ink-soft); padding: 2px 6px; border-radius: 4px; font-size: 11px; line-height: 16px; }
 }
+
+/* ---------- tour / history entry points (issue #3) ---------- */
+/* Desktop: sits between the search box and the region strip, outside its scroll. */
+.story-entry { flex: none; display: flex; gap: 8px; padding-top: 8px; }
+.story-chip:not(.on) { color: var(--wine); }
+/* Mobile: beside the region button; wraps under it when the row is full. */
+.region-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; max-width: 100%; }
+.region-row .region-explore { margin-top: 0; }
+.region-row .story-entry { padding-top: 0; }
+.region-row .story-chip { height: 44px; padding: 0 14px; }
+/* Detail panel shortcut */
+.story-links-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.story-link { min-height: 36px; padding: 6px 14px; border-radius: 18px; color: var(--wine); font-weight: 600; }
+.story-entry .chip.on { background: #5b2a86; border-color: #5b2a86; color: #fff; }
