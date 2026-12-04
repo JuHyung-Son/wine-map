@@ -21,6 +21,7 @@
     "about": "このサイトについて",
     "privacy": "プライバシー",
     "contact": "修正を報告する",
+    "releases": "リリースノート",
     "disclaimer": "教育的参考であり、法的な境界や所有権調査ではありません。公式な定義は原典資料を参照してください。"
   },
   "regions": {
@@ -187,6 +188,306 @@
         }
       ],
       "limitations": "WineGISのAVA境界はTTB AVA Map Explorerの参照境界であり、法的な定義は27 CFR Part 9が優先します。生産者と畑の情報は一部のみで、所有を示すものではありません。"
+    },
+    "alsace": {
+      "title": "アルザス ワイン地図：グラン・クリュの畑とアペラシオン",
+      "description": "アルザスのアペラシオン、クレマン・ダルザス、51のグラン・クリュと地理的呼称を地図で探索。各境界が示すもの、示さないものも説明します。",
+      "intro": "アルザスはワインを場所の名前で区別します。広域のアルザスとスパークリングのクレマン・ダルザスに加え、グラン・クリュの畑を地図に表示し、ラベルの名前を探して位置の中で読めるようにします。",
+      "sections": [
+        {
+          "title": "グラン・クリュはそれぞれ独立したアペラシオン",
+          "text": "CIVAの一覧にあるアルザスのグラン・クリュ51か所は、アルザス内の一段階ではなく、それぞれ独立したAOCです。WineGISでは、広域のアルザス、クレマン・ダルザス、ラベルに使われる13の地理的呼称と分けて扱います。"
+        },
+        {
+          "title": "似た名前を区別する",
+          "text": "同じ名前が複数の村にあることもあります。Altenberg de Bergbieten、Altenberg de Bergheim、Altenberg de Wolxheimは別々の三か所で、Kirchberg de BarrとKirchberg de Ribeauvilléも同様です。二つのラベルを同じ場所とみなす前に、正式名称を確認してください。"
+        },
+        {
+          "title": "ワインと生産者",
+          "text": "生産者ページは、生産者とラベル上の名前を結びつけます。たとえばDomaine WeinbachはSchlossberg、Domaine Zind-HumbrechtはRangenと結びつきます。アルザスではワイナリーの位置を地図上に示していないため、生産者ページが示すのは何をどの名前で造るかであり、セラーの場所ではありません。"
+        }
+      ],
+      "limitations": "境界は2026年11月9日のINAO区画公開データに基づく参考の輪郭です。法的な図面、作付け地図、所有境界ではなく、法的な定義はINAOの図面ポータルに従います。アルザスの一般的なリュー・ディは今回の収録範囲外で、グラン・クリュという名前だけではワインのスタイルや品質は分かりません。"
+    },
+    "beaujolais": {
+      "title": "ボージョレ ワイン地図：10のクリュとボージョレ・ヴィラージュ",
+      "description": "ボージョレ、ボージョレ・ヴィラージュ、10のクリュを地図で探索。12の名称の関係と、境界が示すもの・示さないものを説明します。",
+      "intro": "ボージョレは、広域のボージョレからフルーリーやモルゴンなど個別のクリュまで、12の名称で成り立っています。地図で各名称の位置を確認すると、ラベルが読みやすくなります。",
+      "sections": [
+        {
+          "title": "広域・ヴィラージュ・クリュの名称",
+          "text": "Inter Beaujolaisは12の名称を挙げています。Beaujolais、Beaujolais Villages、そして10のクリュ（Brouilly、Chénas、Chiroubles、Côte de Brouilly、Fleurie、Juliénas、Morgon、Moulin-à-Vent、Régnié、Saint-Amour）です。10のクリュとBeaujolaisは独立したAOCで、WineGISはBeaujolais Villagesを2026年承認の規則に基づく地理的表示として表示します。"
+        },
+        {
+          "title": "近い名前、別々のクリュ",
+          "text": "BrouillyとCôte de Brouillyは名前の異なる二つのクリュで、一方のラベルが他方を意味するわけではありません。Château du Moulin-à-Ventがワインに使うChamp de Courはリュー・ディの名前で、確定したプルミエ・クリュではありません。生産者が提案しているプルミエ・クリュ候補は格付けとして表示しません。"
+        },
+        {
+          "title": "生産者とワイン",
+          "text": "地図はボージョレの生産者を一覧し、ワインをラベル上の名前と結びつけます。たとえばChâteau ThivinのCôte de Brouillyです。多くの生産者はワイナリーの位置なしで一覧されるため、生産者ページでどのクリュのワインを造っているかを確認してください。"
+        }
+      ],
+      "limitations": "境界はINAOの参考の輪郭であり、法的な図面や作付け地図ではありません。呼称ではないコミューン名は表示せず、クリュの名前だけではワインのスタイルや品質は分かりません。"
+    },
+    "loire-valley": {
+      "title": "ロワール渓谷 ワイン地図：サンセール、シノン、ヴーヴレ、ミュスカデなど",
+      "description": "ロワール渓谷の37の名称を地図で探索。サンセール、プイイ・フュメからシノン、ヴーヴレ、ソミュール、ミュスカデまで、境界のある名称を確認できます。",
+      "intro": "ロワールは一つのアペラシオンではなく、多数のアペラシオンが連なる長い川沿いの産地です。地図はサントル・ロワール、トゥーレーヌ、アンジュー＝ソミュール、ナントから選んだ名称を扱い、ワインを比べる前に名前の位置を確認できます。",
+      "sections": [
+        {
+          "title": "川に沿った四つの区間",
+          "text": "サントル・ロワールにはSancerre、Pouilly-Fumé、Menetou-Salon、Quincy、Reuillyがあります。トゥーレーヌにはChinon、Bourgueil、Vouvray、Montlouis-sur-Loire、アンジュー＝ソミュールにはSavennières、Coteaux du Layon、Quarts de Chaume、Bonnezeaux、Saumur-Champigny、ナントにはMuscadetとその下位区域があります。"
+        },
+        {
+          "title": "似た名前、別の場所",
+          "text": "Pouilly-FuméとPouilly-sur-Loireはサントル・ロワールの独立したアペラシオンで、マコネのPouilly-Fuisséとは関連しません。Saumur、Saumur-Champigny、Coteaux de Saumurは別の名称で、Muscadet、Muscadet Sèvre et Maine、Muscadet Coteaux de la Loireも同様です。"
+        },
+        {
+          "title": "輪郭のない名称",
+          "text": "地図が使うデータに公開境界のない公式名称が五つあります。Saumur Puy-Notre-Dameと、Muscadet Sèvre et Maineのコミューン名四つ（Château-Thébaud、Goulaine、Monnières–Saint-Fiacre、Mouzillon–Tillières）です。検索はできますが地図には描かず、コミューンの地図から輪郭を推測することもしません。Muscadetのコミューン名で描かれているのはClisson、Gorges、Le Palletだけです。"
+        }
+      ],
+      "limitations": "ロワール全体ではなく一部を選んだもので、他のアペラシオンは含まれません。境界は2026年11月9日公開版のINAO参考の輪郭で、法的な図面や作付け地図ではありません。Saumurの輪郭には、InterLoireが説明するより広いスパークリングワインの区域は含まれません。"
+    },
+    "jura": {
+      "title": "ジュラ ワイン地図：アルボワ、シャトー・シャロン、レトワール、コート・デュ・ジュラ",
+      "description": "ジュラのArbois、Château-Chalon、L’Étoile、Côtes du Jura、Crémant du Jura、Macvin du Jura、Pupillinを地図で探索し、名称の関係を確認します。",
+      "intro": "ジュラはフランス東部の小さなワイン産地で、ラベルには場所の名前と製品カテゴリーが併記されます。地図は両者を分け、どの名称が場所で、どれがワインの種類なのかを示します。",
+      "sections": [
+        {
+          "title": "場所の名称と製品カテゴリー",
+          "text": "Arbois、Château-Chalon、L’Étoile、Côtes du Juraは場所に基づくアペラシオンです。Crémant du JuraとMacvin du Juraは製品カテゴリーで、PupillinはArbois内の地理的呼称です。WineGISでは七つすべてを別の項目として扱います。"
+        },
+        {
+          "title": "ヴァン・ジョーヌは場所ではなくスタイル",
+          "text": "Vin Jauneはワインのスタイルなので、地図に輪郭はありません。Côtes du Jura、Crémant du Jura、Macvin du Juraは似たコミューンを含みますが、公開された記録は異なるため、WineGISは三つの広域名称を一つの形にまとめず、別の項目として扱います。"
+        },
+        {
+          "title": "生産者とワイン",
+          "text": "生産者ページは、Domaine Berthet-Bondet（Château-Chalon）やDomaine Rolet（Arbois）などのドメーヌをラベル上の名前と結びつけます。ジュラではワイナリーの位置を地図上に示していないため、各名称で何が造られているかは生産者ページで確認してください。"
+        }
+      ],
+      "limitations": "境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。蒸留酒のMarc du Juraは含みません。名称だけではワインの味や品質は分かりません。"
+    },
+    "languedoc": {
+      "title": "ラングドック ワイン地図：ラングドック、ピック・サン・ルー、テラス・デュ・ラルザック、モンペイルー",
+      "description": "ラングドックを地図で見る最初の案内です。公開境界のある四つのアペラシオンと、新しいMontpeyrouxがこれまでのラベルとどう違うかを説明します。",
+      "intro": "ラングドックは南フランスの広い地域です。WineGISで地図に表示しているのは現在四つの名称だけなので、このガイドは産地全体の地図ではなく出発点です。",
+      "sections": [
+        {
+          "title": "地図にある四つの名称",
+          "text": "地図はINAOの区画公開データから、Languedoc、Pic Saint-Loup、Terrasses du Larzac、Montpeyrouxを描きます。広域Languedocの輪郭は正確にLanguedocと表記された記録だけを使い、同じ識別子を共有する白、赤・ロゼの記録は別の区域として描きません。"
+        },
+        {
+          "title": "Montpeyrouxの位置づけの変化",
+          "text": "フランスは2026年8月11日にMontpeyrouxを独立したアペラシオンとして承認し、8月16日から経過的な国内保護が始まっています。生産者組合によると、独立した名称での最初のヴィンテージは2026年で、出荷は2027年10月の予定です。以前Languedoc Montpeyrouxと表記されたボトルは新しいアペラシオンにさかのぼって結びつけず、EU登録の完了は今回の調査では確認できていません。"
+        },
+        {
+          "title": "一つの生産者、複数の名称",
+          "text": "同じ生産者のワインでも名称が異なることがあります。Mas Cal DemouraのLes CombariollesはTerrasses du Larzac、白のParoles de PierresはSaint-Guilhem-le-Désertと表記されます。生産者の住所が名称を決めると思い込まず、各ラベルの名称を確認してください。"
+        }
+      ],
+      "limitations": "ラングドックの名称のうち地図にあるのは四つだけで、産地の大部分は扱っていません。境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。生産者はワイナリーの位置なしで一覧されます。"
+    },
+    "roussillon": {
+      "title": "ルーション ワイン地図：コリウール、バニュルス、モーリー、コート・デュ・ルーション",
+      "description": "ルーションのCollioure、Banyuls、Banyuls Grand Cru、Mauryを含む六つのアペラシオンを地図で探索し、輪郭を共有する名称の違いを確認します。",
+      "intro": "ルーションはフランス最南部のワイン産地です。広域のCôtes du RoussillonからCollioureやBanyulsのような小さなアペラシオンまでラベルの名称は様々で、地図はそれらを区別する助けになります。",
+      "sections": [
+        {
+          "title": "六つのアペラシオン",
+          "text": "地図はCôtes du Roussillon、Côtes du Roussillon Villages、Collioure、Banyuls、Banyuls Grand Cru、Mauryを扱います。二つのCôtes du Roussillonの内側にある地理的呼称や、Rivesaltesなどのアペラシオンは今回の収録範囲外です。"
+        },
+        {
+          "title": "同じ輪郭、別のアペラシオン",
+          "text": "Collioure、Banyuls、Banyuls Grand Cruは三つの別々のアペラシオンですが、2026年11月の公開データでは四つのコミューンの輪郭が同一です。WineGISは三つの区域に色分けせず、Banyuls Grand Cruを畑の格付けとして地図上に表示することもしません。"
+        },
+        {
+          "title": "辛口と酒精強化ワイン",
+          "text": "Domaine de la RectorieのCollioureの赤は酒精強化されていませんが、同じ造り手のBanyulsは酒精強化ワインです。Mauryは辛口のMaury Secと酒精強化のMaury Douxを一つの名称・一つの境界でまとめるため、地図は輪郭を一度だけ描き、各ワインのスタイルをその輪郭に結びつけます。"
+        }
+      ],
+      "limitations": "境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。生産者はワイナリーの位置なしで一覧されます。名称だけではワインのスタイルや品質は分かりません。"
+    },
+    "provence": {
+      "title": "プロヴァンス ワイン地図：コート・ド・プロヴァンス、バンドル、コトー・デクス、コトー・ヴァロワ",
+      "description": "プロヴァンスの五つのアペラシオンと五つの地理的呼称を地図で探索し、輪郭のある名称と名前だけの名称を確認します。",
+      "intro": "プロヴァンスのラベルは、広域のCôtes de Provenceから小さなBandolやCassisまで様々です。地図は公開された輪郭のある名称と検索のみの名称を区別し、空白を境界と誤解しないようにします。",
+      "sections": [
+        {
+          "title": "五つのアペラシオンと五つの地理的呼称",
+          "text": "地図にはCôtes de Provence、Coteaux d’Aix-en-Provence、Coteaux Varois en Provence、Bandol、Cassisと、Côtes de Provenceの地理的呼称五つ（Cru Sainte-Victoire、La Londe、Fréjus、Pierrefeu、Notre-Dame des Anges）があります。"
+        },
+        {
+          "title": "輪郭のない名称",
+          "text": "Cassisと、五つの地理的呼称のうち三つ（Fréjus、Pierrefeu、Notre-Dame des Anges）は公式名称ですが、区画の公開データに境界がありません。検索はできますが地図には描かず、コミューンの地図や別のINAO図面で代用することもしません。"
+        },
+        {
+          "title": "Cru Sainte-Victoireの読み方",
+          "text": "Cru Sainte-Victoireは2026年4月承認の規則にある名称で、以前のデータではSainte-Victoireと呼ばれていました。Côtes de Provence内の地理的呼称であり、独立したアペラシオンでも畑の格付けでもありません。"
+        }
+      ],
+      "limitations": "境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。法的な図面はINAOの図面ポータルで確認してください。生産者はワイナリーの位置なしで一覧されます。名称だけではワインのスタイルや品質は分かりません。"
+    },
+    "southwest-france": {
+      "title": "シュド・ウエスト ワイン地図：カオール、マディラン、パシュランク・デュ・ヴィク・ビル、ジュランソン",
+      "description": "南西フランスを地図で見る最初の案内です。Cahors、Madiran、Pacherenc du Vic-Bilh、Jurançonと、同じコミューンを共有する名称の読み方を説明します。",
+      "intro": "南西フランスは一つの産地ではなく、離れた複数のワイン地域の集まりです。WineGISで地図に表示しているのは現在四つのアペラシオンだけなので、このガイドは産地全体の地図ではなく出発点です。",
+      "sections": [
+        {
+          "title": "地図にある四つのアペラシオン",
+          "text": "地図はINAOの区画公開データから、Cahors、Madiran、Pacherenc du Vic-Bilh、Jurançonを描きます。南西地方の他のアペラシオンはまだ含まれていません。"
+        },
+        {
+          "title": "MadiranとPacherenc du Vic-Bilh",
+          "text": "二つは公開コードで同じ36のコミューンを含みますが、別のアペラシオンです。公開された輪郭はほとんどのコミューンで一致するものの全部ではないため、WineGISは両者を統合しません。Château Montusがその区別を示しており、赤はMadiran、辛口の白はPacherenc du Vic-Bilhです。"
+        },
+        {
+          "title": "同じ生産者、別のアペラシオン",
+          "text": "Château du CèdreのLe Cèdreの赤はCahorsで、Malbecから造られます。同じ名前の白にはCahorsのアペラシオンは付きません。Domaine Cauhapéでは、辛口もやや甘口のモワルーも、どちらもJurançonです。各ラベルのアペラシオンを確認してください。"
+        }
+      ],
+      "limitations": "南西フランスのアペラシオンのうち地図にあるのは四つだけで、産地の大部分は扱っていません。境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。生産者はワイナリーの位置なしで一覧されます。"
+    },
+    "savoie": {
+      "title": "サヴォワ ワイン地図：ヴァン・ド・サヴォワ、ルセット・ド・サヴォワ、セセル",
+      "description": "サヴォワのVin de Savoie、Roussette de Savoie、Seysselと、Chignin-Bergeron、Apremont、Marestelなど六つの地理的呼称を地図で探索します。",
+      "intro": "サヴォワのラベルには、三つのアペラシオンとより小さな地理的呼称が併記されます。同じ言葉が異なるアペラシオンの中にあることもあるため、地図はどの名称がどのアペラシオンに属するかを示します。",
+      "sections": [
+        {
+          "title": "三つのアペラシオンと六つの地理的呼称",
+          "text": "地図はVin de Savoie、Roussette de Savoie、Seysselを扱います。Vin de Savoieの中にはApremontとChignin-Bergeron、Roussette de Savoieの中にはFrangy、Marestel、Monterminod、Monthouxを表示します。"
+        },
+        {
+          "title": "RoussetteはVin de Savoie全体ではない",
+          "text": "Roussette de Savoieは固有の区域でのみ造れます。WineGISはこの資格をVin de Savoieのすべての区域に広げないため、Vin de Savoieの輪郭があるからといって、そこでRoussetteが生産できるとは限りません。"
+        },
+        {
+          "title": "生産者とワイン",
+          "text": "生産者ページは、André et Michel QuénardのChignin-Bergeronと、Altesseから造る非発泡の白であるMaison MollexのSeyssel La Tacconnièreを、ラベル上の名前と結びつけます。サヴォワではワイナリーの位置を地図上に示していません。"
+        }
+      ],
+      "limitations": "Vin de Savoieの他の地理的呼称、Bugey、生産者の全一覧は含みません。境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。"
+    },
+    "corsica": {
+      "title": "コルシカ ワイン地図：パトリモニオ、アジャクシオ、ヴァン・ド・コルス、カップ・コルス",
+      "description": "コルシカのVin de Corse、Patrimonio、Ajaccio、Muscat du Cap Corseと五つの地域の地理的呼称を地図で探索し、島の九つの単位がどう数えられるかを確認します。",
+      "intro": "コルシカのラベルには、四つのアペラシオンと、Vin de Corseの内側にある五つの地域名が併記されます。地図はその関係を示すので、Corse SartèneやPatrimonioといったラベルの位置を確認できます。",
+      "sections": [
+        {
+          "title": "四つのアペラシオン",
+          "text": "地図はVin de Corse（Corseとも表記）、Patrimonio、Ajaccio、Muscat du Cap Corseを扱います。"
+        },
+        {
+          "title": "Vin de Corseの内側の五つの名称",
+          "text": "Calvi、Coteaux du Cap Corse、Figari、Porto-Vecchio、Sartèneは、WineGISでは独立したAOCではなく、Vin de Corseの補完的な地理的呼称として分類します。島の生産者団体は九つのAOPを紹介していますが、WineGISはこれを地図上の九つの単位、つまり四つのアペラシオンと五つの名称と解釈します。"
+        },
+        {
+          "title": "生産者とワイン",
+          "text": "生産者ページは、Domaine Orenga de GafforyのPatrimonioの赤とClos d’AlzetoのAjaccioを、ラベル上のアペラシオンと結びつけます。コルシカではワイナリーの位置を地図上に示していません。"
+        }
+      ],
+      "limitations": "境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。名称だけではワインのスタイルや品質は分かりません。"
+    },
+    "barbaresco": {
+      "title": "Barbaresco ワイン地図：DOCGの区域、コミューン、MGA",
+      "description": "Barbaresco DOCGを地図で探索。66のMGA地理表示、Barbaresco・Neive・Treisoのコミューン、生産者の位置を確認できます。",
+      "intro": "Barbarescoはピエモンテ州ランゲのDOCGで、隣のバローロとは別物です。地図は生産地域、その中のMGA名、生産者を示すので、ラベルの位置を確認できます。",
+      "sections": [
+        {
+          "title": "生産地域とコミューン",
+          "text": "生産地域はピエモンテ州のデータで描いています。Barbaresco、Neive、Treisoのコミューンは全域が生産地域の内側にあり、行政上の輪郭を参考として表示します。一部だけが含まれる場所は輪郭を描かないため、コミューンの輪郭はDOCGの境界ではありません。"
+        },
+        {
+          "title": "MGAとは",
+          "text": "MGAはMenzione Geografica Aggiuntiva、つまり追加地理表示の略です。地図にはAsiliやMontestefanoからPora、Rio Sordoまで66のMGA名が、協会の参考データの境界とともに載っています。MGAは品質の階級ではなく場所の名前で、一つのMGAを複数の生産者が共有することもあります。"
+        },
+        {
+          "title": "Riservaと生産者",
+          "text": "Riservaは熟成要件を満たしたワインの表示で、MGAと併記できます。別の畑の格付けではありません。生産者マーカーはワイナリーの住所を示すもので、ワインに使われたすべての畑を示すものではありません。"
+        }
+      ],
+      "limitations": "一般的な畑の区域や個別のVigna区画は表示しません。輪郭は参考データで、法的な図面や所有地図ではなく、MGAの一覧は一部のみの収録です。入手できていない形状を架空の輪郭で補うことはしません。"
+    },
+    "chianti-classico": {
+      "title": "キアンティ・クラッシコ ワイン地図：DOCGの区域と11のUGA",
+      "description": "キアンティ・クラッシコを地図で探索。DOCGの区域、11のUGA（地理区分）、RiservaとGran Selezione、地図が示すものと示さないものを説明します。",
+      "intro": "キアンティ・クラッシコはトスカーナ州のDOCGで、Chiantiとは別です。地図は生産地域と11の追加地理区域であるUGAを描き、ラベルの名前の位置を確認できます。",
+      "sections": [
+        {
+          "title": "11のUGA",
+          "text": "UGAはCastellina、Castelnuovo Berardenga、Gaiole、Greve、Lamole、Montefioralle、Panzano、Radda、San Casciano、San Donato in Poggio、Vagliagliです。確認した規則では、ラベル表示はGran Selezioneに適用され、一部の名称には経過規定があるため、ワインごとに確認してください。"
+        },
+        {
+          "title": "RiservaとGran Selezione",
+          "text": "RiservaとGran Selezioneは生産・熟成の要件を区別します。UGAはそれらの上の段階ではなく、UGAの名前がある区域を別の区域より上に位置づけるものでもありません。"
+        },
+        {
+          "title": "ChiantiとChianti Classico",
+          "text": "Chianti Classicoは独自の区域を持つ別のアペラシオンで、Chiantiの下位タイプではありません。ラベルにChiantiとだけ書かれていれば、この区域を指しません。"
+        }
+      ],
+      "limitations": "区域はトスカーナ州のデータに基づきます。UGAの輪郭のうち五つはGIS境界、六つは協会の図式地図を写した推定なので、おおよその位置として扱ってください。輪郭はブドウ畑の登録や所有境界ではありません。"
+    },
+    "etna": {
+      "title": "エトナ ワイン地図：DOCとコントラーダ",
+      "description": "エトナDOCを地図で探索。おおよそのDOCの輪郭、地図にあるコントラーダ、Rosso RiservaとBianco Superiore、参考データの限界を説明します。",
+      "intro": "エトナDOCはシチリア島のエトナ山の斜面にあるブドウ畑を対象とします。地図はDOCの概要の輪郭と、ラベルに使われる追加の地理的名称であるコントラーダを示します。",
+      "sections": [
+        {
+          "title": "コントラーダ",
+          "text": "DOCの規則は、追加の地理的名称であるコントラーダ133か所を列挙しています。WineGISにはそのうちCastiglione di SiciliaとRandazzoの18か所（Guardiola、Rampante、Feudo di Mezzoなど）の参考の輪郭があります。残りの115か所は検索できますが地図には描きません。コントラーダを斜面、村、単一の畑として扱うことはしません。"
+        },
+        {
+          "title": "Rosso RiservaとBianco Superiore",
+          "text": "RiservaはEtna Rossoに、SuperioreはEtna Biancoに適用されます。Bianco SuperioreはMiloの指定生産区域とも結びついているため、熟成の表示だけとは説明しません。"
+        },
+        {
+          "title": "おおよその輪郭",
+          "text": "DOCの輪郭は、協会の概要地図を位置合わせしたものです。独立した照合点とは約289〜621mの差があり、この値が誤差の上限というわけではありません。方角をつかむために使い、ある区画がDOCの内側にあるかどうかの判断には使わないでください。"
+        }
+      ],
+      "limitations": "コントラーダの輪郭は第三者の地図をもとに再構成したもので、法的な境界、品質の格付け、所有境界ではありません。詳細な拡大ではDOCの輪郭を隠します。入手できていない形状を架空の輪郭で補うことはしません。"
+    },
+    "priorat": {
+      "title": "プリオラート ワイン地図：村、パラッチェスと5段階の分類",
+      "description": "DOQ Prioratを地図で探索。12のワイン村、469のパラッチェス、5段階の分類、生産者の位置を確認できます。",
+      "intro": "プリオラートはスペイン・カタルーニャ州のDOQです。名称はDOQ全体から、ワイン村、パラッチェスと呼ばれる名前のある場所、分類された畑へと続き、地図はこれらの段階を区別して示します。",
+      "sections": [
+        {
+          "title": "名称の五つの段階",
+          "text": "DOQの名称体系は、DOQ PrioratからVi de Vila（村のワイン）、Vi de Paratge（名前のある場所のワイン）、Vinya Classificada、Gran Vinya Classificadaへと続きます。地図には12のワイン村（Bellmunt、Escaladei、Gratallops、La Morera、Lloar、Masos de Falset、Poboleda、Porrera、Solanes Molar、Torroja、Vilella Alta、Vilella Baixa）が表示され、拡大すると469のパラッチェスが見られます。"
+        },
+        {
+          "title": "分類された畑",
+          "text": "上位の分類された畑は、2022年6月1日付のDOQ名簿に基づきます。たとえばL’Ermita（Gran Vinya Classificada）やClos Mogador（Vinya Classificada）です。地図はそれらをワインと結びつけますが、特定のヴィンテージがその分類を持つとは限らず、名簿は現在の一覧ではなくある時点の記録です。"
+        },
+        {
+          "title": "色は格付けではありません",
+          "text": "村の色は村を区別するためのもので、品質の格付けではありません。大きく拡大すると登録されたブドウ畑の区画が表示されますが、区画の名前欄は畑の名前ではなく登録コードです。"
+        }
+      ],
+      "limitations": "DOQ外縁の境界は、公式の資料がラスター画像のみを提供しているため、村の合成で置き換えることはしません。村とパラッチェスの区域は畑の名前や所有境界ではなく、形状が無効な元データ20件は、面の代わりに点線で表示します。"
+    },
+    "ribera-del-duero": {
+      "title": "リベラ・デル・ドゥエロ ワイン地図：DOの境界、四つの県と熟成表示",
+      "description": "リベラ・デル・ドゥエロを地図で探索。DOの境界、四つの県にまたがる118の公式地理単位、熟成区分、生産者の位置を確認できます。",
+      "intro": "リベラ・デル・ドゥエロはスペイン北部ドゥエロ川流域のDOで、ブルゴス、ソリア、バリャドリード、セゴビアの一部にまたがります。地図はDOの輪郭、行政上の参考線、生産者の位置を示します。",
+      "sections": [
+        {
+          "title": "四つの県と118の単位",
+          "text": "DOの規則は118の地理単位を挙げています。ブルゴス64、ソリア25、バリャドリード24、セゴビア5です。WineGISはDOの輪郭と行政上の参考線を表示しますが、118の単位の個別の輪郭は描きません。"
+        },
+        {
+          "title": "熟成表示",
+          "text": "Crianza、Reserva、Gran Reservaは熟成の区分です。赤ワインの最低総熟成期間はそれぞれ24か月、36か月、60か月で、オーク樽熟成は最低12か月、12か月、24か月です。白とロゼは最低18か月、24か月、48か月で、オーク樽熟成は最低6か月です。ワインがどう熟成されたかを示すもので、畑の品質を示すものではありません。"
+        },
+        {
+          "title": "生産者と区画",
+          "text": "生産者の住所はDOの公式ディレクトリに基づきマーカーで表示しており、GPSで確認したものではありません。ズーム13からはSIGPAC 2025のブドウ畑区画を参考として表示しますが、この区画はDOの認証や所有の境界ではありません。"
+        }
+      ],
+      "limitations": "DOの輪郭は2020年のITACyL参考境界です。行政線は行政上の参考で、DOの下位区分ではありません。座標が輪郭の外にある生産者のマーカーは保留しており、誤りと判断したわけではありません。名前のある畑と所有関係は一部しか確認できていません。"
     }
   }
 }

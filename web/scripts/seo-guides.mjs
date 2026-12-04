@@ -5,13 +5,22 @@ const base=process.argv[2]??'http://127.0.0.1:8090';
 assert.equal(new URL(base).hostname,'127.0.0.1');
 mkdirSync('.tmp/shots/seo',{recursive:true});
 const b=await launch();
-const guides=[['burgundy','burgundy',[4.86,47.12]],['barolo','barolo',[7.98,44.615]],['napa-valley','napa',[-122.425,38.45]]];
+const entryGuides=[['burgundy','burgundy',[4.86,47.12]],['barolo','barolo',[7.98,44.615]],['napa-valley','napa',[-122.425,38.45]]];
+// Region guides listed in the sitemap (slug, map region id). Languedoc and the South-West stay indexable=false until
+// more areas are mapped (see web/guideQuality.ts), so they are checked separately below.
+const guides=[...entryGuides.map(([slug,region])=>[slug,region]),
+ ['bordeaux','bordeaux'],['champagne','champagne'],['rhone','rhone'],['sonoma','sonoma'],['willamette-valley','willamette'],
+ ['alsace','alsace'],['beaujolais','beaujolais'],['loire-valley','loire'],['jura','jura'],['roussillon','roussillon'],
+ ['provence','provence'],['savoie','savoie'],['corsica','corse'],['barbaresco','barbaresco'],['chianti-classico','chianti-classico'],
+ ['etna','etna'],['priorat','priorat'],['ribera-del-duero','ribera'],
+ ['languedoc','languedoc'],['southwest-france','sud-ouest']];
+const held=[];
 try{
  const sitemap=await (await fetch(base+'/sitemap.xml')).text();
  for(const mobile of [false,true]){
   const c=await b.newContext({javaScriptEnabled:false,locale:'en-US',viewport:mobile?{width:390,height:844}:{width:1280,height:900}});
   const p=await c.newPage();
-  for(const lang of ['ko','en']) for(const [slug,region] of guides){
+  for(const lang of ['ko','en','ja']) for(const [slug,region] of guides){
    const path='/'+lang+'/regions/'+slug;
    const res=await p.goto(base+path);
    assert.equal(res.status(),200);
@@ -22,19 +31,32 @@ try{
    assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://winegis.com'+path);
    assert.equal(await p.locator('link[hreflang=ko]').getAttribute('href'),'https://winegis.com/ko/regions/'+slug);
    assert.equal(await p.locator('link[hreflang=en]').getAttribute('href'),'https://winegis.com/en/regions/'+slug);
+   assert.equal(await p.locator('link[hreflang=ja]').getAttribute('href'),'https://winegis.com/ja/regions/'+slug);
+   assert.equal(await p.locator('meta[name=robots]').count(),0,'listed guide must be indexable');
    assert.equal(await p.locator('.region-map-link').getAttribute('href'),'/?lang='+lang+'&region='+region);
    assert.ok(sitemap.includes('https://winegis.com'+path));
-   assert.equal(await p.locator('script').count(),0);
+   // JavaScript is off here; the only script a guide may carry is the GA loader (seo.test.ts asserts the same).
+   assert.deepEqual(await p.locator('script').evaluateAll(a=>a.map(x=>x.getAttribute('src'))),['/google-tag.js']);
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    await p.screenshot({path:'.tmp/shots/seo/'+slug+'-'+lang+'-'+(mobile?'mobile':'desktop')+'.png',fullPage:true});
-   const other=lang==='ko'?'en':'ko';await p.locator('.page-top a[hreflang="'+other+'"]').click();
+   const other=lang==='en'?'ko':'en';await p.locator('.page-top a[hreflang="'+other+'"]').click();
    assert.equal(new URL(p.url()).pathname,'/'+other+'/regions/'+slug);
    assert.equal(await p.locator('html').getAttribute('lang'),other);
+  }
+  for(const lang of ['ko','en','ja']) for(const [slug,region] of held){
+   const path='/'+lang+'/regions/'+slug;
+   const res=await p.goto(base+path);
+   assert.equal(res.status(),200);
+   assert.equal(await p.locator('meta[name=robots]').getAttribute('content'),'noindex,follow');
+   assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://winegis.com'+path);
+   assert.equal(await p.locator('link[hreflang]').count(),0,'held guide has no hreflang cluster');
+   assert.equal(sitemap.includes('https://winegis.com'+path),false);
+   assert.equal(await p.locator('.region-map-link').getAttribute('href'),'/?lang='+lang+'&region='+region);
   }
   await c.close();console.log('PASS no-JS metadata, content, language links, layout',mobile?'mobile':'desktop');
  }
  // Each regional entry must open that region, preserving the chosen basemap and language.
- for(const [slug,region,center] of guides){
+ for(const [slug,region,center] of entryGuides){
   const c=await b.newContext({viewport:{width:1280,height:900}});
   await c.addInitScript(()=>{localStorage.setItem('winegis.language','ko');localStorage.setItem('winegis.basemap','plan');});
   const p=await c.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));

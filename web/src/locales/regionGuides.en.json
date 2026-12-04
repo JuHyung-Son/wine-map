@@ -21,6 +21,7 @@
     "about": "About",
     "privacy": "Privacy",
     "contact": "Report a correction",
+    "releases": "Release notes",
     "disclaimer": "An educational reference, not a legal boundary or ownership survey. Consult the original sources for official definitions."
   },
   "regions": {
@@ -157,6 +158,306 @@
         }
       ],
       "limitations": "AVA outlines in WineGIS are reference boundaries from the TTB AVA Map Explorer; the legal definitions in 27 CFR Part 9 take precedence. Producer and vineyard coverage is partial and does not represent ownership."
+    },
+    "alsace": {
+      "title": "Alsace wine map: Grand Cru sites and appellations",
+      "description": "Explore Alsace on a wine map: the Alsace and Crémant d’Alsace appellations, 51 Grand Cru sites and geographical names, and what each boundary does and does not show.",
+      "intro": "Alsace labels its wines by place. Besides the regional Alsace appellation and the sparkling Crémant d’Alsace, the map shows the Grand Cru sites, so a name on a label can be found and read in its setting.",
+      "sections": [
+        {
+          "title": "Each Grand Cru is its own appellation",
+          "text": "The 51 Alsace Grand Cru sites on the CIVA list are independent AOCs, not a step inside Alsace. WineGIS keeps them separate from the regional Alsace appellation, Crémant d’Alsace and the 13 geographical denominations that can appear on labels."
+        },
+        {
+          "title": "Tell similar names apart",
+          "text": "Some site names repeat across villages. Altenberg de Bergbieten, Altenberg de Bergheim and Altenberg de Wolxheim are three different sites, as are Kirchberg de Barr and Kirchberg de Ribeauvillé. Read the full name before treating two labels as one place."
+        },
+        {
+          "title": "Wines and producers",
+          "text": "Producer pages link a house to the names on its labels, for example Domaine Weinbach with Schlossberg and Domaine Zind-Humbrecht with Rangen. Winery locations are not pinned for Alsace, so a producer page shows what is made and under which name, not where the cellar door is."
+        }
+      ],
+      "limitations": "Boundaries are INAO reference outlines from the 9 November 2026 parcel release. They are not legal plans, planting maps or ownership boundaries; legal definitions come from the INAO plan portal. Alsace’s general lieux-dits are outside this collection, and a Grand Cru name does not by itself describe a wine’s style or quality."
+    },
+    "beaujolais": {
+      "title": "Beaujolais wine map: the ten crus and Beaujolais Villages",
+      "description": "Explore Beaujolais on a wine map: Beaujolais, Beaujolais Villages and the ten crus. Learn how the twelve names relate and what the boundaries do and do not show.",
+      "intro": "Beaujolais is organised around twelve names, from the regional Beaujolais to individual crus such as Fleurie and Morgon. The map puts each name in its place so that a label is easier to read.",
+      "sections": [
+        {
+          "title": "Regional, village and cru names",
+          "text": "Inter Beaujolais lists twelve names: Beaujolais, Beaujolais Villages and ten crus (Brouilly, Chénas, Chiroubles, Côte de Brouilly, Fleurie, Juliénas, Morgon, Moulin-à-Vent, Régnié and Saint-Amour). The ten crus and Beaujolais are independent AOCs; WineGIS shows Beaujolais Villages as a geographical designation under the 2026 approved rules."
+        },
+        {
+          "title": "Close names, separate crus",
+          "text": "Brouilly and Côte de Brouilly are two crus with separate names, so a label that says one is not the other. Champ de Cour, used by Château du Moulin-à-Vent for a wine, is a lieu-dit name, not a confirmed Premier Cru; Premier Cru sites that growers have proposed are not mapped as a rank."
+        },
+        {
+          "title": "Producers and wines",
+          "text": "The map lists Beaujolais producers and links their wines to the name on the label, for example Château Thivin’s Côte de Brouilly. Most producers are listed without a pinned winery location, so use the producer page to see what a house makes and under which cru."
+        }
+      ],
+      "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps. Commune names that are not designations are not mapped, and a cru name alone does not describe a wine’s style or quality."
+    },
+    "loire-valley": {
+      "title": "Loire Valley wine map: Sancerre, Chinon, Vouvray, Muscadet and more",
+      "description": "Explore 37 Loire Valley names on a wine map, from Sancerre and Pouilly-Fumé to Chinon, Vouvray, Saumur and Muscadet, and see which have mapped boundaries.",
+      "intro": "The Loire is a long river valley with many separate appellations, not one. The map covers a selection from the Central Loire, Touraine, Anjou–Saumur and the Nantais, so you can place a name before comparing wines.",
+      "sections": [
+        {
+          "title": "Four stretches of river",
+          "text": "The Central Loire includes Sancerre, Pouilly-Fumé, Menetou-Salon, Quincy and Reuilly. Touraine includes Chinon, Bourgueil, Vouvray and Montlouis-sur-Loire. Anjou–Saumur includes Savennières, Coteaux du Layon, Quarts de Chaume, Bonnezeaux and Saumur-Champigny, and the Nantais includes Muscadet and its sub-areas."
+        },
+        {
+          "title": "Similar names, different places",
+          "text": "Pouilly-Fumé and Pouilly-sur-Loire are independent appellations in the Central Loire, and neither is linked to Pouilly-Fuissé in the Mâconnais. Saumur, Saumur-Champigny and Coteaux de Saumur are separate names, as are Muscadet, Muscadet Sèvre et Maine and Muscadet Coteaux de la Loire."
+        },
+        {
+          "title": "Names without an outline",
+          "text": "Five official names have no published boundary in the data the map uses: Saumur Puy-Notre-Dame and four Muscadet Sèvre et Maine communal names (Château-Thébaud, Goulaine, Monnières–Saint-Fiacre and Mouzillon–Tillières). They can be searched but are not drawn, and no outline is guessed from a commune map. Of the communal Muscadet names, only Clisson, Gorges and Le Pallet are drawn."
+        }
+      ],
+      "limitations": "This is a selection, not the whole Loire; other appellations are not included. Boundaries are INAO reference outlines from the 9 November 2026 release, not legal plans or planting maps. The Saumur outline does not include the wider sparkling-wine area described by InterLoire."
+    },
+    "jura": {
+      "title": "Jura wine map: Arbois, Château-Chalon, L’Étoile and Côtes du Jura",
+      "description": "Explore Jura on a wine map: Arbois, Château-Chalon, L’Étoile, Côtes du Jura, Crémant du Jura, Macvin du Jura and Pupillin, and see how the names relate.",
+      "intro": "Jura is a small wine region in eastern France whose labels combine place names with product categories. The map separates them, so you can see which names are places and which describe a type of wine.",
+      "sections": [
+        {
+          "title": "Place names and product categories",
+          "text": "Arbois, Château-Chalon, L’Étoile and Côtes du Jura are place-based appellations. Crémant du Jura and Macvin du Jura are product categories, and Pupillin is a geographical denomination within Arbois. WineGIS lists all seven as separate entries."
+        },
+        {
+          "title": "Vin Jaune is a style, not a place",
+          "text": "Vin Jaune is a wine style, so the map has no outline for it. Côtes du Jura, Crémant du Jura and Macvin du Jura cover similar communes, but the published records differ, so WineGIS keeps the three wider names as separate entries rather than one shape."
+        },
+        {
+          "title": "Producers and wines",
+          "text": "Producer pages link domaines such as Domaine Berthet-Bondet (Château-Chalon) and Domaine Rolet (Arbois) to the name on the label. Winery locations are not pinned for Jura, so use the producer page for what is made under each name."
+        }
+      ],
+      "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps. The spirit Marc du Jura is not included. A name on its own does not describe a wine’s flavour or quality."
+    },
+    "languedoc": {
+      "title": "Languedoc wine map: Languedoc, Pic Saint-Loup, Terrasses du Larzac and Montpeyroux",
+      "description": "A first look at Languedoc on the wine map: four appellations with published boundaries, and how the new Montpeyroux appellation differs from older labels.",
+      "intro": "Languedoc covers a large area of southern France. WineGIS currently maps four of its names, so this guide is a starting point rather than a full regional atlas.",
+      "sections": [
+        {
+          "title": "The four mapped names",
+          "text": "The map draws Languedoc, Pic Saint-Loup, Terrasses du Larzac and Montpeyroux from the INAO parcel release. The regional Languedoc outline uses only the records labelled exactly Languedoc; the separate white and red-and-rosé records that share its identifier are not drawn as extra areas."
+        },
+        {
+          "title": "Montpeyroux changed status",
+          "text": "France approved Montpeyroux as an appellation of its own on 11 August 2026, with transitional national protection from 16 August. The producers’ association says the first vintage under the independent name is 2026, with release planned for October 2027. Older bottles labelled Languedoc Montpeyroux are not re-linked to the new appellation, and EU registration was not confirmed in our review."
+        },
+        {
+          "title": "One estate, several names",
+          "text": "Wines from the same estate can carry different names. Mas Cal Demoura’s Les Combariolles is labelled Terrasses du Larzac, while its white Paroles de Pierres is labelled Saint-Guilhem-le-Désert. Read the name on each label rather than assuming the estate’s address decides it."
+        }
+      ],
+      "limitations": "Only four of Languedoc’s names are mapped, so most of the region is not covered. Boundaries are INAO reference outlines, not legal plans or planting maps. Producers are listed without pinned winery locations."
+    },
+    "roussillon": {
+      "title": "Roussillon wine map: Collioure, Banyuls, Maury and Côtes du Roussillon",
+      "description": "Explore six Roussillon appellations on a wine map, including Collioure, Banyuls, Banyuls Grand Cru and Maury, and see how names that share an outline differ.",
+      "intro": "Roussillon is a wine region in the far south of France. Its labels range from the broad Côtes du Roussillon to small appellations such as Collioure and Banyuls, and the map helps tell them apart.",
+      "sections": [
+        {
+          "title": "Six appellations",
+          "text": "The map covers Côtes du Roussillon, Côtes du Roussillon Villages, Collioure, Banyuls, Banyuls Grand Cru and Maury. The geographical names inside the two Côtes du Roussillon appellations, and appellations such as Rivesaltes, are outside this collection."
+        },
+        {
+          "title": "Same outline, different appellations",
+          "text": "Collioure, Banyuls and Banyuls Grand Cru are three separate appellations, but in the November 2026 public release their four communes carry identical outlines. WineGIS does not colour them as three areas, and it does not present Banyuls Grand Cru as a vineyard rank on the map."
+        },
+        {
+          "title": "Dry and fortified wines",
+          "text": "Collioure red from Domaine de la Rectorie is not fortified, while its Banyuls is. Maury covers both dry Maury Sec and fortified Maury Doux under one name and one boundary, so the map draws the outline once and links each wine style to it."
+        }
+      ],
+      "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps. Producers are listed without pinned winery locations. A name on its own does not describe a wine’s style or quality."
+    },
+    "provence": {
+      "title": "Provence wine map: Côtes de Provence, Bandol, Coteaux d’Aix and Coteaux Varois",
+      "description": "Explore Provence on a wine map: five appellations and five geographical denominations, and which have mapped outlines and which exist only as names.",
+      "intro": "Provence labels range from the broad Côtes de Provence to the small Bandol and Cassis. The map shows which names have a published outline and which can only be searched, so you do not mistake a gap for a boundary.",
+      "sections": [
+        {
+          "title": "Five appellations and five denominations",
+          "text": "The map lists Côtes de Provence, Coteaux d’Aix-en-Provence, Coteaux Varois en Provence, Bandol and Cassis, plus five geographical denominations of Côtes de Provence: Cru Sainte-Victoire, La Londe, Fréjus, Pierrefeu and Notre-Dame des Anges."
+        },
+        {
+          "title": "Names without outlines",
+          "text": "Cassis and three of the five denominations (Fréjus, Pierrefeu and Notre-Dame des Anges) are official names whose boundaries are missing from the public parcel release. They are searchable but not drawn, and a commune map or a separate INAO drawing is not used as a substitute."
+        },
+        {
+          "title": "Reading Cru Sainte-Victoire",
+          "text": "Cru Sainte-Victoire is the name in the April 2026 approved rules; older data calls it Sainte-Victoire. It is a denomination inside Côtes de Provence, not a separate appellation and not a vineyard rank."
+        }
+      ],
+      "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps; the INAO plan portal gives the legal drawings. Producers are listed without pinned winery locations. A name on its own does not describe a wine’s style or quality."
+    },
+    "southwest-france": {
+      "title": "South West France wine map: Cahors, Madiran, Pacherenc du Vic-Bilh and Jurançon",
+      "description": "A first look at South West France on the wine map: Cahors, Madiran, Pacherenc du Vic-Bilh and Jurançon, and how to read names that share a commune.",
+      "intro": "South West France is a collection of separate wine areas rather than one. WineGIS currently maps four of its appellations, so this guide is a starting point rather than a full regional atlas.",
+      "sections": [
+        {
+          "title": "The four mapped appellations",
+          "text": "The map draws Cahors, Madiran, Pacherenc du Vic-Bilh and Jurançon from the INAO parcel release. Other South West appellations are not yet included."
+        },
+        {
+          "title": "Madiran and Pacherenc du Vic-Bilh",
+          "text": "The two are separate appellations covering the same 36 communes by public code. Their published outlines match in most communes but not all, so WineGIS does not merge them. Château Montus shows the split: its red is Madiran and its dry white is Pacherenc du Vic-Bilh."
+        },
+        {
+          "title": "Same estate, different appellation",
+          "text": "Château du Cèdre’s Le Cèdre red is Cahors and is made from Malbec, while a white of the same name does not carry the Cahors appellation. At Domaine Cauhapé, both a dry wine and a sweet moelleux are Jurançon. Check the appellation on each label."
+        }
+      ],
+      "limitations": "Only four of South West France’s appellations are mapped, so most of the region is not covered. Boundaries are INAO reference outlines, not legal plans or planting maps. Producers are listed without pinned winery locations."
+    },
+    "savoie": {
+      "title": "Savoie wine map: Vin de Savoie, Roussette de Savoie and Seyssel",
+      "description": "Explore Savoie on a wine map: Vin de Savoie, Roussette de Savoie, Seyssel and six geographical names such as Chignin-Bergeron, Apremont and Marestel.",
+      "intro": "Savoie’s labels combine three appellations with smaller geographical names. The map shows which name belongs to which appellation, since the same word can sit inside different ones.",
+      "sections": [
+        {
+          "title": "Three appellations, six denominations",
+          "text": "The map covers Vin de Savoie, Roussette de Savoie and Seyssel. Inside Vin de Savoie it shows Apremont and Chignin-Bergeron; inside Roussette de Savoie it shows Frangy, Marestel, Monterminod and Monthoux."
+        },
+        {
+          "title": "Roussette is not the whole of Vin de Savoie",
+          "text": "Roussette de Savoie can only be made in its own areas. WineGIS does not extend that eligibility to every Vin de Savoie area, so a Vin de Savoie outline does not mean Roussette can be produced there."
+        },
+        {
+          "title": "Producers and wines",
+          "text": "Producer pages link André et Michel Quénard’s Chignin-Bergeron and Maison Mollex’s Seyssel La Tacconnière, a still white made from Altesse, to the names on their labels. Winery locations are not pinned for Savoie."
+        }
+      ],
+      "limitations": "Other Vin de Savoie denominations, Bugey and a full producer list are not included. Boundaries are INAO reference outlines, not legal plans or planting maps."
+    },
+    "corsica": {
+      "title": "Corsica wine map: Patrimonio, Ajaccio, Vin de Corse and Cap Corse",
+      "description": "Explore Corsica on a wine map: Vin de Corse, Patrimonio, Ajaccio, Muscat du Cap Corse and five regional geographical names, and how the island’s nine units are counted.",
+      "intro": "Corsica’s labels mix four appellations with five regional names that sit inside Vin de Corse. The map shows how they relate, so a label that says Corse Sartène or Patrimonio can be placed.",
+      "sections": [
+        {
+          "title": "Four appellations",
+          "text": "The map covers Vin de Corse (also labelled Corse), Patrimonio, Ajaccio and Muscat du Cap Corse."
+        },
+        {
+          "title": "Five names inside Vin de Corse",
+          "text": "Calvi, Coteaux du Cap Corse, Figari, Porto-Vecchio and Sartène are classified in WineGIS as complementary geographical names of Vin de Corse, not as independent AOCs. The island’s producers’ board describes nine AOP; WineGIS reads that as nine mapped units, four appellations and five names."
+        },
+        {
+          "title": "Producers and wines",
+          "text": "Producer pages link Domaine Orenga de Gaffory’s Patrimonio red and Clos d’Alzeto’s Ajaccio to the appellation on the label. Winery locations are not pinned for Corsica."
+        }
+      ],
+      "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps. A name on its own does not describe a wine’s style or quality."
+    },
+    "barbaresco": {
+      "title": "Barbaresco wine map: DOCG zone, communes and MGA names",
+      "description": "Explore the Barbaresco DOCG on a wine map: 66 MGA geographical mentions, the communes of Barbaresco, Neive and Treiso, and producer locations.",
+      "intro": "Barbaresco is a DOCG in Piedmont’s Langhe, separate from neighbouring Barolo. The map shows its production zone, the named MGA areas inside it and the producers, so a label can be placed.",
+      "sections": [
+        {
+          "title": "The zone and its communes",
+          "text": "The production zone is drawn from Regione Piemonte data. The communes of Barbaresco, Neive and Treiso lie entirely inside it, and their administrative outlines are shown as context. Places that are only partly inside the zone are not outlined, so a commune outline is not the DOCG boundary."
+        },
+        {
+          "title": "What an MGA is",
+          "text": "MGA stands for Menzione Geografica Aggiuntiva, an additional geographical mention. The map includes 66 MGA names, from Asili and Montestefano to Pora and Rio Sordo, with boundaries from the consortium’s reference data. An MGA names a place, not a quality tier, and several producers can share one."
+        },
+        {
+          "title": "Riserva and producers",
+          "text": "Riserva marks a wine that meets the ageing requirement and can be combined with an MGA; it is not a separate vineyard class. Producer markers show winery addresses, not every vineyard behind a wine."
+        }
+      ],
+      "limitations": "General vineyard areas and individual Vigna parcels are not shown. Outlines are reference data, not legal plans or ownership maps, and the MGA list is marked partial. Missing geometry is not replaced with an invented outline."
+    },
+    "chianti-classico": {
+      "title": "Chianti Classico wine map: the DOCG zone and its 11 UGA",
+      "description": "Explore Chianti Classico on a wine map: the DOCG zone, the 11 UGA geographical units, Riserva and Gran Selezione, and what the map does and does not show.",
+      "intro": "Chianti Classico is a DOCG in Tuscany, separate from Chianti. The map draws its production zone and the eleven additional geographical units, the UGA, so that a name on a label can be placed.",
+      "sections": [
+        {
+          "title": "Eleven UGA",
+          "text": "The UGA are Castellina, Castelnuovo Berardenga, Gaiole, Greve, Lamole, Montefioralle, Panzano, Radda, San Casciano, San Donato in Poggio and Vagliagli. In the rules we checked, the label mention applies to Gran Selezione, and some names have transitional provisions, so check each wine."
+        },
+        {
+          "title": "Riserva and Gran Selezione",
+          "text": "Riserva and Gran Selezione describe production and ageing requirements. The UGA are not a tier above them, and a UGA name does not rank one area over another."
+        },
+        {
+          "title": "Chianti and Chianti Classico",
+          "text": "Chianti Classico is an appellation of its own with its own zone, not a subtype of Chianti. A label that says only Chianti does not refer to this zone."
+        }
+      ],
+      "limitations": "The zone comes from Regione Toscana data. Five UGA outlines are GIS boundaries, and six are estimated from the consortium’s schematic map, so treat those as approximate. Outlines are not vineyard registrations or ownership boundaries."
+    },
+    "etna": {
+      "title": "Etna wine map: the DOC and its contrade",
+      "description": "Explore the Etna DOC on a wine map: an approximate DOC outline, mapped contrade, Rosso Riserva and Bianco Superiore, and the limits of the reference data.",
+      "intro": "The Etna DOC covers vineyards on the slopes of Mount Etna in Sicily. The map shows an overview outline of the DOC and the contrade, the additional geographical names that appear on labels.",
+      "sections": [
+        {
+          "title": "Contrade",
+          "text": "The DOC rules list 133 contrade, which are additional geographical names. WineGIS has reference outlines for 18 of them, in Castiglione di Sicilia and Randazzo, including Guardiola, Rampante and Feudo di Mezzo. The other 115 can be searched but are not drawn. A contrada is not treated as a slope, a village or a single vineyard."
+        },
+        {
+          "title": "Rosso Riserva and Bianco Superiore",
+          "text": "Riserva applies to Etna Rosso and Superiore to Etna Bianco. Bianco Superiore is also tied to a designated production area in Milo, so it is not only an ageing term."
+        },
+        {
+          "title": "An approximate outline",
+          "text": "The DOC outline is a georeferenced copy of the consortium’s overview map. Against independent check points it differed by about 289 to 621 metres, and that is not an upper limit on the error. Use it for orientation, not to decide whether a plot lies inside the DOC."
+        }
+      ],
+      "limitations": "The contrada outlines are reconstructed from third-party maps and are not legal boundaries, quality grades or ownership boundaries. The DOC outline is hidden at detailed zoom levels. Missing geometry is not replaced with an invented outline."
+    },
+    "priorat": {
+      "title": "Priorat wine map: villages, paratges and the five-level classification",
+      "description": "Explore DOQ Priorat on a wine map: 12 wine villages, 469 named paratges, the five-level classification and producer locations.",
+      "intro": "Priorat is a DOQ in Catalonia, Spain. Its names run from the whole DOQ to wine villages, named places called paratges, and classified vineyards, and the map keeps those levels apart.",
+      "sections": [
+        {
+          "title": "Five levels of name",
+          "text": "The DOQ’s naming system runs from DOQ Priorat to Vi de Vila (village wine), Vi de Paratge (named-place wine), Vinya Classificada and Gran Vinya Classificada. The map shows the 12 wine villages: Bellmunt, Escaladei, Gratallops, La Morera, Lloar, Masos de Falset, Poboleda, Porrera, Solanes Molar, Torroja, Vilella Alta and Vilella Baixa. Zoom in to see 469 paratges."
+        },
+        {
+          "title": "Classified vineyards",
+          "text": "The top classified vineyards come from the DOQ’s registry dated 1 June 2022, for example L’Ermita (Gran Vinya Classificada) and Clos Mogador (Vinya Classificada). The map links them to wines, but a given vintage may not carry the classification, and the registry is a snapshot rather than the current list."
+        },
+        {
+          "title": "Colours are not grades",
+          "text": "Village colours tell villages apart; they are not quality grades. At high zoom the map shows registered vineyard parcels, whose field name is a registry code, not a vineyard name."
+        }
+      ],
+      "limitations": "For the outer DOQ boundary the official source provides only a raster image, so the map does not replace it with a union of villages. Village and paratge areas are not vineyard names or ownership boundaries, and 20 source shapes with invalid geometry are shown as dashed lines instead of areas."
+    },
+    "ribera-del-duero": {
+      "title": "Ribera del Duero wine map: DO boundary, provinces and ageing terms",
+      "description": "Explore Ribera del Duero on a wine map: the DO boundary, 118 official geographic units across four provinces, ageing categories and producer locations.",
+      "intro": "Ribera del Duero is a DO in the Duero valley of northern Spain, covering parts of Burgos, Soria, Valladolid and Segovia. The map shows the DO outline, municipal reference lines and producer locations.",
+      "sections": [
+        {
+          "title": "Four provinces, 118 units",
+          "text": "The DO specification lists 118 geographic units: 64 in Burgos, 25 in Soria, 24 in Valladolid and 5 in Segovia. WineGIS shows the DO outline and municipal reference lines, but not separate outlines for the 118 units."
+        },
+        {
+          "title": "Ageing terms",
+          "text": "Crianza, Reserva and Gran Reserva are ageing categories. For red wine the minimum total ageing is 24, 36 and 60 months, with at least 12, 12 and 24 months in oak. For white and rosé the minimums are 18, 24 and 48 months, with at least 6 months in oak. They describe how a wine was aged, not the quality of a vineyard."
+        },
+        {
+          "title": "Producers and plots",
+          "text": "Producer addresses come from the DO’s official directory and are shown as markers; they have not been checked with GPS. From zoom 13 the map shows SIGPAC 2025 vineyard plots as a reference, but these plots are not DO certification or ownership boundaries."
+        }
+      ],
+      "limitations": "The DO outline is the 2020 ITACyL reference boundary. Municipal lines are administrative references, not subdivisions of the DO. Markers for producers whose coordinates fall outside the outline are held back, which is not a finding that they are in error. Named vineyards and ownership are only partly confirmed."
     }
   }
 }

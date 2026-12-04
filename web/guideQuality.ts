@@ -1,0 +1,58 @@
+import { readFileSync } from "node:fs";
+import north from "../internal/aoc/france_catalog_north.json";
+import south from "../internal/aoc/france_catalog_south.json";
+import origins from "../content/origins.json";
+import { PRIORAT_VILLAGES } from "./src/priorat";
+import { guideCatalogs } from "./src/pages/RegionGuide";
+import { GUIDE_LANGUAGES, type RegionGuide } from "./src/pages/regionGuides";
+
+/**
+ * Minimum quality for a generated region guide (#12). A guide that misses any line is still generated, so the URL
+ * works, but it is noindex and left out of the sitemap, hreflang and internal link lists (`hold` in regionGuides.ts).
+ * web/seo.test.ts checks that every guide's `hold` matches what this file computes.
+ */
+export const QUALITY = {
+  /** body sections besides intro and limitations */
+  minSections: 3,
+  /** characters of intro + sections + limitations, per language (Korean and Japanese are denser) */
+  minBodyChars: { en: 800, ko: 350, ja: 350 },
+  /** distinct source links */
+  minSources: 2,
+  /** named areas (appellations, geographical units, village zones, municipal references) with a shape on the map */
+  minMappedAreas: 4,
+};
+
+const frenchRegions = [...north, ...south] as { id: string; entries: { inao_ids: string[] }[] }[];
+const mappedOrigin = (id: string) => origins.units.filter(u => u.origin_id === id && (u as { boundary?: unknown }).boundary).length;
+
+/**
+ * Named areas that have geometry on the map, counted from data in this repository, or null when the region's
+ * boundaries are built outside it (.data/build) and cannot be counted here.
+ */
+export function mappedAreas(region: string): number | null {
+  const french = frenchRegions.find(r => r.id === region);
+  if (french) return french.entries.filter(e => e.inao_ids.length > 0).length;
+  if (["barolo", "barbaresco", "chianti-classico", "etna"].includes(region)) return mappedOrigin(region);
+  if (region === "priorat") return PRIORAT_VILLAGES.length;
+  if (region === "ribera") {
+    const file = readFileSync(new URL("./public/data/ribera-municipalities.geojson", import.meta.url), "utf8");
+    return new Set((JSON.parse(file) as { features: { properties: { name: string } }[] }).features.map(f => f.properties.name)).size;
+  }
+  return null;
+}
+
+/** Reasons a region guide falls short; empty when it meets the bar. */
+export function shortfalls(guide: RegionGuide): string[] {
+  const reasons: string[] = [];
+  for (const lang of GUIDE_LANGUAGES) {
+    const copy = guideCatalogs[lang].regions[guide.slug];
+    if (!copy) { reasons.push(`copy-${lang}`); continue; }
+    if (copy.sections.length < QUALITY.minSections) reasons.push(`sections-${lang}`);
+    const body = [copy.intro, ...copy.sections.map(s => s.text), copy.limitations].join("").length;
+    if (body < QUALITY.minBodyChars[lang]) reasons.push(`body-${lang}`);
+  }
+  if (new Set(guide.sources.map(s => s.url)).size < QUALITY.minSources) reasons.push("sources");
+  const areas = mappedAreas(guide.region);
+  if (areas !== null && areas < QUALITY.minMappedAreas) reasons.push("mapped-areas");
+  return reasons;
+}

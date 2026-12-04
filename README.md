@@ -547,12 +547,13 @@ done
 
 ### 검색용 한국어·영어 산지 페이지
 
-- 부르고뉴·바롤로·나파 소개를 각각 `/ko/regions/{burgundy,barolo,napa-valley}`, `/en/regions/{burgundy,barolo,napa-valley}`에서 제공한다. 페이지 제공과 검색엔진의 실제 색인·노출 완료는 별개다.
+- 지도의 모든 산지에 `/{ko,en,ja}/regions/{slug}` 안내 페이지가 있다(부르고뉴·바롤로·나파 등 기존 8곳에 알자스·보졸레·루아르·쥐라·랑그도크·루시옹·프로방스·남서부·사부아·코르시카·바르바레스코·키안티 클라시코·에트나·프리오랏·리베라 델 두에로를 더한 23곳). 페이지 제공과 검색엔진의 실제 색인·노출 완료는 별개다.
 - 기존 Vite SEO 플러그인이 React 서버 렌더러로 본문까지 HTML로 생성한다. 지도 앱 JS는 싣지 않으며 언어별 URL이 문서 언어를 결정한다. 새 프레임워크·인프라는 추가하지 않는다.
-- 본문은 `web/src/locales/regionGuides.{ko,en}.json`, 출처·경로는 `web/src/pages/regionGuides.ts`, 레이아웃은 `RegionGuide.tsx`에서 관리한다. 개인 공유 메모는 산지 콘텐츠에 포함하지 않는다.
-- 각 페이지의 self canonical·상호 ko/en hreflang·제목·설명을 생성하고 사이트맵에 6개 URL을 추가한다. 기존 안내 페이지 전체를 다국어 정적 렌더링으로 전환한 것은 아니다.
+- 본문은 `web/src/locales/regionGuides.{ko,en,ja}.json`, 출처·경로는 `web/src/pages/regionGuides.ts`, 레이아웃은 `RegionGuide.tsx`에서 관리한다. 개인 공유 메모는 산지 콘텐츠에 포함하지 않는다. 수치·지명은 저장소의 데이터·출처 문서에서 확인되는 것만 쓴다.
+- 각 페이지의 self canonical·ko/en/ja·x-default hreflang·제목·설명을 생성하고 사이트맵(`xhtml:link` 대체 URL 포함)에 추가한다. 홈(`/`)은 언어별 URL이 없어 자기 참조 en·x-default만 둔다.
+- 품질 기준(`web/guideQuality.ts`, `seo.test.ts`가 강제): 섹션 3개 이상, 본문 길이(en 800·ko/ja 350자) 이상, 출처 2개 이상, 지도에 이름이 표시되는 지역 4곳 이상(기존 8곳은 이미 검토·공개되어 면제). 미달 페이지는 `hold`로 표시되어 `noindex,follow`·hreflang 없음·사이트맵/링크 목록 제외로 생성만 된다. 현재 23개 산지 가이드는 모두 기준을 충족한다.
 - 지도 버튼은 `/?lang=…&region=…`로 해당 산지를 열며 저장된 배경 설정을 유지한다. 공유 장면·객체 링크가 있으면 해당 링크가 우선한다. 개인 공유 링크는 사이트맵에서 제외하고 짧은 링크와 기존 scene 링크 모두 HTTP noindex를 반환한다.
-- 정적 산지 페이지에는 분석 스크립트를 넣지 않았다. 지도에 들어온 이후의 기존 GA 측정은 유지하며, 랜딩 페이지 전환 측정은 별도 범위다.
+- 정적 산지 페이지에는 GA 로더(`/google-tag.js`)만 들어가고 지도 앱 JS는 없다. 지도에 들어온 이후의 기존 GA 측정은 유지하며, 랜딩 페이지 전환 측정은 별도 범위다.
 - 검증: `cd web && npm run build && npx vitest run seo.test.ts src/locale.test.ts src/scenes.test.ts`; 서버 route 테스트와 `CHROME=… node web/scripts/seo-guides.mjs http://127.0.0.1:8090`. 서버를 다시 빌드·시작해야 새 URL을 제공한다.
 - 검색 관리자 실제 진단과 한계는 `docs/seo-audit-2026-10-27.json`. 배포 후 사이트맵 수집·색인 상태를 확인하며, 광고·블로그 게시·검색 순위 상승을 이번 구현의 완료로 주장하지 않는다.
 

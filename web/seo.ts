@@ -2,7 +2,7 @@ import type { Plugin } from "vite";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { RegionGuide, guideCatalogs } from "./src/pages/RegionGuide";
-import { findGuide, findInfoPage, GUIDE_PATHS, GUIDE_LANGUAGES, INFO_PAGES, INFO_PATHS, guidePath, infoPath, type GuideLanguage } from "./src/pages/regionGuides";
+import { findGuide, findInfoPage, GUIDE_PATHS, SITEMAP_GUIDE_PATHS, GUIDE_LANGUAGES, INFO_PAGES, INFO_PATHS, guidePath, infoPath, type GuideLanguage } from "./src/pages/regionGuides";
 import { HomeLinks, StaticInfoPage } from "./src/pages/StaticInfoPage";
 import { getLocale, setLocale, translate } from "./src/locale";
 import { BRAND, fullTitle } from "./src/brand";
@@ -12,18 +12,26 @@ import { PAGES } from "./src/pages/routes";
 const origin = "https://winegis.com";
 /** Every generated HTML file. /guide and /about are in both PAGES and INFO_PATHS; emit once. */
 const paths = [...new Set(["/", ...Object.keys(PAGES), ...INFO_PATHS, ...GUIDE_PATHS])];
-/** Indexable URLs. English info pages live at the unprefixed path (x-default); Korean and Japanese stay at /{ko,ja}/…. */
-export const SITEMAP_PATHS = ["/", ...Object.keys(PAGES).filter(p => !(INFO_PAGES as readonly string[]).includes(PAGES[p])), ...INFO_PATHS, ...GUIDE_PATHS];
+/** Indexable URLs. English info pages live at the unprefixed path (x-default); Korean and Japanese stay at /{ko,ja}/…. Guides on hold (#12) are generated but not listed. */
+export const SITEMAP_PATHS = ["/", ...Object.keys(PAGES).filter(p => !(INFO_PAGES as readonly string[]).includes(PAGES[p])), ...INFO_PATHS, ...SITEMAP_GUIDE_PATHS];
 const LOCALES = {ko:'ko_KR',en:'en_US',ja:'ja_JP'} as const;
-const alternates = (href: (lang: GuideLanguage) => string) =>
-  [...GUIDE_LANGUAGES.map(l=>`<link rel="alternate" hreflang="${l}" href="${origin}${href(l)}" />`), `<link rel="alternate" hreflang="x-default" href="${origin}${href("en")}" />`].join("\n      ");
+/** hreflang → path for `path` and its translations, or none when the page has no counterpart (or is on hold). English is x-default.
+ * The homepage has one crawlable URL: its language is chosen on the client with ?lang=, and its canonical stays "/". */
+export function alternatePaths(path: string): [string, string][] {
+  const guide = findGuide(path);
+  if (guide) return guide.guide.hold ? [] : [...GUIDE_LANGUAGES.map((l): [string, string] => [l, guidePath(l, guide.guide.slug)]), ["x-default", guidePath("en", guide.guide.slug)]];
+  const info = findInfoPage(path);
+  if (info) return [...GUIDE_LANGUAGES.map((l): [string, string] => [l, infoPath(l, info.id)]), ["x-default", infoPath("en", info.id)]];
+  return path === "/" ? [["en", "/"], ["x-default", "/"]] : [];
+}
+const alternateLinks = (path: string) => alternatePaths(path).map(([hreflang, href]) => `<link rel="alternate" hreflang="${hreflang}" href="${origin}${href}" />`).join("\n      ");
 /** Render with the module locale set to `lang` (translate() reads it), then restore it. */
 function inLocale<T>(lang: GuideLanguage, render: () => T): T {
   const previous = getLocale();
   setLocale(lang, false);
   try { return render(); } finally { setLocale(previous, false); }
 }
-function staticPage(html: string, {lang, path, title, description, links, body, hydrate}: {lang: GuideLanguage; path: string; title: string; description: string; links: string; body: string; hydrate?: boolean}) {
+function staticPage(html: string, {lang, path, title, description, links, body, hydrate, noindex}: {lang: GuideLanguage; path: string; title: string; description: string; links: string; body: string; hydrate?: boolean; noindex?: boolean}) {
   const url = origin + path;
   const styles = html.match(/<link\b[^>]*rel="stylesheet"[^>]*>/g)?.join("\n") ?? '<link rel="stylesheet" href="/src/styles.css" />';
   // Contact keeps the app bundle so the form can mount; crawlers still see the static markup in #root.
@@ -31,7 +39,7 @@ function staticPage(html: string, {lang, path, title, description, links, body, 
   const content = hydrate ? `<div id="root">${body}</div>\n      ${scripts}` : body;
   return `<!doctype html><html lang="${lang}" class="page-mode"><head>
       <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>${title}</title><meta name="description" content="${description}" />
+      <title>${title}</title><meta name="description" content="${description}" />${noindex ? '\n      <meta name="robots" content="noindex,follow" />' : ""}
       <link rel="canonical" href="${url}" />
       ${links}
       <meta property="og:title" content="${title}" /><meta property="og:description" content="${description}" />
@@ -58,13 +66,13 @@ export function pageHTML(html: string, path: string): string {
   if (found) {
     const {lang,guide} = found, copy=guideCatalogs[lang].regions[guide.slug];
     return staticPage(html, {lang, path, title: escape(copy.title+" · WineGIS"), description: escape(copy.description),
-      links: alternates(l => guidePath(l, guide.slug)), body: renderToStaticMarkup(createElement(RegionGuide,{lang,guide}))});
+      links: alternateLinks(path), noindex: !!guide.hold, body: renderToStaticMarkup(createElement(RegionGuide,{lang,guide}))});
   }
   const info = findInfoPage(path);
   if (info) {
     const {lang,id} = info, [name, desc] = META[id];
     return inLocale(lang, () => staticPage(html, {lang, path, title: escape(`${translate(name)} · WineGIS`), description: escape(translate(desc)),
-      links: alternates(l => infoPath(l, id)), body: renderToStaticMarkup(createElement(StaticInfoPage,{lang,id})), hydrate: id === "contact"}));
+      links: alternateLinks(path), body: renderToStaticMarkup(createElement(StaticInfoPage,{lang,id})), hydrate: id === "contact"}));
   }
   // Remaining shell: the homepage is English-first. Info pages are handled above.
   const id = PAGES[path];
@@ -80,6 +88,7 @@ export function pageHTML(html: string, path: string): string {
     <title>${title}</title>
     <meta name="description" content="${description}" />
     <link rel="canonical" href="${url}" />
+    ${alternateLinks(path)}
     <link rel="icon" type="image/png" href="/brand/winegis-mark.png" />
     <link rel="apple-touch-icon" href="/brand/winegis-mark.png" />
     <meta property="og:title" content="${title}" />
@@ -104,6 +113,15 @@ export function pageHTML(html: string, path: string): string {
   });
 }
 
+/** sitemap.xml: one <url> per SITEMAP_PATHS entry, with its hreflang alternates so the sitemap agrees with the page markup. */
+export function sitemapXML(): string {
+  const entry = (path: string) => {
+    const alternates = alternatePaths(path).map(([hreflang, href]) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${origin}${href}" />`);
+    return `  <url><loc>${origin}${path}</loc>${alternates.join("")}</url>`;
+  };
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${SITEMAP_PATHS.map(entry).join("\n")}\n</urlset>\n`;
+}
+
 /** Reuse Vite's built shell; only the head differs, not the React application. */
 export function seoPages(): Plugin {
   return {
@@ -119,7 +137,7 @@ export function seoPages(): Plugin {
       for (const path of paths.slice(1)) {
         this.emitFile({ type: "asset", fileName: `${path.slice(1)}.html`, source: pageHTML(String(index.source), path) });
       }
-      this.emitFile({ type: "asset", fileName: "sitemap.xml", source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITEMAP_PATHS.map(path => `  <url><loc>${origin}${path}</loc></url>`).join("\n")}\n</urlset>\n` });
+      this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemapXML() });
     },
   };
 }
