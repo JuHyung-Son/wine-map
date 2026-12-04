@@ -104,7 +104,74 @@ describe("exception error_code classification", () => {
     for (const call of events) {
       const payload=JSON.stringify(call);
       expect(payload).not.toMatch(/WebGL2 is required|Script error|dynamically imported|maplibre|secret|@/);
-      expect(Object.keys(call[2] as object).sort()).toEqual(["error_code","measurement_version","selected_region","send_to","ui_language"].sort());
+      expect(Object.keys(call[2] as object).sort()).toEqual(["error_code","error_name","measurement_version","script_group","selected_region","send_to","ui_language"].sort());
     }
   });
 });
+
+describe("exception error_name and script_group", () => {
+  const origin = "https://winegis.com";
+  it("reports only built-in error names", async () => {
+    const {classifyErrorName} = await import("./analytics");
+    expect(classifyErrorName({error:new TypeError("secret user text")}, "error")).toBe("TypeError");
+    expect(classifyErrorName({error:new RangeError("x")}, "error")).toBe("RangeError");
+    expect(classifyErrorName({error:new Error("x")}, "error")).toBe("Error");
+    expect(classifyErrorName({reason:new ReferenceError("x")}, "rejection")).toBe("ReferenceError");
+    expect(classifyErrorName({error:new DOMException("x","QuotaExceededError")}, "error")).toBe("DOMException");
+    class Custom extends Error { constructor() { super("a@b.com"); this.name = "PrivateCustomName"; } }
+    expect(classifyErrorName({error:new Custom()}, "error")).toBe("other");
+    expect(classifyErrorName({error:{message:"no name"}}, "error")).toBe("none");
+  });
+  it("falls back to a built-in name at the start of the message, and to none otherwise", async () => {
+    const {classifyErrorName} = await import("./analytics");
+    expect(classifyErrorName({message:"Uncaught TypeError: Cannot read properties of undefined"}, "error")).toBe("TypeError");
+    expect(classifyErrorName({message:"SyntaxError: Unexpected token"}, "error")).toBe("SyntaxError");
+    expect(classifyErrorName({message:"ErrorLike: not built in"}, "error")).toBe("none");
+    expect(classifyErrorName({message:"Script error."}, "error")).toBe("none");
+    expect(classifyErrorName({reason:"a plain string"}, "rejection")).toBe("none");
+    expect(classifyErrorName(undefined, "error")).toBe("none");
+  });
+  it("groups the failing script without exposing its URL", async () => {
+    const {classifyScriptGroup} = await import("./analytics");
+    expect(classifyScriptGroup({filename:`${origin}/assets/index-Ab12.js`}, "error", origin)).toBe("app_bundle");
+    expect(classifyScriptGroup({filename:`${origin}/assets/maplibre-gl-KdgAsoxL.js`}, "error", origin)).toBe("maplibre");
+    expect(classifyScriptGroup({filename:"https://www.googletagmanager.com/gtag/js?id=G-X"}, "error", origin)).toBe("unknown");
+    expect(classifyScriptGroup({filename:"not a url"}, "error", origin)).toBe("unknown");
+    expect(classifyScriptGroup({filename:"", message:"Script error."}, "error", origin)).toBe("empty");
+    expect(classifyScriptGroup(undefined, "error", origin)).toBe("empty");
+  });
+  it("uses the top of the stack when the event has no filename", async () => {
+    const {classifyScriptGroup} = await import("./analytics");
+    const stack = (url: string) => ({stack:`TypeError: x\n    at f (${url}:1:2)\n    at g (${origin}/assets/index-1.js:3:4)`});
+    expect(classifyScriptGroup({error:stack(`${origin}/assets/maplibre-gl-1.js`)}, "error", origin)).toBe("maplibre");
+    expect(classifyScriptGroup({reason:stack(`${origin}/assets/index-2.js`)}, "rejection", origin)).toBe("app_bundle");
+    expect(classifyScriptGroup({error:{stack:"TypeError: x\n    at <anonymous>"}}, "error", origin)).toBe("empty");
+  });
+  it("sends the new fields from window errors without any raw text", async () => {
+    vi.stubEnv("DEV",false); vi.stubEnv("VITE_GA_ID","G-TEST");
+    const listeners: Record<string, (event?: object) => void> = {};
+    const win = {dataLayer: [] as unknown[],addEventListener:(n:string,f:(event?: object)=>void)=>{listeners[n]=f;}};
+    vi.stubGlobal("window",win);
+    vi.stubGlobal("location",{hostname:"winegis.com",href:"https://winegis.com/",search:""});
+    vi.stubGlobal("navigator",{language:"en"});
+    vi.stubGlobal("document",{referrer:"",head:{appendChild:vi.fn()},querySelector:()=>null,createElement:()=>({dataset:{}})});
+    vi.resetModules();
+    const {initAnalytics}=await import("./analytics");
+    initAnalytics();
+    const boom = new TypeError("Cannot read properties of undefined (reading 'secret@example.com')");
+    listeners.error?.({message:`Uncaught ${boom.message}`,filename:`${origin}/assets/index-Ab12.js`,error:boom});
+    listeners.error?.({message:"Script error."});
+    const events=win.dataLayer.map(x=>Array.from(x as ArrayLike<unknown>)).filter(c=>c[0]==="event"&&c[1]==="exception");
+    expect(events.map(c=>{const p=c[2] as Record<string,string>;return [p.error_code,p.error_name,p.script_group];})).toEqual([
+      ["uncaught_error","TypeError","app_bundle"],
+      ["script_error","none","empty"],
+    ]);
+    expect(JSON.stringify(events)).not.toMatch(/secret|example\.com|Cannot read|index-Ab12/);
+  });
+  it("allows the copy action for the fallback event and still drops free text", async () => {
+    const {analyticsParams} = await import("./analytics");
+    expect(analyticsParams({action:"copy",result:"success",url:"https://winegis.com/?x=1"})).toEqual({action:"copy",result:"success"});
+    expect(analyticsParams({error_name:"Bogus",script_group:"app_bundle"})).toEqual({script_group:"app_bundle"});
+  });
+});
+

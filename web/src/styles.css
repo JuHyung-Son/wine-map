@@ -113,6 +113,11 @@ input:focus-visible,
   font-size: 15px;
   line-height: 1.65;
 }
+.map-webgl-fallback-card p.map-webgl-fallback-hint {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
 .map-webgl-fallback-actions {
   display: flex;
   flex-wrap: wrap;

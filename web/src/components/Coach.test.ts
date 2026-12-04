@@ -4,7 +4,7 @@ import { setLocale, translate } from "../locale";
 
 afterEach(() => setLocale("ko"));
 
-const ready = { requested: true, catalogReady: true, hasSelection: false, webglFallback: false };
+const ready = { requested: true, catalogReady: true, hasSelection: false, webglFallback: false, mapLoaded: true };
 
 describe("showCoach", () => {
   it("shows the first-visit tour when the map can render", () => {
@@ -13,6 +13,14 @@ describe("showCoach", () => {
 
   it("holds the tour back while the WebGL fallback is shown", () => {
     expect(showCoach({ ...ready, webglFallback: true })).toBe(false);
+  });
+
+  it("waits until the map has actually loaded", () => {
+    expect(showCoach({ ...ready, mapLoaded: false })).toBe(false);
+  });
+
+  it("stays hidden for a fallback even if a map had loaded before", () => {
+    expect(showCoach({ ...ready, webglFallback: true, mapLoaded: true })).toBe(false);
   });
 
   it("does not open before the catalog is ready or when a place is selected", () => {

@@ -46,6 +46,8 @@ DIMENSIONS = [
     ("section", "콘텐츠 섹션", "사용자가 연 콘텐츠 섹션"),
     ("error_code", "오류 코드", "원문 메시지 없는 분류 코드"),
     ("resource_type", "실패 자원 종류", "map 또는 source"),
+    ("error_name", "오류 이름", "exception: TypeError 등 내장 오류 이름, other, none; 원문 메시지 없음"),
+    ("script_group", "오류 스크립트 구분", "exception: app_bundle maplibre unknown empty; 파일명·URL 없음"),
     ("climat_id", "밭(클리마) ID", "select_climat: 연 클리마"),
     ("feature_kind", "지도 요소 종류", "select_feature: chateau/bx/producer/lieudit 등"),
     ("feature_id", "지도 요소 ID", "select_feature: 연 요소의 id"),

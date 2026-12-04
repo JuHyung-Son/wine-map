@@ -24,10 +24,19 @@ export const EXCEPTION_CODES = [
 ] as const;
 export type ExceptionCode = (typeof EXCEPTION_CODES)[number];
 
+/** Built-in error constructors we may report by name. Anything else is "other"; no custom text is sent. */
+export const ERROR_NAMES = ["TypeError", "ReferenceError", "RangeError", "SyntaxError", "EvalError", "URIError", "DOMException", "AggregateError", "Error"] as const;
+/** Where the failing script came from: our same-origin code, MapLibre, another origin, or nothing the browser told us. */
+export const SCRIPT_GROUPS = ["app_bundle", "maplibre", "unknown", "empty"] as const;
+export type ErrorName = (typeof ERROR_NAMES)[number] | "other" | "none";
+export type ScriptGroup = (typeof SCRIPT_GROUPS)[number];
+
 const CATEGORIES: Record<string, readonly string[]> = {
   media_type: ["image", "video"],
   export_method: ["download", "share"],
-  action: ["create", "update", "delete", "open", "save", "load", "share", "generate", "export"],
+  action: ["create", "update", "delete", "open", "save", "load", "share", "generate", "export", "copy"],
+  error_name: [...ERROR_NAMES, "other", "none"],
+  script_group: SCRIPT_GROUPS,
   result: ["start", "generated", "download_requested", "share_resolved", "cancelled", "error", "success", "requested", "completed", "dismissed"],
   interaction_source: ["user", "initial", "shared_link", "saved_scene", "film"],
   pin_count_bucket: ["0", "1", "2-5", "6-20", "21-50"],
@@ -77,6 +86,37 @@ export function classifyException(event: ExceptionInput | undefined, kind: "erro
   return kind === "rejection" ? "unhandled_rejection" : "uncaught_error";
 }
 
+const NAME_IN_MESSAGE = new RegExp(`^(?:Uncaught )?(${ERROR_NAMES.join("|")})\\b`);
+
+/** The error's constructor name, only when it is a built-in one. Never the message. */
+export function classifyErrorName(event: ExceptionInput | undefined, kind: "error" | "rejection"): ErrorName {
+  const thrown = kind === "rejection" ? event?.reason : event?.error;
+  if (thrown && typeof thrown === "object") {
+    if (typeof DOMException !== "undefined" && thrown instanceof DOMException) return "DOMException";
+    const name = (thrown as { name?: unknown }).name;
+    if (typeof name !== "string") return "none";
+    return (ERROR_NAMES as readonly string[]).includes(name) ? (name as ErrorName) : "other";
+  }
+  const named = typeof event?.message === "string" ? NAME_IN_MESSAGE.exec(event.message)?.[1] : undefined;
+  return (named as ErrorName | undefined) ?? "none";
+}
+
+function pageOrigin(): string {
+  try { return new URL(location.href).origin; } catch { return ""; }
+}
+
+/** Which script failed, from the event's filename or the top of its stack. Only the group is returned, never the URL. */
+export function classifyScriptGroup(event: ExceptionInput | undefined, kind: "error" | "rejection", origin = pageOrigin()): ScriptGroup {
+  const thrown = kind === "rejection" ? event?.reason : event?.error;
+  const stack = thrown && typeof thrown === "object" && typeof (thrown as { stack?: unknown }).stack === "string" ? (thrown as { stack: string }).stack : "";
+  const source = (typeof event?.filename === "string" && event.filename) || /https?:\/\/[^\s)]+/.exec(stack)?.[0] || "";
+  if (!source) return "empty";
+  let url: URL;
+  try { url = new URL(source); } catch { return "unknown"; }
+  if (/^\/assets\/maplibre/.test(url.pathname)) return "maplibre";
+  return origin && url.origin === origin ? "app_bundle" : "unknown";
+}
+
 export function initAnalytics() {
   if (on || !GA_ID || import.meta.env.DEV || location.hostname !== "winegis.com") return;
   on = true;
@@ -102,11 +142,16 @@ export function initAnalytics() {
     document.head.appendChild(s);
   }
   let errors = 0;
-  const send = (error_code: ExceptionCode) => {
-    if (errors++ < 10) track("exception", { error_code });
+  const send = (event: ExceptionInput, kind: "error" | "rejection") => {
+    if (errors++ >= 10) return;
+    track("exception", {
+      error_code: classifyException(event, kind),
+      error_name: classifyErrorName(event, kind),
+      script_group: classifyScriptGroup(event, kind),
+    });
   };
-  window.addEventListener("error", event => send(classifyException(event, "error")));
-  window.addEventListener("unhandledrejection", event => send(classifyException(event, "rejection")));
+  window.addEventListener("error", event => send(event, "error"));
+  window.addEventListener("unhandledrejection", event => send(event, "rejection"));
 }
 export function track(name: string, params: Params = {}) {
   if (on) window.gtag?.("event", name, { send_to: GA_ID, selected_region: selectedRegion, ui_language: getLocale(), measurement_version: "3", ...analyticsParams(params) });
