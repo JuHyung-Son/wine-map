@@ -25,6 +25,8 @@ interface Props {
   comparing: boolean;
   compareFull: boolean;
   onCompare: () => void;
+  /** Burgundy tour / history entry points, shown under the header. */
+  storyEntry?: ReactNode;
 }
 
 const fmt = (v: number, d = 0) => v.toLocaleString("ko-KR", { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -46,7 +48,7 @@ function Action({ label, onClick, children, disabled, pressed }: { label: string
 }
 
 /** Google-Maps-style place panel on the left, under the search box. */
-export function PlacePanel({ narrow, entry, neighbours, collapsed, regionName, onPickId, onPickLieuDit, onPickProducer, onPickWine, onClose, onToggle, onZoom, onView3D, onProfile, comparing, compareFull, onCompare }: Props) {
+export function PlacePanel({ narrow, entry, neighbours, collapsed, regionName, onPickId, onPickLieuDit, onPickProducer, onPickWine, onClose, onToggle, onZoom, onView3D, onProfile, comparing, compareFull, onCompare, storyEntry }: Props) {
   useLocale();
   const [detail, setDetail] = useState<ClimatDetail | null>(null);
   useEffect(() => {
@@ -113,6 +115,7 @@ export function PlacePanel({ narrow, entry, neighbours, collapsed, regionName, o
               </svg>
             </button>
           </header>
+          {storyEntry}
           {narrow ? <details className="place-tools" key={e.id}><summary>{translate("저장·지도 도구")}</summary>{tools}</details> : tools}
 
           {text(e.elev_max > 0 && (

@@ -26,6 +26,7 @@ import { useChampagne } from "./champagne";
 import { ChampagneLieuPanel, ChampagnePanel } from "./components/ChampagnePanel";
 import { text, translate, useLocale } from "./locale";
 import { RegionNavigation, regionChipsRef } from "./components/RegionNavigation";
+import { StoryEntry, type StoryKind } from "./components/StoryEntry";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
 import { BRAND, fullTitle } from "./brand";
 import { RhonePanel } from "./components/RhonePanel";
@@ -58,6 +59,8 @@ import { buildTree, neighbours, regionLabels, type BBox } from "./tree";
 
 /** Width the place panel covers on the left of the map (see styles.css). */
 const PANEL_WIDTH = 408;
+// Mobile detail sheet height as a share of the viewport. Keep in sync with --sheet-h in styles.css.
+const SHEET_RATIO = 0.56;
 
 const SLOPE_LEGEND: [string, string][] = [
   ["#ffeda0", "2–5°"],
@@ -282,8 +285,10 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   useEffect(() => {
     if (analysis !== "none") track("analysis_layer", { analysis, interaction_source:interactionSource });
   }, [analysis]);
+  // entry_point tells the region chips apart from the detail-panel shortcut.
+  const storyEntryPoint = useRef("region_chip");
   useEffect(() => {
-    if (story) { track("story_open", { story }); track("content_section_open", { section: story }); }
+    if (story) { track("story_open", { story, entry_point: storyEntryPoint.current }); track("content_section_open", { section: story }); }
   }, [story]);
   useEffect(() => {
     if (line) track("profile_draw");
@@ -402,6 +407,10 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   };
   const highlightControl=currentHighlight ? {remove:()=>removeHighlight(currentHighlight.key)} : null;
   const featPanel = !selected && !!feat;
+  // Burgundy-only content: chips follow the region config, panel shortcuts follow the data.
+  const chipStoryKinds: StoryKind[] = [...(cfg.chips.includes("tour") && tour.length > 0 ? ["tour" as const] : []), ...(cfg.chips.includes("history") && history.length > 0 ? ["history" as const] : [])];
+  const panelStoryKinds: StoryKind[] = [...(tour.length > 0 ? ["tour" as const] : []), ...(history.length > 0 ? ["history" as const] : [])];
+  const panelStoryEntry = <StoryEntry variant="panel" kinds={panelStoryKinds} onOpen={(k) => openStory(k, "detail_panel")} />;
   const selectedRhone = feat?.kind === "rh" ? rhPlaces.find(e => e.id === feat.id) : undefined;
   const selectedFrance = feat?.kind === "fr" ? franceById.get(feat.id) : undefined;
   const selectedParcel = feat?.kind === "parcel" ? cp.data?.features.find(f => f.properties.id === feat.id) : undefined;
@@ -410,7 +419,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   // the panel covers the left of the map on wide screens, the bottom on narrow ones
   const profileShown = drawing || !!line;
   const inset = {
-    ...(panelOpen ? (narrow ? { bottom: Math.round(window.innerHeight * 0.45) } : { left: PANEL_WIDTH }) : {}),
+    ...(panelOpen ? (narrow ? { bottom: Math.round(window.innerHeight * SHEET_RATIO) } : { left: PANEL_WIDTH }) : {}),
     // the profile card covers the bottom of the map
     ...(profileShown && !narrow ? { bottom: 250 } : {}),
     // the tour / history card covers the bottom centre
@@ -702,7 +711,8 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     },
     [history, highlight, fly],
   );
-  const openStory = (k: "tour" | "history") => {
+  const openStory = (k: StoryKind, entryPoint = "region_chip") => {
+    storyEntryPoint.current = entryPoint;
     setSelectedId(null);
     setFeat(null);
     setExtraName(null);
@@ -989,7 +999,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           }}
         />
         {text((narrow || !panelOpen || feat?.kind === "region") && index && (
-          <RegionNavigation narrow={narrow} name={cfg.name}>
+          <RegionNavigation narrow={narrow} name={cfg.name} lead={<StoryEntry variant="chips" kinds={chipStoryKinds} active={story} onOpen={openStory} onClose={closeStory} />}>
           <nav ref={regionChipsRef} className="region-chips" aria-label={translate("지역 바로가기")}>
             {text(switchable.length > 1 && (
               <span className="region-seg" role="radiogroup" aria-label={translate("지역")}>
@@ -1029,14 +1039,8 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
                   </optgroup>)}
                 </select>,
               ];
-              if (c === "tour")
-                return tour.length > 0 ? [
-                  <button key="tour" className={`chip story-chip${story === "tour" ? " on" : ""}`} aria-pressed={story === "tour"} onClick={() => (story === "tour" ? closeStory() : openStory("tour"))}>{translate(" 그랑 크뤼 투어 ")}</button>,
-                ] : [];
-              if (c === "history")
-                return history.length > 0 ? [
-                  <button key="history" className={`chip story-chip${story === "history" ? " on" : ""}`} aria-pressed={story === "history"} onClick={() => (story === "history" ? closeStory() : openStory("history"))}>{translate(" 역사 ")}</button>,
-                ] : [];
+              // tour and history live in the `lead` slot above, outside the scrolling strip
+              if (c === "tour" || c === "history") return [];
               return CHATEAU_CLASSES.map(([k, label]) => (
                 <button
                   key={k}
@@ -1062,6 +1066,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           onPickId={(id) => (id === selected.id ? setVillageDetail(true) : pickId(id))}
           onPickProducer={pickProducer}
           onZoom={() => fly(selected.bbox)}
+          storyEntry={panelStoryEntry}
         />
       ))}
 
@@ -1087,6 +1092,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           comparing={compareIds.includes(selected.id)}
           compareFull={compareIds.length >= MAX_COMPARE}
           onCompare={() => toggleCompare(selected.id)}
+          storyEntry={panelStoryEntry}
         />
       ))}
 
