@@ -32,7 +32,13 @@ describe('multilingual static region guides',()=>{
   expect(html).toContain(escaped(copy.intro));
   expect(html).toContain(escaped(copy.limitations));
   expect(html).toContain(`rel="canonical" href="https://winegis.com${path}"`);
-  for(const l of ['ko','en','ja'] as const) expect(html).toContain(`hreflang="${l}" href="https://winegis.com${guidePath(l,guide.slug)}"`);
+  if(guide.hold){
+   expect(html).toContain('<meta name="robots" content="noindex,follow" />');
+   expect(html).not.toContain('hreflang="');
+  }else{
+   expect(html).not.toMatch(/noindex/);
+   for(const l of ['ko','en','ja'] as const) expect(html).toContain(`hreflang="${l}" href="https://winegis.com${guidePath(l,guide.slug)}"`);
+  }
   expect(html).toContain(`href="${guideMapHref(lang,guide).replaceAll("&","&amp;")}"`);
   expect(html).toContain('href="/assets/site.css"');
   expect(html).toContain('<script src="/google-tag.js" data-ga-id="G-NME0XLZP09"></script>');
@@ -48,7 +54,7 @@ describe('multilingual static region guides',()=>{
  });
 });
 
-import {INFO_PATHS, REGION_GUIDES, findInfoPage, infoPath} from './src/pages/regionGuides';
+import {INFO_PATHS, LISTED_REGION_GUIDES, findInfoPage, infoPath} from './src/pages/regionGuides';
 import {SITEMAP_PATHS} from './seo';
 import {getLocale} from './src/locale';
 describe('crawlable guide and about pages (#1, #2, #12)',()=>{
@@ -83,13 +89,13 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
   expect(text.length).toBeGreaterThan(minLength[id]);
   if(lang!=='ko') expect(text.replaceAll('한국어','')).not.toMatch(/[가-힣]/);
   if(id==='about') expect(html).toContain('id="sources"');
-  for(const g of REGION_GUIDES) expect(html).toContain(`href="${guidePath(lang,g.slug)}"`);
+  for(const g of LISTED_REGION_GUIDES) expect(html).toContain(`href="${guidePath(lang,g.slug)}"`);
   // Rendering in another language must not leak into later renders.
   expect(getLocale()).toBe('ko');
  });
  it('links the homepage shell to the guides for crawlers',()=>{
   const html=pageHTML(shell,'/');
-  for(const g of REGION_GUIDES) expect(html).toContain(`<a href="${guidePath('en',g.slug)}">`);
+  for(const g of LISTED_REGION_GUIDES) expect(html).toContain(`<a href="${guidePath('en',g.slug)}">`);
   for(const path of ['/guide','/about','/ko/guide','/ja/guide']) expect(html).toContain(`href="${path}"`);
   expect(pageHTML(shell,'/releases')).toContain('<html lang="en"');
   expect(pageHTML(shell,'/releases')).toContain('<title>Release notes · WineGIS</title>');
@@ -107,8 +113,8 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
   expect(SITEMAP_PATHS).toContain('/contact');
   expect(SITEMAP_PATHS).toContain('/releases');
   for(const id of ['guide','about','privacy','contact','releases']) expect(SITEMAP_PATHS).not.toContain(`/en/${id}`);
-  for(const path of [...INFO_PATHS,...GUIDE_PATHS]) expect(SITEMAP_PATHS).toContain(path);
-  for(const region of ['bordeaux','champagne','rhone','sonoma','willamette-valley']) expect(SITEMAP_PATHS).toContain(`/en/regions/${region}`);
+  for(const path of INFO_PATHS) expect(SITEMAP_PATHS).toContain(path);
+  for(const region of ['bordeaux','champagne','rhone','sonoma','willamette-valley','alsace','etna','priorat']) expect(SITEMAP_PATHS).toContain(`/en/regions/${region}`);
   expect(new Set(SITEMAP_PATHS).size).toBe(SITEMAP_PATHS.length);
  });
  it('treats /guide as the English default',()=>{
@@ -126,5 +132,88 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
   expect(html).toContain('hreflang="ja" href="https://winegis.com/ja/guide"');
   expect(html).toContain('<link rel="canonical" href="https://winegis.com/guide" />');
   expect(html).not.toMatch(/noindex/);
+ });
+});
+
+import {ALL_GUIDES, SITEMAP_GUIDE_PATHS, GUIDE_LANGUAGES, REGION_GUIDES} from './src/pages/regionGuides';
+import {REGIONS} from './src/regions';
+import {QUALITY, mappedAreas, shortfalls} from './guideQuality';
+import {alternatePaths, sitemapXML} from './seo';
+describe('every map region has a guide, and thin ones are held back (#12)',()=>{
+ const shell='<html lang="ko"><head><!--seo:start--><!--seo:end--></head><body><div id="root"></div></body></html>';
+ it('covers every region the map offers',()=>{
+  const covered=new Set(REGION_GUIDES.map(g=>g.region));
+  expect(Object.keys(REGIONS).filter(id=>!covered.has(id))).toEqual([]);
+  for(const g of REGION_GUIDES) expect(Object.hasOwn(REGIONS,g.region)).toBe(true);
+ });
+ it('holds exactly the guides that miss the quality bar',()=>{
+  for(const g of REGION_GUIDES) expect({slug:g.slug,hold:g.hold??''}).toEqual({slug:g.slug,hold:shortfalls(g).join(',')});
+  expect(REGION_GUIDES.filter(g=>g.hold).map(g=>g.slug)).toEqual([]);
+ });
+ it('counts mapped areas from repository data and states what it cannot count',()=>{
+  expect(mappedAreas('alsace')).toBe(66);
+  expect(mappedAreas('loire')).toBe(32);
+  expect(mappedAreas('provence')).toBe(6);
+  expect(mappedAreas('languedoc')).toBe(4);
+  expect(mappedAreas('sud-ouest')).toBe(4);
+  expect(mappedAreas('barbaresco')).toBe(66);
+  expect(mappedAreas('etna')).toBe(18);
+  expect(mappedAreas('chianti-classico')).toBe(11);
+  expect(mappedAreas('priorat')).toBe(12);
+  expect(mappedAreas('ribera')).toBeGreaterThanOrEqual(QUALITY.minMappedAreas);
+  expect(mappedAreas('bordeaux')).toBeNull();
+ });
+ it('lists the sitemap as one URL per language for every guide without a hold',()=>{
+  const listed=ALL_GUIDES.filter(g=>!g.hold);
+  expect(SITEMAP_GUIDE_PATHS).toHaveLength(listed.length*GUIDE_LANGUAGES.length);
+  expect(SITEMAP_PATHS).toHaveLength(1+INFO_PATHS.length+listed.length*GUIDE_LANGUAGES.length);
+  for(const g of ALL_GUIDES.filter(g=>g.hold)) for(const l of GUIDE_LANGUAGES) expect(SITEMAP_PATHS).not.toContain(guidePath(l,g.slug));
+  const xml=sitemapXML();
+  expect(xml.match(/<loc>/g)).toHaveLength(SITEMAP_PATHS.length);
+ });
+ it('keeps sitemap hreflang identical to the page markup',()=>{
+  const xml=sitemapXML();
+  for(const path of SITEMAP_PATHS){
+   const html=pageHTML(shell,path);
+   const fromPage=[...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)" \/>/g)].map(m=>`${m[1]} ${m[2]}`);
+   const entry=xml.split('<url>').find(u=>u.startsWith(`<loc>https://winegis.com${path}</loc>`))!;
+   const fromSitemap=[...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)" \/>/g)].map(m=>`${m[1]} ${m[2]}`);
+   expect(fromSitemap,path).toEqual(fromPage);
+   expect(fromPage.length,path).toBeGreaterThan(0);
+   // hreflang is reciprocal: every alternate lists the same set, and the page itself is among them.
+   expect(fromPage).toContain(`${findGuide(path)?.lang??findInfoPage(path)?.lang??'en'} https://winegis.com${path}`);
+   for(const [,href] of alternatePaths(path)) expect(alternatePaths(href).map(([l,p])=>`${l} ${p}`)).toEqual(alternatePaths(path).map(([l,p])=>`${l} ${p}`));
+  }
+ });
+ it('gives the homepage self-referencing hreflang',()=>{
+  const html=pageHTML(shell,'/');
+  expect(html).toContain('hreflang="en" href="https://winegis.com/"');
+  expect(html).toContain('hreflang="x-default" href="https://winegis.com/"');
+  expect(html.match(/rel="canonical"/g)).toHaveLength(1);
+ });
+ it('keeps held pages out of every list and every listed page indexable',()=>{
+  for(const path of GUIDE_PATHS){
+   const {guide}=findGuide(path)!;
+   if(guide.hold) for(const other of SITEMAP_PATHS) expect(pageHTML(shell,other),`${other} must not link ${path}`).not.toContain(`<a href="${path}"`);
+   else expect(pageHTML(shell,path)).not.toMatch(/noindex/);
+  }
+ });
+ it('reaches every sitemap URL from the homepage by internal links',()=>{
+  const seen=new Set<string>(['/']),queue=['/'];
+  while(queue.length){
+   const html=pageHTML(shell,queue.shift()!);
+   for(const m of html.matchAll(/<a [^>]*href="(\/[^"?#]*)[^"]*"/g)){
+    const target=m[1]==='/'?'/':m[1].replace(/\/$/,'');
+    if(!seen.has(target)&&(SITEMAP_PATHS.includes(target)||GUIDE_PATHS.includes(target))){seen.add(target);queue.push(target);}
+   }
+  }
+  expect(SITEMAP_PATHS.filter(p=>!seen.has(p))).toEqual([]);
+  for(const g of ALL_GUIDES.filter(g=>g.hold)) for(const l of GUIDE_LANGUAGES) expect(seen.has(guidePath(l,g.slug))).toBe(false);
+ });
+ it('links each guide to its own region guide first',()=>{
+  const html=pageHTML(shell,'/en/regions/meursault');
+  expect(html.indexOf('href="/en/regions/burgundy"')).toBeGreaterThan(-1);
+  expect(html).toContain('href="/en/regions/gevrey-chambertin"');
+  expect(pageHTML(shell,'/en/regions/etna')).not.toContain('href="/en/regions/meursault"');
  });
 });

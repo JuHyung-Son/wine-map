@@ -21,6 +21,7 @@
     "about": "소개",
     "privacy": "개인정보처리방침",
     "contact": "오류 제보",
+    "releases": "업데이트 내역",
     "disclaimer": "학습용 참고 정보이며 법적 경계나 소유권 측량 자료가 아닙니다. 공식 정의는 원문 출처를 확인해 주세요."
   },
   "regions": {
@@ -157,6 +158,306 @@
         }
       ],
       "limitations": "WineGIS의 AVA 경계는 TTB AVA Map Explorer의 참고 경계이며, 법적 정의는 27 CFR Part 9가 우선합니다. 생산자와 밭 정보는 일부만 있으며 소유를 뜻하지 않습니다."
+    },
+    "alsace": {
+      "title": "알자스 와인 지도: 그랑 크뤼 밭과 원산지",
+      "description": "알자스 와인 지도에서 알자스·크레망 달자스 원산지, 51개 그랑 크뤼와 지리 명칭을 살펴보세요. 각 경계가 무엇을 보여 주고 무엇을 보여 주지 않는지 설명합니다.",
+      "intro": "알자스는 와인을 장소 이름으로 구분합니다. 광역 알자스 원산지와 스파클링 크레망 달자스 외에 그랑 크뤼 밭을 지도에 표시해, 라벨의 이름을 찾아 위치 속에서 읽을 수 있습니다.",
+      "sections": [
+        {
+          "title": "그랑 크뤼는 각각 독립된 원산지",
+          "text": "CIVA 목록의 알자스 그랑 크뤼 51곳은 알자스 안의 한 단계가 아니라 각각 독립된 AOC입니다. WineGIS는 이들을 광역 알자스, 크레망 달자스, 라벨에 쓰이는 13개 지리 명칭과 구분해 둡니다."
+        },
+        {
+          "title": "비슷한 이름 구분하기",
+          "text": "같은 이름이 여러 마을에 있기도 합니다. Altenberg de Bergbieten, Altenberg de Bergheim, Altenberg de Wolxheim은 서로 다른 세 곳이고, Kirchberg de Barr와 Kirchberg de Ribeauvillé도 마찬가지입니다. 두 라벨을 같은 장소로 보기 전에 전체 이름을 확인하세요."
+        },
+        {
+          "title": "와인과 생산자",
+          "text": "생산자 페이지는 생산자와 라벨의 이름을 연결합니다. 예를 들어 Domaine Weinbach는 Schlossberg, Domaine Zind-Humbrecht는 Rangen과 연결됩니다. 알자스에서는 와이너리 위치를 지도에 찍지 않으므로, 생산자 페이지는 무엇을 어떤 이름으로 만드는지 보여 줄 뿐 셀러의 위치는 알려 주지 않습니다."
+        }
+      ],
+      "limitations": "경계는 2026년 11월 9일 INAO 필지 공개본의 참고 윤곽입니다. 법적 도면, 식재 지도, 소유 경계가 아니며 법적 정의는 INAO 도면 포털을 따릅니다. 알자스의 일반 리외디는 이번 수집 범위 밖이며, 그랑 크뤼라는 이름만으로 와인의 스타일이나 품질을 알 수는 없습니다."
+    },
+    "beaujolais": {
+      "title": "보졸레 와인 지도: 10개 크뤼와 보졸레 빌라주",
+      "description": "보졸레 와인 지도에서 보졸레, 보졸레 빌라주, 10개 크뤼를 살펴보세요. 열두 이름의 관계와 경계가 무엇을 보여 주고 무엇을 보여 주지 않는지 설명합니다.",
+      "intro": "보졸레는 광역 보졸레부터 플뢰리, 모르공 같은 개별 크뤼까지 열두 개의 이름으로 짜여 있습니다. 지도에서 각 이름의 위치를 확인하면 라벨을 읽기 쉬워집니다.",
+      "sections": [
+        {
+          "title": "광역, 빌라주, 크뤼 이름",
+          "text": "Inter Beaujolais는 열두 이름을 제시합니다. Beaujolais, Beaujolais Villages와 열 개의 크뤼(Brouilly, Chénas, Chiroubles, Côte de Brouilly, Fleurie, Juliénas, Morgon, Moulin-à-Vent, Régnié, Saint-Amour)입니다. 열 개의 크뤼와 Beaujolais는 독립된 AOC이며, WineGIS는 Beaujolais Villages를 2026년 승인 규정의 지리 표기로 표시합니다."
+        },
+        {
+          "title": "비슷한 이름, 서로 다른 크뤼",
+          "text": "Brouilly와 Côte de Brouilly는 이름이 다른 두 크뤼이므로 한쪽 라벨이 다른 쪽을 뜻하지 않습니다. Château du Moulin-à-Vent가 와인에 쓰는 Champ de Cour는 리외디 이름이며 확정된 프르미에 크뤼가 아닙니다. 재배자들이 제안한 프르미에 크뤼 후보는 등급으로 표시하지 않습니다."
+        },
+        {
+          "title": "생산자와 와인",
+          "text": "지도는 보졸레 생산자를 나열하고 와인을 라벨의 이름과 연결합니다. 예를 들어 Château Thivin의 Côte de Brouilly가 그렇습니다. 대부분의 생산자는 와이너리 위치 없이 목록으로 제공되므로, 생산자 페이지에서 어떤 크뤼의 와인을 만드는지 확인하세요."
+        }
+      ],
+      "limitations": "경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 원산지 명칭이 아닌 코뮌 이름은 표시하지 않으며, 크뤼 이름만으로 와인의 스타일이나 품질을 알 수는 없습니다."
+    },
+    "loire-valley": {
+      "title": "루아르 와인 지도: 상세르, 시농, 부브레, 뮈스카데 등",
+      "description": "루아르 와인 지도에서 상세르, 푸이 퓌메부터 시농, 부브레, 소뮈르, 뮈스카데까지 37개 이름을 살펴보고 어느 이름에 경계가 있는지 확인하세요.",
+      "intro": "루아르는 하나의 원산지가 아니라 여러 원산지가 이어진 긴 강 유역입니다. 지도는 상트르 루아르, 투렌, 앙주–소뮈르, 낭테에서 고른 이름을 다루므로, 와인을 비교하기 전에 이름의 위치를 확인할 수 있습니다.",
+      "sections": [
+        {
+          "title": "강을 따라 나뉜 네 구간",
+          "text": "상트르 루아르에는 Sancerre, Pouilly-Fumé, Menetou-Salon, Quincy, Reuilly가 있습니다. 투렌에는 Chinon, Bourgueil, Vouvray, Montlouis-sur-Loire가, 앙주–소뮈르에는 Savennières, Coteaux du Layon, Quarts de Chaume, Bonnezeaux, Saumur-Champigny가 있고, 낭테에는 Muscadet과 그 하위 구역이 있습니다."
+        },
+        {
+          "title": "비슷한 이름, 다른 장소",
+          "text": "Pouilly-Fumé와 Pouilly-sur-Loire는 상트르 루아르의 독립된 원산지이며, 마코네의 Pouilly-Fuissé와는 연결되지 않습니다. Saumur, Saumur-Champigny, Coteaux de Saumur는 서로 다른 이름이고, Muscadet, Muscadet Sèvre et Maine, Muscadet Coteaux de la Loire도 마찬가지입니다."
+        },
+        {
+          "title": "경계가 없는 이름",
+          "text": "지도에 쓰인 자료에 공개 경계가 없는 공식 명칭이 다섯 개 있습니다. Saumur Puy-Notre-Dame와 Muscadet Sèvre et Maine의 코뮌 명칭 네 개(Château-Thébaud, Goulaine, Monnières–Saint-Fiacre, Mouzillon–Tillières)입니다. 검색은 되지만 지도에 그리지 않으며, 코뮌 지도를 보고 윤곽을 짐작해 그리지도 않습니다. Muscadet의 코뮌 명칭 중에는 Clisson, Gorges, Le Pallet만 그려져 있습니다."
+        }
+      ],
+      "limitations": "루아르 전체가 아니라 일부를 고른 것이며 다른 원산지는 포함되지 않습니다. 경계는 2026년 11월 9일 공개본의 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. Saumur 윤곽에는 InterLoire가 설명하는 더 넓은 스파클링 와인 구역이 포함되지 않습니다."
+    },
+    "jura": {
+      "title": "쥐라 와인 지도: 아르부아, 샤토 샬롱, 레투알, 코트 뒤 쥐라",
+      "description": "쥐라 와인 지도에서 Arbois, Château-Chalon, L’Étoile, Côtes du Jura, Crémant du Jura, Macvin du Jura, Pupillin을 살펴보고 이름들의 관계를 확인하세요.",
+      "intro": "쥐라는 프랑스 동부의 작은 와인 산지로, 라벨에 장소 이름과 제품 분류가 함께 쓰입니다. 지도는 둘을 구분해, 어떤 이름이 장소이고 어떤 이름이 와인의 종류인지 보여 줍니다.",
+      "sections": [
+        {
+          "title": "장소 이름과 제품 분류",
+          "text": "Arbois, Château-Chalon, L’Étoile, Côtes du Jura는 장소에 기반한 원산지입니다. Crémant du Jura와 Macvin du Jura는 제품 분류이고, Pupillin은 Arbois 안의 지리 명칭입니다. WineGIS는 일곱 개를 모두 별도 항목으로 둡니다."
+        },
+        {
+          "title": "Vin Jaune은 스타일이지 장소가 아닙니다",
+          "text": "Vin Jaune는 와인 스타일이므로 지도에 윤곽이 없습니다. Côtes du Jura, Crémant du Jura, Macvin du Jura는 비슷한 코뮌을 포함하지만 공개된 기록이 서로 달라, WineGIS는 광역 이름 세 개를 하나의 도형으로 합치지 않고 별도 항목으로 둡니다."
+        },
+        {
+          "title": "생산자와 와인",
+          "text": "생산자 페이지는 Domaine Berthet-Bondet(Château-Chalon), Domaine Rolet(Arbois) 같은 도멘을 라벨의 이름과 연결합니다. 쥐라에서는 와이너리 위치를 지도에 찍지 않으므로, 각 이름으로 무엇을 만드는지는 생산자 페이지에서 확인하세요."
+        }
+      ],
+      "limitations": "경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 증류주인 Marc du Jura는 포함하지 않습니다. 이름만으로 와인의 맛이나 품질을 알 수는 없습니다."
+    },
+    "languedoc": {
+      "title": "랑그도크 와인 지도: 랑그도크, 픽 생루, 테라스 뒤 라르자크, 몽페루",
+      "description": "랑그도크 와인 지도의 첫 안내입니다. 공개 경계가 있는 네 개 원산지와, 새 Montpeyroux 원산지가 이전 라벨과 어떻게 다른지 설명합니다.",
+      "intro": "랑그도크는 프랑스 남부의 넓은 지역입니다. WineGIS는 현재 그중 네 개 이름만 지도에 표시하므로, 이 안내는 산지 전체 지도가 아니라 출발점입니다.",
+      "sections": [
+        {
+          "title": "지도에 있는 네 개 이름",
+          "text": "지도는 INAO 필지 공개본에서 Languedoc, Pic Saint-Loup, Terrasses du Larzac, Montpeyroux를 그립니다. 광역 Languedoc 윤곽은 정확히 Languedoc로 표기된 기록만 사용하며, 같은 식별자를 공유하는 화이트, 레드·로제 기록을 별도 구역으로 그리지 않습니다."
+        },
+        {
+          "title": "Montpeyroux의 지위 변화",
+          "text": "프랑스는 2026년 8월 11일 Montpeyroux를 독자적인 원산지로 승인했고, 8월 16일부터 경과적 국내 보호가 적용됩니다. 생산자 조합은 독립 명칭의 첫 빈티지가 2026년이고 출시는 2027년 10월로 예정되어 있다고 설명합니다. 이전에 Languedoc Montpeyroux로 표기된 병은 새 원산지에 소급 연결하지 않으며, EU 등록 완료는 이번 조사에서 확인하지 못했습니다."
+        },
+        {
+          "title": "한 생산자, 여러 이름",
+          "text": "같은 생산자의 와인도 이름이 다를 수 있습니다. Mas Cal Demoura의 Les Combariolles는 Terrasses du Larzac으로, 화이트 Paroles de Pierres는 Saint-Guilhem-le-Désert로 표기됩니다. 생산자 주소가 이름을 정한다고 가정하지 말고 각 라벨의 이름을 확인하세요."
+        }
+      ],
+      "limitations": "랑그도크의 이름 중 네 개만 지도에 있으므로 산지 대부분은 다루지 않습니다. 경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 생산자는 와이너리 위치 없이 목록으로 제공됩니다."
+    },
+    "roussillon": {
+      "title": "루시용 와인 지도: 콜리우르, 바뉠스, 모리, 코트 뒤 루시용",
+      "description": "루시용 와인 지도에서 Collioure, Banyuls, Banyuls Grand Cru, Maury를 포함한 여섯 개 원산지를 살펴보고, 윤곽을 공유하는 이름들이 어떻게 다른지 확인하세요.",
+      "intro": "루시용은 프랑스 최남단의 와인 산지입니다. 광역 Côtes du Roussillon부터 Collioure, Banyuls 같은 작은 원산지까지 라벨의 이름이 다양하며, 지도는 이를 구분하는 데 도움이 됩니다.",
+      "sections": [
+        {
+          "title": "여섯 개 원산지",
+          "text": "지도는 Côtes du Roussillon, Côtes du Roussillon Villages, Collioure, Banyuls, Banyuls Grand Cru, Maury를 다룹니다. 두 Côtes du Roussillon 원산지 안의 지리 명칭과 Rivesaltes 같은 원산지는 이번 수집 범위 밖입니다."
+        },
+        {
+          "title": "같은 윤곽, 다른 원산지",
+          "text": "Collioure, Banyuls, Banyuls Grand Cru는 세 개의 별도 원산지이지만, 2026년 11월 공개본에서는 네 개 코뮌의 윤곽이 같습니다. WineGIS는 이를 세 구역으로 나누어 색을 칠하지 않으며, Banyuls Grand Cru를 지도에서 밭 등급으로 표시하지 않습니다."
+        },
+        {
+          "title": "드라이 와인과 주정 강화 와인",
+          "text": "Domaine de la Rectorie의 Collioure 레드는 주정 강화하지 않지만 같은 곳의 Banyuls는 주정 강화 와인입니다. Maury는 드라이 Maury Sec과 주정 강화 Maury Doux를 하나의 이름과 경계로 아우르므로, 지도는 윤곽을 한 번만 그리고 각 와인 스타일을 그 윤곽에 연결합니다."
+        }
+      ],
+      "limitations": "경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 생산자는 와이너리 위치 없이 목록으로 제공됩니다. 이름만으로 와인의 스타일이나 품질을 알 수는 없습니다."
+    },
+    "provence": {
+      "title": "프로방스 와인 지도: 코트 드 프로방스, 방돌, 코토 덱스, 코토 바루아",
+      "description": "프로방스 와인 지도에서 다섯 개 원산지와 다섯 개 지리 명칭을 살펴보고, 어느 이름에 지도 윤곽이 있고 어느 이름이 이름뿐인지 확인하세요.",
+      "intro": "프로방스의 라벨은 광역 Côtes de Provence부터 작은 Bandol, Cassis까지 다양합니다. 지도는 공개 윤곽이 있는 이름과 검색만 되는 이름을 구분해, 빈 곳을 경계로 오해하지 않게 합니다.",
+      "sections": [
+        {
+          "title": "다섯 개 원산지와 다섯 개 지리 명칭",
+          "text": "지도에는 Côtes de Provence, Coteaux d’Aix-en-Provence, Coteaux Varois en Provence, Bandol, Cassis와 Côtes de Provence의 지리 명칭 다섯 개(Cru Sainte-Victoire, La Londe, Fréjus, Pierrefeu, Notre-Dame des Anges)가 있습니다."
+        },
+        {
+          "title": "윤곽이 없는 이름",
+          "text": "Cassis와 다섯 개 지리 명칭 중 세 개(Fréjus, Pierrefeu, Notre-Dame des Anges)는 공식 명칭이지만 필지 공개본에 경계가 없습니다. 검색은 되지만 지도에 그리지 않으며, 코뮌 지도나 별도의 INAO 도면으로 대신하지 않습니다."
+        },
+        {
+          "title": "Cru Sainte-Victoire 읽기",
+          "text": "Cru Sainte-Victoire는 2026년 4월 승인 규정의 이름이며, 이전 자료에서는 Sainte-Victoire로 불렸습니다. Côtes de Provence 안의 지리 명칭이지 별도의 원산지나 밭 등급이 아닙니다."
+        }
+      ],
+      "limitations": "경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 법적 도면은 INAO 도면 포털에서 확인하세요. 생산자는 와이너리 위치 없이 목록으로 제공됩니다. 이름만으로 와인의 스타일이나 품질을 알 수는 없습니다."
+    },
+    "southwest-france": {
+      "title": "프랑스 남서부 와인 지도: 카오르, 마디랑, 파슈렝 뒤 빅빌, 쥐랑송",
+      "description": "프랑스 남서부 와인 지도의 첫 안내입니다. Cahors, Madiran, Pacherenc du Vic-Bilh, Jurançon을 살펴보고 같은 코뮌을 공유하는 이름을 읽는 법을 설명합니다.",
+      "intro": "프랑스 남서부는 하나의 산지가 아니라 서로 떨어진 여러 와인 지역의 모음입니다. WineGIS는 현재 그중 네 개 원산지만 지도에 표시하므로, 이 안내는 산지 전체 지도가 아니라 출발점입니다.",
+      "sections": [
+        {
+          "title": "지도에 있는 네 개 원산지",
+          "text": "지도는 INAO 필지 공개본에서 Cahors, Madiran, Pacherenc du Vic-Bilh, Jurançon을 그립니다. 남서부의 다른 원산지는 아직 포함되지 않았습니다."
+        },
+        {
+          "title": "Madiran과 Pacherenc du Vic-Bilh",
+          "text": "두 원산지는 공개 코드로 같은 36개 코뮌을 포함하지만 별개의 원산지입니다. 공개된 윤곽은 대부분의 코뮌에서 일치하지만 전부는 아니어서 WineGIS는 둘을 합치지 않습니다. Château Montus가 그 구분을 보여 줍니다. 레드는 Madiran, 드라이 화이트는 Pacherenc du Vic-Bilh입니다."
+        },
+        {
+          "title": "같은 생산자, 다른 원산지",
+          "text": "Château du Cèdre의 Le Cèdre 레드는 Cahors이며 Malbec으로 만들고, 이름이 같은 화이트에는 Cahors 원산지를 붙이지 않습니다. Domaine Cauhapé에서는 드라이 와인과 달콤한 모엘뢰가 모두 Jurançon입니다. 각 라벨의 원산지를 확인하세요."
+        }
+      ],
+      "limitations": "프랑스 남서부의 원산지 중 네 개만 지도에 있으므로 산지 대부분은 다루지 않습니다. 경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 생산자는 와이너리 위치 없이 목록으로 제공됩니다."
+    },
+    "savoie": {
+      "title": "사부아 와인 지도: 뱅 드 사부아, 루세트 드 사부아, 세셀",
+      "description": "사부아 와인 지도에서 Vin de Savoie, Roussette de Savoie, Seyssel과 Chignin-Bergeron, Apremont, Marestel 같은 여섯 개 지리 명칭을 살펴보세요.",
+      "intro": "사부아의 라벨에는 세 개의 원산지와 더 작은 지리 명칭이 함께 쓰입니다. 같은 이름이 서로 다른 원산지 안에 있을 수 있으므로, 지도는 어느 이름이 어느 원산지에 속하는지 보여 줍니다.",
+      "sections": [
+        {
+          "title": "세 개 원산지, 여섯 개 지리 명칭",
+          "text": "지도는 Vin de Savoie, Roussette de Savoie, Seyssel을 다룹니다. Vin de Savoie 안에는 Apremont와 Chignin-Bergeron이, Roussette de Savoie 안에는 Frangy, Marestel, Monterminod, Monthoux가 표시됩니다."
+        },
+        {
+          "title": "Roussette는 Vin de Savoie 전체가 아닙니다",
+          "text": "Roussette de Savoie는 자체 구역에서만 만들 수 있습니다. WineGIS는 이 자격을 모든 Vin de Savoie 구역으로 넓히지 않으므로, Vin de Savoie 윤곽이 있다고 해서 그곳에서 Roussette를 생산할 수 있다는 뜻은 아닙니다."
+        },
+        {
+          "title": "생산자와 와인",
+          "text": "생산자 페이지는 André et Michel Quénard의 Chignin-Bergeron과, Altesse로 만든 비발포 화이트 Maison Mollex의 Seyssel La Tacconnière를 라벨의 이름과 연결합니다. 사부아에서는 와이너리 위치를 지도에 찍지 않습니다."
+        }
+      ],
+      "limitations": "Vin de Savoie의 다른 지리 명칭, Bugey, 생산자 전체 목록은 포함하지 않습니다. 경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다."
+    },
+    "corsica": {
+      "title": "코르시카 와인 지도: 파트리모니오, 아작시오, 뱅 드 코르스, 카프 코르스",
+      "description": "코르시카 와인 지도에서 Vin de Corse, Patrimonio, Ajaccio, Muscat du Cap Corse와 다섯 개 지역 지리 명칭을 살펴보고, 섬의 아홉 단위가 어떻게 세어지는지 확인하세요.",
+      "intro": "코르시카의 라벨에는 네 개의 원산지와 Vin de Corse 안의 다섯 개 지역 이름이 함께 쓰입니다. 지도는 이들의 관계를 보여 주므로 Corse Sartène나 Patrimonio 같은 라벨의 위치를 찾을 수 있습니다.",
+      "sections": [
+        {
+          "title": "네 개 원산지",
+          "text": "지도는 Vin de Corse(Corse로도 표기), Patrimonio, Ajaccio, Muscat du Cap Corse를 다룹니다."
+        },
+        {
+          "title": "Vin de Corse 안의 다섯 이름",
+          "text": "Calvi, Coteaux du Cap Corse, Figari, Porto-Vecchio, Sartène는 WineGIS에서 독립된 AOC가 아니라 Vin de Corse의 보완 지리 명칭으로 분류합니다. 섬의 생산자 협회는 아홉 개의 AOP를 소개하는데, WineGIS는 이를 지도상 아홉 개 단위, 즉 네 개 원산지와 다섯 개 명칭으로 해석합니다."
+        },
+        {
+          "title": "생산자와 와인",
+          "text": "생산자 페이지는 Domaine Orenga de Gaffory의 Patrimonio 레드와 Clos d’Alzeto의 Ajaccio를 라벨의 원산지와 연결합니다. 코르시카에서는 와이너리 위치를 지도에 찍지 않습니다."
+        }
+      ],
+      "limitations": "경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 이름만으로 와인의 스타일이나 품질을 알 수는 없습니다."
+    },
+    "barbaresco": {
+      "title": "바르바레스코 와인 지도: DOCG 구역, 코뮌과 MGA",
+      "description": "바르바레스코 DOCG를 지도에서 살펴보세요. 66개 MGA 지리 명칭, Barbaresco·Neive·Treiso 코뮌, 생산자 위치를 확인할 수 있습니다.",
+      "intro": "바르바레스코는 피에몬테 랑게의 DOCG로, 이웃한 바롤로와는 별개입니다. 지도는 생산구역, 그 안의 MGA 명칭과 생산자를 보여 주므로 라벨의 위치를 찾을 수 있습니다.",
+      "sections": [
+        {
+          "title": "생산구역과 코뮌",
+          "text": "생산구역은 Regione Piemonte 자료로 그렸습니다. Barbaresco, Neive, Treiso 코뮌은 전부 생산구역 안에 있으며, 행정 윤곽을 참고로 표시합니다. 일부만 구역에 걸친 곳은 윤곽을 그리지 않으므로, 코뮌 윤곽은 DOCG 경계가 아닙니다."
+        },
+        {
+          "title": "MGA란",
+          "text": "MGA는 Menzione Geografica Aggiuntiva, 곧 추가 지리 명칭의 약자입니다. 지도에는 Asili, Montestefano부터 Pora, Rio Sordo까지 66개 MGA 명칭이 협회의 참고 자료 경계와 함께 있습니다. MGA는 품질 등급이 아니라 장소의 이름이며, 한 MGA를 여러 생산자가 나눠 가질 수 있습니다."
+        },
+        {
+          "title": "Riserva와 생산자",
+          "text": "Riserva는 숙성 요건을 충족한 와인의 표기이며 MGA와 함께 쓸 수 있습니다. 별도의 밭 등급이 아닙니다. 생산자 마커는 와이너리 주소를 보여 줄 뿐, 와인에 쓰인 모든 밭을 뜻하지 않습니다."
+        }
+      ],
+      "limitations": "일반 포도밭 구역과 개별 Vigna 필지는 표시하지 않습니다. 윤곽은 참고 자료이며 법적 도면이나 소유 지도가 아니고, MGA 목록은 일부만 수록된 상태입니다. 확보하지 못한 도형을 임의의 윤곽으로 채우지 않습니다."
+    },
+    "chianti-classico": {
+      "title": "키안티 클라시코 와인 지도: DOCG 구역과 11개 UGA",
+      "description": "키안티 클라시코를 지도에서 살펴보세요. DOCG 구역, 11개 UGA 지리 구분, Riserva와 Gran Selezione, 지도가 보여 주는 것과 보여 주지 않는 것을 설명합니다.",
+      "intro": "키안티 클라시코는 토스카나의 DOCG로 Chianti와는 별개입니다. 지도는 생산구역과 열한 개의 추가 지리 구역인 UGA를 그려, 라벨의 이름을 찾을 수 있게 합니다.",
+      "sections": [
+        {
+          "title": "열한 개의 UGA",
+          "text": "UGA는 Castellina, Castelnuovo Berardenga, Gaiole, Greve, Lamole, Montefioralle, Panzano, Radda, San Casciano, San Donato in Poggio, Vagliagli입니다. 확인한 규정에서 라벨 표기는 Gran Selezione에 적용되고 일부 이름에는 경과 규정이 있으므로, 와인마다 확인하세요."
+        },
+        {
+          "title": "Riserva와 Gran Selezione",
+          "text": "Riserva와 Gran Selezione는 생산·숙성 요건을 구분합니다. UGA는 그 위의 단계가 아니며, UGA 이름이 한 구역을 다른 구역보다 높게 평가하지도 않습니다."
+        },
+        {
+          "title": "Chianti와 Chianti Classico",
+          "text": "Chianti Classico는 자체 구역을 가진 별도의 원산지이며 Chianti의 하위 유형이 아닙니다. 라벨에 Chianti만 쓰여 있다면 이 구역을 뜻하지 않습니다."
+        }
+      ],
+      "limitations": "구역은 Regione Toscana 자료에서 가져왔습니다. UGA 윤곽 중 다섯 개는 GIS 경계이고 여섯 개는 협회의 도식 지도를 옮긴 추정이므로 대략적인 위치로 보세요. 윤곽은 포도밭 등록이나 소유 경계가 아닙니다."
+    },
+    "etna": {
+      "title": "에트나 와인 지도: DOC와 콘트라다",
+      "description": "에트나 DOC를 지도에서 살펴보세요. 근사한 DOC 윤곽, 지도에 있는 콘트라다, Rosso Riserva와 Bianco Superiore, 참고 자료의 한계를 설명합니다.",
+      "intro": "에트나 DOC는 시칠리아 에트나 화산 사면의 포도밭을 아우릅니다. 지도는 DOC의 개요 윤곽과, 라벨에 쓰이는 추가 지리 명칭인 콘트라다를 보여 줍니다.",
+      "sections": [
+        {
+          "title": "콘트라다",
+          "text": "DOC 규정은 추가 지리 명칭인 콘트라다 133곳을 열거합니다. WineGIS에는 그중 Castiglione di Sicilia와 Randazzo의 18곳(Guardiola, Rampante, Feudo di Mezzo 등)의 참고 윤곽이 있습니다. 나머지 115곳은 검색은 되지만 지도에 그리지 않습니다. 콘트라다를 사면, 마을, 단일 밭으로 취급하지 않습니다."
+        },
+        {
+          "title": "Rosso Riserva와 Bianco Superiore",
+          "text": "Riserva는 Etna Rosso에, Superiore는 Etna Bianco에 적용됩니다. Bianco Superiore는 Milo의 지정 생산 구역과도 연결되므로 숙성 표기만으로 설명하지 않습니다."
+        },
+        {
+          "title": "근사한 윤곽",
+          "text": "DOC 윤곽은 협회 개요 지도를 지리 보정한 것입니다. 독립된 대조점과는 약 289~621m 차이가 났으며, 이 값이 오차의 상한은 아닙니다. 방향을 잡는 데 쓰고, 어떤 필지가 DOC 안에 있는지 판단하는 데는 쓰지 마세요."
+        }
+      ],
+      "limitations": "콘트라다 윤곽은 제3자 지도를 바탕으로 재구성한 것으로 법적 경계, 품질 등급, 소유 경계가 아닙니다. 상세 확대에서는 DOC 윤곽을 숨깁니다. 확보하지 못한 도형을 임의의 윤곽으로 채우지 않습니다."
+    },
+    "priorat": {
+      "title": "프리오랏 와인 지도: 마을, 파라헤와 5단계 분류",
+      "description": "프리오랏 DOQ를 지도에서 살펴보세요. 12개 와인 마을, 469개 파라헤, 5단계 분류와 생산자 위치를 확인할 수 있습니다.",
+      "intro": "프리오랏은 스페인 카탈루냐의 DOQ입니다. 이름은 DOQ 전체에서 와인 마을, 파라헤라 불리는 이름 있는 지역, 분류된 포도밭으로 이어지며, 지도는 이 단계들을 구분해 보여 줍니다.",
+      "sections": [
+        {
+          "title": "이름의 다섯 단계",
+          "text": "DOQ의 명칭 체계는 DOQ Priorat에서 Vi de Vila(마을 와인), Vi de Paratge(이름 있는 지역의 와인), Vinya Classificada, Gran Vinya Classificada로 이어집니다. 지도에는 12개 와인 마을(Bellmunt, Escaladei, Gratallops, La Morera, Lloar, Masos de Falset, Poboleda, Porrera, Solanes Molar, Torroja, Vilella Alta, Vilella Baixa)이 표시되며, 확대하면 469개 파라헤를 볼 수 있습니다."
+        },
+        {
+          "title": "분류된 포도밭",
+          "text": "상위 분류 포도밭은 2022년 6월 1일자 DOQ 명부에서 가져왔습니다. 예를 들어 L’Ermita(Gran Vinya Classificada), Clos Mogador(Vinya Classificada)가 있습니다. 지도는 이들을 와인과 연결하지만 특정 빈티지가 그 분류를 달고 있다고는 할 수 없으며, 명부는 현재 목록이 아니라 한 시점의 기록입니다."
+        },
+        {
+          "title": "색은 등급이 아닙니다",
+          "text": "마을 색은 마을을 구분하기 위한 것이며 품질 등급이 아닙니다. 크게 확대하면 등록된 포도밭 필지가 표시되는데, 필지의 이름 필드는 밭 이름이 아니라 등록 코드입니다."
+        }
+      ],
+      "limitations": "DOQ 외곽 경계는 공식 자료가 래스터 이미지만 제공하므로, 마을의 합집합으로 대체하지 않습니다. 마을과 파라헤 구역은 밭 이름이나 소유 경계가 아니며, 도형이 유효하지 않은 원본 20개는 면 대신 점선으로 표시합니다."
+    },
+    "ribera-del-duero": {
+      "title": "리베라 델 두에로 와인 지도: DO 경계, 4개 주와 숙성 표기",
+      "description": "리베라 델 두에로를 지도에서 살펴보세요. DO 경계, 네 개 주에 걸친 118개 공식 지리 단위, 숙성 구분과 생산자 위치를 확인할 수 있습니다.",
+      "intro": "리베라 델 두에로는 스페인 북부 두에로 계곡의 DO로, 부르고스, 소리아, 바야돌리드, 세고비아의 일부에 걸쳐 있습니다. 지도는 DO 윤곽, 행정 참고선, 생산자 위치를 보여 줍니다.",
+      "sections": [
+        {
+          "title": "네 개 주, 118개 단위",
+          "text": "DO 규정은 118개 지리 단위를 열거합니다. 부르고스 64곳, 소리아 25곳, 바야돌리드 24곳, 세고비아 5곳입니다. WineGIS는 DO 윤곽과 행정 참고선을 보여 주지만, 118개 단위의 개별 윤곽은 그리지 않습니다."
+        },
+        {
+          "title": "숙성 표기",
+          "text": "Crianza, Reserva, Gran Reserva는 숙성 구분입니다. 레드 와인의 최소 총 숙성 기간은 각각 24개월, 36개월, 60개월이며 오크 숙성은 최소 12개월, 12개월, 24개월입니다. 화이트와 로제는 최소 18개월, 24개월, 48개월이고 오크 숙성은 최소 6개월입니다. 와인이 어떻게 숙성됐는지를 뜻할 뿐 밭의 품질을 뜻하지 않습니다."
+        },
+        {
+          "title": "생산자와 필지",
+          "text": "생산자 주소는 DO 공식 디렉터리에서 가져와 마커로 표시하며 GPS로 확인한 것은 아닙니다. 줌 13부터는 SIGPAC 2025 포도밭 필지를 참고로 표시하지만, 이 필지는 DO 인증이나 소유 경계가 아닙니다."
+        }
+      ],
+      "limitations": "DO 윤곽은 2020년 ITACyL 참고 경계입니다. 행정선은 행정 참고용이며 DO의 하위 구분이 아닙니다. 좌표가 윤곽 밖에 있는 생산자의 마커는 보류했으며, 이는 오류라는 판정이 아닙니다. 이름 있는 밭과 소유 관계는 일부만 확인되었습니다."
     }
   }
 }

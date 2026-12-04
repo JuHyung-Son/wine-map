@@ -9,6 +9,7 @@ export const REGION_GUIDES = [
   ]},
   {slug:'barolo', label:'바롤로 와인 지도', region:'barolo', sources:[
     {name:'Consorzio · Barolo DOCG', url:'https://www.langhevini.it/en/le-denominazioni-tutelate-dal-consorzio/barolo-docg/'},
+    {name:'Regione Piemonte · DOC/DOCG production zones', url:'https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67'},
   ]},
   {slug:'napa-valley', reviewed:'2026-10-28', label:'나파 밸리 와인 지도', region:'napa', sources:[
     {name:'Opus One · Official address', url:'https://www.opusonewinery.com/contact/'},
@@ -38,11 +39,102 @@ export const REGION_GUIDES = [
     {name:'TTB · AVA Map Explorer', url:'https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer'},
     {name:'eCFR · 27 CFR 9.90 Willamette Valley', url:'https://www.ecfr.gov/current/title-27/section-9.90'},
   ]},
+  {slug:'alsace', reviewed:'2026-12-04', label:'알자스 와인 지도', region:'alsace', sources:[
+    {name:"CIVA · Grands Crus d’Alsace", url:"https://www.vinsalsace.com/fr/grands-crus/"},
+    {name:"CIVA · AOC Alsace", url:"https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"},
+    {name:"INAO · Vineyard parcel boundaries", url:"https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"},
+  ]},
+  {slug:'beaujolais', reviewed:'2026-12-04', label:'보졸레 와인 지도', region:'beaujolais', sources:[
+    {name:"Inter Beaujolais · The 12 appellations", url:"https://www.beaujolais.com/decouvrir/nos-12-appellations/"},
+    {name:"Beaujolais · 2026 approved specification (Journal officiel)", url:"https://info.agriculture.gouv.fr/boagri/document_administratif-587d5ea5-ef21-44d1-ad87-80a5851ec807/telechargement"},
+    {name:"INAO · Vineyard parcel boundaries", url:"https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"},
+  ]},
+  {slug:'loire-valley', reviewed:'2026-12-04', label:'루아르 와인 지도', region:'loire', sources:[
+    {name:"BIVC · Centre-Loire wines", url:"https://www.vins-centre-loire.com/fr/qui-sommes-nous/"},
+    {name:"InterLoire · Loire wine appellations guide", url:"https://www.vinsdeloire.fr/sites/interloire/files/2025-11/guide-appellations-2024-bd_compressed.pdf"},
+    {name:"INAO · Vineyard parcel boundaries", url:"https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"},
+  ]},
+  {slug:'jura', reviewed:'2026-12-04', label:'쥐라 와인 지도', region:'jura', sources:[
+    {name:"CIVJ · Jura appellations map", url:"https://www.jura-vins.com/medias/nos-vins/1-appellations/1-carte-appellations/VDJ-Carte-aoc.pdf"},
+    {name:"Château-Chalon · 2026 approved specification (Journal officiel)", url:"https://info.agriculture.gouv.fr/boagri/document_administratif-80d3d5a7-3798-4166-b191-9373c5690bbb/telechargement"},
+    {name:"INAO · Vineyard parcel boundaries", url:"https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"},
+  ]},
+  {slug:'languedoc', reviewed:'2026-12-04', label:'랑그도크 와인 지도', region:'languedoc', sources:[
+    {name:"CIVL · Languedoc wines", url:"https://languedoc-wines.com/"},
+    {name:"Languedoc · approved specification (Journal officiel)", url:"https://info.agriculture.gouv.fr/boagri/document_administratif-ec0fa131-4766-401d-9f09-aa0f942d6504"},
+    {name:"Légifrance · Montpeyroux approval, August 2026", url:"https://www.legifrance.gouv.fr/loda/id/JORFTEXT000054683406"},
+    {name:"INAO · Vineyard parcel boundaries", url:"https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"},
+  ]},
+  {slug:'roussillon', reviewed:'2026-12-04', label:'루시용 와인 지도', region:'roussillon', sources:[
+    {name:"CIVR · Roussillon AOC and IGP", url:"https://www.roussillon.wine/vins-et-terroirs/nos-aoc-et-igp/"},
+    {name:"INAO · Maury", url:"https://www.inao.gouv.fr/en/node/2589"},
+    {name:"INAO · Vineyard parcel boundaries", url:"https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"},
+  ]},
+  {slug:'provence', reviewed:'2026-12-04', label:'프로방스 와인 지도', region:'provence', sources:[
+    {name:"CIVP · Provence appellations map", url:"https://www.vinsdeprovence.com/les-appellations/carte-des-appellations"},
+    {name:"Côtes de Provence · approved specification (Journal officiel)", url:"https://info.agriculture.gouv.fr/boagri/document_administratif-87705d16-5cc6-4a06-b9a6-0d72813a3371/telechargement"},
+    {name:"Légifrance · Bandol, 2026 approval", url:"https://www.legifrance.gouv.fr/loda/id/JORFTEXT000054683427"},
+    {name:"INAO · Vineyard parcel boundaries", url:"https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"},
+  ]},
+  {slug:'southwest-france', reviewed:'2026-12-04', label:'프랑스 남서부 와인 지도', region:'sud-ouest', sources:[
+    {name:"IVSO · South West wine regions map", url:"https://www.vignobles-sudouest.fr/carte-interactive/"},
+    {name:"INAO · Pacherenc du Vic-Bilh", url:"https://www.inao.gouv.fr/node/9138"},
+    {name:"INAO · Vineyard parcel boundaries", url:"https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"},
+  ]},
+  {slug:'savoie', reviewed:'2026-12-04', label:'사부아 와인 지도', region:'savoie', sources:[
+    {name:"CIVS · Savoie geographical designations", url:"https://vindesavoie.fr/en/geographical-designations"},
+    {name:"INAO · Roussette de Savoie Monthoux", url:"https://www.inao.gouv.fr/produit/roussette-de-savoie-monthoux-16757"},
+    {name:"INAO · Vineyard parcel boundaries", url:"https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"},
+  ]},
+  {slug:'corsica', reviewed:'2026-12-04', label:'코르시카 와인 지도', region:'corse', sources:[
+    {name:"CIV Corse · AOP, IGP and VSIG", url:"https://www.vinsdecorse.com/en/naturally-singular/aop-igp-and-vsig"},
+    {name:"INAO · Vin de Corse specification", url:"https://inao.gouv.fr/produit/vin-de-corse-ou-corse-figari-blanc-16064"},
+    {name:"INAO · Vineyard parcel boundaries", url:"https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"},
+  ]},
+  {slug:'barbaresco', reviewed:'2026-12-04', label:'바르바레스코 와인 지도', region:'barbaresco', sources:[
+    {name:"Consorzio · Barbaresco DOCG", url:"https://www.langhevini.it/wp-content/uploads/2019/05/DOCG-Barbaresco-.pdf"},
+    {name:"Regione Piemonte · DOC/DOCG production zones", url:"https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67"},
+  ]},
+  {slug:'chianti-classico', reviewed:'2026-12-04', label:'키안티 클라시코 와인 지도', region:'chianti-classico', sources:[
+    {name:"MASAF · Chianti Classico", url:"https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/20089"},
+    {name:"Consorzio Vino Chianti Classico · UGA", url:"https://www.chianticlassico.com/territorio/uga/"},
+    {name:"Regione Toscana · Wine production zones", url:"https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip"},
+  ]},
+  {slug:'etna', reviewed:'2026-12-04', label:'에트나 와인 지도', region:'etna', sources:[
+    {name:"Consorzio · Etna DOC specification (28 Feb 2023)", url:"https://thewinesofetna.com/wp-content/uploads/2023/03/DOC_ETNA___Disciplinare_28_02_23.pdf"},
+    {name:"Consorzio Etna DOC · overview map", url:"https://wineinsicilycom.cdn-immedia.net/wp-content/uploads/2022/02/EXE_MAPPA_DOC_ETNA_IT.pdf"},
+  ]},
+  {slug:'priorat', reviewed:'2026-12-04', label:'프리오랏 와인 지도', region:'priorat', sources:[
+    {name:"DOQ Priorat · The names of the land", url:"https://www.doqpriorat.org/els-noms-de-la-terra/"},
+    {name:"DOQ Priorat · Classified vineyards registry (June 2022)", url:"https://www.doqpriorat.org/wp-content/uploads/2022/06/VinyaClassificada.pdf"},
+    {name:"DOQ Priorat · GIS viewer", url:"https://gis2.moval.es/doqpriorat/visor/"},
+  ]},
+  {slug:'ribera-del-duero', reviewed:'2026-12-04', label:'리베라 델 두에로 와인 지도', region:'ribera', sources:[
+    {name:"Ribera del Duero · DO specification (2023)", url:"https://www.riberadelduero.es/sites/default/files/2023-08/PLIEGO_DOUE%2031-07-23_0.pdf"},
+    {name:"ITACyL · Agroclimatic atlas (DO boundary 2020)", url:"https://atlas.itacyl.es/descarga"},
+    {name:"ITACyL · Municipal reference boundaries", url:"https://servicios.itacyl.es/arcgis/rest/services/MCSNCyL/MapServer/1"},
+  ]},
 ] as const;
-export type RegionGuide = {slug:string; label:string; region:string; sources:readonly {name:string;url:string}[]; reviewed?:string; item?:{kind:string;id:string}};
+/** `hold` marks a generated page that fails the minimum quality bar (web/guideQuality.ts, #12): it is noindex and left out of the sitemap, hreflang and internal link lists. */
+export type RegionGuide = {slug:string; label:string; region:string; sources:readonly {name:string;url:string}[]; reviewed?:string; item?:{kind:string;id:string}; hold?:string};
 export const ALL_GUIDES: readonly RegionGuide[] = [...REGION_GUIDES, ...entities];
+const listed = (g:RegionGuide) => !g.hold;
+/** Region guides that are indexed and linked. */
+export const LISTED_REGION_GUIDES: readonly RegionGuide[] = REGION_GUIDES.filter(listed);
+export const LISTED_GUIDES: readonly RegionGuide[] = ALL_GUIDES.filter(listed);
+/** Guides that link to `guide`'s page: its region guide, siblings in the same region, then a few other regions. */
+export function relatedGuides(guide:RegionGuide): readonly RegionGuide[] {
+  const others = LISTED_GUIDES.filter(g => g.slug !== guide.slug);
+  if (!guide.item) return [...others.filter(g => !g.item), ...others.filter(g => g.item && g.region === guide.region)];
+  const parent = others.filter(g => !g.item && g.region === guide.region);
+  const siblings = others.filter(g => g.item && g.region === guide.region).slice(0, 8);
+  return [...parent, ...siblings, ...others.filter(g => !g.item && g.region !== guide.region).slice(0, 4)];
+}
 export const guidePath = (lang:GuideLanguage, slug:RegionGuide['slug']) => `/${lang}/${ALL_GUIDES.find(g=>g.slug===slug)?.item?.kind==='producer'?'producers':'regions'}/${slug}`;
+/** Every generated guide page. */
 export const GUIDE_PATHS = GUIDE_LANGUAGES.flatMap(lang => ALL_GUIDES.map(g => guidePath(lang,g.slug)));
+/** Guide pages listed in the sitemap: those without a hold. */
+export const SITEMAP_GUIDE_PATHS = GUIDE_LANGUAGES.flatMap(lang => LISTED_GUIDES.map(g => guidePath(lang,g.slug)));
 export function findGuide(path:string) {
   for (const lang of GUIDE_LANGUAGES) for (const guide of ALL_GUIDES) {
     if (path === guidePath(lang,guide.slug)) return {lang,guide};
