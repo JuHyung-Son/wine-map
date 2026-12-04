@@ -3,8 +3,15 @@ import entities from './entityGuides.json';
 export const GUIDE_LANGUAGES = ['ko', 'en', 'ja'] as const;
 export type GuideLanguage = typeof GUIDE_LANGUAGES[number];
 export const REGION_GUIDES = [
-  {slug:'burgundy', label:'부르고뉴 와인 지도', region:'burgundy', sources:[
+  {slug:'burgundy', reviewed:'2026-12-04', label:'부르고뉴 와인 지도', region:'burgundy', sources:[
     {name:'BIVB · Appellation classification', url:'https://www.vins-bourgogne.fr/plan-de-site/classification-des-appellations,2314,12208.html'},
+    {name:'BIVB · Decoding the AOCs', url:'https://www.bourgogne-wines.com/wine-and-terroir/decoding-the-aocs/bourgogne-wines-decoding-the-aocs,2467,9263.html'},
+    {name:'BIVB · Locating the Bourgogne region', url:'https://www.bourgogne-wines.com/wine-and-terroir/locating-the-bourgogne-region/locating-the-bourgogne-region%2C3202%2C14763.html'},
+    {name:'BIVB · Chablis and the Grand Auxerrois', url:'https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/chablis-and-the-grand-auxerrois/chablis-and-grand-auxerrois-the-green-gold-of-the-bourgogne-region,2469,9312.html'},
+    {name:'BIVB · Côte de Nuits and Hautes Côtes de Nuits', url:'https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html'},
+    {name:'BIVB · Côte de Beaune and Hautes Côtes de Beaune', url:'https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-beaune-and-hautes-cotes-de-beaune/cote-de-beaune-and-the-hautes-cotes-de-beaune-a-winegrowing-region-renowned-for-its-legendary-wines,2471,9314.html'},
+    {name:'BIVB · Côte Chalonnaise and Couchois', url:'https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/the-cote-chalonnaise-and-couchois/the-cote-chalonnaise-and-the-couchois-historical-winegrowing-terroir,2472,9316.html'},
+    {name:'BIVB · The Mâconnais', url:'https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/the-maconnais/the-maconnais-the-southernmost-entry-point-to-the-bourgogne-region,2473,9317.html'},
     {name:'INAO · Vineyard parcel boundaries', url:'https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/'},
   ]},
   {slug:'barolo', label:'바롤로 와인 지도', region:'barolo', sources:[
@@ -19,8 +26,11 @@ export const REGION_GUIDES = [
     {name:'Napa Valley Vintners · Nested AVAs', url:'https://wine.napavintners.com/articles/the-evolution-of-napa-valley-s-nested-avas--291'},
   ]},
   // #12: map regions with enough mapped data for a standalone guide.
-  {slug:'bordeaux', reviewed:'2026-11-30', label:'보르도 와인 지도', region:'bordeaux', sources:[
+  {slug:'bordeaux', reviewed:'2026-12-04', label:'보르도 와인 지도', region:'bordeaux', sources:[
     {name:'Bordeaux Wine Council · Classifications', url:'https://www.bordeaux.com/en/classifications/'},
+    {name:'Bordeaux Wine Council · Appellations', url:'https://www.bordeaux.com/en/designations/'},
+    {name:'Bordeaux Wine Council · 1855 classification', url:'https://bordeaux.com/us/Our-Terroir/Classifications/Grand-Cru-Classes-en-1855'},
+    {name:'INAO · Saint-Émilion grand cru classification (2022)', url:'https://www.inao.gouv.fr/lettres-odg/septembre-2022/saint-emilion-grand-cru-classement'},
     {name:'INAO · Vineyard parcel boundaries', url:'https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/'},
   ]},
   {slug:'champagne', reviewed:'2026-11-30', label:'샹파뉴 와인 지도', region:'champagne', sources:[

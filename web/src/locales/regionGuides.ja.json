@@ -26,29 +26,315 @@
   },
   "regions": {
     "burgundy": {
-      "title": "ブルゴーニュ ワイン地図：村、クリマ、アペラシオン",
-      "description": "ブルゴーニュの村や畑のクリマをインタラクティブなワイン地図で探索。地方、村名、プルミエ・クリュ、グラン・クリュ表示の意味を、情報源とカバレッジの注意点付きで理解。",
-      "intro": "ブルゴーニュのラベルは広いアペラシオン、村名、特定畑名いずれかを表示します。これらの名前がどの場所か地図で確かめ、近隣畑と比較してください。",
+      "title": "ブルゴーニュ ワイン地図：産地、村、クリマ",
+      "description": "ブルゴーニュのワイン地図で、シャブリ、コート・ド・ニュイ、コート・ド・ボーヌ、コート・シャロネーズ、マコネを探索。村44、グラン・クリュ33、プルミエ・クリュのクリマを掲載。",
+      "intro": "ブルゴーニュ（Bourgogne）のラベルは、地方名、村名、プルミエ・クリュのクリマ、単独のグラン・クリュという4つの段階で場所を表します。このブルゴーニュ ワイン地図は、北のシャブリから南のマコネまで、それらの名前を実際の位置に載せて見せます。ボトルを比べる前に、村や畑がどこにあるか確かめましょう。",
       "sections": [
         {
-          "title": "畑比較の前にアペラシオンを確認",
-          "text": "ブルゴーニュは地方・村名・プルミエ・クリュ・グラン・クリュ階層で説明されます。プルミエ・クリュは村アペラシオンに属し、グラン・クリュは独自アペラシオン名です。似た地名でも同じ格付ではありません。"
+          "title": "ブルゴーニュのワイン産地地図：シャブリからマコネまでの5地区",
+          "text": "ブルゴーニュワイン生産者団体BIVBは、畑を北から南へ、シャブリ・グラン・オーセロワ・シャティヨネ、コート・ド・ニュイ、コート・ド・ボーヌ、コート・シャロネーズ・クーショワ、マコネの5つのワイン産地に分けています。地図のナビゲーションも同じ区分で、複数の地区にまたがるアペラシオンはブルゴーニュ広域にまとめています。コート・ド・ニュイとコート・ド・ボーヌを合わせてコート・ドールと呼び、ディジョンからマランジュまで続きます。"
         },
         {
-          "title": "コート・ド・ニュイとコート・ド・ボーヌを探索",
-          "text": "Gevrey-Chambertin、Meursault、Puligny-Montrachet等の村名から始め、地図上の畑にズームしましょう。WineGISなら生産者住所＝利用畑にはならず、位置比較ができます。"
+          "title": "ブルゴーニュの4段階：地方名、村名、プルミエ・クリュ、グラン・クリュ",
+          "text": "BIVBによれば、ブルゴーニュのアペラシオンは84で、地方名7、村名44、グラン・クリュ33です。プルミエ・クリュのクリマは村名アペラシオンの中で格付けされます。プルミエ・クリュは独立したアペラシオンではなく、村名アペラシオン内の名前付きクリマで、ラベルにはChablis Premier Cru Montée de Tonnerreのように村名の後に書かれます。グラン・クリュはそれ自体が一つのアペラシオンで、ラベルにはCorton、Montrachet、Clos de Tartのように村名の代わりにクリマ名が書かれます。地図では、地方名と村名のアペラシオンは輪郭のある区域として、プルミエ・クリュとグラン・クリュの畑はその内側に描かれます。"
+        },
+        {
+          "title": "コート・ド・ニュイ：ジュヴレ・シャンベルタンからニュイ・サン・ジョルジュまで",
+          "text": "BIVBによれば、コート・ド・ニュイはディジョンとコルゴロワンの間、長さ約20km、狭いところでは幅200mほどの斜面に沿って続きます。主に赤ワインで知られ、白ワインはごくわずかで、BIVBはブルゴーニュのグラン・クリュの大半に使われるピノ・ノワールの楽園と呼んでいます。地図ではマルサネ（Marsannay）からニュイ＝サン＝ジョルジュ（Nuits-Saint-Georges）までの村、特にGevrey-Chambertin、Chambolle-Musigny、ヴォーヌ＝ロマネ（Vosne-Romanée）と、Chambertin、Clos de Vougeot、Musigny、ロマネ＝コンティ（Romanée-Conti）などのグラン・クリュを探せます。",
+          "links": [
+            {
+              "name": "マルサネ（Marsannay）",
+              "kind": "climat",
+              "id": "marsannay"
+            },
+            {
+              "name": "フィサン（Fixin）",
+              "kind": "climat",
+              "id": "fixin"
+            },
+            {
+              "name": "Gevrey-Chambertin",
+              "kind": "climat",
+              "id": "gevrey-chambertin"
+            },
+            {
+              "name": "モレ＝サン＝ドニ（Morey-Saint-Denis）",
+              "kind": "climat",
+              "id": "morey-saint-denis"
+            },
+            {
+              "name": "Chambolle-Musigny",
+              "kind": "climat",
+              "id": "chambolle-musigny"
+            },
+            {
+              "name": "Vougeot",
+              "kind": "climat",
+              "id": "vougeot"
+            },
+            {
+              "name": "ヴォーヌ＝ロマネ（Vosne-Romanée）",
+              "kind": "climat",
+              "id": "vosne-romanee"
+            },
+            {
+              "name": "ニュイ＝サン＝ジョルジュ（Nuits-Saint-Georges）",
+              "kind": "climat",
+              "id": "nuits-saint-georges"
+            },
+            {
+              "name": "Chambertin",
+              "kind": "climat",
+              "id": "chambertin"
+            },
+            {
+              "name": "Clos de Vougeot",
+              "kind": "climat",
+              "id": "clos-de-vougeot"
+            },
+            {
+              "name": "Musigny",
+              "kind": "climat",
+              "id": "musigny"
+            },
+            {
+              "name": "ロマネ＝コンティ（Romanée-Conti）",
+              "kind": "climat",
+              "id": "romanee-conti"
+            }
+          ]
+        },
+        {
+          "title": "コート・ド・ボーヌ：ボーヌ周辺は赤、ムルソー以南は白",
+          "text": "コート・ド・ボーヌはラドワ・セリニーからマランジュまで20kmにわたります。BIVBによれば、ボーヌの町の周辺の畑には、ヴォルネイ、ポマール、ラドワなど主にピノ・ノワールが植えられ、コルトンの丘ではシャルドネがいくつかの傑作を生みます。ムルソーより南ではシャルドネが優勢です。地図ではこれらの村と、Corton、Corton-Charlemagne、Montrachetなどコート・ド・ボーヌのグラン・クリュを見ることができます。",
+          "links": [
+            {
+              "name": "Aloxe-Corton",
+              "kind": "climat",
+              "id": "aloxe-corton"
+            },
+            {
+              "name": "ボーヌ（Beaune）",
+              "kind": "climat",
+              "id": "beaune"
+            },
+            {
+              "name": "ポマール（Pommard）",
+              "kind": "climat",
+              "id": "pommard"
+            },
+            {
+              "name": "Volnay",
+              "kind": "climat",
+              "id": "volnay"
+            },
+            {
+              "name": "Meursault",
+              "kind": "climat",
+              "id": "meursault"
+            },
+            {
+              "name": "Puligny-Montrachet",
+              "kind": "climat",
+              "id": "puligny-montrachet"
+            },
+            {
+              "name": "Chassagne-Montrachet",
+              "kind": "climat",
+              "id": "chassagne-montrachet"
+            },
+            {
+              "name": "Corton",
+              "kind": "climat",
+              "id": "corton"
+            },
+            {
+              "name": "Corton-Charlemagne",
+              "kind": "climat",
+              "id": "corton-charlemagne"
+            },
+            {
+              "name": "Montrachet",
+              "kind": "climat",
+              "id": "montrachet"
+            }
+          ]
+        },
+        {
+          "title": "シャブリとグラン・オーセロワ",
+          "text": "BIVBによれば、シャブリの畑はセラン渓谷沿いの約20の村に、粘土石灰質の土壌の上に広がり、すべてのシャブリにシャルドネが使われます。シャブリはプティ・シャブリ（Petit Chablis）、シャブリ（Chablis）、シャブリ・プルミエ・クリュ、シャブリ・グラン・クリュ（Chablis Grand Cru）の4段階です。シャブリ・グラン・クリュは、ラベルにクリマ名を添える一つのアペラシオンです。シャブリの南と東に広がるグラン・オーセロワには、イランシー（Irancy）、サン＝ブリ（Saint-Bris）、ヴェズレー（Vézelay）などの村名アペラシオンがあります。",
+          "links": [
+            {
+              "name": "シャブリ（Chablis）",
+              "kind": "climat",
+              "id": "chablis"
+            },
+            {
+              "name": "プティ・シャブリ（Petit Chablis）",
+              "kind": "climat",
+              "id": "petit-chablis"
+            },
+            {
+              "name": "シャブリ・グラン・クリュ（Chablis Grand Cru）",
+              "kind": "climat",
+              "id": "chablis-grand-cru"
+            },
+            {
+              "name": "イランシー（Irancy）",
+              "kind": "climat",
+              "id": "irancy"
+            },
+            {
+              "name": "サン＝ブリ（Saint-Bris）",
+              "kind": "climat",
+              "id": "saint-bris"
+            },
+            {
+              "name": "ヴェズレー（Vézelay）",
+              "kind": "climat",
+              "id": "vezelay"
+            }
+          ]
+        },
+        {
+          "title": "コート・シャロネーズとマコネ",
+          "text": "コート・シャロネーズは長さ約25km、幅7kmで、コート・ド・ボーヌが南へ自然に続く地域です。村名アペラシオンはブーズロン（Bouzeron）、リュリー（Rully）、メルキュレ（Mercurey）、ジヴリィ（Givry）、モンタニー（Montagny）で、ブーズロンはすべてアリゴテで造る唯一の村名アペラシオンです。マコネは最も南の産地で、長さ約35kmの帯状に広がり、栽培面積の80%がシャルドネで、赤ワインにはピノ・ノワールに代わってガメが主に使われます。村名アペラシオンにはプイィ・フュイッセ（Pouilly-Fuissé）、プイィ・ロシェ（Pouilly-Loché）、プイィ・ヴァンゼル（Pouilly-Vinzelles）、サン＝ヴェラン（Saint-Véran）、ヴィレ＝クレッセ（Viré-Clessé）などがあります。",
+          "links": [
+            {
+              "name": "ブーズロン（Bouzeron）",
+              "kind": "climat",
+              "id": "bouzeron"
+            },
+            {
+              "name": "リュリー（Rully）",
+              "kind": "climat",
+              "id": "rully"
+            },
+            {
+              "name": "メルキュレ（Mercurey）",
+              "kind": "climat",
+              "id": "mercurey"
+            },
+            {
+              "name": "ジヴリィ（Givry）",
+              "kind": "climat",
+              "id": "givry"
+            },
+            {
+              "name": "モンタニー（Montagny）",
+              "kind": "climat",
+              "id": "montagny"
+            },
+            {
+              "name": "プイィ・フュイッセ（Pouilly-Fuissé）",
+              "kind": "climat",
+              "id": "pouilly-fuisse"
+            },
+            {
+              "name": "プイィ・ロシェ（Pouilly-Loché）",
+              "kind": "climat",
+              "id": "pouilly-loche"
+            },
+            {
+              "name": "プイィ・ヴァンゼル（Pouilly-Vinzelles）",
+              "kind": "climat",
+              "id": "pouilly-vinzelles"
+            },
+            {
+              "name": "サン＝ヴェラン（Saint-Véran）",
+              "kind": "climat",
+              "id": "saint-veran"
+            },
+            {
+              "name": "ヴィレ＝クレッセ（Viré-Clessé）",
+              "kind": "climat",
+              "id": "vire-clesse"
+            }
+          ]
         },
         {
           "title": "クリマとは？",
-          "text": "ブルゴーニュでクリマは固有名の畑区画です。地名・地図上のアペラシオン・情報源を確認し、全ての名付け区画が同格とは限りません。地図はラベル理解の始点であり、アペラシオン規則の代用ではありません。"
+          "text": "ブルゴーニュでクリマは固有名の畑区画のことで、BIVBは、クロは石垣で囲まれたクリマだと説明しています。地名・地図上のアペラシオン・情報源を確認し、名付けられた区画がすべて同格とは限りません。地図はラベル理解の始点であり、アペラシオン規則の代用ではありません。"
+        },
+        {
+          "title": "地図でドメーヌと生産者を探す",
+          "text": "WineGISは、住所を確認できたブルゴーニュのドメーヌとネゴシアンを表示します。ヴォーヌ・ロマネのDomaine de la Romanée-Conti、ジュヴレ・シャンベルタンのDomaine Armand Rousseau、シャンボール・ミュジニーのDomaine Georges Roumier、ピュリニー・モンラッシェのDomaine Leflaive、シャブリのLa Chablisienneなどです。どちらもボーヌにあるJoseph DrouhinとLouis Jadotには専用ページがあります。ピンはワイナリーの住所であり、生産者が耕作する畑ではないため、ぶどうが育った場所は各ワインのアペラシオンで確認してください。",
+          "links": [
+            {
+              "name": "Domaine de la Romanée-Conti",
+              "kind": "producer",
+              "id": "domaine-de-la-romanee-conti"
+            },
+            {
+              "name": "Domaine Armand Rousseau",
+              "kind": "producer",
+              "id": "domaine-armand-rousseau"
+            },
+            {
+              "name": "Domaine Georges Roumier",
+              "kind": "producer",
+              "id": "domaine-georges-roumier"
+            },
+            {
+              "name": "Domaine Leflaive",
+              "kind": "producer",
+              "id": "domaine-leflaive"
+            },
+            {
+              "name": "La Chablisienne",
+              "kind": "producer",
+              "id": "la-chablisienne"
+            },
+            {
+              "name": "Joseph Drouhin",
+              "kind": "producer",
+              "id": "domaine-joseph-drouhin"
+            },
+            {
+              "name": "Louis Jadot",
+              "kind": "producer",
+              "id": "louis-jadot"
+            }
+          ]
+        },
+        {
+          "title": "他の産地と比べる",
+          "text": "同じ地図で産地を切り替えて、他のラベルが場所をどう表すか見比べましょう。",
+          "links": [
+            {
+              "name": "ボルドー",
+              "kind": "guide",
+              "id": "bordeaux"
+            },
+            {
+              "name": "シャンパーニュ",
+              "kind": "guide",
+              "id": "champagne"
+            },
+            {
+              "name": "ボジョレー",
+              "kind": "guide",
+              "id": "beaujolais"
+            },
+            {
+              "name": "ジュラ",
+              "kind": "guide",
+              "id": "jura"
+            },
+            {
+              "name": "ローヌ",
+              "kind": "guide",
+              "id": "rhone"
+            }
+          ]
         }
       ],
-      "limitations": "畑詳細ビューはWineGISが扱う主にコート・ドール域を中心とし、ブルゴーニュ全域の全区画台帳ではありません。INAOの参照境界、地名、生産者情報は意味が異なり、現所有権を示しません。"
+      "limitations": "畑詳細ビューはWineGISが扱う主にコート・ドール域を中心とし、ブルゴーニュ全域の全区画台帳ではありません。INAOの参照境界、地名、生産者情報は意味が異なり、現所有権を示さず、すべての生産者にピンがあるわけでもありません。プルミエ・クリュのクリマの総数は出典によって異なるため、一つの数字ではなく地図とアペラシオン規則を確認してください。"
     },
     "barolo": {
-      "title": "バローロ ワイン地図：MGAエリアと村",
-      "description": "バローロの村々とMGA地理表示を地図で探索。MGA名称の意義を学び、アペラシオン・行政区画・生産者の所在を区別。",
-      "intro": "バローロはイタリア・ピエモンテ地方ランゲ産。DOCG、村名、追加地理表示、生産者名を区分することで地名を理解しやすくします。",
+      "title": "バローロ ワイン地図：MGAエリアと生産者を3Dで",
+      "description": "3Dのバローロ ワイン地図で、DOCG産地・村・MGAエリア・生産者の所在を探索。MGA名称と生産者住所の違いも解説します。",
+      "intro": "このバローロ ワイン地図は、DOCG産地・村・MGAエリア・生産者の所在を3Dで表示します。バローロはイタリア・ピエモンテ地方ランゲ産。DOCG、村名、MGA（追加地理表示）、生産者名を区分することで地名を理解しやすくなります。",
       "sections": [
         {
           "title": "MGAとは？",
@@ -90,24 +376,297 @@
       "limitations": "WineGISで全てのナパ・ヴァレー畑位置が認証されているわけではありません。概算や未確認位置は確定情報とは区別。AVAレイヤーは参考であり、公式の連邦定義が優先。個人マーカーは自身の記録であり、畑の認証情報ではありません。"
     },
     "bordeaux": {
-      "title": "ボルドー ワイン地図：アペラシオン、左岸・右岸と格付シャトー",
-      "description": "ボルドーのアペラシオンと格付シャトーを地図で探索。左岸・右岸、AOCゾーン、異なるボルドーの格付制度を区別します。",
-      "intro": "ボルドーのラベルには、地域アペラシオン、PauillacやSaint-Émilionのような村名アペラシオン、場合によっては格付が記されます。比べる前に、シャトーとアペラシオンの位置を地図で確認しましょう。",
+      "title": "ボルドー ワイン地図：アペラシオンと格付シャトー",
+      "description": "ボルドーのワイン地図で、メドック、ポイヤック、マルゴー、サン・テミリオン、ポムロール、ソーテルヌなどのアペラシオンと格付シャトー191軒を探索。情報源と対象範囲も掲載。",
+      "intro": "ボルドーのラベルには、地域アペラシオン、PauillacやSaint-Émilionのような村名アペラシオン、場合によっては格付が記されます。このボルドー ワイン地図では、メドックやグラーヴからサン・テミリオン、ポムロール、アントル・ドゥー・メールまで、ジロンドのアペラシオンの区域と格付シャトー191軒を表示します。ボトルを比べる前に、名前が指す場所を確認しましょう。",
       "sections": [
         {
-          "title": "左岸、右岸と川",
-          "text": "ガロンヌ川とドルドーニュ川が合流してジロンド河口を形成します。メドックとグラーヴは西側、いわゆる左岸にあり、サンテミリオンとポムロールはリブルヌ周辺の右岸にあります。AOCゾーンの色で各アペラシオンの位置を確認してください。"
+          "title": "ボルドーのワイン産地地図：左岸、右岸、アントル・ドゥー・メール",
+          "text": "ガロンヌ川とドルドーニュ川が合流してジロンド河口を形成し、ボルドーの畑はこれらの川に沿って広がります。ボルドーワイン委員会は、ボルドー・ボルドー・シュペリュール・クレマン、グラーヴとソーテルヌ、アントル・ドゥー・メール、サン・テミリオン・ポムロール・フロンサック、メドック、ブライとブールの6つの産地を紹介しており、地図のナビゲーションも同じ6つの区分です。メドックとグラーヴは左岸、リブルヌ周辺のサン・テミリオンとポムロールは右岸にあり、アントル・ドゥー・メールは二つの川の間の土地です。"
         },
         {
-          "title": "格付はそれぞれ別の制度",
-          "text": "ボルドーには1855年の格付、グラーヴの格付、サンテミリオンの格付など複数の格付があります。異なる時期に異なる規則で定められたため、ある格付の順位は別の格付の順位と同じではありません。格付されていないシャトーも数多くあります。"
+          "title": "メドックのアペラシオン：ポイヤック、マルゴー、サン・ジュリアン、サン・テステフ",
+          "text": "メドックには8つのアペラシオンがあり、地図には8つすべてが描かれています。広域のメドック（Médoc）とオー・メドック（Haut-Médoc）、そして6つの村名アペラシオン、マルゴー（Margaux）、サン・ジュリアン（Saint-Julien）、ポイヤック（Pauillac）、サン・テステフ（Saint-Estèphe）、リストラック・メドック（Listrac-Médoc）、ムーリ（Moulis）です。村名アペラシオンは名前の付いた地域を指し、メドックとオー・メドックはより広い範囲を含みます。区域をクリックして、シャトーがどのアペラシオンに属するか確認してからラベルを読みましょう。",
+          "links": [
+            {
+              "name": "メドック（Médoc）",
+              "kind": "bx",
+              "id": "bx-medoc"
+            },
+            {
+              "name": "オー・メドック（Haut-Médoc）",
+              "kind": "bx",
+              "id": "bx-haut-medoc"
+            },
+            {
+              "name": "マルゴー（Margaux）",
+              "kind": "bx",
+              "id": "bx-margaux"
+            },
+            {
+              "name": "サン・ジュリアン（Saint-Julien）",
+              "kind": "bx",
+              "id": "bx-saint-julien"
+            },
+            {
+              "name": "ポイヤック（Pauillac）",
+              "kind": "bx",
+              "id": "bx-pauillac"
+            },
+            {
+              "name": "サン・テステフ（Saint-Estèphe）",
+              "kind": "bx",
+              "id": "bx-saint-estephe"
+            },
+            {
+              "name": "リストラック・メドック（Listrac-Médoc）",
+              "kind": "bx",
+              "id": "bx-listrac-medoc"
+            },
+            {
+              "name": "ムーリ（Moulis）",
+              "kind": "bx",
+              "id": "bx-moulis"
+            }
+          ]
+        },
+        {
+          "title": "グラーヴ、ペサック・レオニャン、ソーテルヌ、バルサック",
+          "text": "ボルドーワイン委員会はグラーヴをボルドーのワイン造り発祥の地と呼び、名前は長い年月に堆積した砂利質の土壌に由来すると説明しています。砂利は温かさと自然な水はけをもたらします。この地域では赤、辛口白、甘口ワインが造られます。地図ではグラーヴ（Graves）とペサック・レオニャン（Pessac-Léognan）、そして格付甘口白ワインのアペラシオンであるソーテルヌ（Sauternes）とバルサック（Barsac）を見つけられます。",
+          "links": [
+            {
+              "name": "グラーヴ（Graves）",
+              "kind": "bx",
+              "id": "bx-graves"
+            },
+            {
+              "name": "ペサック・レオニャン（Pessac-Léognan）",
+              "kind": "bx",
+              "id": "bx-pessac-leognan"
+            },
+            {
+              "name": "ソーテルヌ（Sauternes）",
+              "kind": "bx",
+              "id": "bx-sauternes"
+            },
+            {
+              "name": "バルサック（Barsac）",
+              "kind": "bx",
+              "id": "bx-barsac"
+            }
+          ]
+        },
+        {
+          "title": "サン・テミリオン、ポムロールと右岸のアペラシオン",
+          "text": "リブルヌ周辺とドルドーニュ川沿いには、サン・テミリオン・グラン・クリュ（Saint-Émilion Grand Cru）、隣接するリュサック・サン・テミリオン（Lussac-Saint-Émilion）、モンターニュ・サン・テミリオン（Montagne-Saint-Émilion）、ピュイスガン・サン・テミリオン（Puisseguin-Saint-Émilion）、サン・ジョルジュ・サン・テミリオン（Saint-Georges-Saint-Émilion）、そしてポムロール（Pomerol）、ラランド・ド・ポムロール（Lalande-de-Pomerol）、フロンサック（Fronsac）、カノン・フロンサック（Canon Fronsac）が描かれています。同じ土地と重なる一般のサン・テミリオンは検索できますが描画されず、サン・テミリオン・グラン・クリュが代わりに表示されます。",
+          "links": [
+            {
+              "name": "サン・テミリオン・グラン・クリュ（Saint-Émilion Grand Cru）",
+              "kind": "bx",
+              "id": "bx-saint-emilion-grand-cru"
+            },
+            {
+              "name": "リュサック・サン・テミリオン（Lussac-Saint-Émilion）",
+              "kind": "bx",
+              "id": "bx-lussac-saint-emilion"
+            },
+            {
+              "name": "モンターニュ・サン・テミリオン（Montagne-Saint-Émilion）",
+              "kind": "bx",
+              "id": "bx-montagne-saint-emilion"
+            },
+            {
+              "name": "ピュイスガン・サン・テミリオン（Puisseguin-Saint-Émilion）",
+              "kind": "bx",
+              "id": "bx-puisseguin-saint-emilion"
+            },
+            {
+              "name": "サン・ジョルジュ・サン・テミリオン（Saint-Georges-Saint-Émilion）",
+              "kind": "bx",
+              "id": "bx-saint-georges-saint-emilion"
+            },
+            {
+              "name": "ポムロール（Pomerol）",
+              "kind": "bx",
+              "id": "bx-pomerol"
+            },
+            {
+              "name": "ラランド・ド・ポムロール（Lalande-de-Pomerol）",
+              "kind": "bx",
+              "id": "bx-lalande-de-pomerol"
+            },
+            {
+              "name": "フロンサック（Fronsac）",
+              "kind": "bx",
+              "id": "bx-fronsac"
+            },
+            {
+              "name": "カノン・フロンサック（Canon Fronsac）",
+              "kind": "bx",
+              "id": "bx-canon-fronsac"
+            }
+          ]
+        },
+        {
+          "title": "アントル・ドゥー・メール、ブライ、ブールとコート・ド・ボルドー",
+          "text": "アントル・ドゥー・メールは二つの川の間にあり、ボルドーワイン委員会は爽やかな辛口白ワインの産地として紹介しています。地図にはコート・ド・ボルドーのブライ・カディヤック・カスティヨン・フラン、コート・ド・ブール、ブール・エ・ブルジェ（Côtes de Bourg, Bourg et Bourgeais）、グラーヴ・ド・ヴェール（Graves de Vayres）、さらに小規模なルーピアック（Loupiac）、カディヤック（Cadillac）、サント・クロワ・デュ・モン（Sainte-Croix-du-Mont）も描かれています。",
+          "links": [
+            {
+              "name": "アントル・ドゥー・メール（Entre-deux-Mers）",
+              "kind": "bx",
+              "id": "bx-entre-deux-mers"
+            },
+            {
+              "name": "コート・ド・ボルドー・ブライ（Côtes de Bordeaux Blaye）",
+              "kind": "bx",
+              "id": "bx-cotes-de-bordeaux-blaye"
+            },
+            {
+              "name": "コート・ド・ブール、ブール・エ・ブルジェ（Côtes de Bourg, Bourg et Bourgeais）",
+              "kind": "bx",
+              "id": "bx-cotes-de-bourg-bourg-et-bourgeais"
+            },
+            {
+              "name": "コート・ド・ボルドー・カディヤック（Côtes de Bordeaux Cadillac）",
+              "kind": "bx",
+              "id": "bx-cotes-de-bordeaux-cadillac"
+            },
+            {
+              "name": "コート・ド・ボルドー・カスティヨン（Côtes de Bordeaux Castillon）",
+              "kind": "bx",
+              "id": "bx-cotes-de-bordeaux-castillon"
+            },
+            {
+              "name": "コート・ド・ボルドー・フラン（Côtes de Bordeaux Francs）",
+              "kind": "bx",
+              "id": "bx-cotes-de-bordeaux-francs"
+            },
+            {
+              "name": "グラーヴ・ド・ヴェール（Graves de Vayres）",
+              "kind": "bx",
+              "id": "bx-graves-de-vayres"
+            },
+            {
+              "name": "ルーピアック（Loupiac）",
+              "kind": "bx",
+              "id": "bx-loupiac"
+            },
+            {
+              "name": "サント・クロワ・デュ・モン（Sainte-Croix-du-Mont）",
+              "kind": "bx",
+              "id": "bx-sainte-croix-du-mont"
+            }
+          ]
+        },
+        {
+          "title": "ボルドーの格付：1855年、グラーヴ、サン・テミリオン",
+          "text": "ボルドーワイン委員会は、1855年、グラーヴ、サン・テミリオン、クリュ・ブルジョワ・デュ・メドック、クリュ・アルティザンの5つの格付を紹介しています。地図には1855年メドック、1855年ソーテルヌ・バルサック、グラーヴ、サン・テミリオンの各リストから格付シャトー191軒を載せており、クリュ・ブルジョワとクリュ・アルティザンは載せていません。1855年の格付はメドックの赤ワイン、グラーヴの赤1つ（シャトー・オー・ブリオン）、ソーテルヌとバルサックの甘口白ワインが対象でした。ボルドーワイン委員会によれば、1973年にシャトー・ムートン・ロスチャイルドが1級に昇格して一度だけ改定され、赤の1級はラフィット・ロスチャイルド、ラトゥール、マルゴー、オー・ブリオン、ムートン・ロスチャイルドの5つです。サン・テミリオンの格付はサン・テミリオン・グラン・クリュのアペラシオンに属し、10年ごとに見直されます。INAOの2022年のリストはプルミエ・グラン・クリュ・クラッセ14軒、グラン・クリュ・クラッセ71軒です。リストごとに時期も規則も異なるため、ある格付の順位は別の格付の順位と同じではありません。",
+          "links": [
+            {
+              "name": "Château Lafite Rothschild",
+              "kind": "chateau",
+              "id": "ch-chateau-lafite-rothschild"
+            },
+            {
+              "name": "Château Latour",
+              "kind": "chateau",
+              "id": "ch-chateau-latour"
+            },
+            {
+              "name": "Château Margaux",
+              "kind": "chateau",
+              "id": "ch-chateau-margaux"
+            },
+            {
+              "name": "Château Haut-Brion",
+              "kind": "chateau",
+              "id": "ch-chateau-haut-brion"
+            },
+            {
+              "name": "Château Mouton Rothschild",
+              "kind": "chateau",
+              "id": "ch-chateau-mouton-rothschild"
+            },
+            {
+              "name": "Château d'Yquem",
+              "kind": "chateau",
+              "id": "ch-chateau-d-yquem"
+            },
+            {
+              "name": "Château Talbot",
+              "kind": "producer",
+              "id": "chateau-talbot"
+            }
+          ]
+        },
+        {
+          "title": "地図でシャトーと生産者を探す",
+          "text": "格付シャトーのほかに、WineGISは所在地を確認できた生産者も表示します。ポムロールのPetrus、Château La Conseillante、Château L’Évangile、メドックのChâteau Chasse-Spleen、Château Sociando-Malletなどです。ポムロールのシャトーは上の5つの格付のどれにも含まれませんが、格付がないことは品質を意味しません。住所を確認できた生産者だけにピンがあり、ピンがなくても検索できる生産者は多くあります。ピンは住所であり、その生産者が耕作する畑を示すものではありません。",
+          "links": [
+            {
+              "name": "Petrus",
+              "kind": "producer",
+              "id": "petrus"
+            },
+            {
+              "name": "Château La Conseillante",
+              "kind": "producer",
+              "id": "chateau-la-conseillante"
+            },
+            {
+              "name": "Château L’Évangile",
+              "kind": "producer",
+              "id": "chateau-l-evangile"
+            },
+            {
+              "name": "Château Chasse-Spleen",
+              "kind": "producer",
+              "id": "bordeaux-rvf-400103"
+            },
+            {
+              "name": "Château Sociando-Mallet",
+              "kind": "producer",
+              "id": "bordeaux-rvf-400468"
+            }
+          ]
         },
         {
           "title": "シャトーの位置は畑の輪郭ではない",
-          "text": "シャトーのマーカーは所在地を示すもので、そのシャトーが耕作するすべての区画の輪郭ではありません。最も近い境界からアペラシオンを推測せず、詳細パネルのアペラシオンと情報源を確認してください。"
+          "text": "シャトーのマーカーは所在地を示すもので、そのシャトーが耕作するすべての区画の輪郭ではありません。最も近い境界からアペラシオンを推測せず、詳細パネルのアペラシオンと情報源を確認してください。地域アペラシオンのボルドー、ボルドー・シュペリュール、クレマン・ド・ボルドーは、地図を読みやすくするため区域としては描かれませんが、検索はできます。"
+        },
+        {
+          "title": "他の産地と比べる",
+          "text": "同じ地図で産地を切り替えて、他のラベルが場所をどう表すか見比べましょう。",
+          "links": [
+            {
+              "name": "ブルゴーニュ",
+              "kind": "guide",
+              "id": "burgundy"
+            },
+            {
+              "name": "フランス南西地方",
+              "kind": "guide",
+              "id": "southwest-france"
+            },
+            {
+              "name": "ローヌ",
+              "kind": "guide",
+              "id": "rhone"
+            },
+            {
+              "name": "ロワール",
+              "kind": "guide",
+              "id": "loire-valley"
+            },
+            {
+              "name": "ナパ・ヴァレー",
+              "kind": "guide",
+              "id": "napa-valley"
+            }
+          ]
         }
       ],
-      "limitations": "WineGISはボルドーのアペラシオンのINAO参照境界と一部の格付シャトーを表示します。ボルドーの全シャトーの一覧や畑の所有地図ではありません。格付は改訂されることがあるため、現在の状況は公式情報源を確認してください。"
+      "limitations": "WineGISはボルドーのアペラシオンのINAO参照境界、格付シャトー191軒、所在地を確認した生産者を表示します。ボルドーの全シャトーの一覧や畑の所有地図ではなく、すべての生産者にピンがあるわけでもありません。格付は改訂されることがあるため、現在の状況は公式情報源を確認してください。"
     },
     "champagne": {
       "title": "シャンパーニュ ワイン地図：地区、村、ブドウ畑の区画",

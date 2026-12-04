@@ -353737,5 +353737,797 @@
     "accessed": "2026-11-20",
     "lonlat": null,
     "wines": []
+  },
+  {
+    "id": "silvio-grasso",
+    "name": "Azienda Agricola Silvio Grasso",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "",
+    "site": "https://www.silviograsso.com/",
+    "sources": [
+      "https://www.silviograsso.com/catalogo"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-04",
+    "lonlat": [
+      7.9606784,
+      44.6335619
+    ],
+    "wines": [
+      {
+        "id": "silvio-grasso-barolo",
+        "name": "Barolo",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.silviograsso.com/catalogo",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "silvio-grasso-barolo-giachini",
+        "name": "Barolo Giachini",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.silviograsso.com/catalogo",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-giachini"
+        ]
+      },
+      {
+        "id": "silvio-grasso-barolo-annunziata-vigna-plicotti",
+        "name": "Barolo Annunziata Vigna Plicotti",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.silviograsso.com/catalogo",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-annunziata"
+        ]
+      },
+      {
+        "id": "silvio-grasso-barolo-bricco-luciani",
+        "name": "Barolo Bricco Luciani",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.silviograsso.com/catalogo",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-bricco-luciani"
+        ]
+      },
+      {
+        "id": "silvio-grasso-barolo-bricco-manzoni",
+        "name": "Barolo Bricco Manzoni",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.silviograsso.com/catalogo",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-bricco-manzoni"
+        ]
+      },
+      {
+        "id": "silvio-grasso-barolo-turne",
+        "name": "Barolo Turnè",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.silviograsso.com/catalogo",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      }
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/10058793979"
+  },
+  {
+    "id": "cabutto",
+    "name": "Cabutto",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "",
+    "site": "https://cabuttobarolo.com/",
+    "sources": [
+      "https://cabuttobarolo.com/prodotto/barolo-docg/",
+      "https://cabuttobarolo.com/prodotto/barolo-riserva/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-04",
+    "lonlat": [
+      7.9354341,
+      44.6133576
+    ],
+    "wines": [
+      {
+        "id": "cabutto-barolo-docg",
+        "name": "Barolo DOCG",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://cabuttobarolo.com/prodotto/barolo-docg/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "cabutto-barolo-riserva",
+        "name": "Barolo Riserva",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://cabuttobarolo.com/prodotto/barolo-riserva/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ]
+      }
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/8176236417"
+  },
+  {
+    "id": "tenuta-cucco",
+    "name": "Tenuta Cucco",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "",
+    "site": "https://tenutacucco.it/",
+    "sources": [
+      "https://tenutacucco.it/prodotto/barolo-docg-cerrati-vigna-cucco-riserva/",
+      "https://tenutacucco.it/prodotto/barolo-docg-cerrati/",
+      "https://tenutacucco.it/prodotto/barolo-docg-del-comune-di-serralunga-dalba/",
+      "https://tenutacucco.it/prodotto/barolo-docg-bricco-voghera/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-04",
+    "lonlat": [
+      8.0015686,
+      44.6123912
+    ],
+    "wines": [
+      {
+        "id": "tenuta-cucco-barolo-docg-cerrati-vigna-cucco-riserva",
+        "name": "Barolo DOCG Cerrati Vigna Cucco Riserva",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://tenutacucco.it/prodotto/barolo-docg-cerrati-vigna-cucco-riserva/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ],
+        "geographical_units": [
+          "it-barolo-mga-cerrati"
+        ]
+      },
+      {
+        "id": "tenuta-cucco-barolo-docg-cerrati",
+        "name": "Barolo DOCG Cerrati",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://tenutacucco.it/prodotto/barolo-docg-cerrati/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-cerrati"
+        ]
+      },
+      {
+        "id": "tenuta-cucco-barolo-docg-del-comune-di-serralunga-d-alba",
+        "name": "Barolo DOCG del Comune di Serralunga d’Alba",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://tenutacucco.it/prodotto/barolo-docg-del-comune-di-serralunga-dalba/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "tenuta-cucco-barolo-docg-bricco-voghera",
+        "name": "Barolo DOCG Bricco Voghera",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://tenutacucco.it/prodotto/barolo-docg-bricco-voghera/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-bricco-voghera"
+        ]
+      }
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/12310299220"
+  },
+  {
+    "id": "fratelli-ferrero",
+    "name": "Fratelli Ferrero",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "",
+    "site": "https://www.baroloferrero.com/",
+    "sources": [
+      "https://www.baroloferrero.com/prodotto/barolo-docg-bricco-manzoni/",
+      "https://www.baroloferrero.com/prodotto/barolo-docg-gattera/",
+      "https://www.baroloferrero.com/prodotto/barolo-docg-pinin/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-04",
+    "lonlat": [
+      7.955323,
+      44.6373457
+    ],
+    "wines": [
+      {
+        "id": "fratelli-ferrero-barolo-docg-bricco-manzoni",
+        "name": "Barolo DOCG Bricco Manzoni",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.baroloferrero.com/prodotto/barolo-docg-bricco-manzoni/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-bricco-manzoni"
+        ]
+      },
+      {
+        "id": "fratelli-ferrero-barolo-docg-gattera",
+        "name": "Barolo DOCG Gattera",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.baroloferrero.com/prodotto/barolo-docg-gattera/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-gattera"
+        ]
+      },
+      {
+        "id": "fratelli-ferrero-barolo-docg-pinin",
+        "name": "Barolo DOCG Pinin",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.baroloferrero.com/prodotto/barolo-docg-pinin/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      }
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/7952543662"
+  },
+  {
+    "id": "cascina-pugnane-ghisolfi",
+    "name": "Cascina Pugnane (F.lli Ghisolfi)",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "",
+    "site": "https://www.pugnanevini.it/",
+    "sources": [
+      "https://www.pugnanevini.it/vini.aspx"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-04",
+    "lonlat": [
+      7.9593419,
+      44.6220763
+    ],
+    "wines": [
+      {
+        "id": "cascina-pugnane-ghisolfi-barolo-docg-bussia",
+        "name": "Barolo DOCG Bussia",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.pugnanevini.it/vini.aspx",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-bussia"
+        ]
+      },
+      {
+        "id": "cascina-pugnane-ghisolfi-barolo-docg-pugnane",
+        "name": "Barolo DOCG Pugnane",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.pugnanevini.it/vini.aspx",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-pugnane"
+        ]
+      }
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/4288075086"
+  },
+  {
+    "id": "monchiero-fratelli",
+    "name": "Azienda Agricola Monchiero F.lli",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "",
+    "site": "https://www.monchierovini.com/",
+    "sources": [
+      "https://en.monchierovini.com/vini"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-04",
+    "lonlat": [
+      7.9746578,
+      44.6220214
+    ],
+    "wines": [
+      {
+        "id": "monchiero-fratelli-barolo-docg-del-comune-di-castiglione-falletto",
+        "name": "Barolo DOCG del Comune di Castiglione Falletto",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://en.monchierovini.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "monchiero-fratelli-barolo-docg-rocche-di-castiglione",
+        "name": "Barolo DOCG Rocche di Castiglione",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://en.monchierovini.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "barolo-mga-rocche-di-castiglione"
+        ]
+      },
+      {
+        "id": "monchiero-fratelli-barolo-docg-rocche-di-castiglione-riserva",
+        "name": "Barolo DOCG Rocche di Castiglione Riserva",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://en.monchierovini.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ],
+        "geographical_units": [
+          "barolo-mga-rocche-di-castiglione"
+        ]
+      },
+      {
+        "id": "monchiero-fratelli-barolo-docg-del-comune-di-la-morra",
+        "name": "Barolo DOCG del Comune di La Morra",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://en.monchierovini.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "monchiero-fratelli-barolo-docg-montanello",
+        "name": "Barolo DOCG Montanello",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://en.monchierovini.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-montanello"
+        ]
+      },
+      {
+        "id": "monchiero-fratelli-barolo-docg-pernanno-riserva",
+        "name": "Barolo DOCG Pernanno Riserva",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://en.monchierovini.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ],
+        "geographical_units": [
+          "it-barolo-mga-pernanno"
+        ]
+      }
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/780395634"
+  },
+  {
+    "id": "cordero-di-montezemolo",
+    "name": "Cordero di Montezemolo",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "",
+    "site": "https://www.corderodimontezemolo.com/",
+    "sources": [
+      "https://www.corderodimontezemolo.com/en/wines/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-04",
+    "lonlat": [
+      7.958753,
+      44.6407013
+    ],
+    "wines": [
+      {
+        "id": "cordero-di-montezemolo-barolo-monfalletto",
+        "name": "Barolo Monfalletto",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.corderodimontezemolo.com/en/wines/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "cordero-di-montezemolo-barolo-gattera",
+        "name": "Barolo Gattera",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.corderodimontezemolo.com/en/wines/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-gattera"
+        ]
+      },
+      {
+        "id": "cordero-di-montezemolo-barolo-enrico-vi",
+        "name": "Barolo Enrico VI",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.corderodimontezemolo.com/en/wines/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      }
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/4691459689"
+  },
+  {
+    "id": "gian-piero-marrone",
+    "name": "Agricola Gian Piero Marrone",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "",
+    "site": "https://www.agricolamarrone.com/",
+    "sources": [
+      "https://www.agricolamarrone.com/vini/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-04",
+    "lonlat": [
+      7.9554651,
+      44.6375499
+    ],
+    "wines": [
+      {
+        "id": "gian-piero-marrone-barolo-docg",
+        "name": "Barolo DOCG",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.agricolamarrone.com/vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "gian-piero-marrone-barolo-castellero",
+        "name": "Barolo Castellero",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.agricolamarrone.com/vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-castellero"
+        ]
+      },
+      {
+        "id": "gian-piero-marrone-barolo-docg-bussia",
+        "name": "Barolo DOCG Bussia",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.agricolamarrone.com/vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-bussia"
+        ]
+      },
+      {
+        "id": "gian-piero-marrone-barolo-docg-pichemej",
+        "name": "Barolo DOCG Pichemej",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.agricolamarrone.com/vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      }
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/7952543663"
+  },
+  {
+    "id": "elio-grasso",
+    "name": "Azienda Agricola Elio Grasso",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "",
+    "site": "https://www.eliograsso.it/",
+    "sources": [
+      "https://www.eliograsso.it/vini/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-04",
+    "lonlat": [
+      7.9827481,
+      44.5957713
+    ],
+    "wines": [
+      {
+        "id": "elio-grasso-barolo-docg-riserva-runcot",
+        "name": "Barolo DOCG Riserva Runcot",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.eliograsso.it/vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ]
+      },
+      {
+        "id": "elio-grasso-barolo-docg-gavarini-chiniera",
+        "name": "Barolo DOCG Gavarini Chiniera",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.eliograsso.it/vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "elio-grasso-barolo-docg-ginestra-casa-mate",
+        "name": "Barolo DOCG Ginestra Casa Maté",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.eliograsso.it/vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-ginestra"
+        ]
+      }
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/1003009884"
+  },
+  {
+    "id": "giacomo-fenocchio",
+    "name": "Giacomo Fenocchio",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "",
+    "site": "https://www.giacomofenocchio.com/",
+    "sources": [
+      "https://www.giacomofenocchio.com/vini"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-04",
+    "lonlat": [
+      7.959991,
+      44.611436
+    ],
+    "wines": [
+      {
+        "id": "giacomo-fenocchio-barolo-docg",
+        "name": "Barolo DOCG",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.giacomofenocchio.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "giacomo-fenocchio-barolo-docg-castellero",
+        "name": "Barolo DOCG Castellero",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.giacomofenocchio.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-castellero"
+        ]
+      },
+      {
+        "id": "giacomo-fenocchio-barolo-docg-cannubi",
+        "name": "Barolo DOCG Cannubi",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.giacomofenocchio.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-cannubi"
+        ]
+      },
+      {
+        "id": "giacomo-fenocchio-barolo-docg-villero",
+        "name": "Barolo DOCG Villero",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.giacomofenocchio.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-villero"
+        ]
+      },
+      {
+        "id": "giacomo-fenocchio-barolo-docg-bussia",
+        "name": "Barolo DOCG Bussia",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.giacomofenocchio.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-bussia"
+        ]
+      },
+      {
+        "id": "giacomo-fenocchio-barolo-docg-riserva-bussia-90-di",
+        "name": "Barolo DOCG Riserva Bussia 90 dì",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.giacomofenocchio.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ],
+        "geographical_units": [
+          "it-barolo-mga-bussia"
+        ]
+      }
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/780393046"
+  },
+  {
+    "id": "poderi-marcarini",
+    "name": "Poderi Marcarini",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "",
+    "site": "https://marcarini.it/",
+    "sources": [
+      "https://marcarini.it/i-vini/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-04",
+    "lonlat": [
+      7.932005,
+      44.63876
+    ],
+    "wines": [
+      {
+        "id": "poderi-marcarini-barolo-brunate-docg",
+        "name": "Barolo Brunate DOCG",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://marcarini.it/i-vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-brunate"
+        ]
+      },
+      {
+        "id": "poderi-marcarini-barolo-la-serra-docg",
+        "name": "Barolo La Serra DOCG",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://marcarini.it/i-vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-la-serra"
+        ]
+      },
+      {
+        "id": "poderi-marcarini-barolo-del-comune-di-la-morra-docg",
+        "name": "Barolo del Comune di La Morra DOCG",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://marcarini.it/i-vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      }
+    ],
+    "coord_src": "official",
+    "coord_evidence": "https://marcarini.it/contatti/"
+  },
+  {
+    "id": "tenuta-l-illuminata",
+    "name": "Tenuta L’Illuminata",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "",
+    "site": "https://www.lilluminata.it/",
+    "sources": [
+      "https://www.lilluminata.it/it/prodotti"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-04",
+    "lonlat": [
+      7.909617,
+      44.644681
+    ],
+    "wines": [
+      {
+        "id": "tenuta-l-illuminata-sant-anna-barolo-docg",
+        "name": "Sant’Anna Barolo DOCG",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.lilluminata.it/it/prodotti",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-santanna"
+        ]
+      },
+      {
+        "id": "tenuta-l-illuminata-sant-anna-riserva-barolo-docg",
+        "name": "Sant’Anna Riserva Barolo DOCG",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.lilluminata.it/it/prodotti",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ],
+        "geographical_units": [
+          "it-barolo-mga-santanna"
+        ]
+      }
+    ],
+    "coord_src": "official",
+    "coord_evidence": "https://www.lilluminata.it/it/contatti"
+  },
+  {
+    "id": "gianni-ramello",
+    "name": "Gianni Ramello Winery",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "",
+    "site": "https://www.gianniramello.it/",
+    "sources": [
+      "https://www.gianniramello.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-04",
+    "lonlat": [
+      7.9323266,
+      44.6358192
+    ],
+    "wines": [
+      {
+        "id": "gianni-ramello-barolo-rocchettevino",
+        "name": "Barolo Rocchettevino",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.gianniramello.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-rocchettevino"
+        ]
+      }
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/12083554073"
   }
 ]

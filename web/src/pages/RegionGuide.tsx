@@ -2,17 +2,25 @@ import ko from '../locales/regionGuides.ko.json';
 import en from '../locales/regionGuides.en.json';
 import ja from '../locales/regionGuides.ja.json';
 import { LANGUAGES } from '../locale';
-import { GUIDE_LANGUAGES, relatedGuides, guidePath, guideMapHref, infoPath, type GuideLanguage, type RegionGuide as Guide } from './regionGuides';
+import { GUIDE_LANGUAGES, LISTED_GUIDES, relatedGuides, guidePath, guideMapHref, infoPath, type GuideLanguage, type RegionGuide as Guide } from './regionGuides';
 
 import entityKo from '../locales/entityGuides.ko.json';
 import entityEn from '../locales/entityGuides.en.json';
 import entityJa from '../locales/entityGuides.ja.json';
-type GuideCopy = typeof ko.regions.burgundy;
+/** A link under a section: another guide (`kind: 'guide'`, id = slug) or a map item. A map item with its own guide page links to that page. */
+export type GuideLink = {name:string; kind:string; id:string};
+export type GuideCopy = {title:string; description:string; intro:string; sections:{title:string; text:string; links?:GuideLink[]}[]; limitations:string};
 export const guideCatalogs = {
  ko:{...ko,regions:{...ko.regions,...entityKo} as Record<string,GuideCopy>},
  en:{...en,regions:{...en.regions,...entityEn} as Record<string,GuideCopy>},
  ja:{...ja,regions:{...ja.regions,...entityJa} as Record<string,GuideCopy>},
 };
+/** Where a section link goes: its guide page when it has one, otherwise the map opened on that item. Null for a guide that is not listed. */
+export function guideLinkHref(lang:GuideLanguage, guide:Guide, link:GuideLink) {
+  if (link.kind==='guide') return LISTED_GUIDES.some(g=>g.slug===link.id) ? guidePath(lang,link.id) : null;
+  const own=LISTED_GUIDES.find(g=>g.item?.kind===link.kind && g.item.id===link.id);
+  return own ? guidePath(lang,own.slug) : guideMapHref(lang,{...guide,item:{kind:link.kind,id:link.id}});
+}
 export function RegionGuide({lang,guide}:{lang:GuideLanguage;guide:Guide}) {
   const {common:c,regions}=guideCatalogs[lang], copy=regions[guide.slug];
   const mapHref=guideMapHref(lang,guide);
@@ -26,7 +34,7 @@ export function RegionGuide({lang,guide}:{lang:GuideLanguage;guide:Guide}) {
       <h1>{copy.title}</h1>
       <p className="lead">{copy.intro}</p>
       <a className="region-map-link" href={mapHref}>{c.open}<span aria-hidden="true"> →</span></a>
-      {copy.sections.map(section=><section key={section.title}><h2>{section.title}</h2><p>{section.text}</p></section>)}
+      {copy.sections.map(section=><section key={section.title}><h2>{section.title}</h2><p>{section.text}</p>{section.links&&<ul className="region-links">{section.links.map(link=>{const href=guideLinkHref(lang,guide,link);return href&&<li key={`${link.kind}:${link.id}`}><a href={href}>{link.name}</a></li>;})}</ul>}</section>)}
       <section><h2>{c.explore}</h2><ol>{c.steps.map(step=><li key={step}>{step}</li>)}</ol></section>
       <section><h2>{c.limits}</h2><p>{copy.limitations}</p></section>
       <nav aria-label={c.related}><h2>{c.related}</h2><ul>{relatedGuides(guide).map(g=><li key={g.slug}><a href={guidePath(lang,g.slug)}>{regions[g.slug].title}</a></li>)}</ul></nav>
