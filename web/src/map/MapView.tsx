@@ -107,6 +107,8 @@ interface Props {
   onScene: () => void;
   /** true while the WebGL fallback is shown (unsupported or context lost) */
   onWebglFallback?: (failed: boolean) => void;
+  /** True after the map's first load (style and visible tiles ready); false once it is removed. */
+  onMapLoaded?: (loaded: boolean) => void;
 }
 
 /** Elevation-profile tool button (Google Earth's ruler, simplified). */
@@ -284,6 +286,7 @@ export function MapView(props: Props) {
       map.getCanvas().removeEventListener("webglcontextlost", onContextLost);
       try { map.remove(); } catch { /* already removed after context loss */ }
       mapRef.current = null;
+      state.current.onMapLoaded?.(false);
     };
     const onContextLost = (event: Event) => {
       event.preventDefault();
@@ -292,6 +295,7 @@ export function MapView(props: Props) {
       state.current.onReady(null);
     };
     map.getCanvas().addEventListener("webglcontextlost", onContextLost);
+    map.once("load", () => { if (!removed) state.current.onMapLoaded?.(true); });
     const seenErrors = new Set<string>();
     map.on("error", (event) => {
       const resource = "sourceId" in event ? "source" : "map";

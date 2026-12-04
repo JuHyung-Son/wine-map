@@ -28,7 +28,8 @@
 | contact_sent | 문의 API 성공 응답 후 | kind |
 | contact_error | 문의 API 실패 | kind, error_code=submission_failed |
 | map_load_error | 지도 자원 오류, map/source별 페이지당 최초 1회 | error_code, resource_type |
-| exception | 처리되지 않은 오류/Promise 실패, 페이지당 최대 10회. WebGL2 미지원·컨텍스트 손실은 MapView가 잡아 같은 이벤트로 보내고 대체 UI를 보여 준다. | error_code만. 허용 값: webgl2_unavailable, extension, script_error, chunk_load, resize_observer, maplibre_uncaught, uncaught_error, unhandled_rejection. 원문 메시지·파일명·스택은 전송하지 않는다. |
+| exception | 처리되지 않은 오류/Promise 실패, 페이지당 최대 10회. WebGL2 미지원·컨텍스트 손실은 MapView가 잡아 같은 이벤트로 보내고 대체 UI를 보여 준다. | error_code, error_name, script_group. error_code 허용 값: webgl2_unavailable, extension, script_error, chunk_load, resize_observer, maplibre_uncaught, uncaught_error, unhandled_rejection. error_name 허용 값: TypeError, ReferenceError, RangeError, SyntaxError, EvalError, URIError, DOMException, AggregateError, Error, other(내장이 아닌 이름), none(이름 없음). script_group 허용 값: app_bundle(같은 출처 스크립트), maplibre, unknown(다른 출처), empty(브라우저가 파일을 알려주지 않음). MapView가 보내는 webgl2_unavailable에는 error_name·script_group이 없다. 원문 메시지·파일명·스택은 전송하지 않는다. |
+| webgl_fallback | WebGL 대체 화면에서 '브라우저에서 열기' 또는 '링크 복사' 클릭 | action=open/copy, result=requested(열기 요청; 외부 브라우저가 실제로 열렸는지는 알 수 없음)/success/error(복사 결과). URL은 전송하지 않는다. |
 | region_change, terrain_3d, analysis_layer, story_open, profile_draw, layer_toggle, guide_close | 기존 기능 상태 전환 | 기존 파라미터 유지 |
 
 `entry_point`: map / search / shared_link / navigation(패널·목록 등 기타 탐색).
@@ -171,3 +172,11 @@ GA 화면 유입 탭의 세션 주요 이벤트 비율은 모든 지정 핵심 �
 - `content_section_open.section` 값을 늘렸다: `lieu_sources`(상파뉴 리외디 자료와 출처), `priorat_sources`, `origin_legal_text`, `origin_sources`, `region_terrain_note`, `italy_units`, `italy_sources`, `italy_terms`. 기존 값(`tour`, `history`, `classification`, `related_places`, `sources`)의 의미는 그대로다.
 - 해석 주의: 새 값은 이 변경 이전에는 측정되지 않았으므로 이전 기간의 0은 "열리지 않음"이 아니라 "측정 안 됨"이다. 이슈 #3의 기준(상세 세션 대비 섹션 5.3%, 스토리 2.6%)과 비교할 때는 `tour`·`history`(스토리와 중복)를 빼고, 기존 값 네 가지(tour, history, classification, related_places)와 신규 값을 따로 본다.
 - 모바일 상세 시트 높이는 45vh에서 56vh로 올렸다(`--sheet-h`, `SHEET_RATIO`). 상파뉴 「등급과 지도 읽기」는 마을 목록 위로, 론 「연관 리외디」는 AOC 구역 바로 아래로 옮겼다. 모바일 「저장·지도 도구」(`place-tools`)는 콘텐츠 섹션이 아니므로 계측하지 않는다.
+
+### 2026-12-04 인앱 브라우저 WebGL 대응과 exception 세분 (#4)
+- WebGL2 프로브는 페이지당 한 번만 하고, 프로브용 컨텍스트는 `WEBGL_lose_context`로 즉시 해제한다(App·MapView가 같은 결과를 쓴다).
+- 첫 방문 안내(코치)는 지도 `load` 이후에만 뜬다. WebGL 대체 UI이거나 지도가 로드되지 않으면 뜨지 않고, 본 것으로 기록하지 않아 이후 방문에 다시 뜬다.
+- 대체 UI의 '브라우저에서 열기'는 Instagram·Facebook·Messenger·Threads·TikTok·LINE·KakaoTalk·NAVER 앱 안에서만 외부 브라우저로 넘긴다. Android는 Chrome intent(`intent://…#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=…;end`), iOS는 `x-safari-https://`. 1.5초 뒤에도 화면이 그대로 보이면 링크 복사 안내를 띄운다. 일반 브라우저에서는 기존처럼 새 탭 링크다. User-Agent로 앱을 판별하며 값은 GA로 보내지 않는다.
+- `exception`에 `error_name`, `script_group`을 추가했다. 둘 다 고정 허용 목록 값만 전송하고 원문 메시지·파일명·스택·URL은 보내지 않는다. `measurement_version`은 3을 유지한다.
+- 새 파라미터 `error_name`, `script_group`은 GA 맞춤 측정기준 등록 전까지 보고서에서 볼 수 없다. 등록은 `deploy/ga_setup.py`(`--dry-run` 먼저)로 하며 승인 후 한다. 코드 변경만으로 GA 설정은 바뀌지 않는다.
+- `webgl_fallback`은 기존 맞춤 측정기준 `action`·`result`를 쓴다. `action` 허용 값에 `copy`를 추가했다.

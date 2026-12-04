@@ -221,6 +221,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   // the spotlight tour: first visit, ?guide=1 (from the guide page), or the ? menu
   const [coach, setCoach] = useState(() => new URLSearchParams(location.search).has("guide") || (!initialScene && !readShare(location.search) && !guideSeen()));
   const [webglFallback, setWebglFallback] = useState(() => !webgl2Available());
+  const [mapLoaded, setMapLoaded] = useState(false);
   useEffect(() => {
     const u = new URL(location.href);
     if (u.searchParams.has("guide")) {
@@ -926,6 +927,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         onStyleBusy={busy=>{styleBusy.current=busy;}}
         onReady={mapReady}
         onWebglFallback={setWebglFallback}
+        onMapLoaded={setMapLoaded}
         onExport={() => setExportOpen(true)}
         onFilm={() => beginFilm()}
         onScene={openScene}
@@ -1289,7 +1291,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           setCoach(true);
         }}
       />
-      {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback }) && <Coach onClose={() => setCoach(false)} />)}
+      {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback, mapLoaded }) && <Coach onClose={() => setCoach(false)} />)}
 
       {sceneDraft && <SceneDialog scene={sceneDraft.scene} initialName={sceneDraft.name} unsupportedSelection={sceneDraft.unsupported} scenes={scenes} onClose={() => setSceneDraft(null)} onLibrary={() => {setSceneDraft(null);setLibraryTab("scenes");setDrawer(true);}} />}
       {!filming && <Suspense fallback={null}><Annotations map={annotationMap} pins={pins} setPins={setPins} shared={viewingSnapshot} onPersonal={()=>{setPins(personalAnnotations());setViewingSnapshot(false);}} setPicking={setPickingPin} onOpen={()=>{setSelectedId(null);clearExtra();setDrawer(false);}} onShare={openScene} otherSelection={selectedId ?? feat?.id ?? ""}/></Suspense>}
