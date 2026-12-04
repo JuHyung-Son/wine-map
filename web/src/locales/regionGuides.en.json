@@ -26,58 +26,647 @@
   },
   "regions": {
     "burgundy": {
-      "title": "Burgundy wine map: villages, climats and appellations",
-      "description": "Explore Burgundy villages and vineyard climats on an interactive wine map. Understand Regional, Village, Premier Cru and Grand Cru labels, with sources and coverage notes.",
-      "intro": "A Burgundy label can name a broad appellation, a village or a particular vineyard site. Use the map to put those names in place before comparing nearby vineyards.",
+      "title": "Burgundy wine map: regions, villages and climats",
+      "description": "Interactive Burgundy wine map: Chablis, Côte de Nuits, Côte de Beaune, Chalonnaise, Mâconnais. Find 44 villages, 33 Grand Crus and Premier Cru climats.",
+      "intro": "Burgundy (Bourgogne) labels name places at four levels: a regional appellation, a village, a Premier Cru climat or a single Grand Cru. This interactive Burgundy wine map puts those names on the ground, from Chablis in the north to the Mâconnais in the south, so you can see where a village or vineyard sits before you compare bottles.",
       "sections": [
-        {"title":"Read the appellation before comparing vineyards","text":"Burgundy is commonly explained through Regional, Village, Premier Cru and Grand Cru levels. Premier Cru sites belong to village appellations; Grand Cru names identify their own appellations. A similar-sounding place name does not establish the same classification."},
-        {"title":"Explore the Côte de Nuits and Côte de Beaune","text":"Start with village names such as Gevrey-Chambertin, Meursault and Puligny-Montrachet, then zoom in to the mapped vineyard sites. WineGIS lets you compare their relative positions without treating a producer's address as the location of every vineyard it uses."},
-        {"title":"What does a climat mean?","text":"In Burgundy, a climat is a named vineyard site. Locate the name, read the mapped feature's appellation and check the source rather than assuming every named plot has the same status. The map is a starting point for understanding the label, not a substitute for the appellation rules."}
+        {
+          "title": "Burgundy wine regions map: five areas from Chablis to the Mâconnais",
+          "text": "The BIVB, Burgundy's wine trade body, divides the vineyard into five wine-producing regions, listed from north to south: Chablis, the Grand Auxerrois and the Châtillonnais; the Côte de Nuits; the Côte de Beaune; the Côte Chalonnaise and the Couchois; and the Mâconnais. The map's navigation uses the same areas, plus Regional Burgundy for appellations that span several of them. The Côte de Nuits and the Côte de Beaune together make up the Côte d'Or, which runs from Dijon to the Maranges."
+        },
+        {
+          "title": "Burgundy's four levels: regional, village, Premier Cru and Grand Cru",
+          "text": "According to the BIVB, Burgundy has 84 appellations: 7 regional, 44 village and 33 Grand Cru, with Premier Cru climats classified inside the village appellations. A Premier Cru is not an appellation of its own. It is a named climat within a village appellation, written on the label after the village, as in Chablis Premier Cru Montée de Tonnerre. A Grand Cru is an appellation of its own, and its label shows the climat name instead of the village, as in Corton, Montrachet or Clos de Tart. On the map, regional and village appellations are drawn as outlined areas and Premier Cru and Grand Cru vineyards sit inside them."
+        },
+        {
+          "title": "Côte de Nuits: Gevrey-Chambertin to Nuits-Saint-Georges",
+          "text": "Between Dijon and Corgoloin the Côte de Nuits runs along a narrow strip of hillside about 20 km long and in places only 200 m wide, according to the BIVB. It is mainly reputed for red wines, with a select few whites, and the BIVB calls it a paradise for Pinot Noir, the grape used for most of Burgundy's Grands Crus. On the map you can find villages from Marsannay to Nuits-Saint-Georges, including Gevrey-Chambertin, Chambolle-Musigny and Vosne-Romanée, and Grand Crus such as Chambertin, Clos de Vougeot, Musigny and Romanée-Conti.",
+          "links": [
+            {
+              "name": "Marsannay",
+              "kind": "climat",
+              "id": "marsannay"
+            },
+            {
+              "name": "Fixin",
+              "kind": "climat",
+              "id": "fixin"
+            },
+            {
+              "name": "Gevrey-Chambertin",
+              "kind": "climat",
+              "id": "gevrey-chambertin"
+            },
+            {
+              "name": "Morey-Saint-Denis",
+              "kind": "climat",
+              "id": "morey-saint-denis"
+            },
+            {
+              "name": "Chambolle-Musigny",
+              "kind": "climat",
+              "id": "chambolle-musigny"
+            },
+            {
+              "name": "Vougeot",
+              "kind": "climat",
+              "id": "vougeot"
+            },
+            {
+              "name": "Vosne-Romanée",
+              "kind": "climat",
+              "id": "vosne-romanee"
+            },
+            {
+              "name": "Nuits-Saint-Georges",
+              "kind": "climat",
+              "id": "nuits-saint-georges"
+            },
+            {
+              "name": "Chambertin",
+              "kind": "climat",
+              "id": "chambertin"
+            },
+            {
+              "name": "Clos de Vougeot",
+              "kind": "climat",
+              "id": "clos-de-vougeot"
+            },
+            {
+              "name": "Musigny",
+              "kind": "climat",
+              "id": "musigny"
+            },
+            {
+              "name": "Romanée-Conti",
+              "kind": "climat",
+              "id": "romanee-conti"
+            }
+          ]
+        },
+        {
+          "title": "Côte de Beaune: reds around Beaune, whites from Meursault south",
+          "text": "The Côte de Beaune covers 20 km from Ladoix-Serrigny to the Maranges. Around the town of Beaune the vineyards are mainly planted with Pinot Noir, in Volnay, Pommard and Ladoix among others, and Chardonnay makes a few marvels on the hill of Corton. From Meursault onwards Chardonnay dominates, according to the BIVB. The map shows these villages and the Côte de Beaune Grand Crus, among them Corton, Corton-Charlemagne and Montrachet.",
+          "links": [
+            {
+              "name": "Aloxe-Corton",
+              "kind": "climat",
+              "id": "aloxe-corton"
+            },
+            {
+              "name": "Beaune",
+              "kind": "climat",
+              "id": "beaune"
+            },
+            {
+              "name": "Pommard",
+              "kind": "climat",
+              "id": "pommard"
+            },
+            {
+              "name": "Volnay",
+              "kind": "climat",
+              "id": "volnay"
+            },
+            {
+              "name": "Meursault",
+              "kind": "climat",
+              "id": "meursault"
+            },
+            {
+              "name": "Puligny-Montrachet",
+              "kind": "climat",
+              "id": "puligny-montrachet"
+            },
+            {
+              "name": "Chassagne-Montrachet",
+              "kind": "climat",
+              "id": "chassagne-montrachet"
+            },
+            {
+              "name": "Corton",
+              "kind": "climat",
+              "id": "corton"
+            },
+            {
+              "name": "Corton-Charlemagne",
+              "kind": "climat",
+              "id": "corton-charlemagne"
+            },
+            {
+              "name": "Montrachet",
+              "kind": "climat",
+              "id": "montrachet"
+            }
+          ]
+        },
+        {
+          "title": "Chablis and the Grand Auxerrois",
+          "text": "The Chablis vineyards spread over around 20 communes along the Serein valley, on clay-limestone soils, and Chardonnay is used for all Chablis wines, says the BIVB. Chablis has four levels: Petit Chablis, Chablis, Chablis Premier Cru and Chablis Grand Cru. Chablis Grand Cru is a single appellation whose label adds a climat name. The Grand Auxerrois, south and east of Chablis, adds the village appellations Irancy, Saint-Bris and Vézelay.",
+          "links": [
+            {
+              "name": "Chablis",
+              "kind": "climat",
+              "id": "chablis"
+            },
+            {
+              "name": "Petit Chablis",
+              "kind": "climat",
+              "id": "petit-chablis"
+            },
+            {
+              "name": "Chablis Grand Cru",
+              "kind": "climat",
+              "id": "chablis-grand-cru"
+            },
+            {
+              "name": "Irancy",
+              "kind": "climat",
+              "id": "irancy"
+            },
+            {
+              "name": "Saint-Bris",
+              "kind": "climat",
+              "id": "saint-bris"
+            },
+            {
+              "name": "Vézelay",
+              "kind": "climat",
+              "id": "vezelay"
+            }
+          ]
+        },
+        {
+          "title": "Côte Chalonnaise and the Mâconnais",
+          "text": "The Côte Chalonnaise, about 25 km long and 7 km wide, is the natural extension of the Côte de Beaune to the south. Its village appellations are Bouzeron, Rully, Mercurey, Givry and Montagny, and Bouzeron is the only village appellation made entirely from Aligoté. The Mâconnais is the southernmost terroir, a strip of vines about 35 km long where Chardonnay is 80% of the plantings and Gamay largely replaces Pinot Noir for reds. Its village appellations include Pouilly-Fuissé, Pouilly-Loché, Pouilly-Vinzelles, Saint-Véran and Viré-Clessé.",
+          "links": [
+            {
+              "name": "Bouzeron",
+              "kind": "climat",
+              "id": "bouzeron"
+            },
+            {
+              "name": "Rully",
+              "kind": "climat",
+              "id": "rully"
+            },
+            {
+              "name": "Mercurey",
+              "kind": "climat",
+              "id": "mercurey"
+            },
+            {
+              "name": "Givry",
+              "kind": "climat",
+              "id": "givry"
+            },
+            {
+              "name": "Montagny",
+              "kind": "climat",
+              "id": "montagny"
+            },
+            {
+              "name": "Pouilly-Fuissé",
+              "kind": "climat",
+              "id": "pouilly-fuisse"
+            },
+            {
+              "name": "Pouilly-Loché",
+              "kind": "climat",
+              "id": "pouilly-loche"
+            },
+            {
+              "name": "Pouilly-Vinzelles",
+              "kind": "climat",
+              "id": "pouilly-vinzelles"
+            },
+            {
+              "name": "Saint-Véran",
+              "kind": "climat",
+              "id": "saint-veran"
+            },
+            {
+              "name": "Viré-Clessé",
+              "kind": "climat",
+              "id": "vire-clesse"
+            }
+          ]
+        },
+        {
+          "title": "What does a climat mean?",
+          "text": "In Burgundy, a climat is a named vineyard site, and the BIVB notes that a clos is a climat surrounded by walls. Locate the name, read the mapped feature's appellation and check the source rather than assuming every named plot has the same status. The map is a starting point for understanding the label, not a substitute for the appellation rules."
+        },
+        {
+          "title": "Find domaines and producers on the map",
+          "text": "WineGIS places Burgundy domaines and merchants where an address could be verified, among them Domaine de la Romanée-Conti in Vosne-Romanée, Domaine Armand Rousseau in Gevrey-Chambertin, Domaine Georges Roumier in Chambolle-Musigny, Domaine Leflaive in Puligny-Montrachet and La Chablisienne in Chablis. Joseph Drouhin and Louis Jadot, both in Beaune, have their own pages. A pin shows a winery address, not the vineyards a producer farms, so read the appellation of each wine to see where its grapes grow.",
+          "links": [
+            {
+              "name": "Domaine de la Romanée-Conti",
+              "kind": "producer",
+              "id": "domaine-de-la-romanee-conti"
+            },
+            {
+              "name": "Domaine Armand Rousseau",
+              "kind": "producer",
+              "id": "domaine-armand-rousseau"
+            },
+            {
+              "name": "Domaine Georges Roumier",
+              "kind": "producer",
+              "id": "domaine-georges-roumier"
+            },
+            {
+              "name": "Domaine Leflaive",
+              "kind": "producer",
+              "id": "domaine-leflaive"
+            },
+            {
+              "name": "La Chablisienne",
+              "kind": "producer",
+              "id": "la-chablisienne"
+            },
+            {
+              "name": "Joseph Drouhin",
+              "kind": "producer",
+              "id": "domaine-joseph-drouhin"
+            },
+            {
+              "name": "Louis Jadot",
+              "kind": "producer",
+              "id": "louis-jadot"
+            }
+          ]
+        },
+        {
+          "title": "Compare Burgundy with other regions",
+          "text": "Switch regions on the same map to see how other labels name their places.",
+          "links": [
+            {
+              "name": "Bordeaux",
+              "kind": "guide",
+              "id": "bordeaux"
+            },
+            {
+              "name": "Champagne",
+              "kind": "guide",
+              "id": "champagne"
+            },
+            {
+              "name": "Beaujolais",
+              "kind": "guide",
+              "id": "beaujolais"
+            },
+            {
+              "name": "Jura",
+              "kind": "guide",
+              "id": "jura"
+            },
+            {
+              "name": "Rhône",
+              "kind": "guide",
+              "id": "rhone"
+            }
+          ]
+        }
       ],
-      "limitations":"The detailed vineyard view focuses on the coverage present in WineGIS, particularly the Côte d’Or. It is not a complete parcel inventory for all Burgundy. INAO reference boundaries, locality names and producer information have different meanings; they do not establish current ownership."
+      "limitations": "The detailed vineyard view focuses on the coverage present in WineGIS, particularly the Côte d’Or. It is not a complete parcel inventory for all Burgundy. INAO reference boundaries, locality names and producer information have different meanings; they do not establish current ownership, and not every producer has a pin. Published totals of Premier Cru climats differ between sources, so use the map and the appellation rules rather than a single count."
     },
     "barolo": {
-      "title": "Barolo wine map: MGA areas and villages",
-      "description": "Explore Barolo's villages and MGA geographical mentions on a wine map. Learn what MGA names mean and distinguish appellations, administrative areas and producer locations.",
-      "intro": "Barolo comes from the Langhe in Piedmont, Italy. Its place names become easier to follow when you separate the DOCG, villages, additional geographical mentions and individual producers.",
+      "title": "Barolo Wine Map: MGA Areas and Producers in 3D",
+      "description": "Explore a 3D Barolo wine map with the DOCG zone, villages, MGA areas and producer locations. See how MGA names differ from winery addresses.",
+      "intro": "This Barolo wine map shows the DOCG zone, villages, MGA areas and producer locations in 3D. Barolo comes from the Langhe in Piedmont, Italy, and its place names are easier to follow once you separate the DOCG, villages, MGA (additional geographical mentions) and individual producers.",
       "sections": [
-        {"title":"What is an MGA?","text":"MGA means Menzione Geografica Aggiuntiva: an additional geographical mention. Barolo's MGA names were formally recognised in the production rules in 2010. They identify geography; WineGIS does not present them as Burgundy-style Premier Cru or Grand Cru rankings."},
-        {"title":"Start with the villages","text":"Explore names such as Barolo, La Morra and Serralunga d’Alba to get your bearings, then read the available geographical and producer details. The production zone includes all or part of several municipalities, so a municipal outline is not automatically the DOCG boundary."},
-        {"title":"Separate producer and vineyard locations","text":"A producer marker can help locate the winery, but it does not prove ownership or identify every vineyard supplying a wine. Use the detail panel and its sources to distinguish a producer's address from a named geographical area."}
+        {
+          "title": "What is an MGA?",
+          "text": "MGA means Menzione Geografica Aggiuntiva: an additional geographical mention. Barolo's MGA names were formally recognised in the production rules in 2010. They identify geography; WineGIS does not present them as Burgundy-style Premier Cru or Grand Cru rankings."
+        },
+        {
+          "title": "Start with the villages",
+          "text": "Explore names such as Barolo, La Morra and Serralunga d’Alba to get your bearings, then read the available geographical and producer details. The production zone includes all or part of several municipalities, so a municipal outline is not automatically the DOCG boundary."
+        },
+        {
+          "title": "Separate producer and vineyard locations",
+          "text": "A producer marker can help locate the winery, but it does not prove ownership or identify every vineyard supplying a wine. Use the detail panel and its sources to distinguish a producer's address from a named geographical area."
+        }
       ],
-      "limitations":"WineGIS currently emphasises appellation information, MGA names and producers in Barolo. Municipal reference boundaries shown for some places are not the complete DOCG boundary or a vineyard ownership map. Missing geometry is not filled with an invented vineyard outline."
+      "limitations": "WineGIS currently emphasises appellation information, MGA names and producers in Barolo. Municipal reference boundaries shown for some places are not the complete DOCG boundary or a vineyard ownership map. Missing geometry is not filled with an invented vineyard outline."
     },
     "napa-valley": {
       "title": "Napa Valley wine map: AVAs, wineries and vineyard locations",
       "description": "Explore Napa Valley AVAs and available winery and vineyard locations. Distinguish appellation boundaries from winery addresses and uncertain vineyard points.",
       "intro": "Napa Valley is both a familiar wine name and an American Viticultural Area. Use the map to understand the smaller named AVAs and how winery addresses relate to the surrounding geography.",
       "sections": [
-        {"title":"Read an AVA as a geographical area","text":"An American Viticultural Area identifies a defined grape-growing region. Napa Valley contains smaller, nested AVAs. These geographical boundaries are not individual vineyard ownership lines or a Burgundy-style quality ranking."},
-        {"title":"Compare places along the valley and hills","text":"Search for names such as Oakville, Rutherford and Stags Leap District, then compare their locations on the map. Check each detail panel for the meaning and source of its boundary rather than assuming the same thing is represented by every outline."},
-        {"title":"A winery pin is not a vineyard boundary","text":"A winery or tasting-room address may differ from the land where grapes are grown. WineGIS distinguishes producer locations, vineyard points and reference boundaries. An uncertain or approximate point remains labelled as such; a search result alone does not establish a vineyard's exact position."},
-        {"title":"Where are Opus One, Aubert and Far Niente?","text":"Their official addresses place Opus One at 7900 Saint Helena Highway, Oakville; Far Niente at 1350 Acacia Drive, Oakville; and Aubert at 333 Silverado Trail, Calistoga. These locate the wineries, not every vineyard supplying their wines or the extent of vineyard ownership."}
-      ],
-      "limitations":"Not every Napa Valley vineyard has a verified location in WineGIS. Approximate and unresolved locations remain distinct from confirmed information. AVA map layers are references; the official federal descriptions take precedence. Personal markers are your notes, not verified vineyard records."
-    },
-    "bordeaux": {
-      "title": "Bordeaux wine map: appellations, banks and classified châteaux",
-      "description": "Explore Bordeaux appellations and classified châteaux on an interactive wine map. Separate the Left and Right Bank, AOC zones and Bordeaux's different classifications.",
-      "intro": "A Bordeaux label can name a regional appellation, a commune appellation such as Pauillac or Saint-Émilion, and sometimes a classification. Use the map to place the château and its appellation before comparing them.",
-      "sections": [
         {
-          "title": "Left Bank, Right Bank and the rivers",
-          "text": "The Garonne and the Dordogne meet to form the Gironde estuary. The Médoc and the Graves lie on the western side, often called the Left Bank; Saint-Émilion and Pomerol lie around Libourne on the Right Bank. Use the AOC zone colours to see where each appellation sits."
+          "title": "Read an AVA as a geographical area",
+          "text": "An American Viticultural Area identifies a defined grape-growing region. Napa Valley contains smaller, nested AVAs. These geographical boundaries are not individual vineyard ownership lines or a Burgundy-style quality ranking."
         },
         {
-          "title": "Classifications are separate systems",
-          "text": "Bordeaux has several classifications, including the 1855 classification, the Graves classification and the Saint-Émilion classification. They were drawn up at different times under different rules, so a rank in one is not equivalent to a rank in another. Many estates are not classified at all."
+          "title": "Compare places along the valley and hills",
+          "text": "Search for names such as Oakville, Rutherford and Stags Leap District, then compare their locations on the map. Check each detail panel for the meaning and source of its boundary rather than assuming the same thing is represented by every outline."
+        },
+        {
+          "title": "A winery pin is not a vineyard boundary",
+          "text": "A winery or tasting-room address may differ from the land where grapes are grown. WineGIS distinguishes producer locations, vineyard points and reference boundaries. An uncertain or approximate point remains labelled as such; a search result alone does not establish a vineyard's exact position."
+        },
+        {
+          "title": "Where are Opus One, Aubert and Far Niente?",
+          "text": "Their official addresses place Opus One at 7900 Saint Helena Highway, Oakville; Far Niente at 1350 Acacia Drive, Oakville; and Aubert at 333 Silverado Trail, Calistoga. These locate the wineries, not every vineyard supplying their wines or the extent of vineyard ownership."
+        }
+      ],
+      "limitations": "Not every Napa Valley vineyard has a verified location in WineGIS. Approximate and unresolved locations remain distinct from confirmed information. AVA map layers are references; the official federal descriptions take precedence. Personal markers are your notes, not verified vineyard records."
+    },
+    "bordeaux": {
+      "title": "Bordeaux wine map: appellations and châteaux",
+      "description": "Interactive Bordeaux wine map: Médoc, Pauillac, Margaux, Saint-Émilion, Pomerol, Sauternes and more, with 191 classified châteaux and sources.",
+      "intro": "A Bordeaux label can name a regional appellation, a commune appellation such as Pauillac or Saint-Émilion, and sometimes a classification. This interactive Bordeaux wine map shows the appellation zones of the Gironde, from the Médoc and Graves to Saint-Émilion, Pomerol and Entre-deux-Mers, together with 191 classified châteaux. Find the place first, then compare the bottles.",
+      "sections": [
+        {
+          "title": "Bordeaux wine regions map: Left Bank, Right Bank and Entre-deux-Mers",
+          "text": "The Garonne and the Dordogne meet to form the Gironde estuary, and Bordeaux's vineyards are arranged around those rivers. The Bordeaux Wine Council describes six winegrowing areas: Bordeaux, Bordeaux Supérieur and Crémant; Graves and Sauternes; Entre-deux-Mers; Saint-Émilion, Pomerol and Fronsac; the Médoc; and Blaye and Bourg. The map's navigation follows the same six areas. The Médoc and Graves lie on the Left Bank, Saint-Émilion and Pomerol around Libourne on the Right Bank, and Entre-deux-Mers fills the land between the two rivers."
+        },
+        {
+          "title": "Médoc appellations: Pauillac, Margaux, Saint-Julien and Saint-Estèphe",
+          "text": "The Médoc has eight appellations and the map draws all eight: the wider Médoc and Haut-Médoc, and six communal appellations, Margaux, Saint-Julien, Pauillac, Saint-Estèphe, Listrac-Médoc and Moulis. A communal appellation covers a named area; Médoc and Haut-Médoc cover wider ground. Click a zone to see which appellation a château belongs to before you read its label.",
+          "links": [
+            {
+              "name": "Médoc",
+              "kind": "bx",
+              "id": "bx-medoc"
+            },
+            {
+              "name": "Haut-Médoc",
+              "kind": "bx",
+              "id": "bx-haut-medoc"
+            },
+            {
+              "name": "Margaux",
+              "kind": "bx",
+              "id": "bx-margaux"
+            },
+            {
+              "name": "Saint-Julien",
+              "kind": "bx",
+              "id": "bx-saint-julien"
+            },
+            {
+              "name": "Pauillac",
+              "kind": "bx",
+              "id": "bx-pauillac"
+            },
+            {
+              "name": "Saint-Estèphe",
+              "kind": "bx",
+              "id": "bx-saint-estephe"
+            },
+            {
+              "name": "Listrac-Médoc",
+              "kind": "bx",
+              "id": "bx-listrac-medoc"
+            },
+            {
+              "name": "Moulis",
+              "kind": "bx",
+              "id": "bx-moulis"
+            }
+          ]
+        },
+        {
+          "title": "Graves, Pessac-Léognan, Sauternes and Barsac",
+          "text": "The Bordeaux Wine Council calls Graves the birthplace of Bordeaux winemaking and says its name comes from its gravelly soils, gravel deposited over centuries that brings warmth and natural drainage. The area makes red wines, dry whites and sweet wines. On the map you can find Graves and Pessac-Léognan, and Sauternes and Barsac, the appellations of the classified sweet whites.",
+          "links": [
+            {
+              "name": "Graves",
+              "kind": "bx",
+              "id": "bx-graves"
+            },
+            {
+              "name": "Pessac-Léognan",
+              "kind": "bx",
+              "id": "bx-pessac-leognan"
+            },
+            {
+              "name": "Sauternes",
+              "kind": "bx",
+              "id": "bx-sauternes"
+            },
+            {
+              "name": "Barsac",
+              "kind": "bx",
+              "id": "bx-barsac"
+            }
+          ]
+        },
+        {
+          "title": "Saint-Émilion, Pomerol and the Right Bank appellations",
+          "text": "Around Libourne and along the Dordogne the map draws Saint-Émilion Grand Cru, the neighbouring Lussac-, Montagne-, Puisseguin- and Saint-Georges-Saint-Émilion, Pomerol, Lalande-de-Pomerol, Fronsac and Canon Fronsac. Saint-Émilion Grand Cru is drawn in place of the plain Saint-Émilion appellation, which repeats the same ground and is searchable but not drawn.",
+          "links": [
+            {
+              "name": "Saint-Émilion Grand Cru",
+              "kind": "bx",
+              "id": "bx-saint-emilion-grand-cru"
+            },
+            {
+              "name": "Lussac-Saint-Émilion",
+              "kind": "bx",
+              "id": "bx-lussac-saint-emilion"
+            },
+            {
+              "name": "Montagne-Saint-Émilion",
+              "kind": "bx",
+              "id": "bx-montagne-saint-emilion"
+            },
+            {
+              "name": "Puisseguin-Saint-Émilion",
+              "kind": "bx",
+              "id": "bx-puisseguin-saint-emilion"
+            },
+            {
+              "name": "Saint-Georges-Saint-Émilion",
+              "kind": "bx",
+              "id": "bx-saint-georges-saint-emilion"
+            },
+            {
+              "name": "Pomerol",
+              "kind": "bx",
+              "id": "bx-pomerol"
+            },
+            {
+              "name": "Lalande-de-Pomerol",
+              "kind": "bx",
+              "id": "bx-lalande-de-pomerol"
+            },
+            {
+              "name": "Fronsac",
+              "kind": "bx",
+              "id": "bx-fronsac"
+            },
+            {
+              "name": "Canon Fronsac",
+              "kind": "bx",
+              "id": "bx-canon-fronsac"
+            }
+          ]
+        },
+        {
+          "title": "Entre-deux-Mers, Blaye, Bourg and the Côtes de Bordeaux",
+          "text": "Entre-deux-Mers lies between the two rivers, and the Bordeaux Wine Council describes it as a source of refreshing dry white wines. The map also draws the Côtes de Bordeaux appellations Blaye, Cadillac, Castillon and Francs, the Côtes de Bourg, Graves de Vayres, and the smaller appellations Loupiac, Cadillac and Sainte-Croix-du-Mont.",
+          "links": [
+            {
+              "name": "Entre-deux-Mers",
+              "kind": "bx",
+              "id": "bx-entre-deux-mers"
+            },
+            {
+              "name": "Côtes de Bordeaux Blaye",
+              "kind": "bx",
+              "id": "bx-cotes-de-bordeaux-blaye"
+            },
+            {
+              "name": "Côtes de Bourg, Bourg et Bourgeais",
+              "kind": "bx",
+              "id": "bx-cotes-de-bourg-bourg-et-bourgeais"
+            },
+            {
+              "name": "Côtes de Bordeaux Cadillac",
+              "kind": "bx",
+              "id": "bx-cotes-de-bordeaux-cadillac"
+            },
+            {
+              "name": "Côtes de Bordeaux Castillon",
+              "kind": "bx",
+              "id": "bx-cotes-de-bordeaux-castillon"
+            },
+            {
+              "name": "Côtes de Bordeaux Francs",
+              "kind": "bx",
+              "id": "bx-cotes-de-bordeaux-francs"
+            },
+            {
+              "name": "Graves de Vayres",
+              "kind": "bx",
+              "id": "bx-graves-de-vayres"
+            },
+            {
+              "name": "Loupiac",
+              "kind": "bx",
+              "id": "bx-loupiac"
+            },
+            {
+              "name": "Sainte-Croix-du-Mont",
+              "kind": "bx",
+              "id": "bx-sainte-croix-du-mont"
+            }
+          ]
+        },
+        {
+          "title": "Bordeaux classifications: 1855, Graves and Saint-Émilion",
+          "text": "The Bordeaux Wine Council lists five classifications: 1855, Graves, Saint-Émilion, Crus Bourgeois du Médoc and Crus Artisans. The map shows 191 classified châteaux from the 1855 Médoc, 1855 Sauternes-Barsac, Graves and Saint-Émilion lists; Crus Bourgeois and Crus Artisans are not on the map. The 1855 classification ranked red wines of the Médoc, one Graves red (Château Haut-Brion) and the sweet whites of Sauternes and Barsac. According to the Bordeaux Wine Council it was revised once, in 1973, when Château Mouton Rothschild became a First Growth, giving the five red First Growths Lafite Rothschild, Latour, Margaux, Haut-Brion and Mouton Rothschild. The Saint-Émilion classification belongs to the Saint-Émilion Grand Cru appellation and is revised every ten years; INAO's 2022 list names 14 Premiers Grands Crus Classés and 71 Grands Crus Classés. The lists were drawn up at different times under different rules, so a rank in one is not equivalent to a rank in another.",
+          "links": [
+            {
+              "name": "Château Lafite Rothschild",
+              "kind": "chateau",
+              "id": "ch-chateau-lafite-rothschild"
+            },
+            {
+              "name": "Château Latour",
+              "kind": "chateau",
+              "id": "ch-chateau-latour"
+            },
+            {
+              "name": "Château Margaux",
+              "kind": "chateau",
+              "id": "ch-chateau-margaux"
+            },
+            {
+              "name": "Château Haut-Brion",
+              "kind": "chateau",
+              "id": "ch-chateau-haut-brion"
+            },
+            {
+              "name": "Château Mouton Rothschild",
+              "kind": "chateau",
+              "id": "ch-chateau-mouton-rothschild"
+            },
+            {
+              "name": "Château d'Yquem",
+              "kind": "chateau",
+              "id": "ch-chateau-d-yquem"
+            },
+            {
+              "name": "Château Talbot",
+              "kind": "producer",
+              "id": "chateau-talbot"
+            }
+          ]
+        },
+        {
+          "title": "Find châteaux and producers on the map",
+          "text": "Besides the classified châteaux, WineGIS places producers whose location could be verified, for example Pomerol estates such as Petrus, Château La Conseillante and Château L'Évangile, and Médoc estates such as Château Chasse-Spleen and Château Sociando-Mallet. Pomerol's estates appear in none of the five classifications above, and not being classified says nothing about quality. A producer is pinned only where its address could be checked: many producers are searchable without a pin, and a pin shows an address, not the vineyards the estate farms.",
+          "links": [
+            {
+              "name": "Petrus",
+              "kind": "producer",
+              "id": "petrus"
+            },
+            {
+              "name": "Château La Conseillante",
+              "kind": "producer",
+              "id": "chateau-la-conseillante"
+            },
+            {
+              "name": "Château L’Évangile",
+              "kind": "producer",
+              "id": "chateau-l-evangile"
+            },
+            {
+              "name": "Château Chasse-Spleen",
+              "kind": "producer",
+              "id": "bordeaux-rvf-400103"
+            },
+            {
+              "name": "Château Sociando-Mallet",
+              "kind": "producer",
+              "id": "bordeaux-rvf-400468"
+            }
+          ]
         },
         {
           "title": "A château is not a vineyard outline",
-          "text": "A château marker shows where the estate is located; it does not outline every plot the estate farms. Check the appellation in the detail panel and its sources rather than inferring it from the nearest boundary."
+          "text": "A château marker shows where the estate is located; it does not outline every plot the estate farms. Check the appellation in the detail panel and its sources rather than inferring it from the nearest boundary. The regional appellations Bordeaux, Bordeaux Supérieur and Crémant de Bordeaux are not drawn as zones, to keep the map readable, but you can still search for them."
+        },
+        {
+          "title": "Compare Bordeaux with other regions",
+          "text": "Switch regions on the same map to see how other labels name their places.",
+          "links": [
+            {
+              "name": "Burgundy",
+              "kind": "guide",
+              "id": "burgundy"
+            },
+            {
+              "name": "Southwest France",
+              "kind": "guide",
+              "id": "southwest-france"
+            },
+            {
+              "name": "Rhône",
+              "kind": "guide",
+              "id": "rhone"
+            },
+            {
+              "name": "Loire Valley",
+              "kind": "guide",
+              "id": "loire-valley"
+            },
+            {
+              "name": "Napa Valley",
+              "kind": "guide",
+              "id": "napa-valley"
+            }
+          ]
         }
       ],
-      "limitations": "WineGIS shows INAO reference boundaries for Bordeaux appellations and a selection of classified châteaux. It is not a complete list of Bordeaux estates or a map of vineyard ownership. Classifications can change between editions; consult the official sources for current status."
+      "limitations": "WineGIS shows INAO reference boundaries for Bordeaux appellations, 191 classified châteaux and producers with a verified location. It is not a complete list of Bordeaux estates or a map of vineyard ownership, and not every producer has a pin. Classifications can change between editions; consult the official sources for current status."
     },
     "champagne": {
       "title": "Champagne wine map: districts, villages and vineyard plots",

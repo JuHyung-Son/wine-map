@@ -26,58 +26,647 @@
   },
   "regions": {
     "burgundy": {
-      "title": "부르고뉴 와인 지도: 마을·클리마·등급 알아보기",
-      "description": "부르고뉴 마을과 포도밭 클리마를 지도에서 탐색하세요. 레지오날·빌라주·프르미에 크뤼·그랑 크뤼의 의미와 데이터 출처·제공 범위를 안내합니다.",
-      "intro": "부르고뉴 와인 라벨에는 넓은 원산지부터 마을, 특정 포도밭의 이름까지 등장합니다. 이름이 어디를 가리키는지 지도에서 찾은 뒤 인접한 밭을 비교해 보세요.",
+      "title": "부르고뉴 와인 지도: 산지, 마을, 클리마",
+      "description": "부르고뉴 와인 지도에서 샤블리, 코트 드 뉘, 코트 드 본, 코트 샬로네즈, 마코네를 탐색하세요. 마을 44곳, 그랑 크뤼 33곳, 프르미에 크뤼 클리마를 안내합니다.",
+      "intro": "부르고뉴(Bourgogne) 라벨은 지역 원산지, 마을, 프르미에 크뤼 클리마, 단일 그랑 크뤼의 네 단계로 장소를 부릅니다. 이 부르고뉴 와인 지도는 북쪽의 샤블리에서 남쪽의 마코네까지 그 이름들을 실제 위치에 올려 보여 줍니다. 병을 비교하기 전에 마을이나 밭이 어디에 있는지 확인해 보세요.",
       "sections": [
-        {"title":"포도밭 비교에 앞서 원산지 등급 읽기","text":"부르고뉴는 일반적으로 레지오날·빌라주·프르미에 크뤼·그랑 크뤼의 체계로 설명합니다. 프르미에 크뤼 밭은 마을 원산지에 속하고, 그랑 크뤼는 독립적인 원산지 명칭을 사용합니다. 비슷한 지명이라고 같은 등급을 뜻하지는 않습니다."},
-        {"title":"코트 드 뉘와 코트 드 본 탐색하기","text":"Gevrey-Chambertin, Meursault, Puligny-Montrachet 같은 마을 이름에서 시작해 지도에 표시된 밭으로 확대해 보세요. 생산자의 주소가 그 생산자가 사용하는 모든 밭의 위치라고 가정하지 않고, 밭 사이의 상대적인 위치를 비교할 수 있습니다."},
-        {"title":"클리마는 무엇인가요?","text":"부르고뉴의 클리마는 이름이 붙은 포도밭 구획을 뜻합니다. 이름을 찾은 뒤 해당 항목의 원산지와 출처를 함께 확인하세요. 이름 있는 모든 구획이 같은 지위를 갖는 것은 아닙니다. 지도는 라벨을 이해하는 출발점이며 원산지 규정을 대신하지 않습니다."}
+        {
+          "title": "부르고뉴 와인 산지 지도: 샤블리에서 마코네까지 다섯 구역",
+          "text": "부르고뉴 와인 업계 단체 BIVB는 포도밭을 북쪽에서 남쪽으로 샤블리·그랑 오세루아·샤티요네, 코트 드 뉘, 코트 드 본, 코트 샬로네즈·쿠슈아, 마코네의 다섯 와인 산지로 나눕니다. 지도의 탐색 메뉴도 같은 구역을 쓰고, 여러 구역에 걸친 원산지는 부르고뉴 광역에 모았습니다. 코트 드 뉘와 코트 드 본을 합쳐 코트 도르라 하며, 디종에서 마랑주까지 이어집니다."
+        },
+        {
+          "title": "부르고뉴의 네 단계: 레지오날, 빌라주, 프르미에 크뤼, 그랑 크뤼",
+          "text": "BIVB에 따르면 부르고뉴에는 원산지가 84개 있습니다. 레지오날 7개, 빌라주 44개, 그랑 크뤼 33개이며, 프르미에 크뤼 클리마는 빌라주 원산지 안에서 분류됩니다. 프르미에 크뤼는 독립된 원산지가 아니라 빌라주 원산지 안의 이름 붙은 클리마이고, 라벨에는 Chablis Premier Cru Montée de Tonnerre처럼 마을 이름 뒤에 적습니다. 그랑 크뤼는 그 자체가 하나의 원산지이며, 라벨에는 Corton, Montrachet, Clos de Tart처럼 마을 이름 대신 클리마 이름이 적힙니다. 지도에서 레지오날과 빌라주 원산지는 테두리가 있는 구역으로, 프르미에 크뤼와 그랑 크뤼 밭은 그 안에 그려집니다."
+        },
+        {
+          "title": "코트 드 뉘: 쥬브레 샹베르탱에서 뉘 생 조르주까지",
+          "text": "BIVB에 따르면 코트 드 뉘는 디종과 코르구알룽 사이에서 길이 약 20km, 폭이 좁은 곳은 200m에 불과한 비탈을 따라 이어집니다. 주로 레드 와인으로 이름났고 화이트는 소수이며, BIVB는 부르고뉴 그랑 크뤼 대부분에 쓰이는 피노 누아의 낙원이라고 부릅니다. 지도에서는 마르사네(Marsannay)에서 뉘 생 조르주(Nuits-Saint-Georges)까지의 마을, 특히 쥬브레 샹베르탱(Gevrey-Chambertin), 샹볼 뮈지니(Chambolle-Musigny), 본 로마네(Vosne-Romanée), 그리고 샹베르탱(Chambertin), 클로 드 부조(Clos de Vougeot), 뮈지니(Musigny), 로마네 콩티(Romanée-Conti) 같은 그랑 크뤼를 찾을 수 있습니다.",
+          "links": [
+            {
+              "name": "마르사네(Marsannay)",
+              "kind": "climat",
+              "id": "marsannay"
+            },
+            {
+              "name": "픽생(Fixin)",
+              "kind": "climat",
+              "id": "fixin"
+            },
+            {
+              "name": "쥬브레 샹베르탱(Gevrey-Chambertin)",
+              "kind": "climat",
+              "id": "gevrey-chambertin"
+            },
+            {
+              "name": "모레 생 드니(Morey-Saint-Denis)",
+              "kind": "climat",
+              "id": "morey-saint-denis"
+            },
+            {
+              "name": "샹볼 뮈지니(Chambolle-Musigny)",
+              "kind": "climat",
+              "id": "chambolle-musigny"
+            },
+            {
+              "name": "부조(Vougeot)",
+              "kind": "climat",
+              "id": "vougeot"
+            },
+            {
+              "name": "본 로마네(Vosne-Romanée)",
+              "kind": "climat",
+              "id": "vosne-romanee"
+            },
+            {
+              "name": "뉘 생 조르주(Nuits-Saint-Georges)",
+              "kind": "climat",
+              "id": "nuits-saint-georges"
+            },
+            {
+              "name": "샹베르탱(Chambertin)",
+              "kind": "climat",
+              "id": "chambertin"
+            },
+            {
+              "name": "클로 드 부조(Clos de Vougeot)",
+              "kind": "climat",
+              "id": "clos-de-vougeot"
+            },
+            {
+              "name": "뮈지니(Musigny)",
+              "kind": "climat",
+              "id": "musigny"
+            },
+            {
+              "name": "로마네 콩티(Romanée-Conti)",
+              "kind": "climat",
+              "id": "romanee-conti"
+            }
+          ]
+        },
+        {
+          "title": "코트 드 본: 본 주변은 레드, 뫼르소 남쪽은 화이트",
+          "text": "코트 드 본은 라두아 세리니에서 마랑주까지 20km에 걸쳐 있습니다. BIVB에 따르면 본 마을 주변 포도밭에는 볼네, 포마르, 라두아 등 주로 피노 누아가 심겨 있고 코르통 언덕에서는 샤르도네가 몇 가지 걸작을 만듭니다. 뫼르소부터 남쪽에서는 샤르도네가 우세합니다. 지도에서는 이 마을들과 코르통(Corton), 코르통 샤를마뉴(Corton-Charlemagne), 몽라셰(Montrachet) 같은 코트 드 본의 그랑 크뤼를 볼 수 있습니다.",
+          "links": [
+            {
+              "name": "알록스 코르통(Aloxe-Corton)",
+              "kind": "climat",
+              "id": "aloxe-corton"
+            },
+            {
+              "name": "본(Beaune)",
+              "kind": "climat",
+              "id": "beaune"
+            },
+            {
+              "name": "포마르(Pommard)",
+              "kind": "climat",
+              "id": "pommard"
+            },
+            {
+              "name": "볼네(Volnay)",
+              "kind": "climat",
+              "id": "volnay"
+            },
+            {
+              "name": "뫼르소(Meursault)",
+              "kind": "climat",
+              "id": "meursault"
+            },
+            {
+              "name": "퓔리니 몽라셰(Puligny-Montrachet)",
+              "kind": "climat",
+              "id": "puligny-montrachet"
+            },
+            {
+              "name": "샤샤뉴 몽라셰(Chassagne-Montrachet)",
+              "kind": "climat",
+              "id": "chassagne-montrachet"
+            },
+            {
+              "name": "코르통(Corton)",
+              "kind": "climat",
+              "id": "corton"
+            },
+            {
+              "name": "코르통 샤를마뉴(Corton-Charlemagne)",
+              "kind": "climat",
+              "id": "corton-charlemagne"
+            },
+            {
+              "name": "몽라셰(Montrachet)",
+              "kind": "climat",
+              "id": "montrachet"
+            }
+          ]
+        },
+        {
+          "title": "샤블리와 그랑 오세루아",
+          "text": "BIVB에 따르면 샤블리의 포도밭은 세랭 계곡을 따라 약 20개 마을에 걸쳐 점토 석회질 토양에 펼쳐지며, 모든 샤블리 와인에 샤르도네를 씁니다. 샤블리는 프티 샤블리(Petit Chablis), 샤블리(Chablis), 샤블리 프르미에 크뤼, 샤블리 그랑 크뤼(Chablis Grand Cru)의 네 단계입니다. 샤블리 그랑 크뤼는 라벨에 클리마 이름을 덧붙이는 하나의 원산지입니다. 샤블리의 남쪽과 동쪽에 있는 그랑 오세루아에는 이랑시(Irancy), 생 브리(Saint-Bris), 베즐레(Vézelay) 같은 마을 원산지가 있습니다.",
+          "links": [
+            {
+              "name": "샤블리(Chablis)",
+              "kind": "climat",
+              "id": "chablis"
+            },
+            {
+              "name": "프티 샤블리(Petit Chablis)",
+              "kind": "climat",
+              "id": "petit-chablis"
+            },
+            {
+              "name": "샤블리 그랑 크뤼(Chablis Grand Cru)",
+              "kind": "climat",
+              "id": "chablis-grand-cru"
+            },
+            {
+              "name": "이랑시(Irancy)",
+              "kind": "climat",
+              "id": "irancy"
+            },
+            {
+              "name": "생 브리(Saint-Bris)",
+              "kind": "climat",
+              "id": "saint-bris"
+            },
+            {
+              "name": "베즐레(Vézelay)",
+              "kind": "climat",
+              "id": "vezelay"
+            }
+          ]
+        },
+        {
+          "title": "코트 샬로네즈와 마코네",
+          "text": "코트 샬로네즈는 길이 약 25km, 폭 7km로 코트 드 본이 남쪽으로 자연스럽게 이어진 지역입니다. 마을 원산지로 부즈롱(Bouzeron), 뤼이(Rully), 메르퀴레(Mercurey), 지브리(Givry), 몽타니(Montagny)가 있고, 부즈롱은 전부 알리고테로 만드는 유일한 마을 원산지입니다. 마코네는 가장 남쪽의 산지로 길이 약 35km의 띠 모양이며, 샤르도네가 재배 면적의 80%를 차지하고 레드에는 피노 누아 대신 가메가 주로 쓰입니다. 마을 원산지로 푸이 퓌세(Pouilly-Fuissé), 푸이 로셰(Pouilly-Loché), 푸이 뱅젤(Pouilly-Vinzelles), 생 베랑(Saint-Véran), 비레 클레세(Viré-Clessé) 등이 있습니다.",
+          "links": [
+            {
+              "name": "부즈롱(Bouzeron)",
+              "kind": "climat",
+              "id": "bouzeron"
+            },
+            {
+              "name": "뤼이(Rully)",
+              "kind": "climat",
+              "id": "rully"
+            },
+            {
+              "name": "메르퀴레(Mercurey)",
+              "kind": "climat",
+              "id": "mercurey"
+            },
+            {
+              "name": "지브리(Givry)",
+              "kind": "climat",
+              "id": "givry"
+            },
+            {
+              "name": "몽타니(Montagny)",
+              "kind": "climat",
+              "id": "montagny"
+            },
+            {
+              "name": "푸이 퓌세(Pouilly-Fuissé)",
+              "kind": "climat",
+              "id": "pouilly-fuisse"
+            },
+            {
+              "name": "푸이 로셰(Pouilly-Loché)",
+              "kind": "climat",
+              "id": "pouilly-loche"
+            },
+            {
+              "name": "푸이 뱅젤(Pouilly-Vinzelles)",
+              "kind": "climat",
+              "id": "pouilly-vinzelles"
+            },
+            {
+              "name": "생 베랑(Saint-Véran)",
+              "kind": "climat",
+              "id": "saint-veran"
+            },
+            {
+              "name": "비레 클레세(Viré-Clessé)",
+              "kind": "climat",
+              "id": "vire-clesse"
+            }
+          ]
+        },
+        {
+          "title": "클리마는 무엇인가요?",
+          "text": "부르고뉴의 클리마는 이름이 붙은 포도밭 구획을 뜻하며, BIVB는 클로가 담으로 둘러싸인 클리마라고 설명합니다. 이름을 찾은 뒤 해당 항목의 원산지와 출처를 함께 확인하세요. 이름 있는 모든 구획이 같은 지위를 갖는 것은 아닙니다. 지도는 라벨을 이해하는 출발점이며 원산지 규정을 대신하지 않습니다."
+        },
+        {
+          "title": "지도에서 도멘과 생산자 찾기",
+          "text": "WineGIS는 주소를 확인할 수 있었던 부르고뉴의 도멘과 네고시앙을 표시합니다. 본 로마네의 Domaine de la Romanée-Conti, 쥬브레 샹베르탱의 Domaine Armand Rousseau, 샹볼 뮈지니의 Domaine Georges Roumier, 퓔리니 몽라셰의 Domaine Leflaive, 샤블리의 La Chablisienne이 그 예입니다. 둘 다 본에 있는 Joseph Drouhin과 Louis Jadot은 별도 페이지가 있습니다. 핀은 와이너리 주소일 뿐 생산자가 경작하는 밭이 아니므로, 포도가 자란 곳은 각 와인의 원산지를 확인하세요.",
+          "links": [
+            {
+              "name": "Domaine de la Romanée-Conti",
+              "kind": "producer",
+              "id": "domaine-de-la-romanee-conti"
+            },
+            {
+              "name": "Domaine Armand Rousseau",
+              "kind": "producer",
+              "id": "domaine-armand-rousseau"
+            },
+            {
+              "name": "Domaine Georges Roumier",
+              "kind": "producer",
+              "id": "domaine-georges-roumier"
+            },
+            {
+              "name": "Domaine Leflaive",
+              "kind": "producer",
+              "id": "domaine-leflaive"
+            },
+            {
+              "name": "La Chablisienne",
+              "kind": "producer",
+              "id": "la-chablisienne"
+            },
+            {
+              "name": "Joseph Drouhin",
+              "kind": "producer",
+              "id": "domaine-joseph-drouhin"
+            },
+            {
+              "name": "Louis Jadot",
+              "kind": "producer",
+              "id": "louis-jadot"
+            }
+          ]
+        },
+        {
+          "title": "다른 산지와 비교하기",
+          "text": "같은 지도에서 산지를 바꿔 다른 라벨이 장소를 어떻게 부르는지 살펴보세요.",
+          "links": [
+            {
+              "name": "보르도",
+              "kind": "guide",
+              "id": "bordeaux"
+            },
+            {
+              "name": "샹파뉴",
+              "kind": "guide",
+              "id": "champagne"
+            },
+            {
+              "name": "보졸레",
+              "kind": "guide",
+              "id": "beaujolais"
+            },
+            {
+              "name": "쥐라",
+              "kind": "guide",
+              "id": "jura"
+            },
+            {
+              "name": "론",
+              "kind": "guide",
+              "id": "rhone"
+            }
+          ]
+        }
       ],
-      "limitations":"상세 포도밭 지도는 코트 도르를 중심으로 WineGIS에 확보된 범위를 제공합니다. 부르고뉴 전체의 완전한 필지 목록은 아닙니다. INAO 참고 경계, 리외디 이름, 생산자 정보는 의미가 다르며 현재 소유권을 입증하지 않습니다."
+      "limitations": "상세 포도밭 지도는 코트 도르를 중심으로 WineGIS에 확보된 범위를 제공합니다. 부르고뉴 전체의 완전한 필지 목록은 아닙니다. INAO 참고 경계, 리외디 이름, 생산자 정보는 의미가 다르며 현재 소유권을 입증하지 않고, 모든 생산자에 핀이 있는 것도 아닙니다. 프르미에 크뤼 클리마의 총수는 출처마다 다르게 발표되므로, 하나의 숫자 대신 지도와 원산지 규정을 확인하세요."
     },
     "barolo": {
-      "title": "바롤로 와인 지도: MGA와 주요 마을 알아보기",
-      "description": "바롤로의 마을과 MGA 지리 명칭을 지도에서 살펴보세요. MGA의 의미를 설명하고 원산지·행정 구역·생산자 위치를 구분합니다.",
-      "intro": "바롤로는 이탈리아 피에몬테의 랑게에서 생산됩니다. DOCG 원산지, 마을, 추가 지리 명칭, 개별 생산자를 구분하면 라벨의 지명을 이해하기 쉽습니다.",
+      "title": "바롤로 와인 지도: MGA 구역과 생산자를 3D로",
+      "description": "3D 바롤로 와인 지도에서 DOCG 구역, 마을, MGA 구역, 생산자 위치를 살펴보세요. MGA 명칭과 생산자 주소의 차이도 설명합니다.",
+      "intro": "이 바롤로 와인 지도는 DOCG 구역, 마을, MGA 구역, 생산자 위치를 3D로 보여 줍니다. 바롤로는 이탈리아 피에몬테의 랑게에서 생산되며, DOCG 원산지, 마을, MGA(추가 지리 명칭), 개별 생산자를 구분하면 라벨의 지명을 이해하기 쉽습니다.",
       "sections": [
-        {"title":"MGA는 무엇인가요?","text":"MGA는 Menzione Geografica Aggiuntiva의 약자로 추가 지리 명칭을 뜻합니다. 바롤로의 MGA는 2010년 생산 규정에 공식적으로 반영됐습니다. 지리적인 구분이며, WineGIS는 이를 부르고뉴의 프르미에 크뤼·그랑 크뤼 같은 품질 등급으로 표시하지 않습니다."},
-        {"title":"주요 마을부터 살펴보기","text":"Barolo, La Morra, Serralunga d’Alba 같은 마을을 찾아 전체 위치를 파악한 뒤 지리 구분과 생산자 정보를 확인해 보세요. 생산구역에는 여러 코뮌의 전부 또는 일부가 포함되므로, 코뮌 행정 경계를 DOCG 경계와 같다고 볼 수 없습니다."},
-        {"title":"생산자 위치와 포도밭 위치 구분하기","text":"생산자 마커는 와이너리 위치를 찾는 데 도움이 되지만 소유권이나 와인에 쓰인 모든 밭을 뜻하지 않습니다. 상세 패널과 출처를 통해 생산자의 주소와 이름 붙은 지리 구역을 구분하세요."}
+        {
+          "title": "MGA는 무엇인가요?",
+          "text": "MGA는 Menzione Geografica Aggiuntiva의 약자로 추가 지리 명칭을 뜻합니다. 바롤로의 MGA는 2010년 생산 규정에 공식적으로 반영됐습니다. 지리적인 구분이며, WineGIS는 이를 부르고뉴의 프르미에 크뤼·그랑 크뤼 같은 품질 등급으로 표시하지 않습니다."
+        },
+        {
+          "title": "주요 마을부터 살펴보기",
+          "text": "Barolo, La Morra, Serralunga d’Alba 같은 마을을 찾아 전체 위치를 파악한 뒤 지리 구분과 생산자 정보를 확인해 보세요. 생산구역에는 여러 코뮌의 전부 또는 일부가 포함되므로, 코뮌 행정 경계를 DOCG 경계와 같다고 볼 수 없습니다."
+        },
+        {
+          "title": "생산자 위치와 포도밭 위치 구분하기",
+          "text": "생산자 마커는 와이너리 위치를 찾는 데 도움이 되지만 소유권이나 와인에 쓰인 모든 밭을 뜻하지 않습니다. 상세 패널과 출처를 통해 생산자의 주소와 이름 붙은 지리 구역을 구분하세요."
+        }
       ],
-      "limitations":"WineGIS의 바롤로 지도는 원산지 정보, MGA 명칭과 생산자를 중심으로 제공합니다. 일부 코뮌의 참고 행정 경계는 전체 DOCG 경계나 포도밭 소유 지도가 아닙니다. 확보되지 않은 도형을 임의의 밭 경계로 채우지 않습니다."
+      "limitations": "WineGIS의 바롤로 지도는 원산지 정보, MGA 명칭과 생산자를 중심으로 제공합니다. 일부 코뮌의 참고 행정 경계는 전체 DOCG 경계나 포도밭 소유 지도가 아닙니다. 확보되지 않은 도형을 임의의 밭 경계로 채우지 않습니다."
     },
     "napa-valley": {
       "title": "나파 밸리 와인 지도: AVA·와이너리·포도밭 위치",
       "description": "나파 밸리 AVA와 확보된 와이너리·포도밭 위치를 탐색하세요. 원산지 경계, 와이너리 주소, 미확인·근사 포도밭 위치의 차이를 안내합니다.",
       "intro": "나파 밸리는 익숙한 와인 산지 이름이면서 미국의 AVA이기도 합니다. 안쪽의 세부 AVA와 와이너리 주소가 주변 지리와 어떤 관계인지 지도에서 살펴보세요.",
       "sections": [
-        {"title":"AVA를 지리 구역으로 읽기","text":"AVA는 American Viticultural Area의 약자로, 정해진 포도 재배 지역을 가리킵니다. 나파 밸리에는 더 작은 세부 AVA가 있습니다. 이 지리 경계는 개별 밭의 소유 경계나 부르고뉴식 품질 등급이 아닙니다."},
-        {"title":"계곡과 구릉의 지명 비교하기","text":"Oakville, Rutherford, Stags Leap District 같은 이름을 검색해 지도에서 위치를 비교해 보세요. 모든 외곽선이 같은 종류의 경계라고 가정하지 말고 상세 패널에서 의미와 출처를 확인하는 것이 좋습니다."},
-        {"title":"와이너리 마커는 포도밭 경계가 아닙니다","text":"와이너리나 시음장 주소는 실제 포도가 자라는 땅과 다를 수 있습니다. WineGIS는 생산자 위치, 포도밭 지점, 참고 경계를 구분합니다. 미확인·근사 위치에는 해당 표시를 유지하며 검색 결과만으로 정확한 밭 위치를 확정하지 않습니다."},
-        {"title":"오푸스원·오베르·파니엔테는 어디에 있나요?","text":"공식 주소 기준으로 오푸스원(Opus One)은 7900 Saint Helena Highway, Oakville, 파니엔테(Far Niente)는 1350 Acacia Drive, Oakville에 있습니다. 오베르(Aubert)는 333 Silverado Trail, Calistoga입니다. 이 주소는 와이너리 위치를 알려 주며, 각 와인의 모든 포도밭 위치나 소유 범위를 뜻하지 않습니다."}
-      ],
-      "limitations":"나파 밸리의 모든 포도밭 위치가 확인된 것은 아닙니다. 근사·미확인 지점과 확인된 정보를 구분해 읽어 주세요. AVA 지도는 참고용이며 공식 연방 규정의 설명이 우선합니다. 개인 마커는 사용자의 메모이지 검증된 포도밭 기록이 아닙니다."
-    },
-    "bordeaux": {
-      "title": "보르도 와인 지도: 원산지, 좌안·우안과 등급 샤토",
-      "description": "보르도의 원산지와 등급 샤토를 지도에서 살펴보세요. 좌안·우안, AOC 구역, 서로 다른 보르도 등급 체계를 구분합니다.",
-      "intro": "보르도 라벨에는 지역 원산지, Pauillac·Saint-Émilion 같은 마을 원산지, 때로는 등급이 함께 적힙니다. 비교하기 전에 지도에서 샤토와 원산지의 위치를 먼저 확인해 보세요.",
-      "sections": [
         {
-          "title": "좌안, 우안과 강",
-          "text": "가론강과 도르도뉴강이 만나 지롱드 하구를 이룹니다. 메독과 그라브는 서쪽, 흔히 좌안이라 부르는 쪽에 있고, 생테밀리옹과 포므롤은 리부른 주변의 우안에 있습니다. AOC 구역 색칠로 각 원산지의 위치를 확인하세요."
+          "title": "AVA를 지리 구역으로 읽기",
+          "text": "AVA는 American Viticultural Area의 약자로, 정해진 포도 재배 지역을 가리킵니다. 나파 밸리에는 더 작은 세부 AVA가 있습니다. 이 지리 경계는 개별 밭의 소유 경계나 부르고뉴식 품질 등급이 아닙니다."
         },
         {
-          "title": "등급은 서로 다른 체계입니다",
-          "text": "보르도에는 1855년 등급, 그라브 등급, 생테밀리옹 등급 등 여러 등급이 있습니다. 서로 다른 시기에 다른 규칙으로 정해졌으므로 한 등급의 순위가 다른 등급의 순위와 같지 않습니다. 등급이 없는 샤토도 많습니다."
+          "title": "계곡과 구릉의 지명 비교하기",
+          "text": "Oakville, Rutherford, Stags Leap District 같은 이름을 검색해 지도에서 위치를 비교해 보세요. 모든 외곽선이 같은 종류의 경계라고 가정하지 말고 상세 패널에서 의미와 출처를 확인하는 것이 좋습니다."
+        },
+        {
+          "title": "와이너리 마커는 포도밭 경계가 아닙니다",
+          "text": "와이너리나 시음장 주소는 실제 포도가 자라는 땅과 다를 수 있습니다. WineGIS는 생산자 위치, 포도밭 지점, 참고 경계를 구분합니다. 미확인·근사 위치에는 해당 표시를 유지하며 검색 결과만으로 정확한 밭 위치를 확정하지 않습니다."
+        },
+        {
+          "title": "오푸스원·오베르·파니엔테는 어디에 있나요?",
+          "text": "공식 주소 기준으로 오푸스원(Opus One)은 7900 Saint Helena Highway, Oakville, 파니엔테(Far Niente)는 1350 Acacia Drive, Oakville에 있습니다. 오베르(Aubert)는 333 Silverado Trail, Calistoga입니다. 이 주소는 와이너리 위치를 알려 주며, 각 와인의 모든 포도밭 위치나 소유 범위를 뜻하지 않습니다."
+        }
+      ],
+      "limitations": "나파 밸리의 모든 포도밭 위치가 확인된 것은 아닙니다. 근사·미확인 지점과 확인된 정보를 구분해 읽어 주세요. AVA 지도는 참고용이며 공식 연방 규정의 설명이 우선합니다. 개인 마커는 사용자의 메모이지 검증된 포도밭 기록이 아닙니다."
+    },
+    "bordeaux": {
+      "title": "보르도 와인 지도: 원산지와 등급 샤토",
+      "description": "보르도 와인 지도에서 메독, 포이약, 마고, 생테밀리옹, 포므롤, 소테른 등 원산지 구역과 등급 샤토 191곳을 탐색하세요. 출처와 제공 범위를 안내합니다.",
+      "intro": "보르도 라벨에는 지역 원산지, 포이약·생테밀리옹 같은 마을 원산지, 때로는 등급이 함께 적힙니다. 이 보르도 와인 지도는 메독과 그라브부터 생테밀리옹, 포므롤, 앙트르 되 메르까지 지롱드의 원산지 구역과 등급 샤토 191곳을 보여 줍니다. 병을 비교하기 전에 이름이 가리키는 위치부터 확인해 보세요.",
+      "sections": [
+        {
+          "title": "보르도 와인 산지 지도: 좌안, 우안, 앙트르 되 메르",
+          "text": "가론강과 도르도뉴강이 만나 지롱드 하구를 이루고, 보르도의 포도밭은 이 강들을 따라 펼쳐집니다. 보르도 와인협회는 보르도·보르도 쉬페리외르·크레망, 그라브·소테른, 앙트르 되 메르, 생테밀리옹·포므롤·프롱삭, 메독, 블라예·부르의 여섯 구역으로 산지를 소개하며, 지도의 탐색 메뉴도 같은 여섯 구역을 따릅니다. 메독과 그라브는 좌안, 리부른 주변의 생테밀리옹과 포므롤은 우안에 있고, 앙트르 되 메르는 두 강 사이의 땅입니다."
+        },
+        {
+          "title": "메독 원산지: 포이약, 마고, 생-쥘리앵, 생테스테프",
+          "text": "메독에는 원산지가 여덟 개 있고, 지도에는 여덟 개 모두 그려져 있습니다. 넓은 범위의 메독(Médoc)과 오-메독(Haut-Médoc), 그리고 여섯 개의 마을 원산지 마고(Margaux), 생-쥘리앵(Saint-Julien), 포이약(Pauillac), 생테스테프(Saint-Estèphe), 리스트락-메독(Listrac-Médoc), 물리(Moulis)입니다. 마을 원산지는 이름이 붙은 지역을 가리키고, 메독과 오-메독은 더 넓은 지역을 포괄합니다. 구역을 눌러 샤토가 어느 원산지에 속하는지 확인한 뒤 라벨을 읽어 보세요.",
+          "links": [
+            {
+              "name": "메독(Médoc)",
+              "kind": "bx",
+              "id": "bx-medoc"
+            },
+            {
+              "name": "오-메독(Haut-Médoc)",
+              "kind": "bx",
+              "id": "bx-haut-medoc"
+            },
+            {
+              "name": "마고(Margaux)",
+              "kind": "bx",
+              "id": "bx-margaux"
+            },
+            {
+              "name": "생-쥘리앵(Saint-Julien)",
+              "kind": "bx",
+              "id": "bx-saint-julien"
+            },
+            {
+              "name": "포이약(Pauillac)",
+              "kind": "bx",
+              "id": "bx-pauillac"
+            },
+            {
+              "name": "생테스테프(Saint-Estèphe)",
+              "kind": "bx",
+              "id": "bx-saint-estephe"
+            },
+            {
+              "name": "리스트락-메독(Listrac-Médoc)",
+              "kind": "bx",
+              "id": "bx-listrac-medoc"
+            },
+            {
+              "name": "물리(Moulis)",
+              "kind": "bx",
+              "id": "bx-moulis"
+            }
+          ]
+        },
+        {
+          "title": "그라브, 페삭-레오냥, 소테른, 바르삭",
+          "text": "보르도 와인협회는 그라브를 보르도 와인 양조의 발상지라 부르며, 이름이 오랜 세월 쌓인 자갈 토양에서 왔다고 설명합니다. 자갈은 온기와 자연스러운 배수를 가져다줍니다. 이 지역에서는 레드, 드라이 화이트, 스위트 와인이 모두 만들어집니다. 지도에서는 그라브(Graves)와 페삭-레오냥(Pessac-Léognan), 그리고 등급 스위트 화이트의 원산지인 소테른(Sauternes)과 바르삭(Barsac)을 찾을 수 있습니다.",
+          "links": [
+            {
+              "name": "그라브(Graves)",
+              "kind": "bx",
+              "id": "bx-graves"
+            },
+            {
+              "name": "페삭-레오냥(Pessac-Léognan)",
+              "kind": "bx",
+              "id": "bx-pessac-leognan"
+            },
+            {
+              "name": "소테른(Sauternes)",
+              "kind": "bx",
+              "id": "bx-sauternes"
+            },
+            {
+              "name": "바르삭(Barsac)",
+              "kind": "bx",
+              "id": "bx-barsac"
+            }
+          ]
+        },
+        {
+          "title": "생테밀리옹, 포므롤과 우안의 원산지",
+          "text": "리부른 주변과 도르도뉴강을 따라 지도에는 생테밀리옹 그랑 크뤼(Saint-Émilion Grand Cru), 인접한 뤼삭-생테밀리옹(Lussac-Saint-Émilion), 몽타뉴-생테밀리옹(Montagne-Saint-Émilion), 퓌스갱-생테밀리옹(Puisseguin-Saint-Émilion), 생-조르주-생테밀리옹(Saint-Georges-Saint-Émilion), 그리고 포므롤(Pomerol), 랄랑드-드-포므롤(Lalande-de-Pomerol), 프롱삭(Fronsac), 카농 프롱삭(Canon Fronsac)이 그려져 있습니다. 같은 땅과 겹치는 일반 생테밀리옹 원산지는 검색은 되지만 그려지지 않고, 생테밀리옹 그랑 크뤼가 대신 표시됩니다.",
+          "links": [
+            {
+              "name": "생테밀리옹 그랑 크뤼(Saint-Émilion Grand Cru)",
+              "kind": "bx",
+              "id": "bx-saint-emilion-grand-cru"
+            },
+            {
+              "name": "뤼삭-생테밀리옹(Lussac-Saint-Émilion)",
+              "kind": "bx",
+              "id": "bx-lussac-saint-emilion"
+            },
+            {
+              "name": "몽타뉴-생테밀리옹(Montagne-Saint-Émilion)",
+              "kind": "bx",
+              "id": "bx-montagne-saint-emilion"
+            },
+            {
+              "name": "퓌스갱-생테밀리옹(Puisseguin-Saint-Émilion)",
+              "kind": "bx",
+              "id": "bx-puisseguin-saint-emilion"
+            },
+            {
+              "name": "생-조르주-생테밀리옹(Saint-Georges-Saint-Émilion)",
+              "kind": "bx",
+              "id": "bx-saint-georges-saint-emilion"
+            },
+            {
+              "name": "포므롤(Pomerol)",
+              "kind": "bx",
+              "id": "bx-pomerol"
+            },
+            {
+              "name": "랄랑드-드-포므롤(Lalande-de-Pomerol)",
+              "kind": "bx",
+              "id": "bx-lalande-de-pomerol"
+            },
+            {
+              "name": "프롱삭(Fronsac)",
+              "kind": "bx",
+              "id": "bx-fronsac"
+            },
+            {
+              "name": "카농 프롱삭(Canon Fronsac)",
+              "kind": "bx",
+              "id": "bx-canon-fronsac"
+            }
+          ]
+        },
+        {
+          "title": "앙트르 되 메르, 블라예, 부르와 코트 드 보르도",
+          "text": "앙트르 되 메르는 두 강 사이에 있으며, 보르도 와인협회는 상쾌한 드라이 화이트 와인의 산지로 소개합니다. 지도에는 코트 드 보르도의 블라예·카디약·카스티용·프랑, 코트 드 부르(Côtes de Bourg, Bourg et Bourgeais), 그라브 드 베르(Graves de Vayres), 그리고 규모가 작은 루피악(Loupiac), 카디약(Cadillac), 생트-크루아-뒤-몽(Sainte-Croix-du-Mont)도 그려져 있습니다.",
+          "links": [
+            {
+              "name": "앙트르 되 메르(Entre-deux-Mers)",
+              "kind": "bx",
+              "id": "bx-entre-deux-mers"
+            },
+            {
+              "name": "코트 드 보르도 블라예(Côtes de Bordeaux Blaye)",
+              "kind": "bx",
+              "id": "bx-cotes-de-bordeaux-blaye"
+            },
+            {
+              "name": "코트 드 부르(Côtes de Bourg, Bourg et Bourgeais)",
+              "kind": "bx",
+              "id": "bx-cotes-de-bourg-bourg-et-bourgeais"
+            },
+            {
+              "name": "코트 드 보르도 카디약(Côtes de Bordeaux Cadillac)",
+              "kind": "bx",
+              "id": "bx-cotes-de-bordeaux-cadillac"
+            },
+            {
+              "name": "코트 드 보르도 카스티용(Côtes de Bordeaux Castillon)",
+              "kind": "bx",
+              "id": "bx-cotes-de-bordeaux-castillon"
+            },
+            {
+              "name": "코트 드 보르도 프랑(Côtes de Bordeaux Francs)",
+              "kind": "bx",
+              "id": "bx-cotes-de-bordeaux-francs"
+            },
+            {
+              "name": "그라브 드 베르(Graves de Vayres)",
+              "kind": "bx",
+              "id": "bx-graves-de-vayres"
+            },
+            {
+              "name": "루피악(Loupiac)",
+              "kind": "bx",
+              "id": "bx-loupiac"
+            },
+            {
+              "name": "생트-크루아-뒤-몽(Sainte-Croix-du-Mont)",
+              "kind": "bx",
+              "id": "bx-sainte-croix-du-mont"
+            }
+          ]
+        },
+        {
+          "title": "보르도 등급: 1855년, 그라브, 생테밀리옹",
+          "text": "보르도 와인협회는 1855년, 그라브, 생테밀리옹, 크뤼 부르주아 뒤 메독, 크뤼 아르티장의 다섯 가지 등급을 소개합니다. 지도에는 1855년 메독, 1855년 소테른·바르삭, 그라브, 생테밀리옹 목록의 등급 샤토 191곳이 있으며, 크뤼 부르주아와 크뤼 아르티장은 지도에 없습니다. 1855년 등급은 메독의 레드, 그라브의 레드 한 곳(샤토 오-브리옹), 소테른·바르삭의 스위트 화이트를 대상으로 했습니다. 보르도 와인협회에 따르면 1973년 샤토 무통 로트실드가 1등급이 되면서 한 번 개정되었고, 레드 1등급은 라피트 로트실드, 라투르, 마고, 오-브리옹, 무통 로트실드 다섯 곳입니다. 생테밀리옹 등급은 생테밀리옹 그랑 크뤼 원산지에 속하며 10년마다 개정됩니다. INAO의 2022년 목록은 프르미에 그랑 크뤼 클라세 14곳과 그랑 크뤼 클라세 71곳입니다. 목록마다 정해진 시기와 규칙이 달라, 한 등급의 순위가 다른 등급의 순위와 같지 않습니다.",
+          "links": [
+            {
+              "name": "Château Lafite Rothschild",
+              "kind": "chateau",
+              "id": "ch-chateau-lafite-rothschild"
+            },
+            {
+              "name": "Château Latour",
+              "kind": "chateau",
+              "id": "ch-chateau-latour"
+            },
+            {
+              "name": "Château Margaux",
+              "kind": "chateau",
+              "id": "ch-chateau-margaux"
+            },
+            {
+              "name": "Château Haut-Brion",
+              "kind": "chateau",
+              "id": "ch-chateau-haut-brion"
+            },
+            {
+              "name": "Château Mouton Rothschild",
+              "kind": "chateau",
+              "id": "ch-chateau-mouton-rothschild"
+            },
+            {
+              "name": "Château d'Yquem",
+              "kind": "chateau",
+              "id": "ch-chateau-d-yquem"
+            },
+            {
+              "name": "Château Talbot",
+              "kind": "producer",
+              "id": "chateau-talbot"
+            }
+          ]
+        },
+        {
+          "title": "지도에서 샤토와 생산자 찾기",
+          "text": "등급 샤토 외에도 WineGIS는 위치를 확인할 수 있었던 생산자를 표시합니다. 포므롤의 Petrus, Château La Conseillante, Château L’Évangile, 메독의 Château Chasse-Spleen, Château Sociando-Mallet이 그 예입니다. 포므롤의 샤토는 위의 다섯 가지 등급 어디에도 들어 있지 않지만, 등급이 없다는 것이 품질을 말해 주지는 않습니다. 주소를 확인한 생산자만 핀이 있고, 핀이 없어도 검색은 되는 생산자가 많습니다. 핀은 주소일 뿐 그 생산자가 경작하는 밭을 뜻하지 않습니다.",
+          "links": [
+            {
+              "name": "Petrus",
+              "kind": "producer",
+              "id": "petrus"
+            },
+            {
+              "name": "Château La Conseillante",
+              "kind": "producer",
+              "id": "chateau-la-conseillante"
+            },
+            {
+              "name": "Château L’Évangile",
+              "kind": "producer",
+              "id": "chateau-l-evangile"
+            },
+            {
+              "name": "Château Chasse-Spleen",
+              "kind": "producer",
+              "id": "bordeaux-rvf-400103"
+            },
+            {
+              "name": "Château Sociando-Mallet",
+              "kind": "producer",
+              "id": "bordeaux-rvf-400468"
+            }
+          ]
         },
         {
           "title": "샤토 위치는 밭 경계가 아닙니다",
-          "text": "샤토 마커는 샤토의 위치를 보여 줄 뿐, 그 샤토가 경작하는 모든 밭의 경계를 뜻하지 않습니다. 가장 가까운 경계로 원산지를 추측하지 말고 상세 패널의 원산지와 출처를 확인하세요."
+          "text": "샤토 마커는 샤토의 위치를 보여 줄 뿐, 그 샤토가 경작하는 모든 밭의 경계를 뜻하지 않습니다. 가장 가까운 경계로 원산지를 추측하지 말고 상세 패널의 원산지와 출처를 확인하세요. 지역 원산지인 보르도, 보르도 쉬페리외르, 크레망 드 보르도는 지도를 읽기 쉽게 하려고 구역으로 그리지 않지만 검색은 할 수 있습니다."
+        },
+        {
+          "title": "다른 산지와 비교하기",
+          "text": "같은 지도에서 산지를 바꿔 다른 라벨이 장소를 어떻게 부르는지 살펴보세요.",
+          "links": [
+            {
+              "name": "부르고뉴",
+              "kind": "guide",
+              "id": "burgundy"
+            },
+            {
+              "name": "프랑스 남서부",
+              "kind": "guide",
+              "id": "southwest-france"
+            },
+            {
+              "name": "론",
+              "kind": "guide",
+              "id": "rhone"
+            },
+            {
+              "name": "루아르",
+              "kind": "guide",
+              "id": "loire-valley"
+            },
+            {
+              "name": "나파 밸리",
+              "kind": "guide",
+              "id": "napa-valley"
+            }
+          ]
         }
       ],
-      "limitations": "WineGIS는 보르도 원산지의 INAO 참고 경계와 일부 등급 샤토를 보여 줍니다. 보르도 전체 샤토 목록이나 밭 소유 지도가 아닙니다. 등급은 개정될 수 있으므로 현재 상태는 공식 출처를 확인해 주세요."
+      "limitations": "WineGIS는 보르도 원산지의 INAO 참고 경계, 등급 샤토 191곳, 위치를 확인한 생산자를 보여 줍니다. 보르도 전체 샤토 목록이나 밭 소유 지도가 아니며, 모든 생산자에 핀이 있는 것도 아닙니다. 등급은 개정될 수 있으므로 현재 상태는 공식 출처를 확인해 주세요."
     },
     "champagne": {
       "title": "샹파뉴 와인 지도: 지구, 마을과 포도밭 필지",

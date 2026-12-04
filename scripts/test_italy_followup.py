@@ -38,7 +38,7 @@ class Followup(unittest.TestCase):
    self.assertTrue(all(u['boundary'] is None for u in units if u['name'].startswith('del comune di')))
  def test_wine_and_vineyard_identity(self):
   ps=[p for p in read('content/producers.json') if p['region'] in ('barolo','barbaresco','chianti-classico','etna')];ws=[w for p in ps for w in p['wines']];vs={v['id']:v for v in read('content/us-vineyards.json')}
-  self.assertEqual(len(ps),626);self.assertEqual(len(ws),1423);self.assertEqual(len({w['id'] for w in ws}),len(ws));self.assertEqual(sum(bool(p.get('lonlat')) for p in ps),557)
+  self.assertEqual(len(ps),639);self.assertEqual(len(ws),1468);self.assertEqual(len({w['id'] for w in ws}),len(ws));self.assertEqual(sum(bool(p.get('lonlat')) for p in ps),570)
   self.assertEqual(sum(not w.get('appellation') for w in ws),21)
   geometry={f['properties']['id']:f for f in read('content/us-vineyard-geography.geojson')['features']}
   self.assertFalse(any(v['region'] in ('barolo','barbaresco') for v in vs.values()))
