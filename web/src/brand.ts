@@ -4,7 +4,7 @@ export const BRAND = {
   name: "WineGIS",
   tagline: "와인 산지 지도",
   made: "Made in Seoul with ♥",
-  description: "부르고뉴 밭(클리마) 등급과 보르도 등급 샤토를 지형·토양·역사와 함께 한국어로 배우는 와인 산지 지도",
+  description: "부르고뉴·보르도·샴페인·론·바롤로·나파 등 세계 와인 산지를 3D 지도에서 원산지 경계, 지형, 생산자, 등급과 함께 탐색합니다.",
   year: 2026,
 };
 

@@ -689,7 +689,7 @@
       "limitations": "District colours and commune outlines in WineGIS are reference layers, not the official AOC boundary. Cadastral parcels show land divisions; on their own they do not prove that a plot is planted or entitled to the appellation."
     },
     "rhone": {
-      "title": "Rhône wine map: northern and southern appellations",
+      "title": "Rhône Valley wine map: northern and southern appellations",
       "description": "Explore Rhône Valley appellations on an interactive wine map, from Côte-Rôtie and Hermitage to Châteauneuf-du-Pape. Separate the crus, Côtes du Rhône Villages and other AOCs.",
       "intro": "Rhône Valley labels range from the regional Côtes du Rhône to village names and individual crus. Placing the name on the map is a useful first step before comparing styles or producers.",
       "sections": [
