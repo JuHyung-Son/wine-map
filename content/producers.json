@@ -23347,7 +23347,7 @@
       "https://www.champagne-peters.com/sites/default/files/LES%20MONTJOLYS%20-%20FR.pdf",
       "https://www.larvf.com/,champagne-pierre-peters,10601,409057.asp"
     ],
-    "accessed": "2026-10-18",
+    "accessed": "2026-12-05",
     "wines": [
       {
         "id": "pierre-peters-les-chetillons",
@@ -23385,7 +23385,14 @@
           "commune:51367"
         ]
       }
-    ]
+    ],
+    "lonlat": [
+      4.017489,
+      48.945504
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.champagne-peters.com/fr/contact · Official page gives '9 rue de l’Eglise, 51190 Le Mesnil sur Oger'; BAN (Licence Ouverte) house-number match: 9 Rue de l’Eglise 51190 Le Mesnil-sur-Oger.",
+    "address": "9 Rue de l’Eglise, 51190 Le Mesnil-sur-Oger"
   },
   {
     "id": "pierre-gimonnet",
@@ -25449,7 +25456,7 @@
       "https://www.louis-roederer.com/sites/all/themes/roederer/files/CLR_Hommage%20%C3%A0%20Camille_Milnon_FR.pdf",
       "https://www.larvf.com/,louis-roederer,10601,401165.asp"
     ],
-    "accessed": "2026-10-18",
+    "accessed": "2026-12-05",
     "wines": [
       {
         "id": "louis-roederer-collection",
@@ -25589,7 +25596,14 @@
         "colour": "rouge",
         "source_url": "https://www.louis-roederer.com/sites/all/themes/roederer/files/CLR_Hommage%20%C3%A0%20Camille_Milnon_FR.pdf"
       }
-    ]
+    ],
+    "lonlat": [
+      4.035881,
+      49.260154
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.louis-roederer.com/fr/legal-terms · Official page gives '21 Boulevard LUNDY, 51100 REIMS'; BAN (Licence Ouverte) house-number match: 21 Boulevard Lundy 51100 Reims.",
+    "address": "21 Boulevard Lundy, 51100 Reims"
   },
   {
     "id": "taittinger",
@@ -25762,7 +25776,7 @@
       "https://www.bullesdelaube.com/article-999/champagne-de-barfontarc/un-voyage-dans-nos-coteaux-millesime-2016",
       "https://www.larvf.com/,de-barfontarc,12670,409079.asp"
     ],
-    "accessed": "2026-10-18",
+    "accessed": "2026-12-05",
     "wines": [
       {
         "id": "barfontarc-heritage-brut",
@@ -25928,7 +25942,14 @@
     ],
     "search_aliases": [
       "De Barfontarc"
-    ]
+    ],
+    "lonlat": [
+      4.725288,
+      48.195641
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.champagne-barfontarc.com/contact/ · Official page gives '18 rue de Bar-sur-Aube, 10200 BAROVILLE'; BAN (Licence Ouverte) house-number match: 18 Rue de Bar-sur-aube 10200 Baroville.",
+    "address": "18 Rue de Bar-sur-aube, 10200 Baroville"
   },
   {
     "id": "lhoste-pere-fils",
@@ -25947,7 +25968,7 @@
       "https://champagne-lhoste.com/cuvee/millesime/",
       "https://champagne-lhoste.com/cuvee/les-loges/"
     ],
-    "accessed": "2026-10-18",
+    "accessed": "2026-12-05",
     "wines": [
       {
         "id": "lhoste-pere-fils-origine-brut",
@@ -25998,7 +26019,14 @@
         "source_url": "https://champagne-lhoste.com/cuvee/les-loges/",
         "style": "sparkling"
       }
-    ]
+    ],
+    "lonlat": [
+      4.668488,
+      48.797734
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://champagne-lhoste.com/contact/ · Official page gives '11 Rue de Vavray, 51300 Bassuet'; BAN (Licence Ouverte) house-number match: 11 Rue de Vavray 51300 Bassuet.",
+    "address": "11 Rue de Vavray, 51300 Bassuet"
   },
   {
     "id": "nicolas-feuillatte",
@@ -26256,7 +26284,7 @@
       "https://champagne-lonclas.com/produit/blanc-de-blancs-grand-brut/",
       "https://champagne-lonclas.com/produit/vintage-2016-blanc-de-blancs-extra-brut/"
     ],
-    "accessed": "2026-10-18",
+    "accessed": "2026-12-05",
     "wines": [
       {
         "id": "bernard-lonclas-brut",
@@ -26307,7 +26335,14 @@
         "source_url": "https://champagne-lonclas.com/produit/vintage-2016-blanc-de-blancs-extra-brut/",
         "style": "sparkling"
       }
-    ]
+    ],
+    "lonlat": [
+      4.673571,
+      48.800203
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://champagne-lonclas.com/ · Official page gives '45 Rue de Vavray, 51300 Bassuet'; BAN (Licence Ouverte) house-number match: 45 Rue de Vavray 51300 Bassuet.",
+    "address": "45 Rue de Vavray, 51300 Bassuet"
   },
   {
     "id": "cave-de-tain",
@@ -26882,9 +26917,12 @@
       "https://www.larvf.com/,chateau-grillet,10611,405152.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-18",
+    "accessed": "2026-12-05",
     "address": "SCEA du Vignoble de Château Grillet, 42410 Vérin",
-    "lonlat": null,
+    "lonlat": [
+      4.7519914,
+      45.4501025
+    ],
     "wines": [
       {
         "id": "chateau-grillet-chateau-grillet",
@@ -26920,7 +26958,9 @@
         "source_type": "official",
         "note": "Since 2017; 12 terraces (0.25 ha) adjoining the Château-Grillet vineyard."
       }
-    ]
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/337680164 · OSM object 'Château Grillet' (Route de Jeanraude, 42410 Vérin) carries website=chateau-grillet.com, the producer's official site."
   },
   {
     "id": "chateau-mourgues-du-gres",
@@ -26938,9 +26978,12 @@
       "https://www.larvf.com/,chateau-mourgues-du-gres,10617,400398.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-18",
+    "accessed": "2026-12-05",
     "address": "1055 chemin Mourgues du Grès, 30300 Beaucaire",
-    "lonlat": null,
+    "lonlat": [
+      4.5653995,
+      43.7934296
+    ],
     "wines": [
       {
         "id": "chateau-mourgues-du-gres-galets-dores",
@@ -27103,7 +27146,9 @@
         "source_type": "official",
         "note": "Top cuvée from the oldest vines (about 50 years); 18 months in barrel."
       }
-    ]
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/6551266989 · OSM object 'Château Mourgues du Grès' (Chemin de la Fontaine du Roy, 30300 Beaucaire) carries website=mourguesdugres.com, the producer's official site."
   },
   {
     "id": "chateau-rayas",
@@ -32277,9 +32322,12 @@
       "https://www.larvf.com/,domaine-philippe-faury,10633,401153.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-18",
+    "accessed": "2026-12-05",
     "address": "19 bis, La Ribaudy, 42410 Chavanay",
-    "lonlat": null,
+    "lonlat": [
+      4.7192998,
+      45.4060515
+    ],
     "wines": [
       {
         "id": "domaine-faury-saint-joseph-les-ribaudes-blanc",
@@ -32392,7 +32440,9 @@
     ],
     "search_aliases": [
       "Lionel Faury"
-    ]
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/912454985 · OSM object 'Domaine Faury' (19bis Route de la Ribaudy, 42410 Chavanay); official contact page https://vins-lionel-faury.fr/espace-contact-du-domaine/ gives '19 bis, La Ribaudy 42410 Chavanay'."
   },
   {
     "id": "domaine-franck-balthazar",
@@ -36853,8 +36903,11 @@
       "https://www.larvf.com/chateau-d-or-et-de-gueules,10617,401348.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.3792334,
+      43.6827956
+    ],
     "address": "Chemin des Cassagnes - Route de Générac, 30800 Saint Gilles",
     "wines": [
       {
@@ -36911,7 +36964,9 @@
         "source_url": "https://ogi.chateau-or-et-gueules.com/upload/files/Plaquette-pro-2022%281%29.pdf",
         "source_type": "official"
       }
-    ]
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/7645780824 · OSM object 'Château d'Or et de Gueules' (Route de Générac, 30800 Saint-Gilles) carries website=chateau-or-et-gueules.com, the producer's official site."
   },
   {
     "id": "domaine-jaume",
@@ -37229,8 +37284,11 @@
       "https://www.larvf.com/chateau-val-joanis,10621,402635.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      5.4687795,
+      43.7111998
+    ],
     "wines": [
       {
         "id": "chateau-val-joanis-chateau-val-joanis-tradition-2036-blanc",
@@ -37250,7 +37308,9 @@
         "source_url": "https://www.val-joanis.com/vins/chteau-val-joanis-ros-tradition-1-carton-achet-1-carton-offert-6",
         "source_type": "official"
       }
-    ]
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/940994706 · OSM object 'Château Val Joanis' (Chemin de Val Joanis, 84120 Pertuis) carries website=val-joanis.com, the producer's official site. (BAN geocoding of the official address '2404 Route de Villelaure' fell 950 m away, so the OSM object is used.)"
   },
   {
     "id": "domaine-de-fondreche",
@@ -38182,8 +38242,11 @@
       "https://www.larvf.com/domaine-clos-du-caillou,10612,403753.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.856606,
+      44.0844173
+    ],
     "wines": [
       {
         "id": "le-clos-du-caillou-la-reserve-rouge",
@@ -38314,7 +38377,9 @@
     ],
     "search_aliases": [
       "Clos du Caillou"
-    ]
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/76243774 · OSM object 'Le Clos du Caillou' (Chemin Saint-Dominique, 84350 Courthézon) carries website=closducaillou.com; official contact page https://closducaillou.com/en/contact gives '1600 Chemin St Dominique 84350 Courthézon'."
   },
   {
     "id": "domaine-du-gour-de-chaule",
@@ -40398,8 +40463,11 @@
       "https://www.larvf.com/,domaine-de-beaurenard,10612,400622.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.8344742,
+      44.053714
+    ],
     "wines": [
       {
         "id": "domaine-de-beaurenard-chateauneuf-du-pape-domaine-de-beaurenard-rouge",
@@ -40510,7 +40578,9 @@
         "source_url": "https://beaurenard.fr/vins/",
         "source_type": "official"
       }
-    ]
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/76224870 · OSM object 'Domaine de Beaurenard' (Avenue Pierre de Luxembourg, 84230 Châteauneuf-du-Pape) carries website=beaurenard.fr; official contact page https://beaurenard.fr/contact/ gives '10 Avenue Pierre de Luxembourg 84230 Châteauneuf-du-Pape'."
   },
   {
     "id": "chateau-de-nages",
@@ -42183,8 +42253,11 @@
       "https://www.larvf.com/,domaine-usseglio-raymond-et-fils,10612,403738.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.832836,
+      44.059914
+    ],
     "wines": [
       {
         "id": "domaine-raymond-usseglio-cuvee-tradition-rouge",
@@ -42279,7 +42352,10 @@
     ],
     "search_aliases": [
       "Domaine Raymond Usseglio et Fils"
-    ]
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://domaine-usseglio.fr/nous-contacter/ · Official page gives '84 Chemin Monseigneur Jules Avril 84230 Châteauneuf-du-Pape'; BAN (Licence Ouverte) house-number match: 84 Chemin Monseigneur Jules Avril 84230 Châteauneuf-du-Pape.",
+    "address": "84 Chemin Monseigneur Jules Avril, 84230 Châteauneuf-du-Pape"
   },
   {
     "id": "chateau-des-tours",
@@ -43317,8 +43393,11 @@
       "https://www.larvf.com/chateau-de-valcombe,10617,402671.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.3825002,
+      43.7039504
+    ],
     "address": "4800 Route de Saint-Gilles, D14, 30510 Générac",
     "wines": [
       {
@@ -43366,7 +43445,9 @@
         "source_url": "https://chateaudevalcombe.com/nos-vins/",
         "source_type": "official"
       }
-    ]
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/7643637886 · OSM object 'Château de Valcombe' (Route de Clarensac à Saint-Gilles, 30510 Générac) carries website=chateaudevalcombe.com, the producer's official site."
   },
   {
     "id": "domaine-le-sang-des-cailloux",
@@ -44644,8 +44725,11 @@
       "https://www.larvf.com/,domaine-de-montfaucon,10622,4021386.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.754356,
+      44.075452
+    ],
     "wines": [
       {
         "id": "chateau-de-montfaucon-baron-louis-rouge",
@@ -44656,7 +44740,10 @@
         "source_url": "https://www.rajivkehrselections.com/chateau-de-montfaucon",
         "source_type": "secondary"
       }
-    ]
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://chateaumontfaucon.com/ · Official page gives '22 Rue du Château, 30150 Montfaucon'; BAN (Licence Ouverte) house-number match: 22 Rue du Château 30150 Montfaucon.",
+    "address": "22 Rue du Château, 30150 Montfaucon"
   },
   {
     "id": "domaine-de-montine",
@@ -45206,8 +45293,11 @@
       "https://www.larvf.com/,domaine-bosquet-des-papes,10612,400580.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.829054,
+      44.060917
+    ],
     "wines": [
       {
         "id": "domaine-bosquet-des-papes-chateauneuf-du-pape-rouge",
@@ -45281,7 +45371,10 @@
         "source_url": "https://bosquetdespapes.com/nos-vins/",
         "source_type": "official"
       }
-    ]
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://bosquetdespapes.com/contact/ · Official page gives '18, route d'Orange - BP 50 84232 CHÂTEAUNEUF-DU-PAPE'; BAN (Licence Ouverte) house-number match: 18 Route d'Orange 84230 Châteauneuf-du-Pape.",
+    "address": "18 Route d'Orange, 84230 Châteauneuf-du-Pape"
   },
   {
     "id": "domaine-de-montvac",
@@ -47088,8 +47181,11 @@
       "https://www.fontsegugne.com/nos-vins"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.949514,
+      43.937735
+    ],
     "wines": [
       {
         "id": "chateau-de-fontsegugne-gadagne",
@@ -47104,7 +47200,10 @@
         "source_url": "https://www.fontsegugne.com/nos-vins",
         "source_type": "official"
       }
-    ]
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.fontsegugne.com/infos-pratiques · Official page gives '122 chemin des Taillades, 84470 Châteauneuf-de-gadagne'; BAN (Licence Ouverte) house-number match: 122 Chemin des Taillades 84470 Châteauneuf-de-Gadagne.",
+    "address": "122 Chemin des Taillades, 84470 Châteauneuf-de-Gadagne"
   },
   {
     "id": "domaine-la-cabotte",
@@ -47119,8 +47218,11 @@
       "https://www.larvf.com/domaine-la-cabotte,10622,407979.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.802726,
+      44.249709
+    ],
     "wines": [
       {
         "id": "domaine-la-cabotte-garance",
@@ -47132,7 +47234,10 @@
         "source_url": "https://www.cabotte.com/wp-content/uploads/2022/02/Fiche-Technique-Vin-Domaine-La-Cabotte-GARANCE-Rouge-2019.pdf",
         "source_type": "official"
       }
-    ]
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.cabotte.com/ · Official page gives '8035 Route de Rochegude, 84430 Mondragon'; BAN (Licence Ouverte) house-number match: 8035 Route de Rochegude 84430 Mondragon.",
+    "address": "8035 Route de Rochegude, 84430 Mondragon"
   },
   {
     "id": "vignolis",
@@ -47177,8 +47282,11 @@
       "https://www.larvf.com/cave-la-contadine,10623,405984.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      5.12498,
+      44.269005
+    ],
     "wines": [
       {
         "id": "cave-la-comtadine-domaine-jas-de-pierre-puymeras",
@@ -47197,7 +47305,10 @@
     ],
     "search_aliases": [
       "Cave La Contadine"
-    ]
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://cavelacomtadine.com/en/welcome/ · Official page gives '1 Route de Nyons, 84110 Puyméras'; BAN (Licence Ouverte) house-number match: 1 Route de Nyons 84110 Puyméras.",
+    "address": "1 Route de Nyons, 84110 Puyméras"
   },
   {
     "id": "terroir-daronton",
@@ -47211,8 +47322,11 @@
       "https://www.terroirdaronton.fr/nos-vins/les-villages/"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      5.01459,
+      44.119513
+    ],
     "wines": [
       {
         "id": "terroir-daronton-roaix-rouge",
@@ -47271,7 +47385,10 @@
         "source_url": "https://www.terroirdaronton.fr/nos-vins/les-villages/",
         "source_type": "official"
       }
-    ]
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.terroirdaronton.fr/contact/ · Official page gives '228 Route de Carpentras, 84190 Beaumes-de-Venise'; BAN (Licence Ouverte) house-number match: 228 Route de Carpentras 84190 Beaumes-de-Venise.",
+    "address": "228 Route de Carpentras, 84190 Beaumes-de-Venise"
   },
   {
     "id": "domaine-de-la-chesnay",
@@ -47285,8 +47402,11 @@
       "https://www.domainedelachesnay.com/cuvees"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.824174,
+      44.254018
+    ],
     "wines": [
       {
         "id": "domaine-de-la-chesnay-rochegude",
@@ -47302,7 +47422,10 @@
         "source_url": "https://www.domainedelachesnay.com/cuvees",
         "source_type": "official"
       }
-    ]
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainedelachesnay.com/ · Official page gives '495 route de Bollène, 26790 Rochegude'; BAN (Licence Ouverte) house-number match: 495 Route de Bollène 26790 Rochegude.",
+    "address": "495 Route de Bollène, 26790 Rochegude"
   },
   {
     "id": "les-vignerons-de-valleon",
@@ -47361,8 +47484,11 @@
       "https://www.larvf.com/,domaine-saladin,2001108,4021727.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.616641,
+      44.331177
+    ],
     "wines": [
       {
         "id": "domaine-saladin-fan-de-lune",
@@ -47374,7 +47500,10 @@
         "source_url": "https://www.domaine-saladin.com/en/home/",
         "source_type": "official"
       }
-    ]
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domaine-saladin.com/en/home/ · Official page gives '235 chemin de Coulet, 07700 Saint Marcel d’Ardèche'; BAN (Licence Ouverte) house-number match: 235 Chemin de Coulet 07700 Saint-Marcel-d'Ardèche.",
+    "address": "235 Chemin de Coulet, 07700 Saint-Marcel-d'Ardèche"
   },
   {
     "id": "domaine-sainte-anne",
@@ -47421,8 +47550,11 @@
       "https://www.larvf.com/cave-de-saint-maurice,10622,400027.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      5.001567,
+      44.295899
+    ],
     "wines": [
       {
         "id": "cave-de-saint-maurice-le-marquis-de-la-charce",
@@ -47437,7 +47569,10 @@
         "source_url": "https://cavesaintmaurice.fr/cuvees-domaines-chateaux/",
         "source_type": "official"
       }
-    ]
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://cavesaintmaurice.fr/ · Official page gives '680 Route d’Orange, 26110 Saint-Maurice-sur-Eygues'; BAN (Licence Ouverte) house-number match: 680 Route d'Orange 26110 Saint-Maurice-sur-Eygues.",
+    "address": "680 Route d'Orange, 26110 Saint-Maurice-sur-Eygues"
   },
   {
     "id": "domaine-les-grands-bois",
@@ -47489,8 +47624,11 @@
       "https://www.larvf.com/,domaine-des-gravennes,10622,4021731.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.84326,
+      44.321969
+    ],
     "wines": [
       {
         "id": "domaine-des-gravennes-terre-dhistoire",
@@ -47505,7 +47643,10 @@
         "source_url": "https://www.domainedesgravennes.com/les-cuvees/terre-dhistoire/",
         "source_type": "official"
       }
-    ]
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainedesgravennes.com/ · Official page gives '2933 Route De Baume, 26790 Suze La Rousse'; BAN (Licence Ouverte) house-number match: 2933 Route de Baume 26790 Suze-la-Rousse.",
+    "address": "2933 Route de Baume, 26790 Suze-la-Rousse"
   },
   {
     "id": "clos-bellane",
@@ -47548,8 +47689,11 @@
       "https://www.larvf.com/,domaine-notre-dame-de-cousignac,10625,2015768.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-10-19",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.6385828,
+      44.407098
+    ],
     "wines": [
       {
         "id": "domaine-de-cousignac-parcelle-nord-rouge",
@@ -47564,7 +47708,9 @@
     ],
     "search_aliases": [
       "Domaine Notre Dame de Cousignac"
-    ]
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/11940606299 · OSM object 'Le Domaine de Cousignac' (Chemin de Campane, 07700 Bourg-Saint-Andéol) carries website=domainedecousignac.fr, the producer's official site."
   },
   {
     "id": "domaine-nicole-lamarche",
@@ -275255,19 +275401,59 @@
     "kind": "winery",
     "name": "Alfred Gratien",
     "village": "Épernay",
-    "site": "",
+    "site": "https://www.alfredgratien.com/en/",
     "sources": [
+      "https://www.alfredgratien.com/en/collection/classic-brut-en/",
+      "https://www.alfredgratien.com/en/les-cuvees/cuvee-des-anges-en/",
+      "https://www.alfredgratien.com/en/collection/vintage-brut-en/",
+      "https://www.alfredgratien.com/en/les-cuvees/cuvee-paradis-2018-blanc-de-blancs-en/",
       "https://www.larvf.com/,alfred-gratien,10601,400004.asp",
       "https://champagne7.com/maisons/alfred_gratien.html",
       "https://www.champagne.fr/fr/visiter-la-champagne/annuaire-caves-champagne/champagne-alfred-gratien"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
+    "accessed": "2026-12-05",
     "lonlat": [
       3.961268,
       49.039206
     ],
-    "wines": [],
+    "wines": [
+      {
+        "id": "champagne-rvf-400004-classic-brut",
+        "name": "Classic Brut",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.alfredgratien.com/en/collection/classic-brut-en/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-400004-cuvee-brut",
+        "name": "Cuvée Brut",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.alfredgratien.com/en/les-cuvees/cuvee-des-anges-en/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-400004-vintage-brut",
+        "name": "Vintage Brut",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.alfredgratien.com/en/collection/vintage-brut-en/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-400004-cuvee-paradis-blanc-de-blancs-2018",
+        "name": "Cuvée Paradis Blanc de Blancs 2018",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.alfredgratien.com/en/les-cuvees/cuvee-paradis-2018-blanc-de-blancs-en/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      }
+    ],
     "address": "30 rue Maurice Cerveaux, 51200, Epernay",
     "coord_src": "ban-housenumber",
     "coord_evidence": "https://www.champagne.fr/fr/visiter-la-champagne/annuaire-caves-champagne/champagne-alfred-gratien",
@@ -275975,18 +276161,94 @@
     "kind": "winery",
     "name": "Champagne Boizel",
     "village": "Épernay",
-    "site": "",
+    "site": "https://www.boizel.com/en/",
     "sources": [
+      "https://www.boizel.com/en/wine/champagne-brut-reserve/",
+      "https://www.boizel.com/en/wine/champagne-blanc-de-blancs/",
+      "https://www.boizel.com/en/wine/champagne-blanc-de-noirs/",
+      "https://www.boizel.com/en/wine/champagne-rose-absolu/",
+      "https://www.boizel.com/en/wine/champagne-ultime-zero/",
+      "https://www.boizel.com/en/wine/grand-vintage-2019/",
+      "https://www.boizel.com/en/wine/joyau-2013/",
+      "https://www.boizel.com/en/wine/champagne-cuvee-sous-bois-2009/",
       "https://www.larvf.com/champagne-boizel,10601,402149.asp",
       "https://www.epernay-tourisme.com/commerce/champagne-boizel-atelier-1834/"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
+    "accessed": "2026-12-05",
     "lonlat": [
       3.965953,
       49.041933
     ],
-    "wines": [],
+    "wines": [
+      {
+        "id": "champagne-rvf-402149-champagne-boizel-brut-reserve",
+        "name": "Champagne Boizel Brut Réserve",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.boizel.com/en/wine/champagne-brut-reserve/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-402149-la-cote-blanc-de-blancs-premier-cru",
+        "name": "La Côte Blanc de Blancs Premier Cru",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.boizel.com/en/wine/champagne-blanc-de-blancs/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "champagne-rvf-402149-la-montagne-blanc-de-noirs-premier-cru",
+        "name": "La Montagne Blanc de Noirs Premier Cru",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.boizel.com/en/wine/champagne-blanc-de-noirs/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-402149-rose-absolu",
+        "name": "Rosé Absolu",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.boizel.com/en/wine/champagne-rose-absolu/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-402149-ultime-zero",
+        "name": "Ultime Zéro",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.boizel.com/en/wine/champagne-ultime-zero/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-402149-grand-vintage-2019",
+        "name": "Grand Vintage 2019",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.boizel.com/en/wine/grand-vintage-2019/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-402149-joyau-2013",
+        "name": "Joyau 2013",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.boizel.com/en/wine/joyau-2013/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-402149-cuvee-sous-bois-2009",
+        "name": "Cuvée Sous Bois 2009",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.boizel.com/en/wine/champagne-cuvee-sous-bois-2009/",
+        "source_type": "official"
+      }
+    ],
     "address": "46 Avenue de Champagne, 51200, Épernay",
     "coord_src": "ban-housenumber",
     "coord_evidence": "https://www.epernay-tourisme.com/commerce/champagne-boizel-atelier-1834/",
@@ -276204,14 +276466,73 @@
     "kind": "winery",
     "name": "Bruno Paillard",
     "village": "Reims",
-    "site": "",
+    "site": "https://champagnebrunopaillard.com/en/",
     "sources": [
+      "https://champagnebrunopaillard.com/en/our-champagnes/",
       "https://www.larvf.com/,bruno-paillard,10601,401322.asp"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
-    "lonlat": null,
-    "wines": []
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.000192,
+      49.216062
+    ],
+    "wines": [
+      {
+        "id": "champagne-rvf-401322-premiere-cuvee",
+        "name": "Première Cuvée",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://champagnebrunopaillard.com/en/our-champagnes/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401322-rose-premiere-cuvee",
+        "name": "Rosé Première Cuvée",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://champagnebrunopaillard.com/en/our-champagnes/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401322-blanc-de-blancs-grand-cru",
+        "name": "Blanc de Blancs Grand Cru",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://champagnebrunopaillard.com/en/our-champagnes/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "champagne-rvf-401322-cuvee-72",
+        "name": "Cuvée 72",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://champagnebrunopaillard.com/en/our-champagnes/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401322-blanc-de-noirs-grand-cru",
+        "name": "Blanc de Noirs Grand Cru",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://champagnebrunopaillard.com/en/our-champagnes/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401322-n-p-u-nec-plus-ultra",
+        "name": "N.P.U. Nec Plus Ultra",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://champagnebrunopaillard.com/en/our-champagnes/",
+        "source_type": "official"
+      }
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://champagnebrunopaillard.com/en/legal-disclaimer/ · Official page gives '8 rue Jules Méline 51430 BEZANNES'; BAN (Licence Ouverte) house-number match: 8 Rue Jules Méline 51430 Bezannes.",
+    "address": "8 Rue Jules Méline, 51430 Bezannes"
   },
   {
     "id": "champagne-rvf-405454",
@@ -276259,20 +276580,69 @@
     "kind": "winery",
     "name": "Cattier",
     "village": "Chigny-les-Roses",
-    "site": "",
+    "site": "https://www.cattier.com/en/",
     "sources": [
+      "https://www.cattier.com/en/brut-en/",
+      "https://www.cattier.com/en/brut-rose-en/",
+      "https://www.cattier.com/en/brut-blanc-de-blancs-en/",
+      "https://www.cattier.com/en/brut-icone-en/",
+      "https://www.cattier.com/en/clos-moulin-rose-en/",
       "https://www.larvf.com/cattier,10601,400018.asp",
       "https://champagne7.com/maisons/cattier.html",
       "https://www.champagne-booking.com/fr/maisons-de-champagne/montagne-de-reims/reservez-une-visite-a-champagne-cattier/",
       "https://www.cattier.com/fr/mentions-legales/"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
+    "accessed": "2026-12-05",
     "lonlat": [
       4.063883,
       49.157072
     ],
-    "wines": [],
+    "wines": [
+      {
+        "id": "champagne-rvf-400018-cattier-brut",
+        "name": "Cattier Brut",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.cattier.com/en/brut-en/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-400018-cattier-brut-rose",
+        "name": "Cattier Brut Rosé",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.cattier.com/en/brut-rose-en/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-400018-cattier-brut-blanc-de-blancs",
+        "name": "Cattier Brut Blanc de Blancs",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.cattier.com/en/brut-blanc-de-blancs-en/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "champagne-rvf-400018-cattier-brut-icone",
+        "name": "Cattier Brut Icône",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.cattier.com/en/brut-icone-en/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-400018-clos-du-moulin-rose",
+        "name": "Clos du Moulin Rosé",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.cattier.com/en/clos-moulin-rose-en/",
+        "source_type": "official"
+      }
+    ],
     "address": "12 Rue de la Belle Image, 51500, Chigny-les-Roses",
     "coord_src": "ban-housenumber",
     "coord_evidence": "https://www.champagne-booking.com/fr/maisons-de-champagne/montagne-de-reims/reservez-une-visite-a-champagne-cattier/",
@@ -276345,14 +276715,81 @@
     "kind": "winery",
     "name": "Charles Heidsieck",
     "village": "Reims",
-    "site": "",
+    "site": "https://charlesheidsieck.com/en",
     "sources": [
+      "https://charlesheidsieck.com/en/wines/brut-reserve",
+      "https://charlesheidsieck.com/en/wines/rose-reserve",
+      "https://charlesheidsieck.com/en/wines/blanc-de-blancs",
+      "https://charlesheidsieck.com/en/wines/brut-millesime-2018",
+      "https://charlesheidsieck.com/en/wines/rose-millesime-2018",
+      "https://charlesheidsieck.com/en/wines/blanc-des-millenaires-2014",
       "https://www.larvf.com/,charles-heidsieck,10601,400044.asp"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
-    "lonlat": null,
-    "wines": []
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.013769,
+      49.215203
+    ],
+    "wines": [
+      {
+        "id": "champagne-rvf-400044-brut-reserve",
+        "name": "Brut Réserve",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://charlesheidsieck.com/en/wines/brut-reserve",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-400044-rose-reserve",
+        "name": "Rosé Réserve",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://charlesheidsieck.com/en/wines/rose-reserve",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-400044-blanc-de-blancs",
+        "name": "Blanc de Blancs",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://charlesheidsieck.com/en/wines/blanc-de-blancs",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "champagne-rvf-400044-brut-millesime-2018",
+        "name": "Brut Millésimé 2018",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://charlesheidsieck.com/en/wines/brut-millesime-2018",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-400044-rose-millesime-2018",
+        "name": "Rosé Millésimé 2018",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://charlesheidsieck.com/en/wines/rose-millesime-2018",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-400044-blanc-des-millenaires-2014",
+        "name": "Blanc des Millénaires 2014",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://charlesheidsieck.com/en/wines/blanc-des-millenaires-2014",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      }
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://charlesheidsieck.com/en/legal-notices · Official page gives '12 allée du Vignoble, 51100 REIMS'; BAN (Licence Ouverte) house-number match: 12 Allée du Vignoble 51100 Reims.",
+    "address": "12 Allée du Vignoble, 51100 Reims"
   },
   {
     "id": "champagne-rvf-4021767",
@@ -278902,19 +279339,107 @@
     "kind": "winery",
     "name": "Gosset",
     "village": "Épernay",
-    "site": "",
+    "site": "https://www.champagne-gosset.com/en/",
     "sources": [
+      "https://www.champagne-gosset.com/en/our-champagne-wines/gosset-grande-reserve/",
+      "https://www.champagne-gosset.com/en/our-champagne-wines/gosset-grand-rose/",
+      "https://www.champagne-gosset.com/en/our-champagne-wines/gosset-grand-blanc-de-blancs/",
+      "https://www.champagne-gosset.com/en/our-champagne-wines/gosset-grand-millesime-2016/",
+      "https://www.champagne-gosset.com/en/our-champagne-wines/cuvee-zero-dosage/",
+      "https://www.champagne-gosset.com/en/our-champagne-wines/cuvee-suzanne-gosset/",
+      "https://www.champagne-gosset.com/en/our-champagne-wines/gosset-petite-douceur-rose/",
+      "https://www.champagne-gosset.com/en/gosset-celebris/gosset-celebris-vintage-2012/",
+      "https://www.champagne-gosset.com/en/gosset-celebris/gosset-celebris-blanc-de-blancs-2012/",
       "https://www.larvf.com/,gosset,10601,401058.asp",
       "https://champagne7.com/maisons/gosset.html",
       "https://www.champagne-gosset.com/nous-contacter/"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
+    "accessed": "2026-12-05",
     "lonlat": [
       3.964378,
       49.037405
     ],
-    "wines": [],
+    "wines": [
+      {
+        "id": "champagne-rvf-401058-gosset-grande-reserve",
+        "name": "Gosset Grande Réserve",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-gosset.com/en/our-champagne-wines/gosset-grande-reserve/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401058-gosset-grand-rose",
+        "name": "Gosset Grand Rosé",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-gosset.com/en/our-champagne-wines/gosset-grand-rose/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401058-gosset-grand-blanc-de-blancs",
+        "name": "Gosset Grand Blanc de Blancs",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-gosset.com/en/our-champagne-wines/gosset-grand-blanc-de-blancs/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "champagne-rvf-401058-gosset-grand-millesime-2016",
+        "name": "Gosset Grand Millésime 2016",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-gosset.com/en/our-champagne-wines/gosset-grand-millesime-2016/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401058-gosset-zero-dosage",
+        "name": "Gosset Zéro Dosage",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-gosset.com/en/our-champagne-wines/cuvee-zero-dosage/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401058-cuvee-suzanne-gosset",
+        "name": "Cuvée Suzanne Gosset",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-gosset.com/en/our-champagne-wines/cuvee-suzanne-gosset/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401058-gosset-petite-douceur-rose",
+        "name": "Gosset Petite Douceur Rosé",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-gosset.com/en/our-champagne-wines/gosset-petite-douceur-rose/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401058-gosset-celebris-vintage-2012",
+        "name": "Gosset Celebris Vintage 2012",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-gosset.com/en/gosset-celebris/gosset-celebris-vintage-2012/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401058-gosset-celebris-blanc-de-blancs-2012",
+        "name": "Gosset Celebris Blanc de Blancs 2012",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-gosset.com/en/gosset-celebris/gosset-celebris-blanc-de-blancs-2012/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      }
+    ],
     "address": "12 Rue Godart Roger, 51200, Épernay",
     "coord_src": "ban-housenumber",
     "coord_evidence": "https://www.champagne-gosset.com/nous-contacter/",
@@ -279285,14 +279810,69 @@
     "kind": "winery",
     "name": "Henriot",
     "village": "Reims",
-    "site": "",
+    "site": "https://www.champagne-henriot.com/en",
     "sources": [
+      "https://www.champagne-henriot.com/en/collection/henriot-brut-souverain",
+      "https://www.champagne-henriot.com/en/collection/henriot-blanc-souverain",
+      "https://www.champagne-henriot.com/en/collection/henriot-rose",
+      "https://www.champagne-henriot.com/en/collection/henriot-millesime-2015",
+      "https://www.champagne-henriot.com/en/collection/henriot-rose-millesime-2015",
+      "https://www.champagne-henriot.com/en/collection/cuvee-des-enchanteleurs-2015",
       "https://www.larvf.com/,henriot,10601,401064.asp"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
+    "accessed": "2026-12-05",
     "lonlat": null,
-    "wines": []
+    "wines": [
+      {
+        "id": "champagne-rvf-401064-henriot-brut-souverain",
+        "name": "Henriot Brut Souverain",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-henriot.com/en/collection/henriot-brut-souverain",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401064-henriot-blanc-souverain",
+        "name": "Henriot Blanc Souverain",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-henriot.com/en/collection/henriot-blanc-souverain",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401064-henriot-rose",
+        "name": "Henriot Rosé",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-henriot.com/en/collection/henriot-rose",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401064-henriot-millesime-2015",
+        "name": "Henriot Millésime 2015",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-henriot.com/en/collection/henriot-millesime-2015",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401064-henriot-rose-millesime-2015",
+        "name": "Henriot Rosé Millésimé 2015",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-henriot.com/en/collection/henriot-rose-millesime-2015",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401064-cuvee-des-enchanteleurs-2015",
+        "name": "Cuvée des Enchanteleurs 2015",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.champagne-henriot.com/en/collection/cuvee-des-enchanteleurs-2015",
+        "source_type": "official"
+      }
+    ]
   },
   {
     "id": "champagne-rvf-402170",
@@ -280344,19 +280924,80 @@
     "kind": "winery",
     "name": "Krug",
     "village": "Reims",
-    "site": "",
+    "site": "https://www.krug.com/en-int",
     "sources": [
+      "https://www.krug.com/en-int/krug-grande-cuvee",
+      "https://www.krug.com/en-int/krug-rose",
+      "https://www.krug.com/en-int/krug-vintage",
+      "https://www.krug.com/en-int/krug-clos-du-mesnil",
+      "https://www.krug.com/en-int/krug-clos-dambonnay",
+      "https://www.krug.com/en-int/krug-collection",
       "https://www.larvf.com/,krug,10601,401086.asp",
       "https://champagne7.com/maisons/krug.html",
       "https://www.krug.com/fr/nous-contacter"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
+    "accessed": "2026-12-05",
     "lonlat": [
       4.036745,
       49.260831
     ],
-    "wines": [],
+    "wines": [
+      {
+        "id": "champagne-rvf-401086-krug-grande-cuvee",
+        "name": "Krug Grande Cuvée",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.krug.com/en-int/krug-grande-cuvee",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401086-krug-rose",
+        "name": "Krug Rosé",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.krug.com/en-int/krug-rose",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401086-krug-vintage",
+        "name": "Krug Vintage",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.krug.com/en-int/krug-vintage",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401086-krug-clos-du-mesnil",
+        "name": "Krug Clos du Mesnil",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.krug.com/en-int/krug-clos-du-mesnil",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "champagne-rvf-401086-krug-clos-d-ambonnay",
+        "name": "Krug Clos d'Ambonnay",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.krug.com/en-int/krug-clos-dambonnay",
+        "source_type": "official",
+        "grapes": [
+          "Pinot Noir"
+        ]
+      },
+      {
+        "id": "champagne-rvf-401086-krug-collection",
+        "name": "Krug Collection",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.krug.com/en-int/krug-collection",
+        "source_type": "official"
+      }
+    ],
     "address": "5 Rue Coquebert, 51100, Reims",
     "coord_src": "ban-housenumber",
     "coord_evidence": "https://www.krug.com/fr/nous-contacter",
@@ -280594,19 +281235,47 @@
     "kind": "winery",
     "name": "Lanson",
     "village": "Reims",
-    "site": "",
+    "site": "https://lanson.com/en",
     "sources": [
+      "https://lanson.com/en/products/le-rose-creation",
+      "https://lanson.com/en/products/le-vintage-2014",
+      "https://lanson.com/en/products/le-reserve-extra-brut",
       "https://www.larvf.com/,lanson,10601,401097.asp",
       "https://champagne7.com/maisons/lanson.html",
       "https://www.champagne.fr/fr/visiter-la-champagne/annuaire-caves-champagne/champagne-lanson"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
+    "accessed": "2026-12-05",
     "lonlat": [
       4.020489,
       49.243642
     ],
-    "wines": [],
+    "wines": [
+      {
+        "id": "champagne-rvf-401097-lanson-le-rose-creation",
+        "name": "Lanson Le Rosé Création",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://lanson.com/en/products/le-rose-creation",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401097-lanson-le-vintage-2014",
+        "name": "Lanson Le Vintage 2014",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://lanson.com/en/products/le-vintage-2014",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401097-lanson-le-reserve-extra-brut",
+        "name": "Lanson Le Réserve Extra Brut",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://lanson.com/en/products/le-reserve-extra-brut",
+        "source_type": "official"
+      }
+    ],
     "address": "66 rue de Courlancy, 51100, REIMS",
     "coord_src": "ban-housenumber",
     "coord_evidence": "https://www.champagne.fr/fr/visiter-la-champagne/annuaire-caves-champagne/champagne-lanson",
@@ -280674,14 +281343,90 @@
     "kind": "winery",
     "name": "Laurent-Perrier",
     "village": "Tours-sur-Marne",
-    "site": "",
+    "site": "https://www.laurent-perrier.com/en/",
     "sources": [
+      "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+      "https://www.laurent-perrier.com/en/champagnes/cuvee-rose/",
+      "https://www.laurent-perrier.com/en/champagnes/brut-millesime/",
+      "https://www.laurent-perrier.com/en/champagnes/alexandra-rose-millesime/",
+      "https://www.laurent-perrier.com/en/champagnes/grand-siecle/",
+      "https://www.laurent-perrier.com/en/champagnes/harmony/",
+      "https://www.laurent-perrier.com/en/champagnes/ultra-brut/",
+      "https://www.laurent-perrier.com/en/champagnes/blanc-de-blancs-brut-nature/",
       "https://www.larvf.com/,laurent-perrier,10601,401098.asp"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
+    "accessed": "2026-12-05",
     "lonlat": null,
-    "wines": []
+    "wines": [
+      {
+        "id": "champagne-rvf-401098-la-cuvee",
+        "name": "La Cuvée",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401098-cuvee-rose",
+        "name": "Cuvée Rosé",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.laurent-perrier.com/en/champagnes/cuvee-rose/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401098-brut-millesime-2018",
+        "name": "Brut Millésimé 2018",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.laurent-perrier.com/en/champagnes/brut-millesime/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401098-alexandra-rose-2012",
+        "name": "Alexandra Rosé 2012",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.laurent-perrier.com/en/champagnes/alexandra-rose-millesime/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401098-grand-siecle",
+        "name": "Grand Siècle",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.laurent-perrier.com/en/champagnes/grand-siecle/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401098-harmony",
+        "name": "Harmony",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.laurent-perrier.com/en/champagnes/harmony/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401098-ultra-brut",
+        "name": "Ultra Brut",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.laurent-perrier.com/en/champagnes/ultra-brut/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401098-blanc-de-blancs-brut-nature",
+        "name": "Blanc de Blancs Brut Nature",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.laurent-perrier.com/en/champagnes/blanc-de-blancs-brut-nature/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      }
+    ]
   },
   {
     "id": "champagne-rvf-406911",
@@ -281197,9 +281942,15 @@
       "https://www.larvf.com/,mailly-grand-cru,10601,401109.asp"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
-    "lonlat": null,
-    "wines": []
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.108198,
+      49.158216
+    ],
+    "wines": [],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.champagne-mailly.com/fr/mentions-legales/ · Official page gives '28 rue de la Libération – 51500 Mailly Champagne'; BAN (Licence Ouverte) house-number match: 28 Rue de la Liberation 51500 Mailly-Champagne.",
+    "address": "28 Rue de la Liberation, 51500 Mailly-Champagne"
   },
   {
     "id": "champagne-rvf-401144",
@@ -281207,20 +281958,78 @@
     "kind": "winery",
     "name": "Maison Mumm",
     "village": "Reims",
-    "site": "",
+    "site": "https://www.mumm.com/en-ww",
     "sources": [
+      "https://www.mumm.com/en-ww/product/cordon-rouge-new-repack/",
+      "https://www.mumm.com/en-ww/product/le-rose-redesign/",
+      "https://www.mumm.com/en-ww/product/vintage-champagne-millesime-2019/",
+      "https://www.mumm.com/en-ww/our-champagnes/mumm-rsrv-blanc-de-blancs/",
+      "https://www.mumm.com/en-ww/our-champagnes/mumm-rsrv-blanc-de-noirs/",
+      "https://www.mumm.com/en-ww/product/mumm-ice-xtra/",
       "https://www.larvf.com/,g-h-mumm,10601,401144.asp",
       "https://www.champagne411.com/mumm/about.html",
       "https://www.champagne.fr/fr/visiter-la-champagne/annuaire-caves-champagne/champagne-gh-mumm",
       "https://en.reims.fr/visit-reims/cellars-in-champagne"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-12",
+    "accessed": "2026-12-05",
     "lonlat": [
       4.037628,
       49.263486
     ],
-    "wines": [],
+    "wines": [
+      {
+        "id": "champagne-rvf-401144-mumm-cordon-rouge",
+        "name": "Mumm Cordon Rouge",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.mumm.com/en-ww/product/cordon-rouge-new-repack/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401144-mumm-le-rose",
+        "name": "Mumm Le Rosé",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.mumm.com/en-ww/product/le-rose-redesign/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401144-mumm-millesime-vintage-2019",
+        "name": "Mumm Millésimé Vintage 2019",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.mumm.com/en-ww/product/vintage-champagne-millesime-2019/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401144-mumm-rsrv-blanc-de-blancs",
+        "name": "Mumm RSRV Blanc de Blancs",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.mumm.com/en-ww/our-champagnes/mumm-rsrv-blanc-de-blancs/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "champagne-rvf-401144-mumm-rsrv-blanc-de-noirs",
+        "name": "Mumm RSRV Blanc de Noirs",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.mumm.com/en-ww/our-champagnes/mumm-rsrv-blanc-de-noirs/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401144-mumm-ice-xtra",
+        "name": "Mumm Ice Xtra",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.mumm.com/en-ww/product/mumm-ice-xtra/",
+        "source_type": "official"
+      }
+    ],
     "address": "34 Rue du Champ de Mars, 51100, Reims",
     "coord_src": "ban-housenumber",
     "coord_evidence": "https://www.champagne.fr/fr/visiter-la-champagne/annuaire-caves-champagne/champagne-gh-mumm",
@@ -281757,19 +282566,92 @@
     "kind": "winery",
     "name": "Moët et Chandon",
     "village": "Épernay",
-    "site": "",
+    "site": "https://www.moet.com/en-us",
     "sources": [
+      "https://www.moet.com/en-us/moet-imperial",
+      "https://www.moet.com/en-us/rose-imperial",
+      "https://www.moet.com/en-us/ice-imperial",
+      "https://www.moet.com/en-us/ice-imperial-rose",
+      "https://www.moet.com/en-us/nectar-imperial",
+      "https://www.moet.com/en-us/grand-vintage-2016",
+      "https://www.moet.com/en-us/grand-vintage-rose-2016",
+      "https://www.moet.com/en-us/collection-imperiale-01",
       "https://www.larvf.com/,moet-et-chandon,10601,401140.asp",
       "https://champagne7.com/maisons/moet_chandon.html",
       "https://www.moet.com/fr-fr/visit-us"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
+    "accessed": "2026-12-05",
     "lonlat": [
       3.959678,
       49.043069
     ],
-    "wines": [],
+    "wines": [
+      {
+        "id": "champagne-rvf-401140-moet-chandon-brut-imperial",
+        "name": "Moët & Chandon Brut Impérial",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.moet.com/en-us/moet-imperial",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401140-moet-chandon-brut-imperial-rose",
+        "name": "Moët & Chandon Brut Impérial Rosé",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.moet.com/en-us/rose-imperial",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401140-ice-imperial",
+        "name": "Ice Impérial",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.moet.com/en-us/ice-imperial",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401140-ice-imperial-rose",
+        "name": "Ice Impérial Rosé",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.moet.com/en-us/ice-imperial-rose",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401140-nectar-imperial",
+        "name": "Nectar Impérial",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.moet.com/en-us/nectar-imperial",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401140-grand-vintage-2016",
+        "name": "Grand Vintage 2016",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.moet.com/en-us/grand-vintage-2016",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401140-grand-vintage-rose-2016",
+        "name": "Grand Vintage Rosé 2016",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.moet.com/en-us/grand-vintage-rose-2016",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401140-collection-imperiale-creation-n-1",
+        "name": "Collection Impériale Création N°1",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.moet.com/en-us/collection-imperiale-01",
+        "source_type": "official"
+      }
+    ],
     "address": "18 Avenue de Champagne, 51200, Épernay",
     "coord_src": "ban-housenumber",
     "coord_evidence": "https://www.moet.com/fr-fr/visit-us",
@@ -282566,9 +283448,14 @@
       "https://www.larvf.com/,philipponnat,10601,401327.asp"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
-    "lonlat": null,
-    "wines": []
+    "accessed": "2026-12-05",
+    "lonlat": [
+      4.040425,
+      49.0445134
+    ],
+    "wines": [],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/6948638155 · OSM winery node 'Champagne Philipponnat' at 13 Rue du Pont, Aÿ-Champagne; the official site https://www.philipponnat.com/en/contact/ gives '13 rue du Pont, Mareuil-sur-Aÿ 51160 Aÿ-Champagne'."
   },
   {
     "id": "champagne-rvf-4571819",
@@ -282774,20 +283661,87 @@
     "kind": "winery",
     "name": "Piper-Heidsieck",
     "village": "Reims",
-    "site": "",
+    "site": "https://www.piper-heidsieck.com/en",
     "sources": [
+      "https://www.piper-heidsieck.com/en/wine/cuvee-brut/",
+      "https://www.piper-heidsieck.com/en/wine/brut-rose/",
+      "https://www.piper-heidsieck.com/en/wine/cuvee-sublime/",
+      "https://www.piper-heidsieck.com/en/wine/vintage-2018/",
+      "https://www.piper-heidsieck.com/en/wine/essentiel/",
+      "https://www.piper-heidsieck.com/en/wine/essentiel-blanc-de-noirs/",
+      "https://www.piper-heidsieck.com/en/wine/essentiel-blanc-de-blancs/",
       "https://www.larvf.com/,piper-heidsieck,10601,406838.asp",
       "https://champagne7.com/maisons/piper_heidsieck.html",
       "https://echanges.dila.gouv.fr/OPENDATA/AMF/MAN/2011/11/FCMAN123926_20111109.pdf",
       "https://www.piper-heidsieck.com/wp-content/uploads/2025/11/PH_Fiche-Technique_Essentiel-BDB_MEC-2017_FR.pdf"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
+    "accessed": "2026-12-05",
     "lonlat": [
       4.013769,
       49.215203
     ],
-    "wines": [],
+    "wines": [
+      {
+        "id": "champagne-rvf-406838-piper-heidsieck-cuvee-brut",
+        "name": "Piper-Heidsieck Cuvée Brut",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.piper-heidsieck.com/en/wine/cuvee-brut/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-406838-piper-heidsieck-brut-rose",
+        "name": "Piper-Heidsieck Brut Rosé",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.piper-heidsieck.com/en/wine/brut-rose/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-406838-cuvee-sublime",
+        "name": "Cuvée Sublime",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.piper-heidsieck.com/en/wine/cuvee-sublime/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-406838-vintage-2018",
+        "name": "Vintage 2018",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.piper-heidsieck.com/en/wine/vintage-2018/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-406838-essentiel-extra-brut",
+        "name": "Essentiel Extra Brut",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.piper-heidsieck.com/en/wine/essentiel/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-406838-essentiel-blanc-de-noirs",
+        "name": "Essentiel Blanc de Noirs",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.piper-heidsieck.com/en/wine/essentiel-blanc-de-noirs/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-406838-essentiel-blanc-de-blancs",
+        "name": "Essentiel Blanc de Blancs",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.piper-heidsieck.com/en/wine/essentiel-blanc-de-blancs/",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      }
+    ],
     "address": "12 Allée du Vignoble, 51100, Reims",
     "coord_src": "ban-housenumber",
     "coord_evidence": "https://echanges.dila.gouv.fr/OPENDATA/AMF/MAN/2011/11/FCMAN123926_20111109.pdf",
@@ -282885,14 +283839,87 @@
     "kind": "winery",
     "name": "Pol Roger",
     "village": "Épernay",
-    "site": "",
+    "site": "https://www.polroger.com/en",
     "sources": [
+      "https://www.polroger.com/en/champagnes/2/brut-reserve",
+      "https://www.polroger.com/en/champagnes/5/pure-brut-nature",
+      "https://www.polroger.com/en/champagnes/6/rich",
+      "https://www.polroger.com/en/champagnes/3/brut-vintage",
+      "https://www.polroger.com/en/champagnes/1/blanc-de-blancs-vintage",
+      "https://www.polroger.com/en/champagnes/7/rose-vintage",
+      "https://www.polroger.com/en/champagnes/4/cuvee-sir-winston-churchill",
       "https://www.larvf.com/,pol-roger,10601,401158.asp"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
-    "lonlat": null,
-    "wines": []
+    "accessed": "2026-12-05",
+    "lonlat": [
+      3.963533,
+      49.040365
+    ],
+    "wines": [
+      {
+        "id": "champagne-rvf-401158-reserve-brut",
+        "name": "Réserve Brut",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.polroger.com/en/champagnes/2/brut-reserve",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401158-pure-brut-nature",
+        "name": "Pure Brut Nature",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.polroger.com/en/champagnes/5/pure-brut-nature",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401158-rich-demi-sec",
+        "name": "Rich Demi-Sec",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.polroger.com/en/champagnes/6/rich",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401158-brut-vintage",
+        "name": "Brut Vintage",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.polroger.com/en/champagnes/3/brut-vintage",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401158-blanc-de-blancs-vintage",
+        "name": "Blanc de Blancs Vintage",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.polroger.com/en/champagnes/1/blanc-de-blancs-vintage",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "champagne-rvf-401158-rose-vintage",
+        "name": "Rosé Vintage",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.polroger.com/en/champagnes/7/rose-vintage",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401158-cuvee-sir-winston-churchill",
+        "name": "Cuvée Sir Winston Churchill",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.polroger.com/en/champagnes/4/cuvee-sir-winston-churchill",
+        "source_type": "official"
+      }
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.polroger.com/en/contact-champagne · Official page gives '1, Rue Winston Churchill, 51200 Epernay'; BAN (Licence Ouverte) house-number match: 1 Rue Winston Churchill 51200 Épernay.",
+    "address": "1 Rue Winston Churchill, 51200 Épernay"
   },
   {
     "id": "champagne-rvf-401159",
@@ -283487,19 +284514,71 @@
     "kind": "winery",
     "name": "Ruinart",
     "village": "Reims",
-    "site": "",
+    "site": "https://www.ruinart.com/en-us",
     "sources": [
+      "https://www.ruinart.com/en-us/cpruinartblancdeblancs.html",
+      "https://www.ruinart.com/en-us/cpruinartrose.html",
+      "https://www.ruinart.com/en-us/cpdomruinartblancdeblancs2013.html",
+      "https://www.ruinart.com/en-us/cpdomruinartrose2009.html",
+      "https://www.ruinart.com/en-us/collectionruinartblancsingulier.html",
       "https://www.larvf.com/,ruinart,10601,401167.asp",
       "https://champagne7.com/maisons/ruinart.html",
       "https://www.champagne.fr/fr/visiter-la-champagne/annuaire-caves-champagne/champagne-ruinart"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
+    "accessed": "2026-12-05",
     "lonlat": [
       4.053914,
       49.244775
     ],
-    "wines": [],
+    "wines": [
+      {
+        "id": "champagne-rvf-401167-ruinart-blanc-de-blancs",
+        "name": "Ruinart Blanc de Blancs",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.ruinart.com/en-us/cpruinartblancdeblancs.html",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "champagne-rvf-401167-ruinart-rose",
+        "name": "Ruinart Rosé",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.ruinart.com/en-us/cpruinartrose.html",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401167-dom-ruinart-blanc-de-blancs-2013",
+        "name": "Dom Ruinart Blanc de Blancs 2013",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.ruinart.com/en-us/cpdomruinartblancdeblancs2013.html",
+        "source_type": "official",
+        "grapes": [
+          "Chardonnay"
+        ]
+      },
+      {
+        "id": "champagne-rvf-401167-dom-ruinart-rose-2009",
+        "name": "Dom Ruinart Rosé 2009",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.ruinart.com/en-us/cpdomruinartrose2009.html",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401167-ruinart-blanc-singulier",
+        "name": "Ruinart Blanc Singulier",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.ruinart.com/en-us/collectionruinartblancsingulier.html",
+        "source_type": "official"
+      }
+    ],
     "address": "4 Rue des Crayères, 51100, REIMS",
     "coord_src": "ban-housenumber",
     "coord_evidence": "https://www.champagne.fr/fr/visiter-la-champagne/annuaire-caves-champagne/champagne-ruinart",
@@ -284100,19 +285179,56 @@
     "kind": "winery",
     "name": "Veuve Clicquot Ponsardin",
     "village": "Reims",
-    "site": "",
+    "site": "https://www.veuveclicquot.com/en-us",
     "sources": [
+      "https://www.veuveclicquot.com/en-us/our-champagnes/our-champagnes/brut-yellow-label/",
+      "https://www.veuveclicquot.com/en-us/our-champagnes/our-champagnes/brut-rose/",
+      "https://www.veuveclicquot.com/en-us/our-champagnes/our-champagnes/la-grande-dame/",
+      "https://www.veuveclicquot.com/en-us/our-champagnes/our-champagnes/extra-brut-extra-old/",
       "https://www.larvf.com/,veuve-clicquot-ponsardin,10601,401181.asp",
       "https://champagne-guy.com/blog/fr/haeuser/veuve-clicquot/",
       "https://www.champagne.fr/fr/visiter-la-champagne/annuaire-caves-champagne/champagne-veuve-clicquot-ponsardin"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-11",
+    "accessed": "2026-12-05",
     "lonlat": [
       4.045414,
       49.239595
     ],
-    "wines": [],
+    "wines": [
+      {
+        "id": "champagne-rvf-401181-veuve-clicquot-brut-yellow-label",
+        "name": "Veuve Clicquot Brut Yellow Label",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.veuveclicquot.com/en-us/our-champagnes/our-champagnes/brut-yellow-label/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401181-veuve-clicquot-brut-rose",
+        "name": "Veuve Clicquot Brut Rosé",
+        "colour": "rose",
+        "style": "sparkling",
+        "source_url": "https://www.veuveclicquot.com/en-us/our-champagnes/our-champagnes/brut-rose/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401181-la-grande-dame",
+        "name": "La Grande Dame",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.veuveclicquot.com/en-us/our-champagnes/our-champagnes/la-grande-dame/",
+        "source_type": "official"
+      },
+      {
+        "id": "champagne-rvf-401181-extra-brut-extra-old",
+        "name": "Extra Brut Extra Old",
+        "colour": "blanc",
+        "style": "sparkling",
+        "source_url": "https://www.veuveclicquot.com/en-us/our-champagnes/our-champagnes/extra-brut-extra-old/",
+        "source_type": "official"
+      }
+    ],
     "address": "1 rue Albert Thomas, 51100, REIMS",
     "coord_src": "ban-housenumber",
     "coord_evidence": "https://www.champagne.fr/fr/visiter-la-champagne/annuaire-caves-champagne/champagne-veuve-clicquot-ponsardin",
@@ -299286,8 +300402,11 @@
       "https://www.larvf.com/,chateau-d-issan,10487,400136.asp"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-12",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      -0.6581985,
+      45.037849
+    ],
     "wines": [
       {
         "id": "bordeaux-rvf-400136-margaux-rouge",
@@ -299297,7 +300416,9 @@
         "source_url": "https://www.larvf.com/,chateau-d-issan,10487,400136.asp",
         "source_type": "secondary"
       }
-    ]
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/192683609 · OSM object 'Château d'Issan' (Route du Port d'Issan, 33460 Margaux-Cantenac) carries website=chateau-issan.com, the château's official site."
   },
   {
     "id": "bordeaux-rvf-400226",
@@ -299489,8 +300610,11 @@
       "https://www.larvf.com/,chateau-gloria,10505,400243.asp"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-12",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      -0.741912,
+      45.148254
+    ],
     "wines": [
       {
         "id": "bordeaux-rvf-400243-saint-julien-rouge",
@@ -299500,7 +300624,10 @@
         "source_url": "https://www.larvf.com/,chateau-gloria,10505,400243.asp",
         "source_type": "secondary"
       }
-    ]
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.chateau-gloria.com/mentions-legales/ · Official page gives '4 rue Marie Amélie, 33250 Saint-Julien Beychevelle'; BAN (Licence Ouverte) house-number match: 4 Rue Marie Amelie 33250 Saint-Julien-Beychevelle.",
+    "address": "4 Rue Marie Amelie, 33250 Saint-Julien-Beychevelle"
   },
   {
     "id": "bordeaux-rvf-400244",
@@ -300246,8 +301373,11 @@
       "https://www.larvf.com/,chateau-larrivet-haut-brion,10493,400339.asp"
     ],
     "source_type": "secondary",
-    "accessed": "2026-11-12",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      -0.585265,
+      44.731166
+    ],
     "wines": [
       {
         "id": "bordeaux-rvf-400339-pessac-leognan-blanc",
@@ -300265,7 +301395,10 @@
         "source_url": "https://www.larvf.com/,chateau-larrivet-haut-brion,10493,400339.asp",
         "source_type": "secondary"
       }
-    ]
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.larrivethautbrion.fr/contact/ · Official page gives '84 Avenue de Cadaujac, 33850 Léognan'; BAN (Licence Ouverte) house-number match: 84 Avenue de Cadaujac 33850 Léognan.",
+    "address": "84 Avenue de Cadaujac, 33850 Léognan"
   },
   {
     "id": "bordeaux-rvf-400342",
@@ -303842,8 +304975,11 @@
       "https://www.larvf.com/primeurs-de-bordeaux-2024-les-cuvees-a-retenir-hors-crus-classes,4891440.asp"
     ],
     "source_type": "official",
-    "accessed": "2026-11-20",
-    "lonlat": null,
+    "accessed": "2026-12-05",
+    "lonlat": [
+      -0.041404,
+      44.882644
+    ],
     "wines": [
       {
         "id": "clos-puy-arnaud-grand-vin",
@@ -303854,7 +304990,10 @@
         "source_url": "https://www.castillon-cotesdebordeaux.com/vigneron/clos-puy-arnaud/",
         "source_type": "official"
       }
-    ]
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.clospuyarnaud.com/ · Official page gives '985 route des vignes, 33350 Belvès de Castillon'; BAN (Licence Ouverte) house-number match: 985 route des vignes 33350 Belvès-de-Castillon.",
+    "address": "985 route des vignes, 33350 Belvès-de-Castillon"
   },
   {
     "id": "bordeaux-chateau-bonnet",
