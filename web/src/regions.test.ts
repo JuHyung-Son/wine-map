@@ -25,3 +25,16 @@ it("keeps Rhône classifications and capabilities separate", () => {
   expect(REGIONS.rhone.areaLegend.items.map(([,label])=>label)).not.toContain("1er 크뤼");
   expect(REGIONS.rhone.terrain.dem).toBe(true);
 });
+
+it("gives every French region display-only IGN terrain over its camera box", () => {
+  const ids = ["champagne", "alsace", "beaujolais", "loire", "jura", "languedoc", "roussillon", "provence", "sud-ouest", "savoie", "corse"] as const;
+  for (const id of ids) {
+    const r = REGIONS[id];
+    expect(r.terrain).toEqual({ view3d: true, dem: true, analysis: false, profile: false });
+    expect(r.elevation?.tiles).toBe(`/tiles/france-terrain/${id}/{z}/{x}/{y}.png`);
+    expect(r.elevation?.attribution).toContain("RGE ALTI");
+    const [w, s, e, n] = r.elevation!.bounds;
+    const [bw, bs, be, bn] = r.box;
+    expect(w <= bw && s <= bs && e >= be && n >= bn).toBe(true);
+  }
+});
