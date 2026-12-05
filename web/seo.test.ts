@@ -10,7 +10,7 @@ describe("initial HTML SEO", () => {
     expect(html).toContain('"@type":"WebSite"');
     expect(html).toContain('"inLanguage":"en"');
     expect(html).toContain('<title>WineGIS · Wine region map</title>');
-    expect(html).toContain('content="Explore Burgundy vineyards and classified Bordeaux estates through terrain, geology, history and wine classifications."');
+    expect(html).toContain('content="Interactive 3D wine map of Burgundy, Bordeaux, Champagne, Rhône, Barolo, Napa and more: appellation boundaries, terrain, producers and classifications."');
     expect(html).toContain('property="og:locale" content="en_US"');
     expect(html).toContain('rel="icon" type="image/png" href="/brand/winegis-mark.png"');
     expect(html).toContain('property="og:image" content="https://winegis.com/brand/winegis-mark.png"');
