@@ -27,6 +27,17 @@ const FRANCE_REGION_SPECS = [
   ["savoie", "사부아", [6.03,45.76], "#96bf90"],
   ["corse", "코르시카", [9.05,42.26], "#adaee7"],
 ] as const;
+
+const RGE_ALTI_ATTRIBUTION = '<a href="https://geoservices.ign.fr/rgealti">IGN RGE ALTI® · 5 m · Licence Ouverte</a>';
+/**
+ * Regions with their own IGN RGE ALTI 5 m archive (`france-terrain/<id>.pmtiles`).
+ * The source extent is the camera box; the server fills tiles outside the
+ * archive from its overview zooms, so the edges do not drop to sea level.
+ */
+const franceElevation = (id: string, bounds: BBox): NonNullable<RegionConfig["elevation"]> => ({
+  tiles: `/tiles/france-terrain/${id}/{z}/{x}/{y}.png`, bounds, attribution: RGE_ALTI_ATTRIBUTION,
+});
+const FRANCE_TERRAIN: ReadonlySet<string> = new Set(["beaujolais", "alsace", "jura", "savoie", "languedoc", "roussillon", "provence", "loire", "sud-ouest", "corse"]);
 export type FranceRegionId = typeof FRANCE_REGION_SPECS[number][0];
 export type RegionId = "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
 
@@ -140,7 +151,8 @@ const FRANCE_REGIONS = Object.fromEntries(FRANCE_REGION_SPECS.map(([id, name, ce
     },
     legendLayers: ["france-fill", "france-outline"],
     appellationKind: "fr", chips: ["appellations"], features: [], overlays: [],
-    terrain: { view3d: false, dem: false, analysis: false, profile: false },
+    ...(FRANCE_TERRAIN.has(id) ? { elevation: franceElevation(id, franceBounds.newRegions[id] as BBox) } : {}),
+    terrain: { view3d: FRANCE_TERRAIN.has(id), dem: FRANCE_TERRAIN.has(id), analysis: false, profile: false },
   },
 ])) as Record<FranceRegionId, RegionConfig>;
 
@@ -210,7 +222,8 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     areaLabel: "코뮌·지적 필지·포도 재배 구역",
     areaLegend: { name: "경계 종류", title: "경계 종류", items: [...districts.map(d=>[d.color,d.ko] as [string,string]), ["#a6a09a", "지역 분류 미확인"]], note: "공식 AOC 경계가 아닙니다" },
     appellationKind: "climat", parcelExplorer: true, overlays: [], chips: [], features: ["parcel", "champagne-lieu", "commune", "district"],
-    terrain: { view3d: false, dem: false, analysis: false, profile: false },
+    elevation: franceElevation("champagne", franceBounds.champagne as BBox),
+    terrain: { view3d: true, dem: true, analysis: false, profile: false },
   },
   burgundy: {
     legendLayers: ["aoc-fill", "aoc-outline"],
@@ -259,7 +272,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     elevation: {
       tiles: "/tiles/bordeaux-terrain/{z}/{x}/{y}.png",
       bounds: [-1.12, 44.30, 0.39, 45.55],
-      attribution: '<a href="https://geoservices.ign.fr/rgealti">IGN RGE ALTI® · 5 m · Licence Ouverte</a>',
+      attribution: RGE_ALTI_ATTRIBUTION,
     },
     terrain: { view3d: true, dem: true, analysis: false, profile: false },
   },

@@ -460,6 +460,13 @@ func buildVector(entries []*aoc.Entry, geoms []entryGeom, byID map[string]*Index
 }
 
 func buildTerrain(demDir string, b geo.Bounds, detail []geo.Bounds, path string) error {
+	return buildTerrainSea(demDir, b, detail, path, nil)
+}
+
+// buildTerrainSea is buildTerrain with an optional sea test: pixels without
+// DEM where sea reports true are written at 0 m instead of being filled
+// from the coast, so open water stays flat next to coastal cliffs.
+func buildTerrainSea(demDir string, b geo.Bounds, detail []geo.Bounds, path string, sea func(lon, lat float64) bool) error {
 	const baseZ, detailZ = 11, 13
 	pad := 0.05
 	x0, y0, x1, y1 := tiles.Range(baseZ, b.MinX-pad, b.MinY-pad, b.MaxX+pad, b.MaxY+pad)
@@ -473,7 +480,13 @@ func buildTerrain(demDir string, b geo.Bounds, detail []geo.Bounds, path string)
 		s := stores[w]
 		return func(lon, lat float64) (float64, bool) {
 			x, y := l93.FromLonLat(lon, lat)
-			return s.Elevation(x, y)
+			if v, ok := s.Elevation(x, y); ok {
+				return v, true
+			}
+			if sea != nil && sea(lon, lat) {
+				return 0, true
+			}
+			return 0, false
 		}
 	}
 	base := tiles.NewMosaic(baseZ, x0, y0, x1, y1, 3, sampler)

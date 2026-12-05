@@ -79,6 +79,7 @@ type Server struct {
 	geography       map[string]*tiles.Reader
 	terrain         terrainArchive
 	bordeauxTerrain terrainArchive
+	franceTerrain   map[string]terrainArchive
 	webDir          string
 
 	// 5 m elevation grid for profiles and slope/aspect tiles (optional)
@@ -158,6 +159,9 @@ func Open(dataDir, webDir string) (*Server, error) {
 	} else if !os.IsNotExist(err) {
 		return nil, err
 	}
+	if err := s.loadFranceTerrain(dataDir); err != nil {
+		return nil, err
+	}
 	if st, err := os.Stat(filepath.Join(dataDir, "dem")); err == nil && st.IsDir() {
 		if s.dem, err = dem.Open(filepath.Join(dataDir, "dem")); err != nil {
 			return nil, err
@@ -193,6 +197,7 @@ func (s *Server) Close() {
 	if s.bordeauxTerrain.Reader != nil {
 		s.bordeauxTerrain.Close()
 	}
+	s.closeFranceTerrain()
 	s.closeExtras()
 	for _, reader := range s.geography {
 		reader.Close()
@@ -245,6 +250,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /tiles/climats/{z}/{x}/{y}", s.handleVector)
 	mux.HandleFunc("GET /tiles/terrain/{z}/{x}/{y}", s.terrain.serve)
 	mux.HandleFunc("GET /tiles/bordeaux-terrain/{z}/{x}/{y}", s.bordeauxTerrain.serve)
+	mux.HandleFunc("GET /tiles/france-terrain/{region}/{z}/{x}/{y}", s.handleFranceTerrain)
 	mux.HandleFunc("GET /tiles/{name}/tile.json", s.handleTileJSON)
 	for _, m := range s.mounts {
 		m(mux)

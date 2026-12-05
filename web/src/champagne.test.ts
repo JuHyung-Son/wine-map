@@ -1,10 +1,11 @@
 import { expect, it } from "vitest";
 import { champagneLayers, champagneSources } from "./map/champagneLayers";
 import { REGIONS, regionOf } from "./regions";
-it("keeps cadastral parcels separate from AOC and unsupported terrain", () => {
+it("keeps cadastral parcels separate from AOC and uses its own IGN terrain", () => {
  expect(regionOf("parcel")).toBe("champagne");
  expect(REGIONS.champagne.chips).not.toContain("appellations");
- expect(REGIONS.champagne.terrain.dem).toBe(false);
+ expect(REGIONS.champagne.terrain).toEqual({ view3d: true, dem: true, analysis: false, profile: false });
+ expect(REGIONS.champagne.elevation?.tiles).toBe("/tiles/france-terrain/champagne/{z}/{x}/{y}.png");
  expect(REGIONS.champagne.areaLegend.note).toBe("공식 AOC 경계가 아닙니다");
 });
 it("starts empty, highlights only the selected parcel and respects layer toggle", () => {

@@ -2,6 +2,7 @@
 //
 //	pipeline dem   -src <asc dir> -out <bin dir>      convert RGE ALTI 5 m tiles
 //	pipeline build -inao <shp base> -dem <bin dir> -out <dir>
+//	pipeline france-terrain -region <id> -dem <bin dir> [-land ne_10m_land.geojson] -out <dir>
 //
 // build writes climats.pmtiles (vector), terrain.pmtiles (Terrarium PNG)
 // and climats.json (search index with terrain statistics).
@@ -31,7 +32,7 @@ func main() {
 	// is shared.
 	debug.SetMemoryLimit(2 << 30)
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: pipeline dem|build|extras|geography|france [flags]")
+		fmt.Fprintln(os.Stderr, "usage: pipeline dem|build|extras|geography|france|france-terrain [flags]")
 		os.Exit(2)
 	}
 	var err error
@@ -42,6 +43,16 @@ func main() {
 		output := fs.String("out", "", "output directory for the French region preview")
 		_ = fs.Parse(os.Args[2:])
 		err = buildFrance(*input, *output)
+	case "france-terrain":
+		fs := flag.NewFlagSet("france-terrain", flag.ExitOnError)
+		region := fs.String("region", "", "French region id (champagne, alsace, beaujolais, loire, jura, savoie, languedoc, roussillon, provence, sud-ouest, corse)")
+		demDir := fs.String("dem", "", "converted DEM directory of the region's departments")
+		franceIndex := fs.String("france", ".data/build/france.json", "france.json (appellation bounds)")
+		champagneIndex := fs.String("champagne", ".data/build/champagne/index.json", "Champagne commune index (bounds)")
+		land := fs.String("land", "", "Natural Earth land GeoJSON (ne_10m_land); pins sea without DEM to 0 m on coastal regions")
+		out := fs.String("out", ".data/build", "output directory (writes france-terrain/<region>.pmtiles)")
+		_ = fs.Parse(os.Args[2:])
+		err = buildFranceTerrain(*region, *demDir, *franceIndex, *champagneIndex, *land, *out)
 	case "geography":
 		fs := flag.NewFlagSet("geography", flag.ExitOnError)
 		input := fs.String("src", "", "source geographical GeoJSON")
