@@ -355668,5 +355668,1172 @@
     ],
     "coord_src": "osm",
     "coord_evidence": "https://www.openstreetmap.org/node/12083554073"
+  },
+  {
+    "id": "elio-altare",
+    "name": "Elio Altare",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "La Morra",
+    "site": "https://www.elioaltare.com/",
+    "sources": [
+      "https://www.elioaltare.com/it/i-vini"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Frazione Annunziata 51, 12064 La Morra (CN)",
+    "lonlat": [
+      7.948611111111111,
+      44.63972222222222
+    ],
+    "coord_src": "official",
+    "coord_evidence": "https://www.elioaltare.com/it/contact · the official site prints 'LAT 44° 38’ 23’’ N - LONG 7° 56’ 55’’ E' for Frazione Annunziata 51; its contact-page map centre lies about 250 m away",
+    "wines": [
+      {
+        "id": "elio-altare-barolo",
+        "name": "Barolo",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.elioaltare.com/it/i-vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "elio-altare-barolo-arborina",
+        "name": "Barolo Arborina",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.elioaltare.com/it/i-vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-arborina"
+        ]
+      },
+      {
+        "id": "elio-altare-barolo-cannubi",
+        "name": "Barolo Cannubi",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.elioaltare.com/it/i-vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-cannubi"
+        ]
+      },
+      {
+        "id": "elio-altare-barolo-unoperuno",
+        "name": "Barolo Unoperuno",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.elioaltare.com/it/i-vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "elio-altare-barolo-riserva-cerretta-vigna-bricco",
+        "name": "Barolo Riserva Cerretta Vigna Bricco",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.elioaltare.com/it/i-vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ],
+        "geographical_units": [
+          "it-barolo-mga-cerretta"
+        ]
+      },
+      {
+        "id": "elio-altare-barolo-brunate",
+        "name": "Barolo Brunate",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.elioaltare.com/it/i-vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-brunate"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "agricola-brandini",
+    "name": "Agricola Brandini",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "La Morra",
+    "site": "https://www.agricolabrandini.it/",
+    "sources": [
+      "https://www.agricolabrandini.it/it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Borgata Brandini 16, 12064 La Morra (CN)",
+    "lonlat": [
+      7.910526,
+      44.640561
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/agricola-brandini · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the official site’s address (https://www.agricolabrandini.it/it/ footer: Borgata Brandini 16, La Morra)",
+    "wines": [
+      {
+        "id": "agricola-brandini-barolo-del-comune-di-la-morra",
+        "name": "Barolo del Comune di La Morra",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.agricolabrandini.it/it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-del-comune-di-la-morra"
+        ]
+      },
+      {
+        "id": "agricola-brandini-barolo-r56-brandini",
+        "name": "Barolo R56 Brandini",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.agricolabrandini.it/it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "agricola-brandini-barolo-meriame",
+        "name": "Barolo Meriame",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.agricolabrandini.it/it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-meriame"
+        ]
+      },
+      {
+        "id": "agricola-brandini-barolo-annunziata",
+        "name": "Barolo Annunziata",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.agricolabrandini.it/it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-annunziata"
+        ]
+      },
+      {
+        "id": "agricola-brandini-barolo-cerretta",
+        "name": "Barolo Cerretta",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.agricolabrandini.it/it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-cerretta"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alberto-burzi",
+    "name": "Alberto Burzi",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "La Morra",
+    "site": "https://www.albertoburzi.it/",
+    "sources": [
+      "https://www.albertoburzi.it/vini/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Frazione Santa Maria 9, 12064 La Morra (CN)",
+    "lonlat": [
+      7.945583,
+      44.651647
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/alberto-burzi · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the official site’s address (https://www.albertoburzi.it/vini/ footer: Frazione Santa Maria 9, La Morra)",
+    "wines": [
+      {
+        "id": "alberto-burzi-barolo",
+        "name": "Barolo",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.albertoburzi.it/vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "alberto-burzi-barolo-capalot-vecchie-viti",
+        "name": "Barolo Capalot Vecchie Viti",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.albertoburzi.it/vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-capalot"
+        ]
+      },
+      {
+        "id": "alberto-burzi-barolo-la-serra",
+        "name": "Barolo La Serra",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.albertoburzi.it/vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-la-serra"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aurelio-settimo",
+    "name": "Aurelio Settimo",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "La Morra",
+    "site": "https://www.aureliosettimowines.com/",
+    "sources": [
+      "https://www.aureliosettimowines.com/vini"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Frazione Annunziata 30, 12064 La Morra (CN)",
+    "lonlat": [
+      7.948527,
+      44.636585
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/aurelio-settimo · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the official site’s address (https://www.aureliosettimowines.com/famiglia-azienda: Frazione Annunziata 30, La Morra)",
+    "wines": [
+      {
+        "id": "aurelio-settimo-barolo",
+        "name": "Barolo",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.aureliosettimowines.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "aurelio-settimo-barolo-rocche-dell-annunziata",
+        "name": "Barolo Rocche dell'Annunziata",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.aureliosettimowines.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-rocche-dellannunziata"
+        ]
+      },
+      {
+        "id": "aurelio-settimo-barolo-rocche-dell-annunziata-riserva",
+        "name": "Barolo Rocche dell'Annunziata Riserva",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.aureliosettimowines.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ],
+        "geographical_units": [
+          "it-barolo-mga-rocche-dellannunziata"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "e-pira-e-figli",
+    "name": "E. Pira & Figli – Chiara Boschis",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "Barolo",
+    "site": "https://www.pira-chiaraboschis.com/",
+    "sources": [
+      "https://www.pira-chiaraboschis.com/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Via Vittorio Veneto 1, 12060 Barolo (CN)",
+    "lonlat": [
+      7.940139,
+      44.610024
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/e-pira-e-figli · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the official site’s address (https://www.pira-chiaraboschis.com/ footer: Via Vittorio Veneto 1, Barolo); the map link on the official site (@44.610032,7.940128) agrees within 2 m",
+    "wines": [
+      {
+        "id": "e-pira-e-figli-barolo-cannubi",
+        "name": "Barolo Cannubi",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.pira-chiaraboschis.com/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-cannubi"
+        ]
+      },
+      {
+        "id": "e-pira-e-figli-barolo-mosconi",
+        "name": "Barolo Mosconi",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.pira-chiaraboschis.com/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-mosconi"
+        ]
+      },
+      {
+        "id": "e-pira-e-figli-barolo-via-nuova",
+        "name": "Barolo Via Nuova",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.pira-chiaraboschis.com/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      }
+    ]
+  },
+  {
+    "id": "francesco-borgogno",
+    "name": "Cantina Francesco Borgogno",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "Barolo",
+    "site": "https://cantinaborgogno.com/",
+    "sources": [
+      "https://cantinaborgogno.com/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Via Crosia 29, 12060 Barolo (CN)",
+    "lonlat": [
+      7.955491,
+      44.626322
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/borgogno-francesco · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the official site’s address (https://cantinaborgogno.com/ footer: Via Crosia 29, Barolo)",
+    "wines": [
+      {
+        "id": "francesco-borgogno-barolo-brunate",
+        "name": "Barolo Brunate",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://cantinaborgogno.com/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-brunate"
+        ]
+      },
+      {
+        "id": "francesco-borgogno-barolo-bussia",
+        "name": "Barolo Bussia",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://cantinaborgogno.com/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-bussia"
+        ]
+      },
+      {
+        "id": "francesco-borgogno-barolo-castellero",
+        "name": "Barolo Castellero",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://cantinaborgogno.com/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-castellero"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "damilano",
+    "name": "Damilano",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "",
+    "site": "https://cantinedamilano.it/",
+    "sources": [
+      "https://cantinedamilano.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "lonlat": [
+      7.957249,
+      44.626979
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/damilano · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the official site’s description of the cellar (on the Alba–Barolo provincial road, about 1.5 km from Barolo towards Alba, https://cantinedamilano.it/la-cantina/); the directory lists Strada Provinciale Alba-Barolo 122, while the site’s legal address is Via Roma 31, Barolo",
+    "wines": [
+      {
+        "id": "damilano-barolo-riserva-cannubi-1752",
+        "name": "Barolo Riserva Cannubi “1752”",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://cantinedamilano.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ],
+        "geographical_units": [
+          "it-barolo-mga-cannubi"
+        ]
+      },
+      {
+        "id": "damilano-barolo-cannubi",
+        "name": "Barolo Cannubi",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://cantinedamilano.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-cannubi"
+        ]
+      },
+      {
+        "id": "damilano-barolo-liste",
+        "name": "Barolo Liste",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://cantinedamilano.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-liste"
+        ]
+      },
+      {
+        "id": "damilano-barolo-brunate",
+        "name": "Barolo Brunate",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://cantinedamilano.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-brunate"
+        ]
+      },
+      {
+        "id": "damilano-barolo-cerequio",
+        "name": "Barolo Cerequio",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://cantinedamilano.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-cerequio"
+        ]
+      },
+      {
+        "id": "damilano-barolo-raviole",
+        "name": "Barolo Raviole",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://cantinedamilano.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-raviole"
+        ]
+      },
+      {
+        "id": "damilano-barolo-lecinquevigne",
+        "name": "Barolo Lecinquevigne",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://cantinedamilano.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "damilano-barolo-del-comune-di-serralunga-d-alba",
+        "name": "Barolo del Comune di Serralunga d’Alba",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://cantinedamilano.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-del-comune-di-serralunga-dalba"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bussia-soprana",
+    "name": "Bussìa Soprana",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "Monforte d'Alba",
+    "site": "https://www.bussiasoprana.it/",
+    "sources": [
+      "https://www.bussiasoprana.it/barolo-docg/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Località Bussìa 88/a, 12065 Monforte d'Alba (CN)",
+    "lonlat": [
+      7.954734,
+      44.608226
+    ],
+    "coord_src": "official",
+    "coord_evidence": "https://www.bussiasoprana.it/prenota-la-tua-visita/ · the official visit page embeds a map at the explicit coordinates 44.608226,7.954734 for Località Bussìa 88/a; the tourist-board directory point for the same business is about 1.8 km away and was not used",
+    "wines": [
+      {
+        "id": "bussia-soprana-barolo-vigna-colonnello",
+        "name": "Barolo Vigna Colonnello",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.bussiasoprana.it/barolo-docg/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "bussia-soprana-barolo-mosconi",
+        "name": "Barolo Mosconi",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.bussiasoprana.it/barolo-docg/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-mosconi"
+        ]
+      },
+      {
+        "id": "bussia-soprana-barolo-vigna-gabutti",
+        "name": "Barolo Vigna Gabutti",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.bussiasoprana.it/barolo-docg/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      }
+    ]
+  },
+  {
+    "id": "poderi-aldo-conterno",
+    "name": "Poderi Aldo Conterno",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "Monforte d'Alba",
+    "site": "https://www.poderialdoconterno.com/",
+    "sources": [
+      "https://www.poderialdoconterno.com/en/the-granbussia"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Località Bussia 48, 12065 Monforte d'Alba (CN)",
+    "lonlat": [
+      7.964621,
+      44.609729
+    ],
+    "coord_src": "official",
+    "coord_evidence": "https://www.poderialdoconterno.com/en/contacts · the official contact page prints LAT 44.609729 / LON 7.964621 (its degree-minute line has a typo, 44° 31'; the decimal value matches its own 44° 36' 35'')",
+    "wines": [
+      {
+        "id": "poderi-aldo-conterno-barolo-granbussia-riserva",
+        "name": "Barolo Granbussia Riserva",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.poderialdoconterno.com/en/the-granbussia",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "broccardo",
+    "name": "Broccardo",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "Monforte d'Alba",
+    "site": "https://broccardo.it/",
+    "sources": [
+      "https://broccardo.it/barolo/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Località Manzoni 22, 12065 Monforte d'Alba (CN)",
+    "lonlat": [
+      7.951622,
+      44.586112
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/filippo-broccardo · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the official site’s address (https://broccardo.it/contatti/: Località Manzoni 22); the contact-page map centre (44.586122,7.949640) lies about 160 m away",
+    "wines": [
+      {
+        "id": "broccardo-barolo-bricco-san-pietro",
+        "name": "Barolo Bricco San Pietro",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://broccardo.it/barolo/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-bricco-san-pietro"
+        ]
+      },
+      {
+        "id": "broccardo-barolo-ravera",
+        "name": "Barolo Ravera",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://broccardo.it/barolo/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-ravera"
+        ]
+      },
+      {
+        "id": "broccardo-barolo-paiagallo",
+        "name": "Barolo Paiagallo",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://broccardo.it/barolo/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-paiagallo"
+        ]
+      },
+      {
+        "id": "broccardo-barolo-paiagallo-riserva",
+        "name": "Barolo Paiagallo Riserva",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://broccardo.it/barolo/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ],
+        "geographical_units": [
+          "it-barolo-mga-paiagallo"
+        ]
+      },
+      {
+        "id": "broccardo-barolo-san-giovanni",
+        "name": "Barolo San Giovanni",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://broccardo.it/barolo/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-san-giovanni"
+        ]
+      },
+      {
+        "id": "broccardo-barolo-san-giovanni-riserva",
+        "name": "Barolo San Giovanni Riserva",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://broccardo.it/barolo/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ],
+        "geographical_units": [
+          "it-barolo-mga-san-giovanni"
+        ]
+      },
+      {
+        "id": "broccardo-barolo-i-tre-pais",
+        "name": "Barolo I Tre Pais",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://broccardo.it/barolo/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      }
+    ]
+  },
+  {
+    "id": "fortemasso",
+    "name": "Fortemasso",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "Monforte d'Alba",
+    "site": "https://www.fortemasso.it/",
+    "sources": [
+      "https://www.fortemasso.it/it/vini/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Località Castelletto 21, 12065 Monforte d'Alba (CN)",
+    "lonlat": [
+      7.98082,
+      44.60416
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/fortemasso · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the official site’s address (https://www.fortemasso.it/it/vini/ footer: Località Castelletto 21); the contact-page map centre (44.603490,7.976988) lies about 320 m away",
+    "wines": [
+      {
+        "id": "fortemasso-barolo-del-comune-di-monforte-d-alba",
+        "name": "Barolo del Comune di Monforte d’Alba",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.fortemasso.it/it/vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-del-comune-di-manforte-d-alba"
+        ]
+      },
+      {
+        "id": "fortemasso-barolo-castelletto",
+        "name": "Barolo Castelletto",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.fortemasso.it/it/vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-castelletto"
+        ]
+      },
+      {
+        "id": "fortemasso-barolo-castelletto-riserva",
+        "name": "Barolo Castelletto Riserva",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.fortemasso.it/it/vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ],
+        "geographical_units": [
+          "it-barolo-mga-castelletto"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "simone-scaletta",
+    "name": "Simone Scaletta",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "Monforte d'Alba",
+    "site": "https://www.simonescaletta.it/",
+    "sources": [
+      "https://www.simonescaletta.it/pages/wines"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Località Manzoni 61, 12065 Monforte d'Alba (CN)",
+    "lonlat": [
+      7.940427,
+      44.574196
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/simone-scaletta · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the official site’s address (https://www.simonescaletta.it/pages/contact: Località Manzoni 61); the site’s map centre (44.574237,7.940406) lies within 10 m",
+    "wines": [
+      {
+        "id": "simone-scaletta-barolo-chirlet",
+        "name": "Barolo Chirlet",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.simonescaletta.it/pages/wines",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "simone-scaletta-barolo-bussia",
+        "name": "Barolo Bussia",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.simonescaletta.it/pages/wines",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-bussia"
+        ]
+      },
+      {
+        "id": "simone-scaletta-barolo-riserva",
+        "name": "Barolo Riserva",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.simonescaletta.it/pages/wines",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ettore-germano",
+    "name": "Ettore Germano",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "Serralunga d'Alba",
+    "site": "https://www.germanoettore.com/",
+    "sources": [
+      "https://www.germanoettore.com/vini"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Località Cerretta 1, 12050 Serralunga d'Alba (CN)",
+    "lonlat": [
+      7.997968,
+      44.625978
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/germano-ettore-di-germano-sergio · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the official site’s address (https://www.germanoettore.com/vini: Località Cerretta 1); the official site’s map point (44.62636,7.99778) lies within 50 m",
+    "wines": [
+      {
+        "id": "ettore-germano-barolo-del-comune-di-serralunga-d-alba",
+        "name": "Barolo del Comune di Serralunga d’Alba",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.germanoettore.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-del-comune-di-serralunga-dalba"
+        ]
+      },
+      {
+        "id": "ettore-germano-barolo-prapo",
+        "name": "Barolo Prapò",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.germanoettore.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-prapo"
+        ]
+      },
+      {
+        "id": "ettore-germano-barolo-cerretta",
+        "name": "Barolo Cerretta",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.germanoettore.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-cerretta"
+        ]
+      },
+      {
+        "id": "ettore-germano-barolo-vignarionda",
+        "name": "Barolo Vignarionda",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.germanoettore.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-vignarionda"
+        ]
+      },
+      {
+        "id": "ettore-germano-barolo-lazzarito-riserva",
+        "name": "Barolo Lazzarito Riserva",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.germanoettore.com/vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "wine_terms": [
+          "Riserva"
+        ],
+        "geographical_units": [
+          "it-barolo-mga-lazzarito"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "serralunga-casa-mia",
+    "name": "Serralunga Casa Mia",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "Serralunga d'Alba",
+    "site": "https://www.serralungacasamia.it/",
+    "sources": [
+      "https://www.serralungacasamia.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Via XX Settembre 13, 12050 Serralunga d'Alba (CN)",
+    "lonlat": [
+      7.9990618478819,
+      44.611092722531
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/serralunga-casa-mia · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the official site’s address (https://www.serralungacasamia.it/ footer: Via XX Settembre 13, Serralunga d’Alba)",
+    "wines": [
+      {
+        "id": "serralunga-casa-mia-barolo-del-comune-di-serralunga-d-alba",
+        "name": "Barolo del Comune di Serralunga d’Alba",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.serralungacasamia.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-del-comune-di-serralunga-dalba"
+        ]
+      },
+      {
+        "id": "serralunga-casa-mia-barolo-prapo",
+        "name": "Barolo Prapò",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.serralungacasamia.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-prapo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "livia-fontana",
+    "name": "Livia Fontana",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "Castiglione Falletto",
+    "site": "https://www.liviafontana.it/",
+    "sources": [
+      "https://www.liviafontana.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Via Fontana 1, 12060 Castiglione Falletto (CN)",
+    "lonlat": [
+      7.964803,
+      44.617855
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/fontana-livia · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the official site’s address (https://www.liviafontana.it/: Via Fontana 1); the official site’s map centre (44.617254,7.964794) lies about 65 m away",
+    "wines": [
+      {
+        "id": "livia-fontana-barolo",
+        "name": "Barolo",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.liviafontana.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      },
+      {
+        "id": "livia-fontana-barolo-villero",
+        "name": "Barolo Villero",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.liviafontana.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-villero"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "abrigo-fratelli",
+    "name": "Abrigo Fratelli",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "Diano d'Alba",
+    "site": "https://www.abrigofratelli.it/",
+    "sources": [
+      "https://www.abrigofratelli.it/vini/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Via Moglia Gerlotto 2, 12055 Diano d'Alba (CN)",
+    "lonlat": [
+      8.022773,
+      44.6371077
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/8907822815 · OSM object 'Azienda Agricola Abrigo Fratelli' (Via Moglia Gerlotto 2, Diano d'Alba) carries website=abrigofratelli.it, the producer’s official site; the tourist-board directory point is about 570 m away",
+    "wines": [
+      {
+        "id": "abrigo-fratelli-barolo-ravera",
+        "name": "Barolo Ravera",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.abrigofratelli.it/vini/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-ravera"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "veglio-luigi-e-massimo",
+    "name": "Azienda Agricola Biologica Veglio Luigi e Massimo",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "Diano d'Alba",
+    "site": "https://www.vinoveglio.it/",
+    "sources": [
+      "https://www.vinoveglio.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Via Cane Guido 108, Valle Talloria, 12055 Diano d'Alba (CN)",
+    "lonlat": [
+      7.996261,
+      44.646985
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/azienda-agricola-biologica-veglio-luigi-e-massimo · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the official site’s address (https://www.vinoveglio.it/: Via Cane Guido 108, Valle Talloria); the contact-page map centre (44.646935,7.996342) lies within 10 m",
+    "wines": [
+      {
+        "id": "veglio-luigi-e-massimo-barolo-raviole",
+        "name": "Barolo Raviole",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.vinoveglio.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-raviole"
+        ]
+      },
+      {
+        "id": "veglio-luigi-e-massimo-barolo-castagni",
+        "name": "Barolo Castagni",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.vinoveglio.it/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-castagni"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "veglio-romano-e-lorenzo",
+    "name": "Veglio Romano & Lorenzo",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "Diano d'Alba",
+    "site": "https://www.cantinavegliolorenzo.eu/",
+    "sources": [
+      "https://www.cantinavegliolorenzo.eu/veglio-lorenzo-vini"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Via Cane Guido 110, Valle Talloria, 12055 Diano d'Alba (CN)",
+    "lonlat": [
+      7.996126,
+      44.647498
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/veglio-romano-lorenzo · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the directory entry itself (the producer’s site names only Valle Talloria, Diano d’Alba and gives no street address); the point is in Valle Talloria on the same Via Cane Guido as Veglio Luigi e Massimo",
+    "wines": [
+      {
+        "id": "veglio-romano-e-lorenzo-barolo",
+        "name": "Barolo",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.cantinavegliolorenzo.eu/veglio-lorenzo-vini",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다."
+      }
+    ]
+  },
+  {
+    "id": "mario-olivero",
+    "name": "Olivero Mario",
+    "region": "barolo",
+    "kind": "winery",
+    "village": "Roddi",
+    "site": "https://www.oliveromario.com/",
+    "sources": [
+      "https://www.oliveromario.com/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-06",
+    "address": "Via Fontanassa 18, 12060 Roddi (CN)",
+    "lonlat": [
+      7.971755,
+      44.682549
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.visitlmr.it/it/cantine/olivero-mario-azienda-agricola · Visit Langhe Monferrato Roero (regional tourist board) cellar directory; its address matches the official site’s address (https://www.oliveromario.com/contacts: Via Fontanassa 18, Roddi)",
+    "wines": [
+      {
+        "id": "mario-olivero-barolo-bricco-ambrogio",
+        "name": "Barolo Bricco Ambrogio",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.oliveromario.com/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-bricco-ambrogio"
+        ]
+      },
+      {
+        "id": "mario-olivero-barolo-bricco-san-pietro",
+        "name": "Barolo Bricco San Pietro",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.oliveromario.com/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-bricco-san-pietro"
+        ]
+      },
+      {
+        "id": "mario-olivero-barolo-del-comune-di-la-morra",
+        "name": "Barolo del Comune di La Morra",
+        "colour": "rouge",
+        "appellation": "origin:barolo",
+        "source_url": "https://www.oliveromario.com/",
+        "source_type": "official",
+        "note": "공식 자료에서 확인한 뀌베입니다. 생산 여부와 지리 표기는 자료에 기재된 시점·빈티지에 한정됩니다.",
+        "geographical_units": [
+          "it-barolo-mga-del-comune-di-la-morra"
+        ]
+      }
+    ]
   }
 ]

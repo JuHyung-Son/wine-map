@@ -152,7 +152,7 @@ func TestItalianCollectedContent(t *testing.T) {
 			ps = append(ps, p)
 		}
 	}
-	if len(ps) != 639 {
+	if len(ps) != 658 {
 		t.Fatalf("Italian producers: %d", len(ps))
 	}
 	s := &Server{origins: &c, vineyards: &vineyardData{named: map[string]NamedVineyard{}}}
@@ -174,7 +174,7 @@ func TestItalianCollectedContent(t *testing.T) {
 		t.Fatal(err)
 	}
 	s.content.wines = ws
-	if len(ws.wineByID) != 1468 {
+	if len(ws.wineByID) != 1532 {
 		t.Fatalf("Italian wines: %d", len(ws.wineByID))
 	}
 	for _, p := range ps {
@@ -185,7 +185,7 @@ func TestItalianCollectedContent(t *testing.T) {
 			t.Fatal("unsourced winery coordinate")
 		}
 	}
-	for ref, want := range map[string]int{"origin:barolo": 126, "origin:barbaresco": 376, "origin:chianti-classico": 624, "origin:etna": 192, "origin:toscana": 103, "origin:terre-siciliane": 17} {
+	for ref, want := range map[string]int{"origin:barolo": 190, "origin:barbaresco": 376, "origin:chianti-classico": 624, "origin:etna": 192, "origin:toscana": 103, "origin:terre-siciliane": 17} {
 		r := get(t, s.Handler(), "/api/wines?place="+ref, false)
 		var body PlaceWines
 		if err := json.Unmarshal(r.Body.Bytes(), &body); err != nil {
