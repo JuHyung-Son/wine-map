@@ -173,5 +173,21 @@ describe("exception error_name and script_group", () => {
     expect(analyticsParams({action:"copy",result:"success",url:"https://winegis.com/?x=1"})).toEqual({action:"copy",result:"success"});
     expect(analyticsParams({error_name:"Bogus",script_group:"app_bundle"})).toEqual({script_group:"app_bundle"});
   });
+  it("does not report the benign ResizeObserver notice and does not count it toward the page cap", async () => {
+    vi.stubEnv("DEV",false); vi.stubEnv("VITE_GA_ID","G-TEST");
+    const listeners: Record<string, (event?: object) => void> = {};
+    const win = {dataLayer: [] as unknown[],addEventListener:(n:string,f:(event?: object)=>void)=>{listeners[n]=f;}};
+    vi.stubGlobal("window",win);
+    vi.stubGlobal("location",{hostname:"winegis.com",href:"https://winegis.com/",search:""});
+    vi.stubGlobal("navigator",{language:"en"});
+    vi.stubGlobal("document",{referrer:"",head:{appendChild:vi.fn()},querySelector:()=>null,createElement:()=>({dataset:{}})});
+    vi.resetModules();
+    const {initAnalytics}=await import("./analytics");
+    initAnalytics();
+    for (let i=0;i<20;i++) listeners.error?.({message:"ResizeObserver loop completed with undelivered notifications."});
+    listeners.error?.({message:"ResizeObserver loop limit exceeded"});
+    listeners.error?.({message:"Uncaught TypeError: x is not a function",error:new TypeError("x is not a function")});
+    const events=win.dataLayer.map(x=>Array.from(x as ArrayLike<unknown>)).filter(c=>c[0]==="event"&&c[1]==="exception");
+    expect(events.map(c=>(c[2] as {error_code:string}).error_code)).toEqual(["uncaught_error"]);
+  });
 });
-

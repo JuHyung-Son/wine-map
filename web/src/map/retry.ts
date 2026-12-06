@@ -12,14 +12,39 @@ export const RETRY_PROTOCOL = "ignretry";
 /** Base URL of the IGN relay on our own server. */
 export const IGN_RELAY = `${typeof location === "undefined" ? "http://127.0.0.1:8090" : location.origin}/ign`;
 
-/** Statuses worth another try. */
+/** Statuses worth another try for the upstream IGN tiles behind the relay. */
 const TRANSIENT = new Set([400, 404, 408, 429, 500, 502, 503, 504]);
+
+/**
+ * Our own tile endpoints (`/tiles/*`, other `/ign/maps/*` providers): a 400 or
+ * 404 is a real answer there (outside coverage, empty tile) and MapLibre
+ * already treats a 404 as "no tile", so only server and network failures retry.
+ */
+const TRANSIENT_OWN = new Set([408, 429, 500, 502, 503, 504]);
 
 /** Waits before the 2nd, 3rd and 4th attempt (ms); IGN failures come in bursts. */
 export const RETRY_DELAYS = [300, 1000, 3000];
 
 /** Rewrites an http(s) URL to go through the retrying protocol. */
 export const viaRetry = (url: string) => url.replace(/^https?:\/\//, `${RETRY_PROTOCOL}://`);
+
+/**
+ * Sends a same-origin tile template through the retrying protocol. Other
+ * hosts and templates that already retry are returned unchanged.
+ */
+export function retrySameOrigin(template: string, origin = typeof location === "undefined" ? "" : location.origin): string {
+  if (template.startsWith(`${RETRY_PROTOCOL}://`)) return template;
+  if (origin && template.startsWith("/") && !template.startsWith("//")) return viaRetry(origin + template);
+  return origin && template.startsWith(`${origin}/`) ? viaRetry(template) : template;
+}
+
+/** Same as retrySameOrigin for every `tiles` template of the given sources. */
+export function retrySameOriginSources<T extends { tiles?: string[] }>(sources: Record<string, T>, origin?: string): Record<string, T> {
+  return Object.fromEntries(Object.entries(sources).map(([id, s]) => [id, s.tiles?.length ? { ...s, tiles: s.tiles.map(t => retrySameOrigin(t, origin)) } : s]));
+}
+
+/** IGN upstream tiles keep the wide status set; everything else uses the narrow one. */
+const isRelayedIGN = (url: string) => /\/ign\/(?:tms|wmts)\//.test(url);
 const fromRetry = (url: string) => url.replace(`${RETRY_PROTOCOL}://`, `${typeof location === "undefined" ? "http:" : location.protocol}//`);
 
 const newBoxes = Object.values(coverage.newRegions);
@@ -76,6 +101,7 @@ export async function fetchWithRetry(
   init: RequestInit & { signal: AbortSignal },
   fetchFn: typeof fetch = fetch,
   delays: number[] = RETRY_DELAYS,
+  transient: ReadonlySet<number> = TRANSIENT,
 ): Promise<Response> {
   let last: unknown;
   for (let attempt = 0; attempt <= delays.length; attempt++) {
@@ -84,7 +110,7 @@ export async function fetchWithRetry(
       const res = await fetchFn(url, init);
       if (res.ok) return res;
       last = new HTTPError(res.status, url);
-      if (!TRANSIENT.has(res.status)) break;
+      if (!transient.has(res.status)) break;
     } catch (e) {
       if (init.signal.aborted) throw e;
       last = e; // network error: retry
@@ -108,7 +134,7 @@ export function registerRetryProtocol(ml: Pick<typeof maplibregl, "addProtocol">
     const empty = emptyIGNTile(url);
     if (empty === "vector") return { data: new ArrayBuffer(0) };
     if (empty === "raster") return { data: Uint8Array.from(atob(transparentPNG), c => c.charCodeAt(0)).buffer };
-    const res = await fetchWithRetry(url, { signal: abortController.signal, headers: params.headers as HeadersInit | undefined });
+    const res = await fetchWithRetry(url, { signal: abortController.signal, headers: params.headers as HeadersInit | undefined }, fetch, RETRY_DELAYS, isRelayedIGN(url) ? TRANSIENT : TRANSIENT_OWN);
     return { data: await res.arrayBuffer(), cacheControl: res.headers.get("Cache-Control"), expires: res.headers.get("Expires") };
   });
 }
