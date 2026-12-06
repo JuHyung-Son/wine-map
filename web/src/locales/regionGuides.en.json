@@ -26,8 +26,8 @@
   },
   "regions": {
     "burgundy": {
-      "title": "Burgundy wine map: regions, villages and climats",
-      "description": "Interactive Burgundy wine map: Chablis, Côte de Nuits, Côte de Beaune, Chalonnaise, Mâconnais. Find 44 villages, 33 Grand Crus and Premier Cru climats.",
+      "title": "Burgundy Wine Map: Interactive Villages & Climats",
+      "description": "Interactive Burgundy wine map (Bourgogne): Chablis, Côte de Nuits, Côte de Beaune, Chalonnaise, Mâconnais. 44 village and 33 Grand Cru appellations.",
       "intro": "Burgundy (Bourgogne) labels name places at four levels: a regional appellation, a village, a Premier Cru climat or a single Grand Cru. This interactive Burgundy wine map puts those names on the ground, from Chablis in the north to the Mâconnais in the south, so you can see where a village or vineyard sits before you compare bottles.",
       "sections": [
         {
@@ -332,24 +332,59 @@
       "limitations": "The detailed vineyard view focuses on the coverage present in WineGIS, particularly the Côte d’Or. It is not a complete parcel inventory for all Burgundy. INAO reference boundaries, locality names and producer information have different meanings; they do not establish current ownership, and not every producer has a pin. Published totals of Premier Cru climats differ between sources, so use the map and the appellation rules rather than a single count."
     },
     "barolo": {
-      "title": "Barolo Wine Map: MGA Areas and Producers in 3D",
-      "description": "Explore a 3D Barolo wine map with the DOCG zone, villages, MGA areas and producer locations. See how MGA names differ from winery addresses.",
-      "intro": "This Barolo wine map shows the DOCG zone, villages, MGA areas and producer locations in 3D. Barolo comes from the Langhe in Piedmont, Italy, and its place names are easier to follow once you separate the DOCG, villages, MGA (additional geographical mentions) and individual producers.",
+      "title": "Barolo Wine Map: DOCG Zone, Villages & MGA Areas",
+      "description": "Interactive 3D Barolo wine map: DOCG zone, 170 outlined MGA areas, villages from La Morra to Serralunga d'Alba, producers. Soils, Nebbiolo, ageing rules.",
+      "intro": "This Barolo wine map shows the DOCG zone, villages, MGA areas and producer locations in 3D. Barolo is a red wine made only from Nebbiolo in the Langhe hills of Piedmont, a few kilometres south of the city of Alba. Its place names are easier to follow once you separate the DOCG, the communes, the MGA (additional geographical mentions) and individual producers, and this guide explains each level before you open the map.",
       "sections": [
         {
-          "title": "What is an MGA?",
-          "text": "MGA means Menzione Geografica Aggiuntiva: an additional geographical mention. Barolo's MGA names were formally recognised in the production rules in 2010. They identify geography; WineGIS does not present them as Burgundy-style Premier Cru or Grand Cru rankings."
+          "title": "Where Barolo is made",
+          "text": "The Barolo zone lies south of Alba in the Langhe and covers roughly 2,000 hectares of Nebbiolo vineyard across 11 communes. The communes of Barolo, Castiglione Falletto and Serralunga d'Alba are included in full. Parts of Monforte d'Alba, La Morra, Novello, Verduno, Grinzane Cavour, Diano d'Alba, Cherasco and Roddi are also inside the zone. The production rules allow vineyards on hillsides only, between 170 and 540 metres above sea level, and they exclude valley floors, humid land and flat or poorly exposed sites. For new plantings they also exclude north-facing slopes. Most of the vineyard area gathers around five communes: La Morra, Barolo, Castiglione Falletto, Monforte d'Alba and Serralunga d'Alba."
         },
         {
-          "title": "Start with the villages",
-          "text": "Explore names such as Barolo, La Morra and Serralunga d’Alba to get your bearings, then read the available geographical and producer details. The production zone includes all or part of several municipalities, so a municipal outline is not automatically the DOCG boundary."
+          "title": "Barolo villages on the map: La Morra to Serralunga d'Alba",
+          "text": "Start with the five best-known communes to get your bearings. La Morra and Barolo lie in the western half of the zone, Serralunga d'Alba and Monforte d'Alba in the east, and Castiglione Falletto sits between them. Because Monforte, La Morra and several smaller communes are only partly included, a municipal outline is not automatically the DOCG boundary. Read the zone boundary and the village names together, then open the details of a feature for sources."
+        },
+        {
+          "title": "Two soils, two styles",
+          "text": "The Enoteca Regionale del Barolo describes the hills as two broad areas. The Tortonian, with bluish and less compact marls, covers La Morra and Barolo. The Helvetian, with very compact grey-brown marls, covers Serralunga d'Alba, Monforte d'Alba and Castiglione Falletto. Barolo from the western side is usually described as more perfumed and ready sooner, while Serralunga and Monforte are associated with more structured wines that need longer in the bottle. These are broad tendencies, not rules. Soils, altitude and exposure change from slope to slope, and the winemaker shapes the result as much as the geology does. The 3D terrain view helps you see how a vineyard's position relates to these zones."
+        },
+        {
+          "title": "How the Langhe hills formed",
+          "text": "The production rules explain that the soils of the Langhe, mostly calcareous and tuff-bearing, formed mainly in the Tortonian and Messinian ages, about seven million years ago, as the Po Sea gradually withdrew. The retreat left dome-shaped hills with layers of limestone and tuff, plus gypsum and minerals that are more pronounced in some areas. The same text names this geology as the natural habitat of Nebbiolo and credits it with wines that are harmonious, structured and long-lived. For a map reader it means that small changes in elevation and slope direction matter. Switch to the 3D terrain view and look at how the ridges run before you compare two vineyards that sit only a few hundred metres apart."
+        },
+        {
+          "title": "What is an MGA?",
+          "text": "MGA means Menzione Geografica Aggiuntiva: an additional geographical mention. The production rules rewritten in 2010 recognised 181 of them, 170 vineyard areas and 11 communal names. A label can carry an MGA only when the grapes come from inside it. Where the word vigna is added after an MGA name, the rules set a lower maximum yield, 7.2 tonnes per hectare instead of 8, and a higher minimum natural alcohol in the grapes, 13 percent instead of 12.5. The Enoteca Regionale del Barolo calls it improper to compare an MGA with a French cru, and WineGIS does not present MGAs as Burgundy-style Premier Cru or Grand Cru rankings. Cannubi, Brunate, Bussia and Cerequio are MGAs, and so are many names you may never have seen. WineGIS draws outlines for the 170 vineyard MGAs, taken from the Consorzio's public GIS and marked as approximate. The 11 communal MGAs have no separate outline on the map, and the official delimitation is the annex to the production rules."
+        },
+        {
+          "title": "Nebbiolo and the ageing rules",
+          "text": "Barolo is made only from Nebbiolo. The name probably comes from nebbia, Italian for fog, because the grapes ripen late in autumn when mist settles on the hills. Barolo must age for at least 38 months from 1 November of the harvest year, with at least 18 months in wood, and it cannot be sold before 1 January of the fourth year after the harvest. Riserva needs at least 62 months, again with 18 in wood, and cannot be released before 1 January of the sixth year. The minimum alcohol at release is 13 percent. Winemaking and the mandatory ageing must take place inside the production zone, with limited exceptions for nearby communes. The grapes need at least 12.5 percent natural alcohol, or 13 percent for wines that carry an MGA and the word vigna. Barolo has been a DOC since 1966 and a DOCG since 1980."
+        },
+        {
+          "title": "A short history of Barolo",
+          "text": "The Consorzio traces the modern wine to the middle of the nineteenth century, when Camillo Benso, Count of Cavour, and Giulia Colbert Falletti, the last Marchioness of Barolo, helped bring about an exceptionally rich and harmonious wine that travelled to the courts of Europe. The castle of Barolo gave the wine its name, and the saying 'the king of wines, the wine of kings' grew out of that aristocratic following. Barolo and its neighbour Barbaresco went through the twentieth-century milestones together, from the Pro-Barolo association to the Consorzio and then DOC and DOCG status."
+        },
+        {
+          "title": "Reading a Barolo label with the map",
+          "text": "A Barolo label names the producer, the vintage and sometimes the word Riserva. It can also carry an MGA and, where the rules allow, the word vigna followed by a traditional vineyard name. If there is an MGA, search for it on the map and see which commune or communes it touches, then compare its position with the zone boundary and the villages. If there is none, the wine can use grapes from anywhere in the production zone, which is a normal way to make Barolo. The vineyards themselves are trained on trellises and pruned in the Guyot style, and new or replanted vineyards must have at least 3,500 vines per hectare. The maximum yield is 8 tonnes of grapes per hectare. None of this tells you whether a bottle is good, but it helps you read where it comes from."
+        },
+        {
+          "title": "Barolo and Barbaresco",
+          "text": "Barolo and Barbaresco are separate DOCG zones, each made from Nebbiolo and each with its own production rules, MGA list and consortium history. They are often compared, and the Consorzio notes that they went through the twentieth-century milestones together. WineGIS has a separate guide and map for Barbaresco, so use that page when a label names a Barbaresco village rather than a Barolo one.",
+          "links": [
+            {
+              "name": "Barbaresco wine map",
+              "kind": "guide",
+              "id": "barbaresco"
+            }
+          ]
         },
         {
           "title": "Separate producer and vineyard locations",
-          "text": "A producer marker can help locate the winery, but it does not prove ownership or identify every vineyard supplying a wine. Use the detail panel and its sources to distinguish a producer's address from a named geographical area."
+          "text": "A producer marker can help locate the winery, but it does not prove ownership or identify every vineyard supplying a wine. WineGIS places 28 Barolo producers by address. Use the detail panel and its sources to distinguish a producer's address from a named geographical area, and remember that a winery in one village can make wine from an MGA in another. Producer markers on the map are an orientation aid, not a ranking, and the list is a selection rather than a complete directory of Barolo wineries."
         }
       ],
-      "limitations": "WineGIS currently emphasises appellation information, MGA names and producers in Barolo. Municipal reference boundaries shown for some places are not the complete DOCG boundary or a vineyard ownership map. Missing geometry is not filled with an invented vineyard outline."
+      "limitations": "WineGIS shows the official DOCG production zone, 170 vineyard MGA outlines marked as approximate, three municipal reference outlines and 28 producer locations. Municipal outlines are drawn only for Barolo, Castiglione Falletto and Serralunga d'Alba, the three communes that lie entirely inside the zone; they are not the DOCG boundary, and MGA areas are not a quality ranking or a vineyard ownership map. Missing geometry is not filled with an invented vineyard outline. Hectare figures come from the Enoteca Regionale del Barolo's 2018 register and change over time."
     },
     "napa-valley": {
       "title": "Napa Valley wine map: AVAs, wineries and vineyard locations",
@@ -376,8 +411,8 @@
       "limitations": "Not every Napa Valley vineyard has a verified location in WineGIS. Approximate and unresolved locations remain distinct from confirmed information. AVA map layers are references; the official federal descriptions take precedence. Personal markers are your notes, not verified vineyard records."
     },
     "bordeaux": {
-      "title": "Bordeaux wine map: appellations and châteaux",
-      "description": "Interactive Bordeaux wine map: Médoc, Pauillac, Margaux, Saint-Émilion, Pomerol, Sauternes and more, with 191 classified châteaux and sources.",
+      "title": "Bordeaux Wine Map: Appellations, Left & Right Bank",
+      "description": "Interactive Bordeaux wine map of the Left and Right Bank: Médoc, Pauillac, Margaux, Saint-Émilion, Pomerol, Sauternes and 191 classified châteaux.",
       "intro": "A Bordeaux label can name a regional appellation, a commune appellation such as Pauillac or Saint-Émilion, and sometimes a classification. This interactive Bordeaux wine map shows the appellation zones of the Gironde, from the Médoc and Graves to Saint-Émilion, Pomerol and Entre-deux-Mers, together with 191 classified châteaux. Find the place first, then compare the bottles.",
       "sections": [
         {
@@ -669,8 +704,8 @@
       "limitations": "WineGIS shows INAO reference boundaries for Bordeaux appellations, 191 classified châteaux and producers with a verified location. It is not a complete list of Bordeaux estates or a map of vineyard ownership, and not every producer has a pin. Classifications can change between editions; consult the official sources for current status."
     },
     "champagne": {
-      "title": "Champagne wine map: districts, villages and vineyard plots",
-      "description": "Explore Champagne's districts, villages and cadastral vineyard plots on an interactive wine map. Learn what each boundary on the map does and does not represent.",
+      "title": "Champagne Wine Map: Districts, Villages, Vineyards",
+      "description": "Interactive Champagne wine map: Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar, with village outlines and vineyard plots.",
       "intro": "The Champagne appellation covers about 34,300 hectares across 319 villages, known as crus, some 90 miles east of Paris. Use the map to locate a village named on a label and see the district around it.",
       "sections": [
         {
@@ -689,24 +724,65 @@
       "limitations": "District colours and commune outlines in WineGIS are reference layers, not the official AOC boundary. Cadastral parcels show land divisions; on their own they do not prove that a plot is planted or entitled to the appellation."
     },
     "rhone": {
-      "title": "Rhône Valley wine map: northern and southern appellations",
-      "description": "Explore Rhône Valley appellations on an interactive wine map, from Côte-Rôtie and Hermitage to Châteauneuf-du-Pape. Separate the crus, Côtes du Rhône Villages and other AOCs.",
-      "intro": "Rhône Valley labels range from the regional Côtes du Rhône to village names and individual crus. Placing the name on the map is a useful first step before comparing styles or producers.",
+      "title": "Rhône Wine Map: Northern & Southern Rhône Valley",
+      "description": "Interactive Rhône Valley wine map: Côte-Rôtie, Hermitage, Condrieu, Châteauneuf-du-Pape, Gigondas and more. 18 crus, Villages AOCs, soils and 3D terrain.",
+      "intro": "This Rhône wine map follows the river from the steep granite and schist slopes of the northern Rhône to the pebble-covered terraces and hillside villages of the south. Rhône Valley labels range from the regional Côtes du Rhône to village names and individual crus, so placing a name on the map is a useful first step before comparing styles or producers. This guide explains how the valley divides, what each group of appellations is known for, and how to read the WineGIS map.",
       "sections": [
         {
-          "title": "Northern and southern Rhône",
-          "text": "The northern Rhône is a narrow valley of steep slopes, home to appellations such as Côte-Rôtie, Condrieu, Hermitage and Cornas. The southern Rhône opens into a broader landscape that includes Châteauneuf-du-Pape, Gigondas and Vacqueyras. Syrah is the red grape of the north, while southern reds are usually blends, often led by Grenache."
+          "title": "Rhône Valley wine map: how the valley is laid out",
+          "text": "The Rhône vineyards follow the river through six départements: Rhône, Loire, Ardèche, Drôme, Gard and Vaucluse. The regional Côtes du Rhône appellation alone spans 172 communes between Vienne in the north and Avignon in the south, according to Inter Rhône, the valley's trade body. Wine writers divide the valley into a northern and a southern half, separated by a stretch of roughly 40 kilometres between Valence and Montélimar where almost no vines grow. The two halves differ in scale as much as in style. In 2025 the eight northern crus covered about 4,600 hectares, while the nine southern crus other than Châteauneuf-du-Pape covered about 8,000 hectares, and Châteauneuf-du-Pape adds roughly 3,150 more. By volume the northern crus made less than a tenth of the valley's wine. Zoom out on the map to see this shape: a narrow run of appellations beside the river in the north, then a much wider spread of vineyards around Orange, Avignon and the Dentelles de Montmirail in the south.",
+          "links": [
+            {
+              "name": "Beaujolais wine map",
+              "kind": "guide",
+              "id": "beaujolais"
+            },
+            {
+              "name": "Provence wine map",
+              "kind": "guide",
+              "id": "provence"
+            },
+            {
+              "name": "Languedoc wine map",
+              "kind": "guide",
+              "id": "languedoc"
+            }
+          ]
         },
         {
-          "title": "Read the appellation level",
-          "text": "Rhône appellations include the regional Côtes du Rhône, Côtes du Rhône Villages with or without a village name, and the named crus. The map colours these categories; appellations shown as other AOCs sit outside that hierarchy and are not a lower grade."
+          "title": "Northern Rhône wine map: eight crus on steep slopes",
+          "text": "The northern Rhône is a narrow valley of steep, terraced slopes where Syrah is the red grape and Viognier, Marsanne and Roussanne make the whites. Its eight crus are Côte-Rôtie, Condrieu, Château-Grillet, Saint-Joseph, Crozes-Hermitage, Hermitage, Cornas and Saint-Péray. Six of them lie on the right bank, the west side of the river; Hermitage and Crozes-Hermitage lie on the left bank around Tain-l'Hermitage. Condrieu, at 216 hectares, and Château-Grillet, at just 4 hectares, are white appellations made only from Viognier. Cornas is red and uses Syrah alone. Saint-Péray makes mainly white wine from Marsanne and Roussanne. Saint-Joseph is the long one, stretching about 50 kilometres along the right bank across 26 communes, while Crozes-Hermitage, at 2,139 hectares, is the largest of the eight."
+        },
+        {
+          "title": "Côte-Rôtie and Hermitage: two slopes worth zooming into",
+          "text": "Côte-Rôtie lies on the right bank across Saint-Cyr-sur-Rhône, Ampuis and Tupin-et-Semons, between 180 and 325 metres above sea level. Its slopes are extremely steep, with gradients above 60 degrees in places, and Inter Rhône counts 73 registered lieux-dits inside the appellation. Almost all of its vineyards stand on metamorphic rock, with mica schist in the north and gneiss in the south, and it is the only northern red cru that plants Viognier alongside Syrah. Hermitage is a single granite hill above Tain-l'Hermitage, just 137 hectares in 2025 across Tain-l'Hermitage, Crozes-Hermitage and Larnage. Most of its slopes face south, and its named sections include Les Bessards, Le Méal and Les Greffieux. Red Hermitage is Syrah with up to 15 percent Marsanne and Roussanne allowed, and the white is Marsanne and Roussanne. The 3D terrain view and the elevation profile are the quickest way to feel how steep these hillsides are."
+        },
+        {
+          "title": "Southern Rhône wine map: Gigondas, Vacqueyras and the Villages",
+          "text": "South of Montélimar the valley opens into a broader landscape of terraces, alluvial plains and hillside villages under a Mediterranean climate shaped by the Mistral wind. Red wines here are usually blends led by Grenache, with Syrah and Mourvèdre as the main partners. Besides Châteauneuf-du-Pape, the southern crus are Beaumes-de-Venise, Cairanne, Gigondas, Laudun, Lirac, Rasteau, Tavel, Vacqueyras and Vinsobres. Gigondas, at 1,184 hectares, is a single commune beneath the Dentelles de Montmirail, while Vacqueyras, at 1,421 hectares, covers the communes of Vacqueyras and Sarrians at the foot of the same range. Tavel makes rosé only. Lirac spreads across four communes of the Gard on the right bank, northwest of Avignon. Cairanne, a single village, became a cru in 2016. Appellations such as Ventoux, Luberon, Grignan-les-Adhémar and Costières de Nîmes appear on the map as other Rhône Valley AOCs."
+        },
+        {
+          "title": "Châteauneuf-du-Pape on the map",
+          "text": "Châteauneuf-du-Pape covers about 3,150 hectares on the left bank of the Rhône, across five communes of the Vaucluse: Châteauneuf-du-Pape, Bédarrides, Courthézon, Orange and Sorgues. The growers' syndicate describes it as the first French wine appellation, created by decree on 15 May 1936 after growers led by Baron Le Roy de Boiseaumarié agreed strict rules in the 1920s. The village took its present name only in 1893, a reference to the summer residence that Pope John XXII had built in the fourteenth century while the papacy was based in Avignon. The appellation is known for rolled pebbles, the galets roulés, on its terraces, but its soils also include limestone in the west and sands and sandstones in the east. Red wine makes up about 93 percent of production. Tradition allows thirteen grape varieties, counting colour variants of Grenache, Clairette and Picpoul as one each, and Grenache predominates in most wines."
+        },
+        {
+          "title": "How Rhône appellations are layered",
+          "text": "Reading a Rhône label means finding its level. At the base is Côtes du Rhône, the regional appellation, with about 26,800 hectares in production in 2025. Above it sits Côtes du Rhône Villages, covering 95 communes in the Ardèche, Drôme, Gard and Vaucluse. Twenty-one of those villages may add their name to the label, for example Plan de Dieu, Sablet, Séguret or Valréas. At the top are the crus, which are labelled under their own names. Red and rosé Côtes du Rhône must blend at least two of Grenache, Syrah and Mourvèdre, and Grenache must be in the blend except in the northern part of the vineyards. The WineGIS map colours these categories separately: regional, Villages, named Villages, cru, sweet wines and other Rhône Valley AOCs. Appellations shown as other AOCs sit outside this ladder and are not a lower grade."
+        },
+        {
+          "title": "Grapes and styles by place",
+          "text": "In the north, Syrah is the red grape of the crus, and the whites come from Viognier, Marsanne and Roussanne. Single-variety wines are rare in the valley, but according to Inter Rhône, Cornas is made from Syrah alone and Condrieu and Château-Grillet from Viognier alone. In the south, Grenache noir is the main red grape of Côtes du Rhône, Gigondas and Vacqueyras, with Syrah, Mourvèdre and Cinsault as supporting varieties. The regional Côtes du Rhône appellation allows 23 grape varieties plus four VIFA varieties, which are grown for climate adaptation. Rosé is a speciality on the right bank of the southern Rhône, in the Gard: Tavel makes only rosé, and Lirac makes red, white and rosé. Naturally sweet wines come from Muscat de Beaumes-de-Venise and from Rasteau, and the map shows them as their own category."
+        },
+        {
+          "title": "From Roman Vienne to the modern appellations",
+          "text": "Inter Rhône notes that the Romans founded the town and vineyards of Vienne as early as 125 BC, and Roman writers praised the wines of Côte-Rôtie and Hermitage as the wines of Vienne. Rules to protect authenticity date from 1650, and in 1737 a royal decree required barrels for sale or transport to be branded with the letters C.D.R. Côtes du Rhône became an AOC in 1937. The northern slopes had a harder century: Côte-Rôtie had only about 60 hectares planted by 1960 after the First World War and the abandonment of many slopes, and the revival that began in the 1980s has brought it back to 342 hectares today. The map shows the appellations as they stand now, which is a small slice of a very long history."
         },
         {
           "title": "Lieux-dits and producers",
-          "text": "Where data is available, zoom in to see lieux-dits and producer locations. A producer marker locates the estate; it does not outline all the vineyards it farms."
+          "text": "Open the map at the Rhône overview, then zoom into the north or the south. The soil and geology layer comes from the BRGM national 1:50,000 geological map, the river layer shows the Rhône itself, and lieux-dits show named parcels from the cadastre where data is available. WineGIS holds nearly 950 Rhône producer records, and more than 300 of them are placed on the map by address. A producer marker locates the estate; it does not outline all the vineyards it farms. Click a producer, a lieu-dit or an appellation to read its details and sources."
         }
       ],
-      "limitations": "WineGIS uses INAO reference boundaries for Rhône appellations. Coverage of lieux-dits and producers is partial, and the map does not show vineyard ownership. Check the official rules for the exact definition of each appellation."
+      "limitations": "WineGIS uses INAO reference boundaries for Rhône appellations. Coverage of lieux-dits and producers is partial, and the map does not show vineyard ownership. Hectare and commune figures in this guide come from Inter Rhône's 2025 key figures and the Châteauneuf-du-Pape growers' syndicate and change over time. Check the official rules for the exact definition of each appellation."
     },
     "sonoma": {
       "title": "Sonoma wine map: AVAs and producers",

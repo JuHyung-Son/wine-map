@@ -96,8 +96,8 @@
     "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
   },
   "chablis": {
-    "title": "Chablis wine map: location and appellation",
-    "description": "Locate Chablis on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
+    "title": "Chablis Wine Map: Location, Appellation & Climats",
+    "description": "Where is Chablis? The Chablis wine map: appellation, seven Grand Cru climats and nearby villages in northern Burgundy, with sources and map limits.",
     "intro": "Chablis is a white-wine area around the Serein river in the Yonne, northern Burgundy. Its appellation is not confined to the commune of Chablis. Distinguish Chablis, Premier Cru and Grand Cru wording when reading a label.",
     "sections": [
       {
