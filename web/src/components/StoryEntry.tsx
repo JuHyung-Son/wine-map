@@ -26,6 +26,7 @@ export function StoryEntry({ variant, kinds, active, onOpen, onClose }: {
   if (variant === "chips") return <div className="story-entry" role="group" aria-label={translate("투어와 역사")}>{buttons}</div>;
   return <section className="place-sec story-links" aria-label={translate("투어와 역사")}>
     <h3>{translate("이어서 보기")}</h3>
+    <p className="story-links-lead">{translate("이 산지의 그랑 크뤼를 지도에서 따라가거나, 역사 연표를 펼쳐 보세요.")}</p>
     <div className="story-links-row">{buttons}</div>
   </section>;
 }

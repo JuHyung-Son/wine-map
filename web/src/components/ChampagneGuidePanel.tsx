@@ -1,5 +1,5 @@
-import { trackSectionOpen } from "../sectionTrack";
 import {useLocale,translate} from "../locale";
+import {CollapsibleSection} from "./CollapsibleSection";
 import {districts,communeDistrict,communeMembership,districtMembershipSource,villages,communeName,classificationSource,designationSource} from "../champagneGuide";
 import type {ChampagneIndex} from "../champagne";
 import {Close,PanelShell} from "./ExtraPanel";
@@ -20,7 +20,7 @@ export function ChampagneGuidePanel({kind,id,index,onCommune,onPickWine,onPickPr
  return <PanelShell label={translate("상파뉴 지역 정보")} {...shell}>
   <header className="place-head"><h2>{name}</h2><p className="muted">{district && ko ? district.name : null}</p><Close onClose={shell.onClose}/></header>
   {summary&&<section className="place-sec"><p>{translate(summary)}</p>{source&&<a href={source} target="_blank" rel="noopener noreferrer">{translate("출처")}</a>}</section>}
-  <section className="place-sec"><details onToggle={trackSectionOpen("classification")}><summary>{translate("등급과 지도 읽기")}</summary><p>{translate("그랑 크뤼·프르미에 크뤼는 역사적 마을 명칭이며, 지적 경계나 리외디 자체의 등급이 아닙니다. 지역 구분은 탐색용이며 법적 AOC 경계를 뜻하지 않습니다.")}</p><a href={classificationSource} target="_blank" rel="noopener noreferrer">Comité Champagne</a></details></section>
+  <section className="place-sec"><CollapsibleSection section="classification" title={translate("등급과 지도 읽기")} preview="그랑 크뤼·프르미에 크뤼는 역사적 마을 명칭이며, 지적 경계나 리외디 자체의 등급이 아닙니다. 지역 구분은 탐색용이며 법적 AOC 경계를 뜻하지 않습니다."><p>{translate("그랑 크뤼·프르미에 크뤼는 역사적 마을 명칭이며, 지적 경계나 리외디 자체의 등급이 아닙니다. 지역 구분은 탐색용이며 법적 AOC 경계를 뜻하지 않습니다.")}</p><a href={classificationSource} target="_blank" rel="noopener noreferrer">Comité Champagne</a></CollapsibleSection></section>
   {district&&<section className="place-sec"><h3>{translate("마을 둘러보기")}</h3><div className="champagne-villages">
    {index?.communes.filter(c=>c.status==="ready" && communeDistrict(c.id)?.id===district.id).sort((a,b)=>a.name.localeCompare(b.name,"fr")).map(c=><button key={c.id} onClick={()=>onCommune(c.id)}>{communeName(c.name)}</button>)}
   </div><a href={districtMembershipSource} target="_blank" rel="noopener noreferrer">{translate("지역 분류 참고")}</a></section>}

@@ -3,7 +3,7 @@ import {translate} from '../locale';
 import {PRIORAT_LEVELS,type PrioratIndex,type PrioratPlace} from '../priorat';
 import {Close,PanelShell} from './ExtraPanel';
 import {ItemActions} from './Library';
-import {trackSectionOpen} from "../sectionTrack";
+import {CollapsibleSection} from "./CollapsibleSection";
 export function PrioratPanel({entry:e,data,onZoom,onPick,wines,...shell}:{wines?:ReactNode;entry:PrioratPlace;data:PrioratIndex;onZoom:()=>void;onPick:(id:string)=>void;collapsed:boolean;onClose:()=>void;onToggle:()=>void}){
  const classified=e.kind==='classified',region=e.kind==='region';
  return <PanelShell label={translate('프리오랏 지역 정보')} {...shell}>
@@ -25,6 +25,6 @@ export function PrioratPanel({entry:e,data,onZoom,onPick,wines,...shell}:{wines?
   </section>:<section className="place-sec"><h3>{translate(e.kind==='paratge'?'파라헤 · 이름 있는 지역':'와인 마을 구역')}</h3><p>{translate(e.kind==='paratge'?'공식 GIS에 이름과 경계가 등록된 파라헤입니다. 여러 필지를 포함할 수 있으며, 개별 밭 이름·와인 인증 등급·생산자 소유 경계와는 다릅니다.':'프리오랏의 와인 마을 구역입니다. 행정 경계·개별 포도밭·소유 경계가 아니며 색상은 품질 등급을 뜻하지 않습니다.')}</p></section>}
   <section className="place-sec"><h3>{translate('지형')}</h3><p className="note">{translate('ICGC 5 m 지형 자료를 이용한 3D입니다. 개별 밭의 정밀 측량이나 토양 정보는 아닙니다.')}</p></section>
   {wines}
-  <section className="place-sec"><details onToggle={trackSectionOpen("priorat_sources")}><summary>{translate('출처와 한계')}</summary><p className="note">{translate('표시된 구역은 GIS 참고 자료입니다. 개별 포도밭의 식재 면적이나 와인의 인증 등급을 나타내지 않습니다.')}</p>{e.source_url&&<p><a href={e.source_url} target="_blank" rel="noopener noreferrer">{translate('공식 분류 자료')}</a>{e.source_pages&&` · p. ${e.source_pages.join(', ')}`}</p>}<a href={data.source_url} target="_blank" rel="noopener noreferrer">DOQ Priorat GIS · Moval</a><p className="note">{translate('확인:')} {data.accessed}</p></details></section>
+  <section className="place-sec"><CollapsibleSection section="priorat_sources" title={translate('출처와 한계')} preview="표시된 구역은 GIS 참고 자료입니다. 개별 포도밭의 식재 면적이나 와인의 인증 등급을 나타내지 않습니다."><p className="note">{translate('표시된 구역은 GIS 참고 자료입니다. 개별 포도밭의 식재 면적이나 와인의 인증 등급을 나타내지 않습니다.')}</p>{e.source_url&&<p><a href={e.source_url} target="_blank" rel="noopener noreferrer">{translate('공식 분류 자료')}</a>{e.source_pages&&` · p. ${e.source_pages.join(', ')}`}</p>}<a href={data.source_url} target="_blank" rel="noopener noreferrer">DOQ Priorat GIS · Moval</a><p className="note">{translate('확인:')} {data.accessed}</p></CollapsibleSection></section>
  </PanelShell>;
 }

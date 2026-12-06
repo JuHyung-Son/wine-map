@@ -1,5 +1,5 @@
-import { trackSectionOpen } from "../sectionTrack";
 import { nameAlias, translate, useLocale } from "../locale";
+import { CollapsibleSection } from "./CollapsibleSection";
 import { useEffect, useState, type ReactNode } from "react";
 import { api, type GeolBrief, type RhoneEntry } from "../api";
 import { RHONE_CATEGORIES } from "../rhone";
@@ -34,7 +34,7 @@ export function RhonePanel({ e, parent, places, onPick, onZoom, wines, ...shell 
    {!lieu && e.bbox && <p className="note">{translate("선택한 노란 외곽선은 분리된 인정 필지를 감싼 표시용 요약선입니다. 실제 인정 경계·식재·소유 경계가 아닙니다.")}</p>}
    <p className="note">{translate(lieu ? `지적도 지명이며 별도 등급이나 생산자 소유지가 아닙니다. 구역의 약 ${Math.round((e.vineyard ?? 0)*100)}%가 AOC 지정 구역과 겹칩니다(10 m 격자 추정).` : "생산 허용 구역이며 실제 식재 면적이나 생산자 소유 경계가 아닙니다. ‘기타 론 계곡 AOC’는 낮은 등급을 뜻하지 않습니다.")}</p>
   </section>
-  {places.length>0 && <section className="place-sec"><details onToggle={trackSectionOpen("related_places")}><summary>{translate(`연관 리외디 ${places.length.toLocaleString(locale)}곳`)}</summary><p className="note">{translate("광역 AOC보다 세부 분류를 우선해 연결합니다. 리외디는 여러 AOC 경계를 가로지를 수 있습니다.")}</p><div style={{maxHeight:240,overflowY:"auto"}}>{places.map(p => <div key={p.id}><button className="action" onClick={() => onPick(p.id)}>{p.name}</button></div>)}</div></details></section>}
+  {places.length>0 && <section className="place-sec"><CollapsibleSection section="related_places" title={translate(`연관 리외디 ${places.length.toLocaleString(locale)}곳`)} preview="광역 AOC보다 세부 분류를 우선해 연결합니다. 리외디는 여러 AOC 경계를 가로지를 수 있습니다."><p className="note">{translate("광역 AOC보다 세부 분류를 우선해 연결합니다. 리외디는 여러 AOC 경계를 가로지를 수 있습니다.")}</p><div style={{maxHeight:240,overflowY:"auto"}}>{places.map(p => <div key={p.id}><button className="action" onClick={() => onPick(p.id)}>{p.name}</button></div>)}</div></CollapsibleSection></section>}
   {t && <section className="place-sec"><h3>{translate("지형")}</h3><dl className="facts">
    <dt>{translate("고도")}</dt><dd>{Math.round(t.elev_min)}–{Math.round(t.elev_max)} m · {translate(`평균 ${Math.round(t.elev_mean)} m`)}</dd>
    <dt>{translate("경사")}</dt><dd>{translate(`평균 ${t.slope_mean.toFixed(1)}°`)}</dd>

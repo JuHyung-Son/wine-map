@@ -3,7 +3,7 @@ import type {RegionConfig} from '../regions';
 import {translate} from '../locale';
 import {PanelShell,Close} from './ExtraPanel';
 import {OriginClassification} from './ItalyGuide';
-import {trackSectionOpen} from "../sectionTrack";
+import {CollapsibleSection} from "./CollapsibleSection";
 export function RegionInfoPanel({config,municipality,wines,onPickUnit,...shell}:{config:RegionConfig;municipality?:string;wines?:ReactNode;onPickUnit?:(id:string)=>void;collapsed:boolean;onClose:()=>void;onToggle:()=>void}){
  const [query,setQuery]=useState('');
  const info=config.originInfo;
@@ -16,7 +16,7 @@ export function RegionInfoPanel({config,municipality,wines,onPickUnit,...shell}:
    <OriginClassification example={config.originClassification} onPickUnit={onPickUnit}/>
    <p className="note">{translate('지도 위 산지 이름은 탐색용 위치 표기입니다. 정사영상은 촬영 연도의 모습이며 현재 재배 상태나 소유권을 뜻하지 않습니다.')}</p>
   </section>}
-  {config.elevation?.note&&<details className="place-sec" onToggle={trackSectionOpen("region_terrain_note")}><summary>{translate("지형 자료")}</summary><p>{translate(config.elevation.note)}</p></details>}
+  {config.elevation?.note&&<CollapsibleSection className="place-sec" section="region_terrain_note" title={translate("지형 자료")} preview={config.elevation.note}><p>{translate(config.elevation.note)}</p></CollapsibleSection>}
   {wines}
   {municipality&&config.municipalBoundary&&<section className="place-sec"><a href={config.municipalBoundary.sourceUrl} target="_blank" rel="noreferrer">{translate('행정 경계')}</a></section>}
   {info&&<>

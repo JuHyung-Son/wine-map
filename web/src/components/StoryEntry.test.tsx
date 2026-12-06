@@ -23,12 +23,17 @@ describe("StoryEntry", () => {
     expect(html).toMatch(/story-chip on"[^>]*aria-pressed="true"/);
     expect(html).toMatch(/story-chip"[^>]*aria-pressed="false"/);
   });
-  it("shows the panel shortcut with a heading in every language", () => {
-    for (const [locale, heading, tour] of [["ko", "이어서 보기", "그랑 크뤼 투어"], ["en", "Keep exploring", "Grand Cru tour"], ["ja", "続きを見る", "グラン・クリュ見学"]] as const) {
+  it("shows the panel shortcut with a heading and lead in every language", () => {
+    for (const [locale, heading, tour, lead] of [
+      ["ko", "이어서 보기", "그랑 크뤼 투어", "이 산지의 그랑 크뤼를 지도에서 따라가거나"],
+      ["en", "Keep exploring", "Grand Cru tour", "Follow this region"],
+      ["ja", "続きを見る", "グラン・クリュ見学", "この産地のグラン・クリュを地図でたどるか"],
+    ] as const) {
       setLocale(locale);
       const html = render({ variant: "panel" });
       expect(html, locale).toContain(heading);
       expect(html, locale).toContain(tour);
+      expect(html, locale).toContain(lead);
     }
   });
 });
