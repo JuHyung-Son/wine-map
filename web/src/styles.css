@@ -2690,3 +2690,59 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 .story-links-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .story-link { min-height: 36px; padding: 6px 14px; border-radius: 18px; color: var(--wine); font-weight: 600; }
 .story-entry .chip.on { background: #5b2a86; border-color: #5b2a86; color: #fff; }
+
+.story-links-lead { margin: 0 0 10px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+
+/* Folded detail-panel sections: preview + Show more, closed by default (issue #3). */
+.section-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 2px 0;
+  min-height: 44px;
+}
+.section-fold > summary::-webkit-details-marker { display: none; }
+.section-summary-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.section-summary-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.section-summary-title::before {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-right: 0.55em;
+  border-right: 2px solid var(--wine);
+  border-bottom: 2px solid var(--wine);
+  transform: rotate(-45deg) translateY(-1px);
+  vertical-align: middle;
+}
+.section-fold[open] .section-summary-title::before { transform: rotate(45deg) translateY(-2px); }
+.section-cta {
+  flex: none;
+  color: var(--wine);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.section-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  font-weight: 400;
+}
+.section-fold[open] > summary .section-preview,
+.section-fold[open] > summary .section-cta { display: none; }
+.section-fold > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
