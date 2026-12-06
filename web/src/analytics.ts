@@ -143,9 +143,12 @@ export function initAnalytics() {
   }
   let errors = 0;
   const send = (event: ExceptionInput, kind: "error" | "rejection") => {
+    const code = classifyException(event, kind);
+    // Browsers fire this when a ResizeObserver callback needs another frame; nothing is broken and it must not use up the page's 10 reports.
+    if (code === "resize_observer") return;
     if (errors++ >= 10) return;
     track("exception", {
-      error_code: classifyException(event, kind),
+      error_code: code,
       error_name: classifyErrorName(event, kind),
       script_group: classifyScriptGroup(event, kind),
     });

@@ -16,7 +16,7 @@ import type {
 import type { FeatureCollection as FC } from "geojson";
 import { gradeColor } from "../grades";
 import { areaLayers, buildingLayers, extraLabelLayers, extraSources, groundLayers, type LayerToggles } from "./extraLayers";
-import { expandedIGNBounds, IGN_RELAY, viaRetry } from "./retry";
+import { expandedIGNBounds, IGN_RELAY, retrySameOriginSources, viaRetry } from "./retry";
 import { franceStyle } from "./franceLayers";
 
 export type Basemap = "satellite" | "plan";
@@ -649,7 +649,8 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
     ...(typeof baseStyle.sprite === "string" ? { sprite: toRelay(baseStyle.sprite) } : {}),
     // self-hosted Source Sans Pro glyphs (public/fonts) for both basemaps
     glyphs: `${o.origin}/fonts/{fontstack}/{range}.pbf`,
-    sources: { ...overview.sources, ...baseSources, ...sources, ...plans.sources, ...context.sources, ...spainBasemap(base).sources, ...regionBoundaries(REGION_LIST,o.layers.grades).sources, ...geographicalBoundaries(REGION_LIST,o.layers.grades,o.pick.geography,base === "satellite").sources, ...france.sources, ...(o.config?.priorat ? prioratBasemap(base).sources : {}) },
+    // MapLibre never retries a failed tile: every same-origin tile source goes through the retrying protocol.
+    sources: retrySameOriginSources({ ...overview.sources, ...baseSources, ...sources, ...plans.sources, ...context.sources, ...spainBasemap(base).sources, ...regionBoundaries(REGION_LIST,o.layers.grades).sources, ...geographicalBoundaries(REGION_LIST,o.layers.grades,o.pick.geography,base === "satellite").sources, ...france.sources, ...(o.config?.priorat ? prioratBasemap(base).sources : {}) } as Record<string, SourceSpecification & { tiles?: string[] }>, o.origin) as Record<string, SourceSpecification>,
     layers: [
       ...baseStyle.layers.slice(0, split).filter(l=>l.type==="background"),
       ...overview.layers,

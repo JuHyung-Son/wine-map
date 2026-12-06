@@ -27,8 +27,8 @@
 | content_section_open | 투어/역사 열기, 등급·출처·연관 리외디 접힌 섹션 펼치기 | section |
 | contact_sent | 문의 API 성공 응답 후 | kind |
 | contact_error | 문의 API 실패 | kind, error_code=submission_failed |
-| map_load_error | 지도 자원 오류, map/source별 페이지당 최초 1회 | error_code, resource_type |
-| exception | 처리되지 않은 오류/Promise 실패, 페이지당 최대 10회. WebGL2 미지원·컨텍스트 손실은 MapView가 잡아 같은 이벤트로 보내고 대체 UI를 보여 준다. | error_code, error_name, script_group. error_code 허용 값: webgl2_unavailable, extension, script_error, chunk_load, resize_observer, maplibre_uncaught, uncaught_error, unhandled_rejection. error_name 허용 값: TypeError, ReferenceError, RangeError, SyntaxError, EvalError, URIError, DOMException, AggregateError, Error, other(내장이 아닌 이름), none(이름 없음). script_group 허용 값: app_bundle(같은 출처 스크립트), maplibre, unknown(다른 출처), empty(브라우저가 파일을 알려주지 않음). MapView가 보내는 webgl2_unavailable에는 error_name·script_group이 없다. 원문 메시지·파일명·스택은 전송하지 않는다. |
+| map_load_error | 지도 자원 오류, map/source별 페이지당 최초 1회. 같은 출처 타일(`/tiles/*`, `/ign/maps/*`)은 서버·네트워크 오류를 재시도한 뒤에도 실패한 경우만 보낸다. | error_code, resource_type |
+| exception | 처리되지 않은 오류/Promise 실패, 페이지당 최대 10회. 브라우저의 무해한 ResizeObserver 알림(`resize_observer`)은 전송하지 않고 10회 상한에도 세지 않는다. WebGL2 미지원·컨텍스트 손실은 MapView가 잡아 같은 이벤트로 보내고 대체 UI를 보여 준다. | error_code, error_name, script_group. error_code 허용 값: webgl2_unavailable, extension, script_error, chunk_load, resize_observer, maplibre_uncaught, uncaught_error, unhandled_rejection. error_name 허용 값: TypeError, ReferenceError, RangeError, SyntaxError, EvalError, URIError, DOMException, AggregateError, Error, other(내장이 아닌 이름), none(이름 없음). script_group 허용 값: app_bundle(같은 출처 스크립트), maplibre, unknown(다른 출처), empty(브라우저가 파일을 알려주지 않음). MapView가 보내는 webgl2_unavailable에는 error_name·script_group이 없다. 원문 메시지·파일명·스택은 전송하지 않는다. |
 | webgl_fallback | WebGL 대체 화면에서 '브라우저에서 열기' 또는 '링크 복사' 클릭 | action=open/copy, result=requested(열기 요청; 외부 브라우저가 실제로 열렸는지는 알 수 없음)/success/error(복사 결과). URL은 전송하지 않는다. |
 | region_change, terrain_3d, analysis_layer, story_open, profile_draw, layer_toggle, guide_close | 기존 기능 상태 전환 | 기존 파라미터 유지 |
 
@@ -180,3 +180,10 @@ GA 화면 유입 탭의 세션 주요 이벤트 비율은 모든 지정 핵심 �
 - `exception`에 `error_name`, `script_group`을 추가했다. 둘 다 고정 허용 목록 값만 전송하고 원문 메시지·파일명·스택·URL은 보내지 않는다. `measurement_version`은 3을 유지한다.
 - 새 파라미터 `error_name`, `script_group`은 GA 맞춤 측정기준 등록 전까지 보고서에서 볼 수 없다. 등록은 `deploy/ga_setup.py`(`--dry-run` 먼저)로 하며 승인 후 한다. 코드 변경만으로 GA 설정은 바뀌지 않는다.
 - `webgl_fallback`은 기존 맞춤 측정기준 `action`·`result`를 쓴다. `action` 허용 값에 `copy`를 추가했다.
+
+### 2026-12-06 map_load_error 재시도와 ResizeObserver 알림 제외
+- 최근 28일(11/8~12/6) `exception` 70건(`uncaught_error` 63, `webgl2_unavailable` 6, `resize_observer` 1)과 `map_load_error` 14건(`source` 13, `map` 1)을 분해했다. `uncaught_error` 63건은 모두 12/2 이전이며 WebGL2 대체 UI·인앱 브라우저 대응(#4) 이후 0건이다.
+- MapLibre는 실패한 타일을 다시 요청하지 않는다. 프랑스 IGN 소스만 `ignretry://` 프로토콜로 재시도했고, 나머지 같은 출처 타일 소스는 한 번의 502·네트워크 끊김에도 `map_load_error`를 내고 빈 타일로 남았다. `compose()`가 같은 출처 타일 템플릿을 모두 재시도 프로토콜로 보낸다.
+- 같은 출처 타일은 네트워크 오류와 408/429/500/502/503/504만 재시도한다. 400/404는 범위 밖·빈 타일의 정상 응답이라 재시도하지 않고, 404는 지금처럼 지도 오류가 아니다. 프랑스 IGN 상류 타일의 재시도 기준은 그대로다.
+- 이 변경 뒤 `map_load_error`는 재시도 4회를 넘겨 실패한 경우만 뜻하므로 이전 14건과 단순 비교하지 않는다. 소스 ID·HTTP 상태는 GA에 보내지 않는다(새 측정기준 등록이 필요하다).
+- `resize_observer`로 분류되던 알림은 `exception`으로 보내지 않는다. 분류 코드는 허용 목록에 남아 있다.
