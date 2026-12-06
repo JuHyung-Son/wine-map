@@ -113,11 +113,18 @@ export function pageHTML(html: string, path: string): string {
   });
 }
 
+/** <lastmod> is the guide's own review date (W3C date) when it has one; other pages omit it rather than guess. */
+export function lastmodOf(path: string): string | undefined {
+  const reviewed = findGuide(path)?.guide.reviewed;
+  return reviewed && /^\d{4}-\d{2}-\d{2}$/.test(reviewed) ? reviewed : undefined;
+}
+
 /** sitemap.xml: one <url> per SITEMAP_PATHS entry, with its hreflang alternates so the sitemap agrees with the page markup. */
 export function sitemapXML(): string {
   const entry = (path: string) => {
+    const lastmod = lastmodOf(path);
     const alternates = alternatePaths(path).map(([hreflang, href]) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${origin}${href}" />`);
-    return `  <url><loc>${origin}${path}</loc>${alternates.join("")}</url>`;
+    return `  <url><loc>${origin}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}${alternates.join("")}</url>`;
   };
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${SITEMAP_PATHS.map(entry).join("\n")}\n</urlset>\n`;
 }

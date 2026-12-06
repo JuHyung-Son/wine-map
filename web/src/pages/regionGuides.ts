@@ -147,6 +147,8 @@ const listed = (g:RegionGuide) => !g.hold;
 /** Region guides that are indexed and linked. */
 export const LISTED_REGION_GUIDES: readonly RegionGuide[] = REGION_GUIDES.filter(listed);
 export const LISTED_GUIDES: readonly RegionGuide[] = ALL_GUIDES.filter(listed);
+/** Village, climat and producer guides: reachable from the homepage and sitemap, not only through their parent region guide. */
+export const LISTED_ENTITY_GUIDES: readonly RegionGuide[] = LISTED_GUIDES.filter(g => g.item);
 /** Guides that link to `guide`'s page: its region guide, siblings in the same region, then a few other regions. */
 export function relatedGuides(guide:RegionGuide): readonly RegionGuide[] {
   const others = LISTED_GUIDES.filter(g => g.slug !== guide.slug);
