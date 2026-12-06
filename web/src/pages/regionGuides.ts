@@ -14,9 +14,13 @@ export const REGION_GUIDES = [
     {name:'BIVB · The Mâconnais', url:'https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/the-maconnais/the-maconnais-the-southernmost-entry-point-to-the-bourgogne-region,2473,9317.html'},
     {name:'INAO · Vineyard parcel boundaries', url:'https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/'},
   ]},
-  {slug:'barolo', label:'바롤로 와인 지도', region:'barolo', sources:[
+  {slug:'barolo', reviewed:'2026-12-06', label:'바롤로 와인 지도', region:'barolo', sources:[
     {name:'Consorzio · Barolo DOCG', url:'https://www.langhevini.it/en/le-denominazioni-tutelate-dal-consorzio/barolo-docg/'},
     {name:'Regione Piemonte · DOC/DOCG production zones', url:'https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67'},
+    {name:'MASAF · Barolo DOCG production rules', url:'https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24322'},
+    {name:'Enoteca Regionale del Barolo · The wine Barolo', url:'https://www.enotecadelbarolo.it/the-wine-barolo/?lang=en'},
+    {name:'Enoteca Regionale del Barolo · The Barolo area', url:'https://www.enotecadelbarolo.it/the-wine-barolo/the-barolo-area/?lang=en'},
+    {name:'Enoteca Regionale del Barolo · Barolo MGA', url:'https://www.enotecadelbarolo.it/the-wine-barolo/barolo-mga/?lang=en'},
   ]},
   {slug:'napa-valley', reviewed:'2026-10-28', label:'나파 밸리 와인 지도', region:'napa', sources:[
     {name:'Opus One · Official address', url:'https://www.opusonewinery.com/contact/'},
@@ -37,8 +41,19 @@ export const REGION_GUIDES = [
     {name:'Comité Champagne · The Champagne region', url:'https://www.champagne.fr/en/about-champagne/a-great-blended-wine/the-champagne-region'},
     {name:'Etalab · Cadastre (PCI)', url:'https://cadastre.data.gouv.fr/'},
   ]},
-  {slug:'rhone', reviewed:'2026-11-30', label:'론 와인 지도', region:'rhone', sources:[
+  {slug:'rhone', reviewed:'2026-12-06', label:'론 와인 지도', region:'rhone', sources:[
     {name:'Inter Rhône · Côtes du Rhône Villages', url:'https://www.vins-rhone.com/en/aoc-cotes-du-rhone-villages'},
+    {name:'Inter Rhône · Key figures 2025', url:'https://www.vins-rhone.com/sites/vignoble/files/documentation/2026-05/INTER-RHONE-CHIFFRES-CLES-2025-EN.pdf'},
+    {name:'Inter Rhône · Côtes du Rhône AOC', url:'https://www.vins-rhone.com/en/aoc-cotes-du-rhone'},
+    {name:'Inter Rhône · Côte-Rôtie', url:'https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-cote-rotie'},
+    {name:'Inter Rhône · Hermitage', url:'https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-hermitage'},
+    {name:'Inter Rhône · Condrieu', url:'https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-condrieu'},
+    {name:'Inter Rhône · Saint-Joseph', url:'https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-saint-joseph'},
+    {name:'Inter Rhône · Châteauneuf-du-Pape', url:'https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-chateauneuf-du-pape'},
+    {name:'Châteauneuf-du-Pape growers\' syndicate · Key figures', url:'https://en.chateauneuf.com/key-figures-apellation/'},
+    {name:'Châteauneuf-du-Pape growers\' syndicate · Thirteen grape varieties', url:'https://en.chateauneuf.com/appellation-chateauneuf-du-pape/13-grapes-chateauneuf-du-pape/'},
+    {name:'Commune of Châteauneuf-du-Pape · History of the village', url:'https://www.chateauneufdupape.org/fr/48/histoire-du-village-de-chateauneuf-du-pape'},
+    {name:'Wine-Searcher · Rhône Valley', url:'https://www.wine-searcher.com/regions-rhone'},
     {name:'INAO · Vineyard parcel boundaries', url:'https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/'},
   ]},
   {slug:'sonoma', reviewed:'2026-11-30', label:'소노마 와인 지도', region:'sonoma', sources:[
