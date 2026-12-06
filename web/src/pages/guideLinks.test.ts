@@ -77,3 +77,35 @@ describe("expanded English guides", () => {
     expect(pageHTML(shell, "/en/regions/napa-valley")).toContain('href="/?lang=en&amp;region=napa&amp;kind=ava&amp;id=ava-9-134"');
   });
 });
+
+/** Guides expanded in English (Chablis, Champagne, Napa, Rhône, Barolo) must keep the same section structure in Korean and Japanese. */
+describe("translated expanded guides", () => {
+  const EXPANDED = ["chablis", "champagne", "napa-valley", "rhone", "barolo"] as const;
+  for (const slug of EXPANDED) {
+    it(`${slug}: every language has the same sections and the same links in the same sections`, () => {
+      expect(guideCatalogs.ko.regions[slug].sections.length).toBe(guideCatalogs.en.regions[slug].sections.length);
+      expect(guideCatalogs.ja.regions[slug].sections.length).toBe(guideCatalogs.en.regions[slug].sections.length);
+      expect(keys("ko", slug)).toEqual(keys("en", slug));
+      expect(keys("ja", slug)).toEqual(keys("en", slug));
+    });
+    it(`${slug}: ko and ja titles and descriptions fit a search result`, () => {
+      for (const lang of ["ko", "ja"] as const) {
+        const copy = guideCatalogs[lang].regions[slug];
+        expect(`${copy.title} · WineGIS`.length, copy.title).toBeLessThanOrEqual(60);
+        expect(copy.description.length, copy.description).toBeLessThanOrEqual(155);
+      }
+    });
+  }
+  it("renders Korean and Japanese pages with updated titles and the same map links", () => {
+    const chablisKo = pageHTML(shell, "/ko/regions/chablis");
+    const chablisJa = pageHTML(shell, "/ja/regions/chablis");
+    expect(chablisKo).toContain("샤블리 와인 지도: 위치, 아펠라시옹, 클리마");
+    expect(chablisJa).toContain("シャブリ ワイン地図：場所、アペラシオン、クリマ");
+    expect(chablisKo).toContain('href="/?lang=ko&amp;region=burgundy&amp;kind=climat&amp;id=chablis-grand-cru-les-clos"');
+    expect(chablisJa).toContain('href="/?lang=ja&amp;region=burgundy&amp;kind=climat&amp;id=chablis-grand-cru-les-clos"');
+    expect(pageHTML(shell, "/ko/regions/champagne")).toContain('href="/?lang=ko&amp;region=champagne&amp;kind=producer&amp;id=bollinger"');
+    expect(pageHTML(shell, "/ja/regions/napa-valley")).toContain('href="/?lang=ja&amp;region=napa&amp;kind=ava&amp;id=ava-9-134"');
+    expect(pageHTML(shell, "/ko/regions/rhone")).toContain("론 와인 지도: 북부와 남부 론 밸리");
+    expect(pageHTML(shell, "/ja/regions/barolo")).toContain("バローロ ワイン地図：DOCG区域、村、MGAエリア");
+  });
+});
