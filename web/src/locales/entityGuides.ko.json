@@ -96,28 +96,213 @@
     "limitations": "INAO 참고 경계와 마을 행정 경계, 개별 밭은 서로 다릅니다. 표시된 항목을 선택해 경계의 의미와 출처를 확인하세요. 모든 필지·생산자·소유 관계가 수록된 것은 아니며 법적 경계 확인 자료가 아닙니다."
   },
   "chablis": {
-    "title": "샤블리 와인 지도: 위치와 아펠라시옹",
-    "description": "샤블리(Chablis)의 위치와 등급을 확인하고 주변 마을·밭을 WineGIS 지도에서 비교하세요. 산지 이름과 생산자 주소의 차이, 출처와 데이터 한계도 안내합니다.",
-    "intro": "샤블리는 부르고뉴 북부 욘의 스랭강 주변 화이트 와인 산지다. 샤블리 AOC는 샤블리 코뮌 하나에 한정되지 않으며, Chablis·Premier Cru·Grand Cru 표기를 구별해서 읽는다.",
+    "title": "샤블리 와인 지도: 위치, 아펠라시옹, 클리마",
+    "description": "샤블리 와인 지도에서 위치와 원산지 4단계, 그랑 크뤼 클리마 7개, 프르미에 크뤼 클리마, 키메리지안 토양과 생산자를 확인하세요.",
+    "intro": "샤블리는 부르고뉴 북부 욘(Yonne) 데파르트망의 스랭(Serein)강 주변에서, 샤르도네만으로 만드는 드라이 화이트 와인입니다. 원산지는 샤블리 마을에만 한정되지 않고 20개 코뮌에 걸쳐 있으며, 와인은 프티 샤블리(Petit Chablis), 샤블리(Chablis), 샤블리 프르미에 크뤼(Chablis Premier Cru), 샤블리 그랑 크뤼(Chablis Grand Cru)의 네 단계로 나뉩니다. 이 가이드는 샤블리가 어디에 있는지, 클리마와 토양이 어떻게 맞물리는지, 지도를 열기 전에 라벨을 어떻게 읽는지 안내합니다.",
     "sections": [
       {
-        "title": "샤블리 그랑 크뤼 7개 이름",
-        "text": "샤블리 그랑 크뤼의 일곱 클리마는 Blanchot, Bougros, Les Clos, Grenouilles, Preuses, Valmur, Vaudésir입니다. Chablis Grand Cru라는 아펠라시옹과 그 뒤에 붙는 클리마 이름을 구별해 읽으세요."
+        "title": "샤블리는 어디에 있나요? 스랭 계곡과 20개 코뮌",
+        "text": "샤블리 포도밭은 욘의 오세르(Auxerre) 근처에 있으며, 이름에 걸맞은 작은 강 스랭을 따라 이어집니다. 부르고뉴 와인 업계 단체 BIVB의 샤블리 사무소에 따르면, 12세기부터 퐁티니(Pontigny) 수도원의 시토회 수사들이 이곳에서 포도 재배를 장려했습니다. 마을 원산지 샤블리는 Beines, Béru, Chablis, Fyé, Milly, Poinchy, La Chapelle-Vaupelteigne, Chemilly-sur-Serein, Chichée, Collan, Courgis, Fleys, Fontenay-près-Chablis, Lignorelles, Ligny-le-Châtel, Maligny, Poilly-sur-Serein, Préhy, Villy, Viviers의 20개 코뮌에서 생산됩니다. 이처럼 넓게 퍼져 있기 때문에 샤블리 포도는 샤블리 마을뿐 아니라 Beines와 Maligny 같은 마을에서도 자랍니다. 지도에서는 먼저 코뮌 윤곽을 본 뒤, 원산지 레이어로 전환해 와인 산지가 마을보다 얼마나 넓은지 확인해 보세요.",
+        "links": [
+          {
+            "name": "부르고뉴 와인 지도",
+            "kind": "guide",
+            "id": "burgundy"
+          },
+          {
+            "name": "샹파뉴 와인 지도",
+            "kind": "guide",
+            "id": "champagne"
+          }
+        ]
       },
       {
-        "title": "지도의 표시 범위를 먼저 확인하세요",
-        "text": "위 일곱 이름의 목록이 WineGIS에서 모든 밭의 정밀 경계가 제공된다는 뜻은 아닙니다. 지도에 없는 경계는 아래 공식 샤블리 자료로 확인하세요. Chablis와 Chablis Grand Cru를 같은 범위로 해석하지 않는 것이 비교의 출발점입니다."
+        "title": "숫자로 보는 샤블리 원산지 4단계",
+        "text": "BIVB의 2025년 수치로 네 단계를 비교할 수 있습니다. 1944년에 만들어진 프티 샤블리는 1,307헥타르로 샤블리 와인의 21%를 생산합니다. 1938년에 만들어진 샤블리 원산지 자체는 3,720헥타르로 가장 넓고, 생산량의 65%를 차지합니다. 1967년에 만들어진 샤블리 프르미에 크뤼는 772헥타르로 13%입니다. 역시 1938년에 만들어진 샤블리 그랑 크뤼는 99헥타르에 불과하고 1%를 생산합니다. 네 원산지를 합치면 대략 5,900헥타르입니다. 이 비율은 그랑 크뤼 병이 드문 이유와, 매대 대부분이 샤블리와 프티 샤블리로 채워지는 이유, 그리고 그랑 크뤼가 더 넓은 샤블리 원산지 옆에서 매우 작은 면적인 이유를 설명해 줍니다.",
+        "links": [
+          {
+            "name": "프티 샤블리(Petit Chablis)",
+            "kind": "climat",
+            "id": "petit-chablis"
+          },
+          {
+            "name": "샤블리 프르미에 크뤼(Chablis Premier Cru)",
+            "kind": "climat",
+            "id": "chablis-premier-cru"
+          },
+          {
+            "name": "샤블리 그랑 크뤼(Chablis Grand Cru)",
+            "kind": "climat",
+            "id": "chablis-grand-cru"
+          }
+        ]
       },
       {
-        "title": "마을 경계와 와인 산지 경계",
-        "text": "샤블리라는 마을의 행정 경계를 와인 생산 구역 전체로 읽으면 안 됩니다. Chablis라는 이름 뒤에 Premier Cru와 클리마명이 있는지, Chablis Grand Cru인지 확인하고 지도에서 해당 항목을 선택하세요."
+        "title": "키메리지안 토양과 포틀랜디안 토양",
+        "text": "샤블리에는 두 종류의 토양이 있으며, 둘 다 따뜻하고 얕은 바다가 이 지역을 덮었던 쥐라기에 만들어졌습니다. BIVB에 따르면 언덕 사면에 있는 샤블리, 샤블리 프르미에 크뤼, 샤블리 그랑 크뤼 포도밭은 주로 150 million years(1억 5천만 년) 이상 된 키메리지안(Kimmeridgian) 토양, 즉 Exogyra virgula라 불리는 작은 화석 굴이 들어 있는 석회암과 이회토 위에 있습니다. 프티 샤블리는 주로 더 단단하고 더 젊은 포틀랜디안(Portlandian) 석회암, 다른 이름으로는 티토니안(Tithonian) 석회암 위에 있으며, 더 높은 사면이나 대략 230~280미터의 고원에 있습니다. 이 이름은 지질학자 알시드 도르비니(Alcide d'Orbigny)가 두 시기를 식별한 영국의 키머리치(Kimmeridge)와 포틀랜드(Portland)에서 왔습니다. BIVB는 샤블리 그랑 크뤼가 지질, 특히 키메리지안 시기를 언급하는 드문 프랑스 원산지 가운데 하나라고 적습니다. 지질 레이어가 있는 곳에서는 그 레이어를 켜고 분포를 직접 비교해 보세요."
       },
       {
-        "title": "생산자와 밭은 다른 정보입니다",
-        "text": "같은 산지 이름의 와인도 생산자와 빈티지가 다를 수 있습니다. 지도에 표시된 생산자 주소가 그 와인에 쓰인 모든 포도밭의 위치나 소유권을 뜻하지는 않습니다. WineGIS는 와인 판매·가격 비교 사이트가 아닌 독립적인 지도 안내입니다."
+        "title": "기후와 봄 서리",
+        "text": "BIVB는 샤블리를 대륙성 영향을 받는 변형된 해양성 기후로 설명하며, 길고 혹독한 겨울, 더운 여름, 연 강수량 650~700밀리미터가 특징이라고 합니다. 가을은 종종 건조하고 맑으며, 현지 생산자들은 9월이 와인을 만든다고 말합니다. 가장 큰 위험은 봄 서리입니다. 1959년에 포도밭에서 히터가 처음 쓰였고, 오늘날 생산자들은 양초, 가열 케이블, 방상 직물도 쓰며, 일부 프르미에 크뤼와 그랑 크뤼 구획에서는 싹 주위에 물을 뿌려 얼음으로 감싸 0도 가까이 유지합니다. 샤르도네는 싹이 일찍 트므로 서리가 수확량을 줄일 수 있고, BIVB는 히터나 스프링클러가 사용된 해로 1981년부터 2024년까지의 해를 적고 있습니다. 이 점은 매대의 샤블리 양이 빈티지마다 달라지는 이유를 이해하는 데 도움이 됩니다."
+      },
+      {
+        "title": "샤블리 그랑 크뤼 클리마 7곳",
+        "text": "샤블리 그랑 크뤼의 일곱 클리마는 Blanchot, Bougros, Les Clos, Grenouilles, Preuses, Valmur, Vaudésir입니다. BIVB는 이 클리마를 스랭 우안, 마을 북동쪽, 해발 100~250미터에 두며, 주로 샤블리 코뮌과 함께 Fyé, Poinchy에도 있다고 합니다. 라벨에서는 샤블리 그랑 크뤼로 판매되고, 클리마 이름이 함께 붙는 경우가 많습니다. BIVB는 Les Clos라는 이름이 한때 포도밭을 둘러쌌던 마른 돌담에서 왔고, Preuses는 가장자리의 로마 도로가 voie pierreuse라고 불린 데서 왔다고 설명합니다. 이 와인들은 숙성용이며 흔히 10~15년, 때로는 더 오래 둘 수 있다고 합니다. 라벨을 읽기 전에 지도에서 일곱 이름을 나란히 비교해 보세요.",
+        "links": [
+          {
+            "name": "Blanchot",
+            "kind": "climat",
+            "id": "chablis-grand-cru-blanchot"
+          },
+          {
+            "name": "Bougros",
+            "kind": "climat",
+            "id": "chablis-grand-cru-bougros"
+          },
+          {
+            "name": "Les Clos",
+            "kind": "climat",
+            "id": "chablis-grand-cru-les-clos"
+          },
+          {
+            "name": "Grenouilles",
+            "kind": "climat",
+            "id": "chablis-grand-cru-grenouilles"
+          },
+          {
+            "name": "Preuses",
+            "kind": "climat",
+            "id": "chablis-grand-cru-preuses"
+          },
+          {
+            "name": "Valmur",
+            "kind": "climat",
+            "id": "chablis-grand-cru-valmur"
+          },
+          {
+            "name": "Vaudésir",
+            "kind": "climat",
+            "id": "chablis-grand-cru-vaudesir"
+          }
+        ]
+      },
+      {
+        "title": "샤블리 프르미에 크뤼: 클리마 40곳과 대표 이름 17개",
+        "text": "샤블리 프르미에 크뤼는 Beines, Chablis, La Chapelle-Vaupelteigne, Chichée, Courgis, Fleys, Fontenay-près-Chablis, Fyé, Maligny, Milly, Poinchy의 11개 코뮌에서 생산됩니다. BIVB에 따르면 INAO가 79개 리외디를 라벨에 올릴 수 있는 40개 클리마로 묶었지만, 실제로 자주 쓰이는 이름은 약 20개입니다. 40개 가운데 17개는 대표 클리마입니다. 예를 들어 L'Homme Mort에 포도밭이 있는 생산자는 와인을 샤블리 프르미에 크뤼 L'Homme Mort 또는 샤블리 프르미에 크뤼 Fourchaume로 표기할 수 있는데, L'Homme Mort가 Fourchaume 아래에 속하기 때문입니다. BIVB가 가장 잘 알려진 이름으로 드는 것은 Mont de Milieu, Montée de Tonnerre, Fourchaume, Vaillons, Montmains, Côte de Léchet, Beauroy, Vaucoupin입니다. Montée de Tonnerre와 Côte de Léchet는 더 상큼하고, Beauroy와 Fourchaume는 더 섬세하고 과일 향이 있다고 설명합니다.",
+        "links": [
+          {
+            "name": "Fourchaume",
+            "kind": "climat",
+            "id": "chablis-premier-cru-fourchaume"
+          },
+          {
+            "name": "Montée de Tonnerre",
+            "kind": "climat",
+            "id": "chablis-premier-cru-montee-de-tonnerre"
+          },
+          {
+            "name": "Mont de Milieu",
+            "kind": "climat",
+            "id": "chablis-premier-cru-mont-de-milieu"
+          },
+          {
+            "name": "Vaillons",
+            "kind": "climat",
+            "id": "chablis-premier-cru-vaillons"
+          },
+          {
+            "name": "Montmains",
+            "kind": "climat",
+            "id": "chablis-premier-cru-montmains"
+          },
+          {
+            "name": "Côte de Léchet",
+            "kind": "climat",
+            "id": "chablis-premier-cru-cote-de-lechet"
+          },
+          {
+            "name": "Beauroy",
+            "kind": "climat",
+            "id": "chablis-premier-cru-beauroy"
+          },
+          {
+            "name": "Vaucoupin",
+            "kind": "climat",
+            "id": "chablis-premier-cru-vaucoupin"
+          }
+        ]
+      },
+      {
+        "title": "샤블리 라벨 읽는 법",
+        "text": "샤블리 라벨은 등급의 아래쪽부터 위로 읽으세요. 프티 샤블리와 그냥 샤블리는 원산지 이름만 적습니다. 샤블리 프르미에 크뤼 뒤에는 보통 클리마 이름이 오며, 그 이름은 대표 클리마일 수도 있고 그 아래에 묶인 더 작은 이름일 수도 있습니다. 샤블리 그랑 크뤼에는 일곱 이름 가운데 하나의 클리마 이름이 붙습니다. 마을 이름과 원산지 전체를 혼동하지 말고, 두 라벨의 같은 단어가 같은 구획을 뜻한다고 단정하지 마세요. 근처 오세루아의 이랑시(Irancy), 생 브리(Saint-Bris) 같은 이름은 별도 원산지이며 샤블리가 아닙니다. BIVB는 또한 다른 대륙에서 그 권리를 갖지 않은 와인이 샤블리라는 이름을 쓴다고 경고합니다. 진짜 샤블리는 오직 부르고뉴에서만 나옵니다. 병에서 이름을 찾으면 지도에서 검색하고 해당 항목을 열어 등급과 출처를 확인하세요.",
+        "links": [
+          {
+            "name": "이랑시(Irancy)",
+            "kind": "climat",
+            "id": "irancy"
+          },
+          {
+            "name": "생 브리(Saint-Bris)",
+            "kind": "climat",
+            "id": "saint-bris"
+          }
+        ]
+      },
+      {
+        "title": "샤르도네와 샤블리의 스타일",
+        "text": "샤블리는 하나의 품종, 샤르도네로 만들며, BIVB에 따르면 현지에서는 보누아(Beaunois)라고도 불립니다. 이 품종은 척박하고 석회질이 풍부한 토양을 좋아하고 싹이 비교적 일찍 트기 때문에 봄 서리에 노출됩니다. BIVB는 샤블리를 옅은 금색에서 녹색을 띤 금색으로, 부싯돌·청사과·레몬의 신선하고 미네랄한 향, 짭짤한 여운, 드라이하고 정확한 맛으로 설명합니다. 프티 샤블리는 흰 꽃과 시트러스 쪽으로 가는 편이며 보통 젊을 때, 이상적으로는 수확 후 2년에 마십니다. 그랑 크뤼는 강도가 더해지고, 향이 부싯돌에서 피나무(린든), 견과, 아몬드로 이어질 수 있습니다. 이는 업계 단체가 설명하는 경향일 뿐 보장은 아닙니다. 개별 와인은 생산자, 클리마, 빈티지에 따라 달라집니다."
+      },
+      {
+        "title": "샤블리의 서빙과 페어링",
+        "text": "BIVB는 프티 샤블리를 식전주로 약 8도, 음식과 함께일 때는 9~10도, 샤블리와 샤블리 프르미에 크뤼는 10~11도, 샤블리 그랑 크뤼는 12~14도로 권합니다. 굴이 고전적인 조합이며, BIVB는 또한 프티 샤블리에 홍합·새우·날생선, 샤블리에 아스파라거스, 구우거나 포칭한 생선, 숙성 염소 치즈나 콩테(Comté), 프르미에 크뤼에 가리비, 게, 물 마리니에르(moules marinières), 그랑 크뤼에 크림 소스 생선이나 가금 요리, 랍스터 또는 푸아그라를 제안합니다. 젊어서 마시는 와인은 서빙 약 30분 전에 디캔팅하면 도움이 될 수 있습니다. 이는 협회 고유의 제안이므로, 규칙이 아니라 출발점으로 삼으세요."
+      },
+      {
+        "title": "생산자와 방문",
+        "text": "WineGIS는 La Chablisienne, Domaine Laroche, Domaine William Fèvre, Domaine Raveneau, Domaine Billaud-Simon, Domaine Barat, Maison Regnard를 포함해 여러 샤블리 도멘을 지도에 표시합니다. BIVB의 주요 수치 자료에는 생산량의 약 4분의 1을 담당하는 협동조합 셀러가 적혀 있습니다. 생산자 핀은 주소를 보여 줄 뿐 와인에 쓰인 포도밭을 뜻하지 않으므로, 생산자 패널에서 위치를 확인하고 클리마 레이어에서 그 생산자가 쓸 수 있는 이름을 보세요. 샤블리 와인 산지는 2012년부터 공식 Vignobles & Découvertes 목적지이며, 참여 셀러는 네 원산지의 시음을 제공합니다. 영업시간과 예약은 각 셀러의 자체 사이트에서 확인하세요.",
+        "links": [
+          {
+            "name": "La Chablisienne",
+            "kind": "producer",
+            "id": "la-chablisienne"
+          },
+          {
+            "name": "Domaine Laroche",
+            "kind": "producer",
+            "id": "domaine-laroche"
+          },
+          {
+            "name": "Domaine William Fèvre",
+            "kind": "producer",
+            "id": "domaine-william-fevre"
+          },
+          {
+            "name": "Domaine Raveneau",
+            "kind": "producer",
+            "id": "domaine-raveneau-francois"
+          },
+          {
+            "name": "Domaine Billaud-Simon",
+            "kind": "producer",
+            "id": "domaine-billaud-simon"
+          },
+          {
+            "name": "Domaine Barat",
+            "kind": "producer",
+            "id": "domaine-barat"
+          },
+          {
+            "name": "Maison Regnard",
+            "kind": "producer",
+            "id": "maison-regnard"
+          }
+        ]
+      },
+      {
+        "title": "샤블리, 궁금한 질문에 답하기",
+        "text": "샤블리는 부르고뉴에 있나요? 그렇습니다. 오세르 근처에 있는 부르고뉴 와인 산지 가운데 가장 북쪽이며, 부르고뉴 와인 업계 단체가 이를 알립니다. 샤블리는 샤르도네와 같은가요? 아닙니다. 모든 샤블리는 샤르도네이지만, 대부분의 샤르도네는 샤블리가 아닙니다. 프티 샤블리는 더 못한 와인인가요? 더 높고 더 단단한 포틀랜디안 토양 위의 별도 원산지이며, 보통 더 가볍고 젊을 때 마시도록 만들어집니다. 그랑 크뤼 클리마는 몇 개인가요? 일곱 개입니다. 프르미에 크뤼 와인에 대표 이름을 쓸 수 있나요? 그렇습니다. 구획이 그 아래 묶인 클리마에 있으면 됩니다. 예를 들어 Fourchaume 아래의 L'Homme Mort가 그렇습니다. 어느 단계부터 시도해 보면 좋을까요? 샤블리 한 병과 스랭의 다른 연안에 있는 프르미에 크뤼를 비교한 뒤, 지도에서 각 와인이 나온 사면을 확인해 보세요."
       }
     ],
-    "limitations": "INAO 참고 경계와 마을 행정 경계, 개별 밭은 서로 다릅니다. 표시된 항목을 선택해 경계의 의미와 출처를 확인하세요. 모든 필지·생산자·소유 관계가 수록된 것은 아니며 법적 경계 확인 자료가 아닙니다."
+    "limitations": "INAO 참고 경계, 코뮌 경계, 개별 포도밭은 서로 다른 데이터입니다. 선택한 항목과 그 출처를 확인하세요. 수록 범위는 필지·생산자·소유의 완전한 목록이 아니며, 법적 경계 측량이 아닙니다. 헥타르와 비율 수치는 BIVB의 2025년 원산지 페이지에서, 생산자·토양·기후 설명은 BIVB의 자체 자료에서 왔으므로, 와인에 대한 업계 단체의 관점을 보여 줍니다."
   },
   "puligny-montrachet": {
     "title": "퓔리니 몽라셰 와인 지도: 위치와 아펠라시옹",

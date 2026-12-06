@@ -96,28 +96,213 @@
     "limitations": "INAO基準境界、コミューン境界、個別畑は異なるデータです。選択と情報源を確認。範囲は区画・生産者・所有網羅でも法的測量でもありません。"
   },
   "chablis": {
-    "title": "シャブリ ワイン地図：場所とアペラシオン",
-    "description": "WineGISでシャブリの場所を特定。アペラシオンの知識、近くの畑や村との比較、情報源や地図制限も確認できます。",
-    "intro": "シャブリはブルゴーニュ北部ヨンヌ県セラン川沿いの白ワイン産地です。そのアペラシオンはシャブリ村の範囲に限られません。ラベルでは「Chablis」「プルミエ・クリュ」「グラン・クリュ」の記載を区別して確認しましょう。",
+    "title": "シャブリ ワイン地図：場所、アペラシオン、クリマ",
+    "description": "シャブリのワイン地図。位置、4つのアペラシオン、7つのグラン・クリュ・クリマ、プルミエ・クリュのクリマ、キンメリジャン土壌と生産者を案内します。",
+    "intro": "シャブリは、ブルゴーニュ北部ヨンヌ（Yonne）県のセラン（Serein）川周辺で、シャルドネだけで造る辛口の白ワインです。そのアペラシオンはシャブリの町に限られず、20のコミューンに広がり、ワインはプティ・シャブリ（Petit Chablis）、シャブリ（Chablis）、シャブリ・プルミエ・クリュ（Chablis Premier Cru）、シャブリ・グラン・クリュ（Chablis Grand Cru）の4段階に分けられます。このガイドでは、シャブリがどこにあるか、クリマと土壌がどう結びついているか、地図を開く前にラベルをどう読むかを案内します。",
     "sections": [
       {
-        "title": "シャブリの7つのグラン・クリュ クリマ",
-        "text": "7つのクリマはBlanchot、ブグロ、Les Clos、Grenouilles、Preuses、Valmur、Vaudésirです。シャブリ グラン・クリュのアペラシオンと、後に続く個々のクリマ名を区別してください。"
+        "title": "シャブリはどこ？セラン渓谷と20のコミューン",
+        "text": "シャブリの畑はヨンヌのオセール（Auxerre）付近にあり、名にふさわしい小さな川、セランに沿って続きます。ブルゴーニュワイン生産者団体BIVBのシャブリ事務所によれば、12世紀からポンティニー（Pontigny）修道院のシトー会修道士が、ここでブドウ栽培を奨励しました。村名アペラシオンのシャブリは、Beines、Béru、Chablis、Fyé、Milly、Poinchy、La Chapelle-Vaupelteigne、Chemilly-sur-Serein、Chichée、Collan、Courgis、Fleys、Fontenay-près-Chablis、Lignorelles、Ligny-le-Châtel、Maligny、Poilly-sur-Serein、Préhy、Villy、Viviersの20コミューンで生産されます。これだけ広がっているため、シャブリのブドウは町だけでなく、BeinesやMalignyのような村でも育ちます。地図ではまずコミューンの輪郭を見たうえで、アペラシオンのレイヤーに切り替え、ワイン産地が町よりどれだけ広いかを確認しましょう。",
+        "links": [
+          {
+            "name": "ブルゴーニュ ワイン地図",
+            "kind": "guide",
+            "id": "burgundy"
+          },
+          {
+            "name": "シャンパーニュ ワイン地図",
+            "kind": "guide",
+            "id": "champagne"
+          }
+        ]
       },
       {
-        "title": "地図範囲の確認",
-        "text": "7つのクリマを記載していても、WineGISが全ての詳細境界を網羅しているとは限りません。下記公式シャブリ情報源で地図にない形状を確認してください。まずシャブリとシャブリ グラン・クリュを同じエリアと考えず分けることから始めましょう。"
+        "title": "数字で見るシャブリの4つのアペラシオン",
+        "text": "BIVBの2025年の数値で、4段階を比べられます。1944年にできたプティ・シャブリは1,307ヘクタールで、シャブリワインの21%を占めます。1938年にできたシャブリ自体は3,720ヘクタールで最も広く、生産量の65%です。1967年にできたシャブリ・プルミエ・クリュは772ヘクタールで13%です。同じく1938年にできたシャブリ・グラン・クリュはわずか99ヘクタールで、1%を占めます。4つを合わせるとおよそ5,900ヘクタールです。この比率は、グラン・クリュのボトルが珍しい理由、棚の大半をシャブリとプティ・シャブリが占める理由、そしてグラン・クリュがより広いシャブリ・アペラシオンの隣で非常に小さい理由を説明します。",
+        "links": [
+          {
+            "name": "プティ・シャブリ（Petit Chablis）",
+            "kind": "climat",
+            "id": "petit-chablis"
+          },
+          {
+            "name": "シャブリ・プルミエ・クリュ（Chablis Premier Cru）",
+            "kind": "climat",
+            "id": "chablis-premier-cru"
+          },
+          {
+            "name": "シャブリ・グラン・クリュ（Chablis Grand Cru）",
+            "kind": "climat",
+            "id": "chablis-grand-cru"
+          }
+        ]
       },
       {
-        "title": "コミューンはアペラシオン全体ではありません",
-        "text": "町の行政境界線をワイン生産地域全体と解釈しないでください。ラベルにシャブリ、シャブリ・プルミエ・クリュ＋クリマ名、またはシャブリ・グラン・クリュと記載されているか確認し、その特定の要素を地図で選択してください。"
+        "title": "キンメリジャン土壌とポートランドアン土壌",
+        "text": "シャブリには2種類の土壌があり、どちらも温暖な浅い海がこの一帯を覆っていたジュラ紀に形成されました。BIVBによれば、斜面にあるシャブリ、シャブリ・プルミエ・クリュ、シャブリ・グラン・クリュの畑は、主に1億5千万年以上前（150 million years）のキンメリジャン（Kimmeridgian）土壌、つまりExogyra virgulaと呼ばれる小さな化石カキを含む石灰岩とマールの上にあります。プティ・シャブリは主に、より硬く新しいポートランドアン（Portlandian）石灰岩、別名チトニアン（Tithonian）石灰岩の上にあり、より高い斜面やおよそ230〜280メートルの台地にあります。名前は、地質学者アルシド・ドルビニ（Alcide d'Orbigny）が二つの時代を識別した、イングランドのキンメリッジ（Kimmeridge）とポートランド（Portland）に由来します。BIVBは、シャブリ・グラン・クリュが地質、とくにキンメリジャン期に言及するまれなフランスのアペラシオンの一つだと記しています。地質レイヤーがある場所では、それをオンにして分布を自分で比べてみましょう。"
       },
       {
-        "title": "生産者と畑は異なるものです",
-        "text": "同じアペラシオンのワインでも生産者やヴィンテージが異なる場合があります。ワイナリーの住所は、使用されている全ての畑や所有関係を特定しません。WineGISは独立した地図ガイドであり、ワインショップや価格比較サービスではありません。"
+        "title": "気候と春の霜",
+        "text": "BIVBはシャブリを、大陸性の影響を受けた変質した海洋性気候と説明し、長く厳しい冬、暑い夏、年間降水量650〜700ミリメートルが特徴だとしています。秋はしばしば乾燥して晴れ、地元の栽培者は9月がワインを造ると言います。最大の脅威は春の霜です。1959年に畑でヒーターが初めて使われ、今日の栽培者はろうそく、加熱ケーブル、防霜用の布も使い、一部のプルミエ・クリュとグラン・クリュの区画では芽の周りに水をかけて凍らせ、0度近くに保ちます。シャルドネは発芽が早いため、霜が収穫を減らし得ます。BIVBは、ヒーターやスプリンクラーが使われた年として1981年から2024年までの年を挙げています。棚に並ぶシャブリの量がヴィンテージごとに変わる理由を理解する助けになります。"
+      },
+      {
+        "title": "シャブリ・グラン・クリュの7つのクリマ",
+        "text": "シャブリ・グラン・クリュの7つのクリマは、Blanchot、Bougros、Les Clos、Grenouilles、Preuses、Valmur、Vaudésirです。BIVBはそれらをセラン右岸、村の北東、標高100〜250メートルに置き、主にシャブリのコミューンと、Fyé、Poinchyにもあるとしています。ラベルではシャブリ・グラン・クリュとして売られ、クリマ名が添わることがよくあります。BIVBによれば、Les Closという名はかつて畑を囲っていた空積みの石垣に由来し、Preusesは端を通るローマ道がvoie pierreuseと呼ばれたことに由来します。これらのワインは熟成向きで、しばしば10〜15年、ときにはそれ以上置けるとしています。ラベルを読む前に、地図で7つの名を並べて比べましょう。",
+        "links": [
+          {
+            "name": "Blanchot",
+            "kind": "climat",
+            "id": "chablis-grand-cru-blanchot"
+          },
+          {
+            "name": "Bougros",
+            "kind": "climat",
+            "id": "chablis-grand-cru-bougros"
+          },
+          {
+            "name": "Les Clos",
+            "kind": "climat",
+            "id": "chablis-grand-cru-les-clos"
+          },
+          {
+            "name": "Grenouilles",
+            "kind": "climat",
+            "id": "chablis-grand-cru-grenouilles"
+          },
+          {
+            "name": "Preuses",
+            "kind": "climat",
+            "id": "chablis-grand-cru-preuses"
+          },
+          {
+            "name": "Valmur",
+            "kind": "climat",
+            "id": "chablis-grand-cru-valmur"
+          },
+          {
+            "name": "Vaudésir",
+            "kind": "climat",
+            "id": "chablis-grand-cru-vaudesir"
+          }
+        ]
+      },
+      {
+        "title": "シャブリ・プルミエ・クリュ：40のクリマと17の代表名",
+        "text": "シャブリ・プルミエ・クリュは、Beines、Chablis、La Chapelle-Vaupelteigne、Chichée、Courgis、Fleys、Fontenay-près-Chablis、Fyé、Maligny、Milly、Poinchyの11コミューンで生産されます。BIVBによれば、INAOは79のリュー・ディを、ラベルに載せられる40のクリマにまとめましたが、実際によく使われるのは約20にとどまります。40のうち17は旗印となるクリマです。たとえばL'Homme Mortに畑を持つ栽培者は、ワインをシャブリ・プルミエ・クリュ L'Homme Mortとも、シャブリ・プルミエ・クリュ Fourchaumeとも名乗れます。L'Homme MortがFourchaumeの下に属するからです。BIVBがよく知られた名として挙げるのは、Mont de Milieu、Montée de Tonnerre、Fourchaume、Vaillons、Montmains、Côte de Léchet、Beauroy、Vaucoupinです。Montée de TonnerreとCôte de Léchetはより爽やかで、BeauroyとFourchaumeはより繊細で果実味があるとしています。",
+        "links": [
+          {
+            "name": "Fourchaume",
+            "kind": "climat",
+            "id": "chablis-premier-cru-fourchaume"
+          },
+          {
+            "name": "Montée de Tonnerre",
+            "kind": "climat",
+            "id": "chablis-premier-cru-montee-de-tonnerre"
+          },
+          {
+            "name": "Mont de Milieu",
+            "kind": "climat",
+            "id": "chablis-premier-cru-mont-de-milieu"
+          },
+          {
+            "name": "Vaillons",
+            "kind": "climat",
+            "id": "chablis-premier-cru-vaillons"
+          },
+          {
+            "name": "Montmains",
+            "kind": "climat",
+            "id": "chablis-premier-cru-montmains"
+          },
+          {
+            "name": "Côte de Léchet",
+            "kind": "climat",
+            "id": "chablis-premier-cru-cote-de-lechet"
+          },
+          {
+            "name": "Beauroy",
+            "kind": "climat",
+            "id": "chablis-premier-cru-beauroy"
+          },
+          {
+            "name": "Vaucoupin",
+            "kind": "climat",
+            "id": "chablis-premier-cru-vaucoupin"
+          }
+        ]
+      },
+      {
+        "title": "シャブリのラベルの読み方",
+        "text": "シャブリのラベルは、品質の階段の下から上へ読みましょう。プティ・シャブリと無印のシャブリは、アペラシオン名だけを記します。シャブリ・プルミエ・クリュの後にはたいていクリマ名が続き、それは旗印のクリマか、その下にまとめられたより小さな名かのどちらかです。シャブリ・グラン・クリュには、7つのうち一つのクリマ名が付きます。町の名とアペラシオン全体を混同せず、二つのラベルの同じ語が同じ区画を意味すると決めつけないでください。近くのオーセロワのイランシー（Irancy）やサン＝ブリ（Saint-Bris）のような名は、別のアペラシオンであり、シャブリではありません。BIVBはまた、他の大陸で、その権利のないワインがシャブリの名を使っていると警告しています。本物のシャブリはブルゴーニュだけから来ます。ボトルで名を見つけたら、地図で検索し、その地物を開いて格付けと情報源を確認しましょう。",
+        "links": [
+          {
+            "name": "イランシー（Irancy）",
+            "kind": "climat",
+            "id": "irancy"
+          },
+          {
+            "name": "サン＝ブリ（Saint-Bris）",
+            "kind": "climat",
+            "id": "saint-bris"
+          }
+        ]
+      },
+      {
+        "title": "シャルドネとシャブリのスタイル",
+        "text": "シャブリは一つのブドウ、シャルドネで造られ、BIVBによれば地元ではボーノワ（Beaunois）とも呼ばれます。痩せた石灰質の土壌を好み、発芽が比較的早いため、春の霜にさらされます。BIVBはシャブリを、淡い金色から緑がかった金色、火打ち石・青リンゴ・レモンの新鮮でミネラルな香り、塩味のある切れ、辛口で正確な味わいと説明します。プティ・シャブリは白い花と柑橘に寄り、通常は若いうちに、理想的には収穫の2年後に飲まれます。グラン・クリュは力強さが加わり、香りが火打ち石からシナノキ（リンデン）、ナッツ、アーモンドへ移ることもあります。これらは業界団体が述べる傾向であって保証ではありません。個々のワインは生産者、クリマ、ヴィンテージによって変わります。"
+      },
+      {
+        "title": "シャブリの供出とペアリング",
+        "text": "BIVBは、プティ・シャブリを食前酒として約8度、食事とともに飲むときは9〜10度、シャブリとシャブリ・プルミエ・クリュは10〜11度、シャブリ・グラン・クリュは12〜14度で出すよう勧めています。カキが古典的な組み合わせで、BIVBはほかに、プティ・シャブリにはムール貝・エビ・生の魚、シャブリにはアスパラガス、グリルやポシェした魚、熟成した山羊乳チーズやコンテ（Comté）、プルミエ・クリュにはホタテ、カニ、ムール・マリニエール（moules marinières）、グラン・クリュにはクリームソースの魚や鶏料理、ロブスターやフォアグラを提案しています。若いうちに飲むワインは、供出の約30分前にデキャンタージュするとよい場合があります。これらは協会自身の提案なので、規則ではなく出発点として扱いましょう。"
+      },
+      {
+        "title": "生産者と訪問",
+        "text": "WineGISは、La Chablisienne、Domaine Laroche、Domaine William Fèvre、Domaine Raveneau、Domaine Billaud-Simon、Domaine Barat、Maison Regnardをはじめ、多くのシャブリのドメーヌを地図に示します。BIVBの主要数値資料には、生産量の約4分の1を担う協同組合のセラーが記されています。生産者ピンは住所を示すだけで、ワインに使われた畑を意味しないので、生産者パネルで位置を確認し、クリマのレイヤーでその栽培者が使い得る名を見ましょう。シャブリのワイン産地は2012年から公式のVignobles & Découvertesの目的地で、参加セラーは4つのアペラシオンの試飲を提供します。開館時間と予約は、各セラー自身のサイトで確認してください。",
+        "links": [
+          {
+            "name": "La Chablisienne",
+            "kind": "producer",
+            "id": "la-chablisienne"
+          },
+          {
+            "name": "Domaine Laroche",
+            "kind": "producer",
+            "id": "domaine-laroche"
+          },
+          {
+            "name": "Domaine William Fèvre",
+            "kind": "producer",
+            "id": "domaine-william-fevre"
+          },
+          {
+            "name": "Domaine Raveneau",
+            "kind": "producer",
+            "id": "domaine-raveneau-francois"
+          },
+          {
+            "name": "Domaine Billaud-Simon",
+            "kind": "producer",
+            "id": "domaine-billaud-simon"
+          },
+          {
+            "name": "Domaine Barat",
+            "kind": "producer",
+            "id": "domaine-barat"
+          },
+          {
+            "name": "Maison Regnard",
+            "kind": "producer",
+            "id": "maison-regnard"
+          }
+        ]
+      },
+      {
+        "title": "シャブリ、よくある質問",
+        "text": "シャブリはブルゴーニュにありますか。はい。オセール近くにあるブルゴーニュのワイン産地のうち最も北で、ブルゴーニュの業界団体がこれを紹介しています。シャブリはシャルドネと同じですか。いいえ。すべてのシャブリはシャルドネですが、ほとんどのシャルドネはシャブリではありません。プティ・シャブリは劣ったワインですか。より高く、より硬いポートランドアン土壌の上の別のアペラシオンで、ふつうより軽く、若いうちに飲むものとされます。グラン・クリュのクリマはいくつありますか。7つです。プルミエ・クリュのワインに旗印の名を使えますか。はい。その区画が、その下にまとめられたクリマにあればできます。Fourchaumeの下のL'Homme Mortがその例です。まずどの段階を試すべきですか。シャブリと、セランの反対側の岸のプルミエ・クリュを比べ、地図でそれぞれの斜面を確認しましょう。"
       }
     ],
-    "limitations": "INAO基準の境界、コミューン境界、個別の畑は異なるデータセットです。選択した要素とその情報源を確認してください。カバー範囲は区画・生産者・所有の全リストではなく、法的境界調査でもありません。"
+    "limitations": "INAOの参考境界、コミューン境界、個別の畑は、互いに異なるデータです。選択した地物とその情報源を確認してください。収録範囲は区画・生産者・所有の完全な一覧ではなく、法的な境界測量でもありません。ヘクタールと比率の数値はBIVBの2025年のアペラシオンページから、生産者・土壌・気候の説明はBIVB自身の刊行物から来ているため、ワインに対する業界団体の見方を述べています。"
   },
   "puligny-montrachet": {
     "title": "Puligny-Montrachet ワイン地図：場所とアペラシオン",
