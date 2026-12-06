@@ -22,12 +22,19 @@ export const REGION_GUIDES = [
     {name:'Enoteca Regionale del Barolo · The Barolo area', url:'https://www.enotecadelbarolo.it/the-wine-barolo/the-barolo-area/?lang=en'},
     {name:'Enoteca Regionale del Barolo · Barolo MGA', url:'https://www.enotecadelbarolo.it/the-wine-barolo/barolo-mga/?lang=en'},
   ]},
-  {slug:'napa-valley', reviewed:'2026-10-28', label:'나파 밸리 와인 지도', region:'napa', sources:[
+  {slug:'napa-valley', reviewed:'2026-12-06', label:'나파 밸리 와인 지도', region:'napa', sources:[
     {name:'Opus One · Official address', url:'https://www.opusonewinery.com/contact/'},
     {name:'Aubert · Official address', url:'https://www.aubertwines.com/contact/'},
     {name:'Far Niente · Official address', url:'https://farniente.com/contact-us'},
     {name:'TTB · AVA Map Explorer', url:'https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer'},
+    {name:'TTB · Wine labeling: appellation of origin (27 CFR 4.25)', url:'https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/labeling-wine/wine-labeling-appellation-of-origin'},
+    {name:'eCFR · 27 CFR 9.23 Napa Valley', url:'https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-9/section-9.23'},
     {name:'Napa Valley Vintners · Nested AVAs', url:'https://wine.napavintners.com/articles/the-evolution-of-napa-valley-s-nested-avas--291'},
+    {name:'Napa Valley Vintners · Appellations', url:'https://napavintners.com/napa_valley/appellations/'},
+    {name:'Napa Valley Vintners · Fast facts', url:'https://napavintners.com/press/docs/napa_valley_fast_facts.pdf'},
+    {name:'Visit Napa Valley · Wine tasting tips', url:'https://www.visitnapavalley.com/wineries/wine-tasting-tips/'},
+    {name:'Smithsonian · 1973 Stag\'s Leap Wine Cellars Cabernet Sauvignon', url:'https://americanhistory.si.edu/collections/object/nmah_1297104'},
+    {name:'Smithsonian · 1973 Chateau Montelena Chardonnay', url:'https://americanhistory.si.edu/collections/object/nmah_1297105'},
   ]},
   // #12: map regions with enough mapped data for a standalone guide.
   {slug:'bordeaux', reviewed:'2026-12-04', label:'보르도 와인 지도', region:'bordeaux', sources:[
@@ -37,8 +44,14 @@ export const REGION_GUIDES = [
     {name:'INAO · Saint-Émilion grand cru classification (2022)', url:'https://www.inao.gouv.fr/lettres-odg/septembre-2022/saint-emilion-grand-cru-classement'},
     {name:'INAO · Vineyard parcel boundaries', url:'https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/'},
   ]},
-  {slug:'champagne', reviewed:'2026-11-30', label:'샹파뉴 와인 지도', region:'champagne', sources:[
+  {slug:'champagne', reviewed:'2026-12-06', label:'샹파뉴 와인 지도', region:'champagne', sources:[
     {name:'Comité Champagne · The Champagne region', url:'https://www.champagne.fr/en/about-champagne/a-great-blended-wine/the-champagne-region'},
+    {name:'Comité Champagne · Champagne at a glance (2025 key figures)', url:'https://www.champagne.fr/en/find-out-more/champagne-at-a-glance'},
+    {name:'Comité Champagne · Soil', url:'https://www.champagne.fr/en/about-champagne/the-champagne-terroir/champagne-and-its-soil'},
+    {name:'Comité Champagne · FAQ', url:'https://www.champagne.fr/en/champagne-frequently-asked-questions'},
+    {name:'Comité Champagne · Dosage', url:'https://www.champagne.fr/en/about-champagne/how-champagne-is-made/dosage'},
+    {name:'AOC Champagne · Cahier des charges (2025)', url:'https://www.champagne.fr/system/files/2026-11/CDC_Champagne_070825.pdf'},
+    {name:'UNESCO · Champagne Hillsides, Houses and Cellars', url:'https://whc.unesco.org/en/list/1465/'},
     {name:'Etalab · Cadastre (PCI)', url:'https://cadastre.data.gouv.fr/'},
   ]},
   {slug:'rhone', reviewed:'2026-12-06', label:'론 와인 지도', region:'rhone', sources:[

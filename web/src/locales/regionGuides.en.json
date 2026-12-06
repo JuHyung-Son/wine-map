@@ -387,28 +387,234 @@
       "limitations": "WineGIS shows the official DOCG production zone, 170 vineyard MGA outlines marked as approximate, three municipal reference outlines and 28 producer locations. Municipal outlines are drawn only for Barolo, Castiglione Falletto and Serralunga d'Alba, the three communes that lie entirely inside the zone; they are not the DOCG boundary, and MGA areas are not a quality ranking or a vineyard ownership map. Missing geometry is not filled with an invented vineyard outline. Hectare figures come from the Enoteca Regionale del Barolo's 2018 register and change over time."
     },
     "napa-valley": {
-      "title": "Napa Valley wine map: AVAs, wineries and vineyard locations",
-      "description": "Explore Napa Valley AVAs and available winery and vineyard locations. Distinguish appellation boundaries from winery addresses and uncertain vineyard points.",
-      "intro": "Napa Valley is both a familiar wine name and an American Viticultural Area. Use the map to understand the smaller named AVAs and how winery addresses relate to the surrounding geography.",
+      "title": "Napa Valley Wine Map: AVAs & Winery Locations",
+      "description": "Napa Valley wine map: the Napa Valley AVA and its 17 nested AVAs, Oakville, Rutherford, Stags Leap District and Carneros, with winery locations.",
+      "intro": "Napa Valley is both a familiar wine name and an American Viticultural Area, or AVA: California's first, recognised in 1981. Inside it sit 17 more AVAs, from the cool Los Carneros in the south to warm Calistoga in the north and the mountain districts above the fog. This Napa Valley wine map guide explains how those boundaries relate to each other, what the Napa Valley Vintners and the federal rules say about climate, soil and grapes, and how to tell an appellation outline from a winery address.",
       "sections": [
         {
           "title": "Read an AVA as a geographical area",
-          "text": "An American Viticultural Area identifies a defined grape-growing region. Napa Valley contains smaller, nested AVAs. These geographical boundaries are not individual vineyard ownership lines or a Burgundy-style quality ranking."
+          "text": "An American Viticultural Area identifies a defined grape-growing region with shared geographical features such as soils, climate and elevation, and its name can be used on a label as an appellation. Under the federal labelling rule, at least 85 percent of the wine must come from grapes grown inside the AVA. Napa Valley contains smaller, nested AVAs, but their boundaries are not individual vineyard ownership lines or a Burgundy-style quality ranking. Treat an AVA name as a clue about where the grapes grew, then read the producer's own description for the rest.",
+          "links": [
+            {
+              "name": "Sonoma wine map",
+              "kind": "guide",
+              "id": "sonoma"
+            },
+            {
+              "name": "Willamette Valley wine map",
+              "kind": "guide",
+              "id": "willamette-valley"
+            }
+          ]
         },
         {
-          "title": "Compare places along the valley and hills",
-          "text": "Search for names such as Oakville, Rutherford and Stags Leap District, then compare their locations on the map. Check each detail panel for the meaning and source of its boundary rather than assuming the same thing is represented by every outline."
+          "title": "How big the Napa Valley AVA is",
+          "text": "The Napa Valley Vintners describe the valley floor as 30 miles long and just 5 miles across at its widest point, yet the AVA is far larger than the floor. It begins south of the city of Napa, follows the Napa River north until dense forest past Calistoga, runs west along the ridge of the Mayacamas Mountains and east along the Vaca Mountains toward Lake Berryessa. WineGIS measures the federal outline at about 162,000 hectares, while the vintners count 47,216 acres, or about 19,100 hectares, under cultivation. That means only about 12 percent of the area inside the outline is planted. A wide outline is a legal area, not a map of vines.",
+          "links": [
+            {
+              "name": "Napa Valley AVA",
+              "kind": "ava",
+              "id": "ava-9-23"
+            }
+          ]
+        },
+        {
+          "title": "The Napa Valley AVA and its 17 nested AVAs",
+          "text": "Napa Valley became California's first AVA in 1981 and the second in the United States. The Napa Valley Vintners count 17 nested AVAs inside it: Atlas Peak, Calistoga, Chiles Valley, Coombsville, Crystal Springs of Napa Valley, Diamond Mountain District, Howell Mountain, Los Carneros, Mount Veeder, Oak Knoll District of Napa Valley, Oakville, Rutherford, Spring Mountain District, St. Helena, Stags Leap District, Wild Horse Valley and Yountville. Most were created between 1983 and 2011, and Crystal Springs was added in 2024. WineGIS draws the federal outlines, and in them Los Carneros and Wild Horse Valley extend beyond the Napa Valley outline, so those two overlap it rather than sitting entirely inside. Los Carneros also overlaps Sonoma AVAs.",
+          "links": [
+            {
+              "name": "Oakville",
+              "kind": "ava",
+              "id": "ava-9-134"
+            },
+            {
+              "name": "Rutherford",
+              "kind": "ava",
+              "id": "ava-9-133"
+            },
+            {
+              "name": "Stags Leap District",
+              "kind": "ava",
+              "id": "ava-9-117"
+            },
+            {
+              "name": "Los Carneros",
+              "kind": "ava",
+              "id": "ava-9-32"
+            }
+          ]
+        },
+        {
+          "title": "Compare places along the valley floor",
+          "text": "Moving north from Yountville to Calistoga, the Napa Valley Vintners' profiles show how conditions change. Yountville is moderate, with cool marine influence and breezes from San Pablo Bay, and its elevation is 20 to 200 feet. Oakville is moderately warm, with fog in the early morning that helps keep acidity. Rutherford averages a little warmer than Oakville and Stags Leap District, with a large day and night temperature range. St. Helena, the narrowest part of the valley floor, is warm. Calistoga is warm to hot, with summer highs that may exceed 100 degrees Fahrenheit and cool nights from breezes drawn in through the Chalk Hill Gap. Search for each name on the map and compare how the outlines sit along the valley.",
+          "links": [
+            {
+              "name": "Yountville",
+              "kind": "ava",
+              "id": "ava-9-160"
+            },
+            {
+              "name": "St. Helena",
+              "kind": "ava",
+              "id": "ava-9-149"
+            },
+            {
+              "name": "Calistoga",
+              "kind": "ava",
+              "id": "ava-9-209"
+            }
+          ]
+        },
+        {
+          "title": "The mountain AVAs above the fog",
+          "text": "Several nested AVAs climb into the hills on either side of the valley. Howell Mountain, at 1,400 to 2,600 feet, sits above the fog line on the eastern side and is warmer and drier, with shallow, infertile volcanic soils. Spring Mountain District rises from 600 to 2,600 feet on sedimentary soils of weathered sandstone and shale. Mount Veeder, at 500 to 2,600 feet, is a former seabed with shallow, low-fertility soils. Diamond Mountain District, at 400 to 2,200 feet, has reddish volcanic soils. Atlas Peak, at 760 to 2,600 feet, is cooler, and the Napa Valley Vintners say its shallow volcanic soils often make irrigation essential. Switch on the 3D terrain view to see how these ridges differ from the valley floor.",
+          "links": [
+            {
+              "name": "Howell Mountain",
+              "kind": "ava",
+              "id": "ava-9-94"
+            },
+            {
+              "name": "Spring Mountain District",
+              "kind": "ava",
+              "id": "ava-9-143"
+            },
+            {
+              "name": "Mount Veeder",
+              "kind": "ava",
+              "id": "ava-9-123"
+            },
+            {
+              "name": "Diamond Mountain District",
+              "kind": "ava",
+              "id": "ava-9-166"
+            },
+            {
+              "name": "Atlas Peak",
+              "kind": "ava",
+              "id": "ava-9-140"
+            }
+          ]
+        },
+        {
+          "title": "The cooler south: Los Carneros, Coombsville and Oak Knoll",
+          "text": "South of Yountville the San Pablo Bay shapes the climate. The Napa Valley Vintners describe Los Carneros as cool, with summer highs that rarely exceed 80 degrees Fahrenheit, the lowest rainfall in the valley and shallow, clay-dominated soils with a hard claypan below. Coombsville is moderated by the bay, with daily highs as much as 10 degrees cooler in hot months than most other AVAs, on weathered volcanic rock and alluvial deposits. Oak Knoll District of Napa Valley keeps marine air and fog until late morning, and its defining feature is the valley's largest alluvial fan, formed by Dry Creek. Wild Horse Valley, at 850 to 2,130 feet, is described as the coolest of the Napa Valley AVAs.",
+          "links": [
+            {
+              "name": "Coombsville",
+              "kind": "ava",
+              "id": "ava-9-223"
+            },
+            {
+              "name": "Oak Knoll District of Napa Valley",
+              "kind": "ava",
+              "id": "ava-9-161"
+            },
+            {
+              "name": "Wild Horse Valley",
+              "kind": "ava",
+              "id": "ava-9-124"
+            }
+          ]
+        },
+        {
+          "title": "Climate and soils across the valley",
+          "text": "Napa Valley has a dry Mediterranean climate. According to the Napa Valley Vintners, summer daytime highs average about 80 degrees Fahrenheit in the southern part of the valley and 95 in the northern part, while fog moderates summer overnight temperatures to an average of about 53 degrees. Vineyards range from sea level to 2,600 feet. The vintners also say that half of the world's 12 soil orders and 33 soil series are found here, a diversity that is part of the case for having so many nested AVAs. Alluvial gravels and loams dominate many valley-floor sites, while the hills are volcanic or sedimentary. Soil and climate differences are real, but they do not rank one AVA above another."
+        },
+        {
+          "title": "Which grapes grow in Napa Valley?",
+          "text": "More than 60 wine grape varieties grow in Napa County, according to the 2024 Napa County Crop Report summarised by the Napa Valley Vintners, but a handful dominate. Cabernet Sauvignon covers 25,414 acres, or 54 percent of vineyard acreage. Chardonnay follows with 13 percent, then Merlot with 8 percent, Sauvignon Blanc and Pinot Noir with 5 percent each, and Cabernet Franc and Zinfandel with 3 percent each. About 80 percent of the acreage is red and 20 percent white. The vintners' AVA profiles list Cabernet Sauvignon as a principal grape in nearly every nested AVA, while Pinot Noir and Chardonnay stand out in Los Carneros and Wild Horse Valley."
+        },
+        {
+          "title": "From Charles Krug to the Judgment of Paris",
+          "text": "Charles Krug built the first winery in the St. Helena area in 1861, and before Prohibition world-class wines were already being made from valley-floor and hillside grapes. The vintners say that 90 percent of the original pre-Prohibition vineyards were later abandoned or replaced by other crops. Robert Mondavi opened the first major post-Prohibition winery, in Oakville, in 1966. In 1976, wines from Napa producers beat French selections at the Judgment of Paris tasting; the Smithsonian's collection includes the winning 1973 Stag's Leap Wine Cellars Cabernet Sauvignon and 1973 Chateau Montelena Chardonnay. That result helped drive the push for legally defined appellations, and the AVA petition process that began in 1978 produced the Napa Valley AVA three years later.",
+          "links": [
+            {
+              "name": "Charles Krug",
+              "kind": "producer",
+              "id": "us-charles-krug"
+            },
+            {
+              "name": "Stag's Leap Wine Cellars",
+              "kind": "producer",
+              "id": "stags-leap-wine-cellars"
+            },
+            {
+              "name": "Chateau Montelena",
+              "kind": "producer",
+              "id": "us-chateau-montelena"
+            }
+          ]
         },
         {
           "title": "A winery pin is not a vineyard boundary",
-          "text": "A winery or tasting-room address may differ from the land where grapes are grown. WineGIS distinguishes producer locations, vineyard points and reference boundaries. An uncertain or approximate point remains labelled as such; a search result alone does not establish a vineyard's exact position."
+          "text": "A winery or tasting-room address may differ from the land where grapes are grown. WineGIS distinguishes producer locations, vineyard points and reference boundaries. An uncertain or approximate point remains labelled as such; a search result alone does not establish a vineyard's exact position. The Napa Valley Vintners count about 475 physical wineries and 700 growers in Napa County, making more than 1,000 brands, and nearly 80 percent of the wineries produce fewer than 10,000 cases a year. That is why the number of brands is more than double the number of physical wineries.",
+          "links": [
+            {
+              "name": "Duckhorn Vineyards",
+              "kind": "producer",
+              "id": "duckhorn-vineyards"
+            },
+            {
+              "name": "Heitz Cellar",
+              "kind": "producer",
+              "id": "heitz-cellar"
+            },
+            {
+              "name": "Nickel & Nickel",
+              "kind": "producer",
+              "id": "nickel-nickel"
+            }
+          ]
         },
         {
           "title": "Where are Opus One, Aubert and Far Niente?",
-          "text": "Their official addresses place Opus One at 7900 Saint Helena Highway, Oakville; Far Niente at 1350 Acacia Drive, Oakville; and Aubert at 333 Silverado Trail, Calistoga. These locate the wineries, not every vineyard supplying their wines or the extent of vineyard ownership."
+          "text": "Their official addresses place Opus One at 7900 Saint Helena Highway, Oakville; Far Niente at 1350 Acacia Drive, Oakville; and Aubert at 333 Silverado Trail, Calistoga. These locate the wineries, not every vineyard supplying their wines or the extent of vineyard ownership. Compare each pin with the AVA outlines on the map to see which appellation it sits inside.",
+          "links": [
+            {
+              "name": "Opus One",
+              "kind": "producer",
+              "id": "opus-one"
+            },
+            {
+              "name": "Far Niente",
+              "kind": "producer",
+              "id": "far-niente"
+            },
+            {
+              "name": "Aubert",
+              "kind": "producer",
+              "id": "aubert"
+            }
+          ]
+        },
+        {
+          "title": "Planning a Napa Valley tasting",
+          "text": "Visit Napa Valley advises booking tastings well in advance, because popular wineries fill up weeks ahead, some small ones need to know when you are coming and others have permit limits on daily guests. It recommends two or three winery visits in a day, since most experiences take at least 90 minutes plus driving time, and it says a basic tasting averages about $40 but can run from $20 to $200 or more. Use the map to group wineries by AVA, so a day stays within one part of the valley, and confirm hours and fees with each winery before you go.",
+          "links": [
+            {
+              "name": "Beaulieu Vineyard",
+              "kind": "producer",
+              "id": "us-beaulieu-vineyard"
+            },
+            {
+              "name": "Robert Mondavi Winery",
+              "kind": "producer",
+              "id": "us-robert-mondavi-winery"
+            },
+            {
+              "name": "Beringer Vineyards",
+              "kind": "producer",
+              "id": "us-beringer-vineyards"
+            }
+          ]
+        },
+        {
+          "title": "Napa Valley questions answered",
+          "text": "Is Napa Valley the same as Napa County? No: the AVA covers a large part of the county, but its outline is a defined grape-growing area. Is Oakville inside the Napa Valley AVA? Yes, it is one of the 17 nested AVAs. Does a nested AVA rank above the parent? No, it is a more specific geographical name. Can a wine say Napa Valley if some grapes came from elsewhere? Only if at least 85 percent of the wine comes from grapes grown inside the AVA. What is the most planted grape? Cabernet Sauvignon, at 54 percent of vineyard acreage. Which AVA is the best? None, because the boundaries describe geography, so compare them by climate, elevation and soil rather than by rank."
         }
       ],
-      "limitations": "Not every Napa Valley vineyard has a verified location in WineGIS. Approximate and unresolved locations remain distinct from confirmed information. AVA map layers are references; the official federal descriptions take precedence. Personal markers are your notes, not verified vineyard records."
+      "limitations": "Not every Napa Valley vineyard has a verified location in WineGIS. Approximate and unresolved locations remain distinct from confirmed information. AVA map layers are references; the official federal descriptions take precedence. Climate, elevation and soil descriptions summarise the Napa Valley Vintners' AVA profiles, and acreage and grape figures come from its fast-facts sheet, which cites the 2024 Napa County Crop Report; they change over time. Personal markers are your notes, not verified vineyard records."
     },
     "bordeaux": {
       "title": "Bordeaux Wine Map: Appellations, Left & Right Bank",
@@ -704,24 +910,115 @@
       "limitations": "WineGIS shows INAO reference boundaries for Bordeaux appellations, 191 classified châteaux and producers with a verified location. It is not a complete list of Bordeaux estates or a map of vineyard ownership, and not every producer has a pin. Classifications can change between editions; consult the official sources for current status."
     },
     "champagne": {
-      "title": "Champagne Wine Map: Districts, Villages, Vineyards",
-      "description": "Interactive Champagne wine map: Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar, with village outlines and vineyard plots.",
-      "intro": "The Champagne appellation covers about 34,300 hectares across 319 villages, known as crus, some 90 miles east of Paris. Use the map to locate a village named on a label and see the district around it.",
+      "title": "Champagne Wine Map: Districts & Grand Cru Villages",
+      "description": "Champagne wine map: Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar, 17 Grand Cru and 42 Premier Cru villages, grapes and styles.",
+      "intro": "Champagne is both a wine and a place: a vineyard of about 34,200 hectares and 319 villages, called crus, some 90 miles east of Paris, where the appellation law allows sparkling wine to carry the name. This Champagne wine map shows how that vineyard divides into districts, which villages may print Grand Cru or Premier Cru on a label, and how grapes, soil and cellar rules shape the glass. Use the guide to place a village, a district or a house on the map before you compare bottles.",
       "sections": [
         {
-          "title": "Start with the districts",
-          "text": "Montagne de Reims, Vallée de la Marne, Côte des Blancs and Côte des Bar are useful starting points. Pinot Noir is the most widely grown variety in the Montagne de Reims, while Chardonnay predominates in the Côte des Blancs; vineyard settings still vary from village to village."
+          "title": "Champagne wine map: where the vineyards lie",
+          "text": "According to the Comité Champagne, the appellation's perimeter was defined by legislation enacted in 1927 and covers about 34,200 hectares in 2025, spread over 319 villages and five départements: Marne holds 66 percent of the vineyard, Aube 23 percent and Aisne 10 percent, with smaller areas in Haute-Marne and Seine-et-Marne. Nearly 280,000 plots are tended by more than 16,000 growers, and the average plot is only about 0.12 hectare, barely larger than a tennis court. The vineyard is not one block. More than 120 miles separate its furthest corners, and it is crossed by rivers and rolling hills, which is why the map is easier to read district by district than as a single region.",
+          "links": [
+            {
+              "name": "Burgundy wine map",
+              "kind": "guide",
+              "id": "burgundy"
+            },
+            {
+              "name": "Chablis wine map",
+              "kind": "guide",
+              "id": "chablis"
+            },
+            {
+              "name": "Loire Valley wine map",
+              "kind": "guide",
+              "id": "loire-valley"
+            }
+          ]
         },
         {
-          "title": "Villages, lieux-dits and plots",
-          "text": "A village, a lieu-dit and a cadastral plot are different levels of geography. Zoom from a commune outline to the named sites and parcels within it, and read each feature's details before treating two names as the same place."
+          "title": "The four main Champagne districts",
+          "text": "The Comité Champagne names four main sub-regions. The Montagne de Reims is a broad, wooded headland around Reims, flanked by the Vesle to the north and the Marne to the south. It runs nearly 20 miles from east to west and is 3 to 6 miles wide, and Pinot Noir is the most common grape. The Vallée de la Marne follows steep hillsides on either side of the river; Pinot Noir dominates near Épernay in the east, while Meunier takes over farther west. The Côte des Blancs, named after Chardonnay, is a 6 to 9 mile stretch of slopes and hilltops with chalk cliffs, set at right angles to the Marne valley. The Côte des Bar lies south-east of Troyes, among small green valleys, and Pinot Noir makes up 83 percent of its vines."
         },
         {
-          "title": "Houses, growers and blends",
-          "text": "A producer marker shows a winery location, not the source of every grape in a wine. Champagne is often blended across villages, so check the detail panel and its sources before linking a wine to one place."
+          "title": "Côte de Sézanne, Montgueux and the Vitryat",
+          "text": "The Comité Champagne counts four main sub-regions, but WineGIS colours its commune outlines with three further areas that appear in the sources it follows: the Côte de Sézanne, where Chardonnay is widely grown and which the Comité discusses alongside the Côte des Blancs; Montgueux, a chalk hill above the plain near Troyes; and the Coteaux Vitryats around Vitry, which appears on an official Champagne wine trail. Treat the district colours as a reading aid rather than a legal division. A commune belongs to the Champagne appellation or it does not; districts are the names growers and writers use to describe where it sits and what it tends to grow."
+        },
+        {
+          "title": "Chalk, soil and climate",
+          "text": "The Comité Champagne says that about 75 percent of the sedimentary rock outcrops in Champagne is limestone, made up of chalk, marl and limestone proper. Chalk is porous, drains well and acts as a reservoir, storing 300 to 400 litres of water per cubic metre, so vines keep a steady supply even in dry summers. The choice of grape follows the ground: Chardonnay mainly in the Côte des Blancs and Côte de Sézanne, Pinot Noir in the Montagne de Reims, the eastern Marne Valley and the Côte des Bar, and Meunier in the western Marne Valley. UNESCO's description of the World Heritage property sums up the setting as cool, chalky land with a harsh climate and rather infertile soils. The same chalk is easy to dig, which is why Champagne's cellars are dug into it."
+        },
+        {
+          "title": "Grand Cru and Premier Cru villages",
+          "text": "In Champagne a cru is a village, and the labels Grand Cru and Premier Cru belong to villages, not to individual vineyards. The appellation rules, approved in 2025, allow Grand Cru on wines from 17 communes of the Marne: Ambonnay, Avize, Aÿ, Beaumont-sur-Vesle, Bouzy, Chouilly, Cramant, Louvois, Mailly-Champagne, Le Mesnil-sur-Oger, Oger, Oiry, Puisieulx, Sillery, Tours-sur-Marne, Verzenay and Verzy. Another 42 communes may print Premier Cru, among them Hautvillers, Mareuil-sur-Aÿ, Pierry, Rilly-la-Montagne, Vertus and Villers-Marmery. The old échelle des crus, a percentage scale that once set grape prices village by village, no longer applies; today the two labels are fixed lists with no percentages. A village name on a label also means every grape came from that village, so zoom to the commune before you read anything into the name."
+        },
+        {
+          "title": "Pinot Noir, Chardonnay and Meunier",
+          "text": "Three grapes dominate the Champagne vineyard. In 2025 the Comité Champagne counted 38 percent Pinot Noir, 32 percent Chardonnay and 30 percent Meunier. The appellation rules also allow Arbane, Petit Meslier, Pinot Blanc and Pinot Gris, which together make up less than 0.4 percent of the vineyard, and a variety called Voltis that is admitted on an adaptation basis and limited to 10 percent of a blend. A single-grape Champagne is possible, but the region's tradition is the blend: base wines from different grapes, plots and years are tasted and assembled by each house or grower. That is why a village marker on the map describes where a producer works, not where every grape in a bottle was grown."
+        },
+        {
+          "title": "How Champagne gets its bubbles",
+          "text": "Champagne is made only by a second fermentation in a glass bottle. The blend is bottled no earlier than 1 January after the harvest, the bottles rest on their lees, and disgorgement to remove the sediment cannot happen before the wine has spent twelve months in bottle. Under the 2025 rules, non-vintage Champagne reaches consumers no sooner than fifteen months after bottling, and vintage Champagne no sooner than thirty-six months. These are minimums, so a producer may age a wine for longer, and they explain why the bottle in a shop is rarely from the most recent harvest. After disgorgement, a small dose of liqueur, a mix of cane sugar and wine, balances the wine's natural acidity and sets how sweet the finished Champagne tastes."
+        },
+        {
+          "title": "Reading the style: dosage, blanc de blancs, blanc de noirs and rosé",
+          "text": "The label's sweetness word tells you how much sugar was added. Comité Champagne gives the scale as Brut Nature under 3 grams per litre, Extra Brut up to 6, Brut under 12, Extra Dry 12 to 17, Sec 17 to 32, Demi-Sec 32 to 50 and Doux above 50. About 90 percent of Champagne is Brut. Blanc de Blancs is made only from white grapes, mostly Chardonnay. Blanc de Noirs is made from Pinot Noir, Meunier or both, pressed gently so the juice stays white, and the Comité describes it as generally fuller in body. Rosé is made either by blending 5 to 20 percent red Champagne wine into white base wine, or by letting black grapes macerate on their skins. Matching the label's wording to a district on the map is a good way to learn what each style tends to taste like."
+        },
+        {
+          "title": "Houses, growers and cooperatives on the map",
+          "text": "About 16,500 growers, roughly 120 cooperatives and around 400 houses work in Champagne, according to the Comité Champagne's 2025 figures. WineGIS lists hundreds of Champagne producers, and several have their own pages: Louis Roederer and Taittinger in Reims, Bollinger in Aÿ-Champagne, Jacquesson in Dizy, Drappier in Urville, Vilmart in Rilly-la-Montagne, Larmandier-Bernier in Vertus and Pascal Agrapart in Avize. A pin shows the winery's registered village, not the origin of every grape, and houses often buy fruit from several crus. Use the producer panel to see the village, then compare it with the district colours to learn where the house is based.",
+          "links": [
+            {
+              "name": "Louis Roederer",
+              "kind": "producer",
+              "id": "louis-roederer"
+            },
+            {
+              "name": "Taittinger",
+              "kind": "producer",
+              "id": "taittinger"
+            },
+            {
+              "name": "Bollinger",
+              "kind": "producer",
+              "id": "bollinger"
+            },
+            {
+              "name": "Jacquesson",
+              "kind": "producer",
+              "id": "jacquesson"
+            },
+            {
+              "name": "Drappier",
+              "kind": "producer",
+              "id": "drappier"
+            },
+            {
+              "name": "Vilmart & Cie",
+              "kind": "producer",
+              "id": "vilmart"
+            },
+            {
+              "name": "Larmandier-Bernier",
+              "kind": "producer",
+              "id": "larmandier-bernier"
+            },
+            {
+              "name": "Pascal Agrapart",
+              "kind": "producer",
+              "id": "pascal-agrapart"
+            }
+          ]
+        },
+        {
+          "title": "UNESCO sites and planning a visit",
+          "text": "UNESCO inscribed Champagne Hillsides, Houses and Cellars on the World Heritage List in 2015. The property has three parts: the historic vineyards of Hautvillers, Aÿ and Mareuil-sur-Aÿ, Saint-Nicaise Hill in Reims, and the Avenue de Champagne and Fort Chabrol in Épernay. Together they show the supply vineyards, the underground cellars and the houses' headquarters. If you plan to travel, use the map to pick a district first, then check each house's own website for opening hours and whether you need to book. Reims and Épernay, both part of the UNESCO property, sit close to the Montagne de Reims, the Marne Valley and the Côte des Blancs."
+        },
+        {
+          "title": "Champagne questions answered",
+          "text": "Can sparkling wine from elsewhere be called Champagne? No: the Comité Champagne describes it as a 100 percent French product made only in this region. How many Grand Cru villages are there? Seventeen, plus 42 Premier Cru villages, all in the Marne. Does a vintage date mean a better wine? It means the wine is from a single harvest and aged at least thirty-six months; the rules set a minimum ageing, not a quality grade. Is Brut the driest style? No, Brut Nature and Extra Brut are drier. Where should I start on the map? Pick one district, such as the Côte des Blancs, open a Grand Cru village such as Avize or Cramant, then compare it with a village in the Montagne de Reims."
         }
       ],
-      "limitations": "District colours and commune outlines in WineGIS are reference layers, not the official AOC boundary. Cadastral parcels show land divisions; on their own they do not prove that a plot is planted or entitled to the appellation."
+      "limitations": "WineGIS shows Champagne communes, district colours and cadastral parcels as reference layers. They are not the official AOC boundary, and a parcel on the map is not proof that it is planted or entitled to the appellation. Producer pins show a registered location, not the source of every grape. Hectare, village and grape figures come from the Comité Champagne's 2025 figures and change each year; the Grand Cru and Premier Cru lists and the ageing minimums come from the appellation rules approved in 2025. Check the official rules for any legal detail."
     },
     "rhone": {
       "title": "Rhône Wine Map: Northern & Southern Rhône Valley",

@@ -47,3 +47,33 @@ describe("guide section links", () => {
     expect(burgundy).toContain('href="/en/regions/bordeaux"');
   });
 });
+
+/** Guides expanded for search (Chablis, Champagne, Napa Valley): English links must resolve and every section must read as its own topic. */
+describe("expanded English guides", () => {
+  const EXPANDED = ["chablis", "champagne", "napa-valley"] as const;
+  const known = new Set(producers.map(p => p.id));
+  for (const slug of EXPANDED) {
+    it(`${slug}: links point to listed guides and known producers, with no self-link`, () => {
+      const own = LISTED_GUIDES.find(g => g.slug === slug)!;
+      const links = guideCatalogs.en.regions[slug].sections.flatMap(s => s.links ?? []);
+      expect(links.length).toBeGreaterThan(3);
+      for (const link of links) {
+        expect(link.name.length, link.id).toBeGreaterThan(0);
+        if (link.kind === "guide") expect(LISTED_GUIDES.map(g => g.slug), link.id).toContain(link.id);
+        if (link.kind === "producer") expect(known.has(link.id), link.id).toBe(true);
+        expect(link.kind === own.item?.kind && link.id === own.item?.id, `${link.id} links to its own page`).toBe(false);
+      }
+      expect(new Set(links.map(l => `${l.kind}:${l.id}`)).size).toBe(links.length);
+    });
+    it(`${slug}: lists the sources it cites and has a review date`, () => {
+      const own = LISTED_GUIDES.find(g => g.slug === slug)!;
+      expect(own.sources.length).toBeGreaterThanOrEqual(5);
+      expect(own.reviewed).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    });
+  }
+  it("renders Chablis climats, Champagne producers and Napa AVAs as links", () => {
+    expect(pageHTML(shell, "/en/regions/chablis")).toContain('href="/?lang=en&amp;region=burgundy&amp;kind=climat&amp;id=chablis-grand-cru-les-clos"');
+    expect(pageHTML(shell, "/en/regions/champagne")).toContain('href="/?lang=en&amp;region=champagne&amp;kind=producer&amp;id=bollinger"');
+    expect(pageHTML(shell, "/en/regions/napa-valley")).toContain('href="/?lang=en&amp;region=napa&amp;kind=ava&amp;id=ava-9-134"');
+  });
+});
