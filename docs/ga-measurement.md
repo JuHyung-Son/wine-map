@@ -187,3 +187,9 @@ GA 화면 유입 탭의 세션 주요 이벤트 비율은 모든 지정 핵심 �
 - 같은 출처 타일은 네트워크 오류와 408/429/500/502/503/504만 재시도한다. 400/404는 범위 밖·빈 타일의 정상 응답이라 재시도하지 않고, 404는 지금처럼 지도 오류가 아니다. 프랑스 IGN 상류 타일의 재시도 기준은 그대로다.
 - 이 변경 뒤 `map_load_error`는 재시도 4회를 넘겨 실패한 경우만 뜻하므로 이전 14건과 단순 비교하지 않는다. 소스 ID·HTTP 상태는 GA에 보내지 않는다(새 측정기준 등록이 필요하다).
 - `resize_observer`로 분류되던 알림은 `exception`으로 보내지 않는다. 분류 코드는 허용 목록에 남아 있다.
+
+### 2026-12-06 이슈 #3: 접힌 섹션 미리보기와 더 보기
+- 상세 패널의 접힌 섹션(`classification`, `related_places`, `sources`, `lieu_sources`, `priorat_sources`, `origin_legal_text`, `origin_sources`, `region_terrain_note`)은 닫힌 채 두 줄 미리보기와 「더 보기」 안내를 보여 준다. 자동으로 펼치지 않는다.
+- `content_section_open`은 사용자가 섹션을 펼칠 때만 기존과 같이 전송되며, 미리보기 노출이나 닫기는 보내지 않는다. `section` 값의 의미는 2026-12-04 정의와 같다.
+- 부르고뉴 상세 패널의 「이어서 보기」에 안내 문장만 추가했다. `story_open`과 `entry_point`(region_chip / detail_panel)의 의미는 그대로다.
+- 이탈리아 가이드 페이지의 `italy_units`·`italy_sources`·`italy_terms` 접기 UI는 이 변경에 포함하지 않는다.
