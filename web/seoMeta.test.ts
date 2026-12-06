@@ -9,7 +9,12 @@ const head = (path: string) => {
   const html = pageHTML(shell, path);
   return { title: unescape(html.match(/<title>(.*?)<\/title>/)![1]), description: unescape(html.match(/<meta name="description" content="(.*?)"/)![1]) };
 };
-const PAGES = ["/", "/en/regions/rhone", "/en/regions/barolo", "/en/regions/bordeaux", "/en/regions/burgundy", "/en/regions/champagne", "/en/regions/chablis", "/en/regions/napa-valley"];
+const PAGES = [
+  "/",
+  "/en/regions/rhone", "/en/regions/barolo", "/en/regions/bordeaux", "/en/regions/burgundy", "/en/regions/champagne", "/en/regions/chablis", "/en/regions/napa-valley",
+  "/ko/regions/rhone", "/ko/regions/barolo", "/ko/regions/champagne", "/ko/regions/chablis", "/ko/regions/napa-valley",
+  "/ja/regions/rhone", "/ja/regions/barolo", "/ja/regions/champagne", "/ja/regions/chablis", "/ja/regions/napa-valley",
+];
 
 describe("search result copy", () => {
   for (const path of PAGES) it(`${path} fits a search result`, () => {
