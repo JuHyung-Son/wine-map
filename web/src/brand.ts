@@ -3,12 +3,14 @@ import { translate } from "./locale";
 export const BRAND = {
   name: "WineGIS",
   tagline: "와인 산지 지도",
+  /** <title> of the homepage after "WineGIS · "; the header tag above stays short. */
+  homeTitle: "3D 와인 산지 지도",
   made: "Made in Seoul with ♥",
   description: "부르고뉴·보르도·샴페인·론·바롤로·나파 등 세계 와인 산지를 3D 지도에서 원산지 경계, 지형, 생산자, 등급과 함께 탐색합니다.",
   year: 2026,
 };
 
-export const fullTitle = (page?: string) => (page ? `${translate(page)} · ${BRAND.name}` : `${BRAND.name} · ${translate(BRAND.tagline)}`);
+export const fullTitle = (page?: string) => (page ? `${translate(page)} · ${BRAND.name}` : `${BRAND.name} · ${translate(BRAND.homeTitle)}`);
 
 /** Every data source on the map: [name, what it provides, licence, url]. */
 export const SOURCES: [string, string, string, string][] = [

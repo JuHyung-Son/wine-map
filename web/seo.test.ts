@@ -9,8 +9,8 @@ describe("initial HTML SEO", () => {
     expect(html).toContain('<link rel="canonical" href="https://winegis.com/"');
     expect(html).toContain('"@type":"WebSite"');
     expect(html).toContain('"inLanguage":"en"');
-    expect(html).toContain('<title>WineGIS · Wine region map</title>');
-    expect(html).toContain('content="Interactive 3D wine map of Burgundy, Bordeaux, Champagne, Rhône, Barolo, Napa and more: appellation boundaries, terrain, producers and classifications."');
+    expect(html).toContain('<title>WineGIS · Interactive 3D wine region map</title>');
+    expect(html).toContain('content="WineGIS is a 3D wine map: appellation boundaries, terrain, producers and classifications for Burgundy, Bordeaux, Champagne, Rhône, Barolo, Napa and more."');
     expect(html).toContain('property="og:locale" content="en_US"');
     expect(html).toContain('rel="icon" type="image/png" href="/brand/winegis-mark.png"');
     expect(html).toContain('property="og:image" content="https://winegis.com/brand/winegis-mark.png"');
@@ -28,7 +28,7 @@ describe('multilingual static region guides',()=>{
   const escaped=(text:string)=>text.replaceAll('&','&amp;').replaceAll("'",'&#x27;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const html=pageHTML(shell,path);
   expect(html).toContain(`<html lang="${lang}"`);
-  expect(html).toContain(`<h1>${copy.title}</h1>`);
+  expect(html).toContain(`<h1>${escaped(copy.title)}</h1>`);
   expect(html).toContain(escaped(copy.intro));
   expect(html).toContain(escaped(copy.limitations));
   expect(html).toContain(`rel="canonical" href="https://winegis.com${path}"`);
@@ -48,8 +48,12 @@ describe('multilingual static region guides',()=>{
  });
  it('has matching complete language catalogs',()=>{
   function shape(x:unknown):unknown {return Array.isArray(x)?x.map(shape):typeof x==='object'&&x?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,shape(v)])):typeof x;}
-  expect(shape(guideCatalogs.en)).toEqual(shape(guideCatalogs.ko));
-  expect(shape(guideCatalogs.ja)).toEqual(shape(guideCatalogs.ko));
+  // The English guides behind the search-result pages may run longer than the Korean and Japanese ones (SEO), so the number of
+  // sections and their optional links can differ per language. Everything else must match key for key.
+  const catalog=(c:typeof guideCatalogs.en)=>({common:shape(c.common),regions:Object.fromEntries(Object.entries(c.regions).map(([slug,r])=>[slug,{...(shape({...r,sections:[]}) as object),sections:r.sections.every(s=>typeof s.title==='string'&&typeof s.text==='string')}]))});
+  expect(catalog(guideCatalogs.en)).toEqual(catalog(guideCatalogs.ko));
+  expect(catalog(guideCatalogs.ja)).toEqual(catalog(guideCatalogs.ko));
+  for(const lang of GUIDE_LANGUAGES) for(const [slug,r] of Object.entries(guideCatalogs[lang].regions)) expect(r.sections.length,`${lang} ${slug}`).toBeGreaterThanOrEqual(1);
   expect(findGuide('/en/regions/missing')).toBeNull();
  });
 });
