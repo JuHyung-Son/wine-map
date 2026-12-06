@@ -2,14 +2,14 @@ import { describe, expect, it } from "vitest";
 import { pageHTML } from "./seo";
 import { guideCatalogs } from "./src/pages/RegionGuide";
 
-/** Search-result copy for the pages with the most Search Console impressions, and the two guides written to rank for map queries. */
+/** Search-result copy for the pages with the most Search Console impressions, and the guides written to rank for map queries. */
 const shell = '<html lang="en"><head><!--seo:start--><!--seo:end--></head><body><div id="root"></div></body></html>';
 const unescape = (s: string) => s.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#x27;", "'");
 const head = (path: string) => {
   const html = pageHTML(shell, path);
   return { title: unescape(html.match(/<title>(.*?)<\/title>/)![1]), description: unescape(html.match(/<meta name="description" content="(.*?)"/)![1]) };
 };
-const PAGES = ["/", "/en/regions/rhone", "/en/regions/barolo", "/en/regions/bordeaux", "/en/regions/burgundy", "/en/regions/champagne", "/en/regions/chablis"];
+const PAGES = ["/", "/en/regions/rhone", "/en/regions/barolo", "/en/regions/bordeaux", "/en/regions/burgundy", "/en/regions/champagne", "/en/regions/chablis", "/en/regions/napa-valley"];
 
 describe("search result copy", () => {
   for (const path of PAGES) it(`${path} fits a search result`, () => {
@@ -23,12 +23,13 @@ describe("search result copy", () => {
     expect(head("/en/regions/rhone").title).toContain("Northern");
     expect(head("/en/regions/barolo").title.toLowerCase()).toContain("barolo wine map");
     for (const slug of ["champagne", "chablis"]) expect(head(`/en/regions/${slug}`).title.toLowerCase()).toContain(`${slug} wine map`);
+    expect(head("/en/regions/napa-valley").title.toLowerCase()).toContain("napa valley wine map");
   });
 });
 
 describe("long English region guides", () => {
   const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
-  for (const slug of ["rhone", "barolo"]) it(`${slug} has at least 1,200 words of guide copy`, () => {
+  for (const slug of ["rhone", "barolo", "champagne", "chablis", "napa-valley"]) it(`${slug} has at least 1,200 words of guide copy`, () => {
     const copy = guideCatalogs.en.regions[slug];
     const total = [copy.intro, ...copy.sections.flatMap(s => [s.title, s.text]), copy.limitations].reduce((n, t) => n + words(t), 0);
     expect(total).toBeGreaterThanOrEqual(1200);

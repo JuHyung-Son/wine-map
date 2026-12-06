@@ -97,27 +97,212 @@
   },
   "chablis": {
     "title": "Chablis Wine Map: Location, Appellation & Climats",
-    "description": "Where is Chablis? The Chablis wine map: appellation, seven Grand Cru climats and nearby villages in northern Burgundy, with sources and map limits.",
-    "intro": "Chablis is a white-wine area around the Serein river in the Yonne, northern Burgundy. Its appellation is not confined to the commune of Chablis. Distinguish Chablis, Premier Cru and Grand Cru wording when reading a label.",
+    "description": "Chablis wine map: where Chablis is, its four appellations, seven Grand Cru climats, Premier Cru climats, Kimmeridgian soil and producers.",
+    "intro": "Chablis is a dry white wine made from Chardonnay alone, grown around the Serein river in the Yonne département, in northern Burgundy. Its appellation is not limited to the town of Chablis: it spreads across 20 communes, and the wines are sorted into four levels, Petit Chablis, Chablis, Chablis Premier Cru and Chablis Grand Cru. This guide shows where Chablis is, how its climats and soils fit together, and how to read a label before you open the map.",
     "sections": [
       {
+        "title": "Where is Chablis? The Serein valley and its 20 communes",
+        "text": "The Chablis vineyard lies near Auxerre in the Yonne and follows a small river with a fitting name, the Serein. According to the Burgundy wine board's Chablis office (BIVB), Cistercian monks from the abbey of Pontigny encouraged vine growing here from the twelfth century. The village appellation Chablis is produced in 20 communes: Beines, Béru, Chablis, Fyé, Milly, Poinchy, La Chapelle-Vaupelteigne, Chemilly-sur-Serein, Chichée, Collan, Courgis, Fleys, Fontenay-près-Chablis, Lignorelles, Ligny-le-Châtel, Maligny, Poilly-sur-Serein, Préhy, Villy and Viviers. Because of this spread, Chablis grapes are grown in villages such as Beines and Maligny as well as in the town itself. On the map, start with the commune outlines, then switch to the appellation layers to see how much wider the wine area is than the town.",
+        "links": [
+          {
+            "name": "Burgundy wine map",
+            "kind": "guide",
+            "id": "burgundy"
+          },
+          {
+            "name": "Champagne wine map",
+            "kind": "guide",
+            "id": "champagne"
+          }
+        ]
+      },
+      {
+        "title": "The four Chablis appellations in numbers",
+        "text": "The BIVB's 2025 figures show how the four levels compare. Petit Chablis, created in 1944, covers 1,307 hectares and makes 21 percent of Chablis wine. Chablis itself, an appellation created in 1938, covers 3,720 hectares and is the largest, with 65 percent of production. Chablis Premier Cru, created in 1967, covers 772 hectares and makes 13 percent. Chablis Grand Cru, also created in 1938, covers just 99 hectares and makes 1 percent. Together the four add up to roughly 5,900 hectares. The percentages explain why a Grand Cru bottle is a rarity while Chablis and Petit Chablis fill most shelves, and why Grand Cru is a very small area next to the wider Chablis appellation.",
+        "links": [
+          {
+            "name": "Petit Chablis",
+            "kind": "climat",
+            "id": "petit-chablis"
+          },
+          {
+            "name": "Chablis Premier Cru",
+            "kind": "climat",
+            "id": "chablis-premier-cru"
+          },
+          {
+            "name": "Chablis Grand Cru",
+            "kind": "climat",
+            "id": "chablis-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "Kimmeridgian and Portlandian soils",
+        "text": "Chablis has two kinds of soil, both formed in the Jurassic period when a warm, shallow sea covered the area. The BIVB says the Chablis, Chablis Premier Cru and Chablis Grand Cru vineyards, grown on hillsides, are mainly on Kimmeridgian soils, more than 150 million years old, a limestone and marl that holds the tiny fossil oysters called Exogyra virgula. Petit Chablis is mainly on the harder, younger Portlandian limestone, also called Tithonian, on higher slopes or the plateau at roughly 230 to 280 metres. The names come from Kimmeridge and Portland in England, where the geologist Alcide d'Orbigny identified the two ages. The BIVB notes that Chablis Grand Cru is one of the rare French appellations to refer to its geology, notably the Kimmeridgian age. Switch on the map's geology layer, where it is available, to compare the pattern for yourself."
+      },
+      {
+        "title": "Climate and the spring frost",
+        "text": "The BIVB describes Chablis as having a modified oceanic climate with continental influences, with a long hard winter, a hot summer and annual rainfall of 650 to 700 millimetres. Autumn is often dry and sunny, and local growers say that September makes the wine. The main hazard is spring frost. Heaters were first used in the vines in 1959, and today growers also use candles, heated cables and anti-frost fabrics, and some Premier Cru and Grand Cru plots are sprayed with water that freezes around the buds and holds them near 0 degrees. Chardonnay buds early, so a frost can shrink a harvest, and the BIVB lists years from 1981 to 2024 in which heaters or sprinklers were used. This helps explain why the quantity of Chablis on shelves varies between vintages."
+      },
+      {
         "title": "The seven Chablis Grand Cru climats",
-        "text": "The seven climats are Blanchot, Bougros, Les Clos, Grenouilles, Preuses, Valmur and Vaudésir. Distinguish the Chablis Grand Cru appellation from the individual climat name that can follow it."
+        "text": "The seven Chablis Grand Cru climats are Blanchot, Bougros, Les Clos, Grenouilles, Preuses, Valmur and Vaudésir. The BIVB places them on the right bank of the Serein, north-east of the village, at an elevation of between 100 and 250 metres, mainly in the commune of Chablis and also in Fyé and Poinchy. On the label, the wine is sold as Chablis Grand Cru, with the climat name often added. The BIVB describes Les Clos as a name that comes from the dry-stone walls that once enclosed the vineyard, and Preuses from a Roman road at its edge that was called voie pierreuse. It says the wines are made for keeping, often for 10 to 15 years, sometimes more. Use the map to compare the seven names side by side before reading any label.",
+        "links": [
+          {
+            "name": "Blanchot",
+            "kind": "climat",
+            "id": "chablis-grand-cru-blanchot"
+          },
+          {
+            "name": "Bougros",
+            "kind": "climat",
+            "id": "chablis-grand-cru-bougros"
+          },
+          {
+            "name": "Les Clos",
+            "kind": "climat",
+            "id": "chablis-grand-cru-les-clos"
+          },
+          {
+            "name": "Grenouilles",
+            "kind": "climat",
+            "id": "chablis-grand-cru-grenouilles"
+          },
+          {
+            "name": "Preuses",
+            "kind": "climat",
+            "id": "chablis-grand-cru-preuses"
+          },
+          {
+            "name": "Valmur",
+            "kind": "climat",
+            "id": "chablis-grand-cru-valmur"
+          },
+          {
+            "name": "Vaudésir",
+            "kind": "climat",
+            "id": "chablis-grand-cru-vaudesir"
+          }
+        ]
       },
       {
-        "title": "Check the map’s coverage",
-        "text": "Listing the seven climats does not mean WineGIS provides detailed boundaries for all of them. Consult the official Chablis source below for geometry not available on the map. Start by distinguishing Chablis from Chablis Grand Cru rather than treating them as the same area."
+        "title": "Chablis Premier Cru: 40 climats and 17 flagship names",
+        "text": "Chablis Premier Cru is produced in 11 communes: Beines, Chablis, La Chapelle-Vaupelteigne, Chichée, Courgis, Fleys, Fontenay-près-Chablis, Fyé, Maligny, Milly and Poinchy. According to the BIVB, 79 lieux-dits were grouped by the INAO into 40 climats that can appear on a label, although only about twenty are in common use. Seventeen of the 40 are flag-bearing climats: a grower with vines in L'Homme Mort, for example, may label the wine Chablis Premier Cru L'Homme Mort or Chablis Premier Cru Fourchaume, because L'Homme Mort falls under Fourchaume. The BIVB's best-known names are Mont de Milieu, Montée de Tonnerre, Fourchaume, Vaillons, Montmains, Côte de Léchet, Beauroy and Vaucoupin. It describes Montée de Tonnerre and Côte de Léchet as zestier, and Beauroy and Fourchaume as more delicate and fruity.",
+        "links": [
+          {
+            "name": "Fourchaume",
+            "kind": "climat",
+            "id": "chablis-premier-cru-fourchaume"
+          },
+          {
+            "name": "Montée de Tonnerre",
+            "kind": "climat",
+            "id": "chablis-premier-cru-montee-de-tonnerre"
+          },
+          {
+            "name": "Mont de Milieu",
+            "kind": "climat",
+            "id": "chablis-premier-cru-mont-de-milieu"
+          },
+          {
+            "name": "Vaillons",
+            "kind": "climat",
+            "id": "chablis-premier-cru-vaillons"
+          },
+          {
+            "name": "Montmains",
+            "kind": "climat",
+            "id": "chablis-premier-cru-montmains"
+          },
+          {
+            "name": "Côte de Léchet",
+            "kind": "climat",
+            "id": "chablis-premier-cru-cote-de-lechet"
+          },
+          {
+            "name": "Beauroy",
+            "kind": "climat",
+            "id": "chablis-premier-cru-beauroy"
+          },
+          {
+            "name": "Vaucoupin",
+            "kind": "climat",
+            "id": "chablis-premier-cru-vaucoupin"
+          }
+        ]
       },
       {
-        "title": "A commune is not the whole appellation",
-        "text": "Do not read the administrative boundary of the town as the whole wine-growing area. Check whether the label says Chablis, Chablis Premier Cru with a climat, or Chablis Grand Cru, then select that specific feature on the map."
+        "title": "How to read a Chablis label",
+        "text": "Read a Chablis label from the bottom of the quality ladder up. Petit Chablis and plain Chablis name an appellation only. Chablis Premier Cru is usually followed by a climat name, which may be a flag-bearing climat or one of the smaller names grouped beneath it. Chablis Grand Cru carries a climat name from the list of seven. Do not confuse the name of the town with the whole appellation, and do not assume that the same word on two labels means the same plot. Nearby Auxerrois names such as Irancy and Saint-Bris are separate appellations, not Chablis. The BIVB also warns that the name Chablis is used on other continents by wines with no right to it: the only genuine Chablis comes from Burgundy. When you find a name on a bottle, search for it on the map and open the feature to see its grade and source.",
+        "links": [
+          {
+            "name": "Irancy",
+            "kind": "climat",
+            "id": "irancy"
+          },
+          {
+            "name": "Saint-Bris",
+            "kind": "climat",
+            "id": "saint-bris"
+          }
+        ]
       },
       {
-        "title": "A producer and a vineyard are different things",
-        "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+        "title": "Chardonnay and the style of Chablis",
+        "text": "Chablis is made from one grape, Chardonnay, which the BIVB says is also known locally as Beaunois. It likes poor, limestone-rich soils and buds relatively early, which is why it is exposed to spring frost. The BIVB describes Chablis as pale gold to greenish gold, with a fresh, mineral nose of flint, green apple and lemon, a salty tang, and a dry, precise palate. Petit Chablis tends towards white blossom and citrus and is usually drunk young, ideally two years after harvest. Grand Cru adds intensity, with aromas that can move from flint to linden, nuts and almond. These are the trade body's descriptions of tendencies, not guarantees: individual wines vary with the grower, the climat and the vintage."
+      },
+      {
+        "title": "Serving and pairing Chablis",
+        "text": "The BIVB suggests serving Petit Chablis at about 8 degrees as an aperitif and 9 to 10 degrees with food, Chablis and Chablis Premier Cru at 10 to 11 degrees, and Chablis Grand Cru at 12 to 14 degrees. Oysters are the classic match, and the BIVB also suggests mussels, shrimp and raw fish for Petit Chablis, asparagus, grilled or poached fish and aged goat cheese or Comté for Chablis, scallops, crab and moules marinières for Premier Cru, and creamy fish or poultry dishes, lobster or foie gras for Grand Cru. Wines that are drunk young may benefit from decanting about half an hour before serving. These are the board's own suggestions, so treat them as starting points rather than rules."
+      },
+      {
+        "title": "Producers and visiting",
+        "text": "WineGIS maps many Chablis estates, including La Chablisienne, Domaine Laroche, Domaine William Fèvre, Domaine Raveneau, Domaine Billaud-Simon, Domaine Barat and Maison Regnard. The BIVB's key-figures sheet lists a cooperative cellar for about a quarter of production. A producer pin shows an address, not the vineyards used for a wine, so use the producer panel to read its location and the climat layers to see which names a grower could use. The Chablis wine region has been an official Vignobles & Découvertes destination since 2012, and the participating cellars offer tastings of the four appellations. Check each cellar's own site for opening hours and appointments.",
+        "links": [
+          {
+            "name": "La Chablisienne",
+            "kind": "producer",
+            "id": "la-chablisienne"
+          },
+          {
+            "name": "Domaine Laroche",
+            "kind": "producer",
+            "id": "domaine-laroche"
+          },
+          {
+            "name": "Domaine William Fèvre",
+            "kind": "producer",
+            "id": "domaine-william-fevre"
+          },
+          {
+            "name": "Domaine Raveneau",
+            "kind": "producer",
+            "id": "domaine-raveneau-francois"
+          },
+          {
+            "name": "Domaine Billaud-Simon",
+            "kind": "producer",
+            "id": "domaine-billaud-simon"
+          },
+          {
+            "name": "Domaine Barat",
+            "kind": "producer",
+            "id": "domaine-barat"
+          },
+          {
+            "name": "Maison Regnard",
+            "kind": "producer",
+            "id": "maison-regnard"
+          }
+        ]
+      },
+      {
+        "title": "Chablis questions answered",
+        "text": "Is Chablis in Burgundy? Yes, it is the most northerly of Burgundy's wine areas, near Auxerre, and the Burgundy wine board promotes it. Is Chablis the same as Chardonnay? No: every Chablis is Chardonnay, but most Chardonnay is not Chablis. Is Petit Chablis a lesser wine? It is a separate appellation on higher, harder Portlandian soils, typically lighter and meant to be drunk young. How many Grand Cru climats are there? Seven. Can Premier Cru wines carry a flagship name? Yes, if the plot lies in a climat grouped under it, such as L'Homme Mort under Fourchaume. Which level should I try first? Compare a Chablis with a Premier Cru from a different bank of the Serein, then use the map to see the slope each came from."
       }
     ],
-    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey. Hectare and share figures come from the BIVB's 2025 appellation pages, and the producer, soil and climate descriptions come from the BIVB's own publications, so they describe the trade body's view of the wines."
   },
   "puligny-montrachet": {
     "title": "Puligny-Montrachet wine map: location and appellation",

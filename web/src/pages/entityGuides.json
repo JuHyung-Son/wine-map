@@ -106,15 +106,59 @@
         "url": "https://www.chablis.fr/explorez/les-appellations-de-chablis/chablis/chablis,1246,6990.html"
       },
       {
-        "name": "INAO · Vineyard parcel boundaries",
-        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
-      },
-      {
         "name": "Chablis · Grand Cru climats",
         "url": "https://www.chablis-wines.com/explore/chablis-appellations/chablis-grand-cru/chablis-grand-cru%2C1820%2C7663.html"
+      },
+      {
+        "name": "Chablis · Premier Cru",
+        "url": "https://www.chablis-wines.com/explore/chablis-appellations/chablis-premier-cru/chablis-premier-cru,1819,7661.html"
+      },
+      {
+        "name": "Chablis · Flag-bearing climats",
+        "url": "https://www.chablis-wines.com/explore/chablis-appellations/chablis-premier-cru/a-flag-bearing-climat,1819,7662.html"
+      },
+      {
+        "name": "Chablis · Petit Chablis",
+        "url": "https://www.chablis-wines.com/explore/chablis-appellations/petit-chablis/petit-chablis,1817,7659.html"
+      },
+      {
+        "name": "Chablis · Special soil",
+        "url": "https://www.chablis-wines.com/explore/the-terroir/special-soil/special-soil%2C1824%2C7666.html"
+      },
+      {
+        "name": "Chablis · A unique climate",
+        "url": "https://www.chablis-wines.com/explore/the-terroir/a-unique-climate/a-unique-climate,1825,7667.html"
+      },
+      {
+        "name": "Chablis · One single varietal",
+        "url": "https://www.chablis-wines.com/explore/the-terroir/one-single-varietal/one-single-varietal,1826,7668.html"
+      },
+      {
+        "name": "Chablis · Serving",
+        "url": "https://www.chablis-wines.com/tasting/the-art-of-tasting/serving/serving%2C1835%2C7682.html"
+      },
+      {
+        "name": "Chablis · Moments for enjoying Chablis",
+        "url": "https://www.chablis-wines.com/tasting/chablis-awakens-the-senses/opportunities-for-enjoying-chablis/moments-for-enjoying-chablis,1840,7686.html"
+      },
+      {
+        "name": "Chablis · Key figures",
+        "url": "https://www.chablis-wines.com/gallery_files/site/72878/78102.pdf"
+      },
+      {
+        "name": "Chablis · Tasting cellars (Vignobles & Découvertes)",
+        "url": "https://www.chablis-wines.com/visit/what-to-see/touristic-wine-cellars/tasting-cellars,1856,7700.html"
+      },
+      {
+        "name": "Chablis · Crystal-clear expression of terroir (BIVB presentation)",
+        "url": "https://www.chablis-wines.com/gallery_files/site/27531/30161/81905.pdf"
+      },
+      {
+        "name": "INAO · Vineyard parcel boundaries",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
       }
     ],
-    "reviewed": "2026-10-28"
+    "reviewed": "2026-12-06"
   },
   {
     "slug": "puligny-montrachet",
