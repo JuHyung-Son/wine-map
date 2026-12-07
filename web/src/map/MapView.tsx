@@ -51,7 +51,7 @@ export interface Inset {
 }
 
 /** "producer" and "wine" belong to the region of their data, not of the kind */
-export type FeatureKind = "origin" | "origin-unit" | "municipality" | "region" | "priorat" | "vineyard" | "ava" | "lieudit" | "chateau" | "bx" | "rh" | "fr" | "producer" | "wine" | "parcel" | "champagne-lieu" | "commune" | "district";
+export type FeatureKind = "origin" | "origin-unit" | "municipality" | "region" | "priorat" | "vineyard" | "ava" | "lieudit" | "chateau" | "bx" | "rh" | "fr" | "producer" | "wine" | "parcel" | "champagne-lieu" | "commune" | "district" | "champagne-cru";
 
 interface Props {
   franceAvailable?: boolean;
@@ -406,7 +406,7 @@ export function MapView(props: Props) {
       const regionLayers=map.getStyle().layers.filter(l=>l.id.endsWith("-boundary-fill")).map(l=>l.id);
       const municipalLayers=map.getStyle().layers.filter(l=>/-municipal-boundary-(hit|label|outline)$/.test(l.id)).map(l=>l.id);
       const geoLayers=map.getStyle().layers.filter(l=>/-geography-(fill|label)$/.test(l.id)).map(l=>l.id);
-      const layers = [...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill", "france-overview-label", "france-label", "france-fill"].filter(shown);
+      const layers = [...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-cru-label", "cp-cru-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill", "france-overview-label", "france-label", "france-fill"].filter(shown);
       if (!layers.length) return null;
       const feats = map.queryRenderedFeatures(point, { layers });
       const top = (layer: string) => {
@@ -430,6 +430,8 @@ export function MapView(props: Props) {
       const cc = top("cp-commune");
       const lieu = top("cp-lieu-fill");
       if (lieu) return {kind:"champagne-lieu",id:String(lieu.properties.id),name:String(lieu.properties.name)};
+      const cru = top("cp-cru-label") ?? top("cp-cru-fill");
+      if (cru) return {kind:"champagne-cru",id:String(cru.properties.id),name:String(cru.properties.name)};
       if (cc) return { kind: "commune", id: cc.properties.id as string, name: cc.properties.name as string };
       if (dm) return { kind: "producer", id: dm.properties.id as string, name: dm.properties.name as string };
       const franceLabel = top("france-label");
