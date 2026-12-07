@@ -3,7 +3,7 @@ import entities from './entityGuides.json';
 export const GUIDE_LANGUAGES = ['ko', 'en', 'ja'] as const;
 export type GuideLanguage = typeof GUIDE_LANGUAGES[number];
 export const REGION_GUIDES = [
-  {slug:'burgundy', reviewed:'2026-12-04', label:'부르고뉴 와인 지도', region:'burgundy', sources:[
+  {slug:'burgundy', reviewed:'2026-12-07', label:'부르고뉴 와인 지도', region:'burgundy', sources:[
     {name:'BIVB · Appellation classification', url:'https://www.vins-bourgogne.fr/plan-de-site/classification-des-appellations,2314,12208.html'},
     {name:'BIVB · Decoding the AOCs', url:'https://www.bourgogne-wines.com/wine-and-terroir/decoding-the-aocs/bourgogne-wines-decoding-the-aocs,2467,9263.html'},
     {name:'BIVB · Locating the Bourgogne region', url:'https://www.bourgogne-wines.com/wine-and-terroir/locating-the-bourgogne-region/locating-the-bourgogne-region%2C3202%2C14763.html'},
@@ -12,9 +12,12 @@ export const REGION_GUIDES = [
     {name:'BIVB · Côte de Beaune and Hautes Côtes de Beaune', url:'https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-beaune-and-hautes-cotes-de-beaune/cote-de-beaune-and-the-hautes-cotes-de-beaune-a-winegrowing-region-renowned-for-its-legendary-wines,2471,9314.html'},
     {name:'BIVB · Côte Chalonnaise and Couchois', url:'https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/the-cote-chalonnaise-and-couchois/the-cote-chalonnaise-and-the-couchois-historical-winegrowing-terroir,2472,9316.html'},
     {name:'BIVB · The Mâconnais', url:'https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/the-maconnais/the-maconnais-the-southernmost-entry-point-to-the-bourgogne-region,2473,9317.html'},
+    {name:'BIVB · Key figures 2026', url:'https://www.bourgogne-wines.com/our-resources/gallery_files/site/72878/72882.pdf'},
+    {name:'BIVB · Discovering Bourgogne wines', url:'https://www.bourgogne-wines.com/gallery_files/site/289/290/83968.pdf'},
+    {name:'UNESCO · The Climats, terroirs of Burgundy', url:'https://whc.unesco.org/en/list/1425/'},
     {name:'INAO · Vineyard parcel boundaries', url:'https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/'},
   ]},
-  {slug:'barolo', reviewed:'2026-12-06', label:'바롤로 와인 지도', region:'barolo', sources:[
+  {slug:'barolo', reviewed:'2026-12-07', label:'바롤로 와인 지도', region:'barolo', sources:[
     {name:'Consorzio · Barolo DOCG', url:'https://www.langhevini.it/en/le-denominazioni-tutelate-dal-consorzio/barolo-docg/'},
     {name:'Regione Piemonte · DOC/DOCG production zones', url:'https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67'},
     {name:'MASAF · Barolo DOCG production rules', url:'https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24322'},
@@ -37,11 +40,23 @@ export const REGION_GUIDES = [
     {name:'Smithsonian · 1973 Chateau Montelena Chardonnay', url:'https://americanhistory.si.edu/collections/object/nmah_1297105'},
   ]},
   // #12: map regions with enough mapped data for a standalone guide.
-  {slug:'bordeaux', reviewed:'2026-12-04', label:'보르도 와인 지도', region:'bordeaux', sources:[
+  {slug:'bordeaux', reviewed:'2026-12-07', label:'보르도 와인 지도', region:'bordeaux', sources:[
     {name:'Bordeaux Wine Council · Classifications', url:'https://www.bordeaux.com/en/classifications/'},
     {name:'Bordeaux Wine Council · Appellations', url:'https://www.bordeaux.com/en/designations/'},
     {name:'Bordeaux Wine Council · 1855 classification', url:'https://bordeaux.com/us/Our-Terroir/Classifications/Grand-Cru-Classes-en-1855'},
     {name:'INAO · Saint-Émilion grand cru classification (2022)', url:'https://www.inao.gouv.fr/lettres-odg/septembre-2022/saint-emilion-grand-cru-classement'},
+    {name:'Bordeaux Wine Council · Grape varieties', url:'https://www.bordeaux.com/en/grape-varieties/'},
+    {name:'Bordeaux Wine Council · Médoc', url:'https://www.bordeaux.com/en/designations/medoc/'},
+    {name:'Bordeaux Wine Council · Pauillac', url:'https://www.bordeaux.com/en/designations/medoc/pauillac/'},
+    {name:'Bordeaux Wine Council · Margaux', url:'https://www.bordeaux.com/en/designations/medoc/margaux/'},
+    {name:'Bordeaux Wine Council · Saint-Julien', url:'https://www.bordeaux.com/en/designations/medoc/saint-julien/'},
+    {name:'Bordeaux Wine Council · Saint-Estèphe', url:'https://www.bordeaux.com/en/designations/medoc/saint-estephe/'},
+    {name:'Bordeaux Wine Council · Pessac-Léognan', url:'https://www.bordeaux.com/en/designations/graves-sauternes/pessac-leognan/'},
+    {name:'Bordeaux Wine Council · Sauternes', url:'https://www.bordeaux.com/en/designations/graves-sauternes/sauternes/'},
+    {name:'Bordeaux Wine Council · Saint-Émilion', url:'https://www.bordeaux.com/en/designations/saint-emilion-pomerol-fronsac/saint-emilion/'},
+    {name:'Bordeaux Wine Council · Pomerol', url:'https://www.bordeaux.com/en/designations/saint-emilion-pomerol-fronsac/pomerol/'},
+    {name:'UNESCO · Jurisdiction of Saint-Emilion', url:'https://whc.unesco.org/en/list/932/'},
+    {name:'DRAAF Nouvelle-Aquitaine · Gironde wine sector key figures (June 2026)', url:'https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/essentiel_no80_-_la_filiere_viticole_girondine___chiffres_cles.pdf'},
     {name:'INAO · Vineyard parcel boundaries', url:'https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/'},
   ]},
   {slug:'champagne', reviewed:'2026-12-06', label:'샹파뉴 와인 지도', region:'champagne', sources:[
@@ -54,7 +69,7 @@ export const REGION_GUIDES = [
     {name:'UNESCO · Champagne Hillsides, Houses and Cellars', url:'https://whc.unesco.org/en/list/1465/'},
     {name:'Etalab · Cadastre (PCI)', url:'https://cadastre.data.gouv.fr/'},
   ]},
-  {slug:'rhone', reviewed:'2026-12-06', label:'론 와인 지도', region:'rhone', sources:[
+  {slug:'rhone', reviewed:'2026-12-07', label:'론 와인 지도', region:'rhone', sources:[
     {name:'Inter Rhône · Côtes du Rhône Villages', url:'https://www.vins-rhone.com/en/aoc-cotes-du-rhone-villages'},
     {name:'Inter Rhône · Key figures 2025', url:'https://www.vins-rhone.com/sites/vignoble/files/documentation/2026-05/INTER-RHONE-CHIFFRES-CLES-2025-EN.pdf'},
     {name:'Inter Rhône · Côtes du Rhône AOC', url:'https://www.vins-rhone.com/en/aoc-cotes-du-rhone'},

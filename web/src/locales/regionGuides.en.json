@@ -26,21 +26,34 @@
   },
   "regions": {
     "burgundy": {
-      "title": "Burgundy Wine Map: Interactive Villages & Climats",
-      "description": "Interactive Burgundy wine map (Bourgogne): Chablis, Côte de Nuits, Côte de Beaune, Chalonnaise, Mâconnais. 44 village and 33 Grand Cru appellations.",
-      "intro": "Burgundy (Bourgogne) labels name places at four levels: a regional appellation, a village, a Premier Cru climat or a single Grand Cru. This interactive Burgundy wine map puts those names on the ground, from Chablis in the north to the Mâconnais in the south, so you can see where a village or vineyard sits before you compare bottles.",
+      "title": "Burgundy Wine Map: Interactive Regions & Villages",
+      "h1": "Burgundy Wine Map: Regions, Villages & Climats",
+      "description": "Interactive Burgundy wine map: Chablis, Côte de Nuits, Côte de Beaune, Chalonnaise and Mâconnais, with 84 appellations, Grand Cru climats, domaines.",
+      "intro": "Burgundy (Bourgogne) labels name places at four levels: a regional appellation, a village, a Premier Cru climat or a single Grand Cru. This interactive Burgundy wine map puts those names on the ground, from Chablis in the north to the Mâconnais in the south, so you can see where a village or vineyard sits before you compare bottles. This guide covers the five regions, the 84 appellations, the climats of the Côte d'Or and how to read a label before you open the map.",
       "sections": [
         {
           "title": "Burgundy wine regions map: five areas from Chablis to the Mâconnais",
           "text": "The BIVB, Burgundy's wine trade body, divides the vineyard into five wine-producing regions, listed from north to south: Chablis, the Grand Auxerrois and the Châtillonnais; the Côte de Nuits; the Côte de Beaune; the Côte Chalonnaise and the Couchois; and the Mâconnais. The map's navigation uses the same areas, plus Regional Burgundy for appellations that span several of them. The Côte de Nuits and the Côte de Beaune together make up the Côte d'Or, which runs from Dijon to the Maranges."
         },
         {
+          "title": "Burgundy at a glance: 230 km, 84 appellations, two main grapes",
+          "text": "The BIVB puts Burgundy's vineyard at 32,491 hectares in 2025, about 4.7 percent of French AOC vineyard area, spread over roughly 230 km from Chablis in the north to the Mâconnais in the south. Its 84 appellations make up more than 23 percent of all French AOCs. Two grapes dominate the plantings: Chardonnay covers 57 percent of the vineyard and Pinot Noir 34 percent, followed by Aligoté at 6 percent and Gamay, Sauvignon and other varieties at 3 percent. The region long had a reputation for red wine, but the BIVB says it now makes over 60 percent white, mainly from Chardonnay, and that Crémant de Bourgogne has grown steadily over the last 30 years. Average annual production for 2021 to 2025 was 1.46 million hectolitres."
+        },
+        {
+          "title": "Climate and soils: why Burgundy's hillsides matter",
+          "text": "The BIVB describes a semi-continental climate, with cold, dry winters, hot summers and a sunny, mild autumn. Only Chablis and the Grand Auxerrois sit under a degraded oceanic influence. Its 2017 to 2021 averages are about 1,860 hours of sunshine a year, three quarters of them between April and September, and about 760 mm of rain in the vineyards. The subsoil formed between 135 and 195 million years ago and is mostly marl and marine limestone from the Jurassic. The best-known vines grow on hillsides between 200 and 500 metres, where the BIVB says the orientation gives better resistance to frost, protection from westerly winds, maximum benefit from the sun and natural drainage. It also notes that two neighbouring plots can differ in aspect or soil type, so switch on the terrain view to see how a name sits on its slope."
+        },
+        {
           "title": "Burgundy's four levels: regional, village, Premier Cru and Grand Cru",
           "text": "According to the BIVB, Burgundy has 84 appellations: 7 regional, 44 village and 33 Grand Cru, with Premier Cru climats classified inside the village appellations. A Premier Cru is not an appellation of its own. It is a named climat within a village appellation, written on the label after the village, as in Chablis Premier Cru Montée de Tonnerre. A Grand Cru is an appellation of its own, and its label shows the climat name instead of the village, as in Corton, Montrachet or Clos de Tart. On the map, regional and village appellations are drawn as outlined areas and Premier Cru and Grand Cru vineyards sit inside them."
         },
         {
+          "title": "How to read a Burgundy label: village, climat, Grand Cru",
+          "text": "The BIVB says Burgundy was long said to have about 100 AOCs, but there are 84. The rest are additional geographical denominations, which name a smaller area inside an AOC. They come in four kinds: 13 identified names within the Bourgogne AOC, the Mâcon AOC's village names, including 27 that can follow Mâcon on a label, Premier Cru climats within some village appellations, and the denominations inside two Grand Cru appellations, Chablis Grand Cru and Corton. Read a label in three steps. Find the commune, look for a climat name after it, and check whether a Grand Cru climat name has replaced the village altogether. Chablis Premier Cru Montée de Tonnerre is a climat inside a village appellation, while Corton or Montrachet alone is a Grand Cru."
+        },
+        {
           "title": "Côte de Nuits: Gevrey-Chambertin to Nuits-Saint-Georges",
-          "text": "Between Dijon and Corgoloin the Côte de Nuits runs along a narrow strip of hillside about 20 km long and in places only 200 m wide, according to the BIVB. It is mainly reputed for red wines, with a select few whites, and the BIVB calls it a paradise for Pinot Noir, the grape used for most of Burgundy's Grands Crus. On the map you can find villages from Marsannay to Nuits-Saint-Georges, including Gevrey-Chambertin, Chambolle-Musigny and Vosne-Romanée, and Grand Crus such as Chambertin, Clos de Vougeot, Musigny and Romanée-Conti.",
+          "text": "Between Dijon and Corgoloin the Côte de Nuits runs along a narrow strip of hillside about 20 km long and in places only 200 m wide, according to the BIVB. It is mainly reputed for red wines, with a select few whites, and the BIVB calls it a paradise for Pinot Noir, the grape used for most of Burgundy's Grands Crus. On the map you can find villages from Marsannay to Nuits-Saint-Georges, including Gevrey-Chambertin, Chambolle-Musigny and Vosne-Romanée, and Grand Crus such as Chambertin, Clos de Vougeot, Musigny and Romanée-Conti. Some call it the Champs-Élysées of Bourgogne, the BIVB says, and the BIVB's list of Côte de Nuits Grands Crus also includes Chambertin-Clos de Bèze, Clos de la Roche, Clos de Tart, Clos des Lambrays, Échezeaux, Richebourg, La Tâche and Bonnes Mares. Its village list also includes Côte de Nuits-Villages and Marsannay rosé.",
           "links": [
             {
               "name": "Marsannay",
@@ -106,7 +119,7 @@
         },
         {
           "title": "Côte de Beaune: reds around Beaune, whites from Meursault south",
-          "text": "The Côte de Beaune covers 20 km from Ladoix-Serrigny to the Maranges. Around the town of Beaune the vineyards are mainly planted with Pinot Noir, in Volnay, Pommard and Ladoix among others, and Chardonnay makes a few marvels on the hill of Corton. From Meursault onwards Chardonnay dominates, according to the BIVB. The map shows these villages and the Côte de Beaune Grand Crus, among them Corton, Corton-Charlemagne and Montrachet.",
+          "text": "The Côte de Beaune covers 20 km from Ladoix-Serrigny to the Maranges. Around the town of Beaune the vineyards are mainly planted with Pinot Noir, in Volnay, Pommard and Ladoix among others, and Chardonnay makes a few marvels on the hill of Corton. From Meursault onwards Chardonnay dominates, according to the BIVB. The map shows these villages and the Côte de Beaune Grand Crus, among them Corton, Corton-Charlemagne and Montrachet. The BIVB's list for the Côte de Beaune counts 20 village-level appellations, from Aloxe-Corton and Auxey-Duresses to Santenay and Savigny-lès-Beaune, and seven Grands Crus. Montrachet is the cradle of five of the white ones: Montrachet, Bâtard-Montrachet, Chevalier-Montrachet, Bienvenues-Bâtard-Montrachet and Criots-Bâtard-Montrachet. Saint-Aubin and Santenay are what the BIVB calls less well-known treasures.",
           "links": [
             {
               "name": "Aloxe-Corton",
@@ -161,6 +174,10 @@
           ]
         },
         {
+          "title": "The Hautes-Côtes: the hills behind the Côte d'Or",
+          "text": "Behind the two main slopes, the Hautes-Côtes make wines labelled Bourgogne Hautes Côtes de Nuits and Bourgogne Hautes Côtes de Beaune. The BIVB places the Hautes Côtes de Nuits on two plateaus between 300 and 400 metres. It says the area almost fell into disuse and has enjoyed a renaissance since the 1950s, with Pinot Noir for reds and Chardonnay for whites across about 20 communes. The Hautes Côtes de Beaune lie on a gently concave plateau around 400 metres, where the BIVB counts about 20 communes on the sunniest slopes making lively, accessible wines. Treat them as a separate set of names from the village appellations on the main slope."
+        },
+        {
           "title": "Chablis and the Grand Auxerrois",
           "text": "The Chablis vineyards spread over around 20 communes along the Serein valley, on clay-limestone soils, and Chardonnay is used for all Chablis wines, says the BIVB. Chablis has four levels: Petit Chablis, Chablis, Chablis Premier Cru and Chablis Grand Cru. Chablis Grand Cru is a single appellation whose label adds a climat name. The Grand Auxerrois, south and east of Chablis, adds the village appellations Irancy, Saint-Bris and Vézelay.",
           "links": [
@@ -198,7 +215,7 @@
         },
         {
           "title": "Côte Chalonnaise and the Mâconnais",
-          "text": "The Côte Chalonnaise, about 25 km long and 7 km wide, is the natural extension of the Côte de Beaune to the south. Its village appellations are Bouzeron, Rully, Mercurey, Givry and Montagny, and Bouzeron is the only village appellation made entirely from Aligoté. The Mâconnais is the southernmost terroir, a strip of vines about 35 km long where Chardonnay is 80% of the plantings and Gamay largely replaces Pinot Noir for reds. Its village appellations include Pouilly-Fuissé, Pouilly-Loché, Pouilly-Vinzelles, Saint-Véran and Viré-Clessé.",
+          "text": "The Côte Chalonnaise, about 25 km long and 7 km wide, is the natural extension of the Côte de Beaune to the south. Its village appellations are Bouzeron, Rully, Mercurey, Givry and Montagny, and Bouzeron is the only village appellation made entirely from Aligoté. The Mâconnais is the southernmost terroir, a strip of vines about 35 km long where Chardonnay is 80% of the plantings and Gamay largely replaces Pinot Noir for reds. Its village appellations include Pouilly-Fuissé, Pouilly-Loché, Pouilly-Vinzelles, Saint-Véran and Viré-Clessé. The Mâconnais strip is about 10 km wide between Sennecey-le-Grand and Saint-Vérand, between the Grosne valley to the west and the Saône to the east. South of Tournus the hills give way to outcrops such as Vergisson and Solutré. The BIVB points out that the village is written Saint-Vérand with a d, while the wine is Saint-Véran. The BIVB says Gamay was not eradicated here in the Middle Ages by the Duke of Burgundy because the Mâconnais was not part of the Duchy.",
           "links": [
             {
               "name": "Bouzeron",
@@ -253,8 +270,12 @@
           ]
         },
         {
+          "title": "From monks and dukes to the UNESCO Climats",
+          "text": "The BIVB says the monks of Burgundy developed methods of vine cultivation between the 6th and 15th centuries. In the south, the abbey of Cluny, founded in 909, followed the Benedictine rule of pray and labour and planted its own vineyards, and Cîteaux was founded in 1098 partly in reaction to Cluny's wealth. UNESCO adds that, under the Benedictine and Cistercian orders and the Valois Dukes of Burgundy, the link between a wine and the place it came from was pushed to the highest degree. Until the appellation system arrived in 1936, the BIVB notes, wines of the Côte de Beaune were simply sold as Vin de Beaune and those of the Côte de Nuits as Vin de Nuits. In 2015 UNESCO inscribed The Climats, terroirs of Burgundy, which counts 1,247 delimited climats on the slopes that extend about 50 km south of Dijon as far as Maranges. Dijon stands for the political and regulatory side of the system and Beaune for the wine trade."
+        },
+        {
           "title": "What does a climat mean?",
-          "text": "In Burgundy, a climat is a named vineyard site, and the BIVB notes that a clos is a climat surrounded by walls. Locate the name, read the mapped feature's appellation and check the source rather than assuming every named plot has the same status. The map is a starting point for understanding the label, not a substitute for the appellation rules."
+          "text": "In Burgundy, a climat is a named vineyard site, and the BIVB notes that a clos is a climat surrounded by walls. Locate the name, read the mapped feature's appellation and check the source rather than assuming every named plot has the same status. The map is a starting point for understanding the label, not a substitute for the appellation rules. The BIVB adds that each climat has its own geology, water and exposure, is vinified separately, and gives its name to the wine. Hundreds of them make up the mosaic that the BIVB calls the ultimate expression of Burgundy's terroir."
         },
         {
           "title": "Find domaines and producers on the map",
@@ -332,8 +353,9 @@
       "limitations": "The detailed vineyard view focuses on the coverage present in WineGIS, particularly the Côte d’Or. It is not a complete parcel inventory for all Burgundy. INAO reference boundaries, locality names and producer information have different meanings; they do not establish current ownership, and not every producer has a pin. Published totals of Premier Cru climats differ between sources, so use the map and the appellation rules rather than a single count."
     },
     "barolo": {
-      "title": "Barolo Wine Map: DOCG Zone, Villages & MGA Areas",
-      "description": "Interactive 3D Barolo wine map: DOCG zone, 170 outlined MGA areas, villages from La Morra to Serralunga d'Alba, producers. Soils, Nebbiolo, ageing rules.",
+      "title": "Barolo Wine Map: DOCG Region, Villages & MGA Areas",
+      "h1": "Barolo Wine Region Map: DOCG Zone, Villages & MGAs",
+      "description": "Barolo wine region map in 3D: the DOCG zone, 170 MGA areas and villages from La Morra to Serralunga d'Alba, with producers, soils and Nebbiolo.",
       "intro": "This Barolo wine map shows the DOCG zone, villages, MGA areas and producer locations in 3D. Barolo is a red wine made only from Nebbiolo in the Langhe hills of Piedmont, a few kilometres south of the city of Alba. Its place names are easier to follow once you separate the DOCG, the communes, the MGA (additional geographical mentions) and individual producers, and this guide explains each level before you open the map.",
       "sections": [
         {
@@ -354,7 +376,14 @@
         },
         {
           "title": "What is an MGA?",
-          "text": "MGA means Menzione Geografica Aggiuntiva: an additional geographical mention. The production rules rewritten in 2010 recognised 181 of them, 170 vineyard areas and 11 communal names. A label can carry an MGA only when the grapes come from inside it. Where the word vigna is added after an MGA name, the rules set a lower maximum yield, 7.2 tonnes per hectare instead of 8, and a higher minimum natural alcohol in the grapes, 13 percent instead of 12.5. The Enoteca Regionale del Barolo calls it improper to compare an MGA with a French cru, and WineGIS does not present MGAs as Burgundy-style Premier Cru or Grand Cru rankings. Cannubi, Brunate, Bussia and Cerequio are MGAs, and so are many names you may never have seen. WineGIS draws outlines for the 170 vineyard MGAs, taken from the Consorzio's public GIS and marked as approximate. The 11 communal MGAs have no separate outline on the map, and the official delimitation is the annex to the production rules."
+          "text": "MGA means Menzione Geografica Aggiuntiva: an additional geographical mention. The production rules rewritten in 2010 recognised 181 of them, 170 vineyard areas and 11 communal names. A label can carry an MGA only when the grapes come from inside it. Where the word vigna is added after an MGA name, the rules set a lower maximum yield, 7.2 tonnes per hectare instead of 8, and a higher minimum natural alcohol in the grapes, 13 percent instead of 12.5. The Enoteca Regionale del Barolo calls it improper to compare an MGA with a French cru, and WineGIS does not present MGAs as Burgundy-style Premier Cru or Grand Cru rankings. Cannubi, Brunate, Bussia and Cerequio are MGAs, and so are many names you may never have seen. WineGIS draws outlines for the 170 vineyard MGAs, taken from the Consorzio's public GIS and marked as approximate. The 11 communal MGAs have no separate outline on the map, and the official delimitation is the annex to the production rules.",
+          "links": [
+            {
+              "name": "Burgundy wine map",
+              "kind": "guide",
+              "id": "burgundy"
+            }
+          ]
         },
         {
           "title": "Nebbiolo and the ageing rules",
@@ -619,11 +648,23 @@
     "bordeaux": {
       "title": "Bordeaux Wine Map: Appellations, Left & Right Bank",
       "description": "Interactive Bordeaux wine map of the Left and Right Bank: Médoc, Pauillac, Margaux, Saint-Émilion, Pomerol, Sauternes and 191 classified châteaux.",
-      "intro": "A Bordeaux label can name a regional appellation, a commune appellation such as Pauillac or Saint-Émilion, and sometimes a classification. This interactive Bordeaux wine map shows the appellation zones of the Gironde, from the Médoc and Graves to Saint-Émilion, Pomerol and Entre-deux-Mers, together with 191 classified châteaux. Find the place first, then compare the bottles.",
+      "intro": "A Bordeaux label can name a regional appellation, a commune appellation such as Pauillac or Saint-Émilion, and sometimes a classification. This interactive Bordeaux wine map shows the appellation zones of the Gironde, from the Médoc and Graves to Saint-Émilion, Pomerol and Entre-deux-Mers, together with 191 classified châteaux. Find the place first, then compare the bottles. This guide explains the Left and Right Bank, the main appellations, the grapes and the classifications before you open the map.",
       "sections": [
         {
           "title": "Bordeaux wine regions map: Left Bank, Right Bank and Entre-deux-Mers",
           "text": "The Garonne and the Dordogne meet to form the Gironde estuary, and Bordeaux's vineyards are arranged around those rivers. The Bordeaux Wine Council describes six winegrowing areas: Bordeaux, Bordeaux Supérieur and Crémant; Graves and Sauternes; Entre-deux-Mers; Saint-Émilion, Pomerol and Fronsac; the Médoc; and Blaye and Bourg. The map's navigation follows the same six areas. The Médoc and Graves lie on the Left Bank, Saint-Émilion and Pomerol around Libourne on the Right Bank, and Entre-deux-Mers fills the land between the two rivers."
+        },
+        {
+          "title": "Left Bank and Right Bank: let the rivers decide",
+          "text": "Left and Right Bank are positions on the water, not appellations. Seen facing downstream towards the sea, the Médoc and Graves lie on the left of the Garonne and the Gironde, Saint-Émilion, Pomerol and Fronsac on the right of the Dordogne, and Entre-deux-Mers sits between the two rivers. The Bordeaux Wine Council calls the Médoc a stronghold of Cabernet where only red wines are made, and describes Saint-Émilion, Pomerol and Fronsac as a patchwork of limestone plateaus, molasses and clay soils shaped by Merlot and elevated by the Cabernets. On the map, find Pauillac and Margaux beside the Gironde, then Pomerol and Saint-Émilion near Libourne, and compare the soils and grapes in the sections below."
+        },
+        {
+          "title": "Bordeaux in numbers: the Gironde vineyard",
+          "text": "Public statistics for the Gironde, the département that contains the whole Bordeaux vineyard, counted 91,543 hectares of vines in production in 2025, 86,600 of them under an AOP. That makes it France's first wine département, with 13 percent of the national vineyard potential. The area is shrinking: according to the regional agriculture directorate, the Gironde lost 27,000 hectares in 15 years, 23 percent of what was in production, including 9 percent in 2025 alone. The 2025 harvest was 3.2 million hectolitres, 2.9 million of them AOP wine, and red wine made up 83 percent of the volume. These are département figures, so they include vineyards that are not drawn as zones on the map."
+        },
+        {
+          "title": "Merlot, Cabernet and the white grapes",
+          "text": "The Bordeaux Wine Council gives the red vineyard as 66 percent Merlot, 22.5 percent Cabernet Sauvignon and 9.5 percent Cabernet Franc, with Petit Verdot, Malbec and Carménère making up the other 2 percent. For white wines it gives 45 percent Sauvignon Blanc, 42 percent Sémillon and 5 percent Muscadelle, with Colombard, Merlot Blanc, Sauvignon Gris and Ugni Blanc making up 8 percent. Appellation figures show how far the mix moves with place. In Pomerol Merlot covers 80 percent of the vineyard, with Cabernet Franc at 15 percent and Cabernet Sauvignon at 5 percent. In Saint-Estèphe the council gives Cabernet Sauvignon 50 percent and Merlot 40 percent, and in Saint-Julien Cabernet Sauvignon covers over 60 percent. Use the map to see where each appellation sits before reading a blend on a label."
         },
         {
           "title": "Médoc appellations: Pauillac, Margaux, Saint-Julien and Saint-Estèphe",
@@ -672,6 +713,10 @@
           ]
         },
         {
+          "title": "Pauillac, Margaux, Saint-Julien and Saint-Estèphe compared",
+          "text": "The Bordeaux Wine Council's appellation pages give each of the four best-known Médoc communes a different profile. Pauillac has 1,220 hectares and 47 winegrowers, with 18 growths in the 1855 classification including three of the five First Growths, and the council says 90 percent of its output by volume carries Grand Cru Classé status. Margaux has 1,500 hectares and 62 estates across four communes, Arsac, Labarde, Margaux-Cantenac and Soussans, and is the only Médoc appellation with every level from First to Fifth Growth. Saint-Julien is smaller, with 910 hectares and 19 winegrowers, and 11 classified growths make 90 percent of its production. Saint-Estèphe has 1,200 hectares and 69 estates plus a cooperative, with five classified growths, 15 Crus Bourgeois and three Crus Artisans. All four make only red wine, on soils where gravel carried down by the Garonne plays the leading part."
+        },
+        {
           "title": "Graves, Pessac-Léognan, Sauternes and Barsac",
           "text": "The Bordeaux Wine Council calls Graves the birthplace of Bordeaux winemaking and says its name comes from its gravelly soils, gravel deposited over centuries that brings warmth and natural drainage. The area makes red wines, dry whites and sweet wines. On the map you can find Graves and Pessac-Léognan, and Sauternes and Barsac, the appellations of the classified sweet whites.",
           "links": [
@@ -696,6 +741,10 @@
               "id": "bx-barsac"
             }
           ]
+        },
+        {
+          "title": "Pessac-Léognan and Sauternes: gravel, fog and noble rot",
+          "text": "Pessac-Léognan is the closest appellation to the city of Bordeaux. The council counts 1,880 hectares and 56 winegrowing estates across 10 communes, a PDO recognised on 9 September 1987, and says the 14 growths of the Graves classification lie inside it, along with Château Haut-Brion, the one Graves château in the 1855 list. It makes both red and dry white wine. Sauternes, further south between the Garonne and the Landes forest, has 1,200 hectares and 140 winegrowers across five communes: Barsac, Bommes, Fargues, Preignac and Sauternes. The council credits the cool Ciron river, whose morning fog and afternoon sun favour Botrytis cinerea, the noble rot, and says the appellation has 27 châteaux in the 1855 classification, led by Château d'Yquem as the only Premier Cru Supérieur. Only sweet white wine is made there, with Sémillon as the main grape."
         },
         {
           "title": "Saint-Émilion, Pomerol and the Right Bank appellations",
@@ -747,6 +796,10 @@
               "id": "bx-canon-fronsac"
             }
           ]
+        },
+        {
+          "title": "Pomerol and Saint-Émilion up close",
+          "text": "Pomerol is one of Bordeaux's smallest appellations: 813 hectares and 138 winegrowers, 0.7 percent of the total, on a plateau bounded by the Barbanne stream to the north, Saint-Émilion to the east and Libourne to the southwest. The council says its subsoil is rich in iron oxide, called crasse de fer locally, and that Pomerol has never attempted an official classification. Saint-Émilion and Saint-Émilion Grand Cru share about 5,400 hectares across nine communes and 700 winegrowers. The Grand Cru appellation has a lower yield limit, 46 hectolitres per hectare against 53, and at least 10 months of ageing. UNESCO inscribed the separate Jurisdiction of Saint-Émilion, 7,847 hectares in eight communes, as a World Heritage landscape in 1999. The council describes the soils of the two appellations as ranging from a limestone plateau under the village to clay-limestone hills and the sandy gravel plain of the Dordogne valley."
         },
         {
           "title": "Entre-deux-Mers, Blaye, Bourg and the Côtes de Bordeaux",
@@ -801,7 +854,7 @@
         },
         {
           "title": "Bordeaux classifications: 1855, Graves and Saint-Émilion",
-          "text": "The Bordeaux Wine Council lists five classifications: 1855, Graves, Saint-Émilion, Crus Bourgeois du Médoc and Crus Artisans. The map shows 191 classified châteaux from the 1855 Médoc, 1855 Sauternes-Barsac, Graves and Saint-Émilion lists; Crus Bourgeois and Crus Artisans are not on the map. The 1855 classification ranked red wines of the Médoc, one Graves red (Château Haut-Brion) and the sweet whites of Sauternes and Barsac. According to the Bordeaux Wine Council it was revised once, in 1973, when Château Mouton Rothschild became a First Growth, giving the five red First Growths Lafite Rothschild, Latour, Margaux, Haut-Brion and Mouton Rothschild. The Saint-Émilion classification belongs to the Saint-Émilion Grand Cru appellation and is revised every ten years; INAO's 2022 list names 14 Premiers Grands Crus Classés and 71 Grands Crus Classés. The lists were drawn up at different times under different rules, so a rank in one is not equivalent to a rank in another.",
+          "text": "The Bordeaux Wine Council lists five classifications: 1855, Graves, Saint-Émilion, Crus Bourgeois du Médoc and Crus Artisans. The map shows 191 classified châteaux from the 1855 Médoc, 1855 Sauternes-Barsac, Graves and Saint-Émilion lists; Crus Bourgeois and Crus Artisans are not on the map. The 1855 classification ranked red wines of the Médoc, one Graves red (Château Haut-Brion) and the sweet whites of Sauternes and Barsac. It was revised once, in 1973, when Château Mouton Rothschild became a First Growth, giving the five red First Growths Lafite Rothschild, Latour, Margaux, Haut-Brion and Mouton Rothschild. The Saint-Émilion classification belongs to the Saint-Émilion Grand Cru appellation and is revised every ten years; INAO's 2022 list names 14 Premiers Grands Crus Classés and 71 Grands Crus Classés. The lists were drawn up at different times under different rules, so a rank in one is not equivalent to a rank in another. The council counts 88 classified growths in 1855, 61 red and 27 sweet white, ranked in five levels for red wines and three for white, and says Napoleon III asked the brokers to rank estates by their reputation and the prices of their most recent vintages.",
           "links": [
             {
               "name": "Château Lafite Rothschild",
@@ -1022,7 +1075,8 @@
     },
     "rhone": {
       "title": "Rhône Wine Map: Northern & Southern Rhône Valley",
-      "description": "Interactive Rhône Valley wine map: Côte-Rôtie, Hermitage, Condrieu, Châteauneuf-du-Pape, Gigondas and more. 18 crus, Villages AOCs, soils and 3D terrain.",
+      "h1": "Rhône Valley Wine Map: Northern & Southern Rhône Crus",
+      "description": "Rhône Valley wine map in 3D: northern Rhône (Côte-Rôtie, Hermitage) to southern Rhône (Châteauneuf-du-Pape, Gigondas). 18 crus, soils, terrain.",
       "intro": "This Rhône wine map follows the river from the steep granite and schist slopes of the northern Rhône to the pebble-covered terraces and hillside villages of the south. Rhône Valley labels range from the regional Côtes du Rhône to village names and individual crus, so placing a name on the map is a useful first step before comparing styles or producers. This guide explains how the valley divides, what each group of appellations is known for, and how to read the WineGIS map.",
       "sections": [
         {
@@ -1064,7 +1118,19 @@
         },
         {
           "title": "How Rhône appellations are layered",
-          "text": "Reading a Rhône label means finding its level. At the base is Côtes du Rhône, the regional appellation, with about 26,800 hectares in production in 2025. Above it sits Côtes du Rhône Villages, covering 95 communes in the Ardèche, Drôme, Gard and Vaucluse. Twenty-one of those villages may add their name to the label, for example Plan de Dieu, Sablet, Séguret or Valréas. At the top are the crus, which are labelled under their own names. Red and rosé Côtes du Rhône must blend at least two of Grenache, Syrah and Mourvèdre, and Grenache must be in the blend except in the northern part of the vineyards. The WineGIS map colours these categories separately: regional, Villages, named Villages, cru, sweet wines and other Rhône Valley AOCs. Appellations shown as other AOCs sit outside this ladder and are not a lower grade."
+          "text": "Reading a Rhône label means finding its level. At the base is Côtes du Rhône, the regional appellation, with about 26,800 hectares in production in 2025. Above it sits Côtes du Rhône Villages, covering 95 communes in the Ardèche, Drôme, Gard and Vaucluse. Twenty-one of those villages may add their name to the label, for example Plan de Dieu, Sablet, Séguret or Valréas. At the top are the crus, which are labelled under their own names. Red and rosé Côtes du Rhône must blend at least two of Grenache, Syrah and Mourvèdre, and Grenache must be in the blend except in the northern part of the vineyards. The WineGIS map colours these categories separately: regional, Villages, named Villages, cru, sweet wines and other Rhône Valley AOCs. Appellations shown as other AOCs sit outside this ladder and are not a lower grade.",
+          "links": [
+            {
+              "name": "Burgundy wine map",
+              "kind": "guide",
+              "id": "burgundy"
+            },
+            {
+              "name": "Bordeaux wine map",
+              "kind": "guide",
+              "id": "bordeaux"
+            }
+          ]
         },
         {
           "title": "Grapes and styles by place",
@@ -1332,7 +1398,14 @@
         },
         {
           "title": "What an MGA is",
-          "text": "MGA stands for Menzione Geografica Aggiuntiva, an additional geographical mention. The map includes 66 MGA names, from Asili and Montestefano to Pora and Rio Sordo, with boundaries from the consortium’s reference data. An MGA names a place, not a quality tier, and several producers can share one."
+          "text": "MGA stands for Menzione Geografica Aggiuntiva, an additional geographical mention. The map includes 66 MGA names, from Asili and Montestefano to Pora and Rio Sordo, with boundaries from the consortium’s reference data. An MGA names a place, not a quality tier, and several producers can share one. Barolo, the neighbouring DOCG, keeps its own MGA list, which has a separate guide.",
+          "links": [
+            {
+              "name": "Barolo wine map",
+              "kind": "guide",
+              "id": "barolo"
+            }
+          ]
         },
         {
           "title": "Riserva and producers",

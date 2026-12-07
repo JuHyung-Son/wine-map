@@ -7,8 +7,15 @@ import { GUIDE_LANGUAGES, LISTED_GUIDES } from "./regionGuides";
 /** Link lists under the Bordeaux and Burgundy guide sections (SEO: queries are "<region> wine map", appellation and producer names). */
 const SLUGS = ["bordeaux", "burgundy"] as const;
 const shell = '<html lang="en"><head><!--seo:start--><!--seo:end--></head><body><div id="root"></div></body></html>';
+/** English-only sections added when the Bordeaux and Burgundy guides were expanded for search. Korean and Japanese do not have them yet; remove a title here when its translation lands. */
+const ENGLISH_ONLY: Record<string, string[]> = {
+  bordeaux: ["Left Bank and Right Bank: let the rivers decide", "Bordeaux in numbers: the Gironde vineyard", "Merlot, Cabernet and the white grapes", "Pauillac, Margaux, Saint-Julien and Saint-Estèphe compared", "Pessac-Léognan and Sauternes: gravel, fog and noble rot", "Pomerol and Saint-Émilion up close"],
+  burgundy: ["Burgundy at a glance: 230 km, 84 appellations, two main grapes", "Climate and soils: why Burgundy's hillsides matter", "How to read a Burgundy label: village, climat, Grand Cru", "The Hautes-Côtes: the hills behind the Côte d'Or", "From monks and dukes to the UNESCO Climats"],
+};
 const keys = (lang: (typeof GUIDE_LANGUAGES)[number], slug: string) =>
-  guideCatalogs[lang].regions[slug].sections.map(s => (s.links ?? []).map(l => `${l.kind}:${l.id}`));
+  guideCatalogs[lang].regions[slug].sections
+    .filter(s => lang !== "en" || !(ENGLISH_ONLY[slug] ?? []).includes(s.title))
+    .map(s => (s.links ?? []).map(l => `${l.kind}:${l.id}`));
 
 describe("guide section links", () => {
   for (const slug of SLUGS) {
@@ -48,9 +55,9 @@ describe("guide section links", () => {
   });
 });
 
-/** Guides expanded for search (Chablis, Champagne, Napa Valley): English links must resolve and every section must read as its own topic. */
+/** Guides expanded for search (Chablis, Champagne, Napa Valley, Bordeaux, Burgundy): English links must resolve and every section must read as its own topic. */
 describe("expanded English guides", () => {
-  const EXPANDED = ["chablis", "champagne", "napa-valley"] as const;
+  const EXPANDED = ["chablis", "champagne", "napa-valley", "bordeaux", "burgundy"] as const;
   const known = new Set(producers.map(p => p.id));
   for (const slug of EXPANDED) {
     it(`${slug}: links point to listed guides and known producers, with no self-link`, () => {

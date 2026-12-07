@@ -16,12 +16,14 @@ describe("indexing signals", () => {
     expect(pageHTML(shell, "/").match(/<div id="root">([\s\S]*?)<\/div>/)![1]).not.toContain("<div");
   });
   it("emits <lastmod> only for guides with a review date, as a plain date", () => {
-    expect(lastmodOf("/en/regions/rhone")).toBe("2026-12-06");
-    expect(lastmodOf("/ko/regions/rhone")).toBe("2026-12-06");
+    expect(lastmodOf("/en/regions/rhone")).toBe("2026-12-07");
+    expect(lastmodOf("/ko/regions/rhone")).toBe("2026-12-07");
+    expect(lastmodOf("/en/regions/bordeaux")).toBe("2026-12-07");
+    expect(lastmodOf("/en/regions/burgundy")).toBe("2026-12-07");
     expect(lastmodOf("/")).toBeUndefined();
     expect(lastmodOf("/guide")).toBeUndefined();
     const xml = sitemapXML();
-    expect(xml).toContain("<loc>https://winegis.com/en/regions/rhone</loc><lastmod>2026-12-06</lastmod>");
+    expect(xml).toContain("<loc>https://winegis.com/en/regions/rhone</loc><lastmod>2026-12-07</lastmod>");
     for (const m of xml.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)) expect(m[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(xml).not.toContain("<loc>https://winegis.com/</loc><lastmod>");
   });

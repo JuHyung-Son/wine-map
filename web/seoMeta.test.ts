@@ -29,12 +29,13 @@ describe("search result copy", () => {
     expect(head("/en/regions/barolo").title.toLowerCase()).toContain("barolo wine map");
     for (const slug of ["champagne", "chablis"]) expect(head(`/en/regions/${slug}`).title.toLowerCase()).toContain(`${slug} wine map`);
     expect(head("/en/regions/napa-valley").title.toLowerCase()).toContain("napa valley wine map");
+    for (const slug of ["bordeaux", "burgundy"]) expect(head(`/en/regions/${slug}`).title.toLowerCase()).toContain(`${slug} wine map`);
   });
 });
 
 describe("long English region guides", () => {
   const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
-  for (const slug of ["rhone", "barolo", "champagne", "chablis", "napa-valley"]) it(`${slug} has at least 1,200 words of guide copy`, () => {
+  for (const slug of ["rhone", "barolo", "champagne", "chablis", "napa-valley", "bordeaux", "burgundy"]) it(`${slug} has at least 1,200 words of guide copy`, () => {
     const copy = guideCatalogs.en.regions[slug];
     const total = [copy.intro, ...copy.sections.flatMap(s => [s.title, s.text]), copy.limitations].reduce((n, t) => n + words(t), 0);
     expect(total).toBeGreaterThanOrEqual(1200);
