@@ -9,7 +9,8 @@ it("keeps cadastral parcels separate from AOC and uses its own IGN terrain", () 
  expect(REGIONS.champagne.areaLegend.note).toBe("공식 AOC 경계가 아닙니다");
 });
 it("starts empty, highlights only the selected parcel and respects layer toggle", () => {
- expect(Object.keys(champagneSources())).toHaveLength(6);
+ expect(Object.keys(champagneSources())).toHaveLength(7);
+ expect(champagneSources()["cp-crus"]).toMatchObject({type:"geojson",data:"/data/champagne-crus.geojson"});
  const layers=champagneLayers(false,["510290000A0984"]);
  expect(layers.find(l=>l.id==="cp-parcel-hit")).toMatchObject({minzoom:17,layout:{visibility:"none"}});
  expect(champagneLayers(true).find(l=>l.id==="cp-lieu-outline")).toMatchObject({minzoom:14,type:"line"});
@@ -114,7 +115,33 @@ it("uses approved historic designations only for independently matched communes"
  expect(villages["51225"].designation).toBe("Premier Cru");
  expect(villages["51030"].designation).toBeUndefined(); // Aÿ-Champagne merged Grand and Premier Cru territories.
  expect(villages["51158"]?.designation).toBeUndefined(); // Coligny is not all of Val-des-Marais.
+ expect(villages["51599"].designation).toBe("Premier Cru"); // Vaudemanges / Vaudemange unique match
+ expect(villages["51627"].designation).toBe("Premier Cru"); // Villeneuve-Renneville name difference noted
+ expect(villages["51058"].designation).toBe("Premier Cru");
  expect(Object.values(villages).filter(v=>v.designation==="Grand Cru")).toHaveLength(14);
- expect(Object.values(villages).filter(v=>v.designation==="Premier Cru")).toHaveLength(33);
+ expect(Object.values(villages).filter(v=>v.designation==="Premier Cru")).toHaveLength(36);
  expect(designationSource).toMatch(/^https:\/\/info\.agriculture\.gouv\.fr\//);
+});
+
+import {cruVillages,cruVillage,CRU_COLORS} from "./champagneGuide";
+it("maps all 17 Grand Cru and 42 Premier Cru villages onto historic or unique commune areas",()=>{
+ expect(cruVillages.filter(v=>v.designation==="Grand Cru")).toHaveLength(17);
+ expect(cruVillages.filter(v=>v.designation==="Premier Cru")).toHaveLength(42);
+ expect(new Set(cruVillages.map(v=>v.id)).size).toBe(59);
+ expect(cruVillage("51030-ay")).toMatchObject({cdc_name:"Ay",designation:"Grand Cru",current_insee:"51030",geometry_kind:"deleguee"});
+ expect(cruVillage("51331")).toMatchObject({cdc_name:"Louvois",designation:"Grand Cru",current_insee:"51564"});
+ expect(cruVillage("51411")).toMatchObject({cdc_name:"Oger",designation:"Grand Cru",current_insee:"51612"});
+ expect(cruVillage("51064")).toMatchObject({cdc_name:"Bisseuil",designation:"Premier Cru"});
+ expect(cruVillage("51347")).toMatchObject({cdc_name:"Mareuil-sur-Ay",designation:"Premier Cru"});
+ expect(cruVillage("51612-vertus")).toMatchObject({cdc_name:"Vertus",designation:"Premier Cru",geometry_kind:"deleguee"});
+ expect(cruVillage("51651")).toMatchObject({cdc_name:"Voipreux",designation:"Premier Cru"});
+ expect(cruVillage("51564-tauxieres")).toMatchObject({cdc_name:"Tauxières",geometry_kind:"deleguee"});
+ expect(cruVillage("51158-coligny")).toMatchObject({cdc_name:"Coligny (Val-des-Marais)",geometry_kind:"coligny"});
+ expect(CRU_COLORS["Grand Cru"]).toBe("#7a1631");
+ expect(CRU_COLORS["Premier Cru"]).toBe("#e2a64f");
+ const cru=champagneLayers(true,[],true,true);
+ expect(cru.find(l=>l.id==="cp-cru-fill")).toMatchObject({type:"fill",layout:{visibility:"visible"}});
+ expect(champagneLayers(true,[],true,false).find(l=>l.id==="cp-cru-fill")?.layout?.visibility).toBe("none");
+ expect(REGIONS.champagne.overlays).toContain("crus");
+ expect(REGIONS.champagne.features).toContain("champagne-cru");
 });

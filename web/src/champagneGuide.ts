@@ -1,6 +1,7 @@
 import availability from "../../content/champagne-availability.json";
 import membership from "../../content/champagne-districts.json";
 import guide from "../../content/champagne-guide.json";
+import crusCatalog from "../../content/champagne-crus.json";
 import type { BBox } from "./tree";
 import type { FeatureCollection, Point } from "geojson";
 const districtColors: Record<string, string> = {
@@ -12,6 +13,18 @@ export interface VillageGuide {ko?:string;summary_ko?:string;summary_en?:string;
 export const villages: Record<string,VillageGuide> = guide.villages;
 export const classificationSource = guide.classification_source;
 export const designationSource = guide.designation_source;
+export const CRU_COLORS = crusCatalog.colors;
+export const cruDesignationSource = crusCatalog.source;
+export type CruVillage = (typeof crusCatalog.villages)[number];
+export const cruVillages: CruVillage[] = crusCatalog.villages;
+const cruById = new Map(cruVillages.map(v => [v.id, v]));
+export function cruVillage(id: string) {
+ return cruById.get(id);
+}
+export function cruBBox(id: string): BBox | undefined {
+ const b = cruVillage(id)?.bbox;
+ return b && b.length === 4 ? b as BBox : undefined;
+}
 export function placeName(name:string) {
  return name.toLocaleLowerCase("fr").replace(/(^|[\s-])\p{L}/gu, s=>s.toLocaleUpperCase("fr")).replace(/\bD'/g,"d’");
 }
