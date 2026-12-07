@@ -106,9 +106,11 @@ export function PlacePanel({ narrow, entry, neighbours, collapsed, regionName, o
               {text(e.approx && (
                 <span className="trust" title={translate("INAO 도면이 아니라 규정에 적힌 지적도 리외디로 추정한 경계입니다")}>{translate(" 추정 경계 ")}</span>
               ))}
+              {text(chablisNote && e.kind === "denom" && !e.approx && e.drawn && <span className="trust ok">{translate("INAO 공개 경계")}</span>)}
               <span className="muted">{text(place)}</span>
             </div>
             {text(e.official !== e.name && <p className="official">{text(e.official)}</p>)}
+            {text(e.approx && <p className="note approx-note">{translate("이 경계는 추정입니다. INAO가 공개한 샤블리 1er 경계 중 이름이 따로 구분된 곳은 10곳뿐이라, 이 밭은 규정에 적힌 지적도 리외디를 INAO 1er 구역에 겹쳐 재구성했습니다. 법적 경계가 아닙니다.")}</p>)}
             <button className="place-close" onClick={onClose} aria-label={translate("닫기")}>
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
                 <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -221,7 +223,7 @@ export function PlacePanel({ narrow, entry, neighbours, collapsed, regionName, o
           ))}
 
           {text(chablisNote && (
-            <p className="note">{translate("샤블리 1er Cru의 일부 경계는 지적도와 INAO 지정 구역을 대조해 추정했습니다. 공식 경계 도면이 아니며, 자료가 부족한 밭은 표시하지 않습니다.")}</p>
+            <p className="note">{translate("샤블리 1er 40개 중 INAO 공개 경계가 있는 곳은 10곳이고, 27곳은 지적도와 INAO 1er 구역을 겹쳐 추정했습니다. Côte de Fontenay·Côte des Prés Girots·Côte de Vaubarousse 3곳은 근거가 부족해 경계를 그리지 않았습니다. 어느 쪽도 법적 효력이 있는 도면이 아니며, 공식 도면은 INAO 계획 포털과 시청에 있습니다.")}</p>
           ))}
         </div>
       </aside>

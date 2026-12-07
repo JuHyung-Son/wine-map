@@ -2746,3 +2746,7 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 .section-fold[open] > summary .section-preview,
 .section-fold[open] > summary .section-cta { display: none; }
 .section-fold > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+
+.approx-note {
+  margin: 12px 0 0;
+}
