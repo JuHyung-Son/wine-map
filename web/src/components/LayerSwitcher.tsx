@@ -45,13 +45,14 @@ const ANALYSIS: [Analysis, string, string][] = [
   ["aspect", "향", "conic-gradient(#3b6fb6, #4fa3c7, #f2c14e, #f08a3c, #d9534f, #b05aa7, #6a5acd, #4a6fa5, #3b6fb6)"],
 ];
 
-type Overlay = "vineyards" | "grades" | "lieuxdits" | "soil" | "hydro" | "domaines";
+type Overlay = "vineyards" | "grades" | "lieuxdits" | "soil" | "hydro" | "domaines" | "crus";
 
 /** [toggle, label, hint, disabled]; region data decides the label and what is available. */
 const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
   const has = (o: RegionOverlay) => r.overlays.includes(o);
   return [
     ["grades", r.areaLabel, r.areaHint ?? (r.legendLayers.length ? "" : "이 산지 데이터 없음"), false],
+    ["crus", "크뤼 명칭", has("crus") ? "마을 단위 그랑·프르미에 크뤼" : "이 산지 데이터 없음", !has("crus")],
     ["vineyards", "포도밭 경계·위치", "수록된 포도밭", false],
     ["lieuxdits", "리외디 경계·이름", has("lieuxdits") ? "줌 12+" : "이 산지 데이터 없음", !has("lieuxdits")],
     ["soil", "토양 (지표 지질)", has("soil") ? "줌 10+" : "이 산지 데이터 없음", !has("soil")],
