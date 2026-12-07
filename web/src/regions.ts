@@ -42,7 +42,7 @@ export type FranceRegionId = typeof FRANCE_REGION_SPECS[number][0];
 export type RegionId = "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
 
 /** A map overlay that needs region-specific data. */
-export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro";
+export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro" | "crus";
 
 /** Top navigation: AOC selector, story cards, château class filters. */
 export type RegionChip = "origin" | "tour" | "history" | "chateauClasses" | "appellations";
@@ -221,7 +221,9 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     id: "champagne", name: "상파뉴", box: [3.2, 47.85, 4.95, 49.4],
     areaLabel: "코뮌·지적 필지·포도 재배 구역",
     areaLegend: { name: "경계 종류", title: "경계 종류", items: [...districts.map(d=>[d.color,d.ko] as [string,string]), ["#a6a09a", "지역 분류 미확인"]], note: "공식 AOC 경계가 아닙니다" },
-    appellationKind: "climat", parcelExplorer: true, overlays: [], chips: [], features: ["parcel", "champagne-lieu", "commune", "district"],
+    pointLegendLayers: ["cp-cru-fill", "cp-cru-outline"],
+    pointLegend: { name: "크뤼 명칭", title: "크뤼 명칭", items: [["#7a1631", "그랑 크뤼"], ["#e2a64f", "프르미에 크뤼"]], note: "승인 규정이 적시한 역사적 마을 영역입니다. 선택한 필지나 와인의 자격을 자동으로 판정하지 않습니다." },
+    appellationKind: "climat", parcelExplorer: true, overlays: ["crus"], chips: [], features: ["parcel", "champagne-lieu", "commune", "district", "champagne-cru"],
     elevation: franceElevation("champagne", franceBounds.champagne as BBox),
     terrain: { view3d: true, dem: true, analysis: false, profile: false },
   },
