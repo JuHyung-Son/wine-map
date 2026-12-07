@@ -9,7 +9,7 @@ import entityEn from '../locales/entityGuides.en.json';
 import entityJa from '../locales/entityGuides.ja.json';
 /** A link under a section: another guide (`kind: 'guide'`, id = slug) or a map item. A map item with its own guide page links to that page. */
 export type GuideLink = {name:string; kind:string; id:string};
-export type GuideCopy = {title:string; description:string; intro:string; sections:{title:string; text:string; links?:GuideLink[]}[]; limitations:string};
+export type GuideCopy = {title:string; /** Heading on the page when it should differ from the <title> text. */ h1?:string; description:string; intro:string; sections:{title:string; text:string; links?:GuideLink[]}[]; limitations:string};
 export const guideCatalogs = {
  ko:{...ko,regions:{...ko.regions,...entityKo} as Record<string,GuideCopy>},
  en:{...en,regions:{...en.regions,...entityEn} as Record<string,GuideCopy>},
@@ -31,7 +31,7 @@ export function RegionGuide({lang,guide}:{lang:GuideLanguage;guide:Guide}) {
       <nav aria-label={c.language}>{GUIDE_LANGUAGES.map(l=><a key={l} href={guidePath(l,guide.slug)} hrefLang={l} lang={l} aria-current={lang===l?'page':undefined}>{LANGUAGES[l]}</a>)}</nav>
     </header>
     <main id="content" className="page-body">
-      <h1>{copy.title}</h1>
+      <h1>{copy.h1 ?? copy.title}</h1>
       <p className="lead">{copy.intro}</p>
       <a className="region-map-link" href={mapHref}>{c.open}<span aria-hidden="true"> →</span></a>
       {copy.sections.map(section=><section key={section.title}><h2>{section.title}</h2><p>{section.text}</p>{section.links&&<ul className="region-links">{section.links.map(link=>{const href=guideLinkHref(lang,guide,link);return href&&<li key={`${link.kind}:${link.id}`}><a href={href}>{link.name}</a></li>;})}</ul>}</section>)}
