@@ -1,0 +1,928 @@
+{
+ "source": "https://info.agriculture.gouv.fr/boagri/document_administratif-677d59b2-d392-4220-9fa3-e65dbc723244/telechargement",
+ "sources": {
+  "designation": "https://info.agriculture.gouv.fr/boagri/document_administratif-677d59b2-d392-4220-9fa3-e65dbc723244/telechargement",
+  "inao_product": "https://www.inao.gouv.fr/produit/champagne-21054",
+  "geometry": "https://geoservices.ign.fr/adminexpress",
+  "geometry_license": "Licence Ouverte 2.0",
+  "geometry_product": "IGN ADMIN EXPRESS COG (WFS ADMINEXPRESS-COG.LATEST)",
+  "codes": "https://www.insee.fr/fr/information/2560452",
+  "delegated_communes": "https://geo.api.gouv.fr/communes_associees_deleguees?codeDepartement=51"
+ },
+ "accessed": "2026-12-07",
+ "note": "Mentions follow the cahier des charges list of historic commune names. Geometries use current IGN commune polygons where the named commune is still a simple commune, and IGN commune déléguée/associée polygons where the list names a pre-merger village. Coligny is the residual of Val-des-Marais after subtracting its communes associées. Designations are village mentions, not parcel or wine qualifications. Merged current communes are not given a single designation.",
+ "colors": {
+  "Grand Cru": "#7a1631",
+  "Premier Cru": "#e2a64f"
+ },
+ "villages": [
+  {
+   "id": "51007",
+   "cdc_name": "Ambonnay",
+   "designation": "Grand Cru",
+   "current_insee": "51007",
+   "insee": "51007",
+   "insee_name": "Ambonnay",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.149089,
+    49.063676,
+    4.206592,
+    49.121456
+   ]
+  },
+  {
+   "id": "51029",
+   "cdc_name": "Avize",
+   "designation": "Grand Cru",
+   "current_insee": "51029",
+   "insee": "51029",
+   "insee_name": "Avize",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.96878,
+    48.96147,
+    4.042431,
+    48.983248
+   ]
+  },
+  {
+   "id": "51030-ay",
+   "cdc_name": "Ay",
+   "designation": "Grand Cru",
+   "current_insee": "51030",
+   "insee": "51030",
+   "insee_name": "Ay",
+   "geometry_kind": "deleguee",
+   "bbox": [
+    3.973729,
+    49.037898,
+    4.01877,
+    49.086399
+   ],
+   "note": "Mapped to the commune déléguée Ay, not the whole of Aÿ-Champagne (which also includes Premier Cru Bisseuil and Mareuil-sur-Ay). Official treatment of the commune nouvelle is not stated in the cahier des charges."
+  },
+  {
+   "id": "51044",
+   "cdc_name": "Beaumont-sur-Vesle",
+   "designation": "Grand Cru",
+   "current_insee": "51044",
+   "insee": "51044",
+   "insee_name": "Beaumont-sur-Vesle",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.159602,
+    49.158511,
+    4.205614,
+    49.19139
+   ],
+   "cdc_graphie": "Beaumont-sur Vesle"
+  },
+  {
+   "id": "51079",
+   "cdc_name": "Bouzy",
+   "designation": "Grand Cru",
+   "current_insee": "51079",
+   "insee": "51079",
+   "insee_name": "Bouzy",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.098479,
+    49.06996,
+    4.160991,
+    49.102273
+   ]
+  },
+  {
+   "id": "51153",
+   "cdc_name": "Chouilly",
+   "designation": "Grand Cru",
+   "current_insee": "51153",
+   "insee": "51153",
+   "insee_name": "Chouilly",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.969719,
+    48.988549,
+    4.032824,
+    49.040696
+   ]
+  },
+  {
+   "id": "51196",
+   "cdc_name": "Cramant",
+   "designation": "Grand Cru",
+   "current_insee": "51196",
+   "insee": "51196",
+   "insee_name": "Cramant",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.976085,
+    48.976697,
+    4.024803,
+    48.999123
+   ]
+  },
+  {
+   "id": "51331",
+   "cdc_name": "Louvois",
+   "designation": "Grand Cru",
+   "current_insee": "51564",
+   "insee": "51331",
+   "insee_name": "Louvois",
+   "geometry_kind": "deleguee",
+   "bbox": [
+    4.094841,
+    49.086615,
+    4.158288,
+    49.140515
+   ],
+   "note": "Mapped to the commune déléguée Louvois within Val de Livre. The cahier des charges still names Louvois, not the commune nouvelle."
+  },
+  {
+   "id": "51338",
+   "cdc_name": "Mailly-Champagne",
+   "designation": "Grand Cru",
+   "current_insee": "51338",
+   "insee": "51338",
+   "insee_name": "Mailly-Champagne",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.091828,
+    49.125872,
+    4.132863,
+    49.179643
+   ]
+  },
+  {
+   "id": "51367",
+   "cdc_name": "Le Mesnil-sur-Oger",
+   "designation": "Grand Cru",
+   "current_insee": "51367",
+   "insee": "51367",
+   "insee_name": "Le Mesnil-sur-Oger",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.987812,
+    48.925965,
+    4.04873,
+    48.954851
+   ]
+  },
+  {
+   "id": "51411",
+   "cdc_name": "Oger",
+   "designation": "Grand Cru",
+   "current_insee": "51612",
+   "insee": "51411",
+   "insee_name": "Oger",
+   "geometry_kind": "deleguee",
+   "bbox": [
+    3.963844,
+    48.936063,
+    4.075634,
+    48.972896
+   ],
+   "note": "Mapped to the commune déléguée Oger within Blancs-Coteaux, which also includes Premier Cru Vertus and Voipreux and non-cru Gionges."
+  },
+  {
+   "id": "51413",
+   "cdc_name": "Oiry",
+   "designation": "Grand Cru",
+   "current_insee": "51413",
+   "insee": "51413",
+   "insee_name": "Oiry",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.023525,
+    48.97814,
+    4.059561,
+    49.03678
+   ]
+  },
+  {
+   "id": "51450",
+   "cdc_name": "Puisieulx",
+   "designation": "Grand Cru",
+   "current_insee": "51450",
+   "insee": "51450",
+   "insee_name": "Puisieulx",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.088099,
+    49.175358,
+    4.142614,
+    49.232611
+   ]
+  },
+  {
+   "id": "51536",
+   "cdc_name": "Sillery",
+   "designation": "Grand Cru",
+   "current_insee": "51536",
+   "insee": "51536",
+   "insee_name": "Sillery",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.114933,
+    49.170075,
+    4.170769,
+    49.214196
+   ]
+  },
+  {
+   "id": "51576",
+   "cdc_name": "Tours-sur-Marne",
+   "designation": "Grand Cru",
+   "current_insee": "51576",
+   "insee": "51576",
+   "insee_name": "Tours-sur-Marne",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.084389,
+    49.024387,
+    4.167135,
+    49.079087
+   ]
+  },
+  {
+   "id": "51613",
+   "cdc_name": "Verzenay",
+   "designation": "Grand Cru",
+   "current_insee": "51613",
+   "insee": "51613",
+   "insee_name": "Verzenay",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.120559,
+    49.122331,
+    4.175751,
+    49.195361
+   ]
+  },
+  {
+   "id": "51614",
+   "cdc_name": "Verzy",
+   "designation": "Grand Cru",
+   "current_insee": "51614",
+   "insee": "51614",
+   "insee_name": "Verzy",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.130526,
+    49.119641,
+    4.193312,
+    49.170658
+   ]
+  },
+  {
+   "id": "51028",
+   "cdc_name": "Avenay-Val-d'Or",
+   "designation": "Premier Cru",
+   "current_insee": "51028",
+   "insee": "51028",
+   "insee_name": "Avenay-Val-d'Or",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.01474,
+    49.049771,
+    4.075767,
+    49.098828
+   ]
+  },
+  {
+   "id": "51049",
+   "cdc_name": "Bergères-lès-Vertus",
+   "designation": "Premier Cru",
+   "current_insee": "51049",
+   "insee": "51049",
+   "insee_name": "Bergères-lès-Vertus",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.958736,
+    48.85327,
+    4.062947,
+    48.896052
+   ]
+  },
+  {
+   "id": "51058",
+   "cdc_name": "Bezannes",
+   "designation": "Premier Cru",
+   "current_insee": "51058",
+   "insee": "51058",
+   "insee_name": "Bezannes",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.969538,
+    49.201664,
+    4.013526,
+    49.242926
+   ],
+   "note": "Not in the INAO plan-inventory commune list used for cadastral parcels, but named in the cahier des charges. Shown on the cru layer only."
+  },
+  {
+   "id": "51061",
+   "cdc_name": "Billy-le-Grand",
+   "designation": "Premier Cru",
+   "current_insee": "51061",
+   "insee": "51061",
+   "insee_name": "Billy-le-Grand",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.203567,
+    49.096268,
+    4.262317,
+    49.119315
+   ]
+  },
+  {
+   "id": "51064",
+   "cdc_name": "Bisseuil",
+   "designation": "Premier Cru",
+   "current_insee": "51030",
+   "insee": "51064",
+   "insee_name": "Bisseuil",
+   "geometry_kind": "deleguee",
+   "bbox": [
+    4.063435,
+    49.025782,
+    4.109078,
+    49.069488
+   ],
+   "note": "Mapped to the commune déléguée Bisseuil within Aÿ-Champagne."
+  },
+  {
+   "id": "51112",
+   "cdc_name": "Chamery",
+   "designation": "Premier Cru",
+   "current_insee": "51112",
+   "insee": "51112",
+   "insee_name": "Chamery",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.935997,
+    49.152036,
+    3.979368,
+    49.184146
+   ]
+  },
+  {
+   "id": "51119",
+   "cdc_name": "Champillon",
+   "designation": "Premier Cru",
+   "current_insee": "51119",
+   "insee": "51119",
+   "insee_name": "Champillon",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.96513,
+    49.079093,
+    3.98539,
+    49.092797
+   ]
+  },
+  {
+   "id": "51152",
+   "cdc_name": "Chigny-lès-Roses",
+   "designation": "Premier Cru",
+   "current_insee": "51152",
+   "insee": "51152",
+   "insee_name": "Chigny-les-Roses",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.046597,
+    49.134671,
+    4.074985,
+    49.168046
+   ],
+   "note": "Cahier des charges graphie Chigny-lès-Roses; INSEE uses Chigny-les-Roses."
+  },
+  {
+   "id": "51158-coligny",
+   "cdc_name": "Coligny (Val-des-Marais)",
+   "designation": "Premier Cru",
+   "current_insee": "51158",
+   "insee": "51158",
+   "insee_name": "Coligny",
+   "geometry_kind": "coligny",
+   "bbox": [
+    3.937591,
+    48.821643,
+    4.003036,
+    48.870334
+   ],
+   "note": "The cahier des charges names Coligny, not the whole of Val-des-Marais. Geometry is the current Val-des-Marais commune minus the communes associées Aulnay-aux-Planches (51021), Aulnizeux (51024) and Morains (51383). No INAO opinion on the commune association was found."
+  },
+  {
+   "id": "51172",
+   "cdc_name": "Cormontreuil",
+   "designation": "Premier Cru",
+   "current_insee": "51172",
+   "insee": "51172",
+   "insee_name": "Cormontreuil",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.030759,
+    49.203658,
+    4.073665,
+    49.229294
+   ]
+  },
+  {
+   "id": "51177",
+   "cdc_name": "Coulommes-la-Montagne",
+   "designation": "Premier Cru",
+   "current_insee": "51177",
+   "insee": "51177",
+   "insee_name": "Coulommes-la-Montagne",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.89029,
+    49.218932,
+    3.936875,
+    49.235205
+   ],
+   "cdc_graphie": "Coulommes-la Montagne"
+  },
+  {
+   "id": "51200",
+   "cdc_name": "Cuis",
+   "designation": "Premier Cru",
+   "current_insee": "51200",
+   "insee": "51200",
+   "insee_name": "Cuis",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.945086,
+    48.982703,
+    3.988872,
+    49.015055
+   ]
+  },
+  {
+   "id": "51202",
+   "cdc_name": "Cumières",
+   "designation": "Premier Cru",
+   "current_insee": "51202",
+   "insee": "51202",
+   "insee_name": "Cumières",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.901405,
+    49.061311,
+    3.941333,
+    49.081705
+   ]
+  },
+  {
+   "id": "51210",
+   "cdc_name": "Dizy",
+   "designation": "Premier Cru",
+   "current_insee": "51210",
+   "insee": "51210",
+   "insee_name": "Dizy",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.957733,
+    49.05892,
+    3.98539,
+    49.080805
+   ]
+  },
+  {
+   "id": "51225",
+   "cdc_name": "Ecueil",
+   "designation": "Premier Cru",
+   "current_insee": "51225",
+   "insee": "51225",
+   "insee_name": "Écueil",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.919754,
+    49.154357,
+    3.985823,
+    49.203756
+   ],
+   "note": "Cahier des charges graphie Ecueil; INSEE uses Écueil."
+  },
+  {
+   "id": "51239",
+   "cdc_name": "Etrechy",
+   "designation": "Premier Cru",
+   "current_insee": "51239",
+   "insee": "51239",
+   "insee_name": "Étréchy",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.927915,
+    48.86028,
+    3.967559,
+    48.902676
+   ],
+   "note": "Cahier des charges graphie Etrechy; INSEE uses Étréchy."
+  },
+  {
+   "id": "51281",
+   "cdc_name": "Grauves",
+   "designation": "Premier Cru",
+   "current_insee": "51281",
+   "insee": "51281",
+   "insee_name": "Grauves",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.937001,
+    48.953333,
+    3.983891,
+    48.987032
+   ]
+  },
+  {
+   "id": "51287",
+   "cdc_name": "Hautvillers",
+   "designation": "Premier Cru",
+   "current_insee": "51287",
+   "insee": "51287",
+   "insee_name": "Hautvillers",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.912614,
+    49.05884,
+    3.971289,
+    49.109045
+   ]
+  },
+  {
+   "id": "51310",
+   "cdc_name": "Jouy-lès-Reims",
+   "designation": "Premier Cru",
+   "current_insee": "51310",
+   "insee": "51310",
+   "insee_name": "Jouy-lès-Reims",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.91068,
+    49.204496,
+    3.941506,
+    49.220926
+   ]
+  },
+  {
+   "id": "51333",
+   "cdc_name": "Ludes",
+   "designation": "Premier Cru",
+   "current_insee": "51333",
+   "insee": "51333",
+   "insee_name": "Ludes",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.061618,
+    49.130746,
+    4.106588,
+    49.188282
+   ]
+  },
+  {
+   "id": "51347",
+   "cdc_name": "Mareuil-sur-Ay",
+   "designation": "Premier Cru",
+   "current_insee": "51030",
+   "insee": "51347",
+   "insee_name": "Mareuil-sur-Ay",
+   "geometry_kind": "deleguee",
+   "bbox": [
+    4.005828,
+    49.026012,
+    4.075357,
+    49.063857
+   ],
+   "note": "Mapped to the commune déléguée Mareuil-sur-Ay within Aÿ-Champagne."
+  },
+  {
+   "id": "51365",
+   "cdc_name": "Les Mesneux",
+   "designation": "Premier Cru",
+   "current_insee": "51365",
+   "insee": "51365",
+   "insee_name": "Les Mesneux",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.939375,
+    49.209523,
+    3.981551,
+    49.236893
+   ]
+  },
+  {
+   "id": "51375",
+   "cdc_name": "Montbré",
+   "designation": "Premier Cru",
+   "current_insee": "51375",
+   "insee": "51375",
+   "insee_name": "Montbré",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.030888,
+    49.182329,
+    4.059379,
+    49.203232
+   ]
+  },
+  {
+   "id": "51392",
+   "cdc_name": "Mutigny",
+   "designation": "Premier Cru",
+   "current_insee": "51392",
+   "insee": "51392",
+   "insee_name": "Mutigny",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.000843,
+    49.062043,
+    4.035216,
+    49.092284
+   ]
+  },
+  {
+   "id": "51422",
+   "cdc_name": "Pargny-lès-Reims",
+   "designation": "Premier Cru",
+   "current_insee": "51422",
+   "insee": "51422",
+   "insee_name": "Pargny-lès-Reims",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.899938,
+    49.206768,
+    3.947185,
+    49.229762
+   ]
+  },
+  {
+   "id": "51431",
+   "cdc_name": "Pierry",
+   "designation": "Premier Cru",
+   "current_insee": "51431",
+   "insee": "51431",
+   "insee_name": "Pierry",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.925122,
+    49.009604,
+    3.980334,
+    49.029332
+   ]
+  },
+  {
+   "id": "51461",
+   "cdc_name": "Rilly-la-Montagne",
+   "designation": "Premier Cru",
+   "current_insee": "51461",
+   "insee": "51461",
+   "insee_name": "Rilly-la-Montagne",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.029109,
+    49.135461,
+    4.066871,
+    49.188712
+   ]
+  },
+  {
+   "id": "51471",
+   "cdc_name": "Sacy",
+   "designation": "Premier Cru",
+   "current_insee": "51471",
+   "insee": "51471",
+   "insee_name": "Sacy",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.923846,
+    49.182658,
+    3.981239,
+    49.212871
+   ]
+  },
+  {
+   "id": "51532",
+   "cdc_name": "Sermiers",
+   "designation": "Premier Cru",
+   "current_insee": "51532",
+   "insee": "51532",
+   "insee_name": "Sermiers",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.94607,
+    49.120002,
+    4.008169,
+    49.179551
+   ]
+  },
+  {
+   "id": "51562",
+   "cdc_name": "Taissy",
+   "designation": "Premier Cru",
+   "current_insee": "51562",
+   "insee": "51562",
+   "insee_name": "Taissy",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.05085,
+    49.185301,
+    4.11716,
+    49.223994
+   ]
+  },
+  {
+   "id": "51564-tauxieres",
+   "cdc_name": "Tauxières",
+   "designation": "Premier Cru",
+   "current_insee": "51564",
+   "insee": "51564",
+   "insee_name": "Tauxières-Mutry",
+   "geometry_kind": "deleguee",
+   "bbox": [
+    4.072476,
+    49.069462,
+    4.124802,
+    49.113579
+   ],
+   "note": "Mapped to the commune déléguée Tauxières-Mutry, the chef-lieu of Val de Livre. The cahier des charges writes Tauxières; no separate historic Mutry polygon was found, so the whole déléguée is used and labelled conservatively."
+  },
+  {
+   "id": "51580",
+   "cdc_name": "Trépail",
+   "designation": "Premier Cru",
+   "current_insee": "51580",
+   "insee": "51580",
+   "insee_name": "Trépail",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.153998,
+    49.090483,
+    4.209096,
+    49.127094
+   ]
+  },
+  {
+   "id": "51584",
+   "cdc_name": "Trois-Puits",
+   "designation": "Premier Cru",
+   "current_insee": "51584",
+   "insee": "51584",
+   "insee_name": "Trois-Puits",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.026947,
+    49.197036,
+    4.057884,
+    49.213782
+   ]
+  },
+  {
+   "id": "51599",
+   "cdc_name": "Vaudemanges",
+   "designation": "Premier Cru",
+   "current_insee": "51599",
+   "insee": "51599",
+   "insee_name": "Vaudemange",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.199437,
+    49.068843,
+    4.283954,
+    49.103929
+   ],
+   "note": "Cahier des charges graphie Vaudemanges; current INSEE name is Vaudemange. Unique match, so the current commune is used."
+  },
+  {
+   "id": "51612-vertus",
+   "cdc_name": "Vertus",
+   "designation": "Premier Cru",
+   "current_insee": "51612",
+   "insee": "51612",
+   "insee_name": "Vertus",
+   "geometry_kind": "deleguee",
+   "bbox": [
+    3.867096,
+    48.872593,
+    4.062629,
+    48.931058
+   ],
+   "note": "Mapped to the commune déléguée Vertus within Blancs-Coteaux, not the whole commune nouvelle."
+  },
+  {
+   "id": "51622",
+   "cdc_name": "Villedommange",
+   "designation": "Premier Cru",
+   "current_insee": "51622",
+   "insee": "51622",
+   "insee_name": "Ville-Dommange",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.922931,
+    49.190737,
+    3.957079,
+    49.217447
+   ],
+   "note": "Cahier des charges graphie Villedommange; INSEE uses Ville-Dommange."
+  },
+  {
+   "id": "51627",
+   "cdc_name": "Villeneuve-Renneville",
+   "designation": "Premier Cru",
+   "current_insee": "51627",
+   "insee": "51627",
+   "insee_name": "Villeneuve-Renneville-Chevigny",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.020727,
+    48.882667,
+    4.09363,
+    48.949902
+   ],
+   "note": "Cahier des charges writes Villeneuve-Renneville; the current INSEE commune is Villeneuve-Renneville-Chevigny, a single unit already in the official geographic code before 1943. No commune déléguée/associée split remains. The current commune is used, with the name difference noted. This is not a recent mixed Grand/Premier Cru merger."
+  },
+  {
+   "id": "51629",
+   "cdc_name": "Villers-Allerand",
+   "designation": "Premier Cru",
+   "current_insee": "51629",
+   "insee": "51629",
+   "insee_name": "Villers-Allerand",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.998853,
+    49.13284,
+    4.040383,
+    49.188698
+   ]
+  },
+  {
+   "id": "51631",
+   "cdc_name": "Villers-aux-Nœuds",
+   "designation": "Premier Cru",
+   "current_insee": "51631",
+   "insee": "51631",
+   "insee_name": "Villers-aux-Nœuds",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.971905,
+    49.174202,
+    4.013692,
+    49.213042
+   ]
+  },
+  {
+   "id": "51636",
+   "cdc_name": "Villers-Marmery",
+   "designation": "Premier Cru",
+   "current_insee": "51636",
+   "insee": "51636",
+   "insee_name": "Villers-Marmery",
+   "geometry_kind": "commune",
+   "bbox": [
+    4.16448,
+    49.113676,
+    4.228228,
+    49.147517
+   ]
+  },
+  {
+   "id": "51651",
+   "cdc_name": "Voipreux",
+   "designation": "Premier Cru",
+   "current_insee": "51612",
+   "insee": "51651",
+   "insee_name": "Voipreux",
+   "geometry_kind": "deleguee",
+   "bbox": [
+    4.024012,
+    48.879286,
+    4.069218,
+    48.92277
+   ],
+   "note": "Mapped to the commune déléguée Voipreux within Blancs-Coteaux."
+  },
+  {
+   "id": "51657",
+   "cdc_name": "Vrigny",
+   "designation": "Premier Cru",
+   "current_insee": "51657",
+   "insee": "51657",
+   "insee_name": "Vrigny",
+   "geometry_kind": "commune",
+   "bbox": [
+    3.889924,
+    49.22858,
+    3.940626,
+    49.248966
+   ]
+  }
+ ],
+ "counts": {
+  "grand_cru": 17,
+  "premier_cru": 42,
+  "total": 59
+ }
+}

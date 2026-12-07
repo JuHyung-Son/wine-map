@@ -16,9 +16,11 @@ export interface LayerToggles {
   hydro: boolean;
   /** cellars of the domaines in content/producers.json */
   domaines: boolean;
+  /** Champagne village-level Grand Cru / Premier Cru colouring */
+  crus: boolean;
 }
 
-export const DEFAULT_LAYERS: LayerToggles = { grades: true, vineyards: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, domaines: true };
+export const DEFAULT_LAYERS: LayerToggles = { grades: true, vineyards: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, domaines: true, crus: true };
 
 export const DOMAINE_DOT = "#2f5d8a";
 
@@ -467,6 +469,7 @@ export function applyToggles(map: MLMap, l: LayerToggles) {
     if (layer.id.startsWith("france-") || /-(?:boundary|geography)-(fill|outline|label|hit|casing|pick|hover)$/.test(layer.id)) set(layer.id, l.grades);
   }
   for (const id of ["priorat-classified-fill", "priorat-classified-outline", "priorat-classified-warning", "priorat-classified-label", "priorat-classified-pick", "priorat-limits", "priorat-exclusion", "priorat-paratge-fill", "priorat-paratge-outline", "priorat-paratge-label", "priorat-paratge-pick", "priorat-fill", "priorat-outline-casing", "priorat-outline", "priorat-label", "priorat-pick", "cp-lieu-label", "cp-lieu-fill", "cp-lieu-outline", "cp-lieu-pick", "cp-lieu-pick-fill", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-region-fill", "ava-selected-label", "ava-pick", "ava-hover", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
+  for (const id of ["cp-cru-fill", "cp-cru-outline", "cp-cru-label", "cp-cru-pick", "cp-cru-pick-fill"]) set(id, l.crus);
   for(const id of ["vineyard-fill","vineyard-line","vineyard-dot","vineyard-label"])set(id,l.vineyards);
   for (const id of ["ld-hit", "ld-line", "ld-label", "rh-ld-hit", "rh-ld-line", "rh-ld-label"]) set(id, l.lieuxdits);
   for (const id of ["geol-fill", "geol-line"]) set(id, l.soil);

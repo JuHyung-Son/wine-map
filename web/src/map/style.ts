@@ -174,6 +174,7 @@ export interface Pick {
   priorat?: string[];
   vineyard?: string[];
   champagne?: string[];
+  crus?: string[];
   lieuxdits: string[];
   bordeaux: string[];
   rhone: string[];
@@ -394,7 +395,7 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
       paint: { "line-color": C.selected, "line-width": C.selectedWidth },
     },
     ...areaLayers(sat, o.layers),
-    ...champagneLayers(o.layers.grades, o.pick.champagne, sat).filter(l=>l.type!=="symbol"),
+    ...champagneLayers(o.layers.grades, [...o.pick.champagne??[], ...o.pick.crus??[]], sat, o.layers.crus).filter(l=>l.type!=="symbol"),
     ...pickLayers(sat, o.pick),
     ...buildingLayers(sat),
   );
@@ -668,7 +669,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
       ...context.layers,
       ...labelLayers(base).filter(l=>l.id!=="region-origin-label"),
       ...extraLabelLayers(base === "satellite", o.layers, o.koreanLabels).filter(l=>!l.id.startsWith("domaine-")),
-      ...champagneLayers(o.layers.grades, o.pick.champagne, base === "satellite").filter(l=>l.type==="symbol"),
+      ...champagneLayers(o.layers.grades, [...o.pick.champagne??[], ...o.pick.crus??[]], base === "satellite", o.layers.crus).filter(l=>l.type==="symbol"),
       ...avaLayers(o.config, o.layers.grades, o.pick.ava, base),
       ...vineyardLayers(o.layers.vineyards, o.pick.vineyard ?? [], base),
       ...prioratLayers(o.layers.grades,o.pick.priorat ?? [],base).filter(l=>l.id.startsWith("priorat-classified")),

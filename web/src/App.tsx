@@ -20,7 +20,7 @@ import type { AVAIndex } from "./api";
 import type { Map as MLMap } from "maplibre-gl";
 import { ITEM_KINDS, readShare, shareURL, type LibraryItem } from "./library";
 import { LibraryContext, LibrarySection, useLibrary } from "./components/Library";
-import { mergedCommune, communeUnavailableLabel, districts, districtFeatures, districtBox, communeColor, communeName, placeName } from "./champagneGuide";
+import { mergedCommune, communeUnavailableLabel, districts, districtFeatures, districtBox, communeColor, communeName, placeName, cruVillage, cruBBox } from "./champagneGuide";
 import { ChampagneGuidePanel } from "./components/ChampagneGuidePanel";
 import { useChampagne } from "./champagne";
 import { ChampagneLieuPanel, ChampagnePanel } from "./components/ChampagnePanel";
@@ -518,6 +518,11 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         if(!c) return;
         name=communeName(c.name);
         bbox=c.bbox??null;
+      } else if (kind === "champagne-cru") {
+        const v=cruVillage(id);
+        if(!v) return;
+        name=v.cdc_name;
+        bbox=cruBBox(id)??null;
       } else if (kind === "parcel") {
         const p = cp.data?.features.find(f => f.properties.id === id);
         if (!p) return;
@@ -561,6 +566,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         rhone: kind === "rh" && bbox ? [id] : [],
         france: kind === "fr" && bbox ? [id] : [],
         champagne: kind === "parcel" || kind === "champagne-lieu" ? [id] : [],
+        crus: kind === "champagne-cru" ? [id] : [],
         priorat:kind === "priorat" ? [id] : [],
         ava: kind === "ava" ? [id] : [],
         vineyard: kind === "vineyard" ? [id] : [],
@@ -1144,7 +1150,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         />
       ))}
 
-      {featPanel && (feat.kind==="district" || feat.kind==="commune") && <ChampagneGuidePanel kind={feat.kind} id={feat.id} index={cp.index} onCommune={selectCommune} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)} onPickWine={pickWine} onPickProducer={pickProducer}/>}
+      {featPanel && (feat.kind==="district" || feat.kind==="commune" || feat.kind==="champagne-cru") && <ChampagneGuidePanel kind={feat.kind} id={feat.id} index={cp.index} onCommune={selectCommune} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)} onPickWine={pickWine} onPickProducer={pickProducer}/>}
       {featPanel && selectedParcel && cp.data && <ChampagnePanel onCommune={selectCommune} parcel={selectedParcel.properties} data={cp.details[selectedParcel.properties.commune]} collapsed={collapsed} onClose={clearExtra} onToggle={() => setCollapsed(c => !c)} onZoom={() => {
         const coords = selectedParcel.geometry.type === "Polygon" ? selectedParcel.geometry.coordinates.flat() : selectedParcel.geometry.coordinates.flat(2);
         fly([Math.min(...coords.map(p=>p[0])), Math.min(...coords.map(p=>p[1])), Math.max(...coords.map(p=>p[0])), Math.max(...coords.map(p=>p[1]))]);

@@ -2134,5 +2134,10 @@
   "이 산지의 그랑 크뤼를 지도에서 따라가거나, 역사 연표를 펼쳐 보세요.": "Follow this region's Grand Crus on the map, or open the historical timeline.",
   "사용한 공식 자료와 이 자료의 적용 범위를 확인합니다.": "See the official sources used here and how far they apply.",
   "이 경계는 추정입니다. INAO가 공개한 샤블리 1er 경계 중 이름이 따로 구분된 곳은 10곳뿐이라, 이 밭은 규정에 적힌 지적도 리외디를 INAO 1er 구역에 겹쳐 재구성했습니다. 법적 경계가 아닙니다.": "This boundary is an estimate. INAO publishes separate Chablis Premier Cru boundaries for only 10 named areas, so this climat was rebuilt by overlaying the cadastral lieux-dits named in the regulations on the INAO Premier Cru area. It is not a legal boundary.",
-  "INAO 공개 경계": "INAO-published boundary"
+  "INAO 공개 경계": "INAO-published boundary",
+"크뤼 명칭": "Cru designations",
+  "마을 단위 그랑·프르미에 크뤼": "Village-level Grand Cru and Premier Cru",
+  "이 명칭은 승인 규정이 적시한 역사적 마을 영역에 해당합니다. 합병된 현행 코뮌 전체에 붙인 등급이 아닙니다.": "This designation applies to the historic village area named in the official specification, not to the whole of a merged commune.",
+  "승인 규정이 적시한 역사적 마을 영역입니다. 선택한 필지나 와인의 자격을 자동으로 판정하지 않습니다.": "These are historic village areas named in the official specification. They do not automatically qualify a selected parcel or wine.",
+  "크뤼 명칭 범례": "Cru designation legend"
 }
