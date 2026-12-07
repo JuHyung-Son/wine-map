@@ -37,6 +37,7 @@ type extrasConfig struct {
 	cadastre, hydro, geology, bordeaux string
 	bordeauxDEM                        string
 	chablis                            string // content/chablis-premier-cru.json
+	chateauCoords                      string // content/bordeaux-chateau-coords.json
 	only                               map[string]bool
 }
 
@@ -1018,7 +1019,7 @@ func buildBordeaux(c extrasConfig) error {
 		lonLatBounds(*e.BBox, &bounds)
 	}
 
-	chateaux, err := loadChateaux(filepath.Join(c.bordeaux, "chateaux.json"), index, geoms)
+	chateaux, err := loadChateaux(filepath.Join(c.bordeaux, "chateaux.json"), c.chateauCoords, index, geoms)
 	if err != nil {
 		return err
 	}
@@ -1051,25 +1052,83 @@ var classRegions = map[string]map[string]bool{
 	"saintemilion2022": {"libournais": true},
 }
 
+// rawChateau is one entry of the collected classification list.
+type rawChateau struct {
+	Name     string      `json:"name"`
+	Class    string      `json:"class"`
+	Tier     interface{} `json:"tier"`
+	QID      string      `json:"qid"`
+	LonLat   []float64   `json:"lonlat"`
+	CoordSrc string      `json:"coord_src"`
+}
+
+// chateauCoord is a coordinate in content/bordeaux-chateau-coords.json that
+// replaces the collected one for a classified château: the collected list had
+// none, or a namesake's. Address and Sources record where it comes from.
+type chateauCoord struct {
+	Name     string    `json:"name"`
+	Class    string    `json:"class"`
+	LonLat   []float64 `json:"lonlat"`
+	CoordSrc string    `json:"coord_src"`
+	Address  string    `json:"address"`
+	Sources  []string  `json:"sources"`
+}
+
+// applyChateauCoords replaces the coordinate of each named château. A name that
+// is not in the list, a duplicated name, or an incomplete record is an error:
+// a silently skipped fix would leave the old pin without anyone noticing.
+func applyChateauCoords(raw []rawChateau, fixes []chateauCoord) error {
+	seen := map[string]bool{}
+	for _, f := range fixes {
+		key := f.Class + "/" + f.Name
+		switch {
+		case f.Name == "" || f.Class == "":
+			return fmt.Errorf("fix without name or class")
+		case len(f.LonLat) != 2 || f.CoordSrc == "" || f.Address == "" || len(f.Sources) == 0:
+			return fmt.Errorf("%s: lonlat, coord_src, address and sources are required", key)
+		case seen[key]:
+			return fmt.Errorf("%s: listed twice", key)
+		}
+		seen[key] = true
+		found := false
+		for i := range raw {
+			if raw[i].Name == f.Name && raw[i].Class == f.Class {
+				raw[i].LonLat, raw[i].CoordSrc = f.LonLat, f.CoordSrc
+				found = true
+			}
+		}
+		if !found {
+			return fmt.Errorf("%s: not in the collected list", key)
+		}
+	}
+	return nil
+}
+
 // loadChateaux reads the collected classification list and places each
 // château in the most specific drawn appellation around its coordinates.
 // A château's buildings are often outside the delimited parcels, so nearby
 // points (up to 1.5 km) are tried when the exact point is not inside.
-func loadChateaux(path string, index []BxIndexEntry, geoms []entryGeom) ([]Chateau, error) {
+func loadChateaux(path, coordsPath string, index []BxIndexEntry, geoms []entryGeom) ([]Chateau, error) {
 	b, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
-	var raw []struct {
-		Name     string      `json:"name"`
-		Class    string      `json:"class"`
-		Tier     interface{} `json:"tier"`
-		QID      string      `json:"qid"`
-		LonLat   []float64   `json:"lonlat"`
-		CoordSrc string      `json:"coord_src"`
-	}
+	var raw []rawChateau
 	if err := json.Unmarshal(b, &raw); err != nil {
 		return nil, err
+	}
+	if coordsPath != "" {
+		cb, err := os.ReadFile(coordsPath)
+		if err != nil {
+			return nil, err
+		}
+		var fixes []chateauCoord
+		if err := json.Unmarshal(cb, &fixes); err != nil {
+			return nil, fmt.Errorf("%s: %w", coordsPath, err)
+		}
+		if err := applyChateauCoords(raw, fixes); err != nil {
+			return nil, fmt.Errorf("%s: %w", coordsPath, err)
+		}
 	}
 	bbs := make([]geo.Bounds, len(geoms))
 	for i := range geoms {

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Château Mangot",
+    "class": "saintemilion2022",
+    "lonlat": [-0.079399, 44.884836],
+    "coord_src": "ban-address",
+    "address": "1333 Route de Savoie, 33330 Saint-Étienne-de-Lisse",
+    "sources": [
+      "https://www.chateaumangot.fr/contact/",
+      "https://data.geopf.fr/geocodage/search/?q=1333+Route+de+Savoie+33330+Saint-%C3%89tienne-de-Lisse",
+      "https://recherche-entreprises.api.gouv.fr/search?q=331087668"
+    ]
+  },
+  {
+    "name": "Clos Saint-Julien",
+    "class": "saintemilion2022",
+    "lonlat": [-0.15458, 44.896527],
+    "coord_src": "ban-address",
+    "address": "66 Avenue Jacques Goudineau, 33330 Saint-Émilion",
+    "sources": [
+      "https://www.saint-emilion-tourisme.com/fr/viticole/fiche/3586",
+      "https://data.geopf.fr/geocodage/search/?q=66+avenue+Jacques+Goudineau+33330+Saint-%C3%89milion",
+      "https://recherche-entreprises.api.gouv.fr/search?q=418174199"
+    ]
+  }
+]

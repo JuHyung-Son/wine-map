@@ -6983,6 +6983,7 @@
     "region": "bordeaux",
     "kind": "chateau",
     "village": "Saint-Émilion",
+    "estate": "chateau:ch-chateau-belair",
     "site": "",
     "sources": [
       "https://bordeauxreviews.com/chateau/belair-monange/"
@@ -300397,16 +300398,13 @@
     "kind": "chateau",
     "name": "Château d’Issan",
     "village": "",
+    "estate": "chateau:ch-chateau-d-issan",
     "site": "",
     "sources": [
       "https://www.larvf.com/,chateau-d-issan,10487,400136.asp"
     ],
     "source_type": "secondary",
     "accessed": "2026-12-05",
-    "lonlat": [
-      -0.6581985,
-      45.037849
-    ],
     "wines": [
       {
         "id": "bordeaux-rvf-400136-margaux-rouge",
@@ -300416,9 +300414,7 @@
         "source_url": "https://www.larvf.com/,chateau-d-issan,10487,400136.asp",
         "source_type": "secondary"
       }
-    ],
-    "coord_src": "osm",
-    "coord_evidence": "https://www.openstreetmap.org/way/192683609 · OSM object 'Château d'Issan' (Route du Port d'Issan, 33460 Margaux-Cantenac) carries website=chateau-issan.com, the château's official site."
+    ]
   },
   {
     "id": "bordeaux-rvf-400226",
