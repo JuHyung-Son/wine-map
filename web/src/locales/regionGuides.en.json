@@ -1119,9 +1119,9 @@
       "limitations": "WineGIS shows Champagne communes, district colours and cadastral parcels as reference layers. They are not the official AOC boundary, and a parcel on the map is not proof that it is planted or entitled to the appellation. Producer pins show a registered location, not the source of every grape. Hectare, village and grape figures come from the Comité Champagne's 2025 figures and change each year; the Grand Cru and Premier Cru lists and the ageing minimums come from the appellation rules approved in 2025. Check the official rules for any legal detail."
     },
     "rhone": {
-      "title": "Rhône Wine Map: Northern & Southern Rhône Valley",
+      "title": "Rhône Wine Map: 18 Northern & Southern Crus in 3D",
       "h1": "Rhône wine map: Northern & Southern Rhône Crus",
-      "description": "Rhône wine map in 3D: northern Rhône crus (Côte-Rôtie, Hermitage, Condrieu, Cornas) to the southern Rhône (Châteauneuf-du-Pape, Gigondas). Soils, terrain.",
+      "description": "Interactive 3D Rhône Valley wine map of all 18 crus: the northern Rhône (Côte-Rôtie, Hermitage, Condrieu) and the south (Châteauneuf-du-Pape, Gigondas).",
       "intro": "This Rhône wine map follows the river from the steep granite and schist slopes of the northern Rhône to the pebble-covered terraces and hillside villages of the south. Rhône Valley labels range from the regional Côtes du Rhône to village names and individual crus, so placing a name on the map is a useful first step before comparing styles or producers. This guide explains how the valley divides, what each group of appellations is known for, and how to read the WineGIS map.",
       "sections": [
         {
