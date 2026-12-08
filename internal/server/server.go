@@ -100,6 +100,11 @@ type Server struct {
 	ext       extras
 	content   content
 
+	// Priorat is large, so its JSON, gzip form and ETag are built once at load time.
+	prioratBody []byte
+	prioratGz   []byte
+	prioratETag string
+
 	dataVersion string
 	mounts      []func(*http.ServeMux)
 }
