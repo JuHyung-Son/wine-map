@@ -82,3 +82,45 @@ func TestLegacySharedMapNoIndex(t *testing.T) {
 		t.Fatal(w.Code, w.Header())
 	}
 }
+
+func TestRegionGuideFocusServesMap(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(dir, "en", "regions"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(dir, "en", "producers"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	for path, body := range map[string]string{"index.html": "map shell", "en/regions/barolo.html": "barolo guide", "en/producers/vietti.html": "vietti guide"} {
+		if err := os.WriteFile(filepath.Join(dir, filepath.FromSlash(path)), []byte(body), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	s := &Server{webDir: dir}
+	cases := []struct {
+		url, body, robots string
+	}{
+		{"/en/regions/barolo", "barolo guide", ""},
+		{"/en/regions/barolo?utm_source=instagram", "barolo guide", ""},
+		{"/en/regions/barolo?focus=serralunga-dalba&utm_source=instagram", "map shell", "noindex, nofollow"},
+		{"/en/regions/barolo?focus=", "map shell", "noindex, nofollow"},
+		{"/en/producers/vietti?focus=x", "vietti guide", ""},
+	}
+	for _, c := range cases {
+		w := httptest.NewRecorder()
+		s.handleStatic(w, httptest.NewRequest("GET", c.url, nil))
+		if w.Code != 200 || w.Body.String() != c.body || w.Header().Get("X-Robots-Tag") != c.robots {
+			t.Fatal(c.url, w.Code, w.Body.String(), w.Header())
+		}
+	}
+	w := httptest.NewRecorder()
+	s.handleStatic(w, httptest.NewRequest("GET", "/en/regions/barolo/?focus=brea&utm_source=instagram", nil))
+	if w.Code != 301 || w.Header().Get("Location") != "/en/regions/barolo?focus=brea&utm_source=instagram" {
+		t.Fatal(w.Code, w.Header())
+	}
+	w = httptest.NewRecorder()
+	s.handleStatic(w, httptest.NewRequest("GET", "/en/regions/missing?focus=x", nil))
+	if w.Code != 404 {
+		t.Fatal(w.Code)
+	}
+}

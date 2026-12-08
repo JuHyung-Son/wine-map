@@ -600,6 +600,16 @@ func infoQueryLangRedirect(p string, r *http.Request) string {
 	return target
 }
 
+// isRegionGuidePath reports whether p is a region guide URL (/{ko,en,ja}/regions/{slug}), not a producer guide.
+func isRegionGuidePath(p string) bool {
+	for _, lang := range []string{"/ko", "/en", "/ja"} {
+		if rest, ok := strings.CutPrefix(p, lang); ok && strings.HasPrefix(rest, "/regions/") {
+			return true
+		}
+	}
+	return false
+}
+
 // isStaticGuidePath reports whether p is under a per-language generated page tree:
 // /{ko,en,ja}/regions/…, /{ko,en,ja}/producers/…, or /{ko,ja}/guide, /about, /privacy, /contact and /releases.
 func isStaticGuidePath(p string) bool {
@@ -636,6 +646,7 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// Region guides and info pages are generated HTML, never an SPA fallback for unknown slugs.
+	mapDeepLink := false
 	if isStaticGuidePath(p) {
 		canonical := strings.TrimSuffix(p, ".html")
 		if _, err := os.Stat(filepath.Join(s.webDir, canonical+".html")); err == nil {
@@ -647,7 +658,13 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 				http.Redirect(w, r, target, http.StatusMovedPermanently)
 				return
 			}
-			p = canonical + ".html"
+			// /{lang}/regions/{slug}?focus=… is a deep link into the map; the app reads the region from the path.
+			if isRegionGuidePath(canonical) && r.URL.Query().Has("focus") {
+				mapDeepLink = true
+				w.Header().Set("X-Robots-Tag", "noindex, nofollow")
+			} else {
+				p = canonical + ".html"
+			}
 		}
 	}
 	if r.URL.Query().Has("scene") {
@@ -677,6 +694,9 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 		}
 		p += ".html"
 	case "/":
+		p = "/index.html"
+	}
+	if mapDeepLink {
 		p = "/index.html"
 	}
 	if strings.HasPrefix(p, "/s/") && share.ValidID(strings.TrimPrefix(p, "/s/")) {
