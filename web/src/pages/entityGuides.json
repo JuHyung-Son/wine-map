@@ -13,11 +13,15 @@
         "url": "https://www.bourgogne-wines.com/our-wines-our-terroir/all-bourgogne-wines/gallery_files/site/321/402/19992/20741.pdf"
       },
       {
+        "name": "BIVB · Montrachet and its neighbouring Grands Crus",
+        "url": "https://www.vins-bourgogne.fr/gallery_files/site/321/402/19991/20164.pdf"
+      },
+      {
         "name": "INAO · Vineyard parcel boundaries",
         "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
       }
     ],
-    "reviewed": "2026-10-28"
+    "reviewed": "2026-12-08"
   },
   {
     "slug": "chambertin",
@@ -244,10 +248,15 @@
         "url": "https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/la-bourgogne-une-localisation-privilegiee,2377,9170.html?&args=Y29tcF9pZD0yMjA1JmFjdGlvbj12aWV3RmljaGUmaWQ9NDA3Jnw="
       },
       {
+        "name": "BIVB · Vosne-Romanée Grands Crus",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/gallery_files/site/321/402/79294/79814.pdf"
+      },
+      {
         "name": "INAO · Vineyard parcel boundaries",
         "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
       }
-    ]
+    ],
+    "reviewed": "2026-12-08"
   },
   {
     "slug": "chambolle-musigny",

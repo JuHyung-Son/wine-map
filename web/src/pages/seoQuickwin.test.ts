@@ -9,8 +9,8 @@ const h1 = (path: string) => unescape(pageHTML(shell, path).match(/<h1>(.*?)<\/h
 
 describe("guide headings", () => {
   const cases: [string, string][] = [
-    ["rhone", "rhône valley wine map"],
-    ["barolo", "barolo wine region map"],
+    ["rhone", "rhône wine map"],
+    ["barolo", "barolo wine map"],
     ["burgundy", "burgundy wine map"],
   ];
   for (const [slug, phrase] of cases) it(`${slug}: h1 targets "${phrase}" and differs from the title tag`, () => {
