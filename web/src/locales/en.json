@@ -1795,6 +1795,7 @@
   "산지 정보": "Region information",
   "공식 지리 단위": "Official geographic units",
   "규정에 기재된 지명입니다. 개별 구역 경계는 아직 없으며 품질 등급을 뜻하지 않습니다.": "Names listed in the specification. Individual boundaries are not yet available; these are not quality ranks.",
+  "규정(pliego)에 생산지로 기재된 지명입니다. 지도에는 각 지명이 속한 municipio의 행정 경계를 그렸으며(El Ternero 엔클레이브 제외), 포도밭·소유 경계나 품질 등급을 뜻하지 않습니다.": "Place names listed as production areas in the specification (pliego). The map draws the administrative boundary of the municipio each name belongs to (except the El Ternero enclave); these are not vineyard or ownership boundaries and not quality ranks.",
   "지명 검색": "Search place names",
   "와인 숙성 구분": "Wine aging categories",
   "밭 등급이 아닌 와인의 최소 숙성 기간입니다.": "Minimum wine aging periods, not vineyard ranks.",
@@ -2140,5 +2141,15 @@
   "마을 단위 그랑·프르미에 크뤼": "Village-level Grand Cru and Premier Cru",
   "이 명칭은 승인 규정이 적시한 역사적 마을 영역에 해당합니다. 합병된 현행 코뮌 전체에 붙인 등급이 아닙니다.": "This designation applies to the historic village area named in the official specification, not to the whole of a merged commune.",
   "승인 규정이 적시한 역사적 마을 영역입니다. 선택한 필지나 와인의 자격을 자동으로 판정하지 않습니다.": "These are historic village areas named in the official specification. They do not automatically qualify a selected parcel or wine.",
-  "크뤼 명칭 범례": "Cru designation legend"
+  "크뤼 명칭 범례": "Cru designation legend",
+  "리오하": "Rioja",
+  "리오하 와인 지도": "Rioja wine map",
+  "DOCa·지역 경계": "DOCa and zone boundaries",
+  "DOCa Rioja · 3개 지역": "DOCa Rioja · 3 zones",
+  "DOCa Rioja 외곽 · MAPA": "DOCa Rioja outline · MAPA",
+  "외곽은 농림부(MAPA) 2014년 공식 지도이며 Miranda de Ebro 전체를 포함합니다(규정은 El Ternero 엔클레이브만 포함). 3개 지역은 규정에 나열된 municipio 경계를 합친 것으로, 색은 품질 등급이 아닙니다. Viñedo Singular 경계는 아직 표시하지 않습니다.": "The outline is the Spanish Ministry of Agriculture (MAPA) 2014 map and takes in all of Miranda de Ebro (the rules include only its El Ternero enclave). The three zones join the municipalities the rules list for each zone; colours are not a quality ranking. Viñedo Singular boundaries are not shown yet.",
+  "규정(pliego)에 생산지로 기재된 시·읍(municipio)의 행정 경계입니다. 이 이름은 'Vino de [municipio]' 표기에 쓰일 수 있습니다. 포도밭·소유 경계가 아닙니다.": "Administrative boundary of a municipality listed in the rules (pliego) as part of the production area. Its name can be used as 'Vino de [municipio]'. It is not a vineyard or ownership boundary.",
+  "Municipio 행정 경계": "Municipio administrative boundaries",
+  "규정 기재 municipio": "Municipio listed in the rules",
+  "행정 경계이며 포도밭·소유 경계가 아닙니다.": "Administrative boundaries, not vineyard or ownership boundaries."
 }
