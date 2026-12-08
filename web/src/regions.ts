@@ -1,4 +1,5 @@
 import riberaInfo from "./data/ribera.json";
+import riojaInfo from "./data/rioja.json";
 import {PRIORAT_COLORS,PRIORAT_VILLAGES,type PrioratIndex} from "./priorat";
 import { districts } from "./champagneGuide";
 import { RHONE_CATEGORIES } from "./rhone";
@@ -39,7 +40,7 @@ const franceElevation = (id: string, bounds: BBox): NonNullable<RegionConfig["el
 });
 const FRANCE_TERRAIN: ReadonlySet<string> = new Set(["beaujolais", "alsace", "jura", "savoie", "languedoc", "roussillon", "provence", "loire", "sud-ouest", "corse"]);
 export type FranceRegionId = typeof FRANCE_REGION_SPECS[number][0];
-export type RegionId = "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
+export type RegionId = "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
 
 /** A map overlay that needs region-specific data. */
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro" | "crus";
@@ -88,6 +89,8 @@ export interface RegionConfig {
   boundary?: {url:string; color:string; attribution:string; approx?:boolean;maxzoom?:number};
   municipalBoundary?: {url:string; attribution:string; sourceUrl:string; note?:string; legend?:LegendRow};
   originInfo?: typeof riberaInfo;
+  /** Note under the listed place names; defaults to saying their own boundaries are not mapped. */
+  originUnitsNote?: string;
   originClassification?: OriginDefinition;
   /** On-screen base tiles only; independent of the active navigation region. */
   planBackground?: { id: string; tiles: string; bounds: BBox; attribution: string; maxzoom: number };
@@ -229,6 +232,16 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     elevation:{tiles:"/ign/maps/ribera-terrain/{z}/{x}/{y}",bounds:[-4.6,41.3,-2.9,42],encoding:"terrarium",maxzoom:15,tileSize:256,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
+  rioja: {
+    municipalBoundary:{sourceUrl:"https://api-features.ign.es/collections/administrativeunit",url:"/data/rioja-municipalities.geojson",attribution:'<a href="https://www.ign.es/">© IGN España · CC BY 4.0</a>',note:"규정(pliego)에 생산지로 기재된 시·읍(municipio)의 행정 경계입니다. 이 이름은 'Vino de [municipio]' 표기에 쓰일 수 있습니다. 포도밭·소유 경계가 아닙니다.",legend:{name:"행정 경계",title:"Municipio 행정 경계",items:[["#d6baff","규정 기재 municipio"]],note:"행정 경계이며 포도밭·소유 경계가 아닙니다."}},
+    originInfo:riojaInfo, originUnitsNote:"규정(pliego)에 생산지로 기재된 지명입니다. 지도에는 각 지명이 속한 municipio의 행정 경계를 그렸으며(El Ternero 엔클레이브 제외), 포도밭·소유 경계나 품질 등급을 뜻하지 않습니다.", id:"rioja", name:"리오하", box:[-3.1,41.95,-1.7,42.72],
+    boundary:{url:"/data/rioja-boundary.geojson",color:"#e8d6b0",attribution:'<a href="https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos">© Ministerio de Agricultura, Pesca y Alimentación · CC BY 4.0</a> · <a href="https://www.ign.es/">IGN España · CC BY 4.0</a>'},
+    areaLabel:"DOCa·지역 경계",areaLegend:{name:"DOCa·지역 경계",title:"DOCa Rioja · 3개 지역",items:[["#e8d6b0","DOCa Rioja 외곽 · MAPA"],["#d9825b","Rioja Alta"],["#78a9d1","Rioja Alavesa"],["#e6a23c","Rioja Oriental"]],note:"외곽은 농림부(MAPA) 2014년 공식 지도이며 Miranda de Ebro 전체를 포함합니다(규정은 El Ternero 엔클레이브만 포함). 3개 지역은 규정에 나열된 municipio 경계를 합친 것으로, 색은 품질 등급이 아닙니다. Viñedo Singular 경계는 아직 표시하지 않습니다."},
+    legendLayers:["rioja-boundary-fill","rioja-boundary-outline"],
+    overlays:[],chips:[],appellationKind:"none",features:[],
+    elevation:{tiles:"/ign/maps/rioja-terrain/{z}/{x}/{y}",bounds:[-3.3,41.8,-1.5,42.9],encoding:"terrarium",maxzoom:15,tileSize:256,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
+    terrain:{view3d:true,dem:true,analysis:false,profile:false},
+  },
   priorat: {
     id:"priorat", name:"프리오랏", box:[0.70,41.13,0.93,41.29],
     areaLabel:"원산지 5단계", appellationLabel:"원산지 5단계",
@@ -347,7 +360,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   },
 };
 
-export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna];
+export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna];
 
 export const AVA_REGIONS = REGION_LIST.filter(r => r.appellationKind === "ava");
 
