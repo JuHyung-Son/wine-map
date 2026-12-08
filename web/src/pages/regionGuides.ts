@@ -187,6 +187,14 @@ export const REGION_GUIDES = [
     {name:"ITACyL · Agroclimatic atlas (DO boundary 2020)", url:"https://atlas.itacyl.es/descarga"},
     {name:"ITACyL · Municipal reference boundaries", url:"https://servicios.itacyl.es/arcgis/rest/services/MCSNCyL/MapServer/1"},
   ]},
+  {slug:'rioja', reviewed:'2026-12-08', label:'리오하 와인 지도', region:'rioja', sources:[
+    {name:"Consejo Regulador DOCa Rioja · Pliego de condiciones (AM13, 2025)", url:"https://riojawine.com/wp-content/uploads/2025/11/pliego-de-condiciones-am13.pdf"},
+    {name:"Consejo Regulador DOCa Rioja · Rioja Oriental", url:"https://riojawine.com/en-us/production-areas/rioja-oriental/"},
+    {name:"MAPA · Zonas de Calidad Diferenciada: Vinos (CC BY 4.0)", url:"https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos"},
+    {name:"IGN España · Administrative units (CC BY 4.0)", url:"https://api-features.ign.es/collections/administrativeunit"},
+    {name:"BOE · Orden APA/994/2026, Viñedos Singulares", url:"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19834"},
+    {name:"MAPA · Three new Viñedos Singulares, 167 in total (24 Sep 2026)", url:"https://www.mapa.gob.es/dam/mapa/contenido/prensa/notas-de-prensa/documentos/documentos-2026/26-09-24-vi-edos-singulares-2026.pdf"},
+  ]},
 ] as const;
 /** `hold` marks a generated page that fails the minimum quality bar (web/guideQuality.ts, #12): it is noindex and left out of the sitemap, hreflang and internal link lists. */
 export type RegionGuide = {slug:string; label:string; region:string; sources:readonly {name:string;url:string}[]; reviewed?:string; item?:{kind:string;id:string}; hold?:string};

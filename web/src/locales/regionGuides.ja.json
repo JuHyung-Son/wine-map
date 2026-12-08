@@ -1760,6 +1760,30 @@
         }
       ],
       "limitations": "DOの輪郭は2020年のITACyL参考境界です。行政線は行政上の参考で、DOの下位区分ではありません。座標が輪郭の外にある生産者のマーカーは保留しており、誤りと判断したわけではありません。名前のある畑と所有関係は一部しか確認できていません。"
+    },
+    "rioja": {
+      "title": "リオハワイン地図：リオハ・アルタ、アラベサ、オリエンタル",
+      "description": "リオハのワイン地図。DOCa Rioja の公式境界、Rioja Alta・Rioja Alavesa・Rioja Oriental の3地区、規定に記載された市町村、Crianza〜Gran Reserva の熟成規定を3D地形で確認できます。",
+      "intro": "リオハ（Rioja）はスペイン北部、エブロ川上流の両岸に広がるDOCa（Denominación de Origen Calificada）です。生産地域はラ・リオハ州、バスク地方のアラバ県、ナバラ州にまたがり、ブルゴス県の小さな飛び地も含みます。この地図では公式のDOCa境界、3つの地区、規定に記載された市町村（municipio）を3D地形の上に表示します。",
+      "sections": [
+        {
+          "title": "3つの地区",
+          "text": "規定（pliego de condiciones）は生産地域を市町村の一覧で定め、Rioja Alta、Rioja Alavesa、Rioja Oriental に分けています。Rioja Alta はログローニョ以西のラ・リオハと Miranda de Ebro の El Ternero 飛び地、Rioja Alavesa はエブロ川北岸のアラバ県（Laguardia、Labastida、Elciego など）、Rioja Oriental はカラオラやアルファロなどラ・リオハ東部とナバラ州の8市町村です。規定では Alavesa と Alta は大西洋性気候、Oriental は地中海の影響を受けた乾燥した温暖な気候とされています。地図の色は地理的な区分で、品質の格付けではありません。"
+        },
+        {
+          "title": "ラベルの地区名・村名",
+          "text": "地区名は、その地区のブドウを使い、その地区で醸造・熟成・瓶詰めしたワインにだけ表示できます。「Vino de」に続けて市町村名を記す村名ワインには、裏ラベルに「Vino de Pueblo」と表示されます。長期の独占契約があれば隣接する市町村のブドウを最大15%まで使えます。地図ではズーム11から市町村の行政界が表示され、クリックするとその中で規定に記載された地名を確認できます。"
+        },
+        {
+          "title": "Viñedo Singular",
+          "text": "Viñedo Singular は市町村より小さい名前の付いた単一畑で、農業省令で認定されます。樹齢35年以上、黒ブドウの収量は1ヘクタールあたり5,000kg以下、手摘みが条件です。2019年以降167か所が認定され（2026年9月時点、ラ・リオハ91、アラバ73、ナバラ3）、境界はSIGPACの区画番号で定められています。WineGISではまだ境界を描いていません。"
+        },
+        {
+          "title": "Crianza・Reserva・Gran Reserva",
+          "text": "Crianza、Reserva、Gran Reserva は畑の格付けではなく熟成期間の区分です。赤の Crianza は最低2年（樽1年以上）、Reserva は36か月（樽12か月・瓶6か月以上）、Gran Reserva は60か月（樽24か月・瓶24か月以上）です。白・ロゼは18・24・48か月で、樽熟成はそれぞれ6か月以上です。"
+        }
+      ],
+      "limitations": "外周線は農業省（MAPA）による2014年のDOCa Rioja地図で、市町村界に沿っているため、規定上は El Ternero だけが含まれる Miranda de Ebro の全域が入っています。3地区は規定の市町村をIGNの境界で合わせた派生境界で、Miranda de Ebro と Santa Engracia del Jubera（北部のみ対象）は地区の色から外しています。行政界は畑や所有の境界ではありません。Viñedo Singular、1991年以前に登録された Lodosa の畑、生産者の位置はまだ表示していません。"
     }
   }
 }
