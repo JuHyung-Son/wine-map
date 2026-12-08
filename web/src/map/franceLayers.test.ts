@@ -1,7 +1,8 @@
 import { afterEach, expect, it } from "vitest";
 import { validateStyleMin } from "@maplibre/maplibre-gl-style-spec";
 import { setLocale } from "../locale";
-import { FRANCE_OUTLINE_ZOOM, FRANCE_OVERVIEW_END, franceStyle } from "./franceLayers";
+import { FRANCE_CRU_LABEL_ZOOM, FRANCE_OUTLINE_ZOOM, FRANCE_OVERVIEW_END, franceStyle } from "./franceLayers";
+import { BEAUJOLAIS_CRUS } from "../regions";
 import { emptyIGNTile, expandedIGNBounds } from "./retry";
 import { visibleLegendRows } from "./legend";
 
@@ -44,6 +45,23 @@ it("only lists visible French regions and only names the Grand Cru legend at its
   expect(overview[0].items).toEqual([["#e6b966", "알자스"]]);
   const detail = visibleLegendRows({ ...visible, franceDetail: true, franceGrandCru: true }, "plan", {});
   expect(detail[0].items).toEqual([["#887852", "알자스"], ["#f3cd7a", "그랑 크뤼 AOC"]]);
+});
+
+it("colours and names the ten Beaujolais crus from the region view on, and lists them only when visible", () => {
+  expect(BEAUJOLAIS_CRUS.items).toHaveLength(10);
+  const style = franceStyle(true, true, [], "satellite");
+  const fill = style.layers.find(l => l.id === "france-fill")!;
+  const overview = JSON.stringify((fill.paint as Record<string, unknown>)["fill-color"]);
+  expect(overview).toContain(BEAUJOLAIS_CRUS.color);
+  expect(overview.indexOf(BEAUJOLAIS_CRUS.color)).toBeLessThan(overview.indexOf(String(FRANCE_OVERVIEW_END)));
+  const label = style.layers.find(l => l.id === "france-cru-overview-label")!;
+  expect([label.minzoom, label.maxzoom]).toEqual([FRANCE_CRU_LABEL_ZOOM, FRANCE_OVERVIEW_END]);
+  const source = style.sources["france-cru-overview"];
+  if (source.type !== "geojson" || typeof source.data === "string" || source.data?.type !== "FeatureCollection") throw new Error("not a cru source");
+  expect(source.data.features.map(f => f.properties?.name)).toEqual(BEAUJOLAIS_CRUS.items.map(c => c.name));
+  const visible = { layers: ["france-fill"], avaRegions: [], franceRegions: ["beaujolais"] };
+  expect(visibleLegendRows(visible, "plan", {})[0].items).toEqual([["#e89589", "보졸레"]]);
+  expect(visibleLegendRows({ ...visible, franceCru: true }, "plan", {})[0].items).toEqual([["#e89589", "보졸레"], [BEAUJOLAIS_CRUS.color, "크뤼 AOC"]]);
 });
 
 it("does not issue IGN requests from gaps in the expanded style bounds", () => {
