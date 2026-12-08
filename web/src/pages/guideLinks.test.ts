@@ -59,7 +59,7 @@ describe("guide section links", () => {
 
 /** Guides expanded for search (Chablis, Champagne, Napa Valley, Bordeaux, Burgundy): English links must resolve and every section must read as its own topic. */
 describe("expanded English guides", () => {
-  const EXPANDED = ["chablis", "champagne", "napa-valley", "bordeaux", "burgundy"] as const;
+  const EXPANDED = ["chablis", "champagne", "napa-valley", "bordeaux", "burgundy", "alsace", "beaujolais"] as const;
   const known = new Set(producers.map(p => p.id));
   for (const slug of EXPANDED) {
     it(`${slug}: links point to listed guides and known producers, with no self-link`, () => {
@@ -84,6 +84,15 @@ describe("expanded English guides", () => {
     expect(pageHTML(shell, "/en/regions/chablis")).toContain('href="/?lang=en&amp;region=burgundy&amp;kind=climat&amp;id=chablis-grand-cru-les-clos"');
     expect(pageHTML(shell, "/en/regions/champagne")).toContain('href="/?lang=en&amp;region=champagne&amp;kind=producer&amp;id=bollinger"');
     expect(pageHTML(shell, "/en/regions/napa-valley")).toContain('href="/?lang=en&amp;region=napa&amp;kind=ava&amp;id=ava-9-134"');
+  });
+  it("lists all 51 Alsace Grands Crus and the ten Beaujolais crus as map links in every language", () => {
+    for (const lang of ["en", "ko", "ja"] as const) {
+      const links = (slug: string) => guideCatalogs[lang].regions[slug].sections.flatMap(s => s.links ?? []).filter(l => l.kind === "fr");
+      expect(links("alsace").filter(l => l.id.startsWith("alsace-grand-cru-"))).toHaveLength(51);
+      expect(links("beaujolais").map(l => l.name)).toEqual(["Saint-Amour", "Juliénas", "Chénas", "Moulin-à-Vent", "Fleurie", "Chiroubles", "Morgon", "Régnié", "Côte de Brouilly", "Brouilly"]);
+    }
+    expect(pageHTML(shell, "/en/regions/alsace")).toContain('href="/?lang=en&amp;region=alsace&amp;kind=fr&amp;id=alsace-grand-cru-schlossberg"');
+    expect(pageHTML(shell, "/en/regions/beaujolais")).toContain('href="/?lang=en&amp;region=beaujolais&amp;kind=fr&amp;id=beaujolais-moulin-a-vent"');
   });
 });
 
