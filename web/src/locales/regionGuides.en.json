@@ -964,6 +964,7 @@
     },
     "champagne": {
       "title": "Champagne Wine Map: Districts & Grand Cru Villages",
+      "h1": "Champagne Wine Map: Grand Cru and Premier Cru Villages",
       "description": "Champagne wine map: Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar, 17 Grand Cru and 42 Premier Cru villages, grapes and styles.",
       "intro": "Champagne is both a wine and a place: a vineyard of about 34,200 hectares and 319 villages, called crus, some 90 miles east of Paris, where the appellation law allows sparkling wine to carry the name. This Champagne wine map shows how that vineyard divides into districts, which villages may print Grand Cru or Premier Cru on a label, and how grapes, soil and cellar rules shape the glass. Use the guide to place a village, a district or a house on the map before you compare bottles.",
       "sections": [
@@ -993,6 +994,10 @@
           "text": "The Comité Champagne names four main sub-regions. The Montagne de Reims is a broad, wooded headland around Reims, flanked by the Vesle to the north and the Marne to the south. It runs nearly 20 miles from east to west and is 3 to 6 miles wide, and Pinot Noir is the most common grape. The Vallée de la Marne follows steep hillsides on either side of the river; Pinot Noir dominates near Épernay in the east, while Meunier takes over farther west. The Côte des Blancs, named after Chardonnay, is a 6 to 9 mile stretch of slopes and hilltops with chalk cliffs, set at right angles to the Marne valley. The Côte des Bar lies south-east of Troyes, among small green valleys, and Pinot Noir makes up 83 percent of its vines."
         },
         {
+          "title": "District colours and cru colours on the Champagne wine map",
+          "text": "The Comité Champagne names four main sub-regions: the Montagne de Reims, the Vallée de la Marne, the Côte des Blancs and the Côte des Bar. WineGIS colours commune outlines for those four, and for three further areas used as reading aids: the Côte de Sézanne, Montgueux and the Coteaux Vitryats. Those district colours are a different layer from the cru designations. A district colour says where a commune sits and what it tends to grow: Pinot Noir is the most common grape on the Montagne de Reims and in the Côte des Bar, Meunier takes over in the western Marne valley, and Chardonnay marks the Côte des Blancs. A cru colour says whether the specification lists that historic village as Grand Cru or Premier Cru. A village can carry both readings. Avize, for example, is a Grand Cru village in the Côte des Blancs. District colours are not legal AOC limits: a commune belongs to the Champagne appellation or it does not. Use the district colours to choose a part of the vineyard, then switch on “Cru designations” to see which villages in that part are on the Grand Cru or Premier Cru list."
+        },
+        {
           "title": "Côte de Sézanne, Montgueux and the Vitryat",
           "text": "The Comité Champagne counts four main sub-regions, but WineGIS colours its commune outlines with three further areas that appear in the sources it follows: the Côte de Sézanne, where Chardonnay is widely grown and which the Comité discusses alongside the Côte des Blancs; Montgueux, a chalk hill above the plain near Troyes; and the Coteaux Vitryats around Vitry, which appears on an official Champagne wine trail. Treat the district colours as a reading aid rather than a legal division. A commune belongs to the Champagne appellation or it does not; districts are the names growers and writers use to describe where it sits and what it tends to grow."
         },
@@ -1003,6 +1008,25 @@
         {
           "title": "Grand Cru and Premier Cru villages",
           "text": "In Champagne a cru is a village, and the labels Grand Cru and Premier Cru belong to villages, not to individual vineyards. The appellation rules, approved in 2025, allow Grand Cru on wines from 17 communes of the Marne: Ambonnay, Avize, Aÿ, Beaumont-sur-Vesle, Bouzy, Chouilly, Cramant, Louvois, Mailly-Champagne, Le Mesnil-sur-Oger, Oger, Oiry, Puisieulx, Sillery, Tours-sur-Marne, Verzenay and Verzy. Another 42 communes may print Premier Cru, among them Hautvillers, Mareuil-sur-Aÿ, Pierry, Rilly-la-Montagne, Vertus and Villers-Marmery. The old échelle des crus, a percentage scale that once set grape prices village by village, no longer applies; today the two labels are fixed lists with no percentages. A village name on a label also means every grape came from that village, so zoom to the commune before you read anything into the name."
+        },
+        {
+          "title": "The cru designations layer: 17 Grand Cru and 42 Premier Cru villages",
+          "text": "In Champagne a cru is a village. The Champagne wine map has a layer called “Cru designations”, with the hint “Village-level Grand Cru and Premier Cru”. It colours the historic villages named in the AOC Champagne specification approved on 31 July 2025: 17 Grand Cru and 42 Premier Cru, all in the Marne. Grand Cru is a dark wine red and Premier Cru is ochre, and the legend is labelled “Cru designation legend”. The note under that legend says these are historic village areas named in the official specification, and that they do not automatically qualify a selected parcel or wine. The 17 Grand Cru villages are Ambonnay, Avize, Aÿ, Beaumont-sur-Vesle, Bouzy, Chouilly, Cramant, Louvois, Mailly-Champagne, Le Mesnil-sur-Oger, Oger, Oiry, Puisieulx, Sillery, Tours-sur-Marne, Verzenay and Verzy. The 42 Premier Cru villages are a closed list as well, including Hautvillers, Mareuil-sur-Aÿ, Pierry, Rilly-la-Montagne, Vertus and Villers-Marmery. Open a coloured village to read its designation. The colour is a village mention from the specification, not a grade of the cadastral parcels inside it."
+        },
+        {
+          "title": "The échelle des crus behind Grand Cru and Premier Cru",
+          "text": "The labels Grand Cru and Premier Cru come from an older price scale, the échelle des crus. Each cru, meaning a village, was given a percentage of a reference grape price: a village at 100 percent was paid the full price, and a village lower on the scale was paid that percentage. A decree of 1 July 1952 reserved the words Grand Cru for villages rated 100 percent, and Premier Cru for villages rated from 90 to 100 percent. The percentage scale no longer sets grape prices. The specification in force, approved in 2025, does not use percentages. It uses two closed lists, 17 Grand Cru villages and 42 Premier Cru villages. The map follows those lists. It does not print a percentage on any village, and a Grand Cru colour does not mean a higher price for grapes today. Read the colour as a label right: wines from that historic village may carry the words Grand Cru or Premier Cru, subject to the rest of the appellation rules."
+        },
+        {
+          "title": "Merged communes: historic village boundaries, not the whole new commune",
+          "text": "Some villages named in the specification were later merged into a larger commune. Aÿ-Champagne includes the historic Grand Cru village of Aÿ and the Premier Cru villages of Bisseuil and Mareuil-sur-Aÿ. Blancs-Coteaux includes the Grand Cru village of Oger and the Premier Cru villages of Vertus and Voipreux. Val de Livre includes the Grand Cru village of Louvois and the Premier Cru village of Tauxières. Val-des-Marais includes Coligny, a Premier Cru village. The cru designations layer draws the historic village named in the specification. Where that village is now a commune déléguée, the outline is the déléguée boundary from IGN ADMIN EXPRESS, not the outline of the merged commune. Coligny is drawn as the part of Val-des-Marais that remains after its associated communes are set aside. The merged commune itself is left without a single cru colour, because its parts do not share one designation. If you open a historic village inside a merged commune, the panel says the designation applies to that historic village area, not to the whole of the merged commune. The outlines come from IGN ADMIN EXPRESS under Licence Ouverte 2.0, matched to the INSEE history of commune mergers. They are reference boundaries for the village mention, not a parcel survey and not proof that a bottle is entitled to the cru.",
+          "links": [
+            {
+              "name": "Aÿ",
+              "kind": "champagne-cru",
+              "id": "51030-ay"
+            }
+          ]
         },
         {
           "title": "Pinot Noir, Chardonnay and Meunier",
