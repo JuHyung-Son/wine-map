@@ -156,9 +156,13 @@
       {
         "name": "INAO · Vineyard parcel boundaries",
         "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "INAO · Delimitation plans portal",
+        "url": "https://www.inao.gouv.fr/portail-plans-delimitation"
       }
     ],
-    "reviewed": "2026-12-06"
+    "reviewed": "2026-12-08"
   },
   {
     "slug": "puligny-montrachet",
