@@ -3,37 +3,10 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { BRAND } from "../brand";
 import { track } from "../analytics";
 
-/** localStorage flag: the tour was finished or skipped once. */
-export const GUIDE_KEY = "winegis.guide.v1";
+import { markGuideSeen } from "./coachState";
 
-export const guideSeen = () => {
-  try {
-    return localStorage.getItem(GUIDE_KEY) === "done";
-  } catch {
-    return true; // storage blocked: never nag
-  }
-};
-
-/** The first-visit tour mounts only once the map has actually loaded. A WebGL
- *  fallback, or a map that never loads, holds it back without calling markSeen,
- *  so it can still appear later in a browser that supports WebGL2. */
-export function showCoach(opts: {
-  requested: boolean;
-  catalogReady: boolean;
-  hasSelection: boolean;
-  webglFallback: boolean;
-  mapLoaded: boolean;
-}): boolean {
-  return opts.requested && opts.catalogReady && !opts.hasSelection && !opts.webglFallback && opts.mapLoaded;
-}
-
-const markSeen = () => {
-  try {
-    localStorage.setItem(GUIDE_KEY, "done");
-  } catch {
-    /* storage blocked */
-  }
-};
+// Kept here so the tour and its guards are importable from one place.
+export { GUIDE_KEY, guideSeen, showCoach } from "./coachState";
 
 interface Step {
   id: string;
@@ -135,7 +108,7 @@ export function Coach({ onClose }: Props) {
 
   const finish = useCallback(() => {
     track("guide_close", { guide_step: step.id, result: last ? "completed" : "dismissed", step: i + 1, steps: STEPS.length });
-    markSeen();
+    markGuideSeen();
     onClose();
   }, [onClose, i, step.id, last]);
 
@@ -144,7 +117,9 @@ export function Coach({ onClose }: Props) {
     const measure = () => {
       const el = step.target ? document.querySelector(step.target) : null;
       const r = el?.getBoundingClientRect();
-      setRect(r && r.width > 0 ? { x: r.left - PAD, y: r.top - PAD, w: r.width + PAD * 2, h: r.height + PAD * 2 } : null);
+      const next = r && r.width > 0 ? { x: r.left - PAD, y: r.top - PAD, w: r.width + PAD * 2, h: r.height + PAD * 2 } : null;
+      // The poll below runs while the map renders: keep the same state object when nothing moved, so it costs no re-render.
+      setRect((prev) => (prev === next || (prev && next && prev.x === next.x && prev.y === next.y && prev.w === next.w && prev.h === next.h) ? prev : next));
     };
     measure();
     window.addEventListener("resize", measure);

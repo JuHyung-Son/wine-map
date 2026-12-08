@@ -28,7 +28,7 @@ export function Drawer({ open, onClose, built, children }: Props) {
       <div ref={ref} className={`drawer${open ? " open" : ""}`} role="dialog" aria-modal="true" aria-label={translate("지역 탐색")} aria-hidden={!open} tabIndex={-1} inert={!open}>
         <header className="drawer-head">
           <span className="brand">
-            <img className="mark" src="/brand/winegis-mark.png" width="32" height="32" alt="" aria-hidden="true" />
+            <img className="mark" src="/brand/winegis-mark.svg" width="32" height="32" alt="" aria-hidden="true" />
             {text(BRAND.name)}
           </span>
           <button className="icon-btn" onClick={onClose} aria-label={translate("탐색 닫기")}>

@@ -1,6 +1,10 @@
 package server
 
 import (
+	"bytes"
+	"compress/gzip"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"math"
@@ -131,17 +135,44 @@ func (s *Server) loadPriorat(dir string) error {
 	if err := d.loadClassification(dir); err != nil {
 		return err
 	}
+	body, err := json.Marshal(&d)
+	if err != nil {
+		return err
+	}
+	var gz bytes.Buffer
+	zw, _ := gzip.NewWriterLevel(&gz, gzip.BestCompression)
+	_, _ = zw.Write(body)
+	if err := zw.Close(); err != nil {
+		return err
+	}
+	sum := sha256.Sum256(body)
 	s.priorat = &d
+	s.prioratBody, s.prioratGz, s.prioratETag = body, gz.Bytes(), `"`+hex.EncodeToString(sum[:8])+`"`
 	return nil
 }
+
+// handlePriorat serves the whole Priorat dataset. It is built once at load time,
+// so the content hash changes only when a new data version is deployed; clients
+// revalidate with the ETag after the 5-minute freshness window, like the other APIs.
 func (s *Server) handlePriorat(w http.ResponseWriter, r *http.Request) {
 	if s.priorat == nil {
 		http.NotFound(w, r)
 		return
 	}
-	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("Cache-Control", "no-store")
-	_ = json.NewEncoder(w).Encode(s.priorat)
+	w.Header().Set("ETag", s.prioratETag)
+	w.Header().Set("Cache-Control", "public, max-age=300")
+	w.Header().Set("Vary", "Accept-Encoding")
+	if strings.Contains(r.Header.Get("If-None-Match"), s.prioratETag) {
+		w.WriteHeader(http.StatusNotModified)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	if strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+		w.Header().Set("Content-Encoding", "gzip")
+		_, _ = w.Write(s.prioratGz)
+		return
+	}
+	_, _ = w.Write(s.prioratBody)
 }
 func (s *Server) searchPriorat(nq, fq string) []Result {
 	out := []Result{}

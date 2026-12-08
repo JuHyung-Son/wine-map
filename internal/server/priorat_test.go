@@ -1,8 +1,11 @@
 package server
 
 import (
+	"bytes"
+	"compress/gzip"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
@@ -174,5 +177,43 @@ func TestPrioratClassification(t *testing.T) {
 		if w.Code != want {
 			t.Fatal(name, w.Code)
 		}
+	}
+}
+
+func TestPrioratServedCompressedAndRevalidated(t *testing.T) {
+	s := &Server{}
+	if err := s.loadPriorat(prioratFixture(t, false)); err != nil {
+		t.Fatal(err)
+	}
+	get := func(hdr map[string]string) *httptest.ResponseRecorder {
+		r := httptest.NewRequest("GET", "/api/priorat", nil)
+		for k, v := range hdr {
+			r.Header.Set(k, v)
+		}
+		w := httptest.NewRecorder()
+		s.handlePriorat(w, r)
+		return w
+	}
+	plain := get(nil)
+	if plain.Code != 200 || plain.Header().Get("Content-Encoding") != "" || plain.Header().Get("Cache-Control") != "public, max-age=300" || plain.Header().Get("ETag") == "" {
+		t.Fatal(plain.Code, plain.Header())
+	}
+	zipped := get(map[string]string{"Accept-Encoding": "gzip"})
+	if zipped.Header().Get("Content-Encoding") != "gzip" || zipped.Header().Get("Vary") != "Accept-Encoding" || zipped.Header().Get("ETag") != plain.Header().Get("ETag") {
+		t.Fatal(zipped.Header())
+	}
+	zr, err := gzip.NewReader(zipped.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := io.ReadAll(zr)
+	if err != nil || !bytes.Equal(raw, plain.Body.Bytes()) {
+		t.Fatal("gzip body differs from plain body", err)
+	}
+	if got := get(map[string]string{"If-None-Match": plain.Header().Get("ETag")}); got.Code != 304 || got.Body.Len() != 0 {
+		t.Fatal(got.Code)
+	}
+	if got := get(map[string]string{"If-None-Match": `"stale"`}); got.Code != 200 {
+		t.Fatal(got.Code)
 	}
 }
