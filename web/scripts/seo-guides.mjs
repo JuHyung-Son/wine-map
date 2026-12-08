@@ -12,7 +12,7 @@ const guides=[...entryGuides.map(([slug,region])=>[slug,region]),
  ['bordeaux','bordeaux'],['champagne','champagne'],['rhone','rhone'],['sonoma','sonoma'],['willamette-valley','willamette'],
  ['alsace','alsace'],['beaujolais','beaujolais'],['loire-valley','loire'],['jura','jura'],['roussillon','roussillon'],
  ['provence','provence'],['savoie','savoie'],['corsica','corse'],['barbaresco','barbaresco'],['chianti-classico','chianti-classico'],
- ['etna','etna'],['priorat','priorat'],['ribera-del-duero','ribera'],
+ ['etna','etna'],['priorat','priorat'],['ribera-del-duero','ribera'],['rioja','rioja'],
  ['languedoc','languedoc'],['southwest-france','sud-ouest']];
 const held=[];
 try{

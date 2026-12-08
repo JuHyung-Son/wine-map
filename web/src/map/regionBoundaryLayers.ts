@@ -22,9 +22,9 @@ export function regionBoundaries(regions: RegionConfig[], enabled: boolean) {
     sources[id] = {type:'geojson',data:region.boundary.url,attribution:region.boundary.attribution};
     const layout = {visibility:enabled?'visible' as const:'none' as const};
     layers.push(
-      {id:`${id}-fill`,type:'fill',source:id,maxzoom:region.boundary.maxzoom,layout,paint:{'fill-color':region.boundary.color,'fill-opacity':region.originClassification?0.035:0.26}},
+      {id:`${id}-fill`,type:'fill',source:id,maxzoom:region.boundary.maxzoom,layout,paint:{'fill-color':['coalesce',['get','color'],region.boundary.color],'fill-opacity':['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26]}},
       {id:`${id}-outline`,type:'line',source:id,maxzoom:region.boundary.maxzoom,layout,paint:{'line-dasharray':region.boundary.approx?[3,2]:[1,0],'line-color':region.boundary.color,'line-width':['interpolate',['linear'],['zoom'],7,1.5,11,region.originClassification?3.5:2.5,15,3]}},
-      {id:`${id}-label`,type:'symbol',source:id,maxzoom:Math.min(11,region.boundary.maxzoom??11),layout:{...layout,'text-field':['get','D_DO'],'text-font':['Source Sans Pro Semibold'],'text-size':16},paint:{'text-color':'#fff1d2','text-halo-color':'#352821','text-halo-width':2}},
+      {id:`${id}-label`,type:'symbol',source:id,maxzoom:Math.min(11,region.boundary.maxzoom??11),layout:{...layout,'text-field':['coalesce',['get','label'],['get','D_DO']],'text-font':['Source Sans Pro Semibold'],'text-size':16},paint:{'text-color':'#fff1d2','text-halo-color':'#352821','text-halo-width':2}},
     );
   }
   return {sources,layers};
@@ -32,7 +32,7 @@ export function regionBoundaries(regions: RegionConfig[], enabled: boolean) {
 
 export function spainBasemap(base:'satellite'|'plan') {
   const provider=base==='satellite'?'es-imagery':'es-plan';
-  const sources:Record<string,SourceSpecification>={'spain-base':{type:'raster',tileSize:256,bounds:[-4.6,41.3,-2.9,42],maxzoom:19,
+  const sources:Record<string,SourceSpecification>={'spain-base':{type:'raster',tileSize:256,bounds:[-4.6,41.3,-1.5,42.9],maxzoom:19,
     tiles:[`/ign/maps/${provider}/{z}/{x}/{y}`],
     attribution:'<a href="https://www.ign.es/">© IGN España · PNOA</a>'}};
   const layers:LayerSpecification[]=[{id:'spain-base',type:'raster',source:'spain-base',...(base==='satellite'?{minzoom:10,paint:{'raster-opacity':DETAIL_OPACITY}}:{})}];

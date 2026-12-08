@@ -34,8 +34,8 @@ export function mappedAreas(region: string): number | null {
   if (french) return french.entries.filter(e => e.inao_ids.length > 0).length;
   if (["barolo", "barbaresco", "chianti-classico", "etna"].includes(region)) return mappedOrigin(region);
   if (region === "priorat") return PRIORAT_VILLAGES.length;
-  if (region === "ribera") {
-    const file = readFileSync(new URL("./public/data/ribera-municipalities.geojson", import.meta.url), "utf8");
+  if (region === "ribera" || region === "rioja") {
+    const file = readFileSync(new URL(`./public/data/${region}-municipalities.geojson`, import.meta.url), "utf8");
     return new Set((JSON.parse(file) as { features: { properties: { name: string } }[] }).features.map(f => f.properties.name)).size;
   }
   return null;
