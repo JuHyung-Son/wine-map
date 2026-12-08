@@ -165,6 +165,7 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
   expect(mappedAreas('chianti-classico')).toBe(11);
   expect(mappedAreas('priorat')).toBe(12);
   expect(mappedAreas('ribera')).toBeGreaterThanOrEqual(QUALITY.minMappedAreas);
+  expect(mappedAreas('rioja')).toBe(140);
   expect(mappedAreas('bordeaux')).toBeNull();
  });
  it('lists the sitemap as one URL per language for every guide without a hold',()=>{
