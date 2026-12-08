@@ -11,7 +11,7 @@ const head = (path: string) => {
 };
 const PAGES = [
   "/",
-  "/en/regions/rhone", "/en/regions/barolo", "/en/regions/bordeaux", "/en/regions/burgundy", "/en/regions/champagne", "/en/regions/chablis", "/en/regions/napa-valley",
+  "/en/regions/rhone", "/en/regions/barolo", "/en/regions/bordeaux", "/en/regions/burgundy", "/en/regions/champagne", "/en/regions/chablis", "/en/regions/napa-valley", "/en/regions/alsace", "/en/regions/beaujolais",
   "/ko/regions/rhone", "/ko/regions/barolo", "/ko/regions/champagne", "/ko/regions/chablis", "/ko/regions/napa-valley",
   "/ja/regions/rhone", "/ja/regions/barolo", "/ja/regions/champagne", "/ja/regions/chablis", "/ja/regions/napa-valley",
 ];
@@ -29,7 +29,7 @@ describe("search result copy", () => {
     expect(head("/en/regions/barolo").title.toLowerCase()).toContain("barolo wine map");
     for (const slug of ["champagne", "chablis"]) expect(head(`/en/regions/${slug}`).title.toLowerCase()).toContain(`${slug} wine map`);
     expect(head("/en/regions/napa-valley").title.toLowerCase()).toContain("napa valley wine map");
-    for (const slug of ["bordeaux", "burgundy"]) expect(head(`/en/regions/${slug}`).title.toLowerCase()).toContain(`${slug} wine map`);
+    for (const slug of ["bordeaux", "burgundy", "alsace", "beaujolais"]) expect(head(`/en/regions/${slug}`).title.toLowerCase()).toContain(`${slug} wine map`);
   });
 });
 

@@ -113,9 +113,9 @@
     "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
   },
   "chablis": {
-    "title": "Chablis Wine Map: Location, Appellation & Climats",
-    "h1": "Chablis Wine Map: Grand Cru, Premier Cru Climats and Soils",
-    "description": "Chablis wine map: where Chablis is, its four appellations, seven Grand Cru climats, Premier Cru climats, Kimmeridgian soil and producers.",
+    "title": "Chablis Wine Map: Interactive 3D Map of Climats",
+    "h1": "Map of Chablis: Location, Grand Cru & Premier Cru Climats",
+    "description": "Interactive 3D Chablis wine map: the 20 communes, four appellations, seven Grand Cru climats and Premier Cru climats, with Kimmeridgian soils.",
     "intro": "Chablis is a dry white wine made from Chardonnay alone, grown around the Serein river in the Yonne département, in northern Burgundy. Its appellation is not limited to the town of Chablis: it spreads across 20 communes, and the wines are sorted into four levels, Petit Chablis, Chablis, Chablis Premier Cru and Chablis Grand Cru. This Chablis wine map shows where Chablis is, how its climats and soils fit together, and how to read a label before you open the map.",
     "sections": [
       {
@@ -346,7 +346,7 @@
       },
       {
         "title": "Chablis questions answered",
-        "text": "Is Chablis in Burgundy? Yes, it is the most northerly of Burgundy's wine areas, near Auxerre, and the Burgundy wine board promotes it. Is Chablis the same as Chardonnay? No: every Chablis is Chardonnay, but most Chardonnay is not Chablis. Is Petit Chablis a lesser wine? It is a separate appellation on higher, harder Portlandian soils, typically lighter and meant to be drunk young. How many Grand Cru climats are there? Seven. Can Premier Cru wines carry a flagship name? Yes, if the plot lies in a climat grouped under it, such as L'Homme Mort under Fourchaume. Which level should I try first? Compare a Chablis with a Premier Cru from a different bank of the Serein, then use the map to see the slope each came from."
+        "text": "Is Chablis in Burgundy? Yes, it is the most northerly of Burgundy's wine areas, near Auxerre, and the Burgundy wine board promotes it. Is Chablis the same as Chardonnay? No: every Chablis is Chardonnay, but most Chardonnay is not Chablis. Is Petit Chablis a lesser wine? It is a separate appellation on higher, harder Portlandian soils, typically lighter and meant to be drunk young. How many Grand Cru climats are there? Seven. Can Premier Cru wines carry a flagship name? Yes, if the plot lies in a climat grouped under it, such as L'Homme Mort under Fourchaume. Which level should I try first? Compare a Chablis with a Premier Cru from a different bank of the Serein, then use the map to see the slope each came from. Is Chablis only the town of Chablis? No: the village appellation is produced in 20 communes along the Serein, so grapes also grow in villages such as Beines and Maligny. How many Premier Cru climats does the map show? Forty names can appear on a label. The map draws 37 of them, 10 with INAO-published boundaries and 27 estimated, and does not draw 3."
       }
     ],
     "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey. Hectare and share figures come from the BIVB's 2025 appellation pages, and the producer, soil and climate descriptions come from the BIVB's own publications, so they describe the trade body's view of the wines."
