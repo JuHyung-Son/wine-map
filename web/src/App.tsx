@@ -44,7 +44,7 @@ import { CHATEAU_CLASSES, CHATEAU_MID, CHATEAU_TOP, chateauColor, DEFAULT_LAYERS
 import { CLIMAT_REGION, REGION_LIST, REGIONS, regionOf, type RegionId } from "./regions";
 import { ComparePanel, MAX_COMPARE } from "./components/ComparePanel";
 import { Drawer } from "./components/Drawer";
-import { Coach, guideSeen, showCoach } from "./components/Coach";
+import { guideSeen, showCoach } from "./components/coachState";
 import { HelpMenu } from "./components/HelpMenu";
 import { LayerSwitcher } from "./components/LayerSwitcher";
 import { PlacePanel } from "./components/PlacePanel";
@@ -102,6 +102,9 @@ function crossSection(e: Entry): [LngLat, LngLat] {
   ];
 }
 
+// The tour is only needed on a first visit, after the map has loaded: keep it out of the initial bundle.
+const loadCoach = () => import('./components/Coach').then(m=>({default:m.Coach}));
+const Coach = lazy(loadCoach);
 const Annotations = lazy(() => import('./components/Annotations').then(m=>({default:m.Annotations})));
 
 export function App({incomingScene}: {incomingScene?: Scene} = {}) {
@@ -232,6 +235,8 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     }
   }, []);
 
+  // Fetch the small tour chunk while the map is still loading, so the welcome card is not delayed by it.
+  useEffect(() => { if (coach && index) void loadCoach(); }, [coach, index]);
   useEffect(() => {
     api.index().then(setIndex).catch((e: Error) => setError(e.message));
     // optional layers: the app works without them
@@ -1334,7 +1339,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           setCoach(true);
         }}
       />
-      {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback, mapLoaded }) && <Coach onClose={() => setCoach(false)} />)}
+      {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback, mapLoaded }) && <Suspense fallback={null}><Coach onClose={() => setCoach(false)} /></Suspense>)}
 
       {sceneDraft && <SceneDialog scene={sceneDraft.scene} initialName={sceneDraft.name} unsupportedSelection={sceneDraft.unsupported} scenes={scenes} onClose={() => setSceneDraft(null)} onLibrary={() => {setSceneDraft(null);setLibraryTab("scenes");setDrawer(true);}} />}
       {!filming && <Suspense fallback={null}><Annotations map={annotationMap} pins={pins} setPins={setPins} shared={viewingSnapshot} onPersonal={()=>{setPins(personalAnnotations());setViewingSnapshot(false);}} setPicking={setPickingPin} onOpen={()=>{setSelectedId(null);clearExtra();setDrawer(false);}} onShare={openScene} otherSelection={selectedId ?? feat?.id ?? ""}/></Suspense>}

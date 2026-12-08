@@ -38,7 +38,7 @@ export function Page({ id }: { id: PageId }) {
     <div className="page">
       <header className="page-top">
         <a className="brand" href="/">
-          <img className="mark" src="/brand/winegis-mark.png" width="32" height="32" alt="" aria-hidden="true" />
+          <img className="mark" src="/brand/winegis-mark.svg" width="32" height="32" alt="" aria-hidden="true" />
           {text(BRAND.name)}
           <span className="brand-tag">{text(BRAND.tagline)}</span>
         </a>
