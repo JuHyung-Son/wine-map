@@ -21,7 +21,7 @@ export function RegionInfoPanel({config,municipality,wines,onPickUnit,...shell}:
   {municipality&&config.municipalBoundary&&<section className="place-sec"><a href={config.municipalBoundary.sourceUrl} target="_blank" rel="noreferrer">{translate('행정 경계')}</a></section>}
   {info&&<>
    <section className="place-sec"><h3>{translate('공식 지리 단위')}</h3>
-    <p>{translate('규정에 기재된 지명입니다. 개별 구역 경계는 아직 없으며 품질 등급을 뜻하지 않습니다.')}</p>
+    <p>{translate(config.originUnitsNote??'규정에 기재된 지명입니다. 개별 구역 경계는 아직 없으며 품질 등급을 뜻하지 않습니다.')}</p>
     <input aria-label={translate('지명 검색')} placeholder={translate('지명 검색')} value={query} onChange={e=>setQuery(e.target.value)}/>
     <ul>{units.map(u=><li key={`${u.province_code}-${u.municipality_code}-${u.population_unit_code}`}>{u.name} <small>· {u.municipality} · {u.province}</small></li>)}</ul>
    </section>

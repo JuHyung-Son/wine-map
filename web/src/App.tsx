@@ -883,7 +883,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const updateLegend=useCallback((value:VisibleLegend)=>setVisibleLegend(old=>JSON.stringify(old)===JSON.stringify(value)?old:value),[]);
   const legendRows=visibleLegendRows(visibleLegend,basemap,{slope:SLOPE_LEGEND,aspect:ASPECT_LEGEND});
   // Data-backed regions wait for their index; classification-only destinations are ready immediately.
-  const loaded: Partial<Record<RegionId, boolean>> = { ribera: true, burgundy: !!index, bordeaux: !!bx, rhone: !!rh, champagne: !!cp.index, napa: !!avas, sonoma: !!avas, willamette: !!avas, priorat:!!priorat };
+  const loaded: Partial<Record<RegionId, boolean>> = { ribera: true, rioja: true, burgundy: !!index, bordeaux: !!bx, rhone: !!rh, champagne: !!cp.index, napa: !!avas, sonoma: !!avas, willamette: !!avas, priorat:!!priorat };
   const switchable = REGION_LIST.filter((r) => r.originClassification || loaded[r.id] || franceByRegion.has(r.id));
 
   const captureScene = (): Scene => {

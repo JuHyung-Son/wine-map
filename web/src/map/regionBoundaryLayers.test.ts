@@ -12,7 +12,7 @@ describe('shared region boundaries',()=>{
   expect(off.layers.every(l=>l.layout?.visibility==='none')).toBe(true);
  });
  it('uses Spanish coverage for both background choices',()=>{
-  expect(spainBasemap('satellite').sources['spain-base']).toMatchObject({bounds:[-4.6,41.3,-2.9,42]});
+  expect(spainBasemap('satellite').sources['spain-base']).toMatchObject({bounds:[-4.6,41.3,-1.5,42.9]});
   expect(JSON.stringify(spainBasemap('plan'))).toContain('/ign/maps/es-plan/');
  });
 });
@@ -89,4 +89,32 @@ it("loads geographical vectors by viewport with separate outline tiles",()=>{
  expect(sources["piemonte-mga"]).toMatchObject({type:"vector",minzoom:7,maxzoom:14});
  expect(layers.find(l=>l.id==="piemonte-mga-geography-outline")).toHaveProperty("source-layer","outlines");
  expect(layers.find(l=>l.id==="etna-contrada-geography-label")).toHaveProperty("source-layer","labels");
+});
+
+import rawRiojaBoundary from '../../public/data/rioja-boundary.geojson?raw';
+import rawRiojaMunicipalities from '../../public/data/rioja-municipalities.geojson?raw';
+it('draws Rioja as the MAPA outline plus three zone fills whose colours match the legend',()=>{
+ const r=REGION_LIST.find(r=>r.id==='rioja')!;
+ const {sources,layers}=regionBoundaries(REGION_LIST,true);
+ expect(sources['rioja-boundary']).toMatchObject({type:'geojson',data:'/data/rioja-boundary.geojson'});
+ expect(sources['rioja-municipal-boundary']).toMatchObject({type:'geojson',data:'/data/rioja-municipalities.geojson'});
+ expect(layers.find(l=>l.id==='rioja-boundary-fill')).toMatchObject({paint:{'fill-color':['coalesce',['get','color'],r.boundary!.color]}});
+ const fc=JSON.parse(rawRiojaBoundary) as {features:{properties:{D_DO:string;kind:string;color?:string;fill_opacity?:number}}[]};
+ const [doca,...zones]=fc.features.map(f=>f.properties);
+ expect(doca).toMatchObject({D_DO:'DOCa Rioja',kind:'doca',fill_opacity:0});
+ expect(zones.map(z=>[z.color,z.D_DO])).toEqual(r.areaLegend.items.slice(1));
+ expect(r.originInfo?.units).toHaveLength(145);
+ expect(r.originInfo?.aging.map(a=>a.name)).toEqual(['Crianza','Reserva','Gran Reserva']);
+ const muni=JSON.parse(rawRiojaMunicipalities) as {features:{properties:{name:string}}[]};
+ const names=new Set(muni.features.map(f=>f.properties.name));
+ // every drawn municipality opens a panel listing at least one pliego name
+ for(const n of names) expect(r.originInfo!.units.some(u=>u.municipality===n)).toBe(true);
+ expect(names.has('Miranda de Ebro')).toBe(false);
+});
+it('covers Ribera and Rioja with the Spanish IGN background',()=>{
+ const b=spainBasemap('plan').sources['spain-base'] as {bounds:number[]};
+ for(const r of REGION_LIST.filter(r=>r.id==='ribera'||r.id==='rioja')) {
+  expect(r.box[0]).toBeGreaterThanOrEqual(b.bounds[0]);expect(r.box[2]).toBeLessThanOrEqual(b.bounds[2]);
+  expect(r.box[1]).toBeGreaterThanOrEqual(b.bounds[1]);expect(r.box[3]).toBeLessThanOrEqual(b.bounds[3]);
+ }
 });

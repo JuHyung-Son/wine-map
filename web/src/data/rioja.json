@@ -1,0 +1,1200 @@
+{
+ "source": "https://riojawine.com/wp-content/uploads/2025/11/pliego-de-condiciones-am13.pdf",
+ "units": [
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "001",
+   "municipality": "Ábalos",
+   "population_unit_code": "000000",
+   "name": "Ábalos"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "009",
+   "municipality": "Alesanco",
+   "population_unit_code": "000001",
+   "name": "Alesanco"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "010",
+   "municipality": "Alesón",
+   "population_unit_code": "000002",
+   "name": "Alesón"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "013",
+   "municipality": "Anguciana",
+   "population_unit_code": "000003",
+   "name": "Anguciana"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "015",
+   "municipality": "Arenzana de Abajo",
+   "population_unit_code": "000004",
+   "name": "Arenzana de Abajo"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "016",
+   "municipality": "Arenzana de Arriba",
+   "population_unit_code": "000005",
+   "name": "Arenzana de Arriba"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "022",
+   "municipality": "Azofra",
+   "population_unit_code": "000006",
+   "name": "Azofra"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "023",
+   "municipality": "Badarán",
+   "population_unit_code": "000007",
+   "name": "Badarán"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "024",
+   "municipality": "Bañares",
+   "population_unit_code": "000008",
+   "name": "Bañares"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "026",
+   "municipality": "Baños de Río Tobía",
+   "population_unit_code": "000009",
+   "name": "Baños de Río Tobía"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "025",
+   "municipality": "Baños de Rioja",
+   "population_unit_code": "000010",
+   "name": "Baños de Rioja"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "027",
+   "municipality": "Berceo",
+   "population_unit_code": "000011",
+   "name": "Berceo"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "030",
+   "municipality": "Bezares",
+   "population_unit_code": "000012",
+   "name": "Bezares"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "031",
+   "municipality": "Bobadilla",
+   "population_unit_code": "000013",
+   "name": "Bobadilla"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "033",
+   "municipality": "Briñas",
+   "population_unit_code": "000014",
+   "name": "Briñas"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "034",
+   "municipality": "Briones",
+   "population_unit_code": "000015",
+   "name": "Briones"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "037",
+   "municipality": "Camprovín",
+   "population_unit_code": "000016",
+   "name": "Camprovín"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "040",
+   "municipality": "Cañas",
+   "population_unit_code": "000017",
+   "name": "Cañas"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "041",
+   "municipality": "Cárdenas",
+   "population_unit_code": "000018",
+   "name": "Cárdenas"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "042",
+   "municipality": "Casalarreina",
+   "population_unit_code": "000019",
+   "name": "Casalarreina"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "043",
+   "municipality": "Castañares de Rioja",
+   "population_unit_code": "000020",
+   "name": "Castañares de Rioja"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "046",
+   "municipality": "Cenicero",
+   "population_unit_code": "000021",
+   "name": "Cenicero"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "048",
+   "municipality": "Cidamón",
+   "population_unit_code": "000022",
+   "name": "Cidamón"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "049",
+   "municipality": "Cihuri",
+   "population_unit_code": "000023",
+   "name": "Cihuri"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "050",
+   "municipality": "Cirueña",
+   "population_unit_code": "000024",
+   "name": "Cirueña"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "052",
+   "municipality": "Cordovín",
+   "population_unit_code": "000025",
+   "name": "Cordovín"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "056",
+   "municipality": "Cuzcurrita de Río Tirón",
+   "population_unit_code": "000026",
+   "name": "Cuzcurrita de Río Tirón"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "057",
+   "municipality": "Daroca de Rioja",
+   "population_unit_code": "000027",
+   "name": "Daroca de Rioja"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "059",
+   "municipality": "Entrena",
+   "population_unit_code": "000028",
+   "name": "Entrena"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "060",
+   "municipality": "Estollo",
+   "population_unit_code": "000029",
+   "name": "Estollo"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "062",
+   "municipality": "Foncea",
+   "population_unit_code": "000030",
+   "name": "Foncea"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "063",
+   "municipality": "Fonzaleche",
+   "population_unit_code": "000031",
+   "name": "Fonzaleche"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "064",
+   "municipality": "Fuenmayor",
+   "population_unit_code": "000032",
+   "name": "Fuenmayor"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "065",
+   "municipality": "Galbárruli",
+   "population_unit_code": "000033",
+   "name": "Galbárruli"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "068",
+   "municipality": "Gimileo",
+   "population_unit_code": "000034",
+   "name": "Gimileo"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "071",
+   "municipality": "Haro",
+   "population_unit_code": "000035",
+   "name": "Haro"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "074",
+   "municipality": "Hervías",
+   "population_unit_code": "000036",
+   "name": "Hervías"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "073",
+   "municipality": "Herramélluri",
+   "population_unit_code": "000037",
+   "name": "Herramélluri"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "075",
+   "municipality": "Hormilla",
+   "population_unit_code": "000038",
+   "name": "Hormilla"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "076",
+   "municipality": "Hormilleja",
+   "population_unit_code": "000039",
+   "name": "Hormilleja"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "078",
+   "municipality": "Hornos de Moncalvillo",
+   "population_unit_code": "000040",
+   "name": "Hornos de Moncalvillo"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "079",
+   "municipality": "Huércanos",
+   "population_unit_code": "000041",
+   "name": "Huércanos"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "084",
+   "municipality": "Lardero",
+   "population_unit_code": "000042",
+   "name": "Lardero"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "087",
+   "municipality": "Leiva",
+   "population_unit_code": "000043",
+   "name": "Leiva"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "089",
+   "municipality": "Logroño",
+   "population_unit_code": "000044",
+   "name": "Logroño"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "092",
+   "municipality": "Manjarrés",
+   "population_unit_code": "000045",
+   "name": "Manjarrés"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "095",
+   "municipality": "Matute",
+   "population_unit_code": "000046",
+   "name": "Matute"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "096",
+   "municipality": "Medrano",
+   "population_unit_code": "000047",
+   "name": "Medrano"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "102",
+   "municipality": "Nájera",
+   "population_unit_code": "000048",
+   "name": "Nájera"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "105",
+   "municipality": "Navarrete",
+   "population_unit_code": "000049",
+   "name": "Navarrete"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "109",
+   "municipality": "Ochánduri",
+   "population_unit_code": "000050",
+   "name": "Ochánduri"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "111",
+   "municipality": "Ollauri",
+   "population_unit_code": "000051",
+   "name": "Ollauri"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "127",
+   "municipality": "Rodezno",
+   "population_unit_code": "000052",
+   "name": "Rodezno"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "128",
+   "municipality": "Sajazarra",
+   "population_unit_code": "000053",
+   "name": "Sajazarra"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "129",
+   "municipality": "San Asensio",
+   "population_unit_code": "000054",
+   "name": "San Asensio"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "131",
+   "municipality": "San Millán de Yécora",
+   "population_unit_code": "000055",
+   "name": "San Millán de Yécora"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "139",
+   "municipality": "San Torcuato",
+   "population_unit_code": "000056",
+   "name": "San Torcuato"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "142",
+   "municipality": "San Vicente de la Sonsierra",
+   "population_unit_code": "000057",
+   "name": "San Vicente de la Sonsierra"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "134",
+   "municipality": "Santa Coloma",
+   "population_unit_code": "000058",
+   "name": "Santa Coloma"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "143",
+   "municipality": "Sojuela",
+   "population_unit_code": "000059",
+   "name": "Sojuela"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "144",
+   "municipality": "Sorzano",
+   "population_unit_code": "000060",
+   "name": "Sorzano"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "145",
+   "municipality": "Sotés",
+   "population_unit_code": "000061",
+   "name": "Sotés"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "148",
+   "municipality": "Tirgo",
+   "population_unit_code": "000062",
+   "name": "Tirgo"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "150",
+   "municipality": "Tormantos",
+   "population_unit_code": "000063",
+   "name": "Tormantos"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "152",
+   "municipality": "Torrecilla sobre Alesanco",
+   "population_unit_code": "000064",
+   "name": "Torrecilla sobre Alesanco"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "154",
+   "municipality": "Torremontalbo",
+   "population_unit_code": "000065",
+   "name": "Torremontalbo"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "155",
+   "municipality": "Treviana",
+   "population_unit_code": "000066",
+   "name": "Treviana"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "157",
+   "municipality": "Tricio",
+   "population_unit_code": "000067",
+   "name": "Tricio"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "160",
+   "municipality": "Uruñuela",
+   "population_unit_code": "000068",
+   "name": "Uruñuela"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "163",
+   "municipality": "Ventosa",
+   "population_unit_code": "000069",
+   "name": "Ventosa"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "166",
+   "municipality": "Villalba de Rioja",
+   "population_unit_code": "000070",
+   "name": "Villalba de Rioja"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "171",
+   "municipality": "Villar de Torre",
+   "population_unit_code": "000071",
+   "name": "Villar de Torre"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "172",
+   "municipality": "Villarejo",
+   "population_unit_code": "000072",
+   "name": "Villarejo"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "180",
+   "municipality": "Zarratón",
+   "population_unit_code": "000073",
+   "name": "Zarratón"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "039",
+   "municipality": "Canillas de Río Tuerto",
+   "population_unit_code": "000074",
+   "name": "Canillas"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Alta · La Rioja",
+   "municipality_code": "045",
+   "municipality": "Cellorigo",
+   "population_unit_code": "000075",
+   "name": "Cellórigo"
+  },
+  {
+   "province_code": "09",
+   "province": "Rioja Alta · Burgos",
+   "municipality_code": "219",
+   "municipality": "Miranda de Ebro",
+   "population_unit_code": "000076",
+   "name": "El Ternero (enclave)"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "011",
+   "municipality": "Baños de Ebro/Mañueta",
+   "population_unit_code": "000000",
+   "name": "Baños de Ebro"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "043",
+   "municipality": "Oyón-Oion",
+   "population_unit_code": "000001",
+   "name": "Barriobusto"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "019",
+   "municipality": "Kripan",
+   "population_unit_code": "000002",
+   "name": "Cripán"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "022",
+   "municipality": "Elciego",
+   "population_unit_code": "000003",
+   "name": "Elciego"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "023",
+   "municipality": "Elvillar/Bilar",
+   "population_unit_code": "000004",
+   "name": "Elvillar de Álava"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "028",
+   "municipality": "Labastida/Bastida",
+   "population_unit_code": "000005",
+   "name": "Labastida"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "043",
+   "municipality": "Oyón-Oion",
+   "population_unit_code": "000006",
+   "name": "Labraza"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "031",
+   "municipality": "Laguardia",
+   "population_unit_code": "000007",
+   "name": "Laguardia"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "032",
+   "municipality": "Lanciego/Lantziego",
+   "population_unit_code": "000008",
+   "name": "Lanciego"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "033",
+   "municipality": "Lapuebla de Labarca",
+   "population_unit_code": "000009",
+   "name": "Lapuebla de Labarca"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "034",
+   "municipality": "Leza",
+   "population_unit_code": "000010",
+   "name": "Leza"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "039",
+   "municipality": "Moreda de Álava/Moreda Araba",
+   "population_unit_code": "000011",
+   "name": "Moreda de Álava"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "041",
+   "municipality": "Navaridas",
+   "population_unit_code": "000012",
+   "name": "Navaridas"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "043",
+   "municipality": "Oyón-Oion",
+   "population_unit_code": "000013",
+   "name": "Oyón"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "028",
+   "municipality": "Labastida/Bastida",
+   "population_unit_code": "000014",
+   "name": "Salinillas de Buradón"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "052",
+   "municipality": "Samaniego",
+   "population_unit_code": "000015",
+   "name": "Samaniego"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "057",
+   "municipality": "Villabuena de Álava/Eskuernaga",
+   "population_unit_code": "000016",
+   "name": "Villabuena de Álava"
+  },
+  {
+   "province_code": "01",
+   "province": "Rioja Alavesa · Álava",
+   "municipality_code": "060",
+   "municipality": "Yécora/Iekora",
+   "population_unit_code": "000017",
+   "name": "Yécora"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "002",
+   "municipality": "Agoncillo",
+   "population_unit_code": "000000",
+   "name": "Agoncillo"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "003",
+   "municipality": "Aguilar del Río Alhama",
+   "population_unit_code": "000001",
+   "name": "Aguilar del Río Alhama"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "006",
+   "municipality": "Alberite",
+   "population_unit_code": "000002",
+   "name": "Alberite"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "007",
+   "municipality": "Alcanadre",
+   "population_unit_code": "000003",
+   "name": "Alcanadre"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "008",
+   "municipality": "Aldeanueva de Ebro",
+   "population_unit_code": "000004",
+   "name": "Aldeanueva de Ebro"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "011",
+   "municipality": "Alfaro",
+   "population_unit_code": "000005",
+   "name": "Alfaro"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "017",
+   "municipality": "Arnedillo",
+   "population_unit_code": "000006",
+   "name": "Arnedillo"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "018",
+   "municipality": "Arnedo",
+   "population_unit_code": "000007",
+   "name": "Arnedo"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "019",
+   "municipality": "Arrúbal",
+   "population_unit_code": "000008",
+   "name": "Arrúbal"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "020",
+   "municipality": "Ausejo",
+   "population_unit_code": "000009",
+   "name": "Ausejo"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "021",
+   "municipality": "Autol",
+   "population_unit_code": "000010",
+   "name": "Autol"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "028",
+   "municipality": "Bergasa",
+   "population_unit_code": "000011",
+   "name": "Bergasa"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "036",
+   "municipality": "Calahorra",
+   "population_unit_code": "000012",
+   "name": "Calahorra"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "047",
+   "municipality": "Cervera del Río Alhama",
+   "population_unit_code": "000013",
+   "name": "Cervera del Río Alhama"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "051",
+   "municipality": "Clavijo",
+   "population_unit_code": "000014",
+   "name": "Clavijo"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "053",
+   "municipality": "Corera",
+   "population_unit_code": "000015",
+   "name": "Corera"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "054",
+   "municipality": "Cornago",
+   "population_unit_code": "000016",
+   "name": "Cornago"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "123",
+   "municipality": "El Redal",
+   "population_unit_code": "000017",
+   "name": "El Redal"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "066",
+   "municipality": "Galilea",
+   "population_unit_code": "000018",
+   "name": "Galilea"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "070",
+   "municipality": "Grávalos",
+   "population_unit_code": "000019",
+   "name": "Grávalos"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "072",
+   "municipality": "Herce",
+   "population_unit_code": "000020",
+   "name": "Herce"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "080",
+   "municipality": "Igea",
+   "population_unit_code": "000021",
+   "name": "Igea"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "099",
+   "municipality": "Murillo de Río Leza",
+   "population_unit_code": "000022",
+   "name": "Murillo de Río Leza"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "103",
+   "municipality": "Nalda",
+   "population_unit_code": "000023",
+   "name": "Nalda"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "117",
+   "municipality": "Pradejón",
+   "population_unit_code": "000024",
+   "name": "Pradejón"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "119",
+   "municipality": "Préjano",
+   "population_unit_code": "000025",
+   "name": "Préjano"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "120",
+   "municipality": "Quel",
+   "population_unit_code": "000026",
+   "name": "Quel"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "124",
+   "municipality": "Ribafrecha",
+   "population_unit_code": "000027",
+   "name": "Ribafrecha"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "125",
+   "municipality": "Rincón de Soto",
+   "population_unit_code": "000028",
+   "name": "Rincón de Soto"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "136",
+   "municipality": "Santa Eulalia Bajera",
+   "population_unit_code": "000029",
+   "name": "Santa Eulalia Bajera"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "158",
+   "municipality": "Tudelilla",
+   "population_unit_code": "000030",
+   "name": "Tudelilla"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "168",
+   "municipality": "Villamediana de Iregua",
+   "population_unit_code": "000031",
+   "name": "Villamediana de Iregua"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "173",
+   "municipality": "Villarroya",
+   "population_unit_code": "000032",
+   "name": "Villarroya"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "005",
+   "municipality": "Albelda de Iregua",
+   "population_unit_code": "000033",
+   "name": "Albelda"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "029",
+   "municipality": "Bergasillas Bajera",
+   "population_unit_code": "000034",
+   "name": "Bergasilla"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "170",
+   "municipality": "El Villar de Arnedo",
+   "population_unit_code": "000035",
+   "name": "El villar de Arnedo"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "083",
+   "municipality": "Lagunilla del Jubera",
+   "population_unit_code": "000036",
+   "name": "Lagunilla de Jubera"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "088",
+   "municipality": "Leza de Río Leza",
+   "population_unit_code": "000037",
+   "name": "Leza del Río Leza"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "108",
+   "municipality": "Ocón",
+   "population_unit_code": "000038",
+   "name": "Molinos de Ocón"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "108",
+   "municipality": "Ocón",
+   "population_unit_code": "000039",
+   "name": "Ocón (La Villa)"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "100",
+   "municipality": "Muro de Aguas",
+   "population_unit_code": "000040",
+   "name": "Muro de aguas"
+  },
+  {
+   "province_code": "26",
+   "province": "Rioja Oriental · La Rioja",
+   "municipality_code": "135",
+   "municipality": "Santa Engracia del Jubera",
+   "population_unit_code": "000041",
+   "name": "Santa Engracia de Jubera (Zona Norte)"
+  },
+  {
+   "province_code": "31",
+   "province": "Rioja Oriental · Navarra",
+   "municipality_code": "015",
+   "municipality": "Andosilla",
+   "population_unit_code": "000042",
+   "name": "Andosilla"
+  },
+  {
+   "province_code": "31",
+   "province": "Rioja Oriental · Navarra",
+   "municipality_code": "026",
+   "municipality": "Aras",
+   "population_unit_code": "000043",
+   "name": "Aras"
+  },
+  {
+   "province_code": "31",
+   "province": "Rioja Oriental · Navarra",
+   "municipality_code": "047",
+   "municipality": "Bargota",
+   "population_unit_code": "000044",
+   "name": "Bargota"
+  },
+  {
+   "province_code": "31",
+   "province": "Rioja Oriental · Navarra",
+   "municipality_code": "042",
+   "municipality": "Azagra",
+   "population_unit_code": "000045",
+   "name": "Azagra"
+  },
+  {
+   "province_code": "31",
+   "province": "Rioja Oriental · Navarra",
+   "municipality_code": "165",
+   "municipality": "Mendavia",
+   "population_unit_code": "000046",
+   "name": "Mendavia"
+  },
+  {
+   "province_code": "31",
+   "province": "Rioja Oriental · Navarra",
+   "municipality_code": "215",
+   "municipality": "San Adrián",
+   "population_unit_code": "000047",
+   "name": "San Adrián"
+  },
+  {
+   "province_code": "31",
+   "province": "Rioja Oriental · Navarra",
+   "municipality_code": "223",
+   "municipality": "Sartaguda",
+   "population_unit_code": "000048",
+   "name": "Sartaguda"
+  },
+  {
+   "province_code": "31",
+   "province": "Rioja Oriental · Navarra",
+   "municipality_code": "251",
+   "municipality": "Viana",
+   "population_unit_code": "000049",
+   "name": "Viana"
+  }
+ ],
+ "aging": [
+  {
+   "name": "Crianza",
+   "red": {
+    "total_months_min": 24,
+    "oak_months_min": 12
+   },
+   "white_rose": {
+    "total_months_min": 18,
+    "oak_months_min": 6
+   }
+  },
+  {
+   "name": "Reserva",
+   "red": {
+    "total_months_min": 36,
+    "oak_months_min": 12
+   },
+   "white_rose": {
+    "total_months_min": 24,
+    "oak_months_min": 6
+   }
+  },
+  {
+   "name": "Gran Reserva",
+   "red": {
+    "total_months_min": 60,
+    "oak_months_min": 24
+   },
+   "white_rose": {
+    "total_months_min": 48,
+    "oak_months_min": 6
+   }
+  }
+ ]
+}

@@ -1901,6 +1901,46 @@
         }
       ],
       "limitations": "The DO outline is the 2020 ITACyL reference boundary. Municipal lines are administrative references, not subdivisions of the DO. Markers for producers whose coordinates fall outside the outline are held back, which is not a finding that they are in error. Named vineyards and ownership are only partly confirmed."
+    },
+    "rioja": {
+      "title": "Rioja Wine Map: Rioja Alta, Alavesa & Oriental",
+      "h1": "Rioja wine map: DOCa Zones, Municipalities & Ageing Terms",
+      "description": "Rioja wine map in 3D: the DOCa Rioja boundary, the Rioja Alta, Rioja Alavesa and Rioja Oriental zones, listed municipalities and Crianza to Gran Reserva rules.",
+      "intro": "This Rioja wine map shows the official DOCa Rioja boundary, its three zones and the municipalities listed in the rules, on 3D terrain along the upper Ebro valley in northern Spain. Rioja is a Denominación de Origen Calificada (DOCa) that crosses three administrative areas: La Rioja, Álava in the Basque Country and Navarra, plus a small enclave in Burgos. The names on a Rioja label work at different levels, so it helps to separate the zone, the municipality, the single vineyard and the ageing term before you open the map.",
+      "sections": [
+        {
+          "title": "Three zones: Rioja Alta, Rioja Alavesa and Rioja Oriental",
+          "text": "The DOCa's specification (pliego de condiciones) defines the production area as the land in a list of municipalities, grouped into three zones. Rioja Alta covers the west of La Rioja, including Haro, Nájera and Logroño, and the El Ternero enclave of Miranda de Ebro. Rioja Alavesa is the part in Álava, north of the Ebro around Laguardia, Labastida and Elciego. Rioja Oriental, the former Rioja Baja, covers the east of La Rioja around Calahorra and Alfaro and eight municipalities in Navarra. The specification describes Rioja Alavesa and Rioja Alta as mainly Atlantic in climate and Rioja Oriental as drier and warmer, with Mediterranean influence. On the map the three zones are coloured; the colours are a geographical division, not a ranking."
+        },
+        {
+          "title": "Soils and the shape of the valley",
+          "text": "According to the specification, about 100 km separate Haro, the westernmost town, from Alfaro, the easternmost, and the vineyard valley is up to about 40 km wide, with vines reaching roughly 700 m. It names three soil types: clay-limestone soils on terraces and small plots, typical of Rioja Alavesa, the Sonsierra and parts of Rioja Alta; ferrous clay soils spread across the area; and alluvial soils near the rivers, in larger, flatter plots. Turn on 3D terrain to compare the terraced slopes north of the Ebro in Rioja Alavesa with the flatter land along the rivers."
+        },
+        {
+          "title": "Zone and village names on the label",
+          "text": "A wine may carry a zone name, such as Rioja Alavesa, only when its grapes come from that zone and it is made, aged where applicable and bottled there. A municipal wine uses the words “Vino de” with the name of a listed municipality, and its back label carries the term “Vino de Pueblo”. The specification allows a small exception: up to 15% of the grapes may come from neighbouring municipalities under a long-term exclusive contract. On WineGIS each listed municipality has a dashed administrative outline from zoom 11. Click one to see the names the specification lists inside it, for example Oyón, Barriobusto and Labraza in Oyón-Oion."
+        },
+        {
+          "title": "Viñedos Singulares",
+          "text": "A Viñedo Singular is a named single vineyard smaller than a municipality, recognised by ministerial order. The vines must be at least 35 years old, yields are capped at 5,000 kg of red grapes per hectare and the grapes are picked by hand. Since 2019 the Ministry of Agriculture has recognised 167 Viñedos Singulares, the latest three in September 2026: 91 in La Rioja, 73 in Álava and 3 in Navarra. Each one is defined by SIGPAC parcel references in a ministerial order. WineGIS does not draw them yet."
+        },
+        {
+          "title": "Crianza, Reserva and Gran Reserva",
+          "text": "Crianza, Reserva and Gran Reserva are ageing terms. They describe how long a wine was aged, not the quality of a vineyard. A red Crianza is aged for at least two calendar years, including at least one year in oak barrels of about 225 litres. A red Reserva needs 36 months in total, with at least 12 months in oak and 6 in bottle. A red Gran Reserva needs 60 months, with at least 24 in oak and 24 in bottle. For white and rosé the minimums are 18, 24 and 48 months, each with at least 6 months in oak. Reserva, Gran Reserva and Viñedo Singular reds must reach at least 12% alcohol."
+        },
+        {
+          "title": "How to explore Rioja on the map",
+          "text": "Choose Rioja in the region menu to fly to the whole DOCa. At first you see the outline and the three zone colours. Zoom past level 11 to see municipal lines and names, then tilt the view for the terrain. Click the DOCa area to open the region panel with the listed place names and the ageing table. For another Spanish region with the same ageing terms, compare the Ribera del Duero guide.",
+          "links": [
+            {
+              "name": "Ribera del Duero wine map",
+              "kind": "guide",
+              "id": "ribera-del-duero"
+            }
+          ]
+        }
+      ],
+      "limitations": "The outer line is the Ministry of Agriculture's DOCa Rioja map (2014, 1:25,000). It follows municipal limits and takes in all of Miranda de Ebro, while the specification includes only its El Ternero enclave. The three zones are derived: WineGIS joined the IGN outlines of the municipalities the specification lists for each zone and clipped them to that outline. Miranda de Ebro and the part of Santa Engracia del Jubera outside its Zona Norte are left out of the zone colours, because no official outline exists for the included parts. Municipal lines are administrative and do not show vineyards, registered plots or ownership. Viñedos Singulares, the Lodosa vineyards registered before 1991 and producer locations are not mapped yet."
     }
   }
 }

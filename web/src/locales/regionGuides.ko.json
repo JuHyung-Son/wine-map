@@ -1760,6 +1760,30 @@
         }
       ],
       "limitations": "DO 윤곽은 2020년 ITACyL 참고 경계입니다. 행정선은 행정 참고용이며 DO의 하위 구분이 아닙니다. 좌표가 윤곽 밖에 있는 생산자의 마커는 보류했으며, 이는 오류라는 판정이 아닙니다. 이름 있는 밭과 소유 관계는 일부만 확인되었습니다."
+    },
+    "rioja": {
+      "title": "리오하 와인 지도: 리오하 알타·알라베사·오리엔탈",
+      "description": "리오하 와인 지도: DOCa Rioja 공식 경계, Rioja Alta·Rioja Alavesa·Rioja Oriental 3개 지역, 규정에 기재된 municipio, Crianza~Gran Reserva 숙성 규정을 3D 지형에서 봅니다.",
+      "intro": "리오하(Rioja)는 스페인 북부 에브로강 상류 양쪽에 걸친 DOCa(Denominación de Origen Calificada)입니다. 생산지는 라 리오하 자치주, 바스크 지방의 알라바, 나바라에 걸쳐 있고, 부르고스의 작은 엔클레이브도 포함됩니다. 이 지도는 공식 DOCa 경계와 3개 지역, 규정에 기재된 municipio를 3D 지형 위에 보여 줍니다.",
+      "sections": [
+        {
+          "title": "3개 지역",
+          "text": "규정(pliego de condiciones)은 생산지를 municipio 목록으로 정하고 이를 Rioja Alta, Rioja Alavesa, Rioja Oriental로 나눕니다. Rioja Alta는 로그로뇨 서쪽의 라 리오하와 Miranda de Ebro의 El Ternero 엔클레이브, Rioja Alavesa는 에브로강 북쪽 알라바의 Laguardia·Labastida·Elciego 일대, Rioja Oriental은 Calahorra·Alfaro 등 라 리오하 동부와 나바라 8개 municipio입니다. 규정은 Alavesa와 Alta를 대서양성 기후, Oriental을 지중해 영향을 받는 더 건조하고 따뜻한 기후로 설명합니다. 지도 색은 지역 구분이며 품질 등급이 아닙니다."
+        },
+        {
+          "title": "라벨의 지역·마을 이름",
+          "text": "지역 이름은 그 지역의 포도로 그 지역에서 양조·숙성·병입한 와인에만 쓸 수 있습니다. 'Vino de' 뒤에 municipio 이름을 쓰는 마을 와인은 뒷라벨에 'Vino de Pueblo'가 표시됩니다. 장기 독점 계약이 있으면 인접 municipio 포도를 최대 15%까지 쓸 수 있습니다. 지도에서는 줌 11부터 municipio 행정 경계가 보이고, 클릭하면 그 안에 기재된 지명을 볼 수 있습니다."
+        },
+        {
+          "title": "Viñedo Singular",
+          "text": "Viñedo Singular는 municipio보다 작은 이름 있는 단일 포도밭으로, 농림부 명령으로 인정됩니다. 수령 35년 이상, 레드 포도 수확량 헥타르당 5,000kg 이하, 손 수확이 조건입니다. 2019년 이후 167곳이 인정됐고(2026년 9월 기준, 라 리오하 91·알라바 73·나바라 3), 각 경계는 SIGPAC 필지 번호로 정해집니다. WineGIS는 아직 이 경계를 그리지 않습니다."
+        },
+        {
+          "title": "Crianza·Reserva·Gran Reserva",
+          "text": "Crianza, Reserva, Gran Reserva는 밭 등급이 아니라 숙성 기간 구분입니다. 레드 Crianza는 최소 2년(오크통 1년 이상), Reserva는 36개월(오크 12개월·병 6개월 이상), Gran Reserva는 60개월(오크 24개월·병 24개월 이상)입니다. 화이트·로제는 18·24·48개월이며 오크 숙성은 각각 6개월 이상입니다."
+        }
+      ],
+      "limitations": "외곽선은 농림부(MAPA)의 2014년 DOCa Rioja 지도로, municipio 경계를 따르기 때문에 규정상 El Ternero만 포함되는 Miranda de Ebro 전체가 들어가 있습니다. 3개 지역은 규정 목록의 municipio를 IGN 경계로 합친 파생 경계이며, Miranda de Ebro와 Santa Engracia del Jubera(북부 구역만 포함)는 지역 색에서 뺐습니다. 행정 경계는 포도밭·소유 경계가 아닙니다. Viñedo Singular, Lodosa의 1991년 이전 등록 포도밭, 생산자 위치는 아직 표시하지 않습니다."
     }
   }
 }
