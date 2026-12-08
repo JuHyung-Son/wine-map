@@ -18,7 +18,7 @@ jobs:
   guard:
     name: guard
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     permissions:
       contents: read
       actions: read
@@ -32,27 +32,41 @@ jobs:
             echo "::error::운영 배포는 refs/heads/master 에서만 실행할 수 있습니다 (현재 ${GITHUB_REF})."
             exit 1
           fi
-          resp=$(gh api -H "Accept: application/vnd.github+json" \
-            "/repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${GITHUB_SHA}&per_page=100")
-          result=$(jq -r --arg sha "$GITHUB_SHA" '
-            [.workflow_runs[] | select(.head_sha == $sha)]
-            | sort_by(.run_number)
-            | if length == 0 then
-                "MISSING"
+          # A deploy started right after the merge finds CI still queued or running.
+          # Wait for it (up to 10 minutes) instead of failing; a finished CI that did
+          # not succeed still stops the deploy at once.
+          deadline=$((SECONDS + 600))
+          while true; do
+            resp=$(gh api -H "Accept: application/vnd.github+json" \
+              "/repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${GITHUB_SHA}&per_page=100")
+            result=$(jq -r --arg sha "$GITHUB_SHA" '
+              [.workflow_runs[] | select(.head_sha == $sha)]
+              | sort_by(.run_number)
+              | if length == 0 then
+                  "MISSING"
+                else
+                  (last | "\(.status)|\(.conclusion // "")|\(.html_url)")
+                end
+            ' <<<"$resp")
+            if [ "$result" != "MISSING" ] && [ "${result%%|*}" = "completed" ]; then
+              break
+            fi
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              if [ "$result" = "MISSING" ]; then
+                echo "::error::이 커밋(${GITHUB_SHA})의 CI 실행이 없습니다. master에 올라간 뒤 CI가 성공해야 배포할 수 있습니다."
               else
-                (last | "\(.status)|\(.conclusion // "")|\(.html_url)")
-              end
-          ' <<<"$resp")
-          if [ "$result" = "MISSING" ]; then
-            echo "::error::이 커밋(${GITHUB_SHA})의 CI 실행이 없습니다. master에 올라간 뒤 CI가 성공해야 배포할 수 있습니다."
-            exit 1
-          fi
-          status=${result%%|*}
+                echo "::error::10분 안에 CI가 끝나지 않았습니다 (${result%%|*}). ${result##*|}"
+              fi
+              exit 1
+            fi
+            echo "CI가 아직 끝나지 않았습니다 (${result%%|*}). 15초 뒤 다시 확인합니다."
+            sleep 15
+          done
           rest=${result#*|}
           conclusion=${rest%%|*}
           url=${rest#*|}
-          if [ "$status" != "completed" ] || [ "$conclusion" != "success" ]; then
-            echo "::error::이 커밋의 최신 CI가 성공이 아닙니다 (${status}/${conclusion}). ${url}"
+          if [ "$conclusion" != "success" ]; then
+            echo "::error::이 커밋의 최신 CI가 성공이 아닙니다 (completed/${conclusion}). ${url}"
             exit 1
           fi
           echo "CI succeeded for ${GITHUB_SHA}: ${url}"
