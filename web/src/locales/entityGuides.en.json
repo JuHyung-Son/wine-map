@@ -1,8 +1,8 @@
 {
   "montrachet": {
     "title": "Montrachet wine map: location and appellation",
-    "description": "Locate Montrachet on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
-    "intro": "Montrachet is a Grand Cru shared by Puligny-Montrachet and Chassagne-Montrachet. The village appellations contain the word Montrachet, but are not the Montrachet Grand Cru.",
+    "description": "Montrachet wine map: the Grand Cru white, made only from Chardonnay, shared by Puligny-Montrachet and Chassagne-Montrachet, with neighbouring Grands Crus.",
+    "intro": "Montrachet is a Grand Cru of the Côte de Beaune, a white wine made only from Chardonnay, shared by Puligny-Montrachet and Chassagne-Montrachet. The village appellations contain the word Montrachet, but are not the Montrachet Grand Cru. On this Montrachet wine map you can see where the Grand Cru sits between the two villages and how it relates to the four Grands Crus around it.",
     "sections": [
       {
         "title": "Which villages contain Montrachet?",
@@ -10,7 +10,24 @@
       },
       {
         "title": "Compare the neighbouring Grands Crus",
-        "text": "Bâtard-Montrachet also spans both villages. Chevalier-Montrachet and Bienvenues-Bâtard-Montrachet are in Puligny; Criots-Bâtard-Montrachet is in Chassagne. These five names identify distinct Grand Cru appellations, not alternative names for one vineyard."
+        "text": "Bâtard-Montrachet also spans both villages. Chevalier-Montrachet and Bienvenues-Bâtard-Montrachet are in Puligny; Criots-Bâtard-Montrachet is in Chassagne. These five names identify distinct Grand Cru appellations, not alternative names for one vineyard. The BIVB describes Montrachet as a family of five Grands Crus, with these four around it.",
+        "links": [
+          {
+            "name": "Puligny-Montrachet wine map",
+            "kind": "guide",
+            "id": "puligny-montrachet"
+          },
+          {
+            "name": "Chassagne-Montrachet wine map",
+            "kind": "guide",
+            "id": "chassagne-montrachet"
+          },
+          {
+            "name": "Burgundy wine map",
+            "kind": "guide",
+            "id": "burgundy"
+          }
+        ]
       },
       {
         "title": "Compare Montrachet with Puligny and Chassagne",
@@ -362,12 +379,19 @@
   },
   "vosne-romanee": {
     "title": "Vosne-Romanée wine map: location and appellation",
-    "description": "Locate Vosne-Romanée on WineGIS. Understand the appellation, compare nearby vineyards and villages, and check sources and mapping limitations.",
-    "intro": "Vosne-Romanée is a red-only village appellation produced in Vosne-Romanée and Flagey-Échezeaux. Nearby Grand Cru names such as Romanée-Conti do not describe the entire village appellation.",
+    "description": "Vosne-Romanée wine map: the red-only Côte de Nuits village appellation and its six Grand Cru appellations, from Romanée-Conti and La Tâche to Richebourg.",
+    "intro": "Vosne-Romanée is a red-only village appellation produced in Vosne-Romanée and Flagey-Échezeaux. Nearby Grand Cru names such as Romanée-Conti do not describe the entire village appellation. This Vosne-Romanée wine map helps you place the village and those Grand Cru names on the ground before you compare bottles.",
     "sections": [
       {
         "title": "Vosne-Romanée and Romanée-Conti",
-        "text": "Vosne-Romanée identifies a village appellation, while Romanée-Conti identifies a separate Grand Cru. Domaine de la Romanée-Conti is a producer name. Read village, vineyard and producer as separate pieces of information."
+        "text": "Vosne-Romanée identifies a village appellation, while Romanée-Conti identifies a separate Grand Cru. Domaine de la Romanée-Conti is a producer name. Read village, vineyard and producer as separate pieces of information. According to the BIVB, six Grand Cru appellations of the Côte de Nuits are produced in the commune of Vosne-Romanée: Romanée-Conti, La Romanée, Romanée-Saint-Vivant, Richebourg, La Tâche and La Grande Rue. They are red wines made only from Pinot Noir, and the BIVB places the vines of Vosne-Romanée between 250 and 310 metres, facing east or slightly south of east.",
+        "links": [
+          {
+            "name": "Burgundy wine map",
+            "kind": "guide",
+            "id": "burgundy"
+          }
+        ]
       },
       {
         "title": "A producer and a vineyard are different things",
