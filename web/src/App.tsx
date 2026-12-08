@@ -1,3 +1,4 @@
+import { BUNDLED_FOCUS_UNITS, loadedFocusUnits, readDeepLink, resolveFocus } from "./deeplink";
 import { MapLegend } from "./components/MapLegend";
 import {HighlightContext,HighlightList} from "./components/Highlights";
 import {mergeHighlights,hasHighlight,type KeptHighlight} from "./highlights";
@@ -166,9 +167,9 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [keptHighlights,setKeptHighlights]=useState<KeptHighlight[]>([]);
   const [layers, setLayers] = useState<LayerToggles>(initialScene?.layers ?? DEFAULT_LAYERS);
 
+  const [deepLink] = useState(() => readDeepLink(location.pathname, location.search));
   const [landingRegion] = useState<RegionId | undefined>(() => {
-    const requested = new URLSearchParams(location.search).get('region');
-    return !initialScene && !shared && requested && Object.hasOwn(REGIONS,requested) ? requested as RegionId : undefined;
+    return !initialScene && !shared ? deepLink.region : undefined;
   });
   const [region, setRegion] = useState<RegionId>(initialScene?.region ?? landingRegion ?? CLIMAT_REGION);
   const [priorat,setPriorat] = useState<PrioratIndex | null>(null);
@@ -219,7 +220,8 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [hoverD, setHoverD] = useState<number | null>(null);
   const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 720px)").matches);
   // the spotlight tour: first visit, ?guide=1 (from the guide page), or the ? menu
-  const [coach, setCoach] = useState(() => new URLSearchParams(location.search).has("guide") || (!initialScene && !readShare(location.search) && !guideSeen()));
+  // A deep link (shared item, scene, or ?focus=) should show the place, not the first-visit tour.
+  const [coach, setCoach] = useState(() => new URLSearchParams(location.search).has("guide") || (!initialScene && !readShare(location.search) && deepLink.focus === undefined && !guideSeen()));
   const [webglFallback, setWebglFallback] = useState(() => !webgl2Available());
   const [mapLoaded, setMapLoaded] = useState(false);
   useEffect(() => {
@@ -679,6 +681,41 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   }, [shared, initialScene, index, bx, avas, priorat, france, producers, openItem]);
 
   useEffect(() => setVillageDetail(false), [selectedId]);
+
+  // Deep link ?focus=<slug>: select and frame the named unit once its catalog and the map are ready.
+  // Unknown or ambiguous names fall back to the region (or the place of a village guide page).
+  const focusOpened = useRef(false);
+  const deepLinkUnits = useMemo(() => [...BUNDLED_FOCUS_UNITS, ...loadedFocusUnits({
+    climats: index?.entries, bordeaux: bx ?? undefined, rhone: rh?.entries, france: france?.regions, avas: avas?.entries,
+  })], [index, bx, rh, france, avas]);
+  useEffect(() => {
+    if (focusOpened.current || deepLink.focus === undefined || initialScene || shared || !mapLoaded) return;
+    const region = deepLink.region;
+    const pending = !region
+      ? !index || !bx || !rh || !france || !avas
+      : region === "burgundy" ? !index
+      : region === "bordeaux" ? !bx
+      : region === "rhone" ? !rh
+      : ["napa", "sonoma", "willamette"].includes(region) ? !avas
+      : ["alsace", "beaujolais", "loire", "jura", "languedoc", "roussillon", "provence", "sud-ouest", "savoie", "corse"].includes(region) ? !france
+      : false;
+    const found = deepLink.focus ? resolveFocus(deepLink.focus, region, deepLinkUnits) : null;
+    if ((!found || found.status !== "found") && pending) return;
+    focusOpened.current = true;
+    entryPoint.current = "shared_link";
+    if (found?.status === "found") {
+      const unit = found.unit;
+      if (unit.kind === "climat") void openItem({ kind: "climat", id: unit.id });
+      else openFeature(unit.kind, unit.id, true);
+      return;
+    }
+    const page = deepLink.pageItem;
+    if (page && (page.kind === "climat" || ITEM_KINDS.includes(page.kind as LibraryItem["kind"]))) {
+      void openItem(page as { kind: LibraryItem["kind"]; id: string });
+    } else if (region) {
+      fly(REGIONS[region].box);
+    }
+  }, [deepLink, deepLinkUnits, initialScene, shared, mapLoaded, index, bx, rh, france, avas, openItem, openFeature, fly]);
 
   // several climats outlined together (a domaine's vineyards, a tour stop, an event)
   const highlight = useCallback(

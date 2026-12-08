@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { readScene, type Scene } from "./scenes";
 import { translate } from "./locale";
 import { App } from "./App";
+import { readDeepLink } from "./deeplink";
 import { PAGES } from "./pages/routes";
 import { findInfoPage } from "./pages/regionGuides";
 import { initAnalytics, track, pinCountBucket } from "./analytics";
@@ -47,8 +48,12 @@ function SharedApp() {
 }
 
 async function start() {
+  // /{lang}/regions/{slug}?focus=… serves the map (server), so the path language is explicit there.
+  const guideLink = !info && !page ? readDeepLink(path, location.search) : {};
   if (info) {
     setLocale(info.lang, false);
+  } else if (guideLink.lang && !new URLSearchParams(location.search).has("lang")) {
+    setLocale(guideLink.lang, false);
   } else {
     await initializeLocale();
     setLocale(getLocale(), !new URLSearchParams(location.search).has("scene") && !location.pathname.startsWith("/s/"));
