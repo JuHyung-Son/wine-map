@@ -11,6 +11,8 @@ const shell = '<html lang="en"><head><!--seo:start--><!--seo:end--></head><body>
 const ENGLISH_ONLY: Record<string, string[]> = {
   bordeaux: ["Left Bank and Right Bank: let the rivers decide", "Bordeaux in numbers: the Gironde vineyard", "Merlot, Cabernet and the white grapes", "Pauillac, Margaux, Saint-Julien and Saint-Estèphe compared", "Pessac-Léognan and Sauternes: gravel, fog and noble rot", "Pomerol and Saint-Émilion up close"],
   burgundy: ["Burgundy at a glance: 230 km, 84 appellations, two main grapes", "Climate and soils: why Burgundy's hillsides matter", "How to read a Burgundy label: village, climat, Grand Cru", "The Hautes-Côtes: the hills behind the Côte d'Or", "From monks and dukes to the UNESCO Climats"],
+  chablis: ["Petit Chablis vs Chablis: two appellations on the map", "Chablis Grand Cru on the map", "How the map draws Chablis Premier Cru: 10 published, 27 estimated, 3 not shown"],
+  champagne: ["The cru designations layer: 17 Grand Cru and 42 Premier Cru villages", "The échelle des crus behind Grand Cru and Premier Cru", "Merged communes: historic village boundaries, not the whole new commune", "District colours and cru colours on the Champagne wine map"],
 };
 const keys = (lang: (typeof GUIDE_LANGUAGES)[number], slug: string) =>
   guideCatalogs[lang].regions[slug].sections
@@ -90,8 +92,10 @@ describe("translated expanded guides", () => {
   const EXPANDED = ["chablis", "champagne", "napa-valley", "rhone", "barolo"] as const;
   for (const slug of EXPANDED) {
     it(`${slug}: every language has the same sections and the same links in the same sections`, () => {
-      expect(guideCatalogs.ko.regions[slug].sections.length).toBe(guideCatalogs.en.regions[slug].sections.length);
-      expect(guideCatalogs.ja.regions[slug].sections.length).toBe(guideCatalogs.en.regions[slug].sections.length);
+      const englishOnly = new Set(ENGLISH_ONLY[slug] ?? []);
+      const enShared = guideCatalogs.en.regions[slug].sections.filter(s => !englishOnly.has(s.title)).length;
+      expect(guideCatalogs.ko.regions[slug].sections.length).toBe(enShared);
+      expect(guideCatalogs.ja.regions[slug].sections.length).toBe(enShared);
       expect(keys("ko", slug)).toEqual(keys("en", slug));
       expect(keys("ja", slug)).toEqual(keys("en", slug));
     });

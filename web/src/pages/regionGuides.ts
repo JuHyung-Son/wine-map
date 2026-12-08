@@ -59,7 +59,7 @@ export const REGION_GUIDES = [
     {name:'DRAAF Nouvelle-Aquitaine · Gironde wine sector key figures (June 2026)', url:'https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/essentiel_no80_-_la_filiere_viticole_girondine___chiffres_cles.pdf'},
     {name:'INAO · Vineyard parcel boundaries', url:'https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/'},
   ]},
-  {slug:'champagne', reviewed:'2026-12-06', label:'샹파뉴 와인 지도', region:'champagne', sources:[
+  {slug:'champagne', reviewed:'2026-12-08', label:'샹파뉴 와인 지도', region:'champagne', sources:[
     {name:'Comité Champagne · The Champagne region', url:'https://www.champagne.fr/en/about-champagne/a-great-blended-wine/the-champagne-region'},
     {name:'Comité Champagne · Champagne at a glance (2025 key figures)', url:'https://www.champagne.fr/en/find-out-more/champagne-at-a-glance'},
     {name:'Comité Champagne · Soil', url:'https://www.champagne.fr/en/about-champagne/the-champagne-terroir/champagne-and-its-soil'},
@@ -68,6 +68,8 @@ export const REGION_GUIDES = [
     {name:'AOC Champagne · Cahier des charges (2025)', url:'https://www.champagne.fr/system/files/2026-11/CDC_Champagne_070825.pdf'},
     {name:'UNESCO · Champagne Hillsides, Houses and Cellars', url:'https://whc.unesco.org/en/list/1465/'},
     {name:'Etalab · Cadastre (PCI)', url:'https://cadastre.data.gouv.fr/'},
+    {name:'AOC Champagne · Cahier des charges (BO Agri, 31 July 2025)', url:'https://info.agriculture.gouv.fr/boagri/document_administratif-677d59b2-d392-4220-9fa3-e65dbc723244/telechargement'},
+    {name:'IGN · ADMIN EXPRESS', url:'https://geoservices.ign.fr/adminexpress'},
   ]},
   {slug:'rhone', reviewed:'2026-12-07', label:'론 와인 지도', region:'rhone', sources:[
     {name:'Inter Rhône · Côtes du Rhône Villages', url:'https://www.vins-rhone.com/en/aoc-cotes-du-rhone-villages'},

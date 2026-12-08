@@ -97,8 +97,9 @@
   },
   "chablis": {
     "title": "Chablis Wine Map: Location, Appellation & Climats",
+    "h1": "Chablis Wine Map: Grand Cru, Premier Cru Climats and Soils",
     "description": "Chablis wine map: where Chablis is, its four appellations, seven Grand Cru climats, Premier Cru climats, Kimmeridgian soil and producers.",
-    "intro": "Chablis is a dry white wine made from Chardonnay alone, grown around the Serein river in the Yonne département, in northern Burgundy. Its appellation is not limited to the town of Chablis: it spreads across 20 communes, and the wines are sorted into four levels, Petit Chablis, Chablis, Chablis Premier Cru and Chablis Grand Cru. This guide shows where Chablis is, how its climats and soils fit together, and how to read a label before you open the map.",
+    "intro": "Chablis is a dry white wine made from Chardonnay alone, grown around the Serein river in the Yonne département, in northern Burgundy. Its appellation is not limited to the town of Chablis: it spreads across 20 communes, and the wines are sorted into four levels, Petit Chablis, Chablis, Chablis Premier Cru and Chablis Grand Cru. This Chablis wine map shows where Chablis is, how its climats and soils fit together, and how to read a label before you open the map.",
     "sections": [
       {
         "title": "Where is Chablis? The Serein valley and its 20 communes",
@@ -136,6 +137,10 @@
             "id": "chablis-grand-cru"
           }
         ]
+      },
+      {
+        "title": "Petit Chablis vs Chablis: two appellations on the map",
+        "text": "Petit Chablis and Chablis are separate appellations, not two names for one vineyard. Both are Chardonnay, and both can be grown in the villages around the town of Chablis, but the BIVB ties them to different ground. Petit Chablis, created in 1944, is mainly on the harder Portlandian limestone, on the higher slopes and the plateau. Chablis, created in 1938, is mainly on Kimmeridgian hillsides, the same family of soils as the Premier Cru and Grand Cru vineyards. In the BIVB’s 2025 figures, Petit Chablis covers 1,307 hectares and 21 percent of production, while Chablis covers 3,720 hectares and 65 percent. On a label, “Petit Chablis” and plain “Chablis” name an appellation only; they do not add a climat. The Chablis wine map keeps the two apart in the appellation layers, so you can see the higher Portlandian ground next to the Kimmeridgian slopes before you compare bottles. Do not read Petit Chablis as a lesser climat of Chablis: it is its own appellation, typically lighter, and the BIVB describes it as a wine to drink young."
       },
       {
         "title": "Kimmeridgian and Portlandian soils",
@@ -187,6 +192,10 @@
         ]
       },
       {
+        "title": "Chablis Grand Cru on the map",
+        "text": "The seven Chablis Grand Cru climats — Blanchot, Bougros, Les Clos, Grenouilles, Preuses, Valmur and Vaudésir — lie together on the right bank of the Serein, north-east of the town. The BIVB places them mainly in the commune of Chablis, and also in Fyé and Poinchy, at between 100 and 250 metres. On the Chablis wine map they are climats you can open one by one. Because they touch, the useful view is side by side: open Les Clos, then the climat beside it, and read the grade in the panel. The Grand Cru appellation covers 99 hectares and, in the BIVB’s 2025 figures, 1 percent of production, so the band is small next to the village appellation Chablis around it. A Grand Cru label carries Chablis Grand Cru, often with one of the seven names. The boundary of a climat on the map is a reference outline for finding that name. It is not a statement that every parcel inside it is planted, and it is not a legal survey."
+      },
+      {
         "title": "Chablis Premier Cru: 40 climats and 17 flagship names",
         "text": "Chablis Premier Cru is produced in 11 communes: Beines, Chablis, La Chapelle-Vaupelteigne, Chichée, Courgis, Fleys, Fontenay-près-Chablis, Fyé, Maligny, Milly and Poinchy. According to the BIVB, 79 lieux-dits were grouped by the INAO into 40 climats that can appear on a label, although only about twenty are in common use. Seventeen of the 40 are flag-bearing climats: a grower with vines in L'Homme Mort, for example, may label the wine Chablis Premier Cru L'Homme Mort or Chablis Premier Cru Fourchaume, because L'Homme Mort falls under Fourchaume. The BIVB's best-known names are Mont de Milieu, Montée de Tonnerre, Fourchaume, Vaillons, Montmains, Côte de Léchet, Beauroy and Vaucoupin. It describes Montée de Tonnerre and Côte de Léchet as zestier, and Beauroy and Fourchaume as more delicate and fruity.",
         "links": [
@@ -229,6 +238,27 @@
             "name": "Vaucoupin",
             "kind": "climat",
             "id": "chablis-premier-cru-vaucoupin"
+          }
+        ]
+      },
+      {
+        "title": "How the map draws Chablis Premier Cru: 10 published, 27 estimated, 3 not shown",
+        "text": "Chablis Premier Cru has 40 climats that can appear on a label. The public INAO parcel dataset, checked again in December 2026, draws a separate boundary for only 10 of those named areas: Chaume de Talvat, Côte de Jouan, Fourchaume, Les Beauregards, Les Fourneaux, Mont de Milieu, Vaucoupin, Vaugiraut, Vaupulent and Vosgros. On the map, those 10 carry the badge “INAO-published boundary”. Another 27 climats have no separate outline in that dataset. For them, WineGIS shows an estimated boundary, rebuilt by overlaying the cadastral lieux-dits named in the regulations on the wider INAO Premier Cru area. Open one and the notice under the header says the boundary is an estimate and is not a legal boundary; the badge reads “Estimated boundary”. Three climats are not drawn: Côte de Fontenay, because the cadastral match could not be confirmed, and Côte des Prés Girots and Côte de Vaubarousse, because the overlap with the Premier Cru area was under one hectare. They are still among the 40 names, but there is no outline to select. A note lower in the panel repeats the split — 10 published, 27 estimated, 3 not shown — and says neither kind of outline is a legal plan. The official plans are on the INAO plans portal and at the town halls. Use the outlines to find a climat and compare its neighbours, not to decide whether a parcel qualifies.",
+        "links": [
+          {
+            "name": "Vosgros",
+            "kind": "climat",
+            "id": "chablis-premier-cru-vosgros"
+          },
+          {
+            "name": "Les Fourneaux",
+            "kind": "climat",
+            "id": "chablis-premier-cru-les-fourneaux"
+          },
+          {
+            "name": "Vaugiraut",
+            "kind": "climat",
+            "id": "chablis-premier-cru-vaugiraut"
           }
         ]
       },
