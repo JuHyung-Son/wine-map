@@ -12,7 +12,9 @@ describe("initial HTML SEO", () => {
     expect(html).toContain('<title>WineGIS · Interactive 3D wine region map</title>');
     expect(html).toContain('content="WineGIS is a 3D wine map: appellation boundaries, terrain, producers and classifications for Burgundy, Bordeaux, Champagne, Rhône, Barolo, Napa and more."');
     expect(html).toContain('property="og:locale" content="en_US"');
-    expect(html).toContain('rel="icon" type="image/png" href="/brand/winegis-mark.png"');
+    expect(html).toContain('rel="icon" type="image/svg+xml" sizes="any" href="/brand/winegis-mark.svg"');
+    expect(html).toMatch(/rel="icon" type="image\/png" sizes="48x48" href="data:image\/png;base64,/);
+    expect(html).not.toContain('rel="icon" type="image/png" href="/brand/winegis-mark.png"');
     expect(html).toContain('property="og:image" content="https://winegis.com/brand/winegis-mark.png"');
   });
   // /privacy, /contact and /releases are static English info pages, covered with /ko and /ja below.
