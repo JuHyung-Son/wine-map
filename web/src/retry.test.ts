@@ -56,6 +56,40 @@ describe("fetchWithRetry", () => {
   });
 });
 
+describe("fetchWithRetry while the server is down", () => {
+  const own = new Set([408, 429, 500, 502, 503, 504]);
+
+  it("keeps waiting through a 504 outage and loads once the server is back", async () => {
+    const { fn, calls } = reply([504, 504, "net", 504, 504, 504, 200]);
+    const res = await fetchWithRetry("u", { signal: signal() }, fn, [0, 0], own, [0, 0, 0, 0]);
+    expect(res.ok).toBe(true);
+    expect(calls.length).toBe(7);
+  });
+
+  it("gives up when the outage outlasts every wait", async () => {
+    const { fn, calls } = reply([503]);
+    await expect(fetchWithRetry("u", { signal: signal() }, fn, [0, 0], own, [0, 0])).rejects.toMatchObject({ status: 503 });
+    expect(calls.length).toBe(5);
+  });
+
+  it("does not stretch the schedule for a 500 or a 404", async () => {
+    const broken = reply([500]);
+    await expect(fetchWithRetry("u", { signal: signal() }, broken.fn, [0, 0], own, [0, 0, 0])).rejects.toMatchObject({ status: 500 });
+    expect(broken.calls.length).toBe(3);
+    const missing = reply([404]);
+    await expect(fetchWithRetry("u", { signal: signal() }, missing.fn, [0, 0], own, [0, 0, 0])).rejects.toMatchObject({ status: 404 });
+    expect(missing.calls.length).toBe(1);
+  });
+
+  it("stops waiting when the tile is no longer needed", async () => {
+    const abort = new AbortController();
+    const { fn } = reply([504]);
+    const pending = fetchWithRetry("u", { signal: abort.signal }, fn, [0], own, [60000]);
+    setTimeout(() => abort.abort(new Error("gone")), 5);
+    await expect(pending).rejects.toThrow("gone");
+  });
+});
+
 describe("same-origin tile retry", () => {
   const origin = "https://winegis.com";
   const own = new Set([408, 429, 500, 502, 503, 504]);
@@ -81,7 +115,21 @@ describe("same-origin tile retry", () => {
     }, origin);
     expect(out.a).toEqual({ type: "raster", tiles: ["ignretry://winegis.com/ign/maps/world/{z}/{x}/{y}"], tileSize: 256 });
     expect(out.b.tiles).toEqual(["https://tile.example.org/{z}/{x}/{y}.mvt"]);
-    expect(out.c).toEqual({ type: "geojson", data: "/api/avas/geojson" });
+    expect(out.c).toEqual({ type: "geojson", data: "ignretry://winegis.com/api/avas/geojson" });
+  });
+
+  it("wraps same-origin GeoJSON file URLs and leaves inline GeoJSON alone", () => {
+    const inline = { type: "FeatureCollection", features: [] };
+    const out = retrySameOriginSources({
+      file: { type: "geojson", data: "/data/champagne-crus.geojson" },
+      absolute: { type: "geojson", data: `${origin}/api/avas/geojson` },
+      other: { type: "geojson", data: "https://example.org/a.geojson" },
+      inline: { type: "geojson", data: inline },
+    }, origin);
+    expect(out.file.data).toBe("ignretry://winegis.com/data/champagne-crus.geojson");
+    expect(out.absolute.data).toBe("ignretry://winegis.com/api/avas/geojson");
+    expect(out.other.data).toBe("https://example.org/a.geojson");
+    expect(out.inline.data).toBe(inline);
   });
 
   it("retries a 502 on our own tiles but answers a 404 once", async () => {
