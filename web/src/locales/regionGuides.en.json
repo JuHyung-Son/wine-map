@@ -26,9 +26,9 @@
   },
   "regions": {
     "burgundy": {
-      "title": "Burgundy Wine Map: Interactive Regions & Villages",
+      "title": "Burgundy Wine Map: Interactive 3D Map of Climats",
       "h1": "Burgundy Wine Map: Regions, Villages & Climats",
-      "description": "Interactive Burgundy wine map: Chablis, Côte de Nuits, Côte de Beaune, Chalonnaise and Mâconnais, with 84 appellations, Grand Cru climats, domaines.",
+      "description": "Interactive 3D Burgundy wine map: Chablis to the Mâconnais, 84 appellations, 33 Grand Cru, Premier Cru climats and domaines.",
       "intro": "Burgundy (Bourgogne) labels name places at four levels: a regional appellation, a village, a Premier Cru climat or a single Grand Cru. This interactive Burgundy wine map puts those names on the ground, from Chablis in the north to the Mâconnais in the south, so you can see where a village or vineyard sits before you compare bottles. This guide covers the five regions, the 84 appellations, the climats of the Côte d'Or and how to read a label before you open the map.",
       "sections": [
         {
@@ -46,6 +46,14 @@
         {
           "title": "Burgundy's four levels: regional, village, Premier Cru and Grand Cru",
           "text": "According to the BIVB, Burgundy has 84 appellations: 7 regional, 44 village and 33 Grand Cru, with Premier Cru climats classified inside the village appellations. A Premier Cru is not an appellation of its own. It is a named climat within a village appellation, written on the label after the village, as in Chablis Premier Cru Montée de Tonnerre. A Grand Cru is an appellation of its own, and its label shows the climat name instead of the village, as in Corton, Montrachet or Clos de Tart. On the map, regional and village appellations are drawn as outlined areas and Premier Cru and Grand Cru vineyards sit inside them."
+        },
+        {
+          "title": "Burgundy appellations on the map: 7 regional and 44 village names",
+          "text": "The map holds all 84 Burgundy appellations in the BIVB's count and outlines 79 of them. The 7 regional appellations are Bourgogne, Bourgogne Aligoté, Bourgogne Mousseux, Bourgogne Passe-tout-grains, Coteaux Bourguignons, Crémant de Bourgogne and Mâcon; only Bourgogne and Mâcon are drawn as outlines, and the other five are listed in the map's index. The 44 village appellations, grouped as the map groups them: Chablis and the Grand Auxerrois (5): Chablis, Petit Chablis, Irancy, Saint-Bris and Vézelay. Côte de Nuits (9): Marsannay, Fixin, Gevrey-Chambertin, Morey-Saint-Denis, Chambolle-Musigny, Vougeot, Vosne-Romanée, Nuits-Saint-Georges and Côte de Nuits-Villages. Côte de Beaune (20): Ladoix, Aloxe-Corton, Pernand-Vergelesses, Savigny-lès-Beaune, Chorey-lès-Beaune, Beaune, Pommard, Volnay, Monthélie, Auxey-Duresses, Saint-Romain, Meursault, Blagny, Puligny-Montrachet, Chassagne-Montrachet, Saint-Aubin, Santenay, Maranges, Côte de Beaune and Côte de Beaune-Villages. Côte Chalonnaise (5): Bouzeron, Rully, Mercurey, Givry and Montagny. Mâconnais (5): Pouilly-Fuissé, Pouilly-Loché, Pouilly-Vinzelles, Saint-Véran and Viré-Clessé. Premier Cru climats sit inside these village names rather than in a list of their own."
+        },
+        {
+          "title": "The 33 Grand Cru appellations on the Burgundy map",
+          "text": "The BIVB counts 33 Grand Cru appellations, and the map shows all 33. Côte de Nuits (24): Chambertin, Chambertin-Clos de Bèze, Chapelle-Chambertin, Charmes-Chambertin, Griotte-Chambertin, Latricières-Chambertin, Mazis-Chambertin, Mazoyères-Chambertin, Ruchottes-Chambertin, Clos de la Roche, Clos Saint-Denis, Clos des Lambrays, Clos de Tart, Bonnes-Mares, Musigny, Clos de Vougeot, Échezeaux, Grands-Échezeaux, Romanée-Conti, La Romanée, La Tâche, Richebourg, Romanée-Saint-Vivant and La Grande Rue. Côte de Beaune (8): Corton, Corton-Charlemagne, Charlemagne, Montrachet, Bâtard-Montrachet, Bienvenues-Bâtard-Montrachet, Chevalier-Montrachet and Criots-Bâtard-Montrachet. Chablis (1): Chablis Grand Cru, whose seven climats are Blanchot, Bougros, Les Clos, Grenouilles, Preuses, Valmur and Vaudésir. Charlemagne is a legal appellation that is not currently used on labels; the BIVB says its area lies inside Corton-Charlemagne, so those wines are sold under that name."
         },
         {
           "title": "How to read a Burgundy label: village, climat, Grand Cru",
@@ -119,7 +127,7 @@
         },
         {
           "title": "Côte de Beaune: reds around Beaune, whites from Meursault south",
-          "text": "The Côte de Beaune covers 20 km from Ladoix-Serrigny to the Maranges. Around the town of Beaune the vineyards are mainly planted with Pinot Noir, in Volnay, Pommard and Ladoix among others, and Chardonnay makes a few marvels on the hill of Corton. From Meursault onwards Chardonnay dominates, according to the BIVB. The map shows these villages and the Côte de Beaune Grand Crus, among them Corton, Corton-Charlemagne and Montrachet. The BIVB's list for the Côte de Beaune counts 20 village-level appellations, from Aloxe-Corton and Auxey-Duresses to Santenay and Savigny-lès-Beaune, and seven Grands Crus. Montrachet is the cradle of five of the white ones: Montrachet, Bâtard-Montrachet, Chevalier-Montrachet, Bienvenues-Bâtard-Montrachet and Criots-Bâtard-Montrachet. Saint-Aubin and Santenay are what the BIVB calls less well-known treasures.",
+          "text": "The Côte de Beaune covers 20 km from Ladoix-Serrigny to the Maranges. Around the town of Beaune the vineyards are mainly planted with Pinot Noir, in Volnay, Pommard and Ladoix among others, and Chardonnay makes a few marvels on the hill of Corton. From Meursault onwards Chardonnay dominates, according to the BIVB. The map shows these villages and the Côte de Beaune Grand Crus, among them Corton, Corton-Charlemagne and Montrachet. The BIVB's list for the Côte de Beaune counts 20 village-level appellations, from Aloxe-Corton and Auxey-Duresses to Santenay and Savigny-lès-Beaune, and seven Grands Crus in use. Montrachet is the cradle of five of the white ones: Montrachet, Bâtard-Montrachet, Chevalier-Montrachet, Bienvenues-Bâtard-Montrachet and Criots-Bâtard-Montrachet. Saint-Aubin and Santenay are what the BIVB calls less well-known treasures.",
           "links": [
             {
               "name": "Aloxe-Corton",
@@ -348,6 +356,10 @@
               "id": "rhone"
             }
           ]
+        },
+        {
+          "title": "Burgundy questions answered",
+          "text": "How many appellations does Burgundy have? The BIVB counts 84: 7 regional, 44 village and 33 Grand Cru. Premier Cru climats are not appellations of their own. What is the difference between Premier Cru and Grand Cru? A Premier Cru is a named climat inside a village appellation, so the label shows the village and the climat, as in Chablis Premier Cru Montée de Tonnerre. A Grand Cru is an appellation of its own, and its name replaces the village on the label, as in Corton, Montrachet or Clos de Tart. How many Grand Crus are there and where are they? There are 33: 24 in the Côte de Nuits, 8 in the Côte de Beaune and Chablis Grand Cru. Which grapes matter most? Chardonnay covers 57 percent of the vineyard and Pinot Noir 34 percent, according to the BIVB's 2025 figures. Where do I start on the map? Pick one of the five regions, open a village such as Gevrey-Chambertin or Meursault, then compare the climats inside it."
         }
       ],
       "limitations": "The detailed vineyard view focuses on the coverage present in WineGIS, particularly the Côte d’Or. It is not a complete parcel inventory for all Burgundy. INAO reference boundaries, locality names and producer information have different meanings; they do not establish current ownership, and not every producer has a pin. Published totals of Premier Cru climats differ between sources, so use the map and the appellation rules rather than a single count."
@@ -646,8 +658,8 @@
       "limitations": "Not every Napa Valley vineyard has a verified location in WineGIS. Approximate and unresolved locations remain distinct from confirmed information. AVA map layers are references; the official federal descriptions take precedence. Climate, elevation and soil descriptions summarise the Napa Valley Vintners' AVA profiles, and acreage and grape figures come from its fast-facts sheet, which cites the 2024 Napa County Crop Report; they change over time. Personal markers are your notes, not verified vineyard records."
     },
     "bordeaux": {
-      "title": "Bordeaux Wine Map: Appellations, Left & Right Bank",
-      "description": "Interactive Bordeaux wine map of the Left and Right Bank: Médoc, Pauillac, Margaux, Saint-Émilion, Pomerol, Sauternes and 191 classified châteaux.",
+      "title": "Bordeaux Wine Map: 3D Map of Appellations",
+      "description": "Interactive 3D Bordeaux wine map: Médoc, Pauillac, Margaux, Saint-Émilion, Pomerol, Sauternes, 43 appellation names and 191 classified châteaux.",
       "intro": "A Bordeaux label can name a regional appellation, a commune appellation such as Pauillac or Saint-Émilion, and sometimes a classification. This interactive Bordeaux wine map shows the appellation zones of the Gironde, from the Médoc and Graves to Saint-Émilion, Pomerol and Entre-deux-Mers, together with 191 classified châteaux. Find the place first, then compare the bottles. This guide explains the Left and Right Bank, the main appellations, the grapes and the classifications before you open the map.",
       "sections": [
         {
@@ -853,6 +865,10 @@
           ]
         },
         {
+          "title": "Bordeaux appellations on the map: 43 names in six areas",
+          "text": "The map lists 43 Bordeaux appellation names, grouped as its navigation groups them, and draws 33 of them as zones. Médoc (8): Médoc, Haut-Médoc, Margaux, Saint-Julien, Pauillac, Saint-Estèphe, Listrac-Médoc and Moulis. Graves and Sauternes (6): Graves, Graves Supérieures, Pessac-Léognan, Cérons, Sauternes and Barsac. Saint-Émilion, Pomerol and Fronsac (12): Saint-Émilion, Saint-Émilion Grand Cru, Lussac-Saint-Émilion, Montagne-Saint-Émilion, Puisseguin-Saint-Émilion, Saint-Georges-Saint-Émilion, Pomerol, Lalande-de-Pomerol, Fronsac, Canon Fronsac, Côtes de Bordeaux Castillon and Côtes de Bordeaux Francs. Entre-deux-Mers (11): Entre-deux-Mers, Entre-deux-Mers Haut-Benauge, Bordeaux Haut-Benauge, Graves de Vayres, Cadillac, Côtes de Bordeaux Cadillac, Côtes de Bordeaux-Saint-Macaire, Premières Côtes de Bordeaux, Loupiac, Sainte-Croix-du-Mont and Sainte-Foy Côtes de Bordeaux. Blaye and Bourg (2): Côtes de Bordeaux Blaye and Côtes de Bourg. Regional names (4): Bordeaux, Bordeaux Supérieur, Crémant de Bordeaux and Côtes de Bordeaux. Ten names are listed in the map's index but not drawn as zones: Bordeaux, Bordeaux Supérieur, Crémant de Bordeaux, Côtes de Bordeaux, Graves Supérieures, Saint-Émilion, Premières Côtes de Bordeaux, Entre-deux-Mers Haut-Benauge, Bordeaux Haut-Benauge and Sainte-Foy Côtes de Bordeaux, which has no boundary in the data."
+        },
+        {
           "title": "Bordeaux classifications: 1855, Graves and Saint-Émilion",
           "text": "The Bordeaux Wine Council lists five classifications: 1855, Graves, Saint-Émilion, Crus Bourgeois du Médoc and Crus Artisans. The map shows 191 classified châteaux from the 1855 Médoc, 1855 Sauternes-Barsac, Graves and Saint-Émilion lists; Crus Bourgeois and Crus Artisans are not on the map. The 1855 classification ranked red wines of the Médoc, one Graves red (Château Haut-Brion) and the sweet whites of Sauternes and Barsac. It was revised once, in 1973, when Château Mouton Rothschild became a First Growth, giving the five red First Growths Lafite Rothschild, Latour, Margaux, Haut-Brion and Mouton Rothschild. The Saint-Émilion classification belongs to the Saint-Émilion Grand Cru appellation and is revised every ten years; INAO's 2022 list names 14 Premiers Grands Crus Classés and 71 Grands Crus Classés. The lists were drawn up at different times under different rules, so a rank in one is not equivalent to a rank in another. The council counts 88 classified growths in 1855, 61 red and 27 sweet white, ranked in five levels for red wines and three for white, and says Napoleon III asked the brokers to rank estates by their reputation and the prices of their most recent vintages.",
           "links": [
@@ -958,14 +974,19 @@
               "id": "napa-valley"
             }
           ]
+        },
+        {
+          "title": "Bordeaux questions answered",
+          "text": "How many appellations does Bordeaux have? The Bordeaux Wine Council counts 65 AOCs. The WineGIS map lists 43 appellation names and draws 33 as zones, so it is not a complete list of the 65. What are the Left Bank and the Right Bank? They are positions on the water, not appellations: the Médoc and Graves lie on the left of the Garonne and the Gironde, Saint-Émilion, Pomerol and Fronsac on the right of the Dordogne, and Entre-deux-Mers between the two rivers. Is Pomerol classified? No. The council says Pomerol has never attempted an official classification, unlike the Médoc and Sauternes in 1855 or Saint-Émilion. What was the 1855 classification? It ranked red wines of the Médoc, one Graves red (Château Haut-Brion) and the sweet whites of Sauternes and Barsac. The council counts 88 classified growths, 61 red and 27 sweet white, and it was revised once, in 1973, when Château Mouton Rothschild became a First Growth."
         }
       ],
-      "limitations": "WineGIS shows INAO reference boundaries for Bordeaux appellations, 191 classified châteaux and producers with a verified location. It is not a complete list of Bordeaux estates or a map of vineyard ownership, and not every producer has a pin. Classifications can change between editions; consult the official sources for current status."
+      "limitations": "WineGIS shows INAO reference boundaries for Bordeaux appellations, 191 classified châteaux and producers with a verified location. It is not a complete list of Bordeaux estates or a map of vineyard ownership, and not every producer has a pin. Classifications can change between editions; consult the official sources for current status.",
+      "h1": "Bordeaux Appellations Map: Left Bank, Right Bank & Châteaux"
     },
     "champagne": {
-      "title": "Champagne Wine Map: Districts & Grand Cru Villages",
+      "title": "Champagne Wine Map: Interactive 3D Map of Crus",
       "h1": "Champagne Wine Map: Grand Cru and Premier Cru Villages",
-      "description": "Champagne wine map: Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar, 17 Grand Cru and 42 Premier Cru villages, grapes and styles.",
+      "description": "Interactive 3D Champagne wine map: Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar, 17 Grand Cru and 42 Premier Cru villages.",
       "intro": "Champagne is both a wine and a place: a vineyard of about 34,200 hectares and 319 villages, called crus, some 90 miles east of Paris, where the appellation law allows sparkling wine to carry the name. This Champagne wine map shows how that vineyard divides into districts, which villages may print Grand Cru or Premier Cru on a label, and how grapes, soil and cellar rules shape the glass. Use the guide to place a village, a district or a house on the map before you compare bottles.",
       "sections": [
         {
@@ -1092,7 +1113,7 @@
         },
         {
           "title": "Champagne questions answered",
-          "text": "Can sparkling wine from elsewhere be called Champagne? No: the Comité Champagne describes it as a 100 percent French product made only in this region. How many Grand Cru villages are there? Seventeen, plus 42 Premier Cru villages, all in the Marne. Does a vintage date mean a better wine? It means the wine is from a single harvest and aged at least thirty-six months; the rules set a minimum ageing, not a quality grade. Is Brut the driest style? No, Brut Nature and Extra Brut are drier. Where should I start on the map? Pick one district, such as the Côte des Blancs, open a Grand Cru village such as Avize or Cramant, then compare it with a village in the Montagne de Reims."
+          "text": "Can sparkling wine from elsewhere be called Champagne? No: the Comité Champagne describes it as a 100 percent French product made only in this region. How many Grand Cru villages are there? Seventeen, plus 42 Premier Cru villages, all in the Marne. Does a vintage date mean a better wine? It means the wine is from a single harvest and aged at least thirty-six months; the rules set a minimum ageing, not a quality grade. Is Brut the driest style? No, Brut Nature and Extra Brut are drier. Where should I start on the map? Pick one district, such as the Côte des Blancs, open a Grand Cru village such as Avize or Cramant, then compare it with a village in the Montagne de Reims. How big is the Champagne vineyard? About 34,200 hectares in 2025, spread over 319 villages and five départements, according to the Comité Champagne. Which villages are Grand Cru? The 17 Grand Cru villages are Ambonnay, Avize, Aÿ, Beaumont-sur-Vesle, Bouzy, Chouilly, Cramant, Louvois, Mailly-Champagne, Le Mesnil-sur-Oger, Oger, Oiry, Puisieulx, Sillery, Tours-sur-Marne, Verzenay and Verzy."
         }
       ],
       "limitations": "WineGIS shows Champagne communes, district colours and cadastral parcels as reference layers. They are not the official AOC boundary, and a parcel on the map is not proof that it is planted or entitled to the appellation. Producer pins show a registered location, not the source of every grape. Hectare, village and grape figures come from the Comité Champagne's 2025 figures and change each year; the Grand Cru and Premier Cru lists and the ageing minimums come from the appellation rules approved in 2025. Check the official rules for any legal detail."
@@ -1212,13 +1233,29 @@
       "limitations": "AVA outlines in WineGIS are reference boundaries from the TTB AVA Map Explorer; the legal definitions in 27 CFR Part 9 take precedence. Producer and vineyard coverage is partial and does not represent ownership."
     },
     "alsace": {
-      "title": "Alsace wine map: Grand Cru sites and appellations",
-      "description": "Explore Alsace on a wine map: the Alsace and Crémant d’Alsace appellations, 51 Grand Cru sites and geographical names, and what each boundary does and does not show.",
+      "title": "Alsace Wine Map: 3D Map of 51 Grand Cru Sites",
+      "description": "Interactive 3D Alsace wine map: the Alsace and Crémant d'Alsace appellations, 51 Grand Cru sites and 13 geographical denominations.",
       "intro": "Alsace labels its wines by place. Besides the regional Alsace appellation and the sparkling Crémant d’Alsace, the map shows the Grand Cru sites, so a name on a label can be found and read in its setting.",
       "sections": [
         {
+          "title": "Where is Alsace? A 120 km strip from Marlenheim to Thann",
+          "text": "According to the CIVA, the Alsace wine council, the vineyard runs about 120 km along the Rhine and only a few kilometres wide, from Marlenheim near Strasbourg south to Thann, over 119 communes of the Bas-Rhin and Haut-Rhin, with a small outlier in the north around Cleebourg. It has about 15,500 hectares of AOC vines. The AOC Alsace, recognised in 1962, makes up more than 70 percent of production, and 90 percent of it is white wine."
+        },
+        {
           "title": "Each Grand Cru is its own appellation",
           "text": "The 51 Alsace Grand Cru sites on the CIVA list are independent AOCs, not a step inside Alsace. WineGIS keeps them separate from the regional Alsace appellation, Crémant d’Alsace and the 13 geographical denominations that can appear on labels."
+        },
+        {
+          "title": "The 51 Alsace Grand Cru sites on the map",
+          "text": "The map shows all 51 Alsace Grand Cru appellations, each a named site: Altenberg de Bergbieten, Altenberg de Bergheim, Altenberg de Wolxheim, Brand, Bruderthal, Eichberg, Engelberg, Florimont, Frankstein, Froehn, Furstentum, Geisberg, Gloeckelberg, Goldert, Hatschbourg, Hengst, Kaefferkopf, Kanzlerberg, Kastelberg, Kessler, Kirchberg de Barr, Kirchberg de Ribeauvillé, Kitterlé, Mambourg, Mandelberg, Marckrain, Moenchberg, Muenchberg, Ollwiller, Osterberg, Pfersigberg, Pfingstberg, Praelatenberg, Rangen, Rosacker, Saering, Schlossberg, Schoenenbourg, Sommerberg, Sonnenglanz, Spiegel, Sporen, Steinert, Steingrubler, Steinklotz, Vorbourg, Wiebelsberg, Wineck-Schlossberg, Winzenberg, Zinnkoepfle and Zotzenberg. The INAO says the 51 were recognised between 1975 and 2007 on the sub-Vosges hills at 200 to 400 metres, in the upper parts of the vineyard. The CIVA gives their size as 3 to 80 hectares each and their wines as 4 percent of Alsace production."
+        },
+        {
+          "title": "Alsace Grand Cru grapes, yield and labels",
+          "text": "The CIVA says four grapes are generally allowed in the Grand Cru appellations: Riesling, Muscat, Pinot Gris and Gewurztraminer. There are three exceptions: blends are allowed in Altenberg de Bergheim and Kaefferkopf, and Sylvaner is allowed in Zotzenberg. The base yield is 55 hectolitres per hectare for any grape. The label must show the name of the site and the vintage, and usually the grape unless the wine is a blend; Vendanges Tardives or Sélection de Grains Nobles may be added."
+        },
+        {
+          "title": "The 13 communal denominations of Alsace on the map",
+          "text": "Since October 2011 the AOC Alsace name can be completed by a communal geographical denomination with stricter rules than the regional appellation. The map shows 13: Bergheim, Blienschwiller, Coteaux du Haut-Koenigsbourg, Côte de Rouffach, Côtes de Barr, Klevener de Heiligenstein, Ottrott, Rodern, Saint-Hippolyte, Scherwiller, Val Saint-Grégoire, Vallée Noble and Wolxheim. They are denominations inside the AOC Alsace, not separate appellations."
         },
         {
           "title": "Tell similar names apart",
@@ -1227,18 +1264,35 @@
         {
           "title": "Wines and producers",
           "text": "Producer pages link a house to the names on its labels, for example Domaine Weinbach with Schlossberg and Domaine Zind-Humbrecht with Rangen. Winery locations are not pinned for Alsace, so a producer page shows what is made and under which name, not where the cellar door is."
+        },
+        {
+          "title": "Alsace questions answered",
+          "text": "How many Grand Crus does Alsace have? Fifty-one, each its own appellation inside the Alsace area. Is Alsace Grand Cru a level inside the Alsace appellation? No. Each Grand Cru is its own appellation with a site name on the label, and the CIVA puts them together at 4 percent of production. Which grapes can a Grand Cru use? Generally Riesling, Muscat, Pinot Gris and Gewurztraminer, with the exceptions of Zotzenberg for Sylvaner and Altenberg de Bergheim and Kaefferkopf for blends. Where is Alsace? Along the Rhine in eastern France, in a strip of about 120 km between Marlenheim and Thann."
         }
       ],
-      "limitations": "Boundaries are INAO reference outlines from the 9 November 2026 parcel release. They are not legal plans, planting maps or ownership boundaries; legal definitions come from the INAO plan portal. Alsace’s general lieux-dits are outside this collection, and a Grand Cru name does not by itself describe a wine’s style or quality."
+      "limitations": "Boundaries are INAO reference outlines from the 9 November 2026 parcel release. They are not legal plans, planting maps or ownership boundaries; legal definitions come from the INAO plan portal. Alsace’s general lieux-dits are outside this collection, and a Grand Cru name does not by itself describe a wine’s style or quality.",
+      "h1": "Alsace Grand Cru Map: 51 Sites and Appellations"
     },
     "beaujolais": {
-      "title": "Beaujolais wine map: the ten crus and Beaujolais Villages",
-      "description": "Explore Beaujolais on a wine map: Beaujolais, Beaujolais Villages and the ten crus. Learn how the twelve names relate and what the boundaries do and do not show.",
+      "title": "Beaujolais Wine Map: 3D Map of the 10 Crus",
+      "description": "Interactive 3D Beaujolais wine map: Beaujolais, Beaujolais Villages and the ten crus from Saint-Amour to Brouilly, with producers.",
       "intro": "Beaujolais is organised around twelve names, from the regional Beaujolais to individual crus such as Fleurie and Morgon. The map puts each name in its place so that a label is easier to read.",
       "sections": [
         {
+          "title": "Where is Beaujolais? From Lyon to the Mâconnais",
+          "text": "Inter Beaujolais places the vineyard between Lyon to the south and the Mâconnais to the north, along the Saône on its eastern edge, in two départements, the Rhône and Saône-et-Loire. It reports nearly 13,500 hectares claimed in the 12 appellations as a five-year average, 97 percent of it Gamay. The regional appellations lie mostly in the south, and the communal appellations, the crus, in the north."
+        },
+        {
           "title": "Regional, village and cru names",
           "text": "Inter Beaujolais lists twelve names: Beaujolais, Beaujolais Villages and ten crus (Brouilly, Chénas, Chiroubles, Côte de Brouilly, Fleurie, Juliénas, Morgon, Moulin-à-Vent, Régnié and Saint-Amour). The ten crus and Beaujolais are independent AOCs; WineGIS shows Beaujolais Villages as a geographical designation under the 2026 approved rules."
+        },
+        {
+          "title": "The ten Beaujolais crus on the map, from Saint-Amour to Brouilly",
+          "text": "Inter Beaujolais lists the ten crus from south to north along the Saône: Brouilly, Côte de Brouilly, Régnié, Morgon, Chiroubles, Fleurie, Moulin-à-Vent, Chénas, Juliénas and Saint-Amour. The map shows all ten. Inter Beaujolais describes the ten crus as all red wines, from Gamay noir à jus blanc. Brouilly is the largest at about 1,180 hectares, followed by Morgon at about 1,060, and Moulin-à-Vent lies in both the Rhône and Saône-et-Loire. Inter Beaujolais groups Fleurie, Chiroubles, Côte de Brouilly and Juliénas as the four very steep crus. Hectares are Inter Beaujolais five-year averages."
+        },
+        {
+          "title": "Beaujolais and Beaujolais Villages: the regional names",
+          "text": "Beaujolais and Beaujolais Villages can be red, white or rosé, and they cover the south, the north-east and the slopes around the ten crus. The map shows the Beaujolais appellation and Beaujolais Villages, which WineGIS draws as a geographical designation."
         },
         {
           "title": "Close names, separate crus",
@@ -1247,9 +1301,14 @@
         {
           "title": "Producers and wines",
           "text": "The map lists Beaujolais producers and links their wines to the name on the label, for example Château Thivin’s Côte de Brouilly. Most producers are listed without a pinned winery location, so use the producer page to see what a house makes and under which cru."
+        },
+        {
+          "title": "Beaujolais questions answered",
+          "text": "How many appellations does Beaujolais have? Twelve: Beaujolais, Beaujolais Villages and ten crus. Which is the northernmost cru? Saint-Amour, bordering the Mâcon region, according to Inter Beaujolais. Which grape is Beaujolais made from? Gamay noir à jus blanc is the emblematic grape, with Chardonnay for white wines. What is the difference between a cru and Beaujolais-Villages? A cru is its own communal appellation in the north, and the crus are red only; Beaujolais Villages is a wider name that can be red, white or rosé."
         }
       ],
-      "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps. Commune names that are not designations are not mapped, and a cru name alone does not describe a wine’s style or quality."
+      "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps. Commune names that are not designations are not mapped, and a cru name alone does not describe a wine’s style or quality.",
+      "h1": "Beaujolais Cru Map: The Ten Crus and Beaujolais Villages"
     },
     "loire-valley": {
       "title": "Loire Valley wine map: Sancerre, Chinon, Vouvray, Muscadet and more",

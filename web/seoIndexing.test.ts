@@ -18,7 +18,7 @@ describe("indexing signals", () => {
   it("emits <lastmod> only for guides with a review date, as a plain date", () => {
     expect(lastmodOf("/en/regions/rhone")).toBe("2026-12-08");
     expect(lastmodOf("/ko/regions/rhone")).toBe("2026-12-08");
-    expect(lastmodOf("/en/regions/bordeaux")).toBe("2026-12-07");
+    expect(lastmodOf("/en/regions/bordeaux")).toBe("2026-12-08");
     expect(lastmodOf("/en/regions/burgundy")).toBe("2026-12-08");
     expect(lastmodOf("/")).toBeUndefined();
     expect(lastmodOf("/guide")).toBeUndefined();

@@ -16,6 +16,8 @@ export const REGION_GUIDES = [
     {name:'BIVB · Discovering Bourgogne wines', url:'https://www.bourgogne-wines.com/gallery_files/site/289/290/83968.pdf'},
     {name:'UNESCO · The Climats, terroirs of Burgundy', url:'https://whc.unesco.org/en/list/1425/'},
     {name:'INAO · Vineyard parcel boundaries', url:'https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/'},
+    {name:'BIVB · FAQ: the 33 Grand Cru appellations', url:'https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D'},
+    {name:'BIVB · Corton-Charlemagne (Charlemagne not in use)', url:'https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/gallery_files/site/321/402/79294/79362.pdf'},
   ]},
   {slug:'barolo', reviewed:'2026-12-08', label:'바롤로 와인 지도', region:'barolo', sources:[
     {name:'Consorzio · Barolo DOCG', url:'https://www.langhevini.it/en/le-denominazioni-tutelate-dal-consorzio/barolo-docg/'},
@@ -40,7 +42,7 @@ export const REGION_GUIDES = [
     {name:'Smithsonian · 1973 Chateau Montelena Chardonnay', url:'https://americanhistory.si.edu/collections/object/nmah_1297105'},
   ]},
   // #12: map regions with enough mapped data for a standalone guide.
-  {slug:'bordeaux', reviewed:'2026-12-07', label:'보르도 와인 지도', region:'bordeaux', sources:[
+  {slug:'bordeaux', reviewed:'2026-12-08', label:'보르도 와인 지도', region:'bordeaux', sources:[
     {name:'Bordeaux Wine Council · Classifications', url:'https://www.bordeaux.com/en/classifications/'},
     {name:'Bordeaux Wine Council · Appellations', url:'https://www.bordeaux.com/en/designations/'},
     {name:'Bordeaux Wine Council · 1855 classification', url:'https://bordeaux.com/us/Our-Terroir/Classifications/Grand-Cru-Classes-en-1855'},
@@ -58,6 +60,7 @@ export const REGION_GUIDES = [
     {name:'UNESCO · Jurisdiction of Saint-Emilion', url:'https://whc.unesco.org/en/list/932/'},
     {name:'DRAAF Nouvelle-Aquitaine · Gironde wine sector key figures (June 2026)', url:'https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/essentiel_no80_-_la_filiere_viticole_girondine___chiffres_cles.pdf'},
     {name:'INAO · Vineyard parcel boundaries', url:'https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/'},
+    {name:'Bordeaux Wine Council (CIVB) · L’essentiel des vins de Bordeaux 2025: 65 AOC', url:'https://www.hotellerie-restauration.ac-versailles.fr/IMG/pdf/l_essentiel_des_vins_de_bdx_2025.pdf'},
   ]},
   {slug:'champagne', reviewed:'2026-12-08', label:'샹파뉴 와인 지도', region:'champagne', sources:[
     {name:'Comité Champagne · The Champagne region', url:'https://www.champagne.fr/en/about-champagne/a-great-blended-wine/the-champagne-region'},
@@ -97,15 +100,20 @@ export const REGION_GUIDES = [
     {name:'TTB · AVA Map Explorer', url:'https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer'},
     {name:'eCFR · 27 CFR 9.90 Willamette Valley', url:'https://www.ecfr.gov/current/title-27/section-9.90'},
   ]},
-  {slug:'alsace', reviewed:'2026-12-04', label:'알자스 와인 지도', region:'alsace', sources:[
+  {slug:'alsace', reviewed:'2026-12-08', label:'알자스 와인 지도', region:'alsace', sources:[
     {name:"CIVA · Grands Crus d’Alsace", url:"https://www.vinsalsace.com/fr/grands-crus/"},
     {name:"CIVA · AOC Alsace", url:"https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"},
     {name:"INAO · Vineyard parcel boundaries", url:"https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"},
+    {name:"CIVA · AOC Alsace Grand Cru", url:"https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace-grands-crus/"},
+    {name:"INAO · Alsace Grand Cru", url:"https://www.inao.gouv.fr/node/50"},
+    {name:"CIVA · Press kit: the vineyard", url:"https://www.vinsalsace.com/assets/files/presse/dossier_presse_fr.pdf"},
   ]},
-  {slug:'beaujolais', reviewed:'2026-12-04', label:'보졸레 와인 지도', region:'beaujolais', sources:[
+  {slug:'beaujolais', reviewed:'2026-12-08', label:'보졸레 와인 지도', region:'beaujolais', sources:[
     {name:"Inter Beaujolais · The 12 appellations", url:"https://www.beaujolais.com/decouvrir/nos-12-appellations/"},
     {name:"Beaujolais · 2026 approved specification (Journal officiel)", url:"https://info.agriculture.gouv.fr/boagri/document_administratif-587d5ea5-ef21-44d1-ad87-80a5851ec807/telechargement"},
     {name:"INAO · Vineyard parcel boundaries", url:"https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"},
+    {name:"Inter Beaujolais · Beaujolais handbook", url:"https://carnet.beaujolais.com/en/"},
+    {name:"Inter Beaujolais · Press kit 2025", url:"https://www.beaujolais.com/wp-content/uploads/sites/2/2025/09/Dossier-de-presse-Beaujolais-Nouveaux_2025.pdf"},
   ]},
   {slug:'loire-valley', reviewed:'2026-12-04', label:'루아르 와인 지도', region:'loire', sources:[
     {name:"BIVC · Centre-Loire wines", url:"https://www.vins-centre-loire.com/fr/qui-sommes-nous/"},
