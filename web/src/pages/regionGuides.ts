@@ -74,7 +74,7 @@ export const REGION_GUIDES = [
     {name:'AOC Champagne · Cahier des charges (BO Agri, 31 July 2025)', url:'https://info.agriculture.gouv.fr/boagri/document_administratif-677d59b2-d392-4220-9fa3-e65dbc723244/telechargement'},
     {name:'IGN · ADMIN EXPRESS', url:'https://geoservices.ign.fr/adminexpress'},
   ]},
-  {slug:'rhone', reviewed:'2026-12-08', label:'론 와인 지도', region:'rhone', sources:[
+  {slug:'rhone', reviewed:'2026-12-09', label:'론 와인 지도', region:'rhone', sources:[
     {name:'Inter Rhône · Côtes du Rhône Villages', url:'https://www.vins-rhone.com/en/aoc-cotes-du-rhone-villages'},
     {name:'Inter Rhône · Key figures 2025', url:'https://www.vins-rhone.com/sites/vignoble/files/documentation/2026-05/INTER-RHONE-CHIFFRES-CLES-2025-EN.pdf'},
     {name:'Inter Rhône · Côtes du Rhône AOC', url:'https://www.vins-rhone.com/en/aoc-cotes-du-rhone'},

@@ -125,7 +125,7 @@ describe("translated expanded guides", () => {
     expect(chablisJa).toContain('href="/?lang=ja&amp;region=burgundy&amp;kind=climat&amp;id=chablis-grand-cru-les-clos"');
     expect(pageHTML(shell, "/ko/regions/champagne")).toContain('href="/?lang=ko&amp;region=champagne&amp;kind=producer&amp;id=bollinger"');
     expect(pageHTML(shell, "/ja/regions/napa-valley")).toContain('href="/?lang=ja&amp;region=napa&amp;kind=ava&amp;id=ava-9-134"');
-    expect(pageHTML(shell, "/ko/regions/rhone")).toContain("론 와인 지도: 북부와 남부 론 밸리");
+    expect(pageHTML(shell, "/ko/regions/rhone")).toContain("론 와인 지도: 북부·남부 크뤼 18곳의 3D 지도");
     expect(pageHTML(shell, "/ja/regions/barolo")).toContain("バローロ ワイン地図：DOCG区域、村、MGAエリア");
   });
 });
