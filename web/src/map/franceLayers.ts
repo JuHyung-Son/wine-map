@@ -23,6 +23,22 @@ export function franceOverview(): SourceSpecification {
   };
 }
 
+export const FRANCE_CRU_LABEL_ZOOM = 8;
+
+export function franceCruOverview(): SourceSpecification {
+  return {
+    type: "geojson",
+    data: {
+      type: "FeatureCollection",
+      features: REGION_LIST.flatMap(r => r.france?.crus ? r.france.crus.items.map(cru => ({
+        type: "Feature" as const,
+        properties: { region: r.id, id: cru.id, name: cru.name, color: r.france!.crus!.color },
+        geometry: { type: "Point" as const, coordinates: [...cru.center] },
+      })) : []),
+    },
+  };
+}
+
 export function franceStyle(available: boolean, shown: boolean, picked: string[], base: Basemap): {sources: Record<string, SourceSpecification>; layers: LayerSpecification[]} {
   if (!available) return { sources: {}, layers: [] };
   const colors = REGION_LIST.flatMap(r => r.france ? [r.id, r.france.color] : []);
@@ -30,7 +46,13 @@ export function franceStyle(available: boolean, shown: boolean, picked: string[]
   const detailColors = REGION_LIST.flatMap(r => r.france?.detailColor ? [r.id, r.france.detailColor] : []);
   const detailed = detailColors.length ? ["match", ["get", "region"], ...detailColors, regional] as unknown as ExpressionSpecification : regional;
   const grandCru: ExpressionSpecification = ["boolean", ["get", "grand_cru"], false];
-  const local: ExpressionSpecification = ["case", grandCru, FRANCE_GRAND_CRU_COLOR, detailed];
+  const crus = REGION_LIST.flatMap(r => r.france?.crus ? [r.france.crus] : []);
+  // Cru AOCs keep their colour from the overview on, so the region view already shows where they are.
+  const withCrus = (base: ExpressionSpecification | string): ExpressionSpecification | string => crus.length
+    ? ["case", ...crus.flatMap(c => [["in", ["get", "id"], ["literal", c.items.map(i => i.id)]], c.color]), base] as unknown as ExpressionSpecification
+    : base;
+  const overview = withCrus(regional);
+  const local: ExpressionSpecification = ["case", grandCru, FRANCE_GRAND_CRU_COLOR, withCrus(detailed)];
   const layout = { visibility: shown ? "visible" as const : "none" as const };
   const sat = base === "satellite";
   // Paint broad production zones first and smaller, verified subdivisions on top.
@@ -43,10 +65,11 @@ export function franceStyle(available: boolean, shown: boolean, picked: string[]
         attribution: '<a href="https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao">INAO · Licence Ouverte · reference boundaries</a>',
       },
       "france-overview": franceOverview(),
+      "france-cru-overview": franceCruOverview(),
     },
     layers: [
       { id: "france-fill", type: "fill", source: "france", "source-layer": "areas", minzoom: 6, layout: { ...layout, "fill-sort-key": bySize }, paint: {
-        "fill-color": ["step", ["zoom"], regional, FRANCE_OVERVIEW_END, local],
+        "fill-color": ["step", ["zoom"], overview, FRANCE_OVERVIEW_END, local],
         "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, sat ? 0.43 : 0.53, 10, sat ? 0.31 : 0.43, 15, 0.08],
       } },
       { id: "france-outline", type: "line", source: "france", "source-layer": "outlines", minzoom: FRANCE_OUTLINE_ZOOM, layout, paint: { "line-color": local, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.1, 16, 1.6], "line-opacity": 0.9 } },
@@ -56,6 +79,10 @@ export function franceStyle(available: boolean, shown: boolean, picked: string[]
       { id: "france-pick-line", type: "line", source: "france", "source-layer": "outlines", filter, minzoom: FRANCE_OUTLINE_ZOOM, layout: { ...layout, "line-join": "round" }, paint: { "line-color": C.selected, "line-width": C.selectedWidth } },
       { id: "france-overview-label", type: "symbol", source: "france-overview", minzoom: 6, maxzoom: FRANCE_OVERVIEW_END, layout: { ...layout, "text-field": ["get", "name"], "text-font": ["Source Sans Pro Semibold"], "text-size": ["interpolate", ["linear"], ["zoom"], 6, 13, 9, 18], "text-padding": 12 }, paint: {
         "text-color": sat ? regional : C.ink, "text-halo-color": sat ? C.halo : "#fffdf9", "text-halo-width": 1.8,
+      } },
+      // Tile labels start at FRANCE_OVERVIEW_END; cru names fill the step just before it (the Beaujolais region view).
+      { id: "france-cru-overview-label", type: "symbol", source: "france-cru-overview", minzoom: FRANCE_CRU_LABEL_ZOOM, maxzoom: FRANCE_OVERVIEW_END, layout: { ...layout, "text-field": ["get", "name"], "text-font": ["Source Sans Pro Semibold"], "text-size": 11.5, "text-padding": 1, "text-variable-anchor": ["center", "left", "right", "top", "bottom"], "text-radial-offset": 0.4 }, paint: {
+        "text-color": sat ? "#fffdf9" : C.ink, "text-halo-color": sat ? ["get", "color"] : "#fffdf9", "text-halo-width": 1.6,
       } },
       { id: "france-label", type: "symbol", source: "france", "source-layer": "labels", minzoom: FRANCE_OVERVIEW_END, layout: { ...layout, "text-field": ["get", "name"], "text-font": ["Source Sans Pro Semibold"], "text-size": ["interpolate", ["linear"], ["zoom"], 9, 12, 13, 15, 16, 16], "text-padding": 8 }, paint: {
         "text-color": sat ? ["case", grandCru, FRANCE_GRAND_CRU_COLOR, C.text] : C.ink, "text-halo-color": sat ? C.halo : "#fffdf9", "text-halo-width": 1.5,

@@ -406,7 +406,7 @@ export function MapView(props: Props) {
       const regionLayers=map.getStyle().layers.filter(l=>l.id.endsWith("-boundary-fill")).map(l=>l.id);
       const municipalLayers=map.getStyle().layers.filter(l=>/-municipal-boundary-(hit|label|outline)$/.test(l.id)).map(l=>l.id);
       const geoLayers=map.getStyle().layers.filter(l=>/-geography-(fill|label)$/.test(l.id)).map(l=>l.id);
-      const layers = [...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-cru-label", "cp-cru-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill", "france-overview-label", "france-label", "france-fill"].filter(shown);
+      const layers = [...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-cru-label", "cp-cru-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill", "france-cru-overview-label", "france-overview-label", "france-label", "france-fill"].filter(shown);
       if (!layers.length) return null;
       const feats = map.queryRenderedFeatures(point, { layers });
       const top = (layer: string) => {
@@ -416,6 +416,8 @@ export function MapView(props: Props) {
       };
       const origin = top("region-origin-label");
       if(origin) return {kind:"region",id:String(origin.properties.regionId),name:String(origin.properties.name)};
+      const franceCru = top("france-cru-overview-label");
+      if (franceCru) return {kind:"fr", id:String(franceCru.properties.id), name:String(franceCru.properties.name)};
       const franceRegion = top("france-overview-label");
       if (franceRegion) return {kind:"region", id:String(franceRegion.properties.region), name:String(franceRegion.properties.name)};
       const label = top("cp-lieu-label");

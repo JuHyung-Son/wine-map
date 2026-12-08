@@ -33,7 +33,12 @@
         "inao_ids": [
           "4"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Bergbieten. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 28.8 ha.",
+          "ko": "코뮌: Bergbieten. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 28.8ha입니다.",
+          "ja": "コミューン：Bergbieten。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約28.8haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-altenberg-de-bergheim",
@@ -42,7 +47,12 @@
         "inao_ids": [
           "5"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Bergheim. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 33.9 ha. Blends led by Riesling are allowed.",
+          "ko": "코뮌: Bergheim. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 33.9ha입니다. 리슬링 중심 블렌드가 허용됩니다.",
+          "ja": "コミューン：Bergheim。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約33.9haです。リースリング主体のブレンドが認められています。"
+        }
       },
       {
         "id": "alsace-grand-cru-altenberg-de-wolxheim",
@@ -51,7 +61,12 @@
         "inao_ids": [
           "6"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Wolxheim. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 32.2 ha.",
+          "ko": "코뮌: Wolxheim. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 32.2ha입니다.",
+          "ja": "コミューン：Wolxheim。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約32.2haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-brand",
@@ -60,7 +75,12 @@
         "inao_ids": [
           "7"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Turckheim. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 56.7 ha.",
+          "ko": "코뮌: Turckheim. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 56.7ha입니다.",
+          "ja": "コミューン：Turckheim。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約56.7haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-bruderthal",
@@ -69,7 +89,12 @@
         "inao_ids": [
           "8"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Molsheim. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 19.0 ha.",
+          "ko": "코뮌: Molsheim. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 19.0ha입니다.",
+          "ja": "コミューン：Molsheim。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約19.0haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-eichberg",
@@ -78,7 +103,12 @@
         "inao_ids": [
           "9"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Eguisheim. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 59.2 ha.",
+          "ko": "코뮌: Eguisheim. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 59.2ha입니다.",
+          "ja": "コミューン：Eguisheim。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約59.2haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-engelberg",
@@ -87,7 +117,12 @@
         "inao_ids": [
           "10"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Dahlenheim and Scharrachbergheim-Irmstett. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 14.6 ha.",
+          "ko": "코뮌: Dahlenheim·Scharrachbergheim-Irmstett. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 14.6ha입니다.",
+          "ja": "コミューン：Dahlenheim・Scharrachbergheim-Irmstett。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約14.6haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-florimont",
@@ -96,7 +131,12 @@
         "inao_ids": [
           "11"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Ingersheim and Katzenthal. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 20.5 ha.",
+          "ko": "코뮌: Ingersheim·Katzenthal. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 20.5ha입니다.",
+          "ja": "コミューン：Ingersheim・Katzenthal。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約20.5haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-frankstein",
@@ -105,7 +145,12 @@
         "inao_ids": [
           "12"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Dambach-la-Ville. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 56.5 ha.",
+          "ko": "코뮌: Dambach-la-Ville. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 56.5ha입니다.",
+          "ja": "コミューン：Dambach-la-Ville。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約56.5haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-froehn",
@@ -114,7 +159,12 @@
         "inao_ids": [
           "13"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Zellenberg. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 14.3 ha.",
+          "ko": "코뮌: Zellenberg. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 14.3ha입니다.",
+          "ja": "コミューン：Zellenberg。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約14.3haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-furstentum",
@@ -123,7 +173,12 @@
         "inao_ids": [
           "14"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Kaysersberg Vignoble. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 30.3 ha.",
+          "ko": "코뮌: Kaysersberg Vignoble. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 30.3ha입니다.",
+          "ja": "コミューン：Kaysersberg Vignoble。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約30.3haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-geisberg",
@@ -132,7 +187,12 @@
         "inao_ids": [
           "15"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Ribeauvillé. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 7.9 ha.",
+          "ko": "코뮌: Ribeauvillé. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 7.9ha입니다.",
+          "ja": "コミューン：Ribeauvillé。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約7.9haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-gloeckelberg",
@@ -141,7 +201,12 @@
         "inao_ids": [
           "16"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Rodern and Saint-Hippolyte. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 22.5 ha.",
+          "ko": "코뮌: Rodern·Saint-Hippolyte. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 22.5ha입니다.",
+          "ja": "コミューン：Rodern・Saint-Hippolyte。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約22.5haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-goldert",
@@ -150,7 +215,12 @@
         "inao_ids": [
           "17"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Gueberschwihr. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 44.9 ha.",
+          "ko": "코뮌: Gueberschwihr. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 44.9ha입니다.",
+          "ja": "コミューン：Gueberschwihr。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約44.9haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-hatschbourg",
@@ -159,7 +229,12 @@
         "inao_ids": [
           "18"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Hattstatt and Vœgtlinshoffen. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 44.1 ha.",
+          "ko": "코뮌: Hattstatt·Vœgtlinshoffen. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 44.1ha입니다.",
+          "ja": "コミューン：Hattstatt・Vœgtlinshoffen。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約44.1haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-hengst",
@@ -168,7 +243,12 @@
         "inao_ids": [
           "19"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Wintzenheim. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 53.6 ha. Since 2022 it may also be a red wine from Pinot Noir.",
+          "ko": "코뮌: Wintzenheim. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 53.6ha입니다. 2022년부터 피노 누아 레드 와인도 허용됩니다.",
+          "ja": "コミューン：Wintzenheim。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約53.6haです。2022年からピノ・ノワールの赤ワインも認められています。"
+        }
       },
       {
         "id": "alsace-grand-cru-kaefferkopf",
@@ -177,7 +257,12 @@
         "inao_ids": [
           "1765"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Ammerschwihr. Recognised as a Grand Cru in 2007. The INAO open boundary covers about 73.7 ha. It was the 51st and latest Grand Cru; blends led by Gewurztraminer are allowed.",
+          "ko": "코뮌: Ammerschwihr. 2007년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 73.7ha입니다. 51번째이자 가장 최근의 그랑 크뤼이며, 게뷔르츠트라미너 중심 블렌드가 허용됩니다.",
+          "ja": "コミューン：Ammerschwihr。2007年にグラン・クリュに認定されました。INAO公開境界の面積は約73.7haです。51番目で最新のグラン・クリュで、ゲヴュルツトラミネール主体のブレンドが認められています。"
+        }
       },
       {
         "id": "alsace-grand-cru-kanzlerberg",
@@ -186,7 +271,12 @@
         "inao_ids": [
           "20"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Bergheim. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 3.3 ha.",
+          "ko": "코뮌: Bergheim. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 3.3ha입니다.",
+          "ja": "コミューン：Bergheim。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約3.3haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-kastelberg",
@@ -195,7 +285,12 @@
         "inao_ids": [
           "2481"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Andlau. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 5.8 ha.",
+          "ko": "코뮌: Andlau. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 5.8ha입니다.",
+          "ja": "コミューン：Andlau。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約5.8haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-kessler",
@@ -204,7 +299,12 @@
         "inao_ids": [
           "22"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Guebwiller. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 27.4 ha.",
+          "ko": "코뮌: Guebwiller. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 27.4ha입니다.",
+          "ja": "コミューン：Guebwiller。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約27.4haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-kirchberg-de-barr",
@@ -213,7 +313,12 @@
         "inao_ids": [
           "23"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Barr. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 41.0 ha. Since 2022 it may also be a red wine from Pinot Noir.",
+          "ko": "코뮌: Barr. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 41.0ha입니다. 2022년부터 피노 누아 레드 와인도 허용됩니다.",
+          "ja": "コミューン：Barr。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約41.0haです。2022年からピノ・ノワールの赤ワインも認められています。"
+        }
       },
       {
         "id": "alsace-grand-cru-kirchberg-de-ribeauville",
@@ -222,7 +327,12 @@
         "inao_ids": [
           "24"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Ribeauvillé. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 10.9 ha.",
+          "ko": "코뮌: Ribeauvillé. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 10.9ha입니다.",
+          "ja": "コミューン：Ribeauvillé。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約10.9haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-kitterle",
@@ -231,7 +341,12 @@
         "inao_ids": [
           "25"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Guebwiller. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 25.0 ha.",
+          "ko": "코뮌: Guebwiller. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 25.0ha입니다.",
+          "ja": "コミューン：Guebwiller。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約25.0haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-mambourg",
@@ -240,7 +355,12 @@
         "inao_ids": [
           "26"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Kaysersberg Vignoble. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 61.0 ha.",
+          "ko": "코뮌: Kaysersberg Vignoble. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 61.0ha입니다.",
+          "ja": "コミューン：Kaysersberg Vignoble。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約61.0haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-mandelberg",
@@ -249,7 +369,12 @@
         "inao_ids": [
           "27"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Beblenheim and Mittelwihr. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 21.8 ha.",
+          "ko": "코뮌: Beblenheim·Mittelwihr. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 21.8ha입니다.",
+          "ja": "コミューン：Beblenheim・Mittelwihr。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約21.8haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-marckrain",
@@ -258,7 +383,12 @@
         "inao_ids": [
           "28"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Bennwihr and Kaysersberg Vignoble. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 52.8 ha.",
+          "ko": "코뮌: Bennwihr·Kaysersberg Vignoble. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 52.8ha입니다.",
+          "ja": "コミューン：Bennwihr・Kaysersberg Vignoble。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約52.8haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-moenchberg",
@@ -267,7 +397,12 @@
         "inao_ids": [
           "29"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Andlau and Eichhoffen. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 11.3 ha.",
+          "ko": "코뮌: Andlau·Eichhoffen. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 11.3ha입니다.",
+          "ja": "コミューン：Andlau・Eichhoffen。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約11.3haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-muenchberg",
@@ -276,7 +411,12 @@
         "inao_ids": [
           "30"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Nothalten. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 17.6 ha.",
+          "ko": "코뮌: Nothalten. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 17.6ha입니다.",
+          "ja": "コミューン：Nothalten。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約17.6haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-ollwiller",
@@ -285,7 +425,12 @@
         "inao_ids": [
           "31"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Wuenheim. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 34.4 ha.",
+          "ko": "코뮌: Wuenheim. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 34.4ha입니다.",
+          "ja": "コミューン：Wuenheim。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約34.4haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-osterberg",
@@ -294,7 +439,12 @@
         "inao_ids": [
           "32"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Ribeauvillé. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 25.1 ha.",
+          "ko": "코뮌: Ribeauvillé. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 25.1ha입니다.",
+          "ja": "コミューン：Ribeauvillé。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約25.1haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-pfersigberg",
@@ -303,7 +453,12 @@
         "inao_ids": [
           "33"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Eguisheim and Wettolsheim. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 71.4 ha.",
+          "ko": "코뮌: Eguisheim·Wettolsheim. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 71.4ha입니다.",
+          "ja": "コミューン：Eguisheim・Wettolsheim。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約71.4haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-pfingstberg",
@@ -312,7 +467,12 @@
         "inao_ids": [
           "34"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Orschwihr. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 26.7 ha.",
+          "ko": "코뮌: Orschwihr. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 26.7ha입니다.",
+          "ja": "コミューン：Orschwihr。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約26.7haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-praelatenberg",
@@ -321,7 +481,12 @@
         "inao_ids": [
           "35"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Kintzheim. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 19.4 ha.",
+          "ko": "코뮌: Kintzheim. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 19.4ha입니다.",
+          "ja": "コミューン：Kintzheim。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約19.4haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-rangen",
@@ -330,7 +495,12 @@
         "inao_ids": [
           "36"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Thann and Vieux-Thann. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 19.9 ha.",
+          "ko": "코뮌: Thann·Vieux-Thann. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 19.9ha입니다.",
+          "ja": "コミューン：Thann・Vieux-Thann。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約19.9haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-rosacker",
@@ -339,7 +509,12 @@
         "inao_ids": [
           "37"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Hunawihr. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 25.6 ha.",
+          "ko": "코뮌: Hunawihr. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 25.6ha입니다.",
+          "ja": "コミューン：Hunawihr。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約25.6haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-saering",
@@ -348,7 +523,12 @@
         "inao_ids": [
           "38"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Guebwiller. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 26.1 ha.",
+          "ko": "코뮌: Guebwiller. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 26.1ha입니다.",
+          "ja": "コミューン：Guebwiller。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約26.1haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-schlossberg",
@@ -357,7 +537,12 @@
         "inao_ids": [
           "39"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Kaysersberg Vignoble. Recognised as a Grand Cru in 1975. The INAO open boundary covers about 78.8 ha. It was the first Alsace Grand Cru.",
+          "ko": "코뮌: Kaysersberg Vignoble. 1975년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 78.8ha입니다. 알자스 최초의 그랑 크뤼입니다.",
+          "ja": "コミューン：Kaysersberg Vignoble。1975年にグラン・クリュに認定されました。INAO公開境界の面積は約78.8haです。アルザスで最初のグラン・クリュです。"
+        }
       },
       {
         "id": "alsace-grand-cru-schoenenbourg",
@@ -366,7 +551,12 @@
         "inao_ids": [
           "40"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Riquewihr and Zellenberg. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 52.9 ha.",
+          "ko": "코뮌: Riquewihr·Zellenberg. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 52.9ha입니다.",
+          "ja": "コミューン：Riquewihr・Zellenberg。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約52.9haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-sommerberg",
@@ -375,7 +565,12 @@
         "inao_ids": [
           "41"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Katzenthal and Niedermorschwihr. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 27.7 ha.",
+          "ko": "코뮌: Katzenthal·Niedermorschwihr. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 27.7ha입니다.",
+          "ja": "コミューン：Katzenthal・Niedermorschwihr。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約27.7haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-sonnenglanz",
@@ -384,7 +579,12 @@
         "inao_ids": [
           "42"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Beblenheim. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 32.8 ha.",
+          "ko": "코뮌: Beblenheim. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 32.8ha입니다.",
+          "ja": "コミューン：Beblenheim。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約32.8haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-spiegel",
@@ -393,7 +593,12 @@
         "inao_ids": [
           "43"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Bergholtz and Guebwiller. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 17.4 ha.",
+          "ko": "코뮌: Bergholtz·Guebwiller. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 17.4ha입니다.",
+          "ja": "コミューン：Bergholtz・Guebwiller。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約17.4haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-sporen",
@@ -402,7 +607,12 @@
         "inao_ids": [
           "44"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Riquewihr. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 23.4 ha.",
+          "ko": "코뮌: Riquewihr. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 23.4ha입니다.",
+          "ja": "コミューン：Riquewihr。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約23.4haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-steinert",
@@ -411,7 +621,12 @@
         "inao_ids": [
           "45"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Pfaffenheim and Westhalten. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 38.8 ha.",
+          "ko": "코뮌: Pfaffenheim·Westhalten. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 38.8ha입니다.",
+          "ja": "コミューン：Pfaffenheim・Westhalten。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約38.8haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-steingrubler",
@@ -420,7 +635,12 @@
         "inao_ids": [
           "46"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Wettolsheim. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 23.0 ha.",
+          "ko": "코뮌: Wettolsheim. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 23.0ha입니다.",
+          "ja": "コミューン：Wettolsheim。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約23.0haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-steinklotz",
@@ -429,7 +649,12 @@
         "inao_ids": [
           "47"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Marlenheim. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 40.9 ha.",
+          "ko": "코뮌: Marlenheim. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 40.9ha입니다.",
+          "ja": "コミューン：Marlenheim。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約40.9haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-vorbourg",
@@ -438,7 +663,12 @@
         "inao_ids": [
           "48"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Rouffach and Westhalten. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 72.3 ha.",
+          "ko": "코뮌: Rouffach·Westhalten. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 72.3ha입니다.",
+          "ja": "コミューン：Rouffach・Westhalten。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約72.3haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-wiebelsberg",
@@ -447,7 +677,12 @@
         "inao_ids": [
           "49"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Andlau. Recognised as a Grand Cru in 1983. The INAO open boundary covers about 12.2 ha.",
+          "ko": "코뮌: Andlau. 1983년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 12.2ha입니다.",
+          "ja": "コミューン：Andlau。1983年にグラン・クリュに認定されました。INAO公開境界の面積は約12.2haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-wineck-schlossberg",
@@ -456,7 +691,12 @@
         "inao_ids": [
           "50"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Ammerschwihr and Katzenthal. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 27.6 ha.",
+          "ko": "코뮌: Ammerschwihr·Katzenthal. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 27.6ha입니다.",
+          "ja": "コミューン：Ammerschwihr・Katzenthal。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約27.6haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-winzenberg",
@@ -465,7 +705,12 @@
         "inao_ids": [
           "51"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Blienschwiller. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 18.8 ha.",
+          "ko": "코뮌: Blienschwiller. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 18.8ha입니다.",
+          "ja": "コミューン：Blienschwiller。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約18.8haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-zinnkoepfle",
@@ -474,7 +719,12 @@
         "inao_ids": [
           "52"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Communes: Soultzmatt and Westhalten. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 70.7 ha.",
+          "ko": "코뮌: Soultzmatt·Westhalten. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 70.7ha입니다.",
+          "ja": "コミューン：Soultzmatt・Westhalten。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約70.7haです。"
+        }
       },
       {
         "id": "alsace-grand-cru-zotzenberg",
@@ -483,7 +733,12 @@
         "inao_ids": [
           "53"
         ],
-        "source_url": "https://www.vinsalsace.com/fr/grands-crus/"
+        "source_url": "https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement",
+        "note": {
+          "en": "Commune: Mittelbergheim. Recognised as a Grand Cru in 1992. The INAO open boundary covers about 36.2 ha. Sylvaner is allowed here as well as Riesling, Gewurztraminer and Pinot Gris.",
+          "ko": "코뮌: Mittelbergheim. 1992년 그랑 크뤼로 인정되었습니다. INAO 공개 경계 면적은 약 36.2ha입니다. 리슬링·게뷔르츠트라미너·피노 그리와 함께 실바너도 허용됩니다.",
+          "ja": "コミューン：Mittelbergheim。1992年にグラン・クリュに認定されました。INAO公開境界の面積は約36.2haです。リースリング、ゲヴュルツトラミネール、ピノ・グリに加えてシルヴァネールも認められています。"
+        }
       },
       {
         "id": "alsace-bergheim",
@@ -643,7 +898,12 @@
         "inao_ids": [
           "395"
         ],
-        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+        "source_url": "https://www.beaujolais.com/appellation/brouilly/",
+        "note": {
+          "en": "Communes: Cercié, Charentay, Odenas, Quincié-en-Beaujolais, Saint-Étienne-la-Varenne and Saint-Lager. Inter Beaujolais gives about 1,180 ha harvested at an average altitude of 290 m, mainly on pink granite (46%) and piedmont deposits (34%). The INAO open boundary covers about 1,569 ha, more than the harvested vineyard.",
+          "ko": "코뮌: Cercié·Charentay·Odenas·Quincié-en-Beaujolais·Saint-Étienne-la-Varenne·Saint-Lager. Inter Beaujolais 기준 수확 면적은 약 1,180ha, 평균 해발 290m이며 주요 토양은 분홍 화강암(46%), 피에몽 퇴적토(34%)입니다. INAO 공개 경계 면적은 약 1,569ha로 실제 수확 면적보다 넓습니다.",
+          "ja": "コミューン：Cercié・Charentay・Odenas・Quincié-en-Beaujolais・Saint-Étienne-la-Varenne・Saint-Lager。Inter Beaujolaisによると収穫面積は約1,180ha、平均標高290m、主な土壌はピンク花崗岩（46%）、ピエモン堆積土（34%）です。INAO公開境界の面積は約1,569haで、実際の収穫面積より広くなります。"
+        }
       },
       {
         "id": "beaujolais-chenas",
@@ -652,7 +912,12 @@
         "inao_ids": [
           "536"
         ],
-        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+        "source_url": "https://www.beaujolais.com/appellation/chenas/",
+        "note": {
+          "en": "Communes: Chénas and La Chapelle-de-Guinchay. Inter Beaujolais gives about 220 ha harvested at an average altitude of 250 m, mainly on piedmont deposits (49%) and granite (47%). The INAO open boundary covers about 323 ha, more than the harvested vineyard.",
+          "ko": "코뮌: Chénas·La Chapelle-de-Guinchay. Inter Beaujolais 기준 수확 면적은 약 220ha, 평균 해발 250m이며 주요 토양은 피에몽 퇴적토(49%), 화강암(47%)입니다. INAO 공개 경계 면적은 약 323ha로 실제 수확 면적보다 넓습니다.",
+          "ja": "コミューン：Chénas・La Chapelle-de-Guinchay。Inter Beaujolaisによると収穫面積は約220ha、平均標高250m、主な土壌はピエモン堆積土（49%）、花崗岩（47%）です。INAO公開境界の面積は約323haで、実際の収穫面積より広くなります。"
+        }
       },
       {
         "id": "beaujolais-chiroubles",
@@ -661,7 +926,12 @@
         "inao_ids": [
           "540"
         ],
-        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+        "source_url": "https://www.beaujolais.com/appellation/chiroubles/",
+        "note": {
+          "en": "Commune: Chiroubles. Inter Beaujolais gives about 280 ha harvested at an average altitude of 410 m, mainly on pink granite (100%). The INAO open boundary covers about 478 ha, more than the harvested vineyard. Its vines grow between 270 and 600 m, the highest in Beaujolais.",
+          "ko": "코뮌: Chiroubles. Inter Beaujolais 기준 수확 면적은 약 280ha, 평균 해발 410m이며 주요 토양은 분홍 화강암(100%)입니다. INAO 공개 경계 면적은 약 478ha로 실제 수확 면적보다 넓습니다. 포도나무가 해발 270~600m에서 자라 보졸레에서 가장 높습니다.",
+          "ja": "コミューン：Chiroubles。Inter Beaujolaisによると収穫面積は約280ha、平均標高410m、主な土壌はピンク花崗岩（100%）です。INAO公開境界の面積は約478haで、実際の収穫面積より広くなります。ブドウ樹は標高270〜600mにあり、ボージョレで最も高い場所です。"
+        }
       },
       {
         "id": "beaujolais-cote-de-brouilly",
@@ -670,7 +940,12 @@
         "inao_ids": [
           "553"
         ],
-        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+        "source_url": "https://www.beaujolais.com/appellation/cote-de-brouilly/",
+        "note": {
+          "en": "Communes: Cercié, Odenas, Quincié-en-Beaujolais and Saint-Lager. Inter Beaujolais gives about 300 ha harvested at an average altitude of 300 m, mainly on blue stone (40%) and granite (24%). The INAO open boundary covers about 406 ha, more than the harvested vineyard. The vineyard climbs the slopes of Mont Brouilly.",
+          "ko": "코뮌: Cercié·Odenas·Quincié-en-Beaujolais·Saint-Lager. Inter Beaujolais 기준 수확 면적은 약 300ha, 평균 해발 300m이며 주요 토양은 청석(40%), 화강암(24%)입니다. INAO 공개 경계 면적은 약 406ha로 실제 수확 면적보다 넓습니다. 포도밭이 몽 브루이 산비탈을 따라 올라갑니다.",
+          "ja": "コミューン：Cercié・Odenas・Quincié-en-Beaujolais・Saint-Lager。Inter Beaujolaisによると収穫面積は約300ha、平均標高300m、主な土壌は青石（40%）、花崗岩（24%）です。INAO公開境界の面積は約406haで、実際の収穫面積より広くなります。畑はブルイィ山の斜面を登っています。"
+        }
       },
       {
         "id": "beaujolais-fleurie",
@@ -679,7 +954,12 @@
         "inao_ids": [
           "575"
         ],
-        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+        "source_url": "https://www.beaujolais.com/appellation/fleurie/",
+        "note": {
+          "en": "Commune: Fleurie. Inter Beaujolais gives about 790 ha harvested at an average altitude of 340 m, mainly on pink granite (90%). The INAO open boundary covers about 996 ha, more than the harvested vineyard.",
+          "ko": "코뮌: Fleurie. Inter Beaujolais 기준 수확 면적은 약 790ha, 평균 해발 340m이며 주요 토양은 분홍 화강암(90%)입니다. INAO 공개 경계 면적은 약 996ha로 실제 수확 면적보다 넓습니다.",
+          "ja": "コミューン：Fleurie。Inter Beaujolaisによると収穫面積は約790ha、平均標高340m、主な土壌はピンク花崗岩（90%）です。INAO公開境界の面積は約996haで、実際の収穫面積より広くなります。"
+        }
       },
       {
         "id": "beaujolais-julienas",
@@ -688,7 +968,12 @@
         "inao_ids": [
           "647"
         ],
-        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+        "source_url": "https://www.beaujolais.com/appellation/julienas/",
+        "note": {
+          "en": "Communes: Émeringes, Juliénas, Jullié and Pruzilly. Inter Beaujolais gives about 540 ha harvested at an average altitude of 330 m, mainly on blue stone (42%) and piedmont deposits (29%). The INAO open boundary covers about 677 ha, more than the harvested vineyard.",
+          "ko": "코뮌: Émeringes·Juliénas·Jullié·Pruzilly. Inter Beaujolais 기준 수확 면적은 약 540ha, 평균 해발 330m이며 주요 토양은 청석(42%), 피에몽 퇴적토(29%)입니다. INAO 공개 경계 면적은 약 677ha로 실제 수확 면적보다 넓습니다.",
+          "ja": "コミューン：Émeringes・Juliénas・Jullié・Pruzilly。Inter Beaujolaisによると収穫面積は約540ha、平均標高330m、主な土壌は青石（42%）、ピエモン堆積土（29%）です。INAO公開境界の面積は約677haで、実際の収穫面積より広くなります。"
+        }
       },
       {
         "id": "beaujolais-morgon",
@@ -697,7 +982,12 @@
         "inao_ids": [
           "950"
         ],
-        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+        "source_url": "https://www.beaujolais.com/appellation/morgon/",
+        "note": {
+          "en": "Commune: Villié-Morgon. Inter Beaujolais gives about 1,060 ha harvested at an average altitude of 310 m, mainly on granite (52%) and piedmont deposits (37%). The INAO open boundary covers about 1,342 ha, more than the harvested vineyard. Its best-known site, the Côte du Py, lies on the Mont du Py.",
+          "ko": "코뮌: Villié-Morgon. Inter Beaujolais 기준 수확 면적은 약 1,060ha, 평균 해발 310m이며 주요 토양은 화강암(52%), 피에몽 퇴적토(37%)입니다. INAO 공개 경계 면적은 약 1,342ha로 실제 수확 면적보다 넓습니다. 가장 유명한 구역인 코트 뒤 피는 몽 뒤 피에 있습니다.",
+          "ja": "コミューン：Villié-Morgon。Inter Beaujolaisによると収穫面積は約1,060ha、平均標高310m、主な土壌は花崗岩（52%）、ピエモン堆積土（37%）です。INAO公開境界の面積は約1,342haで、実際の収穫面積より広くなります。最も有名な区画コート・デュ・ピは、ピ山にあります。"
+        }
       },
       {
         "id": "beaujolais-moulin-a-vent",
@@ -706,7 +996,12 @@
         "inao_ids": [
           "958"
         ],
-        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+        "source_url": "https://www.beaujolais.com/appellation/moulin-a-vent/",
+        "note": {
+          "en": "Communes: Chénas and Romanèche-Thorins. Inter Beaujolais gives about 620 ha harvested at an average altitude of 255 m, mainly on granite (53%) and piedmont deposits (37%). The INAO open boundary covers about 707 ha, more than the harvested vineyard. The name comes from the 15th-century windmill above the vineyard, not from a commune.",
+          "ko": "코뮌: Chénas·Romanèche-Thorins. Inter Beaujolais 기준 수확 면적은 약 620ha, 평균 해발 255m이며 주요 토양은 화강암(53%), 피에몽 퇴적토(37%)입니다. INAO 공개 경계 면적은 약 707ha로 실제 수확 면적보다 넓습니다. 이름은 코뮌이 아니라 포도밭 위의 15세기 풍차에서 왔습니다.",
+          "ja": "コミューン：Chénas・Romanèche-Thorins。Inter Beaujolaisによると収穫面積は約620ha、平均標高255m、主な土壌は花崗岩（53%）、ピエモン堆積土（37%）です。INAO公開境界の面積は約707haで、実際の収穫面積より広くなります。名前はコミューンではなく、畑を見下ろす15世紀の風車に由来します。"
+        }
       },
       {
         "id": "beaujolais-regnie",
@@ -715,7 +1010,12 @@
         "inao_ids": [
           "1080"
         ],
-        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+        "source_url": "https://www.beaujolais.com/appellation/regnie/",
+        "note": {
+          "en": "Communes: Lantignié and Régnié-Durette. Inter Beaujolais gives about 380 ha harvested at an average altitude of 350 m, mainly on granite (64%) and piedmont deposits (34%). The INAO open boundary covers about 748 ha, more than the harvested vineyard. It became the tenth cru in 1988.",
+          "ko": "코뮌: Lantignié·Régnié-Durette. Inter Beaujolais 기준 수확 면적은 약 380ha, 평균 해발 350m이며 주요 토양은 화강암(64%), 피에몽 퇴적토(34%)입니다. INAO 공개 경계 면적은 약 748ha로 실제 수확 면적보다 넓습니다. 1988년에 열 번째 크뤼가 되었습니다.",
+          "ja": "コミューン：Lantignié・Régnié-Durette。Inter Beaujolaisによると収穫面積は約380ha、平均標高350m、主な土壌は花崗岩（64%）、ピエモン堆積土（34%）です。INAO公開境界の面積は約748haで、実際の収穫面積より広くなります。1988年に10番目のクリュになりました。"
+        }
       },
       {
         "id": "beaujolais-saint-amour",
@@ -724,7 +1024,12 @@
         "inao_ids": [
           "1112"
         ],
-        "source_url": "https://www.beaujolais.com/decouvrir/nos-12-appellations/"
+        "source_url": "https://www.beaujolais.com/appellation/saint-amour/",
+        "note": {
+          "en": "Commune: Saint-Amour-Bellevue. Inter Beaujolais gives about 310 ha harvested at an average altitude of 335 m, mainly on piedmont deposits (48%) and granite (22%). The INAO open boundary covers about 368 ha, more than the harvested vineyard.",
+          "ko": "코뮌: Saint-Amour-Bellevue. Inter Beaujolais 기준 수확 면적은 약 310ha, 평균 해발 335m이며 주요 토양은 피에몽 퇴적토(48%), 화강암(22%)입니다. INAO 공개 경계 면적은 약 368ha로 실제 수확 면적보다 넓습니다.",
+          "ja": "コミューン：Saint-Amour-Bellevue。Inter Beaujolaisによると収穫面積は約310ha、平均標高335m、主な土壌はピエモン堆積土（48%）、花崗岩（22%）です。INAO公開境界の面積は約368haで、実際の収穫面積より広くなります。"
+        }
       }
     ]
   },

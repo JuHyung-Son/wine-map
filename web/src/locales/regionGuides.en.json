@@ -1246,12 +1246,277 @@
           "text": "The 51 Alsace Grand Cru sites on the CIVA list are independent AOCs, not a step inside Alsace. WineGIS keeps them separate from the regional Alsace appellation, Crémant d’Alsace and the 13 geographical denominations that can appear on labels."
         },
         {
-          "title": "The 51 Alsace Grand Cru sites on the map",
-          "text": "The map shows all 51 Alsace Grand Cru appellations, each a named site: Altenberg de Bergbieten, Altenberg de Bergheim, Altenberg de Wolxheim, Brand, Bruderthal, Eichberg, Engelberg, Florimont, Frankstein, Froehn, Furstentum, Geisberg, Gloeckelberg, Goldert, Hatschbourg, Hengst, Kaefferkopf, Kanzlerberg, Kastelberg, Kessler, Kirchberg de Barr, Kirchberg de Ribeauvillé, Kitterlé, Mambourg, Mandelberg, Marckrain, Moenchberg, Muenchberg, Ollwiller, Osterberg, Pfersigberg, Pfingstberg, Praelatenberg, Rangen, Rosacker, Saering, Schlossberg, Schoenenbourg, Sommerberg, Sonnenglanz, Spiegel, Sporen, Steinert, Steingrubler, Steinklotz, Vorbourg, Wiebelsberg, Wineck-Schlossberg, Winzenberg, Zinnkoepfle and Zotzenberg. The INAO says the 51 were recognised between 1975 and 2007 on the sub-Vosges hills at 200 to 400 metres, in the upper parts of the vineyard. The CIVA gives their size as 3 to 80 hectares each and their wines as 4 percent of Alsace production."
+          "title": "How many Grands Crus are there in Alsace?",
+          "text": "There are 51 Alsace Grand Cru appellations: 14 in the Bas-Rhin and 37 in the Haut-Rhin, spread over 46 present-day communes in the INAO data. The joint rules record Schlossberg as the first in 1975, 25 sites in 1983, 24 in 1992 and Kaefferkopf in 2007; the 2011 decree made each one a separate AOC. CIVA places them on the sub-Vosges hills between about 200 and 400 m and puts their wines at about 4 to 5 percent of Alsace production (its pages give both figures). On this Alsace wine map every Grand Cru is drawn in light gold over the Alsace appellation, and each one opens with its commune, year of recognition and size."
+        },
+        {
+          "title": "All 51 Alsace Grands Crus, north to south",
+          "text": "Bas-Rhin (14): Steinklotz (Marlenheim); Altenberg de Bergbieten (Bergbieten); Engelberg (Dahlenheim, Scharrachbergheim-Irmstett); Altenberg de Wolxheim (Wolxheim); Bruderthal (Molsheim); Kirchberg de Barr (Barr); Zotzenberg (Mittelbergheim); Wiebelsberg (Andlau); Kastelberg (Andlau); Moenchberg (Andlau, Eichhoffen); Muenchberg (Nothalten); Winzenberg (Blienschwiller); Frankstein (Dambach-la-Ville); Praelatenberg (Kintzheim). Haut-Rhin (37): Gloeckelberg (Rodern, Saint-Hippolyte); Altenberg de Bergheim (Bergheim); Kanzlerberg (Bergheim); Kirchberg de Ribeauvillé (Ribeauvillé); Osterberg (Ribeauvillé); Geisberg (Ribeauvillé); Rosacker (Hunawihr); Schoenenbourg (Riquewihr, Zellenberg); Froehn (Zellenberg); Sonnenglanz (Beblenheim); Sporen (Riquewihr); Mandelberg (Beblenheim, Mittelwihr); Furstentum (Kaysersberg Vignoble); Schlossberg (Kaysersberg Vignoble); Marckrain (Bennwihr, Kaysersberg Vignoble); Mambourg (Kaysersberg Vignoble); Kaefferkopf (Ammerschwihr); Wineck-Schlossberg (Ammerschwihr, Katzenthal); Sommerberg (Katzenthal, Niedermorschwihr); Florimont (Ingersheim, Katzenthal); Brand (Turckheim); Hengst (Wintzenheim); Steingrubler (Wettolsheim); Pfersigberg (Eguisheim, Wettolsheim); Eichberg (Eguisheim); Hatschbourg (Hattstatt, Vœgtlinshoffen); Goldert (Gueberschwihr); Steinert (Pfaffenheim, Westhalten); Zinnkoepfle (Soultzmatt, Westhalten); Vorbourg (Rouffach, Westhalten); Pfingstberg (Orschwihr); Spiegel (Bergholtz, Guebwiller); Kessler (Guebwiller); Saering (Guebwiller); Kitterlé (Guebwiller); Ollwiller (Wuenheim); Rangen (Thann, Vieux-Thann). Communes are the present-day names in the INAO data, so Schlossberg, Furstentum and Mambourg appear under Kaysersberg Vignoble, the commune formed from Kaysersberg, Kientzheim and Sigolsheim.",
+          "links": [
+            {
+              "name": "Alsace Grand Cru Steinklotz",
+              "kind": "fr",
+              "id": "alsace-grand-cru-steinklotz"
+            },
+            {
+              "name": "Alsace Grand Cru Altenberg de Bergbieten",
+              "kind": "fr",
+              "id": "alsace-grand-cru-altenberg-de-bergbieten"
+            },
+            {
+              "name": "Alsace Grand Cru Engelberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-engelberg"
+            },
+            {
+              "name": "Alsace Grand Cru Altenberg de Wolxheim",
+              "kind": "fr",
+              "id": "alsace-grand-cru-altenberg-de-wolxheim"
+            },
+            {
+              "name": "Alsace Grand Cru Bruderthal",
+              "kind": "fr",
+              "id": "alsace-grand-cru-bruderthal"
+            },
+            {
+              "name": "Alsace Grand Cru Kirchberg de Barr",
+              "kind": "fr",
+              "id": "alsace-grand-cru-kirchberg-de-barr"
+            },
+            {
+              "name": "Alsace Grand Cru Zotzenberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-zotzenberg"
+            },
+            {
+              "name": "Alsace Grand Cru Wiebelsberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-wiebelsberg"
+            },
+            {
+              "name": "Alsace Grand Cru Kastelberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-kastelberg"
+            },
+            {
+              "name": "Alsace Grand Cru Moenchberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-moenchberg"
+            },
+            {
+              "name": "Alsace Grand Cru Muenchberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-muenchberg"
+            },
+            {
+              "name": "Alsace Grand Cru Winzenberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-winzenberg"
+            },
+            {
+              "name": "Alsace Grand Cru Frankstein",
+              "kind": "fr",
+              "id": "alsace-grand-cru-frankstein"
+            },
+            {
+              "name": "Alsace Grand Cru Praelatenberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-praelatenberg"
+            },
+            {
+              "name": "Alsace Grand Cru Gloeckelberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-gloeckelberg"
+            },
+            {
+              "name": "Alsace Grand Cru Altenberg de Bergheim",
+              "kind": "fr",
+              "id": "alsace-grand-cru-altenberg-de-bergheim"
+            },
+            {
+              "name": "Alsace Grand Cru Kanzlerberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-kanzlerberg"
+            },
+            {
+              "name": "Alsace Grand Cru Kirchberg de Ribeauvillé",
+              "kind": "fr",
+              "id": "alsace-grand-cru-kirchberg-de-ribeauville"
+            },
+            {
+              "name": "Alsace Grand Cru Osterberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-osterberg"
+            },
+            {
+              "name": "Alsace Grand Cru Geisberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-geisberg"
+            },
+            {
+              "name": "Alsace Grand Cru Rosacker",
+              "kind": "fr",
+              "id": "alsace-grand-cru-rosacker"
+            },
+            {
+              "name": "Alsace Grand Cru Schoenenbourg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-schoenenbourg"
+            },
+            {
+              "name": "Alsace Grand Cru Froehn",
+              "kind": "fr",
+              "id": "alsace-grand-cru-froehn"
+            },
+            {
+              "name": "Alsace Grand Cru Sonnenglanz",
+              "kind": "fr",
+              "id": "alsace-grand-cru-sonnenglanz"
+            },
+            {
+              "name": "Alsace Grand Cru Sporen",
+              "kind": "fr",
+              "id": "alsace-grand-cru-sporen"
+            },
+            {
+              "name": "Alsace Grand Cru Mandelberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-mandelberg"
+            },
+            {
+              "name": "Alsace Grand Cru Furstentum",
+              "kind": "fr",
+              "id": "alsace-grand-cru-furstentum"
+            },
+            {
+              "name": "Alsace Grand Cru Schlossberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-schlossberg"
+            },
+            {
+              "name": "Alsace Grand Cru Marckrain",
+              "kind": "fr",
+              "id": "alsace-grand-cru-marckrain"
+            },
+            {
+              "name": "Alsace Grand Cru Mambourg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-mambourg"
+            },
+            {
+              "name": "Alsace Grand Cru Kaefferkopf",
+              "kind": "fr",
+              "id": "alsace-grand-cru-kaefferkopf"
+            },
+            {
+              "name": "Alsace Grand Cru Wineck-Schlossberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-wineck-schlossberg"
+            },
+            {
+              "name": "Alsace Grand Cru Sommerberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-sommerberg"
+            },
+            {
+              "name": "Alsace Grand Cru Florimont",
+              "kind": "fr",
+              "id": "alsace-grand-cru-florimont"
+            },
+            {
+              "name": "Alsace Grand Cru Brand",
+              "kind": "fr",
+              "id": "alsace-grand-cru-brand"
+            },
+            {
+              "name": "Alsace Grand Cru Hengst",
+              "kind": "fr",
+              "id": "alsace-grand-cru-hengst"
+            },
+            {
+              "name": "Alsace Grand Cru Steingrubler",
+              "kind": "fr",
+              "id": "alsace-grand-cru-steingrubler"
+            },
+            {
+              "name": "Alsace Grand Cru Pfersigberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-pfersigberg"
+            },
+            {
+              "name": "Alsace Grand Cru Eichberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-eichberg"
+            },
+            {
+              "name": "Alsace Grand Cru Hatschbourg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-hatschbourg"
+            },
+            {
+              "name": "Alsace Grand Cru Goldert",
+              "kind": "fr",
+              "id": "alsace-grand-cru-goldert"
+            },
+            {
+              "name": "Alsace Grand Cru Steinert",
+              "kind": "fr",
+              "id": "alsace-grand-cru-steinert"
+            },
+            {
+              "name": "Alsace Grand Cru Zinnkoepfle",
+              "kind": "fr",
+              "id": "alsace-grand-cru-zinnkoepfle"
+            },
+            {
+              "name": "Alsace Grand Cru Vorbourg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-vorbourg"
+            },
+            {
+              "name": "Alsace Grand Cru Pfingstberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-pfingstberg"
+            },
+            {
+              "name": "Alsace Grand Cru Spiegel",
+              "kind": "fr",
+              "id": "alsace-grand-cru-spiegel"
+            },
+            {
+              "name": "Alsace Grand Cru Kessler",
+              "kind": "fr",
+              "id": "alsace-grand-cru-kessler"
+            },
+            {
+              "name": "Alsace Grand Cru Saering",
+              "kind": "fr",
+              "id": "alsace-grand-cru-saering"
+            },
+            {
+              "name": "Alsace Grand Cru Kitterlé",
+              "kind": "fr",
+              "id": "alsace-grand-cru-kitterle"
+            },
+            {
+              "name": "Alsace Grand Cru Ollwiller",
+              "kind": "fr",
+              "id": "alsace-grand-cru-ollwiller"
+            },
+            {
+              "name": "Alsace Grand Cru Rangen",
+              "kind": "fr",
+              "id": "alsace-grand-cru-rangen"
+            }
+          ]
+        },
+        {
+          "title": "Largest and smallest Grand Cru boundaries",
+          "text": "Together the INAO open boundaries of the 51 Grands Crus cover about 1,713 ha. The largest are Schlossberg (about 79 ha), Kaefferkopf (74 ha) and Vorbourg (72 ha); the smallest are Kanzlerberg (about 3.3 ha), Kastelberg (5.8 ha) and Geisberg (7.9 ha). WineGIS measures these sizes from the published boundary, so they can differ slightly from the figures CIVA quotes for each site."
         },
         {
           "title": "Alsace Grand Cru grapes, yield and labels",
-          "text": "The CIVA says four grapes are generally allowed in the Grand Cru appellations: Riesling, Muscat, Pinot Gris and Gewurztraminer. There are three exceptions: blends are allowed in Altenberg de Bergheim and Kaefferkopf, and Sylvaner is allowed in Zotzenberg. The base yield is 55 hectolitres per hectare for any grape. The label must show the name of the site and the vintage, and usually the grape unless the wine is a blend; Vendanges Tardives or Sélection de Grains Nobles may be added."
+          "text": "Most Grands Crus are white wines from a single noble variety: Riesling, Gewurztraminer, Pinot Gris or Muscat. The joint rules make a few exceptions. Zotzenberg also allows Sylvaner. Altenberg de Bergheim allows blends led by Riesling, and Kaefferkopf allows blends led by Gewurztraminer. Since an order of 9 May 2022, Hengst and Kirchberg de Barr may also be red wines from Pinot Noir. The base yield is 55 hectolitres per hectare for any grape. The label must show the name of the site and the vintage, and usually the grape unless the wine is a blend; Vendanges Tardives or Sélection de Grains Nobles may be added. Open a Grand Cru on the map to see whether one of these exceptions applies to it."
         },
         {
           "title": "The 13 communal denominations of Alsace on the map",
@@ -1267,7 +1532,7 @@
         },
         {
           "title": "Alsace questions answered",
-          "text": "How many Grand Crus does Alsace have? Fifty-one, each its own appellation inside the Alsace area. Is Alsace Grand Cru a level inside the Alsace appellation? No. Each Grand Cru is its own appellation with a site name on the label, and the CIVA puts them together at 4 percent of production. Which grapes can a Grand Cru use? Generally Riesling, Muscat, Pinot Gris and Gewurztraminer, with the exceptions of Zotzenberg for Sylvaner and Altenberg de Bergheim and Kaefferkopf for blends. Where is Alsace? Along the Rhine in eastern France, in a strip of about 120 km between Marlenheim and Thann."
+          "text": "How many Grand Crus does Alsace have? Fifty-one, each its own appellation inside the Alsace area. Is Alsace Grand Cru a level inside the Alsace appellation? No. Each Grand Cru is its own appellation with a site name on the label, and the CIVA puts them together at about 4 to 5 percent of production. Which grapes can a Grand Cru use? Generally Riesling, Muscat, Pinot Gris and Gewurztraminer, with exceptions: Zotzenberg also allows Sylvaner, Altenberg de Bergheim and Kaefferkopf allow blends, and since 2022 Hengst and Kirchberg de Barr may also make red wine from Pinot Noir. Where is Alsace? Along the Rhine in eastern France, in a strip of about 120 km between Marlenheim and Thann."
         }
       ],
       "limitations": "Boundaries are INAO reference outlines from the 9 November 2026 parcel release. They are not legal plans, planting maps or ownership boundaries; legal definitions come from the INAO plan portal. Alsace’s general lieux-dits are outside this collection, and a Grand Cru name does not by itself describe a wine’s style or quality.",
@@ -1288,7 +1553,67 @@
         },
         {
           "title": "The ten Beaujolais crus on the map, from Saint-Amour to Brouilly",
-          "text": "Inter Beaujolais lists the ten crus from south to north along the Saône: Brouilly, Côte de Brouilly, Régnié, Morgon, Chiroubles, Fleurie, Moulin-à-Vent, Chénas, Juliénas and Saint-Amour. The map shows all ten. Inter Beaujolais describes the ten crus as all red wines, from Gamay noir à jus blanc. Brouilly is the largest at about 1,180 hectares, followed by Morgon at about 1,060, and Moulin-à-Vent lies in both the Rhône and Saône-et-Loire. Inter Beaujolais groups Fleurie, Chiroubles, Côte de Brouilly and Juliénas as the four very steep crus. Hectares are Inter Beaujolais five-year averages."
+          "text": "All ten crus sit in the north of Beaujolais, on the hills west of the Saône plain. From north to south, with the communes in the INAO data: Saint-Amour (Saint-Amour-Bellevue); Juliénas (Émeringes, Juliénas, Jullié, Pruzilly); Chénas (Chénas, La Chapelle-de-Guinchay); Moulin-à-Vent (Chénas, Romanèche-Thorins); Fleurie (Fleurie); Chiroubles (Chiroubles); Morgon (Villié-Morgon); Régnié (Lantignié, Régnié-Durette); Côte de Brouilly (Cercié, Odenas, Quincié-en-Beaujolais, Saint-Lager); Brouilly (Cercié, Charentay, Odenas, Quincié-en-Beaujolais, Saint-Étienne-la-Varenne, Saint-Lager). Saint-Amour and parts of Juliénas, Chénas and Moulin-à-Vent are in the Saône-et-Loire; the rest are in the Rhône. On this Beaujolais wine map the crus are drawn in deep red from the region view, and their names appear before you zoom into the INAO outlines. Inter Beaujolais groups Fleurie, Chiroubles, Côte de Brouilly and Juliénas as the four very steep crus.",
+          "links": [
+            {
+              "name": "Saint-Amour",
+              "kind": "fr",
+              "id": "beaujolais-saint-amour"
+            },
+            {
+              "name": "Juliénas",
+              "kind": "fr",
+              "id": "beaujolais-julienas"
+            },
+            {
+              "name": "Chénas",
+              "kind": "fr",
+              "id": "beaujolais-chenas"
+            },
+            {
+              "name": "Moulin-à-Vent",
+              "kind": "fr",
+              "id": "beaujolais-moulin-a-vent"
+            },
+            {
+              "name": "Fleurie",
+              "kind": "fr",
+              "id": "beaujolais-fleurie"
+            },
+            {
+              "name": "Chiroubles",
+              "kind": "fr",
+              "id": "beaujolais-chiroubles"
+            },
+            {
+              "name": "Morgon",
+              "kind": "fr",
+              "id": "beaujolais-morgon"
+            },
+            {
+              "name": "Régnié",
+              "kind": "fr",
+              "id": "beaujolais-regnie"
+            },
+            {
+              "name": "Côte de Brouilly",
+              "kind": "fr",
+              "id": "beaujolais-cote-de-brouilly"
+            },
+            {
+              "name": "Brouilly",
+              "kind": "fr",
+              "id": "beaujolais-brouilly"
+            }
+          ]
+        },
+        {
+          "title": "The crus in numbers: area, altitude and soils",
+          "text": "Inter Beaujolais gives about 5,680 ha harvested across the ten crus. Brouilly (1,180 ha) and Morgon (1,060 ha) are the largest; Chénas (220 ha) and Chiroubles (280 ha) are the smallest. Average altitude runs from 250 m in Chénas to 410 m in Chiroubles, whose vines climb from 270 to 600 m. Granite dominates most crus (pink granite covers 90 percent of Fleurie and all of Chiroubles), while blue stone, the local pierres bleues, leads in Juliénas and Côte de Brouilly. The INAO boundaries on the map are wider than these harvested areas."
+        },
+        {
+          "title": "Gamay, and names that are not communes",
+          "text": "The ten crus are still red wines with Gamay as the principal grape; Brouilly's 2024 rules, for example, allow Aligoté, Chardonnay and Melon only as interplanted vines up to 15 percent of a plot. Not every cru is named after a commune. Moulin-à-Vent takes its name from a 15th-century windmill above the vineyard, Morgon is made in Villié-Morgon, and Régnié, recognised in 1988, was the last of the ten to become a cru."
         },
         {
           "title": "Beaujolais and Beaujolais Villages: the regional names",

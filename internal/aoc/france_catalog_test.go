@@ -46,3 +46,34 @@ func TestFranceCatalogRejectsAmbiguousDenomination(t *testing.T) {
 		t.Fatal("duplicate INAO selector accepted")
 	}
 }
+
+// Every Alsace Grand Cru and Beaujolais cru carries its sourced short facts (commune, size, rule)
+// and a source for that unit, not just the regional list.
+func TestFranceCruFacts(t *testing.T) {
+	catalog, err := FranceCatalog()
+	if err != nil {
+		t.Fatal(err)
+	}
+	crus := map[string]bool{"Brouilly": true, "Chénas": true, "Chiroubles": true, "Côte de Brouilly": true, "Fleurie": true,
+		"Juliénas": true, "Morgon": true, "Moulin-à-Vent": true, "Régnié": true, "Saint-Amour": true}
+	counts := map[string]int{}
+	for _, r := range catalog {
+		for _, e := range r.Entries {
+			grandCru := r.ID == "alsace" && strings.HasPrefix(e.Name, "Alsace Grand Cru ")
+			cru := r.ID == "beaujolais" && crus[e.Name]
+			if !grandCru && !cru {
+				continue
+			}
+			counts[r.ID]++
+			if len(e.INAOIDs) == 0 || e.Note == nil || !strings.Contains(e.Note.En, "INAO open boundary covers about") {
+				t.Errorf("%s: missing boundary or facts", e.ID)
+			}
+			if r.SourceURL == e.SourceURL {
+				t.Errorf("%s: source is the regional list, not the unit", e.ID)
+			}
+		}
+	}
+	if counts["alsace"] != 51 || counts["beaujolais"] != 10 {
+		t.Fatalf("cru facts = %v", counts)
+	}
+}

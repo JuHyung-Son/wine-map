@@ -57,9 +57,33 @@ export interface LegendRow {
 
 const AVA_COLORS = {napa: "#c66b4d", sonoma: "#d78b4d", willamette: "#ae7957"};
 
+/**
+ * Independent cru AOCs drawn in their own colour inside a French region. Matched by
+ * catalogue id, so the INAO vector tiles need no new property. `center` is the label
+ * point of each INAO boundary (france.json), used for names below the tile label zoom.
+ */
+export interface FranceCruLayer { color: string; label: string; items: readonly { id: string; name: string; center: [number, number] }[] }
+
+/** The ten Beaujolais crus (Inter Beaujolais, INAO), label points from france.json (INAO 2026-11-09). */
+export const BEAUJOLAIS_CRUS: FranceCruLayer = {
+  color: "#9b3d5a", label: "크뤼 AOC",
+  items: [
+    { id: "beaujolais-saint-amour", name: "Saint-Amour", center: [4.717249, 46.246808] },
+    { id: "beaujolais-julienas", name: "Juliénas", center: [4.729814, 46.233351] },
+    { id: "beaujolais-chenas", name: "Chénas", center: [4.742991, 46.227514] },
+    { id: "beaujolais-moulin-a-vent", name: "Moulin-à-Vent", center: [4.723665, 46.19248] },
+    { id: "beaujolais-fleurie", name: "Fleurie", center: [4.690581, 46.194343] },
+    { id: "beaujolais-chiroubles", name: "Chiroubles", center: [4.664983, 46.193773] },
+    { id: "beaujolais-morgon", name: "Morgon", center: [4.659697, 46.168352] },
+    { id: "beaujolais-regnie", name: "Régnié", center: [4.641204, 46.132119] },
+    { id: "beaujolais-brouilly", name: "Brouilly", center: [4.64237, 46.094909] },
+    { id: "beaujolais-cote-de-brouilly", name: "Côte de Brouilly", center: [4.668019, 46.113604] },
+  ],
+};
+
 export interface RegionConfig {
   id: RegionId;
-  france?: { color: string; detailColor?: string };
+  france?: { color: string; detailColor?: string; crus?: FranceCruLayer };
   priorat?: PrioratIndex;
   boundary?: {url:string; color:string; attribution:string; approx?:boolean;maxzoom?:number};
   municipalBoundary?: {url:string; attribution:string; sourceUrl:string; note?:string; legend?:LegendRow};
@@ -142,11 +166,11 @@ const PIEMONTE_MGA: NonNullable<RegionConfig["geographicalBoundaries"]> = {
 
 const FRANCE_REGIONS = Object.fromEntries(FRANCE_REGION_SPECS.map(([id, name, center, color]): [FranceRegionId, RegionConfig] => [
   id, {
-    id, name, box: franceBounds.newRegions[id] as BBox, france: { color, ...(id === "alsace" ? { detailColor: "#887852" } : {}) },
+    id, name, box: franceBounds.newRegions[id] as BBox, france: { color, ...(id === "alsace" ? { detailColor: "#887852" } : {}), ...(id === "beaujolais" ? { crus: BEAUJOLAIS_CRUS } : {}) },
     overviewLabels: [{ id: "overview", name, center: [...center] }],
     areaLabel: "AOC 참고 경계",
     areaLegend: {
-      name: "AOC 참고 경계", title: "AOC 참고 경계", items: [[color, name], ...(id === "alsace" ? [["#f3cd7a", "그랑 크뤼 AOC"] as [string, string]] : [])],
+      name: "AOC 참고 경계", title: "AOC 참고 경계", items: [[color, name], ...(id === "alsace" ? [["#f3cd7a", "그랑 크뤼 AOC"] as [string, string]] : []), ...(id === "beaujolais" ? [[BEAUJOLAIS_CRUS.color, BEAUJOLAIS_CRUS.label] as [string, string]] : [])],
       note: "INAO 공개 참고 경계입니다. 실제 재배 구역이나 소유 경계가 아닙니다.",
     },
     legendLayers: ["france-fill", "france-outline"],

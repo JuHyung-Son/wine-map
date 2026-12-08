@@ -1142,12 +1142,277 @@
     },
     "alsace": {
       "title": "アルザス ワイン地図：グラン・クリュの畑とアペラシオン",
-      "description": "アルザスのアペラシオン、クレマン・ダルザス、51のグラン・クリュと地理的呼称を地図で探索。各境界が示すもの、示さないものも説明します。",
+      "description": "アルザスのグラン・クリュは51。全51のグラン・クリュをコミューン別に地図で表示し、認定年、アルザスとクレマン・ダルザスの境界も説明します。",
       "intro": "アルザスはワインを場所の名前で区別します。広域のアルザスとスパークリングのクレマン・ダルザスに加え、グラン・クリュの畑を地図に表示し、ラベルの名前を探して位置の中で読めるようにします。",
       "sections": [
         {
           "title": "グラン・クリュはそれぞれ独立したアペラシオン",
           "text": "CIVAの一覧にあるアルザスのグラン・クリュ51か所は、アルザス内の一段階ではなく、それぞれ独立したAOCです。WineGISでは、広域のアルザス、クレマン・ダルザス、ラベルに使われる13の地理的呼称と分けて扱います。"
+        },
+        {
+          "title": "アルザスのグラン・クリュはいくつ？",
+          "text": "アルザス・グラン・クリュのアペラシオンは51あります。バ・ラン県に14、オー・ラン県に37で、INAOデータでは現在の46のコミューンにまたがります。共通規定によると、1975年のSchlossbergが最初で、1983年に25、1992年に24、2007年にKaefferkopfが認定され、2011年の政令でそれぞれが独立したAOCになりました。地図ではグラン・クリュをアルザスのアペラシオンの上に淡い金色で描き、開くとコミューン、認定年、面積を表示します。"
+        },
+        {
+          "title": "51のグラン・クリュ一覧（北から南へ）",
+          "text": "バ・ラン県（14）：Steinklotz（Marlenheim）；Altenberg de Bergbieten（Bergbieten）；Engelberg（Dahlenheim、Scharrachbergheim-Irmstett）；Altenberg de Wolxheim（Wolxheim）；Bruderthal（Molsheim）；Kirchberg de Barr（Barr）；Zotzenberg（Mittelbergheim）；Wiebelsberg（Andlau）；Kastelberg（Andlau）；Moenchberg（Andlau、Eichhoffen）；Muenchberg（Nothalten）；Winzenberg（Blienschwiller）；Frankstein（Dambach-la-Ville）；Praelatenberg（Kintzheim）。オー・ラン県（37）：Gloeckelberg（Rodern、Saint-Hippolyte）；Altenberg de Bergheim（Bergheim）；Kanzlerberg（Bergheim）；Kirchberg de Ribeauvillé（Ribeauvillé）；Osterberg（Ribeauvillé）；Geisberg（Ribeauvillé）；Rosacker（Hunawihr）；Schoenenbourg（Riquewihr、Zellenberg）；Froehn（Zellenberg）；Sonnenglanz（Beblenheim）；Sporen（Riquewihr）；Mandelberg（Beblenheim、Mittelwihr）；Furstentum（Kaysersberg Vignoble）；Schlossberg（Kaysersberg Vignoble）；Marckrain（Bennwihr、Kaysersberg Vignoble）；Mambourg（Kaysersberg Vignoble）；Kaefferkopf（Ammerschwihr）；Wineck-Schlossberg（Ammerschwihr、Katzenthal）；Sommerberg（Katzenthal、Niedermorschwihr）；Florimont（Ingersheim、Katzenthal）；Brand（Turckheim）；Hengst（Wintzenheim）；Steingrubler（Wettolsheim）；Pfersigberg（Eguisheim、Wettolsheim）；Eichberg（Eguisheim）；Hatschbourg（Hattstatt、Vœgtlinshoffen）；Goldert（Gueberschwihr）；Steinert（Pfaffenheim、Westhalten）；Zinnkoepfle（Soultzmatt、Westhalten）；Vorbourg（Rouffach、Westhalten）；Pfingstberg（Orschwihr）；Spiegel（Bergholtz、Guebwiller）；Kessler（Guebwiller）；Saering（Guebwiller）；Kitterlé（Guebwiller）；Ollwiller（Wuenheim）；Rangen（Thann、Vieux-Thann）。コミューン名はINAOデータの現在の名称で、Schlossberg、Furstentum、MambourgはKaysersberg、Kientzheim、Sigolsheimが合併したKaysersberg Vignobleに表示されます。",
+          "links": [
+            {
+              "name": "Alsace Grand Cru Steinklotz",
+              "kind": "fr",
+              "id": "alsace-grand-cru-steinklotz"
+            },
+            {
+              "name": "Alsace Grand Cru Altenberg de Bergbieten",
+              "kind": "fr",
+              "id": "alsace-grand-cru-altenberg-de-bergbieten"
+            },
+            {
+              "name": "Alsace Grand Cru Engelberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-engelberg"
+            },
+            {
+              "name": "Alsace Grand Cru Altenberg de Wolxheim",
+              "kind": "fr",
+              "id": "alsace-grand-cru-altenberg-de-wolxheim"
+            },
+            {
+              "name": "Alsace Grand Cru Bruderthal",
+              "kind": "fr",
+              "id": "alsace-grand-cru-bruderthal"
+            },
+            {
+              "name": "Alsace Grand Cru Kirchberg de Barr",
+              "kind": "fr",
+              "id": "alsace-grand-cru-kirchberg-de-barr"
+            },
+            {
+              "name": "Alsace Grand Cru Zotzenberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-zotzenberg"
+            },
+            {
+              "name": "Alsace Grand Cru Wiebelsberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-wiebelsberg"
+            },
+            {
+              "name": "Alsace Grand Cru Kastelberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-kastelberg"
+            },
+            {
+              "name": "Alsace Grand Cru Moenchberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-moenchberg"
+            },
+            {
+              "name": "Alsace Grand Cru Muenchberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-muenchberg"
+            },
+            {
+              "name": "Alsace Grand Cru Winzenberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-winzenberg"
+            },
+            {
+              "name": "Alsace Grand Cru Frankstein",
+              "kind": "fr",
+              "id": "alsace-grand-cru-frankstein"
+            },
+            {
+              "name": "Alsace Grand Cru Praelatenberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-praelatenberg"
+            },
+            {
+              "name": "Alsace Grand Cru Gloeckelberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-gloeckelberg"
+            },
+            {
+              "name": "Alsace Grand Cru Altenberg de Bergheim",
+              "kind": "fr",
+              "id": "alsace-grand-cru-altenberg-de-bergheim"
+            },
+            {
+              "name": "Alsace Grand Cru Kanzlerberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-kanzlerberg"
+            },
+            {
+              "name": "Alsace Grand Cru Kirchberg de Ribeauvillé",
+              "kind": "fr",
+              "id": "alsace-grand-cru-kirchberg-de-ribeauville"
+            },
+            {
+              "name": "Alsace Grand Cru Osterberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-osterberg"
+            },
+            {
+              "name": "Alsace Grand Cru Geisberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-geisberg"
+            },
+            {
+              "name": "Alsace Grand Cru Rosacker",
+              "kind": "fr",
+              "id": "alsace-grand-cru-rosacker"
+            },
+            {
+              "name": "Alsace Grand Cru Schoenenbourg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-schoenenbourg"
+            },
+            {
+              "name": "Alsace Grand Cru Froehn",
+              "kind": "fr",
+              "id": "alsace-grand-cru-froehn"
+            },
+            {
+              "name": "Alsace Grand Cru Sonnenglanz",
+              "kind": "fr",
+              "id": "alsace-grand-cru-sonnenglanz"
+            },
+            {
+              "name": "Alsace Grand Cru Sporen",
+              "kind": "fr",
+              "id": "alsace-grand-cru-sporen"
+            },
+            {
+              "name": "Alsace Grand Cru Mandelberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-mandelberg"
+            },
+            {
+              "name": "Alsace Grand Cru Furstentum",
+              "kind": "fr",
+              "id": "alsace-grand-cru-furstentum"
+            },
+            {
+              "name": "Alsace Grand Cru Schlossberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-schlossberg"
+            },
+            {
+              "name": "Alsace Grand Cru Marckrain",
+              "kind": "fr",
+              "id": "alsace-grand-cru-marckrain"
+            },
+            {
+              "name": "Alsace Grand Cru Mambourg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-mambourg"
+            },
+            {
+              "name": "Alsace Grand Cru Kaefferkopf",
+              "kind": "fr",
+              "id": "alsace-grand-cru-kaefferkopf"
+            },
+            {
+              "name": "Alsace Grand Cru Wineck-Schlossberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-wineck-schlossberg"
+            },
+            {
+              "name": "Alsace Grand Cru Sommerberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-sommerberg"
+            },
+            {
+              "name": "Alsace Grand Cru Florimont",
+              "kind": "fr",
+              "id": "alsace-grand-cru-florimont"
+            },
+            {
+              "name": "Alsace Grand Cru Brand",
+              "kind": "fr",
+              "id": "alsace-grand-cru-brand"
+            },
+            {
+              "name": "Alsace Grand Cru Hengst",
+              "kind": "fr",
+              "id": "alsace-grand-cru-hengst"
+            },
+            {
+              "name": "Alsace Grand Cru Steingrubler",
+              "kind": "fr",
+              "id": "alsace-grand-cru-steingrubler"
+            },
+            {
+              "name": "Alsace Grand Cru Pfersigberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-pfersigberg"
+            },
+            {
+              "name": "Alsace Grand Cru Eichberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-eichberg"
+            },
+            {
+              "name": "Alsace Grand Cru Hatschbourg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-hatschbourg"
+            },
+            {
+              "name": "Alsace Grand Cru Goldert",
+              "kind": "fr",
+              "id": "alsace-grand-cru-goldert"
+            },
+            {
+              "name": "Alsace Grand Cru Steinert",
+              "kind": "fr",
+              "id": "alsace-grand-cru-steinert"
+            },
+            {
+              "name": "Alsace Grand Cru Zinnkoepfle",
+              "kind": "fr",
+              "id": "alsace-grand-cru-zinnkoepfle"
+            },
+            {
+              "name": "Alsace Grand Cru Vorbourg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-vorbourg"
+            },
+            {
+              "name": "Alsace Grand Cru Pfingstberg",
+              "kind": "fr",
+              "id": "alsace-grand-cru-pfingstberg"
+            },
+            {
+              "name": "Alsace Grand Cru Spiegel",
+              "kind": "fr",
+              "id": "alsace-grand-cru-spiegel"
+            },
+            {
+              "name": "Alsace Grand Cru Kessler",
+              "kind": "fr",
+              "id": "alsace-grand-cru-kessler"
+            },
+            {
+              "name": "Alsace Grand Cru Saering",
+              "kind": "fr",
+              "id": "alsace-grand-cru-saering"
+            },
+            {
+              "name": "Alsace Grand Cru Kitterlé",
+              "kind": "fr",
+              "id": "alsace-grand-cru-kitterle"
+            },
+            {
+              "name": "Alsace Grand Cru Ollwiller",
+              "kind": "fr",
+              "id": "alsace-grand-cru-ollwiller"
+            },
+            {
+              "name": "Alsace Grand Cru Rangen",
+              "kind": "fr",
+              "id": "alsace-grand-cru-rangen"
+            }
+          ]
         },
         {
           "title": "似た名前を区別する",
@@ -1168,6 +1433,62 @@
         {
           "title": "広域・ヴィラージュ・クリュの名称",
           "text": "Inter Beaujolaisは12の名称を挙げています。Beaujolais、Beaujolais Villages、そして10のクリュ（Brouilly、Chénas、Chiroubles、Côte de Brouilly、Fleurie、Juliénas、Morgon、Moulin-à-Vent、Régnié、Saint-Amour）です。10のクリュとBeaujolaisは独立したAOCで、WineGISはBeaujolais Villagesを2026年承認の規則に基づく地理的表示として表示します。"
+        },
+        {
+          "title": "10のクリュ（北から南へ）",
+          "text": "10のクリュはすべてボージョレ北部、ソーヌ平野の西側の丘にあります。北から順に、INAOデータのコミューンとともに：Saint-Amour（Saint-Amour-Bellevue）；Juliénas（Émeringes、Juliénas、Jullié、Pruzilly）；Chénas（Chénas、La Chapelle-de-Guinchay）；Moulin-à-Vent（Chénas、Romanèche-Thorins）；Fleurie（Fleurie）；Chiroubles（Chiroubles）；Morgon（Villié-Morgon）；Régnié（Lantignié、Régnié-Durette）；Côte de Brouilly（Cercié、Odenas、Quincié-en-Beaujolais、Saint-Lager）；Brouilly（Cercié、Charentay、Odenas、Quincié-en-Beaujolais、Saint-Étienne-la-Varenne、Saint-Lager）。地図では地域表示からクリュを濃い赤で描き、INAOの輪郭まで拡大する前から名前を表示します。",
+          "links": [
+            {
+              "name": "Saint-Amour",
+              "kind": "fr",
+              "id": "beaujolais-saint-amour"
+            },
+            {
+              "name": "Juliénas",
+              "kind": "fr",
+              "id": "beaujolais-julienas"
+            },
+            {
+              "name": "Chénas",
+              "kind": "fr",
+              "id": "beaujolais-chenas"
+            },
+            {
+              "name": "Moulin-à-Vent",
+              "kind": "fr",
+              "id": "beaujolais-moulin-a-vent"
+            },
+            {
+              "name": "Fleurie",
+              "kind": "fr",
+              "id": "beaujolais-fleurie"
+            },
+            {
+              "name": "Chiroubles",
+              "kind": "fr",
+              "id": "beaujolais-chiroubles"
+            },
+            {
+              "name": "Morgon",
+              "kind": "fr",
+              "id": "beaujolais-morgon"
+            },
+            {
+              "name": "Régnié",
+              "kind": "fr",
+              "id": "beaujolais-regnie"
+            },
+            {
+              "name": "Côte de Brouilly",
+              "kind": "fr",
+              "id": "beaujolais-cote-de-brouilly"
+            },
+            {
+              "name": "Brouilly",
+              "kind": "fr",
+              "id": "beaujolais-brouilly"
+            }
+          ]
         },
         {
           "title": "近い名前、別々のクリュ",
