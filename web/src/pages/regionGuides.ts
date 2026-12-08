@@ -102,6 +102,9 @@ export const REGION_GUIDES = [
   ]},
   {slug:'alsace', reviewed:'2026-12-08', label:'알자스 와인 지도', region:'alsace', sources:[
     {name:"CIVA · Grands Crus d’Alsace", url:"https://www.vinsalsace.com/fr/grands-crus/"},
+    {name:"Alsace grand cru · Joint specification (BO Agri, amended 9 May 2022)", url:"https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement"},
+    {name:"Décret n° 2011-1373 · 51 Alsace grand cru AOCs (Légifrance)", url:"https://www.legifrance.gouv.fr/loda/id/JORFTEXT000024720611"},
+    {name:"Arrêté du 9 mai 2022 · red Alsace grand cru (Légifrance)", url:"https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000045792474"},
     {name:"CIVA · AOC Alsace", url:"https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace/"},
     {name:"INAO · Vineyard parcel boundaries", url:"https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"},
     {name:"CIVA · AOC Alsace Grand Cru", url:"https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace-grands-crus/"},
@@ -110,6 +113,10 @@ export const REGION_GUIDES = [
   ]},
   {slug:'beaujolais', reviewed:'2026-12-08', label:'보졸레 와인 지도', region:'beaujolais', sources:[
     {name:"Inter Beaujolais · The 12 appellations", url:"https://www.beaujolais.com/decouvrir/nos-12-appellations/"},
+    {name:"Inter Beaujolais · Chiroubles (altitude)", url:"https://www.beaujolais.com/appellation/chiroubles/"},
+    {name:"Inter Beaujolais · Moulin-à-Vent", url:"https://www.beaujolais.com/appellation/moulin-a-vent/"},
+    {name:"Inter Beaujolais · Régnié", url:"https://www.beaujolais.com/appellation/regnie/"},
+    {name:"Brouilly · Specification (BO Agri, 20 February 2024)", url:"https://info.agriculture.gouv.fr/boagri/document_administratif-2617e4f4-e428-45e2-b2e6-4f98c00ff528/telechargement"},
     {name:"Beaujolais · 2026 approved specification (Journal officiel)", url:"https://info.agriculture.gouv.fr/boagri/document_administratif-587d5ea5-ef21-44d1-ad87-80a5851ec807/telechargement"},
     {name:"INAO · Vineyard parcel boundaries", url:"https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"},
     {name:"Inter Beaujolais · Beaujolais handbook", url:"https://carnet.beaujolais.com/en/"},
