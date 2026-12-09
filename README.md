@@ -21,6 +21,18 @@ WineGIS 위성·3D 지도 기반 쇼츠의 제작 절차와 승인된 룩앤필�
 - `npm test`는 콘텐츠 번역 누락과 언어 선택·설명 치환을 검사한다. 언어 E2E는 저장소 루트에서 최신 웹 빌드를 사용하는 로컬 Go 서버를 띄운 뒤 `CHROME=… npm --prefix web run test:e2e:language -- http://127.0.0.1:8090`로 실행한다. 13개 산지의 대표 지도·탐색·검색·상세를 한·영·일과 데스크톱·모바일에서 검사하고, 최초 접속 국가·선택 복원·안내 페이지·공유 링크·배경 전환을 함께 확인한다. 개별 시나리오는 `web/scripts/language-suite.mjs`에서 확인할 수 있다.
 - 전체 산지 조합은 배경 래스터만 대체하고 실제 벡터 라벨·글꼴·API를 검사한다. 일반 지도↔위성 전환은 별도 보르도·론 시나리오에서 실제 배경 소스로 확인한다.
 
+## 기능 지도와 검증
+
+사용자에게 보이는 기능·경로·산지는 [기능 지도](docs/feature-map.md)와 [feature-map.json](docs/feature-map.json)에 있다. 산지나 안내 경로가 지도에서 빠지면 검사가 실패한다.
+
+```sh
+npm --prefix web run check:features
+npm --prefix web run verify
+npm --prefix web run verify -- --base http://127.0.0.1:8090
+```
+
+`check:features`는 브라우저 없이 산지 설정·좌표·슬러그·제목·meta description·canonical·Open Graph·사이트맵을 본다. CI의 Web 단계 다음에서도 실행한다. `verify`는 기본으로 `https://winegis.com`을 기능 지도대로 열고, 콘솔 오류와 지도 로드 오류를 확인한 뒤 스크린샷을 `artifacts/verify/`에 남긴다. 이 폴더는 Git에 넣지 않는다. `--video`는 같은 폴더에 `walkthrough.webm`을 만든다. 로컬로 돌릴 때는 빌드된 `web/dist`를 서빙하는 Go 서버를 대상으로 한다.
+
 ## 공유 링크와 보관함
 
 - 상세 패널의 저장·링크 복사는 밭/산지·샤토·생산자·와인에 공통으로 제공한다. 공유 URL은 `kind`·`id`·`lang`과 지도 중심/줌/방향/기울기(`view`), 3D 지형 여부(`terrain`)를 담는다. 즐겨찾기·최근 기록은 URL에 넣지 않는다.
