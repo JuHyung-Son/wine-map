@@ -10,6 +10,8 @@ dist/
 
 # 릴스·리서치 산출물과 미디어는 저장소에 넣지 않는다 (로컬 또는 S3 보관)
 outputs/
+# web/scripts/verify.mjs screenshots, video and summary
+artifacts/
 output/
 *.mp4
 *.mov

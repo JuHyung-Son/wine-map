@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "canonical_origin": "https://winegis.com",
+  "viewports": {
+    "desktop": { "width": 1440, "height": 900 },
+    "mobile": { "width": 390, "height": 844 }
+  },
+  "features": [
+    {
+      "id": "map",
+      "title": "3D wine-region map",
+      "check": "map",
+      "url": "/?lang=en&debug",
+      "steps": [
+        "Open /?lang=en&debug. ?debug exposes window.__map. The verifier marks the first-visit tour seen (localStorage winegis.guide.v1=done) so the map is what is on screen.",
+        "The map canvas fills the viewport. Search, region chips and the layer button sit on top of it."
+      ],
+      "selectors": {
+        "map": ".map",
+        "canvas": ".maplibregl-canvas",
+        "search": "input[type='search']",
+        "regions": ".region-chips",
+        "fallback": ".map-webgl-fallback",
+        "alert": ".canopy-error"
+      },
+      "working": "MapLibre has a style, the canvas is visible, there is no WebGL fallback and no data-error alert."
+    },
+    {
+      "id": "region-chips",
+      "title": "Region switch and detail context",
+      "check": "regions",
+      "url": "/?lang=en&region={id}&debug",
+      "steps": [
+        "Open /?lang=en&region={id}&debug for a region id from regions below.",
+        "The region shortcut radiogroup (.region-seg [role=radio]) shows that region pressed.",
+        "The camera center sits inside that region's box. The same URL is the in-app way to open the map on a region; the guide page links here with ?lang=&region=."
+      ],
+      "selectors": {
+        "group": ".region-seg",
+        "radio": ".region-seg [role=radio][aria-checked=true]",
+        "panel": ".place"
+      },
+      "working": "The pressed chip's text is the English region name and the map center is inside the region box."
+    },
+    {
+      "id": "place-panel",
+      "title": "Place, producer and wine detail",
+      "check": "search",
+      "url": "/?lang=en&region=burgundy&debug",
+      "steps": [
+        "Type a vineyard, producer or cuvée into the search box and press Enter.",
+        "The detail sheet (.place) opens with an h2. Close it with .place-close.",
+        "Region information for an origin (Italy and similar) uses the Region information chip and the same .place sheet."
+      ],
+      "selectors": {
+        "input": "input[type='search']",
+        "results": "#search-results button",
+        "heading": ".place h2",
+        "close": ".place-close"
+      },
+      "query": "romanee conti",
+      "expect_heading": "Romanée-Conti",
+      "working": "Searching for Romanée-Conti opens a panel whose heading is Romanée-Conti, and the panel can be closed."
+    },
+    {
+      "id": "search",
+      "title": "Search",
+      "check": "search",
+      "url": "/?lang=en&region=burgundy&debug",
+      "steps": [
+        "The search box is the combobox at the top left (aria-label: Search vineyards, producers and wines, or read a label). / focuses it when no input is active.",
+        "Results render in #search-results. Enter chooses the highlighted row."
+      ],
+      "selectors": {
+        "input": "input[type='search']",
+        "results": "#search-results",
+        "heading": ".place h2",
+        "close": ".place-close"
+      },
+      "query": "romanee conti",
+      "expect_heading": "Romanée-Conti",
+      "working": "A query returns a list and choosing the first result opens the matching place."
+    },
+    {
+      "id": "story",
+      "title": "Grand Cru tour and history",
+      "check": "story",
+      "url": "/?lang=en&region=burgundy&debug",
+      "steps": [
+        "On Burgundy, with no place selected, the Tours and history group sits beside the region chips.",
+        "Grand Cru tour opens .tour-card. History opens .history-card. Both are Burgundy content sections, not a separate route."
+      ],
+      "selectors": {
+        "group": "[role=group][aria-label='Tours and history']",
+        "tour": "Grand Cru tour",
+        "history": "History",
+        "tour_card": ".tour-card",
+        "history_card": ".history-card"
+      },
+      "working": "Each button opens its card and the card text is visible."
+    },
+    {
+      "id": "layers",
+      "title": "Basemap and overlays",
+      "check": "layers",
+      "url": "/?lang=en&debug",
+      "steps": [
+        "Click the Layers button (.layer-tile).",
+        "The layer card offers the basemap radiogroup and overlay checks. Click the button again to close it."
+      ],
+      "selectors": {
+        "button": ".layer-tile",
+        "card": ".layer-card"
+      },
+      "working": "The layer card opens and shows the basemap group."
+    },
+    {
+      "id": "terrain",
+      "title": "3D terrain",
+      "check": "terrain",
+      "url": "/?lang=en&region=burgundy&debug",
+      "steps": [
+        "On a region with terrain.view3d, the bottom-right control stack includes a 3D button (.terrain-ctrl button).",
+        "Click it. The camera pitches. Click the 2D state to return."
+      ],
+      "selectors": {
+        "button": ".terrain-ctrl button"
+      },
+      "working": "After clicking 3D, window.__map pitch is greater than 10 degrees, then 2D brings it back under 5."
+    },
+    {
+      "id": "explorer",
+      "title": "Explorer drawer",
+      "check": "explorer",
+      "url": "/?lang=en&debug",
+      "steps": [
+        "Click Open explorer (the menu button in the search bar).",
+        "The drawer (.drawer.open) lists the Burgundy climat tree (.sidebar) and the library section."
+      ],
+      "selectors": {
+        "open": "button[aria-label='Open explorer']",
+        "drawer": ".drawer.open",
+        "sidebar": ".sidebar",
+        "close": "button[aria-label='Close explorer']"
+      },
+      "working": "The drawer opens, the climat tree is visible, and Close explorer dismisses it."
+    },
+    {
+      "id": "language",
+      "title": "Language switch",
+      "check": "language",
+      "url": "/?lang=en&debug",
+      "steps": [
+        "Desktop shows .language-switcher with 한국어, English and 日本語.",
+        "Choosing a language keeps the map and rewrites the search box label. The URL language for guides is the path prefix; the map uses ?lang=."
+      ],
+      "selectors": {
+        "switcher": ".language-switcher",
+        "search": "input[type='search']"
+      },
+      "english_label": "Search vineyards, producers and wines, or read a label",
+      "working": "English starts pressed. Choosing 日本語 changes the search label, and choosing English restores it."
+    },
+    {
+      "id": "guide-pages",
+      "title": "Region and entity guides",
+      "check": "guides",
+      "url": "/{lang}/regions/{slug}",
+      "steps": [
+        "Region guides: /{ko|en|ja}/regions/{guide_slug}. Producer guides use /{lang}/producers/{slug}.",
+        "Each page is static HTML (no map bundle) with an h1, a link back to the map (.region-map-link) and the sources list.",
+        "A guide with hold is generated but noindex and left out of the sitemap. That is intentional."
+      ],
+      "selectors": {
+        "heading": "h1",
+        "map_link": ".region-map-link",
+        "main": "main#content"
+      },
+      "working": "HTTP 200, a non-empty h1, a map link, and title, description, canonical and Open Graph tags whose canonical points at https://winegis.com plus the path."
+    },
+    {
+      "id": "info-pages",
+      "title": "Guide, about, privacy, contact, releases",
+      "check": "pages",
+      "url": "/{guide|about|privacy|contact|releases}",
+      "steps": [
+        "English lives at the unprefixed path (/guide). Korean and Japanese use /ko/… and /ja/….",
+        "Contact shows form.contact-form. The verifier does not submit it."
+      ],
+      "selectors": {
+        "heading": "h1",
+        "main": "main#content"
+      },
+      "working": "Each info URL returns 200 with the expected h1 and the same head tags as a guide page."
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile layout",
+      "check": "mobile",
+      "url": "/?lang=en&region=burgundy&debug",
+      "steps": [
+        "At a viewport of 390×844 the region chips collapse into the Explore regions button (.region-explore).",
+        "Opening it shows the dialog .region-sheet. The map canvas stays on screen."
+      ],
+      "selectors": {
+        "explore": ".region-explore",
+        "sheet": ".region-sheet",
+        "canvas": ".maplibregl-canvas",
+        "fallback": ".map-webgl-fallback"
+      },
+      "working": "The explore button is visible, the sheet opens, and the map canvas still has a size."
+    },
+    {
+      "id": "api-version",
+      "title": "Build version",
+      "check": "version",
+      "url": "/api/version",
+      "steps": [
+        "GET /api/version. The footer links here once the map has loaded the commit.",
+        "The response is JSON and must not be cached (Cache-Control: no-store)."
+      ],
+      "selectors": {},
+      "working": "HTTP 200, Cache-Control contains no-store, and the body has string fields commit, built_at and data_version. commit is non-empty (local builds use \"local\")."
+    },
+    {
+      "id": "share",
+      "title": "Shared map link",
+      "check": "source",
+      "url": "/s/{id}",
+      "steps": [
+        "A 16-character id under /s/{id} loads a saved scene from GET /api/shares/{id}.",
+        "Creating a share is POST /api/shares. The verifier does not create one."
+      ],
+      "selectors": {},
+      "source_file": "web/src/main.tsx",
+      "source_contains": "startsWith(\"/s/\")",
+      "working": "The app still routes /s/ to the shared-map screen. A live share is not created by the check."
+    }
+  ],
+  "regions": [
+    { "id": "burgundy", "label_en": "Burgundy", "guide_slug": "burgundy", "box": [3.55, 46.25, 5.15, 47.95] },
+    { "id": "bordeaux", "label_en": "Bordeaux", "guide_slug": "bordeaux", "box": [-1.05, 44.45, 0.1, 45.35] },
+    { "id": "rhone", "label_en": "Rhône", "guide_slug": "rhone", "box": [3.8, 43.45, 5.85, 45.65] },
+    { "id": "champagne", "label_en": "Champagne", "guide_slug": "champagne", "box": [3.2, 47.85, 4.95, 49.4] },
+    { "id": "alsace", "label_en": "Alsace", "guide_slug": "alsace", "box": [6.9, 47.6, 8.15, 49.25] },
+    { "id": "beaujolais", "label_en": "Beaujolais", "guide_slug": "beaujolais", "box": [4.23, 45.64, 4.99, 46.48] },
+    { "id": "loire", "label_en": "Loire Valley", "guide_slug": "loire-valley", "box": [-2.23, 46.33, 3.23, 47.88] },
+    { "id": "jura", "label_en": "Jura", "guide_slug": "jura", "box": [5.14, 46.2, 6.11, 47.24] },
+    { "id": "languedoc", "label_en": "Languedoc", "guide_slug": "languedoc", "box": [2.14, 42.24, 4.5, 44.17] },
+    { "id": "roussillon", "label_en": "Roussillon", "guide_slug": "roussillon", "box": [2.15, 42.23, 3.38, 43.1] },
+    { "id": "provence", "label_en": "Provence", "guide_slug": "provence", "box": [4.5, 42.78, 7.31, 44.15] },
+    { "id": "sud-ouest", "label_en": "South West France", "guide_slug": "southwest-france", "box": [-0.89, 42.95, 1.79, 44.79] },
+    { "id": "savoie", "label_en": "Savoie", "guide_slug": "savoie", "box": [5.57, 45.26, 6.73, 46.6] },
+    { "id": "corse", "label_en": "Corsica", "guide_slug": "corsica", "box": [8.37, 41.24, 9.76, 43.21] },
+    { "id": "napa", "label_en": "Napa Valley", "guide_slug": "napa-valley", "box": [-122.8, 38.1, -122.05, 38.8] },
+    { "id": "sonoma", "label_en": "Sonoma", "guide_slug": "sonoma", "box": [-123.6, 38.05, -122.3, 38.95] },
+    { "id": "willamette", "label_en": "Oregon · Willamette Valley", "guide_slug": "willamette-valley", "box": [-123.8, 43.5, -122.05, 45.85] },
+    { "id": "priorat", "label_en": "Priorat", "guide_slug": "priorat", "box": [0.7, 41.13, 0.93, 41.29] },
+    { "id": "ribera", "label_en": "Ribera del Duero", "guide_slug": "ribera-del-duero", "box": [-4.43, 41.41, -3.09, 41.88] },
+    { "id": "rioja", "label_en": "Rioja", "guide_slug": "rioja", "box": [-3.1, 41.95, -1.7, 42.72] },
+    { "id": "barolo", "label_en": "Barolo", "guide_slug": "barolo", "box": [7.88, 44.54, 8.08, 44.69] },
+    { "id": "barbaresco", "label_en": "Barbaresco", "guide_slug": "barbaresco", "box": [8.01, 44.65, 8.15, 44.75] },
+    { "id": "chianti-classico", "label_en": "Chianti Classico", "guide_slug": "chianti-classico", "box": [11.1, 43.3, 11.6, 43.73] },
+    { "id": "etna", "label_en": "Etna", "guide_slug": "etna", "box": [14.78, 37.56, 15.25, 37.99] }
+  ],
+  "pages": [
+    { "id": "guide-en", "path": "/guide", "h1": "User guide" },
+    { "id": "about-en", "path": "/about", "h1": "Understand the land. Discover the wine." },
+    { "id": "privacy-en", "path": "/privacy", "h1": "Privacy policy" },
+    { "id": "contact-en", "path": "/contact", "h1": "Contact", "selector": "form.contact-form" },
+    { "id": "releases-en", "path": "/releases", "h1": "Release notes" },
+    { "id": "guide-ko", "path": "/ko/guide", "h1": "사용 가이드" },
+    { "id": "about-ko", "path": "/ko/about", "h1": "땅을 보면 와인이 보입니다" },
+    { "id": "privacy-ko", "path": "/ko/privacy", "h1": "개인정보처리방침" },
+    { "id": "contact-ko", "path": "/ko/contact", "h1": "문의", "selector": "form.contact-form" },
+    { "id": "releases-ko", "path": "/ko/releases", "h1": "업데이트 내역" },
+    { "id": "guide-ja", "path": "/ja/guide", "h1": "ユーザーガイド" },
+    { "id": "about-ja", "path": "/ja/about", "h1": "土地を理解し、ワインを発見する。" },
+    { "id": "privacy-ja", "path": "/ja/privacy", "h1": "プライバシーポリシー" },
+    { "id": "contact-ja", "path": "/ja/contact", "h1": "連絡先", "selector": "form.contact-form" },
+    { "id": "releases-ja", "path": "/ja/releases", "h1": "リリースノート" }
+  ],
+  "samples": [
+    { "id": "montrachet", "path": "/en/regions/montrachet", "h1_includes": "Montrachet" },
+    { "id": "louis-jadot", "path": "/en/producers/louis-jadot", "h1_includes": "Louis Jadot" }
+  ],
+  "covers": [
+    { "id": "home", "paths": ["/"] },
+    { "id": "info-pages", "source": "INFO_PATHS" },
+    { "id": "guide-pages", "source": "SITEMAP_GUIDE_PATHS" },
+    { "id": "api-version", "paths": ["/api/version"] },
+    { "id": "share", "pattern": "/s/{id}" }
+  ]
+}

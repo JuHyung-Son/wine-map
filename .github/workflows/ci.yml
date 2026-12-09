@@ -45,6 +45,10 @@ jobs:
       - name: Web
         run: cd web && npm ci && npm run typecheck && npm test
 
+      # Static feature-map, region-config and SEO checks. No browser and no deploy.
+      - name: Feature map, region config, and SEO
+        run: cd web && npm run check:features
+
       # gitleaks-action needs pull-requests permission to list commits and only
       # scans the new range. The CLI scans all history and stays within
       # contents: read. .gitleaks.toml allowlists the known public false positives.
