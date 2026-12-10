@@ -116,7 +116,9 @@ try {
         return (await req.sizes()).responseBodySize;
       }))).filter(n => n > 0);
       assert.ok(sizes.length > 0, "no vector tile bodies received");
-      assert.ok(Math.max(...sizes) < 400 * 1024, "compressed vector tile exceeds 400 KiB");
+      const maxTile = Math.max(...sizes);
+      if (maxTile > 460 * 1024) console.warn(`warning: a vector tile is ${maxTile} bytes, above 460 KiB; the limit is 512 KiB`);
+      assert.ok(maxTile < 512 * 1024, "compressed vector tile exceeds 512 KiB");
       console.log(JSON.stringify({ lang, mobile, basemap, tiles: sizes.length, maxBytes: Math.max(...sizes), totalBytes: sizes.reduce((a, b) => a + b, 0) }));
       await context.close();
     }

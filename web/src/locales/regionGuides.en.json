@@ -1676,13 +1676,13 @@
       "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps. The spirit Marc du Jura is not included. A name on its own does not describe a wine’s flavour or quality."
     },
     "languedoc": {
-      "title": "Languedoc wine map: Languedoc, Pic Saint-Loup, Terrasses du Larzac and Montpeyroux",
-      "description": "A first look at Languedoc on the wine map: four appellations with published boundaries, and how the new Montpeyroux appellation differs from older labels.",
-      "intro": "Languedoc covers a large area of southern France. WineGIS currently maps four of its names, so this guide is a starting point rather than a full regional atlas.",
+      "title": "Languedoc wine map: sixteen names, from Limoux to the coast",
+      "description": "Sixteen Languedoc names from the INAO parcel release, including Corbières, Minervois, Saint-Chinian, Limoux and the coastal appellations, and how Montpeyroux differs from older labels.",
+      "intro": "Languedoc covers a large area of southern France. WineGIS maps sixteen of its names from the public INAO parcels. This guide reads those names; it is not every local designation.",
       "sections": [
         {
-          "title": "The four mapped names",
-          "text": "The map draws Languedoc, Pic Saint-Loup, Terrasses du Larzac and Montpeyroux from the INAO parcel release. The regional Languedoc outline uses only the records labelled exactly Languedoc; the separate white and red-and-rosé records that share its identifier are not drawn as extra areas."
+          "title": "The sixteen mapped names",
+          "text": "The map lists Languedoc, Pic Saint-Loup, Terrasses du Larzac, Montpeyroux, Corbières, Minervois, Saint-Chinian, Saint-Chinian Berlou, Saint-Chinian Roquebrun, Faugères, Fitou, La Clape, Picpoul de Pinet, Limoux, Cabardès and Malepère. Saint-Chinian Berlou and Saint-Chinian Roquebrun are geographical denominations of Saint-Chinian, not separate quality grades. The regional Languedoc outline uses only the records labelled exactly Languedoc; the separate white and red-and-rosé records that share its identifier are not drawn as extra areas. A gold line marks the wider Languedoc-Roussillon basin (renamed Sud de France). That line is the Code rural basin, not an AOC boundary and not South West France."
         },
         {
           "title": "Montpeyroux changed status",
@@ -1693,7 +1693,7 @@
           "text": "Wines from the same estate can carry different names. Mas Cal Demoura’s Les Combariolles is labelled Terrasses du Larzac, while its white Paroles de Pierres is labelled Saint-Guilhem-le-Désert. Read the name on each label rather than assuming the estate’s address decides it."
         }
       ],
-      "limitations": "Only four of Languedoc’s names are mapped, so most of the region is not covered. Boundaries are INAO reference outlines, not legal plans or planting maps. Producers are listed without pinned winery locations."
+      "limitations": "Boutenac, La Livinière, Crémant de Limoux and the Rivesaltes names are not in this set. Crémant de Limoux uses the same published parcels as Limoux and is not drawn again. Boundaries are INAO reference outlines, not legal plans or planting maps. The basin line follows départements and communes, and Nîmes stays outside it. Around Limoux and Malepère the detailed terrain is coarser. Producers are listed without pinned winery locations."
     },
     "roussillon": {
       "title": "Roussillon wine map: Collioure, Banyuls, Maury and Côtes du Roussillon",

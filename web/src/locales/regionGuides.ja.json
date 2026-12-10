@@ -1542,13 +1542,13 @@
       "limitations": "境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。蒸留酒のMarc du Juraは含みません。名称だけではワインの味や品質は分かりません。"
     },
     "languedoc": {
-      "title": "ラングドック ワイン地図：ラングドック、ピック・サン・ルー、テラス・デュ・ラルザック、モンペイルー",
-      "description": "ラングドックを地図で見る最初の案内です。公開境界のある四つのアペラシオンと、新しいMontpeyrouxがこれまでのラベルとどう違うかを説明します。",
-      "intro": "ラングドックは南フランスの広い地域です。WineGISで地図に表示しているのは現在四つの名称だけなので、このガイドは産地全体の地図ではなく出発点です。",
+      "title": "ラングドックのワイン地図：リムーから海岸までの16名称",
+      "description": "INAOの区画公開データにあるラングドックの16名称を見ます。Corbières、Minervois、Saint-Chinian、Limouxと海岸のアペラシオンを含み、新しいMontpeyrouxがこれまでのラベルとどう違うかも説明します。",
+      "intro": "ラングドックは南フランスの広い地域です。WineGISは公開INAO区画から16の名称を地図に載せます。この案内はその名称の読み方であり、地域のあらゆる名称を扱うものではありません。",
       "sections": [
         {
-          "title": "地図にある四つの名称",
-          "text": "地図はINAOの区画公開データから、Languedoc、Pic Saint-Loup、Terrasses du Larzac、Montpeyrouxを描きます。広域Languedocの輪郭は正確にLanguedocと表記された記録だけを使い、同じ識別子を共有する白、赤・ロゼの記録は別の区域として描きません。"
+          "title": "地図にある16の名称",
+          "text": "地図にはLanguedoc、Pic Saint-Loup、Terrasses du Larzac、Montpeyroux、Corbières、Minervois、Saint-Chinian、Saint-Chinian Berlou、Saint-Chinian Roquebrun、Faugères、Fitou、La Clape、Picpoul de Pinet、Limoux、Cabardès、Malepèreがあります。Saint-Chinian BerlouとSaint-Chinian RoquebrunはSaint-Chinianの地理的名称であり、別の品質等級ではありません。広域Languedocの輪郭は正確にLanguedocと表記された記録だけを使い、同じ識別子を共有する白、赤・ロゼの記録は別の区域として描きません。金色の線は、より広いLanguedoc-Roussillon盆地（改称Sud de France）です。この線はCode ruralの盆地であり、AOC境界でも南西フランスでもありません。"
         },
         {
           "title": "Montpeyrouxの位置づけの変化",
@@ -1559,7 +1559,7 @@
           "text": "同じ生産者のワインでも名称が異なることがあります。Mas Cal DemouraのLes CombariollesはTerrasses du Larzac、白のParoles de PierresはSaint-Guilhem-le-Désertと表記されます。生産者の住所が名称を決めると思い込まず、各ラベルの名称を確認してください。"
         }
       ],
-      "limitations": "ラングドックの名称のうち地図にあるのは四つだけで、産地の大部分は扱っていません。境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。生産者はワイナリーの位置なしで一覧されます。"
+      "limitations": "Boutenac、La Livinière、Crémant de Limoux、Rivesaltesの系統はこの一覧にありません。Crémant de LimouxはLimouxと同じ公開区画を使うため、重ねては描きません。境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。盆地の線は県とコミューンの構成で、Nîmesはその外です。LimouxとMalepèreの西では詳細な地形が粗くなります。生産者はワイナリーの位置なしで一覧されます。"
     },
     "roussillon": {
       "title": "ルーション ワイン地図：コリウール、バニュルス、モーリー、コート・デュ・ルーション",

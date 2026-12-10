@@ -167,6 +167,16 @@ const PIEMONTE_MGA: NonNullable<RegionConfig["geographicalBoundaries"]> = {
  legend:{name:"MGA",title:"MGA · 지리 구분",items:[["#60a6b4","MGA·코뮌 참고 경계"]],note:"MGA는 품질 등급이 아닙니다. Comune · DOCG는 법정 MGA가 아닌 참고면입니다."},
 };
 
+const LR_BASIN: NonNullable<RegionConfig["geographicalBoundaries"]> = {
+  id: "lr-basin", url: "/data/languedoc-roussillon-basin.geojson", color: "#e8bf69", fillOpacity: 0, minzoom: 5, labelMinzoom: 5,
+  attribution: '<a href="https://geoservices.ign.fr/adminexpress">IGN · ADMIN EXPRESS · Licence Ouverte 2.0</a> · <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036441438">Code rural, annexe à l\'art. D665-16</a>',
+  legend: {
+    name: "와인 분지", title: "와인 분지 참고 경계",
+    items: [["#e8bf69", "Languedoc-Roussillon basin (renamed Sud de France)"]],
+    note: "Code rural의 분지 구성(데파르트망·코뮌 단위)을 IGN 코뮌 경계로 합친 참고선입니다. AOC 경계나 품질 등급이 아니며, 남서부(South West France)와도 다른 범위입니다. 협의회는 2026-11-30 \"Sud de France\"로 개명을 결정했으나 법령은 대기 중이며 병 라벨 표기는 2027 빈티지가 예상됩니다. 님(Nîmes)은 제외 칸톤이라 이 선 밖에 있습니다.",
+  },
+};
+
 const FRANCE_REGIONS = Object.fromEntries(FRANCE_REGION_SPECS.map(([id, name, center, color]): [FranceRegionId, RegionConfig] => [
   id, {
     id, name, box: franceBounds.newRegions[id] as BBox, france: { color, ...(id === "alsace" ? { detailColor: "#887852" } : {}), ...(id === "beaujolais" ? { crus: BEAUJOLAIS_CRUS } : {}) },
@@ -177,6 +187,7 @@ const FRANCE_REGIONS = Object.fromEntries(FRANCE_REGION_SPECS.map(([id, name, ce
       note: "INAO 공개 참고 경계입니다. 실제 재배 구역이나 소유 경계가 아닙니다.",
     },
     legendLayers: ["france-fill", "france-outline"],
+    ...(id === "languedoc" || id === "roussillon" ? { geographicalBoundaries: LR_BASIN } : {}),
     appellationKind: "fr", chips: ["appellations"], features: [], overlays: [],
     ...(FRANCE_TERRAIN.has(id) ? { elevation: franceElevation(id, franceBounds.newRegions[id] as BBox) } : {}),
     terrain: { view3d: FRANCE_TERRAIN.has(id), dem: FRANCE_TERRAIN.has(id), analysis: false, profile: false },

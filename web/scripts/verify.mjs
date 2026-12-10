@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, w
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-export const CHECKS = ["map", "layers", "language", "explorer", "regions", "story", "terrain", "search", "pages", "guides", "mobile", "version", "source"];
+export const CHECKS = ["map", "layers", "basin", "language", "explorer", "regions", "story", "terrain", "search", "pages", "guides", "mobile", "version", "source"];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const featureMap = JSON.parse(readFileSync(path.join(root, "docs/feature-map.json"), "utf8"));
@@ -341,6 +341,29 @@ Artifacts: artifacts/verify/ (screenshots, summary.json, optional walkthrough.we
         });
         if (!results[results.length - 1]?.ok) await failShot(page, `region-${region.id}`);
       }
+    },
+    async basin() {
+      const spec = feature("lr-basin");
+      await open(page, opts.base, spec.url);
+      await waitForMap(page);
+      await page.locator(spec.selectors.legend).filter({ hasText: spec.expect_text }).first().waitFor();
+      const paint = await page.evaluate((layerId) => {
+        const map = window.__map;
+        const layer = map && map.getLayer(layerId);
+        if (!layer) return null;
+        return {
+          color: map.getPaintProperty(layerId, "line-color"),
+          width: map.getPaintProperty(layerId, "line-width"),
+          dash: map.getPaintProperty(layerId, "line-dasharray"),
+        };
+      }, spec.selectors.layer);
+      if (!paint) throw new Error("basin outline layer is missing");
+      if (paint.color !== "#e8bf69") throw new Error(`basin line color ${paint.color}`);
+      const width = JSON.stringify(paint.width);
+      if (width !== JSON.stringify(["interpolate", ["linear"], ["zoom"], 9, 2, 12, 2, 16, 2])) throw new Error(`basin line width ${width}`);
+      if (JSON.stringify(paint.dash) === JSON.stringify([3, 2])) throw new Error("basin line is dashed");
+      await screenshot(page, opts.out, "lr-basin");
+      assertClean(state, await mapErrors(page));
     },
     async story() {
       const spec = feature("story");
