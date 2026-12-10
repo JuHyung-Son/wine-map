@@ -54,6 +54,124 @@
           "en": "Recognised in France in 2026 with transitional national protection. Separate EU registration has not been verified.",
           "ja": "2026年にフランスで独立した呼称として承認され、暫定的な国内保護の対象です。EUでの個別登録完了は未確認です。"
         }
+      },
+      {
+        "id": "corbieres",
+        "name": "Corbières",
+        "kind": "appellation",
+        "inao_ids": [
+          "1307"
+        ],
+        "source_url": "https://vins-corbieres.com/"
+      },
+      {
+        "id": "minervois",
+        "name": "Minervois",
+        "kind": "appellation",
+        "inao_ids": [
+          "1331"
+        ],
+        "source_url": "https://aop-minervois.com/"
+      },
+      {
+        "id": "saint-chinian",
+        "name": "Saint-Chinian",
+        "kind": "appellation",
+        "inao_ids": [
+          "1701"
+        ],
+        "source_url": "https://languedoc-wines.com/appellations/saint-chinian/"
+      },
+      {
+        "id": "saint-chinian-berlou",
+        "name": "Saint-Chinian Berlou",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1332"
+        ],
+        "source_url": "https://languedoc-wines.com/appellations/saint-chinian-berlou/",
+        "note": {
+          "ko": "Saint-Chinian의 지리적 명칭입니다. 별도 품질 등급이나 소유 경계가 아닙니다.",
+          "en": "A geographical denomination of Saint-Chinian. It is not a separate quality grade or an ownership boundary.",
+          "ja": "Saint-Chinianの地理的名称です。別の品質等級や所有境界ではありません。"
+        }
+      },
+      {
+        "id": "saint-chinian-roquebrun",
+        "name": "Saint-Chinian Roquebrun",
+        "kind": "geographical-denomination",
+        "inao_ids": [
+          "1700"
+        ],
+        "source_url": "https://languedoc-wines.com/appellations/saint-chinian-roquebrun/",
+        "note": {
+          "ko": "Saint-Chinian의 지리적 명칭입니다. 별도 품질 등급이나 소유 경계가 아닙니다.",
+          "en": "A geographical denomination of Saint-Chinian. It is not a separate quality grade or an ownership boundary.",
+          "ja": "Saint-Chinianの地理的名称です。別の品質等級や所有境界ではありません。"
+        }
+      },
+      {
+        "id": "faugeres",
+        "name": "Faugères",
+        "kind": "appellation",
+        "inao_ids": [
+          "1329"
+        ],
+        "source_url": "https://languedoc-wines.com/appellations/faugeres/"
+      },
+      {
+        "id": "fitou",
+        "name": "Fitou",
+        "kind": "appellation",
+        "inao_ids": [
+          "1330"
+        ],
+        "source_url": "https://www.inao.gouv.fr/produit/fitou-24566"
+      },
+      {
+        "id": "la-clape",
+        "name": "La Clape",
+        "kind": "appellation",
+        "inao_ids": [
+          "2011"
+        ],
+        "source_url": "https://languedoc-wines.com/appellations/la-clape/"
+      },
+      {
+        "id": "picpoul-de-pinet",
+        "name": "Picpoul de Pinet",
+        "kind": "appellation",
+        "inao_ids": [
+          "1897"
+        ],
+        "source_url": "https://languedoc-wines.com/appellations/picpoul-de-pinet/"
+      },
+      {
+        "id": "limoux",
+        "name": "Limoux",
+        "kind": "appellation",
+        "inao_ids": [
+          "1292"
+        ],
+        "source_url": "https://languedoc-wines.com/appellations/limoux/"
+      },
+      {
+        "id": "cabardes",
+        "name": "Cabardès",
+        "kind": "appellation",
+        "inao_ids": [
+          "1333"
+        ],
+        "source_url": "https://languedoc-wines.com/appellations/cabardes/"
+      },
+      {
+        "id": "malepere",
+        "name": "Malepère",
+        "kind": "appellation",
+        "inao_ids": [
+          "1769"
+        ],
+        "source_url": "https://languedoc-wines.com/appellations/malepere/"
       }
     ]
   },

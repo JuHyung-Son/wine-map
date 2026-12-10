@@ -1542,13 +1542,13 @@
       "limitations": "경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 증류주인 Marc du Jura는 포함하지 않습니다. 이름만으로 와인의 맛이나 품질을 알 수는 없습니다."
     },
     "languedoc": {
-      "title": "랑그도크 와인 지도: 랑그도크, 픽 생루, 테라스 뒤 라르자크, 몽페루",
-      "description": "랑그도크 와인 지도의 첫 안내입니다. 공개 경계가 있는 네 개 원산지와, 새 Montpeyroux 원산지가 이전 라벨과 어떻게 다른지 설명합니다.",
-      "intro": "랑그도크는 프랑스 남부의 넓은 지역입니다. WineGIS는 현재 그중 네 개 이름만 지도에 표시하므로, 이 안내는 산지 전체 지도가 아니라 출발점입니다.",
+      "title": "랑그도크 와인 지도: 리무부터 해안까지 열여섯 개 이름",
+      "description": "INAO 필지 공개본의 랑그도크 이름 열여섯 개를 봅니다. Corbières, Minervois, Saint-Chinian, Limoux와 해안 원산지가 포함되며, 새 Montpeyroux가 이전 라벨과 어떻게 다른지도 설명합니다.",
+      "intro": "랑그도크는 프랑스 남부의 넓은 지역입니다. WineGIS는 공개 INAO 필지에서 열여섯 개 이름을 지도에 올립니다. 이 안내는 그 이름들을 읽는 출발점이며, 지역의 모든 명칭을 다루지는 않습니다.",
       "sections": [
         {
-          "title": "지도에 있는 네 개 이름",
-          "text": "지도는 INAO 필지 공개본에서 Languedoc, Pic Saint-Loup, Terrasses du Larzac, Montpeyroux를 그립니다. 광역 Languedoc 윤곽은 정확히 Languedoc로 표기된 기록만 사용하며, 같은 식별자를 공유하는 화이트, 레드·로제 기록을 별도 구역으로 그리지 않습니다."
+          "title": "지도에 있는 열여섯 개 이름",
+          "text": "지도에는 Languedoc, Pic Saint-Loup, Terrasses du Larzac, Montpeyroux, Corbières, Minervois, Saint-Chinian, Saint-Chinian Berlou, Saint-Chinian Roquebrun, Faugères, Fitou, La Clape, Picpoul de Pinet, Limoux, Cabardès, Malepère가 있습니다. Saint-Chinian Berlou와 Saint-Chinian Roquebrun은 Saint-Chinian의 지리적 명칭이며 별도 품질 등급이 아닙니다. 광역 Languedoc 윤곽은 정확히 Languedoc로 표기된 기록만 사용하며, 같은 식별자를 공유하는 화이트, 레드·로제 기록을 별도 구역으로 그리지 않습니다. 금색 선은 더 넓은 Languedoc-Roussillon 분지(개명 Sud de France)입니다. 이 선은 Code rural의 분지이지 AOC 경계가 아니고, 남서부(South West France)도 아닙니다."
         },
         {
           "title": "Montpeyroux의 지위 변화",
@@ -1559,7 +1559,7 @@
           "text": "같은 생산자의 와인도 이름이 다를 수 있습니다. Mas Cal Demoura의 Les Combariolles는 Terrasses du Larzac으로, 화이트 Paroles de Pierres는 Saint-Guilhem-le-Désert로 표기됩니다. 생산자 주소가 이름을 정한다고 가정하지 말고 각 라벨의 이름을 확인하세요."
         }
       ],
-      "limitations": "랑그도크의 이름 중 네 개만 지도에 있으므로 산지 대부분은 다루지 않습니다. 경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 생산자는 와이너리 위치 없이 목록으로 제공됩니다."
+      "limitations": "Boutenac, La Livinière, Crémant de Limoux, Rivesaltes 계열은 이 목록에 없습니다. Crémant de Limoux는 Limoux와 같은 공개 필지를 쓰므로 다시 그리지 않습니다. 경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 분지 선은 데파르트망·코뮌 구성이고, 님(Nîmes)은 그 밖에 있습니다. Limoux·Malepère 서쪽의 상세 지형은 더 거칠습니다. 생산자는 와이너리 위치 없이 목록으로 제공됩니다."
     },
     "roussillon": {
       "title": "루시용 와인 지도: 콜리우르, 바뉠스, 모리, 코트 뒤 루시용",

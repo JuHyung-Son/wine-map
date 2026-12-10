@@ -115,6 +115,23 @@
       "working": "The layer card opens and shows the basemap group."
     },
     {
+      "id": "lr-basin",
+      "title": "Languedoc-Roussillon basin line",
+      "check": "basin",
+      "url": "/?lang=en&region=languedoc&debug",
+      "steps": [
+        "Open /?lang=en&region=languedoc&debug. The same line is also attached to Roussillon.",
+        "The legend has its own row, Languedoc-Roussillon basin (renamed Sud de France), separate from AOC reference boundaries and from South West France.",
+        "The outline layer lr-basin-geography-outline is solid gold and 2px from zoom 9 upward."
+      ],
+      "selectors": {
+        "legend": ".legend",
+        "layer": "lr-basin-geography-outline"
+      },
+      "expect_text": "Languedoc-Roussillon basin (renamed Sud de France)",
+      "working": "The basin legend row is visible and the outline layer is gold with line width 2 at zoom 9, 12 and 16."
+    },
+    {
       "id": "terrain",
       "title": "3D terrain",
       "check": "terrain",
@@ -246,7 +263,7 @@
     { "id": "beaujolais", "label_en": "Beaujolais", "guide_slug": "beaujolais", "box": [4.23, 45.64, 4.99, 46.48] },
     { "id": "loire", "label_en": "Loire Valley", "guide_slug": "loire-valley", "box": [-2.23, 46.33, 3.23, 47.88] },
     { "id": "jura", "label_en": "Jura", "guide_slug": "jura", "box": [5.14, 46.2, 6.11, 47.24] },
-    { "id": "languedoc", "label_en": "Languedoc", "guide_slug": "languedoc", "box": [2.14, 42.24, 4.5, 44.17] },
+    { "id": "languedoc", "label_en": "Languedoc", "guide_slug": "languedoc", "box": [1.9, 42.24, 4.5, 44.17] },
     { "id": "roussillon", "label_en": "Roussillon", "guide_slug": "roussillon", "box": [2.15, 42.23, 3.38, 43.1] },
     { "id": "provence", "label_en": "Provence", "guide_slug": "provence", "box": [4.5, 42.78, 7.31, 44.15] },
     { "id": "sud-ouest", "label_en": "South West France", "guide_slug": "southwest-france", "box": [-0.89, 42.95, 1.79, 44.79] },

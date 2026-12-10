@@ -3,11 +3,13 @@ package server
 import (
 	"bytes"
 	"encoding/json"
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/protomaps/go-pmtiles/pmtiles"
@@ -188,4 +190,132 @@ func TestFranceValidation(t *testing.T) {
 			}
 		})
 	}
+}
+
+func withoutFranceEntries(index franceIndex, ids ...string) franceIndex {
+	drop := map[string]bool{}
+	for _, id := range ids {
+		drop[id] = true
+	}
+	for i, region := range index.Regions {
+		kept := region.Entries[:0]
+		for _, entry := range region.Entries {
+			if !drop[entry.ID] {
+				kept = append(kept, entry)
+			}
+		}
+		index.Regions[i].Entries = kept
+	}
+	return index
+}
+
+func loadFranceLogged(t *testing.T, index franceIndex) (*Server, string, error) {
+	t.Helper()
+	var buf bytes.Buffer
+	log.SetOutput(&buf)
+	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+	dir := t.TempDir()
+	writeFranceIndex(t, dir, index)
+	writeFranceArchive(t, dir, index.SourceFile)
+	server := franceTestServer(t)
+	err := server.loadFrance(dir)
+	return server, buf.String(), err
+}
+
+func TestFranceCodeBeforeData(t *testing.T) {
+	pending := []string{
+		"corbieres", "minervois", "saint-chinian", "saint-chinian-berlou", "saint-chinian-roquebrun",
+		"faugeres", "fitou", "la-clape", "picpoul-de-pinet", "limoux", "cabardes", "malepere",
+	}
+	server, logged, err := loadFranceLogged(t, withoutFranceEntries(franceFixture(t), pending...))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range pending {
+		entry := server.france.places[id]
+		if entry.ID != id || entry.BBox != nil || entry.Center != nil || entry.BoundaryRows != 0 {
+			t.Fatalf("%s still has a boundary: %+v", id, entry)
+		}
+		if !strings.Contains(logged, id) {
+			t.Errorf("warning log omitted %s: %s", id, logged)
+		}
+	}
+	if !strings.Contains(logged, "warning: france.json has no boundary yet") {
+		t.Fatalf("missing boundary warning: %s", logged)
+	}
+	kept := server.france.places["pic-saint-loup"]
+	if kept.BBox == nil || kept.BoundaryRows == 0 {
+		t.Fatal("an existing appellation lost its boundary")
+	}
+	body := franceAPI(t, server)
+	if !bytes.Contains(body, []byte(`"name":"Corbières"`)) || !bytes.Contains(body, []byte(`"id":"corbieres"`)) {
+		t.Fatalf("pending appellation missing from the list: %s", body)
+	}
+}
+
+func TestFranceDataWithNewCode(t *testing.T) {
+	server, logged, err := loadFranceLogged(t, franceFixture(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(logged, "no boundary yet") {
+		t.Fatalf("complete archive warned about a missing boundary: %s", logged)
+	}
+	for _, id := range []string{"corbieres", "limoux", "malepere", "saint-chinian-berlou"} {
+		entry := server.france.places[id]
+		if entry.BBox == nil || entry.BoundaryRows == 0 {
+			t.Fatalf("%s has no boundary in the new archive", id)
+		}
+	}
+}
+
+func TestFranceRejectsRealMismatches(t *testing.T) {
+	for _, kind := range []string{"dropped existing", "unknown entry", "renamed pending", "changed selector"} {
+		t.Run(kind, func(t *testing.T) {
+			index := franceFixture(t)
+			switch kind {
+			case "dropped existing":
+				index = withoutFranceEntries(index, "pic-saint-loup")
+			case "unknown entry":
+				for i, region := range index.Regions {
+					if region.ID != "languedoc" {
+						continue
+					}
+					extra := region.Entries[0]
+					extra.ID = "not-a-real-aoc"
+					extra.Name = "Not a real AOC"
+					index.Regions[i].Entries = append(region.Entries, extra)
+				}
+			case "renamed pending":
+				for i, region := range index.Regions {
+					for j, entry := range region.Entries {
+						if entry.ID == "corbieres" {
+							index.Regions[i].Entries[j].Name = "Corbieres old"
+						}
+					}
+				}
+			case "changed selector":
+				for i, region := range index.Regions {
+					for j, entry := range region.Entries {
+						if entry.ID == "limoux" {
+							index.Regions[i].Entries[j].INAOIDs = []string{"1291"}
+						}
+					}
+				}
+			}
+			if _, _, err := loadFranceLogged(t, index); err == nil {
+				t.Fatal("accepted a real mismatch")
+			}
+		})
+	}
+}
+
+func franceAPI(t *testing.T, server *Server) []byte {
+	t.Helper()
+	rec := httptest.NewRecorder()
+	server.Handler().ServeHTTP(rec, httptest.NewRequest("GET", "/api/france", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("/api/france: %d %s", rec.Code, rec.Body)
+	}
+	return rec.Body.Bytes()
 }

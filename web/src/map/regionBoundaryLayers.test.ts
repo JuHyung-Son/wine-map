@@ -77,11 +77,23 @@ it('shows collected Etna references from overview with consistent colour, with a
   const fill=layers.find(l=>l.id==='etna-contrada-geography-fill');
   expect(fill).toMatchObject({minzoom:7,paint:{'fill-color':config.color,'fill-opacity':0.25}});
   expect(fill).toHaveProperty('filter',['all',['==',['geometry-type'],'Polygon'],['>=',['zoom'],7],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]]);
-  expect(layers.find(l=>l.id==='etna-contrada-geography-outline')).toMatchObject({minzoom:7,paint:{'line-color':config.color}});
+  expect(layers.find(l=>l.id==='etna-contrada-geography-outline')).toMatchObject({minzoom:7,paint:{'line-color':config.color,'line-width':['interpolate',['linear'],['zoom'],9,2,12,2,16,2]}});
   expect(layers.find(l=>l.id==='etna-contrada-geography-label')).toMatchObject({minzoom:8,paint:{'text-color':config.color}});
   // Piemonte / Chianti retain their approved neutral detailed boundary hierarchy.
   expect(layers.find(l=>l.id==='piemonte-mga-geography-outline')).toMatchObject({minzoom:9,paint:{'line-color':satellite?'#e9ddc8':'#6e5b4b'}});
  }
+});
+
+it('draws the Languedoc-Roussillon basin as its own gold line, separate from South West France',()=>{
+ for(const id of ['languedoc','roussillon'] as const){
+  expect(REGIONS[id].geographicalBoundaries).toMatchObject({id:'lr-basin',color:'#e8bf69',fillOpacity:0,minzoom:5,url:'/data/languedoc-roussillon-basin.geojson'});
+  expect(REGIONS[id].geographicalBoundaries?.legend.items.map(([,label])=>label)).toEqual(['Languedoc-Roussillon basin (renamed Sud de France)']);
+ }
+ expect(REGIONS['sud-ouest'].geographicalBoundaries).toBeUndefined();
+ const {sources,layers}=geographicalBoundaries(REGION_LIST,true);
+ expect(sources['lr-basin']).toMatchObject({type:'geojson',data:'/data/languedoc-roussillon-basin.geojson'});
+ expect(layers.filter(l=>l.id.startsWith('lr-basin-'))).toHaveLength(5);
+ expect(layers.find(l=>l.id==='lr-basin-geography-outline')).toMatchObject({paint:{'line-color':'#e8bf69','line-width':['interpolate',['linear'],['zoom'],9,2,12,2,16,2]}});
 });
 
 it("loads geographical vectors by viewport with separate outline tiles",()=>{

@@ -43,6 +43,7 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `place-panel` | 검색 결과가 여는 상세 | `.place h2`, `.place-close` | 제목이 `Romanée-Conti`이고 닫힌다. 생산자·뀌베·산지 정보도 같은 `.place` |
 | `story` | 부르고뉴, 선택 없음 | `[role=group][aria-label='Tours and history']`, `.tour-card`, `.history-card` | Grand Cru tour와 History가 각각 카드를 연다 |
 | `layers` | Layers 버튼 | `.layer-tile`, `.layer-card` | 배경 지도 그룹이 열린다 |
+| `lr-basin` | `/?lang=en&region=languedoc&debug` | `.legend`, `lr-basin-geography-outline` | 범례에 Languedoc-Roussillon basin (renamed Sud de France) 행이 있고, 금색 실선 폭이 줌 9·12·16에서 2px |
 | `terrain` | 부르고뉴 3D 버튼 | `.terrain-ctrl button` | 클릭 후 pitch가 10도를 넘고, 2D로 돌아오면 5도 미만 |
 | `explorer` | Open explorer | `.drawer.open`, `.sidebar` | 클리마 트리가 보이고 Close explorer로 닫힌다 |
 | `language` | `.language-switcher` | 한국어 / English / 日本語 | 日本語로 검색 라벨이 바뀌고 English로 돌아온다 |

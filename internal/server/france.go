@@ -3,6 +3,7 @@ package server
 import (
 	"errors"
 	"fmt"
+	"log"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -14,6 +15,17 @@ import (
 	"winemap/internal/aoc"
 	"winemap/internal/tiles"
 )
+
+// franceBoundaryPending is the Languedoc catalog added ahead of the INAO
+// 2026-11-30 archive. Code is deployed first, so these entries may be absent
+// from france.json. Any other absence, or an entry the catalog does not have,
+// is still a mismatch.
+var franceBoundaryPending = map[string]bool{
+	"corbieres": true, "minervois": true, "saint-chinian": true,
+	"saint-chinian-berlou": true, "saint-chinian-roquebrun": true,
+	"faugeres": true, "fitou": true, "la-clape": true, "picpoul-de-pinet": true,
+	"limoux": true, "cabardes": true, "malepere": true,
+}
 
 type franceEntry struct {
 	aoc.FranceEntry
@@ -83,27 +95,63 @@ func (s *Server) loadFrance(dir string) error {
 		return fmt.Errorf("france.json: invalid source or region count")
 	}
 	f.index.Source, f.index.SourceFile, f.index.License = built.Source, built.SourceFile, built.License
-	seenRegions, seenEntries := map[string]bool{}, map[string]bool{}
+	seenRegions := map[string]bool{}
+	var pendingMissing, unexpectedMissing []string
 	for _, region := range built.Regions {
 		trusted := f.regions[region.ID]
-		if trusted.ID == "" || seenRegions[region.ID] || len(trusted.Entries) != len(region.Entries) {
+		if trusted.ID == "" || seenRegions[region.ID] {
 			return fmt.Errorf("france.json: invalid region %q", region.ID)
 		}
 		seenRegions[region.ID] = true
-		region.Name, region.SourceURL = trusted.Name, trusted.SourceURL
-		for i, entry := range region.Entries {
-			expected, ok := f.places[entry.ID]
-			if !ok || seenEntries[entry.ID] || expected.Region != region.ID || entry.Region != region.ID ||
-				entry.Name != expected.Name || entry.Kind != expected.Kind ||
+		indexed := map[string]franceEntry{}
+		for _, entry := range region.Entries {
+			if _, dup := indexed[entry.ID]; dup {
+				return fmt.Errorf("france.json: invalid appellation or boundary %q", entry.ID)
+			}
+			indexed[entry.ID] = entry
+		}
+		served := franceRegion{ID: trusted.ID, Name: trusted.Name, SourceURL: trusted.SourceURL}
+		for _, expected := range trusted.Entries {
+			entry, ok := indexed[expected.ID]
+			if !ok {
+				if franceBoundaryPending[expected.ID] {
+					pendingMissing = append(pendingMissing, expected.ID)
+				} else {
+					unexpectedMissing = append(unexpectedMissing, expected.ID)
+				}
+				served.Entries = append(served.Entries, franceEntry{FranceEntry: expected, Region: region.ID})
+				continue
+			}
+			delete(indexed, expected.ID)
+			if entry.Region != region.ID || entry.Name != expected.Name || entry.Kind != expected.Kind ||
 				entry.INAODenom != expected.INAODenom || !slices.Equal(entry.INAOIDs, expected.INAOIDs) ||
 				!validFranceBoundary(entry, len(expected.INAOIDs) > 0) {
 				return fmt.Errorf("france.json: invalid appellation or boundary %q", entry.ID)
 			}
-			seenEntries[entry.ID] = true
-			entry.FranceEntry = expected.FranceEntry
-			region.Entries[i], f.places[entry.ID] = entry, entry
+			entry.FranceEntry = expected
+			served.Entries = append(served.Entries, entry)
+			f.places[entry.ID] = entry
 		}
-		f.index.Regions = append(f.index.Regions, region)
+		if len(indexed) > 0 {
+			extra := make([]string, 0, len(indexed))
+			for id := range indexed {
+				extra = append(extra, id)
+			}
+			slices.Sort(extra)
+			return fmt.Errorf("france.json: unknown appellation %s", strings.Join(extra, ", "))
+		}
+		f.index.Regions = append(f.index.Regions, served)
+	}
+	if len(seenRegions) != len(catalog) {
+		return fmt.Errorf("france.json: invalid source or region count")
+	}
+	if len(unexpectedMissing) > 0 {
+		slices.Sort(unexpectedMissing)
+		return fmt.Errorf("france.json: missing appellation %s", strings.Join(unexpectedMissing, ", "))
+	}
+	if len(pendingMissing) > 0 {
+		slices.Sort(pendingMissing)
+		log.Printf("warning: france.json has no boundary yet for %s", strings.Join(pendingMissing, ", "))
 	}
 	rd, err := tiles.OpenReader(tileFile)
 	if err != nil {

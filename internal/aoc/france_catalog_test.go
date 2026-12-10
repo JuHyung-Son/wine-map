@@ -32,6 +32,36 @@ func TestFranceCatalog(t *testing.T) {
 	if alsaceGrandsCrus != 51 || !cassisVerifiedMissing {
 		t.Fatalf("Alsace Grand Cru coverage = %d; Cassis explicit missing boundary = %t", alsaceGrandsCrus, cassisVerifiedMissing)
 	}
+	want := map[string]struct {
+		kind, inao string
+	}{
+		"corbieres": {kind: "appellation", inao: "1307"}, "minervois": {kind: "appellation", inao: "1331"},
+		"saint-chinian": {kind: "appellation", inao: "1701"}, "saint-chinian-berlou": {kind: "geographical-denomination", inao: "1332"},
+		"saint-chinian-roquebrun": {kind: "geographical-denomination", inao: "1700"}, "faugeres": {kind: "appellation", inao: "1329"},
+		"fitou": {kind: "appellation", inao: "1330"}, "la-clape": {kind: "appellation", inao: "2011"},
+		"picpoul-de-pinet": {kind: "appellation", inao: "1897"}, "limoux": {kind: "appellation", inao: "1292"},
+		"cabardes": {kind: "appellation", inao: "1333"}, "malepere": {kind: "appellation", inao: "1769"},
+	}
+	var languedoc int
+	for _, r := range catalog {
+		if r.ID != "languedoc" {
+			continue
+		}
+		languedoc = len(r.Entries)
+		for _, e := range r.Entries {
+			spec, ok := want[e.ID]
+			if !ok {
+				continue
+			}
+			if e.Kind != spec.kind || len(e.INAOIDs) != 1 || e.INAOIDs[0] != spec.inao || e.INAODenom != "" {
+				t.Errorf("%s: kind %s ids %v denom %q", e.ID, e.Kind, e.INAOIDs, e.INAODenom)
+			}
+			delete(want, e.ID)
+		}
+	}
+	if languedoc != 16 || len(want) != 0 {
+		t.Fatalf("languedoc entries = %d, unresolved %+v", languedoc, want)
+	}
 }
 
 func TestFranceCatalogRejectsAmbiguousDenomination(t *testing.T) {
