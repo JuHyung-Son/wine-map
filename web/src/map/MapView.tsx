@@ -12,7 +12,7 @@ import type { ParcelViewport } from "../champagne";
 import type { ChampagneMapData } from "./champagneLayers";
 import { getLocale, translate, useLocale } from "../locale";
 import { useEffect, useRef, useState } from "react";
-import { REGION_LIST, type RegionConfig } from "../regions";
+import { type RegionConfig } from "../regions";
 import * as maplibregl from "maplibre-gl";
 import type { Map as MLMap, StyleSpecification } from "maplibre-gl";
 import type { FeatureCollection } from "geojson";
@@ -35,7 +35,8 @@ import {
 } from "./style";
 import { appellationLabel, appellationLabelLayers, applyToggles, syncBuildings, extraLabelLayers, type LayerToggles } from "./extraLayers";
 import { registerRetryProtocol } from "./retry";
-import { FRANCE_OVERVIEW_END, franceOverview } from "./franceLayers";
+import { franceOverview } from "./franceLayers";
+import { chooseMapHit, type MapHit } from "./pickHit";
 
 export interface FocusRequest {
   bbox: [number, number, number, number];
@@ -398,95 +399,19 @@ export function MapView(props: Props) {
       for (const layer of ["france-hover-fill", "france-hover-line"]) if (map.getLayer(layer)) map.setFilter(layer, idsFilter(id ? [id] : []));
     };
 
-    type Hit = { kind: "climat" | FeatureKind; id: string; name: string };
+    type Hit = MapHit;
     const shown = (id: string) => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none";
-    // château over lieu-dit over appellation; a lieu-dit named like an INAO
-    // climat selects the climat
     const pickHit = (point: maplibregl.PointLike): Hit | null => {
       const regionLayers=map.getStyle().layers.filter(l=>l.id.endsWith("-boundary-fill")).map(l=>l.id);
       const municipalLayers=map.getStyle().layers.filter(l=>/-municipal-boundary-(hit|label|outline)$/.test(l.id)).map(l=>l.id);
       const geoLayers=map.getStyle().layers.filter(l=>/-geography-(fill|label)$/.test(l.id)).map(l=>l.id);
       const layers = [...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-cru-label", "cp-cru-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill", "france-cru-overview-label", "france-overview-label", "france-label", "france-fill"].filter(shown);
       if (!layers.length) return null;
-      const feats = map.queryRenderedFeatures(point, { layers });
-      const top = (layer: string) => {
-        let best: maplibregl.MapGeoJSONFeature | null = null;
-        for (const f of feats) if (f.layer.id === layer && (!best || ((f.properties.s as number) ?? 0) > ((best.properties.s as number) ?? 0))) best = f;
-        return best;
-      };
-      const origin = top("region-origin-label");
-      if(origin) return {kind:"region",id:String(origin.properties.regionId),name:String(origin.properties.name)};
-      const franceCru = top("france-cru-overview-label");
-      if (franceCru) return {kind:"fr", id:String(franceCru.properties.id), name:String(franceCru.properties.name)};
-      const franceRegion = top("france-overview-label");
-      if (franceRegion) return {kind:"region", id:String(franceRegion.properties.region), name:String(franceRegion.properties.name)};
-      const label = top("cp-lieu-label");
-      const dm = top("domaine-dot");
-      // A registered cellar pin sits on top of the commune/lieu polygons.
-      if (dm?.properties.registration) return { kind: "producer", id: dm.properties.id as string, name: dm.properties.name as string };
-      if (label) return {kind: label.properties.bbox ? "champagne-lieu" : "parcel",id:String(label.properties.bbox ? label.properties.id : label.properties.parcel_id),name:String(label.properties.name)};
-      const district = top("cp-district-label");
-      if (district) return {kind:"district",id:district.properties.id as string,name:district.properties.name as string};
-      const cp = top("cp-parcel-hit");
-      if (cp) return { kind: "parcel", id: cp.properties.id as string, name: cp.properties.display_name as string };
-      const cc = top("cp-commune");
-      const lieu = top("cp-lieu-fill");
-      if (lieu) return {kind:"champagne-lieu",id:String(lieu.properties.id),name:String(lieu.properties.name)};
-      const cru = top("cp-cru-label") ?? top("cp-cru-fill");
-      if (cru) return {kind:"champagne-cru",id:String(cru.properties.id),name:String(cru.properties.name)};
-      if (cc) return { kind: "commune", id: cc.properties.id as string, name: cc.properties.name as string };
-      if (dm) return { kind: "producer", id: dm.properties.id as string, name: dm.properties.name as string };
-      const franceLabel = top("france-label");
-      if (franceLabel) return { kind: "fr", id: String(franceLabel.properties.id), name: String(franceLabel.properties.name) };
-      const ch = top("chateau-dot");
-      if (ch) return { kind: "chateau", id: ch.properties.id as string, name: ch.properties.name as string };
-      const ld = top("ld-hit");
-      if (ld && ld.properties.c === 0) return { kind: "lieudit", id: ld.properties.id as string, name: `${ld.properties.n as string} · 리외디` };
-      const aoc = top("aoc-fill");
-      if (aoc) {
-        const id = aoc.properties.id as string;
-        return { kind: "climat", id, name: state.current.entries.get(id)?.name ?? id };
-      }
-      const rld = top("rh-ld-hit");
-      if (rld) return {kind:"rh", id:rld.properties.id as string, name: `${rld.properties.n as string} · 리외디`};
-      const rh = top("rh-fill");
-      if (rh) { const id = rh.properties.id as string; return { kind: "rh", id, name: state.current.names.get(id) ?? id }; }
-      const classified=top("priorat-classified-label") ?? top("priorat-classified-fill") ?? top("priorat-classified-outline");
-      if(classified)return {kind:"priorat",id:classified.properties.id as string,name:classified.properties.name as string};
-      const paratgeLabel=top("priorat-paratge-label");
-      if(paratgeLabel)return {kind:"priorat",id:paratgeLabel.properties.id as string,name:paratgeLabel.properties.name as string};
-      // A visible geographical label wins over underlying vineyard fills;
-      // unlabeled area clicks still prefer the more detailed vineyard.
-      for(const layer of geoLayers.filter(id=>id.endsWith("-geography-label"))) {
-        const f=top(layer);if(f)return {kind:"origin-unit",id:String(f.properties.id),name:String(f.properties.name)};
-      }
-      const vineyard = top("vineyard-dot") ?? top("vineyard-label") ?? top("vineyard-fill");
-      if (vineyard) return {kind:"vineyard",id:(vineyard.properties.catalog_id ?? vineyard.properties.id) as string,name:((vineyard.properties.catalog_name ?? vineyard.properties.name) as string) || translate("포도밭 구역")};
-      for(const layer of geoLayers){ const f=top(layer); if(f)return {kind:"origin-unit",id:String(f.properties.id),name:String(f.properties.name)}; }
-      const priorat = top("priorat-paratge-fill") ?? top("priorat-fill");
-      if(priorat) return {kind:"priorat",id:priorat.properties.id as string,name:priorat.properties.name as string};
-      const ava = top("ava-fill");
-      if (ava) return {kind:"ava",id:ava.properties.id as string,name:ava.properties.name as string};
-      for (const layer of municipalLayers) {
-        const f=top(layer);
-        if(f) return {kind:"municipality",id:JSON.stringify([layer.split("-municipal-boundary-")[0],String(f.properties.name)]),name:String(f.properties.name)};
-      }
-      for (const id of regionLayers) {const f=top(id);if(f)return {kind:"region",id:id.replace("-boundary-fill",""),name:String(f.properties.D_DO)};}
-      const bx = top("bx-fill");
-      if (bx) {
-        const id = bx.properties.id as string;
-        return { kind: "bx", id, name: state.current.names.get(id) ?? id };
-      }
-      const france = feats.filter(f => f.layer.id === "france-fill").sort((a, b) =>
-        Number(a.properties.area ?? Infinity) - Number(b.properties.area ?? Infinity)
-        || Number(!!b.properties.grand_cru) - Number(!!a.properties.grand_cru)
-        || String(a.properties.id).localeCompare(String(b.properties.id)))[0];
-      if (france) {
-        if (map.getZoom() >= FRANCE_OVERVIEW_END) return { kind:"fr", id:String(france.properties.id), name:String(france.properties.name) };
-        const region = REGION_LIST.find(r => r.id === france.properties.region);
-        if (region) return { kind:"region", id:region.id, name:region.name };
-      }
-      return null;
+      return chooseMapHit(map.queryRenderedFeatures(point, { layers }), {
+        geoLayers, municipalLayers, regionLayers, zoom: map.getZoom(),
+        entryName: id => state.current.entries.get(id)?.name,
+        placeName: id => state.current.names.get(id),
+      });
     };
     const soilAt = (point: maplibregl.PointLike) => {
       if (!shown("geol-fill")) return "";

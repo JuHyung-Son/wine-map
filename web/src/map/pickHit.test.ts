@@ -1,0 +1,89 @@
+import { expect, it } from "vitest";
+import { FRANCE_OVERVIEW_END } from "./franceLayers";
+import { chooseMapHit, type HitQuery, type MapFeature } from "./pickHit";
+
+const basinLayers = ["lr-basin-geography-fill", "lr-basin-geography-label"];
+
+function feature(layer: string, properties: Record<string, unknown>): MapFeature {
+  return { layer: { id: layer }, properties };
+}
+
+function hit(feats: MapFeature[], zoom = 12, extra: Partial<HitQuery> = {}) {
+  const query: HitQuery = {
+    geoLayers: basinLayers,
+    municipalLayers: [],
+    regionLayers: [],
+    zoom,
+    entryName: () => undefined,
+    placeName: id => `name:${id}`,
+    ...extra,
+  };
+  return chooseMapHit(feats, query);
+}
+
+const basin = feature("lr-basin-geography-fill", { id: "lr-basin", name: "Languedoc-Roussillon basin (renamed Sud de France)" });
+
+function aoc(id: string, name: string, area: number, region = "languedoc") {
+  return feature("france-fill", { id, name, area, region });
+}
+
+it("opens a Languedoc AOC inside the basin instead of the basin fill", () => {
+  for (const [id, name] of [
+    ["corbieres", "Corbières"],
+    ["minervois", "Minervois"],
+    ["saint-chinian", "Saint-Chinian"],
+    ["picpoul-de-pinet", "Picpoul de Pinet"],
+  ] as const) {
+    expect(hit([basin, aoc("languedoc", "Languedoc", 8000), aoc(id, name, 40)]), id).toEqual({ kind: "fr", id, name });
+  }
+});
+
+it("keeps the basin where the click is not on an AOC", () => {
+  expect(hit([basin])).toEqual({ kind: "origin-unit", id: "lr-basin", name: "Languedoc-Roussillon basin (renamed Sud de France)" });
+});
+
+it("keeps the basin name selectable when the pointer is on its label", () => {
+  const label = feature("lr-basin-geography-label", { id: "lr-basin-label", name: "Languedoc-Roussillon basin\n(renamed Sud de France)" });
+  expect(hit([label, basin, aoc("corbieres", "Corbières", 40)])).toMatchObject({ kind: "origin-unit", id: "lr-basin-label" });
+});
+
+it("selects the Languedoc region below the AOC zoom, including inside the basin", () => {
+  expect(hit([basin, aoc("corbieres", "Corbières", 40)], FRANCE_OVERVIEW_END - 0.1)).toEqual({ kind: "region", id: "languedoc", name: "랑그도크" });
+  expect(hit([basin, aoc("corbieres", "Corbières", 40)], FRANCE_OVERVIEW_END)).toMatchObject({ kind: "fr", id: "corbieres" });
+});
+
+it("selects an Alsace AOC with no basin underneath", () => {
+  expect(hit([
+    feature("france-fill", { id: "alsace-riesling", name: "Alsace Riesling", area: 12, region: "alsace" }),
+  ], 11, { geoLayers: [] })).toEqual({ kind: "fr", id: "alsace-riesling", name: "Alsace Riesling" });
+});
+
+it("prefers the smaller France AOC, then a grand cru when the area matches", () => {
+  expect(hit([
+    feature("france-fill", { id: "alsace-zinnkoepfle", name: "Alsace Grand Cru Zinnkoepflé", area: 4, region: "alsace", grand_cru: true }),
+    feature("france-fill", { id: "alsace", name: "Alsace", area: 4, region: "alsace", grand_cru: false }),
+    feature("france-fill", { id: "alsace-wide", name: "Alsace wide", area: 20, region: "alsace" }),
+  ], 12, { geoLayers: [] })).toMatchObject({ kind: "fr", id: "alsace-zinnkoepfle" });
+});
+
+it("keeps a Bordeaux appellation ahead of a France fill on the same point", () => {
+  expect(hit([
+    feature("bx-fill", { id: "margaux" }),
+    aoc("something", "Something", 1, "sud-ouest"),
+  ], 12, { geoLayers: [] })).toEqual({ kind: "bx", id: "margaux", name: "name:margaux" });
+});
+
+it("still prefers a vineyard, then the basin fill, and an Italian unit with no France AOC", () => {
+  const vineyard = feature("vineyard-fill", { id: "v1", name: "Clos" });
+  expect(hit([basin, vineyard])).toMatchObject({ kind: "vineyard", id: "v1", name: "Clos" });
+  expect(hit([
+    feature("piemonte-mga-geography-fill", { id: "cannubi", name: "Cannubi" }),
+  ], 13, { geoLayers: ["piemonte-mga-geography-fill", "piemonte-mga-geography-label"] })).toEqual({ kind: "origin-unit", id: "cannubi", name: "Cannubi" });
+});
+
+it("still prefers a Burgundy climat over the basin fill", () => {
+  expect(hit([
+    basin,
+    feature("aoc-fill", { id: "chambertin" }),
+  ], 14, { entryName: id => id === "chambertin" ? "Chambertin" : undefined })).toEqual({ kind: "climat", id: "chambertin", name: "Chambertin" });
+});
