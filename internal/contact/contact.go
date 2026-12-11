@@ -1,9 +1,10 @@
 // Package contact receives messages from the site's contact form.
 //
 // A message is written as one JSON file into a spool directory; on the
-// server a systemd timer moves the spool to S3 (contact/ prefix), where the
-// operator reads it. Nothing else is kept: the sender's IP is used only for
-// the in-memory rate limit and is never stored.
+// server a systemd timer moves the spool to S3 (contact/ prefix), which
+// remains the record. When contact notification is enabled, a new object
+// also emails the operator. The sender's IP is used only for the in-memory
+// rate limit and is never stored.
 package contact
 
 import (

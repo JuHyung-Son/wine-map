@@ -24,7 +24,7 @@ export function Privacy() {
             <td>{translate("문의 보내기")}</td>
             <td>{translate("문의 종류, 내용, 보낸 페이지 주소, 답장받을 이메일(선택)")}</td>
             <td>{translate("문의 확인과 답변, 데이터 오류 수정")}</td>
-            <td>{translate("받은 날부터 1년 뒤 자동 삭제")}</td>
+            <td>{translate("저장소 사본은 받은 날부터 1년 뒤 자동 삭제됩니다. 같은 내용을 운영자에게 이메일로도 전달합니다.")}</td>
           </tr>
           <tr>
             <td>{translate("사이트 이용")}</td>
@@ -57,7 +57,7 @@ export function Privacy() {
       <p>{translate("개인 위치 표시와 메모는 이 브라우저에 저장됩니다. 장면 링크를 만들면 지도 상태와 위치·메모의 사본을 서버에 저장하며, 링크를 아는 누구나 볼 수 있습니다. 민감한 내용은 공유하지 마세요. 공유 사본은 자동 만료되지 않으며 개인 메모 수정이나 브라우저 데이터 삭제로 지워지지 않습니다. 삭제 요청은 공유 링크와 함께 문의해 주세요. 위치 제목·메모·공유 식별자는 통계로 보내지 않습니다.")}</p>
       <p>{translate("공유 링크 생성·복사·열기 및 지도 준비의 성공·실패, 위치 표시 생성·수정·삭제·메모 열기, 위치 표시 개수 구간과 직접 조작·자동 복원 여부를 통계로 수집합니다. 메모 열기는 내용을 읽었다는 뜻이 아니며, 링크 복사는 실제 전달을 뜻하지 않습니다.")}</p>
       <h2>{translate("2. 제3자 제공과 처리 위탁")}</h2>
-      <p>{translate("개인정보를 제3자에게 제공하지 않습니다. 사이트 운영을 위해 Amazon Web Services(서버·저장소, 서울 리전)와 Amazon CloudFront(전송)를 사용합니다.")}</p>
+      <p>{translate("개인정보를 제3자에게 제공하지 않습니다. 사이트 운영을 위해 Amazon Web Services(서버·저장소, 서울 리전)와 Amazon CloudFront(전송)를 사용합니다. 문의 내용은 Amazon Simple Email Service(서울 리전)로 운영자에게 이메일로 전달합니다. 운영자의 이메일 주소는 사이트에 공개하지 않습니다.")}</p>
       <p>{translate(" 방문 통계는 Google LLC의 Google Analytics로 처리하며, 통계 정보는 미국 등 Google의 서버로 이전됩니다. 이전 시점은 사이트를 방문할 때이고, 네트워크를 통해 전송됩니다. Google의 처리 방식은")}{text(" ")}
         <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">{translate(" Google 개인정보처리방침 ")}</a>{translate(" 을 따릅니다. ")}</p>
 
@@ -65,11 +65,11 @@ export function Privacy() {
       <p>{translate("보낸 문의의 열람·삭제를 요청할 수 있습니다. ")}<a href={infoPath(locale, "contact")}>{translate("문의")}</a>{translate("로 보낸 날짜와 내용 일부를 알려 주시면 확인 후 지웁니다.")}</p>
 
       <h2>{translate("4. 파기")}</h2>
-      <p>{translate("보관 기간이 지난 문의는 저장소 수명 주기 설정으로 자동 삭제됩니다.")}</p>
+      <p>{translate("보관 기간이 지난 문의의 저장소 사본은 수명 주기 설정으로 자동 삭제됩니다. 운영자에게 전달된 이메일 사본도 같은 기간이 지나면 삭제합니다.")}</p>
 
       <h2>{translate("5. 문의처")}</h2>
       <p>{translate(" 개인정보 관련 문의도 ")}<a href={infoPath(locale, "contact")}>{translate("문의")}</a>{translate(" 페이지로 받습니다. ")}</p>
-      <p className="muted">{translate("시행일: 2026년 10월 18일")}</p>
+      <p className="muted">{translate("시행일: 2026년 12월 11일")}</p>
     </>
   );
 }

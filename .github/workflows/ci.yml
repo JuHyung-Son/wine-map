@@ -42,6 +42,9 @@ jobs:
           go vet ./...
           go test ./...
 
+      - name: Contact notify email
+        run: python3 -m unittest discover -s deploy/terraform/contact_notify -p 'test_*.py'
+
       - name: Web
         run: cd web && npm ci && npm run typecheck && npm test
 
