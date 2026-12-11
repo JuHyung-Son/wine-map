@@ -24,3 +24,8 @@ output "deploy_role_arn" {
   description = "GitHub Actions role (AWS_DEPLOY_ROLE repo variable); null until github_repo is set."
   value       = local.github ? aws_iam_role.deploy[0].arn : null
 }
+
+output "contact_notify_enabled" {
+  description = "Whether contact-form email is configured. The recipient address is not an output."
+  value       = local.contact_notify
+}

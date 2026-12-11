@@ -42,6 +42,8 @@ resource "aws_s3_bucket_lifecycle_configuration" "artifacts" {
     }
   }
   # Contact messages are kept one year (stated in the privacy policy).
+  # The email notifier, when enabled, is the bucket's only
+  # aws_s3_bucket_notification (see contact_notify.tf).
   rule {
     id     = "expire-contact"
     status = "Enabled"

@@ -1,8 +1,10 @@
 #!/bin/bash
 # Download contact-form messages from S3 and print the ones not seen yet.
 #   AWS_PROFILE=sonju0427 WINEMAP_BUCKET=... deploy/contacts.sh
+# S3 remains the record. When contact_notify_email is set, new contact/*.json
+# objects are also emailed to the operator; this script is the backup reader.
 # Messages are kept in .data/contact-inbox (gitignored) and expire in S3
-# after a year.
+# after a year. The operator address is not stored in this repository.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 : "${WINEMAP_BUCKET:?set WINEMAP_BUCKET (terraform output artifact_bucket)}"

@@ -195,7 +195,18 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 - 데이터 배포: 파이프라인을 돌린 뒤 `AWS_PROFILE=sonju0427 deploy/upload-data.sh [버전]`. 현재와 직전 데이터만 서버에 남긴다. 첫 배포는 데이터 -> 코드 순서다(데이터가 없으면 서버가 뜨지 않는다).
 - 두 스크립트 모두 `WINEMAP_BUCKET`, `WINEMAP_INSTANCE`, `WINEMAP_DISTRIBUTION`(terraform output)이 필요하고, 배포가 끝나면 CloudFront 캐시 전체(`/*`)를 무효화한다.
 - OS 보안 업데이트는 dnf-automatic, 서버 장애는 EC2 자동 복구.
-- 문의: `/contact` 폼 -> `POST /api/contact`(JSON, 내용 2,000자, 같은 IP 시간당 5건·하루 전체 200건, 숨은 필드로 봇 차단, IP는 저장하지 않음) -> 서버 `/srv/winemap/contact`에 파일로 쓰고 1분마다 S3 `contact/`로 옮김(1년 뒤 자동 삭제). 읽기: `AWS_PROFILE=sonju0427 WINEMAP_BUCKET=... deploy/contacts.sh`(새 문의만 출력, `.data/contact-inbox`에 보관). 로컬 서버는 `-contact-dir`(기본 `.data/contact`).
+- 문의: `/contact` 폼 -> `POST /api/contact`(JSON, 내용 2,000자, 같은 IP 시간당 5건·하루 전체 200건, 숨은 필드로 봇 차단, IP는 저장하지 않음) -> 서버 `/srv/winemap/contact`에 파일로 쓰고 1분마다 S3 `contact/`로 옮김(1년 뒤 자동 삭제). S3 사본이 기록 원본이다. 읽기: `AWS_PROFILE=sonju0427 WINEMAP_BUCKET=... deploy/contacts.sh`(새 문의만 출력, `.data/contact-inbox`에 보관). 로컬 서버는 `-contact-dir`(기본 `.data/contact`).
+- 문의 메일: `contact_notify_email`을 넣고 apply하면 `contact/*.json` 생성을 Lambda가 받아 `no-reply@winegis.com`에서 운영자에게 일반 텍스트 메일을 보낸다. 답장 주소는 문의의 `reply`가 형식에 맞는 이메일일 때만 Reply-To로 붙는다. 수신 주소는 sensitive 변수이며 저장소, 예시, 클라이언트, 응답에 넣지 않는다. 비어 있으면 SES·Lambda·S3 알림을 만들지 않는다. `*.tfvars`는 gitignore다. 운영 적용은 별도 승인이며, 이 저장소의 배포 절차와 같이 plan을 확인한 뒤에만 한다.
+
+  ```sh
+  cd deploy/terraform
+  # 자리표시자다. 실제 주소로 바꾸고, 파일로 커밋하지 않는다.
+  export TF_VAR_contact_notify_email='owner@example.com'
+  terraform plan -out contact-notify.tfplan
+  terraform apply contact-notify.tfplan
+  ```
+
+  첫 apply는 Route 53에 Easy DKIM CNAME, 도메인 검증 TXT, `bounce.winegis.com` MAIL FROM(MX·SPF)을 만들고, 도메인 검증이 끝날 때까지 최대 15분 기다린 뒤 MAIL FROM을 설정한다. SES가 수신 주소로 검증 메일을 보내면 그 링크를 연다. 계정은 샌드박스여도 된다. 수신자가 검증된 한 명이면 프로덕션 액세스 없이 그 주소로 보낼 수 있다. 인스턴스 user data는 바꾸지 않으므로 이 변경만으로 EC2가 교체되지 않아야 한다. plan에 인스턴스 교체가 보이면 apply하지 않는다.
 
 ## 론 (2026-10-19)
 

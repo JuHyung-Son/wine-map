@@ -51,3 +51,10 @@ variable "domain" {
   type        = string
   default     = "winegis.com"
 }
+
+variable "contact_notify_email" {
+  description = "Operator inbox for contact-form mail. Sensitive. Empty skips the SES identity, Lambda, and S3 notification. Pass it as TF_VAR_contact_notify_email at apply time. Do not commit a real address."
+  type        = string
+  sensitive   = true
+  default     = ""
+}
