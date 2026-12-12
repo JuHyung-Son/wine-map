@@ -45,6 +45,11 @@ jobs:
       - name: Contact notify email
         run: python3 -m unittest discover -s deploy/terraform/contact_notify -p 'test_*.py'
 
+      - name: Support mail forward and SES SMTP password
+        run: |
+          python3 -m unittest discover -s deploy/terraform/support_forward -p 'test_*.py'
+          python3 -m unittest discover -s deploy -p 'ses_smtp_password_test.py'
+
       - name: Web
         run: cd web && npm ci && npm run typecheck && npm test
 
