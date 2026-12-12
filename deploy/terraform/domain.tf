@@ -98,10 +98,16 @@ resource "aws_route53_record" "site" {
 
 # Google Search Console domain ownership. The token is public by design (it is
 # published in DNS); more verification values can be appended to the list.
+# Route 53 keeps one TXT record set per name, so the apex SPF for support@
+# (support_mail.tf) lives here too. Removing the Google value unverifies the
+# Search Console property.
 resource "aws_route53_record" "apex_txt" {
   zone_id = data.aws_route53_zone.site.zone_id
   name    = var.domain
   type    = "TXT"
   ttl     = 300
-  records = ["google-site-verification=xWkDfrmjB4ztVYuzsZXDukcEE9VJMbqsFL5cBzCvKuI"]
+  records = concat(
+    ["google-site-verification=xWkDfrmjB4ztVYuzsZXDukcEE9VJMbqsFL5cBzCvKuI"],
+    local.contact_notify ? ["v=spf1 include:amazonses.com ~all"] : [],
+  )
 }

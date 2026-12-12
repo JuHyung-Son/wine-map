@@ -171,6 +171,9 @@ npm --prefix web run verify                            # 기본 https://winegis.
 S3 wine-map-artifacts-*: releases/, data/<버전>/, contact/(1년 뒤 삭제, 기록 원본)
 contact/*.json 생성(contact_notify_email이 있을 때) -> Lambda -> SES no-reply@winegis.com -> 운영자
 수신 주소는 sensitive 변수뿐. 저장소·예시·응답에 넣지 않음. 비어 있으면 알림 리소스 없음.
+support@winegis.com(같은 조건): MX -> SES us-east-1 수신 규칙 -> S3 wine-map-inbound-mail-*/inbound/(1년)
+ -> Lambda(us-east-1) -> 서울 SES로 운영자에게 전달. 발신은 운영자 Gmail Send-as -> SES SMTP ap-northeast-2
+ (IAM 사용자 wine-map-ses-smtp, From support@만 허용. 키는 terraform 밖에서 deploy/ses-smtp-credentials.sh)
 ```
 
 배포 스크립트 환경변수 (terraform output으로 확인):
@@ -183,8 +186,10 @@ export WINEMAP_DISTRIBUTION=$(terraform -chdir=deploy/terraform output -raw dist
 deploy/release.sh          # 코드·웹·content. master + 깨끗한 작업 트리 + 별도 배포 승인 필요
 deploy/upload-data.sh [v]  # 파이프라인 결과. 데이터 -> 코드 순서
 deploy/contacts.sh         # 새 문의 읽기 (.data/contact-inbox에 보관). 메일 알림의 백업 조회
+deploy/ses-smtp-credentials.sh  # support@ Gmail Send-as용 SMTP 키 -> ~/.winegis/ses-smtp.txt(600). 승인 후 운영자만
 ```
 
+- support@ 메일 동작, Gmail Send-as 설정, apply 순서와 plan 기대값은 `README.md`의 "서비스 메일함" 항목을 따른다. 전달 메일의 To는 `support@winegis.com`이고 운영자 주소는 SES 봉투 수신자(`Destinations`)로만 쓴다. 전달 메일의 어떤 헤더에도 운영자 주소를 넣지 않는다(`support_forward` 테스트가 검사).
 - `release.sh`는 커밋되지 않은 변경이 있으면 거부하고, 현재 작업 트리의 서버·웹·content를 빌드해 묶는다. 검사 이후 빌드 중에도 같은 작업 트리를 수정하지 않는다. 배포 전에 `go build ./...`, 웹 build, 관련 브라우저 스크립트를 통과시킨다.
 - 서버의 `winemap-deploy`는 링크를 바꾼 뒤 `/api/climats` 헬스 체크가 실패하면 직전 릴리스로 되돌린다. 두 스크립트 모두 끝에 CloudFront `/*` 무효화를 한다(월 1,000경로 무료, `/*`는 1건).
 - 서버 명령은 `. deploy/lib.sh && on_server "<cmd>"`(SSM). 서버 유닛: `winemap`(서버), `winemap-contact.timer`, `winemap-warm`(IGN 캐시 미리 채우기, 낮은 우선순위).
@@ -194,6 +199,8 @@ deploy/contacts.sh         # 새 문의 읽기 (.data/contact-inbox에 보관). 
 
 - state는 로컬(`terraform.tfstate`, git 제외)뿐이다. 잃으면 관리가 어려우니 지우거나 덮어쓰지 않는다.
 - Route 53 호스팅 영역은 도메인 구매 때 생긴 것을 data로 읽기만 한다. 관리 대상 레코드: ACM 검증 CNAME, apex·www A/AAAA 별칭, apex TXT(Google Search Console `google-site-verification`, 지우면 인증이 풀린다). `contact_notify_email`이 있으면 SES Easy DKIM CNAME, `_amazonses` TXT, `bounce.<도메인>` MX·SPF도 관리한다. 변수는 sensitive이고 기본값은 빈 문자열이며, 비어 있으면 그 리소스를 만들지 않는다. `*.tfvars`는 gitignore다. 실제 수신 주소는 커밋하지 않는다.
+- apex TXT(`domain.tf`의 `apex_txt`)는 Search Console 값과, `contact_notify_email`이 있을 때 SPF(`v=spf1 include:amazonses.com ~all`)를 한 레코드 세트로 관리한다. 한쪽을 고칠 때 다른 값을 지우지 않는다. 같은 조건에서 apex MX(`inbound-smtp.us-east-1.amazonaws.com`), `_dmarc`(`p=none`, 보고 주소 없음), us-east-1 Easy DKIM CNAME 세 개도 만든다. 영역에 수동으로 만든 MX·`_dmarc`가 있으면 apply가 실패하므로 먼저 확인한다.
+- `support_mail.tf`는 us-east-1의 활성 수신 규칙 세트를 `wine-map-inbound`로 바꾼다(계정·리전당 하나). IAM 역할·사용자를 만들므로 apply 전 사람의 승인이 필요하다. SMTP 액세스 키는 state에 남기지 않도록 terraform에서 만들지 않는다.
 - `ec2.tf`는 `user_data_replace_on_change = true`다. `user_data.sh.tftpl`을 고치고 apply하면 EC2가 교체되어 IGN 캐시와 서버 디스크가 사라진다. plan에서 replace 여부를 반드시 확인한다.
 - apply 전 항상 `plan -out`으로 변경 목록을 확인한다. IAM·보안 그룹·EC2 교체가 포함되면 사람의 승인을 받는다.
 - GitHub 배포 역할의 OIDC `sub`는 `repo:JuHyung-Son@20140126/wine-map@1476513331:ref:refs/heads/master`다. 이 저장소는 GitHub의 immutable subject(소유자·저장소 ID 포함)가 켜져 있어 `repo:<github_repo>:...` 형식으로는 assume이 거부된다. 값은 `deploy/terraform/github.tf`의 `local.github_sub_prefix`에 있다. `github_repo` 예시는 `deploy/terraform/terraform.tfvars.example`의 `JuHyung-Son/wine-map`이다. 로컬 `terraform.tfvars`가 없으면 그 파일을 복사하고, 이미 값이 있으면 유지한다. 신뢰 조건을 코드에서 바꾼 뒤에는 승인된 `plan -out`으로 IAM 변경만 확인한 다음 apply 한다.
@@ -219,7 +226,7 @@ uv run deploy/ga_setup.py --key /Users/juhyung/.winegis/ga-sa.json
 
 ## 하지 말 것
 
-- 비밀값(GA 키, AWS 자격 증명)을 코드·로그·문서·커밋에 남기기.
+- 비밀값(GA 키, AWS 자격 증명, `~/.winegis/ses-smtp.txt`의 SMTP 비밀번호, 운영자 수신 주소)을 코드·로그·문서·커밋에 남기기.
 - 사람의 승인 없이: 커밋·push, `terraform apply`(특히 IAM·EC2 교체), 운영 배포, S3 데이터·문의 삭제. CI가 성공했거나 배포 워크플로를 실행할 권한이 있다는 이유만으로 운영 배포를 시작하지 않는다.
 - 로컬 서버를 `127.0.0.1` 밖으로 바인드하기.
 - 출처 없는 콘텐츠 추가, 검증되지 않은 Google Maps 검색 결과를 밭 위치로 대체하기.

@@ -53,7 +53,7 @@ variable "domain" {
 }
 
 variable "contact_notify_email" {
-  description = "Operator inbox for contact-form mail. Sensitive. Empty skips the SES identity, Lambda, and S3 notification. Pass it as TF_VAR_contact_notify_email at apply time. Do not commit a real address."
+  description = "Operator inbox for contact-form mail and for mail forwarded from support@ (support_mail.tf). Sensitive. Empty skips the SES identities, Lambdas, S3 notification, support@ receiving, MX/SPF/DMARC records, and the SMTP user. Pass it as TF_VAR_contact_notify_email at apply time. Do not commit a real address."
   type        = string
   sensitive   = true
   default     = ""
