@@ -12,7 +12,7 @@ describe("guide headings", () => {
     ["rhone", "rhône wine map"],
     ["barolo", "barolo wine map"],
     ["burgundy", "burgundy wine map"],
-    ["bordeaux", "bordeaux appellations map"],
+    ["bordeaux", "bordeaux wine map"],
     ["chablis", "map of chablis"],
     ["alsace", "alsace grand cru map"],
     ["beaujolais", "beaujolais cru map"],
