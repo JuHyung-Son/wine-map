@@ -29,3 +29,13 @@ output "contact_notify_enabled" {
   description = "Whether contact-form email is configured. The recipient address is not an output."
   value       = local.contact_notify
 }
+
+output "ses_smtp_user" {
+  description = "IAM user for Gmail Send-as support@ (deploy/ses-smtp-credentials.sh); null until contact_notify_email is set."
+  value       = local.contact_notify ? aws_iam_user.ses_smtp[0].name : null
+}
+
+output "inbound_mail_bucket" {
+  description = "us-east-1 bucket with raw mail received for support@ (inbound/<SES message id>)."
+  value       = local.contact_notify ? aws_s3_bucket.inbound[0].bucket : null
+}
