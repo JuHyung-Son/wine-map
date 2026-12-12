@@ -26,9 +26,9 @@
   },
   "regions": {
     "burgundy": {
-      "title": "Burgundy Wine Map: Interactive 3D Map of Climats",
+      "title": "Burgundy Wine Map: 3D Climats & Grand Crus",
       "h1": "Burgundy Wine Map: Regions, Villages & Climats",
-      "description": "Interactive 3D Burgundy wine map: Chablis to the Mâconnais, 84 appellations, 33 Grand Cru, Premier Cru climats and domaines.",
+      "description": "Interactive 3D Burgundy wine map from Chablis to the Mâconnais: 84 appellations, 33 Grand Cru, Premier Cru climats and domaines.",
       "intro": "Burgundy (Bourgogne) labels name places at four levels: a regional appellation, a village, a Premier Cru climat or a single Grand Cru. This interactive Burgundy wine map puts those names on the ground, from Chablis in the north to the Mâconnais in the south, so you can see where a village or vineyard sits before you compare bottles. This guide covers the five regions, the 84 appellations, the climats of the Côte d'Or and how to read a label before you open the map.",
       "sections": [
         {
@@ -365,9 +365,9 @@
       "limitations": "The detailed vineyard view focuses on the coverage present in WineGIS, particularly the Côte d’Or. It is not a complete parcel inventory for all Burgundy. INAO reference boundaries, locality names and producer information have different meanings; they do not establish current ownership, and not every producer has a pin. Published totals of Premier Cru climats differ between sources, so use the map and the appellation rules rather than a single count."
     },
     "barolo": {
-      "title": "Barolo Wine Map: DOCG Region, Villages & MGA Areas",
+      "title": "Barolo Wine Map in 3D: Villages & MGA Vineyards",
       "h1": "Barolo wine map: DOCG Zone, Villages & MGA Areas",
-      "description": "Barolo wine map in 3D: the DOCG zone, 170 vineyard MGAs and 11 communal MGAs, villages from La Morra to Serralunga d'Alba, producers, soils and Nebbiolo.",
+      "description": "Interactive 3D Barolo wine map: the DOCG zone, 170 vineyard MGAs and 11 communal MGAs, villages from La Morra to Serralunga d'Alba, and producers.",
       "intro": "This Barolo wine map shows the DOCG zone, villages, MGA areas and producer locations in 3D. Barolo is a red wine made only from Nebbiolo in the Langhe hills of Piedmont, a few kilometres south of the city of Alba. Its place names are easier to follow once you separate the DOCG, the communes, the MGA (additional geographical mentions) and individual producers, and this guide explains each level before you open the map.",
       "sections": [
         {
@@ -658,8 +658,8 @@
       "limitations": "Not every Napa Valley vineyard has a verified location in WineGIS. Approximate and unresolved locations remain distinct from confirmed information. AVA map layers are references; the official federal descriptions take precedence. Climate, elevation and soil descriptions summarise the Napa Valley Vintners' AVA profiles, and acreage and grape figures come from its fast-facts sheet, which cites the 2024 Napa County Crop Report; they change over time. Personal markers are your notes, not verified vineyard records."
     },
     "bordeaux": {
-      "title": "Bordeaux Wine Map: 3D Map of Appellations",
-      "description": "Interactive 3D Bordeaux wine map: Médoc, Pauillac, Margaux, Saint-Émilion, Pomerol, Sauternes, 43 appellation names and 191 classified châteaux.",
+      "title": "Bordeaux Wine Map: 3D Appellations & Châteaux",
+      "description": "Interactive 3D Bordeaux wine map of 43 appellation names: Médoc, Pauillac, Margaux, Saint-Émilion, Pomerol, Sauternes, and 191 classified châteaux.",
       "intro": "A Bordeaux label can name a regional appellation, a commune appellation such as Pauillac or Saint-Émilion, and sometimes a classification. This interactive Bordeaux wine map shows the appellation zones of the Gironde, from the Médoc and Graves to Saint-Émilion, Pomerol and Entre-deux-Mers, together with 191 classified châteaux. Find the place first, then compare the bottles. This guide explains the Left and Right Bank, the main appellations, the grapes and the classifications before you open the map.",
       "sections": [
         {
@@ -981,7 +981,7 @@
         }
       ],
       "limitations": "WineGIS shows INAO reference boundaries for Bordeaux appellations, 191 classified châteaux and producers with a verified location. It is not a complete list of Bordeaux estates or a map of vineyard ownership, and not every producer has a pin. Classifications can change between editions; consult the official sources for current status.",
-      "h1": "Bordeaux Appellations Map: Left Bank, Right Bank & Châteaux"
+      "h1": "Bordeaux Wine Map: Appellations, Left & Right Bank"
     },
     "champagne": {
       "title": "Champagne Wine Map: Interactive 3D Map of Crus",

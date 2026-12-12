@@ -3,7 +3,7 @@ import entities from './entityGuides.json';
 export const GUIDE_LANGUAGES = ['ko', 'en', 'ja'] as const;
 export type GuideLanguage = typeof GUIDE_LANGUAGES[number];
 export const REGION_GUIDES = [
-  {slug:'burgundy', reviewed:'2026-12-08', label:'부르고뉴 와인 지도', region:'burgundy', sources:[
+  {slug:'burgundy', reviewed:'2026-12-13', label:'부르고뉴 와인 지도', region:'burgundy', sources:[
     {name:'BIVB · Appellation classification', url:'https://www.vins-bourgogne.fr/plan-de-site/classification-des-appellations,2314,12208.html'},
     {name:'BIVB · Decoding the AOCs', url:'https://www.bourgogne-wines.com/wine-and-terroir/decoding-the-aocs/bourgogne-wines-decoding-the-aocs,2467,9263.html'},
     {name:'BIVB · Locating the Bourgogne region', url:'https://www.bourgogne-wines.com/wine-and-terroir/locating-the-bourgogne-region/locating-the-bourgogne-region%2C3202%2C14763.html'},
@@ -19,7 +19,7 @@ export const REGION_GUIDES = [
     {name:'BIVB · FAQ: the 33 Grand Cru appellations', url:'https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D'},
     {name:'BIVB · Corton-Charlemagne (Charlemagne not in use)', url:'https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/gallery_files/site/321/402/79294/79362.pdf'},
   ]},
-  {slug:'barolo', reviewed:'2026-12-08', label:'바롤로 와인 지도', region:'barolo', sources:[
+  {slug:'barolo', reviewed:'2026-12-13', label:'바롤로 와인 지도', region:'barolo', sources:[
     {name:'Consorzio · Barolo DOCG', url:'https://www.langhevini.it/en/le-denominazioni-tutelate-dal-consorzio/barolo-docg/'},
     {name:'Regione Piemonte · DOC/DOCG production zones', url:'https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67'},
     {name:'MASAF · Barolo DOCG production rules', url:'https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24322'},
@@ -42,7 +42,7 @@ export const REGION_GUIDES = [
     {name:'Smithsonian · 1973 Chateau Montelena Chardonnay', url:'https://americanhistory.si.edu/collections/object/nmah_1297105'},
   ]},
   // #12: map regions with enough mapped data for a standalone guide.
-  {slug:'bordeaux', reviewed:'2026-12-08', label:'보르도 와인 지도', region:'bordeaux', sources:[
+  {slug:'bordeaux', reviewed:'2026-12-13', label:'보르도 와인 지도', region:'bordeaux', sources:[
     {name:'Bordeaux Wine Council · Classifications', url:'https://www.bordeaux.com/en/classifications/'},
     {name:'Bordeaux Wine Council · Appellations', url:'https://www.bordeaux.com/en/designations/'},
     {name:'Bordeaux Wine Council · 1855 classification', url:'https://bordeaux.com/us/Our-Terroir/Classifications/Grand-Cru-Classes-en-1855'},
