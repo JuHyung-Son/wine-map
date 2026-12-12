@@ -207,6 +207,33 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
   ```
 
   첫 apply는 Route 53에 Easy DKIM CNAME, 도메인 검증 TXT, `bounce.winegis.com` MAIL FROM(MX·SPF)을 만들고, 도메인 검증이 끝날 때까지 최대 15분 기다린 뒤 MAIL FROM을 설정한다. SES가 수신 주소로 검증 메일을 보내면 그 링크를 연다. 계정은 샌드박스여도 된다. 수신자가 검증된 한 명이면 프로덕션 액세스 없이 그 주소로 보낼 수 있다. 인스턴스 user data는 바꾸지 않으므로 이 변경만으로 EC2가 교체되지 않아야 한다. plan에 인스턴스 교체가 보이면 apply하지 않는다.
+- 서비스 메일함 `support@winegis.com` (`deploy/terraform/support_mail.tf`, 같은 `contact_notify_email`이 있을 때만 생성):
+  - 수신: `winegis.com` MX -> SES us-east-1(서울 리전은 SES 수신을 지원하지 않는다) 수신 규칙(스팸·바이러스 검사) -> 비공개 S3 `wine-map-inbound-mail-*`의 `inbound/<SES 메시지 ID>`(1년 뒤 삭제, terraform output `inbound_mail_bucket`) -> Lambda `wine-map-support-forward`가 서울 SES로 운영자에게 전달. 스팸·바이러스 판정이 FAIL이면 전달하지 않고 메시지 ID만 로그에 남긴다(로그 14일).
+  - 전달 메일: From `"<보낸 사람 이름 또는 주소> via WineGIS" <support@winegis.com>`, Reply-To는 원래 From(원래 Reply-To가 있으면 함께), 제목은 원래 제목. 본문 텍스트·HTML을 복사하고 원문 전체를 `original.eml`로 첨부한다(첨부파일·원래 헤더는 그 안에 있다). 원문의 DKIM-Signature·Return-Path·Sender·Message-ID는 바깥 헤더에 쓰지 않는다. SES 발송 한도(10MB)를 넘으면 본문 일부와 S3 위치만 담은 안내를 보낸다. 수신 주소·본문·제목은 로그에 남기지 않는다.
+  - 발신: 운영자 Gmail의 "다른 주소에서 메일 보내기"로 support@에서 보낸다. SES SMTP `email-smtp.ap-northeast-2.amazonaws.com:587`(STARTTLS)을 쓰고, IAM 사용자 `wine-map-ses-smtp`(terraform output `ses_smtp_user`)는 `From: support@winegis.com`인 `ses:SendRawEmail`만 허용한다. 액세스 키는 terraform이 만들지 않는다(state에 비밀을 남기지 않기 위해).
+  - DNS: apex TXT는 Search Console 값과 `v=spf1 include:amazonses.com ~all`을 한 레코드 세트로 둔다(`domain.tf`의 `apex_txt`). `_dmarc`는 `v=DMARC1; p=none;`(보고 주소 없음). us-east-1 도메인 인증은 그 리전의 Easy DKIM CNAME 세 개로 하므로 서울 리전의 `_amazonses` TXT는 바뀌지 않는다.
+  - us-east-1에서는 활성 수신 규칙 세트가 계정당 하나다. apply하면 `wine-map-inbound`가 활성 세트가 된다.
+
+  운영자 절차(운영 변경 승인 후, master에서):
+
+  ```sh
+  cd deploy/terraform
+  export AWS_PROFILE=sonju0427
+  export TF_VAR_contact_notify_email='owner@example.com'   # 자리표시자. 실제 주소는 커밋하지 않는다
+  terraform plan -out support-mail.tfplan
+  # 기대: 추가 22개, 변경 1개(aws_route53_record.apex_txt에 SPF 추가), 삭제·교체 0개.
+  # EC2·CloudFront·기존 SES 리소스가 바뀌거나 교체되면 apply하지 않는다.
+  terraform apply support-mail.tfplan
+  aws sesv2 get-email-identity --email-identity winegis.com --region us-east-1 \
+    --query 'DkimAttributes.Status'   # SUCCESS가 될 때까지 기다린다(보통 수 분~72시간)
+  cd ../.. && deploy/ses-smtp-credentials.sh   # ~/.winegis/ses-smtp.txt (600), 비밀은 출력하지 않음
+  ```
+
+  `deploy/ses-smtp-credentials.sh`는 사용자에게 액세스 키를 하나 만들고 서울 리전 SMTP 비밀번호를 계산해 파일에만 쓴다. 파일이 이미 있거나 키가 이미 2개면 멈춘다. 교체할 때는 파일을 옮기고 새로 만든 뒤 Gmail 설정을 바꾸고 이전 키를 `aws iam delete-access-key`로 지운다.
+
+  Gmail 설정(운영자 계정): Settings > Accounts and Import(계정 및 가져오기) > Send mail as(다른 주소에서 메일 보내기) > Add another email address > 이름 `WineGIS`, 주소 `support@winegis.com` > SMTP Server `email-smtp.ap-northeast-2.amazonaws.com`, Port `587`, Username·Password는 `~/.winegis/ses-smtp.txt`의 `username`·`password`, "Secured connection using TLS" 선택. Gmail이 support@로 보내는 확인 코드는 위 전달을 거쳐 운영자 메일함에 "Gmail Team via WineGIS"로 온다. 전달 메일의 받는 사람(To)은 운영자 주소이므로, "When replying to a message"가 "Reply from the same address the message was sent to"이면 답장이 운영자 주소에서 나간다. 답장할 때마다 보낸 사람을 `support@winegis.com`으로 고르거나, support@를 기본 주소로 정하고 "Always reply from default address"를 고른다. 처음에는 외부 주소로 시험 메일을 보내 헤더에 운영자 주소가 없고 DKIM(`d=winegis.com`)·SPF·DMARC가 통과하는지 확인한다.
+
+  사이트에 support@ 주소를 공개하기 전에 개인정보처리방침(`web/src/pages/Privacy.tsx`)에 메일 원문이 us-east-1 S3에 1년 보관된다는 내용을 세 언어로 추가한다.
 
 ## 론 (2026-10-19)
 
