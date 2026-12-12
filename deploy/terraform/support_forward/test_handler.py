@@ -95,8 +95,20 @@ class HandlerTest(unittest.TestCase):
         self.assertEqual(len(ses.sent), 1)
         self.assertEqual(ses.sent[0]["Source"], "support@winegis.com")
         self.assertEqual(ses.sent[0]["Destinations"], [RECIPIENT])
-        self.assertIn(b"private body text", ses.sent[0]["RawMessage"]["Data"])
+        data = ses.sent[0]["RawMessage"]["Data"]
+        self.assertIn(b"private body text", data)
+        self.assertIn(b"\r\nTo: support@winegis.com\r\n", data)
+        self.assertNotIn(RECIPIENT.encode(), data)
         self.assertEqual(log.strip(), "forwarded message_id=abc123")
+        self.assert_log_is_clean(log)
+
+    def test_operator_address_in_the_original_stays_out_of_headers(self):
+        raw = b"From: Owner <INBOX@example.com>\r\nSubject: test from inbox@example.com\r\n\r\nhello\r\n"
+        _, ses, log, error = self.run_handler(event(), s3=FakeS3(raw))
+        self.assertIsNone(error)
+        self.assertEqual(ses.sent[0]["Destinations"], [RECIPIENT])
+        head = ses.sent[0]["RawMessage"]["Data"].split(b"\r\n\r\n", 1)[0]
+        self.assertNotIn(RECIPIENT.encode(), head.lower())
         self.assert_log_is_clean(log)
 
     def test_spam_or_virus_fail_is_dropped(self):

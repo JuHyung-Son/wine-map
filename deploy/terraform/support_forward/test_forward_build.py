@@ -38,7 +38,7 @@ Content-Type: text/plain; charset=utf-8
 
 def forward(raw: bytes, **kw):
     kw.setdefault("sender", SENDER)
-    kw.setdefault("recipient", RECIPIENT)
+    kw.setdefault("hidden", (RECIPIENT,))
     kw.setdefault("location", LOCATION)
     return build_forward(raw, **kw)
 
@@ -47,12 +47,31 @@ def parse(data: bytes):
     return BytesParser(policy=policy.default).parsebytes(data)
 
 
+def forward_headers(data: bytes) -> list[str]:
+    """Every header of the forward and of its own parts, decoded and raw.
+
+    The attached original (message/rfc822) is content, not a header of the
+    forward, so the walk stops there.
+    """
+    found = []
+    pending = [parse(data)]
+    while pending:
+        part = pending.pop()
+        for name, value in part.items():
+            found.append(f"{name}: {value}")
+        for name, value in part.raw_items():
+            found.append(f"{name}: {value}")
+        if part.get_content_maintype() == "multipart":
+            pending.extend(part.iter_parts())
+    return found
+
+
 class HeaderRewriteTest(unittest.TestCase):
     def test_from_to_subject(self):
         out = parse(forward(SIMPLE).raw)
         self.assertEqual(out["From"].addresses[0].addr_spec, SENDER)
         self.assertEqual(out["From"].addresses[0].display_name, "Alice Martin via WineGIS")
-        self.assertEqual(str(out["To"]), RECIPIENT)
+        self.assertEqual(str(out["To"]), SENDER)
         self.assertEqual(str(out["Subject"]), "Question about Musigny")
         self.assertIsNotNone(out["Date"])
 
@@ -134,16 +153,70 @@ Content-Type: multipart/mixed; boundary="outer"
 
     def test_bad_addresses_are_rejected(self):
         with self.assertRaises(ForwardError):
-            forward(SIMPLE, recipient="inbox@example.com\r\nBcc: evil@example.com")
+            forward(SIMPLE, hidden=("inbox@example.com\r\nBcc: evil@example.com",))
         with self.assertRaises(ForwardError):
             forward(SIMPLE, sender="Support <support@winegis.com>")
         with self.assertRaises(ForwardError):
             forward(b"")
 
-    def test_recipient_only_in_to(self):
+    def test_private_address_is_nowhere_in_the_forward(self):
         data = forward(SIMPLE).raw
-        self.assertEqual(data.count(RECIPIENT.encode()), 1)
-        self.assertIn(b"To: " + RECIPIENT.encode() + b"\r\n", data)
+        self.assertNotIn(RECIPIENT.encode(), data.lower())
+        self.assertIn(b"\r\nTo: support@winegis.com\r\n", data)
+        headers = forward_headers(data)
+        self.assertGreater(len(headers), 10)
+        for line in headers:
+            self.assertNotIn(RECIPIENT, line.lower())
+
+
+class HiddenAddressTest(unittest.TestCase):
+    """The operator writing to support@ from the private inbox."""
+
+    def assert_hidden(self, data: bytes):
+        for line in forward_headers(data):
+            self.assertNotIn(RECIPIENT, line.lower(), line)
+        head = data.split(b"\r\n\r\n", 1)[0].lower()
+        self.assertNotIn(RECIPIENT.encode(), head)
+
+    def test_from_reply_to_and_subject(self):
+        raw = raw_mail(
+            "From: Owner <inbox@example.com>\nReply-To: INBOX@Example.com, desk@example.org\n"
+            "Subject: mail for Inbox@Example.com\n"
+        )
+        data = forward(raw).raw
+        self.assert_hidden(data)
+        out = parse(data)
+        self.assertEqual(out["From"].addresses[0].display_name, "Owner via WineGIS")
+        self.assertEqual([a.addr_spec for a in out["Reply-To"].addresses], ["desk@example.org"])
+        self.assertEqual(str(out["Subject"]), "mail for [hidden]")
+
+    def test_bare_address_and_encoded_words(self):
+        name = base64.b64encode("inbox@example.com".encode()).decode()
+        subject = base64.b64encode("re: inbox@example.com 확인".encode()).decode()
+        raw = raw_mail(
+            f"From: =?utf-8?b?{name}?= <inbox@example.com>\nSubject: =?utf-8?b?{subject}?=\n"
+        )
+        data = forward(raw).raw
+        self.assert_hidden(data)
+        out = parse(data)
+        self.assertEqual(out["From"].addresses[0].display_name, "[hidden] via WineGIS")
+        self.assertEqual(str(out["Subject"]), "re: [hidden] 확인")
+        self.assertIsNone(out["Reply-To"])
+
+    def test_display_name_of_another_reply_to(self):
+        raw = raw_mail("From: a@example.org\nReply-To: \"inbox@example.com\" <desk@example.org>\nSubject: x\n")
+        data = forward(raw).raw
+        self.assert_hidden(data)
+        self.assertEqual(parse(data)["Reply-To"].addresses[1].addr_spec, "desk@example.org")
+
+    def test_oversize_notice(self):
+        raw = raw_mail(
+            "From: Owner <inbox@example.com>\nSubject: big from inbox@example.com\n",
+            ("y" * 76 + "\r\n") * 2000,
+        )
+        fwd = forward(raw, limit=50_000)
+        self.assertTrue(fwd.oversized)
+        self.assert_hidden(fwd.raw)
 
 
 class ReplyToTest(unittest.TestCase):
@@ -247,7 +320,8 @@ class OversizeTest(unittest.TestCase):
         self.assertIn(f"({len(raw)} bytes received)", text)
         self.assertIn("[truncated]", text)
         self.assertEqual(out["Reply-To"].addresses[0].addr_spec, "alice@example.org")
-        self.assertEqual(str(out["To"]), RECIPIENT)
+        self.assertEqual(str(out["To"]), SENDER)
+        self.assertNotIn(RECIPIENT.encode(), fwd.raw)
 
     def test_forward_over_limit_after_copying_bodies_sends_notice(self):
         raw = self.big(60_000)

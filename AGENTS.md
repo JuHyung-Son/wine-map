@@ -189,7 +189,7 @@ deploy/contacts.sh         # 새 문의 읽기 (.data/contact-inbox에 보관). 
 deploy/ses-smtp-credentials.sh  # support@ Gmail Send-as용 SMTP 키 -> ~/.winegis/ses-smtp.txt(600). 승인 후 운영자만
 ```
 
-- support@ 메일 동작, Gmail Send-as 설정, apply 순서와 plan 기대값은 `README.md`의 "서비스 메일함" 항목을 따른다. 전달 메일의 To는 운영자 주소이므로 Gmail에서 답장할 때 보낸 사람이 `support@winegis.com`인지 확인한다.
+- support@ 메일 동작, Gmail Send-as 설정, apply 순서와 plan 기대값은 `README.md`의 "서비스 메일함" 항목을 따른다. 전달 메일의 To는 `support@winegis.com`이고 운영자 주소는 SES 봉투 수신자(`Destinations`)로만 쓴다. 전달 메일의 어떤 헤더에도 운영자 주소를 넣지 않는다(`support_forward` 테스트가 검사).
 - `release.sh`는 커밋되지 않은 변경이 있으면 거부하고, 현재 작업 트리의 서버·웹·content를 빌드해 묶는다. 검사 이후 빌드 중에도 같은 작업 트리를 수정하지 않는다. 배포 전에 `go build ./...`, 웹 build, 관련 브라우저 스크립트를 통과시킨다.
 - 서버의 `winemap-deploy`는 링크를 바꾼 뒤 `/api/climats` 헬스 체크가 실패하면 직전 릴리스로 되돌린다. 두 스크립트 모두 끝에 CloudFront `/*` 무효화를 한다(월 1,000경로 무료, `/*`는 1건).
 - 서버 명령은 `. deploy/lib.sh && on_server "<cmd>"`(SSM). 서버 유닛: `winemap`(서버), `winemap-contact.timer`, `winemap-warm`(IGN 캐시 미리 채우기, 낮은 우선순위).

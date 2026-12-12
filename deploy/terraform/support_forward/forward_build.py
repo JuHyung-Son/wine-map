@@ -1,13 +1,16 @@
 """Build the message that forwards one email received for support@.
 
-No AWS calls. The forward is a new message from support@ to the operator:
-the original text/HTML bodies are copied for reading, and the original is
-attached unchanged as message/rfc822 (all attachments, inline images, and
-headers stay in it; a file attachment when its lines are not SMTP-safe). None of the original top-level headers are reused, so
-DKIM-Signature, Return-Path, Sender, and Message-ID cannot break SPF/DMARC
-for the forward.
+No AWS calls. The forward is a new message from support@, addressed (To) to
+support@ as well: the operator is only the SES envelope destination, and
+Gmail sees the forward as sent to support@ and replies from it. The handler
+passes the operator address as `hidden` only so that values copied from the
+original (From name, Reply-To, Subject) cannot carry it into a header.
 
-The operator address is only the To header. It is never put in a log line.
+The original text/HTML bodies are copied for reading, and the original is
+attached unchanged as message/rfc822 (all attachments, inline images, and
+headers stay in it; a file attachment when its lines are not SMTP-safe).
+None of the original top-level headers are reused, so DKIM-Signature,
+Return-Path, Sender, and Message-ID cannot break SPF/DMARC for the forward.
 """
 
 from __future__ import annotations
@@ -29,6 +32,7 @@ NOTICE_TEXT_LIMIT = 64 * 1024
 SUBJECT_LIMIT = 250
 NAME_LIMIT = 64
 VIA = " via WineGIS"
+HIDDEN_MARK = "[hidden]"
 
 _LOCAL = r"[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*"
 _DOMAIN = r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+"
@@ -194,14 +198,25 @@ def _original_part(raw: bytes) -> MIMEPart:
     return part
 
 
-def _envelope(msg: EmailMessage, *, sender: str, recipient: str) -> EmailMessage:
+def _mask(text: str, hidden: tuple[str, ...]) -> str:
+    for addr in hidden:
+        text = re.sub(re.escape(addr), HIDDEN_MARK, text, flags=re.IGNORECASE)
+    return text
+
+
+def _envelope(msg: EmailMessage, *, sender: str, hidden: tuple[str, ...]) -> EmailMessage:
     out = EmailMessage(policy=_SMTP)
-    out["From"] = Address(display_name=one_line(_sender_label(msg) + VIA, NAME_LIMIT + len(VIA)), addr_spec=sender)
-    out["To"] = recipient
-    reply = _reply_to(msg)
+    label = _mask(_sender_label(msg), hidden)
+    out["From"] = Address(display_name=one_line(label + VIA, NAME_LIMIT + len(VIA)), addr_spec=sender)
+    out["To"] = sender
+    reply = [
+        Address(display_name=_mask(a.display_name, hidden), addr_spec=a.addr_spec)
+        for a in _reply_to(msg)
+        if a.addr_spec.lower() not in hidden
+    ]
     if reply:
         out["Reply-To"] = reply
-    out["Subject"] = one_line(_header(msg, "Subject"), SUBJECT_LIMIT) or "(no subject)"
+    out["Subject"] = _mask(one_line(_header(msg, "Subject"), SUBJECT_LIMIT), hidden) or "(no subject)"
     out["Date"] = formatdate(usegmt=True)
     return out
 
@@ -212,10 +227,16 @@ def _render(msg: EmailMessage) -> bytes:
     return buf.getvalue()
 
 
-def build_forward(raw: bytes, *, sender: str, recipient: str, location: str, limit: int = MAX_RAW) -> Forward:
-    """The forward, or a short notice pointing at `location` when it is too large."""
-    if bare_email(sender) is None or bare_email(recipient) is None:
+def build_forward(
+    raw: bytes, *, sender: str, location: str, hidden: tuple[str, ...] = (), limit: int = MAX_RAW
+) -> Forward:
+    """The forward, or a short notice pointing at `location` when it is too large.
+
+    No header of the result contains an address in `hidden`.
+    """
+    if bare_email(sender) is None or any(bare_email(addr) is None for addr in hidden):
         raise ForwardError("unsafe address")
+    hidden = tuple(addr.lower() for addr in hidden)
     if not isinstance(raw, (bytes, bytearray)) or not raw:
         raise ForwardError("empty message")
     raw = bytes(raw)
@@ -224,7 +245,7 @@ def build_forward(raw: bytes, *, sender: str, recipient: str, location: str, lim
     preface = _preface(original, sender)
 
     if len(raw) < limit:
-        out = _envelope(original, sender=sender, recipient=recipient)
+        out = _envelope(original, sender=sender, hidden=hidden)
         if plain is None and html is None:
             plain = "(No text part. Open the attached original.eml.)"
         out.set_content(preface + "\n\n" + (plain if plain is not None else "(See the HTML part.)"))
@@ -245,7 +266,7 @@ def build_forward(raw: bytes, *, sender: str, recipient: str, location: str, lim
         f"The original is kept for 365 days at {location}\n"
     )
     for body in (notice + "\nText part:\n\n" + text if text else notice, notice):
-        out = _envelope(original, sender=sender, recipient=recipient)
+        out = _envelope(original, sender=sender, hidden=hidden)
         out.set_content(body)
         data = _render(out)
         if len(data) <= limit:

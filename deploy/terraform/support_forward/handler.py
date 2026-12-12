@@ -1,8 +1,9 @@
 """Forward one email received for support@ (SES receipt rule, Lambda action).
 
 The S3 action runs first and stores the raw message at INBOUND_PREFIX +
-message id. The recipient is FORWARD_TO. Do not log that value, an address,
-a subject, or a body: log lines carry only the SES message id and an outcome.
+message id. FORWARD_TO is only the SES envelope destination; the forward's
+To header is support@. Do not log that value, an address, a subject, or a
+body: log lines carry only the SES message id and an outcome.
 """
 
 from __future__ import annotations
@@ -77,7 +78,7 @@ def handler(event, _context):
             print(f"forward failed message_id={message_id} error={_error_code(exc)}")
             raise ForwardError("forward failed") from None
         try:
-            fwd = build_forward(raw, sender=sender, recipient=recipient, location=f"s3://{bucket}/{key}")
+            fwd = build_forward(raw, sender=sender, location=f"s3://{bucket}/{key}", hidden=(recipient,))
             ses.send_raw_email(Source=sender, Destinations=[recipient], RawMessage={"Data": fwd.raw})
         except ForwardError:
             print(f"forward failed message_id={message_id} error=Unforwardable")
