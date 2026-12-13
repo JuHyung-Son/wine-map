@@ -32,6 +32,18 @@ const disclosure = {
   ],
 } as const;
 
+const reelsDisclosure = {
+  ko: "홈의 최근 릴스 바로가기를 누르면 이동한 산지를 방문 통계로 수집합니다. 릴스 제목, 계정, 영상 주소는 보내지 않습니다.",
+  en: "Tapping a home-page shortcut under From our latest Reels sends the destination region to visit statistics. Reel titles, account names and video addresses are not sent.",
+  ja: "ホームの「最新のリールから」を押すと、移動先の産地をアクセス統計として収集します。リールの題名、アカウント、動画のアドレスは送りません。",
+} as const;
+
+it("discloses the Reels shortcut click in Korean, English and Japanese", () => {
+  for (const [lang, path] of [["ko", "/ko/privacy"], ["en", "/privacy"], ["ja", "/ja/privacy"]] as const) {
+    expect(textOf(path), lang).toContain(reelsDisclosure[lang]);
+  }
+});
+
 it("discloses support-email storage in Korean, English and Japanese without publishing an address", () => {
   for (const [lang, path] of [["ko", "/ko/privacy"], ["en", "/privacy"], ["ja", "/ja/privacy"]] as const) {
     const text = textOf(path);

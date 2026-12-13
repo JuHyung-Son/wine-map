@@ -45,6 +45,7 @@ import { CLIMAT_REGION, REGION_LIST, REGIONS, regionOf, type RegionId } from "./
 import { ComparePanel, MAX_COMPARE } from "./components/ComparePanel";
 import { Drawer } from "./components/Drawer";
 import { guideSeen, showCoach } from "./components/coachState";
+import { reelsShortcutDismissed, showReelsShortcut } from "./reelsShortcuts";
 import { HelpMenu } from "./components/HelpMenu";
 import { LayerSwitcher } from "./components/LayerSwitcher";
 import { PlacePanel } from "./components/PlacePanel";
@@ -106,6 +107,8 @@ function crossSection(e: Entry): [LngLat, LngLat] {
 const loadCoach = () => import('./components/Coach').then(m=>({default:m.Coach}));
 const Coach = lazy(loadCoach);
 const Annotations = lazy(() => import('./components/Annotations').then(m=>({default:m.Annotations})));
+// Text links only, in their own chunk. The map chunk starts on its own and does not wait for this.
+const ReelsShortcut = lazy(() => import("./components/ReelsShortcut").then((m) => ({ default: m.ReelsShortcut })));
 
 export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const locale = useLocale();
@@ -227,6 +230,13 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [coach, setCoach] = useState(() => new URLSearchParams(location.search).has("guide") || (!initialScene && !readShare(location.search) && deepLink.focus === undefined && !guideSeen()));
   const [webglFallback, setWebglFallback] = useState(() => !webgl2Available());
   const [mapLoaded, setMapLoaded] = useState(false);
+  const [reelsHome, setReelsHome] = useState(() => showReelsShortcut({
+    pathname: location.pathname,
+    search: location.search,
+    dismissed: reelsShortcutDismissed(),
+    incomingScene: !!incomingScene,
+  }));
+  const showReels = reelsHome && !webglFallback;
   useEffect(() => {
     const u = new URL(location.href);
     if (u.searchParams.has("guide")) {
@@ -963,7 +973,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   return (
     <LibraryContext.Provider value={{ ...library, link }}>
     <HighlightContext.Provider value={highlightControl}>
-    <div className={`app${filming ? " is-filming" : ""}${cfg.parcelExplorer ? " parcel-explorer" : ""}${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile ? "" : " no-profile"}`}>
+    <div className={`app${filming ? " is-filming" : ""}${cfg.parcelExplorer ? " parcel-explorer" : ""}${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile ? "" : " no-profile"}${showReels ? " with-reels-shortcut" : ""}`}>
       {/* The map (maplibre, ~1 MB) loads as its own chunk so the shell and
           data requests start while it downloads. */}
       <Suspense fallback={<div className="map" aria-busy="true" aria-label={translate("지도 불러오는 중")} />}>
@@ -1036,6 +1046,12 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         onDrawMove={setCursor}
       />
       </Suspense>
+
+      {showReels && (
+        <Suspense fallback={<div className="reels-shortcut reels-shortcut-pending" aria-hidden="true" />}>
+          <ReelsShortcut onDismiss={() => setReelsHome(false)} />
+        </Suspense>
+      )}
 
       <div className="top-left">
         <SearchBox
