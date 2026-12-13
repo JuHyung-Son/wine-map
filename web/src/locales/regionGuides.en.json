@@ -26,9 +26,9 @@
   },
   "regions": {
     "burgundy": {
-      "title": "Burgundy Wine Map: 3D Climats & Grand Crus",
+      "title": "Burgundy Wine Map: 3D Climats & Villages",
       "h1": "Burgundy Wine Map: Regions, Villages & Climats",
-      "description": "Interactive 3D Burgundy wine map from Chablis to the Mâconnais: 84 appellations, 33 Grand Cru, Premier Cru climats and domaines.",
+      "description": "Interactive 3D Burgundy map: Chablis, Côte de Nuits and Côte de Beaune appellation boundaries, villages, 33 Grand Crus and domaines.",
       "intro": "Burgundy (Bourgogne) labels name places at four levels: a regional appellation, a village, a Premier Cru climat or a single Grand Cru. This interactive Burgundy wine map puts those names on the ground, from Chablis in the north to the Mâconnais in the south, so you can see where a village or vineyard sits before you compare bottles. This guide covers the five regions, the 84 appellations, the climats of the Côte d'Or and how to read a label before you open the map.",
       "sections": [
         {
@@ -658,8 +658,8 @@
       "limitations": "Not every Napa Valley vineyard has a verified location in WineGIS. Approximate and unresolved locations remain distinct from confirmed information. AVA map layers are references; the official federal descriptions take precedence. Climate, elevation and soil descriptions summarise the Napa Valley Vintners' AVA profiles, and acreage and grape figures come from its fast-facts sheet, which cites the 2024 Napa County Crop Report; they change over time. Personal markers are your notes, not verified vineyard records."
     },
     "bordeaux": {
-      "title": "Bordeaux Wine Map: 3D Appellations & Châteaux",
-      "description": "Interactive 3D Bordeaux wine map of 43 appellation names: Médoc, Pauillac, Margaux, Saint-Émilion, Pomerol, Sauternes, and 191 classified châteaux.",
+      "title": "Bordeaux Wine Map: 3D Left & Right Bank",
+      "description": "Interactive 3D map of Bordeaux appellation boundaries on the Left and Right Bank: Pauillac, Saint-Émilion, villages and 191 classified châteaux.",
       "intro": "A Bordeaux label can name a regional appellation, a commune appellation such as Pauillac or Saint-Émilion, and sometimes a classification. This interactive Bordeaux wine map shows the appellation zones of the Gironde, from the Médoc and Graves to Saint-Émilion, Pomerol and Entre-deux-Mers, together with 191 classified châteaux. Find the place first, then compare the bottles. This guide explains the Left and Right Bank, the main appellations, the grapes and the classifications before you open the map.",
       "sections": [
         {
