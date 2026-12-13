@@ -95,7 +95,7 @@ export interface RegionConfig {
   /** On-screen base tiles only; independent of the active navigation region. */
   planBackground?: { id: string; tiles: string; bounds: BBox; attribution: string; maxzoom: number };
   satelliteBackground?: RegionConfig["planBackground"];
-  geographicalBoundaries?: {id:string;url:string;tiles?:string;bounds?:[number,number,number,number];attribution:string;legend:LegendRow;minzoom?:number;labelMinzoom?:number;color?:string;fillOpacity?:number};
+  geographicalBoundaries?: {id:string;url:string;tiles?:string;bounds?:[number,number,number,number];attribution:string;legend:LegendRow;minzoom?:number;labelMinzoom?:number;color?:string;fillOpacity?:number;overviewLineWidth?:number};
   contextMap?: { id: string; url: string; attribution: string; legend: LegendRow };
   detailZoom?: number;
   name: string;
@@ -168,7 +168,10 @@ const PIEMONTE_MGA: NonNullable<RegionConfig["geographicalBoundaries"]> = {
 };
 
 const LR_BASIN: NonNullable<RegionConfig["geographicalBoundaries"]> = {
-  id: "lr-basin", url: "/data/languedoc-roussillon-basin.geojson", color: "#e8bf69", fillOpacity: 0, minzoom: 5, labelMinzoom: 5,
+  // The map cannot zoom out past 5. At that country view the other French regions are names only;
+  // a 2px gold ring around four departments was the only strong outline. The line starts with the
+  // French fills (zoom 6), as thin as the other French outlines, and reaches the detail weight at zoom 9.
+  id: "lr-basin", url: "/data/languedoc-roussillon-basin.geojson", color: "#e8bf69", fillOpacity: 0, minzoom: 6, labelMinzoom: 7, overviewLineWidth: 0.45,
   attribution: '<a href="https://geoservices.ign.fr/adminexpress">IGN · ADMIN EXPRESS · Licence Ouverte 2.0</a> · <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036441438">Code rural, annexe à l\'art. D665-16</a>',
   legend: {
     name: "와인 분지", title: "와인 분지 참고 경계",
@@ -255,6 +258,9 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   },
   priorat: {
     id:"priorat", name:"프리오랏", box:[0.70,41.13,0.93,41.29],
+    // Same overview label treatment as Rioja and Ribera. The point is a name anchor, not the DOQ ring:
+    // the official outline is only a raster (shown from zoom 8). Village areas are separate and are not a substitute boundary.
+    boundary:{url:"/data/priorat-overview.geojson",color:"#c47b62",maxzoom:10,attribution:"DOQ Priorat · overview name"},
     areaLabel:"원산지 5단계", appellationLabel:"원산지 5단계",
     areaLegend:{name:"와인 마을 구역",title:"와인 마을 구역",items:PRIORAT_VILLAGES.map((v,i)=>[PRIORAT_COLORS[i],v.name]),note:"색상은 품질 등급을 뜻하지 않습니다."},
     legendLayers:["priorat-fill","priorat-outline"], overlays:["domaines"], chips:["appellations"],

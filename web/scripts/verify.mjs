@@ -360,7 +360,7 @@ Artifacts: artifacts/verify/ (screenshots, summary.json, optional walkthrough.we
       if (!paint) throw new Error("basin outline layer is missing");
       if (paint.color !== "#e8bf69") throw new Error(`basin line color ${paint.color}`);
       const width = JSON.stringify(paint.width);
-      if (width !== JSON.stringify(["interpolate", ["linear"], ["zoom"], 9, 2, 12, 2, 16, 2])) throw new Error(`basin line width ${width}`);
+      if (width !== JSON.stringify(["interpolate", ["linear"], ["zoom"], 6, 0.45, 9, 2, 12, 2, 16, 2])) throw new Error(`basin line width ${width}`);
       if (JSON.stringify(paint.dash) === JSON.stringify([3, 2])) throw new Error("basin line is dashed");
       await screenshot(page, opts.out, "lr-basin");
       assertClean(state, await mapErrors(page));

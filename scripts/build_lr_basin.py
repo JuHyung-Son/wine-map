@@ -290,7 +290,8 @@ def main() -> None:
         "provenance": provenance,
         "features": [
             {"type": "Feature", "properties": {"id": "lr-basin", "name": polygon_name, "max_display_zoom": 11.5}, "geometry": mapping(simplified)},
-            {"type": "Feature", "properties": {"id": "lr-basin-label", "name": LABEL, "max_display_zoom": 9.5, "label_min_zoom": 5}, "geometry": {"type": "Point", "coordinates": [LABEL_POINT[0], LABEL_POINT[1]]}},
+            # The style uses labelMinzoom 7. Keep the feature property in step so a rebuild does not put the long basin name back on the country view.
+            {"type": "Feature", "properties": {"id": "lr-basin-label", "name": LABEL, "max_display_zoom": 9.5, "label_min_zoom": 7}, "geometry": {"type": "Point", "coordinates": [LABEL_POINT[0], LABEL_POINT[1]]}},
         ],
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

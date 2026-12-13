@@ -17,6 +17,7 @@ it("uses one bounds-limited vector source, two label scales and valid MapLibre s
     const style = franceStyle(true, true, ["montpeyroux"], base);
     const layer = (id: string) => style.layers.find(l => l.id === id)!;
     expect(Object.values(style.sources).filter(s => s.type === "vector")).toHaveLength(1);
+    expect(layer("france-overview-label").minzoom).toBe(5);
     expect(layer("france-overview-label").maxzoom).toBe(FRANCE_OVERVIEW_END);
     expect(layer("france-label").minzoom).toBe(FRANCE_OVERVIEW_END);
     expect(layer("france-pick-fill").maxzoom).toBe(FRANCE_OUTLINE_ZOOM);
@@ -36,6 +37,7 @@ it("uses localized region names with one overview anchor per new region", () => 
     ]) } });
     if (source.type !== "geojson" || typeof source.data === "string" || source.data?.type !== "FeatureCollection") throw new Error("not an overview");
     expect(source.data.features).toHaveLength(10);
+    if (locale === "en") expect(source.data.features.map(f => f.properties?.name)).toContain("Languedoc");
   }
 });
 

@@ -15,7 +15,7 @@
 
 기하 원본은 [IGN ADMIN EXPRESS COG](https://geoservices.ign.fr/adminexpress) 코뮌(Licence Ouverte 2.0)이다. Géoplateforme WFS `ADMINEXPRESS-COG.LATEST:commune`에서 Aude 433, Hérault 341, Pyrénées-Orientales 226, Gard 239개를 받아 합쳤다. 1 km² 미만 조각 35개를 빼고, 0.001°로 단순화한 뒤 좌표를 소수 4자리로 반올림했다. 본체는 다각형 하나다. 안에 남는 구멍 하나는 피레네조리앙탈에 둘러싸인 스페인 코뮌 Llívia(약 1.98°E, 42.47°N)다.
 
-산출 파일은 `web/public/data/languedoc-roussillon-basin.geojson`이다. 다시 만들 때는 `python3 scripts/build_lr_basin.py`(의존성은 스크립트 머리의 shapely 2.1.2)를 쓴다. 라벨은 `Languedoc-Roussillon basin (renamed Sud de France)`이고, 점은 3.7°E, 44.05°N이다. 분지 협의회는 2026-11-30 "Sud de France"로 개명하기로 했으나, 이 날짜에 법령은 아직 Languedoc-Roussillon이다. 병 라벨에 새 이름이 언제 나올지는 확정된 법령이 아니다.
+산출 파일은 `web/public/data/languedoc-roussillon-basin.geojson`이다. 다시 만들 때는 `python3 scripts/build_lr_basin.py`(의존성은 스크립트 머리의 shapely 2.1.2)를 쓴다. 라벨은 `Languedoc-Roussillon basin (renamed Sud de France)`이고, 점은 3.7°E, 44.05°N이며 `label_min_zoom`은 7이다. 나라 개요(줌 5)에서는 이 선을 그리지 않는다. 줌 6에서 0.45px로 시작해 줌 9부터 16까지 2px다. 분지 협의회는 2026-11-30 "Sud de France"로 개명하기로 했으나, 이 날짜에 법령은 아직 Languedoc-Roussillon이다. 병 라벨에 새 이름이 언제 나올지는 확정된 법령이 아니다.
 
 이 선은 AOC 경계도, 필지도도, 생산자 소유도도 아니다. 남서부(South West France) 명칭과도 다른 범위다.
 

@@ -1,6 +1,10 @@
 import {describe,it,expect} from 'vitest';
 import {regionBoundaries,spainBasemap} from './regionBoundaryLayers';
 import {REGION_LIST} from '../regions';
+import rawRiojaBoundary from '../../public/data/rioja-boundary.geojson?raw';
+import rawRiojaMunicipalities from '../../public/data/rioja-municipalities.geojson?raw';
+import rawRiberaBoundary from '../../public/data/ribera-boundary.geojson?raw';
+import rawPrioratOverview from '../../public/data/priorat-overview.geojson?raw';
 describe('shared region boundaries',()=>{
  it('keeps Ribera present independently of active region and respects grades toggle',()=>{
   const on=regionBoundaries(REGION_LIST,true),off=regionBoundaries(REGION_LIST,false);
@@ -86,14 +90,15 @@ it('shows collected Etna references from overview with consistent colour, with a
 
 it('draws the Languedoc-Roussillon basin as its own gold line, separate from South West France',()=>{
  for(const id of ['languedoc','roussillon'] as const){
-  expect(REGIONS[id].geographicalBoundaries).toMatchObject({id:'lr-basin',color:'#e8bf69',fillOpacity:0,minzoom:5,url:'/data/languedoc-roussillon-basin.geojson'});
+  expect(REGIONS[id].geographicalBoundaries).toMatchObject({id:'lr-basin',color:'#e8bf69',fillOpacity:0,minzoom:6,labelMinzoom:7,overviewLineWidth:0.45,url:'/data/languedoc-roussillon-basin.geojson'});
   expect(REGIONS[id].geographicalBoundaries?.legend.items.map(([,label])=>label)).toEqual(['Languedoc-Roussillon basin (renamed Sud de France)']);
  }
  expect(REGIONS['sud-ouest'].geographicalBoundaries).toBeUndefined();
  const {sources,layers}=geographicalBoundaries(REGION_LIST,true);
  expect(sources['lr-basin']).toMatchObject({type:'geojson',data:'/data/languedoc-roussillon-basin.geojson'});
  expect(layers.filter(l=>l.id.startsWith('lr-basin-'))).toHaveLength(5);
- expect(layers.find(l=>l.id==='lr-basin-geography-outline')).toMatchObject({paint:{'line-color':'#e8bf69','line-width':['interpolate',['linear'],['zoom'],9,2,12,2,16,2]}});
+ expect(layers.find(l=>l.id==='lr-basin-geography-outline')).toMatchObject({minzoom:6,paint:{'line-color':'#e8bf69','line-width':['interpolate',['linear'],['zoom'],6,0.45,9,2,12,2,16,2]}});
+ expect(layers.find(l=>l.id==='lr-basin-geography-label')?.minzoom).toBe(7);
 });
 
 it("loads geographical vectors by viewport with separate outline tiles",()=>{
@@ -103,8 +108,6 @@ it("loads geographical vectors by viewport with separate outline tiles",()=>{
  expect(layers.find(l=>l.id==="etna-contrada-geography-label")).toHaveProperty("source-layer","labels");
 });
 
-import rawRiojaBoundary from '../../public/data/rioja-boundary.geojson?raw';
-import rawRiojaMunicipalities from '../../public/data/rioja-municipalities.geojson?raw';
 it('draws Rioja as the MAPA outline plus three zone fills whose colours match the legend',()=>{
  const r=REGION_LIST.find(r=>r.id==='rioja')!;
  const {sources,layers}=regionBoundaries(REGION_LIST,true);
@@ -122,6 +125,24 @@ it('draws Rioja as the MAPA outline plus three zone fills whose colours match th
  // every drawn municipality opens a panel listing at least one pliego name
  for(const n of names) expect(r.originInfo!.units.some(u=>u.municipality===n)).toBe(true);
  expect(names.has('Miranda de Ebro')).toBe(false);
+});
+it('names Priorat on the country overview and uses the same display-name style as Ribera',()=>{
+ const priorat=REGION_LIST.find(r=>r.id==='priorat')!;
+ expect(priorat.boundary).toMatchObject({url:'/data/priorat-overview.geojson',maxzoom:10});
+ const {sources,layers}=regionBoundaries(REGION_LIST,true);
+ expect(sources['priorat-boundary']).toMatchObject({type:'geojson',data:'/data/priorat-overview.geojson'});
+ const label=layers.find(l=>l.id==='priorat-boundary-label');
+ expect(label).toMatchObject({maxzoom:10,layout:{'text-field':['coalesce',['get','label'],['get','D_DO']]}});
+ expect(label).not.toHaveProperty('minzoom');
+ const overview=JSON.parse(rawPrioratOverview) as {features:{geometry:{type:string;coordinates:number[]};properties:{label:string;D_DO:string}}[]};
+ expect(overview.features).toHaveLength(1);
+ expect(overview.features[0].geometry.type).toBe('Point');
+ const [lon,lat]=overview.features[0].geometry.coordinates;
+ expect(lon).toBeGreaterThan(priorat.box[0]);expect(lon).toBeLessThan(priorat.box[2]);
+ expect(lat).toBeGreaterThan(priorat.box[1]);expect(lat).toBeLessThan(priorat.box[3]);
+ expect(overview.features[0].properties).toMatchObject({label:'Priorat',D_DO:'Priorat'});
+ const ribera=JSON.parse(rawRiberaBoundary) as {features:{properties:{D_DO:string;label:string}}[]};
+ expect(ribera.features[0].properties).toMatchObject({D_DO:'D.O. RIBERA DE DUERO',label:'Ribera del Duero'});
 });
 it('covers Ribera and Rioja with the Spanish IGN background',()=>{
  const b=spainBasemap('plan').sources['spain-base'] as {bounds:number[]};
