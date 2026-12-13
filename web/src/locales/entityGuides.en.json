@@ -113,9 +113,9 @@
     "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
   },
   "chablis": {
-    "title": "Chablis Wine Map: Interactive 3D Map of Climats",
+    "title": "Chablis Wine Map: 3D Grand Cru Climats",
     "h1": "Map of Chablis: Location, Grand Cru & Premier Cru Climats",
-    "description": "Interactive 3D Chablis wine map: the 20 communes, four appellations, seven Grand Cru climats and Premier Cru climats, with Kimmeridgian soils.",
+    "description": "Interactive 3D Chablis map: appellation boundaries across 20 communes, seven Grand Cru climats, Premier Cru sites and producers.",
     "intro": "Chablis is a dry white wine made from Chardonnay alone, grown around the Serein river in the Yonne département, in northern Burgundy. Its appellation is not limited to the town of Chablis: it spreads across 20 communes, and the wines are sorted into four levels, Petit Chablis, Chablis, Chablis Premier Cru and Chablis Grand Cru. This Chablis wine map shows where Chablis is, how its climats and soils fit together, and how to read a label before you open the map.",
     "sections": [
       {
