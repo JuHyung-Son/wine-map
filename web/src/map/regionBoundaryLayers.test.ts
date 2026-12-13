@@ -4,7 +4,7 @@ import {REGION_LIST} from '../regions';
 import rawRiojaBoundary from '../../public/data/rioja-boundary.geojson?raw';
 import rawRiojaMunicipalities from '../../public/data/rioja-municipalities.geojson?raw';
 import rawRiberaBoundary from '../../public/data/ribera-boundary.geojson?raw';
-import rawPrioratOverview from '../../public/data/priorat-overview.geojson?raw';
+import rawPrioratBoundary from '../../public/data/priorat-boundary.geojson?raw';
 describe('shared region boundaries',()=>{
  it('keeps Ribera present independently of active region and respects grades toggle',()=>{
   const on=regionBoundaries(REGION_LIST,true),off=regionBoundaries(REGION_LIST,false);
@@ -126,21 +126,37 @@ it('draws Rioja as the MAPA outline plus three zone fills whose colours match th
  for(const n of names) expect(r.originInfo!.units.some(u=>u.municipality===n)).toBe(true);
  expect(names.has('Miranda de Ebro')).toBe(false);
 });
-it('names Priorat on the country overview and uses the same display-name style as Ribera',()=>{
+it('draws the MAPA Priorat ring like a Spanish boundary and keeps the overview name',()=>{
  const priorat=REGION_LIST.find(r=>r.id==='priorat')!;
- expect(priorat.boundary).toMatchObject({url:'/data/priorat-overview.geojson',maxzoom:10});
+ const credit='Boundary: Ministerio de Agricultura, Pesca y Alimentación (MAPA), CC BY 4.0, 2014 revision';
+ expect(priorat.boundary).toMatchObject({url:'/data/priorat-boundary.geojson',color:'#c47b62',labelMaxzoom:10});
+ expect(priorat.boundary?.maxzoom).toBeUndefined();
+ expect(priorat.boundary?.attribution).toContain(credit);
+ expect(priorat.boundary?.attribution).toContain('2014 delimitation; the 2026 rules define a smaller area');
+ expect(priorat.areaLegend.note).toContain(credit);
+ expect(priorat.areaLegend.note).toContain('2026년 규정은 더 좁은 생산구역을 정합니다.');
  const {sources,layers}=regionBoundaries(REGION_LIST,true);
- expect(sources['priorat-boundary']).toMatchObject({type:'geojson',data:'/data/priorat-overview.geojson'});
+ expect(sources['priorat-boundary']).toMatchObject({type:'geojson',data:'/data/priorat-boundary.geojson',attribution:priorat.boundary?.attribution});
+ const fill=layers.find(l=>l.id==='priorat-boundary-fill');
+ const outline=layers.find(l=>l.id==='priorat-boundary-outline');
  const label=layers.find(l=>l.id==='priorat-boundary-label');
- expect(label).toMatchObject({maxzoom:10,layout:{'text-field':['coalesce',['get','label'],['get','D_DO']]}});
+ expect(fill).toMatchObject({paint:{'fill-color':['coalesce',['get','color'],'#c47b62'],'fill-opacity':['coalesce',['get','fill_opacity'],0.26]}});
+ expect(fill).not.toHaveProperty('maxzoom');
+ expect(outline).toMatchObject({paint:{'line-color':'#c47b62','line-width':['interpolate',['linear'],['zoom'],7,1.5,11,2.5,15,3]}});
+ expect(outline).not.toHaveProperty('maxzoom');
+ expect(label).toMatchObject({maxzoom:10,filter:['!=',['coalesce',['get','label'],['get','D_DO'],''],''],layout:{'text-field':['coalesce',['get','label'],['get','D_DO']]}});
  expect(label).not.toHaveProperty('minzoom');
- const overview=JSON.parse(rawPrioratOverview) as {features:{geometry:{type:string;coordinates:number[]};properties:{label:string;D_DO:string}}[]};
- expect(overview.features).toHaveLength(1);
- expect(overview.features[0].geometry.type).toBe('Point');
- const [lon,lat]=overview.features[0].geometry.coordinates;
+ const fc=JSON.parse(rawPrioratBoundary) as {features:{geometry:{type:string;coordinates:number[] | number[][][]};properties:{label:string;D_DO:string;kind?:string;cal_ds_codigo?:string;source?:string;note?:string}}[]};
+ expect(fc.features.map(f=>f.geometry.type)).toEqual(['Polygon','Point']);
+ const ring=fc.features[0];
+ expect(ring.properties).toMatchObject({D_DO:'D.O.Priorato',label:'',kind:'do',cal_ds_codigo:'DO70',source:credit,note:'2014 delimitation. The 2026 rules define a smaller area.'});
+ expect((ring.geometry.coordinates as number[][][])[0].length).toBeGreaterThan(400);
+ const point=fc.features[1];
+ expect(point.geometry.coordinates).toEqual([0.815,41.21]);
+ expect(point.properties).toMatchObject({label:'Priorat',D_DO:'Priorat'});
+ const [lon,lat]=point.geometry.coordinates as number[];
  expect(lon).toBeGreaterThan(priorat.box[0]);expect(lon).toBeLessThan(priorat.box[2]);
  expect(lat).toBeGreaterThan(priorat.box[1]);expect(lat).toBeLessThan(priorat.box[3]);
- expect(overview.features[0].properties).toMatchObject({label:'Priorat',D_DO:'Priorat'});
  const ribera=JSON.parse(rawRiberaBoundary) as {features:{properties:{D_DO:string;label:string}}[]};
  expect(ribera.features[0].properties).toMatchObject({D_DO:'D.O. RIBERA DE DUERO',label:'Ribera del Duero'});
 });

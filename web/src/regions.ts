@@ -86,7 +86,7 @@ export interface RegionConfig {
   id: RegionId;
   france?: { color: string; detailColor?: string; crus?: FranceCruLayer };
   priorat?: PrioratIndex;
-  boundary?: {url:string; color:string; attribution:string; approx?:boolean;maxzoom?:number};
+  boundary?: {url:string; color:string; attribution:string; approx?:boolean; maxzoom?:number; labelMaxzoom?:number};
   municipalBoundary?: {url:string; attribution:string; sourceUrl:string; note?:string; legend?:LegendRow};
   originInfo?: typeof riberaInfo;
   /** Note under the listed place names; defaults to saying their own boundaries are not mapped. */
@@ -258,11 +258,14 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   },
   priorat: {
     id:"priorat", name:"프리오랏", box:[0.70,41.13,0.93,41.29],
-    // Same overview label treatment as Rioja and Ribera. The point is a name anchor, not the DOQ ring:
-    // the official outline is only a raster (shown from zoom 8). Village areas are separate and are not a substitute boundary.
-    boundary:{url:"/data/priorat-overview.geojson",color:"#c47b62",maxzoom:10,attribution:"DOQ Priorat · overview name"},
+    // MAPA CDZ_Vinos DO70 (CC BY 4.0, March 2014), the same collection as the Rioja ring.
+    // It covers Falset and El Molar whole and overlaps MAPA Montsant. The April 2026 pliego
+    // includes only parts of those two municipalities and describes a smaller area. The ring is
+    // the published 2014 polygon, not a municipal union or a trace of the limits raster.
+    // The name yields at zoom 10; the ring stays. docs/priorat-doq-boundary-2026-12-13.json
+    boundary:{url:"/data/priorat-boundary.geojson",color:"#c47b62",labelMaxzoom:10,attribution:'<a href="https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos">Boundary: Ministerio de Agricultura, Pesca y Alimentación (MAPA), CC BY 4.0, 2014 revision</a>. 2014 delimitation; the 2026 rules define a smaller area.'},
     areaLabel:"원산지 5단계", appellationLabel:"원산지 5단계",
-    areaLegend:{name:"와인 마을 구역",title:"와인 마을 구역",items:PRIORAT_VILLAGES.map((v,i)=>[PRIORAT_COLORS[i],v.name]),note:"색상은 품질 등급을 뜻하지 않습니다."},
+    areaLegend:{name:"와인 마을 구역",title:"와인 마을 구역",items:PRIORAT_VILLAGES.map((v,i)=>[PRIORAT_COLORS[i],v.name]),note:"색상은 품질 등급을 뜻하지 않습니다. 외곽은 2014년 경계입니다. Boundary: Ministerio de Agricultura, Pesca y Alimentación (MAPA), CC BY 4.0, 2014 revision. 2026년 규정은 더 좁은 생산구역을 정합니다."},
     legendLayers:["priorat-fill","priorat-outline"], overlays:["domaines"], chips:["appellations"],
     pointLegendLayers:["priorat-paratge-outline","priorat-paratge-label","priorat-classified-fill","priorat-classified-outline"],
     pointLegend:{name:"원산지 5단계",title:"원산지 5단계",items:[["#d85548","DOQ 외곽·제외 구역"],["#eee3cd","파라헤 경계"],["#cf794c","Vinya Classificada"],["#8d2946","Gran Vinya Classificada"],["#f4c75e","도형 확인 필요"]],note:"상위 등급 경계는 2022년 명부와 대조한 참고 자료입니다."},

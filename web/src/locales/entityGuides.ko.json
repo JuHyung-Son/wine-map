@@ -19,9 +19,109 @@
       {
         "title": "생산자와 밭은 다른 정보입니다",
         "text": "같은 산지 이름의 와인도 생산자와 빈티지가 다를 수 있습니다. 지도에 표시된 생산자 주소가 그 와인에 쓰인 모든 포도밭의 위치나 소유권을 뜻하지는 않습니다. WineGIS는 와인 판매·가격 비교 사이트가 아닌 독립적인 지도 안내입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 8 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 몽라셰를 샤르도네로 만드는 화이트 와인으로 소개하고, 바타르 몽라셰, 비엥브뉘 바타르 몽라셰, 슈발리에 몽라셰, 크리오 바타르 몽라셰를 같은 계열의 그랑 크뤼로 둡니다. 연결된 와인 7병은 모두 백포도주입니다. 연결된 와인 가운데 품종을 적은 병은 없습니다. 카탈로그에 없는 품종은 적지 않습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 7곳의 와인 7병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine Leflaive",
+            "kind": "producer",
+            "id": "domaine-leflaive"
+          },
+          {
+            "name": "Domaine Marc Colin",
+            "kind": "producer",
+            "id": "domaine-marc-colin"
+          },
+          {
+            "name": "Domaine Pierre Girardin",
+            "kind": "producer",
+            "id": "domaine-pierre-girardin"
+          },
+          {
+            "name": "Domaine Vincent Girardin",
+            "kind": "producer",
+            "id": "domaine-vincent-girardin"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Domaine des Comtes Lafon",
+            "kind": "producer",
+            "id": "domaine-des-comtes-lafon"
+          },
+          {
+            "name": "Domaine Leflaive · Montrachet",
+            "kind": "wine",
+            "id": "leflaive-montrachet"
+          },
+          {
+            "name": "Domaine Marc Colin · Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-marc-colin-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Pierre Girardin · Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-pierre-girardin-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Vincent Girardin · Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-vincent-girardin-montrachet-blanc"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Montrachet",
+            "kind": "wine",
+            "id": "romanee-conti-montrachet"
+          },
+          {
+            "name": "Domaine des Comtes Lafon · Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-des-comtes-lafon-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "비앙브뉘 바타르 몽라셰 (Bienvenues-Bâtard-Montrachet)",
+            "kind": "climat",
+            "id": "bienvenues-batard-montrachet"
+          },
+          {
+            "name": "바타르 몽라셰 (Bâtard-Montrachet)",
+            "kind": "climat",
+            "id": "batard-montrachet"
+          },
+          {
+            "name": "슈발리에 몽라셰 (Chevalier-Montrachet)",
+            "kind": "climat",
+            "id": "chevalier-montrachet"
+          },
+          {
+            "name": "크리오 바타르 몽라셰 (Criots-Bâtard-Montrachet)",
+            "kind": "climat",
+            "id": "criots-batard-montrachet"
+          }
+        ]
       }
     ],
-    "limitations": "INAO 참고 경계와 마을 행정 경계, 개별 밭은 서로 다릅니다. 표시된 항목을 선택해 경계의 의미와 출처를 확인하세요. 모든 필지·생산자·소유 관계가 수록된 것은 아니며 법적 경계 확인 자료가 아닙니다."
+    "limitations": "INAO 참고 경계와 마을 행정 경계, 개별 밭은 서로 다릅니다. 표시된 항목을 선택해 경계의 의미와 출처를 확인하세요. 모든 필지·생산자·소유 관계가 수록된 것은 아니며 법적 경계 확인 자료가 아닙니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
   },
   "chambertin": {
     "title": "샹베르탱 와인 지도: 위치와 아펠라시옹",
@@ -35,9 +135,129 @@
       {
         "title": "생산자와 밭은 다른 정보입니다",
         "text": "같은 산지 이름의 와인도 생산자와 빈티지가 다를 수 있습니다. 지도에 표시된 생산자 주소가 그 와인에 쓰인 모든 포도밭의 위치나 소유권을 뜻하지는 않습니다. WineGIS는 와인 판매·가격 비교 사이트가 아닌 독립적인 지도 안내입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 28.28 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 10병은 모두 적포도주입니다. 연결된 와인 가운데 1병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 10곳의 와인 10병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Albert Bichot",
+            "kind": "producer",
+            "id": "albert-bichot"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Buisson-Charles",
+            "kind": "producer",
+            "id": "domaine-buisson-charles"
+          },
+          {
+            "name": "Domaine Denis Mortet",
+            "kind": "producer",
+            "id": "domaine-denis-mortet"
+          },
+          {
+            "name": "Albert Bichot · Clos Frantin - Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "albert-bichot-clos-frantin-chambertin-rouge"
+          },
+          {
+            "name": "Benjamin Leroux · Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-chambertin-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chambertin grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-chambertin-grand-cru"
+          },
+          {
+            "name": "Domaine Buisson-Charles · Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-buisson-charles-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Denis Mortet · Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-denis-mortet-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "샹베르탱 클로 드 베즈 (Chambertin-Clos de Bèze)",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "샤펠 샹베르탱 (Chapelle-Chambertin)",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "샤름 샹베르탱 (Charmes-Chambertin)",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "그리오트 샹베르탱 (Griotte-Chambertin)",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "라트리시에르 샹베르탱 (Latricières-Chambertin)",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "마지 샹베르탱 (Mazis-Chambertin)",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "마주아예르 샹베르탱 (Mazoyères-Chambertin)",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "뤼쇼트 샹베르탱 (Ruchottes-Chambertin)",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
       }
     ],
-    "limitations": "INAO 참고 경계와 마을 행정 경계, 개별 밭은 서로 다릅니다. 표시된 항목을 선택해 경계의 의미와 출처를 확인하세요. 모든 필지·생산자·소유 관계가 수록된 것은 아니며 법적 경계 확인 자료가 아닙니다."
+    "limitations": "INAO 참고 경계와 마을 행정 경계, 개별 밭은 서로 다릅니다. 표시된 항목을 선택해 경계의 의미와 출처를 확인하세요. 모든 필지·생산자·소유 관계가 수록된 것은 아니며 법적 경계 확인 자료가 아닙니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
   },
   "clos-de-vougeot": {
     "title": "클로 드 부조 와인 지도: 위치와 아펠라시옹",
@@ -51,9 +271,83 @@
       {
         "title": "생산자와 밭은 다른 정보입니다",
         "text": "같은 산지 이름의 와인도 생산자와 빈티지가 다를 수 있습니다. 지도에 표시된 생산자 주소가 그 와인에 쓰인 모든 포도밭의 위치나 소유권을 뜻하지는 않습니다. WineGIS는 와인 판매·가격 비교 사이트가 아닌 독립적인 지도 안내입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 51.21 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 17병은 모두 적포도주입니다. 연결된 와인 가운데 1병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 16곳의 와인 17병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Château de la Tour",
+            "kind": "producer",
+            "id": "chateau-de-la-tour"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux",
+            "kind": "producer",
+            "id": "domaine-arnoux-lachaux"
+          },
+          {
+            "name": "Domaine Denis Mortet",
+            "kind": "producer",
+            "id": "domaine-denis-mortet"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Benjamin Leroux · Clos de Vougeot Grand Cru Petit Maupertuis",
+            "kind": "wine",
+            "id": "benjamin-leroux-clos-de-vougeot-petit-maupertuis-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Clos Vougeot grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-clos-vougeot-rouge"
+          },
+          {
+            "name": "Château de la Tour · Clos Vougeot Grand Cru",
+            "kind": "wine",
+            "id": "chateau-de-la-tour-clos-vougeot-rouge"
+          },
+          {
+            "name": "Château de la Tour · Clos Vougeot Grand Cru Vieilles Vignes",
+            "kind": "wine",
+            "id": "chateau-de-la-tour-clos-vougeot-vielles-vignes-rouge"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux · Clos de Vougeot grand cru",
+            "kind": "wine",
+            "id": "domaine-arnoux-lachaux-clos-de-vougeot-rouge"
+          },
+          {
+            "name": "Domaine Denis Mortet · Clos de Vougeot Grand Cru",
+            "kind": "wine",
+            "id": "domaine-denis-mortet-clos-de-vougeot-rouge"
+          }
+        ]
       }
     ],
-    "limitations": "INAO 참고 경계와 마을 행정 경계, 개별 밭은 서로 다릅니다. 표시된 항목을 선택해 경계의 의미와 출처를 확인하세요. 모든 필지·생산자·소유 관계가 수록된 것은 아니며 법적 경계 확인 자료가 아닙니다."
+    "limitations": "INAO 참고 경계와 마을 행정 경계, 개별 밭은 서로 다릅니다. 표시된 항목을 선택해 경계의 의미와 출처를 확인하세요. 모든 필지·생산자·소유 관계가 수록된 것은 아니며 법적 경계 확인 자료가 아닙니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
   },
   "corton-charlemagne": {
     "title": "코르통 샤를마뉴 와인 지도: 위치와 아펠라시옹",
@@ -67,9 +361,99 @@
       {
         "title": "생산자와 밭은 다른 정보입니다",
         "text": "같은 산지 이름의 와인도 생산자와 빈티지가 다를 수 있습니다. 지도에 표시된 생산자 주소가 그 와인에 쓰인 모든 포도밭의 위치나 소유권을 뜻하지는 않습니다. WineGIS는 와인 판매·가격 비교 사이트가 아닌 독립적인 지도 안내입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 72.05 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코르통 샤를마뉴를 화이트 그랑 크뤼로 소개합니다. 연결된 와인 23병은 모두 백포도주입니다. 연결된 와인 가운데 5병이 샤르도네를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 21곳의 와인 23병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine Pierre Girardin",
+            "kind": "producer",
+            "id": "domaine-pierre-girardin"
+          },
+          {
+            "name": "Domaine Vincent Girardin",
+            "kind": "producer",
+            "id": "domaine-vincent-girardin"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Benoît Moreau",
+            "kind": "producer",
+            "id": "domaine-benoit-moreau"
+          },
+          {
+            "name": "Domaine Bonneau du Martray",
+            "kind": "producer",
+            "id": "domaine-bonneau-du-martray"
+          },
+          {
+            "name": "Benjamin Leroux · Corton Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-corton-charlemagne-blanc"
+          },
+          {
+            "name": "Bouchard Père & Fils · Corton-Charlemagne grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-corton-charlemagne-blanc"
+          },
+          {
+            "name": "Domaine Benoît Moreau · Corton Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "domaine-benoit-moreau-corton-charlemagne-blanc"
+          },
+          {
+            "name": "Domaine Bonneau du Martray · Corton-Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "bonneau-du-martray-corton-charlemagne-grand-cru"
+          },
+          {
+            "name": "Domaine Bruno Clair · Corton-Charlemagne grand cru",
+            "kind": "wine",
+            "id": "domaine-bruno-clair-corton-charlemagne-blanc"
+          },
+          {
+            "name": "Domaine Coche-Dury · Corton-Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "domaine-coche-dury-corton-charlemagne-blanc"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "샤를마뉴 (Charlemagne)",
+            "kind": "climat",
+            "id": "charlemagne"
+          },
+          {
+            "name": "코르통 (Corton)",
+            "kind": "climat",
+            "id": "corton"
+          }
+        ]
       }
     ],
-    "limitations": "INAO 참고 경계와 마을 행정 경계, 개별 밭은 서로 다릅니다. 표시된 항목을 선택해 경계의 의미와 출처를 확인하세요. 모든 필지·생산자·소유 관계가 수록된 것은 아니며 법적 경계 확인 자료가 아닙니다."
+    "limitations": "INAO 참고 경계와 마을 행정 경계, 개별 밭은 서로 다릅니다. 표시된 항목을 선택해 경계의 의미와 출처를 확인하세요. 모든 필지·생산자·소유 관계가 수록된 것은 아니며 법적 경계 확인 자료가 아닙니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
   },
   "meursault": {
     "title": "뫼르소 와인 지도: 위치와 아펠라시옹",
@@ -471,5 +855,2864 @@
       }
     ],
     "limitations": "수록 와인은 전체 제품 목록이 아닙니다. 빈티지에 따라 명칭·산지·생산 여부가 달라질 수 있습니다. 와인별 출처와 확인 시점을 상세 패널에서 확인하세요."
+  },
+  "batard-montrachet": {
+    "title": "바타르 몽라셰 와인 지도: 위치와 아펠라시옹",
+    "description": "바타르 몽라셰(Bâtard-Montrachet) 와인 지도. Puligny-Montrachet, INAO 참고 경계 11.88 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "바타르 몽라셰(Bâtard-Montrachet)는 Puligny-Montrachet의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "바타르 몽라셰(Bâtard-Montrachet)는 코트 드 본의 그랑 크뤼입니다. 색인은 이 항목을 Puligny-Montrachet에 둡니다. 항목의 코뮌은 Chassagne-Montrachet · Puligny-Montrachet입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 11.88 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 몽라셰를 샤르도네로 만드는 화이트 와인으로 소개하고, 바타르 몽라셰, 비엥브뉘 바타르 몽라셰, 슈발리에 몽라셰, 크리오 바타르 몽라셰를 같은 계열의 그랑 크뤼로 둡니다. 연결된 와인 12병은 모두 백포도주입니다. 연결된 와인 가운데 품종을 적은 병은 없습니다. 카탈로그에 없는 품종은 적지 않습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 12곳의 와인 12병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Bachelet-Monnot",
+            "kind": "producer",
+            "id": "domaine-bachelet-monnot"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Henri Boillot",
+            "kind": "producer",
+            "id": "domaine-henri-boillot"
+          },
+          {
+            "name": "Domaine Joseph Colin",
+            "kind": "producer",
+            "id": "domaine-joseph-colin"
+          },
+          {
+            "name": "Benjamin Leroux · Batard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-batard-montrachet-blanc"
+          },
+          {
+            "name": "Bouchard Père & Fils · Bâtard-Montrachet grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Bachelet-Monnot · Batard Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-bachelet-monnot-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Faiveley · Batard-Montrachet grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Henri Boillot · Bâtard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-henri-boillot-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Joseph Colin · Batard Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-joseph-colin-batard-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "비앙브뉘 바타르 몽라셰 (Bienvenues-Bâtard-Montrachet)",
+            "kind": "climat",
+            "id": "bienvenues-batard-montrachet"
+          },
+          {
+            "name": "슈발리에 몽라셰 (Chevalier-Montrachet)",
+            "kind": "climat",
+            "id": "chevalier-montrachet"
+          },
+          {
+            "name": "크리오 바타르 몽라셰 (Criots-Bâtard-Montrachet)",
+            "kind": "climat",
+            "id": "criots-batard-montrachet"
+          },
+          {
+            "name": "몽라셰 (Montrachet)",
+            "kind": "climat",
+            "id": "montrachet"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "bienvenues-batard-montrachet": {
+    "title": "비앙브뉘 바타르 몽라셰 와인 지도: 위치와 아펠라시옹",
+    "description": "비앙브뉘 바타르 몽라셰(Bienvenues-Bâtard-Montrachet) 와인 지도. Puligny-Montrachet, INAO 참고 경계 3.7 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "비앙브뉘 바타르 몽라셰(Bienvenues-Bâtard-Montrachet)는 Puligny-Montrachet의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "비앙브뉘 바타르 몽라셰(Bienvenues-Bâtard-Montrachet)는 코트 드 본의 그랑 크뤼입니다. 색인은 이 항목을 Puligny-Montrachet에 둡니다. 항목의 코뮌은 Puligny-Montrachet입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 3.7 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 몽라셰를 샤르도네로 만드는 화이트 와인으로 소개하고, 바타르 몽라셰, 비엥브뉘 바타르 몽라셰, 슈발리에 몽라셰, 크리오 바타르 몽라셰를 같은 계열의 그랑 크뤼로 둡니다. 연결된 와인 5병은 모두 백포도주입니다. 연결된 와인 가운데 품종을 적은 병은 없습니다. 카탈로그에 없는 품종은 적지 않습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 5곳의 와인 5병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Jean-Claude Bachelet",
+            "kind": "producer",
+            "id": "domaine-jean-claude-bachelet"
+          },
+          {
+            "name": "Domaine Leflaive",
+            "kind": "producer",
+            "id": "domaine-leflaive"
+          },
+          {
+            "name": "Domaine Vincent Girardin",
+            "kind": "producer",
+            "id": "domaine-vincent-girardin"
+          },
+          {
+            "name": "Domaine Étienne Sauzet",
+            "kind": "producer",
+            "id": "domaine-etienne-sauzet"
+          },
+          {
+            "name": "Domaine Faiveley · Bienvenues-Bâtard-Montrachet grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-bienvenue-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Jean-Claude Bachelet · Bienvenues-Bâtard-Montrachet",
+            "kind": "wine",
+            "id": "domaine-jean-claude-bachelet-bienvenues-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Leflaive · Bienvenues Bâtard-Montrachet",
+            "kind": "wine",
+            "id": "leflaive-bienvenues-batard-montrachet"
+          },
+          {
+            "name": "Domaine Vincent Girardin · Bienvenues-Bâtard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-vincent-girardin-bienvenues-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Étienne Sauzet · Bienvenues-Bâtard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-etienne-sauzet-bienvenues-batard-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "바타르 몽라셰 (Bâtard-Montrachet)",
+            "kind": "climat",
+            "id": "batard-montrachet"
+          },
+          {
+            "name": "슈발리에 몽라셰 (Chevalier-Montrachet)",
+            "kind": "climat",
+            "id": "chevalier-montrachet"
+          },
+          {
+            "name": "몽라셰 (Montrachet)",
+            "kind": "climat",
+            "id": "montrachet"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "bonnes-mares": {
+    "title": "본 마르 와인 지도: 위치와 아펠라시옹",
+    "description": "본 마르(Bonnes-Mares) 와인 지도. Chambolle-Musigny, INAO 참고 경계 15.1 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "본 마르(Bonnes-Mares)는 Chambolle-Musigny의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "본 마르(Bonnes-Mares)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Chambolle-Musigny에 둡니다. 항목의 코뮌은 Chambolle-Musigny · Morey-Saint-Denis입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 15.1 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 11병은 모두 적포도주입니다. 연결된 와인 가운데 2병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 11곳의 와인 11병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Bruno Clair",
+            "kind": "producer",
+            "id": "domaine-bruno-clair"
+          },
+          {
+            "name": "Domaine Comte Georges de Vogüé",
+            "kind": "producer",
+            "id": "domaine-comte-georges-de-vogue"
+          },
+          {
+            "name": "Domaine Denis Mortet",
+            "kind": "producer",
+            "id": "domaine-denis-mortet"
+          },
+          {
+            "name": "Domaine Dujac",
+            "kind": "producer",
+            "id": "domaine-dujac"
+          },
+          {
+            "name": "Benjamin Leroux · Bonnes-Mares Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-bonnes-mares-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Bonnes-Mares grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-bonnes-mares-rouge"
+          },
+          {
+            "name": "Domaine Bruno Clair · Bonnes Mares grand cru",
+            "kind": "wine",
+            "id": "domaine-bruno-clair-bonnes-mares-rouge"
+          },
+          {
+            "name": "Domaine Comte Georges de Vogüé · Bonnes Mares grand cru",
+            "kind": "wine",
+            "id": "domaine-comte-georges-de-vogue-bonnes-mares-rouge"
+          },
+          {
+            "name": "Domaine Denis Mortet · Bonnes-Mares Grand Cru",
+            "kind": "wine",
+            "id": "domaine-denis-mortet-bonnes-mares-rouge"
+          },
+          {
+            "name": "Domaine Dujac · Bonnes Mares grand cru",
+            "kind": "wine",
+            "id": "domaine-dujac-bonnes-mares-rouge"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "클로 생 드니 (Clos Saint-Denis)",
+            "kind": "climat",
+            "id": "clos-saint-denis"
+          },
+          {
+            "name": "클로 드 타르 (Clos de Tart)",
+            "kind": "climat",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "클로 드 라 로슈 (Clos de la Roche)",
+            "kind": "climat",
+            "id": "clos-de-la-roche"
+          },
+          {
+            "name": "클로 데 랑브레 (Clos des Lambrays)",
+            "kind": "climat",
+            "id": "clos-des-lambrays"
+          },
+          {
+            "name": "뮈지니 (Musigny)",
+            "kind": "climat",
+            "id": "musigny"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "chablis-grand-cru": {
+    "title": "샤블리 그랑 크뤼 와인 지도: 위치와 아펠라시옹",
+    "description": "샤블리 그랑 크뤼(Chablis Grand Cru) 와인 지도. Chablis, INAO 참고 경계 106.8 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "샤블리 그랑 크뤼(Chablis Grand Cru)는 Chablis의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다. 이 페이지는 아펠라시옹 하나에 대한 페이지입니다. 일곱 클리마는 색인에서 나열하며 페이지를 나누지 않습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "샤블리 그랑 크뤼(Chablis Grand Cru)는 샤블리의 그랑 크뤼입니다. 색인은 이 항목을 Chablis에 둡니다. 항목의 코뮌은 Chablis입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 106.8 ha입니다. 이 수치는 상위 아펠라시옹 다각형의 면적입니다. 아래 클리마를 포함하므로 그중 한 밭의 면적이 아닙니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "샤블리 생산자 협회는 샤블리를 단일 품종 샤르도네로 설명합니다. 연결된 와인 23병은 모두 백포도주입니다. 연결된 와인 가운데 18병이 샤르도네를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 7곳의 와인 23병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "La Chablisienne",
+            "kind": "producer",
+            "id": "la-chablisienne"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin",
+            "kind": "producer",
+            "id": "domaine-jean-paul-benoit-droin"
+          },
+          {
+            "name": "Domaine Laroche",
+            "kind": "producer",
+            "id": "domaine-laroche"
+          },
+          {
+            "name": "Joseph Drouhin",
+            "kind": "producer",
+            "id": "domaine-joseph-drouhin"
+          },
+          {
+            "name": "Louis Michel & Fils",
+            "kind": "producer",
+            "id": "louis-michel-et-fils"
+          },
+          {
+            "name": "Domaine Jean-Marc Brocard",
+            "kind": "producer",
+            "id": "domaine-jean-marc-brocard"
+          },
+          {
+            "name": "Domaine Jean-Marc Brocard · Chablis Grand Cru Les Preuses",
+            "kind": "wine",
+            "id": "domaine-jean-marc-brocard-chablis-grand-cru-les-preuses"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Blanchot",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-blanchot"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Grenouille",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-grenouille"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Hommage à Louis",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-hommage-a-louis"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Valmur",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-valmur"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Vaudésir",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-vaudesir"
+          }
+        ]
+      },
+      {
+        "title": "이 아펠라시옹 안의 클리마",
+        "text": "색인에는 이 아펠라시옹을 상위로 둔 클리마 7곳이 있습니다. Blanchot · Bougros · Grenouilles · Les Clos · Preuses · Valmur · Vaudésir.",
+        "links": [
+          {
+            "name": "Blanchot",
+            "kind": "climat",
+            "id": "chablis-grand-cru-blanchot"
+          },
+          {
+            "name": "Bougros",
+            "kind": "climat",
+            "id": "chablis-grand-cru-bougros"
+          },
+          {
+            "name": "Grenouilles",
+            "kind": "climat",
+            "id": "chablis-grand-cru-grenouilles"
+          },
+          {
+            "name": "Les Clos",
+            "kind": "climat",
+            "id": "chablis-grand-cru-les-clos"
+          },
+          {
+            "name": "Preuses",
+            "kind": "climat",
+            "id": "chablis-grand-cru-preuses"
+          },
+          {
+            "name": "Valmur",
+            "kind": "climat",
+            "id": "chablis-grand-cru-valmur"
+          },
+          {
+            "name": "Vaudésir",
+            "kind": "climat",
+            "id": "chablis-grand-cru-vaudesir"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "chambertin-clos-de-beze": {
+    "title": "샹베르탱 클로 드 베즈 와인 지도: 위치와 아펠라시옹",
+    "description": "샹베르탱 클로 드 베즈(Chambertin-Clos de Bèze) 와인 지도. Gevrey-Chambertin, INAO 참고 경계 15.37 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "샹베르탱 클로 드 베즈(Chambertin-Clos de Bèze)는 Gevrey-Chambertin의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "샹베르탱 클로 드 베즈(Chambertin-Clos de Bèze)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Gevrey-Chambertin에 둡니다. 항목의 코뮌은 Gevrey-Chambertin입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 15.37 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 6병은 모두 적포도주입니다. 연결된 와인 가운데 1병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 6곳의 와인 6병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Bruno Clair",
+            "kind": "producer",
+            "id": "domaine-bruno-clair"
+          },
+          {
+            "name": "Domaine Duroché",
+            "kind": "producer",
+            "id": "domaine-duroche"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Pierre Girardin",
+            "kind": "producer",
+            "id": "domaine-pierre-girardin"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chambertin-Clos de Bèze grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chambertin-clos-de-beze-rouge"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Chambertin Clos de Bèze Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-chambertin-clos-de-beze-grand-cru"
+          },
+          {
+            "name": "Domaine Bruno Clair · Chambertin Clos de Bèze grand cru",
+            "kind": "wine",
+            "id": "domaine-bruno-clair-chambertin-clos-de-beze-rouge"
+          },
+          {
+            "name": "Domaine Duroché · Chambertin Clos de Bèze grand cru",
+            "kind": "wine",
+            "id": "domaine-duroche-chambertin-clos-de-beze-rouge"
+          },
+          {
+            "name": "Domaine Faiveley · Chambertin Clos de Bèze",
+            "kind": "wine",
+            "id": "domaine-faiveley-chambertin-clos-de-beze-rouge"
+          },
+          {
+            "name": "Domaine Pierre Girardin · Chambertin Clos de Beze Grand Cru",
+            "kind": "wine",
+            "id": "domaine-pierre-girardin-chambertin-clos-de-beze-rouge"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "샹베르탱 (Chambertin)",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "샤펠 샹베르탱 (Chapelle-Chambertin)",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "샤름 샹베르탱 (Charmes-Chambertin)",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "그리오트 샹베르탱 (Griotte-Chambertin)",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "라트리시에르 샹베르탱 (Latricières-Chambertin)",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "마지 샹베르탱 (Mazis-Chambertin)",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "마주아예르 샹베르탱 (Mazoyères-Chambertin)",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "뤼쇼트 샹베르탱 (Ruchottes-Chambertin)",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "chapelle-chambertin": {
+    "title": "샤펠 샹베르탱 와인 지도: 위치와 아펠라시옹",
+    "description": "샤펠 샹베르탱(Chapelle-Chambertin) 와인 지도. Gevrey-Chambertin, INAO 참고 경계 5.48 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "샤펠 샹베르탱(Chapelle-Chambertin)는 Gevrey-Chambertin의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "샤펠 샹베르탱(Chapelle-Chambertin)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Gevrey-Chambertin에 둡니다. 항목의 코뮌은 Gevrey-Chambertin입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 5.48 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 6병은 모두 적포도주입니다. 연결된 와인 가운데 1병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 6곳의 와인 6병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Buisson-Charles",
+            "kind": "producer",
+            "id": "domaine-buisson-charles"
+          },
+          {
+            "name": "Domaine Cécile Tremblay",
+            "kind": "producer",
+            "id": "domaine-cecile-tremblay"
+          },
+          {
+            "name": "Domaine Ponsot",
+            "kind": "producer",
+            "id": "domaine-ponsot"
+          },
+          {
+            "name": "Domaine Trapet Père et Fils",
+            "kind": "producer",
+            "id": "domaine-trapet-pere-et-fils"
+          },
+          {
+            "name": "Louis Jadot",
+            "kind": "producer",
+            "id": "louis-jadot"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chapelle-Chambertin grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chapelle-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Buisson-Charles · Chapelle-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-buisson-charles-chapelle-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Cécile Tremblay · Chapelle-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-cecile-tremblay-chapelle-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Ponsot · Chapelle-Chambertin",
+            "kind": "wine",
+            "id": "ponsot-chapelle-chambertin"
+          },
+          {
+            "name": "Domaine Trapet Père et Fils · Chapelle-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-trapet-pere-et-fils-chapelle-chambertin-grand-cru"
+          },
+          {
+            "name": "Louis Jadot · Chapelle Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "louis-jadot-chapelle-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "샹베르탱 (Chambertin)",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "샹베르탱 클로 드 베즈 (Chambertin-Clos de Bèze)",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "샤름 샹베르탱 (Charmes-Chambertin)",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "그리오트 샹베르탱 (Griotte-Chambertin)",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "라트리시에르 샹베르탱 (Latricières-Chambertin)",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "마지 샹베르탱 (Mazis-Chambertin)",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "마주아예르 샹베르탱 (Mazoyères-Chambertin)",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "뤼쇼트 샹베르탱 (Ruchottes-Chambertin)",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "charlemagne": {
+    "title": "샤를마뉴 와인 지도: 위치와 아펠라시옹",
+    "description": "샤를마뉴(Charlemagne) 와인 지도. Aloxe-Corton, INAO 참고 경계 63.23 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "샤를마뉴(Charlemagne)는 Aloxe-Corton의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "샤를마뉴(Charlemagne)는 코트 드 본의 그랑 크뤼입니다. 색인은 이 항목을 Aloxe-Corton에 둡니다. 항목의 코뮌은 Aloxe-Corton · Pernand-Vergelesses입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 63.23 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 샤를마뉴 아펠라시옹이 현재 쓰이지 않으며 그 범위가 코르통 샤를마뉴 안에 있다고 설명합니다. 연결된 와인 1병은 백포도주입니다. 연결된 와인 가운데 1병이 샤르도네를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 1곳의 와인 1병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine Bizot",
+            "kind": "producer",
+            "id": "domaine-bizot"
+          },
+          {
+            "name": "Domaine Bizot · Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "domaine-bizot-charlemagne-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "코르통 (Corton)",
+            "kind": "climat",
+            "id": "corton"
+          },
+          {
+            "name": "코르통 샤를마뉴 (Corton-Charlemagne)",
+            "kind": "climat",
+            "id": "corton-charlemagne"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "charmes-chambertin": {
+    "title": "샤름 샹베르탱 와인 지도: 위치와 아펠라시옹",
+    "description": "샤름 샹베르탱(Charmes-Chambertin) 와인 지도. Gevrey-Chambertin, INAO 참고 경계 30.99 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "샤름 샹베르탱(Charmes-Chambertin)는 Gevrey-Chambertin의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "샤름 샹베르탱(Charmes-Chambertin)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Gevrey-Chambertin에 둡니다. 항목의 코뮌은 Gevrey-Chambertin입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 30.99 ha입니다. 색인은 같은 30.99 ha를 Mazoyères-Chambertin에도 적습니다. 둘을 더할 별도의 면적이 아닙니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 11병은 모두 적포도주입니다. 연결된 와인 가운데 3병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 11곳의 와인 11병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Amiot et Fils",
+            "kind": "producer",
+            "id": "domaine-amiot-et-fils"
+          },
+          {
+            "name": "Domaine Arlaud",
+            "kind": "producer",
+            "id": "domaine-arlaud"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Claude Dugat",
+            "kind": "producer",
+            "id": "domaine-claude-dugat"
+          },
+          {
+            "name": "Domaine Denis Bachelet",
+            "kind": "producer",
+            "id": "domaine-denis-bachelet"
+          },
+          {
+            "name": "Bouchard Père & Fils · Charmes-Chambertin grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-charmes-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Amiot et Fils · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-amiot-et-fils-charmes-chambertin"
+          },
+          {
+            "name": "Domaine Arlaud · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-arlaud-charmes-chambertin"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-charmes-chambertin-grand-cru"
+          },
+          {
+            "name": "Domaine Claude Dugat · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-claude-dugat-charmes-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Denis Bachelet · Charmes-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-denis-bachelet-charmes-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "샹베르탱 (Chambertin)",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "샹베르탱 클로 드 베즈 (Chambertin-Clos de Bèze)",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "샤펠 샹베르탱 (Chapelle-Chambertin)",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "그리오트 샹베르탱 (Griotte-Chambertin)",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "라트리시에르 샹베르탱 (Latricières-Chambertin)",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "마지 샹베르탱 (Mazis-Chambertin)",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "마주아예르 샹베르탱 (Mazoyères-Chambertin)",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "뤼쇼트 샹베르탱 (Ruchottes-Chambertin)",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "chevalier-montrachet": {
+    "title": "슈발리에 몽라셰 와인 지도: 위치와 아펠라시옹",
+    "description": "슈발리에 몽라셰(Chevalier-Montrachet) 와인 지도. Puligny-Montrachet, INAO 참고 경계 7.61 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "슈발리에 몽라셰(Chevalier-Montrachet)는 Puligny-Montrachet의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "슈발리에 몽라셰(Chevalier-Montrachet)는 코트 드 본의 그랑 크뤼입니다. 색인은 이 항목을 Puligny-Montrachet에 둡니다. 항목의 코뮌은 Puligny-Montrachet입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 7.61 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 몽라셰를 샤르도네로 만드는 화이트 와인으로 소개하고, 바타르 몽라셰, 비엥브뉘 바타르 몽라셰, 슈발리에 몽라셰, 크리오 바타르 몽라셰를 같은 계열의 그랑 크뤼로 둡니다. 연결된 와인 8병은 모두 백포도주입니다. 연결된 와인 가운데 1병이 샤르도네를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 7곳의 와인 8병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Leflaive",
+            "kind": "producer",
+            "id": "domaine-leflaive"
+          },
+          {
+            "name": "Domaine Pierre Girardin",
+            "kind": "producer",
+            "id": "domaine-pierre-girardin"
+          },
+          {
+            "name": "Domaine Vincent Dancer",
+            "kind": "producer",
+            "id": "domaine-vincent-dancer"
+          },
+          {
+            "name": "Domaine d'Auvenay",
+            "kind": "producer",
+            "id": "domaine-d-auvenay"
+          },
+          {
+            "name": "Domaine de Montille",
+            "kind": "producer",
+            "id": "domaine-de-montille"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chevalier-Montrachet grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chevalier-montrachet-blanc"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chevalier-Montrachet la Cabotte grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chevalier-montrachet-la-cabotte-blanc"
+          },
+          {
+            "name": "Domaine Leflaive · Chevalier-Montrachet",
+            "kind": "wine",
+            "id": "leflaive-chevalier-montrachet"
+          },
+          {
+            "name": "Domaine Pierre Girardin · Chevalier-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-pierre-girardin-chevalier-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Vincent Dancer · Chevalier-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-vincent-dancer-chevalier-montrachet-blanc"
+          },
+          {
+            "name": "Domaine d'Auvenay · Chevalier-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-d-auvenay-chevalier-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "비앙브뉘 바타르 몽라셰 (Bienvenues-Bâtard-Montrachet)",
+            "kind": "climat",
+            "id": "bienvenues-batard-montrachet"
+          },
+          {
+            "name": "바타르 몽라셰 (Bâtard-Montrachet)",
+            "kind": "climat",
+            "id": "batard-montrachet"
+          },
+          {
+            "name": "몽라셰 (Montrachet)",
+            "kind": "climat",
+            "id": "montrachet"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "clos-de-la-roche": {
+    "title": "클로 드 라 로슈 와인 지도: 위치와 아펠라시옹",
+    "description": "클로 드 라 로슈(Clos de la Roche) 와인 지도. Morey-Saint-Denis, INAO 참고 경계 16.93 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "클로 드 라 로슈(Clos de la Roche)는 Morey-Saint-Denis의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "클로 드 라 로슈(Clos de la Roche)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Morey-Saint-Denis에 둡니다. 항목의 코뮌은 Morey-Saint-Denis입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 16.93 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 10병은 모두 적포도주입니다. 연결된 와인 가운데 3병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 9곳의 와인 10병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine Hubert Lignier",
+            "kind": "producer",
+            "id": "domaine-hubert-lignier"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Domaine Amiot et Fils",
+            "kind": "producer",
+            "id": "domaine-amiot-et-fils"
+          },
+          {
+            "name": "Domaine Arlaud",
+            "kind": "producer",
+            "id": "domaine-arlaud"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Dujac",
+            "kind": "producer",
+            "id": "domaine-dujac"
+          },
+          {
+            "name": "Benjamin Leroux · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-clos-de-la-roche-rouge"
+          },
+          {
+            "name": "Domaine Amiot et Fils · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "domaine-amiot-et-fils-clos-de-la-roche"
+          },
+          {
+            "name": "Domaine Arlaud · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "domaine-arlaud-clos-de-la-roche"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-clos-de-la-roche-grand-cru"
+          },
+          {
+            "name": "Domaine Dujac · Clos de la Roche grand cru",
+            "kind": "wine",
+            "id": "domaine-dujac-clos-de-la-roche-rouge"
+          },
+          {
+            "name": "Domaine Hubert Lignier · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "domaine-hubert-lignier-clos-de-la-roche-rouge"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "본 마르 (Bonnes-Mares)",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          },
+          {
+            "name": "클로 생 드니 (Clos Saint-Denis)",
+            "kind": "climat",
+            "id": "clos-saint-denis"
+          },
+          {
+            "name": "클로 드 타르 (Clos de Tart)",
+            "kind": "climat",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "클로 데 랑브레 (Clos des Lambrays)",
+            "kind": "climat",
+            "id": "clos-des-lambrays"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "clos-de-tart": {
+    "title": "클로 드 타르 와인 지도: 위치와 아펠라시옹",
+    "description": "클로 드 타르(Clos de Tart) 와인 지도. Morey-Saint-Denis, INAO 참고 경계 7.51 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "클로 드 타르(Clos de Tart)는 Morey-Saint-Denis의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "클로 드 타르(Clos de Tart)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Morey-Saint-Denis에 둡니다. 항목의 코뮌은 Morey-Saint-Denis입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 7.51 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 1병은 적포도주입니다. 연결된 와인 가운데 품종을 적은 병은 없습니다. 카탈로그에 없는 품종은 적지 않습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 1곳의 와인 1병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Clos de Tart",
+            "kind": "producer",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "Clos de Tart · Clos de Tart Grand Cru Monopole",
+            "kind": "wine",
+            "id": "clos-de-tart-clos-de-tart-grand-cru-monopole"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "본 마르 (Bonnes-Mares)",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          },
+          {
+            "name": "클로 생 드니 (Clos Saint-Denis)",
+            "kind": "climat",
+            "id": "clos-saint-denis"
+          },
+          {
+            "name": "클로 드 라 로슈 (Clos de la Roche)",
+            "kind": "climat",
+            "id": "clos-de-la-roche"
+          },
+          {
+            "name": "클로 데 랑브레 (Clos des Lambrays)",
+            "kind": "climat",
+            "id": "clos-des-lambrays"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "clos-des-lambrays": {
+    "title": "클로 데 랑브레 와인 지도: 위치와 아펠라시옹",
+    "description": "클로 데 랑브레(Clos des Lambrays) 와인 지도. Morey-Saint-Denis, INAO 참고 경계 8.81 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "클로 데 랑브레(Clos des Lambrays)는 Morey-Saint-Denis의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "클로 데 랑브레(Clos des Lambrays)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Morey-Saint-Denis에 둡니다. 항목의 코뮌은 Morey-Saint-Denis입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 8.81 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 1병은 적포도주입니다. 연결된 와인 가운데 품종을 적은 병은 없습니다. 카탈로그에 없는 품종은 적지 않습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 1곳의 와인 1병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine des Lambrays",
+            "kind": "producer",
+            "id": "domaine-des-lambrays"
+          },
+          {
+            "name": "Domaine des Lambrays · Clos des Lambrays Grand Cru",
+            "kind": "wine",
+            "id": "domaine-des-lambrays-clos-des-lambrays-rouge"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "본 마르 (Bonnes-Mares)",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          },
+          {
+            "name": "클로 생 드니 (Clos Saint-Denis)",
+            "kind": "climat",
+            "id": "clos-saint-denis"
+          },
+          {
+            "name": "클로 드 타르 (Clos de Tart)",
+            "kind": "climat",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "클로 드 라 로슈 (Clos de la Roche)",
+            "kind": "climat",
+            "id": "clos-de-la-roche"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "clos-saint-denis": {
+    "title": "클로 생 드니 와인 지도: 위치와 아펠라시옹",
+    "description": "클로 생 드니(Clos Saint-Denis) 와인 지도. Morey-Saint-Denis, INAO 참고 경계 6.63 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "클로 생 드니(Clos Saint-Denis)는 Morey-Saint-Denis의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "클로 생 드니(Clos Saint-Denis)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Morey-Saint-Denis에 둡니다. 항목의 코뮌은 Morey-Saint-Denis입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 6.63 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 3병은 모두 적포도주입니다. 연결된 와인 가운데 1병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 3곳의 와인 3병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Domaine Arlaud",
+            "kind": "producer",
+            "id": "domaine-arlaud"
+          },
+          {
+            "name": "Domaine Dujac",
+            "kind": "producer",
+            "id": "domaine-dujac"
+          },
+          {
+            "name": "Benjamin Leroux · Clos Saint-Denis Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-clos-saint-denis-rouge"
+          },
+          {
+            "name": "Domaine Arlaud · Clos Saint-Denis Grand Cru",
+            "kind": "wine",
+            "id": "domaine-arlaud-clos-saint-denis"
+          },
+          {
+            "name": "Domaine Dujac · Clos Saint Denis grand cru",
+            "kind": "wine",
+            "id": "domaine-dujac-clos-saint-denis-rouge"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "본 마르 (Bonnes-Mares)",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          },
+          {
+            "name": "클로 드 타르 (Clos de Tart)",
+            "kind": "climat",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "클로 드 라 로슈 (Clos de la Roche)",
+            "kind": "climat",
+            "id": "clos-de-la-roche"
+          },
+          {
+            "name": "클로 데 랑브레 (Clos des Lambrays)",
+            "kind": "climat",
+            "id": "clos-des-lambrays"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "corton": {
+    "title": "코르통 와인 지도: 위치와 아펠라시옹",
+    "description": "코르통(Corton) 와인 지도. Aloxe-Corton, INAO 참고 경계 160.85 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "코르통(Corton)는 Aloxe-Corton의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "코르통(Corton)는 코트 드 본의 그랑 크뤼입니다. 색인은 이 항목을 Aloxe-Corton에 둡니다. 항목의 코뮌은 Aloxe-Corton · Ladoix-Serrigny · Pernand-Vergelesses입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 160.85 ha입니다. 이 수치는 상위 아펠라시옹 다각형의 면적입니다. 아래 클리마를 포함하므로 그중 한 밭의 면적이 아닙니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "연결된 와인 32병 가운데 적포도주 31병, 백포도주 1병입니다. 연결된 와인 가운데 15병이 피노 누아를, 1병이 샤르도네를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 25곳의 와인 32병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine Méo-Camuzet",
+            "kind": "producer",
+            "id": "domaine-meo-camuzet"
+          },
+          {
+            "name": "Capitain-Gagnerot",
+            "kind": "producer",
+            "id": "capitain-gagnerot"
+          },
+          {
+            "name": "Domaine Buisson-Charles",
+            "kind": "producer",
+            "id": "domaine-buisson-charles"
+          },
+          {
+            "name": "Domaine Comte Senard",
+            "kind": "producer",
+            "id": "domaine-comte-senard"
+          },
+          {
+            "name": "Domaine des Croix",
+            "kind": "producer",
+            "id": "domaine-des-croix"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Benjamin Leroux · Corton Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-corton-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Le Corton grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-le-corton-rouge"
+          },
+          {
+            "name": "Capitain-Gagnerot · Corton Grand Cru Les Grandes Lolières",
+            "kind": "wine",
+            "id": "capitain-gagnerot-corton-les-grandes-lolieres"
+          },
+          {
+            "name": "Capitain-Gagnerot · Corton Grand Cru Les Maréchaudes",
+            "kind": "wine",
+            "id": "capitain-gagnerot-corton-les-marechaudes"
+          },
+          {
+            "name": "Domaine Bonneau du Martray · Corton Grand Cru",
+            "kind": "wine",
+            "id": "bonneau-du-martray-corton-grand-cru"
+          },
+          {
+            "name": "Domaine Buisson-Charles · Corton Grand Cru",
+            "kind": "wine",
+            "id": "domaine-buisson-charles-corton-rouge"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "샤를마뉴 (Charlemagne)",
+            "kind": "climat",
+            "id": "charlemagne"
+          },
+          {
+            "name": "코르통 샤를마뉴 (Corton-Charlemagne)",
+            "kind": "climat",
+            "id": "corton-charlemagne"
+          }
+        ]
+      },
+      {
+        "title": "이 아펠라시옹 안의 클리마",
+        "text": "색인에는 이 아펠라시옹을 상위로 둔 클리마 24곳이 있습니다. 링크는 이름순 앞 8곳입니다.",
+        "links": [
+          {
+            "name": "Corton Basses Mourottes",
+            "kind": "climat",
+            "id": "corton-basses-mourottes"
+          },
+          {
+            "name": "Corton Clos des Meix",
+            "kind": "climat",
+            "id": "corton-clos-des-meix"
+          },
+          {
+            "name": "Corton Hautes Mourottes",
+            "kind": "climat",
+            "id": "corton-hautes-mourottes"
+          },
+          {
+            "name": "Corton La Toppe au Vert",
+            "kind": "climat",
+            "id": "corton-la-toppe-au-vert"
+          },
+          {
+            "name": "Corton La Vigne au Saint",
+            "kind": "climat",
+            "id": "corton-la-vigne-au-saint"
+          },
+          {
+            "name": "Corton Le Clos du Roi",
+            "kind": "climat",
+            "id": "corton-le-clos-du-roi"
+          },
+          {
+            "name": "Corton Le Corton",
+            "kind": "climat",
+            "id": "corton-le-corton"
+          },
+          {
+            "name": "Corton Le Meix Lallemand",
+            "kind": "climat",
+            "id": "corton-le-meix-lallemand"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "criots-batard-montrachet": {
+    "title": "크리오 바타르 몽라셰 와인 지도: 위치와 아펠라시옹",
+    "description": "크리오 바타르 몽라셰(Criots-Bâtard-Montrachet) 와인 지도. Chassagne-Montrachet, INAO 참고 경계 1.57 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "크리오 바타르 몽라셰(Criots-Bâtard-Montrachet)는 Chassagne-Montrachet의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "크리오 바타르 몽라셰(Criots-Bâtard-Montrachet)는 코트 드 본의 그랑 크뤼입니다. 색인은 이 항목을 Chassagne-Montrachet에 둡니다. 항목의 코뮌은 Chassagne-Montrachet입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 1.57 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 몽라셰를 샤르도네로 만드는 화이트 와인으로 소개하고, 바타르 몽라셰, 비엥브뉘 바타르 몽라셰, 슈발리에 몽라셰, 크리오 바타르 몽라셰를 같은 계열의 그랑 크뤼로 둡니다. 연결된 와인 2병은 모두 백포도주입니다. 연결된 와인 가운데 품종을 적은 병은 없습니다. 카탈로그에 없는 품종은 적지 않습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 2곳의 와인 2병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine Hubert Lamy",
+            "kind": "producer",
+            "id": "domaine-hubert-lamy"
+          },
+          {
+            "name": "Domaine d'Auvenay",
+            "kind": "producer",
+            "id": "domaine-d-auvenay"
+          },
+          {
+            "name": "Domaine Hubert Lamy · Criots-Batard-Montrachet grand cru",
+            "kind": "wine",
+            "id": "domaine-hubert-lamy-criots-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine d'Auvenay · Criots-Bâtard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-d-auvenay-criots-batard-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "바타르 몽라셰 (Bâtard-Montrachet)",
+            "kind": "climat",
+            "id": "batard-montrachet"
+          },
+          {
+            "name": "몽라셰 (Montrachet)",
+            "kind": "climat",
+            "id": "montrachet"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "echezeaux": {
+    "title": "에셰조 와인 지도: 위치와 아펠라시옹",
+    "description": "에셰조(Echezeaux) 와인 지도. Vosne-Romanée, INAO 참고 경계 38.89 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "에셰조(Echezeaux)는 Vosne-Romanée의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "에셰조(Echezeaux)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Vosne-Romanée에 둡니다. 항목의 코뮌은 Flagey-Echezeaux입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 38.89 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 18병은 모두 적포도주입니다. 연결된 와인 가운데 1병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 18곳의 와인 18병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Albert Bichot",
+            "kind": "producer",
+            "id": "albert-bichot"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux",
+            "kind": "producer",
+            "id": "domaine-arnoux-lachaux"
+          },
+          {
+            "name": "Domaine Berthaut-Gerbet",
+            "kind": "producer",
+            "id": "domaine-berthaut-gerbet"
+          },
+          {
+            "name": "Domaine Cécile Tremblay",
+            "kind": "producer",
+            "id": "domaine-cecile-tremblay"
+          },
+          {
+            "name": "Albert Bichot · Clos Frantin - Echezeaux Grand Cru",
+            "kind": "wine",
+            "id": "albert-bichot-clos-frantin-echezeaux-rouge"
+          },
+          {
+            "name": "Benjamin Leroux · Echezeaux Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-echezeaux-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Echezeaux grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-echezeaux-rouge"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux · Echézeaux grand cru",
+            "kind": "wine",
+            "id": "domaine-arnoux-lachaux-echezeaux-rouge"
+          },
+          {
+            "name": "Domaine Berthaut-Gerbet · Echézeaux grand cru",
+            "kind": "wine",
+            "id": "domaine-berthaut-gerbet-echezeaux-rouge"
+          },
+          {
+            "name": "Domaine Cécile Tremblay · Echézeaux Du-Dessus grand cru",
+            "kind": "wine",
+            "id": "domaine-cecile-tremblay-echezeaux-du-dessus-rouge"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "그랑 에셰조 (Grands-Echezeaux)",
+            "kind": "climat",
+            "id": "grands-echezeaux"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "grands-echezeaux": {
+    "title": "그랑 에셰조 와인 지도: 위치와 아펠라시옹",
+    "description": "그랑 에셰조(Grands-Echezeaux) 와인 지도. Vosne-Romanée, INAO 참고 경계 9.09 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "그랑 에셰조(Grands-Echezeaux)는 Vosne-Romanée의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "그랑 에셰조(Grands-Echezeaux)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Vosne-Romanée에 둡니다. 항목의 코뮌은 Flagey-Echezeaux입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 9.09 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 3병은 모두 적포도주입니다. 연결된 와인 가운데 1병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 3곳의 와인 3병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Joseph Drouhin",
+            "kind": "producer",
+            "id": "domaine-joseph-drouhin"
+          },
+          {
+            "name": "Louis Jadot",
+            "kind": "producer",
+            "id": "louis-jadot"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Grands Échézeaux",
+            "kind": "wine",
+            "id": "romanee-conti-grands-echezeaux"
+          },
+          {
+            "name": "Joseph Drouhin · Grands-Echezeaux Grand Cru",
+            "kind": "wine",
+            "id": "joseph-drouhin-grands-echezeaux-grand-cru"
+          },
+          {
+            "name": "Louis Jadot · Grands Echezeaux Grand Cru",
+            "kind": "wine",
+            "id": "louis-jadot-grands-echezeaux-rouge"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "에셰조 (Echezeaux)",
+            "kind": "climat",
+            "id": "echezeaux"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "griotte-chambertin": {
+    "title": "그리오트 샹베르탱 와인 지도: 위치와 아펠라시옹",
+    "description": "그리오트 샹베르탱(Griotte-Chambertin) 와인 지도. Gevrey-Chambertin, INAO 참고 경계 2.72 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "그리오트 샹베르탱(Griotte-Chambertin)는 Gevrey-Chambertin의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "그리오트 샹베르탱(Griotte-Chambertin)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Gevrey-Chambertin에 둡니다. 항목의 코뮌은 Gevrey-Chambertin입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 2.72 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 4병은 모두 적포도주입니다. 연결된 와인 가운데 1병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 4곳의 와인 4병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine Claude Dugat",
+            "kind": "producer",
+            "id": "domaine-claude-dugat"
+          },
+          {
+            "name": "Domaine Duroché",
+            "kind": "producer",
+            "id": "domaine-duroche"
+          },
+          {
+            "name": "Domaine Fourrier",
+            "kind": "producer",
+            "id": "domaine-fourrier"
+          },
+          {
+            "name": "Joseph Drouhin",
+            "kind": "producer",
+            "id": "domaine-joseph-drouhin"
+          },
+          {
+            "name": "Domaine Claude Dugat · Griotte-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-claude-dugat-griotte-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Duroché · Griotte-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-duroche-griotte-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Fourrier · Griotte-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-fourrier-griotte-chambertin-rouge"
+          },
+          {
+            "name": "Joseph Drouhin · Griotte-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "joseph-drouhin-griotte-chambertin-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "샹베르탱 (Chambertin)",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "샹베르탱 클로 드 베즈 (Chambertin-Clos de Bèze)",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "샤펠 샹베르탱 (Chapelle-Chambertin)",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "샤름 샹베르탱 (Charmes-Chambertin)",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "라트리시에르 샹베르탱 (Latricières-Chambertin)",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "마지 샹베르탱 (Mazis-Chambertin)",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "마주아예르 샹베르탱 (Mazoyères-Chambertin)",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "뤼쇼트 샹베르탱 (Ruchottes-Chambertin)",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "la-grande-rue": {
+    "title": "라 그랑드 뤼 와인 지도: 위치와 아펠라시옹",
+    "description": "라 그랑드 뤼(La Grande Rue) 와인 지도. Vosne-Romanée, INAO 참고 경계 1.65 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "라 그랑드 뤼(La Grande Rue)는 Vosne-Romanée의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "라 그랑드 뤼(La Grande Rue)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Vosne-Romanée에 둡니다. 항목의 코뮌은 Vosne-Romanee입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 1.65 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 1병은 적포도주입니다. 연결된 와인 가운데 1병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 1곳의 와인 1병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine Nicole Lamarche",
+            "kind": "producer",
+            "id": "domaine-nicole-lamarche"
+          },
+          {
+            "name": "Domaine Nicole Lamarche · La Grande Rue Grand Cru",
+            "kind": "wine",
+            "id": "domaine-nicole-lamarche-la-grande-rue"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "라 로마네 (La Romanée)",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "라 타슈 (La Tâche)",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "리슈부르 (Richebourg)",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "로마네 콩티 (Romanée-Conti)",
+            "kind": "climat",
+            "id": "romanee-conti"
+          },
+          {
+            "name": "로마네 생 비방 (Romanée-Saint-Vivant)",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "la-romanee": {
+    "title": "라 로마네 와인 지도: 위치와 아펠라시옹",
+    "description": "라 로마네(La Romanée) 와인 지도. Vosne-Romanée, INAO 참고 경계 0.84 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "라 로마네(La Romanée)는 Vosne-Romanée의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "라 로마네(La Romanée)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Vosne-Romanée에 둡니다. 항목의 코뮌은 Vosne-Romanee입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 0.84 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 1병은 적포도주입니다. 연결된 와인 가운데 품종을 적은 병은 없습니다. 카탈로그에 없는 품종은 적지 않습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 1곳의 와인 1병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine du Comte Liger-Belair",
+            "kind": "producer",
+            "id": "domaine-du-comte-liger-belair"
+          },
+          {
+            "name": "Domaine du Comte Liger-Belair · La Romanée Grand Cru, Monopole",
+            "kind": "wine",
+            "id": "comte-liger-belair-la-romanee-grand-cru-monopole"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "라 그랑드 뤼 (La Grande Rue)",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "라 타슈 (La Tâche)",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "리슈부르 (Richebourg)",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "로마네 콩티 (Romanée-Conti)",
+            "kind": "climat",
+            "id": "romanee-conti"
+          },
+          {
+            "name": "로마네 생 비방 (Romanée-Saint-Vivant)",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "la-tache": {
+    "title": "라 타슈 와인 지도: 위치와 아펠라시옹",
+    "description": "라 타슈(La Tâche) 와인 지도. Vosne-Romanée, INAO 참고 경계 6.06 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "라 타슈(La Tâche)는 Vosne-Romanée의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "라 타슈(La Tâche)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Vosne-Romanée에 둡니다. 항목의 코뮌은 Vosne-Romanee입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 6.06 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 1병은 적포도주입니다. 연결된 와인 가운데 품종을 적은 병은 없습니다. 카탈로그에 없는 품종은 적지 않습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 1곳의 와인 1병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · La Tâche",
+            "kind": "wine",
+            "id": "romanee-conti-la-tache"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "라 그랑드 뤼 (La Grande Rue)",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "라 로마네 (La Romanée)",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "리슈부르 (Richebourg)",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "로마네 콩티 (Romanée-Conti)",
+            "kind": "climat",
+            "id": "romanee-conti"
+          },
+          {
+            "name": "로마네 생 비방 (Romanée-Saint-Vivant)",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "latricieres-chambertin": {
+    "title": "라트리시에르 샹베르탱 와인 지도: 위치와 아펠라시옹",
+    "description": "라트리시에르 샹베르탱(Latricières-Chambertin) 와인 지도. Gevrey-Chambertin, INAO 참고 경계 7.37 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "라트리시에르 샹베르탱(Latricières-Chambertin)는 Gevrey-Chambertin의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "라트리시에르 샹베르탱(Latricières-Chambertin)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Gevrey-Chambertin에 둡니다. 항목의 코뮌은 Gevrey-Chambertin입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 7.37 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 5병은 모두 적포도주입니다. 연결된 와인 가운데 품종을 적은 병은 없습니다. 카탈로그에 없는 품종은 적지 않습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 5곳의 와인 5병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine Arnoux-Lachaux",
+            "kind": "producer",
+            "id": "domaine-arnoux-lachaux"
+          },
+          {
+            "name": "Domaine Duroché",
+            "kind": "producer",
+            "id": "domaine-duroche"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Leroy",
+            "kind": "producer",
+            "id": "domaine-leroy"
+          },
+          {
+            "name": "Domaine Trapet Père et Fils",
+            "kind": "producer",
+            "id": "domaine-trapet-pere-et-fils"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux · Latricières-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-arnoux-lachaux-latricieres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Duroché · Latricières-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-duroche-latricieres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Faiveley · Latricieres-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-latricieres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Leroy · Latricières-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-leroy-latricieres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Trapet Père et Fils · Latricières-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-trapet-pere-et-fils-latricieres-chambertin-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "샹베르탱 (Chambertin)",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "샹베르탱 클로 드 베즈 (Chambertin-Clos de Bèze)",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "샤펠 샹베르탱 (Chapelle-Chambertin)",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "샤름 샹베르탱 (Charmes-Chambertin)",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "그리오트 샹베르탱 (Griotte-Chambertin)",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "마지 샹베르탱 (Mazis-Chambertin)",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "마주아예르 샹베르탱 (Mazoyères-Chambertin)",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "뤼쇼트 샹베르탱 (Ruchottes-Chambertin)",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "mazis-chambertin": {
+    "title": "마지 샹베르탱 와인 지도: 위치와 아펠라시옹",
+    "description": "마지 샹베르탱(Mazis-Chambertin) 와인 지도. Gevrey-Chambertin, INAO 참고 경계 9.13 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "마지 샹베르탱(Mazis-Chambertin)는 Gevrey-Chambertin의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "마지 샹베르탱(Mazis-Chambertin)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Gevrey-Chambertin에 둡니다. 항목의 코뮌은 Gevrey-Chambertin입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 9.13 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 5병은 모두 적포도주입니다. 연결된 와인 가운데 1병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 5곳의 와인 5병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Dugat-Py",
+            "kind": "producer",
+            "id": "domaine-dugat-py"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine d'Auvenay",
+            "kind": "producer",
+            "id": "domaine-d-auvenay"
+          },
+          {
+            "name": "Bouchard Père & Fils · Mazis-Chambertin grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-mazis-chambertint-rouge"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Mazy-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-mazy-chambertin-grand-cru"
+          },
+          {
+            "name": "Domaine Dugat-Py · Mazis-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-dugat-py-mazis-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Faiveley · Mazis-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-mazis-chambertin-rouge"
+          },
+          {
+            "name": "Domaine d'Auvenay · Mazis-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-d-auvenay-mazis-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "샹베르탱 (Chambertin)",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "샹베르탱 클로 드 베즈 (Chambertin-Clos de Bèze)",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "샤펠 샹베르탱 (Chapelle-Chambertin)",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "샤름 샹베르탱 (Charmes-Chambertin)",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "그리오트 샹베르탱 (Griotte-Chambertin)",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "라트리시에르 샹베르탱 (Latricières-Chambertin)",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "마주아예르 샹베르탱 (Mazoyères-Chambertin)",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "뤼쇼트 샹베르탱 (Ruchottes-Chambertin)",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "mazoyeres-chambertin": {
+    "title": "마주아예르 샹베르탱 와인 지도: 위치와 아펠라시옹",
+    "description": "마주아예르 샹베르탱(Mazoyères-Chambertin) 와인 지도. Gevrey-Chambertin, INAO 참고 경계 30.99 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "마주아예르 샹베르탱(Mazoyères-Chambertin)는 Gevrey-Chambertin의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "마주아예르 샹베르탱(Mazoyères-Chambertin)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Gevrey-Chambertin에 둡니다. 항목의 코뮌은 Gevrey-Chambertin입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 30.99 ha입니다. 색인은 같은 30.99 ha를 Charmes-Chambertin에도 적습니다. 둘을 더할 별도의 면적이 아닙니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 4병은 모두 적포도주입니다. 연결된 와인 가운데 1병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 4곳의 와인 4병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Dugat-Py",
+            "kind": "producer",
+            "id": "domaine-dugat-py"
+          },
+          {
+            "name": "Domaine Hubert Lignier",
+            "kind": "producer",
+            "id": "domaine-hubert-lignier"
+          },
+          {
+            "name": "Benjamin Leroux · Mazoyères-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-mazoyeres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-charmes-chambertin-grand-cru"
+          },
+          {
+            "name": "Domaine Dugat-Py · Mazoyères-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-dugat-py-mazoyeres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Hubert Lignier · Mazoyères-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-hubert-lignier-mazoyeres-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "샹베르탱 (Chambertin)",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "샹베르탱 클로 드 베즈 (Chambertin-Clos de Bèze)",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "샤펠 샹베르탱 (Chapelle-Chambertin)",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "샤름 샹베르탱 (Charmes-Chambertin)",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "그리오트 샹베르탱 (Griotte-Chambertin)",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "라트리시에르 샹베르탱 (Latricières-Chambertin)",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "마지 샹베르탱 (Mazis-Chambertin)",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "뤼쇼트 샹베르탱 (Ruchottes-Chambertin)",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "musigny": {
+    "title": "뮈지니 와인 지도: 위치와 아펠라시옹",
+    "description": "뮈지니(Musigny) 와인 지도. Chambolle-Musigny, INAO 참고 경계 10.9 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "뮈지니(Musigny)는 Chambolle-Musigny의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "뮈지니(Musigny)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Chambolle-Musigny에 둡니다. 항목의 코뮌은 Chambolle-Musigny입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 10.9 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 7병은 모두 적포도주입니다. 연결된 와인 가운데 2병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 7곳의 와인 7병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine Comte Georges de Vogüé",
+            "kind": "producer",
+            "id": "domaine-comte-georges-de-vogue"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Georges Roumier",
+            "kind": "producer",
+            "id": "domaine-georges-roumier"
+          },
+          {
+            "name": "Domaine Jacques-Frédéric Mugnier",
+            "kind": "producer",
+            "id": "domaine-jacques-frederic-mugnier"
+          },
+          {
+            "name": "Domaine Leroy",
+            "kind": "producer",
+            "id": "domaine-leroy"
+          },
+          {
+            "name": "Joseph Drouhin",
+            "kind": "producer",
+            "id": "domaine-joseph-drouhin"
+          },
+          {
+            "name": "Domaine Comte Georges de Vogüé · Musigny Vieilles Vignes grand cru",
+            "kind": "wine",
+            "id": "domaine-comte-georges-de-vogue-musigny-vieilles-vignes-rouge"
+          },
+          {
+            "name": "Domaine Faiveley · Musigny grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-musigny-rouge"
+          },
+          {
+            "name": "Domaine Georges Roumier · Musigny Grand Cru",
+            "kind": "wine",
+            "id": "georges-roumier-musigny-grand-cru"
+          },
+          {
+            "name": "Domaine Jacques-Frédéric Mugnier · Musigny grand cru",
+            "kind": "wine",
+            "id": "domaine-jacques-frederic-mugnier-musigny-rouge"
+          },
+          {
+            "name": "Domaine Leroy · Musigny Grand Cru",
+            "kind": "wine",
+            "id": "domaine-leroy-musigny-rouge"
+          },
+          {
+            "name": "Joseph Drouhin · Musigny Grand Cru",
+            "kind": "wine",
+            "id": "joseph-drouhin-musigny-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "본 마르 (Bonnes-Mares)",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "richebourg": {
+    "title": "리슈부르 와인 지도: 위치와 아펠라시옹",
+    "description": "리슈부르(Richebourg) 와인 지도. Vosne-Romanée, INAO 참고 경계 8.05 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "리슈부르(Richebourg)는 Vosne-Romanée의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "리슈부르(Richebourg)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Vosne-Romanée에 둡니다. 항목의 코뮌은 Vosne-Romanee입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 8.05 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 5병은 모두 적포도주입니다. 연결된 와인 가운데 품종을 적은 병은 없습니다. 카탈로그에 없는 품종은 적지 않습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 5곳의 와인 5병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Albert Bichot",
+            "kind": "producer",
+            "id": "albert-bichot"
+          },
+          {
+            "name": "Domaine Hudelot-Noëllat",
+            "kind": "producer",
+            "id": "domaine-hudelot-noellat"
+          },
+          {
+            "name": "Domaine Leroy",
+            "kind": "producer",
+            "id": "domaine-leroy"
+          },
+          {
+            "name": "Domaine Méo-Camuzet",
+            "kind": "producer",
+            "id": "domaine-meo-camuzet"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Albert Bichot · Clos Frantin - Richebourg Grand Cru",
+            "kind": "wine",
+            "id": "albert-bichot-clos-frantin-richebourg-rouge"
+          },
+          {
+            "name": "Domaine Hudelot-Noëllat · Richebourg Grand Cru",
+            "kind": "wine",
+            "id": "domaine-hudelot-noellat-richebourg-rouge"
+          },
+          {
+            "name": "Domaine Leroy · Richebourg Grand Cru",
+            "kind": "wine",
+            "id": "domaine-leroy-richebourg-rouge"
+          },
+          {
+            "name": "Domaine Méo-Camuzet · Richebourg",
+            "kind": "wine",
+            "id": "meo-camuzet-richebourg"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Richebourg",
+            "kind": "wine",
+            "id": "romanee-conti-richebourg"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "라 그랑드 뤼 (La Grande Rue)",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "라 로마네 (La Romanée)",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "라 타슈 (La Tâche)",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "로마네 콩티 (Romanée-Conti)",
+            "kind": "climat",
+            "id": "romanee-conti"
+          },
+          {
+            "name": "로마네 생 비방 (Romanée-Saint-Vivant)",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "romanee-conti": {
+    "title": "로마네 콩티 와인 지도: 위치와 아펠라시옹",
+    "description": "로마네 콩티(Romanée-Conti) 와인 지도. Vosne-Romanée, INAO 참고 경계 1.81 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "로마네 콩티(Romanée-Conti)는 Vosne-Romanée의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "로마네 콩티(Romanée-Conti)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Vosne-Romanée에 둡니다. 항목의 코뮌은 Vosne-Romanee입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 1.81 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 1병은 적포도주입니다. 연결된 와인 가운데 품종을 적은 병은 없습니다. 카탈로그에 없는 품종은 적지 않습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 1곳의 와인 1병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Romanée-Conti",
+            "kind": "wine",
+            "id": "romanee-conti-romanee-conti"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "라 그랑드 뤼 (La Grande Rue)",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "라 로마네 (La Romanée)",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "라 타슈 (La Tâche)",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "리슈부르 (Richebourg)",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "로마네 생 비방 (Romanée-Saint-Vivant)",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "romanee-saint-vivant": {
+    "title": "로마네 생 비방 와인 지도: 위치와 아펠라시옹",
+    "description": "로마네 생 비방(Romanée-Saint-Vivant) 와인 지도. Vosne-Romanée, INAO 참고 경계 9.46 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "로마네 생 비방(Romanée-Saint-Vivant)는 Vosne-Romanée의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "로마네 생 비방(Romanée-Saint-Vivant)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Vosne-Romanée에 둡니다. 항목의 코뮌은 Vosne-Romanee입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 9.46 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 6병은 모두 적포도주입니다. 연결된 와인 가운데 품종을 적은 병은 없습니다. 카탈로그에 없는 품종은 적지 않습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 6곳의 와인 6병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine Arnoux-Lachaux",
+            "kind": "producer",
+            "id": "domaine-arnoux-lachaux"
+          },
+          {
+            "name": "Domaine Dujac",
+            "kind": "producer",
+            "id": "domaine-dujac"
+          },
+          {
+            "name": "Domaine Hudelot-Noëllat",
+            "kind": "producer",
+            "id": "domaine-hudelot-noellat"
+          },
+          {
+            "name": "Domaine Leroy",
+            "kind": "producer",
+            "id": "domaine-leroy"
+          },
+          {
+            "name": "Domaine Sylvain Cathiard",
+            "kind": "producer",
+            "id": "domaine-sylvain-cathiard"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux · Romanée-Saint-Vivant grand cru",
+            "kind": "wine",
+            "id": "domaine-arnoux-lachaux-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine Dujac · Romanée Saint Vivant grand cru",
+            "kind": "wine",
+            "id": "domaine-dujac-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine Hudelot-Noëllat · Romanée-Saint-Vivant Grand Cru",
+            "kind": "wine",
+            "id": "domaine-hudelot-noellat-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine Leroy · Romanée-Saint-Vivant Grand Cru",
+            "kind": "wine",
+            "id": "domaine-leroy-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine Sylvain Cathiard · Romanée-Saint-Vivant Grand Cru",
+            "kind": "wine",
+            "id": "domaine-sylvain-cathiard-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Romanée-St-Vivant",
+            "kind": "wine",
+            "id": "romanee-conti-romanee-st-vivant"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "라 그랑드 뤼 (La Grande Rue)",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "라 로마네 (La Romanée)",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "라 타슈 (La Tâche)",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "리슈부르 (Richebourg)",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "로마네 콩티 (Romanée-Conti)",
+            "kind": "climat",
+            "id": "romanee-conti"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
+  },
+  "ruchottes-chambertin": {
+    "title": "뤼쇼트 샹베르탱 와인 지도: 위치와 아펠라시옹",
+    "description": "뤼쇼트 샹베르탱(Ruchottes-Chambertin) 와인 지도. Gevrey-Chambertin, INAO 참고 경계 3.32 ha (Licence Ouverte), 이웃 클리마와 연결된 와인.",
+    "intro": "뤼쇼트 샹베르탱(Ruchottes-Chambertin)는 Gevrey-Chambertin의 그랑 크뤼 아펠라시옹입니다. 지도 링크는 WineGIS에서 이 아펠라시옹을 엽니다. 이 페이지의 수치는 색인이나 아래 출처에서 왔습니다.",
+    "sections": [
+      {
+        "title": "색인이 두는 위치",
+        "text": "뤼쇼트 샹베르탱(Ruchottes-Chambertin)는 코트 드 뉘의 그랑 크뤼입니다. 색인은 이 항목을 Gevrey-Chambertin에 둡니다. 항목의 코뮌은 Gevrey-Chambertin입니다."
+      },
+      {
+        "title": "참고 경계",
+        "text": "2026-11-20에 만든 WineGIS 색인의 이 참고 다각형 면적은 3.32 ha입니다. 지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다."
+      },
+      {
+        "title": "품종",
+        "text": "BIVB는 코트 드 뉘를 주로 적포도주 산지로 설명하고, 그랑 크뤼 대부분의 품종으로 피노 누아를 듭니다. 연결된 와인 3병은 모두 적포도주입니다. 연결된 와인 가운데 2병이 피노 누아를 품종으로 적습니다."
+      },
+      {
+        "title": "카탈로그의 와인과 생산자",
+        "text": "카탈로그에는 생산자 3곳의 와인 3병이 연결되어 있습니다. 아래 링크는 그 기록이며, 이 이름을 쓰는 모든 생산자의 명단이 아닙니다.",
+        "links": [
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Georges Mugneret-Gibourg",
+            "kind": "producer",
+            "id": "domaine-georges-mugneret-gibourg"
+          },
+          {
+            "name": "Domaine Georges Roumier",
+            "kind": "producer",
+            "id": "domaine-georges-roumier"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Ruchottes-Chambertin Grand Cru - Clos des Ruchottes - Monopole",
+            "kind": "wine",
+            "id": "armand-rousseau-ruchottes-chambertin-grand-cru-clos-des-ruchottes-monopole"
+          },
+          {
+            "name": "Domaine Georges Mugneret-Gibourg · Ruchottes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-georges-mugneret-gibourg-ruchottes-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Georges Roumier · Ruchottes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "georges-roumier-ruchottes-chambertin-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "이웃한 그랑 크뤼",
+        "text": "색인에서 이 항목과 코뮌을 공유하는 그랑 크뤼입니다.",
+        "links": [
+          {
+            "name": "샹베르탱 (Chambertin)",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "샹베르탱 클로 드 베즈 (Chambertin-Clos de Bèze)",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "샤펠 샹베르탱 (Chapelle-Chambertin)",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "샤름 샹베르탱 (Charmes-Chambertin)",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "그리오트 샹베르탱 (Griotte-Chambertin)",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "라트리시에르 샹베르탱 (Latricières-Chambertin)",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "마지 샹베르탱 (Mazis-Chambertin)",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "마주아예르 샹베르탱 (Mazoyères-Chambertin)",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "지도의 경계는 INAO 포도밭 구획 경계이며 Licence Ouverte로 공개된 자료입니다. 헥타르 수치는 2026-11-20에 만든 WineGIS 색인에 기록된 그 참고 다각형의 면적이고, 식재 면적이나 법적 측량이 아닙니다. 코뮌 경계, 지적 리외디, 생산자 필지는 서로 다른 자료입니다. 이 페이지는 생산자나 소유의 전체 목록이 아닙니다."
   }
 }

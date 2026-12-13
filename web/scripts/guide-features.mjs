@@ -13,7 +13,8 @@ try {
   const us=page.locator('#us-regions');await us.waitFor();
   assert.equal(await page.locator('.toc a[href="#us-regions"]').innerText(),await us.innerText());
   const notes=await us.locator('xpath=following-sibling::ul[1]').innerText();
-  for(const term of ['≈','?']) assert.ok(notes.includes(term));
+  assert.ok(notes.includes('≈'));
+  assert.ok(notes.includes(lang==='ko'?'빈 원':'open circle'));
   assert.match(notes,lang==='ko'?/측정된 위치 정확도가 아닙니다/:/not measured positional accuracy/);
   assert.match(notes,lang==='ko'?/현재 판매 목록/:/current offers/);
   for(const [id,count] of [['photos',3],['scenes',4],['videos',4]]) {

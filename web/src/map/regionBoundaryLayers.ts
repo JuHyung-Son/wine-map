@@ -21,10 +21,12 @@ export function regionBoundaries(regions: RegionConfig[], enabled: boolean) {
     const id = `${region.id}-boundary`;
     sources[id] = {type:'geojson',data:region.boundary.url,attribution:region.boundary.attribution};
     const layout = {visibility:enabled?'visible' as const:'none' as const};
+    const cap = region.boundary.maxzoom == null ? {} : {maxzoom: region.boundary.maxzoom};
     layers.push(
-      {id:`${id}-fill`,type:'fill',source:id,maxzoom:region.boundary.maxzoom,layout,paint:{'fill-color':['coalesce',['get','color'],region.boundary.color],'fill-opacity':['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26]}},
-      {id:`${id}-outline`,type:'line',source:id,maxzoom:region.boundary.maxzoom,layout,paint:{'line-dasharray':region.boundary.approx?[3,2]:[1,0],'line-color':region.boundary.color,'line-width':['interpolate',['linear'],['zoom'],7,1.5,11,region.originClassification?3.5:2.5,15,3]}},
-      {id:`${id}-label`,type:'symbol',source:id,maxzoom:Math.min(11,region.boundary.maxzoom??11),layout:{...layout,'text-field':['coalesce',['get','label'],['get','D_DO']],'text-font':['Source Sans Pro Semibold'],'text-size':16},paint:{'text-color':'#fff1d2','text-halo-color':'#352821','text-halo-width':2}},
+      {id:`${id}-fill`,type:'fill',source:id,...cap,layout,paint:{'fill-color':['coalesce',['get','color'],region.boundary.color],'fill-opacity':['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26]}},
+      {id:`${id}-outline`,type:'line',source:id,...cap,layout,paint:{'line-dasharray':region.boundary.approx?[3,2]:[1,0],'line-color':region.boundary.color,'line-width':['interpolate',['linear'],['zoom'],7,1.5,11,region.originClassification?3.5:2.5,15,3]}},
+      // An empty label hides that feature's name (the Rioja DOCa ring, the Priorat polygon) so a separate name point can carry it.
+      {id:`${id}-label`,type:'symbol',source:id,maxzoom:region.boundary.labelMaxzoom??Math.min(11,region.boundary.maxzoom??11),filter:['!=',['coalesce',['get','label'],['get','D_DO'],''],''],layout:{...layout,'text-field':['coalesce',['get','label'],['get','D_DO']],'text-font':['Source Sans Pro Semibold'],'text-size':16},paint:{'text-color':'#fff1d2','text-halo-color':'#352821','text-halo-width':2}},
     );
   }
   return {sources,layers};

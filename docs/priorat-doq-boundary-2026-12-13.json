@@ -1,0 +1,138 @@
+{
+  "checked_on": "2026-12-13",
+  "decision": "added_with_caveat",
+  "summary": "2026-12-13에 사용자가 MAPA 2014 폴리곤을 지도에 넣기로 했다. web/public/data/priorat-boundary.geojson이 DO70(D.O.Priorato)을 EPSG:4326으로 담고, 리오하와 같은 채움·외곽으로 그린다. 기존 Priorat 이름 점은 유지한다. 이 선은 2014년 경계이며 2026년 규정은 더 좁은 생산구역을 정한다. 마을 면의 합이나 공식 래스터를 따라 그린 선은 만들지 않았다.",
+  "attribution": "Boundary: Ministerio de Agricultura, Pesca y Alimentación (MAPA), CC BY 4.0, 2014 revision",
+  "caveat": "2014 delimitation. The 2026 rules define a smaller area.",
+  "map": {
+    "file": "web/public/data/priorat-boundary.geojson",
+    "bytes": 10026,
+    "crs": "EPSG:4326",
+    "vertices": 504,
+    "simplify_tolerance_degrees": 0.0001,
+    "hausdorff_m": 8.6,
+    "name_point": [0.815, 41.21],
+    "label_maxzoom": 10,
+    "ring_maxzoom": null,
+    "village_areas_from_zoom": 8,
+    "official_limits_raster_from_zoom": 8,
+    "s3_data_version_unchanged": "20261210-1059-lr-basin-aoc12",
+    "rebuild_or_upload": false,
+    "why_no_upload": "리오하·리베라 링과 같이 web/public/data GeoJSON이라 웹 릴리스에 실린다. S3 데이터 버전이 아니다. 업로드하지 않았다."
+  },
+  "legal_area": {
+    "name": "DOP Priorat / Priorato",
+    "traditional_term": "DOCa (Denominación de Origen Calificada). 카탈루냐 표기는 DOQ Priorat.",
+    "eu_file": "PDO-ES-A1560",
+    "eu_file_source": "https://www.mapa.gob.es/es/dam/jcr:f9643333-ef75-4a2f-8864-afd1ade63fd1/02_vinos.2026-07-03-13-01-22.pdf",
+    "eu_file_note": "2026-07-02자 농림부 목록. PDO-ES-A0180은 아라곤 Campo de Borja이며 프리오랏이 아니다.",
+    "giview": "https://www.tmdn.org/giview/gi/EUGI00000007131",
+    "eambrosia_vector": "없음. GIview는 기술 문서 번호 Ares(2014)2157910을 가리키고 GIS 파일은 제공하지 않는다.",
+    "pliego": "https://www.doqpriorat.org/wp-content/uploads/2026/11/plec-de-condicions-doq-priorat_abril-2026.pdf",
+    "pliego_version": "2026-04",
+    "stated_area": "176 km² (17,629 ha). 이 가운데 2,429.20 ha는 포도 재배 제외 구역이며, 외곽 면적에서 빼는 값이 아니다.",
+    "included_in_full": ["Bellmunt del Priorat", "Gratallops", "El Lloar", "La Morera de Montsant 및 Escaladei", "Poboleda", "Porrera", "Torroja del Priorat", "La Vilella Alta", "La Vilella Baixa"],
+    "included_in_part": "Falset 북쪽(Masos de Falset, 규정 4.1의 특정 폴리곤·필지)과 El Molar 동쪽(Les Solanes del Molar, 같은 조의 특정 폴리곤·필지)."
+  },
+  "mapa_polygon": {
+    "shown_on_map": true,
+    "shown_decision": "2026-12-13에 사용자가 이 2014년 폴리곤을 그대로 표시하기로 했다. Falset·El Molar 전체와 몬산트 겹침은 그대로 두고, 화면과 이 기록에 2014년 경계이며 2026년 규정은 더 좁다는 점을 적는다. 폴리곤을 잘라 규정에 맞추지 않는다.",
+    "builder": "scripts/build_priorat_boundary.py",
+    "stored_vertices": 504,
+    "why_checked": "리오하 외곽과 같은 출처다. scripts/collect_rioja.py가 alimentacion:CDZ_Vinos에서 cal_ds_codigo DO23을 받는다.",
+    "collection": "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos",
+    "retrieved_on": "2026-12-13",
+    "request": "items?f=application/geo+json&filter-lang=cql2-text&filter=cal_ds_codigo = 'DO70'",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Ministerio de Agricultura, Pesca y Alimentación",
+    "license_page": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos",
+    "shapefile": "https://www.mapa.gob.es/app/descargas/descargafichero.aspx?f=calidaddiferenciada_vinos.zip",
+    "metadata": "https://www.mapa.gob.es/ide/gneditor/srv/spa/metadata.show?uuid=17b70eca-5002-48c0-9552-c74dfc870360",
+    "dataset_revision": "2014-03-01",
+    "download_page_update": "2014-03",
+    "scale": "1:25000",
+    "feature": {
+      "cal_ds_codigo": "DO70",
+      "cal_ds_nombre": "D.O.Priorato",
+      "zon_ds_nombre": "Priorato, Comunidad de Cataluña",
+      "tpr_ds_descripcion": "Denominación de Origen",
+      "geometry": "Polygon",
+      "valid": true,
+      "holes": 0,
+      "exterior_vertices": 818,
+      "bounds_lonlat": [0.65837, 41.13386, 0.92284, 41.31184],
+      "area_km2_epsg_25831": 203.87
+    },
+    "comparison": {
+      "method": "IGN España administrativeunit(Municipio)와 EPSG:25831에서 교차. 행정 경계는 검사용이며 생산구역으로 합치지 않았다.",
+      "ign_source": "https://api-features.ign.es/collections/administrativeunit",
+      "ign_license": "CC BY 4.0",
+      "ign_retrieved_on": "2026-12-13",
+      "nine_pliego_municipalities_inside_percent": "99.35–100",
+      "falset_inside_percent": 99.87,
+      "falset_area_km2": 31.91,
+      "el_molar_inside_percent": 99.47,
+      "el_molar_area_km2": 22.75,
+      "share_of_mapa_polygon_inside_those_eleven_municipalities_percent": 99.38,
+      "mapa_montsant_overlap": {
+        "cal_ds_codigo": "DO66",
+        "area_km2": 55.0,
+        "share_of_priorat_polygon_percent": 26.98
+      }
+    },
+    "limits_raster_extent": {
+      "source": "https://gis2.moval.es/wms/doqpriorat?service=WMS&request=GetCapabilities",
+      "layer": "limits",
+      "abstract": "Límites DOQ Priorat",
+      "retrieved_on": "2026-12-13",
+      "west": 0.701311,
+      "south": 41.1391,
+      "east": 0.924547,
+      "north": 41.3143,
+      "note": "WMS 레이어 범위이며 선을 따서 만든 경계가 아니다. 서쪽 끝 0.701은 MAPA 서쪽 끝 0.658, El Molar 행정 경계 서쪽 0.659보다 안쪽이다."
+    },
+    "not_used_because": "같은 국가 데이터 안에서 몬산트 폴리곤과 55 km²가 겹치고, Falset·El Molar가 거의 전부 들어 있으며, 면적이 규정 176 km²보다 약 28 km² 크다. 확대해 보면 규정과 공식 limits 래스터가 보여주는 범위와 다른 링이 된다."
+  },
+  "other_sources": [
+    {
+      "name": "DOQ Priorat GIS WFS",
+      "url": "https://gis2.moval.es/wfs/doqpriorat?service=WFS&version=1.1.0&request=GetCapabilities",
+      "retrieved_on": "2026-12-13",
+      "layers": ["fes:parcel", "fes:storehouse", "fes:rurallocation", "fes:winevillage"],
+      "outer_limit_vector": false,
+      "license": "재배포 라이선스로 보지 않음. Fees/AccessConstraints=None은 공개 열람이지 CC 라이선스가 아니다. 기존 판단은 docs/priorat-research-2026-10-21.json."
+    },
+    {
+      "name": "DOQ Priorat GIS WMS limits",
+      "url": "https://gis2.moval.es/wms/doqpriorat?service=WMS&request=GetCapabilities",
+      "kind": "raster",
+      "note": "이미 줌 8–14에 표시 중이다. 래스터를 벡터로 따지 않았다."
+    },
+    {
+      "name": "Generalitat AGRICULTURA WFS",
+      "url": "https://sig.gencat.cat/ows/AGRICULTURA/wfs?service=WFS&request=GetCapabilities",
+      "retrieved_on": "2026-12-13",
+      "finding": "SIGPAC·농식품 산업·관개 레이어. 와인 DO 경계 레이어는 없다."
+    },
+    {
+      "name": "ICGC 행정 구역",
+      "url": "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Geoinformacio-cartografica/Divisions-administratives",
+      "license": "CC BY 4.0",
+      "finding": "시·읍 경계다. DOQ 경계가 아니며 합쳐서 쓰지 않았다."
+    },
+    {
+      "name": "INCAVI 카탈루냐 DO 소개",
+      "url": "https://incavi.gencat.cat/ca/coneix-el-vi-catala/denominacions-dorigen-catalanes",
+      "finding": "벡터 다운로드를 확인하지 못했다. 규정 PDF 목록만 확인했다."
+    }
+  ],
+  "not_done": [
+    "11개 시의 행정 경계를 합치지 않았다.",
+    "12개 와인 마을 면을 녹여 외곽을 만들지 않았다.",
+    "limits·exclusion 래스터와 규정 PDF 지도를 벡터로 따지 않았다.",
+    "2026년 4월 규정의 Falset·El Molar 지적 필지 목록으로 새 경계를 만들지 않았다.",
+    "S3에 올리지 않았고 AWS를 호출하지 않았다."
+  ],
+  "acceptable_future_source": "DOQ WMS limits 레이어의 원본 벡터가 재배포 가능한 라이선스와 출처 표기와 함께 공개되거나, 규정 4.1의 부분 포함(Falset 북쪽, El Molar 동쪽)을 따르는 더 새로운 MAPA·Generalitat 폴리곤이 CC BY 4.0 등으로 나오면 web/public/data/priorat-boundary.geojson을 그 경계로 바꾼다. 데이터 버전 업로드는 필요 없다."
+}

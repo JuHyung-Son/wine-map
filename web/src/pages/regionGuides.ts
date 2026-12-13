@@ -177,7 +177,8 @@ export const REGION_GUIDES = [
     {name:"Consorzio · Etna DOC specification (28 Feb 2023)", url:"https://thewinesofetna.com/wp-content/uploads/2023/03/DOC_ETNA___Disciplinare_28_02_23.pdf"},
     {name:"Consorzio Etna DOC · overview map", url:"https://wineinsicilycom.cdn-immedia.net/wp-content/uploads/2022/02/EXE_MAPPA_DOC_ETNA_IT.pdf"},
   ]},
-  {slug:'priorat', reviewed:'2026-12-04', label:'프리오랏 와인 지도', region:'priorat', sources:[
+  {slug:'priorat', reviewed:'2026-12-13', label:'프리오랏 와인 지도', region:'priorat', sources:[
+    {name:"MAPA · Zonas de Calidad Diferenciada: Vinos (CC BY 4.0, 2014 revision)", url:"https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos"},
     {name:"DOQ Priorat · The names of the land", url:"https://www.doqpriorat.org/els-noms-de-la-terra/"},
     {name:"DOQ Priorat · Classified vineyards registry (June 2022)", url:"https://www.doqpriorat.org/wp-content/uploads/2022/06/VinyaClassificada.pdf"},
     {name:"DOQ Priorat · GIS viewer", url:"https://gis2.moval.es/doqpriorat/visor/"},

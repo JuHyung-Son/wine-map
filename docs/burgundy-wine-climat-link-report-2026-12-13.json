@@ -1,0 +1,2707 @@
+{
+  "date": "2026-12-13",
+  "source": {
+    "climats": {
+      "source": "INAO délimitation parcellaire des AOC viticoles (2026-10-12_delim-parcellaire-aoc-shp), IGN RGE ALTI 5 m",
+      "built": "2026-11-20T05:54:06Z",
+      "entries": 870
+    },
+    "lieux_dits": 3075,
+    "licence": "INAO délimitation parcellaire — Licence Ouverte; cadastre lieux-dits — Etalab Licence Ouverte 2.0"
+  },
+  "burgundy_wines": 1801,
+  "counts": {
+    "linked": 206,
+    "already": 905,
+    "ambiguous": 5,
+    "unmatched": 685
+  },
+  "reasons": {
+    "already": {
+      "already linked": 905
+    },
+    "unmatched": {
+      "no single climat or lieu-dit": 543,
+      "premier cru without a single climat name": 142
+    },
+    "linked": {
+      "unique name": 206
+    },
+    "ambiguous": {
+      "overlapping names": 5
+    }
+  },
+  "note": "linked: a vineyard or, when the wine had no appellation, an appellation reference was added. already: the wine already named a grand-cru appellation, a named climat, or a lieu-dit. ambiguous: more than one place fit, and nothing was written. Area figures are not part of this report.",
+  "linked_by_kind": {
+    "climat": 49,
+    "lieudit": 158
+  },
+  "samples": {
+    "linked": [
+      {
+        "wine_id": "domaine-meo-camuzet-chambolle-musigny-premier-les-feusselottes-rouge",
+        "name": "Chambolle-Musigny 1er cru les Feusselottes",
+        "appellation": "climat:chambolle-musigny-premier-cru",
+        "reason": "unique name",
+        "places": [
+          "climat:chambolle-musigny-premier-cru-les-feusselottes"
+        ],
+        "candidates": [
+          "climat:chambolle-musigny-premier-cru-les-feusselottes"
+        ]
+      },
+      {
+        "wine_id": "domaine-meo-camuzet-fixin-1err-cru-clos-du-chapitre-rouge",
+        "name": "Fixin 1err cru Clos du Chapitre",
+        "appellation": "climat:fixin",
+        "reason": "unique name",
+        "places": [
+          "climat:fixin-premier-cru-clos-du-chapitre"
+        ],
+        "candidates": [
+          "climat:fixin-premier-cru-clos-du-chapitre"
+        ]
+      },
+      {
+        "wine_id": "domaine-meo-camuzet-corton-perrieres-rouge",
+        "name": "Corton Perrières grand cru",
+        "appellation": "climat:corton",
+        "reason": "unique name",
+        "places": [
+          "climat:corton-les-perrieres"
+        ],
+        "candidates": [
+          "climat:corton-les-perrieres"
+        ]
+      },
+      {
+        "wine_id": "domaine-laroche-chablis-grand-cru-les-bouguerots",
+        "name": "Chablis Grand Cru Les Bouguerots",
+        "appellation": "climat:chablis-grand-cru",
+        "reason": "unique name",
+        "places": [
+          "lieudit:ld-89068-les-bouguerots"
+        ],
+        "candidates": [
+          "climat:chablis-grand-cru",
+          "lieudit:ld-89068-les-bouguerots"
+        ]
+      },
+      {
+        "wine_id": "domaine-faiveley-mercurey-premier-clos-du-roy-rouge",
+        "name": "Mercurey 1er cru Clos du Roy",
+        "appellation": "climat:mercurey-premier-cru",
+        "reason": "unique name",
+        "places": [
+          "climat:mercurey-premier-cru-le-clos-du-roy"
+        ],
+        "candidates": [
+          "climat:mercurey-premier-cru-le-clos-du-roy"
+        ]
+      },
+      {
+        "wine_id": "domaine-faiveley-mercurey-les-mauvarennes-rouge",
+        "name": "Mercurey Les Mauvarennes",
+        "appellation": "climat:mercurey",
+        "reason": "unique name",
+        "places": [
+          "lieudit:ld-71294-mauvarennes"
+        ],
+        "candidates": [
+          "lieudit:ld-71294-mauvarennes"
+        ]
+      },
+      {
+        "wine_id": "domaine-faiveley-mercurey-clos-rond-monopole-rouge",
+        "name": "Mercurey Clos Rond (monopole)",
+        "appellation": "climat:mercurey",
+        "reason": "unique name",
+        "places": [
+          "lieudit:ld-71294-le-clos-rond"
+        ],
+        "candidates": [
+          "lieudit:ld-71294-le-clos-rond"
+        ]
+      },
+      {
+        "wine_id": "domaine-faiveley-mercurey-clos-rochette-monopole-rouge",
+        "name": "Mercurey Clos Rochette (monopole)",
+        "appellation": "climat:mercurey",
+        "reason": "unique name",
+        "places": [
+          "lieudit:ld-71294-clos-rochette"
+        ],
+        "candidates": [
+          "lieudit:ld-71294-clos-rochette"
+        ]
+      },
+      {
+        "wine_id": "domaine-faiveley-volnay-premier-les-fremiets-rouge",
+        "name": "Volnay 1er cru Les Fremiets",
+        "appellation": "climat:volnay-premier-cru",
+        "reason": "unique name",
+        "places": [
+          "climat:volnay-premier-cru-fremiets"
+        ],
+        "candidates": [
+          "climat:volnay-premier-cru-fremiets"
+        ]
+      },
+      {
+        "wine_id": "domaine-faiveley-nuits-saint-georges-les-argillats-rouge",
+        "name": "Nuits-Saint-Georges Les Argillats",
+        "appellation": "climat:nuits-saint-georges",
+        "reason": "unique name",
+        "places": [
+          "lieudit:ld-21464-les-argillats"
+        ],
+        "candidates": [
+          "lieudit:ld-21464-les-argillats"
+        ]
+      },
+      {
+        "wine_id": "domaine-faiveley-gevrey-chambertin-les-marchais-rouge",
+        "name": "Gevrey-Chambertin Les Marchais",
+        "appellation": "climat:gevrey-chambertin",
+        "reason": "unique name",
+        "places": [
+          "lieudit:ld-21295-les-marchais"
+        ],
+        "candidates": [
+          "lieudit:ld-21295-les-marchais"
+        ]
+      },
+      {
+        "wine_id": "domaine-faiveley-mercurey-les-mauvarennes-blanc",
+        "name": "Mercurey Les Mauvarennes",
+        "appellation": "climat:mercurey",
+        "reason": "unique name",
+        "places": [
+          "lieudit:ld-71294-mauvarennes"
+        ],
+        "candidates": [
+          "lieudit:ld-71294-mauvarennes"
+        ]
+      },
+      {
+        "wine_id": "domaine-faiveley-montagny-les-joncs-blanc",
+        "name": "Montagny Les Joncs",
+        "appellation": "climat:montagny",
+        "reason": "unique name",
+        "places": [
+          "lieudit:ld-71485-les-joncs"
+        ],
+        "candidates": [
+          "lieudit:ld-71485-les-joncs"
+        ]
+      },
+      {
+        "wine_id": "louis-michel-et-fils-chablis-premier-cru-vaulorent",
+        "name": "Chablis Premier Cru Vaulorent",
+        "appellation": "climat:chablis-premier-cru",
+        "reason": "unique name",
+        "places": [
+          "climat:chablis-premier-cru-vaulorent"
+        ],
+        "candidates": [
+          "climat:chablis-premier-cru-vaulorent"
+        ]
+      },
+      {
+        "wine_id": "louis-michel-et-fils-chablis-premier-cru-forets",
+        "name": "Chablis Premier Cru Forêts",
+        "appellation": "climat:chablis-premier-cru",
+        "reason": "unique name",
+        "places": [
+          "climat:chablis-premier-cru-forets"
+        ],
+        "candidates": [
+          "climat:chablis-premier-cru-forets"
+        ]
+      },
+      {
+        "wine_id": "domaine-jacqueson-bouzeron-les-corderes",
+        "name": "Bouzeron Les Cordères",
+        "appellation": "climat:bouzeron",
+        "reason": "unique name",
+        "places": [
+          "lieudit:ld-71051-les-corderes"
+        ],
+        "candidates": [
+          "lieudit:ld-71051-les-corderes"
+        ]
+      },
+      {
+        "wine_id": "domaine-jacqueson-rully-premier-cru-margotes-blanc",
+        "name": "Rully Premier Cru Margotés",
+        "appellation": "climat:rully-premier-cru",
+        "reason": "unique name",
+        "places": [
+          "climat:rully-premier-cru-margotes"
+        ],
+        "candidates": [
+          "climat:rully-premier-cru-margotes"
+        ]
+      },
+      {
+        "wine_id": "domaine-jacqueson-rully-la-barre-rouge",
+        "name": "Rully La Barre",
+        "appellation": "climat:rully",
+        "reason": "unique name",
+        "places": [
+          "lieudit:ld-71378-la-barre"
+        ],
+        "candidates": [
+          "lieudit:ld-71378-la-barre"
+        ]
+      },
+      {
+        "wine_id": "domaine-jacqueson-rully-premier-cru-preaux-rouge",
+        "name": "Rully Premier Cru Préaux",
+        "appellation": "climat:rully-premier-cru",
+        "reason": "unique name",
+        "places": [
+          "climat:rully-premier-cru-preaux"
+        ],
+        "candidates": [
+          "climat:rully-premier-cru-preaux"
+        ]
+      },
+      {
+        "wine_id": "maison-louis-latour-aloxe-corton-1er-cru-les-chaillots-rouge",
+        "name": "Aloxe-Corton 1er Cru \"Les Chaillots\"",
+        "appellation": "climat:aloxe-corton-premier-cru",
+        "reason": "unique name",
+        "places": [
+          "lieudit:ld-21010-les-chaillots"
+        ],
+        "candidates": [
+          "lieudit:ld-21010-les-chaillots"
+        ]
+      },
+      {
+        "wine_id": "maison-louis-latour-vosne-romanee-1er-cru-les-petits-monts-rouge",
+        "name": "Vosne-Romanée 1er Cru \"Les Petits Monts\"",
+        "appellation": "climat:vosne-romanee-premier-cru",
+        "reason": "unique name",
+        "places": [
+          "climat:vosne-romanee-premier-cru-les-petis-monts"
+        ],
+        "candidates": [
+          "climat:vosne-romanee-premier-cru-les-petis-monts"
+        ]
+      },
+      {
+        "wine_id": "domaine-de-montille-pommard-les-cras",
+        "name": "Pommard Les Cras",
+        "appellation": "climat:pommard",
+        "reason": "unique name",
+        "places": [
+          "lieudit:ld-21492-les-cras"
+        ],
+        "candidates": [
+          "lieudit:ld-21492-les-cras"
+        ]
+      },
+      {
+        "wine_id": "domaine-de-montille-nuits-saint-georges-aux-saints-juliens",
+        "name": "Nuits-Saint-Georges Aux Saints-Juliens",
+        "appellation": "climat:nuits-saint-georges",
+        "reason": "unique name",
+        "places": [
+          "lieudit:ld-21464-aux-saints-juliens"
+        ],
+        "candidates": [
+          "lieudit:ld-21464-aux-saints-juliens"
+        ]
+      },
+      {
+        "wine_id": "domaine-marquis-dangerville-volnay-pluchots",
+        "name": "Volnay Pluchots",
+        "appellation": "climat:volnay",
+        "reason": "unique name",
+        "places": [
+          "lieudit:ld-21712-les-pluchots"
+        ],
+        "candidates": [
+          "lieudit:ld-21712-les-pluchots"
+        ]
+      },
+      {
+        "wine_id": "la-chablisienne-chablis-premier-cru-les-lys-blanc",
+        "name": "Chablis Premier Cru Les Lys",
+        "appellation": "climat:chablis-premier-cru",
+        "reason": "unique name",
+        "places": [
+          "climat:chablis-premier-cru-les-lys"
+        ],
+        "candidates": [
+          "climat:chablis-premier-cru-les-lys"
+        ]
+      }
+    ],
+    "ambiguous": [
+      {
+        "wine_id": "domaine-cecile-tremblay-vosne-romanee-premier-les-rouges-du-dessus-rouge",
+        "name": "Vosne-Romanée 1er cru Les Rouges du Dessus",
+        "appellation": "climat:vosne-romanee-premier-cru-les-rouges",
+        "reason": "overlapping names",
+        "places": [],
+        "candidates": [
+          "climat:vosne-romanee-premier-cru-les-rouges",
+          "lieudit:ld-21267-les-rouges-du-dessus"
+        ]
+      },
+      {
+        "wine_id": "domaine-vincent-girardin-meursault-premier-cru-les-charmes-dessus-blanc",
+        "name": "Meursault 1er Cru Les Charmes-Dessus",
+        "appellation": "climat:meursault-premier-cru-charmes",
+        "reason": "overlapping names",
+        "places": [],
+        "candidates": [
+          "climat:meursault-premier-cru-charmes",
+          "lieudit:ld-21412-les-charmes-dessus"
+        ]
+      },
+      {
+        "wine_id": "benjamin-leroux-meursault-premier-cru-genevrieres-dessus-blanc",
+        "name": "Meursault 1er Cru Genevrières Dessus",
+        "appellation": "climat:meursault-premier-cru-genevrieres",
+        "reason": "overlapping names",
+        "places": [],
+        "candidates": [
+          "climat:meursault-premier-cru-genevrieres",
+          "lieudit:ld-21412-les-genevrieres-dessus"
+        ]
+      },
+      {
+        "wine_id": "domaine-buisson-charles-meursault-premier-les-charmes-dessus-blanc",
+        "name": "Meursault 1er Cru Les Charmes Dessus",
+        "appellation": "climat:meursault-premier-cru",
+        "reason": "overlapping names",
+        "places": [],
+        "candidates": [
+          "climat:meursault-premier-cru-charmes",
+          "lieudit:ld-21412-les-charmes-dessus"
+        ]
+      },
+      {
+        "wine_id": "domaine-berthenet-montagny-les-coeres-blanc",
+        "name": "Montagny Les Coères",
+        "appellation": "climat:montagny",
+        "reason": "overlapping names",
+        "places": [],
+        "candidates": [
+          "lieudit:ld-71247-les-coeres",
+          "lieudit:ld-71302-les-coeres",
+          "lieudit:ld-71485-les-coeres"
+        ]
+      }
+    ],
+    "unmatched": [
+      {
+        "wine_id": "armand-rousseau-gevrey-chambertin-cuvee-clos-du-chateau-monopole",
+        "name": "Gevrey-Chambertin Cuvée Clos du Chateau - Monopole",
+        "appellation": "climat:gevrey-chambertin",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "armand-rousseau-gevrey-chambertin-village",
+        "name": "Gevrey-Chambertin Village",
+        "appellation": "climat:gevrey-chambertin",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "georges-roumier-bourgogne",
+        "name": "Bourgogne",
+        "appellation": "climat:bourgogne",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "georges-roumier-chambolle-musigny",
+        "name": "Chambolle-Musigny",
+        "appellation": "climat:chambolle-musigny",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "leflaive-puligny-montrachet-1er-cru-clavoillon",
+        "name": "Puligny-Montrachet 1er Cru Clavoillon",
+        "appellation": "climat:puligny-montrachet-premier-cru",
+        "reason": "premier cru without a single climat name",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "leflaive-puligny-montrachet",
+        "name": "Puligny-Montrachet",
+        "appellation": "climat:puligny-montrachet",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "leflaive-bourgogne-blanc",
+        "name": "Bourgogne blanc",
+        "appellation": "climat:bourgogne",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "domaine-meo-camuzet-chambolle-musigny-rouge",
+        "name": "Chambolle-Musigny",
+        "appellation": "climat:chambolle-musigny",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "domaine-meo-camuzet-nuits-saint-georges-rouge",
+        "name": "Nuits-Saint-Georges",
+        "appellation": "climat:nuits-saint-georges",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "domaine-meo-camuzet-marsannay-rouge",
+        "name": "Marsannay",
+        "appellation": "climat:marsannay",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "domaine-meo-camuzet-morey-saint-denis-rouge",
+        "name": "Morey-Saint-Denis",
+        "appellation": "climat:morey-saint-denis",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "domaine-meo-camuzet-fixin-rouge",
+        "name": "Fixin",
+        "appellation": "climat:fixin",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "domaine-meo-camuzet-gevrey-chambertin-rouge",
+        "name": "Gevrey-Chambertin",
+        "appellation": "climat:gevrey-chambertin",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "domaine-meo-camuzet-vosne-romanee-premier-au-cros-parantoux-rouge",
+        "name": "Vosne-Romanée 1er cru au Cros Parantoux",
+        "appellation": "climat:vosne-romanee-premier-cru",
+        "reason": "premier cru without a single climat name",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "joseph-drouhin-chablis-reserve-de-vaudon",
+        "name": "Chablis Réserve de Vaudon",
+        "appellation": "climat:chablis",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "joseph-drouhin-savigny-les-beaune-clos-des-godeaux",
+        "name": "Savigny-les-Beaune Clos des Godeaux",
+        "appellation": "climat:savigny-les-beaune",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "domaine-joseph-drouhin-cote-de-beaune-rouge",
+        "name": "Côte de Beaune Rouge",
+        "appellation": "climat:cote-de-beaune",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "domaine-joseph-drouhin-cote-de-beaune-blanc",
+        "name": "Côte de Beaune Blanc",
+        "appellation": "climat:cote-de-beaune",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "comte-liger-belair-vosne-romanee-clos-du-chateau-monopole",
+        "name": "Vosne-Romanée « Clos du Château » Monopole",
+        "appellation": "climat:vosne-romanee",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "comte-liger-belair-vosne-romanee",
+        "name": "Vosne-Romanée",
+        "appellation": "climat:vosne-romanee",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "clos-de-tart-la-forge-de-tart-premier-cru",
+        "name": "La Forge de Tart Premier Cru",
+        "appellation": "climat:morey-saint-denis-premier-cru",
+        "reason": "premier cru without a single climat name",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "clos-de-tart-morey-saint-denis",
+        "name": "Morey-Saint-Denis",
+        "appellation": "climat:morey-saint-denis",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "ponsot-morey-saint-denis",
+        "name": "Morey-Saint-Denis Cuvée des Grives",
+        "appellation": "climat:morey-saint-denis",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "ponsot-bourgogne",
+        "name": "Bourgogne Cuvée du Pinson",
+        "appellation": "climat:bourgogne",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "domaine-laroche-chablis-saint-martin",
+        "name": "Chablis Saint-Martin",
+        "appellation": "climat:chablis",
+        "reason": "no single climat or lieu-dit",
+        "places": [],
+        "candidates": []
+      }
+    ],
+    "already": [
+      {
+        "wine_id": "romanee-conti-echezeaux",
+        "name": "Échézeaux",
+        "appellation": "climat:echezeaux",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:echezeaux"
+        ]
+      },
+      {
+        "wine_id": "romanee-conti-grands-echezeaux",
+        "name": "Grands Échézeaux",
+        "appellation": "climat:grands-echezeaux",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:grands-echezeaux"
+        ]
+      },
+      {
+        "wine_id": "romanee-conti-richebourg",
+        "name": "Richebourg",
+        "appellation": "climat:richebourg",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:richebourg"
+        ]
+      },
+      {
+        "wine_id": "romanee-conti-romanee-st-vivant",
+        "name": "Romanée-St-Vivant",
+        "appellation": "climat:romanee-saint-vivant",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:romanee-saint-vivant"
+        ]
+      },
+      {
+        "wine_id": "romanee-conti-romanee-conti",
+        "name": "Romanée-Conti",
+        "appellation": "climat:romanee-conti",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:romanee-conti"
+        ]
+      },
+      {
+        "wine_id": "romanee-conti-la-tache",
+        "name": "La Tâche",
+        "appellation": "climat:la-tache",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:la-tache"
+        ]
+      },
+      {
+        "wine_id": "romanee-conti-corton",
+        "name": "Corton",
+        "appellation": "climat:corton",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:corton"
+        ]
+      },
+      {
+        "wine_id": "romanee-conti-corton-charlemagne",
+        "name": "Corton-Charlemagne",
+        "appellation": "climat:corton-charlemagne",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:corton-charlemagne"
+        ]
+      },
+      {
+        "wine_id": "romanee-conti-montrachet",
+        "name": "Montrachet",
+        "appellation": "climat:montrachet",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:montrachet"
+        ]
+      },
+      {
+        "wine_id": "armand-rousseau-gevrey-chambertin-1er-cru-lavaux-saint-jacques",
+        "name": "Gevrey Chambertin 1er Cru Lavaux-Saint-Jacques",
+        "appellation": "climat:gevrey-chambertin-premier-cru-lavaut-saint-jacques",
+        "reason": "already linked",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "armand-rousseau-gevrey-chambertin-1er-cru-les-cazetiers",
+        "name": "Gevrey Chambertin 1er Cru Les Cazetiers",
+        "appellation": "climat:gevrey-chambertin-premier-cru-les-cazetiers",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:gevrey-chambertin-premier-cru-les-cazetiers"
+        ]
+      },
+      {
+        "wine_id": "armand-rousseau-charmes-chambertin-grand-cru",
+        "name": "Charmes-Chambertin Grand Cru",
+        "appellation": "climat:charmes-chambertin",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:charmes-chambertin"
+        ]
+      },
+      {
+        "wine_id": "armand-rousseau-mazy-chambertin-grand-cru",
+        "name": "Mazy-Chambertin Grand Cru",
+        "appellation": "climat:mazis-chambertin",
+        "reason": "already linked",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "armand-rousseau-clos-de-la-roche-grand-cru",
+        "name": "Clos de la Roche Grand Cru",
+        "appellation": "climat:clos-de-la-roche",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:clos-de-la-roche"
+        ]
+      },
+      {
+        "wine_id": "armand-rousseau-ruchottes-chambertin-grand-cru-clos-des-ruchottes-monopole",
+        "name": "Ruchottes-Chambertin Grand Cru - Clos des Ruchottes - Monopole",
+        "appellation": "climat:ruchottes-chambertin",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:ruchottes-chambertin"
+        ]
+      },
+      {
+        "wine_id": "armand-rousseau-gevrey-chambertin-1er-cru-clos-saint-jacques",
+        "name": "Gevrey Chambertin 1er Cru Clos Saint-Jacques",
+        "appellation": "climat:gevrey-chambertin-premier-cru-clos-saint-jacques",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:gevrey-chambertin-premier-cru-clos-saint-jacques"
+        ]
+      },
+      {
+        "wine_id": "armand-rousseau-chambertin-clos-de-beze-grand-cru",
+        "name": "Chambertin Clos de Bèze Grand Cru",
+        "appellation": "climat:chambertin-clos-de-beze",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:chambertin-clos-de-beze"
+        ]
+      },
+      {
+        "wine_id": "armand-rousseau-chambertin-grand-cru",
+        "name": "Chambertin Grand Cru",
+        "appellation": "climat:chambertin",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:chambertin"
+        ]
+      },
+      {
+        "wine_id": "georges-roumier-charmes-chambertin-grand-cru",
+        "name": "Charmes-Chambertin Grand Cru",
+        "appellation": "climat:charmes-chambertin",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:charmes-chambertin"
+        ]
+      },
+      {
+        "wine_id": "georges-roumier-chambolle-musigny-1er-cru-les-amoureuses",
+        "name": "Chambolle-Musigny 1er Cru « Les Amoureuses »",
+        "appellation": "climat:chambolle-musigny-premier-cru-les-amoureuses",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:chambolle-musigny-premier-cru-les-amoureuses"
+        ]
+      },
+      {
+        "wine_id": "georges-roumier-chambolle-musigny-les-combottes-premier-cru",
+        "name": "Chambolle-Musigny \"Les Combottes\" Premier Cru",
+        "appellation": "climat:chambolle-musigny-premier-cru-les-combottes",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:chambolle-musigny-premier-cru-les-combottes"
+        ]
+      },
+      {
+        "wine_id": "georges-roumier-morey-saint-denis-clos-de-la-bussiere-premier-cru",
+        "name": "Morey-Saint-Denis « Clos de La Bussière » Premier Cru",
+        "appellation": "climat:morey-saint-denis-premier-cru-la-bussiere",
+        "reason": "already linked",
+        "places": [],
+        "candidates": []
+      },
+      {
+        "wine_id": "georges-roumier-chambolle-musigny-les-cras-premier-cru",
+        "name": "Chambolle-Musigny « Les Cras » Premier Cru",
+        "appellation": "climat:chambolle-musigny-premier-cru-les-cras",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:chambolle-musigny-premier-cru-les-cras"
+        ]
+      },
+      {
+        "wine_id": "georges-roumier-corton-charlemagne-grand-cru",
+        "name": "Corton-Charlemagne Grand Cru",
+        "appellation": "climat:corton-charlemagne",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:corton-charlemagne"
+        ]
+      },
+      {
+        "wine_id": "georges-roumier-ruchottes-chambertin-grand-cru",
+        "name": "Ruchottes-Chambertin Grand Cru",
+        "appellation": "climat:ruchottes-chambertin",
+        "reason": "already linked",
+        "places": [],
+        "candidates": [
+          "climat:ruchottes-chambertin"
+        ]
+      }
+    ]
+  },
+  "linked": [
+    {
+      "wine_id": "domaine-meo-camuzet-chambolle-musigny-premier-les-feusselottes-rouge",
+      "producer_id": "domaine-meo-camuzet",
+      "name": "Chambolle-Musigny 1er cru les Feusselottes",
+      "appellation": "climat:chambolle-musigny-premier-cru",
+      "places": [
+        "climat:chambolle-musigny-premier-cru-les-feusselottes"
+      ]
+    },
+    {
+      "wine_id": "domaine-meo-camuzet-fixin-1err-cru-clos-du-chapitre-rouge",
+      "producer_id": "domaine-meo-camuzet",
+      "name": "Fixin 1err cru Clos du Chapitre",
+      "appellation": "climat:fixin",
+      "places": [
+        "climat:fixin-premier-cru-clos-du-chapitre"
+      ]
+    },
+    {
+      "wine_id": "domaine-meo-camuzet-corton-perrieres-rouge",
+      "producer_id": "domaine-meo-camuzet",
+      "name": "Corton Perrières grand cru",
+      "appellation": "climat:corton",
+      "places": [
+        "climat:corton-les-perrieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-laroche-chablis-grand-cru-les-bouguerots",
+      "producer_id": "domaine-laroche",
+      "name": "Chablis Grand Cru Les Bouguerots",
+      "appellation": "climat:chablis-grand-cru",
+      "places": [
+        "lieudit:ld-89068-les-bouguerots"
+      ]
+    },
+    {
+      "wine_id": "domaine-faiveley-mercurey-premier-clos-du-roy-rouge",
+      "producer_id": "domaine-faiveley",
+      "name": "Mercurey 1er cru Clos du Roy",
+      "appellation": "climat:mercurey-premier-cru",
+      "places": [
+        "climat:mercurey-premier-cru-le-clos-du-roy"
+      ]
+    },
+    {
+      "wine_id": "domaine-faiveley-mercurey-les-mauvarennes-rouge",
+      "producer_id": "domaine-faiveley",
+      "name": "Mercurey Les Mauvarennes",
+      "appellation": "climat:mercurey",
+      "places": [
+        "lieudit:ld-71294-mauvarennes"
+      ]
+    },
+    {
+      "wine_id": "domaine-faiveley-mercurey-clos-rond-monopole-rouge",
+      "producer_id": "domaine-faiveley",
+      "name": "Mercurey Clos Rond (monopole)",
+      "appellation": "climat:mercurey",
+      "places": [
+        "lieudit:ld-71294-le-clos-rond"
+      ]
+    },
+    {
+      "wine_id": "domaine-faiveley-mercurey-clos-rochette-monopole-rouge",
+      "producer_id": "domaine-faiveley",
+      "name": "Mercurey Clos Rochette (monopole)",
+      "appellation": "climat:mercurey",
+      "places": [
+        "lieudit:ld-71294-clos-rochette"
+      ]
+    },
+    {
+      "wine_id": "domaine-faiveley-volnay-premier-les-fremiets-rouge",
+      "producer_id": "domaine-faiveley",
+      "name": "Volnay 1er cru Les Fremiets",
+      "appellation": "climat:volnay-premier-cru",
+      "places": [
+        "climat:volnay-premier-cru-fremiets"
+      ]
+    },
+    {
+      "wine_id": "domaine-faiveley-nuits-saint-georges-les-argillats-rouge",
+      "producer_id": "domaine-faiveley",
+      "name": "Nuits-Saint-Georges Les Argillats",
+      "appellation": "climat:nuits-saint-georges",
+      "places": [
+        "lieudit:ld-21464-les-argillats"
+      ]
+    },
+    {
+      "wine_id": "domaine-faiveley-gevrey-chambertin-les-marchais-rouge",
+      "producer_id": "domaine-faiveley",
+      "name": "Gevrey-Chambertin Les Marchais",
+      "appellation": "climat:gevrey-chambertin",
+      "places": [
+        "lieudit:ld-21295-les-marchais"
+      ]
+    },
+    {
+      "wine_id": "domaine-faiveley-mercurey-les-mauvarennes-blanc",
+      "producer_id": "domaine-faiveley",
+      "name": "Mercurey Les Mauvarennes",
+      "appellation": "climat:mercurey",
+      "places": [
+        "lieudit:ld-71294-mauvarennes"
+      ]
+    },
+    {
+      "wine_id": "domaine-faiveley-montagny-les-joncs-blanc",
+      "producer_id": "domaine-faiveley",
+      "name": "Montagny Les Joncs",
+      "appellation": "climat:montagny",
+      "places": [
+        "lieudit:ld-71485-les-joncs"
+      ]
+    },
+    {
+      "wine_id": "louis-michel-et-fils-chablis-premier-cru-vaulorent",
+      "producer_id": "louis-michel-et-fils",
+      "name": "Chablis Premier Cru Vaulorent",
+      "appellation": "climat:chablis-premier-cru",
+      "places": [
+        "climat:chablis-premier-cru-vaulorent"
+      ]
+    },
+    {
+      "wine_id": "louis-michel-et-fils-chablis-premier-cru-forets",
+      "producer_id": "louis-michel-et-fils",
+      "name": "Chablis Premier Cru Forêts",
+      "appellation": "climat:chablis-premier-cru",
+      "places": [
+        "climat:chablis-premier-cru-forets"
+      ]
+    },
+    {
+      "wine_id": "domaine-jacqueson-bouzeron-les-corderes",
+      "producer_id": "domaine-jacqueson",
+      "name": "Bouzeron Les Cordères",
+      "appellation": "climat:bouzeron",
+      "places": [
+        "lieudit:ld-71051-les-corderes"
+      ]
+    },
+    {
+      "wine_id": "domaine-jacqueson-rully-premier-cru-margotes-blanc",
+      "producer_id": "domaine-jacqueson",
+      "name": "Rully Premier Cru Margotés",
+      "appellation": "climat:rully-premier-cru",
+      "places": [
+        "climat:rully-premier-cru-margotes"
+      ]
+    },
+    {
+      "wine_id": "domaine-jacqueson-rully-la-barre-rouge",
+      "producer_id": "domaine-jacqueson",
+      "name": "Rully La Barre",
+      "appellation": "climat:rully",
+      "places": [
+        "lieudit:ld-71378-la-barre"
+      ]
+    },
+    {
+      "wine_id": "domaine-jacqueson-rully-premier-cru-preaux-rouge",
+      "producer_id": "domaine-jacqueson",
+      "name": "Rully Premier Cru Préaux",
+      "appellation": "climat:rully-premier-cru",
+      "places": [
+        "climat:rully-premier-cru-preaux"
+      ]
+    },
+    {
+      "wine_id": "maison-louis-latour-aloxe-corton-1er-cru-les-chaillots-rouge",
+      "producer_id": "maison-louis-latour",
+      "name": "Aloxe-Corton 1er Cru \"Les Chaillots\"",
+      "appellation": "climat:aloxe-corton-premier-cru",
+      "places": [
+        "lieudit:ld-21010-les-chaillots"
+      ]
+    },
+    {
+      "wine_id": "maison-louis-latour-vosne-romanee-1er-cru-les-petits-monts-rouge",
+      "producer_id": "maison-louis-latour",
+      "name": "Vosne-Romanée 1er Cru \"Les Petits Monts\"",
+      "appellation": "climat:vosne-romanee-premier-cru",
+      "places": [
+        "climat:vosne-romanee-premier-cru-les-petis-monts"
+      ]
+    },
+    {
+      "wine_id": "domaine-de-montille-pommard-les-cras",
+      "producer_id": "domaine-de-montille",
+      "name": "Pommard Les Cras",
+      "appellation": "climat:pommard",
+      "places": [
+        "lieudit:ld-21492-les-cras"
+      ]
+    },
+    {
+      "wine_id": "domaine-de-montille-nuits-saint-georges-aux-saints-juliens",
+      "producer_id": "domaine-de-montille",
+      "name": "Nuits-Saint-Georges Aux Saints-Juliens",
+      "appellation": "climat:nuits-saint-georges",
+      "places": [
+        "lieudit:ld-21464-aux-saints-juliens"
+      ]
+    },
+    {
+      "wine_id": "domaine-marquis-dangerville-volnay-pluchots",
+      "producer_id": "domaine-marquis-dangerville",
+      "name": "Volnay Pluchots",
+      "appellation": "climat:volnay",
+      "places": [
+        "lieudit:ld-21712-les-pluchots"
+      ]
+    },
+    {
+      "wine_id": "la-chablisienne-chablis-premier-cru-les-lys-blanc",
+      "producer_id": "la-chablisienne",
+      "name": "Chablis Premier Cru Les Lys",
+      "appellation": "climat:chablis-premier-cru",
+      "places": [
+        "climat:chablis-premier-cru-les-lys"
+      ]
+    },
+    {
+      "wine_id": "la-chablisienne-chablis-premier-cru-lhomme-mort-blanc",
+      "producer_id": "la-chablisienne",
+      "name": "Chablis Premier Cru L’Homme Mort",
+      "appellation": "climat:chablis-premier-cru",
+      "places": [
+        "climat:chablis-premier-cru-l-homme-mort"
+      ]
+    },
+    {
+      "wine_id": "la-chablisienne-chablis-premier-cru-vaulorent-blanc",
+      "producer_id": "la-chablisienne",
+      "name": "Chablis Premier Cru Vaulorent",
+      "appellation": "climat:chablis-premier-cru",
+      "places": [
+        "climat:chablis-premier-cru-vaulorent"
+      ]
+    },
+    {
+      "wine_id": "domaine-dujac-morey-saint-denis-premier-les-monts-luisants-blanc",
+      "producer_id": "domaine-dujac",
+      "name": "Morey Saint Denis 1er cru Les Monts Luisants",
+      "appellation": "climat:morey-saint-denis-premier-cru",
+      "places": [
+        "climat:morey-saint-denis-premier-cru-monts-luisants"
+      ]
+    },
+    {
+      "wine_id": "domaine-henri-gouges-nuits-saint-georges-premier-perrieres-blanc",
+      "producer_id": "domaine-henri-gouges",
+      "name": "Nuits-Saint-Georges 1er cru Perrières",
+      "appellation": "climat:nuits-saint-georges-premier-cru",
+      "places": [
+        "climat:nuits-saint-georges-premier-cru-les-perrieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-de-villaine-mercurey-les-montots",
+      "producer_id": "domaine-de-villaine",
+      "name": "Mercurey Les Montots",
+      "appellation": "climat:mercurey",
+      "places": [
+        "lieudit:ld-71294-les-montots"
+      ]
+    },
+    {
+      "wine_id": "domaine-de-villaine-mercurey-montots-rouge",
+      "producer_id": "domaine-de-villaine",
+      "name": "Mercurey Montots",
+      "appellation": "climat:mercurey",
+      "places": [
+        "lieudit:ld-71294-les-montots"
+      ]
+    },
+    {
+      "wine_id": "domaine-jean-marc-brocard-petit-chablis-les-plantes",
+      "producer_id": "domaine-jean-marc-brocard",
+      "name": "Petit Chablis Les Plantes",
+      "appellation": "climat:petit-chablis",
+      "places": [
+        "lieudit:ld-89315-les-plantes"
+      ]
+    },
+    {
+      "wine_id": "domaine-cecile-tremblay-morey-saint-denis-tres-girard-rouge",
+      "producer_id": "domaine-cecile-tremblay",
+      "name": "Morey-Saint-Denis Très Girard",
+      "appellation": "climat:morey-saint-denis",
+      "places": [
+        "lieudit:ld-21442-tres-girard"
+      ]
+    },
+    {
+      "wine_id": "domaine-cecile-tremblay-chambolle-musigny-premier-les-feusselottes-rouge",
+      "producer_id": "domaine-cecile-tremblay",
+      "name": "Chambolle-Musigny 1er cru Les Feusselottes",
+      "appellation": "climat:chambolle-musigny-premier-cru",
+      "places": [
+        "climat:chambolle-musigny-premier-cru-les-feusselottes"
+      ]
+    },
+    {
+      "wine_id": "domaine-cecile-tremblay-echezeaux-du-dessus-rouge",
+      "producer_id": "domaine-cecile-tremblay",
+      "name": "Echézeaux Du-Dessus grand cru",
+      "appellation": "climat:echezeaux",
+      "places": [
+        "lieudit:ld-21267-echezeaux-du-dessus"
+      ]
+    },
+    {
+      "wine_id": "domaine-dugat-py-gevrey-chambertin-les-evocelles-rouge",
+      "producer_id": "domaine-dugat-py",
+      "name": "Gevrey-Chambertin Les Evocelles",
+      "appellation": "climat:gevrey-chambertin",
+      "places": [
+        "lieudit:ld-21110-les-evocelles"
+      ]
+    },
+    {
+      "wine_id": "domaine-dugat-py-monthelie-la-combe-danay-blanc",
+      "producer_id": "domaine-dugat-py",
+      "name": "Monthélie La Combe Danay",
+      "appellation": "climat:monthelie",
+      "places": [
+        "lieudit:ld-21428-la-combe-danay"
+      ]
+    },
+    {
+      "wine_id": "domaine-leroy-nuits-saint-georges-aux-allots-rouge",
+      "producer_id": "domaine-leroy",
+      "name": "Nuits-Saint-Georges Aux Allots",
+      "appellation": "climat:nuits-saint-georges",
+      "places": [
+        "lieudit:ld-21464-aux-allots"
+      ]
+    },
+    {
+      "wine_id": "domaine-leroy-nuits-saint-georges-aux-lavieres-rouge",
+      "producer_id": "domaine-leroy",
+      "name": "Nuits-Saint-Georges Aux Lavières",
+      "appellation": "climat:nuits-saint-georges",
+      "places": [
+        "lieudit:ld-21464-aux-lavieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-leroy-nuits-saint-georges-au-bas-de-combe-rouge",
+      "producer_id": "domaine-leroy",
+      "name": "Nuits-Saint-Georges Au Bas de Combe",
+      "appellation": "climat:nuits-saint-georges",
+      "places": [
+        "lieudit:ld-21464-au-bas-de-combe"
+      ]
+    },
+    {
+      "wine_id": "domaine-leroy-volnay-premier-les-santenots-du-milieu-rouge",
+      "producer_id": "domaine-leroy",
+      "name": "Volnay 1er Cru Les Santenots du Milieu",
+      "appellation": "climat:volnay-premier-cru",
+      "places": [
+        "climat:volnay-premier-cru-santenots",
+        "lieudit:ld-21412-les-santenots-du-milieu"
+      ]
+    },
+    {
+      "wine_id": "domaine-leroy-pommard-les-vignots-rouge",
+      "producer_id": "domaine-leroy",
+      "name": "Pommard Les Vignots",
+      "appellation": "climat:pommard",
+      "places": [
+        "lieudit:ld-21492-les-vignots"
+      ]
+    },
+    {
+      "wine_id": "domaine-leroy-pommard-les-trois-follots-rouge",
+      "producer_id": "domaine-leroy",
+      "name": "Pommard Les Trois Follots",
+      "appellation": "climat:pommard",
+      "places": [
+        "lieudit:ld-21492-trois-follots"
+      ]
+    },
+    {
+      "wine_id": "domaine-coche-dury-meursault-les-chevalieres-blanc",
+      "producer_id": "domaine-coche-dury",
+      "name": "Meursault Les Chevalières",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-chevalieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-coche-dury-meursault-les-rougeots-blanc",
+      "producer_id": "domaine-coche-dury",
+      "name": "Meursault Les Rougeots",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-rougeots"
+      ]
+    },
+    {
+      "wine_id": "domaine-coche-dury-puligny-montrachet-les-enseigneres-blanc",
+      "producer_id": "domaine-coche-dury",
+      "name": "Puligny-Montrachet Les Enseignères",
+      "appellation": "climat:puligny-montrachet",
+      "places": [
+        "lieudit:ld-21512-les-enseigneres"
+      ]
+    },
+    {
+      "wine_id": "domaine-jean-marc-thomas-bouley-volnay-premier-caillerets-rouge",
+      "producer_id": "domaine-jean-marc-thomas-bouley",
+      "name": "Volnay 1er cru Caillerets",
+      "appellation": "climat:volnay-premier-cru",
+      "places": [
+        "climat:volnay-premier-cru-les-caillerets"
+      ]
+    },
+    {
+      "wine_id": "domaine-hubert-lamy-chassage-montrachet-la-goujonne-rouge",
+      "producer_id": "domaine-hubert-lamy",
+      "name": "Chassagne-Montrachet La Goujonne",
+      "appellation": "climat:chassagne-montrachet",
+      "places": [
+        "lieudit:ld-21150-la-goujonne"
+      ]
+    },
+    {
+      "wine_id": "domaine-hubert-lamy-puligny-montrachet-les-tremblots-blanc",
+      "producer_id": "domaine-hubert-lamy",
+      "name": "Puligny-Montrachet Les Tremblots",
+      "appellation": "climat:puligny-montrachet",
+      "places": [
+        "lieudit:ld-21512-les-tremblots"
+      ]
+    },
+    {
+      "wine_id": "domaine-denis-mortet-gevrey-chambertin-premier-les-champeaux-rouge",
+      "producer_id": "domaine-denis-mortet",
+      "name": "Gevrey-Chambertin 1er Cru Les Champeaux",
+      "appellation": "climat:gevrey-chambertin-premier-cru",
+      "places": [
+        "climat:gevrey-chambertin-premier-cru-champeaux"
+      ]
+    },
+    {
+      "wine_id": "domaine-georges-mugneret-gibourg-chambolle-musigny-premier-cru-les-feusselottes-rouge",
+      "producer_id": "domaine-georges-mugneret-gibourg",
+      "name": "Chambolle-Musigny 1er Cru Les Feusselottes",
+      "appellation": "climat:chambolle-musigny-premier-cru",
+      "places": [
+        "climat:chambolle-musigny-premier-cru-les-feusselottes"
+      ]
+    },
+    {
+      "wine_id": "domaine-bruno-clair-marsannay-vaudenelles-rouge",
+      "producer_id": "domaine-bruno-clair",
+      "name": "Marsannay Vaudenelles",
+      "appellation": "climat:marsannay",
+      "places": [
+        "lieudit:ld-21390-les-vaudenelles"
+      ]
+    },
+    {
+      "wine_id": "domaine-bruno-clair-marsannay-grasses-tetes-rouge",
+      "producer_id": "domaine-bruno-clair",
+      "name": "Marsannay Grasses Têtes",
+      "appellation": "climat:marsannay",
+      "places": [
+        "lieudit:ld-21390-les-grasses-tetes"
+      ]
+    },
+    {
+      "wine_id": "domaine-bruno-clair-chambolle-musigny-les-veroilles-rouge",
+      "producer_id": "domaine-bruno-clair",
+      "name": "Chambolle-Musigny Les Véroilles",
+      "appellation": "climat:chambolle-musigny",
+      "places": [
+        "lieudit:ld-21133-les-veroilles"
+      ]
+    },
+    {
+      "wine_id": "domaine-bruno-clair-morey-saint-denis-en-la-rue-de-vergy-rouge",
+      "producer_id": "domaine-bruno-clair",
+      "name": "Morey-Saint-Denis En la Rue de Vergy",
+      "appellation": "climat:morey-saint-denis",
+      "places": [
+        "lieudit:ld-21442-en-la-rue-de-vergy"
+      ]
+    },
+    {
+      "wine_id": "domaine-bruno-clair-gevrey-chambertin-premier-cazetiers-rouge",
+      "producer_id": "domaine-bruno-clair",
+      "name": "Gevrey-Chambertin 1er cru Cazetiers",
+      "appellation": "climat:gevrey-chambertin-premier-cru",
+      "places": [
+        "climat:gevrey-chambertin-premier-cru-les-cazetiers"
+      ]
+    },
+    {
+      "wine_id": "domaine-bruno-clair-morey-saint-denis-en-la-rue-de-vergy-blanc",
+      "producer_id": "domaine-bruno-clair",
+      "name": "Morey-Saint-Denis En la Rue de Vergy",
+      "appellation": "climat:morey-saint-denis",
+      "places": [
+        "lieudit:ld-21442-en-la-rue-de-vergy"
+      ]
+    },
+    {
+      "wine_id": "domaine-gerard-mugneret-chambolle-musigny-premier-charmes-rouge",
+      "producer_id": "domaine-gerard-mugneret",
+      "name": "Chambolle-Musigny 1er cru Charmes",
+      "appellation": "climat:chambolle-musigny-premier-cru",
+      "places": [
+        "climat:chambolle-musigny-premier-cru-les-charmes"
+      ]
+    },
+    {
+      "wine_id": "domaine-jean-claude-bachelet-puligny-montrachet-les-aubues-blanc",
+      "producer_id": "domaine-jean-claude-bachelet",
+      "name": "Puligny-Montrachet Les Aubues",
+      "appellation": "climat:puligny-montrachet",
+      "places": [
+        "lieudit:ld-21512-les-aubues"
+      ]
+    },
+    {
+      "wine_id": "domaine-arnaud-ente-meursault-les-petits-charrons-blanc",
+      "producer_id": "domaine-arnaud-ente",
+      "name": "Meursault Les Petits Charrons",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-petits-charrons"
+      ]
+    },
+    {
+      "wine_id": "domaine-arnaud-ente-volnay-premier-cru-les-santenots-du-milieu-rouge",
+      "producer_id": "domaine-arnaud-ente",
+      "name": "Volnay 1er Cru Les Santenots du Milieu",
+      "appellation": "climat:volnay-premier-cru-santenots",
+      "places": [
+        "lieudit:ld-21412-les-santenots-du-milieu"
+      ]
+    },
+    {
+      "wine_id": "domaine-benoit-moreau-chassagne-montrachet-les-charrieres-blanc",
+      "producer_id": "domaine-benoit-moreau",
+      "name": "Chassagne Montrachet Les Charrières",
+      "appellation": "climat:chassagne-montrachet",
+      "places": [
+        "lieudit:ld-21150-les-charrieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-lamy-caillat-saint-aubin-en-lebaupin-blanc",
+      "producer_id": "domaine-lamy-caillat",
+      "name": "Saint-Aubin En l’Ebaupin",
+      "appellation": "climat:saint-aubin",
+      "places": [
+        "lieudit:ld-21541-en-l-ebaupin"
+      ]
+    },
+    {
+      "wine_id": "domaine-des-comtes-lafon-meursault-clos-de-la-barre-blanc",
+      "producer_id": "domaine-des-comtes-lafon",
+      "name": "Meursault Clos De La Barre",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-clos-de-la-barre"
+      ]
+    },
+    {
+      "wine_id": "domaine-des-croix-aloxe-corton-les-boutieres-rouge",
+      "producer_id": "domaine-des-croix",
+      "name": "Aloxe-Corton Les Boutières",
+      "appellation": "climat:aloxe-corton",
+      "places": [
+        "lieudit:ld-21010-les-boutieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-etienne-sauzet-puligny-montrachet-les-enseigneres-blanc",
+      "producer_id": "domaine-etienne-sauzet",
+      "name": "Puligny-Montrachet Les Enseignères",
+      "appellation": "climat:puligny-montrachet",
+      "places": [
+        "lieudit:ld-21512-les-enseigneres"
+      ]
+    },
+    {
+      "wine_id": "domaine-jean-marc-vincent-auxey-duresses-les-hautes-blanc",
+      "producer_id": "domaine-jean-marc-vincent",
+      "name": "Auxey-Duresses Les Hautés",
+      "appellation": "climat:auxey-duresses",
+      "places": [
+        "lieudit:ld-21037-les-hautes"
+      ]
+    },
+    {
+      "wine_id": "domaine-jean-marc-vincent-santenay-les-potets-blanc",
+      "producer_id": "domaine-jean-marc-vincent",
+      "name": "Santenay Les Potets",
+      "appellation": "climat:santenay",
+      "places": [
+        "lieudit:ld-21582-les-potets"
+      ]
+    },
+    {
+      "wine_id": "domaine-dureuil-janthial-rully-maizieres-blanc",
+      "producer_id": "domaine-dureuil-janthial",
+      "name": "Rully Maizières",
+      "appellation": "climat:rully",
+      "places": [
+        "lieudit:ld-71378-maizieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-dureuil-janthial-rully-chene-blanc",
+      "producer_id": "domaine-dureuil-janthial",
+      "name": "Rully Chêne",
+      "appellation": "climat:rully",
+      "places": [
+        "lieudit:ld-71378-chene"
+      ]
+    },
+    {
+      "wine_id": "domaine-dureuil-janthial-rully-maizieres-rouge",
+      "producer_id": "domaine-dureuil-janthial",
+      "name": "Rully Maizières",
+      "appellation": "climat:rully",
+      "places": [
+        "lieudit:ld-71378-maizieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-denis-bachelet-gevrey-chambertin-les-evocelles-rouge",
+      "producer_id": "domaine-denis-bachelet",
+      "name": "Gevrey-Chambertin Les Evocelles",
+      "appellation": "climat:gevrey-chambertin",
+      "places": [
+        "lieudit:ld-21110-les-evocelles"
+      ]
+    },
+    {
+      "wine_id": "domaine-duroche-gevrey-chambertin-champ-rouge",
+      "producer_id": "domaine-duroche",
+      "name": "Gevrey-Chambertin Champ",
+      "appellation": "climat:gevrey-chambertin",
+      "places": [
+        "lieudit:ld-21110-champ"
+      ]
+    },
+    {
+      "wine_id": "domaine-duroche-gevrey-chambertin-les-jeunes-rois-rouge",
+      "producer_id": "domaine-duroche",
+      "name": "Gevrey-Chambertin Les Jeunes Rois",
+      "appellation": "climat:gevrey-chambertin",
+      "places": [
+        "lieudit:ld-21110-les-jeunes-rois"
+      ]
+    },
+    {
+      "wine_id": "domaine-duroche-gevrey-chambertin-aux-etelois-rouge",
+      "producer_id": "domaine-duroche",
+      "name": "Gevrey-Chambertin Aux Etelois",
+      "appellation": "climat:gevrey-chambertin",
+      "places": [
+        "lieudit:ld-21295-aux-etelois"
+      ]
+    },
+    {
+      "wine_id": "domaine-duroche-gevrey-chambertin-premier-les-champeaux-rouge",
+      "producer_id": "domaine-duroche",
+      "name": "Gevrey-Chambertin 1er cru Les Champeaux",
+      "appellation": "climat:gevrey-chambertin-premier-cru",
+      "places": [
+        "climat:gevrey-chambertin-premier-cru-champeaux"
+      ]
+    },
+    {
+      "wine_id": "domaine-joseph-roty-gevrey-chambertin-champs-chenys-rouge",
+      "producer_id": "domaine-joseph-roty",
+      "name": "Gevrey-Chambertin Champs Chenys",
+      "appellation": "climat:gevrey-chambertin",
+      "places": [
+        "lieudit:ld-21295-champs-chenys"
+      ]
+    },
+    {
+      "wine_id": "domaine-hudelot-noellat-nuits-saint-georges-au-bas-de-combe-rouge",
+      "producer_id": "domaine-hudelot-noellat",
+      "name": "Nuits-St-Georges Au Bas de Combe",
+      "appellation": "climat:nuits-saint-georges",
+      "places": [
+        "lieudit:ld-21464-au-bas-de-combe"
+      ]
+    },
+    {
+      "wine_id": "domaine-louis-boillot-volnay-les-grands-poisots-rouge",
+      "producer_id": "domaine-louis-boillot",
+      "name": "Volnay Les Grands Poisots",
+      "appellation": "climat:volnay",
+      "places": [
+        "lieudit:ld-21712-les-grands-poisots"
+      ]
+    },
+    {
+      "wine_id": "domaine-louis-boillot-moulin-a-vent-vieilles-vignes-rouge",
+      "producer_id": "domaine-louis-boillot",
+      "name": "Moulin-à-Vent Vieilles Vignes",
+      "appellation": "",
+      "places": [
+        "lieudit:ld-71378-moulin-a-vent"
+      ]
+    },
+    {
+      "wine_id": "domaine-arnoux-lachaux-nuits-saint-georges-les-poisets-rouge",
+      "producer_id": "domaine-arnoux-lachaux",
+      "name": "Nuits-Saint-Georges Les Poisets",
+      "appellation": "climat:nuits-saint-georges",
+      "places": [
+        "lieudit:ld-21464-les-poisets"
+      ]
+    },
+    {
+      "wine_id": "domaine-arnoux-lachaux-vosne-romanee-les-hautes-maizieres-rouge",
+      "producer_id": "domaine-arnoux-lachaux",
+      "name": "Vosne-Romanée Les Hautes Maizières",
+      "appellation": "climat:vosne-romanee",
+      "places": [
+        "lieudit:ld-21714-hautes-maizieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-sylvain-cathiard-chambolle-musigny-les-clos-de-lorme-rouge",
+      "producer_id": "domaine-sylvain-cathiard",
+      "name": "Chambolle-Musigny Les Clos de l’Orme",
+      "appellation": "climat:chambolle-musigny",
+      "places": [
+        "lieudit:ld-21133-le-clos-de-l-orme"
+      ]
+    },
+    {
+      "wine_id": "domaine-bernard-bonin-meursault-les-tillets-blanc",
+      "producer_id": "domaine-bernard-bonin",
+      "name": "Meursault Les Tillets",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-tillets"
+      ]
+    },
+    {
+      "wine_id": "domaine-bernard-bonin-meursault-limozin-blanc",
+      "producer_id": "domaine-bernard-bonin",
+      "name": "Meursault Limozin",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-le-limozin"
+      ]
+    },
+    {
+      "wine_id": "domaine-bernard-bonin-meursault-premier-les-charmes-du-milieu-blanc",
+      "producer_id": "domaine-bernard-bonin",
+      "name": "Meursault 1er Cru Les Charmes du Milieu",
+      "appellation": "climat:meursault-premier-cru",
+      "places": [
+        "climat:meursault-premier-cru-charmes"
+      ]
+    },
+    {
+      "wine_id": "domaine-bernard-bonin-meursault-le-limozin-blanc",
+      "producer_id": "domaine-bernard-bonin",
+      "name": "Meursault Le Limozin",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-le-limozin"
+      ]
+    },
+    {
+      "wine_id": "domaine-bernard-bonin-meursault-les-narvaux-dessous-blanc",
+      "producer_id": "domaine-bernard-bonin",
+      "name": "Meursault Les Narvaux-Dessous",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-narvaux-dessous"
+      ]
+    },
+    {
+      "wine_id": "domaine-henri-boillot-meursault-premier-les-genevrieres-blanc",
+      "producer_id": "domaine-henri-boillot",
+      "name": "Meursault 1er Cru Les Genevrières",
+      "appellation": "climat:meursault-premier-cru",
+      "places": [
+        "climat:meursault-premier-cru-genevrieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-henri-germain-meursault-chevalieres-blanc",
+      "producer_id": "domaine-henri-germain",
+      "name": "Meursault Chevalières",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-chevalieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-roulot-meursault-les-luchets-blanc",
+      "producer_id": "domaine-roulot",
+      "name": "Meursault Les Luchets",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-luchets"
+      ]
+    },
+    {
+      "wine_id": "domaine-roulot-meursault-meix-chavaux-blanc",
+      "producer_id": "domaine-roulot",
+      "name": "Meursault Meix Chavaux",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-meix-chavaux"
+      ]
+    },
+    {
+      "wine_id": "domaine-vincent-girardin-corton-perrieres-rouge",
+      "producer_id": "domaine-vincent-girardin",
+      "name": "Corton Perrières Grand Cru",
+      "appellation": "climat:corton",
+      "places": [
+        "climat:corton-les-perrieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-vincent-girardin-pommard-les-noizons-rouge",
+      "producer_id": "domaine-vincent-girardin",
+      "name": "Pommard Les Noizons",
+      "appellation": "climat:pommard",
+      "places": [
+        "lieudit:ld-21492-les-noizons"
+      ]
+    },
+    {
+      "wine_id": "domaine-vincent-girardin-chassagne-montrachet-premier-cru-le-cailleret-blanc",
+      "producer_id": "domaine-vincent-girardin",
+      "name": "Chassagne-Montrachet 1er Cru Le Cailleret",
+      "appellation": "climat:chassagne-montrachet-premier-cru",
+      "places": [
+        "climat:chassagne-montrachet-premier-cru-cailleret"
+      ]
+    },
+    {
+      "wine_id": "domaine-vincent-girardin-meursault-les-casse-tetes-blanc",
+      "producer_id": "domaine-vincent-girardin",
+      "name": "Meursault Les Casse-Têtes",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-casse-tetes"
+      ]
+    },
+    {
+      "wine_id": "domaine-vincent-girardin-meursault-les-tillets-blanc",
+      "producer_id": "domaine-vincent-girardin",
+      "name": "Meursault Les Tillets",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-tillets"
+      ]
+    },
+    {
+      "wine_id": "domaine-vincent-girardin-meursault-le-limozin-blanc",
+      "producer_id": "domaine-vincent-girardin",
+      "name": "Meursault Le Limozin",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-le-limozin"
+      ]
+    },
+    {
+      "wine_id": "domaine-vincent-girardin-saint-romain-sous-le-chateau-blanc",
+      "producer_id": "domaine-vincent-girardin",
+      "name": "Saint-Romain Sous-le-Château",
+      "appellation": "climat:saint-romain",
+      "places": [
+        "lieudit:ld-21569-sous-le-chateau"
+      ]
+    },
+    {
+      "wine_id": "domaine-michel-lafarge-beaune-premier-greves-rouge",
+      "producer_id": "domaine-michel-lafarge",
+      "name": "Beaune 1er cru Grèves",
+      "appellation": "climat:beaune-premier-cru",
+      "places": [
+        "climat:beaune-premier-cru-les-greves"
+      ]
+    },
+    {
+      "wine_id": "benjamin-leroux-monthelie-les-duresses-blanc",
+      "producer_id": "benjamin-leroux",
+      "name": "Monthelie Les Duresses",
+      "appellation": "climat:monthelie",
+      "places": [
+        "lieudit:ld-21428-les-duresses"
+      ]
+    },
+    {
+      "wine_id": "benjamin-leroux-saint-romain-sous-le-chateau-blanc",
+      "producer_id": "benjamin-leroux",
+      "name": "Saint-Romain Sous Le Château",
+      "appellation": "climat:saint-romain",
+      "places": [
+        "lieudit:ld-21569-sous-le-chateau"
+      ]
+    },
+    {
+      "wine_id": "benjamin-leroux-meursault-blagny-premier-cru-la-piece-sous-le-bois-blanc",
+      "producer_id": "benjamin-leroux",
+      "name": "Meursault-Blagny 1er Cru La Pièce Sous Le Bois",
+      "appellation": "climat:meursault",
+      "places": [
+        "climat:meursault-premier-cru-blagny"
+      ]
+    },
+    {
+      "wine_id": "louis-jadot-chambolle-musigny-premier-cru-les-feusselottes-rouge",
+      "producer_id": "louis-jadot",
+      "name": "Chambolle Musigny 1er Cru Les Feusselottes",
+      "appellation": "climat:chambolle-musigny-premier-cru",
+      "places": [
+        "climat:chambolle-musigny-premier-cru-les-feusselottes"
+      ]
+    },
+    {
+      "wine_id": "domaine-pierre-yves-colin-morey-saint-aubin-le-banc-blanc",
+      "producer_id": "domaine-pierre-yves-colin-morey",
+      "name": "Saint-Aubin Le Banc",
+      "appellation": "climat:saint-aubin",
+      "places": [
+        "lieudit:ld-21541-le-banc"
+      ]
+    },
+    {
+      "wine_id": "domaine-henri-gilles-buisson-volnay-premier-cru-chanlin-rouge",
+      "producer_id": "domaine-henri-gilles-buisson",
+      "name": "Volnay 1er Cru Chanlin",
+      "appellation": "climat:volnay-premier-cru",
+      "places": [
+        "lieudit:ld-21712-chanlin"
+      ]
+    },
+    {
+      "wine_id": "domaine-henri-gilles-buisson-saint-romain-sous-roche-rouge",
+      "producer_id": "domaine-henri-gilles-buisson",
+      "name": "Saint-Romain Sous Roche",
+      "appellation": "climat:saint-romain",
+      "places": [
+        "lieudit:ld-21569-sous-roche"
+      ]
+    },
+    {
+      "wine_id": "domaine-berthaut-gerbet-fixin-les-crais-rouge",
+      "producer_id": "domaine-berthaut-gerbet",
+      "name": "Fixin Les Crais",
+      "appellation": "climat:fixin",
+      "places": [
+        "lieudit:ld-21265-les-crais"
+      ]
+    },
+    {
+      "wine_id": "domaine-berthaut-gerbet-fixin-en-combe-roy-rouge",
+      "producer_id": "domaine-berthaut-gerbet",
+      "name": "Fixin En Combe Roy",
+      "appellation": "climat:fixin",
+      "places": [
+        "lieudit:ld-21265-en-combe-roy"
+      ]
+    },
+    {
+      "wine_id": "domaine-berthaut-gerbet-fixin-les-clos-rouge",
+      "producer_id": "domaine-berthaut-gerbet",
+      "name": "Fixin Les Clos",
+      "appellation": "climat:fixin",
+      "places": [
+        "lieudit:ld-21265-les-clos"
+      ]
+    },
+    {
+      "wine_id": "domaine-berthaut-gerbet-fixin-premier-les-arvelets-rouge",
+      "producer_id": "domaine-berthaut-gerbet",
+      "name": "Fixin 1er cru Les Arvelets",
+      "appellation": "climat:fixin-premier-cru",
+      "places": [
+        "climat:fixin-premier-cru-arvelets"
+      ]
+    },
+    {
+      "wine_id": "domaine-berthaut-gerbet-vosne-romanee-premier-les-petits-monts-rouge",
+      "producer_id": "domaine-berthaut-gerbet",
+      "name": "Vosne-Romanée 1er cru Les Petits Monts",
+      "appellation": "climat:vosne-romanee-premier-cru",
+      "places": [
+        "climat:vosne-romanee-premier-cru-les-petis-monts"
+      ]
+    },
+    {
+      "wine_id": "domaine-sylvain-pataille-marsannay-grasses-tetes-rouge",
+      "producer_id": "domaine-sylvain-pataille",
+      "name": "Marsannay Grasses Têtes",
+      "appellation": "climat:marsannay",
+      "places": [
+        "lieudit:ld-21390-les-grasses-tetes"
+      ]
+    },
+    {
+      "wine_id": "domaine-sylvain-pataille-marsannay-clos-du-roy-rouge",
+      "producer_id": "domaine-sylvain-pataille",
+      "name": "Marsannay Clos du Roy",
+      "appellation": "climat:marsannay",
+      "places": [
+        "lieudit:ld-21166-clos-du-roy"
+      ]
+    },
+    {
+      "wine_id": "domaine-charles-audoin-marsannay-clos-du-roy-rouge",
+      "producer_id": "domaine-charles-audoin",
+      "name": "Marsannay Clos du Roy",
+      "appellation": "climat:marsannay",
+      "places": [
+        "lieudit:ld-21166-clos-du-roy"
+      ]
+    },
+    {
+      "wine_id": "domaine-charles-audoin-marsannay-clos-de-jeu-rouge",
+      "producer_id": "domaine-charles-audoin",
+      "name": "Marsannay Clos de Jeu",
+      "appellation": "climat:marsannay",
+      "places": [
+        "lieudit:ld-21390-le-clos-de-jeu"
+      ]
+    },
+    {
+      "wine_id": "domaine-charles-audoin-marsannay-au-champ-salomon-rouge",
+      "producer_id": "domaine-charles-audoin",
+      "name": "Marsannay Au Champ Salomon",
+      "appellation": "climat:marsannay",
+      "places": [
+        "lieudit:ld-21200-au-champ-salomon"
+      ]
+    },
+    {
+      "wine_id": "domaine-charles-audoin-marsannay-les-favieres-rouge",
+      "producer_id": "domaine-charles-audoin",
+      "name": "Marsannay Les Favières",
+      "appellation": "climat:marsannay",
+      "places": [
+        "lieudit:ld-21390-les-favieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-charles-audoin-fixin-le-rozier-rouge",
+      "producer_id": "domaine-charles-audoin",
+      "name": "Fixin Le Rozier",
+      "appellation": "climat:fixin",
+      "places": [
+        "lieudit:ld-21265-le-rozier"
+      ]
+    },
+    {
+      "wine_id": "domaine-charles-audoin-pommard-en-mareau-rouge",
+      "producer_id": "domaine-charles-audoin",
+      "name": "Pommard En Mareau",
+      "appellation": "climat:pommard",
+      "places": [
+        "lieudit:ld-21492-en-mareau"
+      ]
+    },
+    {
+      "wine_id": "domaine-charles-audoin-marsannay-clos-du-roy-blanc",
+      "producer_id": "domaine-charles-audoin",
+      "name": "Marsannay Clos du Roy",
+      "appellation": "climat:marsannay",
+      "places": [
+        "lieudit:ld-21166-clos-du-roy"
+      ]
+    },
+    {
+      "wine_id": "domaine-felettig-chambolle-musigny-premier-cru-les-feusselottes-rouge",
+      "producer_id": "domaine-felettig",
+      "name": "Chambolle-Musigny 1er Cru Les Feusselottes",
+      "appellation": "climat:chambolle-musigny-premier-cru",
+      "places": [
+        "climat:chambolle-musigny-premier-cru-les-feusselottes"
+      ]
+    },
+    {
+      "wine_id": "domaine-felettig-gevrey-chambertin-la-justice-rouge",
+      "producer_id": "domaine-felettig",
+      "name": "Gevrey-Chambertin La Justice",
+      "appellation": "climat:gevrey-chambertin",
+      "places": [
+        "lieudit:ld-21295-la-justice"
+      ]
+    },
+    {
+      "wine_id": "domaine-fourrier-gevrey-chambertin-aux-echezeaux-rouge",
+      "producer_id": "domaine-fourrier",
+      "name": "Gevrey-Chambertin Aux Echezeaux",
+      "appellation": "climat:gevrey-chambertin",
+      "places": [
+        "lieudit:ld-21295-aux-echezeaux"
+      ]
+    },
+    {
+      "wine_id": "domaine-fourrier-morey-saint-denis-clos-solon-rouge",
+      "producer_id": "domaine-fourrier",
+      "name": "Morey-Saint-Denis Clos Solon",
+      "appellation": "climat:morey-saint-denis",
+      "places": [
+        "lieudit:ld-21442-clos-solon"
+      ]
+    },
+    {
+      "wine_id": "domaine-hubert-lignier-morey-saint-denis-tres-girard-rouge",
+      "producer_id": "domaine-hubert-lignier",
+      "name": "Morey-Saint-Denis Très Girard",
+      "appellation": "climat:morey-saint-denis",
+      "places": [
+        "lieudit:ld-21442-tres-girard"
+      ]
+    },
+    {
+      "wine_id": "domaine-hubert-lignier-nuits-saint-georges-les-poisets-rouge",
+      "producer_id": "domaine-hubert-lignier",
+      "name": "Nuits-Saint-Georges Les Poisets",
+      "appellation": "climat:nuits-saint-georges",
+      "places": [
+        "lieudit:ld-21464-les-poisets"
+      ]
+    },
+    {
+      "wine_id": "domaine-hubert-lignier-gevrey-chambertin-les-seuvrees-rouge",
+      "producer_id": "domaine-hubert-lignier",
+      "name": "Gevrey-Chambertin Les Seuvrées",
+      "appellation": "climat:gevrey-chambertin",
+      "places": [
+        "lieudit:ld-21295-les-seuvrees"
+      ]
+    },
+    {
+      "wine_id": "domaine-hubert-lignier-chambolle-musigny-les-bussieres-rouge",
+      "producer_id": "domaine-hubert-lignier",
+      "name": "Chambolle-Musigny Les Bussières",
+      "appellation": "climat:chambolle-musigny",
+      "places": [
+        "lieudit:ld-21133-les-bussieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-hubert-lignier-pommard-en-brescul-rouge",
+      "producer_id": "domaine-hubert-lignier",
+      "name": "Pommard En Brescul",
+      "appellation": "climat:pommard",
+      "places": [
+        "lieudit:ld-21492-en-brescul"
+      ]
+    },
+    {
+      "wine_id": "domaine-hubert-lignier-fixin-champs-de-vosger-blanc",
+      "producer_id": "domaine-hubert-lignier",
+      "name": "Fixin Champs de Vosger",
+      "appellation": "climat:fixin",
+      "places": [
+        "lieudit:ld-21265-champs-de-vosger"
+      ]
+    },
+    {
+      "wine_id": "domaine-jobard-morey-meursault-en-la-barre-rouge",
+      "producer_id": "domaine-jobard-morey",
+      "name": "Meursault En la Barre",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-en-la-barre"
+      ]
+    },
+    {
+      "wine_id": "domaine-jobard-morey-meursault-les-tillets-blanc",
+      "producer_id": "domaine-jobard-morey",
+      "name": "Meursault Les Tillets",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-tillets"
+      ]
+    },
+    {
+      "wine_id": "domaine-anne-boisson-meursault-sous-la-velle-blanc",
+      "producer_id": "domaine-anne-boisson",
+      "name": "Meursault Sous la Velle",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-sous-la-velle"
+      ]
+    },
+    {
+      "wine_id": "domaine-ballot-millot-pommard-premier-charmots-rouge",
+      "producer_id": "domaine-ballot-millot",
+      "name": "Pommard 1er cru Charmots",
+      "appellation": "climat:pommard-premier-cru",
+      "places": [
+        "climat:pommard-premier-cru-les-charmots"
+      ]
+    },
+    {
+      "wine_id": "domaine-ballot-millot-pommard-premier-pezerolles-rouge",
+      "producer_id": "domaine-ballot-millot",
+      "name": "Pommard 1er cru Pézerolles",
+      "appellation": "climat:pommard-premier-cru",
+      "places": [
+        "climat:pommard-premier-cru-les-pezerolles"
+      ]
+    },
+    {
+      "wine_id": "domaine-ballot-millot-meursault-les-criots-blanc",
+      "producer_id": "domaine-ballot-millot",
+      "name": "Meursault Les Criots",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-criots"
+      ]
+    },
+    {
+      "wine_id": "domaine-ballot-millot-meursault-premier-boucheres-blanc",
+      "producer_id": "domaine-ballot-millot",
+      "name": "Meursault 1er cru Bouchères",
+      "appellation": "climat:meursault-premier-cru",
+      "places": [
+        "climat:meursault-premier-cru-les-boucheres"
+      ]
+    },
+    {
+      "wine_id": "domaine-buisson-charles-corton-clos-du-roi-rouge",
+      "producer_id": "domaine-buisson-charles",
+      "name": "Corton-Clos du Roi Grand Cru",
+      "appellation": "climat:corton",
+      "places": [
+        "climat:corton-le-clos-du-roi"
+      ]
+    },
+    {
+      "wine_id": "domaine-buisson-charles-pommard-en-mareau-rouge",
+      "producer_id": "domaine-buisson-charles",
+      "name": "Pommard En Mareau",
+      "appellation": "climat:pommard",
+      "places": [
+        "lieudit:ld-21492-en-mareau"
+      ]
+    },
+    {
+      "wine_id": "domaine-camille-guillaume-boillot-puligny-montrachet-les-enseigneres-blanc",
+      "producer_id": "domaine-camille-guillaume-boillot",
+      "name": "Puligny-Montrachet Les Enseignères",
+      "appellation": "climat:puligny-montrachet",
+      "places": [
+        "lieudit:ld-21512-les-enseigneres"
+      ]
+    },
+    {
+      "wine_id": "domaine-pierre-boisson-meursault-les-perchots-blanc",
+      "producer_id": "domaine-pierre-boisson",
+      "name": "Meursault Les Perchots",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-perchots"
+      ]
+    },
+    {
+      "wine_id": "domaine-pierre-boisson-auxey-duresses-les-cloux-blanc",
+      "producer_id": "domaine-pierre-boisson",
+      "name": "Auxey-Duresses Les Cloux",
+      "appellation": "climat:auxey-duresses",
+      "places": [
+        "lieudit:ld-21037-les-cloux"
+      ]
+    },
+    {
+      "wine_id": "domaine-pierre-boisson-rully-les-cailloux-blanc",
+      "producer_id": "domaine-pierre-boisson",
+      "name": "Rully Les Cailloux",
+      "appellation": "climat:rully",
+      "places": [
+        "lieudit:ld-71378-les-cailloux"
+      ]
+    },
+    {
+      "wine_id": "domaine-pierre-girardin-chassagne-montrachet-clos-reland-blanc",
+      "producer_id": "domaine-pierre-girardin",
+      "name": "Chassagne-Montrachet \"Clos Reland\"",
+      "appellation": "climat:chassagne-montrachet",
+      "places": [
+        "lieudit:ld-21150-les-clos-reland"
+      ]
+    },
+    {
+      "wine_id": "domaine-pierre-girardin-chassagne-montrachet-les-chenes-blanc",
+      "producer_id": "domaine-pierre-girardin",
+      "name": "Chassagne-Montrachet \"Les Chenes\"",
+      "appellation": "climat:chassagne-montrachet",
+      "places": [
+        "lieudit:ld-21150-les-chenes"
+      ]
+    },
+    {
+      "wine_id": "domaine-pierre-girardin-meursault-le-limozin-blanc",
+      "producer_id": "domaine-pierre-girardin",
+      "name": "Meursault \"Le Limozin\"",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-le-limozin"
+      ]
+    },
+    {
+      "wine_id": "domaine-pierre-girardin-meursault-les-grands-charrons-blanc",
+      "producer_id": "domaine-pierre-girardin",
+      "name": "Meursault \"Les Grands Charrons\"",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-grands-charrons"
+      ]
+    },
+    {
+      "wine_id": "domaine-pierre-girardin-meursault-tillets-blanc",
+      "producer_id": "domaine-pierre-girardin",
+      "name": "Meursault \"Tillets\"",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-tillets"
+      ]
+    },
+    {
+      "wine_id": "domaine-pierre-girardin-puligny-montrachet-le-trezin-blanc",
+      "producer_id": "domaine-pierre-girardin",
+      "name": "Puligny-Montrachet \"Le Trezin\"",
+      "appellation": "climat:puligny-montrachet",
+      "places": [
+        "lieudit:ld-21512-le-trezin"
+      ]
+    },
+    {
+      "wine_id": "domaine-pierre-girardin-puligny-montrachet-les-enseigneres-blanc",
+      "producer_id": "domaine-pierre-girardin",
+      "name": "Puligny-Montrachet \"Les Enseigneres\"",
+      "appellation": "climat:puligny-montrachet",
+      "places": [
+        "lieudit:ld-21512-les-enseigneres"
+      ]
+    },
+    {
+      "wine_id": "domaine-pierre-girardin-vosne-romanee-les-damaudes-rouge",
+      "producer_id": "domaine-pierre-girardin",
+      "name": "Vosne-Romanee \"Les Damaudes\"",
+      "appellation": "climat:vosne-romanee",
+      "places": [
+        "lieudit:ld-21714-les-damaudes"
+      ]
+    },
+    {
+      "wine_id": "domaine-pierre-morey-meursault-les-terres-blanches-blanc",
+      "producer_id": "domaine-pierre-morey",
+      "name": "Meursault Les Terres Blanches",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-terres-blanches"
+      ]
+    },
+    {
+      "wine_id": "domaine-vincent-dancer-meursault-les-corbins-blanc",
+      "producer_id": "domaine-vincent-dancer",
+      "name": "Meursault Les Corbins",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-corbins"
+      ]
+    },
+    {
+      "wine_id": "domaine-vincent-dancer-meursault-les-grands-charrons-blanc",
+      "producer_id": "domaine-vincent-dancer",
+      "name": "Meursault Les Grands Charrons",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-grands-charrons"
+      ]
+    },
+    {
+      "wine_id": "domaine-vincent-dancer-pommard-les-perrieres-rouge",
+      "producer_id": "domaine-vincent-dancer",
+      "name": "Pommard Les Perrières",
+      "appellation": "climat:pommard",
+      "places": [
+        "lieudit:ld-21492-les-perrieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-thomas-collardot-puligny-montrachet-les-houlieres-blanc",
+      "producer_id": "domaine-thomas-collardot",
+      "name": "Puligny-Montrachet Les Houlières",
+      "appellation": "climat:puligny-montrachet",
+      "places": [
+        "lieudit:ld-21512-les-houlieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-thomas-collardot-puligny-montrachet-au-paupillot-blanc",
+      "producer_id": "domaine-thomas-collardot",
+      "name": "Puligny-Montrachet Au Paupillot",
+      "appellation": "climat:puligny-montrachet",
+      "places": [
+        "lieudit:ld-21512-au-paupillot"
+      ]
+    },
+    {
+      "wine_id": "domaine-thomas-collardot-puligny-montrachet-derriere-la-velle-blanc",
+      "producer_id": "domaine-thomas-collardot",
+      "name": "Puligny-Montrachet Derrière la Velle",
+      "appellation": "climat:puligny-montrachet",
+      "places": [
+        "lieudit:ld-21512-derriere-la-velle"
+      ]
+    },
+    {
+      "wine_id": "domaine-thomas-collardot-puligny-montrachet-la-rue-aux-vaches-blanc",
+      "producer_id": "domaine-thomas-collardot",
+      "name": "Puligny-Montrachet La Rue aux Vaches",
+      "appellation": "climat:puligny-montrachet",
+      "places": [
+        "lieudit:ld-21512-la-rue-aux-vaches"
+      ]
+    },
+    {
+      "wine_id": "domaine-thomas-collardot-puligny-montrachet-les-nosroyes-blanc",
+      "producer_id": "domaine-thomas-collardot",
+      "name": "Puligny-Montrachet Les Nosroyes",
+      "appellation": "climat:puligny-montrachet",
+      "places": [
+        "lieudit:ld-21512-les-nosroyes"
+      ]
+    },
+    {
+      "wine_id": "domaine-thomas-collardot-puligny-montrachet-les-enseigneres-blanc",
+      "producer_id": "domaine-thomas-collardot",
+      "name": "Puligny-Montrachet Les Enseignères",
+      "appellation": "climat:puligny-montrachet",
+      "places": [
+        "lieudit:ld-21512-les-enseigneres"
+      ]
+    },
+    {
+      "wine_id": "bouchard-pere-fils-mercurey-clos-l-eveque-premier-rouge",
+      "producer_id": "bouchard-pere-fils",
+      "name": "Mercurey Clos l'Evêque 1er cru",
+      "appellation": "climat:mercurey",
+      "places": [
+        "climat:mercurey-premier-cru-le-clos-l-eveque"
+      ]
+    },
+    {
+      "wine_id": "bouchard-pere-fils-beaune-premier-marconnets-rouge",
+      "producer_id": "bouchard-pere-fils",
+      "name": "Beaune 1er cru Marconnets",
+      "appellation": "climat:beaune-premier-cru",
+      "places": [
+        "climat:beaune-premier-cru-les-marconnets"
+      ]
+    },
+    {
+      "wine_id": "bouchard-pere-fils-beaune-premier-teurons-rouge",
+      "producer_id": "bouchard-pere-fils",
+      "name": "Beaune 1er cru Teurons",
+      "appellation": "climat:beaune-premier-cru",
+      "places": [
+        "climat:beaune-premier-cru-les-teurons"
+      ]
+    },
+    {
+      "wine_id": "bouchard-pere-fils-beaune-premier-greves-vigne-de-l-enfant-jesus-rouge",
+      "producer_id": "bouchard-pere-fils",
+      "name": "Beaune 1er cru Grèves Vigne de l'Enfant Jésus",
+      "appellation": "climat:beaune-premier-cru",
+      "places": [
+        "climat:beaune-premier-cru-les-greves"
+      ]
+    },
+    {
+      "wine_id": "bouchard-pere-fils-pommard-premier-pezerolles-rouge",
+      "producer_id": "bouchard-pere-fils",
+      "name": "Pommard 1er cru Pézerolles",
+      "appellation": "climat:pommard-premier-cru",
+      "places": [
+        "climat:pommard-premier-cru-les-pezerolles"
+      ]
+    },
+    {
+      "wine_id": "bouchard-pere-fils-volnay-premier-caillerets-ancienne-cuvee-carnot-rouge",
+      "producer_id": "bouchard-pere-fils",
+      "name": "Volnay 1er cru Caillerets - Ancienne Cuvée Carnot",
+      "appellation": "climat:volnay-premier-cru",
+      "places": [
+        "climat:volnay-premier-cru-les-caillerets"
+      ]
+    },
+    {
+      "wine_id": "bouchard-pere-fils-vosne-romanee-les-suchots-premier-rouge",
+      "producer_id": "bouchard-pere-fils",
+      "name": "Vosne-Romanée les Suchots 1er cru",
+      "appellation": "climat:vosne-romanee",
+      "places": [
+        "climat:vosne-romanee-premier-cru-les-suchots"
+      ]
+    },
+    {
+      "wine_id": "bouchard-pere-fils-meursault-premier-boucheres-blanc",
+      "producer_id": "bouchard-pere-fils",
+      "name": "Meursault 1er cru Bouchères",
+      "appellation": "climat:meursault-premier-cru",
+      "places": [
+        "climat:meursault-premier-cru-les-boucheres"
+      ]
+    },
+    {
+      "wine_id": "domaine-alain-gras-auxey-duresses-les-crais-blanc",
+      "producer_id": "domaine-alain-gras",
+      "name": "Auxey-Duresses Les Crais",
+      "appellation": "climat:auxey-duresses",
+      "places": [
+        "lieudit:ld-21037-les-crais"
+      ]
+    },
+    {
+      "wine_id": "domaine-alain-gras-meursault-les-tillets-blanc",
+      "producer_id": "domaine-alain-gras",
+      "name": "Meursault Les Tillets",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-tillets"
+      ]
+    },
+    {
+      "wine_id": "domaine-alain-gras-meursault-les-criots-blanc",
+      "producer_id": "domaine-alain-gras",
+      "name": "Meursault Les Criots",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-criots"
+      ]
+    },
+    {
+      "wine_id": "domaine-joseph-colin-puligny-montrachet-le-trezin-blanc",
+      "producer_id": "domaine-joseph-colin",
+      "name": "Puligny-Montrachet 'Le Trezin'",
+      "appellation": "climat:puligny-montrachet",
+      "places": [
+        "lieudit:ld-21512-le-trezin"
+      ]
+    },
+    {
+      "wine_id": "domaine-lafouge-auxey-duresses-les-boutonniers-blanc",
+      "producer_id": "domaine-lafouge",
+      "name": "Auxey-Duresses Les Boutonniers",
+      "appellation": "climat:auxey-duresses",
+      "places": [
+        "lieudit:ld-21037-les-boutonniers"
+      ]
+    },
+    {
+      "wine_id": "domaine-pierre-guillemot-savigny-les-beaune-les-grands-picotins-rouge",
+      "producer_id": "domaine-pierre-guillemot",
+      "name": "Savigny-lès-Beaune Les Grands Picotins",
+      "appellation": "climat:savigny-les-beaune",
+      "places": [
+        "lieudit:ld-21590-grands-picotins"
+      ]
+    },
+    {
+      "wine_id": "domaine-rapet-savigny-les-beaune-premier-cru-aux-fournaux-rouge",
+      "producer_id": "domaine-rapet",
+      "name": "Savigny-lès-Beaune 1er Cru Aux Fournaux",
+      "appellation": "climat:savigny-les-beaune-premier-cru",
+      "places": [
+        "lieudit:ld-21590-aux-fournaux"
+      ]
+    },
+    {
+      "wine_id": "domaine-yvon-clerget-volnay-les-petits-poisots-rouge",
+      "producer_id": "domaine-yvon-clerget",
+      "name": "Volnay Les Petits Poisots",
+      "appellation": "climat:volnay",
+      "places": [
+        "lieudit:ld-21712-les-petits-poisots"
+      ]
+    },
+    {
+      "wine_id": "domaine-yvon-clerget-volnay-premier-les-santenots-rouge",
+      "producer_id": "domaine-yvon-clerget",
+      "name": "Volnay 1er cru Les Santenots",
+      "appellation": "climat:volnay-premier-cru",
+      "places": [
+        "climat:volnay-premier-cru-santenots"
+      ]
+    },
+    {
+      "wine_id": "domaine-yvon-clerget-volnay-premier-mitans-rouge",
+      "producer_id": "domaine-yvon-clerget",
+      "name": "Volnay 1er cru Mitans",
+      "appellation": "climat:volnay-premier-cru",
+      "places": [
+        "climat:volnay-premier-cru-les-mitans"
+      ]
+    },
+    {
+      "wine_id": "domaine-yvon-clerget-volnay-premier-en-champans-rouge",
+      "producer_id": "domaine-yvon-clerget",
+      "name": "Volnay 1er cru En Champans",
+      "appellation": "climat:volnay-premier-cru",
+      "places": [
+        "lieudit:ld-21712-en-champans"
+      ]
+    },
+    {
+      "wine_id": "domaine-yvon-clerget-meursault-les-chevalieres-blanc",
+      "producer_id": "domaine-yvon-clerget",
+      "name": "Meursault Les Chevalières",
+      "appellation": "climat:meursault",
+      "places": [
+        "lieudit:ld-21412-les-chevalieres"
+      ]
+    },
+    {
+      "wine_id": "domaine-maxime-cottenceau-givry-champ-pourot-rouge",
+      "producer_id": "domaine-maxime-cottenceau",
+      "name": "Givry Champ Pourot",
+      "appellation": "climat:givry",
+      "places": [
+        "lieudit:ld-71221-champ-pourot"
+      ]
+    },
+    {
+      "wine_id": "domaine-maxime-cottenceau-mercurey-la-chagnee-rouge",
+      "producer_id": "domaine-maxime-cottenceau",
+      "name": "Mercurey La Chagnée",
+      "appellation": "climat:mercurey",
+      "places": [
+        "lieudit:ld-71459-la-chagnee"
+      ]
+    },
+    {
+      "wine_id": "domaine-maxime-cottenceau-givry-champ-pourot-blanc",
+      "producer_id": "domaine-maxime-cottenceau",
+      "name": "Givry Champ Pourot",
+      "appellation": "climat:givry",
+      "places": [
+        "lieudit:ld-71221-champ-pourot"
+      ]
+    },
+    {
+      "wine_id": "domaine-maxime-cottenceau-montagny-les-preaux-blanc",
+      "producer_id": "domaine-maxime-cottenceau",
+      "name": "Montagny Les Préaux",
+      "appellation": "climat:montagny",
+      "places": [
+        "lieudit:ld-71485-les-preaux"
+      ]
+    },
+    {
+      "wine_id": "domaine-maxime-cottenceau-montagny-les-dazes-blanc",
+      "producer_id": "domaine-maxime-cottenceau",
+      "name": "Montagny Les Dazés",
+      "appellation": "climat:montagny",
+      "places": [
+        "lieudit:ld-71485-les-dazes"
+      ]
+    },
+    {
+      "wine_id": "domaine-maxime-cottenceau-montagny-premier-mont-cuchot-blanc",
+      "producer_id": "domaine-maxime-cottenceau",
+      "name": "Montagny 1er cru Mont Cuchot",
+      "appellation": "climat:montagny-premier-cru",
+      "places": [
+        "lieudit:ld-71302-mont-cuchot"
+      ]
+    },
+    {
+      "wine_id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-vaulorent",
+      "producer_id": "domaine-jean-paul-benoit-droin",
+      "name": "Chablis Premier Cru Vaulorent",
+      "appellation": "climat:chablis-premier-cru",
+      "places": [
+        "climat:chablis-premier-cru-vaulorent"
+      ]
+    },
+    {
+      "wine_id": "bret-brothers-vire-clesse-la-verchere",
+      "producer_id": "bret-brothers",
+      "name": "Viré-Clessé La Verchère",
+      "appellation": "climat:vire-clesse",
+      "places": [
+        "lieudit:ld-71305-la-verchere"
+      ]
+    },
+    {
+      "wine_id": "bret-brothers-vire-clesse-sous-les-plantes",
+      "producer_id": "bret-brothers",
+      "name": "Viré-Clessé Sous Les Plantes",
+      "appellation": "climat:vire-clesse",
+      "places": [
+        "lieudit:ld-71584-sous-les-plantes"
+      ]
+    },
+    {
+      "wine_id": "bret-brothers-pouilly-loche-la-colonge",
+      "producer_id": "bret-brothers",
+      "name": "Pouilly-Loché La Colonge",
+      "appellation": "climat:pouilly-loche",
+      "places": [
+        "lieudit:ld-71270-la-colonge"
+      ]
+    },
+    {
+      "wine_id": "bret-brothers-pouilly-fuisse-en-carementrant",
+      "producer_id": "bret-brothers",
+      "name": "Pouilly-Fuissé En Carementrant",
+      "appellation": "climat:pouilly-fuisse",
+      "places": [
+        "lieudit:ld-71567-en-carementrant"
+      ]
+    },
+    {
+      "wine_id": "domaine-la-soufrandiere-saint-veran-la-bonnode",
+      "producer_id": "domaine-la-soufrandiere",
+      "name": "Saint-Véran La Bonnode",
+      "appellation": "climat:saint-veran",
+      "places": [
+        "lieudit:ld-71360-la-bonnode"
+      ]
+    },
+    {
+      "wine_id": "domaine-la-soufrandiere-pouilly-fuisse-1er-cru-au-vignerais",
+      "producer_id": "domaine-la-soufrandiere",
+      "name": "Pouilly-Fuissé 1er Cru Au Vignerais",
+      "appellation": "climat:pouilly-fuisse-premier-cru",
+      "places": [
+        "climat:pouilly-fuisse-premier-cru-au-vignerais"
+      ]
+    },
+    {
+      "wine_id": "domaine-la-soufrandiere-pouilly-fuisse-en-chatenay",
+      "producer_id": "domaine-la-soufrandiere",
+      "name": "Pouilly-Fuissé En Chatenay",
+      "appellation": "climat:pouilly-fuisse",
+      "places": [
+        "lieudit:ld-71567-en-chatenay"
+      ]
+    },
+    {
+      "wine_id": "domaine-la-soufrandiere-pouilly-vinzelles-les-longeays",
+      "producer_id": "domaine-la-soufrandiere",
+      "name": "Pouilly-Vinzelles Les Longeays",
+      "appellation": "climat:pouilly-vinzelles",
+      "places": [
+        "lieudit:ld-71583-les-longeays"
+      ]
+    },
+    {
+      "wine_id": "domaine-la-soufrandiere-pouilly-vinzelles-les-quarts",
+      "producer_id": "domaine-la-soufrandiere",
+      "name": "Pouilly-Vinzelles Les Quarts",
+      "appellation": "climat:pouilly-vinzelles",
+      "places": [
+        "lieudit:ld-71583-les-quarts"
+      ]
+    },
+    {
+      "wine_id": "domaine-felix-irancy-la-grande-cote-est",
+      "producer_id": "domaine-felix",
+      "name": "Irancy La Grande Côte Est",
+      "appellation": "climat:irancy",
+      "places": [
+        "lieudit:ld-89130-la-grande-cote-est"
+      ]
+    },
+    {
+      "wine_id": "domaine-felix-irancy-palotte",
+      "producer_id": "domaine-felix",
+      "name": "Irancy Palotte",
+      "appellation": "climat:irancy",
+      "places": [
+        "lieudit:ld-89130-palotte"
+      ]
+    },
+    {
+      "wine_id": "domaine-la-croix-montjoie-vezelay-en-merlutte",
+      "producer_id": "domaine-la-croix-montjoie",
+      "name": "Vézelay En Merlutte",
+      "appellation": "climat:vezelay",
+      "places": [
+        "lieudit:ld-89364-en-merlutte"
+      ]
+    },
+    {
+      "wine_id": "millebuis-vignerons-de-buxy-montagny-premier-cru-saint-morille-blanc",
+      "producer_id": "millebuis-vignerons-de-buxy",
+      "name": "Montagny Premier Cru Saint-Morille",
+      "appellation": "climat:montagny-premier-cru-sainte-morille",
+      "places": [
+        "lieudit:ld-71302-saint-morille"
+      ]
+    },
+    {
+      "wine_id": "domaine-berthenet-montagny-premier-cru-saint-morille-blanc",
+      "producer_id": "domaine-berthenet",
+      "name": "Montagny Premier Cru Saint Morille",
+      "appellation": "climat:montagny-premier-cru-sainte-morille",
+      "places": [
+        "lieudit:ld-71302-saint-morille"
+      ]
+    },
+    {
+      "wine_id": "domaine-berthenet-montagny-premier-cru-mont-cuchot-blanc",
+      "producer_id": "domaine-berthenet",
+      "name": "Montagny Premier Cru Mont-Cuchot",
+      "appellation": "climat:montagny-premier-cru-montcuchot",
+      "places": [
+        "lieudit:ld-71302-mont-cuchot"
+      ]
+    },
+    {
+      "wine_id": "domaine-berthenet-montagny-les-macles-blanc",
+      "producer_id": "domaine-berthenet",
+      "name": "Montagny Les Macles",
+      "appellation": "climat:montagny",
+      "places": [
+        "lieudit:ld-71302-les-macles"
+      ]
+    },
+    {
+      "wine_id": "chateau-de-chamirey-mercurey-premier-cru-en-sazenay-rouge",
+      "producer_id": "chateau-de-chamirey",
+      "name": "Mercurey Premier Cru En Sazenay",
+      "appellation": "climat:mercurey-premier-cru-sazenay",
+      "places": [
+        "lieudit:ld-71294-en-sazenay"
+      ]
+    }
+  ]
+}
