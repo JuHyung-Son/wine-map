@@ -2,7 +2,8 @@ import type { Plugin } from "vite";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { RegionGuide, guideCatalogs } from "./src/pages/RegionGuide";
-import { findGuide, findInfoPage, GUIDE_PATHS, SITEMAP_GUIDE_PATHS, GUIDE_LANGUAGES, INFO_PAGES, INFO_PATHS, guidePath, infoPath, type GuideLanguage } from "./src/pages/regionGuides";
+import { findGuide, findInfoPage, GUIDE_PATHS, SITEMAP_GUIDE_PATHS, GUIDE_LANGUAGES, INFO_PAGES, INFO_PATHS, LISTED_REGION_GUIDES, guidePath, infoPath, type GuideLanguage, type RegionGuide as GuideRecord } from "./src/pages/regionGuides";
+import { REGIONS, type RegionId } from "./src/regions";
 import { HomeLinks, StaticInfoPage } from "./src/pages/StaticInfoPage";
 import { getLocale, setLocale, translate } from "./src/locale";
 import { BRAND, fullTitle } from "./src/brand";
@@ -33,7 +34,7 @@ function inLocale<T>(lang: GuideLanguage, render: () => T): T {
   setLocale(lang, false);
   try { return render(); } finally { setLocale(previous, false); }
 }
-function staticPage(html: string, {lang, path, title, description, links, body, hydrate, noindex}: {lang: GuideLanguage; path: string; title: string; description: string; links: string; body: string; hydrate?: boolean; noindex?: boolean}) {
+function staticPage(html: string, {lang, path, title, description, links, body, hydrate, noindex, jsonLd = ""}: {lang: GuideLanguage; path: string; title: string; description: string; links: string; body: string; hydrate?: boolean; noindex?: boolean; jsonLd?: string}) {
   const url = origin + path;
   const styles = html.match(/<link\b[^>]*rel="stylesheet"[^>]*>/g)?.join("\n") ?? '<link rel="stylesheet" href="/src/styles.css" />';
   // Contact keeps the app bundle so the form can mount; crawlers still see the static markup in #root.
@@ -48,6 +49,7 @@ function staticPage(html: string, {lang, path, title, description, links, body, 
       <meta property="og:type" content="website" /><meta property="og:url" content="${url}" />
       <meta property="og:locale" content="${LOCALES[lang]}" /><meta property="og:site_name" content="WineGIS" />
       <meta property="og:image" content="${origin}/brand/winegis-mark.png" /><meta name="twitter:card" content="summary" />
+      ${jsonLd}
       <link rel="icon" type="image/svg+xml" sizes="any" href="/brand/winegis-mark.svg" /><link rel="icon" type="image/png" sizes="48x48" href="${FALLBACK_ICON}" />
       <script src="/google-tag.js" data-ga-id="G-NME0XLZP09"></script>
       ${styles}
@@ -63,12 +65,67 @@ function withHtmlLang(html: string, lang: GuideLanguage): string {
   });
 }
 
+/** Representative point of a mapped region: the center of its camera box. Entity pages omit this rather than reuse the parent center. */
+function regionCenter(regionId: string): { latitude: number; longitude: number } | undefined {
+  if (!Object.prototype.hasOwnProperty.call(REGIONS, regionId)) return undefined;
+  const [west, south, east, north] = REGIONS[regionId as RegionId].box;
+  const round = (n: number) => Math.round(n * 1e5) / 1e5;
+  return { latitude: round((south + north) / 2), longitude: round((west + east) / 2) };
+}
+const guideHeading = (copy: { title: string; h1?: string }) => copy.h1 ?? copy.title;
+/** BreadcrumbList plus the place the guide describes. Region guides are a TouristDestination at the box centre; a village, climat or producer is a Place inside its region. */
+export function guideStructuredData(lang: GuideLanguage, guide: GuideRecord, copy: { title: string; h1?: string; description: string }) {
+  const url = origin + guidePath(lang, guide.slug);
+  const parent = guide.item ? LISTED_REGION_GUIDES.find((item) => item.region === guide.region) : undefined;
+  const crumbs: { "@type": "ListItem"; position: number; name: string; item: string }[] = [
+    { "@type": "ListItem", position: 1, name: BRAND.name, item: origin + "/" },
+  ];
+  if (parent) {
+    const parentCopy = guideCatalogs[lang].regions[parent.slug];
+    crumbs.push({ "@type": "ListItem", position: crumbs.length + 1, name: guideHeading(parentCopy), item: origin + guidePath(lang, parent.slug) });
+  }
+  crumbs.push({ "@type": "ListItem", position: crumbs.length + 1, name: guideHeading(copy), item: url });
+  const place: Record<string, unknown> = {
+    "@type": guide.item ? "Place" : "TouristDestination",
+    "@id": `${url}#place`,
+    name: guideHeading(copy),
+    description: copy.description,
+    url,
+  };
+  if (!guide.item) {
+    const geo = regionCenter(guide.region);
+    if (geo) place.geo = { "@type": "GeoCoordinates", latitude: geo.latitude, longitude: geo.longitude };
+  } else if (parent) {
+    const parentUrl = origin + guidePath(lang, parent.slug);
+    const parentCopy = guideCatalogs[lang].regions[parent.slug];
+    place.containedInPlace = { "@type": "TouristDestination", "@id": `${parentUrl}#place`, name: guideHeading(parentCopy), url: parentUrl };
+  }
+  const webpage: Record<string, unknown> = {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: `${copy.title} · ${BRAND.name}`,
+    description: copy.description,
+    inLanguage: lang,
+    isPartOf: { "@type": "WebSite", name: BRAND.name, url: origin + "/" },
+    breadcrumb: { "@id": `${url}#breadcrumb` },
+    about: { "@id": `${url}#place` },
+    primaryImageOfPage: { "@type": "ImageObject", url: `${origin}/brand/winegis-mark.png` },
+  };
+  if (guide.reviewed && /^\d{4}-\d{2}-\d{2}$/.test(guide.reviewed)) webpage.dateModified = guide.reviewed;
+  return { "@context": "https://schema.org", "@graph": [webpage, { "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: crumbs }, place] };
+}
+function jsonLdScript(data: unknown): string {
+  return `<script type="application/ld+json">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>`;
+}
+
 export function pageHTML(html: string, path: string): string {
   const found = findGuide(path);
   if (found) {
     const {lang,guide} = found, copy=guideCatalogs[lang].regions[guide.slug];
     return staticPage(html, {lang, path, title: escape(copy.title+" · WineGIS"), description: escape(copy.description),
-      links: alternateLinks(path), noindex: !!guide.hold, body: renderToStaticMarkup(createElement(RegionGuide,{lang,guide}))});
+      links: alternateLinks(path), noindex: !!guide.hold, jsonLd: jsonLdScript(guideStructuredData(lang, guide, copy)),
+      body: renderToStaticMarkup(createElement(RegionGuide,{lang,guide}))});
   }
   const info = findInfoPage(path);
   if (info) {
