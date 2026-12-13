@@ -252,6 +252,13 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
       bounds: BORDEAUX_BOUNDS,
       attribution: '<a href="https://www.inao.gouv.fr/" target="_blank" rel="noopener noreferrer">INAO</a> (Gironde)',
     },
+    // Filled in once the view reaches Bordeaux. The file is a few megabytes,
+    // so other regions do not download it with the first style.
+    "bordeaux-appellations": {
+      type: "geojson",
+      data: EMPTY_FC,
+      attribution: '<a href="https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao">INAO</a> · Licence Ouverte · simplified display polygons',
+    },
     pick: { type: "geojson", data: o.pick.point },
     "rhone-outlines": {type:"geojson",data:o.rhoneOutlines??EMPTY_FC,attribution:"INAO · Licence Ouverte · exterior display lines"},
     "selection-area": {type:"geojson",data:o.selectionGeometry?.area??EMPTY_FC,tolerance:0},

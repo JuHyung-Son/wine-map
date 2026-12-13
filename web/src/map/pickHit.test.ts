@@ -73,6 +73,17 @@ it("keeps a Bordeaux appellation ahead of a France fill on the same point", () =
   ], 12, { geoLayers: [] })).toEqual({ kind: "bx", id: "margaux", name: "name:margaux" });
 });
 
+it("opens the more specific Bordeaux appellation and still hits an outline-only parent", () => {
+  expect(hit([
+    feature("bx-parent-hit", { id: "bx-bordeaux", s: 0 }),
+    feature("bx-fill", { id: "bx-haut-medoc", s: 10 }),
+    feature("bx-fill", { id: "bx-pauillac", s: 20 }),
+  ], 12, { geoLayers: [] })).toEqual({ kind: "bx", id: "bx-pauillac", name: "name:bx-pauillac" });
+  expect(hit([
+    feature("bx-parent-hit", { id: "bx-bordeaux", s: 0 }),
+  ], 8, { geoLayers: [] })).toEqual({ kind: "bx", id: "bx-bordeaux", name: "name:bx-bordeaux" });
+});
+
 it("still prefers a vineyard, then the basin fill, and an Italian unit with no France AOC", () => {
   const vineyard = feature("vineyard-fill", { id: "v1", name: "Clos" });
   expect(hit([basin, vineyard])).toMatchObject({ kind: "vineyard", id: "v1", name: "Clos" });

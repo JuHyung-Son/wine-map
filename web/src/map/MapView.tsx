@@ -12,7 +12,7 @@ import type { ParcelViewport } from "../champagne";
 import type { ChampagneMapData } from "./champagneLayers";
 import { getLocale, translate, useLocale } from "../locale";
 import { useEffect, useRef, useState } from "react";
-import { type RegionConfig } from "../regions";
+import { REGIONS, type RegionConfig } from "../regions";
 import * as maplibregl from "maplibre-gl";
 import type { Map as MLMap, StyleSpecification } from "maplibre-gl";
 import type { FeatureCollection } from "geojson";
@@ -36,6 +36,7 @@ import {
 import { appellationLabel, appellationLabelLayers, applyToggles, syncBuildings, extraLabelLayers, type LayerToggles } from "./extraLayers";
 import { registerRetryProtocol } from "./retry";
 import { franceOverview } from "./franceLayers";
+import { bordeauxStack } from "./bordeauxStack";
 import { chooseMapHit, type MapHit } from "./pickHit";
 
 export interface FocusRequest {
@@ -93,7 +94,7 @@ interface Props {
   /** geology legend (Korean label, original text) by unit index */
   geolLegend: { ko: string; descr: string }[];
   /** a click on a lieu-dit, château or Bordeaux appellation */
-  onPickFeature: (kind: FeatureKind, id: string) => void;
+  onPickFeature: (kind: FeatureKind, id: string, stack?: string[]) => void;
   /** profile line, its end points and hover marker */
   profile: FeatureCollection;
   /** profile drawing mode: clicks place line ends instead of selecting */
@@ -297,6 +298,24 @@ export function MapView(props: Props) {
     };
     map.getCanvas().addEventListener("webglcontextlost", onContextLost);
     map.once("load", () => { if (!removed) state.current.onMapLoaded?.(true); });
+    let bordeauxShapes = false;
+    const loadBordeauxShapes = () => {
+      if (bordeauxShapes || removed) return;
+      const box = REGIONS.bordeaux.box;
+      const view = map.getBounds();
+      if (view.getWest() > box[2] || view.getEast() < box[0] || view.getSouth() > box[3] || view.getNorth() < box[1]) return;
+      bordeauxShapes = true;
+      fetch("/data/bordeaux-appellations.geojson")
+        .then(response => (response.ok ? response.json() : Promise.reject(response.status)))
+        .then(data => {
+          if (removed) return;
+          const source = map.getSource("bordeaux-appellations");
+          if (source?.type === "geojson") (source as maplibregl.GeoJSONSource).setData(data);
+        })
+        .catch(() => { bordeauxShapes = false; });
+    };
+    map.on("moveend", loadBordeauxShapes);
+    map.on("load", loadBordeauxShapes);
     const seenErrors = new Set<string>();
     map.on("error", (event) => {
       const resource = "sourceId" in event ? "source" : "map";
@@ -405,7 +424,7 @@ export function MapView(props: Props) {
       const regionLayers=map.getStyle().layers.filter(l=>l.id.endsWith("-boundary-fill")).map(l=>l.id);
       const municipalLayers=map.getStyle().layers.filter(l=>/-municipal-boundary-(hit|label|outline)$/.test(l.id)).map(l=>l.id);
       const geoLayers=map.getStyle().layers.filter(l=>/-geography-(fill|label)$/.test(l.id)).map(l=>l.id);
-      const layers = [...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-cru-label", "cp-cru-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill", "france-cru-overview-label", "france-overview-label", "france-label", "france-fill"].filter(shown);
+      const layers = [...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-cru-label", "cp-cru-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "bx-parent-hit", "ava-fill", "france-cru-overview-label", "france-overview-label", "france-label", "france-fill"].filter(shown);
       if (!layers.length) return null;
       return chooseMapHit(map.queryRenderedFeatures(point, { layers }), {
         geoLayers, municipalLayers, regionLayers, zoom: map.getZoom(),
@@ -500,7 +519,19 @@ export function MapView(props: Props) {
             return;
           }
         }
-        if (h && h.kind !== "climat") state.current.onPickFeature(h.kind, h.id);
+        if (h && h.kind !== "climat") {
+          let stack: string[] | undefined;
+          if (h.kind === "bx") {
+            const layers = ["bx-fill", "bx-parent-hit"].filter(shown);
+            const feats = layers.length ? map.queryRenderedFeatures(e.point, { layers }) : [];
+            stack = bordeauxStack(feats.map(f => ({
+              id: String(f.properties?.id ?? ""),
+              tier: Number(f.properties?.t ?? Number(f.properties?.s ?? 0) / 10),
+            }))).map(hit => hit.id);
+            if (!stack.includes(h.id)) stack = [h.id, ...stack];
+          }
+          state.current.onPickFeature(h.kind, h.id, stack);
+        }
         else state.current.onSelect(h ? h.id : null);
         // A newly opened mobile sheet can cover the field that was just tapped.
         // Keep neighbouring fields in reach without changing the user's zoom.

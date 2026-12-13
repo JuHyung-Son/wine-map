@@ -269,11 +269,15 @@ export function ChateauPanel({ ch, bx, onPick, onZoom, wines, ...shell }: Common
   );
 }
 
-export function BxPanel({ e, bx, onPick, onZoom, wines, ...shell }: Common & { e: Bx; bx: Bordeaux; onPick: (kind: "chateau" | "bx", id: string) => void; onZoom: () => void; wines?: ReactNode }) {
+export function BxPanel({ e, bx, stack, onPick, onZoom, wines, ...shell }: Common & { e: Bx; bx: Bordeaux; stack?: string[]; onPick: (kind: "chateau" | "bx", id: string) => void; onZoom: () => void; wines?: ReactNode }) {
   useLocale();
   const alias = nameAlias(e.name, e.ko);
   const chs = bx.chateaux.filter((c) => c.aoc === e.id);
   const parent = e.parent ? bx.entries.find((x) => x.id === e.parent) : undefined;
+  const stacked = (stack ?? []).flatMap(id => {
+    const entry = bx.entries.find(x => x.id === id);
+    return entry ? [entry] : [];
+  }).sort((a, b) => b.tier - a.tier || (a.area_ha ?? Number.POSITIVE_INFINITY) - (b.area_ha ?? Number.POSITIVE_INFINITY) || a.id.localeCompare(b.id));
   const rules = BX_RULES[e.id];
   const source = rules?.source ?? e.source_url;
   return (
@@ -301,7 +305,7 @@ export function BxPanel({ e, bx, onPick, onZoom, wines, ...shell }: Common & { e
           <dd>{text(fmt(e.area_ha))} ha <span className="muted">{translate("INAO 지정 구역")}</span></dd></>}
           {!!e.communes?.length && <><dt>{translate("코뮌")}</dt>
           <dd>{text(e.communes.length > 8 ? `${e.communes.length}개 코뮌` : e.communes.join(", "))}</dd></>}
-          {text(parent && (
+          {text(parent && !stacked.some(x => x.id === parent.id) && (
             <>
               <dt>{translate("상위")}</dt>
               <dd>
@@ -312,6 +316,20 @@ export function BxPanel({ e, bx, onPick, onZoom, wines, ...shell }: Common & { e
             </>
           ))}
         </dl>
+        {stacked.length > 1 && (
+          <>
+            <h3>{translate("이 지점의 아펠라시옹")}</h3>
+            <ul className="chips-list">
+              {stacked.map(entry => (
+                <li key={entry.id}>
+                  {entry.id === e.id
+                    ? <span className="mini-chip">{text(entry.name)}</span>
+                    : <button className="mini-chip" onClick={() => onPick("bx", entry.id)}>{text(entry.name)}</button>}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
       {source && (
         <section className="place-sec">

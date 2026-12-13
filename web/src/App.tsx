@@ -190,6 +190,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       elevation:data ? {tiles:`/tiles/ava-terrain/${region}/{z}/{x}/{y}.png`,bounds:data.bounds,attribution:'<a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a> · ~10 m · public domain · resampled'} : undefined};
   },[region,avas,priorat]);
   const [feat, setFeat] = useState<{ kind: FeatureKind; id: string } | null>(null);
+  const [appellationStack, setAppellationStack] = useState<string[] | null>(null);
   const cp = useChampagne(feat?.kind === "parcel" || feat?.kind === "champagne-lieu" ? feat.id.slice(0,5) : undefined);
   const cpMap = useMemo(() => ({
     parcels: cp.data ? {type: "FeatureCollection" as const, features: cp.data.features.map(f=>({...f,properties:{...f.properties,color:communeColor(f.properties.commune),display_name:f.properties.lieux.map(placeName).join(" · ") || translate("이름 미등록 밭")}}))} : EMPTY_FC, vegetation: cp.data?.vegetation ?? EMPTY_FC,
@@ -457,6 +458,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     setPickHL(EMPTY_PICK);
     setExtraName(null);
     setFeat(null);
+    setAppellationStack(null);
   }, []);
   const pickId = useCallback(
     (id: string) => {
@@ -504,7 +506,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
 
   // a click on the map, or a link in a panel, to a non-climat feature
   const openFeature = useCallback(
-    (kind: FeatureKind, id: string, flyTo = false, exact = false) => {
+    (kind: FeatureKind, id: string, flyTo = false, exact = false, stack?: string[]) => {
       const point: LngLat[] = [];
       let name = kind === "vineyard" ? translate("포도밭 구역") : id;
       let bbox: BBox | null = null;
@@ -575,6 +577,11 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       setSelectedId(null);
       setStats(false);
       setCollapsed(false);
+      setAppellationStack(prev => {
+        if (kind !== "bx") return null;
+        if (stack?.length) return stack;
+        return prev?.includes(id) ? prev : null;
+      });
       setFeat({ kind, id });
       setExtraName(kind === "lieudit" ? null : name);
       setPickHL({
@@ -1016,7 +1023,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         domaines={domaineFC}
         names={names}
         geolLegend={geolLegend}
-        onPickFeature={(k, id) => {
+        onPickFeature={(k, id, stack) => {
           const estate=k==="producer" ? producers.find(p=>p.id===id)?.estate : undefined;
           const key=estate && estate.kind!=="climat" && estate.kind!=="origin" ? estate.kind+':'+estate.id : k+':'+id;
           if(keptHighlights.some(item=>item.key===key)){removeHighlight(key);return;}
@@ -1024,7 +1031,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           if(k==="commune") selectCommune(id);
           else if(k==="district") {setRegion(regionOf(k)!);clearExtra();setFeat({kind:k,id});setCollapsed(false);const box=districtBox(id);if(box)fly(box);}
           else if(k==="region" && REGIONS[id as RegionId]?.france) switchRegion(id as RegionId);
-          else openFeature(k,id);
+          else openFeature(k,id,false,false,stack);
         }}
         profile={profileFC}
         drawing={drawing}
@@ -1199,6 +1206,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         <BxPanel
           e={bx.entries.find((x) => x.id === feat.id)!}
           bx={bx}
+          stack={appellationStack ?? undefined}
           collapsed={collapsed}
           onClose={clearExtra}
           onToggle={() => setCollapsed((c) => !c)}

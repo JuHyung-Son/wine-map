@@ -466,6 +466,8 @@
   "AOC 구역 색칠": "AOC zone colours",
   "AOC 구역": "AOC zones",
   "진할수록 마을 AOC": "Darker shades indicate village AOCs",
+  "마을 AOC는 색으로, 그것을 포함하는 상위 아펠라시옹은 경계선만 표시합니다": "Village AOCs are filled. A broader appellation that contains them is an outline, so the colours do not stack.",
+  "이 지점의 아펠라시옹": "Appellations at this point",
   "샤토 등급": "Château classification",
   "1등급·A": "1st Growth · A",
   "2–3등급·B": "2nd–3rd Growth · B",

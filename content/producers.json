@@ -1444,7 +1444,12 @@
       "https://www.chateau-latour.com/en/a-time-for-sharing/les-forts-de-latour"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.745,
+      45.176667
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090583#P625 · Classified château pin ch-chateau-latour (Château Latour) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-latour",
@@ -1476,7 +1481,12 @@
       "https://chateau-margaux.com/en/vins/pavillon-rouge-du-chateau-margaux"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.668706,
+      45.044419
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1063236#P625 · Classified château pin ch-chateau-margaux (Château Margaux) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-margaux",
@@ -1516,7 +1526,12 @@
       "https://www.chateau-mouton-rothschild.com/le-petit-mouton-de-mouton-rothschild"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.7686,
+      45.2153
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1061469#P625 · Classified château pin ch-chateau-mouton-rothschild (Château Mouton Rothschild) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-mouton-rothschild",
@@ -1548,7 +1563,12 @@
       "https://www.haut-brion.com/nos-vins/"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.612683,
+      44.814247
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q518582#P625 · Classified château pin ch-chateau-haut-brion (Château Haut-Brion) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-haut-brion-rouge",
@@ -1598,7 +1618,12 @@
       "https://www.chateau-montrose.com/en/la-dame-de-montrose/"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.761825,
+      45.246344
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090584#P625 · Classified château pin ch-chateau-montrose (Château Montrose) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-montrose",
@@ -1647,7 +1672,12 @@
       "https://www.estournel.com/en/cos/wines-pagodes-de-cos/"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.775994,
+      45.231081
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q388478#P625 · Classified château pin ch-chateau-cos-d-estournel (Château Cos d'Estournel) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "cos-destournel",
@@ -1690,7 +1720,12 @@
       "https://www.pichonbaron.com/fr/vin/3/les-griffons-de-pichon-baron"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.7525,
+      45.176111
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q388536#P625 · Classified château pin ch-chateau-pichon-longueville (Château Pichon-Longueville) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-pichon-baron",
@@ -1732,7 +1767,12 @@
       "https://www.lynchbages.com/wp-content/uploads/2022/10/Echo-de-Lynch-Bages-2019-ENG.pdf"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.75561,
+      45.19083
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090546#P625 · Classified château pin ch-chateau-lynch-bages (Château Lynch-Bages) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-lynch-bages",
@@ -1774,7 +1814,12 @@
       "https://www.chateau-ducru-beaucaillou.com/en/la-croix-ducru-beaucaillou/"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.733314,
+      45.150808
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090428#P625 · Classified château pin ch-chateau-ducru-beaucaillou (Château Ducru-Beaucaillou) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-ducru-beaucaillou",
@@ -1805,7 +1850,12 @@
       "https://www.domaines-delon.com/fr/leoville-chateau_leoville_las_cases_vins.html"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.741025,
+      45.162939
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090555#P625 · Classified château pin ch-chateau-leoville-las-cases (Château Léoville Las Cases) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-leoville-las-cases",
@@ -1838,7 +1888,12 @@
       "https://www.chateau-palmer.com/en/alterego"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.6694,
+      45.0369
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q388174#P625 · Classified château pin ch-chateau-palmer (Château Palmer) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-palmer",
@@ -1870,7 +1925,12 @@
       "https://www.chateaurauzansegla.com/en/wines"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.675262,
+      45.035564
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090652#P625 · Classified château pin ch-chateau-rauzan-segla (Château Rauzan-Ségla) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-rauzan-segla",
@@ -1902,7 +1962,12 @@
       "https://www.calon-segur.fr/en/le-marquis-de-calon-segur/"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.777664,
+      45.266969
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090366#P625 · Classified château pin ch-chateau-calon-segur (Château Calon-Ségur) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-calon-segur",
@@ -1943,7 +2008,12 @@
       "https://www.chateau-cheval-blanc.com/en/vin/le-petit-cheval/"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.1893,
+      44.9195
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090405#P625 · Classified château pin ch-chateau-cheval-blanc (Château Cheval Blanc) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-cheval-blanc",
@@ -1984,7 +2054,12 @@
       "https://www.angelus.com/fr/les-vins.html"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.1715,
+      44.8927
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q462988#P625 · Classified château pin ch-chateau-angelus (Château Angélus) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-angelus",
@@ -2030,7 +2105,12 @@
       "https://www.smith-haut-lafitte.com/la-bio-precision/"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.55857,
+      44.73251
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q2968003#P625 · Classified château pin ch-chateau-smith-haut-lafitte (Château Smith Haut Lafitte) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-smith-haut-lafitte-rouge",
@@ -2095,7 +2175,12 @@
       "https://www.domainedechevalier.com/en/lesprit-de-chevalier"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.62262,
+      44.72081
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q3034427#P625 · Classified château pin ch-domaine-de-chevalier (Domaine de Chevalier) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "domaine-de-chevalier-rouge",
@@ -2143,7 +2228,12 @@
       "https://www.suduiraut.com/f/fichier_attache/oenotourisme-au-chateau-suduiraut.pdf"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.32,
+      44.556389
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090681#P625 · Classified château pin ch-chateau-suduiraut (Château Suduiraut) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-suduiraut",
@@ -2177,7 +2267,12 @@
       "https://www.chateaucoutet.com/wp-content/uploads/2019/04/2009-La_Chartreuse_Ch%C3%A2teauCoutet_CCEN-1307.pdf"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.32595,
+      44.59476
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q841657#P625 · Classified château pin ch-chateau-coutet (Château Coutet) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-coutet",
@@ -6158,7 +6253,12 @@
       "https://giscours.com/fr/nos-vins/"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.645961,
+      45.008703
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q975958#P625 · Classified château pin ch-chateau-giscours (Château Giscours) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-giscours-chateau-giscours",
@@ -6206,7 +6306,12 @@
       "https://www.chateau-talbot.com/les-vins/"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.756347,
+      45.159494
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090679#P625 · Classified château pin ch-chateau-talbot (Château Talbot) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-talbot-chateau-talbot",
@@ -6247,7 +6352,12 @@
       "https://www.beychevelle.com/fiches-produits/"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.73497,
+      45.14504
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090342#P625 · Classified château pin ch-chateau-beychevelle (Château Beychevelle) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-beychevelle-chateau-beychevelle",
@@ -6286,7 +6396,12 @@
       "https://chateau-lagrange.com/en/chateau-lagrange/"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.773222,
+      45.149511
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090523#P625 · Classified château pin ch-chateau-lagrange (Château Lagrange) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-lagrange-chateau-lagrange",
@@ -6345,7 +6460,12 @@
       "https://www.chateau-kirwan.com/nos-vins/chateau-kirwan/"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.658219,
+      45.027419
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090484#P625 · Classified château pin ch-chateau-kirwan (Château Kirwan) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-kirwan-chateau-kirwan",
@@ -6377,7 +6497,12 @@
       "https://www.leoville-barton.com/"
     ],
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.738156,
+      45.157211
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q388409#P625 · Classified château pin ch-chateau-leoville-barton (Château Léoville Barton) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-leoville-barton-chateau-leoville-barton",
@@ -6410,7 +6535,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.773056,
+      45.225
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090558#P625 · Classified château pin ch-chateau-lafite-rothschild (Château Lafite Rothschild) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-lafite-rothschild-chateau-lafite-rothschild",
@@ -6541,7 +6671,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.192425,
+      44.912833
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090441#P625 · Classified château pin ch-chateau-figeac (Château-Figeac) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-figeac-chateau-figeac",
@@ -6575,7 +6710,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.328683,
+      44.5436
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090764#P625 · Classified château pin ch-chateau-d-yquem (Château d'Yquem) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-d-yquem-chateau-d-yquem",
@@ -6602,7 +6742,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.752414,
+      45.17618
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q780285#P625 · Classified château pin ch-chateau-pichon-longueville-comtesse-de-lalande (Château Pichon Longueville Comtesse de Lalande) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-pichon-longueville-comtesse-de-lalande-chateau-pichon-longueville-comtesse-de-lalande",
@@ -6636,7 +6781,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.770564,
+      45.208372
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090622#P625 · Classified château pin ch-chateau-pontet-canet (Château Pontet-Canet) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-pontet-canet-chateau-pontet-canet",
@@ -6670,7 +6820,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.14075,
+      44.88853
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090692#P625 · Classified château pin ch-chateau-troplong-mondot (Château Troplong-Mondot) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-troplong-mondot-chateau-troplong-mondot",
@@ -6704,7 +6859,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.163272,
+      44.892936
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q2967855#P625 · Classified château pin ch-chateau-canon (Château Canon) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-canon-chateau-canon",
@@ -6738,7 +6898,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.1564,
+      44.8892
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090340#P625 · Classified château pin ch-chateau-ausone (Château Ausone) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-ausone-chateau-ausone",
@@ -6772,7 +6937,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.16439,
+      44.89478
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090330#P625 · Classified château pin ch-chateau-beau-sejour-becot (Château Beau-Séjour Bécot) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-beau-sejour-becot-chateau-beau-sejour-becot",
@@ -6845,7 +7015,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.60532,
+      44.81548
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q2971874#P625 · Classified château pin ch-chateau-la-mission-haut-brion (Château La Mission Haut-Brion) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-la-mission-haut-brion-chateau-la-mission-haut-brion-rouge",
@@ -6929,7 +7104,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.292322,
+      44.533011
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/334657661 · © OpenStreetMap contributors (ODbL). Name match Château de Fargues, Route de Peyre, Les Claveries, Fargues, Langon, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33210, France",
     "wines": [
       {
         "id": "chateau-de-fargues-chateau-de-fargues",
@@ -6955,7 +7135,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.158578,
+      44.883846
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-canon-la-gaffeliere (Château Canon La Gaffelière) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "chateau-canon-la-gaffeliere-chateau-canon-la-gaffeliere",
@@ -6990,7 +7175,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.16165,
+      44.8888
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090364#P625 · Classified château pin ch-chateau-belair (Château Bélair) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-belair-monange-chateau-belair-monange",
@@ -7031,7 +7221,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.138854,
+      44.888952
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-la-mondotte (La Mondotte) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "la-mondotte-la-mondotte",
@@ -7057,7 +7252,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.1647,
+      44.8923
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090332#P625 · Classified château pin ch-chateau-beausejour (Château Beauséjour) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-beausejour-chateau-beausejour-j-duffau-lagarrosse",
@@ -7091,7 +7291,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.138565,
+      44.880399
+    ],
+    "coord_src": "ban-address",
+    "coord_evidence": "Classified château pin ch-chateau-bellefont-belcier (Château Bellefont-Belcier) from https://winegis.com/api/bordeaux. BAN address geocode (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "chateau-bellefont-belcier-chateau-bellefont-belcier",
@@ -7125,7 +7330,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.182925,
+      44.920163
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-jean-faure (Château Jean Faure) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "chateau-jean-faure-chateau-jean-faure",
@@ -7159,7 +7369,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.14537,
+      44.88146
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q25053574#P625 · Classified château pin ch-chateau-larcis-ducasse (Château Larcis Ducasse) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-larcis-ducasse-chateau-larcis-ducasse",
@@ -7193,7 +7408,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.164328,
+      44.889017
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-berliquet (Château Berliquet) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "chateau-berliquet-chateau-berliquet",
@@ -7227,7 +7447,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.079399,
+      44.884836
+    ],
+    "coord_src": "ban-address",
+    "coord_evidence": "Classified château pin ch-chateau-mangot (Château Mangot) from https://winegis.com/api/bordeaux. BAN address geocode (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "chateau-mangot-chateau-mangot",
@@ -7270,7 +7495,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.150363,
+      44.897893
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q17354305#P625 · Classified château pin ch-chateau-soutard (Château Soutard) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-soutard-chateau-soutard",
@@ -7304,7 +7534,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.7388,
+      45.145
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090345#P625 · Classified château pin ch-chateau-branaire-ducru (Château Branaire-Ducru) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-branaire-ducru-chateau-branaire-ducru",
@@ -7338,7 +7573,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.740083,
+      45.157844
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q462898#P625 · Classified château pin ch-chateau-langoa-barton (Château Langoa Barton) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-langoa-barton-chateau-langoa-barton",
@@ -7397,7 +7637,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.6096,
+      44.7158
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q2969228#P625 · Classified château pin ch-chateau-de-fieuzal (Château de Fieuzal) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-de-fieuzal-chateau-de-fieuzal-rouge",
@@ -7448,7 +7693,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.5815,
+      44.7332
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q2967893#P625 · Classified château pin ch-chateau-haut-bailly (Château Haut-Bailly) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-haut-bailly-chateau-haut-bailly",
@@ -7490,7 +7740,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.673697,
+      45.023944
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090348#P625 · Classified château pin ch-chateau-brane-cantenac (Château Brane-Cantenac) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-brane-cantenac-chateau-brane-cantenac",
@@ -7532,7 +7787,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.769089,
+      45.190072
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090450#P625 · Classified château pin ch-chateau-grand-puy-lacoste (Château Grand-Puy-Lacoste) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-grand-puy-lacoste-chateau-grand-puy-lacoste",
@@ -7566,7 +7826,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.765319,
+      45.221615
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090399#P625 · Classified château pin ch-chateau-clerc-milon (Château Clerc Milon) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-clerc-milon-chateau-clerc-milon",
@@ -7600,7 +7865,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.204794,
+      44.934003
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/315853499 · © OpenStreetMap contributors (ODbL). Name match Château Clinet, Chemin de Feytit, Pomerol, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33500, France",
     "wines": [
       {
         "id": "chateau-clinet-chateau-clinet",
@@ -7765,7 +8035,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.339043,
+      44.552967
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q775852#P625 · Classified château pin ch-chateau-sigalas-rabaud (Château Sigalas Rabaud) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-sigalas-rabaud-chateau-sigalas-rabaud",
@@ -7836,7 +8111,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.31134,
+      44.53875
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090657#P625 · Classified château pin ch-chateau-rieussec (Château Rieussec) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-rieussec-chateau-rieussec",
@@ -7881,7 +8161,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.769955,
+      45.211115
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q128427#P625 · Classified château pin ch-chateau-d-armailhac (Château d'Armailhac) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-d-armailhac-chateau-d-armailhac",
@@ -7907,7 +8192,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.784831,
+      45.219369
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090433#P625 · Classified château pin ch-chateau-duhart-milon (Château Duhart-Milon) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-duhart-milon-chateau-duhart-milon",
@@ -7958,7 +8248,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.756614,
+      45.212006
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q462845#P625 · Classified château pin ch-chateau-pedesclaux (Château Pédesclaux) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-pedesclaux-chateau-pedesclaux",
@@ -7992,7 +8287,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.683149,
+      45.041389
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q939256#P625 · Classified château pin ch-chateau-lascombes (Château Lascombes) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-lascombes-chateau-lascombes",
@@ -8043,7 +8343,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.679175,
+      45.027803
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090383#P625 · Classified château pin ch-chateau-cantenac-brown (Château Cantenac Brown) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-cantenac-brown-chateau-cantenac-brown",
@@ -8086,7 +8391,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.673608,
+      45.041398
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090564#P625 · Classified château pin ch-chateau-malescot-saint-exupery (Château Malescot Saint-Exupéry) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-malescot-saint-exupery-chateau-malescot-saint-exupery",
@@ -8120,7 +8430,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.750833,
+      45.144444
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090464#P625 · Classified château pin ch-chateau-gruaud-larose (Château Gruaud Larose) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-gruaud-larose-chateau-gruaud-larose",
@@ -8154,7 +8469,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.74272,
+      45.14715
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090671#P625 · Classified château pin ch-chateau-saint-pierre (Château Saint-Pierre) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-saint-pierre-chateau-saint-pierre",
@@ -8188,7 +8508,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.171184,
+      44.89957
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q259910#P625 · Classified château pin ch-chateau-franc-mayne (Château Franc Mayne) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-franc-mayne-chateau-franc-mayne",
@@ -8222,7 +8547,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.15836,
+      44.89462
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q2979603#P625 · Classified château pin ch-clos-fourtet (Clos Fourtet) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "clos-fourtet-clos-fourtet",
@@ -8281,7 +8611,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.150061,
+      44.905788
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-larmande (Château Larmande) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "chateau-larmande-chateau-larmande",
@@ -8406,7 +8741,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.21049,
+      44.922612
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/79365040 · © OpenStreetMap contributors (ODbL). Name match Château Nénin, Chemin de la Commanderie, Le Verdet, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33500, France",
     "wines": [
       {
         "id": "chateau-nenin-chateau-nenin",
@@ -8439,7 +8779,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.787772,
+      45.229425
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090522#P625 · Classified château pin ch-chateau-lafon-rochet (Château Lafon-Rochet) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-lafon-rochet-chateau-lafon-rochet",
@@ -8473,7 +8818,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.332222,
+      44.533056
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q841639#P625 · Classified château pin ch-chateau-guiraud (Château Guiraud) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-guiraud-chateau-guiraud",
@@ -8518,7 +8868,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-10-18",
-    "lonlat": null,
+    "lonlat": [
+      -0.35125,
+      44.542222
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q464240#P625 · Classified château pin ch-chateau-la-tour-blanche (Château La Tour Blanche) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "chateau-la-tour-blanche-chateau-la-tour-blanche",
@@ -299536,7 +299891,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.550292,
+      44.756656
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/7620512192 · © OpenStreetMap contributors (ODbL). Name match Château Bardins, Chemin de la Matole, Le Bouscaut, Cadaujac, Bordeaux, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33140, France",
     "wines": [
       {
         "id": "bordeaux-rvf-401972-pessac-leognan-blanc",
@@ -299568,7 +299928,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.772928,
+      45.176797
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090324#P625 · Classified château pin ch-chateau-batailley (Château Batailley) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400054-pauillac-rouge",
@@ -299623,7 +299988,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.205176,
+      44.909206
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-bellevue (Château Bellevue) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-403417-saint-emilion-grand-cru-rouge",
@@ -299672,7 +300042,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.54842,
+      44.7468
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q2967853#P625 · Classified château pin ch-chateau-bouscaut (Château Bouscaut) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400071-pessac-leognan-blanc",
@@ -299705,7 +300080,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.656075,
+      45.022858
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q931820#P625 · Classified château pin ch-chateau-boyd-cantenac (Château Boyd-Cantenac) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400072-margaux-rouge",
@@ -299730,7 +300110,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.591912,
+      44.758194
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/5913717247 · © OpenStreetMap contributors (ODbL). Name match Château Brown, Chemin de l'Oustau Neuf, Léognan, Bordeaux, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33850, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400077-pessac-leognan-blanc",
@@ -299762,7 +300147,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.341,
+      44.59416
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q2967856#P625 · Classified château pin ch-chateau-caillou (Château Caillou) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400081-sauternes-blanc",
@@ -299788,7 +300178,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.56894,
+      44.74533
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q2967865#P625 · Classified château pin ch-chateau-carbonnieux (Château Carbonnieux) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400096-pessac-leognan-blanc",
@@ -299821,7 +300216,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.198604,
+      44.927842
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/11871876963 · © OpenStreetMap contributors (ODbL). Name match Château Certan de May, D 245, Catusseau, Pomerol, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33500, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400100-pomerol-rouge",
@@ -299845,7 +300245,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.33473,
+      44.58948
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q841655#P625 · Classified château pin ch-chateau-climens (Château Climens) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400111-barsac-blanc",
@@ -299871,7 +300276,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.176684,
+      44.921921
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-corbin (Château Corbin) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-404982-saint-emilion-grand-cru-rouge",
@@ -299896,7 +300306,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.776981,
+      45.230694
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090414#P625 · Classified château pin ch-chateau-cos-labory (Château Cos Labory) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400116-saint-estephe-rouge",
@@ -299921,7 +300336,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.562883,
+      44.754163
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-couhins-lurton (Château Couhins-Lurton) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400119-pessac-leognan-blanc",
@@ -299954,7 +300374,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.163892,
+      44.906134
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-cote-de-baleau (Château Côte de Baleau) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-404152-saint-emilion-grand-cru-rouge",
@@ -299979,7 +300404,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.141546,
+      44.9084
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q2967866#P625 · Classified château pin ch-chateau-dassault (Château Dassault) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400140-saint-emilion-grand-cru-rouge",
@@ -300004,7 +300434,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.623564,
+      45.019411
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q458595#P625 · Classified château pin ch-chateau-dauzac (Château Dauzac) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400141-margaux-rouge",
@@ -300029,7 +300464,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.118728,
+      44.883811
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-de-ferrand (Château de Ferrand) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-405840-saint-emilion-grand-cru-rouge",
@@ -300054,7 +300494,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.33442,
+      44.59724
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q2399877#P625 · Classified château pin ch-chateau-de-myrat (Château de Myrat) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400182-sauternes-blanc",
@@ -300080,7 +300525,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.789237,
+      45.2581
+    ],
+    "coord_src": "ban-street",
+    "coord_evidence": "https://api-adresse.data.gouv.fr/search/?q=Ch%C3%A2teau%20de%20Pez%2033180%20Saint-Est%C3%A8phe · BAN street Château de Pez 33180 Saint-Estèphe (score 0.942740909090909), Licence Ouverte",
     "wines": [
       {
         "id": "bordeaux-rvf-400184-saint-estephe-rouge",
@@ -300104,7 +300554,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.089627,
+      44.883212
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-de-pressac (Château de Pressac) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-402020-saint-emilion-grand-cru-rouge",
@@ -300129,7 +300584,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.344722,
+      44.5475
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090716#P625 · Classified château pin ch-chateau-de-rayne-vigneau (Château de Rayne-Vigneau) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400189-sauternes-blanc",
@@ -300155,7 +300615,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.661077,
+      44.762716
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/191761279 · © OpenStreetMap contributors (ODbL). Name match Château de Rouillac, Chemin du 20 Août 1949, Le Cournau, Canéjan, Bordeaux, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33610, France",
     "wines": [
       {
         "id": "bordeaux-rvf-401738-pessac-leognan-blanc",
@@ -300265,7 +300730,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.65397,
+      45.02852
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090422#P625 · Classified château pin ch-chateau-desmirail (Château Desmirail) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400206-margaux-rouge",
@@ -300290,7 +300760,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.33079,
+      44.59164
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q262435#P625 · Classified château pin ch-chateau-doisy-daene (Château Doisy Daëne) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400208-barsac-blanc",
@@ -300316,7 +300791,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.3235,
+      44.5859
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q937188#P625 · Classified château pin ch-chateau-doisy-vedrines (Château Doisy-Védrines) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400209-sauternes-blanc",
@@ -300390,7 +300870,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.680847,
+      45.005914
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q338865#P625 · Classified château pin ch-chateau-du-tertre (Château du Tertre) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400216-margaux-rouge",
@@ -300415,7 +300900,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.67498,
+      45.0399
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q457827#P625 · Classified château pin ch-chateau-durfort-vivens (Château Durfort-Vivens) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400221-margaux-rouge",
@@ -300450,7 +300940,13 @@
         "source_url": "https://www.larvf.com/,chateau-d-issan,10487,400136.asp",
         "source_type": "secondary"
       }
-    ]
+    ],
+    "lonlat": [
+      -0.658171,
+      45.037882
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090725#P625 · Classified château pin ch-chateau-d-issan (Château d'Issan) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin."
   },
   {
     "id": "bordeaux-rvf-400226",
@@ -300464,7 +300960,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.67639,
+      45.043556
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090437#P625 · Classified château pin ch-chateau-ferriere (Château Ferrière) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400226-margaux-rouge",
@@ -300513,7 +301014,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.082759,
+      44.88978
+    ],
+    "coord_src": "ban-address",
+    "coord_evidence": "Classified château pin ch-chateau-fleur-cardinale (Château Fleur Cardinale) from https://winegis.com/api/bordeaux. BAN address geocode (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400229-saint-emilion-grand-cru-rouge",
@@ -300538,7 +301044,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.166081,
+      44.8849
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-fonplegade (Château Fonplégade) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400231-saint-emilion-grand-cru-rouge",
@@ -300563,7 +301074,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.159561,
+      44.90417
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-fonroque (Château Fonroque) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-403526-saint-emilion-grand-cru-rouge",
@@ -300673,7 +301189,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.204052,
+      44.932083
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/4818633223 · © OpenStreetMap contributors (ODbL). Name match Château Gombaude Guillot, Chemin les Grandes Vignes, Catusseau, Pomerol, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33500, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400244-pomerol-rouge",
@@ -300697,7 +301218,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.17755,
+      44.92312
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q5118673#P625 · Classified château pin ch-chateau-grand-corbin-despagne (Château Grand Corbin-Despagne) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400246-saint-emilion-grand-cru-rouge",
@@ -300722,7 +301248,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.1746,
+      44.8996
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q59149476#P625 · Classified château pin ch-chateau-grand-mayne (Château Grand Mayne) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400247-saint-emilion-grand-cru-rouge",
@@ -300747,7 +301278,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.746583,
+      45.199869
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090452#P625 · Classified château pin ch-chateau-grand-puy-ducasse (Château Grand-Puy Ducasse) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400251-pauillac-rouge",
@@ -300772,7 +301308,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.155264,
+      44.895255
+    ],
+    "coord_src": "ban-address",
+    "coord_evidence": "Classified château pin ch-chateau-guadet (Château Guadet) from https://winegis.com/api/bordeaux. BAN address geocode (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-407538-saint-emilion-grand-cru-rouge",
@@ -300821,7 +301362,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.179962,
+      44.908624
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/11727946907 · © OpenStreetMap contributors (ODbL). Name match Château Haut Segottes, Route de Libourne, Pourret, Saint-Émilion, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33330, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400263-saint-emilion-grand-cru-rouge",
@@ -300845,7 +301391,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.748894,
+      45.199276
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090468#P625 · Classified château pin ch-chateau-haut-bages-liberal (Château Haut-Bages Libéral) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400266-pauillac-rouge",
@@ -300870,7 +301421,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.77085,
+      45.1733
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090472#P625 · Classified château pin ch-chateau-haut-batailley (Château Haut-Batailley) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400268-pauillac-rouge",
@@ -300926,7 +301482,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.610898,
+      44.72622
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/13677723745 · © OpenStreetMap contributors (ODbL). Name match Château Haut-Bergey, 69, Cours Gambetta, Lignac, Léognan, Bordeaux, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33850, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400270-pessac-leognan-blanc",
@@ -301006,7 +301567,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.202519,
+      44.934308
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/315853342 · © OpenStreetMap contributors (ODbL). Name match Château L'Église-Clinet, Chemin de l'Ancienne Église, Catusseau, Pomerol, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33500, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400278-pomerol-rouge",
@@ -301055,7 +301621,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.204176,
+      44.915225
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/79361238 · © OpenStreetMap contributors (ODbL). Name match Château la Clémence, Chemin de la Lamberte, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33330, France",
     "wines": [
       {
         "id": "bordeaux-rvf-403950-pomerol-rouge",
@@ -301079,7 +301650,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.184552,
+      44.922538
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-la-dominique (Château La Dominique) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400289-saint-emilion-grand-cru-rouge",
@@ -301104,7 +301680,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.157092,
+      44.885348
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q965193#P625 · Classified château pin ch-chateau-la-gaffeliere (Château La Gaffelière) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400294-saint-emilion-grand-cru-rouge",
@@ -301153,7 +301734,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.580006,
+      44.73767
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/228078492 · © OpenStreetMap contributors (ODbL). Name match Château La Louvière, Avenue de Cadaujac, Le Livran, Léognan, Bordeaux, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33850, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400300-pessac-leognan-blanc",
@@ -301233,7 +301819,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.1507,
+      44.8931
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q2967908#P625 · Classified château pin ch-chateau-la-serre (Château La Serre) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-401695-saint-emilion-grand-cru-rouge",
@@ -301258,7 +301849,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.201489,
+      44.91559
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-la-tour-figeac (Château la Tour Figeac) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400312-saint-emilion-grand-cru-rouge",
@@ -301307,7 +301903,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.687802,
+      45.049513
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/1032911288 · © OpenStreetMap contributors (ODbL). Name match Château Labégorce, Margaux, Margaux-Cantenac, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33460, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400319-margaux-rouge",
@@ -301331,7 +301932,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.337778,
+      44.549444
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090516#P625 · Classified château pin ch-chateau-lafaurie-peyraguey (Château Lafaurie-Peyraguey) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400321-sauternes-blanc",
@@ -301357,7 +301963,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.188034,
+      44.932054
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/11871876965 · © OpenStreetMap contributors (ODbL). Name match Château Lafleur Gazin, Route de Lussac, Pomerol, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33500, France",
     "wines": [
       {
         "id": "bordeaux-rvf-405015-pomerol-rouge",
@@ -301381,7 +301992,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.1195,
+      44.8907
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q25053568#P625 · Classified château pin ch-chateau-laroque (Château Laroque) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-403509-saint-emilion-grand-cru-rouge",
@@ -301468,7 +302084,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.53931,
+      44.71156
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q2967928#P625 · Classified château pin ch-chateau-latour-martillac (Château Latour-Martillac) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400343-pessac-leognan-blanc",
@@ -301501,7 +302122,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.181036,
+      44.929274
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/11871885670 · © OpenStreetMap contributors (ODbL). Name match Château le Bon Pasteur, Chemin de Maillet, Pomerol, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33330, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400346-pomerol-rouge",
@@ -301525,7 +302151,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.163251,
+      44.896051
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-le-chatelet (Château Le Châtelet) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-4555722-saint-emilion-grand-cru-rouge",
@@ -301579,7 +302210,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.197036,
+      44.934446
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/315852771 · © OpenStreetMap contributors (ODbL). Name match Château Le Gay, Chemin de Chante Caille, Catusseau, Pomerol, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33500, France",
     "wines": [
       {
         "id": "bordeaux-rvf-404750-pomerol-rouge",
@@ -301603,7 +302239,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.14984,
+      44.891686
+    ],
+    "coord_src": "official-site",
+    "coord_evidence": "Classified château pin ch-chateau-le-prieure (Château Le Prieuré) from https://winegis.com/api/bordeaux. Coordinate taken from the château's published GPS, already on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-403510-saint-emilion-grand-cru-rouge",
@@ -301653,7 +302294,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.792027,
+      45.233956
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/1236888113 · © OpenStreetMap contributors (ODbL). Name match Château Lilian Ladouys, Route de la Barreyre, Blanquet, Saint-Estèphe, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33180, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400368-saint-estephe-rouge",
@@ -301702,7 +302348,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.793125,
+      45.183656
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q472864#P625 · Classified château pin ch-chateau-lynch-moussas (Château Lynch-Moussas) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400371-pauillac-rouge",
@@ -301727,7 +302378,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.739653,
+      45.163747
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q388161#P625 · Classified château pin ch-chateau-leoville-poyferre (Château Léoville Poyferré) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400356-saint-julien-rouge",
@@ -301752,7 +302408,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.6026,
+      44.7223
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q734456#P625 · Classified château pin ch-chateau-malartic-lagraviere (Château Malartic-Lagravière) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400374-pessac-leognan-blanc",
@@ -301785,7 +302446,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.677739,
+      45.038322
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090575#P625 · Classified château pin ch-chateau-marquis-de-terme (Château Marquis de Terme) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400383-margaux-rouge",
@@ -301810,7 +302476,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.676272,
+      45.041747
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090577#P625 · Classified château pin ch-chateau-marquis-d-alesme-becker (Château Marquis d'Alesme Becker) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400382-margaux-rouge",
@@ -301835,7 +302506,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.235225,
+      44.932172
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/79365290 · © OpenStreetMap contributors (ODbL). Name match Château Mazeyres, 56, Avenue Georges Pompidou, Les Charruauds, La Bordette, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33500, France",
     "wines": [
       {
         "id": "bordeaux-rvf-401778-pomerol-rouge",
@@ -301859,7 +302535,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.763065,
+      45.253706
+    ],
+    "coord_src": "ban-street",
+    "coord_evidence": "https://api-adresse.data.gouv.fr/search/?q=Ch%C3%A2teau%20Meyney%2033180%20Saint-Est%C3%A8phe · BAN street Château Meyney 33180 Saint-Estèphe (score 0.942740909090909), Licence Ouverte",
     "wines": [
       {
         "id": "bordeaux-rvf-400388-saint-estephe-rouge",
@@ -301883,7 +302564,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.676988,
+      45.001129
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/311284540 · © OpenStreetMap contributors (ODbL). Name match Château Monbrison, Allée de Monbrison, Guiton, Arsac, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33460, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400390-margaux-rouge",
@@ -301979,7 +302665,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.59779,
+      44.74791
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090603#P625 · Classified château pin ch-chateau-olivier (Château Olivier) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400402-pessac-leognan-blanc",
@@ -302036,7 +302727,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.646944,
+      44.805833
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090616#P625 · Classified château pin ch-chateau-pape-clement (Château Pape Clément) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400404-pessac-leognan-blanc",
@@ -302069,7 +302765,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.1496,
+      44.8843
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q532686#P625 · Classified château pin ch-chateau-pavie (Château Pavie) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400406-saint-emilion-grand-cru-rouge",
@@ -302094,7 +302795,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.14911,
+      44.8907
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090610#P625 · Classified château pin ch-chateau-pavie-macquin (Château Pavie-Macquin) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400408-saint-emilion-grand-cru-rouge",
@@ -302119,7 +302825,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.144458,
+      44.90178
+    ],
+    "coord_src": "ban-address",
+    "coord_evidence": "Classified château pin ch-chateau-petit-faurie-de-soutard (Château Petit Faurie de Soutard) from https://winegis.com/api/bordeaux. BAN address geocode (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-404998-saint-emilion-grand-cru-rouge",
@@ -302174,7 +302885,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.769585,
+      45.261617
+    ],
+    "coord_src": "ban-street",
+    "coord_evidence": "https://api-adresse.data.gouv.fr/search/?q=Ch%C3%A2teau%20Phelan%20S%C3%A9gur%2033180%20Saint-Est%C3%A8phe · BAN street Château Phelan Ségur 33180 Saint-Estèphe (score 0.9440490909090908), Licence Ouverte",
     "wines": [
       {
         "id": "bordeaux-rvf-400415-saint-estephe-rouge",
@@ -302222,7 +302938,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.656847,
+      45.023186
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q586841#P625 · Classified château pin ch-chateau-pouget (Château Pouget) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400424-margaux-rouge",
@@ -302247,7 +302968,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.656467,
+      45.028717
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090625#P625 · Classified château pin ch-chateau-prieure-lichine (Château Prieuré-Lichine) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400429-margaux-rouge",
@@ -302296,7 +303022,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.33859,
+      44.55505
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090636#P625 · Classified château pin ch-chateau-rabaud-promis (Château Rabaud-Promis) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400432-sauternes-blanc",
@@ -302322,7 +303053,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.330164,
+      44.550267
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/12185479277 · © OpenStreetMap contributors (ODbL). Name match Château Raymond-Lafon, D 116E1, La Tuilerie, Sauternes, Langon, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33210, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400437-sauternes-blanc",
@@ -302347,7 +303083,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.13618,
+      44.883869
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "Classified château pin ch-chateau-rochebelle (Château Rochebelle) from https://winegis.com/api/bordeaux. OpenStreetMap (ODbL); © OpenStreetMap contributors. The pin is one of Barde-Haut, Laniote or Rochebelle where no other open coordinate was found.",
     "wines": [
       {
         "id": "bordeaux-rvf-403511-saint-emilion-grand-cru-rouge",
@@ -302396,7 +303137,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.200933,
+      44.931138
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/316225435 · © OpenStreetMap contributors (ODbL). Name match Château Saint-Pierre, Rue de l'Église, Catusseau, Pomerol, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33500, France",
     "wines": [
       {
         "id": "bordeaux-rvf-405806-pomerol-rouge",
@@ -302420,7 +303166,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.144202,
+      44.896183
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-chateau-sansonnet (Château Sansonnet) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-404979-saint-emilion-grand-cru-rouge",
@@ -302445,7 +303196,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.633479,
+      45.022326
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/1320251006 · © OpenStreetMap contributors (ODbL). Name match Château Siran, Chemin du Bouscarru, Clos de Gassion, Labarde, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33460, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400466-margaux-rouge",
@@ -302469,7 +303225,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.773313,
+      45.25428
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/437208753 · © OpenStreetMap contributors (ODbL). Name match Château Tronquoy Lalande, Route des Châteaux, Cos, Saint-Estèphe, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33180, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400485-saint-estephe-rouge",
@@ -302493,7 +303254,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.14508,
+      44.89478
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q2968011#P625 · Classified château pin ch-chateau-trottevieille (Château Trottevieille) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400488-saint-emilion-grand-cru-rouge",
@@ -302518,7 +303284,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.0855,
+      44.8878
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q5118712#P625 · Classified château pin ch-chateau-valandraud (Château Valandraud) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400196-saint-emilion-grand-cru-rouge",
@@ -302543,7 +303314,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.152253,
+      44.895968
+    ],
+    "coord_src": "ban-address",
+    "coord_evidence": "Classified château pin ch-chateau-villemaurine (Château Villemaurine) from https://winegis.com/api/bordeaux. BAN address geocode (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-401774-saint-emilion-grand-cru-rouge",
@@ -302568,7 +303344,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.197395,
+      44.933564
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/316253618 · © OpenStreetMap contributors (ODbL). Name match Château Vray Croix de Gay, Chemin de Chante Caille, Catusseau, Pomerol, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33500, France",
     "wines": [
       {
         "id": "bordeaux-rvf-403523-pomerol-rouge",
@@ -302617,7 +303398,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.172135,
+      44.903782
+    ],
+    "coord_src": "ban-address",
+    "coord_evidence": "Classified château pin ch-clos-des-jacobins (Clos des Jacobins) from https://winegis.com/api/bordeaux. BAN address geocode (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400501-saint-emilion-grand-cru-rouge",
@@ -302642,7 +303428,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.204028,
+      44.92333
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/11871885674 · © OpenStreetMap contributors (ODbL). Name match Château le Clos du Clocher, Rue de Catusseau, Catusseau, Pomerol, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33500, France",
     "wines": [
       {
         "id": "bordeaux-rvf-403517-pomerol-rouge",
@@ -302714,7 +303505,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.164035,
+      44.892738
+    ],
+    "coord_src": "ign-bdtopo",
+    "coord_evidence": "Classified château pin ch-clos-saint-martin (Clos Saint-Martin) from https://winegis.com/api/bordeaux. IGN BD TOPO toponym (Licence Ouverte) already published on this classified pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-403515-saint-emilion-grand-cru-rouge",
@@ -302861,7 +303657,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.780072,
+      45.151344
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q585216#P625 · Classified château pin ch-chateau-belgrave (Château Belgrave) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400061-haut-medoc-rouge",
@@ -303038,7 +303839,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.626317,
+      44.994017
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090388#P625 · Classified château pin ch-chateau-cantemerle (Château Cantemerle) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400092-haut-medoc-rouge",
@@ -303128,7 +303934,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.747115,
+      45.052057
+    ],
+    "coord_src": "ban-street",
+    "coord_evidence": "https://api-adresse.data.gouv.fr/search/?q=Ch%C3%A2teau%20Citran%2033480%20Avensan · BAN street Château Citran 33480 Avensan (score 0.9456954545454545), Licence Ouverte",
     "wines": [
       {
         "id": "bordeaux-rvf-400107-haut-medoc-rouge",
@@ -303176,7 +303987,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.788501,
+      45.304882
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/1240431318 · © OpenStreetMap contributors (ODbL). Name match Château Coufran, Route de Cadourne, Saint-Seurin-de-Cadourne, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33180, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400118-haut-medoc-rouge",
@@ -303317,7 +304133,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.786108,
+      45.14635
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090369#P625 · Classified château pin ch-chateau-camensac (Château Camensac) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400085-haut-medoc-rouge",
@@ -303342,7 +304163,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.718072,
+      45.099514
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/2171091087 · © OpenStreetMap contributors (ODbL). Name match Château de Lamarque, 51T, Rue Principale, Lamarque, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33460, France",
     "wines": [
       {
         "id": "bordeaux-rvf-401746-haut-medoc-rouge",
@@ -303395,7 +304221,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.823491,
+      45.157444
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/365334089 · © OpenStreetMap contributors (ODbL). Name match Château Devise d'Ardilley, Avenue du Médoc, Loustalot, Le Puy, Saint-Laurent-Médoc, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33112, France",
     "wines": [
       {
         "id": "bordeaux-rvf-408844-haut-medoc-rouge",
@@ -303601,7 +304432,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.866092,
+      45.373298
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/3761690010 · © OpenStreetMap contributors (ODbL). Name match Château Rollan de By / Château Greysac, Route du Port de By, By, Bégadan, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33340, France",
     "wines": [
       {
         "id": "bordeaux-rvf-400254-medoc-rouge",
@@ -303816,7 +304652,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.802155,
+      45.193741
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/192340116 · © OpenStreetMap contributors (ODbL). Name match Château La Fon du Berger, 5, Route du Fournas, Le Fournas, Saint-Sauveur, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33250, France",
     "wines": [
       {
         "id": "bordeaux-rvf-404411-haut-medoc-rouge",
@@ -303845,7 +304686,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.617242,
+      44.978892
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q1090500#P625 · Classified château pin ch-chateau-la-lagune (Château La Lagune) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400299-haut-medoc-rouge",
@@ -303870,7 +304716,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.794036,
+      45.146708
+    ],
+    "coord_src": "wikidata",
+    "coord_evidence": "https://www.wikidata.org/wiki/Q465045#P625 · Classified château pin ch-chateau-la-tour-carnet (Château La Tour Carnet) from https://winegis.com/api/bordeaux. Wikidata P625 (CC0), as published on the pin.",
     "wines": [
       {
         "id": "bordeaux-rvf-400309-haut-medoc-rouge",
@@ -304076,7 +304927,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.815172,
+      45.073188
+    ],
+    "coord_src": "ban-locality",
+    "coord_evidence": "https://api-adresse.data.gouv.fr/search/?q=Ch%C3%A2teau%20Liouner%2033480%20Listrac-M%C3%A9doc · BAN locality Château Liouner 33480 Listrac-Médoc (score 0.9433427272727272), Licence Ouverte",
     "wines": [
       {
         "id": "bordeaux-rvf-403846-listrac-medoc-rouge",
@@ -304345,7 +305201,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.817698,
+      45.199164
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/3751518946 · © OpenStreetMap contributors (ODbL). Name match Château Peyrabon, Route du Fournas, Le Fournas, Saint-Sauveur, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33250, France",
     "wines": [
       {
         "id": "bordeaux-rvf-401387-haut-medoc-rouge",
@@ -304515,7 +305376,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.891397,
+      45.306669
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/1339334550 · © OpenStreetMap contributors (ODbL). Name match Château Preuillac, Rue Saint Seurin, Saint-Trélody, Prignac-en-Médoc, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33340, France",
     "wines": [
       {
         "id": "bordeaux-rvf-405229-medoc-rouge",
@@ -304544,7 +305410,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.801309,
+      45.22724
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/2407761748 · © OpenStreetMap contributors (ODbL). Name match Château Puy Castéra, 8, Route du Castéra, Le Puy, Cissac-Médoc, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33250, France",
     "wines": [
       {
         "id": "bordeaux-rvf-403122-haut-medoc-rouge",
@@ -304631,7 +305502,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.840727,
+      45.254068
+    ],
+    "coord_src": "ban-street",
+    "coord_evidence": "https://api-adresse.data.gouv.fr/search/?q=Ch%C3%A2teau%20Reysson%2033180%20Vertheuil · BAN street Château Reysson 33180 Vertheuil (score 0.9449772727272726), Licence Ouverte",
     "wines": [
       {
         "id": "bordeaux-rvf-405067-haut-medoc-rouge",
@@ -304778,7 +305654,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.919363,
+      45.320251
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/1338730257 · © OpenStreetMap contributors (ODbL). Name match Château Tour Prignac, Route de la Croix, Le Bouffon, Prignac-en-Médoc, Blaignan-Prignac, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33340, France",
     "wines": [
       {
         "id": "bordeaux-rvf-403136-medoc-rouge",
@@ -304807,7 +305688,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.888099,
+      45.372278
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/3761690012 · © OpenStreetMap contributors (ODbL). Name match Château Vieux Robin / Château Les Anguilleys, Route du Port de By, By, Bégadan, Lesparre-Médoc, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33340, France",
     "wines": [
       {
         "id": "bordeaux-rvf-401390-medoc-rouge",
@@ -304911,7 +305797,12 @@
     ],
     "source_type": "official",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      -0.312565,
+      44.947087
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/2588826523 · © OpenStreetMap contributors (ODbL). Name match Château de La Rivière, Route de Marouat, Nicouet, La Rivière, Libourne, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33126, France",
     "wines": [
       {
         "id": "chateau-de-la-riviere-grand-vin",

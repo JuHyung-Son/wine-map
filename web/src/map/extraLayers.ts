@@ -238,6 +238,19 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       },
     },
     {
+      id: "bx-exclusive-fill",
+      type: "fill",
+      source: "bordeaux-appellations",
+      filter: ["==", ["get", "role"], "exclusive"],
+      layout: { visibility: vis(l.grades) },
+      paint: {
+        "fill-color": bxRegionExpr,
+        // Hidden while the vector district wash still covers this ground.
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0, 8, 0.22, 11, 0.2, 14, 0.08, 17, 0.05],
+        "fill-antialias": false,
+      },
+    },
+    {
       id: "bx-fill",
       type: "fill",
       source: "bordeaux",
@@ -245,9 +258,31 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       layout: { visibility: vis(l.grades), "fill-sort-key": ["get", "s"] },
       paint: {
         "fill-color": bxRegionExpr,
-        // communal AOCs (Margaux, Pomerol ...) stronger than the districts
-        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, ["match", ["get", "t"], 2, 0.55, 0.28], 11, ["match", ["get", "t"], 2, 0.4, 0.2], 14, ["match", ["get", "t"], 2, 0.16, 0.08], 17, 0.05],
+        // From zoom 8 a broader zone is outline-only, so it does not darken the
+        // village AOC drawn on top of it. Closer overview zooms still use the
+        // vector wash, before village polygons are in the tiles.
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, ["match", ["get", "t"], 2, 0.55, 0.28], 7, ["match", ["get", "t"], 2, 0.5, 0.22], 8, ["match", ["get", "t"], 2, 0.45, 0], 11, ["match", ["get", "t"], 2, 0.4, 0], 14, ["match", ["get", "t"], 2, 0.16, 0], 17, ["match", ["get", "t"], 2, 0.05, 0]],
         "fill-antialias": false,
+      },
+    },
+    {
+      id: "bx-parent-hit",
+      type: "fill",
+      source: "bordeaux-appellations",
+      filter: ["==", ["get", "role"], "hit"],
+      layout: { visibility: vis(l.grades) },
+      paint: { "fill-color": "#000", "fill-opacity": 0 },
+    },
+    {
+      id: "bx-parent-outline",
+      type: "line",
+      source: "bordeaux-appellations",
+      filter: ["==", ["get", "role"], "outline"],
+      layout: { visibility: vis(l.grades), "line-join": "round" },
+      paint: {
+        "line-color": sat ? ["interpolate", ["linear"], 0.3, 0, bxRegionExpr, 1, "#fff2d9"] : bxRegionExpr,
+        "line-opacity": 0.95,
+        "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1.15, 10, 1.7, 13, 2.1],
       },
     },
     {
@@ -468,7 +503,7 @@ export function applyToggles(map: MLMap, l: LayerToggles) {
   for (const layer of map.getStyle().layers) {
     if (layer.id.startsWith("france-") || /-(?:boundary|geography)-(fill|outline|label|hit|casing|pick|hover)$/.test(layer.id)) set(layer.id, l.grades);
   }
-  for (const id of ["priorat-classified-fill", "priorat-classified-outline", "priorat-classified-warning", "priorat-classified-label", "priorat-classified-pick", "priorat-limits", "priorat-exclusion", "priorat-paratge-fill", "priorat-paratge-outline", "priorat-paratge-label", "priorat-paratge-pick", "priorat-fill", "priorat-outline-casing", "priorat-outline", "priorat-label", "priorat-pick", "cp-lieu-label", "cp-lieu-fill", "cp-lieu-outline", "cp-lieu-pick", "cp-lieu-pick-fill", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-fill", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-region-fill", "ava-selected-label", "ava-pick", "ava-hover", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
+  for (const id of ["priorat-classified-fill", "priorat-classified-outline", "priorat-classified-warning", "priorat-classified-label", "priorat-classified-pick", "priorat-limits", "priorat-exclusion", "priorat-paratge-fill", "priorat-paratge-outline", "priorat-paratge-label", "priorat-paratge-pick", "priorat-fill", "priorat-outline-casing", "priorat-outline", "priorat-label", "priorat-pick", "cp-lieu-label", "cp-lieu-fill", "cp-lieu-outline", "cp-lieu-pick", "cp-lieu-pick-fill", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-exclusive-fill", "bx-fill", "bx-parent-hit", "bx-parent-outline", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-region-fill", "ava-selected-label", "ava-pick", "ava-hover", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
   for (const id of ["cp-cru-fill", "cp-cru-outline", "cp-cru-label", "cp-cru-pick", "cp-cru-pick-fill"]) set(id, l.crus);
   for(const id of ["vineyard-fill","vineyard-line","vineyard-dot","vineyard-label"])set(id,l.vineyards);
   for (const id of ["ld-hit", "ld-line", "ld-label", "rh-ld-hit", "rh-ld-line", "rh-ld-label"]) set(id, l.lieuxdits);
