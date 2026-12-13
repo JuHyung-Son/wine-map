@@ -36,9 +36,109 @@
       {
         "title": "A producer and a vineyard are different things",
         "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 8 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB presents Montrachet as a white wine made from Chardonnay, and groups Bâtard-Montrachet, Bienvenues-Bâtard-Montrachet, Chevalier-Montrachet and Criots-Bâtard-Montrachet with it. All 7 linked wines are white. None of them declare a grape variety, so this page does not name one from the catalogue."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 7 wines from 7 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine Leflaive",
+            "kind": "producer",
+            "id": "domaine-leflaive"
+          },
+          {
+            "name": "Domaine Marc Colin",
+            "kind": "producer",
+            "id": "domaine-marc-colin"
+          },
+          {
+            "name": "Domaine Pierre Girardin",
+            "kind": "producer",
+            "id": "domaine-pierre-girardin"
+          },
+          {
+            "name": "Domaine Vincent Girardin",
+            "kind": "producer",
+            "id": "domaine-vincent-girardin"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Domaine des Comtes Lafon",
+            "kind": "producer",
+            "id": "domaine-des-comtes-lafon"
+          },
+          {
+            "name": "Domaine Leflaive · Montrachet",
+            "kind": "wine",
+            "id": "leflaive-montrachet"
+          },
+          {
+            "name": "Domaine Marc Colin · Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-marc-colin-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Pierre Girardin · Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-pierre-girardin-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Vincent Girardin · Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-vincent-girardin-montrachet-blanc"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Montrachet",
+            "kind": "wine",
+            "id": "romanee-conti-montrachet"
+          },
+          {
+            "name": "Domaine des Comtes Lafon · Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-des-comtes-lafon-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Bienvenues-Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "bienvenues-batard-montrachet"
+          },
+          {
+            "name": "Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "batard-montrachet"
+          },
+          {
+            "name": "Chevalier-Montrachet",
+            "kind": "climat",
+            "id": "chevalier-montrachet"
+          },
+          {
+            "name": "Criots-Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "criots-batard-montrachet"
+          }
+        ]
       }
     ],
-    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
   },
   "chambertin": {
     "title": "Chambertin wine map: location and appellation",
@@ -52,9 +152,129 @@
       {
         "title": "A producer and a vineyard are different things",
         "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 28.28 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 10 linked wines are red. Of the linked wines, 1 declares Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 10 wines from 10 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Albert Bichot",
+            "kind": "producer",
+            "id": "albert-bichot"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Buisson-Charles",
+            "kind": "producer",
+            "id": "domaine-buisson-charles"
+          },
+          {
+            "name": "Domaine Denis Mortet",
+            "kind": "producer",
+            "id": "domaine-denis-mortet"
+          },
+          {
+            "name": "Albert Bichot · Clos Frantin - Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "albert-bichot-clos-frantin-chambertin-rouge"
+          },
+          {
+            "name": "Benjamin Leroux · Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-chambertin-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chambertin grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-chambertin-grand-cru"
+          },
+          {
+            "name": "Domaine Buisson-Charles · Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-buisson-charles-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Denis Mortet · Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-denis-mortet-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
       }
     ],
-    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
   },
   "clos-de-vougeot": {
     "title": "Clos de Vougeot wine map: location and appellation",
@@ -68,9 +288,83 @@
       {
         "title": "A producer and a vineyard are different things",
         "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 51.21 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 17 linked wines are red. Of the linked wines, 1 declares Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 17 wines from 16 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Château de la Tour",
+            "kind": "producer",
+            "id": "chateau-de-la-tour"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux",
+            "kind": "producer",
+            "id": "domaine-arnoux-lachaux"
+          },
+          {
+            "name": "Domaine Denis Mortet",
+            "kind": "producer",
+            "id": "domaine-denis-mortet"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Benjamin Leroux · Clos de Vougeot Grand Cru Petit Maupertuis",
+            "kind": "wine",
+            "id": "benjamin-leroux-clos-de-vougeot-petit-maupertuis-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Clos Vougeot grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-clos-vougeot-rouge"
+          },
+          {
+            "name": "Château de la Tour · Clos Vougeot Grand Cru",
+            "kind": "wine",
+            "id": "chateau-de-la-tour-clos-vougeot-rouge"
+          },
+          {
+            "name": "Château de la Tour · Clos Vougeot Grand Cru Vieilles Vignes",
+            "kind": "wine",
+            "id": "chateau-de-la-tour-clos-vougeot-vielles-vignes-rouge"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux · Clos de Vougeot grand cru",
+            "kind": "wine",
+            "id": "domaine-arnoux-lachaux-clos-de-vougeot-rouge"
+          },
+          {
+            "name": "Domaine Denis Mortet · Clos de Vougeot Grand Cru",
+            "kind": "wine",
+            "id": "domaine-denis-mortet-clos-de-vougeot-rouge"
+          }
+        ]
       }
     ],
-    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
   },
   "corton-charlemagne": {
     "title": "Corton-Charlemagne wine map: location and appellation",
@@ -84,9 +378,99 @@
       {
         "title": "A producer and a vineyard are different things",
         "text": "Wines carrying the same appellation can have different producers and vintages. A winery address does not identify every vineyard used for a wine or establish ownership. WineGIS is an independent map guide, not a wine shop or price-comparison service."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 72.05 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB presents Corton-Charlemagne as a white Grand Cru. All 23 linked wines are white. Of the linked wines, 5 declare Chardonnay."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 23 wines from 21 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine Pierre Girardin",
+            "kind": "producer",
+            "id": "domaine-pierre-girardin"
+          },
+          {
+            "name": "Domaine Vincent Girardin",
+            "kind": "producer",
+            "id": "domaine-vincent-girardin"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Benoît Moreau",
+            "kind": "producer",
+            "id": "domaine-benoit-moreau"
+          },
+          {
+            "name": "Domaine Bonneau du Martray",
+            "kind": "producer",
+            "id": "domaine-bonneau-du-martray"
+          },
+          {
+            "name": "Benjamin Leroux · Corton Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-corton-charlemagne-blanc"
+          },
+          {
+            "name": "Bouchard Père & Fils · Corton-Charlemagne grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-corton-charlemagne-blanc"
+          },
+          {
+            "name": "Domaine Benoît Moreau · Corton Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "domaine-benoit-moreau-corton-charlemagne-blanc"
+          },
+          {
+            "name": "Domaine Bonneau du Martray · Corton-Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "bonneau-du-martray-corton-charlemagne-grand-cru"
+          },
+          {
+            "name": "Domaine Bruno Clair · Corton-Charlemagne grand cru",
+            "kind": "wine",
+            "id": "domaine-bruno-clair-corton-charlemagne-blanc"
+          },
+          {
+            "name": "Domaine Coche-Dury · Corton-Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "domaine-coche-dury-corton-charlemagne-blanc"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Charlemagne",
+            "kind": "climat",
+            "id": "charlemagne"
+          },
+          {
+            "name": "Corton",
+            "kind": "climat",
+            "id": "corton"
+          }
+        ]
       }
     ],
-    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey."
+    "limitations": "INAO reference boundaries, commune boundaries and individual vineyards are different datasets. Check the selected feature and its sources. Coverage is not a complete inventory of parcels, producers or ownership, and is not a legal boundary survey. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
   },
   "meursault": {
     "title": "Meursault wine map: location and appellation",
@@ -525,5 +909,2864 @@
       }
     ],
     "limitations": "The listed wines are not a complete catalogue. Names, appellations and availability can vary by vintage. Check each wine’s sources and reference dates in its detail panel."
+  },
+  "batard-montrachet": {
+    "title": "Bâtard-Montrachet wine map: location and appellation",
+    "description": "Bâtard-Montrachet on the WineGIS map: Puligny-Montrachet, INAO boundary 11.88 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Bâtard-Montrachet is a Grand Cru appellation in Puligny-Montrachet. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Bâtard-Montrachet is a Grand Cru appellation in the Côte de Beaune. The index places it in Puligny-Montrachet. The communes on the entry are Chassagne-Montrachet and Puligny-Montrachet."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 11.88 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB presents Montrachet as a white wine made from Chardonnay, and groups Bâtard-Montrachet, Bienvenues-Bâtard-Montrachet, Chevalier-Montrachet and Criots-Bâtard-Montrachet with it. All 12 linked wines are white. None of them declare a grape variety, so this page does not name one from the catalogue."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 12 wines from 12 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Bachelet-Monnot",
+            "kind": "producer",
+            "id": "domaine-bachelet-monnot"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Henri Boillot",
+            "kind": "producer",
+            "id": "domaine-henri-boillot"
+          },
+          {
+            "name": "Domaine Joseph Colin",
+            "kind": "producer",
+            "id": "domaine-joseph-colin"
+          },
+          {
+            "name": "Benjamin Leroux · Batard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-batard-montrachet-blanc"
+          },
+          {
+            "name": "Bouchard Père & Fils · Bâtard-Montrachet grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Bachelet-Monnot · Batard Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-bachelet-monnot-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Faiveley · Batard-Montrachet grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Henri Boillot · Bâtard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-henri-boillot-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Joseph Colin · Batard Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-joseph-colin-batard-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Bienvenues-Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "bienvenues-batard-montrachet"
+          },
+          {
+            "name": "Chevalier-Montrachet",
+            "kind": "climat",
+            "id": "chevalier-montrachet"
+          },
+          {
+            "name": "Criots-Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "criots-batard-montrachet"
+          },
+          {
+            "name": "Montrachet",
+            "kind": "climat",
+            "id": "montrachet"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "bienvenues-batard-montrachet": {
+    "title": "Bienvenues-Bâtard-Montrachet wine map: location and appellation",
+    "description": "Bienvenues-Bâtard-Montrachet on the WineGIS map: Puligny-Montrachet, INAO boundary 3.7 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Bienvenues-Bâtard-Montrachet is a Grand Cru appellation in Puligny-Montrachet. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Bienvenues-Bâtard-Montrachet is a Grand Cru appellation in the Côte de Beaune. The index places it in Puligny-Montrachet. The communes on the entry are Puligny-Montrachet."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 3.7 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB presents Montrachet as a white wine made from Chardonnay, and groups Bâtard-Montrachet, Bienvenues-Bâtard-Montrachet, Chevalier-Montrachet and Criots-Bâtard-Montrachet with it. All 5 linked wines are white. None of them declare a grape variety, so this page does not name one from the catalogue."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 5 wines from 5 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Jean-Claude Bachelet",
+            "kind": "producer",
+            "id": "domaine-jean-claude-bachelet"
+          },
+          {
+            "name": "Domaine Leflaive",
+            "kind": "producer",
+            "id": "domaine-leflaive"
+          },
+          {
+            "name": "Domaine Vincent Girardin",
+            "kind": "producer",
+            "id": "domaine-vincent-girardin"
+          },
+          {
+            "name": "Domaine Étienne Sauzet",
+            "kind": "producer",
+            "id": "domaine-etienne-sauzet"
+          },
+          {
+            "name": "Domaine Faiveley · Bienvenues-Bâtard-Montrachet grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-bienvenue-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Jean-Claude Bachelet · Bienvenues-Bâtard-Montrachet",
+            "kind": "wine",
+            "id": "domaine-jean-claude-bachelet-bienvenues-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Leflaive · Bienvenues Bâtard-Montrachet",
+            "kind": "wine",
+            "id": "leflaive-bienvenues-batard-montrachet"
+          },
+          {
+            "name": "Domaine Vincent Girardin · Bienvenues-Bâtard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-vincent-girardin-bienvenues-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Étienne Sauzet · Bienvenues-Bâtard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-etienne-sauzet-bienvenues-batard-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "batard-montrachet"
+          },
+          {
+            "name": "Chevalier-Montrachet",
+            "kind": "climat",
+            "id": "chevalier-montrachet"
+          },
+          {
+            "name": "Montrachet",
+            "kind": "climat",
+            "id": "montrachet"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "bonnes-mares": {
+    "title": "Bonnes-Mares wine map: location and appellation",
+    "description": "Bonnes-Mares on the WineGIS map: Chambolle-Musigny, INAO boundary 15.1 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Bonnes-Mares is a Grand Cru appellation in Chambolle-Musigny. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Bonnes-Mares is a Grand Cru appellation in the Côte de Nuits. The index places it in Chambolle-Musigny. The communes on the entry are Chambolle-Musigny and Morey-Saint-Denis."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 15.1 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 11 linked wines are red. Of the linked wines, 2 declare Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 11 wines from 11 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Bruno Clair",
+            "kind": "producer",
+            "id": "domaine-bruno-clair"
+          },
+          {
+            "name": "Domaine Comte Georges de Vogüé",
+            "kind": "producer",
+            "id": "domaine-comte-georges-de-vogue"
+          },
+          {
+            "name": "Domaine Denis Mortet",
+            "kind": "producer",
+            "id": "domaine-denis-mortet"
+          },
+          {
+            "name": "Domaine Dujac",
+            "kind": "producer",
+            "id": "domaine-dujac"
+          },
+          {
+            "name": "Benjamin Leroux · Bonnes-Mares Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-bonnes-mares-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Bonnes-Mares grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-bonnes-mares-rouge"
+          },
+          {
+            "name": "Domaine Bruno Clair · Bonnes Mares grand cru",
+            "kind": "wine",
+            "id": "domaine-bruno-clair-bonnes-mares-rouge"
+          },
+          {
+            "name": "Domaine Comte Georges de Vogüé · Bonnes Mares grand cru",
+            "kind": "wine",
+            "id": "domaine-comte-georges-de-vogue-bonnes-mares-rouge"
+          },
+          {
+            "name": "Domaine Denis Mortet · Bonnes-Mares Grand Cru",
+            "kind": "wine",
+            "id": "domaine-denis-mortet-bonnes-mares-rouge"
+          },
+          {
+            "name": "Domaine Dujac · Bonnes Mares grand cru",
+            "kind": "wine",
+            "id": "domaine-dujac-bonnes-mares-rouge"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Clos Saint-Denis",
+            "kind": "climat",
+            "id": "clos-saint-denis"
+          },
+          {
+            "name": "Clos de Tart",
+            "kind": "climat",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "Clos de la Roche",
+            "kind": "climat",
+            "id": "clos-de-la-roche"
+          },
+          {
+            "name": "Clos des Lambrays",
+            "kind": "climat",
+            "id": "clos-des-lambrays"
+          },
+          {
+            "name": "Musigny",
+            "kind": "climat",
+            "id": "musigny"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "chablis-grand-cru": {
+    "title": "Chablis Grand Cru wine map: location and appellation",
+    "description": "Chablis Grand Cru on the WineGIS map: Chablis, INAO boundary 106.8 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Chablis Grand Cru is a Grand Cru appellation in Chablis. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below. This is one page for the appellation. The seven climats are listed from the index, not given separate pages.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Chablis Grand Cru is a Grand Cru appellation in the Chablis. The index places it in Chablis. The communes on the entry are Chablis."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 106.8 ha for this reference polygon. This figure is the parent appellation polygon. It contains the named climats below, so it is not the area of one of those climats. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The Chablis growers' association describes Chablis as a single variety, Chardonnay. All 23 linked wines are white. Of the linked wines, 18 declare Chardonnay."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 23 wines from 7 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "La Chablisienne",
+            "kind": "producer",
+            "id": "la-chablisienne"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin",
+            "kind": "producer",
+            "id": "domaine-jean-paul-benoit-droin"
+          },
+          {
+            "name": "Domaine Laroche",
+            "kind": "producer",
+            "id": "domaine-laroche"
+          },
+          {
+            "name": "Joseph Drouhin",
+            "kind": "producer",
+            "id": "domaine-joseph-drouhin"
+          },
+          {
+            "name": "Louis Michel & Fils",
+            "kind": "producer",
+            "id": "louis-michel-et-fils"
+          },
+          {
+            "name": "Domaine Jean-Marc Brocard",
+            "kind": "producer",
+            "id": "domaine-jean-marc-brocard"
+          },
+          {
+            "name": "Domaine Jean-Marc Brocard · Chablis Grand Cru Les Preuses",
+            "kind": "wine",
+            "id": "domaine-jean-marc-brocard-chablis-grand-cru-les-preuses"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Blanchot",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-blanchot"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Grenouille",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-grenouille"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Hommage à Louis",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-hommage-a-louis"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Valmur",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-valmur"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Vaudésir",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-vaudesir"
+          }
+        ]
+      },
+      {
+        "title": "Climats named inside this appellation",
+        "text": "The index lists 7 climats whose parent is this appellation: Blanchot, Bougros, Grenouilles, Les Clos, Preuses, Valmur and Vaudésir.",
+        "links": [
+          {
+            "name": "Blanchot",
+            "kind": "climat",
+            "id": "chablis-grand-cru-blanchot"
+          },
+          {
+            "name": "Bougros",
+            "kind": "climat",
+            "id": "chablis-grand-cru-bougros"
+          },
+          {
+            "name": "Grenouilles",
+            "kind": "climat",
+            "id": "chablis-grand-cru-grenouilles"
+          },
+          {
+            "name": "Les Clos",
+            "kind": "climat",
+            "id": "chablis-grand-cru-les-clos"
+          },
+          {
+            "name": "Preuses",
+            "kind": "climat",
+            "id": "chablis-grand-cru-preuses"
+          },
+          {
+            "name": "Valmur",
+            "kind": "climat",
+            "id": "chablis-grand-cru-valmur"
+          },
+          {
+            "name": "Vaudésir",
+            "kind": "climat",
+            "id": "chablis-grand-cru-vaudesir"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "chambertin-clos-de-beze": {
+    "title": "Chambertin-Clos de Bèze wine map: location and appellation",
+    "description": "Chambertin-Clos de Bèze on the WineGIS map: Gevrey-Chambertin, INAO boundary 15.37 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Chambertin-Clos de Bèze is a Grand Cru appellation in Gevrey-Chambertin. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Chambertin-Clos de Bèze is a Grand Cru appellation in the Côte de Nuits. The index places it in Gevrey-Chambertin. The communes on the entry are Gevrey-Chambertin."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 15.37 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 6 linked wines are red. Of the linked wines, 1 declares Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 6 wines from 6 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Bruno Clair",
+            "kind": "producer",
+            "id": "domaine-bruno-clair"
+          },
+          {
+            "name": "Domaine Duroché",
+            "kind": "producer",
+            "id": "domaine-duroche"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Pierre Girardin",
+            "kind": "producer",
+            "id": "domaine-pierre-girardin"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chambertin-Clos de Bèze grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chambertin-clos-de-beze-rouge"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Chambertin Clos de Bèze Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-chambertin-clos-de-beze-grand-cru"
+          },
+          {
+            "name": "Domaine Bruno Clair · Chambertin Clos de Bèze grand cru",
+            "kind": "wine",
+            "id": "domaine-bruno-clair-chambertin-clos-de-beze-rouge"
+          },
+          {
+            "name": "Domaine Duroché · Chambertin Clos de Bèze grand cru",
+            "kind": "wine",
+            "id": "domaine-duroche-chambertin-clos-de-beze-rouge"
+          },
+          {
+            "name": "Domaine Faiveley · Chambertin Clos de Bèze",
+            "kind": "wine",
+            "id": "domaine-faiveley-chambertin-clos-de-beze-rouge"
+          },
+          {
+            "name": "Domaine Pierre Girardin · Chambertin Clos de Beze Grand Cru",
+            "kind": "wine",
+            "id": "domaine-pierre-girardin-chambertin-clos-de-beze-rouge"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "chapelle-chambertin": {
+    "title": "Chapelle-Chambertin wine map: location and appellation",
+    "description": "Chapelle-Chambertin on the WineGIS map: Gevrey-Chambertin, INAO boundary 5.48 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Chapelle-Chambertin is a Grand Cru appellation in Gevrey-Chambertin. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Chapelle-Chambertin is a Grand Cru appellation in the Côte de Nuits. The index places it in Gevrey-Chambertin. The communes on the entry are Gevrey-Chambertin."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 5.48 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 6 linked wines are red. Of the linked wines, 1 declares Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 6 wines from 6 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Buisson-Charles",
+            "kind": "producer",
+            "id": "domaine-buisson-charles"
+          },
+          {
+            "name": "Domaine Cécile Tremblay",
+            "kind": "producer",
+            "id": "domaine-cecile-tremblay"
+          },
+          {
+            "name": "Domaine Ponsot",
+            "kind": "producer",
+            "id": "domaine-ponsot"
+          },
+          {
+            "name": "Domaine Trapet Père et Fils",
+            "kind": "producer",
+            "id": "domaine-trapet-pere-et-fils"
+          },
+          {
+            "name": "Louis Jadot",
+            "kind": "producer",
+            "id": "louis-jadot"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chapelle-Chambertin grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chapelle-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Buisson-Charles · Chapelle-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-buisson-charles-chapelle-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Cécile Tremblay · Chapelle-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-cecile-tremblay-chapelle-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Ponsot · Chapelle-Chambertin",
+            "kind": "wine",
+            "id": "ponsot-chapelle-chambertin"
+          },
+          {
+            "name": "Domaine Trapet Père et Fils · Chapelle-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-trapet-pere-et-fils-chapelle-chambertin-grand-cru"
+          },
+          {
+            "name": "Louis Jadot · Chapelle Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "louis-jadot-chapelle-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "charlemagne": {
+    "title": "Charlemagne wine map: location and appellation",
+    "description": "Charlemagne on the WineGIS map: Aloxe-Corton, INAO boundary 63.23 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Charlemagne is a Grand Cru appellation in Aloxe-Corton. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Charlemagne is a Grand Cru appellation in the Côte de Beaune. The index places it in Aloxe-Corton. The communes on the entry are Aloxe-Corton and Pernand-Vergelesses."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 63.23 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB says the Charlemagne appellation is not currently used and that its area lies inside Corton-Charlemagne. The linked wine is white. Of the linked wines, 1 declares Chardonnay."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 1 wine from 1 producer. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine Bizot",
+            "kind": "producer",
+            "id": "domaine-bizot"
+          },
+          {
+            "name": "Domaine Bizot · Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "domaine-bizot-charlemagne-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Corton",
+            "kind": "climat",
+            "id": "corton"
+          },
+          {
+            "name": "Corton-Charlemagne",
+            "kind": "climat",
+            "id": "corton-charlemagne"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "charmes-chambertin": {
+    "title": "Charmes-Chambertin wine map: location and appellation",
+    "description": "Charmes-Chambertin on the WineGIS map: Gevrey-Chambertin, INAO boundary 30.99 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Charmes-Chambertin is a Grand Cru appellation in Gevrey-Chambertin. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Charmes-Chambertin is a Grand Cru appellation in the Côte de Nuits. The index places it in Gevrey-Chambertin. The communes on the entry are Gevrey-Chambertin."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 30.99 ha for this reference polygon. The index stores the same 30.99 ha figure on Mazoyères-Chambertin, so these are not separate measurements to add together. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 11 linked wines are red. Of the linked wines, 3 declare Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 11 wines from 11 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Amiot et Fils",
+            "kind": "producer",
+            "id": "domaine-amiot-et-fils"
+          },
+          {
+            "name": "Domaine Arlaud",
+            "kind": "producer",
+            "id": "domaine-arlaud"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Claude Dugat",
+            "kind": "producer",
+            "id": "domaine-claude-dugat"
+          },
+          {
+            "name": "Domaine Denis Bachelet",
+            "kind": "producer",
+            "id": "domaine-denis-bachelet"
+          },
+          {
+            "name": "Bouchard Père & Fils · Charmes-Chambertin grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-charmes-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Amiot et Fils · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-amiot-et-fils-charmes-chambertin"
+          },
+          {
+            "name": "Domaine Arlaud · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-arlaud-charmes-chambertin"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-charmes-chambertin-grand-cru"
+          },
+          {
+            "name": "Domaine Claude Dugat · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-claude-dugat-charmes-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Denis Bachelet · Charmes-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-denis-bachelet-charmes-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "chevalier-montrachet": {
+    "title": "Chevalier-Montrachet wine map: location and appellation",
+    "description": "Chevalier-Montrachet on the WineGIS map: Puligny-Montrachet, INAO boundary 7.61 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Chevalier-Montrachet is a Grand Cru appellation in Puligny-Montrachet. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Chevalier-Montrachet is a Grand Cru appellation in the Côte de Beaune. The index places it in Puligny-Montrachet. The communes on the entry are Puligny-Montrachet."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 7.61 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB presents Montrachet as a white wine made from Chardonnay, and groups Bâtard-Montrachet, Bienvenues-Bâtard-Montrachet, Chevalier-Montrachet and Criots-Bâtard-Montrachet with it. All 8 linked wines are white. Of the linked wines, 1 declares Chardonnay."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 8 wines from 7 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Leflaive",
+            "kind": "producer",
+            "id": "domaine-leflaive"
+          },
+          {
+            "name": "Domaine Pierre Girardin",
+            "kind": "producer",
+            "id": "domaine-pierre-girardin"
+          },
+          {
+            "name": "Domaine Vincent Dancer",
+            "kind": "producer",
+            "id": "domaine-vincent-dancer"
+          },
+          {
+            "name": "Domaine d'Auvenay",
+            "kind": "producer",
+            "id": "domaine-d-auvenay"
+          },
+          {
+            "name": "Domaine de Montille",
+            "kind": "producer",
+            "id": "domaine-de-montille"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chevalier-Montrachet grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chevalier-montrachet-blanc"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chevalier-Montrachet la Cabotte grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chevalier-montrachet-la-cabotte-blanc"
+          },
+          {
+            "name": "Domaine Leflaive · Chevalier-Montrachet",
+            "kind": "wine",
+            "id": "leflaive-chevalier-montrachet"
+          },
+          {
+            "name": "Domaine Pierre Girardin · Chevalier-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-pierre-girardin-chevalier-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Vincent Dancer · Chevalier-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-vincent-dancer-chevalier-montrachet-blanc"
+          },
+          {
+            "name": "Domaine d'Auvenay · Chevalier-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-d-auvenay-chevalier-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Bienvenues-Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "bienvenues-batard-montrachet"
+          },
+          {
+            "name": "Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "batard-montrachet"
+          },
+          {
+            "name": "Montrachet",
+            "kind": "climat",
+            "id": "montrachet"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "clos-de-la-roche": {
+    "title": "Clos de la Roche wine map: location and appellation",
+    "description": "Clos de la Roche on the WineGIS map: Morey-Saint-Denis, INAO boundary 16.93 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Clos de la Roche is a Grand Cru appellation in Morey-Saint-Denis. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Clos de la Roche is a Grand Cru appellation in the Côte de Nuits. The index places it in Morey-Saint-Denis. The communes on the entry are Morey-Saint-Denis."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 16.93 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 10 linked wines are red. Of the linked wines, 3 declare Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 10 wines from 9 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine Hubert Lignier",
+            "kind": "producer",
+            "id": "domaine-hubert-lignier"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Domaine Amiot et Fils",
+            "kind": "producer",
+            "id": "domaine-amiot-et-fils"
+          },
+          {
+            "name": "Domaine Arlaud",
+            "kind": "producer",
+            "id": "domaine-arlaud"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Dujac",
+            "kind": "producer",
+            "id": "domaine-dujac"
+          },
+          {
+            "name": "Benjamin Leroux · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-clos-de-la-roche-rouge"
+          },
+          {
+            "name": "Domaine Amiot et Fils · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "domaine-amiot-et-fils-clos-de-la-roche"
+          },
+          {
+            "name": "Domaine Arlaud · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "domaine-arlaud-clos-de-la-roche"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-clos-de-la-roche-grand-cru"
+          },
+          {
+            "name": "Domaine Dujac · Clos de la Roche grand cru",
+            "kind": "wine",
+            "id": "domaine-dujac-clos-de-la-roche-rouge"
+          },
+          {
+            "name": "Domaine Hubert Lignier · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "domaine-hubert-lignier-clos-de-la-roche-rouge"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Bonnes-Mares",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          },
+          {
+            "name": "Clos Saint-Denis",
+            "kind": "climat",
+            "id": "clos-saint-denis"
+          },
+          {
+            "name": "Clos de Tart",
+            "kind": "climat",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "Clos des Lambrays",
+            "kind": "climat",
+            "id": "clos-des-lambrays"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "clos-de-tart": {
+    "title": "Clos de Tart wine map: location and appellation",
+    "description": "Clos de Tart on the WineGIS map: Morey-Saint-Denis, INAO boundary 7.51 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Clos de Tart is a Grand Cru appellation in Morey-Saint-Denis. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Clos de Tart is a Grand Cru appellation in the Côte de Nuits. The index places it in Morey-Saint-Denis. The communes on the entry are Morey-Saint-Denis."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 7.51 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. The linked wine is red. None of them declare a grape variety, so this page does not name one from the catalogue."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 1 wine from 1 producer. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Clos de Tart",
+            "kind": "producer",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "Clos de Tart · Clos de Tart Grand Cru Monopole",
+            "kind": "wine",
+            "id": "clos-de-tart-clos-de-tart-grand-cru-monopole"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Bonnes-Mares",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          },
+          {
+            "name": "Clos Saint-Denis",
+            "kind": "climat",
+            "id": "clos-saint-denis"
+          },
+          {
+            "name": "Clos de la Roche",
+            "kind": "climat",
+            "id": "clos-de-la-roche"
+          },
+          {
+            "name": "Clos des Lambrays",
+            "kind": "climat",
+            "id": "clos-des-lambrays"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "clos-des-lambrays": {
+    "title": "Clos des Lambrays wine map: location and appellation",
+    "description": "Clos des Lambrays on the WineGIS map: Morey-Saint-Denis, INAO boundary 8.81 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Clos des Lambrays is a Grand Cru appellation in Morey-Saint-Denis. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Clos des Lambrays is a Grand Cru appellation in the Côte de Nuits. The index places it in Morey-Saint-Denis. The communes on the entry are Morey-Saint-Denis."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 8.81 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. The linked wine is red. None of them declare a grape variety, so this page does not name one from the catalogue."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 1 wine from 1 producer. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine des Lambrays",
+            "kind": "producer",
+            "id": "domaine-des-lambrays"
+          },
+          {
+            "name": "Domaine des Lambrays · Clos des Lambrays Grand Cru",
+            "kind": "wine",
+            "id": "domaine-des-lambrays-clos-des-lambrays-rouge"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Bonnes-Mares",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          },
+          {
+            "name": "Clos Saint-Denis",
+            "kind": "climat",
+            "id": "clos-saint-denis"
+          },
+          {
+            "name": "Clos de Tart",
+            "kind": "climat",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "Clos de la Roche",
+            "kind": "climat",
+            "id": "clos-de-la-roche"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "clos-saint-denis": {
+    "title": "Clos Saint-Denis wine map: location and appellation",
+    "description": "Clos Saint-Denis on the WineGIS map: Morey-Saint-Denis, INAO boundary 6.63 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Clos Saint-Denis is a Grand Cru appellation in Morey-Saint-Denis. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Clos Saint-Denis is a Grand Cru appellation in the Côte de Nuits. The index places it in Morey-Saint-Denis. The communes on the entry are Morey-Saint-Denis."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 6.63 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 3 linked wines are red. Of the linked wines, 1 declares Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 3 wines from 3 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Domaine Arlaud",
+            "kind": "producer",
+            "id": "domaine-arlaud"
+          },
+          {
+            "name": "Domaine Dujac",
+            "kind": "producer",
+            "id": "domaine-dujac"
+          },
+          {
+            "name": "Benjamin Leroux · Clos Saint-Denis Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-clos-saint-denis-rouge"
+          },
+          {
+            "name": "Domaine Arlaud · Clos Saint-Denis Grand Cru",
+            "kind": "wine",
+            "id": "domaine-arlaud-clos-saint-denis"
+          },
+          {
+            "name": "Domaine Dujac · Clos Saint Denis grand cru",
+            "kind": "wine",
+            "id": "domaine-dujac-clos-saint-denis-rouge"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Bonnes-Mares",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          },
+          {
+            "name": "Clos de Tart",
+            "kind": "climat",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "Clos de la Roche",
+            "kind": "climat",
+            "id": "clos-de-la-roche"
+          },
+          {
+            "name": "Clos des Lambrays",
+            "kind": "climat",
+            "id": "clos-des-lambrays"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "corton": {
+    "title": "Corton wine map: location and appellation",
+    "description": "Corton on the WineGIS map: Aloxe-Corton, INAO boundary 160.85 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Corton is a Grand Cru appellation in Aloxe-Corton. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Corton is a Grand Cru appellation in the Côte de Beaune. The index places it in Aloxe-Corton. The communes on the entry are Aloxe-Corton, Ladoix-Serrigny and Pernand-Vergelesses."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 160.85 ha for this reference polygon. This figure is the parent appellation polygon. It contains the named climats below, so it is not the area of one of those climats. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "Of the 32 linked wines, 31 are red and 1 is white. Of the linked wines, 15 declare Pinot Noir and 1 declares Chardonnay."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 32 wines from 25 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine Méo-Camuzet",
+            "kind": "producer",
+            "id": "domaine-meo-camuzet"
+          },
+          {
+            "name": "Capitain-Gagnerot",
+            "kind": "producer",
+            "id": "capitain-gagnerot"
+          },
+          {
+            "name": "Domaine Buisson-Charles",
+            "kind": "producer",
+            "id": "domaine-buisson-charles"
+          },
+          {
+            "name": "Domaine Comte Senard",
+            "kind": "producer",
+            "id": "domaine-comte-senard"
+          },
+          {
+            "name": "Domaine des Croix",
+            "kind": "producer",
+            "id": "domaine-des-croix"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Benjamin Leroux · Corton Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-corton-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Le Corton grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-le-corton-rouge"
+          },
+          {
+            "name": "Capitain-Gagnerot · Corton Grand Cru Les Grandes Lolières",
+            "kind": "wine",
+            "id": "capitain-gagnerot-corton-les-grandes-lolieres"
+          },
+          {
+            "name": "Capitain-Gagnerot · Corton Grand Cru Les Maréchaudes",
+            "kind": "wine",
+            "id": "capitain-gagnerot-corton-les-marechaudes"
+          },
+          {
+            "name": "Domaine Bonneau du Martray · Corton Grand Cru",
+            "kind": "wine",
+            "id": "bonneau-du-martray-corton-grand-cru"
+          },
+          {
+            "name": "Domaine Buisson-Charles · Corton Grand Cru",
+            "kind": "wine",
+            "id": "domaine-buisson-charles-corton-rouge"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Charlemagne",
+            "kind": "climat",
+            "id": "charlemagne"
+          },
+          {
+            "name": "Corton-Charlemagne",
+            "kind": "climat",
+            "id": "corton-charlemagne"
+          }
+        ]
+      },
+      {
+        "title": "Climats named inside this appellation",
+        "text": "The index lists 24 climats whose parent is this appellation. The links are the first 8 in name order.",
+        "links": [
+          {
+            "name": "Corton Basses Mourottes",
+            "kind": "climat",
+            "id": "corton-basses-mourottes"
+          },
+          {
+            "name": "Corton Clos des Meix",
+            "kind": "climat",
+            "id": "corton-clos-des-meix"
+          },
+          {
+            "name": "Corton Hautes Mourottes",
+            "kind": "climat",
+            "id": "corton-hautes-mourottes"
+          },
+          {
+            "name": "Corton La Toppe au Vert",
+            "kind": "climat",
+            "id": "corton-la-toppe-au-vert"
+          },
+          {
+            "name": "Corton La Vigne au Saint",
+            "kind": "climat",
+            "id": "corton-la-vigne-au-saint"
+          },
+          {
+            "name": "Corton Le Clos du Roi",
+            "kind": "climat",
+            "id": "corton-le-clos-du-roi"
+          },
+          {
+            "name": "Corton Le Corton",
+            "kind": "climat",
+            "id": "corton-le-corton"
+          },
+          {
+            "name": "Corton Le Meix Lallemand",
+            "kind": "climat",
+            "id": "corton-le-meix-lallemand"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "criots-batard-montrachet": {
+    "title": "Criots-Bâtard-Montrachet wine map: location and appellation",
+    "description": "Criots-Bâtard-Montrachet on the WineGIS map: Chassagne-Montrachet, INAO boundary 1.57 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Criots-Bâtard-Montrachet is a Grand Cru appellation in Chassagne-Montrachet. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Criots-Bâtard-Montrachet is a Grand Cru appellation in the Côte de Beaune. The index places it in Chassagne-Montrachet. The communes on the entry are Chassagne-Montrachet."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 1.57 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB presents Montrachet as a white wine made from Chardonnay, and groups Bâtard-Montrachet, Bienvenues-Bâtard-Montrachet, Chevalier-Montrachet and Criots-Bâtard-Montrachet with it. All 2 linked wines are white. None of them declare a grape variety, so this page does not name one from the catalogue."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 2 wines from 2 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine Hubert Lamy",
+            "kind": "producer",
+            "id": "domaine-hubert-lamy"
+          },
+          {
+            "name": "Domaine d'Auvenay",
+            "kind": "producer",
+            "id": "domaine-d-auvenay"
+          },
+          {
+            "name": "Domaine Hubert Lamy · Criots-Batard-Montrachet grand cru",
+            "kind": "wine",
+            "id": "domaine-hubert-lamy-criots-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine d'Auvenay · Criots-Bâtard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-d-auvenay-criots-batard-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "batard-montrachet"
+          },
+          {
+            "name": "Montrachet",
+            "kind": "climat",
+            "id": "montrachet"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "echezeaux": {
+    "title": "Echezeaux wine map: location and appellation",
+    "description": "Echezeaux on the WineGIS map: Vosne-Romanée, INAO boundary 38.89 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Echezeaux is a Grand Cru appellation in Vosne-Romanée. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Echezeaux is a Grand Cru appellation in the Côte de Nuits. The index places it in Vosne-Romanée. The communes on the entry are Flagey-Echezeaux."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 38.89 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 18 linked wines are red. Of the linked wines, 1 declares Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 18 wines from 18 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Albert Bichot",
+            "kind": "producer",
+            "id": "albert-bichot"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux",
+            "kind": "producer",
+            "id": "domaine-arnoux-lachaux"
+          },
+          {
+            "name": "Domaine Berthaut-Gerbet",
+            "kind": "producer",
+            "id": "domaine-berthaut-gerbet"
+          },
+          {
+            "name": "Domaine Cécile Tremblay",
+            "kind": "producer",
+            "id": "domaine-cecile-tremblay"
+          },
+          {
+            "name": "Albert Bichot · Clos Frantin - Echezeaux Grand Cru",
+            "kind": "wine",
+            "id": "albert-bichot-clos-frantin-echezeaux-rouge"
+          },
+          {
+            "name": "Benjamin Leroux · Echezeaux Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-echezeaux-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Echezeaux grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-echezeaux-rouge"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux · Echézeaux grand cru",
+            "kind": "wine",
+            "id": "domaine-arnoux-lachaux-echezeaux-rouge"
+          },
+          {
+            "name": "Domaine Berthaut-Gerbet · Echézeaux grand cru",
+            "kind": "wine",
+            "id": "domaine-berthaut-gerbet-echezeaux-rouge"
+          },
+          {
+            "name": "Domaine Cécile Tremblay · Echézeaux Du-Dessus grand cru",
+            "kind": "wine",
+            "id": "domaine-cecile-tremblay-echezeaux-du-dessus-rouge"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Grands-Echezeaux",
+            "kind": "climat",
+            "id": "grands-echezeaux"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "grands-echezeaux": {
+    "title": "Grands-Echezeaux wine map: location and appellation",
+    "description": "Grands-Echezeaux on the WineGIS map: Vosne-Romanée, INAO boundary 9.09 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Grands-Echezeaux is a Grand Cru appellation in Vosne-Romanée. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Grands-Echezeaux is a Grand Cru appellation in the Côte de Nuits. The index places it in Vosne-Romanée. The communes on the entry are Flagey-Echezeaux."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 9.09 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 3 linked wines are red. Of the linked wines, 1 declares Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 3 wines from 3 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Joseph Drouhin",
+            "kind": "producer",
+            "id": "domaine-joseph-drouhin"
+          },
+          {
+            "name": "Louis Jadot",
+            "kind": "producer",
+            "id": "louis-jadot"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Grands Échézeaux",
+            "kind": "wine",
+            "id": "romanee-conti-grands-echezeaux"
+          },
+          {
+            "name": "Joseph Drouhin · Grands-Echezeaux Grand Cru",
+            "kind": "wine",
+            "id": "joseph-drouhin-grands-echezeaux-grand-cru"
+          },
+          {
+            "name": "Louis Jadot · Grands Echezeaux Grand Cru",
+            "kind": "wine",
+            "id": "louis-jadot-grands-echezeaux-rouge"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Echezeaux",
+            "kind": "climat",
+            "id": "echezeaux"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "griotte-chambertin": {
+    "title": "Griotte-Chambertin wine map: location and appellation",
+    "description": "Griotte-Chambertin on the WineGIS map: Gevrey-Chambertin, INAO boundary 2.72 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Griotte-Chambertin is a Grand Cru appellation in Gevrey-Chambertin. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Griotte-Chambertin is a Grand Cru appellation in the Côte de Nuits. The index places it in Gevrey-Chambertin. The communes on the entry are Gevrey-Chambertin."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 2.72 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 4 linked wines are red. Of the linked wines, 1 declares Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 4 wines from 4 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine Claude Dugat",
+            "kind": "producer",
+            "id": "domaine-claude-dugat"
+          },
+          {
+            "name": "Domaine Duroché",
+            "kind": "producer",
+            "id": "domaine-duroche"
+          },
+          {
+            "name": "Domaine Fourrier",
+            "kind": "producer",
+            "id": "domaine-fourrier"
+          },
+          {
+            "name": "Joseph Drouhin",
+            "kind": "producer",
+            "id": "domaine-joseph-drouhin"
+          },
+          {
+            "name": "Domaine Claude Dugat · Griotte-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-claude-dugat-griotte-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Duroché · Griotte-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-duroche-griotte-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Fourrier · Griotte-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-fourrier-griotte-chambertin-rouge"
+          },
+          {
+            "name": "Joseph Drouhin · Griotte-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "joseph-drouhin-griotte-chambertin-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "la-grande-rue": {
+    "title": "La Grande Rue wine map: location and appellation",
+    "description": "La Grande Rue on the WineGIS map: Vosne-Romanée, INAO boundary 1.65 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "La Grande Rue is a Grand Cru appellation in Vosne-Romanée. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "La Grande Rue is a Grand Cru appellation in the Côte de Nuits. The index places it in Vosne-Romanée. The communes on the entry are Vosne-Romanee."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 1.65 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. The linked wine is red. Of the linked wines, 1 declares Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 1 wine from 1 producer. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine Nicole Lamarche",
+            "kind": "producer",
+            "id": "domaine-nicole-lamarche"
+          },
+          {
+            "name": "Domaine Nicole Lamarche · La Grande Rue Grand Cru",
+            "kind": "wine",
+            "id": "domaine-nicole-lamarche-la-grande-rue"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "La Romanée",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "La Tâche",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "Richebourg",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "Romanée-Conti",
+            "kind": "climat",
+            "id": "romanee-conti"
+          },
+          {
+            "name": "Romanée-Saint-Vivant",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "la-romanee": {
+    "title": "La Romanée wine map: location and appellation",
+    "description": "La Romanée on the WineGIS map: Vosne-Romanée, INAO boundary 0.84 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "La Romanée is a Grand Cru appellation in Vosne-Romanée. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "La Romanée is a Grand Cru appellation in the Côte de Nuits. The index places it in Vosne-Romanée. The communes on the entry are Vosne-Romanee."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 0.84 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. The linked wine is red. None of them declare a grape variety, so this page does not name one from the catalogue."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 1 wine from 1 producer. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine du Comte Liger-Belair",
+            "kind": "producer",
+            "id": "domaine-du-comte-liger-belair"
+          },
+          {
+            "name": "Domaine du Comte Liger-Belair · La Romanée Grand Cru, Monopole",
+            "kind": "wine",
+            "id": "comte-liger-belair-la-romanee-grand-cru-monopole"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "La Grande Rue",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "La Tâche",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "Richebourg",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "Romanée-Conti",
+            "kind": "climat",
+            "id": "romanee-conti"
+          },
+          {
+            "name": "Romanée-Saint-Vivant",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "la-tache": {
+    "title": "La Tâche wine map: location and appellation",
+    "description": "La Tâche on the WineGIS map: Vosne-Romanée, INAO boundary 6.06 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "La Tâche is a Grand Cru appellation in Vosne-Romanée. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "La Tâche is a Grand Cru appellation in the Côte de Nuits. The index places it in Vosne-Romanée. The communes on the entry are Vosne-Romanee."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 6.06 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. The linked wine is red. None of them declare a grape variety, so this page does not name one from the catalogue."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 1 wine from 1 producer. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · La Tâche",
+            "kind": "wine",
+            "id": "romanee-conti-la-tache"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "La Grande Rue",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "La Romanée",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "Richebourg",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "Romanée-Conti",
+            "kind": "climat",
+            "id": "romanee-conti"
+          },
+          {
+            "name": "Romanée-Saint-Vivant",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "latricieres-chambertin": {
+    "title": "Latricières-Chambertin wine map: location and appellation",
+    "description": "Latricières-Chambertin on the WineGIS map: Gevrey-Chambertin, INAO boundary 7.37 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Latricières-Chambertin is a Grand Cru appellation in Gevrey-Chambertin. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Latricières-Chambertin is a Grand Cru appellation in the Côte de Nuits. The index places it in Gevrey-Chambertin. The communes on the entry are Gevrey-Chambertin."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 7.37 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 5 linked wines are red. None of them declare a grape variety, so this page does not name one from the catalogue."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 5 wines from 5 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine Arnoux-Lachaux",
+            "kind": "producer",
+            "id": "domaine-arnoux-lachaux"
+          },
+          {
+            "name": "Domaine Duroché",
+            "kind": "producer",
+            "id": "domaine-duroche"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Leroy",
+            "kind": "producer",
+            "id": "domaine-leroy"
+          },
+          {
+            "name": "Domaine Trapet Père et Fils",
+            "kind": "producer",
+            "id": "domaine-trapet-pere-et-fils"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux · Latricières-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-arnoux-lachaux-latricieres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Duroché · Latricières-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-duroche-latricieres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Faiveley · Latricieres-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-latricieres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Leroy · Latricières-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-leroy-latricieres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Trapet Père et Fils · Latricières-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-trapet-pere-et-fils-latricieres-chambertin-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "mazis-chambertin": {
+    "title": "Mazis-Chambertin wine map: location and appellation",
+    "description": "Mazis-Chambertin on the WineGIS map: Gevrey-Chambertin, INAO boundary 9.13 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Mazis-Chambertin is a Grand Cru appellation in Gevrey-Chambertin. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Mazis-Chambertin is a Grand Cru appellation in the Côte de Nuits. The index places it in Gevrey-Chambertin. The communes on the entry are Gevrey-Chambertin."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 9.13 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 5 linked wines are red. Of the linked wines, 1 declares Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 5 wines from 5 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Dugat-Py",
+            "kind": "producer",
+            "id": "domaine-dugat-py"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine d'Auvenay",
+            "kind": "producer",
+            "id": "domaine-d-auvenay"
+          },
+          {
+            "name": "Bouchard Père & Fils · Mazis-Chambertin grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-mazis-chambertint-rouge"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Mazy-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-mazy-chambertin-grand-cru"
+          },
+          {
+            "name": "Domaine Dugat-Py · Mazis-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-dugat-py-mazis-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Faiveley · Mazis-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-mazis-chambertin-rouge"
+          },
+          {
+            "name": "Domaine d'Auvenay · Mazis-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-d-auvenay-mazis-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "mazoyeres-chambertin": {
+    "title": "Mazoyères-Chambertin wine map: location and appellation",
+    "description": "Mazoyères-Chambertin on the WineGIS map: Gevrey-Chambertin, INAO boundary 30.99 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Mazoyères-Chambertin is a Grand Cru appellation in Gevrey-Chambertin. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Mazoyères-Chambertin is a Grand Cru appellation in the Côte de Nuits. The index places it in Gevrey-Chambertin. The communes on the entry are Gevrey-Chambertin."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 30.99 ha for this reference polygon. The index stores the same 30.99 ha figure on Charmes-Chambertin, so these are not separate measurements to add together. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 4 linked wines are red. Of the linked wines, 1 declares Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 4 wines from 4 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Dugat-Py",
+            "kind": "producer",
+            "id": "domaine-dugat-py"
+          },
+          {
+            "name": "Domaine Hubert Lignier",
+            "kind": "producer",
+            "id": "domaine-hubert-lignier"
+          },
+          {
+            "name": "Benjamin Leroux · Mazoyères-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-mazoyeres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-charmes-chambertin-grand-cru"
+          },
+          {
+            "name": "Domaine Dugat-Py · Mazoyères-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-dugat-py-mazoyeres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Hubert Lignier · Mazoyères-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-hubert-lignier-mazoyeres-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "musigny": {
+    "title": "Musigny wine map: location and appellation",
+    "description": "Musigny on the WineGIS map: Chambolle-Musigny, INAO boundary 10.9 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Musigny is a Grand Cru appellation in Chambolle-Musigny. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Musigny is a Grand Cru appellation in the Côte de Nuits. The index places it in Chambolle-Musigny. The communes on the entry are Chambolle-Musigny."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 10.9 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 7 linked wines are red. Of the linked wines, 2 declare Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 7 wines from 7 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine Comte Georges de Vogüé",
+            "kind": "producer",
+            "id": "domaine-comte-georges-de-vogue"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Georges Roumier",
+            "kind": "producer",
+            "id": "domaine-georges-roumier"
+          },
+          {
+            "name": "Domaine Jacques-Frédéric Mugnier",
+            "kind": "producer",
+            "id": "domaine-jacques-frederic-mugnier"
+          },
+          {
+            "name": "Domaine Leroy",
+            "kind": "producer",
+            "id": "domaine-leroy"
+          },
+          {
+            "name": "Joseph Drouhin",
+            "kind": "producer",
+            "id": "domaine-joseph-drouhin"
+          },
+          {
+            "name": "Domaine Comte Georges de Vogüé · Musigny Vieilles Vignes grand cru",
+            "kind": "wine",
+            "id": "domaine-comte-georges-de-vogue-musigny-vieilles-vignes-rouge"
+          },
+          {
+            "name": "Domaine Faiveley · Musigny grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-musigny-rouge"
+          },
+          {
+            "name": "Domaine Georges Roumier · Musigny Grand Cru",
+            "kind": "wine",
+            "id": "georges-roumier-musigny-grand-cru"
+          },
+          {
+            "name": "Domaine Jacques-Frédéric Mugnier · Musigny grand cru",
+            "kind": "wine",
+            "id": "domaine-jacques-frederic-mugnier-musigny-rouge"
+          },
+          {
+            "name": "Domaine Leroy · Musigny Grand Cru",
+            "kind": "wine",
+            "id": "domaine-leroy-musigny-rouge"
+          },
+          {
+            "name": "Joseph Drouhin · Musigny Grand Cru",
+            "kind": "wine",
+            "id": "joseph-drouhin-musigny-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Bonnes-Mares",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "richebourg": {
+    "title": "Richebourg wine map: location and appellation",
+    "description": "Richebourg on the WineGIS map: Vosne-Romanée, INAO boundary 8.05 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Richebourg is a Grand Cru appellation in Vosne-Romanée. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Richebourg is a Grand Cru appellation in the Côte de Nuits. The index places it in Vosne-Romanée. The communes on the entry are Vosne-Romanee."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 8.05 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 5 linked wines are red. None of them declare a grape variety, so this page does not name one from the catalogue."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 5 wines from 5 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Albert Bichot",
+            "kind": "producer",
+            "id": "albert-bichot"
+          },
+          {
+            "name": "Domaine Hudelot-Noëllat",
+            "kind": "producer",
+            "id": "domaine-hudelot-noellat"
+          },
+          {
+            "name": "Domaine Leroy",
+            "kind": "producer",
+            "id": "domaine-leroy"
+          },
+          {
+            "name": "Domaine Méo-Camuzet",
+            "kind": "producer",
+            "id": "domaine-meo-camuzet"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Albert Bichot · Clos Frantin - Richebourg Grand Cru",
+            "kind": "wine",
+            "id": "albert-bichot-clos-frantin-richebourg-rouge"
+          },
+          {
+            "name": "Domaine Hudelot-Noëllat · Richebourg Grand Cru",
+            "kind": "wine",
+            "id": "domaine-hudelot-noellat-richebourg-rouge"
+          },
+          {
+            "name": "Domaine Leroy · Richebourg Grand Cru",
+            "kind": "wine",
+            "id": "domaine-leroy-richebourg-rouge"
+          },
+          {
+            "name": "Domaine Méo-Camuzet · Richebourg",
+            "kind": "wine",
+            "id": "meo-camuzet-richebourg"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Richebourg",
+            "kind": "wine",
+            "id": "romanee-conti-richebourg"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "La Grande Rue",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "La Romanée",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "La Tâche",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "Romanée-Conti",
+            "kind": "climat",
+            "id": "romanee-conti"
+          },
+          {
+            "name": "Romanée-Saint-Vivant",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "romanee-conti": {
+    "title": "Romanée-Conti wine map: location and appellation",
+    "description": "Romanée-Conti on the WineGIS map: Vosne-Romanée, INAO boundary 1.81 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Romanée-Conti is a Grand Cru appellation in Vosne-Romanée. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Romanée-Conti is a Grand Cru appellation in the Côte de Nuits. The index places it in Vosne-Romanée. The communes on the entry are Vosne-Romanee."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 1.81 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. The linked wine is red. None of them declare a grape variety, so this page does not name one from the catalogue."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 1 wine from 1 producer. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Romanée-Conti",
+            "kind": "wine",
+            "id": "romanee-conti-romanee-conti"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "La Grande Rue",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "La Romanée",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "La Tâche",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "Richebourg",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "Romanée-Saint-Vivant",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "romanee-saint-vivant": {
+    "title": "Romanée-Saint-Vivant wine map: location and appellation",
+    "description": "Romanée-Saint-Vivant on the WineGIS map: Vosne-Romanée, INAO boundary 9.46 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Romanée-Saint-Vivant is a Grand Cru appellation in Vosne-Romanée. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Romanée-Saint-Vivant is a Grand Cru appellation in the Côte de Nuits. The index places it in Vosne-Romanée. The communes on the entry are Vosne-Romanee."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 9.46 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 6 linked wines are red. None of them declare a grape variety, so this page does not name one from the catalogue."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 6 wines from 6 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine Arnoux-Lachaux",
+            "kind": "producer",
+            "id": "domaine-arnoux-lachaux"
+          },
+          {
+            "name": "Domaine Dujac",
+            "kind": "producer",
+            "id": "domaine-dujac"
+          },
+          {
+            "name": "Domaine Hudelot-Noëllat",
+            "kind": "producer",
+            "id": "domaine-hudelot-noellat"
+          },
+          {
+            "name": "Domaine Leroy",
+            "kind": "producer",
+            "id": "domaine-leroy"
+          },
+          {
+            "name": "Domaine Sylvain Cathiard",
+            "kind": "producer",
+            "id": "domaine-sylvain-cathiard"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux · Romanée-Saint-Vivant grand cru",
+            "kind": "wine",
+            "id": "domaine-arnoux-lachaux-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine Dujac · Romanée Saint Vivant grand cru",
+            "kind": "wine",
+            "id": "domaine-dujac-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine Hudelot-Noëllat · Romanée-Saint-Vivant Grand Cru",
+            "kind": "wine",
+            "id": "domaine-hudelot-noellat-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine Leroy · Romanée-Saint-Vivant Grand Cru",
+            "kind": "wine",
+            "id": "domaine-leroy-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine Sylvain Cathiard · Romanée-Saint-Vivant Grand Cru",
+            "kind": "wine",
+            "id": "domaine-sylvain-cathiard-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Romanée-St-Vivant",
+            "kind": "wine",
+            "id": "romanee-conti-romanee-st-vivant"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "La Grande Rue",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "La Romanée",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "La Tâche",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "Richebourg",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "Romanée-Conti",
+            "kind": "climat",
+            "id": "romanee-conti"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "ruchottes-chambertin": {
+    "title": "Ruchottes-Chambertin wine map: location and appellation",
+    "description": "Ruchottes-Chambertin on the WineGIS map: Gevrey-Chambertin, INAO boundary 3.32 ha (Licence Ouverte), and the wines linked to it.",
+    "intro": "Ruchottes-Chambertin is a Grand Cru appellation in Gevrey-Chambertin. The map link opens WineGIS on this appellation. Figures on this page come from the index or from the sources below.",
+    "sections": [
+      {
+        "title": "Where the index places it",
+        "text": "Ruchottes-Chambertin is a Grand Cru appellation in the Côte de Nuits. The index places it in Gevrey-Chambertin. The communes on the entry are Gevrey-Chambertin."
+      },
+      {
+        "title": "Reference boundary",
+        "text": "The WineGIS index built on 2026-11-20 records 3.32 ha for this reference polygon. The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey."
+      },
+      {
+        "title": "Grape",
+        "text": "The BIVB describes the Côte de Nuits as mainly red wine and names Pinot Noir as the grape behind most of its Grands Crus. All 3 linked wines are red. Of the linked wines, 2 declare Pinot Noir."
+      },
+      {
+        "title": "Wines and producers in the catalogue",
+        "text": "The catalogue links 3 wines from 3 producers. The links are those records, not a roster of every grower who uses the name.",
+        "links": [
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Georges Mugneret-Gibourg",
+            "kind": "producer",
+            "id": "domaine-georges-mugneret-gibourg"
+          },
+          {
+            "name": "Domaine Georges Roumier",
+            "kind": "producer",
+            "id": "domaine-georges-roumier"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Ruchottes-Chambertin Grand Cru - Clos des Ruchottes - Monopole",
+            "kind": "wine",
+            "id": "armand-rousseau-ruchottes-chambertin-grand-cru-clos-des-ruchottes-monopole"
+          },
+          {
+            "name": "Domaine Georges Mugneret-Gibourg · Ruchottes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-georges-mugneret-gibourg-ruchottes-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Georges Roumier · Ruchottes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "georges-roumier-ruchottes-chambertin-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "Neighbouring Grand Cru appellations",
+        "text": "These Grand Cru appellations share a commune with this entry in the index.",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
   }
 }

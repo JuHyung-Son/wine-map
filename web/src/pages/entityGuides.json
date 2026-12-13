@@ -19,9 +19,17 @@
       {
         "name": "INAO · Vineyard parcel boundaries",
         "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Beaune and Hautes Côtes de Beaune",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-beaune-and-hautes-cotes-de-beaune/cote-de-beaune-and-the-hautes-cotes-de-beaune-a-winegrowing-region-renowned-for-its-legendary-wines,2471,9314.html"
       }
     ],
-    "reviewed": "2026-12-08"
+    "reviewed": "2026-12-13"
   },
   {
     "slug": "chambertin",
@@ -35,8 +43,17 @@
       {
         "name": "INAO · Vineyard parcel boundaries",
         "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
       }
-    ]
+    ],
+    "reviewed": "2026-12-13"
   },
   {
     "slug": "clos-de-vougeot",
@@ -50,8 +67,17 @@
       {
         "name": "INAO · Vineyard parcel boundaries",
         "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
       }
-    ]
+    ],
+    "reviewed": "2026-12-13"
   },
   {
     "slug": "corton-charlemagne",
@@ -69,8 +95,21 @@
       {
         "name": "INAO · Vineyard parcel boundaries",
         "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Beaune and Hautes Côtes de Beaune",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-beaune-and-hautes-cotes-de-beaune/cote-de-beaune-and-the-hautes-cotes-de-beaune-a-winegrowing-region-renowned-for-its-legendary-wines,2471,9314.html"
+      },
+      {
+        "name": "BIVB · Corton-Charlemagne (Charlemagne not in use)",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/gallery_files/site/321/402/79294/79362.pdf"
       }
-    ]
+    ],
+    "reviewed": "2026-12-13"
   },
   {
     "slug": "meursault",
@@ -363,5 +402,729 @@
         "url": "https://www.chateau-talbot.com/wp-content/uploads/2025/04/Fiche-technique-Caillou-Blanc-de-Talbot-2022.pdf"
       }
     ]
+  },
+  {
+    "slug": "batard-montrachet",
+    "label": "바타르 몽라셰",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "batard-montrachet"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Beaune and Hautes Côtes de Beaune",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-beaune-and-hautes-cotes-de-beaune/cote-de-beaune-and-the-hautes-cotes-de-beaune-a-winegrowing-region-renowned-for-its-legendary-wines,2471,9314.html"
+      },
+      {
+        "name": "BIVB · Montrachet",
+        "url": "https://www.bourgogne-wines.com/our-wines-our-terroir/all-bourgogne-wines/gallery_files/site/321/402/19992/20741.pdf"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "bienvenues-batard-montrachet",
+    "label": "비앙브뉘 바타르 몽라셰",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "bienvenues-batard-montrachet"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Beaune and Hautes Côtes de Beaune",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-beaune-and-hautes-cotes-de-beaune/cote-de-beaune-and-the-hautes-cotes-de-beaune-a-winegrowing-region-renowned-for-its-legendary-wines,2471,9314.html"
+      },
+      {
+        "name": "BIVB · Montrachet",
+        "url": "https://www.bourgogne-wines.com/our-wines-our-terroir/all-bourgogne-wines/gallery_files/site/321/402/19992/20741.pdf"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "bonnes-mares",
+    "label": "본 마르",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "bonnes-mares"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "chablis-grand-cru",
+    "label": "샤블리 그랑 크뤼",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "chablis-grand-cru"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Chablis and the Grand Auxerrois",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/chablis-and-the-grand-auxerrois/chablis-and-grand-auxerrois-the-green-gold-of-the-bourgogne-region,2469,9312.html"
+      },
+      {
+        "name": "Chablis · Grand Cru climats",
+        "url": "https://www.chablis-wines.com/explore/chablis-appellations/chablis-grand-cru/chablis-grand-cru%2C1820%2C7663.html"
+      },
+      {
+        "name": "Chablis · One single varietal",
+        "url": "https://www.chablis-wines.com/explore/the-terroir/one-single-varietal/one-single-varietal,1826,7668.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "chambertin-clos-de-beze",
+    "label": "샹베르탱 클로 드 베즈",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "chambertin-clos-de-beze"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "chapelle-chambertin",
+    "label": "샤펠 샹베르탱",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "chapelle-chambertin"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "charlemagne",
+    "label": "샤를마뉴",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "charlemagne"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Beaune and Hautes Côtes de Beaune",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-beaune-and-hautes-cotes-de-beaune/cote-de-beaune-and-the-hautes-cotes-de-beaune-a-winegrowing-region-renowned-for-its-legendary-wines,2471,9314.html"
+      },
+      {
+        "name": "BIVB · Corton-Charlemagne (Charlemagne not in use)",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/gallery_files/site/321/402/79294/79362.pdf"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "charmes-chambertin",
+    "label": "샤름 샹베르탱",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "charmes-chambertin"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "chevalier-montrachet",
+    "label": "슈발리에 몽라셰",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "chevalier-montrachet"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Beaune and Hautes Côtes de Beaune",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-beaune-and-hautes-cotes-de-beaune/cote-de-beaune-and-the-hautes-cotes-de-beaune-a-winegrowing-region-renowned-for-its-legendary-wines,2471,9314.html"
+      },
+      {
+        "name": "BIVB · Montrachet",
+        "url": "https://www.bourgogne-wines.com/our-wines-our-terroir/all-bourgogne-wines/gallery_files/site/321/402/19992/20741.pdf"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "clos-de-la-roche",
+    "label": "클로 드 라 로슈",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "clos-de-la-roche"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "clos-de-tart",
+    "label": "클로 드 타르",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "clos-de-tart"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "clos-des-lambrays",
+    "label": "클로 데 랑브레",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "clos-des-lambrays"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "clos-saint-denis",
+    "label": "클로 생 드니",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "clos-saint-denis"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "corton",
+    "label": "코르통",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "corton"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Beaune and Hautes Côtes de Beaune",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-beaune-and-hautes-cotes-de-beaune/cote-de-beaune-and-the-hautes-cotes-de-beaune-a-winegrowing-region-renowned-for-its-legendary-wines,2471,9314.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "criots-batard-montrachet",
+    "label": "크리오 바타르 몽라셰",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "criots-batard-montrachet"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Beaune and Hautes Côtes de Beaune",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-beaune-and-hautes-cotes-de-beaune/cote-de-beaune-and-the-hautes-cotes-de-beaune-a-winegrowing-region-renowned-for-its-legendary-wines,2471,9314.html"
+      },
+      {
+        "name": "BIVB · Montrachet",
+        "url": "https://www.bourgogne-wines.com/our-wines-our-terroir/all-bourgogne-wines/gallery_files/site/321/402/19992/20741.pdf"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "echezeaux",
+    "label": "에셰조",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "echezeaux"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "grands-echezeaux",
+    "label": "그랑 에셰조",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "grands-echezeaux"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "griotte-chambertin",
+    "label": "그리오트 샹베르탱",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "griotte-chambertin"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "la-grande-rue",
+    "label": "라 그랑드 뤼",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "la-grande-rue"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "la-romanee",
+    "label": "라 로마네",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "la-romanee"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "la-tache",
+    "label": "라 타슈",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "la-tache"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "latricieres-chambertin",
+    "label": "라트리시에르 샹베르탱",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "latricieres-chambertin"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "mazis-chambertin",
+    "label": "마지 샹베르탱",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "mazis-chambertin"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "mazoyeres-chambertin",
+    "label": "마주아예르 샹베르탱",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "mazoyeres-chambertin"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "musigny",
+    "label": "뮈지니",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "musigny"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "richebourg",
+    "label": "리슈부르",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "richebourg"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "romanee-conti",
+    "label": "로마네 콩티",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "romanee-conti"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "romanee-saint-vivant",
+    "label": "로마네 생 비방",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "romanee-saint-vivant"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "ruchottes-chambertin",
+    "label": "뤼쇼트 샹베르탱",
+    "region": "burgundy",
+    "item": {
+      "kind": "climat",
+      "id": "ruchottes-chambertin"
+    },
+    "sources": [
+      {
+        "name": "INAO · Vineyard parcel boundaries (Licence Ouverte)",
+        "url": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/"
+      },
+      {
+        "name": "BIVB · FAQ: the 33 Grand Cru appellations",
+        "url": "https://www.vins-bourgogne.fr/faq/faq,2529,9409.html?args=Y29tcF9pZD0xNTQ3JmFjdGlvbj12aWV3X3FyJmlkPTcmZmFxX2NhdD03fA%3D%3D"
+      },
+      {
+        "name": "BIVB · Côte de Nuits and Hautes Côtes de Nuits",
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/our-vineyards/cote-de-nuits-and-hautes-cotes-de-nuits/cote-de-nuits-and-hautes-cotes-de-nuits-purple-and-gold,2470,9313.html"
+      }
+    ],
+    "reviewed": "2026-12-13"
   }
 ]

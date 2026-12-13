@@ -1,0 +1,605 @@
+{
+  "built": "2026-11-20",
+  "licence": "Licence Ouverte",
+  "source": "https://www.data.gouv.fr/fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao/",
+  "appellations": [
+    {
+      "id": "batard-montrachet",
+      "name": "Bâtard-Montrachet",
+      "ko": "바타르 몽라셰",
+      "region": "cote-beaune",
+      "village": "Puligny-Montrachet",
+      "communes": [
+        "Chassagne-Montrachet",
+        "Puligny-Montrachet"
+      ],
+      "area_ha": "11.88",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "bienvenues-batard-montrachet",
+      "name": "Bienvenues-Bâtard-Montrachet",
+      "ko": "비앙브뉘 바타르 몽라셰",
+      "region": "cote-beaune",
+      "village": "Puligny-Montrachet",
+      "communes": [
+        "Puligny-Montrachet"
+      ],
+      "area_ha": "3.7",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "bonnes-mares",
+      "name": "Bonnes-Mares",
+      "ko": "본 마르",
+      "region": "cote-nuits",
+      "village": "Chambolle-Musigny",
+      "communes": [
+        "Chambolle-Musigny",
+        "Morey-Saint-Denis"
+      ],
+      "area_ha": "15.1",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "chablis-grand-cru",
+      "name": "Chablis Grand Cru",
+      "ko": "샤블리 그랑 크뤼",
+      "region": "chablis",
+      "village": "Chablis",
+      "communes": [
+        "Chablis"
+      ],
+      "area_ha": "106.8",
+      "shared_with": [],
+      "children": [
+        {
+          "id": "chablis-grand-cru-blanchot",
+          "name": "Blanchot",
+          "ko": "블랑쇼"
+        },
+        {
+          "id": "chablis-grand-cru-bougros",
+          "name": "Bougros",
+          "ko": "부그로"
+        },
+        {
+          "id": "chablis-grand-cru-grenouilles",
+          "name": "Grenouilles",
+          "ko": "그르누이"
+        },
+        {
+          "id": "chablis-grand-cru-les-clos",
+          "name": "Les Clos",
+          "ko": "레 클로"
+        },
+        {
+          "id": "chablis-grand-cru-preuses",
+          "name": "Preuses",
+          "ko": "프뢰즈"
+        },
+        {
+          "id": "chablis-grand-cru-valmur",
+          "name": "Valmur",
+          "ko": "발뮈르"
+        },
+        {
+          "id": "chablis-grand-cru-vaudesir",
+          "name": "Vaudésir",
+          "ko": "보데지르"
+        }
+      ]
+    },
+    {
+      "id": "chambertin",
+      "name": "Chambertin",
+      "ko": "샹베르탱",
+      "region": "cote-nuits",
+      "village": "Gevrey-Chambertin",
+      "communes": [
+        "Gevrey-Chambertin"
+      ],
+      "area_ha": "28.28",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "chambertin-clos-de-beze",
+      "name": "Chambertin-Clos de Bèze",
+      "ko": "샹베르탱 클로 드 베즈",
+      "region": "cote-nuits",
+      "village": "Gevrey-Chambertin",
+      "communes": [
+        "Gevrey-Chambertin"
+      ],
+      "area_ha": "15.37",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "chapelle-chambertin",
+      "name": "Chapelle-Chambertin",
+      "ko": "샤펠 샹베르탱",
+      "region": "cote-nuits",
+      "village": "Gevrey-Chambertin",
+      "communes": [
+        "Gevrey-Chambertin"
+      ],
+      "area_ha": "5.48",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "charlemagne",
+      "name": "Charlemagne",
+      "ko": "샤를마뉴",
+      "region": "cote-beaune",
+      "village": "Aloxe-Corton",
+      "communes": [
+        "Aloxe-Corton",
+        "Pernand-Vergelesses"
+      ],
+      "area_ha": "63.23",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "charmes-chambertin",
+      "name": "Charmes-Chambertin",
+      "ko": "샤름 샹베르탱",
+      "region": "cote-nuits",
+      "village": "Gevrey-Chambertin",
+      "communes": [
+        "Gevrey-Chambertin"
+      ],
+      "area_ha": "30.99",
+      "shared_with": [
+        "Mazoyères-Chambertin"
+      ],
+      "children": []
+    },
+    {
+      "id": "chevalier-montrachet",
+      "name": "Chevalier-Montrachet",
+      "ko": "슈발리에 몽라셰",
+      "region": "cote-beaune",
+      "village": "Puligny-Montrachet",
+      "communes": [
+        "Puligny-Montrachet"
+      ],
+      "area_ha": "7.61",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "clos-de-la-roche",
+      "name": "Clos de la Roche",
+      "ko": "클로 드 라 로슈",
+      "region": "cote-nuits",
+      "village": "Morey-Saint-Denis",
+      "communes": [
+        "Morey-Saint-Denis"
+      ],
+      "area_ha": "16.93",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "clos-de-tart",
+      "name": "Clos de Tart",
+      "ko": "클로 드 타르",
+      "region": "cote-nuits",
+      "village": "Morey-Saint-Denis",
+      "communes": [
+        "Morey-Saint-Denis"
+      ],
+      "area_ha": "7.51",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "clos-de-vougeot",
+      "name": "Clos de Vougeot",
+      "ko": "클로 드 부조",
+      "region": "cote-nuits",
+      "village": "Vougeot",
+      "communes": [
+        "Vougeot"
+      ],
+      "area_ha": "51.21",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "clos-des-lambrays",
+      "name": "Clos des Lambrays",
+      "ko": "클로 데 랑브레",
+      "region": "cote-nuits",
+      "village": "Morey-Saint-Denis",
+      "communes": [
+        "Morey-Saint-Denis"
+      ],
+      "area_ha": "8.81",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "clos-saint-denis",
+      "name": "Clos Saint-Denis",
+      "ko": "클로 생 드니",
+      "region": "cote-nuits",
+      "village": "Morey-Saint-Denis",
+      "communes": [
+        "Morey-Saint-Denis"
+      ],
+      "area_ha": "6.63",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "corton",
+      "name": "Corton",
+      "ko": "코르통",
+      "region": "cote-beaune",
+      "village": "Aloxe-Corton",
+      "communes": [
+        "Aloxe-Corton",
+        "Ladoix-Serrigny",
+        "Pernand-Vergelesses"
+      ],
+      "area_ha": "160.85",
+      "shared_with": [],
+      "children": [
+        {
+          "id": "corton-basses-mourottes",
+          "name": "Corton Basses Mourottes",
+          "ko": "Corton Basses Mourottes"
+        },
+        {
+          "id": "corton-clos-des-meix",
+          "name": "Corton Clos des Meix",
+          "ko": "Corton Clos des Meix"
+        },
+        {
+          "id": "corton-hautes-mourottes",
+          "name": "Corton Hautes Mourottes",
+          "ko": "Corton Hautes Mourottes"
+        },
+        {
+          "id": "corton-la-toppe-au-vert",
+          "name": "Corton La Toppe au Vert",
+          "ko": "Corton La Toppe au Vert"
+        },
+        {
+          "id": "corton-la-vigne-au-saint",
+          "name": "Corton La Vigne au Saint",
+          "ko": "Corton La Vigne au Saint"
+        },
+        {
+          "id": "corton-le-clos-du-roi",
+          "name": "Corton Le Clos du Roi",
+          "ko": "Corton Le Clos du Roi"
+        },
+        {
+          "id": "corton-le-corton",
+          "name": "Corton Le Corton",
+          "ko": "Corton Le Corton"
+        },
+        {
+          "id": "corton-le-meix-lallemand",
+          "name": "Corton Le Meix Lallemand",
+          "ko": "Corton Le Meix Lallemand"
+        },
+        {
+          "id": "corton-le-rognet-et-corton",
+          "name": "Corton Le Rognet et Corton",
+          "ko": "Corton Le Rognet et Corton"
+        },
+        {
+          "id": "corton-les-bressandes",
+          "name": "Corton Les Bressandes",
+          "ko": "Corton Les Bressandes"
+        },
+        {
+          "id": "corton-les-carrieres",
+          "name": "Corton Les Carrières",
+          "ko": "Corton Les Carrières"
+        },
+        {
+          "id": "corton-les-chaumes",
+          "name": "Corton Les Chaumes",
+          "ko": "Corton Les Chaumes"
+        },
+        {
+          "id": "corton-les-combes",
+          "name": "Corton Les Combes",
+          "ko": "Corton Les Combes"
+        },
+        {
+          "id": "corton-les-fietres",
+          "name": "Corton Les Fiètres",
+          "ko": "Corton Les Fiètres"
+        },
+        {
+          "id": "corton-les-grandes-lolieres",
+          "name": "Corton Les Grandes Lolières",
+          "ko": "Corton Les Grandes Lolières"
+        },
+        {
+          "id": "corton-les-greves",
+          "name": "Corton Les Grèves",
+          "ko": "Corton Les Grèves"
+        },
+        {
+          "id": "corton-les-languettes",
+          "name": "Corton Les Languettes",
+          "ko": "Corton Les Languettes"
+        },
+        {
+          "id": "corton-les-marechaudes",
+          "name": "Corton Les Maréchaudes",
+          "ko": "Corton Les Maréchaudes"
+        },
+        {
+          "id": "corton-les-moutottes",
+          "name": "Corton Les Moutottes",
+          "ko": "Corton Les Moutottes"
+        },
+        {
+          "id": "corton-les-paulands",
+          "name": "Corton Les Paulands",
+          "ko": "Corton Les Paulands"
+        },
+        {
+          "id": "corton-les-perrieres",
+          "name": "Corton Les Perrières",
+          "ko": "Corton Les Perrières"
+        },
+        {
+          "id": "corton-les-pougets",
+          "name": "Corton Les Pougets",
+          "ko": "Corton Les Pougets"
+        },
+        {
+          "id": "corton-les-renardes",
+          "name": "Corton Les Renardes",
+          "ko": "Corton Les Renardes"
+        },
+        {
+          "id": "corton-les-vergennes",
+          "name": "Corton Les Vergennes",
+          "ko": "Corton Les Vergennes"
+        }
+      ]
+    },
+    {
+      "id": "corton-charlemagne",
+      "name": "Corton-Charlemagne",
+      "ko": "코르통 샤를마뉴",
+      "region": "cote-beaune",
+      "village": "Aloxe-Corton",
+      "communes": [
+        "Aloxe-Corton",
+        "Ladoix-Serrigny",
+        "Pernand-Vergelesses"
+      ],
+      "area_ha": "72.05",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "criots-batard-montrachet",
+      "name": "Criots-Bâtard-Montrachet",
+      "ko": "크리오 바타르 몽라셰",
+      "region": "cote-beaune",
+      "village": "Chassagne-Montrachet",
+      "communes": [
+        "Chassagne-Montrachet"
+      ],
+      "area_ha": "1.57",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "echezeaux",
+      "name": "Echezeaux",
+      "ko": "에셰조",
+      "region": "cote-nuits",
+      "village": "Vosne-Romanée",
+      "communes": [
+        "Flagey-Echezeaux"
+      ],
+      "area_ha": "38.89",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "grands-echezeaux",
+      "name": "Grands-Echezeaux",
+      "ko": "그랑 에셰조",
+      "region": "cote-nuits",
+      "village": "Vosne-Romanée",
+      "communes": [
+        "Flagey-Echezeaux"
+      ],
+      "area_ha": "9.09",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "griotte-chambertin",
+      "name": "Griotte-Chambertin",
+      "ko": "그리오트 샹베르탱",
+      "region": "cote-nuits",
+      "village": "Gevrey-Chambertin",
+      "communes": [
+        "Gevrey-Chambertin"
+      ],
+      "area_ha": "2.72",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "la-grande-rue",
+      "name": "La Grande Rue",
+      "ko": "라 그랑드 뤼",
+      "region": "cote-nuits",
+      "village": "Vosne-Romanée",
+      "communes": [
+        "Vosne-Romanee"
+      ],
+      "area_ha": "1.65",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "la-romanee",
+      "name": "La Romanée",
+      "ko": "라 로마네",
+      "region": "cote-nuits",
+      "village": "Vosne-Romanée",
+      "communes": [
+        "Vosne-Romanee"
+      ],
+      "area_ha": "0.84",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "la-tache",
+      "name": "La Tâche",
+      "ko": "라 타슈",
+      "region": "cote-nuits",
+      "village": "Vosne-Romanée",
+      "communes": [
+        "Vosne-Romanee"
+      ],
+      "area_ha": "6.06",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "latricieres-chambertin",
+      "name": "Latricières-Chambertin",
+      "ko": "라트리시에르 샹베르탱",
+      "region": "cote-nuits",
+      "village": "Gevrey-Chambertin",
+      "communes": [
+        "Gevrey-Chambertin"
+      ],
+      "area_ha": "7.37",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "mazis-chambertin",
+      "name": "Mazis-Chambertin",
+      "ko": "마지 샹베르탱",
+      "region": "cote-nuits",
+      "village": "Gevrey-Chambertin",
+      "communes": [
+        "Gevrey-Chambertin"
+      ],
+      "area_ha": "9.13",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "mazoyeres-chambertin",
+      "name": "Mazoyères-Chambertin",
+      "ko": "마주아예르 샹베르탱",
+      "region": "cote-nuits",
+      "village": "Gevrey-Chambertin",
+      "communes": [
+        "Gevrey-Chambertin"
+      ],
+      "area_ha": "30.99",
+      "shared_with": [
+        "Charmes-Chambertin"
+      ],
+      "children": []
+    },
+    {
+      "id": "montrachet",
+      "name": "Montrachet",
+      "ko": "몽라셰",
+      "region": "cote-beaune",
+      "village": "Puligny-Montrachet",
+      "communes": [
+        "Chassagne-Montrachet",
+        "Puligny-Montrachet"
+      ],
+      "area_ha": "8",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "musigny",
+      "name": "Musigny",
+      "ko": "뮈지니",
+      "region": "cote-nuits",
+      "village": "Chambolle-Musigny",
+      "communes": [
+        "Chambolle-Musigny"
+      ],
+      "area_ha": "10.9",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "richebourg",
+      "name": "Richebourg",
+      "ko": "리슈부르",
+      "region": "cote-nuits",
+      "village": "Vosne-Romanée",
+      "communes": [
+        "Vosne-Romanee"
+      ],
+      "area_ha": "8.05",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "romanee-conti",
+      "name": "Romanée-Conti",
+      "ko": "로마네 콩티",
+      "region": "cote-nuits",
+      "village": "Vosne-Romanée",
+      "communes": [
+        "Vosne-Romanee"
+      ],
+      "area_ha": "1.81",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "romanee-saint-vivant",
+      "name": "Romanée-Saint-Vivant",
+      "ko": "로마네 생 비방",
+      "region": "cote-nuits",
+      "village": "Vosne-Romanée",
+      "communes": [
+        "Vosne-Romanee"
+      ],
+      "area_ha": "9.46",
+      "shared_with": [],
+      "children": []
+    },
+    {
+      "id": "ruchottes-chambertin",
+      "name": "Ruchottes-Chambertin",
+      "ko": "뤼쇼트 샹베르탱",
+      "region": "cote-nuits",
+      "village": "Gevrey-Chambertin",
+      "communes": [
+        "Gevrey-Chambertin"
+      ],
+      "area_ha": "3.32",
+      "shared_with": [],
+      "children": []
+    }
+  ]
+}

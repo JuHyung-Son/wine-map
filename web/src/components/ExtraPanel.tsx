@@ -111,8 +111,9 @@ export function LieuDitPanel({
   onZoom,
   onProfile,
   onLoaded,
+  wines,
   ...shell
-}: Common & { id: string; byId: Map<string, Entry>; onPickId: (id: string) => void; onZoom: (bbox: LieuDitDetail["bbox"]) => void; onProfile: (l: LieuDitDetail) => void; onLoaded: (l: LieuDitDetail) => void }) {
+}: Common & { id: string; byId: Map<string, Entry>; onPickId: (id: string) => void; onZoom: (bbox: LieuDitDetail["bbox"]) => void; onProfile: (l: LieuDitDetail) => void; onLoaded: (l: LieuDitDetail) => void; wines?: ReactNode }) {
   useLocale();
   const [d, setD] = useState<LieuDitDetail | null>(null);
   useEffect(() => {
@@ -197,7 +198,8 @@ export function LieuDitPanel({
         </section>
       ))}
       <GeologySection geol={d.geol} />
-      <p className="note">{translate("리외디 경계와 이름: 국가 지적도(cadastre Etalab). 지적도 이름은 대문자·악센트 없이 적혀 있습니다.")}</p>
+      {text(wines)}
+      <p className="note">{translate("리외디 경계와 이름: 국가 지적도(cadastre Etalab, Licence Ouverte). 지적도 이름은 대문자·악센트 없이 적혀 있습니다.")}</p>
     </PanelShell>
   );
 }
