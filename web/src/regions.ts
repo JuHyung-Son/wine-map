@@ -258,8 +258,11 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   },
   priorat: {
     id:"priorat", name:"프리오랏", box:[0.70,41.13,0.93,41.29],
-    // Same overview label treatment as Rioja and Ribera. The point is a name anchor, not the DOQ ring:
-    // the official outline is only a raster (shown from zoom 8). Village areas are separate and are not a substitute boundary.
+    // Name anchor, not a DOQ ring. MAPA CDZ_Vinos DO70 (CC BY 4.0, the Rioja source) was checked on
+    // 2026-12-13 and not used: it covers Falset and El Molar whole and overlaps MAPA Montsant.
+    // The April 2026 pliego includes only parts of those two municipalities. The DOQ WFS has no
+    // outer-limit vector. Do not union municipalities or trace the limits raster.
+    // docs/priorat-doq-boundary-2026-12-13.json
     boundary:{url:"/data/priorat-overview.geojson",color:"#c47b62",maxzoom:10,attribution:"DOQ Priorat · overview name"},
     areaLabel:"원산지 5단계", appellationLabel:"원산지 5단계",
     areaLegend:{name:"와인 마을 구역",title:"와인 마을 구역",items:PRIORAT_VILLAGES.map((v,i)=>[PRIORAT_COLORS[i],v.name]),note:"색상은 품질 등급을 뜻하지 않습니다."},

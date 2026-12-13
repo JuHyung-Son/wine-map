@@ -136,6 +136,7 @@ it('names Priorat on the country overview and uses the same display-name style a
  expect(label).not.toHaveProperty('minzoom');
  const overview=JSON.parse(rawPrioratOverview) as {features:{geometry:{type:string;coordinates:number[]};properties:{label:string;D_DO:string}}[]};
  expect(overview.features).toHaveLength(1);
+ // Stays a point until a license-compatible vector matches the pliego. See docs/priorat-doq-boundary-2026-12-13.json.
  expect(overview.features[0].geometry.type).toBe('Point');
  const [lon,lat]=overview.features[0].geometry.coordinates;
  expect(lon).toBeGreaterThan(priorat.box[0]);expect(lon).toBeLessThan(priorat.box[2]);
