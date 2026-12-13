@@ -444,7 +444,7 @@
   "5. 문의처": "5. Contact",
   "개인정보 관련 문의도": "For privacy questions, please use the",
   "페이지로 받습니다.": "page.",
-  "시행일: 2026년 12월 11일": "Effective date: 11 December 2026",
+  "시행일: 2026년 12월 13일": "Effective date: 13 December 2026",
   "데이터 오류": "Data correction",
   "기능·콘텐츠 제안": "Feature or content suggestion",
   "보내 주셔서 고맙습니다. 확인한 뒤": "Thank you for your message. After reviewing it, we will",
@@ -1992,7 +1992,7 @@
   "저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.": "Could not save. Check your browser storage.",
   "공유 링크를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.": "Could not create a share link. Please try again later.",
   "공유하면 위치 표시와 메모가 서버에 저장됩니다. 링크를 아는 누구나 볼 수 있으며, 이후 수정은 기존 링크에 반영되지 않습니다.": "Sharing saves these pins and notes on the server. Anyone with the link can view them. Later edits do not change this snapshot.",
-  "는 회원 가입, 로그인, 광고가 없습니다. 사이트 개선을 위해 Google Analytics로 방문·이용 통계를 수집합니다. 문의 내용과 직접 공유한 위치·메모를 처리합니다.": " has no accounts, login or advertising. We collect usage statistics with Google Analytics to improve the site. We process contact messages and pins and notes you choose to share.",
+  "는 회원 가입, 로그인, 광고가 없습니다. 사이트 개선을 위해 Google Analytics로 방문·이용 통계를 수집합니다. 문의 내용, 지원 이메일 주소로 보낸 메일, 직접 공유한 위치·메모를 처리합니다.": " has no accounts, login or advertising. We collect usage statistics with Google Analytics to improve the site. We process contact messages, emails sent to our support email address, and pins and notes you choose to share.",
   "요청 전달, 문의·공유 남용 방지(횟수 제한)": "Request delivery and rate limiting to prevent contact and sharing abuse",
   "개인 위치 표시와 메모는 이 브라우저에 저장됩니다. 장면 링크를 만들면 지도 상태와 위치·메모의 사본을 서버에 저장하며, 링크를 아는 누구나 볼 수 있습니다. 민감한 내용은 공유하지 마세요. 공유 사본은 자동 만료되지 않으며 개인 메모 수정이나 브라우저 데이터 삭제로 지워지지 않습니다. 삭제 요청은 공유 링크와 함께 문의해 주세요. 위치 제목·메모·공유 식별자는 통계로 보내지 않습니다.": "Personal pins and notes are stored in this browser. Creating a scene link saves a copy of the map state, pins and notes on the server for anyone with the link to view. Do not share sensitive information. Shared copies do not expire automatically and are not deleted by editing personal notes or clearing browser data. Contact us with the shared link to request deletion. Pin titles, notes and share identifiers are not sent to analytics.",
   "삭제": "Delete",
@@ -2154,5 +2154,12 @@
   "규정(pliego)에 생산지로 기재된 시·읍(municipio)의 행정 경계입니다. 이 이름은 'Vino de [municipio]' 표기에 쓰일 수 있습니다. 포도밭·소유 경계가 아닙니다.": "Administrative boundary of a municipality listed in the rules (pliego) as part of the production area. Its name can be used as 'Vino de [municipio]'. It is not a vineyard or ownership boundary.",
   "Municipio 행정 경계": "Municipio administrative boundaries",
   "규정 기재 municipio": "Municipio listed in the rules",
-  "행정 경계이며 포도밭·소유 경계가 아닙니다.": "Administrative boundaries, not vineyard or ownership boundaries."
+  "행정 경계이며 포도밭·소유 경계가 아닙니다.": "Administrative boundaries, not vineyard or ownership boundaries.",
+  "지원 이메일로 보내기": "Email to our support email address",
+  "지원 이메일 주소로 보낸 메일의 보낸 사람, 제목, 본문, 첨부": "Sender, subject, message and attachments of email sent to our support email address",
+  "문의에 답하고 서비스를 개선": "Responding to the enquiry and improving the service",
+  "수신한 메일을 Amazon S3(미국 동부, 버지니아 북부, us-east-1)에 저장하고, 받은 날부터 1년 뒤 자동 삭제됩니다.": "Received and stored in Amazon S3 in the US East (N. Virginia, us-east-1) region, then deleted automatically one year after receipt.",
+  "지원 이메일 주소로 보낸 메일은 판매하거나 제3자에게 제공하지 않습니다. 다만 수신과 저장은 인프라 제공자인 Amazon Web Services의 Amazon S3(미국 동부, 버지니아 북부, us-east-1)에 맡깁니다. 이 메일은 문의에 답하고 서비스를 개선하는 데만 사용합니다.": "We do not sell emails sent to our support email address or share them with third parties, except with our infrastructure provider, Amazon Web Services. Receipt and storage use Amazon S3 in the US East (N. Virginia, us-east-1) region. We use these emails only to respond to the enquiry and improve the service.",
+  "지원 이메일 주소로 보낸 메일의 열람·삭제도 같은 방법으로 요청할 수 있습니다.": "You may request access to or deletion of an email sent to our support email address in the same way.",
+  "지원 이메일 주소로 받아 Amazon S3에 저장한 메일도 1년이 지나면 삭제합니다.": "Emails received at our support email address and stored in Amazon S3 are also deleted after one year."
 }
