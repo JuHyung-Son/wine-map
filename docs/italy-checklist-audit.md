@@ -2,7 +2,37 @@
 
 2026-10-23 · 로컬 구현/데이터 기준. 운영 배포하지 않았다. 기준은 [새 산지 추가 절차](new-region-checklist.md), 개별 미확보 ID와 측정값은 [점검 JSON](italy-checklist-audit.json) 참조.
 
-## Round5 추가 실행 결과 (최신)
+## 2026-12-13 지리 공백 (이슈 #11)
+
+추정 경계와 좌표는 추가하지 않았다. 공식 벡터로 확인되지 않은 항목은 비워 두었다.
+
+| 항목 | 이전 | 이후 | 이번 처리 |
+|---|---:|---:|---|
+| 키안티 클라시코 생산자 위치 | 305/315 | 309/315 | 협회 회원 지도 핀 3곳, 공식 법적 주소와 OSM 번지가 일치한 1곳 |
+| 에트나 생산자 위치 | 91/150 | 92/150 | 공식 사이트와 `website`가 같은 OSM 노드 1곳 |
+| 에트나 Contrada 참고면 | 18/133 | 18/133 | 변경 없음. 전부 `approx` |
+| 에트나 명명 밭 도형 | 0/11 | 0/11 | 변경 없음 |
+| 키안티 명명 밭 도형 | 18면·점 포함 22/35 | 같음 | 변경 없음 |
+| 에트나 DOC 외곽 | 근사, 줌 11부터 숨김 | 같음 | 공개 법정 GIS를 찾지 못함 |
+| 키안티 UGA | GIS 5 + 근사 6 | 같음 | Regione Toscana 하위구역 레이어에 UGA 11개가 없음 |
+| 피에몬테 밭 폴리곤 | 제거된 상태 | 같음 | 복구하지 않음 |
+
+추가한 위치는 생산자 대표 점이다. 밭 경계, 소유 경계, 실측 GPS가 아니다.
+
+- Baciateme: [공식 사이트](https://www.baciateme.it/)의 법적 주소 Piazza Zannoni 7, 50026 San Casciano in Val di Pesa와 [OSM node 7306527106](https://www.openstreetmap.org/node/7306527106) 번지 일치. ODbL.
+- Capraia, Cennatoio Inter Vineas, Maurizio Alongi: [Consorzio 회원 지도](https://www.chianticlassico.com/aziende/)에 이름과 주소가 함께 실린 핀. 세 점 모두 Regione Toscana Chianti Classico DOCG 폴리곤(CC BY 4.0) 안. OSM 번지 일치는 없었다.
+- Feudo Vagliasindi: [OSM node 10895064417](https://www.openstreetmap.org/node/10895064417)의 `website`가 공식 사이트와 같고 `tourism=hotel`. ODbL. 호텔 노드이며 포도밭이 아니다.
+
+남긴 이유:
+
+- 에트나 DOC 전체 경계와 Contrada 115개의 공개 공식 벡터를 찾지 못했다. 규정은 등고선·하천·용암류로 적혀 있고, 협회 Contrada 지도는 PDF다. 이를 다시 그려 법정 경계로 넣지 않았다.
+- Regione Toscana `sottozone`는 Chianti DOCG의 하위구역이지 Chianti Classico UGA가 아니다. 근사 UGA 6개는 그대로 두었다.
+- 명명 밭 17곳(키안티)과 11곳(에트나)은 공통·도엽·필지가 한 세트로 확인되지 않아 지적도와 연결하지 않았다. 시음장·주소는 밭 경계로 쓰지 않았다.
+- 에트나 협회 와이너리 지도(`maps.etnadoc.vorya.it`, 2026-11-18 확인 기록)의 좌표 설명은 Google Maps 핀이다. 호텔·리조트·와인 숍·검색 결과, 번지 없는 점, 시내 중심에 붙는 Wix 좌표(Pennisi, Ayunta)는 넣지 않았다. Oro d'Etna의 OSM 객체는 판매 매장(`shop=deli`)이라 제외했다.
+- 키안티 위치 미확보 6곳: Az. Colombaio, Castello di Lucignano, L'Acero(Via Roma 11은 거리 중심만 있어 제외), Poggio Niccolini, Innesto, Jurij Fiore & Figlie.
+- 에트나 위치 미확보 58곳. 위에서 제외한 대상을 포함한다.
+
+## Round5 추가 실행 결과 (2026-10-23)
 
 - 키안티 미확보 생산자 11개·밭 19개를 병렬 전수 조사했다. Giacomo Grassi 공식 연락처 지도 주소점 1개, Quercione·Quadri 생산자 도식 참고면 2개를 반영했다. 생산자 주소는 실측 와이너리/밭 좌표가 아니며 두 도식도 전체 현재 식재·소유 경계가 아니다. Quadri는 서쪽 숲/농로 포함, Quercione은 남쪽 확장 누락 한계가 있다.
 - 현재 키안티 위치 305/315, 명명밭 참고면 18/35. 미확보 위치 10개·밭 경계 17개. [19개 조사 대장](italy-round5-vineyard-research.json), [반영 전후 근거](italy-round5-import-report.json).
