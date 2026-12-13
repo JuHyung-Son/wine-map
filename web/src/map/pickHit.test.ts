@@ -73,6 +73,17 @@ it("keeps a Bordeaux appellation ahead of a France fill on the same point", () =
   ], 12, { geoLayers: [] })).toEqual({ kind: "bx", id: "margaux", name: "name:margaux" });
 });
 
+it("opens the more specific Bordeaux appellation and still hits an outline-only parent", () => {
+  expect(hit([
+    feature("bx-parent-hit", { id: "bx-bordeaux", s: 0 }),
+    feature("bx-fill", { id: "bx-haut-medoc", s: 10 }),
+    feature("bx-fill", { id: "bx-pauillac", s: 20 }),
+  ], 12, { geoLayers: [] })).toEqual({ kind: "bx", id: "bx-pauillac", name: "name:bx-pauillac" });
+  expect(hit([
+    feature("bx-parent-hit", { id: "bx-bordeaux", s: 0 }),
+  ], 8, { geoLayers: [] })).toEqual({ kind: "bx", id: "bx-bordeaux", name: "name:bx-bordeaux" });
+});
+
 it("opens a parent AVA from its label and a leaf from the fill underneath", () => {
   expect(hit([
     feature("ava-fill", { id: "leaf", name: "Alexander Valley", s: 10 }),

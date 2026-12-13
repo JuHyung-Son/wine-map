@@ -760,7 +760,7 @@
         },
         {
           "title": "Saint-Émilion, Pomerol and the Right Bank appellations",
-          "text": "Around Libourne and along the Dordogne the map draws Saint-Émilion Grand Cru, the neighbouring Lussac-, Montagne-, Puisseguin- and Saint-Georges-Saint-Émilion, Pomerol, Lalande-de-Pomerol, Fronsac and Canon Fronsac. Saint-Émilion Grand Cru is drawn in place of the plain Saint-Émilion appellation, which repeats the same ground and is searchable but not drawn.",
+          "text": "Around Libourne and along the Dordogne the map draws Saint-Émilion Grand Cru, the neighbouring Lussac-, Montagne-, Puisseguin- and Saint-Georges-Saint-Émilion, Pomerol, Lalande-de-Pomerol, Fronsac and Canon Fronsac. The plain Saint-Émilion appellation covers the same ground as Saint-Émilion Grand Cru. It is drawn as an outline only, so the two fills do not stack, and a click lists both.",
           "links": [
             {
               "name": "Saint-Émilion Grand Cru",
@@ -866,7 +866,7 @@
         },
         {
           "title": "Bordeaux appellations on the map: 43 names in six areas",
-          "text": "The map lists 43 Bordeaux appellation names, grouped as its navigation groups them, and draws 33 of them as zones. Médoc (8): Médoc, Haut-Médoc, Margaux, Saint-Julien, Pauillac, Saint-Estèphe, Listrac-Médoc and Moulis. Graves and Sauternes (6): Graves, Graves Supérieures, Pessac-Léognan, Cérons, Sauternes and Barsac. Saint-Émilion, Pomerol and Fronsac (12): Saint-Émilion, Saint-Émilion Grand Cru, Lussac-Saint-Émilion, Montagne-Saint-Émilion, Puisseguin-Saint-Émilion, Saint-Georges-Saint-Émilion, Pomerol, Lalande-de-Pomerol, Fronsac, Canon Fronsac, Côtes de Bordeaux Castillon and Côtes de Bordeaux Francs. Entre-deux-Mers (11): Entre-deux-Mers, Entre-deux-Mers Haut-Benauge, Bordeaux Haut-Benauge, Graves de Vayres, Cadillac, Côtes de Bordeaux Cadillac, Côtes de Bordeaux-Saint-Macaire, Premières Côtes de Bordeaux, Loupiac, Sainte-Croix-du-Mont and Sainte-Foy Côtes de Bordeaux. Blaye and Bourg (2): Côtes de Bordeaux Blaye and Côtes de Bourg. Regional names (4): Bordeaux, Bordeaux Supérieur, Crémant de Bordeaux and Côtes de Bordeaux. Ten names are listed in the map's index but not drawn as zones: Bordeaux, Bordeaux Supérieur, Crémant de Bordeaux, Côtes de Bordeaux, Graves Supérieures, Saint-Émilion, Premières Côtes de Bordeaux, Entre-deux-Mers Haut-Benauge, Bordeaux Haut-Benauge and Sainte-Foy Côtes de Bordeaux, which has no boundary in the data."
+          "text": "The map lists 43 Bordeaux appellation names, grouped as its navigation groups them, and draws 33 of them as filled zones. Médoc (8): Médoc, Haut-Médoc, Margaux, Saint-Julien, Pauillac, Saint-Estèphe, Listrac-Médoc and Moulis. Graves and Sauternes (6): Graves, Graves Supérieures, Pessac-Léognan, Cérons, Sauternes and Barsac. Saint-Émilion, Pomerol and Fronsac (12): Saint-Émilion, Saint-Émilion Grand Cru, Lussac-Saint-Émilion, Montagne-Saint-Émilion, Puisseguin-Saint-Émilion, Saint-Georges-Saint-Émilion, Pomerol, Lalande-de-Pomerol, Fronsac, Canon Fronsac, Côtes de Bordeaux Castillon and Côtes de Bordeaux Francs. Entre-deux-Mers (11): Entre-deux-Mers, Entre-deux-Mers Haut-Benauge, Bordeaux Haut-Benauge, Graves de Vayres, Cadillac, Côtes de Bordeaux Cadillac, Côtes de Bordeaux-Saint-Macaire, Premières Côtes de Bordeaux, Loupiac, Sainte-Croix-du-Mont and Sainte-Foy Côtes de Bordeaux. Blaye and Bourg (2): Côtes de Bordeaux Blaye and Côtes de Bourg. Regional names (4): Bordeaux, Bordeaux Supérieur, Crémant de Bordeaux and Côtes de Bordeaux. Nine names that are not filled are still drawn as outlines: Bordeaux, Bordeaux Supérieur, Crémant de Bordeaux, Côtes de Bordeaux, Graves Supérieures, Saint-Émilion, Premières Côtes de Bordeaux, Entre-deux-Mers Haut-Benauge and Bordeaux Haut-Benauge. A click lists every appellation that contains the point, and a broader appellation does not paint a second colour over a village AOC. Sainte-Foy Côtes de Bordeaux still has no boundary in the public data, so it can be searched and is not drawn."
         },
         {
           "title": "Bordeaux classifications: 1855, Graves and Saint-Émilion",
@@ -911,7 +911,7 @@
         },
         {
           "title": "Find châteaux and producers on the map",
-          "text": "Besides the classified châteaux, WineGIS places producers whose location could be verified, for example Pomerol estates such as Petrus, Château La Conseillante and Château L'Évangile, and Médoc estates such as Château Chasse-Spleen and Château Sociando-Mallet. Pomerol's estates appear in none of the five classifications above, and not being classified says nothing about quality. A producer is pinned only where its address could be checked: many producers are searchable without a pin, and a pin shows an address, not the vineyards the estate farms.",
+          "text": "Besides the classified châteaux, 211 of the 290 Bordeaux producers in WineGIS have a checked coordinate. 135 of those reuse the classified château pin the producer is already linked to, so they do not add a second marker. 76 producers have their own pin, including Pomerol estates such as Petrus, Château La Conseillante and Château L'Évangile, and Médoc estates such as Château Chasse-Spleen and Château Sociando-Mallet. Pomerol's estates appear in none of the five classifications above, and not being classified says nothing about quality. A coordinate is kept only when it comes from that château pin, or from the French address file or OpenStreetMap, and it falls in the appellation's parcels or one of its communes. Many producers are still searchable without a pin. A pin shows an address, not the vineyards the estate farms.",
           "links": [
             {
               "name": "Petrus",
@@ -942,7 +942,7 @@
         },
         {
           "title": "A château is not a vineyard outline",
-          "text": "A château marker shows where the estate is located; it does not outline every plot the estate farms. Check the appellation in the detail panel and its sources rather than inferring it from the nearest boundary. The regional appellations Bordeaux, Bordeaux Supérieur and Crémant de Bordeaux are not drawn as zones, to keep the map readable, but you can still search for them."
+          "text": "A château marker shows where the estate is located; it does not outline every plot the estate farms. Check the appellation in the detail panel and its sources rather than inferring it from the nearest boundary. The regional appellations Bordeaux, Bordeaux Supérieur and Crémant de Bordeaux are outlines rather than filled zones, so their colour does not stack on the village AOCs. A click on a point lists every appellation that contains it. You can still search for them."
         },
         {
           "title": "Compare Bordeaux with other regions",

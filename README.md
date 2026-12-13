@@ -110,6 +110,7 @@ CHROME=… node web/scripts/bordeaux-ui.mjs http://127.0.0.1:8090 .tmp/shots  # 
 - `producers.json`의 `address`·`lonlat` — 도멘 공식 사이트(없으면 SIRENE 등록 주소)의 셀러 주소를 BAN(adresse.data.gouv.fr, Licence Ouverte)으로 좌표 변환. `coord_src`가 `ban-street`면 번지가 없어 거리 단위 위치다. Google Maps·OSM은 쓰지 않았다.
 - 2026-10-18 수집 범위·보류 항목은 `docs/content-collection-2026-10-18.json`과 `docs/content-review-2026-10-18.json`에 기록했다. 신규 생산자는 셀러 좌표를 추측하지 않고 비워 두었으며, 보르도는 기존 샤토 위치에 연결한다. 모든 생산자의 전체 카탈로그를 확보한 것은 아니다.
 - 2026-11-12 로컬 기준: [RVF 공개 프로필을 대조해](docs/bordeaux-rvf-producers-2026-11-12.md) 보르도 주요 8개 산지와 Barsac에 생산자 126곳과 대표 와인 140종을 추가했다. 좌표가 확인된 곳만 기존 샤토 핀에 연결하거나 생산자 핀으로 표시한다.
+- 2026-12-13 기준 보르도 생산자 290곳 중 211곳에 좌표가 있다. 기존 33곳에 더해 등급 샤토 핀을 재사용한 135곳과, BAN 또는 OpenStreetMap에서 이름이 맞고 해당 원산지 필지 또는 코뮌 안에 있는 43곳을 넣었다. 거절 78곳과 모호 1곳은 비워 두었다. 기록은 [docs/bordeaux-producer-geocode-report-2026-12-13.json](docs/bordeaux-producer-geocode-report-2026-12-13.json). OSM 좌표는 © OpenStreetMap contributors (ODbL)이다.
 - 같은 날 [메독 권역의 Médoc·Haut-Médoc·Moulis·Listrac-Médoc](docs/medoc-rvf-producers-2026-11-12.md)에 RVF 중심으로 생산자 72곳과 대표 레드 와인 72종을 추가했다.
 - 만든 방법: 조사 결과를 `.data/scripts/make_content.py`·`make_chablis1er.py`로 한 번 변환했다. 이후에는 이 파일을 직접 고친다.
 

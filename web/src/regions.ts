@@ -299,7 +299,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain: { view3d: true, dem: true, analysis: true, profile: true },
   },
   bordeaux: {
-    legendLayers: ["bx-fill", "bx-outline"],
+    legendLayers: ["bx-exclusive-fill", "bx-fill", "bx-parent-outline", "bx-outline"],
     id: "bordeaux",
     name: "보르도",
     overviewLabels: [
@@ -311,7 +311,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     ],
     box: [-1.05, 44.45, 0.1, 45.35],
     areaLabel: "AOC 구역 색칠",
-    areaLegend: { name: "AOC 구역", title: "AOC", items: BX_REGION_LEGEND.map(([k, l]) => [BX_REGION_COLOR[k], l]), note: "진할수록 마을 AOC" },
+    areaLegend: { name: "AOC 구역", title: "AOC", items: BX_REGION_LEGEND.map(([k, l]) => [BX_REGION_COLOR[k], l]), note: "마을 AOC는 색으로, 그것을 포함하는 상위 아펠라시옹은 경계선만 표시합니다" },
     pointLegendLayers: ["chateau-dot"],
     pointLegend: {
       name: "샤토 등급",
