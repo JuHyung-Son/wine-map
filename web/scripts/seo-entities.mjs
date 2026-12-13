@@ -49,5 +49,5 @@ try{
   assert.deepEqual(errors,[]);
   await c.close();
  }
- console.log('PASS 32 localized entity pages, desktop/mobile no-JS, data links, 3 map entry flows');
+ console.log(`PASS ${entities.length} entity guides, desktop/mobile no-JS, data links, 3 map entry flows`);
 }finally{await b.close();}

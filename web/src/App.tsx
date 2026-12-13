@@ -1172,6 +1172,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           onPickId={pickId}
           onLoaded={onLieuDitLoaded}
           onZoom={(b) => fly(b)}
+          wines={<PlaceWinesSection place={`lieudit:${feat.id}`} title={translate("이 리외디의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer} />}
           onProfile={(d) => {
             const [w, , ea] = d.bbox;
             const [lon, lat] = d.center;

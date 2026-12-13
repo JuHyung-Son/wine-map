@@ -737,7 +737,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_meo-camuzet.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:chambolle-musigny-premier-cru"
+        "appellation": "climat:chambolle-musigny-premier-cru",
+        "vineyards": [
+          "climat:chambolle-musigny-premier-cru-les-feusselottes"
+        ]
       },
       {
         "id": "domaine-meo-camuzet-fixin-1err-cru-clos-du-chapitre-rouge",
@@ -746,7 +749,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_meo-camuzet.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:fixin"
+        "appellation": "climat:fixin",
+        "vineyards": [
+          "climat:fixin-premier-cru-clos-du-chapitre"
+        ]
       },
       {
         "id": "domaine-meo-camuzet-corton-perrieres-rouge",
@@ -755,7 +761,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_meo-camuzet.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:corton"
+        "appellation": "climat:corton",
+        "vineyards": [
+          "climat:corton-les-perrieres"
+        ]
       },
       {
         "id": "domaine-meo-camuzet-bourgogne-hautes-cotes-de-nuits-clos-saint-philibert-blanc",
@@ -2403,7 +2412,10 @@
         "grapes": [
           "Chardonnay"
         ],
-        "note": "공식 뀌베명과 등급은 확인했지만 세부 클리마 연결은 보류했습니다."
+        "note": "공식 뀌베명과 등급은 확인했지만 세부 클리마 연결은 보류했습니다.",
+        "vineyards": [
+          "lieudit:ld-89068-les-bouguerots"
+        ]
       },
       {
         "id": "domaine-laroche-chablis-premier-cru-les-butteaux",
@@ -2622,7 +2634,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_faiveley.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:mercurey-premier-cru"
+        "appellation": "climat:mercurey-premier-cru",
+        "vineyards": [
+          "climat:mercurey-premier-cru-le-clos-du-roy"
+        ]
       },
       {
         "id": "domaine-faiveley-mercurey-les-mauvarennes-rouge",
@@ -2631,7 +2646,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_faiveley.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:mercurey"
+        "appellation": "climat:mercurey",
+        "vineyards": [
+          "lieudit:ld-71294-mauvarennes"
+        ]
       },
       {
         "id": "domaine-faiveley-mercurey-la-framboisiere-monopole-rouge",
@@ -2649,7 +2667,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_faiveley.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:mercurey"
+        "appellation": "climat:mercurey",
+        "vineyards": [
+          "lieudit:ld-71294-le-clos-rond"
+        ]
       },
       {
         "id": "domaine-faiveley-mercurey-clos-rochette-monopole-rouge",
@@ -2658,7 +2679,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_faiveley.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:mercurey"
+        "appellation": "climat:mercurey",
+        "vineyards": [
+          "lieudit:ld-71294-clos-rochette"
+        ]
       },
       {
         "id": "domaine-faiveley-givry-champ-lalot-rouge-rouge",
@@ -2694,7 +2718,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_faiveley.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:volnay-premier-cru"
+        "appellation": "climat:volnay-premier-cru",
+        "vineyards": [
+          "climat:volnay-premier-cru-fremiets"
+        ]
       },
       {
         "id": "domaine-faiveley-pommard-les-vaumuriens-rouge",
@@ -2784,7 +2811,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_faiveley.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:nuits-saint-georges"
+        "appellation": "climat:nuits-saint-georges",
+        "vineyards": [
+          "lieudit:ld-21464-les-argillats"
+        ]
       },
       {
         "id": "domaine-faiveley-nuits-saint-georges-premier-les-damodes-rouge",
@@ -2883,7 +2913,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_faiveley.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:gevrey-chambertin"
+        "appellation": "climat:gevrey-chambertin",
+        "vineyards": [
+          "lieudit:ld-21295-les-marchais"
+        ]
       },
       {
         "id": "domaine-faiveley-gevrey-chambertin-premier-clos-des-issarts-monopole-rouge",
@@ -2982,7 +3015,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_faiveley.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:mercurey"
+        "appellation": "climat:mercurey",
+        "vineyards": [
+          "lieudit:ld-71294-mauvarennes"
+        ]
       },
       {
         "id": "domaine-faiveley-givry-champ-lalot-blan-blanc",
@@ -3000,7 +3036,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_faiveley.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:montagny"
+        "appellation": "climat:montagny",
+        "vineyards": [
+          "lieudit:ld-71485-les-joncs"
+        ]
       },
       {
         "id": "domaine-faiveley-montagny-premier-les-las-blanc",
@@ -3298,7 +3337,10 @@
         "appellation": "climat:chablis-premier-cru",
         "source_url": "https://www.louismicheletfils.com/en/chablis-premier-cru",
         "source_type": "official",
-        "note": "공식 뀌베명은 확인했으며 세부 밭 연결은 보류하고 샤블리 프르미에 크뤼 명칭에만 연결했습니다."
+        "note": "공식 뀌베명은 확인했으며 세부 밭 연결은 보류하고 샤블리 프르미에 크뤼 명칭에만 연결했습니다.",
+        "vineyards": [
+          "climat:chablis-premier-cru-vaulorent"
+        ]
       },
       {
         "id": "louis-michel-et-fils-chablis-premier-cru-sechets",
@@ -3345,7 +3387,10 @@
         "appellation": "climat:chablis-premier-cru",
         "source_url": "https://www.louismicheletfils.com/en/chablis-premier-cru",
         "source_type": "official",
-        "note": "공식 뀌베명은 확인했으며 세부 밭 연결은 보류하고 샤블리 프르미에 크뤼 명칭에만 연결했습니다."
+        "note": "공식 뀌베명은 확인했으며 세부 밭 연결은 보류하고 샤블리 프르미에 크뤼 명칭에만 연결했습니다.",
+        "vineyards": [
+          "climat:chablis-premier-cru-forets"
+        ]
       },
       {
         "id": "louis-michel-et-fils-chablis-premier-cru-montmain",
@@ -3528,7 +3573,10 @@
         "grapes": [
           "Aligoté"
         ],
-        "note": "생산자가 Aligoté doré로 소개한다. Les Cordères의 개별 경계 대신 Bouzeron AOC에 연결했다."
+        "note": "생산자가 Aligoté doré로 소개한다. Les Cordères의 개별 경계 대신 Bouzeron AOC에 연결했다.",
+        "vineyards": [
+          "lieudit:ld-71051-les-corderes"
+        ]
       },
       {
         "id": "domaine-jacqueson-bourgogne-selection-blanc",
@@ -3602,6 +3650,9 @@
         "appellation": "climat:rully-premier-cru",
         "grapes": [
           "Chardonnay"
+        ],
+        "vineyards": [
+          "climat:rully-premier-cru-margotes"
         ]
       },
       {
@@ -3675,6 +3726,9 @@
         "appellation": "climat:rully",
         "grapes": [
           "Pinot Noir"
+        ],
+        "vineyards": [
+          "lieudit:ld-71378-la-barre"
         ]
       },
       {
@@ -3699,6 +3753,9 @@
         "appellation": "climat:rully-premier-cru",
         "grapes": [
           "Pinot Noir"
+        ],
+        "vineyards": [
+          "climat:rully-premier-cru-preaux"
         ]
       },
       {
@@ -3875,7 +3932,10 @@
         "grapes": [
           "Pinot Noir"
         ],
-        "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+        "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다.",
+        "vineyards": [
+          "lieudit:ld-21010-les-chaillots"
+        ]
       },
       {
         "id": "maison-louis-latour-beaune-1er-cru-aux-cras-blanc",
@@ -4563,7 +4623,10 @@
         "grapes": [
           "Pinot Noir"
         ],
-        "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다."
+        "note": "공식 빈티지 자료에 근거한 항목으로, 현재 판매 여부를 뜻하지 않습니다.",
+        "vineyards": [
+          "climat:vosne-romanee-premier-cru-les-petis-monts"
+        ]
       },
       {
         "id": "maison-louis-latour-vosne-romanee-1er-cru-les-suchots-rouge",
@@ -4647,6 +4710,9 @@
         "source_url": "https://www.demontille.com/fr_FR/wine/pommard-les-cras",
         "grapes": [
           "Pinot Noir"
+        ],
+        "vineyards": [
+          "lieudit:ld-21492-les-cras"
         ]
       },
       {
@@ -4657,6 +4723,9 @@
         "source_url": "https://www.demontille.com/fr_FR/wine/nuits-saint-georges-1er-cru-aux-saints-juliens",
         "grapes": [
           "Pinot Noir"
+        ],
+        "vineyards": [
+          "lieudit:ld-21464-aux-saints-juliens"
         ]
       },
       {
@@ -5008,7 +5077,10 @@
         "name": "Volnay Pluchots",
         "colour": "rouge",
         "appellation": "climat:volnay",
-        "source_url": "https://www.domainedangerville.fr/nos-vins-new/"
+        "source_url": "https://www.domainedangerville.fr/nos-vins-new/",
+        "vineyards": [
+          "lieudit:ld-21712-les-pluchots"
+        ]
       },
       {
         "id": "domaine-marquis-dangerville-pommard-1er-cru-combes-dessus",
@@ -5349,6 +5421,9 @@
         "appellation": "climat:chablis-premier-cru",
         "grapes": [
           "Chardonnay"
+        ],
+        "vineyards": [
+          "climat:chablis-premier-cru-les-lys"
         ]
       },
       {
@@ -5361,6 +5436,9 @@
         "appellation": "climat:chablis-premier-cru",
         "grapes": [
           "Chardonnay"
+        ],
+        "vineyards": [
+          "climat:chablis-premier-cru-l-homme-mort"
         ]
       },
       {
@@ -5421,6 +5499,9 @@
         "appellation": "climat:chablis-premier-cru",
         "grapes": [
           "Chardonnay"
+        ],
+        "vineyards": [
+          "climat:chablis-premier-cru-vaulorent"
         ]
       }
     ],
@@ -5613,7 +5694,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_dujac.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:morey-saint-denis-premier-cru"
+        "appellation": "climat:morey-saint-denis-premier-cru",
+        "vineyards": [
+          "climat:morey-saint-denis-premier-cru-monts-luisants"
+        ]
       }
     ]
   },
@@ -5837,7 +5921,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_gouges.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:nuits-saint-georges-premier-cru"
+        "appellation": "climat:nuits-saint-georges-premier-cru",
+        "vineyards": [
+          "climat:nuits-saint-georges-premier-cru-les-perrieres"
+        ]
       }
     ],
     "address": "7 rue du Moulin 21700 Nuits-Saint-Georges",
@@ -5968,7 +6055,10 @@
         "name": "Mercurey Les Montots",
         "colour": "rouge",
         "appellation": "climat:mercurey",
-        "source_url": "https://www.de-villaine.com/fr/les-vins/3/mercurey-les-montots"
+        "source_url": "https://www.de-villaine.com/fr/les-vins/3/mercurey-les-montots",
+        "vineyards": [
+          "lieudit:ld-71294-les-montots"
+        ]
       },
       {
         "id": "domaine-de-villaine-santenay-1er-cru-passetemps",
@@ -5984,7 +6074,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_de_villaine.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:mercurey"
+        "appellation": "climat:mercurey",
+        "vineyards": [
+          "lieudit:ld-71294-les-montots"
+        ]
       },
       {
         "id": "domaine-de-villaine-bourgogne-cote-chalonnaise-les-clous-blanc",
@@ -6139,7 +6232,10 @@
         "colour": "blanc",
         "appellation": "climat:petit-chablis",
         "source_url": "https://www.demeter.fr/adherents/s-a-s-jean-marc-brocard/",
-        "note": "Demeter 인증기관의 생산자·빈티지별 제품 목록에서 확인. 생산자 사이트는 점검 중으로 접근 불가."
+        "note": "Demeter 인증기관의 생산자·빈티지별 제품 목록에서 확인. 생산자 사이트는 점검 중으로 접근 불가.",
+        "vineyards": [
+          "lieudit:ld-89315-les-plantes"
+        ]
       }
     ],
     "search_aliases": [
@@ -8617,7 +8713,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_cecile_tremblay.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:morey-saint-denis"
+        "appellation": "climat:morey-saint-denis",
+        "vineyards": [
+          "lieudit:ld-21442-tres-girard"
+        ]
       },
       {
         "id": "domaine-cecile-tremblay-nuits-saint-georges-premier-les-murgers-rouge",
@@ -8635,7 +8734,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_cecile_tremblay.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:chambolle-musigny-premier-cru"
+        "appellation": "climat:chambolle-musigny-premier-cru",
+        "vineyards": [
+          "climat:chambolle-musigny-premier-cru-les-feusselottes"
+        ]
       },
       {
         "id": "domaine-cecile-tremblay-vosne-romanee-premier-les-rouges-du-dessus-rouge",
@@ -8671,7 +8773,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_cecile_tremblay.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:echezeaux"
+        "appellation": "climat:echezeaux",
+        "vineyards": [
+          "lieudit:ld-21267-echezeaux-du-dessus"
+        ]
       }
     ],
     "search_aliases": [
@@ -8753,7 +8858,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_dugat-py.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:gevrey-chambertin"
+        "appellation": "climat:gevrey-chambertin",
+        "vineyards": [
+          "lieudit:ld-21110-les-evocelles"
+        ]
       },
       {
         "id": "domaine-dugat-py-gevrey-chambertin-premier-petite-chapelle-rouge",
@@ -8978,7 +9086,10 @@
         "source_url": "https://www.mwines.com/product/dupy-dany/",
         "source_type": "secondary",
         "note": "수입사 카탈로그 기준. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:monthelie"
+        "appellation": "climat:monthelie",
+        "vineyards": [
+          "lieudit:ld-21428-la-combe-danay"
+        ]
       },
       {
         "id": "domaine-dugat-py-monthelie-tvv-rouge",
@@ -9201,7 +9312,10 @@
         "source_url": "https://souverainewine.com/domaine-leroy",
         "source_type": "secondary",
         "note": "2차 자료의 생산 와인 목록. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:nuits-saint-georges"
+        "appellation": "climat:nuits-saint-georges",
+        "vineyards": [
+          "lieudit:ld-21464-aux-allots"
+        ]
       },
       {
         "id": "domaine-leroy-nuits-saint-georges-aux-lavieres-rouge",
@@ -9210,7 +9324,10 @@
         "source_url": "https://souverainewine.com/domaine-leroy",
         "source_type": "secondary",
         "note": "2차 자료의 생산 와인 목록. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:nuits-saint-georges"
+        "appellation": "climat:nuits-saint-georges",
+        "vineyards": [
+          "lieudit:ld-21464-aux-lavieres"
+        ]
       },
       {
         "id": "domaine-leroy-nuits-saint-georges-au-bas-de-combe-rouge",
@@ -9219,7 +9336,10 @@
         "source_url": "https://souverainewine.com/domaine-leroy",
         "source_type": "secondary",
         "note": "2차 자료의 생산 와인 목록. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:nuits-saint-georges"
+        "appellation": "climat:nuits-saint-georges",
+        "vineyards": [
+          "lieudit:ld-21464-au-bas-de-combe"
+        ]
       },
       {
         "id": "domaine-leroy-vosne-romanee-premier-aux-brulees-rouge",
@@ -9264,7 +9384,11 @@
         "source_url": "https://souverainewine.com/domaine-leroy",
         "source_type": "secondary",
         "note": "2차 자료의 생산 와인 목록. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:volnay-premier-cru"
+        "appellation": "climat:volnay-premier-cru",
+        "vineyards": [
+          "climat:volnay-premier-cru-santenots",
+          "lieudit:ld-21412-les-santenots-du-milieu"
+        ]
       },
       {
         "id": "domaine-leroy-savigny-les-beaune-premier-les-narbantons-rouge",
@@ -9282,7 +9406,10 @@
         "source_url": "https://souverainewine.com/domaine-leroy",
         "source_type": "secondary",
         "note": "2차 자료의 생산 와인 목록. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:pommard"
+        "appellation": "climat:pommard",
+        "vineyards": [
+          "lieudit:ld-21492-les-vignots"
+        ]
       },
       {
         "id": "domaine-leroy-pommard-les-trois-follots-rouge",
@@ -9291,7 +9418,10 @@
         "source_url": "https://souverainewine.com/domaine-leroy",
         "source_type": "secondary",
         "note": "2차 자료의 생산 와인 목록. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:pommard"
+        "appellation": "climat:pommard",
+        "vineyards": [
+          "lieudit:ld-21492-trois-follots"
+        ]
       },
       {
         "id": "domaine-leroy-auxey-duresses-les-lavieres-rouge",
@@ -9431,7 +9561,10 @@
         "source_url": "https://closcachet.com.au/pages/domaine-coche-dury",
         "source_type": "secondary",
         "note": "2차 자료의 생산 와인 목록. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-chevalieres"
+        ]
       },
       {
         "id": "domaine-coche-dury-meursault-les-rougeots-blanc",
@@ -9440,7 +9573,10 @@
         "source_url": "https://closcachet.com.au/pages/domaine-coche-dury",
         "source_type": "secondary",
         "note": "2차 자료의 생산 와인 목록. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-rougeots"
+        ]
       },
       {
         "id": "domaine-coche-dury-meursault-premier-les-caillerets-blanc",
@@ -9467,7 +9603,10 @@
         "source_url": "https://closcachet.com.au/pages/domaine-coche-dury",
         "source_type": "secondary",
         "note": "2차 자료의 생산 와인 목록. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:puligny-montrachet"
+        "appellation": "climat:puligny-montrachet",
+        "vineyards": [
+          "lieudit:ld-21512-les-enseigneres"
+        ]
       },
       {
         "id": "domaine-coche-dury-corton-charlemagne-blanc",
@@ -9627,7 +9766,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_jean-marc_bouley.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:volnay-premier-cru"
+        "appellation": "climat:volnay-premier-cru",
+        "vineyards": [
+          "climat:volnay-premier-cru-les-caillerets"
+        ]
       },
       {
         "id": "domaine-jean-marc-thomas-bouley-volnay-premier-clos-des-chenes-rouge",
@@ -9698,7 +9840,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_hubert-lamy.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:chassagne-montrachet"
+        "appellation": "climat:chassagne-montrachet",
+        "vineyards": [
+          "lieudit:ld-21150-la-goujonne"
+        ]
       },
       {
         "id": "domaine-hubert-lamy-saint-aubin-premier-cuvee-du-paradis-rouge",
@@ -9806,7 +9951,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_hubert-lamy.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:puligny-montrachet"
+        "appellation": "climat:puligny-montrachet",
+        "vineyards": [
+          "lieudit:ld-21512-les-tremblots"
+        ]
       },
       {
         "id": "domaine-hubert-lamy-chassagne-montrachet-le-concis-du-champs-blanc",
@@ -9942,7 +10090,10 @@
         "source_url": "https://www.mwines.com/product/mord-gcc/",
         "source_type": "secondary",
         "note": "수입사 카탈로그 기준. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:gevrey-chambertin-premier-cru"
+        "appellation": "climat:gevrey-chambertin-premier-cru",
+        "vineyards": [
+          "climat:gevrey-chambertin-premier-cru-champeaux"
+        ]
       },
       {
         "id": "domaine-denis-mortet-gevrey-chambertin-premier-les-champonnets-rouge",
@@ -10003,7 +10154,10 @@
         "source_url": "https://www.corderodistribuzione.com/en/wine-producers/domaine-georges-mugneret-gibourg/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:chambolle-musigny-premier-cru"
+        "appellation": "climat:chambolle-musigny-premier-cru",
+        "vineyards": [
+          "climat:chambolle-musigny-premier-cru-les-feusselottes"
+        ]
       },
       {
         "id": "domaine-georges-mugneret-gibourg-clos-de-vougeot-rouge",
@@ -10101,7 +10255,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_bruno_clair.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:marsannay"
+        "appellation": "climat:marsannay",
+        "vineyards": [
+          "lieudit:ld-21390-les-vaudenelles"
+        ]
       },
       {
         "id": "domaine-bruno-clair-marsannay-grasses-tetes-rouge",
@@ -10110,7 +10267,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_bruno_clair.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:marsannay"
+        "appellation": "climat:marsannay",
+        "vineyards": [
+          "lieudit:ld-21390-les-grasses-tetes"
+        ]
       },
       {
         "id": "domaine-bruno-clair-marsannay-longeroies-rouge",
@@ -10146,7 +10306,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_bruno_clair.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:chambolle-musigny"
+        "appellation": "climat:chambolle-musigny",
+        "vineyards": [
+          "lieudit:ld-21133-les-veroilles"
+        ]
       },
       {
         "id": "domaine-bruno-clair-morey-saint-denis-en-la-rue-de-vergy-rouge",
@@ -10155,7 +10318,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_bruno_clair.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:morey-saint-denis"
+        "appellation": "climat:morey-saint-denis",
+        "vineyards": [
+          "lieudit:ld-21442-en-la-rue-de-vergy"
+        ]
       },
       {
         "id": "domaine-bruno-clair-gevrey-chambertin-rouge",
@@ -10218,7 +10384,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_bruno_clair.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:gevrey-chambertin-premier-cru"
+        "appellation": "climat:gevrey-chambertin-premier-cru",
+        "vineyards": [
+          "climat:gevrey-chambertin-premier-cru-les-cazetiers"
+        ]
       },
       {
         "id": "domaine-bruno-clair-gevrey-chambertin-premier-clos-saint-jacques-rouge",
@@ -10299,7 +10468,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_bruno_clair.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:morey-saint-denis"
+        "appellation": "climat:morey-saint-denis",
+        "vineyards": [
+          "lieudit:ld-21442-en-la-rue-de-vergy"
+        ]
       },
       {
         "id": "domaine-bruno-clair-corton-charlemagne-blanc",
@@ -10400,7 +10572,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_gerard_mugneret.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:chambolle-musigny-premier-cru"
+        "appellation": "climat:chambolle-musigny-premier-cru",
+        "vineyards": [
+          "climat:chambolle-musigny-premier-cru-les-charmes"
+        ]
       },
       {
         "id": "domaine-gerard-mugneret-vosne-romanee-premier-les-brulees-rouge",
@@ -10589,7 +10764,10 @@
         "source_url": "https://www.bowlerwine.com/taxonomy/term/1495/all",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:puligny-montrachet"
+        "appellation": "climat:puligny-montrachet",
+        "vineyards": [
+          "lieudit:ld-21512-les-aubues"
+        ]
       },
       {
         "id": "domaine-jean-claude-bachelet-puligny-montrachet-premier-cru-sous-le-puits-blanc",
@@ -10778,7 +10956,10 @@
         "source_url": "https://kermitlynch.com/files/domaine-arnaud-ente.pdf",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-petits-charrons"
+        ]
       },
       {
         "id": "domaine-arnaud-ente-meursault-premier-cru-la-goutte-dor-blanc",
@@ -10823,7 +11004,10 @@
         "source_url": "https://kermitlynch.com/files/domaine-arnaud-ente.pdf",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:volnay-premier-cru-santenots"
+        "appellation": "climat:volnay-premier-cru-santenots",
+        "vineyards": [
+          "lieudit:ld-21412-les-santenots-du-milieu"
+        ]
       }
     ],
     "search_aliases": [
@@ -10921,7 +11105,10 @@
         "source_url": "https://www.beckywasserman.com/domaines/benoit-moreau-larlesienne/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:chassagne-montrachet"
+        "appellation": "climat:chassagne-montrachet",
+        "vineyards": [
+          "lieudit:ld-21150-les-charrieres"
+        ]
       },
       {
         "id": "domaine-benoit-moreau-chassagne-montrachet-premier-cru-la-cardeuse-blanc",
@@ -11104,7 +11291,10 @@
         "source_url": "https://lamycaillat.fr/",
         "source_type": "official",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:saint-aubin"
+        "appellation": "climat:saint-aubin",
+        "vineyards": [
+          "lieudit:ld-21541-en-l-ebaupin"
+        ]
       },
       {
         "id": "domaine-lamy-caillat-bourgogne-les-grandes-corvees-blanc",
@@ -11147,7 +11337,10 @@
         "source_url": "https://www.beckywasserman.com/domaines/comtes-lafon/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-clos-de-la-barre"
+        ]
       },
       {
         "id": "domaine-des-comtes-lafon-meursault-desiree-blanc",
@@ -11280,7 +11473,10 @@
         "source_url": "https://www.beckywasserman.com/domaines/domaine-des-croix/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:aloxe-corton"
+        "appellation": "climat:aloxe-corton",
+        "vineyards": [
+          "lieudit:ld-21010-les-boutieres"
+        ]
       },
       {
         "id": "domaine-des-croix-beaune-premier-cru-le-bas-de-teurons-rouge",
@@ -11413,7 +11609,10 @@
         "source_url": "https://www.elitewines.com/winery/etienne-sauzet/",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:puligny-montrachet"
+        "appellation": "climat:puligny-montrachet",
+        "vineyards": [
+          "lieudit:ld-21512-les-enseigneres"
+        ]
       },
       {
         "id": "domaine-etienne-sauzet-saint-romain-la-perriere-blanc",
@@ -11565,7 +11764,10 @@
         "source_url": "https://www.ipowines.com/producer/domaine-jean-marc-vincent",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:auxey-duresses"
+        "appellation": "climat:auxey-duresses",
+        "vineyards": [
+          "lieudit:ld-21037-les-hautes"
+        ]
       },
       {
         "id": "domaine-jean-marc-vincent-bourgogne-aligote-soleral-blanc",
@@ -11610,7 +11812,10 @@
         "source_url": "https://www.ipowines.com/producer/domaine-jean-marc-vincent",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:santenay"
+        "appellation": "climat:santenay",
+        "vineyards": [
+          "lieudit:ld-21582-les-potets"
+        ]
       },
       {
         "id": "domaine-jean-marc-vincent-santenay-les-vignes-denses-blanc",
@@ -11747,7 +11952,10 @@
         "source_url": "https://www.dureuil-janthial.fr/en/les-vins/",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:rully"
+        "appellation": "climat:rully",
+        "vineyards": [
+          "lieudit:ld-71378-maizieres"
+        ]
       },
       {
         "id": "domaine-dureuil-janthial-rully-chene-blanc",
@@ -11756,7 +11964,10 @@
         "source_url": "https://www.dureuil-janthial.fr/en/les-vins/",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:rully"
+        "appellation": "climat:rully",
+        "vineyards": [
+          "lieudit:ld-71378-chene"
+        ]
       },
       {
         "id": "domaine-dureuil-janthial-rully-premier-cru-le-meix-cadot-blanc",
@@ -11873,7 +12084,10 @@
         "source_url": "https://www.dureuil-janthial.fr/en/les-vins/",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:rully"
+        "appellation": "climat:rully",
+        "vineyards": [
+          "lieudit:ld-71378-maizieres"
+        ]
       },
       {
         "id": "domaine-dureuil-janthial-rully-premier-cru-chapitre-rouge",
@@ -12052,7 +12266,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_bachelet.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:gevrey-chambertin"
+        "appellation": "climat:gevrey-chambertin",
+        "vineyards": [
+          "lieudit:ld-21110-les-evocelles"
+        ]
       },
       {
         "id": "domaine-denis-bachelet-gevrey-chambertin-premier-les-corbeaux-rouge",
@@ -12123,7 +12340,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_duroche.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:gevrey-chambertin"
+        "appellation": "climat:gevrey-chambertin",
+        "vineyards": [
+          "lieudit:ld-21110-champ"
+        ]
       },
       {
         "id": "domaine-duroche-gevrey-chambertin-le-clos-rouge",
@@ -12141,7 +12361,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_duroche.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:gevrey-chambertin"
+        "appellation": "climat:gevrey-chambertin",
+        "vineyards": [
+          "lieudit:ld-21110-les-jeunes-rois"
+        ]
       },
       {
         "id": "domaine-duroche-gevrey-chambertin-aux-etelois-rouge",
@@ -12150,7 +12373,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_duroche.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:gevrey-chambertin"
+        "appellation": "climat:gevrey-chambertin",
+        "vineyards": [
+          "lieudit:ld-21295-aux-etelois"
+        ]
       },
       {
         "id": "domaine-duroche-gevrey-chambertin-premier-les-champeaux-rouge",
@@ -12159,7 +12385,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_duroche.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:gevrey-chambertin-premier-cru"
+        "appellation": "climat:gevrey-chambertin-premier-cru",
+        "vineyards": [
+          "climat:gevrey-chambertin-premier-cru-champeaux"
+        ]
       },
       {
         "id": "domaine-duroche-gevrey-chambertin-premier-lavaut-saint-jacques-rouge",
@@ -12265,7 +12494,10 @@
         "source_url": "https://www.ajselection.com/ajs-portfolio/domaine-joseph-roty/",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:gevrey-chambertin"
+        "appellation": "climat:gevrey-chambertin",
+        "vineyards": [
+          "lieudit:ld-21295-champs-chenys"
+        ]
       },
       {
         "id": "domaine-joseph-roty-marsannay-boivin-rouge",
@@ -12529,7 +12761,10 @@
         "source_url": "https://closcachet.com.au/collections/domaine-hudelot-noellat/products/domaine-hudelot-noellat-nuits-st-georges-au-bas-de-combe",
         "source_type": "secondary",
         "note": "수입사 판매 목록 기준. 빈티지별 구성은 다를 수 있음.",
-        "appellation": "climat:nuits-saint-georges"
+        "appellation": "climat:nuits-saint-georges",
+        "vineyards": [
+          "lieudit:ld-21464-au-bas-de-combe"
+        ]
       },
       {
         "id": "domaine-hudelot-noellat-nuits-saint-georges-premier-les-murgers-rouge",
@@ -12617,7 +12852,10 @@
         "source_url": "https://terroirvinho.com/producer-louis-boillot",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:volnay"
+        "appellation": "climat:volnay",
+        "vineyards": [
+          "lieudit:ld-21712-les-grands-poisots"
+        ]
       },
       {
         "id": "domaine-louis-boillot-volnay-premier-cru-les-angles-rouge",
@@ -12634,7 +12872,8 @@
         "colour": "rouge",
         "source_url": "https://terroirvinho.com/producer-louis-boillot",
         "source_type": "secondary",
-        "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증. 지도 미연결 사유: 보졸레 AOC 경계가 현재 지도 데이터에 없음."
+        "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증. 지도 미연결 사유: 보졸레 AOC 경계가 현재 지도 데이터에 없음.",
+        "appellation": "lieudit:ld-71378-moulin-a-vent"
       }
     ]
   },
@@ -12738,7 +12977,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_arnoux-lachaux.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:nuits-saint-georges"
+        "appellation": "climat:nuits-saint-georges",
+        "vineyards": [
+          "lieudit:ld-21464-les-poisets"
+        ]
       },
       {
         "id": "domaine-arnoux-lachaux-chambolle-musigny-rouge",
@@ -12765,7 +13007,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_arnoux-lachaux.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:vosne-romanee"
+        "appellation": "climat:vosne-romanee",
+        "vineyards": [
+          "lieudit:ld-21714-hautes-maizieres"
+        ]
       },
       {
         "id": "domaine-arnoux-lachaux-nuits-saint-georges-premier-clos-des-corvees-pagets-rouge",
@@ -12943,7 +13188,10 @@
         "source_url": "https://www.beckywasserman.com/domaines/sylvain-cathiard-et-fils/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:chambolle-musigny"
+        "appellation": "climat:chambolle-musigny",
+        "vineyards": [
+          "lieudit:ld-21133-le-clos-de-l-orme"
+        ]
       },
       {
         "id": "domaine-sylvain-cathiard-nuits-saint-georges-premier-cru-aux-thorey-rouge",
@@ -13083,7 +13331,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_bernard-bonin.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-tillets"
+        ]
       },
       {
         "id": "domaine-bernard-bonin-meursault-limozin-blanc",
@@ -13092,7 +13343,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_bernard-bonin.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-le-limozin"
+        ]
       },
       {
         "id": "domaine-bernard-bonin-meursault-clos-du-cromin-blanc",
@@ -13155,7 +13409,10 @@
         "source_url": "https://www.mwines.com/product/bebo-mcm/",
         "source_type": "secondary",
         "note": "수입사 카탈로그 기준. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:meursault-premier-cru"
+        "appellation": "climat:meursault-premier-cru",
+        "vineyards": [
+          "climat:meursault-premier-cru-charmes"
+        ]
       },
       {
         "id": "domaine-bernard-bonin-meursault-la-rencontre-blanc",
@@ -13173,7 +13430,10 @@
         "source_url": "https://www.mwines.com/product/bebo-ml/",
         "source_type": "secondary",
         "note": "수입사 카탈로그 기준. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-le-limozin"
+        ]
       },
       {
         "id": "domaine-bernard-bonin-meursault-les-narvaux-dessous-blanc",
@@ -13182,7 +13442,10 @@
         "source_url": "https://www.mwines.com/product/bebo-narv/",
         "source_type": "secondary",
         "note": "수입사 카탈로그 기준. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-narvaux-dessous"
+        ]
       },
       {
         "id": "domaine-bernard-bonin-puligny-montrachet-premier-la-romance-blanc",
@@ -13288,7 +13551,10 @@
         "source_url": "https://closcachet.com.au/collections/domaine-henri-boillot/products/henri-boillot-meursault-1er-cru-les-genevrieres",
         "source_type": "secondary",
         "note": "수입사 판매 목록 기준. 빈티지별 구성은 다를 수 있음.",
-        "appellation": "climat:meursault-premier-cru"
+        "appellation": "climat:meursault-premier-cru",
+        "vineyards": [
+          "climat:meursault-premier-cru-genevrieres"
+        ]
       },
       {
         "id": "domaine-henri-boillot-puligny-montrachet-premier-les-perrieres-blanc",
@@ -13385,7 +13651,10 @@
         "source_url": "https://www.cavesa.ch/en/catalogue/manufacturer/2275-henri-germain",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-chevalieres"
+        ]
       },
       {
         "id": "domaine-henri-germain-meursault-premier-cru-poruzots-blanc",
@@ -13465,7 +13734,10 @@
         "source_url": "https://closcachet.com.au/collections/jean-marc-roulot/products/domaine-roulot-meursault-les-luchets",
         "source_type": "secondary",
         "note": "수입사 판매 목록 기준. 빈티지별 구성은 다를 수 있음.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-luchets"
+        ]
       },
       {
         "id": "domaine-roulot-meursault-meix-chavaux-blanc",
@@ -13474,7 +13746,10 @@
         "source_url": "https://closcachet.com.au/collections/jean-marc-roulot/products/domaine-roulot-meursault-meix-chavaux",
         "source_type": "secondary",
         "note": "수입사 판매 목록 기준. 빈티지별 구성은 다를 수 있음.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-meix-chavaux"
+        ]
       },
       {
         "id": "domaine-roulot-meursault-blanc-blanc",
@@ -13616,7 +13891,10 @@
         "source_url": "https://www.vincentgirardin.com/en_US/wine/corton-perrieres-rouge",
         "source_type": "official",
         "note": "생산자 공식 뀌베 목록. AOC 연결은 소유 필지 경계를 의미하지 않습니다.",
-        "appellation": "climat:corton"
+        "appellation": "climat:corton",
+        "vineyards": [
+          "climat:corton-les-perrieres"
+        ]
       },
       {
         "id": "domaine-vincent-girardin-gevrey-chambertin-vieilles-vignes-rouge",
@@ -13697,7 +13975,10 @@
         "source_url": "https://www.vincentgirardin.com/en_US/wine/pommard-les-noizons-rouge",
         "source_type": "official",
         "note": "생산자 공식 뀌베 목록. AOC 연결은 소유 필지 경계를 의미하지 않습니다.",
-        "appellation": "climat:pommard"
+        "appellation": "climat:pommard",
+        "vineyards": [
+          "lieudit:ld-21492-les-noizons"
+        ]
       },
       {
         "id": "domaine-vincent-girardin-pommard-vieilles-vignes-rouge",
@@ -13880,7 +14161,10 @@
         "source_url": "https://www.vincentgirardin.com/en_US/wine/chassagne-le-cailleret-blanc",
         "source_type": "official",
         "note": "생산자 공식 뀌베 목록. AOC 연결은 소유 필지 경계를 의미하지 않습니다.",
-        "appellation": "climat:chassagne-montrachet-premier-cru"
+        "appellation": "climat:chassagne-montrachet-premier-cru",
+        "vineyards": [
+          "climat:chassagne-montrachet-premier-cru-cailleret"
+        ]
       },
       {
         "id": "domaine-vincent-girardin-chassagne-montrachet-premier-cru-morgeot-blanc",
@@ -13952,7 +14236,10 @@
         "source_url": "https://www.vincentgirardin.com/en_US/wine/meursault-les-casses-tetes-blanc",
         "source_type": "official",
         "note": "생산자 공식 뀌베 목록. AOC 연결은 소유 필지 경계를 의미하지 않습니다.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-casse-tetes"
+        ]
       },
       {
         "id": "domaine-vincent-girardin-meursault-les-charrons-blanc",
@@ -13997,7 +14284,10 @@
         "source_url": "https://www.vincentgirardin.com/en_US/wine/meursault-les-tillets-blanc",
         "source_type": "official",
         "note": "생산자 공식 뀌베 목록. AOC 연결은 소유 필지 경계를 의미하지 않습니다.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-tillets"
+        ]
       },
       {
         "id": "domaine-vincent-girardin-meursault-le-limozin-blanc",
@@ -14006,7 +14296,10 @@
         "source_url": "https://www.vincentgirardin.com/en_US/wine/meursault-limozin-blanc",
         "source_type": "official",
         "note": "생산자 공식 뀌베 목록. AOC 연결은 소유 필지 경계를 의미하지 않습니다.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-le-limozin"
+        ]
       },
       {
         "id": "domaine-vincent-girardin-meursault-premier-cru-les-perrieres-blanc",
@@ -14186,7 +14479,10 @@
         "source_url": "https://www.vincentgirardin.com/en_US/wine/st-romain-sous-le-chateau-blanc",
         "source_type": "official",
         "note": "생산자 공식 뀌베 목록. AOC 연결은 소유 필지 경계를 의미하지 않습니다.",
-        "appellation": "climat:saint-romain"
+        "appellation": "climat:saint-romain",
+        "vineyards": [
+          "lieudit:ld-21569-sous-le-chateau"
+        ]
       },
       {
         "id": "domaine-vincent-girardin-saint-romain-vieilles-vignes-blanc",
@@ -14292,7 +14588,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_michel-lafarge.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:beaune-premier-cru"
+        "appellation": "climat:beaune-premier-cru",
+        "vineyards": [
+          "climat:beaune-premier-cru-les-greves"
+        ]
       },
       {
         "id": "domaine-michel-lafarge-pommard-premier-les-pezerolles-rouge",
@@ -14441,7 +14740,10 @@
         "source_url": "https://www.beckywasserman.com/domaines/benjamin-leroux/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:monthelie"
+        "appellation": "climat:monthelie",
+        "vineyards": [
+          "lieudit:ld-21428-les-duresses"
+        ]
       },
       {
         "id": "benjamin-leroux-auxey-duresses-blanc",
@@ -14459,7 +14761,10 @@
         "source_url": "https://www.beckywasserman.com/domaines/benjamin-leroux/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:saint-romain"
+        "appellation": "climat:saint-romain",
+        "vineyards": [
+          "lieudit:ld-21569-sous-le-chateau"
+        ]
       },
       {
         "id": "benjamin-leroux-meursault-blanc",
@@ -14540,7 +14845,10 @@
         "source_url": "https://www.beckywasserman.com/domaines/benjamin-leroux/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "climat:meursault-premier-cru-blagny"
+        ]
       },
       {
         "id": "benjamin-leroux-chassagne-montrachet-premier-cru-les-baudines-blanc",
@@ -14917,7 +15225,10 @@
         "source_url": "https://www.vistavin.fr/fr/bourgogne/8822-louis-jadot-chambolle-musigny-1er-cru-les-feusselottes-2014.html",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:chambolle-musigny-premier-cru"
+        "appellation": "climat:chambolle-musigny-premier-cru",
+        "vineyards": [
+          "climat:chambolle-musigny-premier-cru-les-feusselottes"
+        ]
       },
       {
         "id": "louis-jadot-chambolle-musigny-premier-cru-les-noirots-rouge",
@@ -15138,7 +15449,10 @@
         "source_url": "https://www.chassagne-montrachet.com/en/producteurs/pierre-yves-colin-morey-2/",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:saint-aubin"
+        "appellation": "climat:saint-aubin",
+        "vineyards": [
+          "lieudit:ld-21541-le-banc"
+        ]
       },
       {
         "id": "domaine-pierre-yves-colin-morey-saint-aubin-premier-cru-hommage-a-marguerite-blanc",
@@ -15391,7 +15705,10 @@
         "source_url": "https://domaine-buisson.plugwine.com/",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:volnay-premier-cru"
+        "appellation": "climat:volnay-premier-cru",
+        "vineyards": [
+          "lieudit:ld-21712-chanlin"
+        ]
       },
       {
         "id": "domaine-henri-gilles-buisson-saint-romain-sous-roche-rouge",
@@ -15400,7 +15717,10 @@
         "source_url": "https://domaine-buisson.plugwine.com/",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:saint-romain"
+        "appellation": "climat:saint-romain",
+        "vineyards": [
+          "lieudit:ld-21569-sous-roche"
+        ]
       },
       {
         "id": "domaine-henri-gilles-buisson-saint-romain-la-perriere-blanc",
@@ -15492,7 +15812,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_berthaut-gerbet.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:fixin"
+        "appellation": "climat:fixin",
+        "vineyards": [
+          "lieudit:ld-21265-les-crais"
+        ]
       },
       {
         "id": "domaine-berthaut-gerbet-fixin-en-combe-roy-rouge",
@@ -15501,7 +15824,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_berthaut-gerbet.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:fixin"
+        "appellation": "climat:fixin",
+        "vineyards": [
+          "lieudit:ld-21265-en-combe-roy"
+        ]
       },
       {
         "id": "domaine-berthaut-gerbet-fixin-les-clos-rouge",
@@ -15510,7 +15836,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_berthaut-gerbet.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:fixin"
+        "appellation": "climat:fixin",
+        "vineyards": [
+          "lieudit:ld-21265-les-clos"
+        ]
       },
       {
         "id": "domaine-berthaut-gerbet-fixin-premier-les-arvelets-rouge",
@@ -15519,7 +15848,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_berthaut-gerbet.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:fixin-premier-cru"
+        "appellation": "climat:fixin-premier-cru",
+        "vineyards": [
+          "climat:fixin-premier-cru-arvelets"
+        ]
       },
       {
         "id": "domaine-berthaut-gerbet-gevrey-chambertin-clos-des-chezeaux-rouge",
@@ -15555,7 +15887,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_berthaut-gerbet.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:vosne-romanee-premier-cru"
+        "appellation": "climat:vosne-romanee-premier-cru",
+        "vineyards": [
+          "climat:vosne-romanee-premier-cru-les-petis-monts"
+        ]
       },
       {
         "id": "domaine-berthaut-gerbet-echezeaux-rouge",
@@ -15637,7 +15972,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_sylvain_pataille.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:marsannay"
+        "appellation": "climat:marsannay",
+        "vineyards": [
+          "lieudit:ld-21390-les-grasses-tetes"
+        ]
       },
       {
         "id": "domaine-sylvain-pataille-marsannay-les-longeroies-rouge",
@@ -15655,7 +15993,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_sylvain_pataille.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:marsannay"
+        "appellation": "climat:marsannay",
+        "vineyards": [
+          "lieudit:ld-21166-clos-du-roy"
+        ]
       },
       {
         "id": "domaine-sylvain-pataille-marsannay-l-ancestrale-rouge",
@@ -15789,7 +16130,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_charles_audoin.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:marsannay"
+        "appellation": "climat:marsannay",
+        "vineyards": [
+          "lieudit:ld-21166-clos-du-roy"
+        ]
       },
       {
         "id": "domaine-charles-audoin-marsannay-les-longeroies-rouge",
@@ -15807,7 +16151,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_charles_audoin.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:marsannay"
+        "appellation": "climat:marsannay",
+        "vineyards": [
+          "lieudit:ld-21390-le-clos-de-jeu"
+        ]
       },
       {
         "id": "domaine-charles-audoin-marsannay-au-champ-salomon-rouge",
@@ -15816,7 +16163,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_charles_audoin.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:marsannay"
+        "appellation": "climat:marsannay",
+        "vineyards": [
+          "lieudit:ld-21200-au-champ-salomon"
+        ]
       },
       {
         "id": "domaine-charles-audoin-marsannay-les-favieres-rouge",
@@ -15825,7 +16175,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_charles_audoin.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:marsannay"
+        "appellation": "climat:marsannay",
+        "vineyards": [
+          "lieudit:ld-21390-les-favieres"
+        ]
       },
       {
         "id": "domaine-charles-audoin-marsannay-la-charme-aux-pretres-rouge",
@@ -15843,7 +16196,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_charles_audoin.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:fixin"
+        "appellation": "climat:fixin",
+        "vineyards": [
+          "lieudit:ld-21265-le-rozier"
+        ]
       },
       {
         "id": "domaine-charles-audoin-gevrey-chambertin-rouge",
@@ -15861,7 +16217,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_charles_audoin.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:pommard"
+        "appellation": "climat:pommard",
+        "vineyards": [
+          "lieudit:ld-21492-en-mareau"
+        ]
       },
       {
         "id": "domaine-charles-audoin-bourgogne-aligote-blanc",
@@ -15897,7 +16256,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_charles_audoin.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:marsannay"
+        "appellation": "climat:marsannay",
+        "vineyards": [
+          "lieudit:ld-21166-clos-du-roy"
+        ]
       },
       {
         "id": "domaine-charles-audoin-marsannay-la-charme-aux-pretres-blanc",
@@ -16043,7 +16405,10 @@
         "source_url": "https://www.domainefelettig.com/english",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:chambolle-musigny-premier-cru"
+        "appellation": "climat:chambolle-musigny-premier-cru",
+        "vineyards": [
+          "climat:chambolle-musigny-premier-cru-les-feusselottes"
+        ]
       },
       {
         "id": "domaine-felettig-chambolle-musigny-premier-cru-les-plantes-rouge",
@@ -16106,7 +16471,10 @@
         "source_url": "https://www.domainefelettig.com/english",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:gevrey-chambertin"
+        "appellation": "climat:gevrey-chambertin",
+        "vineyards": [
+          "lieudit:ld-21295-la-justice"
+        ]
       },
       {
         "id": "domaine-felettig-nuits-saint-georges-rouge",
@@ -16292,7 +16660,10 @@
         "source_url": "https://lambierwines.com/en/portfolio/167-domaine-fourrier.html",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:gevrey-chambertin"
+        "appellation": "climat:gevrey-chambertin",
+        "vineyards": [
+          "lieudit:ld-21295-aux-echezeaux"
+        ]
       },
       {
         "id": "domaine-fourrier-gevrey-chambertin-vieilles-vignes-rouge",
@@ -16355,7 +16726,10 @@
         "source_url": "https://lambierwines.com/en/portfolio/167-domaine-fourrier.html",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:morey-saint-denis"
+        "appellation": "climat:morey-saint-denis",
+        "vineyards": [
+          "lieudit:ld-21442-clos-solon"
+        ]
       },
       {
         "id": "domaine-fourrier-morey-saint-denis-premier-cru-clos-sorbes-rouge",
@@ -16569,7 +16943,10 @@
         "source_url": "https://hubert-lignier.com/en/wines/morey-saint-denis-tres-girard",
         "source_type": "official",
         "note": "생산자 공식 뀌베 목록. AOC 연결은 소유 필지 경계를 의미하지 않습니다.",
-        "appellation": "climat:morey-saint-denis"
+        "appellation": "climat:morey-saint-denis",
+        "vineyards": [
+          "lieudit:ld-21442-tres-girard"
+        ]
       },
       {
         "id": "domaine-hubert-lignier-morey-saint-denis-rouge",
@@ -16587,7 +16964,10 @@
         "source_url": "https://hubert-lignier.com/en/wines/nuit-saint-georges-les-poisets",
         "source_type": "official",
         "note": "생산자 공식 뀌베 목록. AOC 연결은 소유 필지 경계를 의미하지 않습니다.",
-        "appellation": "climat:nuits-saint-georges"
+        "appellation": "climat:nuits-saint-georges",
+        "vineyards": [
+          "lieudit:ld-21464-les-poisets"
+        ]
       },
       {
         "id": "domaine-hubert-lignier-gevrey-chambertin-les-seuvrees-rouge",
@@ -16596,7 +16976,10 @@
         "source_url": "https://hubert-lignier.com/en/wines/gevrey-chambertin-les-seuvrees",
         "source_type": "official",
         "note": "생산자 공식 뀌베 목록. AOC 연결은 소유 필지 경계를 의미하지 않습니다.",
-        "appellation": "climat:gevrey-chambertin"
+        "appellation": "climat:gevrey-chambertin",
+        "vineyards": [
+          "lieudit:ld-21295-les-seuvrees"
+        ]
       },
       {
         "id": "domaine-hubert-lignier-gevrey-chambertin-regnard-rouge",
@@ -16614,7 +16997,10 @@
         "source_url": "https://hubert-lignier.com/en/wines/chambolle-musigny-les-bussieres",
         "source_type": "official",
         "note": "생산자 공식 뀌베 목록. AOC 연결은 소유 필지 경계를 의미하지 않습니다.",
-        "appellation": "climat:chambolle-musigny"
+        "appellation": "climat:chambolle-musigny",
+        "vineyards": [
+          "lieudit:ld-21133-les-bussieres"
+        ]
       },
       {
         "id": "domaine-hubert-lignier-chambolle-musigny-vieilles-vignes-rouge",
@@ -16659,7 +17045,10 @@
         "source_url": "https://hubert-lignier.com/en/wines/pommard-en-brescul",
         "source_type": "official",
         "note": "생산자 공식 뀌베 목록. AOC 연결은 소유 필지 경계를 의미하지 않습니다.",
-        "appellation": "climat:pommard"
+        "appellation": "climat:pommard",
+        "vineyards": [
+          "lieudit:ld-21492-en-brescul"
+        ]
       },
       {
         "id": "domaine-hubert-lignier-monthelie-rouge",
@@ -16686,7 +17075,10 @@
         "source_url": "https://hubert-lignier.com/en/wines/fixin-champs-de-vosger",
         "source_type": "official",
         "note": "생산자 공식 뀌베 목록. AOC 연결은 소유 필지 경계를 의미하지 않습니다.",
-        "appellation": "climat:fixin"
+        "appellation": "climat:fixin",
+        "vineyards": [
+          "lieudit:ld-21265-champs-de-vosger"
+        ]
       },
       {
         "id": "domaine-hubert-lignier-bourgogne-pinot-noir-symbiose-rouge",
@@ -16747,7 +17139,10 @@
         "source_url": "https://www.jobard-morey.com/en-fr/our-red-wines.php",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-en-la-barre"
+        ]
       },
       {
         "id": "domaine-jobard-morey-coteaux-bourguignons-rouge",
@@ -16810,7 +17205,10 @@
         "source_url": "https://www.jobard-morey.com/en-fr/our-white-wines.php",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-tillets"
+        ]
       },
       {
         "id": "domaine-jobard-morey-meursault-les-narvaux-blanc",
@@ -16889,7 +17287,10 @@
         "source_url": "https://www.lacaveduchateau.com/domaines/domaine-anne-boisson-0.html",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-sous-la-velle"
+        ]
       }
     ]
   },
@@ -16950,7 +17351,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_ballot-millot.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:pommard-premier-cru"
+        "appellation": "climat:pommard-premier-cru",
+        "vineyards": [
+          "climat:pommard-premier-cru-les-charmots"
+        ]
       },
       {
         "id": "domaine-ballot-millot-pommard-premier-pezerolles-rouge",
@@ -16959,7 +17363,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_ballot-millot.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:pommard-premier-cru"
+        "appellation": "climat:pommard-premier-cru",
+        "vineyards": [
+          "climat:pommard-premier-cru-les-pezerolles"
+        ]
       },
       {
         "id": "domaine-ballot-millot-volnay-premier-taillepieds-rouge",
@@ -17022,7 +17429,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_ballot-millot.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-criots"
+        ]
       },
       {
         "id": "domaine-ballot-millot-chassagne-montrachet-premier-morgeot-blanc",
@@ -17040,7 +17450,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_ballot-millot.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:meursault-premier-cru"
+        "appellation": "climat:meursault-premier-cru",
+        "vineyards": [
+          "climat:meursault-premier-cru-les-boucheres"
+        ]
       },
       {
         "id": "domaine-ballot-millot-meursault-premier-genevrieres-blanc",
@@ -17165,7 +17578,10 @@
         "source_url": "https://www.mwines.com/product/buis-croi/",
         "source_type": "secondary",
         "note": "수입사 카탈로그 기준. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:corton"
+        "appellation": "climat:corton",
+        "vineyards": [
+          "climat:corton-le-clos-du-roi"
+        ]
       },
       {
         "id": "domaine-buisson-charles-meursault-premier-bouches-cheres-blanc",
@@ -17264,7 +17680,10 @@
         "source_url": "https://www.mwines.com/product/buis-maru/",
         "source_type": "secondary",
         "note": "수입사 카탈로그 기준. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:pommard"
+        "appellation": "climat:pommard",
+        "vineyards": [
+          "lieudit:ld-21492-en-mareau"
+        ]
       },
       {
         "id": "domaine-buisson-charles-pouilly-fuisse-premier-la-marechaude-blanc",
@@ -17346,7 +17765,10 @@
         "source_url": "https://www.boucherville.ch/en/producers/camille-guillaume-boillot",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:puligny-montrachet"
+        "appellation": "climat:puligny-montrachet",
+        "vineyards": [
+          "lieudit:ld-21512-les-enseigneres"
+        ]
       },
       {
         "id": "domaine-camille-guillaume-boillot-pommard-premier-cru-rouge",
@@ -17416,7 +17838,10 @@
         "source_url": "https://www.bourgognesecret.com/fr_FR/domaines/pierre-boisson",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-perchots"
+        ]
       },
       {
         "id": "domaine-pierre-boisson-auxey-duresses-les-cloux-blanc",
@@ -17425,7 +17850,10 @@
         "source_url": "https://www.bourgognesecret.com/fr_FR/domaines/pierre-boisson",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:auxey-duresses"
+        "appellation": "climat:auxey-duresses",
+        "vineyards": [
+          "lieudit:ld-21037-les-cloux"
+        ]
       },
       {
         "id": "domaine-pierre-boisson-rully-les-cailloux-blanc",
@@ -17434,7 +17862,10 @@
         "source_url": "https://www.bourgognesecret.com/fr_FR/domaines/pierre-boisson",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:rully"
+        "appellation": "climat:rully",
+        "vineyards": [
+          "lieudit:ld-71378-les-cailloux"
+        ]
       },
       {
         "id": "domaine-pierre-boisson-bourgogne-blanc",
@@ -17531,7 +17962,10 @@
         "source_url": "https://www.skurnik.com/sku/chassagne-montrachet-clos-reland-pierre-girardin-2/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:chassagne-montrachet"
+        "appellation": "climat:chassagne-montrachet",
+        "vineyards": [
+          "lieudit:ld-21150-les-clos-reland"
+        ]
       },
       {
         "id": "domaine-pierre-girardin-chassagne-montrachet-les-chenes-blanc",
@@ -17540,7 +17974,10 @@
         "source_url": "https://www.skurnik.com/sku/chassagne-montrachet-les-chenes-pierre-girardin-2/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:chassagne-montrachet"
+        "appellation": "climat:chassagne-montrachet",
+        "vineyards": [
+          "lieudit:ld-21150-les-chenes"
+        ]
       },
       {
         "id": "domaine-pierre-girardin-chassagne-montrachet-premier-clos-de-la-maltroie-blanc",
@@ -17648,7 +18085,10 @@
         "source_url": "https://www.skurnik.com/sku/meursault-le-limozin-pierre-girardin-2-2-2/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-le-limozin"
+        ]
       },
       {
         "id": "domaine-pierre-girardin-meursault-les-grands-charrons-blanc",
@@ -17657,7 +18097,10 @@
         "source_url": "https://www.skurnik.com/sku/meursault-les-grands-charrons-pierre-girardin-2-2-2-2/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-grands-charrons"
+        ]
       },
       {
         "id": "domaine-pierre-girardin-meursault-les-narvaux-blanc",
@@ -17684,7 +18127,10 @@
         "source_url": "https://www.skurnik.com/sku/meursault-tillets-pierre-girardin-2-2-2/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-tillets"
+        ]
       },
       {
         "id": "domaine-pierre-girardin-meursault-premier-charmes-blanc",
@@ -17756,7 +18202,10 @@
         "source_url": "https://www.skurnik.com/sku/puligny-montrachet-le-trezin-pierre-girardin/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:puligny-montrachet"
+        "appellation": "climat:puligny-montrachet",
+        "vineyards": [
+          "lieudit:ld-21512-le-trezin"
+        ]
       },
       {
         "id": "domaine-pierre-girardin-puligny-montrachet-les-enseigneres-blanc",
@@ -17765,7 +18214,10 @@
         "source_url": "https://www.skurnik.com/sku/puligny-montrachet-les-enseigneres-pierre-girardin-4/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:puligny-montrachet"
+        "appellation": "climat:puligny-montrachet",
+        "vineyards": [
+          "lieudit:ld-21512-les-enseigneres"
+        ]
       },
       {
         "id": "domaine-pierre-girardin-puligny-montrachet-les-folatieres-blanc",
@@ -17858,7 +18310,10 @@
         "source_url": "https://www.skurnik.com/sku/vosne-romanee-les-damaudes-pierre-girardin-3/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:vosne-romanee"
+        "appellation": "climat:vosne-romanee",
+        "vineyards": [
+          "lieudit:ld-21714-les-damaudes"
+        ]
       },
       {
         "id": "domaine-pierre-girardin-vosne-romanee-premier-les-beaumonts-rouge",
@@ -17928,7 +18383,10 @@
         "source_url": "https://www.beckywasserman.com/domaines/pierre-morey-et-morey-blanc/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-terres-blanches"
+        ]
       },
       {
         "id": "domaine-pierre-morey-meursault-les-tessons-blanc",
@@ -18334,7 +18792,10 @@
         "source_url": "https://www.chassagne-montrachet.com/en/producteurs/vincent-dancer-2/",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-corbins"
+        ]
       },
       {
         "id": "domaine-vincent-dancer-meursault-les-grands-charrons-blanc",
@@ -18343,7 +18804,10 @@
         "source_url": "https://www.chassagne-montrachet.com/en/producteurs/vincent-dancer-2/",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-grands-charrons"
+        ]
       },
       {
         "id": "domaine-vincent-dancer-bourgogne-cote-dor-blanc",
@@ -18379,7 +18843,10 @@
         "source_url": "https://www.chassagne-montrachet.com/en/producteurs/vincent-dancer-2/",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:pommard"
+        "appellation": "climat:pommard",
+        "vineyards": [
+          "lieudit:ld-21492-les-perrieres"
+        ]
       },
       {
         "id": "domaine-vincent-dancer-beaune-premier-cru-montrevenots-rouge",
@@ -18484,7 +18951,10 @@
         "source_url": "https://domaine-thomas-collardot.com/en/the-wines/",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:puligny-montrachet"
+        "appellation": "climat:puligny-montrachet",
+        "vineyards": [
+          "lieudit:ld-21512-les-houlieres"
+        ]
       },
       {
         "id": "domaine-thomas-collardot-puligny-montrachet-au-paupillot-blanc",
@@ -18493,7 +18963,10 @@
         "source_url": "https://domaine-thomas-collardot.com/en/the-wines/",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:puligny-montrachet"
+        "appellation": "climat:puligny-montrachet",
+        "vineyards": [
+          "lieudit:ld-21512-au-paupillot"
+        ]
       },
       {
         "id": "domaine-thomas-collardot-puligny-montrachet-derriere-la-velle-blanc",
@@ -18502,7 +18975,10 @@
         "source_url": "https://domaine-thomas-collardot.com/en/the-wines/",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:puligny-montrachet"
+        "appellation": "climat:puligny-montrachet",
+        "vineyards": [
+          "lieudit:ld-21512-derriere-la-velle"
+        ]
       },
       {
         "id": "domaine-thomas-collardot-puligny-montrachet-la-rue-aux-vaches-blanc",
@@ -18511,7 +18987,10 @@
         "source_url": "https://domaine-thomas-collardot.com/en/the-wines/",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:puligny-montrachet"
+        "appellation": "climat:puligny-montrachet",
+        "vineyards": [
+          "lieudit:ld-21512-la-rue-aux-vaches"
+        ]
       },
       {
         "id": "domaine-thomas-collardot-puligny-montrachet-les-nosroyes-blanc",
@@ -18520,7 +18999,10 @@
         "source_url": "https://domaine-thomas-collardot.com/en/the-wines/",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:puligny-montrachet"
+        "appellation": "climat:puligny-montrachet",
+        "vineyards": [
+          "lieudit:ld-21512-les-nosroyes"
+        ]
       },
       {
         "id": "domaine-thomas-collardot-puligny-montrachet-les-enseigneres-blanc",
@@ -18529,7 +19011,10 @@
         "source_url": "https://domaine-thomas-collardot.com/en/the-wines/",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:puligny-montrachet"
+        "appellation": "climat:puligny-montrachet",
+        "vineyards": [
+          "lieudit:ld-21512-les-enseigneres"
+        ]
       },
       {
         "id": "domaine-thomas-collardot-puligny-montrachet-les-climats-blanc",
@@ -18821,7 +19306,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/bouchard_pere_et_fils.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:mercurey"
+        "appellation": "climat:mercurey",
+        "vineyards": [
+          "climat:mercurey-premier-cru-le-clos-l-eveque"
+        ]
       },
       {
         "id": "bouchard-pere-fils-aloxe-corton-rouge",
@@ -18956,7 +19444,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/bouchard_pere_et_fils.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:beaune-premier-cru"
+        "appellation": "climat:beaune-premier-cru",
+        "vineyards": [
+          "climat:beaune-premier-cru-les-marconnets"
+        ]
       },
       {
         "id": "bouchard-pere-fils-beaune-premier-teurons-rouge",
@@ -18965,7 +19456,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/bouchard_pere_et_fils.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:beaune-premier-cru"
+        "appellation": "climat:beaune-premier-cru",
+        "vineyards": [
+          "climat:beaune-premier-cru-les-teurons"
+        ]
       },
       {
         "id": "bouchard-pere-fils-beaune-premier-clos-de-la-mousse-rouge",
@@ -18983,7 +19477,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/bouchard_pere_et_fils.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:beaune-premier-cru"
+        "appellation": "climat:beaune-premier-cru",
+        "vineyards": [
+          "climat:beaune-premier-cru-les-greves"
+        ]
       },
       {
         "id": "bouchard-pere-fils-gevrey-chambertin-premier-combe-au-moine-rouge",
@@ -19073,7 +19570,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/bouchard_pere_et_fils.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:pommard-premier-cru"
+        "appellation": "climat:pommard-premier-cru",
+        "vineyards": [
+          "climat:pommard-premier-cru-les-pezerolles"
+        ]
       },
       {
         "id": "bouchard-pere-fils-pommard-premier-rugiens-rouge",
@@ -19145,7 +19645,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/bouchard_pere_et_fils.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:volnay-premier-cru"
+        "appellation": "climat:volnay-premier-cru",
+        "vineyards": [
+          "climat:volnay-premier-cru-les-caillerets"
+        ]
       },
       {
         "id": "bouchard-pere-fils-vosne-romanee-les-suchots-premier-rouge",
@@ -19154,7 +19657,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/bouchard_pere_et_fils.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:vosne-romanee"
+        "appellation": "climat:vosne-romanee",
+        "vineyards": [
+          "climat:vosne-romanee-premier-cru-les-suchots"
+        ]
       },
       {
         "id": "bouchard-pere-fils-bonnes-mares-rouge",
@@ -19419,7 +19925,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/bouchard_pere_et_fils.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:meursault-premier-cru"
+        "appellation": "climat:meursault-premier-cru",
+        "vineyards": [
+          "climat:meursault-premier-cru-les-boucheres"
+        ]
       },
       {
         "id": "bouchard-pere-fils-meursault-premier-les-gouttes-d-or-blanc",
@@ -19821,7 +20330,10 @@
         "source_url": "https://www.domaine-alain-gras.com/en/grands-vins-de-bourgogne-english/",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:auxey-duresses"
+        "appellation": "climat:auxey-duresses",
+        "vineyards": [
+          "lieudit:ld-21037-les-crais"
+        ]
       },
       {
         "id": "domaine-alain-gras-meursault-les-tillets-blanc",
@@ -19830,7 +20342,10 @@
         "source_url": "https://www.domaine-alain-gras.com/en/grands-vins-de-bourgogne-english/",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-tillets"
+        ]
       },
       {
         "id": "domaine-alain-gras-meursault-les-criots-blanc",
@@ -19839,7 +20354,10 @@
         "source_url": "https://www.domaine-alain-gras.com/en/grands-vins-de-bourgogne-english/",
         "source_type": "official",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-criots"
+        ]
       }
     ]
   },
@@ -19936,7 +20454,10 @@
         "source_url": "https://www.skurnik.com/sku/puligny-montrachet-le-trezin-joseph-colin-3/",
         "source_type": "secondary",
         "note": "수입사·판매사에 기록된 와인 목록. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:puligny-montrachet"
+        "appellation": "climat:puligny-montrachet",
+        "vineyards": [
+          "lieudit:ld-21512-le-trezin"
+        ]
       },
       {
         "id": "domaine-joseph-colin-puligny-montrachet-premier-la-garenne-blanc",
@@ -20088,7 +20609,10 @@
         "source_url": "https://www.maisondesvinsfins.be/fr/cataloguegrille/?domaine=domaine-lafouge",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:auxey-duresses"
+        "appellation": "climat:auxey-duresses",
+        "vineyards": [
+          "lieudit:ld-21037-les-boutonniers"
+        ]
       }
     ],
     "search_aliases": [
@@ -20154,7 +20678,10 @@
         "source_url": "https://bienvenue-a-savigny.fr/participant/domaine-pierre-guillemot/",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:savigny-les-beaune"
+        "appellation": "climat:savigny-les-beaune",
+        "vineyards": [
+          "lieudit:ld-21590-grands-picotins"
+        ]
       },
       {
         "id": "domaine-pierre-guillemot-savigny-les-beaune-premier-cru-les-narbantons-rouge",
@@ -20309,7 +20836,10 @@
         "source_url": "https://tresorsdesvignes.com/Catalogue_au_21_04_2026.pdf",
         "source_type": "secondary",
         "note": "출처의 뀌베 목록에서 확인. 전체 카탈로그 및 현재 판매 여부는 미검증.",
-        "appellation": "climat:savigny-les-beaune-premier-cru"
+        "appellation": "climat:savigny-les-beaune-premier-cru",
+        "vineyards": [
+          "lieudit:ld-21590-aux-fournaux"
+        ]
       }
     ],
     "search_aliases": [
@@ -20356,7 +20886,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_yvon_clerget.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:volnay"
+        "appellation": "climat:volnay",
+        "vineyards": [
+          "lieudit:ld-21712-les-petits-poisots"
+        ]
       },
       {
         "id": "domaine-yvon-clerget-pommard-chanlins-rouge",
@@ -20392,7 +20925,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_yvon_clerget.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:volnay-premier-cru"
+        "appellation": "climat:volnay-premier-cru",
+        "vineyards": [
+          "climat:volnay-premier-cru-santenots"
+        ]
       },
       {
         "id": "domaine-yvon-clerget-volnay-premier-carelle-sous-la-chapelle-rouge",
@@ -20410,7 +20946,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_yvon_clerget.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:volnay-premier-cru"
+        "appellation": "climat:volnay-premier-cru",
+        "vineyards": [
+          "climat:volnay-premier-cru-les-mitans"
+        ]
       },
       {
         "id": "domaine-yvon-clerget-volnay-premier-en-champans-rouge",
@@ -20419,7 +20958,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_yvon_clerget.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:volnay-premier-cru"
+        "appellation": "climat:volnay-premier-cru",
+        "vineyards": [
+          "lieudit:ld-21712-en-champans"
+        ]
       },
       {
         "id": "domaine-yvon-clerget-volnay-premier-clos-du-verseuil-monopole-rouge",
@@ -20482,7 +21024,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_yvon_clerget.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:meursault"
+        "appellation": "climat:meursault",
+        "vineyards": [
+          "lieudit:ld-21412-les-chevalieres"
+        ]
       }
     ],
     "search_aliases": [
@@ -20520,7 +21065,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_cottenceau.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:givry"
+        "appellation": "climat:givry",
+        "vineyards": [
+          "lieudit:ld-71221-champ-pourot"
+        ]
       },
       {
         "id": "domaine-maxime-cottenceau-mercurey-la-chagnee-rouge",
@@ -20529,7 +21077,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_cottenceau.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:mercurey"
+        "appellation": "climat:mercurey",
+        "vineyards": [
+          "lieudit:ld-71459-la-chagnee"
+        ]
       },
       {
         "id": "domaine-maxime-cottenceau-bourgogne-aligote-le-bas-des-chailloux-blanc",
@@ -20556,7 +21107,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_cottenceau.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:givry"
+        "appellation": "climat:givry",
+        "vineyards": [
+          "lieudit:ld-71221-champ-pourot"
+        ]
       },
       {
         "id": "domaine-maxime-cottenceau-montagny-les-preaux-blanc",
@@ -20565,7 +21119,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_cottenceau.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:montagny"
+        "appellation": "climat:montagny",
+        "vineyards": [
+          "lieudit:ld-71485-les-preaux"
+        ]
       },
       {
         "id": "domaine-maxime-cottenceau-montagny-les-dazes-blanc",
@@ -20574,7 +21131,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_cottenceau.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:montagny"
+        "appellation": "climat:montagny",
+        "vineyards": [
+          "lieudit:ld-71485-les-dazes"
+        ]
       },
       {
         "id": "domaine-maxime-cottenceau-montagny-premier-les-vignes-longues-blanc",
@@ -20601,7 +21161,10 @@
         "source_url": "https://www.bourgogne-info.eu/html/domaine_cottenceau.html",
         "source_type": "secondary",
         "note": "인터뷰에 기록된 생산 와인. 현재 판매 여부와 빈티지별 구성은 미확인.",
-        "appellation": "climat:montagny-premier-cru"
+        "appellation": "climat:montagny-premier-cru",
+        "vineyards": [
+          "lieudit:ld-71302-mont-cuchot"
+        ]
       },
       {
         "id": "domaine-maxime-cottenceau-montagny-premier-vignes-du-soleil-blanc",
@@ -46541,7 +47104,10 @@
         "grapes": [
           "Chardonnay"
         ],
-        "appellation": "climat:chablis-premier-cru"
+        "appellation": "climat:chablis-premier-cru",
+        "vineyards": [
+          "climat:chablis-premier-cru-vaulorent"
+        ]
       },
       {
         "id": "domaine-jean-paul-benoit-droin-chablis-premier-cru-montee-de-tonnerre",
@@ -46689,7 +47255,10 @@
         "colour": "blanc",
         "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
         "source_type": "official",
-        "appellation": "climat:vire-clesse"
+        "appellation": "climat:vire-clesse",
+        "vineyards": [
+          "lieudit:ld-71305-la-verchere"
+        ]
       },
       {
         "id": "bret-brothers-vire-clesse-sous-les-plantes",
@@ -46697,7 +47266,10 @@
         "colour": "blanc",
         "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
         "source_type": "official",
-        "appellation": "climat:vire-clesse"
+        "appellation": "climat:vire-clesse",
+        "vineyards": [
+          "lieudit:ld-71584-sous-les-plantes"
+        ]
       },
       {
         "id": "bret-brothers-pouilly-loche-la-colonge",
@@ -46705,7 +47277,10 @@
         "colour": "blanc",
         "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
         "source_type": "official",
-        "appellation": "climat:pouilly-loche"
+        "appellation": "climat:pouilly-loche",
+        "vineyards": [
+          "lieudit:ld-71270-la-colonge"
+        ]
       },
       {
         "id": "bret-brothers-pouilly-fuisse-terres-de-vergisson",
@@ -46721,7 +47296,10 @@
         "colour": "blanc",
         "source_url": "https://www.bretbrothers.com/vin/bretbrothers.php",
         "source_type": "official",
-        "appellation": "climat:pouilly-fuisse"
+        "appellation": "climat:pouilly-fuisse",
+        "vineyards": [
+          "lieudit:ld-71567-en-carementrant"
+        ]
       }
     ],
     "address": "125 rue aux Bourgeois 71680 Vinzelles",
@@ -46769,7 +47347,10 @@
         "colour": "blanc",
         "source_url": "https://www.bretbrothers.com/en/wine/lasoufrandiere.php",
         "source_type": "official",
-        "appellation": "climat:saint-veran"
+        "appellation": "climat:saint-veran",
+        "vineyards": [
+          "lieudit:ld-71360-la-bonnode"
+        ]
       },
       {
         "id": "domaine-la-soufrandiere-pouilly-vinzelles",
@@ -46785,7 +47366,10 @@
         "colour": "blanc",
         "source_url": "https://www.bretbrothers.com/en/wine/lasoufrandiere.php",
         "source_type": "official",
-        "appellation": "climat:pouilly-fuisse-premier-cru"
+        "appellation": "climat:pouilly-fuisse-premier-cru",
+        "vineyards": [
+          "climat:pouilly-fuisse-premier-cru-au-vignerais"
+        ]
       },
       {
         "id": "domaine-la-soufrandiere-pouilly-fuisse-en-chatenay",
@@ -46793,7 +47377,10 @@
         "colour": "blanc",
         "source_url": "https://www.bretbrothers.com/en/wine/lasoufrandiere.php",
         "source_type": "official",
-        "appellation": "climat:pouilly-fuisse"
+        "appellation": "climat:pouilly-fuisse",
+        "vineyards": [
+          "lieudit:ld-71567-en-chatenay"
+        ]
       },
       {
         "id": "domaine-la-soufrandiere-pouilly-vinzelles-les-longeays",
@@ -46801,7 +47388,10 @@
         "colour": "blanc",
         "source_url": "https://www.bretbrothers.com/en/wine/lasoufrandiere.php",
         "source_type": "official",
-        "appellation": "climat:pouilly-vinzelles"
+        "appellation": "climat:pouilly-vinzelles",
+        "vineyards": [
+          "lieudit:ld-71583-les-longeays"
+        ]
       },
       {
         "id": "domaine-la-soufrandiere-pouilly-vinzelles-les-quarts",
@@ -46809,7 +47399,10 @@
         "colour": "blanc",
         "source_url": "https://www.bretbrothers.com/en/wine/lasoufrandiere.php",
         "source_type": "official",
-        "appellation": "climat:pouilly-vinzelles"
+        "appellation": "climat:pouilly-vinzelles",
+        "vineyards": [
+          "lieudit:ld-71583-les-quarts"
+        ]
       }
     ],
     "address": "125 rue aux Bourgeois 71680 Vinzelles",
@@ -47002,7 +47595,10 @@
         ],
         "appellation": "climat:irancy",
         "source_url": "https://domaine-felix.com/public/vins-rouges.php?bouteille=irancy_la_grande_cote_est",
-        "source_type": "official"
+        "source_type": "official",
+        "vineyards": [
+          "lieudit:ld-89130-la-grande-cote-est"
+        ]
       },
       {
         "id": "domaine-felix-irancy-cuvee-saint-fereol",
@@ -47027,7 +47623,10 @@
         ],
         "appellation": "climat:irancy",
         "source_url": "https://domaine-felix.com/public/vins-rouges.php?bouteille=irancy_palotte",
-        "source_type": "official"
+        "source_type": "official",
+        "vineyards": [
+          "lieudit:ld-89130-palotte"
+        ]
       },
       {
         "id": "domaine-felix-saint-bris",
@@ -47129,7 +47728,10 @@
         ],
         "appellation": "climat:vezelay",
         "source_url": "https://www.lacroixmontjoie.com/en/nos-vins",
-        "source_type": "official"
+        "source_type": "official",
+        "vineyards": [
+          "lieudit:ld-89364-en-merlutte"
+        ]
       }
     ],
     "address": "50 grande rue 89450 Tharoiseau",
@@ -184498,7 +185100,10 @@
         "colour": "blanc",
         "appellation": "climat:montagny-premier-cru-sainte-morille",
         "source_url": "https://www.millebuis.fr/vins/la-gamme/",
-        "source_type": "official"
+        "source_type": "official",
+        "vineyards": [
+          "lieudit:ld-71302-saint-morille"
+        ]
       },
       {
         "id": "millebuis-vignerons-de-buxy-montagny-premier-cru-vigne-du-soleil-blanc",
@@ -184565,7 +185170,10 @@
         "colour": "blanc",
         "appellation": "climat:montagny-premier-cru-sainte-morille",
         "source_url": "https://www.vinsberthenet.com/nos-vins-blancs/",
-        "source_type": "official"
+        "source_type": "official",
+        "vineyards": [
+          "lieudit:ld-71302-saint-morille"
+        ]
       },
       {
         "id": "domaine-berthenet-montagny-premier-cru-les-platieres-blanc",
@@ -184581,7 +185189,10 @@
         "colour": "blanc",
         "appellation": "climat:montagny-premier-cru-montcuchot",
         "source_url": "https://www.vinsberthenet.com/nos-vins-blancs/",
-        "source_type": "official"
+        "source_type": "official",
+        "vineyards": [
+          "lieudit:ld-71302-mont-cuchot"
+        ]
       },
       {
         "id": "domaine-berthenet-montagny-premier-cru-les-perrieres-blanc",
@@ -184613,7 +185224,10 @@
         "colour": "blanc",
         "appellation": "climat:montagny",
         "source_url": "https://www.vinsberthenet.com/nos-vins-blancs/",
-        "source_type": "official"
+        "source_type": "official",
+        "vineyards": [
+          "lieudit:ld-71302-les-macles"
+        ]
       },
       {
         "id": "domaine-berthenet-montagny-tete-de-cuvee-blanc",
@@ -184993,7 +185607,10 @@
         "colour": "rouge",
         "appellation": "climat:mercurey-premier-cru-sazenay",
         "source_url": "https://www.chamirey.com/fr/vins/nos-vins",
-        "source_type": "official"
+        "source_type": "official",
+        "vineyards": [
+          "lieudit:ld-71294-en-sazenay"
+        ]
       },
       {
         "id": "chateau-de-chamirey-mercurey-premier-cru-les-cinq-rouge",

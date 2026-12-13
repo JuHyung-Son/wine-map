@@ -19,9 +19,109 @@
       {
         "title": "生産者と畑は異なるものです",
         "text": "同じアペラシオンでも、生産者やヴィンテージが異なることがあります。ワイナリー住所だけではどの畑を使用／所有しているかは分かりません。WineGISは独立した地図ガイドであり、ワイン販売や価格比較サービスではありません。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は8 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはMontrachetをシャルドネの白ワインとして紹介し、Bâtard-Montrachet、Bienvenues-Bâtard-Montrachet、Chevalier-Montrachet、Criots-Bâtard-Montrachetを同じ系統のグラン・クリュとしています。 つながっているワイン7本はすべて白です。 つながっているワインのうち、品種を記したものはありません。カタログにない品種は書きません。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者7のワイン7本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine Leflaive",
+            "kind": "producer",
+            "id": "domaine-leflaive"
+          },
+          {
+            "name": "Domaine Marc Colin",
+            "kind": "producer",
+            "id": "domaine-marc-colin"
+          },
+          {
+            "name": "Domaine Pierre Girardin",
+            "kind": "producer",
+            "id": "domaine-pierre-girardin"
+          },
+          {
+            "name": "Domaine Vincent Girardin",
+            "kind": "producer",
+            "id": "domaine-vincent-girardin"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Domaine des Comtes Lafon",
+            "kind": "producer",
+            "id": "domaine-des-comtes-lafon"
+          },
+          {
+            "name": "Domaine Leflaive · Montrachet",
+            "kind": "wine",
+            "id": "leflaive-montrachet"
+          },
+          {
+            "name": "Domaine Marc Colin · Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-marc-colin-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Pierre Girardin · Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-pierre-girardin-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Vincent Girardin · Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-vincent-girardin-montrachet-blanc"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Montrachet",
+            "kind": "wine",
+            "id": "romanee-conti-montrachet"
+          },
+          {
+            "name": "Domaine des Comtes Lafon · Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-des-comtes-lafon-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Bienvenues-Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "bienvenues-batard-montrachet"
+          },
+          {
+            "name": "Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "batard-montrachet"
+          },
+          {
+            "name": "Chevalier-Montrachet",
+            "kind": "climat",
+            "id": "chevalier-montrachet"
+          },
+          {
+            "name": "Criots-Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "criots-batard-montrachet"
+          }
+        ]
       }
     ],
-    "limitations": "INAOの公式境界、コミューン境界、個別の畑情報は異なるデータセットです。選択中の要素とその情報源を確認してください。対象範囲は区画、生産者、所有権の全網羅や法的境界測量を示すものではありません。"
+    "limitations": "INAOの公式境界、コミューン境界、個別の畑情報は異なるデータセットです。選択中の要素とその情報源を確認してください。対象範囲は区画、生産者、所有権の全網羅や法的境界測量を示すものではありません。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
   },
   "chambertin": {
     "title": "Chambertin ワイン地図：場所とアペラシオン",
@@ -35,9 +135,129 @@
       {
         "title": "生産者と畑は異なるものです",
         "text": "同じアペラシオンを名乗るワインでも、生産者や年ごとに異なります。ワイナリー住所だけでそのワインの畑や所有を明らかにはできません。WineGISは独立した地図ガイドであり、ワインショップや価格比較のサービスではありません。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は28.28 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン10本はすべて赤です。 つながっているワインのうち、1本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者10のワイン10本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Albert Bichot",
+            "kind": "producer",
+            "id": "albert-bichot"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Buisson-Charles",
+            "kind": "producer",
+            "id": "domaine-buisson-charles"
+          },
+          {
+            "name": "Domaine Denis Mortet",
+            "kind": "producer",
+            "id": "domaine-denis-mortet"
+          },
+          {
+            "name": "Albert Bichot · Clos Frantin - Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "albert-bichot-clos-frantin-chambertin-rouge"
+          },
+          {
+            "name": "Benjamin Leroux · Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-chambertin-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chambertin grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-chambertin-grand-cru"
+          },
+          {
+            "name": "Domaine Buisson-Charles · Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-buisson-charles-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Denis Mortet · Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-denis-mortet-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
       }
     ],
-    "limitations": "INAO基準境界、コミューン境界、個別の畑はそれぞれ異なるデータセットです。選択場所と情報源を確認してください。範囲は区画・生産者・所有権の完全調査や法的境界証明ではありません。"
+    "limitations": "INAO基準境界、コミューン境界、個別の畑はそれぞれ異なるデータセットです。選択場所と情報源を確認してください。範囲は区画・生産者・所有権の完全調査や法的境界証明ではありません。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
   },
   "clos-de-vougeot": {
     "title": "Clos de Vougeot ワイン地図：場所とアペラシオン",
@@ -51,9 +271,83 @@
       {
         "title": "生産者と畑は異なるものです",
         "text": "同一アペラシオンのワインでも生産者やヴィンテージが異なります。ワイナリー住所だけでは使用畑や所有権は特定できません。WineGISは独立した地図ガイドであり、ワイン販売や価格比較サービスではありません。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は51.21 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン17本はすべて赤です。 つながっているワインのうち、1本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者16のワイン17本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Château de la Tour",
+            "kind": "producer",
+            "id": "chateau-de-la-tour"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux",
+            "kind": "producer",
+            "id": "domaine-arnoux-lachaux"
+          },
+          {
+            "name": "Domaine Denis Mortet",
+            "kind": "producer",
+            "id": "domaine-denis-mortet"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Benjamin Leroux · Clos de Vougeot Grand Cru Petit Maupertuis",
+            "kind": "wine",
+            "id": "benjamin-leroux-clos-de-vougeot-petit-maupertuis-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Clos Vougeot grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-clos-vougeot-rouge"
+          },
+          {
+            "name": "Château de la Tour · Clos Vougeot Grand Cru",
+            "kind": "wine",
+            "id": "chateau-de-la-tour-clos-vougeot-rouge"
+          },
+          {
+            "name": "Château de la Tour · Clos Vougeot Grand Cru Vieilles Vignes",
+            "kind": "wine",
+            "id": "chateau-de-la-tour-clos-vougeot-vielles-vignes-rouge"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux · Clos de Vougeot grand cru",
+            "kind": "wine",
+            "id": "domaine-arnoux-lachaux-clos-de-vougeot-rouge"
+          },
+          {
+            "name": "Domaine Denis Mortet · Clos de Vougeot Grand Cru",
+            "kind": "wine",
+            "id": "domaine-denis-mortet-clos-de-vougeot-rouge"
+          }
+        ]
       }
     ],
-    "limitations": "INAO基準境界、コミューン境界、個別畑は別々のデータセットです。選択した情報と情報源を確認してください。範囲は区画、生産者、所有の網羅や法的測量証明ではありません。"
+    "limitations": "INAO基準境界、コミューン境界、個別畑は別々のデータセットです。選択した情報と情報源を確認してください。範囲は区画、生産者、所有の網羅や法的測量証明ではありません。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
   },
   "corton-charlemagne": {
     "title": "Corton-Charlemagne ワイン地図：場所とアペラシオン",
@@ -67,9 +361,99 @@
       {
         "title": "生産者と畑は異なるものです",
         "text": "同じアペラシオンのワインでも生産者やヴィンテージは様々です。ワイナリー住所だけではすべての畑や所有を明示しません。WineGISは独立地図ガイドであり、ワインショップや価格比較サービスではありません。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は72.05 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはCorton-Charlemagneを白のグラン・クリュとして紹介しています。 つながっているワイン23本はすべて白です。 つながっているワインのうち、5本がシャルドネを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者21のワイン23本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine Pierre Girardin",
+            "kind": "producer",
+            "id": "domaine-pierre-girardin"
+          },
+          {
+            "name": "Domaine Vincent Girardin",
+            "kind": "producer",
+            "id": "domaine-vincent-girardin"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Benoît Moreau",
+            "kind": "producer",
+            "id": "domaine-benoit-moreau"
+          },
+          {
+            "name": "Domaine Bonneau du Martray",
+            "kind": "producer",
+            "id": "domaine-bonneau-du-martray"
+          },
+          {
+            "name": "Benjamin Leroux · Corton Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-corton-charlemagne-blanc"
+          },
+          {
+            "name": "Bouchard Père & Fils · Corton-Charlemagne grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-corton-charlemagne-blanc"
+          },
+          {
+            "name": "Domaine Benoît Moreau · Corton Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "domaine-benoit-moreau-corton-charlemagne-blanc"
+          },
+          {
+            "name": "Domaine Bonneau du Martray · Corton-Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "bonneau-du-martray-corton-charlemagne-grand-cru"
+          },
+          {
+            "name": "Domaine Bruno Clair · Corton-Charlemagne grand cru",
+            "kind": "wine",
+            "id": "domaine-bruno-clair-corton-charlemagne-blanc"
+          },
+          {
+            "name": "Domaine Coche-Dury · Corton-Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "domaine-coche-dury-corton-charlemagne-blanc"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Charlemagne",
+            "kind": "climat",
+            "id": "charlemagne"
+          },
+          {
+            "name": "Corton",
+            "kind": "climat",
+            "id": "corton"
+          }
+        ]
       }
     ],
-    "limitations": "INAO基準境界、コミューン境界、個別の畑は別データです。選択対象とその情報源を確認。対象範囲は区画・生産者・所有の完全リストや法的測量ではありません。"
+    "limitations": "INAO基準境界、コミューン境界、個別の畑は別データです。選択対象とその情報源を確認。対象範囲は区画・生産者・所有の完全リストや法的測量ではありません。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
   },
   "meursault": {
     "title": "Meursault ワイン地図：場所とアペラシオン",
@@ -471,5 +855,2864 @@
       }
     ],
     "limitations": "掲載されているワインは完全なカタログではありません。名称、アペラシオン、入手可能性はヴィンテージによって異なる場合があります。各ワインの出典や参考日を詳細パネルでご確認ください。"
+  },
+  "batard-montrachet": {
+    "title": "Bâtard-Montrachetのワイン地図：場所とアペラシオン",
+    "description": "Bâtard-Montrachetのワイン地図。Puligny-Montrachet、INAO参照境界 11.88 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Bâtard-MontrachetはPuligny-Montrachetのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Bâtard-Montrachetはコート・ド・ボーヌのグラン・クリュです。索引はこの項目をPuligny-Montrachetに置きます。項目のコミューンはChassagne-Montrachet、Puligny-Montrachetです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は11.88 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはMontrachetをシャルドネの白ワインとして紹介し、Bâtard-Montrachet、Bienvenues-Bâtard-Montrachet、Chevalier-Montrachet、Criots-Bâtard-Montrachetを同じ系統のグラン・クリュとしています。 つながっているワイン12本はすべて白です。 つながっているワインのうち、品種を記したものはありません。カタログにない品種は書きません。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者12のワイン12本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Bachelet-Monnot",
+            "kind": "producer",
+            "id": "domaine-bachelet-monnot"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Henri Boillot",
+            "kind": "producer",
+            "id": "domaine-henri-boillot"
+          },
+          {
+            "name": "Domaine Joseph Colin",
+            "kind": "producer",
+            "id": "domaine-joseph-colin"
+          },
+          {
+            "name": "Benjamin Leroux · Batard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-batard-montrachet-blanc"
+          },
+          {
+            "name": "Bouchard Père & Fils · Bâtard-Montrachet grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Bachelet-Monnot · Batard Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-bachelet-monnot-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Faiveley · Batard-Montrachet grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Henri Boillot · Bâtard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-henri-boillot-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Joseph Colin · Batard Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-joseph-colin-batard-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Bienvenues-Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "bienvenues-batard-montrachet"
+          },
+          {
+            "name": "Chevalier-Montrachet",
+            "kind": "climat",
+            "id": "chevalier-montrachet"
+          },
+          {
+            "name": "Criots-Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "criots-batard-montrachet"
+          },
+          {
+            "name": "Montrachet",
+            "kind": "climat",
+            "id": "montrachet"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "bienvenues-batard-montrachet": {
+    "title": "Bienvenues-Bâtard-Montrachetのワイン地図：場所とアペラシオン",
+    "description": "Bienvenues-Bâtard-Montrachetのワイン地図。Puligny-Montrachet、INAO参照境界 3.7 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Bienvenues-Bâtard-MontrachetはPuligny-Montrachetのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Bienvenues-Bâtard-Montrachetはコート・ド・ボーヌのグラン・クリュです。索引はこの項目をPuligny-Montrachetに置きます。項目のコミューンはPuligny-Montrachetです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は3.7 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはMontrachetをシャルドネの白ワインとして紹介し、Bâtard-Montrachet、Bienvenues-Bâtard-Montrachet、Chevalier-Montrachet、Criots-Bâtard-Montrachetを同じ系統のグラン・クリュとしています。 つながっているワイン5本はすべて白です。 つながっているワインのうち、品種を記したものはありません。カタログにない品種は書きません。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者5のワイン5本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Jean-Claude Bachelet",
+            "kind": "producer",
+            "id": "domaine-jean-claude-bachelet"
+          },
+          {
+            "name": "Domaine Leflaive",
+            "kind": "producer",
+            "id": "domaine-leflaive"
+          },
+          {
+            "name": "Domaine Vincent Girardin",
+            "kind": "producer",
+            "id": "domaine-vincent-girardin"
+          },
+          {
+            "name": "Domaine Étienne Sauzet",
+            "kind": "producer",
+            "id": "domaine-etienne-sauzet"
+          },
+          {
+            "name": "Domaine Faiveley · Bienvenues-Bâtard-Montrachet grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-bienvenue-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Jean-Claude Bachelet · Bienvenues-Bâtard-Montrachet",
+            "kind": "wine",
+            "id": "domaine-jean-claude-bachelet-bienvenues-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Leflaive · Bienvenues Bâtard-Montrachet",
+            "kind": "wine",
+            "id": "leflaive-bienvenues-batard-montrachet"
+          },
+          {
+            "name": "Domaine Vincent Girardin · Bienvenues-Bâtard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-vincent-girardin-bienvenues-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Étienne Sauzet · Bienvenues-Bâtard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-etienne-sauzet-bienvenues-batard-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "batard-montrachet"
+          },
+          {
+            "name": "Chevalier-Montrachet",
+            "kind": "climat",
+            "id": "chevalier-montrachet"
+          },
+          {
+            "name": "Montrachet",
+            "kind": "climat",
+            "id": "montrachet"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "bonnes-mares": {
+    "title": "Bonnes-Maresのワイン地図：場所とアペラシオン",
+    "description": "Bonnes-Maresのワイン地図。Chambolle-Musigny、INAO参照境界 15.1 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Bonnes-MaresはChambolle-Musignyのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Bonnes-Maresはコート・ド・ニュイのグラン・クリュです。索引はこの項目をChambolle-Musignyに置きます。項目のコミューンはChambolle-Musigny、Morey-Saint-Denisです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は15.1 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン11本はすべて赤です。 つながっているワインのうち、2本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者11のワイン11本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Bruno Clair",
+            "kind": "producer",
+            "id": "domaine-bruno-clair"
+          },
+          {
+            "name": "Domaine Comte Georges de Vogüé",
+            "kind": "producer",
+            "id": "domaine-comte-georges-de-vogue"
+          },
+          {
+            "name": "Domaine Denis Mortet",
+            "kind": "producer",
+            "id": "domaine-denis-mortet"
+          },
+          {
+            "name": "Domaine Dujac",
+            "kind": "producer",
+            "id": "domaine-dujac"
+          },
+          {
+            "name": "Benjamin Leroux · Bonnes-Mares Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-bonnes-mares-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Bonnes-Mares grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-bonnes-mares-rouge"
+          },
+          {
+            "name": "Domaine Bruno Clair · Bonnes Mares grand cru",
+            "kind": "wine",
+            "id": "domaine-bruno-clair-bonnes-mares-rouge"
+          },
+          {
+            "name": "Domaine Comte Georges de Vogüé · Bonnes Mares grand cru",
+            "kind": "wine",
+            "id": "domaine-comte-georges-de-vogue-bonnes-mares-rouge"
+          },
+          {
+            "name": "Domaine Denis Mortet · Bonnes-Mares Grand Cru",
+            "kind": "wine",
+            "id": "domaine-denis-mortet-bonnes-mares-rouge"
+          },
+          {
+            "name": "Domaine Dujac · Bonnes Mares grand cru",
+            "kind": "wine",
+            "id": "domaine-dujac-bonnes-mares-rouge"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Clos Saint-Denis",
+            "kind": "climat",
+            "id": "clos-saint-denis"
+          },
+          {
+            "name": "Clos de Tart",
+            "kind": "climat",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "Clos de la Roche",
+            "kind": "climat",
+            "id": "clos-de-la-roche"
+          },
+          {
+            "name": "Clos des Lambrays",
+            "kind": "climat",
+            "id": "clos-des-lambrays"
+          },
+          {
+            "name": "Musigny",
+            "kind": "climat",
+            "id": "musigny"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "chablis-grand-cru": {
+    "title": "Chablis Grand Cruのワイン地図：場所とアペラシオン",
+    "description": "Chablis Grand Cruのワイン地図。Chablis、INAO参照境界 106.8 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Chablis Grand CruはChablisのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。 このページはアペラシオン一つについてのページです。七つのクリマは索引から並べ、ページは分けません。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Chablis Grand Cruはシャブリのグラン・クリュです。索引はこの項目をChablisに置きます。項目のコミューンはChablisです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は106.8 haです。 この数値は親アペラシオンのポリゴン面積です。下のクリマを含むので、そのうちの一つの面積ではありません。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "シャブリの生産者団体はシャブリを単一品種シャルドネと説明しています。 つながっているワイン23本はすべて白です。 つながっているワインのうち、18本がシャルドネを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者7のワイン23本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "La Chablisienne",
+            "kind": "producer",
+            "id": "la-chablisienne"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin",
+            "kind": "producer",
+            "id": "domaine-jean-paul-benoit-droin"
+          },
+          {
+            "name": "Domaine Laroche",
+            "kind": "producer",
+            "id": "domaine-laroche"
+          },
+          {
+            "name": "Joseph Drouhin",
+            "kind": "producer",
+            "id": "domaine-joseph-drouhin"
+          },
+          {
+            "name": "Louis Michel & Fils",
+            "kind": "producer",
+            "id": "louis-michel-et-fils"
+          },
+          {
+            "name": "Domaine Jean-Marc Brocard",
+            "kind": "producer",
+            "id": "domaine-jean-marc-brocard"
+          },
+          {
+            "name": "Domaine Jean-Marc Brocard · Chablis Grand Cru Les Preuses",
+            "kind": "wine",
+            "id": "domaine-jean-marc-brocard-chablis-grand-cru-les-preuses"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Blanchot",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-blanchot"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Grenouille",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-grenouille"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Hommage à Louis",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-hommage-a-louis"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Valmur",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-valmur"
+          },
+          {
+            "name": "Domaine Jean-Paul & Benoît Droin · Chablis Grand Cru Vaudésir",
+            "kind": "wine",
+            "id": "domaine-jean-paul-benoit-droin-chablis-grand-cru-vaudesir"
+          }
+        ]
+      },
+      {
+        "title": "このアペラシオンのクリマ",
+        "text": "索引には、このアペラシオンを親とするクリマが7あります。Blanchot、Bougros、Grenouilles、Les Clos、Preuses、Valmur、Vaudésir。",
+        "links": [
+          {
+            "name": "Blanchot",
+            "kind": "climat",
+            "id": "chablis-grand-cru-blanchot"
+          },
+          {
+            "name": "Bougros",
+            "kind": "climat",
+            "id": "chablis-grand-cru-bougros"
+          },
+          {
+            "name": "Grenouilles",
+            "kind": "climat",
+            "id": "chablis-grand-cru-grenouilles"
+          },
+          {
+            "name": "Les Clos",
+            "kind": "climat",
+            "id": "chablis-grand-cru-les-clos"
+          },
+          {
+            "name": "Preuses",
+            "kind": "climat",
+            "id": "chablis-grand-cru-preuses"
+          },
+          {
+            "name": "Valmur",
+            "kind": "climat",
+            "id": "chablis-grand-cru-valmur"
+          },
+          {
+            "name": "Vaudésir",
+            "kind": "climat",
+            "id": "chablis-grand-cru-vaudesir"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "chambertin-clos-de-beze": {
+    "title": "Chambertin-Clos de Bèzeのワイン地図：場所とアペラシオン",
+    "description": "Chambertin-Clos de Bèzeのワイン地図。Gevrey-Chambertin、INAO参照境界 15.37 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Chambertin-Clos de BèzeはGevrey-Chambertinのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Chambertin-Clos de Bèzeはコート・ド・ニュイのグラン・クリュです。索引はこの項目をGevrey-Chambertinに置きます。項目のコミューンはGevrey-Chambertinです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は15.37 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン6本はすべて赤です。 つながっているワインのうち、1本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者6のワイン6本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Bruno Clair",
+            "kind": "producer",
+            "id": "domaine-bruno-clair"
+          },
+          {
+            "name": "Domaine Duroché",
+            "kind": "producer",
+            "id": "domaine-duroche"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Pierre Girardin",
+            "kind": "producer",
+            "id": "domaine-pierre-girardin"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chambertin-Clos de Bèze grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chambertin-clos-de-beze-rouge"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Chambertin Clos de Bèze Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-chambertin-clos-de-beze-grand-cru"
+          },
+          {
+            "name": "Domaine Bruno Clair · Chambertin Clos de Bèze grand cru",
+            "kind": "wine",
+            "id": "domaine-bruno-clair-chambertin-clos-de-beze-rouge"
+          },
+          {
+            "name": "Domaine Duroché · Chambertin Clos de Bèze grand cru",
+            "kind": "wine",
+            "id": "domaine-duroche-chambertin-clos-de-beze-rouge"
+          },
+          {
+            "name": "Domaine Faiveley · Chambertin Clos de Bèze",
+            "kind": "wine",
+            "id": "domaine-faiveley-chambertin-clos-de-beze-rouge"
+          },
+          {
+            "name": "Domaine Pierre Girardin · Chambertin Clos de Beze Grand Cru",
+            "kind": "wine",
+            "id": "domaine-pierre-girardin-chambertin-clos-de-beze-rouge"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "chapelle-chambertin": {
+    "title": "Chapelle-Chambertinのワイン地図：場所とアペラシオン",
+    "description": "Chapelle-Chambertinのワイン地図。Gevrey-Chambertin、INAO参照境界 5.48 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Chapelle-ChambertinはGevrey-Chambertinのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Chapelle-Chambertinはコート・ド・ニュイのグラン・クリュです。索引はこの項目をGevrey-Chambertinに置きます。項目のコミューンはGevrey-Chambertinです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は5.48 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン6本はすべて赤です。 つながっているワインのうち、1本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者6のワイン6本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Buisson-Charles",
+            "kind": "producer",
+            "id": "domaine-buisson-charles"
+          },
+          {
+            "name": "Domaine Cécile Tremblay",
+            "kind": "producer",
+            "id": "domaine-cecile-tremblay"
+          },
+          {
+            "name": "Domaine Ponsot",
+            "kind": "producer",
+            "id": "domaine-ponsot"
+          },
+          {
+            "name": "Domaine Trapet Père et Fils",
+            "kind": "producer",
+            "id": "domaine-trapet-pere-et-fils"
+          },
+          {
+            "name": "Louis Jadot",
+            "kind": "producer",
+            "id": "louis-jadot"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chapelle-Chambertin grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chapelle-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Buisson-Charles · Chapelle-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-buisson-charles-chapelle-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Cécile Tremblay · Chapelle-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-cecile-tremblay-chapelle-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Ponsot · Chapelle-Chambertin",
+            "kind": "wine",
+            "id": "ponsot-chapelle-chambertin"
+          },
+          {
+            "name": "Domaine Trapet Père et Fils · Chapelle-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-trapet-pere-et-fils-chapelle-chambertin-grand-cru"
+          },
+          {
+            "name": "Louis Jadot · Chapelle Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "louis-jadot-chapelle-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "charlemagne": {
+    "title": "Charlemagneのワイン地図：場所とアペラシオン",
+    "description": "Charlemagneのワイン地図。Aloxe-Corton、INAO参照境界 63.23 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "CharlemagneはAloxe-Cortonのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Charlemagneはコート・ド・ボーヌのグラン・クリュです。索引はこの項目をAloxe-Cortonに置きます。項目のコミューンはAloxe-Corton、Pernand-Vergelessesです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は63.23 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはCharlemagneというアペラシオンは現在使われておらず、その範囲はCorton-Charlemagneの中にあると説明しています。 つながっているワイン1本は白です。 つながっているワインのうち、1本がシャルドネを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者1のワイン1本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine Bizot",
+            "kind": "producer",
+            "id": "domaine-bizot"
+          },
+          {
+            "name": "Domaine Bizot · Charlemagne Grand Cru",
+            "kind": "wine",
+            "id": "domaine-bizot-charlemagne-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Corton",
+            "kind": "climat",
+            "id": "corton"
+          },
+          {
+            "name": "Corton-Charlemagne",
+            "kind": "climat",
+            "id": "corton-charlemagne"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "charmes-chambertin": {
+    "title": "Charmes-Chambertinのワイン地図：場所とアペラシオン",
+    "description": "Charmes-Chambertinのワイン地図。Gevrey-Chambertin、INAO参照境界 30.99 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Charmes-ChambertinはGevrey-Chambertinのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Charmes-Chambertinはコート・ド・ニュイのグラン・クリュです。索引はこの項目をGevrey-Chambertinに置きます。項目のコミューンはGevrey-Chambertinです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は30.99 haです。 索引は同じ30.99 haをMazoyères-Chambertinにも記録しています。足し合わせる別の面積ではありません。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン11本はすべて赤です。 つながっているワインのうち、3本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者11のワイン11本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Amiot et Fils",
+            "kind": "producer",
+            "id": "domaine-amiot-et-fils"
+          },
+          {
+            "name": "Domaine Arlaud",
+            "kind": "producer",
+            "id": "domaine-arlaud"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Claude Dugat",
+            "kind": "producer",
+            "id": "domaine-claude-dugat"
+          },
+          {
+            "name": "Domaine Denis Bachelet",
+            "kind": "producer",
+            "id": "domaine-denis-bachelet"
+          },
+          {
+            "name": "Bouchard Père & Fils · Charmes-Chambertin grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-charmes-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Amiot et Fils · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-amiot-et-fils-charmes-chambertin"
+          },
+          {
+            "name": "Domaine Arlaud · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-arlaud-charmes-chambertin"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-charmes-chambertin-grand-cru"
+          },
+          {
+            "name": "Domaine Claude Dugat · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-claude-dugat-charmes-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Denis Bachelet · Charmes-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-denis-bachelet-charmes-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "chevalier-montrachet": {
+    "title": "Chevalier-Montrachetのワイン地図：場所とアペラシオン",
+    "description": "Chevalier-Montrachetのワイン地図。Puligny-Montrachet、INAO参照境界 7.61 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Chevalier-MontrachetはPuligny-Montrachetのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Chevalier-Montrachetはコート・ド・ボーヌのグラン・クリュです。索引はこの項目をPuligny-Montrachetに置きます。項目のコミューンはPuligny-Montrachetです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は7.61 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはMontrachetをシャルドネの白ワインとして紹介し、Bâtard-Montrachet、Bienvenues-Bâtard-Montrachet、Chevalier-Montrachet、Criots-Bâtard-Montrachetを同じ系統のグラン・クリュとしています。 つながっているワイン8本はすべて白です。 つながっているワインのうち、1本がシャルドネを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者7のワイン8本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Leflaive",
+            "kind": "producer",
+            "id": "domaine-leflaive"
+          },
+          {
+            "name": "Domaine Pierre Girardin",
+            "kind": "producer",
+            "id": "domaine-pierre-girardin"
+          },
+          {
+            "name": "Domaine Vincent Dancer",
+            "kind": "producer",
+            "id": "domaine-vincent-dancer"
+          },
+          {
+            "name": "Domaine d'Auvenay",
+            "kind": "producer",
+            "id": "domaine-d-auvenay"
+          },
+          {
+            "name": "Domaine de Montille",
+            "kind": "producer",
+            "id": "domaine-de-montille"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chevalier-Montrachet grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chevalier-montrachet-blanc"
+          },
+          {
+            "name": "Bouchard Père & Fils · Chevalier-Montrachet la Cabotte grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-chevalier-montrachet-la-cabotte-blanc"
+          },
+          {
+            "name": "Domaine Leflaive · Chevalier-Montrachet",
+            "kind": "wine",
+            "id": "leflaive-chevalier-montrachet"
+          },
+          {
+            "name": "Domaine Pierre Girardin · Chevalier-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-pierre-girardin-chevalier-montrachet-blanc"
+          },
+          {
+            "name": "Domaine Vincent Dancer · Chevalier-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-vincent-dancer-chevalier-montrachet-blanc"
+          },
+          {
+            "name": "Domaine d'Auvenay · Chevalier-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-d-auvenay-chevalier-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Bienvenues-Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "bienvenues-batard-montrachet"
+          },
+          {
+            "name": "Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "batard-montrachet"
+          },
+          {
+            "name": "Montrachet",
+            "kind": "climat",
+            "id": "montrachet"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "clos-de-la-roche": {
+    "title": "Clos de la Rocheのワイン地図：場所とアペラシオン",
+    "description": "Clos de la Rocheのワイン地図。Morey-Saint-Denis、INAO参照境界 16.93 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Clos de la RocheはMorey-Saint-Denisのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Clos de la Rocheはコート・ド・ニュイのグラン・クリュです。索引はこの項目をMorey-Saint-Denisに置きます。項目のコミューンはMorey-Saint-Denisです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は16.93 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン10本はすべて赤です。 つながっているワインのうち、3本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者9のワイン10本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine Hubert Lignier",
+            "kind": "producer",
+            "id": "domaine-hubert-lignier"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Domaine Amiot et Fils",
+            "kind": "producer",
+            "id": "domaine-amiot-et-fils"
+          },
+          {
+            "name": "Domaine Arlaud",
+            "kind": "producer",
+            "id": "domaine-arlaud"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Dujac",
+            "kind": "producer",
+            "id": "domaine-dujac"
+          },
+          {
+            "name": "Benjamin Leroux · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-clos-de-la-roche-rouge"
+          },
+          {
+            "name": "Domaine Amiot et Fils · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "domaine-amiot-et-fils-clos-de-la-roche"
+          },
+          {
+            "name": "Domaine Arlaud · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "domaine-arlaud-clos-de-la-roche"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-clos-de-la-roche-grand-cru"
+          },
+          {
+            "name": "Domaine Dujac · Clos de la Roche grand cru",
+            "kind": "wine",
+            "id": "domaine-dujac-clos-de-la-roche-rouge"
+          },
+          {
+            "name": "Domaine Hubert Lignier · Clos de la Roche Grand Cru",
+            "kind": "wine",
+            "id": "domaine-hubert-lignier-clos-de-la-roche-rouge"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Bonnes-Mares",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          },
+          {
+            "name": "Clos Saint-Denis",
+            "kind": "climat",
+            "id": "clos-saint-denis"
+          },
+          {
+            "name": "Clos de Tart",
+            "kind": "climat",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "Clos des Lambrays",
+            "kind": "climat",
+            "id": "clos-des-lambrays"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "clos-de-tart": {
+    "title": "Clos de Tartのワイン地図：場所とアペラシオン",
+    "description": "Clos de Tartのワイン地図。Morey-Saint-Denis、INAO参照境界 7.51 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Clos de TartはMorey-Saint-Denisのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Clos de Tartはコート・ド・ニュイのグラン・クリュです。索引はこの項目をMorey-Saint-Denisに置きます。項目のコミューンはMorey-Saint-Denisです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は7.51 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン1本は赤です。 つながっているワインのうち、品種を記したものはありません。カタログにない品種は書きません。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者1のワイン1本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Clos de Tart",
+            "kind": "producer",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "Clos de Tart · Clos de Tart Grand Cru Monopole",
+            "kind": "wine",
+            "id": "clos-de-tart-clos-de-tart-grand-cru-monopole"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Bonnes-Mares",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          },
+          {
+            "name": "Clos Saint-Denis",
+            "kind": "climat",
+            "id": "clos-saint-denis"
+          },
+          {
+            "name": "Clos de la Roche",
+            "kind": "climat",
+            "id": "clos-de-la-roche"
+          },
+          {
+            "name": "Clos des Lambrays",
+            "kind": "climat",
+            "id": "clos-des-lambrays"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "clos-des-lambrays": {
+    "title": "Clos des Lambraysのワイン地図：場所とアペラシオン",
+    "description": "Clos des Lambraysのワイン地図。Morey-Saint-Denis、INAO参照境界 8.81 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Clos des LambraysはMorey-Saint-Denisのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Clos des Lambraysはコート・ド・ニュイのグラン・クリュです。索引はこの項目をMorey-Saint-Denisに置きます。項目のコミューンはMorey-Saint-Denisです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は8.81 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン1本は赤です。 つながっているワインのうち、品種を記したものはありません。カタログにない品種は書きません。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者1のワイン1本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine des Lambrays",
+            "kind": "producer",
+            "id": "domaine-des-lambrays"
+          },
+          {
+            "name": "Domaine des Lambrays · Clos des Lambrays Grand Cru",
+            "kind": "wine",
+            "id": "domaine-des-lambrays-clos-des-lambrays-rouge"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Bonnes-Mares",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          },
+          {
+            "name": "Clos Saint-Denis",
+            "kind": "climat",
+            "id": "clos-saint-denis"
+          },
+          {
+            "name": "Clos de Tart",
+            "kind": "climat",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "Clos de la Roche",
+            "kind": "climat",
+            "id": "clos-de-la-roche"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "clos-saint-denis": {
+    "title": "Clos Saint-Denisのワイン地図：場所とアペラシオン",
+    "description": "Clos Saint-Denisのワイン地図。Morey-Saint-Denis、INAO参照境界 6.63 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Clos Saint-DenisはMorey-Saint-Denisのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Clos Saint-Denisはコート・ド・ニュイのグラン・クリュです。索引はこの項目をMorey-Saint-Denisに置きます。項目のコミューンはMorey-Saint-Denisです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は6.63 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン3本はすべて赤です。 つながっているワインのうち、1本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者3のワイン3本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Domaine Arlaud",
+            "kind": "producer",
+            "id": "domaine-arlaud"
+          },
+          {
+            "name": "Domaine Dujac",
+            "kind": "producer",
+            "id": "domaine-dujac"
+          },
+          {
+            "name": "Benjamin Leroux · Clos Saint-Denis Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-clos-saint-denis-rouge"
+          },
+          {
+            "name": "Domaine Arlaud · Clos Saint-Denis Grand Cru",
+            "kind": "wine",
+            "id": "domaine-arlaud-clos-saint-denis"
+          },
+          {
+            "name": "Domaine Dujac · Clos Saint Denis grand cru",
+            "kind": "wine",
+            "id": "domaine-dujac-clos-saint-denis-rouge"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Bonnes-Mares",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          },
+          {
+            "name": "Clos de Tart",
+            "kind": "climat",
+            "id": "clos-de-tart"
+          },
+          {
+            "name": "Clos de la Roche",
+            "kind": "climat",
+            "id": "clos-de-la-roche"
+          },
+          {
+            "name": "Clos des Lambrays",
+            "kind": "climat",
+            "id": "clos-des-lambrays"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "corton": {
+    "title": "Cortonのワイン地図：場所とアペラシオン",
+    "description": "Cortonのワイン地図。Aloxe-Corton、INAO参照境界 160.85 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "CortonはAloxe-Cortonのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Cortonはコート・ド・ボーヌのグラン・クリュです。索引はこの項目をAloxe-Cortonに置きます。項目のコミューンはAloxe-Corton、Ladoix-Serrigny、Pernand-Vergelessesです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は160.85 haです。 この数値は親アペラシオンのポリゴン面積です。下のクリマを含むので、そのうちの一つの面積ではありません。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "つながっているワイン32本のうち、赤31本、白1本です。 つながっているワインのうち、15本がピノ・ノワール、1本がシャルドネを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者25のワイン32本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine Méo-Camuzet",
+            "kind": "producer",
+            "id": "domaine-meo-camuzet"
+          },
+          {
+            "name": "Capitain-Gagnerot",
+            "kind": "producer",
+            "id": "capitain-gagnerot"
+          },
+          {
+            "name": "Domaine Buisson-Charles",
+            "kind": "producer",
+            "id": "domaine-buisson-charles"
+          },
+          {
+            "name": "Domaine Comte Senard",
+            "kind": "producer",
+            "id": "domaine-comte-senard"
+          },
+          {
+            "name": "Domaine des Croix",
+            "kind": "producer",
+            "id": "domaine-des-croix"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Benjamin Leroux · Corton Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-corton-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Le Corton grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-le-corton-rouge"
+          },
+          {
+            "name": "Capitain-Gagnerot · Corton Grand Cru Les Grandes Lolières",
+            "kind": "wine",
+            "id": "capitain-gagnerot-corton-les-grandes-lolieres"
+          },
+          {
+            "name": "Capitain-Gagnerot · Corton Grand Cru Les Maréchaudes",
+            "kind": "wine",
+            "id": "capitain-gagnerot-corton-les-marechaudes"
+          },
+          {
+            "name": "Domaine Bonneau du Martray · Corton Grand Cru",
+            "kind": "wine",
+            "id": "bonneau-du-martray-corton-grand-cru"
+          },
+          {
+            "name": "Domaine Buisson-Charles · Corton Grand Cru",
+            "kind": "wine",
+            "id": "domaine-buisson-charles-corton-rouge"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Charlemagne",
+            "kind": "climat",
+            "id": "charlemagne"
+          },
+          {
+            "name": "Corton-Charlemagne",
+            "kind": "climat",
+            "id": "corton-charlemagne"
+          }
+        ]
+      },
+      {
+        "title": "このアペラシオンのクリマ",
+        "text": "索引には、このアペラシオンを親とするクリマが24あります。リンクは名前順の先頭8件です。",
+        "links": [
+          {
+            "name": "Corton Basses Mourottes",
+            "kind": "climat",
+            "id": "corton-basses-mourottes"
+          },
+          {
+            "name": "Corton Clos des Meix",
+            "kind": "climat",
+            "id": "corton-clos-des-meix"
+          },
+          {
+            "name": "Corton Hautes Mourottes",
+            "kind": "climat",
+            "id": "corton-hautes-mourottes"
+          },
+          {
+            "name": "Corton La Toppe au Vert",
+            "kind": "climat",
+            "id": "corton-la-toppe-au-vert"
+          },
+          {
+            "name": "Corton La Vigne au Saint",
+            "kind": "climat",
+            "id": "corton-la-vigne-au-saint"
+          },
+          {
+            "name": "Corton Le Clos du Roi",
+            "kind": "climat",
+            "id": "corton-le-clos-du-roi"
+          },
+          {
+            "name": "Corton Le Corton",
+            "kind": "climat",
+            "id": "corton-le-corton"
+          },
+          {
+            "name": "Corton Le Meix Lallemand",
+            "kind": "climat",
+            "id": "corton-le-meix-lallemand"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "criots-batard-montrachet": {
+    "title": "Criots-Bâtard-Montrachetのワイン地図：場所とアペラシオン",
+    "description": "Criots-Bâtard-Montrachetのワイン地図。Chassagne-Montrachet、INAO参照境界 1.57 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Criots-Bâtard-MontrachetはChassagne-Montrachetのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Criots-Bâtard-Montrachetはコート・ド・ボーヌのグラン・クリュです。索引はこの項目をChassagne-Montrachetに置きます。項目のコミューンはChassagne-Montrachetです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は1.57 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはMontrachetをシャルドネの白ワインとして紹介し、Bâtard-Montrachet、Bienvenues-Bâtard-Montrachet、Chevalier-Montrachet、Criots-Bâtard-Montrachetを同じ系統のグラン・クリュとしています。 つながっているワイン2本はすべて白です。 つながっているワインのうち、品種を記したものはありません。カタログにない品種は書きません。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者2のワイン2本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine Hubert Lamy",
+            "kind": "producer",
+            "id": "domaine-hubert-lamy"
+          },
+          {
+            "name": "Domaine d'Auvenay",
+            "kind": "producer",
+            "id": "domaine-d-auvenay"
+          },
+          {
+            "name": "Domaine Hubert Lamy · Criots-Batard-Montrachet grand cru",
+            "kind": "wine",
+            "id": "domaine-hubert-lamy-criots-batard-montrachet-blanc"
+          },
+          {
+            "name": "Domaine d'Auvenay · Criots-Bâtard-Montrachet Grand Cru",
+            "kind": "wine",
+            "id": "domaine-d-auvenay-criots-batard-montrachet-blanc"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Bâtard-Montrachet",
+            "kind": "climat",
+            "id": "batard-montrachet"
+          },
+          {
+            "name": "Montrachet",
+            "kind": "climat",
+            "id": "montrachet"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "echezeaux": {
+    "title": "Echezeauxのワイン地図：場所とアペラシオン",
+    "description": "Echezeauxのワイン地図。Vosne-Romanée、INAO参照境界 38.89 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "EchezeauxはVosne-Romanéeのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Echezeauxはコート・ド・ニュイのグラン・クリュです。索引はこの項目をVosne-Romanéeに置きます。項目のコミューンはFlagey-Echezeauxです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は38.89 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン18本はすべて赤です。 つながっているワインのうち、1本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者18のワイン18本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Albert Bichot",
+            "kind": "producer",
+            "id": "albert-bichot"
+          },
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux",
+            "kind": "producer",
+            "id": "domaine-arnoux-lachaux"
+          },
+          {
+            "name": "Domaine Berthaut-Gerbet",
+            "kind": "producer",
+            "id": "domaine-berthaut-gerbet"
+          },
+          {
+            "name": "Domaine Cécile Tremblay",
+            "kind": "producer",
+            "id": "domaine-cecile-tremblay"
+          },
+          {
+            "name": "Albert Bichot · Clos Frantin - Echezeaux Grand Cru",
+            "kind": "wine",
+            "id": "albert-bichot-clos-frantin-echezeaux-rouge"
+          },
+          {
+            "name": "Benjamin Leroux · Echezeaux Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-echezeaux-rouge"
+          },
+          {
+            "name": "Bouchard Père & Fils · Echezeaux grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-echezeaux-rouge"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux · Echézeaux grand cru",
+            "kind": "wine",
+            "id": "domaine-arnoux-lachaux-echezeaux-rouge"
+          },
+          {
+            "name": "Domaine Berthaut-Gerbet · Echézeaux grand cru",
+            "kind": "wine",
+            "id": "domaine-berthaut-gerbet-echezeaux-rouge"
+          },
+          {
+            "name": "Domaine Cécile Tremblay · Echézeaux Du-Dessus grand cru",
+            "kind": "wine",
+            "id": "domaine-cecile-tremblay-echezeaux-du-dessus-rouge"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Grands-Echezeaux",
+            "kind": "climat",
+            "id": "grands-echezeaux"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "grands-echezeaux": {
+    "title": "Grands-Echezeauxのワイン地図：場所とアペラシオン",
+    "description": "Grands-Echezeauxのワイン地図。Vosne-Romanée、INAO参照境界 9.09 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Grands-EchezeauxはVosne-Romanéeのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Grands-Echezeauxはコート・ド・ニュイのグラン・クリュです。索引はこの項目をVosne-Romanéeに置きます。項目のコミューンはFlagey-Echezeauxです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は9.09 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン3本はすべて赤です。 つながっているワインのうち、1本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者3のワイン3本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Joseph Drouhin",
+            "kind": "producer",
+            "id": "domaine-joseph-drouhin"
+          },
+          {
+            "name": "Louis Jadot",
+            "kind": "producer",
+            "id": "louis-jadot"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Grands Échézeaux",
+            "kind": "wine",
+            "id": "romanee-conti-grands-echezeaux"
+          },
+          {
+            "name": "Joseph Drouhin · Grands-Echezeaux Grand Cru",
+            "kind": "wine",
+            "id": "joseph-drouhin-grands-echezeaux-grand-cru"
+          },
+          {
+            "name": "Louis Jadot · Grands Echezeaux Grand Cru",
+            "kind": "wine",
+            "id": "louis-jadot-grands-echezeaux-rouge"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Echezeaux",
+            "kind": "climat",
+            "id": "echezeaux"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "griotte-chambertin": {
+    "title": "Griotte-Chambertinのワイン地図：場所とアペラシオン",
+    "description": "Griotte-Chambertinのワイン地図。Gevrey-Chambertin、INAO参照境界 2.72 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Griotte-ChambertinはGevrey-Chambertinのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Griotte-Chambertinはコート・ド・ニュイのグラン・クリュです。索引はこの項目をGevrey-Chambertinに置きます。項目のコミューンはGevrey-Chambertinです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は2.72 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン4本はすべて赤です。 つながっているワインのうち、1本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者4のワイン4本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine Claude Dugat",
+            "kind": "producer",
+            "id": "domaine-claude-dugat"
+          },
+          {
+            "name": "Domaine Duroché",
+            "kind": "producer",
+            "id": "domaine-duroche"
+          },
+          {
+            "name": "Domaine Fourrier",
+            "kind": "producer",
+            "id": "domaine-fourrier"
+          },
+          {
+            "name": "Joseph Drouhin",
+            "kind": "producer",
+            "id": "domaine-joseph-drouhin"
+          },
+          {
+            "name": "Domaine Claude Dugat · Griotte-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-claude-dugat-griotte-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Duroché · Griotte-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-duroche-griotte-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Fourrier · Griotte-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-fourrier-griotte-chambertin-rouge"
+          },
+          {
+            "name": "Joseph Drouhin · Griotte-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "joseph-drouhin-griotte-chambertin-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "la-grande-rue": {
+    "title": "La Grande Rueのワイン地図：場所とアペラシオン",
+    "description": "La Grande Rueのワイン地図。Vosne-Romanée、INAO参照境界 1.65 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "La Grande RueはVosne-Romanéeのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "La Grande Rueはコート・ド・ニュイのグラン・クリュです。索引はこの項目をVosne-Romanéeに置きます。項目のコミューンはVosne-Romaneeです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は1.65 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン1本は赤です。 つながっているワインのうち、1本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者1のワイン1本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine Nicole Lamarche",
+            "kind": "producer",
+            "id": "domaine-nicole-lamarche"
+          },
+          {
+            "name": "Domaine Nicole Lamarche · La Grande Rue Grand Cru",
+            "kind": "wine",
+            "id": "domaine-nicole-lamarche-la-grande-rue"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "La Romanée",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "La Tâche",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "Richebourg",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "Romanée-Conti",
+            "kind": "climat",
+            "id": "romanee-conti"
+          },
+          {
+            "name": "Romanée-Saint-Vivant",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "la-romanee": {
+    "title": "La Romanéeのワイン地図：場所とアペラシオン",
+    "description": "La Romanéeのワイン地図。Vosne-Romanée、INAO参照境界 0.84 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "La RomanéeはVosne-Romanéeのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "La Romanéeはコート・ド・ニュイのグラン・クリュです。索引はこの項目をVosne-Romanéeに置きます。項目のコミューンはVosne-Romaneeです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は0.84 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン1本は赤です。 つながっているワインのうち、品種を記したものはありません。カタログにない品種は書きません。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者1のワイン1本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine du Comte Liger-Belair",
+            "kind": "producer",
+            "id": "domaine-du-comte-liger-belair"
+          },
+          {
+            "name": "Domaine du Comte Liger-Belair · La Romanée Grand Cru, Monopole",
+            "kind": "wine",
+            "id": "comte-liger-belair-la-romanee-grand-cru-monopole"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "La Grande Rue",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "La Tâche",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "Richebourg",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "Romanée-Conti",
+            "kind": "climat",
+            "id": "romanee-conti"
+          },
+          {
+            "name": "Romanée-Saint-Vivant",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "la-tache": {
+    "title": "La Tâcheのワイン地図：場所とアペラシオン",
+    "description": "La Tâcheのワイン地図。Vosne-Romanée、INAO参照境界 6.06 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "La TâcheはVosne-Romanéeのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "La Tâcheはコート・ド・ニュイのグラン・クリュです。索引はこの項目をVosne-Romanéeに置きます。項目のコミューンはVosne-Romaneeです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は6.06 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン1本は赤です。 つながっているワインのうち、品種を記したものはありません。カタログにない品種は書きません。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者1のワイン1本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · La Tâche",
+            "kind": "wine",
+            "id": "romanee-conti-la-tache"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "La Grande Rue",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "La Romanée",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "Richebourg",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "Romanée-Conti",
+            "kind": "climat",
+            "id": "romanee-conti"
+          },
+          {
+            "name": "Romanée-Saint-Vivant",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "latricieres-chambertin": {
+    "title": "Latricières-Chambertinのワイン地図：場所とアペラシオン",
+    "description": "Latricières-Chambertinのワイン地図。Gevrey-Chambertin、INAO参照境界 7.37 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Latricières-ChambertinはGevrey-Chambertinのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Latricières-Chambertinはコート・ド・ニュイのグラン・クリュです。索引はこの項目をGevrey-Chambertinに置きます。項目のコミューンはGevrey-Chambertinです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は7.37 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン5本はすべて赤です。 つながっているワインのうち、品種を記したものはありません。カタログにない品種は書きません。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者5のワイン5本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine Arnoux-Lachaux",
+            "kind": "producer",
+            "id": "domaine-arnoux-lachaux"
+          },
+          {
+            "name": "Domaine Duroché",
+            "kind": "producer",
+            "id": "domaine-duroche"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Leroy",
+            "kind": "producer",
+            "id": "domaine-leroy"
+          },
+          {
+            "name": "Domaine Trapet Père et Fils",
+            "kind": "producer",
+            "id": "domaine-trapet-pere-et-fils"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux · Latricières-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-arnoux-lachaux-latricieres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Duroché · Latricières-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-duroche-latricieres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Faiveley · Latricieres-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-latricieres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Leroy · Latricières-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-leroy-latricieres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Trapet Père et Fils · Latricières-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-trapet-pere-et-fils-latricieres-chambertin-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "mazis-chambertin": {
+    "title": "Mazis-Chambertinのワイン地図：場所とアペラシオン",
+    "description": "Mazis-Chambertinのワイン地図。Gevrey-Chambertin、INAO参照境界 9.13 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Mazis-ChambertinはGevrey-Chambertinのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Mazis-Chambertinはコート・ド・ニュイのグラン・クリュです。索引はこの項目をGevrey-Chambertinに置きます。項目のコミューンはGevrey-Chambertinです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は9.13 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン5本はすべて赤です。 つながっているワインのうち、1本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者5のワイン5本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Bouchard Père & Fils",
+            "kind": "producer",
+            "id": "bouchard-pere-fils"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Dugat-Py",
+            "kind": "producer",
+            "id": "domaine-dugat-py"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine d'Auvenay",
+            "kind": "producer",
+            "id": "domaine-d-auvenay"
+          },
+          {
+            "name": "Bouchard Père & Fils · Mazis-Chambertin grand cru",
+            "kind": "wine",
+            "id": "bouchard-pere-fils-mazis-chambertint-rouge"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Mazy-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-mazy-chambertin-grand-cru"
+          },
+          {
+            "name": "Domaine Dugat-Py · Mazis-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-dugat-py-mazis-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Faiveley · Mazis-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-mazis-chambertin-rouge"
+          },
+          {
+            "name": "Domaine d'Auvenay · Mazis-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-d-auvenay-mazis-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "mazoyeres-chambertin": {
+    "title": "Mazoyères-Chambertinのワイン地図：場所とアペラシオン",
+    "description": "Mazoyères-Chambertinのワイン地図。Gevrey-Chambertin、INAO参照境界 30.99 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Mazoyères-ChambertinはGevrey-Chambertinのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Mazoyères-Chambertinはコート・ド・ニュイのグラン・クリュです。索引はこの項目をGevrey-Chambertinに置きます。項目のコミューンはGevrey-Chambertinです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は30.99 haです。 索引は同じ30.99 haをCharmes-Chambertinにも記録しています。足し合わせる別の面積ではありません。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン4本はすべて赤です。 つながっているワインのうち、1本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者4のワイン4本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Benjamin Leroux",
+            "kind": "producer",
+            "id": "benjamin-leroux"
+          },
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Dugat-Py",
+            "kind": "producer",
+            "id": "domaine-dugat-py"
+          },
+          {
+            "name": "Domaine Hubert Lignier",
+            "kind": "producer",
+            "id": "domaine-hubert-lignier"
+          },
+          {
+            "name": "Benjamin Leroux · Mazoyères-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "benjamin-leroux-mazoyeres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Charmes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "armand-rousseau-charmes-chambertin-grand-cru"
+          },
+          {
+            "name": "Domaine Dugat-Py · Mazoyères-Chambertin grand cru",
+            "kind": "wine",
+            "id": "domaine-dugat-py-mazoyeres-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Hubert Lignier · Mazoyères-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-hubert-lignier-mazoyeres-chambertin-rouge"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Ruchottes-Chambertin",
+            "kind": "climat",
+            "id": "ruchottes-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "musigny": {
+    "title": "Musignyのワイン地図：場所とアペラシオン",
+    "description": "Musignyのワイン地図。Chambolle-Musigny、INAO参照境界 10.9 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "MusignyはChambolle-Musignyのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Musignyはコート・ド・ニュイのグラン・クリュです。索引はこの項目をChambolle-Musignyに置きます。項目のコミューンはChambolle-Musignyです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は10.9 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン7本はすべて赤です。 つながっているワインのうち、2本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者7のワイン7本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine Comte Georges de Vogüé",
+            "kind": "producer",
+            "id": "domaine-comte-georges-de-vogue"
+          },
+          {
+            "name": "Domaine Faiveley",
+            "kind": "producer",
+            "id": "domaine-faiveley"
+          },
+          {
+            "name": "Domaine Georges Roumier",
+            "kind": "producer",
+            "id": "domaine-georges-roumier"
+          },
+          {
+            "name": "Domaine Jacques-Frédéric Mugnier",
+            "kind": "producer",
+            "id": "domaine-jacques-frederic-mugnier"
+          },
+          {
+            "name": "Domaine Leroy",
+            "kind": "producer",
+            "id": "domaine-leroy"
+          },
+          {
+            "name": "Joseph Drouhin",
+            "kind": "producer",
+            "id": "domaine-joseph-drouhin"
+          },
+          {
+            "name": "Domaine Comte Georges de Vogüé · Musigny Vieilles Vignes grand cru",
+            "kind": "wine",
+            "id": "domaine-comte-georges-de-vogue-musigny-vieilles-vignes-rouge"
+          },
+          {
+            "name": "Domaine Faiveley · Musigny grand cru",
+            "kind": "wine",
+            "id": "domaine-faiveley-musigny-rouge"
+          },
+          {
+            "name": "Domaine Georges Roumier · Musigny Grand Cru",
+            "kind": "wine",
+            "id": "georges-roumier-musigny-grand-cru"
+          },
+          {
+            "name": "Domaine Jacques-Frédéric Mugnier · Musigny grand cru",
+            "kind": "wine",
+            "id": "domaine-jacques-frederic-mugnier-musigny-rouge"
+          },
+          {
+            "name": "Domaine Leroy · Musigny Grand Cru",
+            "kind": "wine",
+            "id": "domaine-leroy-musigny-rouge"
+          },
+          {
+            "name": "Joseph Drouhin · Musigny Grand Cru",
+            "kind": "wine",
+            "id": "joseph-drouhin-musigny-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Bonnes-Mares",
+            "kind": "climat",
+            "id": "bonnes-mares"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "richebourg": {
+    "title": "Richebourgのワイン地図：場所とアペラシオン",
+    "description": "Richebourgのワイン地図。Vosne-Romanée、INAO参照境界 8.05 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "RichebourgはVosne-Romanéeのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Richebourgはコート・ド・ニュイのグラン・クリュです。索引はこの項目をVosne-Romanéeに置きます。項目のコミューンはVosne-Romaneeです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は8.05 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン5本はすべて赤です。 つながっているワインのうち、品種を記したものはありません。カタログにない品種は書きません。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者5のワイン5本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Albert Bichot",
+            "kind": "producer",
+            "id": "albert-bichot"
+          },
+          {
+            "name": "Domaine Hudelot-Noëllat",
+            "kind": "producer",
+            "id": "domaine-hudelot-noellat"
+          },
+          {
+            "name": "Domaine Leroy",
+            "kind": "producer",
+            "id": "domaine-leroy"
+          },
+          {
+            "name": "Domaine Méo-Camuzet",
+            "kind": "producer",
+            "id": "domaine-meo-camuzet"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Albert Bichot · Clos Frantin - Richebourg Grand Cru",
+            "kind": "wine",
+            "id": "albert-bichot-clos-frantin-richebourg-rouge"
+          },
+          {
+            "name": "Domaine Hudelot-Noëllat · Richebourg Grand Cru",
+            "kind": "wine",
+            "id": "domaine-hudelot-noellat-richebourg-rouge"
+          },
+          {
+            "name": "Domaine Leroy · Richebourg Grand Cru",
+            "kind": "wine",
+            "id": "domaine-leroy-richebourg-rouge"
+          },
+          {
+            "name": "Domaine Méo-Camuzet · Richebourg",
+            "kind": "wine",
+            "id": "meo-camuzet-richebourg"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Richebourg",
+            "kind": "wine",
+            "id": "romanee-conti-richebourg"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "La Grande Rue",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "La Romanée",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "La Tâche",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "Romanée-Conti",
+            "kind": "climat",
+            "id": "romanee-conti"
+          },
+          {
+            "name": "Romanée-Saint-Vivant",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "romanee-conti": {
+    "title": "Romanée-Contiのワイン地図：場所とアペラシオン",
+    "description": "Romanée-Contiのワイン地図。Vosne-Romanée、INAO参照境界 1.81 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Romanée-ContiはVosne-Romanéeのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Romanée-Contiはコート・ド・ニュイのグラン・クリュです。索引はこの項目をVosne-Romanéeに置きます。項目のコミューンはVosne-Romaneeです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は1.81 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン1本は赤です。 つながっているワインのうち、品種を記したものはありません。カタログにない品種は書きません。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者1のワイン1本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Romanée-Conti",
+            "kind": "wine",
+            "id": "romanee-conti-romanee-conti"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "La Grande Rue",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "La Romanée",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "La Tâche",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "Richebourg",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "Romanée-Saint-Vivant",
+            "kind": "climat",
+            "id": "romanee-saint-vivant"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "romanee-saint-vivant": {
+    "title": "Romanée-Saint-Vivantのワイン地図：場所とアペラシオン",
+    "description": "Romanée-Saint-Vivantのワイン地図。Vosne-Romanée、INAO参照境界 9.46 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Romanée-Saint-VivantはVosne-Romanéeのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Romanée-Saint-Vivantはコート・ド・ニュイのグラン・クリュです。索引はこの項目をVosne-Romanéeに置きます。項目のコミューンはVosne-Romaneeです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は9.46 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン6本はすべて赤です。 つながっているワインのうち、品種を記したものはありません。カタログにない品種は書きません。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者6のワイン6本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine Arnoux-Lachaux",
+            "kind": "producer",
+            "id": "domaine-arnoux-lachaux"
+          },
+          {
+            "name": "Domaine Dujac",
+            "kind": "producer",
+            "id": "domaine-dujac"
+          },
+          {
+            "name": "Domaine Hudelot-Noëllat",
+            "kind": "producer",
+            "id": "domaine-hudelot-noellat"
+          },
+          {
+            "name": "Domaine Leroy",
+            "kind": "producer",
+            "id": "domaine-leroy"
+          },
+          {
+            "name": "Domaine Sylvain Cathiard",
+            "kind": "producer",
+            "id": "domaine-sylvain-cathiard"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti",
+            "kind": "producer",
+            "id": "domaine-de-la-romanee-conti"
+          },
+          {
+            "name": "Domaine Arnoux-Lachaux · Romanée-Saint-Vivant grand cru",
+            "kind": "wine",
+            "id": "domaine-arnoux-lachaux-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine Dujac · Romanée Saint Vivant grand cru",
+            "kind": "wine",
+            "id": "domaine-dujac-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine Hudelot-Noëllat · Romanée-Saint-Vivant Grand Cru",
+            "kind": "wine",
+            "id": "domaine-hudelot-noellat-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine Leroy · Romanée-Saint-Vivant Grand Cru",
+            "kind": "wine",
+            "id": "domaine-leroy-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine Sylvain Cathiard · Romanée-Saint-Vivant Grand Cru",
+            "kind": "wine",
+            "id": "domaine-sylvain-cathiard-romanee-saint-vivant-rouge"
+          },
+          {
+            "name": "Domaine de la Romanée-Conti · Romanée-St-Vivant",
+            "kind": "wine",
+            "id": "romanee-conti-romanee-st-vivant"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "La Grande Rue",
+            "kind": "climat",
+            "id": "la-grande-rue"
+          },
+          {
+            "name": "La Romanée",
+            "kind": "climat",
+            "id": "la-romanee"
+          },
+          {
+            "name": "La Tâche",
+            "kind": "climat",
+            "id": "la-tache"
+          },
+          {
+            "name": "Richebourg",
+            "kind": "climat",
+            "id": "richebourg"
+          },
+          {
+            "name": "Romanée-Conti",
+            "kind": "climat",
+            "id": "romanee-conti"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "ruchottes-chambertin": {
+    "title": "Ruchottes-Chambertinのワイン地図：場所とアペラシオン",
+    "description": "Ruchottes-Chambertinのワイン地図。Gevrey-Chambertin、INAO参照境界 3.32 ha（Licence Ouverte）、隣接クリマとつながっているワイン。",
+    "intro": "Ruchottes-ChambertinはGevrey-Chambertinのグラン・クリュのアペラシオンです。地図リンクは WineGIS でこのアペラシオンを開きます。このページの数値は索引か下の出典から来ています。",
+    "sections": [
+      {
+        "title": "索引上の位置",
+        "text": "Ruchottes-Chambertinはコート・ド・ニュイのグラン・クリュです。索引はこの項目をGevrey-Chambertinに置きます。項目のコミューンはGevrey-Chambertinです。"
+      },
+      {
+        "title": "参照境界",
+        "text": "2026-11-20 構築の WineGIS 索引で、この参照ポリゴンの面積は3.32 haです。 地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。"
+      },
+      {
+        "title": "品種",
+        "text": "BIVBはコート・ド・ニュイを主に赤ワインの産地と説明し、グラン・クリュの多くをピノ・ノワールとしています。 つながっているワイン3本はすべて赤です。 つながっているワインのうち、2本がピノ・ノワールを品種として記しています。"
+      },
+      {
+        "title": "カタログのワインと生産者",
+        "text": "カタログには生産者3のワイン3本がつながっています。下のリンクはその記録であり、この名前を使うすべての生産者の一覧ではありません。",
+        "links": [
+          {
+            "name": "Domaine Armand Rousseau",
+            "kind": "producer",
+            "id": "domaine-armand-rousseau"
+          },
+          {
+            "name": "Domaine Georges Mugneret-Gibourg",
+            "kind": "producer",
+            "id": "domaine-georges-mugneret-gibourg"
+          },
+          {
+            "name": "Domaine Georges Roumier",
+            "kind": "producer",
+            "id": "domaine-georges-roumier"
+          },
+          {
+            "name": "Domaine Armand Rousseau · Ruchottes-Chambertin Grand Cru - Clos des Ruchottes - Monopole",
+            "kind": "wine",
+            "id": "armand-rousseau-ruchottes-chambertin-grand-cru-clos-des-ruchottes-monopole"
+          },
+          {
+            "name": "Domaine Georges Mugneret-Gibourg · Ruchottes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "domaine-georges-mugneret-gibourg-ruchottes-chambertin-rouge"
+          },
+          {
+            "name": "Domaine Georges Roumier · Ruchottes-Chambertin Grand Cru",
+            "kind": "wine",
+            "id": "georges-roumier-ruchottes-chambertin-grand-cru"
+          }
+        ]
+      },
+      {
+        "title": "隣接するグラン・クリュ",
+        "text": "索引でこの項目とコミューンを共有するグラン・クリュです。",
+        "links": [
+          {
+            "name": "Chambertin",
+            "kind": "climat",
+            "id": "chambertin"
+          },
+          {
+            "name": "Chambertin-Clos de Bèze",
+            "kind": "climat",
+            "id": "chambertin-clos-de-beze"
+          },
+          {
+            "name": "Chapelle-Chambertin",
+            "kind": "climat",
+            "id": "chapelle-chambertin"
+          },
+          {
+            "name": "Charmes-Chambertin",
+            "kind": "climat",
+            "id": "charmes-chambertin"
+          },
+          {
+            "name": "Griotte-Chambertin",
+            "kind": "climat",
+            "id": "griotte-chambertin"
+          },
+          {
+            "name": "Latricières-Chambertin",
+            "kind": "climat",
+            "id": "latricieres-chambertin"
+          },
+          {
+            "name": "Mazis-Chambertin",
+            "kind": "climat",
+            "id": "mazis-chambertin"
+          },
+          {
+            "name": "Mazoyères-Chambertin",
+            "kind": "climat",
+            "id": "mazoyeres-chambertin"
+          }
+        ]
+      }
+    ],
+    "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
   }
 }
