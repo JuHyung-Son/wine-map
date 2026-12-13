@@ -160304,14 +160304,22 @@
     "name": "Baciateme",
     "region": "chianti-classico",
     "kind": "winery",
-    "village": "",
+    "village": "San Casciano in Val di Pesa",
     "site": "https://www.baciateme.it",
     "sources": [
-      "https://www.chianticlassico.com/aziende/baciateme/"
+      "https://www.chianticlassico.com/aziende/baciateme/",
+      "https://www.baciateme.it/",
+      "https://www.openstreetmap.org/node/7306527106"
     ],
     "source_type": "official",
     "accessed": "2026-10-22",
-    "lonlat": null,
+    "address": "Piazza Zannoni 7, 50026 San Casciano in Val di Pesa",
+    "lonlat": [
+      11.1886112,
+      43.6585495
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/7306527106 · OSM housenumber 7 on Piazza Livio Zannoni, San Casciano in Val di Pesa (50026) matches the legal seat on https://www.baciateme.it/ (Sede Legale: Piazza Zannoni 7, 50026, San Casciano in Val di Pesa). Checked 2026-12-13. ODbL. Legal seat, not a vineyard or ownership boundary.",
     "wines": [
       {
         "id": "it-wine-baciate-me-chianti-classico-unmonte",
@@ -162023,14 +162031,21 @@
     "name": "Capraia",
     "region": "chianti-classico",
     "kind": "winery",
-    "village": "",
+    "village": "Castellina in Chianti",
     "site": "https://www.roccadicastagnoli.com",
     "sources": [
-      "https://www.chianticlassico.com/aziende/capraia/"
+      "https://www.chianticlassico.com/aziende/capraia/",
+      "https://www.chianticlassico.com/aziende/"
     ],
     "source_type": "official",
     "accessed": "2026-10-22",
-    "lonlat": null,
+    "address": "Località Castagnoli, Castellina in Chianti 53013 Siena",
+    "lonlat": [
+      11.4534353,
+      43.4427636
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.chianticlassico.com/aziende/capraia/ · Consorzio Chianti Classico member-map marker named Capraia, published with Località Castagnoli, Castellina in Chianti. Checked 2026-12-13. The point lies inside the Regione Toscana Chianti Classico DOCG polygon (CC BY 4.0). Not an OSM housenumber and not a vineyard or ownership boundary.",
     "wines": [
       {
         "id": "it-wine-capraia-chianti-classico-capraia",
@@ -164450,14 +164465,21 @@
     "name": "Cennatoio Inter Vineas",
     "region": "chianti-classico",
     "kind": "winery",
-    "village": "",
+    "village": "Greve in Chianti",
     "site": "https://www.chianticlassico.com/aziende/cennatoio-inter-vineas/",
     "sources": [
-      "https://www.chianticlassico.com/aziende/cennatoio-inter-vineas/"
+      "https://www.chianticlassico.com/aziende/cennatoio-inter-vineas/",
+      "https://www.chianticlassico.com/aziende/"
     ],
     "source_type": "official",
     "accessed": "2026-10-22",
-    "lonlat": null,
+    "address": "Via San Leolino 35/39, Panzano in Chianti, Greve in Chianti 50022 Firenze",
+    "lonlat": [
+      11.3129592,
+      43.5342237
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.chianticlassico.com/aziende/cennatoio-inter-vineas/ · Consorzio Chianti Classico member-map marker named Cennatoio Inter Vineas, published with Via San Leolino 35/39, Panzano in Chianti. Checked 2026-12-13. The point lies inside the Regione Toscana Chianti Classico DOCG polygon (CC BY 4.0). Not an OSM housenumber and not a vineyard or ownership boundary.",
     "wines": []
   },
   {
@@ -168353,14 +168375,21 @@
     "name": "Maurizio Alongi",
     "region": "chianti-classico",
     "kind": "winery",
-    "village": "",
+    "village": "Gaiole in Chianti",
     "site": "https://www.maurizioalongi.it",
     "sources": [
-      "https://www.chianticlassico.com/aziende/maurizio-alongi/"
+      "https://www.chianticlassico.com/aziende/maurizio-alongi/",
+      "https://www.chianticlassico.com/aziende/"
     ],
     "source_type": "official",
     "accessed": "2026-10-22",
-    "lonlat": null,
+    "address": "Località La Casetta 30, Gaiole in Chianti 53013 Siena",
+    "lonlat": [
+      11.4342303,
+      43.4673074
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.chianticlassico.com/aziende/maurizio-alongi/ · Consorzio Chianti Classico member-map marker named Maurizio Alongi, published with Località La Casetta 30, Gaiole in Chianti. Checked 2026-12-13. The point lies inside the Regione Toscana Chianti Classico DOCG polygon (CC BY 4.0). Not an OSM housenumber and not a vineyard or ownership boundary.",
     "wines": [
       {
         "id": "it-wine-maurizio-alongi-chianti-classico-gran-selezione-vigna-barbischio",
@@ -178484,15 +178513,22 @@
     "name": "FEUDO VAGLIASINDI",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Randazzo",
     "site": "https://www.feudovagliasindi.it/",
     "sources": [
       "https://thewinesofetna.com/producers/feudo-vagliasindi/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/1897"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/1897",
+      "https://www.openstreetmap.org/node/10895064417"
     ],
     "source_type": "official",
     "accessed": "2026-10-22",
-    "lonlat": null,
+    "address": "SP89, Randazzo",
+    "lonlat": [
+      15.002794,
+      37.8890225
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/10895064417 · OSM node named Feudo Vagliasindi carries website https://www.feudovagliasindi.it/ and tourism=hotel, on SP89 in Randazzo. Checked 2026-12-13. ODbL. Hotel node linked to the producer site, not a vineyard or ownership boundary.",
     "wines": []
   },
   {
