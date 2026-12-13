@@ -36,7 +36,7 @@ import {
 import { appellationLabel, appellationLabelLayers, applyToggles, syncBuildings, extraLabelLayers, type LayerToggles } from "./extraLayers";
 import { registerRetryProtocol } from "./retry";
 import { franceOverview } from "./franceLayers";
-import { chooseMapHit, type MapHit } from "./pickHit";
+import { avaLabelHit, chooseMapHit, type MapHit } from "./pickHit";
 
 export interface FocusRequest {
   bbox: [number, number, number, number];
@@ -405,7 +405,7 @@ export function MapView(props: Props) {
       const regionLayers=map.getStyle().layers.filter(l=>l.id.endsWith("-boundary-fill")).map(l=>l.id);
       const municipalLayers=map.getStyle().layers.filter(l=>/-municipal-boundary-(hit|label|outline)$/.test(l.id)).map(l=>l.id);
       const geoLayers=map.getStyle().layers.filter(l=>/-geography-(fill|label)$/.test(l.id)).map(l=>l.id);
-      const layers = [...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-cru-label", "cp-cru-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-fill", "france-cru-overview-label", "france-overview-label", "france-label", "france-fill"].filter(shown);
+      const layers = [...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-cru-label", "cp-cru-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "ava-parent-label", "ava-selected-label", "ava-label", "ava-fill", "france-cru-overview-label", "france-overview-label", "france-label", "france-fill"].filter(shown);
       if (!layers.length) return null;
       return chooseMapHit(map.queryRenderedFeatures(point, { layers }), {
         geoLayers, municipalLayers, regionLayers, zoom: map.getZoom(),
@@ -475,10 +475,14 @@ export function MapView(props: Props) {
         const h = pickHit(e.point);
         avaChoice.remove();
         if (h?.kind === "ava") {
+          const labelLayers = ["ava-parent-label", "ava-selected-label", "ava-label"].filter(shown);
+          const labelled = labelLayers.length ? avaLabelHit(map.queryRenderedFeatures(e.point, {layers: labelLayers})) : null;
+          if (labelled) { state.current.onPickFeature("ava", labelled.id); return; }
           const labels = state.current.config.avaLabels ?? [];
           const hits = specificAVAs(map.queryRenderedFeatures(e.point,{layers:["ava-fill"]}).map(f=>({
             id:String(f.properties.id),name:String(f.properties.name),
             within:labels.find(label=>label.id===f.properties.id)?.within ?? [],
+            broad:f.properties.broad === true || f.properties.broad === "true",
           })));
           if (hits.length > 1) {
             const content = document.createElement("div");

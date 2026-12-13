@@ -73,6 +73,22 @@ it("keeps a Bordeaux appellation ahead of a France fill on the same point", () =
   ], 12, { geoLayers: [] })).toEqual({ kind: "bx", id: "margaux", name: "name:margaux" });
 });
 
+it("opens a parent AVA from its label and a leaf from the fill underneath", () => {
+  expect(hit([
+    feature("ava-fill", { id: "leaf", name: "Alexander Valley", s: 10 }),
+    feature("ava-fill", { id: "parent", name: "Northern Sonoma", s: 1 }),
+    feature("ava-parent-label", { id: "parent", name: "Northern Sonoma" }),
+  ], 9, { geoLayers: [] })).toEqual({ kind: "ava", id: "parent", name: "Northern Sonoma" });
+  expect(hit([
+    feature("ava-fill", { id: "leaf", name: "Alexander Valley", s: 10 }),
+    feature("ava-fill", { id: "parent", name: "Northern Sonoma", s: 1 }),
+  ], 9, { geoLayers: [] })).toEqual({ kind: "ava", id: "leaf", name: "Alexander Valley" });
+  expect(hit([
+    feature("ava-label", { id: "leaf", name: "Alexander Valley" }),
+    feature("vineyard-dot", { id: "v1", name: "Clos" }),
+  ], 10, { geoLayers: [] })).toMatchObject({ kind: "vineyard", id: "v1" });
+});
+
 it("still prefers a vineyard, then the basin fill, and an Italian unit with no France AOC", () => {
   const vineyard = feature("vineyard-fill", { id: "v1", name: "Clos" });
   expect(hit([basin, vineyard])).toMatchObject({ kind: "vineyard", id: "v1", name: "Clos" });

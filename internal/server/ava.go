@@ -121,7 +121,9 @@ func (s *Server) loadAVA(dir string) error {
 	if len(d.Entries) == 0 {
 		return fmt.Errorf("empty AVA dataset")
 	}
-	// Containment comes from the published AVA relations, never area or camera size.
+	// Containment comes from the published Within names, never area or camera size.
+	// An AVA is broad when another AVA in this dataset lists it as a parent.
+	// Partial overlaps are not containment. The map fills only the leaves.
 	parents := map[string]bool{}
 	for _, entry := range d.Entries {
 		for _, name := range entry.Within {

@@ -40,6 +40,20 @@ function franceHit(feats: readonly MapFeature[], zoom: number): MapHit | null {
   return region ? { kind: "region", id: region.id, name: region.name } : null;
 }
 
+const AVA_LABEL_LAYERS = ["ava-parent-label", "ava-selected-label", "ava-label"] as const;
+
+/** The AVA name under the pointer, preferring a containing parent's label. */
+export function avaLabelHit(feats: readonly MapFeature[]): MapHit | null {
+  for (const layer of AVA_LABEL_LAYERS) {
+    const feature = feats.find(f => f.layer.id === layer);
+    if (!feature) continue;
+    const p = props(feature);
+    if (p.id == null || p.id === "") continue;
+    return { kind: "ava", id: String(p.id), name: String(p.name ?? "") };
+  }
+  return null;
+}
+
 /**
  * Feature under a map click or hover.
  * A reference geography fill such as the Languedoc-Roussillon basin covers
@@ -116,6 +130,9 @@ export function chooseMapHit(feats: readonly MapFeature[], q: HitQuery): MapHit 
   }
   const priorat = top("priorat-paratge-fill") ?? top("priorat-fill");
   if (priorat) return { kind: "priorat", id: props(priorat).id as string, name: props(priorat).name as string };
+  // A parent name sits above the leaf underneath it. The label is the way to open that parent.
+  const avaLabel = avaLabelHit(feats);
+  if (avaLabel) return avaLabel;
   const ava = top("ava-fill");
   if (ava) return { kind: "ava", id: props(ava).id as string, name: props(ava).name as string };
   for (const layer of q.municipalLayers) {
