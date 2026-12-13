@@ -444,7 +444,7 @@
   "5. 문의처": "5. Contact",
   "개인정보 관련 문의도": "For privacy questions, please use the",
   "페이지로 받습니다.": "page.",
-  "시행일: 2026년 12월 11일": "Effective date: 11 December 2026",
+  "시행일: 2026년 12월 13일": "Effective date: 13 December 2026",
   "데이터 오류": "Data correction",
   "기능·콘텐츠 제안": "Feature or content suggestion",
   "보내 주셔서 고맙습니다. 확인한 뒤": "Thank you for your message. After reviewing it, we will",
@@ -1033,7 +1033,7 @@
   "남서": "SW",
   "북서": "NW",
   "부르고뉴·보르도 와인 산지 지도": "Burgundy and Bordeaux wine region map",
-  "브라우저에는 언어 선택과 \"둘러보기 안내를 봤는지\"(localStorage), Google Analytics 쿠키(": "Your browser stores language and tour preferences (localStorage), and Google Analytics cookies (",
+  "브라우저에는 언어 선택, \"둘러보기 안내를 봤는지\", 최근 릴스 바로가기를 닫았는지(localStorage), Google Analytics 쿠키(": "Your browser stores your language, whether you have seen the tour, and whether you closed the latest-Reels shortcut (localStorage), and Google Analytics cookies (",
   "생테밀리옹 2022 프르미에 그랑 크뤼 클라세 {0}": "Saint-Émilion 2022 Premier Grand Cru Classé {0}",
   "생테밀리옹 2022 그랑 크뤼 클라세": "Saint-Émilion 2022 Grand Cru Classé",
   "1855 소테른·바르삭 특1등급 (Premier Cru Supérieur)": "1855 Sauternes and Barsac Premier Cru Supérieur",
@@ -2154,5 +2154,9 @@
   "규정(pliego)에 생산지로 기재된 시·읍(municipio)의 행정 경계입니다. 이 이름은 'Vino de [municipio]' 표기에 쓰일 수 있습니다. 포도밭·소유 경계가 아닙니다.": "Administrative boundary of a municipality listed in the rules (pliego) as part of the production area. Its name can be used as 'Vino de [municipio]'. It is not a vineyard or ownership boundary.",
   "Municipio 행정 경계": "Municipio administrative boundaries",
   "규정 기재 municipio": "Municipio listed in the rules",
-  "행정 경계이며 포도밭·소유 경계가 아닙니다.": "Administrative boundaries, not vineyard or ownership boundaries."
+  "행정 경계이며 포도밭·소유 경계가 아닙니다.": "Administrative boundaries, not vineyard or ownership boundaries.",
+  "최근 릴스에서": "From our latest Reels",
+  "코트 뒤 론 빌라주": "Côtes du Rhône Villages",
+  "쉬드 드 프랑스": "Sud de France",
+  "홈의 최근 릴스 바로가기를 누르면 이동한 산지를 방문 통계로 수집합니다. 릴스 제목, 계정, 영상 주소는 보내지 않습니다.": "Tapping a home-page shortcut under From our latest Reels sends the destination region to visit statistics. Reel titles, account names and video addresses are not sent."
 }

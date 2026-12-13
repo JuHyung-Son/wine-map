@@ -2750,3 +2750,82 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 .approx-note {
   margin: 12px 0 0;
 }
+
+/* Home shortcut to region pages from recent Reels. Own chunk; does not cover the map centre.
+   Mobile keeps the help button (40px at the right). Desktop sits under the search column. */
+.reels-shortcut {
+  position: absolute;
+  z-index: 60;
+  top: 8px;
+  left: 8px;
+  right: 60px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px 0 12px;
+  background: rgba(255, 253, 249, 0.96);
+  border-radius: 22px;
+  box-shadow: var(--float-shadow);
+  pointer-events: auto;
+}
+.reels-shortcut-scroll {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.reels-shortcut-scroll::-webkit-scrollbar { display: none; }
+.reels-shortcut-title {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--wine);
+  white-space: nowrap;
+}
+.reels-shortcut a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 16px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.reels-shortcut a:focus-visible,
+.reels-shortcut-close:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.reels-shortcut-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+.reels-shortcut-pending { background: rgba(255, 253, 249, 0.72); }
+@media (min-width: 721px) {
+  .reels-shortcut {
+    top: 68px;
+    left: 12px;
+    right: auto;
+    width: min(760px, calc(100vw - 280px));
+  }
+}
+@media (max-width: 720px) {
+  .app.with-reels-shortcut .top-left { top: 60px; }
+}
