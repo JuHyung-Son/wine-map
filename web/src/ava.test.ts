@@ -87,10 +87,16 @@ it('translates the county field extent limitation without implying ownership',()
 });
 
 it('distinguishes candidate-area centres from located vineyard estimates',()=>{
- const label=vineyardLayers(true,[],'plan').find(l=>l.id==='vineyard-label');
- expect(JSON.stringify(label?.layout)).toContain('area-estimate');
- expect(JSON.stringify(label?.layout)).toContain('? ');
+ const layers=vineyardLayers(true,[],'plan');
+ const label=layers.find(l=>l.id==='vineyard-label');
+ const dot=layers.find(l=>l.id==='vineyard-dot');
+ expect(JSON.stringify(label?.layout)).not.toContain('? ');
+ expect(JSON.stringify(label?.layout)).not.toContain('area-estimate');
+ expect(JSON.stringify(label?.layout)).toContain('≈ ');
+ expect(JSON.stringify(dot?.paint)).toContain('area-estimate');
+ expect(dot?.paint).toMatchObject({'circle-opacity':['case',['==',['get','location_method'],'area-estimate'],0,1]});
  expect(JSON.stringify(label?.layout)).toContain('location_label');
  setLocale('en');
  expect(translate('후보 범위 반경:')).toBe('Candidate-area radius:');
+ expect(translate('포도밭은 수록된 구역만 표시합니다. 소유 경계가 아닙니다. 빈 원은 위치 미확인 지역 추정입니다.')).toBe('Only included vineyard areas are shown, not ownership boundaries. An open circle marks an unverified candidate-area estimate.');
 });
