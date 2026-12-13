@@ -77,7 +77,8 @@ export function franceStyle(available: boolean, shown: boolean, picked: string[]
       { id: "france-hover-line", type: "line", source: "france", "source-layer": "outlines", filter: ["==", ["get", "id"], ""], minzoom: FRANCE_OUTLINE_ZOOM, layout, paint: { "line-color": C.hover, "line-width": C.hoverWidth } },
       { id: "france-pick-fill", type: "fill", source: "france", "source-layer": "areas", filter, minzoom: 6, maxzoom: FRANCE_OUTLINE_ZOOM, layout, paint: { "fill-color": C.selected, "fill-opacity": 0.53 } },
       { id: "france-pick-line", type: "line", source: "france", "source-layer": "outlines", filter, minzoom: FRANCE_OUTLINE_ZOOM, layout: { ...layout, "line-join": "round" }, paint: { "line-color": C.selected, "line-width": C.selectedWidth } },
-      { id: "france-overview-label", type: "symbol", source: "france-overview", minzoom: 6, maxzoom: FRANCE_OVERVIEW_END, layout: { ...layout, "text-field": ["get", "name"], "text-font": ["Source Sans Pro Semibold"], "text-size": ["interpolate", ["linear"], ["zoom"], 6, 13, 9, 18], "text-padding": 12 }, paint: {
+      // Names use the map's minimum zoom (MapView minZoom 5). Fills start at 6, so the country view is labels, not an outline with no name.
+      { id: "france-overview-label", type: "symbol", source: "france-overview", minzoom: 5, maxzoom: FRANCE_OVERVIEW_END, layout: { ...layout, "text-field": ["get", "name"], "text-font": ["Source Sans Pro Semibold"], "text-size": ["interpolate", ["linear"], ["zoom"], 5, 13, 9, 18], "text-padding": 12 }, paint: {
         "text-color": sat ? regional : C.ink, "text-halo-color": sat ? C.halo : "#fffdf9", "text-halo-width": 1.8,
       } },
       // Tile labels start at FRANCE_OVERVIEW_END; cru names fill the step just before it (the Beaujolais region view).

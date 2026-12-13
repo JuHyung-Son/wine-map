@@ -12,7 +12,7 @@ type Collection = {
     nimes: string;
     hole: string;
   };
-  features: { properties: { id: string; name: string }; geometry: Polygon | { type: "Point"; coordinates: number[] } }[];
+  features: { properties: { id: string; name: string; label_min_zoom?: number }; geometry: Polygon | { type: "Point"; coordinates: number[] } }[];
 };
 
 const data = JSON.parse(rawBasin) as Collection;
@@ -38,6 +38,7 @@ describe("Languedoc-Roussillon basin", () => {
     expect(data.features.map(feature => feature.properties.id)).toEqual(["lr-basin", "lr-basin-label"]);
     expect(data.features[0].geometry.type).toBe("Polygon");
     expect(data.features[1].properties.name).toBe("Languedoc-Roussillon basin\n(renamed Sud de France)");
+    expect(data.features[1].properties.label_min_zoom).toBe(7);
     expect(data.features[1].geometry).toEqual({ type: "Point", coordinates: [3.7, 44.05] });
     expect(data.provenance.license).toBe("Licence Ouverte 2.0");
     expect(data.provenance.excluded_gard_communes_2014).toBe(111);

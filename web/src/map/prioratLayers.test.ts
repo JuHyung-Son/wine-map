@@ -8,6 +8,8 @@ it('keeps regional layers independent from navigation and honours the grade togg
  const fill=layers.find(l=>l.id==='priorat-fill');
  if(fill?.type!=='fill')throw Error('missing fill');
  expect(fill.filter).toBeUndefined();
+ expect(fill.minzoom).toBe(8);
+ expect(layers.find(l=>l.id==='priorat-outline')?.minzoom).toBe(8);
  expect(layers.find(l=>l.id==='priorat-label')?.minzoom).toBe(10);
  expect(prioratLayers(false,[]).every(l=>l.layout?.visibility==='none')).toBe(true);
  expect(prioratSources().priorat.type).toBe('geojson');
