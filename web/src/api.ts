@@ -397,7 +397,7 @@ export const api = {
   tour: () => getJSON<TourStop[]>("/api/tour"),
   history: () => getJSON<HistoryEvent[]>("/api/history"),
   /** contact form; rejects with the server's Korean message */
-  contact: async (body: { kind: string; message: string; reply: string; page: string; website: string }) => {
+  contact: async (body: { kind: string; message: string; reply: string; page: string; website: string; region?: string }) => {
     const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (res.ok) return;
     const msg = await res

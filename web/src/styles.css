@@ -563,6 +563,24 @@ input:focus-visible,
   color: var(--muted);
 }
 
+.visit-intent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.visit-intent .btn {
+  font-size: 13px;
+}
+
+.visit-intent p,
+.visit-intent .note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
 .facts {
   display: grid;
   grid-template-columns: 70px 1fr;

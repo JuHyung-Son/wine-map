@@ -73,6 +73,8 @@ func TestRejectsInvalid(t *testing.T) {
 	long := strings.Repeat("가", MaxMessage+1)
 	cases := map[string]string{
 		"kind":     `{"kind":"spam","message":"x"}`,
+		"region":   `{"kind":"visit","message":"x","region":"a@b.com"}`,
+		"regionUp": `{"kind":"visit","message":"x","region":"Bordeaux"}`,
 		"empty":    `{"kind":"other","message":"   "}`,
 		"long":     `{"kind":"other","message":"` + long + `"}`,
 		"email":    `{"kind":"other","message":"x","reply":"not an email"}`,
@@ -94,6 +96,27 @@ func TestRejectsInvalid(t *testing.T) {
 	// exactly the limit is fine
 	if w := post(t, New(t.TempDir()), `{"kind":"other","message":"`+strings.Repeat("가", MaxMessage)+`"}`, ""); w.Code != http.StatusNoContent {
 		t.Fatalf("at limit: %d", w.Code)
+	}
+}
+
+func TestVisitIntentStoresRegionWithoutReply(t *testing.T) {
+	dir := t.TempDir()
+	w := post(t, New(dir), `{"kind":"visit","message":"Tell me when the Barolo guide is ready.","region":"barolo","page":"/contact?kind=visit&region=barolo"}`, "")
+	if w.Code != http.StatusNoContent {
+		t.Fatalf("code %d %s", w.Code, w.Body)
+	}
+	ms := spooled(t, dir)
+	if len(ms) != 1 {
+		t.Fatalf("%d files", len(ms))
+	}
+	m := ms[0]
+	if m.Kind != "visit" || m.Region != "barolo" || m.Reply != "" || m.Message != "Tell me when the Barolo guide is ready." {
+		t.Fatalf("%+v", m)
+	}
+	files, _ := filepath.Glob(filepath.Join(dir, "*.json"))
+	b, _ := os.ReadFile(files[0])
+	if strings.Contains(string(b), "@") {
+		t.Fatal("stored file contains an address")
 	}
 }
 
