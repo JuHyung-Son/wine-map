@@ -1,6 +1,11 @@
-import type {LayerSpecification, SourceSpecification} from 'maplibre-gl';
-import {CARTOGRAPHY as C} from './cartography';
+import type {ExpressionSpecification, LayerSpecification, SourceSpecification} from 'maplibre-gl';
+import {CARTOGRAPHY as C, REGION_DETAIL_ZOOM} from './cartography';
 import type {RegionConfig} from '../regions';
+
+// Hold the overview paint through z8, then restore the original detail stops at z9.
+function overviewPaint(overview: number, detail: number | ExpressionSpecification): ExpressionSpecification {
+  return ['interpolate', ['linear'], ['zoom'], REGION_DETAIL_ZOOM - 1, overview, REGION_DETAIL_ZOOM, detail];
+}
 
 /** Lightweight whole-region boundaries; independent of navigation selection. */
 export function regionBoundaries(regions: RegionConfig[], enabled: boolean) {
@@ -21,10 +26,15 @@ export function regionBoundaries(regions: RegionConfig[], enabled: boolean) {
     const id = `${region.id}-boundary`;
     sources[id] = {type:'geojson',data:region.boundary.url,attribution:region.boundary.attribution};
     const layout = {visibility:enabled?'visible' as const:'none' as const};
+    const color: ExpressionSpecification = ['coalesce',['get','color'],region.boundary.color];
+    const detailWidth = region.originClassification ? 3.5 : 2.5;
     const cap = region.boundary.maxzoom == null ? {} : {maxzoom: region.boundary.maxzoom};
     layers.push(
-      {id:`${id}-fill`,type:'fill',source:id,...cap,layout,paint:{'fill-color':['coalesce',['get','color'],region.boundary.color],'fill-opacity':['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26]}},
-      {id:`${id}-outline`,type:'line',source:id,...cap,layout,paint:{'line-dasharray':region.boundary.approx?[3,2]:[1,0],'line-color':region.boundary.color,'line-width':['interpolate',['linear'],['zoom'],7,1.5,11,region.originClassification?3.5:2.5,15,3]}},
+      {id:`${id}-fill`,type:'fill',source:id,...cap,layout,paint:{'fill-color':color,
+        'fill-opacity':overviewPaint(0.2,['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26])}},
+      {id:`${id}-outline`,type:'line',source:id,...cap,layout,paint:{'line-dasharray':region.boundary.approx?[3,2]:[1,0],
+        'line-color':['interpolate',['linear'],['zoom'],8,['to-color',color],REGION_DETAIL_ZOOM,region.boundary.color],
+        'line-width':['interpolate',['linear'],['zoom'],8,1,REGION_DETAIL_ZOOM,(1.5+detailWidth)/2,11,detailWidth,15,3]}},
       // An empty label hides that feature's name (the Rioja DOCa ring, the Priorat polygon) so a separate name point can carry it.
       {id:`${id}-label`,type:'symbol',source:id,maxzoom:region.boundary.labelMaxzoom??Math.min(11,region.boundary.maxzoom??11),filter:['!=',['coalesce',['get','label'],['get','D_DO'],''],''],layout:{...layout,'text-field':['coalesce',['get','label'],['get','D_DO']],'text-font':['Source Sans Pro Semibold'],'text-size':16},paint:{'text-color':'#fff1d2','text-halo-color':'#352821','text-halo-width':2}},
     );
@@ -70,7 +80,8 @@ export function regionalContext(regions: RegionConfig[], satellite: boolean) {
   if(!c||sources[c.id]) continue;
   sources[c.id]={type:'geojson',data:c.url,attribution:c.attribution};
   layers.push(
-   {id:`${c.id}-outline`,type:'line',source:c.id,minzoom:4,maxzoom:8.5,filter:['==',['geometry-type'],'Polygon'],paint:{'line-color':'#8899a5','line-width':1.5,'line-dasharray':[3,3]}},
+   {id:`${c.id}-fill`,type:'fill',source:c.id,minzoom:4,maxzoom:8.5,filter:['==',['geometry-type'],'Polygon'],paint:{'fill-color':c.legend.items[0][0],'fill-opacity':['interpolate',['linear'],['zoom'],8,0.2,8.5,0]}},
+   {id:`${c.id}-outline`,type:'line',source:c.id,minzoom:4,maxzoom:8.5,filter:['==',['geometry-type'],'Polygon'],paint:{'line-color':c.legend.items[0][0],'line-width':1,'line-dasharray':[3,3]}},
    {id:`${c.id}-label`,type:'symbol',source:c.id,minzoom:4.5,maxzoom:8.5,filter:['==',['geometry-type'],'Point'],layout:{'text-field':['get','name'],'text-font':['Source Sans Pro Semibold'],'text-size':15,'text-letter-spacing':0.08},paint:{'text-color':satellite?'#fff':'#34434e','text-halo-color':satellite?'#28332e':'#fff','text-halo-width':2}},
   );
  }
@@ -83,11 +94,12 @@ export function geographicalBoundaries(regions: RegionConfig[], enabled: boolean
  for(const r of regions) {
   const g=r.geographicalBoundaries;if(!g||sources[g.id])continue;
   sources[g.id]=g.tiles?{type:'vector',tiles:[g.tiles],bounds:g.bounds,minzoom:7,maxzoom:14,attribution:g.attribution}:{type:'geojson',data:g.url,attribution:g.attribution};
+  const overview = (g.minzoom ?? REGION_DETAIL_ZOOM) < REGION_DETAIL_ZOOM;
   const areas=g.tiles?{'source-layer':'areas'}:{},outlines=g.tiles?{'source-layer':'outlines'}:{},labels=g.tiles?{'source-layer':'labels'}:{};
   const layout={visibility:enabled?'visible' as const:'none' as const};
   layers.push(
-   {id:`${g.id}-geography-fill`,...areas,type:'fill',source:g.id,minzoom:g.minzoom??9,filter:['all',['==',['geometry-type'],'Polygon'],['>=',['zoom'],g.minzoom??['coalesce',['get','min_display_zoom'],9]],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]],layout,paint:{'fill-color':g.color??['get','color'],'fill-opacity':g.fillOpacity??['interpolate',['linear'],['zoom'],9,0.18,11,0.14,13,0.045,15,0.015]}},
-   {id:`${g.id}-geography-outline`,...outlines,type:'line',source:g.id,minzoom:g.minzoom??9,filter:['all',['==',['geometry-type'],g.tiles?'LineString':'Polygon'],['>=',['zoom'],g.minzoom??['coalesce',['get','min_display_zoom'],9]],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]],layout,paint:{'line-color':g.color??(satellite?'#e9ddc8':'#6e5b4b'),'line-opacity':g.color?1:0.65,'line-width':g.overviewLineWidth==null?['interpolate',['linear'],['zoom'],9,2,12,2,16,2]:['interpolate',['linear'],['zoom'],g.minzoom??6,g.overviewLineWidth,9,2,12,2,16,2],'line-dasharray':['case',['==',['get','approx'],true],['literal',[3,2]],['literal',[1,0]]]}},
+   {id:`${g.id}-geography-fill`,...areas,type:'fill',source:g.id,minzoom:g.minzoom??9,filter:['all',['==',['geometry-type'],'Polygon'],['>=',['zoom'],g.minzoom??['coalesce',['get','min_display_zoom'],9]],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]],layout,paint:{'fill-color':g.color??['get','color'],'fill-opacity':overview && g.fillOpacity!=null ? overviewPaint(0.2,g.fillOpacity) : g.fillOpacity??['interpolate',['linear'],['zoom'],9,0.18,11,0.14,13,0.045,15,0.015]}},
+   {id:`${g.id}-geography-outline`,...outlines,type:'line',source:g.id,minzoom:g.minzoom??9,filter:['all',['==',['geometry-type'],g.tiles?'LineString':'Polygon'],['>=',['zoom'],g.minzoom??['coalesce',['get','min_display_zoom'],9]],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]],layout,paint:{'line-color':g.color??(satellite?'#e9ddc8':'#6e5b4b'),'line-opacity':g.color?1:0.65,'line-width':overview ? overviewPaint(1,2) : 2,'line-dasharray':['case',['==',['get','approx'],true],['literal',[3,2]],['literal',[1,0]]]}},
    {id:`${g.id}-geography-label`,...labels,type:'symbol',source:g.id,minzoom:g.labelMinzoom??10,filter:['all',['==',['geometry-type'],'Point'],['>=',['zoom'],g.labelMinzoom??['coalesce',['get','label_min_zoom'],10]],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]],layout:{...layout,'text-field':['get','name'],'text-padding':14,'text-font':['Source Sans Pro Semibold'],'text-size':['interpolate',['linear'],['zoom'],10,14,13,15,16,16]},paint:{'text-color':g.color??(satellite?C.text:C.ink),'text-halo-color':satellite?C.halo:'#fff','text-halo-width':1.5}},
    {id:`${g.id}-geography-pick`,...outlines,type:'line',source:g.id,minzoom:g.minzoom??9,filter:['all',['==',['geometry-type'],g.tiles?'LineString':'Polygon'],['in',['get','id'],['literal',picked]]],layout,paint:{'line-color':C.selected,'line-width':3.5}},
    {id:`${g.id}-geography-hover`,...outlines,type:'line',source:g.id,minzoom:g.minzoom??9,filter:['==',['get','id'],''],layout,paint:{'line-color':C.hover,'line-width':C.hoverWidth}},

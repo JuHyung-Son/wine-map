@@ -35,11 +35,12 @@ import { readVisibleLegend } from './legend';
 import type { Map as MLMap } from 'maplibre-gl';
 it('reads region colours from visible features rather than broad/local AVA status',()=>{
  const map={
-  getLayer:(id:string)=>id==='ava-fill'?{}:undefined,
+  getZoom:()=>11,
+  getLayer:(id:string)=>id==='ava-fill'?{isHidden:()=>false}:undefined,
   getStyle:()=>({sources:{}}),
   queryRenderedFeatures:()=>['sonoma','napa','sonoma'].map(region=>({layer:{id:'ava-fill'},properties:{region,broad:false}})),
  } as unknown as MLMap;
- expect(readVisibleLegend(map)).toEqual({layers:['ava-fill'],avaRegions:['napa','sonoma']});
+ expect(readVisibleLegend(map)).toEqual({overview:false,layers:['ava-fill'],avaRegions:['napa','sonoma']});
 });
 
 it('shows a shared municipal legend once when both Piemonte regions are visible',()=>{
@@ -68,4 +69,23 @@ it('uses the same Etna reference colour in map and legend, not a DOC classificat
   expect(rows[0].items).toEqual([['#f0b56d','≈ 재구성 참고 구역']]);
   expect(rows[0].note).toContain('일부');
  }
+});
+
+it('queries only active layers and counts only groups rendered inside the viewport',()=>{
+ const map={
+  getZoom:()=>7,
+  getLayer:(id:string)=>{
+   if(id==='aoc-fill')return {isHidden:()=>true};
+   if(id==='rioja-municipal-boundary-outline')return {isHidden:(zoom:number)=>zoom<11};
+   if(['italy-context-fill','ribera-boundary-fill','rioja-boundary-outline'].includes(id))return {isHidden:()=>false};
+  },
+  getStyle:()=>({sources:{}}),
+  queryRenderedFeatures:({layers}:{layers:string[]})=>{
+   expect(layers.sort()).toEqual(['italy-context-fill','ribera-boundary-fill','rioja-boundary-outline']);
+   return layers.filter(id=>!id.startsWith('ribera')).map(id=>({layer:{id}}));
+  },
+ } as unknown as MLMap;
+ const rows=visibleLegendRows(readVisibleLegend(map),'plan',{});
+ expect(rows.map(r=>r.name).sort()).toEqual(['DOCa·지역 경계','행정 참고 경계']);
+ expect(rows.every(r=>r.overview)).toBe(true);
 });

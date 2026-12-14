@@ -986,7 +986,8 @@ input:focus-visible,
 }
 
 /* the open layer card would cover the stacked legends */
-.layers.open + .legends {
+.layers.open + .legends,
+.layers.open + .compact-legend {
   visibility: hidden;
 }
 
@@ -1194,7 +1195,8 @@ input:focus-visible,
   left: calc(var(--panel-w) + 24px);
 }
 
-.app.with-profile .legend {
+.app.with-profile .legend,
+.app.with-profile .compact-legend {
   display: none;
 }
 
@@ -1796,7 +1798,8 @@ a.action {
   font-weight: 600;
 }
 /* the story card sits where the legend is */
-.app:has(.story-card) .legends {
+.app:has(.story-card) .legends,
+.app:has(.story-card) .compact-legend {
   display: none;
 }
 @media (max-width: 720px) {
@@ -2680,15 +2683,41 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 .scene-ctrl { position: relative; }
 .creation-tools-label { display: none; }
 
+.compact-legend { position: relative; }
+.compact-legend > summary {
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--float-shadow);
+  cursor: pointer;
+}
+.place-tools > summary:focus-visible, .compact-legend > summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+.compact-legend .legends {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  width: 420px;
+  max-height: 50dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--float-shadow);
+}
+.compact-legend .legend { padding: 6px; box-shadow: none; background: none; backdrop-filter: none; border-radius: 0; }
+.compact-legend .legend-info p { position: static; width: auto; padding: 8px 0; box-shadow: none; }
+
 @media (max-width: 720px) {
   .place-tools { border-bottom: 1px solid var(--line); }
   .place-tools > summary { padding: 10px 24px; min-height: 44px; cursor: pointer; color: var(--wine); }
-  .place-tools > summary:focus-visible, .mobile-legend > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
   .mobile-legend { position: absolute; left: 94px; bottom: 22px; z-index: 7; }
-  .mobile-legend > summary { padding: 12px; min-height: 44px; border-radius: var(--radius); background: var(--paper); box-shadow: var(--float-shadow); cursor: pointer; }
-  .mobile-legend .legends { position: absolute; bottom: 54px; left: 0; width: min(280px, calc(100vw - 164px)); max-width: none; max-height: 35dvh; overflow: auto; padding: 8px; background: var(--paper); border-radius: var(--radius); box-shadow: var(--float-shadow); }
-  .mobile-legend .legend { display: flex; padding: 6px; box-shadow: none; background: none; backdrop-filter: none; border-radius: 0; }
-  .mobile-legend .legend-info p { position: static; width: auto; padding: 8px 0; box-shadow: none; }
+  .mobile-legend > summary { padding: 12px; min-height: 44px; }
+  .mobile-legend .legends { width: min(280px, calc(100vw - 164px)); max-height: 35dvh; }
+  .app.with-panel .mobile-legend .legends { max-width: none; }
   .app.with-panel .mobile-legend { left: 12px; bottom: calc(var(--sheet-h) + 12px); }
   .app:has(.layers.open) .mobile-legend, .app:has(.annotation-panel) .mobile-legend { visibility: hidden; }
   .maplibregl-ctrl-group button { width: 44px !important; height: 44px !important; }

@@ -79,9 +79,9 @@ it('shows collected Etna references from overview with consistent colour, with a
  for(const satellite of [true,false]){
   const {layers}=geographicalBoundaries(REGION_LIST,true,[],satellite);
   const fill=layers.find(l=>l.id==='etna-contrada-geography-fill');
-  expect(fill).toMatchObject({minzoom:7,paint:{'fill-color':config.color,'fill-opacity':0.25}});
+  expect(fill).toMatchObject({minzoom:7,paint:{'fill-color':config.color,'fill-opacity':['interpolate',['linear'],['zoom'],8,0.2,9,0.25]}});
   expect(fill).toHaveProperty('filter',['all',['==',['geometry-type'],'Polygon'],['>=',['zoom'],7],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]]);
-  expect(layers.find(l=>l.id==='etna-contrada-geography-outline')).toMatchObject({minzoom:7,paint:{'line-color':config.color,'line-width':['interpolate',['linear'],['zoom'],9,2,12,2,16,2]}});
+  expect(layers.find(l=>l.id==='etna-contrada-geography-outline')).toMatchObject({minzoom:7,paint:{'line-color':config.color,'line-width':['interpolate',['linear'],['zoom'],8,1,9,2]}});
   expect(layers.find(l=>l.id==='etna-contrada-geography-label')).toMatchObject({minzoom:8,paint:{'text-color':config.color}});
   // Piemonte / Chianti retain their approved neutral detailed boundary hierarchy.
   expect(layers.find(l=>l.id==='piemonte-mga-geography-outline')).toMatchObject({minzoom:9,paint:{'line-color':satellite?'#e9ddc8':'#6e5b4b'}});
@@ -90,14 +90,15 @@ it('shows collected Etna references from overview with consistent colour, with a
 
 it('draws the Languedoc-Roussillon basin as its own gold line, separate from South West France',()=>{
  for(const id of ['languedoc','roussillon'] as const){
-  expect(REGIONS[id].geographicalBoundaries).toMatchObject({id:'lr-basin',color:'#e8bf69',fillOpacity:0,minzoom:6,labelMinzoom:7,overviewLineWidth:0.45,url:'/data/languedoc-roussillon-basin.geojson'});
+  expect(REGIONS[id].geographicalBoundaries).toMatchObject({id:'lr-basin',color:'#e8bf69',fillOpacity:0,minzoom:6,labelMinzoom:7,url:'/data/languedoc-roussillon-basin.geojson'});
   expect(REGIONS[id].geographicalBoundaries?.legend.items.map(([,label])=>label)).toEqual(['Languedoc-Roussillon basin (renamed Sud de France)']);
  }
  expect(REGIONS['sud-ouest'].geographicalBoundaries).toBeUndefined();
  const {sources,layers}=geographicalBoundaries(REGION_LIST,true);
  expect(sources['lr-basin']).toMatchObject({type:'geojson',data:'/data/languedoc-roussillon-basin.geojson'});
  expect(layers.filter(l=>l.id.startsWith('lr-basin-'))).toHaveLength(5);
- expect(layers.find(l=>l.id==='lr-basin-geography-outline')).toMatchObject({minzoom:6,paint:{'line-color':'#e8bf69','line-width':['interpolate',['linear'],['zoom'],6,0.45,9,2,12,2,16,2]}});
+ expect(layers.find(l=>l.id==='lr-basin-geography-outline')).toMatchObject({minzoom:6,paint:{'line-color':'#e8bf69','line-width':['interpolate',['linear'],['zoom'],8,1,9,2]}});
+ expect(layers.find(l=>l.id==='lr-basin-geography-fill')).toMatchObject({paint:{'fill-color':'#e8bf69','fill-opacity':['interpolate',['linear'],['zoom'],8,0.2,9,0]}});
  expect(layers.find(l=>l.id==='lr-basin-geography-label')?.minzoom).toBe(7);
 });
 
@@ -140,9 +141,9 @@ it('draws the MAPA Priorat ring like a Spanish boundary and keeps the overview n
  const fill=layers.find(l=>l.id==='priorat-boundary-fill');
  const outline=layers.find(l=>l.id==='priorat-boundary-outline');
  const label=layers.find(l=>l.id==='priorat-boundary-label');
- expect(fill).toMatchObject({paint:{'fill-color':['coalesce',['get','color'],'#c47b62'],'fill-opacity':['coalesce',['get','fill_opacity'],0.26]}});
+ expect(fill).toMatchObject({paint:{'fill-color':['coalesce',['get','color'],'#c47b62'],'fill-opacity':['interpolate',['linear'],['zoom'],8,0.2,9,['coalesce',['get','fill_opacity'],0.26]]}});
  expect(fill).not.toHaveProperty('maxzoom');
- expect(outline).toMatchObject({paint:{'line-color':'#c47b62','line-width':['interpolate',['linear'],['zoom'],7,1.5,11,2.5,15,3]}});
+ expect(outline).toMatchObject({paint:{'line-width':['interpolate',['linear'],['zoom'],8,1,9,2,11,2.5,15,3]}});
  expect(outline).not.toHaveProperty('maxzoom');
  expect(label).toMatchObject({maxzoom:10,filter:['!=',['coalesce',['get','label'],['get','D_DO'],''],''],layout:{'text-field':['coalesce',['get','label'],['get','D_DO']]}});
  expect(label).not.toHaveProperty('minzoom');
@@ -165,5 +166,22 @@ it('covers Ribera and Rioja with the Spanish IGN background',()=>{
  for(const r of REGION_LIST.filter(r=>r.id==='ribera'||r.id==='rioja')) {
   expect(r.box[0]).toBeGreaterThanOrEqual(b.bounds[0]);expect(r.box[2]).toBeLessThanOrEqual(b.bounds[2]);
   expect(r.box[1]).toBeGreaterThanOrEqual(b.bounds[1]);expect(r.box[3]).toBeLessThanOrEqual(b.bounds[3]);
+ }
+});
+
+it('uses the fill hue for thin overview strokes and restores feature opacity and parent strokes at detail',()=>{
+ const {layers}=regionBoundaries(REGION_LIST,true);
+ for(const region of REGION_LIST){
+  if(!region.boundary)continue;
+  const color=['coalesce',['get','color'],region.boundary.color];
+  const id=region.id+'-boundary';
+  expect(layers.find(l=>l.id===id+'-fill')?.paint).toMatchObject({
+   'fill-color':color,
+   'fill-opacity':['interpolate',['linear'],['zoom'],8,0.2,9,['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26]],
+  });
+  expect(layers.find(l=>l.id===id+'-outline')?.paint).toMatchObject({
+   'line-color':['interpolate',['linear'],['zoom'],8,['to-color',color],9,region.boundary.color],
+   'line-width':['interpolate',['linear'],['zoom'],8,1,9,region.originClassification?2.5:2,11,region.originClassification?3.5:2.5,15,3],
+  });
  }
 });
