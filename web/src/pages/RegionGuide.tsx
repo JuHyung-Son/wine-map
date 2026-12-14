@@ -9,7 +9,8 @@ import entityEn from '../locales/entityGuides.en.json';
 import entityJa from '../locales/entityGuides.ja.json';
 /** A link under a section: another guide (`kind: 'guide'`, id = slug) or a map item. A map item with its own guide page links to that page. */
 export type GuideLink = {name:string; kind:string; id:string};
-export type GuideCopy = {title:string; /** Heading on the page when it should differ from the <title> text. */ h1?:string; description:string; intro:string; sections:{title:string; text:string; links?:GuideLink[]}[]; limitations:string};
+export type GuideFaq = {q:string; a:string};
+export type GuideCopy = {title:string; /** Heading on the page when it should differ from the <title> text. */ h1?:string; description:string; intro:string; sections:{title:string; text:string; links?:GuideLink[]}[]; limitations:string; faq?:GuideFaq[]};
 export const guideCatalogs = {
  ko:{...ko,regions:{...ko.regions,...entityKo} as Record<string,GuideCopy>},
  en:{...en,regions:{...en.regions,...entityEn} as Record<string,GuideCopy>},
@@ -37,6 +38,7 @@ export function RegionGuide({lang,guide}:{lang:GuideLanguage;guide:Guide}) {
       {copy.sections.map(section=><section key={section.title}><h2>{section.title}</h2><p>{section.text}</p>{section.links&&<ul className="region-links">{section.links.map(link=>{const href=guideLinkHref(lang,guide,link);return href&&<li key={`${link.kind}:${link.id}`}><a href={href}>{link.name}</a></li>;})}</ul>}</section>)}
       <section><h2>{c.explore}</h2><ol>{c.steps.map(step=><li key={step}>{step}</li>)}</ol></section>
       <section><h2>{c.limits}</h2><p>{copy.limitations}</p></section>
+      {copy.faq && copy.faq.length>0 && <section><h2>{c.faq}</h2><dl className="region-faq">{copy.faq.map(item=><div key={item.q}><dt>{item.q}</dt><dd>{item.a}</dd></div>)}</dl></section>}
       <nav aria-label={c.related}><h2>{c.related}</h2><ul>{relatedGuides(guide).map(g=><li key={g.slug}><a href={guidePath(lang,g.slug)}>{regions[g.slug].title}</a></li>)}</ul></nav>
       <section><h2>{c.sources}</h2><ul>{guide.sources.map(source=><li key={source.url}><a href={source.url}>{source.name}</a></li>)}</ul><p>{c.reviewed}: <time dateTime={guide.reviewed ?? '2026-10-27'}>{guide.reviewed ?? '2026-10-27'}</time></p></section>
     </main>
