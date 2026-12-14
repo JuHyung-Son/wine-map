@@ -199,6 +199,32 @@ GA 화면 유입 탭의 세션 주요 이벤트 비율은 모든 지정 핵심 �
 - `region`은 기존 맞춤 측정기준이다. 새 측정기준은 없다. `deploy/ga_setup.py`를 다시 실행하지 않는다. 릴스 제목, 계정, 영상 주소는 파라미터로 보내지 않는다.
 - 닫기는 이 브라우저의 localStorage(`winegis.reelsShortcut`)에만 남고 이벤트로 보내지 않는다. 산지 페이지, 공유 장면, `?region=`·`?focus=`로 이미 도착한 경우에는 바로가기를 띄우지 않는다.
 
+### 2026-12-14 산지 방문 의사 (코드만, GA 설정 변경 없음)
+
+산지 정보 패널의 「이 산지 방문하기」를 누르면 `visit_intent_click`을 보낸다. 예약·광고·제휴 링크는 없고, 패널 안에서 여행 안내가 아직 없다는 문구를 보여 준 뒤 기존 문의 폼을 `kind=visit`과 산지 id로 연다. 문의는 사용자가 보내기 전까지 전송되지 않는다.
+
+| 파라미터 | 값 | 비고 |
+|---|---|---|
+| region | 산지 id (`bordeaux` 등) | 기존 맞춤 측정기준 |
+| region_name | 영어 카탈로그 이름 (`Bordeaux`, `Rhône`) | 새 측정기준으로 등록하지 않음 |
+| country | `france` / `italy` / `spain` / `united_states` | 새 측정기준으로 등록하지 않음. 방문자의 위치가 아님 |
+| page | `map` | 산지 패널이 있는 지도 |
+| ui_language | `en` / `ko` / `ja` | `track()`이 모든 이벤트에 붙이는 기존 측정기준. 별도 `lang` 파라미터는 없다 |
+| selected_region, measurement_version | 기존과 같음 | `measurement_version`은 3 |
+
+이름, 이메일, 문의 내용, URL은 보내지 않는다. `deploy/ga_setup.py`는 바꾸지 않는다. `country`와 `region_name`은 이벤트에 실리지만 맞춤 측정기준으로 등록하기 전에는 표준 보고서 축으로 쓸 수 없다. 산지 id와 화면 언어는 기존 `region`, `ui_language`로 바로 나눌 수 있다.
+
+지표는 **detail_open이 있는 세션 가운데 visit_intent_click도 있는 세션의 비율**이다. 코드는 `detail_open`을 보내지 않는다. GA가 `select_climat`와 `select_feature`로 만든 기존 파생 이벤트다.
+
+GA4 탐색 분석에서 설정 변경 없이 계산한다.
+
+1. 자유 형식 탐색을 만든다.
+2. 세션 세그먼트 A: 이벤트 이름이 `detail_open`인 세션.
+3. 세션 세그먼트 B: 이벤트 이름이 `detail_open`인 세션이면서 이벤트 이름이 `visit_intent_click`인 세션. 순서는 따지지 않는다.
+4. 측정항목은 세션 수. 비율은 B ÷ A.
+
+같은 세션에서 상세를 연 뒤 버튼을 누르는 순서만 보려면 닫힌 퍼널 `detail_open` → `visit_intent_click`의 완료율을 쓴다. 그 완료율은 위 세션 교집합보다 작거나 같다. 버튼을 여러 번 눌러도 세션 비율의 분자는 1이다. `contact_sent`의 `kind=visit`는 문의 전송이고, 방문 의사 클릭과 같지 않다.
+
 ### 2026-12-14 첫 화면 산지 안내
 - 홈(`/`, `/?lang=en` 포함)의 첫 방문에만 짧은 안내와 산지 칩을 띄운다. 칩은 보르도·부르고뉴·바롤로·상파뉴이며, 앱에 카메라 범위와 3D 지형이 있는 산지만 나온다.
 - `hint_shown`은 안내가 보일 때 한 번, `hint_dismiss`는 닫기나 Esc일 때, `quickpick_click`은 칩을 누를 때 보내고 `region`은 그 산지 id다.

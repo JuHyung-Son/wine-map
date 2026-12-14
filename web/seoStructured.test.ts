@@ -6,6 +6,8 @@ import { REGIONS, type RegionId } from "./src/regions";
 
 const shell = '<html lang="en"><head><!--seo:start--><!--seo:end--></head><body><div id="root"></div></body></html>';
 const escapeHtml = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+/** React escapes apostrophes in text nodes. */
+const visibleText = (value: string) => escapeHtml(value).replaceAll("'", "&#x27;");
 type Node = Record<string, unknown>;
 
 function jsonLd(html: string): { raw: string; graph: Node[] }[] {
@@ -20,24 +22,45 @@ function jsonLd(html: string): { raw: string; graph: Node[] }[] {
 const SNIPPETS = [
   {
     path: "/en/regions/bordeaux",
-    title: "Bordeaux Wine Map: 3D Left & Right Bank · WineGIS",
-    description: "Interactive 3D map of Bordeaux appellation boundaries on the Left and Right Bank: Pauillac, Saint-Émilion, villages and 191 classified châteaux.",
+    title: "Bordeaux Wine Map: 3D Appellations & Producers · WineGIS",
+    description: "3D Bordeaux wine map of nested appellation outlines on the Left and Right Bank, with 211 geocoded producers and 191 classified châteaux.",
     h1: "Bordeaux Wine Map: Appellations, Left & Right Bank",
-    mentions: ["3D", "appellation boundaries", "Left", "Right Bank", "Pauillac", "Saint-Émilion", "villages", "191 classified châteaux"],
+    mentions: ["3D", "nested appellation outlines", "Left", "Right Bank", "211 geocoded producers", "191 classified châteaux"],
   },
   {
     path: "/en/regions/burgundy",
-    title: "Burgundy Wine Map: 3D Climats & Villages · WineGIS",
-    description: "Interactive 3D Burgundy map: Chablis, Côte de Nuits and Côte de Beaune appellation boundaries, villages, 33 Grand Crus and domaines.",
+    title: "Burgundy Wine Map: 3D Grand Crus & Villages · WineGIS",
+    description: "3D Burgundy wine map of villages and 33 Grand Cru appellations, each with a page and the wines linked to it.",
     h1: "Burgundy Wine Map: Regions, Villages & Climats",
-    mentions: ["3D", "Chablis", "Côte de Nuits", "Côte de Beaune", "appellation boundaries", "villages", "33 Grand Crus", "domaines"],
+    mentions: ["3D", "villages", "33 Grand Cru", "page", "wines linked"],
   },
   {
     path: "/en/regions/chablis",
-    title: "Chablis Wine Map: 3D Grand Cru Climats · WineGIS",
-    description: "Interactive 3D Chablis map: appellation boundaries across 20 communes, seven Grand Cru climats, Premier Cru sites and producers.",
+    title: "Chablis Wine Map: 3D Grand Cru & Producers · WineGIS",
+    description: "3D Chablis wine map of four appellations across 20 communes, seven Grand Cru climats, Premier Cru sites, producers and the Chablis Grand Cru page.",
     h1: "Map of Chablis: Location, Grand Cru & Premier Cru Climats",
-    mentions: ["3D", "appellation boundaries", "20 communes", "Grand Cru", "Premier Cru", "producers"],
+    mentions: ["3D", "four appellations", "20 communes", "Grand Cru", "Premier Cru", "producers", "Chablis Grand Cru page"],
+  },
+  {
+    path: "/en/regions/champagne",
+    title: "Champagne Wine Map: 3D Grand & Premier Crus · WineGIS",
+    description: "3D Champagne wine map: Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar, 17 Grand Cru and 42 Premier Cru villages, and producers.",
+    h1: "Champagne Wine Map: Grand Cru and Premier Cru Villages",
+    mentions: ["3D", "Montagne de Reims", "Vallée de la Marne", "Côte des Blancs", "Côte des Bar", "17 Grand Cru", "42 Premier Cru", "producers"],
+  },
+  {
+    path: "/en/regions/barolo",
+    title: "Barolo Wine Map: 3D Villages, MGAs & Producers · WineGIS",
+    description: "3D Barolo wine map of the DOCG zone, 170 vineyard MGAs, villages from La Morra to Serralunga d'Alba, and 28 producers.",
+    h1: "Barolo wine map: DOCG Zone, Villages & MGA Areas",
+    mentions: ["3D", "DOCG", "170 vineyard MGAs", "La Morra", "Serralunga d'Alba", "28 producers"],
+  },
+  {
+    path: "/en/regions/alsace",
+    title: "Alsace Wine Map: 3D Grand Cru Appellations · WineGIS",
+    description: "Alsace grand cru map in 3D: all 51 Grand Cru appellations, with Alsace, Crémant d'Alsace and 13 communal denominations.",
+    h1: "Alsace Grand Cru Map: 51 Sites and Appellations",
+    mentions: ["Alsace grand cru map", "3D", "51 Grand Cru", "Crémant d'Alsace", "13 communal denominations"],
   },
 ] as const;
 
@@ -121,6 +144,17 @@ function structuredProblems(lang: GuideLanguage, guide: RegionGuide): string[] {
     else if (longitude < box[0] || latitude < box[1] || longitude > box[2] || latitude > box[3] || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) problems.push(`${path}: geo out of range`);
   }
   if (!html.includes(`rel="canonical" href="${url}"`)) problems.push(`${path}: canonical`);
+  if (copy.faq?.length) {
+    const faq = graph.find((node) => node["@type"] === "FAQPage");
+    const entities = Array.isArray(faq?.mainEntity) ? faq.mainEntity as Node[] : [];
+    if (!faq || entities.length !== copy.faq.length) problems.push(`${path}: FAQPage`);
+    copy.faq.forEach((item, index) => {
+      const question = entities[index];
+      const answer = question?.acceptedAnswer as Node | undefined;
+      if (question?.["@type"] !== "Question" || question.name !== item.q || answer?.["@type"] !== "Answer" || answer.text !== item.a) problems.push(`${path}: FAQ ${index}`);
+      if (!html.includes(`<dt>${visibleText(item.q)}</dt>`) || !html.includes(`<dd>${visibleText(item.a)}</dd>`)) problems.push(`${path}: FAQ visible ${index}`);
+    });
+  }
   return problems;
 }
 
@@ -142,7 +176,7 @@ describe("guide structured data", () => {
     expect(placeOf(bordeaux)?.geo).toMatchObject({ "@type": "GeoCoordinates", latitude: 44.9, longitude: -0.475 });
     expect(placeOf(burgundy)?.["@type"]).toBe("TouristDestination");
     const korean = burgundy.find((node) => node["@type"] === "WebPage");
-    expect(korean?.name).toBe("부르고뉴 와인 지도: 산지, 마을, 클리마 · WineGIS");
+    expect(korean?.name).toBe("부르고뉴 와인 지도: 3D 그랑 크뤼와 마을 · WineGIS");
     expect(korean?.inLanguage).toBe("ko");
   });
 

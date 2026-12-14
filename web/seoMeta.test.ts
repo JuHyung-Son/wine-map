@@ -12,8 +12,8 @@ const head = (path: string) => {
 const PAGES = [
   "/",
   "/en/regions/rhone", "/en/regions/barolo", "/en/regions/bordeaux", "/en/regions/burgundy", "/en/regions/champagne", "/en/regions/chablis", "/en/regions/napa-valley", "/en/regions/alsace", "/en/regions/beaujolais",
-  "/ko/regions/rhone", "/ko/regions/barolo", "/ko/regions/champagne", "/ko/regions/chablis", "/ko/regions/napa-valley",
-  "/ja/regions/rhone", "/ja/regions/barolo", "/ja/regions/champagne", "/ja/regions/chablis", "/ja/regions/napa-valley",
+  "/ko/regions/rhone", "/ko/regions/barolo", "/ko/regions/bordeaux", "/ko/regions/burgundy", "/ko/regions/champagne", "/ko/regions/chablis", "/ko/regions/napa-valley", "/ko/regions/alsace",
+  "/ja/regions/rhone", "/ja/regions/barolo", "/ja/regions/bordeaux", "/ja/regions/burgundy", "/ja/regions/champagne", "/ja/regions/chablis", "/ja/regions/napa-valley", "/ja/regions/alsace",
 ];
 
 describe("search result copy", () => {

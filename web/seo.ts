@@ -74,7 +74,7 @@ function regionCenter(regionId: string): { latitude: number; longitude: number }
 }
 const guideHeading = (copy: { title: string; h1?: string }) => copy.h1 ?? copy.title;
 /** BreadcrumbList plus the place the guide describes. Region guides are a TouristDestination at the box centre; a village, climat or producer is a Place inside its region. */
-export function guideStructuredData(lang: GuideLanguage, guide: GuideRecord, copy: { title: string; h1?: string; description: string }) {
+export function guideStructuredData(lang: GuideLanguage, guide: GuideRecord, copy: { title: string; h1?: string; description: string; faq?: { q: string; a: string }[] }) {
   const url = origin + guidePath(lang, guide.slug);
   const parent = guide.item ? LISTED_REGION_GUIDES.find((item) => item.region === guide.region) : undefined;
   const crumbs: { "@type": "ListItem"; position: number; name: string; item: string }[] = [
@@ -113,7 +113,19 @@ export function guideStructuredData(lang: GuideLanguage, guide: GuideRecord, cop
     primaryImageOfPage: { "@type": "ImageObject", url: `${origin}/brand/winegis-mark.png` },
   };
   if (guide.reviewed && /^\d{4}-\d{2}-\d{2}$/.test(guide.reviewed)) webpage.dateModified = guide.reviewed;
-  return { "@context": "https://schema.org", "@graph": [webpage, { "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: crumbs }, place] };
+  const graph: Record<string, unknown>[] = [webpage, { "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: crumbs }, place];
+  if (copy.faq?.length) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: copy.faq.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    });
+  }
+  return { "@context": "https://schema.org", "@graph": graph };
 }
 function jsonLdScript(data: unknown): string {
   return `<script type="application/ld+json">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>`;

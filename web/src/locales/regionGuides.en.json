@@ -22,13 +22,14 @@
     "privacy": "Privacy",
     "contact": "Report a correction",
     "releases": "Release notes",
-    "disclaimer": "An educational reference, not a legal boundary or ownership survey. Consult the original sources for official definitions."
+    "disclaimer": "An educational reference, not a legal boundary or ownership survey. Consult the original sources for official definitions.",
+    "faq": "Frequently asked questions"
   },
   "regions": {
     "burgundy": {
-      "title": "Burgundy Wine Map: 3D Climats & Villages",
+      "title": "Burgundy Wine Map: 3D Grand Crus & Villages",
       "h1": "Burgundy Wine Map: Regions, Villages & Climats",
-      "description": "Interactive 3D Burgundy map: Chablis, Côte de Nuits and Côte de Beaune appellation boundaries, villages, 33 Grand Crus and domaines.",
+      "description": "3D Burgundy wine map of villages and 33 Grand Cru appellations, each with a page and the wines linked to it.",
       "intro": "Burgundy (Bourgogne) labels name places at four levels: a regional appellation, a village, a Premier Cru climat or a single Grand Cru. This interactive Burgundy wine map puts those names on the ground, from Chablis in the north to the Mâconnais in the south, so you can see where a village or vineyard sits before you compare bottles. This guide covers the five regions, the 84 appellations, the climats of the Côte d'Or and how to read a label before you open the map.",
       "sections": [
         {
@@ -360,14 +361,159 @@
         {
           "title": "Burgundy questions answered",
           "text": "How many appellations does Burgundy have? The BIVB counts 84: 7 regional, 44 village and 33 Grand Cru. Premier Cru climats are not appellations of their own. What is the difference between Premier Cru and Grand Cru? A Premier Cru is a named climat inside a village appellation, so the label shows the village and the climat, as in Chablis Premier Cru Montée de Tonnerre. A Grand Cru is an appellation of its own, and its name replaces the village on the label, as in Corton, Montrachet or Clos de Tart. How many Grand Crus are there and where are they? There are 33: 24 in the Côte de Nuits, 8 in the Côte de Beaune and Chablis Grand Cru. Which grapes matter most? Chardonnay covers 57 percent of the vineyard and Pinot Noir 34 percent, according to the BIVB's 2025 figures. Where do I start on the map? Pick one of the five regions, open a village such as Gevrey-Chambertin or Meursault, then compare the climats inside it."
+        },
+        {
+          "title": "Grand Cru pages",
+          "text": "These Grand Cru appellations each have a page, with the INAO reference boundary and the wines the catalogue links to that name. Charlemagne is a legal appellation the BIVB says is not currently used on labels.",
+          "links": [
+            {
+              "name": "Bâtard-Montrachet",
+              "kind": "climat",
+              "id": "batard-montrachet"
+            },
+            {
+              "name": "Bienvenues-Bâtard-Montrachet",
+              "kind": "climat",
+              "id": "bienvenues-batard-montrachet"
+            },
+            {
+              "name": "Bonnes-Mares",
+              "kind": "climat",
+              "id": "bonnes-mares"
+            },
+            {
+              "name": "Chambertin-Clos de Bèze",
+              "kind": "climat",
+              "id": "chambertin-clos-de-beze"
+            },
+            {
+              "name": "Chapelle-Chambertin",
+              "kind": "climat",
+              "id": "chapelle-chambertin"
+            },
+            {
+              "name": "Charlemagne",
+              "kind": "climat",
+              "id": "charlemagne"
+            },
+            {
+              "name": "Charmes-Chambertin",
+              "kind": "climat",
+              "id": "charmes-chambertin"
+            },
+            {
+              "name": "Chevalier-Montrachet",
+              "kind": "climat",
+              "id": "chevalier-montrachet"
+            },
+            {
+              "name": "Clos de la Roche",
+              "kind": "climat",
+              "id": "clos-de-la-roche"
+            },
+            {
+              "name": "Clos de Tart",
+              "kind": "climat",
+              "id": "clos-de-tart"
+            },
+            {
+              "name": "Clos des Lambrays",
+              "kind": "climat",
+              "id": "clos-des-lambrays"
+            },
+            {
+              "name": "Clos Saint-Denis",
+              "kind": "climat",
+              "id": "clos-saint-denis"
+            },
+            {
+              "name": "Criots-Bâtard-Montrachet",
+              "kind": "climat",
+              "id": "criots-batard-montrachet"
+            },
+            {
+              "name": "Echezeaux",
+              "kind": "climat",
+              "id": "echezeaux"
+            },
+            {
+              "name": "Grands-Echezeaux",
+              "kind": "climat",
+              "id": "grands-echezeaux"
+            },
+            {
+              "name": "Griotte-Chambertin",
+              "kind": "climat",
+              "id": "griotte-chambertin"
+            },
+            {
+              "name": "La Grande Rue",
+              "kind": "climat",
+              "id": "la-grande-rue"
+            },
+            {
+              "name": "La Romanée",
+              "kind": "climat",
+              "id": "la-romanee"
+            },
+            {
+              "name": "La Tâche",
+              "kind": "climat",
+              "id": "la-tache"
+            },
+            {
+              "name": "Latricières-Chambertin",
+              "kind": "climat",
+              "id": "latricieres-chambertin"
+            },
+            {
+              "name": "Mazis-Chambertin",
+              "kind": "climat",
+              "id": "mazis-chambertin"
+            },
+            {
+              "name": "Mazoyères-Chambertin",
+              "kind": "climat",
+              "id": "mazoyeres-chambertin"
+            },
+            {
+              "name": "Richebourg",
+              "kind": "climat",
+              "id": "richebourg"
+            },
+            {
+              "name": "Romanée-Saint-Vivant",
+              "kind": "climat",
+              "id": "romanee-saint-vivant"
+            },
+            {
+              "name": "Ruchottes-Chambertin",
+              "kind": "climat",
+              "id": "ruchottes-chambertin"
+            }
+          ]
         }
       ],
-      "limitations": "The detailed vineyard view focuses on the coverage present in WineGIS, particularly the Côte d’Or. It is not a complete parcel inventory for all Burgundy. INAO reference boundaries, locality names and producer information have different meanings; they do not establish current ownership, and not every producer has a pin. Published totals of Premier Cru climats differ between sources, so use the map and the appellation rules rather than a single count."
+      "limitations": "The detailed vineyard view focuses on the coverage present in WineGIS, particularly the Côte d’Or. It is not a complete parcel inventory for all Burgundy. INAO reference boundaries, locality names and producer information have different meanings; they do not establish current ownership, and not every producer has a pin. Published totals of Premier Cru climats differ between sources, so use the map and the appellation rules rather than a single count.",
+      "faq": [
+        {
+          "q": "How many Grand Crus are on this Burgundy map?",
+          "a": "All 33 Grand Cru appellations: 24 in the Côte de Nuits, 8 in the Côte de Beaune, and Chablis Grand Cru. Each has its own page."
+        },
+        {
+          "q": "How is a Grand Cru different from a Premier Cru?",
+          "a": "A Premier Cru is a named climat inside a village appellation. A Grand Cru is an appellation of its own, so the label shows that name instead of the village."
+        },
+        {
+          "q": "Do the Grand Cru pages list wines?",
+          "a": "Yes. Each page links the wines the catalogue records for that appellation. Those links are not a complete grower list or a map of ownership."
+        }
+      ]
     },
     "barolo": {
-      "title": "Barolo Wine Map in 3D: Villages & MGA Vineyards",
+      "title": "Barolo Wine Map: 3D Villages, MGAs & Producers",
       "h1": "Barolo wine map: DOCG Zone, Villages & MGA Areas",
-      "description": "Interactive 3D Barolo wine map: the DOCG zone, 170 vineyard MGAs and 11 communal MGAs, villages from La Morra to Serralunga d'Alba, and producers.",
+      "description": "3D Barolo wine map of the DOCG zone, 170 vineyard MGAs, villages from La Morra to Serralunga d'Alba, and 28 producers.",
       "intro": "This Barolo wine map shows the DOCG zone, villages, MGA areas and producer locations in 3D. Barolo is a red wine made only from Nebbiolo in the Langhe hills of Piedmont, a few kilometres south of the city of Alba. Its place names are easier to follow once you separate the DOCG, the communes, the MGA (additional geographical mentions) and individual producers, and this guide explains each level before you open the map.",
       "sections": [
         {
@@ -425,7 +571,21 @@
           "text": "A producer marker can help locate the winery, but it does not prove ownership or identify every vineyard supplying a wine. WineGIS places 28 Barolo producers by address. Use the detail panel and its sources to distinguish a producer's address from a named geographical area, and remember that a winery in one village can make wine from an MGA in another. Producer markers on the map are an orientation aid, not a ranking, and the list is a selection rather than a complete directory of Barolo wineries."
         }
       ],
-      "limitations": "WineGIS shows the official DOCG production zone, 170 vineyard MGA outlines marked as approximate, three municipal reference outlines and 28 producer locations. Municipal outlines are drawn only for Barolo, Castiglione Falletto and Serralunga d'Alba, the three communes that lie entirely inside the zone; they are not the DOCG boundary, and MGA areas are not a quality ranking or a vineyard ownership map. Missing geometry is not filled with an invented vineyard outline. Hectare figures come from the Enoteca Regionale del Barolo's 2018 register and change over time."
+      "limitations": "WineGIS shows the official DOCG production zone, 170 vineyard MGA outlines marked as approximate, three municipal reference outlines and 28 producer locations. Municipal outlines are drawn only for Barolo, Castiglione Falletto and Serralunga d'Alba, the three communes that lie entirely inside the zone; they are not the DOCG boundary, and MGA areas are not a quality ranking or a vineyard ownership map. Missing geometry is not filled with an invented vineyard outline. Hectare figures come from the Enoteca Regionale del Barolo's 2018 register and change over time.",
+      "faq": [
+        {
+          "q": "What does this Barolo wine map show?",
+          "a": "The DOCG zone in 3D, outlines for 170 vineyard MGAs, villages from La Morra to Serralunga d'Alba, and 28 producers placed by address."
+        },
+        {
+          "q": "Is an MGA a Grand Cru?",
+          "a": "No. An MGA is an additional geographical mention. This map does not treat MGAs as a Burgundy-style cru ranking."
+        },
+        {
+          "q": "Does a producer pin show the vineyards?",
+          "a": "No. The 28 pins are winery addresses. A winery in one village can make wine from an MGA in another."
+        }
+      ]
     },
     "napa-valley": {
       "title": "Napa Valley Wine Map: AVAs & Winery Locations",
@@ -658,8 +818,8 @@
       "limitations": "Not every Napa Valley vineyard has a verified location in WineGIS. Approximate and unresolved locations remain distinct from confirmed information. AVA map layers are references; the official federal descriptions take precedence. Climate, elevation and soil descriptions summarise the Napa Valley Vintners' AVA profiles, and acreage and grape figures come from its fast-facts sheet, which cites the 2024 Napa County Crop Report; they change over time. Personal markers are your notes, not verified vineyard records."
     },
     "bordeaux": {
-      "title": "Bordeaux Wine Map: 3D Left & Right Bank",
-      "description": "Interactive 3D map of Bordeaux appellation boundaries on the Left and Right Bank: Pauillac, Saint-Émilion, villages and 191 classified châteaux.",
+      "title": "Bordeaux Wine Map: 3D Appellations & Producers",
+      "description": "3D Bordeaux wine map of nested appellation outlines on the Left and Right Bank, with 211 geocoded producers and 191 classified châteaux.",
       "intro": "A Bordeaux label can name a regional appellation, a commune appellation such as Pauillac or Saint-Émilion, and sometimes a classification. This interactive Bordeaux wine map shows the appellation zones of the Gironde, from the Médoc and Graves to Saint-Émilion, Pomerol and Entre-deux-Mers, together with 191 classified châteaux. Find the place first, then compare the bottles. This guide explains the Left and Right Bank, the main appellations, the grapes and the classifications before you open the map.",
       "sections": [
         {
@@ -981,12 +1141,26 @@
         }
       ],
       "limitations": "WineGIS shows INAO reference boundaries for Bordeaux appellations, 191 classified châteaux and producers with a verified location. It is not a complete list of Bordeaux estates or a map of vineyard ownership, and not every producer has a pin. Classifications can change between editions; consult the official sources for current status.",
-      "h1": "Bordeaux Wine Map: Appellations, Left & Right Bank"
+      "h1": "Bordeaux Wine Map: Appellations, Left & Right Bank",
+      "faq": [
+        {
+          "q": "What does this Bordeaux wine map show?",
+          "a": "Nested appellation outlines on the Left and Right Bank, 191 classified châteaux, and 211 producers with a checked coordinate. It does not show who owns each vineyard."
+        },
+        {
+          "q": "Are the Left Bank and the Right Bank appellations?",
+          "a": "No. They are sides of the rivers. The Médoc and Graves lie on the left bank of the Garonne and the Gironde. Saint-Émilion, Pomerol and Fronsac lie on the right bank of the Dordogne."
+        },
+        {
+          "q": "Does every Bordeaux producer have a pin?",
+          "a": "No. Of 290 Bordeaux producers in WineGIS, 211 have a checked coordinate. A pin is an address, not the vineyards the estate farms."
+        }
+      ]
     },
     "champagne": {
-      "title": "Champagne Wine Map: Interactive 3D Map of Crus",
+      "title": "Champagne Wine Map: 3D Grand & Premier Crus",
       "h1": "Champagne Wine Map: Grand Cru and Premier Cru Villages",
-      "description": "Interactive 3D Champagne wine map: Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar, 17 Grand Cru and 42 Premier Cru villages.",
+      "description": "3D Champagne wine map: Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar, 17 Grand Cru and 42 Premier Cru villages, and producers.",
       "intro": "Champagne is both a wine and a place: a vineyard of about 34,200 hectares and 319 villages, called crus, some 90 miles east of Paris, where the appellation law allows sparkling wine to carry the name. This Champagne wine map shows how that vineyard divides into districts, which villages may print Grand Cru or Premier Cru on a label, and how grapes, soil and cellar rules shape the glass. Use the guide to place a village, a district or a house on the map before you compare bottles.",
       "sections": [
         {
@@ -1116,7 +1290,21 @@
           "text": "Can sparkling wine from elsewhere be called Champagne? No: the Comité Champagne describes it as a 100 percent French product made only in this region. How many Grand Cru villages are there? Seventeen, plus 42 Premier Cru villages, all in the Marne. Does a vintage date mean a better wine? It means the wine is from a single harvest and aged at least thirty-six months; the rules set a minimum ageing, not a quality grade. Is Brut the driest style? No, Brut Nature and Extra Brut are drier. Where should I start on the map? Pick one district, such as the Côte des Blancs, open a Grand Cru village such as Avize or Cramant, then compare it with a village in the Montagne de Reims. How big is the Champagne vineyard? About 34,200 hectares in 2025, spread over 319 villages and five départements, according to the Comité Champagne. Which villages are Grand Cru? The 17 Grand Cru villages are Ambonnay, Avize, Aÿ, Beaumont-sur-Vesle, Bouzy, Chouilly, Cramant, Louvois, Mailly-Champagne, Le Mesnil-sur-Oger, Oger, Oiry, Puisieulx, Sillery, Tours-sur-Marne, Verzenay and Verzy."
         }
       ],
-      "limitations": "WineGIS shows Champagne communes, district colours and cadastral parcels as reference layers. They are not the official AOC boundary, and a parcel on the map is not proof that it is planted or entitled to the appellation. Producer pins show a registered location, not the source of every grape. Hectare, village and grape figures come from the Comité Champagne's 2025 figures and change each year; the Grand Cru and Premier Cru lists and the ageing minimums come from the appellation rules approved in 2025. Check the official rules for any legal detail."
+      "limitations": "WineGIS shows Champagne communes, district colours and cadastral parcels as reference layers. They are not the official AOC boundary, and a parcel on the map is not proof that it is planted or entitled to the appellation. Producer pins show a registered location, not the source of every grape. Hectare, village and grape figures come from the Comité Champagne's 2025 figures and change each year; the Grand Cru and Premier Cru lists and the ageing minimums come from the appellation rules approved in 2025. Check the official rules for any legal detail.",
+      "faq": [
+        {
+          "q": "How many cru villages does this Champagne map show?",
+          "a": "17 Grand Cru villages and 42 Premier Cru villages, all in the Marne, together with the district colours."
+        },
+        {
+          "q": "Is a commune outline the Champagne AOC boundary?",
+          "a": "No. Commune outlines, district colours and cadastral parcels are reference layers. A parcel on the map is not proof that it may use the appellation."
+        },
+        {
+          "q": "Are producers on the map?",
+          "a": "Yes. Houses, growers and cooperatives can be pinned by a checked address. A pin is that address, not the source of every grape."
+        }
+      ]
     },
     "rhone": {
       "title": "Rhône Wine Map: 18 Northern & Southern Crus in 3D",
@@ -1233,8 +1421,8 @@
       "limitations": "AVA outlines in WineGIS are reference boundaries from the TTB AVA Map Explorer; the legal definitions in 27 CFR Part 9 take precedence. Producer and vineyard coverage is partial and does not represent ownership."
     },
     "alsace": {
-      "title": "Alsace Wine Map: 3D Map of 51 Grand Cru Sites",
-      "description": "Interactive 3D Alsace wine map: the Alsace and Crémant d'Alsace appellations, 51 Grand Cru sites and 13 geographical denominations.",
+      "title": "Alsace Wine Map: 3D Grand Cru Appellations",
+      "description": "Alsace grand cru map in 3D: all 51 Grand Cru appellations, with Alsace, Crémant d'Alsace and 13 communal denominations.",
       "intro": "Alsace labels its wines by place. Besides the regional Alsace appellation and the sparkling Crémant d’Alsace, the map shows the Grand Cru sites, so a name on a label can be found and read in its setting.",
       "sections": [
         {
@@ -1536,7 +1724,21 @@
         }
       ],
       "limitations": "Boundaries are INAO reference outlines from the 9 November 2026 parcel release. They are not legal plans, planting maps or ownership boundaries; legal definitions come from the INAO plan portal. Alsace’s general lieux-dits are outside this collection, and a Grand Cru name does not by itself describe a wine’s style or quality.",
-      "h1": "Alsace Grand Cru Map: 51 Sites and Appellations"
+      "h1": "Alsace Grand Cru Map: 51 Sites and Appellations",
+      "faq": [
+        {
+          "q": "How many Grand Crus are on this Alsace map?",
+          "a": "Fifty-one. Each Grand Cru is its own appellation, not a rank inside the Alsace appellation."
+        },
+        {
+          "q": "Does the map pin Alsace wineries?",
+          "a": "No. Winery locations are not pinned for Alsace. A producer page, where one exists, names the wines and the sites on the label."
+        },
+        {
+          "q": "What else is on the Alsace wine map?",
+          "a": "The Alsace and Crémant d'Alsace appellations, and 13 communal geographical denominations inside AOC Alsace."
+        }
+      ]
     },
     "beaujolais": {
       "title": "Beaujolais Wine Map: 3D Map of the 10 Crus",

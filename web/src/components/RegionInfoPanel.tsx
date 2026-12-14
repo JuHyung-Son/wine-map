@@ -4,6 +4,7 @@ import {translate} from '../locale';
 import {PanelShell,Close} from './ExtraPanel';
 import {OriginClassification} from './ItalyGuide';
 import {CollapsibleSection} from "./CollapsibleSection";
+import {VisitIntent} from "./VisitIntent";
 export function RegionInfoPanel({config,municipality,wines,onPickUnit,...shell}:{config:RegionConfig;municipality?:string;wines?:ReactNode;onPickUnit?:(id:string)=>void;collapsed:boolean;onClose:()=>void;onToggle:()=>void}){
  const [query,setQuery]=useState('');
  const info=config.originInfo;
@@ -11,6 +12,7 @@ export function RegionInfoPanel({config,municipality,wines,onPickUnit,...shell}:
  return <PanelShell label="산지 정보" {...shell}>
   <header className="place-head"><h2>{municipality??translate(config.name)}</h2><Close onClose={shell.onClose}/></header>
   <section className="place-sec"><p>{translate(municipality?(config.municipalBoundary?.note??'행정 경계와 재배 구획은 DO 등급·생산자 소유 경계가 아닙니다.'):config.areaLegend.note??'')}</p></section>
+  {!municipality && <VisitIntent config={config}/>}
   {config.originClassification?.boundary?.note&&<p className="place-sec note">{translate(config.originClassification.boundary.note)}</p>}
   {config.originClassification&&<section className="place-sec">
    <OriginClassification example={config.originClassification} onPickUnit={onPickUnit}/>

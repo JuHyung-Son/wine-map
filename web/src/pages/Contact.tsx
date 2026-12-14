@@ -1,18 +1,22 @@
 import { text, translate, useLocale } from "../locale";
 import { useState, type FormEvent } from "react";
+import { REGIONS } from "../regions";
+import { contactPrefill, type ContactKind } from "./contactPrefill";
 import { infoPath } from "./regionGuides";
 
-type Kind = "data" | "suggest" | "other";
-const KINDS: [Kind, string][] = [
+const KINDS: [ContactKind, string][] = [
   ["data", "데이터 오류"],
   ["suggest", "기능·콘텐츠 제안"],
+  ["visit", "산지 방문 안내"],
   ["other", "기타"],
 ];
 const MAX = 2000;
 
 export function Contact() {
   const locale = useLocale();
-  const [kind, setKind] = useState<Kind>("data");
+  const prefill = contactPrefill(typeof location !== "undefined" ? location.search : "");
+  const [kind, setKind] = useState<ContactKind>(prefill.kind);
+  const [region] = useState(prefill.region);
   const [message, setMessage] = useState("");
   const [reply, setReply] = useState("");
   const [website, setWebsite] = useState("");
@@ -26,7 +30,7 @@ export function Contact() {
     try {
       const { api } = await import("../api");
       const { track } = await import("../analytics");
-      await api.contact({ kind, message, reply, page: from, website });
+      await api.contact({ kind, message, reply, page: from, website, ...(kind === "visit" && region ? { region } : {}) });
       track("contact_sent", { kind });
       setState({ sending: false, done: true, error: null });
     } catch (err) {
@@ -52,6 +56,8 @@ export function Contact() {
     <>
       <h1>{translate("문의")}</h1>
       <p className="lead">{translate("데이터 오류, 빠진 밭, 제안을 보내 주세요. 어느 밭의 어떤 정보인지 적어 주시면 빨리 확인할 수 있습니다.")}</p>
+      {text(kind === "visit" && <p>{translate("여행 안내는 아직 없습니다. 준비되면 알려 달라는 요청으로 접수됩니다. 답장받을 이메일은 선택입니다.")}</p>)}
+      {text(kind === "visit" && region && <p className="note">{translate("안내를 요청한 산지")}: {translate(REGIONS[region].name)}</p>)}
       <form className="contact-form" onSubmit={submit}>
         <fieldset>
           <legend>{translate("문의 종류")}</legend>

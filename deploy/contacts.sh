@@ -22,5 +22,5 @@ if [ -z "$new" ]; then
 fi
 while IFS= read -r f; do
   echo "── $(basename "$f" .json)"
-  python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); print(f"[{m[\"kind\"]}] {m.get(\"reply\") or \"(답장 주소 없음)\"} {m.get(\"page\") or \"\"}"); print(m["message"])' "$f"
+  python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); print(f"[{m[\"kind\"]}] {m.get(\"region\") or \"-\"} {m.get(\"reply\") or \"(답장 주소 없음)\"} {m.get(\"page\") or \"\"}"); print(m["message"])' "$f"
 done <<<"$new"

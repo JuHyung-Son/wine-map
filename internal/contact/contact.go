@@ -17,6 +17,7 @@ import (
 	"net/mail"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"sync"
 	"time"
@@ -31,7 +32,11 @@ const (
 )
 
 // Kinds of messages offered by the form.
-var Kinds = map[string]bool{"data": true, "suggest": true, "other": true}
+// visit is a request to hear when a region's travel guide is ready. It is not a booking.
+var Kinds = map[string]bool{"data": true, "suggest": true, "other": true, "visit": true}
+
+// regionID is a map region id. It is not an email address or free text.
+var regionID = regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`)
 
 // Message is what gets stored.
 type Message struct {
@@ -40,6 +45,8 @@ type Message struct {
 	Message string    `json:"message"`
 	Reply   string    `json:"reply,omitempty"`
 	Page    string    `json:"page,omitempty"`
+	// Region is the map region id for a visit-guide request. Empty otherwise.
+	Region string `json:"region,omitempty"`
 }
 
 // Handler accepts POST /api/contact.
@@ -70,6 +77,7 @@ type request struct {
 	Message string `json:"message"`
 	Reply   string `json:"reply"`
 	Page    string `json:"page"`
+	Region  string `json:"region"`
 	// Website is a hidden field; people never fill it, form bots do.
 	Website string `json:"website"`
 }
@@ -132,7 +140,22 @@ func validate(req request) (Message, string) {
 	if len(page) > 300 || !strings.HasPrefix(page, "/") {
 		page = ""
 	}
-	return Message{Kind: req.Kind, Message: text, Reply: reply, Page: page}, ""
+	region, regionMsg := cleanRegion(req.Region)
+	if regionMsg != "" {
+		return Message{}, regionMsg
+	}
+	return Message{Kind: req.Kind, Message: text, Reply: reply, Page: page, Region: region}, ""
+}
+
+func cleanRegion(raw string) (string, string) {
+	s := strings.TrimSpace(raw)
+	if s == "" {
+		return "", ""
+	}
+	if utf8.RuneCountInString(s) > 40 || !regionID.MatchString(s) {
+		return "", "산지 표기가 올바르지 않습니다."
+	}
+	return s, ""
 }
 
 // allow applies the per-address and daily limits.

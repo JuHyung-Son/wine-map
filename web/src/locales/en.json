@@ -2173,5 +2173,12 @@
   "산지 안내 닫기": "Close region hint",
   "인기 산지": "Popular regions",
   "{0} 산지 상세 열기": "Open {0} details",
-  "첫 화면의 산지 안내가 표시되거나 닫히면 그 사실을, 안내에서 산지를 누르면 이동한 산지를 방문 통계로 수집합니다. 안내 문구는 보내지 않습니다.": "Showing or closing the first-screen region hint is included in visit statistics. Choosing a region from the hint sends that region. The hint text is not sent."
+  "첫 화면의 산지 안내가 표시되거나 닫히면 그 사실을, 안내에서 산지를 누르면 이동한 산지를 방문 통계로 수집합니다. 안내 문구는 보내지 않습니다.": "Showing or closing the first-screen region hint is included in visit statistics. Choosing a region from the hint sends that region. The hint text is not sent.",
+  "이 산지 방문하기": "Visit this region",
+  "여행 안내는 준비 중입니다. 이 산지 안내가 준비되면 알려 드릴까요?": "Travel guides are coming soon. Want to be told when this region's guide is ready?",
+  "준비되면 알려 주세요": "Tell me when it's ready",
+  "산지 방문 안내": "Region visit guide",
+  "여행 안내는 아직 없습니다. 준비되면 알려 달라는 요청으로 접수됩니다. 답장받을 이메일은 선택입니다.": "Travel guides are not available yet. This is a request to be told when one is ready. An email address for a reply is optional.",
+  "안내를 요청한 산지": "Region you asked about",
+  "산지 정보에서 「이 산지 방문하기」를 누르면 그 산지, 국가, 화면 언어를 방문 통계로 수집합니다. 이름, 이메일, 문의 내용은 이 통계로 보내지 않으며, 예약 사이트나 광고로 연결하지 않습니다.": "Choosing Visit this region in the region information panel sends that region, its country and the screen language to visit statistics. Names, email addresses and enquiry text are not included, and the control does not open a booking site or an advertisement."
 }
