@@ -184,6 +184,8 @@ IGN 타일 중계·캐시 (`internal/ign`, `/ign/...`): 브라우저는 IGN에 �
 
 개발 환경 없이 운영 하나만 둔다. 확인은 로컬(서버 + 브라우저 스크립트)에서 하고, 테스트는 pull request와 `master` push에서 CI가 자동으로 실행한다. 운영 배포는 머지된 최신 `master`에서 소유자가 승인한 뒤 수동으로만 한다.
 
+배포 시 새 프로세스는 먼저 포트를 열고 데이터를 읽는다. 소형 서버의 예상 시작 시간은 약 20초다. 이때 들어온 요청은 CloudFront에서 504를 받는 대신 서버의 `Gate`에서 최대 25초 기다린다. 그 안에 준비되지 않으면 서버는 503과 `Retry-After: 2`를 반환한다.
+
 ```
 사용자 ─ CloudFront(HTTPS, 원본 Cache-Control 따름) ─ EC2 t4g.small :8090 (CloudFront 대역만 허용, SSH 없음·SSM)
                                                       /srv/winemap/{releases,data,cache/ign}

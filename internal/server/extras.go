@@ -171,9 +171,10 @@ func readOptionalJSON(path string, v interface{}) (bool, []byte, error) {
 	return true, raw, nil
 }
 
-// Reuse gzip work buffers: startup encodes tens of thousands of parcel entries.
+// Reuse buffers at the default compression level to keep startup fast
+// when encoding tens of thousands of parcel entries.
 var gzipWriters = sync.Pool{New: func() any {
-	writer, _ := gzip.NewWriterLevel(io.Discard, gzip.BestCompression)
+	writer, _ := gzip.NewWriterLevel(io.Discard, gzip.DefaultCompression)
 	return writer
 }}
 

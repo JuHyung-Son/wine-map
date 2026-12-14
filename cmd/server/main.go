@@ -9,6 +9,7 @@ import (
 	"errors"
 	"flag"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -32,35 +33,53 @@ func main() {
 	shareDir := flag.String("share-dir", ".data/shares", "persistent immutable map snapshots")
 	flag.Parse()
 
-	s, err := server.Open(*data, *web)
+	started := time.Now()
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
+	ln, err := net.Listen("tcp", *addr)
 	if err != nil {
 		log.Fatal(err)
 	}
-	defer s.Close()
-	if err := s.LoadContent(*contentDir); err != nil {
-		log.Fatal(err)
-	}
-	relay := ign.New(*ignCache)
-	relay.Upstream = *ignUpstream
-	s.Mount(relay.Routes)
-	s.Mount(contact.New(*contactDir).Routes)
-	s.Mount(share.New(*shareDir).Routes)
+	gate := server.NewGate()
 	srv := &http.Server{
 		Addr:              *addr,
-		Handler:           s.Handler(),
+		Handler:           gate,
 		ReadHeaderTimeout: 5 * time.Second,
 		WriteTimeout:      30 * time.Second,
 		IdleTimeout:       120 * time.Second,
 	}
 	go func() {
-		log.Printf("listening on http://%s", *addr)
-		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+		log.Printf("listening on http://%s", ln.Addr())
+		if err := srv.Serve(ln); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			log.Fatal(err)
 		}
 	}()
-	stop := make(chan os.Signal, 1)
-	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
-	<-stop
+
+	loaded := make(chan *server.Server)
+	go func() {
+		s, err := server.Open(*data, *web)
+		if err != nil {
+			log.Fatal(err)
+		}
+
+		if err := s.LoadContent(*contentDir); err != nil {
+			log.Fatal(err)
+		}
+		relay := ign.New(*ignCache)
+		relay.Upstream = *ignUpstream
+		s.Mount(relay.Routes)
+		s.Mount(contact.New(*contactDir).Routes)
+		s.Mount(share.New(*shareDir).Routes)
+		loaded <- s
+	}()
+	select {
+	case s := <-loaded:
+		defer s.Close()
+		gate.Set(s.Handler())
+		log.Printf("ready after %s", time.Since(started))
+		<-stop
+	case <-stop:
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	_ = srv.Shutdown(ctx)
