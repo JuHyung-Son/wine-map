@@ -119,8 +119,14 @@ describe("translated expanded guides", () => {
   it("renders Korean and Japanese pages with updated titles and the same map links", () => {
     const chablisKo = pageHTML(shell, "/ko/regions/chablis");
     const chablisJa = pageHTML(shell, "/ja/regions/chablis");
-    expect(chablisKo).toContain("샤블리 와인 지도: 위치, 아펠라시옹, 클리마");
-    expect(chablisJa).toContain("シャブリ ワイン地図：場所、アペラシオン、クリマ");
+    expect(chablisKo).toContain("샤블리 와인 지도: 3D 그랑 크뤼와 생산자");
+    expect(chablisJa).toContain("シャブリ ワイン地図：3Dのグラン・クリュと生産者");
+    expect(chablisKo).toContain('href="/ko/regions/chablis-grand-cru"');
+    expect(chablisJa).toContain('href="/ja/regions/chablis-grand-cru"');
+    expect(pageHTML(shell, "/en/regions/chablis")).toContain('href="/en/regions/chablis-grand-cru"');
+    expect(pageHTML(shell, "/en/regions/burgundy")).toContain('href="/en/regions/batard-montrachet"');
+    expect(pageHTML(shell, "/ko/regions/burgundy")).toContain('href="/ko/regions/romanee-saint-vivant"');
+    expect(pageHTML(shell, "/ja/regions/burgundy")).toContain('href="/ja/regions/clos-de-tart"');
     expect(chablisKo).toContain('href="/?lang=ko&amp;region=burgundy&amp;kind=climat&amp;id=chablis-grand-cru-les-clos"');
     expect(chablisJa).toContain('href="/?lang=ja&amp;region=burgundy&amp;kind=climat&amp;id=chablis-grand-cru-les-clos"');
     expect(pageHTML(shell, "/ko/regions/champagne")).toContain('href="/?lang=ko&amp;region=champagne&amp;kind=producer&amp;id=bollinger"');
