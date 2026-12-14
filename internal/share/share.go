@@ -120,7 +120,7 @@ func validQuery(query string) bool {
 func (h *Handler) create(w http.ResponseWriter, r *http.Request) {
 	headers(w)
 	if strings.Split(r.Header.Get("Content-Type"), ";")[0] != "application/json" {
-		http.Error(w, "JSON required", 415)
+		http.Error(w, "JSON required", http.StatusUnsupportedMediaType)
 		return
 	}
 	var s snapshot
@@ -131,22 +131,22 @@ func (h *Handler) create(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !h.allow(r) {
-		http.Error(w, "Try again tomorrow", 429)
+		http.Error(w, "Try again tomorrow", http.StatusTooManyRequests)
 		return
 	}
 	if err := os.MkdirAll(h.dir, 0700); err != nil {
-		http.Error(w, "Storage unavailable", 503)
+		http.Error(w, "Storage unavailable", http.StatusServiceUnavailable)
 		return
 	}
 	raw := make([]byte, 12)
 	if _, err := rand.Read(raw); err != nil {
-		http.Error(w, "Storage unavailable", 503)
+		http.Error(w, "Storage unavailable", http.StatusServiceUnavailable)
 		return
 	}
 	id := base64.RawURLEncoding.EncodeToString(raw)
 	f, err := os.CreateTemp(h.dir, ".pending-")
 	if err != nil {
-		http.Error(w, "Storage unavailable", 503)
+		http.Error(w, "Storage unavailable", http.StatusServiceUnavailable)
 		return
 	}
 	defer os.Remove(f.Name())
@@ -162,7 +162,7 @@ func (h *Handler) create(w http.ResponseWriter, r *http.Request) {
 		err = os.Rename(f.Name(), filepath.Join(h.dir, id+".json"))
 	}
 	if err != nil {
-		http.Error(w, "Storage unavailable", 503)
+		http.Error(w, "Storage unavailable", http.StatusServiceUnavailable)
 		return
 	}
 	w.WriteHeader(http.StatusCreated)
@@ -181,7 +181,7 @@ func (h *Handler) read(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		http.Error(w, "Storage unavailable", 503)
+		http.Error(w, "Storage unavailable", http.StatusServiceUnavailable)
 		return
 	}
 	_, _ = w.Write(data)

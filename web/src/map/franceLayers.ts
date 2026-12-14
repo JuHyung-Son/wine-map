@@ -1,11 +1,11 @@
 import type { ExpressionSpecification, LayerSpecification, SourceSpecification } from "maplibre-gl";
 import { REGION_LIST } from "../regions";
 import { translate } from "../locale";
-import { CARTOGRAPHY as C } from "./cartography";
+import { CARTOGRAPHY as C, REGION_DETAIL_ZOOM } from "./cartography";
 import type { Basemap } from "./style";
 
 export const FRANCE_BOUNDS: [number, number, number, number] = [-2.1, 41.4, 9.6, 49.1];
-export const FRANCE_OVERVIEW_END = 9;
+export const FRANCE_OVERVIEW_END = REGION_DETAIL_ZOOM;
 export const FRANCE_OUTLINE_ZOOM = 12;
 export const FRANCE_GRAND_CRU_COLOR = "#f3cd7a";
 
