@@ -38,11 +38,23 @@ const reelsDisclosure = {
   ja: "ホームの「最新のリールから」を押すと、移動先の産地をアクセス統計として収集します。リールの題名、アカウント、動画のアドレスは送りません。",
 } as const;
 
+const hintDisclosure = {
+  ko: "첫 화면의 산지 안내가 표시되거나 닫히면 그 사실을, 안내에서 산지를 누르면 이동한 산지를 방문 통계로 수집합니다. 안내 문구는 보내지 않습니다.",
+  en: "Showing or closing the first-screen region hint is included in visit statistics. Choosing a region from the hint sends that region. The hint text is not sent.",
+  ja: "最初の画面の産地案内を表示または閉じるとその事実を、案内で産地を押すと移動先の産地をアクセス統計として収集します。案内の文言は送りません。",
+} as const;
+
 const visitDisclosure = {
   ko: "산지 정보에서 「이 산지 방문하기」를 누르면 그 산지, 국가, 화면 언어를 방문 통계로 수집합니다. 이름, 이메일, 문의 내용은 이 통계로 보내지 않으며, 예약 사이트나 광고로 연결하지 않습니다.",
   en: "Choosing Visit this region in the region information panel sends that region, its country and the screen language to visit statistics. Names, email addresses and enquiry text are not included, and the control does not open a booking site or an advertisement.",
   ja: "産地情報で「この産地を訪ねる」を押すと、その産地、国、画面の言語をアクセス統計として収集します。氏名、メールアドレス、問い合わせ内容はこの統計に含まれず、予約サイトや広告へはつながりません。",
 } as const;
+
+it("discloses the first-screen region hint in Korean, English and Japanese", () => {
+  for (const [lang, path] of [["ko", "/ko/privacy"], ["en", "/privacy"], ["ja", "/ja/privacy"]] as const) {
+    expect(textOf(path), lang).toContain(hintDisclosure[lang]);
+  }
+});
 
 it("discloses the region visit control in Korean, English and Japanese", () => {
   for (const [lang, path] of [["ko", "/ko/privacy"], ["en", "/privacy"], ["ja", "/ja/privacy"]] as const) {
