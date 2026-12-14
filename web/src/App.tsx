@@ -17,6 +17,7 @@ import { MapExport } from "./components/MapExport";
 import { watchExportErrors } from "./mapExport";
 import { USVineyardPanel } from "./components/USVineyardPanel";
 import { AVAPanel } from "./components/AVAPanel";
+import { regionTerrain } from "./map/terrainMode";
 import type { AVAIndex } from "./api";
 import type { Map as MLMap } from "maplibre-gl";
 import { ITEM_KINDS, readShare, shareURL, type LibraryItem } from "./library";
@@ -163,7 +164,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     try { return localStorage.getItem("winegis.basemap") === "plan" ? "plan" : "satellite"; } catch { return "satellite"; }
   });
   const [analysis, setAnalysis] = useState<Analysis>(initialScene?.analysis ?? "none");
-  const [terrain, setTerrain] = useState(initialScene?.terrain ?? shared?.terrain ?? false);
+  const [terrainRequested, setTerrain] = useState(initialScene?.terrain ?? shared?.terrain ?? false);
   const [focus, setFocus] = useState<FocusRequest | null>(null);
   const [drawer, setDrawer] = useState(false);
   const [stats, setStats] = useState(false);
@@ -181,7 +182,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   });
   const [region, setRegion] = useState<RegionId>(initialScene?.region ?? landingRegion ?? CLIMAT_REGION);
   const [priorat,setPriorat] = useState<PrioratIndex | null>(null);
-  const [avas, setAVAs] = useState<AVAIndex | null>(null);
+  const [avas, setAVAs] = useState<AVAIndex | null>();
   const cfg = useMemo(() => {
     const c = {...REGIONS[region], priorat:priorat ?? undefined,
       avaLabels: avas?.entries.map(e => ({id:e.id, name:e.name, broad:e.broad, within:e.within, center:[(e.bbox[0]+e.bbox[2])/2,(e.bbox[1]+e.bbox[3])/2] as [number,number]})),
@@ -191,6 +192,11 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     return {...c, terrain:{...c.terrain,view3d:!!data,dem:!!data},
       elevation:data ? {tiles:`/tiles/ava-terrain/${region}/{z}/{x}/{y}.png`,bounds:data.bounds,attribution:'<a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a> · ~10 m · public domain · resampled'} : undefined};
   },[region,avas,priorat]);
+  const terrainMode = regionTerrain(terrainRequested, cfg, avas === undefined);
+  const terrain = terrainMode === true;
+  useEffect(() => {
+    if (terrainRequested && terrainMode === false) setTerrain(false);
+  }, [terrainRequested, terrainMode]);
   const [feat, setFeat] = useState<{ kind: FeatureKind; id: string } | null>(null);
   const [appellationStack, setAppellationStack] = useState<string[] | null>(null);
   const cp = useChampagne(feat?.kind === "parcel" || feat?.kind === "champagne-lieu" ? feat.id.slice(0,5) : undefined);
@@ -307,7 +313,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       if (shared?.item.kind === "producer") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.");
     });
     api.priorat().then(setPriorat).catch(() => {if(shared?.item.kind === "priorat") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.");});
-    api.avas().then(setAVAs).catch(() => { if(shared?.item.kind === "ava") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요."); });
+    api.avas().then(setAVAs).catch(() => { setAVAs(null); if(shared?.item.kind === "ava") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요."); });
     api.rhone().then(setRh).catch(() => {});
     api.france().then(setFrance).catch(() => {
       if (shared?.item.kind === "fr") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.");
@@ -855,8 +861,6 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     setSelectedId(null);
     clearExtra();
     setStory(null);
-    // each region opens on its 2D overview
-    setTerrain(false);
     if (!next.terrain.analysis) setAnalysis("none");
     if (!next.terrain.profile) {
       setDrawing(false);
@@ -1064,7 +1068,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         initialTerrain={initialScene?.terrain ?? shared?.terrain}
         basemap={basemap}
         config={cfg}
-        terrain={terrain && cfg.terrain.view3d}
+        terrain={terrain}
         terrainAvailable={cfg.terrain.view3d}
         flatTilt={!cfg.terrain.dem}
         canopy={cfg.canopy}
@@ -1107,7 +1111,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           }
           pick(id ? (byId.get(id) ?? null) : null, false);
         }}
-        onToggleTerrain={() => { if(cfg.terrain.view3d) setTerrain((t) => !t); }}
+        onTerrainChange={setTerrain}
         onToggleDraw={toggleDraw}
         onDrawClick={(p) => {
           if (!draftStart) setDraftStart(p);

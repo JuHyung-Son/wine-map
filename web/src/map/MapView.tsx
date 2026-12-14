@@ -1,4 +1,5 @@
 import {bindParcelScale} from "./parcelScale";
+import { shouldEnableTerrain } from "./terrainMode";
 import {bindProducerScale,producerLayers} from "./producerScale";
 import {bindSelection,type SelectionCache,type SelectionGeometry} from "./selection";
 import {bindVineyardViewport} from "./vineyardViewport";
@@ -100,7 +101,7 @@ interface Props {
   /** profile drawing mode: clicks place line ends instead of selecting */
   drawing: boolean;
   onSelect: (id: string | null) => void;
-  onToggleTerrain: () => void;
+  onTerrainChange: (on: boolean) => void;
   onDrawClick: (p: [number, number]) => void;
   onDrawMove: (p: [number, number]) => void;
   onToggleDraw: () => void;
@@ -203,6 +204,7 @@ export function MapView(props: Props) {
   const state = useRef(props);
   state.current = props;
   const terrainCtl = useRef<TerrainControl | null>(null);
+  const terrainFromPitch = useRef(false);
   const profileCtl = useRef<ProfileControl | null>(null);
   const avaCoverage = useRef<FeatureCollection | null>(null);
   const [avaFillError, setAVAFillError] = useState(false);
@@ -358,7 +360,15 @@ export function MapView(props: Props) {
     map.on("styledata", buildings);
     map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 90 }), "bottom-right");
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
-    const tc = new TerrainControl(() => state.current.onToggleTerrain());
+    // NavigationControl sets pitch without forwarding the drag's originalEvent.
+    const compass = map.getContainer().querySelector(".maplibregl-ctrl-compass");
+    map.on("pitch", (event) => {
+      const userInput = !!event.originalEvent || !!compass?.matches(":active");
+      if (!shouldEnableTerrain(state.current, map.getPitch(), userInput)) return;
+      terrainFromPitch.current = true;
+      state.current.onTerrainChange(true);
+    });
+    const tc = new TerrainControl(() => state.current.onTerrainChange(!state.current.terrain));
     tc.set(state.current.terrain);
     tc.button.disabled = !state.current.terrainAvailable;
     map.addControl(tc, "bottom-right");
@@ -568,7 +578,7 @@ export function MapView(props: Props) {
 
   // Switch basemap, keeping overlays, selection and terrain.
   const appliedReload = useRef(props.sceneReload);
-  const styleKey = `${basemap}:${props.config.id}:${!!props.config.priorat}:${!!props.franceAvailable}`;
+  const styleKey = `${basemap}:${props.config.id}:${props.terrainAvailable}:${!!props.config.priorat}:${!!props.franceAvailable}`;
   const appliedBase = useRef(props.config.basemapProvider === "usgs" || basemap === "satellite" ? styleKey : "");
   useEffect(() => {
     const key = styleKey;
@@ -633,13 +643,15 @@ export function MapView(props: Props) {
     const map = mapRef.current;
     if (!map || terrain === appliedTerrain.current) return;
     appliedTerrain.current = terrain;
+    const keepCamera = terrain && terrainFromPitch.current;
+    terrainFromPitch.current = false;
     terrainCtl.current?.set(terrain);
     const apply = () => {
       const on = state.current.terrain;
       map.setTerrain(on ? { source: "terrain", exaggeration: TERRAIN_EXAGGERATION } : null);
       // Regions without an elevation grid keep a flat tilt;
       // keep their heading, the Côte d'Or view faces the slopes
-      if (state.current.filming || state.current.pickingAnnotation) return;
+      if (keepCamera || state.current.filming || state.current.pickingAnnotation) return;
       const restored = initialTilt.current;
       initialTilt.current = undefined;
       const focus = state.current.focus;
