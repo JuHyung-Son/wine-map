@@ -627,6 +627,8 @@ export function MapView(props: Props) {
   // 3D terrain on/off with a camera move that shows the slopes.
   const appliedTerrain = useRef(false);
   const initialTilt = useRef(props.initialTerrain ? props.initialCamera : undefined);
+  // A quick-pick fly already aims the camera. Don't ease to the old centre when terrain turns on for that fly.
+  const terrainFocusKey = useRef<number | null>(null);
   useEffect(() => {
     const map = mapRef.current;
     if (!map || terrain === appliedTerrain.current) return;
@@ -640,6 +642,10 @@ export function MapView(props: Props) {
       if (state.current.filming || state.current.pickingAnnotation) return;
       const restored = initialTilt.current;
       initialTilt.current = undefined;
+      const focus = state.current.focus;
+      const flyOwnsCamera = !!focus?.view3d && focus.key !== terrainFocusKey.current;
+      terrainFocusKey.current = focus?.key ?? null;
+      if (!restored && flyOwnsCamera) return;
       const cam = restored ?? (on ? (state.current.flatTilt ? { pitch: VIEW_3D.pitch } : VIEW_3D) : { pitch: 0, bearing: 0 });
       if (restored || reduceMotion()) map.jumpTo(cam);
       else map.easeTo({ ...cam, duration: 1600, essential: true });

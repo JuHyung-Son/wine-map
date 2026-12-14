@@ -35,7 +35,7 @@ import { FrancePanel } from "./components/FrancePanel";
 import { RHONE_CATEGORIES } from "./rhone";
 import type { Feature, FeatureCollection } from "geojson";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { track, setAnalyticsRegion } from "./analytics";
+import { setAnalyticsRegion, track } from "./analytics";
 import { api, type Bordeaux, type FranceEntry, type FranceIndex, type RhoneIndex, type Entry, type Geology, type HistoryEvent, type Index, type LieuDitDetail, type Place, type ProducerBrief, type WineDetail, type Profile, type TourStop } from "./api";
 import { BxPanel, ChateauPanel, LieuDitPanel } from "./components/ExtraPanel";
 import { HistoryBar, PlaceWinesSection, ProducerPanel, TourCard, VillagePanel, WinePanel } from "./components/ContentPanel";
@@ -44,7 +44,9 @@ import { CHATEAU_CLASSES, CHATEAU_MID, CHATEAU_TOP, chateauColor, DEFAULT_LAYERS
 import { CLIMAT_REGION, REGION_LIST, REGIONS, regionOf, type RegionId } from "./regions";
 import { ComparePanel, MAX_COMPARE } from "./components/ComparePanel";
 import { Drawer } from "./components/Drawer";
+import { FirstVisitHint } from "./components/FirstVisitHint";
 import { guideSeen, showCoach } from "./components/coachState";
+import { autoStartGuide, dismissFirstVisitHint, firstVisitHintDismissed, isUserMapGesture, showFirstVisitHint, trackHintDismiss, trackHintShown, trackQuickPick } from "./firstVisitHint";
 import { reelsShortcutDismissed, showReelsShortcut } from "./reelsShortcuts";
 import { HelpMenu } from "./components/HelpMenu";
 import { LayerSwitcher } from "./components/LayerSwitcher";
@@ -226,9 +228,26 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [profileState, setProfileState] = useState<{ loading: boolean; error: string | null }>({ loading: false, error: null });
   const [hoverD, setHoverD] = useState<number | null>(null);
   const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 720px)").matches);
-  // the spotlight tour: first visit, ?guide=1 (from the guide page), or the ? menu
-  // A deep link (shared item, scene, or ?focus=) should show the place, not the first-visit tour.
-  const [coach, setCoach] = useState(() => new URLSearchParams(location.search).has("guide") || (!initialScene && !readShare(location.search) && deepLink.focus === undefined && !guideSeen()));
+  // The bare home shows a small region hint instead of the blocking tour.
+  // ?guide=1 and the help menu still open the tour. A deep link shows the place.
+  const hintContext = () => ({
+    pathname: location.pathname,
+    search: location.search,
+    dismissed: firstVisitHintDismissed(),
+    guideSeen: guideSeen(),
+    incomingScene: !!incomingScene,
+    webglFallback: !webgl2Available(),
+  });
+  const [hintOn, setHintOn] = useState(() => showFirstVisitHint(hintContext()));
+  const [coach, setCoach] = useState(() => autoStartGuide({
+    pathname: location.pathname,
+    search: location.search,
+    showHint: showFirstVisitHint(hintContext()),
+    hasInitialScene: !!initialScene,
+    hasShare: !!readShare(location.search),
+    hasFocus: deepLink.focus !== undefined,
+    guideSeen: guideSeen(),
+  }));
   const [webglFallback, setWebglFallback] = useState(() => !webgl2Available());
   const [mapLoaded, setMapLoaded] = useState(false);
   const [reelsHome, setReelsHome] = useState(() => showReelsShortcut({
@@ -245,6 +264,36 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       window.history.replaceState(null, "", u.pathname + u.search + u.hash);
     }
   }, []);
+  const closeHint = useCallback((reason: "dismiss" | "hide") => {
+    dismissFirstVisitHint();
+    setHintOn(false);
+    if (reason === "dismiss") trackHintDismiss();
+  }, []);
+  const hintTracked = useRef(false);
+  useEffect(() => {
+    if (!hintOn || webglFallback || hintTracked.current) return;
+    hintTracked.current = true;
+    trackHintShown();
+  }, [hintOn, webglFallback]);
+  useEffect(() => {
+    if (hintOn && (selectedId || feat || story)) closeHint("hide");
+  }, [hintOn, selectedId, feat, story, closeHint]);
+  const hintHomeRegion = useRef(region);
+  useEffect(() => {
+    if (region === hintHomeRegion.current || !hintOn) return;
+    closeHint("hide");
+  }, [region, hintOn, closeHint]);
+  useEffect(() => {
+    const map = annotationMap;
+    if (!map || !hintOn) return;
+    const hide = (event: { originalEvent?: Event }) => {
+      if (!isUserMapGesture(event)) return;
+      closeHint("hide");
+    };
+    const names = ["dragstart", "zoomstart", "rotatestart", "pitchstart", "click"] as const;
+    for (const name of names) map.on(name, hide);
+    return () => { for (const name of names) map.off(name, hide); };
+  }, [annotationMap, hintOn, closeHint]);
 
   // Fetch the small tour chunk while the map is still loading, so the welcome card is not delayed by it.
   useEffect(() => { if (coach && index) void loadCoach(); }, [coach, index]);
@@ -815,6 +864,20 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     }
     fly(next.box);
   };
+  const openQuickPick = (id: RegionId) => {
+    const next = REGIONS[id];
+    setAnalyticsRegion(id);
+    trackQuickPick(id);
+    closeHint("hide");
+    entryPoint.current = "navigation";
+    if (id !== region) setKeptHighlights([]);
+    setStory(null);
+    if (!next.terrain.analysis) setAnalysis("none");
+    if (!next.terrain.profile) { setDrawing(false); setLine(null); }
+    if (next.terrain.view3d) setTerrain(true);
+    openFeature("region", id, false);
+    fly(next.box, next.terrain.view3d);
+  };
   const closeDrawer = useCallback(() => setDrawer(false), []);
 
   // Fetch the profile for a finished line.
@@ -1130,6 +1193,10 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         ))}
       </div>
 
+      {hintOn && !webglFallback && !coach && !filming && (
+        <FirstVisitHint onDismiss={() => closeHint("dismiss")} onPick={openQuickPick} />
+      )}
+
       {text(selected && isVillage(selected) && !villageDetail && (
         <VillagePanel
           entry={selected}
@@ -1362,6 +1429,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           setStory(null);
           setDrawer(false);
           setCoach(true);
+          if (hintOn) closeHint("hide");
         }}
       />
       {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback, mapLoaded }) && <Suspense fallback={null}><Coach onClose={() => setCoach(false)} /></Suspense>)}

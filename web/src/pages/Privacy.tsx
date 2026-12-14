@@ -53,7 +53,8 @@ export function Privacy() {
         </tbody>
       </table>
       <p>{translate("홈의 최근 릴스 바로가기를 누르면 이동한 산지를 방문 통계로 수집합니다. 릴스 제목, 계정, 영상 주소는 보내지 않습니다.")}</p>
-      <p>{translate(" 브라우저에는 언어 선택, \"둘러보기 안내를 봤는지\", 최근 릴스 바로가기를 닫았는지(localStorage), Google Analytics 쿠키(")}<code>_ga</code>, <code>_ga_*</code>{translate(")가 저장됩니다. 안내 기록은 서버로 보내지 않습니다. Google Analytics의 광고 기능(Google 신호, 광고 개인화)은 끄고 사용합니다. ")}</p>
+      <p>{translate("첫 화면의 산지 안내가 표시되거나 닫히면 그 사실을, 안내에서 산지를 누르면 이동한 산지를 방문 통계로 수집합니다. 안내 문구는 보내지 않습니다.")}</p>
+      <p>{translate(" 브라우저에는 언어 선택, \"둘러보기 안내를 봤는지\", 최근 릴스 바로가기를 닫았는지, 첫 화면 산지 안내를 닫았는지(localStorage), Google Analytics 쿠키(")}<code>_ga</code>, <code>_ga_*</code>{translate(")가 저장됩니다. 안내 기록은 서버로 보내지 않습니다. Google Analytics의 광고 기능(Google 신호, 광고 개인화)은 끄고 사용합니다. ")}</p>
       <p>{translate(" 통계 수집을 원하지 않으면 브라우저 설정에서 쿠키를 차단하거나, Google의")}{text(" ")}
         <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noreferrer">{translate(" Google Analytics 차단 부가 기능 ")}</a>{translate(" 을 쓸 수 있습니다. 차단해도 사이트는 똑같이 쓸 수 있습니다. ")}</p>
 
@@ -79,7 +80,7 @@ export function Privacy() {
 
       <h2>{translate("5. 문의처")}</h2>
       <p>{translate(" 개인정보 관련 문의도 ")}<a href={infoPath(locale, "contact")}>{translate("문의")}</a>{translate(" 페이지로 받습니다. ")}</p>
-      <p className="muted">{translate("시행일: 2026년 12월 13일")}</p>
+      <p className="muted">{translate("시행일: 2026년 12월 14일")}</p>
     </>
   );
 }

@@ -198,3 +198,10 @@ GA 화면 유입 탭의 세션 주요 이벤트 비율은 모든 지정 핵심 �
 - 홈(`/`)에만 「최근 릴스에서」 바로가기를 둔다. 누르는 순간 `reels_shortcut_click`을 보내고 `region`은 이동한 산지 id(`rhone`, `languedoc`, `bordeaux`, `burgundy`)다.
 - `region`은 기존 맞춤 측정기준이다. 새 측정기준은 없다. `deploy/ga_setup.py`를 다시 실행하지 않는다. 릴스 제목, 계정, 영상 주소는 파라미터로 보내지 않는다.
 - 닫기는 이 브라우저의 localStorage(`winegis.reelsShortcut`)에만 남고 이벤트로 보내지 않는다. 산지 페이지, 공유 장면, `?region=`·`?focus=`로 이미 도착한 경우에는 바로가기를 띄우지 않는다.
+
+### 2026-12-14 첫 화면 산지 안내
+- 홈(`/`, `/?lang=en` 포함)의 첫 방문에만 짧은 안내와 산지 칩을 띄운다. 칩은 보르도·부르고뉴·바롤로·상파뉴이며, 앱에 카메라 범위와 3D 지형이 있는 산지만 나온다.
+- `hint_shown`은 안내가 보일 때 한 번, `hint_dismiss`는 닫기나 Esc일 때, `quickpick_click`은 칩을 누를 때 보내고 `region`은 그 산지 id다.
+- `region`은 기존 맞춤 측정기준이다. 새 측정기준은 없다. `deploy/ga_setup.py`를 다시 실행하지 않는다. 안내 문구는 파라미터로 보내지 않는다.
+- 지도를 움직이거나 상세를 열면 안내를 닫고 localStorage(`winegis.firstVisitHint`)에만 남긴다. 이 경우는 `hint_dismiss`로 세지 않는다. `?region=`·`?focus=`·공유·산지 페이지처럼 이미 목적지가 있는 주소와, 둘러보기를 끝낸 브라우저에는 안내를 띄우지 않는다.
+- 칩은 `select_feature`(feature_kind=`region`)를 연다. `detail_open`은 기존처럼 그 선택 이벤트에서 파생되며 코드에서 직접 보내지 않는다.
