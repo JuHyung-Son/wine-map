@@ -1,0 +1,67 @@
+import type { Locale } from "./locale";
+import en from "./locales/en.json";
+import { infoPath } from "./pages/regionGuides";
+import { REGIONS, type RegionId } from "./regions";
+
+/** Wine-producing country of a mapped region. Fixed labels only; not the visitor's location. */
+export const VISIT_COUNTRIES = ["france", "italy", "spain", "united_states"] as const;
+export type VisitCountry = (typeof VISIT_COUNTRIES)[number];
+
+const COUNTRY = {
+  barolo: "italy",
+  barbaresco: "italy",
+  "chianti-classico": "italy",
+  etna: "italy",
+  ribera: "spain",
+  rioja: "spain",
+  priorat: "spain",
+  burgundy: "france",
+  bordeaux: "france",
+  rhone: "france",
+  champagne: "france",
+  napa: "united_states",
+  sonoma: "united_states",
+  willamette: "united_states",
+  alsace: "france",
+  beaujolais: "france",
+  loire: "france",
+  jura: "france",
+  languedoc: "france",
+  roussillon: "france",
+  provence: "france",
+  "sud-ouest": "france",
+  savoie: "france",
+  corse: "france",
+} as const satisfies Record<RegionId, VisitCountry>;
+
+export function regionCountry(id: RegionId): VisitCountry {
+  return COUNTRY[id];
+}
+
+/** English catalog name for reports. Omitted when the catalog has no Latin label. */
+export function regionEnglishName(sourceName: string): string | undefined {
+  const value = (en as Record<string, string>)[sourceName];
+  if (!value || /[가-힣@/\\]/.test(value)) return undefined;
+  return value;
+}
+
+/** Parameters for visit_intent_click. Language is ui_language, added by track(). */
+export function visitIntentParams(region: { id: RegionId; name: string }) {
+  const region_name = regionEnglishName(region.name);
+  return {
+    region: region.id,
+    ...(region_name ? { region_name } : {}),
+    country: regionCountry(region.id),
+    page: "map" as const,
+  };
+}
+
+/** Same-origin contact form, tagged with the region. No email and no external booking URL. */
+export function visitContactHref(locale: Locale, regionId: RegionId): string {
+  const q = new URLSearchParams({ kind: "visit", region: regionId });
+  return `${infoPath(locale, "contact")}?${q}`;
+}
+
+export function isRegionId(id: string): id is RegionId {
+  return Object.hasOwn(REGIONS, id);
+}

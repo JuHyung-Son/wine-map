@@ -42,11 +42,16 @@ const CATEGORIES: Record<string, readonly string[]> = {
   pin_count_bucket: ["0", "1", "2-5", "6-20", "21-50"],
   link_format: ["short", "legacy"],
   guide_step: ["welcome", "search", "regions", "details", "layers", "terrain", "image", "scenes", "video", "help"],
+  country: ["france", "italy", "spain", "united_states"],
+  page: ["map"],
 };
 // Never send free text (search queries, error messages, contact fields) to GA.
-const PARAMS = new Set(["climat_id", "feature_kind", "feature_id", "region", "selected_region", "entry_point", "layer", "enabled", "analysis", "story", "label", "step", "steps", "kind", "result_count", "result_position", "search_type", "section", "error_code", "resource_type", ...Object.keys(CATEGORIES)]);
+// region_name is a catalog label. Addresses, URLs and other free text are dropped.
+const REGION_NAME = /^[\p{L}\p{N}][\p{L}\p{N} .·'’-]{0,79}$/u;
+const regionNameOk = (v: unknown) => typeof v === "string" && REGION_NAME.test(v) && !/[@/\\?&=%]/.test(v);
+const PARAMS = new Set(["climat_id", "feature_kind", "feature_id", "region", "region_name", "selected_region", "entry_point", "layer", "enabled", "analysis", "story", "label", "step", "steps", "kind", "result_count", "result_position", "search_type", "section", "error_code", "resource_type", ...Object.keys(CATEGORIES)]);
 export function analyticsParams(params: Params): Params {
-  return Object.fromEntries(Object.entries(params).filter(([k,v]) => PARAMS.has(k) && v !== undefined && (!CATEGORIES[k] || (typeof v === "string" && CATEGORIES[k].includes(v))) && (typeof v !== "number" || Number.isFinite(v))).map(([k,v]) => [k, typeof v === "boolean" ? String(v) : typeof v === "string" ? v.slice(0,100) : v]));
+  return Object.fromEntries(Object.entries(params).filter(([k,v]) => PARAMS.has(k) && v !== undefined && (!CATEGORIES[k] || (typeof v === "string" && CATEGORIES[k].includes(v))) && (typeof v !== "number" || Number.isFinite(v)) && (k !== "region_name" || regionNameOk(v))).map(([k,v]) => [k, typeof v === "boolean" ? String(v) : typeof v === "string" ? v.slice(0,100) : v]));
 }
 export function analyticsLocation(href: string): string {
   const u = new URL(href);

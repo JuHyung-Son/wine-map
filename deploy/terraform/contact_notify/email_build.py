@@ -110,22 +110,17 @@ def build_email(payload: object, *, sender: str) -> OutboundEmail:
         utc_line = when.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
         kst_line = when.astimezone(_KST).strftime("%Y-%m-%d %H:%M:%S KST")
     page = one_line(payload.get("page"), 300) or "(none)"
+    region = one_line(payload.get("region"), 40)
     message = payload.get("message")
     if not isinstance(message, str):
         message = ""
     elif len(message) > 100_000:
         message = message[:100_000] + "\n[truncated]"
-    body = "\n".join(
-        [
-            f"Kind: {kind}",
-            f"Page: {page}",
-            f"Time: {utc_line}",
-            f"Time (KST): {kst_line}",
-            f"Reply: {reply_line}",
-            "",
-            message,
-        ]
-    )
+    lines = [f"Kind: {kind}", f"Page: {page}"]
+    if region:
+        lines.append(f"Region: {region}")
+    lines.extend([f"Time: {utc_line}", f"Time (KST): {kst_line}", f"Reply: {reply_line}", "", message])
+    body = "\n".join(lines)
     return OutboundEmail(source=sender, subject=subject, body=body, reply_to=reply)
 
 

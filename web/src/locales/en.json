@@ -444,7 +444,7 @@
   "5. 문의처": "5. Contact",
   "개인정보 관련 문의도": "For privacy questions, please use the",
   "페이지로 받습니다.": "page.",
-  "시행일: 2026년 12월 13일": "Effective date: 13 December 2026",
+  "시행일: 2026년 12월 14일": "Effective date: 14 December 2026",
   "데이터 오류": "Data correction",
   "기능·콘텐츠 제안": "Feature or content suggestion",
   "보내 주셔서 고맙습니다. 확인한 뒤": "Thank you for your message. After reviewing it, we will",
@@ -2168,5 +2168,12 @@
   "수신한 메일을 Amazon S3(미국 동부, 버지니아 북부, us-east-1)에 저장하고, 받은 날부터 1년 뒤 자동 삭제됩니다.": "Received and stored in Amazon S3 in the US East (N. Virginia, us-east-1) region, then deleted automatically one year after receipt.",
   "지원 이메일 주소로 보낸 메일은 판매하거나 제3자에게 제공하지 않습니다. 다만 수신과 저장은 인프라 제공자인 Amazon Web Services의 Amazon S3(미국 동부, 버지니아 북부, us-east-1)에 맡깁니다. 이 메일은 문의에 답하고 서비스를 개선하는 데만 사용합니다.": "We do not sell emails sent to our support email address or share them with third parties, except with our infrastructure provider, Amazon Web Services. Receipt and storage use Amazon S3 in the US East (N. Virginia, us-east-1) region. We use these emails only to respond to the enquiry and improve the service.",
   "지원 이메일 주소로 보낸 메일의 열람·삭제도 같은 방법으로 요청할 수 있습니다.": "You may request access to or deletion of an email sent to our support email address in the same way.",
-  "지원 이메일 주소로 받아 Amazon S3에 저장한 메일도 1년이 지나면 삭제합니다.": "Emails received at our support email address and stored in Amazon S3 are also deleted after one year."
+  "지원 이메일 주소로 받아 Amazon S3에 저장한 메일도 1년이 지나면 삭제합니다.": "Emails received at our support email address and stored in Amazon S3 are also deleted after one year.",
+  "이 산지 방문하기": "Visit this region",
+  "여행 안내는 준비 중입니다. 이 산지 안내가 준비되면 알려 드릴까요?": "Travel guides are coming soon. Want to be told when this region's guide is ready?",
+  "준비되면 알려 주세요": "Tell me when it's ready",
+  "산지 방문 안내": "Region visit guide",
+  "여행 안내는 아직 없습니다. 준비되면 알려 달라는 요청으로 접수됩니다. 답장받을 이메일은 선택입니다.": "Travel guides are not available yet. This is a request to be told when one is ready. An email address for a reply is optional.",
+  "안내를 요청한 산지": "Region you asked about",
+  "산지 정보에서 「이 산지 방문하기」를 누르면 그 산지, 국가, 화면 언어를 방문 통계로 수집합니다. 이름, 이메일, 문의 내용은 이 통계로 보내지 않으며, 예약 사이트나 광고로 연결하지 않습니다.": "Choosing Visit this region in the region information panel sends that region, its country and the screen language to visit statistics. Names, email addresses and enquiry text are not included, and the control does not open a booking site or an advertisement."
 }

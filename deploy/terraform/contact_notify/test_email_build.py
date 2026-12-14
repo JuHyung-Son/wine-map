@@ -87,6 +87,17 @@ class EmailBuildTest(unittest.TestCase):
             else:
                 self.assertIn("Reply: (none)", mail.body)
 
+    def test_visit_region_stays_on_one_line(self):
+        mail = build_email(payload(kind="visit", region="chianti-classico", reply=None, message="ready"), sender=SENDER)
+        self.assertIn("Kind: visit", mail.body)
+        self.assertIn("Region: chianti-classico", mail.body)
+        self.assertIsNone(mail.reply_to)
+        self.assertIn("Reply: (none)", mail.body)
+        injected = build_email(payload(region="barolo\r\nBcc: evil@example.com"), sender=SENDER)
+        region_line = next(line for line in injected.body.splitlines() if line.startswith("Region:"))
+        self.assertEqual(region_line, "Region: barolo Bcc: evil@example.com")
+        self.assertNotRegex(region_line, r"[\r\n]")
+
     def test_missing_reply(self):
         message = payload()
         del message["reply"]
