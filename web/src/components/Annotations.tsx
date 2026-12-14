@@ -24,13 +24,14 @@ export function Annotations({map,pins,setPins,shared,onPersonal,setPicking,onOpe
     openRef.current();setDraft(null);setMenu(null);setOptions(false);setError(false);setMoving(true);
   };
   useEffect(()=>{
-    if(!map)return;
+    const actions=map?.getContainer().querySelector('#creation-actions');
+    if(!actions)return;
     const el=document.createElement('div');el.className='maplibregl-ctrl maplibregl-ctrl-group annotation-ctrl';
     const button=document.createElement('button');button.type='button';button.className='maplibregl-ctrl-annotation';
     button.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>';
     button.addEventListener('click',()=>startPin.current());el.append(button);addButton.current=button;
-    const control={onAdd:()=>el,onRemove:()=>el.remove()};map.addControl(control,'bottom-right');
-    return()=>{map.removeControl(control);addButton.current=null;};
+    actions.prepend(el);
+    return()=>{el.remove();addButton.current=null;};
   },[map]);
   useEffect(()=>{
     const button=addButton.current;if(!button)return;

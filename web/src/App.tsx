@@ -1044,10 +1044,32 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     const item = selectedId ? {kind: "climat" as const, id:selectedId} : feat && ITEM_KINDS.includes(feat.kind as LibraryItem["kind"]) ? {kind:feat.kind as LibraryItem["kind"],id:feat.id} : undefined;
     setSceneDraft({scene:{camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},region,basemap,analysis,layers:{...layers},terrain,lang:locale,item,annotations:pins},name:selected?.name || extraName || translate(cfg.name),unsupported:!!feat && !item});
   };
+  const reelsShortcut = showReels && (
+    <Suspense fallback={<div className="reels-shortcut reels-shortcut-pending" aria-hidden="true" />}>
+      <ReelsShortcut onDismiss={() => setReelsHome(false)} />
+    </Suspense>
+  );
+  const storyChips = (
+    <StoryEntry variant="chips" kinds={chipStoryKinds} active={story}
+      onOpen={kind => { closeDrawer(); openStory(kind); }}
+      onClose={() => { closeDrawer(); closeStory(); }} />
+  );
+  const helpMenu = (
+    <HelpMenu inDrawer={narrow}
+      onTour={() => {
+        setSelectedId(null);
+        clearExtra();
+        setStory(null);
+        setDrawer(false);
+        setCoach(true);
+        if (hintOn) closeHint("hide");
+      }}
+    />
+  );
   return (
     <LibraryContext.Provider value={{ ...library, link }}>
     <HighlightContext.Provider value={highlightControl}>
-    <div className={`app${filming ? " is-filming" : ""}${cfg.parcelExplorer ? " parcel-explorer" : ""}${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile ? "" : " no-profile"}${showReels ? " with-reels-shortcut" : ""}`}>
+    <div className={`app${filming ? " is-filming" : ""}${cfg.parcelExplorer ? " parcel-explorer" : ""}${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile ? "" : " no-profile"}`}>
       {/* The map (maplibre, ~1 MB) loads as its own chunk so the shell and
           data requests start while it downloads. */}
       <Suspense fallback={<div className="map" aria-busy="true" aria-label={translate("지도 불러오는 중")} />}>
@@ -1121,14 +1143,11 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       />
       </Suspense>
 
-      {showReels && (
-        <Suspense fallback={<div className="reels-shortcut reels-shortcut-pending" aria-hidden="true" />}>
-          <ReelsShortcut onDismiss={() => setReelsHome(false)} />
-        </Suspense>
-      )}
+      {!narrow && reelsShortcut}
 
       <div className="top-left">
         <SearchBox
+          narrow={narrow}
           current={feat?.kind === "region" ? translate(cfg.name) : selected?.name ?? extraName}
           onPickId={(id) => { entryPoint.current = "search"; pickId(id); }}
           onPickExtra={(p) => { entryPoint.current = "search"; pickExtra(p); }}
@@ -1139,7 +1158,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           }}
         />
         {text((narrow || !panelOpen || feat?.kind === "region") && index && (
-          <RegionNavigation narrow={narrow} name={cfg.name} lead={<StoryEntry variant="chips" kinds={chipStoryKinds} active={story} onOpen={openStory} onClose={closeStory} />}>
+          <RegionNavigation narrow={narrow} name={cfg.name} lead={storyChips}>
           <nav ref={regionChipsRef} className="region-chips" aria-label={translate("지역 바로가기")}>
             {text(switchable.length > 1 && (
               <span className="region-seg" role="radiogroup" aria-label={translate("지역")}>
@@ -1359,6 +1378,12 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
 
       {openError && <div className="library-error" role="alert">{translate(openError)} <button onClick={() => setOpenError("")}>{translate("닫기")}</button></div>}
       <Drawer open={drawer} onClose={closeDrawer} built={index?.built}>
+        {narrow && (
+          <>
+            <div className="drawer-shortcuts">{storyChips}{drawer && helpMenu}</div>
+            {reelsShortcut}
+          </>
+        )}
         <LibrarySection onSceneOpen={scene=>{void openSavedScene(scene);}} onFilm={beginFilm} scenes={scenes} tab={libraryTab} onTab={setLibraryTab} onOpen={item => { void openItem(item); }} />
         <button
           className="drawer-action"
@@ -1425,18 +1450,8 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       {text(stats && <StatsPanel tree={tree} onClose={() => setStats(false)} onPickId={pickId} />)}
 
       {!narrow && <LanguageSwitcher />}
-      <HelpMenu
-        onTour={() => {
-          // the tour points at the chips, which only show with nothing selected
-          setSelectedId(null);
-          clearExtra();
-          setStory(null);
-          setDrawer(false);
-          setCoach(true);
-          if (hintOn) closeHint("hide");
-        }}
-      />
-      {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback, mapLoaded }) && <Suspense fallback={null}><Coach onClose={() => setCoach(false)} /></Suspense>)}
+      {!narrow && helpMenu}
+      {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback, mapLoaded }) && <Suspense fallback={null}><Coach narrow={narrow} onClose={() => setCoach(false)} /></Suspense>)}
 
       {sceneDraft && <SceneDialog scene={sceneDraft.scene} initialName={sceneDraft.name} unsupportedSelection={sceneDraft.unsupported} scenes={scenes} onClose={() => setSceneDraft(null)} onLibrary={() => {setSceneDraft(null);setLibraryTab("scenes");setDrawer(true);}} />}
       {!filming && <Suspense fallback={null}><Annotations map={annotationMap} pins={pins} setPins={setPins} shared={viewingSnapshot} onPersonal={()=>{setPins(personalAnnotations());setViewingSnapshot(false);}} setPicking={setPickingPin} onOpen={()=>{setSelectedId(null);clearExtra();setDrawer(false);}} onShare={openScene} otherSelection={selectedId ?? feat?.id ?? ""}/></Suspense>}

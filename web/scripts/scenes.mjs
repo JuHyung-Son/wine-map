@@ -5,7 +5,10 @@ import {launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:8090';if(!/^http:\/\/127\.0\.0\.1:/.test(base)) throw new Error('Local verification only');mkdirSync('.tmp/shots/scenes',{recursive:true});
 const browser=await launch();
 const idle=p=>p.waitForFunction(()=>window.__map?.loaded()&&window.__map.areTilesLoaded()&&!window.__map.isMoving(),null,{timeout:60000});
-async function open(p){await p.locator('.scene-ctrl button').click();await p.locator('.scene-dialog[open]').waitFor();}
+async function open(p){
+ if(p.viewportSize().width<=720) await p.locator('.creation-toggle').click();
+ await p.locator('.scene-ctrl button').click();await p.locator('.scene-dialog[open]').waitFor();
+}
 try {
  for(const mobile of [false,true]) {
   const ctx=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:900},hasTouch:mobile});

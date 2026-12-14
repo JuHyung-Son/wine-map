@@ -165,6 +165,62 @@ class TerrainControl implements maplibregl.IControl {
   }
 }
 
+/** Keep the same buttons and callbacks when switching between inline and folded tools. */
+function creationTools(mobile: MediaQueryList, ...buttons: HTMLElement[]): maplibregl.IControl {
+  const root = document.createElement("div");
+  root.className = "maplibregl-ctrl creation-tools";
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "maplibregl-ctrl-creation creation-toggle";
+  toggle.title = translate("저장·제작");
+  toggle.setAttribute("aria-label", toggle.title);
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", "creation-actions");
+  toggle.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+  const actions = document.createElement("div");
+  actions.id = "creation-actions";
+  actions.append(...buttons);
+  root.append(toggle, actions);
+
+  const close = () => {
+    toggle.setAttribute("aria-expanded", "false");
+    document.removeEventListener("pointerdown", outside, true);
+    document.removeEventListener("focusin", outside);
+    window.removeEventListener("keydown", escape, true);
+  };
+  const outside = (event: Event) => {
+    if (!root.contains(event.target as Node)) close();
+  };
+  const escape = (event: KeyboardEvent) => {
+    if (event.key !== "Escape") return;
+    event.stopImmediatePropagation();
+    close();
+    toggle.focus();
+  };
+  toggle.addEventListener("click", () => {
+    if (toggle.getAttribute("aria-expanded") === "true") return close();
+    toggle.setAttribute("aria-expanded", "true");
+    document.addEventListener("pointerdown", outside, true);
+    document.addEventListener("focusin", outside);
+    window.addEventListener("keydown", escape, true);
+  });
+  actions.addEventListener("click", () => {
+    if (mobile.matches) {
+      close();
+      toggle.focus();
+    }
+  });
+  mobile.addEventListener("change", close);
+  return {
+    onAdd: () => root,
+    onRemove() {
+      close();
+      mobile.removeEventListener("change", close);
+      root.remove();
+    },
+  };
+}
+
 let planStyle: Promise<StyleSpecification> | null = null;
 
 // The bundled main chunk cannot locate the worker next to itself; point it
@@ -338,7 +394,7 @@ export function MapView(props: Props) {
 
     // Start with compact credits so long multi-region attribution does not cover
     // map legends; users can reopen it. Fold again when entering phone layout.
-    const mobileCredits = window.matchMedia("(max-width: 720px)");
+    const mobileLayout = window.matchMedia("(max-width: 720px)");
     const foldCredits = () => {
       const credits = container.current?.querySelector<HTMLDetailsElement>(".maplibregl-ctrl-attrib");
       if (credits) {
@@ -351,9 +407,9 @@ export function MapView(props: Props) {
     foldCredits();
     map.once("render", foldCredits);
     map.once("idle", foldCredits);
-    const foldMobileCredits = () => { if (mobileCredits.matches) foldCredits(); };
-    mobileCredits.addEventListener("change", foldMobileCredits);
-    map.once("remove", () => mobileCredits.removeEventListener("change", foldMobileCredits));
+    const foldMobileCredits = () => { if (mobileLayout.matches) foldCredits(); };
+    mobileLayout.addEventListener("change", foldMobileCredits);
+    map.once("remove", () => mobileLayout.removeEventListener("change", foldMobileCredits));
     // buildings rise when the map tilts (also after a basemap switch)
     const buildings = () => syncBuildings(map);
     map.on("pitch", buildings);
@@ -387,7 +443,6 @@ export function MapView(props: Props) {
     filmButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-4v12l-7-4z"/></svg>';
     filmButton.addEventListener("click", () => state.current.onFilm());
     filmControl.append(filmButton);
-    map.addControl({ onAdd: () => filmControl, onRemove: () => filmControl.remove() }, "bottom-right");
     const exportControl = document.createElement("div");
     exportControl.className = "maplibregl-ctrl maplibregl-ctrl-group export-ctrl";
     const exportButton = document.createElement("button");
@@ -399,7 +454,6 @@ export function MapView(props: Props) {
     exportButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="7.5" r="1.5" fill="currentColor"/><path d="m3 15 5-5 3 3 3-4 4 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
     exportButton.addEventListener("click", () => state.current.onExport());
     exportControl.append(exportButton);
-    map.addControl({ onAdd: () => exportControl, onRemove: () => exportControl.remove() }, "bottom-right");
     const sceneControl = document.createElement("div");
     sceneControl.className = "maplibregl-ctrl maplibregl-ctrl-group scene-ctrl";
     const sceneButton = document.createElement("button");
@@ -410,12 +464,8 @@ export function MapView(props: Props) {
     sceneButton.setAttribute("aria-haspopup", "dialog");
     sceneButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4M8.5 13.5l7 4"/></svg>';
     sceneButton.addEventListener("click", () => state.current.onScene());
-    const toolsLabel = document.createElement("span");
-    toolsLabel.className = "creation-tools-label";
-    toolsLabel.textContent = translate("저장·제작");
-    sceneControl.append(toolsLabel, sceneButton);
-    map.addControl({ onAdd: () => sceneControl, onRemove: () => sceneControl.remove() }, "bottom-right");
-
+    sceneControl.append(sceneButton);
+    map.addControl(creationTools(mobileLayout, sceneControl, exportControl, filmControl), "bottom-right");
 
     const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 14, className: "hover-popup" });
     const avaChoice = new maplibregl.Popup({closeButton:true,closeOnClick:true,offset:12,className:"ava-choice",maxWidth:"280px"});
@@ -617,13 +667,11 @@ export function MapView(props: Props) {
   useEffect(() => {
     terrainCtl.current?.set(terrain);
     profileCtl.current?.set(drawing);
-    const labels: [string, string][] = [["film", "촬영하기"], ["scene", "장면 저장·공유"], ["export", "이미지 내보내기"], ["zoom-in", "확대"], ["zoom-out", "축소"], ["compass", "북쪽으로"], ["attrib-button", "데이터 출처"]];
+    const labels: [string, string][] = [["creation", "저장·제작"], ["film", "촬영하기"], ["scene", "장면 저장·공유"], ["export", "이미지 내보내기"], ["zoom-in", "확대"], ["zoom-out", "축소"], ["compass", "북쪽으로"], ["attrib-button", "데이터 출처"]];
     for (const [cls, label] of labels) {
       const button = container.current?.querySelector<HTMLButtonElement>(`.maplibregl-ctrl-${cls}`);
       if (button) { button.title = translate(label); button.setAttribute("aria-label", translate(label)); }
     }
-    const toolsLabel = container.current?.querySelector(".creation-tools-label");
-    if (toolsLabel) toolsLabel.textContent = translate("저장·제작");
     resetHover.current();
   }, [locale, terrain, drawing]);
 

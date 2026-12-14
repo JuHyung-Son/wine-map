@@ -8,6 +8,7 @@ const browser=await launch();
 const idle=p=>p.waitForFunction(()=>window.__map?.loaded()&&window.__map.areTilesLoaded()&&!window.__map.isMoving(),null,{timeout:60000});
 const state=p=>p.evaluate(()=>({center:window.__map.getCenter().toArray(),zoom:window.__map.getZoom(),bearing:window.__map.getBearing(),pitch:window.__map.getPitch(),storage:JSON.stringify(localStorage)}));
 async function open(p){
+ if(p.viewportSize().width<=720) await p.locator('.creation-toggle').click();
  const e=await p.locator('.export-ctrl').boundingBox();assert.ok(e,'export is visible');
  if(p.viewportSize().width<=720 && await p.locator('.app.with-panel').count()) {
   const panel=await p.locator('.place').boundingBox();assert.ok(panel&&e.y+e.height<=panel.y,'export above mobile panel');

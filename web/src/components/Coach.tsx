@@ -12,6 +12,7 @@ interface Step {
   id: string;
   /** CSS selector of the element to light up; none: a centred card */
   target?: string;
+  mobileTarget?: string;
   title: string;
   body: string;
 }
@@ -31,14 +32,16 @@ export const STEPS: Step[] = [
   {
     id: "regions",
     target: ".region-chips",
+    mobileTarget: ".region-explore",
     title: "산지와 바로가기",
     body: "산지 선택에서 프랑스·미국 산지로 이동하고, 칩으로 하위 지역을 탐색합니다. 다른 산지의 데이터를 숨기는 필터는 아닙니다.",
   },
   {
     id: "stories",
     target: ".story-entry",
+    mobileTarget: ".search-menu",
     title: "투어와 역사",
-    body: "그랑 크뤼 투어와 역사 연표는 산지 줄 앞에 있습니다. 휴대폰에서는 「지역 탐색」 옆에 있습니다. 부르고뉴 밭이나 마을 상세 위쪽의 「이어서 보기」에서도 열 수 있습니다.",
+    body: "그랑 크뤼 투어와 역사 연표는 산지 줄 앞에 있습니다. 휴대폰에서는 검색창 왼쪽 메뉴에 있습니다. 부르고뉴 밭이나 마을 상세 위쪽의 「이어서 보기」에서도 열 수 있습니다.",
   },
   {
     id: "details",
@@ -60,30 +63,35 @@ export const STEPS: Step[] = [
   {
     id: "image",
     target: ".export-ctrl",
+    mobileTarget: ".creation-toggle",
     title: "사진 저장",
     body: "이미지 내보내기로 영역과 비율을 정해 PNG로 저장합니다. 휴대폰은 사진 앱에 저장을 눌러 공유창을 이용합니다.",
   },
   {
     id: "scenes",
     target: ".scene-ctrl",
+    mobileTarget: ".creation-toggle",
     title: "장면 저장과 공유",
     body: "장면 저장·공유로 현재 지도 구도를 보관함에 저장하거나 링크를 복사합니다. 장면과 폴더는 이 브라우저에만 저장됩니다.",
   },
   {
     id: "video",
     target: ".film-ctrl",
+    mobileTarget: ".creation-toggle",
     title: "영상 제작",
     body: "촬영하기에서 현재 화면이나 저장 장면을 추가하고 시간·회전·순서를 조절합니다. 미리보기 후 MP4로 저장하며, 휴대폰은 영상 생성 뒤 공유창에서 저장합니다.",
   },
   {
     id: "help",
     target: ".help-btn",
+    mobileTarget: ".search-menu",
     title: "언제든 다시",
     body: "이 ? 버튼에서 둘러보기 안내를 다시 보고, 사용 가이드·소개·문의 페이지로 갈 수 있습니다.",
   },
 ];
 
 interface Props {
+  narrow: boolean;
   onClose: () => void;
 }
 
@@ -91,13 +99,15 @@ type Rect = { x: number; y: number; w: number; h: number };
 const PAD = 6;
 
 /** Spotlight tour over the live UI. Esc or 건너뛰기 ends it at any step. */
-export function Coach({ onClose }: Props) {
+export function Coach({ narrow, onClose }: Props) {
   useLocale();
   const [i, setI] = useState(0);
   const [rect, setRect] = useState<Rect | null>(null);
   const tip = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
   const step = STEPS[i];
+  const target = narrow ? step.mobileTarget ?? step.target : step.target;
+  const above = narrow && rect && rect.y + rect.h / 2 > window.innerHeight / 2;
   const last = i === STEPS.length - 1;
   const seenStep = useRef<string | null>(null);
   useEffect(() => {
@@ -115,7 +125,7 @@ export function Coach({ onClose }: Props) {
   // the lit element (it can move: resize, chips wrapping)
   useLayoutEffect(() => {
     const measure = () => {
-      const el = step.target ? document.querySelector(step.target) : null;
+      const el = target ? document.querySelector(target) : null;
       const r = el?.getBoundingClientRect();
       const next = r && r.width > 0 ? { x: r.left - PAD, y: r.top - PAD, w: r.width + PAD * 2, h: r.height + PAD * 2 } : null;
       // The poll below runs while the map renders: keep the same state object when nothing moved, so it costs no re-render.
@@ -128,7 +138,7 @@ export function Coach({ onClose }: Props) {
       window.removeEventListener("resize", measure);
       window.clearInterval(t);
     };
-  }, [step.target]);
+  }, [target]);
 
   // card next to the lit element, kept on screen
   useLayoutEffect(() => {
@@ -173,7 +183,7 @@ export function Coach({ onClose }: Props) {
       ))}
       <div
         ref={tip}
-        className={`coach-tip${pos ? "" : " centred"}`}
+        className={`coach-tip${pos ? "" : " centred"}${above ? " above" : ""}`}
         style={pos ?? undefined}
         role="dialog"
         aria-modal="true"
@@ -187,8 +197,11 @@ export function Coach({ onClose }: Props) {
           </p>
         ))}
         <h2 id="coach-title">{text(step.title)}</h2>
-        <p id="coach-body">{text(step.body)}</p>
-        {text(i === 0 && <p className="muted">{translate("언제든 오른쪽 위 ? 버튼에서 다시 볼 수 있습니다.")}</p>)}
+        <p id="coach-body">
+          {target === ".creation-toggle" && translate("오른쪽 ⋯ 버튼을 누르세요. ")}
+          {narrow && step.id === "help" ? translate("검색창 왼쪽 메뉴에서 도움말을 열면 이 안내를 다시 보거나 사용 가이드, 소개, 문의 페이지로 갈 수 있습니다.") : text(step.body)}
+        </p>
+        {text(i === 0 && <p className="muted">{narrow ? translate("검색창 왼쪽 메뉴의 도움말에서 다시 볼 수 있습니다.") : translate("언제든 오른쪽 위 ? 버튼에서 다시 볼 수 있습니다.")}</p>)}
         <div className="coach-actions">
           <button className="btn" onClick={finish}>
             {text(last ? "닫기" : "건너뛰기")}

@@ -13,16 +13,13 @@ export function RegionNavigation({ narrow, name, lead, children }: { narrow: boo
     if (open && narrow) el?.showModal();
     else el?.close();
   }, [open, narrow]);
-  // `lead` stays outside the scrolling strip and the sheet so it is always reachable.
+  // On phones the drawer owns these shortcuts instead of the region row.
   if (!narrow) return <>{lead}{children}</>;
   const close = () => setOpen(false);
   return <>
-    <div className="region-row">
-      <button className="region-explore" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
-        <strong>{translate(name)}</strong><span>{translate("지역 탐색")}</span><span aria-hidden>⌄</span>
-      </button>
-      {lead}
-    </div>
+    <button className="region-explore" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
+      <strong>{translate(name)}</strong><span>{translate("지역 탐색")}</span><span aria-hidden>⌄</span>
+    </button>
     <dialog ref={dialog} className="region-sheet" aria-label={translate("지역 탐색")} onCancel={close} onClose={close} {...dialogDismiss(close)}>
       <div className="region-sheet-handle" aria-hidden />
       <header><h2>{translate("지역 탐색")}</h2><button autoFocus aria-label={translate("닫기")} onClick={close}>×</button></header>

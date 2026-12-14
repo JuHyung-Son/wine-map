@@ -9,15 +9,15 @@ const page = await browser.newPage({ viewport: { width: 390, height: 844 }, devi
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("response", (r) => r.status() >= 400 && !/geopf|\/ign\//.test(r.url()) && errors.push(`${r.status()} ${r.url()}`));
-await page.goto(`${base}/?debug`);
-await page.waitForSelector(".region-chips .chip");
+await page.goto(`${base}/?debug&lang=ko`);
+await page.waitForSelector(".region-explore");
 await page.waitForFunction(() => !!window.__map, null, { timeout: 30000 });
 const idle = () =>
   page.waitForFunction(() => { const m = window.__map; return m.loaded() && m.areTilesLoaded() && !m.isMoving(); }, null, { timeout: 30000, polling: 100 });
 const box = (sel) => page.locator(sel).boundingBox();
 const r = {};
 
-await page.locator(".chip:has-text('그랑 크뤼 투어')").scrollIntoViewIfNeeded();
+await page.locator(".search-bar > button").first().tap();
 await page.tap(".chip:has-text('그랑 크뤼 투어')");
 await page.waitForSelector(".tour-card");
 await idle();
@@ -26,7 +26,7 @@ r.tourNavVisible = await page.locator(".tour-card button:has-text('다음')").is
 await page.screenshot({ path: `${out}/46-mobile-tour.png` });
 await page.tap(".tour-card .place-close");
 
-await page.locator(".chip:has-text('역사')").scrollIntoViewIfNeeded();
+await page.locator(".search-bar > button").first().tap();
 await page.tap(".chip:has-text('역사')");
 await page.waitForSelector(".history-card");
 await idle();
