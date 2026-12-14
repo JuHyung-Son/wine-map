@@ -6,7 +6,7 @@ const LABELS: Record<StoryKind, string> = { tour: "그랑 크뤼 투어", histor
 
 /**
  * Entry points to the Burgundy Grand Cru tour and the history timeline.
- * "chips" sits beside the region controls so it never scrolls out of reach;
+ * "chips" sits beside the desktop region controls or in the mobile drawer;
  * "panel" repeats it at the top of a Burgundy detail panel.
  */
 export function StoryEntry({ variant, kinds, active, onOpen, onClose }: {

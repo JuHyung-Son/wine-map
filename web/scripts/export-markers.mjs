@@ -17,6 +17,7 @@ try {
    const m=document.querySelector('.annotation-marker svg').getBoundingClientRect(),c=window.__map.getCanvas(),b=c.getBoundingClientRect();
    return {x:(m.left-b.left+16)*c.width/b.width,y:(m.top-b.top+25)*c.height/b.height};
   });
+  if(mobile) await page.locator('.creation-toggle').click();
   await page.locator('.export-ctrl button').click();
   await page.locator('.export-preview canvas').waitFor({timeout:30000});
   const pixel=await page.locator('.export-preview canvas').evaluate((c,p)=>Array.from(c.getContext('2d').getImageData(Math.round(p.x),Math.round(p.y),1,1).data),point);

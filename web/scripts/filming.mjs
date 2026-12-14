@@ -11,6 +11,7 @@ try {
   await p.goto(base+'/?debug&lang='+ (mobile?'en':'ko'));
   await p.waitForFunction(()=>window.__map?.loaded()&&window.__map.areTilesLoaded(),null,{timeout:60000});
   const original=await p.evaluate(()=>({camera:[...window.__map.getCenter().toArray(),window.__map.getZoom(),window.__map.getPitch()],saved:localStorage.getItem('winegis.scenes.v1')}));
+  if(mobile) await p.locator('.creation-toggle').click();
   await p.locator('.film-ctrl button').click();
   await p.waitForSelector('.filming-ui[data-status=ready]',{timeout:60000});
   assert.equal(await p.locator('.film-scene-pick').count(),1);

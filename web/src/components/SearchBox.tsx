@@ -30,6 +30,7 @@ export interface ExtraPick {
 }
 
 interface Props {
+  narrow: boolean;
   /** name of the current selection, shown in the box like a place search */
   current: string | null;
   onPickId: (id: string) => void;
@@ -209,7 +210,7 @@ function LabelCard({ label, action, active, onHover }: { label: LabelResult; act
   );
 }
 
-export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: Props) {
+export function SearchBox({ narrow, current, onPickId, onPickExtra, onMenu, onClear }: Props) {
   useLocale();
   const [q, setQ] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
@@ -323,7 +324,7 @@ export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: P
   return (
     <div className={`search${showResults ? " open" : ""}`} role="search">
       <div className="search-bar">
-        <button className="icon-btn" onClick={onMenu} aria-label={translate("탐색 메뉴 열기")} title={translate("지역·마을 탐색")}>
+        <button className="icon-btn search-menu" onClick={onMenu} aria-label={translate("탐색 메뉴 열기")} title={translate("지역·마을 탐색")}>
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
             <path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
@@ -332,7 +333,7 @@ export function SearchBox({ current, onPickId, onPickExtra, onMenu, onClear }: P
           ref={inputRef}
           type="search"
           value={q}
-          placeholder={translate("밭·생산자·뀌베·라벨 검색")}
+          placeholder={narrow ? translate("밭·생산자·뀌베·라벨 찾기") : translate("밭·생산자·뀌베·라벨 검색")}
           aria-label={translate("밭·생산자·뀌베 검색 또는 라벨 해석")}
           role="combobox"
           aria-autocomplete="list"
