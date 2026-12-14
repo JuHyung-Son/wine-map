@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from "react";
 
 interface Props {
   onTour: () => void;
+  inDrawer?: boolean;
 }
 
-/** "?" at the top right: the tour again, and the guide/about/contact pages. */
-export function HelpMenu({ onTour }: Props) {
+/** Help on the map or in the mobile drawer: the tour again, and the guide/about/contact pages. */
+export function HelpMenu({ onTour, inDrawer }: Props) {
   const locale = useLocale();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -29,7 +30,7 @@ export function HelpMenu({ onTour }: Props) {
   return (
     <div className="help" ref={root}>
       <button className="help-btn" aria-label={translate("도움말")} aria-expanded={open} aria-controls="help-menu" title={translate("도움말")} onClick={() => setOpen((o) => !o)}>
-        ?
+        {inDrawer ? translate("도움말") : "?"}
       </button>
       {text(open && (
         <div className="help-menu" id="help-menu" role="menu">

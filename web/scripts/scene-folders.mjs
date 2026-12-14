@@ -38,7 +38,9 @@ try{
  await p.locator('#folder-name').fill('Renamed scene');await p.locator('.folder-dialog button.primary').click();
  await p.screenshot({path:'.tmp/shots/scene-folders/'+lang+'.png'});
  // Save current view straight into the open folder.
- await p.locator('.drawer-head button').click();await p.locator('.scene-ctrl button').click();await p.locator('#scene-folder').waitFor();assert.equal(await p.locator('#scene-folder').inputValue(),video);
+ await p.locator('.drawer-head button').click();
+ if(p.viewportSize().width<=720) await p.locator('.creation-toggle').click();
+ await p.locator('.scene-ctrl button').click();await p.locator('#scene-folder').waitFor();assert.equal(await p.locator('#scene-folder').inputValue(),video);
  await p.locator('#scene-name').fill('New view');await p.locator('.scene-actions .primary').click();await p.locator('.scene-dialog').waitFor({state:'detached'});
  assert.equal((await data()).saved.length,2);
  await p.locator('.search-bar > button').first().click();

@@ -26,6 +26,7 @@ try {
   p.on('pageerror',e=>errors.push(e.message));p.on('download',()=>downloads++);
   await p.goto(`https://winegis.com/?debug&lang=${lang}&token=private@example.com`);
   await p.waitForFunction(()=>window.__map?.loaded()&&window.__map.areTilesLoaded(),null,{timeout:90000});
+  if(mobile) await p.locator('.creation-toggle').click();
   await p.locator('.export-ctrl button').click();
   await waitEvent(p,'media_open',{media_type:'image'});
   if(mobile) {
@@ -46,6 +47,7 @@ try {
    assert.equal(downloads,1);await p.evaluate(()=>HTMLCanvasElement.prototype.toBlob=window.__toBlob);
   }
   await p.locator('.map-export header button').click();
+  if(mobile) await p.locator('.creation-toggle').click();
   await p.locator('.scene-ctrl button').click();await p.locator('#scene-name').fill('private@example.com');
   await p.locator('.scene-actions button').first().click();await waitEvent(p,'scene_action',{action:'share',result:'success'});
   await p.evaluate(()=>window.__clipboardFails=true);await p.locator('.scene-actions button').first().click();
@@ -54,10 +56,12 @@ try {
   await waitEvent(p,'scene_action',{action:'save',result:'error',error_code:'storage_failed'});
   await p.evaluate(()=>window.__storageFails=false);await p.locator('.scene-actions .primary').click();
   await waitEvent(p,'scene_action',{action:'save',result:'success'});
+  if(mobile) await p.locator('.creation-toggle').click();
   await p.locator('.scene-ctrl button').click();await p.locator('.scene-dialog footer button').click();
   await p.locator('.folder-open').first().click();await p.locator('.scene-open').click();
   await waitEvent(p,'scene_action',{action:'load',result:'requested'});
   await p.waitForFunction(()=>window.__map.loaded()&&window.__map.areTilesLoaded(),null,{timeout:90000});
+  if(mobile) await p.locator('.creation-toggle').click();
   await p.locator('.film-ctrl button').click();await p.waitForSelector('.filming-ui[data-status=ready]',{timeout:90000});
   await waitEvent(p,'media_open',{media_type:'video'});
   const seconds=p.getByRole('spinbutton',{name:lang==='ko'?'장면 유지 시간':'Hold time',exact:true});
@@ -77,9 +81,9 @@ try {
   assert.equal(e.filter(x=>x[1]==='media_export'&&x[2].media_type==='video'&&x[2].error_code==='video_encode_failed').length,1);
   assert.doesNotMatch(JSON.stringify(e),/private@example|scene_name|folder_name|file_name|saved_to_photos|coordinates/);
   assert.deepEqual(errors,[]);
-  await p.goto(`https://winegis.com/?guide=1&lang=${lang}`);await p.locator('.film-ctrl button').waitFor();
+  await p.goto(`https://winegis.com/?guide=1&lang=${lang}`);await p.locator(mobile?'.creation-toggle':'.film-ctrl button').waitFor();
   await p.locator('.coach-actions .primary').click();
-  for(let i=1;i<10;i++)await p.locator('.coach-actions .primary').click();
+  for(let i=1;i<=10;i++)await p.locator('.coach-actions .primary').click();
   e=await events(p);for(const step of ['image','scenes','video'])assert.equal(e.filter(x=>x[1]==='guide_step'&&x[2].guide_step===step).length,1);
   assert.ok(e.some(x=>x[1]==='guide_close'&&x[2].guide_step==='help'&&x[2].result==='completed'));
   await context.unrouteAll({behavior:'wait'});await context.close();console.log('PASS media/scene/guide events, real generation, cancellation/failure, privacy',lang,mobile?'mobile':'desktop');

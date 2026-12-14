@@ -12,12 +12,14 @@ try {
  let downloads=0;p.on('download',()=>downloads++);
  await p.goto('http://127.0.0.1:8090/?debug&lang=ko');
  await p.waitForFunction(()=>window.__map?.loaded()&&window.__map.areTilesLoaded(),null,{timeout:90000});
+ await p.locator('.creation-toggle').click();
  await p.locator('.export-ctrl button').click();
  const share=p.getByRole('button',{name:'사진 앱에 저장',exact:true});
  await share.click();await share.click();
  assert.equal(await p.locator('.media-save button').count(),1);
  assert.equal(await p.evaluate(()=>window.__shares[0].type),'image/png');
  await p.locator('.map-export header button').click();
+ await p.locator('.creation-toggle').click();
  await p.locator('.film-ctrl button').click();
  await p.getByRole('button',{name:'영상 만들기',exact:true}).click();
  await share.waitFor({timeout:90000});await share.click();await share.click();

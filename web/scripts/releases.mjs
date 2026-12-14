@@ -22,6 +22,7 @@ try {
       page.on("pageerror", e => errors.push(String(e)));
       const label = { ko: "업데이트 내역", en: "Release notes", ja: "リリースノート" }[lang];
       await page.goto(base + "/?lang=" + lang);
+      if (mobile) await page.locator(".search-bar > button").first().click();
       await page.locator(".help-btn").click();
       await page.getByRole("menuitem", { name: label }).click();
       await page.locator(".release-note").first().waitFor();
@@ -41,6 +42,7 @@ try {
       assert.equal(await page.locator("h1").textContent(), label);
       await page.screenshot({ path: shots + `releases-${lang}-${mobile ? "mobile" : "desktop"}.png`, fullPage: true });
       await page.locator('.page-top nav a[href="/"]').click();
+      if (mobile) await page.locator(".search-bar > button").first().click();
       await page.locator(".help-btn").waitFor();
       assert.equal(new URL(page.url()).pathname, "/");
       assert.deepEqual(errors, []);

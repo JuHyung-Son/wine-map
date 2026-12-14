@@ -9,7 +9,8 @@ try {
  for(const width of [1440,390]) for(const lang of ['ko','en']) {
   const page=await browser.newPage({viewport:{width,height:900}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(`${base}/guide?lang=${lang}`);
+  await page.addInitScript(value=>localStorage.setItem('winegis.language',value),lang);
+  await page.goto(base+(lang==='ko'?'/ko/guide':'/guide'));
   const us=page.locator('#us-regions');await us.waitFor();
   assert.equal(await page.locator('.toc a[href="#us-regions"]').innerText(),await us.innerText());
   const notes=await us.locator('xpath=following-sibling::ul[1]').innerText();
@@ -30,20 +31,24 @@ try {
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.locator('a[href="/?guide=1"]').click();
   await page.waitForSelector('.coach-tip');
-  await page.locator(".film-ctrl button").waitFor();
+  await page.locator(width===390?".creation-toggle":".film-ctrl button").waitFor();
   await page.locator('.coach-actions .primary').click();
   const total=Number((await page.locator('.coach-count').innerText()).split('/').at(-1).trim());
-  assert.equal(total,9);
+  assert.equal(total,10);
   const titles=[];
   for(let i=1;i<=total;i++) {
    titles.push(await page.locator('#coach-title').innerText());
-   const target={6:'.export-ctrl',7:'.scene-ctrl',8:'.film-ctrl'}[i];
+   const target=width===390
+    ? {2:'.region-explore',3:'.search-menu',5:'.layer-tile',6:'.terrain-ctrl',7:'.creation-toggle',8:'.creation-toggle',9:'.creation-toggle',10:'.search-menu'}[i]
+    : {7:'.export-ctrl',8:'.scene-ctrl',9:'.film-ctrl'}[i];
    if(target) {
     const box=await page.locator(target).boundingBox();assert.ok(box&&box.width>0&&box.height>0);
     await page.waitForFunction(selector=>{
      const target=document.querySelector(selector)?.getBoundingClientRect(),hole=document.querySelector('.coach-hole')?.getBoundingClientRect();
      return target&&hole&&Math.abs(hole.x-target.x+6)<1&&Math.abs(hole.y-target.y+6)<1;
     },target);
+    const tip=await page.locator('.coach-tip').boundingBox();
+    if(width===390) assert(tip.y+tip.height<=box.y || tip.y>=box.y+box.height,'coach target is not covered');
     await page.screenshot({path:`.tmp/shots/guide-features/tour-${i}-${width}-${lang}.png`});
    }
    if(lang==='en')assert.doesNotMatch(await page.locator('.coach-tip').innerText(),/[가-힣]/);

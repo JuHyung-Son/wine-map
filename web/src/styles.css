@@ -1528,7 +1528,6 @@ input:focus-visible,
   }
   .top-left {
     flex-direction: column;
-    gap: 0;
   }
   .region-chips {
     max-width: 100%;
@@ -2321,16 +2320,56 @@ html.page-mode #root {
 
 @media (max-width: 720px) {
   .top-left {
-    right: 60px;
+    top: calc(8px + env(safe-area-inset-top));
+    left: calc(10px + env(safe-area-inset-left));
+    right: calc(10px + env(safe-area-inset-right));
+    gap: 6px;
   }
+  .search-bar { height: 40px; padding: 0 3px; }
+  .search input { font-size: 16px; padding: 0 4px; }
+  .search input::placeholder { font-size: 14px; }
+  .drawer {
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-left: env(safe-area-inset-left);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .drawer-head {
+    position: sticky;
+    top: 0;
+    z-index: 7;
+    padding-top: calc(10px + env(safe-area-inset-top));
+    background: var(--paper);
+  }
+  .drawer-body { flex: none; overflow: visible; }
+  .drawer-shortcuts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 4px 12px; }
+  .drawer-shortcuts .story-entry { padding: 0; gap: 6px; }
+  .drawer-shortcuts .help { position: relative; inset: auto; margin-left: auto; }
+  .drawer-shortcuts .story-chip,
+  .drawer-shortcuts .help-btn {
+    height: 36px;
+    width: auto;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--wine-soft);
+    border-radius: 18px;
+    box-shadow: none;
+  }
+  .drawer-shortcuts .help-btn { background: var(--paper-2); color: var(--ink-soft); }
+  .drawer-shortcuts .help-menu { top: 40px; }
   .coach-tip,
   .coach-tip.centred {
     left: 8px;
     right: 8px;
     top: auto;
-    bottom: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
     width: auto;
     transform: none;
+  }
+  .coach-tip.centred.above {
+    top: calc(12px + env(safe-area-inset-top));
+    bottom: auto;
   }
   .page-top {
     padding: 12px 16px;
@@ -2395,8 +2434,8 @@ html:not([lang="ko"]) .place-ko { display: none; }
 .parcel-explorer .champagne-controls {min-width:0}
 
 /* Mobile map navigation: keep the map clear; reuse desktop controls in a sheet. */
-.region-explore { display:flex; align-items:center; gap:12px; width:max-content; min-height:44px; margin-top:10px; padding:0 16px; border:0; border-radius:24px; background:#fffdf9; color:#302125; font:inherit; box-shadow:0 2px 8px #0002; cursor:pointer; }
-.region-explore span {font-size:13px;color:#70635c}
+.region-explore { display:flex; align-items:center; gap:8px; max-width:100%; min-height:34px; padding:0 12px; border:0; border-radius:18px; background:#fffdf9; color:#302125; font-size:13px; box-shadow:0 2px 8px #0002; cursor:pointer; }
+.region-explore span {font-size:12px;color:#70635c;white-space:nowrap}
 .region-sheet { inset:auto 0 0; margin:0 auto; width:100%; max-width:720px; max-height:78dvh; border:0; border-radius:22px 22px 0 0; padding:12px 20px max(24px,env(safe-area-inset-bottom)); background:#fffdf9; color:#302125; box-shadow:0 -4px 24px #0003; overflow:auto; }
 .region-sheet::backdrop { background:#24181e55; }
 .region-sheet-handle {width:32px;height:4px;background:#c6bcb4;border-radius:2px;margin:0 auto 12px}
@@ -2452,15 +2491,15 @@ html:not([lang="ko"]) .place-ko { display: none; }
 /* Keep export reachable when the mobile sheet hides the other map controls. */
 @media (max-width: 720px) {
   .app.with-panel .maplibregl-ctrl-bottom-right {
-    display: block;
+    display: flex;
     bottom: calc(var(--sheet-h) + 12px);
   }
   .app:has(.story-card) .maplibregl-ctrl-bottom-right {
-    display: block;
+    display: flex;
     bottom: calc(40vh + 24px);
   }
-  .app.with-panel .maplibregl-ctrl-bottom-right > .maplibregl-ctrl:not(.export-ctrl):not(.scene-ctrl):not(.film-ctrl),
-  .app:has(.story-card) .maplibregl-ctrl-bottom-right > .maplibregl-ctrl:not(.export-ctrl):not(.scene-ctrl):not(.film-ctrl) {
+  .app:is(.with-panel, :has(.story-card)) .maplibregl-ctrl-bottom-right > .maplibregl-ctrl:not(.creation-tools),
+  .app:is(.with-panel, :has(.story-card)) .annotation-ctrl {
     display: none;
   }
 }
@@ -2680,8 +2719,8 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 
 /* Open settings take precedence over the retained-selection shortcut. */
 .app:has(.layers.open) .kept-highlights { visibility: hidden; }
-.scene-ctrl { position: relative; }
-.creation-tools-label { display: none; }
+.creation-tools, #creation-actions { display: contents; }
+.creation-toggle { display: none; }
 
 .compact-legend { position: relative; }
 .compact-legend > summary {
@@ -2714,28 +2753,76 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 @media (max-width: 720px) {
   .place-tools { border-bottom: 1px solid var(--line); }
   .place-tools > summary { padding: 10px 24px; min-height: 44px; cursor: pointer; color: var(--wine); }
-  .mobile-legend { position: absolute; left: 94px; bottom: 22px; z-index: 7; }
+  .bottom-left { left: calc(12px + env(safe-area-inset-left)); bottom: calc(22px + env(safe-area-inset-bottom)); }
+  .map-source-credit { right: calc(28px + env(safe-area-inset-right)); bottom: env(safe-area-inset-bottom); }
+  .mobile-legend { position: absolute; left: calc(94px + env(safe-area-inset-left)); bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 7; }
   .mobile-legend > summary { padding: 12px; min-height: 44px; }
   .mobile-legend .legends { width: min(280px, calc(100vw - 164px)); max-height: 35dvh; }
   .app.with-panel .mobile-legend .legends { max-width: none; }
-  .app.with-panel .mobile-legend { left: 12px; bottom: calc(var(--sheet-h) + 12px); }
+  .app.with-panel .mobile-legend { left: calc(12px + env(safe-area-inset-left)); bottom: calc(var(--sheet-h) + 12px); }
   .app:has(.layers.open) .mobile-legend, .app:has(.annotation-panel) .mobile-legend { visibility: hidden; }
-  .maplibregl-ctrl-group button { width: 44px !important; height: 44px !important; }
-  .maplibregl-ctrl-bottom-right .scene-ctrl { margin-top: 18px; margin-bottom: 0; border-radius: 10px 10px 0 0 !important; overflow: visible; }
-  .maplibregl-ctrl-bottom-right .export-ctrl { margin-bottom: 0; border-radius: 0 !important; }
-  .maplibregl-ctrl-bottom-right .film-ctrl { margin-bottom: 18px; border-radius: 0 0 10px 10px !important; }
-  .creation-tools-label { display: block; position: absolute; right: 0; bottom: 100%; white-space: nowrap; background: var(--paper); color: var(--ink-soft); padding: 2px 6px; border-radius: 4px; font-size: 11px; line-height: 16px; }
+  .maplibregl-ctrl-bottom-right {
+    right: env(safe-area-inset-right);
+    bottom: env(safe-area-inset-bottom);
+  }
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group,
+  .maplibregl-ctrl-bottom-right .creation-tools { margin: 0 10px 6px 0; }
+  .maplibregl-ctrl-group button { width: 36px !important; height: 36px !important; }
+  .creation-tools { position: relative; display: block; }
+  .creation-toggle {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    color: var(--ink-soft);
+    box-shadow: var(--float-shadow);
+  }
+  .creation-tools button.creation-toggle[aria-expanded="false"] { background: white; }
+  .creation-tools button.creation-toggle[aria-expanded="true"] { color: white; background: var(--wine); }
+  #creation-actions {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    right: calc(100% + 8px);
+    width: max-content;
+    max-width: calc(100vw - 72px);
+    padding: 4px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: var(--float-shadow);
+  }
+  .creation-toggle[aria-expanded="true"] + #creation-actions { display: grid; }
+  #creation-actions .maplibregl-ctrl-group { margin: 0; box-shadow: none !important; }
+  #creation-actions button {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    width: 100% !important;
+    height: 40px !important;
+    padding: 0 12px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  #creation-actions button::after { content: attr(aria-label); }
+  #creation-actions svg { flex: none; }
+  @media (max-height: 520px) {
+    #creation-actions { grid-auto-flow: column; padding: 0; }
+    #creation-actions button { width: 36px !important; height: 36px !important; padding: 0; justify-content: center; }
+    #creation-actions button::after { display: none; }
+  }
+  @media (max-height: 370px) {
+    .maplibregl-ctrl-bottom-right > .maplibregl-ctrl:not(.maplibregl-ctrl-attrib) { margin-bottom: 2px; }
+    .maplibregl-ctrl-group button, .creation-toggle { width: 32px !important; height: 32px !important; }
+  }
+  .app:has(.creation-toggle[aria-expanded="true"]) .first-visit-hint { visibility: hidden; }
 }
 
 /* ---------- tour / history entry points (issue #3) ---------- */
 /* Desktop: sits between the search box and the region strip, outside its scroll. */
 .story-entry { flex: none; display: flex; gap: 8px; padding-top: 8px; }
 .story-chip:not(.on) { color: var(--wine); }
-/* Mobile: beside the region button; wraps under it when the row is full. */
-.region-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; max-width: 100%; }
-.region-row .region-explore { margin-top: 0; }
-.region-row .story-entry { padding-top: 0; }
-.region-row .story-chip { height: 44px; padding: 0 14px; }
 /* Detail panel shortcut */
 .story-links-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .story-link { min-height: 36px; padding: 6px 14px; border-radius: 18px; color: var(--wine); font-weight: 600; }
@@ -2802,7 +2889,7 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 }
 
 /* Home shortcut to region pages from recent Reels. Own chunk; does not cover the map centre.
-   Mobile keeps the help button (40px at the right). Desktop sits under the search column. */
+   On mobile the shortcut scrolls with the drawer. */
 .reels-shortcut {
   position: absolute;
   z-index: 60;
@@ -2877,7 +2964,7 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
   }
 }
 @media (max-width: 720px) {
-  .app.with-reels-shortcut .top-left { top: 60px; }
+  .drawer .reels-shortcut { position: static; box-shadow: none; }
 }
 
 /* First-visit hint. The card is the only hit target; the map stays usable around it.
