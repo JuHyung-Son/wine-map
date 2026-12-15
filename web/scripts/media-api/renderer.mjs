@@ -92,6 +92,18 @@ async function* frames(context, mapUrl, request, onFrame) {
         }
       }
       await position(page, camera);
+      if (process.env.MEDIA_CAMERA_DEBUG === "1") {
+        const sample = await page.evaluate(() => {
+          const map = window.__map;
+          return {
+            altitude: map._camera.transform.getCameraAltitude(),
+            elevation: map.getCenterElevation(), ground: map.queryTerrainElevation(map.getCenter()),
+            center: map.getCenter().toArray(), zoom: map.getZoom(),
+            pitch: map.getPitch(), bearing: map.getBearing(),
+          };
+        });
+        console.log(JSON.stringify({ frame: i, t, ...sample }));
+      }
       yield await page.screenshot({ type: "png", timeout });
       onFrame(i + 1);
     } catch (error) {
