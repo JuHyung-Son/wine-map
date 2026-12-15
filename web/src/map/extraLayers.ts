@@ -122,7 +122,7 @@ export function extraSources(origin: string, chateaux: FeatureCollection, domain
       attribution: "IGN BD TOPO® (bâti)",
     },
     chateaux: { type: "geojson", data: chateaux, attribution: "Wikidata · IGN · © OpenStreetMap" },
-    domaines: { type: "geojson", data: domaines, attribution: '<a href="https://gis2.moval.es/doqpriorat/visor/">DOQ Priorat GIS · Moval</a> · BAN · Wikidata (CC0) · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors (ODbL)</a> · <a href="https://napacounty.maps.arcgis.com/home/item.html?id=2db1acd33d2e4187b5ff44310ca3983d">Napa County (PDDL)</a> · producer websites' },
+    domaines: { type: "geojson", data: domaines, attribution: '<a href="https://gis2.moval.es/doqpriorat/visor/">DOQ Priorat GIS · Moval</a> · BAN · Wikidata (CC0) · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors (ODbL)</a> · <a href="https://napacounty.maps.arcgis.com/home/item.html?id=2db1acd33d2e4187b5ff44310ca3983d">Napa County (PDDL)</a> · <a href="https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f">ANNCSU (Agenzia delle Entrate / Istat)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · producer websites' },
   };
 }
 
