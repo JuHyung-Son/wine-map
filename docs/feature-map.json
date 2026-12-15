@@ -266,7 +266,7 @@
     { "id": "languedoc", "label_en": "Languedoc", "guide_slug": "languedoc", "box": [1.9, 42.24, 4.5, 44.17] },
     { "id": "roussillon", "label_en": "Roussillon", "guide_slug": "roussillon", "box": [2.15, 42.23, 3.38, 43.1] },
     { "id": "provence", "label_en": "Provence", "guide_slug": "provence", "box": [4.5, 42.78, 7.31, 44.15] },
-    { "id": "sud-ouest", "label_en": "South West France", "guide_slug": "southwest-france", "box": [-0.89, 42.95, 1.79, 44.79] },
+    { "id": "sud-ouest", "label_en": "South West France", "guide_slug": "southwest-france", "box": [-0.89, 42.95, 2.40, 45.12] },
     { "id": "savoie", "label_en": "Savoie", "guide_slug": "savoie", "box": [5.57, 45.26, 6.73, 46.6] },
     { "id": "corse", "label_en": "Corsica", "guide_slug": "corsica", "box": [8.37, 41.24, 9.76, 43.21] },
     { "id": "napa", "label_en": "Napa Valley", "guide_slug": "napa-valley", "box": [-122.8, 38.1, -122.05, 38.8] },

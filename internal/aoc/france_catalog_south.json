@@ -247,6 +247,24 @@
           "en": "The appellation includes dry red Maury Sec and fortified sweet Maury Doux.",
           "ja": "同じ原産地呼称に、辛口赤のMaury Secと酒精強化甘口のMaury Douxがあります。"
         }
+      },
+      {
+        "id": "rivesaltes",
+        "name": "Rivesaltes",
+        "kind": "appellation",
+        "inao_ids": [
+          "1404"
+        ],
+        "source_url": "https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao"
+      },
+      {
+        "id": "muscat-de-rivesaltes",
+        "name": "Muscat de Rivesaltes",
+        "kind": "appellation",
+        "inao_ids": [
+          "1397"
+        ],
+        "source_url": "https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao"
       }
     ]
   },
@@ -407,6 +425,51 @@
           "101"
         ],
         "source_url": "https://www.vignobles-sudouest.fr/carte-interactive/"
+      },
+      {
+        "id": "bergerac",
+        "name": "Bergerac",
+        "kind": "appellation",
+        "inao_ids": [
+          "63"
+        ],
+        "source_url": "https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao"
+      },
+      {
+        "id": "cotes-de-bergerac",
+        "name": "Côtes de Bergerac",
+        "kind": "appellation",
+        "inao_ids": [
+          "65"
+        ],
+        "source_url": "https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao"
+      },
+      {
+        "id": "gaillac",
+        "name": "Gaillac",
+        "kind": "appellation",
+        "inao_ids": [
+          "93"
+        ],
+        "source_url": "https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao"
+      },
+      {
+        "id": "gaillac-premieres-cotes",
+        "name": "Gaillac premières côtes",
+        "kind": "appellation",
+        "inao_ids": [
+          "95"
+        ],
+        "source_url": "https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao"
+      },
+      {
+        "id": "fronton",
+        "name": "Fronton",
+        "kind": "appellation",
+        "inao_ids": [
+          "85"
+        ],
+        "source_url": "https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao"
       }
     ]
   },
