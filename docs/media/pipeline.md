@@ -43,7 +43,7 @@ FFmpeg 편집 + Pillow 텍스트 오버레이
 ### WineGIS: 지리적 사실과 지도 촬영
 
 - 기존 로컬 지도 서버 + MapLibre 지도/내보내기 기능을 사용한다.
-- 코드: `web/scripts/media-api/` — 현재 별도 로컬 구현이며 이 문서 작성 시 git 미추적 상태.
+- 릴스 지도 원본은 `web/scripts/media-api/`로 렌더한다. 임시 캡처 스크립트나 실시간 화면 녹화로 대체하지 않는다.
 - 상세 실행·인증 규칙: [미디어 API README](../../web/scripts/media-api/README.md).
 - `POST /v1/renders` → job 상태 조회 → 완료 파일 다운로드.
 - `Authorization: Bearer <token>`은 모든 경로에 필요하다. 토큰을 URL·코드·문서·로그·VITE 변수에 넣지 않는다.
@@ -51,7 +51,7 @@ FFmpeg 편집 + Pillow 텍스트 오버레이
 - PNG/MP4, 1080×1920 또는 1920×1080. MP4 장면은 1–30초.
 - 동시 렌더 1개, 대기열 없음. busy 429; 결과는 즉시 다운로드. job은 재시작 시 소실되고 만료 정리가 있다.
 - 기본값은 일반지도/2D이므로 이번 시리즈는 반드시 `basemap: satellite`, `terrain: true`, `lang: en`을 명시한다.
-- `camera`, `endCamera`로 이동한다. 다중 경유점 촬영은 현재 API 계약에 없으므로 이동 장면을 별도로 만든다.
+- 두 지점은 `camera`와 `endCamera`, 연속 비행은 `path`로 지정한다. `events`에서 시각별 AOC 선택·해제와 레이어 변경을 설정한다. 마지막 지점의 회전은 `orbit`으로 지정한다.
 
 ### Higgsfield: 음성 생성
 
