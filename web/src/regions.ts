@@ -29,16 +29,14 @@ const FRANCE_REGION_SPECS = [
   ["corse", "코르시카", [9.05,42.26], "#adaee7"],
 ] as const;
 
-const RGE_ALTI_ATTRIBUTION = '<a href="https://geoservices.ign.fr/rgealti">IGN RGE ALTI® · 5 m · Licence Ouverte</a>';
-/**
- * Regions with their own IGN RGE ALTI 5 m archive (`france-terrain/<id>.pmtiles`).
- * The source extent is the camera box; the server fills tiles outside the
- * archive from its overview zooms, so the edges do not drop to sea level.
- */
-const franceElevation = (id: string, bounds: BBox): NonNullable<RegionConfig["elevation"]> => ({
-  tiles: `/tiles/france-terrain/${id}/{z}/{x}/{y}.png`, bounds, attribution: RGE_ALTI_ATTRIBUTION,
-});
-const FRANCE_TERRAIN: ReadonlySet<string> = new Set(["beaujolais", "alsace", "jura", "savoie", "languedoc", "roussillon", "provence", "loire", "sud-ouest", "corse"]);
+// Display DEM only. Slope, aspect and profiles still use the local analysis grid.
+export const FRANCE_ELEVATION: NonNullable<RegionConfig["elevation"]> = {
+  tiles: "/tiles/france-terrain-unified/{z}/{x}/{y}.png",
+  bounds: [-2.07, 41.40, 9.60, 49.42],
+  encoding: "terrarium", tileSize: 512, maxzoom: 13,
+  attribution: '<a href="https://geoservices.ign.fr/rgealti">IGN RGE ALTI® · 5 m · Licence Ouverte</a> · <a href="https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd">IGN LiDAR HD · Licence Ouverte 2.0</a>',
+};
+
 export type FranceRegionId = typeof FRANCE_REGION_SPECS[number][0];
 export type RegionId = "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
 
@@ -190,8 +188,8 @@ const FRANCE_REGIONS = Object.fromEntries(FRANCE_REGION_SPECS.map(([id, name, ce
     legendLayers: ["france-fill", "france-outline"],
     ...(id === "languedoc" || id === "roussillon" ? { geographicalBoundaries: LR_BASIN } : {}),
     appellationKind: "fr", chips: ["appellations"], features: [], overlays: [],
-    ...(FRANCE_TERRAIN.has(id) ? { elevation: franceElevation(id, franceBounds.newRegions[id] as BBox) } : {}),
-    terrain: { view3d: FRANCE_TERRAIN.has(id), dem: FRANCE_TERRAIN.has(id), analysis: false, profile: false },
+    elevation: FRANCE_ELEVATION,
+    terrain: { view3d: true, dem: true, analysis: false, profile: false },
   },
 ])) as Record<FranceRegionId, RegionConfig>;
 
@@ -279,7 +277,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     pointLegendLayers: ["cp-cru-fill", "cp-cru-outline"],
     pointLegend: { name: "크뤼 명칭", title: "크뤼 명칭", items: [["#7a1631", "그랑 크뤼"], ["#e2a64f", "프르미에 크뤼"]], note: "승인 규정이 적시한 역사적 마을 영역입니다. 선택한 필지나 와인의 자격을 자동으로 판정하지 않습니다." },
     appellationKind: "climat", parcelExplorer: true, overlays: ["crus"], chips: [], features: ["parcel", "champagne-lieu", "commune", "district", "champagne-cru"],
-    elevation: franceElevation("champagne", franceBounds.champagne as BBox),
+    elevation: FRANCE_ELEVATION,
     terrain: { view3d: true, dem: true, analysis: false, profile: false },
   },
   burgundy: {
@@ -294,6 +292,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     appellationKind: "climat",
     features: ["lieudit"],
     canopy: { url: "/api/canopy/index.json" },
+    elevation: FRANCE_ELEVATION,
     terrain: { view3d: true, dem: true, analysis: true, profile: true },
   },
   bordeaux: {
@@ -326,11 +325,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     chips: ["appellations", "chateauClasses"],
     appellationKind: "bx",
     features: ["chateau", "bx"],
-    elevation: {
-      tiles: "/tiles/bordeaux-terrain/{z}/{x}/{y}.png",
-      bounds: [-1.12, 44.30, 0.39, 45.55],
-      attribution: RGE_ALTI_ATTRIBUTION,
-    },
+    elevation: FRANCE_ELEVATION,
     terrain: { view3d: true, dem: true, analysis: false, profile: false },
   },
   rhone: {
@@ -344,6 +339,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     areaLegend: { name: "론 AOC", title: "AOC 분류", items: Object.values(RHONE_CATEGORIES).map((c) => [c.color, c.label]), note: "기타 AOC는 낮은 등급을 뜻하지 않음" },
     appellationKind: "rh",
     overlays: ["soil", "hydro", "lieuxdits", "domaines"], chips: ["appellations"], features: ["rh"],
+    elevation: FRANCE_ELEVATION,
     terrain: { view3d: true, dem: true, analysis: true, profile: true },
   },
   ...FRANCE_REGIONS,

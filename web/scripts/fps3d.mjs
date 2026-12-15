@@ -4,7 +4,7 @@ const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 let terrainReqs = 0;
 page.on("request", (r) => {
-  if (r.url().includes("/tiles/terrain/")) terrainReqs++;
+  if (r.url().includes("/tiles/france-terrain-unified/")) terrainReqs++;
 });
 await page.goto("http://127.0.0.1:8090/?debug");
 const idle = () => page.waitForFunction(() => window.__map?.loaded() && window.__map.areTilesLoaded() && !window.__map.isMoving(), null, { timeout: 60000 });

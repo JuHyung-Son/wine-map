@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { DEFAULT_LAYERS } from "./map/extraLayers";
+import { EMPTY_FC, EMPTY_PICK, overlaySources } from "./map/style";
 import { CLIMAT_REGION, REGION_LIST, REGIONS, regionOf } from "./regions";
 
 describe("regions", () => {
@@ -26,15 +28,32 @@ it("keeps Rhône classifications and capabilities separate", () => {
   expect(REGIONS.rhone.terrain.dem).toBe(true);
 });
 
-it("gives every French region display-only IGN terrain over its camera box", () => {
-  const ids = ["champagne", "alsace", "beaujolais", "loire", "jura", "languedoc", "roussillon", "provence", "sud-ouest", "savoie", "corse"] as const;
+it("shares the overview DEM across France without extending terrain analysis", () => {
+  const ids = ["burgundy", "bordeaux", "rhone", "champagne", "alsace", "beaujolais", "loire", "jura", "languedoc", "roussillon", "provence", "sud-ouest", "savoie", "corse"] as const;
+  const overlays = {
+    origin: "", selected: null, terrain: true, regions: EMPTY_FC, analysis: "none" as const,
+    compare: [], profile: EMPTY_FC, pick: EMPTY_PICK, layers: DEFAULT_LAYERS, chateaux: EMPTY_FC, domaines: EMPTY_FC,
+  };
+  const overview = overlaySources(overlays);
+  expect(overview.terrain).toMatchObject({
+    type: "raster-dem", tiles: ["/tiles/france-terrain-unified/{z}/{x}/{y}.png"],
+    bounds: [-2.07, 41.4, 9.6, 49.42], encoding: "terrarium", tileSize: 512, minzoom: 5, maxzoom: 13,
+    attribution: expect.stringContaining("RGE ALTI"),
+  });
   for (const id of ids) {
-    const r = REGIONS[id];
-    expect(r.terrain).toEqual({ view3d: true, dem: true, analysis: false, profile: false });
-    expect(r.elevation?.tiles).toBe(`/tiles/france-terrain/${id}/{z}/{x}/{y}.png`);
-    expect(r.elevation?.attribution).toContain("RGE ALTI");
-    const [w, s, e, n] = r.elevation!.bounds;
-    const [bw, bs, be, bn] = r.box;
-    expect(w <= bw && s <= bs && e >= be && n >= bn).toBe(true);
+    const config = REGIONS[id];
+    expect(config.elevation?.tiles, id).toBe("/tiles/france-terrain-unified/{z}/{x}/{y}.png");
+    const analysis = id === "burgundy" || id === "rhone";
+    expect(config.terrain).toEqual({ view3d: true, dem: true, analysis, profile: analysis });
+    const sources = overlaySources({ ...overlays, config });
+    expect(sources.terrain, id).toEqual(overview.terrain);
+    expect(sources.hillshade, id).toEqual(overview.terrain);
+  }
+
+  for (const id of ["barolo", "barbaresco", "chianti-classico", "etna", "ribera", "rioja", "priorat"] as const) {
+    const config = REGIONS[id];
+    const sources = overlaySources({ ...overlays, config });
+    expect(sources.terrain, id).toMatchObject({ tiles: [config.elevation!.tiles] });
+    expect(sources.terrain, id).not.toEqual(overview.terrain);
   }
 });

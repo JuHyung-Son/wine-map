@@ -1,4 +1,5 @@
-// Exercise actual MapLibre gestures, DEM replacement and the React terrain button together.
+// Exercise MapLibre gestures and the shared French DEM. Place france-terrain-unified.pmtiles
+// in the local server's data directory before starting the server.
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { launch } from "./browser.mjs";
@@ -40,16 +41,37 @@ try {
   await button.click();
   await page.waitForFunction(() => !!window.__map.getTerrain());
   await idle();
+  // Arbois at z12, without selecting Jura. A missing archive or 204 is not a pass.
+  const arbois = page.waitForResponse(r =>
+    /\/tiles\/france-terrain-unified\/(11\/1056\/721|12\/2113\/1442|13\/4227\/2884)\.png$/.test(new URL(r.url()).pathname));
+  await page.evaluate(() => window.__map.jumpTo({ center: [5.774, 46.903], zoom: 12.2 }));
+  const tile = await arbois;
+  assert.equal(tile.status(), 200);
+  assert.match(tile.headers()["content-type"], /^image\/png/);
+  const jura = await check("arbois", true);
+  assert.match(jura.tiles, /\/tiles\/france-terrain-unified\//);
+  assert.equal(await page.getByRole("radio", { name: "Burgundy", exact: true }).getAttribute("aria-checked"), "true");
+
+  await page.evaluate(() => {
+    const map = window.__map;
+    const source = map.getSource("terrain");
+    const setStyle = map.setStyle;
+    let reloads = 0;
+    map.setStyle = function (...args) { reloads++; return setStyle.apply(this, args); };
+    window.checkDEM = () => ({ same: map.getSource("terrain") === source, reloads });
+  });
   await page.getByRole("radio", { name: "Bordeaux", exact: true }).click();
-  await page.waitForFunction(() => window.__map.getStyle().sources.terrain.tiles[0].includes("bordeaux-terrain"));
-  await check("switch", true);
+  await page.waitForFunction(() => window.__map.getCenter().lng < 1);
+  assert.equal((await check("switch", true)).tiles, jura.tiles);
+  assert.deepEqual(await page.evaluate(() => window.checkDEM()), { same: true, reloads: 0 });
 
   await page.fill("input[type=search]", "Muenchberg");
   await page.locator("#search-results button", { hasText: "Alsace Grand Cru Muenchberg" }).first().waitFor();
   await page.keyboard.press("Enter");
   await page.locator(".place h2", { hasText: "Muenchberg" }).waitFor();
   const result = await check("search", true);
-  assert.match(result.tiles, /france-terrain\/alsace/);
+  assert.equal(result.tiles, jura.tiles);
+  assert.deepEqual(await page.evaluate(() => window.checkDEM()), { same: true, reloads: 0 });
   assert.ok(result.zoom > 14);
 
   for (const gesture of ["pitch", "compass"]) {

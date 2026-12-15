@@ -3,7 +3,7 @@ import {regionBoundaries,geographicalBoundaries,spainBasemap,overviewSatellite,r
 import {prioratSources,prioratLayers,prioratBasemap} from "./prioratLayers";
 import { CARTOGRAPHY as C } from "./cartography";
 import { champagneSources, champagneLayers, type ChampagneMapData } from "./champagneLayers";
-import { REGION_LIST, AVA_REGIONS, type RegionConfig } from "../regions";
+import { FRANCE_ELEVATION, REGION_LIST, AVA_REGIONS, type RegionConfig } from "../regions";
 import type { FeatureCollection } from "geojson";
 import type {
   ExpressionSpecification,
@@ -49,7 +49,7 @@ const IGN_ATTRIBUTION =
 // Leave Pacific-side camera room so the desktop rail cannot clip coastal AVAs.
 export const MAX_BOUNDS: [number, number, number, number] = [-130, 35, 19.2, 49.7];
 /** Extent of our own tiles; requests outside are skipped. */
-export const ELEVATION_BOUNDS: [number, number, number, number] = [3.25, 43.3, 6.1, 48.04];
+const ANALYSIS_BOUNDS: [number, number, number, number] = [3.25, 43.3, 6.1, 48.04];
 export const DATA_BOUNDS: [number, number, number, number] = [3.25, 46.19, 5.09, 48.04];
 export const BORDEAUX_BOUNDS: [number, number, number, number] = [-1.27, 44.19, 0.32, 45.58];
 
@@ -191,15 +191,16 @@ export const EMPTY_PICK: Pick = { lieuxdits: [], bordeaux: [], rhone: [], ava: [
 export const idsFilter = (ids: string[]): ExpressionSpecification => ["in", ["get", "id"], ["literal", ids.length ? ids : [NO_SELECTION]]];
 
 export function overlaySources(o: Overlays): Record<string, SourceSpecification> {
+  const elevation = o.config?.elevation ?? FRANCE_ELEVATION;
   const dem = (): SourceSpecification => ({
     type: "raster-dem",
-    tiles: [o.config?.elevation ? (o.config.elevation.tiles.startsWith("/") ? o.origin + o.config.elevation.tiles : o.config.elevation.tiles) : `${o.origin}/tiles/terrain/{z}/{x}/{y}.png`],
-    tileSize: o.config?.elevation?.tileSize ?? 512,
+    tiles: [elevation.tiles.startsWith("/") ? o.origin + elevation.tiles : elevation.tiles],
+    tileSize: elevation.tileSize ?? 512,
     minzoom: 5,
-    maxzoom: o.config?.elevation?.maxzoom ?? 13,
-    encoding: o.config?.elevation?.encoding ?? "terrarium",
-    bounds: o.config?.elevation?.bounds ?? ELEVATION_BOUNDS,
-    attribution: o.config?.elevation ? o.config.elevation.attribution : `${IGN_ATTRIBUTION} (RGE ALTI®)${o.config?.canopy ? ' · <a href="https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd">IGN LiDAR HD · Licence Ouverte 2.0</a>' : ""}`,
+    maxzoom: elevation.maxzoom ?? 13,
+    encoding: elevation.encoding ?? "terrarium",
+    bounds: elevation.bounds,
+    attribution: elevation.attribution,
   });
   return {
     ...prioratSources(o.config?.priorat),
@@ -275,7 +276,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
           tileSize: 256,
           minzoom: 10,
           maxzoom: 16,
-          bounds: ELEVATION_BOUNDS,
+          bounds: ANALYSIS_BOUNDS,
           attribution: `${IGN_ATTRIBUTION} (RGE ALTI®)`,
         } satisfies SourceSpecification,
       ]),
