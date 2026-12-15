@@ -161,7 +161,8 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
   expect(mappedAreas('loire')).toBe(32);
   expect(mappedAreas('provence')).toBe(6);
   expect(mappedAreas('languedoc')).toBe(16);
-  expect(mappedAreas('sud-ouest')).toBe(4);
+  expect(mappedAreas('sud-ouest')).toBe(9);
+  expect(mappedAreas('roussillon')).toBe(8);
   expect(mappedAreas('barbaresco')).toBe(66);
   expect(mappedAreas('etna')).toBe(18);
   expect(mappedAreas('chianti-classico')).toBe(11);

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 
 	"github.com/paulmach/orb"
@@ -67,12 +68,10 @@ func buildFrance(inao, out string) error {
 		index.Regions = append(index.Regions, r)
 	}
 	var matched []*franceEntry
-	rowIDs := []string{}
-	rows, _, err := shp.ReadAttrs(inao, func(row map[string]string) bool {
+	rows, attrs, err := shp.ReadAttrs(inao, func(row map[string]string) bool {
 		for _, e := range byDenom[row["id_denom"]] {
 			if franceMatches(e.FranceEntry, row) {
 				matched = append(matched, e)
-				rowIDs = append(rowIDs, row["id_denom"])
 				return true
 			}
 		}
@@ -92,7 +91,17 @@ func buildFrance(inao, out string) error {
 	biggestArea := map[*franceEntry]float64{}
 	seen := map[*franceEntry]map[string]bool{}
 	propsByEntry := map[*franceEntry]map[string]interface{}{}
-	for i, rings := range shapes {
+	// Several denominations share parcel geometry. Keep each commune's
+	// features adjacent so gzip can reuse coordinates within its window.
+	order := make([]int, len(rows))
+	for i := range order {
+		order[i] = i
+	}
+	sort.SliceStable(order, func(i, j int) bool {
+		return attrs[order[i]]["insee"] < attrs[order[j]]["insee"]
+	})
+	for _, i := range order {
+		rings := shapes[i]
 		e := matched[i]
 		box := lonLatBox(geo.RingsBounds(rings))
 		polys := toWorld(rings)
@@ -103,7 +112,7 @@ func buildFrance(inao, out string) error {
 		if seen[e] == nil {
 			seen[e] = map[string]bool{}
 		}
-		seen[e][rowIDs[i]] = true
+		seen[e][attrs[i]["id_denom"]] = true
 		e.BoundaryRows++
 		boxBounds := geo.Empty()
 		if e.BBox != nil {

@@ -41,13 +41,19 @@ func TestFranceCatalog(t *testing.T) {
 		"fitou": {kind: "appellation", inao: "1330"}, "la-clape": {kind: "appellation", inao: "2011"},
 		"picpoul-de-pinet": {kind: "appellation", inao: "1897"}, "limoux": {kind: "appellation", inao: "1292"},
 		"cabardes": {kind: "appellation", inao: "1333"}, "malepere": {kind: "appellation", inao: "1769"},
+		"bergerac":                {kind: "appellation", inao: "63"},
+		"cotes-de-bergerac":       {kind: "appellation", inao: "65"},
+		"gaillac":                 {kind: "appellation", inao: "93"},
+		"gaillac-premieres-cotes": {kind: "appellation", inao: "95"},
+		"fronton":                 {kind: "appellation", inao: "85"},
+		"rivesaltes":              {kind: "appellation", inao: "1404"},
+		"muscat-de-rivesaltes":    {kind: "appellation", inao: "1397"},
 	}
 	var languedoc int
 	for _, r := range catalog {
-		if r.ID != "languedoc" {
-			continue
+		if r.ID == "languedoc" {
+			languedoc = len(r.Entries)
 		}
-		languedoc = len(r.Entries)
 		for _, e := range r.Entries {
 			spec, ok := want[e.ID]
 			if !ok {

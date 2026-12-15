@@ -1612,10 +1612,10 @@
         },
         {
           "title": "와인과 생산자",
-          "text": "생산자 페이지는 생산자와 라벨의 이름을 연결합니다. 예를 들어 Domaine Weinbach는 Schlossberg, Domaine Zind-Humbrecht는 Rangen과 연결됩니다. 알자스에서는 와이너리 위치를 지도에 찍지 않으므로, 생산자 페이지는 무엇을 어떤 이름으로 만드는지 보여 줄 뿐 셀러의 위치는 알려 주지 않습니다."
+          "text": "생산자 페이지는 생산자와 라벨의 이름을 연결합니다. 예를 들어 Domaine Weinbach는 Schlossberg, Domaine Zind-Humbrecht는 Rangen과 연결됩니다. 핀은 포도밭이 아니라 확인한 생산자 주소나 GPS 위치를 나타냅니다."
         }
       ],
-      "limitations": "경계는 2026년 11월 9일 INAO 필지 공개본의 참고 윤곽입니다. 법적 도면, 식재 지도, 소유 경계가 아니며 법적 정의는 INAO 도면 포털을 따릅니다. 알자스의 일반 리외디는 이번 수집 범위 밖이며, 그랑 크뤼라는 이름만으로 와인의 스타일이나 품질을 알 수는 없습니다.",
+      "limitations": "경계는 2026년 11월 30일 INAO 필지 공개본의 참고 윤곽입니다. 법적 도면, 식재 지도, 소유 경계가 아니며 법적 정의는 INAO 도면 포털을 따릅니다. 알자스의 일반 리외디는 이번 수집 범위 밖이며, 그랑 크뤼라는 이름만으로 와인의 스타일이나 품질을 알 수는 없습니다.",
       "faq": [
         {
           "q": "이 알자스 지도의 그랑 크뤼는 몇 곳인가요?",
@@ -1623,7 +1623,7 @@
         },
         {
           "q": "알자스 와이너리 위치도 핀으로 표시하나요?",
-          "a": "표시하지 않습니다. 알자스는 와이너리 위치를 핀으로 두지 않습니다. 생산자 페이지가 있으면 와인과 라벨의 밭 이름을 보여 줍니다."
+          "a": "네. Domaine Zind-Humbrecht의 핀은 Rangen 밭이 아니라 Turckheim의 생산자 주소를 표시합니다. 아직 대부분의 생산자에게는 핀이 없습니다."
         },
         {
           "q": "알자스 와인 지도에는 그 밖에 무엇이 있나요?",
@@ -1726,7 +1726,7 @@
           "text": "지도에 쓰인 자료에 공개 경계가 없는 공식 명칭이 다섯 개 있습니다. Saumur Puy-Notre-Dame와 Muscadet Sèvre et Maine의 코뮌 명칭 네 개(Château-Thébaud, Goulaine, Monnières–Saint-Fiacre, Mouzillon–Tillières)입니다. 검색은 되지만 지도에 그리지 않으며, 코뮌 지도를 보고 윤곽을 짐작해 그리지도 않습니다. Muscadet의 코뮌 명칭 중에는 Clisson, Gorges, Le Pallet만 그려져 있습니다."
         }
       ],
-      "limitations": "루아르 전체가 아니라 일부를 고른 것이며 다른 원산지는 포함되지 않습니다. 경계는 2026년 11월 9일 공개본의 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. Saumur 윤곽에는 InterLoire가 설명하는 더 넓은 스파클링 와인 구역이 포함되지 않습니다."
+      "limitations": "루아르 전체가 아니라 일부를 고른 것이며 다른 원산지는 포함되지 않습니다. 경계는 2026년 11월 30일 공개본의 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. Saumur 윤곽에는 InterLoire가 설명하는 더 넓은 스파클링 와인 구역이 포함되지 않습니다."
     },
     "jura": {
       "title": "쥐라 와인 지도: 아르부아, 샤토 샬롱, 레투알, 코트 뒤 쥐라",
@@ -1743,7 +1743,7 @@
         },
         {
           "title": "생산자와 와인",
-          "text": "생산자 페이지는 Domaine Berthet-Bondet(Château-Chalon), Domaine Rolet(Arbois) 같은 도멘을 라벨의 이름과 연결합니다. 쥐라에서는 와이너리 위치를 지도에 찍지 않으므로, 각 이름으로 무엇을 만드는지는 생산자 페이지에서 확인하세요."
+          "text": "생산자 페이지는 Domaine Berthet-Bondet(Château-Chalon), Domaine Rolet(Arbois) 같은 도멘을 라벨의 이름과 연결합니다. 핀은 포도밭이 아니라 확인한 생산자 주소나 GPS 위치를 나타냅니다."
         }
       ],
       "limitations": "경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 증류주인 Marc du Jura는 포함하지 않습니다. 이름만으로 와인의 맛이나 품질을 알 수는 없습니다."
@@ -1766,16 +1766,16 @@
           "text": "같은 생산자의 와인도 이름이 다를 수 있습니다. Mas Cal Demoura의 Les Combariolles는 Terrasses du Larzac으로, 화이트 Paroles de Pierres는 Saint-Guilhem-le-Désert로 표기됩니다. 생산자 주소가 이름을 정한다고 가정하지 말고 각 라벨의 이름을 확인하세요."
         }
       ],
-      "limitations": "Boutenac, La Livinière, Crémant de Limoux, Rivesaltes 계열은 이 목록에 없습니다. Crémant de Limoux는 Limoux와 같은 공개 필지를 쓰므로 다시 그리지 않습니다. 경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 분지 선은 데파르트망·코뮌 구성이고, 님(Nîmes)은 그 밖에 있습니다. Limoux·Malepère 서쪽의 상세 지형은 더 거칠습니다. 생산자는 와이너리 위치 없이 목록으로 제공됩니다."
+      "limitations": "Boutenac, La Livinière, Crémant de Limoux는 이 목록에 없습니다. Crémant de Limoux는 Limoux와 같은 공개 필지를 쓰므로 다시 그리지 않습니다. 경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 분지 선은 데파르트망·코뮌 구성이고, 님(Nîmes)은 그 밖에 있습니다. Limoux·Malepère 서쪽의 상세 지형은 더 거칠습니다. 위치를 확인한 생산자만 지도에 핀으로 표시합니다."
     },
     "roussillon": {
       "title": "루시용 와인 지도: 콜리우르, 바뉠스, 모리, 코트 뒤 루시용",
-      "description": "루시용 와인 지도에서 Collioure, Banyuls, Banyuls Grand Cru, Maury를 포함한 여섯 개 원산지를 살펴보고, 윤곽을 공유하는 이름들이 어떻게 다른지 확인하세요.",
+      "description": "루시용 와인 지도에서 Collioure와 Banyuls부터 Rivesaltes와 Muscat de Rivesaltes까지 여덟 원산지의 이름과 필지 경계를 비교하세요.",
       "intro": "루시용은 프랑스 최남단의 와인 산지입니다. 광역 Côtes du Roussillon부터 Collioure, Banyuls 같은 작은 원산지까지 라벨의 이름이 다양하며, 지도는 이를 구분하는 데 도움이 됩니다.",
       "sections": [
         {
-          "title": "여섯 개 원산지",
-          "text": "지도는 Côtes du Roussillon, Côtes du Roussillon Villages, Collioure, Banyuls, Banyuls Grand Cru, Maury를 다룹니다. 두 Côtes du Roussillon 원산지 안의 지리 명칭과 Rivesaltes 같은 원산지는 이번 수집 범위 밖입니다."
+          "title": "여덟 원산지",
+          "text": "지도에는 Côtes du Roussillon, Côtes du Roussillon Villages, Collioure, Banyuls, Banyuls Grand Cru, Maury, Rivesaltes, Muscat de Rivesaltes가 있습니다. 두 Côtes du Roussillon 원산지 안의 세부 지리 명칭은 구분하지 않습니다."
         },
         {
           "title": "같은 윤곽, 다른 원산지",
@@ -1786,7 +1786,7 @@
           "text": "Domaine de la Rectorie의 Collioure 레드는 주정 강화하지 않지만 같은 곳의 Banyuls는 주정 강화 와인입니다. Maury는 드라이 Maury Sec과 주정 강화 Maury Doux를 하나의 이름과 경계로 아우르므로, 지도는 윤곽을 한 번만 그리고 각 와인 스타일을 그 윤곽에 연결합니다."
         }
       ],
-      "limitations": "경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 생산자는 와이너리 위치 없이 목록으로 제공됩니다. 이름만으로 와인의 스타일이나 품질을 알 수는 없습니다."
+      "limitations": "경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 위치를 확인한 생산자만 지도에 핀으로 표시합니다. 이름만으로 와인의 스타일이나 품질을 알 수는 없습니다."
     },
     "provence": {
       "title": "프로방스 와인 지도: 코트 드 프로방스, 방돌, 코토 덱스, 코토 바루아",
@@ -1806,16 +1806,16 @@
           "text": "Cru Sainte-Victoire는 2026년 4월 승인 규정의 이름이며, 이전 자료에서는 Sainte-Victoire로 불렸습니다. Côtes de Provence 안의 지리 명칭이지 별도의 원산지나 밭 등급이 아닙니다."
         }
       ],
-      "limitations": "경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 법적 도면은 INAO 도면 포털에서 확인하세요. 생산자는 와이너리 위치 없이 목록으로 제공됩니다. 이름만으로 와인의 스타일이나 품질을 알 수는 없습니다."
+      "limitations": "경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 법적 도면은 INAO 도면 포털에서 확인하세요. 위치를 확인한 생산자만 지도에 핀으로 표시합니다. 이름만으로 와인의 스타일이나 품질을 알 수는 없습니다."
     },
     "southwest-france": {
       "title": "프랑스 남서부 와인 지도: 카오르, 마디랑, 파슈렝 뒤 빅빌, 쥐랑송",
       "description": "프랑스 남서부 와인 지도의 첫 안내입니다. Cahors, Madiran, Pacherenc du Vic-Bilh, Jurançon을 살펴보고 같은 코뮌을 공유하는 이름을 읽는 법을 설명합니다.",
-      "intro": "프랑스 남서부는 하나의 산지가 아니라 서로 떨어진 여러 와인 지역의 모음입니다. WineGIS는 현재 그중 네 개 원산지만 지도에 표시하므로, 이 안내는 산지 전체 지도가 아니라 출발점입니다.",
+      "intro": "프랑스 남서부에는 여러 와인 산지가 있습니다. Bergerac과 Côtes de Bergerac을 비교하거나 Gaillac과 Gaillac premières côtes를 확대해 보세요.",
       "sections": [
         {
-          "title": "지도에 있는 네 개 원산지",
-          "text": "지도는 INAO 필지 공개본에서 Cahors, Madiran, Pacherenc du Vic-Bilh, Jurançon을 그립니다. 남서부의 다른 원산지는 아직 포함되지 않았습니다."
+          "title": "아홉 원산지",
+          "text": "INAO 필지 자료로 Bergerac, Côtes de Bergerac, Cahors, Gaillac, Gaillac premières côtes, Fronton, Madiran, Pacherenc du Vic-Bilh, Jurançon의 경계를 확인할 수 있습니다."
         },
         {
           "title": "Madiran과 Pacherenc du Vic-Bilh",
@@ -1826,7 +1826,7 @@
           "text": "Château du Cèdre의 Le Cèdre 레드는 Cahors이며 Malbec으로 만들고, 이름이 같은 화이트에는 Cahors 원산지를 붙이지 않습니다. Domaine Cauhapé에서는 드라이 와인과 달콤한 모엘뢰가 모두 Jurançon입니다. 각 라벨의 원산지를 확인하세요."
         }
       ],
-      "limitations": "프랑스 남서부의 원산지 중 네 개만 지도에 있으므로 산지 대부분은 다루지 않습니다. 경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 생산자는 와이너리 위치 없이 목록으로 제공됩니다."
+      "limitations": "프랑스 남서부 원산지 중 일부만 수록했습니다. 경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 위치를 확인한 생산자만 지도에 핀으로 표시합니다."
     },
     "savoie": {
       "title": "사부아 와인 지도: 뱅 드 사부아, 루세트 드 사부아, 세셀",
@@ -1843,7 +1843,7 @@
         },
         {
           "title": "생산자와 와인",
-          "text": "생산자 페이지는 André et Michel Quénard의 Chignin-Bergeron과, Altesse로 만든 비발포 화이트 Maison Mollex의 Seyssel La Tacconnière를 라벨의 이름과 연결합니다. 사부아에서는 와이너리 위치를 지도에 찍지 않습니다."
+          "text": "생산자 페이지는 André et Michel Quénard의 Chignin-Bergeron과, Altesse로 만든 비발포 화이트 Maison Mollex의 Seyssel La Tacconnière를 라벨의 이름과 연결합니다. 핀은 포도밭이 아니라 확인한 생산자 주소나 GPS 위치를 나타냅니다."
         }
       ],
       "limitations": "Vin de Savoie의 다른 지리 명칭, Bugey, 생산자 전체 목록은 포함하지 않습니다. 경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다."
@@ -1863,7 +1863,7 @@
         },
         {
           "title": "생산자와 와인",
-          "text": "생산자 페이지는 Domaine Orenga de Gaffory의 Patrimonio 레드와 Clos d’Alzeto의 Ajaccio를 라벨의 원산지와 연결합니다. 코르시카에서는 와이너리 위치를 지도에 찍지 않습니다."
+          "text": "생산자 페이지는 Domaine Orenga de Gaffory의 Patrimonio 레드와 Clos d’Alzeto의 Ajaccio를 라벨의 원산지와 연결합니다. 핀은 포도밭이 아니라 확인한 생산자 주소나 GPS 위치를 나타냅니다."
         }
       ],
       "limitations": "경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 이름만으로 와인의 스타일이나 품질을 알 수는 없습니다."

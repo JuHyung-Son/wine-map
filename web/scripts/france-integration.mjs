@@ -10,8 +10,12 @@ await mkdir(out, { recursive: true });
 const data = await fetch(new URL("/api/france", base)).then(r => { assert.ok(r.ok); return r.json(); });
 const byId = new Map(data.regions.flatMap(r => r.entries.map(e => [e.id, e])));
 assert.equal(data.regions.length, 10);
-assert.equal(byId.size, 164);
-assert.equal([...byId.values()].filter(e => e.bbox).length, 155);
+assert.equal(byId.size, 183);
+assert.equal([...byId.values()].filter(e => e.bbox).length, 174);
+for (const id of ["bergerac", "cotes-de-bergerac", "fronton", "gaillac", "gaillac-premieres-cotes", "rivesaltes", "muscat-de-rivesaltes"]) {
+  const entry = byId.get(id);
+  assert.ok(entry?.center && entry.bbox && entry.boundary_rows > 0, id);
+}
 const alsace = data.regions.find(r => r.id === "alsace");
 const gc = alsace.entries.find(e => e.name === "Alsace Grand Cru Schlossberg");
 assert.ok(gc.center && gc.bbox);

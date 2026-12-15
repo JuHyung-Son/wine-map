@@ -16,15 +16,15 @@ import (
 	"winemap/internal/tiles"
 )
 
-// franceBoundaryPending is the Languedoc catalog added ahead of the INAO
-// 2026-11-30 archive. Code is deployed first, so these entries may be absent
-// from france.json. Any other absence, or an entry the catalog does not have,
-// is still a mismatch.
+// franceBoundaryPending lists additions that may precede a rebuilt archive.
+// All other missing or unknown entries still fail validation.
 var franceBoundaryPending = map[string]bool{
 	"corbieres": true, "minervois": true, "saint-chinian": true,
 	"saint-chinian-berlou": true, "saint-chinian-roquebrun": true,
 	"faugeres": true, "fitou": true, "la-clape": true, "picpoul-de-pinet": true,
 	"limoux": true, "cabardes": true, "malepere": true,
+	"bergerac": true, "cotes-de-bergerac": true, "gaillac": true, "gaillac-premieres-cotes": true, "fronton": true,
+	"rivesaltes": true, "muscat-de-rivesaltes": true,
 }
 
 type franceEntry struct {

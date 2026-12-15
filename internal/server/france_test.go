@@ -110,6 +110,14 @@ func TestFranceHTTP(t *testing.T) {
 		boundary          bool
 	}{
 		{"Cassis", "cassis", "provence", false},
+		{"Saumur Puy-Notre-Dame", "loire-saumur-puy-notre-dame", "loire", false},
+		{"Bergerac", "bergerac", "sud-ouest", true},
+		{"Côtes de Bergerac", "cotes-de-bergerac", "sud-ouest", true},
+		{"Gaillac", "gaillac", "sud-ouest", true},
+		{"Gaillac premières côtes", "gaillac-premieres-cotes", "sud-ouest", true},
+		{"Fronton", "fronton", "sud-ouest", true},
+		{"Rivesaltes", "rivesaltes", "roussillon", true},
+		{"Muscat de Rivesaltes", "muscat-de-rivesaltes", "roussillon", true},
 		{"Schlossberg", "alsace-grand-cru-schlossberg", "alsace", true},
 		{"Alsace Grand Cru Schlossberg", "alsace-grand-cru-schlossberg", "alsace", true},
 		{"알자스", "alsace-aoc", "alsace", true},
@@ -226,6 +234,7 @@ func TestFranceCodeBeforeData(t *testing.T) {
 	pending := []string{
 		"corbieres", "minervois", "saint-chinian", "saint-chinian-berlou", "saint-chinian-roquebrun",
 		"faugeres", "fitou", "la-clape", "picpoul-de-pinet", "limoux", "cabardes", "malepere",
+		"bergerac", "cotes-de-bergerac", "gaillac", "gaillac-premieres-cotes", "fronton", "rivesaltes", "muscat-de-rivesaltes",
 	}
 	server, logged, err := loadFranceLogged(t, withoutFranceEntries(franceFixture(t), pending...))
 	if err != nil {
@@ -261,7 +270,7 @@ func TestFranceDataWithNewCode(t *testing.T) {
 	if strings.Contains(logged, "no boundary yet") {
 		t.Fatalf("complete archive warned about a missing boundary: %s", logged)
 	}
-	for _, id := range []string{"corbieres", "limoux", "malepere", "saint-chinian-berlou"} {
+	for id := range franceBoundaryPending {
 		entry := server.france.places[id]
 		if entry.BBox == nil || entry.BoundaryRows == 0 {
 			t.Fatalf("%s has no boundary in the new archive", id)

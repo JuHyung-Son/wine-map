@@ -1716,14 +1716,14 @@
         },
         {
           "title": "Wines and producers",
-          "text": "Producer pages link a house to the names on its labels, for example Domaine Weinbach with Schlossberg and Domaine Zind-Humbrecht with Rangen. Winery locations are not pinned for Alsace, so a producer page shows what is made and under which name, not where the cellar door is."
+          "text": "Producer pages link a house to the names on its labels, for example Domaine Weinbach with Schlossberg and Domaine Zind-Humbrecht with Rangen. A pin shows a verified producer address or GPS location, not the vineyard."
         },
         {
           "title": "Alsace questions answered",
           "text": "How many Grand Crus does Alsace have? Fifty-one, each its own appellation inside the Alsace area. Is Alsace Grand Cru a level inside the Alsace appellation? No. Each Grand Cru is its own appellation with a site name on the label, and the CIVA puts them together at about 4 to 5 percent of production. Which grapes can a Grand Cru use? Generally Riesling, Muscat, Pinot Gris and Gewurztraminer, with exceptions: Zotzenberg also allows Sylvaner, Altenberg de Bergheim and Kaefferkopf allow blends, and since 2022 Hengst and Kirchberg de Barr may also make red wine from Pinot Noir. Where is Alsace? Along the Rhine in eastern France, in a strip of about 120 km between Marlenheim and Thann."
         }
       ],
-      "limitations": "Boundaries are INAO reference outlines from the 9 November 2026 parcel release. They are not legal plans, planting maps or ownership boundaries; legal definitions come from the INAO plan portal. Alsace’s general lieux-dits are outside this collection, and a Grand Cru name does not by itself describe a wine’s style or quality.",
+      "limitations": "Boundaries are INAO reference outlines from the 30 November 2026 parcel release. They are not legal plans, planting maps or ownership boundaries; legal definitions come from the INAO plan portal. Alsace’s general lieux-dits are outside this collection, and a Grand Cru name does not by itself describe a wine’s style or quality.",
       "h1": "Alsace Grand Cru Map: 51 Sites and Appellations",
       "faq": [
         {
@@ -1732,7 +1732,7 @@
         },
         {
           "q": "Does the map pin Alsace wineries?",
-          "a": "No. Winery locations are not pinned for Alsace. A producer page, where one exists, names the wines and the sites on the label."
+          "a": "Yes. The pin for Domaine Zind-Humbrecht marks its address in Turckheim, not the Rangen vineyard. Most producers do not yet have a pin."
         },
         {
           "q": "What else is on the Alsace wine map?",
@@ -1855,7 +1855,7 @@
           "text": "Five official names have no published boundary in the data the map uses: Saumur Puy-Notre-Dame and four Muscadet Sèvre et Maine communal names (Château-Thébaud, Goulaine, Monnières–Saint-Fiacre and Mouzillon–Tillières). They can be searched but are not drawn, and no outline is guessed from a commune map. Of the communal Muscadet names, only Clisson, Gorges and Le Pallet are drawn."
         }
       ],
-      "limitations": "This is a selection, not the whole Loire; other appellations are not included. Boundaries are INAO reference outlines from the 9 November 2026 release, not legal plans or planting maps. The Saumur outline does not include the wider sparkling-wine area described by InterLoire."
+      "limitations": "This is a selection, not the whole Loire; other appellations are not included. Boundaries are INAO reference outlines from the 30 November 2026 release, not legal plans or planting maps. The Saumur outline does not include the wider sparkling-wine area described by InterLoire."
     },
     "jura": {
       "title": "Jura wine map: Arbois, Château-Chalon, L’Étoile and Côtes du Jura",
@@ -1872,7 +1872,7 @@
         },
         {
           "title": "Producers and wines",
-          "text": "Producer pages link domaines such as Domaine Berthet-Bondet (Château-Chalon) and Domaine Rolet (Arbois) to the name on the label. Winery locations are not pinned for Jura, so use the producer page for what is made under each name."
+          "text": "Producer pages link domaines such as Domaine Berthet-Bondet (Château-Chalon) and Domaine Rolet (Arbois) to the name on the label. A pin shows a verified producer address or GPS location, not the vineyard."
         }
       ],
       "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps. The spirit Marc du Jura is not included. A name on its own does not describe a wine’s flavour or quality."
@@ -1895,16 +1895,16 @@
           "text": "Wines from the same estate can carry different names. Mas Cal Demoura’s Les Combariolles is labelled Terrasses du Larzac, while its white Paroles de Pierres is labelled Saint-Guilhem-le-Désert. Read the name on each label rather than assuming the estate’s address decides it."
         }
       ],
-      "limitations": "Boutenac, La Livinière, Crémant de Limoux and the Rivesaltes names are not in this set. Crémant de Limoux uses the same published parcels as Limoux and is not drawn again. Boundaries are INAO reference outlines, not legal plans or planting maps. The basin line follows départements and communes, and Nîmes stays outside it. Around Limoux and Malepère the detailed terrain is coarser. Producers are listed without pinned winery locations."
+      "limitations": "Boutenac, La Livinière, and Crémant de Limoux are not in this set. Crémant de Limoux uses the same published parcels as Limoux and is not drawn again. Boundaries are INAO reference outlines, not legal plans or planting maps. The basin line follows départements and communes, and Nîmes stays outside it. Around Limoux and Malepère the detailed terrain is coarser. Only producers with verified locations have map pins."
     },
     "roussillon": {
       "title": "Roussillon wine map: Collioure, Banyuls, Maury and Côtes du Roussillon",
-      "description": "Explore six Roussillon appellations on a wine map, including Collioure, Banyuls, Banyuls Grand Cru and Maury, and see how names that share an outline differ.",
+      "description": "Explore eight Roussillon appellations, from Collioure and Banyuls to Rivesaltes and Muscat de Rivesaltes. Compare the names and their parcel boundaries.",
       "intro": "Roussillon is a wine region in the far south of France. Its labels range from the broad Côtes du Roussillon to small appellations such as Collioure and Banyuls, and the map helps tell them apart.",
       "sections": [
         {
-          "title": "Six appellations",
-          "text": "The map covers Côtes du Roussillon, Côtes du Roussillon Villages, Collioure, Banyuls, Banyuls Grand Cru and Maury. The geographical names inside the two Côtes du Roussillon appellations, and appellations such as Rivesaltes, are outside this collection."
+          "title": "Eight appellations",
+          "text": "The map lists Côtes du Roussillon, Côtes du Roussillon Villages, Collioure, Banyuls, Banyuls Grand Cru, Maury, Rivesaltes, and Muscat de Rivesaltes. It does not separate the geographical denominations within the two Côtes du Roussillon appellations."
         },
         {
           "title": "Same outline, different appellations",
@@ -1915,7 +1915,7 @@
           "text": "Collioure red from Domaine de la Rectorie is not fortified, while its Banyuls is. Maury covers both dry Maury Sec and fortified Maury Doux under one name and one boundary, so the map draws the outline once and links each wine style to it."
         }
       ],
-      "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps. Producers are listed without pinned winery locations. A name on its own does not describe a wine’s style or quality."
+      "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps. Only producers with verified locations have map pins. A name on its own does not describe a wine’s style or quality."
     },
     "provence": {
       "title": "Provence wine map: Côtes de Provence, Bandol, Coteaux d’Aix and Coteaux Varois",
@@ -1935,16 +1935,16 @@
           "text": "Cru Sainte-Victoire is the name in the April 2026 approved rules; older data calls it Sainte-Victoire. It is a denomination inside Côtes de Provence, not a separate appellation and not a vineyard rank."
         }
       ],
-      "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps; the INAO plan portal gives the legal drawings. Producers are listed without pinned winery locations. A name on its own does not describe a wine’s style or quality."
+      "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps; the INAO plan portal gives the legal drawings. Only producers with verified locations have map pins. A name on its own does not describe a wine’s style or quality."
     },
     "southwest-france": {
       "title": "South West France wine map: Cahors, Madiran, Pacherenc du Vic-Bilh and Jurançon",
       "description": "A first look at South West France on the wine map: Cahors, Madiran, Pacherenc du Vic-Bilh and Jurançon, and how to read names that share a commune.",
-      "intro": "South West France is a collection of separate wine areas rather than one. WineGIS currently maps four of its appellations, so this guide is a starting point rather than a full regional atlas.",
+      "intro": "South West France spans several wine regions. Compare Bergerac with Côtes de Bergerac, or zoom in on Gaillac and Gaillac premières côtes.",
       "sections": [
         {
-          "title": "The four mapped appellations",
-          "text": "The map draws Cahors, Madiran, Pacherenc du Vic-Bilh and Jurançon from the INAO parcel release. Other South West appellations are not yet included."
+          "title": "Nine appellations",
+          "text": "The INAO parcel data covers Bergerac, Côtes de Bergerac, Cahors, Gaillac, Gaillac premières côtes, Fronton, Madiran, Pacherenc du Vic-Bilh, and Jurançon."
         },
         {
           "title": "Madiran and Pacherenc du Vic-Bilh",
@@ -1955,7 +1955,7 @@
           "text": "Château du Cèdre’s Le Cèdre red is Cahors and is made from Malbec, while a white of the same name does not carry the Cahors appellation. At Domaine Cauhapé, both a dry wine and a sweet moelleux are Jurançon. Check the appellation on each label."
         }
       ],
-      "limitations": "Only four of South West France’s appellations are mapped, so most of the region is not covered. Boundaries are INAO reference outlines, not legal plans or planting maps. Producers are listed without pinned winery locations."
+      "limitations": "The map covers only part of South West France. Boundaries are INAO reference outlines, not legal plans or planting maps. Only producers with verified locations have map pins."
     },
     "savoie": {
       "title": "Savoie wine map: Vin de Savoie, Roussette de Savoie and Seyssel",
@@ -1972,7 +1972,7 @@
         },
         {
           "title": "Producers and wines",
-          "text": "Producer pages link André et Michel Quénard’s Chignin-Bergeron and Maison Mollex’s Seyssel La Tacconnière, a still white made from Altesse, to the names on their labels. Winery locations are not pinned for Savoie."
+          "text": "Producer pages link André et Michel Quénard’s Chignin-Bergeron and Maison Mollex’s Seyssel La Tacconnière, a still white made from Altesse, to the names on their labels. A pin shows a verified producer address or GPS location, not the vineyard."
         }
       ],
       "limitations": "Other Vin de Savoie denominations, Bugey and a full producer list are not included. Boundaries are INAO reference outlines, not legal plans or planting maps."
@@ -1992,7 +1992,7 @@
         },
         {
           "title": "Producers and wines",
-          "text": "Producer pages link Domaine Orenga de Gaffory’s Patrimonio red and Clos d’Alzeto’s Ajaccio to the appellation on the label. Winery locations are not pinned for Corsica."
+          "text": "Producer pages link Domaine Orenga de Gaffory’s Patrimonio red and Clos d’Alzeto’s Ajaccio to the appellation on the label. A pin shows a verified producer address or GPS location, not the vineyard."
         }
       ],
       "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps. A name on its own does not describe a wine’s style or quality."

@@ -1612,10 +1612,10 @@
         },
         {
           "title": "ワインと生産者",
-          "text": "生産者ページは、生産者とラベル上の名前を結びつけます。たとえばDomaine WeinbachはSchlossberg、Domaine Zind-HumbrechtはRangenと結びつきます。アルザスではワイナリーの位置を地図上に示していないため、生産者ページが示すのは何をどの名前で造るかであり、セラーの場所ではありません。"
+          "text": "生産者ページは、生産者とラベル上の名前を結びつけます。たとえばDomaine WeinbachはSchlossberg、Domaine Zind-HumbrechtはRangenと結びつきます。ピンは畑ではなく、確認できた生産者の住所やGPS位置を示します。"
         }
       ],
-      "limitations": "境界は2026年11月9日のINAO区画公開データに基づく参考の輪郭です。法的な図面、作付け地図、所有境界ではなく、法的な定義はINAOの図面ポータルに従います。アルザスの一般的なリュー・ディは今回の収録範囲外で、グラン・クリュという名前だけではワインのスタイルや品質は分かりません。",
+      "limitations": "境界は2026年11月30日のINAO区画公開データに基づく参考の輪郭です。法的な図面、作付け地図、所有境界ではなく、法的な定義はINAOの図面ポータルに従います。アルザスの一般的なリュー・ディは今回の収録範囲外で、グラン・クリュという名前だけではワインのスタイルや品質は分かりません。",
       "faq": [
         {
           "q": "このアルザス地図のグラン・クリュはいくつですか？",
@@ -1623,7 +1623,7 @@
         },
         {
           "q": "アルザスのワイナリーの位置もピンで示しますか？",
-          "a": "示しません。アルザスではワイナリーの位置をピンにしていません。生産者ページがある場合は、ワインとラベルの畑名を示します。"
+          "a": "はい。Domaine Zind-HumbrechtのピンはRangenの畑ではなく、Turckheimの生産者の住所を示します。まだほとんどの生産者にピンはありません。"
         },
         {
           "q": "アルザスのワイン地図にはほかに何がありますか？",
@@ -1726,7 +1726,7 @@
           "text": "地図が使うデータに公開境界のない公式名称が五つあります。Saumur Puy-Notre-Dameと、Muscadet Sèvre et Maineのコミューン名四つ（Château-Thébaud、Goulaine、Monnières–Saint-Fiacre、Mouzillon–Tillières）です。検索はできますが地図には描かず、コミューンの地図から輪郭を推測することもしません。Muscadetのコミューン名で描かれているのはClisson、Gorges、Le Palletだけです。"
         }
       ],
-      "limitations": "ロワール全体ではなく一部を選んだもので、他のアペラシオンは含まれません。境界は2026年11月9日公開版のINAO参考の輪郭で、法的な図面や作付け地図ではありません。Saumurの輪郭には、InterLoireが説明するより広いスパークリングワインの区域は含まれません。"
+      "limitations": "ロワール全体ではなく一部を選んだもので、他のアペラシオンは含まれません。境界は2026年11月30日公開版のINAO参考の輪郭で、法的な図面や作付け地図ではありません。Saumurの輪郭には、InterLoireが説明するより広いスパークリングワインの区域は含まれません。"
     },
     "jura": {
       "title": "ジュラ ワイン地図：アルボワ、シャトー・シャロン、レトワール、コート・デュ・ジュラ",
@@ -1743,7 +1743,7 @@
         },
         {
           "title": "生産者とワイン",
-          "text": "生産者ページは、Domaine Berthet-Bondet（Château-Chalon）やDomaine Rolet（Arbois）などのドメーヌをラベル上の名前と結びつけます。ジュラではワイナリーの位置を地図上に示していないため、各名称で何が造られているかは生産者ページで確認してください。"
+          "text": "生産者ページは、Domaine Berthet-Bondet（Château-Chalon）やDomaine Rolet（Arbois）などのドメーヌをラベル上の名前と結びつけます。ピンは畑ではなく、確認できた生産者の住所やGPS位置を示します。"
         }
       ],
       "limitations": "境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。蒸留酒のMarc du Juraは含みません。名称だけではワインの味や品質は分かりません。"
@@ -1766,16 +1766,16 @@
           "text": "同じ生産者のワインでも名称が異なることがあります。Mas Cal DemouraのLes CombariollesはTerrasses du Larzac、白のParoles de PierresはSaint-Guilhem-le-Désertと表記されます。生産者の住所が名称を決めると思い込まず、各ラベルの名称を確認してください。"
         }
       ],
-      "limitations": "Boutenac、La Livinière、Crémant de Limoux、Rivesaltesの系統はこの一覧にありません。Crémant de LimouxはLimouxと同じ公開区画を使うため、重ねては描きません。境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。盆地の線は県とコミューンの構成で、Nîmesはその外です。LimouxとMalepèreの西では詳細な地形が粗くなります。生産者はワイナリーの位置なしで一覧されます。"
+      "limitations": "Boutenac、La Livinière、Crémant de Limouxはこの一覧にありません。Crémant de LimouxはLimouxと同じ公開区画を使うため、重ねては描きません。境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。盆地の線は県とコミューンの構成で、Nîmesはその外です。LimouxとMalepèreの西では詳細な地形が粗くなります。所在地を確認できた生産者のみピンで表示します。"
     },
     "roussillon": {
       "title": "ルーション ワイン地図：コリウール、バニュルス、モーリー、コート・デュ・ルーション",
-      "description": "ルーションのCollioure、Banyuls、Banyuls Grand Cru、Mauryを含む六つのアペラシオンを地図で探索し、輪郭を共有する名称の違いを確認します。",
+      "description": "ルーションのワイン地図で、CollioureやBanyulsからRivesaltesやMuscat de Rivesaltesまで、八つの呼称と区画の境界を比較できます。",
       "intro": "ルーションはフランス最南部のワイン産地です。広域のCôtes du RoussillonからCollioureやBanyulsのような小さなアペラシオンまでラベルの名称は様々で、地図はそれらを区別する助けになります。",
       "sections": [
         {
-          "title": "六つのアペラシオン",
-          "text": "地図はCôtes du Roussillon、Côtes du Roussillon Villages、Collioure、Banyuls、Banyuls Grand Cru、Mauryを扱います。二つのCôtes du Roussillonの内側にある地理的呼称や、Rivesaltesなどのアペラシオンは今回の収録範囲外です。"
+          "title": "八つのアペラシオン",
+          "text": "地図にはCôtes du Roussillon、Côtes du Roussillon Villages、Collioure、Banyuls、Banyuls Grand Cru、Maury、Rivesaltes、Muscat de Rivesaltesを掲載しています。二つのCôtes du Roussillonの中の地理的呼称は区別していません。"
         },
         {
           "title": "同じ輪郭、別のアペラシオン",
@@ -1786,7 +1786,7 @@
           "text": "Domaine de la RectorieのCollioureの赤は酒精強化されていませんが、同じ造り手のBanyulsは酒精強化ワインです。Mauryは辛口のMaury Secと酒精強化のMaury Douxを一つの名称・一つの境界でまとめるため、地図は輪郭を一度だけ描き、各ワインのスタイルをその輪郭に結びつけます。"
         }
       ],
-      "limitations": "境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。生産者はワイナリーの位置なしで一覧されます。名称だけではワインのスタイルや品質は分かりません。"
+      "limitations": "境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。所在地を確認できた生産者のみピンで表示します。名称だけではワインのスタイルや品質は分かりません。"
     },
     "provence": {
       "title": "プロヴァンス ワイン地図：コート・ド・プロヴァンス、バンドル、コトー・デクス、コトー・ヴァロワ",
@@ -1806,16 +1806,16 @@
           "text": "Cru Sainte-Victoireは2026年4月承認の規則にある名称で、以前のデータではSainte-Victoireと呼ばれていました。Côtes de Provence内の地理的呼称であり、独立したアペラシオンでも畑の格付けでもありません。"
         }
       ],
-      "limitations": "境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。法的な図面はINAOの図面ポータルで確認してください。生産者はワイナリーの位置なしで一覧されます。名称だけではワインのスタイルや品質は分かりません。"
+      "limitations": "境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。法的な図面はINAOの図面ポータルで確認してください。所在地を確認できた生産者のみピンで表示します。名称だけではワインのスタイルや品質は分かりません。"
     },
     "southwest-france": {
       "title": "シュド・ウエスト ワイン地図：カオール、マディラン、パシュランク・デュ・ヴィク・ビル、ジュランソン",
       "description": "南西フランスを地図で見る最初の案内です。Cahors、Madiran、Pacherenc du Vic-Bilh、Jurançonと、同じコミューンを共有する名称の読み方を説明します。",
-      "intro": "南西フランスは一つの産地ではなく、離れた複数のワイン地域の集まりです。WineGISで地図に表示しているのは現在四つのアペラシオンだけなので、このガイドは産地全体の地図ではなく出発点です。",
+      "intro": "フランス南西部には複数のワイン産地があります。BergeracとCôtes de Bergeracを比較したり、GaillacとGaillac premières côtesを拡大したりしてみましょう。",
       "sections": [
         {
-          "title": "地図にある四つのアペラシオン",
-          "text": "地図はINAOの区画公開データから、Cahors、Madiran、Pacherenc du Vic-Bilh、Jurançonを描きます。南西地方の他のアペラシオンはまだ含まれていません。"
+          "title": "九つのアペラシオン",
+          "text": "INAOの区画データでBergerac、Côtes de Bergerac、Cahors、Gaillac、Gaillac premières côtes、Fronton、Madiran、Pacherenc du Vic-Bilh、Jurançonの境界を確認できます。"
         },
         {
           "title": "MadiranとPacherenc du Vic-Bilh",
@@ -1826,7 +1826,7 @@
           "text": "Château du CèdreのLe Cèdreの赤はCahorsで、Malbecから造られます。同じ名前の白にはCahorsのアペラシオンは付きません。Domaine Cauhapéでは、辛口もやや甘口のモワルーも、どちらもJurançonです。各ラベルのアペラシオンを確認してください。"
         }
       ],
-      "limitations": "南西フランスのアペラシオンのうち地図にあるのは四つだけで、産地の大部分は扱っていません。境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。生産者はワイナリーの位置なしで一覧されます。"
+      "limitations": "フランス南西部の産地をすべて網羅しているわけではありません。境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。所在地を確認できた生産者のみピンで表示します。"
     },
     "savoie": {
       "title": "サヴォワ ワイン地図：ヴァン・ド・サヴォワ、ルセット・ド・サヴォワ、セセル",
@@ -1843,7 +1843,7 @@
         },
         {
           "title": "生産者とワイン",
-          "text": "生産者ページは、André et Michel QuénardのChignin-Bergeronと、Altesseから造る非発泡の白であるMaison MollexのSeyssel La Tacconnièreを、ラベル上の名前と結びつけます。サヴォワではワイナリーの位置を地図上に示していません。"
+          "text": "生産者ページは、André et Michel QuénardのChignin-Bergeronと、Altesseから造る非発泡の白であるMaison MollexのSeyssel La Tacconnièreを、ラベル上の名前と結びつけます。ピンは畑ではなく、確認できた生産者の住所やGPS位置を示します。"
         }
       ],
       "limitations": "Vin de Savoieの他の地理的呼称、Bugey、生産者の全一覧は含みません。境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。"
@@ -1863,7 +1863,7 @@
         },
         {
           "title": "生産者とワイン",
-          "text": "生産者ページは、Domaine Orenga de GafforyのPatrimonioの赤とClos d’AlzetoのAjaccioを、ラベル上のアペラシオンと結びつけます。コルシカではワイナリーの位置を地図上に示していません。"
+          "text": "生産者ページは、Domaine Orenga de GafforyのPatrimonioの赤とClos d’AlzetoのAjaccioを、ラベル上のアペラシオンと結びつけます。ピンは畑ではなく、確認できた生産者の住所やGPS位置を示します。"
         }
       ],
       "limitations": "境界はINAOの参考の輪郭で、法的な図面や作付け地図ではありません。名称だけではワインのスタイルや品質は分かりません。"
