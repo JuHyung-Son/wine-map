@@ -1,6 +1,7 @@
 package server
 
 import (
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -52,5 +53,69 @@ func TestFranceTerrainRoutes(t *testing.T) {
 	empty := &Server{}
 	if err := empty.loadFranceTerrain(t.TempDir()); err != nil || len(empty.franceTerrain) != 0 {
 		t.Fatalf("missing directory: %v %v", err, empty.franceTerrain)
+	}
+}
+
+func TestUnifiedFranceTerrain(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "climats.json"), []byte("{}"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	png, err := tiles.EncodeTerrarium(make([]float32, tiles.TerrainSize*tiles.TerrainSize))
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeArchive := func(name string, kind pmtiles.TileType, data []byte) {
+		t.Helper()
+		w, err := tiles.NewWriter(dir, kind, pmtiles.NoCompression)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := w.Add(tiles.Tile{Z: 11, X: 1066, Y: 707}, data); err != nil {
+			t.Fatal(err)
+		}
+		if err := w.Finish(filepath.Join(dir, name+".pmtiles")); err != nil {
+			t.Fatal(err)
+		}
+	}
+	writeArchive("climats", pmtiles.Mvt, []byte{0})
+	writeArchive("terrain", pmtiles.Png, png)
+	const base = "/tiles/france-terrain-unified/"
+	s, err := Open(dir, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	rec := get(t, s.Handler(), base+"11/1066/707.png", false)
+	s.Close()
+	if rec.Code != http.StatusNotFound {
+		t.Fatalf("missing archive: %d", rec.Code)
+	}
+
+	writeArchive("france-terrain-unified", pmtiles.Png, png)
+	s, err = Open(dir, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	h := s.Handler()
+	rec = get(t, h, base+"tile.json", false)
+	var meta TileJSON
+	if err := json.Unmarshal(rec.Body.Bytes(), &meta); err != nil {
+		t.Fatal(err)
+	}
+	if len(meta.Tiles) != 1 || meta.Tiles[0] != base+"{z}/{x}/{y}.png" || meta.Encoding != "terrarium" || meta.TileSize != tiles.TerrainSize {
+		t.Errorf("unexpected TileJSON: %+v", meta)
+	}
+	for _, path := range []string{"11/1066/707.png", "13/4265/2831.png"} {
+		rec := get(t, h, base+path, false)
+		if rec.Code != http.StatusOK || rec.Header().Get("Content-Type") != "image/png" {
+			t.Fatalf("%s: %d %s", path, rec.Code, rec.Header().Get("Content-Type"))
+		}
+		if _, size, err := tiles.DecodeTerrarium(rec.Body.Bytes()); err != nil || size != tiles.TerrainSize {
+			t.Fatalf("%s: size=%d err=%v", path, size, err)
+		}
+	}
+	if rec := get(t, h, base+"11/0/0.png", false); rec.Code != http.StatusNoContent {
+		t.Errorf("missing tile: %d", rec.Code)
 	}
 }
