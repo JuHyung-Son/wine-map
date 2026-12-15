@@ -110,6 +110,14 @@ func TestFranceHTTP(t *testing.T) {
 		boundary          bool
 	}{
 		{"Cassis", "cassis", "provence", false},
+		{"Saumur Puy-Notre-Dame", "loire-saumur-puy-notre-dame", "loire", false},
+		{"Bergerac", "bergerac", "sud-ouest", true},
+		{"Côtes de Bergerac", "cotes-de-bergerac", "sud-ouest", true},
+		{"Gaillac", "gaillac", "sud-ouest", true},
+		{"Gaillac premières côtes", "gaillac-premieres-cotes", "sud-ouest", true},
+		{"Fronton", "fronton", "sud-ouest", true},
+		{"Rivesaltes", "rivesaltes", "roussillon", true},
+		{"Muscat de Rivesaltes", "muscat-de-rivesaltes", "roussillon", true},
 		{"Schlossberg", "alsace-grand-cru-schlossberg", "alsace", true},
 		{"Alsace Grand Cru Schlossberg", "alsace-grand-cru-schlossberg", "alsace", true},
 		{"알자스", "alsace-aoc", "alsace", true},
