@@ -119,11 +119,11 @@ export function parseRequest(input) {
   } else check(duration === undefined, "duration is only valid for mp4");
 
   const keys = ["region", "basemap", "lang", "terrain", "terrainExaggeration", "showUI", "layers",
-    "analysis", "annotations", "selectAppellation", "selectionKind", "camera"];
+    "analysis", "annotations", "selectAppellation", "selectionKind", "camera", "cameraElevation"];
   fields(scene, "scene", movie ? [...keys, "endCamera", "path", "orbit", "events"] : keys);
   const { camera: start, endCamera, ...state } = scene;
   const result = {
-    region: "burgundy", basemap: "plan", lang: "ko", terrain: false, showUI: false,
+    region: "burgundy", basemap: "plan", lang: "ko", terrain: false, cameraElevation: "smooth", showUI: false,
     analysis: "none", selectionKind: "climat", annotations: [], layers: {}, events: [], ...state,
     path: cameraPath(scene, duration),
   };
@@ -131,6 +131,7 @@ export function parseRequest(input) {
   choice(result.basemap, "scene.basemap", ["plan", "satellite"]);
   choice(result.lang, "scene.lang", ["ko", "en", "ja"]);
   choice(result.analysis, "scene.analysis", ["none", "slope", "aspect"]);
+  choice(result.cameraElevation, "scene.cameraElevation", ["smooth", "terrain"]);
   choice(result.selectionKind, "scene.selectionKind", ["climat", "bx", "ava", "priorat", "fr"]);
   check(typeof result.terrain === "boolean", "scene.terrain must be boolean");
   check(typeof result.showUI === "boolean", "scene.showUI must be boolean");

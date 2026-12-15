@@ -2,11 +2,45 @@ function arc(angle) {
   return ((angle % 360) + 540) % 360 - 180;
 }
 
+const MIN_ROTATION_ZOOM = 12;
+
+export function cameraWarnings(scene) {
+  const { path, orbit } = scene;
+  const warnings = [];
+  const warn = t => warnings.push({
+    code: "WIDE_ROTATION", message: `Rotate only at zoom ${MIN_ROTATION_ZOOM} or higher.`, t,
+  });
+  // Zoom is monotone on each leg. Find the crossing with the same easing as
+  // the renderer, including wide intervals shorter than one frame.
+  for (let i = 1; i < path.length; i++) {
+    const a = path[i - 1], b = path[i];
+    if (arc(b.bearing - a.bearing) === 0 || Math.min(a.zoom, b.zoom) >= MIN_ROTATION_ZOOM) continue;
+    let start = a.t, end = b.t;
+    if (a.zoom > MIN_ROTATION_ZOOM) {
+      while (end - start > 1e-6) {
+        const mid = (start + end) / 2;
+        if (cameraAt(scene, mid).zoom >= MIN_ROTATION_ZOOM) start = mid;
+        else end = mid;
+      }
+    }
+    warn(start);
+  }
+  const last = path.at(-1);
+  if (orbit?.bearingPerSecond && last.zoom < MIN_ROTATION_ZOOM) warn(last.t);
+  return warnings;
+}
+
 // Monotone cubic Hermite: zero velocity at stops and direction changes,
 // shared velocity at through-points, even when adjacent durations differ.
 function tangent(before, after) {
   if (before * after <= 0) return 0;
   return 2 / (1 / before + 1 / after);
+}
+
+export function smoothElevation(start, end, duration, t) {
+  if (t >= duration) return end;
+  const u = t / duration;
+  return start + (end - start) * u * u * (3 - 2 * u);
 }
 
 function pose({ center, zoom, pitch, bearing }) {

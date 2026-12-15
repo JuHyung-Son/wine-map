@@ -10,6 +10,15 @@ const png = { format: "png", width: 1080, height: 1920, scene: { camera } };
 const mp4 = { ...png, format: "mp4", duration: 4 };
 const pin = { id: "a", title: "Domaine", memo: "", position: [3.7, 47.9] };
 
+it("defaults to smooth camera elevation and accepts both modes", () => {
+  expect(parseRequest(mp4).scene.cameraElevation).toBe("smooth");
+  for (const cameraElevation of ["smooth", "terrain"]) {
+    const { scene } = parseRequest({ ...mp4, scene: { camera, endCamera: camera, terrain: true, cameraElevation } });
+    expect(scene.cameraElevation).toBe(cameraElevation);
+    expect(parseRequest({ ...png, scene: { camera, cameraElevation } }).scene.cameraElevation).toBe(cameraElevation);
+  }
+});
+
 it("uses the app's region IDs, layer defaults, scene URL and annotation format", () => {
   for (const region of Object.keys(REGIONS)) {
     const { scene } = parseRequest({ ...png, scene: { camera, region, annotations: [pin] } });
@@ -59,6 +68,8 @@ it.each([
 
 it.each([
   [{ basemap: "plain" }, "basemap"], [{ lang: "fr" }, "lang"], [{ terrain: 1 }, "terrain"],
+  [{ cameraElevation: "fixed" }, "scene.cameraElevation must be one of: smooth, terrain"],
+  [{ cameraElevation: null }, "scene.cameraElevation must be one of: smooth, terrain"],
   [{ terrainExaggeration: 1.6 }, "terrain:true"], [{ selectionKind: "other" }, "selectionKind"],
   [{ layers: { soilOpacity: 1.01 } }, "soilOpacity"], [{ layers: { test: true } }, "unknown field"],
   [{ annotations: [pin, pin] }, "unique"], [{ annotations: [{ ...pin, other: 1 }] }, "unknown field"],
