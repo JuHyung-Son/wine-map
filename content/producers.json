@@ -161209,14 +161209,23 @@
     "name": "Az. Colombaio",
     "region": "chianti-classico",
     "kind": "winery",
-    "village": "",
+    "village": "Monteriggioni",
     "site": "https://www.chianticlassico.com/aziende/az-colombaio/",
     "sources": [
-      "https://www.chianticlassico.com/aziende/az-colombaio/"
+      "https://www.chianticlassico.com/aziende/az-colombaio/",
+      "https://fattoriailcolombaio.com/product/gaspero/",
+      "https://fattoriailcolombaio.com/contact/",
+      "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-15",
+    "address": "Strada di Serfignano 3, Loc. Abbadia Isola, 53035 Monteriggioni (SI)",
+    "lonlat": [
+      11.203854,
+      43.3929521
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_TOSC · ANNCSU (Agenzia delle Entrate / Istat), CC BY 4.0, INDIR_TOSC_20261201.csv, F598, access 24262333, method 4. Exact match to the producer’s published contact address, checked 2026-12-15. Outside the DOCG; not a surveyed winery entrance, accommodation or vineyard.",
     "wines": [
       {
         "id": "it-wine-fattoria-il-colombaio-chianti-classico-gaspero",

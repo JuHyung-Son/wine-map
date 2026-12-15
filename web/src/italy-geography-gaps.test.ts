@@ -2,7 +2,9 @@ import {expect, it} from 'vitest';
 import producers from '../../content/producers.json';
 import vineyards from '../../content/us-vineyards.json';
 import contradeRaw from '../public/data/etna-contrada-reference.geojson?raw';
+import etnaDocRaw from '../public/data/etna-doc-reference.geojson?raw';
 import boundaryRaw from '../public/data/chianti-classico-boundary.geojson?raw';
+import unitsRaw from '../public/data/italy-geographical-units.geojson?raw';
 
 type Producer = {
   id: string;
@@ -13,7 +15,8 @@ type Producer = {
   address?: string;
 };
 type Vineyard = {id: string; region: string; geometry_ids?: string[]};
-type Feature = {geometry: {type: string}; properties: {approx?: boolean}};
+type Feature = {geometry: {type: string}; properties: {id: string; approx?: boolean; origin_id?: string; kind?: string}};
+const isArea = (f: Feature) => f.geometry.type === 'Polygon' || f.geometry.type === 'MultiPolygon';
 
 const rows = producers as Producer[];
 const named = vineyards as Vineyard[];
@@ -39,7 +42,7 @@ function covers(lon: number, lat: number) {
 
 it('adds only sourced Etna and Chianti producer points and leaves unsourced gaps empty', () => {
   const located = (region: string) => rows.filter(p => p.region === region && p.lonlat);
-  expect(located('chianti-classico')).toHaveLength(309);
+  expect(located('chianti-classico')).toHaveLength(310);
   expect(rows.filter(p => p.region === 'chianti-classico')).toHaveLength(315);
   expect(located('etna')).toHaveLength(92);
   expect(rows.filter(p => p.region === 'etna')).toHaveLength(150);
@@ -60,17 +63,47 @@ it('adds only sourced Etna and Chianti producer points and leaves unsourced gaps
     if (row?.region === 'chianti-classico' && row.lonlat) expect(covers(row.lonlat[0], row.lonlat[1]), id).toBe(true);
   }
 
-  // Town centroids, a sales shop, and a street center without a housenumber stay off the map.
+  // The producer's correspondence address is outside the DOCG. Do not move it into a UGA.
+  const colombaio = rows.find(p => p.id === 'it-chianti-az-colombaio');
+  expect(colombaio?.lonlat).toEqual([11.203854, 43.3929521]);
+  expect(colombaio?.address).toContain('Strada di Serfignano 3');
+  expect(colombaio?.coord_evidence).toContain('24262333');
+  expect(covers(...colombaio!.lonlat!)).toBe(false);
+
+  // Town centroids, a sales shop and ambiguous addresses stay off the map.
   for (const id of ['etna-directory-pennisi', 'etna-directory-ayunta', 'etna-directory-oro-detna', 'etna-directory-neri', 'it-chianti-lacero']) {
     expect(rows.find(p => p.id === id)?.lonlat, id).toBeFalsy();
   }
 });
 
-it('does not invent Etna Contrada or named-vineyard boundaries', () => {
+it('distinguishes the official Chianti Classico DOCG and GIS-derived UGA from reference areas', () => {
+  expect(boundary.features).toMatchObject([{properties: {
+    CODREG: '0000000049', D_DO: 'Chianti Classico DOCG', approx: false, license: 'CC-BY-4.0',
+    source_url: 'https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip',
+  }}]);
+  const units = JSON.parse(unitsRaw) as {features: Feature[]};
+  const areas = units.features.filter(f => isArea(f) && f.properties.origin_id === 'chianti-classico' && f.properties.kind === 'UGA');
+  expect(areas).toHaveLength(11);
+  expect(new Set(areas.map(f => f.properties.id)).size).toBe(11);
+  expect(areas.filter(f => f.properties.approx === false).map(f => f.properties.id).sort()).toEqual([
+    'chianti-classico-uga-castellina', 'chianti-classico-uga-gaiole', 'chianti-classico-uga-radda',
+    'chianti-classico-uga-san-casciano', 'chianti-classico-uga-san-donato-in-poggio',
+  ]);
+  expect(areas.filter(f => f.properties.approx === true)).toHaveLength(6);
+});
+
+it('keeps the Etna DOC approximate and pairs each Contrada area with one reference label', () => {
+  expect(JSON.parse(etnaDocRaw).features).toMatchObject([{properties: {approx: true, max_display_zoom: 11}}]);
   const features = contrade.features;
   expect(features).toHaveLength(36);
-  expect(features.filter(f => f.geometry.type === 'Polygon' || f.geometry.type === 'MultiPolygon')).toHaveLength(18);
+  const areas = features.filter(isArea).map(f => f.properties.id);
+  const labels = features.filter(f => f.geometry.type === 'Point').map(f => f.properties.id);
+  expect(new Set(areas).size).toBe(18);
+  expect(labels.sort()).toEqual(areas.sort());
   expect(features.every(f => f.properties.approx === true)).toBe(true);
+});
+
+it('does not invent named-vineyard boundaries', () => {
   expect(named.filter(v => v.region === 'etna' && v.geometry_ids?.length)).toHaveLength(0);
   expect(named.filter(v => v.region === 'etna')).toHaveLength(11);
   expect(named.filter(v => v.region === 'chianti-classico' && v.geometry_ids?.length)).toHaveLength(22);

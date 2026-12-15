@@ -562,6 +562,8 @@ Terraform 기본값도 100으로 맞췄지만 기존 user_data 차이로 EC2 교
 
 [산지별 점검·미확보 목록](docs/italy-checklist-audit.md). 일반지도는 `/ign/maps/italy-plan/{z}/{x}/{y}`를 통해 기존 서버 디스크 캐시(90일)를 사용한다. 위성·DEM과 같은 캐시 경로를 재사용하며 전체 지역을 선취득하지 않는다. 바롤로·바르바레스코의 제거한 포도밭 구역은 복구하지 않는다.
 
+[에트나·키안티 출처와 사용 한계](docs/etna-chianti-sources-2026-12-15.md): Az. Colombaio는 ANNCSU Indirizzi Toscana(Agenzia delle Entrate / Istat, CC BY 4.0)의 생산자 연락처 주소점이다. DOCG 내 밭이나 양조장 입구가 아니다.
+
 ### 이탈리아 지리 구분 벡터 타일
 
 MGA/UGA/Contrada는 전체 GeoJSON 대신 화면 범위의 서버 MVT를 사용한다. 원본 출처/상세 콘텐츠는 유지한다. 다음 세 아카이브를 **코드 전환 전에** 생성하고 승인된 데이터 배포에 포함해야 한다. 아카이브가 없으면 해당 지도 소스는 404이며 전체 GeoJSON으로 자동 대체하지 않는다.
