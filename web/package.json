@@ -11,7 +11,10 @@
     "smoke": "node scripts/smoke.mjs",
     "check:features": "vitest run featureMap.test.ts src/regionSeo.test.ts",
     "verify": "node scripts/verify.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "media-api": "node scripts/media-api/server.mjs",
+    "media-api:init-token": "node scripts/media-api/token.mjs init",
+    "test:media-api": "vitest run scripts/media-api"
   },
   "dependencies": {
     "maplibre-gl": "6.14.0",
