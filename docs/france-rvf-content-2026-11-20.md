@@ -28,6 +28,8 @@
 
 ## 보류 및 다음 순서
 
+아래는 11월 당시의 보류 내역이다. [12월 15일 대조 결과](france-gaps-2026-12-15.md)에 8개 AOC의 공식 와인 사례와 추가 경계·핀, 남은 공백을 기록했다.
+
 1. **카탈로그 밖 AOC:** 랑그도크의 Corbières·Minervois·Saint-Chinian, 남서부의 Bergerac·Gaillac·Fronton, 루시용의 Rivesaltes·Muscat de Rivesaltes가 우선 후보다. 해당 이름이 있는 RVF 와인을 다른 AOC 밑에 넣지 않았다. 지도 명칭·경계부터 확인하면 기존 생산자에 와인을 연결할 수 있다.
 2. **옛 명칭·불충분한 상세:** [RVF Château Lancyre](https://www.larvf.com/chateau-lancyre%2C10665%2C402275.asp)의 옛 Languedoc Pic Saint-Loup처럼 최신 독립 AOC로 소급 변환하지 않았다. Montpeyroux 신규 AOC는 이 배치에서 추가하지 않았다. 현재 지도 Saumur는 비발포 구역만 사용하므로 스타일을 구별할 수 없는 흰 와인과 스파클링 표기는 공식 병별 검증 없이 연결하지 않았다. 개별 밭이 확인되지 않은 Alsace Grand Cru도 일반 Alsace로 내리지 않았다.
 3. **생산자 동일성·범위:** 동일 이름/별 프로필, 타 산지 기존 레코드와의 충돌, Bugey 등 현재 제품 범위 밖의 RVF 하위 지역에 해당하는 **22개 프로필**을 보류했다. Château de Lavernette·Château des Bachelards 등 보졸레 이름이 기존 부르고뉴 레코드와 겹치는 경우에는 이전 레코드의 소속을 건드리지 않았다.
