@@ -60,6 +60,27 @@ it('authenticates before routing, parsing, checking job state or sending files',
   expect(renderer).toHaveBeenCalledOnce();
 });
 
+it('warns on wide camera/endCamera rotation in both responses without logging the request', async () => {
+  const request = await start(async (_, file) => writeFile(file, 'movie'));
+  const input = JSON.parse(body);
+  input.scene.camera.zoom = 10;
+  input.scene.endCamera = { ...input.scene.camera, bearing: 30 };
+  input.scene.annotations = [{ id: 'pin', title: 'pin', memo: 'private note', position: [3, 47] }];
+  const log = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  try {
+    const accepted = await request('/v1/renders', JSON.stringify(input));
+    expect(accepted.status).toBe(202);
+    const { id, warnings } = await accepted.json();
+    expect(warnings).toEqual([{ code: 'WIDE_ROTATION', t: 0, message: expect.stringContaining('12') }]);
+    expect(log).toHaveBeenCalledWith(warnings[0]);
+    await vi.waitFor(async () => {
+      expect(await (await request('/v1/renders/' + id)).json()).toMatchObject({ status: 'completed', warnings });
+    });
+  } finally {
+    log.mockRestore();
+  }
+});
+
 it('rejects invalid JSON and invalid render requests without echoing credentials', async () => {
   const renderer = vi.fn();
   const request = await start(renderer);

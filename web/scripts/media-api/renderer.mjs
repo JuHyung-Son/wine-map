@@ -4,7 +4,7 @@ import { writeFile } from "node:fs/promises";
 import { pipeline } from "node:stream/promises";
 import { sceneQuery } from "./contract.mjs";
 import { launch } from "../browser.mjs";
-import { cameraAt } from "./camera.mjs";
+import { cameraAt, smoothElevation } from "./camera.mjs";
 
 const timeout = 60_000;
 const selectionLayer = {
@@ -66,10 +66,26 @@ async function position(page, camera) {
   await ready.dispose();
 }
 
+async function warmFlight(page, scene) {
+  const last = scene.path.at(-1);
+  const smooth = scene.terrain && scene.cameraElevation === "smooth";
+  const stops = scene.path.slice(1, 5);
+  if (smooth && stops.at(-1) !== last) stops.push(last);
+  let end;
+  for (const stop of stops.reverse()) {
+    await position(page, cameraAt(scene, stop.t));
+    if (smooth && stop === last) end = await page.evaluate(() => window.__map.getCenterElevation());
+  }
+  if (!smooth) return;
+  await position(page, cameraAt(scene, 0));
+  const start = await page.evaluate(() => window.__map.getCenterElevation());
+  return t => smoothElevation(start, end, last.t, t);
+}
+
 async function* frames(context, mapUrl, request, onFrame) {
   const { scene, duration } = request;
   const state = { ...scene };
-  let event = 0, page;
+  let event = 0, page, elevationAt;
   const count = duration ? Math.round(duration * 30) : 1;
   for (let i = 0; i < count; i++) {
     const t = i / 30;
@@ -85,13 +101,25 @@ async function* frames(context, mapUrl, request, onFrame) {
       if (!page || previous !== event) {
         await page?.close();
         page = await openScene(context, mapUrl, state, camera);
-        if (!i && scene.path.length > 1) {
-          for (const waypoint of scene.path.slice(1, 5).reverse()) {
-            await position(page, cameraAt(scene, waypoint.t));
-          }
-        }
+        if (!i && scene.path.length > 1) elevationAt = await warmFlight(page, scene);
+        // MapLibre re-clamps during render, even after an explicit jumpTo elevation.
+        // Each event opens a fresh map, but the reference curve spans the whole flight.
+        if (elevationAt) await page.evaluate(() => window.__map.setCenterClampedToGround(false));
       }
+      if (elevationAt) camera.elevation = elevationAt(t);
       await position(page, camera);
+      if (process.env.MEDIA_CAMERA_DEBUG === "1") {
+        const sample = await page.evaluate(() => {
+          const map = window.__map;
+          return {
+            altitude: map._camera.transform.getCameraAltitude(),
+            elevation: map.getCenterElevation(), ground: map.queryTerrainElevation(map.getCenter()),
+            center: map.getCenter().toArray(), zoom: map.getZoom(),
+            pitch: map.getPitch(), bearing: map.getBearing(),
+          };
+        });
+        console.log(JSON.stringify({ frame: i, t, ...sample }));
+      }
       yield await page.screenshot({ type: "png", timeout });
       onFrame(i + 1);
     } catch (error) {

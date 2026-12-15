@@ -74,6 +74,7 @@ done
 | `region` | 앱 `REGIONS`의 키. 기본 `burgundy` |
 | `basemap`, `lang` | `plan` 또는 `satellite`. `ko`, `en`, `ja`. 지명은 앱 원어 표기 유지 |
 | `terrain`, `terrainExaggeration` | 기본 false. true일 때만 배율 0.1~5 지정 가능. 생략하면 앱 기본 1.6배 |
+| `cameraElevation` | 3D 비행의 중심 고도 기준. `smooth`(기본)는 출발·도착 고도를 부드럽게 잇고, `terrain`은 기존처럼 매 프레임 중심 지면을 따라간다. 2D와 정지 장면에는 영향 없음 |
 | `analysis` | `none`(기본), `slope`, `aspect` |
 | `layers` | 부분 지정. 기본 true는 `grades`, `vineyards`, `lieuxdits`, `domaines`, `crus`. 기본 false는 `soil`(토양·지질), `hydro`. `soilOpacity`는 0~1, 기본 0.6 |
 | `selectAppellation`, `selectionKind` | 앱 공유 링크의 `id` 문자열과 `kind`. 기본 `climat` 외에 `bx`, `ava`, `priorat`, `fr` 지원. 한 번에 하나를 선택하며 새 선택은 이전 것을 대체 |
@@ -96,9 +97,16 @@ done
 - `events`는 최대 100개다. 각 항목에 `t`와 동작 하나(`"selectAppellation":"chablis-grand-cru"`, `"clearSelection":true`, `"setLayers":{"soil":true}`)를 지정한다. 마지막 프레임 시각까지 시간순으로 넣는다. 같은 시각이면 배열 순서대로 반영한다. 변경한 상태는 다음 변경까지 유지한다.
 - 프레임 시각은 `i/30`이다. 7초의 마지막 프레임은 209/30초다. 끝점이 반드시 보여야 하면 그 전에 도착하도록 지정한다. 이벤트가 있으면 해당 시각의 장면 링크를 다시 열고 준비가 끝난 후 촬영한다. 로딩 시간은 영상에 들어가지 않는다.
 
+### 비행 고도와 회전
+
+- `smooth`는 타일이 준비된 뒤 양 끝의 지형 배율이 적용된 중심 고도를 읽는다. 두 값 사이를 마지막 경유 시각까지 3차 곡선으로 보간하고 이후에는 도착 고도를 유지한다. 이벤트로 지도를 다시 열어도 같은 곡선을 쓴다. 줌·피치·위도에 따른 카메라 높이 변화는 남는다. 중간 지점에서는 지면과 기준 고도가 달라 지형이 화면 중심에서 벗어날 수 있다.
+- **줌 12 이상으로 확대한 뒤에만 회전한다.** 샤블리 전경(줌 9~11)에서 방향이 바뀌면 위치 관계를 읽기 어렵다. 확대 중에는 방위를 유지하고 줌 12 이상인 경유점부터 방위를 바꾼다.
+- `path`, `camera`와 `endCamera` 사이의 보간, `orbit`에서 줌 12 미만으로 회전하면 POST 응답과 작업 상태에 `warnings` 배열이 추가된다. 예: `[{"code":"WIDE_ROTATION","message":"Rotate only at zoom 12 or higher.","t":0}]`. `t`는 해당 구간에서 저배율 회전이 시작되는 시각(초)이다. 경고만 로그에 남기고 렌더는 계속한다. 경고가 없으면 필드를 생략한다.
+
 ## 검증과 문제 해결
 
 - `web/`에서 `npm run test:media-api`로 브라우저 없이 계약·보간·HTTP를 검사한다.
+- `MEDIA_CAMERA_DEBUG=1 npm run media-api`로 시작하면 프레임마다 타일 로딩 후의 카메라 값을 표준 출력에 JSON 한 줄로 남긴다. `altitude`는 해수면 기준 카메라 고도, `elevation`은 중심 기준 고도, `ground`는 중심 지면 높이(m, 지형이 없으면 null)다. `frame`은 0부터 시작하고 `t`는 초, `pitch`와 `bearing`은 도 단위다.
 - WebGL 초기화가 실패하면 실행 파일을 확인하고 `GL=swiftshader npm run media-api`로 다시 시도한다. 대기 제한(60초)을 넘기면 지도 서버의 타일 응답과 선택 ID, 산지의 지형 지원을 확인한다.
 - MP4는 PNG를 파일로 쌓지 않고 FFmpeg 표준 입력으로 전달한다. 인코딩 실패 시 `ffmpeg`가 PATH에 있고 libx264를 지원하는지 확인한다.
 - `ffprobe -v error -count_frames -show_streams "$HOME/chablis-test.mp4"`로 H.264, yuv420p, 크기, 30fps, 프레임 수를 검사한다. 실제 속도와 연속 프레임으로 타일 누락·흔들림·마커·선택을 확인한다. 게시 전 지도 출처와 이용 조건은 별도로 확인한다.

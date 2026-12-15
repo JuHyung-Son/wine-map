@@ -52,6 +52,8 @@ FFmpeg 편집 + Pillow 텍스트 오버레이
 - 동시 렌더 1개, 대기열 없음. busy 429; 결과는 즉시 다운로드. job은 재시작 시 소실되고 만료 정리가 있다.
 - 기본값은 일반지도/2D이므로 이번 시리즈는 반드시 `basemap: satellite`, `terrain: true`, `lang: en`을 명시한다.
 - 두 지점은 `camera`와 `endCamera`, 연속 비행은 `path`로 지정한다. `events`에서 시각별 AOC 선택·해제와 레이어 변경을 설정한다. 마지막 지점의 회전은 `orbit`으로 지정한다.
+- 3D 비행은 `scene.cameraElevation` 기본값 `smooth`로 출발·도착 고도를 잇는다. 중간 지면을 따라 출렁이던 기존 동작은 비교할 때만 `terrain`으로 재현한다.
+- 샤블리 전경(줌 9~11)처럼 넓은 화면에서는 방위를 고정한다. **줌 12 이상으로 확대한 뒤에만 회전한다.** 보간 중이거나 `orbit`에서도 줌 12 미만으로 회전하면 렌더는 계속되지만 POST 응답과 작업 상태에 `WIDE_ROTATION` 경고가 뜬다. `warnings[].t`(초)를 확인하고 확대와 회전을 별도 구간으로 나눈다.
 
 ### Higgsfield: 음성 생성
 

@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { pathToFileURL } from 'node:url';
+import { cameraWarnings } from './camera.mjs';
 import { parseRequest } from './contract.mjs';
 import { loadToken } from './token.mjs';
 
@@ -94,6 +95,11 @@ export function startServer({
       if (busy) return json(429, { error: 'Renderer busy' });
       const totalFrames = request.format === 'png' ? 1 : Math.round(request.duration * 30);
       const state = { id: randomUUID(), status: 'running', frame: 0, totalFrames };
+      const warnings = cameraWarnings(request.scene);
+      if (warnings.length) {
+        state.warnings = warnings;
+        for (const warning of warnings) console.warn(warning);
+      }
       const job = { state, format: request.format };
       jobs.set(state.id, job);
       void run(job, request);
