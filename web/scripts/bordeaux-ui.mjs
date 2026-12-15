@@ -12,7 +12,7 @@ const failedDEM = [];
 page.on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && errors.push(m.text().slice(0, 160)));
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("response", (res) => {
-  if (res.url().includes("/tiles/bordeaux-terrain/") && res.status() >= 400) failedDEM.push(res.url());
+  if (res.url().includes("/tiles/france-terrain-unified/") && res.status() >= 400) failedDEM.push(res.url());
 });
 const idle = () =>
   page.waitForFunction(() => { const m = window.__map; return m?.loaded() && m.areTilesLoaded() && !m.isMoving(); }, null, { timeout: 60000, polling: 100 });

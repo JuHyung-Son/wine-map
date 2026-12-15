@@ -79,6 +79,7 @@ type Server struct {
 	geography       map[string]*tiles.Reader
 	terrain         terrainArchive
 	bordeauxTerrain terrainArchive
+	unifiedTerrain  terrainArchive
 	franceTerrain   map[string]terrainArchive
 	webDir          string
 
@@ -164,6 +165,11 @@ func Open(dataDir, webDir string) (*Server, error) {
 	} else if !os.IsNotExist(err) {
 		return nil, err
 	}
+	if s.unifiedTerrain.Reader, err = tiles.OpenReader(filepath.Join(dataDir, "france-terrain-unified.pmtiles")); err == nil {
+		s.unifiedTerrain.overzoom = newLRU(256)
+	} else if !os.IsNotExist(err) {
+		return nil, err
+	}
 	if err := s.loadFranceTerrain(dataDir); err != nil {
 		return nil, err
 	}
@@ -201,6 +207,9 @@ func (s *Server) Close() {
 	s.terrain.Close()
 	if s.bordeauxTerrain.Reader != nil {
 		s.bordeauxTerrain.Close()
+	}
+	if s.unifiedTerrain.Reader != nil {
+		s.unifiedTerrain.Close()
 	}
 	s.closeFranceTerrain()
 	s.closeExtras()
@@ -255,6 +264,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /tiles/climats/{z}/{x}/{y}", s.handleVector)
 	mux.HandleFunc("GET /tiles/terrain/{z}/{x}/{y}", s.terrain.serve)
 	mux.HandleFunc("GET /tiles/bordeaux-terrain/{z}/{x}/{y}", s.bordeauxTerrain.serve)
+	mux.HandleFunc("GET /tiles/france-terrain-unified/{z}/{x}/{y}", s.unifiedTerrain.serve)
 	mux.HandleFunc("GET /tiles/france-terrain/{region}/{z}/{x}/{y}", s.handleFranceTerrain)
 	mux.HandleFunc("GET /tiles/{name}/tile.json", s.handleTileJSON)
 	for _, m := range s.mounts {
@@ -542,10 +552,14 @@ func (s *Server) handleTileJSON(w http.ResponseWriter, r *http.Request) {
 		rd = s.climats
 		tj.Tiles = []string{"/tiles/climats/{z}/{x}/{y}.mvt"}
 		tj.Attribution = "INAO"
-	case "terrain", "bordeaux-terrain":
-		rd = s.terrain.Reader
-		if name == "bordeaux-terrain" {
+	case "terrain", "bordeaux-terrain", "france-terrain-unified":
+		switch name {
+		case "terrain":
+			rd = s.terrain.Reader
+		case "bordeaux-terrain":
 			rd = s.bordeauxTerrain.Reader
+		case "france-terrain-unified":
+			rd = s.unifiedTerrain.Reader
 		}
 		if rd == nil {
 			http.NotFound(w, r)

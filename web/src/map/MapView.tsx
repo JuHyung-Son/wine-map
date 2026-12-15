@@ -628,7 +628,9 @@ export function MapView(props: Props) {
 
   // Switch basemap, keeping overlays, selection and terrain.
   const appliedReload = useRef(props.sceneReload);
-  const styleKey = `${basemap}:${props.config.id}:${props.terrainAvailable}:${!!props.config.priorat}:${!!props.franceAvailable}`;
+  // Navigation within a shared DEM does not require a style diff.
+  const sourceKey = props.config.elevation?.tiles ?? props.config.id;
+  const styleKey = `${basemap}:${sourceKey}:${props.terrainAvailable}:${!!props.config.priorat}:${!!props.franceAvailable}`;
   const appliedBase = useRef(props.config.basemapProvider === "usgs" || basemap === "satellite" ? styleKey : "");
   useEffect(() => {
     const key = styleKey;
