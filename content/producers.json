@@ -358816,5 +358816,1507 @@
         ]
       }
     ]
+  },
+  {
+    "id": "galicia-fefinans-palace",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Fefiñáns Palace",
+    "village": "Cambados",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.8132163,
+      42.5191025
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodegas-martin-codax",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodegas Martín Códax",
+    "village": "Cambados",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.792394,
+      42.5200683
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-pazo-de-senorans",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Pazo de Señorans",
+    "village": "Meis",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.7088039,
+      42.5470765
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-vinedos-altos-de-torona",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Viñedos Altos de Torona",
+    "village": "Tomiño",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.7697114,
+      41.9919891
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-pazo-san-mauro",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Pazo San Mauro",
+    "village": "Salvaterra de Miño",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.5339834,
+      42.0650734
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-quinta-da-muradella",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Quinta Da Muradella",
+    "village": "Verín",
+    "location_area": "Monterrei",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.4200574,
+      41.9391299
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodega-guimaro",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodega Guímaro",
+    "village": "Sober",
+    "location_area": "Ribeira Sacra",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.5182785,
+      42.4298143
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodegas-terras-gauda",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodegas Terras Gauda",
+    "village": "O Rosal",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.791213,
+      41.936848
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-luis-anxo-rodriguez",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Luis Anxo Rodríguez",
+    "village": "A Arnoia",
+    "location_area": "Ribeiro",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.140652,
+      42.255719
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodega-crego-e-monaguillo",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodega Crego e Monaguillo",
+    "village": "Monterrei",
+    "location_area": "Monterrei",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.526448,
+      41.9308818
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodegas-granbazan",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodegas Granbazán",
+    "village": "Vilanova de Arousa",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.7866213,
+      42.5397545
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodegas-virgen-de-galir-s-l",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodegas Virgen de Galir S.L.",
+    "village": "O Barco de Valdeorras",
+    "location_area": "Valdeorras",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -6.944271,
+      42.419789
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-adega-trasdovento",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Adega Trasdovento",
+    "village": "Oímbra",
+    "location_area": "Monterrei",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.5005265,
+      41.8757455
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodegas-albamar",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodegas Albamar",
+    "village": "Cambados",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.8119009,
+      42.4800575
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodega-castro-de-lobarzan",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodega Castro de Lobarzan",
+    "village": "Monterrei",
+    "location_area": "Monterrei",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.4948418,
+      41.9315988
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-eladio-pineiro-rural-wines-enoturismo",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Eladio Piñeiro Rural Wines - Enoturismo",
+    "village": "Vilagarcía de Arousa",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.7864367,
+      42.5839703
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodega-zarate",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodega Zárate",
+    "village": "Ribadumia",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.7843786,
+      42.4847713
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodegas-la-val-s-l",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodegas La Val, s.l",
+    "village": "Salvaterra de Miño",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.544175,
+      42.0693416
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-attis-bodegas-y-vinedos-sl",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Attis Bodegas Y Viñedos SL",
+    "village": "Meaño",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.7989015,
+      42.4487692
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-enoturismo-lagar-de-besada",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Enoturismo Lagar De Besada",
+    "village": "Meaño",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.7908163,
+      42.4622525
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-adegas-pazos-de-lusco",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Adegas Pazos de Lusco",
+    "village": "Salvaterra de Miño",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.524129,
+      42.097436
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-pazo-de-baion",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Pazo de Baión",
+    "village": "Vilanova de Arousa",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.7217489,
+      42.5643242
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodega-paco-lola",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodega Paco & Lola",
+    "village": "Meaño",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.7892042,
+      42.4508234
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodega-quinta-couselo",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodega Quinta Couselo",
+    "village": "O Rosal",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.827967,
+      41.934756
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-terras-de-cigarron",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Terras de Cigarron",
+    "village": "Monterrei",
+    "location_area": "Monterrei",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.4784068,
+      41.9461253
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-adegas-valminor",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Adegas Valmiñor",
+    "village": "O Rosal",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.7947457,
+      41.9329235
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodegas-don-bernardino",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodegas Don Bernardino",
+    "village": "Sober",
+    "location_area": "Ribeira Sacra",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.5287465,
+      42.4207858
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodegas-coto-redondo",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodegas Coto Redondo",
+    "village": "As Neves",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.430135,
+      42.1198339
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodega-adega-vella",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodega Adega Vella",
+    "village": "A Teixeira",
+    "location_area": "Ribeira Sacra",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.4399412,
+      42.3952534
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodega-finca-millara",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodega Finca Míllara",
+    "village": "Pantón",
+    "location_area": "Ribeira Sacra",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.7055224,
+      42.5296666
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-adega-algueira",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "ADEGA ALGUEIRA",
+    "village": "Sober",
+    "location_area": "Ribeira Sacra",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.4746523,
+      42.4179562
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-regal-lopez",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Regal Lopez",
+    "village": "Taboada",
+    "location_area": "Ribeira Sacra",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.6972093,
+      42.7065539
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodegas-petron",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodegas Petron",
+    "village": "Sober",
+    "location_area": "Ribeira Sacra",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.4777127,
+      42.417681
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-adegas-valdavia-s-l",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Adegas Valdavia S.L.",
+    "village": "Cenlle",
+    "location_area": "Ribeiro",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.1144338,
+      42.3546501
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodegas-godeval",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodegas Godeval",
+    "village": "O Barco de Valdeorras",
+    "location_area": "Valdeorras",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.0049456,
+      42.4358889
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-casal-de-arman",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Casal de Armán",
+    "village": "Ribadavia",
+    "location_area": "Ribeiro",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.1084547,
+      42.321476
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-adega-o-cabalin",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Adega O Cabalín",
+    "village": "Vilamartín de Valdeorras",
+    "location_area": "Valdeorras",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.0595234,
+      42.4156896
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodegas-el-paraguas",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodegas El Paraguas",
+    "village": "Cenlle",
+    "location_area": "Ribeiro",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.0928583,
+      42.3417312
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-coto-de-gomariz",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Coto De Gomariz",
+    "village": "Leiro",
+    "location_area": "Ribeiro",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.111796,
+      42.3810936
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-pateiro-vinos-de-guarda",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Pateiro vinos de guarda",
+    "village": "Carballeda de Avia",
+    "location_area": "Ribeiro",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.1424816,
+      42.3158147
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-pazo-casanova",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Pazo Casanova",
+    "village": "Ourense",
+    "location_area": "Ribeiro",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.9779155,
+      42.346994
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodega-a-tapada",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodega A Tapada",
+    "village": "Rubiá",
+    "location_area": "Valdeorras",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -6.9233139,
+      42.4558329
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodegas-avancia",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodegas Avancia",
+    "village": "O Barco de Valdeorras",
+    "location_area": "Valdeorras",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.0109606,
+      42.411633
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-a-coroa",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "A Coroa",
+    "village": "A Rúa",
+    "location_area": "Valdeorras",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.0932582,
+      42.4017931
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-o-luar-do-sil",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "O LUAR DO SIL",
+    "village": "Larouco",
+    "location_area": "Valdeorras",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.1573249,
+      42.3756609
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-adegas-ponte-da-boga",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Adegas Ponte da Boga",
+    "village": "O Castro de Caldelas",
+    "location_area": "Ribeira Sacra",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.4358158,
+      42.3865491
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-adegas-nairoa",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Adegas Nairoa",
+    "village": "A Arnoia",
+    "location_area": "Ribeiro",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.1354985,
+      42.2491308
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-adega-joaquin-rebolledo",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Adega Joaquín Rebolledo",
+    "village": "A Rúa",
+    "location_area": "Valdeorras",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.0959568,
+      42.39657
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-abadia-da-cova-adegas-moure",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Abadía da Cova - Adegas Moure",
+    "village": "O Saviñao",
+    "location_area": "Ribeira Sacra",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.6769292,
+      42.5661184
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-adega-da-pinguela",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Adega da Pinguela",
+    "village": "Petín",
+    "location_area": "Valdeorras",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.1200091,
+      42.3683875
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-daterra-viticultores",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Daterra Viticultores",
+    "village": "Manzaneda",
+    "location_area": "Ribeira Sacra",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.2344223,
+      42.3102185
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-adegas-castrobrey",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Adegas Castrobrey",
+    "village": "Vila de Cruces",
+    "location_area": "Rías Baixas",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit",
+      "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -8.3266618,
+      42.7899812
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodega-alan-de-val",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodega Alan de Val",
+    "village": "A Rúa",
+    "location_area": "Valdeorras",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.0896712,
+      42.4023325
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-rafael-palacios",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Rafael Palacios",
+    "village": "A Rúa",
+    "location_area": "Valdeorras",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.0921231,
+      42.3975542
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-bodegas-valdesil",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Bodegas Valdesil",
+    "village": "Vilamartín de Valdeorras",
+    "location_area": "Valdeorras",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.0357734,
+      42.4304856
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-via-romana",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Via Romana",
+    "village": "Chantada",
+    "location_area": "Ribeira Sacra",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.730225,
+      42.594352
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
+  },
+  {
+    "id": "galicia-pazo-de-la-cuesta",
+    "region": "galicia",
+    "kind": "winery",
+    "name": "Pazo de La Cuesta",
+    "village": "Ribas de Sil",
+    "location_area": "Ribeira Sacra",
+    "expert_pick": {
+      "title": "Simone's picks",
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "url": "https://b2w.wine"
+    },
+    "sources": [
+      "https://b2w.wine",
+      "https://api-features.ign.es/collections/administrativeunit"
+    ],
+    "source_type": "secondary",
+    "accessed": "2026-12-16",
+    "lonlat": [
+      -7.2885784,
+      42.4614639
+    ],
+    "coord_src": "expert-map",
+    "coord_evidence": "https://b2w.wine",
+    "wines": []
   }
 ]

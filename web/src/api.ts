@@ -217,6 +217,8 @@ export interface ProducerBrief {
 }
 
 export interface Producer {
+  expert_pick?: {title: string; credit: string; url: string};
+  location_area?: string;
   vineyards?: Place[];
   profile?: { text_ko: string; sources: Source[] };
   source_type?: "official" | "secondary";
