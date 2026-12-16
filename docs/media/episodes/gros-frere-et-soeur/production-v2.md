@@ -19,7 +19,7 @@
 
 ## 실제 기능·데이터
 
-- WineGIS 위성·3D 지도, 기존 private media renderer. 지도는 AI 생성하지 않음.
+- WineGIS 위성·3D 지도를 사용했고 지도를 AI로 생성하지 않았다. 재촬영에는 [촬영하기로 저장한 MP4](../../pipeline.md#winegis-지리적-사실과-지도-촬영)를 쓴다.
 - AOC 및 리외디 벡터 타일에 실제 ID 필터를 적용한 추가 강조선. 소스 조회로 각 대상 존재를 assert. 임의 다각형·소유 경계 없음.
 - 구간 8개, 각 끝/시작 카메라 동일. smootherstep. 강조선 0.6초 및 정보 카드 0.4초 페이드.
 - 단면: WineGIS `/api/profile?from=4.9538,47.1745&to=4.9627,47.1745`. 674m, 서쪽 A 259.5m → 동쪽 B 243.2m. 전체 구간이 Clos de Vougeot로 반환됨.
