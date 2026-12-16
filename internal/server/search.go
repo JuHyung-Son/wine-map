@@ -73,7 +73,7 @@ func (s *Server) result(e *Entry, score float64) Result {
 	return Result{ID: e.ID, Name: e.Name, Ko: e.Ko, Grade: e.Grade, Village: e.Village, Region: e.Region, Score: score}
 }
 
-var normalizeReplacer = strings.NewReplacer("-", " ", "'", " ", "’", " ", ".", " ", ",", " ", "«", " ", "»", " ", "\"", " ", "“", " ", "”", " ")
+var normalizeReplacer = strings.NewReplacer("í", "i", "ñ", "n", "-", " ", "'", " ", "’", " ", ".", " ", ",", " ", "«", " ", "»", " ", "\"", " ", "“", " ", "”", " ")
 
 // normalize folds accents and treats hyphens/apostrophes as spaces.
 func normalize(s string) string {

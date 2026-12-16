@@ -14,6 +14,7 @@ const COUNTRY = {
   etna: "italy",
   ribera: "spain",
   rioja: "spain",
+  galicia: "spain",
   priorat: "spain",
   burgundy: "france",
   bordeaux: "france",

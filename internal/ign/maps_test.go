@@ -70,12 +70,34 @@ func TestExternalMapsRejectInvalid(t *testing.T) {
 	})}
 	mux := http.NewServeMux()
 	p.Routes(mux)
-	for _, path := range []string{"italy-plan/20/0/0", "italy-plan/12/0/0", "it-piemonte-imagery/19/0/0", "it-piemonte-imagery/12/0/0", "it-toscana-imagery/12/0/0", "italy-terrain/16/0/0", "italy-terrain/12/0/0", "ribera-terrain/16/0/0", "ribera-terrain/10/0/0", "unknown/0/0/0", "world/20/0/0", "world/1/2/0", "world/1/0/-1", "world/x/0/0", "cat-terrain/17/0/0", "cat-plan/10/0/0", "us-imagery/10/0/0"} {
+	for _, path := range []string{"italy-plan/20/0/0", "italy-plan/12/0/0", "it-piemonte-imagery/19/0/0", "it-piemonte-imagery/12/0/0", "it-toscana-imagery/12/0/0", "italy-terrain/16/0/0", "italy-terrain/12/0/0", "ribera-terrain/16/0/0", "ribera-terrain/10/0/0", "galicia-terrain/16/0/0", "galicia-terrain/10/501/381", "galicia-plan/10/0/0", "es-plan/10/0/0", "es-imagery/10/0/0", "unknown/0/0/0", "world/20/0/0", "world/1/2/0", "world/1/0/-1", "world/x/0/0", "cat-terrain/17/0/0", "cat-plan/10/0/0", "us-imagery/10/0/0"} {
 		w := httptest.NewRecorder()
 		mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/"+path, nil))
 		if w.Code != 404 {
 			t.Fatalf("%s: %d", path, w.Code)
 		}
+	}
+}
+
+func TestGaliciaMaps(t *testing.T) {
+	// Rías Baixas, west of the previous Spanish basemap extent.
+	for _, id := range []string{"galicia-plan", "es-imagery", "galicia-terrain"} {
+		t.Run(id, func(t *testing.T) {
+			p := New(t.TempDir())
+			p.Client = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+				if id == "galicia-terrain" && r.URL.String() != "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/486/378.png" {
+					t.Fatalf("wrong Galicia XYZ: %s", r.URL)
+				}
+				return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"image/png"}}, Body: io.NopCloser(strings.NewReader("tile"))}, nil
+			})}
+			mux := http.NewServeMux()
+			p.Routes(mux)
+			w := httptest.NewRecorder()
+			mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/"+id+"/10/486/378", nil))
+			if w.Code != 200 || w.Body.String() != "tile" {
+				t.Fatalf("status %d", w.Code)
+			}
+		})
 	}
 }
 

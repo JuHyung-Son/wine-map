@@ -24,13 +24,32 @@ func TestOriginCatalog(t *testing.T) {
 	if err := validateOriginCatalog(c); err != nil {
 		t.Fatal(err)
 	}
-	if len(c.Origins) != 8 || len(c.Units) != 391 {
+	if len(c.Origins) != 8+5 || len(c.Units) != 391+10 {
 		t.Fatal("unexpected collection scope")
 	}
 	for _, o := range c.Origins {
+		if o.Country == "ES" {
+			if o.RegionID != "galicia" || o.Designation != "DO" || o.Boundary == nil || o.ExpertNote == nil {
+				t.Fatal("missing DO outline or note", o.ID)
+			}
+			continue
+		}
 		if (o.Boundary != nil) != set("barolo", "barbaresco", "chianti-classico", "etna")[o.ID] || !set("not_collected", "partial", "complete")[o.UnitsStatus] {
 			t.Fatal("unreviewed boundary or collection claim")
 		}
+	}
+	subzones := map[string]int{}
+	for _, u := range c.Units {
+		if u.Kind != "Subzona" {
+			continue
+		}
+		subzones[u.OriginID]++
+		if u.Boundary == nil || !u.Boundary.Approx || (u.ExpertNote != nil) != (u.OriginID == "rias-baixas") {
+			t.Fatal("incorrect subzone boundary or note", u.ID)
+		}
+	}
+	if subzones["rias-baixas"] != 5 || subzones["ribeira-sacra"] != 5 || len(subzones) != 2 {
+		t.Fatal("unexpected subzones", subzones)
 	}
 	if c.Origins[3].Boundary == nil || !c.Origins[3].Boundary.Approx {
 		t.Fatal("Etna overview must remain approximate")
@@ -41,6 +60,13 @@ func TestOriginCatalog(t *testing.T) {
 }
 func TestOriginCatalogRejectsInvalidRelationships(t *testing.T) {
 	cases := map[string]func(*OriginCatalog){
+		"foreign designation": func(c *OriginCatalog) { c.Origins[0].Designation = "DO" },
+		"untranslated expert note": func(c *OriginCatalog) {
+			c.Origins[0].ExpertNote = &ExpertNote{SummaryKO: "한국어", SummaryEN: "English", Sources: c.Origins[0].Sources}
+		},
+		"unsourced expert note": func(c *OriginCatalog) {
+			c.Origins[0].ExpertNote = &ExpertNote{SummaryKO: "한국어", SummaryEN: "English", SummaryJA: "日本語"}
+		},
 		"duplicate origin":               func(c *OriginCatalog) { c.Origins = append(c.Origins, c.Origins[0]) },
 		"cru is not a legal designation": func(c *OriginCatalog) { c.Origins[0].Designation = "Grand Cru" },
 		"wine term is not geography": func(c *OriginCatalog) {
@@ -233,4 +259,20 @@ func TestOriginContextIsNotCertifiedBoundary(t *testing.T) {
 		return
 	}
 	t.Fatal("missing municipal context fixture")
+}
+
+func TestMappedOriginSearch(t *testing.T) {
+	c := originFixture(t)
+	s := &Server{origins: &c}
+	for _, tc := range []struct{ query, kind, id string }{
+		{"Rias Baixas", "origin", "rias-baixas"},
+		{"Ribeiras do Mino", "origin-unit", "ribeira-sacra-ribeiras-do-mino"},
+		{"val do salnes", "origin-unit", "rias-baixas-val-do-salnes"},
+		{"Amandi", "origin-unit", "ribeira-sacra-amandi"},
+	} {
+		hits := s.Search(tc.query, 1)
+		if len(hits) != 1 || hits[0].ID != tc.id || hits[0].Type != tc.kind || hits[0].Region != "galicia" || hits[0].BBox == nil {
+			t.Errorf("%q: expected mapped %s %s, got %+v", tc.query, tc.kind, tc.id, hits)
+		}
+	}
 }

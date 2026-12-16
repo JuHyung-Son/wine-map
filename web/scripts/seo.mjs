@@ -6,13 +6,13 @@ import { launch } from "./browser.mjs";
 
 const base = process.argv[2] ?? "http://127.0.0.1:8090";
 // /guide and /about are the English defaults; /ko and /ja keep localized static pages.
-const paths = ["/", "/about", "/guide", "/ko/guide", "/ja/about", "/privacy", "/ko/privacy", "/contact", "/ja/contact", "/releases"];
+const paths = ["/", "/about", "/guide", "/ko/guide", "/ja/about", "/privacy", "/ko/privacy", "/contact", "/ja/contact", "/releases", "/en/regions/galicia", "/ko/regions/galicia", "/ja/regions/galicia"];
 const sitemapResponse = await fetch(base + "/sitemap.xml");
 assert.equal(sitemapResponse.status, 200);
 assert.match(sitemapResponse.headers.get("content-type") ?? "", /^(application|text)\/xml\b/);
 const sitemap = await sitemapResponse.text();
 assert.ok(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
-assert.ok(sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
+assert.ok(sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'));
 assert.ok(!sitemap.includes("<html"));
 const robots = await (await fetch(base + "/robots.txt")).text();
 assert.ok(robots.includes("Sitemap: https://winegis.com/sitemap.xml"));
@@ -36,7 +36,7 @@ try {
     await page.locator("h1").waitFor();
     await page.waitForFunction(() => {
       const logo = document.querySelector(".brand img.mark");
-      return logo?.complete && logo.naturalWidth === 1254;
+      return logo?.complete && logo.getAttribute("src") === "/brand/winegis-mark.svg" && logo.naturalWidth === 512;
     });
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), canonical);
     // Info pages keep the build-time title; the map homepage is skipped above.

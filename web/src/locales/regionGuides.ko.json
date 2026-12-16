@@ -1991,6 +1991,31 @@
         }
       ],
       "limitations": "외곽선은 농림부(MAPA)의 2014년 DOCa Rioja 지도로, municipio 경계를 따르기 때문에 규정상 El Ternero만 포함되는 Miranda de Ebro 전체가 들어가 있습니다. 3개 지역은 규정 목록의 municipio를 IGN 경계로 합친 파생 경계이며, Miranda de Ebro와 Santa Engracia del Jubera(북부 구역만 포함)는 지역 색에서 뺐습니다. 행정 경계는 포도밭·소유 경계가 아닙니다. Viñedo Singular, Lodosa의 1991년 이전 등록 포도밭, 생산자 위치는 아직 표시하지 않습니다."
+    },
+    "galicia": {
+      "title": "갈리시아 와인 지도: 다섯 DO와 강을 따라 만나는 산지",
+      "h1": "갈리시아 와인 지도에서 대서양 연안과 내륙의 포도밭 읽기",
+      "description": "갈리시아의 다섯 DO를 3D로 살펴보세요. Rías Baixas의 해안과 내륙을 비교하고 Miño강과 Sil강을 따라 Ribeira Sacra의 서브존을 찾아봅니다.",
+      "intro": "Rías Baixas 알바리뇨 한 병을 골랐다면 포도가 바다에서 얼마나 가까운 곳에서 자랐을지 떠올려 보세요. 같은 원산지 명칭(DO) 안에 대서양이 보이는 밭도, 포르투갈 국경을 이루는 Miño강을 따라 내륙으로 들어간 밭도 있습니다. 스페인 북서부 갈리시아의 서쪽 해안에서부터 두 곳을 비교해 보세요.",
+      "sections": [
+        {
+          "title": "알바리뇨를 재배하는 두 서브존",
+          "text": "대서양 연안의 Val do Salnés부터 찾아보세요. Umia강 일대는 비교적 평탄하고 화강암이 풍화된 모래질 토양이 나타납니다. 남동쪽의 Condado do Tea는 더 따뜻한 내륙에 있습니다. Miño강 오른쪽 강변을 따라 포도밭이 이어지고 알바리뇨에 Treixadura를 섞은 와인도 만듭니다. 두 서브존을 각각 선택하면 Simone Popov와 Ben Baranowski의 해설을 읽을 수 있습니다."
+        },
+        {
+          "title": "Rías Baixas의 경계가 여러 곳으로 나뉘는 이유",
+          "text": "이 DO는 해안과 강 유역 곳곳에 걸쳐 있습니다. Condado do Tea에서 Miño강 하류로 내려가면 하구 가까이에 O Rosal이 있습니다. 북쪽으로 눈을 돌리면 작은 Soutomaior가 보이고, 더 올라가면 다섯 서브존 가운데 가장 북쪽인 Ribeira do Ulla가 나옵니다. 색은 지역을 구분하며 품질 등급을 뜻하지 않습니다."
+        },
+        {
+          "title": "Ribeiro를 지나 Ribeira Sacra로",
+          "text": "Miño강을 거슬러 Ribeiro를 지나면 Sil강과 만납니다. Ribeira Sacra에서는 가파른 골짜기 사면에 계단식 포도밭을 일궜습니다. 3D 지도를 기울여 Miño강을 끼고 있는 Chantada와 Ribeiras do Miño, Sil강을 사이에 둔 Amandi와 Ribeiras do Sil을 비교해 보세요. 더 동쪽에는 Quiroga-Bibei가 있습니다."
+        },
+        {
+          "title": "Valdeorras와 Monterrei",
+          "text": "Sil강을 따라 동쪽으로 가면 Godello로 만든 화이트 와인으로 알려진 Valdeorras가 나옵니다. 남쪽의 Monterrei에서는 Támega강을 따라 펼쳐진 평지와 양옆의 언덕을 비교해 보세요."
+        }
+      ],
+      "limitations": "DO 네 곳의 외곽과 서브존 열 곳의 참고 경계는 Simone Popov와 Ben Baranowski의 Galicia V.2에서, Rías Baixas DO 외곽은 스페인 농림부(MAPA)의 2014년 지도에서 가져왔습니다. 서브존은 대략적인 범위이며 DO 전체를 덮지 않습니다. 이 지도로 현재 법정 경계나 개별 포도밭의 인증 여부, 소유권을 판단할 수 없습니다."
     }
   }
 }

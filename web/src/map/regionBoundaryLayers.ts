@@ -1,4 +1,4 @@
-import type {ExpressionSpecification, LayerSpecification, SourceSpecification} from 'maplibre-gl';
+import type {ExpressionSpecification, LayerSpecification, RasterSourceSpecification, SourceSpecification} from 'maplibre-gl';
 import {CARTOGRAPHY as C, REGION_DETAIL_ZOOM} from './cartography';
 import type {RegionConfig} from '../regions';
 
@@ -8,7 +8,7 @@ function overviewPaint(overview: number, detail: number | ExpressionSpecificatio
 }
 
 /** Lightweight whole-region boundaries; independent of navigation selection. */
-export function regionBoundaries(regions: RegionConfig[], enabled: boolean) {
+export function regionBoundaries(regions: RegionConfig[], enabled: boolean, picked: string[] = []) {
   const sources: Record<string,SourceSpecification> = {};
   const layers: LayerSpecification[] = [];
   for (const region of regions) {
@@ -27,27 +27,39 @@ export function regionBoundaries(regions: RegionConfig[], enabled: boolean) {
     sources[id] = {type:'geojson',data:region.boundary.url,attribution:region.boundary.attribution};
     const layout = {visibility:enabled?'visible' as const:'none' as const};
     const color: ExpressionSpecification = ['coalesce',['get','color'],region.boundary.color];
+    const byOrigin = region.boundary.byOrigin;
     const detailWidth = region.originClassification ? 3.5 : 2.5;
     const cap = region.boundary.maxzoom == null ? {} : {maxzoom: region.boundary.maxzoom};
     layers.push(
       {id:`${id}-fill`,type:'fill',source:id,...cap,layout,paint:{'fill-color':color,
         'fill-opacity':overviewPaint(0.2,['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26])}},
       {id:`${id}-outline`,type:'line',source:id,...cap,layout,paint:{'line-dasharray':region.boundary.approx?[3,2]:[1,0],
-        'line-color':['interpolate',['linear'],['zoom'],8,['to-color',color],REGION_DETAIL_ZOOM,region.boundary.color],
-        'line-width':['interpolate',['linear'],['zoom'],8,1,REGION_DETAIL_ZOOM,(1.5+detailWidth)/2,11,detailWidth,15,3]}},
+        'line-color':byOrigin?color:['interpolate',['linear'],['zoom'],8,['to-color',color],REGION_DETAIL_ZOOM,region.boundary.color],
+        'line-width':['interpolate',['linear'],['zoom'],8,byOrigin?1.6:1,REGION_DETAIL_ZOOM,(1.5+detailWidth)/2,11,detailWidth,15,3]}},
       // An empty label hides that feature's name (the Rioja DOCa ring, the Priorat polygon) so a separate name point can carry it.
-      {id:`${id}-label`,type:'symbol',source:id,maxzoom:region.boundary.labelMaxzoom??Math.min(11,region.boundary.maxzoom??11),filter:['!=',['coalesce',['get','label'],['get','D_DO'],''],''],layout:{...layout,'text-field':['coalesce',['get','label'],['get','D_DO']],'text-font':['Source Sans Pro Semibold'],'text-size':16},paint:{'text-color':'#fff1d2','text-halo-color':'#352821','text-halo-width':2}},
+      {id:`${id}-label`,type:'symbol',source:id,maxzoom:region.boundary.labelMaxzoom??Math.min(11,region.boundary.maxzoom??11),filter:['!=',['coalesce',['get','label'],['get','D_DO'],''],''],layout:{...layout,'text-field':['coalesce',['get','label'],['get','D_DO']],'text-font':['Source Sans Pro Semibold'],'text-size':byOrigin?['interpolate',['linear'],['zoom'],6,12,9,17]:16,
+        ...(byOrigin?{'text-padding':0}:{}),
+      },paint:{'text-color':byOrigin?color:'#fff1d2','text-halo-color':'#352821','text-halo-width':2}},
     );
+    if (byOrigin) {
+      layers.push({id:`${id}-pick`,type:'line',source:id,layout,filter:['in',['get','id'],['literal',picked]],
+        paint:{'line-color':C.selected,'line-width':C.selectedWidth}});
+    }
   }
   return {sources,layers};
 }
 
 export function spainBasemap(base:'satellite'|'plan') {
   const provider=base==='satellite'?'es-imagery':'es-plan';
-  const sources:Record<string,SourceSpecification>={'spain-base':{type:'raster',tileSize:256,bounds:[-4.6,41.3,-1.5,42.9],maxzoom:19,
+  const sources:Record<string,RasterSourceSpecification>={'spain-base':{type:'raster',tileSize:256,bounds:base==='satellite'?[-9.3,41.3,-1.5,43.4]:[-4.6,41.3,-1.5,42.9],maxzoom:19,
     tiles:[`/ign/maps/${provider}/{z}/{x}/{y}`],
-    attribution:'<a href="https://www.ign.es/">© IGN España · PNOA</a>'}};
+    attribution:`<a href="https://www.ign.es/">© IGN España · ${base==='satellite'?'PNOA':'IGNBase'}</a>`}};
   const layers:LayerSpecification[]=[{id:'spain-base',type:'raster',source:'spain-base',...(base==='satellite'?{minzoom:10,paint:{'raster-opacity':DETAIL_OPACITY}}:{})}];
+  if (base==='plan') {
+    sources['galicia-plan']={...sources['spain-base'],bounds:[-9.7,39.4,-5.8,45.3],
+      tiles:['/ign/maps/galicia-plan/{z}/{x}/{y}']};
+    layers.push({id:'galicia-plan',type:'raster',source:'galicia-plan'});
+  }
   return {sources,layers};
 }
 
@@ -99,8 +111,11 @@ export function geographicalBoundaries(regions: RegionConfig[], enabled: boolean
   const layout={visibility:enabled?'visible' as const:'none' as const};
   layers.push(
    {id:`${g.id}-geography-fill`,...areas,type:'fill',source:g.id,minzoom:g.minzoom??9,filter:['all',['==',['geometry-type'],'Polygon'],['>=',['zoom'],g.minzoom??['coalesce',['get','min_display_zoom'],9]],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]],layout,paint:{'fill-color':g.color??['get','color'],'fill-opacity':overview && g.fillOpacity!=null ? overviewPaint(0.2,g.fillOpacity) : g.fillOpacity??['interpolate',['linear'],['zoom'],9,0.18,11,0.14,13,0.045,15,0.015]}},
-   {id:`${g.id}-geography-outline`,...outlines,type:'line',source:g.id,minzoom:g.minzoom??9,filter:['all',['==',['geometry-type'],g.tiles?'LineString':'Polygon'],['>=',['zoom'],g.minzoom??['coalesce',['get','min_display_zoom'],9]],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]],layout,paint:{'line-color':g.color??(satellite?'#e9ddc8':'#6e5b4b'),'line-opacity':g.color?1:0.65,'line-width':overview ? overviewPaint(1,2) : 2,'line-dasharray':['case',['==',['get','approx'],true],['literal',[3,2]],['literal',[1,0]]]}},
-   {id:`${g.id}-geography-label`,...labels,type:'symbol',source:g.id,minzoom:g.labelMinzoom??10,filter:['all',['==',['geometry-type'],'Point'],['>=',['zoom'],g.labelMinzoom??['coalesce',['get','label_min_zoom'],10]],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]],layout:{...layout,'text-field':['get','name'],'text-padding':14,'text-font':['Source Sans Pro Semibold'],'text-size':['interpolate',['linear'],['zoom'],10,14,13,15,16,16]},paint:{'text-color':g.color??(satellite?C.text:C.ink),'text-halo-color':satellite?C.halo:'#fff','text-halo-width':1.5}},
+   {id:`${g.id}-geography-outline`,...outlines,type:'line',source:g.id,minzoom:g.minzoom??9,filter:['all',['==',['geometry-type'],g.tiles?'LineString':'Polygon'],['>=',['zoom'],g.minzoom??['coalesce',['get','min_display_zoom'],9]],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]],layout,paint:{'line-color':g.color??(satellite?'#e9ddc8':'#6e5b4b'),'line-opacity':g.color?1:0.65,'line-width':overview ? overviewPaint(r.boundary?.byOrigin?1.4:1,2) : 2,'line-dasharray':['case',['==',['get','approx'],true],['literal',[3,2]],['literal',[1,0]]]}},
+   {id:`${g.id}-geography-label`,...labels,type:'symbol',source:g.id,minzoom:g.labelMinzoom??10,filter:['all',['==',['geometry-type'],'Point'],['>=',['zoom'],g.labelMinzoom??['coalesce',['get','label_min_zoom'],10]],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]],layout:{...layout,'text-field':['get','name'],'text-font':['Source Sans Pro Semibold'],
+      'text-size':['interpolate',['linear'],['zoom'],6,r.boundary?.byOrigin?11:14,10,14,13,15,16,16],
+      'text-padding':r.boundary?.byOrigin?0:14,
+    },paint:{'text-color':g.color??(satellite?C.text:C.ink),'text-halo-color':satellite||r.boundary?.byOrigin?C.halo:'#fff','text-halo-width':1.5}},
    {id:`${g.id}-geography-pick`,...outlines,type:'line',source:g.id,minzoom:g.minzoom??9,filter:['all',['==',['geometry-type'],g.tiles?'LineString':'Polygon'],['in',['get','id'],['literal',picked]]],layout,paint:{'line-color':C.selected,'line-width':3.5}},
    {id:`${g.id}-geography-hover`,...outlines,type:'line',source:g.id,minzoom:g.minzoom??9,filter:['==',['get','id'],''],layout,paint:{'line-color':C.hover,'line-width':C.hoverWidth}},
   );

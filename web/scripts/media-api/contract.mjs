@@ -3,7 +3,7 @@
 const regions = [
   "burgundy", "bordeaux", "rhone", "champagne", "alsace", "beaujolais", "loire",
   "jura", "languedoc", "roussillon", "provence", "sud-ouest", "savoie", "corse",
-  "napa", "sonoma", "willamette", "priorat", "ribera", "rioja", "barolo",
+  "napa", "sonoma", "willamette", "priorat", "ribera", "rioja", "galicia", "barolo",
   "barbaresco", "chianti-classico", "etna",
 ];
 const defaults = {

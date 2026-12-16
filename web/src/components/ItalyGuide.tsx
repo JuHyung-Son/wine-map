@@ -15,12 +15,12 @@ export function OriginClassification({ example,onPickUnit }: { example: OriginEx
       <div><dt>{translate("지리 구분")}</dt><dd><strong>{example.geography.term}</strong><p>{translate(example.geography.description)}</p></dd></div>
       <div><dt>{translate("와인별 규정")}</dt><dd><strong>{example.wine.terms.join(" · ")}</strong><p>{translate(example.wine.description)}</p></dd></div>
     </dl>
-    {units.length > 0 && <details className="origin-units" onToggle={trackSectionOpen("italy_units")}>
+    {units.length > 0 && <details className="origin-units" onToggle={trackSectionOpen(example.country === "IT" ? "italy_units" : "classification")}>
       <summary>{translate("확인한 지리 명칭")}</summary>
       <p>{translate("출처에 기재된 지리 명칭입니다. 경계는 확인한 구역만 표시하며, 개별 와인의 라벨 사용 자격을 뜻하지 않습니다.")}</p>
       <ul>{units.map(u => <li key={u.id}>{onPickUnit?<button className="link" onClick={()=>onPickUnit(u.id)}>{u.name}</button>:u.name}{u.municipality && <small> · {u.municipality}</small>}</li>)}</ul>
     </details>}
-    <details className="origin-sources" onToggle={trackSectionOpen("italy_sources")}>
+    <details className="origin-sources" onToggle={trackSectionOpen(example.country === "IT" ? "italy_sources" : "origin_sources")}>
       <summary>{translate("공식 출처와 적용 범위")}</summary>
       <p>{translate("분류를 이해하기 위한 사례이며 전체 규정이나 모든 빈티지의 인증을 보장하지 않습니다. 개별 와인은 해당 시점의 규정과 라벨을 확인해야 합니다.")}</p>
       <ul>{[...new Map([...example.sources,...units.flatMap(u => u.sources)].map(s => [s.url,s])).values()].map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></li>)}</ul>

@@ -333,7 +333,7 @@ export interface SearchResult {
   region: string;
   score: number;
   /** absent for Burgundy climats */
-  type?: "priorat" | "vineyard" | "lieudit" | "bx" | "ava" | "rh" | "fr" | "chateau" | "producer" | "wine";
+  type?: "origin" | "origin-unit" | "priorat" | "vineyard" | "lieudit" | "bx" | "ava" | "rh" | "fr" | "chateau" | "producer" | "wine";
   note?: string;
   bbox?: [number, number, number, number];
 }

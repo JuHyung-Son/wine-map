@@ -16,7 +16,7 @@ describe('shared region boundaries',()=>{
   expect(off.layers.every(l=>l.layout?.visibility==='none')).toBe(true);
  });
  it('uses Spanish coverage for both background choices',()=>{
-  expect(spainBasemap('satellite').sources['spain-base']).toMatchObject({bounds:[-4.6,41.3,-1.5,42.9]});
+  expect(spainBasemap('satellite').sources['spain-base']).toMatchObject({bounds:[-9.3,41.3,-1.5,43.4]});
   expect(JSON.stringify(spainBasemap('plan'))).toContain('/ign/maps/es-plan/');
  });
 });
@@ -161,11 +161,12 @@ it('draws the MAPA Priorat ring like a Spanish boundary and keeps the overview n
  const ribera=JSON.parse(rawRiberaBoundary) as {features:{properties:{D_DO:string;label:string}}[]};
  expect(ribera.features[0].properties).toMatchObject({D_DO:'D.O. RIBERA DE DUERO',label:'Ribera del Duero'});
 });
-it('covers Ribera and Rioja with the Spanish IGN background',()=>{
- const b=spainBasemap('plan').sources['spain-base'] as {bounds:number[]};
- for(const r of REGION_LIST.filter(r=>r.id==='ribera'||r.id==='rioja')) {
-  expect(r.box[0]).toBeGreaterThanOrEqual(b.bounds[0]);expect(r.box[2]).toBeLessThanOrEqual(b.bounds[2]);
-  expect(r.box[1]).toBeGreaterThanOrEqual(b.bounds[1]);expect(r.box[3]).toBeLessThanOrEqual(b.bounds[3]);
+it('covers Ribera, Rioja and Galicia with the Spanish IGN background',()=>{
+ expect(spainBasemap('plan').sources['galicia-plan'].bounds).toEqual(REGIONS.galicia.elevation?.bounds);
+ for (const base of ['plan','satellite'] as const) for(const r of [REGIONS.ribera, REGIONS.rioja, REGIONS.galicia]) {
+  const covers = Object.values(spainBasemap(base).sources).some(({bounds:b}) =>
+   b && r.box[0]>=b[0] && r.box[2]<=b[2] && r.box[1]>=b[1] && r.box[3]<=b[3]);
+  expect(covers, r.id + ' ' + base).toBe(true);
  }
 });
 
@@ -180,8 +181,41 @@ it('uses the fill hue for thin overview strokes and restores feature opacity and
    'fill-opacity':['interpolate',['linear'],['zoom'],8,0.2,9,['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26]],
   });
   expect(layers.find(l=>l.id===id+'-outline')?.paint).toMatchObject({
-   'line-color':['interpolate',['linear'],['zoom'],8,['to-color',color],9,region.boundary.color],
-   'line-width':['interpolate',['linear'],['zoom'],8,1,9,region.originClassification?2.5:2,11,region.originClassification?3.5:2.5,15,3],
+   'line-color':region.boundary.byOrigin?color:['interpolate',['linear'],['zoom'],8,['to-color',color],9,region.boundary.color],
+   'line-width':['interpolate',['linear'],['zoom'],8,region.boundary.byOrigin?1.6:1,9,region.originClassification?2.5:2,11,region.originClassification?3.5:2.5,15,3],
   });
  }
+});
+
+import { ORIGIN_CATALOG } from '../origins';
+import rawGalicia from '../../public/data/galicia-boundary.geojson?raw';
+import rawSubzones from '../../public/data/galicia-subzones.geojson?raw';
+import type { FeatureCollection } from 'geojson';
+
+it('joins each Galicia polygon and label to its catalog entry and legend colour', () => {
+  const config = REGIONS.galicia;
+  const origins = ORIGIN_CATALOG.origins.filter(o => o.region_id === config.id);
+  const units = ORIGIN_CATALOG.units.filter(u => origins.some(o => o.id === u.origin_id));
+  expect(origins).toHaveLength(5);
+  expect(units).toHaveLength(10);
+  for (const [raw, items] of [[rawGalicia, origins], [rawSubzones, units]] as const) {
+    const {features} = JSON.parse(raw) as FeatureCollection;
+    expect(features).toHaveLength(items.length * 2);
+    for (const item of items) {
+      const linked = features.filter(f => f.properties?.id === item.id);
+      const unit = 'origin_id' in item;
+      const color = unit ? config.geographicalBoundaries!.color : config.areaLegend.items.find(([,name])=>name===item.name)?.[0];
+      expect(color).toBeTruthy();
+      expect(item.boundary?.url).toBe(unit ? config.geographicalBoundaries!.url : config.boundary!.url);
+      expect(linked.filter(f => f.geometry.type === 'Point')).toHaveLength(1);
+      expect(linked.filter(f => ['MultiPolygon','Polygon'].includes(f.geometry.type))).toHaveLength(1);
+      for (const feature of linked) {
+        expect(feature.properties).toMatchObject({
+          name:item.name, origin_id:unit ? item.origin_id : item.id, color, approx:unit,
+          source_type:item.id === 'rias-baixas' ? 'official' : 'secondary',
+          source_url:item.boundary!.source.url,
+        });
+      }
+    }
+  }
 });

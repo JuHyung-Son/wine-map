@@ -422,6 +422,7 @@ func (s *Server) searchExtras(nq, fq string) []Result {
 	out = append(out, s.searchPriorat(nq, fq)...)
 	out = append(out, s.searchVineyards(nq, fq)...)
 	out = append(out, s.searchFrance(nq, fq)...)
+	out = append(out, s.searchOrigins(nq)...)
 	if s.ext.bx != nil {
 		for i := range s.ext.bx.Chateaux {
 			c := &s.ext.bx.Chateaux[i]

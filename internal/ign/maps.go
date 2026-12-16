@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/url"
 	"strconv"
+	"strings"
 )
 
 // All origins and WMS parameters are server-owned; this is not an open proxy.
@@ -15,6 +16,9 @@ type mapProvider struct {
 	bounds                   [4]float64
 }
 
+// Cover the full portrait overview so the shaded relief doesn't end mid-screen.
+var galiciaView = [4]float64{-9.7, 39.4, -5.8, 45.3}
+
 var mapProviders = map[string]mapProvider{
 	"italy-plan":          {"https://tile.openstreetmap.org", "", "", "image/png", 19, [4]float64{6.6, 35.4, 18.6, 47.2}},
 	"it-piemonte-imagery": {"https://geomap.reteunitaria.piemonte.it", "/mapproxy/service", "rp_ortofoto_2010", "image/png", 18, [4]float64{7.5, 44.2, 8.6, 45.1}},
@@ -22,11 +26,13 @@ var mapProviders = map[string]mapProvider{
 	"italy-terrain":       {"https://s3.amazonaws.com", "/elevation-tiles-prod/terrarium", "", "image/png", 15, [4]float64{6.6, 35.4, 18.6, 47.2}},
 	"ribera-terrain":      {"https://s3.amazonaws.com", "/elevation-tiles-prod/terrarium", "", "image/png", 15, [4]float64{-4.6, 41.3, -2.9, 42}},
 	"rioja-terrain":       {"https://s3.amazonaws.com", "/elevation-tiles-prod/terrarium", "", "image/png", 15, [4]float64{-3.3, 41.8, -1.5, 42.9}},
+	"galicia-terrain":     {"https://s3.amazonaws.com", "/elevation-tiles-prod/terrarium", "", "image/png", 15, galiciaView},
 	"world":               {"https://services.arcgisonline.com", "/ArcGIS/rest/services/World_Imagery/MapServer/tile", "", "image/jpeg", 19, [4]float64{-180, -90, 180, 90}},
 	"us-imagery":          {"https://basemap.nationalmap.gov", "/arcgis/rest/services/USGSImageryOnly/MapServer/tile", "", "image/jpeg", 16, [4]float64{-126, 24, -66, 50}},
 	"us-topo":             {"https://basemap.nationalmap.gov", "/arcgis/rest/services/USGSTopo/MapServer/tile", "", "image/jpeg", 16, [4]float64{-126, 24, -66, 50}},
-	"es-imagery":          {"https://www.ign.es", "/wms-inspire/pnoa-ma", "OI.OrthoimageCoverage", "image/png", 19, [4]float64{-4.6, 41.3, -1.5, 42.9}},
+	"es-imagery":          {"https://www.ign.es", "/wms-inspire/pnoa-ma", "OI.OrthoimageCoverage", "image/png", 19, [4]float64{-9.3, 41.3, -1.5, 43.4}},
 	"es-plan":             {"https://www.ign.es", "/wms-inspire/ign-base", "IGNBaseTodo", "image/png", 19, [4]float64{-4.6, 41.3, -1.5, 42.9}},
+	"galicia-plan":        {"https://www.ign.es", "/wms-inspire/ign-base", "IGNBaseTodo", "image/png", 19, galiciaView},
 	"cat-imagery":         {"https://geoserveis.icgc.cat", "/servei/catalunya/mapa-base/wms", "orto", "image/png", 18, [4]float64{0.15, 40.4, 3.4, 42.9}},
 	"cat-plan":            {"https://geoserveis.icgc.cat", "/servei/catalunya/mapa-base/wms", "topografic", "image/png", 18, [4]float64{0.15, 40.4, 3.4, 42.9}},
 	"cat-terrain":         {"https://geoserveis.icgc.cat", "/servei/catalunya/contextmaps-terreny-5m-rgb/wmts", "", "image/png", 16, [4]float64{0.15, 40.4, 3.4, 42.9}},
@@ -55,7 +61,7 @@ func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	path := fmt.Sprintf("%s/%d/%d/%d", provider.path, z, y, x)
-	if id == "italy-plan" || id == "cat-terrain" || id == "ribera-terrain" || id == "rioja-terrain" || id == "italy-terrain" {
+	if id == "italy-plan" || strings.HasSuffix(id, "-terrain") {
 		path = fmt.Sprintf("%s/%d/%d/%d.png", provider.path, z, x, y)
 	}
 	if provider.layer != "" {

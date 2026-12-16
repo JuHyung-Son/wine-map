@@ -298,6 +298,292 @@
           "accessed": "2026-10-22"
         }
       ]
+    },
+    {
+      "id": "rias-baixas",
+      "country": "ES",
+      "region_id": "galicia",
+      "name": "Rías Baixas",
+      "designation": "DO",
+      "geography": {
+        "term": "Subzona",
+        "description": "서브존은 원산지 안의 지리 구분입니다. 점선은 참고 경계이며 품질 등급이나 포도밭의 소유 경계를 뜻하지 않습니다."
+      },
+      "wine": {
+        "terms": [],
+        "description": "와인 종류와 라벨 표기 조건은 이 원산지의 생산 규정에서 확인할 수 있습니다."
+      },
+      "units_status": "complete",
+      "boundary": {
+        "url": "/data/galicia-boundary.geojson",
+        "meaning": "appellation",
+        "source": {
+          "name": "Ministerio de Agricultura, Pesca y Alimentación (MAPA) · CDZ_Vinos DO71, 2014",
+          "url": "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos",
+          "type": "official",
+          "accessed": "2026-12-16"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          -8.941667,
+          41.866326,
+          -8.103432,
+          42.919957
+        ],
+        "note": "DO 외곽은 MAPA의 2014년 자료입니다. 현재의 법정 경계나 개별 포도밭의 인증을 확인하는 용도로 쓸 수 없습니다."
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Rías Baixas · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        },
+        {
+          "name": "Ministerio de Agricultura, Pesca y Alimentación (MAPA) · CDZ_Vinos DO71, 2014",
+          "url": "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion:CDZ_Vinos",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "expert_note": {
+        "summary_ko": "대서양의 영향을 받는 습한 산지로, 백포도 품종 Albariño가 주를 이룹니다. 이곳에서 흔한 파랄(parral)은 포도송이 주위에 바람이 잘 통하도록 덩굴을 머리 위 높이로 올려 키우는 방식입니다.",
+        "summary_en": "Albariño dominates the vineyards of this humid Atlantic region. Many growers train the vines overhead on a trellis called a parral to let air circulate around the bunches.",
+        "summary_ja": "大西洋の影響を受ける湿潤な産地で、白ブドウのAlbariñoが中心です。房の周りの風通しをよくするため、頭上に枝を広げる棚仕立て（parral）がよく見られます。",
+        "sources": [
+          {
+            "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+            "url": "https://b2w.wine",
+            "type": "secondary",
+            "accessed": "2026-12-16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ribeira-sacra",
+      "country": "ES",
+      "region_id": "galicia",
+      "name": "Ribeira Sacra",
+      "designation": "DO",
+      "geography": {
+        "term": "Subzona",
+        "description": "서브존은 원산지 안의 지리 구분입니다. 점선은 참고 경계이며 품질 등급이나 포도밭의 소유 경계를 뜻하지 않습니다."
+      },
+      "wine": {
+        "terms": [],
+        "description": "와인 종류와 라벨 표기 조건은 이 원산지의 생산 규정에서 확인할 수 있습니다."
+      },
+      "units_status": "complete",
+      "boundary": {
+        "url": "/data/galicia-boundary.geojson",
+        "meaning": "appellation",
+        "source": {
+          "name": "Simone Popov and Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        "license": "Used with permission",
+        "approx": false,
+        "bbox": [
+          -7.930749,
+          42.2136,
+          -7.059853,
+          42.875284
+        ],
+        "note": "DO 외곽은 Simone Popov와 Ben Baranowski의 지도를 옮긴 것으로, 현재의 법정 경계나 개별 포도밭의 인증을 확인하는 용도로 쓸 수 없습니다."
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Ribeira Sacra · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/Pliego-condiciones-Ribeira-Sacra-enero-2025_ES.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "expert_note": {
+        "summary_ko": "Miño강과 Sil강을 따라 포도밭이 이어집니다. 점판암과 화강암이 섞여 나타나는 이 산지에서 두 저자는 적포도 품종 Mencía에 주목합니다.",
+        "summary_en": "Follow the Miño and Sil rivers to find the vineyards of Ribeira Sacra. The authors highlight Mencía, a red grape, in this landscape of slate and granite.",
+        "summary_ja": "Miño川とSil川に沿ってブドウ畑が続きます。粘板岩と花崗岩が見られるこの産地で、二人の著者は黒ブドウのMencíaに注目しています。",
+        "sources": [
+          {
+            "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+            "url": "https://b2w.wine",
+            "type": "secondary",
+            "accessed": "2026-12-16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ribeiro",
+      "country": "ES",
+      "region_id": "galicia",
+      "name": "Ribeiro",
+      "designation": "DO",
+      "geography": {
+        "term": "DO",
+        "description": "이 지도에는 DO 외곽만 표시합니다. 개별 포도밭이나 소유 경계가 아닙니다."
+      },
+      "wine": {
+        "terms": [],
+        "description": "와인 종류와 라벨 표기 조건은 이 원산지의 생산 규정에서 확인할 수 있습니다."
+      },
+      "units_status": "not_collected",
+      "boundary": {
+        "url": "/data/galicia-boundary.geojson",
+        "meaning": "appellation",
+        "source": {
+          "name": "Simone Popov and Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        "license": "Used with permission",
+        "approx": false,
+        "bbox": [
+          -8.261955,
+          42.179263,
+          -7.805945,
+          42.512503
+        ],
+        "note": "DO 외곽은 Simone Popov와 Ben Baranowski의 지도를 옮긴 것으로, 현재의 법정 경계나 개별 포도밭의 인증을 확인하는 용도로 쓸 수 없습니다."
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Ribeiro · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/Pliego_Condiciones_DOP_Ribeiro_abril_2025_ES.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "expert_note": {
+        "summary_ko": "Miño강을 따라 내륙으로 들어가면 화강암과 편암 토양의 Ribeiro가 나옵니다. 이곳에서는 레드 와인도 만들지만 주로 화이트 와인을 생산합니다.",
+        "summary_en": "Follow the Miño inland to the granite and schist soils of Ribeiro. Most of the wine made here is white, though growers also make reds.",
+        "summary_ja": "Miño川を内陸へさかのぼると、花崗岩と片岩の土壌が見られるRibeiroに着きます。赤ワインも造られますが、生産の中心は白ワインです。",
+        "sources": [
+          {
+            "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+            "url": "https://b2w.wine",
+            "type": "secondary",
+            "accessed": "2026-12-16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "valdeorras",
+      "country": "ES",
+      "region_id": "galicia",
+      "name": "Valdeorras",
+      "designation": "DO",
+      "geography": {
+        "term": "DO",
+        "description": "이 지도에는 DO 외곽만 표시합니다. 개별 포도밭이나 소유 경계가 아닙니다."
+      },
+      "wine": {
+        "terms": [],
+        "description": "와인 종류와 라벨 표기 조건은 이 원산지의 생산 규정에서 확인할 수 있습니다."
+      },
+      "units_status": "not_collected",
+      "boundary": {
+        "url": "/data/galicia-boundary.geojson",
+        "meaning": "appellation",
+        "source": {
+          "name": "Simone Popov and Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        "license": "Used with permission",
+        "approx": false,
+        "bbox": [
+          -7.19806,
+          42.219037,
+          -6.733953,
+          42.520544
+        ],
+        "note": "DO 외곽은 Simone Popov와 Ben Baranowski의 지도를 옮긴 것으로, 현재의 법정 경계나 개별 포도밭의 인증을 확인하는 용도로 쓸 수 없습니다."
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Valdeorras · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/DOP_VALDEORRAS_Pliego_Condiciones_octubre_2024_ES.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "expert_note": {
+        "summary_ko": "갈리시아 동쪽의 Valdeorras에서는 편암과 화강암 토양 외에 강물이 퇴적물을 쌓아 만든 충적토도 볼 수 있습니다. 두 저자가 꼽은 대표 품종은 백포도 Godello와 적포도 Mencía입니다.",
+        "summary_en": "In eastern Galicia, Valdeorras has soils formed from schist and granite as well as deposits left by rivers. The authors single out Godello for white wines and Mencía for reds.",
+        "summary_ja": "ガリシア東部のValdeorrasには、片岩や花崗岩に由来する土壌のほか、川が運んだ土砂が堆積した沖積土もあります。二人の著者が挙げる代表品種は、白のGodelloと赤のMencíaです。",
+        "sources": [
+          {
+            "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+            "url": "https://b2w.wine",
+            "type": "secondary",
+            "accessed": "2026-12-16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "monterrei",
+      "country": "ES",
+      "region_id": "galicia",
+      "name": "Monterrei",
+      "designation": "DO",
+      "geography": {
+        "term": "DO",
+        "description": "이 지도에는 DO 외곽만 표시합니다. 개별 포도밭이나 소유 경계가 아닙니다."
+      },
+      "wine": {
+        "terms": [],
+        "description": "와인 종류와 라벨 표기 조건은 이 원산지의 생산 규정에서 확인할 수 있습니다."
+      },
+      "units_status": "not_collected",
+      "boundary": {
+        "url": "/data/galicia-boundary.geojson",
+        "meaning": "appellation",
+        "source": {
+          "name": "Simone Popov and Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        "license": "Used with permission",
+        "approx": false,
+        "bbox": [
+          -7.61984,
+          41.807478,
+          -7.173502,
+          42.111766
+        ],
+        "note": "DO 외곽은 Simone Popov와 Ben Baranowski의 지도를 옮긴 것으로, 현재의 법정 경계나 개별 포도밭의 인증을 확인하는 용도로 쓸 수 없습니다."
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Monterrei · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/Pliego-condiciones-DOP-Monterrei-julio-2025_ES.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "expert_note": {
+        "summary_ko": "Támega강을 따라 비교적 평탄한 계곡 바닥과 양쪽 사면에 포도밭이 펼쳐집니다. 이곳에서 재배하는 백포도 품종으로는 Godello, Dona Branca, Treixadura가 있습니다.",
+        "summary_en": "Look for vineyards on the flatter ground beside the Támega and on the slopes on either side of the valley. White grapes grown here include Godello, Dona Branca and Treixadura.",
+        "summary_ja": "Támega川沿いの比較的平らな谷底と、その両側の斜面にブドウ畑が広がります。白ブドウではGodello、Dona Branca、Treixaduraなどが栽培されています。",
+        "sources": [
+          {
+            "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+            "url": "https://b2w.wine",
+            "type": "secondary",
+            "accessed": "2026-12-16"
+          }
+        ]
+      }
     }
   ],
   "units": [
@@ -13857,6 +14143,391 @@
           "name": "Consorzio / MASAF · MGA",
           "type": "official",
           "accessed": "2026-10-22"
+        }
+      ]
+    },
+    {
+      "id": "rias-baixas-val-do-salnes",
+      "origin_id": "rias-baixas",
+      "name": "Val do Salnés",
+      "kind": "Subzona",
+      "boundary": {
+        "url": "/data/galicia-subzones.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Simone Popov and Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        "license": "Used with permission",
+        "approx": true,
+        "bbox": [
+          -8.941667,
+          42.384274,
+          -8.597105,
+          42.669457
+        ]
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Rías Baixas · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "expert_note": {
+        "summary_ko": "Umia강을 따라 평탄한 땅이 이어지고 일부 포도밭은 대서양 해안에 닿아 있습니다. 이곳에서는 화강암이 풍화해 생긴 모래질 토양을 사브레(xabre)라고 부릅니다.",
+        "summary_en": "The land along the Umia is relatively flat, and some vineyards sit right on the Atlantic coast. Growers call the sandy soil formed from weathered granite xabre.",
+        "summary_ja": "Umia川沿いには平らな土地が広がり、大西洋の海岸に面した畑もあります。花崗岩が風化してできた砂質の土壌は、地元でxabreと呼ばれます。",
+        "sources": [
+          {
+            "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+            "url": "https://b2w.wine",
+            "type": "secondary",
+            "accessed": "2026-12-16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rias-baixas-condado-do-tea",
+      "origin_id": "rias-baixas",
+      "name": "Condado do Tea",
+      "kind": "Subzona",
+      "boundary": {
+        "url": "/data/galicia-subzones.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Simone Popov and Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        "license": "Used with permission",
+        "approx": true,
+        "bbox": [
+          -8.638397,
+          42.050568,
+          -8.161167,
+          42.266809
+        ]
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Rías Baixas · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "expert_note": {
+        "summary_ko": "포르투갈과 마주한 Miño강 우안에서 O Rosal보다 내륙에 자리한 따뜻한 구역입니다. 이곳에서는 Albariño와 Treixadura를 블렌딩한 와인을 만날 수 있습니다.",
+        "summary_en": "Upstream from O Rosal, this warm inland subzone sits on the right bank of the Miño across from Portugal. Look for whites that blend Albariño with Treixadura.",
+        "summary_ja": "ポルトガルと向かい合うMiño川右岸で、O Rosalよりも内陸にある温暖な地区です。AlbariñoとTreixaduraをブレンドした白ワインが見つかります。",
+        "sources": [
+          {
+            "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+            "url": "https://b2w.wine",
+            "type": "secondary",
+            "accessed": "2026-12-16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rias-baixas-o-rosal",
+      "origin_id": "rias-baixas",
+      "name": "O Rosal",
+      "kind": "Subzona",
+      "boundary": {
+        "url": "/data/galicia-subzones.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Simone Popov and Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        "license": "Used with permission",
+        "approx": true,
+        "bbox": [
+          -8.888078,
+          41.869571,
+          -8.630661,
+          42.138557
+        ]
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Rías Baixas · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "expert_note": {
+        "summary_ko": "Miño강 하구에 가까운 우안을 따라 포도밭이 이어집니다. 두 저자는 이곳이 해안의 Val do Salnés보다 따뜻하다고 설명합니다.",
+        "summary_en": "Vineyards line the right bank of the Miño near its mouth. The authors describe O Rosal as warmer than coastal Val do Salnés.",
+        "summary_ja": "Miño川の河口に近い右岸に沿ってブドウ畑が続きます。二人の著者によると、海沿いのVal do Salnésよりも温暖な地区です。",
+        "sources": [
+          {
+            "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+            "url": "https://b2w.wine",
+            "type": "secondary",
+            "accessed": "2026-12-16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rias-baixas-ribeira-do-ulla",
+      "origin_id": "rias-baixas",
+      "name": "Ribeira do Ulla",
+      "kind": "Subzona",
+      "boundary": {
+        "url": "/data/galicia-subzones.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Simone Popov and Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        "license": "Used with permission",
+        "approx": true,
+        "bbox": [
+          -8.672055,
+          42.705481,
+          -8.331375,
+          42.828566
+        ]
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Rías Baixas · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "expert_note": {
+        "summary_ko": "Rías Baixas의 가장 북쪽에 있는 서브존으로 Ulla강을 따라 이어집니다. 두 저자는 이곳에서 특히 레드 와인을 눈여겨보라고 권합니다.",
+        "summary_en": "The northernmost subzone of Rías Baixas follows the Ulla River. The authors recommend looking out for the red wines made here.",
+        "summary_ja": "Rías Baixasで最も北にあるサブゾーンで、Ulla川沿いに広がります。二人の著者が特に勧めているのは、この地区の赤ワインです。",
+        "sources": [
+          {
+            "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+            "url": "https://b2w.wine",
+            "type": "secondary",
+            "accessed": "2026-12-16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rias-baixas-soutomaior",
+      "origin_id": "rias-baixas",
+      "name": "Soutomaior",
+      "kind": "Subzona",
+      "boundary": {
+        "url": "/data/galicia-subzones.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Simone Popov and Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        "license": "Used with permission",
+        "approx": true,
+        "bbox": [
+          -8.616038,
+          42.306937,
+          -8.521285,
+          42.370341
+        ]
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Rías Baixas · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "expert_note": {
+        "summary_ko": "이 작은 서브존은 같은 이름의 지방 자치 단체인 Soutomaior 안에 있습니다. 두 저자는 이곳의 특징으로 Albariño 단일 품종 와인을 꼽습니다.",
+        "summary_en": "This small subzone lies within the municipality of Soutomaior. The authors highlight wines made solely from Albariño here.",
+        "summary_ja": "この小さなサブゾーンは、同名の自治体Soutomaiorにあります。二人の著者がこの地区の特色として挙げるのは、Albariñoだけで造るワインです。",
+        "sources": [
+          {
+            "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+            "url": "https://b2w.wine",
+            "type": "secondary",
+            "accessed": "2026-12-16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ribeira-sacra-ribeiras-do-mino",
+      "origin_id": "ribeira-sacra",
+      "name": "Ribeiras do Miño",
+      "kind": "Subzona",
+      "boundary": {
+        "url": "/data/galicia-subzones.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Simone Popov and Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        "license": "Used with permission",
+        "approx": true,
+        "bbox": [
+          -7.734612,
+          42.408214,
+          -7.508904,
+          42.803559
+        ]
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Ribeira Sacra · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/Pliego-condiciones-Ribeira-Sacra-enero-2025_ES.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "ribeira-sacra-amandi",
+      "origin_id": "ribeira-sacra",
+      "name": "Amandi",
+      "kind": "Subzona",
+      "boundary": {
+        "url": "/data/galicia-subzones.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Simone Popov and Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        "license": "Used with permission",
+        "approx": true,
+        "bbox": [
+          -7.634543,
+          42.383352,
+          -7.411921,
+          42.476179
+        ]
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Ribeira Sacra · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/Pliego-condiciones-Ribeira-Sacra-enero-2025_ES.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "ribeira-sacra-ribeiras-do-sil",
+      "origin_id": "ribeira-sacra",
+      "name": "Ribeiras do Sil",
+      "kind": "Subzona",
+      "boundary": {
+        "url": "/data/galicia-subzones.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Simone Popov and Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        "license": "Used with permission",
+        "approx": true,
+        "bbox": [
+          -7.793579,
+          42.348246,
+          -7.377257,
+          42.454267
+        ]
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Ribeira Sacra · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/Pliego-condiciones-Ribeira-Sacra-enero-2025_ES.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "ribeira-sacra-chantada",
+      "origin_id": "ribeira-sacra",
+      "name": "Chantada",
+      "kind": "Subzona",
+      "boundary": {
+        "url": "/data/galicia-subzones.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Simone Popov and Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        "license": "Used with permission",
+        "approx": true,
+        "bbox": [
+          -7.824592,
+          42.409186,
+          -7.59868,
+          42.856287
+        ]
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Ribeira Sacra · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/Pliego-condiciones-Ribeira-Sacra-enero-2025_ES.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "ribeira-sacra-quiroga-bibei",
+      "origin_id": "ribeira-sacra",
+      "name": "Quiroga-Bibei",
+      "kind": "Subzona",
+      "boundary": {
+        "url": "/data/galicia-subzones.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Simone Popov and Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        "license": "Used with permission",
+        "approx": true,
+        "bbox": [
+          -7.412691,
+          42.227683,
+          -7.130796,
+          42.542124
+        ]
+      },
+      "sources": [
+        {
+          "name": "AGACAL · DOP Ribeira Sacra · Pliego de condiciones",
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/Pliego-condiciones-Ribeira-Sacra-enero-2025_ES.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
         }
       ]
     }

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import north from "../internal/aoc/france_catalog_north.json";
 import south from "../internal/aoc/france_catalog_south.json";
-import origins from "../content/origins.json";
+import { ORIGIN_CATALOG as origins } from "./src/origins";
 import { PRIORAT_VILLAGES } from "./src/priorat";
 import { guideCatalogs } from "./src/pages/RegionGuide";
 import { GUIDE_LANGUAGES, type RegionGuide } from "./src/pages/regionGuides";
@@ -23,7 +23,7 @@ export const QUALITY = {
 };
 
 const frenchRegions = [...north, ...south] as { id: string; entries: { inao_ids: string[] }[] }[];
-const mappedOrigin = (id: string) => origins.units.filter(u => u.origin_id === id && (u as { boundary?: unknown }).boundary).length;
+const mappedOrigin = (id: string) => origins.units.filter(u => u.origin_id === id && u.boundary).length;
 
 /**
  * Named areas that have geometry on the map, counted from data in this repository, or null when the region's
@@ -34,6 +34,8 @@ export function mappedAreas(region: string): number | null {
   if (french) return french.entries.filter(e => e.inao_ids.length > 0).length;
   if (["barolo", "barbaresco", "chianti-classico", "etna"].includes(region)) return mappedOrigin(region);
   if (region === "priorat") return PRIORAT_VILLAGES.length;
+  const appellations = origins.origins.filter(o => o.region_id === region && o.boundary);
+  if (appellations.length) return appellations.reduce((total, o) => total + 1 + mappedOrigin(o.id), 0);
   if (region === "ribera" || region === "rioja") {
     const file = readFileSync(new URL(`./public/data/${region}-municipalities.geojson`, import.meta.url), "utf8");
     return new Set((JSON.parse(file) as { features: { properties: { name: string } }[] }).features.map(f => f.properties.name)).size;

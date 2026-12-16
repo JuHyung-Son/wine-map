@@ -2143,6 +2143,31 @@
         }
       ],
       "limitations": "The outer line is the Ministry of Agriculture's DOCa Rioja map (2014, 1:25,000). It follows municipal limits and takes in all of Miranda de Ebro, while the specification includes only its El Ternero enclave. The three zones are derived: WineGIS joined the IGN outlines of the municipalities the specification lists for each zone and clipped them to that outline. Miranda de Ebro and the part of Santa Engracia del Jubera outside its Zona Norte are left out of the zone colours, because no official outline exists for the included parts. Municipal lines are administrative and do not show vineyards, registered plots or ownership. Viñedos Singulares, the Lodosa vineyards registered before 1991 and producer locations are not mapped yet."
+    },
+    "galicia": {
+      "title": "Galicia Wine Map: Five DOs and Their River Valleys",
+      "h1": "Galicia wine map: five DOs from the Atlantic to the Sil valley",
+      "description": "Explore Galicia’s five wine DOs in 3D. Compare coastal and inland Albariño country in Rías Baixas and trace the Miño and Sil through Ribeira Sacra.",
+      "intro": "How close to the Atlantic did the grapes for your Rías Baixas Albariño grow? That one designation of origin (DO) covers vineyards within sight of the sea and others well inland along the Miño, on the Portuguese border. Start on the west coast of Galicia in northwestern Spain and compare the places that share that name.",
+      "sections": [
+        {
+          "title": "Two corners of Albariño country",
+          "text": "Find Val do Salnés on the Atlantic coast. The land around the Umia is relatively flat, with sandy soils weathered from granite. Now look southeast for Condado do Tea. This stretch of the Miño’s right bank is warmer and farther inland. Some growers here blend Albariño with Treixadura. Select either subzone to read the notes by Simone Popov and Ben Baranowski."
+        },
+        {
+          "title": "Why Rías Baixas appears in separate patches",
+          "text": "The DO covers several stretches of coastline and river valley. Follow the Miño downstream from Condado do Tea to O Rosal, near the estuary. To the north, look for the small area of Soutomaior and then Ribeira do Ulla, the northernmost of the five subzones. The colours distinguish places, not levels of quality."
+        },
+        {
+          "title": "Upstream through Ribeiro to Ribeira Sacra",
+          "text": "Follow the Miño inland past Ribeiro to the point where the Sil joins it. In Ribeira Sacra, growers have built terraces on the steep valley sides. Tilt the map in 3D and compare Chantada and Ribeiras do Miño along the Miño with Amandi and Ribeiras do Sil on opposite banks of the Sil. Farther east lies Quiroga-Bibei."
+        },
+        {
+          "title": "Valdeorras and Monterrei",
+          "text": "Keep going east along the Sil to find Valdeorras, a name to look for if you enjoy white wines made from Godello. For a different view of inland Galicia, move south to Monterrei. The Támega valley floor is easy to distinguish from the hills on either side."
+        }
+      ],
+      "limitations": "Simone Popov and Ben Baranowski’s Galicia V.2 supplies four DO outlines and all ten approximate subzone boundaries. The Rías Baixas outline comes from the 2014 MAPA map. The subzones shown here cover only part of each of the two DOs. These reference maps cannot establish current legal boundaries, vineyard eligibility or ownership."
     }
   }
 }

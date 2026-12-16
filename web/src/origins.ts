@@ -16,12 +16,19 @@ export interface OriginBoundary {
   license: string;
   approx: boolean;
 }
+export interface ExpertNote {
+  summary_ko: string;
+  summary_en: string;
+  summary_ja: string;
+  sources: OriginSource[];
+}
 export interface OriginDefinition {
+  expert_note?: ExpertNote;
   id: string;
   country: string;
   region_id: string;
   name: string;
-  designation: 'DOCG' | 'DOC' | 'IGT';
+  designation: 'DOCG' | 'DOC' | 'IGT' | 'DO';
   geography: {term: string; description: string};
   wine: {terms: string[]; description: string};
   units_status: 'not_collected' | 'partial' | 'complete';
@@ -29,12 +36,13 @@ export interface OriginDefinition {
   sources: OriginSource[];
 }
 export interface GeographicalUnit {
+  expert_note?: ExpertNote;
   context_boundary?: OriginBoundary;
   legal_definition?: {text:string;source:OriginSource};
   id: string;
   origin_id: string;
   name: string;
-  kind: 'MGA' | 'UGA' | 'Contrada' | 'Sottozona';
+  kind: 'MGA' | 'UGA' | 'Contrada' | 'Sottozona' | 'Subzona';
   municipality?: string;
   boundary: OriginBoundary | null;
   sources: OriginSource[];
