@@ -621,7 +621,7 @@ export function WinePanel({
 
 /** Bottom card stepping through the grand cru tour. */
 export function TourCard({ stops, index, onStep, onOpen, onClose }: { stops: TourStop[]; index: number; onStep: (i: number) => void; onOpen: (id: string) => void; onClose: () => void }) {
-  useLocale();
+  const locale = useLocale();
   const [auto, setAuto] = useState(false);
   useEffect(() => {
     if (!auto) return;
@@ -631,28 +631,30 @@ export function TourCard({ stops, index, onStep, onOpen, onClose }: { stops: Tou
   }, [auto, index, stops.length, onStep]);
   const s = stops[index];
   if (!s) return null;
+  const regional = "look_at" in s;
   return (
-    <section className="story-card tour-card" aria-label={translate("그랑 크뤼 투어")}>
+    <section className="story-card tour-card" aria-label={translate(regional ? "전문가 투어" : "그랑 크뤼 투어")}>
       <div className="story-hd">
-        <span>{translate("그랑 크뤼 투어 · 코트 드 뉘 북→남")}</span>
+        <span>{translate(regional ? "전문가 투어" : "그랑 크뤼 투어 · 코트 드 뉘 북→남")}</span>
         <Close onClose={onClose} />
       </div>
       <h4>
-        {text(index + 1)} / {text(stops.length)} · {text(s.name)}
+        {text(index + 1)} / {text(stops.length)} · {regional ? s.title[locale] : text(s.name)}
       </h4>
-      <p className="story">{text(s.text_ko)}</p>
-      <SourceLinks sources={s.sources} />
+      <p className="story">{regional ? s.text[locale] : text(s.text_ko)}</p>
+      {regional && <p className="sources"><a href={s.sources[0].url} target="_blank" rel="noreferrer">{s.credit}</a></p>}
+      <SourceLinks sources={regional ? s.sources.slice(1) : s.sources} />
       <div className="story-nav">
         <button onClick={() => onStep(index - 1)} disabled={index === 0}>{translate(" ← 이전 ")}</button>
         <button onClick={() => onStep(index + 1)} disabled={index + 1 >= stops.length}>{translate(" 다음 → ")}</button>
-        <button onClick={() => onOpen(s.climat_id)}>{translate("자세히")}</button>
+        {!regional && <button onClick={() => onOpen(s.climat_id)}>{translate("자세히")}</button>}
         <button onClick={() => setAuto(!auto)} aria-pressed={auto}>
           {text(auto ? "⏸ 멈춤" : "▶ 자동")}
         </button>
       </div>
       <div className="tour-dots" aria-hidden>
         {text(stops.map((x, i) => (
-          <i key={x.climat_id} className={i <= index ? "on" : ""} />
+          <i key={"look_at" in x ? i : x.climat_id} className={i <= index ? "on" : ""} />
         )))}
       </div>
     </section>

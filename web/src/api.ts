@@ -165,7 +165,25 @@ export interface Story {
   sources: Source[];
 }
 
-export interface TourStop extends Story {
+export interface LookAt {
+  longitude: number;
+  latitude: number;
+  range: number;
+  tilt: number;
+  heading: number;
+}
+
+interface RegionalStop {
+  title: Record<"ko" | "en" | "ja", string>;
+  text: Record<"ko" | "en" | "ja", string>;
+  look_at: LookAt;
+  credit: string;
+  sources: Source[];
+}
+
+export type TourStop = RegionalStop | ClimatStop;
+
+interface ClimatStop extends Story {
   name: string;
   center: [number, number];
   bbox: [number, number, number, number];
@@ -394,7 +412,7 @@ export const api = {
   /** the wines of a place, by reference "kind:id" */
   wines: (place: string, signal?: AbortSignal) => getJSON<PlaceWines>(`/api/wines?place=${encodeURIComponent(place)}`, signal),
   village: (id: string, signal?: AbortSignal) => getJSON<VillageCard>(`/api/village/${encodeURIComponent(id)}`, signal),
-  tour: () => getJSON<TourStop[]>("/api/tour"),
+  tour: (region?: string) => getJSON<TourStop[]>(region ? `/api/tour?region=${encodeURIComponent(region)}` : "/api/tour"),
   history: () => getJSON<HistoryEvent[]>("/api/history"),
   /** contact form; rejects with the server's Korean message */
   contact: async (body: { kind: string; message: string; reply: string; page: string; website: string; region?: string }) => {

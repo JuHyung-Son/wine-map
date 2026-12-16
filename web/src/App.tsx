@@ -56,6 +56,7 @@ import { ProfilePanel } from "./components/ProfilePanel";
 import { SearchBox, type ExtraPick } from "./components/SearchBox";
 import { Sidebar } from "./components/Sidebar";
 import { StatsPanel } from "./components/StatsPanel";
+import { moveTourCamera } from "./map/tourCamera";
 import type { FeatureKind, FocusRequest } from "./map/MapView";
 import { webgl2Available } from "./map/webgl";
 const MapView = lazy(() => import("./map/MapView").then((m) => ({ default: m.MapView })));
@@ -218,8 +219,9 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [chClasses, setChClasses] = useState<string[]>([]);
   const [extraName, setExtraName] = useState<string | null>(null);
   const [producers, setProducers] = useState<ProducerBrief[]>([]);
-  // bottom story cards: grand cru tour or history timeline
+  // Bottom cards share navigation, but a regional tour has its own stops.
   const [story, setStory] = useState<"tour" | "history" | null>(null);
+  const tourRegion = cfg.chips.includes("expertTour") ? region : undefined;
   const [tour, setTour] = useState<TourStop[]>([]);
   const [tourIdx, setTourIdx] = useState(0);
   const [history, setHistory] = useState<HistoryEvent[]>([]);
@@ -318,9 +320,16 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     api.france().then(setFrance).catch(() => {
       if (shared?.item.kind === "fr") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.");
     });
-    api.tour().then(setTour).catch(() => {});
     api.history().then(setHistory).catch(() => {});
   }, []);
+  useEffect(() => {
+    let active = true;
+    setStory(null);
+    setTourIdx(0);
+    setTour([]);
+    api.tour(tourRegion).then(stops => { if (active) setTour(stops); }).catch(() => {});
+    return () => { active = false; };
+  }, [tourRegion]);
   useEffect(() => {
     if (layers.soil && !geology) api.geology().then(setGeology).catch(() => {});
   }, [layers.soil, geology]);
@@ -481,8 +490,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   };
   const highlightControl=currentHighlight ? {remove:()=>removeHighlight(currentHighlight.key)} : null;
   const featPanel = !selected && !!feat;
-  // Burgundy-only content: chips follow the region config, panel shortcuts follow the data.
-  const chipStoryKinds: StoryKind[] = [...(cfg.chips.includes("tour") && tour.length > 0 ? ["tour" as const] : []), ...(cfg.chips.includes("history") && history.length > 0 ? ["history" as const] : [])];
+  const chipStoryKinds: StoryKind[] = [...((tourRegion || cfg.chips.includes("tour")) && tour.length > 0 ? ["tour" as const] : []), ...(cfg.chips.includes("history") && history.length > 0 ? ["history" as const] : [])];
   const panelStoryKinds: StoryKind[] = [...(tour.length > 0 ? ["tour" as const] : []), ...(history.length > 0 ? ["history" as const] : [])];
   const panelStoryEntry = <StoryEntry variant="panel" kinds={panelStoryKinds} onOpen={(k) => openStory(k, "detail_panel")} />;
   const selectedRhone = feat?.kind === "rh" ? rhPlaces.find(e => e.id === feat.id) : undefined;
@@ -816,7 +824,10 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       const s = tour[i];
       if (!s) return;
       setTourIdx(i);
-      highlight([s.climat_id]);
+      if ("look_at" in s) {
+        setPickHL(EMPTY_PICK);
+        if (mapHandle.current) moveTourCamera(mapHandle.current, s.look_at);
+      } else highlight([s.climat_id]);
     },
     [tour, highlight],
   );
@@ -1051,7 +1062,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     </Suspense>
   );
   const storyChips = (
-    <StoryEntry variant="chips" kinds={chipStoryKinds} active={story}
+    <StoryEntry variant="chips" expert={!!tourRegion} kinds={chipStoryKinds} active={story}
       onOpen={kind => { closeDrawer(); openStory(kind); }}
       onClose={() => { closeDrawer(); closeStory(); }} />
   );
@@ -1200,7 +1211,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
                 </select>,
               ];
               // tour and history live in the `lead` slot above, outside the scrolling strip
-              if (c === "tour" || c === "history") return [];
+              if (c === "expertTour" || c === "tour" || c === "history") return [];
               return CHATEAU_CLASSES.map(([k, label]) => (
                 <button
                   key={k}

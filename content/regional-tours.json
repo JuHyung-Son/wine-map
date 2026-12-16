@@ -1,0 +1,559 @@
+{
+  "galicia": [
+    {
+      "title": {
+        "ko": "갈리시아의 순례길",
+        "en": "Pilgrims in Galicia",
+        "ja": "ガリシアの巡礼路"
+      },
+      "text": {
+        "ko": "갈리시아는 Santiago de Compostela로 향하는 순례길의 종착지입니다. 이번 여정은 대서양 연안에서 시작해 내륙의 와인 산지로 이어집니다.",
+        "en": "Pilgrims travel to Galicia to reach Santiago de Compostela. Our route through wine country starts on the Atlantic coast and heads inland.",
+        "ja": "ガリシアはSantiago de Compostelaを目指す巡礼の旅の終着地です。ここでは大西洋岸から内陸のワイン産地へと進みます。"
+      },
+      "look_at": {
+        "longitude": -7.99294593,
+        "latitude": 42.47144362,
+        "range": 483473.88804751,
+        "tilt": 0,
+        "heading": 0
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Rías Baixas DO",
+        "en": "Rías Baixas DO",
+        "ja": "Rías Baixas DO"
+      },
+      "text": {
+        "ko": "해안선을 따라 파란색으로 떨어져 있는 구역들이 모두 Rías Baixas입니다. 바다의 영향을 받는 온화한 기후가 공통점입니다.",
+        "en": "The separate blue areas along the coast all belong to Rías Baixas. They share a mild Atlantic climate.",
+        "ja": "海岸に沿って点在する青い区域がRías Baixasです。大西洋の影響を受けた温暖な気候が共通しています。"
+      },
+      "look_at": {
+        "longitude": -9.251938865394552,
+        "latitude": 42.23617766526513,
+        "range": 205208.9021075517,
+        "tilt": 0.0,
+        "heading": 333.1121485785316
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Rías Baixas의 서브존",
+        "en": "Subzones of Rías Baixas",
+        "ja": "Rías Baixasのサブゾーン"
+      },
+      "text": {
+        "ko": "북쪽의 Ulla 강에서 남쪽의 Miño 강까지 서브존이 이어집니다. 먼저 그 사이에 있는 Umia 강을 찾아갑니다.",
+        "en": "The subzones stretch from the Ulla in the north to the Miño in the south. We start on the Umia between them.",
+        "ja": "北のUlla川から南のMiño川にかけてサブゾーンが点在します。まずはその間にあるUmia川へ向かいます。"
+      },
+      "look_at": {
+        "longitude": -9.251938865394552,
+        "latitude": 42.23617766526513,
+        "range": 205208.9021075517,
+        "tilt": 0.0,
+        "heading": 333.1121485785316
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Val do Salnés",
+        "en": "Val do Salnés",
+        "ja": "Val do Salnés"
+      },
+      "text": {
+        "ko": "Umia 강을 따라 평탄한 땅이 펼쳐집니다. 이곳의 화강암이 풍화해 생긴 모래질 흙을 xabre라고 부릅니다.",
+        "en": "The Umia flows through low, flat country here. Locals call the sandy soil formed from weathered granite xabre.",
+        "ja": "Umia川に沿って平地が広がります。花崗岩が風化してできた砂質の土を、地元ではxabreと呼びます。"
+      },
+      "look_at": {
+        "longitude": -8.767450843982937,
+        "latitude": 42.55306454360971,
+        "range": 72541.80080512539,
+        "tilt": 0.0,
+        "heading": 0.0
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Condado do Tea",
+        "en": "Condado do Tea",
+        "ja": "Condado do Tea"
+      },
+      "text": {
+        "ko": "포르투갈과 국경을 이루는 Miño 강의 우안입니다. 내륙에 자리한 이곳에서는 Albariño와 Treixadura를 섞기도 합니다.",
+        "en": "Look inland along the right bank of the Miño, across from Portugal. Here growers sometimes blend Albariño with Treixadura.",
+        "ja": "ポルトガルとの国境を流れるMiño川の右岸です。内陸に位置するここではAlbariñoにTreixaduraを合わせることもあります。"
+      },
+      "look_at": {
+        "longitude": -8.417653675910875,
+        "latitude": 42.12456647672533,
+        "range": 82718.46537854522,
+        "tilt": 0.0,
+        "heading": 0.0
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "O Rosal",
+        "en": "O Rosal",
+        "ja": "O Rosal"
+      },
+      "text": {
+        "ko": "Miño 강을 따라 서쪽으로 내려오면 O Rosal입니다. Condado do Tea와 같은 우안이지만 강어귀에 더 가깝습니다.",
+        "en": "Follow the Miño west to O Rosal. It shares the right bank with Condado do Tea but sits closer to the river mouth.",
+        "ja": "Miño川を西に下るとO Rosalです。Condado do Teaと同じ右岸でも、こちらは河口に近くなります。"
+      },
+      "look_at": {
+        "longitude": -8.76651439218531,
+        "latitude": 42.00644252834644,
+        "range": 49257.3011653265,
+        "tilt": 0.0,
+        "heading": 0.0
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Ribeira do Ulla",
+        "en": "Ribeira do Ulla",
+        "ja": "Ribeira do Ulla"
+      },
+      "text": {
+        "ko": "Ulla 강을 따라 자리한 Rías Baixas 최북단 서브존입니다. 이곳에서는 레드 와인도 만듭니다.",
+        "en": "The Ulla marks the northern reach of Rías Baixas. This subzone also makes red wine.",
+        "ja": "Ulla川沿いに広がるRías Baixas最北のサブゾーンです。ここでは赤ワインも造られています。"
+      },
+      "look_at": {
+        "longitude": -8.526477736735341,
+        "latitude": 42.7963585431386,
+        "range": 53096.75468031318,
+        "tilt": 0.0,
+        "heading": 0.0
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Soutomaior",
+        "en": "Soutomaior",
+        "ja": "Soutomaior"
+      },
+      "text": {
+        "ko": "Rías Baixas의 작은 서브존으로, 생산 구역은 Soutomaior 지방 자치 단체 안에 있습니다.",
+        "en": "This compact subzone lies entirely within the municipality of Soutomaior.",
+        "ja": "小さなサブゾーンで、生産区域はSoutomaiorの自治体内に収まります。"
+      },
+      "look_at": {
+        "longitude": -8.563457483220688,
+        "latitude": 42.34323909604268,
+        "range": 17170.04125740146,
+        "tilt": 0.0,
+        "heading": 0.0
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Rías Baixas의 품종",
+        "en": "Grapes of Rías Baixas",
+        "ja": "Rías Baixasの品種"
+      },
+      "text": {
+        "ko": "대표적인 백포도는 Albariño입니다. Loureira와 Treixadura도 이곳에서 재배합니다.",
+        "en": "Albariño is the best-known white grape here. Growers also plant Loureira and Treixadura.",
+        "ja": "代表的な白ブドウはAlbariñoです。LoureiraやTreixaduraも栽培されています。"
+      },
+      "look_at": {
+        "longitude": -9.251938865394552,
+        "latitude": 42.23617766526513,
+        "range": 205208.9021075517,
+        "tilt": 0.0,
+        "heading": 333.1121485785316
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Rías Baixas 라벨 읽기",
+        "en": "Reading a Rías Baixas label",
+        "ja": "Rías Baixasのラベル"
+      },
+      "text": {
+        "ko": "Rías Baixas 뒤에 오는 이름을 살펴보세요. Albariño는 포도 품종이고 Condado do Tea는 포도를 기른 곳입니다.",
+        "en": "Read the name after Rías Baixas. Albariño names a grape, while Condado do Tea tells you where the grapes grew.",
+        "ja": "Rías Baixasの後の名前に注目してください。Albariñoはブドウの品種、Condado do Teaはブドウの産地です。"
+      },
+      "look_at": {
+        "longitude": -9.251938865394552,
+        "latitude": 42.23617766526513,
+        "range": 205208.9021075517,
+        "tilt": 0.0,
+        "heading": 333.1121485785316
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        {
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Monterrei DO",
+        "en": "Monterrei DO",
+        "ja": "Monterrei DO"
+      },
+      "text": {
+        "ko": "내륙의 Monterrei에서는 Tâmega 강을 따라 평지가 이어집니다. 계곡 양쪽의 경사지와 비교해 보세요.",
+        "en": "Inland at Monterrei, flat land follows the Tâmega. Compare the valley floor with the slopes on either side.",
+        "ja": "内陸のMonterreiではTâmega川沿いに平地が続きます。谷底と両側の斜面を見比べてみましょう。"
+      },
+      "look_at": {
+        "longitude": -7.412584722740303,
+        "latitude": 41.97142376655297,
+        "range": 51032.04334776669,
+        "tilt": 45.01009836073239,
+        "heading": -0.01063307470335469
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Monterrei의 품종",
+        "en": "Grapes of Monterrei",
+        "ja": "Monterreiの品種"
+      },
+      "text": {
+        "ko": "Monterrei에서 기르는 백포도로는 Godello와 Treixadura가 있습니다. 적포도 중에는 Mencía와 Merenzao가 있습니다.",
+        "en": "Growers in Monterrei plant Godello and Treixadura for whites, and Mencía and Merenzao for reds.",
+        "ja": "Monterreiでは白ブドウのGodelloやTreixadura、黒ブドウのMencíaやMerenzaoが栽培されています。"
+      },
+      "look_at": {
+        "longitude": -7.412584722740303,
+        "latitude": 41.97142376655297,
+        "range": 51032.04334776669,
+        "tilt": 45.01009836073239,
+        "heading": -0.01063307470335469
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Valdeorras DO",
+        "en": "Valdeorras DO",
+        "ja": "Valdeorras DO"
+      },
+      "text": {
+        "ko": "Monterrei에서 북동쪽으로 이동하면 Valdeorras가 나옵니다. 점판암과 화강암 외에 강이 실어 나른 퇴적물로 된 토양도 있습니다.",
+        "en": "Northeast of Monterrei lies Valdeorras. Alongside slate and granite, the region has soils formed from river deposits.",
+        "ja": "Monterreiの北東にあるのがValdeorrasです。粘板岩や花崗岩のほかに、川が運んだ堆積物からできた土壌もあります。"
+      },
+      "look_at": {
+        "longitude": -7.072471990274262,
+        "latitude": 42.41987109383687,
+        "range": 54943.91284519072,
+        "tilt": 45.03649782172576,
+        "heading": -0.07161385753191833
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Valdeorras의 품종",
+        "en": "Grapes of Valdeorras",
+        "ja": "Valdeorrasの品種"
+      },
+      "text": {
+        "ko": "Monterrei에서 본 품종이 여기서도 눈에 띕니다. 화이트는 Godello, 레드는 Mencía에 주목해 보세요.",
+        "en": "Look for familiar grapes from Monterrei here in Valdeorras. Godello stands out in the whites and Mencía in the reds.",
+        "ja": "Monterreiで見た品種がここにも登場します。白はGodello、赤はMencíaに注目してみましょう。"
+      },
+      "look_at": {
+        "longitude": -7.072471990274262,
+        "latitude": 42.41987109383687,
+        "range": 54943.91284519072,
+        "tilt": 45.03649782172576,
+        "heading": -0.07161385753191833
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Valdeorras 라벨 읽기",
+        "en": "Reading a Valdeorras label",
+        "ja": "Valdeorrasのラベル"
+      },
+      "text": {
+        "ko": "Valdeorras Godello에서 Godello는 품종 이름입니다. 반면 Variedades nobles는 여러 주요 품종을 아우르는 표기입니다.",
+        "en": "Godello in Valdeorras Godello names a single grape. Variedades nobles refers to a group of preferred varieties.",
+        "ja": "Valdeorras GodelloのGodelloは品種名です。一方、Variedades noblesは複数の主要品種をまとめて指す表示です。"
+      },
+      "look_at": {
+        "longitude": -7.072471990274262,
+        "latitude": 42.41987109383687,
+        "range": 54943.91284519072,
+        "tilt": 45.03649782172576,
+        "heading": -0.07161385753191833
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        {
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/DOP_VALDEORRAS_Pliego_Condiciones_octubre_2024_ES.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Ribeira Sacra DO",
+        "en": "Ribeira Sacra DO",
+        "ja": "Ribeira Sacra DO"
+      },
+      "text": {
+        "ko": "서쪽으로 이동하면 Miño 강과 Sil 강을 따라 Ribeira Sacra의 서브존들이 펼쳐집니다. 강줄기를 따라 각 구역의 위치를 비교해 보세요.",
+        "en": "To the west, the subzones of Ribeira Sacra follow the Miño and the Sil. Trace the rivers to see how the subzones fit together.",
+        "ja": "西へ進むと、Miño川とSil川沿いにRibeira Sacraのサブゾーンが広がります。川の流れに沿って各区域の位置を見比べてください。"
+      },
+      "look_at": {
+        "longitude": -7.535279122406809,
+        "latitude": 42.50689394947342,
+        "range": 111683.9005962014,
+        "tilt": 45.02678520688643,
+        "heading": -0.02702191264392511
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Ribeira Sacra의 품종",
+        "en": "Grapes of Ribeira Sacra",
+        "ja": "Ribeira Sacraの品種"
+      },
+      "text": {
+        "ko": "이곳은 Mencía로 만든 레드 와인으로 유명합니다. 다른 적포도로는 Brancellao와 Merenzao가 있습니다.",
+        "en": "Ribeira Sacra is known for reds made from Mencía. Growers also plant Brancellao and Merenzao.",
+        "ja": "Mencíaを使った赤ワインで知られる産地です。ほかにBrancellaoやMerenzaoといった黒ブドウも栽培されます。"
+      },
+      "look_at": {
+        "longitude": -7.535279122406809,
+        "latitude": 42.50689394947342,
+        "range": 111683.9005962014,
+        "tilt": 45.02678520688643,
+        "heading": -0.02702191264392511
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Ribeira Sacra 라벨 읽기",
+        "en": "Reading a Ribeira Sacra label",
+        "ja": "Ribeira Sacraのラベル"
+      },
+      "text": {
+        "ko": "Súmmum은 주요 품종의 사용 비율에 관한 표기입니다. Barrica는 나무통 숙성을 가리킵니다.",
+        "en": "Súmmum tells you about the share of preferred grape varieties. Barrica points to ageing in wooden barrels.",
+        "ja": "Súmmumは主要品種の使用比率に関する表示です。Barricaは木樽での熟成を表します。"
+      },
+      "look_at": {
+        "longitude": -7.535279122406809,
+        "latitude": 42.50689394947342,
+        "range": 111683.9005962014,
+        "tilt": 45.02678520688643,
+        "heading": -0.02702191264392511
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        },
+        {
+          "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/Pliego-condiciones-Ribeira-Sacra-enero-2025_ES.pdf",
+          "type": "official",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Ribeiro DO",
+        "en": "Ribeiro DO",
+        "ja": "Ribeiro DO"
+      },
+      "text": {
+        "ko": "Miño 강을 따라 더 서쪽으로 가면 Ribeiro입니다. 화강암과 편암이 있는 이곳은 대서양의 영향도 받습니다.",
+        "en": "Farther west along the Miño lies Ribeiro. This region of granite and schist still feels the influence of the Atlantic.",
+        "ja": "Miño川に沿ってさらに西へ進むとRibeiroです。花崗岩や片岩が見られ、大西洋の影響も受ける産地です。"
+      },
+      "look_at": {
+        "longitude": -8.073248598287206,
+        "latitude": 42.33025425212578,
+        "range": 56440.00281770049,
+        "tilt": 45.01460455715083,
+        "heading": -0.02640470631091948
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ko": "Ribeiro의 화이트와 레드",
+        "en": "Whites and reds of Ribeiro",
+        "ja": "Ribeiroの白と赤"
+      },
+      "text": {
+        "ko": "레드 와인이 중심인 Ribeira Sacra와 달리 Ribeiro에서는 화이트 와인을 주로 만듭니다. 같은 Miño 강을 따라 서로 다른 와인을 만날 수 있습니다.",
+        "en": "Unlike red-focused Ribeira Sacra, Ribeiro makes mostly white wine. Both regions share the Miño.",
+        "ja": "赤ワインが中心のRibeira Sacraとは対照的に、Ribeiroでは白ワインが主流です。どちらも同じMiño川沿いにあります。"
+      },
+      "look_at": {
+        "longitude": -8.073248598287206,
+        "latitude": 42.33025425212578,
+        "range": 56440.00281770049,
+        "tilt": 45.01460455715083,
+        "heading": -0.02640470631091948
+      },
+      "credit": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+      "sources": [
+        {
+          "url": "https://b2w.wine",
+          "type": "secondary",
+          "accessed": "2026-12-16"
+        }
+      ]
+    }
+  ]
+}

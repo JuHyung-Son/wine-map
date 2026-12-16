@@ -45,7 +45,7 @@ export type RegionId = "barolo" | "barbaresco" | "chianti-classico" | "etna" | "
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro" | "crus";
 
 /** Top navigation: AOC selector, story cards, château class filters. */
-export type RegionChip = "origin" | "tour" | "history" | "chateauClasses" | "appellations";
+export type RegionChip = "origin" | "tour" | "expertTour" | "history" | "chateauClasses" | "appellations";
 
 export interface LegendRow {
   overview?: boolean;
@@ -272,7 +272,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
       attribution:'<a href="https://b2w.wine">Expert notes & subzone outlines: Simone Popov & Ben Baranowski (b2w.wine)</a>',
       legend:{name:"서브존",title:"서브존",items:[["#ffdc96","≈ 서브존 · 참고 경계"]],note:"점선은 서브존의 참고 경계입니다. 법정 경계나 포도밭의 소유 범위가 아닙니다. Expert notes & subzone outlines: Simone Popov & Ben Baranowski (b2w.wine)"},
     },
-    overlays:[],chips:["origin"],appellationKind:"none",features:[],
+    overlays:[],chips:["origin","expertTour"],appellationKind:"none",features:[],
     elevation:{tiles:"/ign/maps/galicia-terrain/{z}/{x}/{y}",bounds:[-9.7,39.4,-5.8,45.3],encoding:"terrarium",maxzoom:15,tileSize:256,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
