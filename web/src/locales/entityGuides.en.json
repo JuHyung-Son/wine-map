@@ -3782,5 +3782,187 @@
       }
     ],
     "limitations": "The mapped boundary is the INAO vineyard-parcel delimitation, published under Licence Ouverte. Any hectare figure is the area of that reference polygon in the WineGIS index built on 2026-11-20, not a planted area and not a legal survey. Commune boundaries, cadastral lieux-dits and producer parcels are different datasets. This page is not a complete inventory of producers or ownership."
+  },
+  "rias-baixas": {
+    "title": "Rías Baixas wine map: five subzones of Galicia",
+    "description": "Compare Val do Salnés, O Rosal, Condado do Tea, Soutomaior and Ribeira do Ulla, and see what a Rías Baixas Albariño label tells you about place.",
+    "intro": "How far inland can Rías Baixas reach? Look beyond the Atlantic shore to the river valleys. The appellation takes in parts of both Pontevedra and A Coruña. Its five subzones tie the same name to quite different stretches of western Galicia.",
+    "sections": [
+      {
+        "title": "Follow the rivers",
+        "text": "Start in the north with Ribeira do Ulla and turn southwest to the Umia valley in Val do Salnés. South of there, look for the small patch of Soutomaior. The last two areas share a river: O Rosal lies near the mouth of the Miño and Condado do Tea lies upstream.",
+        "links": [
+          {
+            "name": "Val do Salnés",
+            "kind": "guide",
+            "id": "rias-baixas-val-do-salnes"
+          },
+          {
+            "name": "Condado do Tea",
+            "kind": "guide",
+            "id": "rias-baixas-condado-do-tea"
+          },
+          {
+            "name": "O Rosal",
+            "kind": "guide",
+            "id": "rias-baixas-o-rosal"
+          },
+          {
+            "name": "Ribeira do Ulla",
+            "kind": "guide",
+            "id": "rias-baixas-ribeira-do-ulla"
+          },
+          {
+            "name": "Soutomaior",
+            "kind": "guide",
+            "id": "rias-baixas-soutomaior"
+          }
+        ]
+      },
+      {
+        "title": "A grape or a place?",
+        "text": "In the July 2024 specification, the white wine called Rías Baixas Albariño must be made entirely from that grape, but it can come from anywhere in the DO. Rías Baixas Rosal narrows the origin of both the grapes and the winemaking to O Rosal. It does not identify a single variety."
+      },
+      {
+        "title": "Expert notes · Galicia V.2",
+        "text": "Albariño dominates the vineyards of this humid Atlantic region. Many growers train the vines overhead on a trellis called a parral to let air circulate around the bunches."
+      }
+    ],
+    "limitations": "The 2014 MAPA outline shows the DO. The approximate subzone lines come from Galicia V.2. Neither shows which vineyards are registered or who owns a plot. For the official list of places, see section 4 of the July 2024 specification."
+  },
+  "rias-baixas-val-do-salnes": {
+    "title": "Val do Salnés wine map: the Umia and the coast",
+    "description": "Locate Cambados and the Umia valley in Rías Baixas. Compare the subzone name Val do Salnés with the shorter Salnés on white wine labels.",
+    "intro": "The word Salnés on a bottle points to a longer name on the map. Val do Salnés lies on the Atlantic side of Rías Baixas, southwest of Ribeira do Ulla. The area extends inland along the Umia as well as out to the islands.",
+    "sections": [
+      {
+        "title": "From Cambados to A Illa de Arousa",
+        "text": "Find Cambados on the coast, then look across the water towards A Illa de Arousa. Both municipalities appear in the same row of the July 2024 specification, along with O Grove and inland places such as Meis. All parishes of those municipalities fall within the geographical area.",
+        "links": [
+          {
+            "name": "Rías Baixas",
+            "kind": "guide",
+            "id": "rias-baixas"
+          }
+        ]
+      },
+      {
+        "title": "Reading Rías Baixas Salnés",
+        "text": "The specification uses this shorter form for a white wine grown and made in Val do Salnés. Its list of qualifying varieties includes Albariño, Loureira, Treixadura and Caíño blanco. The word Salnés alone cannot tell you which of them went into the bottle."
+      },
+      {
+        "title": "Expert notes · Galicia V.2",
+        "text": "The land along the Umia is relatively flat, and some vineyards sit right on the Atlantic coast. Growers call the sandy soil formed from weathered granite xabre."
+      }
+    ],
+    "limitations": "The 2014 MAPA outline shows the DO. The approximate subzone lines come from Galicia V.2. Neither shows which vineyards are registered or who owns a plot. For the official list of places, see section 4 of the July 2024 specification."
+  },
+  "rias-baixas-condado-do-tea": {
+    "title": "Condado do Tea wine map: upstream on the Miño",
+    "description": "Explore the inland side of Rías Baixas, where Tui crosses a subzone boundary and the name Condado do Tea links Albariño and Treixadura.",
+    "intro": "Follow the Miño inland from its estuary. On the Galician side of the river, O Rosal gives way to Condado do Tea. The change is easy to miss if you look only at municipal names: Tui appears on both sides of the divide.",
+    "sections": [
+      {
+        "title": "Why a parish matters in Tui",
+        "text": "The July 2024 specification places all of Arbo and Ponteareas in Condado do Tea. In Tui it includes only Guillarei, Paramos, Baldráns and Caldelas de Tui in this subzone. Other parishes, including Randufe, appear under O Rosal. A town name can leave the question open.",
+        "links": [
+          {
+            "name": "Rías Baixas",
+            "kind": "guide",
+            "id": "rias-baixas"
+          }
+        ]
+      },
+      {
+        "title": "What a white wine name adds",
+        "text": "The entry for Rías Baixas Condado do Tea pairs Albariño with Treixadura and ties both grape production and winemaking to this subzone. Compare that with the entry for Rías Baixas Albariño. The latter identifies the grape but does not tell you where along the river it grew."
+      },
+      {
+        "title": "Expert notes · Galicia V.2",
+        "text": "Upstream from O Rosal, this warm inland subzone sits on the right bank of the Miño across from Portugal. Look for whites that blend Albariño with Treixadura."
+      }
+    ],
+    "limitations": "The 2014 MAPA outline shows the DO. The approximate subzone lines come from Galicia V.2. Neither shows which vineyards are registered or who owns a plot. For the official list of places, see section 4 of the July 2024 specification."
+  },
+  "rias-baixas-o-rosal": {
+    "title": "O Rosal wine map: where the Miño meets the sea",
+    "description": "Find O Rosal, Tomiño and A Guarda on the lower Miño. Learn why the white wine name Rías Baixas Rosal drops the O you see on the map.",
+    "intro": "O Rosal can mean a municipality or a larger wine subzone in southern Galicia. Start at A Guarda near the Atlantic and trace the Miño upstream towards Tomiño. You are still looking at the same part of the Rías Baixas appellation.",
+    "sections": [
+      {
+        "title": "How far does O Rosal extend?",
+        "text": "The July 2024 specification includes every parish of A Guarda, Tomiño and O Rosal. At Gondomar it names only Mañufe and Vilaza. In Tui, the dividing line runs inside the municipality: Areas belongs to O Rosal, while Guillarei belongs to Condado do Tea.",
+        "links": [
+          {
+            "name": "Rías Baixas",
+            "kind": "guide",
+            "id": "rias-baixas"
+          }
+        ]
+      },
+      {
+        "title": "Rosal without the O",
+        "text": "The white wine table calls the wine Rías Baixas Rosal but gives O Rosal as its grape production and winemaking area. The varieties named in that row include Loureira and Caíño blanco as well as Albariño. Look at the producer’s blend before assuming it is a single grape wine."
+      },
+      {
+        "title": "Expert notes · Galicia V.2",
+        "text": "Vineyards line the right bank of the Miño near its mouth. The authors describe O Rosal as warmer than coastal Val do Salnés."
+      }
+    ],
+    "limitations": "The 2014 MAPA outline shows the DO. The approximate subzone lines come from Galicia V.2. Neither shows which vineyards are registered or who owns a plot. For the official list of places, see section 4 of the July 2024 specification."
+  },
+  "rias-baixas-ribeira-do-ulla": {
+    "title": "Ribeira do Ulla wine map: northern Rías Baixas",
+    "description": "Follow the Ulla through the northernmost subzone of Rías Baixas. Compare Vedra with Padrón and see where red wines fit into the appellation.",
+    "intro": "At the northern end of the Rías Baixas map, the line of the Ulla is a better guide than the Atlantic shore. Ribeira do Ulla takes its name from the river. Look for it northeast of Val do Salnés, well away from the two subzones along the Miño.",
+    "sections": [
+      {
+        "title": "Read the place names in pairs",
+        "text": "In the July 2024 specification, Vedra appears with all its parishes. Padrón appears with just Carcacía, Iria Flavia and Herbón. For Silleda the corresponding name is Cira. To check a place in the valley, read the parish and the municipality together.",
+        "links": [
+          {
+            "name": "Rías Baixas",
+            "kind": "guide",
+            "id": "rias-baixas"
+          }
+        ]
+      },
+      {
+        "title": "A name for white wine, room for reds",
+        "text": "The white wine table links Rías Baixas Ribeira do Ulla to grapes grown and wine made here. The same specification also allows red wines under the wider Rías Baixas name. Its red grape list includes Mencía and Sousón. Neither variety alone identifies this stretch of the Ulla."
+      },
+      {
+        "title": "Expert notes · Galicia V.2",
+        "text": "The northernmost subzone of Rías Baixas follows the Ulla River. The authors recommend looking out for the red wines made here."
+      }
+    ],
+    "limitations": "The 2014 MAPA outline shows the DO. The approximate subzone lines come from Galicia V.2. Neither shows which vineyards are registered or who owns a plot. For the official list of places, see section 4 of the July 2024 specification."
+  },
+  "rias-baixas-soutomaior": {
+    "title": "Soutomaior wine map: one municipality in Galicia",
+    "description": "Find Soutomaior between Val do Salnés and the Miño. Learn why a Rías Baixas subzone can be absent from the table of named white wines.",
+    "intro": "Can a place be a wine subzone even when it has no row of its own in the white wine table? In Rías Baixas, Soutomaior is just such a place. Find its small outline south of Val do Salnés and north of the two areas along the Miño.",
+    "sections": [
+      {
+        "title": "One name covers the whole municipality",
+        "text": "Section 4 of the July 2024 specification lists Soutomaior as both the subzone and the municipality. It includes every parish there. Compare that short entry with the one for O Rosal, which spans several municipalities and includes only parts of some of them.",
+        "links": [
+          {
+            "name": "Rías Baixas",
+            "kind": "guide",
+            "id": "rias-baixas"
+          }
+        ]
+      },
+      {
+        "title": "Two tables answer different questions",
+        "text": "The table for white wines in section 3 names Salnés and Rosal but has no separate entry for Soutomaior. It does include Rías Baixas Albariño, which can be made anywhere in the DO. That name on a bottle tells you the variety without narrowing the origin to this municipality."
+      },
+      {
+        "title": "Expert notes · Galicia V.2",
+        "text": "This small subzone lies within the municipality of Soutomaior. The authors highlight wines made solely from Albariño here."
+      }
+    ],
+    "limitations": "The 2014 MAPA outline shows the DO. The approximate subzone lines come from Galicia V.2. Neither shows which vineyards are registered or who owns a plot. For the official list of places, see section 4 of the July 2024 specification."
   }
 }

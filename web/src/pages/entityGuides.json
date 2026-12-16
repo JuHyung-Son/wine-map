@@ -1126,5 +1126,149 @@
       }
     ],
     "reviewed": "2026-12-13"
+  },
+  {
+    "slug": "rias-baixas",
+    "label": "Rías Baixas",
+    "region": "galicia",
+    "item": {
+      "kind": "origin",
+      "id": "rias-baixas"
+    },
+    "sources": [
+      {
+        "name": "AGACAL · DOP Rías Baixas · Pliego de condiciones §§ 3, 4, 6, 7 & Anexo I (2024-07)",
+        "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf"
+      },
+      {
+        "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+        "url": "https://b2w.wine"
+      },
+      {
+        "name": "Ministerio de Agricultura, Pesca y Alimentación (MAPA) · Zonas de Calidad Diferenciada: Vinos (2014, CC BY 4.0)",
+        "url": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos"
+      }
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "slug": "rias-baixas-val-do-salnes",
+    "label": "Val do Salnés",
+    "region": "galicia",
+    "item": {
+      "kind": "origin-unit",
+      "id": "rias-baixas-val-do-salnes"
+    },
+    "sources": [
+      {
+        "name": "AGACAL · DOP Rías Baixas · Pliego de condiciones §§ 3, 4, 6, 7 & Anexo I (2024-07)",
+        "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf"
+      },
+      {
+        "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+        "url": "https://b2w.wine"
+      },
+      {
+        "name": "Ministerio de Agricultura, Pesca y Alimentación (MAPA) · Zonas de Calidad Diferenciada: Vinos (2014, CC BY 4.0)",
+        "url": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos"
+      }
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "slug": "rias-baixas-condado-do-tea",
+    "label": "Condado do Tea",
+    "region": "galicia",
+    "item": {
+      "kind": "origin-unit",
+      "id": "rias-baixas-condado-do-tea"
+    },
+    "sources": [
+      {
+        "name": "AGACAL · DOP Rías Baixas · Pliego de condiciones §§ 3, 4, 6, 7 & Anexo I (2024-07)",
+        "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf"
+      },
+      {
+        "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+        "url": "https://b2w.wine"
+      },
+      {
+        "name": "Ministerio de Agricultura, Pesca y Alimentación (MAPA) · Zonas de Calidad Diferenciada: Vinos (2014, CC BY 4.0)",
+        "url": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos"
+      }
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "slug": "rias-baixas-o-rosal",
+    "label": "O Rosal",
+    "region": "galicia",
+    "item": {
+      "kind": "origin-unit",
+      "id": "rias-baixas-o-rosal"
+    },
+    "sources": [
+      {
+        "name": "AGACAL · DOP Rías Baixas · Pliego de condiciones §§ 3, 4, 6, 7 & Anexo I (2024-07)",
+        "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf"
+      },
+      {
+        "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+        "url": "https://b2w.wine"
+      },
+      {
+        "name": "Ministerio de Agricultura, Pesca y Alimentación (MAPA) · Zonas de Calidad Diferenciada: Vinos (2014, CC BY 4.0)",
+        "url": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos"
+      }
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "slug": "rias-baixas-ribeira-do-ulla",
+    "label": "Ribeira do Ulla",
+    "region": "galicia",
+    "item": {
+      "kind": "origin-unit",
+      "id": "rias-baixas-ribeira-do-ulla"
+    },
+    "sources": [
+      {
+        "name": "AGACAL · DOP Rías Baixas · Pliego de condiciones §§ 3, 4, 6, 7 & Anexo I (2024-07)",
+        "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf"
+      },
+      {
+        "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+        "url": "https://b2w.wine"
+      },
+      {
+        "name": "Ministerio de Agricultura, Pesca y Alimentación (MAPA) · Zonas de Calidad Diferenciada: Vinos (2014, CC BY 4.0)",
+        "url": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos"
+      }
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "slug": "rias-baixas-soutomaior",
+    "label": "Soutomaior",
+    "region": "galicia",
+    "item": {
+      "kind": "origin-unit",
+      "id": "rias-baixas-soutomaior"
+    },
+    "sources": [
+      {
+        "name": "AGACAL · DOP Rías Baixas · Pliego de condiciones §§ 3, 4, 6, 7 & Anexo I (2024-07)",
+        "url": "https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf"
+      },
+      {
+        "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
+        "url": "https://b2w.wine"
+      },
+      {
+        "name": "Ministerio de Agricultura, Pesca y Alimentación (MAPA) · Zonas de Calidad Diferenciada: Vinos (2014, CC BY 4.0)",
+        "url": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos"
+      }
+    ],
+    "reviewed": "2026-12-16"
   }
 ]

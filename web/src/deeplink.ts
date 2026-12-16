@@ -44,7 +44,7 @@ export function placeSlug(name: string): string {
     .replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
-export type FocusKind = Extract<FeatureKind, "origin-unit" | "bx" | "chateau" | "rh" | "fr" | "ava" | "champagne-cru"> | "climat";
+export type FocusKind = Extract<FeatureKind, "origin" | "origin-unit" | "bx" | "chateau" | "rh" | "fr" | "ava" | "champagne-cru"> | "climat";
 export interface FocusUnit {
   kind: FocusKind;
   id: string;
@@ -68,8 +68,12 @@ function keysFor(id: string, names: (string | undefined)[]): string[] {
   return [...keys];
 }
 
-/** Units bundled with the app: Italian MGAs/UGAs/contrade (including the Barolo/Barbaresco "del comune di" units) and Champagne crus. */
+/** Mapped origins, their geographical units and Champagne crus. */
 export const BUNDLED_FOCUS_UNITS: FocusUnit[] = [
+  ...ORIGIN_CATALOG.origins.flatMap((o): FocusUnit[] => {
+    if (!isRegion(o.region_id) || !o.boundary?.bbox) return [];
+    return [{ kind: "origin", id: o.id, region: o.region_id, name: o.name, keys: keysFor(o.id, [o.name]), bbox: o.boundary.bbox }];
+  }),
   ...ORIGIN_CATALOG.units.flatMap((u): FocusUnit[] => {
     const region = ORIGINS[u.origin_id]?.region_id;
     if (!isRegion(region)) return [];

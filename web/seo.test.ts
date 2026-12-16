@@ -143,6 +143,8 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
 
 import {ALL_GUIDES, SITEMAP_GUIDE_PATHS, GUIDE_LANGUAGES, REGION_GUIDES} from './src/pages/regionGuides';
 import {REGIONS} from './src/regions';
+import {BUNDLED_FOCUS_UNITS, readDeepLink, resolveFocus} from './src/deeplink';
+import {ORIGIN_CATALOG} from './src/origins';
 import {QUALITY, mappedAreas, shortfalls} from './guideQuality';
 import {alternatePaths, sitemapXML} from './seo';
 describe('every map region has a guide, and thin ones are held back (#12)',()=>{
@@ -155,6 +157,21 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
  it('holds exactly the guides that miss the quality bar',()=>{
   for(const g of REGION_GUIDES) expect({slug:g.slug,hold:g.hold??''}).toEqual({slug:g.slug,hold:shortfalls(g).join(',')});
   expect(REGION_GUIDES.filter(g=>g.hold).map(g=>g.slug)).toEqual([]);
+ });
+ it('links Rías Baixas and every subzone to its own mapped feature and checks their copy before indexing',()=>{
+  const units=ORIGIN_CATALOG.units.filter(u=>u.origin_id==='rias-baixas');
+  expect(units).toHaveLength(5);
+  for(const id of ['rias-baixas', ...units.map(u=>u.id)]) {
+   const g=ALL_GUIDES.find(g=>g.item?.id===id)!;
+   expect(g.hold??'',id).toBe(shortfalls(g).join(','));
+   for(const lang of GUIDE_LANGUAGES){
+    const link=readDeepLink('/',guideMapHref(lang,g).slice(1));
+    expect(link).toMatchObject({region:'galicia',lang,focus:id});
+    expect(resolveFocus(link.focus!,link.region,BUNDLED_FOCUS_UNITS)).toMatchObject({
+     status:'found',unit:{kind:id==='rias-baixas'?'origin':'origin-unit',id},
+    });
+   }
+  }
  });
  it('counts mapped areas from repository data and states what it cannot count',()=>{
   expect(mappedAreas('alsace')).toBe(66);
