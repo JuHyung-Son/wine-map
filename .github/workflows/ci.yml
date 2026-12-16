@@ -37,6 +37,11 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
 
+      - name: Block frame-by-frame rendering
+        run: |
+          node --test scripts/check-no-frame-render.test.mjs
+          npm --prefix web run check:no-frame-render
+
       - name: Go
         run: |
           go vet ./...

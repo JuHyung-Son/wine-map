@@ -24,6 +24,8 @@
 
 ## 영상 시안
 
+아래 프레임 캡처는 과거 시안 기록이다. 재촬영에는 [촬영하기로 저장한 MP4](media/pipeline.md#winegis-지리적-사실과-지도-촬영)를 사용한다.
+
 [32초 검토본](../outputs/pomerol-1855/preview/winegis-pomerol-1855-preview.mp4) · [22초 동선 한 컷](../outputs/pomerol-1855/preview/route-frame.jpg) · [검증 기록](../outputs/pomerol-1855/preview/check.json).
 
 오브리옹을 지나 우안으로 넘어갈 때 메독 → 오브리옹 → 포므롤을 한 광역 화면에 배치했다. 선은 시청 순서를 알려주는 그래픽이며 실제 도로나 항로가 아니다. 메독의 채운 금색 점은 1855년에 등재된 샤토 중 예시 여섯 곳이며, 큰 빈 원은 Médoc이라는 지역 위치 표식이다. [1855 명단](https://gcc-1855.fr/classement-grands-crus-classes-1855/)과 원본 1·2등급 항목을 대조했다. 마지막 화면의 흰 선은 기존 WineGIS/INAO 포므롤 자료에 기반한 현대 AOC 참고 경계다.

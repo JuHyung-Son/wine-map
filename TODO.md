@@ -24,6 +24,8 @@
 
 ## 릴스 콘텐츠 기획 (2026-11-08 요청)
 
+완료 항목의 프레임 수는 당시 검증 기록이다. 신규 제작과 재촬영은 [WineGIS 촬영 기능](docs/media/pipeline.md#winegis-지리적-사실과-지도-촬영)으로 실시간 저장한 MP4만 지도 원본으로 쓴다.
+
 - [x] **Bordeaux, Mapped — 주요 산지 8곳** (2026-11-10 제작·API 게시 완료): Margaux → Saint-Julien → Pauillac → Saint-Estèphe → Pomerol → Saint-Émilion → Pessac-Léognan → Sauternes. 승인 디자인·시나리오, 실제 WineGIS 지도·Arthur 영어 음성, 45초·1080×1920·30fps. 1,350프레임 렌더 준비·전체 디코딩·8곳 강조·3D 엔딩 검증. [제작·검증·출처](outputs/bordeaux-eight/README.md). [게시 릴스](https://www.instagram.com/reel/DfjNF_Vijrn/).
 
 - [x] **부르고뉴 등급, 지도 한 장으로 이해하기** (제안 2, 2026-11-09 로컬 영상 제작 완료): Bourgogne → Gevrey-Chambertin → Clos Saint-Jacques → Chambertin. 승인된 실제 WineGIS 지도·도식·Arthur 영어 내레이션으로 45초·1080×1920·30fps v3 제작. 부르고뉴 appellation 등급 명시·마우스 없는 두 크뤼 강조 반영. 1,350개 고유 프레임·클릭/전환 표본·전체 디코딩 검증. [결과·검증·한계](outputs/burgundy-classification/v3/README.md). 2026-11-09 @wine.gis 게시 완료: [릴스](https://www.instagram.com/reel/DfhAKF_h59P/).

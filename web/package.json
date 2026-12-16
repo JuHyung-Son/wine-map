@@ -9,12 +9,10 @@
     "test": "vitest run",
     "test:e2e:language": "node scripts/language-suite.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "check:no-frame-render": "node ../scripts/check-no-frame-render.mjs",
     "check:features": "vitest run featureMap.test.ts src/regionSeo.test.ts",
     "verify": "node scripts/verify.mjs",
-    "typecheck": "tsc --noEmit",
-    "media-api": "node scripts/media-api/server.mjs",
-    "media-api:init-token": "node scripts/media-api/token.mjs init",
-    "test:media-api": "vitest run scripts/media-api"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "maplibre-gl": "6.14.0",

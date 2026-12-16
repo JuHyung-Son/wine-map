@@ -77,6 +77,7 @@ go test ./... && go vet ./... && staticcheck ./...     # 서버·파이프라인
 go run ./cmd/server                                     # http://127.0.0.1:8090, web/dist 사용
 (cd web && npm run dev)                                 # :5173, /api·/tiles는 :8090 프록시
 CHROME=<chrome-headless-shell 경로> node web/scripts/<name>.mjs [base_url]
+npm --prefix web run check:no-frame-render              # 영상용 프레임 캡처 재도입 검사
 npm --prefix web run check:features                     # 기능 지도·산지 설정·SEO. 브라우저 없음
 npm --prefix web run verify                            # 기본 https://winegis.com. 스크린샷은 artifacts/verify/
 ```
@@ -126,7 +127,10 @@ npm --prefix web run verify                            # 기본 https://winegis.
 - Instagram 게시는 사용자 승인 후 `scripts/instagram_publish.py`를 사용한다([절차](docs/instagram-publishing.md)). API 실패 시 브라우저로 임의 우회하지 않는다. `prepare`의 업로드 완료와 `publish`의 공개 게시 완료를 구분하고, 결과 불명 시 재게시하지 말고 `status`/`verify`로 확인한다.
 
 - 릴스 디자인은 흰색 글자와 금색 강조로 통일한다.
-- 지도 장면은 [제작 가이드의 실제 서비스 UI 규칙](docs/media/look-and-feel.md#실제-서비스-ui-사용-규칙)에 따라 WineGIS 본 화면의 지도 캔버스를 그대로 촬영한다. 촬영용으로 기본 지도 스타일을 바꾸지 않고, 3D는 실제 지형 위에서 카메라 각도로 보여준다.
+- 릴스 지도 원본은 winegis.com 또는 로컬에서 띄운 같은 앱의 **촬영하기** 기능으로만 실시간 촬영한다. [촬영 절차](docs/media/pipeline.md#winegis-지리적-사실과-지도-촬영)에 따라 장면 폴더에 구도 저장 → 폴더의 **촬영하기** → **9:16** → **미리보기** 재생 → **MP4 저장** 순으로 진행하고 내려받은 MP4를 쓴다.
+- 영어권 시리즈는 위성 배경·3D 지형·영어 UI를 사용한다. [실제 서비스 UI 규칙](docs/media/look-and-feel.md#실제-서비스-ui-사용-규칙)에 따라 기본 지도 스타일을 바꾸지 않고, 3D는 실제 지형 위에서 카메라 각도로 보여준다.
+- 미디어 API, 헤드리스 브라우저의 반복 스크린샷, FFmpeg로 스크린샷을 이어 붙이는 프레임 단위 렌더, 임시 캡처 스크립트는 금지한다.
+- CI의 `check:no-frame-render`는 Git 추적 파일에서 폐기한 경로·명령과 영상용 캡처 반복을 검사한다. 화면별 QA 스크린샷과 지도 한 장 내보내기는 허용한다. 문서에서 금지 명령을 인용할 때는 해당 줄을 ‘금지한다.’로 끝낸다.
 - 지도 중심 영상은 항상 전체 산지(예: 보르도 전체)를 먼저 보여주고, 그다음 이번 편의 지역이나 샤토로 확대한다. 첫 화면부터 특정 지역만 확대해 시작하지 않는다.
 - 지역을 소개할 때는 기본 3D 지형이 읽히는 카메라 구도를 잡고, 실제 서비스의 AOC 선택 상태로 강조한 뒤 경계와 지명을 읽을 시간을 준다.
 - 마우스 커서·클릭 효과·프로그레스바 없이 구성한다.
@@ -140,7 +144,8 @@ npm --prefix web run verify                            # 기본 https://winegis.
 - Instagram 게시글의 해시태그는 영문 대문자 없이 모두 소문자로 쓴다(예: `#bordeauxwine`, `#winegis`). 본문의 고유명사 표기는 바꾸지 않는다.
 - 릴스 설명글 본문에는 출처·크레딧·필수 표기 문구를 자동으로 넣지 않는다. 해당 내용은 사용자가 직접 댓글에 작성한다. 이는 내부 조사·원본 데이터의 출처 기록이나 서비스 지도 자체의 출처 표시를 삭제하라는 뜻이 아니다.
 - 릴스 화면에는 출처 목록·하단 출처 띠를 넣지 않는 것을 기본 원칙으로 한다. `winegis.com`은 왼쪽 정렬을 유지하되 영상 맨 아래에 붙이지 않는다. Instagram 릴스의 왼쪽 하단 프로필 사진·계정명·AI 콘텐츠 표시·설명글이 덮는 영역보다 위에 두고, 자막과도 겹치지 않게 배치한다. 게시 전 휴대폰 릴스 미리보기에서 UI를 띄운 상태로 확인하고, 겹치면 문구를 위로 옮긴 뒤 다시 확인한다. 이는 영상 연출 규칙이며 서비스 지도 전체의 출처 UI를 제거하라는 뜻이 아니다.
-- 이동 경로와 중간 줌의 지도 타일을 미리 로딩한다. 최종 영상은 렌더링 완료된 프레임으로 만들고, 끊기는 실시간 녹화나 프레임 복제로 늘린 이동 장면을 완료본으로 제공하지 않는다. 이동·회전·축소 구간을 직접 검증한다.
+- 줌 12 미만에서는 방위를 고정한다. 전경과 확대 도착 장면은 같은 방위로 저장하고 줌 12 이상으로 확대한 뒤에만 회전한다. 축소할 때도 회전을 마친 방위를 유지한다. 지면을 따라 카메라 고도가 출렁이지 않도록 장면별 중심·기울기·줌을 맞춘다.
+- 미리보기로 이동 경로와 중간 줌의 지도 타일을 미리 불러온다. 저장한 MP4의 이동·회전·축소 구간을 실제 속도로 직접 확인한다. 끊기거나 출렁이면 구도와 전환 시간을 조정해 다시 촬영한다. 프레임 복제로 이동 시간을 늘리지 않는다.
 
 ## 데이터·출처 원칙
 
@@ -156,7 +161,7 @@ npm --prefix web run verify                            # 기본 https://winegis.
 
 - **운영 배포는 `master` 브랜치에서만 허용한다.** 다른 브랜치와 detached HEAD에서는 코드·콘텐츠 배포 및 지도 데이터 업로드·전환을 하지 않는다.
 - 배포 직전에 실제 배포할 워크트리에서 `git branch --show-current`가 정확히 `master`인지 확인한다. 다른 브랜치라면 배포를 중단하고, 승인된 범위에서 커밋·master 머지와 검증을 완료한다.
-- `ALLOW_UNCOMMITTED=1`, 직접 AWS/SSM 호출 또는 CI를 이용해 이 제한을 우회하지 않는다. 스크립트에 차단 장치가 없더라도 이 규칙을 적용한다. `.github/workflows/ci.yml`은 pull request와 `master` push에서 테스트와 비밀 검사만 실행한다. CI는 배포하지 않으며 이 제한을 넘지 않는다.
+- `ALLOW_UNCOMMITTED=1`, 직접 AWS/SSM 호출 또는 CI를 이용해 이 제한을 우회하지 않는다. 스크립트에 차단 장치가 없더라도 이 규칙을 적용한다. `.github/workflows/ci.yml`은 pull request와 `master` push에서 정적 검사·테스트·비밀 검사만 실행한다. CI는 배포하지 않으며 이 제한을 넘지 않는다.
 - master 머지는 운영 배포 승인이 아니다. 운영 코드 배포는 머지된 최신 `master`에서 `.github/workflows/deploy.yml`을 수동으로 실행할 때만 Actions에서 이루어지고, 실행할 때마다 소유자의 별도 승인이 필요하다. 그 커밋의 CI 성공은 배포 조건일 뿐 승인을 대신하지 않는다.
 - 현재 `release.sh`는 `master`와 깨끗한 작업 트리를 검사하지만 `upload-data.sh`에는 브랜치 검사가 없다. 데이터 업로드 전에도 위 조건을 직접 확인한다.
 - AWS SSO가 만료되면 `sjh` 프로필을 사용한다. 프로필 전환 후 대상 계정·리소스가 맞는지 확인하며, 인증 갱신은 운영 변경 승인을 대신하지 않는다.
@@ -194,7 +199,7 @@ deploy/ses-smtp-credentials.sh  # support@ Gmail Send-as용 SMTP 키 -> ~/.wineg
 - `release.sh`는 커밋되지 않은 변경이 있으면 거부하고, 현재 작업 트리의 서버·웹·content를 빌드해 묶는다. 검사 이후 빌드 중에도 같은 작업 트리를 수정하지 않는다. 배포 전에 `go build ./...`, 웹 build, 관련 브라우저 스크립트를 통과시킨다.
 - 서버의 `winemap-deploy`는 링크를 바꾼 뒤 `/api/climats` 헬스 체크가 실패하면 직전 릴리스로 되돌린다. 두 스크립트 모두 끝에 CloudFront `/*` 무효화를 한다(월 1,000경로 무료, `/*`는 1건).
 - 서버 명령은 `. deploy/lib.sh && on_server "<cmd>"`(SSM). 서버 유닛: `winemap`(서버), `winemap-contact.timer`, `winemap-warm`(IGN 캐시 미리 채우기, 낮은 우선순위).
-- CI는 `.github/workflows/ci.yml`이 pull request와 `master` push에서 Go `vet`/`test`, 웹 typecheck·vitest, gitleaks 비밀 검사를 실행한다. 운영 배포 워크플로 `.github/workflows/deploy.yml`은 `workflow_dispatch`만 받는다. `github.ref`가 `refs/heads/master`이고 그 커밋의 CI가 성공한 뒤에만 `release.sh`를 실행하며, 배포끼리는 겹치지 않게 한 번에 하나만 진행한다. 자격은 저장소 변수 `AWS_DEPLOY_ROLE`(OIDC, 정적 키 없음)과 `WINEMAP_BUCKET`/`WINEMAP_INSTANCE`/`WINEMAP_DISTRIBUTION`이다. Actions에서도 `release.sh`의 master·깨끗한 작업 트리 검사를 유지한다. CI 성공으로 이 승인 절차를 건너뛰지 않는다.
+- CI는 `.github/workflows/ci.yml`이 pull request와 `master` push에서 Go `vet`/`test`, 웹 typecheck·vitest, 프레임 단위 렌더 금지 검사, gitleaks 비밀 검사를 실행한다. 운영 배포 워크플로 `.github/workflows/deploy.yml`은 `workflow_dispatch`만 받는다. `github.ref`가 `refs/heads/master`이고 그 커밋의 CI가 성공한 뒤에만 `release.sh`를 실행하며, 배포끼리는 겹치지 않게 한 번에 하나만 진행한다. 자격은 저장소 변수 `AWS_DEPLOY_ROLE`(OIDC, 정적 키 없음)과 `WINEMAP_BUCKET`/`WINEMAP_INSTANCE`/`WINEMAP_DISTRIBUTION`이다. Actions에서도 `release.sh`의 master·깨끗한 작업 트리 검사를 유지한다. CI 성공으로 이 승인 절차를 건너뛰지 않는다.
 
 ### terraform (`deploy/terraform`)
 
