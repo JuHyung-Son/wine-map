@@ -126,3 +126,19 @@ it("opens the denomination by its label, but prefers a subzone inside the outlin
   expect(hit([unit, area], 8, query)).toEqual({kind: "origin-unit", id: "rias-baixas-o-rosal", name: "O Rosal"});
   expect(hit([unit, area, label], 8, query)).toEqual(parent);
 });
+
+it("opens a terroir card above a subzone, without covering a cellar marker", () => {
+  const view = feature("galicia-terroir-view", {id:"galicia-parral", name:"Martín Códax · Parral"});
+  const pin = feature("domaine-dot", {id:"galicia-bodegas-martin-codax", name:"Bodegas Martín Códax"});
+  expect(hit([basin,view])).toMatchObject({kind:"terroir",id:"galicia-parral"});
+  expect(hit([view,pin])).toMatchObject({kind:"producer",id:"galicia-bodegas-martin-codax"});
+});
+
+it("keeps visible subzone names clickable inside a river's wider hit area", () => {
+  const river = feature("galicia-terroir-river-hit", {id:"galicia-mino", name:"Río Miño"});
+  const label = feature("galicia-subzones-geography-label", {id:"ribeira-sacra-chantada", name:"Chantada"});
+  const fill = feature("galicia-subzones-geography-fill", label.properties!);
+  const geoLayers = [label.layer.id, fill.layer.id];
+  expect(hit([river, label, fill], 8, {geoLayers})).toMatchObject({kind:"origin-unit",name:"Chantada"});
+  expect(hit([river, fill], 8, {geoLayers})).toMatchObject({kind:"terroir",name:"Río Miño"});
+});

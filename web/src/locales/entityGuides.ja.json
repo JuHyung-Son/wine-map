@@ -3729,5 +3729,187 @@
       }
     ],
     "limitations": "地図の境界は INAO の区画境界で、Licence Ouverte で公開された資料です。ヘクタールの数値は 2026-11-20 構築の WineGIS 索引にある参照ポリゴンの面積であり、植栽面積や法的測量ではありません。 コミューン境界、地籍リュー・ディ、生産者の区画は別の資料です。このページは生産者や所有の完全な一覧ではありません。"
+  },
+  "rias-baixas": {
+    "title": "Rías Baixas ワイン地図とガリシアの五つのサブゾーン",
+    "description": "Val do SalnésからCondado do Teaまでの五つの地区を比べ、Rías Baixas Albariñoというラベルから産地をどこまで絞れるか見てみましょう。",
+    "intro": "Rías Baixasはどこまで内陸に延びているのでしょうか。大西洋岸から川をたどってみてください。原産地はPontevedra県とA Coruña県にまたがります。ガリシア西部の異なる五つのサブゾーンがこの名を共有しています。",
+    "sections": [
+      {
+        "title": "川を手がかりに探す",
+        "text": "北のRibeira do Ullaから南西に向かうと、Umia川沿いのVal do Salnésがあります。その南には小さなSoutomaiorが見つかります。残る二つは同じ川に沿っており、Miño川の河口近くがO Rosal、上流側がCondado do Teaです。",
+        "links": [
+          {
+            "name": "Val do Salnés",
+            "kind": "guide",
+            "id": "rias-baixas-val-do-salnes"
+          },
+          {
+            "name": "Condado do Tea",
+            "kind": "guide",
+            "id": "rias-baixas-condado-do-tea"
+          },
+          {
+            "name": "O Rosal",
+            "kind": "guide",
+            "id": "rias-baixas-o-rosal"
+          },
+          {
+            "name": "Ribeira do Ulla",
+            "kind": "guide",
+            "id": "rias-baixas-ribeira-do-ulla"
+          },
+          {
+            "name": "Soutomaior",
+            "kind": "guide",
+            "id": "rias-baixas-soutomaior"
+          }
+        ]
+      },
+      {
+        "title": "品種名か、地名か",
+        "text": "2024年7月の規定では、白ワインのRías Baixas Albariñoはこの品種だけで造りますが、産地はDO全域に及びます。一方、Rías Baixas Rosalなら栽培地も醸造地もO Rosalに絞れます。特定の単一品種を指す名前ではありません。"
+      },
+      {
+        "title": "専門家の解説 · Galicia V.2",
+        "text": "大西洋の影響を受ける湿潤な産地で、白ブドウのAlbariñoが中心です。房の周りの風通しをよくするため、頭上に枝を広げる棚仕立て（parral）がよく見られます。"
+      }
+    ],
+    "limitations": "DOの外枠は2014年のMAPA資料、サブゾーンはGalicia V.2によるおおよその範囲です。どちらの線も個々の畑の登録状況や所有者を示すものではありません。公式の地名一覧は2024年7月の規定第4節を参照してください。"
+  },
+  "rias-baixas-val-do-salnes": {
+    "title": "Val do Salnés ワイン地図とUmia川の海岸平野",
+    "description": "海沿いのCambadosとUmia川の流域を探し、白ワインに記されるSalnésと地図上のVal do Salnésを比べてみましょう。",
+    "intro": "ボトルにSalnésと書かれていたら、地図では少し長い名前を探してください。Val do SalnésはRibeira do Ullaの南西、Rías Baixasの大西洋岸に位置します。Umia川沿いの内陸に延び、海に浮かぶ島も含みます。",
+    "sections": [
+      {
+        "title": "CambadosからA Illa de Arousaへ",
+        "text": "海辺のCambadosから対岸のA Illa de Arousaに目を移してみましょう。2024年7月の規定の地理区分表には、両自治体がO Groveや内陸のMeisと同じ行に載っています。これらの自治体の全教区が指定範囲に入ります。",
+        "links": [
+          {
+            "name": "Rías Baixas",
+            "kind": "guide",
+            "id": "rias-baixas"
+          }
+        ]
+      },
+      {
+        "title": "Rías Baixas Salnésの読み方",
+        "text": "規定ではこの地区でブドウを栽培し醸造した白ワインに短い名前を使います。該当欄にはAlbariño、Loureira、Treixadura、Caíño blancoが並びます。Salnésという語だけでは、どの品種を使ったかまでわかりません。"
+      },
+      {
+        "title": "専門家の解説 · Galicia V.2",
+        "text": "Umia川沿いには平らな土地が広がり、大西洋の海岸に面した畑もあります。花崗岩が風化してできた砂質の土壌は、地元でxabreと呼ばれます。"
+      }
+    ],
+    "limitations": "DOの外枠は2014年のMAPA資料、サブゾーンはGalicia V.2によるおおよその範囲です。どちらの線も個々の畑の登録状況や所有者を示すものではありません。公式の地名一覧は2024年7月の規定第4節を参照してください。"
+  },
+  "rias-baixas-condado-do-tea": {
+    "title": "Condado do Tea ワイン地図とMiño川の上流側",
+    "description": "TuiがRías Baixasの二つの地区にまたがる理由と、Condado do Teaの白ワインで並記されるAlbariñoとTreixaduraを見てみましょう。",
+    "intro": "Miño川の河口から内陸へさかのぼってみましょう。ガリシア側の川岸ではO Rosalの先にCondado do Teaがあります。Tuiは両方の地区に登場するため、自治体名だけを追うと境目を見落としがちです。",
+    "sections": [
+      {
+        "title": "Tuiでは教区まで確かめる",
+        "text": "2024年7月の規定ではArboとPonteareasの全域がCondado do Teaに含まれます。一方、Tuiでこの地区に入るのはGuillarei、Paramos、Baldráns、Caldelas de Tuiです。RandufeなどはO Rosalに載っています。同じ自治体でも教区によって答えが変わります。",
+        "links": [
+          {
+            "name": "Rías Baixas",
+            "kind": "guide",
+            "id": "rias-baixas"
+          }
+        ]
+      },
+      {
+        "title": "白ワインの名前で絞る",
+        "text": "Rías Baixas Condado do Teaの欄にはAlbariñoとTreixaduraが並び、栽培地も醸造地もこの地区に限られます。Rías Baixas Albariñoの欄と比べてください。後者は品種を示しますが、川沿いのどこで育ったかはわかりません。"
+      },
+      {
+        "title": "専門家の解説 · Galicia V.2",
+        "text": "ポルトガルと向かい合うMiño川右岸で、O Rosalよりも内陸にある温暖な地区です。AlbariñoとTreixaduraをブレンドした白ワインが見つかります。"
+      }
+    ],
+    "limitations": "DOの外枠は2014年のMAPA資料、サブゾーンはGalicia V.2によるおおよその範囲です。どちらの線も個々の畑の登録状況や所有者を示すものではありません。公式の地名一覧は2024年7月の規定第4節を参照してください。"
+  },
+  "rias-baixas-o-rosal": {
+    "title": "O Rosal ワイン地図と海に注ぐMiño川",
+    "description": "Miño川下流のO Rosal、Tomiño、A Guardaを探し、地図と違って白ワイン名ではRías Baixas Rosalと表記される点を確かめます。",
+    "intro": "ガリシア南部のO Rosalは自治体の名前であると同時に、それより広いワインのサブゾーン名でもあります。大西洋に近いA GuardaからTomiñoに向かってMiño川をさかのぼっても、まだRías Baixasの同じ地区にいます。",
+    "sections": [
+      {
+        "title": "O Rosalはどこまでか",
+        "text": "2024年7月の規定はA Guarda、Tomiño、O Rosalの全教区を含みます。Gondomarで挙げられるのはMañufeとVilazaだけです。Tuiでは自治体の中に境目があります。AreasはO Rosal、GuillareiはCondado do Teaに入ります。",
+        "links": [
+          {
+            "name": "Rías Baixas",
+            "kind": "guide",
+            "id": "rias-baixas"
+          }
+        ]
+      },
+      {
+        "title": "頭のOがないRosal",
+        "text": "白ワインの表ではワイン名はRías Baixas Rosal、ブドウの栽培と醸造の区域はO Rosalです。この欄にはAlbariñoのほかにLoureiraとCaíño blancoも登場します。単一品種と決めつけず、生産者が示す品種構成を確認してみましょう。"
+      },
+      {
+        "title": "専門家の解説 · Galicia V.2",
+        "text": "Miño川の河口に近い右岸に沿ってブドウ畑が続きます。二人の著者によると、海沿いのVal do Salnésよりも温暖な地区です。"
+      }
+    ],
+    "limitations": "DOの外枠は2014年のMAPA資料、サブゾーンはGalicia V.2によるおおよその範囲です。どちらの線も個々の畑の登録状況や所有者を示すものではありません。公式の地名一覧は2024年7月の規定第4節を参照してください。"
+  },
+  "rias-baixas-ribeira-do-ulla": {
+    "title": "Ribeira do Ulla ワイン地図とRías Baixas北部",
+    "description": "Ulla川沿いに広がるRías Baixas最北の地区でVedraとPadrónを比べ、この原産地での赤ワインの位置づけを読み解きます。",
+    "intro": "Rías Baixasの地図の北端では、大西洋の海岸線よりUlla川の流れが手がかりになります。川の名を取ったRibeira do UllaをVal do Salnésの北東に探してみましょう。Miño川沿いの二つの地区からは遠く離れています。",
+    "sections": [
+      {
+        "title": "地名を対で読む",
+        "text": "2024年7月の規定でVedraは全教区を含みます。Padrónの欄にはCarcacía、Iria Flavia、Herbónだけが並びます。Silledaに対応するのはCiraです。流域のある場所が該当するかを調べるときは、教区と自治体を合わせて読んでください。",
+        "links": [
+          {
+            "name": "Rías Baixas",
+            "kind": "guide",
+            "id": "rias-baixas"
+          }
+        ]
+      },
+      {
+        "title": "白ワインの名称と黒ブドウ",
+        "text": "白ワインの表のRías Baixas Ribeira do Ullaは、この地でブドウを栽培し醸造したワインを指します。同じ規定は広域のRías Baixasの名で赤ワインも認めています。黒ブドウにはMencíaやSousónがありますが、品種だけではUlla川流域とは特定できません。"
+      },
+      {
+        "title": "専門家の解説 · Galicia V.2",
+        "text": "Rías Baixasで最も北にあるサブゾーンで、Ulla川沿いに広がります。二人の著者が特に勧めているのは、この地区の赤ワインです。"
+      }
+    ],
+    "limitations": "DOの外枠は2014年のMAPA資料、サブゾーンはGalicia V.2によるおおよその範囲です。どちらの線も個々の畑の登録状況や所有者を示すものではありません。公式の地名一覧は2024年7月の規定第4節を参照してください。"
+  },
+  "rias-baixas-soutomaior": {
+    "title": "Soutomaior ワイン地図と一つの自治体",
+    "description": "Val do SalnésとMiño川の間にあるSoutomaiorを探し、白ワインの名称表に独自の欄がないサブゾーンもある理由を読み解きます。",
+    "intro": "白ワインの名称表に独自の欄がなくても、サブゾーンと呼べるのでしょうか。Rías BaixasのSoutomaiorがまさにその例です。Val do Salnésの南、Miño川沿いの二つの地区の北に、小さな輪郭を探してみてください。",
+    "sections": [
+      {
+        "title": "一つの自治体全体を指す名前",
+        "text": "2024年7月の規定の第4節には、サブゾーン名にも自治体名にもSoutomaiorと記されています。この自治体の全教区が対象です。複数の自治体にまたがり、一部では特定の教区だけを含むO Rosalの長い欄と比べてみましょう。",
+        "links": [
+          {
+            "name": "Rías Baixas",
+            "kind": "guide",
+            "id": "rias-baixas"
+          }
+        ]
+      },
+      {
+        "title": "二つの表が答える別々の問い",
+        "text": "第3節の白ワインの表にはSalnésとRosalがありますが、Soutomaiorの独立した欄はありません。一方、DO全域で造れるRías Baixas Albariñoは載っています。この名がボトルにあれば品種はわかりますが、産地をこの自治体に絞ることはできません。"
+      },
+      {
+        "title": "専門家の解説 · Galicia V.2",
+        "text": "この小さなサブゾーンは、同名の自治体Soutomaiorにあります。二人の著者がこの地区の特色として挙げるのは、Albariñoだけで造るワインです。"
+      }
+    ],
+    "limitations": "DOの外枠は2014年のMAPA資料、サブゾーンはGalicia V.2によるおおよその範囲です。どちらの線も個々の畑の登録状況や所有者を示すものではありません。公式の地名一覧は2024年7月の規定第4節を参照してください。"
   }
 }

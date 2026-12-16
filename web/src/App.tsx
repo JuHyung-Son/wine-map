@@ -5,6 +5,7 @@ import {mergeHighlights,hasHighlight,type KeptHighlight} from "./highlights";
 import {personalAnnotations} from './annotations';
 import {OriginUnitPanel,OriginPanel} from "./components/OriginUnitPanel";
 import {ORIGIN_CATALOG,ORIGINS} from "./origins";
+import {TerroirPanel} from "./components/TerroirPanel";
 import {RegionInfoPanel} from "./components/RegionInfoPanel";
 import {PrioratPanel} from "./components/PrioratPanel";
 import {PRIORAT_LEVELS,type PrioratIndex} from "./priorat";
@@ -56,6 +57,7 @@ import { ProfilePanel } from "./components/ProfilePanel";
 import { SearchBox, type ExtraPick } from "./components/SearchBox";
 import { Sidebar } from "./components/Sidebar";
 import { StatsPanel } from "./components/StatsPanel";
+import { moveTourCamera } from "./map/tourCamera";
 import type { FeatureKind, FocusRequest } from "./map/MapView";
 import { webgl2Available } from "./map/webgl";
 const MapView = lazy(() => import("./map/MapView").then((m) => ({ default: m.MapView })));
@@ -218,8 +220,9 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [chClasses, setChClasses] = useState<string[]>([]);
   const [extraName, setExtraName] = useState<string | null>(null);
   const [producers, setProducers] = useState<ProducerBrief[]>([]);
-  // bottom story cards: grand cru tour or history timeline
+  // Bottom cards share navigation, but a regional tour has its own stops.
   const [story, setStory] = useState<"tour" | "history" | null>(null);
+  const tourRegion = cfg.chips.includes("expertTour") ? region : undefined;
   const [tour, setTour] = useState<TourStop[]>([]);
   const [tourIdx, setTourIdx] = useState(0);
   const [history, setHistory] = useState<HistoryEvent[]>([]);
@@ -318,9 +321,16 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     api.france().then(setFrance).catch(() => {
       if (shared?.item.kind === "fr") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.");
     });
-    api.tour().then(setTour).catch(() => {});
     api.history().then(setHistory).catch(() => {});
   }, []);
+  useEffect(() => {
+    let active = true;
+    setStory(null);
+    setTourIdx(0);
+    setTour([]);
+    api.tour(tourRegion).then(stops => { if (active) setTour(stops); }).catch(() => {});
+    return () => { active = false; };
+  }, [tourRegion]);
   useEffect(() => {
     if (layers.soil && !geology) api.geology().then(setGeology).catch(() => {});
   }, [layers.soil, geology]);
@@ -473,16 +483,17 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     if(!currentHighlight || currentHighlight.key.startsWith("champagne-lieu:") || filming)return;
     setKeptHighlights(items=>[...items.filter(item=>item.key!==currentHighlight.key),currentHighlight]);
   },[currentHighlight,filming]);
+  const expertTourOpen = !!tourRegion && story === "tour" && !selected && !feat;
+  const hideKept = filming || expertTourOpen;
   // With no new boundary, a previously kept outline could look like this AOC.
-  const mapPick=useMemo(()=>catalogOnlyAOC ? EMPTY_PICK : mergeHighlights([activePick,...(filming?[]:keptHighlights.map(h=>h.pick))]),[catalogOnlyAOC,activePick,keptHighlights,filming]);
+  const mapPick=useMemo(()=>catalogOnlyAOC ? EMPTY_PICK : mergeHighlights([activePick,...(hideKept?[]:keptHighlights.map(h=>h.pick))]),[catalogOnlyAOC,activePick,keptHighlights,hideKept]);
   const removeHighlight=(key:string)=>{
     setKeptHighlights(items=>items.filter(item=>item.key!==key));
     if(currentHighlight?.key===key){setSelectedId(null);setPickHL(EMPTY_PICK);setFeat(null);setExtraName(null);}
   };
   const highlightControl=currentHighlight ? {remove:()=>removeHighlight(currentHighlight.key)} : null;
   const featPanel = !selected && !!feat;
-  // Burgundy-only content: chips follow the region config, panel shortcuts follow the data.
-  const chipStoryKinds: StoryKind[] = [...(cfg.chips.includes("tour") && tour.length > 0 ? ["tour" as const] : []), ...(cfg.chips.includes("history") && history.length > 0 ? ["history" as const] : [])];
+  const chipStoryKinds: StoryKind[] = [...((tourRegion || cfg.chips.includes("tour")) && tour.length > 0 ? ["tour" as const] : []), ...(cfg.chips.includes("history") && history.length > 0 ? ["history" as const] : [])];
   const panelStoryKinds: StoryKind[] = [...(tour.length > 0 ? ["tour" as const] : []), ...(history.length > 0 ? ["history" as const] : [])];
   const panelStoryEntry = <StoryEntry variant="panel" kinds={panelStoryKinds} onOpen={(k) => openStory(k, "detail_panel")} />;
   const selectedRhone = feat?.kind === "rh" ? rhPlaces.find(e => e.id === feat.id) : undefined;
@@ -566,7 +577,12 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       const point: LngLat[] = [];
       let name = kind === "vineyard" ? translate("포도밭 구역") : id;
       let bbox: BBox | null = null;
-      if (kind === "origin") {
+      if (kind === "terroir") {
+        const owner = REGION_LIST.find(r => r.terroir?.places[id]);
+        if (!owner?.terroir) return;
+        name = owner.terroir.places[id].name;
+        setRegion(owner.id);
+      } else if (kind === "origin") {
         const o=ORIGINS[id];if(!o)return;name=o.name;bbox=o.boundary?.bbox??null;setRegion(o.region_id as RegionId);
       } else if (kind === "origin-unit") {
         const u=ORIGIN_CATALOG.units.find(u=>u.id===id); if(!u)return;
@@ -816,7 +832,10 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       const s = tour[i];
       if (!s) return;
       setTourIdx(i);
-      highlight([s.climat_id]);
+      if ("look_at" in s) {
+        setPickHL(EMPTY_PICK);
+        if (mapHandle.current) moveTourCamera(mapHandle.current, s.look_at);
+      } else highlight([s.climat_id]);
     },
     [tour, highlight],
   );
@@ -1051,7 +1070,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     </Suspense>
   );
   const storyChips = (
-    <StoryEntry variant="chips" kinds={chipStoryKinds} active={story}
+    <StoryEntry variant="chips" expert={!!tourRegion} kinds={chipStoryKinds} active={story}
       onOpen={kind => { closeDrawer(); openStory(kind); }}
       onClose={() => { closeDrawer(); closeStory(); }} />
   );
@@ -1116,7 +1135,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         onPickFeature={(k, id, stack) => {
           const estate=k==="producer" ? producers.find(p=>p.id===id)?.estate : undefined;
           const key=estate && estate.kind!=="climat" && estate.kind!=="origin" ? estate.kind+':'+estate.id : k+':'+id;
-          if(keptHighlights.some(item=>item.key===key)){removeHighlight(key);return;}
+          if(!hideKept && keptHighlights.some(item=>item.key===key)){removeHighlight(key);return;}
           entryPoint.current = "map";
           if(k==="commune") selectCommune(id);
           else if(k==="district") {setRegion(regionOf(k)!);clearExtra();setFeat({kind:k,id});setCollapsed(false);const box=districtBox(id);if(box)fly(box);}
@@ -1161,6 +1180,13 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         {text((narrow || !panelOpen || feat?.kind === "region") && index && (
           <RegionNavigation narrow={narrow} name={cfg.name} lead={storyChips}>
           <nav ref={regionChipsRef} className="region-chips" aria-label={translate("지역 바로가기")}>
+            {cfg.chips.includes("terroir") && cfg.terroir && (
+              <button className={`chip terroir-chip${layers.terroir ? " on" : ""}`} aria-pressed={layers.terroir}
+                onClick={() => {
+                  if (feat?.kind === "terroir") clearExtra();
+                  setLayers(l => ({ ...l, terroir: !l.terroir }));
+                }}>{translate("테루아 · 강과 전망 지점")}</button>
+            )}
             {text(switchable.length > 1 && (
               <span className="region-seg" role="radiogroup" aria-label={translate("지역")}>
                 {text(switchable.map((r) => (
@@ -1200,7 +1226,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
                 </select>,
               ];
               // tour and history live in the `lead` slot above, outside the scrolling strip
-              if (c === "tour" || c === "history") return [];
+              if (c === "terroir" || c === "expertTour" || c === "tour" || c === "history") return [];
               return CHATEAU_CLASSES.map(([k, label]) => (
                 <button
                   key={k}
@@ -1319,6 +1345,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}
         onZoom={()=>fly(selectedLieu.bbox)}
         wines={<PlaceWinesSection place={`champagne-lieu:${selectedLieu.id}`} title={translate("이 밭의 포도를 쓴 와인")} onPickWine={pickWine} onPickProducer={pickProducer}/>}/>}
+      {feat?.kind === "terroir" && cfg.terroir && <TerroirPanel data={cfg.terroir} id={feat.id} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>}
       {feat?.kind === "origin" && ORIGINS[feat.id] && <OriginPanel origin={ORIGINS[feat.id]} onPickUnit={id=>openFeature("origin-unit",id,true)} wines={<PlaceWinesSection place={`origin:${feat.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>}
       {feat?.kind === "origin-unit" && (()=>{const unit=ORIGIN_CATALOG.units.find(u=>u.id===feat.id);return unit&&<OriginUnitPanel unit={unit} onOrigin={()=>openFeature("origin",unit.origin_id)} wines={<PlaceWinesSection place={`origin-unit:${unit.id}`} title={translate("이 지리 구역의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>;})()}
       {feat?.kind === "municipality" && (() => {
@@ -1464,7 +1491,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         </div>
         <LayerSwitcher inline value={basemap} onChange={setBasemap} analysis={analysis} onAnalysis={setAnalysis} layers={activeLayers} onLayers={setLayers} region={cfg}/>
       </>} onClose={async()=>{await filmRestore.current?.();}} />}
-      {!narrow && !filming && <HighlightList items={keptHighlights} remove={removeHighlight} clear={()=>{setKeptHighlights([]);setSelectedId(null);clearExtra();}}/>}
+      {!narrow && !hideKept && <HighlightList items={keptHighlights} remove={removeHighlight} clear={()=>{setKeptHighlights([]);setSelectedId(null);clearExtra();}}/>}
       {exportOpen && mapHandle.current && <MapExport map={mapHandle.current} onClose={() => setExportOpen(false)} />}
       {text(error && <div className="error">{translate("데이터를 불러오지 못했습니다: ")}{text(error)}</div>)}
     </div>

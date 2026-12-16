@@ -30,7 +30,10 @@ export function TrustTag({ sources, label }: { sources?: Source[]; label?: strin
   return <span className={`trust ${r.cls}`}>{text(r.label)}</span>;
 }
 
-function host(url: string) {
+function sourceLabel(url: string) {
+  if (url === "https://api-features.ign.es/collections/administrativeunit") {
+    return "Obra derivada de Unidades Administrativas 2026 CC-BY 4.0 IGN España";
+  }
   try {
     return new URL(url).hostname.replace(/^www\./, "");
   } catch {
@@ -49,7 +52,7 @@ export function SourceLinks({ sources }: { sources: (Source | string)[] }) {
           <span key={url + i}>
             {text(i > 0 && " · ")}
             <a href={url} target="_blank" rel="noreferrer noopener">
-              {text(host(url))}
+              {text(sourceLabel(url))}
             </a>
           </span>
         );
@@ -317,7 +320,7 @@ export function ProducerPanel({
           <span className="badge" style={{ background: PRODUCER_COLOR, color: "#fff" }}>
             {text(kind)}
           </span>
-          <span className="muted">{text(p.village)}</span>
+          <span className="muted">{text(p.village)}{p.location_area && ` · ${p.location_area} DO`}</span>
           {p.registration && p.registration_source && <a className="link" href={p.registration_source}
             target="_blank" rel="noopener noreferrer" title={translate("등록 유형 출처")}>
             {p.registration} · {p.registration === "RM" ? "Récoltant Manipulant" : "Négociant Manipulant"}
@@ -344,6 +347,10 @@ export function ProducerPanel({
             ↗
           </span>{translate(" 공식 사이트 ")}</a>)}
       </div>
+      {p.expert_pick && <section className="place-sec expert-pick">
+        <h3>{p.expert_pick.title} · {translate("전문가 선정")}</h3>
+        <a href={p.expert_pick.url} target="_blank" rel="noreferrer">{p.expert_pick.credit}</a>
+      </section>}
       {!!p.vineyards?.length && <section className="place-sec">
         <h3>{translate("생산자가 소개한 포도밭")}</h3>
         <ul className="plain-list">{p.vineyards.map(place => <li key={place.id}><button className="link" onClick={() => onPickPlace(place)}>{place.name}</button></li>)}</ul>
@@ -361,6 +368,11 @@ export function ProducerPanel({
               {text(p.estate.name)}
             </button>
           </p>
+        ) : p.lonlat && p.expert_pick ? (
+          <>
+            <p className="note">{translate("전문가 지도에 표시된 생산자 위치입니다. 산지명은 지도상 위치를 나타내며 DO 인증이나 밭 소유를 뜻하지 않습니다.")}</p>
+            <SourceLinks sources={p.sources.filter(url => url !== p.expert_pick?.url)} />
+          </>
         ) : p.lonlat ? (
           <p className="story">
             {text(p.address)} <span className="muted">{translate(p.coord_src === "rvf-ban-housenumber" ? "· RVF에 공개된 생산자 주소를 BAN으로 확인한 위치입니다. 방문 가능 여부나 양조장 출입구를 보장하지 않습니다." : p.coord_src?.startsWith("ban") ? "· 공식 주소를 BAN으로 좌표 변환한 셀러 위치" : p.coord_src === "google-maps" ? "Google Maps에서 이름·주소를 대조한 생산자 대표 위치입니다. 소유자 GPS 실측점·밭·소유 경계가 아닙니다." : p.coord_src === "official-directory" ? "공식 자료로 확인한 생산자 대표 위치입니다. 실제 출입구·밭·소유 경계는 확인하지 않았습니다." : p.coord_src === "napa-county" ? "나파 카운티의 와이너리 등록 위치입니다. 방문 장소·밭·소유 경계를 보장하지 않습니다." : "생산자·와이너리 대표 위치입니다. 밭이나 소유 경계가 아닙니다.")}{text(p.coord_src === "ban-street" ? " (번지 없이 거리 단위라 오차가 큼)" : "")}</span>
@@ -393,7 +405,7 @@ export function ProducerPanel({
           <SourceLinks sources={p.sources} />
         </section>
       ) : (
-        <ProducerOnward p={p} onPickPlace={onPickPlace} onPickProducer={onPickProducer} onZoom={onZoom} />
+        !p.expert_pick && <ProducerOnward p={p} onPickPlace={onPickPlace} onPickProducer={onPickProducer} onZoom={onZoom} />
       )}
     </PanelShell>
   );
@@ -621,7 +633,7 @@ export function WinePanel({
 
 /** Bottom card stepping through the grand cru tour. */
 export function TourCard({ stops, index, onStep, onOpen, onClose }: { stops: TourStop[]; index: number; onStep: (i: number) => void; onOpen: (id: string) => void; onClose: () => void }) {
-  useLocale();
+  const locale = useLocale();
   const [auto, setAuto] = useState(false);
   useEffect(() => {
     if (!auto) return;
@@ -631,28 +643,30 @@ export function TourCard({ stops, index, onStep, onOpen, onClose }: { stops: Tou
   }, [auto, index, stops.length, onStep]);
   const s = stops[index];
   if (!s) return null;
+  const regional = "look_at" in s;
   return (
-    <section className="story-card tour-card" aria-label={translate("그랑 크뤼 투어")}>
+    <section className="story-card tour-card" aria-label={translate(regional ? "전문가 투어" : "그랑 크뤼 투어")}>
       <div className="story-hd">
-        <span>{translate("그랑 크뤼 투어 · 코트 드 뉘 북→남")}</span>
+        <span>{translate(regional ? "전문가 투어" : "그랑 크뤼 투어 · 코트 드 뉘 북→남")}</span>
         <Close onClose={onClose} />
       </div>
       <h4>
-        {text(index + 1)} / {text(stops.length)} · {text(s.name)}
+        {text(index + 1)} / {text(stops.length)} · {regional ? s.title[locale] : text(s.name)}
       </h4>
-      <p className="story">{text(s.text_ko)}</p>
-      <SourceLinks sources={s.sources} />
+      <p className="story">{regional ? s.text[locale] : text(s.text_ko)}</p>
+      {regional && <p className="sources"><a href={s.sources[0].url} target="_blank" rel="noreferrer">{s.credit}</a></p>}
+      <SourceLinks sources={regional ? s.sources.slice(1) : s.sources} />
       <div className="story-nav">
         <button onClick={() => onStep(index - 1)} disabled={index === 0}>{translate(" ← 이전 ")}</button>
         <button onClick={() => onStep(index + 1)} disabled={index + 1 >= stops.length}>{translate(" 다음 → ")}</button>
-        <button onClick={() => onOpen(s.climat_id)}>{translate("자세히")}</button>
+        {!regional && <button onClick={() => onOpen(s.climat_id)}>{translate("자세히")}</button>}
         <button onClick={() => setAuto(!auto)} aria-pressed={auto}>
           {text(auto ? "⏸ 멈춤" : "▶ 자동")}
         </button>
       </div>
       <div className="tour-dots" aria-hidden>
         {text(stops.map((x, i) => (
-          <i key={x.climat_id} className={i <= index ? "on" : ""} />
+          <i key={"look_at" in x ? i : x.climat_id} className={i <= index ? "on" : ""} />
         )))}
       </div>
     </section>

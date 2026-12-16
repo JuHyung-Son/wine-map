@@ -46,8 +46,17 @@ type ProducerProfile struct {
 	Sources []Source `json:"sources"`
 }
 
+// ExpertPick credits the selection, not a winery certification or review.
+type ExpertPick struct {
+	Title  string `json:"title"`
+	Credit string `json:"credit"`
+	URL    string `json:"url"`
+}
+
 // Producer is a domaine, château, maison or winery.
 type Producer struct {
+	ExpertPick    *ExpertPick      `json:"expert_pick,omitempty"`
+	LocationArea  string           `json:"location_area,omitempty"` // containing map area, not a wine appellation
 	Profile       *ProducerProfile `json:"profile,omitempty"`
 	SearchAliases []string         `json:"search_aliases,omitempty"`
 	ID            string           `json:"id"`
@@ -370,7 +379,7 @@ func (s *Server) placeIn(ref, region string) (Place, error) {
 }
 
 func knownRegion(r string) bool {
-	if r == "barolo" || r == "barbaresco" || r == "chianti-classico" || r == "etna" || r == "ribera" || r == "napa" || r == "sonoma" || r == "willamette" {
+	if r == "barolo" || r == "barbaresco" || r == "chianti-classico" || r == "etna" || r == "ribera" || r == "galicia" || r == "napa" || r == "sonoma" || r == "willamette" {
 		return true
 	}
 	for _, v := range placeRegion {
@@ -401,6 +410,12 @@ func (s *Server) buildWines(producers []Producer) (wines, error) {
 			return ws, fail("unknown source type %q", p.SourceType)
 		case !producerKinds[p.Kind]:
 			return ws, fail("unknown kind %q", p.Kind)
+		}
+		if pick := p.ExpertPick; pick != nil {
+			if strings.TrimSpace(pick.Title) == "" || strings.TrimSpace(pick.Credit) == "" ||
+				!strings.HasPrefix(pick.URL, "https://") || !slices.Contains(p.Sources, pick.URL) || p.Accessed == "" {
+				return ws, fail("expert pick requires a title, credit and dated source")
+			}
 		}
 		if p.Registration != "" {
 			if p.Region != "champagne" || (p.Registration != "RM" && p.Registration != "NM") || !strings.HasPrefix(p.RegistrationSource, "https://") {

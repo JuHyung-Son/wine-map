@@ -234,7 +234,8 @@ export function findGuide(path:string) {
 
 export function guideMapHref(lang:GuideLanguage, guide:RegionGuide) {
   const params=new URLSearchParams({lang,region:guide.region});
-  if(guide.item){params.set("kind",guide.item.kind);params.set("id",guide.item.id);}
+  if (guide.item?.kind === "origin" || guide.item?.kind === "origin-unit") params.set("focus", guide.item.id);
+  else if(guide.item){params.set("kind",guide.item.kind);params.set("id",guide.item.id);}
   return `/?${params}`;
 }
 

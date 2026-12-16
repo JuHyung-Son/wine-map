@@ -31,8 +31,9 @@ it('keeps continuous global imagery below zoom-gated regional detail',()=>{
 });
 it('includes all 118 official units and separates aging from geography',()=>{
  const r=REGION_LIST.find(r=>r.id==='ribera')!;
- expect(r.originInfo?.units).toHaveLength(118);
- expect(r.originInfo?.aging.map(a=>a.name)).toEqual(['Crianza','Reserva','Gran Reserva','Roble / Barrica']);
+ if(!r.originInfo || !('units' in r.originInfo)) throw Error('Missing official units');
+ expect(r.originInfo.units).toHaveLength(118);
+ expect(r.originInfo.aging.map(a=>a.name)).toEqual(['Crianza','Reserva','Gran Reserva','Roble / Barrica']);
  expect(r.boundary?.color).toBe('#b48aee');
 });
 
@@ -119,12 +120,13 @@ it('draws Rioja as the MAPA outline plus three zone fills whose colours match th
  const [doca,...zones]=fc.features.map(f=>f.properties);
  expect(doca).toMatchObject({D_DO:'DOCa Rioja',kind:'doca',fill_opacity:0});
  expect(zones.map(z=>[z.color,z.D_DO])).toEqual(r.areaLegend.items.slice(1));
- expect(r.originInfo?.units).toHaveLength(145);
- expect(r.originInfo?.aging.map(a=>a.name)).toEqual(['Crianza','Reserva','Gran Reserva']);
+ if(!r.originInfo || !('units' in r.originInfo)) throw Error('Missing official units');
+ expect(r.originInfo.units).toHaveLength(145);
+ expect(r.originInfo.aging.map(a=>a.name)).toEqual(['Crianza','Reserva','Gran Reserva']);
  const muni=JSON.parse(rawRiojaMunicipalities) as {features:{properties:{name:string}}[]};
  const names=new Set(muni.features.map(f=>f.properties.name));
  // every drawn municipality opens a panel listing at least one pliego name
- for(const n of names) expect(r.originInfo!.units.some(u=>u.municipality===n)).toBe(true);
+ for(const n of names) expect(r.originInfo.units.some(u=>u.municipality===n)).toBe(true);
  expect(names.has('Miranda de Ebro')).toBe(false);
 });
 it('draws the MAPA Priorat ring like a Spanish boundary and keeps the overview name',()=>{

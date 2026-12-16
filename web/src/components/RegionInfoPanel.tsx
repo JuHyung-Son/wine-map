@@ -2,12 +2,13 @@ import {useState,type ReactNode} from 'react';
 import type {RegionConfig} from '../regions';
 import {translate} from '../locale';
 import {PanelShell,Close} from './ExtraPanel';
+import {LabelGuides} from "./LabelGuides";
 import {OriginClassification} from './ItalyGuide';
 import {CollapsibleSection} from "./CollapsibleSection";
 import {VisitIntent} from "./VisitIntent";
 export function RegionInfoPanel({config,municipality,wines,onPickUnit,...shell}:{config:RegionConfig;municipality?:string;wines?:ReactNode;onPickUnit?:(id:string)=>void;collapsed:boolean;onClose:()=>void;onToggle:()=>void}){
  const [query,setQuery]=useState('');
- const info=config.originInfo;
+ const info=config.originInfo && "units" in config.originInfo ? config.originInfo : undefined;
  const units=info?.units.filter(u=>(!municipality||u.municipality===municipality)).filter(u=>`${u.name} ${u.municipality} ${u.province}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()))??[];
  return <PanelShell label="산지 정보" {...shell}>
   <header className="place-head"><h2>{municipality??translate(config.name)}</h2><Close onClose={shell.onClose}/></header>
@@ -21,6 +22,7 @@ export function RegionInfoPanel({config,municipality,wines,onPickUnit,...shell}:
   {config.elevation?.note&&<CollapsibleSection className="place-sec" section="region_terrain_note" title={translate("지형 자료")} preview={config.elevation.note}><p>{translate(config.elevation.note)}</p></CollapsibleSection>}
   {wines}
   {municipality&&config.municipalBoundary&&<section className="place-sec"><a href={config.municipalBoundary.sourceUrl} target="_blank" rel="noreferrer">{translate('행정 경계')}</a></section>}
+  {!municipality && <LabelGuides info={config.originInfo}/>}
   {info&&<>
    <section className="place-sec"><h3>{translate('공식 지리 단위')}</h3>
     <p>{translate(config.originUnitsNote??'규정에 기재된 지명입니다. 개별 구역 경계는 아직 없으며 품질 등급을 뜻하지 않습니다.')}</p>

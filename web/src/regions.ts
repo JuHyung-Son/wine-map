@@ -1,3 +1,5 @@
+import galiciaTerroir from "./data/galicia-terroir.json";
+import galiciaLabels from "./data/galiciaLabels.json";
 import riberaInfo from "./data/ribera.json";
 import riojaInfo from "./data/rioja.json";
 import {PRIORAT_COLORS,PRIORAT_VILLAGES,type PrioratIndex} from "./priorat";
@@ -44,7 +46,7 @@ export type RegionId = "barolo" | "barbaresco" | "chianti-classico" | "etna" | "
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro" | "crus";
 
 /** Top navigation: AOC selector, story cards, château class filters. */
-export type RegionChip = "origin" | "tour" | "history" | "chateauClasses" | "appellations";
+export type RegionChip = "terroir" | "origin" | "tour" | "expertTour" | "history" | "chateauClasses" | "appellations";
 
 export interface LegendRow {
   overview?: boolean;
@@ -88,7 +90,11 @@ export interface RegionConfig {
   /** byOrigin: each boundary feature identifies a separate origin in the catalog. */
   boundary?: {url:string; color:string; byOrigin?:boolean; attribution:string; approx?:boolean; maxzoom?:number; labelMaxzoom?:number};
   municipalBoundary?: {url:string; attribution:string; sourceUrl:string; note?:string; legend?:LegendRow};
-  originInfo?: typeof riberaInfo;
+  terroir?: {
+    url: string; source: string; source_url: string;
+    places: Record<string, {name: string; note?: Record<"ko" | "en" | "ja", string>}>;
+  };
+  originInfo?: typeof riberaInfo | { labelGuides: typeof galiciaLabels };
   /** Note under the listed place names; defaults to saying their own boundaries are not mapped. */
   originUnitsNote?: string;
   originClassification?: OriginDefinition;
@@ -256,6 +262,8 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   galicia: {
+    originInfo: {labelGuides: galiciaLabels},
+    terroir: galiciaTerroir,
     id:"galicia", name:"갈리시아", box:[-9.02,41.76,-6.65,42.98], mobilePadding:20,
     boundary:{
       url:"/data/galicia-boundary.geojson", byOrigin:true, color:"#e8d6b0",
@@ -270,7 +278,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
       attribution:'<a href="https://b2w.wine">Expert notes & subzone outlines: Simone Popov & Ben Baranowski (b2w.wine)</a>',
       legend:{name:"서브존",title:"서브존",items:[["#ffdc96","≈ 서브존 · 참고 경계"]],note:"점선은 서브존의 참고 경계입니다. 법정 경계나 포도밭의 소유 범위가 아닙니다. Expert notes & subzone outlines: Simone Popov & Ben Baranowski (b2w.wine)"},
     },
-    overlays:[],chips:[],appellationKind:"none",features:[],
+    overlays:["domaines"],chips:["origin","terroir","expertTour"],appellationKind:"none",features:[],
     elevation:{tiles:"/ign/maps/galicia-terrain/{z}/{x}/{y}",bounds:[-9.7,39.4,-5.8,45.3],encoding:"terrarium",maxzoom:15,tileSize:256,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },

@@ -3,6 +3,7 @@ import {regionBoundaries,geographicalBoundaries,spainBasemap,overviewSatellite,r
 import {prioratSources,prioratLayers,prioratBasemap} from "./prioratLayers";
 import { CARTOGRAPHY as C } from "./cartography";
 import { champagneSources, champagneLayers, type ChampagneMapData } from "./champagneLayers";
+import { terroirLayers } from "./terroirLayers";
 import { FRANCE_ELEVATION, REGION_LIST, AVA_REGIONS, type RegionConfig } from "../regions";
 import type { FeatureCollection } from "geojson";
 import type {
@@ -636,6 +637,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
   const subzones = geographicalBoundaries(multiOrigin,o.layers.grades,o.pick.geography,base === "satellite");
   const plans = regionalBackgrounds(REGION_LIST, base);
   const context = regionalContext(REGION_LIST, base === "satellite");
+  const terroir = terroirLayers(REGION_LIST, o.layers.terroir);
   const france = franceStyle(!!o.franceAvailable, o.layers.grades, o.pick.france ?? [], base);
   const detailLayer = (layer: LayerSpecification): LayerSpecification => base === "satellite" && layer.type === "raster" ? {...layer,minzoom:Math.max(10,layer.minzoom??0),paint:{...layer.paint,"raster-opacity":DETAIL_OPACITY}} : layer;
   const baseSources = Object.fromEntries(
@@ -665,7 +667,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
     // self-hosted Source Sans Pro glyphs (public/fonts) for both basemaps
     glyphs: `${o.origin}/fonts/{fontstack}/{range}.pbf`,
     // MapLibre never retries a failed tile: every same-origin tile source goes through the retrying protocol.
-    sources: retrySameOriginSources({ ...overview.sources, ...baseSources, ...sources, ...plans.sources, ...context.sources, ...spainBasemap(base).sources, ...boundaries.sources, ...geography.sources, ...origins.sources, ...subzones.sources, ...france.sources, ...(o.config?.priorat ? prioratBasemap(base).sources : {}) } as Record<string, SourceSpecification & { tiles?: string[] }>, o.origin) as Record<string, SourceSpecification>,
+    sources: retrySameOriginSources({ ...overview.sources, ...baseSources, ...sources, ...plans.sources, ...context.sources, ...spainBasemap(base).sources, ...boundaries.sources, ...geography.sources, ...origins.sources, ...subzones.sources, ...terroir.sources, ...france.sources, ...(o.config?.priorat ? prioratBasemap(base).sources : {}) } as Record<string, SourceSpecification & { tiles?: string[] }>, o.origin) as Record<string, SourceSpecification>,
     layers: [
       ...baseStyle.layers.slice(0, split).filter(l=>l.type==="background"),
       ...overview.layers,
@@ -682,8 +684,10 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
       ...underLayers(base, sel, o),
       // Keep reference dashes above shaded relief, with parent names above subzones.
       ...origins.layers.filter(l => l.type === "fill"),
+      ...terroir.layers.filter(l => l.type === "line"),
       ...subzones.layers,
       ...origins.layers.filter(l => l.type !== "fill"),
+      ...terroir.layers.filter(l => l.type !== "line"),
       ...baseStyle.layers.slice(split),
       ...context.layers.filter(l=>l.type!=="fill"),
       ...labelLayers(base).filter(l=>l.id!=="region-origin-label"),

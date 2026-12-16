@@ -1,3 +1,4 @@
+import {terroirLegend} from "./terroirLayers";
 import {CARTOGRAPHY as C, REGION_DETAIL_ZOOM} from "./cartography";
 import type {Map as MLMap} from 'maplibre-gl';
 import {AVA_REGIONS, REGION_LIST, type LegendRow} from '../regions';
@@ -8,7 +9,7 @@ import {FRANCE_GRAND_CRU_COLOR, FRANCE_OVERVIEW_END} from './franceLayers';
 export interface VisibleLegend {overview?:boolean; layers:string[]; avaRegions:string[]; franceRegions?:string[]; franceDetail?:boolean; franceGrandCru?:boolean; franceCru?:boolean}
 const CRU_IDS=new Set(REGION_LIST.flatMap(r=>r.france?.crus?.items.map(i=>i.id)??[]));
 export const EMPTY_LEGEND:VisibleLegend={layers:[],avaRegions:[]};
-const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.municipalBoundary?.legend?[`${r.id}-municipal-boundary-outline`]:[]),...(r.geographicalBoundaries?[`${r.geographicalBoundaries.id}-geography-fill`,`${r.geographicalBoundaries.id}-geography-outline`]:[]),...(r.pointLegendLayers??[]),...(r.contextMap?[`${r.contextMap.id}-fill`,`${r.contextMap.id}-outline`,`${r.contextMap.id}-label`]:[])])), 'vineyard-fill','vineyard-line','vineyard-dot','geol-fill'];
+const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.terroir?[`${r.id}-terroir-river`,`${r.id}-terroir-view`]:[]),...(r.municipalBoundary?.legend?[`${r.id}-municipal-boundary-outline`]:[]),...(r.geographicalBoundaries?[`${r.geographicalBoundaries.id}-geography-fill`,`${r.geographicalBoundaries.id}-geography-outline`]:[]),...(r.pointLegendLayers??[]),...(r.contextMap?[`${r.contextMap.id}-fill`,`${r.contextMap.id}-outline`,`${r.contextMap.id}-label`]:[])])), 'vineyard-fill','vineyard-line','vineyard-dot','geol-fill'];
 
 export function readVisibleLegend(map:MLMap):VisibleLegend {
  const zoom=map.getZoom();
@@ -38,6 +39,7 @@ export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisI
  const rows:LegendRow[]=[];
  const contexts=new Set<string>();
  for(const r of REGION_LIST) {
+  if(r.terroir && has([`${r.id}-terroir-river`,`${r.id}-terroir-view`])) rows.push({name:"테루아",title:"테루아",items:terroirLegend,overview:visible.overview});
   if(r.contextMap&&!contexts.has(r.contextMap.id)&&has([`${r.contextMap.id}-fill`,`${r.contextMap.id}-outline`,`${r.contextMap.id}-label`])) {rows.push({...r.contextMap.legend,overview:true});contexts.add(r.contextMap.id);}
   if(r.geographicalBoundaries&&has([`${r.geographicalBoundaries.id}-geography-fill`,`${r.geographicalBoundaries.id}-geography-outline`]))rows.push({...r.geographicalBoundaries.legend,overview:visible.overview,items:r.geographicalBoundaries.legend.items.map(([,label])=>[r.geographicalBoundaries!.color??(base==='satellite'?'#e9ddc8':'#6e5b4b'),label])});
   if(r.municipalBoundary?.legend&&has([`${r.id}-municipal-boundary-outline`]))rows.push(r.municipalBoundary.legend);

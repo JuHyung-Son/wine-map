@@ -22,7 +22,10 @@ try{
    assert.ok(sitemap.includes('https://winegis.com'+path));
    const link=await p.locator('.region-map-link').getAttribute('href');
    const q=new URL(link,base).searchParams;
-   assert.equal(q.get('kind'),g.item.kind);assert.equal(q.get('id'),g.item.id);assert.equal(q.get('lang'),lang);
+   assert.equal(q.get('lang'),lang);
+   assert.equal(q.get('region'),g.region);
+   if (g.item.kind==='origin'||g.item.kind==='origin-unit') assert.equal(q.get('focus'),g.item.id);
+   else { assert.equal(q.get('kind'),g.item.kind);assert.equal(q.get('id'),g.item.id); }
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,path);
    if(lang==='en')assert.doesNotMatch(await p.locator('main').innerText(),/[가-힣]/);
    for(const l of ['ko','en']) assert.equal(await p.locator(`link[hreflang=${l}]`).getAttribute('href'),'https://winegis.com'+path.replace('/'+lang+'/', '/'+l+'/'));
@@ -31,7 +34,13 @@ try{
   await c.close();
  }
  // Every advertised item exists in the server data; missing connections cannot silently pass.
+ const catalog=await (await fetch(base+'/api/origins')).json();
  for(const g of entities){
+  if(g.item.kind==='origin'||g.item.kind==='origin-unit'){
+   const entries=g.item.kind==='origin'?catalog.origins:catalog.units;
+   assert.ok(entries.some(x=>x.id===g.item.id&&x.boundary?.bbox),g.slug);
+   continue;
+  }
   const res=await fetch(`${base}/api/${g.item.kind}/${g.item.id}`);
   assert.equal(res.status,200,g.slug);assert.equal((await res.json()).id,g.item.id);
  }

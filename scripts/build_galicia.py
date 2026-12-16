@@ -113,6 +113,43 @@ def features(name, parent, parts, source):
         yield {"type": "Feature", "properties": data, "geometry": mapping(geom)}
 
 
+def terroir_features(path):
+    catalog = json.loads((OUT.parents[1] / "src/data/galicia-terroir.json").read_text())
+    ids = {
+        "Rio Avia": "avia", "Rio Arnoia": "arnoia", "Rio SIl": "sil", "Rio Bibei": "bibei",
+        "Rio Miño": "mino", "Rio Tamega": "tamega", "Rio Umia": "umia",
+        "Porto de O Grove View": "o-grove", "Martin Codax Pergolas": "parral",
+        "Pazo de Senorans Horreo": "horreo", "Castro de Barona View": "barona",
+        "Cathedral de Santiago de Compostela View": "santiago", "Pena de Trevinca View": "trevinca",
+        "Cabeza de Manzaneda": "manzaneda", "Pico Maluro": "maluro",
+    }
+    ns = {"": "http://www.opengis.net/kml/2.2"}
+    found = set()
+    for parent in ET.parse(path).findall(".//Folder", ns):
+        folder = {"Terroir": "Rivers", "Explore": "Views"}.get(parent.findtext("name", namespaces=ns))
+        if not folder:
+            continue
+        for mark in parent.findall(f"Folder[name='{folder}']/Placemark", ns):
+            has_text = bool((mark.findtext("description", namespaces=ns) or "").strip())
+            if folder == "Views" and not has_text:
+                continue
+            geom = "Point" if folder == "Views" else "LineString"
+            key = "galicia-" + ids[mark.findtext("name", namespaces=ns)]
+            place = catalog["places"][key]
+            if key in found or has_text != ("note" in place):
+                raise ValueError(f"Duplicate or unexpected note: {key}")
+            found.add(key)
+            raw = mark.findtext(f"{geom}/coordinates", namespaces=ns)
+            coords = [[round(float(n), 6) for n in pair.split(",")[:2]] for pair in raw.split()]
+            if not all(-9.7 < x < -6.4 and 41.5 < y < 43.5 for x, y in coords):
+                raise ValueError(f"Invalid coordinates: {key}")
+            props = {"id": key, "name": place["name"], **KML, "accessed": catalog["accessed"]}
+            yield {"type": "Feature", "properties": props,
+                   "geometry": {"type": geom, "coordinates": coords[0] if geom == "Point" else coords}}
+    if found != catalog["places"].keys():
+        raise ValueError(f"Missing features: {catalog['places'].keys() - found}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("kml", type=Path)
@@ -129,7 +166,7 @@ def main():
             origins.extend(features(name, name, kml[name + " DO"], KML))
         for unit, key in SUBZONES.get(name, {}).items():
             units.extend(features(unit, name, kml[key], KML))
-    for key, rows in [("boundary", origins), ("subzones", units)]:
+    for key, rows in [("boundary", origins), ("subzones", units), ("terroir", list(terroir_features(args.kml)))]:
         collection = {"type": "FeatureCollection", "features": rows}
         (OUT / f"galicia-{key}.geojson").write_text(json.dumps(collection, ensure_ascii=False, separators=(",", ":")) + "\n")
 
