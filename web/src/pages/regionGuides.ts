@@ -196,6 +196,12 @@ export const REGION_GUIDES = [
     {name:"BOE · Orden APA/994/2026, Viñedos Singulares", url:"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19834"},
     {name:"MAPA · Three new Viñedos Singulares, 167 in total (24 Sep 2026)", url:"https://www.mapa.gob.es/dam/mapa/contenido/prensa/notas-de-prensa/documentos/documentos-2026/26-09-24-vi-edos-singulares-2026.pdf"},
   ]},
+  {slug:'galicia', reviewed:'2026-12-16', label:'갈리시아 와인 지도', region:'galicia', sources:[
+    {name:"Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)", url:"https://b2w.wine"},
+    {name:"Ministerio de Agricultura, Pesca y Alimentación (MAPA) · Zonas de Calidad Diferenciada: Vinos (2014, CC BY 4.0)", url:"https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos"},
+    {name:"AGACAL · DOP Rías Baixas (2024-07)", url:"https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf"},
+    {name:"Xunta de Galicia · DOP Ribeira Sacra (2024-05)", url:"https://www.xunta.gal/dog/Publicados/2024/20240516/AnuncioG0528-070524-0001_es.html"},
+  ]},
 ] as const;
 /** `hold` marks a generated page that fails the minimum quality bar (web/guideQuality.ts, #12): it is noindex and left out of the sitemap, hreflang and internal link lists. */
 export type RegionGuide = {slug:string; label:string; region:string; sources:readonly {name:string;url:string}[]; reviewed?:string; item?:{kind:string;id:string}; hold?:string};

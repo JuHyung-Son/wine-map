@@ -38,7 +38,7 @@ export const FRANCE_ELEVATION: NonNullable<RegionConfig["elevation"]> = {
 };
 
 export type FranceRegionId = typeof FRANCE_REGION_SPECS[number][0];
-export type RegionId = "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
+export type RegionId = "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
 
 /** A map overlay that needs region-specific data. */
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro" | "crus";
@@ -85,7 +85,8 @@ export interface RegionConfig {
   id: RegionId;
   france?: { color: string; detailColor?: string; crus?: FranceCruLayer };
   priorat?: PrioratIndex;
-  boundary?: {url:string; color:string; attribution:string; approx?:boolean; maxzoom?:number; labelMaxzoom?:number};
+  /** byOrigin: each boundary feature identifies a separate origin in the catalog. */
+  boundary?: {url:string; color:string; byOrigin?:boolean; attribution:string; approx?:boolean; maxzoom?:number; labelMaxzoom?:number};
   municipalBoundary?: {url:string; attribution:string; sourceUrl:string; note?:string; legend?:LegendRow};
   originInfo?: typeof riberaInfo;
   /** Note under the listed place names; defaults to saying their own boundaries are not mapped. */
@@ -100,6 +101,8 @@ export interface RegionConfig {
   name: string;
   /** camera box when switching to the region */
   box: BBox;
+  /** Side padding for a phone overview with densely grouped labels. */
+  mobilePadding?: number;
   /** Editorial label anchors, not legal boundaries; visible independently of selection. */
   overviewLabels?: { id: string; name: string; center: [number, number] }[];
   /** the "grades" overlay: its layer-card label and legend */
@@ -252,6 +255,25 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     elevation:{tiles:"/ign/maps/rioja-terrain/{z}/{x}/{y}",bounds:[-3.3,41.8,-1.5,42.9],encoding:"terrarium",maxzoom:15,tileSize:256,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
+  galicia: {
+    id:"galicia", name:"갈리시아", box:[-9.02,41.76,-6.65,42.98], mobilePadding:20,
+    boundary:{
+      url:"/data/galicia-boundary.geojson", byOrigin:true, color:"#e8d6b0",
+      attribution:'<a href="https://b2w.wine">DO outlines: Simone Popov and Ben Baranowski</a> · <a href="https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos">Rías Baixas DO outline: Ministerio de Agricultura, Pesca y Alimentación (MAPA), CC BY 4.0, 2014</a>',
+    },
+    areaLabel:"DO 산지 경계", legendLayers:["galicia-boundary-fill","galicia-boundary-outline"],
+    areaLegend:{name:"갈리시아 DO",title:"갈리시아 DO",items:[
+      ["#62c4ef","Rías Baixas"],["#ef9278","Ribeira Sacra"],["#91ce81","Ribeiro"],["#d4a1ef","Valdeorras"],["#f1c362","Monterrei"],
+    ],note:"색은 산지 구분이며 품질 등급이 아닙니다. Rías Baixas DO outline: Ministerio de Agricultura, Pesca y Alimentación (MAPA), CC BY 4.0, 2014"},
+    geographicalBoundaries:{
+      id:"galicia-subzones",url:"/data/galicia-subzones.geojson",minzoom:6,labelMinzoom:6,color:"#ffdc96",fillOpacity:0.16,
+      attribution:'<a href="https://b2w.wine">Expert notes & subzone outlines: Simone Popov & Ben Baranowski (b2w.wine)</a>',
+      legend:{name:"서브존",title:"서브존",items:[["#ffdc96","≈ 서브존 · 참고 경계"]],note:"점선은 서브존의 참고 경계입니다. 법정 경계나 포도밭의 소유 범위가 아닙니다. Expert notes & subzone outlines: Simone Popov & Ben Baranowski (b2w.wine)"},
+    },
+    overlays:[],chips:[],appellationKind:"none",features:[],
+    elevation:{tiles:"/ign/maps/galicia-terrain/{z}/{x}/{y}",bounds:[-9.7,39.4,-5.8,45.3],encoding:"terrarium",maxzoom:15,tileSize:256,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
+    terrain:{view3d:true,dem:true,analysis:false,profile:false},
+  },
   priorat: {
     id:"priorat", name:"프리오랏", box:[0.70,41.13,0.93,41.29],
     // MAPA CDZ_Vinos DO70 (CC BY 4.0, March 2014), the same collection as the Rioja ring.
@@ -374,7 +396,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   },
 };
 
-export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna];
+export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna];
 
 export const AVA_REGIONS = REGION_LIST.filter(r => r.appellationKind === "ava");
 
@@ -383,3 +405,10 @@ export const CLIMAT_REGION: RegionId = "burgundy";
 
 /** The region a map feature belongs to, if any. */
 export const regionOf = (kind: FeatureKind): RegionId | null => REGION_LIST.find((r) => r.features.includes(kind))?.id ?? null;
+
+export function geographyPick(kind: FeatureKind, id: string): string[] {
+  if (kind === "origin-unit") return [id];
+  if (kind !== "origin") return [];
+  const region = ORIGINS[id]?.region_id as RegionId;
+  return REGIONS[region]?.boundary?.byOrigin ? [id] : [];
+}

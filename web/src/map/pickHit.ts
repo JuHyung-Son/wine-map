@@ -72,6 +72,12 @@ export function chooseMapHit(feats: readonly MapFeature[], q: HitQuery): MapHit 
   // climat selects the climat
   const origin = top("region-origin-label");
   if (origin) return { kind: "region", id: String(props(origin).regionId), name: String(props(origin).name) };
+  // A denomination label can sit on top of one of its subzones.
+  for (const layer of q.regionLayers) {
+    if (!layer.endsWith("-boundary-label")) continue;
+    const f = top(layer);
+    if (f && props(f).origin_id) return { kind: "origin", id: props(f).origin_id, name: props(f).name };
+  }
   const franceCru = top("france-cru-overview-label");
   if (franceCru) return { kind: "fr", id: String(props(franceCru).id), name: String(props(franceCru).name) };
   const franceRegion = top("france-overview-label");
@@ -141,6 +147,8 @@ export function chooseMapHit(feats: readonly MapFeature[], q: HitQuery): MapHit 
   }
   for (const id of q.regionLayers) {
     const f = top(id);
+    if (!id.endsWith("-boundary-fill")) continue;
+    if (f && props(f).origin_id) return { kind: "origin", id: props(f).origin_id, name: props(f).name };
     if (f) return { kind: "region", id: id.replace("-boundary-fill", ""), name: String(props(f).D_DO) };
   }
   // A regional appellation is only an outline hit. The communal fill still wins

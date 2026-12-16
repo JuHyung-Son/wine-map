@@ -81,6 +81,7 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `priorat` | Priorat | `/en/regions/priorat` |
 | `ribera` | Ribera del Duero | `/en/regions/ribera-del-duero` |
 | `rioja` | Rioja | `/en/regions/rioja` |
+| `galicia` | Galicia | `/en/regions/galicia` |
 | `barolo` | Barolo | `/en/regions/barolo` |
 | `barbaresco` | Barbaresco | `/en/regions/barbaresco` |
 | `chianti-classico` | Chianti Classico | `/en/regions/chianti-classico` |

@@ -169,6 +169,7 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
   expect(mappedAreas('priorat')).toBe(12);
   expect(mappedAreas('ribera')).toBeGreaterThanOrEqual(QUALITY.minMappedAreas);
   expect(mappedAreas('rioja')).toBe(140);
+  expect(mappedAreas('galicia')).toBe(15);
   expect(mappedAreas('bordeaux')).toBeNull();
  });
  it('lists the sitemap as one URL per language for every guide without a hold',()=>{
@@ -177,6 +178,7 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
   expect(SITEMAP_PATHS).toHaveLength(1+INFO_PATHS.length+listed.length*GUIDE_LANGUAGES.length);
   for(const g of ALL_GUIDES.filter(g=>g.hold)) for(const l of GUIDE_LANGUAGES) expect(SITEMAP_PATHS).not.toContain(guidePath(l,g.slug));
   const xml=sitemapXML();
+  for(const lang of GUIDE_LANGUAGES) expect(xml).toContain(`<loc>https://winegis.com/${lang}/regions/galicia</loc>`);
   expect(xml.match(/<loc>/g)).toHaveLength(SITEMAP_PATHS.length);
  });
  it('keeps sitemap hreflang identical to the page markup',()=>{

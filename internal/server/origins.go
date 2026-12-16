@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/url"
 	"path/filepath"
+	"strings"
 	"time"
 )
 
@@ -29,12 +30,19 @@ type OriginBoundary struct {
 	License string       `json:"license"`
 	Approx  bool         `json:"approx"`
 }
+type ExpertNote struct {
+	SummaryKO string         `json:"summary_ko"`
+	SummaryEN string         `json:"summary_en"`
+	SummaryJA string         `json:"summary_ja"`
+	Sources   []OriginSource `json:"sources"`
+}
 type OriginDefinition struct {
-	ID          string `json:"id"`
-	Country     string `json:"country"`
-	RegionID    string `json:"region_id"`
-	Name        string `json:"name"`
-	Designation string `json:"designation"`
+	ExpertNote  *ExpertNote `json:"expert_note,omitempty"`
+	ID          string      `json:"id"`
+	Country     string      `json:"country"`
+	RegionID    string      `json:"region_id"`
+	Name        string      `json:"name"`
+	Designation string      `json:"designation"`
 	Geography   struct {
 		Term        string `json:"term"`
 		Description string `json:"description"`
@@ -52,6 +60,7 @@ type LegalDefinition struct {
 	Source OriginSource `json:"source"`
 }
 type GeographicalUnit struct {
+	ExpertNote      *ExpertNote      `json:"expert_note,omitempty"`
 	ContextBoundary *OriginBoundary  `json:"context_boundary,omitempty"`
 	LegalDefinition *LegalDefinition `json:"legal_definition,omitempty"`
 	Municipality    string           `json:"municipality,omitempty"`
@@ -86,21 +95,26 @@ func validateOriginCatalog(c OriginCatalog) error {
 		}
 		return true
 	}
+	noteOK := func(n *ExpertNote) bool {
+		return n == nil || (strings.TrimSpace(n.SummaryKO) != "" && strings.TrimSpace(n.SummaryEN) != "" && strings.TrimSpace(n.SummaryJA) != "" && sourcesOK(n.Sources))
+	}
+	designations := map[string]map[string]bool{"IT": set("DOCG", "DOC", "IGT"), "ES": set("DO")}
+	kinds := map[string]map[string]bool{"IT": set("MGA", "UGA", "Contrada", "Sottozona"), "ES": set("Subzona")}
 	boundaryOK := func(b *OriginBoundary, meaning string) bool {
 		return b == nil || (b.Meaning == meaning && b.License != "" && b.URL != "" && validOriginSource(b.Source))
 	}
 	for _, o := range c.Origins {
-		if o.ID == "" || origins[o.ID].ID != "" || o.Country != "IT" || o.RegionID == "" || o.Name == "" {
+		if o.ID == "" || origins[o.ID].ID != "" || o.RegionID == "" || o.Name == "" {
 			return fmt.Errorf("invalid or duplicate origin %q", o.ID)
 		}
-		if !set("DOCG", "DOC", "IGT")[o.Designation] || !set("not_collected", "partial", "complete")[o.UnitsStatus] || o.Geography.Term == "" || o.Geography.Description == "" || o.Wine.Description == "" || !sourcesOK(o.Sources) || !boundaryOK(o.Boundary, "appellation") {
+		if !designations[o.Country][o.Designation] || !noteOK(o.ExpertNote) || !set("not_collected", "partial", "complete")[o.UnitsStatus] || o.Geography.Term == "" || o.Geography.Description == "" || o.Wine.Description == "" || !sourcesOK(o.Sources) || !boundaryOK(o.Boundary, "appellation") {
 			return fmt.Errorf("invalid origin classification or provenance %q", o.ID)
 		}
 		origins[o.ID] = o
 	}
 	for _, u := range c.Units {
 		o, ok := origins[u.OriginID]
-		if u.ID == "" || units[u.ID] || !ok || u.Name == "" || !set("MGA", "UGA", "Contrada", "Sottozona")[u.Kind] || u.Kind != o.Geography.Term || !sourcesOK(u.Sources) || !boundaryOK(u.Boundary, "geographical_unit") {
+		if u.ID == "" || units[u.ID] || !ok || u.Name == "" || !kinds[o.Country][u.Kind] || !noteOK(u.ExpertNote) || u.Kind != o.Geography.Term || !sourcesOK(u.Sources) || !boundaryOK(u.Boundary, "geographical_unit") {
 			return fmt.Errorf("invalid geographical unit %q", u.ID)
 		}
 		if b := u.ContextBoundary; b != nil && (!boundaryOK(b, "municipal_production_context") || !b.Approx || b.Note == "") {
@@ -129,4 +143,29 @@ func loadOriginCatalog(dir string) (*OriginCatalog, error) {
 		return nil, fmt.Errorf("origins.json: %w", err)
 	}
 	return &c, nil
+}
+
+// Only mapped origins and units can frame the map from a search result.
+func (s *Server) searchOrigins(nq string) []Result {
+	if s.origins == nil || nq == "" {
+		return nil
+	}
+	var results []Result
+	add := func(kind, id, name, category, region string, boundary *OriginBoundary) {
+		if boundary == nil || boundary.BBox == nil {
+			return
+		}
+		if score := latinScore(normalize(name), nq); score > 0 {
+			results = append(results, Result{Type: kind, ID: id, Name: name, Category: category, Region: region, Score: score, BBox: boundary.BBox})
+		}
+	}
+	regions := make(map[string]string, len(s.origins.Origins))
+	for _, o := range s.origins.Origins {
+		regions[o.ID] = o.RegionID
+		add("origin", o.ID, o.Name, o.Designation, o.RegionID, o.Boundary)
+	}
+	for _, u := range s.origins.Units {
+		add("origin-unit", u.ID, u.Name, u.Kind, regions[u.OriginID], u.Boundary)
+	}
+	return results
 }

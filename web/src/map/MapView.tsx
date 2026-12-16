@@ -40,6 +40,8 @@ import { franceOverview } from "./franceLayers";
 import { bordeauxStack } from "./bordeauxStack";
 import { avaLabelHit, chooseMapHit, type MapHit } from "./pickHit";
 
+const originLabelLayers = Object.values(REGIONS).filter(r => r.boundary?.byOrigin).map(r => `${r.id}-boundary-label`);
+
 export interface FocusRequest {
   bbox: [number, number, number, number];
   key: number;
@@ -317,7 +319,8 @@ export function MapView(props: Props) {
       style: props.config.basemapProvider === "usgs" ? compose(usgsStyle(basemap), basemap, overlays()) : basemap === "satellite" ? compose(satelliteStyle(), "satellite", overlays()) : {version:8,sources:{},layers:[]},
       center: [4.86, 47.12],
       zoom: 9.3,
-      ...(props.initialBounds ? {bounds:props.initialBounds,fitBoundsOptions:{padding:40}} : {}),
+      ...(props.initialBounds ? {bounds:props.initialBounds,fitBoundsOptions:{padding:
+        window.matchMedia("(max-width: 720px)").matches ? props.config.mobilePadding ?? 40 : 40}} : {}),
       ...props.initialCamera,
       minZoom: 5,
       maxZoom: 18,
@@ -481,7 +484,7 @@ export function MapView(props: Props) {
     type Hit = MapHit;
     const shown = (id: string) => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none";
     const pickHit = (point: maplibregl.PointLike): Hit | null => {
-      const regionLayers=map.getStyle().layers.filter(l=>l.id.endsWith("-boundary-fill")).map(l=>l.id);
+      const regionLayers=map.getStyle().layers.filter(l=>l.id.endsWith("-boundary-fill") || originLabelLayers.includes(l.id)).map(l=>l.id);
       const municipalLayers=map.getStyle().layers.filter(l=>/-municipal-boundary-(hit|label|outline)$/.test(l.id)).map(l=>l.id);
       const geoLayers=map.getStyle().layers.filter(l=>/-geography-(fill|label)$/.test(l.id)).map(l=>l.id);
       const layers = [...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-cru-label", "cp-cru-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "bx-parent-hit", "ava-parent-label", "ava-selected-label", "ava-label", "ava-fill", "france-cru-overview-label", "france-overview-label", "france-label", "france-fill"].filter(shown);
@@ -905,7 +908,7 @@ export function MapView(props: Props) {
       if (map.getLayer("vineyard-point-pick")) map.setFilter("vineyard-point-pick",["all",["==",["get","location_kind"],"point"],vineyardPickFilter(p.vineyard ?? [])]);
       if (map.getLayer("vineyard-pick")) map.setFilter("vineyard-pick",["all",["!=",["geometry-type"],"Point"],vineyardPickFilter(p.vineyard ?? [])]);
       for (const id of ["ava-pick", "ava-selected-label"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.ava));
-      for (const layer of map.getStyle().layers) if(layer.id.endsWith("-geography-pick")) map.setFilter(layer.id,idsFilter(p.geography ?? []));
+      for (const layer of map.getStyle().layers) if(layer.id.endsWith("-geography-pick") || layer.id.endsWith("-boundary-pick")) map.setFilter(layer.id,idsFilter(p.geography ?? []));
       if (map.getLayer("bx-pick")) map.setFilter("bx-pick", idsFilter(p.bordeaux));
       if (map.getLayer("climat-pick")) map.setFilter("climat-pick", idsFilter(p.climats));
       (map.getSource("pick") as maplibregl.GeoJSONSource | undefined)?.setData(p.point);
@@ -964,13 +967,15 @@ export function MapView(props: Props) {
         ? { pitch: Math.max(map.getPitch(), 50), bearing: map.getBearing() }
         : { pitch: 0, bearing: 0 };
     const pad = 80;
+    const config = state.current.config;
+    const side = map.getCanvas().clientWidth <= 720 && focus.bbox.every((v,i) => v === config.box[i]) ? config.mobilePadding ?? pad : pad;
     const { left = 0, bottom = 0 } = state.current.inset;
     const cam = map.cameraForBounds(
       [
         [w, s],
         [e, n],
       ],
-      { padding: { top: pad, right: pad, bottom: pad + bottom, left: pad + left }, maxZoom: 15.5, ...tilt },
+      { padding: { top: pad, right: side, bottom: pad + bottom, left: side + left }, maxZoom: 15.5, ...tilt },
     );
     if (!cam) return;
     if (reduceMotion()) map.jumpTo({ ...cam, ...tilt });

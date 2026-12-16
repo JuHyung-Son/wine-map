@@ -3,6 +3,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {createElement} from 'react';
 import {ORIGIN_CATALOG,ORIGINS,euOriginScheme} from './origins';
 import {OriginClassification} from './components/ItalyGuide';
+import {OriginPanel,OriginUnitPanel} from './components/OriginUnitPanel';
 import {REGION_LIST} from './regions';
 import {regionalContext} from './map/regionBoundaryLayers';
 import {visibleLegendRows} from './map/legend';
@@ -13,9 +14,10 @@ describe('source-backed origin registry',()=>{
   expect(ORIGIN_CATALOG.version).toBe(1);
   for(const origin of ORIGIN_CATALOG.origins) {
    expect(REGION_LIST.find(r=>r.id===origin.region_id)).toBeDefined();
-   if(origin.designation!=="IGT")expect(REGION_LIST.find(r=>r.id===origin.region_id)?.originClassification).toBe(origin);
+   if(origin.country==="IT" && origin.designation!=="IGT")expect(REGION_LIST.find(r=>r.id===origin.region_id)?.originClassification).toBe(origin);
    if(["barolo","barbaresco","chianti-classico"].includes(origin.id))expect(origin.boundary).toMatchObject({meaning:"appellation",license:"CC-BY-4.0",approx:false});
    else if(origin.id==="etna")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:true,license:"not-specified"});
+   else if(origin.designation==="DO")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:false});
    else expect(origin.boundary).toBeNull();
    expect(['not_collected','partial','complete']).toContain(origin.units_status);
    expect(origin.sources.length).toBeGreaterThan(0);
@@ -24,6 +26,34 @@ describe('source-backed origin registry',()=>{
     expect(['official','secondary']).toContain(source.type);
    }
   }
+ });
+ it('keeps expert notes separate from official definitions and omits them without commentary',()=>{
+  const origins=ORIGIN_CATALOG.origins.filter(o=>o.region_id==='galicia');
+  expect(origins).toHaveLength(5);
+  const units=ORIGIN_CATALOG.units.filter(u=>u.kind==='Subzona');
+  expect(units).toHaveLength(10);
+  for (const item of [...origins,...units]) {
+   if('origin_id' in item && item.origin_id==='ribeira-sacra') {
+    expect(item.expert_note).toBeUndefined();
+    continue;
+   }
+   expect(item.sources[0].type).toBe('official');
+   expect(item.expert_note).toMatchObject({
+    summary_ko:expect.stringMatching(/[가-힣]/), summary_en:expect.stringMatching(/[A-Za-z]/), summary_ja:expect.stringMatching(/[ぁ-ん]/),
+    sources:[{url:'https://b2w.wine',type:'secondary'}],
+   });
+  }
+  expect(euOriginScheme('DO')).toBe('DOP / PDO');
+ });
+ it('renders commentary in both panels only where it is sourced',()=>{
+  const noop=()=>{};
+  const shell={wines:null,collapsed:false,onToggle:noop,onClose:noop};
+  const originPanel=(id:string)=>renderToStaticMarkup(createElement(OriginPanel,{...shell,origin:ORIGINS[id],onPickUnit:noop}));
+  const unitPanel=(id:string)=>renderToStaticMarkup(createElement(OriginUnitPanel,{...shell,unit:ORIGIN_CATALOG.units.find(u=>u.id===id)!,onOrigin:noop}));
+  expect(originPanel('rias-baixas')).toContain('parral');
+  expect(unitPanel('rias-baixas-val-do-salnes')).toContain('xabre');
+  expect(unitPanel('ribeira-sacra-amandi')).not.toContain('expert-note');
+  expect(originPanel('barolo')).not.toContain('expert-note');
  });
  it('supports IGT without treating it as PDO or a vineyard rank',()=>{
   expect(euOriginScheme('DOCG')).toBe('DOP / PDO');

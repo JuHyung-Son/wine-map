@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_LAYERS } from "./map/extraLayers";
 import { EMPTY_FC, EMPTY_PICK, overlaySources } from "./map/style";
-import { CLIMAT_REGION, REGION_LIST, REGIONS, regionOf } from "./regions";
+import { CLIMAT_REGION, REGION_LIST, REGIONS, geographyPick, regionOf } from "./regions";
 
 describe("regions", () => {
+  it("only highlights an origin when its boundary carries the origin id", () => {
+    expect(geographyPick("origin", "rias-baixas")).toEqual(["rias-baixas"]);
+    expect(geographyPick("origin", "etna")).toEqual([]);
+    expect(geographyPick("origin-unit", "ribeira-sacra-amandi")).toEqual(["ribeira-sacra-amandi"]);
+  });
+
   it("maps each feature kind to at most one region", () => {
     const kinds = REGION_LIST.flatMap((r) => r.features);
     expect(new Set(kinds).size).toBe(kinds.length);
@@ -50,7 +56,7 @@ it("shares the overview DEM across France without extending terrain analysis", (
     expect(sources.hillshade, id).toEqual(overview.terrain);
   }
 
-  for (const id of ["barolo", "barbaresco", "chianti-classico", "etna", "ribera", "rioja", "priorat"] as const) {
+  for (const id of ["barolo", "barbaresco", "chianti-classico", "etna", "ribera", "rioja", "galicia", "priorat"] as const) {
     const config = REGIONS[id];
     const sources = overlaySources({ ...overlays, config });
     expect(sources.terrain, id).toMatchObject({ tiles: [config.elevation!.tiles] });

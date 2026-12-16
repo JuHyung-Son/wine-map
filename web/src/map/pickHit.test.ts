@@ -114,3 +114,15 @@ it("still prefers a Burgundy climat over the basin fill", () => {
     feature("aoc-fill", { id: "chambertin" }),
   ], 14, { entryName: id => id === "chambertin" ? "Chambertin" : undefined })).toEqual({ kind: "climat", id: "chambertin", name: "Chambertin" });
 });
+
+it("opens the denomination by its label, but prefers a subzone inside the outline", () => {
+  const props = { origin_id: "rias-baixas", name: "Rías Baixas" };
+  const label = feature("galicia-boundary-label", props);
+  const area = feature("galicia-boundary-fill", props);
+  const unit = feature("galicia-subzones-geography-fill", {id: "rias-baixas-o-rosal", name: "O Rosal", origin_id: props.origin_id});
+  const query = { regionLayers: [area.layer.id, label.layer.id], geoLayers: [unit.layer.id] };
+  const parent = {kind: "origin", id: props.origin_id, name: props.name};
+  expect(hit([area], 8, query)).toEqual(parent);
+  expect(hit([unit, area], 8, query)).toEqual({kind: "origin-unit", id: "rias-baixas-o-rosal", name: "O Rosal"});
+  expect(hit([unit, area, label], 8, query)).toEqual(parent);
+});

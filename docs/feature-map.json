@@ -275,6 +275,7 @@
     { "id": "priorat", "label_en": "Priorat", "guide_slug": "priorat", "box": [0.7, 41.13, 0.93, 41.29] },
     { "id": "ribera", "label_en": "Ribera del Duero", "guide_slug": "ribera-del-duero", "box": [-4.43, 41.41, -3.09, 41.88] },
     { "id": "rioja", "label_en": "Rioja", "guide_slug": "rioja", "box": [-3.1, 41.95, -1.7, 42.72] },
+    { "id": "galicia", "label_en": "Galicia", "guide_slug": "galicia", "box": [-9.02, 41.76, -6.65, 42.98] },
     { "id": "barolo", "label_en": "Barolo", "guide_slug": "barolo", "box": [7.88, 44.54, 8.08, 44.69] },
     { "id": "barbaresco", "label_en": "Barbaresco", "guide_slug": "barbaresco", "box": [8.01, 44.65, 8.15, 44.75] },
     { "id": "chianti-classico", "label_en": "Chianti Classico", "guide_slug": "chianti-classico", "box": [11.1, 43.3, 11.6, 43.73] },

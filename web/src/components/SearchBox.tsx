@@ -24,7 +24,7 @@ export interface ExtraPick {
   /** also select this Burgundy climat (a village with its lieux-dits) */
   selectId?: string;
   /** open the panel of this feature */
-  open?: { kind: "priorat" | "vineyard" | "lieudit" | "chateau" | "bx" | "ava" | "rh" | "fr" | "producer" | "wine"; id: string };
+  open?: { kind: NonNullable<SearchResult["type"]>; id: string };
   /** region to switch to, for producers and wines (their data says it) */
   region?: string;
 }
@@ -60,6 +60,7 @@ const pointBox = ([lon, lat]: [number, number]): [number, number, number, number
 
 /** The map action of a non-climat search result, if it can be shown. */
 function resultPick(r: SearchResult): ExtraPick | null {
+  if (r.type === "origin" || r.type === "origin-unit") return {name:r.name, bbox:r.bbox, open:{kind:r.type, id:r.id}, region:r.region};
   if (r.type === "producer") {
     const c = r.bbox ? ([(r.bbox[0] + r.bbox[2]) / 2, (r.bbox[1] + r.bbox[3]) / 2] as [number, number]) : undefined;
     return { name: r.name, bbox: r.bbox, point: c, open: { kind: "producer", id: r.id }, region: r.region };
@@ -99,6 +100,8 @@ const resultColor = (r: SearchResult) =>
 
 const resultMeta = (r: SearchResult) => {
   switch (r.type) {
+    case "origin":
+    case "origin-unit": return [r.category, translate(REGIONS[r.region as RegionId]?.name)].filter(Boolean).join(" · ");
     case "vineyard": return `${translate("포도밭")}${r.note ? ` · ${r.note}` : ""}${r.bbox ? "" : ` · ${translate("위치 미확인")}`}`;
     case "priorat": return "프리오랏 지역";
     case "ava": return "AVA";

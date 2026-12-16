@@ -1991,6 +1991,31 @@
         }
       ],
       "limitations": "外周線は農業省（MAPA）による2014年のDOCa Rioja地図で、市町村界に沿っているため、規定上は El Ternero だけが含まれる Miranda de Ebro の全域が入っています。3地区は規定の市町村をIGNの境界で合わせた派生境界で、Miranda de Ebro と Santa Engracia del Jubera（北部のみ対象）は地区の色から外しています。行政界は畑や所有の境界ではありません。Viñedo Singular、1991年以前に登録された Lodosa の畑、生産者の位置はまだ表示していません。"
+    },
+    "galicia": {
+      "title": "ガリシアのワイン地図：5つのDOと川沿いの産地",
+      "h1": "ガリシアのワイン地図で大西洋岸と内陸の畑を見比べる",
+      "description": "ガリシアの5つのDOを3Dで紹介。Rías Baixasの海沿いと内陸の違いを見比べ、Miño川とSil川に沿ってRibeira Sacraのサブゾーンをたどります。",
+      "intro": "Rías Baixasのアルバリーニョを手にしたら、ブドウが海からどれほど近い場所で育ったか想像してみてください。同じ原産地呼称（DO）の中に、大西洋を望む畑も、ポルトガルとの国境をなすMiño川を内陸へとさかのぼった場所にある畑もあります。スペイン北西部、ガリシアの西海岸から見ていきましょう。",
+      "sections": [
+        {
+          "title": "アルバリーニョを育てる二つのサブゾーン",
+          "text": "大西洋岸のVal do Salnésでは、Umia川の周辺に比較的平らな土地が広がり、花崗岩が風化した砂質の土壌が見られます。南東のCondado do Teaは、より温暖な内陸部にあります。Miño川の右岸に畑が連なり、アルバリーニョにトレイシャドゥーラを合わせたワインも造られます。それぞれのサブゾーンを選ぶと、Simone PopovとBen Baranowskiの解説を読めます。"
+        },
+        {
+          "title": "Rías Baixasの輪郭が分かれている理由",
+          "text": "このDOは海岸や川沿いの複数の地域にまたがります。Condado do TeaからMiño川を下ると河口近くにO Rosalがあります。北に目を移すと小さなSoutomaiorがあり、さらに北に進むと、五つのサブゾーンのうち最北のRibeira do Ullaに着きます。色は地域を区別するもので、品質の等級を示すものではありません。"
+        },
+        {
+          "title": "Ribeiroを経てRibeira Sacraへ",
+          "text": "Miño川をさかのぼってRibeiroを過ぎると、Sil川との合流点に着きます。Ribeira Sacraでは急斜面に段々畑を築いてきました。3D地図を傾けて、Miño川沿いのChantadaとRibeiras do Miño、Sil川を挟んで向かい合うAmandiとRibeiras do Silを見比べてください。さらに東にはQuiroga-Bibeiがあります。"
+        },
+        {
+          "title": "ValdeorrasとMonterrei",
+          "text": "Sil川に沿って東へ進むと、ゴデーリョの白ワインで知られるValdeorrasがあります。南のMonterreiでは、Támega川沿いの平地と両側の丘の違いに注目してみてください。"
+        }
+      ],
+      "limitations": "四つのDOの輪郭と十のサブゾーンの参考境界にはSimone PopovとBen BaranowskiのGalicia V.2を、Rías Baixasの外周にはスペイン農業省（MAPA）の2014年の地図を使っています。サブゾーンの境界は概略で、DOの全域を覆ってはいません。現在の法的な境界や個々の畑の認定、所有権を示すものではありません。"
     }
   }
 }

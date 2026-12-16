@@ -42,7 +42,7 @@ import { BxPanel, ChateauPanel, LieuDitPanel } from "./components/ExtraPanel";
 import { HistoryBar, PlaceWinesSection, ProducerPanel, TourCard, VillagePanel, WinePanel } from "./components/ContentPanel";
 import { fieldPlaces, winePlaces } from "./wines";
 import { CHATEAU_CLASSES, CHATEAU_MID, CHATEAU_TOP, chateauColor, DEFAULT_LAYERS, type LayerToggles } from "./map/extraLayers";
-import { CLIMAT_REGION, REGION_LIST, REGIONS, regionOf, type RegionId } from "./regions";
+import { CLIMAT_REGION, REGION_LIST, REGIONS, geographyPick, regionOf, type RegionId } from "./regions";
 import { ComparePanel, MAX_COMPARE } from "./components/ComparePanel";
 import { Drawer } from "./components/Drawer";
 import { FirstVisitHint } from "./components/FirstVisitHint";
@@ -536,6 +536,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         priorat:p.priorat ?? [],
         ava: p.ava ?? [],
         vineyard: p.vineyard ?? [],
+        geography: p.open ? geographyPick(p.open.kind, p.open.id) : [],
         climats: [],
         point: { type: "FeatureCollection", features: p.point ? [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: p.point } }] : [] },
       });
@@ -649,7 +650,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         priorat:kind === "priorat" ? [id] : [],
         ava: kind === "ava" ? [id] : [],
         vineyard: kind === "vineyard" ? [id] : [],
-        geography: kind === "origin-unit" ? [id] : [],
+        geography: geographyPick(kind, id),
         climats: [],
         point: { type: "FeatureCollection", features: point.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: c } })) },
       });
@@ -973,7 +974,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const legendRows=visibleLegendRows(visibleLegend,basemap,{slope:SLOPE_LEGEND,aspect:ASPECT_LEGEND});
   // Data-backed regions wait for their index; classification-only destinations are ready immediately.
   const loaded: Partial<Record<RegionId, boolean>> = { ribera: true, rioja: true, burgundy: !!index, bordeaux: !!bx, rhone: !!rh, champagne: !!cp.index, napa: !!avas, sonoma: !!avas, willamette: !!avas, priorat:!!priorat };
-  const switchable = REGION_LIST.filter((r) => r.originClassification || loaded[r.id] || franceByRegion.has(r.id));
+  const switchable = REGION_LIST.filter((r) => r.originClassification || r.boundary?.byOrigin || loaded[r.id] || franceByRegion.has(r.id));
 
   const captureScene = (): Scene => {
     const m=mapHandle.current!;

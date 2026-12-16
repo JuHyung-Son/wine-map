@@ -14,6 +14,8 @@ export const fullTitle = (page?: string) => (page ? `${translate(page)} · ${BRA
 
 /** Every data source on the map: [name, what it provides, licence, url]. */
 export const SOURCES: [string, string, string, string][] = [
+  ["Simone Popov and Ben Baranowski · Galicia V.2", "갈리시아 전문가 노트, DO 네 곳과 서브존의 참고 경계", "게재 허락", "https://b2w.wine"],
+  ["Ministerio de Agricultura, Pesca y Alimentación (MAPA)", "Rías Baixas DO 외곽 · 2014년 자료 가공", "CC BY 4.0", "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos"],
   ["TTB AVA Map Explorer", "나파·윌래밋 AVA 참고 경계", "CC0", "https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer"],
   ["USGS 3DEP", "미국 지표 고도 약 10 m; 재투영·보간한 3D 및 100 m 표본 통계", "Public domain", "https://www.usgs.gov/3d-elevation-program"],
   ["USGS The National Map / USDA NAIP", "미국 배경 지도·항공사진", "Public domain", "https://www.usgs.gov/the-national-map-data-delivery"],
