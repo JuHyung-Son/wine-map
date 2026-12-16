@@ -9,6 +9,7 @@
     "test": "vitest run",
     "test:e2e:language": "node scripts/language-suite.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "check:no-frame-render": "node ../scripts/check-no-frame-render.mjs",
     "check:features": "vitest run featureMap.test.ts src/regionSeo.test.ts",
     "verify": "node scripts/verify.mjs",
     "typecheck": "tsc --noEmit"
