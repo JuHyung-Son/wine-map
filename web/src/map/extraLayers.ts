@@ -14,13 +14,14 @@ export interface LayerToggles {
   soil: boolean;
   soilOpacity: number;
   hydro: boolean;
+  terroir: boolean;
   /** cellars of the domaines in content/producers.json */
   domaines: boolean;
   /** Champagne village-level Grand Cru / Premier Cru colouring */
   crus: boolean;
 }
 
-export const DEFAULT_LAYERS: LayerToggles = { grades: true, vineyards: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, domaines: true, crus: true };
+export const DEFAULT_LAYERS: LayerToggles = { grades: true, vineyards: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, terroir: false, domaines: true, crus: true };
 
 export const DOMAINE_DOT = "#2f5d8a";
 

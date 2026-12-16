@@ -124,6 +124,8 @@ export function chooseMapHit(feats: readonly MapFeature[], q: HitQuery): MapHit 
     const f = top(layer);
     if (f) return { kind: "origin-unit", id: String(props(f).id), name: String(props(f).name) };
   }
+  const terroir = feats.find(f => f.layer.id.includes("-terroir-"));
+  if (terroir) return { kind: "terroir", id: String(props(terroir).id), name: String(props(terroir).name) };
   const vineyard = top("vineyard-dot") ?? top("vineyard-label") ?? top("vineyard-fill");
   if (vineyard) return { kind: "vineyard", id: (props(vineyard).catalog_id ?? props(vineyard).id) as string, name: ((props(vineyard).catalog_name ?? props(vineyard).name) as string) || translate("포도밭 구역") };
   const france = franceHit(feats, q.zoom);

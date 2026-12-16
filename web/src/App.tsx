@@ -5,6 +5,7 @@ import {mergeHighlights,hasHighlight,type KeptHighlight} from "./highlights";
 import {personalAnnotations} from './annotations';
 import {OriginUnitPanel,OriginPanel} from "./components/OriginUnitPanel";
 import {ORIGIN_CATALOG,ORIGINS} from "./origins";
+import {TerroirPanel} from "./components/TerroirPanel";
 import {RegionInfoPanel} from "./components/RegionInfoPanel";
 import {PrioratPanel} from "./components/PrioratPanel";
 import {PRIORAT_LEVELS,type PrioratIndex} from "./priorat";
@@ -576,7 +577,12 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       const point: LngLat[] = [];
       let name = kind === "vineyard" ? translate("포도밭 구역") : id;
       let bbox: BBox | null = null;
-      if (kind === "origin") {
+      if (kind === "terroir") {
+        const owner = REGION_LIST.find(r => r.terroir?.places[id]);
+        if (!owner?.terroir) return;
+        name = owner.terroir.places[id].name;
+        setRegion(owner.id);
+      } else if (kind === "origin") {
         const o=ORIGINS[id];if(!o)return;name=o.name;bbox=o.boundary?.bbox??null;setRegion(o.region_id as RegionId);
       } else if (kind === "origin-unit") {
         const u=ORIGIN_CATALOG.units.find(u=>u.id===id); if(!u)return;
@@ -1174,6 +1180,13 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         {text((narrow || !panelOpen || feat?.kind === "region") && index && (
           <RegionNavigation narrow={narrow} name={cfg.name} lead={storyChips}>
           <nav ref={regionChipsRef} className="region-chips" aria-label={translate("지역 바로가기")}>
+            {cfg.chips.includes("terroir") && cfg.terroir && (
+              <button className={`chip terroir-chip${layers.terroir ? " on" : ""}`} aria-pressed={layers.terroir}
+                onClick={() => {
+                  if (feat?.kind === "terroir") clearExtra();
+                  setLayers(l => ({ ...l, terroir: !l.terroir }));
+                }}>{translate("테루아 · 강과 전망 지점")}</button>
+            )}
             {text(switchable.length > 1 && (
               <span className="region-seg" role="radiogroup" aria-label={translate("지역")}>
                 {text(switchable.map((r) => (
@@ -1213,7 +1226,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
                 </select>,
               ];
               // tour and history live in the `lead` slot above, outside the scrolling strip
-              if (c === "expertTour" || c === "tour" || c === "history") return [];
+              if (c === "terroir" || c === "expertTour" || c === "tour" || c === "history") return [];
               return CHATEAU_CLASSES.map(([k, label]) => (
                 <button
                   key={k}
@@ -1332,6 +1345,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}
         onZoom={()=>fly(selectedLieu.bbox)}
         wines={<PlaceWinesSection place={`champagne-lieu:${selectedLieu.id}`} title={translate("이 밭의 포도를 쓴 와인")} onPickWine={pickWine} onPickProducer={pickProducer}/>}/>}
+      {feat?.kind === "terroir" && cfg.terroir && <TerroirPanel data={cfg.terroir} id={feat.id} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>}
       {feat?.kind === "origin" && ORIGINS[feat.id] && <OriginPanel origin={ORIGINS[feat.id]} onPickUnit={id=>openFeature("origin-unit",id,true)} wines={<PlaceWinesSection place={`origin:${feat.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>}
       {feat?.kind === "origin-unit" && (()=>{const unit=ORIGIN_CATALOG.units.find(u=>u.id===feat.id);return unit&&<OriginUnitPanel unit={unit} onOrigin={()=>openFeature("origin",unit.origin_id)} wines={<PlaceWinesSection place={`origin-unit:${unit.id}`} title={translate("이 지리 구역의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>;})()}
       {feat?.kind === "municipality" && (() => {

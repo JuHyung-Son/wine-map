@@ -40,6 +40,8 @@ import { franceOverview } from "./franceLayers";
 import { bordeauxStack } from "./bordeauxStack";
 import { avaLabelHit, chooseMapHit, type MapHit } from "./pickHit";
 
+const terroirHits = Object.values(REGIONS).filter(r => r.terroir).flatMap(r =>
+  ["view", "view-label", "river-hit", "river-label"].map(layer => `${r.id}-terroir-${layer}`));
 const originLabelLayers = Object.values(REGIONS).filter(r => r.boundary?.byOrigin).map(r => `${r.id}-boundary-label`);
 
 export interface FocusRequest {
@@ -56,7 +58,7 @@ export interface Inset {
 }
 
 /** "producer" and "wine" belong to the region of their data, not of the kind */
-export type FeatureKind = "origin" | "origin-unit" | "municipality" | "region" | "priorat" | "vineyard" | "ava" | "lieudit" | "chateau" | "bx" | "rh" | "fr" | "producer" | "wine" | "parcel" | "champagne-lieu" | "commune" | "district" | "champagne-cru";
+export type FeatureKind = "terroir" | "origin" | "origin-unit" | "municipality" | "region" | "priorat" | "vineyard" | "ava" | "lieudit" | "chateau" | "bx" | "rh" | "fr" | "producer" | "wine" | "parcel" | "champagne-lieu" | "commune" | "district" | "champagne-cru";
 
 interface Props {
   franceAvailable?: boolean;
@@ -487,7 +489,7 @@ export function MapView(props: Props) {
       const regionLayers=map.getStyle().layers.filter(l=>l.id.endsWith("-boundary-fill") || originLabelLayers.includes(l.id)).map(l=>l.id);
       const municipalLayers=map.getStyle().layers.filter(l=>/-municipal-boundary-(hit|label|outline)$/.test(l.id)).map(l=>l.id);
       const geoLayers=map.getStyle().layers.filter(l=>/-geography-(fill|label)$/.test(l.id)).map(l=>l.id);
-      const layers = [...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-cru-label", "cp-cru-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "bx-parent-hit", "ava-parent-label", "ava-selected-label", "ava-label", "ava-fill", "france-cru-overview-label", "france-overview-label", "france-label", "france-fill"].filter(shown);
+      const layers = [...terroirHits,...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-cru-label", "cp-cru-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "bx-parent-hit", "ava-parent-label", "ava-selected-label", "ava-label", "ava-fill", "france-cru-overview-label", "france-overview-label", "france-label", "france-fill"].filter(shown);
       if (!layers.length) return null;
       return chooseMapHit(map.queryRenderedFeatures(point, { layers }), {
         geoLayers, municipalLayers, regionLayers, zoom: map.getZoom(),
@@ -633,7 +635,7 @@ export function MapView(props: Props) {
   const appliedReload = useRef(props.sceneReload);
   // Navigation within a shared DEM does not require a style diff.
   const sourceKey = props.config.elevation?.tiles ?? props.config.id;
-  const styleKey = `${basemap}:${sourceKey}:${props.terrainAvailable}:${!!props.config.priorat}:${!!props.franceAvailable}`;
+  const styleKey = `${basemap}:${sourceKey}:${props.terrainAvailable}:${!!props.config.priorat}:${!!props.franceAvailable}:${props.layers.terroir}`;
   const appliedBase = useRef(props.config.basemapProvider === "usgs" || basemap === "satellite" ? styleKey : "");
   useEffect(() => {
     const key = styleKey;

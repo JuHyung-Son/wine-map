@@ -8,7 +8,7 @@ const regions = [
 ];
 const defaults = {
   grades: true, vineyards: true, lieuxdits: true, soil: false,
-  soilOpacity: 0.6, hydro: false, domaines: true, crus: true,
+  soilOpacity: 0.6, hydro: false, terroir: false, domaines: true, crus: true,
 };
 
 function check(ok, message) {

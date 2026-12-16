@@ -68,3 +68,12 @@ it('preserves Japanese in shared and saved scenes', () => {
  const saved=[{id:'ja',name:'日本語の地図',scene:japanese}];
  expect(readScenes(writeScenes(saved))).toEqual(saved);
 });
+
+it('restores the terroir choice and keeps older scenes off by default',()=>{
+ const url=new URL(sceneURL('https://winegis.com',{...scene,layers:{...scene.layers,terroir:true}}));
+ expect(readScene(url.search)?.layers.terroir).toBe(true);
+ const old=JSON.parse(url.searchParams.get('scene')!);
+ delete old.layers.terroir;
+ url.searchParams.set('scene',JSON.stringify(old));
+ expect(readScene(url.search)).toEqual(scene);
+});
