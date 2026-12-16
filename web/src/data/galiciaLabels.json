@@ -49,7 +49,7 @@
       },
       {
         "term": "Barrica",
-        "page": 6,
+        "page": 7,
         "ko": "화이트를 600 L 이하의 목재 용기에 두고 그 기간을 개월 또는 연 단위로 라벨에 적습니다.",
         "en": "For these whites, wooden vessels hold at most 600 L. Look for the time in wood on the label in months or years.",
         "ja": "白を600 L以下の木製容器に入れ、その期間を月数または年数でラベルに記します。"
@@ -57,9 +57,9 @@
       {
         "term": "Rendimiento",
         "page": 9,
-        "ko": "포도 수확량 상한은 1 ha당 Albariño 12,000 kg, Caíño tinto 10,000 kg, 나머지 품종 12,500 kg입니다. 포도 100 kg당 와인은 청포도 70 L, 적포도 72 L까지입니다.",
-        "en": "Grape yield limits per hectare are 12,000 kg for Albariño, 10,000 kg for Caíño tinto and 12,500 kg for other varieties. Each 100 kg of white or red grapes may yield up to 70 L or 72 L of wine respectively.",
-        "ja": "収穫量の上限は1 haあたりAlbariñoが12,000 kg、Caíño tintoが10,000 kg、その他が12,500 kg。ブドウ100 kgあたりのワインは白品種で70 L、黒品種で72 Lまでです。"
+        "ko": "포도 수확량의 기본 상한은 1 ha당 Albariño 12,000 kg, Caíño tinto 10,000 kg, 나머지 품종 12,500 kg입니다. 포도 100 kg당 와인은 청포도 70 L, 적포도 72 L까지입니다.",
+        "en": "Standard grape yield limits per hectare are 12,000 kg for Albariño, 10,000 kg for Caíño tinto and 12,500 kg for other varieties. Each 100 kg of white or red grapes may yield up to 70 L or 72 L of wine respectively.",
+        "ja": "通常の収穫量の上限は1 haあたりAlbariñoが12,000 kg、Caíño tintoが10,000 kg、その他が12,500 kg。ブドウ100 kgあたりのワインは白品種で70 L、黒品種で72 Lまでです。"
       }
     ]
   },
@@ -100,9 +100,9 @@
       {
         "term": "Viñedos de producción controlada",
         "page": 16,
-        "ko": "수확량 제한 인증을 받은 밭은 1 ha당 적포도 6,000 kg, Godello 8,000 kg까지입니다.",
-        "en": "Certified controlled-yield vineyards are limited to 6,000 kg per hectare for red grapes and 8,000 kg for Godello.",
-        "ja": "収量制限の認定畑の上限は1 haあたり黒品種が6,000 kg、Godelloが8,000 kgです。"
+        "ko": "수확량 제한 인증을 받은 밭의 기본 상한은 1 ha당 적포도 6,000 kg, Godello 8,000 kg입니다.",
+        "en": "The standard limits for certified controlled-yield vineyards are 6,000 kg per hectare for red grapes and 8,000 kg for Godello.",
+        "ja": "収量制限の認定畑では通常、上限は1 haあたり黒品種が6,000 kg、Godelloが8,000 kgです。"
       },
       {
         "term": "Barrica",
@@ -178,9 +178,9 @@
       {
         "term": "Rendimiento",
         "page": 8,
-        "ko": "수확량 상한은 1 ha당 적포도 7,500 kg, 청포도 12,000 kg입니다.",
-        "en": "Yield is capped at 7,500 kg per hectare for red grapes and 12,000 kg for white grapes.",
-        "ja": "収穫量の上限は1 haあたり黒品種が7,500 kg、白品種が12,000 kgです。"
+        "ko": "수확량의 기본 상한은 1 ha당 적포도 7,500 kg, 청포도 12,000 kg입니다.",
+        "en": "The standard yield limits are 7,500 kg per hectare for red grapes and 12,000 kg for white grapes.",
+        "ja": "通常の収穫量の上限は1 haあたり黒品種が7,500 kg、白品種が12,000 kgです。"
       },
       {
         "term": "Rosado",
