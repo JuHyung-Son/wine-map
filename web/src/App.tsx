@@ -482,8 +482,10 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     if(!currentHighlight || currentHighlight.key.startsWith("champagne-lieu:") || filming)return;
     setKeptHighlights(items=>[...items.filter(item=>item.key!==currentHighlight.key),currentHighlight]);
   },[currentHighlight,filming]);
+  const expertTourOpen = !!tourRegion && story === "tour" && !selected && !feat;
+  const hideKept = filming || expertTourOpen;
   // With no new boundary, a previously kept outline could look like this AOC.
-  const mapPick=useMemo(()=>catalogOnlyAOC ? EMPTY_PICK : mergeHighlights([activePick,...(filming?[]:keptHighlights.map(h=>h.pick))]),[catalogOnlyAOC,activePick,keptHighlights,filming]);
+  const mapPick=useMemo(()=>catalogOnlyAOC ? EMPTY_PICK : mergeHighlights([activePick,...(hideKept?[]:keptHighlights.map(h=>h.pick))]),[catalogOnlyAOC,activePick,keptHighlights,hideKept]);
   const removeHighlight=(key:string)=>{
     setKeptHighlights(items=>items.filter(item=>item.key!==key));
     if(currentHighlight?.key===key){setSelectedId(null);setPickHL(EMPTY_PICK);setFeat(null);setExtraName(null);}
@@ -1127,7 +1129,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         onPickFeature={(k, id, stack) => {
           const estate=k==="producer" ? producers.find(p=>p.id===id)?.estate : undefined;
           const key=estate && estate.kind!=="climat" && estate.kind!=="origin" ? estate.kind+':'+estate.id : k+':'+id;
-          if(keptHighlights.some(item=>item.key===key)){removeHighlight(key);return;}
+          if(!hideKept && keptHighlights.some(item=>item.key===key)){removeHighlight(key);return;}
           entryPoint.current = "map";
           if(k==="commune") selectCommune(id);
           else if(k==="district") {setRegion(regionOf(k)!);clearExtra();setFeat({kind:k,id});setCollapsed(false);const box=districtBox(id);if(box)fly(box);}
@@ -1475,7 +1477,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         </div>
         <LayerSwitcher inline value={basemap} onChange={setBasemap} analysis={analysis} onAnalysis={setAnalysis} layers={activeLayers} onLayers={setLayers} region={cfg}/>
       </>} onClose={async()=>{await filmRestore.current?.();}} />}
-      {!narrow && !filming && <HighlightList items={keptHighlights} remove={removeHighlight} clear={()=>{setKeptHighlights([]);setSelectedId(null);clearExtra();}}/>}
+      {!narrow && !hideKept && <HighlightList items={keptHighlights} remove={removeHighlight} clear={()=>{setKeptHighlights([]);setSelectedId(null);clearExtra();}}/>}
       {exportOpen && mapHandle.current && <MapExport map={mapHandle.current} onClose={() => setExportOpen(false)} />}
       {text(error && <div className="error">{translate("데이터를 불러오지 못했습니다: ")}{text(error)}</div>)}
     </div>

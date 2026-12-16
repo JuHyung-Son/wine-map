@@ -109,7 +109,6 @@ export interface RegionConfig {
   /** the "grades" overlay: its layer-card label and legend */
   areaLabel: string;
   areaHint?: string;
-  producerLabel?: string;
   areaLegend: LegendRow;
   /** Rendered layers that make this region’s area legend relevant. */
   legendLayers: string[];
@@ -273,7 +272,6 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
       attribution:'<a href="https://b2w.wine">Expert notes & subzone outlines: Simone Popov & Ben Baranowski (b2w.wine)</a>',
       legend:{name:"서브존",title:"서브존",items:[["#ffdc96","≈ 서브존 · 참고 경계"]],note:"점선은 서브존의 참고 경계입니다. 법정 경계나 포도밭의 소유 범위가 아닙니다. Expert notes & subzone outlines: Simone Popov & Ben Baranowski (b2w.wine)"},
     },
-    producerLabel:"Simone's picks · 전문가 선정",
     overlays:["domaines"],chips:["origin","expertTour"],appellationKind:"none",features:[],
     elevation:{tiles:"/ign/maps/galicia-terrain/{z}/{x}/{y}",bounds:[-9.7,39.4,-5.8,45.3],encoding:"terrarium",maxzoom:15,tileSize:256,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
     terrain:{view3d:true,dem:true,analysis:false,profile:false},

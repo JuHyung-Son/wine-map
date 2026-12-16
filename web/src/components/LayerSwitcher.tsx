@@ -58,7 +58,7 @@ const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
     ["soil", "토양 (지표 지질)", has("soil") ? "줌 10+" : "이 산지 데이터 없음", !has("soil")],
     ["hydro", "하천·수면", has("hydro") ? "" : "이 산지 데이터 없음", !has("hydro")],
     // One global producer source, independent of the selected region.
-    ["domaines", r.producerLabel ?? "생산자 위치", "축척 1km 이하", false],
+    ["domaines", "생산자 위치", "축척 1km 이하", false],
   ];
 };
 
