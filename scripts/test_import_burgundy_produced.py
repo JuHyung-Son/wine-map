@@ -40,15 +40,18 @@ class ProducedTest(unittest.TestCase):
         self.assertEqual(match('BIENVENUE-BATARD-MONTRACHET', keys)[0], 'climat:bienvenues-batard-montrachet')  # reviewed spelling
         self.assertEqual(match('MÂCON-SOLUTRE', keys), (None, 'no map place'))
 
-    def test_content_only_gives_lists_to_producers_without_wines(self):
+    def test_catalog_enrichment_preserves_imported_appellation_lists(self):
         producers = json.loads((ROOT / 'content/producers.json').read_text())
-        given = [p for p in producers if 'produced' in p]
-        self.assertGreater(len(given), 1000)
-        for p in given:
-            self.assertEqual((p['region'], p['wines']), ('burgundy', []), p['id'])
+        inventory = json.loads((ROOT / 'docs/burgundy-produced-appellations-2026-11-30.json').read_text())
+        by_id = {p['id']: p for p in producers}
+        for row in inventory['records']:
+            if row['has_wines'] or row['status'] != 'listed':
+                continue
+            p = by_id[row['producer_id']]
+            self.assertEqual(p['region'], 'burgundy', p['id'])
             self.assertIn(p['produced']['source_url'], p['sources'])
-            self.assertTrue(p['produced']['source_url'].startswith('https://www.vins-bourgogne.fr/'))
-            self.assertTrue(p['produced']['items'])
+            self.assertEqual(p['produced']['source_url'], row['source_url'])
+            self.assertEqual(len(p['produced']['items']), row['items'], p['id'])
 
 
 if __name__ == '__main__':

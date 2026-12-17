@@ -6,18 +6,22 @@ const base = process.argv[2] ?? 'http://127.0.0.1:8097';
 assert.ok(['localhost', '127.0.0.1'].includes(new URL(base).hostname));
 const inventory = JSON.parse(readFileSync(new URL('../../docs/burgundy-directory-2026-11-07.json', import.meta.url)));
 const additions = inventory.records.filter(r => r.new_producer);
+const catalog = JSON.parse(readFileSync(new URL('../../content/producers.json', import.meta.url)));
+const byId = new Map(catalog.map(p => [p.id, p]));
 const api = async path => {
   const response = await fetch(`${base}/api/${path}`);
   assert.equal(response.status, 200, path);
   return response.json();
 };
 const list = await api('producers');
-assert.equal(list.filter(p => p.region === 'burgundy').length, inventory.before_burgundy_producers + inventory.new_producers);
+const burgundyIds = producers => producers.filter(p => p.region === 'burgundy').map(p => p.id).sort();
+assert.deepEqual(burgundyIds(list), burgundyIds(catalog));
 for (const row of additions) {
   const p = await api(`producer/${row.producer_id}`);
   assert.equal(p.name, row.new_producer.name);
-  assert.equal(p.wines.length, 0);
-  assert.equal(p.profile.text_ko, row.new_producer.profile.text_ko);
+  const current = byId.get(row.producer_id);
+  assert.deepEqual(p.wines.map(w => w.id).sort(), current.wines.map(w => w.id).sort(), p.id);
+  if (!current.wines.length) assert.equal(p.profile.text_ko, row.new_producer.profile.text_ko);
   assert.deepEqual(p.lonlat, row.new_producer.lonlat);
 }
 const browser = await launch();
