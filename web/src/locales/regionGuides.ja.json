@@ -300,7 +300,7 @@
         },
         {
           "title": "他の産地と比べる",
-          "text": "同じ地図で産地を切り替えて、他のラベルが場所をどう表すか見比べましょう。",
+          "text": "マコネの赤ワインに多く使われるガメは、すぐ南のボージョレでも10のクリュすべてで栽培されています。ラベルでMorgonやFleurieといったクリュの名を探してみましょう。",
           "links": [
             {
               "name": "ボルドー",
@@ -313,9 +313,10 @@
               "id": "champagne"
             },
             {
-              "name": "ボジョレー",
+              "name": "ボージョレ",
               "kind": "guide",
-              "id": "beaujolais"
+              "id": "beaujolais",
+              "inline": true
             },
             {
               "name": "ジュラ",
@@ -1138,7 +1139,10 @@
         },
         {
           "title": "グラン・クリュとプルミエ・クリュの村",
-          "text": "シャンパーニュではクリュは村であり、グラン・クリュとプルミエ・クリュの表記は個別の畑ではなく村に属します。2025年に承認されたアペラシオン規定は、マルヌの17コミューンから来たワインにグラン・クリュを認めています。Ambonnay、Avize、Aÿ、Beaumont-sur-Vesle、Bouzy、Chouilly、Cramant、Louvois、Mailly-Champagne、Le Mesnil-sur-Oger、Oger、Oiry、Puisieulx、Sillery、Tours-sur-Marne、Verzenay、Verzyです。プルミエ・クリュを印刷できるコミューンはさらに42あり、その中にはHautvillers、Mareuil-sur-Aÿ、Pierry、Rilly-la-Montagne、Vertus、Villers-Marmeryがあります。かつて村ごとにブドウ価格を決めていた比率尺度、旧échelle des crusはもはや適用されず、今日の二つの表記は比率のない確定リストです。ラベルの村名は、すべてのブドウがその村から来たことも意味するので、その名に意味を読み取る前に、該当のコミューンまで拡大しましょう。"
+          "text": "シャンパーニュではクリュは村を指し、グラン・クリュとプルミエ・クリュの表記は個別の畑ではなく村に付きます。一方、アルザスではグラン・クリュの畑がそれぞれ独立したAOCです。2025年に承認されたシャンパーニュのアペラシオン規定は、マルヌの17コミューンから来たワインにグラン・クリュを認めています。Ambonnay、Avize、Aÿ、Beaumont-sur-Vesle、Bouzy、Chouilly、Cramant、Louvois、Mailly-Champagne、Le Mesnil-sur-Oger、Oger、Oiry、Puisieulx、Sillery、Tours-sur-Marne、Verzenay、Verzyです。プルミエ・クリュを印刷できるコミューンはさらに42あり、その中にはHautvillers、Mareuil-sur-Aÿ、Pierry、Rilly-la-Montagne、Vertus、Villers-Marmeryがあります。かつて村ごとにブドウ価格を決めていた比率尺度、旧échelle des crusはもはや適用されず、今日の二つの表記は比率のない確定リストです。ラベルの村名は、すべてのブドウがその村から来たことも意味するので、その名に意味を読み取る前に、該当のコミューンまで拡大しましょう。",
+          "links": [
+            { "name": "アルザス", "kind": "guide", "id": "alsace", "inline": true }
+          ]
         },
         {
           "title": "ピノ・ノワール、シャルドネ、ムニエ",
@@ -1438,7 +1442,10 @@
       "sections": [
         {
           "title": "グラン・クリュはそれぞれ独立したアペラシオン",
-          "text": "CIVAの一覧にあるアルザスのグラン・クリュ51か所は、アルザス内の一段階ではなく、それぞれ独立したAOCです。WineGISでは、広域のアルザス、クレマン・ダルザス、ラベルに使われる13の地理的呼称と分けて扱います。"
+          "text": "CIVAの一覧にあるアルザスのグラン・クリュ51か所は、それぞれ独立したAOCです。シャンパーニュでは、グラン・クリュは個別の畑ではなく村を指します。WineGISではアルザスの51か所を、広域のアルザス、クレマン・ダルザス、ラベルに使われる13の地理的呼称と分けて表示します。",
+          "links": [
+            { "name": "シャンパーニュ", "kind": "guide", "id": "champagne", "inline": true }
+          ]
         },
         {
           "title": "アルザスのグラン・クリュはいくつ？",
@@ -1711,7 +1718,11 @@
         },
         {
           "title": "ワインと生産者",
-          "text": "生産者ページは、生産者とラベル上の名前を結びつけます。たとえばDomaine WeinbachはSchlossberg、Domaine Zind-HumbrechtはRangenと結びつきます。ピンは畑ではなく、確認できた生産者の住所やGPS位置を示します。"
+          "text": "2本のリースリングの産地を比べてみましょう。Domaine WeinbachのCuvée Sainte CatherineはSchlossberg産、Domaine Zind-HumbrechtのClos Saint UrbainはThannにあるRangen産です。Zind-HumbrechtのピンはThannの畑ではなく、Turckheimにある生産者の住所を示します。",
+          "links": [
+            { "name": "Domaine Weinbach", "kind": "producer", "id": "fr-weinbach", "inline": true },
+            { "name": "Domaine Zind-Humbrecht", "kind": "producer", "id": "fr-zind-humbrecht", "inline": true }
+          ]
         }
       ],
       "limitations": "境界は2026年11月30日のINAO区画公開データに基づく参考の輪郭です。法的な図面、作付け地図、所有境界ではなく、法的な定義はINAOの図面ポータルに従います。アルザスの一般的なリュー・ディは今回の収録範囲外で、グラン・クリュという名前だけではワインのスタイルや品質は分かりません。",
@@ -1722,7 +1733,7 @@
         },
         {
           "q": "アルザスのワイナリーの位置もピンで示しますか？",
-          "a": "はい。Domaine Zind-HumbrechtのピンはRangenの畑ではなく、Turckheimの生産者の住所を示します。まだほとんどの生産者にピンはありません。"
+          "a": "はい。所在地を確認できた生産者だけにピンを表示します。Domaine Zind-HumbrechtのピンはRangenの畑ではなく、Turckheimの生産者の住所を示します。"
         },
         {
           "q": "アルザスのワイン地図にはほかに何がありますか？",
@@ -1738,7 +1749,10 @@
       "sections": [
         {
           "title": "広域・ヴィラージュ・クリュの名称",
-          "text": "Inter Beaujolaisは12の名称を挙げています。Beaujolais、Beaujolais Villages、そして10のクリュ（Brouilly、Chénas、Chiroubles、Côte de Brouilly、Fleurie、Juliénas、Morgon、Moulin-à-Vent、Régnié、Saint-Amour）です。10のクリュとBeaujolaisは独立したAOCで、WineGISはBeaujolais Villagesを2026年承認の規則に基づく地理的表示として表示します。"
+          "text": "Inter Beaujolaisは12の名称を挙げています。Beaujolais、Beaujolais Villages、そして10のクリュ（Brouilly、Chénas、Chiroubles、Côte de Brouilly、Fleurie、Juliénas、Morgon、Moulin-à-Vent、Régnié、Saint-Amour）です。10のクリュとBeaujolaisはそれぞれ独立したAOCです。ブルゴーニュのプルミエ・クリュの畑名は村名の後に続きますが、Morgonはそれ自体が原産地呼称です。WineGISでは2026年に承認された規定に基づき、Beaujolais Villagesを地理的表示として扱います。",
+          "links": [
+            { "name": "ブルゴーニュ", "kind": "guide", "id": "burgundy", "inline": true }
+          ]
         },
         {
           "title": "10のクリュ（北から南へ）",
@@ -1798,11 +1812,17 @@
         },
         {
           "title": "近い名前、別々のクリュ",
-          "text": "BrouillyとCôte de Brouillyは名前の異なる二つのクリュで、一方のラベルが他方を意味するわけではありません。Château du Moulin-à-Ventがワインに使うChamp de Courはリュー・ディの名前で、確定したプルミエ・クリュではありません。生産者が提案しているプルミエ・クリュ候補は格付けとして表示しません。"
+          "text": "BrouillyとCôte de Brouillyは名前の異なる二つのクリュで、一方のラベルが他方を意味するわけではありません。Château du Moulin-à-Ventがワインに使うChamp de Courはリュー・ディの名前で、確定したプルミエ・クリュではありません。生産者が提案しているプルミエ・クリュ候補は格付けとして表示しません。",
+          "links": [
+            { "name": "Château du Moulin-à-Vent", "kind": "producer", "id": "chateau-du-moulin-a-vent", "inline": true }
+          ]
         },
         {
           "title": "生産者とワイン",
-          "text": "地図はボージョレの生産者を一覧し、ワインをラベル上の名前と結びつけます。たとえばChâteau ThivinのCôte de Brouillyです。多くの生産者はワイナリーの位置なしで一覧されるため、生産者ページでどのクリュのワインを造っているかを確認してください。"
+          "text": "Château Thivinの2本を比べてみましょう。Les Sept Vignesの原産地呼称はCôte de Brouilly、ReverdonはBrouillyです。所在地を確認できた生産者だけにピンを表示します。Thivinのピンはどちらのクリュの境界でもなく、Odenasにある生産者の住所を示します。",
+          "links": [
+            { "name": "Château Thivin", "kind": "producer", "id": "fr-chateau-thivin", "inline": true }
+          ]
         }
       ],
       "limitations": "境界はINAOの参考の輪郭であり、法的な図面や作付け地図ではありません。呼称ではないコミューン名は表示せず、クリュの名前だけではワインのスタイルや品質は分かりません。"

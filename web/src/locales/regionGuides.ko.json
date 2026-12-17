@@ -300,7 +300,7 @@
         },
         {
           "title": "다른 산지와 비교하기",
-          "text": "같은 지도에서 산지를 바꿔 다른 라벨이 장소를 어떻게 부르는지 살펴보세요.",
+          "text": "마코네에서 레드 와인에 주로 쓰는 가메는 바로 남쪽 보졸레의 열 개 크뤼에서도 재배합니다. 보졸레 와인 라벨에서는 Morgon이나 Fleurie 같은 크뤼 이름을 찾아보세요.",
           "links": [
             {
               "name": "보르도",
@@ -315,7 +315,8 @@
             {
               "name": "보졸레",
               "kind": "guide",
-              "id": "beaujolais"
+              "id": "beaujolais",
+              "inline": true
             },
             {
               "name": "쥐라",
@@ -1138,7 +1139,10 @@
         },
         {
           "title": "그랑 크뤼와 프르미에 크뤼 마을",
-          "text": "샹파뉴에서 크뤼는 마을이며, 그랑 크뤼와 프르미에 크뤼 표기는 개별 포도밭이 아니라 마을에 붙습니다. 2025년에 승인된 원산지 규정은 마른의 17개 코뮌에서 나온 와인에 그랑 크뤼를 허용합니다. Ambonnay, Avize, Aÿ, Beaumont-sur-Vesle, Bouzy, Chouilly, Cramant, Louvois, Mailly-Champagne, Le Mesnil-sur-Oger, Oger, Oiry, Puisieulx, Sillery, Tours-sur-Marne, Verzenay, Verzy입니다. 프르미에 크뤼를 인쇄할 수 있는 코뮌은 42곳이며, 그중에는 Hautvillers, Mareuil-sur-Aÿ, Pierry, Rilly-la-Montagne, Vertus, Villers-Marmery가 있습니다. 한때 마을마다 포도 가격을 정하던 비율 척도인 옛 échelle des crus는 더 이상 적용되지 않으며, 오늘날 두 표기는 비율 없는 확정 목록입니다. 라벨의 마을 이름은 모든 포도가 그 마을에서 왔다는 뜻이기도 하므로, 이름에 의미를 부여하기 전에 해당 코뮌으로 확대해 보세요."
+          "text": "샹파뉴에서 크뤼는 마을이며, 그랑 크뤼와 프르미에 크뤼 표기는 개별 포도밭이 아니라 마을에 붙습니다. 반면 알자스에서는 그랑 크뤼 포도밭마다 독립된 AOC가 있습니다. 2025년에 승인된 샹파뉴 원산지 규정은 마른의 17개 코뮌에서 나온 와인에 그랑 크뤼를 허용합니다. Ambonnay, Avize, Aÿ, Beaumont-sur-Vesle, Bouzy, Chouilly, Cramant, Louvois, Mailly-Champagne, Le Mesnil-sur-Oger, Oger, Oiry, Puisieulx, Sillery, Tours-sur-Marne, Verzenay, Verzy입니다. 프르미에 크뤼를 인쇄할 수 있는 코뮌은 42곳이며, 그중에는 Hautvillers, Mareuil-sur-Aÿ, Pierry, Rilly-la-Montagne, Vertus, Villers-Marmery가 있습니다. 한때 마을마다 포도 가격을 정하던 비율 척도인 옛 échelle des crus는 더 이상 적용되지 않으며, 오늘날 두 표기는 비율 없는 확정 목록입니다. 라벨의 마을 이름은 모든 포도가 그 마을에서 왔다는 뜻이기도 하므로, 이름에 의미를 부여하기 전에 해당 코뮌으로 확대해 보세요.",
+          "links": [
+            { "name": "알자스", "kind": "guide", "id": "alsace", "inline": true }
+          ]
         },
         {
           "title": "피노 누아, 샤르도네, 뫼니에",
@@ -1438,7 +1442,10 @@
       "sections": [
         {
           "title": "그랑 크뤼는 각각 독립된 원산지",
-          "text": "CIVA 목록의 알자스 그랑 크뤼 51곳은 알자스 안의 한 단계가 아니라 각각 독립된 AOC입니다. WineGIS는 이들을 광역 알자스, 크레망 달자스, 라벨에 쓰이는 13개 지리 명칭과 구분해 둡니다."
+          "text": "CIVA 목록의 알자스 그랑 크뤼 51곳은 각각 독립된 AOC입니다. 샹파뉴에서는 그랑 크뤼가 개별 포도밭이 아니라 마을을 가리킵니다. WineGIS는 알자스 그랑 크뤼 51곳을 광역 알자스, 크레망 달자스, 라벨에 쓰이는 13개 지리 명칭과 구분해 표시합니다.",
+          "links": [
+            { "name": "샹파뉴", "kind": "guide", "id": "champagne", "inline": true }
+          ]
         },
         {
           "title": "알자스 그랑 크뤼는 몇 개인가",
@@ -1711,7 +1718,11 @@
         },
         {
           "title": "와인과 생산자",
-          "text": "생산자 페이지는 생산자와 라벨의 이름을 연결합니다. 예를 들어 Domaine Weinbach는 Schlossberg, Domaine Zind-Humbrecht는 Rangen과 연결됩니다. 핀은 포도밭이 아니라 확인한 생산자 주소나 GPS 위치를 나타냅니다."
+          "text": "두 리슬링의 원산지를 비교해 보세요. Domaine Weinbach는 Schlossberg에서 리슬링을 만들고, Domaine Zind-Humbrecht는 Thann의 Rangen에서 수확한 리슬링으로 Clos Saint Urbain을 만듭니다. Zind-Humbrecht의 핀은 Thann의 포도밭이 아니라 Turckheim의 생산자 주소를 가리킵니다.",
+          "links": [
+            { "name": "Domaine Weinbach", "kind": "producer", "id": "fr-weinbach", "inline": true },
+            { "name": "Domaine Zind-Humbrecht", "kind": "producer", "id": "fr-zind-humbrecht", "inline": true }
+          ]
         }
       ],
       "limitations": "경계는 2026년 11월 30일 INAO 필지 공개본의 참고 윤곽입니다. 법적 도면, 식재 지도, 소유 경계가 아니며 법적 정의는 INAO 도면 포털을 따릅니다. 알자스의 일반 리외디는 이번 수집 범위 밖이며, 그랑 크뤼라는 이름만으로 와인의 스타일이나 품질을 알 수는 없습니다.",
@@ -1722,7 +1733,7 @@
         },
         {
           "q": "알자스 와이너리 위치도 핀으로 표시하나요?",
-          "a": "네. Domaine Zind-Humbrecht의 핀은 Rangen 밭이 아니라 Turckheim의 생산자 주소를 표시합니다. 아직 대부분의 생산자에게는 핀이 없습니다."
+          "a": "네. 위치를 확인한 생산자만 핀으로 표시합니다. Domaine Zind-Humbrecht의 핀은 Rangen 밭이 아니라 Turckheim의 생산자 주소를 가리킵니다."
         },
         {
           "q": "알자스 와인 지도에는 그 밖에 무엇이 있나요?",
@@ -1738,7 +1749,10 @@
       "sections": [
         {
           "title": "광역, 빌라주, 크뤼 이름",
-          "text": "Inter Beaujolais는 열두 이름을 제시합니다. Beaujolais, Beaujolais Villages와 열 개의 크뤼(Brouilly, Chénas, Chiroubles, Côte de Brouilly, Fleurie, Juliénas, Morgon, Moulin-à-Vent, Régnié, Saint-Amour)입니다. 열 개의 크뤼와 Beaujolais는 독립된 AOC이며, WineGIS는 Beaujolais Villages를 2026년 승인 규정의 지리 표기로 표시합니다."
+          "text": "Inter Beaujolais는 열두 이름을 제시합니다. Beaujolais, Beaujolais Villages와 열 개의 크뤼(Brouilly, Chénas, Chiroubles, Côte de Brouilly, Fleurie, Juliénas, Morgon, Moulin-à-Vent, Régnié, Saint-Amour)입니다. 열 개의 크뤼와 Beaujolais는 각각 독립된 AOC입니다. 부르고뉴의 프르미에 크뤼 밭 이름은 마을 이름 뒤에 붙지만, Morgon은 그 자체가 원산지 이름입니다. WineGIS는 Beaujolais Villages를 2026년 승인 규정의 지리 표기로 표시합니다.",
+          "links": [
+            { "name": "부르고뉴", "kind": "guide", "id": "burgundy", "inline": true }
+          ]
         },
         {
           "title": "10개 크뤼, 북쪽부터",
@@ -1798,11 +1812,17 @@
         },
         {
           "title": "비슷한 이름, 서로 다른 크뤼",
-          "text": "Brouilly와 Côte de Brouilly는 이름이 다른 두 크뤼이므로 한쪽 라벨이 다른 쪽을 뜻하지 않습니다. Château du Moulin-à-Vent가 와인에 쓰는 Champ de Cour는 리외디 이름이며 확정된 프르미에 크뤼가 아닙니다. 재배자들이 제안한 프르미에 크뤼 후보는 등급으로 표시하지 않습니다."
+          "text": "Brouilly와 Côte de Brouilly는 이름이 다른 두 크뤼이므로 한쪽 라벨이 다른 쪽을 뜻하지 않습니다. Château du Moulin-à-Vent가 와인에 쓰는 Champ de Cour는 리외디 이름이며 확정된 프르미에 크뤼가 아닙니다. 재배자들이 제안한 프르미에 크뤼 후보는 등급으로 표시하지 않습니다.",
+          "links": [
+            { "name": "Château du Moulin-à-Vent", "kind": "producer", "id": "chateau-du-moulin-a-vent", "inline": true }
+          ]
         },
         {
           "title": "생산자와 와인",
-          "text": "지도는 보졸레 생산자를 나열하고 와인을 라벨의 이름과 연결합니다. 예를 들어 Château Thivin의 Côte de Brouilly가 그렇습니다. 대부분의 생산자는 와이너리 위치 없이 목록으로 제공되므로, 생산자 페이지에서 어떤 크뤼의 와인을 만드는지 확인하세요."
+          "text": "Château Thivin의 두 와인을 비교해 보세요. Les Sept Vignes의 원산지는 Côte de Brouilly이고 Reverdon의 원산지는 Brouilly입니다. 위치를 확인한 생산자만 핀으로 표시합니다. Thivin의 핀은 두 크뤼의 경계가 아니라 Odenas에 있는 생산자 주소를 가리킵니다.",
+          "links": [
+            { "name": "Château Thivin", "kind": "producer", "id": "fr-chateau-thivin", "inline": true }
+          ]
         }
       ],
       "limitations": "경계는 INAO 참고 윤곽이며 법적 도면이나 식재 지도가 아닙니다. 원산지 명칭이 아닌 코뮌 이름은 표시하지 않으며, 크뤼 이름만으로 와인의 스타일이나 품질을 알 수는 없습니다."
