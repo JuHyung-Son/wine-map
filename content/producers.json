@@ -176166,15 +176166,23 @@
     "name": "EDUARDO TORRES ACOSTA",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Castiglione di Sicilia",
     "site": "https://eduardotorresacosta.com/",
     "sources": [
       "https://thewinesofetna.com/producers/eduardo-torres-acosta/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2213"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2213",
+      "https://eduardotorresacosta.com/",
+      "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-17",
+    "address": "Contrada Santo Spirito 1, Passopisciaro, 95012 Castiglione di Sicilia (CT)",
+    "lonlat": [
+      15.0308583,
+      37.8736159
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_SICI · ANNCSU (Agenzia delle Entrate / Istat), CC BY 4.0, INDIR_SICI_20261201.csv, C297, access 28882633, method 4. Exact match to the producer’s contact address, checked 2026-12-17. Not a surveyed winery entrance or vineyard.",
     "wines": []
   },
   {
@@ -176307,15 +176315,23 @@
     "name": "CONTINO MARIA",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Viagrande",
     "site": "https://www.aziendaagricolacontino.it",
     "sources": [
       "https://thewinesofetna.com/producers/contino-maria/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2194"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2194",
+      "https://aziendaagricolacontino.it/",
+      "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-17",
+    "address": "Via Torrente Monte Gorna 10, 95029 Viagrande (CT)",
+    "lonlat": [
+      15.0858356,
+      37.6445257
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_SICI · ANNCSU (Agenzia delle Entrate / Istat), CC BY 4.0, INDIR_SICI_20261201.csv, L828, access 27062161, method 4. Exact match to Contino Grazia Maria’s operating address, checked 2026-12-17. Not the registered office in Catania, a surveyed winery entrance or a vineyard.",
     "wines": []
   },
   {
@@ -176550,15 +176566,24 @@
     "name": "TENUTE MANNINO DI PLACHI",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Viagrande",
     "site": "https://tenutemannino.com/",
     "sources": [
       "https://thewinesofetna.com/producers/tenute-mannino-di-plachi/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2160"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2160",
+      "https://tenutemannino.com/contatti/",
+      "https://www.iubenda.com/privacy-policy/21354982",
+      "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-17",
+    "address": "Via Sciarelle 32, 95029 Viagrande (CT)",
+    "lonlat": [
+      15.102068,
+      37.620356
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_SICI · ANNCSU (Agenzia delle Entrate / Istat), CC BY 4.0, INDIR_SICI_20261201.csv, L828, access 27117850, method 4. Le Sciarelle matches the producer’s contact and data controller address, checked 2026-12-17. Not a surveyed winery entrance or vineyard.",
     "wines": [
       {
         "id": "etna-wine-tenute-mannino-di-plachi-etna-rosato",
@@ -176736,15 +176761,23 @@
     "name": "CANTINE DI NESSUNO",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Catania",
     "site": "https://www.cantinedinessuno.it/",
     "sources": [
       "https://thewinesofetna.com/producers/cantine-di-nessuno/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2156"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2156",
+      "https://www.cantinedinessuno.it/",
+      "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-17",
+    "address": "Via Raffineria 52, 95129 Catania (CT)",
+    "lonlat": [
+      15.0986845,
+      37.5105507
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_SICI · ANNCSU (Agenzia delle Entrate / Istat), CC BY 4.0, INDIR_SICI_20261201.csv, C351, access 3726152, method 3. Exact match to the company’s contact address in Catania, checked 2026-12-17. Not a surveyed winery entrance or vineyard.",
     "wines": []
   },
   {
@@ -176873,15 +176906,23 @@
     "name": "AZ. AGR. VINCENZO TRIGONA",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "San Gregorio di Catania",
     "site": "http://www.aziendeagricoletrigona.it/",
     "sources": [
       "https://thewinesofetna.com/producers/az-agr-vincenzo-trigona/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2144"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2144",
+      "http://www.aziendeagricoletrigona.it/",
+      "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-17",
+    "address": "Via Nino Martoglio 12, 95027 San Gregorio di Catania (CT)",
+    "lonlat": [
+      15.1114094,
+      37.5703177
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_SICI · ANNCSU (Agenzia delle Entrate / Istat), CC BY 4.0, INDIR_SICI_20261201.csv, H940, access 27058516, method 4. Exact match to the producer’s contact address, checked 2026-12-17. Not the Primosole operating site, a surveyed winery entrance or a vineyard.",
     "wines": []
   },
   {
@@ -179585,15 +179626,23 @@
     "name": "VALENTI",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Castiglione di Sicilia",
     "site": "https://cantinevalenti.it/",
     "sources": [
       "https://thewinesofetna.com/producers/valenti/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/1886"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/1886",
+      "https://cantinevalenti.it/contatti/",
+      "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-17",
+    "address": "Via Roma 42, Passopisciaro, Castiglione di Sicilia (CT)",
+    "lonlat": [
+      15.0374339,
+      37.8715867
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_SICI · ANNCSU (Agenzia delle Entrate / Istat), CC BY 4.0, INDIR_SICI_20261201.csv, C297, access 28735608, method 4. Exact match to the producer’s contact address in Passopisciaro, checked 2026-12-17. Not a surveyed winery entrance or vineyard.",
     "wines": []
   },
   {
