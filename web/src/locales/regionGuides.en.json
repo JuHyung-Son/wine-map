@@ -821,7 +821,7 @@
     "bordeaux": {
       "title": "Bordeaux Wine Map: 3D Appellations & Producers",
       "description": "3D Bordeaux wine map of nested appellation outlines on the Left and Right Bank, with 211 geocoded producers and 191 classified châteaux.",
-      "intro": "This Bordeaux wine map shows appellation boundaries and château locations. Look for Pauillac and Margaux on the Left Bank, Saint-Émilion and Pomerol on the Right Bank, and Entre-deux-Mers between the Garonne and Dordogne rivers. An appellation tells you where a wine comes from. A classification such as the 1855 list ranks individual estates.",
+      "intro": "This Bordeaux wine map shows appellation boundaries and 191 classified châteaux. Look for Pauillac and Margaux on the Left Bank, Saint-Émilion and Pomerol on the Right Bank, and Entre-deux-Mers between the Garonne and Dordogne rivers. An appellation tells you where a wine comes from. A classification such as the 1855 list ranks individual estates.",
       "sections": [
         {
           "title": "Bordeaux wine regions map: Left Bank, Right Bank and Entre-deux-Mers",
