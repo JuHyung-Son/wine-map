@@ -44,7 +44,7 @@ it('adds only sourced Etna and Chianti producer points and leaves unsourced gaps
   const located = (region: string) => rows.filter(p => p.region === region && p.lonlat);
   expect(located('chianti-classico')).toHaveLength(310);
   expect(rows.filter(p => p.region === 'chianti-classico')).toHaveLength(315);
-  expect(located('etna')).toHaveLength(98);
+  expect(located('etna')).toHaveLength(103);
   expect(rows.filter(p => p.region === 'etna')).toHaveLength(150);
 
   const added: Record<string, {lonlat: [number, number]; src: string}> = {
@@ -59,6 +59,11 @@ it('adds only sourced Etna and Chianti producer points and leaves unsourced gaps
     'etna-directory-cantine-di-nessuno': {lonlat: [15.0986845, 37.5105507], src: 'official-directory'},
     'etna-directory-az-agr-vincenzo-trigona': {lonlat: [15.1114094, 37.5703177], src: 'official-directory'},
     'etna-directory-valenti': {lonlat: [15.0374339, 37.8715867], src: 'official-directory'},
+    'etna-directory-monaci-delle-terre-nere': {lonlat: [15.1124, 37.6766422], src: 'official-directory'},
+    'etna-directory-vita-nova': {lonlat: [15.0384748, 37.8704623], src: 'official-directory'},
+    'etna-directory-caruso': {lonlat: [15.0281485, 37.6173532], src: 'official-directory'},
+    'etna-directory-vino-nibali': {lonlat: [15.0664723, 37.521856], src: 'official-directory'},
+    'etna-directory-di-francesco': {lonlat: [14.9448543, 37.8788599], src: 'official-directory'},
   };
   for (const [id, want] of Object.entries(added)) {
     const row = rows.find(p => p.id === id);
@@ -77,7 +82,7 @@ it('adds only sourced Etna and Chianti producer points and leaves unsourced gaps
   expect(covers(...colombaio!.lonlat!)).toBe(false);
 
   // Town centroids, a sales shop and ambiguous addresses stay off the map.
-  for (const id of ['etna-directory-pennisi', 'etna-directory-ayunta', 'etna-directory-oro-detna', 'etna-directory-neri', 'it-chianti-lacero']) {
+  for (const id of ['etna-directory-pennisi', 'etna-directory-ayunta', 'etna-directory-oro-detna', 'etna-directory-neri', 'etna-directory-statella', 'etna-directory-papa-maria', 'it-chianti-lacero']) {
     expect(rows.find(p => p.id === id)?.lonlat, id).toBeFalsy();
   }
 });

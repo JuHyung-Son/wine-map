@@ -175925,15 +175925,23 @@
     "name": "MONACI DELLE TERRE NERE",
     "region": "etna",
     "kind": "winery",
-    "village": "",
-    "site": "https://www.monacidelleterrenere.it/",
+    "village": "Zafferana Etnea",
+    "site": "https://monacidelleterrenere.it/it/",
     "sources": [
       "https://thewinesofetna.com/producers/monaci-delle-terre-nere/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2227"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2227",
+      "https://monacidelleterrenere.it/it/",
+      "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-18",
+    "address": "Via Monaci 82, 95019 Zafferana Etnea (CT)",
+    "lonlat": [
+      15.1124,
+      37.6766422
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_SICI · ANNCSU (Agenzia delle Entrate / Istat), CC BY 4.0, INDIR_SICI_20261201.csv, M139, access 27063203, method 4. Exact match to the producer’s published estate address, checked 2026-12-18. Not a surveyed winery entrance or vineyard.",
     "wines": []
   },
   {
@@ -176371,15 +176379,23 @@
     "name": "VITA NOVA",
     "region": "etna",
     "kind": "winery",
-    "village": "",
-    "site": "https://thewinesofetna.com/producers/vita-nova/",
+    "village": "Castiglione di Sicilia",
+    "site": "https://vitanovaetna.it/",
     "sources": [
       "https://thewinesofetna.com/producers/vita-nova/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2192"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2192",
+      "https://vitanovaetna.it/contatti/",
+      "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-18",
+    "address": "Via Castiglione 21, Passopisciaro, 95012 Castiglione di Sicilia (CT)",
+    "lonlat": [
+      15.0384748,
+      37.8704623
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_SICI · ANNCSU (Agenzia delle Entrate / Istat), CC BY 4.0, INDIR_SICI_20261201.csv, C297, access 28803721, method 4. Exact match to the producer’s contact address, checked 2026-12-18. Not a surveyed winery entrance or vineyard.",
     "wines": []
   },
   {
@@ -176890,15 +176906,23 @@
     "name": "CARUSO",
     "region": "etna",
     "kind": "winery",
-    "village": "",
-    "site": "https://www.carusowine.it/",
+    "village": "Nicolosi",
+    "site": "https://carusowine.it/",
     "sources": [
       "https://thewinesofetna.com/producers/caruso/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2145"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2145",
+      "https://carusowine.it/",
+      "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-18",
+    "address": "Via F.lli Gemmellaro 74, 95030 Nicolosi (CT)",
+    "lonlat": [
+      15.0281485,
+      37.6173532
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_SICI · ANNCSU (Agenzia delle Entrate / Istat), CC BY 4.0, INDIR_SICI_20261201.csv, F890, access 28860638, method 4. Exact match to the producer’s contact address (Via Fratelli Gemmellaro 74), checked 2026-12-18. Not a surveyed winery entrance or vineyard.",
     "wines": []
   },
   {
@@ -179382,15 +179406,23 @@
     "name": "VINO NIBALI",
     "region": "etna",
     "kind": "winery",
-    "village": "",
-    "site": "https://www.vinonibali.com/",
+    "village": "Catania",
+    "site": "https://www.vinonibali.it/",
     "sources": [
       "https://thewinesofetna.com/producers/vino-nibali/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/1891"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/1891",
+      "https://www.vinonibali.it/contattaci/",
+      "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-18",
+    "address": "Via Varese 3, Catania (CT)",
+    "lonlat": [
+      15.0664723,
+      37.521856
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_SICI · ANNCSU (Agenzia delle Entrate / Istat), CC BY 4.0, INDIR_SICI_20261201.csv, C351, access 3706182, method 3. Exact match to the producer’s contact address in Catania, checked 2026-12-18. Not a surveyed winery entrance or vineyard.",
     "wines": []
   },
   {
@@ -179398,15 +179430,23 @@
     "name": "DI FRANCESCO",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Randazzo",
     "site": "https://www.vinidifrancesco.com/",
     "sources": [
       "https://thewinesofetna.com/producers/di-francesco/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/1894"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/1894",
+      "https://vinidifrancesco.com/contatti",
+      "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-18",
+    "address": "Via Duca Degli Abruzzi 32, 95036 Randazzo (CT)",
+    "lonlat": [
+      14.9448543,
+      37.8788599
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_SICI · ANNCSU (Agenzia delle Entrate / Istat), CC BY 4.0, INDIR_SICI_20261201.csv, H175, access 27085526, method 4. Exact match to the producer’s contact address, checked 2026-12-18. Not a surveyed winery entrance or vineyard.",
     "wines": []
   },
   {
