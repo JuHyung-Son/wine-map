@@ -22,6 +22,19 @@ export function filmCrop(width: number,height: number,ratio: FilmRatio) {
   const c=fitCrop(w,h,r);
   return {...c,x:c.x+inset,y:c.y+inset};
 }
+
+export function filmEasing(seconds: number, shot: ShotSettings): (t: number) => number {
+  if (seconds <= 0 || shot.rotate || (!shot.unlimited && shot.duration === 0)) return t => t;
+
+  const ramp = Math.min(0.1, 0.2 / seconds);
+  const speed = 1 / (1 - ramp);
+  return t => {
+    if (t < ramp) return speed * t * t / (2 * ramp);
+    if (t > 1 - ramp) return 1 - speed * (1 - t) * (1 - t) / (2 * ramp);
+    return speed * (t - ramp / 2);
+  };
+}
+
 export function turnBearing(bearing: number,seconds: number,shot: ShotSettings) {
   return bearing + (shot.rotate ? shot.direction * shot.speed * seconds : 0);
 }
