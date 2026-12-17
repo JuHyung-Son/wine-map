@@ -5,7 +5,7 @@ import { dialogDismiss } from './dismiss';
 import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from 'react';
 import type { Map as MLMap } from 'maplibre-gl';
 import { translate, useLocale } from '../locale';
-import { DEFAULT_FILM, DEFAULT_SHOT, filmCrop, turnBearing, shotStartTime, type FilmSettings, type ShotSettings, type FilmRatio } from '../filming';
+import { DEFAULT_FILM, DEFAULT_SHOT, filmCrop, filmEasing, turnBearing, shotStartTime, type FilmSettings, type ShotSettings, type FilmRatio } from '../filming';
 import { filmMimeType, filmOutputSize, recordFilm } from '../filmRecording';
 import { captureMap, mapCredits, moveCrop, resizeCrop, type Crop } from '../mapExport';
 import type { SavedScene, Scene } from '../scenes';
@@ -135,10 +135,13 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
   const move=async(seconds:number,signal:AbortSignal,playAfter=true)=>{
     const r=run.current,s=live.current.shots[r.index];
     setStatus('playing');r.phase='move';r.remaining=seconds;r.last=performance.now();
-    // Do not encode the stationary tile-settling wait after a camera transition.
-    const arrived=()=>recorder.current?.pause();
-    map.once('moveend',arrived);
-    map.easeTo({...s.scene.camera,duration:seconds*1000,easing:t=>t,essential:true});
+    const config=live.current.settings.shots[s.id]??DEFAULT_SHOT;
+    const arrived=()=>recorder.current?.pauseAfterFrame();
+    if(seconds>0){
+      recorder.current?.resume();
+      map.once('moveend',arrived);
+    }
+    map.easeTo({...s.scene.camera,duration:seconds*1000,easing:filmEasing(seconds,config),essential:true});
     const clock=(now:number)=>{
       const dt=Math.min(r.remaining,(now-r.last)/1000);r.remaining=Math.max(0,r.remaining-dt);r.last=now;if(playAfter)setElapsed(v=>v+dt);
       if(!signal.aborted)r.frame=requestAnimationFrame(clock);
@@ -149,7 +152,7 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
     if(signal.aborted)return;
     recorder.current?.resume();
     refreshCredits();
-    r.remaining=(live.current.settings.shots[s.id]??DEFAULT_SHOT).duration;
+    r.remaining=config.duration;
     if(playAfter)hold();else {setStatus('ready');void thumbnail(s.id,signal);}
   };
   const go=async(index:number,play=false,transition=false,reload=false)=>{
@@ -166,7 +169,6 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
       if(signal.aborted)return false;
       r.needsLoad=false;
       const config=live.current.settings.shots[s.id]??DEFAULT_SHOT;
-      recorder.current?.resume();
       if(transition && play) {await move(config.move,signal,play);return !signal.aborted;}
       map.jumpTo(s.scene.camera);
       await waitForFilmMap(map,signal);
