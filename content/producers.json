@@ -190500,26 +190500,134 @@
     "village": "MEURSAULT",
     "site": "https://www.jeanmariebouzereau.fr",
     "sources": [
-      "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/bouzereau-jean-marie-meursault-21190,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMTE5MCZ8"
+      "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/bouzereau-jean-marie-meursault-21190,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMTE5MCZ8",
+      "https://jeanmariebouzereau.fr/nos-vins-blancs/",
+      "https://jeanmariebouzereau.fr/nos-vins-rouges/"
     ],
     "source_type": "official",
-    "accessed": "2026-11-07",
+    "accessed": "2026-12-17",
     "address": "5, Rue de la Planche Meunière 21190 MEURSAULT",
     "lonlat": [
       4.7671554,
       46.9788002
     ],
-    "wines": [],
-    "profile": {
-      "text_ko": "공식 생산자 명부에서 확인한 기본 정보입니다. 개별 와인 카탈로그는 아직 등록하지 않았습니다. 명부의 수록 여부는 방문 가능 여부나 현재 판매 상태를 보장하지 않습니다.",
-      "sources": [
-        {
-          "url": "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/bouzereau-jean-marie-meursault-21190,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMTE5MCZ8",
-          "type": "official",
-          "accessed": "2026-11-07"
-        }
-      ]
-    },
+    "wines": [
+      {
+        "id": "domaine-bouzereau-jean-marie-bourgogne-aligote",
+        "name": "Bourgogne Aligoté",
+        "colour": "blanc",
+        "appellation": "climat:bourgogne-aligote",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-blancs/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bouzereau-jean-marie-bourgogne-cote-d-or-blanc",
+        "name": "Bourgogne Côte-d’Or Blanc",
+        "colour": "blanc",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-blancs/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bouzereau-jean-marie-meursault",
+        "name": "Meursault",
+        "colour": "blanc",
+        "appellation": "climat:meursault",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-blancs/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bouzereau-jean-marie-meursault-les-narvaux",
+        "name": "Meursault Les Narvaux",
+        "colour": "blanc",
+        "appellation": "climat:meursault",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-blancs/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bouzereau-jean-marie-meursault-goutte-d-or-premier-cru",
+        "name": "Meursault Goutte d’Or Premier Cru",
+        "colour": "blanc",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-blancs/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bouzereau-jean-marie-meursault-poruzot-premier-cru",
+        "name": "Meursault Poruzot Premier Cru",
+        "colour": "blanc",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-blancs/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bouzereau-jean-marie-meursault-charmes-premier-cru",
+        "name": "Meursault Charmes Premier Cru",
+        "colour": "blanc",
+        "appellation": "climat:meursault-premier-cru-charmes",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-blancs/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bouzereau-jean-marie-puligny-montrachet-les-folatieres-premier-cru",
+        "name": "Puligny-Montrachet Les Folatières Premier Cru",
+        "colour": "blanc",
+        "appellation": "climat:puligny-montrachet-premier-cru-les-folatieres",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-blancs/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bouzereau-jean-marie-bourgogne-cote-d-or-rouge",
+        "name": "Bourgogne Côte-d’Or Rouge",
+        "colour": "rouge",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-rouges/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bouzereau-jean-marie-meursault-rouge",
+        "name": "Meursault Rouge",
+        "colour": "rouge",
+        "appellation": "climat:meursault",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-rouges/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bouzereau-jean-marie-volnay",
+        "name": "Volnay",
+        "colour": "rouge",
+        "appellation": "climat:volnay",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-rouges/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bouzereau-jean-marie-pommard",
+        "name": "Pommard",
+        "colour": "rouge",
+        "appellation": "climat:pommard",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-rouges/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bouzereau-jean-marie-volnay-champans-premier-cru",
+        "name": "Volnay Champans Premier Cru",
+        "colour": "rouge",
+        "appellation": "climat:volnay-premier-cru-champans",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-rouges/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bouzereau-jean-marie-volnay-santenots-premier-cru",
+        "name": "Volnay Santenots Premier Cru",
+        "colour": "rouge",
+        "appellation": "climat:volnay-premier-cru-santenots",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-rouges/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-bouzereau-jean-marie-beaune-pertuizots-premier-cru",
+        "name": "Beaune Pertuizots Premier Cru",
+        "colour": "rouge",
+        "source_url": "https://jeanmariebouzereau.fr/nos-vins-rouges/",
+        "source_type": "official"
+      }
+    ],
     "coord_src": "official-directory",
     "coord_evidence": "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/bouzereau-jean-marie-meursault-21190,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMTE5MCZ8",
     "produced": {
@@ -196269,26 +196377,130 @@
     "village": "CHABLIS",
     "site": "https://domaine-collet.fr",
     "sources": [
-      "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/collet-jean-et-fils-chablis-89800,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMDI3NiZ8"
+      "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/collet-jean-et-fils-chablis-89800,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMDI3NiZ8",
+      "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/"
     ],
     "source_type": "official",
-    "accessed": "2026-11-07",
+    "accessed": "2026-12-17",
     "address": "15, avenue de la Liberté 89800 CHABLIS",
     "lonlat": [
       3.7945784,
       47.8149878
     ],
-    "wines": [],
-    "profile": {
-      "text_ko": "공식 생산자 명부에서 확인한 기본 정보입니다. 개별 와인 카탈로그는 아직 등록하지 않았습니다. 명부의 수록 여부는 방문 가능 여부나 현재 판매 상태를 보장하지 않습니다.",
-      "sources": [
-        {
-          "url": "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/collet-jean-et-fils-chablis-89800,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMDI3NiZ8",
-          "type": "official",
-          "accessed": "2026-11-07"
-        }
-      ]
-    },
+    "wines": [
+      {
+        "id": "domaine-collet-jean-et-fils-chablis-vallee-de-valvan",
+        "name": "Chablis « Vallée de Valvan »",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-collet-jean-et-fils-petit-chablis",
+        "name": "Petit Chablis",
+        "colour": "blanc",
+        "appellation": "climat:petit-chablis",
+        "source_url": "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-collet-jean-et-fils-chablis",
+        "name": "Chablis",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-collet-jean-et-fils-chablis-vieilles-vignes",
+        "name": "Chablis Vieilles Vignes",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-collet-jean-et-fils-chablis-les-truffieres",
+        "name": "Chablis « Les Truffières »",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-collet-jean-et-fils-chablis-1er-cru-montmains",
+        "name": "Chablis 1er Cru « Montmains »",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-montmains",
+        "source_url": "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-collet-jean-et-fils-chablis-1er-cru-butteaux",
+        "name": "Chablis 1er Cru « Butteaux »",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-butteaux",
+        "source_url": "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-collet-jean-et-fils-chablis-1er-cru-les-forets",
+        "name": "Chablis 1er Cru « Les Forêts »",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-forets",
+        "source_url": "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-collet-jean-et-fils-chablis-1er-cru-vaillons",
+        "name": "Chablis 1er Cru « Vaillons »",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-vaillons",
+        "source_url": "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-collet-jean-et-fils-chablis-1er-cru-secher",
+        "name": "Chablis 1er Cru « Sécher »",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-secher",
+        "source_url": "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-collet-jean-et-fils-chablis-1er-cru-mont-de-milieu",
+        "name": "Chablis 1er Cru « Mont de Milieu »",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-mont-de-milieu",
+        "source_url": "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-collet-jean-et-fils-chablis-1er-cru-montee-de-tonnerre",
+        "name": "Chablis 1er Cru « Montée de Tonnerre »",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-montee-de-tonnerre",
+        "source_url": "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-collet-jean-et-fils-chablis-grand-cru-valmur",
+        "name": "Chablis Grand Cru « Valmur »",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-valmur",
+        "source_url": "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-collet-jean-et-fils-chablis-grand-cru-les-clos",
+        "name": "Chablis Grand Cru « Les Clos »",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-les-clos",
+        "source_url": "https://domaine-collet.fr/la-gamme-de-vins-domaine-collet/",
+        "source_type": "official"
+      }
+    ],
     "coord_src": "official-directory",
     "coord_evidence": "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/collet-jean-et-fils-chablis-89800,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMDI3NiZ8",
     "produced": {
@@ -198801,26 +199013,82 @@
     "site": "https://www.bernard-defaix.com",
     "sources": [
       "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/defaix-bernard-chablis-89800,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMTMwNCZ8",
-      "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/defaix-bernard-chablis-89800,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMDMyNSZ8"
+      "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/defaix-bernard-chablis-89800,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMDMyNSZ8",
+      "https://www.bernard-defaix.com/fr/vins"
     ],
     "source_type": "official",
-    "accessed": "2026-11-07",
+    "accessed": "2026-12-17",
     "address": "Milly - 17 Rue du Château 89800 CHABLIS",
     "lonlat": [
       3.7726474,
       47.8181289
     ],
-    "wines": [],
-    "profile": {
-      "text_ko": "공식 생산자 명부에서 확인한 기본 정보입니다. 개별 와인 카탈로그는 아직 등록하지 않았습니다. 명부의 수록 여부는 방문 가능 여부나 현재 판매 상태를 보장하지 않습니다.",
-      "sources": [
-        {
-          "url": "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/defaix-bernard-chablis-89800,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMTMwNCZ8",
-          "type": "official",
-          "accessed": "2026-11-07"
-        }
-      ]
-    },
+    "wines": [
+      {
+        "id": "domaine-defaix-bernard-petit-chablis",
+        "name": "Petit Chablis",
+        "colour": "blanc",
+        "appellation": "climat:petit-chablis",
+        "source_url": "https://www.bernard-defaix.com/fr/vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-defaix-bernard-chablis",
+        "name": "Chablis",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://www.bernard-defaix.com/fr/vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-defaix-bernard-chablis-vieille-vigne",
+        "name": "Chablis Vieille Vigne",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://www.bernard-defaix.com/fr/vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-defaix-bernard-chablis-sans-soufre",
+        "name": "Chablis sans soufre",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://www.bernard-defaix.com/fr/vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-defaix-bernard-chablis-premier-cru-les-lys",
+        "name": "Chablis Premier Cru Les Lys",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-les-lys",
+        "source_url": "https://www.bernard-defaix.com/fr/vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-defaix-bernard-chablis-premier-cru-vaillons",
+        "name": "Chablis Premier Cru Vaillons",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-vaillons",
+        "source_url": "https://www.bernard-defaix.com/fr/vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-defaix-bernard-chablis-premier-cru-cote-de-lechet",
+        "name": "Chablis Premier Cru Côte de Lechet",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-cote-de-lechet",
+        "source_url": "https://www.bernard-defaix.com/fr/vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-defaix-bernard-chablis-premier-cru-cote-de-lechet-reserve",
+        "name": "Chablis Premier Cru Côte de Lechet Réserve",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-cote-de-lechet",
+        "source_url": "https://www.bernard-defaix.com/fr/vins",
+        "source_type": "official"
+      }
+    ],
     "coord_src": "official-directory",
     "coord_evidence": "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/defaix-bernard-chablis-89800,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9VklOQk9VMDAwMDIwMTMwNCZ8",
     "search_aliases": [
@@ -201018,26 +201286,121 @@
     "village": "CHABLIS",
     "site": "https://www.domainedelenclos.fr",
     "sources": [
-      "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/domaine-de-l-enclos-chablis-89800,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9QjAwMTFCT1UwMDAwMDBGMSZ8"
+      "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/domaine-de-l-enclos-chablis-89800,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9QjAwMTFCT1UwMDAwMDBGMSZ8",
+      "https://www.domainedelenclos.fr/les-vins"
     ],
     "source_type": "official",
-    "accessed": "2026-11-07",
+    "accessed": "2026-12-17",
     "address": "1 rue du Puits 89800 CHABLIS",
     "lonlat": [
       3.80069909,
       47.8101931
     ],
-    "wines": [],
-    "profile": {
-      "text_ko": "공식 생산자 명부에서 확인한 기본 정보입니다. 개별 와인 카탈로그는 아직 등록하지 않았습니다. 명부의 수록 여부는 방문 가능 여부나 현재 판매 상태를 보장하지 않습니다.",
-      "sources": [
-        {
-          "url": "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/domaine-de-l-enclos-chablis-89800,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9QjAwMTFCT1UwMDAwMDBGMSZ8",
-          "type": "official",
-          "accessed": "2026-11-07"
-        }
-      ]
-    },
+    "wines": [
+      {
+        "id": "domaine-de-l-enclos-chablis-grand-cru-les-clos",
+        "name": "Chablis Grand Cru Les Clos",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-les-clos",
+        "source_url": "https://www.domainedelenclos.fr/les-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-de-l-enclos-chablis-grand-cru-blanchot",
+        "name": "Chablis Grand Cru Blanchot",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-blanchot",
+        "source_url": "https://www.domainedelenclos.fr/les-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-de-l-enclos-chablis-grand-cru-vaudesir",
+        "name": "Chablis Grand Cru Vaudésir",
+        "colour": "blanc",
+        "appellation": "climat:chablis-grand-cru-vaudesir",
+        "source_url": "https://www.domainedelenclos.fr/les-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-de-l-enclos-chablis-premier-cru-la-fourchaume-dede",
+        "name": "Chablis Premier Cru \"La Fourchaume Dédé\"",
+        "colour": "blanc",
+        "source_url": "https://www.domainedelenclos.fr/les-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-de-l-enclos-chablis-premier-cru-la-fourchaume",
+        "name": "Chablis Premier Cru La Fourchaume",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-fourchaume",
+        "source_url": "https://www.domainedelenclos.fr/les-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-de-l-enclos-chablis-premier-cru-montmains",
+        "name": "Chablis Premier Cru Montmains",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-montmains",
+        "source_url": "https://www.domainedelenclos.fr/les-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-de-l-enclos-chablis-premier-cru-mont-de-milieu",
+        "name": "Chablis Premier Cru Mont de Milieu",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-mont-de-milieu",
+        "source_url": "https://www.domainedelenclos.fr/les-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-de-l-enclos-chablis-premier-cru-vau-de-vey",
+        "name": "Chablis Premier Cru Vau de Vey",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-vau-de-vey",
+        "source_url": "https://www.domainedelenclos.fr/les-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-de-l-enclos-chablis-premier-cru-beauroy",
+        "name": "Chablis Premier Cru Beauroy",
+        "colour": "blanc",
+        "appellation": "climat:chablis-premier-cru-beauroy",
+        "source_url": "https://www.domainedelenclos.fr/les-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-de-l-enclos-chablis-gabrielle",
+        "name": "Chablis \"Gabrielle\"",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://www.domainedelenclos.fr/les-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-de-l-enclos-chablis-a-l-ouest",
+        "name": "Chablis \"A l'Ouest\"",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://www.domainedelenclos.fr/les-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-de-l-enclos-chablis",
+        "name": "Chablis",
+        "colour": "blanc",
+        "appellation": "climat:chablis",
+        "source_url": "https://www.domainedelenclos.fr/les-vins",
+        "source_type": "official"
+      },
+      {
+        "id": "domaine-de-l-enclos-petit-chablis",
+        "name": "Petit Chablis",
+        "colour": "blanc",
+        "appellation": "climat:petit-chablis",
+        "source_url": "https://www.domainedelenclos.fr/les-vins",
+        "source_type": "official"
+      }
+    ],
     "coord_src": "official-directory",
     "coord_evidence": "https://www.vins-bourgogne.fr/vignerons-savoir-faire/femmes-et-hommes-passionnes/domaine-de-l-enclos-chablis-89800,2397,9211.html?&args=Y29tcF9pZD0xNDA2JmFjdGlvbj12aWV3RmljaGUmaWQ9QjAwMTFCT1UwMDAwMDBGMSZ8",
     "produced": {
