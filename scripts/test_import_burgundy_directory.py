@@ -25,7 +25,11 @@ class BurgundyDirectoryTest(unittest.TestCase):
             p = by_id[r['producer_id']]
             self.assertIn(r['source_url'], p['sources'])
             if 'new_producer' in r:
-                self.assertEqual(p['wines'], [])
+                self.assertEqual(r['new_producer']['wines'], [])
+                for wine in p['wines']:
+                    self.assertEqual(wine['source_type'], 'official')
+                    self.assertTrue(wine['source_url'].startswith(('https://', 'http://')))
+                    self.assertNotIn(wine['source_url'], r['new_producer']['sources'])
                 self.assertEqual(p['source_type'], 'official')
                 if p['lonlat']:
                     self.assertEqual(p['coord_src'], 'official-directory')
