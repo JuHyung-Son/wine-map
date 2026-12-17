@@ -2,7 +2,7 @@ import { LANGUAGES } from '../locale';
 import { BRAND } from '../brand';
 import { guideCatalogs } from './RegionGuide';
 import { GUIDE_LANGUAGES, LISTED_REGION_GUIDES, LISTED_ENTITY_GUIDES, LISTED_GUIDES, guidePath, infoPath, type GuideLanguage, type InfoPage } from './regionGuides';
-import { About, Guide } from './InfoContent';
+import { About, Guide, RiverMapExamples } from './InfoContent';
 import { Privacy } from './Privacy';
 import { Contact } from './Contact';
 import { Releases } from './Releases';
@@ -35,14 +35,17 @@ export function StaticInfoPage({lang,id}:{lang:GuideLanguage;id:InfoPage}) {
  */
 export function HomeLinks() {
   const lang:GuideLanguage='en', {common:c,regions}=guideCatalogs[lang];
-  return <nav className="boot-links" aria-label={c.guides}>
+  return <section className="boot-links">
     <p><b>{BRAND.name}</b> · {c.map}</p>
-    <ul>{LISTED_REGION_GUIDES.map(g=><li key={g.slug}><a href={guidePath(lang,g.slug)}>{regions[g.slug].title}</a></li>)}</ul>
-    <ul>{LISTED_ENTITY_GUIDES.map(g=><li key={g.slug}><a href={guidePath(lang,g.slug)}>{regions[g.slug].title}</a></li>)}</ul>
-    <ul>
-      <li><a href={infoPath(lang,'guide')}>{c.guide}</a></li>
-      <li><a href={infoPath(lang,'about')}>{c.about}</a></li>
-      {GUIDE_LANGUAGES.filter(l=>l!==lang).map(l=><li key={l}><a href={infoPath(l,'guide')} hrefLang={l} lang={l}>{LANGUAGES[l]}</a></li>)}
-    </ul>
-  </nav>;
+    <RiverMapExamples/>
+    <nav aria-label={c.guides}>
+      <ul>{LISTED_REGION_GUIDES.map(g=><li key={g.slug}><a href={guidePath(lang,g.slug)}>{regions[g.slug].title}</a></li>)}</ul>
+      <ul>{LISTED_ENTITY_GUIDES.map(g=><li key={g.slug}><a href={guidePath(lang,g.slug)}>{regions[g.slug].title}</a></li>)}</ul>
+      <ul>
+        <li><a href={infoPath(lang,'guide')}>{c.guide}</a></li>
+        <li><a href={infoPath(lang,'about')}>{c.about}</a></li>
+        {GUIDE_LANGUAGES.filter(l=>l!==lang).map(l=><li key={l}><a href={infoPath(l,'guide')} hrefLang={l} lang={l}>{LANGUAGES[l]}</a></li>)}
+      </ul>
+    </nav>
+  </section>;
 }

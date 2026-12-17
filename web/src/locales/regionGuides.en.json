@@ -820,7 +820,7 @@
     "bordeaux": {
       "title": "Bordeaux Wine Map: 3D Appellations & Producers",
       "description": "3D Bordeaux wine map of nested appellation outlines on the Left and Right Bank, with 211 geocoded producers and 191 classified châteaux.",
-      "intro": "A Bordeaux label can name a regional appellation, a commune appellation such as Pauillac or Saint-Émilion, and sometimes a classification. This interactive Bordeaux wine map shows the appellation zones of the Gironde, from the Médoc and Graves to Saint-Émilion, Pomerol and Entre-deux-Mers, together with 191 classified châteaux. Find the place first, then compare the bottles. This guide explains the Left and Right Bank, the main appellations, the grapes and the classifications before you open the map.",
+      "intro": "This Bordeaux wine map shows appellation boundaries and château locations. Look for Pauillac and Margaux on the Left Bank, Saint-Émilion and Pomerol on the Right Bank, and Entre-deux-Mers between the Garonne and Dordogne rivers. An appellation tells you where a wine comes from. A classification such as the 1855 list ranks individual estates.",
       "sections": [
         {
           "title": "Bordeaux wine regions map: Left Bank, Right Bank and Entre-deux-Mers",
@@ -922,6 +922,11 @@
           "title": "Saint-Émilion, Pomerol and the Right Bank appellations",
           "text": "Around Libourne and along the Dordogne the map draws Saint-Émilion Grand Cru, the neighbouring Lussac-, Montagne-, Puisseguin- and Saint-Georges-Saint-Émilion, Pomerol, Lalande-de-Pomerol, Fronsac and Canon Fronsac. The plain Saint-Émilion appellation covers the same ground as Saint-Émilion Grand Cru. It is drawn as an outline only, so the two fills do not stack, and a click lists both.",
           "links": [
+            {
+              "name": "Saint-Émilion",
+              "kind": "bx",
+              "id": "bx-saint-emilion"
+            },
             {
               "name": "Saint-Émilion Grand Cru",
               "kind": "bx",
@@ -1310,7 +1315,7 @@
       "title": "Rhône Wine Map: 18 Northern & Southern Crus in 3D",
       "h1": "Rhône wine map: Northern & Southern Rhône Crus",
       "description": "Interactive 3D Rhône Valley wine map of all 18 crus: the northern Rhône (Côte-Rôtie, Hermitage, Condrieu) and the south (Châteauneuf-du-Pape, Gigondas).",
-      "intro": "This Rhône wine map follows the river from the steep granite and schist slopes of the northern Rhône to the pebble-covered terraces and hillside villages of the south. Rhône Valley labels range from the regional Côtes du Rhône to village names and individual crus, so placing a name on the map is a useful first step before comparing styles or producers. This guide explains how the valley divides, what each group of appellations is known for, and how to read the WineGIS map.",
+      "intro": "This Rhône Valley wine map shows 18 crus. Eight follow the narrow river valley in the Northern Rhône. Ten spread across the wider plains, terraces and hills of the Southern Rhône. Compare the steep slopes of Côte-Rôtie in the north with the terraces of Châteauneuf-du-Pape in the south. How far does each appellation extend from the river?",
       "sections": [
         {
           "title": "Rhône Valley wine map: how the valley is laid out",
@@ -1335,7 +1340,49 @@
         },
         {
           "title": "Northern Rhône wine map: eight crus on steep slopes",
-          "text": "The northern Rhône is a narrow valley of steep, terraced slopes where Syrah is the red grape and Viognier, Marsanne and Roussanne make the whites. Its eight crus are Côte-Rôtie, Condrieu, Château-Grillet, Saint-Joseph, Crozes-Hermitage, Hermitage, Cornas and Saint-Péray. Six of them lie on the right bank, the west side of the river; Hermitage and Crozes-Hermitage lie on the left bank around Tain-l'Hermitage. Condrieu, at 216 hectares, and Château-Grillet, at just 4 hectares, are white appellations made only from Viognier. Cornas is red and uses Syrah alone. Saint-Péray makes mainly white wine from Marsanne and Roussanne. Saint-Joseph is the long one, stretching about 50 kilometres along the right bank from Chavanay to Guilherand across 26 communes (1,504 hectares in production in 2025), while Crozes-Hermitage, at 2,139 hectares, is the largest of the eight. Cornas, 162 hectares in 2025, is limited to a single village on steep east- and south-east-facing slopes, bordered by Saint-Joseph to the north and Saint-Péray to the south. Saint-Péray covered 128 hectares in 2025, and Inter Rhône notes that a small share of its wines is sparkling. On this northern Rhône wine map, each of the eight crus is a selectable appellation area, coloured as a cru like the southern crus, and the soil and geology layer and the 3D terrain view help you compare the steep slopes on either bank of the river."
+          "text": "The northern Rhône is a narrow valley of steep, terraced slopes where Syrah is the red grape and Viognier, Marsanne and Roussanne make the whites. Its eight crus are Côte-Rôtie, Condrieu, Château-Grillet, Saint-Joseph, Crozes-Hermitage, Hermitage, Cornas and Saint-Péray. Six of them lie on the right bank, the west side of the river; Hermitage and Crozes-Hermitage lie on the left bank around Tain-l'Hermitage. Condrieu, at 216 hectares, and Château-Grillet, at just 4 hectares, are white appellations made only from Viognier. Cornas is red and uses Syrah alone. Saint-Péray makes mainly white wine from Marsanne and Roussanne. Saint-Joseph is the long one, stretching about 50 kilometres along the right bank from Chavanay to Guilherand across 26 communes (1,504 hectares in production in 2025), while Crozes-Hermitage, at 2,139 hectares, is the largest of the eight. Cornas, 162 hectares in 2025, is limited to a single village on steep east- and south-east-facing slopes, bordered by Saint-Joseph to the north and Saint-Péray to the south. Saint-Péray covered 128 hectares in 2025, and Inter Rhône notes that a small share of its wines is sparkling. On this northern Rhône wine map, each of the eight crus is a selectable appellation area, coloured as a cru like the southern crus, and the soil and geology layer and the 3D terrain view help you compare the steep slopes on either bank of the river.",
+          "links": [
+            {
+              "name": "Côte-Rôtie",
+              "kind": "rh",
+              "id": "rh-1341"
+            },
+            {
+              "name": "Condrieu",
+              "kind": "rh",
+              "id": "rh-1339"
+            },
+            {
+              "name": "Château-Grillet",
+              "kind": "rh",
+              "id": "rh-1335"
+            },
+            {
+              "name": "Saint-Joseph",
+              "kind": "rh",
+              "id": "rh-1369"
+            },
+            {
+              "name": "Crozes-Hermitage",
+              "kind": "rh",
+              "id": "rh-1365"
+            },
+            {
+              "name": "Hermitage",
+              "kind": "rh",
+              "id": "rh-1367"
+            },
+            {
+              "name": "Cornas",
+              "kind": "rh",
+              "id": "rh-1340"
+            },
+            {
+              "name": "Saint-Péray",
+              "kind": "rh",
+              "id": "rh-1370"
+            }
+          ]
         },
         {
           "title": "Côte-Rôtie and Hermitage: two slopes worth zooming into",
@@ -1343,7 +1390,59 @@
         },
         {
           "title": "Southern Rhône wine map: Gigondas, Vacqueyras and the Villages",
-          "text": "South of Montélimar the valley opens into a broader landscape of terraces, alluvial plains and hillside villages under a Mediterranean climate shaped by the Mistral wind. Red wines here are usually blends led by Grenache, with Syrah and Mourvèdre as the main partners. Besides Châteauneuf-du-Pape, the southern crus are Beaumes-de-Venise, Cairanne, Gigondas, Laudun, Lirac, Rasteau, Tavel, Vacqueyras and Vinsobres. Gigondas, at 1,184 hectares, is a single commune beneath the Dentelles de Montmirail, while Vacqueyras, at 1,421 hectares, covers the communes of Vacqueyras and Sarrians at the foot of the same range. Tavel makes rosé only. Lirac spreads across four communes of the Gard on the right bank, northwest of Avignon. Cairanne, a single village, became a cru in 2016. Appellations such as Ventoux, Luberon, Grignan-les-Adhémar and Costières de Nîmes appear on the map as other Rhône Valley AOCs."
+          "text": "South of Montélimar the valley opens into a broader landscape of terraces, alluvial plains and hillside villages under a Mediterranean climate shaped by the Mistral wind. Red wines here are usually blends led by Grenache, with Syrah and Mourvèdre as the main partners. Besides Châteauneuf-du-Pape, the southern crus are Beaumes-de-Venise, Cairanne, Gigondas, Laudun, Lirac, Rasteau, Tavel, Vacqueyras and Vinsobres. Gigondas, at 1,184 hectares, is a single commune beneath the Dentelles de Montmirail, while Vacqueyras, at 1,421 hectares, covers the communes of Vacqueyras and Sarrians at the foot of the same range. Tavel makes rosé only. Lirac spreads across four communes of the Gard on the right bank, northwest of Avignon. Cairanne, a single village, became a cru in 2016. Appellations such as Ventoux, Luberon, Grignan-les-Adhémar and Costières de Nîmes appear on the map as other Rhône Valley AOCs.",
+          "links": [
+            {
+              "name": "Châteauneuf-du-Pape",
+              "kind": "rh",
+              "id": "rh-1336"
+            },
+            {
+              "name": "Beaumes de Venise",
+              "kind": "rh",
+              "id": "rh-2642"
+            },
+            {
+              "name": "Cairanne",
+              "kind": "rh",
+              "id": "rh-1996"
+            },
+            {
+              "name": "Gigondas",
+              "kind": "rh",
+              "id": "rh-1366"
+            },
+            {
+              "name": "Laudun",
+              "kind": "rh",
+              "id": "rh-1349"
+            },
+            {
+              "name": "Lirac",
+              "kind": "rh",
+              "id": "rh-1368"
+            },
+            {
+              "name": "Rasteau",
+              "kind": "rh",
+              "id": "rh-2899"
+            },
+            {
+              "name": "Tavel",
+              "kind": "rh",
+              "id": "rh-1372"
+            },
+            {
+              "name": "Vacqueyras",
+              "kind": "rh",
+              "id": "rh-1373"
+            },
+            {
+              "name": "Vinsobres",
+              "kind": "rh",
+              "id": "rh-2770"
+            }
+          ]
         },
         {
           "title": "Châteauneuf-du-Pape on the map",

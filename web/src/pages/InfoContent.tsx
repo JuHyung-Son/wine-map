@@ -3,6 +3,7 @@ import { text, translate, useLocale } from "../locale";
 import { BRAND, SOURCES } from "../brand";
 import { GRADES, gradeColor, gradeLabel } from "../grades";
 import { ItalyGuide } from "../components/ItalyGuide";
+import { guidePath } from "./regionGuides";
 
 /** Guide and About bodies, shared by the app pages and the static /{lang}/guide and /{lang}/about HTML. */
 export function About() {
@@ -87,6 +88,18 @@ const GUIDE_TOC: [string, string][] = [
   ["terms", "용어"],
 ];
 
+export function RiverMapExamples() {
+  const lang = useLocale();
+  return (
+    <p>
+      <a href={guidePath(lang, "bordeaux")}>{translate("보르도 와인 지도")}</a>
+      {translate("에서 좌안의 포이약과 우안의 포므롤을 비교해 보세요. ")}
+      <a href={guidePath(lang, "rhone")}>{translate("론 와인 지도")}</a>
+      {translate("에서는 강을 따라 북부의 코트 로티에서 남부의 샤토뇌프 뒤 파프까지 내려가 보세요.")}
+    </p>
+  );
+}
+
 export function Guide() {
   useLocale();
   return (
@@ -107,6 +120,7 @@ export function Guide() {
       <h2 id="start">{translate("시작하기")}</h2>
       <p>{translate("첫 화면은 부르고뉴 전체입니다. 위쪽 칩으로 코트 드 뉘, 코트 드 본 같은 하위 지역으로 바로 이동하고, 지역 전환 버튼으로 프랑스·이탈리아·스페인·미국 산지를 바꿉니다.")}</p>
 
+      <RiverMapExamples/>
       <h2 id="search">{translate("검색과 라벨 읽기")}</h2>
       <ul>
         <li>{translate("밭·마을·생산자·와인 이름을 한글이나 원어로 찾습니다. 예: 뮈지니, Musigny, Hirsch. 악센트는 없어도 됩니다.")}</li>
