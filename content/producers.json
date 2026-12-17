@@ -307760,7 +307760,12 @@
     ],
     "source_type": "official",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      5.773952,
+      43.183446
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.bandoltourisme.fr/producteur/domaine-tempier/ · Official address, checked 2026-12-17. BAN housenumber 83035_0125_01082 (Licence Ouverte), 1082 Chemin des Fanges 83330 Le Castellet, citycode 83035, score 0.9560. Not a verified entrance.",
     "wines": [
       {
         "id": "fr-domaine-tempier-lulu-lucien-rouge",
@@ -323166,7 +323171,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      9.363,
+      42.6965
+    ],
+    "coord_src": "official-site",
+    "coord_evidence": "https://domaine-montemagni.fr/contact/ · Producer GPS, checked 2026-12-17. 42.6965 N, 9.363 E, Patrimonio, citycode 2B205.",
     "wines": [
       {
         "id": "rvf-402839-patrimonio-bf0abbeac",
@@ -324448,7 +324458,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      5.773765,
+      46.901986
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.jura-tourism.com/produit-regional/vins-jerome-arnoux-la-cave-de-la-reine-jeanne/ · Official address, checked 2026-12-17. BAN housenumber 39013_0060_00005 (Licence Ouverte), 5 Rue de Bourgogne 39600 Arbois, citycode 39013, score 0.9538. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402820-arbois-les-rusards-ac81b1c9f",
@@ -324577,7 +324592,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      5.593905,
+      46.733289
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.caveau-byards.fr/ · Official address, checked 2026-12-17. BAN housenumber 39553_0115_00265 (Licence Ouverte), 265 Route de Voiteur 39210 Le Vernois, citycode 39553, score 0.9432. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405638-arbois-24a16be7b",
@@ -324856,7 +324876,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      5.593891,
+      46.732993
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-baud-generation-9 · Official address, checked 2026-12-17. BAN housenumber 39553_0115_00222 (Licence Ouverte), 222 Route de Voiteur 39210 Le Vernois, citycode 39553, score 0.9432. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406596-chateau-chalon-e7752e78a",
@@ -325637,7 +325662,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      5.527773,
+      46.718947
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://domaine-de-montbourgeau.fr/contact/ · Official address, checked 2026-12-17. BAN housenumber 39217_0064_00053 (Licence Ouverte), 53 Rue de Montbourgeau 39570 L'Étoile, citycode 39217, score 0.9474. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401894-cotes-du-jura-poulsard-32959b861",
@@ -327758,7 +327788,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      5.594842,
+      46.715452
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://domaine-butin.fr/ · Official address, checked 2026-12-17. BAN housenumber 39288_0030_00021 (Licence Ouverte), 21 Rue de la Combe 39210 Lavigny, citycode 39288, score 0.9469. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401889-cote-du-jura-poulsard-fac55f273",
@@ -327861,7 +327896,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      5.564777,
+      46.660231
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-pignier · Official address, checked 2026-12-17. BAN housenumber 39348_0138_00011 (Licence Ouverte), 11 Place Rouget de Lisle 39570 Montaigu, citycode 39348, score 0.9455. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405633-cotes-du-jura-974b39619",
@@ -328308,7 +328348,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      5.618383,
+      46.750981
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs/?nom=Fruiti%C3%A8re%20Vinicole%20de%20Voiteur · Official address, checked 2026-12-17. BAN housenumber 39582_0100_00060 (Licence Ouverte), 60 Rue de Nevy 39210 Voiteur, citycode 39582, score 0.9540. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402827-chateau-chalon-e7752e78a",
@@ -328744,7 +328789,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      5.709154,
+      46.837949
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.coeurdujura-tourisme.com/produits-terroir/lulu-vigneron/ · Official address, checked 2026-12-17. BAN housenumber 39434_1320_00030 (Licence Ouverte), 30 Grande Rue 39800 Poligny, citycode 39434, score 0.9624. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-407693-cotes-du-jura-poulsard-32959b861",
@@ -329979,7 +330029,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      3.028923,
+      43.498417
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://saint-chinian.com/Vignerons/domaine-boissezon-guiraud/ · Official address, checked 2026-12-17. BAN housenumber 34232_0006_00010 (Licence Ouverte), 10 Avenue de Balaussan 34460 Roquebrun, citycode 34232, score 0.9476. Not a verified entrance.",
     "wines": [
       {
         "id": "fr-boissezon-guiraud-terre-promise",
@@ -334780,7 +334835,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      -0.175792,
+      47.199824
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.closdelecotard.com/ · Official address, checked 2026-12-17. BAN housenumber 49113_0195_00651 (Licence Ouverte), 651 Rue du Mihervé 49260 Courchamps, citycode 49113, score 0.9504. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4463456-saumur-cc91ed85d",
@@ -335201,7 +335261,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      -0.628773,
+      47.304863
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.belargus.com/contact-us · Official address, checked 2026-12-17. BAN housenumber 49292_0130_00019 (Licence Ouverte), 19 Rue Saint-Vincent 49750 Val-du-Layon, citycode 49292, score 0.9538. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4252219-anjou-la-fresnaye-11e266522",
@@ -335636,7 +335701,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      -1.239035,
+      47.077017
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.biodyvin.com/fr/nos-adherents/240-domaine-de-bellevue.html · Official address, checked 2026-12-17. BAN housenumber 44063_0009_00001 (Licence Ouverte), 1 Boulevard d’alatri 44190 Gétigné, citycode 44063, score 0.9490. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4255825-muscadet-clos-des-bouquinardieres-32f23c7fd",
@@ -335826,7 +335896,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      -1.3674,
+      47.1412
+    ],
+    "coord_src": "official-site",
+    "coord_evidence": "https://maillard-vigneron.com/ · Producer GPS, checked 2026-12-17. 47.1412 N, 1.3674 W, Le Pallet, citycode 44117.",
     "wines": [
       {
         "id": "rvf-4468325-muscadet-sevres-et-maine-maison-vieille-05c9bac30",
@@ -336098,7 +336173,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      2.503268,
+      47.235993
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.clement-chatenoy.com/ · Official address, checked 2026-12-17. BAN housenumber 18145_0033_00001 (Licence Ouverte), 1 Domaine de Chatenoy 18510 Menetou-Salon, citycode 18145, score 0.9477. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401948-menetou-salon-9a56c228f",
@@ -336160,7 +336240,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.375665,
+      47.268682
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://domainedeshautesouches.com/ · Official address, checked 2026-12-17. BAN housenumber 49125_1395_00007 (Licence Ouverte), 7 Rue saint-vincent 49700 Doué-en-Anjou, citycode 49125, score 0.9581. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402891-anjou-8eb6af72a",
@@ -336317,7 +336402,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      -1.244048,
+      47.17466
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-stephane-orieux · Official address, checked 2026-12-17. BAN housenumber 44212_8kl5ba_00003 (Licence Ouverte), 3 la touche 44330 Vallet, citycode 44212, score 0.9552. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4255844-gros-plant-du-pays-nantais-d569e1ef3",
@@ -336341,7 +336431,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      1.294507,
+      47.30571
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://brossette.joeldelaunay.com/fr/ · Official address, checked 2026-12-17. BAN housenumber 41181_0125_00048 (Licence Ouverte), 48 Rue de la Tesnière 41110 Pouillé, citycode 41181, score 0.9493. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4343852-touraine-c2ea5da60",
@@ -336870,7 +336965,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      -0.652992,
+      47.356432
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://baumard.fr/contact/ · Official address, checked 2026-12-17. BAN housenumber 49259_0020_00008 (Licence Ouverte), 8 Rue de l'Abbaye 49190 Rochefort-sur-Loire, citycode 49259, score 0.9503. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400689-anjou-clos-de-la-folie-430475b18",
@@ -337029,7 +337129,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      2.586694,
+      47.227778
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vins-centre-loire.com/fr/domaine-olivier-foucher/ · Official address, checked 2026-12-17. BAN housenumber 18016_fgn08g_00002 (Licence Ouverte), 2 Les Gaultiers 18220 Aubinges, citycode 18016, score 0.9408. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408973-menetou-salon-9a56c228f",
@@ -337275,7 +337380,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      -0.521358,
+      47.285884
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-des-noels · Official address, checked 2026-12-17. BAN housenumber 49345_0290_00018 (Licence Ouverte), 18 Rue de la Côte des Noëls 49380 Bellevigne-en-Layon, citycode 49345, score 0.9580. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4467107-coteaux-du-layon-faye-noellissime-be1e74eaf",
@@ -338110,7 +338220,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -1.602738,
+      47.011602
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.chevaliervigneron.com/contact-eric-chevalier/ · Official address, checked 2026-12-17. BAN housenumber 44188_m0jthf_00102 (Licence Ouverte), 102 L’Aujardière 44310 Saint-Philbert-de-Grand-Lieu, citycode 44188, score 0.9586. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-2015214-muscadet-clos-de-la-butte-1e5ef87e3",
@@ -338460,7 +338575,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      1.300933,
+      47.307712
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-francois-cartier · Official address, checked 2026-12-17. BAN housenumber 41181_0004_00013 (Licence Ouverte), 13 Rue de la Bergerie 41110 Pouillé, citycode 41181, score 0.9472. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4343456-touraine-cabernet-40bd29682",
@@ -338582,7 +338702,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      0.840756,
+      47.454701
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://francois-pinon-vouvray.com/informations/ · Official address, checked 2026-12-17. BAN housenumber 37270_0440_00055 (Licence Ouverte), 55 Rue Jean Jaures 37210 Vernou-sur-Brenne, citycode 37270, score 0.9575. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402560-vouvray-silex-noir-1a17cab03",
@@ -339425,7 +339550,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      1.004407,
+      47.393996
+    ],
+    "coord_src": "official-site",
+    "coord_evidence": "https://www.lagrangetiphaine.com/contacter-la-grange-tiphaine/coordonnees-domaine-la-grange-tiphaine/ · Producer GPS, checked 2026-12-17. 47.393996 N, 1.004407 E, Amboise, citycode 37003.",
     "wines": [
       {
         "id": "rvf-407373-touraine-becarre-c45ba9c38",
@@ -339576,7 +339706,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      1.280536,
+      47.338963
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.lapiffaudiere.fr/ · Official address, checked 2026-12-17. BAN housenumber 41146_0006_00096 (Licence Ouverte), 96 Route des Caves 41400 Monthou-sur-Cher, citycode 41146, score 0.9535. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4344328-touraine-toucheronde-229572746",
@@ -339645,7 +339780,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.064929,
+      47.219514
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://domaine-lavigne.com/ · Official address, checked 2026-12-17. BAN housenumber 49362_0075_00015 (Licence Ouverte), 15 Rue des Rogelins 49400 Varrains, citycode 49362, score 0.9534. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401961-saumur-cc91ed85d",
@@ -339949,7 +340089,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      -0.062932,
+      47.221148
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://saumur-champigny.com/mmp/export/geojson/1/ · Official address, checked 2026-12-17. BAN housenumber 49362_0060_00007 (Licence Ouverte), 7 Rue de la Poterne 49400 Varrains, citycode 49362, score 0.9542. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-407324-saumur-champigny-les-murailles-neuves-ef62f1042",
@@ -340003,7 +340148,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      0.180161,
+      47.294094
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-les-pins · Official address, checked 2026-12-17. BAN housenumber 37031_1593_00008 (Licence Ouverte), 8 Route du Vignoble 37140 Bourgueil, citycode 37031, score 0.9567. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402938-bourgueil-les-rochettes-30975c219",
@@ -340364,7 +340514,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      0.901368,
+      47.426961
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs/?nom=mathieu%20cosme · Official address, checked 2026-12-17. BAN housenumber 37171_0013_00086 (Licence Ouverte), 86 Rue du Bois de l’Olive 37210 Noizay, citycode 37171, score 0.9457. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4463556-vouvray-bulles-de-brut-984573a41",
@@ -340420,7 +340575,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      0.189218,
+      47.298975
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainemenard.com/ · Official address, checked 2026-12-17. BAN housenumber 37031_0400_00006 (Licence Ouverte), 6 Rue de l’Echelle 37140 Bourgueil, citycode 37031, score 0.9508. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4408392-bourgueil-la-vigne-aux-alouettes-e025507ce",
@@ -340627,7 +340787,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      0.294064,
+      47.284506
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.nathalieomasson.com/ · Official address, checked 2026-12-17. BAN housenumber 37232_0036_00003 (Licence Ouverte), 3 Rue de la Cueille Cadot 37130 Coteaux-sur-Loire, citycode 37232, score 0.9522. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4283600-bourgueil-3403bd884",
@@ -340930,7 +341095,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      0.224188,
+      47.293403
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "http://domainedubelair-bourgueil.fr/contact-domainedubelair-bourgueil/ · Official address, checked 2026-12-17. BAN housenumber 37024_0135_00007 (Licence Ouverte), 7 Rue de la Motte 37140 Benais, citycode 37024, score 0.9476. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4284312-bourgueil-les-vingt-lieux-dits-4c209900c",
@@ -341430,7 +341600,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      -0.2107678,
+      47.1574375
+    ],
+    "coord_src": "official-site",
+    "coord_evidence": "https://fossasicca.com/pages/contact · Producer GPS, checked 2026-12-17. 47.1574375 N, 0.2107678 W, Vaudelnay, citycode 49364.",
     "wines": [
       {
         "id": "rvf-404114-eolithe-a19b88331",
@@ -341706,7 +341881,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      -0.066835,
+      47.223986
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.lasourceduruault.vin/fr · Official address, checked 2026-12-17. BAN housenumber 49362_0080_00029 (Licence Ouverte), 29 Rue du Ruau 49400 Varrains, citycode 49362, score 0.9522. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4387195-saumur-champigny-7a465d356",
@@ -341761,7 +341941,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      0.129279,
+      47.256744
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.laurentherlin.com/contact · Official address, checked 2026-12-17. BAN housenumber 37074_0742_00001 (Licence Ouverte), 1 Route du Plessis 37140 Chouzé-sur-Loire, citycode 37074, score 0.9502. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4387163-bourgueil-illuminations-34ed02e38",
@@ -343306,7 +343491,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      6.270542,
+      43.342962
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://chateau-gasqui.com/contact/ · Official address, checked 2026-12-17. BAN housenumber 83067_0326_00061 (Licence Ouverte), 61 Chemin Saint Michel 83590 Gonfaron, citycode 83067, score 0.9528. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4385906-cotes-de-provence-8928e14c6",
@@ -343811,7 +344001,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      5.724052,
+      43.198644
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.bandoltourisme.fr/producteur/domaine-pey-neuf/ · Official address, checked 2026-12-17. BAN housenumber 83112_0077_01947 (Licence Ouverte), 1947 Route de la Cadiere 83270 Saint-Cyr-sur-Mer, citycode 83112, score 0.9645. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402494-bandol-9521a0ecc",
@@ -344620,7 +344815,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      6.717254,
+      43.468906
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.frejus.fr/producteur/chateau-paquette/ · Official address, checked 2026-12-17. BAN housenumber 83061_0043_00371 (Licence Ouverte), 371 Chemin de CUREBEASSE 83600 Fréjus, citycode 83061, score 0.9604. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402479-cotes-de-provence-roches-noires-a087cb226",
@@ -345039,7 +345239,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      5.8249,
+      43.167535
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.bandoltourisme.fr/producteur/domaine-de-la-laidiere/ · Official address, checked 2026-12-17. BAN housenumber 83053_0285_00426 (Licence Ouverte), 426 Chemin de Font Vive 83330 Évenos, citycode 83053, score 0.9591. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-404171-bandol-9521a0ecc",
@@ -346534,7 +346739,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      5.774089,
+      43.169225
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.bandoltourisme.fr/producteur/domaine-le-galantin/ · Official address, checked 2026-12-17. BAN housenumber 83035_0146_00690 (Licence Ouverte), 690 Chemin du Galantin 83330 Le Castellet, citycode 83035, score 0.9541. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402459-bandol-9521a0ecc",
@@ -346574,7 +346784,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      5.27789,
+      43.663059
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.lesbeates.com/contact/ · Official address, checked 2026-12-17. BAN housenumber 13050_0054_00837 (Licence Ouverte), 837 Route de Caireval 13410 Lambesc, citycode 13050, score 0.9656. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400690-coteaux-d-aix-en-provence-c7c99edee",
@@ -346820,7 +347035,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      5.688513,
+      43.191916
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.bandoltourisme.fr/producteur/domaine-maubernard/ · Official address, checked 2026-12-17. BAN housenumber 83112_0432_04949 (Licence Ouverte), 4949 Chemin de Saint Antoine 83270 Saint-Cyr-sur-Mer, citycode 83112, score 0.9627. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4021222-bandol-9521a0ecc",
@@ -347464,7 +347684,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      5.755435,
+      43.221346
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.bandoltourisme.fr/producteur/la-bastide-blanche/ · Official address, checked 2026-12-17. BAN housenumber 83035_0277_00367 (Licence Ouverte), 367 Route des Oratoires 83330 Le Castellet, citycode 83035, score 0.9607. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405045-bandol-9521a0ecc",
@@ -347664,7 +347889,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      6.687851,
+      43.266298
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://fermedeslices.fr/ · Official address, checked 2026-12-17. BAN housenumber 83119_1301_00090 (Licence Ouverte), 90 Chemin des Treilles de la Moutte 83990 Saint-Tropez, citycode 83119, score 0.9583. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4020212-cotes-de-provence-385468b6f",
@@ -347903,7 +348133,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      4.805264,
+      43.739773
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://massainteberthe.com/ · Official address, checked 2026-12-17. BAN housenumber 13011_fk0cu1_00400 (Licence Ouverte), 400 Chemin de Sainte Berthe 13520 Les Baux-de-Provence, citycode 13011, score 0.9383. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401132-coteaux-d-aix-en-provence-blanc-6c3f512bb",
@@ -348147,7 +348382,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      2.790099,
+      42.779073
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.tourisme-pyreneesorientales.com/activites/autour-de-la-gastronomie-du-vin-et-des-terroirs/chateau-de-pena-dom-brial-cases-de-pene-fr-5777741/ · Official address, checked 2026-12-17. BAN housenumber 66041_0055_00002 (Licence Ouverte), 2 Boulevard Marechal Joffre 66600 Cases-de-Pène, citycode 66041, score 0.9529. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-2008788-cotes-du-rousillon-villages-pierres-noires-d18f4fc51",
@@ -348819,7 +349059,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      2.502261,
+      42.808544
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.tourismefenouilledes.com/offres/domaine-arguti-saint-paul-de-fenouillet-fr-4170856/ · Official address, checked 2026-12-17. BAN housenumber 66187_0229_00014 (Licence Ouverte), 14 Avenue du 16 Aôut 1944 66220 Saint-Paul-de-Fenouillet, citycode 66187, score 0.9525. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-407951-cotes-du-roussillon-villages-7ca144309",
@@ -349102,7 +349347,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      2.858178,
+      42.610491
+    ],
+    "coord_src": "official-site",
+    "coord_evidence": "https://www.domainelacasenove.com/nous-contacter/ · Producer GPS, checked 2026-12-17. 42.610491 N, 2.858178 E, Trouillas, citycode 66217.",
     "wines": [
       {
         "id": "rvf-400626-cotes-du-roussillon-commandant-francois-jaubert-0a916f818",
@@ -349298,7 +349548,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      2.653974,
+      42.770008
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainedesabbat.fr/contact/ · Official address, checked 2026-12-17. BAN housenumber 66096_0050_00024 (Licence Ouverte), 24 Boulevard Carnot 66720 Latour-de-France, citycode 66096, score 0.9521. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4460293-cotes-du-roussillon-villages-7ca144309",
@@ -349330,7 +349585,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      2.7897,
+      42.775127
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domaine-depeyre-66.com/ · Official address, checked 2026-12-17. BAN housenumber 66041_0064_00002 (Licence Ouverte), 2 Rue des Oliviers 66600 Cases-de-Pène, citycode 66041, score 0.9485. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405107-cotes-du-roussillon-sainte-colombe-635db64b7",
@@ -349441,7 +349701,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      2.653026,
+      42.767278
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs?numeroBio=108782 · Official address, checked 2026-12-17. BAN housenumber 66096_0195_00013 (Licence Ouverte), 13 Place de l’Ancien Marche 66720 Latour-de-France, citycode 66096, score 0.9466. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4348700-cotes-du-roussillon-villages-aline-a-3c01f0566",
@@ -349489,7 +349754,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      2.654655,
+      42.821808
+    ],
+    "coord_src": "official-site",
+    "coord_evidence": "https://www.domaine-soulanes.com/contact-acces/ · Producer GPS, checked 2026-12-17. 42.821808 N, 2.654655 E, Tautavel, citycode 66205.",
     "wines": [
       {
         "id": "rvf-406741-cotes-du-roussillon-villages-jean-pull-290b5d6fd",
@@ -350193,7 +350463,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      2.835936,
+      42.589527
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.lesconques.fr/ · Official address, checked 2026-12-17. BAN housenumber 66226_0075_00002 (Licence Ouverte), 2 Route de Passa 66300 Villemolaque, citycode 66226, score 0.9475. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4348692-cotes-du-roussillon-anatole-94120f4ae",
@@ -350432,7 +350707,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      2.594397,
+      42.812111
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://domainepouderoux.fr/contact/ · Official address, checked 2026-12-17. BAN housenumber 66107_0065_00002 (Licence Ouverte), 2 Rue Emile Zola 66460 Maury, citycode 66107, score 0.9463. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405092-cotes-du-roussillon-villages-domaine-la-9eebdeedb",
@@ -350786,7 +351066,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "lonlat": [
+      3.127362,
+      42.479321
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vialmagneres.fr/fr/contact.html · Official address, checked 2026-12-17. BAN housenumber 66016_0120_00014 (Licence Ouverte), 14 Rue Edouard Herriot 66650 Banyuls-sur-Mer, citycode 66016, score 0.9589. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401182-banyuls-al-tragou-08341d8cd",
@@ -351813,7 +352098,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      6.071683,
+      45.47455
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://vindesavoie.fr/vigneron/domaine-adrien-berlioz · Official address, checked 2026-12-17. BAN housenumber 73159_0450_01135 (Licence Ouverte), 1135 Route du lac 73800 Les Mollettes, citycode 73159, score 0.9399. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4471295-vin-de-savoie-mondeuse-marie-clothilde-9973f06fe",
@@ -352085,7 +352375,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      6.064933,
+      45.507084
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://vindesavoie.fr/vigneron/domaine-jacquet-celine · Official address, checked 2026-12-17. BAN housenumber 73018_0018_00066 (Licence Ouverte), 66 Chemin du ruisseau 73800 Arbin, citycode 73018, score 0.9429. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4414357-vin-de-savoie-mondeuse-saint-jean-8d62d9e5d",
@@ -352593,7 +352888,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      6.200052,
+      45.581833
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://domaine-bouvet.fr/ · Official address, checked 2026-12-17. BAN housenumber 73120_0420_00130 (Licence Ouverte), 130 Chemin des pillettes 73250 Fréterive, citycode 73120, score 0.9416. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405280-vin-de-savoie-amariva-85c00f39b",
@@ -352849,7 +353149,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      6.011891,
+      45.522832
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domaine-jcgirardmadoux.fr/ · Official address, checked 2026-12-17. BAN housenumber 73084_0600_00127 (Licence Ouverte), 127 Montée de l'étoile des alpes 73800 Chignin, citycode 73084, score 0.9468. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-409107-vin-de-savoie-mondeuse-5cddbb477",
@@ -353095,7 +353400,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      5.982449,
+      45.471211
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://vindesavoie.fr/vigneron/domaine-marc-portaz · Official address, checked 2026-12-17. BAN housenumber 38075_0090_00094 (Licence Ouverte), 94 Allée du Colombier 38530 Chapareillan, citycode 38075, score 0.9456. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405602-vin-de-savoie-abymes-a4ca852e6",
@@ -353159,7 +353469,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      5.836694,
+      45.706277
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vinsmillionrousseau.fr/contact/ · Official address, checked 2026-12-17. BAN housenumber 73245_miqrn7_01322 (Licence Ouverte), 1322 Route de Monthoux 73170 Saint-Jean-de-Chevelu, citycode 73245, score 0.9491. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405577-vin-de-savoie-gamay-jongieux-6c104307b",
@@ -353399,7 +353714,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      6.008945,
+      45.522783
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://vindesavoie.fr/vigneron/domaine-paget-pascal · Official address, checked 2026-12-17. BAN housenumber 73084_0110_00060 (Licence Ouverte), 60 Chemin des bugnons 73800 Chignin, citycode 73084, score 0.9456. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4259108-vin-de-savoie-methode-traditionnelle-l-fe8c566f8",
@@ -353695,7 +354015,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      5.947938,
+      45.516841
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.chamberymontagnes.com/que-faire/domaine-marechal-le-ptiou-vigneron-apremont-fr-5842752/ · Official address, checked 2026-12-17. BAN housenumber 73017_0084_00297 (Licence Ouverte), 297 Route du Severt 73190 Apremont, citycode 73017, score 0.9477. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408636-roussette-de-savoie-altesse-de-beauregard-2d20e9f70",
@@ -353774,7 +354099,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      5.767206,
+      45.706224
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://vins-perret.fr/ · Official address, checked 2026-12-17. BAN housenumber 73330_0310_00371 (Licence Ouverte), 371 Chemin de la Tuilière 73170 Yenne, citycode 73330, score 0.9550. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406915-roussette-de-savoie-chateau-de-bergin-d1e09fedb",
@@ -354082,7 +354412,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      1.189094,
+      44.516986
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/chateau-camp-del-saltre · Official address, checked 2026-12-17. BAN housenumber 46225_0183_00115 (Licence Ouverte), 115 Route de Pomarède 46220 Prayssac, citycode 46225, score 0.9523. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4343161-cahors-revelation-2bc973d4b",
@@ -354686,7 +355021,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      -0.409817,
+      43.249637
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.chateaujolys.fr/ · Official address, checked 2026-12-17. BAN housenumber 64230_0510_00330 (Licence Ouverte), 330 Route de la Chapelle de Rousse 64290 Gan, citycode 64230, score 0.9622. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408942-jurancon-202160866",
@@ -355516,7 +355856,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      -0.453279,
+      43.274536
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.crularose.com/ · Official address, checked 2026-12-17. BAN housenumber 64478_0100_00251 (Licence Ouverte), 251 Chemin des Crêtes 64110 Saint-Faust, citycode 64478, score 0.9551. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4393477-jurancon-moelleux-regal-des-grives-d1b04944e",
@@ -356635,7 +356980,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "lonlat": [
+      -0.564845,
+      43.327732
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://guirardel.wine/contact/ · Official address, checked 2026-12-17. BAN housenumber 64393_0635_00093 (Licence Ouverte), 93 Chemin Bartouille 64360 Monein, citycode 64393, score 0.9486. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408946-jurancon-bi-de-casau-b81936f41",
@@ -357644,7 +357994,12 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "lonlat": [
+      1.157365,
+      44.506563
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.mas-des-etoiles.com/ · Official address, checked 2026-12-17. BAN housenumber 46218_8wc72m_00065 (Licence Ouverte), 65 Impasse du Bac 46220 Pescadoires, citycode 46218, score 0.9360. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4389659-cahors-4cd5f1efd",
