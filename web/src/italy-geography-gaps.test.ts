@@ -44,7 +44,7 @@ it('adds only sourced Etna and Chianti producer points and leaves unsourced gaps
   const located = (region: string) => rows.filter(p => p.region === region && p.lonlat);
   expect(located('chianti-classico')).toHaveLength(310);
   expect(rows.filter(p => p.region === 'chianti-classico')).toHaveLength(315);
-  expect(located('etna')).toHaveLength(92);
+  expect(located('etna')).toHaveLength(98);
   expect(rows.filter(p => p.region === 'etna')).toHaveLength(150);
 
   const added: Record<string, {lonlat: [number, number]; src: string}> = {
@@ -53,6 +53,12 @@ it('adds only sourced Etna and Chianti producer points and leaves unsourced gaps
     'it-chianti-cennatoio-inter-vineas': {lonlat: [11.3129592, 43.5342237], src: 'official-directory'},
     'it-chianti-maurizio-alongi': {lonlat: [11.4342303, 43.4673074], src: 'official-directory'},
     'etna-directory-feudo-vagliasindi': {lonlat: [15.002794, 37.8890225], src: 'osm'},
+    'etna-directory-eduardo-torres-acosta': {lonlat: [15.0308583, 37.8736159], src: 'official-directory'},
+    'etna-directory-contino-maria': {lonlat: [15.0858356, 37.6445257], src: 'official-directory'},
+    'etna-directory-tenute-mannino-di-plachi': {lonlat: [15.102068, 37.620356], src: 'official-directory'},
+    'etna-directory-cantine-di-nessuno': {lonlat: [15.0986845, 37.5105507], src: 'official-directory'},
+    'etna-directory-az-agr-vincenzo-trigona': {lonlat: [15.1114094, 37.5703177], src: 'official-directory'},
+    'etna-directory-valenti': {lonlat: [15.0374339, 37.8715867], src: 'official-directory'},
   };
   for (const [id, want] of Object.entries(added)) {
     const row = rows.find(p => p.id === id);
