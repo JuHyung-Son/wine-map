@@ -329,7 +329,7 @@
         },
         {
           "title": "Compare Burgundy with other regions",
-          "text": "Switch regions on the same map to see how other labels name their places.",
+          "text": "Gamay is common in the reds of the Mâconnais. Just to the south in Beaujolais, it also makes the wines of all ten crus. Look for names like Morgon or Fleurie on the label.",
           "links": [
             {
               "name": "Bordeaux",
@@ -344,7 +344,8 @@
             {
               "name": "Beaujolais",
               "kind": "guide",
-              "id": "beaujolais"
+              "id": "beaujolais",
+              "inline": true
             },
             {
               "name": "Jura",
@@ -1207,7 +1208,10 @@
         },
         {
           "title": "Grand Cru and Premier Cru villages",
-          "text": "In Champagne a cru is a village, and the labels Grand Cru and Premier Cru belong to villages, not to individual vineyards. The appellation rules, approved in 2025, allow Grand Cru on wines from 17 communes of the Marne: Ambonnay, Avize, Aÿ, Beaumont-sur-Vesle, Bouzy, Chouilly, Cramant, Louvois, Mailly-Champagne, Le Mesnil-sur-Oger, Oger, Oiry, Puisieulx, Sillery, Tours-sur-Marne, Verzenay and Verzy. Another 42 communes may print Premier Cru, among them Hautvillers, Mareuil-sur-Aÿ, Pierry, Rilly-la-Montagne, Vertus and Villers-Marmery. The old échelle des crus, a percentage scale that once set grape prices village by village, no longer applies; today the two labels are fixed lists with no percentages. A village name on a label also means every grape came from that village, so zoom to the commune before you read anything into the name."
+          "text": "In Champagne a cru is a village, and the labels Grand Cru and Premier Cru belong to villages, not to individual vineyards. In Alsace, by contrast, each Grand Cru is a vineyard site with its own AOC. Champagne’s appellation rules, approved in 2025, allow Grand Cru on wines from 17 communes of the Marne: Ambonnay, Avize, Aÿ, Beaumont-sur-Vesle, Bouzy, Chouilly, Cramant, Louvois, Mailly-Champagne, Le Mesnil-sur-Oger, Oger, Oiry, Puisieulx, Sillery, Tours-sur-Marne, Verzenay and Verzy. Another 42 communes may print Premier Cru, among them Hautvillers, Mareuil-sur-Aÿ, Pierry, Rilly-la-Montagne, Vertus and Villers-Marmery. The old échelle des crus, a percentage scale that once set grape prices village by village, no longer applies; today the two labels are fixed lists with no percentages. A village name on a label also means every grape came from that village, so zoom to the commune before you read anything into the name.",
+          "links": [
+            { "name": "Alsace", "kind": "guide", "id": "alsace", "inline": true }
+          ]
         },
         {
           "title": "The cru designations layer: 17 Grand Cru and 42 Premier Cru villages",
@@ -1530,7 +1534,10 @@
         },
         {
           "title": "Each Grand Cru is its own appellation",
-          "text": "The 51 Alsace Grand Cru sites on the CIVA list are independent AOCs, not a step inside Alsace. WineGIS keeps them separate from the regional Alsace appellation, Crémant d’Alsace and the 13 geographical denominations that can appear on labels."
+          "text": "The 51 Alsace Grand Cru sites on the CIVA list are independent AOCs. In Champagne, Grand Cru refers to villages rather than individual vineyard sites. WineGIS shows the 51 sites separately from the regional Alsace appellation, Crémant d’Alsace and the 13 geographical denominations that can appear on labels.",
+          "links": [
+            { "name": "Champagne", "kind": "guide", "id": "champagne", "inline": true }
+          ]
         },
         {
           "title": "How many Grands Crus are there in Alsace?",
@@ -1815,7 +1822,11 @@
         },
         {
           "title": "Wines and producers",
-          "text": "Producer pages link a house to the names on its labels, for example Domaine Weinbach with Schlossberg and Domaine Zind-Humbrecht with Rangen. A pin shows a verified producer address or GPS location, not the vineyard."
+          "text": "Compare two Rieslings. Domaine Weinbach makes one from Schlossberg, while Domaine Zind-Humbrecht makes Clos Saint Urbain from Rangen in Thann. The Zind-Humbrecht pin marks the estate’s address in Turckheim, not the vineyard in Thann.",
+          "links": [
+            { "name": "Domaine Weinbach", "kind": "producer", "id": "fr-weinbach", "inline": true },
+            { "name": "Domaine Zind-Humbrecht", "kind": "producer", "id": "fr-zind-humbrecht", "inline": true }
+          ]
         },
         {
           "title": "Alsace questions answered",
@@ -1831,7 +1842,7 @@
         },
         {
           "q": "Does the map pin Alsace wineries?",
-          "a": "Yes. The pin for Domaine Zind-Humbrecht marks its address in Turckheim, not the Rangen vineyard. Most producers do not yet have a pin."
+          "a": "Yes. Only producers with verified locations have pins. The pin for Domaine Zind-Humbrecht marks its address in Turckheim, not the Rangen vineyard."
         },
         {
           "q": "What else is on the Alsace wine map?",
@@ -1850,7 +1861,10 @@
         },
         {
           "title": "Regional, village and cru names",
-          "text": "Inter Beaujolais lists twelve names: Beaujolais, Beaujolais Villages and ten crus (Brouilly, Chénas, Chiroubles, Côte de Brouilly, Fleurie, Juliénas, Morgon, Moulin-à-Vent, Régnié and Saint-Amour). The ten crus and Beaujolais are independent AOCs; WineGIS shows Beaujolais Villages as a geographical designation under the 2026 approved rules."
+          "text": "Inter Beaujolais lists twelve names: Beaujolais, Beaujolais Villages and ten crus (Brouilly, Chénas, Chiroubles, Côte de Brouilly, Fleurie, Juliénas, Morgon, Moulin-à-Vent, Régnié and Saint-Amour). The ten crus and Beaujolais are independent AOCs. A name like Morgon stands on its own, unlike a Premier Cru vineyard name that follows a village name in Burgundy. WineGIS shows Beaujolais Villages as a geographical designation under the 2026 approved rules.",
+          "links": [
+            { "name": "Burgundy", "kind": "guide", "id": "burgundy", "inline": true }
+          ]
         },
         {
           "title": "The ten Beaujolais crus on the map, from Saint-Amour to Brouilly",
@@ -1922,11 +1936,17 @@
         },
         {
           "title": "Close names, separate crus",
-          "text": "Brouilly and Côte de Brouilly are two crus with separate names, so a label that says one is not the other. Champ de Cour, used by Château du Moulin-à-Vent for a wine, is a lieu-dit name, not a confirmed Premier Cru; Premier Cru sites that growers have proposed are not mapped as a rank."
+          "text": "Brouilly and Côte de Brouilly are two crus with separate names, so a label that says one is not the other. Champ de Cour, used by Château du Moulin-à-Vent for a wine, is a lieu-dit name, not a confirmed Premier Cru; Premier Cru sites that growers have proposed are not mapped as a rank.",
+          "links": [
+            { "name": "Château du Moulin-à-Vent", "kind": "producer", "id": "chateau-du-moulin-a-vent", "inline": true }
+          ]
         },
         {
           "title": "Producers and wines",
-          "text": "The map lists Beaujolais producers and links their wines to the name on the label, for example Château Thivin’s Côte de Brouilly. Most producers are listed without a pinned winery location, so use the producer page to see what a house makes and under which cru."
+          "text": "Compare two wines from Château Thivin. Les Sept Vignes carries the Côte de Brouilly appellation, while Reverdon carries Brouilly. Only producers with verified locations have pins. Thivin’s pin marks the estate’s address in Odenas, not the boundaries of either cru.",
+          "links": [
+            { "name": "Château Thivin", "kind": "producer", "id": "fr-chateau-thivin", "inline": true }
+          ]
         },
         {
           "title": "Beaujolais questions answered",

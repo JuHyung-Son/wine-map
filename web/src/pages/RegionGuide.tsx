@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import ko from '../locales/regionGuides.ko.json';
 import en from '../locales/regionGuides.en.json';
 import ja from '../locales/regionGuides.ja.json';
@@ -7,8 +8,8 @@ import { GUIDE_LANGUAGES, LISTED_GUIDES, relatedGuides, guidePath, guideMapHref,
 import entityKo from '../locales/entityGuides.ko.json';
 import entityEn from '../locales/entityGuides.en.json';
 import entityJa from '../locales/entityGuides.ja.json';
-/** A link under a section: another guide (`kind: 'guide'`, id = slug) or a map item. A map item with its own guide page links to that page. */
-export type GuideLink = {name:string; kind:string; id:string};
+/** Use kind 'guide' for a guide slug. Inline links match names in paragraph order. */
+export type GuideLink = {name:string; kind:string; id:string; inline?:boolean};
 export type GuideFaq = {q:string; a:string};
 export type GuideCopy = {title:string; /** Heading on the page when it should differ from the <title> text. */ h1?:string; description:string; intro:string; sections:{title:string; text:string; links?:GuideLink[]}[]; limitations:string; faq?:GuideFaq[]};
 export const guideCatalogs = {
@@ -35,7 +36,28 @@ export function RegionGuide({lang,guide}:{lang:GuideLanguage;guide:Guide}) {
       <h1>{copy.h1 ?? copy.title}</h1>
       <p className="lead">{copy.intro}</p>
       <a className="region-map-link" href={mapHref}>{c.open}<span aria-hidden="true"> →</span></a>
-      {copy.sections.map(section=><section key={section.title}><h2>{section.title}</h2><p>{section.text}</p>{section.links&&<ul className="region-links">{section.links.map(link=>{const href=guideLinkHref(lang,guide,link);return href&&<li key={`${link.kind}:${link.id}`}><a href={href}>{link.name}</a></li>;})}</ul>}</section>)}
+      {copy.sections.map(({title,text,links})=>{
+        const paragraph: ReactNode[] = [];
+        const list: ReactNode[] = [];
+        let offset = 0;
+        for (const link of links ?? []) {
+          const href = guideLinkHref(lang,guide,link);
+          if (!href) continue;
+          const key = `${link.kind}:${link.id}`;
+          const start = link.inline ? text.indexOf(link.name,offset) : -1;
+          if (start < 0) {
+            list.push(<li key={key}><a href={href}>{link.name}</a></li>);
+          } else {
+            paragraph.push(text.slice(offset,start), <a key={key} href={href}>{link.name}</a>);
+            offset = start + link.name.length;
+          }
+        }
+        return <section key={title}>
+          <h2>{title}</h2>
+          <p>{paragraph}{text.slice(offset)}</p>
+          {list.length > 0 && <ul className="region-links">{list}</ul>}
+        </section>;
+      })}
       <section><h2>{c.explore}</h2><ol>{c.steps.map(step=><li key={step}>{step}</li>)}</ol></section>
       <section><h2>{c.limits}</h2><p>{copy.limitations}</p></section>
       {copy.faq && copy.faq.length>0 && <section><h2>{c.faq}</h2><dl className="region-faq">{copy.faq.map(item=><div key={item.q}><dt>{item.q}</dt><dd>{item.a}</dd></div>)}</dl></section>}

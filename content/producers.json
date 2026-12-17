@@ -306719,7 +306719,13 @@
     ],
     "source_type": "official",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "25 Route du Vin 68240 Kaysersberg Vignoble",
+    "lonlat": [
+      7.273863,
+      48.137482
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/230106773-domaine-weinbach-faller-catherine-et-fils-domaine/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68162_0874_00025 (Licence Ouverte), 25 Route du Vin 68240 Kaysersberg Vignoble, citycode 68162, score 0.9593. Not a verified entrance.",
     "wines": [
       {
         "id": "fr-weinbach-schlossberg-sainte-catherine",
@@ -308394,7 +308400,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "61 Rue d'Ammerschwihr 68230 Katzenthal",
+    "lonlat": [
+      7.285709,
+      48.109555
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.klur.alsace/contactez-nous/ · Producer address, checked 2026-12-17. BAN housenumber 68161_0020_00061 (Licence Ouverte), 61 Rue d'Ammerschwihr 68230 Katzenthal, citycode 68161, score 0.9472. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4469986-cremant-d-alsace-brut-c179d0d0e",
@@ -308419,7 +308431,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "13 Rue de Meywihr 68770 Ammerschwihr",
+    "lonlat": [
+      7.282019,
+      48.122107
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/230106830-vins-andre-tempe-fils/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68005_0580_00013 (Licence Ouverte), 13 Rue de Meywihr 68770 Ammerschwihr, citycode 68005, score 0.9507. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4391754-cremant-d-alsace-brut-c179d0d0e",
@@ -308492,7 +308510,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "1 Route de Cernay 68360 Soultz-Haut-Rhin",
+    "lonlat": [
+      7.216154,
+      47.874685
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/232005386-la-cave-du-vieil-armand/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68315_0125_00001 (Licence Ouverte), 1 Route de Cernay 68360 Soultz-Haut-Rhin, citycode 68315, score 0.9517. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406264-pinot-blanc-selection-a8e9353a9",
@@ -308532,7 +308556,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "45 Rue de la République 68040 Ingersheim",
+    "lonlat": [
+      7.302533,
+      48.098131
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/235012527-cave-jean-geiler-ingersheim/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68155_0660_00045 (Licence Ouverte), 45 Rue de la République 68040 Ingersheim, citycode 68155, score 0.9611. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405351-alsace-pinot-noir-futs-de-chene-9543ed899",
@@ -308621,7 +308651,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "5 Rue du Chai 68250 Pfaffenheim",
+    "lonlat": [
+      7.292207,
+      47.984597
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/253002342-cave-des-vignerons-de-pfaffenheim/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68255_0060_00005 (Licence Ouverte), 5 Rue du Chai 68250 Pfaffenheim, citycode 68255, score 0.9474. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4296673-riesling-d46ac1d4b",
@@ -308645,7 +308681,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "6 Grand Rue 68420 Eguisheim",
+    "lonlat": [
+      7.310096,
+      48.042144
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/253001003-cave-vinicole-wolfberger/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68078_0620_00006 (Licence Ouverte), 6 Grand Rue 68420 Eguisheim, citycode 68078, score 0.9550. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4287784-cremant-d-alsace-brut-c179d0d0e",
@@ -308880,7 +308922,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "11 Rue du Vignoble 67140 Eichhoffen",
+    "lonlat": [
+      7.439575,
+      48.382654
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/213007163-vins-maurer-albert/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67120_0080_00011 (Licence Ouverte), 11 Rue du Vignoble 67140 Eichhoffen, citycode 67120, score 0.9499. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4285088-riesling-lerchenberg-a7752faa6",
@@ -308904,7 +308952,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "2 Rue de Dambach 67750 Scherwiller",
+    "lonlat": [
+      7.42117,
+      48.287178
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/222004228-domaine-dussourt/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67445_0080_00002 (Licence Ouverte), 2 Rue de Dambach 67750 Scherwiller, citycode 67445, score 0.9578. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-404640-pinot-noir-reserve-particuliere-ff9e8af14",
@@ -309027,7 +309081,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "102 Rue du Général de Gaulle 67520 Marlenheim",
+    "lonlat": [
+      7.484442,
+      48.621563
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/255003020-maison-arthur-metz/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67282_0340_00102 (Licence Ouverte), 102 Rue du Général de Gaulle 67520 Marlenheim, citycode 67282, score 0.9652. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4253206-gewurztraminer-grand-cru-steinklotz-51dc036f3",
@@ -309051,7 +309111,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2 Rue du Général de Gaulle 67560 Rosheim",
+    "lonlat": [
+      7.461253,
+      48.494622
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/258001626-vins-kirmann/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67411_0640_00002 (Licence Ouverte), 2 Rue du Général de Gaulle 67560 Rosheim, citycode 67411, score 0.9660. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4292961-pinot-noir-aad88a05d",
@@ -309105,7 +309171,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "3 Place de l’Eglise 68420 Eguisheim",
+    "lonlat": [
+      7.305972,
+      48.042115
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/253000814-parenthese-vin-domaine-brobecker/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68078_0180_00003 (Licence Ouverte), 3 Place de l’Eglise 68420 Eguisheim, citycode 68078, score 0.9485. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-404639-pinot-noir-aad88a05d",
@@ -309169,7 +309241,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "43 Impasse de la Fontaine 67310 Traenheim",
+    "lonlat": [
+      7.465397,
+      48.594663
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.alsacemuller.fr/nous-contacter/ · Producer address, checked 2026-12-17. BAN housenumber 67492_0076_00043 (Licence Ouverte), 43 Impasse de la Fontaine 67310 Traenheim, citycode 67492, score 0.9386. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402679-pinot-noir-aad88a05d",
@@ -309233,7 +309311,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "8 Rue de l'Ungersberg 67650 Blienschwiller",
+    "lonlat": [
+      7.415776,
+      48.343035
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/213007175-vins-schwartz-christian/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67051_0045_00008 (Licence Ouverte), 8 Rue de l'Ungersberg 67650 Blienschwiller, citycode 67051, score 0.9421. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-404652-pinot-noir-vieilles-vignes-35c06b19d",
@@ -309273,7 +309357,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "32a Rue de la Lauch 68250 Pfaffenheim",
+    "lonlat": [
+      7.288103,
+      47.986208
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/253002347-vins-christophe-riefle/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68255_0220_00032_a (Licence Ouverte), 32a Rue de la Lauch 68250 Pfaffenheim, citycode 68255, score 0.9564. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4290467-pinot-gris-grand-cru-steinert-8b705ceea",
@@ -309353,7 +309443,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "17 Rue de l'Abbé Delsor 67520 Marlenheim",
+    "lonlat": [
+      7.492319,
+      48.619247
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/255003009-vins-eckendoerffer/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67282_0020_00017 (Licence Ouverte), 17 Rue de l'Abbé Delsor 67520 Marlenheim, citycode 67282, score 0.9554. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-407163-edelwicker-3f83402a9",
@@ -309392,7 +309488,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "13 Rue d'Issenheim 68500 Bergholtz",
+    "lonlat": [
+      7.248724,
+      47.917014
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/232005708-domaine-dirler-cade/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68029_0160_00013 (Licence Ouverte), 13 Rue d'Issenheim 68500 Bergholtz, citycode 68029, score 0.9525. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400851-riesling-grand-cru-kessler-h-w-e3ed9f49f",
@@ -309992,7 +310094,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "5 Rue du Four 68770 Ammerschwihr",
+    "lonlat": [
+      7.278454,
+      48.125399
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/230106796-domaine-du-sonnenberg-alphonse-mandres/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68005_0340_00005 (Licence Ouverte), 5 Rue du Four 68770 Ammerschwihr, citycode 68005, score 0.9496. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4254051-riesling-d46ac1d4b",
@@ -310016,7 +310124,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "5 Rue des Forgerons 67140 Andlau",
+    "lonlat": [
+      7.416712,
+      48.38617
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/213007038-domaine-du-vieux-pressoir-domaine-schlosser/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67010_0280_00005 (Licence Ouverte), 5 Rue des Forgerons 67140 Andlau, citycode 67010, score 0.9514. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4290744-pinot-blanc-af4d3cf2c",
@@ -310064,7 +310178,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "103 Rue de l'Ortenbourg 67730 Châtenois",
+    "lonlat": [
+      7.405744,
+      48.28844
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/222004220-domaine-edelweiss/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67073_0520_00103 (Licence Ouverte), 103 Rue de l'Ortenbourg 67730 Châtenois, citycode 67073, score 0.9598. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4254048-riesling-d46ac1d4b",
@@ -310088,7 +310208,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "34 Rue Principale 67310 Traenheim",
+    "lonlat": [
+      7.465959,
+      48.594836
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/255001770-domaine-fischbach/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67492_0180_00034 (Licence Ouverte), 34 Rue Principale 67310 Traenheim, citycode 67492, score 0.9506. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4254092-muscat-a3bfee1a5",
@@ -310112,7 +310238,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "63 Route du Vin 68590 Saint-Hippolyte",
+    "lonlat": [
+      7.368068,
+      48.233164
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/229002803-bleger-christophe-et-francois-earl/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68296_0460_00063 (Licence Ouverte), 63 Route du Vin 68590 Saint-Hippolyte, citycode 68296, score 0.9560. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405368-alsace-pinot-blanc-windmuehl-48b3c88e9",
@@ -310177,7 +310309,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "20 Rue du Stade 68250 Pfaffenheim",
+    "lonlat": [
+      7.293263,
+      47.979696
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/253002343-vins-flesch-francois-et-fils/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68255_0355_00020 (Licence Ouverte), 20 Rue du Stade 68250 Pfaffenheim, citycode 68255, score 0.9486. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406160-pinot-noir-aad88a05d",
@@ -310250,7 +310388,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "28 Route de Ribeauvillé 68150 Hunawihr",
+    "lonlat": [
+      7.316473,
+      48.180932
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/229002821-francois-schwach-et-fils-certifie-bio/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68147_0140_00028 (Licence Ouverte), 28 Route de Ribeauvillé 68150 Hunawihr, citycode 68147, score 0.9501. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4345741-gewurztraminer-grand-cru-osterberg-f6410623c",
@@ -310274,7 +310418,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "72 Rue de l'Ortenbourg 67750 Scherwiller",
+    "lonlat": [
+      7.415479,
+      48.287547
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/222004226-alsace-frey-sohler/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67445_0460_00072 (Licence Ouverte), 72 Rue de l'Ortenbourg 67750 Scherwiller, citycode 67445, score 0.9620. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401053-pinot-noir-aad88a05d",
@@ -310495,7 +310645,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "29 Rue Principale 68420 Husseren-les-Châteaux",
+    "lonlat": [
+      7.279825,
+      48.034795
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/253001055-domaine-stintzi/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68150_0056_00029 (Licence Ouverte), 29 Rue Principale 68420 Husseren-les-Châteaux, citycode 68150, score 0.9501. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4254088-pinot-blanc-af4d3cf2c",
@@ -310519,7 +310675,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "51 Route des Vins 67140 Itterswiller",
+    "lonlat": [
+      7.431766,
+      48.363856
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/213007106-vins-faller-henri-et-luc/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67227_0050_00051 (Licence Ouverte), 51 Route des Vins 67140 Itterswiller, citycode 67227, score 0.9494. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405790-muscat-vendanges-tardives-846c26831",
@@ -310543,7 +310705,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "8 Rue du 3 Décembre 68150 Ribeauvillé",
+    "lonlat": [
+      7.323447,
+      48.191793
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=48215775700014 · Registered producer address, checked 2026-12-17. BAN housenumber 68269_0800_00008 (Licence Ouverte), 8 Rue du 3 Décembre 68150 Ribeauvillé, citycode 68269, score 0.9624. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401875-pinot-noir-aad88a05d",
@@ -310786,7 +310954,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "93 Rue Clemenceau 68920 Wintzenheim",
+    "lonlat": [
+      7.285218,
+      48.07396
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/235015684-domaine-hubert-krick/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68374_0190_00093 (Licence Ouverte), 93 Rue Clemenceau 68920 Wintzenheim, citycode 68374, score 0.9682. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4415253-muscat-a3bfee1a5",
@@ -310810,7 +310984,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "8 Rue de Molsheim 67120 Wolxheim",
+    "lonlat": [
+      7.514137,
+      48.567743
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/218006049-vins-domaine-siebert/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67554_0150_00008 (Licence Ouverte), 8 Rue de Molsheim 67120 Wolxheim, citycode 67554, score 0.9479. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400814-pinot-noir-reserve-dc1cfec1b",
@@ -310850,7 +311030,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "7 Rue de Soultzmatt 68250 Westhalten",
+    "lonlat": [
+      7.258469,
+      47.957756
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/253002359-vins-earl-jean-claude-koehler-et-fills/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68364_0140_00007 (Licence Ouverte), 7 Rue de Soultzmatt 68250 Westhalten, citycode 68364, score 0.9537. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408183-pinot-noir-vallee-noble-1ba825e98",
@@ -310922,7 +311108,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "12 Rue Principale 67140 Gertwiller",
+    "lonlat": [
+      7.469367,
+      48.411021
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/213009855-domaine-schneider/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67155_0020_00012 (Licence Ouverte), 12 Rue Principale 67140 Gertwiller, citycode 67155, score 0.9551. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4344594-alsace-edelzwicker-2e2175067",
@@ -311011,7 +311203,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "29 Grand-rue 68230 Katzenthal",
+    "lonlat": [
+      7.281001,
+      48.107814
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/230106775-eckle-jean-paul-et-fils/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68161_0120_00029 (Licence Ouverte), 29 Grand-rue 68230 Katzenthal, citycode 68161, score 0.9485. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4291441-cremant-d-alsace-brut-c179d0d0e",
@@ -311060,7 +311258,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "8 Route du Vin 68920 Wettolsheim",
+    "lonlat": [
+      7.299306,
+      48.056459
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/253001081-vins-schaffhauser-jean-paul/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68365_0560_00008 (Licence Ouverte), 8 Route du Vin 68920 Wettolsheim, citycode 68365, score 0.9557. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408193-pinot-blanc-reserve-speciale-b54ec028f",
@@ -311092,7 +311296,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "31 Grand Rue - Kientzheim 68240 Kaysersberg Vignoble",
+    "lonlat": [
+      7.285029,
+      48.136105
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/230106777-vins-dalsace-earl-fritsch-joseph/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68162_vtu7ka_00031 (Licence Ouverte), 31 Grand Rue - Kientzheim 68240 Kaysersberg Vignoble, citycode 68162, score 0.9609. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4252720-pinot-gris-altenberg-2a2fcaa86",
@@ -311124,7 +311334,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "26 Grand Rue 68500 Orschwihr",
+    "lonlat": [
+      7.234278,
+      47.933618
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/232005709-vins-jose-gsell/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68250_xn9482_00026 (Licence Ouverte), 26 Grand Rue 68500 Orschwihr, citycode 68250, score 0.9551. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408187-riesling-grand-cru-pfingstberg-ad00da845",
@@ -311156,7 +311372,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "15 Rue des Trois Epis 68230 Niedermorschwihr",
+    "lonlat": [
+      7.274292,
+      48.099701
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/235015950-boxler-justin-gaec/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68237_0220_00015 (Licence Ouverte), 15 Rue des Trois Epis 68230 Niedermorschwihr, citycode 68237, score 0.9506. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-407708-riesling-grand-cru-sommerberg-07599fe48",
@@ -311228,7 +311450,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "10 Rue du Pinot Noir 68590 Rodern",
+    "lonlat": [
+      7.356279,
+      48.224626
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/229002833-earl-kress-bleger-et-fils/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68280_0057_00010 (Licence Ouverte), 10 Rue du Pinot Noir 68590 Rodern, citycode 68280, score 0.9498. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4286593-gewurztraminer-4a5ac5825",
@@ -311267,7 +311495,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "1 Route de Saint Marc 68420 Gueberschwihr",
+    "lonlat": [
+      7.275343,
+      48.006294
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/253002351-vins-scherb-louis/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68111_0231_00001 (Licence Ouverte), 1 Route de Saint Marc 68420 Gueberschwihr, citycode 68111, score 0.9419. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405362-alsace-gewurztraminer-4a5ac5825",
@@ -311348,7 +311582,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "57 Rue du Maréchal Leclerc 68420 Hattstatt",
+    "lonlat": [
+      7.300321,
+      48.010775
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/253002329-vins-lucien-meyer/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68123_0230_00057 (Licence Ouverte), 57 Rue du Maréchal Leclerc 68420 Hattstatt, citycode 68123, score 0.9560. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-404661-gewurztraminer-4a5ac5825",
@@ -311466,7 +311706,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Route du Vin 68770 Ammerschwihr",
+    "lonlat": [
+      7.284788,
+      48.125958
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/230106759-domaine-griss-maurice/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68005_0947_00001 (Licence Ouverte), 1 Route du Vin 68770 Ammerschwihr, citycode 68005, score 0.9470. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4469634-gewurztraminer-grand-cru-kaefferkopf-a8e42ff61",
@@ -311490,7 +311736,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "24 Rue du Général De Gaulle 68630 Bennwihr",
+    "lonlat": [
+      7.324767,
+      48.144331
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/229002845-domaine-michel-fonne/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68026_0300_00024 (Licence Ouverte), 24 Rue du Général De Gaulle 68630 Bennwihr, citycode 68026, score 0.9559. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405783-pinot-blanc-af4d3cf2c",
@@ -311530,7 +311782,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "268 Rue des Tuileries 68340 Riquewihr",
+    "lonlat": [
+      7.293537,
+      48.163158
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.mittnacht.fr/contact-domaine-mittnacht-klack-riquewihr-23.html · Producer address, checked 2026-12-17. BAN housenumber 68277_0615_00268 (Licence Ouverte), 268 Rue des Tuileries 68340 Riquewihr, citycode 68277, score 0.9508. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400930-gewurztraminer-4a5ac5825",
@@ -311699,7 +311957,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "16 Grand Rue 68420 Eguisheim",
+    "lonlat": [
+      7.308758,
+      48.042349
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/253001043-vins-gaschy-paul/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68078_0620_00016 (Licence Ouverte), 16 Grand Rue 68420 Eguisheim, citycode 68078, score 0.9550. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4287848-cremant-d-alsace-extra-brut-1b855c644",
@@ -311732,7 +311996,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Rue de l'Eglise 67680 Epfig",
+    "lonlat": [
+      7.46535,
+      48.359251
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/213007053-domaine-pierre-bader/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67125_0120_00001 (Licence Ouverte), 1 Rue de l'Eglise 67680 Epfig, citycode 67125, score 0.9533. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4289721-gewurztraminer-4a5ac5825",
@@ -311788,7 +312058,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Rue des Vignes 67600 Orschwiller",
+    "lonlat": [
+      7.382453,
+      48.242673
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/222004440-domaine-engel-freres/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67362_0077_00001 (Licence Ouverte), 1 Rue des Vignes 67600 Orschwiller, citycode 67362, score 0.9366. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4254076-pinot-gris-cdb8cc6aa",
@@ -311820,7 +312096,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "61 Rue de la Vallée 68570 Soultzmatt",
+    "lonlat": [
+      7.238332,
+      47.962255
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/232007031-vins-raymond-et-martin-klein/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68318_0680_00061 (Licence Ouverte), 61 Rue de la Vallée 68570 Soultzmatt, citycode 68318, score 0.9614. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402981-pinot-gris-vt-0a551211d",
@@ -311844,7 +312126,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "27 Rue d'Orschwihr 68570 Soultzmatt",
+    "lonlat": [
+      7.243368,
+      47.956542
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/232007024-domaine-rene-fleck-et-fille/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68318_0440_00027 (Licence Ouverte), 27 Rue d'Orschwihr 68570 Soultzmatt, citycode 68318, score 0.9530. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406282-pinot-noir-opulentus-d3e0f9a6f",
@@ -311989,7 +312277,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "21 Rue Principale 67120 Ergersheim",
+    "lonlat": [
+      7.528282,
+      48.568293
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/218006047-vins-andre-scheyder/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67127_0100_00021 (Licence Ouverte), 21 Rue Principale 67120 Ergersheim, citycode 67127, score 0.9567. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4254097-edelzwicker-2e2175067",
@@ -312037,7 +312331,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "17 Rue Basse 68420 Gueberschwihr",
+    "lonlat": [
+      7.276261,
+      48.003248
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/253002355-vins-schueller-maurice/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68111_0020_00017 (Licence Ouverte), 17 Rue Basse 68420 Gueberschwihr, citycode 68111, score 0.9520. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-404721-alsace-riesling-vt-e6932849a",
@@ -312061,7 +312361,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "3 Rue des Tilleuls 67520 Marlenheim",
+    "lonlat": [
+      7.493393,
+      48.621714
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/255003015-vins-fend/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67282_1000_00003 (Licence Ouverte), 3 Rue des Tilleuls 67520 Marlenheim, citycode 67282, score 0.9543. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408680-pinot-noir-rouge-de-marlenheim-803ae5004",
@@ -312085,7 +312391,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "21 Rue Kleb 68920 Wettolsheim",
+    "lonlat": [
+      7.30321,
+      48.062847
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/253001059-stentz-buecher-gaec/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68365_0260_00021 (Licence Ouverte), 21 Rue Kleb 68920 Wettolsheim, citycode 68365, score 0.9544. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401449-alsace-chasselas-a8042f4b7",
@@ -312149,7 +312461,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "3 Rue du Chateau 68240 Kaysersberg Vignoble",
+    "lonlat": [
+      7.302089,
+      48.134245
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/230106804-domaine-fabien-stirn/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68162_0140_00003 (Licence Ouverte), 3 Rue du Chateau 68240 Kaysersberg Vignoble, citycode 68162, score 0.9504. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-404693-gewurztraminer-grand-cru-mambourg-3790a46ca",
@@ -312222,7 +312540,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "24 Route du Vin 68590 Saint-Hippolyte",
+    "lonlat": [
+      7.370823,
+      48.231767
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/229002832-fahrer-sylvie-et-fils-scea/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68296_0460_00024 (Licence Ouverte), 24 Route du Vin 68590 Saint-Hippolyte, citycode 68296, score 0.9560. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-407156-edelwicker-3f83402a9",
@@ -312446,7 +312770,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "57 Grand Rue 68500 Orschwihr",
+    "lonlat": [
+      7.231071,
+      47.934131
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/232005698-domaine-valentin-zusslin-et-fils/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68250_xn9482_00057 (Licence Ouverte), 57 Grand Rue 68500 Orschwihr, citycode 68250, score 0.9551. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402914-alsace-ophrys-9531c25f2",
@@ -312847,7 +313177,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "8 Lange Matten 68040 Ingersheim",
+    "lonlat": [
+      7.309203,
+      48.10452
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vincent-fleith.fr/v2/contact/ · Producer address, checked 2026-12-17. BAN housenumber 68155_b031_00008 (Licence Ouverte), 8 Lange Matten 68040 Ingersheim, citycode 68155, score 0.9499. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405343-pinot-noir-aad88a05d",
@@ -313048,7 +313384,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "82 Rue du Vignoble 68230 Katzenthal",
+    "lonlat": [
+      7.28232,
+      48.108382
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=40906511700015 · Registered producer address, checked 2026-12-17. BAN housenumber 68161_0180_00082 (Licence Ouverte), 82 Rue du Vignoble 68230 Katzenthal, citycode 68161, score 0.9479. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408106-pinot-noir-coeur-de-tri-c07778e2d",
@@ -313161,7 +313503,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "2 Rue des Clefs 68920 Wettolsheim",
+    "lonlat": [
+      7.295978,
+      48.056728
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/235014416-domaine-wunsch-mann/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68365_0100_00002 (Licence Ouverte), 2 Rue des Clefs 68920 Wettolsheim, citycode 68365, score 0.9501. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405334-pinot-noir-clos-rosalys-e36b08a8e",
@@ -313228,7 +313576,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "2 Rue des Merles 68630 Mittelwihr",
+    "lonlat": [
+      7.319656,
+      48.14997
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=39148189200019 · Registered producer address, checked 2026-12-17. BAN housenumber 68209_0200_00002 (Licence Ouverte), 2 Rue des Merles 68630 Mittelwihr, citycode 68209, score 0.9518. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401478-rouge-de-mittelwihr-4346b2e92",
@@ -313542,7 +313896,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Place des Cigognes 68630 Mittelwihr",
+    "lonlat": [
+      7.320138,
+      48.150746
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=33388256100025 · Registered producer address, checked 2026-12-17. BAN housenumber 68209_0100_00001 (Licence Ouverte), 1 Place des Cigognes 68630 Mittelwihr, citycode 68209, score 0.9411. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4346383-gewurztraminer-grand-cru-mandelberg-d37c9917e",
@@ -313566,7 +313926,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "3 Rue de la 1ere Armee 68340 Riquewihr",
+    "lonlat": [
+      7.297296,
+      48.166776
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=91572214400010 · Registered producer address, checked 2026-12-17. BAN housenumber 68277_0640_00003 (Licence Ouverte), 3 Rue de la 1ere Armee 68340 Riquewihr, citycode 68277, score 0.9511. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401067-riesling-grossi-laue-grand-cru-schoenenbourg-9379904a8",
@@ -313630,7 +313996,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "7 Rue Principale 67140 Heiligenstein",
+    "lonlat": [
+      7.450591,
+      48.425903
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/213007043-domaine-heywang/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67189_0110_00007 (Licence Ouverte), 7 Rue Principale 67140 Heiligenstein, citycode 67189, score 0.9560. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405855-gewurztraminer-grand-cru-kirchberg-de-barr-f856e1435",
@@ -313662,7 +314034,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "5 Rue de l'Aigle 68770 Ammerschwihr",
+    "lonlat": [
+      7.283815,
+      48.126376
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/230106744-domaine-jean-baptiste-adam/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68005_0080_00005 (Licence Ouverte), 5 Rue de l'Aigle 68770 Ammerschwihr, citycode 68005, score 0.9492. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401078-pinot-noir-de-jb-adam-d8ffdfaf6",
@@ -314113,7 +314491,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "135 Rue des Trois Epis 68230 Niedermorschwihr",
+    "lonlat": [
+      7.276225,
+      48.099813
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/235015965-vins-dalsace-jean-bernard-weinzorn/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68237_0220_00135 (Licence Ouverte), 135 Rue des Trois Epis 68230 Niedermorschwihr, citycode 68237, score 0.9506. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4391541-riesling-grand-cru-sommerberg-07599fe48",
@@ -314137,7 +314521,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "2 Rue des Eglises 68630 Mittelwihr",
+    "lonlat": [
+      7.322034,
+      48.151293
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/229002917-domaine-specht/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68209_0140_00002 (Licence Ouverte), 2 Rue des Eglises 68630 Mittelwihr, citycode 68209, score 0.9411. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406155-cremant-d-alsace-cb40ca901",
@@ -314226,7 +314616,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "2 Route du Vin 67680 Nothalten",
+    "lonlat": [
+      7.420514,
+      48.349047
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=30482699300012 · Registered producer address, checked 2026-12-17. BAN housenumber 67337_0030_00002 (Licence Ouverte), 2 Route du Vin 67680 Nothalten, citycode 67337, score 0.9543. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405358-pinot-noir-aad88a05d",
@@ -314290,7 +314686,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "9 Place de l’Eglise 68420 Eguisheim",
+    "lonlat": [
+      7.30514,
+      48.042074
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/253001032-vins-hertz-bruno/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68078_0180_00009 (Licence Ouverte), 9 Place de l’Eglise 68420 Eguisheim, citycode 68078, score 0.9485. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4348184-alsace-pinot-noir-aad88a05d",
@@ -314323,7 +314725,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "8 Rue des Merles 68630 Mittelwihr",
+    "lonlat": [
+      7.318651,
+      48.150265
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/229002841-earl-siegler-joel/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 68209_0200_00008 (Licence Ouverte), 8 Rue des Merles 68630 Mittelwihr, citycode 68209, score 0.9518. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4391591-pinot-gris-cdb8cc6aa",
@@ -314401,7 +314809,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "22 Rue du Mont des Freres 67870 Bischoffsheim",
+    "lonlat": [
+      7.491261,
+      48.488288
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/258001627-maison-eber/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67045_0600_00022 (Licence Ouverte), 22 Rue du Mont des Freres 67870 Bischoffsheim, citycode 67045, score 0.9582. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4470146-muscat-a3bfee1a5",
@@ -314425,7 +314839,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "62 Route des Vins 67650 Blienschwiller",
+    "lonlat": [
+      7.418575,
+      48.341594
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.routedesvins.alsace/sit/213007231-vins-wolff-dresch/ · Route des Vins d’Alsace listing, checked 2026-12-17. BAN housenumber 67051_0055_00062 (Licence Ouverte), 62 Route des Vins 67650 Blienschwiller, citycode 67051, score 0.9501. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4352864-cremant-d-alsace-cb40ca901",
@@ -314474,7 +314894,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "213 Rue des Vendanges 69820 Fleurie",
+    "lonlat": [
+      4.69625,
+      46.190816
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://cavefleurie.com/ · Producer address, checked 2026-12-17. BAN housenumber 69084_0120_00213 (Licence Ouverte), 213 Rue des Vendanges 69820 Fleurie, citycode 69084, score 0.9531. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-403315-chiroubles-c525afaf0",
@@ -314562,7 +314988,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "4412 Route de Saint Joseph 69430 Lantignié",
+    "lonlat": [
+      4.629211,
+      46.163628
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs?numeroBio=129711 · Agence Bio activity address, EARL du Basty, checked 2026-12-17. BAN housenumber 69109_0048_04412 (Licence Ouverte), 4412 Route de Saint-Joseph 69430 Lantignié, citycode 69109, score 0.9502. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4468967-beaujolais-villages-0c2e92c21",
@@ -314586,7 +315018,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "855 Route de Buffavent 69640 Denicé",
+    "lonlat": [
+      4.645718,
+      46.013772
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.buffavent.com/ · Producer address, checked 2026-12-17. BAN housenumber 69074_0016_00855 (Licence Ouverte), 855 Route de Buffavent 69640 Denicé, citycode 69074, score 0.9514. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4261464-beaujolais-chateau-de-buffavent-66dd16dc3",
@@ -314610,7 +315048,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "256 Route de Cercié 69640 Denicé",
+    "lonlat": [
+      4.641774,
+      46.009639
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/chateau-de-cercy · Vignerons Indépendants address, checked 2026-12-17. BAN housenumber 69074_0020_00256 (Licence Ouverte), 256 Route de Cercié 69640 Denicé, citycode 69074, score 0.9502. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-2409001-beaujolais-747249d88",
@@ -314642,7 +315086,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "23 Impasse des Jonquilles 69430 Régnié-Durette",
+    "lonlat": [
+      4.641179,
+      46.127317
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.chateaudedurette.eu/contact.html · Producer address, checked 2026-12-17. BAN housenumber 69165_0276_00023 (Licence Ouverte), 23 Impasse des jonquilles 69430 Régnié-Durette, citycode 69165, score 0.9411. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4261516-moulin-a-vent-06a981c40",
@@ -314746,7 +315196,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "337 Route de Vaux 69840 Juliénas",
+    "lonlat": [
+      4.706021,
+      46.23887
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.chateaudejulienas.com/contact · Producer address, checked 2026-12-17. BAN housenumber 69103_0217_00337 (Licence Ouverte), 337 Route de Vaux 69840 Juliénas, citycode 69103, score 0.9522. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400162-les-moriers-0c714a81e",
@@ -314858,7 +315314,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1005A Route de la Voisinée 69640 Montmelas-Saint-Sorlin",
+    "lonlat": [
+      4.62236,
+      46.012433
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.marquisdemontmelas.com/qui-sommes-nous/ · Producer address, checked 2026-12-17. BAN housenumber 69137_4y6f2e_01005_a (Licence Ouverte), 1005a Route de la Voisinée 69640 Montmelas-Saint-Sorlin, citycode 69137, score 0.9439. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4289036-beaujolais-villages-0c2e92c21",
@@ -314882,7 +315344,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "175 Route de Pierreux 69460 Odenas",
+    "lonlat": [
+      4.656192,
+      46.093447
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs?numeroBio=15406 · Agence Bio activity address, SIRET 44345553000016, checked 2026-12-17. BAN housenumber 69145_0107_00175 (Licence Ouverte), 175 Route de Pierreux 69460 Odenas, citycode 69145, score 0.9425. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405384-brouilly-59074fad4",
@@ -314946,7 +315414,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "227 Route de Pravins 69460 Blacé",
+    "lonlat": [
+      4.656868,
+      46.034531
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://chateaudepravins.com/ · Producer address, checked 2026-12-17. BAN housenumber 69023_0175_00227 (Licence Ouverte), 227 Route de Pravins 69460 Blacé, citycode 69023, score 0.9496. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4468958-beaujolais-villages-les-moraines-c1a373935",
@@ -315002,7 +315476,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "147 Rue des Jacques 71570 Romanèche-Thorins",
+    "lonlat": [
+      4.74295,
+      46.182347
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.chateau-des-jacques.fr/fr/contact · Producer address, checked 2026-12-17. BAN housenumber 71372_0282_00147 (Licence Ouverte), 147 Rue des Jacques 71570 Romanèche-Thorins, citycode 71372, score 0.9507. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400202-beaujolais-blanc-ae5b99ff4",
@@ -315106,7 +315586,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "241 Rue de la Voûte 69910 Villié-Morgon",
+    "lonlat": [
+      4.683421,
+      46.164017
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/chateau-gaillard · Vignerons Indépendants address, checked 2026-12-17. BAN housenumber 69267_0165_00241 (Licence Ouverte), 241 Rue de la Voute 69910 Villié-Morgon, citycode 69267, score 0.9540. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4352677-beaujolais-villages-0c2e92c21",
@@ -315138,7 +315624,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "310 Route de Saint Vincent 69460 Saint-Étienne-la-Varenne",
+    "lonlat": [
+      4.630534,
+      46.08234
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/chateau-moulin-favre · Vignerons Indépendants address, checked 2026-12-17. BAN housenumber 69198_0480_00310 (Licence Ouverte), 310 Route de Saint Vincent 69460 Saint-Étienne-la-Varenne, citycode 69198, score 0.9417. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4019595-brouilly-vieilles-vignes-c3610bb78",
@@ -315177,7 +315669,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "467 Route des Raclets 69820 Fleurie",
+    "lonlat": [
+      4.68564,
+      46.190647
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs?numeroBio=129723 · Agence Bio activity address, Clos de Mez, SIRET 48919818400017, checked 2026-12-17. BAN housenumber 69084_0282_00467 (Licence Ouverte), 467 Route des Raclets 69820 Fleurie, citycode 69084, score 0.9490. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-2009635-la-dot-9b8a308d4",
@@ -315241,7 +315739,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1107 Route de la Crête de Chalier 69480 Pommiers",
+    "lonlat": [
+      4.67757,
+      45.965305
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.beaujolais-tourisme.com/visites-caves-domaines/domaine-berger-des-vignes-87234.html · Beaujolais Tourisme address, checked 2026-12-17. BAN housenumber 69156_0016_01107 (Licence Ouverte), 1107 Route de la Crête de Chalier 69480 Pommiers, citycode 69156, score 0.9449. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4415678-beaujolais-authentique-6ceb570e3",
@@ -315265,7 +315769,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "394 Montée des Rougelons 69840 Émeringes",
+    "lonlat": [
+      4.667375,
+      46.22346
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domaine-bergeron.fr/ · Producer address, checked 2026-12-17. BAN housenumber 69082_0188_00394 (Licence Ouverte), 394 montée des Rougelons 69840 Émeringes, citycode 69082, score 0.9406. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408125-beaujolais-villages-emmeringes-0f514750b",
@@ -315545,7 +316055,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "375 Rue des Combes 69220 Charentay",
+    "lonlat": [
+      4.674409,
+      46.091051
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainebertrand.fr/ · Producer address, checked 2026-12-17. BAN housenumber 69045_0018_00375 (Licence Ouverte), 375 Rue des Combes 69220 Charentay, citycode 69045, score 0.9525. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4261468-brouilly-59074fad4",
@@ -315721,7 +316237,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "279 Rue des Écoles 69115 Chiroubles",
+    "lonlat": [
+      4.668087,
+      46.181936
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://vins-chiroubles.com/ · Producer address, checked 2026-12-17. BAN housenumber 69058_0017_00279 (Licence Ouverte), 279 Rue des Ecoles 69115 Chiroubles, citycode 69058, score 0.9469. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4415487-chiroubles-coeur-de-femme-5b6d72a86",
@@ -315913,7 +316435,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "964 Route de Saint Joseph 69430 Lantignié",
+    "lonlat": [
+      4.603672,
+      46.146443
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://dombelair.com/fr/contact/ · Producer address, checked 2026-12-17. BAN housenumber 69109_0048_00964 (Licence Ouverte), 964 Route de Saint-Joseph 69430 Lantignié, citycode 69109, score 0.9502. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-2409016-brouilly-59074fad4",
@@ -315937,7 +316465,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "593 Chemin des Vignes 69840 Jullié",
+    "lonlat": [
+      4.685925,
+      46.239522
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainedeboischampt.fr/ · Producer address, checked 2026-12-17. BAN housenumber 69104_0130_00593 (Licence Ouverte), 593 Chemin des Vignes 69840 Jullié, citycode 69104, score 0.9373. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402835-beaujolais-villages-0c2e92c21",
@@ -316065,7 +316599,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2 Route de la Molière 69820 Vauxrenard",
+    "lonlat": [
+      4.645417,
+      46.20941
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs?numeroBio=41248 · Agence Bio activity address, Jean-François Patissier, checked 2026-12-17. BAN housenumber 69258_0084_00002 (Licence Ouverte), 2 Route de la Molière 69820 Vauxrenard, citycode 69258, score 0.9391. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4355090-fleurie-a55e5d313",
@@ -316249,7 +316789,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1434 Route de la Chapelle 69840 Jullié",
+    "lonlat": [
+      4.670612,
+      46.235107
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs?numeroBio=70909 · Agence Bio activity address, checked 2026-12-17. BAN housenumber 69104_0017_01434 (Licence Ouverte), 1434 Route de la Chapelle 69840 Jullié, citycode 69104, score 0.9454. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4285412-beaujolais-villages-0c2e92c21",
@@ -316273,7 +316819,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "340 Route de Font Moiroux du Haut 69640 Cogny",
+    "lonlat": [
+      4.612367,
+      45.986549
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs?numeroBio=14502 · Agence Bio activity address, checked 2026-12-17. BAN housenumber 69061_0062_00340 (Licence Ouverte), 340 Route de Font Moiroux du Haut 69640 Cogny, citycode 69061, score 0.9468. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4415663-beaujolais-volaine-ef860b5f5",
@@ -316345,7 +316897,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "409 Route de la Grosse Pierre 69115 Chiroubles",
+    "lonlat": [
+      4.672238,
+      46.178999
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainedelagrossepierre.fr/contact/ · Producer address, checked 2026-12-17. BAN housenumber 69058_0028_00409 (Licence Ouverte), 409 Route de la Grosse Pierre 69115 Chiroubles, citycode 69058, score 0.9406. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405380-chiroubles-c525afaf0",
@@ -316465,7 +317023,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "118 Boulevard Crozet Mansart 69460 Le Perréon",
+    "lonlat": [
+      4.599692,
+      46.063059
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=51503034400011 · French business registry address, Bererd, Le Perréon, checked 2026-12-17. BAN housenumber 69151_0084_00118 (Licence Ouverte), 118 Boulevard Crozet Mansart 69460 Le Perréon, citycode 69151, score 0.9507. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4414841-beaujolais-villages-jean-baptiste-bered-4246e2b12",
@@ -316537,7 +317101,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1230 Route de la Madone 69820 Fleurie",
+    "lonlat": [
+      4.68508,
+      46.197233
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.beaujolais-tourisme.com/visites-caves-domaines/domaine-de-la-madone-195987.html · Beaujolais Tourisme address, checked 2026-12-17. BAN housenumber 69084_0254_01230 (Licence Ouverte), 1230 Route de la Madone 69820 Fleurie, citycode 69084, score 0.9479. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4261421-fleurie-a55e5d313",
@@ -316633,7 +317203,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "166 Rue de la Pirolette 71570 Saint-Amour-Bellevue",
+    "lonlat": [
+      4.74131,
+      46.245529
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-de-la-pirolette · Vignerons Indépendants address, checked 2026-12-17. BAN housenumber 71385_0125_00166 (Licence Ouverte), 166 Rue de la Pirolette 71570 Saint-Amour-Bellevue, citycode 71385, score 0.9433. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4468084-saint-amour-c6a40377f",
@@ -316681,7 +317257,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "224 Route de la Croix Penet 69430 Régnié-Durette",
+    "lonlat": [
+      4.630678,
+      46.141511
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainedelaplaigne.com/ · Producer address, checked 2026-12-17. BAN housenumber 69165_0313_00224 (Licence Ouverte), 224 Route de la Croix Pénet 69430 Régnié-Durette, citycode 69165, score 0.9411. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4415113-beaujolais-villages-5547a81f4",
@@ -316729,7 +317311,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "38 Route de la Mairie 71570 Romanèche-Thorins",
+    "lonlat": [
+      4.734366,
+      46.189335
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-de-la-teppe · Vignerons Indépendants address, checked 2026-12-17. BAN housenumber 71372_0510_00038 (Licence Ouverte), 38 Route de la Mairie 71570 Romanèche-Thorins, citycode 71372, score 0.9500. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4261449-moulin-a-vent-les-burdelines-9b1c49cea",
@@ -316809,7 +317397,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1024 Route de Corcelette 69910 Villié-Morgon",
+    "lonlat": [
+      4.66738,
+      46.171962
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-de-leyre-loup · Vignerons Indépendants address, checked 2026-12-17. BAN housenumber 69267_0036_01024 (Licence Ouverte), 1024 Route de Corcelette 69910 Villié-Morgon, citycode 69267, score 0.9555. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4349408-fleurie-a55e5d313",
@@ -316857,7 +317451,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "96 Route de la Grand'Raie 69220 Saint-Lager",
+    "lonlat": [
+      4.684657,
+      46.104808
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domaine-tantealice.com/ · Producer address, checked 2026-12-17. BAN housenumber 69218_0129_00096 (Licence Ouverte), 96 Route de la Grand'Raie 69220 Saint-Lager, citycode 69218, score 0.9474. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406228-brouilly-59074fad4",
@@ -316913,7 +317513,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "2218 Route de Juliénas 71570 La Chapelle-de-Guinchay",
+    "lonlat": [
+      4.753167,
+      46.221179
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=31848763400012 · French business registry address, Domaine de Terres Muniers, checked 2026-12-17. BAN housenumber 71090_0002_02218 (Licence Ouverte), 2218 Route de Julienas 71570 La Chapelle-de-Guinchay, citycode 71090, score 0.9626. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408157-beaujolais-villages-prestige-a742ce7f6",
@@ -317057,7 +317663,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "48 Route des Roches 69820 Fleurie",
+    "lonlat": [
+      4.717752,
+      46.190108
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-des-fonds · Vignerons Indépendants address, checked 2026-12-17. BAN housenumber 69084_0288_00048 (Licence Ouverte), 48 Route des Roches 69820 Fleurie, citycode 69084, score 0.9474. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4415536-fleurie-a55e5d313",
@@ -317097,7 +317709,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "137 Montée de Godefroy 69220 Saint-Lager",
+    "lonlat": [
+      4.670431,
+      46.110091
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=79827732300027 · French business registry address, Guillaume Dumontet, checked 2026-12-17. BAN housenumber 69218_0118_00137 (Licence Ouverte), 137 Montée de Godefroy 69220 Saint-Lager, citycode 69218, score 0.9471. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4415427-brouilly-la-perriere-e90e72ae6",
@@ -317321,7 +317939,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "120 Rue de la Piat 71570 Saint-Amour-Bellevue",
+    "lonlat": [
+      4.745078,
+      46.236476
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vins-domainedespins.fr/contact · Producer address, checked 2026-12-17. BAN housenumber 71385_0155_00120 (Licence Ouverte), 120 Rue de la Piat 71570 Saint-Amour-Bellevue, citycode 71385, score 0.9456. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4260545-saint-amour-c6a40377f",
@@ -317432,7 +318056,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "116 Chaussée d'Erpent 69430 Régnié-Durette",
+    "lonlat": [
+      4.641467,
+      46.139624
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=84930366400015 · French business registry address, Jean-François Matray, checked 2026-12-17. BAN housenumber 69165_qg5lkv_00116 (Licence Ouverte), 116 Chaussée d’Erpent 69430 Régnié-Durette, citycode 69165, score 0.9518. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-2005176-regnie-8b293ef3f",
@@ -317456,7 +318086,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "495 Route du Pavillon de Garanches 69460 Odenas",
+    "lonlat": [
+      4.657326,
+      46.084386
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://cretdesgaranches.fr/ · Producer address, checked 2026-12-17. BAN housenumber 69145_0106_00495 (Licence Ouverte), 495 Route du Pavillon de Garanches 69460 Odenas, citycode 69145, score 0.9457. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408599-cote-de-brouilly-bbc6de56b",
@@ -317480,7 +318116,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "185 Route de la Glacière 69220 Saint-Lager",
+    "lonlat": [
+      4.653205,
+      46.116804
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-du-pere-jean · Vignerons Indépendants address, checked 2026-12-17. BAN housenumber 69218_0115_00185 (Licence Ouverte), 185 Route de la Glacière 69220 Saint-Lager, citycode 69218, score 0.9421. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408145-cote-de-brouilly-bbc6de56b",
@@ -317528,7 +318170,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "38 Montée du Tilleul 69840 Jullié",
+    "lonlat": [
+      4.687216,
+      46.230977
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.beaujolais-tourisme.com/visites-caves-domaines/domaine-franck-besson-195933.html · Beaujolais Tourisme address, checked 2026-12-17. BAN housenumber 69104_0119_00038 (Licence Ouverte), 38 Montée du Tilleul 69840 Jullié, citycode 69104, score 0.9423. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401358-beaujolais-vauxrenard-e8e7995ae",
@@ -317728,7 +318376,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1285 Route des Chastys 69430 Régnié-Durette",
+    "lonlat": [
+      4.654783,
+      46.146315
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/gilles-annie-coperet · Vignerons Indépendants address, checked 2026-12-17. BAN housenumber 69165_0181_01285 (Licence Ouverte), 1285 Route des Chastys 69430 Régnié-Durette, citycode 69165, score 0.9481. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4288424-fleurie-a55e5d313",
@@ -318008,7 +318662,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "310 Rue des Thorins 71570 Romanèche-Thorins",
+    "lonlat": [
+      4.726901,
+      46.207175
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domaine-labruyere.com/fr/contact · Producer address, checked 2026-12-17. BAN housenumber 71372_0981_00310 (Licence Ouverte), 310 Rue des Thorins 71570 Romanèche-Thorins, citycode 71372, score 0.9529. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-2004892-moulin-a-vent-06a981c40",
@@ -318112,7 +318772,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "941 Route d'Huire 69430 Quincié-en-Beaujolais",
+    "lonlat": [
+      4.597758,
+      46.137298
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-lagneau · Vignerons Indépendants address, checked 2026-12-17. BAN housenumber 69162_0054_00941 (Licence Ouverte), 941 Route d'Huire 69430 Quincié-en-Beaujolais, citycode 69162, score 0.9480. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408162-beaujolais-villages-cuvee-jeannine-1059fa405",
@@ -318160,7 +318826,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "52 Chemin de la Gravelle 69910 Villié-Morgon",
+    "lonlat": [
+      4.648594,
+      46.174728
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.lathuiliere.fr/ · Producer address, checked 2026-12-17. BAN housenumber 69267_0050_00052 (Licence Ouverte), 52 Chemin de la Gravelle 69910 Villié-Morgon, citycode 69267, score 0.9421. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4415589-beaujolais-villages-jamais-sans-mon-gamay-537286edb",
@@ -318296,7 +318968,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "921 Route de Morgon 69910 Villié-Morgon",
+    "lonlat": [
+      4.677202,
+      46.144932
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.meegodard.com/pages/contact · Producer address, checked 2026-12-17. BAN housenumber 69267_0083_00921 (Licence Ouverte), 921 Route de Morgon 69910 Villié-Morgon, citycode 69267, score 0.9567. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4471382-beaujolais-villages-0c2e92c21",
@@ -318544,7 +319222,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "210 Impasse du Colombier 69910 Villié-Morgon",
+    "lonlat": [
+      4.68117,
+      46.167537
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.beaujolais-tourisme.com/visites-caves-domaines/domaine-passot-collonge-203638.html · Beaujolais Tourisme address, Passot-Collonge tasting cellar, checked 2026-12-17. BAN housenumber 69267_lgl2tx_00210 (Licence Ouverte), 210 Impasse du Colombier 69910 Villié-Morgon, citycode 69267, score 0.9490. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-403717-chiroubles-c525afaf0",
@@ -318640,7 +319324,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2764 Voie Romaine 69910 Villié-Morgon",
+    "lonlat": [
+      4.654521,
+      46.162126
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/passot · Vignerons Indépendants address, Jean-Guillaume Passot, checked 2026-12-17. BAN housenumber 69267_0133_02764 (Licence Ouverte), 2764 Voie Romaine 69910 Villié-Morgon, citycode 69267, score 0.9555. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4349397-brouilly-59074fad4",
@@ -318872,7 +319562,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2866 Route d'Avenas 69910 Villié-Morgon",
+    "lonlat": [
+      4.646735,
+      46.176524
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/collonge-fabien · Vignerons Indépendants address, checked 2026-12-17. BAN housenumber 69267_0009_02866 (Licence Ouverte), 2866 Route d’Avenas 69910 Villié-Morgon, citycode 69267, score 0.9560. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4415454-chiroubles-l-aurore-des-cotes-e353a13ed",
@@ -318896,7 +319592,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "775 Route du Vissoux 69620 Saint-Vérand",
+    "lonlat": [
+      4.538405,
+      45.917719
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.chermette.fr/ · Producer address, checked 2026-12-17. BAN housenumber 69239_0246_00775 (Licence Ouverte), 775 Route du Vissoux 69620 Saint-Vérand, citycode 69239, score 0.9498. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400964-pierreux-534b3e727",
@@ -318984,7 +319686,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "62 Route de Vergus 69620 Saint-Vérand",
+    "lonlat": [
+      4.529384,
+      45.924859
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-girin · Vignerons Indépendants address, checked 2026-12-17. BAN housenumber 69239_0244_00062 (Licence Ouverte), 62 Route de Vergus 69620 Saint-Vérand, citycode 69239, score 0.9471. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4261278-beaujolais-coteaux-du-razet-b4503381a",
@@ -319064,7 +319772,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "374 Chemin des Oliviers 69430 Quincié-en-Beaujolais",
+    "lonlat": [
+      4.612708,
+      46.126826
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-coteaux-des-oliviers · Vignerons Indépendants address, checked 2026-12-17. BAN housenumber 69162_0100_00374 (Licence Ouverte), 374 Chemin des Oliviers 69430 Quincié-en-Beaujolais, citycode 69162, score 0.9421. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408167-morgon-e31bac1c3",
@@ -319112,7 +319826,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "86 Rue Manon Roland 69620 Theizé",
+    "lonlat": [
+      4.625933,
+      45.937172
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.maison-coquard.com/contact.php · Producer address, checked 2026-12-17. BAN housenumber 69246_0110_00086 (Licence Ouverte), 86 Rue Manon Roland 69620 Theizé, citycode 69246, score 0.9514. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-407130-beaujolais-747249d88",
@@ -319432,7 +320152,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "1216 Route du Cru 69910 Villié-Morgon",
+    "lonlat": [
+      4.680994,
+      46.146001
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.maison-piron.fr/ · Producer address, checked 2026-12-17. BAN housenumber 69267_0038_01216 (Licence Ouverte), 1216 Route du Cru 69910 Villié-Morgon, citycode 69267, score 0.9562. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400714-beaujolais-747249d88",
@@ -319936,7 +320662,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "907 Route des Combes 69460 Odenas",
+    "lonlat": [
+      4.664277,
+      46.093532
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs?numeroBio=1337 · Agence Bio activity address, checked 2026-12-17. BAN housenumber 69145_0019_00907 (Licence Ouverte), 907 Route des Combes 69460 Odenas, citycode 69145, score 0.9441. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4415272-brouilly-les-eronnes-651504095",
@@ -319960,7 +320692,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2255 Route de Chiroubles 69115 Chiroubles",
+    "lonlat": [
+      4.679125,
+      46.177373
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vignerons-independants.com/annuaire-des-vignerons-independants-de-france/domaine-charvet-steeve · Vignerons Indépendants address, checked 2026-12-17. BAN housenumber 69058_0010_02255 (Licence Ouverte), 2255 Route de Chiroubles 69115 Chiroubles, citycode 69058, score 0.9458. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4415466-chiroubles-c525afaf0",
@@ -319984,7 +320722,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "131 Route Henri Fessy 69220 Belleville-en-Beaujolais",
+    "lonlat": [
+      4.70984,
+      46.115715
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vinescence.fr · Producer address, checked 2026-12-17. BAN housenumber 69019_0076_00131 (Licence Ouverte), 131 Route Henri Fessy 69220 Belleville-en-Beaujolais, citycode 69019, score 0.9613. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4468105-chiroubles-ete-fleuri-ee0b5220f",
@@ -320008,7 +320752,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "34 Chemin des Coasses 69620 Val d'Oingt",
+    "lonlat": [
+      4.57477,
+      45.928228
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=30293264500021 · French business registry address, SIRET 30293264500021, checked 2026-12-17. BAN housenumber 69024_0117_00034 (Licence Ouverte), 34 Chemin des Coasses 69620 Val d'Oingt, citycode 69024, score 0.9590. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4351375-beaujolais-la-rose-pourpre-89499a4d4",
@@ -328182,7 +328932,16 @@
     "source_type": "secondary",
     "accessed": "2026-11-11",
     "lonlat": null,
-    "wines": []
+    "wines": [
+      {
+        "id": "fr-beauvignac-cuvee-anniversaire",
+        "name": "Cuvée Anniversaire",
+        "colour": "blanc",
+        "appellation": "fr:picpoul-de-pinet",
+        "source_url": "https://www.cave-pomerols.com/aop-picpoul-de-pinet-cuvee-anniversaire-c2x34716184",
+        "source_type": "official"
+      }
+    ]
   },
   {
     "id": "rvf-4022117",
@@ -328434,7 +329193,16 @@
     "source_type": "secondary",
     "accessed": "2026-11-20",
     "lonlat": null,
-    "wines": []
+    "wines": [
+      {
+        "id": "fr-abbaye-des-monges-la-chapelle-rouge",
+        "name": "La Chapelle Rouge",
+        "colour": "rouge",
+        "appellation": "fr:la-clape",
+        "source_url": "https://www.abbaye-des-monges.com/vins-igp-coteaux-de-narbonne-aop-la-clape/",
+        "source_type": "official"
+      }
+    ]
   },
   {
     "id": "rvf-4283760",
@@ -329212,7 +329980,16 @@
     "source_type": "secondary",
     "accessed": "2026-11-11",
     "lonlat": null,
-    "wines": []
+    "wines": [
+      {
+        "id": "fr-boissezon-guiraud-terre-promise",
+        "name": "Terre Promise",
+        "colour": "rouge",
+        "appellation": "fr:saint-chinian-roquebrun",
+        "source_url": "https://saint-chinian.pro/fr/roquebrun/10000378-domaine-boissezon-guiraud-terre-promise.html",
+        "source_type": "official"
+      }
+    ]
   },
   {
     "id": "rvf-406013",
@@ -330103,7 +330880,16 @@
     "source_type": "secondary",
     "accessed": "2026-11-12",
     "lonlat": null,
-    "wines": []
+    "wines": [
+      {
+        "id": "fr-mouscaillo-mauzaic",
+        "name": "Mauzaïc",
+        "colour": "blanc",
+        "appellation": "fr:limoux",
+        "source_url": "https://mouscaillo.com/index.php/fr/les-vins/",
+        "source_type": "official"
+      }
+    ]
   },
   {
     "id": "rvf-4022893",
@@ -331585,7 +332371,16 @@
     "source_type": "secondary",
     "accessed": "2026-11-11",
     "lonlat": null,
-    "wines": []
+    "wines": [
+      {
+        "id": "fr-rose-et-paul-malepere-rouge",
+        "name": "Malepère Rouge",
+        "colour": "rouge",
+        "appellation": "fr:malepere",
+        "source_url": "https://www.rose-paul.fr/vin/aop-malepere-rouge/",
+        "source_type": "official"
+      }
+    ]
   },
   {
     "id": "rvf-405695",
@@ -332462,7 +333257,32 @@
     "source_type": "secondary",
     "accessed": "2026-11-11",
     "lonlat": null,
-    "wines": []
+    "wines": [
+      {
+        "id": "fr-foncalieu-terre-dhommes",
+        "name": "Terre d’Hommes",
+        "colour": "rouge",
+        "appellation": "fr:faugeres",
+        "source_url": "https://lesvignoblesfoncalieu.com/vins/terre-dhommes-aop-faugeres/",
+        "source_type": "official"
+      },
+      {
+        "id": "fr-foncalieu-les-hauts-fitou",
+        "name": "Les Hauts Fitou",
+        "colour": "rouge",
+        "appellation": "fr:fitou",
+        "source_url": "https://lesvignoblesfoncalieu.com/vins/les-hauts-fitou-aop-fitou/",
+        "source_type": "official"
+      },
+      {
+        "id": "fr-foncalieu-chateau-cazaux",
+        "name": "Château Cazaux",
+        "colour": "rouge",
+        "appellation": "fr:cabardes",
+        "source_url": "https://lesvignoblesfoncalieu.com/vins/chateau-cazaux/",
+        "source_type": "official"
+      }
+    ]
   },
   {
     "id": "rvf-400616",
@@ -353332,7 +354152,16 @@
     "source_type": "secondary",
     "accessed": "2026-11-11",
     "lonlat": null,
-    "wines": []
+    "wines": [
+      {
+        "id": "fr-court-les-muts-oracle-rouge",
+        "name": "L'Oracle Rouge",
+        "colour": "rouge",
+        "appellation": "fr:cotes-de-bergerac",
+        "source_url": "https://www.court-les-muts.com/bergeracrouge.php",
+        "source_type": "official"
+      }
+    ]
   },
   {
     "id": "rvf-4259049",
@@ -353511,7 +354340,16 @@
     "source_type": "secondary",
     "accessed": "2026-11-11",
     "lonlat": null,
-    "wines": []
+    "wines": [
+      {
+        "id": "fr-lacroux-maurival-blanc-sec",
+        "name": "Maurival Blanc Sec",
+        "colour": "blanc",
+        "appellation": "fr:gaillac-premieres-cotes",
+        "source_url": "https://chateaulacroux.fr/wp-content/uploads/2025/09/MAURIVAL-Blanc-Sec.pdf",
+        "source_type": "official"
+      }
+    ]
   },
   {
     "id": "rvf-404505",
