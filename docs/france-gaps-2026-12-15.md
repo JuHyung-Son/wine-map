@@ -29,7 +29,7 @@
 
 ## 생산자 위치
 
-[핀 없는 1,266곳의 이름과 ID](france-unpinned-2026-12-15.md). 개별 근거는 [생산자 파일](../content/producers.json)의 `address`, `lonlat`(경도·위도), `coord_src`, `coord_evidence`에 기록했다. 위치 확인일은 2026-12-15이고 기존 RVF 프로필 확인일과 별개다.
+[핀 없는 생산자의 최신 목록](france-unpinned-2026-12-15.md). 개별 근거는 [생산자 파일](../content/producers.json)의 `address`, `lonlat`(경도·위도), `coord_src`, `coord_evidence`에 기록했다. 위치 확인일은 2026-12-15이고 기존 RVF 프로필 확인일과 별개다.
 
 - Château Thivin, Domaine Huet, Mas Cal Demoura, Clos d’Alzeto는 생산자가 직접 공시한 GPS를 사용했다.
 - 나머지 56곳은 생산자 공식 주소 15곳과 산지 명부 41곳([쥐라](https://www.jura-vins.com/tous-les-domaines.htm) 15, [프로방스](https://www.vinsdeprovence.com/le-vignoble/annuaire) 17, [루시용](https://www.roussillon.wine/vins-et-terroirs/annuaire/) 5, [루아르](https://www.vinsdeloire.fr/fr/caves-touristiques) 3, [가이약](https://www.vins-gaillac.com/nos-vignerons/annuaire-du-vignoble/mas-des-combes-2/) 1)를 [IGN Géoplateforme 주소 검색](https://data.geopf.fr/geocodage/search)으로 대조했다. BAN, Licence Ouverte, `index=address`, `type=housenumber`. 번지·도로명·우편번호·도시가 일치하는 결과만 채택하고 BAN ID를 남겼다. 주소 위치이지 출입구 실측이나 밭 위치가 아니다.
