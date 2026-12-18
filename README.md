@@ -408,7 +408,7 @@ CHROME=… node web/scripts/us-vineyards.mjs http://127.0.0.1:18093
 - 범례는 선택한 산지가 아닌 실제 렌더링된 경계·포도밭·토양·생산자 레이어를 따른다. `web/scripts/visible-legends.mjs`로 산지 선택을 유지한 지도 이동 및 토글을 검사한다. 배경 공급자 자동 전환은 별도 미완료다.
 - 소노마 DEM 재현: `uv run scripts/build_ava_terrain.py --regions sonoma --output .tmp/sonoma-terrain-v2`. 원본은 USGS 3DEP 1/3 arc-second, 100m 표본 통계, 표시 줌 5–13. 19 AVA 전체에서 유효 표본 비율 99.9% 이상을 요구하며 통계에 보간 NoData를 넣지 않는다. 표시 범위 바깥 NoData는 가장자리 보간, 완전히 비어 있는 타일은 상위 타일의 표시용 보간을 이어 받는다. 해당 구간은 실측 고도가 아니다.
 - 기존 나파/윌래밋 데이터를 보존하고 소노마 타일 폴더·고도 메타데이터만 로컬 병합했다. 지역별 재생성은 새 출력 폴더에서 검증한 후 병합한다. 소노마 버전 마커는 `.data/build/ava-terrain/sonoma/version.txt`에 보관한다. 카르네로스 통계와 줌13 중첩 타일 4개가 나파와 동일함을 확인했다.
-- 정적 검사: `scripts/staticcheck.sh ./...` (v0.8.2 / 2026.2.2 고정). 실행 파일은 `.tmp/tools`에 설치하며 기존 전역 설치를 바꾸지 않는다. 도구 빌드에 필요한 Go 툴체인은 자동 다운로드될 수 있으며 저장소의 go.mod는 변경하지 않는다.
+- 정적 검사: `scripts/staticcheck.sh ./...` (Go 1.25 호환 v0.7.0 고정). 실행 파일은 `.tmp/tools`에 설치하며 기존 전역 설치를 바꾸지 않는다. CI와 같은 조건으로 확인하려면 `GOTOOLCHAIN=local ./scripts/check.sh`를 실행한다.
 - 브라우저: `us-content-wave3.mjs`, `sonoma.mjs`, `visible-legends.mjs`. 운영 배포는 하지 않았다.
 
 ## 배포 버전 확인
