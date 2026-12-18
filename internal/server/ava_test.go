@@ -2,11 +2,12 @@ package server
 
 import (
 	"encoding/json"
-	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"winemap/internal/tiles"
 )
 
 func avaFixture(t *testing.T, status string) string {
@@ -55,31 +56,12 @@ func TestAVATerrain(t *testing.T) {
 	if err := s.loadAVA(dir); err == nil {
 		t.Fatal("accepted missing tiles")
 	}
-	tileDir := filepath.Join(dir, "ava-terrain", "napa", "5", "5")
-	if err := os.MkdirAll(tileDir, 0700); err != nil {
-		t.Fatal(err)
-	}
-	os.WriteFile(filepath.Join(tileDir, "10.png"), []byte("tile"), 0600)
+	s.terrainArchives = map[string]terrainArchive{"ava-terrain-napa": {Reader: &tiles.Reader{}}}
 	if err := s.loadAVA(dir); err != nil {
 		t.Fatal(err)
 	}
 	if s.ava.Entries[0].Terrain.Min != -2 {
 		t.Fatal("lost negative elevation")
-	}
-	for _, tc := range []struct {
-		region, z, x, y string
-		status          int
-	}{{"napa", "5", "5", "10.png", 200}, {"napa", "5", "-1", "10.png", 404}, {"napa", "14", "5", "10.png", 404}, {"other", "5", "5", "10.png", 404}, {"napa", "5", "5", "../x", 404}} {
-		r := httptest.NewRequest("GET", "/tiles/ava-terrain/", nil)
-		r.SetPathValue("region", tc.region)
-		r.SetPathValue("z", tc.z)
-		r.SetPathValue("x", tc.x)
-		r.SetPathValue("y", tc.y)
-		w := httptest.NewRecorder()
-		s.handleAVATerrain(w, r)
-		if w.Code != tc.status {
-			t.Fatalf("%+v: %d", tc, w.Code)
-		}
 	}
 }
 

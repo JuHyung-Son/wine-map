@@ -29,13 +29,13 @@ it('round trips village shares and translates new UI',()=>{
  setLocale('en');expect(translate('프리오랏')).toBe('Priorat');expect(translate('와인 마을 구역')).toBe('Wine village areas');setLocale('ko');
 });
 
-it('preserves relayed DEM placeholders, encoding, and source attribution',async()=>{
+it('preserves local DEM placeholders, encoding, and source attribution',async()=>{
  const {overlaySources,EMPTY_FC,EMPTY_PICK}=await import('./style');
  const {DEFAULT_LAYERS}=await import('./extraLayers');
  const sources=overlaySources({config:REGIONS.priorat,origin:'http://localhost',selected:null,terrain:true,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC});
- expect(sources.terrain).toMatchObject({type:'raster-dem',encoding:'mapbox',maxzoom:16,tileSize:512});
+ expect(sources.terrain).toMatchObject({type:'raster-dem',encoding:'terrarium',maxzoom:16,tileSize:512,bounds:[0.5,40.98,1.13,41.44]});
  if(sources.terrain.type!=='raster-dem')throw Error('DEM');
- expect(sources.terrain.tiles?.[0]).toBe('http://localhost/ign/maps/cat-terrain/{z}/{x}/{y}');
+ expect(sources.terrain.tiles?.[0]).toBe('http://localhost/tiles/priorat-terrain/{z}/{x}/{y}');
  expect(sources.terrain.attribution).toContain('ICGC');
 });
 

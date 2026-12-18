@@ -164,7 +164,8 @@ it('draws the MAPA Priorat ring like a Spanish boundary and keeps the overview n
  expect(ribera.features[0].properties).toMatchObject({D_DO:'D.O. RIBERA DE DUERO',label:'Ribera del Duero'});
 });
 it('covers Ribera, Rioja and Galicia with the Spanish IGN background',()=>{
- expect(spainBasemap('plan').sources['galicia-plan'].bounds).toEqual(REGIONS.galicia.elevation?.bounds);
+ expect(spainBasemap('plan').sources['galicia-plan'].bounds).toEqual([-9.7,39.4,-5.8,45.3]);
+ expect(REGIONS.galicia.elevation?.bounds).toEqual([-9.27,41.56,-6.4,43.18]);
  for (const base of ['plan','satellite'] as const) for(const r of [REGIONS.ribera, REGIONS.rioja, REGIONS.galicia]) {
   const covers = Object.values(spainBasemap(base).sources).some(({bounds:b}) =>
    b && r.box[0]>=b[0] && r.box[2]<=b[2] && r.box[1]>=b[1] && r.box[3]<=b[3]);

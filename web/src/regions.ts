@@ -273,7 +273,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     pointLegendLayers:["ribera-municipal-boundary-outline"],
     pointLegend:{name:"행정 경계·재배 구획",title:"행정 경계·재배 구획",items:[["#d6baff","행정 경계"],["#eee3cd","포도 재배 구획 · SIGPAC 2025"]],note:"행정 경계와 재배 구획은 DO 등급·생산자 소유 경계가 아닙니다."},
     overlays:["domaines"],chips:[],appellationKind:"climat",features:[],
-    elevation:{tiles:"/ign/maps/ribera-terrain/{z}/{x}/{y}",bounds:[-4.6,41.3,-2.9,42],encoding:"terrarium",maxzoom:15,tileSize:256,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
+    elevation:{tiles:"/tiles/ribera-terrain/{z}/{x}/{y}",bounds:[-4.6,41.3,-2.9,42],encoding:"terrarium",maxzoom:15,tileSize:256,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   rioja: {
@@ -283,7 +283,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     areaLabel:"DOCa·지역 경계",areaLegend:{name:"DOCa·지역 경계",title:"DOCa Rioja · 3개 지역",items:[["#e8d6b0","DOCa Rioja 외곽 · MAPA"],["#d9825b","Rioja Alta"],["#78a9d1","Rioja Alavesa"],["#e6a23c","Rioja Oriental"]],note:"외곽은 농림부(MAPA) 2014년 공식 지도이며 Miranda de Ebro 전체를 포함합니다(규정은 El Ternero 엔클레이브만 포함). 3개 지역은 규정에 나열된 municipio 경계를 합친 것으로, 색은 품질 등급이 아닙니다. Viñedo Singular 경계는 아직 표시하지 않습니다."},
     legendLayers:["rioja-boundary-fill","rioja-boundary-outline"],
     overlays:[],chips:[],appellationKind:"none",features:[],
-    elevation:{tiles:"/ign/maps/rioja-terrain/{z}/{x}/{y}",bounds:[-3.3,41.8,-1.5,42.9],encoding:"terrarium",maxzoom:15,tileSize:256,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
+    elevation:{tiles:"/tiles/rioja-terrain/{z}/{x}/{y}",bounds:[-3.3,41.8,-1.5,42.9],encoding:"terrarium",maxzoom:15,tileSize:256,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   galicia: {
@@ -304,7 +304,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
       legend:{name:"서브존",title:"서브존",items:[["#ffdc96","≈ 서브존 · 참고 경계"]],note:"점선은 서브존의 참고 경계입니다. 법정 경계나 포도밭의 소유 범위가 아닙니다. Expert notes & subzone outlines: Simone Popov & Ben Baranowski (b2w.wine)"},
     },
     overlays:["domaines"],chips:["origin","terroir","expertTour"],appellationKind:"none",features:[],
-    elevation:{tiles:"/ign/maps/galicia-terrain/{z}/{x}/{y}",bounds:[-9.7,39.4,-5.8,45.3],encoding:"terrarium",maxzoom:15,tileSize:256,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
+    elevation:{tiles:"/tiles/galicia-terrain/{z}/{x}/{y}",bounds:[-9.27,41.56,-6.4,43.18],encoding:"terrarium",maxzoom:16,tileSize:256,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   priorat: {
@@ -321,7 +321,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     pointLegendLayers:["priorat-paratge-outline","priorat-paratge-label","priorat-classified-fill","priorat-classified-outline"],
     pointLegend:{name:"원산지 5단계",title:"원산지 5단계",items:[["#d85548","DOQ 외곽·제외 구역"],["#eee3cd","파라헤 경계"],["#cf794c","Vinya Classificada"],["#8d2946","Gran Vinya Classificada"],["#f4c75e","도형 확인 필요"]],note:"상위 등급 경계는 2022년 명부와 대조한 참고 자료입니다."},
     appellationKind:"priorat",features:["priorat"],
-    elevation:{tiles:"/ign/maps/cat-terrain/{z}/{x}/{y}",bounds:[0.15,40.4,3.4,42.9],encoding:"mapbox",maxzoom:16,attribution:'<a href="https://www.icgc.cat/en/Tools-and-viewers/Viewers/ContextMaps">ICGC · terrain 5 m · CC BY 4.0</a>'},
+    elevation:{tiles:"/tiles/priorat-terrain/{z}/{x}/{y}",bounds:[0.5,40.98,1.13,41.44],encoding:"terrarium",maxzoom:16,attribution:'<a href="https://www.icgc.cat/en/Tools-and-viewers/Viewers/ContextMaps">ICGC · terrain 5 m · CC BY 4.0</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>'},
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   champagne: {

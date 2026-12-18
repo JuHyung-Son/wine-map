@@ -28,7 +28,12 @@ func TestExternalMapsCache(t *testing.T) {
 				if id == "it-toscana-imagery" && r.URL.Query().Get("map") != "owsofc_rt" {
 					t.Fatal("lost WMS endpoint query")
 				}
-				if provider.layer != "" {
+				if id == "es-plan" || id == "galicia-plan" {
+					q := r.URL.Query()
+					if r.URL.Path != "/wmts/ign-base" || q.Get("SERVICE") != "WMTS" || q.Get("REQUEST") != "GetTile" || q.Get("LAYER") != "IGNBaseTodo" || q.Get("TILEMATRIXSET") != "GoogleMapsCompatible" || q.Get("FORMAT") != "image/jpeg" {
+						t.Fatalf("bad WMTS: %s", r.URL)
+					}
+				} else if provider.layer != "" {
 					if r.URL.Query().Get("LAYERS") != provider.layer || r.URL.Query().Get("BBOX") != "-20037508.342789244,-20037508.342789244,20037508.342789244,20037508.342789244" {
 						t.Fatalf("bad WMS: %s", r.URL)
 					}
@@ -70,7 +75,14 @@ func TestExternalMapsRejectInvalid(t *testing.T) {
 	})}
 	mux := http.NewServeMux()
 	p.Routes(mux)
-	for _, path := range []string{"italy-plan/20/0/0", "italy-plan/12/0/0", "au-plan/20/0/0", "au-plan/12/2138/1479", "au-plan/10/540/368", "it-piemonte-imagery/19/0/0", "it-piemonte-imagery/12/0/0", "it-toscana-imagery/12/0/0", "italy-terrain/16/0/0", "italy-terrain/12/0/0", "ribera-terrain/16/0/0", "ribera-terrain/10/0/0", "galicia-terrain/16/0/0", "galicia-terrain/10/501/381", "galicia-plan/10/0/0", "es-plan/10/0/0", "es-imagery/10/0/0", "unknown/0/0/0", "world/20/0/0", "world/1/2/0", "world/1/0/-1", "world/x/0/0", "cat-terrain/17/0/0", "cat-plan/10/0/0", "us-imagery/10/0/0"} {
+	for _, path := range []string{
+		"italy-plan/20/0/0", "italy-plan/12/0/0", "au-plan/20/0/0", "au-plan/12/2138/1479",
+		"au-plan/10/540/368", "it-piemonte-imagery/19/0/0", "it-piemonte-imagery/12/0/0", "it-toscana-imagery/12/0/0",
+		"italy-terrain/12/2138/1479", "ribera-terrain/10/501/381", "galicia-terrain/10/486/378", "rioja-terrain/10/505/378",
+		"cat-terrain/10/514/383", "galicia-plan/10/0/0", "es-plan/10/0/0", "es-imagery/10/0/0",
+		"unknown/0/0/0", "world/20/0/0", "world/1/2/0", "world/1/0/-1",
+		"world/x/0/0", "cat-plan/10/0/0", "us-imagery/10/0/0",
+	} {
 		w := httptest.NewRecorder()
 		mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/"+path, nil))
 		if w.Code != 404 {
@@ -81,14 +93,14 @@ func TestExternalMapsRejectInvalid(t *testing.T) {
 
 func TestGaliciaMaps(t *testing.T) {
 	// Rías Baixas, west of the previous Spanish basemap extent.
-	for _, id := range []string{"galicia-plan", "es-imagery", "galicia-terrain"} {
+	for _, id := range []string{"galicia-plan", "es-imagery"} {
 		t.Run(id, func(t *testing.T) {
 			p := New(t.TempDir())
 			p.Client = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
-				if id == "galicia-terrain" && r.URL.String() != "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/486/378.png" {
+				if q := r.URL.Query(); id == "galicia-plan" && (q.Get("TILEMATRIX") != "10" || q.Get("TILECOL") != "486" || q.Get("TILEROW") != "378") {
 					t.Fatalf("wrong Galicia XYZ: %s", r.URL)
 				}
-				return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"image/png"}}, Body: io.NopCloser(strings.NewReader("tile"))}, nil
+				return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {mapProviders[id].ctype}}, Body: io.NopCloser(strings.NewReader("tile"))}, nil
 			})}
 			mux := http.NewServeMux()
 			p.Routes(mux)
@@ -98,40 +110,6 @@ func TestGaliciaMaps(t *testing.T) {
 				t.Fatalf("status %d", w.Code)
 			}
 		})
-	}
-}
-
-func TestRiberaTerrainXYZ(t *testing.T) {
-	p := New(t.TempDir())
-	p.Client = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
-		if r.URL.String() != "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/501/381.png" {
-			t.Fatalf("wrong XYZ order: %s", r.URL)
-		}
-		return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"image/png"}}, Body: io.NopCloser(strings.NewReader("tile"))}, nil
-	})}
-	mux := http.NewServeMux()
-	p.Routes(mux)
-	w := httptest.NewRecorder()
-	mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/ribera-terrain/10/501/381", nil))
-	if w.Code != 200 {
-		t.Fatalf("status %d", w.Code)
-	}
-}
-
-func TestItalyTerrainXYZ(t *testing.T) {
-	p := New(t.TempDir())
-	p.Client = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
-		if r.URL.String() != "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2138/1479.png" {
-			t.Fatalf("wrong Italy XYZ: %s", r.URL)
-		}
-		return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"image/png"}}, Body: io.NopCloser(strings.NewReader("tile"))}, nil
-	})}
-	mux := http.NewServeMux()
-	p.Routes(mux)
-	w := httptest.NewRecorder()
-	mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/italy-terrain/12/2138/1479", nil))
-	if w.Code != 200 {
-		t.Fatalf("status %d", w.Code)
 	}
 }
 
