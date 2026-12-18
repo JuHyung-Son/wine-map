@@ -48,7 +48,7 @@ const IGN_ATTRIBUTION =
 
 /** Camera limits (lon/lat), with room to look around. */
 // Leave Pacific-side camera room so the desktop rail cannot clip coastal AVAs.
-export const MAX_BOUNDS: [number, number, number, number] = [-130, 35, 19.2, 49.7];
+export const MAX_BOUNDS: [number, number, number, number] = [-130, -39, 130, 49.7];
 /** Extent of our own tiles; requests outside are skipped. */
 const ANALYSIS_BOUNDS: [number, number, number, number] = [3.25, 43.3, 6.1, 48.04];
 export const DATA_BOUNDS: [number, number, number, number] = [3.25, 46.19, 5.09, 48.04];

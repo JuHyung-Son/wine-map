@@ -42,7 +42,7 @@ const CATEGORIES: Record<string, readonly string[]> = {
   pin_count_bucket: ["0", "1", "2-5", "6-20", "21-50"],
   link_format: ["short", "legacy"],
   guide_step: ["welcome", "search", "regions", "details", "layers", "terrain", "image", "scenes", "video", "help"],
-  country: ["france", "italy", "spain", "united_states"],
+  country: ["france", "italy", "spain", "united_states", "australia"],
   page: ["map"],
 };
 // Never send free text (search queries, error messages, contact fields) to GA.

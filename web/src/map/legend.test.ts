@@ -89,3 +89,26 @@ it('queries only active layers and counts only groups rendered inside the viewpo
  expect(rows.map(r=>r.name).sort()).toEqual(['DOCa·지역 경계','행정 참고 경계']);
  expect(rows.every(r=>r.overview)).toBe(true);
 });
+
+import greatSouthern from '../../public/data/great-southern-subregions.geojson?raw';
+import {ORIGIN_CATALOG, euOriginScheme} from '../origins';
+
+it('matches the five Great Southern fills, labels and story links to the GI catalog',()=>{
+ const features = JSON.parse(greatSouthern).features as {
+   geometry:{type:string}; properties:{id:string;name:string;color:string;story_url:string};
+ }[];
+ const areas = features.filter(f=>f.geometry.type==='Polygon').map(f=>f.properties);
+ const labels = features.filter(f=>f.geometry.type==='Point').map(f=>f.properties.id);
+ expect(areas).toHaveLength(5);
+ expect(labels.sort()).toEqual(areas.map(a=>a.id).sort());
+ expect(euOriginScheme('GI')).toBeNull();
+ for(const area of areas) {
+  const unit = ORIGIN_CATALOG.units.find(u=>u.id===area.id);
+  expect(unit).toMatchObject({origin_id:'great-southern',name:area.name,boundary:{approx:false,license:'CC-BY-4.0'}});
+  expect(unit?.sources).toContainEqual(expect.objectContaining({url:area.story_url,type:'secondary'}));
+ }
+ for(const base of ['plan','satellite'] as const) {
+  const rows=visibleLegendRows({layers:['great-southern-subregions-geography-fill'],avaRegions:[]},base,{});
+  expect(rows[0].items).toEqual(areas.map(a=>[a.color,a.name]));
+ }
+});

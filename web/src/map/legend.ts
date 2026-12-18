@@ -41,7 +41,12 @@ export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisI
  for(const r of REGION_LIST) {
   if(r.terroir && has([`${r.id}-terroir-river`,`${r.id}-terroir-view`])) rows.push({name:"테루아",title:"테루아",items:terroirLegend,overview:visible.overview});
   if(r.contextMap&&!contexts.has(r.contextMap.id)&&has([`${r.contextMap.id}-fill`,`${r.contextMap.id}-outline`,`${r.contextMap.id}-label`])) {rows.push({...r.contextMap.legend,overview:true});contexts.add(r.contextMap.id);}
-  if(r.geographicalBoundaries&&has([`${r.geographicalBoundaries.id}-geography-fill`,`${r.geographicalBoundaries.id}-geography-outline`]))rows.push({...r.geographicalBoundaries.legend,overview:visible.overview,items:r.geographicalBoundaries.legend.items.map(([,label])=>[r.geographicalBoundaries!.color??(base==='satellite'?'#e9ddc8':'#6e5b4b'),label])});
+  const g = r.geographicalBoundaries;
+  if (g && has([`${g.id}-geography-fill`,`${g.id}-geography-outline`])) {
+   const color = g.color ?? (base==='satellite'?'#e9ddc8':'#6e5b4b');
+   rows.push({...g.legend, overview:visible.overview, items:g.legend.items.length > 1
+     ? g.legend.items : g.legend.items.map(([,label])=>[color,label])});
+  }
   if(r.municipalBoundary?.legend&&has([`${r.id}-municipal-boundary-outline`]))rows.push(r.municipalBoundary.legend);
   if(r.pointLegend && has(r.pointLegendLayers??[])) rows.push(r.pointLegend);
   if(!analysis && r.appellationKind!=='ava' && has(r.legendLayers)) {

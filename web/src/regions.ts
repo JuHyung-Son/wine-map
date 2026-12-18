@@ -40,7 +40,7 @@ export const FRANCE_ELEVATION: NonNullable<RegionConfig["elevation"]> = {
 };
 
 export type FranceRegionId = typeof FRANCE_REGION_SPECS[number][0];
-export type RegionId = "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
+export type RegionId = "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
 
 /** A map overlay that needs region-specific data. */
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro" | "crus";
@@ -101,7 +101,7 @@ export interface RegionConfig {
   /** On-screen base tiles only; independent of the active navigation region. */
   planBackground?: { id: string; tiles: string; bounds: BBox; attribution: string; maxzoom: number };
   satelliteBackground?: RegionConfig["planBackground"];
-  geographicalBoundaries?: {id:string;url:string;tiles?:string;bounds?:[number,number,number,number];attribution:string;legend:LegendRow;minzoom?:number;labelMinzoom?:number;color?:string;fillOpacity?:number};
+  geographicalBoundaries?: {id:string;url:string;tiles?:string;bounds?:[number,number,number,number];attribution:string;legend:LegendRow;minzoom?:number;labelMinzoom?:number;compactLabels?:boolean;color?:string;fillOpacity?:number};
   contextMap?: { id: string; url: string; attribution: string; legend: LegendRow };
   detailZoom?: number;
   name: string;
@@ -152,11 +152,12 @@ export interface RegionConfig {
 const SHORT_GRADE: Record<string, string> = { premier: "1er 크뤼" };
 
 // Background coverage and editorial navigation extents, NOT appellation boundaries.
-const ITALY_PLAN: NonNullable<RegionConfig["planBackground"]> = {
-  id: "italy-plan", tiles: "/ign/maps/italy-plan/{z}/{x}/{y}",
-  bounds: [6.6, 35.4, 18.6, 47.2], maxzoom: 19,
+const OSM_PLAN = {
+  maxzoom: 19,
   attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
 };
+const WA_BOUNDS: BBox = [112.5, -36.5, 129.5, -13.5];
+const WINE_AUSTRALIA = '<a href="https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer">Geographical Indications of Australia, © Wine Australia</a> · simplified · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>';
 const PIEMONTE_IMAGERY: NonNullable<RegionConfig["satelliteBackground"]> = {
  id:"it-piemonte-imagery", tiles:"/ign/maps/it-piemonte-imagery/{z}/{x}/{y}", bounds:[7.5,44.2,8.6,45.1], maxzoom:18,
  attribution:'<a href="https://www.geoportale.piemonte.it/">Regione Piemonte · ortofoto 2010 · CC BY 4.0</a>',
@@ -164,7 +165,7 @@ const PIEMONTE_IMAGERY: NonNullable<RegionConfig["satelliteBackground"]> = {
 const ITALY_EXPLORATION = {
   areaLabel: "포도밭 참고면", areaHint: "줌 12+", areaLegend: {name:"산지 경계",title:"산지 경계",items:[],note:"DOC·DOCG 및 세부 구역의 법정 경계는 아직 연결하지 않았습니다. 포도밭 참고면은 공동 편집 자료이며 소유 경계가 아닙니다."},
   legendLayers: [], overlays: [], chips: ["origin"], appellationKind: "none", features: [],
-  planBackground: ITALY_PLAN, detailZoom: 12,
+  planBackground: {...OSM_PLAN, id:"italy-plan", tiles:"/ign/maps/italy-plan/{z}/{x}/{y}", bounds:[6.6,35.4,18.6,47.2]}, detailZoom: 12,
   contextMap: {id:"italy-context",url:"/data/italy-context.geojson",attribution:'<a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth · Public domain</a>',legend:{name:"행정 참고 경계",title:"행정 참고 경계",items:[["#8899a5","이탈리아 주 · 개요"]],note:"Natural Earth의 소축척 행정 참고 경계입니다. DOC·DOCG 경계나 밭 경계가 아닙니다."}},
   elevation:{note:"확대 시 수집 범위의 완전한 타일에 INGV TINITALY 1.1(2023) 10m 지형을 사용합니다. 개요·범위 밖·결측 타일은 Mapzen 지형입니다. 좌표 변환·재표본화한 탐색용 자료이며 정밀 측량이나 최신 화산 지형을 보장하지 않습니다.",tiles:"/tiles/italy-terrain/{z}/{x}/{y}",bounds:[6.6,35.4,18.6,47.2],encoding:"terrarium",maxzoom:14,tileSize:256,attribution:'<a href="https://tinitaly.pi.ingv.it/Download_Area1_1.html">Tarquini et al. (2023), INGV · TINITALY 1.1, 10 m · reprojected</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
   terrain: {view3d:true,dem:true,analysis:false,profile:false},
@@ -229,6 +230,30 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     satelliteBackground:{id:"it-toscana-imagery",tiles:"/ign/maps/it-toscana-imagery/{z}/{x}/{y}",bounds:[10.5,42.9,12.0,44.1],maxzoom:19,attribution:'<a href="https://www.regione.toscana.it/-/ortofoto">Regione Toscana · ortofoto 2021, 20 cm · CC BY 4.0</a>'}, id:"chianti-classico", name:"키안티 클라시코", box:[11.10,43.30,11.60,43.73],
     overviewLabels:[{id:"origin",name:"키안티 클라시코",center:[11.35,43.52]}],
     originClassification:ORIGINS["chianti-classico"],
+  },
+  "great-southern": {
+    id: "great-southern", name: "그레이트 서던", box: [116.55, -35.16, 118.94, -34.10],
+    originClassification: ORIGINS["great-southern"],
+    overviewLabels: [{id:"origin", name:"그레이트 서던", center:[117.74, -34.32]}],
+    boundary: {url:"/data/great-southern.geojson", color:"#e8bf69", attribution:WINE_AUSTRALIA},
+    geographicalBoundaries: {
+      id:"great-southern-subregions", url:"/data/great-southern-subregions.geojson", attribution:WINE_AUSTRALIA,
+      minzoom:6, labelMinzoom:6, compactLabels:true, fillOpacity:0.18,
+      legend:{name:"GI 하위 산지", title:"GI 하위 산지", items:[
+        ["#e8ad66","Albany"], ["#68c9bd","Denmark"], ["#c2d580","Frankland River"],
+        ["#ec94ac","Mount Barker"], ["#b9a5ee","Porongurup"],
+      ]},
+    },
+    areaLabel:"산지·지리 구역", areaHint:"", legendLayers:["great-southern-boundary-outline"],
+    areaLegend:{name:"GI", title:"GI", items:[["#e8bf69","Great Southern"]], note:"색상은 품질 등급을 뜻하지 않습니다."},
+    planBackground:{...OSM_PLAN, id:"au-plan", tiles:"/ign/maps/au-plan/{z}/{x}/{y}", bounds:WA_BOUNDS},
+    satelliteBackground:{id:"au-imagery", tiles:"/ign/maps/world/{z}/{x}/{y}", bounds:WA_BOUNDS, maxzoom:19,
+      attribution:"Source: Esri, Microsoft, Vantor, Earthstar Geographics, and the GIS User Community"},
+    elevation:{tiles:"/tiles/great-southern-terrain/{z}/{x}/{y}.png", bounds:[116,-35.7,119.5,-33.6],
+      encoding:"terrarium", maxzoom:13, tileSize:256,
+      attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
+    terrain:{view3d:true, dem:true, analysis:false, profile:false},
+    overlays:["domaines"], chips:["origin"], appellationKind:"none", features:[],
   },
   etna: {
     boundary:{url:"/data/etna-doc-reference.geojson",color:"#e8bf69",approx:true,maxzoom:11,attribution:'<a href="https://wineinsicilycom.cdn-immedia.net/wp-content/uploads/2022/02/EXE_MAPPA_DOC_ETNA_IT.pdf">Consorzio Etna DOC · georeferenced overview reference</a>'},
@@ -404,7 +429,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   },
 };
 
-export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna];
+export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna, REGIONS["great-southern"]];
 
 export const AVA_REGIONS = REGION_LIST.filter(r => r.appellationKind === "ava");
 

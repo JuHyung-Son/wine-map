@@ -32,7 +32,7 @@ const mappedOrigin = (id: string) => origins.units.filter(u => u.origin_id === i
 export function mappedAreas(region: string): number | null {
   const french = frenchRegions.find(r => r.id === region);
   if (french) return french.entries.filter(e => e.inao_ids.length > 0).length;
-  if (["barolo", "barbaresco", "chianti-classico", "etna"].includes(region)) return mappedOrigin(region);
+  if (["barolo", "barbaresco", "chianti-classico", "etna", "great-southern"].includes(region)) return mappedOrigin(region);
   if (region === "priorat") return PRIORAT_VILLAGES.length;
   const appellations = origins.origins.filter(o => o.region_id === region && o.boundary);
   if (appellations.length) return appellations.reduce((total, o) => total + 1 + mappedOrigin(o.id), 0);

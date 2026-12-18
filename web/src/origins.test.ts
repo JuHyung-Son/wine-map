@@ -17,7 +17,7 @@ describe('source-backed origin registry',()=>{
    if(origin.country==="IT" && origin.designation!=="IGT")expect(REGION_LIST.find(r=>r.id===origin.region_id)?.originClassification).toBe(origin);
    if(["barolo","barbaresco","chianti-classico"].includes(origin.id))expect(origin.boundary).toMatchObject({meaning:"appellation",license:"CC-BY-4.0",approx:false});
    else if(origin.id==="etna")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:true,license:"not-specified"});
-   else if(origin.designation==="DO")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:false});
+   else if(origin.designation==="DO" || origin.designation==="GI")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:false});
    else expect(origin.boundary).toBeNull();
    expect(['not_collected','partial','complete']).toContain(origin.units_status);
    expect(origin.sources.length).toBeGreaterThan(0);

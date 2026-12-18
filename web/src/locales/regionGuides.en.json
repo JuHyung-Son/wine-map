@@ -2163,6 +2163,26 @@
       ],
       "limitations": "The zone comes from Regione Toscana data. Five UGA outlines are GIS boundaries, and six are estimated from the consortium’s schematic map, so treat those as approximate. Outlines are not vineyard registrations or ownership boundaries."
     },
+    "great-southern": {
+      "title": "Great Southern wine map: five subregions of Western Australia",
+      "description": "Find Albany, Denmark, Frankland River, Mount Barker and Porongurup on a map of Great Southern and locate the Singlefile Wines Cellar Door in Denmark.",
+      "intro": "Great Southern is a wine region in the South West Australia zone of Western Australia. Start at the southern coast and follow the landscape inland to see where the five smaller geographical indications (GIs) fit inside the region.",
+      "sections": [
+        {
+          "title": "From Denmark to Albany",
+          "text": "Find Denmark on the coast, then trace the shore east to Albany. The names on the map refer to winegrowing areas. Zoom out from the towns to see how far each boundary reaches inland."
+        },
+        {
+          "title": "Three inland subregions",
+          "text": "Frankland River lies in the northwest. Move east to Mount Barker and then Porongurup. Switch from the street map to satellite imagery to compare the shapes of the three areas with the terrain. The lines indicate geographical origin, not a ranking of the wines."
+        },
+        {
+          "title": "A stop in Denmark",
+          "text": "Look for the Singlefile Wines Cellar Door at 90 Walter Road, Denmark WA 6333. This pin marks a place to visit. It does not tell you which vineyard supplied the grapes for a particular bottle."
+        }
+      ],
+      "limitations": "WineGIS simplifies the Wine Australia outlines for display. They do not show vineyard ownership. For the registered boundary description, consult Wine Australia."
+    },
     "etna": {
       "title": "Etna wine map: the DOC and its contrade",
       "description": "Explore the Etna DOC on a wine map: an approximate DOC outline, mapped contrade, Rosso Riserva and Bianco Superiore, and the limits of the reference data.",

@@ -52,7 +52,7 @@ describe("Italian origin classifications", () => {
 });
 
 describe("Italian map exploration", () => {
-  const regions = REGION_LIST.filter(r => r.originClassification);
+  const regions = REGION_LIST.filter(r => r.originClassification?.country === "IT");
   it("registers all four destinations without inventing appellation polygons or grades", () => {
     expect(regions.map(r => r.id)).toEqual(["barolo", "barbaresco", "chianti-classico", "etna"]);
     for (const r of regions) {
@@ -83,7 +83,7 @@ describe("Italian map exploration", () => {
     }
   });
   it("shares one attributed plan source independent of navigation selection", () => {
-    const plan = regionalBackgrounds(REGION_LIST,"plan");
+    const plan = regionalBackgrounds(regions,"plan");
     expect(Object.keys(plan.sources)).toEqual(["italy-plan"]);
     expect(plan.layers).toEqual([{id:"italy-plan", type:"raster", source:"italy-plan"}]);
     expect(plan.sources["italy-plan"]).toMatchObject({

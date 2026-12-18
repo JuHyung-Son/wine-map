@@ -584,6 +584,56 @@
           }
         ]
       }
+    },
+    {
+      "id": "great-southern",
+      "name": "Great Southern",
+      "boundary": {
+        "url": "/data/great-southern.geojson",
+        "meaning": "appellation",
+        "source": {
+          "name": "Wine Australia · Great Southern",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/great-southern-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-18"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          116.571669,
+          -35.134846,
+          118.914854,
+          -34.132127
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · Great Southern",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/great-southern-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-18"
+        },
+        {
+          "name": "Wine Australia · Blending rules",
+          "url": "https://www.wineaustralia.com/news/articles/the-blending-rules",
+          "type": "official",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "country": "AU",
+      "region_id": "great-southern",
+      "designation": "GI",
+      "geography": {
+        "term": "Subregion",
+        "description": "그레이트 서던에는 5개의 하위 산지가 있습니다."
+      },
+      "wine": {
+        "terms": [
+          "GI"
+        ],
+        "description": "단일 GI를 표시하려면 와인의 85% 이상이 해당 산지에서 나와야 합니다."
+      },
+      "units_status": "complete"
     }
   ],
   "units": [
@@ -14530,6 +14580,166 @@
           "accessed": "2026-12-16"
         }
       ]
+    },
+    {
+      "id": "great-southern-albany",
+      "name": "Albany",
+      "boundary": {
+        "url": "/data/great-southern-subregions.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Wine Australia · Albany",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/albany-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-18"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          117.493471,
+          -35.134781,
+          118.097217,
+          -34.79497
+        ]
+      },
+      "sources": [
+        {
+          "name": "Singlefile Wines · Albany",
+          "url": "https://singlefilewines.com/pages/albany",
+          "type": "secondary",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "origin_id": "great-southern",
+      "kind": "Subregion"
+    },
+    {
+      "id": "great-southern-denmark",
+      "name": "Denmark",
+      "boundary": {
+        "url": "/data/great-southern-subregions.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Wine Australia · Denmark",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/denmark-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-18"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          116.734958,
+          -35.089949,
+          117.495218,
+          -34.830281
+        ]
+      },
+      "sources": [
+        {
+          "name": "Singlefile Wines · Denmark",
+          "url": "https://singlefilewines.com/pages/denmark",
+          "type": "secondary",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "origin_id": "great-southern",
+      "kind": "Subregion"
+    },
+    {
+      "id": "great-southern-frankland-river",
+      "name": "Frankland River",
+      "boundary": {
+        "url": "/data/great-southern-subregions.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Wine Australia · Frankland River",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/frankland-river-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-18"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          116.783768,
+          -34.574437,
+          117.219576,
+          -34.168445
+        ]
+      },
+      "sources": [
+        {
+          "name": "Singlefile Wines · Frankland River",
+          "url": "https://singlefilewines.com/pages/frankland-river",
+          "type": "secondary",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "origin_id": "great-southern",
+      "kind": "Subregion"
+    },
+    {
+      "id": "great-southern-mount-barker",
+      "name": "Mount Barker",
+      "boundary": {
+        "url": "/data/great-southern-subregions.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Wine Australia · Mount Barker",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/mount-barker-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-18"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          117.328228,
+          -34.79885,
+          117.766755,
+          -34.475529
+        ]
+      },
+      "sources": [
+        {
+          "name": "Singlefile Wines · Mount Barker",
+          "url": "https://singlefilewines.com/pages/mount-barker",
+          "type": "secondary",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "origin_id": "great-southern",
+      "kind": "Subregion"
+    },
+    {
+      "id": "great-southern-porongurup",
+      "name": "Porongurup",
+      "boundary": {
+        "url": "/data/great-southern-subregions.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Wine Australia · Porongurup",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/porongurup-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-18"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          117.771598,
+          -34.742936,
+          118.087561,
+          -34.579406
+        ]
+      },
+      "sources": [
+        {
+          "name": "Singlefile Wines · Porongurup",
+          "url": "https://singlefilewines.com/pages/porongurup",
+          "type": "secondary",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "origin_id": "great-southern",
+      "kind": "Subregion"
     }
   ]
 }

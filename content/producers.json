@@ -372449,5 +372449,26 @@
     "coord_src": "expert-map",
     "coord_evidence": "https://b2w.wine",
     "wines": []
+  },
+  {
+    "id": "singlefile-wines",
+    "region": "great-southern",
+    "kind": "winery",
+    "name": "Singlefile Wines Cellar Door",
+    "village": "Denmark",
+    "site": "https://www.singlefilewines.com/pages/cellar-door",
+    "sources": [
+      "https://www.singlefilewines.com/pages/cellar-door"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-18",
+    "address": "90 Walter Road, Denmark WA 6333",
+    "lonlat": [
+      117.302386,
+      -34.937485
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/?mlat=-34.937485&mlon=117.302386#map=19/-34.937485/117.302386 · © OpenStreetMap contributors (ODbL) · Singlefile Wines Cellar Door, Denmark",
+    "wines": []
   }
 ]
