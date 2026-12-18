@@ -5,6 +5,15 @@
 #   AWS_PROFILE=sonju0427 deploy/upload-data.sh [version]
 set -euo pipefail
 cd "$(dirname "$0")/.."
+[ "$(git branch --show-current)" = master ] || { echo "deploy only from master" >&2; exit 1; }
+
+sha=$(git rev-parse --short=12 HEAD 2>/dev/null || true)
+dirty=$(git status --porcelain)
+if [ -z "$sha" ] || [ -n "$dirty" ]; then
+  echo "commit changes before deploying" >&2
+  exit 1
+fi
+
 . deploy/lib.sh
 
 ver="${1:-$(date -u +%Y%m%d-%H%M)}"

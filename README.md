@@ -182,7 +182,7 @@ IGN 타일 중계·캐시 (`internal/ign`, `/ign/...`): 브라우저는 IGN에 �
 
 ## 배포 (AWS 서울, `deploy/`)
 
-개발 환경 없이 운영 하나만 둔다. 확인은 로컬(서버 + 브라우저 스크립트)에서 하고, 테스트는 pull request와 `master` push에서 CI가 자동으로 실행한다. 운영 배포는 머지된 최신 `master`에서 소유자가 승인한 뒤 수동으로만 한다.
+개발 환경 없이 운영 하나만 둔다. 확인은 로컬(서버 + 브라우저 스크립트)에서 하고, 테스트는 pull request와 `master` push에서 CI가 자동으로 실행한다. PR의 CI가 통과하면 바로 squash merge하고 최신 `master`의 CI 성공 후 별도 승인 없이 코드 배포 워크플로를 실행한다.
 
 배포 시 새 프로세스는 먼저 포트를 열고 데이터를 읽는다. 소형 서버의 예상 시작 시간은 약 20초다. 이때 들어온 요청은 CloudFront에서 504를 받는 대신 서버의 `Gate`에서 최대 25초 기다린다. 그 안에 준비되지 않으면 서버는 503과 `Retry-After: 2`를 반환한다.
 
@@ -193,9 +193,9 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 ```
 
 - 인프라: `deploy/terraform` (AWS 프로필 `sonju0427`, state는 로컬). `github_repo`를 정하면 GitHub OIDC 배포 역할이 생긴다. 예시 값은 `JuHyung-Son/wine-map`(`deploy/terraform/terraform.tfvars.example`)이고, 신뢰 `sub`는 immutable subject 형식인 `repo:JuHyung-Son@20140126/wine-map@1476513331:ref:refs/heads/master`다(`github.tf`의 `local.github_sub_prefix`). 이 조건을 반영하는 apply는 소유자가 `plan -out`으로 IAM 변경을 확인한 뒤에 한다. 도메인 `winegis.com`(Route 53 등록, 호스팅 영역은 등록 시 생성된 것을 읽기만 함): ACM 인증서(us-east-1, DNS 검증), apex·www의 A/AAAA 별칭, www는 CloudFront Function으로 apex에 301.
-- 코드 배포: `deploy/release.sh`는 별도 배포 승인을 받은 깨끗한 `master`에서만 실행한다. 현재 커밋의 서버·웹·content를 빌드해 S3에 올리고 SSM으로 전환하며, 헬스 체크 실패 시 직전 릴리스로 복구한다. 미커밋 우회 배포는 지원하지 않는다. GitHub Actions에서는 `.github/workflows/deploy.yml`을 `workflow_dispatch`로만 실행한다. 대상이 `refs/heads/master`이고 그 커밋의 CI가 성공한 경우에만 `release.sh`로 진행한다. CI 성공이나 master 머지는 배포 승인이 아니며, 배포할 때마다 소유자의 승인이 필요하다.
-- 방문 통계: Google Analytics 4. `web/.env.production`에 `VITE_GA_ID=G-...`(측정 ID, 공개값)를 넣고 빌드하면 켜진다. 운영 호스트(`winegis.com`)의 프로덕션 빌드에서만 동작하고, 로컬·브라우저 스크립트에서는 아무것도 보내지 않는다(`web/src/analytics.ts`). 이벤트: `search`, `select_climat`, `select_feature`, `region_change`, `layer_toggle`, `analysis_layer`, `terrain_3d`, `profile_draw`, `story_open`, `guide_close`, `contact_sent`, `exception`(화면 오류, 페이지당 최대 10건).
-- 데이터 배포: 파이프라인을 돌린 뒤 `AWS_PROFILE=sonju0427 deploy/upload-data.sh [버전]`. 현재와 직전 데이터만 서버에 남긴다. 첫 배포는 데이터 -> 코드 순서다(데이터가 없으면 서버가 뜨지 않는다).
+- 코드 배포: `deploy/release.sh`는 깨끗한 `master`에서만 실행한다. 현재 커밋의 서버·웹·content를 빌드해 S3에 올리고 SSM으로 전환하며, 헬스 체크 실패 시 직전 릴리스로 복구한다. 미커밋 우회 배포는 지원하지 않는다. GitHub Actions에서는 `.github/workflows/deploy.yml`을 `workflow_dispatch`로만 실행한다. 대상이 `refs/heads/master`이고 그 커밋의 CI가 성공한 경우에만 `release.sh`로 진행한다. 배포 후 운영 `/api/version`에서 커밋을 대조한다.
+- 방문 통계: Google Analytics 4. `web/.env.production`에 `VITE_GA_ID=G-...`(측정 ID, 공개값)를 넣고 빌드하면 켜진다. 운영 호스트(`winegis.com`)의 프로덕션 빌드에서만 동작하고, 로컬에서는 꺼지지만 브라우저 스크립트로 운영에 접속하면 이벤트를 보낸다(`web/src/analytics.ts`). 이벤트: `search`, `select_climat`, `select_feature`, `region_change`, `layer_toggle`, `analysis_layer`, `terrain_3d`, `profile_draw`, `story_open`, `guide_close`, `contact_sent`, `exception`(화면 오류, 페이지당 최대 10건).
+- 데이터 배포: 파이프라인을 돌린 뒤 사용자 명시 승인을 받고 깨끗한 `master`에서 `AWS_PROFILE=sonju0427 deploy/upload-data.sh [버전]`. 현재와 직전 데이터만 서버에 남긴다. 첫 배포는 데이터 -> 코드 순서다(데이터가 없으면 서버가 뜨지 않는다).
 - 두 스크립트 모두 `WINEMAP_BUCKET`, `WINEMAP_INSTANCE`, `WINEMAP_DISTRIBUTION`(terraform output)이 필요하고, 배포가 끝나면 CloudFront 캐시 전체(`/*`)를 무효화한다.
 - OS 보안 업데이트는 dnf-automatic, 서버 장애는 EC2 자동 복구.
 - 문의: `/contact` 폼 -> `POST /api/contact`(JSON, 내용 2,000자, 같은 IP 시간당 5건·하루 전체 200건, 숨은 필드로 봇 차단, IP는 저장하지 않음) -> 서버 `/srv/winemap/contact`에 파일로 쓰고 1분마다 S3 `contact/`로 옮김(1년 뒤 자동 삭제). S3 사본이 기록 원본이다. 읽기: `AWS_PROFILE=sonju0427 WINEMAP_BUCKET=... deploy/contacts.sh`(새 문의만 출력, `.data/contact-inbox`에 보관). 로컬 서버는 `-contact-dir`(기본 `.data/contact`).
@@ -408,7 +408,7 @@ CHROME=… node web/scripts/us-vineyards.mjs http://127.0.0.1:18093
 - 범례는 선택한 산지가 아닌 실제 렌더링된 경계·포도밭·토양·생산자 레이어를 따른다. `web/scripts/visible-legends.mjs`로 산지 선택을 유지한 지도 이동 및 토글을 검사한다. 배경 공급자 자동 전환은 별도 미완료다.
 - 소노마 DEM 재현: `uv run scripts/build_ava_terrain.py --regions sonoma --output .tmp/sonoma-terrain-v2`. 원본은 USGS 3DEP 1/3 arc-second, 100m 표본 통계, 표시 줌 5–13. 19 AVA 전체에서 유효 표본 비율 99.9% 이상을 요구하며 통계에 보간 NoData를 넣지 않는다. 표시 범위 바깥 NoData는 가장자리 보간, 완전히 비어 있는 타일은 상위 타일의 표시용 보간을 이어 받는다. 해당 구간은 실측 고도가 아니다.
 - 기존 나파/윌래밋 데이터를 보존하고 소노마 타일 폴더·고도 메타데이터만 로컬 병합했다. 지역별 재생성은 새 출력 폴더에서 검증한 후 병합한다. 소노마 버전 마커는 `.data/build/ava-terrain/sonoma/version.txt`에 보관한다. 카르네로스 통계와 줌13 중첩 타일 4개가 나파와 동일함을 확인했다.
-- 정적 검사: `scripts/staticcheck.sh ./...` (v0.8.2 / 2026.2.2 고정). 실행 파일은 `.tmp/tools`에 설치하며 기존 전역 설치를 바꾸지 않는다. 도구 빌드에 필요한 Go 툴체인은 자동 다운로드될 수 있으며 저장소의 go.mod는 변경하지 않는다.
+- 정적 검사: `scripts/staticcheck.sh ./...` (Go 1.25 호환 v0.7.0 고정). 실행 파일은 `.tmp/tools`에 설치하며 기존 전역 설치를 바꾸지 않는다. CI와 같은 조건으로 확인하려면 `GOTOOLCHAIN=local ./scripts/check.sh`를 실행한다.
 - 브라우저: `us-content-wave3.mjs`, `sonoma.mjs`, `visible-legends.mjs`. 운영 배포는 하지 않았다.
 
 ## 배포 버전 확인

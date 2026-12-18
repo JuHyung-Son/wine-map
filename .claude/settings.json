@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(deploy/release.sh*)",
+      "Bash(deploy/upload-data.sh*)",
+      "Bash(terraform *apply*)",
+      "Bash(*instagram_publish.py*publish*)",
+      "Bash(git push *--force*)",
+      "Bash(git push *-f *)",
+      "Bash(git * --hard*)",
+      "Bash(git clean *)",
+      "Bash(git restore *)",
+      "Bash(gh pr merge *)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/settings*.json)",
+      "Edit(/scripts/check.sh)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(~/.winegis/**)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/on-stop.sh"]
+          }
+        ]
+      }
+    ]
+  }
+}

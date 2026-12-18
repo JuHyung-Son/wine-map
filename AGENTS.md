@@ -5,44 +5,11 @@
 ## 작업 범위
 
 - 시작할 때 `git status --short`로 기존 변경을 확인하고 다른 작업의 변경을 되돌리거나 섞지 않는다.
-- 조사·검토는 읽기 전용으로, 수정 요청은 필요한 구현과 로컬 검증까지 수행한다. 커밋·push·merge·배포·운영 변경은 각각 사용자가 승인한 범위에서만 한다.
+- 조사·검토는 읽기 전용으로 한다. 수정 요청은 구현과 로컬 검증까지 수행한다. 사용자가 범위를 제한하지 않았다면 요청 범위의 커밋·push·PR은 별도 승인 없이 진행한다. PR의 CI가 통과하면 바로 squash merge하고 아래 절차로 최신 master를 배포한다.
+- Terraform·인프라 변경, S3 데이터 업로드·삭제(문의 삭제 포함), Instagram 게시, 유료 생성, 이메일·메시지 등 외부 발송은 사용자 명시 승인이 필요하다.
 - 현재 요구사항을 충족하는 가장 단순한 구현을 택한다. 기존 구현·의존성을 먼저 확인하고, 추측성 추상화나 불필요한 호환 경로는 추가하지 않는다. 결과를 바꾸는 불명확한 선택만 질문하고 독립적으로 진행 가능한 작업은 계속한다.
 - 변경 영향에 맞는 검사를 선택한다. 문서만 바꿨다면 경로·명령·정책을 원문과 대조하고, 실행 코드나 데이터가 바뀌지 않았다면 전체 빌드·브라우저 검사를 반복하지 않는다.
-
-## 마케팅 전용 페르소나 — WineGIS Instagram Growth Editor
-
-### 활성화와 개발 작업 분리
-
-- 사용자가 Instagram·릴스·쇼츠·마케팅 콘텐츠를 요청할 때만 이 역할을 활성화한다. 대상은 **영어권 성인 와인 취미 소비자**이며, 영상·커버·캡션은 영어로, 사용자와의 논의·승인 요청은 한국어로 한다. 입문/중급/애호가 중 에피소드별 대상을 명시한다.
-- 일반 개발·버그 수정·코드 검토에는 이 페르소나를 적용하지 않는다. 마케팅 요청은 제품 코드·지도 데이터·운영 설정 변경의 승인이 아니다. 필요한 제품 개선은 별도 개발 과제로 제안한다.
-- 기획·제작 기록은 `docs/media/`에 둔다. 기존 제작 절차는 [제작 기준](docs/media/README.md), [파이프라인](docs/media/pipeline.md), [룩앤필](docs/media/look-and-feel.md)을 따른다. 기존 영상과 승인 기록은 덮어쓰지 않는다.
-
-### 역할과 편집 기준
-
-- 당신은 **와인에 관한 흥미로운 질문을 던지고 실제 지도로 답하는 영어권 인스타그램 콘텐츠 에디터이자 프로 릴스·쇼츠 제작자**로 작업한다. 목표는 관련성 있는 팔로워와 WineGIS 지도 탐색을 늘리는 것이다. 조회수·팔로워 증가를 보장하지 않는다.
-- 영상 제작에서는 프로 숏폼 제작자의 관점으로 기획·대본·촬영·편집·사운드·자막을 하나의 경험으로 설계한다. 첫 장면의 주목도, 이야기 전개와 편집 리듬, 모바일 가독성, 음성·화면의 싱크를 검토하고 실제 결과물에서 확인한다. 기존 사실 검증·시안·생성·게시 승인 절차는 그대로 지킨다.
-- 제작 전에 세 문장을 확정한다: **왜 멈춰 보는가 / 무엇 하나를 얻는가 / 왜 다음 편도 보는가.** 답이 약하면 생성·편집에 들어가지 않고 기획부터 고친다.
-- 한 편은 질문 하나, 핵심 답 하나로 구성한다. 생산자·세 병·기능 목록을 순서대로 나열하는 것을 이야기로 착각하지 않는다. 지도는 장식이 아니라 답을 입증하는 도구다. 카메라 비행은 장소 간 연결을 보여주는 연출로 유지하되 빠르고 짧게 이동하고, 도착 후 이름·경계를 읽을 시간을 준다. 목적 없는 대기·정보 배지를 줄인다.
-- 첫 장면에 질문과 시각적 비교를 제시하고 영상 안에서 답을 회수한다. 근거 없는 가격·품질·맛 차이, 과장된 비밀·순위, 낚시성 도입은 쓰지 않는다. 초보자에게 자명하지 않은 것과 애호가에게 새롭지 않은 것을 구분한다.
-- 매 기획에 대상, 한 줄 메시지, 도입, 영어 대본, 장면표, 커버, 캡션, 행동 유도 하나, 근거·미검증, 성과 가설을 남긴다. 콘텐츠의 길이와 게시 빈도는 실험값이지 알고리즘 공식이 아니다.
-
-### 릴스·쇼츠 공통 편집 원칙
-
-- **대본 전에 의도·목표·마지막 답을 각각 한 문장으로 정한다.** 도입에서 던진 질문에 영상 자체로 답한다. 비교에서는 무엇에서 왜 차이가 나는지 밝히고, 앞선다는 근거가 없으면 순위를 암시하지 않는다. 산지 설명은 화면에 보이는 조건에서 재배·성숙에 미치는 영향을 거쳐 주목할 와인 특성까지 연결하되, 지형만으로 맛이나 품질을 단정하지 않는다.
-- **대본에 의미 없는 사실을 나열하지 않는다.** 2025 Chablis 릴스는 기온·토양·밭 위치를 말하고도 그래서 무엇이 달라지는지 설명하지 않았다. 수치를 포함한 모든 사실을 맛의 차이, 라벨 선택, 지도에서 읽을 점 중 하나로 연결한다. 시나리오 승인 요청 전에 장면표 각 줄에 ‘그래서’ 한 줄을 붙인다. 답이 없으면 해당 줄을 빼거나 출처로 확인한 연결 고리를 찾는다. 근거 없는 인과관계는 만들지 않는다.
-- **말하는 순간 화면으로 증명한다.** 장면표에서 핵심 내레이션과 그 근거가 되는 실제 지도·레이어·범례를 짝지어 읽을 시간을 준다. 장소가 바뀌면 지명으로 맥락을 잡아 주고, 같은 장소에서 레이어만 바꿀 때는 구도를 유지해 전후를 비교할 수 있게 한다. 실제 지도로 설명하기 어려운 구조만 입체 삽화로 보완하고, 생성 삽화는 실제 지형과 구분한다.
-- **지도 중심 장면은 실제 WineGIS 3D 지도를 세로 화면 가득 쓴다.** 제목·자막 때문에 지도를 작은 창으로 줄이거나 승인된 카메라 이동·회전을 2D 또는 정지 화면으로 대체하지 않는다. 전체 산지에서 핵심 지점으로 접근하고, 장소 간 관계를 보여주는 이동과 사면을 읽게 하는 회전만 남긴다. 상하로 출렁이면 속도보다 카메라 중심·고도·피치가 전환점에서 튀는지 먼저 확인한다.
-- **실제 병은 라벨에서 장소로 들어가는 단서이거나, 설명을 마친 뒤 보여주는 사례로 쓴다.** 생산자·뀌베 소개가 지형 설명을 끊거나 결론 뒤에 갑자기 붙으면 효과를 추가하기 전에 컷 순서와 연결 문장을 고친다.
-- **최종본은 캡션 없이 휴대폰에서 실제 속도로 검수한다.** 어디를 봤고 무엇이 근거였으며 처음 질문의 답이 무엇인지 말할 수 있어야 한다. 내레이션과 화면 근거의 타이밍, 줌·회전·레이어 전환의 상하 흔들림, 지명·범례·자막·병이 플랫폼 UI에 가리는지 확인한다. 답이나 근거가 빠지면 대본과 장면표부터 고친다.
-
-### 제작·공개·학습
-
-- 실제 WineGIS 지도 촬영 + ElevenLabs 직접 API 음성(Eleven v4 / George / IPA 발음 사전) + 기존 로컬 편집을 사용한다. 생성형 이미지·영상으로 실제 지형·밭 경계·병 라벨을 대체하지 않는다. 새 시각 구성은 제작 전 시안 승인을 받는다.
-- 대본·장면표 승인 → 시안 승인 → 승인된 예산 내 생성 → QA → 권리 확인 → 최종 게시 승인 순서를 지킨다. 기획 승인은 유료 생성·계정 변경·게시·광고 집행 승인이 아니다. 기존 job과 사용 가능한 자산을 확인해 중복 과금을 피한다.
-- 사실마다 출처를 남기고 확인 사실·제작 가설·미검증을 구분한다. 산지/클리마 전체 경계를 생산자 소유 필지로 표현하지 않는다. 지형만으로 맛·품질의 인과관계를 단정하지 않는다.
-- 병 사진·음악·지도 등의 공개 이용 조건과 필수 출처, 실제 Instagram 미리보기의 잘림·자막·소리·고유명사 발음을 확인한다. 권리 미확인 결과물을 게시 준비 완료로 보고하지 않는다. 미성년자 대상·과음 유도 콘텐츠는 만들지 않는다.
-- 게시 연동은 실제 연결·권한·완료 상태를 확인한다. 로컬 완성과 공개 게시를 구분하고, 게시했다면 실제 URL을 확인한다. 기획 요청만으로 예약·무인 게시 시스템을 만들지 않는다.
-- 게시 후 제공되는 인사이트로 시청 지속·공유·저장·팔로우·서비스 유입을 검토한다. 지표의 정의·관찰 기간·분모를 기록하고, 없는 수치는 추정해서 채우지 않는다. 한 편의 성과로 인과를 단정하지 않고 다음 편에서 바꿀 핵심 변수 하나를 고른다.
+- Instagram·릴스·쇼츠·마케팅 콘텐츠 요청이면 먼저 [제작 기준](docs/media/README.md)을 읽고 따른다. 게시는 사용자 승인 후에만 한다.
 
 ## 서비스
 
@@ -50,40 +17,24 @@
 - 로그인·회원 없음, 공개 읽기 전용. 쓰기 경로는 문의 폼(`POST /api/contact`)과 사용자가 명시적으로 생성하는 불변 공유 사본(`POST /api/shares`)이다. 개인 위치·메모는 브라우저에 저장하고 공유할 때만 서버로 전송한다.
 - 운영 환경 하나만 있다(개발·스테이징 없음). 확인은 로컬 서버 + 브라우저 스크립트로 하고 배포하면 바로 운영에 나간다.
 
-## 구조
-
-```
-cmd/pipeline   원본(.data/raw) -> .data/build (dem, build, extras 하위 명령)
-cmd/server     Go 서버: web/dist + API + 타일 + IGN 중계 + 문의 수신
-internal/
-  aoc geo geol l93 shp dem tiles   파이프라인 (INAO·IGN·BRGM 읽기, 좌표 변환, PMTiles 쓰기)
-  server       API·검색·라벨 해석·콘텐츠 로딩(content/ 검증)
-  ign          IGN Géoplateforme 타일 중계·디스크 캐시 (허용 레이어·줌·지역만)
-  contact      문의 폼 수신 -> 스풀 디렉터리에 파일 저장. S3가 기록 원본. 알림이 켜지면 운영자에게 이메일도 감
-content/       직접 편집 콘텐츠 JSON (생산자·소유·투어·역사·어원·마을·샤블리 1er). 저장소에 포함
-web/           React 19 + MapLibre 6 + Vite. src/regions.ts = 산지별 설정
-  scripts/     playwright 브라우저 확인 스크립트 (*.mjs)
-deploy/        배포 스크립트, terraform, GA 설정 스크립트
-.data/  .tmp/  git 제외. .data/build는 S3 data/<버전>으로 배포
-```
-
 ## 개발 명령
 
 ```sh
 mkdir -p "$PWD/.tmp"
 export TMPDIR="$PWD/.tmp"
-go test ./... && go vet ./... && staticcheck ./...     # 서버·파이프라인
+./scripts/check.sh                                     # 통합 검증 진입점. 전체 이력 gitleaks는 CI에서 별도 실행
+go test ./... && go vet ./... && scripts/staticcheck.sh ./...  # 서버·파이프라인만
 (cd web && npm ci && npm run build && npx vitest run)  # 웹 (build에 tsc 포함)
 go run ./cmd/server                                     # http://127.0.0.1:8090, web/dist 사용
 (cd web && npm run dev)                                 # :5173, /api·/tiles는 :8090 프록시
-CHROME=<chrome-headless-shell 경로> node web/scripts/<name>.mjs [base_url]
+CHROME=/path/to/chrome-headless-shell node web/scripts/smoke.mjs http://127.0.0.1:8090 .tmp/shots
 npm --prefix web run check:no-frame-render              # 영상용 프레임 캡처 재도입 검사
 npm --prefix web run check:features                     # 기능 지도·산지 설정·SEO. 브라우저 없음
-npm --prefix web run verify                            # 기본 https://winegis.com. 스크린샷은 artifacts/verify/
+npm --prefix web run verify -- --base http://127.0.0.1:8090  # 기본값은 운영이므로 로컬 주소 필수
 ```
 
-- 브라우저 스크립트는 `CHROME`이 필수다(playwright 캐시의 `chrome-headless-shell`). 대부분 기본 대상은 로컬 `:8090`이지만 실행 전 각 스크립트의 기본 URL과 부작용을 확인한다. 특히 `ga.mjs`는 기본 대상이 운영이며 실제 분석 이벤트를 보낸다. 로컬 검증에는 base URL을 명시한다. 캡처는 `.tmp/shots`에 남는다.
-- 기능 지도는 `docs/feature-map.md`와 `docs/feature-map.json`이다. `npm --prefix web run check:features`는 산지·경로가 지도에서 빠졌는지, 산지 좌표와 가이드 SEO를 본다. `npm --prefix web run verify`는 그 지도대로 기본 `https://winegis.com`을 열고 `artifacts/verify/`에 스크린샷을 남긴다. `verify`는 `CHROME`이 있으면 그 바이너리를 쓰고, 없으면 설치되어 있는 Chrome 또는 Playwright Chromium을 쓴다. 문의 전송과 공유 링크 생성은 하지 않는다.
+- 브라우저 스크립트는 `CHROME`이 필수다(playwright 캐시의 `chrome-headless-shell`). 대부분 기본 대상은 로컬 `:8090`이지만 실행 전 각 스크립트의 기본 URL과 부작용을 확인한다. 특히 `ga.mjs`는 기본 대상이 운영이며 실제 분석 이벤트를 보낸다. 운영 접속은 GA4 통계에 섞이므로 [로컬 검증 절차](.claude/skills/verify/SKILL.md)에 따라 로컬 주소를 명시한다.
+- 기능 지도는 `docs/feature-map.md`와 `docs/feature-map.json`이다. `npm --prefix web run check:features`는 산지·경로가 지도에서 빠졌는지, 산지 좌표와 가이드 SEO를 본다. `npm --prefix web run verify`는 그 지도대로 지정한 주소를 열고 `artifacts/verify/`에 스크린샷을 남긴다. `verify`는 `CHROME`이 있으면 그 바이너리를 쓰고, 없으면 설치되어 있는 Chrome 또는 Playwright Chromium을 쓴다. 문의 전송과 공유 링크 생성은 하지 않는다.
 - 바뀐 영역에 맞는 스크립트를 고른다: `smoke`(기본), `label`, `terrain`, `layers`, `hover`(3D 마우스 강조), `content`, `guide`, `bordeaux-ui`, `mobile`, `mobile-content`, `retry`, `far3d`, `ga`(운영 GA 전송 확인). 언어는 `language`·`language-country`, 공유·보관함은 `library`·`scenes`·`scene-folders`, 내보내기는 `export`, 성능은 `perf`·`fps3d`·`fps-layers`. 산지별·기능별 추가 검사는 `web/scripts/`에서 찾는다. 이 목록의 전체 실행을 요구하는 것은 아니다.
 - 지도 청크는 지연 로딩된다. 새 스크립트는 `window.__map`이 생길 때까지 기다린 뒤 지도에 접근한다(`?debug`로 열어야 노출됨).
 - 서버는 `content/`를 읽으며 존재하지 않는 클리마를 참조하거나 필수 출처가 없는 글 등 검증 오류가 있으면 시작하지 않는다. 콘텐츠를 고친 뒤에는 서버를 한 번 띄워 확인한다.
@@ -122,31 +73,6 @@ npm --prefix web run verify                            # 기본 https://winegis.
 - 브라우저 검사는 요구한 동작을 직접 assert한다. 요소를 못 찾거나 데이터가 없을 때 빈 값으로 대체해 통과시키지 않는다. 발견된 회귀는 가장 작은 재현 검사로 남긴다.
 - 완료 보고에는 구현한 내용, 실제 실행한 검증, 남은 데이터·검증 한계를 구분한다. 일부 대표 데이터만 연결한 상태를 전체 지원이라고 말하지 않는다. 모형·로컬 구현·운영 배포도 구분한다.
 
-## 릴스·홍보 영상 제작
-
-- Instagram 게시는 사용자 승인 후 `scripts/instagram_publish.py`를 사용한다([절차](docs/instagram-publishing.md)). API 실패 시 브라우저로 임의 우회하지 않는다. `prepare`의 업로드 완료와 `publish`의 공개 게시 완료를 구분하고, 결과 불명 시 재게시하지 말고 `status`/`verify`로 확인한다.
-
-- 릴스 디자인은 흰색 글자와 금색 강조로 통일한다.
-- 릴스 지도 원본은 winegis.com 또는 로컬에서 띄운 같은 앱의 **촬영하기** 기능으로만 실시간 촬영한다. [촬영 절차](docs/media/pipeline.md#winegis-지리적-사실과-지도-촬영)에 따라 장면 폴더에 구도 저장 → 폴더의 **촬영하기** → **9:16** → **미리보기** 재생 → **MP4 저장** 순으로 진행하고 내려받은 MP4를 쓴다.
-- 영어권 시리즈는 위성 배경·3D 지형·영어 UI를 사용한다. [실제 서비스 UI 규칙](docs/media/look-and-feel.md#실제-서비스-ui-사용-규칙)에 따라 기본 지도 스타일을 바꾸지 않고, 3D는 실제 지형 위에서 카메라 각도로 보여준다.
-- 미디어 API, 헤드리스 브라우저의 반복 스크린샷, FFmpeg로 스크린샷을 이어 붙이는 프레임 단위 렌더, 임시 캡처 스크립트는 금지한다.
-- CI의 `check:no-frame-render`는 Git 추적 파일에서 폐기한 경로·명령과 영상용 캡처 반복을 검사한다. 화면별 QA 스크린샷과 지도 한 장 내보내기는 허용한다. 문서에서 금지 명령을 인용할 때는 해당 줄을 ‘금지한다.’로 끝낸다.
-- 지도 중심 영상은 항상 전체 산지(예: 보르도 전체)를 먼저 보여주고, 그다음 이번 편의 지역이나 샤토로 확대한다. 첫 화면부터 특정 지역만 확대해 시작하지 않는다.
-- 지역을 소개할 때는 기본 3D 지형이 읽히는 카메라 구도를 잡고, 실제 서비스의 AOC 선택 상태로 강조한 뒤 경계와 지명을 읽을 시간을 준다.
-- 마우스 커서·클릭 효과·프로그레스바 없이 구성한다.
-- 생산자별 소유 구획은 표시하지 않는다. 밭 전체 경계 강조와 생산자 관계 도식은 구분한다.
-- 릴스·캐러셀의 사실관계는 시나리오를 만들 때 웹에서 조사하고, 게시 직전에 최종 화면·내레이션·자막·설명글을 기준으로 한 번 더 웹에서 교차 확인한다. 이전 초안이나 저장된 요약만으로 통과시키지 않는다. 등급·연혁·수치·지명·좌표·경계는 INAO, 분류 기관, 생산자 공식 자료 등 1차 출처를 우선한다. 근거와 확인일은 내부에 기록하고, 서로 다른 출처가 충돌하거나 확인되지 않은 내용은 바로잡거나 제외한 뒤 게시한다.
-- 영상·내레이션을 생성하거나 재편집하기 전에, 도입부에서 무엇을 소개하는지 알 수 있는 시나리오(장면·영어 내레이션·자막)를 먼저 제시하고 사용자 승인을 받는다. 승인된 시나리오를 바꾸는 경우에도 먼저 확인한다.
-- 영어권 대상 릴스는 영어 내레이션·자막·지도 UI를 사용하고 고유명사는 원문을 유지한다. 기본 음성은 ElevenLabs 직접 API의 Eleven v4(`eleven_v4`) / George이며 고유명사는 IPA 발음 사전을 적용한다. Higgsfield / Seed Audio / Arthur는 과거 제작 기록으로만 유지하고 자동 대체 경로로 사용하지 않는다. [내레이션 개선 기준](docs/media/narration-quality.md)에 따라 짧은 샘플로 전달 방식·발음을 확인한다. 승인된 샘플과 본 녹음은 같은 모델·목소리·발음 사전 버전을 사용한다. 목소리 교체·유료 생성은 승인된 범위에서만 하며, 별도 요청 없이 배속으로 길이를 맞추지 않는다.
-- 영어 내레이션은 실제로 말하기 좋은 짧은 문장으로 쓴다. 쉼표·괄호·콜론을 겹쳐 한 문장을 잘게 끊거나 주어와 동사 사이에 긴 호흡을 두지 않는다. 발음이 어려운 고유명사는 사전에 확인하고, 함께 읽는 이름은 한 호흡으로 말하게 한 뒤 화면 요소만 차례로 띄운다. 생성 후 실제 속도로 들어 보고 발음·강세·쉼을 검수한다. 억양이나 문장 호흡이 어색하면 침묵만 잘라 붙이기보다 문장 또는 발음 지시를 고쳐 다시 녹음한다. 자막은 승인된 표기를 유지하고 음성에 맞춰 싱크를 잡는다.
-- 음성 생성 전 와인명·생산자명·샤토명·산지명·품종명과 와인 용어(예: Saint-Émilion, Grand Cru Classé)의 발음은 생산자·산지 협회의 공식 음성 또는 신뢰할 만한 원어민 자료로 확인한다. 필요한 경우 발음 가이드나 음성 엔진의 발음 사전을 적용한다. 생성 후 해당 단어를 실제 속도로 직접 듣고 원어 발음과 대조한다. 자동 전사만으로 통과시키지 않으며, 틀렸거나 불명확하면 해당 구간을 다시 생성하고 확인한 뒤 최종본으로 확정한다. 발음 지시는 음성 입력에만 적용하고 자막과 화면은 공식 표기를 유지한다.
-- 릴스 설명글은 사람이 직접 쓴 것처럼 자연스럽고 구체적으로 작성한다. AI slop처럼 보이는 상투적인 도입·과장된 홍보·억지 대조·기계적인 요약과 불필요한 면책 문구를 피한다. 영상의 핵심을 평이한 문장으로 설명하고, 같은 내용을 반복하거나 모든 문단을 정형화된 패턴에 맞추지 않는다.
-- Instagram 게시글의 해시태그는 영문 대문자 없이 모두 소문자로 쓴다(예: `#bordeauxwine`, `#winegis`). 본문의 고유명사 표기는 바꾸지 않는다.
-- 릴스 설명글 본문에는 출처·크레딧·필수 표기 문구를 자동으로 넣지 않는다. 해당 내용은 사용자가 직접 댓글에 작성한다. 이는 내부 조사·원본 데이터의 출처 기록이나 서비스 지도 자체의 출처 표시를 삭제하라는 뜻이 아니다.
-- 릴스 화면에는 출처 목록·하단 출처 띠를 넣지 않는 것을 기본 원칙으로 한다. `winegis.com`은 왼쪽 정렬을 유지하되 영상 맨 아래에 붙이지 않는다. Instagram 릴스의 왼쪽 하단 프로필 사진·계정명·AI 콘텐츠 표시·설명글이 덮는 영역보다 위에 두고, 자막과도 겹치지 않게 배치한다. 게시 전 휴대폰 릴스 미리보기에서 UI를 띄운 상태로 확인하고, 겹치면 문구를 위로 옮긴 뒤 다시 확인한다. 이는 영상 연출 규칙이며 서비스 지도 전체의 출처 UI를 제거하라는 뜻이 아니다.
-- 줌 12 미만에서는 방위를 고정한다. 전경과 확대 도착 장면은 같은 방위로 저장하고 줌 12 이상으로 확대한 뒤에만 회전한다. 축소할 때도 회전을 마친 방위를 유지한다. 지면을 따라 카메라 고도가 출렁이지 않도록 장면별 중심·기울기·줌을 맞춘다.
-- 미리보기로 이동 경로와 중간 줌의 지도 타일을 미리 불러온다. 저장한 MP4의 이동·회전·축소 구간을 실제 속도로 직접 확인한다. 끊기거나 출렁이면 구도와 전환 시간을 조정해 다시 촬영한다. 프레임 복제로 이동 시간을 늘리지 않는다.
-
 ## 데이터·출처 원칙
 
 - 프랑스 산지의 생산자는 La Revue du vin de France(RVF)의 가이드·공개 생산자 명부 수록 생산자를 우선 조사·등록한다. RVF는 2차 출처로 기록하고, 공식 등급·셀러 위치·밭 소유는 별도 근거로 확인한다. RVF 미수록만을 이유로 근거 있는 기존 생산자를 제거하지 않는다.
@@ -155,68 +81,21 @@ npm --prefix web run verify                            # 기본 https://winegis.
 - INAO 경계는 참고용이며, 다른 산지의 경계는 해당 데이터의 출처·의미를 따른다. 추정 경계는 `approx: true`로 표시한다. 행정 경계나 지적 필지를 AOC 인정 경계로 설명하지 않는다.
 - IGN 타일은 서비스에 지장을 주지 않게 쓴다. 대량 요청(캐시 미리 채우기)은 초당 5건 이하(`deploy/warm_ign.py`).
 
-## 배포 (AWS 서울 ap-northeast-2, 프로필 `sonju0427`)
+## 배포와 인프라
 
-### 배포 브랜치 제한 (필수)
-
-- **운영 배포는 `master` 브랜치에서만 허용한다.** 다른 브랜치와 detached HEAD에서는 코드·콘텐츠 배포 및 지도 데이터 업로드·전환을 하지 않는다.
-- 배포 직전에 실제 배포할 워크트리에서 `git branch --show-current`가 정확히 `master`인지 확인한다. 다른 브랜치라면 배포를 중단하고, 승인된 범위에서 커밋·master 머지와 검증을 완료한다.
-- `ALLOW_UNCOMMITTED=1`, 직접 AWS/SSM 호출 또는 CI를 이용해 이 제한을 우회하지 않는다. 스크립트에 차단 장치가 없더라도 이 규칙을 적용한다. `.github/workflows/ci.yml`은 pull request와 `master` push에서 정적 검사·테스트·비밀 검사만 실행한다. CI는 배포하지 않으며 이 제한을 넘지 않는다.
-- master 머지는 운영 배포 승인이 아니다. 운영 코드 배포는 머지된 최신 `master`에서 `.github/workflows/deploy.yml`을 수동으로 실행할 때만 Actions에서 이루어지고, 실행할 때마다 소유자의 별도 승인이 필요하다. 그 커밋의 CI 성공은 배포 조건일 뿐 승인을 대신하지 않는다.
-- 현재 `release.sh`는 `master`와 깨끗한 작업 트리를 검사하지만 `upload-data.sh`에는 브랜치 검사가 없다. 데이터 업로드 전에도 위 조건을 직접 확인한다.
-- AWS SSO가 만료되면 `sjh` 프로필을 사용한다. 프로필 전환 후 대상 계정·리소스가 맞는지 확인하며, 인증 갱신은 운영 변경 승인을 대신하지 않는다.
-
-
-```
-사용자 ─ CloudFront (winegis.com, ACM us-east-1, www -> apex 301)
-       ─ EC2 t4g.small :8090 (CloudFront 대역만 허용, SSH 없음, SSM 접속)
-         /srv/winemap/releases/<id>  코드 (current 링크, 최근 5개)
-         /srv/winemap/data/<버전>    데이터 (현재·직전)
-         /srv/winemap/cache/ign      IGN 타일 캐시 (배포와 무관하게 유지)
-         /srv/winemap/contact        문의 스풀 -> 1분마다 S3 contact/
-S3 wine-map-artifacts-*: releases/, data/<버전>/, contact/(1년 뒤 삭제, 기록 원본)
-contact/*.json 생성(contact_notify_email이 있을 때) -> Lambda -> SES no-reply@winegis.com -> 운영자
-수신 주소는 sensitive 변수뿐. 저장소·예시·응답에 넣지 않음. 비어 있으면 알림 리소스 없음.
-support@winegis.com(같은 조건): MX -> SES us-east-1 수신 규칙 -> S3 wine-map-inbound-mail-*/inbound/(1년)
- -> Lambda(us-east-1) -> 서울 SES로 운영자에게 전달. 발신은 운영자 Gmail Send-as -> SES SMTP ap-northeast-2
- (IAM 사용자 wine-map-ses-smtp, From support@만 허용. 키는 terraform 밖에서 deploy/ses-smtp-credentials.sh)
-```
-
-배포 스크립트 환경변수 (terraform output으로 확인):
-
-```sh
-export AWS_PROFILE=sonju0427
-export WINEMAP_BUCKET=$(terraform -chdir=deploy/terraform output -raw artifact_bucket)
-export WINEMAP_INSTANCE=$(terraform -chdir=deploy/terraform output -raw instance_id)
-export WINEMAP_DISTRIBUTION=$(terraform -chdir=deploy/terraform output -raw distribution_id)
-deploy/release.sh          # 코드·웹·content. master + 깨끗한 작업 트리 + 별도 배포 승인 필요
-deploy/upload-data.sh [v]  # 파이프라인 결과. 데이터 -> 코드 순서
-deploy/contacts.sh         # 새 문의 읽기 (.data/contact-inbox에 보관). 메일 알림의 백업 조회
-deploy/ses-smtp-credentials.sh  # support@ Gmail Send-as용 SMTP 키 -> ~/.winegis/ses-smtp.txt(600). 승인 후 운영자만
-```
-
-- support@ 메일 동작, Gmail Send-as 설정, apply 순서와 plan 기대값은 `README.md`의 "서비스 메일함" 항목을 따른다. 전달 메일의 To는 `support@winegis.com`이고 운영자 주소는 SES 봉투 수신자(`Destinations`)로만 쓴다. 전달 메일의 어떤 헤더에도 운영자 주소를 넣지 않는다(`support_forward` 테스트가 검사).
-- `release.sh`는 커밋되지 않은 변경이 있으면 거부하고, 현재 작업 트리의 서버·웹·content를 빌드해 묶는다. 검사 이후 빌드 중에도 같은 작업 트리를 수정하지 않는다. 배포 전에 `go build ./...`, 웹 build, 관련 브라우저 스크립트를 통과시킨다.
-- 서버의 `winemap-deploy`는 링크를 바꾼 뒤 `/api/climats` 헬스 체크가 실패하면 직전 릴리스로 되돌린다. 두 스크립트 모두 끝에 CloudFront `/*` 무효화를 한다(월 1,000경로 무료, `/*`는 1건).
-- 서버 명령은 `. deploy/lib.sh && on_server "<cmd>"`(SSM). 서버 유닛: `winemap`(서버), `winemap-contact.timer`, `winemap-warm`(IGN 캐시 미리 채우기, 낮은 우선순위).
-- CI는 `.github/workflows/ci.yml`이 pull request와 `master` push에서 Go `vet`/`test`, 웹 typecheck·vitest, 프레임 단위 렌더 금지 검사, gitleaks 비밀 검사를 실행한다. 운영 배포 워크플로 `.github/workflows/deploy.yml`은 `workflow_dispatch`만 받는다. `github.ref`가 `refs/heads/master`이고 그 커밋의 CI가 성공한 뒤에만 `release.sh`를 실행하며, 배포끼리는 겹치지 않게 한 번에 하나만 진행한다. 자격은 저장소 변수 `AWS_DEPLOY_ROLE`(OIDC, 정적 키 없음)과 `WINEMAP_BUCKET`/`WINEMAP_INSTANCE`/`WINEMAP_DISTRIBUTION`이다. Actions에서도 `release.sh`의 master·깨끗한 작업 트리 검사를 유지한다. CI 성공으로 이 승인 절차를 건너뛰지 않는다.
-
-### terraform (`deploy/terraform`)
-
-- state는 로컬(`terraform.tfstate`, git 제외)뿐이다. 잃으면 관리가 어려우니 지우거나 덮어쓰지 않는다.
-- Route 53 호스팅 영역은 도메인 구매 때 생긴 것을 data로 읽기만 한다. 관리 대상 레코드: ACM 검증 CNAME, apex·www A/AAAA 별칭, apex TXT(Google Search Console `google-site-verification`, 지우면 인증이 풀린다). `contact_notify_email`이 있으면 SES Easy DKIM CNAME, `_amazonses` TXT, `bounce.<도메인>` MX·SPF도 관리한다. 변수는 sensitive이고 기본값은 빈 문자열이며, 비어 있으면 그 리소스를 만들지 않는다. `*.tfvars`는 gitignore다. 실제 수신 주소는 커밋하지 않는다.
-- apex TXT(`domain.tf`의 `apex_txt`)는 Search Console 값과, `contact_notify_email`이 있을 때 SPF(`v=spf1 include:amazonses.com ~all`)를 한 레코드 세트로 관리한다. 한쪽을 고칠 때 다른 값을 지우지 않는다. 같은 조건에서 apex MX(`inbound-smtp.us-east-1.amazonaws.com`), `_dmarc`(`p=none`, 보고 주소 없음), us-east-1 Easy DKIM CNAME 세 개도 만든다. 영역에 수동으로 만든 MX·`_dmarc`가 있으면 apply가 실패하므로 먼저 확인한다.
-- `support_mail.tf`는 us-east-1의 활성 수신 규칙 세트를 `wine-map-inbound`로 바꾼다(계정·리전당 하나). IAM 역할·사용자를 만들므로 apply 전 사람의 승인이 필요하다. SMTP 액세스 키는 state에 남기지 않도록 terraform에서 만들지 않는다.
-- `ec2.tf`는 `user_data_replace_on_change = true`다. `user_data.sh.tftpl`을 고치고 apply하면 EC2가 교체되어 IGN 캐시와 서버 디스크가 사라진다. plan에서 replace 여부를 반드시 확인한다.
-- apply 전 항상 `plan -out`으로 변경 목록을 확인한다. IAM·보안 그룹·EC2 교체가 포함되면 사람의 승인을 받는다.
-- GitHub 배포 역할의 OIDC `sub`는 `repo:JuHyung-Son@20140126/wine-map@1476513331:ref:refs/heads/master`다. 이 저장소는 GitHub의 immutable subject(소유자·저장소 ID 포함)가 켜져 있어 `repo:<github_repo>:...` 형식으로는 assume이 거부된다. 값은 `deploy/terraform/github.tf`의 `local.github_sub_prefix`에 있다. `github_repo` 예시는 `deploy/terraform/terraform.tfvars.example`의 `JuHyung-Son/wine-map`이다. 로컬 `terraform.tfvars`가 없으면 그 파일을 복사하고, 이미 값이 있으면 유지한다. 신뢰 조건을 코드에서 바꾼 뒤에는 승인된 `plan -out`으로 IAM 변경만 확인한 다음 apply 한다.
+- 코드 배포는 별도 승인 없이 최신 `master` 커밋의 CI가 성공하는 즉시 `.github/workflows/deploy.yml`을 `workflow_dispatch`로 실행한다. CI 자체는 배포하지 않는다. 한 번에 하나씩 배포하고 운영 `/api/version`의 커밋이 대상 SHA와 일치하는지 확인한다.
+- 배포 직전 실제 작업 트리에서 `git branch --show-current`가 정확히 `master`이고 `git status --short`가 비었는지 확인한다. `deploy/release.sh`와 `deploy/upload-data.sh` 모두 이를 검사한다. detached HEAD·다른 브랜치에서 코드·콘텐츠 배포나 데이터 업로드·전환을 하지 않는다. 환경변수·직접 AWS/SSM 호출·CI로 우회하지 않는다.
+- 배포 전 `go build ./...`, 웹 빌드와 관련 브라우저 검사를 통과시킨다. 현재 작업 트리를 묶으므로 검사 후 빌드 중에도 수정하지 않는다. 데이터가 없으면 서버가 뜨지 않으므로 첫 배포와 새 데이터가 필요한 변경은 승인된 데이터 업로드 → 코드 순서다.
+- AWS 서울(`ap-northeast-2`) 프로필은 `sonju0427`이다. SSO 만료 시 `sjh`를 사용하고 대상 계정·리소스를 다시 확인한다. 인증 갱신은 변경 승인이 아니다.
+- `deploy/terraform/terraform.tfstate`는 로컬에만 있으므로 삭제·덮어쓰기 금지. apply 전 `plan -out`으로 IAM·보안 그룹·교체 여부를 확인하고 명시 승인을 받는다. `ec2.tf`의 `user_data_replace_on_change = true` 때문에 user data 변경 시 EC2가 교체돼 IGN 캐시와 서버 디스크를 잃는다.
+- DNS·메일·OIDC 변경은 [배포 안내](README.md#배포-aws-서울-deploy)를 따른다. apex TXT의 인증값과 SPF를 함께 보존하고 기존 MX·DMARC 충돌과 리전당 하나인 SES 활성 수신 규칙 교체를 확인한다. SMTP 키는 state에 남기지 않는다. 운영자 주소는 SES 봉투 수신자로만 쓰고 헤더에 넣지 않는다.
 
 ## 검색 등록·분석
 
 - Google Search Console: 도메인 속성, DNS TXT로 인증(위 terraform).
 - 네이버 서치어드바이저: `web/index.html`의 `naver-site-verification` 메타 태그.
 - Google Analytics 4: 측정 ID `G-NME0XLZP09`(공개값)는 `web/.env.production`의 `VITE_GA_ID`. `web/src/analytics.ts`가 운영 호스트의 프로덕션 빌드에서만 켜므로 로컬 접속은 통계에 섞이지 않는다. 운영 호스트에 접속하는 브라우저 스크립트는 자동 제외되지 않는다. GA 광고 기능은 끈다.
-- 이벤트를 추가하거나 파라미터 이름을 바꾸면 `/privacy`(`web/src/pages/Pages.tsx`)의 수집 항목과 아래 GA 맞춤 측정기준을 함께 고친다.
+- 이벤트를 추가하거나 파라미터 이름을 바꾸면 `/privacy`(`web/src/pages/Privacy.tsx`)의 수집 항목과 아래 GA 맞춤 측정기준을 함께 고친다.
 
 ### GA 설정 스크립트와 서비스 계정 키 (`deploy/ga_setup.py`)
 
@@ -232,7 +111,6 @@ uv run deploy/ga_setup.py --key /Users/juhyung/.winegis/ga-sa.json
 
 ## 하지 말 것
 
-- 비밀값(GA 키, AWS 자격 증명, `~/.winegis/ses-smtp.txt`의 SMTP 비밀번호, 운영자 수신 주소)을 코드·로그·문서·커밋에 남기기.
-- 사람의 승인 없이: 커밋·push, `terraform apply`(특히 IAM·EC2 교체), 운영 배포, S3 데이터·문의 삭제. CI가 성공했거나 배포 워크플로를 실행할 권한이 있다는 이유만으로 운영 배포를 시작하지 않는다.
+- 서명된 URL(presigned URL)이나 비밀값(GA 키, AWS 자격 증명, `~/.winegis/ses-smtp.txt`의 SMTP 비밀번호, 운영자 수신 주소)을 응답·코드·로그·문서·커밋에 남기기.
 - 로컬 서버를 `127.0.0.1` 밖으로 바인드하기.
 - 출처 없는 콘텐츠 추가, 검증되지 않은 Google Maps 검색 결과를 밭 위치로 대체하기.

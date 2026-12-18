@@ -150,7 +150,7 @@ Regione Piemonte 카탈로그에서 MGA 또는 추가 지리 명칭 폴리곤 �
 
 1. 확정된 입력으로 `web/public/data/piemonte-mga.geojson`과 출처 속성을 다시 만든다. 라이선스 값을 `not-specified`에서 입력에 맞게 바꾸고, 화면 `attribution`도 그 입력(AdE titolarità, 사용한 경우 Regione 모자이크, 관보 별첨)으로 맞춘다. Consorzio GIS를 CC BY로 다시 붙이지 않는다.
 2. 로컬에서만 `go run ./cmd/pipeline geography -src web/public/data/piemonte-mga.geojson -out .data/build/geography/piemonte-mga.pmtiles` (README의 이탈리아 지리 구분 벡터 타일). 줌 7–14. 아카이브가 없으면 타일은 404이고 GeoJSON으로 자동 대체되지 않는다.
-3. 운영 반영은 깨끗한 `master`에서, 별도 배포 승인을 받은 뒤, 그 시점의 `/api/version` `data_version`을 복제하고 `geography/piemonte-mga.pmtiles`만 교체하는 새 데이터 버전이다. 2026-12-13 기준 운영 버전은 `20261210-1059-lr-basin-aoc12`이다. 다른 파이프라인 산출물을 함께 올리지 않는다. `deploy/upload-data.sh`는 브랜치 검사가 없으므로 실행 전에 `git branch --show-current`가 `master`인지 확인한다.
+3. 운영 반영은 깨끗한 `master`에서, 별도 배포 승인을 받은 뒤, 그 시점의 `/api/version` `data_version`을 복제하고 `geography/piemonte-mga.pmtiles`만 교체하는 새 데이터 버전이다. 2026-12-13 기준 운영 버전은 `20261210-1059-lr-basin-aoc12`이다. 다른 파이프라인 산출물을 함께 올리지 않는다. `deploy/upload-data.sh`는 업로드 전에 `master` 브랜치와 깨끗한 작업 트리를 검사한다.
 
 바르바레스코 출처가 계속 비어 있으면 바롤로만 바꾸는 부분 교체도 같은 타일 아카이브를 새로 올려야 한다. 그때 바르바레스코 면을 라이선스 없는 GIS에서 남겨 둘지 뺄지는 별도 결정이다. 이번 변경은 둘 다 하지 않는다.
 
