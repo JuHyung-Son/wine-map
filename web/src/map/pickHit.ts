@@ -151,7 +151,7 @@ export function chooseMapHit(feats: readonly MapFeature[], q: HitQuery): MapHit 
     const f = top(id);
     if (!id.endsWith("-boundary-fill")) continue;
     if (f && props(f).origin_id) return { kind: "origin", id: props(f).origin_id, name: props(f).name };
-    if (f) return { kind: "region", id: id.replace("-boundary-fill", ""), name: String(props(f).D_DO) };
+    if (f) return { kind: "region", id: id.replace("-boundary-fill", ""), name: String(props(f).D_DO ?? props(f).name ?? "") };
   }
   // A regional appellation is only an outline hit. The communal fill still wins
   // when both contain the point; the panel lists the rest of the stack.
