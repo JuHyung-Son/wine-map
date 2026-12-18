@@ -1,4 +1,6 @@
 import { expect, it } from "vitest";
+import baroloBoundary from "../../public/data/barolo-boundary.geojson?raw";
+import greatSouthernBoundary from "../../public/data/great-southern.geojson?raw";
 import { FRANCE_OVERVIEW_END } from "./franceLayers";
 import { chooseMapHit, type HitQuery, type MapFeature } from "./pickHit";
 
@@ -113,6 +115,15 @@ it("still prefers a Burgundy climat over the basin fill", () => {
     basin,
     feature("aoc-fill", { id: "chambertin" }),
   ], 14, { entryName: id => id === "chambertin" ? "Chambertin" : undefined })).toEqual({ kind: "climat", id: "chambertin", name: "Chambertin" });
+});
+
+it.each([
+  ["great-southern", greatSouthernBoundary, "Great Southern"],
+  ["barolo", baroloBoundary, "Barolo DOCG"],
+])("uses D_DO or falls back to name when hovering the %s boundary", (id, raw, name) => {
+  const layer = `${id}-boundary-fill`;
+  const area = feature(layer, JSON.parse(raw).features[0].properties);
+  expect(hit([area], 8, { regionLayers: [layer] })).toEqual({ kind: "region", id, name });
 });
 
 it("opens the denomination by its label, but prefers a subzone inside the outline", () => {
