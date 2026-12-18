@@ -4,9 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
-	"os"
 	"path/filepath"
-	"strconv"
 	"strings"
 
 	"github.com/paulmach/orb"
@@ -44,9 +42,8 @@ type avaData struct {
 	VineyardRegions []string                    `json:"vineyard_regions,omitempty"`
 	TerrainRegions  map[string]AVATerrainRegion `json:"terrain_regions,omitempty"`
 	TerrainSources  json.RawMessage             `json:"terrain_sources,omitempty"`
-	terrainDir      string
-	Entries         []AVA  `json:"entries"`
-	Accessed        string `json:"accessed"`
+	Entries         []AVA                       `json:"entries"`
+	Accessed        string                      `json:"accessed"`
 	geometry        []byte
 	encoded         []byte
 }
@@ -144,7 +141,6 @@ func (s *Server) loadAVA(dir string) error {
 		return err
 	}
 	if hasTerrain {
-		d.terrainDir = filepath.Join(dir, "ava-terrain")
 		for i := range d.Entries {
 			e := &d.Entries[i]
 			t, ok := elevation.Entries[e.ID]
@@ -155,7 +151,7 @@ func (s *Server) loadAVA(dir string) error {
 			if !ok || t.Samples <= 0 || t.Min > t.Mean || t.Mean > t.Max || r.Tiles <= 0 {
 				return fmt.Errorf("invalid AVA elevation %s", e.ID)
 			}
-			if info, err := os.Stat(filepath.Join(d.terrainDir, e.Region)); err != nil || !info.IsDir() {
+			if s.terrainArchives["ava-terrain-"+e.Region].Reader == nil {
 				return fmt.Errorf("missing AVA terrain %s", e.Region)
 			}
 			e.Terrain = &t
@@ -217,21 +213,4 @@ func (s *Server) searchAVA(nq, fq string) []Result {
 		}
 	}
 	return out
-}
-
-func (s *Server) handleAVATerrain(w http.ResponseWriter, r *http.Request) {
-	region := r.PathValue("region")
-	if s.ava == nil || s.ava.TerrainRegions[region].Tiles == 0 {
-		http.NotFound(w, r)
-		return
-	}
-	z, e1 := strconv.Atoi(r.PathValue("z"))
-	x, e2 := strconv.Atoi(r.PathValue("x"))
-	y, e3 := strconv.Atoi(strings.TrimSuffix(r.PathValue("y"), ".png"))
-	if e1 != nil || e2 != nil || e3 != nil || z < 5 || z > 13 || x < 0 || y < 0 || x >= 1<<z || y >= 1<<z {
-		http.NotFound(w, r)
-		return
-	}
-	w.Header().Set("Cache-Control", "public, max-age=86400")
-	http.ServeFile(w, r, filepath.Join(s.ava.terrainDir, region, strconv.Itoa(z), strconv.Itoa(x), strconv.Itoa(y)+".png"))
 }

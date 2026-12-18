@@ -18,6 +18,7 @@ try {
   assert.equal(await p.evaluate(()=>window.__map.getFilter('priorat-fill')),undefined);
   assert.equal(await p.evaluate(()=>localStorage.getItem('winegis.basemap')),background);
   await p.waitForFunction(()=>window.__map.isSourceLoaded('priorat-base'),null,{timeout:60000});
+  if(width===1440)await p.locator('.reels-shortcut-close').click();
   await p.locator('input[type=search]').fill('Gratallops');
   await p.locator('#search-results button').filter({hasText:'Gratallops'}).first().click();
   await p.locator('.place h2').filter({hasText:'Gratallops'}).waitFor();
@@ -33,7 +34,7 @@ try {
    await p.waitForFunction(()=>window.__map.getTerrain()&&window.__map.getPitch()>40);
    await p.waitForFunction(()=>window.__map.queryTerrainElevation([.7794,41.1916])>100,null,{timeout:60000});
    const dem=await p.evaluate(()=>window.__map.getStyle().sources.terrain);
-   assert.equal(dem.encoding,'mapbox');assert.ok(dem.tiles[0].includes('icgc.cat'));
+   assert.equal(dem.encoding,'terrarium');assert.ok(dem.tiles[0].includes('/tiles/priorat-terrain/'));
    await p.waitForFunction(()=>window.__map.isSourceLoaded('terrain')&&!window.__map.isMoving(),null,{timeout:60000});
    await p.screenshot({path:'.tmp/shots/priorat/3d.png'});
    await p.locator('.terrain-ctrl button').click();
@@ -49,7 +50,13 @@ try {
    await p.locator('.place h2').filter({hasText:'Gratallops Vi de Vila Rosat'}).waitFor();
   }
   await p.locator('.place-close').click();
-  const at=await p.evaluate(()=>{const q=window.__map.project([.779390187,41.19155094]);return {x:q.x,y:q.y};});
+  await p.locator('.place').waitFor({state:'hidden'});
+  // Start without retained highlights: clicking a retained village removes it.
+  await p.reload();
+  await p.waitForFunction(()=>window.__map?.getLayer('priorat-fill'));
+  await p.evaluate(()=>window.__map.jumpTo({center:[.77,41.195],zoom:12}));
+  await p.waitForFunction(()=>window.__map?.getLayer('priorat-fill')&&!window.__map.isMoving()&&window.__map.queryRenderedFeatures(window.__map.project([.77,41.195]),{layers:['priorat-fill']}).some(f=>f.properties.id==='priorat-village-4'));
+  const at=await p.evaluate(()=>{const q=window.__map.project([.77,41.195]);return {x:q.x,y:q.y};});
   assert.ok(at.x>0&&at.x<width&&at.y>0&&at.y<900,'village point is on screen');
   await p.mouse.click(at.x,at.y);
   await p.locator('.place h2').filter({hasText:'Gratallops'}).waitFor();

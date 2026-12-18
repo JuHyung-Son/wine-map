@@ -53,7 +53,7 @@ export function spainBasemap(base:'satellite'|'plan') {
   const provider=base==='satellite'?'es-imagery':'es-plan';
   const sources:Record<string,RasterSourceSpecification>={'spain-base':{type:'raster',tileSize:256,bounds:base==='satellite'?[-9.3,41.3,-1.5,43.4]:[-4.6,41.3,-1.5,42.9],maxzoom:19,
     tiles:[`/ign/maps/${provider}/{z}/{x}/{y}`],
-    attribution:`<a href="https://www.ign.es/">© IGN España · ${base==='satellite'?'PNOA':'IGNBase'}</a>`}};
+    attribution:`<a href="https://www.ign.es/">© IGN España · ${base==='satellite'?'PNOA':'IGNBaseTodo · CC BY 4.0'}</a>`}};
   const layers:LayerSpecification[]=[{id:'spain-base',type:'raster',source:'spain-base',...(base==='satellite'?{minzoom:10,paint:{'raster-opacity':DETAIL_OPACITY}}:{})}];
   if (base==='plan') {
     sources['galicia-plan']={...sources['spain-base'],bounds:[-9.7,39.4,-5.8,45.3],

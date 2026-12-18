@@ -192,7 +192,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     if (c.appellationKind !== "ava") return c;
     const data = avas?.terrain_regions?.[region];
     return {...c, terrain:{...c.terrain,view3d:!!data,dem:!!data},
-      elevation:data ? {tiles:`/tiles/ava-terrain/${region}/{z}/{x}/{y}.png`,bounds:data.bounds,attribution:'<a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a> · ~10 m · public domain · resampled'} : undefined};
+      elevation:data ? {tiles:`/tiles/ava-terrain-${region}/{z}/{x}/{y}.png`,bounds:data.bounds,attribution:'<a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a> · ~10 m · public domain · resampled'} : undefined};
   },[region,avas,priorat]);
   const terrainMode = regionTerrain(terrainRequested, cfg, avas === undefined);
   const terrain = terrainMode === true;

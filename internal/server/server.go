@@ -134,7 +134,7 @@ func Open(dataDir, webDir string) (*Server, error) {
 			s.children[e.Parent] = append(s.children[e.Parent], e.ID)
 		}
 	}
-	s.mounts = append(s.mounts, canopyMount(filepath.Join(dataDir, "canopy-grand-cru")), italyTerrainMount(filepath.Join(dataDir, "italy-terrain")))
+	s.mounts = append(s.mounts, canopyMount(filepath.Join(dataDir, "canopy-grand-cru")))
 	if err := s.loadGeography(dataDir); err != nil {
 		return nil, err
 	}
@@ -158,6 +158,14 @@ func Open(dataDir, webDir string) (*Server, error) {
 		"terrain":                {tileSize: tiles.TerrainSize, attribution: "IGN RGE ALTI"},
 		"bordeaux-terrain":       {tileSize: tiles.TerrainSize, attribution: "IGN RGE ALTI"},
 		"france-terrain-unified": {tileSize: tiles.TerrainSize, attribution: "IGN RGE ALTI"},
+		"ava-terrain-napa":       {tileSize: 512, attribution: "USGS 3DEP"},
+		"ava-terrain-sonoma":     {tileSize: 512, attribution: "USGS 3DEP"},
+		"ava-terrain-willamette": {tileSize: 512, attribution: "USGS 3DEP"},
+		"ribera-terrain":         {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
+		"rioja-terrain":          {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
+		"galicia-terrain":        {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
+		"italy-terrain":          {tileSize: 256, attribution: "INGV TINITALY 1.1 CC BY 4.0 · Mapzen Terrain Tiles"},
+		"priorat-terrain":        {tileSize: 512, attribution: "ICGC CC BY 4.0 · Mapzen Terrain Tiles"},
 		"great-southern-terrain": {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
 	}
 	for name, archive := range s.terrainArchives {
@@ -237,7 +245,6 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/bordeaux", s.handleBordeaux)
 	mux.HandleFunc("GET /api/champagne", s.handleChampagne)
 	mux.HandleFunc("GET /api/champagne/{id}", s.handleChampagneCommune)
-	mux.HandleFunc("GET /tiles/ava-terrain/{region}/{z}/{x}/{y}", s.handleAVATerrain)
 	mux.HandleFunc("GET /api/priorat", s.handlePriorat)
 	mux.HandleFunc("GET /api/priorat-raster/{name}", s.handlePrioratRaster)
 	mux.HandleFunc("GET /api/avas", s.handleAVA)

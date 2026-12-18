@@ -7,7 +7,7 @@ const browser=await launch();
 const page=await browser.newPage({viewport:{width:1440,height:900}});
 const errors=[];
 page.on('pageerror', e=>errors.push(e.message));
-page.on('response', r=>{ if(r.url().includes('/tiles/ava-terrain/') && r.status()>=400) errors.push(`${r.status()} ${r.url()}`); });
+page.on('response', r=>{ if(r.url().includes('/tiles/ava-terrain-') && r.status()>=400) errors.push(`${r.status()} ${r.url()}`); });
 mkdirSync('.tmp/shots',{recursive:true});
 try {
  await page.goto(base+'/?debug');

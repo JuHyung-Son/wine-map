@@ -341,7 +341,7 @@ uv run --with rasterio --with numpy --with pillow --with mercantile python -m un
 CHROME=<chrome-headless-shell> node web/scripts/ava.mjs http://127.0.0.1:18093
 ```
 
-원본/카탈로그는 `.data/raw/ava/`, 서버 입력은 `.data/build/ava.geojson`, `ava-elevation.json`, `ava-terrain/`. 타일과 원본 해시가 일치하면 재실행 시 완료 파일을 재사용한다. 원본이 바뀌면 기존 `ava-terrain`을 별도 보관하고 새로 생성한다. 향후 배포는 데이터→코드 순서이며 별도 승인이 필요하다. 이번 작업은 운영을 변경하지 않는다.
+원본/카탈로그는 `.data/raw/ava/`, 서버 입력은 `.data/build/ava.geojson`, `ava-elevation.json`, `ava-terrain-{region}.pmtiles`. `ava-terrain/`은 아래 패키징 명령의 입력이다. 타일과 원본 해시가 일치하면 재실행 시 완료 파일을 재사용한다. 원본이 바뀌면 기존 `ava-terrain`을 별도 보관하고 새로 생성한다. 향후 배포는 데이터→코드 순서이며 별도 승인이 필요하다. 이번 작업은 운영을 변경하지 않는다.
 
 TNM 조회 장애 때는 자동으로 오래된 자료로 대체하지 않는다. 이번에 저장한 카탈로그를 명시적으로 재사용하려면 `uv run scripts/build_ava_terrain.py --catalog .data/raw/ava/dem/catalog.json`으로 실행한다. 중단된 TIFF 다운로드는 이어받는다.
 
@@ -427,10 +427,10 @@ CHROME=… node web/scripts/us-vineyards.mjs http://127.0.0.1:18093
 ## 프리오랏 (로컬 구현, 운영 미배포)
 
 - DOQ Priorat 공식 사이트가 연결한 GIS에서 12개 **와인 마을 구역**을 가져온다. 행정 경계·개별 포도밭·소유 경계가 아니다. 다른 산지를 선택한 채 이동해도 표시하며, 색상은 마을 구분이지 품질 등급이 아니다.
-- 공통 검색·상세·저장·공유, 한국어·영어, ICGC 일반 지도·정사영상·5 m Terrain RGB 3D를 연결한다. 지형은 외부 ICGC 서비스를 직접 조회하므로 네트워크 가용성에 의존한다. 경사·향·단면은 아직 지원하지 않는다. 이름 있는 지역인 파라헤 469개의 경계·단일 라벨은 줌 13.5 이상에서 표시한다. 전체 보기에서는 마을을 우선하고 파라헤 라벨 간격을 확보한다. 파라헤는 개별 밭 이름·생산자 소유 경계가 아니다. 개별 포도 재배 필지 5,188개는 공통 viewport API로 현재 화면 범위를 불러오며, 데이터의 `min_display_zoom: 15`에 따라 줌 15 이상에서만 표시한다. 다른 산지의 기존 표시 배율은 유지한다. 필지명 필드는 등록 코드이므로 밭 이름으로 노출하지 않는다.
+- 공통 검색·상세·저장·공유, 한국어·영어, ICGC 일반 지도·정사영상·5 m Terrain RGB 3D를 연결한다. 지형은 로컬 PMTiles에서 읽는다. 경사·향·단면은 아직 지원하지 않는다. 이름 있는 지역인 파라헤 469개의 경계·단일 라벨은 줌 13.5 이상에서 표시한다. 전체 보기에서는 마을을 우선하고 파라헤 라벨 간격을 확보한다. 파라헤는 개별 밭 이름·생산자 소유 경계가 아니다. 개별 포도 재배 필지 5,188개는 공통 viewport API로 현재 화면 범위를 불러오며, 데이터의 `min_display_zoom: 15`에 따라 줌 15 이상에서만 표시한다. 다른 산지의 기존 표시 배율은 유지한다. 필지명 필드는 등록 코드이므로 밭 이름으로 노출하지 않는다.
 - 공식 디렉터리 114곳 모두 출처 있는 한영 생산자 소개를 제공하며, 111곳에서 확인한 와인 474종을 수록했다(2026-10-21 조사). 3곳은 검증 가능한 와인 목록을 찾지 못해 비워 두었다. 총 107곳의 대표 위치를 연결했다(GIS 70 + DOQ Google 마커 33 + 관광청이 연결한 Google 장소 좌표 3 + 관광청 지도점 1). 7곳은 위치 미확인이다. 지도 중심을 장소 좌표로 대체하지 않았으며, 실측 GPS·방문 입구·밭 위치를 보장하지 않는다. 와인은 현재 판매 중인 전체 목록을 뜻하지 않는다. 명시된 마을 원산지만 연결하며 이름으로 필지 소유 관계를 추정하지 않았다. 항목별 출처·미확인 사항은 `docs/priorat-content-research-2026-10-21.json`에 기록했다.
 - 경계 출처: https://gis2.moval.es/doqpriorat/visor/ (공식 사이트 https://www.doqpriorat.org/en/map/ 에서 연결). 공식 사이트 일반 약관에 권리 유보가 있어 공개 라이선스로 표시하지 않는다. 2026-10-21 사용자의 사용 동의 확인에 근거해 연결했으며, 별도 허가 문서·범위는 독립적으로 검증하지 않았다. ICGC 자료의 CC BY 4.0과 DOQ 경계의 사용 근거는 별개다.
-- 고도 연결은 ICGC 공식 MapLibre 예제 https://openicgc.github.io/exemples/maplibre/icgc-terrain-rgb-maplibre-map.html 를 따른다(512 px, Mapbox RGB encoding, 최대 z16). 원본 DEM 자체를 다운로드하거나 필지별 통계를 산출한 것은 아니다.
+- 고도 연결은 ICGC 공식 MapLibre 예제 https://openicgc.github.io/exemples/maplibre/icgc-terrain-rgb-maplibre-map.html 를 따른다(원본 512 px, Mapbox RGB를 Terrarium으로 변환, z14까지 저장하고 z16까지 확대). 원본 DEM 자체를 다운로드하거나 필지별 통계를 산출한 것은 아니다.
 
 ```sh
 mkdir -p .data/raw/priorat
@@ -514,14 +514,37 @@ Google 좌표는 소유자 GPS와 구분하며 화면의 좌표 출처 링크로
 
 전체 302개 생산자에 대한 웹 자료 1차 수집 목록은 `docs/ribera-vineyard-source-inventory.json`이다. 공식 홈페이지/밭 관련 최대 2개 링크를 검사한 연구 후보이며, 실제 밭/위치/소유 관계를 검증한 목록이 아니다. 88개 후보 자료, 142개 공식 사이트 미등록, 30개 접근 실패, 42개 검사 페이지에서 관련 근거 없음. 조사 스크립트는 `scripts/collect_ribera_vineyard_sources.py`이며 후보를 콘텐츠에 자동 반영하지 않는다.
 
+### 미국·이탈리아·스페인 3D 지형 패키징
+
+저장소 루트에서 실행한다. `-input`은 기존 PNG와 메타데이터를 읽을 경로다. 산지 이름은 필요한 것만 지정할 수 있다.
+
+```sh
+go run ./cmd/terrain-archives -input .data/build napa sonoma willamette
+go run ./cmd/terrain-archives -input .data/build italy
+go run ./cmd/terrain-archives ribera rioja galicia
+go run ./cmd/terrain-archives -workers 5 priorat
+```
+
+- 미국은 `ava-elevation.json`의 범위·개수로 `ava-terrain/{region}/`의 USGS 3DEP 512px PNG를 확인하고 그대로 묶는다(z5–13). USGS에서 다시 받지 않는다.
+- 이탈리아는 `italy-terrain/manifest.json`의 네 수집 범위를 각각 0.25° 확장한다. z5–10은 이탈리아 전역, z11–14는 확장한 범위의 합집합이다. INGV TINITALY 1.1 타일을 우선하고 빈 곳은 Mapzen으로 채운다.
+- 리베라·리오하는 z5–15, 갈리시아는 z5–14의 Mapzen Terrarium 256px 타일을 저장한다. 프리오랏은 ICGC z6–14를 사용한다. ICGC가 제공하지 않는 z5만 Mapzen을 512px로 확대한다.
+- 다운로드한 타일은 `.data/terrain-cache/`에서 검증 후 재사용한다. 실패하면 같은 명령을 다시 실행한다. 전체 범위가 준비돼야 `.data/build/`에서 완성본을 교체한다.
+- 서버는 `/tiles/{archive}/{z}/{x}/{y}.png`에서 같은 이름의 PMTiles를 읽는다. 미국은 `ava-terrain-{region}`, 이탈리아 네 산지는 `italy-terrain`, 스페인은 `{region}-terrain`이다. 없는 상세 줌은 z16까지 상위 타일로 보간한다. PNG 디렉터리는 서버에 필요 없다. 기존 데이터만 있는 환경에는 코드를 먼저 배포하지 않는다.
+
+로컬 서버에서 네 산지의 z13 중심 타일을 TINITALY 원본과 바이트 단위로 비교하고 3D 표시를 확인한다. 마지막 인수는 위 `-input` 아래의 PNG 디렉터리로 지정한다.
+
+```sh
+CHROME=… node web/scripts/italy-terrain.mjs http://127.0.0.1:8090 .data/build/italy-terrain
+```
+
 ### 공통 지도 타일 캐시
 
-외부 배경 지도와 지형 타일은 브라우저에서 직접 요청하지 않는다.
+외부 배경 지도는 브라우저에서 직접 요청하지 않는다.
 IGN은 기존 `/ign/wmts`·`/ign/tms` 경로를, Esri World Imagery·USGS 위성/지형도·
-스페인 IGN PNOA/일반지도·ICGC 위성/일반지도/DEM은
+스페인 IGN PNOA/일반지도·ICGC 위성/일반지도는
 `/ign/maps/{provider}/{z}/{x}/{y}` 경로를 사용한다.
 제공자·레이어·줌·지역을 서버에서 검증하며 임의 URL 중계는 허용하지 않는다.
-WMS의 BBOX는 타일 좌표에서 서버가 계산한다.
+스페인 일반 지도(`es-plan`, `galicia-plan`)는 [IGNBaseTodo WMTS](https://www.ign.es/wmts/ign-base?SERVICE=WMTS&REQUEST=GetCapabilities)의 GoogleMapsCompatible JPEG를 쓴다. 기존 WMS PNG와 캐시 키를 분리한다. 위성은 계속 원격으로 조회하고 WMS의 BBOX는 서버가 계산한다.
 
 캐시는 기존 `-ign-cache` 디렉터리 아래 유지되므로 배포·재시작으로 지워지지 않는다.
 조회한 정상 타일은 디스크에 보관하고 90일 이후 요청 시 갱신하며,
@@ -542,7 +565,7 @@ Terraform 기본값도 100으로 맞췄지만 기존 user_data 차이로 EC2 교
 ## 리베라 델 두에로 3D 지형 (로컬 구현)
 
 - `REGIONS.ribera.elevation`에 [Mapzen Terrain Tiles / AWS Open Data](https://registry.opendata.aws/terrain-tiles/)를 연결했다(출처 확인: 2026-10-22). [Terrarium 인코딩](https://github.com/tilezen/joerd/blob/master/docs/formats.md)의 256px PNG, 최대 줌 15를 사용하며 더 확대하면 기존 고도 타일을 확대 표시한다. 확대가 원본 지형의 정밀도를 높이지는 않는다.
-- 기존 `/ign/maps/ribera-terrain/{z}/{x}/{y}` 중계·디스크 캐시를 사용한다. 허용 범위는 두에로 주변 `[-4.6, 41.3, -2.9, 42]`이며 외부 URL이나 임의 지역을 중계하지 않는다. 대량 사전 다운로드는 하지 않는다.
+- `/tiles/ribera-terrain/{z}/{x}/{y}`에서 로컬 PMTiles를 읽는다. 범위는 두에로 주변 `[-4.6, 41.3, -2.9, 42]`이다.
 - 실제 높낮이를 표시하며 기존 지형 과장 배율을 적용한다. [출처 표기](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)는 EU Copernicus EU-DEM·USGS SRTM/GMTED2010·NOAA ETOPO1을 포함한다. 필지별 측량·법적 경계 자료가 아니며 경사 분석·단면도 기능은 활성화하지 않는다.
 - 회귀 검사: `CHROME=… node web/scripts/mobile-ribera-3d.mjs http://127.0.0.1:8090`. 모바일 한국어·영어에서 줌 14/16/18의 실제 고도, 3D/2D 터치 전환, 이동, 산지 전환, 새로고침을 검사한다. 실기기 iOS 검증과 운영 배포는 별도다.
 

@@ -132,3 +132,14 @@ func testTerrainArchive(t *testing.T, name string, tileSize int, attribution str
 		t.Errorf("missing tile: %d", rec.Code)
 	}
 }
+
+func TestRegionalTerrainArchives(t *testing.T) {
+	testTerrainArchive(t, "ava-terrain-napa", 512, "USGS 3DEP")
+	testTerrainArchive(t, "ava-terrain-sonoma", 512, "USGS 3DEP")
+	testTerrainArchive(t, "ava-terrain-willamette", 512, "USGS 3DEP")
+	testTerrainArchive(t, "ribera-terrain", 256, "Mapzen Terrain Tiles")
+	testTerrainArchive(t, "rioja-terrain", 256, "Mapzen Terrain Tiles")
+	testTerrainArchive(t, "galicia-terrain", 256, "Mapzen Terrain Tiles")
+	testTerrainArchive(t, "italy-terrain", 256, "INGV TINITALY 1.1 CC BY 4.0 · Mapzen Terrain Tiles")
+	testTerrainArchive(t, "priorat-terrain", 512, "ICGC CC BY 4.0 · Mapzen Terrain Tiles")
+}
