@@ -57,6 +57,15 @@ func TestFranceTerrainRoutes(t *testing.T) {
 }
 
 func TestUnifiedFranceTerrain(t *testing.T) {
+	testTerrainArchive(t, "france-terrain-unified", tiles.TerrainSize, "IGN RGE ALTI")
+}
+
+func TestGreatSouthernTerrain(t *testing.T) {
+	testTerrainArchive(t, "great-southern-terrain", 256, "Mapzen Terrain Tiles")
+}
+
+func testTerrainArchive(t *testing.T, name string, tileSize int, attribution string) {
+	t.Helper()
 	dir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(dir, "climats.json"), []byte("{}"), 0o600); err != nil {
 		t.Fatal(err)
@@ -80,7 +89,7 @@ func TestUnifiedFranceTerrain(t *testing.T) {
 	}
 	writeArchive("climats", pmtiles.Mvt, []byte{0})
 	writeArchive("terrain", pmtiles.Png, png)
-	const base = "/tiles/france-terrain-unified/"
+	base := "/tiles/" + name + "/"
 	s, err := Open(dir, "")
 	if err != nil {
 		t.Fatal(err)
@@ -91,7 +100,11 @@ func TestUnifiedFranceTerrain(t *testing.T) {
 		t.Fatalf("missing archive: %d", rec.Code)
 	}
 
-	writeArchive("france-terrain-unified", pmtiles.Png, png)
+	tile, err := tiles.EncodeTerrariumFast(make([]float32, tileSize*tileSize), tileSize)
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeArchive(name, pmtiles.Png, tile)
 	s, err = Open(dir, "")
 	if err != nil {
 		t.Fatal(err)
@@ -103,7 +116,7 @@ func TestUnifiedFranceTerrain(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &meta); err != nil {
 		t.Fatal(err)
 	}
-	if len(meta.Tiles) != 1 || meta.Tiles[0] != base+"{z}/{x}/{y}.png" || meta.Encoding != "terrarium" || meta.TileSize != tiles.TerrainSize {
+	if len(meta.Tiles) != 1 || meta.Tiles[0] != base+"{z}/{x}/{y}.png" || meta.Encoding != "terrarium" || meta.TileSize != tileSize || meta.Attribution != attribution {
 		t.Errorf("unexpected TileJSON: %+v", meta)
 	}
 	for _, path := range []string{"11/1066/707.png", "13/4265/2831.png"} {
@@ -111,7 +124,7 @@ func TestUnifiedFranceTerrain(t *testing.T) {
 		if rec.Code != http.StatusOK || rec.Header().Get("Content-Type") != "image/png" {
 			t.Fatalf("%s: %d %s", path, rec.Code, rec.Header().Get("Content-Type"))
 		}
-		if _, size, err := tiles.DecodeTerrarium(rec.Body.Bytes()); err != nil || size != tiles.TerrainSize {
+		if _, size, err := tiles.DecodeTerrarium(rec.Body.Bytes()); err != nil || size != tileSize {
 			t.Fatalf("%s: size=%d err=%v", path, size, err)
 		}
 	}

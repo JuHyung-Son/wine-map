@@ -70,7 +70,7 @@ func TestExternalMapsRejectInvalid(t *testing.T) {
 	})}
 	mux := http.NewServeMux()
 	p.Routes(mux)
-	for _, path := range []string{"italy-plan/20/0/0", "italy-plan/12/0/0", "it-piemonte-imagery/19/0/0", "it-piemonte-imagery/12/0/0", "it-toscana-imagery/12/0/0", "italy-terrain/16/0/0", "italy-terrain/12/0/0", "ribera-terrain/16/0/0", "ribera-terrain/10/0/0", "galicia-terrain/16/0/0", "galicia-terrain/10/501/381", "galicia-plan/10/0/0", "es-plan/10/0/0", "es-imagery/10/0/0", "unknown/0/0/0", "world/20/0/0", "world/1/2/0", "world/1/0/-1", "world/x/0/0", "cat-terrain/17/0/0", "cat-plan/10/0/0", "us-imagery/10/0/0"} {
+	for _, path := range []string{"italy-plan/20/0/0", "italy-plan/12/0/0", "au-plan/20/0/0", "au-plan/12/2138/1479", "au-plan/10/540/368", "it-piemonte-imagery/19/0/0", "it-piemonte-imagery/12/0/0", "it-toscana-imagery/12/0/0", "italy-terrain/16/0/0", "italy-terrain/12/0/0", "ribera-terrain/16/0/0", "ribera-terrain/10/0/0", "galicia-terrain/16/0/0", "galicia-terrain/10/501/381", "galicia-plan/10/0/0", "es-plan/10/0/0", "es-imagery/10/0/0", "unknown/0/0/0", "world/20/0/0", "world/1/2/0", "world/1/0/-1", "world/x/0/0", "cat-terrain/17/0/0", "cat-plan/10/0/0", "us-imagery/10/0/0"} {
 		w := httptest.NewRecorder()
 		mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/"+path, nil))
 		if w.Code != 404 {
@@ -135,29 +135,34 @@ func TestItalyTerrainXYZ(t *testing.T) {
 	}
 }
 
-func TestItalyPlanIdentityAndXYZ(t *testing.T) {
-	p := New(t.TempDir())
-	p.Client = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
-		if r.URL.String() != "https://tile.openstreetmap.org/12/2138/1479.png" {
-			t.Fatalf("wrong plan tile: %s", r.URL)
-		}
-		if r.Referer() != "https://winegis.com/" || r.UserAgent() != "WineGIS/1.0 (+https://winegis.com/contact)" {
-			t.Fatal("missing service identity / original referrer")
-		}
-		if r.Header.Get("Cache-Control") != "" || r.Header.Get("Pragma") != "" {
-			t.Fatal("must not bypass upstream caches")
-		}
-		return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"image/png"}}, Body: io.NopCloser(strings.NewReader("plan tile"))}, nil
-	})}
-	mux := http.NewServeMux()
-	p.Routes(mux)
-	for _, want := range []string{"miss", "hit"} {
-		r := httptest.NewRequest("GET", "/ign/maps/italy-plan/12/2138/1479", nil)
-		r.Header.Set("Referer", "https://winegis.com/?scene=private-page-state")
-		w := httptest.NewRecorder()
-		mux.ServeHTTP(w, r)
-		if w.Code != 200 || w.Header().Get("X-Cache") != want {
-			t.Fatalf("%d %s", w.Code, w.Header().Get("X-Cache"))
-		}
+func TestOSMPlanIdentityAndXYZ(t *testing.T) {
+	// Italy (Piemonte) and Great Southern WA (Mount Barker).
+	for id, tile := range map[string]string{"italy-plan": "12/2138/1479", "au-plan": "12/3386/2468"} {
+		t.Run(id, func(t *testing.T) {
+			p := New(t.TempDir())
+			p.Client = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+				if r.URL.String() != "https://tile.openstreetmap.org/"+tile+".png" {
+					t.Fatalf("wrong plan tile: %s", r.URL)
+				}
+				if r.Referer() != "https://winegis.com/" || r.UserAgent() != "WineGIS/1.0 (+https://winegis.com/contact)" {
+					t.Fatal("missing service identity / original referrer")
+				}
+				if r.Header.Get("Cache-Control") != "" || r.Header.Get("Pragma") != "" {
+					t.Fatal("must not bypass upstream caches")
+				}
+				return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"image/png"}}, Body: io.NopCloser(strings.NewReader("plan tile"))}, nil
+			})}
+			mux := http.NewServeMux()
+			p.Routes(mux)
+			for _, want := range []string{"miss", "hit"} {
+				r := httptest.NewRequest("GET", "/ign/maps/"+id+"/"+tile, nil)
+				r.Header.Set("Referer", "https://winegis.com/?scene=private-page-state")
+				w := httptest.NewRecorder()
+				mux.ServeHTTP(w, r)
+				if w.Code != 200 || w.Header().Get("X-Cache") != want {
+					t.Fatalf("%d %s", w.Code, w.Header().Get("X-Cache"))
+				}
+			}
+		})
 	}
 }
