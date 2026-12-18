@@ -37,30 +37,8 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
 
-      - name: Block frame-by-frame rendering
-        run: |
-          node --test scripts/check-no-frame-render.test.mjs
-          npm --prefix web run check:no-frame-render
-
-      - name: Go
-        run: |
-          go vet ./...
-          go test ./...
-
-      - name: Contact notify email
-        run: python3 -m unittest discover -s deploy/terraform/contact_notify -p 'test_*.py'
-
-      - name: Support mail forward and SES SMTP password
-        run: |
-          python3 -m unittest discover -s deploy/terraform/support_forward -p 'test_*.py'
-          python3 -m unittest discover -s deploy -p 'ses_smtp_password_test.py'
-
-      - name: Web
-        run: cd web && npm ci && npm run typecheck && npm test
-
-      # Static feature-map, region-config and SEO checks. No browser and no deploy.
-      - name: Feature map, region config, and SEO
-        run: cd web && npm run check:features
+      - name: Check
+        run: ./scripts/check.sh
 
       # gitleaks-action needs pull-requests permission to list commits and only
       # scans the new range. The CLI scans all history and stays within
