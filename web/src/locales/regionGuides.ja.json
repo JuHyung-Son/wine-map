@@ -2027,6 +2027,26 @@
       ],
       "limitations": "区域はトスカーナ州のデータに基づきます。UGAの輪郭のうち五つはGIS境界、六つは協会の図式地図を写した推定なので、おおよその位置として扱ってください。輪郭はブドウ畑の登録や所有境界ではありません。"
     },
+    "great-southern": {
+      "title": "グレート・サザンのワイン地図：西オーストラリアの5つのサブリージョン",
+      "description": "グレート・サザンのAlbany、Denmark、Frankland River、Mount Barker、Porongurupの境界を比べ、DenmarkにあるSinglefile Winesの試飲施設を探してみましょう。",
+      "intro": "グレート・サザンは西オーストラリア州のSouth West Australiaゾーンに属するワイン産地です。南の海岸から内陸に向かって地図を動かし、産地内にある5つのサブリージョンの地理的表示（GI）の境界をたどってみましょう。",
+      "sections": [
+        {
+          "title": "DenmarkからAlbanyへ",
+          "text": "海沿いのDenmarkから海岸線を東へたどるとAlbanyがあります。地図の名前はワイン産地を指します。街から少しずつズームアウトして、それぞれの産地が内陸のどこまで広がるかを比べてみてください。"
+        },
+        {
+          "title": "内陸の3つの産地",
+          "text": "北西のFrankland Riverから東へ進むとMount Barker、続いてPorongurupがあります。通常の地図から衛星写真に切り替え、3つの産地の形と地形を見比べてみましょう。線は原産地を区切るもので、ワインの品質の格付けではありません。"
+        },
+        {
+          "title": "Denmarkの試飲施設",
+          "text": "Singlefile Wines Cellar Doorの住所は90 Walter Road, Denmark WA 6333です。ピンは訪問先を示しています。個々のワインに使ったブドウがどの畑で育ったかは、この位置からは分かりません。"
+        }
+      ],
+      "limitations": "地図上の境界はWine Australiaのデータを表示用に簡略化したものです。畑の所有権を示すものではありません。登録された境界の定義はWine Australiaの原文をご確認ください。"
+    },
     "etna": {
       "title": "エトナ ワイン地図：DOCとコントラーダ",
       "description": "エトナDOCを地図で探索。おおよそのDOCの輪郭、地図にあるコントラーダ、Rosso RiservaとBianco Superiore、参考データの限界を説明します。",

@@ -224,16 +224,16 @@ func (m *Mosaic) Tile(x, y uint32) []float32 {
 // h = R*256 + G + B/256 - 32768. Values are rounded to 0.1 m (the source
 // precision), which keeps the blue channel compressible.
 func EncodeTerrarium(v []float32) ([]byte, error) {
-	return encodeTerrarium(v, png.BestCompression)
+	return encodeTerrarium(v, TerrainSize, png.BestCompression)
 }
 
 // EncodeTerrariumFast trades size for speed (on-the-fly tiles).
-func EncodeTerrariumFast(v []float32) ([]byte, error) {
-	return encodeTerrarium(v, png.BestSpeed)
+func EncodeTerrariumFast(v []float32, size int) ([]byte, error) {
+	return encodeTerrarium(v, size, png.BestSpeed)
 }
 
-func encodeTerrarium(v []float32, level png.CompressionLevel) ([]byte, error) {
-	img := image.NewNRGBA(image.Rect(0, 0, TerrainSize, TerrainSize))
+func encodeTerrarium(v []float32, size int, level png.CompressionLevel) ([]byte, error) {
+	img := image.NewNRGBA(image.Rect(0, 0, size, size))
 	for i, h := range v {
 		e := math.Round(float64(h)*10)/10 + 32768
 		if e < 0 {

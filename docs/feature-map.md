@@ -85,6 +85,7 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `barolo` | Barolo | `/en/regions/barolo` |
 | `barbaresco` | Barbaresco | `/en/regions/barbaresco` |
 | `chianti-classico` | Chianti Classico | `/en/regions/chianti-classico` |
+| `great-southern` | Great Southern | `/en/regions/great-southern` |
 | `etna` | Etna | `/en/regions/etna` |
 
 ## 안내·정보 페이지

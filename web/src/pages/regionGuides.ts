@@ -173,6 +173,11 @@ export const REGION_GUIDES = [
     {name:"Consorzio Vino Chianti Classico · UGA", url:"https://www.chianticlassico.com/territorio/uga/"},
     {name:"Regione Toscana · Wine production zones", url:"https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip"},
   ]},
+  {slug:'great-southern', reviewed:'2026-12-18', label:'그레이트 서던 와인 지도', region:'great-southern', sources:[
+    {name:'Wine Australia · Great Southern Geographical Indication', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/great-southern-geographical-indication'},
+    {name:'Geographical Indications of Australia, © Wine Australia · CC BY 4.0', url:'https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer'},
+    {name:'Singlefile Wines · Denmark', url:'https://singlefilewines.com/pages/denmark'},
+  ]},
   {slug:'etna', reviewed:'2026-12-04', label:'에트나 와인 지도', region:'etna', sources:[
     {name:"Consorzio · Etna DOC specification (28 Feb 2023)", url:"https://thewinesofetna.com/wp-content/uploads/2023/03/DOC_ETNA___Disciplinare_28_02_23.pdf"},
     {name:"Consorzio Etna DOC · overview map", url:"https://wineinsicilycom.cdn-immedia.net/wp-content/uploads/2022/02/EXE_MAPPA_DOC_ETNA_IT.pdf"},

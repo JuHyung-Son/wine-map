@@ -4,13 +4,14 @@ import { infoPath } from "./pages/regionGuides";
 import { REGIONS, type RegionId } from "./regions";
 
 /** Wine-producing country of a mapped region. Fixed labels only; not the visitor's location. */
-export const VISIT_COUNTRIES = ["france", "italy", "spain", "united_states"] as const;
+export const VISIT_COUNTRIES = ["france", "italy", "spain", "united_states", "australia"] as const;
 export type VisitCountry = (typeof VISIT_COUNTRIES)[number];
 
 const COUNTRY = {
   barolo: "italy",
   barbaresco: "italy",
   "chianti-classico": "italy",
+  "great-southern": "australia",
   etna: "italy",
   ribera: "spain",
   rioja: "spain",

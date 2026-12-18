@@ -279,6 +279,7 @@
     { "id": "barolo", "label_en": "Barolo", "guide_slug": "barolo", "box": [7.88, 44.54, 8.08, 44.69] },
     { "id": "barbaresco", "label_en": "Barbaresco", "guide_slug": "barbaresco", "box": [8.01, 44.65, 8.15, 44.75] },
     { "id": "chianti-classico", "label_en": "Chianti Classico", "guide_slug": "chianti-classico", "box": [11.1, 43.3, 11.6, 43.73] },
+    { "id": "great-southern", "label_en": "Great Southern", "guide_slug": "great-southern", "box": [116.55, -35.16, 118.94, -34.1] },
     { "id": "etna", "label_en": "Etna", "guide_slug": "etna", "box": [14.78, 37.56, 15.25, 37.99] }
   ],
   "pages": [

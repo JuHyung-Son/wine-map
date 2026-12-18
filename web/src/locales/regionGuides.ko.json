@@ -2027,6 +2027,26 @@
       ],
       "limitations": "구역은 Regione Toscana 자료에서 가져왔습니다. UGA 윤곽 중 다섯 개는 GIS 경계이고 여섯 개는 협회의 도식 지도를 옮긴 추정이므로 대략적인 위치로 보세요. 윤곽은 포도밭 등록이나 소유 경계가 아닙니다."
     },
+    "great-southern": {
+      "title": "그레이트 서던 와인 지도: 서호주의 다섯 하위 산지",
+      "description": "그레이트 서던의 Albany, Denmark, Frankland River, Mount Barker, Porongurup 경계를 비교하고 Denmark에 있는 Singlefile Wines 시음장을 찾아보세요.",
+      "intro": "그레이트 서던은 서호주의 South West Australia 권역에 속한 와인 산지입니다. 남쪽 해안에서 내륙으로 지도를 옮겨 가며 그레이트 서던 안에 있는 다섯 하위 산지의 지리적 표시(GI) 경계를 살펴보세요.",
+      "sections": [
+        {
+          "title": "Denmark에서 Albany까지",
+          "text": "해안에서 Denmark를 찾고 해안선을 따라 동쪽으로 이동하면 Albany가 나옵니다. 지도에 적힌 지명은 와인 산지를 뜻합니다. 지도를 축소하면 두 산지가 내륙으로 얼마나 뻗어 있는지 보입니다."
+        },
+        {
+          "title": "내륙의 세 산지",
+          "text": "북서쪽에 있는 Frankland River에서 동쪽으로 이동하면 Mount Barker와 Porongurup을 차례로 만납니다. 일반 지도에서 위성 지도로 바꾸어 세 산지의 모양을 지형과 비교해 보세요. 경계는 원산지를 구분하며 와인의 품질 등급을 나타내지 않습니다."
+        },
+        {
+          "title": "Denmark의 시음장",
+          "text": "Singlefile Wines Cellar Door의 주소는 90 Walter Road, Denmark WA 6333입니다. 핀은 방문할 수 있는 시음장을 가리킵니다. 특정 와인에 쓰인 포도를 어디서 길렀는지는 이 위치만으로 알 수 없습니다."
+        }
+      ],
+      "limitations": "화면에 맞게 Wine Australia의 경계를 단순화했습니다. 포도밭 소유 경계는 표시하지 않습니다. 등록된 경계의 정의는 Wine Australia 원문을 확인하세요."
+    },
     "etna": {
       "title": "에트나 와인 지도: DOC와 콘트라다",
       "description": "에트나 DOC를 지도에서 살펴보세요. 근사한 DOC 윤곽, 지도에 있는 콘트라다, Rosso Riserva와 Bianco Superiore, 참고 자료의 한계를 설명합니다.",

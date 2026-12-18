@@ -16,11 +16,15 @@ type mapProvider struct {
 	bounds                   [4]float64
 }
 
+// OpenStreetMap standard tiles: XYZ .png paths and an origin-only Referer.
+const osmHost = "https://tile.openstreetmap.org"
+
 // Cover the full portrait overview so the shaded relief doesn't end mid-screen.
 var galiciaView = [4]float64{-9.7, 39.4, -5.8, 45.3}
 
 var mapProviders = map[string]mapProvider{
-	"italy-plan":          {"https://tile.openstreetmap.org", "", "", "image/png", 19, [4]float64{6.6, 35.4, 18.6, 47.2}},
+	"italy-plan":          {osmHost, "", "", "image/png", 19, [4]float64{6.6, 35.4, 18.6, 47.2}},
+	"au-plan":             {osmHost, "", "", "image/png", 19, [4]float64{112.5, -36.5, 129.5, -13.5}},
 	"it-piemonte-imagery": {"https://geomap.reteunitaria.piemonte.it", "/mapproxy/service", "rp_ortofoto_2010", "image/png", 18, [4]float64{7.5, 44.2, 8.6, 45.1}},
 	"it-toscana-imagery":  {"https://www502.regione.toscana.it", "/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt", "rt_ofc.5k21.32bit", "image/png", 19, [4]float64{10.5, 42.9, 12.0, 44.1}},
 	"italy-terrain":       {"https://s3.amazonaws.com", "/elevation-tiles-prod/terrarium", "", "image/png", 15, [4]float64{6.6, 35.4, 18.6, 47.2}},
@@ -60,8 +64,9 @@ func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	osm := provider.host == osmHost
 	path := fmt.Sprintf("%s/%d/%d/%d", provider.path, z, y, x)
-	if id == "italy-plan" || strings.HasSuffix(id, "-terrain") {
+	if osm || strings.HasSuffix(id, "-terrain") {
 		path = fmt.Sprintf("%s/%d/%d/%d.png", provider.path, z, x, y)
 	}
 	if provider.layer != "" {
@@ -82,7 +87,7 @@ func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
 	}
 	p.serve(func(r *http.Request) (resource, bool) {
 		referer := ""
-		if id == "italy-plan" {
+		if osm {
 			// OSM needs the actual web origin, not private page paths or query strings.
 			if u, err := url.Parse(r.Referer()); err == nil && (u.Scheme == "https" || u.Scheme == "http") && u.Host != "" {
 				referer = u.Scheme + "://" + u.Host + "/"

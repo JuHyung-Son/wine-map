@@ -28,7 +28,7 @@ export interface OriginDefinition {
   country: string;
   region_id: string;
   name: string;
-  designation: 'DOCG' | 'DOC' | 'IGT' | 'DO';
+  designation: 'DOCG' | 'DOC' | 'IGT' | 'DO' | 'GI';
   geography: {term: string; description: string};
   wine: {terms: string[]; description: string};
   units_status: 'not_collected' | 'partial' | 'complete';
@@ -42,7 +42,7 @@ export interface GeographicalUnit {
   id: string;
   origin_id: string;
   name: string;
-  kind: 'MGA' | 'UGA' | 'Contrada' | 'Sottozona' | 'Subzona';
+  kind: 'MGA' | 'UGA' | 'Contrada' | 'Sottozona' | 'Subzona' | 'Subregion';
   municipality?: string;
   boundary: OriginBoundary | null;
   sources: OriginSource[];
@@ -55,4 +55,4 @@ export interface OriginCatalog {
 // The same content file is validated by the server loader and catalog tests.
 export const ORIGIN_CATALOG = catalog as OriginCatalog;
 export const ORIGINS = Object.fromEntries(ORIGIN_CATALOG.origins.map(o => [o.id,o]));
-export const euOriginScheme = (designation: OriginDefinition['designation']) => designation === 'IGT' ? 'IGP / PGI' : 'DOP / PDO';
+export const euOriginScheme = (designation: OriginDefinition['designation']) => designation === 'GI' ? null : designation === 'IGT' ? 'IGP / PGI' : 'DOP / PDO';
