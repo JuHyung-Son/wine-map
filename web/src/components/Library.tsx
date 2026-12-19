@@ -49,8 +49,10 @@ export function LibrarySection({ onOpen, scenes, tab, onTab, onFilm, onSceneOpen
   const ctx = useContext(LibraryContext)!;
 
   const items = tab === "scenes" ? [] : ctx.data[tab];
-  return <section className="library" aria-label={translate("보관함")}>
-    <h2>{translate("보관함")}</h2>
+  const hasItems = ctx.data.saved.length + ctx.data.recent.length + scenes.saved.length > 0;
+  const [expanded, setExpanded] = useState(hasItems);
+  return <details className="library" open={expanded} onToggle={event => setExpanded(event.currentTarget.open)}>
+    <summary>{translate("보관함")}</summary>
     <div className="library-tabs">
       <button aria-pressed={tab === "saved"} onClick={() => onTab("saved")}>{translate("즐겨찾기")}</button>
       <button aria-pressed={tab === "scenes"} onClick={() => onTab("scenes")}>{translate("장면")}</button>
@@ -63,5 +65,5 @@ export function LibrarySection({ onOpen, scenes, tab, onTab, onFilm, onSceneOpen
     {tab === "recent" && items.length > 0 && <button className="link" onClick={ctx.clearRecent}>{translate("최근 기록 전체 삭제")}</button>}
     <p className="muted">{translate("이 브라우저에만 저장됩니다.")}</p>
     {ctx.storageError && <p role="status">{translate("브라우저에 저장하지 못했습니다. 현재 화면에서만 유지됩니다.")}</p>}
-  </section>;
+  </details>;
 }

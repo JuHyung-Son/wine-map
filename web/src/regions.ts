@@ -84,6 +84,7 @@ export const BEAUJOLAIS_CRUS: FranceCruLayer = {
 };
 
 export interface RegionConfig {
+  villageTree?: boolean;
   id: RegionId;
   france?: { color: string; detailColor?: string; crus?: FranceCruLayer };
   priorat?: PrioratIndex;
@@ -336,6 +337,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain: { view3d: true, dem: true, analysis: false, profile: false },
   },
   burgundy: {
+    villageTree: true,
     legendLayers: ["aoc-fill", "aoc-outline"],
     id: "burgundy",
     name: "부르고뉴",

@@ -20,7 +20,7 @@ import { USVineyardPanel } from "./components/USVineyardPanel";
 import { AVAPanel } from "./components/AVAPanel";
 import { regionTerrain } from "./map/terrainMode";
 import type { AVAIndex } from "./api";
-import type { Map as MLMap } from "maplibre-gl";
+import type { GeoJSONSource, Map as MLMap } from "maplibre-gl";
 import { ITEM_KINDS, readShare, shareURL, type LibraryItem } from "./library";
 import { LibraryContext, LibrarySection, useLibrary } from "./components/Library";
 import { mergedCommune, communeUnavailableLabel, districts, districtFeatures, districtBox, communeColor, communeName, placeName, cruVillage, cruBBox } from "./champagneGuide";
@@ -45,6 +45,7 @@ import { fieldPlaces, winePlaces } from "./wines";
 import { CHATEAU_CLASSES, CHATEAU_MID, CHATEAU_TOP, chateauColor, DEFAULT_LAYERS, type LayerToggles } from "./map/extraLayers";
 import { CLIMAT_REGION, REGION_LIST, REGIONS, geographyPick, regionOf, type RegionId } from "./regions";
 import { ComparePanel, MAX_COMPARE } from "./components/ComparePanel";
+import { DrawerRegions } from "./components/DrawerRegions";
 import { Drawer } from "./components/Drawer";
 import { FirstVisitHint } from "./components/FirstVisitHint";
 import { guideSeen, showCoach } from "./components/coachState";
@@ -199,7 +200,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   useEffect(() => {
     if (terrainRequested && terrainMode === false) setTerrain(false);
   }, [terrainRequested, terrainMode]);
-  const [feat, setFeat] = useState<{ kind: FeatureKind; id: string } | null>(null);
+  const [feat, setFeat] = useState<{ kind: FeatureKind; id: string; flyTo?: boolean } | null>(null);
   const [appellationStack, setAppellationStack] = useState<string[] | null>(null);
   const cp = useChampagne(feat?.kind === "parcel" || feat?.kind === "champagne-lieu" ? feat.id.slice(0,5) : undefined);
   const cpMap = useMemo(() => ({
@@ -654,7 +655,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         if (stack?.length) return stack;
         return prev?.includes(id) ? prev : null;
       });
-      setFeat({ kind, id });
+      setFeat({ kind, id, flyTo });
       setExtraName(kind === "lieudit" ? null : name);
       setPickHL({
         lieuxdits: kind === "lieudit" ? [id] : [],
@@ -874,6 +875,35 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     if (c?.bbox) fly(c.bbox);
     if(c) { setFeat({kind:"commune",id});setCollapsed(false); }
   };
+  // Municipal labels live in the map source, not in the regulatory place list.
+  useEffect(() => {
+    if (feat?.kind !== "municipality" || !feat.flyTo) return;
+    const [regionId, name] = JSON.parse(feat.id) as [RegionId, string];
+    const source = annotationMap?.getSource<GeoJSONSource>(`${regionId}-municipal-boundary`);
+    if (!source) return;
+    let active = true;
+    source.getData().then(data => {
+      if (!active || data.type !== "FeatureCollection") return;
+      const label = data.features.find(f => f.properties?.name === name && f.geometry.type === "Point");
+      if (label?.geometry.type === "Point") fly(ptBox(label.geometry.coordinates as LngLat));
+    }).catch(() => {}); // Keep the information panel available if the boundary failed to load.
+    return () => { active = false; };
+  }, [annotationMap, feat, fly]);
+
+  const selectDistrict = (id: string) => {
+    const box = districtBox(id);
+    if (!box) return;
+    clearExtra();
+    setFeat({kind: "district", id});
+    setCollapsed(false);
+    fly(box);
+  };
+  const pickAppellation = (id: string) => {
+    if (!id) return;
+    if (cfg.appellationKind === "climat") pickId(id);
+    else if (cfg.appellationKind !== "none") openFeature(cfg.appellationKind, id, true);
+  };
+
   const switchRegion = (r: RegionId) => {
     const next = REGIONS[r];
     if (r !== region) setKeptHighlights([]);
@@ -1163,7 +1193,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       />
       </Suspense>
 
-      {!narrow && reelsShortcut}
+      {!narrow && !drawer && reelsShortcut}
 
       <div className="top-left">
         <SearchBox
@@ -1197,10 +1227,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
               </span>
             ))}
             {cfg.parcelExplorer && <div className="champagne-controls">
-              <select className="chip appellation-select" aria-label={translate("상파뉴 지역 선택")} value="" onChange={e=>{
-                const id=e.target.value,box=districtBox(id);
-                if(box){clearExtra();setFeat({kind:"district",id});setCollapsed(false);fly(box);}
-              }}>
+              <select className="chip appellation-select" aria-label={translate("상파뉴 지역 선택")} value="" onChange={e => selectDistrict(e.target.value)}>
                 <option value="">{translate("주요 지역으로 이동")}</option>
                 {districts.map(d=><option key={d.id} value={d.id}>{locale==="ko"?d.ko:d.name}</option>)}
               </select>
@@ -1214,11 +1241,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
             {text(cfg.chips.flatMap((c) => {
               if (c === "origin") return [<button key="origin" className="chip" onClick={() => openFeature("region", cfg.id)}>{translate("산지 정보")}</button>];
               if (c === "appellations") return [
-                <select key="appellations" className="chip appellation-select" aria-label={translate(`${cfg.name} ${cfg.appellationLabel ?? "AOC"} 선택`)} value="" onChange={e => {
-                  if (!e.target.value) return;
-                  if (cfg.appellationKind === "climat") pickId(e.target.value);
-                  else if (cfg.appellationKind !== "none") openFeature(cfg.appellationKind, e.target.value, true);
-                }}>
+                <select key="appellations" className="chip appellation-select" aria-label={translate(`${cfg.name} ${cfg.appellationLabel ?? "AOC"} 선택`)} value="" onChange={e => pickAppellation(e.target.value)}>
                   <option value="">{translate(`${cfg.name} 전체 ${cfg.appellationLabel ?? "AOC"} · ${appellationGroups.reduce((n, g) => n + g.entries.length, 0)}개 항목`)}</option>
                   {appellationGroups.map(g => <optgroup key={g.label} label={translate(g.label)}>
                     {g.entries.map(e => <option key={e.id} value={e.id}>{e.label}</option>)}
@@ -1413,28 +1436,26 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           </>
         )}
         <LibrarySection onSceneOpen={scene=>{void openSavedScene(scene);}} onFilm={beginFilm} scenes={scenes} tab={libraryTab} onTab={setLibraryTab} onOpen={item => { void openItem(item); }} />
-        <button
-          className="drawer-action"
-          onClick={() => {
-            setStats(true);
-            setDrawer(false);
-          }}
-        >
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
-            <path d="M2 16h14M4 13V8M8 13V4M12 13v-3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>{translate(" 마을별 통계 ")}</button>
-        {text(index ? (
-          <Sidebar
-            tree={tree}
-            selected={selected}
-            onPick={(e) => {
-              pick(e, true);
-              setDrawer(false);
-            }}
-          />
-        ) : (
-          <p className="muted">{translate("불러오는 중…")}</p>
-        ))}
+        <DrawerRegions cfg={cfg} groups={appellationGroups} communes={cp.index?.communes ?? []}
+          onRegion={switchRegion}
+          onStats={() => { setStats(true); closeDrawer(); }}
+          onPick={id => { pickAppellation(id); closeDrawer(); }}
+          onDistrict={id => { selectDistrict(id); closeDrawer(); }}
+          onCommune={id => { selectCommune(id); closeDrawer(); }}
+          onFeature={(kind, id) => { openFeature(kind, id, true); closeDrawer(); }}>
+          {text(index ? (
+            <Sidebar
+              tree={tree}
+              selected={selected}
+              onPick={(e) => {
+                pick(e, true);
+                setDrawer(false);
+              }}
+            />
+          ) : (
+            <p className="muted">{translate("불러오는 중…")}</p>
+          ))}
+        </DrawerRegions>
       </Drawer>
 
       <div className="bottom-left">
