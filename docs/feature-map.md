@@ -38,7 +38,7 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | id | 도달 | 주요 선택자 | 정상 |
 |---|---|---|---|
 | `map` | `/?lang=en&debug` | `.map`, `.maplibregl-canvas`, `input[type='search']`, `.region-chips` | 캔버스와 스타일, 오류 알림 없음 |
-| `region-chips` | `/?lang=en&region={id}&debug` | `.region-seg [role=radio][aria-checked=true]` | 칩 이름이 영어 산지명, 카메라가 산지 상자 안 |
+| `region-chips` | `/?lang=en&region={id}&debug` | `.region-trigger` | 산지 버튼이 영어 산지명, 카메라가 산지 상자 안 |
 | `search` | 같은 지도의 검색창. `/` 키로 포커스 | `input[type='search']`, `#search-results` | `romanee conti` 입력 후 Enter로 결과 선택 |
 | `place-panel` | 검색 결과가 여는 상세 | `.place h2`, `.place-close` | 제목이 `Romanée-Conti`이고 닫힌다. 생산자·뀌베·산지 정보도 같은 `.place` |
 | `story` | 부르고뉴, 선택 없음 | `[role=group][aria-label='Tours and history']`, `.tour-card`, `.history-card` | Grand Cru tour와 History가 각각 카드를 연다 |

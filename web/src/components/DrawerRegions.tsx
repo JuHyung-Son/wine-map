@@ -2,19 +2,13 @@ import { useRef, useState, type ReactNode } from "react";
 import { drawerTree, filterBranches, type TreeProps } from "./drawerTree";
 import { translate, useLocale } from "../locale";
 import type { RegionId } from "../regions";
+import { regionCountry } from "../visitIntent";
 import { countries } from "./drawerCountries";
 
 interface Props extends TreeProps {
   children: ReactNode;
   onRegion: (id: RegionId) => void;
   onStats: () => void;
-}
-
-function Options({ title, children }: { title: string; children: ReactNode }) {
-  return <section>
-    <h3>{title}</h3>
-    <div className="drawer-options">{children}</div>
-  </section>;
 }
 
 function RegionContents(props: Props) {
@@ -68,13 +62,17 @@ export function DrawerRegions(props: Props) {
   return <nav className="drawer-regions" aria-label={translate("지역 탐색")}>
     {all ? <>
       <h2>{translate("모든 산지")}</h2>
-      {countries.map(country => <Options key={country.label} title={translate(country.label)}>
-        {country.regions.map(r => <button key={r.id} aria-current={r.id === props.cfg.id} onClick={event => {
-          event.currentTarget.closest(".drawer")?.scrollTo(0, 0);
-          props.onRegion(r.id);
-          setAll(false);
-        }}>{translate(r.name)}</button>)}
-      </Options>)}
+      {countries.map(country => <details key={country.id} name="drawer-country" className="drawer-group"
+        open={country.id === regionCountry(props.cfg.id)}>
+        <summary>{translate(country.label)} ({country.regions.length})</summary>
+        <div className="drawer-options">
+          {country.regions.map(r => <button key={r.id} aria-current={r.id === props.cfg.id} onClick={event => {
+            event.currentTarget.closest(".drawer")?.scrollTo(0, 0);
+            props.onRegion(r.id);
+            setAll(false);
+          }}>{translate(r.name)}</button>)}
+        </div>
+      </details>)}
     </> : <>
       <button className="drawer-back" onClick={() => setAll(true)}>‹ {translate("모든 산지")}</button>
       <h2>{translate(props.cfg.name)}</h2>

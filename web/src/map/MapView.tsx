@@ -2,6 +2,7 @@ import { applyLegendFilters, resetLegendPaint, type LegendFilterState } from "./
 import type { SunlightState } from "./sunlight";
 import { applySunlight, clearSunlight } from "./sunlightLayer";
 import {bindParcelScale} from "./parcelScale";
+import { viewportRegion } from "./regionViewport";
 import { shouldEnableTerrain } from "./terrainMode";
 import {bindProducerScale,producerLayers} from "./producerScale";
 import {bindSelection,type SelectionCache,type SelectionGeometry} from "./selection";
@@ -52,6 +53,7 @@ export interface FocusRequest {
   key: number;
   /** end in the 3D slope view */
   view3d?: boolean;
+  overview?: boolean;
 }
 
 /** Map area covered by floating panels, in px. */
@@ -83,6 +85,7 @@ interface Props {
   sunlight: SunlightState;
   onSunBearing: (bearing: number) => void;
   config: RegionConfig;
+  onManualRegion?: (id: RegionConfig["id"]) => void;
   terrain: boolean;
   terrainAvailable: boolean;
   /** no elevation grid for the region: 3D is a flat tilt that keeps the heading */
@@ -330,7 +333,7 @@ export function MapView(props: Props) {
       ...(props.initialBounds ? {bounds:props.initialBounds,fitBoundsOptions:{padding:
         window.matchMedia("(max-width: 720px)").matches ? props.config.mobilePadding ?? 40 : 40}} : {}),
       ...props.initialCamera,
-      minZoom: 5,
+      minZoom: 3, // Fit the full east-west extent of Australian regions on small desktops.
       maxZoom: 18,
       maxPitch: 75,
       maxBounds: [
@@ -384,6 +387,12 @@ export function MapView(props: Props) {
         .catch(() => { bordeauxShapes = false; });
     };
     map.on("moveend", loadBordeauxShapes);
+    map.on("moveend", event => {
+      const { config, filming, onManualRegion } = state.current;
+      if (!event.originalEvent || filming || !onManualRegion) return;
+      const id = viewportRegion(config.id, map.getCenter(), map.getZoom());
+      if (id) onManualRegion(id);
+    });
     map.on("load", loadBordeauxShapes);
     const seenErrors = new Set<string>();
     map.on("error", (event) => {
@@ -1026,7 +1035,7 @@ export function MapView(props: Props) {
     const map = mapRef.current;
     if (!map || !focus) return;
     const [w, s, e, n] = focus.bbox;
-    const tilt = focus.view3d
+    const tilt = focus.overview ? { pitch: 0, bearing: 0 } : focus.view3d
       ? VIEW_3D
       : state.current.terrain
         ? { pitch: Math.max(map.getPitch(), 50), bearing: map.getBearing() }
@@ -1040,7 +1049,7 @@ export function MapView(props: Props) {
         [w, s],
         [e, n],
       ],
-      { padding: { top: pad, right: side, bottom: pad + bottom, left: side + left }, maxZoom: 15.5, ...tilt },
+      { padding: { top: pad, right: side, bottom: pad + bottom, left: side + left }, maxZoom: focus.overview ? 6.9 : 15.5, ...tilt },
     );
     if (!cam) return;
     if (reduceMotion()) map.jumpTo({ ...cam, ...tilt });

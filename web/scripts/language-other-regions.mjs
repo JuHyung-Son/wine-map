@@ -1,4 +1,4 @@
-import { switchInDrawer } from './region-navigation.mjs';
+import { selectRegion, switchInDrawer } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { launch } from './browser.mjs';
@@ -80,10 +80,8 @@ try {
         await page.locator('.region-explore').click();
         await switchInDrawer(page, t(region));
       } else {
-        const radio = page.locator('.region-seg').getByRole('radio', {name: t(region), exact: true});
-        await radio.click();
-        assert.equal(await radio.getAttribute('aria-checked'), 'true', context);
-        if (region === cases.at(-1)[0]) assert.equal(await page.locator('.region-seg [role=radio]').count(), cases.length, 'Update language coverage when adding a region');
+        await selectRegion(page, t(region), false);
+        assert.equal(await page.locator('.region-trigger').textContent(), t(region), context);
       }
       if (lang !== 'ko') await noKorean(page.locator('body'), context + ': navigation');
       if (mobile) await page.keyboard.press('Escape');
@@ -113,7 +111,7 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'horizontal overflow');
 
     if (!mobile && lang !== 'ko') {
-      await page.getByRole('radio', {name: t('부르고뉴'), exact: true}).click();
+      await selectRegion(page, t('부르고뉴'), false);
       await page.getByRole('button', {name: strings['역사'], exact: true}).click();
       const history = page.locator('.history-card');
       await history.locator('.tl-pt').first().waitFor();

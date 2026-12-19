@@ -13,7 +13,7 @@ try {
   await p.addInitScript(value=>localStorage.setItem('winegis.basemap',value),lang==='en'?'plan':'satellite');
   await p.goto(`${base}/?debug&lang=${lang}`);
   await p.waitForFunction(()=>window.__map?.isStyleLoaded());
-  await p.locator('.region-seg').waitFor({state:width===390?'hidden':'visible'});
+  await p.locator('.region-picker').waitFor({state:width===390?'hidden':'visible'});
   assert.equal(await p.locator('.map-catalog,.explore-brand').count(),0);
   const box=await p.locator('.top-left').boundingBox();
   assert.ok(box&&box.x>0&&box.y>0&&box.height<250,'floating controls leave the map open');
@@ -30,7 +30,7 @@ try {
    const toggle=p.locator('.place-toggle');
    await toggle.click();
    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
-   await p.locator('.region-seg').waitFor({state:'visible'});
+   await p.locator('.region-picker').waitFor({state:'visible'});
    await toggle.click();
    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
    assert.equal(await p.locator('.region-chips').count(),0);

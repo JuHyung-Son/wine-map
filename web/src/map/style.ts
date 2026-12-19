@@ -501,8 +501,8 @@ function labelLayers(base: Basemap): LayerSpecification[] {
     },
     {
       id: "region-origin-label", type: "symbol", source: "regions",
-      filter: ["has", "regionId"], minzoom: 7, maxzoom: 15,
-      layout: {"text-field":["format",["get","name"],{},"\n",{},["get","designation"],{"font-scale":0.6}],"text-font":["Source Sans Pro Semibold"],"text-size":["interpolate",["linear"],["zoom"],8,20,10.5,28,12.5,18,14,15],"text-padding":16},
+      filter: ["has", "regionId"], maxzoom: 15,
+      layout: {"text-field":["format",["get","name"],{},"\n",{},["get","designation"],{"font-scale":0.6}],"text-font":["Source Sans Pro Semibold"],"text-size":["interpolate",["linear"],["zoom"],5,13,8,20,10.5,28,12.5,18,14,15],"text-padding":16},
       paint: {"text-color":ink,"text-halo-color":halo,"text-halo-width":2},
     },
     {

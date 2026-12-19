@@ -1,4 +1,4 @@
-import { switchInDrawer } from './region-navigation.mjs';
+import { selectRegion, switchInDrawer } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import { launch } from './browser.mjs';
 
@@ -68,7 +68,7 @@ try {
           await noKorean(dialog.locator('.drawer-regions'));
           await dismiss();
         } else {
-          await page.getByRole('radio', { name: region[index], exact: true }).click();
+          await selectRegion(page, region[index], false);
           const select = page.locator('.appellation-select');
           if (layer === 'bx-label') assert.equal(await select.getAttribute('aria-label'),
             lang === 'en' ? 'Select a Bordeaux AOC' : 'ボルドーのAOCを選択');

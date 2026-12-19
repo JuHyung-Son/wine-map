@@ -322,16 +322,16 @@ Artifacts: artifacts/verify/ (screenshots, summary.json, optional walkthrough.we
               if (rect.width < 80 || rect.height < 80 || !map.getStyle()?.layers?.length) return false;
               if (!map.loaded() || !map.areTilesLoaded() || map.isMoving()) return false;
               const center = map.getCenter();
-              const radio = document.querySelector(".region-seg [role=radio][aria-checked=true]");
+              const trigger = document.querySelector(".region-trigger");
               const inside = center.lng >= box[0] && center.lng <= box[2] && center.lat >= box[1] && center.lat <= box[3];
-              return inside && radio?.textContent?.trim() === label;
+              return inside && trigger?.textContent?.trim() === label;
             }, { label: region.label_en, box: region.box }, { timeout: 60000 });
           } catch (error) {
             const debug = await page.evaluate(() => {
               const map = window.__map;
               const center = map?.getCenter();
-              const radio = document.querySelector(".region-seg [role=radio][aria-checked=true]");
-              return { radio: radio?.textContent?.trim() || "", center: center ? [center.lng, center.lat] : null, fallback: Boolean(document.querySelector(".map-webgl-fallback")) };
+              const trigger = document.querySelector(".region-trigger");
+              return { region: trigger?.textContent?.trim() || "", center: center ? [center.lng, center.lat] : null, fallback: Boolean(document.querySelector(".map-webgl-fallback")) };
             }).catch(() => ({}));
             throw new Error(`${error instanceof Error ? error.message : error} ${JSON.stringify(debug)}`);
           }

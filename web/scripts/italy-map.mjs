@@ -36,7 +36,7 @@ try {
   // Manual camera exploration must not hide Italy labels while Burgundy is selected.
   await page.evaluate(center=>window.__map.jumpTo({center,zoom:10.5}),regions[0][3]);
   await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['region-origin-label']}).some(f=>f.properties.regionId==='barolo'));
-  const current=page.locator(mobile ? '.region-explore strong' : '.region-seg [aria-checked=true]');
+  const current=page.locator(mobile ? '.region-explore strong' : '.region-trigger');
   assert.equal(await current.innerText(),lang==='ko'?'부르고뉴':'Burgundy');
   for(const [id,ko,en,center,designation,geography] of regions) {
    await goRegion(lang==='ko'?ko:en);console.log('checking',width,lang,id);

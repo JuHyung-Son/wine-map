@@ -32,15 +32,16 @@
       "url": "/?lang=en&region={id}&debug",
       "steps": [
         "Open /?lang=en&region={id}&debug for a region id from regions below.",
-        "The region shortcut radiogroup (.region-seg [role=radio]) shows that region pressed.",
+        "The country and region buttons show the selected destination.",
         "The camera center sits inside that region's box. The same URL is the in-app way to open the map on a region; the guide page links here with ?lang=&region=."
       ],
       "selectors": {
-        "group": ".region-seg",
-        "radio": ".region-seg [role=radio][aria-checked=true]",
+        "group": ".region-picker",
+        "country": ".country-trigger",
+        "region": ".region-trigger",
         "panel": ".place"
       },
-      "working": "The pressed chip's text is the English region name and the map center is inside the region box."
+      "working": "The region button's text is the English region name and the map center is inside the region box."
     },
     {
       "id": "place-panel",

@@ -1622,25 +1622,44 @@ input:focus-visible,
 }
 
 /* ---------- region switch, Bordeaux, extra panels ---------- */
-.region-seg {
-  display: inline-flex;
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--paper);
-  box-shadow: var(--float-shadow);
+.region-picker {
+  display: flex;
   flex: none;
+  gap: 6px;
 }
 
-.region-seg button {
-  padding: 6px 12px;
-  font-size: 13px;
-  color: var(--ink-soft);
-}
-
-.region-seg button.on {
+.region-picker .chip::after { content: " ▾"; }
+.region-picker .region-trigger, .region-picker .chip[aria-expanded="true"] {
   background: var(--ink);
   color: var(--paper);
-  font-weight: 600;
+}
+
+#region-options {
+  position: fixed;
+  z-index: 10;
+  min-width: 160px;
+  padding: 5px;
+  border-radius: 14px;
+  box-shadow: var(--float-shadow);
+  background: var(--paper);
+  max-height: min(420px, 60dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#region-options button {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 9px;
+  text-align: left;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+#region-options button:is(:hover, :focus-visible, [aria-current="true"]) {
+  background: var(--wine);
+  color: var(--paper);
 }
 
 .region-chips .chip.on {

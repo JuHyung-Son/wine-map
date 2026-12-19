@@ -62,7 +62,7 @@ try {
    await page.locator('.kept-highlights li button').nth(2).click();
    await page.waitForFunction(async()=> (await window.__map.getSource('pick').getData()).features.length===1);
   }
-  const current=page.locator(mobile ? '.region-explore strong' : '.region-seg [aria-checked=true]');
+  const current=page.locator(mobile ? '.region-explore strong' : '.region-trigger');
   assert.equal(await current.innerText(),labels.napa);
   await selectRegion(page, labels.napa, mobile);
   await assertAreas();
