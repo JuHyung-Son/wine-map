@@ -6,12 +6,12 @@ assert.equal(new URL(base).hostname,'127.0.0.1');
 mkdirSync('.tmp/shots/seo',{recursive:true});
 const b=await launch();
 const entryGuides=[['burgundy','burgundy',[4.86,47.12]],['barolo','barolo',[7.98,44.615]],['napa-valley','napa',[-122.425,38.45]]];
-// Region guides listed in the sitemap (slug, map region id). Languedoc and the South-West stay indexable=false until
-// more areas are mapped (see web/guideQuality.ts), so they are checked separately below.
+// Region guides listed in the sitemap (slug, map region id).
 const guides=[...entryGuides.map(([slug,region])=>[slug,region]),
  ['bordeaux','bordeaux'],['champagne','champagne'],['rhone','rhone'],['sonoma','sonoma'],['willamette-valley','willamette'],
  ['alsace','alsace'],['beaujolais','beaujolais'],['loire-valley','loire'],['jura','jura'],['roussillon','roussillon'],
  ['provence','provence'],['savoie','savoie'],['corsica','corse'],['barbaresco','barbaresco'],['chianti-classico','chianti-classico'],
+ ['barossa','barossa'],['adelaide-hills','adelaide-hills'],['hunter','hunter'],
  ['great-southern','great-southern'],['etna','etna'],['priorat','priorat'],['ribera-del-duero','ribera'],['rioja','rioja'],
  ['languedoc','languedoc'],['southwest-france','sud-ouest']];
 const held=[];
@@ -35,8 +35,9 @@ try{
    assert.equal(await p.locator('meta[name=robots]').count(),0,'listed guide must be indexable');
    assert.equal(await p.locator('.region-map-link').getAttribute('href'),'/?lang='+lang+'&region='+region);
    assert.ok(sitemap.includes('https://winegis.com'+path));
-   // JavaScript is off here; the only script a guide may carry is the GA loader (seo.test.ts asserts the same).
-   assert.deepEqual(await p.locator('script').evaluateAll(a=>a.map(x=>x.getAttribute('src'))),['/google-tag.js']);
+   // Structured data is not executable JavaScript.
+   JSON.parse(await p.locator('script[type="application/ld+json"]').textContent());
+   assert.deepEqual(await p.locator('script:not([type="application/ld+json"])').evaluateAll(a=>a.map(x=>x.getAttribute('src'))),['/google-tag.js']);
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    await p.screenshot({path:'.tmp/shots/seo/'+slug+'-'+lang+'-'+(mobile?'mobile':'desktop')+'.png',fullPage:true});
    const other=lang==='en'?'ko':'en';await p.locator('.page-top a[hreflang="'+other+'"]').click();

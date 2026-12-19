@@ -24,13 +24,13 @@ COLORS = {
 TOLERANCE = 0.0001  # degrees
 
 
-def outline(area, neighbors):
+def outline(area, neighbors, tolerance=TOLERANCE):
     if not isinstance(area, Polygon) or area.interiors or not area.is_valid:
         raise ValueError("Unexpected Wine Australia GI polygon")
     # Denmark and Albany have a small overlap in the source. Keep every
     # vertex near a neighboring GI rather than inventing a common border.
     coords = list(area.exterior.coords)
-    keep = set(area.simplify(TOLERANCE).exterior.coords)
+    keep = set(area.simplify(tolerance).exterior.coords)
     vertices = points(coords)
     for neighbor in neighbors:
         if neighbor is not area and area.distance(neighbor) < 2 * TOLERANCE:

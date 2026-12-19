@@ -1,5 +1,8 @@
 import { expect, it } from "vitest";
 import baroloBoundary from "../../public/data/barolo-boundary.geojson?raw";
+import barossaBoundary from "../../public/data/barossa.geojson?raw";
+import adelaideHillsBoundary from "../../public/data/adelaide-hills.geojson?raw";
+import hunterBoundary from "../../public/data/hunter.geojson?raw";
 import greatSouthernBoundary from "../../public/data/great-southern.geojson?raw";
 import { FRANCE_OVERVIEW_END } from "./franceLayers";
 import { chooseMapHit, type HitQuery, type MapFeature } from "./pickHit";
@@ -118,6 +121,9 @@ it("still prefers a Burgundy climat over the basin fill", () => {
 });
 
 it.each([
+  ["barossa", barossaBoundary, "Barossa"],
+  ["adelaide-hills", adelaideHillsBoundary, "Adelaide Hills"],
+  ["hunter", hunterBoundary, "Hunter"],
   ["great-southern", greatSouthernBoundary, "Great Southern"],
   ["barolo", baroloBoundary, "Barolo DOCG"],
 ])("uses D_DO or falls back to name when hovering the %s boundary", (id, raw, name) => {

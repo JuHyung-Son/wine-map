@@ -173,6 +173,24 @@ export const REGION_GUIDES = [
     {name:"Consorzio Vino Chianti Classico · UGA", url:"https://www.chianticlassico.com/territorio/uga/"},
     {name:"Regione Toscana · Wine production zones", url:"https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip"},
   ]},
+  {slug:'barossa', reviewed:'2026-12-19', label:'바로사 와인 지도', region:'barossa', sources:[
+    {name:'Wine Australia · Barossa', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/barossa-geographical-indication'},
+    {name:'Wine Australia · Barossa Valley', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/barossa-valley-geographical-indication'},
+    {name:'Wine Australia · Eden Valley', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/eden-valley-geographical-indication'},
+    {name:'Wine Australia · High Eden', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/high-eden-geographical-indication'},
+  ]},
+  {slug:'adelaide-hills', reviewed:'2026-12-19', label:'애들레이드 힐스 와인 지도', region:'adelaide-hills', sources:[
+    {name:'Wine Australia · Adelaide Hills', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/adelaide-hills-geographical-indication'},
+    {name:'Wine Australia · Lenswood', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/lenswood-geographical-indication'},
+    {name:'Wine Australia · Piccadilly Valley', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/piccadilly-valley-geographical-indication'},
+    {name:'Geological Survey of South Australia · SARIG SA Geology 1:100,000 · CC BY 4.0', url:'https://sarigdata.pir.sa.gov.au/geoserver/wfs?service=WFS&request=GetCapabilities'},
+  ]},
+  {slug:'hunter', reviewed:'2026-12-19', label:'헌터 와인 지도', region:'hunter', sources:[
+    {name:'Wine Australia · Hunter', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/hunter-geographical-indication'},
+    {name:'Wine Australia · Pokolbin', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/pokolbin-geographical-indication'},
+    {name:'Wine Australia · Broke Fordwich', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/broke-fordwich-geographical-indication'},
+    {name:'Wine Australia · Upper Hunter Valley', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/upper-hunter-valley-geographical-indication'},
+  ]},
   {slug:'great-southern', reviewed:'2026-12-18', label:'그레이트 서던 와인 지도', region:'great-southern', sources:[
     {name:'Wine Australia · Great Southern Geographical Indication', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/great-southern-geographical-indication'},
     {name:'Geographical Indications of Australia, © Wine Australia · CC BY 4.0', url:'https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer'},

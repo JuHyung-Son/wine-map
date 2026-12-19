@@ -24,7 +24,7 @@ func TestOriginCatalog(t *testing.T) {
 	if err := validateOriginCatalog(c); err != nil {
 		t.Fatal(err)
 	}
-	if len(c.Origins) != 8+5+1 || len(c.Units) != 391+10+5 {
+	if len(c.Origins) != 8+5+4 || len(c.Units) != 391+10+13 {
 		t.Fatal("unexpected collection scope")
 	}
 	for _, o := range c.Origins {
@@ -34,7 +34,7 @@ func TestOriginCatalog(t *testing.T) {
 			}
 			continue
 		}
-		if (o.Boundary != nil) != set("barolo", "barbaresco", "chianti-classico", "etna", "great-southern")[o.ID] || !set("not_collected", "partial", "complete")[o.UnitsStatus] {
+		if (o.Boundary != nil) != set("barolo", "barbaresco", "chianti-classico", "etna", "great-southern", "barossa", "adelaide-hills", "hunter")[o.ID] || !set("not_collected", "partial", "complete")[o.UnitsStatus] {
 			t.Fatal("unreviewed boundary or collection claim")
 		}
 	}

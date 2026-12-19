@@ -634,6 +634,156 @@
         "description": "단일 GI를 표시하려면 와인의 85% 이상이 해당 산지에서 나와야 합니다."
       },
       "units_status": "complete"
+    },
+    {
+      "id": "barossa",
+      "name": "Barossa",
+      "boundary": {
+        "url": "/data/barossa.geojson",
+        "meaning": "appellation",
+        "source": {
+          "name": "Wine Australia · GI Zone",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/2",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          138.743409,
+          -34.80786,
+          139.263314,
+          -34.306639
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · Barossa",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/barossa-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        {
+          "name": "Wine Australia · Blending rules",
+          "url": "https://www.wineaustralia.com/news/articles/the-blending-rules",
+          "type": "official",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "country": "AU",
+      "region_id": "barossa",
+      "designation": "GI",
+      "geography": {
+        "term": "Region / Subregion",
+        "description": "바로사 존에는 바로사 밸리와 이든 밸리 두 산지가 있습니다. 하이 이든은 이든 밸리의 하위 산지입니다."
+      },
+      "wine": {
+        "terms": [
+          "GI"
+        ],
+        "description": "단일 GI를 표시하려면 와인의 85% 이상이 해당 산지에서 나와야 합니다."
+      },
+      "units_status": "complete"
+    },
+    {
+      "id": "adelaide-hills",
+      "name": "Adelaide Hills",
+      "boundary": {
+        "url": "/data/adelaide-hills.geojson",
+        "meaning": "appellation",
+        "source": {
+          "name": "Wine Australia · GI Region",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/1",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          138.578661,
+          -35.349504,
+          139.083929,
+          -34.687843
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · Adelaide Hills",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/adelaide-hills-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        {
+          "name": "Wine Australia · Blending rules",
+          "url": "https://www.wineaustralia.com/news/articles/the-blending-rules",
+          "type": "official",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "country": "AU",
+      "region_id": "adelaide-hills",
+      "designation": "GI",
+      "geography": {
+        "term": "Subregion",
+        "description": "애들레이드 힐스의 하위 산지는 렌즈우드와 피카딜리 밸리입니다."
+      },
+      "wine": {
+        "terms": [
+          "GI"
+        ],
+        "description": "단일 GI를 표시하려면 와인의 85% 이상이 해당 산지에서 나와야 합니다."
+      },
+      "units_status": "complete"
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter",
+      "boundary": {
+        "url": "/data/hunter.geojson",
+        "meaning": "appellation",
+        "source": {
+          "name": "Wine Australia · GI Region",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/1",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          149.674782,
+          -33.138952,
+          151.832503,
+          -31.602994
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · Hunter",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/hunter-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        {
+          "name": "Wine Australia · Blending rules",
+          "url": "https://www.wineaustralia.com/news/articles/the-blending-rules",
+          "type": "official",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "country": "AU",
+      "region_id": "hunter",
+      "designation": "GI",
+      "geography": {
+        "term": "Subregion",
+        "description": "헌터의 하위 산지는 포콜빈, 브로크 포드위치, 어퍼 헌터 밸리입니다."
+      },
+      "wine": {
+        "terms": [
+          "GI"
+        ],
+        "description": "단일 GI를 표시하려면 와인의 85% 이상이 해당 산지에서 나와야 합니다."
+      },
+      "units_status": "complete"
     }
   ],
   "units": [
@@ -14739,6 +14889,262 @@
         }
       ],
       "origin_id": "great-southern",
+      "kind": "Subregion"
+    },
+    {
+      "id": "barossa-barossa-valley",
+      "name": "Barossa Valley",
+      "boundary": {
+        "url": "/data/barossa-subregions.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Wine Australia · GI Region",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/1",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          138.82487,
+          -34.712893,
+          139.122992,
+          -34.350497
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · Barossa Valley",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/barossa-valley-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "origin_id": "barossa",
+      "kind": "Region"
+    },
+    {
+      "id": "barossa-eden-valley",
+      "name": "Eden Valley",
+      "boundary": {
+        "url": "/data/barossa-subregions.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Wine Australia · GI Region",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/1",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          138.937651,
+          -34.775495,
+          139.193806,
+          -34.407465
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · Eden Valley",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/eden-valley-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "origin_id": "barossa",
+      "kind": "Region"
+    },
+    {
+      "id": "barossa-high-eden",
+      "name": "High Eden",
+      "boundary": {
+        "url": "/data/barossa-subregions.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Wine Australia · GI Subregion",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/0",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          138.981314,
+          -34.682492,
+          139.055196,
+          -34.585667
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · High Eden",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/high-eden-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "origin_id": "barossa",
+      "kind": "Subregion"
+    },
+    {
+      "id": "adelaide-hills-lenswood",
+      "name": "Lenswood",
+      "boundary": {
+        "url": "/data/adelaide-hills-subregions.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Wine Australia · GI Subregion",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/0",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          138.779192,
+          -34.964091,
+          138.866741,
+          -34.887174
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · Lenswood",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/lenswood-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "origin_id": "adelaide-hills",
+      "kind": "Subregion"
+    },
+    {
+      "id": "adelaide-hills-piccadilly-valley",
+      "name": "Piccadilly Valley",
+      "boundary": {
+        "url": "/data/adelaide-hills-subregions.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Wine Australia · GI Subregion",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/0",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          138.702135,
+          -35.015266,
+          138.790588,
+          -34.93305
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · Piccadilly Valley",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/piccadilly-valley-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "origin_id": "adelaide-hills",
+      "kind": "Subregion"
+    },
+    {
+      "id": "hunter-pokolbin",
+      "name": "Pokolbin",
+      "boundary": {
+        "url": "/data/hunter-subregions.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Wine Australia · GI Subregion",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/0",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          151.232879,
+          -32.863318,
+          151.358474,
+          -32.668227
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · Pokolbin",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/pokolbin-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "origin_id": "hunter",
+      "kind": "Subregion"
+    },
+    {
+      "id": "hunter-broke-fordwich",
+      "name": "Broke Fordwich",
+      "boundary": {
+        "url": "/data/hunter-subregions.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Wine Australia · GI Subregion",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/0",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          150.877102,
+          -32.952186,
+          151.224976,
+          -32.564388
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · Broke Fordwich",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/broke-fordwich-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "origin_id": "hunter",
+      "kind": "Subregion"
+    },
+    {
+      "id": "hunter-upper-hunter-valley",
+      "name": "Upper Hunter Valley",
+      "boundary": {
+        "url": "/data/hunter-subregions.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Wine Australia · GI Subregion",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/0",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          150.251722,
+          -32.617818,
+          151.461102,
+          -31.602995
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · Upper Hunter Valley",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/upper-hunter-valley-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "origin_id": "hunter",
       "kind": "Subregion"
     }
   ]

@@ -114,7 +114,7 @@ export function drawerTree({ cfg, groups, entries, communes, onPick, onFeature, 
     for (const u of units) {
       const key = u.municipality ?? origin.id;
       if (!branches.has(key)) {
-        const title = u.municipality ? u.municipality + " · " + u.kind : u.kind;
+        const title = u.municipality ? u.municipality + " · " + u.kind : origin.geography.term;
         branches.set(key, { title, rows: [] });
       }
       branches.get(key)!.rows.push({
