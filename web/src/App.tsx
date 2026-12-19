@@ -426,7 +426,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const regions = useMemo(() => {
     const labels = regionLabels(index?.entries ?? [], Object.fromEntries(Object.entries(index?.regions ?? {}).map(([id, name]) => [id, translate(name)])));
     for (const r of REGION_LIST) for (const label of (r.france ? [] : r.overviewLabels ?? [])) labels.features.push({
-      type: "Feature", properties: { id: `${r.id}-${label.id}`, name: translate(label.name), ...(r.originClassification ? {regionId:r.id, designation:r.originClassification.designation} : {}) },
+      type: "Feature", properties: { id: `${r.id}-${label.id}`, name: translate(label.name), ...(r.originClassification ? {regionId:r.id, designation:r.originClassification.designation, minzoom:r.originLabelMinZoom ?? 7} : {}) },
       geometry: { type: "Point", coordinates: label.center },
     });
     return labels;

@@ -195,6 +195,16 @@ export const REGION_GUIDES = [
     {name:'Margaret River Wine Association · Climate & Coastal Influence', url:'https://margaretriver.wine/climate/'},
     {name:'Wine Australia · Semillon and Sauvignon Blanc', url:'https://www.wineaustralia.com/getmedia/2271bb09-fa7b-4238-b2e8-632452ca3020/AWD_SemSauvBlanc_FacilitatorGuide_1.pdf'},
   ]},
+  {slug:'yarra-valley', reviewed:'2026-12-19', label:'야라 밸리 와인 지도', region:'yarra-valley', sources:[
+    {name:'Wine Australia · Yarra Valley', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/yarra-valley-geographical-indication'},
+    {name:'Wine Yarra Valley · Our Wine Region', url:'https://wineyarravalley.com.au/yarra-valley-wine-region/'},
+  ]},
+  {slug:'tasmania', reviewed:'2026-12-19', label:'태즈메이니아 와인 지도', region:'tasmania', sources:[
+    {name:'Wine Australia · Tasmania', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/tasmania-geographical-indication'},
+    {name:'Wine Australia · Tasmania Facilitator Guide', url:'https://www.wineaustralia.com/getmedia/28533e0f-d6fd-47b9-841e-c73be266e70a/AWD_Tasmania_FacilitatorGuide_1.pdf?ext=.pdf'},
+    {name:'Wine Tasmania · Wine Trails 2026', url:'https://winetasmania.com.au/uploads/general/2026-Wine-Trails-compressed.pdf'},
+    {name:'Wine Tasmania · Welcome to Pinot Isle', url:'https://winetasmania.com.au/best-pinot-noir'},
+  ]},
   {slug:'hunter', reviewed:'2026-12-19', label:'헌터 와인 지도', region:'hunter', sources:[
     {name:'Wine Australia · Hunter', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/hunter-geographical-indication'},
     {name:'Wine Australia · Pokolbin', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/pokolbin-geographical-indication'},

@@ -67,6 +67,8 @@ func TestAustraliaTerrain(t *testing.T) {
 	testTerrainArchive(t, "hunter-terrain", 256, "Mapzen Terrain Tiles")
 	testTerrainArchive(t, "mclaren-vale-terrain", 256, "Mapzen Terrain Tiles")
 	testTerrainArchive(t, "margaret-river-terrain", 256, "Mapzen Terrain Tiles")
+	testTerrainArchive(t, "yarra-valley-terrain", 256, "Mapzen Terrain Tiles")
+	testTerrainArchive(t, "tasmania-terrain", 256, "Mapzen Terrain Tiles")
 }
 
 func testTerrainArchive(t *testing.T, name string, tileSize int, attribution string) {

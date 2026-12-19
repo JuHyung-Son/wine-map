@@ -23,7 +23,7 @@ var galiciaView = [4]float64{-9.7, 39.4, -5.8, 45.3}
 
 var mapProviders = map[string]mapProvider{
 	"italy-plan":          {osmHost, "", "", "image/png", 19, [4]float64{6.6, 35.4, 18.6, 47.2}},
-	"au-plan":             {osmHost, "", "", "image/png", 19, [4]float64{112.5, -36.5, 152.5, -13.5}},
+	"au-plan":             {osmHost, "", "", "image/png", 19, [4]float64{112.5, -45, 152.5, -13.5}},
 	"it-piemonte-imagery": {"https://geomap.reteunitaria.piemonte.it", "/mapproxy/service", "rp_ortofoto_2010", "image/png", 18, [4]float64{7.5, 44.2, 8.6, 45.1}},
 	"it-toscana-imagery":  {"https://www502.regione.toscana.it", "/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt", "rt_ofc.5k21.32bit", "image/png", 19, [4]float64{10.5, 42.9, 12.0, 44.1}},
 	"world":               {"https://services.arcgisonline.com", "/ArcGIS/rest/services/World_Imagery/MapServer/tile", "", "image/jpeg", 19, [4]float64{-180, -90, 180, 90}},
