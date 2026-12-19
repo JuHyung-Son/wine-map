@@ -60,8 +60,11 @@ func TestUnifiedFranceTerrain(t *testing.T) {
 	testTerrainArchive(t, "france-terrain-unified", tiles.TerrainSize, "IGN RGE ALTI")
 }
 
-func TestGreatSouthernTerrain(t *testing.T) {
+func TestAustraliaTerrain(t *testing.T) {
 	testTerrainArchive(t, "great-southern-terrain", 256, "Mapzen Terrain Tiles")
+	testTerrainArchive(t, "barossa-terrain", 256, "Mapzen Terrain Tiles")
+	testTerrainArchive(t, "adelaide-hills-terrain", 256, "Mapzen Terrain Tiles")
+	testTerrainArchive(t, "hunter-terrain", 256, "Mapzen Terrain Tiles")
 }
 
 func testTerrainArchive(t *testing.T, name string, tileSize int, attribution string) {

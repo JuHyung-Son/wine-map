@@ -13,7 +13,7 @@ import type { ParcelViewport } from "../champagne";
 import type { ChampagneMapData } from "./champagneLayers";
 import { getLocale, translate, useLocale } from "../locale";
 import { useEffect, useRef, useState } from "react";
-import { REGIONS, type RegionConfig } from "../regions";
+import { GEOLOGY_LAYERS, REGIONS, type RegionConfig } from "../regions";
 import * as maplibregl from "maplibre-gl";
 import type { Map as MLMap, StyleSpecification } from "maplibre-gl";
 import type { FeatureCollection } from "geojson";
@@ -498,6 +498,11 @@ export function MapView(props: Props) {
       });
     };
     const soilAt = (point: maplibregl.PointLike) => {
+      for (const g of GEOLOGY_LAYERS) {
+        if (!shown(g.id)) continue;
+        const rock = map.queryRenderedFeatures(point, {layers:[g.id]})[0]?.properties;
+        if (rock) return `${translate(g.legend.title)}: ${translate(rock.group)} · ${rock.name}`;
+      }
       if (!shown("geol-fill")) return "";
       const f = map.queryRenderedFeatures(point, { layers: ["geol-fill"] })[0];
       const u = f ? state.current.geolLegend[f.properties.n as number] : undefined;
@@ -873,7 +878,7 @@ export function MapView(props: Props) {
   // Layer card toggles and the château markers.
   useEffect(() => {
     const map = mapRef.current;
-    if (map) whenReady(map, () => applyToggles(map, state.current.layers));
+    if (map) whenReady(map, () => applyToggles(map, state.current.layers, GEOLOGY_LAYERS));
   }, [props.layers]);
   useEffect(() => {
     const map = mapRef.current;

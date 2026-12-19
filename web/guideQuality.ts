@@ -32,7 +32,8 @@ const mappedOrigin = (id: string) => origins.units.filter(u => u.origin_id === i
 export function mappedAreas(region: string): number | null {
   const french = frenchRegions.find(r => r.id === region);
   if (french) return french.entries.filter(e => e.inao_ids.length > 0).length;
-  if (["barolo", "barbaresco", "chianti-classico", "etna", "great-southern"].includes(region)) return mappedOrigin(region);
+  if (origins.origins.some(o => o.id === region && o.designation === "GI") ||
+      ["barolo", "barbaresco", "chianti-classico", "etna"].includes(region)) return mappedOrigin(region);
   if (region === "priorat") return PRIORAT_VILLAGES.length;
   const appellations = origins.origins.filter(o => o.region_id === region && o.boundary);
   if (appellations.length) return appellations.reduce((total, o) => total + 1 + mappedOrigin(o.id), 0);
@@ -55,6 +56,9 @@ export function shortfalls(guide: RegionGuide): string[] {
   }
   if (new Set(guide.sources.map(s => s.url)).size < QUALITY.minSources) reasons.push("sources");
   const areas = mappedAreas(guide.region);
-  if (areas !== null && areas < QUALITY.minMappedAreas) reasons.push("mapped-areas");
+  // A complete GI can have fewer than four officially registered subdivisions.
+  const completeGI = origins.origins.some(o => o.id === guide.region && o.designation === "GI" &&
+    o.units_status === "complete" && o.boundary && areas !== null && areas > 0 && areas === origins.units.filter(u => u.origin_id === o.id).length);
+  if (!completeGI && areas !== null && areas < QUALITY.minMappedAreas) reasons.push("mapped-areas");
   return reasons;
 }

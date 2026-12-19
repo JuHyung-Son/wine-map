@@ -40,7 +40,7 @@ export const FRANCE_ELEVATION: NonNullable<RegionConfig["elevation"]> = {
 };
 
 export type FranceRegionId = typeof FRANCE_REGION_SPECS[number][0];
-export type RegionId = "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
+export type RegionId = "barossa" | "adelaide-hills" | "hunter" | "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
 
 /** A map overlay that needs region-specific data. */
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro" | "crus";
@@ -102,6 +102,7 @@ export interface RegionConfig {
   /** On-screen base tiles only; independent of the active navigation region. */
   planBackground?: { id: string; tiles: string; bounds: BBox; attribution: string; maxzoom: number };
   satelliteBackground?: RegionConfig["planBackground"];
+  geology?: {id:string; url:string; attribution:string; legend:LegendRow};
   geographicalBoundaries?: {id:string;url:string;tiles?:string;bounds?:[number,number,number,number];attribution:string;legend:LegendRow;minzoom?:number;labelMinzoom?:number;compactLabels?:boolean;color?:string;fillOpacity?:number};
   contextMap?: { id: string; url: string; attribution: string; legend: LegendRow };
   detailZoom?: number;
@@ -157,7 +158,7 @@ const OSM_PLAN = {
   maxzoom: 19,
   attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
 };
-const WA_BOUNDS: BBox = [112.5, -36.5, 129.5, -13.5];
+const AU_BOUNDS: BBox = [112.5, -36.5, 152.5, -13.5];
 const WINE_AUSTRALIA = '<a href="https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer">Geographical Indications of Australia, © Wine Australia</a> · simplified · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>';
 const PIEMONTE_IMAGERY: NonNullable<RegionConfig["satelliteBackground"]> = {
  id:"it-piemonte-imagery", tiles:"/ign/maps/it-piemonte-imagery/{z}/{x}/{y}", bounds:[7.5,44.2,8.6,45.1], maxzoom:18,
@@ -204,6 +205,41 @@ const FRANCE_REGIONS = Object.fromEntries(FRANCE_REGION_SPECS.map(([id, name, ce
   },
 ])) as Record<FranceRegionId, RegionConfig>;
 
+const SARIG = {
+  id: "adelaide-hills-geology", url: "/data/adelaide-hills-geology.geojson",
+  attribution: '<a href="https://sarigdata.pir.sa.gov.au/geoserver/wfs?service=WFS&amp;request=GetCapabilities">Geological Survey of South Australia · SARIG SA Geology 1:100,000</a> · clipped and simplified · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>',
+  legend: {name:"지표 지질", title:"지표 지질", items:[
+    ["#f0d98a","모래·사암"], ["#8fb6dc","석회암"], ["#e59a9a","화성암"],
+    ["#b9a5ee","변성암"], ["#9fc48f","실트암·이암·셰일"], ["#d8d8d8","기타 암석·퇴적물"],
+  ]},
+} satisfies NonNullable<RegionConfig["geology"]>;
+
+function australianGI(id: RegionId, name: string, box: BBox, center: [number, number],
+  bounds: BBox, items: LegendRow["items"], geology?: RegionConfig["geology"]): RegionConfig {
+  const origin = ORIGINS[id];
+  const title = origin.geography.term === "Subregion" ? "GI 하위 산지" : "GI 산지·하위 산지";
+  return {
+    id, name, box, originClassification: origin, geology,
+    overviewLabels: [{id:"origin", name, center}],
+    boundary: {url:`/data/${id}.geojson`, color:"#e8bf69", attribution:WINE_AUSTRALIA},
+    geographicalBoundaries: {
+      id:`${id}-subregions`, url:`/data/${id}-subregions.geojson`, attribution:WINE_AUSTRALIA,
+      minzoom:6, labelMinzoom:6, compactLabels:true, fillOpacity:0.18,
+      legend:{name:title, title, items},
+    },
+    areaLabel:"산지·지리 구역", areaHint:"", legendLayers:[`${id}-boundary-outline`],
+    areaLegend:{name:"GI", title:"GI", items:[["#e8bf69",origin.name]], note:"색상은 품질 등급을 뜻하지 않습니다."},
+    planBackground:{...OSM_PLAN, id:"au-plan", tiles:"/ign/maps/au-plan/{z}/{x}/{y}", bounds:AU_BOUNDS},
+    satelliteBackground:{id:"au-imagery", tiles:"/ign/maps/world/{z}/{x}/{y}", bounds:AU_BOUNDS, maxzoom:18,
+      attribution:"Source: Esri, Microsoft, Vantor, Earthstar Geographics, and the GIS User Community"},
+    elevation:{tiles:`/tiles/${id}-terrain/{z}/{x}/{y}.png`, bounds,
+      encoding:"terrarium", maxzoom:13, tileSize:256,
+      attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
+    terrain:{view3d:true, dem:true, analysis:false, profile:false},
+    overlays:geology ? ["soil"] : ["domaines"], chips:["origin"], appellationKind:"none", features:[],
+  };
+}
+
 export const REGIONS: Record<RegionId, RegionConfig> = {
   barolo: {
     ...ITALY_EXPLORATION, satelliteBackground:PIEMONTE_IMAGERY, id:"barolo", name:"바롤로", box:[7.88,44.54,8.08,44.69],
@@ -232,30 +268,15 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     overviewLabels:[{id:"origin",name:"키안티 클라시코",center:[11.35,43.52]}],
     originClassification:ORIGINS["chianti-classico"],
   },
-  "great-southern": {
-    id: "great-southern", name: "그레이트 서던", box: [116.55, -35.16, 118.94, -34.10],
-    originClassification: ORIGINS["great-southern"],
-    overviewLabels: [{id:"origin", name:"그레이트 서던", center:[117.74, -34.32]}],
-    boundary: {url:"/data/great-southern.geojson", color:"#e8bf69", attribution:WINE_AUSTRALIA},
-    geographicalBoundaries: {
-      id:"great-southern-subregions", url:"/data/great-southern-subregions.geojson", attribution:WINE_AUSTRALIA,
-      minzoom:6, labelMinzoom:6, compactLabels:true, fillOpacity:0.18,
-      legend:{name:"GI 하위 산지", title:"GI 하위 산지", items:[
-        ["#e8ad66","Albany"], ["#68c9bd","Denmark"], ["#c2d580","Frankland River"],
-        ["#ec94ac","Mount Barker"], ["#b9a5ee","Porongurup"],
-      ]},
-    },
-    areaLabel:"산지·지리 구역", areaHint:"", legendLayers:["great-southern-boundary-outline"],
-    areaLegend:{name:"GI", title:"GI", items:[["#e8bf69","Great Southern"]], note:"색상은 품질 등급을 뜻하지 않습니다."},
-    planBackground:{...OSM_PLAN, id:"au-plan", tiles:"/ign/maps/au-plan/{z}/{x}/{y}", bounds:WA_BOUNDS},
-    satelliteBackground:{id:"au-imagery", tiles:"/ign/maps/world/{z}/{x}/{y}", bounds:WA_BOUNDS, maxzoom:18,
-      attribution:"Source: Esri, Microsoft, Vantor, Earthstar Geographics, and the GIS User Community"},
-    elevation:{tiles:"/tiles/great-southern-terrain/{z}/{x}/{y}.png", bounds:[116,-35.7,119.5,-33.6],
-      encoding:"terrarium", maxzoom:13, tileSize:256,
-      attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
-    terrain:{view3d:true, dem:true, analysis:false, profile:false},
-    overlays:["domaines"], chips:["origin"], appellationKind:"none", features:[],
-  },
+  "barossa": australianGI("barossa", "바로사", [138.73, -34.82, 139.28, -34.29], [138.93, -34.39],
+    [138.3, -35.2, 139.7, -33.9], [["#e8ad66", "Barossa Valley"], ["#68c9bd", "Eden Valley"], ["#ec94ac", "High Eden"]]),
+  "adelaide-hills": australianGI("adelaide-hills", "애들레이드 힐스", [138.56, -35.36, 139.1, -34.67], [138.83, -35.1],
+    [138.2, -35.8, 139.5, -34.3], [["#e8ad66", "Lenswood"], ["#68c9bd", "Piccadilly Valley"]], SARIG),
+  "hunter": australianGI("hunter", "헌터", [149.65, -33.16, 151.85, -31.58], [150.8, -32.47],
+    [149.2, -33.6, 152.3, -31.2], [["#e8ad66", "Pokolbin"], ["#68c9bd", "Broke Fordwich"], ["#ec94ac", "Upper Hunter Valley"]]),
+  "great-southern": australianGI("great-southern", "그레이트 서던", [116.55,-35.16,118.94,-34.10], [117.74,-34.32],
+    [116,-35.7,119.5,-33.6], [["#e8ad66","Albany"], ["#68c9bd","Denmark"], ["#c2d580","Frankland River"],
+      ["#ec94ac","Mount Barker"], ["#b9a5ee","Porongurup"]]),
   etna: {
     boundary:{url:"/data/etna-doc-reference.geojson",color:"#e8bf69",approx:true,maxzoom:11,attribution:'<a href="https://wineinsicilycom.cdn-immedia.net/wp-content/uploads/2022/02/EXE_MAPPA_DOC_ETNA_IT.pdf">Consorzio Etna DOC · georeferenced overview reference</a>'},
     ...ITALY_EXPLORATION, satelliteBackground:{id:"it-etna-imagery",tiles:"/ign/maps/world/{z}/{x}/{y}",bounds:[14.78,37.56,15.25,37.99],maxzoom:19,attribution:'Source: Esri, Microsoft, Vantor, Earthstar Geographics, and the GIS User Community'}, id:"etna", name:"에트나", box:[14.78,37.56,15.25,37.99],
@@ -431,8 +452,9 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   },
 };
 
-export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna, REGIONS["great-southern"]];
+export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna, REGIONS["great-southern"], REGIONS.barossa, REGIONS["adelaide-hills"], REGIONS.hunter];
 
+export const GEOLOGY_LAYERS = REGION_LIST.flatMap(r => r.geology ? [r.geology] : []);
 export const AVA_REGIONS = REGION_LIST.filter(r => r.appellationKind === "ava");
 
 /** Region of the climat index (INAO Burgundy climats, tour, history, villages). */

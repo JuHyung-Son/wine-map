@@ -85,6 +85,9 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `barolo` | Barolo | `/en/regions/barolo` |
 | `barbaresco` | Barbaresco | `/en/regions/barbaresco` |
 | `chianti-classico` | Chianti Classico | `/en/regions/chianti-classico` |
+| `barossa` | Barossa | `/en/regions/barossa` |
+| `adelaide-hills` | Adelaide Hills | `/en/regions/adelaide-hills` |
+| `hunter` | Hunter | `/en/regions/hunter` |
 | `great-southern` | Great Southern | `/en/regions/great-southern` |
 | `etna` | Etna | `/en/regions/etna` |
 

@@ -379,7 +379,7 @@ func (s *Server) placeIn(ref, region string) (Place, error) {
 }
 
 func knownRegion(r string) bool {
-	if r == "great-southern" || r == "barolo" || r == "barbaresco" || r == "chianti-classico" || r == "etna" || r == "ribera" || r == "galicia" || r == "napa" || r == "sonoma" || r == "willamette" {
+	if r == "barossa" || r == "hunter" || r == "adelaide-hills" || r == "great-southern" || r == "barolo" || r == "barbaresco" || r == "chianti-classico" || r == "etna" || r == "ribera" || r == "galicia" || r == "napa" || r == "sonoma" || r == "willamette" {
 		return true
 	}
 	for _, v := range placeRegion {

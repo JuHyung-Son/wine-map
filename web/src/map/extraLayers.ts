@@ -499,7 +499,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): 
 }
 
 /** Applies the layer card's toggles to a live map. */
-export function applyToggles(map: MLMap, l: LayerToggles) {
+export function applyToggles(map: MLMap, l: LayerToggles, geology: {id:string; url:string}[] = []) {
   const set = (id: string, on: boolean) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", vis(on));
   for (const layer of map.getStyle().layers) {
     if (layer.id.startsWith("france-") || /-(?:boundary|geography)-(fill|outline|label|hit|casing|pick|hover)$/.test(layer.id)) set(layer.id, l.grades);
@@ -508,6 +508,14 @@ export function applyToggles(map: MLMap, l: LayerToggles) {
   for (const id of ["cp-cru-fill", "cp-cru-outline", "cp-cru-label", "cp-cru-pick", "cp-cru-pick-fill"]) set(id, l.crus);
   for(const id of ["vineyard-fill","vineyard-line","vineyard-dot","vineyard-label"])set(id,l.vineyards);
   for (const id of ["ld-hit", "ld-line", "ld-label", "rh-ld-hit", "rh-ld-line", "rh-ld-label"]) set(id, l.lieuxdits);
+  for (const g of geology) {
+    if (!map.getLayer(g.id)) continue;
+    if (l.soil && map.getLayoutProperty(g.id, "visibility") === "none") {
+      map.getSource<import("maplibre-gl").GeoJSONSource>(g.id)?.setData(g.url);
+    }
+    set(g.id, l.soil);
+    map.setPaintProperty(g.id, "fill-opacity", l.soilOpacity);
+  }
   for (const id of ["geol-fill", "geol-line"]) set(id, l.soil);
   for (const id of ["water-fill", "river-line", "river-label"]) set(id, l.hydro);
   applyProducerVisibility(map,l.domaines);

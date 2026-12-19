@@ -181,6 +181,9 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
   expect(mappedAreas('sud-ouest')).toBe(9);
   expect(mappedAreas('roussillon')).toBe(8);
   expect(mappedAreas('barbaresco')).toBe(66);
+  expect(mappedAreas('barossa')).toBe(3);
+  expect(mappedAreas('adelaide-hills')).toBe(2);
+  expect(mappedAreas('hunter')).toBe(3);
   expect(mappedAreas('great-southern')).toBe(5);
   expect(mappedAreas('etna')).toBe(18);
   expect(mappedAreas('chianti-classico')).toBe(11);

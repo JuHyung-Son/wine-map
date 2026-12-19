@@ -4,7 +4,7 @@ import {prioratSources,prioratLayers,prioratBasemap} from "./prioratLayers";
 import { CARTOGRAPHY as C } from "./cartography";
 import { champagneSources, champagneLayers, type ChampagneMapData } from "./champagneLayers";
 import { terroirLayers } from "./terroirLayers";
-import { FRANCE_ELEVATION, REGION_LIST, AVA_REGIONS, type RegionConfig } from "../regions";
+import { GEOLOGY_LAYERS, FRANCE_ELEVATION, REGION_LIST, AVA_REGIONS, type RegionConfig } from "../regions";
 import type { FeatureCollection } from "geojson";
 import type {
   ExpressionSpecification,
@@ -48,7 +48,7 @@ const IGN_ATTRIBUTION =
 
 /** Camera limits (lon/lat), with room to look around. */
 // Leave Pacific-side camera room so the desktop rail cannot clip coastal AVAs.
-export const MAX_BOUNDS: [number, number, number, number] = [-130, -39, 130, 49.7];
+export const MAX_BOUNDS: [number, number, number, number] = [-130, -39, 157, 49.7];
 /** Extent of our own tiles; requests outside are skipped. */
 const ANALYSIS_BOUNDS: [number, number, number, number] = [3.25, 43.3, 6.1, 48.04];
 export const DATA_BOUNDS: [number, number, number, number] = [3.25, 46.19, 5.09, 48.04];
@@ -635,6 +635,11 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
   const geography = geographicalBoundaries(regions,o.layers.grades,o.pick.geography,base === "satellite");
   const origins = regionBoundaries(multiOrigin,o.layers.grades,o.pick.geography);
   const subzones = geographicalBoundaries(multiOrigin,o.layers.grades,o.pick.geography,base === "satellite");
+  const geology: Record<string, SourceSpecification> = {};
+  for (const g of GEOLOGY_LAYERS) {
+    geology[g.id] = {type:"geojson", attribution:g.attribution,
+      data:o.layers.soil ? g.url : {type:"FeatureCollection",features:[]}};
+  }
   const plans = regionalBackgrounds(REGION_LIST, base);
   const context = regionalContext(REGION_LIST, base === "satellite");
   const terroir = terroirLayers(REGION_LIST, o.layers.terroir);
@@ -667,7 +672,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
     // self-hosted Source Sans Pro glyphs (public/fonts) for both basemaps
     glyphs: `${o.origin}/fonts/{fontstack}/{range}.pbf`,
     // MapLibre never retries a failed tile: every same-origin tile source goes through the retrying protocol.
-    sources: retrySameOriginSources({ ...overview.sources, ...baseSources, ...sources, ...plans.sources, ...context.sources, ...spainBasemap(base).sources, ...boundaries.sources, ...geography.sources, ...origins.sources, ...subzones.sources, ...terroir.sources, ...france.sources, ...(o.config?.priorat ? prioratBasemap(base).sources : {}) } as Record<string, SourceSpecification & { tiles?: string[] }>, o.origin) as Record<string, SourceSpecification>,
+    sources: retrySameOriginSources({ ...overview.sources, ...baseSources, ...sources, ...plans.sources, ...geology, ...context.sources, ...spainBasemap(base).sources, ...boundaries.sources, ...geography.sources, ...origins.sources, ...subzones.sources, ...terroir.sources, ...france.sources, ...(o.config?.priorat ? prioratBasemap(base).sources : {}) } as Record<string, SourceSpecification & { tiles?: string[] }>, o.origin) as Record<string, SourceSpecification>,
     layers: [
       ...baseStyle.layers.slice(0, split).filter(l=>l.type==="background"),
       ...overview.layers,
@@ -676,6 +681,14 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
       ...plans.layers,
       ...(o.config?.priorat ? prioratBasemap(base).layers.map(detailLayer) : []),
       ...context.layers.filter(l=>l.type==="fill"),
+      ...GEOLOGY_LAYERS.map(g => ({
+        id:g.id, source:g.id, type:"fill" as const, minzoom:10,
+        layout:{visibility:o.layers.soil ? "visible" as const : "none" as const},
+        paint:{
+          "fill-color":["match",["get","group"], ...g.legend.items.flatMap(([color,label])=>[label,color]), "#d8d8d8"] as unknown as ExpressionSpecification,
+          "fill-opacity":o.layers.soilOpacity, "fill-antialias":false,
+        },
+      })),
       ...boundaries.layers.filter(l=>!l.id.endsWith("-boundary-outline")),
       ...geography.layers,
       ...france.layers.filter(l=>l.type!=="symbol"),

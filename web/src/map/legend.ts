@@ -1,7 +1,7 @@
 import {terroirLegend} from "./terroirLayers";
 import {CARTOGRAPHY as C, REGION_DETAIL_ZOOM} from "./cartography";
 import type {Map as MLMap} from 'maplibre-gl';
-import {AVA_REGIONS, REGION_LIST, type LegendRow} from '../regions';
+import {GEOLOGY_LAYERS, AVA_REGIONS, REGION_LIST, type LegendRow} from '../regions';
 import {LITH_COLOR, LITH_LEGEND} from './extraLayers';
 import type {Basemap} from './style';
 import {FRANCE_GRAND_CRU_COLOR, FRANCE_OVERVIEW_END} from './franceLayers';
@@ -9,7 +9,7 @@ import {FRANCE_GRAND_CRU_COLOR, FRANCE_OVERVIEW_END} from './franceLayers';
 export interface VisibleLegend {overview?:boolean; layers:string[]; avaRegions:string[]; franceRegions?:string[]; franceDetail?:boolean; franceGrandCru?:boolean; franceCru?:boolean}
 const CRU_IDS=new Set(REGION_LIST.flatMap(r=>r.france?.crus?.items.map(i=>i.id)??[]));
 export const EMPTY_LEGEND:VisibleLegend={layers:[],avaRegions:[]};
-const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.terroir?[`${r.id}-terroir-river`,`${r.id}-terroir-view`]:[]),...(r.municipalBoundary?.legend?[`${r.id}-municipal-boundary-outline`]:[]),...(r.geographicalBoundaries?[`${r.geographicalBoundaries.id}-geography-fill`,`${r.geographicalBoundaries.id}-geography-outline`]:[]),...(r.pointLegendLayers??[]),...(r.contextMap?[`${r.contextMap.id}-fill`,`${r.contextMap.id}-outline`,`${r.contextMap.id}-label`]:[])])), 'vineyard-fill','vineyard-line','vineyard-dot','geol-fill'];
+const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.terroir?[`${r.id}-terroir-river`,`${r.id}-terroir-view`]:[]),...(r.municipalBoundary?.legend?[`${r.id}-municipal-boundary-outline`]:[]),...(r.geographicalBoundaries?[`${r.geographicalBoundaries.id}-geography-fill`,`${r.geographicalBoundaries.id}-geography-outline`]:[]),...(r.pointLegendLayers??[]),...(r.contextMap?[`${r.contextMap.id}-fill`,`${r.contextMap.id}-outline`,`${r.contextMap.id}-label`]:[])])), 'vineyard-fill','vineyard-line','vineyard-dot','geol-fill', ...GEOLOGY_LAYERS.map(g=>g.id)];
 
 export function readVisibleLegend(map:MLMap):VisibleLegend {
  const zoom=map.getZoom();
@@ -64,6 +64,7 @@ export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisI
   if(items.length) rows.push({name:'AVA',title:'AVA 구역',items,note:'색상은 지역 구분이며 품질 등급이 아닙니다. 공동 AVA는 대표 지역색으로 표시합니다.'});
  }
  if(has(['vineyard-fill','vineyard-line','vineyard-dot'])) rows.push({name:'포도밭',title:'포도밭',items:[[base==='satellite'?C.parcel:C.ink,'포도밭 위치 · 재배 구역']],note:'포도밭은 수록된 구역만 표시합니다. 소유 경계가 아닙니다. 빈 원은 위치 미확인 지역 추정입니다.'});
+ for(const g of GEOLOGY_LAYERS) if(has([g.id])) rows.push(g.legend);
  if(has(['geol-fill'])) rows.push({name:'토양',title:'토양',items:LITH_LEGEND.map(([k,l])=>[LITH_COLOR[k],l])});
  // Merge the same cartographic meaning, not different regions' map features.
  const merged=new Map<string,LegendRow>();

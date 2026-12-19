@@ -2163,6 +2163,66 @@
       ],
       "limitations": "The zone comes from Regione Toscana data. Five UGA outlines are GIS boundaries, and six are estimated from the consortium’s schematic map, so treat those as approximate. Outlines are not vineyard registrations or ownership boundaries."
     },
+    "barossa": {
+      "title": "Barossa wine map: two regions and High Eden",
+      "description": "Trace the Barossa zone in South Australia and compare Barossa Valley with Eden Valley and its smaller subregion, High Eden.",
+      "intro": "Barossa and Barossa Valley look almost identical on a wine label. On the map they point to different areas. Barossa is a zone in South Australia, and Barossa Valley is one of the two wine regions inside it.",
+      "sections": [
+        {
+          "title": "Start with the outer line",
+          "text": "Trace the outline of Barossa from north to south. Now look for the two coloured areas inside it. Barossa Valley lies to the west of Eden Valley. Follow their shared edge to see how close the two names come on the ground."
+        },
+        {
+          "title": "Find High Eden",
+          "text": "Zoom in on the southern half of Eden Valley. The smaller outline marks High Eden, a registered subregion of Eden Valley. If you move back out one step, you can see how a single place fits inside all three boundaries."
+        },
+        {
+          "title": "Read the bottle alongside the map",
+          "text": "Try covering the word Valley on a Barossa Valley label. The shorter name describes a wider area that also includes Eden Valley. A bottle marked simply Barossa does not tell you which side of the line supplied its grapes."
+        }
+      ],
+      "limitations": "WineGIS simplifies Wine Australia boundaries for display. Colours distinguish places rather than quality. The outlines do not identify planted blocks or vineyard owners."
+    },
+    "adelaide-hills": {
+      "title": "Adelaide Hills wine map: Lenswood and Piccadilly Valley",
+      "description": "Explore two registered subregions of Adelaide Hills and compare the SARIG surface geology map with the terrain and GI boundaries.",
+      "intro": "In the Adelaide Hills of South Australia, the outlines of Lenswood and Piccadilly Valley occupy only a small part of the region. Start with the long outer boundary in view before looking for these two neighbours.",
+      "sections": [
+        {
+          "title": "From Lenswood to Piccadilly Valley",
+          "text": "Locate Lenswood near the middle of the map. Move southwest to find Piccadilly Valley. Zoom out to see how far the Adelaide Hills geographical indication continues south beyond both smaller outlines."
+        },
+        {
+          "title": "Look beneath the boundary",
+          "text": "Open the layers menu and switch on surface geology at zoom level ten or closer. The colours group the rocks and sediments mapped by the Geological Survey of South Australia. Adjust the opacity to compare them with the satellite image."
+        },
+        {
+          "title": "Compare the same hillside",
+          "text": "Choose a bend in a GI boundary and switch to the three-dimensional view. Follow the slope across that line, then turn geology off and on. The same rock type can appear on either side of a wine region boundary."
+        }
+      ],
+      "limitations": "The simplified SARIG layer stops at the Adelaide Hills outline. It shows regional surface geology, not soil depth, drainage or a soil sample from a particular vineyard."
+    },
+    "hunter": {
+      "title": "Hunter wine map: Pokolbin, Broke Fordwich and Upper Hunter Valley",
+      "description": "Follow the Hunter geographical indication across New South Wales and find its three registered subregions on a terrain map.",
+      "intro": "On a map of Hunter in New South Wales, the distance between the northern and southern ends is easy to underestimate. Start with the full outline and compare the space taken up by Upper Hunter Valley with the two smaller areas to the south.",
+      "sections": [
+        {
+          "title": "The northern outline",
+          "text": "Find Upper Hunter Valley in the northern part of Hunter. Follow its southern edge before moving the map. The wider Hunter boundary extends well beyond this line, so a Hunter label alone does not place a wine in Upper Hunter Valley."
+        },
+        {
+          "title": "Two southern neighbours",
+          "text": "Move southeast and zoom in on Pokolbin. Look immediately west for Broke Fordwich. Trace the two outlines northwards and notice how much farther Broke Fordwich extends in that direction."
+        },
+        {
+          "title": "Use the map with a label",
+          "text": "If your bottle says Pokolbin, start at the smaller shape and zoom out until you can see all three names. Switch between the street map and satellite imagery to keep the same point in view while comparing roads with terrain."
+        }
+      ],
+      "limitations": "These simplified Wine Australia outlines show geographical indications. Uncoloured land inside Hunter can still belong to the wider region. The map does not establish where vines are planted."
+    },
     "great-southern": {
       "title": "Great Southern wine map: five subregions of Western Australia",
       "description": "Find Albany, Denmark, Frankland River, Mount Barker and Porongurup on a map of Great Southern and locate the Singlefile Wines Cellar Door in Denmark.",

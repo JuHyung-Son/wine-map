@@ -1,5 +1,6 @@
-// Command great-southern-terrain packs Mapzen Terrarium PNGs for Great Southern.
+// Command great-southern-terrain packs Mapzen Terrarium PNGs for Australian GIs.
 // Run from the repository root with go run ./cmd/great-southern-terrain.
+// Append barossa adelaide-hills hunter to build those archives instead.
 // Rerunning resumes from the validated PNGs in .data/great-southern-terrarium.
 package main
 
@@ -21,24 +22,39 @@ import (
 
 const (
 	cache  = ".data/great-southern-terrarium"
-	output = ".data/build/great-southern-terrain.pmtiles"
 	source = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/"
 )
 
 func main() {
-	if err := build(); err != nil {
-		log.Fatal(err)
+	regions := os.Args[1:]
+	if len(regions) == 0 {
+		regions = []string{"great-southern"}
+	}
+	// Wine Australia's GI extent plus roughly half a degree on each side.
+	extents := map[string][4]float64{
+		"great-southern": {116, -35.7, 119.5, -33.6},
+		"barossa":        {138.3, -35.2, 139.7, -33.9},
+		"adelaide-hills": {138.2, -35.8, 139.5, -34.3},
+		"hunter":         {149.2, -33.6, 152.3, -31.2},
+	}
+	for _, region := range regions {
+		bounds, ok := extents[region]
+		if !ok {
+			log.Fatalf("unknown region %q", region)
+		}
+		if err := build(region, bounds); err != nil {
+			log.Fatal(err)
+		}
 	}
 }
 
-func build() error {
+func build(region string, bounds [4]float64) error {
+	output := ".data/build/" + region + "-terrain.pmtiles"
 	for _, dir := range []string{cache, ".data/build"} {
 		if err := os.MkdirAll(dir, 0755); err != nil {
 			return err
 		}
 	}
-	// Wine Australia's GI extent plus roughly half a degree on each side.
-	bounds := [4]float64{116, -35.7, 119.5, -33.6}
 	var addresses []tiles.Tile
 	for z := uint8(5); z <= 13; z++ {
 		x0, y0, x1, y1 := tiles.Range(z, bounds[0], bounds[1], bounds[2], bounds[3])
@@ -80,8 +96,12 @@ func build() error {
 		return err
 	}
 	w.Bounds = bounds
-	w.Center = [3]float64{117.75, -34.65, 8}
-	w.Metadata = map[string]any{"name": "Great Southern terrain", "encoding": "terrarium", "attribution": "Mapzen Terrain Tiles · USGS SRTM/GMTED2010 · NOAA ETOPO1"}
+	w.Center = [3]float64{(bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2, 8}
+	name := region
+	if region == "great-southern" {
+		name = "Great Southern"
+	}
+	w.Metadata = map[string]any{"name": name + " terrain", "encoding": "terrarium", "attribution": "Mapzen Terrain Tiles · USGS SRTM/GMTED2010 · NOAA ETOPO1"}
 	for _, t := range addresses {
 		data, err := os.ReadFile(filename(t))
 		if err != nil {
