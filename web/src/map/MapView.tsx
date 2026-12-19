@@ -81,6 +81,7 @@ interface Props {
   onLegend?: (legend:VisibleLegend) => void;
   basemap: Basemap;
   sunlight: SunlightState;
+  onSunBearing: (bearing: number) => void;
   config: RegionConfig;
   terrain: boolean;
   terrainAvailable: boolean;
@@ -640,6 +641,15 @@ export function MapView(props: Props) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !terrain || !props.sunlight.on) return;
+    const rotate = () => state.current.onSunBearing(map.getBearing());
+    rotate();
+    map.on("rotate", rotate);
+    return () => { map.off("rotate", rotate); };
+  }, [terrain, props.sunlight.on]);
 
   const sunFrame = useRef(0);
   const scheduleSunlight = useCallback(() => {

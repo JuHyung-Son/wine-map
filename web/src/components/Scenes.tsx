@@ -3,7 +3,7 @@ import { dialogDismiss } from "./dismiss";
 import type { FilmSettings } from '../filming';
 import { useEffect, useRef, useState } from 'react';
 import { translate, useLocale } from '../locale';
-import { readSceneLibrary, writeSceneLibrary, deleteSceneFolder, moveScene, SCENES_KEY, sceneURL, type SceneLibrary, type SavedScene, type SceneFolder, type Scene } from '../scenes';
+import { readSceneLibrary, writeSceneLibrary, deleteSceneFolder, moveScene, SCENES_KEY, createShortURL, sceneURL, type SceneLibrary, type SavedScene, type SceneFolder, type Scene } from '../scenes';
 export function useScenes() {
   const [data, setData] = useState<SceneLibrary>(() => { try { return readSceneLibrary(localStorage.getItem(SCENES_KEY)); } catch { return readSceneLibrary(null); } });
   const [error, setError] = useState(false);
@@ -103,11 +103,7 @@ export function SceneDialog({scene, initialName, unsupportedSelection, scenes, o
     try {
       if(!url) {
         track('share_create',{result:'start',pin_count_bucket:pinCountBucket(scene.annotations?.length ?? 0)});
-        const response = await fetch('/api/shares', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:new URL(sceneURL(location.origin,scene)).search})});
-        if(!response.ok) throw new Error('share');
-        const data = await response.json();
-        if(typeof data.id !== 'string' || !/^[A-Za-z0-9_-]{16}$/.test(data.id)) throw new Error('id');
-        url = location.origin + '/s/' + data.id;
+        url = await createShortURL(sceneURL(location.origin, scene));
         shortURL.current = url;
         track('share_create',{result:'success',pin_count_bucket:pinCountBucket(scene.annotations?.length ?? 0)});
       }

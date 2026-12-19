@@ -4,23 +4,22 @@ import type { Basemap } from "./style";
 import { hillshadeDirection, solarPosition, sunLightPosition, type SunlightState } from "./sunlight";
 
 export const SUN_HILLSHADE_ID = "sunlight-hillshade";
+const TWILIGHT_ID = "sunlight-twilight";
 const previousLight = new WeakMap<MLMap, LightSpecification>();
 
 export function applySunlight(map: MLMap, state: SunlightState, base: Basemap) {
   if (!state.on) return clearSunlight(map, base);
-  const dem = map.getSource("hillshade");
-  if (!dem) return;
+  if (!map.getSource("hillshade")) return;
   const { lat, lng } = map.getCenter();
   const { azimuth, elevation } = solarPosition(lat, lng, state.date, state.minutes);
   const direction = hillshadeDirection(azimuth);
   // MapLibre 6.14's standard_hillshade shader ignores illumination-altitude.
-  const strength = 0.35 + 0.45 * (1 - elevation / 90);
+  const night = elevation <= 0;
+  const strength = night ? 0 : 1 - 0.2 * elevation / 90;
+  const satellite = base === "satellite";
+  // The plan's ordinary relief slot is above its paper wash.
+  const before = satellite ? GEOLOGY_LAYERS[0].id : "hillshade";
   if (!map.getLayer(SUN_HILLSHADE_ID)) {
-    const satellite = base === "satellite";
-    // Terrain floors its tile zoom. Match it on satellite so the second
-    // DEM source reads the same cached tiles instead of fetching finer ones.
-    if (satellite) dem.roundZoom = false;
-    // compose() places regional geology before boundary fills on both bases.
     map.addLayer({
       id: SUN_HILLSHADE_ID, source: "hillshade", type: "hillshade",
       paint: {
@@ -28,22 +27,32 @@ export function applySunlight(map: MLMap, state: SunlightState, base: Basemap) {
         "hillshade-illumination-anchor": "map",
         "hillshade-illumination-direction": direction,
         "hillshade-exaggeration": strength,
-        "hillshade-shadow-color": satellite ? "#142138" : "#584237",
-        "hillshade-highlight-color": satellite ? "#fff1c5" : "#fffcf2",
+        "hillshade-exaggeration-transition": { duration: 0 },
+        "hillshade-shadow-color": satellite ? "#060d21" : "#251824",
+        "hillshade-highlight-color": satellite ? "#ffe99a" : "#fff2ba",
         "hillshade-accent-color": "transparent",
       },
-    }, GEOLOGY_LAYERS[0]?.id);
+    }, before);
     if (!satellite && map.getLayer("hillshade")) map.setLayoutProperty("hillshade", "visibility", "none");
     previousLight.set(map, map.getLight());
   } else {
     map.setPaintProperty(SUN_HILLSHADE_ID, "hillshade-illumination-direction", direction);
     map.setPaintProperty(SUN_HILLSHADE_ID, "hillshade-exaggeration", strength);
   }
-  map.setLight({ anchor: "map", position: sunLightPosition(azimuth, elevation), intensity: 0.5 });
+  if (night && !map.getLayer(TWILIGHT_ID)) {
+    map.addLayer({
+      id: TWILIGHT_ID, type: "fill", source: "wash",
+      paint: { "fill-color": "#17254b", "fill-opacity": 0.24 },
+    }, before);
+  } else if (!night && map.getLayer(TWILIGHT_ID)) {
+    map.removeLayer(TWILIGHT_ID);
+  }
+  map.setLight({ anchor: "map", position: sunLightPosition(azimuth, elevation), intensity: night ? 0 : 0.5 });
   map.triggerRepaint();
 }
 
 export function clearSunlight(map: MLMap, base: Basemap) {
+  if (map.getLayer(TWILIGHT_ID)) map.removeLayer(TWILIGHT_ID);
   if (map.getLayer(SUN_HILLSHADE_ID)) map.removeLayer(SUN_HILLSHADE_ID);
   const light = previousLight.get(map);
   if (!light) return;
