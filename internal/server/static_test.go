@@ -169,3 +169,27 @@ func TestBuiltStaticSEO(t *testing.T) {
 	}
 	t.Log(string(output))
 }
+
+func TestStaticGeoJSONCache(t *testing.T) {
+	dir := t.TempDir()
+	s := &Server{webDir: dir}
+	for path, want := range map[string]string{
+		"/data/boundary.geojson":  "public, max-age=300, must-revalidate",
+		"/data/config.json":       "no-cache",
+		"/other/boundary.geojson": "no-cache",
+		"/assets/app.js":          "public, max-age=31536000, immutable",
+	} {
+		file := filepath.Join(dir, path)
+		if err := os.MkdirAll(filepath.Dir(file), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(file, []byte("{}"), 0644); err != nil {
+			t.Fatal(err)
+		}
+		w := httptest.NewRecorder()
+		s.handleStatic(w, httptest.NewRequest("GET", path, nil))
+		if w.Code != 200 || w.Header().Get("Cache-Control") != want {
+			t.Errorf("%s: %d %v", path, w.Code, w.Header())
+		}
+	}
+}

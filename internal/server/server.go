@@ -731,6 +731,8 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	if err != nil || st.IsDir() {
 		http.NotFound(w, r)
 		return
+	} else if filepath.Dir(p) == "/data" && filepath.Ext(p) == ".geojson" {
+		w.Header().Set("Cache-Control", "public, max-age=300, must-revalidate")
 	} else if strings.HasPrefix(p, "/assets/") || strings.HasPrefix(p, "/fonts/") {
 		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 	} else {

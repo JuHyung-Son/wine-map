@@ -248,7 +248,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     areaLabel:"산지·지리 구역", areaHint:"", legendLayers:["great-southern-boundary-outline"],
     areaLegend:{name:"GI", title:"GI", items:[["#e8bf69","Great Southern"]], note:"색상은 품질 등급을 뜻하지 않습니다."},
     planBackground:{...OSM_PLAN, id:"au-plan", tiles:"/ign/maps/au-plan/{z}/{x}/{y}", bounds:WA_BOUNDS},
-    satelliteBackground:{id:"au-imagery", tiles:"/ign/maps/world/{z}/{x}/{y}", bounds:WA_BOUNDS, maxzoom:19,
+    satelliteBackground:{id:"au-imagery", tiles:"/ign/maps/world/{z}/{x}/{y}", bounds:WA_BOUNDS, maxzoom:18,
       attribution:"Source: Esri, Microsoft, Vantor, Earthstar Geographics, and the GIS User Community"},
     elevation:{tiles:"/tiles/great-southern-terrain/{z}/{x}/{y}.png", bounds:[116,-35.7,119.5,-33.6],
       encoding:"terrarium", maxzoom:13, tileSize:256,

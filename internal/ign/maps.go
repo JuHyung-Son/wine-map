@@ -89,6 +89,9 @@ func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
 		path = endpoint.String()
 	}
 	p.serve(func(r *http.Request) (resource, bool) {
+		if id == "world" {
+			return worldTile{z, x, y}.resource(), true
+		}
 		referer := ""
 		if osm {
 			// OSM needs the actual web origin, not private page paths or query strings.
