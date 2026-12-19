@@ -34,6 +34,20 @@ describe("drawer navigation", () => {
     expect(new Set(countries.flatMap(c => c.regions))).toEqual(new Set(REGION_LIST));
   });
 
+  it("pads the supported regions on all sides without including distant countries", () => {
+    expect(countries.map(c => c.code)).toEqual(["FR", "IT", "ES", "US", "AU"]);
+    for (const { regions, box: [w,s,e,n] } of countries) {
+      for (const { box } of regions) {
+        expect(w).toBeLessThan(box[0]);
+        expect(s).toBeLessThan(box[1]);
+        expect(e).toBeGreaterThan(box[2]);
+        expect(n).toBeGreaterThan(box[3]);
+      }
+      expect(e-w).toBeLessThan(45);
+      expect(n-s).toBeLessThan(15);
+    }
+  });
+
   it("keeps the tree and village statistics exclusive to Burgundy", () => {
     for (const region of REGION_LIST) {
       const html = navigation(region.id);

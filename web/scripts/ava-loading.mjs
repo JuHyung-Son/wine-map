@@ -25,7 +25,7 @@ try {
    const oak=index.entries.find(e=>e.name==='Oakville');assert.ok(oak);
    await page.evaluate(e=>window.__map.jumpTo({center:[(e.bbox[0]+e.bbox[2])/2,(e.bbox[1]+e.bbox[3])/2],zoom:11}),oak);
    await page.waitForFunction(id=>window.__map.queryRenderedFeatures({layers:['ava-label']}).some(f=>f.properties.id===id),oak.id);
-   assert.equal(await page.locator('.region-seg [role=radio][aria-checked=true]').textContent(),lang==='ko'?'부르고뉴':'Burgundy');
+   assert.equal(await page.locator('.region-trigger, .region-explore strong').textContent(),lang==='ko'?'부르고뉴':'Burgundy');
    assert.deepEqual(errors,[]);
    console.log('PASS delayed AVA index updates unique labels without navigation or camera reset',lang);
   } finally {release();await page.close()}

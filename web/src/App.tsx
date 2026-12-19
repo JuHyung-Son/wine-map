@@ -32,6 +32,8 @@ import { ChampagneGuidePanel } from "./components/ChampagneGuidePanel";
 import { useChampagne } from "./champagne";
 import { ChampagneLieuPanel, ChampagnePanel } from "./components/ChampagnePanel";
 import { text, translate, useLocale } from "./locale";
+import { RegionPicker } from "./components/RegionPicker";
+import type { Country } from "./components/drawerCountries";
 import { RegionNavigation, regionChipsRef } from "./components/RegionNavigation";
 import { StoryEntry, type StoryKind } from "./components/StoryEntry";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
@@ -189,7 +191,12 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [landingRegion] = useState<RegionId | undefined>(() => {
     return !initialScene && !shared ? deepLink.region : undefined;
   });
-  const [region, setRegion] = useState<RegionId>(initialScene?.region ?? landingRegion ?? CLIMAT_REGION);
+  const [region, setActiveRegion] = useState<RegionId>(initialScene?.region ?? landingRegion ?? CLIMAT_REGION);
+  const [overview, setOverview] = useState<Country | null>(null);
+  const setRegion = useCallback((id: RegionId) => {
+    setOverview(null);
+    setActiveRegion(id);
+  }, []);
   const [priorat,setPriorat] = useState<PrioratIndex | null>(null);
   const [avas, setAVAs] = useState<AVAIndex | null>();
   const cfg = useMemo(() => {
@@ -202,7 +209,8 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       elevation:data ? {tiles:`/tiles/ava-terrain-${region}/{z}/{x}/{y}.png`,bounds:data.bounds,attribution:'<a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a> · ~10 m · public domain · resampled'} : undefined};
   },[region,avas,priorat]);
   const terrainMode = regionTerrain(terrainRequested, cfg, avas === undefined);
-  const terrain = terrainMode === true;
+  // Waiting for AVA coverage must not toggle 3D off and back on (two camera moves).
+  const terrain = terrainMode ?? terrainRequested;
   const [sunBearing, setSunBearing] = useState(0);
   const [sunCenter, setSunCenter] = useState({ lat: cfg.box[1], lng: cfg.box[0] });
   const [sunChoice, setSunChoice] = useState<SunlightState | null>(() =>
@@ -952,19 +960,26 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     else if (cfg.appellationKind !== "none") openFeature(cfg.appellationKind, id, true);
   };
 
-  const switchRegion = (r: RegionId) => {
+  const activateRegion = (r: RegionId) => {
     const next = REGIONS[r];
-    if (r !== region) setKeptHighlights([]);
     setRegion(r);
+    if (!next.terrain.analysis) setAnalysis("none");
+    if (!next.terrain.profile) closeProfile();
+  };
+  const switchRegion = (r: RegionId) => {
+    if (r !== region) setKeptHighlights([]);
+    activateRegion(r);
     setSelectedId(null);
     clearExtra();
     setStory(null);
-    if (!next.terrain.analysis) setAnalysis("none");
-    if (!next.terrain.profile) {
-      setDrawing(false);
-      setLine(null);
-    }
-    fly(next.box);
+    fly(REGIONS[r].box);
+  };
+  const showCountry = (country: Country) => {
+    setSelectedId(null);
+    clearExtra();
+    setStory(null);
+    setOverview(country);
+    setFocus({ bbox: country.box, key: Date.now(), overview: true });
   };
   const openQuickPick = (id: RegionId) => {
     const next = REGIONS[id];
@@ -975,7 +990,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     if (id !== region) setKeptHighlights([]);
     setStory(null);
     if (!next.terrain.analysis) setAnalysis("none");
-    if (!next.terrain.profile) { setDrawing(false); setLine(null); }
+    if (!next.terrain.profile) closeProfile();
     if (next.terrain.view3d) setTerrain(true);
     openFeature("region", id, false);
     fly(next.box, next.terrain.view3d);
@@ -1077,9 +1092,11 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const updateLegend=useCallback((value:VisibleLegend)=>setVisibleLegend(old=>JSON.stringify(old)===JSON.stringify(value)?old:value),[]);
   const legendProps = {filters: legendFilters, onFilters: setLegendFilters, controls: legendControls(visibleLegend.layers)};
   const legendRows=visibleLegendRows(visibleLegend,basemap,{slope:SLOPE_LEGEND,aspect:ASPECT_LEGEND});
-  // Data-backed regions wait for their index; classification-only destinations are ready immediately.
-  const loaded: Partial<Record<RegionId, boolean>> = { ribera: true, rioja: true, burgundy: !!index, bordeaux: !!bx, rhone: !!rh, champagne: !!cp.index, napa: !!avas, sonoma: !!avas, willamette: !!avas, priorat:!!priorat };
-  const switchable = REGION_LIST.filter((r) => r.originClassification || r.boundary?.byOrigin || loaded[r.id] || franceByRegion.has(r.id));
+  const syncRegion = (id: RegionId) => {
+    if (id === region && !overview) return;
+    setViewOptions(previous => ({ ...previous, region: id }));
+    activateRegion(id);
+  };
 
   const captureScene = (): Scene => {
     const m=mapHandle.current!;
@@ -1223,6 +1240,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         initialTerrain={initialScene?.terrain ?? shared?.terrain}
         basemap={basemap}
         config={cfg}
+        onManualRegion={selectedId || feat || story || expertTourOpen ? undefined : syncRegion}
         terrain={terrain}
         sunlight={sunlight} onSunBearing={setSunBearing}
         terrainAvailable={cfg.terrain.view3d}
@@ -1293,18 +1311,11 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           }}
         />
         {text((narrow || !panelOpen || feat?.kind === "region") && index && (
-          <RegionNavigation narrow={narrow} drawerOpen={!!drawer} onExplore={() => setDrawer("regions")} name={cfg.name} lead={storyChips}>
+          <RegionNavigation narrow={narrow} drawerOpen={!!drawer} onExplore={() => setDrawer("regions")} name={cfg.name} lead={!overview && storyChips}>
           <nav ref={regionChipsRef} className="region-chips" aria-label={translate("지역 바로가기")}>
+            <RegionPicker region={region} overview={overview} onCountry={showCountry} onRegion={switchRegion} />
+            {!overview && <>
             {terroirChip}
-            {text(switchable.length > 1 && (
-              <span className="region-seg" role="radiogroup" aria-label={translate("지역")}>
-                {text(switchable.map((r) => (
-                  <button key={r.id} role="radio" aria-checked={region === r.id} className={region === r.id ? "on" : ""} onClick={() => switchRegion(r.id)}>
-                    {text(r.name)}
-                  </button>
-                )))}
-              </span>
-            ))}
             {cfg.parcelExplorer && <div className="champagne-controls">
               <select className="chip appellation-select" aria-label={translate("상파뉴 지역 선택")} value="" onChange={e => selectDistrict(e.target.value)}>
                 <option value="">{translate("주요 지역으로 이동")}</option>
@@ -1330,6 +1341,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
               if (c === "terroir" || c === "expertTour" || c === "tour" || c === "history") return [];
               return classChips;
             }))}
+            </>}
           </nav>
           </RegionNavigation>
         ))}
