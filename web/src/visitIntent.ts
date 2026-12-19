@@ -14,6 +14,8 @@ const COUNTRY = {
   "barossa": "australia",
   "adelaide-hills": "australia",
   "hunter": "australia",
+  "mclaren-vale": "australia",
+  "margaret-river": "australia",
   "great-southern": "australia",
   etna: "italy",
   ribera: "spain",

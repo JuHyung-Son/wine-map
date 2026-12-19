@@ -107,7 +107,7 @@ func validateOriginCatalog(c OriginCatalog) error {
 		if o.ID == "" || origins[o.ID].ID != "" || o.RegionID == "" || o.Name == "" {
 			return fmt.Errorf("invalid or duplicate origin %q", o.ID)
 		}
-		if !designations[o.Country][o.Designation] || !noteOK(o.ExpertNote) || !set("not_collected", "partial", "complete")[o.UnitsStatus] || o.Geography.Term == "" || o.Geography.Description == "" || o.Wine.Description == "" || !sourcesOK(o.Sources) || !boundaryOK(o.Boundary, "appellation") {
+		if !designations[o.Country][o.Designation] || !noteOK(o.ExpertNote) || !set("not_collected", "partial", "complete", "none_registered")[o.UnitsStatus] || o.Geography.Term == "" || o.Geography.Description == "" || o.Wine.Description == "" || !sourcesOK(o.Sources) || !boundaryOK(o.Boundary, "appellation") {
 			return fmt.Errorf("invalid origin classification or provenance %q", o.ID)
 		}
 		origins[o.ID] = o
@@ -127,7 +127,8 @@ func validateOriginCatalog(c OriginCatalog) error {
 		counts[u.OriginID]++
 	}
 	for _, o := range c.Origins {
-		if (o.UnitsStatus == "not_collected" && counts[o.ID] > 0) || (o.UnitsStatus != "not_collected" && counts[o.ID] == 0) {
+		empty := o.UnitsStatus == "not_collected" || o.UnitsStatus == "none_registered"
+		if empty != (counts[o.ID] == 0) || (o.UnitsStatus == "none_registered" && (o.Designation != "GI" || o.Boundary == nil)) {
 			return fmt.Errorf("origin %q collection status disagrees with units", o.ID)
 		}
 	}

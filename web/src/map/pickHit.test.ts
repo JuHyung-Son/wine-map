@@ -3,6 +3,8 @@ import baroloBoundary from "../../public/data/barolo-boundary.geojson?raw";
 import barossaBoundary from "../../public/data/barossa.geojson?raw";
 import adelaideHillsBoundary from "../../public/data/adelaide-hills.geojson?raw";
 import hunterBoundary from "../../public/data/hunter.geojson?raw";
+import mclarenBoundary from "../../public/data/mclaren-vale.geojson?raw";
+import margaretBoundary from "../../public/data/margaret-river.geojson?raw";
 import greatSouthernBoundary from "../../public/data/great-southern.geojson?raw";
 import { FRANCE_OVERVIEW_END } from "./franceLayers";
 import { chooseMapHit, type HitQuery, type MapFeature } from "./pickHit";
@@ -124,6 +126,8 @@ it.each([
   ["barossa", barossaBoundary, "Barossa"],
   ["adelaide-hills", adelaideHillsBoundary, "Adelaide Hills"],
   ["hunter", hunterBoundary, "Hunter"],
+  ["mclaren-vale", mclarenBoundary, "McLaren Vale"],
+  ["margaret-river", margaretBoundary, "Margaret River"],
   ["great-southern", greatSouthernBoundary, "Great Southern"],
   ["barolo", baroloBoundary, "Barolo DOCG"],
 ])("uses D_DO or falls back to name when hovering the %s boundary", (id, raw, name) => {

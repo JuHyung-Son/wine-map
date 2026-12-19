@@ -7,6 +7,8 @@ const regions = [
   ['barossa', 'Barossa', ['Barossa Valley','Eden Valley','High Eden']],
   ['adelaide-hills', 'Adelaide Hills', ['Lenswood','Piccadilly Valley']],
   ['hunter', 'Hunter', ['Pokolbin','Broke Fordwich','Upper Hunter Valley']],
+  ['mclaren-vale', 'McLaren Vale', [], [138.55,-35.2]],
+  ['margaret-river', 'Margaret River', [], [115.1,-33.95]],
 ];
 const browser = await launch();
 try {
@@ -27,30 +29,41 @@ try {
       return map?.getLayer('hunter-boundary-fill') && map.loaded() && !map.isMoving() && map.areTilesLoaded();
     });
     const rendered = layer => page.evaluate(id=>window.__map.queryRenderedFeatures({layers:[id]}).map(f=>f.properties.name),layer);
-    for (const [id,name,units] of regions) {
+    for (const [id,name,units,center] of regions) {
       await page.goto(base+'/?debug&region='+id+'&lang='+lang);
       await idle();
       const prefix = id+'-subregions-geography-';
-      await page.waitForFunction(({layer,names})=>{
-        const labels = window.__map.queryRenderedFeatures({layers:[layer]}).map(f=>f.properties.name);
-        return names.every(name=>labels.includes(name));
-      },{layer:prefix+'label',names:units});
-      await idle();
-      assert.deepEqual(new Set(await rendered(prefix+'label')),new Set(units));
-      console.log(lang,id,await rendered(prefix+'label'));
+      if (units.length) {
+        const label = prefix+'label';
+        await page.waitForFunction(({layer,names})=>{
+          const labels = window.__map.queryRenderedFeatures({layers:[layer]}).map(f=>f.properties.name);
+          return names.every(name=>labels.includes(name));
+        },{layer:label,names:units});
+        await idle();
+        assert.deepEqual(new Set(await rendered(label)),new Set(units));
+        assert.deepEqual(new Set(await rendered(prefix+'fill')),new Set(units));
+      } else {
+        await page.waitForFunction(id=>window.__map.queryRenderedFeatures({layers:['region-origin-label']})
+          .some(f=>f.properties.regionId===id && f.properties.designation==='GI'),id);
+        assert.deepEqual(await rendered(id+'-boundary-label'),[]);
+        assert.equal(await page.evaluate(id=>!!window.__map.getLayer(id),prefix+'fill'),false);
+      }
+      console.log(lang,id,units.length ? await rendered(prefix+'label') : await rendered('region-origin-label'));
       await page.screenshot({path:'.tmp/'+id+'-'+lang+'.png'});
       assert.ok((await rendered(id+'-boundary-outline')).includes(name));
-      assert.deepEqual(new Set(await rendered(prefix+'fill')),new Set(units));
       if (width<600) continue;
       if (id==='barossa') {
         await page.evaluate(()=>window.__map.jumpTo({center:[138.81,-34.92],zoom:11}));
         await idle();
         assert.ok((await rendered('adelaide-hills-subregions-geography-fill')).includes('Lenswood'));
+        await page.evaluate(()=>window.__map.jumpTo({center:[138.55,-35.2],zoom:10}));
+        await idle();
+        assert.ok((await rendered('mclaren-vale-boundary-fill')).includes('McLaren Vale'));
         await page.evaluate(()=>window.__map.jumpTo({center:[139,-34.56],zoom:10}));
         await idle();
       }
-      const target = units.at(-1);
-      const point = await page.evaluate(({layer,target})=>window.__map.queryRenderedFeatures({layers:[layer]})
+      const target = units.at(-1) ?? name;
+      const point = center ?? await page.evaluate(({layer,target})=>window.__map.queryRenderedFeatures({layers:[layer]})
         .find(f=>f.properties.name===target).geometry.coordinates,{layer:prefix+'label',target});
       await page.evaluate(center=>window.__map.jumpTo({center,zoom:12}),point);
       await idle();
@@ -60,7 +73,7 @@ try {
       assert.equal(await page.locator('.place h2').first().innerText(),target);
       await page.locator('.place-close').click();
       await idle();
-      if (id==='adelaide-hills') {
+      if (id==='adelaide-hills' || id==='mclaren-vale') {
         const layer = id+'-geology';
         assert.equal((await rendered(layer)).length,0);
         await page.locator('.layer-tile:visible').click();
@@ -71,7 +84,7 @@ try {
         assert.match(await page.locator('.maplibregl-ctrl-attrib').textContent(),/SARIG/);
         await page.getByRole('slider',{name:'Soil layer opacity'}).press('ArrowLeft');
         await page.waitForFunction(id=>window.__map.getPaintProperty(id,'fill-opacity')<0.6,layer);
-        await page.screenshot({path:'.tmp/adelaide-geology.png'});
+        await page.screenshot({path:'.tmp/'+id+'-geology.png'});
         await soil.uncheck();
         await idle();
         assert.equal((await rendered(layer)).length,0);
@@ -81,11 +94,11 @@ try {
       await page.waitForFunction(()=>window.__map.getTerrain()?.source==='terrain' && window.__map.getPitch()>20);
       await idle();
       assert.ok(terrain.has(id),id);
-      if (id==='hunter') {
+      if (id==='hunter' || id==='margaret-river') {
         await page.click('.terrain-ctrl button');
         await idle();
         await page.locator('.region-seg').getByRole('radio',{name:'Barossa',exact:true}).click();
-        await page.waitForFunction(()=>window.__map.getCenter().lng<140);
+        await page.waitForFunction(()=>Math.abs(window.__map.getCenter().lng-139)<0.5);
         await idle();
         assert.ok((await rendered('barossa-boundary-outline')).includes('Barossa'));
       }

@@ -31,7 +31,7 @@ export interface OriginDefinition {
   designation: 'DOCG' | 'DOC' | 'IGT' | 'DO' | 'GI';
   geography: {term: string; description: string};
   wine: {terms: string[]; description: string};
-  units_status: 'not_collected' | 'partial' | 'complete';
+  units_status: 'not_collected' | 'partial' | 'complete' | 'none_registered';
   boundary: OriginBoundary | null;
   sources: OriginSource[];
 }

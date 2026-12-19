@@ -30,7 +30,7 @@ function LibraryFixture({ recent, initiallyCollapsed }: { recent: boolean; initi
 
 describe("drawer navigation", () => {
   it("groups all regions once in country order", () => {
-    expect(countries.map(c => c.regions.length)).toEqual([14, 4, 4, 3, 4]);
+    expect(countries.map(c => c.regions.length)).toEqual([14, 4, 4, 3, 6]);
     expect(new Set(countries.flatMap(c => c.regions))).toEqual(new Set(REGION_LIST));
   });
 
@@ -65,7 +65,7 @@ describe("drawer navigation", () => {
   it("renders every guide inside the closed disclosure only in compact mode", () => {
     const compact = renderToStaticMarkup(<Footer compact />);
     const guides = compact.match(/<details class="drawer-guides">([\s\S]*?)<\/details>/)?.[1];
-    expect(guides?.match(/<a /g)).toHaveLength(29);
+    expect(guides?.match(/<a /g)).toHaveLength(31);
     const page = renderToStaticMarkup(<Footer />);
     expect(page).not.toContain("<details");
     for (const guide of LISTED_REGION_GUIDES) {
@@ -116,6 +116,17 @@ describe("current region search", () => {
     expect(onCommune).toHaveBeenCalledWith("51029");
     expect(filterBranches(branches, "unknown")[0].rows[0].disabled).toBe(true);
     expect(filterBranches(branches, "merged")).toEqual([]);
+  });
+
+  it.each([
+    ["mclaren-vale", "McLaren Vale"],
+    ["margaret-river", "Margaret River"],
+  ] as const)("opens %s itself when there are no registered subregions", (id, name) => {
+    const onFeature = vi.fn();
+    const [branch] = tree(id, { onFeature });
+    expect(branch.rows.map(row => row.label)).toEqual([name]);
+    branch.rows[0].pick();
+    expect(onFeature).toHaveBeenCalledWith("origin", id);
   });
 
   it.each([

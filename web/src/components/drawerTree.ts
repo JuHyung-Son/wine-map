@@ -105,7 +105,7 @@ export function drawerTree({ cfg, groups, entries, communes, onPick, onFeature, 
   for (const origin of ORIGIN_CATALOG.origins) {
     if (origin.region_id !== cfg.id || (!cfg.boundary?.byOrigin && origin.id !== cfg.originClassification?.id)) continue;
     const units = ORIGIN_CATALOG.units.filter(u => u.origin_id === origin.id);
-    if (cfg.boundary?.byOrigin) {
+    if (cfg.boundary?.byOrigin || origin.units_status === "none_registered") {
       const title = units.length ? origin.name + " · " + origin.geography.term : origin.name;
       branches.set(origin.id, { title, rows: [
         { id: origin.id, label: origin.name, pick: () => onFeature("origin", origin.id) },

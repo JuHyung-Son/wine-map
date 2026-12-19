@@ -88,6 +88,8 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `barossa` | Barossa | `/en/regions/barossa` |
 | `adelaide-hills` | Adelaide Hills | `/en/regions/adelaide-hills` |
 | `hunter` | Hunter | `/en/regions/hunter` |
+| `mclaren-vale` | McLaren Vale | `/en/regions/mclaren-vale` |
+| `margaret-river` | Margaret River | `/en/regions/margaret-river` |
 | `great-southern` | Great Southern | `/en/regions/great-southern` |
 | `etna` | Etna | `/en/regions/etna` |
 

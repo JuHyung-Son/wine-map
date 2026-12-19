@@ -36,6 +36,8 @@ func main() {
 		"barossa":        {138.3, -35.2, 139.7, -33.9},
 		"adelaide-hills": {138.2, -35.8, 139.5, -34.3},
 		"hunter":         {149.2, -33.6, 152.3, -31.2},
+		"mclaren-vale":   {137.9, -35.9, 139.2, -34.5},
+		"margaret-river": {114.4, -34.9, 115.9, -33.0},
 	}
 	for _, region := range regions {
 		bounds, ok := extents[region]

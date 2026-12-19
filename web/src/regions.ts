@@ -40,7 +40,7 @@ export const FRANCE_ELEVATION: NonNullable<RegionConfig["elevation"]> = {
 };
 
 export type FranceRegionId = typeof FRANCE_REGION_SPECS[number][0];
-export type RegionId = "barossa" | "adelaide-hills" | "hunter" | "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
+export type RegionId = "barossa" | "adelaide-hills" | "hunter" | "mclaren-vale" | "margaret-river" | "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
 
 /** A map overlay that needs region-specific data. */
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro" | "crus";
@@ -205,14 +205,17 @@ const FRANCE_REGIONS = Object.fromEntries(FRANCE_REGION_SPECS.map(([id, name, ce
   },
 ])) as Record<FranceRegionId, RegionConfig>;
 
-const SARIG = {
-  id: "adelaide-hills-geology", url: "/data/adelaide-hills-geology.geojson",
-  attribution: '<a href="https://sarigdata.pir.sa.gov.au/geoserver/wfs?service=WFS&amp;request=GetCapabilities">Geological Survey of South Australia · SARIG SA Geology 1:100,000</a> · clipped and simplified · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>',
-  legend: {name:"지표 지질", title:"지표 지질", items:[
+function sarig(region: RegionId, excluded: string[] = []): NonNullable<RegionConfig["geology"]> {
+  const items: LegendRow["items"] = [
     ["#f0d98a","모래·사암"], ["#8fb6dc","석회암"], ["#e59a9a","화성암"],
     ["#b9a5ee","변성암"], ["#9fc48f","실트암·이암·셰일"], ["#d8d8d8","기타 암석·퇴적물"],
-  ]},
-} satisfies NonNullable<RegionConfig["geology"]>;
+  ];
+  return {
+    id: region + "-geology", url: `/data/${region}-geology.geojson`,
+    attribution: '<a href="https://sarigdata.pir.sa.gov.au/geoserver/wfs?service=WFS&amp;request=GetCapabilities">Geological Survey of South Australia · SARIG SA Geology 1:100,000</a> · clipped and simplified · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>',
+    legend: {name:"지표 지질", title:"지표 지질", items:items.filter(([,label]) => !excluded.includes(label))},
+  };
+}
 
 function australianGI(id: RegionId, name: string, box: BBox, center: [number, number],
   bounds: BBox, items: LegendRow["items"], geology?: RegionConfig["geology"]): RegionConfig {
@@ -222,11 +225,11 @@ function australianGI(id: RegionId, name: string, box: BBox, center: [number, nu
     id, name, box, originClassification: origin, geology,
     overviewLabels: [{id:"origin", name, center}],
     boundary: {url:`/data/${id}.geojson`, color:"#e8bf69", attribution:WINE_AUSTRALIA},
-    geographicalBoundaries: {
+    geographicalBoundaries: items.length ? {
       id:`${id}-subregions`, url:`/data/${id}-subregions.geojson`, attribution:WINE_AUSTRALIA,
       minzoom:6, labelMinzoom:6, compactLabels:true, fillOpacity:0.18,
       legend:{name:title, title, items},
-    },
+    } : undefined,
     areaLabel:"산지·지리 구역", areaHint:"", legendLayers:[`${id}-boundary-outline`],
     areaLegend:{name:"GI", title:"GI", items:[["#e8bf69",origin.name]], note:"색상은 품질 등급을 뜻하지 않습니다."},
     planBackground:{...OSM_PLAN, id:"au-plan", tiles:"/ign/maps/au-plan/{z}/{x}/{y}", bounds:AU_BOUNDS},
@@ -271,7 +274,11 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   "barossa": australianGI("barossa", "바로사", [138.73, -34.82, 139.28, -34.29], [138.93, -34.39],
     [138.3, -35.2, 139.7, -33.9], [["#e8ad66", "Barossa Valley"], ["#68c9bd", "Eden Valley"], ["#ec94ac", "High Eden"]]),
   "adelaide-hills": australianGI("adelaide-hills", "애들레이드 힐스", [138.56, -35.36, 139.1, -34.67], [138.83, -35.1],
-    [138.2, -35.8, 139.5, -34.3], [["#e8ad66", "Lenswood"], ["#68c9bd", "Piccadilly Valley"]], SARIG),
+    [138.2, -35.8, 139.5, -34.3], [["#e8ad66", "Lenswood"], ["#68c9bd", "Piccadilly Valley"]], sarig("adelaide-hills")),
+  "mclaren-vale": australianGI("mclaren-vale", "맥라렌 베일", [138.43, -35.36, 138.71, -35.03], [138.55, -35.2],
+    [137.9, -35.9, 139.2, -34.5], [], sarig("mclaren-vale", ["화성암"])),
+  "margaret-river": australianGI("margaret-river", "마거릿 리버", [114.96, -34.39, 115.32, -33.51], [115.1, -33.95],
+    [114.4, -34.9, 115.9, -33], []),
   "hunter": australianGI("hunter", "헌터", [149.65, -33.16, 151.85, -31.58], [150.8, -32.47],
     [149.2, -33.6, 152.3, -31.2], [["#e8ad66", "Pokolbin"], ["#68c9bd", "Broke Fordwich"], ["#ec94ac", "Upper Hunter Valley"]]),
   "great-southern": australianGI("great-southern", "그레이트 서던", [116.55,-35.16,118.94,-34.10], [117.74,-34.32],
@@ -452,7 +459,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   },
 };
 
-export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna, REGIONS["great-southern"], REGIONS.barossa, REGIONS["adelaide-hills"], REGIONS.hunter];
+export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna, REGIONS["great-southern"], REGIONS.barossa, REGIONS["adelaide-hills"], REGIONS.hunter, REGIONS["mclaren-vale"], REGIONS["margaret-river"]];
 
 export const GEOLOGY_LAYERS = REGION_LIST.flatMap(r => r.geology ? [r.geology] : []);
 export const AVA_REGIONS = REGION_LIST.filter(r => r.appellationKind === "ava");

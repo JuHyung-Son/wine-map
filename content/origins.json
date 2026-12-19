@@ -784,6 +784,118 @@
         "description": "단일 GI를 표시하려면 와인의 85% 이상이 해당 산지에서 나와야 합니다."
       },
       "units_status": "complete"
+    },
+    {
+      "id": "mclaren-vale",
+      "name": "McLaren Vale",
+      "boundary": {
+        "url": "/data/mclaren-vale.geojson",
+        "meaning": "appellation",
+        "source": {
+          "name": "Wine Australia · GI Region",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/1",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          138.441463,
+          -35.348782,
+          138.690728,
+          -35.048655
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · McLaren Vale",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/mclaren-vale-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        {
+          "name": "Wine Australia · GI Subregions",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/0",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        {
+          "name": "Wine Australia · Blending rules",
+          "url": "https://www.wineaustralia.com/news/articles/the-blending-rules",
+          "type": "official",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "country": "AU",
+      "region_id": "mclaren-vale",
+      "designation": "GI",
+      "geography": {
+        "term": "Region",
+        "description": "맥라렌 베일은 남호주의 GI 산지입니다. 등록된 하위 산지는 없으며 지질도의 색은 암석과 퇴적물을 구분합니다."
+      },
+      "wine": {
+        "terms": [
+          "GI"
+        ],
+        "description": "단일 GI를 표시하려면 와인의 85% 이상이 해당 산지에서 나와야 합니다."
+      },
+      "units_status": "none_registered"
+    },
+    {
+      "id": "margaret-river",
+      "name": "Margaret River",
+      "boundary": {
+        "url": "/data/margaret-river.geojson",
+        "meaning": "appellation",
+        "source": {
+          "name": "Wine Australia · GI Region",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/1",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          114.97465,
+          -34.376756,
+          115.301485,
+          -33.529802
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · Margaret River",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/margaret-river-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        {
+          "name": "Wine Australia · GI Subregions",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/0",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        {
+          "name": "Wine Australia · Blending rules",
+          "url": "https://www.wineaustralia.com/news/articles/the-blending-rules",
+          "type": "official",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "country": "AU",
+      "region_id": "margaret-river",
+      "designation": "GI",
+      "geography": {
+        "term": "Region",
+        "description": "마거릿 리버는 서호주 해안을 따라 남북으로 뻗은 GI 산지입니다. 등록된 하위 산지는 없습니다."
+      },
+      "wine": {
+        "terms": [
+          "GI"
+        ],
+        "description": "단일 GI를 표시하려면 와인의 85% 이상이 해당 산지에서 나와야 합니다."
+      },
+      "units_status": "none_registered"
     }
   ],
   "units": [
