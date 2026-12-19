@@ -16,6 +16,8 @@ try {
     page.on('pageerror', error => console.error(error.message));
     await page.route('**/api/shares', route => {
       posts.push(route.request().postDataJSON());
+      if (posts.length === 2) return route.fulfill({status:503});
+      if (posts.length === 3) return route.abort();
       return route.fulfill({json:{id:'Abcd1234Abcd1234'}});
     });
     await page.addInitScript(() => {
@@ -46,7 +48,10 @@ try {
     }
     await click(copy);
     await page.waitForFunction(() => window.copied);
-    const url = new URL(await page.evaluate(() => window.copied));
+    const short = base + '/s/Abcd1234Abcd1234';
+    assert.equal(await page.evaluate(() => window.copied), short);
+    assert.equal(posts.length,1);
+    const url = new URL(posts[0].query,base);
     assert.equal(url.origin,base);
     assert.equal(url.searchParams.get('lang'),lang);
     assert.equal(url.searchParams.get('view').split(',').slice(2).join(','),'14,17,35');
@@ -55,11 +60,17 @@ try {
     assert.equal(scene.annotations, undefined);
     if (lang === 'en') assert.equal(scene.legend.hidden.length,1);
     else assert.equal(scene.legend,undefined);
-    assert.equal(posts.length,0);
+    for (const failure of ['server', 'network']) {
+      await page.evaluate(() => {window.copied = null;});
+      await click(copy);
+      await page.waitForFunction(() => window.copied);
+      assert.equal(await page.evaluate(() => window.copied), url.href, failure);
+    }
+    assert.equal(posts.length,3);
     await page.evaluate(() => {window.denyCopy = true;});
     await click(copy);
     const manual = page.locator('.share-notice input[readonly]');
-    assert.equal(await manual.inputValue(), url.href);
+    assert.equal(await manual.inputValue(), short);
     await page.locator('.share-notice > button').click();
     if (mobile) {
       await click(save);
@@ -88,6 +99,8 @@ try {
     ])));
     await page.reload();
     await idle(page);
+    assert.equal(posts.length,4);
+    posts.length = 0;
     await click(copy);
     await page.locator('.scene-dialog[open]').waitFor();
     assert.equal(posts.length,0);

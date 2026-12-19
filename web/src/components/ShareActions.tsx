@@ -5,7 +5,7 @@ import { track } from '../analytics';
 import { translate, useLocale } from '../locale';
 import { quickExport } from '../mapExport';
 import { downloadMedia, mobileMediaSave } from '../mediaSave';
-import { sceneURL, type Scene } from '../scenes';
+import { createShortURL, sceneURL, type Scene } from '../scenes';
 import { MediaSave } from './MediaSave';
 
 interface Props {
@@ -17,6 +17,10 @@ interface Props {
 }
 
 type Notice = { message: string; url?: string; file?: File; transient?: boolean };
+
+export async function viewLink(raw: string) {
+  return createShortURL(raw).catch(() => raw);
+}
 
 export function ShareActions({map, captureScene, onSharePins, place, sunlightLabel}: Props) {
   useLocale();
@@ -67,8 +71,8 @@ export function ShareActions({map, captureScene, onSharePins, place, sunlightLab
     const scene = captureScene();
     // The existing dialog explains server retention before sharing personal notes.
     if (scene.annotations?.length) return onSharePins();
-    const url = sceneURL(location.origin, scene);
     setBusy(true);
+    const url = await viewLink(sceneURL(location.origin, scene));
     try {
       await navigator.clipboard.writeText(url);
       track('share_copy', {result:'success'});

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   defaultSunlight, formatSunlight, hillshadeDirection, readSunlightParam, SEASON_DATES,
-  solarPosition, SUN_MAX, SUN_MIN, SUN_STEP, sunLightPosition, writeSunlightParam,
+  solarPosition, sunCompass, SUN_MAX, SUN_MIN, SUN_STEP, sunLightPosition, writeSunlightParam,
 } from "./sunlight";
 
 describe("local solar time", () => {
@@ -33,9 +33,9 @@ describe("local solar time", () => {
     expect(solarPosition(47.2, 5, "1221", 540).azimuth).toBeGreaterThan(90);
   });
 
-  it("clamps winter darkness and maps bearings to the two distinct MapLibre conventions", () => {
-    expect(solarPosition(47.2, 5, "1221", 360).elevation).toBe(0);
-    expect(solarPosition(-34.5, 139, "0621", 1200).elevation).toBe(0);
+  it("preserves negative winter elevations and maps bearings to the two distinct MapLibre conventions", () => {
+    expect(solarPosition(47.2, 5, "1221", 360).elevation).toBeLessThan(0);
+    expect(solarPosition(-34.5, 139, "0621", 1200).elevation).toBeLessThan(0);
     expect(sunLightPosition(180, 66)).toEqual([1.5, 90, 24]);
     expect(sunLightPosition(0, 79)).toEqual([1.5, -90, 11]);
     expect(hillshadeDirection(90)).toBe(90);
@@ -43,6 +43,14 @@ describe("local solar time", () => {
 });
 
 describe("sunlight controls", () => {
+  it.each([
+    [0, 90, "북", 270], [22.5, 0, "북동", 22.5], [90, -30, "동", 120],
+    [135, 45, "남동", 90], [180, 180, "남", 0], [225, -180, "남서", 45],
+    [270, 0, "서", 270], [315, 15, "북서", 300], [359, -1, "북", 0],
+  ] as const)("keeps %s° geographic while rotating the dial by minus %s°", (azimuth, bearing, direction, screenAngle) => {
+    expect(sunCompass(azimuth, bearing)).toEqual({ direction, screenAngle });
+  });
+
   it("starts disabled at 15:00 in the local summer", () => {
     expect(defaultSunlight(47)).toEqual({ on: false, date: "0621", minutes: 900 });
     expect(defaultSunlight(-34)).toEqual({ on: false, date: "1221", minutes: 900 });

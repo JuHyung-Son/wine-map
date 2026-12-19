@@ -9,11 +9,11 @@ afterEach(() => {
   setLocale("ko");
 });
 
-function render(on: boolean, reduced = false) {
+function render(on: boolean, reduced = false, minutes = 360, bearing = 0) {
   vi.stubGlobal("window", { matchMedia: () => ({ matches: reduced }) });
   return renderToStaticMarkup(<SunlightControl
-    state={{ ...defaultSunlight(-34), on, date: "0621", minutes: 360 }}
-    onChange={() => {}} lat={-34} lng={139} narrow />);
+    state={{ ...defaultSunlight(-34), on, date: "0621", minutes }}
+    onChange={() => {}} bearing={bearing} lat={-34} lng={139} narrow />);
 }
 
 it("keeps the date and slider out of the tab order while disabled", () => {
@@ -30,6 +30,8 @@ it.each([
   setLocale(locale);
   const html = render(true);
   for (const label of labels) expect(html).toContain(label);
+  expect(html).toContain("sunlight-hint");
+  expect(html).not.toContain("rotate(");
   expect(html).toContain('role="radiogroup"');
   expect(html.match(/type="radio"/g)).toHaveLength(4);
   expect(html).toContain('aria-valuetext="06:00"');
@@ -37,3 +39,13 @@ it.each([
   expect(html).toContain("▶");
   expect(render(true, true)).not.toContain("▶");
 });
+
+it.each([["ko", "북"], ["en", "N"], ["ja", "北"]] as const)(
+  "keeps the noon label geographic as the map turns in %s", (locale, north) => {
+    setLocale(locale);
+    const html = render(true, false, 720, 90);
+    expect(html).toContain(north + " · 33°");
+    expect(html).toContain("rotate(270 24 24)");
+    expect(html).not.toContain("sunlight-hint");
+  },
+);

@@ -203,6 +203,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   },[region,avas,priorat]);
   const terrainMode = regionTerrain(terrainRequested, cfg, avas === undefined);
   const terrain = terrainMode === true;
+  const [sunBearing, setSunBearing] = useState(0);
   const [sunCenter, setSunCenter] = useState({ lat: cfg.box[1], lng: cfg.box[0] });
   const [sunChoice, setSunChoice] = useState<SunlightState | null>(() =>
     initialSun ? { ...initialSun, on: true } : null);
@@ -1223,7 +1224,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         basemap={basemap}
         config={cfg}
         terrain={terrain}
-        sunlight={sunlight}
+        sunlight={sunlight} onSunBearing={setSunBearing}
         terrainAvailable={cfg.terrain.view3d}
         flatTilt={!cfg.terrain.dem}
         canopy={cfg.canopy}
@@ -1547,7 +1548,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       {narrow && !filming && <MapLegend {...legendProps} rows={legendRows} narrow />}
       {terrain && cfg.terrain.dem && !filming && !webglFallback && (
         <SunlightControl state={sunlight} onChange={setSunlight} narrow={narrow}
-          lat={sunCenter.lat} lng={sunCenter.lng} />
+          bearing={sunBearing} lat={sunCenter.lat} lng={sunCenter.lng} />
       )}
 
       {text(profileShown && (

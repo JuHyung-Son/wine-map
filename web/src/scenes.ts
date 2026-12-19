@@ -28,6 +28,18 @@ export function sceneURL(origin: string, scene: Scene): string {
   }));
   return url.href;
 }
+export async function createShortURL(raw: string): Promise<string> {
+  const { origin, search } = new URL(raw);
+  const response = await fetch('/api/shares', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query: search }),
+  });
+  if (!response.ok) throw new Error('share');
+  const { id } = await response.json();
+  if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{16}$/.test(id)) throw new Error('id');
+  return origin + '/s/' + id;
+}
+
 export function readScene(search: string): Scene | null {
   try {
     const q = new URLSearchParams(search), raw = q.get('scene');

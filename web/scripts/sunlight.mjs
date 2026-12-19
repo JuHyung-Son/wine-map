@@ -35,7 +35,6 @@ try {
     await page.waitForFunction(() => window.__map.getPitch() > 50 && !window.__map.isMoving());
     await page.evaluate(center => window.__map.jumpTo({ center, zoom: 13, bearing: 0, pitch: 48 }), center);
     await idle();
-    await page.evaluate(() => performance.clearResourceTimings());
     let requests = 0;
     page.on("request", r => { if (/\/tiles\/[^/]*terrain/.test(r.url())) requests++; });
     await toggle.click();
@@ -44,10 +43,18 @@ try {
     assert.equal(await page.getByRole("radiogroup").locator("input[type=radio]").count(), 4);
     await page.waitForFunction(id => !!window.__map.getLayer(id), layer);
     await idle();
-    const downloads = await page.evaluate(() => performance.getEntriesByType("resource")
-      .filter(entry => entry.name.includes("/tiles/") && entry.name.includes("terrain") && entry.transferSize > 0)
-      .map(entry => entry.name));
-    assert.deepEqual(downloads, [], "enabling sunlight should reuse cached 3D tiles");
+    // Sunlight can request finer DEM tiles than the downsampled 3D mesh.
+    assert.equal(await page.evaluate(() => {
+      const { hillshade, terrain } = window.__map.getStyle().sources;
+      return hillshade.tileSize === terrain.tileSize && hillshade.maxzoom === terrain.maxzoom;
+    }), true);
+    const angle = () => page.locator(".sunlight-compass g").evaluate(g => g.transform.baseVal.getItem(0).angle);
+    const initial = await angle();
+    await page.evaluate(() => window.__map.setBearing(65));
+    await idle();
+    assert.ok(Math.abs(await angle() - (initial + 295) % 360) < 0.01);
+    await page.evaluate(() => window.__map.setBearing(0));
+    await idle();
     for (const plan of [false, true]) {
       if (plan) {
         await page.locator(".layer-tile").click();
@@ -84,6 +91,11 @@ try {
     await page.locator(".sunlight-card input[type=radio]").nth(region === "barossa" ? 1 : 3).check();
     await slider.fill("1200");
     await page.locator(".sunlight-hint").waitFor();
+    await page.waitForFunction(id => window.__map.getLayer("sunlight-twilight") &&
+      window.__map.getPaintProperty(id, "hillshade-exaggeration") === 0, layer);
+    assert.equal(await page.locator(".sunlight-compass g").count(), 0);
+    await idle();
+    await page.screenshot({ path: out + "/" + region + "-night.png" });
     await play.click();
     await page.waitForFunction(() => document.querySelector("#sunlight-slider").valueAsNumber < 450);
     await slider.fill("720");

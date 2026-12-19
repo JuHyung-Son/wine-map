@@ -30,7 +30,16 @@ export function solarPosition(lat: number, _lng: number, date: SeasonDate, minut
   );
   return {
     azimuth: (bearing / RAD + 180) % 360,
-    elevation: Math.asin(Math.max(0, Math.min(1, sinElevation))) / RAD,
+    elevation: Math.asin(Math.max(-1, Math.min(1, sinElevation))) / RAD,
+  };
+}
+
+const DIRECTIONS = ["북", "북동", "동", "남동", "남", "남서", "서", "북서"];
+
+export function sunCompass(azimuth: number, bearing: number) {
+  return {
+    direction: DIRECTIONS[Math.round(azimuth / 45) % 8],
+    screenAngle: (azimuth - bearing + 360) % 360,
   };
 }
 
