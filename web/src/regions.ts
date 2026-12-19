@@ -40,7 +40,7 @@ export const FRANCE_ELEVATION: NonNullable<RegionConfig["elevation"]> = {
 };
 
 export type FranceRegionId = typeof FRANCE_REGION_SPECS[number][0];
-export type RegionId = "barossa" | "adelaide-hills" | "hunter" | "mclaren-vale" | "margaret-river" | "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
+export type RegionId = "barossa" | "adelaide-hills" | "hunter" | "mclaren-vale" | "margaret-river" | "yarra-valley" | "tasmania" | "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
 
 /** A map overlay that needs region-specific data. */
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro" | "crus";
@@ -112,6 +112,7 @@ export interface RegionConfig {
   /** Side padding for a phone overview with densely grouped labels. */
   mobilePadding?: number;
   /** Editorial label anchors, not legal boundaries; visible independently of selection. */
+  originLabelMinZoom?: number;
   overviewLabels?: { id: string; name: string; center: [number, number] }[];
   /** the "grades" overlay: its layer-card label and legend */
   areaLabel: string;
@@ -158,7 +159,7 @@ const OSM_PLAN = {
   maxzoom: 19,
   attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
 };
-const AU_BOUNDS: BBox = [112.5, -36.5, 152.5, -13.5];
+const AU_BOUNDS: BBox = [112.5, -45, 152.5, -13.5];
 const WINE_AUSTRALIA = '<a href="https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer">Geographical Indications of Australia, © Wine Australia</a> · simplified · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>';
 const PIEMONTE_IMAGERY: NonNullable<RegionConfig["satelliteBackground"]> = {
  id:"it-piemonte-imagery", tiles:"/ign/maps/it-piemonte-imagery/{z}/{x}/{y}", bounds:[7.5,44.2,8.6,45.1], maxzoom:18,
@@ -279,6 +280,13 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     [137.9, -35.9, 139.2, -34.5], [], sarig("mclaren-vale", ["화성암"])),
   "margaret-river": australianGI("margaret-river", "마거릿 리버", [114.96, -34.39, 115.32, -33.51], [115.1, -33.95],
     [114.4, -34.9, 115.9, -33], []),
+  "yarra-valley": australianGI("yarra-valley", "야라 밸리", [145.07, -38, 146.18, -37.43], [145.45, -37.7],
+    [144.6, -38.5, 146.7, -36.9], []),
+  tasmania: {
+    ...australianGI("tasmania", "태즈메이니아", [143.8, -43.76, 148.52, -39.17], [146.6, -41.9],
+      [143.3, -44.3, 149, -38.7], []),
+    originLabelMinZoom: 5,
+  },
   "hunter": australianGI("hunter", "헌터", [149.65, -33.16, 151.85, -31.58], [150.8, -32.47],
     [149.2, -33.6, 152.3, -31.2], [["#e8ad66", "Pokolbin"], ["#68c9bd", "Broke Fordwich"], ["#ec94ac", "Upper Hunter Valley"]]),
   "great-southern": australianGI("great-southern", "그레이트 서던", [116.55,-35.16,118.94,-34.10], [117.74,-34.32],
@@ -459,7 +467,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   },
 };
 
-export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna, REGIONS["great-southern"], REGIONS.barossa, REGIONS["adelaide-hills"], REGIONS.hunter, REGIONS["mclaren-vale"], REGIONS["margaret-river"]];
+export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna, REGIONS["great-southern"], REGIONS.barossa, REGIONS["adelaide-hills"], REGIONS.hunter, REGIONS["mclaren-vale"], REGIONS["margaret-river"], REGIONS["yarra-valley"], REGIONS.tasmania];
 
 export const GEOLOGY_LAYERS = REGION_LIST.flatMap(r => r.geology ? [r.geology] : []);
 export const AVA_REGIONS = REGION_LIST.filter(r => r.appellationKind === "ava");

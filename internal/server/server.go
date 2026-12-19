@@ -172,6 +172,8 @@ func Open(dataDir, webDir string) (*Server, error) {
 		"hunter-terrain":         {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
 		"mclaren-vale-terrain":   {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
 		"margaret-river-terrain": {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
+		"yarra-valley-terrain":   {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
+		"tasmania-terrain":       {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
 	}
 	for name, archive := range s.terrainArchives {
 		rd, err := tiles.OpenReader(filepath.Join(dataDir, name+".pmtiles"))

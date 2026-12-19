@@ -90,6 +90,8 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `hunter` | Hunter | `/en/regions/hunter` |
 | `mclaren-vale` | McLaren Vale | `/en/regions/mclaren-vale` |
 | `margaret-river` | Margaret River | `/en/regions/margaret-river` |
+| `yarra-valley` | Yarra Valley | `/en/regions/yarra-valley` |
+| `tasmania` | Tasmania | `/en/regions/tasmania` |
 | `great-southern` | Great Southern | `/en/regions/great-southern` |
 | `etna` | Etna | `/en/regions/etna` |
 

@@ -221,6 +221,8 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
   expect(mappedAreas('hunter')).toBe(3);
   expect(mappedAreas('mclaren-vale')).toBe(1);
   expect(mappedAreas('margaret-river')).toBe(1);
+  expect(mappedAreas('yarra-valley')).toBe(1);
+  expect(mappedAreas('tasmania')).toBe(1);
   expect(mappedAreas('great-southern')).toBe(5);
   expect(mappedAreas('etna')).toBe(18);
   expect(mappedAreas('chianti-classico')).toBe(11);
