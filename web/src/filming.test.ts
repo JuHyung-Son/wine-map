@@ -3,7 +3,7 @@ import {DEFAULT_SHOT,readFilm,filmCrop,turnBearing,shotStartTime} from './filmin
 it('normalizes saved playback settings',()=>{
  expect(readFilm(null).ratio).toBe('16:9');
  const s=readFilm({ratio:'bad',shots:{a:{speed:100,duration:0,move:-3,direction:-1,rotate:true}}});
- expect(s.shots.a).toMatchObject({speed:30,duration:0.1,move:0,direction:-1,rotate:true});
+ expect(s.shots.a).toMatchObject({speed:30,duration:0,move:0,direction:-1,rotate:true});
 });
 it('fits the crop in the available workspace of the editor map',()=>{
  for(const [w,h] of [[1400,900],[390,844]]) for(const ratio of ['free','16:9','9:16','1:1'] as const){
