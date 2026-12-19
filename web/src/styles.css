@@ -690,6 +690,8 @@ input:focus-visible,
   bottom: 0;
   width: 320px;
   max-width: 88vw;
+  overflow: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   background: var(--paper);
@@ -708,6 +710,10 @@ input:focus-visible,
 }
 
 .drawer-head {
+  position: sticky;
+  top: 0;
+  z-index: 7;
+  background: var(--paper);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -722,21 +728,30 @@ input:focus-visible,
 }
 
 .drawer-body {
-  flex: 1;
-  overflow: auto;
-  padding: 8px 6px 16px;
+  flex: 1 0 auto;
+  padding: 4px 6px 16px;
 }
 
-.drawer-foot {
-  padding: 10px 20px 14px;
-  border-top: 1px solid var(--line);
-  font-size: 11.5px;
-  color: var(--muted);
+.drawer-regions { padding-top: 6px; }
+.drawer-regions h2 { margin: 6px 14px 12px; font-size: 20px; }
+.drawer-back { padding: 8px 14px; font-weight: 600; color: var(--wine); }
+.drawer-regions h3, .drawer-guides h3 {
+  margin: 14px 14px 4px;
+  font-size: 12px;
+  color: var(--ink-soft);
 }
-
-.drawer-foot p {
-  margin: 0 0 4px;
+.drawer-options { display: grid; padding: 0 4px; }
+.drawer-options button {
+  padding: 10px;
+  min-height: 42px;
+  text-align: left;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
 }
+.drawer-options small, .drawer-options button:disabled { color: var(--muted); }
+.drawer-options button:hover:not(:disabled), .drawer-back:hover { background: var(--paper-2); }
+.drawer-options button[aria-current=true] { background: var(--wine-soft); font-weight: 700; color: var(--wine); }
+.drawer-options button[aria-current=true]::after { content: "✓"; float: right; }
 
 /* tree (inside the drawer) */
 .sidebar ul {
@@ -2329,19 +2344,13 @@ html.page-mode #root {
   .search input { font-size: 16px; padding: 0 4px; }
   .search input::placeholder { font-size: 14px; }
   .drawer {
-    overflow: auto;
-    overscroll-behavior: contain;
     padding-left: env(safe-area-inset-left);
     padding-bottom: env(safe-area-inset-bottom);
   }
   .drawer-head {
-    position: sticky;
-    top: 0;
-    z-index: 7;
     padding-top: calc(10px + env(safe-area-inset-top));
-    background: var(--paper);
   }
-  .drawer-body { flex: none; overflow: visible; }
+
   .drawer-shortcuts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 4px 12px; }
   .drawer-shortcuts .story-entry { padding: 0; gap: 6px; }
   .drawer-shortcuts .help { position: relative; inset: auto; margin-left: auto; }
@@ -2402,9 +2411,20 @@ html:not([lang="ko"]) .place-ko { display: none; }
 .item-actions button[aria-pressed="true"], .library-tabs button[aria-pressed="true"] { background: #543342; color: white; }
 .item-actions span, .item-actions p { font-size: 12px; }
 .item-actions input { width: 100%; min-width: 0; }
-.library { padding: 16px; border-bottom: 1px solid #e6ddd4; }
-.library h2 { font-size: 16px; margin: 0 0 12px; }
-.library-tabs { display: flex; gap: 8px; }
+.library { padding: 0 14px; border-bottom: 1px solid var(--line); }
+.library summary, .drawer-guides summary { cursor: pointer; list-style: none; padding: 11px 0; font-weight: 600; color: var(--ink); }
+.drawer summary::-webkit-details-marker { display: none; }
+.library summary::after, .drawer-guides summary::after { content: " ▸"; color: var(--wine); }
+.library[open] summary::after, .drawer-guides[open] summary::after { content: " ▾"; }
+.drawer-guides { flex-basis: 100%; order: -1; border-bottom: 1px solid var(--line); font-size: 14px; }
+.drawer-guides section { display: grid; padding-bottom: 10px; }
+.drawer-guides h3 { margin: 6px 0; }
+.drawer-guides a { padding: 6px 0; }
+.site-foot.compact nav { gap: 6px 12px; }
+.site-foot.compact p { line-height: 1.45; }
+.site-foot.compact summary { padding: 7px 0; }
+.library-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+.library-tabs button { padding: 6px 8px; font-size: 13px; }
 .library ul { list-style: none; padding: 0; margin: 12px 0; max-height: 280px; overflow-y: auto; }
 .library li { display: flex; align-items: stretch; border-bottom: 1px solid #eee6df; }
 .library li button { background: none; border: 0; cursor: pointer; padding: 10px; color: inherit; min-width: 44px; }

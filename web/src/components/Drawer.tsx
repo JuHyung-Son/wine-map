@@ -16,6 +16,7 @@ export function Drawer({ open, onClose, built, children }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
+    ref.current?.scrollTo(0, 0);
     ref.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -37,7 +38,7 @@ export function Drawer({ open, onClose, built, children }: Props) {
             </svg>
           </button>
         </header>
-        <div className="drawer-body">{text(children)}</div>
+        <div className="drawer-body">{open && text(children)}</div>
         <Footer built={built} compact />
       </div>
     </>

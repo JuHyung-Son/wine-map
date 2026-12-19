@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { text, translate, useLocale } from "../locale";
+import { countries } from "./drawerCountries";
 import { BRAND } from "../brand";
 import { LISTED_REGION_GUIDES, guidePath, infoPath } from "../pages/regionGuides";
 
@@ -42,7 +43,20 @@ export function Footer({ built, compact }: Props) {
             {text(label)}
           </a>
         )))}
-        {LISTED_REGION_GUIDES.map(g=><a key={g.slug} href={guidePath(locale,g.slug)}>{translate(g.label)}</a>)}
+        {compact ? (
+          <details className="drawer-guides">
+            <summary>{translate("산지 가이드")}</summary>
+            {countries.map(({label, regions}) => (
+              <section key={label}>
+                <h3>{translate(label)}</h3>
+                {regions.map(r => {
+                  const guide = LISTED_REGION_GUIDES.find(g => g.region === r.id);
+                  return guide && <a key={r.id} href={guidePath(locale, guide.slug)}>{translate(guide.label)}</a>;
+                })}
+              </section>
+            ))}
+          </details>
+        ) : LISTED_REGION_GUIDES.map(g => <a key={g.slug} href={guidePath(locale,g.slug)}>{translate(g.label)}</a>)}
         <a href={`${infoPath(locale, "about")}#sources`}>{translate("데이터 출처")}</a>
       </nav>
       <p>{translate(" 데이터: INAO · IGN Géoplateforme · Etalab · BRGM · BAN (Licence Ouverte 2.0) · Wikidata (CC0) · 좌표 일부 © OpenStreetMap contributors (ODbL) ")}</p>
