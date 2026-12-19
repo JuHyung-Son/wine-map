@@ -77,3 +77,35 @@ it('restores the terroir choice and keeps older scenes off by default',()=>{
  url.searchParams.set('scene',JSON.stringify(old));
  expect(readScene(url.search)).toEqual(scene);
 });
+
+it('round-trips optional view settings without leaking an empty pin collection', () => {
+  const current: Scene = {...scene, annotations:[], lang:'ja',
+    sunlight:{date:'0621', minutes:900},
+    legend:{hidden:['등급:grand','등급:premier'], boundary:'outline', parents:false},
+    layers:{...scene.layers, grades:false, crus:false},
+  };
+  const url = new URL(sceneURL('https://winegis.com', current));
+  expect(url.searchParams.get('view')).toBe('4.95,47.18,13.5,17,40');
+  expect(url.searchParams.get('terrain')).toBe('1');
+  expect(JSON.parse(url.searchParams.get('scene')!)).not.toHaveProperty('annotations');
+  expect(readScene(url.search)).toEqual({...current, annotations:undefined});
+});
+
+it('reads pre-overlay v1 links and ignores invalid extensions independently', () => {
+  const query = new URLSearchParams('lang=en&view=4.95,47.18,13.5,17,40&terrain=1');
+  const legacy = {v:1, region:'burgundy', basemap:'plan', analysis:'slope',
+    layers:{grades:true, lieuxdits:true, soil:true, soilOpacity:.4, hydro:false, domaines:true}};
+  query.set('scene', JSON.stringify(legacy));
+  expect(readScene(query.toString())).toEqual(scene);
+  const sunlight = {date:'1221', minutes:360};
+  for (const legend of [{hidden:[1]}, {hidden:['unknown:key'],boundary:'fill',parents:false},
+    {hidden:[],boundary:'invalid',parents:true}, {hidden:[],boundary:'fill',parents:0}]) {
+    query.set('scene', JSON.stringify({...legacy, sunlight, legend}));
+    expect(readScene(query.toString())).toEqual({...scene, sunlight});
+  }
+  const legend = {hidden:[], boundary:'outline', parents:true};
+  for (const invalid of [{date:'0229', minutes:480}, ...[359,1201,500.5,'600'].map(minutes => ({date:'0321', minutes}))]) {
+    query.set('scene', JSON.stringify({...legacy, sunlight:invalid, legend}));
+    expect(readScene(query.toString())).toEqual({...scene, legend});
+  }
+});

@@ -1130,6 +1130,7 @@ input:focus-visible,
 
 .profile-ctrl button,
 .export-ctrl button,
+.quick-ctrl button,
 .film-ctrl button,
 .scene-ctrl button {
   display: grid !important;
@@ -3081,3 +3082,20 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 @media (prefers-reduced-motion: reduce) {
   .first-visit-hint { transition: none; }
 }
+
+.share-notice {
+  position: absolute;
+  z-index: 12;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(90%, 420px);
+  padding: 14px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: var(--float-shadow);
+  font-size: 14px;
+}
+.share-notice > button { float: right; margin-left: 12px; font-size: 18px; }
+.share-notice input { display: block; width: 100%; margin-top: 8px; }

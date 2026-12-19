@@ -78,13 +78,15 @@ export function captureMap(map: MLMap, signal: AbortSignal, includeMarkers = fal
   });
 }
 
-export function mapCredits(map: MLMap): string {
+export function mapCredits(map: MLMap, renderedSources?: ReadonlySet<string>): string {
   const style = map.getStyle(), zoom = map.getZoom();
   const visible = new Set(style.layers.filter(l => l.layout?.visibility !== 'none' && zoom >= (l.minzoom ?? 0) && zoom < (l.maxzoom ?? 24)).flatMap(l => 'source' in l ? [l.source] : []));
   const terrain = map.getTerrain();
   if (terrain) visible.add(terrain.source);
   const credits = Object.entries(style.sources).flatMap(([id, source]) => {
     if (!visible.has(id)) return [];
+    // Enabled overlays can span many countries. Raster and DEM sources have no queryable features.
+    if (renderedSources && (source.type === 'vector' || source.type === 'geojson') && !renderedSources.has(id)) return [];
     if (!('attribution' in source) || !source.attribution) return [];
     const el = document.createElement('div'); el.innerHTML = source.attribution;
     // A printed OSM work needs a readable copyright URL, not just an embedded link.
@@ -104,11 +106,22 @@ export function drawExport(source: HTMLCanvasElement, crop: Crop, credits: strin
   const ctx = out.getContext('2d')!;
   ctx.drawImage(source, crop.x, crop.y, crop.w, crop.h, 0, 0, out.width, out.height);
   if (!showCredits) return out;
+  return drawAttributionBar(out, [`WineGIS · winegis.com | ${note} | ${credits}`]);
+}
+
+export function drawAttributionBar(out: HTMLCanvasElement, parts: string[]): HTMLCanvasElement | null {
+  const ctx = out.getContext('2d');
+  if (!ctx) return null;
   ctx.font = '12px sans-serif';
   const lines: string[] = [];
   let line = '';
-  for (const char of `WineGIS · winegis.com | ${note} | ${credits}`) {
-    if (ctx.measureText(line + char).width > out.width - 20) { lines.push(line); line = ''; }
+  for (const char of parts.filter(Boolean).join(' · ')) {
+    if (ctx.measureText(line + char).width > out.width - 20) {
+      const space = line.lastIndexOf(' ');
+      const split = space > 0 ? space + 1 : line.length;
+      lines.push(line.slice(0, split));
+      line = line.slice(split);
+    }
     line += char;
   }
   if (line) lines.push(line);
@@ -118,4 +131,17 @@ export function drawExport(source: HTMLCanvasElement, crop: Crop, credits: strin
   ctx.fillStyle = '#25302d';
   lines.forEach((text, i) => ctx.fillText(text, 10, out.height - height + 19 + i * 16));
   return out;
+}
+
+// captureMap already returns a full-resolution copy. Stamp it in place.
+export async function quickExport(map: MLMap, signal: AbortSignal, footerLines: string[]): Promise<Blob> {
+  const canvas = await captureMap(map, signal, true);
+  signal.throwIfAborted();
+  const credits = mapCredits(map, new Set(map.queryRenderedFeatures().map(feature => feature.source)));
+  if (!credits || !drawAttributionBar(canvas, ['winegis.com', 'Data: ' + credits, ...footerLines])) {
+    throw new Error('capture');
+  }
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('encode')), 'image/png');
+  });
 }

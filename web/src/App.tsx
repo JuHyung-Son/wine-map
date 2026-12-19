@@ -1,4 +1,4 @@
-import {DEFAULT_LEGEND_FILTERS, legendControls} from "./map/legendFilters";
+import {DEFAULT_LEGEND_FILTERS, legendControls, type LegendFilterState} from "./map/legendFilters";
 import { BUNDLED_FOCUS_UNITS, loadedFocusUnits, readDeepLink, resolveFocus } from "./deeplink";
 import { MapLegend } from "./components/MapLegend";
 import {HighlightContext,HighlightList} from "./components/Highlights";
@@ -13,6 +13,7 @@ import {PRIORAT_LEVELS,type PrioratIndex} from "./priorat";
 import {EMPTY_LEGEND, visibleLegendRows, type VisibleLegend} from "./map/legend";
 import { Filming, waitForFilmMap } from "./components/Filming";
 import { setLocale } from "./locale";
+import { ShareActions } from "./components/ShareActions";
 import { SceneDialog, useScenes } from "./components/Scenes";
 import { readScene, type Scene } from "./scenes";
 import { MapExport } from "./components/MapExport";
@@ -1016,8 +1017,13 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     setCompareIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : ids.length < MAX_COMPARE ? [...ids, id] : ids));
 
   const appellationGroups = appellations[cfg.appellationKind].filter(g => g.entries.length);
-  const [legendFilters, setLegendFilters] = useState(DEFAULT_LEGEND_FILTERS);
-  useEffect(() => setLegendFilters(DEFAULT_LEGEND_FILTERS), [region]);
+  // Reset only on navigation, not when a scene supplies filters for its own region.
+  const [viewOptions, setViewOptions] = useState<{region: RegionId; legend?: LegendFilterState; sunlight?: Scene['sunlight']}>({
+    region, legend:initialScene?.legend, sunlight:initialScene?.sunlight,
+  });
+  if (viewOptions.region !== region) setViewOptions({region});
+  const legendFilters = viewOptions.legend ?? DEFAULT_LEGEND_FILTERS;
+  const setLegendFilters = (legend: LegendFilterState) => setViewOptions({...viewOptions, legend});
   const [visibleLegend, setVisibleLegend] = useState(EMPTY_LEGEND);
   const updateLegend=useCallback((value:VisibleLegend)=>setVisibleLegend(old=>JSON.stringify(old)===JSON.stringify(value)?old:value),[]);
   const legendProps = {filters: legendFilters, onFilters: setLegendFilters, controls: legendControls(visibleLegend.layers)};
@@ -1029,7 +1035,13 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const captureScene = (): Scene => {
     const m=mapHandle.current!;
     const item=selectedId ? {kind:'climat' as const,id:selectedId} : feat && ITEM_KINDS.includes(feat.kind as LibraryItem['kind']) ? {kind:feat.kind as LibraryItem['kind'],id:feat.id} : undefined;
-    return {camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},region,basemap,analysis,layers:{...layers},terrain,lang:locale,item,annotations:pins};
+    const {hidden, boundary, parents} = legendFilters;
+    return {
+      camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},
+      region, basemap, analysis, layers:{...layers}, terrain, lang:locale, item, annotations:pins,
+      legend: hidden.length || boundary !== 'fill' || !parents ? legendFilters : undefined,
+      sunlight: terrain ? viewOptions.sunlight : undefined,
+    };
   };
   const settleStyle = async (signal:AbortSignal) => {
     await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
@@ -1052,6 +1064,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       if(signal.aborted)return;
     }
     setRegion(scene.region);
+    setViewOptions({region:scene.region, legend:scene.legend, sunlight:scene.sunlight});
     await settleStyle(signal);
   };
   const openSavedScene=async(scene:Scene)=>{
@@ -1077,6 +1090,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     const padding=m.getPadding();
     filmRestore.current=async()=>{
       setSceneVersion(v=>v+1);
+      setViewOptions(viewOptions);
       setRegion(region);setBasemap(basemap);setAnalysis(analysis);setLayers(layers);setTerrain(terrain);setLocale(locale,false);
       setSelectedId(selectedId);setFeat(feat);setExtraName(extraName);setPickHL(pickHL);setCollapsed(collapsed);setStory(story);
       setFocus(null);setDrawing(drawing);setPins(pins);setViewingSnapshot(viewingSnapshot);
@@ -1089,11 +1103,11 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     setFocus(null);setDrawing(false);m.stop();m.setPadding({top:0,bottom:0,left:0,right:0});
     setDrawer(null);setFilming(folderId);
   };
+  const selectedPlace = selected?.name || extraName || undefined;
   const openScene = () => {
-    const m = mapHandle.current;
-    if (!m) return;
-    const item = selectedId ? {kind: "climat" as const, id:selectedId} : feat && ITEM_KINDS.includes(feat.kind as LibraryItem["kind"]) ? {kind:feat.kind as LibraryItem["kind"],id:feat.id} : undefined;
-    setSceneDraft({scene:{camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},region,basemap,analysis,layers:{...layers},terrain,lang:locale,item,annotations:pins},name:selected?.name || extraName || translate(cfg.name),unsupported:!!feat && !item});
+    if (!mapHandle.current) return;
+    const scene = captureScene();
+    setSceneDraft({scene, name:selectedPlace || translate(cfg.name), unsupported:!!feat && !scene.item});
   };
   const storyChips = (
     <StoryEntry variant="chips" expert={!!tourRegion} kinds={chipStoryKinds} active={story}
@@ -1510,6 +1524,8 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       {!narrow && helpMenu}
       {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback, mapLoaded }) && <Suspense fallback={null}><Coach narrow={narrow} onClose={() => setCoach(false)} /></Suspense>)}
 
+      {annotationMap && !filming && <ShareActions map={annotationMap} captureScene={captureScene}
+        place={selectedPlace} onSharePins={openScene} />}
       {sceneDraft && <SceneDialog scene={sceneDraft.scene} initialName={sceneDraft.name} unsupportedSelection={sceneDraft.unsupported} scenes={scenes} onClose={() => setSceneDraft(null)} onLibrary={() => {setSceneDraft(null);setLibraryTab("scenes");setDrawer("menu");}} />}
       {!filming && <Suspense fallback={null}><Annotations map={annotationMap} pins={pins} setPins={setPins} shared={viewingSnapshot} onPersonal={()=>{setPins(personalAnnotations());setViewingSnapshot(false);}} setPicking={setPickingPin} onOpen={()=>{setSelectedId(null);clearExtra();setDrawer(null);}} onShare={openScene} otherSelection={selectedId ?? feat?.id ?? ""}/></Suspense>}
       {new URLSearchParams(location.search).has("scene") && !initialScene && <div className="library-error" role="alert">{translate("장면 링크가 올바르지 않습니다. 기본 지도로 열었습니다.")}</div>}

@@ -81,3 +81,44 @@ it('blocks an active map error but permits capture after a successfully rebuilt 
   await expect(captureMap(map,new AbortController().signal)).resolves.toBe(canvas);
  }finally{vi.unstubAllGlobals();}
 });
+
+it('stamps the full capture with wrapped visible and terrain credits before place, sunlight and note', async () => {
+  const {vi} = await import('vitest');
+  const {quickExport} = await import('./mapExport');
+  const lines: string[] = [];
+  const ctx = {
+    drawImage:vi.fn(), getImageData:vi.fn(), fillRect:vi.fn(),
+    measureText:(text:string) => ({width:text.length * 8}),
+    fillText:(text:string) => lines.push(text),
+  };
+  const canvas = {
+    width:260, height:400, getContext:() => ctx, getBoundingClientRect:() => ({}),
+    toBlob:(done:BlobCallback, type:string) => done(new Blob(['png'], {type})),
+  };
+  const handlers = new Map<string, () => void>();
+  const on = (event:string, callback:()=>void) => handlers.set(event, callback);
+  const map = {
+    on, once:on, off:(event:string) => handlers.delete(event),
+    triggerRepaint:() => queueMicrotask(() => { handlers.get('idle')?.(); handlers.delete('idle'); handlers.get('render')?.(); }),
+    loaded:()=>true, areTilesLoaded:()=>true, isMoving:()=>false, getCanvas:()=>canvas,
+    getContainer:()=>({querySelectorAll:()=>[]}), getTerrain:()=>({source:'dem'}), getZoom:()=>13,
+    queryRenderedFeatures:()=>[{source:'parcels'}],
+    getStyle:()=>({layers:[{source:'base'}, {source:'parcels'}, {source:'abroad'}, {source:'off',layout:{visibility:'none'}}],
+      sources:{base:{type:'raster',attribution:'OSM'}, parcels:{type:'vector',attribution:'INAO'},
+        abroad:{type:'geojson',attribution:'out of view'}, dem:{attribution:'DEM'}, off:{attribution:'hidden'}}}),
+  } as unknown as import('maplibre-gl').Map;
+  vi.stubGlobal('document',{createElement:(tag:string) => tag === 'canvas' ? canvas : {
+    set innerHTML(value:string) {this.textContent = value;}, textContent:'',
+  }});
+  try {
+    const blob = await quickExport(map, new AbortController().signal, ['Napa', 'Jun 21 · 15:00', 'Note']);
+    expect(blob.type).toBe('image/png');
+    expect(ctx.drawImage).toHaveBeenCalledWith(canvas, 0, 0);
+    expect(lines.length).toBeGreaterThan(1);
+    expect(lines.every(line => line.length <= 30)).toBe(true);
+    expect(lines.join('')).toBe('winegis.com · Data: OSM · INAO · DEM · openstreetmap.org/copyright · Napa · Jun 21 · 15:00 · Note');
+    const height = lines.length * 16 + 12;
+    expect(ctx.fillRect).toHaveBeenCalledWith(0, 400-height, 260, height);
+    await expect(quickExport(map, AbortSignal.abort(), [])).rejects.toThrow('capture');
+  } finally { vi.unstubAllGlobals(); }
+});
