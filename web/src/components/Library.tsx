@@ -50,7 +50,8 @@ export function LibrarySection({ onOpen, scenes, tab, onTab, onFilm, onSceneOpen
 
   const items = tab === "scenes" ? [] : ctx.data[tab];
   const hasItems = ctx.data.saved.length + ctx.data.recent.length + scenes.saved.length > 0;
-  return <details className="library" open={hasItems}>
+  const [expanded, setExpanded] = useState(hasItems);
+  return <details className="library" open={expanded} onToggle={event => setExpanded(event.currentTarget.open)}>
     <summary>{translate("보관함")}</summary>
     <div className="library-tabs">
       <button aria-pressed={tab === "saved"} onClick={() => onTab("saved")}>{translate("즐겨찾기")}</button>
