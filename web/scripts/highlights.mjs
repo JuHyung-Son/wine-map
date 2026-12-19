@@ -1,5 +1,6 @@
 // Selection is additive on ordinary clicks: no separate keep button.
 // Selections survive panel/style changes, but not an explicit switch to another region.
+import { selectRegion } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
 import {launch} from './browser.mjs';
@@ -8,9 +9,9 @@ const browser=await launch();
 mkdirSync('.tmp/shots/highlights',{recursive:true});
 try {
  for(const [lang,labels] of Object.entries({
-  ko:{explore:'지역 탐색',napa:'나파 밸리',bordeaux:'보르도',burgundy:'부르고뉴',remove:'강조 해제',layers:'레이어',map:'지도'},
-  en:{explore:'Explore regions',napa:'Napa Valley',bordeaux:'Bordeaux',burgundy:'Burgundy',remove:'Remove highlight',layers:'Layers',map:'Map'},
-  ja:{explore:'地域を探す',napa:'ナパ・ヴァレー',bordeaux:'ボルドー',burgundy:'ブルゴーニュ',remove:'ハイライトを削除',layers:'レイヤー',map:'地図'},
+  ko:{napa:'나파 밸리',bordeaux:'보르도',burgundy:'부르고뉴',remove:'강조 해제',layers:'레이어',map:'지도'},
+  en:{napa:'Napa Valley',bordeaux:'Bordeaux',burgundy:'Burgundy',remove:'Remove highlight',layers:'Layers',map:'Map'},
+  ja:{napa:'ナパ・ヴァレー',bordeaux:'ボルドー',burgundy:'ブルゴーニュ',remove:'ハイライトを削除',layers:'レイヤー',map:'地図'},
  })) {
   const mobile=lang!=='ko';
   const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:1000}});
@@ -61,23 +62,19 @@ try {
    await page.locator('.kept-highlights li button').nth(2).click();
    await page.waitForFunction(async()=> (await window.__map.getSource('pick').getData()).features.length===1);
   }
-  if(mobile)await page.getByRole('button',{name:new RegExp(labels.explore)}).click();
-  const region=label=>page.locator('.region-chips').getByRole('radio',{name:label,exact:true});
-  assert.equal(await region(labels.napa).getAttribute('aria-checked'),'true');
-  await region(labels.napa).click();
+  const current=page.locator(mobile ? '.region-explore strong' : '.region-seg [aria-checked=true]');
+  assert.equal(await current.innerText(),labels.napa);
+  await selectRegion(page, labels.napa, mobile);
   await assertAreas();
   if(mobile){
-   await page.keyboard.press('Escape');
    await search.fill('Rutherford');
    await page.locator('#search-results').getByRole('option').filter({hasText:added[5].name}).first().click();
    await page.locator('.place-close').waitFor();
-   await page.getByRole('button',{name:new RegExp(labels.explore)}).click();
   }
-  await region(labels.bordeaux).click();
-  assert.equal(await region(labels.bordeaux).getAttribute('aria-checked'),'true');
+  await selectRegion(page, labels.bordeaux, mobile);
+  assert.equal(await current.innerText(),labels.bordeaux);
   await page.waitForFunction(async()=> (await window.__map.getSource('selection-line').getData()).features.length===0 && (await window.__map.getSource('pick').getData()).features.length===0);
-  await region(labels.burgundy).click();
-  if(mobile)await page.keyboard.press('Escape');
+  await selectRegion(page, labels.burgundy, mobile);
   assert.equal(await page.locator('.kept-highlights').count(),0);
   assert.equal(await page.locator('.place-close').count(),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'plan');

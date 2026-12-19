@@ -1,3 +1,4 @@
+import { switchInDrawer } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { launch } from './browser.mjs';
@@ -75,12 +76,15 @@ try {
     assert.equal(await page.locator('input[role=combobox]').getAttribute('placeholder'), t('밭·생산자·뀌베·라벨 검색'));
     for (const [region, query, name, center, layer, zoom = 11] of cases) {
       const context = `${lang}, ${width}px: ${region}`;
-      if (mobile) await page.locator('.region-explore').click();
-      const radios = page.locator('.region-seg').getByRole('radio');
-      const radio = page.locator('.region-seg').getByRole('radio', {name: t(region), exact: true});
-      await radio.click();
-      assert.equal(await radio.getAttribute('aria-checked'), 'true', context);
-      if (region === cases.at(-1)[0]) assert.equal(await radios.count(), cases.length, 'Update language coverage when adding a region');
+      if (mobile) {
+        await page.locator('.region-explore').click();
+        await switchInDrawer(page, t(region));
+      } else {
+        const radio = page.locator('.region-seg').getByRole('radio', {name: t(region), exact: true});
+        await radio.click();
+        assert.equal(await radio.getAttribute('aria-checked'), 'true', context);
+        if (region === cases.at(-1)[0]) assert.equal(await page.locator('.region-seg [role=radio]').count(), cases.length, 'Update language coverage when adding a region');
+      }
       if (lang !== 'ko') await noKorean(page.locator('body'), context + ': navigation');
       if (mobile) await page.keyboard.press('Escape');
       // Inspect the reference view without waiting on an animated trip across the atlas.

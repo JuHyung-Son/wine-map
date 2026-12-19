@@ -1,4 +1,5 @@
 // From the repo root: CHROME=... node web/scripts/galicia.mjs http://127.0.0.1:8090
+import { selectRegion } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {launch} from './browser.mjs';
@@ -243,10 +244,7 @@ try {
     await overview(page,basemap);
     if (mobile && lang==='en') {
       for (const region of ['Rioja','Galicia']) {
-        await page.locator('.region-explore').click();
-        await page.getByRole('radio',{name:region,exact:true}).click();
-        const sheet = page.locator('.region-sheet');
-        if (await sheet.isVisible()) await sheet.getByRole('button',{name:'Close',exact:true}).click();
+        await selectRegion(page, region, true);
         await page.waitForFunction(region=>{
           const m=window.__map;
           return !m.isMoving() && (region==='Rioja' ? m.getCenter().lng > -4 : m.getCenter().lng < -7);

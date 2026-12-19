@@ -10,12 +10,15 @@ afterEach(() => setLocale("ko"));
 
 it("keeps the story shortcuts beside the desktop regions but out of the mobile picker", () => {
   const render = (narrow: boolean) => renderToStaticMarkup(createElement(RegionNavigation, {
-    narrow, name: "부르고뉴", lead: "그랑 크뤼 투어", children: "보르도",
+    narrow, drawerOpen: true, onExplore() {}, name: "부르고뉴", lead: "그랑 크뤼 투어", children: "보르도",
   }));
   const phone = render(true);
   expect(phone).toContain("부르고뉴");
   expect(phone).toContain("지역 탐색");
-  expect(phone).toContain("보르도");
+  expect(phone).not.toContain("보르도");
+  expect(phone).not.toContain("<dialog");
+  expect(phone).toContain('aria-controls="map-drawer"');
+  expect(phone).toContain('aria-expanded="true"');
   expect(phone).not.toContain("그랑 크뤼 투어");
   const desktop = render(false);
   expect(desktop).toContain("그랑 크뤼 투어");

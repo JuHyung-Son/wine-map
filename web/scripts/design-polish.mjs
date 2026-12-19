@@ -1,5 +1,6 @@
 // Regression checks for map navigation, overlays and mobile detail density.
 // CHROME=... node web/scripts/design-polish.mjs http://127.0.0.1:8090 [outDir]
+import { selectRegion } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
 import {launch} from './browser.mjs';
@@ -92,8 +93,7 @@ try {
   await page.keyboard.press('Escape');assert.equal(await page.locator('.kept-highlights').isVisible(),width===1440);
   if(lang==='ko') {
    await page.locator('.layer-tile').click();await page.locator('.layer-card .layer-group button').filter({hasText:/^지도$/}).click();await page.keyboard.press('Escape');await idle();
-   if(width===390)await page.locator('.region-explore').click();
-   await page.getByRole('radio',{name:'보르도',exact:true}).click();await idle();
+   await selectRegion(page, '보르도', width===390);await idle();
    assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'plan');
    assert.equal(await page.locator('html').getAttribute('lang'),'ko');
    await page.reload();await idle();assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'plan');

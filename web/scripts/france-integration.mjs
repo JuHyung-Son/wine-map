@@ -1,4 +1,5 @@
 // Run against a local server with both the France archive and the verified content.
+import { selectRegion } from './region-navigation.mjs';
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { launch } from "./browser.mjs";
@@ -47,11 +48,7 @@ try {
         const map = window.__map;
         return map?.loaded() && map.areTilesLoaded() && !map.isMoving();
       }, null, { timeout: 90000 });
-      const nav = async name => {
-        if (mobile) await page.locator("button.region-explore").click();
-        await page.getByRole("radio", { name, exact: true }).click();
-        if (mobile) await page.keyboard.press("Escape");
-      };
+      const nav = name => selectRegion(page, name, mobile);
       const selectSearch = async (query, re) => {
         await page.locator(".search input").fill(query);
         await page.locator("#search-results").getByRole("button", { name: re }).first().click();

@@ -1,4 +1,5 @@
 // Regression: floating map controls must not become a permanent navigation rail.
+import { selectRegion } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {launch} from './browser.mjs';
@@ -36,11 +37,9 @@ try {
    await toggle.click();
   } else {
    await p.locator('.place-close').click();
-   await p.locator('.region-explore').click();
   }
-  await p.getByRole('radio',{name:lang==='ko'?'론':'Rhône',exact:true}).click();
+  await selectRegion(p, lang==='ko'?'론':'Rhône', width===390);
   assert.equal(await p.locator('.place-toggle').count(),0,'switching region clears the collapsed selection');
-  if(width===390) await p.locator('.region-sheet header button').click();
   await p.evaluate(()=>window.__map.jumpTo({center:[4.9,44.2],zoom:7}));
   // At overview scale the region fills are visible, not the parcel outlines.
   await p.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['rh-fill']}).length>0);

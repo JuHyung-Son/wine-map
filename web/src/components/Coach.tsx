@@ -34,7 +34,7 @@ export const STEPS: Step[] = [
     target: ".region-chips",
     mobileTarget: ".region-explore",
     title: "산지와 바로가기",
-    body: "산지 선택에서 프랑스·미국 산지로 이동하고, 칩으로 하위 지역을 탐색합니다. 다른 산지의 데이터를 숨기는 필터는 아닙니다.",
+    body: "지역 탐색에서 현재 산지의 마을과 밭을 검색하거나, 모든 산지에서 다른 산지로 이동하세요. 다른 산지의 지도 정보도 그대로 보입니다.",
   },
   {
     id: "stories",
