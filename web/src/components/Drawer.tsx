@@ -16,17 +16,21 @@ export function Drawer({ open, onClose, built, children }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
+    const trigger = document.activeElement;
     ref.current?.scrollTo(0, 0);
     ref.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
+    };
   }, [open, onClose]);
 
   return (
     <>
       <div className={`scrim${open ? " open" : ""}`} onClick={onClose} aria-hidden />
-      <div ref={ref} className={`drawer${open ? " open" : ""}`} role="dialog" aria-modal="true" aria-label={translate("지역 탐색")} aria-hidden={!open} tabIndex={-1} inert={!open}>
+      <div id="map-drawer" ref={ref} className={`drawer${open ? " open" : ""}`} role="dialog" aria-modal="true" aria-label={translate("지역 탐색")} aria-hidden={!open} tabIndex={-1} inert={!open}>
         <header className="drawer-head">
           <span className="brand">
             <img className="mark" src="/brand/winegis-mark.svg" width="32" height="32" alt="" aria-hidden="true" />

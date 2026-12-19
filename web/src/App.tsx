@@ -169,7 +169,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [analysis, setAnalysis] = useState<Analysis>(initialScene?.analysis ?? "none");
   const [terrainRequested, setTerrain] = useState(initialScene?.terrain ?? shared?.terrain ?? false);
   const [focus, setFocus] = useState<FocusRequest | null>(null);
-  const [drawer, setDrawer] = useState(false);
+  const [drawer, setDrawer] = useState<"menu" | "regions" | null>(null);
   const [stats, setStats] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [compareIds, setCompareIds] = useState<string[]>([]);
@@ -446,12 +446,12 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     bx: Object.entries(bx?.regions ?? {}).map(([id, label]) => ({
       label,
       entries: (bx?.entries ?? []).filter(e => e.region === id)
-        .map(e => ({ id: e.id, label: (locale === "ko" ? e.ko || e.name : e.name) + (e.bbox ? "" : " · " + translate("경계 미제공")) })),
+        .map(e => ({ id: e.id, name: e.name, ko: e.ko, label: (locale === "ko" ? e.ko || e.name : e.name) + (e.bbox ? "" : " · " + translate("경계 미제공")) })),
     })),
     rh: Object.entries(RHONE_CATEGORIES).map(([id, category]) => ({
       label: category.label,
       entries: (rh?.entries ?? []).filter(e => e.category === id)
-        .map(e => ({ id: e.id, label: (locale === "ko" ? e.ko || e.name : e.name) + (e.bbox ? "" : " · " + translate("경계 미제공")) })),
+        .map(e => ({ id: e.id, name: e.name, ko: e.ko, label: (locale === "ko" ? e.ko || e.name : e.name) + (e.bbox ? "" : " · " + translate("경계 미제공")) })),
     })),
     fr: [["appellation", "AOC"], ["geographical-denomination", "보완 지리 명칭"]].map(([kind, label]) => ({
       label,
@@ -742,7 +742,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           openFeature("vineyard",item.id,false,true);
           setExtraName(vineyard.name);
           if (vineyard.bbox && move) fly(vineyard.bbox);
-          setStory(null); setDrawer(false);
+          setStory(null); setDrawer(null);
           return true;
         }
         if (item.kind === "wine") await api.wine(item.id);
@@ -758,7 +758,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         if(signal?.aborted)return false;
         openFeature(item.kind, item.id, move, true);
       }
-      setStory(null); setDrawer(false);
+      setStory(null); setDrawer(null);
       return true;
     } catch { setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요."); return false; }
   }, [byId, bx, avas, priorat, franceById, clearExtra, pick, openFeature, fly]);
@@ -932,7 +932,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     openFeature("region", id, false);
     fly(next.box, next.terrain.view3d);
   };
-  const closeDrawer = useCallback(() => setDrawer(false), []);
+  const closeDrawer = useCallback(() => setDrawer(null), []);
 
   // Fetch the profile for a finished line.
   useEffect(() => {
@@ -1056,7 +1056,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const openSavedScene=async(scene:Scene)=>{
     sceneNavigation.current?.abort();
     const controller=new AbortController();sceneNavigation.current=controller;
-    setSceneApplying(true);setDrawer(false);setFocus(null);
+    setSceneApplying(true);setDrawer(null);setFocus(null);
     track('scene_action',{action:'load',result:'requested',interaction_source:'saved_scene'});
     try{
       await applyFilmScene(scene,controller.signal);
@@ -1086,7 +1086,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       setFilming(null);setDrawer(drawer);
     };
     setFocus(null);setDrawing(false);m.stop();m.setPadding({top:0,bottom:0,left:0,right:0});
-    setDrawer(false);setFilming(folderId);
+    setDrawer(null);setFilming(folderId);
   };
   const openScene = () => {
     const m = mapHandle.current;
@@ -1104,13 +1104,35 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       onOpen={kind => { closeDrawer(); openStory(kind); }}
       onClose={() => { closeDrawer(); closeStory(); }} />
   );
+  const terroirChip = cfg.chips.includes("terroir") && cfg.terroir && (
+    <button className={`chip terroir-chip${layers.terroir ? " on" : ""}`} aria-pressed={layers.terroir}
+      onClick={() => {
+        if (feat?.kind === "terroir") clearExtra();
+        if (narrow) closeDrawer();
+        setLayers(l => ({ ...l, terroir: !l.terroir }));
+      }}>{translate("테루아 · 강과 전망 지점")}</button>
+  );
+  const classChips = cfg.chips.includes("chateauClasses") ? CHATEAU_CLASSES.map(([k, label]) => (
+    <button
+      key={k}
+      className={`chip${chClasses.includes(k) ? " on" : ""}`}
+      aria-pressed={chClasses.includes(k)}
+      onClick={() => setChClasses((cs) => (cs.includes(k) ? cs.filter((x) => x !== k) : [...cs, k]))}
+    >
+      {text(label)}
+    </button>
+  )) : [];
+  const parcelStatus = <>
+    {cp.status === "loading" && <span className="champagne-load-status" role="status">{translate("필지 불러오는 중…")}</span>}
+    {cp.status === "error" && <span className="champagne-load-status" role="alert">{translate("일부 필지를 불러오지 못했습니다.")} <button onClick={cp.retry}>{translate("다시 시도")}</button></span>}
+  </>;
   const helpMenu = (
     <HelpMenu inDrawer={narrow}
       onTour={() => {
         setSelectedId(null);
         clearExtra();
         setStory(null);
-        setDrawer(false);
+        setDrawer(null);
         setCoach(true);
         if (hintOn) closeHint("hide");
       }}
@@ -1193,7 +1215,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       />
       </Suspense>
 
-      {!narrow && !drawer && reelsShortcut}
+      {!narrow && !drawer && !panelOpen && reelsShortcut}
 
       <div className="top-left">
         <SearchBox
@@ -1201,22 +1223,16 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           current={feat?.kind === "region" ? translate(cfg.name) : selected?.name ?? extraName}
           onPickId={(id) => { entryPoint.current = "search"; pickId(id); }}
           onPickExtra={(p) => { entryPoint.current = "search"; pickExtra(p); }}
-          onMenu={() => setDrawer(true)}
+          onMenu={() => setDrawer("menu")}
           onClear={() => {
             setSelectedId(null);
             clearExtra();
           }}
         />
         {text((narrow || !panelOpen || feat?.kind === "region") && index && (
-          <RegionNavigation narrow={narrow} name={cfg.name} lead={storyChips}>
+          <RegionNavigation narrow={narrow} drawerOpen={!!drawer} onExplore={() => setDrawer("regions")} name={cfg.name} lead={storyChips}>
           <nav ref={regionChipsRef} className="region-chips" aria-label={translate("지역 바로가기")}>
-            {cfg.chips.includes("terroir") && cfg.terroir && (
-              <button className={`chip terroir-chip${layers.terroir ? " on" : ""}`} aria-pressed={layers.terroir}
-                onClick={() => {
-                  if (feat?.kind === "terroir") clearExtra();
-                  setLayers(l => ({ ...l, terroir: !l.terroir }));
-                }}>{translate("테루아 · 강과 전망 지점")}</button>
-            )}
+            {terroirChip}
             {text(switchable.length > 1 && (
               <span className="region-seg" role="radiogroup" aria-label={translate("지역")}>
                 {text(switchable.map((r) => (
@@ -1235,8 +1251,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
                 <option value="">{translate("코뮌으로 이동")}</option>
                 {cp.index?.communes.filter(c=>!mergedCommune(c.id)).map(c => <option key={c.id} value={c.id} disabled={c.status !== "ready"}>{communeName(c.name)}{c.status !== "ready" ? ` · ${translate(communeUnavailableLabel(c.id))}` : ""}</option>)}
               </select>
-              {cp.status === "loading" && <span className="champagne-load-status" role="status">{translate("필지 불러오는 중…")}</span>}
-              {cp.status === "error" && <span className="champagne-load-status" role="alert">{translate("일부 필지를 불러오지 못했습니다.")} <button onClick={cp.retry}>{translate("다시 시도")}</button></span>}
+              {parcelStatus}
             </div>}
             {text(cfg.chips.flatMap((c) => {
               if (c === "origin") return [<button key="origin" className="chip" onClick={() => openFeature("region", cfg.id)}>{translate("산지 정보")}</button>];
@@ -1250,16 +1265,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
               ];
               // tour and history live in the `lead` slot above, outside the scrolling strip
               if (c === "terroir" || c === "expertTour" || c === "tour" || c === "history") return [];
-              return CHATEAU_CLASSES.map(([k, label]) => (
-                <button
-                  key={k}
-                  className={`chip${chClasses.includes(k) ? " on" : ""}`}
-                  aria-pressed={chClasses.includes(k)}
-                  onClick={() => setChClasses((cs) => (cs.includes(k) ? cs.filter((x) => x !== k) : [...cs, k]))}
-                >
-                  {text(label)}
-                </button>
-              ));
+              return classChips;
             }))}
           </nav>
           </RegionNavigation>
@@ -1428,15 +1434,18 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       ))}
 
       {openError && <div className="library-error" role="alert">{translate(openError)} <button onClick={() => setOpenError("")}>{translate("닫기")}</button></div>}
-      <Drawer open={drawer} onClose={closeDrawer} built={index?.built}>
+      <Drawer open={!!drawer} onClose={closeDrawer} built={index?.built}>
         {narrow && (
           <>
-            <div className="drawer-shortcuts">{storyChips}{drawer && helpMenu}</div>
+            <div className="drawer-shortcuts"><LanguageSwitcher />{storyChips}{drawer && helpMenu}</div>
+            {(terroirChip || classChips.length > 0 || cfg.parcelExplorer) && (
+              <div className="drawer-shortcuts">{terroirChip}{text(classChips)}{cfg.parcelExplorer && parcelStatus}</div>
+            )}
             {reelsShortcut}
           </>
         )}
-        <LibrarySection onSceneOpen={scene=>{void openSavedScene(scene);}} onFilm={beginFilm} scenes={scenes} tab={libraryTab} onTab={setLibraryTab} onOpen={item => { void openItem(item); }} />
-        <DrawerRegions cfg={cfg} groups={appellationGroups} communes={cp.index?.communes ?? []}
+        <LibrarySection initiallyCollapsed={drawer === "regions"} onSceneOpen={scene=>{void openSavedScene(scene);}} onFilm={beginFilm} scenes={scenes} tab={libraryTab} onTab={setLibraryTab} onOpen={item => { void openItem(item); }} />
+        <DrawerRegions key={cfg.id} entries={index?.entries ?? []} cfg={cfg} groups={appellationGroups} communes={cp.index?.communes ?? []}
           onRegion={switchRegion}
           onStats={() => { setStats(true); closeDrawer(); }}
           onPick={id => { pickAppellation(id); closeDrawer(); }}
@@ -1449,7 +1458,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
               selected={selected}
               onPick={(e) => {
                 pick(e, true);
-                setDrawer(false);
+                setDrawer(null);
               }}
             />
           ) : (
@@ -1502,8 +1511,8 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       {!narrow && helpMenu}
       {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback, mapLoaded }) && <Suspense fallback={null}><Coach narrow={narrow} onClose={() => setCoach(false)} /></Suspense>)}
 
-      {sceneDraft && <SceneDialog scene={sceneDraft.scene} initialName={sceneDraft.name} unsupportedSelection={sceneDraft.unsupported} scenes={scenes} onClose={() => setSceneDraft(null)} onLibrary={() => {setSceneDraft(null);setLibraryTab("scenes");setDrawer(true);}} />}
-      {!filming && <Suspense fallback={null}><Annotations map={annotationMap} pins={pins} setPins={setPins} shared={viewingSnapshot} onPersonal={()=>{setPins(personalAnnotations());setViewingSnapshot(false);}} setPicking={setPickingPin} onOpen={()=>{setSelectedId(null);clearExtra();setDrawer(false);}} onShare={openScene} otherSelection={selectedId ?? feat?.id ?? ""}/></Suspense>}
+      {sceneDraft && <SceneDialog scene={sceneDraft.scene} initialName={sceneDraft.name} unsupportedSelection={sceneDraft.unsupported} scenes={scenes} onClose={() => setSceneDraft(null)} onLibrary={() => {setSceneDraft(null);setLibraryTab("scenes");setDrawer("menu");}} />}
+      {!filming && <Suspense fallback={null}><Annotations map={annotationMap} pins={pins} setPins={setPins} shared={viewingSnapshot} onPersonal={()=>{setPins(personalAnnotations());setViewingSnapshot(false);}} setPicking={setPickingPin} onOpen={()=>{setSelectedId(null);clearExtra();setDrawer(null);}} onShare={openScene} otherSelection={selectedId ?? feat?.id ?? ""}/></Suspense>}
       {new URLSearchParams(location.search).has("scene") && !initialScene && <div className="library-error" role="alert">{translate("장면 링크가 올바르지 않습니다. 기본 지도로 열었습니다.")}</div>}
       {filming && mapHandle.current && <Filming map={mapHandle.current} scenes={scenes} folderId={filming} capture={captureScene} apply={applyFilmScene} mapSettings={<>
         <div className="film-segment" role="group" aria-label={translate('지도 시점')}>

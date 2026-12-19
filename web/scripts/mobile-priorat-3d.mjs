@@ -1,3 +1,4 @@
+import { selectRegion } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import {webkit} from 'playwright';
 import {launch} from './browser.mjs';
@@ -13,9 +14,7 @@ try{
  await page.goto(base+'/?debug&lang=ko');
  const idle=()=>page.waitForFunction(()=>window.__map?.loaded()&&window.__map.areTilesLoaded()&&!window.__map.isMoving(),null,{timeout:120000});
  await idle();
- await page.locator('.region-explore').click();
- await page.getByRole('radio',{name:'프리오랏',exact:true}).click();
- await page.locator('dialog[open]').getByRole('button',{name:'닫기',exact:true}).click();
+ await selectRegion(page, '프리오랏', true);
  await idle();
  await page.evaluate(()=>{window.__lost=0;window.__map.getCanvas().addEventListener('webglcontextlost',()=>window.__lost++);});
  for(const zoom of [12,14,16,18,18]){

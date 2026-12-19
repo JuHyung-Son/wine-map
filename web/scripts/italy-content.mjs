@@ -1,4 +1,5 @@
 // Local collected-data regression. Every count and click is asserted; no empty substitutes.
+import { selectRegion, switchInDrawer } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync,readFileSync} from 'node:fs';
 import {launch} from './browser.mjs';
@@ -9,11 +10,15 @@ try {
  for(const [lang,width,height] of [['ko',1440,1000],['en',390,844]]) {
   const mobile=width<600,page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile});
   page.on('pageerror',e=>errors.push(e.message));await page.goto(`${base}/?debug&lang=${lang}`);await page.waitForFunction(()=>!!window.__map);
-  const nav=async()=>{if(mobile)await page.locator('.region-explore').click();};
+
   for(const [id,ko,en] of [['barolo','바롤로','Barolo'],['barbaresco','바르바레스코','Barbaresco'],['chianti-classico','키안티 클라시코','Chianti Classico'],['etna','에트나','Etna']]) {
    const count=expected.filter(w=>w.appellation===`origin:${id}`).length;assert.ok(count>=60);
    const api=await(await page.request.get(`${base}/api/wines?place=origin:${id}`)).json();assert.equal(api.wines.length,count);
-   await nav();await page.getByRole('radio',{name:lang==='ko'?ko:en,exact:true}).click();
+   const name=lang==='ko'?ko:en;
+   if (mobile) {
+    await page.locator('.region-explore').click();
+    await switchInDrawer(page, name);
+   } else await selectRegion(page, name, false);
    await page.getByRole('button',{name:lang==='ko'?'산지 정보':'Region information',exact:true}).click();
    await page.waitForFunction(n=>document.querySelectorAll('.place .cuvees > li').length===n,count);
    const first=api.wines[0];await page.locator('.place .cuvees > li').first().locator('.muted button').click();
@@ -31,8 +36,7 @@ try {
    await page.locator('.place-close').click();
   }
   // Vineyard data is viewport-driven even while a different navigation region is selected.
-  await nav();await page.getByRole('radio',{name:lang==='ko'?'부르고뉴':'Burgundy',exact:true}).click();
-  if(mobile)await page.locator('.region-sheet').getByRole('button',{name:'Close',exact:true}).click();
+  await selectRegion(page, lang==='ko'?'부르고뉴':'Burgundy', mobile);
   await page.waitForFunction(()=>!window.__map.isMoving());
   await page.evaluate(()=>window.__map.jumpTo({center:[7.96,44.61],zoom:14}));
   await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['vineyard-fill']}).some(f=>f.properties.id.startsWith('it-osm-')));

@@ -71,8 +71,8 @@ try {
  await p.getByRole('button',{name:'English',exact:true}).click();
  await language.click();assert.equal(await p.locator('html').getAttribute('lang'),'ja');
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
- const fits=await p.locator('.region-sheet .language-switcher').evaluate(el=>{
-  const a=el.getBoundingClientRect(),b=el.closest('dialog').getBoundingClientRect();
+ const fits=await p.locator('.drawer.open .language-switcher').evaluate(el=>{
+  const a=el.getBoundingClientRect(),b=el.closest('.drawer').getBoundingClientRect();
   return a.left>=b.left&&a.right<=b.right&&a.top>=b.top&&a.bottom<=b.bottom;
  });assert.ok(fits,'three language choices fit the mobile sheet');
  await p.screenshot({path:'.tmp/shots/language-ja/mobile.png'});

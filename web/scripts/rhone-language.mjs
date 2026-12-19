@@ -1,3 +1,4 @@
+import { switchInDrawer } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import { launch } from './browser.mjs';
 
@@ -29,7 +30,7 @@ try {
     page.setDefaultTimeout(20000);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    const dialog = page.locator('.region-sheet[open]');
+    const dialog = page.locator('.drawer.open');
     const navigation = async () => {
       const trigger = page.locator('.region-explore');
       if (await trigger.isVisible() && !await dialog.count()) await trigger.click();
@@ -60,13 +61,20 @@ try {
 
       for (const { region, name, id, layer, center, japanese } of cases) {
         await navigation();
-        await page.getByRole('radio', { name: region[index], exact: true }).click();
-        const select = page.locator('.appellation-select');
-        if (layer === 'bx-label') assert.equal(await select.getAttribute('aria-label'),
-          lang === 'en' ? 'Select a Bordeaux AOC' : 'ボルドーのAOCを選択');
-        assert.equal(await select.locator('option[value="' + id + '"]').textContent(), name);
-        await noKorean(select);
-        await dismiss();
+        if (width === 390) {
+          await switchInDrawer(page, region[index]);
+          await dialog.locator('.drawer-search input').fill(name);
+          await dialog.locator('.drawer-options').getByRole('button', { name, exact: true }).waitFor();
+          await noKorean(dialog.locator('.drawer-regions'));
+          await dismiss();
+        } else {
+          await page.getByRole('radio', { name: region[index], exact: true }).click();
+          const select = page.locator('.appellation-select');
+          if (layer === 'bx-label') assert.equal(await select.getAttribute('aria-label'),
+            lang === 'en' ? 'Select a Bordeaux AOC' : 'ボルドーのAOCを選択');
+          assert.equal(await select.locator('option[value="' + id + '"]').textContent(), name);
+          await noKorean(select);
+        }
 
         await page.evaluate(center => { window.__map.jumpTo({ center, zoom: 11 }); }, center);
         await page.waitForFunction(({ layer, name }) => window.__map.queryRenderedFeatures({ layers: [layer] }).some(f => f.properties.n === name), { layer, name });

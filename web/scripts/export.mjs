@@ -1,4 +1,5 @@
 // CHROME=... node web/scripts/export.mjs [local base URL]
+import { selectRegion } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { launch } from './browser.mjs';
@@ -76,8 +77,7 @@ try {
   await page.keyboard.press('Escape');assert.equal(await page.locator('dialog[open]').count(),0);assert.deepEqual(await state(page),before);
   // Another region, then refresh: export must not mutate persistence/navigation.
   await page.locator('.search-bar > button').last().click();
-  if(mobile) await page.locator('.region-explore').click();
-  await page.locator('.region-seg button').filter({hasText:/보르도|Bordeaux/}).click();if(mobile) await page.locator('.region-sheet header button').click();await idle(page);
+  await selectRegion(page, lang==='ko'?'보르도':'Bordeaux', mobile);await idle(page);
   await page.reload();await idle(page);await open(page);await page.locator('.map-export header button').click();
   assert.deepEqual(errors,[]);await page.close();console.log(`PASS ${mobile?'mobile':'desktop'} ${lang}`);
  }

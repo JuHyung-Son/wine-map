@@ -1,3 +1,4 @@
+import { selectRegion } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {launch} from './browser.mjs';
@@ -13,9 +14,7 @@ try {
   await page.goto(`${base}/?debug&lang=${lang}`);
   await page.waitForFunction(()=>window.__map?.getLayer('aoc-fill'),null,{timeout:120000});
   const select=async(name)=>{
-   await page.locator('.region-explore').tap();
-   await page.getByRole('radio',{name,exact:true}).tap();
-   await page.locator('.region-sheet header button').tap();
+   await selectRegion(page, name, true);
    await page.waitForFunction(()=>!window.__map.isMoving());
   };
   await select(lang==='ko'?'리베라 델 두에로':'Ribera del Duero');

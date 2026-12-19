@@ -1,6 +1,7 @@
 // Local regression: navigation, shared labels, map details, languages and basemap persistence.
 // OSM tiles are stubbed to avoid automated tile sweeps; verify real plan imagery manually.
 // CHROME=<chrome-headless-shell> node web/scripts/italy-map.mjs http://127.0.0.1:8090
+import { selectRegion } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
 import {launch} from './browser.mjs';
@@ -21,9 +22,8 @@ try {
   await page.goto(`${base}/?debug&lang=${lang}`);
   await page.waitForFunction(()=>window.__map?.getLayer('region-origin-label'));
   const openNav=async()=>{if(mobile)await page.locator('.region-explore').click();};
-  const closeNav=async()=>{if(mobile)await page.locator('.region-sheet').getByRole('button',{name:lang==='ko'?'닫기':'Close',exact:true}).click();};
   const goRegion=async(name)=>{
-   await openNav();await page.getByRole('radio',{name,exact:true}).click();await closeNav();
+   await selectRegion(page, name, mobile);
    await page.waitForFunction(()=>!window.__map.isMoving());
   };
   // Common administrative overview is collected data, independent of the active wine region.
@@ -36,9 +36,8 @@ try {
   // Manual camera exploration must not hide Italy labels while Burgundy is selected.
   await page.evaluate(center=>window.__map.jumpTo({center,zoom:10.5}),regions[0][3]);
   await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['region-origin-label']}).some(f=>f.properties.regionId==='barolo'));
-  await openNav();
-  assert.equal(await page.getByRole('radio',{name:lang==='ko'?'부르고뉴':'Burgundy',exact:true}).getAttribute('aria-checked'),'true');
-  await closeNav();
+  const current=page.locator(mobile ? '.region-explore strong' : '.region-seg [aria-checked=true]');
+  assert.equal(await current.innerText(),lang==='ko'?'부르고뉴':'Burgundy');
   for(const [id,ko,en,center,designation,geography] of regions) {
    await goRegion(lang==='ko'?ko:en);console.log('checking',width,lang,id);
    await page.waitForFunction(id=>window.__map.queryRenderedFeatures({layers:['region-origin-label']}).some(f=>f.properties.regionId===id),id);

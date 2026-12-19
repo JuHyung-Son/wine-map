@@ -1,3 +1,4 @@
+import { selectRegion } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {launch} from './browser.mjs';
@@ -61,9 +62,7 @@ try {
   await p.mouse.click(at.x,at.y);
   await p.locator('.place h2').filter({hasText:'Gratallops'}).waitFor();
   await p.locator('.place-close').click();
-  if(width===390)await p.locator('.region-explore').click();
-  await p.getByRole('radio',{name:lang==='ko'?'부르고뉴':'Burgundy',exact:true}).click();
-  if(width===390)await p.locator('.region-sheet header button').click();
+  await selectRegion(p, lang==='ko'?'부르고뉴':'Burgundy', width===390);
   await p.waitForFunction(()=>window.__map.getLayer('aoc-fill'));
   // Shared selection survives refresh with the same background and locale.
   await p.goto(`${base}/?debug&lang=${lang}&kind=priorat&id=priorat-village-4&view=0.79,41.20,11,0,0`);

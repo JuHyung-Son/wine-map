@@ -1,3 +1,4 @@
+import { selectRegion } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {launch} from './browser.mjs';
@@ -19,9 +20,7 @@ try{
   await p.evaluate(()=>window.__map.jumpTo({center:[-3.8,41.65],zoom:9.5}));
   await p.waitForFunction(()=>window.__map.isSourceLoaded('ribera-boundary'));
   assert.ok(await p.evaluate(()=>window.__map.queryRenderedFeatures({layers:['ribera-boundary-fill']}).length>0));
-  if(width===390)await p.locator('.region-explore').click();
-  await p.getByRole('radio',{name:lang==='ko'?'리베라 델 두에로':'Ribera del Duero',exact:true}).click();
-  if(width===390)await p.locator('.region-sheet header button').click();
+  await selectRegion(p, lang==='ko'?'리베라 델 두에로':'Ribera del Duero', width===390);
   await p.waitForFunction(()=>!window.__map.isMoving());
   await p.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['domaine-dot']}).length>0);
   const target=await p.evaluate(()=>{

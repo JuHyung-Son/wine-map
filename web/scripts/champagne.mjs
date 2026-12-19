@@ -1,4 +1,5 @@
 // CHROME=... node web/scripts/champagne.mjs http://127.0.0.1:8092
+import { selectRegion } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { launch } from './browser.mjs';
@@ -94,9 +95,7 @@ try {
  page.setDefaultTimeout(30000);
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(`${base}/?debug&lang=ko`);
- await page.getByRole('button',{name:/지역 탐색/}).click();
- await page.getByRole('radio',{name:'상파뉴',exact:true}).click();
- await page.keyboard.press('Escape');
+ await selectRegion(page, '상파뉴', true);
  await page.waitForFunction(()=>window.__map?.isStyleLoaded() && !window.__map.isMoving() && window.__map.queryRenderedFeatures({layers:['cp-district-label']}).length>0,null,{timeout:60000});
  assert.ok(await page.evaluate(()=>window.__map.queryRenderedFeatures({layers:['cp-commune-outline']}).length>0));
  await page.waitForFunction(()=>!window.__map.isMoving());
@@ -106,8 +105,8 @@ try {
  await page.waitForFunction(()=>!window.__map.isMoving() && window.__map.isSourceLoaded('cp-parcels'));
  await page.getByRole('button',{name:/지역 탐색/}).click();
  const langBox=await page.locator('.language-switcher').boundingBox();
- const selectorBox=await page.getByLabel('상파뉴 코뮌 선택').boundingBox();
- assert.ok(selectorBox.y+selectorBox.height<=langBox.y,`language buttons must not cover the selector: ${JSON.stringify({langBox,selectorBox})}`);
+ const selectorBox=await page.locator('.drawer-search input').boundingBox();
+ assert.ok(langBox.y+langBox.height<=selectorBox.y,`language buttons must not cover the selector: ${JSON.stringify({langBox,selectorBox})}`);
  await page.screenshot({path:'.tmp/shots/champagne-mobile.png'});
  await page.keyboard.press('Escape');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

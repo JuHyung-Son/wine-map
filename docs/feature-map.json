@@ -217,15 +217,15 @@
       "url": "/?lang=en&region=burgundy&debug",
       "steps": [
         "At a viewport of 390×844 the region chips collapse into the Explore regions button (.region-explore).",
-        "Opening it shows the dialog .region-sheet. The map canvas stays on screen."
+        "Opening it shows the shared region tree .drawer.open .drawer-regions. The map canvas stays on screen."
       ],
       "selectors": {
         "explore": ".region-explore",
-        "sheet": ".region-sheet",
+        "sheet": ".drawer.open .drawer-regions",
         "canvas": ".maplibregl-canvas",
         "fallback": ".map-webgl-fallback"
       },
-      "working": "The explore button is visible, the sheet opens, and the map canvas still has a size."
+      "working": "The explore button is visible, the navigation drawer opens, and the map canvas still has a size."
     },
     {
       "id": "api-version",

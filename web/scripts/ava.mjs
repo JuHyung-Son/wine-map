@@ -1,4 +1,5 @@
 // AVA boundary, selection, locale and terrain regression. Local by default.
+import { selectRegion, switchInDrawer } from './region-navigation.mjs';
 import { launch } from './browser.mjs';
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
@@ -79,12 +80,13 @@ try {
  }
  await page.setViewportSize({width:390,height:844});
  await page.getByRole('button',{name:/지역 탐색/}).click();
- await page.getByRole('radio',{name:'나파 밸리',exact:true}).click();
+ await switchInDrawer(page, '나파 밸리');
  await page.waitForFunction(()=>!window.__map.isMoving()&&window.__map.areTilesLoaded());
- const segments=await page.locator('.region-seg').boundingBox();
+ const segments=await page.locator('.drawer-search input').boundingBox();
  const language=await page.locator('.language-switcher').boundingBox();
- assert.ok(segments.y+segments.height<=language.y,'region selector does not overlap language control');
- assert.equal(await page.locator('dialog[open] [role=radio]').count(),6);
+ assert.ok(language.y+language.height<=segments.y,'region selector does not overlap language control');
+ await page.locator('.drawer-back').click();
+ assert.equal(await page.locator('.drawer-regions .drawer-options button').count(),26);
  await page.keyboard.press('Escape');
  await page.screenshot({path:'.tmp/shots/ava-mobile.png'});
  await page.goto(base+'/?debug&lang=en&kind=ava&id=ava-9-134');
@@ -94,8 +96,7 @@ try {
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
  assert.equal(overflow,false,'no page horizontal overflow');
  await page.getByRole('button',{name:'Close',exact:true}).first().click();
- await page.getByRole('button',{name:/Explore regions/}).click();
- await page.getByRole('radio',{name:'Burgundy',exact:true}).click();
+ await selectRegion(page, 'Burgundy', true);
  await page.waitForFunction(()=>window.__map.isStyleLoaded()&&!window.__map.getStyle().sources.usgs);
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({entries:index.entries.length,terrain:!!index.terrain_regions,errors,screenshots:'.tmp/shots/ava-*.png'}));
