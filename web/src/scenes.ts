@@ -2,10 +2,16 @@ import { LANGUAGES, type Locale } from './locale';
 import {readAnnotations, type Annotation} from './annotations';
 import { readFilm, type FilmSettings } from './filming';
 import { readCamera, readShare, shareURL, type Camera, type LibraryItem } from './library';
-import { REGIONS, type RegionId } from './regions';
+import { legendToggleTargets, type LegendFilterState } from './map/legendFilters';
+import { REGIONS, REGION_LIST, type RegionId } from './regions';
 import { DEFAULT_LAYERS, type LayerToggles } from './map/extraLayers';
 import type { Basemap, Analysis } from './map/style';
+
+const legendKeys = new Set(REGION_LIST.flatMap(legendToggleTargets).map(target => target.key));
+const seasonDates = ['0321', '0621', '0921', '1221'] as const;
 export interface Scene {
+  sunlight?: { date: typeof seasonDates[number]; minutes: number };
+  legend?: LegendFilterState;
   camera: Camera; region: RegionId; basemap: Basemap; analysis: Analysis;
   layers: LayerToggles; terrain: boolean; lang: Locale;
   annotations?: Annotation[];
@@ -15,7 +21,11 @@ export interface SavedScene { id: string; name: string; scene: Scene; folderId?:
 export const SCENES_KEY = 'winegis.scenes.v1';
 export function sceneURL(origin: string, scene: Scene): string {
   const url = new URL(shareURL(origin, scene.item ? {...scene.item, name: ''} : null, scene.lang, scene.camera, scene.terrain));
-  url.searchParams.set('scene', JSON.stringify({v:1, region:scene.region, basemap:scene.basemap, analysis:scene.analysis, layers:scene.layers, ...(scene.annotations ? {annotations:scene.annotations} : {})}));
+  const {region, basemap, analysis, layers, sunlight, legend, annotations} = scene;
+  url.searchParams.set('scene', JSON.stringify({
+    v:1, region, basemap, analysis, layers, sunlight, legend,
+    annotations: annotations?.length ? annotations : undefined,
+  }));
   return url.href;
 }
 export function readScene(search: string): Scene | null {
@@ -35,7 +45,18 @@ export function readScene(search: string): Scene | null {
     const annotations = readAnnotations(s.annotations ?? []);
     if (!annotations) return null;
     const layers = Object.fromEntries(Object.keys(DEFAULT_LAYERS).map(k => [k,s.layers[k]])) as unknown as LayerToggles;
-    return {...(s.annotations ? {annotations} : {}), camera, region:s.region, basemap:s.basemap, analysis:s.analysis, layers, lang:lang as Scene['lang'], terrain:q.get('terrain') === '1', ...(item ? {item} : {})};
+    const options: Pick<Scene, 'sunlight' | 'legend'> = {};
+    const {sunlight, legend} = s;
+    if (sunlight && seasonDates.includes(sunlight.date) && Number.isInteger(sunlight.minutes)
+        && sunlight.minutes >= 360 && sunlight.minutes <= 1200) {
+      options.sunlight = {date:sunlight.date, minutes:sunlight.minutes};
+    }
+    if (legend && Array.isArray(legend.hidden)
+        && legend.hidden.every((key: unknown) => typeof key === 'string' && legendKeys.has(key))
+        && ['fill','outline'].includes(legend.boundary) && typeof legend.parents === 'boolean') {
+      options.legend = {hidden:legend.hidden, boundary:legend.boundary, parents:legend.parents};
+    }
+    return {...options, ...(s.annotations ? {annotations} : {}), camera, region:s.region, basemap:s.basemap, analysis:s.analysis, layers, lang:lang as Scene['lang'], terrain:q.get('terrain') === '1', ...(item ? {item} : {})};
   } catch { return null; }
 }
 export function readScenes(raw: string | null): SavedScene[] {

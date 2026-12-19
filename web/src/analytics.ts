@@ -33,7 +33,7 @@ export type ScriptGroup = (typeof SCRIPT_GROUPS)[number];
 
 const CATEGORIES: Record<string, readonly string[]> = {
   media_type: ["image", "video"],
-  export_method: ["download", "share"],
+  export_method: ["download", "share", "quick"],
   action: ["create", "update", "delete", "open", "save", "load", "share", "generate", "export", "copy"],
   error_name: [...ERROR_NAMES, "other", "none"],
   script_group: SCRIPT_GROUPS,
