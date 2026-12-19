@@ -16,12 +16,15 @@ from build_great_southern import SERVICE, OUT, outline
 GI = {
     "Barossa": ["Barossa Valley", "Eden Valley", "High Eden"],
     "Adelaide Hills": ["Lenswood", "Piccadilly Valley"],
+    "McLaren Vale": [],
+    "Margaret River": [],
     "Hunter": ["Pokolbin", "Broke Fordwich", "Upper Hunter Valley"],
 }
 LAYERS = {
     0: ("Subregion", ["High Eden", "Lenswood", "Piccadilly Valley", "Pokolbin",
                       "Broke Fordwich", "Upper Hunter Valley"]),
-    1: ("Region", ["Barossa Valley", "Eden Valley", "Adelaide Hills", "Hunter"]),
+    1: ("Region", ["Barossa Valley", "Eden Valley", "Adelaide Hills", "Hunter",
+                   "McLaren Vale", "Margaret River"]),
     2: ("Zone", ["Barossa"]),
 }
 COLORS = ["#e8ad66", "#68c9bd", "#ec94ac"]
@@ -46,6 +49,10 @@ def fetch_gis():
                                outFields="GI_NAME,GI_URL", outSR=4326, f="geojson"))
         with urlopen(f"{SERVICE}/{layer}/query?{query}", timeout=90) as response:
             rows = json.load(response)["features"]
+        for row in rows:
+            # ArcGIS spells the registered name “Mclaren Vale”.
+            if row["properties"]["GI_NAME"] == "Mclaren Vale":
+                row["properties"]["GI_NAME"] = "McLaren Vale"
         if sorted(f["properties"]["GI_NAME"] for f in rows) != sorted(wanted):
             raise ValueError(f"Missing or duplicate {level}")
         for row in rows:
@@ -76,16 +83,21 @@ def boundaries(records):
                 features.append(dict(type="Feature", properties=props, geometry=mapping(label)))
             features.append(dict(type="Feature", properties=props, geometry=mapping(polygon)))
         for suffix, rows in [("", features[:1]), ("-subregions", features[1:])]:
+            if not rows:
+                continue
+            changes = "Simplified in WGS84 for display."
+            if units:
+                changes += " Interior label points added."
             write(slug(parent) + suffix, rows, "Geographical Indications of Australia, © Wine Australia",
-                  SERVICE, "Simplified in WGS84 for display. Interior label points added.")
+                  SERVICE, changes)
 
 
 WFS = "https://sarigdata.pir.sa.gov.au/geoserver/wfs"
 
 
-def fetch_geology():
+def fetch_geology(bbox):
     params = dict(service="WFS", version="1.1.0", request="GetFeature",
-                  bbox="138.578,-35.35,139.084,-34.687,EPSG:4326",
+                  bbox=bbox + ",EPSG:4326",
                   srsName="EPSG:4326", maxFeatures=20000)
     query = urlencode(dict(params, typeName="gsmlp:GeologicUnitView", outputFormat="application/json"))
     with urlopen(f"{WFS}?{query}", timeout=300) as response:
@@ -123,11 +135,11 @@ def rock_group(name):
     return "기타 암석·퇴적물"
 
 
-def geology(data):
+def geology(region, data):
     rows = data["features"]
     if not rows or len(rows) != data["numberMatched"]:
         raise ValueError("Incomplete SARIG response")
-    mask = shape(json.loads((OUT / "adelaide-hills.geojson").read_text())["features"][0]["geometry"])
+    mask = shape(json.loads((OUT / (slug(region) + ".geojson")).read_text())["features"][0]["geometry"])
     # Dissolve only matching lithologies. Keep mapped gaps rather than extrapolating.
     rocks = {}
     for row in rows:
@@ -159,11 +171,12 @@ def geology(data):
     if (covered.difference(mask).area > 1e-10 or covered.area < mask.area * 0.99
             or sum(area.area for area in polygons) - covered.area > 1e-10):
         raise ValueError("Unexpected SARIG coverage or overlap")
-    write("adelaide-hills-geology", features,
+    write(slug(region) + "-geology", features,
           "Geological Survey of South Australia · SARIG SA Geology 1:100,000; GI © Wine Australia",
-          WFS, "GeologicUnitView clipped to Adelaide Hills GI, dissolved by lithology and simplified.")
+          WFS, f"GeologicUnitView clipped to {region} GI, dissolved by lithology and simplified.")
 
 
 if __name__ == "__main__":
     boundaries(fetch_gis())
-    geology(fetch_geology())
+    geology("Adelaide Hills", fetch_geology("138.578,-35.35,139.084,-34.687"))
+    geology("McLaren Vale", fetch_geology("138.44,-35.35,138.692,-35.048"))

@@ -19,7 +19,7 @@ describe('source-backed origin registry',()=>{
    else if(origin.id==="etna")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:true,license:"not-specified"});
    else if(origin.designation==="DO" || origin.designation==="GI")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:false});
    else expect(origin.boundary).toBeNull();
-   expect(['not_collected','partial','complete']).toContain(origin.units_status);
+   expect(['not_collected','partial','complete','none_registered']).toContain(origin.units_status);
    expect(origin.sources.length).toBeGreaterThan(0);
    for(const source of origin.sources) {
     expect(source.url).toMatch(/^https:\/\//);expect(source.accessed).toMatch(/^\d{4}-\d{2}-\d{2}$/);

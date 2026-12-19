@@ -2203,6 +2203,46 @@
       ],
       "limitations": "The simplified SARIG layer stops at the Adelaide Hills outline. It shows regional surface geology, not soil depth, drainage or a soil sample from a particular vineyard."
     },
+    "mclaren-vale": {
+      "title": "McLaren Vale wine map: from Gulf St Vincent to the foothills",
+      "description": "Explore McLaren Vale in 3D south of Adelaide. Compare the GI outline with surface geology from the Geological Survey of South Australia.",
+      "intro": "How much ground does the name McLaren Vale cover on a bottle of Shiraz? Find the curve of Gulf St Vincent south of Adelaide. The name belongs to a town, but the wine region stretches from the coast into the foothills of the Mount Lofty Ranges.",
+      "sections": [
+        {
+          "title": "Look inland from the gulf",
+          "text": "Start on the western edge of the outline. Tilt the map in 3D and move east until the ground rises. Now look back toward the gulf. Sea breezes can cool the vineyards, and this view gives you a way to compare the open coastal plain with slopes tucked behind a ridge."
+        },
+        {
+          "title": "Read the colours under the vines",
+          "text": "Zoom in and turn on Soil. Here the colours show surface geology. Follow a patch of sand or sandstone to its edge, then lower the opacity to see where that edge falls in the satellite image. Try following a road across it. The rocks and sediments can change even where the land looks much the same."
+        },
+        {
+          "title": "Compare two labels",
+          "text": "Try a McLaren Vale Grenache alongside a Shiraz. If the producers name their vineyards, look for a location in their tasting notes. The regional name alone leaves both the distance to the gulf and the rock beneath each vineyard open questions."
+        }
+      ],
+      "limitations": "Wine Australia registers McLaren Vale as one region without GI subregions. The simplified SARIG map at 1:100,000 shows surface geology, not soil profiles, vineyard boundaries or ownership."
+    },
+    "margaret-river": {
+      "title": "Margaret River wine map: two capes and a coastal ridge",
+      "description": "Trace the Margaret River GI between Cape Naturaliste and Cape Leeuwin in Western Australia. Explore the coastal ridge and the land inland in 3D.",
+      "intro": "The name Margaret River might suggest vineyards following a river valley. Zoom out until you see both ends of the wine region. The outline runs north to south along the Indian Ocean, well beyond the river and the town that share its name.",
+      "sections": [
+        {
+          "title": "Start at Cape Naturaliste",
+          "text": "Find the bend in the coastline at the northern tip. Follow the shore south to Cape Leeuwin. Now trace the eastern boundary back north. Notice how narrow the region looks from west to east compared with the long journey between the capes."
+        },
+        {
+          "title": "Turn the ridge sideways",
+          "text": "Switch to 3D and rotate the view to look along the Leeuwin–Naturaliste Ridge. Move from the ocean across the ridge to the land on its eastern side. Sea breezes temper the growing season here. The relief helps explain why two sites a similar distance from the coast may have quite different exposure to the wind."
+        },
+        {
+          "title": "Read past the grape variety",
+          "text": "Cabernet Sauvignon and Chardonnay are two hallmarks of Margaret River. With a bottle of each, check whether the producer gives a vineyard location. Use the capes as reference points to compare those locations rather than guessing from the grape variety or the address of a tasting room."
+        }
+      ],
+      "limitations": "The simplified outline follows Wine Australia’s registered region. There are no registered GI subregions here. The terrain does not show vineyard ownership, soil types or measured wind conditions."
+    },
     "hunter": {
       "title": "Hunter wine map: Pokolbin, Broke Fordwich and Upper Hunter Valley",
       "description": "Follow the Hunter geographical indication across New South Wales and find its three registered subregions on a terrain map.",

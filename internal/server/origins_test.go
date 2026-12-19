@@ -24,7 +24,7 @@ func TestOriginCatalog(t *testing.T) {
 	if err := validateOriginCatalog(c); err != nil {
 		t.Fatal(err)
 	}
-	if len(c.Origins) != 8+5+4 || len(c.Units) != 391+10+13 {
+	if len(c.Origins) != 8+5+6 || len(c.Units) != 391+10+13 {
 		t.Fatal("unexpected collection scope")
 	}
 	for _, o := range c.Origins {
@@ -34,7 +34,7 @@ func TestOriginCatalog(t *testing.T) {
 			}
 			continue
 		}
-		if (o.Boundary != nil) != set("barolo", "barbaresco", "chianti-classico", "etna", "great-southern", "barossa", "adelaide-hills", "hunter")[o.ID] || !set("not_collected", "partial", "complete")[o.UnitsStatus] {
+		if (o.Boundary != nil) != set("barolo", "barbaresco", "chianti-classico", "etna", "great-southern", "barossa", "adelaide-hills", "hunter", "mclaren-vale", "margaret-river")[o.ID] || !set("not_collected", "partial", "complete", "none_registered")[o.UnitsStatus] {
 			t.Fatal("unreviewed boundary or collection claim")
 		}
 	}
@@ -77,8 +77,9 @@ func TestOriginCatalogRejectsInvalidRelationships(t *testing.T) {
 		"unknown origin": func(c *OriginCatalog) {
 			c.Units = []GeographicalUnit{{ID: "unit", Name: "Example", Kind: "MGA", OriginID: "missing", Sources: c.Origins[0].Sources}}
 		},
-		"partial without units":  func(c *OriginCatalog) { c.Origins[0].UnitsStatus = "partial" },
-		"complete without units": func(c *OriginCatalog) { c.Origins[0].UnitsStatus = "complete" },
+		"partial without units":         func(c *OriginCatalog) { c.Origins[0].UnitsStatus = "partial" },
+		"complete without units":        func(c *OriginCatalog) { c.Origins[0].UnitsStatus = "complete" },
+		"unregistered claim outside GI": func(c *OriginCatalog) { c.Origins[0].UnitsStatus = "none_registered" },
 		"administration is not legal origin": func(c *OriginCatalog) {
 			c.Origins[0].Boundary = &OriginBoundary{URL: "/data/admin.geojson", Meaning: "administrative", License: "CC-BY-4.0", Source: c.Origins[0].Sources[0]}
 		},

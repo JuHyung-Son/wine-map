@@ -185,6 +185,16 @@ export const REGION_GUIDES = [
     {name:'Wine Australia · Piccadilly Valley', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/piccadilly-valley-geographical-indication'},
     {name:'Geological Survey of South Australia · SARIG SA Geology 1:100,000 · CC BY 4.0', url:'https://sarigdata.pir.sa.gov.au/geoserver/wfs?service=WFS&request=GetCapabilities'},
   ]},
+  {slug:'mclaren-vale', reviewed:'2026-12-19', label:'맥라렌 베일 와인 지도', region:'mclaren-vale', sources:[
+    {name:'Wine Australia · McLaren Vale', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/mclaren-vale-geographical-indication'},
+    {name:'Wine Australia · Shiraz and blends', url:'https://www.wineaustralia.com/getmedia/fb764362-a507-47f6-a079-44bfd8a86465/AWD_Shiraz_FacilGuide_RV.pdf?ext=.pdf'},
+    {name:'Geological Survey of South Australia · SARIG SA Geology 1:100,000 · CC BY 4.0', url:'https://sarigdata.pir.sa.gov.au/geoserver/wfs?service=WFS&request=GetCapabilities'},
+  ]},
+  {slug:'margaret-river', reviewed:'2026-12-19', label:'마거릿 리버 와인 지도', region:'margaret-river', sources:[
+    {name:'Wine Australia · Margaret River', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/margaret-river-geographical-indication'},
+    {name:'Margaret River Wine Association · Climate & Coastal Influence', url:'https://margaretriver.wine/climate/'},
+    {name:'Wine Australia · Semillon and Sauvignon Blanc', url:'https://www.wineaustralia.com/getmedia/2271bb09-fa7b-4238-b2e8-632452ca3020/AWD_SemSauvBlanc_FacilitatorGuide_1.pdf'},
+  ]},
   {slug:'hunter', reviewed:'2026-12-19', label:'헌터 와인 지도', region:'hunter', sources:[
     {name:'Wine Australia · Hunter', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/hunter-geographical-indication'},
     {name:'Wine Australia · Pokolbin', url:'https://www.wineaustralia.com/australias-wine-sector/geographical-indications/pokolbin-geographical-indication'},
