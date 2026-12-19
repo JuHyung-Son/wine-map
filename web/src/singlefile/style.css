@@ -60,7 +60,7 @@ footer { margin-top: 22px; text-align: center; padding: 10px; border-top: var(--
 
 .map .maplibregl-ctrl-attrib.maplibregl-compact { border-radius: 0; background: var(--ivory); color: var(--ink) }
 .map .maplibregl-ctrl-attrib-button::after { content: ""; position: absolute; inset: -10px }
-main { position: relative; overflow: hidden; background: var(--brass) }
+main { container-type: size; position: relative; overflow: hidden; background: var(--brass) }
 .map, .markers { position: absolute; inset: 0 }
 .markers { pointer-events: none }
 .pin { position: absolute; top: 0; left: 0; width: 44px; pointer-events: auto; background: none; padding: 0; transform: translate(-100px,-100px); text-transform: none }
@@ -69,10 +69,21 @@ main { position: relative; overflow: hidden; background: var(--brass) }
 .pin[aria-pressed=true] svg { transform: scale(1.12) }
 .pin span { position: absolute; left: 0; top: 0; white-space: nowrap; background: #2b211cf5; color: white; padding: 6px 10px; border-bottom: 1px solid var(--gold); pointer-events: auto }
 .pin[aria-pressed=true] span { background: var(--ivory); color: var(--ink) }
-.dimension { position: absolute; right: 16px; top: 16px; background: var(--ivory); width: 48px }
+.map-controls { position: absolute; top: 16px; right: 16px; display: grid; background: var(--ivory); border: var(--rule); box-shadow: 0 2px 8px #2b211c33 }
+.map-controls button { display: grid; place-items: center; min-width: 44px; padding: 0; color: var(--brass) }
+.map-controls button + button { border-top: var(--rule) }
+.map-controls .dimension { color: var(--ink); letter-spacing: .08em }
+.map-controls button:active { background: var(--ink); color: var(--ivory) }
+@container (max-width: 600px) {
+  .map-controls { top: 8px; right: 8px }
+}
+@container (max-height: 360px) {
+  .map .maplibregl-ctrl-bottom-right { right: 64px }
+}
 [role=alert] { position: absolute; top: 30%; padding: 15px; background: white }
 
 @media (hover: hover) {
+  .map-controls button:hover:not(:active) { background: var(--sand); color: var(--ink) }
   nav button[aria-pressed=false]:hover, aside button:not([aria-pressed=true]):hover, .wine:hover { background: var(--sand) }
   .content > a:hover { background: var(--brass); color: white }
   .pin[aria-pressed=false]:hover { color: var(--brass) }
@@ -86,7 +97,7 @@ main { position: relative; overflow: hidden; background: var(--brass) }
 }
 @media (max-width: 920px) and (orientation: portrait), (max-width: 760px) and (min-height: 540px) {
   #root { grid-template: auto minmax(0,1fr) auto / 100% }
-  aside { grid-area: 3/1; height: min(49dvh, 560px) }
+  aside { grid-area: 3/1; height: min(49dvh, 560px, 100dvh - 350px) }
   .handle { display: flex; padding: 0 22px; flex-shrink: 0; background: var(--sand); font-size: 11px; letter-spacing: .12em }
   .collapsed { height: auto }
   .collapsed .content { display: none }
