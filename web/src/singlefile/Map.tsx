@@ -33,12 +33,14 @@ function style(data: Boundaries): StyleSpecification {
       regions: { type: "geojson", data },
     },
     layers: [
-      { id: "imagery", type: "raster", source: "satellite", paint: { "raster-saturation": -0.16 } },
-      { id: "outline", type: "line", source: "outer", paint: { "line-color": "#f6db97", "line-width": 2 } },
-      { id: "areas", type: "fill", source: "regions", paint: { "fill-color": ["get", "color"], "fill-opacity": 0.12 } },
-      { id: "edges", type: "line", source: "regions", paint: { "line-color": ["get", "color"], "line-width": 2 } },
+      { id: "imagery", type: "raster", source: "satellite", paint: { "raster-saturation": -0.33 } },
+      { id: "outline", type: "line", source: "outer", paint: { "line-color": "#e1c481", "line-width": 1.25, "line-opacity": 0.8 } },
+      { id: "areas", type: "fill", source: "regions", paint: { "fill-color": ["get", "color"], "fill-opacity": 0.08, "fill-antialias": false } },
+      { id: "edges", type: "line", source: "regions", paint: { "line-color": "#f9f5f3", "line-width": 1, "line-opacity": 0.62 } },
+      { id: "wash", type: "fill", source: "regions", filter: ["==", "name", ""],
+        paint: { "fill-color": "#e2bc72", "fill-opacity": 0.14 } },
       { id: "selected", type: "line", source: "regions", filter: ["==", "name", ""],
-        paint: { "line-color": "#fff4c6", "line-width": 4 } },
+        paint: { "line-color": "#ffe1a0", "line-width": 2 } },
     ],
   };
 }
@@ -48,11 +50,18 @@ const pins = regions.flatMap(region => region.vineyards.map(pin => ({ pin, regio
 // Position labels in screen space so terrain, pitch and camera movement cannot
 // push text over a neighbouring pin. At overview scale label each GI just once.
 function positionPins(map: Map, layer: HTMLElement) {
-  const wide = map.getZoom() < labelZoom;
+  const wide = map.getZoom() < labelZoom && !layer.dataset.region;
   const labelled = new Set<Subregion>();
   const points = pins.map(({pin}) => map.project(pin.coordinates));
-  const occupied = points.map(({x,y}) => ({ left: x-12, right: x+12, top: y-12, bottom: y+12 }));
   const width = layer.clientWidth, height = layer.clientHeight;
+  // Keep a single marker where two touch targets in the same GI would collide.
+  const hidden = points.map(({x,y}, i) => x < 0 || x > width || y < 0 || y > height ||
+    (wide && points.some((p, j) => j < i && pins[j].region === pins[i].region &&
+      p.x >= 0 && p.x <= width && p.y >= 0 && p.y <= height && Math.abs(p.x-x) < 44 && Math.abs(p.y-y) < 44)));
+  const occupied = points.map(({x,y}, i) => {
+    const r = pins[i].pin === estate ? 20 : 13;
+    return { left: x-r, right: x+r, top: y-r, bottom: y+r };
+  }).filter((_, i) => !hidden[i]);
   pins.forEach(({region}, i) => {
     const {x, y} = points[i];
     const button = layer.children[i] as HTMLElement;
@@ -61,13 +70,16 @@ function positionPins(map: Map, layer: HTMLElement) {
     const text = wide ? region.name : button.getAttribute("aria-label")!;
     if (label.textContent !== text) label.textContent = text;
     label.style.visibility = "hidden";
-    button.hidden = x < 0 || x > width || y < 0 || y > height;
+    button.hidden = hidden[i];
     if (button.hidden || (wide && labelled.has(region))) return;
     const w = label.offsetWidth, h = label.offsetHeight;
     const centered = Math.max(6, Math.min(width - w - 6, x - w / 2));
+    const gap = pins[i].pin === estate ? 25 : 18;
     for (const [left, top] of [
-      [centered, y - 17 - h], [centered, y + 17],
-      [x - 12, y - 17 - h], [x + 12 - w, y - 17 - h],
+      [centered, y - gap - h], [centered, y + gap],
+      [x - 12, y - gap - h], [x + 12 - w, y - gap - h],
+      [x - 12, y + gap], [x + 12 - w, y + gap],
+      [x + gap, y - h/2], [x - gap - w, y - h/2],
     ]) {
       const right = left + w, bottom = top + h;
       if (left < 5 || right > width - 5) continue;
@@ -103,8 +115,10 @@ export function VineyardMap({ view, select }: {view: View; select: (v: View) => 
         attributionControl: { compact: true },
       });
       m.touchZoomRotate.disableRotation();
+      m.keyboard.disableRotation();
       if (new URLSearchParams(location.search).has("debug")) Object.assign(window, {__map: m});
       m.on("render", () => positionPins(m, markers.current!));
+      document.fonts.ready.then(() => { if (!abort.signal.aborted) m.triggerRepaint(); });
       m.on("click", "areas", event => {
         const region = regions.find(r => r.name === event.features?.[0].properties.name);
         if (region) select({tab: region});
@@ -125,12 +139,13 @@ export function VineyardMap({ view, select }: {view: View; select: (v: View) => 
     if (!ready) return;
     const {map, data} = ready;
     const name = typeof view.tab === "string" ? "" : view.tab.name;
-    map.setFilter("selected", ["==", "name", name]);
+    for (const id of ["wash", "selected"]) map.setFilter(id, ["==", "name", name]);
     const box = data.features.find(f => f.properties.name === name)?.properties.bbox ?? area.box;
     const pin = view.pin ?? (view.tab === "Cellar Door" ? estate : null);
+    map.stop();
     const camera = pin ? {center: pin.coordinates, zoom: view.pin ? 12 : 10.6}
       : map.cameraForBounds(box, {padding: Math.min(78, map.getCanvas().clientWidth * 0.13)});
-    map.stop();
+    // Hold the centre elevation across DEM tile updates and keep the atlas north-up.
     map.easeTo({...camera, pitch: map.getTerrain() ? (pin ? 50 : 32) : 0, bearing: 0, freezeElevation: true, duration: 950});
   }, [ready, view]);
 
@@ -145,15 +160,25 @@ export function VineyardMap({ view, select }: {view: View; select: (v: View) => 
 
   return <main>
     <div ref={container} className="map" />
-    <div ref={markers} className="markers">
+    <div ref={markers} className="markers" data-region={typeof view.tab === "string" ? undefined : view.tab.name}>
       {pins.map(({pin, region}) => <button key={pin.name}
         className={pin === estate ? "pin estate" : "pin"}
         aria-label={pin === estate ? "Cellar Door & Singlefile Vineyard" : pin.name}
         aria-pressed={view.pin === pin || (view.tab === "Cellar Door" && pin === estate)}
         onClick={event => {
-          const areaLabel = event.target !== event.currentTarget && ready && ready.map.getZoom() < labelZoom;
+          const areaLabel = event.target === event.currentTarget.firstElementChild && event.currentTarget.textContent === region.name;
           select(areaLabel ? {tab: region} : {tab: region, pin});
-        }}><span /></button>)}
+        }}>
+        <span />
+        {pin === estate ? <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" fill="currentColor" stroke="#e6ca8b" strokeWidth="2" />
+          <circle cx="18" cy="18" r="14" stroke="#b19458" fill="none" />
+          <path d="M8 17 18 10 28 17M11 16v9h14v-9M15 25v-6a3 3 0 0 1 6 0v6" stroke="#f9f5f3" strokeWidth="1.5" fill="none" />
+        </svg> : <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 1 23 12 12 23 1 12Z" fill="currentColor" stroke="#f9f5f3" strokeWidth="1.5" />
+          <path d="M12 7 17 12 12 17 7 12Z" fill="#e6ca8b" />
+        </svg>}
+      </button>)}
     </div>
     <button className="dimension" disabled={!ready} onClick={toggle}>{three ? "2D" : "3D"}</button>
     {failed && <p role="alert">Map unavailable. Please reload the page.</p>}
