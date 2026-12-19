@@ -1,3 +1,4 @@
+import {withLegendKeys} from "./legendFilters";
 import {terroirLegend} from "./terroirLayers";
 import {CARTOGRAPHY as C, REGION_DETAIL_ZOOM} from "./cartography";
 import type {Map as MLMap} from 'maplibre-gl';
@@ -48,11 +49,12 @@ export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisI
      ? g.legend.items : g.legend.items.map(([,label])=>[color,label])});
   }
   if(r.municipalBoundary?.legend&&has([`${r.id}-municipal-boundary-outline`]))rows.push(r.municipalBoundary.legend);
-  if(r.pointLegend && has(r.pointLegendLayers??[])) rows.push(r.pointLegend);
+  if(r.pointLegend && has(r.pointLegendLayers??[])) rows.push(withLegendKeys(r, r.pointLegend));
   if(!analysis && r.appellationKind!=='ava' && has(r.legendLayers)) {
    const fr=r.france;
-   if(!fr) rows.push(r.boundary && visible.overview ? {...r.areaLegend,overview:true} : r.areaLegend);
-   else if(visible.franceRegions?.includes(r.id)) rows.push({...r.areaLegend,items:r.areaLegend.items
+   const area = withLegendKeys(r, r.areaLegend, visible.franceDetail);
+   if(!fr) rows.push(r.boundary && visible.overview ? {...area,overview:true} : area);
+   else if(visible.franceRegions?.includes(r.id)) rows.push({...area,items:area.items
     .filter(([color])=>visible.franceGrandCru || color!==FRANCE_GRAND_CRU_COLOR)
     .filter(([color])=>visible.franceCru || color!==fr.crus?.color)
     .map(([color,label])=>[visible.franceDetail&&color===fr.color ? fr.detailColor??color : color,label])});
@@ -71,7 +73,10 @@ export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisI
  for(const row of rows) {
   const key=JSON.stringify([row.name,row.title,row.note,row.round]);
   const previous=merged.get(key);
-  merged.set(key,{...row,items:[...new Map([...(previous?.items??[]),...row.items].map(item=>[JSON.stringify(item),item])).values()]});
+  const items = [...(previous?.items ?? []), ...row.items];
+  const combined = {...row, items:[...new Map(items.map(item=>[JSON.stringify(item),item])).values()]};
+  if (previous?.toggleKeys) combined.toggleKeys = {...previous.toggleKeys, ...row.toggleKeys};
+  merged.set(key, combined);
  }
  return [...merged.values()];
 }

@@ -49,6 +49,7 @@ export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro" | "crus"
 export type RegionChip = "terroir" | "origin" | "tour" | "expertTour" | "history" | "chateauClasses" | "appellations";
 
 export interface LegendRow {
+  toggleKeys?: Record<string, string>;
   overview?: boolean;
   name: string;
   title: string;
@@ -84,6 +85,7 @@ export const BEAUJOLAIS_CRUS: FranceCruLayer = {
 };
 
 export interface RegionConfig {
+  classification?: "grade" | "category" | "district" | "cru" | "zone" | "do" | "village" | "gi";
   villageTree?: boolean;
   id: RegionId;
   france?: { color: string; detailColor?: string; crus?: FranceCruLayer };
@@ -222,7 +224,7 @@ function australianGI(id: RegionId, name: string, box: BBox, center: [number, nu
   const origin = ORIGINS[id];
   const title = origin.geography.term === "Subregion" ? "GI 하위 산지" : "GI 산지·하위 산지";
   return {
-    id, name, box, originClassification: origin, geology,
+    id, name, box, originClassification: origin, geology, classification: "gi",
     overviewLabels: [{id:"origin", name, center}],
     boundary: {url:`/data/${id}.geojson`, color:"#e8bf69", attribution:WINE_AUSTRALIA},
     geographicalBoundaries: items.length ? {
@@ -306,6 +308,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   rioja: {
+    classification: "zone",
     municipalBoundary:{sourceUrl:"https://api-features.ign.es/collections/administrativeunit",url:"/data/rioja-municipalities.geojson",attribution:'<a href="https://www.ign.es/">© IGN España · CC BY 4.0</a>',note:"규정(pliego)에 생산지로 기재된 시·읍(municipio)의 행정 경계입니다. 이 이름은 'Vino de [municipio]' 표기에 쓰일 수 있습니다. 포도밭·소유 경계가 아닙니다.",legend:{name:"행정 경계",title:"Municipio 행정 경계",items:[["#d6baff","규정 기재 municipio"]],note:"행정 경계이며 포도밭·소유 경계가 아닙니다."}},
     originInfo:riojaInfo, originUnitsNote:"규정(pliego)에 생산지로 기재된 지명입니다. 지도에는 각 지명이 속한 municipio의 행정 경계를 그렸으며(El Ternero 엔클레이브 제외), 포도밭·소유 경계나 품질 등급을 뜻하지 않습니다.", id:"rioja", name:"리오하", box:[-3.1,41.95,-1.7,42.72],
     boundary:{url:"/data/rioja-boundary.geojson",color:"#e8d6b0",attribution:'<a href="https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos">© Ministerio de Agricultura, Pesca y Alimentación · CC BY 4.0</a> · <a href="https://www.ign.es/">IGN España · CC BY 4.0</a>'},
@@ -316,6 +319,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   galicia: {
+    classification: "do",
     originInfo: {labelGuides: galiciaLabels},
     terroir: galiciaTerroir,
     id:"galicia", name:"갈리시아", box:[-9.02,41.76,-6.65,42.98], mobilePadding:20,
@@ -337,6 +341,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   priorat: {
+    classification: "village",
     id:"priorat", name:"프리오랏", box:[0.70,41.13,0.93,41.29],
     // MAPA CDZ_Vinos DO70 (CC BY 4.0, March 2014), the same collection as the Rioja ring.
     // It covers Falset and El Molar whole and overlaps MAPA Montsant. The April 2026 pliego
@@ -354,6 +359,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   champagne: {
+    classification: "cru",
     legendLayers: ["cp-commune", "cp-commune-outline", "cp-lieu-outline", "cp-parcel-line"],
     id: "champagne", name: "상파뉴", box: [3.2, 47.85, 4.95, 49.4],
     areaLabel: "코뮌·지적 필지·포도 재배 구역",
@@ -365,6 +371,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain: { view3d: true, dem: true, analysis: false, profile: false },
   },
   burgundy: {
+    classification: "grade",
     villageTree: true,
     legendLayers: ["aoc-fill", "aoc-outline"],
     id: "burgundy",
@@ -381,6 +388,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain: { view3d: true, dem: true, analysis: true, profile: true },
   },
   bordeaux: {
+    classification: "district",
     legendLayers: ["bx-exclusive-fill", "bx-fill", "bx-parent-outline", "bx-outline"],
     id: "bordeaux",
     name: "보르도",
@@ -414,6 +422,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain: { view3d: true, dem: true, analysis: false, profile: false },
   },
   rhone: {
+    classification: "category",
     legendLayers: ["rh-fill", "rh-outline"],
     overviewLabels: [
       { id: "north", name: "북부 론", center: [4.78, 45.17] },
