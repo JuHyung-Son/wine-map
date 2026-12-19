@@ -695,6 +695,9 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	}
 	// Only real app routes receive an HTML shell; unknown URLs must be 404s.
 	switch p {
+	case "/demo/singlefile", "/demo/singlefile.html":
+		p = "/demo/singlefile.html"
+		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
 	case "/index.html", "/about.html", "/guide.html", "/privacy.html", "/contact.html", "/releases.html":
 		target := strings.TrimSuffix(p, ".html")
 		if target == "/index" {

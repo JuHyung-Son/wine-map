@@ -1,0 +1,61 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #faf8f1; color: #233a33; font: 15px/1.45 system-ui, sans-serif }
+#root { height: 100dvh; display: grid; grid-template: auto 1fr / 380px 1fr; overflow: hidden }
+header { grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; gap: 12px; border-bottom: 1px solid #dad6c9; background: #fffdf7 }
+header div { font: 22px Georgia, serif; white-space: nowrap }
+header small { display: block; margin-top: 5px; font: 12px system-ui; color: #656b60; letter-spacing: .06em }
+nav { display: flex; overflow: auto; scrollbar-width: none; gap: 2px }
+button, aside a { border: none; background: none; min-height: 44px; color: inherit; cursor: pointer; font: 600 14px system-ui; text-decoration: none; border-radius: 9px }
+nav button { white-space: nowrap; padding: 0 13px; border-radius: 24px }
+button:hover, aside a:hover { background: #eeeae0 }
+nav [aria-pressed=true], .content > a { color: white; background: #34564b }
+aside { grid-area: 2/1; display: flex; flex-direction: column; min-height: 0; box-shadow: 4px 2px 16px #151d1930; z-index: 1 }
+.content { padding: 30px 24px 20px; overflow-y: auto; overscroll-behavior: contain }
+.eyebrow { text-transform: uppercase; font-size: 11px; font-weight: 700; letter-spacing: .16em; color: #836231 }
+h1, h2 { font: 32px/1.1 Georgia, serif; margin: 9px 0 12px; letter-spacing: -.025em }
+h2 { font-size: 22px; margin-top: 26px }
+p { margin: 0 0 16px; color: #4c554e; line-height: 1.6 }
+aside a, .jumps button, article strong, .handle { display: flex; justify-content: space-between; align-items: center; gap: 8px }
+aside a, .jumps button { padding: 9px 14px }
+.content > a:hover { background: #244237 }
+article { margin-top: 18px; border: 1px solid #dcd7ca; border-radius: 14px; background: #fffef9; overflow: hidden }
+article button { text-align: left; width: 100%; padding: 15px; border-radius: 0 }
+article:has([aria-pressed=true]) { border-color: #946b31; background: #fff8e5 }
+article strong { font: 21px Georgia, serif }
+article small { display: block; margin-top: 6px; font: 12px/1.5 system-ui; color: #6f6147 }
+article a { border-top: 1px solid #e9e5db; border-radius: 0; color: #733848; font-size: 13px }
+.jumps { display: grid; grid-template-columns: repeat(2,1fr); gap: 7px }
+.jumps button { background: #edece2; padding: 8px 11px }
+.jumps button:hover { background: #e1e4d7 }
+footer { margin-top: auto; text-align: center; padding: 12px; color: #64695e; font-size: 12px }
+.handle { display: none }
+main { position: relative; overflow: hidden; background: #33483e }
+.map, .markers { position: absolute; inset: 0 }
+.markers { pointer-events: none }
+.pin { position: absolute; top: 0; left: 0; width: 44px; pointer-events: auto; background: none; padding: 0; transform: translate(-100px,-100px) }
+.pin::before { content: ""; display: block; margin: auto; background: #683444; width: 13px; height: 13px; border: 3px solid white; border-radius: 50%; box-shadow: 0 1px 6px #151a19 }
+.pin.estate::before { background: #d4962d }
+.pin[aria-pressed=true]::before { box-shadow: 0 0 0 6px #ffdf87a1, 0 2px 12px #151a19 }
+.pin span { position: absolute; left: 0; top: 0; white-space: nowrap; background: #162924eb; color: white; padding: 5px 10px; border-radius: 6px; box-shadow: 0 2px 6px #0004; pointer-events: auto }
+.pin[aria-pressed=true] span { color: #ffedbd }
+.dimension { position: absolute; right: 16px; top: 16px; background: #fffdf6; width: 48px; box-shadow: 0 2px 9px #0003 }
+[role=alert] { position: absolute; top: 30%; padding: 15px; background: white }
+@media (max-width: 1110px) {
+  header { flex-direction: column; padding: 12px 0 8px; gap: 8px; text-align: center; min-width: 0 }
+  nav { max-width: 100%; padding: 0 10px }
+}
+@media (max-width: 920px) {
+  #root { grid-template: auto 1fr auto / 100% }
+  aside { grid-area: 3/1; height: min(43dvh, 510px); box-shadow: 0 -4px 15px #151d1929 }
+  .handle { display: flex; padding: 0 22px; flex-shrink: 0; border-bottom: 1px solid #e0ddd2; border-radius: 0 }
+  .collapsed { height: auto }
+  .collapsed .content, .collapsed footer { display: none }
+  .content { padding: 15px 22px }
+  footer { padding: 7px }
+}
+@media (max-width: 550px) {
+  header div { font-size: 19px }
+  .content { padding: 14px }
+  h1 { font-size: 28px }
+  .pin span { font-size: 12px }
+}

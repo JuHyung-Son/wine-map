@@ -207,6 +207,7 @@ export function seoPages(): Plugin {
     enforce: "post",
     transformIndexHtml(html, context) {
       const path = context.path.replace(/\/$/, "") || "/";
+      if (path === "/demo/singlefile.html") return html;
       return pageHTML(html, path === "/index.html" ? "/" : path);
     },
     generateBundle(_, bundle) {
