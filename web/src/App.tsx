@@ -1,3 +1,4 @@
+import {DEFAULT_LEGEND_FILTERS, legendControls} from "./map/legendFilters";
 import { BUNDLED_FOCUS_UNITS, loadedFocusUnits, readDeepLink, resolveFocus } from "./deeplink";
 import { MapLegend } from "./components/MapLegend";
 import {HighlightContext,HighlightList} from "./components/Highlights";
@@ -1015,8 +1016,11 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     setCompareIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : ids.length < MAX_COMPARE ? [...ids, id] : ids));
 
   const appellationGroups = appellations[cfg.appellationKind].filter(g => g.entries.length);
+  const [legendFilters, setLegendFilters] = useState(DEFAULT_LEGEND_FILTERS);
+  useEffect(() => setLegendFilters(DEFAULT_LEGEND_FILTERS), [region]);
   const [visibleLegend, setVisibleLegend] = useState(EMPTY_LEGEND);
   const updateLegend=useCallback((value:VisibleLegend)=>setVisibleLegend(old=>JSON.stringify(old)===JSON.stringify(value)?old:value),[]);
+  const legendProps = {filters: legendFilters, onFilters: setLegendFilters, controls: legendControls(visibleLegend.layers)};
   const legendRows=visibleLegendRows(visibleLegend,basemap,{slope:SLOPE_LEGEND,aspect:ASPECT_LEGEND});
   // Data-backed regions wait for their index; classification-only destinations are ready immediately.
   const loaded: Partial<Record<RegionId, boolean>> = { ribera: true, rioja: true, burgundy: !!index, bordeaux: !!bx, rhone: !!rh, champagne: !!cp.index, napa: !!avas, sonoma: !!avas, willamette: !!avas, priorat:!!priorat };
@@ -1168,6 +1172,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         franceAvailable={franceByRegion.size > 0}
         onViewport={cp.setViewport}
         onLegend={updateLegend}
+        legendFilters={legendFilters}
         analysis={analysis}
         compare={compareIds}
         pick={mapPick}
@@ -1471,10 +1476,10 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           onLayers={setLayers}
           region={cfg}
         />
-        {!narrow && <MapLegend rows={legendRows} narrow={false} />}
+        {!narrow && <MapLegend {...legendProps} rows={legendRows} narrow={false} />}
       </div>
 
-      {narrow && !filming && <MapLegend rows={legendRows} narrow />}
+      {narrow && !filming && <MapLegend {...legendProps} rows={legendRows} narrow />}
 
       {text(profileShown && (
         <ProfilePanel

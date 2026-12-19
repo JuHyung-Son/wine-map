@@ -1040,12 +1040,22 @@ input:focus-visible,
   visibility: hidden;
 }
 
+.legend-chip { min-height: 26px; }
+.legend-chip:hover { text-decoration: underline; }
+.legend-chip.off { opacity: .4; text-decoration: line-through; }
+.legend-mode { display: inline-flex; border-radius: 14px; background: #7a163110; }
+.legend-mode button { padding: 5px 9px; border-radius: inherit; }
+.legend-mode button[aria-pressed="true"] { background: var(--wine); color: white; }
+.legend-controls label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.legend-controls input { accent-color: var(--wine); }
+.mobile-legend :is(.legend-chip, .legend-mode button, .legend-controls label) { min-height: 36px; }
+
 .legend-title {
   font-weight: 600;
   color: var(--muted);
 }
 
-.legend {
+.legend, .legend-controls {
   list-style: none;
   margin: 0;
   display: flex;
@@ -1244,7 +1254,7 @@ input:focus-visible,
   left: calc(var(--panel-w) + 24px);
 }
 
-.app.with-profile .legend,
+.app.with-profile .legends,
 .app.with-profile .compact-legend {
   display: none;
 }
@@ -2726,7 +2736,7 @@ html:not([lang="ko"]) .place-ko { display: none; }
 
 /* Keep provenance accessible without permanent text strips over the map. */
 .legends { max-width: min(620px, calc(100vw - 210px)); }
-.legend { flex-wrap: wrap; max-width: 100%; white-space: normal; align-items: center; }
+.legend, .legend-controls { flex-wrap: wrap; max-width: 100%; white-space: normal; align-items: center; }
 .legend-info details { position: relative; }
 .legend-info summary { cursor: pointer; color: var(--muted); font-size: 11px; }
 .legend-info p { position: absolute; bottom: 24px; left: 0; width: min(320px, 55vw); padding: 12px; margin: 0; border-radius: 8px; background: var(--paper); box-shadow: var(--float-shadow); line-height: 1.6; }
@@ -2791,7 +2801,7 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
   border-radius: var(--radius);
   box-shadow: var(--float-shadow);
 }
-.compact-legend .legend { padding: 6px; box-shadow: none; background: none; backdrop-filter: none; border-radius: 0; }
+.compact-legend :is(.legend, .legend-controls) { padding: 6px; box-shadow: none; background: none; backdrop-filter: none; border-radius: 0; }
 .compact-legend .legend-info p { position: static; width: auto; padding: 8px 0; box-shadow: none; }
 
 @media (max-width: 720px) {

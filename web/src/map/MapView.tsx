@@ -1,3 +1,4 @@
+import { applyLegendFilters, resetLegendPaint, type LegendFilterState } from "./legendFilters";
 import {bindParcelScale} from "./parcelScale";
 import { shouldEnableTerrain } from "./terrainMode";
 import {bindProducerScale,producerLayers} from "./producerScale";
@@ -74,6 +75,7 @@ interface Props {
   champagne?: ChampagneMapData;
   rhoneOutlines?: FeatureCollection;
   onViewport?: (view: ParcelViewport) => void;
+  legendFilters: LegendFilterState;
   onLegend?: (legend:VisibleLegend) => void;
   basemap: Basemap;
   config: RegionConfig;
@@ -880,6 +882,22 @@ export function MapView(props: Props) {
     const map = mapRef.current;
     if (map) whenReady(map, () => applyToggles(map, state.current.layers, GEOLOGY_LAYERS));
   }, [props.layers]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    // MapLibre emits style.load on both full replacement and style diffs.
+    const reload = () => {
+      resetLegendPaint(map);
+      const { config, legendFilters, layers } = state.current;
+      applyLegendFilters(map, config, legendFilters, layers);
+    };
+    map.on("style.load", reload);
+    return () => { map.off("style.load", reload); };
+  }, []);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (map?.getLayer("aoc-fill")) applyLegendFilters(map, props.config, props.legendFilters, props.layers);
+  }, [props.config, props.legendFilters, props.layers]);
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !props.franceAvailable) return;
