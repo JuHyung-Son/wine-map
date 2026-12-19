@@ -45,7 +45,8 @@ try {
    assert.equal(await page.locator('.top-left .story-entry,.app > .help,.app > .reels-shortcut').count(),0);
    await page.locator('.search-bar > button').first().click();
    const drawer=page.locator('.drawer.open');
-   for(const selector of ['.help-btn','.reels-shortcut a','.story-chip']) await drawer.locator(selector).first().waitFor();
+   for(const selector of ['.help-btn','.story-chip']) await drawer.locator(selector).first().waitFor();
+   assert.equal(await drawer.locator('.reels-shortcut').count(),0);
    await drawer.locator('.drawer-head button').click();
    await page.waitForFunction(()=>document.querySelector('.drawer').getBoundingClientRect().right<=0);
    const toggle=page.locator('.creation-toggle');
@@ -68,7 +69,6 @@ try {
    if(lang==='ko') { await checkLandscapeTools(page,568,320,false); await idle(); }
   }
   await page.screenshot({path:`${out}/${width}-${lang}-home.png`});
-  if(width===1440) await page.locator('.reels-shortcut-close').click();
   await page.locator('input[type=search]').fill('romanee conti');
   await page.locator('#search-results button').first().waitFor();await page.keyboard.press('Enter');
   await page.locator('.place h2').waitFor();await idle();

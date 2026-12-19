@@ -50,7 +50,7 @@ import { Drawer } from "./components/Drawer";
 import { FirstVisitHint } from "./components/FirstVisitHint";
 import { guideSeen, showCoach } from "./components/coachState";
 import { autoStartGuide, dismissFirstVisitHint, firstVisitHintDismissed, isUserMapGesture, showFirstVisitHint, trackHintDismiss, trackHintShown, trackQuickPick } from "./firstVisitHint";
-import { reelsShortcutDismissed, showReelsShortcut } from "./reelsShortcuts";
+import { HomeOverlay, dismissHomeOverlay, showHomeOverlay } from "./components/HomeOverlay";
 import { HelpMenu } from "./components/HelpMenu";
 import { LayerSwitcher } from "./components/LayerSwitcher";
 import { PlacePanel } from "./components/PlacePanel";
@@ -113,8 +113,6 @@ function crossSection(e: Entry): [LngLat, LngLat] {
 const loadCoach = () => import('./components/Coach').then(m=>({default:m.Coach}));
 const Coach = lazy(loadCoach);
 const Annotations = lazy(() => import('./components/Annotations').then(m=>({default:m.Annotations})));
-// Text links only, in their own chunk. The map chunk starts on its own and does not wait for this.
-const ReelsShortcut = lazy(() => import("./components/ReelsShortcut").then((m) => ({ default: m.ReelsShortcut })));
 
 export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const locale = useLocale();
@@ -238,21 +236,24 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [profileState, setProfileState] = useState<{ loading: boolean; error: string | null }>({ loading: false, error: null });
   const [hoverD, setHoverD] = useState<number | null>(null);
   const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 720px)").matches);
-  // The bare home shows a small region hint instead of the blocking tour.
-  // ?guide=1 and the help menu still open the tour. A deep link shows the place.
-  const hintContext = () => ({
-    pathname: location.pathname,
-    search: location.search,
-    dismissed: firstVisitHintDismissed(),
-    guideSeen: guideSeen(),
-    incomingScene: !!incomingScene,
-    webglFallback: !webgl2Available(),
+  // Choose one introduction before the tour consumes ?guide or the map changes the URL.
+  const searchInput = useRef<HTMLInputElement>(null);
+  const [initialHint, setHint] = useState<"label" | "regions" | null>(() => {
+    if (locale === "en") return showHomeOverlay(locale, location, !!incomingScene) ? "label" : null;
+    return showFirstVisitHint({
+      pathname: location.pathname,
+      search: location.search,
+      dismissed: firstVisitHintDismissed(),
+      guideSeen: guideSeen(),
+      incomingScene: !!incomingScene,
+      webglFallback: !webgl2Available(),
+    }) ? "regions" : null;
   });
-  const [hintOn, setHintOn] = useState(() => showFirstVisitHint(hintContext()));
+  const hint = initialHint === (locale === "en" ? "label" : "regions") ? initialHint : null;
   const [coach, setCoach] = useState(() => autoStartGuide({
     pathname: location.pathname,
     search: location.search,
-    showHint: showFirstVisitHint(hintContext()),
+    showHint: !!hint,
     hasInitialScene: !!initialScene,
     hasShare: !!readShare(location.search),
     hasFocus: deepLink.focus !== undefined,
@@ -260,13 +261,6 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   }));
   const [webglFallback, setWebglFallback] = useState(() => !webgl2Available());
   const [mapLoaded, setMapLoaded] = useState(false);
-  const [reelsHome, setReelsHome] = useState(() => showReelsShortcut({
-    pathname: location.pathname,
-    search: location.search,
-    dismissed: reelsShortcutDismissed(),
-    incomingScene: !!incomingScene,
-  }));
-  const showReels = reelsHome && !webglFallback;
   useEffect(() => {
     const u = new URL(location.href);
     if (u.searchParams.has("guide")) {
@@ -275,27 +269,30 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     }
   }, []);
   const closeHint = useCallback((reason: "dismiss" | "hide") => {
-    dismissFirstVisitHint();
-    setHintOn(false);
-    if (reason === "dismiss") trackHintDismiss();
-  }, []);
+    setHint(null);
+    if (hint === "label") dismissHomeOverlay();
+    if (hint === "regions") {
+      dismissFirstVisitHint();
+      if (reason === "dismiss") trackHintDismiss();
+    }
+  }, [hint]);
   const hintTracked = useRef(false);
   useEffect(() => {
-    if (!hintOn || webglFallback || hintTracked.current) return;
+    if (hint !== "regions" || webglFallback || hintTracked.current) return;
     hintTracked.current = true;
     trackHintShown();
-  }, [hintOn, webglFallback]);
+  }, [hint, webglFallback]);
   useEffect(() => {
-    if (hintOn && (selectedId || feat || story)) closeHint("hide");
-  }, [hintOn, selectedId, feat, story, closeHint]);
+    if (hint && (selectedId || feat || story)) closeHint("hide");
+  }, [hint, selectedId, feat, story, closeHint]);
   const hintHomeRegion = useRef(region);
   useEffect(() => {
-    if (region === hintHomeRegion.current || !hintOn) return;
+    if (region === hintHomeRegion.current || !hint) return;
     closeHint("hide");
-  }, [region, hintOn, closeHint]);
+  }, [region, hint, closeHint]);
   useEffect(() => {
     const map = annotationMap;
-    if (!map || !hintOn) return;
+    if (!map || !hint) return;
     const hide = (event: { originalEvent?: Event }) => {
       if (!isUserMapGesture(event)) return;
       closeHint("hide");
@@ -303,7 +300,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     const names = ["dragstart", "zoomstart", "rotatestart", "pitchstart", "click"] as const;
     for (const name of names) map.on(name, hide);
     return () => { for (const name of names) map.off(name, hide); };
-  }, [annotationMap, hintOn, closeHint]);
+  }, [annotationMap, hint, closeHint]);
 
   // Fetch the small tour chunk while the map is still loading, so the welcome card is not delayed by it.
   useEffect(() => { if (coach && index) void loadCoach(); }, [coach, index]);
@@ -1094,11 +1091,6 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     const item = selectedId ? {kind: "climat" as const, id:selectedId} : feat && ITEM_KINDS.includes(feat.kind as LibraryItem["kind"]) ? {kind:feat.kind as LibraryItem["kind"],id:feat.id} : undefined;
     setSceneDraft({scene:{camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},region,basemap,analysis,layers:{...layers},terrain,lang:locale,item,annotations:pins},name:selected?.name || extraName || translate(cfg.name),unsupported:!!feat && !item});
   };
-  const reelsShortcut = showReels && (
-    <Suspense fallback={<div className="reels-shortcut reels-shortcut-pending" aria-hidden="true" />}>
-      <ReelsShortcut onDismiss={() => setReelsHome(false)} />
-    </Suspense>
-  );
   const storyChips = (
     <StoryEntry variant="chips" expert={!!tourRegion} kinds={chipStoryKinds} active={story}
       onOpen={kind => { closeDrawer(); openStory(kind); }}
@@ -1134,7 +1126,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         setStory(null);
         setDrawer(null);
         setCoach(true);
-        if (hintOn) closeHint("hide");
+        if (hint) closeHint("hide");
       }}
     />
   );
@@ -1215,10 +1207,10 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       />
       </Suspense>
 
-      {!narrow && !drawer && !panelOpen && reelsShortcut}
-
       <div className="top-left">
         <SearchBox
+          inputRef={searchInput}
+          onSearchStart={hint === "label" ? () => closeHint("hide") : undefined}
           narrow={narrow}
           current={feat?.kind === "region" ? translate(cfg.name) : selected?.name ?? extraName}
           onPickId={(id) => { entryPoint.current = "search"; pickId(id); }}
@@ -1272,7 +1264,10 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         ))}
       </div>
 
-      {hintOn && !webglFallback && !coach && !filming && (
+      {hint === "label" && !webglFallback && !coach && !filming && !drawer && !panelOpen && (
+        <HomeOverlay onDismiss={() => closeHint("dismiss")} onSearch={() => searchInput.current?.focus()} />
+      )}
+      {hint === "regions" && !webglFallback && !coach && !filming && (
         <FirstVisitHint onDismiss={() => closeHint("dismiss")} onPick={openQuickPick} />
       )}
 
@@ -1441,7 +1436,6 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
             {(terroirChip || classChips.length > 0 || cfg.parcelExplorer) && (
               <div className="drawer-shortcuts">{terroirChip}{text(classChips)}{cfg.parcelExplorer && parcelStatus}</div>
             )}
-            {reelsShortcut}
           </>
         )}
         <LibrarySection initiallyCollapsed={drawer === "regions"} onSceneOpen={scene=>{void openSavedScene(scene);}} onFilm={beginFilm} scenes={scenes} tab={libraryTab} onTab={setLibraryTab} onOpen={item => { void openItem(item); }} />

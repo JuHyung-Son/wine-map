@@ -30,6 +30,8 @@ export interface ExtraPick {
 }
 
 interface Props {
+  inputRef: React.RefObject<HTMLInputElement | null>;
+  onSearchStart?: () => void;
   narrow: boolean;
   /** name of the current selection, shown in the box like a place search */
   current: string | null;
@@ -213,14 +215,13 @@ function LabelCard({ label, action, active, onHover }: { label: LabelResult; act
   );
 }
 
-export function SearchBox({ narrow, current, onPickId, onPickExtra, onMenu, onClear }: Props) {
+export function SearchBox({ inputRef, onSearchStart, narrow, current, onPickId, onPickExtra, onMenu, onClear }: Props) {
   useLocale();
   const [q, setQ] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [label, setLabel] = useState<LabelResult | null>(null);
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
   // closing on blur waits for a click on a result; refocusing cancels it
   const blurTimer = useRef(0);
   const searchMeasurement = useRef<{ query: string; count: number; type: string; sent: boolean } | null>(null);
@@ -347,6 +348,7 @@ export function SearchBox({ narrow, current, onPickId, onPickExtra, onMenu, onCl
             setOpen(true);
           }}
           onFocus={() => {
+            onSearchStart?.();
             clearTimeout(blurTimer.current);
             setOpen(true);
           }}

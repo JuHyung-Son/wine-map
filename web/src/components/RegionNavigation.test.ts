@@ -28,7 +28,7 @@ it("keeps the story shortcuts beside the desktop regions but out of the mobile p
 it("shortens the mobile search hint without losing the accessible label", () => {
   setLocale("ja");
   const render = (narrow: boolean) => renderToStaticMarkup(createElement(SearchBox, {
-    narrow, current: null, onPickId() {}, onPickExtra() {}, onMenu() {}, onClear() {},
+    inputRef: { current: null }, narrow, current: null, onPickId() {}, onPickExtra() {}, onMenu() {}, onClear() {},
   }));
   const phone = render(true);
   expect(phone).toContain('placeholder="畑・生産者・ワイン・ラベル検索"');

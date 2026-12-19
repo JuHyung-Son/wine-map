@@ -1,3 +1,19 @@
 {
-  "subtitle": "Understand the land. Discover the wine."
+  "subtitle": "Understand the land. Discover the wine.",
+  "sections": [
+    {
+      "title": "Type the label, find the vineyard",
+      "body": "Enter a wine label in the search box to find its vineyard and producer. Try \"Roumier Bonnes-Mares Grand Cru\" and the map links to Bonnes-Mares and Roumier's wine."
+    },
+    {
+      "title": "See the slope, and the soil beneath it",
+      "body": "Compare vineyards using 3D elevation, slope, aspect, east–west elevation profiles and surface geology. In Burgundy, 870 climats are coloured by classification, from 64 Grand Cru to 63 Regional.",
+      "note": "Slope and aspect analysis is available in Burgundy. Terrain detail varies by region."
+    },
+    {
+      "title": "Boundaries from official and public data",
+      "body": "French AOC boundaries come from INAO, US AVA boundaries from the TTB, and Australian GI boundaries from Wine Australia. Each item on the map carries its source badge, and an empty field means the information has not yet been confirmed. The map also shows 191 classified Bordeaux châteaux and 3,075 cadastral lieux-dits."
+    }
+  ],
+  "openMap": "Open the map"
 }
