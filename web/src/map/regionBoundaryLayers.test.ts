@@ -21,7 +21,13 @@ describe('shared region boundaries',()=>{
  });
 });
 
-import {overviewSatellite,DETAIL_OPACITY} from './regionBoundaryLayers';
+import {overviewSatellite,regionalBackgrounds,DETAIL_OPACITY} from './regionBoundaryLayers';
+it('overzooms World Imagery at the available detail for each coverage area',()=>{
+ const {sources}=regionalBackgrounds(REGION_LIST,'satellite');
+ const tiles=['/ign/maps/world/{z}/{x}/{y}'];
+ expect(sources['au-imagery']).toMatchObject({tiles,maxzoom:18});
+ expect(sources['it-etna-imagery']).toMatchObject({tiles,maxzoom:19});
+});
 it('keeps continuous global imagery below zoom-gated regional detail',()=>{
  expect(overviewSatellite().sources['world-imagery']).not.toHaveProperty('bounds');
  expect(overviewSatellite().sources['world-imagery']).toMatchObject({type:'raster',maxzoom:11});

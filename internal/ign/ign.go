@@ -118,6 +118,7 @@ func New(dir string) *Proxy {
 
 // resource is one validated request.
 type resource struct {
+	world    *worldTile
 	referer  string // Preserve the web origin for the OSM relay, never manufacture one.
 	host     string // fixed provider origin; empty uses the IGN origin
 	key      string // cache path, relative, built from validated parts only
@@ -268,8 +269,16 @@ func (p *Proxy) serve(parse func(*http.Request) (resource, bool)) http.HandlerFu
 
 // get returns the resource from the disk cache or upstream. src is
 // "hit", "miss", "stale" (cached copy served after an upstream failure)
-// or "error".
+// "overzoom" (cropped World Imagery ancestor) or "error".
 func (p *Proxy) get(ctx context.Context, res resource) (body []byte, status int, src string) {
+	body, status, src = p.raw(ctx, res)
+	if res.world != nil && status == http.StatusOK && worldPlaceholder(body) {
+		return p.overzoomWorld(ctx, res)
+	}
+	return body, status, src
+}
+
+func (p *Proxy) raw(ctx context.Context, res resource) (body []byte, status int, src string) {
 	cached, fresh := p.read(res.key)
 	if fresh {
 		return cached, http.StatusOK, "hit"
