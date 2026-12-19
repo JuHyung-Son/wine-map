@@ -89,6 +89,8 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
       expect(html).toContain(`<h1>A geographic information system for wine</h1><p class="lead">${subtitle}</p><p>Find the place behind a wine label on a 3D map of its terrain, boundaries and soils. WineGIS is built on public geographic data, and terrain for key regions is prepared in advance.</p>`);
     } else {
       expect(html).not.toContain(subtitle);
+      expect(html.match(/class="feature-card"/g)).toHaveLength(6);
+      expect(html).not.toContain("Type the label, find the vineyard");
     }
   }
   expect(html).toContain(`<html lang="${lang}"`);
@@ -110,6 +112,18 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
   expect(text.length).toBeGreaterThan(minLength[id]);
   if(lang!=='ko') expect(text.replaceAll('한국어','')).not.toMatch(/[가-힣]/);
   if(id==='about'){
+    if (lang === "en") {
+      expect(html).not.toContain('class="feature-cards"');
+      expect([...html.matchAll(/<section><h2>([^<]+)<\/h2>/g)].map(m => m[1])).toEqual([
+        "Type the label, find the vineyard",
+        "See the slope, and the soil beneath it",
+        "Boundaries from official and public data",
+      ]);
+      expect(html).toContain("Roumier Bonnes-Mares Grand Cru");
+      expect(html).toContain("Slope and aspect analysis is available in Burgundy. Terrain detail varies by region.");
+      expect(html).toContain("191 classified Bordeaux châteaux and 3,075 cadastral lieux-dits.");
+      expect(html).toContain('href="/?lang=en">Open the map</a>');
+    }
     const sources=html.split('id="sources"')[1]?.split('</table>')[0];
     expect(sources).toContain('Geographical Indications of Australia, © Wine Australia');
     expect(sources).toContain('Geological Survey of South Australia · SARIG SA Geology 1:100,000');

@@ -19,7 +19,6 @@ try {
   assert.equal(await p.evaluate(()=>window.__map.getFilter('priorat-fill')),undefined);
   assert.equal(await p.evaluate(()=>localStorage.getItem('winegis.basemap')),background);
   await p.waitForFunction(()=>window.__map.isSourceLoaded('priorat-base'),null,{timeout:60000});
-  if(width===1440)await p.locator('.reels-shortcut-close').click();
   await p.locator('input[type=search]').fill('Gratallops');
   await p.locator('#search-results button').filter({hasText:'Gratallops'}).first().click();
   await p.locator('.place h2').filter({hasText:'Gratallops'}).waitFor();

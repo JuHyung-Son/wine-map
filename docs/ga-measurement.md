@@ -194,10 +194,8 @@ GA 화면 유입 탭의 세션 주요 이벤트 비율은 모든 지정 핵심 �
 - 부르고뉴 상세 패널의 「이어서 보기」에 안내 문장만 추가했다. `story_open`과 `entry_point`(region_chip / detail_panel)의 의미는 그대로다.
 - 이탈리아 가이드 페이지의 `italy_units`·`italy_sources`·`italy_terms` 접기 UI는 이 변경에 포함하지 않는다.
 
-### 2026-12-13 홈 릴스 바로가기
-- 홈(`/`)에만 「최근 릴스에서」 바로가기를 둔다. 누르는 순간 `reels_shortcut_click`을 보내고 `region`은 이동한 산지 id(`rhone`, `languedoc`, `bordeaux`, `burgundy`)다.
-- `region`은 기존 맞춤 측정기준이다. 새 측정기준은 없다. `deploy/ga_setup.py`를 다시 실행하지 않는다. 릴스 제목, 계정, 영상 주소는 파라미터로 보내지 않는다.
-- 닫기는 이 브라우저의 localStorage(`winegis.reelsShortcut`)에만 남고 이벤트로 보내지 않는다. 산지 페이지, 공유 장면, `?region=`·`?focus=`로 이미 도착한 경우에는 바로가기를 띄우지 않는다.
+### 2026-12-13 홈 릴스 바로가기 (제거됨, 과거 이벤트)
+- 기존 `reels_shortcut_click`의 `region`은 이동한 산지 id(`rhone`, `languedoc`, `bordeaux`, `burgundy`)다. 바로가기 제거 후에는 이 이벤트를 보내지 않는다.
 
 ### 2026-12-14 산지 방문 의사 (코드만, GA 설정 변경 없음)
 

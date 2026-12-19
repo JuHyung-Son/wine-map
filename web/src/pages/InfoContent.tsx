@@ -9,6 +9,12 @@ import { guidePath } from "./regionGuides";
 /** Guide and About bodies, shared by the app pages and the static /{lang}/guide and /{lang}/about HTML. */
 export function About() {
   const english = useLocale() === "en";
+  const actions = (
+    <p className="cta">
+      <a className="btn primary" href={english ? "/?lang=en" : "/"}>{english ? aboutEn.openMap : translate(" 지도 열기 ")}</a>
+      <a className="btn" href="/?guide=1">{translate(" 둘러보기 안내로 시작 ")}</a>
+    </p>
+  );
   return (
     <>
       <h1>{translate("땅을 보면 와인이 보입니다")}</h1>
@@ -16,14 +22,24 @@ export function About() {
       <p className={english ? undefined : "lead"}>
         {!english && text(BRAND.name)}{translate("는 공개 지리 데이터로 와인 산지의 밭 경계, 지형, 토양, 등급을 한국어로 보여주는 학습용 지도입니다. 라벨에 적힌 밭이 어디에 있고, 어느 쪽을 향한 비탈이며, 어떤 땅 위에 있는지 지도에서 바로 확인할 수 있습니다.")}
       </p>
-      <div className="feature-cards">
-        <Card title={translate("밭 단위 등급")}>{translate("부르고뉴 클리마 870개(그랑 크뤼 64, 프르미에 크뤼 695, 빌라주 48, 레지오날 63)를 등급별 색으로 구분합니다. INAO 경계를 쓰며, 샤블리 프르미에 크뤼 27개는 지적도로 재구성한 추정 경계입니다.")}</Card>
-        <Card title={translate("지형과 토양")}>{translate("고도 3D, 경사·향 분석, 동서 단면도, 지표 지질로 밭의 조건을 비교합니다.")}</Card>
-        <Card title={translate("라벨 읽기")}>{translate("라벨 문구를 검색창에 넣으면 해당 밭과 생산자를 찾아 줍니다.")}</Card>
-        <Card title={translate("보르도 등급 샤토")}>{translate("1855 메독, 소테른·바르삭, 생테밀리옹, 그라브 등급 샤토 191곳과 AOC 구역.")}</Card>
-        <Card title={translate("콘텐츠")}>{translate("마을 이야기, 그랑 크뤼 투어, 역사 연표, 이름 유래, 모노폴·소유자, 도멘의 뀌베.")}</Card>
-        <Card title={translate("리외디")}>{translate("지적도의 리외디 3,075개 경계와 이름, 각 리외디의 AOC 구성.")}</Card>
-      </div>
+      {english ? aboutEn.sections.map(({ title, body, note }) => (
+        <section key={title}>
+          <h2>{title}</h2>
+          <p>{body}</p>
+          {note && <p className="muted">{note}</p>}
+        </section>
+      )) : (
+        <div className="feature-cards">
+          <Card title={translate("밭 단위 등급")}>{translate("부르고뉴 클리마 870개(그랑 크뤼 64, 프르미에 크뤼 695, 빌라주 48, 레지오날 63)를 등급별 색으로 구분합니다. INAO 경계를 쓰며, 샤블리 프르미에 크뤼 27개는 지적도로 재구성한 추정 경계입니다.")}</Card>
+          <Card title={translate("지형과 토양")}>{translate("고도 3D, 경사·향 분석, 동서 단면도, 지표 지질로 밭의 조건을 비교합니다.")}</Card>
+          <Card title={translate("라벨 읽기")}>{translate("라벨 문구를 검색창에 넣으면 해당 밭과 생산자를 찾아 줍니다.")}</Card>
+          <Card title={translate("보르도 등급 샤토")}>{translate("1855 메독, 소테른·바르삭, 생테밀리옹, 그라브 등급 샤토 191곳과 AOC 구역.")}</Card>
+          <Card title={translate("콘텐츠")}>{translate("마을 이야기, 그랑 크뤼 투어, 역사 연표, 이름 유래, 모노폴·소유자, 도멘의 뀌베.")}</Card>
+          <Card title={translate("리외디")}>{translate("지적도의 리외디 3,075개 경계와 이름, 각 리외디의 AOC 구성.")}</Card>
+        </div>
+      )}
+
+      {english && actions}
 
       <h2>{translate("데이터 원칙")}</h2>
       <ul>
@@ -56,10 +72,7 @@ export function About() {
       </table>
       <p className="muted">{translate("글꼴: Source Sans Pro (SIL OFL 1.1). 지도 엔진: MapLibre GL JS (BSD-3-Clause).")}</p>
 
-      <p className="cta">
-        <a className="btn primary" href="/">{translate(" 지도 열기 ")}</a>
-        <a className="btn" href="/?guide=1">{translate(" 둘러보기 안내로 시작 ")}</a>
-      </p>
+      {!english && actions}
       <p className="muted">{text(BRAND.made)}</p>
     </>
   );

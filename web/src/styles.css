@@ -2932,83 +2932,66 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
   margin: 12px 0 0;
 }
 
-/* Home shortcut to region pages from recent Reels. Own chunk; does not cover the map centre.
-   On mobile the shortcut scrolls with the drawer. */
-.reels-shortcut {
+.home-overlay {
   position: absolute;
-  z-index: 60;
-  top: 8px;
-  left: 8px;
-  right: 60px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0 4px 0 12px;
-  background: rgba(255, 253, 249, 0.96);
-  border-radius: 22px;
-  box-shadow: var(--float-shadow);
-  pointer-events: auto;
-}
-.reels-shortcut-scroll {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  flex: 1;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-}
-.reels-shortcut-scroll::-webkit-scrollbar { display: none; }
-.reels-shortcut-title {
-  flex: none;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--wine);
-  white-space: nowrap;
-}
-.reels-shortcut a {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  height: 32px;
-  padding: 0 10px;
+  z-index: 4;
+  top: 72px;
+  left: 12px;
+  width: min(360px, 45vw);
+  max-height: calc(100dvh - 184px);
+  overflow: auto;
+  padding: 22px;
   border-radius: 16px;
-  background: var(--paper-2);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--float-shadow);
+}
+.home-overlay strong { font-size: 11px; letter-spacing: .12em; color: #f1c87c; }
+.home-overlay h2 { margin: 10px 0; font-size: 25px; line-height: 1.15; text-wrap: balance; }
+.home-overlay p { margin: 0; }
+.home-overlay small { display: block; color: #e1d5ce; font-size: 12px; }
+.home-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  color: inherit;
+  background: transparent;
+}
+.home-search {
+  margin: 16px 0;
+  padding: 11px 18px;
+  border-radius: 24px;
+  background: #f1c87c;
   color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
+  font-weight: 700;
 }
-.reels-shortcut a:focus-visible,
-.reels-shortcut-close:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
-.reels-shortcut-close {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  font-size: 20px;
-  line-height: 1;
-  color: var(--ink-soft);
-}
-.reels-shortcut-pending { background: rgba(255, 253, 249, 0.72); }
-@media (min-width: 721px) {
-  .reels-shortcut {
-    top: 68px;
-    left: 12px;
-    right: auto;
-    width: min(760px, calc(100vw - 280px));
-  }
-}
+.home-search:hover { background: #ffdfa3; }
+.home-overlay button:focus-visible { outline: 2px solid white; outline-offset: 1px; }
 @media (max-width: 720px) {
-  .drawer .reels-shortcut { position: static; box-shadow: none; }
+  .home-overlay {
+    top: calc(102px + env(safe-area-inset-top));
+    left: calc(10px + env(safe-area-inset-left));
+    width: min(320px, calc(100vw - 74px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    max-height: calc(50dvh - 112px - env(safe-area-inset-top));
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .home-overlay h2 { margin: 6px 0; font-size: 20px; }
+  .home-search { margin: 10px 0; }
+  .app:has(.creation-toggle[aria-expanded="true"]) .home-overlay { visibility: hidden; }
+}
+@media (max-width: 720px) and (max-height: 740px) {
+  .home-overlay { padding: 10px 12px; font-size: 12px; }
+  .home-overlay h2 { font-size: 18px; }
+  .home-overlay small { font-size: 11px; }
+  .home-search { margin: 8px 0; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .home-overlay { width: min(44vw, 320px); max-height: calc(100dvh - 194px); }
 }
 
 /* First-visit hint. The card is the only hit target; the map stays usable around it.

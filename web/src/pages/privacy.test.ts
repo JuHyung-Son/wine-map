@@ -32,12 +32,6 @@ const disclosure = {
   ],
 } as const;
 
-const reelsDisclosure = {
-  ko: "홈의 최근 릴스 바로가기를 누르면 이동한 산지를 방문 통계로 수집합니다. 릴스 제목, 계정, 영상 주소는 보내지 않습니다.",
-  en: "Tapping a home-page shortcut under From our latest Reels sends the destination region to visit statistics. Reel titles, account names and video addresses are not sent.",
-  ja: "ホームの「最新のリールから」を押すと、移動先の産地をアクセス統計として収集します。リールの題名、アカウント、動画のアドレスは送りません。",
-} as const;
-
 const hintDisclosure = {
   ko: "첫 화면의 산지 안내가 표시되거나 닫히면 그 사실을, 안내에서 산지를 누르면 이동한 산지를 방문 통계로 수집합니다. 안내 문구는 보내지 않습니다.",
   en: "Showing or closing the first-screen region hint is included in visit statistics. Choosing a region from the hint sends that region. The hint text is not sent.",
@@ -61,12 +55,6 @@ it("discloses the region visit control in Korean, English and Japanese", () => {
     const text = textOf(path);
     expect(text, lang).toContain(visitDisclosure[lang]);
     expect(text, lang).not.toMatch(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
-  }
-});
-
-it("discloses the Reels shortcut click in Korean, English and Japanese", () => {
-  for (const [lang, path] of [["ko", "/ko/privacy"], ["en", "/privacy"], ["ja", "/ja/privacy"]] as const) {
-    expect(textOf(path), lang).toContain(reelsDisclosure[lang]);
   }
 });
 
