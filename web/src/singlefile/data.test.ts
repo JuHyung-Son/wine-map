@@ -18,8 +18,14 @@ it("lists five subregions, seven distinct vineyards and twelve product pages", (
   expect(estate).toMatchObject({ name: "Singlefile Vineyard", coordinates: [117.302386, -34.937485] });
   const wines = pins.flatMap(p => p.wines);
   expect(wines).toHaveLength(12);
-  expect(new Set(wines.map(([, url]) => url)).size).toBe(12);
-  for (const [, url] of wines) expect(url).toMatch(/^https:\/\/www\.singlefilewines\.com\/products\/.+/);
+  expect(new Set(wines.map(w => w.productUrl)).size).toBe(12);
+  for (const wine of wines) {
+    expect(wine.productUrl).toMatch(/^https:\/\/www\.singlefilewines\.com\/products\/.+/);
+    expect(wine.productUrl).toContain(`/products/${wine.vintage}-`);
+    expect(wine.bottleImage).toMatch(/^https:\/\/cdn\.shopify\.com\/s\/files\//);
+    expect(wine.priceLabel).toMatch(/^A\$\d+$/);
+    expect(wine.note.trim()).not.toBe("");
+  }
   for (const url of [cellarURL, overviewURL, ...regions.map(r => r.story)])
     expect(url).toMatch(/^https:\/\/www\.singlefilewines\.com\/pages\/.+/);
 });
