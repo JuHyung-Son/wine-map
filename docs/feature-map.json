@@ -289,7 +289,7 @@
   ],
   "pages": [
     { "id": "guide-en", "path": "/guide", "h1": "User guide" },
-    { "id": "about-en", "path": "/about", "h1": "Understand the land. Discover the wine." },
+    { "id": "about-en", "path": "/about", "h1": "A geographic information system for wine" },
     { "id": "privacy-en", "path": "/privacy", "h1": "Privacy policy" },
     { "id": "contact-en", "path": "/contact", "h1": "Contact", "selector": "form.contact-form" },
     { "id": "releases-en", "path": "/releases", "h1": "Release notes" },

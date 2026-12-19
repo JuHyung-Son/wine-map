@@ -31,6 +31,7 @@
       "h1": "Burgundy Wine Map: Regions, Villages & Climats",
       "description": "3D Burgundy wine map of villages and 33 Grand Cru appellations, each with a page and the wines linked to it.",
       "intro": "Burgundy (Bourgogne) labels name places at four levels: a regional appellation, a village, a Premier Cru climat or a single Grand Cru. This interactive Burgundy wine map puts those names on the ground, from Chablis in the north to the Mâconnais in the south, so you can see where a village or vineyard sits before you compare bottles. This guide covers the five regions, the 84 appellations, the climats of the Côte d'Or and how to read a label before you open the map.",
+      "searchTip": "Paste a Burgundy label into the search box to go straight to its climat and producer.",
       "sections": [
         {
           "title": "Burgundy wine regions map: five areas from Chablis to the Mâconnais",

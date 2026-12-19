@@ -32,6 +32,13 @@ describe('multilingual static region guides',()=>{
   expect(html).toContain(`<html lang="${lang}"`);
   expect(html).toContain(`<h1>${escaped(copy.h1 ?? copy.title)}</h1>`);
   expect(html).toContain(escaped(copy.intro));
+  const tip = 'Paste a Burgundy label into the search box to go straight to its climat and producer.';
+  if (path === '/en/regions/burgundy') {
+    expect(html).toContain(`<p>${tip}</p><a class="region-map-link"`);
+  } else {
+    expect(copy.searchTip).toBeUndefined();
+    expect(html).not.toContain(tip);
+  }
   expect(html).toContain(escaped(copy.limitations));
   expect(html).toContain(`rel="canonical" href="https://winegis.com${path}"`);
   if(guide.hold){
@@ -51,8 +58,8 @@ describe('multilingual static region guides',()=>{
  it('has matching complete language catalogs',()=>{
   function shape(x:unknown):unknown {return Array.isArray(x)?x.map(shape):typeof x==='object'&&x?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,shape(v)])):typeof x;}
   // The English guides behind the search-result pages may run longer than the Korean and Japanese ones (SEO), so the number of
-  // sections and their optional links can differ per language, and only English may carry an optional h1. Everything else must match key for key.
-  const catalog=(c:typeof guideCatalogs.en)=>({common:shape(c.common),regions:Object.fromEntries(Object.entries(c.regions).map(([slug,{h1:_h1,...r}])=>[slug,{...(shape({...r,sections:[]}) as object),sections:r.sections.every(s=>typeof s.title==='string'&&typeof s.text==='string')}]))});
+  // sections and their optional links can differ per language, and English may include a separate h1 or search tip. Everything else must match key for key.
+  const catalog=(c:typeof guideCatalogs.en)=>({common:shape(c.common),regions:Object.fromEntries(Object.entries(c.regions).map(([slug,{h1:_h1,searchTip:_tip,...r}])=>[slug,{...(shape({...r,sections:[]}) as object),sections:r.sections.every(s=>typeof s.title==='string'&&typeof s.text==='string')}]))});
   expect(catalog(guideCatalogs.en)).toEqual(catalog(guideCatalogs.ko));
   expect(catalog(guideCatalogs.ja)).toEqual(catalog(guideCatalogs.ko));
   for(const lang of GUIDE_LANGUAGES) for(const [slug,r] of Object.entries(guideCatalogs[lang].regions)) expect(r.sections.length,`${lang} ${slug}`).toBeGreaterThanOrEqual(1);
@@ -76,6 +83,14 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
  for(const path of INFO_PATHS) it(path,()=>{
   const {lang,id}=findInfoPage(path)!;
   const html=pageHTML(shell,path);
+  if (id === 'about') {
+    const subtitle = 'Understand the land. Discover the wine.';
+    if (lang === 'en') {
+      expect(html).toContain(`<h1>A geographic information system for wine</h1><p class="lead">${subtitle}</p><p>Find the place behind a wine label on a 3D map of its terrain, boundaries and soils. WineGIS is built on public geographic data, and terrain for key regions is prepared in advance.</p>`);
+    } else {
+      expect(html).not.toContain(subtitle);
+    }
+  }
   expect(html).toContain(`<html lang="${lang}"`);
   expect(html).toContain(`<title>${titles[id][lang]} · WineGIS</title>`);
   expect(html.match(/rel="canonical"/g)).toHaveLength(1);
