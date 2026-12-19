@@ -26,6 +26,12 @@ try {
       const labels = await page.evaluate(() => {
         const visible = [...document.querySelectorAll(".pin:not([hidden]) span")].filter(e => getComputedStyle(e).visibility === "visible");
         const boxes = visible.map(e => e.getBoundingClientRect());
+        const controls = document.querySelector(".map-controls").getBoundingClientRect();
+        for (const el of [...visible, ...document.querySelectorAll(".pin:not([hidden]), header, aside, .maplibregl-ctrl-attrib")]) {
+          const b = el.getBoundingClientRect();
+          if (b.left < controls.right && b.right > controls.left && b.top < controls.bottom && b.bottom > controls.top)
+            throw Error("Controls overlap " + el.className);
+        }
         for (const [i, a] of boxes.entries()) {
           for (const b of boxes.slice(i+1)) {
             if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) throw Error("Label collision");
@@ -41,9 +47,9 @@ try {
       await page.evaluate(async () => {
         await document.fonts.ready;
         await Promise.all([...document.images].map(img => img.decode()));
-        for (const el of document.querySelectorAll("nav button, .content, .wine, .pin:not([hidden]), .dimension")) {
+        for (const el of document.querySelectorAll("nav button, .content, .wine, .pin:not([hidden]), .map-controls button")) {
           if (el.scrollWidth > el.clientWidth && !el.matches(".pin")) throw Error("Overflow: " + el.className);
-          if (el.clientHeight < 44 || el.clientWidth < 44) throw Error("Small touch target: " + el.className);
+          if (el.offsetHeight < 44 || el.offsetWidth < 44) throw Error("Small touch target: " + el.className);
         }
       });
       await page.screenshot({path: `shots/${width}-${name.replaceAll(" ", "-")}.png`});
@@ -89,10 +95,36 @@ try {
         assert.ok(await page.locator(".content").isHidden());
         await page.locator(".handle").tap();
       }
+      const control = name => page.locator(".map-controls").getByRole("button", {name, exact: true});
+      const zoom = () => page.evaluate(() => window.__map.getZoom());
+      const startZoom = await zoom();
+      await control("Zoom in").tap();
+      await idle();
+      assert.ok(await zoom() > startZoom);
+      await control("Zoom out").tap();
+      await idle();
+      assert.ok(Math.abs(await zoom() - startZoom) < 0.01);
+      const camera = () => page.evaluate(() => {
+        const m = window.__map;
+        return [!!m.getTerrain(), m.getPitch(), m.getBearing()];
+      });
       for (const mode of ["2D", "3D"]) {
-        await page.getByRole("button", {name: mode, exact: true}).tap();
+        await control(mode).tap();
         await idle();
-        assert.equal(await page.evaluate(() => !!window.__map.getTerrain() && window.__map.getPitch() > 20), mode === "3D");
+        const home = [mode === "3D", mode === "3D" ? 50 : 0, 0];
+        assert.deepEqual(await camera(), home);
+        await page.evaluate(() => window.__map.jumpTo({pitch: 80, bearing: 45}));
+        await idle();
+        assert.deepEqual(await camera(), [mode === "3D", mode === "3D" ? 75 : 0, 45]);
+        const compass = control("Reset north and tilt");
+        const angle = await compass.locator("svg").evaluate(el => {
+          const matrix = new DOMMatrix(getComputedStyle(el).transform);
+          return Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
+        });
+        assert.ok(Math.abs(angle + 45) < 0.01);
+        await compass.tap();
+        await idle();
+        assert.deepEqual(await camera(), home);
       }
       await page.evaluate(() => {
         const map = window.__map;
