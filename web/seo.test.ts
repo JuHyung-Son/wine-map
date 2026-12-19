@@ -109,7 +109,13 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
   const text=html.replace(/<head>[\s\S]*<\/head>/,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
   expect(text.length).toBeGreaterThan(minLength[id]);
   if(lang!=='ko') expect(text.replaceAll('한국어','')).not.toMatch(/[가-힣]/);
-  if(id==='about') expect(html).toContain('id="sources"');
+  if(id==='about'){
+    const sources=html.split('id="sources"')[1]?.split('</table>')[0];
+    expect(sources).toContain('Geographical Indications of Australia, © Wine Australia');
+    expect(sources).toContain('Geological Survey of South Australia · SARIG SA Geology 1:100,000');
+    expect(sources).toContain({ko:'지리적 표시(GI)',en:'geographical indication (GI)',ja:'地理的表示（GI）'}[lang]);
+    expect(sources).toContain({ko:'애들레이드 힐스와 맥라렌 베일',en:'Adelaide Hills and McLaren Vale',ja:'アデレード・ヒルズとマクラーレン・ヴェイル'}[lang]);
+  }
   for(const g of LISTED_REGION_GUIDES) expect(html).toContain(`href="${guidePath(lang,g.slug)}"`);
   // Rendering in another language must not leak into later renders.
   expect(getLocale()).toBe('ko');
