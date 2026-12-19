@@ -11,7 +11,7 @@ import entityJa from '../locales/entityGuides.ja.json';
 /** Use kind 'guide' for a guide slug. Inline links match names in paragraph order. */
 export type GuideLink = {name:string; kind:string; id:string; inline?:boolean};
 export type GuideFaq = {q:string; a:string};
-export type GuideCopy = {title:string; /** Heading on the page when it should differ from the <title> text. */ h1?:string; description:string; intro:string; sections:{title:string; text:string; links?:GuideLink[]}[]; limitations:string; faq?:GuideFaq[]};
+export type GuideCopy = {title:string; /** Heading on the page when it should differ from the <title> text. */ h1?:string; description:string; intro:string; searchTip?:string; sections:{title:string; text:string; links?:GuideLink[]}[]; limitations:string; faq?:GuideFaq[]};
 export const guideCatalogs = {
  ko:{...ko,regions:{...ko.regions,...entityKo} as Record<string,GuideCopy>},
  en:{...en,regions:{...en.regions,...entityEn} as Record<string,GuideCopy>},
@@ -35,6 +35,7 @@ export function RegionGuide({lang,guide}:{lang:GuideLanguage;guide:Guide}) {
     <main id="content" className="page-body">
       <h1>{copy.h1 ?? copy.title}</h1>
       <p className="lead">{copy.intro}</p>
+      {copy.searchTip && <p>{copy.searchTip}</p>}
       <a className="region-map-link" href={mapHref}>{c.open}<span aria-hidden="true"> →</span></a>
       {copy.sections.map(({title,text,links})=>{
         const paragraph: ReactNode[] = [];

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { text, translate, useLocale } from "../locale";
+import aboutEn from "../locales/about.en.json";
 import { BRAND, SOURCES } from "../brand";
 import { GRADES, gradeColor, gradeLabel } from "../grades";
 import { ItalyGuide } from "../components/ItalyGuide";
@@ -7,12 +8,14 @@ import { guidePath } from "./regionGuides";
 
 /** Guide and About bodies, shared by the app pages and the static /{lang}/guide and /{lang}/about HTML. */
 export function About() {
-  useLocale();
+  const english = useLocale() === "en";
   return (
     <>
       <h1>{translate("땅을 보면 와인이 보입니다")}</h1>
-      <p className="lead">
-        {text(BRAND.name)}{translate("는 공개 지리 데이터로 와인 산지의 밭 경계, 지형, 토양, 등급을 한국어로 보여주는 학습용 지도입니다. 라벨에 적힌 밭이 어디에 있고, 어느 쪽을 향한 비탈이며, 어떤 땅 위에 있는지 지도에서 바로 확인할 수 있습니다. ")}</p>
+      {english && <p className="lead">{aboutEn.subtitle}</p>}
+      <p className={english ? undefined : "lead"}>
+        {!english && text(BRAND.name)}{translate("는 공개 지리 데이터로 와인 산지의 밭 경계, 지형, 토양, 등급을 한국어로 보여주는 학습용 지도입니다. 라벨에 적힌 밭이 어디에 있고, 어느 쪽을 향한 비탈이며, 어떤 땅 위에 있는지 지도에서 바로 확인할 수 있습니다.")}
+      </p>
       <div className="feature-cards">
         <Card title={translate("밭 단위 등급")}>{translate("부르고뉴 클리마 870개(그랑 크뤼 64, 프르미에 크뤼 695, 빌라주 48, 레지오날 63)를 등급별 색으로 구분합니다. INAO 경계를 쓰며, 샤블리 프르미에 크뤼 27개는 지적도로 재구성한 추정 경계입니다.")}</Card>
         <Card title={translate("지형과 토양")}>{translate("고도 3D, 경사·향 분석, 동서 단면도, 지표 지질로 밭의 조건을 비교합니다.")}</Card>
