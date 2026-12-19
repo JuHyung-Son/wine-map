@@ -30,7 +30,7 @@ function LibraryFixture({ recent, initiallyCollapsed }: { recent: boolean; initi
 
 describe("drawer navigation", () => {
   it("groups all regions once in country order", () => {
-    expect(countries.map(c => c.regions.length)).toEqual([14, 4, 4, 3, 6]);
+    expect(countries.map(c => c.regions.length)).toEqual([14, 4, 4, 3, 8]);
     expect(new Set(countries.flatMap(c => c.regions))).toEqual(new Set(REGION_LIST));
   });
 
@@ -79,7 +79,7 @@ describe("drawer navigation", () => {
   it("renders every guide inside the closed disclosure only in compact mode", () => {
     const compact = renderToStaticMarkup(<Footer compact />);
     const guides = compact.match(/<details class="drawer-guides">([\s\S]*?)<\/details>/)?.[1];
-    expect(guides?.match(/<a /g)).toHaveLength(31);
+    expect(guides?.match(/<a /g)).toHaveLength(33);
     const page = renderToStaticMarkup(<Footer />);
     expect(page).not.toContain("<details");
     for (const guide of LISTED_REGION_GUIDES) {
@@ -135,6 +135,8 @@ describe("current region search", () => {
   it.each([
     ["mclaren-vale", "McLaren Vale"],
     ["margaret-river", "Margaret River"],
+    ["yarra-valley", "Yarra Valley"],
+    ["tasmania", "Tasmania"],
   ] as const)("opens %s itself when there are no registered subregions", (id, name) => {
     const onFeature = vi.fn();
     const [branch] = tree(id, { onFeature });

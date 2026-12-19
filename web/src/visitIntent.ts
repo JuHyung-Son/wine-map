@@ -16,6 +16,8 @@ const COUNTRY = {
   "hunter": "australia",
   "mclaren-vale": "australia",
   "margaret-river": "australia",
+  "yarra-valley": "australia",
+  "tasmania": "australia",
   "great-southern": "australia",
   etna: "italy",
   ribera: "spain",

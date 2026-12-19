@@ -2244,6 +2244,46 @@
       ],
       "limitations": "The simplified outline follows Wine Australia’s registered region. There are no registered GI subregions here. The terrain does not show vineyard ownership, soil types or measured wind conditions."
     },
+    "yarra-valley": {
+      "title": "Yarra Valley wine map: from the river to the ridges",
+      "description": "Follow the Yarra River through Victoria’s Yarra Valley GI. Use the 3D map to compare the valley floor with higher slopes around the vineyards.",
+      "intro": "How high up the hillside did the grapes for your Chardonnay grow? Wine Yarra Valley puts the region’s vineyards between 50 and 430 metres above sea level. Start by looking for the river that gives the wine its name.",
+      "sections": [
+        {
+          "title": "Find the river near Yarra Glen",
+          "text": "Look northeast of Melbourne for Yarra Glen. Zoom in on the bends of the Yarra River as it crosses the valley floor. Follow the water downstream towards Melbourne and watch where it leaves the wine region. The name on the label covers only part of the river’s course."
+        },
+        {
+          "title": "Look across the valley",
+          "text": "Switch to 3D and turn the view across the river. Move east towards Healesville and compare the width of the open ground with the hills beyond the town. From this angle you can see how quickly a short trip away from the river can take you uphill."
+        },
+        {
+          "title": "Compare two Chardonnays",
+          "text": "Look for two Yarra Valley Chardonnays whose producers give vineyard elevations. Place each at the lower or higher end of the local range. If the notes also give a slope direction, rotate the map to see which way that slope faces relative to the river."
+        }
+      ],
+      "limitations": "Wine Australia registers Yarra Valley as one region in the Port Phillip zone with no GI subregions. The simplified outline does not mark individual vineyards or the limits of planting."
+    },
+    "tasmania": {
+      "title": "Tasmania wine map: two valleys under one name",
+      "description": "Explore Tasmania’s statewide GI in 3D. Follow the Tamar River in the north and compare its valley with the Coal River Valley near Hobart.",
+      "intro": "Two bottles of Pinot Noir can both say Tasmania even if the grapes grew at opposite ends of the island. Check the back labels for Tamar Valley or Coal River Valley. Those names narrow the search considerably.",
+      "sections": [
+        {
+          "title": "Follow the Tamar inland",
+          "text": "Find the opening in the north coast where the Tamar meets Bass Strait. Follow the broad waterway inland to Launceston. Switch to 3D and look from one bank to the other. Notice where the hills come close to the water and where the valley opens out."
+        },
+        {
+          "title": "Cross the island to Richmond",
+          "text": "Zoom out until you can see Hobart on the southeast coast. Look northeast of the city for Richmond on the Coal River. Zoom back in to the same scale you used on the Tamar. How wide is the valley floor here, and how far would you travel to reach open water?"
+        },
+        {
+          "title": "Read the smaller print",
+          "text": "Wine Australia describes seven growing areas, mostly in the north, east and south of Tasmania. Producers in both valleys make Pinot Noir. If a bottle gives only the state name, look for the vineyard in the producer’s notes before placing the wine in either valley."
+        }
+      ],
+      "limitations": "Tasmania is a single GI with no registered GI subregions. The valleys are local growing areas. The map shows the simplified state GI, not boundaries for those areas or individual vineyards."
+    },
     "hunter": {
       "title": "Hunter wine map: Pokolbin, Broke Fordwich and Upper Hunter Valley",
       "description": "Follow the Hunter geographical indication across New South Wales and find its three registered subregions on a terrain map.",

@@ -13,6 +13,7 @@ const guides=[...entryGuides.map(([slug,region])=>[slug,region]),
  ['provence','provence'],['savoie','savoie'],['corsica','corse'],['barbaresco','barbaresco'],['chianti-classico','chianti-classico'],
  ['barossa','barossa'],['adelaide-hills','adelaide-hills'],['hunter','hunter'],
  ['mclaren-vale','mclaren-vale'],['margaret-river','margaret-river'],
+ ['yarra-valley','yarra-valley'],['tasmania','tasmania'],
  ['great-southern','great-southern'],['etna','etna'],['priorat','priorat'],['ribera-del-duero','ribera'],['rioja','rioja'],
  ['languedoc','languedoc'],['southwest-france','sud-ouest']];
 const wineMapQueries={
