@@ -1,4 +1,6 @@
 import { applyLegendFilters, resetLegendPaint, type LegendFilterState } from "./legendFilters";
+import type { SunlightState } from "./sunlight";
+import { applySunlight, clearSunlight } from "./sunlightLayer";
 import {bindParcelScale} from "./parcelScale";
 import { shouldEnableTerrain } from "./terrainMode";
 import {bindProducerScale,producerLayers} from "./producerScale";
@@ -13,7 +15,7 @@ import type { Camera } from "../library";
 import type { ParcelViewport } from "../champagne";
 import type { ChampagneMapData } from "./champagneLayers";
 import { getLocale, translate, useLocale } from "../locale";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GEOLOGY_LAYERS, REGIONS, type RegionConfig } from "../regions";
 import * as maplibregl from "maplibre-gl";
 import type { Map as MLMap, StyleSpecification } from "maplibre-gl";
@@ -78,6 +80,7 @@ interface Props {
   legendFilters: LegendFilterState;
   onLegend?: (legend:VisibleLegend) => void;
   basemap: Basemap;
+  sunlight: SunlightState;
   config: RegionConfig;
   terrain: boolean;
   terrainAvailable: boolean;
@@ -638,6 +641,30 @@ export function MapView(props: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const sunFrame = useRef(0);
+  const scheduleSunlight = useCallback(() => {
+    cancelAnimationFrame(sunFrame.current);
+    sunFrame.current = requestAnimationFrame(() => {
+      const map = mapRef.current;
+      if (!map || !map.getLayer("aoc-fill")) return;
+      const { sunlight, terrain, flatTilt, basemap } = state.current;
+      if (terrain && !flatTilt && sunlight.on) applySunlight(map, sunlight, basemap);
+      else clearSunlight(map, basemap);
+    });
+  }, []);
+  useEffect(scheduleSunlight, [scheduleSunlight, props.sunlight, terrain, props.flatTilt, basemap]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.on("style.load", scheduleSunlight);
+    map.on("moveend", scheduleSunlight);
+    return () => {
+      map.off("style.load", scheduleSunlight);
+      map.off("moveend", scheduleSunlight);
+      cancelAnimationFrame(sunFrame.current);
+    };
+  }, [scheduleSunlight]);
+
   // Switch basemap, keeping overlays, selection and terrain.
   const appliedReload = useRef(props.sceneReload);
   // Navigation within a shared DEM does not require a style diff.
@@ -660,7 +687,10 @@ export function MapView(props: Props) {
       if (map.getTerrain() && before?.type === "raster-dem" && after?.type === "raster-dem" && before.tiles?.[0] !== after.tiles?.[0]) {
         map.setTerrain(null);
       }
+      clearSunlight(map, map.getLayer("hillshade") ? "plan" : "satellite");
       map.setStyle(next);
+      // Successful style diffs do not fire style.load.
+      scheduleSunlight();
       appliedBase.current = key;
       appliedReload.current = props.sceneReload;
       state.current.onStyleBusy?.(false);

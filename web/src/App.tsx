@@ -1,4 +1,6 @@
 import {DEFAULT_LEGEND_FILTERS, legendControls, type LegendFilterState} from "./map/legendFilters";
+import { SunlightControl } from "./components/SunlightControl";
+import { defaultSunlight, readSunlightParam, writeSunlightParam, type SunlightState } from "./map/sunlight";
 import { BUNDLED_FOCUS_UNITS, loadedFocusUnits, readDeepLink, resolveFocus } from "./deeplink";
 import { MapLegend } from "./components/MapLegend";
 import {HighlightContext,HighlightList} from "./components/Highlights";
@@ -167,7 +169,11 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     try { return localStorage.getItem("winegis.basemap") === "plan" ? "plan" : "satellite"; } catch { return "satellite"; }
   });
   const [analysis, setAnalysis] = useState<Analysis>(initialScene?.analysis ?? "none");
-  const [terrainRequested, setTerrain] = useState(initialScene?.terrain ?? shared?.terrain ?? false);
+  const [initialSun] = useState(() => {
+    const params = new URLSearchParams(location.search);
+    return params.get("terrain") === "1" ? readSunlightParam(params.get("sun")) ?? initialScene?.sunlight : initialScene?.sunlight;
+  });
+  const [terrainRequested, setTerrain] = useState(initialScene?.terrain ?? shared?.terrain ?? !!initialSun);
   const [focus, setFocus] = useState<FocusRequest | null>(null);
   const [drawer, setDrawer] = useState<"menu" | "regions" | null>(null);
   const [stats, setStats] = useState(false);
@@ -197,6 +203,48 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   },[region,avas,priorat]);
   const terrainMode = regionTerrain(terrainRequested, cfg, avas === undefined);
   const terrain = terrainMode === true;
+  const [sunCenter, setSunCenter] = useState({ lat: cfg.box[1], lng: cfg.box[0] });
+  const [sunChoice, setSunChoice] = useState<SunlightState | null>(() =>
+    initialSun ? { ...initialSun, on: true } : null);
+  // Follow the local summer until the first choice, then keep it across 2D trips.
+  const sunDefault = useMemo(() => defaultSunlight(sunCenter.lat), [sunCenter.lat]);
+  const sunlight = sunChoice ?? sunDefault;
+  const setSunlight = useCallback((next: React.SetStateAction<SunlightState>) => {
+    setSunChoice(prev => typeof next === "function" ? next(prev ?? sunDefault) : next);
+  }, [sunDefault]);
+  useEffect(() => {
+    if (!annotationMap || !terrain) return;
+    const update = () => setSunCenter(annotationMap.getCenter());
+    update();
+    annotationMap.on("moveend", update);
+    return () => { annotationMap.off("moveend", update); };
+  }, [annotationMap, terrain]);
+  const lastSunWrite = useRef(0);
+  useEffect(() => {
+    if (terrainMode === undefined || filming) return; // Wait for AVA coverage or film restoration.
+    const enabled = terrainMode && cfg.terrain.dem && sunlight.on;
+    if (!enabled && sunlight.on) setSunChoice({ ...sunlight, on: false });
+    // Coalesce playback ticks so history writes stay below browser rate limits.
+    const sync = () => {
+      const url = new URL(location.href);
+      if (enabled) {
+        url.searchParams.set("terrain", "1");
+        url.searchParams.set("sun", writeSunlightParam(sunlight));
+      } else {
+        if (!url.searchParams.has("sun")) return;
+        url.searchParams.delete("sun");
+        if (!terrainMode) url.searchParams.delete("terrain");
+      }
+      if (url.href !== location.href) {
+        window.history.replaceState(window.history.state, "", url);
+        lastSunWrite.current = Date.now();
+      }
+    };
+    const delay = lastSunWrite.current + 400 - Date.now();
+    if (!enabled || delay <= 0) return sync();
+    const timer = window.setTimeout(sync, delay);
+    return () => window.clearTimeout(timer);
+  }, [sunlight, terrainMode, cfg.terrain.dem, filming]);
   useEffect(() => {
     if (terrainRequested && terrainMode === false) setTerrain(false);
   }, [terrainRequested, terrainMode]);
@@ -1018,8 +1066,8 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
 
   const appellationGroups = appellations[cfg.appellationKind].filter(g => g.entries.length);
   // Reset only on navigation, not when a scene supplies filters for its own region.
-  const [viewOptions, setViewOptions] = useState<{region: RegionId; legend?: LegendFilterState; sunlight?: Scene['sunlight']}>({
-    region, legend:initialScene?.legend, sunlight:initialScene?.sunlight,
+  const [viewOptions, setViewOptions] = useState<{region: RegionId; legend?: LegendFilterState}>({
+    region, legend:initialScene?.legend,
   });
   if (viewOptions.region !== region) setViewOptions({region});
   const legendFilters = viewOptions.legend ?? DEFAULT_LEGEND_FILTERS;
@@ -1040,7 +1088,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},
       region, basemap, analysis, layers:{...layers}, terrain, lang:locale, item, annotations:pins,
       legend: hidden.length || boundary !== 'fill' || !parents ? legendFilters : undefined,
-      sunlight: terrain ? viewOptions.sunlight : undefined,
+      sunlight: terrain && sunlight.on ? { date: sunlight.date, minutes: sunlight.minutes } : undefined,
     };
   };
   const settleStyle = async (signal:AbortSignal) => {
@@ -1064,7 +1112,8 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       if(signal.aborted)return;
     }
     setRegion(scene.region);
-    setViewOptions({region:scene.region, legend:scene.legend, sunlight:scene.sunlight});
+    setViewOptions({region:scene.region, legend:scene.legend});
+    setSunChoice(scene.sunlight && scene.terrain ? { ...scene.sunlight, on: true } : null);
     await settleStyle(signal);
   };
   const openSavedScene=async(scene:Scene)=>{
@@ -1091,6 +1140,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     filmRestore.current=async()=>{
       setSceneVersion(v=>v+1);
       setViewOptions(viewOptions);
+      setSunChoice(sunChoice);
       setRegion(region);setBasemap(basemap);setAnalysis(analysis);setLayers(layers);setTerrain(terrain);setLocale(locale,false);
       setSelectedId(selectedId);setFeat(feat);setExtraName(extraName);setPickHL(pickHL);setCollapsed(collapsed);setStory(story);
       setFocus(null);setDrawing(drawing);setPins(pins);setViewingSnapshot(viewingSnapshot);
@@ -1173,6 +1223,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         basemap={basemap}
         config={cfg}
         terrain={terrain}
+        sunlight={sunlight}
         terrainAvailable={cfg.terrain.view3d}
         flatTilt={!cfg.terrain.dem}
         canopy={cfg.canopy}
@@ -1494,6 +1545,10 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       </div>
 
       {narrow && !filming && <MapLegend {...legendProps} rows={legendRows} narrow />}
+      {terrain && cfg.terrain.dem && !filming && !webglFallback && (
+        <SunlightControl state={sunlight} onChange={setSunlight} narrow={narrow}
+          lat={sunCenter.lat} lng={sunCenter.lng} />
+      )}
 
       {text(profileShown && (
         <ProfilePanel
