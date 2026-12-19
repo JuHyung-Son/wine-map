@@ -59,6 +59,7 @@ func TestGateTimeout(t *testing.T) {
 		w := httptest.NewRecorder()
 		start := time.Now()
 		g.ServeHTTP(w, httptest.NewRequest("GET", "/", nil))
+		checkFrameHeaders(t, w.Result().Header, "frame-ancestors 'self'", "SAMEORIGIN")
 		if time.Since(start) != g.timeout || w.Code != 503 || w.Header().Get("Retry-After") != "2" || w.Header().Get("Cache-Control") != "no-store" {
 			t.Fatalf("after %v: status %d, headers %v", time.Since(start), w.Code, w.Header())
 		}
