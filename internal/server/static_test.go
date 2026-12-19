@@ -193,3 +193,23 @@ func TestStaticGeoJSONCache(t *testing.T) {
 		}
 	}
 }
+
+func TestSinglefilePreview(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.Mkdir(filepath.Join(dir, "demo"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	const preview = "<title>Singlefile Wines</title>"
+	if err := os.WriteFile(filepath.Join(dir, "demo", "singlefile.html"), []byte(preview), 0644); err != nil {
+		t.Fatal(err)
+	}
+	h := http.HandlerFunc((&Server{webDir: dir}).handleStatic)
+	for _, path := range []string{"/demo/singlefile", "/demo/singlefile/?debug", "/demo/singlefile.html"} {
+		for _, gzip := range []bool{false, true} {
+			rec := get(t, h, path, gzip)
+			if rec.Code != 200 || rec.Header().Get("X-Robots-Tag") != "noindex, nofollow" || string(body(t, rec)) != preview {
+				t.Fatalf("%s gzip=%v: %d %v", path, gzip, rec.Code, rec.Header())
+			}
+		}
+	}
+}

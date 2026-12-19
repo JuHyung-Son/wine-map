@@ -5,11 +5,23 @@ import { seoPages } from "./seo";
 const api = "http://127.0.0.1:8090";
 
 export default defineConfig({
-  plugins: [react(), seoPages()],
+  plugins: [react(), seoPages(), {
+    name: "singlefile-preview",
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const request = req as { url?: string };
+        request.url = request.url?.replace(/^\/demo\/singlefile\/?(?=\?|$)/, "/demo/singlefile.html");
+        next();
+      });
+    },
+  }],
   server: {
     host: "127.0.0.1",
     port: 5173,
     proxy: { "/api": api, "/tiles": api, "/ign": api },
   },
-  build: { chunkSizeWarningLimit: 1500 },
+  build: {
+    chunkSizeWarningLimit: 1500,
+    rolldownOptions: { input: ["index.html", "demo/singlefile.html"] },
+  },
 });
