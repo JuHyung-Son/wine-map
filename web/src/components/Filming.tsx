@@ -11,19 +11,25 @@ import { captureMap, mapCredits, moveCrop, resizeCrop, type Crop } from '../mapE
 import type { SavedScene, Scene } from '../scenes';
 import type { ScenesState } from './Scenes';
 
-export function waitForFilmMap(map: MLMap, signal: AbortSignal): Promise<void> {
+function sameMapSettings({camera: _a,...a}:Scene,{camera: _b,...b}:Scene) {
+  return JSON.stringify(a)===JSON.stringify(b);
+}
+
+export function waitForFilmMap(map: MLMap, signal: AbortSignal, passThrough=false): Promise<void> {
   return new Promise((resolve,reject)=>{
     let stable=0;
-    const clean=()=>{clearInterval(timer);clearTimeout(timeout);map.off('error',fail);signal.removeEventListener('abort',fail);};
+    const clean=()=>{clearInterval(timer);clearTimeout(timeout);map.off('error',fail);map.off('moveend',finish);signal.removeEventListener('abort',fail);};
+    const finish=()=>{clean();resolve();};
     const fail=()=>{clean();reject(new Error('map'));};
-    const timer=setInterval(()=>{
+    const timer=passThrough ? undefined : setInterval(()=>{
       if(map.loaded() && map.areTilesLoaded() && !map.isMoving()) {
-        if(++stable>=3){clean();resolve();}
+        if(++stable>=3)finish();
       } else stable=0;
     },100);
     const timeout=setTimeout(fail,30000);
     map.on('error',fail);signal.addEventListener('abort',fail);
     if(signal.aborted) fail();
+    else if(passThrough) {if(map.isMoving())map.once('moveend',finish);else finish();}
   });
 }
 function SecondsInput({label,value,min,max,disabled=false,onChange}:{label:string;value:number;min:number;max:number;disabled?:boolean;onChange:(value:number)=>void}) {
@@ -132,31 +138,40 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
     };
     r.frame=requestAnimationFrame(tick);
   };
-  const move=async(seconds:number,signal:AbortSignal,playAfter=true)=>{
+  const move=async(seconds:number,signal:AbortSignal,fromChain=false)=>{
     const r=run.current,s=live.current.shots[r.index];
     setStatus('playing');r.phase='move';r.remaining=seconds;r.last=performance.now();
     const config=live.current.settings.shots[s.id]??DEFAULT_SHOT;
+    const next=live.current.shots[r.index+1];
+    const toChain=seconds>0 && !config.unlimited && config.duration===0 && !!next &&
+      (live.current.settings.shots[next.id]??DEFAULT_SHOT).move>0;
+    const easing=filmEasing(seconds,config,fromChain,toChain);
+    // A pass-through waypoint must not wait for stationary tiles or pause the recorder.
     const arrived=()=>recorder.current?.pauseAfterFrame();
     if(seconds>0){
       recorder.current?.resume();
-      map.once('moveend',arrived);
+      if(!toChain)map.once('moveend',arrived);
     }
-    map.easeTo({...s.scene.camera,duration:seconds*1000,easing:filmEasing(seconds,config),essential:true});
+    map.easeTo({...s.scene.camera,duration:seconds*1000,easing,essential:true});
     const clock=(now:number)=>{
-      const dt=Math.min(r.remaining,(now-r.last)/1000);r.remaining=Math.max(0,r.remaining-dt);r.last=now;if(playAfter)setElapsed(v=>v+dt);
+      const dt=Math.min(r.remaining,(now-r.last)/1000);r.remaining=Math.max(0,r.remaining-dt);r.last=now;setElapsed(v=>v+dt);
       if(!signal.aborted)r.frame=requestAnimationFrame(clock);
     };
     r.frame=requestAnimationFrame(clock);
-    try{await waitForFilmMap(map,signal);}finally{map.off('moveend',arrived);}
+    try{await waitForFilmMap(map,signal,toChain);}finally{map.off('moveend',arrived);}
     cancelAnimationFrame(r.frame);
     if(signal.aborted)return;
+    if(toChain){void go(r.index+1,true,'chain');return;}
     recorder.current?.resume();
     refreshCredits();
     r.remaining=config.duration;
-    if(playAfter)hold();else {setStatus('ready');void thumbnail(s.id,signal);}
+    hold();
   };
-  const go=async(index:number,play=false,transition=false,reload=false)=>{
-    recorder.current?.pause();cancel();
+  const go=async(index:number,play=false,transition:boolean|'chain'=false,reload=false)=>{
+    const fromChain=transition==='chain';
+    const sameView=fromChain && sameMapSettings(live.current.shots[index-1].scene,live.current.shots[index].scene);
+    if(!sameView)recorder.current?.pause();
+    cancel();
     const r=run.current, signal=r.abort.signal, list=live.current.shots;
     if(!list[index])return false;
     const s=list[index];
@@ -165,11 +180,11 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
     setDirty(false);
     r.needsLoad=true;r.index=index;setActive(index);setStatus('loading');setMessage('');
     try{
-      await live.current.apply(s.scene,signal,reload);
+      if(!sameView)await live.current.apply(s.scene,signal,reload);
       if(signal.aborted)return false;
       r.needsLoad=false;
       const config=live.current.settings.shots[s.id]??DEFAULT_SHOT;
-      if(transition && play) {await move(config.move,signal,play);return !signal.aborted;}
+      if(transition && play) {await move(config.move,signal,fromChain);return !signal.aborted;}
       map.jumpTo(s.scene.camera);
       await waitForFilmMap(map,signal);
       if(signal.aborted)return false;
@@ -329,7 +344,7 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
       </>}
       <div className="film-timing">
       {active>0 && <label>{translate('장면 전환 시간')}<div><SecondsInput key={current.id+'-move'} label={translate('장면 전환 시간')} min={0} max={60} value={shot.move} onChange={move=>change({move})}/><span>{translate('초')}</span></div></label>}
-      <label>{translate('장면 유지 시간')}<div><SecondsInput key={current.id+'-duration'} label={translate('장면 유지 시간')} min={0.1} max={600} disabled={shot.unlimited} value={shot.duration} onChange={duration=>change({duration})}/><span>{translate('초')}</span></div></label>
+      <label>{translate('장면 유지 시간')}<div><SecondsInput key={current.id+'-duration'} label={translate('장면 유지 시간')} min={0} max={600} disabled={shot.unlimited} value={shot.duration} onChange={duration=>change({duration})}/><span>{translate('초')}</span></div></label>
       </div><label className="film-check"><input type="checkbox" checked={shot.unlimited} onChange={e=>change({unlimited:e.target.checked})}/>{translate('무제한 · 다음 장면을 누를 때까지')}</label>
       <p>{translate('전환은 이전 장면에서 이동하는 시간, 유지는 도착 후 머무르는 시간입니다.')}</p>
       </section>}

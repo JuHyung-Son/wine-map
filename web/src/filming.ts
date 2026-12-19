@@ -10,7 +10,7 @@ export function readFilm(value: unknown): FilmSettings {
   const shots: Record<string,ShotSettings> = {};
   if(s?.shots && typeof s.shots === 'object') for(const [id,v] of Object.entries(s.shots)) {
     if(!v || typeof v !== 'object') continue;
-    shots[id]={move:number(v.move,3,0,60),duration:number(v.duration,5,0.1,600),unlimited:v.unlimited===true,rotate:v.rotate===true,speed:number(v.speed,6,1,30),direction:v.direction===-1?-1:1};
+    shots[id]={move:number(v.move,3,0,60),duration:number(v.duration,5,0,600),unlimited:v.unlimited===true,rotate:v.rotate===true,speed:number(v.speed,6,1,30),direction:v.direction===-1?-1:1};
   }
   return {ratio:['free','screen','16:9','9:16','1:1'].includes(s?.ratio ?? '') ? s!.ratio! : '16:9',shots};
 }
@@ -23,16 +23,18 @@ export function filmCrop(width: number,height: number,ratio: FilmRatio) {
   return {...c,x:c.x+inset,y:c.y+inset};
 }
 
-export function filmEasing(seconds: number, shot: ShotSettings): (t: number) => number {
-  if (seconds <= 0 || shot.rotate || (!shot.unlimited && shot.duration === 0)) return t => t;
+export function filmEasing(
+  seconds: number,
+  shot: ShotSettings,
+  fromChain = false,
+  toChain = !shot.unlimited && shot.duration === 0,
+): (t: number) => number {
+  if (seconds <= 0 || shot.rotate || (fromChain && toChain)) return t => t;
 
-  const ramp = Math.min(0.1, 0.2 / seconds);
-  const speed = 1 / (1 - ramp);
-  return t => {
-    if (t < ramp) return speed * t * t / (2 * ramp);
-    if (t > 1 - ramp) return 1 - speed * (1 - t) * (1 - t) / (2 * ramp);
-    return speed * (t - ramp / 2);
-  };
+  // Cubic Hermite curves: zero slope at rest, unit slope through a shared waypoint.
+  if (fromChain) return t => t * (1 + t * (1 - t));
+  if (toChain) return t => t * t * (2 - t);
+  return t => t * t * (3 - 2 * t);
 }
 
 export function turnBearing(bearing: number,seconds: number,shot: ShotSettings) {
