@@ -280,11 +280,12 @@ func (s *Server) Handler() http.Handler {
 	if s.webDir != "" {
 		mux.HandleFunc("GET /", s.handleStatic)
 	}
-	return securityHeaders(mux)
+	return securityHeaders(mux, frameAncestors)
 }
 
-func securityHeaders(h http.Handler) http.Handler {
+func securityHeaders(h http.Handler, allowed frameAllowlist) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		setFrameHeaders(w.Header(), allowed.origins(r.URL.Path))
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
 		h.ServeHTTP(w, r)
