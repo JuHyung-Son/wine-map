@@ -28,7 +28,6 @@ header small { display: block; margin-top: 6px; font-size: 9px }
 nav { display: flex; justify-content: center; flex-wrap: wrap }
 button, aside a { border: none; background: none; min-height: 44px; color: inherit; cursor: pointer; font: inherit; text-decoration: none; border-radius: 0 }
 button, .content > a { font-size: 12px; text-transform: uppercase; padding: 0 14px }
-nav button:hover, aside button:hover, aside a:hover { background: var(--sand) }
 nav [aria-pressed=true], .content > a { color: var(--ivory); background: var(--ink) }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: -2px }
 .icon { flex: none }
@@ -41,10 +40,9 @@ h2 { font-size: 24px; margin-top: 24px }
 p { margin: 0 0 16px; color: #554e49 }
 .content > a, .jumps button, article button strong, .handle, .wine-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px }
 .content > a { padding: 10px 16px }
-.content > a:hover, article [aria-pressed=true] { background: var(--brass); color: white }
+article [aria-pressed=true] { background: var(--brass); color: white }
 article { margin-top: 24px; border-top: 1px solid var(--gold); border-bottom: var(--rule) }
 article button { text-align: left; width: 100%; padding: 12px 14px; text-transform: none; background: #f2ece7 }
-article button:hover { background: var(--sand) }
 article strong { display: block; font: 20px/1.1 var(--serif) }
 article button strong { font-size: 23px }
 article small { display: block; margin-top: 5px; font-size: 11px }
@@ -67,12 +65,21 @@ main { position: relative; overflow: hidden; background: var(--brass) }
 .markers { pointer-events: none }
 .pin { position: absolute; top: 0; left: 0; width: 44px; pointer-events: auto; background: none; padding: 0; transform: translate(-100px,-100px); text-transform: none }
 .pin svg { display: block; margin: auto; pointer-events: none; filter: drop-shadow(0 2px 3px #1c130e99); transition: transform .2s }
-.pin:is(:hover,[aria-pressed=true]) { color: var(--brass) }
-.pin:is(:hover,[aria-pressed=true]) svg { transform: scale(1.12) }
+.pin[aria-pressed=true] { color: var(--brass) }
+.pin[aria-pressed=true] svg { transform: scale(1.12) }
 .pin span { position: absolute; left: 0; top: 0; white-space: nowrap; background: #2b211cf5; color: white; padding: 6px 10px; border-bottom: 1px solid var(--gold); pointer-events: auto }
-.pin:is(:hover,[aria-pressed=true]) span { background: var(--ivory); color: var(--ink) }
+.pin[aria-pressed=true] span { background: var(--ivory); color: var(--ink) }
 .dimension { position: absolute; right: 16px; top: 16px; background: var(--ivory); width: 48px }
 [role=alert] { position: absolute; top: 30%; padding: 15px; background: white }
+
+@media (hover: hover) {
+  nav button[aria-pressed=false]:hover, aside button:not([aria-pressed=true]):hover, .wine:hover { background: var(--sand) }
+  .content > a:hover { background: var(--brass); color: white }
+  .pin[aria-pressed=false]:hover { color: var(--brass) }
+  .pin[aria-pressed=false]:hover svg { transform: scale(1.12) }
+  .pin[aria-pressed=false]:hover span { background: var(--brass); color: white }
+}
+
 @media (max-width: 1150px) {
   header { flex-direction: column; padding: 12px 0 6px; gap: 8px }
   nav button { padding: 0 10px; font-size: 11px }
