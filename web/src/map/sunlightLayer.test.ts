@@ -1,0 +1,69 @@
+import type { Map as MLMap, HillshadeLayerSpecification } from "maplibre-gl";
+import { describe, expect, it, vi } from "vitest";
+import { applySunlight, clearSunlight, SUN_HILLSHADE_ID } from "./sunlightLayer";
+import { defaultSunlight } from "./sunlight";
+
+const noon = { ...defaultSunlight(47.2), on: true, minutes: 720 };
+function fixture(plan = false) {
+  const layers = new Set(plan ? ["hillshade"] : []);
+  const mock = {
+    getSource: vi.fn((): { roundZoom: boolean } | undefined => ({ roundZoom: true })),
+    getCenter: () => ({ lat: 47.2, lng: 4.95 }),
+    getLayer: (id: string) => layers.has(id),
+    addLayer: vi.fn((layer: HillshadeLayerSpecification, _before: string) => layers.add(layer.id)),
+    removeLayer: vi.fn((id: string) => layers.delete(id)),
+    setLayoutProperty: vi.fn(),
+    setPaintProperty: vi.fn(),
+    getLight: vi.fn(() => ({})),
+    setLight: vi.fn(),
+    triggerRepaint: vi.fn(),
+  };
+  return { map: mock as unknown as MLMap, mock };
+}
+
+describe("sun-direction relief", () => {
+  it.each(["plan", "satellite"] as const)("adds once and updates paint in place on %s", base => {
+    const { map, mock } = fixture(base === "plan");
+    applySunlight(map, noon, base);
+    const [layer, before] = mock.addLayer.mock.calls[0];
+    expect(before).toBeTruthy();
+    expect(layer).toMatchObject({
+      id: SUN_HILLSHADE_ID, type: "hillshade", source: "hillshade",
+      paint: {
+        "hillshade-method": "standard",
+        "hillshade-illumination-anchor": "map",
+        "hillshade-illumination-direction": 180,
+      },
+    });
+    expect(mock.setLight).toHaveBeenCalledWith({
+      anchor: "map", position: [1.5, 90, expect.closeTo(23.75, 1)], intensity: 0.5,
+    });
+    applySunlight(map, { ...noon, date: "1221", minutes: 360 }, base);
+    expect(mock.addLayer).toHaveBeenCalledTimes(1);
+    expect(mock.setPaintProperty).toHaveBeenCalledWith(SUN_HILLSHADE_ID, "hillshade-exaggeration", 0.8);
+    expect(mock.setPaintProperty).toHaveBeenCalledWith(SUN_HILLSHADE_ID, "hillshade-illumination-direction", expect.any(Number));
+    expect(mock.triggerRepaint).toHaveBeenCalledTimes(2);
+    if (base === "plan") expect(mock.setLayoutProperty).toHaveBeenCalledWith("hillshade", "visibility", "none");
+    clearSunlight(map, base);
+    clearSunlight(map, base);
+    expect(mock.removeLayer).toHaveBeenCalledExactlyOnceWith(SUN_HILLSHADE_ID);
+    expect(mock.setLight).toHaveBeenLastCalledWith({ anchor: "viewport", position: [1.15, 210, 30], intensity: 0.5 });
+    if (base === "plan") expect(mock.setLayoutProperty).toHaveBeenLastCalledWith("hillshade", "visibility", "visible");
+    else expect(mock.setLayoutProperty).not.toHaveBeenCalled();
+  });
+
+  it("leaves unloaded styles alone and restores each style's own light", () => {
+    const { map, mock } = fixture();
+    mock.getSource.mockReturnValueOnce(undefined);
+    applySunlight(map, noon, "satellite");
+    expect(mock.addLayer).not.toHaveBeenCalled();
+    expect(mock.setLight).not.toHaveBeenCalled();
+    const light = { anchor: "map", position: [1, 100, 40], intensity: 0.3 };
+    mock.getLight.mockReturnValueOnce(light);
+    applySunlight(map, noon, "satellite");
+    applySunlight(map, { ...noon, on: false }, "satellite");
+    expect(mock.setLight).toHaveBeenLastCalledWith(light);
+    applySunlight(map, noon, "satellite");
+    expect(mock.addLayer).toHaveBeenCalledTimes(2);
+  });
+});

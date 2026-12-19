@@ -1,4 +1,10 @@
 {
+  "일조": "Sunlight",
+  "태양 방향에 따른 경사면 음영": "Slope shading by sun direction",
+  "날짜": "Date",
+  "현지 태양시": "Local solar time",
+  "일시 정지": "Pause",
+  "해가 지평선 아래": "Sun below horizon",
   "소속 구역 미확인": "Communes without a confirmed district",
   "이 산지에서 검색": "Search this region",
   "검색어 지우기": "Clear search",

@@ -656,6 +656,11 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
     ]; }),
   ) as Record<string, SourceSpecification>;
   const sources = overlaySources(o);
+  // On satellite the only hillshade consumer is sunlight in 3D. Match
+  // MapLibre TerrainTileManager's one-level DEM downsampling for cache reuse.
+  if (base === "satellite" && sources.hillshade.type === "raster-dem") {
+    sources.hillshade.tileSize = (sources.hillshade.tileSize ?? 512) * 2;
+  }
   // Shared French layers stay inert outside their bounds; do not show their
   // credits on a US map (nor TTB credits on a French map).
   const us = o.config?.basemapProvider === "usgs";
