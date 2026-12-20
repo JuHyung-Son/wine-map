@@ -319177,7 +319177,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "35 Route du Vin 68590 Saint-Hippolyte",
+    "lonlat": [
+      7.370359,
+      48.231914
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,biecher-schaal,12670,4470003.asp · RVF public address (35, route des vins 68590 SAINT-HIPPOLYTE), checked 2026-12-20. BAN housenumber 68296_0460_00035 (Licence Ouverte), 35 Route du Vin 68590 Saint-Hippolyte. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4470003-riesling-grand-cru-kastelberg-7e4277bc6",
@@ -319772,7 +319778,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "14 Grand'Rue 68770 Ammerschwihr",
+    "lonlat": [
+      7.280798,
+      48.125534
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-antoine-fonne,12670,4254085.asp · RVF public address (14, Grand'Rue, 68770 AMMERSCHWIHR), checked 2026-12-20. BAN housenumber 68005_0780_00014 (Licence Ouverte), 14 Grand'Rue 68770 Ammerschwihr. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4254085-pinot-blanc-af4d3cf2c",
@@ -320110,7 +320122,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "17 Rue Principale 67140 Bernardvillé",
+    "lonlat": [
+      7.400847,
+      48.369105
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-claude-moritz,10014,4290696.asp · RVF public address (17, rue Principale 67140 BERNARDVILLE), checked 2026-12-20. BAN housenumber 67032_0015_00017 (Licence Ouverte), 17 Rue Principale 67140 Bernardvillé. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4290696-riesling-grand-cru-kastelberg-7e4277bc6",
@@ -320134,7 +320152,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "7 Rue des Vosges 68150 Hunawihr",
+    "lonlat": [
+      7.305314,
+      48.179522
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-daniel-zeigler,10439,408180.asp · RVF public address (7, rue des Vosges, 68150 HUNAWIHR), checked 2026-12-20. BAN housenumber 68147_0240_00007 (Licence Ouverte), 7 Rue des Vosges 68150 Hunawihr. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408180-riesling-muhlforst-vieilles-vignes-d3a8356e2",
@@ -320188,7 +320212,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "90 Rue Victor Hugo 54200 Bruley",
+    "lonlat": [
+      5.850868,
+      48.707802
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-de-la-linotte,12639,406299.asp · RVF public address (90, rue Victor Hugo, 54200 BRULEY), checked 2026-12-20. BAN housenumber 54102_0150_00090 (Licence Ouverte), 90 Rue Victor Hugo 54200 Bruley. Not a verified entrance.",
     "wines": []
   },
   {
@@ -320869,7 +320899,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "11 Rue des Forgerons 67140 Andlau",
+    "lonlat": [
+      7.415765,
+      48.385931
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-durmann,10439,408186.asp · RVF public address (11, rue des Forgerons, 67140 ANDLAU), checked 2026-12-20. BAN housenumber 67010_0280_00011 (Licence Ouverte), 11 Rue des Forgerons 67140 Andlau. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408186-sylvaner-b3911e57c",
@@ -321799,7 +321835,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "10 Route des Vins 68340 Zellenberg",
+    "lonlat": [
+      7.320171,
+      48.17136
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-jean-huttard,10014,4287694.asp · RVF public address (10, route des vins 68340 ZELLENBERG), checked 2026-12-20. BAN housenumber 68383_0140_00010 (Licence Ouverte), 10 Route des Vins 68340 Zellenberg. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4287694-alsace-riesling-d46ac1d4b",
@@ -321853,7 +321895,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "24 Grand Rue 68500 Orschwihr",
+    "lonlat": [
+      7.234736,
+      47.933823
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-jean-michel-welty,10439,404620.asp · RVF public address (24, Grand’rue, 68500 ORSCHWIHR), checked 2026-12-20. BAN housenumber 68250_xn9482_00024 (Licence Ouverte), 24 Grand Rue 68500 Orschwihr. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-404620-alsace-pinot-noir-aad88a05d",
@@ -321949,7 +321997,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "61 Rue d'Ammerschwihr 68230 Katzenthal",
+    "lonlat": [
+      7.285709,
+      48.109555
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-jean-paul-klur-fils,12670,408669.asp · RVF public address (61 rue d'Ammerschwihr, 68230 KATZENTHAL), checked 2026-12-20. BAN housenumber 68161_0020_00061 (Licence Ouverte), 61 Rue d'Ammerschwihr 68230 Katzenthal. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408669-edelzwicker-2e2175067",
@@ -322195,7 +322249,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "253 Rue de la République 54200 Bruley",
+    "lonlat": [
+      5.852024,
+      48.706963
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-laroppe,12639,406301.asp · RVF public address (253, rue de la République, 54200 BRULEY), checked 2026-12-20. BAN housenumber 54102_0130_00253 (Licence Ouverte), 253 Rue de la République 54200 Bruley. Not a verified entrance.",
     "wines": []
   },
   {
@@ -322397,7 +322457,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "18 Grand'Rue 68150 Hunawihr",
+    "lonlat": [
+      7.310585,
+      48.179776
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-marie-helene-bucher,10014,4287368.asp · RVF public address (18, Grand'rue, 68150 HUNAWIHR), checked 2026-12-20. BAN housenumber 68147_0200_00018 (Licence Ouverte), 18 Grand'Rue 68150 Hunawihr. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4287368-riesling-muhlforst-7e96b1b2a",
@@ -322903,7 +322969,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "51 Route des Vins 67650 Blienschwiller",
+    "lonlat": [
+      7.418372,
+      48.341634
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-rene-kientz-et-fils,10439,404695.asp · RVF public address (51, route des Vins, 67650 BLIENSCHWILLER), checked 2026-12-20. BAN housenumber 67051_0055_00051 (Licence Ouverte), 51 Route des Vins 67650 Blienschwiller. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-404695-gewurztraminer-grand-cru-winzenberg-d2e595bba",
@@ -323022,7 +323094,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Rue des Prunes 68150 Ribeauvillé",
+    "lonlat": [
+      7.313571,
+      48.196056
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-schneider-et-fils,10014,4284276.asp · RVF public address (1, rue des Prunes 68150 RIBEAUVILLE), checked 2026-12-20. BAN housenumber 68269_0620_00001 (Licence Ouverte), 1 Rue des Prunes 68150 Ribeauvillé. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4284276-pinot-gris-cdb8cc6aa",
@@ -323293,7 +323371,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "14 Rue des Pres 68340 Riquewihr",
+    "lonlat": [
+      7.310309,
+      48.166197
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-les-alexandrins,12670,4348171.asp · RVF public address (14, rue des Prés, 68340 RIQUEWIHR), checked 2026-12-20. BAN housenumber 68277_0485_00014 (Licence Ouverte), 14 Rue des Pres 68340 Riquewihr. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4348171-alsace-chapelle-1441-5f64a8c7a",
@@ -325292,7 +325376,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Rue de la Gare 54200 Lucey",
+    "lonlat": [
+      5.843486,
+      48.723873
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-andre-roland-lelievre,12639,406300.asp · RVF public address (LELIEVRE V-D SARL 1 rue de la Gare 54200 LUCEY), checked 2026-12-20. BAN housenumber 54327_0015_00001 (Licence Ouverte), 1 Rue de la Gare 54200 Lucey. Not a verified entrance.",
     "wines": []
   },
   {
@@ -326369,7 +326459,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "911 Chemin du Petit Fromentin 69380 Chasselay",
+    "lonlat": [
+      4.767049,
+      45.865475
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,clos-de-la-roue,10802,409025.asp · RVF public address (911, Le Petit Fromentin, 69380 CHASSELAY), checked 2026-12-20. BAN housenumber 69049_0067_00911 (Licence Ouverte), 911 Chemin du Petit Fromentin 69380 Chasselay. Not a verified entrance.",
     "wines": []
   },
   {
@@ -326650,7 +326746,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "3521 Route de Julienas 71570 La Chapelle-de-Guinchay",
+    "lonlat": [
+      4.738793,
+      46.226806
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-bernard-sante,10452,400569.asp · RVF public address (3521, route de Juliénas, 71570 LA CHAPELLE-DE-GUINCHAY), checked 2026-12-20. BAN housenumber 71090_0002_03521 (Licence Ouverte), 3521 Route de Julienas 71570 La Chapelle-de-Guinchay. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400569-chenas-46fe08598",
@@ -327014,7 +327116,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2220 Route des Bourrons 69820 Vauxrenard",
+    "lonlat": [
+      4.647053,
+      46.206673
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-damien-coquelet,12670,4464360.asp · RVF public address (2220 rue Les Bourrons 69820 VAUXRENARD), checked 2026-12-20. BAN housenumber 69258_0014_02220 (Licence Ouverte), 2220 Route des Bourrons 69820 Vauxrenard. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4464360-beaujolais-villages-0c2e92c21",
@@ -327432,7 +327540,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "1142 Montee du Py 69910 Villié-Morgon",
+    "lonlat": [
+      4.676217,
+      46.148039
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-de-la-bonne-tonne,10457,408611.asp · RVF public address (1142, montée du Py Haut-Morgon 69910 VILLIÉ-MORGON), checked 2026-12-20. BAN housenumber 69267_0120_01142 (Licence Ouverte), 1142 Montee du Py 69910 Villié-Morgon. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408611-morgon-cote-du-py-ced06aea1",
@@ -328526,7 +328640,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "444 Chemin des Fûts 69480 Marcy",
+    "lonlat": [
+      4.676981,
+      45.920016
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-des-josephins,12670,4468971.asp · RVF public address (444, chemin des fûts 69480 MARCY), checked 2026-12-20. BAN housenumber 69126_0019_00444 (Licence Ouverte), 444 Chemin des Fûts 69480 Marcy. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4468971-beaujolais-cieur-de-millesime-fefbbe49e",
@@ -328550,7 +328670,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "2347 Route de Julienas 71570 La Chapelle-de-Guinchay",
+    "lonlat": [
+      4.752081,
+      46.221835
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-des-pierres,10460,402803.asp · RVF public address (2347, route de Juliénas, 71570 LA CHAPELLE-DE-GUINCHAY), checked 2026-12-20. BAN housenumber 71090_0002_02347 (Licence Ouverte), 2347 Route de Julienas 71570 La Chapelle-de-Guinchay. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402803-chenas-46fe08598",
@@ -328732,7 +328858,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "224 Rue des Terres Dessus 69220 Lancié",
+    "lonlat": [
+      4.712083,
+      46.172189
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-des-terres-dessus,12670,4261410.asp · RVF public address (224, rue des Terres Dessus, 69220 LANCIÉ), checked 2026-12-20. BAN housenumber 69108_0061_00224 (Licence Ouverte), 224 Rue des Terres Dessus 69220 Lancié. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4261410-fleurie-a55e5d313",
@@ -328756,7 +328888,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "60 Route des Fontaines 69440 Taluyers",
+    "lonlat": [
+      4.731835,
+      45.641517
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-du-clos-saint-marc,12670,408748.asp · RVF public address (60 route des Fontaines, 69440 TALUYERS), checked 2026-12-20. BAN housenumber 69241_0052_00060 (Licence Ouverte), 60 Route des Fontaines 69440 Taluyers. Not a verified entrance.",
     "wines": []
   },
   {
@@ -330101,7 +330239,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "32 Rue Thurot 21700 Nuits-Saint-Georges",
+    "lonlat": [
+      4.949594,
+      47.135772
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-th-liger-belair,12670,4410395.asp · RVF public address (32, rue Thurot, 21700 NUITS-SAINT-GEORGES), checked 2026-12-20. BAN housenumber 21464_2610_00032 (Licence Ouverte), 32 Rue Thurot 21700 Nuits-Saint-Georges. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4410395-moulin-a-vent-champ-de-cour-9dcc40115",
@@ -330517,7 +330661,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "19 Impasse Briante 69220 Saint-Lager",
+    "lonlat": [
+      4.687585,
+      46.116912
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,le-mas-de-briante,12670,4468367.asp · RVF public address (19, impasse de briante 69220 SAINT-LAGER), checked 2026-12-20. BAN housenumber 69218_0043_00019 (Licence Ouverte), 19 Impasse Briante 69220 Saint-Lager. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4468367-morgon-e31bac1c3",
@@ -332997,7 +333147,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "3545 Strada di Calzola 20140 Casalabriva",
+    "lonlat": [
+      8.898616,
+      41.770854
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-comte-abbatucci,10604,402853.asp · RVF public address (3545, strada di Calzola, 20140 CASALABRIVA), checked 2026-12-20. BAN housenumber 2a071_h071g2_03545 (Licence Ouverte), 3545 Strada di Calzola 20140 Casalabriva. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402853-ajaccio-faustine-bf1511e74",
@@ -335789,7 +335945,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "20 Petite Rue 39600 Villette-lès-Arbois",
+    "lonlat": [
+      5.75136,
+      46.922046
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-remi-treuvey,10648,405994.asp · RVF public address (20, Petite Rue, 39600 VILLETTE-LES-ARBOIS), checked 2026-12-20. BAN housenumber 39572_0003_00020 (Licence Ouverte), 20 Petite Rue 39600 Villette-lès-Arbois. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405994-arbois-les-corvees-trousseau-648086a3b",
@@ -336259,7 +336421,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "5 Place Petite Place 39600 Arbois",
+    "lonlat": [
+      5.772711,
+      46.901897
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-la-tournelle,10648,406569.asp · RVF public address (5, Petite place, 39600 ARBOIS), checked 2026-12-20. BAN housenumber 39013_dyq7ye_00005 (Licence Ouverte), 5 Place Petite Place 39600 Arbois. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406569-arbois-l-uva-arbosiana-1cd8ecbe0",
@@ -336578,7 +336746,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "22 Route de Champagnole 39570 Hauteroche",
+    "lonlat": [
+      5.666507,
+      46.688498
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-savagny,10651,2006360.asp · RVF public address (22 Route de Champagnole, 39570 CRANÇOT), checked 2026-12-20. BAN housenumber 39177_0025_00022 (Licence Ouverte), 22 Route de Champagnole 39570 Hauteroche. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-2006360-cotes-du-jura-trousseau-873c1e486",
@@ -337049,7 +337223,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "9 Rue des Roches 39210 Voiteur",
+    "lonlat": [
+      5.613595,
+      46.751087
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-durand-perron,10649,400742.asp · RVF public address (9, rue des Roches, 39210 VOITEUR), checked 2026-12-20. BAN housenumber 39582_0125_00009 (Licence Ouverte), 9 Rue des Roches 39210 Voiteur. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400742-chateau-chalon-e7752e78a",
@@ -338820,7 +339000,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "37 Rue du Chateau 39570 Gevingey",
+    "lonlat": [
+      5.509242,
+      46.639602
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-richard-delay,10650,401891.asp · RVF public address (37, rue du Château, 39570 GEVINGEY), checked 2026-12-20. BAN housenumber 39251_0001_00037 (Licence Ouverte), 37 Rue du Chateau 39570 Gevingey. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401891-cotes-du-jura-pinot-noir-99350faef",
@@ -338852,7 +339038,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "14 Pont du Bourg 39230 Le Chateley",
+    "lonlat": [
+      5.535725,
+      46.876652
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/frederic-lambert,10650,406601.asp · RVF public address (14, Hameau Pont du Bourg, 39230 LE CHATELEY), checked 2026-12-20. BAN housenumber 39119_b038_00014 (Licence Ouverte), 14 Pont du Bourg 39230 Le Chateley. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406601-cotes-du-jura-trousseau-873c1e486",
@@ -339661,7 +339853,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "32 Avenue du Languedoc 11800 Marseillette",
+    "lonlat": [
+      2.544182,
+      43.2035
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,abbots-et-delaunay,12670,4345397.asp · RVF public address (32, avenue du Languedoc, 11800 MARSEILLETTE), checked 2026-12-20. BAN housenumber 11220_0046_00032 (Licence Ouverte), 32 Avenue du Languedoc 11800 Marseillette. Not a verified entrance.",
     "wines": []
   },
   {
@@ -339676,7 +339874,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "10 Rue Lavoisier 21700 Nuits-Saint-Georges",
+    "lonlat": [
+      4.965202,
+      47.124555
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,badet-clement-et-co,12641,4016852.asp · RVF public address (10, rue Lavoisier 21700 NUITS SAINT GEORGES), checked 2026-12-20. BAN housenumber 21464_1630_00010 (Licence Ouverte), 10 Rue Lavoisier 21700 Nuits-Saint-Georges. Not a verified entrance.",
     "wines": []
   },
   {
@@ -339715,7 +339919,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "475 Chemin de la Plaine 34270 Lauret",
+    "lonlat": [
+      3.881873,
+      43.828175
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,bergerie-du-capucin,10727,4022117.asp · RVF public address (475, chemin de la Plaine, 34270 LAURET), checked 2026-12-20. BAN housenumber 34131_0028_00475 (Licence Ouverte), 475 Chemin de la Plaine 34270 Lauret. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4022117-languedoc-les-100-pas-du-berger-5a614b613",
@@ -339763,7 +339973,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "305 Chemin du Camp Galhan 30720 Ribaute-les-Tavernes",
+    "lonlat": [
+      4.066609,
+      44.035023
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,camp-galhan,12670,4408811.asp · RVF public address (305, chemin de Camp Galhan, 30720 RIBAUTE LES TAVERNES), checked 2026-12-20. BAN housenumber 30214_0200_00305 (Licence Ouverte), 305 Chemin du Camp Galhan 30720 Ribaute-les-Tavernes. Not a verified entrance.",
     "wines": []
   },
   {
@@ -339778,7 +339994,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "5 Place Francois Villon 34150 Montpeyroux",
+    "lonlat": [
+      3.50699,
+      43.695669
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,castelbarry-cooperative,12670,4467006.asp · RVF public address (5, place François-Villon, 34150 MONTPEYROUX), checked 2026-12-20. BAN housenumber 34173_0042_00005 (Licence Ouverte), 5 Place Francois Villon 34150 Montpeyroux. Not a verified entrance.",
     "wines": []
   },
   {
@@ -339793,7 +340015,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "14 Route de Notre Dame 34210 La Livinière",
+    "lonlat": [
+      2.638882,
+      43.312243
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,cave-alliance-minervois,12670,4388103.asp · RVF public address (14, route de notre Dame, 34210 LA VINIÈRE), checked 2026-12-20. BAN housenumber 34141_0074_00014 (Licence Ouverte), 14 Route de Notre Dame 34210 La Livinière. Not a verified entrance.",
     "wines": []
   },
   {
@@ -339808,7 +340036,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "4 Route des Canelles 11360 Embres-et-Castelmaure",
+    "lonlat": [
+      2.812794,
+      42.938371
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,cave-d-embres-et-castelmaure,10659,402335.asp · RVF public address (4, route des Canelles 11360 EMBRES-ET-CASTELMAURE), checked 2026-12-20. BAN housenumber 11125_0013_00004 (Licence Ouverte), 4 Route des Canelles 11360 Embres-et-Castelmaure. Not a verified entrance.",
     "wines": [
       {
         "id": "fr-castelmaure-bout-de-source",
@@ -339832,7 +340066,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "14 Avenue du Muscat 34110 Frontignan",
+    "lonlat": [
+      3.748578,
+      43.443009
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/cave-de-frontignan,12641,402932.asp · RVF public address (14, avenue du Muscat, 34110 FRONTIGNAN), checked 2026-12-20. BAN housenumber 34108_0523_00014 (Licence Ouverte), 14 Avenue du Muscat 34110 Frontignan. Not a verified entrance.",
     "wines": []
   },
   {
@@ -339877,7 +340117,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "1 Avenue des Corbières 11490 Portel-des-Corbières",
+    "lonlat": [
+      2.92268,
+      43.057279
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/caves-rocbere,10659,402352.asp · RVF public address (1, avenue des Corbières, 11490 PORTEL), checked 2026-12-20. BAN housenumber 11295_0038_00001 (Licence Ouverte), 1 Avenue des Corbières 11490 Portel-des-Corbières. Not a verified entrance.",
     "wines": []
   },
   {
@@ -339937,7 +340183,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "53 Avenue des Corbières 11200 Ornaisons",
+    "lonlat": [
+      2.834774,
+      43.175702
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,celliers-d-orfee,12670,4387743.asp · RVF public address (53, avenue des Corbières, 11200 ORNAISONS), checked 2026-12-20. BAN housenumber 11267_0042_00053 (Licence Ouverte), 53 Avenue des Corbières 11200 Ornaisons. Not a verified entrance.",
     "wines": []
   },
   {
@@ -340312,7 +340564,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "21 Rue Jean Jaurès 11700 Moux",
+    "lonlat": [
+      2.649359,
+      43.182365
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,chateau-la-baronne,10659,405720.asp · RVF public address (21, rue Jean-Jaurès, 11700 MOUX), checked 2026-12-20. BAN housenumber 11261_0031_00021 (Licence Ouverte), 21 Rue Jean Jaurès 11700 Moux. Not a verified entrance.",
     "wines": []
   },
   {
@@ -340372,7 +340630,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "10 Rue de Rec de l’Aire 11440 Peyriac-de-Mer",
+    "lonlat": [
+      2.959727,
+      43.08782
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,chateau-montfin,12670,4412491.asp · RVF public address (10, rue du Rec-de-l'Aire, 11440 PEYRIAC-DE-MER), checked 2026-12-20. BAN housenumber 11285_0068_00010 (Licence Ouverte), 10 Rue de Rec de l’Aire 11440 Peyriac-de-Mer. Not a verified entrance.",
     "wines": []
   },
   {
@@ -340486,7 +340750,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Place Clement Becat 34570 Murviel-lès-Montpellier",
+    "lonlat": [
+      3.736434,
+      43.603985
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,clos-d-isidore,12670,4256847.asp · RVF public address (1, Place Clément Bécat, 34570 MURVIEL-LÈS-MONTPELLIER), checked 2026-12-20. BAN housenumber 34179_0018_00001 (Licence Ouverte), 1 Place Clement Becat 34570 Murviel-lès-Montpellier. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4256847-languedoc-histoires-de-jean-3bc1ba664",
@@ -340540,7 +340810,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "15 Route de Bize 34360 Saint-Jean-de-Minervois",
+    "lonlat": [
+      2.832896,
+      43.385414
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,clos-du-gravillas,10668,408413.asp · RVF public address (15, route de Bize, 34360 SAINT-JEAN-DE-MINERVOIS), checked 2026-12-20. BAN housenumber 34269_cp6jij_00015 (Licence Ouverte), 15 Route de Bize 34360 Saint-Jean-de-Minervois. Not a verified entrance.",
     "wines": []
   },
   {
@@ -340555,7 +340831,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "28 Rue des Remparts 11160 Caunes-Minervois",
+    "lonlat": [
+      2.529947,
+      43.325496
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,clos-du-marbrier,12670,4256585.asp · RVF public address (28, rue des Remparts, 11160 CAUNES MINERVOIS), checked 2026-12-20. BAN housenumber 11081_0183_00028 (Licence Ouverte), 28 Rue des Remparts 11160 Caunes-Minervois. Not a verified entrance.",
     "wines": []
   },
   {
@@ -340609,7 +340891,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "7 Chemin du Pont Romain 11350 Paziols",
+    "lonlat": [
+      2.718537,
+      42.85579
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,clos-padulis,12670,4466911.asp · RVF public address (7, chemin du Pont-Romain, 11350 PAZIOLS), checked 2026-12-20. BAN housenumber 11276_0150_00007 (Licence Ouverte), 7 Chemin du Pont Romain 11350 Paziols. Not a verified entrance.",
     "wines": []
   },
   {
@@ -340724,7 +341012,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "1 Chemin de Ronde 34480 Autignac",
+    "lonlat": [
+      3.167202,
+      43.498015
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-balliccioni,10662,406501.asp · RVF public address (1, Chemin de ronde, 34480 AUTIGNAC), checked 2026-12-20. BAN housenumber 34018_0295_00001 (Licence Ouverte), 1 Chemin de Ronde 34480 Autignac. Not a verified entrance.",
     "wines": []
   },
   {
@@ -340813,7 +341107,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "1497 Avenue de Causses - Route de Causses RD 136 34460 Cessenon-sur-Orb",
+    "lonlat": [
+      3.048314,
+      43.46368
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-canet-valette,10673,400591.asp · RVF public address (1497, avenue de Causses-et-Veyran, 34460 CESSENON-SUR-ORB), checked 2026-12-20. BAN housenumber 34074_wsr512_01497 (Licence Ouverte), 1497 Avenue de Causses - Route de Causses RD 136 34460 Cessenon-sur-Orb. Not a verified entrance.",
     "wines": []
   },
   {
@@ -340828,7 +341128,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "227 Rue des Cigales 34400 Entre-Vignes",
+    "lonlat": [
+      4.081883,
+      43.730736
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-cante-vigne,12670,4411343.asp · RVF public address (227, chemin des cigales, 34400 SAINT-CHRISTOL), checked 2026-12-20. BAN housenumber 34246_z3fjm5_00227 (Licence Ouverte), 227 Rue des Cigales 34400 Entre-Vignes. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4411343-languedoc-le-terroir-s-exprime-99c271a39",
@@ -340867,7 +341173,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "51 Grand Rue 34520 La Vacquerie-et-Saint-Martin-de-Castries",
+    "lonlat": [
+      3.456249,
+      43.791214
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-caujolle-gazet,12670,4260227.asp · RVF public address (51, Grand-Rue, 34520 LA VACQUERIE), checked 2026-12-20. BAN housenumber 34317_0010_00051 (Licence Ouverte), 51 Grand Rue 34520 La Vacquerie-et-Saint-Martin-de-Castries. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4260227-terrasses-du-larzac-coulee-douce-e17d97218",
@@ -340891,7 +341203,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2 Grand Rue 34210 Minerve",
+    "lonlat": [
+      2.746028,
+      43.354152
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-cavailles,10014,4291418.asp · RVF public address (2, Grand’Rue, 34210 MINERVE), checked 2026-12-20. BAN housenumber 34158_0070_00002 (Licence Ouverte), 2 Grand Rue 34210 Minerve. Not a verified entrance.",
     "wines": []
   },
   {
@@ -340906,7 +341224,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "24 Boulevard du General de Gaulle 11560 Fleury",
+    "lonlat": [
+      3.133816,
+      43.22748
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,chateau-combe-des-ducs,12670,4388320.asp · RVF public address (24, boulevard du Général-de-Gaulle, 11560 FLEURY-D'AUDE), checked 2026-12-20. BAN housenumber 11145_0170_00024 (Licence Ouverte), 24 Boulevard du General de Gaulle 11560 Fleury. Not a verified entrance.",
     "wines": []
   },
   {
@@ -340921,7 +341245,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "23 Avenue de la Promenade 11200 Camplong-d'Aude",
+    "lonlat": [
+      2.654338,
+      43.12938
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-combe-grande,10014,4289617.asp · RVF public address (23, avenue de La Promenade, 11200 CAMPLONG D’AUDE), checked 2026-12-20. BAN housenumber 11064_0042_00023 (Licence Ouverte), 23 Avenue de la Promenade 11200 Camplong-d'Aude. Not a verified entrance.",
     "wines": []
   },
   {
@@ -340951,7 +341281,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "4 Rue des Caves Hautes 34210 Cesseras",
+    "lonlat": [
+      2.713611,
+      43.326301
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-coudoulet,12641,408739.asp · RVF public address (4, rue des Caves Hautes 34210 CESSERAS), checked 2026-12-20. BAN housenumber 34075_0016_00004 (Licence Ouverte), 4 Rue des Caves Hautes 34210 Cesseras. Not a verified entrance.",
     "wines": []
   },
   {
@@ -340966,7 +341302,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "1 Place Saint-vincent 34730 Saint-Vincent-de-Barbeyrargues",
+    "lonlat": [
+      3.877649,
+      43.706196
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-cour-saint-vincent,10665,402267.asp · RVF public address (1, place Saint-Vincent, 34730 SAINT-VINCENT-DE-BARBEYRARGUES), checked 2026-12-20. BAN housenumber 34290_0062_00001 (Licence Ouverte), 1 Place Saint-vincent 34730 Saint-Vincent-de-Barbeyrargues. Not a verified entrance.",
     "wines": []
   },
   {
@@ -341071,7 +341413,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "32 Avenue de Pézenas 34120 Castelnau-de-Guers",
+    "lonlat": [
+      3.439467,
+      43.438411
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-castelnau,12641,2005568.asp · RVF public address (32, Avenue de Pezenas, 34120 CASTELNAU DE GUERS), checked 2026-12-20. BAN housenumber 34056_0200_00032 (Licence Ouverte), 32 Avenue de Pézenas 34120 Castelnau-de-Guers. Not a verified entrance.",
     "wines": []
   },
   {
@@ -341206,7 +341554,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "4 Avenue du Minervois 11700 Azille",
+    "lonlat": [
+      2.658524,
+      43.277962
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-de-guerlou,12641,403186.asp · RVF public address (4 avenue du Minervois, 11700 AZILLE), checked 2026-12-20. BAN housenumber 11022_0116_00004 (Licence Ouverte), 4 Avenue du Minervois 11700 Azille. Not a verified entrance.",
     "wines": []
   },
   {
@@ -341251,7 +341605,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "20 Route de Ferrals 11200 Boutenac",
+    "lonlat": [
+      2.788396,
+      43.148628
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-de-l-esperou,10014,4293631.asp · RVF public address (20, route de Ferrals, 11200 BOUTENAC), checked 2026-12-20. BAN housenumber 11048_0045_00020 (Licence Ouverte), 20 Route de Ferrals 11200 Boutenac. Not a verified entrance.",
     "wines": []
   },
   {
@@ -341296,7 +341656,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Rue de la Division Leclerc 67290 Petersbach",
+    "lonlat": [
+      7.274921,
+      48.868848
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-la-baume,12641,401344.asp · RVF public address (1, rue de La Division Leclerc 67290 PETERSBACH), checked 2026-12-20. BAN housenumber 67370_0005_00001 (Licence Ouverte), 1 Rue de la Division Leclerc 67290 Petersbach. Not a verified entrance.",
     "wines": []
   },
   {
@@ -341311,7 +341677,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "6 Avenue de la Cave Vieille 34490 Corneilhan",
+    "lonlat": [
+      3.192048,
+      43.398404
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-de-la-borde,12641,404767.asp · RVF public address (6, chemin de la Cave-Vieille, 34490 CORNEILHAN), checked 2026-12-20. BAN housenumber 34084_0026_00006 (Licence Ouverte), 6 Avenue de la Cave Vieille 34490 Corneilhan. Not a verified entrance.",
     "wines": []
   },
   {
@@ -341341,7 +341713,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "36 Rue de la Mairie 11200 Saint-André-de-Roquelongue",
+    "lonlat": [
+      2.837797,
+      43.113959
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-la-bouysse,12670,408418.asp · RVF public address (36, rue de la Mairie, 11200 ST ANDRÉ DE ROQUELONGUE), checked 2026-12-20. BAN housenumber 11332_0101_00036 (Licence Ouverte), 36 Rue de la Mairie 11200 Saint-André-de-Roquelongue. Not a verified entrance.",
     "wines": []
   },
   {
@@ -341446,7 +341824,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "20 Route des Corbières 11800 Monze",
+    "lonlat": [
+      2.461891,
+      43.154598
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-de-la-lauze,10014,4286179.asp · RVF public address (20, route des Corbières, 11800 MONZE), checked 2026-12-20. BAN housenumber 11257_0019_00020 (Licence Ouverte), 20 Route des Corbières 11800 Monze. Not a verified entrance.",
     "wines": []
   },
   {
@@ -341491,7 +341875,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "14 Ancienne Route Nationale 34480 Laurens",
+    "lonlat": [
+      3.187893,
+      43.525183
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-la-sarabande,12670,4387786.asp · RVF public address (14, ancienne route nationale, 34480 LAURENS), checked 2026-12-20. BAN housenumber 34130_e5jlcp_00014 (Licence Ouverte), 14 Ancienne Route Nationale 34480 Laurens. Not a verified entrance.",
     "wines": []
   },
   {
@@ -341536,7 +341926,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "8 rue maurice laças 34800 Mérifons",
+    "lonlat": [
+      3.294668,
+      43.631919
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-malavieille,12641,402957.asp · RVF public address (8, rue Maurice Lacas Hameau de Malavieille 34800 MERIFONS), checked 2026-12-20. BAN housenumber 34156_0006_00008 (Licence Ouverte), 8 rue maurice laças 34800 Mérifons. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402957-languedoc-mas-de-bertrand-5f65ff7cd",
@@ -341788,7 +342184,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "16 Avenue Emile Claparède 34500 Béziers",
+    "lonlat": [
+      3.227817,
+      43.343871
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-des-basaltes,12670,4256144.asp · RVF public address (16, avenue Émile-Claparède, 34500 BÉZIERS), checked 2026-12-20. BAN housenumber 34032_2895_00016 (Licence Ouverte), 16 Avenue Emile Claparède 34500 Béziers. Not a verified entrance.",
     "wines": []
   },
   {
@@ -341842,7 +342244,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "30 Avenue de la Montagne Noire 11700 Azille",
+    "lonlat": [
+      2.655707,
+      43.279362
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-des-deux-terres,10668,405921.asp · RVF public address (30 av Montagne Noire, 11700 AZILLE), checked 2026-12-20. BAN housenumber 11022_0120_00030 (Licence Ouverte), 30 Avenue de la Montagne Noire 11700 Azille. Not a verified entrance.",
     "wines": []
   },
   {
@@ -341956,7 +342364,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "165 Chemin du Mas de Reilhe 30260 Crespian",
+    "lonlat": [
+      4.09601,
+      43.878599
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-des-sauvaire,12670,4411046.asp · RVF public address (165, chemin du Mas de Reilhe, 30260 CRESPIAN), checked 2026-12-20. BAN housenumber 30098_0024_00165 (Licence Ouverte), 165 Chemin du Mas de Reilhe 30260 Crespian. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4411046-languedoc-2bbf022d4",
@@ -342003,7 +342417,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "27 Avenue de Lezignan 11200 Tourouzelle",
+    "lonlat": [
+      2.724901,
+      43.254287
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-des-tourels,12670,4411148.asp · RVF public address (27, Avenue de Lézignan, 11200 TOUROUZELLE), checked 2026-12-20. BAN housenumber 11393_0054_00027 (Licence Ouverte), 27 Avenue de Lezignan 11200 Tourouzelle. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342033,7 +342453,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "3 Rue de Fraisse 34290 Alignan-du-Vent",
+    "lonlat": [
+      3.341137,
+      43.468461
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-deshenrys,12641,400708.asp · RVF public address (3 rue de la fraisse 34290 ALIGNAN-DU-VENT), checked 2026-12-20. BAN housenumber 34009_0031_00003 (Licence Ouverte), 3 Rue de Fraisse 34290 Alignan-du-Vent. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342108,7 +342534,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "670 Chemin des Saumailles 34150 Montpeyroux",
+    "lonlat": [
+      3.50777,
+      43.688151
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-du-joncas,12670,4466698.asp · RVF public address (670, chemin des Saumailles, 34150 MONTPEYROUX), checked 2026-12-20. BAN housenumber 34173_0094_00670 (Licence Ouverte), 670 Chemin des Saumailles 34150 Montpeyroux. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4466698-terrasses-du-larzac-nebla-bba1bc262",
@@ -342147,7 +342579,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "30 Chemin de la Poule d’Eau 34110 Vic-la-Gardiole",
+    "lonlat": [
+      3.800803,
+      43.465368
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-du-mas-rouge,12641,405915.asp · RVF public address (30 chemin de la Poule d'Eau, 34110 VIC-LA-GARDIOLE), checked 2026-12-20. BAN housenumber 34333_0036_00030 (Licence Ouverte), 30 Chemin de la Poule d’Eau 34110 Vic-la-Gardiole. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342231,7 +342669,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "10 Route de Duilhac 11350 Cucugnan",
+    "lonlat": [
+      2.596517,
+      42.849391
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-du-trillol,10014,4294088.asp · RVF public address (10, route de Duilhac, 11350 CUCUGNAN), checked 2026-12-20. BAN housenumber 11113_0062_00010 (Licence Ouverte), 10 Route de Duilhac 11350 Cucugnan. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342246,7 +342690,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Avenue de la Liberte 11300 La Digne-d'Aval",
+    "lonlat": [
+      2.179687,
+      43.046904
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-faure,12641,2009970.asp · RVF public address (1 Avenue de la Liberté, 11300 LA DIGNE D’AVAL), checked 2026-12-20. BAN housenumber 11120_0009_00001 (Licence Ouverte), 1 Avenue de la Liberte 11300 La Digne-d'Aval. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342276,7 +342726,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Rue Ludovic Gaujal 34850 Pinet",
+    "lonlat": [
+      3.511837,
+      43.403098
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-gaujal,12670,4464344.asp · RVF public address (1, rue Ludovic Gaujal, BP 1 34850 PINET), checked 2026-12-20. BAN housenumber 34203_0133_00001 (Licence Ouverte), 1 Rue Ludovic Gaujal 34850 Pinet. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342306,7 +342762,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "3 Chemin de la Garriguette 11240 Alaigne",
+    "lonlat": [
+      2.091853,
+      43.100675
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-girard,12670,4257036.asp · RVF public address (3, Chemin de la garriguette, 11240 ALAIGNE), checked 2026-12-20. BAN housenumber 11004_0053_00003 (Licence Ouverte), 3 Chemin de la Garriguette 11240 Alaigne. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342321,7 +342783,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Chemin du Col de la Serre 11360 Cascastel-des-Corbières",
+    "lonlat": [
+      2.757627,
+      42.985862
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-grand-guilhem,12670,4466900.asp · RVF public address (1, chemin du Col de la Serre, 11360 CASCASTEL), checked 2026-12-20. BAN housenumber 11071_0016_00001 (Licence Ouverte), 1 Chemin du Col de la Serre 11360 Cascastel-des-Corbières. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342555,7 +343023,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1320 Chemin de Capion 34150 Aniane",
+    "lonlat": [
+      3.583569,
+      43.664969
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-la-terrasse-d-elise,12642,408988.asp · RVF public address (1320, Chemin de Capion, 34150 ANIANE), checked 2026-12-20. BAN housenumber 34010_xsaxwt_01320 (Licence Ouverte), 1320 Chemin de Capion 34150 Aniane. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342600,7 +343074,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2 Rue le Pelletier de St Fargeau 11590 Ouveillan",
+    "lonlat": [
+      2.966442,
+      43.287863
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-lalaurie,12670,4408826.asp · RVF public address (2, reu le Pelletier de Saint-Fargeau, 11590 OUVEILLAN), checked 2026-12-20. BAN housenumber 11269_0116_00002 (Licence Ouverte), 2 Rue le Pelletier de St Fargeau 11590 Ouveillan. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342709,7 +343189,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "7 Rue de la Villette 34120 Pézenas",
+    "lonlat": [
+      3.426594,
+      43.456316
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-le-grangeot,12641,2005614.asp · RVF public address (7, Rue de la Villette, 34120 PEZENAS), checked 2026-12-20. BAN housenumber 34199_1231_00007 (Licence Ouverte), 7 Rue de la Villette 34120 Pézenas. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342754,7 +343240,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "24 Avenue San Brancat 11480 La Palme",
+    "lonlat": [
+      2.992196,
+      42.973527
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-les-mille-vignes,10663,405083.asp · RVF public address (24, avenue San-Brancat, 11480 LA PALME), checked 2026-12-20. BAN housenumber 11188_0127_00024 (Licence Ouverte), 24 Avenue San Brancat 11480 La Palme. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342769,7 +343261,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "53 Avenue de Béziers 34290 Montblanc",
+    "lonlat": [
+      3.366545,
+      43.396036
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-les-prunelles,10714,409104.asp · RVF public address (53, avenue de Béziers, 34290 MONTBLANC), checked 2026-12-20. BAN housenumber 34166_0025_00053 (Licence Ouverte), 53 Avenue de Béziers 34290 Montblanc. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342829,7 +343327,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "13 Chemin de Montplo 34310 Montouliers",
+    "lonlat": [
+      2.904844,
+      43.338779
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-lou-colombier,10014,4285813.asp · RVF public address (13, chemin de Montplo, 34310 MONTOULIERS), checked 2026-12-20. BAN housenumber 34170_0095_00013 (Licence Ouverte), 13 Chemin de Montplo 34310 Montouliers. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342844,7 +343348,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "10 Rue du Docteur Ferroul 11480 La Palme",
+    "lonlat": [
+      2.992571,
+      42.975543
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-mamaruta,12670,4348256.asp · RVF public address (10, rue du Docteur-Ferroul, 11480 LAPALME), checked 2026-12-20. BAN housenumber 11188_0036_00010 (Licence Ouverte), 10 Rue du Docteur Ferroul 11480 La Palme. Not a verified entrance.",
     "wines": []
   },
   {
@@ -342919,7 +343429,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "49 Rue Gambetta 34310 Capestang",
+    "lonlat": [
+      3.044477,
+      43.325815
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-moulin-gimie,12670,4408820.asp · RVF public address (49, rue Gambetta, 34310 CAPESTANG), checked 2026-12-20. BAN housenumber 34052_0205_00049 (Licence Ouverte), 49 Rue Gambetta 34310 Capestang. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343096,7 +343612,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "6 Rue des Saules 11360 Villesèque-des-Corbières",
+    "lonlat": [
+      2.850686,
+      43.01452
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-remi-jalliet,12670,4467545.asp · RVF public address (6, rue des Saules, 11360 VILLESÈQUE-DES-CORBIÈRES), checked 2026-12-20. BAN housenumber 11436_0109_00006 (Licence Ouverte), 6 Rue des Saules 11360 Villesèque-des-Corbières. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343189,7 +343711,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "3 Route de Bel Air 34570 Murviel-lès-Montpellier",
+    "lonlat": [
+      3.73631,
+      43.605734
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,saint-julia,12670,4256784.asp · RVF public address (3, Route de Bel Air, 34570 MURVIEL-LES-MONTPELLIER), checked 2026-12-20. BAN housenumber 34179_0005_00003 (Licence Ouverte), 3 Route de Bel Air 34570 Murviel-lès-Montpellier. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4256784-languedoc-204496f65",
@@ -343291,7 +343819,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "7 Avenue des Corbieres 11360 Fraissé-des-Corbières",
+    "lonlat": [
+      2.856271,
+      42.961631
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-sainte-croix,12681,2409062.asp · RVF public address (7, avenue des Corbières, 11360 FRAÏSSÉ-DES-CORBIÈRES), checked 2026-12-20. BAN housenumber 11157_0029_00007 (Licence Ouverte), 7 Avenue des Corbieres 11360 Fraissé-des-Corbières. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343321,7 +343855,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2 Rue des Jardins 11700 Castelnau-d'Aude",
+    "lonlat": [
+      2.674058,
+      43.231466
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-terres-georges,12670,4466833.asp · RVF public address (2, rue des Jardins, 11700 CASTELNAU-D'AUDE), checked 2026-12-20. BAN housenumber 11077_0056_00002 (Licence Ouverte), 2 Rue des Jardins 11700 Castelnau-d'Aude. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343336,7 +343876,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "3 Avenue de la Gare 34320 Gabian",
+    "lonlat": [
+      3.271986,
+      43.513927
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-turner-pageot,10665,408987.asp · RVF public address (3, avenue de la Gare, 34320 GABIAN), checked 2026-12-20. BAN housenumber 34109_0075_00003 (Licence Ouverte), 3 Avenue de la Gare 34320 Gabian. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408987-languedoc-b815-4b4c0a08b",
@@ -343376,7 +343922,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "12 Rue Gustave Eiffel 11200 Lézignan-Corbières",
+    "lonlat": [
+      2.748374,
+      43.185124
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaines-auriol,12670,4343562.asp · RVF public address (12 rue Gustave Eiffel 11200 LÉZIGNAN-CORBIÈRES), checked 2026-12-20. BAN housenumber 11203_0727_00012 (Licence Ouverte), 12 Rue Gustave Eiffel 11200 Lézignan-Corbières. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343436,7 +343988,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "4 Route de Magalas 34480 Fouzilhon",
+    "lonlat": [
+      3.241458,
+      43.503533
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,gaec-les-trois-puechs,12670,4356168.asp · RVF public address (4, route de Magalas, 34480 FOUZILHON), checked 2026-12-20. BAN housenumber 34105_0060_00004 (Licence Ouverte), 4 Route de Magalas 34480 Fouzilhon. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4356168-languedoc-2bbf022d4",
@@ -343490,7 +344048,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "3 Rue de Familongue 34725 Saint-André-de-Sangonis",
+    "lonlat": [
+      3.497391,
+      43.643924
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/la-bastide-aux-oliviers,12670,4348226.asp · RVF public address (3, rue Familongue, 34725 SAINT-ANDRÉ-DE-SANGONIS), checked 2026-12-20. BAN housenumber 34239_0140_00003 (Licence Ouverte), 3 Rue de Familongue 34725 Saint-André-de-Sangonis. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343544,7 +344108,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "6 Avenue de Malbec 11220 Val-de-Dagne",
+    "lonlat": [
+      2.558673,
+      43.129414
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,la-petite-commanderie,12670,4256903.asp · RVF public address (6, avenue de Malbec, 11220 MONTLAUR), checked 2026-12-20. BAN housenumber 11251_0036_00006 (Licence Ouverte), 6 Avenue de Malbec 11220 Val-de-Dagne. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343652,7 +344222,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "18 Chemin du Roudel 11290 Arzens",
+    "lonlat": [
+      2.203113,
+      43.195161
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,le-mas-de-mon-pere,10667,408993.asp · RVF public address (18, chemin du Roudel, 11290 ARZENS), checked 2026-12-20. BAN housenumber 11018_0125_00018 (Licence Ouverte), 18 Chemin du Roudel 11290 Arzens. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343697,7 +344273,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Rue du Progres 34340 Marseillan",
+    "lonlat": [
+      3.532802,
+      43.35189
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/les-caves-henri-de-richemer,12641,405711.asp · RVF public address (1 rue du Progrès, 34340 MARSEILLAN), checked 2026-12-20. BAN housenumber 34150_0390_00001 (Licence Ouverte), 1 Rue du Progres 34340 Marseillan. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343727,7 +344309,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "9 Place de la Mairie 34480 Puimisson",
+    "lonlat": [
+      3.205844,
+      43.439249
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/les-chemins-de-bassac,12641,401201.asp · RVF public address (9, place de la Mairie 34480 PUIMISSON), checked 2026-12-20. BAN housenumber 34223_0085_00009 (Licence Ouverte), 9 Place de la Mairie 34480 Puimisson. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343781,7 +344369,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "8 Boulevard Pasteur 34290 Abeilhan",
+    "lonlat": [
+      3.294462,
+      43.451532
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,les-coteaux-de-thongue-et-peyne,12670,4408823.asp · RVF public address (8, boulevard Pasteur, 34290 ABEILHAN), checked 2026-12-20. BAN housenumber 34001_0145_00008 (Licence Ouverte), 8 Boulevard Pasteur 34290 Abeilhan. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343811,7 +344405,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "30 Avenue Georges Guynemer 34290 Abeilhan",
+    "lonlat": [
+      3.295447,
+      43.447231
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,les-filles-de-septembre,10714,2005606.asp · RVF public address (30, Avenue George Guynemer 34290 ABEILHAN), checked 2026-12-20. BAN housenumber 34001_0095_00030 (Licence Ouverte), 30 Avenue Georges Guynemer 34290 Abeilhan. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343841,7 +344441,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "39 Rue de Beaune 21220 L'Étang-Vergy",
+    "lonlat": [
+      4.876072,
+      47.174518
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/les-jamelles,12641,404762.asp · RVF public address (39, rue de Beaune, 21220 L'ETANG-DE-VERGY), checked 2026-12-20. BAN housenumber 21254_0005_00039 (Licence Ouverte), 39 Rue de Beaune 21220 L'Étang-Vergy. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343856,7 +344462,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "27 Rue de la Guissaume 34290 Alignan-du-Vent",
+    "lonlat": [
+      3.343137,
+      43.467901
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/les-vignerons-d-alignan-du-vent,12641,405731.asp · RVF public address (27, rue de la Guissaume 34290 ALIGNAN-DU-VENT), checked 2026-12-20. BAN housenumber 34009_0010_00027 (Licence Ouverte), 27 Rue de la Guissaume 34290 Alignan-du-Vent. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343916,7 +344528,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "37 Avenue de la Mer 11480 La Palme",
+    "lonlat": [
+      2.996371,
+      42.973739
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/les-vignerons-de-la-palme,10663,404571.asp · RVF public address (37, avenue de la Mer, 11480 LA PALME), checked 2026-12-20. BAN housenumber 11188_0090_00037 (Licence Ouverte), 37 Avenue de la Mer 11480 La Palme. Not a verified entrance.",
     "wines": []
   },
   {
@@ -343946,7 +344564,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "4 Rue des Pins 34480 Puimisson",
+    "lonlat": [
+      3.209145,
+      43.439347
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/les-vignerons-de-puimisson,12641,405723.asp · RVF public address (4, rue des pins, 34480 PUIMISSON), checked 2026-12-20. BAN housenumber 34223_0125_00004 (Licence Ouverte), 4 Rue des Pins 34480 Puimisson. Not a verified entrance.",
     "wines": []
   },
   {
@@ -344091,7 +344715,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "23 Rue Nelson Mandela 34070 Montpellier",
+    "lonlat": [
+      3.879432,
+      43.582041
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,maison-des-terroirs-vivants,12670,4345407.asp · RVF public address (23, rue Nelson Mandela, 34070 MONTPELLIER), checked 2026-12-20. BAN housenumber 34172_3944_00023 (Licence Ouverte), 23 Rue Nelson Mandela 34070 Montpellier. Not a verified entrance.",
     "wines": []
   },
   {
@@ -344121,7 +344751,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "4 Rue de l’Egalite 11260 Campagne-sur-Aude",
+    "lonlat": [
+      2.204859,
+      42.916776
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,maison-salasar,12670,4256937.asp · RVF public address (4, rue de l'Égalité, 11260 CAMPAGNE-SUR-AUDE), checked 2026-12-20. BAN housenumber 11063_0035_00004 (Licence Ouverte), 4 Rue de l’Egalite 11260 Campagne-sur-Aude. Not a verified entrance.",
     "wines": []
   },
   {
@@ -344136,7 +344772,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "4 Rue des Jardins 11610 Ventenac-Cabardès",
+    "lonlat": [
+      2.282342,
+      43.266109
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,maison-ventenac,12670,4464300.asp · RVF public address (4, rue des jardins, 11610 VENTENAC-CABARDÈS), checked 2026-12-20. BAN housenumber 11404_0049_00004 (Licence Ouverte), 4 Rue des Jardins 11610 Ventenac-Cabardès. Not a verified entrance.",
     "wines": []
   },
   {
@@ -344151,7 +344793,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "359 Route du Mas Rigaud 34270 Valflaunès",
+    "lonlat": [
+      3.842085,
+      43.7884
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,mas-bruguiere,10665,401122.asp · RVF public address (359, route du Mas Rigaud, Lieu-dit La Plaine, 34270 VALFLAUNÈS), checked 2026-12-20. BAN housenumber 34322_qi4lbu_00359 (Licence Ouverte), 359 Route du Mas Rigaud 34270 Valflaunès. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401122-l-arbouse-b6cadda7c",
@@ -344213,7 +344861,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "3 Chemin des Combes d’Arlenques 34800 Aspiran",
+    "lonlat": [
+      3.451321,
+      43.570771
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,mas-d-arlenques,12670,4345392.asp · RVF public address (3, chemin des Combes d'Arlenques, 34800 ASPIRAN), checked 2026-12-20. BAN housenumber 34013_0133_00003 (Licence Ouverte), 3 Chemin des Combes d’Arlenques 34800 Aspiran. Not a verified entrance.",
     "wines": []
   },
   {
@@ -344283,7 +344937,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "23 Boulevard des Aresquiers 34110 Vic-la-Gardiole",
+    "lonlat": [
+      3.799164,
+      43.489016
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/mas-de-jacquet,12641,407152.asp · RVF public address (23, boulevard de Aresquières, 34110 VIC-LA-GARDIOLE), checked 2026-12-20. BAN housenumber 34333_0003_00023 (Licence Ouverte), 23 Boulevard des Aresquiers 34110 Vic-la-Gardiole. Not a verified entrance.",
     "wines": []
   },
   {
@@ -344444,7 +345104,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "26 Rue Jean Casteran 34150 Aniane",
+    "lonlat": [
+      3.583975,
+      43.683383
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/mas-laval,12641,406953.asp · RVF public address (26, rue Jean Casteran, 34150 ANIANE), checked 2026-12-20. BAN housenumber 34010_0155_00026 (Licence Ouverte), 26 Rue Jean Casteran 34150 Aniane. Not a verified entrance.",
     "wines": []
   },
   {
@@ -344534,7 +345200,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "25 Rue René Clément 66000 Perpignan",
+    "lonlat": [
+      2.942639,
+      42.696003
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,pierrick-harang-wine,12670,4408833.asp · RVF public address (25, rue René Clément, 66000 PERPIGNAN), checked 2026-12-20. BAN housenumber 66136_1072_00025 (Licence Ouverte), 25 Rue René Clément 66000 Perpignan. Not a verified entrance.",
     "wines": []
   },
   {
@@ -344549,7 +345221,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "18 Rue Frédéric Mistral 11250 Couffoulens",
+    "lonlat": [
+      2.306047,
+      43.154304
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,plo-roucarels,12670,4351051.asp · RVF public address (18, rue Frédéric-Mistral, 11250 COUFFOULENS), checked 2026-12-20. BAN housenumber 11102_0028_00018 (Licence Ouverte), 18 Rue Frédéric Mistral 11250 Couffoulens. Not a verified entrance.",
     "wines": []
   },
   {
@@ -344564,7 +345242,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "37 Avenue Georges Brassens 11370 Leucate",
+    "lonlat": [
+      3.02332,
+      42.911529
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/retour-aux-sources,12641,408460.asp · RVF public address (37, avenue Georges Brassens, 11370 LEUCATE), checked 2026-12-20. BAN housenumber 11202_0105_00037 (Licence Ouverte), 37 Avenue Georges Brassens 11370 Leucate. Not a verified entrance.",
     "wines": []
   },
   {
@@ -344594,7 +345278,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "131 Impasse des Palmiers 30100 Alès",
+    "lonlat": [
+      4.109791,
+      44.1187
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,s-delafont,12670,4354255.asp · RVF public address (131, impasse des Palmiers, 30100 ALÈS), checked 2026-12-20. BAN housenumber 30007_1863_00131 (Licence Ouverte), 131 Impasse des Palmiers 30100 Alès. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4354255-languedoc-2bbf022d4",
@@ -344633,7 +345323,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "10 Avenue Marcelin Albert 34150 Gignac",
+    "lonlat": [
+      3.551492,
+      43.654714
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/tours-et-terroirs,10665,407443.asp · RVF public address (10 av  Marcellin Albert 34150 GIGNAC), checked 2026-12-20. BAN housenumber 34114_0081_00010 (Licence Ouverte), 10 Avenue Marcelin Albert 34150 Gignac. Not a verified entrance.",
     "wines": []
   },
   {
@@ -344708,7 +345404,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "30 Rue Ernest Cognacq 11100 Narbonne",
+    "lonlat": [
+      3.031902,
+      43.180405
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,vignobles-gilles-louvet,12670,4348315.asp · RVF public address (ZA Bonne Source, 30, rue Ernest-Cognacq, 11100 NARBONNE), checked 2026-12-20. BAN housenumber 11262_1301_00030 (Licence Ouverte), 30 Rue Ernest Cognacq 11100 Narbonne. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4348315-languedoc-premium-4963fdcd5",
@@ -344747,7 +345449,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "17 Rue Marcelin Albert 34120 Pézenas",
+    "lonlat": [
+      3.40957,
+      43.457124
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,villa-tempora-,12670,4388358.asp · RVF public address (17, rue Marcelin-Albert, 34120 PÉZENAS), checked 2026-12-20. BAN housenumber 34199_0776_00017 (Licence Ouverte), 17 Rue Marcelin Albert 34120 Pézenas. Not a verified entrance.",
     "wines": []
   },
   {
@@ -344852,7 +345560,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "72 Route de Montbrison 42130 Trelins",
+    "lonlat": [
+      4.010151,
+      45.732216
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,cave-des-vignerons-foreziens,12670,4408198.asp · RVF public address (72 Route Montbrison, 42130 TRELINS), checked 2026-12-20. BAN housenumber 42313_0070_00072 (Licence Ouverte), 72 Route de Montbrison 42130 Trelins. Not a verified entrance.",
     "wines": []
   },
   {
@@ -344906,7 +345620,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2 Route d’Issoire 63960 Veyre-Monton",
+    "lonlat": [
+      3.164735,
+      45.663924
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,cave-saint-verny,12647,406432.asp · RVF public address (2 Route d'Issoire 63960 VEYRE-MOUTON), checked 2026-12-20. BAN housenumber 63455_0026_00002 (Licence Ouverte), 2 Route d’Issoire 63960 Veyre-Monton. Not a verified entrance.",
     "wines": []
   },
   {
@@ -345006,7 +345726,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "19 Rue de Fouchault 37190 Vallères",
+    "lonlat": [
+      0.452413,
+      47.312908
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/caves-du-chateau-de-fouchault,10784,405652.asp · RVF public address (19, Fouchault, 37190 VALLÈRES), checked 2026-12-20. BAN housenumber 37264_hsozec_00019 (Licence Ouverte), 19 Rue de Fouchault 37190 Vallères. Not a verified entrance.",
     "wines": []
   },
   {
@@ -345021,7 +345747,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "839 Rue Marceau 49400 Saumur",
+    "lonlat": [
+      -0.075925,
+      47.251051
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,caves-louis-de-grenelle,12670,4469065.asp · RVF public address (839 Rue Marceau, 49400 SAUMUR), checked 2026-12-20. BAN housenumber 49328_1500_00839 (Licence Ouverte), 839 Rue Marceau 49400 Saumur. Not a verified entrance.",
     "wines": []
   },
   {
@@ -345036,7 +345768,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "3820 Route des Hauts de Chaume 49190 Val-du-Layon",
+    "lonlat": [
+      -0.649874,
+      47.335831
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/chateau-de-bellevue,10781,401900.asp · RVF public address (3820, route des Hauts de Chaume 49190 SAINT-AUBIN-DE-LUIGNÉ), checked 2026-12-20. BAN housenumber 49292_l1y6tn_03820 (Licence Ouverte), 3820 Route des Hauts de Chaume 49190 Val-du-Layon. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401900-anjou-8eb6af72a",
@@ -345123,7 +345861,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "54 Rue de la Croix de Chaintre 49400 Saumur",
+    "lonlat": [
+      -0.04763,
+      47.224832
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,chateau-de-chaintres,10780,408924.asp · RVF public address (54, rue de la Croix de Chaintres, 49400 DAMPIERRE SUR LOIRE), checked 2026-12-20. BAN housenumber 49328_cz9y4t_00054 (Licence Ouverte), 54 Rue de la Croix de Chaintre 49400 Saumur. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408924-saumur-champigny-les-ellettes-dea676e74",
@@ -345530,7 +346274,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "47 Voie de la Charmoise 41700 Cour-Cheverny",
+    "lonlat": [
+      1.509583,
+      47.497703
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/christian-tessier-et-fils,10752,406614.asp · RVF public address (47, voie Charmoise, 41700 COUR-CHEVERNY), checked 2026-12-20. BAN housenumber 41067_0031_00047 (Licence Ouverte), 47 Voie de la Charmoise 41700 Cour-Cheverny. Not a verified entrance.",
     "wines": []
   },
   {
@@ -345590,7 +346340,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "70 Rue du Colonel Rol-Tanguy 41150 Monteaux",
+    "lonlat": [
+      1.12801,
+      47.495811
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/clos-de-la-briderie,10785,401205.asp · RVF public address (70, rue du Colonel Rol-Tanguy, 41150 MONTEAUX), checked 2026-12-20. BAN housenumber 41144_0030_00070 (Licence Ouverte), 70 Rue du Colonel Rol-Tanguy 41150 Monteaux. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401205-touraine-clos-de-la-briderie-b0630a76f",
@@ -345614,7 +346370,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "46 Avenue Saint-Vincent 37140 Saint-Nicolas-de-Bourgueil",
+    "lonlat": [
+      0.126707,
+      47.284128
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/clos-des-quarterons,10775,404228.asp · RVF public address (46, Avenue Saint-Vincent 37140 SAINT-NICOLAS-DE-BOURGUEUIL), checked 2026-12-20. BAN housenumber 37228_0215_00046 (Licence Ouverte), 46 Avenue Saint-Vincent 37140 Saint-Nicolas-de-Bourgueil. Not a verified entrance.",
     "wines": []
   },
   {
@@ -345644,7 +346406,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "560 Rue Saint Fiacre 45370 Mareau-aux-Prés",
+    "lonlat": [
+      1.800494,
+      47.846943
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,clos-saint-fiacre,12670,4252120.asp · RVF public address (560, rue de Saint-Fiacre, 45370 MAREAU-AUX-PRÈS), checked 2026-12-20. BAN housenumber 45196_0261_00560 (Licence Ouverte), 560 Rue Saint Fiacre 45370 Mareau-aux-Prés. Not a verified entrance.",
     "wines": []
   },
   {
@@ -345715,7 +346483,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "243 Rue Jean Jaurés 41130 Meusnes",
+    "lonlat": [
+      1.498736,
+      47.249566
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/denis-bardon,10789,409339.asp · RVF public address (243, rue Jean-Jaurès, 41130 MEUSNES), checked 2026-12-20. BAN housenumber 41139_0070_00243 (Licence Ouverte), 243 Rue Jean Jaurés 41130 Meusnes. Not a verified entrance.",
     "wines": []
   },
   {
@@ -345754,7 +346528,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "58 Rue de Chenonceaux 37270 Saint-Martin-le-Beau",
+    "lonlat": [
+      0.914579,
+      47.354019
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-alain-joulin,10759,405656.asp · RVF public address (58, rue de Chenonceaux, 37270 SAIN-MARTIN-DE-BEAU), checked 2026-12-20. BAN housenumber 37225_0050_00058 (Licence Ouverte), 58 Rue de Chenonceaux 37270 Saint-Martin-le-Beau. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405656-saumur-champigny-7a465d356",
@@ -345956,7 +346736,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "1 Impasse le Bourg 37190 Cheillé",
+    "lonlat": [
+      0.40757,
+      47.259501
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/la-cave-des-vallees,10784,404222.asp · RVF public address (1, impasse Le Bourg, 37190 CHEILLÉ), checked 2026-12-20. BAN housenumber 37067_z65l4z_00001 (Licence Ouverte), 1 Impasse le Bourg 37190 Cheillé. Not a verified entrance.",
     "wines": []
   },
   {
@@ -346232,7 +347018,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "16 Voie de la Marigonnerie 41700 Cour-Cheverny",
+    "lonlat": [
+      1.464708,
+      47.518891
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-benoit-daridan,10752,406611.asp · RVF public address (Domaine Benoit Daridan, 16, voie de la Marigonnerie, 41700 COUR-CHEVERNY), checked 2026-12-20. BAN housenumber 41067_0118_00016 (Licence Ouverte), 16 Voie de la Marigonnerie 41700 Cour-Cheverny. Not a verified entrance.",
     "wines": []
   },
   {
@@ -346348,7 +347140,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "315 Route de Montsoreau (Dampierre-sur-Loire) 49400 Saumur",
+    "lonlat": [
+      -0.034957,
+      47.244757
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-sebastien-bobinet,12670,4254403.asp · RVF public address (315, route de Montsoreau 49400 SAUMUR), checked 2026-12-20. BAN housenumber 49328_8s9bbc_00315 (Licence Ouverte), 315 Route de Montsoreau (Dampierre-sur-Loire) 49400 Saumur. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4254403-saumur-champigny-greta-carbo-db2a2b4a9",
@@ -346396,7 +347194,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "5 Rue de l’Orangerie 41100 Thoré-la-Rochette",
+    "lonlat": [
+      0.968062,
+      47.785154
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-brazilier,12670,4343614.asp · RVF public address (5, rue de l'Orangerie, 41100 THORE-LA-ROCHETTE), checked 2026-12-20. BAN housenumber 41259_0093_00005 (Licence Ouverte), 5 Rue de l’Orangerie 41100 Thoré-la-Rochette. Not a verified entrance.",
     "wines": []
   },
   {
@@ -346488,7 +347292,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "105 Rue Saint Exupéry 18520 Avord",
+    "lonlat": [
+      2.636544,
+      47.040076
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-bruno-lecomte,12670,4390686.asp · RVF public address (105, rue Saint-Exupéry 18520 AVORD), checked 2026-12-20. BAN housenumber 18018_0091_00105 (Licence Ouverte), 105 Rue Saint Exupéry 18520 Avord. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4390686-chateaumeillant-09345746e",
@@ -346665,7 +347475,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "8 Route de Saint Pierre de Jards 36260 Reuilly",
+    "lonlat": [
+      2.029929,
+      47.089591
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-claude-lafond,10772,402543.asp · RVF public address (8, route de Saint-Pierre-de-Jards, Le Bois Saint-Denis, 36260 REUILLY), checked 2026-12-20. BAN housenumber 36171_0177_00008 (Licence Ouverte), 8 Route de Saint Pierre de Jards 36260 Reuilly. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402543-reuilly-cuvee-andre-0b113e169",
@@ -346853,7 +347669,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "981 Route du Carroi de Bourges 72340 Lhomme",
+    "lonlat": [
+      0.553057,
+      47.771372
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-belliviere,10757,401238.asp · RVF public address (981, route du Carroi de Bourges, Bellivière, 72340 LHOMME), checked 2026-12-20. BAN housenumber 72161_pl8ic7_00981 (Licence Ouverte), 981 Route du Carroi de Bourges 72340 Lhomme. Not a verified entrance.",
     "wines": []
   },
   {
@@ -346920,7 +347742,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "102 Rue d'Anjou 49540 Terranjou",
+    "lonlat": [
+      -0.429257,
+      47.237063
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-de-flines,10737,407239.asp · RVF public address (102 rue d'Anjou, 49540 MARTIGNÉ-BRIAND), checked 2026-12-20. BAN housenumber 49086_0157_00102 (Licence Ouverte), 102 Rue d'Anjou 49540 Terranjou. Not a verified entrance.",
     "wines": []
   },
   {
@@ -346994,7 +347822,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "102 L’Aujardière 44310 Saint-Philbert-de-Grand-Lieu",
+    "lonlat": [
+      -1.602738,
+      47.011602
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-l-aujardiere,12670,4355577.asp · RVF public address (102, L'Aujardière, 44310 SAINT-PHILIBERT-DE-GRAND-LIEU), checked 2026-12-20. BAN housenumber 44188_m0jthf_00102 (Licence Ouverte), 102 L’Aujardière 44310 Saint-Philbert-de-Grand-Lieu. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4355577-gros-plant-du-nantais-bon-plan-525bd67bb",
@@ -347057,7 +347891,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "26 Rue Dorothée de Dino 37130 Coteaux-sur-Loire",
+    "lonlat": [
+      0.311657,
+      47.287185
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-l-oubliee,12670,4254430.asp · RVF public address (26, rue Dorothée-de-Dino, 37130 SAINT-PATRICE), checked 2026-12-20. BAN housenumber 37232_0045_00026 (Licence Ouverte), 26 Rue Dorothée de Dino 37130 Coteaux-sur-Loire. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4254430-bourgueil-3403bd884",
@@ -347294,7 +348134,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Rue de la Fontaine de Cix 49260 Le Puy-Notre-Dame",
+    "lonlat": [
+      -0.24136,
+      47.116804
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-la-girardrie,12670,4469095.asp · RVF public address (1, rue de la Fontaine-de-Cix, 49260 LE-PUY-NOTRE-DAME), checked 2026-12-20. BAN housenumber 49253_0167_00001 (Licence Ouverte), 1 Rue de la Fontaine de Cix 49260 Le Puy-Notre-Dame. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4469095-saumur-instinct-d9e9a0e23",
@@ -347333,7 +348179,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "128 la Hallopiere 44690 Monnières",
+    "lonlat": [
+      -1.372156,
+      47.13194
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-de-la-hallopiere,12661,403397.asp · RVF public address (128, La Hallopière, 44690 MONNIÈRES), checked 2026-12-20. BAN housenumber 44100_4iq7em_00128 (Licence Ouverte), 128 la Hallopiere 44690 Monnières. Not a verified entrance.",
     "wines": []
   },
   {
@@ -347800,7 +348652,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "45 Rue d’Asnières 41150 Veuzain-sur-Loire",
+    "lonlat": [
+      1.192944,
+      47.503327
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-des-cailloux,10785,402558.asp · RVF public address (Domaine des Cailloux, 45 rue d’Asnières, BP 20, 41150 ONZAIN), checked 2026-12-20. BAN housenumber 41167_0008_00045 (Licence Ouverte), 45 Rue d’Asnières 41150 Veuzain-sur-Loire. Not a verified entrance.",
     "wines": []
   },
   {
@@ -348019,7 +348877,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "3 Rue du Petit Coteau 37210 Vouvray",
+    "lonlat": [
+      0.796354,
+      47.411898
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-des-lauriers,10796,403261.asp · RVF public address (3, rue du Petit coteau, 37210 VOUVRAY), checked 2026-12-20. BAN housenumber 37281_0690_00003 (Licence Ouverte), 3 Rue du Petit Coteau 37210 Vouvray. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-403261-vouvray-demi-sec-0f3d5824a",
@@ -348658,7 +349522,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "7 Rue du Plessis 44860 Pont-Saint-Martin",
+    "lonlat": [
+      -1.57975,
+      47.119887
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-du-moulin,10755,408051.asp · RVF public address (7, rue du Plessis, 44860 PONT SAINT-MARTIN), checked 2026-12-20. BAN housenumber 44130_0281_00007 (Licence Ouverte), 7 Rue du Plessis 44860 Pont-Saint-Martin. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408051-gros-plant-f8ae6745b",
@@ -348990,7 +349860,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "36 Rue de l'Eglise (Chacé) 49400 Bellevigne-les-Châteaux",
+    "lonlat": [
+      -0.073215,
+      47.214442
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-fabien-duveau,10778,4021254.asp · RVF public address (36, rue de l'église Chacé 49400 BELLEVIGNE-LES-CHÂTEAUX), checked 2026-12-20. BAN housenumber 49060_pi4rh6_00036 (Licence Ouverte), 36 Rue de l'Eglise (Chacé) 49400 Bellevigne-les-Châteaux. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4021254-saumur-champigny-bourg-a706201ea",
@@ -349181,7 +350057,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "184 Coteau de Venise 37210 Noizay",
+    "lonlat": [
+      0.886321,
+      47.421361
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-florent-cosme,12670,4344567.asp · RVF public address (184, Coteau de Venise, 37210 NOIZAY), checked 2026-12-20. BAN housenumber 37171_x016_00184 (Licence Ouverte), 184 Coteau de Venise 37210 Noizay. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4344567-vouvray-champs-rougets-89e536cdc",
@@ -349651,7 +350533,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "16 Rue de Clermont 42130 Boën-sur-Lignon",
+    "lonlat": [
+      4.00093,
+      45.747318
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-francois-reumont,12670,4465201.asp · RVF public address (16, rue de Clermont 42130 BOËN), checked 2026-12-20. BAN housenumber 42019_0100_00016 (Licence Ouverte), 16 Rue de Clermont 42130 Boën-sur-Lignon. Not a verified entrance.",
     "wines": []
   },
   {
@@ -350007,7 +350895,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "74 Rue du Bourg 37420 Savigny-en-Véron",
+    "lonlat": [
+      0.146898,
+      47.204916
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-jean-maurice-raffault,10742,404231.asp · RVF public address (74, rue du Bourg 37420 SAVIGNY-EN-VÉRON), checked 2026-12-20. BAN housenumber 37242_0132_00074 (Licence Ouverte), 74 Rue du Bourg 37420 Savigny-en-Véron. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-404231-chinon-clos-de-l-hospice-6e6a29ac1",
@@ -350149,7 +351043,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "19 Route du Plessis 37140 Chouzé-sur-Loire",
+    "lonlat": [
+      0.133455,
+      47.257255
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-jerome-godefroy,10736,409332.asp · RVF public address (19, Le Plessis, 37140 CHOUZE-SUR-LOIRE), checked 2026-12-20. BAN housenumber 37074_0742_00019 (Licence Ouverte), 19 Route du Plessis 37140 Chouzé-sur-Loire. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-409332-bourgueil-reserve-gabin-614455cb5",
@@ -350535,7 +351435,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "64 Rue des Monts 49380 Bellevigne-en-Layon",
+    "lonlat": [
+      -0.542191,
+      47.301256
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-le-mont,10734,4021237.asp · RVF public address (64, rue des Monts, 49380 FAYE-D'ANJOU), checked 2026-12-20. BAN housenumber 49345_0300_00064 (Licence Ouverte), 64 Rue des Monts 49380 Bellevigne-en-Layon. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4021237-bonnezeaux-privilege-1060b2e16",
@@ -350895,7 +351801,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "38 Rue des Bouvineries 37270 Montlouis-sur-Loire",
+    "lonlat": [
+      0.875191,
+      47.391734
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-levasseur-alex-mathur,10759,405658.asp · RVF public address (38, rue de Bouvineries, Husseau, Husseau 37270 MONTLOUIS), checked 2026-12-20. BAN housenumber 37156_0089_00038 (Licence Ouverte), 38 Rue des Bouvineries 37270 Montlouis-sur-Loire. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405658-touraine-les-carnutes-65a9dab0b",
@@ -350982,7 +351894,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "28 Route de Reuilly 18120 Quincy",
+    "lonlat": [
+      2.153957,
+      47.129891
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-lisiane-vilpellet,10771,409333.asp · RVF public address (28, route de Reuilly, 18120 QUINCY), checked 2026-12-20. BAN housenumber 18190_0053_00028 (Licence Ouverte), 28 Route de Reuilly 18120 Quincy. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-409333-quincy-82c9a0aa5",
@@ -351138,7 +352056,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "16 Chemin du Boulanger 36260 Reuilly",
+    "lonlat": [
+      2.026934,
+      47.088157
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-malbete,10772,408075.asp · RVF public address (16, chemin du Boulanger, 36260 REUILLY), checked 2026-12-20. BAN housenumber 36171_0023_00016 (Licence Ouverte), 16 Chemin du Boulanger 36260 Reuilly. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408075-reuilly-ae2149384",
@@ -351338,7 +352262,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "29 Route de Château-renault 37210 Vernou-sur-Brenne",
+    "lonlat": [
+      0.840636,
+      47.420204
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-michel-et-damien-pinon,12670,4463559.asp · RVF public address (29, route de Château-Renault, 37210 VERNOU-SUR-BRENNE), checked 2026-12-20. BAN housenumber 37270_0120_00029 (Licence Ouverte), 29 Route de Château-renault 37210 Vernou-sur-Brenne. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4463559-vouvray-tuffo-5543863a0",
@@ -351377,7 +352307,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "8 Rue des Vignes 37270 Saint-Martin-le-Beau",
+    "lonlat": [
+      0.897077,
+      47.367175
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-thierry-mosny,12670,4408095.asp · RVF public address (8, rue des Vignes, 37270 SAINT-MARTIN-LE-BEAU), checked 2026-12-20. BAN housenumber 37225_0255_00008 (Licence Ouverte), 8 Rue des Vignes 37270 Saint-Martin-le-Beau. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4408095-methode-traditionnelle-l-elegance-6af6c0822",
@@ -351558,7 +352494,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "7 Rue de la Gadouillère 37190 Rivarennes",
+    "lonlat": [
+      0.382343,
+      47.267372
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-nicolas-paget,12670,4386745.asp · RVF public address (7, route de la Gadouillere, 37190 RIVARENNES), checked 2026-12-20. BAN housenumber 37200_0243_00007 (Licence Ouverte), 7 Rue de la Gadouillère 37190 Rivarennes. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4386745-chinon-les-4-ferrures-6ca199432",
@@ -351582,7 +352524,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "5 Rue de la Gaudetterie 41100 Thoré-la-Rochette",
+    "lonlat": [
+      0.96495,
+      47.786004
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-patrice-colin,10750,401237.asp · RVF public address (5, rue de la Gaudetterie, 41100 THORÉ-LA-ROCHETTE), checked 2026-12-20. BAN housenumber 41259_0058_00005 (Licence Ouverte), 5 Rue de la Gaudetterie 41100 Thoré-la-Rochette. Not a verified entrance.",
     "wines": []
   },
   {
@@ -351716,7 +352664,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "15 Rue des Acacias 37210 Chançay",
+    "lonlat": [
+      0.869905,
+      47.458114
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-perrault-jadaud,12670,4408098.asp · RVF public address (15, rue des Acacias, 37210 CHANCAY), checked 2026-12-20. BAN housenumber 37052_0020_00015 (Licence Ouverte), 15 Rue des Acacias 37210 Chançay. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4408098-vouvray-bacchanales-74609a899",
@@ -352008,7 +352962,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "27 rue de la Crouzette 63119 Châteaugay",
+    "lonlat": [
+      3.088075,
+      45.854666
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-rougeyron,12647,406427.asp · RVF public address (27, rue de La Crouzette 63119 CHÂTEAUGAY), checked 2026-12-20. BAN housenumber 63099_0016_00027 (Licence Ouverte), 27 rue de la Crouzette 63119 Châteaugay. Not a verified entrance.",
     "wines": []
   },
   {
@@ -352038,7 +352998,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "13 Chemin de la Monnaie 49170 Savennières",
+    "lonlat": [
+      -0.641552,
+      47.387669
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-thibaud-boudignon,12670,4350730.asp · RVF public address (13, chemin de la Monnaie, 49170 SAVENNIÈRES), checked 2026-12-20. BAN housenumber 49329_0112_00013 (Licence Ouverte), 13 Chemin de la Monnaie 49170 Savennières. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4350730-anjou-e740aef70",
@@ -352255,7 +353221,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "3 Rue Reculée 41350 Vineuil",
+    "lonlat": [
+      1.404285,
+      47.608208
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaines-bellier,10741,406610.asp · RVF public address (3, rue Reculée 41350 VINEUIL), checked 2026-12-20. BAN housenumber 41295_0530_00003 (Licence Ouverte), 3 Rue Reculée 41350 Vineuil. Not a verified entrance.",
     "wines": []
   },
   {
@@ -352270,7 +353242,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "3 Rue Morains (Dampierre-sur-Loire) 49400 Saumur",
+    "lonlat": [
+      -0.023145,
+      47.240619
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaines-yves-drouineau,10778,401910.asp · RVF public address (3, rue Morains, 49400 DAMPIERRE-SUR-LOIRE), checked 2026-12-20. BAN housenumber 49328_c95t84_00003 (Licence Ouverte), 3 Rue Morains (Dampierre-sur-Loire) 49400 Saumur. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401910-saumur-champigny-clos-de-la-seignere-7117f6b61",
@@ -352408,7 +353386,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "60 Avenue du Petit Thouars 41100 Villiers-sur-Loir",
+    "lonlat": [
+      1.003792,
+      47.798991
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/la-cave-cooperative-du-vendomois,10750,407243.asp · RVF public address (60, avenue du Petit Thouars 41100 VILLIERS SUR LOIRE), checked 2026-12-20. BAN housenumber 41294_0260_00060 (Licence Ouverte), 60 Avenue du Petit Thouars 41100 Villiers-sur-Loir. Not a verified entrance.",
     "wines": []
   },
   {
@@ -352551,7 +353535,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "3 Rue Morains (Dampierre-sur-Loire) 49400 Saumur",
+    "lonlat": [
+      -0.023145,
+      47.240619
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,la-folie-luce,12670,4254396.asp · RVF public address (3, Rue Morains, Dampierre-sur-Loire 49400 SAUMUR), checked 2026-12-20. BAN housenumber 49328_c95t84_00003 (Licence Ouverte), 3 Rue Morains (Dampierre-sur-Loire) 49400 Saumur. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4254396-saumur-champigny-autrement-75c38c05c",
@@ -352742,7 +353732,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "38 Rue du puy notre dame 49700 Doué-en-Anjou",
+    "lonlat": [
+      -0.264994,
+      47.18768
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-du-pas-saint-martin,10737,406021.asp · RVF public address (38, rue du Puy Notre Dame, 49700 DOUÉ-LA-FONTAINE), checked 2026-12-20. BAN housenumber 49125_1031_00038 (Licence Ouverte), 38 Rue du puy notre dame 49700 Doué-en-Anjou. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406021-saumur-les-charbonnieres-835c863e3",
@@ -353072,7 +354068,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "9 Route de Bellevue 49190 Val-du-Layon",
+    "lonlat": [
+      -0.661735,
+      47.325192
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-du-clos-de-l-elu,10748,2015223.asp · RVF public address (9, route de Bellevue, Le Clos de l'Élu, 49190 SAINT-AUBIN-DE-LUIGNÉ), checked 2026-12-20. BAN housenumber 49292_0724_00009 (Licence Ouverte), 9 Route de Bellevue 49190 Val-du-Layon. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-2015223-anjou-l-aiglerie-9528e1939",
@@ -353227,7 +354229,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "18 Route de Cosne 18240 Sainte-Gemme-en-Sancerrois",
+    "lonlat": [
+      2.819162,
+      47.394955
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,berthier,12670,4408275.asp · RVF public address (18, rue de Cosne, 18240 SAINT-GEMME-EN-SANCERROIS), checked 2026-12-20. BAN housenumber 18208_0010_00018 (Licence Ouverte), 18 Route de Cosne 18240 Sainte-Gemme-en-Sancerrois. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4408275-coteaux-du-giennois-domaine-de-montbenoit-e730d47df",
@@ -353666,7 +354674,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Route du Plessis 37140 Chouzé-sur-Loire",
+    "lonlat": [
+      0.129279,
+      47.256744
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,vinotropie,10014,4284936.asp · RVF public address (1 Le Plessis, 37140 CHOUZÉ SUR LOIRE), checked 2026-12-20. BAN housenumber 37074_0742_00001 (Licence Ouverte), 1 Route du Plessis 37140 Chouzé-sur-Loire. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4284936-bourgueil-tsoin-tsoin-db6c8a075",
@@ -354011,7 +355025,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "410 Chemin de la Croix des Signaux 83740 La Cadière-d'Azur",
+    "lonlat": [
+      5.747287,
+      43.174025
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,chateau-de-pibarnon,10803,400185.asp · RVF public address (410, chemin de la Croix-des-Signaux, Château de Pibarnon, 83740 LA CADIÈRE-D'AZUR), checked 2026-12-20. BAN housenumber 83027_0550_00410 (Licence Ouverte), 410 Chemin de la Croix des Signaux 83740 La Cadière-d'Azur. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400185-le-rouge-063ecb139",
@@ -354099,7 +355119,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "367 Route des Oratoires 83330 Le Castellet",
+    "lonlat": [
+      5.755435,
+      43.221346
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/chateau-des-baumelles,10803,404168.asp · RVF public address (367, route des Oratoires, 83330 SAINTE-ANNE DU CASTELLET), checked 2026-12-20. BAN housenumber 83035_0277_00367 (Licence Ouverte), 367 Route des Oratoires 83330 Le Castellet. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-404168-bandol-9521a0ecc",
@@ -354283,7 +355309,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "1585 Chemin de l’Argile 83740 La Cadière-d'Azur",
+    "lonlat": [
+      5.763952,
+      43.180866
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/chateau-jean-pierre-gaussen,10803,400657.asp · RVF public address (1585, chemin de l’Argile, 83740 LA CADIÈRE-D’AZUR), checked 2026-12-20. BAN housenumber 83027_0038_01585 (Licence Ouverte), 1585 Chemin de l’Argile 83740 La Cadière-d'Azur. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400657-bandol-9521a0ecc",
@@ -355430,7 +356462,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "304 Chemin de Merlançon 83390 Puget-Ville",
+    "lonlat": [
+      6.168289,
+      43.274637
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-croix-rousse,12670,4344469.asp · RVF public address (304, chemin du Merlançon, Le Suvé du Vent, 83390 PUGET-VILLE), checked 2026-12-20. BAN housenumber 83100_0221_00304 (Licence Ouverte), 304 Chemin de Merlançon 83390 Puget-Ville. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4344469-cotes-de-provence-les-comes-5897bcfca",
@@ -356360,7 +357398,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "213 Chemin de Crémat 06200 Nice",
+    "lonlat": [
+      7.198606,
+      43.717148
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-de-toasc,10804,404260.asp · RVF public address (213, chemin de Crémat, 06200 NICE), checked 2026-12-20. BAN housenumber 06088_dqlu6a_00213 (Licence Ouverte), 213 Chemin de Crémat 06200 Nice. Not a verified entrance.",
     "wines": []
   },
   {
@@ -356375,7 +357419,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "67 Avenue Notre-Dame du Château 13103 Saint-Étienne-du-Grès",
+    "lonlat": [
+      4.771366,
+      43.782032
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-trevallon,12645,400679.asp · RVF public address (67, avenue Notre-Dame-du-Château, 13103 SAINT-ÉTIENNE-DU-GRÈS), checked 2026-12-20. BAN housenumber 13094_0180_00067 (Licence Ouverte), 67 Avenue Notre-Dame du Château 13103 Saint-Étienne-du-Grès. Not a verified entrance.",
     "wines": []
   },
   {
@@ -356497,7 +357547,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "227 Rue des Micocouliers 83330 Le Castellet",
+    "lonlat": [
+      5.774634,
+      43.177802
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-des-baguiers,10803,404169.asp · RVF public address (227 rue des Micocouliers, 83330 LE PLAN-DU-CASTELLET), checked 2026-12-20. BAN housenumber 83035_0238_00227 (Licence Ouverte), 227 Rue des Micocouliers 83330 Le Castellet. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-404169-bandol-9521a0ecc",
@@ -356732,7 +357788,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "267 Chemin de la Verdelaise 83270 Saint-Cyr-sur-Mer",
+    "lonlat": [
+      5.716797,
+      43.196606
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-du-cagueloup,10803,405139.asp · RVF public address (267, chemin de la Verdelaise 83270 SAINT-CYR-SUR-MER), checked 2026-12-20. BAN housenumber 83112_0505_00267 (Licence Ouverte), 267 Chemin de la Verdelaise 83270 Saint-Cyr-sur-Mer. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405139-bandol-9521a0ecc",
@@ -356890,7 +357952,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "254 Rue Robert Schumann 83130 La Garde",
+    "lonlat": [
+      6.030153,
+      43.143729
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-du-clos-de-la-procure,12670,4467182.asp · RVF public address (254, rue Robert-Schumann, 83130 LA GARDE), checked 2026-12-20. BAN housenumber 83062_2605_00254 (Licence Ouverte), 254 Rue Robert Schumann 83130 La Garde. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4467182-cotes-de-provence-la-cuvee-de-ee206d7e3",
@@ -356922,7 +357990,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "2020 Chemin du Deffends 83470 Saint-Maximin-la-Sainte-Baume",
+    "lonlat": [
+      5.833832,
+      43.446837
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-du-deffends,10808,400728.asp · RVF public address (2020, chemin du Deffends, 83470 SAINT-MAXIMIN-LA-SAINTE-BAUME), checked 2026-12-20. BAN housenumber 83116_0225_02020 (Licence Ouverte), 2020 Chemin du Deffends 83470 Saint-Maximin-la-Sainte-Baume. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400728-coteaux-varois-en-provence-372788137",
@@ -357361,7 +358435,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "2115 Chemin de l’Argile 83740 La Cadière-d'Azur",
+    "lonlat": [
+      5.767547,
+      43.177182
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-lafran-veyrolles,10803,400869.asp · RVF public address (2115, chemin de l’Argile, 83740 LA CADIÈRE-D’AZUR), checked 2026-12-20. BAN housenumber 83027_0038_02115 (Licence Ouverte), 2115 Chemin de l’Argile 83740 La Cadière-d'Azur. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400869-bandol-9521a0ecc",
@@ -357774,7 +358854,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "941 Ancienne Voie Aurelia 13210 Saint-Rémy-de-Provence",
+    "lonlat": [
+      4.855216,
+      43.78182
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-milan,12670,4254197.asp · RVF public address (941, Ancienne Voie Aurelia, Domaine Milan, 13210 SAINT-RÉMY-DE-PROVENCE), checked 2026-12-20. BAN housenumber 13100_9j2jau_00941 (Licence Ouverte), 941 Ancienne Voie Aurelia 13210 Saint-Rémy-de-Provence. Not a verified entrance.",
     "wines": []
   },
   {
@@ -357954,7 +359040,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "1525 Route des Arcs 83510 Lorgues",
+    "lonlat": [
+      6.373243,
+      43.477775
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-saint-jean-baptiste,10809,402770.asp · RVF public address (1525, route des Arcs, 83510 LORGUES), checked 2026-12-20. BAN housenumber 83072_0040_01525 (Licence Ouverte), 1525 Route des Arcs 83510 Lorgues. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402770-cotes-de-provence-cuvee-classique-4606c08ba",
@@ -358050,7 +359142,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "1617 Route de la Cadiere 83270 Saint-Cyr-sur-Mer",
+    "lonlat": [
+      5.72085,
+      43.196819
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-sorin,10803,403427.asp · RVF public address (1617, route de la Cadière-d'Azur, 83270 SAINT-CYR-SUR-MER), checked 2026-12-20. BAN housenumber 83112_0077_01617 (Licence Ouverte), 1617 Route de la Cadiere 83270 Saint-Cyr-sur-Mer. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-403427-bandol-9521a0ecc",
@@ -358274,7 +359372,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "601 Route des Mourvèdres 83330 Le Castellet",
+    "lonlat": [
+      5.776309,
+      43.191548
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaines-ott-domaines-ott-chateau-romassan,10803,401041.asp · RVF public address (601, route des Mourvèdres, 83330 LE CASTELLET), checked 2026-12-20. BAN housenumber 83035_0257_00601 (Licence Ouverte), 601 Route des Mourvèdres 83330 Le Castellet. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401041-bandol-9521a0ecc",
@@ -359035,7 +360139,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "153 Route départementale 900 66600 Rivesaltes",
+    "lonlat": [
+      2.90655,
+      42.792003
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,arnaud-de-villeneuve,12670,4257461.asp · RVF public address (153, RD 900, 66600 RIVESALTES), checked 2026-12-20. BAN housenumber 66164_cpm7ad_00153 (Licence Ouverte), 153 Route départementale 900 66600 Rivesaltes. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4257461-cotes-du-roussillon-villages-rd-900-65f1cd7fb",
@@ -359270,7 +360380,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "14 Avenue Maréchal Joffre 66390 Baixas",
+    "lonlat": [
+      2.815715,
+      42.752213
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/chateau-les-pins,10829,404608.asp · RVF public address (14, avenue Maréchal-Joffre, 66390 BAIXAS), checked 2026-12-20. BAN housenumber 66014_0100_00014 (Licence Ouverte), 14 Avenue Maréchal Joffre 66390 Baixas. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-404608-cotes-du-roussillon-villages-7ca144309",
@@ -359390,7 +360506,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "12 Rue de la Toulzane 11300 Limoux",
+    "lonlat": [
+      2.215631,
+      43.054782
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/chateau-saint-roch,12641,408725.asp · RVF public address (12 rue Toulzane, 11300 LIMOUX), checked 2026-12-20. BAN housenumber 11206_1430_00012 (Licence Ouverte), 12 Rue de la Toulzane 11300 Limoux. Not a verified entrance.",
     "wines": []
   },
   {
@@ -359525,7 +360647,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "6 Place Marcel Vié 66720 Latour-de-France",
+    "lonlat": [
+      2.654966,
+      42.768925
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,clos-du-rouge-gorge,10709,409295.asp · RVF public address (6, place Marcel-Vié, 66720 LATOUR-DE-FRANCE), checked 2026-12-20. BAN housenumber 66096_0193_00006 (Licence Ouverte), 6 Place Marcel Vié 66720 Latour-de-France. Not a verified entrance.",
     "wines": []
   },
   {
@@ -359540,7 +360668,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "10 Avenue Pierre Fabre 66650 Banyuls-sur-Mer",
+    "lonlat": [
+      3.133028,
+      42.480253
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/clos-saint-sebastien,10821,407151.asp · RVF public address (10, avenue Pierre-Fabre, 66650 BANYULS-SUR-MER), checked 2026-12-20. BAN housenumber 66016_0132_00010 (Licence Ouverte), 10 Avenue Pierre Fabre 66650 Banyuls-sur-Mer. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-407151-banyuls-futs-160dd218b",
@@ -359656,7 +360790,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "8 Rue Ludovic Ville 66600 Rivesaltes",
+    "lonlat": [
+      2.873352,
+      42.770975
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,clos-serre-romani,12670,4257099.asp · RVF public address (8, rue Ludovic Ville, 66600 RIVESALTES), checked 2026-12-20. BAN housenumber 66164_0690_00008 (Licence Ouverte), 8 Rue Ludovic Ville 66600 Rivesaltes. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4257099-cotes-du-roussillon-villages-le-schiste-03585110b",
@@ -359688,7 +360828,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "9 Rue du Figuier 66450 Pollestres",
+    "lonlat": [
+      2.865912,
+      42.636949
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,corinne-et-damien-deneufbourg,12670,4257215.asp · RVF public address (9, rue du figuier, 66450 POLLESTRES), checked 2026-12-20. BAN housenumber 66144_0060_00009 (Licence Ouverte), 9 Rue du Figuier 66450 Pollestres. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4257215-cotes-du-roussillon-640d6fede",
@@ -359712,7 +360858,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "3 Rue Alphonse Daudet 66650 Banyuls-sur-Mer",
+    "lonlat": [
+      3.127197,
+      42.484365
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,coume-del-mas,10821,406575.asp · RVF public address (3, rue Alphonse-Daudet, 66650 BANYULS-SUR-MER), checked 2026-12-20. BAN housenumber 66016_0016_00003 (Licence Ouverte), 3 Rue Alphonse Daudet 66650 Banyuls-sur-Mer. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406575-folio-d5332b69f",
@@ -359745,7 +360897,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "18 Avenue Jean Moulin 66220 Saint-Paul-de-Fenouillet",
+    "lonlat": [
+      2.507065,
+      42.810906
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-arcadie,12670,4348243.asp · RVF public address (18, Avenue Jean-Moulin, 66220 SAINT-PAUL-DE-FENOUILLET), checked 2026-12-20. BAN housenumber 66187_0142_00018 (Licence Ouverte), 18 Avenue Jean Moulin 66220 Saint-Paul-de-Fenouillet. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4348243-cotes-du-roussillon-villages-7ca144309",
@@ -359862,7 +361020,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "56 Avenue Général de Gaulle 66650 Banyuls-sur-Mer",
+    "lonlat": [
+      3.129102,
+      42.479243
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-bruno-duchene,10823,4021456.asp · RVF public address (56, avenue Général-de-Gaulle, 66650 BANYULS-SUR-MER), checked 2026-12-20. BAN housenumber 66016_0160_00056 (Licence Ouverte), 56 Avenue Général de Gaulle 66650 Banyuls-sur-Mer. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4021456-banyuls-le-banyuls-de-moman-587d0af6c",
@@ -360126,7 +361290,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "67 Avenue Paul Reig 66200 Elne",
+    "lonlat": [
+      2.97678,
+      42.594765
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-de-cordelle,10824,406444.asp · RVF public address (67, avenue Paul Reig, 66200 ELNE), checked 2026-12-20. BAN housenumber 66065_0900_00067 (Licence Ouverte), 67 Avenue Paul Reig 66200 Elne. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406444-cotes-du-roussillon-640d6fede",
@@ -360150,7 +361320,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "4 Rue des Pyrenees 66600 Calce",
+    "lonlat": [
+      2.753712,
+      42.758932
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-l-horizon,10709,409277.asp · RVF public address (4, rue des Pyrenées, 66600 CALCE), checked 2026-12-20. BAN housenumber 66030_2200_00004 (Licence Ouverte), 4 Rue des Pyrenees 66600 Calce. Not a verified entrance.",
     "wines": []
   },
   {
@@ -360440,7 +361616,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Cami de la Cantarana 66300 Sainte-Colombe-de-la-Commanderie",
+    "lonlat": [
+      2.746925,
+      42.614059
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-des-ormes,12670,4257350.asp · RVF public address (1, Cami de Cantarana 66300 SAINTE-COLOMBE-DE-LA-COMMANDERIE), checked 2026-12-20. BAN housenumber 66170_oztua7_00001 (Licence Ouverte), 1 Cami de la Cantarana 66300 Sainte-Colombe-de-la-Commanderie. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4257350-cotes-du-roussillon-la-garrigue-d8cd95929",
@@ -360818,7 +362000,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "28 Rue Francois Arago 66220 Saint-Paul-de-Fenouillet",
+    "lonlat": [
+      2.502881,
+      42.810379
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-jorel,10728,406724.asp · RVF public address (28, rue Arago, 66220 SAINT-PAUL-DE-FENOUILLET), checked 2026-12-20. BAN housenumber 66187_0021_00028 (Licence Ouverte), 28 Rue Francois Arago 66220 Saint-Paul-de-Fenouillet. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406724-cotes-du-roussillon-villages-7ca144309",
@@ -360866,7 +362054,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "19 Route de Perpignan 66380 Pia",
+    "lonlat": [
+      2.908938,
+      42.739086
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-la-toupie,12670,4354792.asp · RVF public address (19, route de Perpignan, 66380 PIA), checked 2026-12-20. BAN housenumber 66141_0253_00019 (Licence Ouverte), 19 Route de Perpignan 66380 Pia. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4354792-cotes-du-roussillon-pirouette-4ec185543",
@@ -360930,7 +362124,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "12 Route de Madeloc 66190 Collioure",
+    "lonlat": [
+      3.073369,
+      42.527422
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-la-tour-vieille,10823,400865.asp · RVF public address (12, route de Madeloc, 66190 COLLIOURE), checked 2026-12-20. BAN housenumber 66053_0156_00012 (Licence Ouverte), 12 Route de Madeloc 66190 Collioure. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400865-banyuls-a7dffa3b8",
@@ -361202,7 +362402,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "10 Rue Gilbert Salamo 11510 Fitou",
+    "lonlat": [
+      2.974829,
+      42.892521
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-les-enfants-sauvages,12670,4388089.asp · RVF public address (10, rue Gilbert-Salamo, 11510 FITOU), checked 2026-12-20. BAN housenumber 11144_0055_00010 (Licence Ouverte), 10 Rue Gilbert Salamo 11510 Fitou. Not a verified entrance.",
     "wines": []
   },
   {
@@ -361933,7 +363139,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2 Rue Pierre Lefranc 66390 Baixas",
+    "lonlat": [
+      2.808104,
+      42.749046
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-vidal,12670,4350885.asp · RVF public address (2, rue Pierre-Lefranc, 66390 BAIXAS), checked 2026-12-20. BAN housenumber 66014_0105_00002 (Licence Ouverte), 2 Rue Pierre Lefranc 66390 Baixas. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4350885-cotes-du-roussillon-cuvee-valentine-f251f654a",
@@ -361965,7 +363177,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "19 Avenue du Docteur Torreilles 66310 Estagel",
+    "lonlat": [
+      2.697051,
+      42.773212
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-vinci,12670,4260108.asp · RVF public address (19, rue du Docteur-Torreilles, 66310 ESTAGEL), checked 2026-12-20. BAN housenumber 66071_0067_00019 (Licence Ouverte), 19 Avenue du Docteur Torreilles 66310 Estagel. Not a verified entrance.",
     "wines": []
   },
   {
@@ -362004,7 +363222,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "501 Avenue des Fenouilledes 66220 Prugnanes",
+    "lonlat": [
+      2.437312,
+      42.820333
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-le-soula,12660,406233.asp · RVF public address (501, avenue des Fenouilledes, Le Soula, 66220 PRUGNANES), checked 2026-12-20. BAN housenumber 66152_0260_00501 (Licence Ouverte), 501 Avenue des Fenouilledes 66220 Prugnanes. Not a verified entrance.",
     "wines": []
   },
   {
@@ -362189,7 +363413,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "128 Avenue Jean Jaurès 66460 Maury",
+    "lonlat": [
+      2.587922,
+      42.809739
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/les-vignerons-de-maury,10827,400024.asp · RVF public address (128, avenue Jean-Jaurès, 66460 MAURY), checked 2026-12-20. BAN housenumber 66107_0086_00128 (Licence Ouverte), 128 Avenue Jean Jaurès 66460 Maury. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400024-cotes-du-roussillon-villages-president-bories-cdc8572a1",
@@ -362311,7 +363541,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "1 Avenue du Canigou 66370 Pézilla-la-Rivière",
+    "lonlat": [
+      2.766053,
+      42.695395
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/les-vignerons-de-pezilla-la-riviere,10825,404618.asp · RVF public address (1, avenue du Canigou, 66370 PÉZILLA-LA-RIVIÈRE), checked 2026-12-20. BAN housenumber 66140_0020_00001 (Licence Ouverte), 1 Avenue du Canigou 66370 Pézilla-la-Rivière. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-404618-cotes-du-roussillon-villages-7ca144309",
@@ -362350,7 +363586,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "6 Avenue de la Gare 66320 Vinça",
+    "lonlat": [
+      2.529499,
+      42.647991
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,les-vignerons-de-terres-romanes,12670,4390136.asp · RVF public address (6, avenue de la gare 66320 VINCA), checked 2026-12-20. BAN housenumber 66230_0135_00006 (Licence Ouverte), 6 Avenue de la Gare 66320 Vinça. Not a verified entrance.",
     "wines": []
   },
   {
@@ -362539,7 +363781,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2 Route de Caladroy 66720 Bélesta",
+    "lonlat": [
+      2.606214,
+      42.718851
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,riberach,12670,4260103.asp · RVF public address (2, route de Caladroy, 66720 BÉLESTA), checked 2026-12-20. BAN housenumber 66019_0021_00002 (Licence Ouverte), 2 Route de Caladroy 66720 Bélesta. Not a verified entrance.",
     "wines": []
   },
   {
@@ -362554,7 +363802,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "3 Rue Alphonse Daudet 66650 Banyuls-sur-Mer",
+    "lonlat": [
+      3.127197,
+      42.484365
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,tramontane-wines,12670,4257325.asp · RVF public address (3, rue Daudet, 66650 BANYULS-SUR-MER), checked 2026-12-20. BAN housenumber 66016_0016_00003 (Licence Ouverte), 3 Rue Alphonse Daudet 66650 Banyuls-sur-Mer. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4257325-cotes-du-roussillon-640d6fede",
@@ -362578,7 +363832,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "14 Avenue Maréchal Joffre 66390 Baixas",
+    "lonlat": [
+      2.815715,
+      42.752213
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/dom-brial,10828,400527.asp · RVF public address (14, Avenue Maréchal-Joffre, 66390 BAIXAS), checked 2026-12-20. BAN housenumber 66014_0100_00014 (Licence Ouverte), 14 Avenue Maréchal Joffre 66390 Baixas. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400527-cotes-du-rousillon-villages-32a5b1f3c",
@@ -362885,7 +364145,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "283 Route des chenevaz 74130 Ayse",
+    "lonlat": [
+      6.448836,
+      46.078378
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-belluard,10840,406912.asp · RVF public address (283, Les Chenevaz, 74130 AYSE), checked 2026-12-20. BAN housenumber 74024_0058_00283 (Licence Ouverte), 283 Route des chenevaz 74130 Ayse. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406912-vin-de-savoie-mondeuse-5cddbb477",
@@ -363130,7 +364396,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "116 Chemin des Moulins 73000 Chambéry",
+    "lonlat": [
+      5.930085,
+      45.569999
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-claude-marandon,10834,400602.asp · RVF public address (116, chemin des Moulins, 73000 CHAMBÉRY), checked 2026-12-20. BAN housenumber 73065_2830_00116 (Licence Ouverte), 116 Chemin des Moulins 73000 Chambéry. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400602-roussette-de-savoie-anne-de-chypre-df6d8a7f0",
@@ -363232,7 +364504,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "72 Impasse de la pierre marquée 73250 Fréterive",
+    "lonlat": [
+      6.197482,
+      45.579979
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-des-ardoisieres,10838,408980.asp · RVF public address (72, impasse de la Pierre-Marquée, Le Villard, 73250 FRÉTERIVE), checked 2026-12-20. BAN housenumber 73120_0410_00072 (Licence Ouverte), 72 Impasse de la pierre marquée 73250 Fréterive. Not a verified entrance.",
     "wines": []
   },
   {
@@ -363247,7 +364525,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "25 Imp du Vieux Pressoir 73170 Jongieux",
+    "lonlat": [
+      5.798282,
+      45.740877
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-dupasquier,10840,400741.asp · RVF public address (25, impasse du Vieux-Pressoir, Aimavigne, 73170 JONGIEUX), checked 2026-12-20. BAN housenumber 73140_0280_00025 (Licence Ouverte), 25 Imp du Vieux Pressoir 73170 Jongieux. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400741-vin-de-savoie-gamay-016704449",
@@ -363951,7 +365235,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "225 Chemin du chalet 74140 Loisin",
+    "lonlat": [
+      6.31508,
+      46.289672
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-le-chalet,10833,405995.asp · RVF public address (225, chemin du Chalet, 74140 LOISIN), checked 2026-12-20. BAN housenumber 74150_0340_00225 (Licence Ouverte), 225 Chemin du chalet 74140 Loisin. Not a verified entrance.",
     "wines": []
   },
   {
@@ -363990,7 +365280,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "90 Chemin des buis 73800 Arbin",
+    "lonlat": [
+      6.06482,
+      45.505922
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-louis-magnin,10840,400886.asp · RVF public address (90, chemin des Buis, 73800 ARBIN), checked 2026-12-20. BAN housenumber 73018_0003_00090 (Licence Ouverte), 90 Chemin des buis 73800 Arbin. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400886-vin-de-savoie-arbin-mondeuse-8f3862cc8",
@@ -365039,7 +366335,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "405 Route de Mondot 31620 Villaudric",
+    "lonlat": [
+      1.444593,
+      43.829164
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,chateau-bonnet,12670,4343227.asp · RVF public address (405, route de Mondot, 31620 VILLAUDRIC), checked 2026-12-20. BAN housenumber 31581_0017_00405 (Licence Ouverte), 405 Route de Mondot 31620 Villaudric. Not a verified entrance.",
     "wines": []
   },
   {
@@ -365151,7 +366453,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "103 Chemin de Boujac 82370 Campsas",
+    "lonlat": [
+      1.33934,
+      43.881613
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,chateau-carrol-de-bellel,12670,4391344.asp · RVF public address (103, chemin de Boujac 82370 CAMPSAS), checked 2026-12-20. BAN housenumber 82027_0050_00103 (Licence Ouverte), 103 Chemin de Boujac 82370 Campsas. Not a verified entrance.",
     "wines": []
   },
   {
@@ -365220,7 +366528,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1755 Chemin de Bonneval 82370 Labastide-Saint-Pierre",
+    "lonlat": [
+      1.327581,
+      43.921491
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,chateau-de-belaygues,12670,4259049.asp · RVF public address (1755 Chemin de Bonneval, 82370 LABASTIDE-SAINT-PIERRE), checked 2026-12-20. BAN housenumber 82079_0016_01755 (Licence Ouverte), 1755 Chemin de Bonneval 82370 Labastide-Saint-Pierre. Not a verified entrance.",
     "wines": []
   },
   {
@@ -365312,7 +366626,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "330 Route de la Chapelle de Rousse 64290 Gan",
+    "lonlat": [
+      -0.409817,
+      43.249637
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/chateau-de-jurque,10014,4294515.asp · RVF public address (330, route de La Chapelle-de-Rousse, 64290 GAN), checked 2026-12-20. BAN housenumber 64230_0510_00330 (Licence Ouverte), 330 Route de la Chapelle de Rousse 64290 Gan. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4294515-jurancon-moelleux-tendresse-f69d2c37e",
@@ -365486,7 +366806,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "21 Route de Peyrel 24130 Prigonrieux",
+    "lonlat": [
+      0.395503,
+      44.886566
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,chateau-de-peyrel,12670,4474633.asp · RVF public address (21, route de Peyrel, 24130 PRINGONRIEUX), checked 2026-12-20. BAN housenumber 24340_0097_00021 (Licence Ouverte), 21 Route de Peyrel 24130 Prigonrieux. Not a verified entrance.",
     "wines": []
   },
   {
@@ -365531,7 +366857,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "39 Route du Roc 24230 Lamothe-Montravel",
+    "lonlat": [
+      0.039971,
+      44.859886
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,chateau-du-grand-roc-,12670,4351053.asp · RVF public address (39, route du Roc, 24230 LAMOTHE-MONTRAVEL), checked 2026-12-20. BAN housenumber 24226_0149_00039 (Licence Ouverte), 39 Route du Roc 24230 Lamothe-Montravel. Not a verified entrance.",
     "wines": []
   },
   {
@@ -365683,7 +367015,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "8 Route de Haute-Borie 46700 Soturac",
+    "lonlat": [
+      1.015955,
+      44.495718
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/chateau-haute-borie,10847,408479.asp · RVF public address (8, route de Haute-Borie 46700 SOTURAC), checked 2026-12-20. BAN housenumber 46307_0078_00008 (Licence Ouverte), 8 Route de Haute-Borie 46700 Soturac. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408479-cahors-4cd5f1efd",
@@ -365907,7 +367245,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "100 Route de la Forge Basile 24240 Razac-de-Saussignac",
+    "lonlat": [
+      0.283697,
+      44.805809
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/chateau-le-payral,10844,405474.asp · RVF public address (100, route de la Forge Basile 24240 RAZAC-DE-SAUSSIGNAC), checked 2026-12-20. BAN housenumber 24349_n7xpqt_00100 (Licence Ouverte), 100 Route de la Forge Basile 24240 Razac-de-Saussignac. Not a verified entrance.",
     "wines": []
   },
   {
@@ -366120,7 +367464,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "6 Chemin Duviau 64350 Moncaup",
+    "lonlat": [
+      -0.037216,
+      43.472374
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/clos-baste,10863,401369.asp · RVF public address (6, chemin Duviau, Clos Basté 64350 MONCAUP), checked 2026-12-20. BAN housenumber 64390_0080_00006 (Licence Ouverte), 6 Chemin Duviau 64350 Moncaup. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401369-madiran-43e764cbb",
@@ -366536,7 +367886,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "31 Impasse de Coucombre 24130 Prigonrieux",
+    "lonlat": [
+      0.426657,
+      44.868534
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/chateau-combrillac,10849,407101.asp · RVF public address (31, impasse Coucombre, 24130 PRIGONRIEUX), checked 2026-12-20. BAN housenumber 24340_0038_00031 (Licence Ouverte), 31 Impasse de Coucombre 24130 Prigonrieux. Not a verified entrance.",
     "wines": []
   },
   {
@@ -366610,7 +367966,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "99 Impasse Oillakoinea 64220 Irouléguy",
+    "lonlat": [
+      -1.301004,
+      43.185937
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-arretxea,10859,404087.asp · RVF public address (99, impasse Oillakoinea, 64220 IROULÉGUY), checked 2026-12-20. BAN housenumber 64274_9zr9m4_00099 (Licence Ouverte), 99 Impasse Oillakoinea 64220 Irouléguy. Not a verified entrance.",
     "wines": []
   },
   {
@@ -366832,7 +368194,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "296 Chemin de la Fontaine du Roy 47200 Marmande",
+    "lonlat": [
+      0.181363,
+      44.521494
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-beyssac,12670,4413274.asp · RVF public address (296, Chemin de la Fontaine du Roy 47200 MARMANDE), checked 2026-12-20. BAN housenumber 47157_1864_00296 (Licence Ouverte), 296 Chemin de la Fontaine du Roy 47200 Marmande. Not a verified entrance.",
     "wines": []
   },
   {
@@ -367143,7 +368511,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "151 Chemin de Lescure 82370 Labastide-Saint-Pierre",
+    "lonlat": [
+      1.335419,
+      43.90528
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-de-lescure,12670,4355638.asp · RVF public address (151, chemin de Lescure, 82370 LABASTIDE-SAINT-PIERRE), checked 2026-12-20. BAN housenumber 82079_0109_00151 (Licence Ouverte), 151 Chemin de Lescure 82370 Labastide-Saint-Pierre. Not a verified entrance.",
     "wines": []
   },
   {
@@ -367416,7 +368790,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "2 Place de l'Hôtel de Ville 32250 Montréal",
+    "lonlat": [
+      0.200379,
+      43.95013
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-haut-campagnau,10880,2008667.asp · RVF public address (2, place de l'Hôtel-de-Ville, 32250 MONTRÉAL-DU-GERS), checked 2026-12-20. BAN housenumber 32290_0100_00002 (Licence Ouverte), 2 Place de l'Hôtel de Ville 32250 Montréal. Not a verified entrance.",
     "wines": []
   },
   {
@@ -367470,7 +368850,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "709 Route du Cros 12390 Goutrens",
+    "lonlat": [
+      2.39828,
+      44.43083
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-du-cros,10864,407398.asp · RVF public address (709, route du Cros, 12390 GOUTRENS), checked 2026-12-20. BAN housenumber 12111_2huz05_00709 (Licence Ouverte), 709 Route du Cros 12390 Goutrens. Not a verified entrance.",
     "wines": []
   },
   {
@@ -367515,7 +368901,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "747 Route de la Sauvetat 47120 Saint-Jean-de-Duras",
+    "lonlat": [
+      0.308984,
+      44.694621
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-du-grand-truchasson,10850,406040.asp · RVF public address (747, route de la Sauvetat 47120 SAINT-JEAN-DE-DURAS), checked 2026-12-20. BAN housenumber 47247_lcxh7d_00747 (Licence Ouverte), 747 Route de la Sauvetat 47120 Saint-Jean-de-Duras. Not a verified entrance.",
     "wines": []
   },
   {
@@ -367575,7 +368967,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "370 route du Baquey 47250 Cocumont",
+    "lonlat": [
+      0.037418,
+      44.450157
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-elian-da-ros,10854,404523.asp · RVF public address (370, route du Baquey, 47250 COCUMONT), checked 2026-12-20. BAN housenumber 47068_0051_00370 (Licence Ouverte), 370 route du Baquey 47250 Cocumont. Not a verified entrance.",
     "wines": []
   },
   {
@@ -367660,7 +369058,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "52 Avenue des Pyrénées 64270 Salies-de-Béarn",
+    "lonlat": [
+      -0.92532,
+      43.465865
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-guilhemas,10843,404495.asp · RVF public address (52, avenue des Pyrénées, 64270 SALIES-DE-BÉARN), checked 2026-12-20. BAN housenumber 64499_1480_00052 (Licence Ouverte), 52 Avenue des Pyrénées 64270 Salies-de-Béarn. Not a verified entrance.",
     "wines": []
   },
   {
@@ -367822,7 +369226,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1120 Route de Mique 24560 Boisse",
+    "lonlat": [
+      0.664395,
+      44.710518
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-julien-auroux,12670,4461709.asp · RVF public address (1120, route de Mique, 24560 BOISSE), checked 2026-12-20. BAN housenumber 24045_1h60fq_01120 (Licence Ouverte), 1120 Route de Mique 24560 Boisse. Not a verified entrance.",
     "wines": []
   },
   {
@@ -367837,7 +369247,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "4371 Route de Saurs 81800 Rabastens",
+    "lonlat": [
+      1.747921,
+      43.860548
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-l-enclos-des-braves,10856,408486.asp · RVF public address (4371, route de Saurs, Vertus, 81800 RABASTENS), checked 2026-12-20. BAN housenumber 81220_0340_04371 (Licence Ouverte), 4371 Route de Saurs 81800 Rabastens. Not a verified entrance.",
     "wines": []
   },
   {
@@ -367882,7 +369298,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "2803 Route de Madiran 32400 Viella",
+    "lonlat": [
+      -0.118558,
+      43.588647
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-laougue,10867,402189.asp · RVF public address (2803, route de Madiran, 32400 VIELLA), checked 2026-12-20. BAN housenumber 32463_0048_02803 (Licence Ouverte), 2803 Route de Madiran 32400 Viella. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402189-domaine-laougue-b9e93ed4b",
@@ -368081,7 +369503,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "3000 Route de Cordes 81600 Gaillac",
+    "lonlat": [
+      1.911089,
+      43.950936
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-laubarel,12670,4390535.asp · RVF public address (3000, Route De Cordes 81600 GAILLAC), checked 2026-12-20. BAN housenumber 81099_0685_03000 (Licence Ouverte), 3000 Route de Cordes 81600 Gaillac. Not a verified entrance.",
     "wines": []
   },
   {
@@ -368156,7 +369584,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "35 Chemin Saurou 64360 Monein",
+    "lonlat": [
+      -0.562382,
+      43.329945
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-nomboly-traydou,10861,408943.asp · RVF public address (35 chemin Saurou 64360 MONEIN), checked 2026-12-20. BAN housenumber 64393_1780_00035 (Licence Ouverte), 35 Chemin Saurou 64360 Monein. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408943-jurancon-202160866",
@@ -368212,7 +369646,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "102 Place de la Mairie 31340 Vacquiers",
+    "lonlat": [
+      1.479054,
+      43.778579
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,chateau-plaisance,10855,402713.asp · RVF public address (102, place de la Mairie, 31340 VACQUIERS), checked 2026-12-20. BAN housenumber 31563_0027_00102 (Licence Ouverte), 102 Place de la Mairie 31340 Vacquiers. Not a verified entrance.",
     "wines": []
   },
   {
@@ -368259,7 +369699,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "2833 Route de Lagrave 81600 Cadalen",
+    "lonlat": [
+      1.984026,
+      43.873378
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-rotier,10856,401304.asp · RVF public address (Petit-Nareye, 2833, route de Lagrave 81600 CADALEN), checked 2026-12-20. BAN housenumber 81046_0034_02833 (Licence Ouverte), 2833 Route de Lagrave 81600 Cadalen. Not a verified entrance.",
     "wines": []
   },
   {
@@ -368454,7 +369900,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "6 Avenue des Causses 12520 Aguessac",
+    "lonlat": [
+      3.09825,
+      44.153585
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/les-vignerons-des-gorges-du-tarn,10851,407395.asp · RVF public address (6 avenue des Causses, 12520 AGUESSAC), checked 2026-12-20. BAN housenumber 12002_0052_00006 (Licence Ouverte), 6 Avenue des Causses 12520 Aguessac. Not a verified entrance.",
     "wines": []
   },
   {
@@ -368484,7 +369936,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "30 Rue Saint-jean 40320 Geaune",
+    "lonlat": [
+      -0.381778,
+      43.638179
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,les-vignerons-landais,12670,4393443.asp · RVF public address (30, rue Saint-Jean 40320 GEAUME), checked 2026-12-20. BAN housenumber 40110_0130_00030 (Licence Ouverte), 30 Rue Saint-jean 40320 Geaune. Not a verified entrance.",
     "wines": []
   },
   {
@@ -368499,7 +369957,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "9 rue Ada Byron 64000 Pau",
+    "lonlat": [
+      -0.32854,
+      43.326156
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-lionel-osmin-et-cie,12670,4259606.asp · RVF public address (9, rue Ada Byron 64000 PAU), checked 2026-12-20. BAN housenumber 64445_0035_00009 (Licence Ouverte), 9 rue Ada Byron 64000 Pau. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4259606-cahors-4cd5f1efd",
@@ -368804,7 +370268,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "64 Chemin Uroulat 64360 Monein",
+    "lonlat": [
+      -0.597249,
+      43.311722
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,clos-uroulat,10860,400515.asp · RVF public address (64, chemin Uroulat, Quartier Trouilh 64360 MONEIN), checked 2026-12-20. BAN housenumber 64393_1895_00064 (Licence Ouverte), 64 Chemin Uroulat 64360 Monein. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400515-jurancon-202160866",
