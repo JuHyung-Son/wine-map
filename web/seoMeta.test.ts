@@ -24,7 +24,7 @@ describe("search result copy", () => {
     expect(title).toContain("WineGIS");
   });
   it("targets the queries it is meant to rank for", () => {
-    expect(head("/en/regions/rhone").title.toLowerCase()).toContain("rhône wine map");
+    expect(head("/en/regions/rhone").title.toLowerCase()).toContain("rhône valley wine map");
     expect(head("/en/regions/rhone").title).toContain("Northern");
     expect(head("/en/regions/barolo").title.toLowerCase()).toContain("barolo wine map");
     for (const slug of ["champagne", "chablis"]) expect(head(`/en/regions/${slug}`).title.toLowerCase()).toContain(`${slug} wine map`);

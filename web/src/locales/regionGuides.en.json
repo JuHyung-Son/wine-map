@@ -820,8 +820,8 @@
       "limitations": "Not every Napa Valley vineyard has a verified location in WineGIS. Approximate and unresolved locations remain distinct from confirmed information. AVA map layers are references; the official federal descriptions take precedence. Climate, elevation and soil descriptions summarise the Napa Valley Vintners' AVA profiles, and acreage and grape figures come from its fast-facts sheet, which cites the 2024 Napa County Crop Report; they change over time. Personal markers are your notes, not verified vineyard records."
     },
     "bordeaux": {
-      "title": "Bordeaux Wine Map: 3D Appellations & Producers",
-      "description": "3D Bordeaux wine map of nested appellation outlines on the Left and Right Bank, with 211 geocoded producers and 191 classified châteaux.",
+      "title": "Bordeaux Wine Map: Appellations & Châteaux in 3D",
+      "description": "Compare Left Bank and Right Bank appellations on this 3D wine map of Bordeaux. Find 211 producers and 191 classified châteaux by location.",
       "intro": "This Bordeaux wine map shows appellation boundaries and 191 classified châteaux. Look for Pauillac and Margaux on the Left Bank, Saint-Émilion and Pomerol on the Right Bank, and Entre-deux-Mers between the Garonne and Dordogne rivers. An appellation tells you where a wine comes from. A classification such as the 1855 list ranks individual estates.",
       "sections": [
         {
@@ -1148,7 +1148,7 @@
         }
       ],
       "limitations": "WineGIS shows INAO reference boundaries for Bordeaux appellations, 191 classified châteaux and producers with a verified location. It is not a complete list of Bordeaux estates or a map of vineyard ownership, and not every producer has a pin. Classifications can change between editions; consult the official sources for current status.",
-      "h1": "Bordeaux Wine Map: Appellations, Left & Right Bank",
+      "h1": "Bordeaux Wine Map: Left Bank and Right Bank Appellations",
       "faq": [
         {
           "q": "What does this Bordeaux wine map show?",
@@ -1317,9 +1317,9 @@
       ]
     },
     "rhone": {
-      "title": "Rhône Wine Map: 18 Northern & Southern Crus in 3D",
-      "h1": "Rhône wine map: Northern & Southern Rhône Crus",
-      "description": "Interactive 3D Rhône Valley wine map of all 18 crus: the northern Rhône (Côte-Rôtie, Hermitage, Condrieu) and the south (Châteauneuf-du-Pape, Gigondas).",
+      "title": "Rhône Valley Wine Map: Northern & Southern Crus",
+      "h1": "Rhône Wine Map: All 18 Crus from North to South",
+      "description": "Follow the Rhône from Côte-Rôtie to Châteauneuf-du-Pape on a 3D wine map. Compare the slopes and terraces of all 18 crus in the Rhône Valley.",
       "intro": "This Rhône Valley wine map shows 18 crus. Eight follow the narrow river valley in the Northern Rhône. Ten spread across the wider plains, terraces and hills of the Southern Rhône. Compare the steep slopes of Côte-Rôtie in the north with the terraces of Châteauneuf-du-Pape in the south. How far does each appellation extend from the river?",
       "sections": [
         {
@@ -1525,8 +1525,8 @@
       "limitations": "AVA outlines in WineGIS are reference boundaries from the TTB AVA Map Explorer; the legal definitions in 27 CFR Part 9 take precedence. Producer and vineyard coverage is partial and does not represent ownership."
     },
     "alsace": {
-      "title": "Alsace Wine Map: 3D Grand Cru Appellations",
-      "description": "Alsace grand cru map in 3D: all 51 Grand Cru appellations, with Alsace, Crémant d'Alsace and 13 communal denominations.",
+      "title": "Alsace Wine Map: All 51 Grand Cru Sites in 3D",
+      "description": "Find all 51 Grand Cru appellations on this Alsace wine map in 3D. See how they relate to Crémant d'Alsace and the 13 communal denominations.",
       "intro": "Alsace labels its wines by place. Besides the regional Alsace appellation and the sparkling Crémant d’Alsace, the map shows the Grand Cru sites, so a name on a label can be found and read in its setting.",
       "sections": [
         {
@@ -1835,7 +1835,7 @@
         }
       ],
       "limitations": "Boundaries are INAO reference outlines from the 30 November 2026 parcel release. They are not legal plans, planting maps or ownership boundaries; legal definitions come from the INAO plan portal. Alsace’s general lieux-dits are outside this collection, and a Grand Cru name does not by itself describe a wine’s style or quality.",
-      "h1": "Alsace Grand Cru Map: 51 Sites and Appellations",
+      "h1": "Alsace Wine Map: Grand Cru Vineyards and Appellations",
       "faq": [
         {
           "q": "How many Grand Crus are on this Alsace map?",
@@ -1852,8 +1852,8 @@
       ]
     },
     "beaujolais": {
-      "title": "Beaujolais Wine Map: 3D Map of the 10 Crus",
-      "description": "Interactive 3D Beaujolais wine map: Beaujolais, Beaujolais Villages and the ten crus from Saint-Amour to Brouilly, with producers.",
+      "title": "Beaujolais Wine Map: 10 Crus & Producers in 3D",
+      "description": "Explore the ten crus from Saint-Amour to Brouilly on this Beaujolais wine map. Find producers and compare cru boundaries with Beaujolais Villages in 3D.",
       "intro": "Beaujolais is organised around twelve names, from the regional Beaujolais to individual crus such as Fleurie and Morgon. The map puts each name in its place so that a label is easier to read.",
       "sections": [
         {
@@ -1955,7 +1955,7 @@
         }
       ],
       "limitations": "Boundaries are INAO reference outlines, not legal plans or planting maps. Commune names that are not designations are not mapped, and a cru name alone does not describe a wine’s style or quality.",
-      "h1": "Beaujolais Cru Map: The Ten Crus and Beaujolais Villages"
+      "h1": "Beaujolais Wine Map: The Ten Crus and Beaujolais Villages"
     },
     "loire-valley": {
       "title": "Loire Valley wine map: Sancerre, Chinon, Vouvray, Muscadet and more",

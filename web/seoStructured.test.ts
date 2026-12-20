@@ -22,10 +22,10 @@ function jsonLd(html: string): { raw: string; graph: Node[] }[] {
 const SNIPPETS = [
   {
     path: "/en/regions/bordeaux",
-    title: "Bordeaux Wine Map: 3D Appellations & Producers · WineGIS",
-    description: "3D Bordeaux wine map of nested appellation outlines on the Left and Right Bank, with 211 geocoded producers and 191 classified châteaux.",
-    h1: "Bordeaux Wine Map: Appellations, Left & Right Bank",
-    mentions: ["3D", "nested appellation outlines", "Left", "Right Bank", "211 geocoded producers", "191 classified châteaux"],
+    title: "Bordeaux Wine Map: Appellations & Châteaux in 3D · WineGIS",
+    description: "Compare Left Bank and Right Bank appellations on this 3D wine map of Bordeaux. Find 211 producers and 191 classified châteaux by location.",
+    h1: "Bordeaux Wine Map: Left Bank and Right Bank Appellations",
+    mentions: ["3D wine map", "Left Bank", "Right Bank", "211 producers", "191 classified châteaux"],
   },
   {
     path: "/en/regions/burgundy",
@@ -57,10 +57,10 @@ const SNIPPETS = [
   },
   {
     path: "/en/regions/alsace",
-    title: "Alsace Wine Map: 3D Grand Cru Appellations · WineGIS",
-    description: "Alsace grand cru map in 3D: all 51 Grand Cru appellations, with Alsace, Crémant d'Alsace and 13 communal denominations.",
-    h1: "Alsace Grand Cru Map: 51 Sites and Appellations",
-    mentions: ["Alsace grand cru map", "3D", "51 Grand Cru", "Crémant d'Alsace", "13 communal denominations"],
+    title: "Alsace Wine Map: All 51 Grand Cru Sites in 3D · WineGIS",
+    description: "Find all 51 Grand Cru appellations on this Alsace wine map in 3D. See how they relate to Crémant d'Alsace and the 13 communal denominations.",
+    h1: "Alsace Wine Map: Grand Cru Vineyards and Appellations",
+    mentions: ["Alsace wine map", "3D", "51 Grand Cru", "Crémant d'Alsace", "13 communal denominations"],
   },
 ] as const;
 

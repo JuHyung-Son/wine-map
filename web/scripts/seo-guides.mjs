@@ -15,6 +15,10 @@ const guides=[...entryGuides.map(([slug,region])=>[slug,region]),
  ['mclaren-vale','mclaren-vale'],['margaret-river','margaret-river'],
  ['great-southern','great-southern'],['etna','etna'],['priorat','priorat'],['ribera-del-duero','ribera'],['rioja','rioja'],
  ['languedoc','languedoc'],['southwest-france','sud-ouest']];
+const wineMapQueries={
+ bordeaux:'Bordeaux Wine Map',rhone:'Rhône Valley Wine Map',
+ alsace:'Alsace Wine Map',beaujolais:'Beaujolais Wine Map',
+};
 const held=[];
 try{
  const sitemap=await (await fetch(base+'/sitemap.xml')).text();
@@ -27,6 +31,17 @@ try{
    assert.equal(res.status(),200);
    assert.equal(await p.locator('html').getAttribute('lang'),lang);
    assert.equal(await p.locator('h1').count(),1);
+   if(lang==='en'&&wineMapQueries[slug]){
+    const title=await p.title();
+    const heading=await p.locator('h1').innerText();
+    const description=await p.locator('meta[name=description]').getAttribute('content');
+    assert.ok(title.startsWith(wineMapQueries[slug]),title);
+    assert.ok(heading.startsWith(slug==='rhone'?'Rhône Wine Map':wineMapQueries[slug]),heading);
+    assert.match(description,/wine map/i);
+    assert.match(description,/3D/);
+    assert.equal(await p.locator('meta[property="og:title"]').getAttribute('content'),title);
+    assert.equal(await p.locator('meta[property="og:description"]').getAttribute('content'),description);
+   }
    assert.ok((await p.locator('main').innerText()).length>500);
    if(lang==='en')assert.doesNotMatch(await p.locator('main').innerText(),/[가-힣]/);
    assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://winegis.com'+path);
@@ -71,7 +86,7 @@ try{
   const actual=await p.evaluate(()=>({center:window.__map.getCenter().toArray(),lang:document.documentElement.lang,base:localStorage.getItem('winegis.basemap')}));
   assert.equal(actual.lang,'en');assert.equal(actual.base,'plan');
   assert.ok(Math.abs(actual.center[0]-center[0])<1 && Math.abs(actual.center[1]-center[1])<1,JSON.stringify(actual));
-  assert.match(await p.locator('.region-seg button[aria-checked=true]').innerText(),new RegExp(region,'i'));
+  assert.match(await p.locator('.region-trigger').innerText(),new RegExp(region,'i'));
   assert.deepEqual(errors,[]);
   await c.close();console.log('PASS map entry',region);
  }
