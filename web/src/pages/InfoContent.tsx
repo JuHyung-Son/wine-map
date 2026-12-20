@@ -22,11 +22,10 @@ export function About() {
       <p className={english ? undefined : "lead"}>
         {!english && text(BRAND.name)}{translate("는 공개 지리 데이터로 와인 산지의 밭 경계, 지형, 토양, 등급을 한국어로 보여주는 학습용 지도입니다. 라벨에 적힌 밭이 어디에 있고, 어느 쪽을 향한 비탈이며, 어떤 땅 위에 있는지 지도에서 바로 확인할 수 있습니다.")}
       </p>
-      {english ? aboutEn.sections.map(({ title, body, note }) => (
+      {english ? aboutEn.sections.map(({ title, body }) => (
         <section key={title}>
           <h2>{title}</h2>
           <p>{body}</p>
-          {note && <p className="muted">{note}</p>}
         </section>
       )) : (
         <div className="feature-cards">

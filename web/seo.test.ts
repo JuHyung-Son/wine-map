@@ -116,12 +116,14 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
       expect(html).not.toContain('class="feature-cards"');
       expect([...html.matchAll(/<section><h2>([^<]+)<\/h2>/g)].map(m => m[1])).toEqual([
         "Type the label, find the vineyard",
-        "See the slope, and the soil beneath it",
-        "Boundaries from official and public data",
+        "See the slope, the sunlight and the soil beneath it",
+        "Boundaries from official and public data, ready to share",
       ]);
       expect(html).toContain("Roumier Bonnes-Mares Grand Cru");
+      expect(html).toContain("Turn on the sunlight slider to watch solar slope shading shift across seasons and hours with a live sun compass");
       expect(html).toContain("Slope and aspect analysis is available in Burgundy. Terrain detail varies by region.");
       expect(html).toContain("191 classified Bordeaux châteaux and 3,075 cadastral lieux-dits.");
+      expect(html).toContain("save a PNG with its data sources credited or copy a short link that opens back to the same 3D angle, sunlight hour and layer state.");
       expect(html).toContain('href="/?lang=en">Open the map</a>');
     }
     const sources=html.split('id="sources"')[1]?.split('</table>')[0];
