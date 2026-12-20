@@ -86,7 +86,7 @@ try{
   const actual=await p.evaluate(()=>({center:window.__map.getCenter().toArray(),lang:document.documentElement.lang,base:localStorage.getItem('winegis.basemap')}));
   assert.equal(actual.lang,'en');assert.equal(actual.base,'plan');
   assert.ok(Math.abs(actual.center[0]-center[0])<1 && Math.abs(actual.center[1]-center[1])<1,JSON.stringify(actual));
-  assert.match(await p.locator('.region-seg button[aria-checked=true]').innerText(),new RegExp(region,'i'));
+  assert.match(await p.locator('.region-trigger').innerText(),new RegExp(region,'i'));
   assert.deepEqual(errors,[]);
   await c.close();console.log('PASS map entry',region);
  }
