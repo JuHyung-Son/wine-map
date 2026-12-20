@@ -48,7 +48,7 @@ const IGN_ATTRIBUTION =
 
 /** Camera limits (lon/lat), with room to look around. */
 // Leave Pacific-side camera room so the desktop rail cannot clip coastal AVAs.
-export const MAX_BOUNDS: [number, number, number, number] = [-130, -39, 157, 49.7];
+export const MAX_BOUNDS: [number, number, number, number] = [-130, -49, 157, 49.7];
 /** Extent of our own tiles; requests outside are skipped. */
 const ANALYSIS_BOUNDS: [number, number, number, number] = [3.25, 43.3, 6.1, 48.04];
 export const DATA_BOUNDS: [number, number, number, number] = [3.25, 46.19, 5.09, 48.04];
@@ -501,7 +501,7 @@ function labelLayers(base: Basemap): LayerSpecification[] {
     },
     {
       id: "region-origin-label", type: "symbol", source: "regions",
-      filter: ["has", "regionId"], maxzoom: 15,
+      filter: ["all", ["has", "regionId"], [">=", ["zoom"], ["get", "minzoom"]]], minzoom: 5, maxzoom: 15,
       layout: {"text-field":["format",["get","name"],{},"\n",{},["get","designation"],{"font-scale":0.6}],"text-font":["Source Sans Pro Semibold"],"text-size":["interpolate",["linear"],["zoom"],5,13,8,20,10.5,28,12.5,18,14,15],"text-padding":16},
       paint: {"text-color":ink,"text-halo-color":halo,"text-halo-width":2},
     },

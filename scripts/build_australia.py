@@ -18,13 +18,15 @@ GI = {
     "Adelaide Hills": ["Lenswood", "Piccadilly Valley"],
     "McLaren Vale": [],
     "Margaret River": [],
+    "Yarra Valley": [],
+    "Tasmania": [],
     "Hunter": ["Pokolbin", "Broke Fordwich", "Upper Hunter Valley"],
 }
 LAYERS = {
     0: ("Subregion", ["High Eden", "Lenswood", "Piccadilly Valley", "Pokolbin",
                       "Broke Fordwich", "Upper Hunter Valley"]),
     1: ("Region", ["Barossa Valley", "Eden Valley", "Adelaide Hills", "Hunter",
-                   "McLaren Vale", "Margaret River"]),
+                   "McLaren Vale", "Margaret River", "Yarra Valley", "Tasmania"]),
     2: ("Zone", ["Barossa"]),
 }
 COLORS = ["#e8ad66", "#68c9bd", "#ec94ac"]
@@ -67,7 +69,14 @@ def boundaries(records):
         features = []
         for i, name in enumerate([parent, *units]):
             area, level, url = records[name]
-            polygon = outline(area, [line for other, line in areas.items() if other != name], 0.00004)
+            if area.geom_type == "MultiPolygon":
+                # Tasmania includes offshore islands. Preserve every component.
+                polygon = s.orient_polygons(set_precision(s.coverage_simplify(area, 0.00035), 0.0000001))
+                if (not polygon.is_valid or len(polygon.geoms) != len(area.geoms)
+                        or area.symmetric_difference(polygon).area > area.area * 0.002):
+                    raise ValueError(f"Simplification changed {name} excessively")
+            else:
+                polygon = outline(area, [line for other, line in areas.items() if other != name], 0.00004)
             props = dict(id=slug(name), name=name, kind=level, bbox=polygon.bounds,
                          source_type="official", source_url=url, license="CC BY 4.0")
             if name == parent:

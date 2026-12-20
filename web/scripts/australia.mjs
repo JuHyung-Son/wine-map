@@ -9,6 +9,8 @@ const regions = [
   ['hunter', 'Hunter', ['Pokolbin','Broke Fordwich','Upper Hunter Valley']],
   ['mclaren-vale', 'McLaren Vale', [], [138.55,-35.2]],
   ['margaret-river', 'Margaret River', [], [115.1,-33.95]],
+  ['yarra-valley', 'Yarra Valley', [], [145.45,-37.7]],
+  ['tasmania', 'Tasmania', [], [146.6,-41.9]],
 ];
 const browser = await launch();
 try {
@@ -51,6 +53,13 @@ try {
       console.log(lang,id,units.length ? await rendered(prefix+'label') : await rendered('region-origin-label'));
       await page.screenshot({path:'.tmp/'+id+'-'+lang+'.png'});
       assert.ok((await rendered(id+'-boundary-outline')).includes(name));
+      if (id==='tasmania') {
+        // The statewide GI fits below z7 even on desktop; keep its islands in view.
+        assert.ok(await page.evaluate(()=> {
+          const bounds = window.__map.getBounds();
+          return bounds.contains([144,-39.9]) && bounds.contains([148.1,-40]) && bounds.contains([146.8,-43.6]);
+        }));
+      }
       if (width<600) continue;
       if (id==='barossa') {
         await page.evaluate(()=>window.__map.jumpTo({center:[138.81,-34.92],zoom:11}));
@@ -59,6 +68,12 @@ try {
         await page.evaluate(()=>window.__map.jumpTo({center:[138.55,-35.2],zoom:10}));
         await idle();
         assert.ok((await rendered('mclaren-vale-boundary-fill')).includes('McLaren Vale'));
+        await page.evaluate(()=>window.__map.jumpTo({center:[145.45,-37.7],zoom:10}));
+        await idle();
+        assert.ok((await rendered('yarra-valley-boundary-fill')).includes('Yarra Valley'));
+        await page.evaluate(()=>window.__map.jumpTo({center:[146.6,-41.9],zoom:8}));
+        await idle();
+        assert.ok((await rendered('tasmania-boundary-fill')).includes('Tasmania'));
         await page.evaluate(()=>window.__map.jumpTo({center:[139,-34.56],zoom:10}));
         await idle();
       }
@@ -94,7 +109,7 @@ try {
       await page.waitForFunction(()=>window.__map.getTerrain()?.source==='terrain' && window.__map.getPitch()>20);
       await idle();
       assert.ok(terrain.has(id),id);
-      if (id==='hunter' || id==='margaret-river') {
+      if (id==='hunter' || id==='margaret-river' || id==='tasmania') {
         await page.click('.terrain-ctrl button');
         await idle();
         await page.locator('.region-seg').getByRole('radio',{name:'Barossa',exact:true}).click();

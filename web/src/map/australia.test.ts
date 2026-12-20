@@ -6,6 +6,8 @@ import geology from "../../public/data/adelaide-hills-geology.geojson?raw";
 import valeGeology from "../../public/data/mclaren-vale-geology.geojson?raw";
 import vale from "../../public/data/mclaren-vale.geojson?raw";
 import river from "../../public/data/margaret-river.geojson?raw";
+import yarra from "../../public/data/yarra-valley.geojson?raw";
+import tasmania from "../../public/data/tasmania.geojson?raw";
 import { ORIGIN_CATALOG } from "../origins";
 import { REGIONS } from "../regions";
 import { visibleLegendRows } from "./legend";
@@ -17,6 +19,8 @@ it.each([
   ["hunter", hunter, ["Subregion", "Subregion", "Subregion"]],
   ["mclaren-vale", vale, []],
   ["margaret-river", river, []],
+  ["yarra-valley", yarra, []],
+  ["tasmania", tasmania, []],
 ] as const)("maps the registered %s units, labels and colours inside the camera and DEM bounds", (id, raw, kinds) => {
   const region = REGIONS[id];
   const box = region.originClassification!.boundary!.bbox!;
@@ -35,7 +39,7 @@ it.each([
     expect(ORIGIN_CATALOG.units.filter(u => u.origin_id === id)).toEqual([]);
     expect(region.originClassification!.units_status).toBe("none_registered");
     expect(features).toHaveLength(1);
-    expect(features[0]).toMatchObject({geometry:{type:"Polygon"}, properties:{
+    expect(features[0]).toMatchObject({geometry:{type:id === "tasmania" ? "MultiPolygon" : "Polygon"}, properties:{
       id, kind:"Region", bbox:box, name:region.originClassification!.name, label:"", license:"CC BY 4.0",
     }});
     return;

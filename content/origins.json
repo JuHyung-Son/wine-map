@@ -896,6 +896,118 @@
         "description": "단일 GI를 표시하려면 와인의 85% 이상이 해당 산지에서 나와야 합니다."
       },
       "units_status": "none_registered"
+    },
+    {
+      "id": "yarra-valley",
+      "name": "Yarra Valley",
+      "boundary": {
+        "url": "/data/yarra-valley.geojson",
+        "meaning": "appellation",
+        "source": {
+          "name": "Wine Australia · GI Region",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/1",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          145.08341,
+          -37.978442,
+          146.163125,
+          -37.443686
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · Yarra Valley",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/yarra-valley-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        {
+          "name": "Wine Australia · GI Subregions",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/0",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        {
+          "name": "Wine Australia · Blending rules",
+          "url": "https://www.wineaustralia.com/news/articles/the-blending-rules",
+          "type": "official",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "country": "AU",
+      "region_id": "yarra-valley",
+      "designation": "GI",
+      "geography": {
+        "term": "Region",
+        "description": "야라 밸리는 빅토리아주의 포트 필립 존에 속한 GI 산지입니다. 등록된 하위 산지는 없습니다."
+      },
+      "wine": {
+        "terms": [
+          "GI"
+        ],
+        "description": "단일 GI를 표시하려면 와인의 85% 이상이 해당 산지에서 나와야 합니다."
+      },
+      "units_status": "none_registered"
+    },
+    {
+      "id": "tasmania",
+      "name": "Tasmania",
+      "boundary": {
+        "url": "/data/tasmania.geojson",
+        "meaning": "appellation",
+        "source": {
+          "name": "Wine Australia · GI Region",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/1",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        "license": "CC-BY-4.0",
+        "approx": false,
+        "bbox": [
+          143.8185808,
+          -43.7429816,
+          148.5031334,
+          -39.1919903
+        ]
+      },
+      "sources": [
+        {
+          "name": "Wine Australia · Tasmania",
+          "url": "https://www.wineaustralia.com/australias-wine-sector/geographical-indications/tasmania-geographical-indication",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        {
+          "name": "Wine Australia · GI Subregions",
+          "url": "https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer/0",
+          "type": "official",
+          "accessed": "2026-12-19"
+        },
+        {
+          "name": "Wine Australia · Blending rules",
+          "url": "https://www.wineaustralia.com/news/articles/the-blending-rules",
+          "type": "official",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "country": "AU",
+      "region_id": "tasmania",
+      "designation": "GI",
+      "geography": {
+        "term": "Region",
+        "description": "태즈메이니아는 주 전체를 아우르는 GI 산지입니다. 등록된 하위 산지는 없습니다."
+      },
+      "wine": {
+        "terms": [
+          "GI"
+        ],
+        "description": "단일 GI를 표시하려면 와인의 85% 이상이 해당 산지에서 나와야 합니다."
+      },
+      "units_status": "none_registered"
     }
   ],
   "units": [
