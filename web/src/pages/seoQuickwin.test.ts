@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { pageHTML } from "../../seo";
 import { guideCatalogs } from "./RegionGuide";
 
-/** Head copy for the Rhône, Barolo, Burgundy, Bordeaux, Chablis, Alsace and Beaujolais guides: the <title> and the <h1> each carry a different "wine map" query. */
+/** Head copy for the Rhône, Barolo, Burgundy, Bordeaux, Chablis, Alsace and Beaujolais guides: the <title> and the <h1> target map searches with distinct wording. */
 const shell = '<html lang="en"><head><!--seo:start--><!--seo:end--></head><body><div id="root"></div></body></html>';
 const unescape = (s: string) => s.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#x27;", "'");
 const h1 = (path: string) => unescape(pageHTML(shell, path).match(/<h1>(.*?)<\/h1>/)![1]);
@@ -14,8 +14,8 @@ describe("guide headings", () => {
     ["burgundy", "burgundy wine map"],
     ["bordeaux", "bordeaux wine map"],
     ["chablis", "map of chablis"],
-    ["alsace", "alsace grand cru map"],
-    ["beaujolais", "beaujolais cru map"],
+    ["alsace", "alsace wine map"],
+    ["beaujolais", "beaujolais wine map"],
   ];
   for (const [slug, phrase] of cases) it(`${slug}: h1 targets "${phrase}" and differs from the title tag`, () => {
     const copy = guideCatalogs.en.regions[slug];
