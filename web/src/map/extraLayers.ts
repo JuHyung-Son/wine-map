@@ -3,12 +3,11 @@ import {applyProducerVisibility} from "./producerScale";
 import { RHONE_CATEGORIES } from "../rhone";
 import type { FeatureCollection } from "geojson";
 import { ignDetailBoxes, IGN_RELAY, viaRetry } from "./retry";
-import type { FilterSpecification, ExpressionSpecification, LayerSpecification, Map as MLMap, SourceSpecification } from "maplibre-gl";
+import type { ExpressionSpecification, LayerSpecification, Map as MLMap, SourceSpecification } from "maplibre-gl";
 
 /** Layers the user switches in the layer card. */
 export interface LayerToggles {
   buildings3d: boolean;
-  forest3d: boolean;
   grades: boolean;
   fillOpacity: number;
   vineyards: boolean;
@@ -23,7 +22,7 @@ export interface LayerToggles {
   crus: boolean;
 }
 
-export const DEFAULT_LAYERS: LayerToggles = { buildings3d: true, forest3d: true, grades: true, fillOpacity: 1, vineyards: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, terroir: false, domaines: true, crus: true };
+export const DEFAULT_LAYERS: LayerToggles = { buildings3d: true, grades: true, fillOpacity: 1, vineyards: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, terroir: false, domaines: true, crus: true };
 
 export const DOMAINE_DOT = P.shale;
 
@@ -105,6 +104,12 @@ export function chateauColor(cls: string, tier: unknown): string {
   return CHATEAU_CC;
 }
 
+export const OPENFREEMAP: SourceSpecification = {
+  type: "vector",
+  url: "https://tiles.openfreemap.org/planet",
+  attribution: '<a href="https://openfreemap.org/">OpenFreeMap</a> · OpenMapTiles · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
+};
+
 export function extraSources(origin: string, chateaux: FeatureCollection, domaines: FeatureCollection): Record<string, SourceSpecification> {
   const vec = (name: string, minzoom: number, attribution: string): SourceSpecification => ({
     type: "vector",
@@ -117,11 +122,7 @@ export function extraSources(origin: string, chateaux: FeatureCollection, domain
     geology: vec("geology", 10, '<a href="https://www.brgm.fr/" target="_blank" rel="noopener noreferrer">BRGM</a> BD Charm-50'),
     hydro: vec("hydro", 6, "IGN BD TOPO®"),
     // building footprints with heights (BD TOPO via Plan IGN vector tiles)
-    openfreemap: {
-      type: "vector",
-      url: "https://tiles.openfreemap.org/planet",
-      attribution: '<a href="https://openfreemap.org/">OpenFreeMap</a> · OpenMapTiles · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
-    },
+    openfreemap: {...OPENFREEMAP},
     bati: {
       type: "vector",
       tiles: [viaRetry(`${IGN_RELAY}/tms/PLAN.IGN/{z}/{x}/{y}.pbf`)],
@@ -311,21 +312,9 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
   ];
 }
 
-export function forestFilter(coordinates: GeoJSON.MultiPolygon["coordinates"] = []): FilterSpecification {
-  const wood: ExpressionSpecification = ["==", ["get", "class"], "wood"];
-  return coordinates.length ? ["all", wood, [">", ["distance", { type: "MultiPolygon", coordinates }], 0]] : wood;
-}
-
 export function buildingLayers(sat: boolean, useIGN: boolean): LayerSpecification[] {
   const stone = sat ? P.chalk : P.sand;
   const layers: LayerSpecification[] = [
-    {
-      id: "forest-3d", type: "fill-extrusion", source: "openfreemap", "source-layer": "landcover",
-      minzoom: 13, layout: { visibility: "none" },
-      filter: forestFilter(),
-      // Symbolic canopy, not a measured tree height.
-      paint: { "fill-extrusion-color": sat ? P.pine : P.sage, "fill-extrusion-height": 9, "fill-extrusion-opacity": 0.72 },
-    },
     {
       id: "buildings-3d", type: "fill-extrusion", source: "openfreemap", "source-layer": "building",
       minzoom: 13.5, layout: { visibility: "none" },
@@ -573,7 +562,6 @@ export function syncExtrusions(map: MLMap, layers: LayerToggles) {
   };
   set("bati-3d", layers.buildings3d && ign);
   set("buildings-3d", layers.buildings3d && !ign);
-  set("forest-3d", layers.forest3d);
 }
 
 const rhoneCategoryExpr = ["match", ["get", "c"], ...Object.entries(RHONE_CATEGORIES).flatMap(([k, v]) => [k, v.color]), P.stone] as unknown as ExpressionSpecification;

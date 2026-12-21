@@ -1,5 +1,8 @@
+import { countries } from "../components/drawerCountries";
+import { setLocale, translate } from "../locale";
+import { overviewPoints } from "./overviewPoints";
 import { createExpression, validateStyleMin } from "@maplibre/maplibre-gl-style-spec";
-import { expect, it } from "vitest";
+import { afterEach, expect, it } from "vitest";
 import { REGION_LIST } from "../regions";
 import { OUTLINE_ZOOM, PALETTE, TYPE } from "./cartography";
 import { DEFAULT_LAYERS } from "./extraLayers";
@@ -11,19 +14,44 @@ const overlays: Overlays = {
   layers: DEFAULT_LAYERS, chateaux: EMPTY_FC, domaines: EMPTY_FC,
 };
 
-it.each(REGION_LIST)("builds a valid atlas for $id from its DEM without plan imagery", region => {
+it("draws global water and borders over relief even before adding wine overlays", () => {
+  const style = atlasStyle();
+  expect(style.sources.openfreemap).toMatchObject({type:"vector", url:"https://tiles.openfreemap.org/planet"});
+  expect(style.layers.slice(3)).toMatchObject([
+    {id:"atlas-coastline", type:"line", source:"openfreemap", "source-layer":"water"},
+    {id:"atlas-water", type:"fill", source:"openfreemap", "source-layer":"water", paint:{"fill-opacity":1}},
+    {id:"atlas-rivers", type:"line", source:"openfreemap", "source-layer":"waterway"},
+    {id:"atlas-borders", type:"line", source:"openfreemap", "source-layer":"boundary",
+      filter:["all",["==","admin_level",2],["!=","maritime",1]]},
+  ]);
+});
+
+it.each(REGION_LIST)("keeps Atlas relief global and 3D terrain regional for $id", region => {
   // AVA coverage is populated at runtime from the catalog.
   const config = region.basemapProvider !== "usgs" ? region : {...region, elevation: {
     tiles: `/tiles/ava-terrain-${region.id}/{z}/{x}/{y}.png`, bounds: region.box, attribution: "USGS",
   }};
   const style = compose(region.basemapProvider ? usgsStyle("atlas") : atlasStyle(), "atlas", {...overlays, config});
   expect(validateStyleMin(style).map(e => e.message)).toEqual([]);
-  expect(style.sources.hillshade).toMatchObject({type:"raster-dem", bounds:config.elevation!.bounds});
+  expect(style.sources.terrain).toMatchObject({type:"raster-dem", bounds:config.elevation!.bounds});
+  expect(style.sources.hillshade).toEqual(style.sources.terrain);
+  expect(style.sources["atlas-dem"]).toMatchObject({
+    type:"raster-dem", encoding:"terrarium", tileSize:256, minzoom:0, maxzoom:12,
+    tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+    attribution:expect.stringContaining("Mapzen Terrain Tiles"),
+  });
+  expect(style.sources["atlas-dem"]).not.toHaveProperty("bounds");
+  expect(style.sources.openfreemap).toEqual(atlasStyle().sources.openfreemap);
+  expect(style.layers.slice(3,7)).toEqual(atlasStyle().layers.slice(3));
+  const ids = style.layers.map(l => l.id);
+  for (const id of ["france-fill", "ava-region-fill", "priorat-fill", "region-origin-label"]) {
+    expect(ids.indexOf(id), id).toBeGreaterThan(ids.indexOf("atlas-borders"));
+  }
   expect(JSON.stringify(style.sources)).not.toMatch(/PLAN\.IGN|us-topo|es-plan|cat-plan|world-imagery/);
   expect(style.layers.slice(0,3)).toMatchObject([
     {type:"background", paint:{"background-color":"#f3ede2"}},
-    {type:"color-relief", source:"hillshade", paint:{"color-relief-opacity":0.19}},
-    {type:"hillshade", source:"hillshade", paint:{"hillshade-method":"multidirectional"}},
+    {type:"color-relief", source:"atlas-dem", paint:{"color-relief-opacity":0.19}},
+    {type:"hillshade", source:"atlas-dem", paint:{"hillshade-method":"multidirectional"}},
   ]);
   expect(style.sky?.["sky-color"]).toBe("#d6d1c5");
 });
@@ -33,10 +61,11 @@ it.each(["atlas", "plan", "satellite"] as const)("pairs boundaries and harmonize
   const style = compose(sat ? satelliteStyle() : base === "atlas" ? atlasStyle() : {version:8,sources:{},layers:[]}, base, overlays);
   expect(style.sources.openfreemap).toMatchObject({type:"vector", url:"https://tiles.openfreemap.org/planet"});
   expect(style.layers.filter(l => l.type === "fill-extrusion").map(l => l.id)).toEqual(
-    base === "atlas" ? ["forest-3d","buildings-3d"] : ["forest-3d","buildings-3d","bati-3d"]);
-  // Only watercourses and user-drawn elevation profiles may draw lines in overview.
+    base === "atlas" ? ["buildings-3d"] : ["buildings-3d","bati-3d"]);
+  // Allow basemap reference lines and profiles, but no wine outlines in overview.
   expect(style.layers.filter(l => l.type === "line" && (l.minzoom ?? 0) < OUTLINE_ZOOM)
-    .map(l => l.id).filter(id => !/^(river-line|profile-.+|.+-river(-hit)?)$/.test(id))).toEqual([]);
+    .map(l => l.id).filter(id => !/^(river-line|profile-.+|.+-river(-hit)?)$/.test(id))).toEqual(
+      base === "atlas" ? ["atlas-coastline", "atlas-rivers", "atlas-borders"] : []);
   const halo = sat ? PALETTE.charcoal : PALETTE.ivory;
   for (const id of ["aoc","bx","rh","france","barolo-boundary","piemonte-mga-geography","ava","cp-commune","priorat"]) {
     const i = style.layers.findIndex(l => l.id === id+"-outline");
@@ -79,6 +108,16 @@ it("dims context once, preserves the selection overlay and restores the slider b
   expect(style.layers.find(l=>l.id==="selection-fill")?.paint).toMatchObject({"fill-opacity":0.22});
 });
 
+it.each(["plan", "satellite"] as const)("keeps regional relief sources on %s", base => {
+  const style = compose(base === "satellite" ? satelliteStyle() : {version:8,sources:{},layers:[]}, base, overlays);
+  expect(style.sources.hillshade).toEqual(style.sources.terrain);
+  const shade = style.layers.find(l => l.id === "hillshade");
+  if (base === "plan") expect(shade).toMatchObject({source:"hillshade"});
+  else expect(shade).toBeUndefined();
+  expect(style.sources).not.toHaveProperty("atlas-dem");
+  expect(style.layers.some(l => l.id.startsWith("atlas-"))).toBe(false);
+});
+
 it("evaluates graded zoom stops at the requested percentage in MapLibre", () => {
   const style = compose(satelliteStyle(), "satellite", overlays);
   const fill = style.layers.find(l=>l.id==="aoc-fill");
@@ -94,3 +133,76 @@ it("evaluates graded zoom stops at the requested percentage in MapLibre", () => 
     expect(expression.value.evaluate({zoom:10.5}, {type:3, properties:{g:3}})).toBeCloseTo(0.6 * scale);
   }
 });
+
+// Country picker fitBounds measured on a 1440 x 900 desktop, pitch/bearing 0.
+const countryZoom = { france:5.37, italy:5.65, spain:6.39, united_states:5.52, australia:4.50 };
+
+afterEach(() => setLocale("ko", false));
+
+for (const lang of ["ko", "en", "ja"] as const) {
+  for (const base of ["satellite", "atlas"] as const) {
+    it.each(countries)(`shows localized overview labels and fills for $id (${base}, ${lang})`, async country => {
+      const zoom = countryZoom[country.id];
+      await setLocale(lang, false);
+      const regions = {type:"FeatureCollection" as const, features:overviewPoints()};
+      const sat = base === "satellite";
+      const style = compose(sat ? satelliteStyle() : atlasStyle(), base, {...overlays, regions});
+      const active = (id:string) => {
+        const layer = style.layers.find(l => l.id === id)!;
+        expect(layer, id).toBeDefined();
+        expect(layer.minzoom ?? 0, id).toBeLessThanOrEqual(zoom);
+        expect(layer.maxzoom ?? 24, id).toBeGreaterThan(zoom);
+        expect(layer.layout?.visibility, id).not.toBe("none");
+        return layer;
+      };
+      const opacity = (id:string, properties = {}, z = zoom) => {
+        const layer = active(id);
+        if (layer.type !== "fill") throw Error(id);
+        const expr = createExpression(layer.paint?.["fill-opacity"], "fill-opacity", null, {fillScale:1});
+        if (expr.result === "error") throw Error(JSON.stringify(expr.value));
+        return expr.value.evaluate({zoom:z}, {type:3, properties});
+      };
+      const france = country.id === "france";
+      const label = active(france ? "france-overview-label" : "region-origin-label");
+      if (label.type !== "symbol") throw Error(label.id);
+      expect(label.layout).toMatchObject({"text-max-width":0, "text-transform":"none"});
+      const filter = createExpression(label.filter ?? true, "filter");
+      const field = createExpression(label.layout?.["text-field"], "text-field");
+      if (filter.result === "error" || field.result === "error") throw Error(label.id);
+      if (france) {
+        // The regional France MVT archive starts at z6; these French sources start at z5.
+        expect(opacity("aoc-fill",{g:0})).toBeGreaterThan(0);
+        expect(opacity("rh-fill")).toBeGreaterThan(0);
+      }
+      const source = style.sources[label.source];
+      if (source.type !== "geojson" || typeof source.data === "string" || source.data.type !== "FeatureCollection") throw Error(label.source);
+      for (const r of country.regions) {
+        if (france && !r.france) continue; // separate district labels, not france-overview
+        if (!france) {
+          const ava = r.appellationKind === "ava";
+          const fill = ava ? "ava-region-fill" : r.id+"-boundary-fill";
+          expect(opacity(fill,{region:r.id}), r.id).toBeCloseTo(sat ? .43 : .53);
+          expect(opacity(fill,{region:r.id},9)).toBeCloseTo(ava ? .42 : r.originClassification ? .035 : .26);
+          const detail = style.layers.find(l => l.id === (ava ? "ava-parent-label" : r.id+"-boundary-label"));
+          expect(detail?.minzoom).toBeGreaterThan(zoom);
+        }
+        const points = source.data.features.filter(f => (f.properties?.regionId ?? f.properties?.region) === r.id);
+        expect(points, r.id).toHaveLength(1);
+        const feature = {type:1 as const, properties:points[0].properties!};
+        expect(filter.value.evaluate({zoom}, feature), r.id).toBe(true);
+        if (!france && !r.originClassification) {
+          expect(filter.value.evaluate({zoom:7}, feature), r.id).toBe(false);
+        }
+        const name = field.value.evaluate({zoom}, feature).toString();
+        expect(name).toBe(translate(r.name));
+        expect(name).not.toMatch(/\n/);
+        if (lang === "ko") expect(name).toMatch(/[가-힣]/);
+        if (lang === "en") expect(name).toMatch(/[a-z]/);
+      }
+      if (country.id === "spain") {
+        expect(opacity("rioja-boundary-fill",{fill_opacity:0})).toBe(0);
+        expect(opacity("rioja-boundary-fill",{fill_opacity:.16})).toBeCloseTo(sat ? .43 : .53);
+      }
+    });
+  }
+}

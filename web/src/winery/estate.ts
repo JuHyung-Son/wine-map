@@ -22,6 +22,8 @@ export const terrain = {source: "terrain", exaggeration: TERRAIN_EXAGGERATION};
 
 export function estateStyle(origin: string) {
   const style = atlasStyle();
+  // The estate draws its own terrain and hillshade, so keep only the atlas background.
+  style.layers = style.layers.filter(layer => layer.type === "background");
   style.sources = climatSources(origin);
   style.terrain = terrain;
   const aoc = {source: "climats", "source-layer": "aoc"};

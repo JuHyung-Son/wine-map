@@ -1,5 +1,8 @@
 import type { ExpressionSpecification as Expr, LayerSpecification } from "maplibre-gl";
 
+// Country fitBounds is capped at z6.9. Switch to individual denominations at z7.
+export const REGION_NAMES_END = 7;
+export const overviewOpacity = (satellite: boolean) => satellite ? 0.43 : 0.53;
 export const REGION_DETAIL_ZOOM = 9;
 export const OUTLINE_ZOOM = 10;
 
@@ -45,7 +48,7 @@ export const TYPE = {
   regular: "Source Sans Pro Regular", semibold: "Source Sans Pro Semibold",
   bold: "Source Sans Pro Bold", italic: "Source Sans Pro Italic",
   overviewSize: ["interpolate", ["linear"], ["zoom"], 5, 13, 9, 18] as Expr,
-  origin: {"text-max-width": 0, "text-transform": "uppercase", "text-letter-spacing": 0.12} as const,
+  origin: {"text-max-width": 0, "text-transform": "none", "text-letter-spacing": 0.12} as const,
   localSize: ["interpolate", ["linear"], ["zoom"], 8, 12, 13, 15, 16, 16] as Expr,
   blur: 0.65,
 };

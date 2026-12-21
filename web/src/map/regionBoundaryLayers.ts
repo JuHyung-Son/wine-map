@@ -1,14 +1,14 @@
-import { OUTLINE_ZOOM, PALETTE as P, TYPE, sourceColor, CARTOGRAPHY as C, REGION_DETAIL_ZOOM } from "./cartography";
+import { overviewOpacity, REGION_NAMES_END, OUTLINE_ZOOM, PALETTE as P, TYPE, sourceColor, CARTOGRAPHY as C, REGION_DETAIL_ZOOM } from "./cartography";
 import type {ExpressionSpecification, LayerSpecification, RasterSourceSpecification, SourceSpecification} from 'maplibre-gl';
 import type {RegionConfig} from '../regions';
 
 // Hold the overview paint through z8, then restore the original detail stops at z9.
-function overviewPaint(overview: number, detail: number | ExpressionSpecification): ExpressionSpecification {
+function overviewPaint(overview: number | ExpressionSpecification, detail: number | ExpressionSpecification): ExpressionSpecification {
   return ['interpolate', ['linear'], ['zoom'], REGION_DETAIL_ZOOM - 1, overview, REGION_DETAIL_ZOOM, detail];
 }
 
 /** Lightweight whole-region boundaries; independent of navigation selection. */
-export function regionBoundaries(regions: RegionConfig[], enabled: boolean, picked: string[] = []) {
+export function regionBoundaries(regions: RegionConfig[], enabled: boolean, picked: string[] = [], satellite = true) {
   const sources: Record<string,SourceSpecification> = {};
   const layers: LayerSpecification[] = [];
   for (const region of regions) {
@@ -28,16 +28,18 @@ export function regionBoundaries(regions: RegionConfig[], enabled: boolean, pick
     const layout = {visibility:enabled?'visible' as const:'none' as const};
     const color: ExpressionSpecification = sourceColor(region.boundary.color);
     const byOrigin = region.boundary.byOrigin;
+    // Zero marks an outline-only feature (e.g. the Rioja DOCa ring), not a faint fill.
+    const overview: ExpressionSpecification = ['case',['==',['get','fill_opacity'],0],0,overviewOpacity(satellite)];
     const detailWidth = region.originClassification ? 3.5 : 2.5;
     const cap = region.boundary.maxzoom == null ? {} : {maxzoom: region.boundary.maxzoom};
     layers.push(
       {id:`${id}-fill`,type:'fill',source:id,...cap,layout,paint:{'fill-color':color,
-        'fill-opacity':overviewPaint(0.2,['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26])}},
+        'fill-opacity':overviewPaint(overview,['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26])}},
       {id:`${id}-outline`,type:'line',source:id,...cap,minzoom:OUTLINE_ZOOM,layout,paint:{'line-dasharray':region.boundary.approx?[3,2]:[1,0],
         'line-color':byOrigin?color:['interpolate',['linear'],['zoom'],8,['to-color',color],REGION_DETAIL_ZOOM,region.boundary.color],
         'line-width':['interpolate',['linear'],['zoom'],8,byOrigin?1.6:1,REGION_DETAIL_ZOOM,(1.5+detailWidth)/2,11,detailWidth,15,3]}},
       // An empty label hides that feature's name (the Rioja DOCa ring, the Priorat polygon) so a separate name point can carry it.
-      {id:`${id}-label`,type:'symbol',source:id,maxzoom:region.boundary.labelMaxzoom??Math.min(11,region.boundary.maxzoom??11),filter:['!=',['coalesce',['get','label'],['get','D_DO'],''],''],layout:{...layout,'text-field':['coalesce',['get','label'],['get','D_DO']],'text-font':[TYPE.semibold],'text-size':byOrigin?['interpolate',['linear'],['zoom'],6,12,9,17]:16,
+      {id:`${id}-label`,type:'symbol',source:id,minzoom:REGION_NAMES_END,maxzoom:region.boundary.labelMaxzoom??Math.min(11,region.boundary.maxzoom??11),filter:['!=',['coalesce',['get','label'],['get','D_DO'],''],''],layout:{...layout,'text-field':['coalesce',['get','label'],['get','D_DO']],'text-font':[TYPE.semibold],'text-size':byOrigin?['interpolate',['linear'],['zoom'],6,12,9,17]:16,
         ...(byOrigin?{'text-padding':0}:{}),
       },paint:{'text-color':byOrigin?color:P.cream,'text-halo-color':P.charcoal,'text-halo-width':2}},
     );

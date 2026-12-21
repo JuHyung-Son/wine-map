@@ -1,4 +1,4 @@
-import { OUTLINE_ZOOM, PALETTE as P, TYPE, CARTOGRAPHY as C, REGION_DETAIL_ZOOM } from "./cartography";
+import { overviewOpacity, OUTLINE_ZOOM, PALETTE as P, TYPE, CARTOGRAPHY as C, REGION_DETAIL_ZOOM } from "./cartography";
 import type { ExpressionSpecification, LayerSpecification, SourceSpecification } from "maplibre-gl";
 import { REGION_LIST } from "../regions";
 import { translate } from "../locale";
@@ -71,7 +71,7 @@ export function franceStyle(available: boolean, shown: boolean, picked: string[]
     layers: [
       { id: "france-fill", type: "fill", source: "france", "source-layer": "areas", minzoom: 6, layout: { ...layout, "fill-sort-key": bySize }, paint: {
         "fill-color": ["step", ["zoom"], overview, FRANCE_OVERVIEW_END, local],
-        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, sat ? 0.43 : 0.53, 10, sat ? 0.31 : 0.43, 15, 0.08],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, overviewOpacity(sat), 10, sat ? 0.31 : 0.43, 15, 0.08],
       } },
       { id: "france-outline", type: "line", source: "france", "source-layer": "areas", minzoom: OUTLINE_ZOOM, maxzoom: FRANCE_OUTLINE_ZOOM, layout,
         paint: { "line-color": local, "line-width": 1.1, "line-opacity": 0.9 } },

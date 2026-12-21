@@ -9,7 +9,8 @@ const previousLight = new WeakMap<MLMap, LightSpecification>();
 
 export function applySunlight(map: MLMap, state: SunlightState, base: Basemap) {
   if (!state.on) return clearSunlight(map, base);
-  if (!map.getSource("hillshade")) return;
+  const source = base === "atlas" ? "atlas-dem" : "hillshade";
+  if (!map.getSource(source)) return;
   const { lat, lng } = map.getCenter();
   const { azimuth, elevation } = solarPosition(lat, lng, state.date, state.minutes);
   const direction = hillshadeDirection(azimuth);
@@ -21,7 +22,7 @@ export function applySunlight(map: MLMap, state: SunlightState, base: Basemap) {
   const before = satellite ? GEOLOGY_LAYERS[0].id : "hillshade";
   if (!map.getLayer(SUN_HILLSHADE_ID)) {
     map.addLayer({
-      id: SUN_HILLSHADE_ID, source: "hillshade", type: "hillshade",
+      id: SUN_HILLSHADE_ID, source, type: "hillshade",
       paint: {
         "hillshade-method": "standard",
         "hillshade-illumination-anchor": "map",

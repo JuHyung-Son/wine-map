@@ -127,12 +127,13 @@ it('round trips Atlas fill strength, defaults old scenes to full strength and re
  }
 });
 
-it('defaults missing 3D switches only for legacy scenes and preserves explicit false', () => {
- const url = new URL(sceneURL('https://winegis.com',{...scene,layers:{...scene.layers,buildings3d:false,forest3d:false}}));
- expect(readScene(url.search)?.layers).toMatchObject({buildings3d:false,forest3d:false});
+it('ignores legacy forest state and preserves the building switch', () => {
+ const url = new URL(sceneURL('https://winegis.com',{...scene,layers:{...scene.layers,buildings3d:false}}));
+ expect(readScene(url.search)?.layers).toMatchObject({buildings3d:false});
  const legacy = JSON.parse(url.searchParams.get('scene')!);
  delete legacy.layers.buildings3d;
- delete legacy.layers.forest3d;
+ legacy.layers.forest3d = false;
  url.searchParams.set('scene', JSON.stringify(legacy));
- expect(readScene(url.search)?.layers).toMatchObject({buildings3d:true,forest3d:true});
+ expect(readScene(url.search)?.layers).toMatchObject({buildings3d:true});
+ expect(readScene(url.search)?.layers).not.toHaveProperty("forest3d");
 });

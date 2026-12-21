@@ -1,4 +1,4 @@
-import { PALETTE as P, REGION_DETAIL_ZOOM } from "./map/cartography";
+import { PALETTE as P, REGION_DETAIL_ZOOM, REGION_NAMES_END } from "./map/cartography";
 import galiciaTerroir from "./data/galicia-terroir.json";
 import galiciaLabels from "./data/galiciaLabels.json";
 import riberaInfo from "./data/ribera.json";
@@ -117,7 +117,7 @@ export interface RegionConfig {
   /** Side padding for a phone overview with densely grouped labels. */
   mobilePadding?: number;
   /** Editorial label anchors, not legal boundaries; visible independently of selection. */
-  originLabelMinZoom?: number;
+  overviewAnchor?: "left" | "right" | "top" | "bottom";
   overviewLabels?: { id: string; name: string; center: [number, number] }[];
   /** the "grades" overlay: its layer-card label and legend */
   areaLabel: string;
@@ -251,6 +251,7 @@ function australianGI(id: RegionId, name: string, box: BBox, center: [number, nu
 
 export const REGIONS: Record<RegionId, RegionConfig> = {
   barolo: {
+    overviewAnchor: "right",
     ...ITALY_EXPLORATION, satelliteBackground:PIEMONTE_IMAGERY, id:"barolo", name:"바롤로", box:[7.88,44.54,8.08,44.69],
     overviewLabels:[{id:"origin",name:"바롤로",center:[7.96,44.61]}],
     municipalBoundary:{url:"/data/barolo-municipalities.geojson",sourceUrl:"https://geoservices.csi.it/ms/wfs/taims/rp-01/taimswfs/bdtre_amm",attribution:"Regione Piemonte · BDTRE · CC BY 4.0",note:"규정의 생산구역에 전부 포함되는 3개 코뮌의 행정 경계만 표시합니다. 전체 DOCG 경계·포도밭 재배 적격성·소유 경계가 아닙니다.",legend:{name:"행정 경계",title:"코뮌 행정 경계",items:[[P.blueGrey,"Comune"]],note:"생산구역에 전부 포함되는 코뮌만 표시합니다. 일부만 포함되는 코뮌은 생략되어 있으며, 전체 DOCG·MGA·개별 밭·소유 경계가 아닙니다."}},
@@ -260,6 +261,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     geographicalBoundaries:PIEMONTE_MGA, originClassification:ORIGINS["barolo"],
   },
   barbaresco: {
+    overviewAnchor: "left",
     ...ITALY_EXPLORATION, satelliteBackground:PIEMONTE_IMAGERY, id:"barbaresco", name:"바르바레스코", box:[8.01,44.65,8.15,44.75],
     overviewLabels:[{id:"origin",name:"바르바레스코",center:[8.08,44.70]}],
     municipalBoundary:{url:"/data/barbaresco-municipalities.geojson",sourceUrl:"https://geoservices.csi.it/ms/wfs/taims/rp-01/taimswfs/bdtre_amm",attribution:"Regione Piemonte · BDTRE · CC BY 4.0",note:"규정의 생산구역에 전부 포함되는 3개 코뮌의 행정 경계만 표시합니다. 전체 DOCG 경계·포도밭 재배 적격성·소유 경계가 아닙니다.",legend:{name:"행정 경계",title:"코뮌 행정 경계",items:[[P.blueGrey,"Comune"]],note:"생산구역에 전부 포함되는 코뮌만 표시합니다. 일부만 포함되는 코뮌은 생략되어 있으며, 전체 DOCG·MGA·개별 밭·소유 경계가 아닙니다."}},
@@ -269,6 +271,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     geographicalBoundaries:PIEMONTE_MGA, originClassification:ORIGINS["barbaresco"],
   },
   "chianti-classico": {
+    overviewAnchor: "left",
     ...ITALY_EXPLORATION,
     boundary:{url:"/data/chianti-classico-boundary.geojson",color:P.gold,attribution:'<a href="https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip">Regione Toscana · Zone di produzione vini · CC BY 4.0</a>'},
     geographicalBoundaries:{id:"italy-units",tiles:"/tiles/italy-geography/italy-geographical-units/{z}/{x}/{y}.mvt",bounds:[11.0,43.2,11.7,43.85],url:"/data/italy-geographical-units.geojson",attribution:'<a href="https://www502.regione.toscana.it/geoscopio/download/tematici/ambiti_amministrativi/ambiti_amministrativi.zip">Regione Toscana · Ambiti Amministrativi · CC BY 4.0 · five derived UGA</a> · <a href="https://www.chianticlassico.com/territorio/uga/">Consorzio · six georeferenced reference UGA</a>',legend:{name:"UGA",title:"UGA · 지리 구분",items:[[P.chalk,"UGA · 지리 구분"]],note:"5개 구역은 GIS 경계, ≈ 6개 구역은 협회 도식 지도를 옮긴 추정 경계입니다. 품질 등급이나 소유 경계가 아닙니다."}},
@@ -277,27 +280,25 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     overviewLabels:[{id:"origin",name:"키안티 클라시코",center:[11.35,43.52]}],
     originClassification:ORIGINS["chianti-classico"],
   },
-  "barossa": australianGI("barossa", "바로사", [138.73, -34.82, 139.28, -34.29], [138.93, -34.39],
-    [138.3, -35.2, 139.7, -33.9], [[P.ochre, "Barossa Valley"], [P.pine, "Eden Valley"], [P.mutedWine, "High Eden"]]),
-  "adelaide-hills": australianGI("adelaide-hills", "애들레이드 힐스", [138.56, -35.36, 139.1, -34.67], [138.83, -35.1],
-    [138.2, -35.8, 139.5, -34.3], [[P.ochre, "Lenswood"], [P.pine, "Piccadilly Valley"]], sarig("adelaide-hills")),
-  "mclaren-vale": australianGI("mclaren-vale", "맥라렌 베일", [138.43, -35.36, 138.71, -35.03], [138.55, -35.2],
-    [137.9, -35.9, 139.2, -34.5], [], sarig("mclaren-vale", ["화성암"])),
-  "margaret-river": australianGI("margaret-river", "마거릿 리버", [114.96, -34.39, 115.32, -33.51], [115.1, -33.95],
-    [114.4, -34.9, 115.9, -33], []),
+  "barossa": { overviewAnchor: "bottom", ...australianGI("barossa", "바로사", [138.73, -34.82, 139.28, -34.29], [138.93, -34.39],
+    [138.3, -35.2, 139.7, -33.9], [[P.ochre, "Barossa Valley"], [P.pine, "Eden Valley"], [P.mutedWine, "High Eden"]]) },
+  "adelaide-hills": { overviewAnchor: "left", ...australianGI("adelaide-hills", "애들레이드 힐스", [138.56, -35.36, 139.1, -34.67], [138.83, -35.1],
+    [138.2, -35.8, 139.5, -34.3], [[P.ochre, "Lenswood"], [P.pine, "Piccadilly Valley"]], sarig("adelaide-hills")) },
+  "mclaren-vale": { overviewAnchor: "right", ...australianGI("mclaren-vale", "맥라렌 베일", [138.43, -35.36, 138.71, -35.03], [138.55, -35.2],
+    [137.9, -35.9, 139.2, -34.5], [], sarig("mclaren-vale", ["화성암"])) },
+  "margaret-river": { overviewAnchor: "right", ...australianGI("margaret-river", "마거릿 리버", [114.96, -34.39, 115.32, -33.51], [115.1, -33.95],
+    [114.4, -34.9, 115.9, -33], []) },
   "yarra-valley": australianGI("yarra-valley", "야라 밸리", [145.07, -38, 146.18, -37.43], [145.45, -37.7],
     [144.6, -38.5, 146.7, -36.9], []),
-  tasmania: {
-    ...australianGI("tasmania", "태즈메이니아", [143.8, -43.76, 148.52, -39.17], [146.6, -41.9],
-      [143.3, -44.3, 149, -38.7], []),
-    originLabelMinZoom: 5,
-  },
+  tasmania: australianGI("tasmania", "태즈메이니아", [143.8, -43.76, 148.52, -39.17], [146.6, -41.9],
+    [143.3, -44.3, 149, -38.7], []),
   "hunter": australianGI("hunter", "헌터", [149.65, -33.16, 151.85, -31.58], [150.8, -32.47],
     [149.2, -33.6, 152.3, -31.2], [[P.ochre, "Pokolbin"], [P.pine, "Broke Fordwich"], [P.mutedWine, "Upper Hunter Valley"]]),
-  "great-southern": australianGI("great-southern", "그레이트 서던", [116.55,-35.16,118.94,-34.10], [117.74,-34.32],
+  "great-southern": { overviewAnchor: "left", ...australianGI("great-southern", "그레이트 서던", [116.55,-35.16,118.94,-34.10], [117.74,-34.32],
     [116,-35.7,119.5,-33.6], [[P.ochre,"Albany"], [P.pine,"Denmark"], [P.olive,"Frankland River"],
-      [P.mutedWine,"Mount Barker"], [P.mauve,"Porongurup"]]),
+      [P.mutedWine,"Mount Barker"], [P.mauve,"Porongurup"]]) },
   etna: {
+    overviewAnchor: "top",
     boundary:{url:"/data/etna-doc-reference.geojson",color:P.gold,approx:true,maxzoom:11,attribution:'<a href="https://wineinsicilycom.cdn-immedia.net/wp-content/uploads/2022/02/EXE_MAPPA_DOC_ETNA_IT.pdf">Consorzio Etna DOC · georeferenced overview reference</a>'},
     ...ITALY_EXPLORATION, satelliteBackground:{id:"it-etna-imagery",tiles:"/ign/maps/world/{z}/{x}/{y}",bounds:[14.78,37.56,15.25,37.99],maxzoom:19,attribution:'Source: Esri, Microsoft, Vantor, Earthstar Geographics, and the GIS User Community'}, id:"etna", name:"에트나", box:[14.78,37.56,15.25,37.99],
     overviewLabels:[{id:"origin",name:"에트나",center:[15.04,37.80]}],
@@ -307,6 +308,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     originClassification:ORIGINS["etna"],
   },
   ribera: {
+    overviewAnchor: "top",
     municipalBoundary:{sourceUrl:"https://servicios.itacyl.es/arcgis/rest/services/MCSNCyL/MapServer/1",url:"/data/ribera-municipalities.geojson",attribution:"ITACyL · SIGPAC municipal reference boundaries"},
     originInfo:riberaInfo, id:"ribera", name:"리베라 델 두에로", box:[-4.43,41.41,-3.09,41.88],
     boundary:{url:"/data/ribera-boundary.geojson",color:P.mauve,attribution:'<a href="https://atlas.itacyl.es/descarga">©Junta de Castilla y León · ITACyL · 2020</a>'},
@@ -319,6 +321,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   rioja: {
+    overviewAnchor: "bottom",
     classification: "zone",
     municipalBoundary:{sourceUrl:"https://api-features.ign.es/collections/administrativeunit",url:"/data/rioja-municipalities.geojson",attribution:'<a href="https://www.ign.es/">© IGN España · CC BY 4.0</a>',note:"규정(pliego)에 생산지로 기재된 시·읍(municipio)의 행정 경계입니다. 이 이름은 'Vino de [municipio]' 표기에 쓰일 수 있습니다. 포도밭·소유 경계가 아닙니다.",legend:{name:"행정 경계",title:"Municipio 행정 경계",items:[[P.blueGrey,"규정 기재 municipio"]],note:"행정 경계이며 포도밭·소유 경계가 아닙니다."}},
     originInfo:riojaInfo, originUnitsNote:"규정(pliego)에 생산지로 기재된 지명입니다. 지도에는 각 지명이 속한 municipio의 행정 경계를 그렸으며(El Ternero 엔클레이브 제외), 포도밭·소유 경계나 품질 등급을 뜻하지 않습니다.", id:"rioja", name:"리오하", box:[-3.1,41.95,-1.7,42.72],
@@ -343,7 +346,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
       [P.slate,"Rías Baixas"],[P.clay,"Ribeira Sacra"],[P.sage,"Ribeiro"],[P.mauve,"Valdeorras"],[P.ochre,"Monterrei"],
     ],note:"색은 산지 구분이며 품질 등급이 아닙니다. Rías Baixas DO outline: Ministerio de Agricultura, Pesca y Alimentación (MAPA), CC BY 4.0, 2014"},
     geographicalBoundaries:{
-      id:"galicia-subzones",url:"/data/galicia-subzones.geojson",minzoom:6,labelMinzoom:6,color:P.gold,fillOpacity:0.16,
+      id:"galicia-subzones",url:"/data/galicia-subzones.geojson",minzoom:6,labelMinzoom:REGION_NAMES_END,color:P.gold,fillOpacity:0.16,
       attribution:'<a href="https://b2w.wine">Expert notes & subzone outlines: Simone Popov & Ben Baranowski (b2w.wine)</a>',
       legend:{name:"서브존",title:"서브존",items:[[P.gold,"≈ 서브존 · 참고 경계"]],note:"점선은 서브존의 참고 경계입니다. 법정 경계나 포도밭의 소유 범위가 아닙니다. Expert notes & subzone outlines: Simone Popov & Ben Baranowski (b2w.wine)"},
     },
@@ -352,6 +355,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   priorat: {
+    overviewAnchor: "top",
     classification: "village",
     id:"priorat", name:"프리오랏", box:[0.70,41.13,0.93,41.29],
     // MAPA CDZ_Vinos DO70 (CC BY 4.0, March 2014), the same collection as the Rioja ring.
@@ -451,6 +455,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   },
   ...FRANCE_REGIONS,
   napa: {
+    overviewAnchor: "left",
     avaColor: AVA_COLORS.napa,
     legendLayers: ["ava-fill", "ava-outline"],
     id: "napa", parentAVA: "ava-9-23", name: "나파 밸리", box: [-122.8,38.1,-122.05,38.8],
@@ -460,6 +465,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
   sonoma: {
+    overviewAnchor: "right",
     avaColor: AVA_COLORS.sonoma,
     legendLayers: ["ava-fill", "ava-outline"],
     id: "sonoma", name: "소노마", box: [-123.6,38.05,-122.3,38.95],

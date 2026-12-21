@@ -888,17 +888,17 @@ export function MapView(props: Props) {
     return ()=>{map.off("idle",update);map.off("moveend",update);map.off("sourcedata",schedule);clearTimeout(pending);};
   },[props.onLegend]);
 
-  // Load the forest automatically in supported regions while 3D terrain is active.
+  // Load the LiDAR canopy automatically in supported regions while 3D terrain is active.
   useEffect(() => {
     const map=mapRef.current, config=props.canopy;
-    if (!map || !config || !props.layers.forest3d || !terrain || analysis !== "none") return;
+    if (!map || !config || !terrain || analysis !== "none") return;
     let disposed=false, detach: (() => void) | undefined;
     setCanopyStatus("loading");
     import("./canopyTiles").then(module=>{
       if(!disposed) detach=module.attachCanopy(map,config.url,setCanopyStatus);
     }).catch(()=>{if(!disposed) setCanopyStatus("error");});
     return ()=>{disposed=true;detach?.();};
-  },[props.canopy,props.layers.forest3d,terrain,analysis]);
+  },[props.canopy,terrain,analysis]);
 
   // Region labels data (the source exists once the style has loaded).
   useEffect(() => {
@@ -948,7 +948,7 @@ export function MapView(props: Props) {
     const map = mapRef.current;
     if (map) whenReady(map, () => applyToggles(map, state.current.layers, GEOLOGY_LAYERS));
   }, [props.layers.grades, props.layers.vineyards, props.layers.lieuxdits, props.layers.soil,
-    props.layers.buildings3d, props.layers.forest3d, props.layers.soilOpacity, props.layers.hydro, props.layers.domaines, props.layers.crus]);
+    props.layers.buildings3d, props.layers.soilOpacity, props.layers.hydro, props.layers.domaines, props.layers.crus]);
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -1081,7 +1081,7 @@ export function MapView(props: Props) {
     {selectionError && <div className="canopy-error" role="alert">{translate("데이터를 불러오지 못했습니다.")}</div>}
     {vineyardError && <div className="canopy-error" role="alert">{translate("밭 데이터를 불러오지 못했습니다. 지도를 이동하거나 새로고침해 주세요.")}</div>}
     {props.config.basemapProvider === "usgs" && avaFillError && <div className="canopy-error" role="alert">{translate("지역 색상을 불러오지 못했습니다. 새로고침해 주세요.")}</div>}
-    {props.canopy && props.layers.forest3d && terrain && analysis === "none" && canopyStatus === "error" &&
+    {props.canopy && terrain && analysis === "none" && canopyStatus === "error" &&
       <div className="canopy-error" role="alert">{translate("숲을 불러오지 못했습니다. 3D를 껐다 켜서 다시 시도하세요.")}</div>}
     </>}
   </>;
