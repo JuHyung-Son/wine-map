@@ -27,10 +27,10 @@
   },
   "regions": {
     "burgundy": {
-      "title": "Burgundy Wine Map: 3D Grand Crus & Villages",
+      "title": "Burgundy Wine Map: 3D Climats & Grand Crus",
       "h1": "Burgundy Wine Map: Regions, Villages & Climats",
-      "description": "3D Burgundy wine map of villages and 33 Grand Cru appellations, each with a page and the wines linked to it.",
-      "intro": "Burgundy (Bourgogne) labels name places at four levels: a regional appellation, a village, a Premier Cru climat or a single Grand Cru. This interactive Burgundy wine map puts those names on the ground, from Chablis in the north to the Mâconnais in the south, so you can see where a village or vineyard sits before you compare bottles. This guide covers the five regions, the 84 appellations, the climats of the Côte d'Or and how to read a label before you open the map.",
+      "description": "Explore 870 Burgundy climats, villages and Grand Crus on a 3D map with slope, aspect, soils and INAO boundaries. Search any label with no login.",
+      "intro": "Burgundy labels name places at four levels: a regional appellation, a village, a Premier Cru climat or a Grand Cru. This 3D Burgundy wine map puts 870 INAO climats on the ground from Chablis to the Mâconnais, with slope, aspect, elevation profiles and soils. Search any label with no login.",
       "searchTip": "Paste a Burgundy label into the search box to go straight to its climat and producer.",
       "sections": [
         {
@@ -513,10 +513,10 @@
       ]
     },
     "barolo": {
-      "title": "Barolo Wine Map: 3D Villages, MGAs & Producers",
+      "title": "Barolo Wine Map: 3D Villages, 170 MGAs & Soils",
       "h1": "Barolo wine map: DOCG Zone, Villages & MGA Areas",
-      "description": "3D Barolo wine map of the DOCG zone, 170 vineyard MGAs, villages from La Morra to Serralunga d'Alba, and 28 producers.",
-      "intro": "This Barolo wine map shows the DOCG zone, villages, MGA areas and producer locations in 3D. Barolo is a red wine made only from Nebbiolo in the Langhe hills of Piedmont, a few kilometres south of the city of Alba. Its place names are easier to follow once you separate the DOCG, the communes, the MGA (additional geographical mentions) and individual producers, and this guide explains each level before you open the map.",
+      "description": "Explore Barolo in 3D across 11 communes and 170 vineyard MGAs, from La Morra to Serralunga d'Alba. Compare hillside elevation, marl soils and producers.",
+      "intro": "Barolo comes from Nebbiolo grown on Langhe hillsides between 170 and 540 metres south of Alba. This 3D Barolo wine map separates the DOCG zone, all 11 communes, 170 vineyard MGAs and producer pins so you can compare western Tortonian marls around La Morra with eastern Helvetian marls around Serralunga d'Alba. Open the map with no login to trace any village or MGA on the slope.",
       "sections": [
         {
           "title": "Where Barolo is made",
@@ -1317,10 +1317,10 @@
       ]
     },
     "rhone": {
-      "title": "Rhône Valley Wine Map: Northern & Southern Crus",
+      "title": "Rhône Valley Wine Map: 3D Northern & Southern Crus",
       "h1": "Rhône Wine Map: All 18 Crus from North to South",
-      "description": "Follow the Rhône from Côte-Rôtie to Châteauneuf-du-Pape on a 3D wine map. Compare the slopes and terraces of all 18 crus in the Rhône Valley.",
-      "intro": "This Rhône Valley wine map shows 18 crus. Eight follow the narrow river valley in the Northern Rhône. Ten spread across the wider plains, terraces and hills of the Southern Rhône. Compare the steep slopes of Côte-Rôtie in the north with the terraces of Châteauneuf-du-Pape in the south. How far does each appellation extend from the river?",
+      "description": "Explore all 18 Northern and Southern Rhône crus in 3D, from steep Côte-Rôtie slopes to Châteauneuf-du-Pape terraces. Official INAO boundaries, no login.",
+      "intro": "This 3D Rhône Valley wine map covers all 18 crus from Vienne to Avignon. Eight follow the narrow, steep river valley of the Northern Rhône, led by Côte-Rôtie and Hermitage. Ten spread across the wider terraces, plains and hills of the Southern Rhône around Châteauneuf-du-Pape. Open the map with no login to compare slopes, elevation and INAO boundaries side by side.",
       "sections": [
         {
           "title": "Rhône Valley wine map: how the valley is laid out",
@@ -2165,9 +2165,9 @@
       "limitations": "The zone comes from Regione Toscana data. Five UGA outlines are GIS boundaries, and six are estimated from the consortium’s schematic map, so treat those as approximate. Outlines are not vineyard registrations or ownership boundaries."
     },
     "barossa": {
-      "title": "Barossa wine map: two regions and High Eden",
-      "description": "Trace the Barossa zone in South Australia and compare Barossa Valley with Eden Valley and its smaller subregion, High Eden.",
-      "intro": "Barossa and Barossa Valley look almost identical on a wine label. On the map they point to different areas. Barossa is a zone in South Australia, and Barossa Valley is one of the two wine regions inside it.",
+      "title": "Barossa Wine Map: 3D Barossa & Eden Valley",
+      "description": "Compare Barossa Valley, Eden Valley and High Eden on a 3D map of South Australia. See how the Barossa zone holds both regions, with Wine Australia data.",
+      "intro": "Barossa and Barossa Valley look almost identical on a wine label. On the map they point to different areas. Barossa is a zone in South Australia holding two wine regions: Barossa Valley to the west and Eden Valley to the east, with High Eden as a registered subregion in southern Eden Valley. Open the 3D map with no login to trace their shared border and elevation using Wine Australia boundaries.",
       "sections": [
         {
           "title": "Start with the outer line",
