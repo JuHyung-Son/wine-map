@@ -1,3 +1,4 @@
+import { overviewPoints } from "./map/overviewPoints";
 import {DEFAULT_LEGEND_FILTERS, legendControls, type LegendFilterState} from "./map/legendFilters";
 import { SunlightControl } from "./components/SunlightControl";
 import { defaultSunlight, readSunlightParam, writeSunlightParam, type SunlightState } from "./map/sunlight";
@@ -527,10 +528,7 @@ export function App({incomingScene, portfolio}: {
   const tree = useMemo(() => (index ? buildTree(index.entries, index.regions) : []), [index]);
   const regions = useMemo(() => {
     const labels = regionLabels(index?.entries ?? [], Object.fromEntries(Object.entries(index?.regions ?? {}).map(([id, name]) => [id, translate(name)])));
-    for (const r of REGION_LIST) for (const label of (r.france ? [] : r.overviewLabels ?? [])) labels.features.push({
-      type: "Feature", properties: { id: `${r.id}-${label.id}`, name: translate(label.name), ...(r.originClassification ? {regionId:r.id, designation:r.originClassification.designation, minzoom:r.originLabelMinZoom ?? 0} : {}) },
-      geometry: { type: "Point", coordinates: label.center },
-    });
+    labels.features.push(...overviewPoints());
     return labels;
   }, [index, locale]);
   const appellations = useMemo(() => ({

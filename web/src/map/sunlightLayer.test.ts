@@ -25,6 +25,13 @@ function fixture(plan = false) {
 }
 
 describe("sun-direction relief", () => {
+  it("keeps Atlas sunlight on global relief below water", () => {
+    const { map, mock } = fixture(true);
+    applySunlight(map, noon, "atlas");
+    expect(mock.addLayer).toHaveBeenCalledWith(
+      expect.objectContaining({id: SUN_HILLSHADE_ID, source: "atlas-dem"}), "hillshade");
+  });
+
   it.each(["plan", "satellite"] as const)("adds once and updates paint in place on %s", base => {
     const { map, mock } = fixture(base === "plan");
     applySunlight(map, noon, base);

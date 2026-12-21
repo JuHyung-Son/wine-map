@@ -168,12 +168,12 @@ it('draws the MAPA Priorat ring like a Spanish boundary and keeps the overview n
  const fill=layers.find(l=>l.id==='priorat-boundary-fill');
  const outline=layers.find(l=>l.id==='priorat-boundary-outline');
  const label=layers.find(l=>l.id==='priorat-boundary-label');
- expect(fill).toMatchObject({paint:{'fill-color':sourceColor('#c47b62'),'fill-opacity':['interpolate',['linear'],['zoom'],8,0.2,9,['coalesce',['get','fill_opacity'],0.26]]}});
+ expect(fill).toMatchObject({paint:{'fill-color':sourceColor('#c47b62'),'fill-opacity':['interpolate',['linear'],['zoom'],8,['case',['==',['get','fill_opacity'],0],0,0.43],9,['coalesce',['get','fill_opacity'],0.26]]}});
  expect(fill).not.toHaveProperty('maxzoom');
  expect(outline).toMatchObject({paint:{'line-width':['interpolate',['linear'],['zoom'],8,1,9,2,11,2.5,15,3]}});
  expect(outline).not.toHaveProperty('maxzoom');
  expect(label).toMatchObject({maxzoom:10,filter:['!=',['coalesce',['get','label'],['get','D_DO'],''],''],layout:{'text-field':['coalesce',['get','label'],['get','D_DO']]}});
- expect(label).not.toHaveProperty('minzoom');
+ expect(label?.minzoom).toBe(7);
  const fc=JSON.parse(rawPrioratBoundary) as {features:{geometry:{type:string;coordinates:number[] | number[][][]};properties:{label:string;D_DO:string;kind?:string;cal_ds_codigo?:string;source?:string;note?:string}}[]};
  expect(fc.features.map(f=>f.geometry.type)).toEqual(['Polygon','Point']);
  const ring=fc.features[0];
@@ -206,7 +206,7 @@ it('keeps overview fills and restores feature opacity and parent strokes at deta
   const id=region.id+'-boundary';
   expect(layers.find(l=>l.id===id+'-fill')?.paint).toMatchObject({
    'fill-color':color,
-   'fill-opacity':['interpolate',['linear'],['zoom'],8,0.2,9,['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26]],
+   'fill-opacity':['interpolate',['linear'],['zoom'],8,['case',['==',['get','fill_opacity'],0],0,0.43],9,['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26]],
   });
   expect(layers.find(l=>l.id===id+'-outline')?.paint).toMatchObject({
    'line-color':region.boundary.byOrigin?color:['interpolate',['linear'],['zoom'],8,['to-color',color],9,region.boundary.color],

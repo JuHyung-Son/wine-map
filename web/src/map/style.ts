@@ -1,4 +1,4 @@
-import { OUTLINE_ZOOM, PALETTE as P, TYPE, withCasing, labelStyle, mapStops, CARTOGRAPHY as C } from "./cartography";
+import { overviewOpacity, REGION_NAMES_END, OUTLINE_ZOOM, PALETTE as P, TYPE, withCasing, labelStyle, mapStops, CARTOGRAPHY as C } from "./cartography";
 import { classificationFills } from "./legendFilters";
 import type {SelectionGeometry} from "./selection";
 import {regionBoundaries,geographicalBoundaries,spainBasemap,overviewSatellite,regionalBackgrounds,regionalContext,DETAIL_OPACITY} from "./regionBoundaryLayers";
@@ -17,7 +17,7 @@ import type {
 } from "maplibre-gl";
 import type { FeatureCollection as FC } from "geojson";
 import { gradeColor } from "../grades";
-import { areaLayers, buildingLayers, extraLabelLayers, extraSources, groundLayers, type LayerToggles } from "./extraLayers";
+import { OPENFREEMAP, areaLayers, buildingLayers, extraLabelLayers, extraSources, groundLayers, type LayerToggles } from "./extraLayers";
 import { expandedIGNBounds, IGN_RELAY, retrySameOriginSources, viaRetry } from "./retry";
 import { franceStyle } from "./franceLayers";
 
@@ -58,25 +58,37 @@ export const BORDEAUX_BOUNDS: [number, number, number, number] = [-1.27, 44.19, 
 export const TERRAIN_EXAGGERATION = 1.6;
 
 export function atlasStyle(): StyleSpecification {
-  return {version: 8, sources: {}, sky: sky("atlas"), layers: [
+  return {version: 8, sky: sky("atlas"), sources: {
+    openfreemap: {...OPENFREEMAP},
+    "atlas-dem": {
+      type: "raster-dem", encoding: "terrarium", tileSize: 256, minzoom: 0, maxzoom: 12,
+      tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+      attribution: '<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles / AWS Open Data</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain sources</a>',
+    },
+  }, layers: [
     {id: "background", type: "background", paint: {"background-color": P.ivory}},
-  ]};
-}
-
-// Compose relief with the active region's DEM, below every wine overlay.
-function atlasRelief(): LayerSpecification[] {
-  return [
-    {id: "atlas-elevation", type: "color-relief", source: "hillshade", paint: {
+    {id: "atlas-elevation", type: "color-relief", source: "atlas-dem", paint: {
       "color-relief-opacity": 0.19,
       "color-relief-color": ["interpolate", ["linear"], ["elevation"],
         0, P.sage, 250, P.straw, 750, P.ochre, 1600, P.clay, 3000, P.ivory],
     }},
-    {id: "hillshade", type: "hillshade", source: "hillshade", paint: {
+    {id: "hillshade", type: "hillshade", source: "atlas-dem", paint: {
       "hillshade-method": "multidirectional", "hillshade-exaggeration": 0.48,
       "hillshade-shadow-color": P.umber, "hillshade-highlight-color": P.cream,
       "hillshade-accent-color": P.bronze,
     }},
-  ];
+    // Mask shared ocean polygon edges with opaque water; only the landward half of the stroke remains.
+    {id: "atlas-coastline", type: "line", source: "openfreemap", "source-layer": "water",
+      paint: {"line-color": "#829fa7", "line-width": 2}},
+    {id: "atlas-water", type: "fill", source: "openfreemap", "source-layer": "water",
+      paint: {"fill-color": "#bfd3d8", "fill-opacity": 1}},
+    {id: "atlas-rivers", type: "line", source: "openfreemap", "source-layer": "waterway",
+      filter: ["==", "class", "river"],
+      paint: {"line-color": "#98b5be", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.5, 12, 1.5]}},
+    {id: "atlas-borders", type: "line", source: "openfreemap", "source-layer": "boundary",
+      filter: ["all", ["==", "admin_level", 2], ["!=", "maritime", 1]],
+      paint: {"line-color": P.umber, "line-opacity": 0.42, "line-width": 1, "line-dasharray": [4, 2]}},
+  ]};
 }
 
 export function satelliteStyle(): StyleSpecification {
@@ -556,8 +568,12 @@ function labelLayers(base: Basemap): LayerSpecification[] {
     },
     {
       id: "region-origin-label", type: "symbol", source: "regions",
-      filter: ["all", ["has", "regionId"], [">=", ["zoom"], ["get", "minzoom"]]], minzoom: 5, maxzoom: 15,
-      layout: {"text-field":["step",["zoom"],["get","name"],OUTLINE_ZOOM,["format",["get","name"],{},"\n",{},["get","designation"],{"font-scale":0.6}]],"text-font":[TYPE.semibold],"text-size":TYPE.overviewSize,"text-padding":16},
+      filter: ["all", ["has", "regionId"], ["any", ["has", "designation"], ["<", ["zoom"], REGION_NAMES_END]]],
+      minzoom: 4, maxzoom: 15,
+      layout: {"text-field":["step",["zoom"],["get","name"],OUTLINE_ZOOM,["format",["get","name"],{},"\n",{},["get","designation"],{"font-scale":0.6}]],"text-font":[TYPE.semibold],"text-size":TYPE.overviewSize,
+        "text-anchor":["step",["zoom"],["get","anchor"],REGION_NAMES_END,"center"],
+        "text-radial-offset":["step",["zoom"],0.45,REGION_NAMES_END,0],
+        "text-padding":["step",["zoom"],1,REGION_NAMES_END,16]},
       paint: {"text-color":ink,"text-halo-color":halo,"text-halo-width":2},
     },
     {
@@ -686,9 +702,9 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
   const overview = base === "satellite" ? overviewSatellite() : {sources:{},layers:[]};
   const regions = REGION_LIST.filter(r => !r.boundary?.byOrigin);
   const multiOrigin = REGION_LIST.filter(r => r.boundary?.byOrigin);
-  const boundaries = regionBoundaries(regions,o.layers.grades);
+  const boundaries = regionBoundaries(regions,o.layers.grades,[],base === "satellite");
   const geography = geographicalBoundaries(regions,o.layers.grades,o.pick.geography,base === "satellite");
-  const origins = regionBoundaries(multiOrigin,o.layers.grades,o.pick.geography);
+  const origins = regionBoundaries(multiOrigin,o.layers.grades,o.pick.geography,base === "satellite");
   const subzones = geographicalBoundaries(multiOrigin,o.layers.grades,o.pick.geography,base === "satellite");
   const geology: Record<string, SourceSpecification> = {};
   for (const g of GEOLOGY_LAYERS) {
@@ -707,7 +723,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
     Object.entries(baseStyle.sources).map(([k, source]) => {
       // The relay's per-region coverage mask keeps the gaps in this bbox inert.
       const bounds = o.franceAvailable ? expandedIGNBounds : [-4.5,42.3,6.3,50] as const;
-      const s = o.config?.basemapProvider !== "usgs" && (source.type === "raster" || source.type === "vector") ? {...source,bounds:[...bounds] as [number,number,number,number]} : source;
+      const s = base !== "atlas" && o.config?.basemapProvider !== "usgs" && (source.type === "raster" || source.type === "vector") ? {...source,bounds:[...bounds] as [number,number,number,number]} : source;
       return [
       k,
       retryTiles(base === "plan" && !("attribution" in s && s.attribution) ? ({ ...s, attribution: `${IGN_ATTRIBUTION} (Plan IGN)` } as SourceSpecification) : s),
@@ -736,7 +752,6 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
     sources: retrySameOriginSources({ ...overview.sources, ...baseSources, ...sources, ...plans.sources, ...geology, ...context.sources, ...spain.sources, ...boundaries.sources, ...geography.sources, ...origins.sources, ...subzones.sources, ...terroir.sources, ...france.sources, ...priorat.sources } as Record<string, SourceSpecification & { tiles?: string[] }>, o.origin) as Record<string, SourceSpecification>,
     layers: [
       ...baseStyle.layers.slice(0, split).filter(l=>l.type==="background"),
-      ...(base === "atlas" ? atlasRelief() : []),
       ...overview.layers,
       ...baseStyle.layers.slice(0, split).filter(l=>l.type!=="background").map(detailLayer),
       ...spain.layers.map(detailLayer),
@@ -810,14 +825,14 @@ export function avaLayers(_config: RegionConfig | undefined, shown: boolean, pic
  const leafW = (w: number): ExpressionSpecification => ["+", w, widthBoost];
  return [
   // Dissolved leaf coverage, one wash per region. Parents are not in this source.
-  {id:"ava-region-fill",type:"fill",source:"ava-region-fills",layout:{visibility},paint:{"fill-color":color,"fill-opacity":["interpolate",["linear"],["zoom"],7,.42,9,.42,13,.25,17,.1]}},
+  {id:"ava-region-fill",type:"fill",source:"ava-region-fills",layout:{visibility},paint:{"fill-color":color,"fill-opacity":["interpolate",["linear"],["zoom"],8,overviewOpacity(sat),9,.42,13,.25,17,.1]}},
   // Every original polygon stays a transparent hit target, including parents outside any leaf.
   {id:"ava-fill",type:"fill",source:"ava",layout:{visibility,"fill-sort-key":["get","s"]},paint:{"fill-opacity":0}},
   {id:"ava-outline-casing",type:"line",source:"ava",minzoom:OUTLINE_ZOOM,layout:{visibility,"line-sort-key":above},paint:{"line-color":sat?P.charcoal:halo,"line-width":["interpolate",["linear"],["zoom"],7,["case",broad,1.1,2.2],10,["case",broad,.45,2.4],14,["case",broad,0,2.4]],"line-opacity":["interpolate",["linear"],["zoom"],7,["case",broad,.2,.38],10,["case",broad,.08,.38],14,["case",broad,0,.32]]}},
   {id:"ava-outline",type:"line",source:"ava",minzoom:OUTLINE_ZOOM,layout:{visibility,"line-sort-key":above},paint:{"line-color":boundaryColor,"line-width":["interpolate",["linear"],["zoom"],7,["case",broad,.9,leafW(1.2)],10,["case",broad,.55,leafW(1.4)],13,["case",broad,.3,leafW(1.55)],16,["case",broad,.12,leafW(1.6)]],"line-opacity":["interpolate",["linear"],["zoom"],7,["case",broad,.5,.95],10,["case",broad,.28,.95],13,["case",broad,.1,.92],16,["case",broad,.04,.9]]}},
   {id:"ava-label",type:"symbol",source:"ava-region-label",filter:["!",broad],minzoom:8,layout:{visibility,"text-field":["get","name"],"text-font":[TYPE.semibold],"text-size":14,"text-padding":10},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
-  {id:"ava-parent-label",type:"symbol",source:"ava-region-label",filter:broad,maxzoom:10.5,layout:{visibility,"text-field":["get","name"],"text-font":[TYPE.semibold],"text-size":16,"text-padding":12},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
-  {id:"ava-selected-label",type:"symbol",source:"ava-region-label",filter:idsFilter(picked),layout:{visibility,"text-field":["get","name"],"text-max-width":["step",["zoom"],0,OUTLINE_ZOOM,10],"text-font":[TYPE.semibold],"text-size":16,"text-padding":12},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
+  {id:"ava-parent-label",type:"symbol",source:"ava-region-label",filter:broad,minzoom:REGION_NAMES_END,maxzoom:10.5,layout:{visibility,"text-field":["get","name"],"text-font":[TYPE.semibold],"text-size":16,"text-padding":12},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
+  {id:"ava-selected-label",type:"symbol",source:"ava-region-label",filter:idsFilter(picked),minzoom:REGION_NAMES_END,layout:{visibility,"text-field":["get","name"],"text-max-width":["step",["zoom"],0,OUTLINE_ZOOM,10],"text-font":[TYPE.semibold],"text-size":16,"text-padding":12},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
   {id:"ava-pick",minzoom:OUTLINE_ZOOM,type:"line",source:"ava",layout:{visibility},filter:idsFilter(picked),paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
   {id:"ava-hover",minzoom:OUTLINE_ZOOM,type:"line",source:"ava",layout:{visibility},filter:idsFilter([]),paint:{"line-color":sat?C.hover:C.ink,"line-width":C.hoverWidth}},
  ];

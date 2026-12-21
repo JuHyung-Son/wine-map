@@ -46,7 +46,7 @@ const ANALYSIS: [Analysis, string, string][] = [
   ["aspect", "향", "conic-gradient(#3b6fb6, #4fa3c7, #f2c14e, #f08a3c, #d9534f, #b05aa7, #6a5acd, #4a6fa5, #3b6fb6)"],
 ];
 
-type Overlay = "buildings3d" | "forest3d" | "vineyards" | "grades" | "lieuxdits" | "soil" | "hydro" | "domaines" | "crus";
+type Overlay = "buildings3d" | "vineyards" | "grades" | "lieuxdits" | "soil" | "hydro" | "domaines" | "crus";
 
 /** [toggle, label, hint, disabled]; region data decides the label and what is available. */
 const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
@@ -61,7 +61,6 @@ const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
     // One global producer source, independent of the selected region.
     ["domaines", "생산자 위치", "축척 1km 이하", false],
     ["buildings3d", "3D 건물", "기울기 15° · 줌 13.5+", false],
-    ["forest3d", "3D 숲", "기울기 15° · 줌 13+", false],
   ];
 };
 
