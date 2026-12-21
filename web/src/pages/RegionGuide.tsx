@@ -65,6 +65,6 @@ export function RegionGuide({lang,guide}:{lang:GuideLanguage;guide:Guide}) {
       <nav aria-label={c.related}><h2>{c.related}</h2><ul>{relatedGuides(guide).map(g=><li key={g.slug}><a href={guidePath(lang,g.slug)}>{regions[g.slug].title}</a></li>)}</ul></nav>
       <section><h2>{c.sources}</h2><ul>{guide.sources.map(source=><li key={source.url}><a href={source.url}>{source.name}</a></li>)}</ul><p>{c.reviewed}: <time dateTime={guide.reviewed ?? '2026-10-27'}>{guide.reviewed ?? '2026-10-27'}</time></p></section>
     </main>
-    <footer className="site-foot"><p><b>WineGIS</b> · {c.map}</p><nav><a href={mapHref}>{c.map}</a><a href={infoPath(lang,'guide')}>{c.guide}</a><a href={infoPath(lang,'about')}>{c.about}</a><a href={infoPath(lang,'contact')}>{c.contact}</a><a href={infoPath(lang,'releases')}>{c.releases}</a><a href={infoPath(lang,'privacy')}>{c.privacy}</a></nav><p>{c.disclaimer}</p></footer>
+    <footer className="site-foot"><p><b>WineGIS</b> · {c.map}</p><nav><a href={mapHref}>{c.map}</a><a href={infoPath(lang,'guide')}>{c.guide}</a><a href={infoPath(lang,'about')}>{c.about}</a><a href={infoPath(lang,'contact')}>{c.contact}</a><a href={infoPath(lang,'releases')}>{c.releases}</a><a href={infoPath(lang,'privacy')}>{c.privacy}</a><a href="/business" lang="en">For business</a></nav><p>{c.disclaimer}</p></footer>
   </div>;
 }

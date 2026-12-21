@@ -48,7 +48,7 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `explorer` | Open explorer | `.drawer.open`, `.sidebar` | 클리마 트리가 보이고 Close explorer로 닫힌다 |
 | `language` | `.language-switcher` | 한국어 / English / 日本語 | 日本語로 검색 라벨이 바뀌고 English로 돌아온다 |
 | `guide-pages` | `/{ko\|en\|ja}/regions/{slug}`, 생산자는 `/{lang}/producers/{slug}` | `h1`, `.region-map-link`, `main#content` | 200, 제목·meta description·canonical·og:title·og:description·og:url, canonical은 `https://winegis.com` + 경로 |
-| `info-pages` | 영어는 `/guide`처럼 접두어 없음. 한국어·일본어는 `/ko/guide`, `/ja/about` | `h1`, 문의는 `form.contact-form` | 위와 같은 head. 폼은 제출하지 않는다 |
+| `info-pages` | `/business`는 영어 전용. 영어는 `/guide`처럼 접두어 없음. 한국어·일본어는 `/ko/guide`, `/ja/about` | `h1`, 문의는 `form.contact-form` | 위와 같은 head. 폼은 제출하지 않는다 |
 | `mobile` | 390×844, `/?lang=en&region=burgundy&debug` | `.region-explore`, `.drawer.open .drawer-regions` | 지역 탐색 버튼이 공통 드로어를 열고 지도 캔버스가 남는다 |
 | `api-version` | `GET /api/version` | 없음 | 200, `Cache-Control: no-store`, JSON에 `commit`(비어 있지 않음), `built_at`, `data_version` |
 | `share` | `/s/{id}` | 없음 | 앱이 `/s/`로 공유 지도를 연다. 검증은 이 분기가 `web/src/main.tsx`에 있는지만 본다. `POST /api/shares`는 호출하지 않는다 |
@@ -113,7 +113,7 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 
 - `REGIONS`의 산지가 JSON에 없거나, JSON의 id·영어 이름·카메라 상자가 코드와 다르다.
 - 지역 가이드 슬러그가 지도의 `guide_slug`와 다르거나, 슬러그가 중복이다.
-- 사이트맵 경로가 `covers`의 `/`, `INFO_PATHS`, `SITEMAP_GUIDE_PATHS`로 설명되지 않는다.
+- 사이트맵 경로가 `covers`의 `/`, `/business`, `INFO_PATHS`, `SITEMAP_GUIDE_PATHS`로 설명되지 않는다.
 - 정보 페이지 경로가 `pages`와 다르거나, 이 문서에 기능 id·산지 id·정보 경로가 빠졌다.
 - `features[].check`가 검증 CLI가 아는 검사가 아니거나, `/api/version`·`/s/` 분기가 코드에서 사라졌다.
 

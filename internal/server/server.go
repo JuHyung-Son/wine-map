@@ -706,7 +706,7 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	case "/demo/singlefile", "/demo/singlefile.html":
 		p = "/demo/singlefile.html"
 		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
-	case "/index.html", "/about.html", "/guide.html", "/privacy.html", "/contact.html", "/releases.html":
+	case "/index.html", "/about.html", "/guide.html", "/privacy.html", "/contact.html", "/releases.html", "/business.html":
 		target := strings.TrimSuffix(p, ".html")
 		if target == "/index" {
 			target = "/"
@@ -716,7 +716,7 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 		}
 		http.Redirect(w, r, target, http.StatusMovedPermanently)
 		return
-	case "/about", "/guide", "/privacy", "/contact", "/releases":
+	case "/about", "/guide", "/privacy", "/contact", "/releases", "/business":
 		if r.URL.Path != p {
 			target := p
 			if r.URL.RawQuery != "" {

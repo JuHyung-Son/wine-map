@@ -1,5 +1,5 @@
 import { lazy, StrictMode, Suspense, useEffect, useState } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { readScene, type Scene } from "./scenes";
 import { getLocale, setLocale, initializeLocale, translate } from "./locale";
 import { App } from "./App";
@@ -47,6 +47,11 @@ function SharedApp() {
 }
 
 async function start() {
+  if (path === "/business") {
+    const { Business } = await import("./pages/Business");
+    hydrateRoot(document.getElementById("root")!, <Business />);
+    return;
+  }
   // /{lang}/regions/{slug}?focus=… serves the map (server), so the path language is explicit there.
   const guideLink = !info && !page ? readDeepLink(path, location.search) : {};
   if (info) {

@@ -24,7 +24,7 @@ export function StaticInfoPage({lang,id}:{lang:GuideLanguage;id:InfoPage}) {
       {id==='guide' ? <Guide/> : id==='about' ? <About/> : id==='privacy' ? <Privacy/> : id==='contact' ? <Contact/> : <Releases/>}
       <nav aria-label={c.guides}><h2>{c.guides}</h2><ul>{LISTED_GUIDES.map(g=><li key={g.slug}><a href={guidePath(lang,g.slug)}>{regions[g.slug].title}</a></li>)}</ul></nav>
     </main>
-    <footer className="site-foot"><p><b>{BRAND.name}</b> · {c.map}</p><nav><a href={map}>{c.map}</a><a href={infoPath(lang,'guide')}>{c.guide}</a><a href={infoPath(lang,'about')}>{c.about}</a><a href={infoPath(lang,'contact')}>{c.contact}</a><a href={infoPath(lang,'releases')}>{c.releases}</a><a href={infoPath(lang,'privacy')}>{c.privacy}</a></nav><p>{c.disclaimer}</p></footer>
+    <footer className="site-foot"><p><b>{BRAND.name}</b> · {c.map}</p><nav><a href={map}>{c.map}</a><a href={infoPath(lang,'guide')}>{c.guide}</a><a href={infoPath(lang,'about')}>{c.about}</a><a href={infoPath(lang,'contact')}>{c.contact}</a><a href={infoPath(lang,'releases')}>{c.releases}</a><a href={infoPath(lang,'privacy')}>{c.privacy}</a><a href="/business" lang="en">For business</a></nav><p>{c.disclaimer}</p></footer>
   </div>;
 }
 
