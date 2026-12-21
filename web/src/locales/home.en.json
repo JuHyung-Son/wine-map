@@ -1,6 +1,7 @@
 {
-  "eyebrow": "EVERY WINE HAS A PLACE.",
+  "eyebrow": "Every wine has a place.",
+  "headline": "A geographic information system for wine",
   "subhead": "Find the place behind a wine label on a 3D map of its terrain, boundaries and soils.",
   "search": "Search a wine label",
-  "proof": "Regions across France, Italy, Spain, the US and Australia. Every boundary carries its official or public source."
+  "proof": "5 countries, 79 region guides, official data sources, no login."
 }

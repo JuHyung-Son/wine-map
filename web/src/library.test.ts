@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { readLibrary, readShare, shareURL, toggleSaved, visit, type LibraryItem } from "./library";
 const item: LibraryItem = { kind: "wine", id: "a/b", name: "Wine A" };
 describe("personal library and sharing", () => {
+  it("recognizes Rhône links", () => {
+    expect(readShare("?kind=rh&id=hermitage")?.item).toEqual({ kind: "rh", id: "hermitage" });
+  });
   it("ignores malformed storage and removes duplicate items", () => {
     expect(readLibrary("broken")).toEqual({ saved: [], recent: [] });
     expect(readLibrary("null")).toEqual({ saved: [], recent: [] });

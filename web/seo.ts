@@ -5,7 +5,7 @@ import { RegionGuide, guideCatalogs } from "./src/pages/RegionGuide";
 import { findGuide, findInfoPage, GUIDE_PATHS, SITEMAP_GUIDE_PATHS, GUIDE_LANGUAGES, INFO_PAGES, INFO_PATHS, LISTED_REGION_GUIDES, guidePath, infoPath, type GuideLanguage, type RegionGuide as GuideRecord } from "./src/pages/regionGuides";
 import { REGIONS, type RegionId } from "./src/regions";
 import { HomeLinks, StaticInfoPage } from "./src/pages/StaticInfoPage";
-import { getLocale, setLocale, translate } from "./src/locale";
+import { loadLocale, getLocale, setLocale, translate } from "./src/locale";
 import { BRAND, fullTitle } from "./src/brand";
 import { META } from "./src/pages/meta";
 import { PAGES } from "./src/pages/routes";
@@ -205,7 +205,8 @@ export function seoPages(): Plugin {
   return {
     name: "seo-pages",
     enforce: "post",
-    transformIndexHtml(html, context) {
+    async transformIndexHtml(html, context) {
+      await Promise.all([loadLocale("ko"), loadLocale("ja")]);
       const path = context.path.replace(/\/$/, "") || "/";
       if (path === "/demo/singlefile.html") return html;
       return pageHTML(html, path === "/index.html" ? "/" : path);

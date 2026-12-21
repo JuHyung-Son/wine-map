@@ -35,10 +35,10 @@ it("remembers dismissal independently of the region hint", () => {
 it("offers label search, not another map link or a Reels bar", () => {
   setLocale("en");
   const html = renderToStaticMarkup(<HomeOverlay onDismiss={vi.fn()} onSearch={vi.fn()} />);
-  expect(html).toContain("EVERY WINE HAS A PLACE.");
+  expect(html).toContain("Every wine has a place.");
   expect(html).toContain("A geographic information system for wine");
   expect(html).toContain("Search a wine label");
-  expect(html).toContain("Every boundary carries its official or public source.");
+  expect(html).toContain("5 countries, 79 region guides, official data sources, no login.");
   expect(html).toContain('aria-label="Close"');
   expect(html).not.toMatch(/Open the map|From our latest Reels/);
 });
