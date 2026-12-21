@@ -6,7 +6,6 @@
   "secondary": "Try the live map",
   "proof": "Built on official geographic data across France, Italy, Spain, the US and Australia, with 79 region guides and no login wall.",
   "mapLabel": "Live map preview",
-  "mapLead": "Drag, tilt, and zoom the terrain below. Switch between satellite and atlas relief views, toggle boundaries, and adjust the sunlight slider across the day and season.",
   "placesHeading": "One 3D map for your website, tasting room, and trade team",
   "places": [
     [
@@ -64,12 +63,6 @@
       "$390 / year",
       "$790 / year",
       "$990 / year"
-    ],
-    [
-      "Setup fee",
-      "$0",
-      "$0",
-      "$0"
     ],
     [
       "Best for",

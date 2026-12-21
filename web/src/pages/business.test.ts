@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
 import { pageHTML, SITEMAP_PATHS } from "../../seo";
-import { readDeepLink } from "../deeplink";
 import { businessInquiry } from "./businessInquiry";
 
 const html = pageHTML('<html><head></head><body><div id="root"></div></body></html>', "/business");
@@ -15,18 +14,21 @@ it("publishes the English preview page and pricing without draft notes", () => {
     expect(html).toContain(`$${price} / month`);
     expect(html).toContain(`$${price}0 / year`);
   }
+  expect(html).not.toContain("<dt>Setup fee</dt>");
+  expect(html.match(/<dt>Best for<\/dt>/g)).toHaveLength(3);
   expect(html).not.toContain("[need:");
   expect(html.match(/<(input|select|textarea)\b/g)).toHaveLength(9);
   expect(html.match(/ required=/g)).toHaveLength(4);
 });
 
-it("opens the Côte de Nuits extent in 3D atlas mode", () => {
-  const src = html.match(/<iframe[^>]*src="([^"]+)"/)![1].replaceAll("&amp;", "&");
-  expect(src.startsWith("/?")).toBe(true);
-  expect(readDeepLink("/", src.slice(1))).toMatchObject({
-    lang: "en", region: "burgundy", focus: "cote-de-nuits", terrain: true, atlas: true,
-    focusBox: [4.832517, 47.082208, 5.006969, 47.307854],
-  });
+it("mounts only the winery demo until the importer tab is chosen", () => {
+  expect(html.match(/<iframe /g)).toHaveLength(1);
+  expect(html).toContain('src="/demo/singlefile?embed=1"');
+  expect(html).toContain('href="/demo/singlefile"');
+  expect(html).toContain('Winery Plan</button>');
+  expect(html).toContain('Importer Portfolio</button>');
+  expect(html).not.toContain('/p/demo?embed=1');
+  expect(SITEMAP_PATHS).not.toContain("/p/demo");
 });
 
 it("encodes the same subject and nine labeled lines for mail and clipboard", () => {
@@ -44,4 +46,13 @@ it("encodes the same subject and nine labeled lines for mail and clipboard", () 
   expect(body).toContain("Work email: trade+eu@example.org");
   expect(body).toContain("Anything specific you want to show?: Pins? A & B");
   expect(text).toBe(subject + "\r\n\r\n" + body);
+});
+
+it("keeps the business footer independent of regional navigation", () => {
+  const footer = html.match(/<footer>(.*?)<\/footer>/s)![1];
+  expect(footer.match(/href="([^"]+)"/g)).toEqual([
+    'href="/?lang=en"', 'href="/?lang=en"', 'href="/about"', 'href="/contact"',
+    'href="/privacy"', 'href="mailto:support@winegis.com"',
+  ]);
+  expect(footer).toContain("© 2026 WineGIS");
 });

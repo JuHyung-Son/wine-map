@@ -3,6 +3,7 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { Map, setWorkerUrl, type StyleSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { FeatureCollection, Point, Polygon } from "geojson";
+import { solarPosition } from "../map/sunlight";
 import { REGIONS } from "../regions";
 import { estate, regions, type Subregion, type Vineyard } from "./data";
 
@@ -99,13 +100,14 @@ function positionPins(map: Map, layer: HTMLElement, controls: HTMLElement) {
   });
 }
 
-export function VineyardMap({ view, select }: {view: View; select: (v: View) => void}) {
+export function VineyardMap({ view, select, embed }: {embed: boolean; view: View; select: (v: View) => void}) {
   const container = useRef<HTMLDivElement>(null);
   const markers = useRef<HTMLDivElement>(null);
   const controls = useRef<HTMLDivElement>(null);
   const needle = useRef<SVGSVGElement>(null);
   const [ready, setReady] = useState<{map: Map; data: Boundaries}>();
   const [three, setThree] = useState(true);
+  const [hour, setHour] = useState(15);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -159,6 +161,28 @@ export function VineyardMap({ view, select }: {view: View; select: (v: View) => 
     map.easeTo({...camera, pitch: map.getTerrain() ? (pin ? 50 : 32) : 0, bearing: 0, freezeElevation: true, duration: 950});
   }, [ready, view]);
 
+  useEffect(() => {
+    if (!embed || !ready) return;
+    const {map} = ready;
+    if (!three) {
+      if (map.getLayer("sun")) map.removeLayer("sun");
+      return;
+    }
+    if (!map.getSource("shade")) {
+      map.addSource("shade", {
+        type: "raster-dem", tiles: [location.origin + dem.tiles], tileSize: dem.tileSize,
+        bounds: dem.bounds, minzoom: 5, maxzoom: dem.maxzoom, encoding: dem.encoding,
+      });
+    }
+    const {azimuth} = solarPosition(estate.coordinates[1], estate.coordinates[0], "1221", hour * 60);
+    if (!map.getLayer("sun")) {
+      map.addLayer({id: "sun", type: "hillshade", source: "shade", paint: {
+        "hillshade-illumination-anchor": "map", "hillshade-exaggeration": 0.55,
+      }}, "outline");
+    }
+    map.setPaintProperty("sun", "hillshade-illumination-direction", azimuth);
+  }, [ready, three, embed, hour]);
+
   function defaultPitch(map: Map) {
     return view.pin || map.getZoom() > 10 ? 50 : 32;
   }
@@ -202,6 +226,10 @@ export function VineyardMap({ view, select }: {view: View; select: (v: View) => 
         </svg>}
       </button>)}
     </div>
+    {embed && three && <label className="estate-sun">
+      Summer sun · {hour}:00
+      <input type="range" min="6" max="18" value={hour} onChange={event => setHour(event.target.valueAsNumber)} />
+    </label>}
     <div className="map-controls" ref={controls}>
       <button className="dimension" disabled={!ready} onClick={toggle}
         aria-label={three ? "2D" : "3D"} aria-pressed={three}>{three ? "2D" : "3D"}</button>

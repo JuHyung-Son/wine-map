@@ -67,6 +67,7 @@ export interface Inset {
 export type FeatureKind = "terroir" | "origin" | "origin-unit" | "municipality" | "region" | "priorat" | "vineyard" | "ava" | "lieudit" | "chateau" | "bx" | "rh" | "fr" | "producer" | "wine" | "parcel" | "champagne-lieu" | "commune" | "district" | "champagne-cru";
 
 interface Props {
+  embed: boolean;
   franceAvailable?: boolean;
   pickingAnnotation?: boolean;
   filming?: boolean;
@@ -458,43 +459,45 @@ export function MapView(props: Props) {
     tc.button.disabled = !state.current.terrainAvailable;
     map.addControl(tc, "bottom-right");
     terrainCtl.current = tc;
-    const pc = new ProfileControl(() => state.current.onToggleDraw());
-    map.addControl(pc, "bottom-right");
-    profileCtl.current = pc;
-    const filmControl = document.createElement("div");
-    filmControl.className = "maplibregl-ctrl maplibregl-ctrl-group film-ctrl";
-    const filmButton = document.createElement("button");
-    filmButton.type = "button";
-    filmButton.className = "maplibregl-ctrl-film";
-    filmButton.title = translate("촬영하기");
-    filmButton.setAttribute("aria-label", filmButton.title);
-    filmButton.setAttribute("aria-haspopup", "dialog");
-    filmButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-4v12l-7-4z"/></svg>';
-    filmButton.addEventListener("click", () => state.current.onFilm());
-    filmControl.append(filmButton);
-    const exportControl = document.createElement("div");
-    exportControl.className = "maplibregl-ctrl maplibregl-ctrl-group export-ctrl";
-    const exportButton = document.createElement("button");
-    exportButton.type = "button";
-    exportButton.className = "maplibregl-ctrl-export";
-    exportButton.title = translate("이미지 내보내기");
-    exportButton.setAttribute("aria-label", exportButton.title);
-    exportButton.setAttribute("aria-haspopup", "dialog");
-    exportButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="7.5" r="1.5" fill="currentColor"/><path d="m3 15 5-5 3 3 3-4 4 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-    exportButton.addEventListener("click", () => state.current.onExport());
-    exportControl.append(exportButton);
-    const sceneControl = document.createElement("div");
-    sceneControl.className = "maplibregl-ctrl maplibregl-ctrl-group scene-ctrl";
-    const sceneButton = document.createElement("button");
-    sceneButton.type = "button";
-    sceneButton.className = "maplibregl-ctrl-scene";
-    sceneButton.title = translate("장면 저장·공유");
-    sceneButton.setAttribute("aria-label", sceneButton.title);
-    sceneButton.setAttribute("aria-haspopup", "dialog");
-    sceneButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4M8.5 13.5l7 4"/></svg>';
-    sceneButton.addEventListener("click", () => state.current.onScene());
-    sceneControl.append(sceneButton);
-    map.addControl(creationTools(mobileLayout, sceneControl, exportControl, filmControl), "bottom-right");
+    if (!props.embed) {
+      const pc = new ProfileControl(() => state.current.onToggleDraw());
+      map.addControl(pc, "bottom-right");
+      profileCtl.current = pc;
+      const filmControl = document.createElement("div");
+      filmControl.className = "maplibregl-ctrl maplibregl-ctrl-group film-ctrl";
+      const filmButton = document.createElement("button");
+      filmButton.type = "button";
+      filmButton.className = "maplibregl-ctrl-film";
+      filmButton.title = translate("촬영하기");
+      filmButton.setAttribute("aria-label", filmButton.title);
+      filmButton.setAttribute("aria-haspopup", "dialog");
+      filmButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-4v12l-7-4z"/></svg>';
+      filmButton.addEventListener("click", () => state.current.onFilm());
+      filmControl.append(filmButton);
+      const exportControl = document.createElement("div");
+      exportControl.className = "maplibregl-ctrl maplibregl-ctrl-group export-ctrl";
+      const exportButton = document.createElement("button");
+      exportButton.type = "button";
+      exportButton.className = "maplibregl-ctrl-export";
+      exportButton.title = translate("이미지 내보내기");
+      exportButton.setAttribute("aria-label", exportButton.title);
+      exportButton.setAttribute("aria-haspopup", "dialog");
+      exportButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="7.5" r="1.5" fill="currentColor"/><path d="m3 15 5-5 3 3 3-4 4 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+      exportButton.addEventListener("click", () => state.current.onExport());
+      exportControl.append(exportButton);
+      const sceneControl = document.createElement("div");
+      sceneControl.className = "maplibregl-ctrl maplibregl-ctrl-group scene-ctrl";
+      const sceneButton = document.createElement("button");
+      sceneButton.type = "button";
+      sceneButton.className = "maplibregl-ctrl-scene";
+      sceneButton.title = translate("장면 저장·공유");
+      sceneButton.setAttribute("aria-label", sceneButton.title);
+      sceneButton.setAttribute("aria-haspopup", "dialog");
+      sceneButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4M8.5 13.5l7 4"/></svg>';
+      sceneButton.addEventListener("click", () => state.current.onScene());
+      sceneControl.append(sceneButton);
+      map.addControl(creationTools(mobileLayout, sceneControl, exportControl, filmControl), "bottom-right");
+    }
 
     const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 14, className: "hover-popup" });
     const avaChoice = new maplibregl.Popup({closeButton:true,closeOnClick:true,offset:12,className:"ava-choice",maxWidth:"280px"});
@@ -562,7 +565,7 @@ export function MapView(props: Props) {
           return;
         }
         const h = pickHit(e.point);
-        map.getCanvas().style.cursor = h ? "pointer" : "";
+        map.getCanvas().style.cursor = h && !state.current.embed ? "pointer" : "";
         setHover(h?.kind === "climat" ? h.id : null);
         if (map.getLayer("ava-hover")) map.setFilter("ava-hover",idsFilter(h?.kind === "ava" ? [h.id] : []));
         setFranceHover(h?.kind === "fr" ? h.id : null);
@@ -582,7 +585,8 @@ export function MapView(props: Props) {
       for (const layer of map.getStyle().layers) if(layer.id.endsWith("-geography-hover")) map.setFilter(layer.id,idsFilter([]));
     });
     map.on("click", (e) => {
-      if(state.current.filming || state.current.pickingAnnotation)return;
+      // The preview keeps hover labels, but detail panels expose full-map tools.
+      if (state.current.embed || state.current.filming || state.current.pickingAnnotation) return;
       if (state.current.drawing) state.current.onDrawClick([e.lngLat.lng, e.lngLat.lat]);
       else {
         const h = pickHit(e.point);

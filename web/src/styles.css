@@ -3154,30 +3154,144 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 .share-notice > button { float: right; margin-left: 12px; font-size: 18px; }
 .share-notice input { display: block; width: 100%; margin-top: 8px; }
 
-.business .page-body { max-width: 940px; font-size: 15px; }
-.business section { padding-block: 28px; }
-.business section + section, .business details { border-top: 1px solid var(--line); }
-.business h1 { margin-top: 12px; font-size: clamp(32px, 5vw, 48px); line-height: 1.12; text-wrap: balance; }
-.business h2 { margin-top: 0; font-size: 21px; line-height: 1.35; }
-.business h3 { margin-top: 20px; font-size: 16px; }
-.business h3 + p { margin-top: 0; }
-.business p { max-width: 76ch; }
-.business strong, .business summary { color: var(--wine); }
-.business-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
-.business .btn { padding: 12px 20px; border-radius: 24px; }
-.business figure { margin: 0; }
-.business iframe { display: block; width: 100%; height: clamp(380px, 60vh, 560px); border: 1px solid var(--line); border-radius: var(--radius); }
-.business small, .business figcaption { display: block; color: var(--ink-soft); font-size: 13px; margin-top: 10px; }
-.business-plans { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
-.business table { width: 100%; min-width: 740px; table-layout: fixed; border-collapse: collapse; text-align: left; font-size: 14px; line-height: 1.5; }
-.business :is(th, td) { padding: 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
-.business thead { background: var(--wine); color: white; }
-.business tbody th { position: sticky; left: 0; background: var(--paper-2); }
-.business tbody tr:first-child td { font-size: 18px; font-weight: 700; color: var(--wine); background: var(--wine-soft); }
-.business summary { padding-block: 14px; cursor: pointer; font-weight: 600; }
-.business form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
-.business label { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
-.business label:last-of-type, .business form button { grid-column: 1 / -1; justify-self: start; }
-.business label:last-of-type { width: 100%; }
-.business :is(input, select, textarea) { width: 100%; padding: 10px; color: var(--ink); background: white; font: inherit; font-size: 16px; border: 1px solid var(--muted); border-radius: 6px; }
-.business pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.app.is-embed .sunlight {
+  top: 14px;
+  right: 14px;
+  bottom: auto;
+  flex-direction: column;
+}
+
+.business {
+  --display: "Cormorant Garamond", Georgia, serif;
+  --gutter: clamp(20px, 5vw, 64px);
+  --rule: 1px solid #d9cebd;
+  background: #faf7f0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.business > * { width: min(1160px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.business ::selection { background: var(--wine-soft); color: var(--wine); }
+.business :focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+.business a { color: var(--wine); text-underline-offset: 4px; }
+.business a:hover { text-decoration-thickness: 2px; }
+.business header, .business footer > div, .business nav, .business-actions, .business-frame {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px clamp(18px, 2.4vw, 36px);
+  font-size: 14px;
+}
+.business header { padding-block: 20px; border-bottom: var(--rule); }
+.business .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); font-size: 25px; text-decoration: none; }
+.business header em { font: italic 17px var(--display); }
+.business header nav, .business footer > div > a:last-child { margin-left: auto; }
+.business nav a { color: var(--ink); text-decoration: none; padding-block: 8px; }
+.business header nav a:last-child, .business nav a:hover { color: var(--wine); text-decoration: underline; }
+.business section { padding-block: clamp(48px, 7vw, 96px); border-top: var(--rule); }
+.business :is(h1,h2,h3) { margin: 0; font-family: var(--display); font-weight: 400; line-height: 1.1; color: var(--ink); text-wrap: balance; }
+.business h1 { font-size: clamp(44px, 5.45vw, 80px); line-height: 1.02; letter-spacing: -.038em; }
+.business h2 { font-size: clamp(34px, 3.6vw, 52px); letter-spacing: -.03em; max-width: 31ch; }
+.business h3 { font-size: clamp(24px, 2vw, 29px); line-height: 1.2; color: var(--wine); }
+.business p { margin: 18px 0 0; max-width: 70ch; }
+.business small { display: block; font-size: 13px; margin-top: 16px; }
+.business .business-hero, .business-split, .business figcaption {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 26px 7%;
+}
+.business .business-hero { border: 0; align-items: center; padding-block: clamp(40px, 5.6vw, 80px); }
+.business-hero p { margin: 0; font-size: clamp(16px, 1.3vw, 18px); }
+.business-actions { margin-top: 26px; }
+.business .btn { padding: 15px 23px; border-radius: 3px; font-size: 15px; }
+.business .btn.primary { color: white; transition: background-color .2s ease-out; }
+.business .btn.primary:hover { background: #561025; }
+.business #live-map { padding-top: 0; border: 0; }
+.business figure { margin: 0; background: var(--paper); border: var(--rule); }
+.business-frame { padding: 14px 22px; }
+.business-frame h2 { font-size: 22px; letter-spacing: -.01em; }
+.business-frame [role="tablist"] { display: flex; gap: 20px; }
+.business-frame button { min-height: 44px; border-bottom: 2px solid transparent; }
+.business-frame button[aria-selected="true"] { color: var(--wine); border-color: currentColor; font-weight: 600; }
+.business-frame button:hover { color: var(--wine); }
+.business-frame a { margin-left: auto; }
+.business iframe { display: block; width: 100%; height: clamp(620px, 75vh, 760px); border: 0; border-top: var(--rule); background: var(--paper-2); }
+.business figcaption { border-top: var(--rule); padding: 14px 22px; font-size: 13px; }
+.business #live-map p { margin: 32px auto 0; text-align: center; font: italic 21px/1.5 var(--display); }
+.business-columns, .business-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 4%;
+  margin-top: 44px;
+}
+.business-columns > div { border-top: 1px solid var(--wine); padding-top: 24px; }
+.business-split { grid-template-columns: 2fr 3fr; }
+.business ul, .business dl, .business dd { list-style: none; margin: 0; padding: 0; }
+.business li, .business details { border-bottom: var(--rule); }
+.business li { padding-block: 18px; }
+.business li:first-child { padding-top: 0; }
+.business-plans { gap: 18px; margin-block: 56px 40px; }
+.business-plans article {
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 28px clamp(16px, 2vw, 30px) 14px;
+  border: var(--rule);
+}
+.business-plans article:nth-child(2) {
+  margin-block: -12px;
+  padding-block: 40px 26px;
+  border-color: transparent;
+  border-top-color: var(--wine);
+  background: var(--paper);
+  box-shadow: 0 12px 36px #40171f17;
+}
+.business-plans h3 { padding-bottom: 24px; }
+.business-plans dl { display: contents; }
+.business-plans dl > div { padding-block: 13px; border-top: var(--rule); }
+.business dt { font-size: 13px; }
+.business dd { color: var(--ink); font-size: 15px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.business dl > div:first-child dd { font: 32px/1.4 var(--display); }
+.business summary { padding-block: 18px; cursor: pointer; font: 21px/1.4 var(--display); color: var(--ink); }
+.business summary::marker, .business summary:hover, .business strong { color: var(--wine); }
+.business details p { margin: 0 0 24px; }
+.business form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.business label { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; font-size: 14px; }
+.business label:last-of-type, .business form button { grid-column: 1 / -1; }
+.business form button { justify-self: start; }
+.business :is(input,select,textarea) {
+  width: 100%;
+  padding: 10px;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid #948377;
+  border-radius: 2px;
+  caret-color: var(--wine);
+}
+.business pre { white-space: pre-wrap; }
+.business footer { border-top: var(--rule); padding-block: 32px; }
+
+@media (max-width: 900px) {
+  .business header em { display: none; }
+  .business .business-hero, .business-split, .business-columns, .business-plans { grid-template-columns: 1fr; }
+  .business-plans article { display: block; }
+  .business-plans article:nth-child(2) { margin: 0; padding-block: 28px 14px; }
+  .business-plans { display: flex; flex-direction: column; margin-block: 32px; }
+  .business-columns { margin-top: 32px; }
+}
+@media (max-width: 640px) {
+  .business header { justify-content: space-between; padding-block: 14px 6px; gap: 6px; }
+  .business header em { display: block; font-size: 15px; }
+  .business nav { width: 100%; justify-content: space-between; gap: 4px 12px; font-size: 13px; }
+  .business .btn { padding: 14px 16px; font-size: 14px; }
+  .business-actions { gap: 12px 16px; }
+  .business-frame { display: grid; grid-template-columns: 1fr auto; padding: 12px; gap: 4px; font-size: 13px; }
+  .business-frame [role="tablist"] { grid-row: 2; grid-column: 1 / -1; justify-content: space-around; }
+  .business-frame h2 { font-size: 19px; }
+  .business figcaption, .business form { grid-template-columns: 1fr; }
+  .business figcaption { padding: 12px; gap: 8px; }
+  .business footer > div > a:last-child { margin-left: 0; }
+}

@@ -217,7 +217,7 @@ export function seoPages(): Plugin {
     async transformIndexHtml(html, context) {
       await Promise.all([loadLocale("ko"), loadLocale("ja")]);
       const path = context.path.replace(/\/$/, "") || "/";
-      if (path === "/demo/singlefile.html") return html;
+      if (path === "/demo/singlefile.html" || path === "/p/demo.html") return html;
       return pageHTML(html, path === "/index.html" ? "/" : path);
     },
     generateBundle(_, bundle) {

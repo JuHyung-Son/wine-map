@@ -140,8 +140,12 @@ function useLazyIndex<T>(fetchIndex: () => Promise<T>) {
 const emptyProducers: ProducerBrief[] = [];
 const itemError = "항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.";
 
-export function App({incomingScene}: {incomingScene?: Scene} = {}) {
+export function App({incomingScene, destination}: {
+  incomingScene?: Scene;
+  destination?: { region: RegionId; lonlat: [number, number] };
+} = {}) {
   const locale = useLocale();
+  const [embed] = useState(() => !!destination || new URLSearchParams(location.search).get("embed") === "1");
   const library = useLibrary();
   const scenes = useScenes();
   const [sceneApplying,setSceneApplying]=useState(false);
@@ -180,7 +184,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   };
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = fullTitle();
+    if (!destination) document.title = fullTitle();
     document.querySelector('meta[name="description"]')?.setAttribute("content", translate(BRAND.description));
   }, [locale]);
   const [index, setIndex] = useState<Index | null>(null);
@@ -197,7 +201,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     const params = new URLSearchParams(location.search);
     return params.get("terrain") === "1" ? readSunlightParam(params.get("sun")) ?? initialScene?.sunlight : initialScene?.sunlight;
   });
-  const [terrainRequested, setTerrain] = useState(initialScene?.terrain ?? shared?.terrain ?? !!deepLink.terrain);
+  const [terrainRequested, setTerrain] = useState(initialScene?.terrain ?? shared?.terrain ?? (!!destination || !!deepLink.terrain));
   const [focus, setFocus] = useState<FocusRequest | null>(null);
   const [drawer, setDrawer] = useState<"menu" | "regions" | null>(null);
   const [stats, setStats] = useState(false);
@@ -212,7 +216,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [landingRegion] = useState<RegionId | undefined>(() => {
     return !initialScene && !shared ? deepLink.region : undefined;
   });
-  const [region, setActiveRegion] = useState<RegionId>(initialScene?.region ?? landingRegion ?? CLIMAT_REGION);
+  const [region, setActiveRegion] = useState<RegionId>(destination?.region ?? initialScene?.region ?? landingRegion ?? CLIMAT_REGION);
   const [overview, setOverview] = useState<Country | null>(null);
   const [priorat, loadPriorat] = useLazyIndex(api.priorat);
   const [rh, loadRhone] = useLazyIndex(api.rhone);
@@ -324,6 +328,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   // Choose one introduction before the tour consumes ?guide or the map changes the URL.
   const searchInput = useRef<HTMLInputElement>(null);
   const [initialHint, setHint] = useState<"label" | "regions" | null>(() => {
+    if (embed) return null;
     if (locale === "en") return showHomeOverlay(locale, location, !!incomingScene) ? "label" : null;
     return showFirstVisitHint({
       pathname: location.pathname,
@@ -335,7 +340,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     }) ? "regions" : null;
   });
   const hint = initialHint === (locale === "en" ? "label" : "regions") ? initialHint : null;
-  const [coach, setCoach] = useState(() => autoStartGuide({
+  const [coach, setCoach] = useState(() => !embed && autoStartGuide({
     pathname: location.pathname,
     search: location.search,
     showHint: !!hint,
@@ -1013,6 +1018,16 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     if (!next.terrain.analysis) setAnalysis("none");
     if (!next.terrain.profile) closeProfile();
   };
+  useEffect(() => {
+    if (!destination || !annotationMap) return;
+    const [x, y] = destination.lonlat;
+    setRegion(destination.region);
+    setTerrain(true);
+    setAnalysis("none");
+    // Show the area around the producer, not a claimed parcel boundary.
+    fly([x - 0.024, y - 0.016, x + 0.024, y + 0.016], true);
+  }, [destination, annotationMap, setRegion, fly]);
+
   const switchRegion = (r: RegionId) => {
     if (r !== region) setKeptHighlights([]);
     activateRegion(r);
@@ -1284,11 +1299,12 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   return (
     <LibraryContext.Provider value={{ ...library, link }}>
     <HighlightContext.Provider value={highlightControl}>
-    <div className={`app${filming ? " is-filming" : ""}${cfg.parcelExplorer ? " parcel-explorer" : ""}${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile || (terrain && cfg.terrain.dem && cfg.elevation) ? "" : " no-profile"}`}>
+    <div className={`app${embed ? " is-embed" : ""}${filming ? " is-filming" : ""}${cfg.parcelExplorer ? " parcel-explorer" : ""}${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile || (terrain && cfg.terrain.dem && cfg.elevation) ? "" : " no-profile"}`}>
       {/* The map (maplibre, ~1 MB) loads as its own chunk so the shell and
           data requests start while it downloads. */}
       <Suspense fallback={<div className="map" aria-busy="true" aria-label={translate("지도 불러오는 중")} />}>
       <MapView
+        embed={embed}
         pickingAnnotation={pickingPin}
         sceneReload={sceneReload}
         sceneVersion={sceneVersion}
@@ -1361,7 +1377,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       />
       </Suspense>
 
-      <div className="top-left">
+      {!embed && <div className="top-left">
         <SearchBox
           inputRef={searchInput}
           onSearchStart={() => {
@@ -1415,7 +1431,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           </nav>
           </RegionNavigation>
         ))}
-      </div>
+      </div>}
 
       {hint === "label" && !webglFallback && !coach && !filming && !drawer && !panelOpen && (
         <HomeOverlay onDismiss={() => closeHint("dismiss")} onSearch={() => searchInput.current?.focus()} />
@@ -1582,7 +1598,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       ))}
 
       {openError && <div className="library-error" role="alert">{translate(openError)} <button onClick={() => setOpenError("")}>{translate("닫기")}</button></div>}
-      <Drawer open={!!drawer} onClose={closeDrawer} built={index?.built}>
+      {!embed && <Drawer open={!!drawer} onClose={closeDrawer} built={index?.built}>
         {narrow && (
           <>
             <div className="drawer-shortcuts"><LanguageSwitcher />{storyChips}{drawer && helpMenu}</div>
@@ -1612,7 +1628,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
             <p className="muted">{translate("불러오는 중…")}</p>
           ))}
         </DrawerRegions>
-      </Drawer>
+      </Drawer>}
 
       <div className="bottom-left">
         <LayerSwitcher
@@ -1658,14 +1674,14 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
 
       {text(stats && <StatsPanel tree={tree} onClose={() => setStats(false)} onPickId={pickId} />)}
 
-      {!narrow && <LanguageSwitcher />}
-      {!narrow && helpMenu}
+      {!embed && !narrow && <LanguageSwitcher />}
+      {!embed && !narrow && helpMenu}
       {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback, mapLoaded }) && <Suspense fallback={null}><Coach narrow={narrow} onClose={() => setCoach(false)} /></Suspense>)}
 
-      {annotationMap && !filming && <ShareActions map={annotationMap} captureScene={captureScene}
+      {!embed && annotationMap && !filming && <ShareActions map={annotationMap} captureScene={captureScene}
         place={selectedPlace} onSharePins={openScene} />}
       {sceneDraft && <SceneDialog scene={sceneDraft.scene} initialName={sceneDraft.name} unsupportedSelection={sceneDraft.unsupported} scenes={scenes} onClose={() => setSceneDraft(null)} onLibrary={() => {setSceneDraft(null);setLibraryTab("scenes");setDrawer("menu");}} />}
-      {!filming && <Suspense fallback={null}><Annotations map={annotationMap} pins={pins} setPins={setPins} shared={viewingSnapshot} onPersonal={()=>{setPins(personalAnnotations());setViewingSnapshot(false);}} setPicking={setPickingPin} onOpen={()=>{setSelectedId(null);clearExtra();setDrawer(null);}} onShare={openScene} otherSelection={selectedId ?? feat?.id ?? ""}/></Suspense>}
+      {!embed && !filming && <Suspense fallback={null}><Annotations map={annotationMap} pins={pins} setPins={setPins} shared={viewingSnapshot} onPersonal={()=>{setPins(personalAnnotations());setViewingSnapshot(false);}} setPicking={setPickingPin} onOpen={()=>{setSelectedId(null);clearExtra();setDrawer(null);}} onShare={openScene} otherSelection={selectedId ?? feat?.id ?? ""}/></Suspense>}
       {new URLSearchParams(location.search).has("scene") && !initialScene && <div className="library-error" role="alert">{translate("장면 링크가 올바르지 않습니다. 기본 지도로 열었습니다.")}</div>}
       {filming && mapHandle.current && <Filming map={mapHandle.current} scenes={scenes} folderId={filming} capture={captureScene} apply={applyFilmScene} mapSettings={<>
         <div className="film-segment" role="group" aria-label={translate('지도 시점')}>
