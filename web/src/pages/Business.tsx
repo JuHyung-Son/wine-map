@@ -1,9 +1,49 @@
 import { useRef, useState, type FormEvent } from "react";
-import { Footer } from "../components/Footer";
 import copy from "./businessCopy.json";
 import { businessInquiry, fields, support } from "./businessInquiry";
 
-const mapURL = "/?region=burgundy&focus=cote-de-nuits&lang=en&terrain=1&basemap=atlas";
+const previews = [
+  {
+    name: "Winery Plan", path: "/demo/singlefile", title: "Winery Pro · Singlefile Wines",
+    caption: "Embed a branded 3D vineyard map on your website or tasting-room iPad. Explore clickable parcels and wines with no setup fee.",
+    note: "Singlefile Wines · Great Southern, Australia. The estate pin is exact; other pins show approximate subregion locations.",
+  },
+  {
+    name: "Importer Portfolio", path: "/p/demo", title: "Meridian Wine Imports · Sample Portfolio",
+    caption: "Give your reps a private 3D book at /p/your-company for iPads and trade-tasting QR codes. Filter by region, grape or style and update from a Google Sheet or CSV.",
+    note: "Importer Portfolio · $99 / month. This public sample uses real producers and wines, not actual distribution agreements.",
+  },
+];
+
+function LivePreview() {
+  const [active, setActive] = useState(0);
+  const preview = previews[active];
+  return <section id="live-map">
+    <figure>
+      <div className="business-frame">
+        <h2>{copy.mapLabel}</h2>
+        <div role="tablist" aria-label="Service preview">
+          {previews.map(({name}, index) => <button key={name} role="tab" id={`service-${index}`}
+            aria-selected={index === active} aria-controls="service-preview" tabIndex={index === active ? 0 : -1}
+            onClick={() => setActive(index)}
+            onKeyDown={event => {
+              if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+              event.preventDefault();
+              const next = event.key === "Home" ? 0 : event.key === "End" ? 1 : 1 - index;
+              document.getElementById(`service-${next}`)?.focus();
+              setActive(next);
+            }}>{name}</button>)}
+        </div>
+        <a href={preview.path} target="_blank" rel="noopener">Open full preview</a>
+      </div>
+      <div role="tabpanel" id="service-preview" aria-labelledby={`service-${active}`}>
+        <iframe key={preview.path} src={preview.path + "?embed=1"} loading="lazy" title={preview.title} allowFullScreen />
+      </div>
+      <figcaption><span>{preview.caption}</span><span>{preview.note}</span></figcaption>
+    </figure>
+    <p>{copy.proof}</p>
+  </section>;
+}
 
 function PreviewForm() {
   const [draft, setDraft] = useState<ReturnType<typeof businessInquiry>>();
@@ -62,74 +102,82 @@ function PreviewForm() {
 
 export function Business() {
   return <div className="page business">
-    <header className="page-top">
+    <header>
       <a className="brand" href="/?lang=en">
-        <img className="mark" src="/brand/winegis-mark.svg" width="32" height="32" alt="" />
+        <img src="/brand/winegis-mark.svg" width="32" height="32" alt="" />
         WineGIS
       </a>
+      <em>{copy.eyebrow}</em>
+      <nav aria-label="Business">
+        <a href="#live-map">Live preview</a>
+        <a href="#plans">Pricing</a>
+        <a href="#preview">Request a preview</a>
+      </nav>
     </header>
-    <main className="page-body">
-      <section>
-        <strong>{copy.eyebrow}</strong>
+    <main>
+      <section className="business-hero">
         <h1>{copy.headline}</h1>
-        <p className="lead">{copy.subhead}</p>
-        <p className="business-actions">
-          <a className="btn primary" href="#preview">{copy.primary}</a>
-          <a href="#live-map">{copy.secondary}</a>
-        </p>
-        <small>{copy.proof}</small>
+        <div>
+          <p>{copy.subhead}</p>
+          <div className="business-actions">
+            <a className="btn primary" href="#preview">{copy.primary}</a>
+            <a href="#live-map">{copy.secondary}</a>
+          </div>
+        </div>
       </section>
-      <section>
-        <h2 id="live-map">{copy.mapLabel}</h2>
-        <p>{copy.mapLead}</p>
-        <figure>
-          <iframe src={mapURL} loading="lazy" title="Côte de Nuits, Burgundy in 3D" allowFullScreen />
-          <figcaption>
-            Côte de Nuits, Burgundy · Mapped appellations and climats span 217–486 m elevation · Boundaries: INAO · Elevation: IGN RGE ALTI 5 m
-          </figcaption>
-        </figure>
-        <a href={mapURL} target="_blank" rel="noopener">Open the full map</a>
-      </section>
-      <section>
-        <h2>{copy.placesHeading}</h2>
-        {copy.places.map(([title, body]) => <div key={title}><h3>{title}</h3><p>{body}</p></div>)}
-      </section>
-      <section>
-        <h2>{copy.stepsHeading}</h2>
-        {copy.steps.map(([title, body]) => <div key={title}><h3>{title}</h3><p>{body}</p></div>)}
-      </section>
-      <section>
-        <h2>{copy.whyHeading}</h2>
-        <p>{copy.why}</p>
+      <LivePreview />
+      {([[copy.placesHeading, copy.places], [copy.stepsHeading, copy.steps]] as const).map(([heading, items]) => (
+        <section key={heading}>
+          <h2>{heading}</h2>
+          <div className="business-columns">
+            {items.map(([title, body]) => <div key={title}><h3>{title}</h3><p>{body}</p></div>)}
+          </div>
+        </section>
+      ))}
+      <section className="business-split">
+        <div><h2>{copy.whyHeading}</h2><p>{copy.why}</p></div>
         <ul>{copy.points.map(point => <li key={point}>{point}</li>)}</ul>
       </section>
-      <section>
-        <h2 id="plans">{copy.pricingHeading}</h2>
+      <section id="plans">
+        <h2>{copy.pricingHeading}</h2>
         <p>{copy.value}</p>
-        <div className="business-plans" role="region" aria-labelledby="plans" tabIndex={0}>
-          <table aria-labelledby="plans">
-            <thead><tr>{copy.plans.map(plan => <th key={plan} scope="col">{plan}</th>)}</tr></thead>
-            <tbody>{copy.rows.map(([feature, ...values]) => <tr key={feature}>
-              <th scope="row">{feature}</th>
-              {values.map((value, index) => <td key={copy.plans[index+1]}>{value}</td>)}
-            </tr>)}</tbody>
-          </table>
+        <div className="business-plans">
+          {copy.plans.slice(1).map((plan, index) => <article key={plan} style={{gridRow: `span ${copy.rows.length + 1}`}}>
+            <h3>{plan}</h3>
+            <dl>
+              {copy.rows.map(([feature, ...values]) => <div key={feature}>
+                <dt>{feature}</dt>
+                <dd>{values[index]}</dd>
+              </div>)}
+            </dl>
+          </article>)}
         </div>
         <p>{copy.addons}</p>
         <small>{copy.footnote}</small>
       </section>
-      <section>
+      <section className="business-split">
         <h2>{copy.faqHeading}</h2>
-        {copy.faq.map(([question, answer]) => <details key={question}>
+        <div>{copy.faq.map(([question, answer]) => <details key={question}>
           <summary>{question}</summary><p>{answer}</p>
-        </details>)}
+        </details>)}</div>
       </section>
-      <section>
-        <h2 id="preview">{copy.formHeading}</h2>
-        <p>{copy.formLead}</p>
-        <PreviewForm />
+      <section className="business-split" id="preview">
+        <div><h2>{copy.formHeading}</h2><p>{copy.formLead}</p></div>
+        <div><PreviewForm /></div>
       </section>
     </main>
-    <Footer />
+    <footer>
+      <div>
+        <a className="brand" href="/?lang=en">WineGIS</a>
+        <nav aria-label="WineGIS">
+          <a href="/?lang=en">Live map</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy policy</a>
+        </nav>
+        <a href={`mailto:${support}`}>{support}</a>
+      </div>
+      <small>© 2026 WineGIS · Burgundy boundaries: INAO · Elevation: IGN RGE ALTI 5 m</small>
+    </footer>
   </div>;
 }

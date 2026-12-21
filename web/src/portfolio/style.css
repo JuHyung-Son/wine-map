@@ -1,0 +1,54 @@
+.portfolio {
+  height: 100%;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / 320px minmax(0, 1fr);
+  background: #faf7f0;
+}
+.portfolio header, .book-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 20px;
+}
+.portfolio header { grid-column: 1 / -1; color: var(--wine); font-size: 13px; }
+.portfolio :is(h1,h2,strong) { font: 24px/1.2 Georgia, serif; color: var(--ink); margin: 0; }
+.portfolio .app { overflow: hidden; }
+.portfolio aside { grid-area: 2 / 1; display: flex; flex-direction: column; min-height: 0; }
+.book-body { overflow: auto; overscroll-behavior: contain; }
+.book-filters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); padding: 16px 16px 0; gap: 8px; }
+.book-filters select {
+  min-width: 0;
+  min-height: 40px;
+  padding-inline: 10px;
+  border: 1px solid #98817b;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 24px;
+  font: inherit;
+}
+.book-filters select:not(:has(option:first-child:checked)) { background: var(--wine); color: white; }
+.book-count { font-size: 13px; padding-block: 0; }
+.portfolio button { min-height: 44px; text-align: left; color: var(--wine); }
+.book-entry { width: 100%; border-bottom: 1px solid var(--line); padding: 16px 20px; }
+.book-entry:hover { background: var(--paper-2); }
+.portfolio strong { display: block; font-size: 20px; margin: 4px 0; }
+.portfolio small { display: block; font-size: 13px; color: var(--ink-soft); }
+.portfolio article, .book-body > p { padding: 0 20px 20px; }
+.portfolio article :is(h2,small) { margin-block: 12px; }
+.portfolio a, .book-back { color: var(--wine); text-decoration: underline; text-underline-offset: 3px; }
+.portfolio button:disabled { color: var(--ink-soft); cursor: default; border-top: 1px solid var(--line); width: 100%; }
+.book-handle { display: none; }
+@media (max-width: 940px) {
+  .portfolio { grid-template: auto minmax(0,1fr) auto / 100%; }
+  .portfolio header { padding: 9px 14px; }
+  .portfolio h1 { font-size: 19px; }
+  .portfolio aside { grid-area: 3 / 1; }
+  .book-handle { display: block; padding-inline: 16px; border-block: 1px solid var(--line); }
+  .book-body { height: min(36dvh, 320px); }
+  .book-handle[aria-expanded=false] + .book-body { display: none; }
+  .book-filters { padding-top: 8px; }
+  .book-entry { padding-block: 10px; }
+}

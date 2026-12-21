@@ -4,6 +4,7 @@ import { cellarURL, estate, overviewURL, regions, type Vineyard, type Wine } fro
 import { VineyardMap, type View } from "./Map";
 import "./style.css";
 
+const embed = new URLSearchParams(location.search).get("embed") === "1";
 const tabs = ["Cellar Door", "Overview", ...regions] as const;
 
 const icons = {
@@ -65,7 +66,10 @@ function Demo() {
     collapse(false);
     requestAnimationFrame(() => {
       const selected = panel.current?.querySelector("article button[aria-pressed=true]");
-      if (selected) selected.scrollIntoView({block: "start"});
+      if (selected && embed && panel.current) {
+        const offset = selected.getBoundingClientRect().top - panel.current.getBoundingClientRect().top;
+        panel.current.scrollBy(0, offset);
+      } else if (selected) selected.scrollIntoView({block: "start"});
       else panel.current?.scrollTo(0, 0);
       nav.current?.querySelector("[aria-pressed=true]")?.scrollIntoView({inline: "nearest", block: "nearest"});
     });
@@ -80,7 +84,7 @@ function Demo() {
         return <button key={label} aria-pressed={t === tab} onClick={() => select({tab: t})}>{label}</button>;
       })}</nav>
     </header>
-    <VineyardMap view={view} select={select} />
+    <VineyardMap embed={embed} view={view} select={select} />
     <aside className={collapsed ? "collapsed" : ""}>
       <button className="handle" aria-expanded={!collapsed} onClick={() => collapse(!collapsed)}>
         {collapsed ? title : "Map details"} <Icon name={collapsed ? "up" : "down"} />
@@ -89,8 +93,10 @@ function Demo() {
         <div className="eyebrow">{tab === "Cellar Door" ? "Welcome to Singlefile" : tab === "Overview" ? "Western Australia" : "Great Southern · Subregion"}</div>
         <h1>{title}</h1>
         {tab === "Cellar Door" ? <>
-          <p>90 Walter Road, Denmark WA 6333<br />Open seven days, 11am to 5pm</p>
-          <Link url={cellarURL}>Visit the Cellar Door</Link>
+          {!embed && <>
+            <p>90 Walter Road, Denmark WA 6333<br />Open seven days, 11am to 5pm</p>
+            <Link url={cellarURL}>Visit the Cellar Door</Link>
+          </>}
           <Card pin={estate} active={view.pin === estate} focus={() => select({tab, pin: estate})} />
         </> : tab === "Overview" ? <>
           <p>Follow Singlefile’s vineyards from the cool Southern Ocean coast through the granite slopes of Porongurup to the warmer valleys of Frankland River.</p>
@@ -109,10 +115,12 @@ function Demo() {
             {tab === "Cellar Door" && <button onClick={() => select({tab: "Overview"})}>Overview <Icon name="next" /></button>}
           </div>
         </>}
-        <footer>Powered by WineGIS</footer>
+        {!embed && <footer>Powered by WineGIS</footer>}
       </div>
     </aside>
   </>;
 }
 
-createRoot(document.getElementById("root")!).render(<Demo />);
+const root = document.getElementById("root")!;
+if (embed) root.classList.add("embedded");
+createRoot(root).render(<Demo />);

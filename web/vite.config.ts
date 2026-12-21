@@ -7,11 +7,11 @@ const api = "http://127.0.0.1:8090";
 export default defineConfig({
   test: { setupFiles: ["./testSetup.ts"] },
   plugins: [react(), seoPages(), {
-    name: "singlefile-preview",
+    name: "business-previews",
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
         const request = req as { url?: string };
-        request.url = request.url?.replace(/^\/demo\/singlefile\/?(?=\?|$)/, "/demo/singlefile.html");
+        request.url = request.url?.replace(/^(\/demo\/singlefile|\/p\/demo)\/?(?=\?|$)/, "$1.html");
         next();
       });
     },
@@ -23,6 +23,6 @@ export default defineConfig({
   },
   build: {
     chunkSizeWarningLimit: 1500,
-    rolldownOptions: { input: ["index.html", "demo/singlefile.html"] },
+    rolldownOptions: { input: ["index.html", "demo/singlefile.html", "p/demo.html"] },
   },
 });
