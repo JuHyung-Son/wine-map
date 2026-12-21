@@ -1,4 +1,5 @@
 import { PALETTE as P } from "./map/cartography";
+import { translate } from "./locale";
 import availability from "../../content/champagne-availability.json";
 import membership from "../../content/champagne-districts.json";
 import guide from "../../content/champagne-guide.json";
@@ -33,7 +34,7 @@ export function communeName(name:string) {
  return placeName(name);
 }
 export function districtFeatures(locale:string):FeatureCollection<Point> {
- return {type:"FeatureCollection",features:districts.map(d=>({type:"Feature",geometry:{type:"Point",coordinates:d.center},properties:{id:d.id,name:d.name,primary:d.primary,color:d.color,label:locale==="ko"?d.ko+"\n"+d.name:d.name}}))};
+ return {type:"FeatureCollection",features:districts.map(d=>({type:"Feature",geometry:{type:"Point",coordinates:d.center},properties:{id:d.id,name:d.name,primary:d.primary,color:d.color,label:locale==="ko"?d.ko:locale==="ja"?translate(d.ko):d.name}}))};
 }
 export const districtBox = (id:string) => districts.find(d=>d.id===id)?.bbox as BBox | undefined;
 

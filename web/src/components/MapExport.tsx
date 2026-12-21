@@ -4,10 +4,23 @@ import {mobileMediaSave,downloadMedia} from '../mediaSave';
 import { dialogDismiss } from "./dismiss";
 import { useEffect, useMemo, useRef, useState, type PointerEvent, type KeyboardEvent } from 'react';
 import type { Map as MLMap } from 'maplibre-gl';
-import { captureMap, drawExport, fitCrop, mapCredits, moveCrop, resizeCrop, type Corner, type Crop } from '../mapExport';
+import type { LegendRow } from '../regions';
+import { activeSwatches, capturePNG, composePNG, drawExport, fitCrop, mapCredits, moveCrop, resizeCrop, type Corner, type Crop } from '../mapExport';
 import { translate, useLocale } from '../locale';
 
-export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void }) {
+interface Props {
+  map: MLMap;
+  onClose: () => void;
+  title: string;
+  basemap: string;
+  rows: LegendRow[];
+  hidden: string[];
+  partnerLabel?: string;
+}
+
+export function MapExport({ map, onClose, title, basemap, rows, hidden, partnerLabel }: Props) {
+  // Freeze the legend with the captured viewport while the editor is open.
+  const [swatches] = useState(() => activeSwatches(rows, hidden));
   const locale = useLocale();
   const mobile=mobileMediaSave();
   const [prepared,setPrepared]=useState<{canvas:HTMLCanvasElement;file:File}|null>(null);
@@ -18,7 +31,7 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
   const [format, setFormat] = useState('free'), [output, setOutput] = useState<HTMLCanvasElement | null>(null);
   const [saving, setSaving] = useState(false);
   const [copying, setCopying] = useState(false), [copied, setCopied] = useState(false);
-  const [showCredits, setShowCredits] = useState(false);
+  const [showCredits, setShowCredits] = useState(true);
   const drag = useRef<{ x: number; y: number; crop: Crop; corner?: Corner } | null>(null);
   const imageURL = useMemo(() => source?.toDataURL(), [source]);
   const ratio = format === 'free' ? 0 : format === 'screen' ? (source ? source.width / source.height : 1) : Number(format);
@@ -27,18 +40,22 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
     dialog.current?.showModal();
     const abort = new AbortController();
     track('media_open',{media_type:'image'});
-    captureMap(map, abort.signal, true).then(canvas => {
-      setSource(canvas); setCrop({ x: 0, y: 0, w: canvas.width, h: canvas.height }); setCredits(mapCredits(map));
+    capturePNG(map, abort.signal).then(canvas => {
+      setSource(canvas); setCrop({ x: 0, y: 0, w: canvas.width, h: canvas.height }); setCredits(mapCredits(map, new Set(map.queryRenderedFeatures().map(f => f.source))));
     }).catch(() => { if (!abort.signal.aborted) {track('media_export',{action:'generate',media_type:'image',result:'error',error_code:'map_capture_failed'});setError(translate('지도를 저장할 수 없습니다. 로딩 상태를 확인하고 새로고침 후 다시 시도해 주세요.'));} });
     return () => { abort.abort(); (previous?.closest('[inert]') ? document.querySelector<HTMLElement>('.search-bar > button') : previous)?.focus(); };
   }, [map]);
   useEffect(() => {
     setCopied(false);
     if (!source) return;
-    const canvas = drawExport(source, crop, credits, translate('참고용 경계 · 추정 경계 포함'), showCredits);
+    const canvas = showCredits
+      ? composePNG(source, crop, [credits, translate('참고용 경계 · 추정 경계 포함')].filter(Boolean).join(' · '), {
+          title, basemap, partnerLabel, swatches: swatches.map(([color, label]) => [color, translate(label)]),
+        })
+      : drawExport(source, crop, '', '');
     setOutput(canvas);
     preview.current?.replaceChildren(...(canvas ? [canvas] : []));
-  }, [source, crop, credits, locale, showCredits]);
+  }, [source, crop, credits, locale, showCredits, title, basemap, partnerLabel, swatches]);
   useEffect(()=>{
     if(!mobile||!output)return;
     let active=true;
@@ -110,7 +127,7 @@ export function MapExport({ map, onClose }: { map: MLMap; onClose: () => void })
           {(['nw','ne','sw','se'] as const).map((corner, i) => <button key={corner} className={`crop-handle ${corner}`} aria-label={`${translate('모서리 크기 조절')} ${i+1}`} onPointerDown={e => start(e, corner)} onKeyDown={e => keyboard(e, corner)} />)}
         </div>
       </div>
-      <label className="export-credits"><input type="checkbox" checked={showCredits} onChange={e => setShowCredits(e.target.checked)} />{translate('출처 표시')}</label>
+      <label className="export-credits"><input type="checkbox" checked={showCredits} onChange={e => setShowCredits(e.target.checked)} />{translate('제목·범례·출처 표시')}</label>
       <footer><span>{Math.round(crop.w)} × {Math.round(crop.h)} px</span>{mobile ? prepared?.canvas===output ? <MediaSave file={prepared.file}/> : <button disabled>{translate('이미지 준비 중…')}</button> : <button onClick={save} disabled={!output || saving}>{translate('PNG 저장')}</button>}<button onClick={() => void copy()} disabled={!output || copying}>{translate(copying ? '이미지 복사 중…' : '이미지 복사')}</button></footer>
       {copied && <p role="status">{translate('이미지를 복사했습니다. 붙여넣기해서 사용하세요.')}</p>}
       {!output && <p role="status">{translate('영역을 더 크게 선택해 주세요.')}</p>}

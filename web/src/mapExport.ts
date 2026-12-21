@@ -1,3 +1,5 @@
+import { PALETTE } from './map/cartography';
+import type { LegendRow } from './regions';
 import type { Map as MLMap } from 'maplibre-gl';
 
 export interface Crop { x: number; y: number; w: number; h: number }
@@ -36,11 +38,13 @@ export function captureMap(map: MLMap, signal: AbortSignal, includeMarkers = fal
   return new Promise((resolve, reject) => {
     const cleanup = () => { clearTimeout(timer); map.off('render', render); map.off('idle', ready); map.off('error', fail); signal.removeEventListener('abort', fail); };
     const fail = () => { cleanup(); reject(new Error('capture')); };
-    let settled = false;
-    const ready = () => { settled = true; map.triggerRepaint(); };
+    const ready = () => { map.once('render', render); map.triggerRepaint(); };
     const render = () => {
       if (failedMaps.has(map)) return fail();
-      if (!settled || !map.loaded() || !map.areTilesLoaded() || map.isMoving()) return;
+      if (!map.loaded() || !map.areTilesLoaded() || map.isMoving()) {
+        map.once('idle', ready);
+        return;
+      }
       try {
         const source = map.getCanvas(), copy = document.createElement('canvas');
         copy.width = source.width; copy.height = source.height;
@@ -73,9 +77,33 @@ export function captureMap(map: MLMap, signal: AbortSignal, includeMarkers = fal
       } catch { fail(); }
     };
     const timer = setTimeout(fail, 20000);
-    map.on('render', render); map.once('idle', ready); map.on('error', fail); signal.addEventListener('abort', fail, { once: true });
+    map.once('idle', ready); map.on('error', fail); signal.addEventListener('abort', fail, { once: true });
     if (signal.aborted) fail(); else map.triggerRepaint();
   });
+}
+
+// Ask WebGL for more pixels, not a stretched copy of the current frame.
+export async function capturePNG(map: MLMap, signal: AbortSignal) {
+  signal.throwIfAborted();
+  const original = map.getPixelRatio();
+  const { clientWidth, clientHeight } = map.getCanvas();
+  const ratio = Math.min(2, 4096 / Math.max(clientWidth, clientHeight));
+  if (ratio <= original) return captureMap(map, signal, true);
+
+  let restored = false;
+  const restore = () => {
+    if (restored) return;
+    restored = true;
+    map.setPixelRatio(original);
+  };
+  signal.addEventListener('abort', restore, { once: true });
+  try {
+    map.setPixelRatio(ratio);
+    return await captureMap(map, signal, true);
+  } finally {
+    signal.removeEventListener('abort', restore);
+    restore();
+  }
 }
 
 export function mapCredits(map: MLMap, renderedSources?: ReadonlySet<string>): string {
@@ -144,4 +172,55 @@ export async function quickExport(map: MLMap, signal: AbortSignal, footerLines: 
   return new Promise((resolve, reject) => {
     canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('encode')), 'image/png');
   });
+}
+
+export interface PNGCaption {
+  title: string;
+  basemap: string;
+  partnerLabel?: string;
+  swatches: [string, string][];
+}
+
+export function activeSwatches(rows: LegendRow[], hidden: string[]) {
+  return rows.flatMap(row => row.items.filter(([color]) => {
+    const key = row.toggleKeys?.[color];
+    return !key || !hidden.includes(key);
+  }));
+}
+
+export function composePNG(source: HTMLCanvasElement, crop: Crop, credits: string, caption: PNGCaption) {
+  const out = drawExport(source, crop, '', '');
+  const ctx = out?.getContext('2d');
+  if (!out || !ctx) return null;
+  const { title, basemap, partnerLabel, swatches } = caption;
+  if (!drawAttributionBar(out, ['winegis.com', partnerLabel ?? '', basemap, credits])) return null;
+
+  const size = Math.max(12, Math.min(22, Math.round(out.width / 100)));
+  const line = size * 1.6;
+  ctx.font = `${size}px sans-serif`;
+  let x = size, y = line * 2;
+  const entries = swatches.map(([color, label]) => {
+    const width = size * 2.5 + ctx.measureText(label).width;
+    if (x > size && x + width > out.width) {
+      x = size;
+      y += line;
+    }
+    const entry = { x, y, color, label };
+    x += width;
+    return entry;
+  });
+  const height = entries.length ? y + size : line + size;
+  if (height > out.height / 2) return null;
+  ctx.fillStyle = PALETTE.ivory;
+  ctx.fillRect(0, 0, out.width, height);
+  for (const entry of entries) {
+    ctx.fillStyle = entry.color;
+    ctx.fillRect(entry.x, entry.y - size * .8, size, size);
+    ctx.fillStyle = PALETTE.charcoal;
+    ctx.fillText(entry.label, entry.x + size * 1.4, entry.y, out.width - size * 3);
+  }
+  ctx.fillStyle = PALETTE.wine;
+  ctx.font = `bold ${size * 1.3}px serif`;
+  ctx.fillText(title, size, line, out.width - size * 2);
+  return out;
 }

@@ -39,7 +39,7 @@ try {
   assert.match(r.source,/\/tiles\/italy-terrain\//);assert.ok(r.pitch>0);
   assert.ok(r.elevations.every(x=>Number.isFinite(x)&&x>0));
   assert.ok(Math.max(...r.elevations)-Math.min(...r.elevations)>1,`${name} is flat`);
-  assert.equal(await page.locator('.profile-ctrl button').isVisible(),false);
+  assert.equal(await page.locator('.profile-ctrl button').isVisible(),true);
   assert.ok(terrainSources.size>0,`${name}: renderer never received a local terrain tile`);
   const credits=page.locator('.maplibregl-ctrl-attrib-button');
   if(await credits.isVisible())await credits.click();

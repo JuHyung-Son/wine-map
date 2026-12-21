@@ -346,12 +346,32 @@ Artifacts: artifacts/verify/ (screenshots, summary.json, optional walkthrough.we
       const spec = feature("lr-basin");
       await open(page, opts.base, spec.url);
       await waitForMap(page);
+      await page.evaluate(() => { window.__map.jumpTo({center:[3,43.02],zoom:8}); });
+      await page.waitForFunction(() => {
+        const names = window.__map.queryRenderedFeatures({layers:["france-overview-label"]}).map(f => f.properties.region);
+        return names.includes("languedoc") && names.includes("roussillon");
+      });
+      await page.evaluate(() => { window.__map.jumpTo({center:[3.3,43.4],zoom:9}); });
+      await page.waitForFunction(() => {
+        const map = window.__map;
+        return map.queryRenderedFeatures({layers:["france-label"]}).length > 0;
+      });
+      // Check at the former label anchor so the relevant source tile is loaded.
+      await page.evaluate(() => { window.__map.jumpTo({center:[3.7,44.05],zoom:9.75}); });
+      await page.waitForFunction(() => {
+        const map = window.__map;
+        return map.isSourceLoaded("lr-basin") && map.querySourceFeatures("lr-basin").length > 0;
+      });
+      const basinFeatures = await page.evaluate(() => window.__map.querySourceFeatures("lr-basin").map(f => f.geometry.type));
+      if (!basinFeatures.length || basinFeatures.includes("Point")) throw new Error("Expected basin geometry without a separate label point");
+      await page.evaluate(() => { window.__map.jumpTo({center:[3.3,43.4],zoom:10}); });
       await page.locator(spec.selectors.legend).filter({ hasText: spec.expect_text }).first().waitFor();
       const paint = await page.evaluate((layerId) => {
         const map = window.__map;
         const layer = map && map.getLayer(layerId);
         if (!layer) return null;
         return {
+          minzoom: layer.minzoom,
           color: map.getPaintProperty(layerId, "line-color"),
           width: map.getPaintProperty(layerId, "line-width"),
           dash: map.getPaintProperty(layerId, "line-dasharray"),
@@ -359,8 +379,7 @@ Artifacts: artifacts/verify/ (screenshots, summary.json, optional walkthrough.we
       }, spec.selectors.layer);
       if (!paint) throw new Error("basin outline layer is missing");
       if (paint.color !== "#e8bf69") throw new Error(`basin line color ${paint.color}`);
-      const width = JSON.stringify(paint.width);
-      if (width !== JSON.stringify(["interpolate", ["linear"], ["zoom"], 6, 0.45, 9, 2, 12, 2, 16, 2])) throw new Error(`basin line width ${width}`);
+      if (paint.minzoom !== 10 || paint.width !== 2) throw new Error(`basin line stage ${JSON.stringify(paint)}`);
       if (JSON.stringify(paint.dash) === JSON.stringify([3, 2])) throw new Error("basin line is dashed");
       await screenshot(page, opts.out, "lr-basin");
       assertClean(state, await mapErrors(page));

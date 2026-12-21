@@ -10,7 +10,7 @@ import {FRANCE_GRAND_CRU_COLOR, FRANCE_OVERVIEW_END} from './franceLayers';
 export interface VisibleLegend {overview?:boolean; layers:string[]; avaRegions:string[]; franceRegions?:string[]; franceDetail?:boolean; franceGrandCru?:boolean; franceCru?:boolean}
 const CRU_IDS=new Set(REGION_LIST.flatMap(r=>r.france?.crus?.items.map(i=>i.id)??[]));
 export const EMPTY_LEGEND:VisibleLegend={layers:[],avaRegions:[]};
-const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.terroir?[`${r.id}-terroir-river`,`${r.id}-terroir-view`]:[]),...(r.municipalBoundary?.legend?[`${r.id}-municipal-boundary-outline`]:[]),...(r.geographicalBoundaries?[`${r.geographicalBoundaries.id}-geography-fill`,`${r.geographicalBoundaries.id}-geography-outline`]:[]),...(r.pointLegendLayers??[]),...(r.contextMap?[`${r.contextMap.id}-fill`,`${r.contextMap.id}-outline`,`${r.contextMap.id}-label`]:[])])), 'vineyard-fill','vineyard-line','vineyard-dot','geol-fill', ...GEOLOGY_LAYERS.map(g=>g.id)];
+const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.terroir?[`${r.id}-terroir-river`,`${r.id}-terroir-view`]:[]),...(r.municipalBoundary?.legend?[`${r.id}-municipal-boundary-outline`]:[]),...(r.geographicalBoundaries?[`${r.geographicalBoundaries.id}-geography-fill`,`${r.geographicalBoundaries.id}-geography-outline`]:[]),...(r.pointLegendLayers??[]),...(r.contextMap?[`${r.contextMap.id}-fill`,`${r.contextMap.id}-label`]:[])])), 'vineyard-fill','vineyard-line','vineyard-dot','geol-fill', ...GEOLOGY_LAYERS.map(g=>g.id)];
 
 export function readVisibleLegend(map:MLMap):VisibleLegend {
  const zoom=map.getZoom();
@@ -27,7 +27,7 @@ export function readVisibleLegend(map:MLMap):VisibleLegend {
   if(b.getWest()<e && b.getEast()>w && b.getSouth()<n && b.getNorth()>s) layers.add(id);
  }
  const avas=features.filter(f=>f.layer.id==='ava-fill'||f.layer.id==='ava-outline');
- const france=features.filter(f=>f.layer.id==='france-fill'||f.layer.id==='france-outline');
+ const france=features.filter(f=>f.layer.id==='france-fill'||f.layer.id==='france-outline'||f.layer.id==='france-detail-outline');
  const franceDetail=france.length>0&&zoom>=FRANCE_OVERVIEW_END;
  return {overview:zoom<REGION_DETAIL_ZOOM,layers:[...layers].sort(),avaRegions:[...new Set(avas.map(f=>String(f.properties.region)))].sort(),
   ...(france.length?{franceRegions:[...new Set(france.map(f=>String(f.properties.region)))].sort(),franceDetail,franceGrandCru:franceDetail&&france.some(f=>f.properties.grand_cru===true),
@@ -41,7 +41,7 @@ export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisI
  const contexts=new Set<string>();
  for(const r of REGION_LIST) {
   if(r.terroir && has([`${r.id}-terroir-river`,`${r.id}-terroir-view`])) rows.push({name:"테루아",title:"테루아",items:terroirLegend,overview:visible.overview});
-  if(r.contextMap&&!contexts.has(r.contextMap.id)&&has([`${r.contextMap.id}-fill`,`${r.contextMap.id}-outline`,`${r.contextMap.id}-label`])) {rows.push({...r.contextMap.legend,overview:true});contexts.add(r.contextMap.id);}
+  if(r.contextMap&&!contexts.has(r.contextMap.id)&&has([`${r.contextMap.id}-fill`,`${r.contextMap.id}-label`])) {rows.push({...r.contextMap.legend,overview:true});contexts.add(r.contextMap.id);}
   const g = r.geographicalBoundaries;
   if (g && has([`${g.id}-geography-fill`,`${g.id}-geography-outline`])) {
    const color = g.color ?? (base==='satellite'?P.chalk:P.umber);

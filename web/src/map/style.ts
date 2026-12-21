@@ -1,4 +1,4 @@
-import { PALETTE as P, TYPE, withCasing, labelStyle, mapStops, CARTOGRAPHY as C } from "./cartography";
+import { OUTLINE_ZOOM, PALETTE as P, TYPE, withCasing, labelStyle, mapStops, CARTOGRAPHY as C } from "./cartography";
 import { classificationFills } from "./legendFilters";
 import type {SelectionGeometry} from "./selection";
 import {regionBoundaries,geographicalBoundaries,spainBasemap,overviewSatellite,regionalBackgrounds,regionalContext,DETAIL_OPACITY} from "./regionBoundaryLayers";
@@ -147,16 +147,14 @@ const zoomed = (stops: Stops): ExpressionSpecification =>
  * around z10; close in the colour steps back so the vines show through.
  */
 const FILL: Record<"satellite" | "plan", Stops> = {
-  // regional areas drape a veil over the imagery: only a wash far out,
-  // outlines when zoomed in
   satellite: [
-    [8, [0.3, 0.5, 0, 0]],
-    [10.5, [0, 0.36, 0.48, 0.6]],
+    [8, [0.32, 0.5, 0, 0]],
+    [10.5, [0.22, 0.36, 0.48, 0.6]],
     // nested areas stack (village under premier under grand), so close in
     // each layer stays faint and the outlines carry the grade
-    [13, [0, 0.2, 0.28, 0.36]],
-    [15, [0, 0.06, 0.1, 0.14]],
-    [17, [0, 0.03, 0.05, 0.07]],
+    [13, [0.14, 0.22, 0.30, 0.38]],
+    [15, [0.06, 0.08, 0.12, 0.16]],
+    [17, [0.04, 0.05, 0.07, 0.09]],
   ],
   plan: [
     [8, [0.45, 0.68, 0, 0]],
@@ -216,7 +214,7 @@ export function fillScale(layers: LayerToggles, selected: string | null, pick: P
 }
 
 function scaleFill(layer: LayerSpecification): LayerSpecification {
-  if (layer.type !== "fill" || !classificationFills.has(layer.id)) return layer;
+  if (layer.type !== "fill" || layer.paint?.["fill-opacity"] === 0 || !classificationFills.has(layer.id)) return layer;
   return {...layer, paint: {...layer.paint,
     "fill-opacity": mapStops(layer.paint?.["fill-opacity"] ?? 1,
       value => ["*", value as number, ["number", ["global-state", "fillScale"]]]),
@@ -394,7 +392,7 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
     {
       id: "aoc-outline",
       type: "line",
-      minzoom: 11.5, // About 1 km on the 90 px scale bar in Burgundy.
+      minzoom: OUTLINE_ZOOM,
       source: "climats",
       "source-layer": "outline",
       layout: { "line-join": "round", "line-cap": "round", "line-sort-key": ["get", "s"], visibility: gradesVis },
@@ -406,6 +404,7 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
     },
     {
       id: "aoc-hover",
+      minzoom: OUTLINE_ZOOM,
       type: "line",
       source: "climats",
       "source-layer": "outline",
@@ -416,6 +415,7 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
     {
       // climats picked for comparison: dashed white/ink ring
       id: "aoc-compare",
+      minzoom: OUTLINE_ZOOM,
       type: "line",
       source: "climats",
       "source-layer": "outline",
@@ -425,6 +425,7 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
     },
     {
       id: "aoc-selected-glow",
+      minzoom: OUTLINE_ZOOM,
       type: "line",
       source: "climats",
       "source-layer": "outline",
@@ -434,6 +435,7 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
     },
     {
       id: "aoc-selected",
+      minzoom: OUTLINE_ZOOM,
       type: "line",
       source: "climats",
       "source-layer": "outline",
@@ -444,7 +446,7 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
     ...areaLayers(sat, o.layers),
     ...champagneLayers(o.layers.grades, [...o.pick.champagne??[], ...o.pick.crus??[]], sat, o.layers.crus).filter(l=>l.type!=="symbol"),
     ...pickLayers(sat, o.pick),
-    ...(base === "atlas" ? [] : buildingLayers(sat)),
+    ...buildingLayers(sat, base !== "atlas"),
   );
   return layers;
 }
@@ -454,6 +456,7 @@ function pickLayers(sat: boolean, p: Pick): LayerSpecification[] {
   return [
     {
       id: "ld-pick",
+      minzoom: OUTLINE_ZOOM,
       type: "line",
       source: "lieuxdits",
       "source-layer": "ld_line",
@@ -463,6 +466,7 @@ function pickLayers(sat: boolean, p: Pick): LayerSpecification[] {
     },
     {
       id: "rh-ld-pick",
+      minzoom: OUTLINE_ZOOM,
       type: "line",
       source: "rhone-lieuxdits",
       "source-layer": "rh_ld",
@@ -472,6 +476,7 @@ function pickLayers(sat: boolean, p: Pick): LayerSpecification[] {
     },
     {
       id: "rh-pick",
+      minzoom: OUTLINE_ZOOM,
       type: "line",
       source: "rhone-outlines",
       filter: idsFilter(p.rhone),
@@ -480,6 +485,7 @@ function pickLayers(sat: boolean, p: Pick): LayerSpecification[] {
     },
     {
       id: "bx-pick",
+      minzoom: OUTLINE_ZOOM,
       type: "line",
       source: "bordeaux",
       "source-layer": "bx_line",
@@ -489,6 +495,7 @@ function pickLayers(sat: boolean, p: Pick): LayerSpecification[] {
     },
     {
       id: "climat-pick",
+      minzoom: OUTLINE_ZOOM,
       type: "line",
       source: "climats",
       "source-layer": "outline",
@@ -499,7 +506,7 @@ function pickLayers(sat: boolean, p: Pick): LayerSpecification[] {
     {
       id: "pick-label", type:"symbol",source:"pick",
       filter:["has","name"],
-      layout:{"text-field":["get","name"],"text-font":[TYPE.semibold],"text-size":15,"text-offset":[0,1.1],"text-anchor":"top","text-allow-overlap":true},
+      layout:{"text-field":["get","name"],"text-max-width":["step",["zoom"],0,OUTLINE_ZOOM,10],"text-font":[TYPE.semibold],"text-size":15,"text-offset":[0,1.1],"text-anchor":"top","text-allow-overlap":true},
       paint:{"text-color":sat?C.text:C.ink,"text-halo-color":sat?C.halo:"#fff","text-halo-width":2},
     },
     {
@@ -540,7 +547,7 @@ function labelLayers(base: Basemap): LayerSpecification[] {
     {
       id: "region-origin-label", type: "symbol", source: "regions",
       filter: ["all", ["has", "regionId"], [">=", ["zoom"], ["get", "minzoom"]]], minzoom: 5, maxzoom: 15,
-      layout: {"text-field":["format",["get","name"],{},"\n",{},["get","designation"],{"font-scale":0.6}],"text-font":[TYPE.semibold],"text-size":["interpolate",["linear"],["zoom"],5,13,8,20,10.5,28,12.5,18,14,15],"text-padding":16},
+      layout: {"text-field":["step",["zoom"],["get","name"],OUTLINE_ZOOM,["format",["get","name"],{},"\n",{},["get","designation"],{"font-scale":0.6}]],"text-font":[TYPE.semibold],"text-size":TYPE.overviewSize,"text-padding":16},
       paint: {"text-color":ink,"text-halo-color":halo,"text-halo-width":2},
     },
     {
@@ -585,7 +592,7 @@ function labelLayers(base: Basemap): LayerSpecification[] {
           ["literal", [TYPE.regular]],
         ],
         "text-size": ["interpolate", ["linear"], ["zoom"], 11, ["match", ["get", "g"], 3, 11.5, 10], 16, ["match", ["get", "g"], 3, 17, 2, 14, 12]],
-        "text-max-width": 7,
+        "text-max-width": ["step", ["zoom"], 0, OUTLINE_ZOOM, 7],
         "symbol-sort-key": ["-", 10, ["get", "g"]],
         "text-padding": 3,
       },
@@ -603,7 +610,7 @@ function profileLayers(): LayerSpecification[] {
       source: "profile",
       filter: ["==", ["geometry-type"], "LineString"],
       layout: { "line-cap": "round" },
-      paint: { "line-color": "#1b1215", "line-width": 6, "line-opacity": 0.55 },
+      paint: { "line-color": P.wine, "line-width": 6, "line-opacity": 0.55 },
     },
     {
       id: "profile-line",
@@ -611,14 +618,14 @@ function profileLayers(): LayerSpecification[] {
       source: "profile",
       filter: ["all", ["==", ["geometry-type"], "LineString"], ["!", ["to-boolean", ["get", "draft"]]]],
       layout: { "line-cap": "round" },
-      paint: { "line-color": "#ffffff", "line-width": 2.5 },
+      paint: { "line-color": P.ivory, "line-width": 2.5 },
     },
     {
       id: "profile-draft",
       type: "line",
       source: "profile",
       filter: ["all", ["==", ["geometry-type"], "LineString"], ["to-boolean", ["get", "draft"]]],
-      paint: { "line-color": "#ffffff", "line-width": 2.5, "line-dasharray": [2, 1.5] },
+      paint: { "line-color": P.ochre, "line-width": 2.5, "line-dasharray": [2, 1.5] },
     },
     {
       id: "profile-points",
@@ -627,8 +634,8 @@ function profileLayers(): LayerSpecification[] {
       filter: ["==", ["geometry-type"], "Point"],
       paint: {
         "circle-radius": ["case", ["to-boolean", ["get", "hover"]], 7, 5],
-        "circle-color": ["case", ["to-boolean", ["get", "hover"]], P.gold, "#ffffff"],
-        "circle-stroke-color": "#1b1215",
+        "circle-color": ["case", ["to-boolean", ["get", "hover"]], P.ochre, P.ivory],
+        "circle-stroke-color": P.wine,
         "circle-stroke-width": 2,
         "circle-pitch-alignment": "map",
       },
@@ -703,7 +710,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
   // credits on a US map (nor TTB credits on a French map).
   const us = o.config?.basemapProvider === "usgs";
   for (const [id, source] of Object.entries(sources)) {
-    if ((us && !["priorat", "priorat-labels", "priorat-paratges", "priorat-paratges-labels", "priorat-classified", "priorat-classified-labels", "priorat-limits", "priorat-exclusion_zone", "ava", "us-vineyards", "domaines", ...(o.config?.elevation ? ["terrain", "hillshade"] : [])].includes(id)) || (!us && id === "ava")) {
+    if ((us && !["openfreemap", "priorat", "priorat-labels", "priorat-paratges", "priorat-paratges-labels", "priorat-classified", "priorat-classified-labels", "priorat-limits", "priorat-exclusion_zone", "ava", "us-vineyards", "domaines", ...(o.config?.elevation ? ["terrain", "hillshade"] : [])].includes(id)) || (!us && id === "ava")) {
       if ("attribution" in source) delete source.attribution;
     }
   }
@@ -759,8 +766,8 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
       ...labelLayers(base).filter(l=>l.id==="region-origin-label"),
       ...france.layers.filter(l=>l.type==="symbol"),
       {id:"selection-fill",type:"fill" as const,source:"selection-area",paint:{"fill-color":C.selected,"fill-opacity":0.22}},
-      {id:"selection-outline-casing",type:"line" as const,source:"selection-line",paint:{"line-color":base === "satellite" ? P.charcoal : P.ivory,"line-width":6,"line-opacity":0.7}},
-      {id:"selection-outline",type:"line" as const,source:"selection-line",paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
+      {id:"selection-outline-casing",minzoom:OUTLINE_ZOOM,type:"line" as const,source:"selection-line",paint:{"line-color":base === "satellite" ? P.charcoal : P.ivory,"line-width":6,"line-opacity":0.7}},
+      {id:"selection-outline",minzoom:OUTLINE_ZOOM,type:"line" as const,source:"selection-line",paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
       ...profileLayers(),
     ].flatMap(layer => withCasing(layer, base === "satellite"))
       .map(layer => labelStyle(scaleFill(layer), base === "satellite"))
@@ -796,13 +803,13 @@ export function avaLayers(_config: RegionConfig | undefined, shown: boolean, pic
   {id:"ava-region-fill",type:"fill",source:"ava-region-fills",layout:{visibility},paint:{"fill-color":color,"fill-opacity":["interpolate",["linear"],["zoom"],7,.42,9,.42,13,.25,17,.1]}},
   // Every original polygon stays a transparent hit target, including parents outside any leaf.
   {id:"ava-fill",type:"fill",source:"ava",layout:{visibility,"fill-sort-key":["get","s"]},paint:{"fill-opacity":0}},
-  {id:"ava-outline-casing",type:"line",source:"ava",layout:{visibility,"line-sort-key":above},paint:{"line-color":sat?P.charcoal:halo,"line-width":["interpolate",["linear"],["zoom"],7,["case",broad,1.1,2.2],10,["case",broad,.45,2.4],14,["case",broad,0,2.4]],"line-opacity":["interpolate",["linear"],["zoom"],7,["case",broad,.2,.38],10,["case",broad,.08,.38],14,["case",broad,0,.32]]}},
-  {id:"ava-outline",type:"line",source:"ava",layout:{visibility,"line-sort-key":above},paint:{"line-color":boundaryColor,"line-width":["interpolate",["linear"],["zoom"],7,["case",broad,.9,leafW(1.2)],10,["case",broad,.55,leafW(1.4)],13,["case",broad,.3,leafW(1.55)],16,["case",broad,.12,leafW(1.6)]],"line-opacity":["interpolate",["linear"],["zoom"],7,["case",broad,.5,.95],10,["case",broad,.28,.95],13,["case",broad,.1,.92],16,["case",broad,.04,.9]]}},
+  {id:"ava-outline-casing",type:"line",source:"ava",minzoom:OUTLINE_ZOOM,layout:{visibility,"line-sort-key":above},paint:{"line-color":sat?P.charcoal:halo,"line-width":["interpolate",["linear"],["zoom"],7,["case",broad,1.1,2.2],10,["case",broad,.45,2.4],14,["case",broad,0,2.4]],"line-opacity":["interpolate",["linear"],["zoom"],7,["case",broad,.2,.38],10,["case",broad,.08,.38],14,["case",broad,0,.32]]}},
+  {id:"ava-outline",type:"line",source:"ava",minzoom:OUTLINE_ZOOM,layout:{visibility,"line-sort-key":above},paint:{"line-color":boundaryColor,"line-width":["interpolate",["linear"],["zoom"],7,["case",broad,.9,leafW(1.2)],10,["case",broad,.55,leafW(1.4)],13,["case",broad,.3,leafW(1.55)],16,["case",broad,.12,leafW(1.6)]],"line-opacity":["interpolate",["linear"],["zoom"],7,["case",broad,.5,.95],10,["case",broad,.28,.95],13,["case",broad,.1,.92],16,["case",broad,.04,.9]]}},
   {id:"ava-label",type:"symbol",source:"ava-region-label",filter:["!",broad],minzoom:8,layout:{visibility,"text-field":["get","name"],"text-font":[TYPE.semibold],"text-size":14,"text-padding":10},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
   {id:"ava-parent-label",type:"symbol",source:"ava-region-label",filter:broad,maxzoom:10.5,layout:{visibility,"text-field":["get","name"],"text-font":[TYPE.semibold],"text-size":16,"text-padding":12},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
-  {id:"ava-selected-label",type:"symbol",source:"ava-region-label",filter:idsFilter(picked),layout:{visibility,"text-field":["get","name"],"text-font":[TYPE.semibold],"text-size":16,"text-padding":12},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
-  {id:"ava-pick",type:"line",source:"ava",layout:{visibility},filter:idsFilter(picked),paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
-  {id:"ava-hover",type:"line",source:"ava",layout:{visibility},filter:idsFilter([]),paint:{"line-color":sat?C.hover:C.ink,"line-width":C.hoverWidth}},
+  {id:"ava-selected-label",type:"symbol",source:"ava-region-label",filter:idsFilter(picked),layout:{visibility,"text-field":["get","name"],"text-max-width":["step",["zoom"],0,OUTLINE_ZOOM,10],"text-font":[TYPE.semibold],"text-size":16,"text-padding":12},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
+  {id:"ava-pick",minzoom:OUTLINE_ZOOM,type:"line",source:"ava",layout:{visibility},filter:idsFilter(picked),paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
+  {id:"ava-hover",minzoom:OUTLINE_ZOOM,type:"line",source:"ava",layout:{visibility},filter:idsFilter([]),paint:{"line-color":sat?C.hover:C.ink,"line-width":C.hoverWidth}},
  ];
 }
 
@@ -818,8 +825,8 @@ export function vineyardLayers(shown:boolean, picked:string[], base:Basemap):Lay
   {id:"vineyard-line",type:"line",source:"us-vineyards",minzoom:12,filter:visiblePolygon,layout,paint:{"line-color":color,"line-width":["interpolate",["linear"],["zoom"],12,0.5,17,1.4],"line-dasharray":["case",["==",["get","location_method"],"map-registration"],["literal",[3,2]],["literal",[1,0]]]}},
   // Unconfirmed candidate areas use an open circle. A leading "?" in the name read as a missing glyph; Source Sans Pro does include ≈ (U+2248) for registered estimates.
   {id:"vineyard-dot",type:"circle",source:"us-vineyards",minzoom:9,filter:["all",["==",["get","location_kind"],"point"],pointVisibility],layout,paint:{"circle-radius":["case",["==",["get","location_method"],"area-estimate"],5.5,4],"circle-color":color,"circle-opacity":["case",["==",["get","location_method"],"area-estimate"],0,1],"circle-stroke-color":["case",["==",["get","location_method"],"area-estimate"],color,base==="satellite"?P.charcoal:"#fff"],"circle-stroke-width":["case",["==",["get","location_method"],"area-estimate"],1.75,1.5]}},
-  {id:"vineyard-label",type:"symbol",source:"us-vineyards",minzoom:9,filter:["all",["==",["geometry-type"],"Point"],pointVisibility],layout:{...layout,"text-field":["concat",["case",["in",["get","location_method"],["literal",["map-registration","google-maps"]]],"≈ ",""],["coalesce",["get","catalog_name"],["get","name"]],["case",["!=",["coalesce",["get","location_label"],""],""],["concat"," · ",["get","location_label"]],""]],"text-font":[TYPE.semibold],"text-size":13,"text-padding":12,"text-offset":[0,0.7],"text-anchor":"top"},paint:{"text-color":base==="satellite"?"#fff":P.umber,"text-halo-color":base==="satellite"?P.charcoal:"#fff","text-halo-width":2}},
-  {id:"vineyard-pick",type:"line" as const,source:"selection-line",layout:{visibility:"visible"},filter:["all",polygon,vineyardPickFilter(picked)],paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
+  {id:"vineyard-label",type:"symbol",source:"us-vineyards",minzoom:9,filter:["all",["==",["geometry-type"],"Point"],pointVisibility],layout:{...layout,"text-field":["concat",["case",["in",["get","location_method"],["literal",["map-registration","google-maps"]]],"≈ ",""],["coalesce",["get","catalog_name"],["get","name"]],["case",["!=",["coalesce",["get","location_label"],""],""],["concat"," · ",["get","location_label"]],""]],"text-max-width":["step",["zoom"],0,OUTLINE_ZOOM,10],"text-font":[TYPE.semibold],"text-size":13,"text-padding":12,"text-offset":[0,0.7],"text-anchor":"top"},paint:{"text-color":base==="satellite"?"#fff":P.umber,"text-halo-color":base==="satellite"?P.charcoal:"#fff","text-halo-width":2}},
+  {id:"vineyard-pick",minzoom:OUTLINE_ZOOM,type:"line" as const,source:"selection-line",layout:{visibility:"visible"},filter:["all",polygon,vineyardPickFilter(picked)],paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
   {id:"vineyard-point-pick",type:"circle",source:"selection-area",layout:{visibility:"visible"},filter:["all",["==",["get","location_kind"],"point"],vineyardPickFilter(picked)],paint:{"circle-radius":7,"circle-color":"transparent","circle-stroke-color":C.selected,"circle-stroke-width":C.selectedWidth}},
  ];
 }

@@ -11,7 +11,7 @@ import greatSouthernBoundary from "../../public/data/great-southern.geojson?raw"
 import { FRANCE_OVERVIEW_END } from "./franceLayers";
 import { chooseMapHit, type HitQuery, type MapFeature } from "./pickHit";
 
-const basinLayers = ["lr-basin-geography-fill", "lr-basin-geography-label"];
+const basinLayers = ["lr-basin-geography-fill"];
 
 function feature(layer: string, properties: Record<string, unknown>): MapFeature {
   return { layer: { id: layer }, properties };
@@ -51,9 +51,13 @@ it("keeps the basin where the click is not on an AOC", () => {
   expect(hit([basin])).toEqual({ kind: "origin-unit", id: "lr-basin", name: "Languedoc-Roussillon basin (renamed Sud de France)" });
 });
 
-it("keeps the basin name selectable when the pointer is on its label", () => {
-  const label = feature("lr-basin-geography-label", { id: "lr-basin-label", name: "Languedoc-Roussillon basin\n(renamed Sud de France)" });
-  expect(hit([label, basin, aoc("corbieres", "Corbières", 40)])).toMatchObject({ kind: "origin-unit", id: "lr-basin-label" });
+it("selects the French overview names and then AOC labels in the basin", () => {
+  for (const region of ["languedoc", "roussillon"]) {
+    const label = feature("france-overview-label", { region, name: region });
+    expect(hit([label], FRANCE_OVERVIEW_END - 0.1)).toMatchObject({ kind: "region", id: region });
+  }
+  const label = feature("france-label", { id: "corbieres", name: "Corbières" });
+  expect(hit([basin, label], FRANCE_OVERVIEW_END)).toMatchObject({ kind: "fr", id: "corbieres" });
 });
 
 it("selects the Languedoc region below the AOC zoom, including inside the basin", () => {

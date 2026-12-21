@@ -1,4 +1,4 @@
-import { PALETTE as P } from "./map/cartography";
+import { PALETTE as P, REGION_DETAIL_ZOOM } from "./map/cartography";
 import galiciaTerroir from "./data/galicia-terroir.json";
 import galiciaLabels from "./data/galiciaLabels.json";
 import riberaInfo from "./data/ribera.json";
@@ -32,7 +32,7 @@ const FRANCE_REGION_SPECS = [
   ["corse", "코르시카", [9.05,42.26], P.olive],
 ] as const;
 
-// Display DEM only. Slope, aspect and profiles still use the local analysis grid.
+// Display DEM and fallback profiles. Server profiles and slope/aspect use the local analysis grid.
 export const FRANCE_ELEVATION: NonNullable<RegionConfig["elevation"]> = {
   tiles: "/tiles/france-terrain-unified/{z}/{x}/{y}.png",
   bounds: [-2.07, 41.40, 9.60, 49.42],
@@ -150,7 +150,7 @@ export interface RegionConfig {
     dem: boolean;
     /** slope / aspect analysis */
     analysis: boolean;
-    /** cross-section tool */
+    /** Server-side profile with parcel segments; other DEMs use displayed terrain. */
     profile: boolean;
   };
 }
@@ -183,7 +183,7 @@ const PIEMONTE_MGA: NonNullable<RegionConfig["geographicalBoundaries"]> = {
 };
 
 const LR_BASIN: NonNullable<RegionConfig["geographicalBoundaries"]> = {
-  id: "lr-basin", url: "/data/languedoc-roussillon-basin.geojson", color: P.gold, fillOpacity: 0, minzoom: 6, labelMinzoom: 7,
+  id: "lr-basin", url: "/data/languedoc-roussillon-basin.geojson", color: P.gold, fillOpacity: 0, minzoom: REGION_DETAIL_ZOOM,
   attribution: '<a href="https://geoservices.ign.fr/adminexpress">IGN · ADMIN EXPRESS · Licence Ouverte 2.0</a> · <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036441438">Code rural, annexe à l\'art. D665-16</a>',
   legend: {
     name: "와인 분지", title: "와인 분지 참고 경계",
@@ -201,7 +201,7 @@ const FRANCE_REGIONS = Object.fromEntries(FRANCE_REGION_SPECS.map(([id, name, ce
       name: "AOC 참고 경계", title: "AOC 참고 경계", items: [[color, name], ...(id === "alsace" ? [[P.gold, "그랑 크뤼 AOC"] as [string, string]] : []), ...(id === "beaujolais" ? [[BEAUJOLAIS_CRUS.color, BEAUJOLAIS_CRUS.label] as [string, string]] : [])],
       note: "INAO 공개 참고 경계입니다. 실제 재배 구역이나 소유 경계가 아닙니다.",
     },
-    legendLayers: ["france-fill", "france-outline"],
+    legendLayers: ["france-fill", "france-outline", "france-detail-outline"],
     ...(id === "languedoc" || id === "roussillon" ? { geographicalBoundaries: LR_BASIN } : {}),
     appellationKind: "fr", chips: ["appellations"], features: [], overlays: [],
     elevation: FRANCE_ELEVATION,
@@ -234,7 +234,7 @@ function australianGI(id: RegionId, name: string, box: BBox, center: [number, nu
       minzoom:6, labelMinzoom:6, compactLabels:true, fillOpacity:0.18,
       legend:{name:title, title, items},
     } : undefined,
-    areaLabel:"산지·지리 구역", areaHint:"", legendLayers:[`${id}-boundary-outline`],
+    areaLabel:"산지·지리 구역", areaHint:"", legendLayers:[`${id}-boundary-fill`,`${id}-boundary-outline`],
     areaLegend:{name:"GI", title:"GI", items:[[P.gold,origin.name]], note:"색상은 품질 등급을 뜻하지 않습니다."},
     planBackground:{...OSM_PLAN, id:"au-plan", tiles:"/ign/maps/au-plan/{z}/{x}/{y}", bounds:AU_BOUNDS},
     satelliteBackground:{id:"au-imagery", tiles:"/ign/maps/world/{z}/{x}/{y}", bounds:AU_BOUNDS, maxzoom:18,
@@ -270,7 +270,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     ...ITALY_EXPLORATION,
     boundary:{url:"/data/chianti-classico-boundary.geojson",color:P.gold,attribution:'<a href="https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip">Regione Toscana · Zone di produzione vini · CC BY 4.0</a>'},
     geographicalBoundaries:{id:"italy-units",tiles:"/tiles/italy-geography/italy-geographical-units/{z}/{x}/{y}.mvt",bounds:[11.0,43.2,11.7,43.85],url:"/data/italy-geographical-units.geojson",attribution:'<a href="https://www502.regione.toscana.it/geoscopio/download/tematici/ambiti_amministrativi/ambiti_amministrativi.zip">Regione Toscana · Ambiti Amministrativi · CC BY 4.0 · five derived UGA</a> · <a href="https://www.chianticlassico.com/territorio/uga/">Consorzio · six georeferenced reference UGA</a>',legend:{name:"UGA",title:"UGA · 지리 구분",items:[[P.chalk,"UGA · 지리 구분"]],note:"5개 구역은 GIS 경계, ≈ 6개 구역은 협회 도식 지도를 옮긴 추정 경계입니다. 품질 등급이나 소유 경계가 아닙니다."}},
-    areaLabel:"산지·지리 구역",areaHint:"",legendLayers:["chianti-classico-boundary-outline"],areaLegend:{name:"산지 경계",title:"산지 경계",items:[[P.gold,"Chianti Classico DOCG"]],note:"공식 생산구역 GIS입니다. 개별 포도밭의 등록·재배 적격성이나 소유 경계를 뜻하지 않습니다."},
+    areaLabel:"산지·지리 구역",areaHint:"",legendLayers:["chianti-classico-boundary-fill","chianti-classico-boundary-outline"],areaLegend:{name:"산지 경계",title:"산지 경계",items:[[P.gold,"Chianti Classico DOCG"]],note:"공식 생산구역 GIS입니다. 개별 포도밭의 등록·재배 적격성이나 소유 경계를 뜻하지 않습니다."},
     satelliteBackground:{id:"it-toscana-imagery",tiles:"/ign/maps/it-toscana-imagery/{z}/{x}/{y}",bounds:[10.5,42.9,12.0,44.1],maxzoom:19,attribution:'<a href="https://www.regione.toscana.it/-/ortofoto">Regione Toscana · ortofoto 2021, 20 cm · CC BY 4.0</a>'}, id:"chianti-classico", name:"키안티 클라시코", box:[11.10,43.30,11.60,43.73],
     overviewLabels:[{id:"origin",name:"키안티 클라시코",center:[11.35,43.52]}],
     originClassification:ORIGINS["chianti-classico"],
@@ -301,7 +301,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     overviewLabels:[{id:"origin",name:"에트나",center:[15.04,37.80]}],
     geographicalBoundaries:{id:"etna-contrada",tiles:"/tiles/italy-geography/etna-contrada-reference/{z}/{x}/{y}.mvt",bounds:[14.78,37.56,15.25,37.99],minzoom:7,labelMinzoom:8,color:P.ochre,fillOpacity:0.25,url:"/data/etna-contrada-reference.geojson",attribution:'<a href="https://oraziocampoli.com/italian-wine-map/">Orazio Campoli · reconstructed reference Contrada</a> · <a href="https://indigenousselections.com/wp-content/uploads/2024/08/Cottanera-Contrade-Map-2-page.pdf">Cottanera · georeferenced promotional map</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a>',legend:{name:"Contrada",title:"Contrada · 참고 경계",items:[[P.ochre,"≈ 재구성 참고 구역"]],note:"제3자가 재구성한 일부 참고 구역입니다. 공식 법정 경계·품질 등급·소유 경계가 아닙니다."}},
     areaLabel:"산지·지리 구역",areaHint:"",
-    legendLayers:["etna-boundary-outline"],areaLegend:{name:"산지 참고 범위",title:"산지 참고 범위",items:[[P.gold,"≈ Etna DOC · 개요"]],note:"협회 개요 지도를 옮긴 근사 범위입니다. 대조점에서 약 289~621m 차이가 있으며 법정 경계나 밭의 인증·소유 경계가 아닙니다. 상세 확대에서는 숨깁니다."},
+    legendLayers:["etna-boundary-fill","etna-boundary-outline"],areaLegend:{name:"산지 참고 범위",title:"산지 참고 범위",items:[[P.gold,"≈ Etna DOC · 개요"]],note:"협회 개요 지도를 옮긴 근사 범위입니다. 대조점에서 약 289~621m 차이가 있으며 법정 경계나 밭의 인증·소유 경계가 아닙니다. 상세 확대에서는 숨깁니다."},
     originClassification:ORIGINS["etna"],
   },
   ribera: {

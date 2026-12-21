@@ -1,5 +1,6 @@
 import { MercatorCoordinate, type CustomLayerInterface, type Map as MLMap } from "maplibre-gl";
 import { AmbientLight, BufferAttribute, BufferGeometry, Camera, Color, DirectionalLight, DoubleSide, Matrix4, Mesh, MeshLambertMaterial, Scene, Vector3, WebGLRenderer } from "three";
+import { PALETTE } from "./cartography";
 import { canopyTriangles, type CanopyData } from "./canopyData";
 
 export const CANOPY_ID = "lidar-canopy";
@@ -17,12 +18,13 @@ export function canopyLayer(data: CanopyData, id = CANOPY_ID): CustomLayerInterf
   const colours = new Float32Array(positions.length);
   const geometry = new BufferGeometry();
   const material = new MeshLambertMaterial({ vertexColors: true, side: DoubleSide });
+  const sage = new Color(PALETTE.sage), pine = new Color(PALETTE.pine);
   data.samples.forEach((s, i) => {
     const point = MercatorCoordinate.fromLngLat([s[1], s[2]]);
     positions[i*3] = (point.x-origin.x)/unit;
     positions[i*3+1] = -(point.y-origin.y)/unit;
     // Colour reflects measured height, not a claim about tree species.
-    new Color("#56634a").multiplyScalar(.85 + Math.min(s[3], 30)/100).toArray(colours,i*3);
+    new Color(PALETTE.olive).lerp(sage, Math.min(s[3]/12, 1)).lerp(pine, Math.min(s[3]/30, 1)).toArray(colours,i*3);
   });
   geometry.setAttribute("position", new BufferAttribute(positions,3));
   geometry.setAttribute("color", new BufferAttribute(colours,3));

@@ -8,8 +8,8 @@ it('keeps regional layers independent from navigation and honours the grade togg
  const fill=layers.find(l=>l.id==='priorat-fill');
  if(fill?.type!=='fill')throw Error('missing fill');
  expect(fill.filter).toBeUndefined();
- expect(fill.minzoom).toBe(8);
- expect(layers.find(l=>l.id==='priorat-outline')?.minzoom).toBe(8);
+ expect(fill.minzoom).toBe(10);
+ expect(layers.find(l=>l.id==='priorat-outline')?.minzoom).toBe(10);
  expect(layers.find(l=>l.id==='priorat-label')?.minzoom).toBe(10);
  expect(prioratLayers(false,[]).every(l=>l.layout?.visibility==='none')).toBe(true);
  expect(prioratSources().priorat.type).toBe('geojson');
@@ -77,12 +77,12 @@ it('shows solid paratge boundaries without selection on either basemap',()=>{
  }
 });
 
-it('preserves village identity colours at every zoom without changing detail thresholds',()=>{
+it('tapers village fills toward parcel detail without changing identity colours',()=>{
  for(const base of ['satellite','plan'] as const){
   const layers=prioratLayers(true,[],base);
   const fill=layers.find(l=>l.id==='priorat-fill');
   if(fill?.type!=='fill')throw Error('missing village fill');
-  expect(fill.paint?.['fill-opacity']).toBe(0.48);
+  expect(fill.paint?.['fill-opacity']).toEqual(['interpolate',['linear'],['zoom'],10,0.36,15,0.12]);
   expect(fill.paint?.['fill-color']).toEqual(['get','color']);
   expect(layers.find(l=>l.id==='priorat-paratge-label')?.minzoom).toBe(13.5);
   const boundary=layers.find(l=>l.id==='priorat-paratge-outline');

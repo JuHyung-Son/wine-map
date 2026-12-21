@@ -49,8 +49,7 @@ EXCLUDED_CANTONS = [
     "Pont-Saint-Esprit", "Remoulins", "Rhony-Vidourle", "Roquemaure",
     "Saint-Gilles", "Vauvert", "Villeneuve-lès-Avignon", "La Vistrenque",
 ]
-LABEL = "Languedoc-Roussillon basin\n(renamed Sud de France)"
-LABEL_POINT = (3.7, 44.05)
+LABEL = "Languedoc-Roussillon basin (renamed Sud de France)"
 WHOLE_DEPTS = ("11", "34", "66")
 PAGE = 80
 # Points the finished polygon must accept or reject. Nîmes is the annex's city
@@ -61,7 +60,6 @@ CHECKS = {
         "montpellier": (3.8767, 43.6108),
         "perpignan": (2.8948, 42.6887),
         "ales": (4.0810, 44.1270),
-        "label": LABEL_POINT,
     },
     "outside": {
         "nimes": (4.3601, 43.8367),
@@ -284,14 +282,11 @@ def main() -> None:
         "hole": "One hole remains, about 13 km² near 1.98°E, 42.47°N. It is Llívia, a Spanish municipality enclosed by Pyrénées-Orientales, so it is not a French commune and not part of the basin.",
         "not": "This is not an AOC boundary, a parcel map, or a producer holding. South West France is a different set of appellations.",
     }
-    polygon_name = LABEL.replace("\n", " ")
     collection = {
         "type": "FeatureCollection",
         "provenance": provenance,
         "features": [
-            {"type": "Feature", "properties": {"id": "lr-basin", "name": polygon_name, "max_display_zoom": 11.5}, "geometry": mapping(simplified)},
-            # The style uses labelMinzoom 7. Keep the feature property in step so a rebuild does not put the long basin name back on the country view.
-            {"type": "Feature", "properties": {"id": "lr-basin-label", "name": LABEL, "max_display_zoom": 9.5, "label_min_zoom": 7}, "geometry": {"type": "Point", "coordinates": [LABEL_POINT[0], LABEL_POINT[1]]}},
+            {"type": "Feature", "properties": {"id": "lr-basin", "name": LABEL, "max_display_zoom": 11.5}, "geometry": mapping(simplified)},
         ],
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -122,3 +122,43 @@ it('stamps the full capture with wrapped visible and terrain credits before plac
     await expect(quickExport(map, AbortSignal.abort(), [])).rejects.toThrow('capture');
   } finally { vi.unstubAllGlobals(); }
 });
+
+it('composes a cropped PNG with only enabled swatches, title, attribution and partner', async () => {
+  const { vi } = await import('vitest');
+  const { activeSwatches, composePNG } = await import('./mapExport');
+  const ctx = { drawImage: vi.fn(), fillRect: vi.fn(), fillText: vi.fn(), measureText: (s:string) => ({width:s.length * 6}) };
+  const canvas = {width:0, height:0, getContext:()=>ctx};
+  vi.stubGlobal('document', {createElement:()=>canvas});
+  try {
+    const swatches = activeSwatches([{name:'Area', title:'Area', items:[['#eee','Village'],['#ddd','Cru']], toggleKeys:{'#ddd':'cru'}}], ['cru']);
+    expect(composePNG({} as HTMLCanvasElement, {x:2,y:3,w:1200,h:800}, 'IGN', {
+      title:'Bourgogne', basemap:'Atlas', partnerLabel:'Partner', swatches,
+    })).toBe(canvas);
+    expect(ctx.drawImage).toHaveBeenCalledWith({}, 2, 3, 1200, 800, 0, 0, 1200, 800);
+    expect(ctx.fillText.mock.calls.map(([text])=>text)).toEqual(['winegis.com · Partner · Atlas · IGN', 'Village', 'Bourgogne']);
+    expect(ctx.fillRect).toHaveBeenCalledTimes(3);
+  } finally { vi.unstubAllGlobals(); }
+});
+
+it('restores the display resolution after a tainted high-resolution frame', async () => {
+  const { vi } = await import('vitest');
+  const { capturePNG } = await import('./mapExport');
+  const listeners = new Map<string,()=>void>();
+  const setPixelRatio = vi.fn();
+  const map = {
+    getPixelRatio:()=>1, setPixelRatio, getCanvas:()=>({width:2000,height:1200,clientWidth:1000,clientHeight:600,getBoundingClientRect:()=>({})}),
+    getContainer:()=>({querySelectorAll:()=>[]}),
+    once:(event:string, fn:()=>void)=>listeners.set(event,fn), on:vi.fn(), off:vi.fn(),
+    triggerRepaint:vi.fn(), loaded:()=>true, areTilesLoaded:()=>true, isMoving:()=>false,
+  } as unknown as import('maplibre-gl').Map;
+  const read = vi.fn(()=>{throw new DOMException('Tainted','SecurityError');});
+  vi.stubGlobal('document',{createElement:()=>({getContext:()=>({drawImage:vi.fn(),getImageData:read})})});
+  try {
+    const result = capturePNG(map,new AbortController().signal);
+    listeners.get('idle')!();
+    listeners.get('render')!();
+    await expect(result).rejects.toThrow('capture');
+    expect(read).toHaveBeenCalledOnce();
+    expect(setPixelRatio.mock.calls).toEqual([[2],[1]]);
+  } finally { vi.unstubAllGlobals(); }
+});

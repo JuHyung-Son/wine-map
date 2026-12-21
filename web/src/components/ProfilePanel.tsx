@@ -1,3 +1,5 @@
+import { PALETTE as P } from "../map/cartography";
+import { profileStats } from "../map/elevationProfile";
 import { text, translate, useLocale } from "../locale";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Profile } from "../api";
@@ -36,21 +38,18 @@ export function ProfilePanel({ profile, loading, error, hint, onClose, onHover, 
   const [hoverX, setHoverX] = useState<number | null>(null);
   useEffect(() => {
     if (!box.current) return;
-    const ro = new ResizeObserver(([e]) => setW(Math.max(320, Math.round(e.contentRect.width))));
+    const ro = new ResizeObserver(([e]) => setW(Math.max(150, Math.round(e.contentRect.width))));
     ro.observe(box.current);
     return () => ro.disconnect();
   }, []);
   const h = 190;
 
   const chart = useMemo(() => {
-    if (!profile || profile.points.length < 2) return null;
+    if (!profile) return null;
+    const stats = profileStats(profile);
+    if (!stats) return null;
     const pts = profile.points;
-    let lo = Infinity,
-      hi = -Infinity;
-    for (const p of pts) {
-      lo = Math.min(lo, p.elev);
-      hi = Math.max(hi, p.elev);
-    }
+    const {lo, hi} = stats;
     // a little headroom; at least 40 m of range so flat lines stay flat
     const pad = Math.max(8, (hi - lo) * 0.12);
     const y0 = Math.floor((lo - pad) / 10) * 10;
@@ -67,10 +66,7 @@ export function ProfilePanel({ profile, loading, error, hint, onClose, onHover, 
     const xs = niceStep(profile.length, Math.max(3, Math.floor(iw / 110)));
     const xt: number[] = [];
     for (let v = 0; v <= profile.length + 1e-6; v += xs) xt.push(v);
-    const first = pts[0].elev,
-      last = pts[pts.length - 1].elev;
-    const grade = (Math.atan(Math.abs(first - last) / profile.length) * 180) / Math.PI;
-    return { X, Y, line, area, yt, xt, lo, hi, ih, iw, grade, first, last };
+    return { X, Y, line, area, yt, xt, ih, iw, ...stats };
   }, [profile, w]);
 
   const at = (x: number) => {
@@ -92,7 +88,13 @@ export function ProfilePanel({ profile, loading, error, hint, onClose, onHover, 
         <h2>{translate("단면도")}</h2>
         {text(chart && profile && (
           <p className="muted">
-            {text(fmtD(profile.length))}{translate(" · 고도 ")}{text(Math.round(chart.lo))}–{text(Math.round(chart.hi))}{translate(" m · 끝점 사이 평균 경사 ")}{text(chart.grade.toFixed(1))}{translate("° · 구역 ")}{text(distinct.size)}{translate("개 ")}</p>
+            <span>{text(fmtD(profile.length))}</span>
+            <span>{translate("최저")} <b>{text(Math.round(chart.lo))} m</b></span>
+            <span>{translate("최고")} <b>{text(Math.round(chart.hi))} m</b></span>
+            <span>{translate("누적 상승")} <b>{text(Math.round(chart.gain))} m</b></span>
+            <span>{translate("끝점 경사")} <b>{text(chart.grade.toFixed(1))}°</b></span>
+            {distinct.size > 0 && <span>{translate("구역")} {text(distinct.size)}</span>}
+          </p>
         ))}
         <button className="icon-btn" onClick={onClose} aria-label={translate("단면도 닫기")}>
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
@@ -122,8 +124,8 @@ export function ProfilePanel({ profile, loading, error, hint, onClose, onHover, 
           >
             <defs>
               <linearGradient id="pf-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#7a1631" stopOpacity="0.32" />
-                <stop offset="1" stopColor="#7a1631" stopOpacity="0.04" />
+                <stop offset="0" stopColor={P.wine} stopOpacity="0.32" />
+                <stop offset="1" stopColor={P.ochre} stopOpacity="0.04" />
               </linearGradient>
             </defs>
             {text(chart.yt.map((v) => (
@@ -138,7 +140,7 @@ export function ProfilePanel({ profile, loading, error, hint, onClose, onHover, 
               m
             </text>
             <path d={chart.area} fill="url(#pf-fill)" />
-            <path d={chart.line} fill="none" stroke="#7a1631" strokeWidth="2" strokeLinejoin="round" />
+            <path d={chart.line} fill="none" stroke={P.wine} strokeWidth="2" strokeLinejoin="round" />
             {/* grade band */}
             {text(profile.segments.map((s, i) => {
               const x0 = chart.X(s.from),
@@ -163,7 +165,7 @@ export function ProfilePanel({ profile, loading, error, hint, onClose, onHover, 
             {text(hov && hoverX != null && (
               <g pointerEvents="none">
                 <line x1={chart.X(hov.p.d)} x2={chart.X(hov.p.d)} y1={M.top} y2={M.top + chart.ih + 6 + BAND} className="pf-cursor" />
-                <circle cx={chart.X(hov.p.d)} cy={chart.Y(hov.p.elev)} r="4" fill="#ffd166" stroke="#1b1215" strokeWidth="1.5" />
+                <circle cx={chart.X(hov.p.d)} cy={chart.Y(hov.p.elev)} r="4" fill={P.ochre} stroke={P.wine} strokeWidth="1.5" />
               </g>
             ))}
           </svg>

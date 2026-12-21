@@ -9,11 +9,11 @@ it('shares selected boundary semantics between AVAs, Champagne and vineyards',()
   expect(layer?.paint).toMatchObject({'line-color':C.selected,'line-width':C.selectedWidth});
  }
 });
-it('preserves Burgundy strength and strengthens only Champagne satellite fills',()=>{
+it('keeps regional Burgundy and Champagne visible on satellite at detail zoom',()=>{
  const overlays:Overlays={origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};
  const style=compose({version:8,sources:{},layers:[]},'satellite',overlays);
  const fill=style.layers.find(l=>l.id==='aoc-fill');
- expect(fill?.type==='fill' && fill.paint?.['fill-opacity']).toContainEqual(['*',['match',['get','g'],3,0.6,2,0.48,1,0.36,0],['number',['global-state','fillScale']]]);
+ expect(fill?.type==='fill' && fill.paint?.['fill-opacity']).toContainEqual(['*',['match',['get','g'],3,0.6,2,0.48,1,0.36,0.22],['number',['global-state','fillScale']]]);
  expect(champagneLayers(true,[],true).find(l=>l.id==='cp-commune')?.paint).toMatchObject({'fill-opacity':['interpolate',['linear'],['zoom'],8,.52,12,.32,15,.14]});
  expect(champagneLayers(true,[],false).find(l=>l.id==='cp-commune')?.paint).toMatchObject({'fill-opacity':['interpolate',['linear'],['zoom'],8,.32,12,.18,15,.08]});
 });
@@ -43,13 +43,13 @@ it('uses the same Champagne district colours in geography and legends',()=>{
  expect(gradeColor.grand).toBe('#7a1631');
 });
 
-it('shows Burgundy default solid boundaries only from the 1 km overview scale',()=>{
+it('shows Burgundy solid boundaries from the shared detail threshold',()=>{
  const o:Overlays={origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};
  for(const base of ['satellite','atlas','plan'] as const){
   const style=compose({version:8,sources:{},layers:[]},base,o);
   const line=style.layers.find(l=>l.id==='aoc-outline');
   if(line?.type!=='line')throw Error('missing outline');
-  expect(line.minzoom).toBe(11.5);
+  expect(line.minzoom).toBe(10);
   expect(line.paint?.['line-dasharray']).toBeUndefined();
   expect(style.layers.find(l=>l.id==='aoc-fill')?.minzoom).toBeUndefined();
  }

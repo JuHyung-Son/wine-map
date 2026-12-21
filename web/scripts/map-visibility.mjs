@@ -35,13 +35,13 @@ try{
  assert.equal(await page.evaluate(async()=> (await window.__map.getSource('selection-area').getData()).features.length),0,'Rhône selection must not tint every parcel');
  await page.locator('.place').getByText('선택한 노란 외곽선은 분리된 인정 필지를 감싼 표시용 요약선입니다. 실제 인정 경계·식재·소유 경계가 아닙니다.',{exact:true}).waitFor();
  await page.screenshot({path:out+'/rhone-selected.png'});
- await page.evaluate(()=>{window.__map.jumpTo({center:[5.2,44.08],zoom:10.3,pitch:0});});
- await page.waitForFunction(()=>window.__map.getZoom()<11.5 && window.__map.getLayoutProperty('rh-outline','visibility')==='none');
- await page.evaluate(()=>window.__map.jumpTo({zoom:13}));
+ await page.evaluate(()=>{window.__map.jumpTo({center:[5.2,44.08],zoom:9,pitch:0});});
+ await page.waitForFunction(()=>window.__map.loaded() && window.__map.queryRenderedFeatures({layers:['rh-outline','rh-outline-casing']}).length===0);
+ await page.evaluate(()=>window.__map.jumpTo({zoom:10.3}));
  await page.waitForFunction(()=>window.__map.getLayoutProperty('rh-outline','visibility')==='visible'&&window.__map.queryRenderedFeatures({layers:['rh-outline']}).length>0);
  assert.equal(await page.evaluate(()=>!!window.__map.getLayer('rh-outer-outline')),false,'summary outlines must not appear on unselected areas');
  await page.screenshot({path:out+'/rhone-overview.png'});
- console.log('PASS yellow selection exterior only, no parcel tint, and Rhône parcel strokes appear only at 500 m or closer');
+ console.log('PASS yellow selection exterior only, no parcel tint, and Rhône parcel strokes appear at detail zoom');
 
  const field=await choose('Roserock','vineyard');await selected([field.id,...(field.vineyards??[])]);
  await page.getByRole('button',{name:'레이어',exact:true}).click();

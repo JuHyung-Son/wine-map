@@ -1,6 +1,7 @@
 import type { ExpressionSpecification as Expr, LayerSpecification } from "maplibre-gl";
 
 export const REGION_DETAIL_ZOOM = 9;
+export const OUTLINE_ZOOM = 10;
 
 export const BURGUNDY_PALETTE = {
   straw: "#d9c89e", ochre: "#c99850", clay: "#b46149", wine: "#7a1631",
@@ -43,7 +44,8 @@ export function sourceColor(fallback: string): Expr {
 export const TYPE = {
   regular: "Source Sans Pro Regular", semibold: "Source Sans Pro Semibold",
   bold: "Source Sans Pro Bold", italic: "Source Sans Pro Italic",
-  origin: {"text-transform": "uppercase", "text-letter-spacing": 0.12} as const,
+  overviewSize: ["interpolate", ["linear"], ["zoom"], 5, 13, 9, 18] as Expr,
+  origin: {"text-max-width": 0, "text-transform": "uppercase", "text-letter-spacing": 0.12} as const,
   localSize: ["interpolate", ["linear"], ["zoom"], 8, 12, 13, 15, 16, 16] as Expr,
   blur: 0.65,
 };
@@ -54,8 +56,8 @@ export function labelStyle(layer: LayerSpecification, satellite: boolean): Layer
     || (layer.id.endsWith("-boundary-label") && !layer.id.endsWith("-municipal-boundary-label"));
   const local = /^(ava|cp-commune|village|priorat|france|rh|bx)-label$/.test(layer.id)
     || layer.id.endsWith("-municipal-boundary-label");
-  return {...layer, layout: {...layer.layout, ...(origin ? TYPE.origin : {}),
-    ...(local ? {"text-size": TYPE.localSize} : {})},
+  return {...layer, layout: {...layer.layout, ...(origin ? {...TYPE.origin, "text-size": TYPE.overviewSize} : {}),
+    ...(local ? {"text-size": TYPE.localSize, "text-max-width": 0} : {})},
     paint: {...layer.paint, "text-halo-blur": TYPE.blur,
       "text-halo-width": layer.paint?.["text-halo-width"] ?? 1,
       "text-halo-color": satellite ? PALETTE.charcoal : PALETTE.ivory,
@@ -71,7 +73,7 @@ export function mapStops(value: unknown, adjust: (output: unknown) => Expr): Exp
 }
 
 export function withCasing(layer: LayerSpecification, satellite: boolean): LayerSpecification[] {
-  if (layer.type !== "line" || !/^(aoc|bx|bx-parent|rh|france|.+-boundary|.+-geography)-outline$/.test(layer.id)) return [layer];
+  if (layer.type !== "line" || !/^(aoc|bx|bx-parent|rh|france|france-detail|.+-boundary|.+-geography)-outline$/.test(layer.id)) return [layer];
   return [{...layer, id: layer.id + "-casing", paint: {...layer.paint,
     "line-color": satellite ? PALETTE.charcoal : PALETTE.ivory,
     "line-width": mapStops(layer.paint?.["line-width"] ?? 1, w => ["+", w as number, 1.4]),
