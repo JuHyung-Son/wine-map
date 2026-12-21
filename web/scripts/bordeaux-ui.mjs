@@ -54,7 +54,7 @@ await page.click(".layer-card .check:has-text('토양')");
 await page.waitForTimeout(200);
 const h1 = await page.locator(".layer-card").boundingBox();
 r.cardSame = h0.height === h1.height && h0.y === h1.y;
-r.sliderEnabled = await page.locator(".layer-card input[type=range]").isEnabled();
+r.sliderEnabled = await page.getByRole("slider", {name:"토양 레이어 불투명도"}).isEnabled();
 await page.screenshot({ path: `${out}/31-bx-card.png` });
 await page.click(".layer-tile");
 await page.evaluate(() => window.__map.jumpTo({ center: [-0.67, 45.04], zoom: 12.2 }));

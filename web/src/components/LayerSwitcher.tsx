@@ -9,6 +9,7 @@ const tile = (layer: string, ext: string) => `${IGN_RELAY}/wmts/${layer}/13/4208
 
 /** Vosne-Romanée at z13, as each basemap draws it. */
 const THUMB: Record<Basemap, string> = {
+  atlas: "/atlas.svg",
   satellite: tile("ORTHOIMAGERY.ORTHOPHOTOS", "jpg"),
   plan: tile("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2", "png"),
 };
@@ -24,8 +25,8 @@ const retryImg = (e: React.SyntheticEvent<HTMLImageElement>) => {
   const src = img.src.replace(/\?retry=\d+$/, "");
   setTimeout(() => (img.src = `${src}?retry=${n + 1}`), n === 0 ? 250 : 800);
 };
-const LABEL: Record<Basemap, string> = { satellite: "위성", plan: "지도" };
-const ORDER: Basemap[] = ["satellite", "plan"];
+const LABEL: Record<Basemap, string> = { satellite: "위성", atlas: "아틀라스", plan: "일반 지도" };
+const ORDER: Basemap[] = ["satellite", "atlas", "plan"];
 
 interface Props {
   inline?: boolean;
@@ -71,12 +72,13 @@ export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, o
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const thumbs = region.basemapProvider === "usgs" ? {
+    atlas: THUMB.atlas,
     satellite: "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/10/393/163",
     plan: "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/10/393/163",
   } : THUMB;
   const other = value === "satellite" ? "plan" : "satellite";
 
-  // IGN thumbnails take 1-3 s; fetch both before the card is first opened
+  // IGN thumbnails take 1-3 s; fetch them before the card is first opened
   useEffect(() => {
     for (const src of Object.values(thumbs)) new Image().src = src;
   }, [region.basemapProvider]);
@@ -122,6 +124,12 @@ export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, o
                 {text(hint && <span className="muted"> {text(hint)}</span>)}
               </label>
             )))}
+            <label className="slider">
+              <span>{translate("면 불투명도")} {Math.round(layers.fillOpacity * 100)}%</span>
+              <input type="range" min={0} max={100} value={Math.round(layers.fillOpacity * 100)}
+                aria-label={translate("면 불투명도")}
+                onChange={e => onLayers({ ...layers, fillOpacity: e.target.valueAsNumber / 100 })} />
+            </label>
             {/* always laid out (disabled when soil is off) so the card keeps its height */}
             <label className={`slider${layers.soil ? "" : " off"}`}>
               <span>{translate("토양 투명도")}</span>

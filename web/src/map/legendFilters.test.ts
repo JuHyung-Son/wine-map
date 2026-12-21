@@ -49,7 +49,7 @@ it.each([
   ["champagne", 0, "cp-cru-fill", "color", "#7a1631"],
   ["rioja", 0, "rioja-boundary-outline", "color", "#d9825b"],
   ["galicia", 1, "galicia-subzones-geography-outline", "origin_id", "ribeira-sacra"],
-  ["priorat", 0, "priorat-outline-casing", "color", "#c3b0a2"],
+  ["priorat", 0, "priorat-outline-casing", "color", "#dabb94"],
 ] as const)("links %s legend keys to map properties even after panning", (id, index, layer, field, value) => {
   const region = REGIONS[id];
   const target = legendToggleTargets(region)[index];
@@ -64,7 +64,7 @@ it("merges French keys, scopes cru masks by region and preserves keys across det
   const visible = { layers:["france-fill"], avaRegions:[], franceRegions:["beaujolais","alsace"], franceGrandCru:true, franceCru:true };
   const [detail] = visibleLegendRows({...visible,franceDetail:true}, "plan", {});
   const [overview] = visibleLegendRows(visible, "satellite", {});
-  expect(detail.toggleKeys?.["#887852"]).toBe(overview.toggleKeys?.["#e6b966"]);
+  expect(detail.toggleKeys?.["#aa7a3c"]).toBe(overview.toggleKeys?.["#c99850"]);
   expect(Object.keys(detail.toggleKeys!)).toHaveLength(4);
   const {map,paint} = fixture({"france-fill":1});
   applyLegendFilters(map, REGIONS.alsace, {...defaults,hidden:Object.values(detail.toggleKeys!)}, DEFAULT_LAYERS);
@@ -121,4 +121,15 @@ it("keeps every configured class addressable without making single-colour rows i
   expect(Object.keys(rioja.toggleKeys!)).toEqual(rioja.items.slice(1).map(([color]) => color));
   expect(rows.find(row => row.name === "샤토 등급")!.toggleKeys).toBeUndefined();
   expect(legendControls(["bx-parent-outline"])).toEqual({boundary:true, parents:true});
+});
+
+it("masks a district casing with its stroke and restores live opacity after outline mode", () => {
+  const scaled = ["*",0.4,["number",["global-state","fillScale"]]];
+  const {map,paint} = fixture({"bx-fill":scaled,"bx-outline":0.9,"bx-outline-casing":0.45});
+  const hidden = [legendToggleTargets(REGIONS.bordeaux)[0].key];
+  applyLegendFilters(map,REGIONS.bordeaux,{...defaults,hidden,boundary:"outline"},DEFAULT_LAYERS);
+  expect(paint["bx-fill"]).toBe(0);
+  for (const key of ["bx-outline","bx-outline-casing"]) expect(JSON.stringify(paint[key])).toContain('"medoc"');
+  applyLegendFilters(map,REGIONS.bordeaux,defaults,DEFAULT_LAYERS);
+  expect(paint).toEqual({"bx-fill":scaled,"bx-outline":0.9,"bx-outline-casing":0.45});
 });

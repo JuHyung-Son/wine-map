@@ -137,7 +137,7 @@ it("maps all 17 Grand Cru and 42 Premier Cru villages onto historic or unique co
  expect(cruVillage("51564-tauxieres")).toMatchObject({cdc_name:"Tauxières",geometry_kind:"deleguee"});
  expect(cruVillage("51158-coligny")).toMatchObject({cdc_name:"Coligny (Val-des-Marais)",geometry_kind:"coligny"});
  expect(CRU_COLORS["Grand Cru"]).toBe("#7a1631");
- expect(CRU_COLORS["Premier Cru"]).toBe("#e2a64f");
+ expect(CRU_COLORS["Premier Cru"]).toBe("#c99850");
  const cru=champagneLayers(true,[],true,true);
  expect(cru.find(l=>l.id==="cp-cru-fill")).toMatchObject({type:"fill",layout:{visibility:"visible"}});
  expect(champagneLayers(true,[],true,false).find(l=>l.id==="cp-cru-fill")?.layout?.visibility).toBe("none");

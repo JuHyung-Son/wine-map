@@ -1,13 +1,13 @@
+import { PALETTE as P, TYPE, CARTOGRAPHY as C, REGION_DETAIL_ZOOM } from "./cartography";
 import type { ExpressionSpecification, LayerSpecification, SourceSpecification } from "maplibre-gl";
 import { REGION_LIST } from "../regions";
 import { translate } from "../locale";
-import { CARTOGRAPHY as C, REGION_DETAIL_ZOOM } from "./cartography";
 import type { Basemap } from "./style";
 
 export const FRANCE_BOUNDS: [number, number, number, number] = [-2.1, 41.4, 9.6, 49.1];
 export const FRANCE_OVERVIEW_END = REGION_DETAIL_ZOOM;
 export const FRANCE_OUTLINE_ZOOM = 12;
-export const FRANCE_GRAND_CRU_COLOR = "#f3cd7a";
+export const FRANCE_GRAND_CRU_COLOR = P.gold;
 
 export function franceOverview(): SourceSpecification {
   return {
@@ -42,7 +42,7 @@ export function franceCruOverview(): SourceSpecification {
 export function franceStyle(available: boolean, shown: boolean, picked: string[], base: Basemap): {sources: Record<string, SourceSpecification>; layers: LayerSpecification[]} {
   if (!available) return { sources: {}, layers: [] };
   const colors = REGION_LIST.flatMap(r => r.france ? [r.id, r.france.color] : []);
-  const regional = colors.length ? ["match", ["get", "region"], ...colors, "#d9c7a4"] as unknown as ExpressionSpecification : "#d9c7a4";
+  const regional = colors.length ? ["match", ["get", "region"], ...colors, P.straw] as unknown as ExpressionSpecification : P.straw;
   const detailColors = REGION_LIST.flatMap(r => r.france?.detailColor ? [r.id, r.france.detailColor] : []);
   const detailed = detailColors.length ? ["match", ["get", "region"], ...detailColors, regional] as unknown as ExpressionSpecification : regional;
   const grandCru: ExpressionSpecification = ["boolean", ["get", "grand_cru"], false];
@@ -78,15 +78,15 @@ export function franceStyle(available: boolean, shown: boolean, picked: string[]
       { id: "france-pick-fill", type: "fill", source: "france", "source-layer": "areas", filter, minzoom: 6, maxzoom: FRANCE_OUTLINE_ZOOM, layout, paint: { "fill-color": C.selected, "fill-opacity": 0.53 } },
       { id: "france-pick-line", type: "line", source: "france", "source-layer": "outlines", filter, minzoom: FRANCE_OUTLINE_ZOOM, layout: { ...layout, "line-join": "round" }, paint: { "line-color": C.selected, "line-width": C.selectedWidth } },
       // Names remain visible at country overview zoom. Fills start at 6, so the country view is labels, not an outline with no name.
-      { id: "france-overview-label", type: "symbol", source: "france-overview", maxzoom: FRANCE_OVERVIEW_END, layout: { ...layout, "text-field": ["get", "name"], "text-font": ["Source Sans Pro Semibold"], "text-size": ["interpolate", ["linear"], ["zoom"], 5, 13, 9, 18], "text-padding": 12 }, paint: {
-        "text-color": sat ? regional : C.ink, "text-halo-color": sat ? C.halo : "#fffdf9", "text-halo-width": 1.8,
+      { id: "france-overview-label", type: "symbol", source: "france-overview", maxzoom: FRANCE_OVERVIEW_END, layout: { ...layout, "text-field": ["get", "name"], "text-font": [TYPE.semibold], "text-size": ["interpolate", ["linear"], ["zoom"], 5, 13, 9, 18], "text-padding": 12 }, paint: {
+        "text-color": sat ? regional : C.ink, "text-halo-color": sat ? C.halo : P.cream, "text-halo-width": 1.8,
       } },
       // Tile labels start at FRANCE_OVERVIEW_END; cru names fill the step just before it (the Beaujolais region view).
-      { id: "france-cru-overview-label", type: "symbol", source: "france-cru-overview", minzoom: FRANCE_CRU_LABEL_ZOOM, maxzoom: FRANCE_OVERVIEW_END, layout: { ...layout, "text-field": ["get", "name"], "text-font": ["Source Sans Pro Semibold"], "text-size": 11.5, "text-padding": 1, "text-variable-anchor": ["center", "left", "right", "top", "bottom"], "text-radial-offset": 0.4 }, paint: {
-        "text-color": sat ? "#fffdf9" : C.ink, "text-halo-color": sat ? ["get", "color"] : "#fffdf9", "text-halo-width": 1.6,
+      { id: "france-cru-overview-label", type: "symbol", source: "france-cru-overview", minzoom: FRANCE_CRU_LABEL_ZOOM, maxzoom: FRANCE_OVERVIEW_END, layout: { ...layout, "text-field": ["get", "name"], "text-font": [TYPE.bold], "text-size": 11.5, "text-padding": 1, "text-variable-anchor": ["center", "left", "right", "top", "bottom"], "text-radial-offset": 0.4 }, paint: {
+        "text-color": sat ? P.cream : C.ink, "text-halo-color": sat ? ["get", "color"] : P.cream, "text-halo-width": 1.6,
       } },
-      { id: "france-label", type: "symbol", source: "france", "source-layer": "labels", minzoom: FRANCE_OVERVIEW_END, layout: { ...layout, "text-field": ["get", "name"], "text-font": ["Source Sans Pro Semibold"], "text-size": ["interpolate", ["linear"], ["zoom"], 9, 12, 13, 15, 16, 16], "text-padding": 8 }, paint: {
-        "text-color": sat ? ["case", grandCru, FRANCE_GRAND_CRU_COLOR, C.text] : C.ink, "text-halo-color": sat ? C.halo : "#fffdf9", "text-halo-width": 1.5,
+      { id: "france-label", type: "symbol", source: "france", "source-layer": "labels", minzoom: FRANCE_OVERVIEW_END, layout: { ...layout, "text-field": ["get", "name"], "text-font": ["case", grandCru, ["literal", [TYPE.bold]], ["literal", [TYPE.semibold]]], "text-size": ["interpolate", ["linear"], ["zoom"], 9, 12, 13, 15, 16, 16], "text-padding": 8 }, paint: {
+        "text-color": sat ? ["case", grandCru, FRANCE_GRAND_CRU_COLOR, C.text] : C.ink, "text-halo-color": sat ? C.halo : P.cream, "text-halo-width": 1.5,
       } },
     ],
   };

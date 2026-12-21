@@ -45,7 +45,9 @@ export function readScene(search: string): Scene | null {
     const q = new URLSearchParams(search), raw = q.get('scene');
     if (!raw || raw.length > 700000) return null;
     const s = JSON.parse(raw), camera = readCamera(q.get('view')), lang = q.get('lang');
-    if (!s || s.v !== 1 || !Object.hasOwn(REGIONS,s.region) || !camera || !Object.hasOwn(LANGUAGES, lang ?? '') || !['satellite','plan'].includes(s.basemap) || !['none','slope','aspect'].includes(s.analysis)) return null;
+    if (!s || s.v !== 1 || !Object.hasOwn(REGIONS,s.region) || !camera || !Object.hasOwn(LANGUAGES, lang ?? '') || !['satellite','atlas','plan'].includes(s.basemap) || !['none','slope','aspect'].includes(s.analysis)) return null;
+    if (s.layers && !Object.hasOwn(s.layers, "fillOpacity")) s.layers.fillOpacity = DEFAULT_LAYERS.fillOpacity;
+    if (!(s.layers?.fillOpacity >= 0 && s.layers.fillOpacity <= 1)) return null;
     // Preserve saved scenes when an overlay is added.
     if(s.layers && !Object.hasOwn(s.layers,'terroir'))s.layers.terroir=DEFAULT_LAYERS.terroir;
     if(s.layers && !Object.hasOwn(s.layers,'vineyards'))s.layers.vineyards=DEFAULT_LAYERS.vineyards;

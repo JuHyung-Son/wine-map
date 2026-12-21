@@ -936,6 +936,8 @@ input:focus-visible,
 }
 
 .layer-card {
+  max-height: calc(100dvh - 165px);
+  overflow-y: auto;
   position: absolute;
   left: 0;
   bottom: 82px;
@@ -1017,6 +1019,7 @@ input:focus-visible,
 }
 
 .layer-checks .slider input {
+  min-width: 0;
   flex: 1;
   accent-color: var(--wine);
 }

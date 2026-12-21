@@ -119,7 +119,7 @@ it('applies the live grade toggle to every classification layer including raster
  const {applyToggles,DEFAULT_LAYERS}=await import('./extraLayers');
  const changed=new Map<string,string>();
  const ids=prioratLayers(true,[],'plan',true).map(l=>l.id);
- const map={getStyle:()=>({layers:[]}), getLayer:(id:string)=>ids.includes(id),setLayoutProperty:(id:string,_key:string,value:string)=>changed.set(id,value)};
+ const map={getStyle:()=>({layers:[]}), getLayer:(id:string)=>ids.includes(id),getLayoutProperty:(id:string)=>changed.get(id),setLayoutProperty:(id:string,_key:string,value:string)=>changed.set(id,value)};
  for(const grades of [false,true]){
   applyToggles(map as unknown as Parameters<typeof applyToggles>[0],{...DEFAULT_LAYERS,grades});
   for(const id of ids)expect(changed.get(id)).toBe(grades?'visible':'none');

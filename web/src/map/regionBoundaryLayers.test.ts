@@ -1,3 +1,4 @@
+import { SOURCE_COLORS, sourceColor } from "./cartography";
 import {describe,it,expect} from 'vitest';
 import {regionBoundaries,spainBasemap} from './regionBoundaryLayers';
 import {REGION_LIST} from '../regions';
@@ -40,7 +41,7 @@ it('includes all 118 official units and separates aging from geography',()=>{
  if(!r.originInfo || !('units' in r.originInfo)) throw Error('Missing official units');
  expect(r.originInfo.units).toHaveLength(118);
  expect(r.originInfo.aging.map(a=>a.name)).toEqual(['Crianza','Reserva','Gran Reserva','Roble / Barrica']);
- expect(r.boundary?.color).toBe('#b48aee');
+ expect(r.boundary?.color).toBe('#937788');
 });
 
 import {geographicalBoundaries} from './regionBoundaryLayers';
@@ -91,7 +92,7 @@ it('shows collected Etna references from overview with consistent colour, with a
   expect(layers.find(l=>l.id==='etna-contrada-geography-outline')).toMatchObject({minzoom:7,paint:{'line-color':config.color,'line-width':['interpolate',['linear'],['zoom'],8,1,9,2]}});
   expect(layers.find(l=>l.id==='etna-contrada-geography-label')).toMatchObject({minzoom:8,paint:{'text-color':config.color}});
   // Piemonte / Chianti retain their approved neutral detailed boundary hierarchy.
-  expect(layers.find(l=>l.id==='piemonte-mga-geography-outline')).toMatchObject({minzoom:9,paint:{'line-color':satellite?'#e9ddc8':'#6e5b4b'}});
+  expect(layers.find(l=>l.id==='piemonte-mga-geography-outline')).toMatchObject({minzoom:9,paint:{'line-color':satellite?'#eee3cd':'#6e5b4b'}});
  }
 });
 
@@ -121,11 +122,11 @@ it('draws Rioja as the MAPA outline plus three zone fills whose colours match th
  const {sources,layers}=regionBoundaries(REGION_LIST,true);
  expect(sources['rioja-boundary']).toMatchObject({type:'geojson',data:'/data/rioja-boundary.geojson'});
  expect(sources['rioja-municipal-boundary']).toMatchObject({type:'geojson',data:'/data/rioja-municipalities.geojson'});
- expect(layers.find(l=>l.id==='rioja-boundary-fill')).toMatchObject({paint:{'fill-color':['coalesce',['get','color'],r.boundary!.color]}});
+ expect(layers.find(l=>l.id==='rioja-boundary-fill')).toMatchObject({paint:{'fill-color':sourceColor(r.boundary!.color)}});
  const fc=JSON.parse(rawRiojaBoundary) as {features:{properties:{D_DO:string;kind:string;color?:string;fill_opacity?:number}}[]};
  const [doca,...zones]=fc.features.map(f=>f.properties);
  expect(doca).toMatchObject({D_DO:'DOCa Rioja',kind:'doca',fill_opacity:0});
- expect(zones.map(z=>[z.color,z.D_DO])).toEqual(r.areaLegend.items.slice(1));
+ expect(zones.map(z=>[SOURCE_COLORS[z.color!],z.D_DO])).toEqual(r.areaLegend.items.slice(1));
  if(!r.originInfo || !('units' in r.originInfo)) throw Error('Missing official units');
  expect(r.originInfo.units).toHaveLength(145);
  expect(r.originInfo.aging.map(a=>a.name)).toEqual(['Crianza','Reserva','Gran Reserva']);
@@ -149,7 +150,7 @@ it('draws the MAPA Priorat ring like a Spanish boundary and keeps the overview n
  const fill=layers.find(l=>l.id==='priorat-boundary-fill');
  const outline=layers.find(l=>l.id==='priorat-boundary-outline');
  const label=layers.find(l=>l.id==='priorat-boundary-label');
- expect(fill).toMatchObject({paint:{'fill-color':['coalesce',['get','color'],'#c47b62'],'fill-opacity':['interpolate',['linear'],['zoom'],8,0.2,9,['coalesce',['get','fill_opacity'],0.26]]}});
+ expect(fill).toMatchObject({paint:{'fill-color':sourceColor('#c47b62'),'fill-opacity':['interpolate',['linear'],['zoom'],8,0.2,9,['coalesce',['get','fill_opacity'],0.26]]}});
  expect(fill).not.toHaveProperty('maxzoom');
  expect(outline).toMatchObject({paint:{'line-width':['interpolate',['linear'],['zoom'],8,1,9,2,11,2.5,15,3]}});
  expect(outline).not.toHaveProperty('maxzoom');
@@ -183,7 +184,7 @@ it('uses the fill hue for thin overview strokes and restores feature opacity and
  const {layers}=regionBoundaries(REGION_LIST,true);
  for(const region of REGION_LIST){
   if(!region.boundary)continue;
-  const color=['coalesce',['get','color'],region.boundary.color];
+  const color=sourceColor(region.boundary.color);
   const id=region.id+'-boundary';
   expect(layers.find(l=>l.id===id+'-fill')?.paint).toMatchObject({
    'fill-color':color,
@@ -219,8 +220,9 @@ it('joins each Galicia polygon and label to its catalog entry and legend colour'
       expect(linked.filter(f => f.geometry.type === 'Point')).toHaveLength(1);
       expect(linked.filter(f => ['MultiPolygon','Polygon'].includes(f.geometry.type))).toHaveLength(1);
       for (const feature of linked) {
+        expect(SOURCE_COLORS[feature.properties!.color]).toBe(color);
         expect(feature.properties).toMatchObject({
-          name:item.name, origin_id:unit ? item.origin_id : item.id, color, approx:unit,
+          name:item.name, origin_id:unit ? item.origin_id : item.id, approx:unit,
           source_type:item.id === 'rias-baixas' ? 'official' : 'secondary',
           source_url:item.boundary!.source.url,
         });

@@ -1,3 +1,4 @@
+import { PALETTE as P } from "./map/cartography";
 import availability from "../../content/champagne-availability.json";
 import membership from "../../content/champagne-districts.json";
 import guide from "../../content/champagne-guide.json";
@@ -5,15 +6,15 @@ import crusCatalog from "../../content/champagne-crus.json";
 import type { BBox } from "./tree";
 import type { FeatureCollection, Point } from "geojson";
 const districtColors: Record<string, string> = {
- montagne: "#729dea", marne: "#4fb9c5", blancs: "#b49be6",
- bar: "#d77daa", sezanne: "#9375cf", vitryat: "#e38d83", montgueux: "#7baabd",
+ montagne: P.slate, marne: P.pine, blancs: P.olive,
+ bar: P.mutedWine, sezanne: P.mauve, vitryat: P.rose, montgueux: P.blueGrey,
 };
 export const districts = guide.districts.map(d => ({...d, color: districtColors[d.id]}));
 export interface VillageGuide {ko?:string;summary_ko?:string;summary_en?:string;source?:string;designation?:string}
 export const villages: Record<string,VillageGuide> = guide.villages;
 export const classificationSource = guide.classification_source;
 export const designationSource = guide.designation_source;
-export const CRU_COLORS = crusCatalog.colors;
+export const CRU_COLORS = {"Grand Cru": P.wine, "Premier Cru": P.ochre};
 export const cruDesignationSource = crusCatalog.source;
 export type CruVillage = (typeof crusCatalog.villages)[number];
 export const cruVillages: CruVillage[] = crusCatalog.villages;
@@ -44,7 +45,7 @@ export function communeDistrict(id:string) {
  return districts.find(d=>d.id===communeMembership(id)?.district);
 }
 export function communeColor(id:string) {
- return communeDistrict(id)?.color ?? "#a6a09a";
+ return communeDistrict(id)?.color ?? P.stone;
 }
 export const districtMembershipSource = membership.source;
 

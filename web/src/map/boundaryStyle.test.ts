@@ -13,7 +13,7 @@ it('keeps fine AOC boundaries visible with the same opacity and their own hues',
   expect(rh.paint).toMatchObject({'line-opacity':.85,'line-width':['interpolate',['linear'],['zoom'],7,.45,11,1,14,1.25]});
   expect(bx.paint).toMatchObject({'line-opacity':['interpolate',['linear'],['zoom'],8,.65,11,.85,13,.95]});
   expect(JSON.stringify(rh.paint)).toContain('"c"');
-  if(sat)expect(JSON.stringify(rh.paint)).toContain('#fff2d9');
+  if(sat)expect(JSON.stringify(rh.paint)).toContain('#fff9ed');
   expect(areaLayers(sat,{...DEFAULT_LAYERS,grades:false}).filter(l=>['rh-outline','bx-outline'].includes(l.id)).every(l=>l.layout?.visibility==='none')).toBe(true);
  }
 });
@@ -23,7 +23,7 @@ it('separates broad commune boundaries from fine cadastral boundaries on both ba
   expect(layers.find(l=>l.id==='cp-commune-outline')?.paint).toMatchObject({'line-width':['interpolate',['linear'],['zoom'],8,.9,12,1.5]});
   expect(layers.find(l=>l.id==='cp-lieu-outline')).toMatchObject({minzoom:14,paint:{'line-width':1}});
   expect(layers.find(l=>l.id==='cp-parcel-line')).toMatchObject({minzoom:17,paint:{'line-width':.8}});
-  expect(layers.find(l=>l.id==='cp-commune-outline-casing')?.paint).toMatchObject({'line-color':sat?'#17232b':'#fff'});
+  expect(layers.find(l=>l.id==='cp-commune-outline-casing')?.paint).toMatchObject({'line-color':sat?'#332c28':'#f3ede2'});
   expect(champagneLayers(false,[],sat).every(l=>l.layout?.visibility==='none')).toBe(true);
  }
  // Leaf strokes keep the Oregon boost. Containing AVAs fade instead of using that weight.
@@ -41,20 +41,20 @@ it('preserves the current Rhône bilingual lettering while recolouring the map',
   'text-size':['interpolate',['linear'],['zoom'],8,10,13,13],
   'text-letter-spacing':.06,
  });
- expect(label?.paint).toMatchObject({'text-color':'#f0e4ff','text-halo-width':1.6});
+ expect(label?.paint).toMatchObject({'text-color':'#fff9ed','text-halo-width':1.6});
 });
 
 it('only overrides Oregon satellite boundary colour, preserving the original casing',()=>{
  const layers=avaLayers(REGIONS.napa,true,[]);
  const paint=layers.find(l=>l.id==='ava-outline')!.paint!;
- expect(paint).toHaveProperty('line-color',['match',['get','region'],'willamette','#ead5be',expect.any(Array)]);
+ expect(paint).toHaveProperty('line-color',['match',['get','region'],'willamette','#d9c89e',expect.any(Array)]);
  const casing=layers.find(l=>l.id==='ava-outline-casing')?.paint as {['line-color']:string;['line-opacity']:unknown[]};
- expect(casing?.['line-color']).toBe('#26362f');
+ expect(casing?.['line-color']).toBe('#332c28');
  expect(JSON.stringify(casing?.['line-opacity'])).toContain('["case",["boolean",["get","broad"],false],0.2,0.38]');
  expect(JSON.stringify(casing?.['line-opacity'])).toContain('["case",["boolean",["get","broad"],false],0,0.32]');
  expect(REGIONS.napa.avaBoundaryColor).toBeUndefined();
  expect(REGIONS.sonoma.avaBoundaryColor).toBeUndefined();
- expect(JSON.stringify(avaLayers(REGIONS.willamette,true,[],'plan'))).not.toContain('#ead5be');
+ expect(JSON.stringify(avaLayers(REGIONS.willamette,true,[],'plan'))).not.toContain('#d9c89e');
 });
 
 it('adds only a small Oregon internal stroke boost, not a heavier casing',()=>{

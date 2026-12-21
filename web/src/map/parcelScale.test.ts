@@ -10,6 +10,6 @@ it('shows Rhône parcel strokes only at a displayed scale of 500 m or closer',()
    getLayer:()=>true,getLayoutProperty:()=>undefined,setLayoutProperty:vi.fn(),
   } as unknown as MLMap;
   applyParcelVisibility(map,enabled);
-  expect(map.setLayoutProperty).toHaveBeenCalledExactlyOnceWith('rh-outline','visibility',visible?'visible':'none');
+  for(const id of ['rh-outline','rh-outline-casing']) expect(map.setLayoutProperty).toHaveBeenCalledWith(id,'visibility',visible?'visible':'none');
  }
 });

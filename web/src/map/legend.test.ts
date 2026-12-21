@@ -1,3 +1,4 @@
+import { SOURCE_COLORS } from "./cartography";
 import {expect,it,afterEach} from 'vitest';
 import {EMPTY_LEGEND,visibleLegendRows} from './legend';
 import {setLocale,translate} from '../locale';
@@ -6,7 +7,7 @@ it('does not use the navigation region or show empty legends',()=>{
  expect(visibleLegendRows(EMPTY_LEGEND,'satellite',{})).toEqual([]);
  const rows=visibleLegendRows({layers:['ava-outline'],avaRegions:['napa','sonoma']},'plan',{});
  expect(rows.map(r=>r.name)).toEqual(['AVA']);
- expect(rows[0].items).toEqual([['#c66b4d','나파 밸리'],['#d78b4d','소노마']]);
+ expect(rows[0].items).toEqual([['#b46149','나파 밸리'],['#c99850','소노마']]);
 });
 it('shows visible French overlays together but no unrelated or hidden legend',()=>{
  const rows=visibleLegendRows({layers:['cp-commune-outline','aoc-outline'],avaRegions:[]},'satellite',{});
@@ -25,7 +26,7 @@ it('only shows active raster analysis and suppresses its grade legend',()=>{
 });
 
 it('only includes regions present in visible AVA features',()=>{
- expect(visibleLegendRows({layers:['ava-fill'],avaRegions:['willamette']},'satellite',{})[0].items).toEqual([['#ae7957','오리건 · 윌래밋 밸리']]);
+ expect(visibleLegendRows({layers:['ava-fill'],avaRegions:['willamette']},'satellite',{})[0].items).toEqual([['#a35e71','오리건 · 윌래밋 밸리']]);
  setLocale('en');
  const rows=visibleLegendRows({layers:['ava-fill'],avaRegions:['napa','sonoma','willamette']},'satellite',{});
  for(const row of rows)for(const message of [...row.items.map(i=>i[1]),row.note!])expect(translate(message)).not.toMatch(/[가-힣]/);
@@ -57,16 +58,16 @@ it('shows a shared municipal legend once when both Piemonte regions are visible'
 it('combines visible DOCG colours without merging them into administrative boundaries',()=>{
  const rows=visibleLegendRows({layers:['barolo-boundary-fill','barbaresco-boundary-fill','barolo-municipal-boundary-outline','barbaresco-municipal-boundary-outline'],avaRegions:[]},'satellite',{});
  expect(rows).toHaveLength(2);
- expect(rows.find(r=>r.title==='DOCG 생산구역')?.items).toEqual([['#c9794d','Barolo DOCG'],['#659d85','Barbaresco DOCG']]);
- expect(rows.find(r=>r.title==='코뮌 행정 경계')?.items).toEqual([['#d6baff','Comune']]);
+ expect(rows.find(r=>r.title==='DOCG 생산구역')?.items).toEqual([['#c47b62','Barolo DOCG'],['#537b70','Barbaresco DOCG']]);
+ expect(rows.find(r=>r.title==='코뮌 행정 경계')?.items).toEqual([['#9bb2ba','Comune']]);
  const single=visibleLegendRows({layers:['barolo-boundary-fill'],avaRegions:[]},'satellite',{});
- expect(single[0].items).toEqual([['#c9794d','Barolo DOCG']]);
+ expect(single[0].items).toEqual([['#c47b62','Barolo DOCG']]);
 });
 it('uses the same Etna reference colour in map and legend, not a DOC classification colour',()=>{
  for(const base of ['satellite','plan'] as const){
   const rows=visibleLegendRows({layers:['etna-contrada-geography-fill'],avaRegions:[]},base,{});
   expect(rows).toHaveLength(1);
-  expect(rows[0].items).toEqual([['#f0b56d','≈ 재구성 참고 구역']]);
+  expect(rows[0].items).toEqual([['#c99850','≈ 재구성 참고 구역']]);
   expect(rows[0].note).toContain('일부');
  }
 });
@@ -109,6 +110,6 @@ it('matches the five Great Southern fills, labels and story links to the GI cata
  }
  for(const base of ['plan','satellite'] as const) {
   const rows=visibleLegendRows({layers:['great-southern-subregions-geography-fill'],avaRegions:[]},base,{});
-  expect(rows[0].items).toEqual(areas.map(a=>[a.color,a.name]));
+  expect(rows[0].items).toEqual(areas.map(a=>[SOURCE_COLORS[a.color],a.name]));
  }
 });
