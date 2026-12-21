@@ -5,12 +5,12 @@ import { businessInquiry, fields, support } from "./businessInquiry";
 export const previews = [
   {
     name: "Winery Plan", path: "/w/demo", title: "Domaine Valclair · Sample Winery",
-    caption: "Embed a branded 3D vineyard map on your website or tasting-room iPad. Explore clickable parcels and wines with no setup fee.",
+    caption: "Select a parcel to explore its wines.",
     note: "Domaine Valclair · Sample Winery · Côte de Nuits, Burgundy. The estate and wines are fictional.",
   },
   {
     name: "Importer Portfolio", path: "/p/demo", title: "Meridian Wine Imports · Sample Portfolio",
-    caption: "Give your reps a private 3D book at /p/your-company for iPads and trade-tasting QR codes. Filter by region, grape or style and update from a Google Sheet or CSV.",
+    caption: "Filter the portfolio by region, grape or style.",
     note: "Importer Portfolio · $99 / month. This public sample uses real producers and wines, not actual distribution agreements.",
   },
 ];
@@ -41,7 +41,6 @@ function LivePreview() {
       </div>
       <figcaption><span>{preview.caption}</span><span>{preview.note}</span></figcaption>
     </figure>
-    <p>{copy.proof}</p>
   </section>;
 }
 
@@ -100,6 +99,24 @@ function PreviewForm() {
   </>;
 }
 
+const stepDiagrams = [
+  <table>
+    <thead><tr><th>Wine</th><th>Vintage</th></tr></thead>
+    <tbody>
+      <tr><td>Pinot Noir</td><td>2022</td></tr>
+      <tr><td>Chardonnay</td><td>2023</td></tr>
+    </tbody>
+  </table>,
+  <code>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <rect x="5" y="10" width="14" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
+    </svg>
+    winegis.com/w/demo
+  </code>,
+  <code>&lt;iframe<br /> src="https://winegis.com/w/demo"<br />&gt;&lt;/iframe&gt;</code>,
+];
+
 export function Business() {
   return <div className="page business">
     <header>
@@ -125,18 +142,67 @@ export function Business() {
           </div>
         </div>
       </section>
+      <ul className="business-proof">
+        {copy.proof.map(([title, caption]) => <li key={title}>
+          <strong>{title.split(/(\$?\d[\d,]*\+?)/).map((part, i) =>
+            i % 2 ? <span key={i}>{part}</span> : part
+          )}</strong>{caption}
+        </li>)}
+      </ul>
       <LivePreview />
-      {([[copy.placesHeading, copy.places], [copy.stepsHeading, copy.steps]] as const).map(([heading, items]) => (
-        <section key={heading}>
-          <h2>{heading}</h2>
-          <div className="business-columns">
-            {items.map(([title, body]) => <div key={title}><h3>{title}</h3><p>{body}</p></div>)}
-          </div>
-        </section>
-      ))}
-      <section className="business-split">
-        <div><h2>{copy.whyHeading}</h2><p>{copy.why}</p></div>
-        <ul>{copy.points.map(point => <li key={point}>{point}</li>)}</ul>
+      <section>
+        <h2>{copy.placesHeading}</h2>
+        <p>{copy.placesSubhead}</p>
+        <div className="business-columns">
+          {copy.places.map(([title, body], index) => {
+            const device = ["website", "tablet", "phone"][index];
+            return <div key={title}>
+              <div className="business-device">
+                <div className={device}>
+                  <img src={`/images/business/${device}.webp`} alt="" loading="lazy" />
+                </div>
+                {device === "phone" && <a href="/p/demo">
+                  <img src="/images/business/portfolio.svg" width="88" height="88" alt="Open the importer portfolio demo" loading="lazy" />
+                </a>}
+              </div>
+              <h3>{title}</h3><p>{body}</p>
+            </div>;
+          })}
+        </div>
+      </section>
+      <section>
+        <h2>{copy.terrainHeading}</h2>
+        <div className="business-columns">
+          {copy.terrain.map(([title, body], index) => {
+            const view = ["satellite", "atlas", "sunlight"][index];
+            return <div key={title}>
+              <div className="business-landscape">
+                <img src={`/images/business/${view}.webp`} alt="" loading="lazy" />
+                {view === "sunlight" && <svg viewBox="0 0 210 40" aria-hidden="true">
+                  <g fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <circle cx="20" cy="20" r="5" />
+                    <path d="M20 9v4m0 14v4M9 20h4m14 0h4M12 12l3 3m10 10 3 3m0-16-3 3M15 25l-3 3M40 20h55" />
+                    <path d="M110 30l9-4 10 1 12-8 6 1 15-10 14 4 8 7 14 4v5z" fill="var(--wine-soft)" />
+                  </g>
+                  <circle cx="76" cy="20" r="4" fill="currentColor" />
+                </svg>}
+              </div>
+              <h3>{title}</h3><p>{body}</p>
+            </div>;
+          })}
+        </div>
+        <small>Map views: INAO · IGN BD ORTHO® &amp; RGE ALTI® · OpenFreeMap · OpenMapTiles · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></small>
+      </section>
+      <section>
+        <h2>{copy.stepsHeading}</h2>
+        <ol className="business-columns business-flow">
+          {copy.steps.map(([title, body], index) => <li key={title}>
+            <div aria-hidden="true">
+              {stepDiagrams[index]}
+            </div>
+            <h3>{title}</h3><p>{body}</p>
+          </li>)}
+        </ol>
       </section>
       <section id="plans">
         <h2>{copy.pricingHeading}</h2>

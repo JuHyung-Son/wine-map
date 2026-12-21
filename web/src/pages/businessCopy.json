@@ -1,50 +1,76 @@
 {
   "eyebrow": "Every wine has a place.",
   "headline": "Show buyers the land behind your wine in 3D",
-  "subhead": "Embed a 3D terrain map of your estate or importer portfolio on your website and tasting room iPad, paired with a Verified by winery listing on the open WineGIS map. Plans start at $39 a month with no setup fee.",
+  "subhead": "Map your estate or importer portfolio on your website and tasting room iPad. Winery plans start at $39 a month and include a “Verified by winery” listing on WineGIS.",
   "primary": "Request a free preview",
   "secondary": "Try the live map",
-  "proof": "Built on official geographic data across France, Italy, Spain, the US and Australia, with 79 region guides and no login wall.",
+  "proof": [
+    [
+      "5 Countries · 33 Regions",
+      "Official INAO, TTB, Wine Australia, and USGS data"
+    ],
+    [
+      "3,828+ Producer Pins",
+      "Verified locations across key wine regions"
+    ],
+    [
+      "$0 Setup Fee",
+      "Cancel anytime, no minimum contract"
+    ],
+    [
+      "1-Line Embed",
+      "Works on Shopify, Commerce7, Squarespace, and WordPress"
+    ]
+  ],
   "mapLabel": "Live map preview",
-  "placesHeading": "One 3D map for your website, tasting room, and trade team",
+  "placesHeading": "One 3D map, built for the screen in front of your buyer",
+  "placesSubhead": "Opens straight in the browser with no app install and no login wall.",
   "places": [
     [
-      "1. Your winery website",
-      "Add a domain-locked 3D map to Shopify, Commerce7, Squarespace, or WordPress with one embed snippet. Visitors inspect your vineyards, elevation, slope, and wines without leaving your page."
+      "Your website",
+      "Paste one embed snippet into Shopify or Commerce7. Visitors tilt the terrain and inspect each vineyard without leaving your page."
     ],
     [
-      "2. Your cellar door iPad",
-      "Open your dedicated /w/your-winery path in fullscreen mode at the tasting bar. Pour a single-vineyard bottling and tilt straight to the hillside where it grew."
+      "Tasting room iPad",
+      "Open /w/your-winery in fullscreen at the bar. Pour a bottle and move straight to the slope where it grew."
     ],
     [
-      "3. Importer and distributor portfolios",
-      "Give every sales rep a private 3D portfolio map at /p/your-company for tablets and trade-tasting QR codes. Filter by region, grape, or style, and update producers and vintages from a Google Sheet or CSV."
+      "Trade tastings and reps",
+      "Share /p/your-company by tablet or QR code. Filter up to 50 producers by region, grape, or style on prebuilt 3D terrain."
     ]
   ],
-  "stepsHeading": "From your vineyard list to a live map in days",
+  "terrainHeading": "Map UX built for wine terrain",
+  "terrain": [
+    [
+      "Satellite & boundaries",
+      "Official appellation boundaries and custom parcel blocks over high-resolution imagery."
+    ],
+    [
+      "Atlas terrain relief",
+      "Switch to the global Atlas relief layer for contour shading and clean regional context."
+    ],
+    [
+      "3D sunlight, profiles & PNG",
+      "Slide 3D sunlight and slope shading across seasons, inspect elevation profiles, and export attributed PNGs in one click."
+    ]
+  ],
+  "stepsHeading": "Update your map from a spreadsheet",
   "steps": [
     [
-      "Step 1. Share your land and wines",
-      "Send your winery or importer name, your wine list, and any parcel map, KML file, or Google Maps pins you already have. We confirm elevation and boundary coverage before you pay."
+      "1. Share pins or KML",
+      "Send your wine list and vineyard pins or Google Sheet."
     ],
     [
-      "Step 2. Review your private preview",
-      "We build your 3D map at a private link (/w/your-winery or /p/your-company) so your team can check every pin, parcel, and wine link before launch."
+      "2. Review private preview",
+      "Check every parcel, producer, and link at /w/ or /p/."
     ],
     [
-      "Step 3. Embed on your site and go live on WineGIS",
-      "Paste one embed snippet into your website and open fullscreen mode on your tasting room tablet. Your estate also appears on the open WineGIS map with a Verified by winery badge."
+      "3. Embed and self-update",
+      "Paste one iframe line. Edit vintages anytime in Google Sheets or CSV."
     ]
   ],
-  "whyHeading": "Geographic data your trade buyers can check",
-  "why": "WineGIS is a geographic information system for wine built on public geographic data from INAO, IGN, BRGM, TTB, USGS, Wine Australia, and SA SARIG. Every boundary carries its source badge openly.",
-  "points": [
-    "Prebuilt 3D terrain for key wine regions across 5 countries and 79 English region guides.",
-    "Global atlas relief and satellite views, 3D sunlight and slope shading with a rotating sun compass, elevation profiles, and clickable classification legends.",
-    "One-click high-resolution PNG export with data attribution for tech sheets and trade decks."
-  ],
   "pricingHeading": "Simple subscription pricing with no setup fee",
-  "value": "Every plan includes a live 3D map you can update from a spreadsheet, no minimum contract, and two months free on annual billing.",
+  "value": "Pay annually for two months free on any plan.",
   "plans": [
     "Feature",
     "Winery Standard",
