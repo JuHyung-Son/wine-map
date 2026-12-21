@@ -1,0 +1,150 @@
+{
+  "eyebrow": "Every wine has a place.",
+  "headline": "Show buyers the land behind your wine in 3D",
+  "subhead": "Embed a 3D terrain map of your estate or importer portfolio on your website and tasting room iPad, paired with a Verified by winery listing on the open WineGIS map. Plans start at $39 a month with no setup fee.",
+  "primary": "Request a free preview",
+  "secondary": "Try the live map",
+  "proof": "Built on official geographic data across France, Italy, Spain, the US and Australia, with 79 region guides and no login wall.",
+  "mapLabel": "Live map preview",
+  "mapLead": "Drag, tilt, and zoom the terrain below. Switch between satellite and atlas relief views, toggle boundaries, and adjust the sunlight slider across the day and season.",
+  "placesHeading": "One 3D map for your website, tasting room, and trade team",
+  "places": [
+    [
+      "1. Your winery website",
+      "Add a domain-locked 3D map to Shopify, Commerce7, Squarespace, or WordPress with one embed snippet. Visitors inspect your vineyards, elevation, slope, and wines without leaving your page."
+    ],
+    [
+      "2. Your cellar door iPad",
+      "Open your dedicated /w/your-winery path in fullscreen mode at the tasting bar. Pour a single-vineyard bottling and tilt straight to the hillside where it grew."
+    ],
+    [
+      "3. Importer and distributor portfolios",
+      "Give every sales rep a private 3D portfolio map at /p/your-company for tablets and trade-tasting QR codes. Filter by region, grape, or style, and update producers and vintages from a Google Sheet or CSV."
+    ]
+  ],
+  "stepsHeading": "From your vineyard list to a live map in days",
+  "steps": [
+    [
+      "Step 1. Share your land and wines",
+      "Send your winery or importer name, your wine list, and any parcel map, KML file, or Google Maps pins you already have. We confirm elevation and boundary coverage before you pay."
+    ],
+    [
+      "Step 2. Review your private preview",
+      "We build your 3D map at a private link (/w/your-winery or /p/your-company) so your team can check every pin, parcel, and wine link before launch."
+    ],
+    [
+      "Step 3. Embed on your site and go live on WineGIS",
+      "Paste one embed snippet into your website and open fullscreen mode on your tasting room tablet. Your estate also appears on the open WineGIS map with a Verified by winery badge."
+    ]
+  ],
+  "whyHeading": "Geographic data your trade buyers can check",
+  "why": "WineGIS is a geographic information system for wine built on public geographic data from INAO, IGN, BRGM, TTB, USGS, Wine Australia, and SA SARIG. Every boundary carries its source badge openly.",
+  "points": [
+    "Prebuilt 3D terrain for key wine regions across 5 countries and 79 English region guides.",
+    "Global atlas relief and satellite views, 3D sunlight and slope shading with a rotating sun compass, elevation profiles, and clickable classification legends.",
+    "One-click high-resolution PNG export with data attribution for tech sheets and trade decks."
+  ],
+  "pricingHeading": "Simple subscription pricing with no setup fee",
+  "value": "Every plan includes a live 3D map you can update from a spreadsheet, no minimum contract, and two months free on annual billing.",
+  "plans": [
+    "Feature",
+    "Winery Standard",
+    "Winery Pro",
+    "Importer Portfolio"
+  ],
+  "rows": [
+    [
+      "Monthly (cancel anytime)",
+      "$39 / month",
+      "$79 / month",
+      "$99 / month"
+    ],
+    [
+      "Annual (2 months free)",
+      "$390 / year",
+      "$790 / year",
+      "$990 / year"
+    ],
+    [
+      "Setup fee",
+      "$0",
+      "$0",
+      "$0"
+    ],
+    [
+      "Best for",
+      "Single winery in a covered WineGIS region",
+      "Estate wanting custom site styling and detailed blocks",
+      "Importer or distributor with up to 50 producers"
+    ],
+    [
+      "Dedicated path",
+      "/w/your-winery",
+      "/w/your-winery",
+      "/p/your-portfolio (private to your book)"
+    ],
+    [
+      "Vineyards, wines, or producers",
+      "Up to 5 vineyards, up to 10 wines",
+      "Unlimited vineyards and wines",
+      "Up to 50 producers (+$49 / month per additional 50)"
+    ],
+    [
+      "Website iframe embed",
+      "1 domain-locked embed, default WineGIS theme (Powered by WineGIS)",
+      "Multiple embeds styled to match your website, option to remove watermark",
+      "Unlimited embeds for your site and trade portal"
+    ],
+    [
+      "Tasting room / tablet fullscreen",
+      "Included",
+      "Included",
+      "Included with region, grape, and style filters"
+    ],
+    [
+      "Public WineGIS map",
+      "Verified by winery badge and official links",
+      "Verified by winery badge, highlighted blocks and wines",
+      "Neutral public producer pages with regional importer partner links"
+    ],
+    [
+      "Wine & vintage updates",
+      "Google Sheet / CSV self-update",
+      "Google Sheet / CSV self-update",
+      "Google Sheet / CSV self-update"
+    ],
+    [
+      "Map extras",
+      "Prebuilt 3D region terrain, atlas & satellite views",
+      "Custom parcel boundaries, high-density 3D buildings and trees, high-res PNG export",
+      "Monthly view and click summary report, high-res PNG export"
+    ]
+  ],
+  "addons": "Need new terrain built for an uncovered region or a 3D flyover video? Ask in the preview form for a one-time add-on quote.",
+  "footnote": "WineGIS carries no display ads or paid rankings. Verified by winery marks producer-confirmed data alongside official geographic sources.",
+  "faqHeading": "Common Questions",
+  "faq": [
+    [
+      "Does Verified by winery mean paid advertising on WineGIS?",
+      "No. WineGIS does not sell display ads or sponsored rankings. Verified by winery tells visitors that the vineyard pins, parcel notes, and wine links were confirmed directly by the producer."
+    ],
+    [
+      "For Importer Portfolio, is our map private to our company?",
+      "Yes. Your /p/your-company portfolio map and website embeds show only your producers, wines, and links. On the public WineGIS map, producer pages stay neutral and can list regional importer partner links when multiple importers carry the same estate."
+    ],
+    [
+      "Which website platforms can embed the map?",
+      "Any site that accepts a standard iframe embed, including Shopify, Commerce7, Squarespace, WordPress, and custom sites. If you are moving from WineDirect to Commerce7 or Shopify, the same embed code transfers cleanly."
+    ],
+    [
+      "Is there a minimum contract or setup fee?",
+      "No. All three plans have $0 setup fee and month-to-month billing you can cancel anytime, or annual billing with two months free."
+    ],
+    [
+      "What if our wine region is not on WineGIS yet?",
+      "Send us your location in the preview form. We check public elevation data and official boundary availability for your region and let you know before you commit."
+    ]
+  ],
+  "formHeading": "Request a free preview of your land",
+  "formLead": "Tell us where your vineyards or portfolio sit. We will check data coverage and reply from support@winegis.com within two business days."
+}

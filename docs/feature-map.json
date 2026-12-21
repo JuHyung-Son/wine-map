@@ -314,7 +314,7 @@
   ],
   "covers": [
     { "id": "home", "paths": ["/"] },
-    { "id": "info-pages", "source": "INFO_PATHS" },
+    { "id": "info-pages", "source": "INFO_PATHS", "paths": ["/business"] },
     { "id": "guide-pages", "source": "SITEMAP_GUIDE_PATHS" },
     { "id": "api-version", "paths": ["/api/version"] },
     { "id": "share", "pattern": "/s/{id}" }

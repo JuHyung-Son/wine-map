@@ -88,6 +88,8 @@ export const BEAUJOLAIS_CRUS: FranceCruLayer = {
 export interface RegionConfig {
   classification?: "grade" | "category" | "district" | "cru" | "zone" | "do" | "village" | "gi";
   villageTree?: boolean;
+  /** Named camera extents for areas spanning multiple catalog entries. */
+  focusBoxes?: Record<string, BBox>;
   id: RegionId;
   france?: { color: string; detailColor?: string; crus?: FranceCruLayer };
   priorat?: PrioratIndex;
@@ -380,6 +382,8 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     terrain: { view3d: true, dem: true, analysis: false, profile: false },
   },
   burgundy: {
+    // Union of /api/climats entry bounds for region "cote-nuits".
+    focusBoxes: { "cote-de-nuits": [4.832517, 47.082208, 5.006969, 47.307854] },
     classification: "grade",
     villageTree: true,
     legendLayers: ["aoc-fill", "aoc-outline"],

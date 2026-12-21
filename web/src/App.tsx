@@ -186,8 +186,10 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [index, setIndex] = useState<Index | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [deepLink] = useState(() => readDeepLink(location.pathname, location.search));
   const [basemap, setBasemap] = useState<Basemap>(() => {
     if (initialScene) return initialScene.basemap;
+    if (deepLink.atlas) return "atlas";
     try { const saved = localStorage.getItem("winegis.basemap"); return saved === "plan" || saved === "atlas" ? saved : "satellite"; } catch { return "satellite"; }
   });
   const [analysis, setAnalysis] = useState<Analysis>(initialScene?.analysis ?? "none");
@@ -195,7 +197,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     const params = new URLSearchParams(location.search);
     return params.get("terrain") === "1" ? readSunlightParam(params.get("sun")) ?? initialScene?.sunlight : initialScene?.sunlight;
   });
-  const [terrainRequested, setTerrain] = useState(initialScene?.terrain ?? shared?.terrain ?? !!initialSun);
+  const [terrainRequested, setTerrain] = useState(initialScene?.terrain ?? shared?.terrain ?? !!deepLink.terrain);
   const [focus, setFocus] = useState<FocusRequest | null>(null);
   const [drawer, setDrawer] = useState<"menu" | "regions" | null>(null);
   const [stats, setStats] = useState(false);
@@ -207,7 +209,6 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [keptHighlights,setKeptHighlights]=useState<KeptHighlight[]>([]);
   const [layers, setLayers] = useState<LayerToggles>(initialScene?.layers ?? DEFAULT_LAYERS);
 
-  const [deepLink] = useState(() => readDeepLink(location.pathname, location.search));
   const [landingRegion] = useState<RegionId | undefined>(() => {
     return !initialScene && !shared ? deepLink.region : undefined;
   });
@@ -880,7 +881,8 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
 
   // Deep link ?focus=<slug>: select and frame the named unit once its catalog and the map are ready.
   // Unknown or ambiguous names fall back to the region (or the place of a village guide page).
-  const focusOpened = useRef(false);
+  // Named extents are already applied as initialBounds and need no detail panel.
+  const focusOpened = useRef(!!deepLink.focusBox);
   const deepLinkUnits = useMemo(() => [...BUNDLED_FOCUS_UNITS, ...loadedFocusUnits({
     climats: index?.entries, bordeaux: bx ?? undefined, rhone: rh?.entries, france: france?.regions, avas: avas?.entries,
   })], [index, bx, rh, france, avas]);
@@ -1298,7 +1300,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         onExport={() => setExportOpen(true)}
         onFilm={() => beginFilm()}
         onScene={openScene}
-        initialBounds={landingRegion ? REGIONS[landingRegion].box : undefined}
+        initialBounds={landingRegion ? deepLink.focusBox ?? REGIONS[landingRegion].box : undefined}
         initialCamera={initialScene?.camera ?? shared?.camera}
         initialTerrain={initialScene?.terrain ?? shared?.terrain}
         basemap={basemap}

@@ -1,0 +1,47 @@
+import { expect, it } from "vitest";
+import { pageHTML, SITEMAP_PATHS } from "../../seo";
+import { readDeepLink } from "../deeplink";
+import { businessInquiry } from "./businessInquiry";
+
+const html = pageHTML('<html><head></head><body><div id="root"></div></body></html>', "/business");
+
+it("publishes the English preview page and pricing without draft notes", () => {
+  expect(SITEMAP_PATHS).toContain("/business");
+  expect(html).toContain('<link rel="canonical" href="https://winegis.com/business"');
+  expect(html).toContain("<title>3D Vineyard Maps for Wineries and Importers · WineGIS</title>");
+  expect(html).toContain('name="description" content="Embed a 3D map of your vineyards or wine portfolio on your website and tasting room iPad, from $39 a month with no setup fee."');
+  expect(html).toContain("<h1>Show buyers the land behind your wine in 3D</h1>");
+  for (const price of [39, 79, 99]) {
+    expect(html).toContain(`$${price} / month`);
+    expect(html).toContain(`$${price}0 / year`);
+  }
+  expect(html).not.toContain("[need:");
+  expect(html.match(/<(input|select|textarea)\b/g)).toHaveLength(9);
+  expect(html.match(/ required=/g)).toHaveLength(4);
+});
+
+it("opens the Côte de Nuits extent in 3D atlas mode", () => {
+  const src = html.match(/<iframe[^>]*src="([^"]+)"/)![1].replaceAll("&amp;", "&");
+  expect(src.startsWith("/?")).toBe(true);
+  expect(readDeepLink("/", src.slice(1))).toMatchObject({
+    lang: "en", region: "burgundy", focus: "cote-de-nuits", terrain: true, atlas: true,
+    focusBox: [4.832517, 47.082208, 5.006969, 47.307854],
+  });
+});
+
+it("encodes the same subject and nine labeled lines for mail and clipboard", () => {
+  const data = new FormData();
+  data.set("company", "Château A & B + #1");
+  data.set("email", "trade+eu@example.org");
+  data.set("notes", "Pins?\nA & B");
+  const {href, text} = businessInquiry(data);
+  const url = new URL(href);
+  expect(url.protocol + url.pathname).toBe("mailto:support@winegis.com");
+  const subject = url.searchParams.get("subject");
+  expect(subject).toBe("[WineGIS Business Preview] Château A & B + #1");
+  const body = url.searchParams.get("body")!;
+  expect(body.split("\r\n")).toHaveLength(9);
+  expect(body).toContain("Work email: trade+eu@example.org");
+  expect(body).toContain("Anything specific you want to show?: Pins? A & B");
+  expect(text).toBe(subject + "\r\n\r\n" + body);
+});

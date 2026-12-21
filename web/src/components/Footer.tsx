@@ -43,6 +43,7 @@ export function Footer({ built, compact }: Props) {
             {text(label)}
           </a>
         )))}
+        <a href="/business" lang="en">For business</a>
         {compact ? (
           <details className="drawer-guides">
             <summary>{translate("산지 가이드")}</summary>

@@ -14,6 +14,9 @@ export interface DeepLink {
   region?: RegionId;
   /** Raw ?focus= value; undefined when the parameter is absent. */
   focus?: string;
+  focusBox?: BBox;
+  atlas?: boolean;
+  terrain?: boolean;
   /** The place a village/climat guide page is about (/en/regions/chablis); used when ?focus= is absent or unknown. */
   pageItem?: { kind: string; id: string };
 }
@@ -35,6 +38,10 @@ export function readDeepLink(pathname: string, search: string): DeepLink {
   const region = q.get("region");
   if (isRegion(region)) link.region = region;
   if (q.has("focus")) link.focus = (q.get("focus") ?? "").trim();
+  const boxes = link.region && REGIONS[link.region].focusBoxes;
+  if (boxes && link.focus && Object.hasOwn(boxes, link.focus)) link.focusBox = boxes[link.focus];
+  if (q.get("basemap") === "atlas") link.atlas = true;
+  if (q.get("terrain") === "1") link.terrain = true;
   return link;
 }
 

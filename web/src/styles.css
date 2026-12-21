@@ -3153,3 +3153,31 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 }
 .share-notice > button { float: right; margin-left: 12px; font-size: 18px; }
 .share-notice input { display: block; width: 100%; margin-top: 8px; }
+
+.business .page-body { max-width: 940px; font-size: 15px; }
+.business section { padding-block: 28px; }
+.business section + section, .business details { border-top: 1px solid var(--line); }
+.business h1 { margin-top: 12px; font-size: clamp(32px, 5vw, 48px); line-height: 1.12; text-wrap: balance; }
+.business h2 { margin-top: 0; font-size: 21px; line-height: 1.35; }
+.business h3 { margin-top: 20px; font-size: 16px; }
+.business h3 + p { margin-top: 0; }
+.business p { max-width: 76ch; }
+.business strong, .business summary { color: var(--wine); }
+.business-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
+.business .btn { padding: 12px 20px; border-radius: 24px; }
+.business figure { margin: 0; }
+.business iframe { display: block; width: 100%; height: clamp(380px, 60vh, 560px); border: 1px solid var(--line); border-radius: var(--radius); }
+.business small, .business figcaption { display: block; color: var(--ink-soft); font-size: 13px; margin-top: 10px; }
+.business-plans { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.business table { width: 100%; min-width: 740px; table-layout: fixed; border-collapse: collapse; text-align: left; font-size: 14px; line-height: 1.5; }
+.business :is(th, td) { padding: 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.business thead { background: var(--wine); color: white; }
+.business tbody th { position: sticky; left: 0; background: var(--paper-2); }
+.business tbody tr:first-child td { font-size: 18px; font-weight: 700; color: var(--wine); background: var(--wine-soft); }
+.business summary { padding-block: 14px; cursor: pointer; font-weight: 600; }
+.business form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.business label { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+.business label:last-of-type, .business form button { grid-column: 1 / -1; justify-self: start; }
+.business label:last-of-type { width: 100%; }
+.business :is(input, select, textarea) { width: 100%; padding: 10px; color: var(--ink); background: white; font: inherit; font-size: 16px; border: 1px solid var(--muted); border-radius: 6px; }
+.business pre { white-space: pre-wrap; overflow-wrap: anywhere; }
