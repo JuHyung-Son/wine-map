@@ -1,7 +1,5 @@
 import { useSyncExternalStore, type ReactNode } from "react";
 import en from "./locales/en.json";
-import ko from "./locales/ko.json";
-import ja from "./locales/ja.json";
 
 export const LANGUAGES = { ko: "한국어", en: "English", ja: "日本語" } as const;
 export type Locale = keyof typeof LANGUAGES;
@@ -13,18 +11,17 @@ export function preferredLocale(saved: string | null, country: string): Locale {
 function savedLocale(): string | null {
   try { return localStorage.getItem(KEY); } catch { return null; }
 }
-function initial(): Locale {
-  if (typeof window === "undefined") return "ko";
-  const explicit = new URLSearchParams(location.search).get("lang");
-  return valid(explicit) ? explicit : preferredLocale(savedLocale(), "");
-}
 // Resolve the first visit before rendering so the map does not flash another language.
 // URL/shared-map language is explicit; it must not be replaced by geolocation.
 export async function initializeLocale(): Promise<void> {
   const explicit = new URLSearchParams(location.search).get("lang");
   const saved = savedLocale();
-  if (valid(explicit)) { locale = explicit; return; }
-  if (valid(saved)) { locale = saved; return; }
+  const chosen = valid(explicit) ? explicit : saved;
+  if (valid(chosen)) {
+    await loadLocale(chosen);
+    locale = chosen;
+    return;
+  }
   let country = "";
   try {
     const response = await fetch("/api/locale", { cache: "no-store", signal: AbortSignal.timeout(2000) });
@@ -33,16 +30,28 @@ export async function initializeLocale(): Promise<void> {
       if (typeof data.country === "string") country = data.country;
     }
   } catch { /* Unknown country (including local/offline access) uses English. */ }
-  locale = preferredLocale(null, country);
+  const detected = preferredLocale(null, country);
+  await loadLocale(detected);
+  locale = detected;
   try { localStorage.setItem(KEY, locale); } catch { /* private browsing */ }
 }
-let locale = initial();
+let locale: Locale = typeof window === "undefined" ? "ko" : "en";
 const listeners = new Set<() => void>();
 const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
 export const getLocale = () => locale;
 // The server snapshot follows the module locale so static pages render in the language being built.
 export const useLocale = () => useSyncExternalStore(subscribe, getLocale, getLocale);
-export function setLocale(value: Locale, persist = true) {
+let requested: Locale = locale;
+export async function setLocale(value: Locale, persist = true): Promise<void> {
+  requested = value;
+  if (!catalogs[value]) {
+    try { await loadLocale(value); }
+    catch (error) {
+      console.error("Failed to load language", value, error);
+      return;
+    }
+    if (requested !== value) return;
+  }
   locale = value;
   try { if (persist) localStorage.setItem(KEY, value); } catch { /* selection still works without storage */ }
   if (typeof document !== "undefined") {
@@ -56,14 +65,25 @@ export function setLocale(value: Locale, persist = true) {
 
 // Korean source messages are stable catalog keys. Place names and source URLs
 // remain unchanged; translations never mutate API data or map feature IDs.
-const catalogs: Record<Locale, Record<string, string>> = { ko, en, ja };
+type Catalog = Record<string, string>;
+const catalogs: Partial<Record<Locale, Catalog>> = { en };
 const normalize = (s: string) => s.replace(/\s+/g, " ").trim();
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const patterns = Object.fromEntries(Object.entries(catalogs).map(([language, catalog]) => [language,
-  Object.entries(catalog).filter(([key]) => /\{\d+\}/.test(key)).map(([key, value]) => ({
+function compilePatterns(catalog: Catalog) {
+  return Object.entries(catalog).filter(([key]) => /\{\d+\}/.test(key)).map(([key, value]) => ({
     expression: new RegExp("^" + key.split(/\{\d+\}/).map(escape).join("(.*?)") + "$"), value,
-  })).sort((a, b) => b.expression.source.length - a.expression.source.length),
-]));
+  })).sort((a, b) => b.expression.source.length - a.expression.source.length);
+}
+const patterns: Partial<Record<Locale, ReturnType<typeof compilePatterns>>> = { en: compilePatterns(en) };
+const pending: Partial<Record<Locale, Promise<void>>> = {};
+export async function loadLocale(lang: Locale): Promise<void> {
+  if (catalogs[lang]) return;
+  return pending[lang] ??= (lang === "ko" ? import("./locales/ko.json") : import("./locales/ja.json"))
+    .then(({default: catalog}) => {
+      patterns[lang] = compilePatterns(catalog);
+      catalogs[lang] = catalog;
+    }).finally(() => { delete pending[lang]; });
+}
 
 export function translate(value: string): string;
 export function translate(value: string | undefined): string | undefined;
@@ -76,7 +96,7 @@ export function translate(value: string | undefined, depth = 0): string | undefi
   if (exact !== undefined) return surround(exact);
   if (locale === "ko" || !/[가-힣]/.test(value)) return value;
   if (depth < 5) {
-    for (const p of patterns[locale]) {
+    for (const p of patterns[locale] ?? []) {
       const match = key.match(p.expression);
       if (match) return surround(p.value.replace(/\{(\d+)\}/g, (_, i) => translate(match[Number(i) + 1], depth + 1) ?? ""));
     }

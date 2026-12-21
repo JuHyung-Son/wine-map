@@ -23,7 +23,7 @@ export function HomeOverlay({ onDismiss, onSearch }: { onDismiss: () => void; on
     <aside className="home-overlay" aria-labelledby="home-title">
       <button className="home-close" type="button" aria-label={translate("닫기")} onClick={onDismiss}>×</button>
       <strong>{copy.eyebrow}</strong>
-      <h2 id="home-title">{translate("땅을 보면 와인이 보입니다")}</h2>
+      <h2 id="home-title">{copy.headline}</h2>
       <p>{copy.subhead}</p>
       <button className="home-search" type="button" onClick={onSearch}>{copy.search}</button>
       <small>{copy.proof}</small>

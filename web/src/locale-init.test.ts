@@ -32,3 +32,16 @@ it('uses English when the country lookup fails, is unknown, or returns malformed
   await initializeLocale();expect(getLocale()).toBe('en');expect(storage.get('winegis.language')).toBe('en');
  }
 });
+
+it("ignores a late catalog after a newer language selection", async () => {
+  vi.resetModules();
+  const cold = await import("./locale");
+  await cold.setLocale("en");
+  const loading = cold.setLocale("ja");
+  expect(cold.getLocale()).toBe("en");
+  await cold.setLocale("en");
+  await loading;
+  expect(cold.translate("지도")).toBe("Map");
+  await cold.setLocale("ja");
+  expect(cold.translate("지도")).toBe("地図");
+});

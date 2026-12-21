@@ -1,10 +1,11 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { seoPages } from "./seo";
 
 const api = "http://127.0.0.1:8090";
 
 export default defineConfig({
+  test: { setupFiles: ["./testSetup.ts"] },
   plugins: [react(), seoPages(), {
     name: "singlefile-preview",
     configureServer(server) {

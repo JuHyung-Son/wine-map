@@ -11,7 +11,7 @@ import {ORIGIN_CATALOG,ORIGINS} from "./origins";
 import {TerroirPanel} from "./components/TerroirPanel";
 import {RegionInfoPanel} from "./components/RegionInfoPanel";
 import {PrioratPanel} from "./components/PrioratPanel";
-import {PRIORAT_LEVELS,type PrioratIndex} from "./priorat";
+import {PRIORAT_LEVELS} from "./priorat";
 import {EMPTY_LEGEND, visibleLegendRows, type VisibleLegend} from "./map/legend";
 import { Filming, waitForFilmMap } from "./components/Filming";
 import { setLocale } from "./locale";
@@ -44,7 +44,7 @@ import { RHONE_CATEGORIES } from "./rhone";
 import type { Feature, FeatureCollection } from "geojson";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { setAnalyticsRegion, track } from "./analytics";
-import { api, type Bordeaux, type FranceEntry, type FranceIndex, type RhoneIndex, type Entry, type Geology, type HistoryEvent, type Index, type LieuDitDetail, type Place, type ProducerBrief, type WineDetail, type Profile, type TourStop } from "./api";
+import { api, type Bordeaux, type FranceEntry, type FranceIndex, type Entry, type Geology, type HistoryEvent, type Index, type LieuDitDetail, type Place, type ProducerBrief, type WineDetail, type Profile, type TourStop } from "./api";
 import { BxPanel, ChateauPanel, LieuDitPanel } from "./components/ExtraPanel";
 import { HistoryBar, PlaceWinesSection, ProducerPanel, TourCard, VillagePanel, WinePanel } from "./components/ContentPanel";
 import { fieldPlaces, winePlaces } from "./wines";
@@ -120,6 +120,25 @@ const loadCoach = () => import('./components/Coach').then(m=>({default:m.Coach})
 const Coach = lazy(loadCoach);
 const Annotations = lazy(() => import('./components/Annotations').then(m=>({default:m.Annotations})));
 
+// Keep successful indexes for this map, share concurrent requests and allow retries.
+function useLazyIndex<T>(fetchIndex: () => Promise<T>) {
+  const [data, setData] = useState<T | null>(null);
+  const request = useRef<Promise<T | null> | null>(null);
+  const load = useCallback(() => {
+    return request.current ??= fetchIndex().then(value => {
+      setData(value);
+      return value;
+    }).catch(() => {
+      request.current = null;
+      return null;
+    });
+  }, [fetchIndex]);
+  return [data, load] as const;
+}
+
+const emptyProducers: ProducerBrief[] = [];
+const itemError = "항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.";
+
 export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const locale = useLocale();
   const library = useLibrary();
@@ -193,11 +212,16 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   });
   const [region, setActiveRegion] = useState<RegionId>(initialScene?.region ?? landingRegion ?? CLIMAT_REGION);
   const [overview, setOverview] = useState<Country | null>(null);
+  const [priorat, loadPriorat] = useLazyIndex(api.priorat);
+  const [rh, loadRhone] = useLazyIndex(api.rhone);
+  const [producerIndex, loadProducers] = useLazyIndex(api.producers);
+  const producers = producerIndex ?? emptyProducers;
   const setRegion = useCallback((id: RegionId) => {
+    void loadProducers();
     setOverview(null);
     setActiveRegion(id);
-  }, []);
-  const [priorat,setPriorat] = useState<PrioratIndex | null>(null);
+  }, [loadProducers]);
+
   const [avas, setAVAs] = useState<AVAIndex | null>();
   const cfg = useMemo(() => {
     const c = {...REGIONS[region], priorat:priorat ?? undefined,
@@ -267,7 +291,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     lieuAreas: cp.data?.lieu_areas ?? EMPTY_FC,
     districts: districtFeatures(locale),
   }), [cp.data, cp.index, locale]);
-  const [rh, setRh] = useState<RhoneIndex | null>(null);
+
   const rhPlaces = useMemo(() => [...(rh?.entries ?? []), ...(rh?.lieuxdits ?? [])], [rh]);
   const [france, setFrance] = useState<FranceIndex | null>(null);
   const franceByRegion = useMemo(() => new Map<RegionId, FranceEntry[]>(france?.regions.map(r => [r.id, r.entries])), [france]);
@@ -277,7 +301,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [geology, setGeology] = useState<Geology | null>(null);
   const [chClasses, setChClasses] = useState<string[]>([]);
   const [extraName, setExtraName] = useState<string | null>(null);
-  const [producers, setProducers] = useState<ProducerBrief[]>([]);
+
   // Bottom cards share navigation, but a regional tour has its own stops.
   const [story, setStory] = useState<"tour" | "history" | null>(null);
   const tourRegion = cfg.chips.includes("expertTour") ? region : undefined;
@@ -351,15 +375,28 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   }, [region, hint, closeHint]);
   useEffect(() => {
     const map = annotationMap;
-    if (!map || !hint) return;
-    const hide = (event: { originalEvent?: Event }) => {
+    if (!map) return;
+    const interact = (event: { originalEvent?: Event }) => {
       if (!isUserMapGesture(event)) return;
-      closeHint("hide");
+      void loadProducers();
+      if (hint) closeHint("hide");
     };
     const names = ["dragstart", "zoomstart", "rotatestart", "pitchstart", "click"] as const;
-    for (const name of names) map.on(name, hide);
-    return () => { for (const name of names) map.off(name, hide); };
-  }, [annotationMap, hint, closeHint]);
+    for (const name of names) map.on(name, interact);
+    return () => { for (const name of names) map.off(name, interact); };
+  }, [annotationMap, hint, closeHint, loadProducers]);
+
+  useEffect(() => {
+    if (initialScene || shared || deepLink.region || deepLink.focus !== undefined || initialSun) void loadProducers();
+    if (!deepLink.region && deepLink.focus !== undefined) void loadRhone();
+  }, [initialScene, shared, deepLink, initialSun, loadProducers, loadRhone]);
+  useEffect(() => {
+    if (cfg.appellationKind === "rh" || pickHL.rhone.length) void loadRhone();
+    if (cfg.appellationKind === "priorat" || pickHL.priorat?.length) void loadPriorat();
+  }, [cfg.appellationKind, pickHL, loadRhone, loadPriorat]);
+  useEffect(() => {
+    if (feat || selectedId || overview || layers.domaines !== DEFAULT_LAYERS.domaines) void loadProducers();
+  }, [feat, selectedId, overview, layers.domaines, loadProducers]);
 
   // Fetch the small tour chunk while the map is still loading, so the welcome card is not delayed by it.
   useEffect(() => { if (coach && index) void loadCoach(); }, [coach, index]);
@@ -367,16 +404,11 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     api.index().then(setIndex).catch((e: Error) => setError(e.message));
     // optional layers: the app works without them
     api.bordeaux().then(setBx).catch(() => {
-      if (shared && ["bx", "chateau"].includes(shared.item.kind)) setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.");
+      if (shared && ["bx", "chateau"].includes(shared.item.kind)) setOpenError(itemError);
     });
-    api.producers().then(setProducers).catch(() => {
-      if (shared?.item.kind === "producer") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.");
-    });
-    api.priorat().then(setPriorat).catch(() => {if(shared?.item.kind === "priorat") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.");});
-    api.avas().then(setAVAs).catch(() => { setAVAs(null); if(shared?.item.kind === "ava") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요."); });
-    api.rhone().then(setRh).catch(() => {});
+    api.avas().then(setAVAs).catch(() => { setAVAs(null); if(shared?.item.kind === "ava") setOpenError(itemError); });
     api.france().then(setFrance).catch(() => {
-      if (shared?.item.kind === "fr") setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.");
+      if (shared?.item.kind === "fr") setOpenError(itemError);
     });
     api.history().then(setHistory).catch(() => {});
   }, []);
@@ -630,7 +662,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
 
   // a click on the map, or a link in a panel, to a non-climat feature
   const openFeature = useCallback(
-    (kind: FeatureKind, id: string, flyTo = false, exact = false, stack?: string[]) => {
+    async (kind: FeatureKind, id: string, flyTo = false, exact = false, stack?: string[]): Promise<void> => {
       const point: LngLat[] = [];
       let name = kind === "vineyard" ? translate("포도밭 구역") : id;
       let bbox: BBox | null = null;
@@ -679,29 +711,35 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         const p = cp.data?.lieu_areas?.features.find(f=>f.properties.id===id)?.properties;
         if (p) { name=placeName(p.name); bbox=p.bbox; }
       } else if (kind === "priorat") {
-        const e=priorat?.entries.find(x=>x.id===id); name=e?.name ?? id; bbox=e?.bbox ?? null;
+        const e = (priorat ?? await loadPriorat())?.entries.find(x => x.id === id);
+        if (!e) { setOpenError(itemError); return; }
+        name = e.name;
+        bbox = e.bbox ?? null;
       } else if (kind === "ava") {
         const e = avas?.entries.find(x => x.id === id);
         name = e?.name ?? id; bbox = e?.bbox ?? null;
         if (e && e.region !== region && !e.regions?.includes(region)) setRegion(e.region);
       } else if (kind === "rh") {
-        const e = rhPlaces.find((x) => x.id === id);
-        name = e?.name ?? id;
+        const data = rh ?? await loadRhone();
+        const e = data?.entries.find(x => x.id === id) ?? data?.lieuxdits?.find(x => x.id === id);
+        if (!e) { setOpenError(itemError); return; }
+        name = e.name;
         bbox = e?.bbox ?? null;
       } else if (kind === "fr") {
         const e = franceById.get(id);
-        if (!e) { setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요."); return; }
+        if (!e) { setOpenError(itemError); return; }
         name = e.name;
         bbox = e.bbox ?? null;
         if (bbox) setRegion(e.region);
       } else if (kind === "producer") {
-        const d = producers.find((x) => x.id === id);
+        const d = (producerIndex ?? await loadProducers())?.find(x => x.id === id);
+        if (!d) { setOpenError(itemError); return; }
         // a producer that is a place (a classified château) opens as that place
-        if (!exact && d?.estate && d.estate.kind !== "climat" && d.estate.kind !== "origin") return openFeature(d.estate.kind, d.estate.id, flyTo);
-        if (d?.lonlat) point.push(d.lonlat);
-        name = d?.name ?? id;
-        bbox = d?.lonlat ? ptBox(d.lonlat) : null;
-        if (d?.lonlat && d.region in REGIONS) setRegion(d.region as RegionId);
+        if (!exact && d.estate && d.estate.kind !== "climat" && d.estate.kind !== "origin") return openFeature(d.estate.kind, d.estate.id, flyTo);
+        if (d.lonlat) point.push(d.lonlat);
+        name = d.name;
+        bbox = d.lonlat ? ptBox(d.lonlat) : null;
+        if (d.lonlat && d.region in REGIONS) setRegion(d.region as RegionId);
       }
       setSelectedId(null);
       setStats(false);
@@ -731,7 +769,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       if (r) setRegion(r);
       if (flyTo && bbox) fly(bbox);
     },
-    [bx, rhPlaces, franceById, avas, priorat, producers, fly, cp.data, cp.index, locale, region],
+    [bx, rh, franceById, avas, priorat, producerIndex, loadRhone, loadPriorat, loadProducers, fly, cp.data, cp.index, locale, region],
   );
   const pickProducer = useCallback((id: string) => openFeature("producer", id, true), [openFeature]);
   const pickWine = useCallback((id: string) => openFeature("wine", id), [openFeature]);
@@ -802,34 +840,40 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
           return true;
         }
         if (item.kind === "wine") await api.wine(item.id);
-        else if (item.kind === "producer") await api.producer(item.id);
+        else if (item.kind === "producer") {
+          const [list] = await Promise.all([loadProducers(), api.producer(item.id)]);
+          if (!list?.some(p => p.id === item.id)) throw new Error("missing");
+        }
         else if (item.kind === "lieudit") {
           const detail = await api.lieudit(item.id);
           if (move) fly(detail.bbox);
         }
-        else if (item.kind === "priorat") {if(!priorat?.entries.some(x=>x.id===item.id)) throw new Error("missing");}
+        else if (item.kind === "priorat") {
+          if (!(await loadPriorat())?.entries.some(x => x.id === item.id)) throw new Error("missing");
+        } else if (item.kind === "rh") {
+          const data = await loadRhone();
+          if (!data?.entries.some(x => x.id === item.id) && !data?.lieuxdits?.some(x => x.id === item.id)) throw new Error("missing");
+        }
         else if (item.kind === "ava") { if (!avas?.entries.some(x => x.id === item.id)) throw new Error("missing"); }
         else if (item.kind === "fr") { if (!franceById.has(item.id)) throw new Error("missing"); }
         else if (item.kind === "chateau" ? !bx?.chateaux.some(x => x.id === item.id) : !bx?.entries.some(x => x.id === item.id)) throw new Error("missing");
         if(signal?.aborted)return false;
-        openFeature(item.kind, item.id, move, true);
+        await openFeature(item.kind, item.id, move, true);
       }
       setStory(null); setDrawer(null);
       return true;
-    } catch { setOpenError("항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요."); return false; }
-  }, [byId, bx, avas, priorat, franceById, clearExtra, pick, openFeature, fly]);
+    } catch { setOpenError(itemError); return false; }
+  }, [byId, bx, avas, loadPriorat, loadRhone, loadProducers, franceById, clearExtra, pick, openFeature, fly]);
   useEffect(() => {
     if (!shared || sharedOpened.current) return;
     if (shared.item.kind === "climat" && !index) return;
     if (["bx", "chateau"].includes(shared.item.kind) && !bx) return;
-    if (shared.item.kind === "priorat" && !priorat) return;
     if (shared.item.kind === "ava" && !avas) return;
     if (shared.item.kind === "fr" && !france) return;
-    if (shared.item.kind === "producer" && !producers.length) return;
     sharedOpened.current = true;
     entryPoint.current = "shared_link";
     void openItem(shared.item, !shared.camera).then(() => { if (initialScene) setRegion(initialScene.region); });
-  }, [shared, initialScene, index, bx, avas, priorat, france, producers, openItem]);
+  }, [shared, initialScene, index, bx, avas, france, openItem]);
 
   useEffect(() => setVillageDetail(false), [selectedId]);
 
@@ -1123,7 +1167,9 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
     setSceneVersion(v=>v+1);
     setPins(scene.annotations ?? []);setViewingSnapshot(true);
     setBasemap(scene.basemap);setAnalysis(scene.analysis);setLayers({...scene.layers});setTerrain(scene.terrain);
-    setLocale(scene.lang,false);setSelectedId(null);clearExtra();
+    await setLocale(scene.lang, false);
+    if (signal.aborted) return;
+    setSelectedId(null);clearExtra();
     if(scene.item) {
       if(scene.item.kind==='wine')sharedWine.current=scene.item.id;
       if(!await openItem(scene.item,false,signal))throw new Error("selection");
@@ -1159,7 +1205,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       setSceneVersion(v=>v+1);
       setViewOptions(viewOptions);
       setSunChoice(sunChoice);
-      setRegion(region);setBasemap(basemap);setAnalysis(analysis);setLayers(layers);setTerrain(terrain);setLocale(locale,false);
+      setRegion(region);setBasemap(basemap);setAnalysis(analysis);setLayers(layers);setTerrain(terrain);await setLocale(locale,false);
       setSelectedId(selectedId);setFeat(feat);setExtraName(extraName);setPickHL(pickHL);setCollapsed(collapsed);setStory(story);
       setFocus(null);setDrawing(drawing);setPins(pins);setViewingSnapshot(viewingSnapshot);
       const signal=new AbortController().signal;
@@ -1299,7 +1345,12 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       <div className="top-left">
         <SearchBox
           inputRef={searchInput}
-          onSearchStart={hint === "label" ? () => closeHint("hide") : undefined}
+          onSearchStart={() => {
+            if (hint === "label") closeHint("hide");
+            void loadProducers();
+            void loadRhone();
+            void loadPriorat();
+          }}
           narrow={narrow}
           current={feat?.kind === "region" ? translate(cfg.name) : selected?.name ?? extraName}
           onPickId={(id) => { entryPoint.current = "search"; pickId(id); }}
