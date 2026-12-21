@@ -227,11 +227,10 @@ export const EMPTY_PICK: Pick = { lieuxdits: [], bordeaux: [], rhone: [], ava: [
 /** Filter matching any of the given climat ids. */
 export const idsFilter = (ids: string[]): ExpressionSpecification => ["in", ["get", "id"], ["literal", ids.length ? ids : [NO_SELECTION]]];
 
-export function overlaySources(o: Overlays): Record<string, SourceSpecification> {
-  const elevation = o.config?.elevation ?? FRANCE_ELEVATION;
+export function climatSources(origin: string, elevation = FRANCE_ELEVATION) {
   const dem = (): SourceSpecification => ({
     type: "raster-dem",
-    tiles: [elevation.tiles.startsWith("/") ? o.origin + elevation.tiles : elevation.tiles],
+    tiles: [elevation.tiles.startsWith("/") ? origin + elevation.tiles : elevation.tiles],
     tileSize: elevation.tileSize ?? 512,
     minzoom: 5,
     maxzoom: elevation.maxzoom ?? 13,
@@ -239,6 +238,25 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
     bounds: elevation.bounds,
     attribution: elevation.attribution,
   });
+  return {
+    climats: {
+      type: "vector",
+      tiles: [`${origin}/tiles/climats/{z}/{x}/{y}.mvt`],
+      // feature-state key for hover fills (see MapView setFillState)
+      promoteId: "id",
+      minzoom: 5,
+      maxzoom: 14,
+      bounds: DATA_BOUNDS,
+      attribution:
+        '<a href="https://www.inao.gouv.fr/" target="_blank" rel="noopener noreferrer">INAO</a> délimitation parcellaire (reference only)',
+    },
+    // separate DEM sources for terrain and hillshade, as MapLibre recommends
+    terrain: dem(),
+    hillshade: dem(),
+  } satisfies Record<string, SourceSpecification>;
+}
+
+export function overlaySources(o: Overlays): Record<string, SourceSpecification> {
   return {
     ...prioratSources(o.config?.priorat),
     // One anchor per AVA: polygon symbols repeat across clipped tiles in 2D and 3D.
@@ -252,20 +270,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
       attribution:'<a href="https://www.agenziaentrate.gov.it/portale/download-massivo-cartografia-catastale">© Agenzia delle Entrate</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://ftp.itacyl.es/cartografia/05_SIGPAC/">ITACyL · SIGPAC 2025</a> · <a href="https://gis2.moval.es/doqpriorat/visor/">DOQ Priorat GIS · Moval</a> · <a href="https://gis.napacounty.gov/">Napa County · registered agricultural fields</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a> · <a href="https://maps.bcellars.com/">B Cellars vineyard map</a> · <a href="https://twomey.com/vineyards/">Twomey vineyard locations</a> · <a href="https://cristomvineyards.com/vineyards/">Cristom</a> · <a href="https://eolaamityhills.com/">Eola-Amity Hills</a> · <a href="https://ribbonridgeava.org/">Ribbon Ridge</a> · <a href="https://imagery.oregonexplorer.info/">Oregon OSIP</a> · <a href="https://www.istine.it/">Istine vineyard map</a> · <a href="https://castellodiama.com/en/our-vineyards">Castello di Ama vineyard map</a> · <a href="https://felsinawines.com/materia-prima/">Fèlsina vineyard map</a> · <a href="https://www.ricasoli.com/">Ricasoli vineyard markers</a> · <a href="https://www.regione.toscana.it/">Regione Toscana geographic references</a>'},
     "ava-region-fills": {type:"geojson",data:EMPTY_FC},
     ava: { type:"geojson", data: `${o.origin}/api/avas/geojson`, attribution: '<a href="https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer">TTB AVA Map Explorer</a> · CC0 · reference boundaries' },
-    climats: {
-      type: "vector",
-      tiles: [`${o.origin}/tiles/climats/{z}/{x}/{y}.mvt`],
-      // feature-state key for hover fills (see MapView setFillState)
-      promoteId: "id",
-      minzoom: 5,
-      maxzoom: 14,
-      bounds: DATA_BOUNDS,
-      attribution:
-        '<a href="https://www.inao.gouv.fr/" target="_blank" rel="noopener noreferrer">INAO</a> délimitation parcellaire (reference only)',
-    },
-    // separate DEM sources for terrain and hillshade, as MapLibre recommends
-    terrain: dem(),
-    hillshade: dem(),
+    ...climatSources(o.origin, o.config?.elevation),
     regions: { type: "geojson", data: o.regions },
     profile: { type: "geojson", data: o.profile },
     lieuxdits: {
@@ -513,7 +518,12 @@ function pickLayers(sat: boolean, p: Pick): LayerSpecification[] {
       id: "pick-point",
       type: "circle",
       source: "pick",
-      paint: { "circle-radius": 9, "circle-color": P.shale, "circle-stroke-color": C.selected, "circle-stroke-width": 3 },
+      paint: {
+        "circle-radius": ["case", ["==", ["get", "highlighted"], false], 6, 9],
+        "circle-color": P.shale,
+        "circle-stroke-color": ["case", ["==", ["get", "highlighted"], false], "#fff", C.selected],
+        "circle-stroke-width": 3,
+      },
     },
   ];
 }

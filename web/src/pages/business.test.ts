@@ -1,5 +1,8 @@
 import { expect, it } from "vitest";
 import { pageHTML, SITEMAP_PATHS } from "../../seo";
+import winery from "../../w/demo.html?raw";
+import portfolio from "../../p/demo.html?raw";
+import { previews } from "./Business";
 import { businessInquiry } from "./businessInquiry";
 
 const html = pageHTML('<html><head></head><body><div id="root"></div></body></html>', "/business");
@@ -23,12 +26,22 @@ it("publishes the English preview page and pricing without draft notes", () => {
 
 it("mounts only the winery demo until the importer tab is chosen", () => {
   expect(html.match(/<iframe /g)).toHaveLength(1);
-  expect(html).toContain('src="/demo/singlefile?embed=1"');
-  expect(html).toContain('href="/demo/singlefile"');
+  expect(html).toContain('src="/w/demo?embed=1"');
+  expect(html).toContain('href="/w/demo"');
+  expect(html).toContain('Domaine Valclair · Sample Winery');
+  expect(html).not.toMatch(/singlefile/i);
   expect(html).toContain('Winery Plan</button>');
   expect(html).toContain('Importer Portfolio</button>');
   expect(html).not.toContain('/p/demo?embed=1');
-  expect(SITEMAP_PATHS).not.toContain("/p/demo");
+});
+
+it("links both tabs to their own unindexed preview pages", () => {
+  expect(previews.map(tab => tab.path)).toEqual(["/w/demo", "/p/demo"]);
+  for (const [index, page] of [winery, portfolio].entries()) {
+    expect(page).toContain(previews[index].title);
+    expect(page).toContain('name="robots" content="noindex, nofollow"');
+    expect(SITEMAP_PATHS).not.toContain(previews[index].path);
+  }
 });
 
 it("encodes the same subject and nine labeled lines for mail and clipboard", () => {

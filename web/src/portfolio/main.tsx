@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "../App";
 import { setLocale } from "../locale";
 import { REGION_GUIDES, guidePath } from "../pages/regionGuides";
-import { book, filters, matches, type Filters, type Listing } from "./book";
+import { book, filters, portfolioView, type Filters, type Listing } from "./book";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "../styles.css";
 import "../map-design.css";
@@ -33,20 +33,20 @@ function Producer({item, back}: {item: Listing; back: () => void}) {
 
 function Portfolio() {
   const [filter, setFilter] = useState<Filters>({});
-  const [destination, setDestination] = useState(book[0]);
-  const [details, setDetails] = useState(false);
+  const [selected, setSelected] = useState<Listing>();
   const [collapsed, setCollapsed] = useState(false);
-  const results = book.filter(item => matches(item, filter));
+  const view = useMemo(() => portfolioView(filter, selected), [filter, selected]);
+  const {results} = view;
 
   return <main className="portfolio">
     <header><h1>Meridian Wine Imports</h1><span>Sample Portfolio</span></header>
-    <App destination={destination} />
+    <App portfolio={view} />
     <aside>
       <button className="book-handle" aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>
-        {collapsed ? "Show" : "Hide"} {details ? "producer details" : "producers"}
+        {collapsed ? "Show" : "Hide"} {selected ? "producer details" : "producers"}
       </button>
       <div className="book-body">
-        {details ? <Producer item={destination} back={() => setDetails(false)} /> : <>
+        {selected ? <Producer item={selected} back={() => setSelected(undefined)} /> : <>
           <div className="book-filters">
             {filters.map(key => <select key={key} aria-label={key} value={filter[key] ?? ""}
               onChange={e => setFilter({...filter, [key]: e.target.value})}>
@@ -59,10 +59,7 @@ function Portfolio() {
             <button onClick={() => setFilter({})}>Clear filters</button>
           </div>
           {!results.length && <p>No matches. Try a different grape or region.</p>}
-          {results.map(item => <button className="book-entry" key={item.name} onClick={() => {
-            setDestination({...item});
-            setDetails(true);
-          }}>
+          {results.map(item => <button className="book-entry" key={item.name} onClick={() => setSelected({...item})}>
             <small>{item.area} · {item.country}</small>
             <strong>{item.name}</strong>
             {item.wine}
