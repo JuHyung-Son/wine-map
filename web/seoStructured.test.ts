@@ -29,10 +29,10 @@ const SNIPPETS = [
   },
   {
     path: "/en/regions/burgundy",
-    title: "Burgundy Wine Map: 3D Grand Crus & Villages · WineGIS",
-    description: "3D Burgundy wine map of villages and 33 Grand Cru appellations, each with a page and the wines linked to it.",
+    title: "Burgundy Wine Map: 3D Climats & Grand Crus · WineGIS",
+    description: "Explore 870 Burgundy climats, villages and Grand Crus on a 3D map with slope, aspect, soils and INAO boundaries. Search any label with no login.",
     h1: "Burgundy Wine Map: Regions, Villages & Climats",
-    mentions: ["3D", "villages", "33 Grand Cru", "page", "wines linked"],
+    mentions: ["870 Burgundy climats", "villages", "Grand Crus", "3D", "soils", "INAO boundaries", "no login"],
   },
   {
     path: "/en/regions/chablis",
@@ -50,10 +50,10 @@ const SNIPPETS = [
   },
   {
     path: "/en/regions/barolo",
-    title: "Barolo Wine Map: 3D Villages, MGAs & Producers · WineGIS",
-    description: "3D Barolo wine map of the DOCG zone, 170 vineyard MGAs, villages from La Morra to Serralunga d'Alba, and 28 producers.",
+    title: "Barolo Wine Map: 3D Villages, 170 MGAs & Soils · WineGIS",
+    description: "Explore Barolo in 3D across 11 communes and 170 vineyard MGAs, from La Morra to Serralunga d'Alba. Compare hillside elevation, marl soils and producers.",
     h1: "Barolo wine map: DOCG Zone, Villages & MGA Areas",
-    mentions: ["3D", "DOCG", "170 vineyard MGAs", "La Morra", "Serralunga d'Alba", "28 producers"],
+    mentions: ["3D", "11 communes", "170 vineyard MGAs", "La Morra", "Serralunga d'Alba", "marl soils", "producers"],
   },
   {
     path: "/en/regions/alsace",
