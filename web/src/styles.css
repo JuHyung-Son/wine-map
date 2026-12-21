@@ -3218,19 +3218,124 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 .business-frame a { margin-left: auto; }
 .business iframe { display: block; width: 100%; height: clamp(620px, 75vh, 760px); border: 0; border-top: var(--rule); background: var(--paper-2); }
 .business figcaption { border-top: var(--rule); padding: 14px 22px; font-size: 13px; }
-.business #live-map p { margin: 32px auto 0; text-align: center; font: italic 21px/1.5 var(--display); }
 .business-columns, .business-plans {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 36px 4%;
   margin-top: 44px;
 }
-.business-columns > div { border-top: 1px solid var(--wine); padding-top: 24px; }
+.business .business-proof {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr .88fr 1.08fr;
+  margin: 0 0 40px;
+  padding: 28px 0;
+  border-block: var(--rule);
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.business-proof li { padding-inline: min(1.8vw, 24px); }
+.business-proof li + li { border-left: var(--rule); }
+.business-proof li:first-child { padding-left: 0; }
+.business-proof li:last-child { padding-right: 0; }
+.business-proof strong {
+  display: block;
+  margin-bottom: 8px;
+  font: 400 clamp(18px, 1.7vw, 22px)/1.2 var(--display);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.business-proof strong span { font-size: 1.52em; line-height: 1; }
+.business-columns p { margin-top: 10px; text-wrap: pretty; }
+.business-device, .business-landscape, .business-flow li > div {
+  position: relative;
+  margin-bottom: 24px;
+  background: var(--paper-2);
+}
+.business-device {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  aspect-ratio: 3 / 2;
+}
+.business-device > div {
+  overflow: hidden;
+  box-shadow: 0 9px 16px -7px #3c241759;
+  background: var(--paper);
+}
+.business-device img { display: block; width: 100%; height: auto; }
+.business-device .website { width: 88%; border: var(--rule); border-radius: 6px; }
+.business-device .website::before {
+  content: "";
+  display: block;
+  margin: 7px 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #bea990;
+  box-shadow: 9px 0 #bea990, 18px 0 #bea990;
+}
+.business-device .tablet, .business-device .phone {
+  width: 70%;
+  border: 7px solid var(--ink);
+  border-radius: 14px;
+}
+.business-device .phone { width: 29%; border-width: 5px; border-radius: 17px; }
+.business-device a { width: min(27%, 99px); }
+.business-landscape { aspect-ratio: 8 / 5; overflow: hidden; }
+.business-landscape img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.business-landscape svg {
+  position: absolute;
+  bottom: 7%;
+  left: 5%;
+  width: 58%;
+  background: var(--paper);
+  color: var(--wine);
+  border-radius: 3px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .business-landscape img { transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+  .business-landscape:hover img { transform: scale(1.045); }
+}
+.business-flow { padding: 0; margin-bottom: 0; list-style: none; }
+.business-flow li > div {
+  height: 140px;
+  display: grid;
+  place-items: center;
+  color: var(--wine);
+  background: none;
+  border-block: var(--rule);
+}
+.business-flow li:not(:last-child) > div::after {
+  content: "";
+  position: absolute;
+  left: 103%;
+  width: 7%;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 45%, 88% 45%, 70% 5%, 76% 5%, 100% 50%, 76% 95%, 70% 95%, 88% 55%, 0 55%);
+}
+.business-flow table { border-collapse: collapse; text-align: left; font-size: 13px; }
+.business-flow :is(td, th) { border: var(--rule); padding: 3px 16px; }
+.business-flow th { background: var(--wine-soft); }
+.business-flow li:last-child code {
+  display: block;
+  max-width: 100%;
+}
+.business-flow code {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(11px, 1vw, 13px);
+  padding: 10px;
+  background: var(--paper);
+  border: var(--rule);
+}
 .business-split { grid-template-columns: 2fr 3fr; }
-.business ul, .business dl, .business dd { list-style: none; margin: 0; padding: 0; }
-.business li, .business details { border-bottom: var(--rule); }
-.business li { padding-block: 18px; }
-.business li:first-child { padding-top: 0; }
+.business dl, .business dd { margin: 0; padding: 0; }
+.business details { border-bottom: var(--rule); }
 .business-plans { gap: 18px; margin-block: 56px 40px; }
 .business-plans article {
   display: grid;
@@ -3280,7 +3385,25 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
   .business-plans article { display: block; }
   .business-plans article:nth-child(2) { margin: 0; padding-block: 28px 14px; }
   .business-plans { display: flex; flex-direction: column; margin-block: 32px; }
+  .business .business-proof { grid-template-columns: repeat(2, 1fr); row-gap: 24px; font-size: 13px; }
+  .business-proof li:nth-child(odd) { padding: 0 14px 0 0; border: 0; }
+  .business-proof li:nth-child(even) { padding: 0 0 0 14px; }
   .business-columns { margin-top: 32px; }
+  .business-device, .business-landscape { max-width: 520px; margin-bottom: 18px; }
+  .business-flow { gap: 56px; }
+  .business-flow li { position: relative; }
+  .business-flow li:not(:last-child) > div::after { display: none; }
+  .business-flow li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    bottom: -34px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border: solid var(--wine);
+    border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+  }
 }
 @media (max-width: 640px) {
   .business header { justify-content: space-between; padding-block: 14px 6px; gap: 6px; }

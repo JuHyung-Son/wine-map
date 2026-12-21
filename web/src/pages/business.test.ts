@@ -3,6 +3,7 @@ import { pageHTML, SITEMAP_PATHS } from "../../seo";
 import winery from "../../w/demo.html?raw";
 import portfolio from "../../p/demo.html?raw";
 import { previews } from "./Business";
+import copy from "./businessCopy.json";
 import { businessInquiry } from "./businessInquiry";
 
 const html = pageHTML('<html><head></head><body><div id="root"></div></body></html>', "/business");
@@ -22,6 +23,28 @@ it("publishes the English preview page and pricing without draft notes", () => {
   expect(html).not.toContain("[need:");
   expect(html.match(/<(input|select|textarea)\b/g)).toHaveLength(9);
   expect(html.match(/ required=/g)).toHaveLength(4);
+});
+
+it("shows the proof strip, device previews, terrain views and spreadsheet workflow", () => {
+  const text = html.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&");
+  expect(text).toContain("One 3D map, built for the screen in front of your buyer");
+  expect(text).toContain("Opens straight in the browser with no app install and no login wall.");
+  expect(text).toContain("Map UX built for wine terrain");
+  expect(text).toContain("Update your map from a spreadsheet");
+  expect(copy.proof.map(([title]) => title)).toEqual([
+    "5 Countries · 33 Regions", "3,828+ Producer Pins", "$0 Setup Fee", "1-Line Embed",
+  ]);
+  expect(copy.places.map(([title]) => title)).toEqual(["Your website", "Tasting room iPad", "Trade tastings and reps"]);
+  expect(copy.terrain.map(([title]) => title)).toEqual(["Satellite & boundaries", "Atlas terrain relief", "3D sunlight, profiles & PNG"]);
+  expect(copy.steps.map(([title]) => title)).toEqual(["1. Share pins or KML", "2. Review private preview", "3. Embed and self-update"]);
+  expect(html).toContain('href="/p/demo"><img src="/images/business/portfolio.svg"');
+  for (const [title, caption] of [...copy.proof, ...copy.places, ...copy.terrain, ...copy.steps]) {
+    expect(text).toContain(title);
+    expect(text).toContain(caption);
+  }
+  const images = html.match(/<img [^>]*src="\/images\/business\/[^"]+\.webp"[^>]*>/g)!;
+  expect(images).toHaveLength(6);
+  for (const image of images) expect(image).toContain('loading="lazy"');
 });
 
 it("mounts only the winery demo until the importer tab is chosen", () => {
