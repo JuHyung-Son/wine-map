@@ -140,10 +140,14 @@ function useLazyIndex<T>(fetchIndex: () => Promise<T>) {
 const emptyProducers: ProducerBrief[] = [];
 const itemError = "항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.";
 
-export function App({incomingScene, destination}: {
+export function App({incomingScene, portfolio}: {
   incomingScene?: Scene;
-  destination?: { region: RegionId; lonlat: [number, number] };
+  portfolio?: {
+    destination: { region: RegionId; lonlat: [number, number] };
+    pins: FeatureCollection;
+  };
 } = {}) {
+  const destination = portfolio?.destination;
   const locale = useLocale();
   const [embed] = useState(() => !!destination || new URLSearchParams(location.search).get("embed") === "1");
   const library = useLibrary();
@@ -582,7 +586,11 @@ export function App({incomingScene, destination}: {
   const expertTourOpen = !!tourRegion && story === "tour" && !selected && !feat;
   const hideKept = filming || expertTourOpen;
   // With no new boundary, a previously kept outline could look like this AOC.
-  const mapPick=useMemo(()=>catalogOnlyAOC ? EMPTY_PICK : mergeHighlights([activePick,...(hideKept?[]:keptHighlights.map(h=>h.pick))]),[catalogOnlyAOC,activePick,keptHighlights,hideKept]);
+  const portfolioPins = portfolio?.pins;
+  const mapPick = useMemo(() => {
+    const pick = catalogOnlyAOC ? EMPTY_PICK : mergeHighlights([activePick, ...(hideKept ? [] : keptHighlights.map(h => h.pick))]);
+    return portfolioPins ? {...pick, point: portfolioPins} : pick;
+  }, [catalogOnlyAOC, activePick, keptHighlights, hideKept, portfolioPins]);
   const removeHighlight=(key:string)=>{
     setKeptHighlights(items=>items.filter(item=>item.key!==key));
     if(currentHighlight?.key===key){setSelectedId(null);setPickHL(EMPTY_PICK);setFeat(null);setExtraName(null);}
@@ -1342,8 +1350,8 @@ export function App({incomingScene, destination}: {
         compare={compareIds}
         pick={mapPick}
         layers={activeLayers}
-        chateaux={chateauFC}
-        domaines={domaineFC}
+        chateaux={portfolio ? EMPTY_FC : chateauFC}
+        domaines={portfolio ? EMPTY_FC : domaineFC}
         names={names}
         geolLegend={geolLegend}
         onPickFeature={(k, id, stack) => {

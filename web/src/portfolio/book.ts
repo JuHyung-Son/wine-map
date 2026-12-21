@@ -1,5 +1,5 @@
+import type { FeatureCollection, Point } from "geojson";
 import type { RegionId } from "../regions";
-import { estate, regions } from "../singlefile/data";
 
 export interface Listing {
   name: string;
@@ -101,11 +101,6 @@ export const book: Listing[] = [
     style: "Red",
     note: "Explore the Eola-Amity Hills above the Willamette Valley floor.",
   },
-  {
-    name: "Singlefile Wines", region: "great-southern", area: "Great Southern", country: "Australia",
-    lonlat: estate.coordinates, wine: estate.wines[0].name, source: estate.wines[0].productUrl,
-    grapes: ["Chardonnay"], style: "White", note: regions[0].summary,
-  },
 ];
 
 export const filters = ["Country", "Region", "Grape", "Style"] as const;
@@ -116,4 +111,17 @@ export function matches(item: Listing, filter: Filters) {
     && (!filter.Region || item.area === filter.Region)
     && (!filter.Grape || item.grapes.includes(filter.Grape))
     && (!filter.Style || item.style === filter.Style);
+}
+
+export function portfolioView(filter: Filters, selected?: Listing) {
+  const results = book.filter(item => matches(item, filter));
+  const pins: FeatureCollection<Point, {name: string; highlighted: boolean}> = {
+    type: "FeatureCollection",
+    features: (selected ? [selected] : results).map(item => ({
+      type: "Feature",
+      properties: {name: item.name, highlighted: !!selected},
+      geometry: {type: "Point", coordinates: item.lonlat},
+    })),
+  };
+  return {results, pins, destination: selected ?? results[0] ?? book[0]};
 }

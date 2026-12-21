@@ -2,11 +2,11 @@ import { useRef, useState, type FormEvent } from "react";
 import copy from "./businessCopy.json";
 import { businessInquiry, fields, support } from "./businessInquiry";
 
-const previews = [
+export const previews = [
   {
-    name: "Winery Plan", path: "/demo/singlefile", title: "Winery Pro · Singlefile Wines",
+    name: "Winery Plan", path: "/w/demo", title: "Domaine Valclair · Sample Winery",
     caption: "Embed a branded 3D vineyard map on your website or tasting-room iPad. Explore clickable parcels and wines with no setup fee.",
-    note: "Singlefile Wines · Great Southern, Australia. The estate pin is exact; other pins show approximate subregion locations.",
+    note: "Domaine Valclair · Sample Winery · Côte de Nuits, Burgundy. The estate and wines are fictional.",
   },
   {
     name: "Importer Portfolio", path: "/p/demo", title: "Meridian Wine Imports · Sample Portfolio",

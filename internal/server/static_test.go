@@ -214,23 +214,25 @@ func TestSinglefilePreview(t *testing.T) {
 	}
 }
 
-func TestImporterPreview(t *testing.T) {
+func TestBusinessPreviews(t *testing.T) {
 	dir := t.TempDir()
-	if err := os.Mkdir(filepath.Join(dir, "p"), 0755); err != nil {
-		t.Fatal(err)
-	}
-	const page = "<title>Sample Portfolio</title>"
-	if err := os.WriteFile(filepath.Join(dir, "p", "demo.html"), []byte(page), 0644); err != nil {
-		t.Fatal(err)
-	}
 	h := http.HandlerFunc((&Server{webDir: dir}).handleStatic)
-	for _, path := range []string{"/p/demo", "/p/demo?embed=1", "/p/demo/", "/p/demo.html"} {
-		rec := get(t, h, path, false)
-		if rec.Code != 200 || rec.Header().Get("X-Robots-Tag") != "noindex, nofollow" || rec.Body.String() != page {
-			t.Fatalf("%s: %d %v", path, rec.Code, rec.Header())
+	for prefix, page := range map[string]string{"p": "<title>Sample Portfolio</title>", "w": "<title>Sample Winery</title>"} {
+		if err := os.Mkdir(filepath.Join(dir, prefix), 0755); err != nil {
+			t.Fatal(err)
 		}
-	}
-	if got := get(t, h, "/p/unknown", false).Code; got != 404 {
-		t.Fatalf("unexpected portfolio route: %d", got)
+		if err := os.WriteFile(filepath.Join(dir, prefix, "demo.html"), []byte(page), 0644); err != nil {
+			t.Fatal(err)
+		}
+		for _, suffix := range []string{"", "?embed=1", "/", ".html"} {
+			path := "/" + prefix + "/demo" + suffix
+			rec := get(t, h, path, false)
+			if rec.Code != 200 || rec.Header().Get("X-Robots-Tag") != "noindex, nofollow" || rec.Body.String() != page {
+				t.Fatalf("%s: %d %v", path, rec.Code, rec.Header())
+			}
+		}
+		if got := get(t, h, "/"+prefix+"/unknown", false).Code; got != 404 {
+			t.Fatalf("unexpected /%s/unknown status: %d", prefix, got)
+		}
 	}
 }
