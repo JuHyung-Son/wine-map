@@ -58,8 +58,9 @@ import { guideSeen, showCoach } from "./components/coachState";
 import { autoStartGuide, dismissFirstVisitHint, firstVisitHintDismissed, isUserMapGesture, showFirstVisitHint, trackHintDismiss, trackHintShown, trackQuickPick } from "./firstVisitHint";
 import { HomeOverlay, dismissHomeOverlay, showHomeOverlay } from "./components/HomeOverlay";
 import { HelpMenu } from "./components/HelpMenu";
-import { LayerSwitcher } from "./components/LayerSwitcher";
+import { BASEMAP_LABEL, LayerSwitcher } from "./components/LayerSwitcher";
 import { PlacePanel } from "./components/PlacePanel";
+import { terrainProfile } from "./map/elevationProfile";
 import { ProfilePanel } from "./components/ProfilePanel";
 import { SearchBox, type ExtraPick } from "./components/SearchBox";
 import { Sidebar } from "./components/Sidebar";
@@ -1047,6 +1048,22 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
       setProfile(null);
       return;
     }
+    setProfile(null);
+    if (!cfg.terrain.profile) {
+      const map = mapHandle.current;
+      const sample = () => {
+        const p = terrain && map && cfg.elevation ? terrainProfile(map, line, cfg.elevation.bounds) : null;
+        setProfile(p);
+        setProfileState({ loading: false, error: p?.points.length ? null : "이 선 아래에는 고도 데이터가 없습니다." });
+      };
+      if (terrain && map && !map.areTilesLoaded()) {
+        setProfileState({ loading: true, error: null });
+        map.once("idle", sample);
+        return () => { map.off("idle", sample); };
+      }
+      sample();
+      return;
+    }
     const ctl = new AbortController();
     setProfileState({ loading: true, error: null });
     api
@@ -1059,7 +1076,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         if (e.name !== "AbortError") setProfileState({ loading: false, error: `단면도를 불러오지 못했습니다 (${e.message})` });
       });
     return () => ctl.abort();
-  }, [line]);
+  }, [line, cfg.terrain.profile, cfg.elevation, terrain]);
 
   const showLine = (l: [LngLat, LngLat]) => {
     setDrawing(false);
@@ -1265,7 +1282,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   return (
     <LibraryContext.Provider value={{ ...library, link }}>
     <HighlightContext.Provider value={highlightControl}>
-    <div className={`app${filming ? " is-filming" : ""}${cfg.parcelExplorer ? " parcel-explorer" : ""}${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile ? "" : " no-profile"}`}>
+    <div className={`app${filming ? " is-filming" : ""}${cfg.parcelExplorer ? " parcel-explorer" : ""}${panelOpen ? " with-panel" : ""}${profileShown ? " with-profile" : ""}${cfg.terrain.profile || (terrain && cfg.terrain.dem && cfg.elevation) ? "" : " no-profile"}`}>
       {/* The map (maplibre, ~1 MB) loads as its own chunk so the shell and
           data requests start while it downloads. */}
       <Suspense fallback={<div className="map" aria-busy="true" aria-label={translate("지도 불러오는 중")} />}>
@@ -1656,7 +1673,9 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
         <LayerSwitcher inline value={basemap} onChange={setBasemap} analysis={analysis} onAnalysis={setAnalysis} layers={activeLayers} onLayers={setLayers} region={cfg}/>
       </>} onClose={async()=>{await filmRestore.current?.();}} />}
       {!narrow && !hideKept && <HighlightList items={keptHighlights} remove={removeHighlight} clear={()=>{setKeptHighlights([]);setSelectedId(null);clearExtra();}}/>}
-      {exportOpen && mapHandle.current && <MapExport map={mapHandle.current} onClose={() => setExportOpen(false)} />}
+      {exportOpen && mapHandle.current && <MapExport map={mapHandle.current}
+        title={selectedPlace || translate(cfg.name)} basemap={translate(BASEMAP_LABEL[basemap])}
+        rows={legendRows} hidden={legendFilters.hidden} onClose={() => setExportOpen(false)} />}
       {text(error && <div className="error">{translate("데이터를 불러오지 못했습니다: ")}{text(error)}</div>)}
     </div>
     </HighlightContext.Provider>

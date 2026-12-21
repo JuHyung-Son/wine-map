@@ -19,7 +19,7 @@ async function open(p){
  await p.locator('.export-ctrl button').click();await p.locator('.crop-stage').waitFor({timeout:30000});await p.waitForFunction(()=>!!document.querySelector('.export-preview canvas'));
 }
 try {
- for(const mobile of [false,true]) for(const lang of ['ko','en']) {
+ for(const mobile of [false,true]) for(const lang of ['ko','en','ja']) {
   const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:900},deviceScaleFactor:mobile?2:1,hasTouch:mobile});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(`${base}/?debug&lang=${lang}`);await idle(page);
@@ -36,7 +36,9 @@ try {
   }
   assert.equal(await page.locator('.map-export input[type=text]').count(),0,'no title input');
   assert.equal(await page.locator('.export-ratios [data-ratio="free"]').getAttribute('aria-pressed'),'true','free ratio is the default');
-  assert.equal(await page.locator('.export-credits input').isChecked(),false,'credits default off');
+  assert.equal(await page.locator('.export-credits input').isChecked(),true,'atlas caption default on');
+  assert.ok(await page.locator('.export-preview canvas').evaluate(c=>c.width >= innerWidth*2));
+  await page.locator('.export-credits input').uncheck();
   const withoutCredits=await page.locator('.export-preview canvas').evaluate(c=>c.toDataURL());
   await page.locator('.export-credits input').check();
   assert.notEqual(await page.locator('.export-preview canvas').evaluate(c=>c.toDataURL()),withoutCredits);
@@ -77,7 +79,7 @@ try {
   await page.keyboard.press('Escape');assert.equal(await page.locator('dialog[open]').count(),0);assert.deepEqual(await state(page),before);
   // Another region, then refresh: export must not mutate persistence/navigation.
   await page.locator('.search-bar > button').last().click();
-  await selectRegion(page, lang==='ko'?'보르도':'Bordeaux', mobile);await idle(page);
+  await selectRegion(page, lang==='ko'?'보르도':lang==='ja'?'ボルドー':'Bordeaux', mobile);await idle(page);
   await page.reload();await idle(page);await open(page);await page.locator('.map-export header button').click();
   assert.deepEqual(errors,[]);await page.close();console.log(`PASS ${mobile?'mobile':'desktop'} ${lang}`);
  }

@@ -12,7 +12,7 @@ type Collection = {
     nimes: string;
     hole: string;
   };
-  features: { properties: { id: string; name: string; label_min_zoom?: number }; geometry: Polygon | { type: "Point"; coordinates: number[] } }[];
+  features: { properties: { id: string; name: string; max_display_zoom: number }; geometry: Polygon }[];
 };
 
 const data = JSON.parse(rawBasin) as Collection;
@@ -28,18 +28,20 @@ function inRing(ring: Ring, lon: number, lat: number) {
 }
 
 function covers(lon: number, lat: number) {
-  const polygon = data.features[0].geometry as Polygon;
+  const polygon = data.features[0].geometry;
   const [outer, ...holes] = polygon.coordinates;
   return inRing(outer, lon, lat) && holes.every(hole => !inRing(hole, lon, lat));
 }
 
 describe("Languedoc-Roussillon basin", () => {
-  it("keeps one reference polygon, the renamed label, and the INSEE exclusion count", () => {
-    expect(data.features.map(feature => feature.properties.id)).toEqual(["lr-basin", "lr-basin-label"]);
-    expect(data.features[0].geometry.type).toBe("Polygon");
-    expect(data.features[1].properties.name).toBe("Languedoc-Roussillon basin\n(renamed Sud de France)");
-    expect(data.features[1].properties.label_min_zoom).toBe(7);
-    expect(data.features[1].geometry).toEqual({ type: "Point", coordinates: [3.7, 44.05] });
+  it("keeps the single-line name on the polygon without a duplicate map label", () => {
+    expect(data.features).toEqual([expect.objectContaining({
+      properties: { id: "lr-basin", name: "Languedoc-Roussillon basin (renamed Sud de France)", max_display_zoom: 11.5 },
+      geometry: expect.objectContaining({ type: "Polygon" }),
+    })]);
+  });
+
+  it("preserves the INSEE exclusion count and provenance", () => {
     expect(data.provenance.license).toBe("Licence Ouverte 2.0");
     expect(data.provenance.excluded_gard_communes_2014).toBe(111);
     expect(data.provenance.communes).toEqual({ "11": 433, "34": 341, "66": 226, "30": 239 });

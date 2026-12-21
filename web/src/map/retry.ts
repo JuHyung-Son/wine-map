@@ -63,6 +63,7 @@ const isRelayedIGN = (url: string) => /\/ign\/(?:tms|wmts)\//.test(url);
 const fromRetry = (url: string) => url.replace(`${RETRY_PROTOCOL}://`, `${typeof location === "undefined" ? "http:" : location.protocol}//`);
 
 const newBoxes = Object.values(coverage.newRegions);
+export const ignDetailBoxes = [coverage.detail, coverage.champagne, ...newBoxes];
 /** A style source accepts one bbox; the relay and protocol keep its gaps inert. */
 export const expandedIGNBounds = newBoxes.reduce<[number, number, number, number]>(
   (b, n) => [Math.min(b[0], n[0]), Math.min(b[1], n[1]), Math.max(b[2], n[2]), Math.max(b[3], n[3])],
@@ -80,8 +81,8 @@ export function emptyIGNTile(url: string): "vector" | "raster" | undefined {
   const lon = (col: number) => col / n * 360 - 180;
   const lat = (row: number) => Math.atan(Math.sinh(Math.PI * (1 - 2 * row / n))) * 180 / Math.PI;
   const [w, s, e, t] = [lon(x), lat(y + 1), lon(x + 1), lat(y)];
-  const covers = z <= coverage.horizonMaxZoom ? [coverage.horizon] : [coverage.detail, coverage.champagne];
-  if ([...covers, ...newBoxes].some(b => e >= b[0] && w <= b[2] && t >= b[1] && s <= b[3])) return undefined;
+  const covers = z <= coverage.horizonMaxZoom ? [coverage.horizon, ...newBoxes] : ignDetailBoxes;
+  if (covers.some(b => e >= b[0] && w <= b[2] && t >= b[1] && s <= b[3])) return undefined;
   return route.startsWith("tms") ? "vector" : "raster";
 }
 

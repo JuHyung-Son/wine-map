@@ -78,11 +78,10 @@ describe('Italy common map context',()=>{
  it('deduplicates context for all destinations, hides it at detailed zoom, and keeps its own legend',()=>{
   const context=regionalContext(REGION_LIST,true);
   expect(Object.keys(context.sources)).toEqual(['italy-context']);
-  expect(context.layers.map(l=>l.type)).toEqual(['fill','line','symbol']);
+  expect(context.layers.map(l=>l.type)).toEqual(['fill','symbol']);
   expect(context.layers[0].paint).toMatchObject({'fill-color':'#708ca0','fill-opacity':['interpolate',['linear'],['zoom'],8,0.2,8.5,0]});
-  expect(context.layers[1].paint).toMatchObject({'line-color':'#708ca0','line-width':1});
   expect(context.layers.every(l=>l.maxzoom===8.5)).toBe(true);
-  const rows=visibleLegendRows({layers:['italy-context-outline'],avaRegions:[]},'satellite',{});
+  const rows=visibleLegendRows({layers:['italy-context-fill'],avaRegions:[]},'satellite',{});
   expect(rows).toHaveLength(1);expect(rows[0].name).toBe('행정 참고 경계');
   expect(rows[0].note).toContain('DOC·DOCG 경계나 밭 경계가 아닙니다');
  });

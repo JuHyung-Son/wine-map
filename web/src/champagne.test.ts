@@ -68,7 +68,7 @@ it("provides sourced major-region navigation and readable bilingual labels", () 
   expect(d.bbox[0]).toBeLessThan(d.bbox[2]);
   expect(d.bbox[1]).toBeLessThan(d.bbox[3]);
  }
- expect(districtFeatures("ko").features[0].properties?.label).toContain("몽타뉴");
+ expect(districtFeatures("ko").features[0].properties?.label).toBe("몽타뉴 드 랭스");
  expect(districtFeatures("en").features[0].properties?.label).toBe("Montagne de Reims");
  expect(placeName("LES GOUTTES D'OR")).toBe("Les Gouttes d’or");
  expect(communeName("CRAMANT")).toBe("Cramant");

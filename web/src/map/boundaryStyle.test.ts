@@ -8,7 +8,7 @@ it('keeps fine AOC boundaries visible with the same opacity and their own hues',
   const layers=areaLayers(sat,DEFAULT_LAYERS);
   const rh=layers.find(l=>l.id==='rh-outline')!;
   const bx=layers.find(l=>l.id==='bx-outline')!;
-  expect(rh.minzoom).toBeUndefined();
+  expect(rh.minzoom).toBe(10);
   expect(layers.find(l=>l.id==='rh-outer-outline')).toBeUndefined();
   expect(rh.paint).toMatchObject({'line-opacity':.85,'line-width':['interpolate',['linear'],['zoom'],7,.45,11,1,14,1.25]});
   expect(bx.paint).toMatchObject({'line-opacity':['interpolate',['linear'],['zoom'],8,.65,11,.85,13,.95]});
@@ -33,10 +33,10 @@ it('separates broad commune boundaries from fine cadastral boundaries on both ba
 });
 
 import { extraLabelLayers } from './extraLayers';
-it('preserves the current Rhône bilingual lettering while recolouring the map',()=>{
+it('limits bilingual Rhône lettering to detail zoom',()=>{
  const label=extraLabelLayers(true,DEFAULT_LAYERS).find(l=>l.id==='rh-label');
  expect(label?.layout).toMatchObject({
-  'text-field':['format',['upcase',['get','n']],{},'\n',{},['get','ko'],{'font-scale':.85}],
+  'text-field':['step',['zoom'],['coalesce',['get','ko'],['upcase',['get','n']]],10,['format',['upcase',['get','n']],{},'\n',{},['get','ko'],{'font-scale':.85}]],
   'text-font':['literal',['Source Sans Pro Semibold']],
   'text-size':['interpolate',['linear'],['zoom'],8,10,13,13],
   'text-letter-spacing':.06,

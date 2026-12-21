@@ -62,7 +62,7 @@ describe("Italian map exploration", () => {
       } else {
        if(r.id==="etna")expect(r.boundary).toMatchObject({approx:true,maxzoom:11});
        else expect(r.boundary?.url).toBe(`/data/${r.id}-boundary.geojson`);
-       if(r.id==="etna"){expect(r.legendLayers).toEqual(["etna-boundary-outline"]);expect(r.areaLegend.items).toEqual([["#e8bf69","≈ Etna DOC · 개요"]]);}
+       if(r.id==="etna"){expect(r.legendLayers).toEqual(["etna-boundary-fill","etna-boundary-outline"]);expect(r.areaLegend.items).toEqual([["#e8bf69","≈ Etna DOC · 개요"]]);}
        else {expect(r.municipalBoundary?.url).toBe(`/data/${r.id}-municipalities.geojson`);expect(r.municipalBoundary?.legend?.note).toContain("전체 DOCG·MGA");}
       }
       expect(r.appellationKind).toBe("none");

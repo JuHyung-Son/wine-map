@@ -1,13 +1,14 @@
-import { PALETTE as P, TYPE } from "./cartography";
-import {applyParcelVisibility} from "./parcelScale";
+import { OUTLINE_ZOOM, PALETTE as P, TYPE } from "./cartography";
 import {applyProducerVisibility} from "./producerScale";
 import { RHONE_CATEGORIES } from "../rhone";
 import type { FeatureCollection } from "geojson";
-import { IGN_RELAY, viaRetry } from "./retry";
-import type { ExpressionSpecification, LayerSpecification, Map as MLMap, SourceSpecification } from "maplibre-gl";
+import { ignDetailBoxes, IGN_RELAY, viaRetry } from "./retry";
+import type { FilterSpecification, ExpressionSpecification, LayerSpecification, Map as MLMap, SourceSpecification } from "maplibre-gl";
 
 /** Layers the user switches in the layer card. */
 export interface LayerToggles {
+  buildings3d: boolean;
+  forest3d: boolean;
   grades: boolean;
   fillOpacity: number;
   vineyards: boolean;
@@ -22,12 +23,12 @@ export interface LayerToggles {
   crus: boolean;
 }
 
-export const DEFAULT_LAYERS: LayerToggles = { grades: true, fillOpacity: 1, vineyards: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, terroir: false, domaines: true, crus: true };
+export const DEFAULT_LAYERS: LayerToggles = { buildings3d: true, forest3d: true, grades: true, fillOpacity: 1, vineyards: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, terroir: false, domaines: true, crus: true };
 
 export const DOMAINE_DOT = P.shale;
 
 /** Tilt (degrees) from which the buildings rise. */
-export const BUILDING_PITCH = 20;
+export const BUILDING_PITCH = 15;
 
 /** Bordeaux sub-region colours (key = Go aoc.bxApp.region). */
 export const BX_REGION_COLOR: Record<string, string> = {
@@ -116,6 +117,11 @@ export function extraSources(origin: string, chateaux: FeatureCollection, domain
     geology: vec("geology", 10, '<a href="https://www.brgm.fr/" target="_blank" rel="noopener noreferrer">BRGM</a> BD Charm-50'),
     hydro: vec("hydro", 6, "IGN BD TOPO®"),
     // building footprints with heights (BD TOPO via Plan IGN vector tiles)
+    openfreemap: {
+      type: "vector",
+      url: "https://tiles.openfreemap.org/planet",
+      attribution: '<a href="https://openfreemap.org/">OpenFreeMap</a> · OpenMapTiles · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
+    },
     bati: {
       type: "vector",
       tiles: [viaRetry(`${IGN_RELAY}/tms/PLAN.IGN/{z}/{x}/{y}.pbf`)],
@@ -228,11 +234,11 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
     },
     {
       id: "rh-outline",
+      minzoom: OUTLINE_ZOOM,
       type: "line",
       source: "rhone",
       "source-layer": "rh_line",
       layout: { visibility: vis(l.grades), "line-join": "round" },
-      // Keep the category hue so dense overview boundaries do not become a white mass.
       paint: {
         "line-color": sat ? ["interpolate", ["linear"], 0.3, 0, rhoneCategoryExpr, 1, P.cream] : rhoneCategoryExpr,
         "line-opacity": 0.85,
@@ -277,6 +283,7 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
     },
     {
       id: "bx-parent-outline",
+      minzoom: OUTLINE_ZOOM,
       type: "line",
       source: "bordeaux-appellations",
       filter: ["==", ["get", "role"], "outline"],
@@ -289,6 +296,7 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
     },
     {
       id: "bx-outline",
+      minzoom: OUTLINE_ZOOM,
       type: "line",
       source: "bordeaux",
       "source-layer": "bx_line",
@@ -303,9 +311,33 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
   ];
 }
 
-/** Buildings raised by their BD TOPO height; hidden until the map tilts. */
-export function buildingLayers(sat: boolean): LayerSpecification[] {
-  return [
+export function forestFilter(coordinates: GeoJSON.MultiPolygon["coordinates"] = []): FilterSpecification {
+  const wood: ExpressionSpecification = ["==", ["get", "class"], "wood"];
+  return coordinates.length ? ["all", wood, [">", ["distance", { type: "MultiPolygon", coordinates }], 0]] : wood;
+}
+
+export function buildingLayers(sat: boolean, useIGN: boolean): LayerSpecification[] {
+  const stone = sat ? P.chalk : P.sand;
+  const layers: LayerSpecification[] = [
+    {
+      id: "forest-3d", type: "fill-extrusion", source: "openfreemap", "source-layer": "landcover",
+      minzoom: 13, layout: { visibility: "none" },
+      filter: forestFilter(),
+      // Symbolic canopy, not a measured tree height.
+      paint: { "fill-extrusion-color": sat ? P.pine : P.sage, "fill-extrusion-height": 9, "fill-extrusion-opacity": 0.72 },
+    },
+    {
+      id: "buildings-3d", type: "fill-extrusion", source: "openfreemap", "source-layer": "building",
+      minzoom: 13.5, layout: { visibility: "none" },
+      paint: {
+        "fill-extrusion-color": stone,
+        "fill-extrusion-height": ["coalesce", ["get", "render_height"], 5],
+        "fill-extrusion-base": ["to-number", ["get", "render_min_height"], 0],
+        "fill-extrusion-opacity": 0.9,
+      },
+    },
+  ];
+  if (useIGN) layers.push(
     {
       id: "bati-3d",
       type: "fill-extrusion",
@@ -314,14 +346,15 @@ export function buildingLayers(sat: boolean): LayerSpecification[] {
       minzoom: 15,
       layout: { visibility: "none" },
       paint: {
-        "fill-extrusion-color": sat ? "#e9e1d4" : "#d9d2c6",
+        "fill-extrusion-color": stone,
         "fill-extrusion-height": ["coalesce", ["get", "hauteur"], 5],
         "fill-extrusion-base": 0,
         "fill-extrusion-opacity": 0.9,
         "fill-extrusion-vertical-gradient": true,
       },
     },
-  ];
+  );
+  return layers;
 }
 
 export const appellationLabelLayers = ["rh-label", "bx-label"] as const;
@@ -329,7 +362,8 @@ export const appellationLabelLayers = ["rh-label", "bx-label"] as const;
 export function appellationLabel(korean: boolean): ExpressionSpecification {
   const name: ExpressionSpecification = ["upcase", ["get", "n"]];
   // These vector tiles provide the French name and a Korean alias only.
-  return korean ? ["format", name, {}, "\n", {}, ["get", "ko"], { "font-scale": 0.85 }] : name;
+  return korean ? ["step", ["zoom"], ["coalesce", ["get", "ko"], name], OUTLINE_ZOOM,
+    ["format", name, {}, "\n", {}, ["get", "ko"], { "font-scale": 0.85 }]] : name;
 }
 
 /** Labels: lieux-dits, rivers, Rhône and Bordeaux appellations and châteaux. */
@@ -522,16 +556,24 @@ export function applyToggles(map: MLMap, l: LayerToggles, geology: {id:string; u
   for (const id of ["geol-fill", "geol-line"]) set(id, l.soil);
   for (const id of ["water-fill", "river-line", "river-label"]) set(id, l.hydro);
   applyProducerVisibility(map,l.domaines);
-  applyParcelVisibility(map,l.grades);
   if (map.getLayer("geol-fill")) map.setPaintProperty("geol-fill", "fill-opacity", l.soilOpacity);
-  syncBuildings(map);
+  syncExtrusions(map, l);
 }
 
-/** Buildings always rise when the map is tilted. */
-export function syncBuildings(map: MLMap) {
-  if (!map.getLayer("bati-3d")) return;
-  const want = vis(map.getPitch() >= BUILDING_PITCH);
-  if (map.getLayoutProperty("bati-3d", "visibility") !== want) map.setLayoutProperty("bati-3d", "visibility", want);
+/** Choose one building source for the camera, independently of the selected region. */
+export function syncExtrusions(map: MLMap, layers: LayerToggles) {
+  if (!map.getLayer("buildings-3d")) return;
+  const tilted = map.getPitch() >= BUILDING_PITCH;
+  const {lng, lat} = map.getCenter();
+  const ign = !!map.getLayer("bati-3d") && map.getZoom() >= 15 &&
+    ignDetailBoxes.some(([w,s,e,n]) => lng >= w && lng <= e && lat >= s && lat <= n);
+  const set = (id: string, on: boolean) => {
+    const want = vis(tilted && on);
+    if (map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== want) map.setLayoutProperty(id, "visibility", want);
+  };
+  set("bati-3d", layers.buildings3d && ign);
+  set("buildings-3d", layers.buildings3d && !ign);
+  set("forest-3d", layers.forest3d);
 }
 
 const rhoneCategoryExpr = ["match", ["get", "c"], ...Object.entries(RHONE_CATEGORIES).flatMap(([k, v]) => [k, v.color]), P.stone] as unknown as ExpressionSpecification;

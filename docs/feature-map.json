@@ -121,16 +121,17 @@
       "check": "basin",
       "url": "/?lang=en&region=languedoc&debug",
       "steps": [
-        "Open /?lang=en&region=languedoc&debug. The same line is also attached to Roussillon.",
+        "Open /?lang=en&region=languedoc&debug and zoom to 10. The same line is also attached to Roussillon.",
         "The legend has its own row, Languedoc-Roussillon basin (renamed Sud de France), separate from AOC reference boundaries and from South West France.",
-        "The outline layer lr-basin-geography-outline is solid gold. It is absent at the country minimum, 0.45px at zoom 6, and 2px from zoom 9 through 16."
+        "Languedoc and Roussillon use French overview names below zoom 9 and AOC labels from zoom 9, without a separate basin label.",
+        "The outline layer lr-basin-geography-outline is solid gold. It is absent below zoom 10 and 2px from zoom 10."
       ],
       "selectors": {
         "legend": ".legend",
         "layer": "lr-basin-geography-outline"
       },
       "expect_text": "Languedoc-Roussillon basin (renamed Sud de France)",
-      "working": "The basin legend row is visible and the outline layer is gold, 0.45px at zoom 6 and 2px from zoom 9 through 16."
+      "working": "The basin legend row is visible and the outline layer is gold, hidden below zoom 10 and 2px from zoom 10."
     },
     {
       "id": "terrain",

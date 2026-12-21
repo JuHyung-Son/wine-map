@@ -27,7 +27,7 @@ try{
      casing:m.queryRenderedFeatures({layers:['priorat-outline-casing']}).length,
      visible:m.getLayoutProperty('priorat-outline-casing','visibility')};
    });
-   assert.equal(hierarchy.opacity,0.48);
+   assert.deepEqual(hierarchy.opacity,['interpolate',['linear'],['zoom'],10,['*',0.36,['number',['global-state','fillScale']]],15,['*',0.12,['number',['global-state','fillScale']]]]);
    assert.deepEqual(hierarchy.width,['interpolate',['linear'],['zoom'],10,2,14,3]);
    assert.equal(hierarchy.visible,'visible');
    if(stage!=='parcels')assert.ok(hierarchy.casing>0,'village boundaries visible alongside locality detail');

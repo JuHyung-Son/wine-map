@@ -22,6 +22,6 @@ it('keeps other producers clickable while highlights are selected',()=>{
  for(const id of ['domaine-dot','domaine-label','chateau-dot','chateau-label'])expect(style.layers.find(l=>l.id===id)).not.toHaveProperty('filter',['==',['get','id'],'__none__']);
  for(const id of ['pick-point','pick-label','selection-outline','selection-fill']) {
   const layer=style.layers.find(l=>l.id===id);
-  expect(layer).toBeDefined();expect(layer?.minzoom).toBeUndefined();expect(layer?.maxzoom).toBeUndefined();
+  expect(layer).toBeDefined();expect(layer?.minzoom).toBe(id==='selection-outline' ? 10 : undefined);expect(layer?.maxzoom).toBeUndefined();
  }
 });

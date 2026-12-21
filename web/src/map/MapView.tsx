@@ -1,10 +1,9 @@
 import { applyLegendFilters, resetLegendPaint, type LegendFilterState } from "./legendFilters";
 import type { SunlightState } from "./sunlight";
 import { applySunlight, clearSunlight } from "./sunlightLayer";
-import {bindParcelScale} from "./parcelScale";
 import { viewportRegion } from "./regionViewport";
 import { shouldEnableTerrain } from "./terrainMode";
-import {bindProducerScale,producerLayers} from "./producerScale";
+import {bindProducerScale,metricScale,producerLayers} from "./producerScale";
 import {bindSelection,type SelectionCache,type SelectionGeometry} from "./selection";
 import {bindVineyardViewport} from "./vineyardViewport";
 import {specificAVAs} from "./avaSelection";
@@ -40,7 +39,7 @@ import {
   type Overlays,
   type Pick,
 } from "./style";
-import { appellationLabel, appellationLabelLayers, applyToggles, syncBuildings, extraLabelLayers, type LayerToggles } from "./extraLayers";
+import { appellationLabel, appellationLabelLayers, applyToggles, syncExtrusions, extraLabelLayers, type LayerToggles } from "./extraLayers";
 import { registerRetryProtocol } from "./retry";
 import { franceOverview } from "./franceLayers";
 import { bordeauxStack } from "./bordeauxStack";
@@ -143,7 +142,7 @@ class ProfileControl implements maplibregl.IControl {
     this.set(false);
   }
   set(on: boolean) {
-    this.button.title = translate(on ? "단면도 그리기 취소 (Esc)" : "단면도: 지도에 선을 그어 고도와 등급 보기");
+    this.button.title = translate(on ? "단면도 그리기 취소 (Esc)" : "단면도: 지도에 선을 그어 고도 보기");
     this.button.setAttribute("aria-label", this.button.title);
     this.button.setAttribute("aria-pressed", String(on));
   }
@@ -441,10 +440,10 @@ export function MapView(props: Props) {
     mobileLayout.addEventListener("change", foldMobileCredits);
     map.once("remove", () => mobileLayout.removeEventListener("change", foldMobileCredits));
     // buildings rise when the map tilts (also after a basemap switch)
-    const buildings = () => syncBuildings(map);
-    map.on("pitch", buildings);
-    map.on("styledata", buildings);
-    map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 90 }), "bottom-right");
+    const extrusions = () => syncExtrusions(map, state.current.layers);
+    map.on("move", extrusions);
+    map.on("styledata", extrusions);
+    map.addControl(new maplibregl.ScaleControl(metricScale), "bottom-right");
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
     // NavigationControl sets pitch without forwarding the drag's originalEvent.
     const compass = map.getContainer().querySelector(".maplibregl-ctrl-compass");
@@ -815,10 +814,6 @@ export function MapView(props: Props) {
     const map=mapRef.current;
     if(map)return bindProducerScale(map,props.layers.domaines);
   },[props.layers.domaines]);
-  useEffect(()=>{
-    const map=mapRef.current;
-    if(map)return bindParcelScale(map,props.layers.grades);
-  },[props.layers.grades]);
 
 
   useEffect(()=>{
@@ -892,14 +887,14 @@ export function MapView(props: Props) {
   // Load the forest automatically in supported regions while 3D terrain is active.
   useEffect(() => {
     const map=mapRef.current, config=props.canopy;
-    if (!map || !config || !terrain || analysis !== "none") return;
+    if (!map || !config || !props.layers.forest3d || !terrain || analysis !== "none") return;
     let disposed=false, detach: (() => void) | undefined;
     setCanopyStatus("loading");
     import("./canopyTiles").then(module=>{
       if(!disposed) detach=module.attachCanopy(map,config.url,setCanopyStatus);
     }).catch(()=>{if(!disposed) setCanopyStatus("error");});
     return ()=>{disposed=true;detach?.();};
-  },[props.canopy,terrain,analysis]);
+  },[props.canopy,props.layers.forest3d,terrain,analysis]);
 
   // Region labels data (the source exists once the style has loaded).
   useEffect(() => {
@@ -949,7 +944,7 @@ export function MapView(props: Props) {
     const map = mapRef.current;
     if (map) whenReady(map, () => applyToggles(map, state.current.layers, GEOLOGY_LAYERS));
   }, [props.layers.grades, props.layers.vineyards, props.layers.lieuxdits, props.layers.soil,
-    props.layers.soilOpacity, props.layers.hydro, props.layers.domaines, props.layers.crus]);
+    props.layers.buildings3d, props.layers.forest3d, props.layers.soilOpacity, props.layers.hydro, props.layers.domaines, props.layers.crus]);
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -1082,7 +1077,7 @@ export function MapView(props: Props) {
     {selectionError && <div className="canopy-error" role="alert">{translate("데이터를 불러오지 못했습니다.")}</div>}
     {vineyardError && <div className="canopy-error" role="alert">{translate("밭 데이터를 불러오지 못했습니다. 지도를 이동하거나 새로고침해 주세요.")}</div>}
     {props.config.basemapProvider === "usgs" && avaFillError && <div className="canopy-error" role="alert">{translate("지역 색상을 불러오지 못했습니다. 새로고침해 주세요.")}</div>}
-    {props.canopy && terrain && analysis === "none" && canopyStatus === "error" &&
+    {props.canopy && props.layers.forest3d && terrain && analysis === "none" && canopyStatus === "error" &&
       <div className="canopy-error" role="alert">{translate("숲을 불러오지 못했습니다. 3D를 껐다 켜서 다시 시도하세요.")}</div>}
     </>}
   </>;

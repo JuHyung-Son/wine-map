@@ -1,4 +1,4 @@
-import { PALETTE as P, TYPE, CARTOGRAPHY as C } from "./cartography";
+import { OUTLINE_ZOOM, PALETTE as P, TYPE, CARTOGRAPHY as C } from "./cartography";
 import type {LayerSpecification,SourceSpecification} from 'maplibre-gl';
 import type {PrioratIndex} from '../priorat';
 import {PRIORAT_COLORS,PRIORAT_VILLAGES} from '../priorat';
@@ -17,21 +17,21 @@ export function prioratLayers(shown:boolean,selected:string[],base:import('./sty
  const ink=base==='satellite'?P.cream:P.umber, halo=base==='satellite'?P.charcoal:P.ivory;
  const layout={visibility:shown?'visible' as const:'none' as const};
  return [
- {id:'priorat-fill',type:'fill',source:'priorat',minzoom:8,layout,paint:{'fill-color':['get','color'],'fill-opacity':0.48}},
+ {id:'priorat-fill',type:'fill',source:'priorat',minzoom:OUTLINE_ZOOM,layout,paint:{'fill-color':['get','color'],'fill-opacity':['interpolate',['linear'],['zoom'],10,0.36,15,0.12]}},
 
  {id:'priorat-paratge-fill',type:'fill',source:'priorat-paratges',minzoom:13.5,layout,paint:{'fill-color':P.umber,'fill-opacity':0}},
  {id:'priorat-paratge-outline',type:'line',source:'priorat-paratges',minzoom:13.5,layout,paint:{'line-color':base==='satellite'?C.parcel:C.ink,'line-width':1.2,'line-opacity':0.9}},
  // Keep village borders above localities so the geographic hierarchy survives zooming.
- {id:'priorat-outline-casing',type:'line',source:'priorat',minzoom:8,layout,paint:{'line-color':halo,'line-width':['interpolate',['linear'],['zoom'],10,3.5,14,5],'line-opacity':0.9}},
- {id:'priorat-outline',type:'line',source:'priorat',minzoom:8,layout,paint:{'line-color':['get','color'],'line-width':['interpolate',['linear'],['zoom'],10,2,14,3],'line-opacity':1}},
- ...(rasters?[{id:'priorat-limits',type:'raster',source:'priorat-limits',minzoom:8,maxzoom:14,layout,paint:{'raster-opacity':0.8,'raster-fade-duration':0}},{id:'priorat-exclusion',type:'raster',source:'priorat-exclusion_zone',minzoom:8,maxzoom:14,layout,paint:{'raster-opacity':0.5,'raster-fade-duration':0}}] as LayerSpecification[]:[]),
+ {id:'priorat-outline-casing',type:'line',source:'priorat',minzoom:OUTLINE_ZOOM,layout,paint:{'line-color':halo,'line-width':['interpolate',['linear'],['zoom'],10,3.5,14,5],'line-opacity':0.9}},
+ {id:'priorat-outline',type:'line',source:'priorat',minzoom:OUTLINE_ZOOM,layout,paint:{'line-color':['get','color'],'line-width':['interpolate',['linear'],['zoom'],10,2,14,3],'line-opacity':1}},
+ ...(rasters?[{id:'priorat-limits',type:'raster',source:'priorat-limits',minzoom:OUTLINE_ZOOM,maxzoom:14,layout,paint:{'raster-opacity':0.8,'raster-fade-duration':0}},{id:'priorat-exclusion',type:'raster',source:'priorat-exclusion_zone',minzoom:OUTLINE_ZOOM,maxzoom:14,layout,paint:{'raster-opacity':0.5,'raster-fade-duration':0}}] as LayerSpecification[]:[]),
  {id:'priorat-classified-fill',type:'fill',source:'priorat-classified',minzoom:11,filter:['!=',['geometry-type'],'LineString'],layout,paint:{'fill-color':['match',['get','level'],5,P.wine,P.terracotta],'fill-opacity':0.65}},
  {id:'priorat-classified-outline',type:'line',source:'priorat-classified',minzoom:11,layout,paint:{'line-color':base==='satellite'?P.cream:P.wine,'line-width':2}},
  {id:'priorat-classified-warning',type:'line',source:'priorat-classified',minzoom:11,filter:['==',['get','geometry_valid'],false],layout,paint:{'line-color':P.gold,'line-width':2.5,'line-dasharray':[2,2]}},
- {id:'priorat-classified-pick',type:'line',source:'priorat-classified',layout,filter:['in',['get','id'],['literal',selected]],paint:{'line-color':C.selected,'line-width':C.selectedWidth}},
+ {id:'priorat-classified-pick',minzoom:OUTLINE_ZOOM,type:'line',source:'priorat-classified',layout,filter:['in',['get','id'],['literal',selected]],paint:{'line-color':C.selected,'line-width':C.selectedWidth}},
  {id:'priorat-classified-label',type:'symbol',source:'priorat-classified-labels',minzoom:11,layout:{...layout,'text-field':['get','name'],'text-font':[TYPE.bold],'text-size':14,'text-padding':12},paint:{'text-color':ink,'text-halo-color':halo,'text-halo-width':1.5}},
- {id:'priorat-pick',type:'line',source:'priorat',layout,filter:['in',['get','id'],['literal',selected]],paint:{'line-color':C.selected,'line-width':C.selectedWidth}},
- {id:'priorat-paratge-pick',type:'line',source:'priorat-paratges',layout,filter:['in',['get','id'],['literal',selected]],paint:{'line-color':C.selected,'line-width':C.selectedWidth}},
+ {id:'priorat-pick',minzoom:OUTLINE_ZOOM,type:'line',source:'priorat',layout,filter:['in',['get','id'],['literal',selected]],paint:{'line-color':C.selected,'line-width':C.selectedWidth}},
+ {id:'priorat-paratge-pick',minzoom:OUTLINE_ZOOM,type:'line',source:'priorat-paratges',layout,filter:['in',['get','id'],['literal',selected]],paint:{'line-color':C.selected,'line-width':C.selectedWidth}},
  {id:'priorat-paratge-label',type:'symbol',source:'priorat-paratges-labels',minzoom:13.5,layout:{...layout,'text-field':['get','name'],'text-font':[TYPE.italic],'text-size':13,'text-padding':24,'text-max-width':11},paint:{'text-color':ink,'text-halo-color':halo,'text-halo-width':1.2}},
  {id:'priorat-label',type:'symbol',source:'priorat-labels',minzoom:10,layout:{...layout,'text-field':['get','name'],'text-font':[TYPE.semibold],'text-size':16,'text-padding':12,'text-max-width':10},paint:{'text-color':ink,'text-halo-color':halo,'text-halo-width':1.5}},
  ];

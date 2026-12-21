@@ -45,7 +45,7 @@ try {
     width:m.getPaintProperty('selection-outline','line-width')};
   });
   assert.ok(retained.count>0,query+': geometry lost on zoom out');
-  assert.ok(retained.rendered>0,query+': no highlight drawn far away');
+  assert.equal(retained.rendered,0,query+': outline visible in overview');
   assert.equal(retained.width,3.5);
   console.log('PASS zoom-out',query,retained.count);
   if(query==='Roserock')await page.screenshot({path:'.tmp/shots/selection/field-far.png'});
@@ -75,6 +75,9 @@ try {
   await page.waitForFunction(name=>document.querySelector('.place h2')?.textContent===name,name);
   await waitSelection([unit.id],name);
   await page.evaluate(()=>{window.__map.jumpTo({zoom:5});});
+  await waitSelection([unit.id],name);
+  assert.equal(await page.evaluate(()=>window.__map.queryRenderedFeatures({layers:['selection-outline']}).length),0);
+  await page.evaluate(()=>window.__map.jumpTo({zoom:15}));
   await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['selection-outline']}).length>0);
   console.log('PASS geographic zoom-out',origin,name);
  }
