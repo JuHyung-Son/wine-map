@@ -1,7 +1,8 @@
+import { PALETTE as P, TYPE, withCasing, labelStyle, mapStops, CARTOGRAPHY as C } from "./cartography";
+import { classificationFills } from "./legendFilters";
 import type {SelectionGeometry} from "./selection";
 import {regionBoundaries,geographicalBoundaries,spainBasemap,overviewSatellite,regionalBackgrounds,regionalContext,DETAIL_OPACITY} from "./regionBoundaryLayers";
 import {prioratSources,prioratLayers,prioratBasemap} from "./prioratLayers";
-import { CARTOGRAPHY as C } from "./cartography";
 import { champagneSources, champagneLayers, type ChampagneMapData } from "./champagneLayers";
 import { terroirLayers } from "./terroirLayers";
 import { GEOLOGY_LAYERS, FRANCE_ELEVATION, REGION_LIST, AVA_REGIONS, type RegionConfig } from "../regions";
@@ -20,7 +21,7 @@ import { areaLayers, buildingLayers, extraLabelLayers, extraSources, groundLayer
 import { expandedIGNBounds, IGN_RELAY, retrySameOriginSources, viaRetry } from "./retry";
 import { franceStyle } from "./franceLayers";
 
-export type Basemap = "satellite" | "plan";
+export type Basemap = "satellite" | "atlas" | "plan";
 
 // Keep draped layers contiguous: each label interruption allocates another terrain texture per tile.
 const DRAPED_LAYER_TYPES = new Set(["background", "fill", "line", "raster", "hillshade", "color-relief"]);
@@ -55,6 +56,28 @@ export const DATA_BOUNDS: [number, number, number, number] = [3.25, 46.19, 5.09,
 export const BORDEAUX_BOUNDS: [number, number, number, number] = [-1.27, 44.19, 0.32, 45.58];
 
 export const TERRAIN_EXAGGERATION = 1.6;
+
+export function atlasStyle(): StyleSpecification {
+  return {version: 8, sources: {}, sky: sky("atlas"), layers: [
+    {id: "background", type: "background", paint: {"background-color": P.ivory}},
+  ]};
+}
+
+// Compose relief with the active region's DEM, below every wine overlay.
+function atlasRelief(): LayerSpecification[] {
+  return [
+    {id: "atlas-elevation", type: "color-relief", source: "hillshade", paint: {
+      "color-relief-opacity": 0.19,
+      "color-relief-color": ["interpolate", ["linear"], ["elevation"],
+        0, P.sage, 250, P.straw, 750, P.ochre, 1600, P.clay, 3000, P.ivory],
+    }},
+    {id: "hillshade", type: "hillshade", source: "hillshade", paint: {
+      "hillshade-method": "multidirectional", "hillshade-exaggeration": 0.48,
+      "hillshade-shadow-color": P.umber, "hillshade-highlight-color": P.cream,
+      "hillshade-accent-color": P.bronze,
+    }},
+  ];
+}
 
 export function satelliteStyle(): StyleSpecification {
   return {
@@ -123,7 +146,7 @@ const zoomed = (stops: Stops): ExpressionSpecification =>
  * Far out the villages read as a soft wash; premiers and grands fade in
  * around z10; close in the colour steps back so the vines show through.
  */
-const FILL: Record<Basemap, Stops> = {
+const FILL: Record<"satellite" | "plan", Stops> = {
   // regional areas drape a veil over the imagery: only a wash far out,
   // outlines when zoomed in
   satellite: [
@@ -186,6 +209,21 @@ export interface Pick {
 }
 
 export const EMPTY_FC: FeatureCollection = { type: "FeatureCollection", features: [] };
+// Selection and hover overlays retain their full strength above the context wash.
+export function fillScale(layers: LayerToggles, selected: string | null, pick: Pick) {
+  const focused = selected || Object.values(pick).some(ids => Array.isArray(ids) && ids.length > 0);
+  return layers.fillOpacity * (focused ? 0.52 : 1);
+}
+
+function scaleFill(layer: LayerSpecification): LayerSpecification {
+  if (layer.type !== "fill" || !classificationFills.has(layer.id)) return layer;
+  return {...layer, paint: {...layer.paint,
+    "fill-opacity": mapStops(layer.paint?.["fill-opacity"] ?? 1,
+      value => ["*", value as number, ["number", ["global-state", "fillScale"]]]),
+    "fill-opacity-transition": {duration: 160},
+  }};
+}
+
 export const EMPTY_PICK: Pick = { lieuxdits: [], bordeaux: [], rhone: [], ava: [], climats: [], point: EMPTY_FC };
 
 /** Filter matching any of the given climat ids. */
@@ -297,11 +335,11 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
 function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecification[] {
   const sat = base === "satellite";
   const layers: LayerSpecification[] = [];
-  if (!sat) {
+  if (base === "plan") {
     // mute the busy topographic base into a paper tone, then add relief
     // (imagery already carries its own shading)
     layers.push(
-      { id: "paper-wash", type: "fill", source: "wash", paint: { "fill-color": "#f7f1e6", "fill-opacity": 0.42 } },
+      { id: "paper-wash", type: "fill", source: "wash", paint: { "fill-color": P.ivory, "fill-opacity": 0.42 } },
       {
         id: "hillshade",
         type: "hillshade",
@@ -309,9 +347,9 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
         paint: {
           "hillshade-method": "multidirectional",
           "hillshade-exaggeration": 0.45,
-          "hillshade-shadow-color": "#5b4a3a",
+          "hillshade-shadow-color": P.umber,
           "hillshade-highlight-color": "#fffdf7",
-          "hillshade-accent-color": "#6d5a46",
+          "hillshade-accent-color": P.umber,
         },
       },
     );
@@ -327,7 +365,7 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
       layout: { "fill-sort-key": ["get", "s"], visibility: gradesVis },
       paint: {
         "fill-color": colorExpr(gradeColor),
-        "fill-opacity": zoomed(FILL[base]),
+        "fill-opacity": zoomed(FILL[sat ? "satellite" : "plan"]),
         "fill-opacity-transition": { duration: 300 },
         "fill-antialias": false,
       },
@@ -351,7 +389,7 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
       source: "climats",
       "source-layer": "aoc",
       filter: [">=", ["get", "g"], 2], // 1er and grand cru: see MapView setHover
-      paint: { "fill-color": sat ? "#fff4dc" : "#7a1631", "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], sat ? 0.22 : 0.14, 0] },
+      paint: { "fill-color": sat ? P.cream : P.wine, "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], sat ? 0.22 : 0.14, 0] },
     },
     {
       id: "aoc-outline",
@@ -406,7 +444,7 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
     ...areaLayers(sat, o.layers),
     ...champagneLayers(o.layers.grades, [...o.pick.champagne??[], ...o.pick.crus??[]], sat, o.layers.crus).filter(l=>l.type!=="symbol"),
     ...pickLayers(sat, o.pick),
-    ...buildingLayers(sat),
+    ...(base === "atlas" ? [] : buildingLayers(sat)),
   );
   return layers;
 }
@@ -421,7 +459,7 @@ function pickLayers(sat: boolean, p: Pick): LayerSpecification[] {
       "source-layer": "ld_line",
       filter: idsFilter(p.lieuxdits),
       layout: { "line-join": "round" },
-      paint: { "line-color": sat ? "#fff4dc" : "#2b0d16", "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.2, 16, 2.6], "line-dasharray": [3, 1.5] },
+      paint: { "line-color": sat ? P.cream : "#2b0d16", "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.2, 16, 2.6], "line-dasharray": [3, 1.5] },
     },
     {
       id: "rh-ld-pick",
@@ -461,14 +499,14 @@ function pickLayers(sat: boolean, p: Pick): LayerSpecification[] {
     {
       id: "pick-label", type:"symbol",source:"pick",
       filter:["has","name"],
-      layout:{"text-field":["get","name"],"text-font":["Source Sans Pro Semibold"],"text-size":15,"text-offset":[0,1.1],"text-anchor":"top","text-allow-overlap":true},
+      layout:{"text-field":["get","name"],"text-font":[TYPE.semibold],"text-size":15,"text-offset":[0,1.1],"text-anchor":"top","text-allow-overlap":true},
       paint:{"text-color":sat?C.text:C.ink,"text-halo-color":sat?C.halo:"#fff","text-halo-width":2},
     },
     {
       id: "pick-point",
       type: "circle",
       source: "pick",
-      paint: { "circle-radius": 9, "circle-color": "#32658a", "circle-stroke-color": C.selected, "circle-stroke-width": 3 },
+      paint: { "circle-radius": 9, "circle-color": P.shale, "circle-stroke-color": C.selected, "circle-stroke-width": 3 },
     },
   ];
 }
@@ -477,7 +515,7 @@ function pickLayers(sat: boolean, p: Pick): LayerSpecification[] {
 function labelLayers(base: Basemap): LayerSpecification[] {
   const sat = base === "satellite";
   const halo = sat ? "rgba(18,14,12,0.88)" : "rgba(255,252,245,0.96)";
-  const ink = sat ? "#fbf6ec" : "#3a1420";
+  const ink = sat ? C.text : C.ink;
   return [
     {
       id: "region-label",
@@ -487,13 +525,13 @@ function labelLayers(base: Basemap): LayerSpecification[] {
       maxzoom: 9.8,
       layout: {
         "text-field": ["get", "name"],
-        "text-font": ["literal", ["Source Sans Pro Semibold"]],
+        "text-font": ["literal", [TYPE.semibold]],
         "text-size": ["interpolate", ["linear"], ["zoom"], 7, 13, 10, 17],
         "text-letter-spacing": 0.12,
         "text-allow-overlap": false,
       },
       paint: {
-        "text-color": sat ? "#ffe9c2" : "#7a1631",
+        "text-color": sat ? "#ffe9c2" : P.wine,
         "text-halo-color": halo,
         "text-halo-width": 1.8,
         "text-opacity": ["interpolate", ["linear"], ["zoom"], 9.2, 1, 9.8, 0],
@@ -502,7 +540,7 @@ function labelLayers(base: Basemap): LayerSpecification[] {
     {
       id: "region-origin-label", type: "symbol", source: "regions",
       filter: ["all", ["has", "regionId"], [">=", ["zoom"], ["get", "minzoom"]]], minzoom: 5, maxzoom: 15,
-      layout: {"text-field":["format",["get","name"],{},"\n",{},["get","designation"],{"font-scale":0.6}],"text-font":["Source Sans Pro Semibold"],"text-size":["interpolate",["linear"],["zoom"],5,13,8,20,10.5,28,12.5,18,14,15],"text-padding":16},
+      layout: {"text-field":["format",["get","name"],{},"\n",{},["get","designation"],{"font-scale":0.6}],"text-font":[TYPE.semibold],"text-size":["interpolate",["linear"],["zoom"],5,13,8,20,10.5,28,12.5,18,14,15],"text-padding":16},
       paint: {"text-color":ink,"text-halo-color":halo,"text-halo-width":2},
     },
     {
@@ -515,7 +553,7 @@ function labelLayers(base: Basemap): LayerSpecification[] {
       filter: ["==", ["get", "g"], 1],
       layout: {
         "text-field": ["upcase", ["get", "n"]],
-        "text-font": ["literal", ["Source Sans Pro Semibold"]],
+        "text-font": ["literal", [TYPE.semibold]],
         "text-size": ["interpolate", ["linear"], ["zoom"], 9, 10, 12, 13, 15, 15],
         "text-letter-spacing": 0.09,
         "text-max-width": 9,
@@ -541,17 +579,17 @@ function labelLayers(base: Basemap): LayerSpecification[] {
           "match",
           ["get", "g"],
           3,
-          ["literal", ["Source Sans Pro Bold"]],
+          ["literal", [TYPE.bold]],
           2,
-          ["literal", ["Source Sans Pro Italic"]],
-          ["literal", ["Source Sans Pro Regular"]],
+          ["literal", [TYPE.italic]],
+          ["literal", [TYPE.regular]],
         ],
         "text-size": ["interpolate", ["linear"], ["zoom"], 11, ["match", ["get", "g"], 3, 11.5, 10], 16, ["match", ["get", "g"], 3, 17, 2, 14, 12]],
         "text-max-width": 7,
         "symbol-sort-key": ["-", 10, ["get", "g"]],
         "text-padding": 3,
       },
-      paint: { "text-color": ink, "text-halo-color": halo, "text-halo-width": 1.4, "text-halo-blur": 0.4 },
+      paint: { "text-color": ink, "text-halo-color": halo, "text-halo-width": 1.4, "text-halo-blur": TYPE.blur },
     },
   ];
 }
@@ -589,7 +627,7 @@ function profileLayers(): LayerSpecification[] {
       filter: ["==", ["geometry-type"], "Point"],
       paint: {
         "circle-radius": ["case", ["to-boolean", ["get", "hover"]], 7, 5],
-        "circle-color": ["case", ["to-boolean", ["get", "hover"]], "#ffd166", "#ffffff"],
+        "circle-color": ["case", ["to-boolean", ["get", "hover"]], P.gold, "#ffffff"],
         "circle-stroke-color": "#1b1215",
         "circle-stroke-width": 2,
         "circle-pitch-alignment": "map",
@@ -600,7 +638,7 @@ function profileLayers(): LayerSpecification[] {
 
 export function sky(base: Basemap): SkySpecification {
   return {
-    "sky-color": base === "satellite" ? "#9fbfdc" : "#c9dbe9",
+    "sky-color": base === "atlas" ? "#d6d1c5" : base === "satellite" ? "#9fbfdc" : "#c9dbe9",
     "horizon-color": "#f2e8d8",
     "fog-color": "#ece3d3",
     "sky-horizon-blend": 0.6,
@@ -640,11 +678,14 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
     geology[g.id] = {type:"geojson", attribution:g.attribution,
       data:o.layers.soil ? g.url : {type:"FeatureCollection",features:[]}};
   }
-  const plans = regionalBackgrounds(REGION_LIST, base);
+  const empty = {sources:{}, layers:[]};
+  const plans = base === "atlas" ? empty : regionalBackgrounds(REGION_LIST, base);
+  const spain = base === "atlas" ? empty : spainBasemap(base);
+  const priorat = base !== "atlas" && o.config?.priorat ? prioratBasemap(base) : empty;
   const context = regionalContext(REGION_LIST, base === "satellite");
   const terroir = terroirLayers(REGION_LIST, o.layers.terroir);
   const france = franceStyle(!!o.franceAvailable, o.layers.grades, o.pick.france ?? [], base);
-  const detailLayer = (layer: LayerSpecification): LayerSpecification => base === "satellite" && layer.type === "raster" ? {...layer,minzoom:Math.max(10,layer.minzoom??0),paint:{...layer.paint,"raster-opacity":DETAIL_OPACITY}} : layer;
+  const detailLayer = (layer: LayerSpecification): LayerSpecification => base === "satellite" && layer.type === "raster" ? {...layer,minzoom:Math.max(10,layer.minzoom??0),paint:{...layer.paint,...(layer.id === "ortho" ? {} : {"raster-saturation": -0.18}),"raster-opacity":DETAIL_OPACITY}} : layer;
   const baseSources = Object.fromEntries(
     Object.entries(baseStyle.sources).map(([k, source]) => {
       // The relay's per-region coverage mask keeps the gaps in this bbox inert.
@@ -656,6 +697,8 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
     ]; }),
   ) as Record<string, SourceSpecification>;
   const sources = overlaySources(o);
+  // 3D building footprints are a separate PLAN.IGN dependency.
+  if (base === "atlas") delete sources.bati;
   // Shared French layers stay inert outside their bounds; do not show their
   // credits on a US map (nor TTB credits on a French map).
   const us = o.config?.basemapProvider === "usgs";
@@ -668,24 +711,26 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
   const split = firstSymbol < 0 ? baseStyle.layers.length : firstSymbol;
   return {
     ...baseStyle,
+    state: {...baseStyle.state, fillScale: {default: fillScale(o.layers, o.selected, o.pick)}},
     ...(typeof baseStyle.sprite === "string" ? { sprite: toRelay(baseStyle.sprite) } : {}),
-    // self-hosted Source Sans Pro glyphs (public/fonts) for both basemaps
+    // self-hosted Source Sans Pro glyphs (public/fonts) for every basemap
     glyphs: `${o.origin}/fonts/{fontstack}/{range}.pbf`,
     // MapLibre never retries a failed tile: every same-origin tile source goes through the retrying protocol.
-    sources: retrySameOriginSources({ ...overview.sources, ...baseSources, ...sources, ...plans.sources, ...geology, ...context.sources, ...spainBasemap(base).sources, ...boundaries.sources, ...geography.sources, ...origins.sources, ...subzones.sources, ...terroir.sources, ...france.sources, ...(o.config?.priorat ? prioratBasemap(base).sources : {}) } as Record<string, SourceSpecification & { tiles?: string[] }>, o.origin) as Record<string, SourceSpecification>,
+    sources: retrySameOriginSources({ ...overview.sources, ...baseSources, ...sources, ...plans.sources, ...geology, ...context.sources, ...spain.sources, ...boundaries.sources, ...geography.sources, ...origins.sources, ...subzones.sources, ...terroir.sources, ...france.sources, ...priorat.sources } as Record<string, SourceSpecification & { tiles?: string[] }>, o.origin) as Record<string, SourceSpecification>,
     layers: [
       ...baseStyle.layers.slice(0, split).filter(l=>l.type==="background"),
+      ...(base === "atlas" ? atlasRelief() : []),
       ...overview.layers,
       ...baseStyle.layers.slice(0, split).filter(l=>l.type!=="background").map(detailLayer),
-      ...spainBasemap(base).layers,
-      ...plans.layers,
-      ...(o.config?.priorat ? prioratBasemap(base).layers.map(detailLayer) : []),
+      ...spain.layers.map(detailLayer),
+      ...plans.layers.map(detailLayer),
+      ...priorat.layers.map(detailLayer),
       ...context.layers.filter(l=>l.type==="fill"),
       ...GEOLOGY_LAYERS.map(g => ({
         id:g.id, source:g.id, type:"fill" as const, minzoom:10,
         layout:{visibility:o.layers.soil ? "visible" as const : "none" as const},
         paint:{
-          "fill-color":["match",["get","group"], ...g.legend.items.flatMap(([color,label])=>[label,color]), "#d8d8d8"] as unknown as ExpressionSpecification,
+          "fill-color":["match",["get","group"], ...g.legend.items.flatMap(([color,label])=>[label,color]), P.dust] as unknown as ExpressionSpecification,
           "fill-opacity":o.layers.soilOpacity, "fill-antialias":false,
         },
       })),
@@ -714,16 +759,19 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
       ...labelLayers(base).filter(l=>l.id==="region-origin-label"),
       ...france.layers.filter(l=>l.type==="symbol"),
       {id:"selection-fill",type:"fill" as const,source:"selection-area",paint:{"fill-color":C.selected,"fill-opacity":0.22}},
-      {id:"selection-outline-casing",type:"line" as const,source:"selection-line",paint:{"line-color":"#26362f","line-width":6,"line-opacity":0.7}},
+      {id:"selection-outline-casing",type:"line" as const,source:"selection-line",paint:{"line-color":base === "satellite" ? P.charcoal : P.ivory,"line-width":6,"line-opacity":0.7}},
       {id:"selection-outline",type:"line" as const,source:"selection-line",paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
       ...profileLayers(),
-    ].sort((a, b) => Number(!DRAPED_LAYER_TYPES.has(a.type)) - Number(!DRAPED_LAYER_TYPES.has(b.type))),
+    ].flatMap(layer => withCasing(layer, base === "satellite"))
+      .map(layer => labelStyle(scaleFill(layer), base === "satellite"))
+      .sort((a, b) => Number(!DRAPED_LAYER_TYPES.has(a.type)) - Number(!DRAPED_LAYER_TYPES.has(b.type))),
     sky: sky(base),
     terrain: o.terrain ? { source: "terrain", exaggeration: TERRAIN_EXAGGERATION } : undefined,
   };
 }
 
 export function usgsStyle(base: Basemap): StyleSpecification {
+ if (base === "atlas") return atlasStyle();
  const service = base === "satellite" ? "us-imagery" : "us-topo";
  return {version:8, sources:{usgs:{type:"raster",tiles:[`/ign/maps/${service}/{z}/{x}/{y}`],tileSize:256,maxzoom:16,bounds:[-126,24,-66,50],
  attribution:'<a href="https://www.usgs.gov/the-national-map-data-delivery">USGS The National Map / USDA NAIP</a>'}},
@@ -734,11 +782,11 @@ export function avaLayers(_config: RegionConfig | undefined, shown: boolean, pic
  const broad: ExpressionSpecification = ["boolean", ["get", "broad"], false];
  const visibility = shown ? "visible" : "none";
  // Primary region comes from the source data, never the selected navigation tab.
- const color = ["match", ["get", "region"], ...AVA_REGIONS.flatMap(r => [r.id, r.avaColor!]), "#888888"] as unknown as ExpressionSpecification;
- const line: ExpressionSpecification = sat ? ["interpolate", ["linear"], 0.5, 0, color, 1, "#fff2e7"] : color;
+ const color = ["match", ["get", "region"], ...AVA_REGIONS.flatMap(r => [r.id, r.avaColor!]), P.stone] as unknown as ExpressionSpecification;
+ const line: ExpressionSpecification = sat ? ["interpolate", ["linear"], 0.5, 0, color, 1, P.cream] : color;
  const boundaryColor = sat ? ["match", ["get", "region"], ...AVA_REGIONS.filter(r => r.avaBoundaryColor).flatMap(r => [r.id, r.avaBoundaryColor!]), line] as unknown as ExpressionSpecification : line;
  const widthBoost: ExpressionSpecification | number = sat ? ["match", ["get", "region"], ...AVA_REGIONS.filter(r => r.avaBoundaryWidthBoost).flatMap(r => [r.id, r.avaBoundaryWidthBoost!]), 0] as unknown as ExpressionSpecification : 0;
- const halo = sat ? C.halo : "#fffdf9";
+ const halo = sat ? C.halo : P.ivory;
  // Containing AVAs (broad) are outline only. Leaves keep a crisp stroke; parents thin out and fade as the zoom increases.
  // line-sort-key draws the leaf stroke above a parent that shares an edge.
  const above: ExpressionSpecification = ["case", broad, 0, 1];
@@ -748,11 +796,11 @@ export function avaLayers(_config: RegionConfig | undefined, shown: boolean, pic
   {id:"ava-region-fill",type:"fill",source:"ava-region-fills",layout:{visibility},paint:{"fill-color":color,"fill-opacity":["interpolate",["linear"],["zoom"],7,.42,9,.42,13,.25,17,.1]}},
   // Every original polygon stays a transparent hit target, including parents outside any leaf.
   {id:"ava-fill",type:"fill",source:"ava",layout:{visibility,"fill-sort-key":["get","s"]},paint:{"fill-opacity":0}},
-  {id:"ava-outline-casing",type:"line",source:"ava",layout:{visibility,"line-sort-key":above},paint:{"line-color":sat?"#26362f":halo,"line-width":["interpolate",["linear"],["zoom"],7,["case",broad,1.1,2.2],10,["case",broad,.45,2.4],14,["case",broad,0,2.4]],"line-opacity":["interpolate",["linear"],["zoom"],7,["case",broad,.2,.38],10,["case",broad,.08,.38],14,["case",broad,0,.32]]}},
+  {id:"ava-outline-casing",type:"line",source:"ava",layout:{visibility,"line-sort-key":above},paint:{"line-color":sat?P.charcoal:halo,"line-width":["interpolate",["linear"],["zoom"],7,["case",broad,1.1,2.2],10,["case",broad,.45,2.4],14,["case",broad,0,2.4]],"line-opacity":["interpolate",["linear"],["zoom"],7,["case",broad,.2,.38],10,["case",broad,.08,.38],14,["case",broad,0,.32]]}},
   {id:"ava-outline",type:"line",source:"ava",layout:{visibility,"line-sort-key":above},paint:{"line-color":boundaryColor,"line-width":["interpolate",["linear"],["zoom"],7,["case",broad,.9,leafW(1.2)],10,["case",broad,.55,leafW(1.4)],13,["case",broad,.3,leafW(1.55)],16,["case",broad,.12,leafW(1.6)]],"line-opacity":["interpolate",["linear"],["zoom"],7,["case",broad,.5,.95],10,["case",broad,.28,.95],13,["case",broad,.1,.92],16,["case",broad,.04,.9]]}},
-  {id:"ava-label",type:"symbol",source:"ava-region-label",filter:["!",broad],minzoom:8,layout:{visibility,"text-field":["get","name"],"text-font":["Source Sans Pro Semibold"],"text-size":14,"text-padding":10},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
-  {id:"ava-parent-label",type:"symbol",source:"ava-region-label",filter:broad,maxzoom:10.5,layout:{visibility,"text-field":["get","name"],"text-font":["Source Sans Pro Semibold"],"text-size":16,"text-padding":12},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
-  {id:"ava-selected-label",type:"symbol",source:"ava-region-label",filter:idsFilter(picked),layout:{visibility,"text-field":["get","name"],"text-font":["Source Sans Pro Semibold"],"text-size":16,"text-padding":12},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
+  {id:"ava-label",type:"symbol",source:"ava-region-label",filter:["!",broad],minzoom:8,layout:{visibility,"text-field":["get","name"],"text-font":[TYPE.semibold],"text-size":14,"text-padding":10},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
+  {id:"ava-parent-label",type:"symbol",source:"ava-region-label",filter:broad,maxzoom:10.5,layout:{visibility,"text-field":["get","name"],"text-font":[TYPE.semibold],"text-size":16,"text-padding":12},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
+  {id:"ava-selected-label",type:"symbol",source:"ava-region-label",filter:idsFilter(picked),layout:{visibility,"text-field":["get","name"],"text-font":[TYPE.semibold],"text-size":16,"text-padding":12},paint:{"text-color":sat?C.text:C.ink,"text-halo-color":halo,"text-halo-width":1.5}},
   {id:"ava-pick",type:"line",source:"ava",layout:{visibility},filter:idsFilter(picked),paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
   {id:"ava-hover",type:"line",source:"ava",layout:{visibility},filter:idsFilter([]),paint:{"line-color":sat?C.hover:C.ink,"line-width":C.hoverWidth}},
  ];
@@ -769,8 +817,8 @@ export function vineyardLayers(shown:boolean, picked:string[], base:Basemap):Lay
   {id:"vineyard-fill",type:"fill",source:"us-vineyards",minzoom:12,filter:visiblePolygon,layout,paint:{"fill-color":color,"fill-opacity":0.05}},
   {id:"vineyard-line",type:"line",source:"us-vineyards",minzoom:12,filter:visiblePolygon,layout,paint:{"line-color":color,"line-width":["interpolate",["linear"],["zoom"],12,0.5,17,1.4],"line-dasharray":["case",["==",["get","location_method"],"map-registration"],["literal",[3,2]],["literal",[1,0]]]}},
   // Unconfirmed candidate areas use an open circle. A leading "?" in the name read as a missing glyph; Source Sans Pro does include ≈ (U+2248) for registered estimates.
-  {id:"vineyard-dot",type:"circle",source:"us-vineyards",minzoom:9,filter:["all",["==",["get","location_kind"],"point"],pointVisibility],layout,paint:{"circle-radius":["case",["==",["get","location_method"],"area-estimate"],5.5,4],"circle-color":color,"circle-opacity":["case",["==",["get","location_method"],"area-estimate"],0,1],"circle-stroke-color":["case",["==",["get","location_method"],"area-estimate"],color,base==="satellite"?"#17232b":"#fff"],"circle-stroke-width":["case",["==",["get","location_method"],"area-estimate"],1.75,1.5]}},
-  {id:"vineyard-label",type:"symbol",source:"us-vineyards",minzoom:9,filter:["all",["==",["geometry-type"],"Point"],pointVisibility],layout:{...layout,"text-field":["concat",["case",["in",["get","location_method"],["literal",["map-registration","google-maps"]]],"≈ ",""],["coalesce",["get","catalog_name"],["get","name"]],["case",["!=",["coalesce",["get","location_label"],""],""],["concat"," · ",["get","location_label"]],""]],"text-font":["Source Sans Pro Semibold"],"text-size":13,"text-padding":12,"text-offset":[0,0.7],"text-anchor":"top"},paint:{"text-color":base==="satellite"?"#fff":"#302426","text-halo-color":base==="satellite"?"#17232b":"#fff","text-halo-width":2}},
+  {id:"vineyard-dot",type:"circle",source:"us-vineyards",minzoom:9,filter:["all",["==",["get","location_kind"],"point"],pointVisibility],layout,paint:{"circle-radius":["case",["==",["get","location_method"],"area-estimate"],5.5,4],"circle-color":color,"circle-opacity":["case",["==",["get","location_method"],"area-estimate"],0,1],"circle-stroke-color":["case",["==",["get","location_method"],"area-estimate"],color,base==="satellite"?P.charcoal:"#fff"],"circle-stroke-width":["case",["==",["get","location_method"],"area-estimate"],1.75,1.5]}},
+  {id:"vineyard-label",type:"symbol",source:"us-vineyards",minzoom:9,filter:["all",["==",["geometry-type"],"Point"],pointVisibility],layout:{...layout,"text-field":["concat",["case",["in",["get","location_method"],["literal",["map-registration","google-maps"]]],"≈ ",""],["coalesce",["get","catalog_name"],["get","name"]],["case",["!=",["coalesce",["get","location_label"],""],""],["concat"," · ",["get","location_label"]],""]],"text-font":[TYPE.semibold],"text-size":13,"text-padding":12,"text-offset":[0,0.7],"text-anchor":"top"},paint:{"text-color":base==="satellite"?"#fff":P.umber,"text-halo-color":base==="satellite"?P.charcoal:"#fff","text-halo-width":2}},
   {id:"vineyard-pick",type:"line" as const,source:"selection-line",layout:{visibility:"visible"},filter:["all",polygon,vineyardPickFilter(picked)],paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
   {id:"vineyard-point-pick",type:"circle",source:"selection-area",layout:{visibility:"visible"},filter:["all",["==",["get","location_kind"],"point"],vineyardPickFilter(picked)],paint:{"circle-radius":7,"circle-color":"transparent","circle-stroke-color":C.selected,"circle-stroke-width":C.selectedWidth}},
  ];

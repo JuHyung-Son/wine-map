@@ -15,7 +15,7 @@ try {
   await ctx.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.__sceneLink=text}},configurable:true}));
   const p=await ctx.newPage(), errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(`${base}/?debug&lang=${mobile?'en':'ko'}`);await idle(p);
-  await p.locator('.layer-tile').click();await p.locator('.layer-group').first().locator('button').nth(1).click();
+  await p.locator('.layer-tile').click();await p.locator('.layer-group').first().locator('button').last().click();
   await p.locator('.layer-checks label').filter({hasText:/리외디 경계|Lieu-dit/}).locator('input').uncheck();await p.locator('.layer-tile').click();await idle(p);
   if(!mobile){await p.locator('input[type=search]').fill('romanee conti');await p.locator('#search-results button').first().click();await idle(p);}
   await p.evaluate(()=>window.__map.jumpTo({center:[4.955,47.18],zoom:13.4,bearing:18,pitch:35}));await idle(p);
@@ -39,7 +39,7 @@ try {
   const r=await recipient.newPage();await r.goto(link+'?debug');await idle(r);await r.reload();await idle(r);
   assert.equal(await r.locator('html').getAttribute('lang'),mobile?'en':'ko');
   assert.deepEqual(await r.evaluate(()=>[localStorage.getItem('winegis.basemap'),localStorage.getItem('winegis.language')]),['satellite','en']);
-  await r.locator('.layer-tile').click();assert.equal(await r.locator('.layer-group').first().locator('button').nth(1).getAttribute('aria-checked'),'true');assert.equal(await r.locator('.layer-checks label').filter({hasText:/리외디 경계|Lieu-dit/}).locator('input').isChecked(),false);
+  await r.locator('.layer-tile').click();assert.equal(await r.locator('.layer-group').first().locator('button').last().getAttribute('aria-checked'),'true');assert.equal(await r.locator('.layer-checks label').filter({hasText:/리외디 경계|Lieu-dit/}).locator('input').isChecked(),false);
   await recipient.close();
   await p.locator('.search-bar > button').first().click();await p.locator('.library-tabs button').filter({hasText:/^장면$|^Scenes$/}).click();await p.locator('.scene-row button[aria-expanded]').click();await p.locator('.library button[aria-label^="장면 삭제"],.library button[aria-label^="Delete scene"]').click();assert.equal(await p.locator('.library .scene-open').count(),0);await p.reload();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('winegis.scenes.v1')).saved.length),0);
   assert.deepEqual(errors,[]);await ctx.close();console.log('PASS scene roundtrip',mobile?'mobile en':'desktop ko');

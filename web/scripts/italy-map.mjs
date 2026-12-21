@@ -69,7 +69,7 @@ try {
   await page.locator('.place .origin-facts').waitFor();
   await page.locator('.place-close').click();
   await page.getByRole('button',{name:lang==='ko'?'레이어':'Layers',exact:true}).click();
-  await page.getByRole('radio',{name:lang==='ko'?'지도':'Map',exact:true}).click();
+  await page.getByRole('radio',{name:lang==='ko'?'지도':'Plan',exact:true}).click();
   await page.waitForFunction(()=>!!window.__map.getSource('italy-plan'));
   assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'plan');
   await page.keyboard.press('Escape');

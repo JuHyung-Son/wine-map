@@ -32,7 +32,7 @@ it('paints each dissolved region once and keeps original AVAs as hit targets',()
   expect(parent.maxzoom).toBe(10.5);expect(local.minzoom).toBe(8);
   expect(layers.find(l=>l.id==='ava-fill')?.paint).toEqual({'fill-opacity':0});
   const fill=layers.find(l=>l.id==='ava-region-fill')?.paint;
-  expect(fill).toMatchObject({'fill-color':['match',['get','region'],'napa','#c66b4d','sonoma','#d78b4d','willamette','#ae7957','#888888']});
+  expect(fill).toMatchObject({'fill-color':['match',['get','region'],'napa','#b46149','sonoma','#c99850','willamette','#a35e71','#a6a09a']});
   expect(fill).toMatchObject({'fill-opacity':['interpolate',['linear'],['zoom'],7,.42,9,.42,13,.25,17,.1]});
   expect(layers.find(l=>l.id==='ava-selected-fill')).toBeUndefined(); // Shared retained selection fill replaces regional stacking.
   expect(avaLayers(REGIONS[id],false,[]).every(l=>l.layout?.visibility==='none')).toBe(true);
@@ -41,7 +41,7 @@ it('paints each dissolved region once and keeps original AVAs as hit targets',()
 it('uses readable ink on the light basemap and no white hover outline',()=>{
  const layers=avaLayers(REGIONS.napa,true,[],'plan');
  expect(JSON.stringify(layers.find(l=>l.id==='ava-outline')?.paint)).toContain('["get","region"]');
- expect(JSON.stringify(layers.find(l=>l.id==='ava-label')?.paint)).toContain('"text-halo-color":"#fffdf9"');
+ expect(JSON.stringify(layers.find(l=>l.id==='ava-label')?.paint)).toContain('"text-halo-color":"#f3ede2"');
  expect(layers.find(l=>l.id==='ava-hover')?.paint).toMatchObject({'line-width':1.6});
 });
 

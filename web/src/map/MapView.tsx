@@ -30,6 +30,8 @@ import {
   MAX_BOUNDS, usgsStyle,
   NO_SELECTION,
   PLAN_STYLE_URL,
+  atlasStyle,
+  fillScale,
   satelliteStyle,
   TERRAIN_EXAGGERATION,
   idsFilter, vineyardPickFilter,
@@ -241,8 +243,15 @@ let planStyle: Promise<StyleSpecification> | null = null;
 maplibregl.setWorkerUrl(workerUrl);
 registerRetryProtocol(maplibregl);
 
-function baseStyle(b: Basemap): Promise<StyleSpecification> {
-  if (b === "satellite") return Promise.resolve(satelliteStyle());
+function localBase(b: Basemap, config: RegionConfig) {
+  if (config.basemapProvider === "usgs") return usgsStyle(b);
+  if (b === "atlas") return atlasStyle();
+  return b === "satellite" ? satelliteStyle() : null;
+}
+
+function baseStyle(b: Basemap, config: RegionConfig): Promise<StyleSpecification> {
+  const local = localBase(b, config);
+  if (local) return Promise.resolve(local);
   planStyle ??= fetch(PLAN_STYLE_URL).then((r) => {
     if (!r.ok) throw new Error(`Plan IGN style: ${r.status}`);
     return r.json() as Promise<StyleSpecification>;
@@ -325,9 +334,10 @@ export function MapView(props: Props) {
     const touch = window.matchMedia("(pointer: coarse)").matches;
     let map: MLMap;
     try {
+      const initial = localBase(basemap, props.config);
       map = new maplibregl.Map({
       container: container.current,
-      style: props.config.basemapProvider === "usgs" ? compose(usgsStyle(basemap), basemap, overlays()) : basemap === "satellite" ? compose(satelliteStyle(), "satellite", overlays()) : {version:8,sources:{},layers:[]},
+      style: initial ? compose(initial, basemap, overlays()) : {version:8,sources:{},layers:[]},
       center: [4.86, 47.12],
       zoom: 9.3,
       ...(props.initialBounds ? {bounds:props.initialBounds,fitBoundsOptions:{padding:
@@ -689,13 +699,13 @@ export function MapView(props: Props) {
   // Navigation within a shared DEM does not require a style diff.
   const sourceKey = props.config.elevation?.tiles ?? props.config.id;
   const styleKey = `${basemap}:${sourceKey}:${props.terrainAvailable}:${!!props.config.priorat}:${!!props.franceAvailable}:${props.layers.terroir}`;
-  const appliedBase = useRef(props.config.basemapProvider === "usgs" || basemap === "satellite" ? styleKey : "");
+  const appliedBase = useRef(props.config.basemapProvider === "usgs" || basemap !== "plan" ? styleKey : "");
   useEffect(() => {
     const key = styleKey;
     if (key === appliedBase.current && props.sceneReload === appliedReload.current) { props.onStyleBusy?.(false); return; }
     let cancelled = false;
     props.onStyleBusy?.(true);
-    (props.config.basemapProvider === "usgs" ? Promise.resolve(usgsStyle(basemap)) : baseStyle(basemap)).then((s) => {
+    baseStyle(basemap, props.config).then((s) => {
       if (cancelled || !mapRef.current) return;
       resetHover.current();
       const map = mapRef.current;
@@ -708,7 +718,7 @@ export function MapView(props: Props) {
       }
       clearSunlight(map, map.getLayer("hillshade") ? "plan" : "satellite");
       map.setStyle(next);
-      // Successful style diffs do not fire style.load.
+      // Reapply the live sun position after changing the underlying relief.
       scheduleSunlight();
       appliedBase.current = key;
       appliedReload.current = props.sceneReload;
@@ -926,11 +936,20 @@ export function MapView(props: Props) {
     whenReady(map, () => map.getLayer("aoc-compare") && map.setFilter("aoc-compare", idsFilter(state.current.compare)));
   }, [compare]);
 
+  useEffect(() => {
+    const map = mapRef.current;
+    if (map) whenReady(map, () => {
+      const {layers, selected, pick} = state.current;
+      map.setGlobalStateProperty("fillScale", fillScale(layers, selected, pick));
+    });
+  }, [props.layers.fillOpacity, selected, props.pick]);
+
   // Layer card toggles and the château markers.
   useEffect(() => {
     const map = mapRef.current;
     if (map) whenReady(map, () => applyToggles(map, state.current.layers, GEOLOGY_LAYERS));
-  }, [props.layers]);
+  }, [props.layers.grades, props.layers.vineyards, props.layers.lieuxdits, props.layers.soil,
+    props.layers.soilOpacity, props.layers.hydro, props.layers.domaines, props.layers.crus]);
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -946,7 +965,7 @@ export function MapView(props: Props) {
   useEffect(() => {
     const map = mapRef.current;
     if (map?.getLayer("aoc-fill")) applyLegendFilters(map, props.config, props.legendFilters, props.layers);
-  }, [props.config, props.legendFilters, props.layers]);
+  }, [props.config, props.legendFilters, props.layers.grades, props.layers.crus]);
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !props.franceAvailable) return;

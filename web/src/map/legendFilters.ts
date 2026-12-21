@@ -1,4 +1,6 @@
 import type { ExpressionSpecification as Expr, Map as MLMap } from "maplibre-gl";
+import { mapStops, CRU_KEYS, ZONE_KEYS } from "./cartography";
+import { PRIORAT_LEGEND_KEYS } from "../priorat";
 import { GRADES, gradeIndex } from "../grades";
 import { REGION_LIST, type LegendRow, type RegionConfig } from "../regions";
 import { RHONE_CATEGORIES } from "../rhone";
@@ -45,16 +47,22 @@ export function legendToggleTargets(r: RegionConfig): ToggleTarget[] {
     case "district":
       return BX_REGION_LEGEND.map(([id], i) => target(row.items[i][0], id, [...pair("bx"), "bx-exclusive-fill"], equal("r", id)));
     case "cru":
-      return row.items.map(([color]) => target(color, color, r.pointLegendLayers!, equal("color", color)));
+      return row.items.map(([color], i) => {
+        const key = CRU_KEYS[i];
+        return target(color, key, r.pointLegendLayers!, equal("color", key));
+      });
     case "zone":
-      return row.items.slice(1).map(([color]) => target(color, color, r.legendLayers, equal("color", color)));
+      return row.items.slice(1).map(([color], i) => {
+        const key = ZONE_KEYS[i];
+        return target(color, key, r.legendLayers, equal("color", key));
+      });
     case "do": {
       const origins = ["rias-baixas", "ribeira-sacra", "ribeiro", "valdeorras", "monterrei"];
       const layers = [...r.legendLayers, ...pair(r.geographicalBoundaries!.id + "-geography")];
       return row.items.map(([color], i) => target(color, origins[i], layers, equal("origin_id", origins[i])));
     }
     case "village":
-      return row.items.map(([color]) => target(color, color, [...r.legendLayers, "priorat-outline-casing"], equal("color", color)));
+      return row.items.map(([color], i) => target(color, PRIORAT_LEGEND_KEYS[i], r.legendLayers, equal("color", color)));
     default:
       return [];
   }
@@ -72,16 +80,15 @@ export function withLegendKeys(r: RegionConfig, row: LegendRow, detail = false):
   return Object.keys(keys).length ? { ...row, toggleKeys: keys } : row;
 }
 
-const fills = new Set(["aoc-fill", "rh-fill", "bx-fill", "bx-exclusive-fill", "france-fill",
+export const classificationFills = new Set(["aoc-fill", "rh-fill", "bx-fill", "bx-exclusive-fill", "france-fill",
   "cp-commune", "cp-cru-fill", "ava-region-fill", "priorat-fill", "priorat-classified-fill"]);
 const parents = new Map<string, Expr | true>([
   ["ava-outline", ["boolean", ["get", "broad"], false]],
-  ["ava-outline-casing", ["boolean", ["get", "broad"], false]],
   ["ava-parent-label", true], ["bx-parent-outline", true],
 ]);
 for (const r of REGION_LIST) {
-  if (r.boundary) fills.add(r.id + "-boundary-fill");
-  if (r.geographicalBoundaries) fills.add(r.geographicalBoundaries.id + "-geography-fill");
+  if (r.boundary) classificationFills.add(r.id + "-boundary-fill");
+  if (r.geographicalBoundaries) classificationFills.add(r.geographicalBoundaries.id + "-geography-fill");
   if (r.classification === "zone" || (r.classification === "gi" && r.geographicalBoundaries)) {
     for (const id of pair(r.id + "-boundary")) {
       // The DOCa ring is the only Rioja feature without a zone colour.
@@ -92,7 +99,7 @@ for (const r of REGION_LIST) {
 
 export function legendControls(visible: string[]) {
   return {
-    boundary: visible.some(id => fills.has(id) || fills.has(id.replace(/-outline$/, "-fill")) ||
+    boundary: visible.some(id => classificationFills.has(id) || classificationFills.has(id.replace(/-outline$/, "-fill")) ||
       id === "ava-fill" || id === "ava-outline" || id === "cp-commune-outline" || id === "bx-parent-outline"),
     parents: visible.some(id => parents.has(id) || id === "ava-fill" || id === "bx-fill" || id === "bx-exclusive-fill" || id === "bx-outline"),
   };
@@ -101,11 +108,7 @@ export function legendControls(visible: string[]) {
 // MapLibre requires zoom interpolation at the root. Mask its outputs, not the camera expression.
 function masked(original: unknown, conditions: Expr[]): Expr {
   const hidden = conditions.length === 1 ? conditions[0] : ["any", ...conditions];
-  const mask = (value: unknown) => ["*", value, ["case", hidden, 0, 1]];
-  if (Array.isArray(original) && original[0] === "interpolate" && original[2][0] === "zoom") {
-    return original.map((value, i) => i >= 4 && i % 2 === 0 ? mask(value) : value) as Expr;
-  }
-  return mask(original ?? 1) as Expr;
+  return mapStops(original ?? 1, value => ["*", value as number, ["case", hidden as Expr, 0, 1]]);
 }
 
 type Opacity = "fill-opacity" | "line-opacity" | "text-opacity";
@@ -121,17 +124,18 @@ export function applyLegendFilters(map: MLMap, _region: RegionConfig, f: LegendF
   const masks = new Map<string, Expr[] | true>();
   function hide(id: string, match: Expr | true) {
     if (!(id.startsWith("cp-cru-") ? layers.crus : layers.grades)) return;
+    if (id.endsWith("-outline")) hide(id + "-casing", match);
     const current = masks.get(id);
     if (current !== true) masks.set(id, match === true ? true : [...(current ?? []), match]);
   }
-  if (f.boundary === "outline") for (const id of fills) hide(id, true);
+  if (f.boundary === "outline") for (const id of classificationFills) hide(id, true);
   if (!f.parents) parents.forEach((match, id) => hide(id, match));
   for (const t of targets) {
     if (f.hidden.includes(t.key)) for (const id of t.layers) hide(id, t.match);
   }
   for (const id of new Set([...saved.keys(), ...masks.keys()])) {
     if (!map.getLayer(id)) continue;
-    const property: Opacity = fills.has(id) ? "fill-opacity" : id === "ava-parent-label" ? "text-opacity" : "line-opacity";
+    const property: Opacity = classificationFills.has(id) ? "fill-opacity" : id === "ava-parent-label" ? "text-opacity" : "line-opacity";
     if (!saved.has(id)) {
       saved.set(id, map.getPaintProperty(id, property) as number | Expr | undefined);
       // Terrain caches the first frame of a fade. Apply both hide and restore in one frame.

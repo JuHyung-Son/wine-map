@@ -58,7 +58,7 @@ try {
     for (const plan of [false, true]) {
       if (plan) {
         await page.locator(".layer-tile").click();
-        await page.locator(".layer-card .layer-group").first().getByRole("radio").nth(1).click();
+        await page.locator(".layer-card .layer-group").first().getByRole("radio").last().click();
         if (await page.locator(".layers.open").count()) await page.locator(".layer-tile").click();
         await page.waitForFunction(id => {
           const m = window.__map;

@@ -1,6 +1,6 @@
+import { PALETTE as P, TYPE } from "./cartography";
 import {applyParcelVisibility} from "./parcelScale";
 import {applyProducerVisibility} from "./producerScale";
-import { BURGUNDY_PALETTE } from "./cartography";
 import { RHONE_CATEGORIES } from "../rhone";
 import type { FeatureCollection } from "geojson";
 import { IGN_RELAY, viaRetry } from "./retry";
@@ -9,6 +9,7 @@ import type { ExpressionSpecification, LayerSpecification, Map as MLMap, SourceS
 /** Layers the user switches in the layer card. */
 export interface LayerToggles {
   grades: boolean;
+  fillOpacity: number;
   vineyards: boolean;
   lieuxdits: boolean;
   soil: boolean;
@@ -21,21 +22,21 @@ export interface LayerToggles {
   crus: boolean;
 }
 
-export const DEFAULT_LAYERS: LayerToggles = { grades: true, vineyards: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, terroir: false, domaines: true, crus: true };
+export const DEFAULT_LAYERS: LayerToggles = { grades: true, fillOpacity: 1, vineyards: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, terroir: false, domaines: true, crus: true };
 
-export const DOMAINE_DOT = "#2f5d8a";
+export const DOMAINE_DOT = P.shale;
 
 /** Tilt (degrees) from which the buildings rise. */
 export const BUILDING_PITCH = 20;
 
 /** Bordeaux sub-region colours (key = Go aoc.bxApp.region). */
 export const BX_REGION_COLOR: Record<string, string> = {
-  medoc: BURGUNDY_PALETTE.wine,
-  graves: BURGUNDY_PALETTE.ochre,
-  libournais: BURGUNDY_PALETTE.rose,
-  "blaye-bourg": BURGUNDY_PALETTE.bronze,
-  "entre-deux-mers": BURGUNDY_PALETTE.clay,
-  bordeaux: BURGUNDY_PALETTE.mutedWine,
+  medoc: P.wine,
+  graves: P.ochre,
+  libournais: P.rose,
+  "blaye-bourg": P.bronze,
+  "entre-deux-mers": P.clay,
+  bordeaux: P.mutedWine,
 };
 export const BX_REGION_LEGEND: [string, string][] = [
   ["medoc", "메독"],
@@ -48,20 +49,20 @@ const bxRegionExpr = ["match", ["get", "r"], ...Object.entries(BX_REGION_COLOR).
 
 /** Rock-type colours (same keys as the Go geol package). */
 export const LITH_COLOR: Record<string, string> = {
-  limestone: "#8fb6dc",
-  "marl-limestone": "#b7d39a",
-  marl: "#9fc48f",
-  chalk: "#d4e6bd",
-  clay: "#e1c39b",
-  sand: "#f0d98a",
-  scree: "#e3d6b8",
-  alluvium: "#efe7c7",
-  silt: "#eadba8",
-  tufa: "#e6dcc0",
-  crystalline: "#e59a9a",
-  made: "#cfcfcf",
-  water: "#bcd7ea",
-  other: "#d8d8d8",
+  limestone: P.slate,
+  "marl-limestone": P.marl,
+  marl: P.sage,
+  chalk: P.limestone,
+  clay: P.sand,
+  sand: P.gold,
+  scree: P.chalk,
+  alluvium: P.ivory,
+  silt: P.silt,
+  tufa: P.straw,
+  crystalline: P.rose,
+  made: P.stone,
+  water: P.blueGrey,
+  other: P.dust,
 };
 
 /** Legend order: bedrock first, then the superficial deposits. */
@@ -79,10 +80,10 @@ export const LITH_LEGEND: [string, string][] = [
 const lithExpr = ["match", ["get", "k"], ...Object.entries(LITH_COLOR).flat(), LITH_COLOR.other] as unknown as ExpressionSpecification;
 
 /** Château marker colour: classification tier. */
-export const CHATEAU_TOP = BURGUNDY_PALETTE.wine;
-export const CHATEAU_MID = BURGUNDY_PALETTE.clay;
-export const CHATEAU_LOW = BURGUNDY_PALETTE.ochre;
-export const CHATEAU_CC = BURGUNDY_PALETTE.straw;
+export const CHATEAU_TOP = P.wine;
+export const CHATEAU_MID = P.clay;
+export const CHATEAU_LOW = P.ochre;
+export const CHATEAU_CC = P.straw;
 export const CHATEAU_CLASSES: [string, string][] = [
   ["medoc1855", "1855 메독"],
   ["sauternes1855", "소테른·바르삭"],
@@ -98,7 +99,7 @@ export function chateauColor(cls: string, tier: unknown): string {
     case "sauternes1855":
       return t === "0" || t === "1" ? CHATEAU_TOP : CHATEAU_MID;
     case "saintemilion2022":
-      return t === "A" ? CHATEAU_TOP : t === "B" ? CHATEAU_MID : t === "GCC" ? CHATEAU_LOW : "#9a9a9a";
+      return t === "A" ? CHATEAU_TOP : t === "B" ? CHATEAU_MID : t === "GCC" ? CHATEAU_LOW : P.stone;
   }
   return CHATEAU_CC;
 }
@@ -148,7 +149,7 @@ export function groundLayers(sat: boolean, l: LayerToggles): LayerSpecification[
       "source-layer": "geol",
       minzoom: 12,
       layout: { visibility: vis(l.soil) },
-      paint: { "line-color": sat ? "#ffffff" : "#5b4a3a", "line-opacity": 0.35, "line-width": 0.6 },
+      paint: { "line-color": sat ? "#ffffff" : P.umber, "line-opacity": 0.35, "line-width": 0.6 },
     },
     {
       id: "water-fill",
@@ -156,7 +157,7 @@ export function groundLayers(sat: boolean, l: LayerToggles): LayerSpecification[
       source: "hydro",
       "source-layer": "water",
       layout: { visibility: vis(l.hydro) },
-      paint: { "fill-color": "#6fa8d6", "fill-opacity": sat ? 0.55 : 0.7 },
+      paint: { "fill-color": P.slate, "fill-opacity": sat ? 0.55 : 0.7 },
     },
     {
       id: "river-line",
@@ -165,7 +166,7 @@ export function groundLayers(sat: boolean, l: LayerToggles): LayerSpecification[
       "source-layer": "river",
       layout: { visibility: vis(l.hydro), "line-cap": "round", "line-join": "round" },
       paint: {
-        "line-color": sat ? "#7cc0f0" : "#4f8fc4",
+        "line-color": sat ? P.blueGrey : P.slate,
         "line-width": ["interpolate", ["linear"], ["zoom"], 8, ["match", ["get", "i"], 1, 2.2, 2, 1.6, 3, 1, 0.5], 14, ["match", ["get", "i"], 1, 6, 2, 4, 3, 2.6, 4, 2, 1.4]],
       },
     },
@@ -192,7 +193,7 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       "source-layer": "rh_ld_line",
       minzoom: 12,
       layout: { visibility: vis(l.lieuxdits), "line-join": "round" },
-      paint: { "line-color": sat ? "#fff8ea" : "#4a3b2a", "line-opacity": 0.7, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 1.4], "line-dasharray": [3, 2] },
+      paint: { "line-color": sat ? P.cream : P.umber, "line-opacity": 0.7, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 1.4], "line-dasharray": [3, 2] },
     },
     {
       // invisible fill for picking; the dashed line carries the look
@@ -211,7 +212,7 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       "source-layer": "ld_line",
       minzoom: 12,
       layout: { visibility: vis(l.lieuxdits), "line-join": "round" },
-      paint: { "line-color": sat ? "#fff8ea" : "#4a3b2a", "line-opacity": 0.7, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 1.4], "line-dasharray": [3, 2] },
+      paint: { "line-color": sat ? P.cream : P.umber, "line-opacity": 0.7, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 1.4], "line-dasharray": [3, 2] },
     },
     {
       id: "rh-fill",
@@ -233,7 +234,7 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       layout: { visibility: vis(l.grades), "line-join": "round" },
       // Keep the category hue so dense overview boundaries do not become a white mass.
       paint: {
-        "line-color": sat ? ["interpolate", ["linear"], 0.3, 0, rhoneCategoryExpr, 1, "#fff2d9"] : rhoneCategoryExpr,
+        "line-color": sat ? ["interpolate", ["linear"], 0.3, 0, rhoneCategoryExpr, 1, P.cream] : rhoneCategoryExpr,
         "line-opacity": 0.85,
         "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.45, 11, 1, 14, 1.25],
       },
@@ -281,7 +282,7 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       filter: ["==", ["get", "role"], "outline"],
       layout: { visibility: vis(l.grades), "line-join": "round" },
       paint: {
-        "line-color": sat ? ["interpolate", ["linear"], 0.3, 0, bxRegionExpr, 1, "#fff2d9"] : bxRegionExpr,
+        "line-color": sat ? ["interpolate", ["linear"], 0.3, 0, bxRegionExpr, 1, P.cream] : bxRegionExpr,
         "line-opacity": 0.95,
         "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1.15, 10, 1.7, 13, 2.1],
       },
@@ -294,7 +295,7 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
       layout: { visibility: vis(l.grades), "line-join": "round" },
       // Boundaries follow the same geographic hues as their fills.
       paint: {
-        "line-color": sat ? ["interpolate", ["linear"], 0.3, 0, bxRegionExpr, 1, "#fff2d9"] : bxRegionExpr,
+        "line-color": sat ? ["interpolate", ["linear"], 0.3, 0, bxRegionExpr, 1, P.cream] : bxRegionExpr,
         "line-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0.65, 11, 0.85, 13, 0.95],
         "line-width": ["interpolate", ["linear"], ["zoom"], 8, ["match", ["get", "t"], 2, 0.9, 0.4], 13, ["match", ["get", "t"], 2, 1.6, 1]],
       },
@@ -346,11 +347,11 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): 
         visibility: vis(l.hydro),
         "symbol-placement": "line",
         "text-field": ["get", "n"],
-        "text-font": ["literal", ["Source Sans Pro Italic"]],
+        "text-font": ["literal", [TYPE.italic]],
         "text-size": 11,
         "symbol-spacing": 400,
       },
-      paint: { "text-color": sat ? "#cfe8ff" : "#2f6fa3", "text-halo-color": halo, "text-halo-width": 1.3 },
+      paint: { "text-color": sat ? P.limestone : P.shale, "text-halo-color": halo, "text-halo-width": 1.3 },
     },
     {
       // lieux-dits sharing an INAO climat's name are labelled by the climat
@@ -363,13 +364,13 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): 
       layout: {
         visibility: vis(l.lieuxdits),
         "text-field": ["get", "n"],
-        "text-font": ["literal", ["Source Sans Pro Italic"]],
+        "text-font": ["literal", [TYPE.italic]],
         "text-size": ["interpolate", ["linear"], ["zoom"], 13, 10.5, 16, 12.5],
         "text-letter-spacing": 0.03,
         "text-max-width": 7,
         "text-padding": 2,
       },
-      paint: { "text-color": sat ? "#fff3dc" : "#5a4630", "text-halo-color": halo, "text-halo-width": 1.2, "text-opacity": 0.92 },
+      paint: { "text-color": sat ? P.cream : P.umber, "text-halo-color": halo, "text-halo-width": 1.2, "text-opacity": 0.92 },
     },
     {
       // lieux-dits sharing an INAO climat's name are labelled by the climat
@@ -382,13 +383,13 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): 
       layout: {
         visibility: vis(l.lieuxdits),
         "text-field": ["get", "n"],
-        "text-font": ["literal", ["Source Sans Pro Italic"]],
+        "text-font": ["literal", [TYPE.italic]],
         "text-size": ["interpolate", ["linear"], ["zoom"], 13, 10.5, 16, 12.5],
         "text-letter-spacing": 0.03,
         "text-max-width": 7,
         "text-padding": 2,
       },
-      paint: { "text-color": sat ? "#fff3dc" : "#5a4630", "text-halo-color": halo, "text-halo-width": 1.2, "text-opacity": 0.92 },
+      paint: { "text-color": sat ? P.cream : P.umber, "text-halo-color": halo, "text-halo-width": 1.2, "text-opacity": 0.92 },
     },
     {
       id: appellationLabelLayers[0],
@@ -398,12 +399,12 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): 
       layout: {
         visibility: vis(l.grades),
         "text-field": appellationLabel(korean),
-        "text-font": ["literal", ["Source Sans Pro Semibold"]],
+        "text-font": ["literal", [TYPE.semibold]],
         "text-size": ["interpolate", ["linear"], ["zoom"], 8, 10, 13, 13],
         "text-letter-spacing": 0.06,
         "text-max-width": 10,
       },
-      paint: { "text-color": sat ? "#f0e4ff" : "#3d1a5c", "text-halo-color": halo, "text-halo-width": 1.6 },
+      paint: { "text-color": sat ? P.cream : P.umber, "text-halo-color": halo, "text-halo-width": 1.6 },
     },
     {
       id: appellationLabelLayers[1],
@@ -413,13 +414,13 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): 
       layout: {
         visibility: vis(l.grades),
         "text-field": appellationLabel(korean),
-        "text-font": ["literal", ["Source Sans Pro Semibold"]],
+        "text-font": ["literal", [TYPE.semibold]],
         "text-size": ["interpolate", ["linear"], ["zoom"], 8, ["match", ["get", "t"], 2, 11, 10], 13, ["match", ["get", "t"], 2, 15, 12]],
         "text-letter-spacing": 0.06,
         "text-max-width": 10,
         "symbol-sort-key": ["-", 3, ["get", "t"]],
       },
-      paint: { "text-color": sat ? "#f0e4ff" : "#3d1a5c", "text-halo-color": halo, "text-halo-width": 1.6 },
+      paint: { "text-color": sat ? P.cream : P.umber, "text-halo-color": halo, "text-halo-width": 1.6 },
     },
     {
       id: "chateau-dot",
@@ -441,14 +442,14 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): 
       source: "chateaux",
       layout: {
         "text-field": ["get", "short"],
-        "text-font": ["literal", ["Source Sans Pro Semibold"]],
+        "text-font": ["literal", [TYPE.semibold]],
         "text-size": 11,
         "text-offset": [0, 1.1],
         "text-anchor": "top",
         "text-max-width": 8,
         "symbol-sort-key": ["-", 10, ["get", "r"]],
       },
-      paint: { "text-color": sat ? "#fff6e8" : "#2b1020", "text-halo-color": halo, "text-halo-width": 1.5 },
+      paint: { "text-color": sat ? P.cream : P.wine, "text-halo-color": halo, "text-halo-width": 1.5 },
     },
     {
       // Cellars keep existing styling; dense regional catalogs use smaller markers.
@@ -459,7 +460,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): 
       layout: { visibility: vis(l.domaines) },
       paint: {
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, ["case", [">", ["coalesce", ["get", "min_display_zoom"], 0], 0], 2.5, 4], 14, ["match", ["get", "registration"], ["RM","NM"], 10, ["case", [">", ["coalesce", ["get", "min_display_zoom"], 0], 0], 4.5, 7]]],
-        "circle-color": ["match", ["get","registration"], "RM", "#795614", "NM", "#862c48", DOMAINE_DOT],
+        "circle-color": ["match", ["get","registration"], "RM", P.bronze, "NM", P.wine, DOMAINE_DOT],
         "circle-stroke-color": "#ffffff",
         "circle-stroke-width": ["case", [">", ["coalesce", ["get", "min_display_zoom"], 0], 0], 1.3, 2.2],
         "circle-pitch-alignment": "map",
@@ -473,13 +474,13 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): 
       layout: {
         visibility: vis(l.domaines),
         "text-field": ["get", "short"],
-        "text-font": ["literal", ["Source Sans Pro Semibold"]],
+        "text-font": ["literal", [TYPE.semibold]],
         "text-size": 11,
         "text-offset": ["case", ["in", ["get","registration"], ["literal",["RM","NM"]]], ["literal",[0,1.35]], ["literal",[0,1.1]]],
         "text-anchor": "top",
         "text-max-width": 9,
       },
-      paint: { "text-color": sat ? "#e6f0ff" : "#173a5c", "text-halo-color": halo, "text-halo-width": 1.5 },
+      paint: { "text-color": sat ? P.cream : P.shale, "text-halo-color": halo, "text-halo-width": 1.5 },
     },
     {
       id: "domaine-registration",
@@ -489,7 +490,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): 
       layout: {
         visibility: vis(l.domaines),
         "text-field": ["get","registration"],
-        "text-font": ["literal",["Source Sans Pro Semibold"]],
+        "text-font": ["literal",[TYPE.semibold]],
         "text-size": 10,
         "text-allow-overlap": true,
       },
@@ -500,9 +501,11 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): 
 
 /** Applies the layer card's toggles to a live map. */
 export function applyToggles(map: MLMap, l: LayerToggles, geology: {id:string; url:string}[] = []) {
-  const set = (id: string, on: boolean) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", vis(on));
+  const set = (id: string, on: boolean) => {
+    if (map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== vis(on)) map.setLayoutProperty(id, "visibility", vis(on));
+  };
   for (const layer of map.getStyle().layers) {
-    if (layer.id.startsWith("france-") || /-(?:boundary|geography)-(fill|outline|label|hit|casing|pick|hover)$/.test(layer.id)) set(layer.id, l.grades);
+    if ((layer.id.endsWith("-outline-casing") && layer.id !== "selection-outline-casing") || layer.id.startsWith("france-") || /-(?:boundary|geography)-(fill|outline|label|hit|casing|pick|hover)$/.test(layer.id)) set(layer.id, l.grades);
   }
   for (const id of ["priorat-classified-fill", "priorat-classified-outline", "priorat-classified-warning", "priorat-classified-label", "priorat-classified-pick", "priorat-limits", "priorat-exclusion", "priorat-paratge-fill", "priorat-paratge-outline", "priorat-paratge-label", "priorat-paratge-pick", "priorat-fill", "priorat-outline-casing", "priorat-outline", "priorat-label", "priorat-pick", "cp-lieu-label", "cp-lieu-fill", "cp-lieu-outline", "cp-lieu-pick", "cp-lieu-pick-fill", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-exclusive-fill", "bx-fill", "bx-parent-hit", "bx-parent-outline", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-region-fill", "ava-selected-label", "ava-pick", "ava-hover", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
   for (const id of ["cp-cru-fill", "cp-cru-outline", "cp-cru-label", "cp-cru-pick", "cp-cru-pick-fill"]) set(id, l.crus);
@@ -531,4 +534,4 @@ export function syncBuildings(map: MLMap) {
   if (map.getLayoutProperty("bati-3d", "visibility") !== want) map.setLayoutProperty("bati-3d", "visibility", want);
 }
 
-const rhoneCategoryExpr = ["match", ["get", "c"], ...Object.entries(RHONE_CATEGORIES).flatMap(([k, v]) => [k, v.color]), "#888"] as unknown as ExpressionSpecification;
+const rhoneCategoryExpr = ["match", ["get", "c"], ...Object.entries(RHONE_CATEGORIES).flatMap(([k, v]) => [k, v.color]), P.stone] as unknown as ExpressionSpecification;

@@ -13,7 +13,7 @@ it('preserves Burgundy strength and strengthens only Champagne satellite fills',
  const overlays:Overlays={origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};
  const style=compose({version:8,sources:{},layers:[]},'satellite',overlays);
  const fill=style.layers.find(l=>l.id==='aoc-fill');
- expect(fill?.type==='fill' && fill.paint?.['fill-opacity']).toContainEqual(['match',['get','g'],3,0.6,2,0.48,1,0.36,0]);
+ expect(fill?.type==='fill' && fill.paint?.['fill-opacity']).toContainEqual(['*',['match',['get','g'],3,0.6,2,0.48,1,0.36,0],['number',['global-state','fillScale']]]);
  expect(champagneLayers(true,[],true).find(l=>l.id==='cp-commune')?.paint).toMatchObject({'fill-opacity':['interpolate',['linear'],['zoom'],8,.52,12,.32,15,.14]});
  expect(champagneLayers(true,[],false).find(l=>l.id==='cp-commune')?.paint).toMatchObject({'fill-opacity':['interpolate',['linear'],['zoom'],8,.32,12,.18,15,.08]});
 });
@@ -32,12 +32,12 @@ it('shares the approved Burgundy hues with legends without changing classificati
  expect(areaLayers(true,DEFAULT_LAYERS).find(l=>l.id==='rh-fill')?.paint).toMatchObject({'fill-opacity':['interpolate',['linear'],['zoom'],7,.52,11,.48,14,.24,17,.08]});
 });
 
-it('locks the approved original Burgundy palette and its three extensions',()=>{
- expect(BURGUNDY_PALETTE).toEqual({straw:'#d9c89e',ochre:'#e2a64f',clay:'#c4523e',wine:'#7a1631',bronze:'#aa7a3c',rose:'#d58d76',mutedWine:'#ad667a'});
+it('keeps the four Burgundy grades and three district accents distinct',()=>{
+ expect(BURGUNDY_PALETTE).toEqual({straw:'#d9c89e',ochre:'#c99850',clay:'#b46149',wine:'#7a1631',bronze:'#aa7a3c',rose:'#cf907e',mutedWine:'#a35e71'});
 });
 
-it('uses the approved Champagne colours in geography and legends, not Burgundy grades',()=>{
- expect(Object.fromEntries(districts.map(d=>[d.id,d.color]))).toEqual({montagne:'#729dea',marne:'#4fb9c5',blancs:'#b49be6',bar:'#d77daa',sezanne:'#9375cf',vitryat:'#e38d83',montgueux:'#7baabd'});
+it('uses the same Champagne district colours in geography and legends',()=>{
+ expect(Object.fromEntries(districts.map(d=>[d.id,d.color]))).toEqual({montagne:'#708ca0',marne:'#537b70',blancs:'#a8ab73',bar:'#a35e71',sezanne:'#937788',vitryat:'#cf907e',montgueux:'#9bb2ba'});
  expect(REGIONS.champagne.areaLegend.items.slice(0,7)).toEqual(districts.map(d=>[d.color,d.ko]));
  for(const locale of ['ko','en'])expect(districtFeatures(locale).features.map(f=>f.properties?.color)).toEqual(districts.map(d=>d.color));
  expect(gradeColor.grand).toBe('#7a1631');
@@ -45,7 +45,7 @@ it('uses the approved Champagne colours in geography and legends, not Burgundy g
 
 it('shows Burgundy default solid boundaries only from the 1 km overview scale',()=>{
  const o:Overlays={origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};
- for(const base of ['satellite','plan'] as const){
+ for(const base of ['satellite','atlas','plan'] as const){
   const style=compose({version:8,sources:{},layers:[]},base,o);
   const line=style.layers.find(l=>l.id==='aoc-outline');
   if(line?.type!=='line')throw Error('missing outline');
@@ -58,7 +58,7 @@ it('shows Burgundy default solid boundaries only from the 1 km overview scale',(
 
 it('keeps all terrain drapes below labels and markers across regions and backgrounds',()=>{
  const draped=new Set(['background','fill','line','raster','hillshade','color-relief']);
- for(const config of Object.values(REGIONS))for(const base of ['satellite','plan'] as const){
+ for(const config of Object.values(REGIONS))for(const base of ['satellite','atlas','plan'] as const){
   const o:Overlays={config,origin:'',selected:null,terrain:true,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};
   const style=compose({version:8,sources:{},layers:[]},base,o);
   const firstLabel=style.layers.findIndex(l=>!draped.has(l.type));

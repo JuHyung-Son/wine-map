@@ -187,7 +187,7 @@ export function App({incomingScene}: {incomingScene?: Scene} = {}) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [basemap, setBasemap] = useState<Basemap>(() => {
     if (initialScene) return initialScene.basemap;
-    try { return localStorage.getItem("winegis.basemap") === "plan" ? "plan" : "satellite"; } catch { return "satellite"; }
+    try { const saved = localStorage.getItem("winegis.basemap"); return saved === "plan" || saved === "atlas" ? saved : "satellite"; } catch { return "satellite"; }
   });
   const [analysis, setAnalysis] = useState<Analysis>(initialScene?.analysis ?? "none");
   const [initialSun] = useState(() => {

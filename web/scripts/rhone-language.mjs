@@ -52,7 +52,7 @@ try {
       const previousSource = plan ? 'ortho' : 'plan_ign';
       assert.ok(await page.evaluate(id => !!window.__map.getSource(id), previousSource));
       await page.getByRole('button', { name: plan ? 'Layers' : 'レイヤー', exact: true }).click();
-      const background = page.locator('#layer-card').getByRole('radio', { name: plan ? 'Map' : '衛星写真', exact: true });
+      const background = page.locator('#layer-card').getByRole('radio', { name: plan ? 'Plan' : '衛星写真', exact: true });
       await background.click();
       assert.equal(await background.getAttribute('aria-checked'), 'true');
       await page.keyboard.press('Escape');

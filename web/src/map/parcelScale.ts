@@ -5,8 +5,8 @@ import {scaleDistance} from './producerScale';
 export function applyParcelVisibility(map:MLMap,enabled:boolean) {
  if(!map.getLayer('rh-outline'))return;
  const visibility=enabled && scaleDistance(map)<1000?'visible':'none';
- if(map.getLayoutProperty('rh-outline','visibility')!==visibility)
-  map.setLayoutProperty('rh-outline','visibility',visibility);
+ for(const id of ['rh-outline','rh-outline-casing']) if(map.getLayer(id) && map.getLayoutProperty(id,'visibility')!==visibility)
+  map.setLayoutProperty(id,'visibility',visibility);
 }
 export function bindParcelScale(map:MLMap,enabled:boolean) {
  const apply=()=>applyParcelVisibility(map,enabled);

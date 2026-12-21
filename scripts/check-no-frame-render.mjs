@@ -2,8 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { lstatSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trimEnd();
-const paths = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' });
+const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trimEnd();
+const paths = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
 const banned = /\bmedia-api\b|image2pipe|\/v1\/renders|MEDIA_CAMERA_DEBUG/i;
 
 function capturesVideo(text) {

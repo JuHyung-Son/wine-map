@@ -56,8 +56,8 @@ try {
       await page.goto(new URL(`/?debug&region=burgundy&lang=${lang}`, base).href);
       await page.waitForFunction(() => !!window.__map?.getLayer("france-fill"));
       const colors = await page.evaluate(() => JSON.stringify(window.__map.getPaintProperty("france-fill", "fill-color")));
-      assert.match(colors, /#887852/); // subdued reference areas in detailed Alsace
-      assert.match(colors, /#f3cd7a/); // only features carrying grand_cru
+      assert.match(colors, /#aa7a3c/); // subdued reference areas in detailed Alsace
+      assert.match(colors, /#e8bf69/); // only features carrying grand_cru
       await page.evaluate(center => window.__map.jumpTo({ center, zoom: 7.2 }), [7.47, 48.5]);
       await page.waitForFunction(() => window.__map.queryRenderedFeatures({ layers: ["france-overview-label"] }).some(f => f.properties.region === "alsace" || f.properties.id === "alsace"));
       await page.evaluate(center => window.__map.jumpTo({ center, zoom: 13.2 }), gc.center);

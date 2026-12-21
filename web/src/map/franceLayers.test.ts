@@ -44,9 +44,9 @@ it("uses localized region names with one overview anchor per new region", () => 
 it("only lists visible French regions and only names the Grand Cru legend at its detail scale", () => {
   const visible = { layers: ["france-fill"], avaRegions: [], franceRegions: ["alsace"] };
   const overview = visibleLegendRows(visible, "plan", {});
-  expect(overview[0].items).toEqual([["#e6b966", "알자스"]]);
+  expect(overview[0].items).toEqual([["#c99850", "알자스"]]);
   const detail = visibleLegendRows({ ...visible, franceDetail: true, franceGrandCru: true }, "plan", {});
-  expect(detail[0].items).toEqual([["#887852", "알자스"], ["#f3cd7a", "그랑 크뤼 AOC"]]);
+  expect(detail[0].items).toEqual([["#aa7a3c", "알자스"], ["#e8bf69", "그랑 크뤼 AOC"]]);
 });
 
 it("colours and names the ten Beaujolais crus from the region view on, and lists them only when visible", () => {
@@ -62,8 +62,8 @@ it("colours and names the ten Beaujolais crus from the region view on, and lists
   if (source.type !== "geojson" || typeof source.data === "string" || source.data?.type !== "FeatureCollection") throw new Error("not a cru source");
   expect(source.data.features.map(f => f.properties?.name)).toEqual(BEAUJOLAIS_CRUS.items.map(c => c.name));
   const visible = { layers: ["france-fill"], avaRegions: [], franceRegions: ["beaujolais"] };
-  expect(visibleLegendRows(visible, "plan", {})[0].items).toEqual([["#e89589", "보졸레"]]);
-  expect(visibleLegendRows({ ...visible, franceCru: true }, "plan", {})[0].items).toEqual([["#e89589", "보졸레"], [BEAUJOLAIS_CRUS.color, "크뤼 AOC"]]);
+  expect(visibleLegendRows(visible, "plan", {})[0].items).toEqual([["#cf907e", "보졸레"]]);
+  expect(visibleLegendRows({ ...visible, franceCru: true }, "plan", {})[0].items).toEqual([["#cf907e", "보졸레"], [BEAUJOLAIS_CRUS.color, "크뤼 AOC"]]);
 });
 
 it("does not issue IGN requests from gaps in the expanded style bounds", () => {

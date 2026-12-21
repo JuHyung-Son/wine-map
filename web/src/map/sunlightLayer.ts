@@ -56,7 +56,7 @@ export function clearSunlight(map: MLMap, base: Basemap) {
   if (map.getLayer(SUN_HILLSHADE_ID)) map.removeLayer(SUN_HILLSHADE_ID);
   const light = previousLight.get(map);
   if (!light) return;
-  if (base === "plan" && map.getLayer("hillshade")) map.setLayoutProperty("hillshade", "visibility", "visible");
+  if (base !== "satellite" && map.getLayer("hillshade")) map.setLayoutProperty("hillshade", "visibility", "visible");
   // setLight merges properties; getLight omits implicit style defaults.
   map.setLight({ anchor: "viewport", position: [1.15, 210, 30], intensity: 0.5, ...light });
   previousLight.delete(map);

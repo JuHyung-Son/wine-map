@@ -1,3 +1,4 @@
+import { SOURCE_COLORS } from "./cartography";
 import { expect, it } from "vitest";
 import barossa from "../../public/data/barossa-subregions.geojson?raw";
 import hills from "../../public/data/adelaide-hills-subregions.geojson?raw";
@@ -51,7 +52,7 @@ it.each([
     .toEqual(units.map(u=>[u.id,u.name,u.kind,u.bbox]));
   const layer = region.geographicalBoundaries!.id + "-geography-fill";
   const rows = visibleLegendRows({layers:[layer],avaRegions:[]},"plan",{});
-  expect(rows[0].items).toEqual(units.map(u=>[u.color,u.name]));
+  expect(rows[0].items).toEqual(units.map(u=>[SOURCE_COLORS[u.color],u.name]));
 });
 
 it.each([

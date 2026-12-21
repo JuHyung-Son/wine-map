@@ -20,21 +20,21 @@ try {
   assert.ok(results.results.some(r=>r.type==='ava'),'AVA search: '+query);
  }
  for(const [region,label,count,name] of [['napa','나파 밸리',18,'Oakville'],['willamette','오리건 · 윌래밋 밸리',12,'Dundee Hills']]) {
-  await page.getByRole('radio',{name:label,exact:true}).click();
-  await page.waitForFunction((region)=>window.__map?.getLayer('ava-fill') && window.__map.getFilter('ava-fill').includes(region),region);
+  await selectRegion(page,label,false);
+  await page.waitForFunction(region=>window.__map?.queryRenderedFeatures({layers:['ava-fill']}).some(f=>f.properties.region===region),region);
   assert.equal(await page.locator('.appellation-select optgroup option').count(),count);
   const hierarchy=await page.evaluate(()=>{
    const m=window.__map;
-   return {parent:m.getLayer('ava-parent-label').maxzoom,child:m.getLayer('ava-label').minzoom,filter:m.getFilter('ava-label'),colors:m.getPaintProperty('ava-fill','fill-color')};
+   return {parent:m.getLayer('ava-parent-label').maxzoom,child:m.getLayer('ava-label').minzoom,filter:m.getFilter('ava-label'),colors:m.getPaintProperty('ava-region-fill','fill-color')};
   });
   await page.waitForFunction(()=>{
    const m=window.__map;
    return !m.isMoving() && m.queryRenderedFeatures({layers:['ava-parent-label']}).length===1;
   });
-  assert.equal(hierarchy.parent,12.5);
-  assert.equal(hierarchy.child,10);
+  assert.equal(hierarchy.parent,10.5);
+  assert.equal(hierarchy.child,8);
   assert.ok(JSON.stringify(hierarchy.filter).includes('"!"'));
-  assert.ok(JSON.stringify(hierarchy.colors).includes('#ffc857'));
+  assert.ok(JSON.stringify(hierarchy.colors).includes(region==='napa'?'#b46149':'#a35e71'));
   const entry=index.entries.find(e=>e.name===name);
   await page.locator('.appellation-select').selectOption(entry.id);
   await page.getByRole('heading',{name,exact:true}).waitFor();
@@ -45,10 +45,10 @@ try {
   assert.ok(visible>0,'visible AVA polygons');
   await page.getByRole('button',{name:'레이어',exact:true}).click();
   await page.getByRole('radio',{name:'지도',exact:true}).click();
-  await page.waitForFunction(()=>window.__map.getStyle().sources.usgs.tiles[0].includes('USGSTopo'));
+  await page.waitForFunction(()=>window.__map.getStyle().sources.usgs.tiles[0].includes('us-topo'));
   await page.getByRole('radio',{name:'위성',exact:true}).click();
   await page.keyboard.press('Escape');
-  await page.waitForFunction(()=>window.__map.getStyle().sources.usgs.tiles[0].includes('USGSImageryOnly'));
+  await page.waitForFunction(()=>window.__map.getStyle().sources.usgs.tiles[0].includes('us-imagery'));
   await page.getByRole('button',{name:'English',exact:true}).click();
   assert.ok(!(await page.locator('.place').innerText()).match(/[가-힣]/),'English AVA panel');
   await page.getByRole('button',{name:'한국어',exact:true}).click();

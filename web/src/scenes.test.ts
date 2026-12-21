@@ -109,3 +109,20 @@ it('reads pre-overlay v1 links and ignores invalid extensions independently', ()
     expect(readScene(query.toString())).toEqual({...scene, legend});
   }
 });
+
+it('round trips Atlas fill strength, defaults old scenes to full strength and rejects invalid scales', () => {
+ for (const fillOpacity of [0, 0.37, 1]) {
+  const s: Scene = {...scene, basemap:'atlas', layers:{...scene.layers,fillOpacity}};
+  const url = new URL(sceneURL('https://winegis.com',s));
+  expect(readScene(url.search)).toEqual(s);
+  const raw = JSON.parse(url.searchParams.get('scene')!);
+  delete raw.layers.fillOpacity;
+  url.searchParams.set('scene',JSON.stringify(raw));
+  expect(readScene(url.search)?.layers.fillOpacity).toBe(1);
+  for (const invalid of [-1,1.01,null,'0']) {
+   raw.layers.fillOpacity=invalid;
+   url.searchParams.set('scene',JSON.stringify(raw));
+   expect(readScene(url.search)).toBeNull();
+  }
+ }
+});
