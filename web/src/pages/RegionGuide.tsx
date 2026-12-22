@@ -4,6 +4,7 @@ import en from '../locales/regionGuides.en.json';
 import ja from '../locales/regionGuides.ja.json';
 import { LANGUAGES } from '../locale';
 import { GUIDE_LANGUAGES, LISTED_GUIDES, relatedGuides, guidePath, guideMapHref, infoPath, type GuideLanguage, type RegionGuide as Guide } from './regionGuides';
+import { PageHeaderNav } from './PageHeaderNav';
 
 import entityKo from '../locales/entityGuides.ko.json';
 import entityEn from '../locales/entityGuides.en.json';
@@ -30,6 +31,7 @@ export function RegionGuide({lang,guide}:{lang:GuideLanguage;guide:Guide}) {
     <a className="region-skip" href="#content">{c.skip}</a>
     <header className="page-top">
       <a className="brand" href={`/?lang=${lang}`}><img className="mark" src="/brand/winegis-mark.svg" width="32" height="32" alt=""/>WineGIS<span className="brand-tag">{c.map}</span></a>
+      <PageHeaderNav current="guide" mapHref={mapHref}/>
       <nav aria-label={c.language}>{GUIDE_LANGUAGES.map(l=><a key={l} href={guidePath(l,guide.slug)} hrefLang={l} lang={l} aria-current={lang===l?'page':undefined}>{LANGUAGES[l]}</a>)}</nav>
     </header>
     <main id="content" className="page-body">

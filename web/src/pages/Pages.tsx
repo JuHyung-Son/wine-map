@@ -7,6 +7,7 @@ import { api } from "../api";
 import type { PageId } from "./routes";
 import { META } from "./meta";
 import { GUIDE_LANGUAGES, INFO_PAGES, infoPath, type InfoPage } from "./regionGuides";
+import { PageHeaderNav } from "./PageHeaderNav";
 import { Releases } from "./Releases";
 import { About, Guide } from "./InfoContent";
 import { Privacy } from "./Privacy";
@@ -42,14 +43,7 @@ export function Page({ id }: { id: PageId }) {
           {text(BRAND.name)}
           <span className="brand-tag">{text(BRAND.tagline)}</span>
         </a>
-        <nav aria-label={translate("페이지")}>
-          <a href="/">{translate("지도")}</a>
-          {text((["guide", "about", "releases", "contact"] as PageId[]).map((p) => (
-            <a key={p} href={infoPath(locale, p as InfoPage)} aria-current={p === id ? "page" : undefined}>
-              {text(META[p][0].replace("사용 ", ""))}
-            </a>
-          )))}
-        </nav>
+        <PageHeaderNav current={id} />
         {(INFO_PAGES as readonly string[]).includes(id) ? (
           <nav aria-label={translate("언어 선택")}>
             {GUIDE_LANGUAGES.map((l) => (

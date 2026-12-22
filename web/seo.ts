@@ -144,9 +144,9 @@ export function pageHTML(html: string, path: string): string {
   const found = findGuide(path);
   if (found) {
     const {lang,guide} = found, copy=guideCatalogs[lang].regions[guide.slug];
-    return staticPage(html, {lang, path, title: escape(copy.title+" · WineGIS"), description: escape(copy.description),
+    return inLocale(lang, () => staticPage(html, {lang, path, title: escape(copy.title+" · WineGIS"), description: escape(copy.description),
       links: alternateLinks(path), noindex: !!guide.hold, jsonLd: jsonLdScript(guideStructuredData(lang, guide, copy)),
-      body: renderToStaticMarkup(createElement(RegionGuide,{lang,guide}))});
+      body: renderToStaticMarkup(createElement(RegionGuide,{lang,guide}))}));
   }
   const info = findInfoPage(path);
   if (info) {

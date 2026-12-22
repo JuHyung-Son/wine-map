@@ -126,6 +126,7 @@ export function Business() {
       </a>
       <em>{copy.eyebrow}</em>
       <nav aria-label="Business">
+        <a href="/?lang=en">Map</a>
         <a href="#live-map">Live preview</a>
         <a href="#plans">Pricing</a>
         <a href="#preview">Request a preview</a>
