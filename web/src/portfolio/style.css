@@ -54,3 +54,5 @@
   .book-filters { padding-top: 8px; }
   .book-entry { padding-block: 10px; }
 }
+.portfolio > header .powered { color: inherit; font-size: 11px; white-space: nowrap; text-decoration: none; opacity: .75; }
+.portfolio > header .powered:hover, .portfolio > header .powered:focus-visible { opacity: 1; text-decoration: underline; }

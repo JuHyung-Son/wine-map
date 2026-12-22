@@ -1,6 +1,6 @@
 import { text, translate, useLocale } from "../locale";
 import { useEffect, useRef, type ReactNode } from "react";
-import { BRAND } from "../brand";
+import { BRAND, businessHref } from "../brand";
 import { Footer } from "./Footer";
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 
 /** Slide-in navigation drawer over the map (the ≡ menu). */
 export function Drawer({ open, onClose, built, children }: Props) {
-  useLocale();
+  const locale = useLocale();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -43,6 +43,10 @@ export function Drawer({ open, onClose, built, children }: Props) {
           </button>
         </header>
         <div className="drawer-body">{open && text(children)}</div>
+        <a className="drawer-business" href={businessHref(locale)}>
+          {translate("와이너리 · 수입사 안내")}
+          {locale === "en" && <small>Embed a 3D map from $39/mo</small>}
+        </a>
         <Footer built={built} compact />
       </div>
     </>

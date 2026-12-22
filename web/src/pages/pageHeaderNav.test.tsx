@@ -21,7 +21,7 @@ const expected = {
   ko: {
     nav: "페이지", about: "/ko/about", privacy: "/ko/privacy", guide: "/ko/regions/burgundy", guideMap: "/?lang=ko&region=burgundy",
     links: [
-      ["지도", "/?lang=ko"], ["가이드", "/ko/guide"], ["For business", "/business"],
+      ["지도", "/?lang=ko"], ["가이드", "/ko/guide"], ["For business", "/ko/business"],
       ["소개", "/ko/about"], ["업데이트 내역", "/ko/releases"], ["문의", "/ko/contact"],
     ],
   },

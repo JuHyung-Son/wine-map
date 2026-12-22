@@ -641,7 +641,8 @@ func isRegionGuidePath(p string) bool {
 }
 
 // isStaticGuidePath reports whether p is under a per-language generated page tree:
-// /{ko,en,ja}/regions/…, /{ko,en,ja}/producers/…, or /{ko,ja}/guide, /about, /privacy, /contact and /releases.
+// /{ko,en,ja}/regions/…, /{ko,en,ja}/producers/…, or /{ko,ja}/guide, /about, /privacy, /contact, /releases and /business.
+// A page is served only when its generated file exists, so /ja/business stays a 404.
 func isStaticGuidePath(p string) bool {
 	for _, lang := range []string{"/ko", "/en", "/ja"} {
 		rest, ok := strings.CutPrefix(p, lang)
@@ -655,7 +656,7 @@ func isStaticGuidePath(p string) bool {
 			continue // /en/guide and /en/about redirect to the unprefixed English URLs.
 		}
 		switch strings.TrimSuffix(strings.TrimSuffix(rest, "/"), ".html") {
-		case "/guide", "/about", "/privacy", "/contact", "/releases":
+		case "/guide", "/about", "/privacy", "/contact", "/releases", "/business":
 			return true
 		}
 	}

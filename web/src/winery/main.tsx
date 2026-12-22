@@ -8,6 +8,7 @@ import { collapseAttribution } from "../map/attribution";
 import { idsFilter } from "../map/style";
 import { solarPosition } from "../map/sunlight";
 import { estateStyle, loadSites, terrain, type Site } from "./estate";
+import { PoweredBy } from "../PoweredBy";
 import "./style.css";
 
 setWorkerUrl(workerUrl);
@@ -101,7 +102,7 @@ function Winery({sites}: {sites: Site[]}) {
   }
 
   return <main className={query.get("embed") === "1" ? "embedded" : ""}>
-    <header><h1>Domaine Valclair</h1><small>Côte de Nuits · {copy.sample}</small></header>
+    <header><h1>Domaine Valclair</h1><small>Côte de Nuits · {copy.sample}</small><PoweredBy className="powered" /></header>
     <nav aria-label={copy.sites}>
       <button aria-pressed={!selected} onClick={() => visit()}>{copy.overview}</button>
       {sites.map(site => <button key={site.id} aria-pressed={selected === site} onClick={() => visit(site)}>

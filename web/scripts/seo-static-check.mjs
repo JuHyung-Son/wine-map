@@ -64,8 +64,9 @@ for (const url of urls) {
   const englishDefault = ["/business", "/guide", "/about", "/privacy", "/contact", "/releases"].includes(path);
   if (englishDefault ? lang !== "en" : !path.startsWith(`/${lang}/`)) fail(path, `html lang ${lang}`);
   const alternates = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
-  if (path === "/business") {
-    if (Object.keys(alternates).length) fail(path, "unexpected business translations");
+  if (path === "/business" || path === "/ko/business") {
+    for (const [l, href] of [["en", "/business"], ["ko", "/ko/business"], ["x-default", "/business"]]) if (alternates[l] !== origin + href) fail(path, `hreflang ${l}`);
+    if (alternates.ja) fail(path, "unexpected Japanese business page");
     continue;
   }
   for (const l of ["ko", "en", "ja", "x-default"]) if (!alternates[l]) fail(path, `missing hreflang ${l}`);

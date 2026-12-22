@@ -1,28 +1,26 @@
 import { useRef, useState, type FormEvent } from "react";
-import copy from "./businessCopy.json";
-import { businessInquiry, fields, support } from "./businessInquiry";
+import copies from "./businessCopy.json";
+import { businessInquiry, fields, support, type BusinessLang } from "./businessInquiry";
+import { businessHref } from "../brand";
+
+export const BUSINESS_COPY = copies;
+export type BusinessCopy = (typeof copies)[BusinessLang];
+export const businessPath = (lang: BusinessLang) => businessHref(lang);
 
 export const previews = [
-  {
-    name: "Winery Plan", path: "/w/demo", title: "Domaine Valclair · Sample Winery",
-    caption: "Select a parcel to explore its wines.",
-    note: "Domaine Valclair · Sample Winery · Côte de Nuits, Burgundy. The estate and wines are fictional.",
-  },
-  {
-    name: "Importer Portfolio", path: "/p/demo", title: "Meridian Wine Imports · Sample Portfolio",
-    caption: "Filter the portfolio by region, grape or style.",
-    note: "Importer Portfolio · $99 / month. This public sample uses real producers and wines, not actual distribution agreements.",
-  },
+  { name: "Winery Plan", path: "/w/demo", title: "Domaine Valclair · Sample Winery" },
+  { name: "Importer Portfolio", path: "/p/demo", title: "Meridian Wine Imports · Sample Portfolio" },
 ];
 
-function LivePreview() {
+function LivePreview({copy}: {copy: BusinessCopy}) {
   const [active, setActive] = useState(0);
   const preview = previews[active];
+  const [caption, note] = copy.previews[active];
   return <section id="live-map">
     <figure>
       <div className="business-frame">
         <h2>{copy.mapLabel}</h2>
-        <div role="tablist" aria-label="Service preview">
+        <div role="tablist" aria-label={copy.tabsLabel}>
           {previews.map(({name}, index) => <button key={name} role="tab" id={`service-${index}`}
             aria-selected={index === active} aria-controls="service-preview" tabIndex={index === active ? 0 : -1}
             onClick={() => setActive(index)}
@@ -34,24 +32,25 @@ function LivePreview() {
               setActive(next);
             }}>{name}</button>)}
         </div>
-        <a href={preview.path} target="_blank" rel="noopener">Open full preview</a>
+        <a href={preview.path} target="_blank" rel="noopener">{copy.openPreview}</a>
       </div>
       <div role="tabpanel" id="service-preview" aria-labelledby={`service-${active}`}>
         <iframe key={preview.path} src={preview.path + "?embed=1"} loading="lazy" title={preview.title} allowFullScreen />
       </div>
-      <figcaption><span>{preview.caption}</span><span>{preview.note}</span></figcaption>
+      <figcaption><span>{caption}</span><span>{note}</span></figcaption>
     </figure>
   </section>;
 }
 
-function PreviewForm() {
+function PreviewForm({copy}: {copy: BusinessCopy}) {
+  const lang = copy.lang as BusinessLang;
   const [draft, setDraft] = useState<ReturnType<typeof businessInquiry>>();
   const details = useRef<HTMLPreElement>(null);
   const [status, setStatus] = useState("");
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const message = businessInquiry(new FormData(event.currentTarget));
+    const message = businessInquiry(new FormData(event.currentTarget), lang);
     setDraft(message);
     setStatus("");
     window.location.href = message.href;
@@ -68,32 +67,32 @@ function PreviewForm() {
       try {
         if (!selection || !document.execCommand("copy")) throw new Error();
       } catch {
-        setStatus("Select and copy the inquiry details below.");
+        setStatus(copy.mail.manual);
         return;
       }
       selection?.removeAllRanges();
       details.current.hidden = true;
     }
-    setStatus("Copied.");
+    setStatus(copy.mail.copied);
   }
 
   return <>
     <form onSubmit={submit} action={`mailto:${support}`} method="post">
-      {fields.map(field => <label key={field.name}>
-        <span>{field.label}{"required" in field && <strong aria-hidden="true"> *</strong>}</span>
+      {fields(lang).map(field => <label key={field.name}>
+        <span>{field.label}{field.required && <strong aria-hidden="true"> *</strong>}</span>
         {field.type === "select" ?
           <select name={field.name} defaultValue="">
             <option value=""></option>
             {field.options.map(option => <option key={option}>{option}</option>)}
           </select> : field.type === "textarea" ?
           <textarea name={field.name} rows={4} /> :
-          <input type={field.type} name={field.name} required={"required" in field} />}
+          <input type={field.type} name={field.name} required={field.required} />}
       </label>)}
-      <button className="btn primary" type="submit">{copy.primary}</button>
+      <button className="btn primary" type="submit">{copy.submit}</button>
     </form>
     {draft && <div aria-live="polite">
-      <p>Your email app should open with the message ready. Send it to <a href={draft.href}>{support}</a>.</p>
-      <button type="button" className="btn" onClick={() => copyDetails(draft.text)}>Copy inquiry details</button> {status}
+      <p>{copy.mail.before}<a href={draft.href}>{support}</a>{copy.mail.after}</p>
+      <button type="button" className="btn" onClick={() => copyDetails(draft.text)}>{copy.mail.copy}</button> {status}
       <pre hidden ref={details}>{draft.text}</pre>
     </div>}
   </>;
@@ -117,20 +116,22 @@ const stepDiagrams = [
   <code>&lt;iframe<br /> src="https://winegis.com/w/demo"<br />&gt;&lt;/iframe&gt;</code>,
 ];
 
-export function Business() {
-  return <div className="page business">
+export function Business({lang = "en"}: {lang?: BusinessLang}) {
+  const copy: BusinessCopy = copies[lang];
+  return <div className="page business" lang={lang}>
     <header>
-      <a className="brand" href="/?lang=en">
+      <a className="brand" href={copy.home}>
         <img src="/brand/winegis-mark.svg" width="32" height="32" alt="" />
         WineGIS
       </a>
       <em>{copy.eyebrow}</em>
       <nav aria-label="Business">
-        <a href="/?lang=en">Map</a>
-        <a href="#live-map">Live preview</a>
-        <a href="#plans">Pricing</a>
-        <a href="#preview">Request a preview</a>
+        <a href={copy.home}>{copy.map}</a>
+        <a href="#live-map">{copy.nav[0]}</a>
+        <a href="#plans">{copy.nav[1]}</a>
+        <a href="#preview">{copy.nav[2]}</a>
       </nav>
+      <a className="business-language" href={copy.language.href} lang={copy.language.lang} hrefLang={copy.language.lang}>{copy.language.label}</a>
     </header>
     <main>
       <section className="business-hero">
@@ -141,6 +142,7 @@ export function Business() {
             <a className="btn primary" href="#preview">{copy.primary}</a>
             <a href="#live-map">{copy.secondary}</a>
           </div>
+          {copy.proofLine && <p className="business-proof-line">{copy.proofLine}</p>}
         </div>
       </section>
       <ul className="business-proof">
@@ -150,7 +152,7 @@ export function Business() {
           )}</strong>{caption}
         </li>)}
       </ul>
-      <LivePreview />
+      <LivePreview copy={copy} />
       <section>
         <h2>{copy.placesHeading}</h2>
         <p>{copy.placesSubhead}</p>
@@ -192,7 +194,7 @@ export function Business() {
             </div>;
           })}
         </div>
-        <small>Map views: INAO · IGN BD ORTHO® &amp; RGE ALTI® · OpenFreeMap · OpenMapTiles · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></small>
+        <small>{copy.mapViews} INAO · IGN BD ORTHO® &amp; RGE ALTI® · OpenFreeMap · OpenMapTiles · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></small>
       </section>
       <section>
         <h2>{copy.stepsHeading}</h2>
@@ -222,29 +224,26 @@ export function Business() {
         <p>{copy.addons}</p>
         <small>{copy.footnote}</small>
       </section>
-      <section className="business-split">
+      {copy.faq.length > 0 && <section className="business-split">
         <h2>{copy.faqHeading}</h2>
         <div>{copy.faq.map(([question, answer]) => <details key={question}>
           <summary>{question}</summary><p>{answer}</p>
         </details>)}</div>
-      </section>
+      </section>}
       <section className="business-split" id="preview">
         <div><h2>{copy.formHeading}</h2><p>{copy.formLead}</p></div>
-        <div><PreviewForm /></div>
+        <div><PreviewForm copy={copy} /></div>
       </section>
     </main>
     <footer>
       <div>
-        <a className="brand" href="/?lang=en">WineGIS</a>
+        <a className="brand" href={copy.home}>WineGIS</a>
         <nav aria-label="WineGIS">
-          <a href="/?lang=en">Live map</a>
-          <a href="/about">About</a>
-          <a href="/contact">Contact</a>
-          <a href="/privacy">Privacy policy</a>
+          {copy.footerNav.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <a href={`mailto:${support}`}>{support}</a>
       </div>
-      <small>© 2026 WineGIS · Burgundy boundaries: INAO · Elevation: IGN RGE ALTI 5 m</small>
+      <small>{copy.credits}</small>
     </footer>
   </div>;
 }

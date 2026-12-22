@@ -1,5 +1,6 @@
 import { translate, useLocale } from "../locale";
 import { infoPath, type InfoPage } from "./regionGuides";
+import { businessHref } from "../brand";
 
 const LINKS: { id: InfoPage | "map" | "business"; label: string }[] = [
   { id: "map", label: "지도" },
@@ -17,7 +18,7 @@ export function PageHeaderNav({ current, mapHref }: { current?: InfoPage; mapHre
     <nav aria-label={translate("페이지")}>
       {LINKS.map(({ id, label }) => {
         if (id === "map") return <a key={id} href={mapHref ?? `/?lang=${lang}`}>{translate(label)}</a>;
-        if (id === "business") return <a key={id} href="/business" lang="en">{label}</a>;
+        if (id === "business") return <a key={id} href={businessHref(lang)} lang="en">{label}</a>;
         return <a key={id} href={infoPath(lang, id)} aria-current={id === current ? "page" : undefined}>{translate(label)}</a>;
       })}
     </nav>

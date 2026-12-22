@@ -100,11 +100,12 @@ describe("page SEO", () => {
     };
     check("/", false);
     check("/business", false);
+    check("/ko/business", false);
     for (const path of INFO_PATHS) check(path, false);
     for (const guide of ALL_GUIDES) {
       for (const lang of GUIDE_LANGUAGES) check(guidePath(lang, guide.slug), Boolean(guide.hold));
     }
-    const listed = new Set(["/", "/business", ...INFO_PATHS, ...ALL_GUIDES.filter((guide) => !guide.hold).flatMap((guide) => GUIDE_LANGUAGES.map((lang) => guidePath(lang, guide.slug)))]);
+    const listed = new Set(["/", "/business", "/ko/business", ...INFO_PATHS, ...ALL_GUIDES.filter((guide) => !guide.hold).flatMap((guide) => GUIDE_LANGUAGES.map((lang) => guidePath(lang, guide.slug)))]);
     const sitemapOnly = SITEMAP_PATHS.filter((path) => !listed.has(path));
     if (sitemapOnly.length) failures.push(`sitemap has paths the check did not visit: ${sitemapOnly.join(", ")}`);
     expect(failures).toEqual([]);

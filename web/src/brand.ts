@@ -10,6 +10,9 @@ export const BRAND = {
   year: 2026,
 };
 
+/** B2B page for the UI language: Korean has its own page, every other language uses the English one. */
+export const businessHref = (locale: string) => locale === "ko" ? "/ko/business" : "/business";
+
 export const fullTitle = (page?: string) => (page ? `${translate(page)} · ${BRAND.name}` : `${BRAND.name} · ${translate(BRAND.homeTitle)}`);
 
 /** Every data source on the map: [name, what it provides, licence, url]. */

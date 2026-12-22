@@ -93,7 +93,21 @@ func TestStaticPageRoutes(t *testing.T) {
 			t.Fatalf("redirect %s: %d %s", from, rec.Code, rec.Header().Get("Location"))
 		}
 	}
-	for _, path := range []string{"/ko/business", "/ja/business", "/business/unknown", "/missing", "/missing.png", "/api/missing", "/assets/missing.js", "/fonts/missing.pbf"} {
+	if err := os.MkdirAll(filepath.Join(dir, "ko"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "ko", "business.html"), []byte("<title>ko business</title>"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if rec := get(t, h, "/ko/business?utm_source=test", false); rec.Code != 200 || string(body(t, rec)) != "<title>ko business</title>" {
+		t.Fatalf("/ko/business: %d %s", rec.Code, rec.Body.String())
+	}
+	for from, to := range map[string]string{"/ko/business/": "/ko/business", "/ko/business.html?x=1": "/ko/business?x=1"} {
+		if rec := get(t, h, from, false); rec.Code != 301 || rec.Header().Get("Location") != to {
+			t.Fatalf("redirect %s: %d %s", from, rec.Code, rec.Header().Get("Location"))
+		}
+	}
+	for _, path := range []string{"/ja/business", "/en/business", "/business/unknown", "/missing", "/missing.png", "/api/missing", "/assets/missing.js", "/fonts/missing.pbf"} {
 		if rec := get(t, h, path, false); rec.Code != 404 {
 			t.Fatalf("%s: %d", path, rec.Code)
 		}
