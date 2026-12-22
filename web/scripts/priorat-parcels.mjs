@@ -54,7 +54,12 @@ try {
   await p.reload();
   await p.waitForFunction(()=>window.__map?.getLayer('vineyard-fill'));
   await p.evaluate(()=>window.__map.jumpTo({center:[-122.4,38.4],zoom:14}));
-  await p.waitForFunction(()=>!window.__map.querySourceFeatures('us-vineyards').some(f=>f.properties.region==='priorat'));
+  // Wait for the local parcels first: an empty or unnamed source layer would pass the check below without testing it.
+  await p.waitForFunction(()=>{
+   const m=window.__map,options=m.getSource('us-vineyards')?.type==='vector'?{sourceLayer:'vineyards'}:undefined;
+   const features=m.querySourceFeatures('us-vineyards',options);
+   return features.length>0&&!features.some(f=>f.properties.region==='priorat');
+  },null,{timeout:60000});
   assert.deepEqual(errors,[]);await p.close();
  }
  console.log('Priorat: 114 producers, 5188 parcels, viewport clicks, sources, search, reload and cross-region passed (desktop KO / mobile EN).');

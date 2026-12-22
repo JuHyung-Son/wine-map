@@ -66,11 +66,13 @@ type Index struct {
 type Server struct {
 	origins   *OriginCatalog
 	vineyards *vineyardData
-	index     Index
-	byID      map[string]*Entry
-	children  map[string][]string
-	folded    []searchKey
-	labelKeys []labelKey
+	// Static vineyard vector tiles (optional); nil keeps clients on /api/us-vineyards.
+	vineyardTiles *tiles.Reader
+	index         Index
+	byID          map[string]*Entry
+	children      map[string][]string
+	folded        []searchKey
+	labelKeys     []labelKey
 
 	indexGz   []byte
 	indexETag string
@@ -209,6 +211,9 @@ func Open(dataDir, webDir string) (*Server, error) {
 	if err := s.loadUSVineyards(dataDir); err != nil {
 		return nil, err
 	}
+	if err := s.loadVineyardTiles(dataDir); err != nil {
+		return nil, err
+	}
 	if err := s.loadPriorat(dataDir); err != nil {
 		return nil, err
 	}
@@ -228,6 +233,9 @@ func (s *Server) Close() {
 	}
 	s.closeFranceTerrain()
 	s.closeExtras()
+	if s.vineyardTiles != nil {
+		s.vineyardTiles.Close()
+	}
 	for _, reader := range s.geography {
 		reader.Close()
 	}
@@ -276,6 +284,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /tiles/{kind}/{z}/{x}/{y}", s.handleAnalysis)
 	mux.HandleFunc("GET /tiles/italy-geography/{name}/{z}/{x}/{y}", s.handleGeography)
 	mux.HandleFunc("GET /tiles/climats/{z}/{x}/{y}", s.handleVector)
+	mux.HandleFunc("GET /tiles/vineyards/{z}/{x}/{y}", s.handleVineyardTile)
 	for name, archive := range s.terrainArchives {
 		mux.HandleFunc("GET /tiles/"+name+"/{z}/{x}/{y}", archive.serve)
 	}
@@ -570,6 +579,14 @@ func (s *Server) handleTileJSON(w http.ResponseWriter, r *http.Request) {
 		rd = s.climats
 		tj.Tiles = []string{"/tiles/climats/{z}/{x}/{y}.mvt"}
 		tj.Attribution = "INAO"
+	case name == "vineyards":
+		rd = s.vineyardTiles
+		if rd == nil {
+			http.NotFound(w, r)
+			return
+		}
+		tj.Tiles = []string{"/tiles/vineyards/{z}/{x}/{y}.mvt"}
+		tj.Attribution = VineyardAttribution
 	case terrain:
 		rd = archive.Reader
 		if rd == nil {

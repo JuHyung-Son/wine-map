@@ -1,0 +1,69 @@
+import type { SourceSpecification, StyleSpecification } from "maplibre-gl";
+import { RETRY_PROTOCOL } from "./retry";
+
+/**
+ * Optional host of the static map tiles (deploy/cloudflare-tiles). Without one, every tile
+ * keeps coming from our own server.
+ */
+declare global {
+  interface Window {
+    __WINEMAP_CONFIG__?: { tilesOrigin?: string };
+  }
+}
+
+/** http(s)://host, optionally with the /v/<data version> prefix; "" for anything else (same rule as tiles_origin.go). */
+export function normalizeTilesOrigin(value: string | null | undefined): string {
+  if (!value?.trim() || !URL.canParse(value.trim())) return "";
+  const url = new URL(value.trim());
+  const path = url.pathname.replace(/\/+$/, "");
+  const valid = /^https?:$/.test(url.protocol) && !url.username && !url.password && !url.search && !url.hash
+    && (path === "" || /^\/v\/[A-Za-z0-9._-]{1,64}$/.test(path));
+  return valid ? url.origin + path : "";
+}
+
+/** Build setting, then page config, then the <meta> tag added by the server (WINEMAP_TILES_ORIGIN). */
+export function resolveTilesOrigin(built = import.meta.env.VITE_TILES_ORIGIN as string | undefined): string {
+  return normalizeTilesOrigin(built)
+    || normalizeTilesOrigin(typeof window === "undefined" ? "" : window.__WINEMAP_CONFIG__?.tilesOrigin)
+    || normalizeTilesOrigin(typeof document === "undefined" ? "" : document.querySelector<HTMLMetaElement>('meta[name="winemap-tiles-origin"]')?.content);
+}
+
+/**
+ * Tiles stored in PMTiles archives. Everything else under /tiles/ stays on our server:
+ * slope and aspect are rendered there from the elevation grid, and a new endpoint has
+ * to be added here once its archive is uploaded.
+ */
+const VECTOR = "climats|vineyards|lieuxdits|geology|hydro|bordeaux|rhone|rhone-lieuxdits|france|italy-geography/[a-z0-9-]+";
+const TERRAIN = "(?:[a-z0-9-]+-)?terrain(?:-[a-z0-9-]+)?|france-terrain/[a-z-]+";
+const STATIC_TILES = new RegExp(`^/tiles/(?:${VECTOR}|${TERRAIN})/\\{z\\}/\\{x\\}/\\{y\\}(?:\\.[a-z]+)?$`);
+
+/** Path of a tile template on our own server, plain or already sent through the retry protocol. */
+function ownPath(template: string, page: URL): string | undefined {
+  if (template.startsWith("/") && !template.startsWith("//")) return template;
+  for (const base of [page.origin, `${RETRY_PROTOCOL}://${page.host}`]) {
+    if (template.startsWith(`${base}/`)) return template.slice(base.length);
+  }
+  return undefined;
+}
+
+/**
+ * Points the archive-backed tile sources of a composed style at the tile host. The other
+ * sources, and the whole style when no host is configured, are returned as they are.
+ */
+export function applyTilesOriginToStyle(style: StyleSpecification, tilesOrigin = resolveTilesOrigin(), pageURL?: string): StyleSpecification {
+  const origin = normalizeTilesOrigin(tilesOrigin);
+  if (!origin) return style;
+  const page = new URL(pageURL ?? location.href);
+  // The retry protocol always fetches with the page's scheme, so a host with another scheme is addressed directly.
+  const base = new URL(origin).protocol === page.protocol ? origin.replace(/^https?/, RETRY_PROTOCOL) : origin;
+  const rewrite = (template: string) => {
+    const path = ownPath(template, page);
+    return path && STATIC_TILES.test(path) ? base + path : template;
+  };
+  return {
+    ...style,
+    sources: Object.fromEntries(Object.entries(style.sources).map(([id, source]) => [
+      id, "tiles" in source && source.tiles ? { ...source, tiles: source.tiles.map(rewrite) } as SourceSpecification : source,
+    ])),
+  };
+}
