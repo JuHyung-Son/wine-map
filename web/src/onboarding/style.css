@@ -1,0 +1,40 @@
+.onboarding { min-height: 100dvh; }
+.onboarding main { flex: 1; }
+.onboarding section { border: 0; padding-block: clamp(32px, 5vw, 72px); }
+.onboarding h1 { font-size: clamp(34px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -.03em; }
+.onboarding h1:focus { outline: 0; }
+.onboarding .business-language { min-height: 44px; margin-left: auto; padding-inline: 16px; border-radius: 22px; color: var(--wine); }
+.onboarding .btn { min-height: 48px; }
+.onboarding [aria-disabled="true"] { opacity: .6; cursor: default; }
+.onboarding-message { max-width: 720px; }
+.onboarding .business-actions a:not(.btn) { display: inline-block; padding-block: 12px; }
+
+.onboarding form { align-content: start; gap: 24px 26px; }
+.onboarding-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.onboarding-field:is(.domains, .website, .notes), .onboarding form > p { grid-column: 1 / -1; }
+.onboarding form > p { margin: 0; }
+.onboarding form > p:empty { display: none; }
+.onboarding label { display: block; font-size: 15px; color: var(--ink); }
+.onboarding label span { color: var(--ink-soft); font-size: 13px; }
+.onboarding small { margin: 0; line-height: 1.5; }
+.onboarding small:empty { display: none; }
+.onboarding small b { color: var(--ink); font-weight: 600; }
+.onboarding :is(input, select, textarea) { min-height: 46px; }
+.onboarding textarea { resize: vertical; }
+.onboarding :read-only:is(input, textarea) { background: var(--paper-2); }
+.onboarding [aria-invalid] { border-color: #a51d31; box-shadow: 0 0 0 1px #a51d31; }
+.onboarding .onboarding-error { color: #a51d31; }
+.onboarding .onboarding-notice { padding: 12px 16px; border-left: 3px solid var(--wine); background: var(--wine-soft); color: var(--ink); font-size: 15px; }
+
+.onboarding-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: start; }
+.onboarding-copy > :is(label, small) { grid-column: 1 / -1; }
+.onboarding-copy textarea { resize: none; font: 14px/1.6 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; field-sizing: content; }
+.onboarding * + .onboarding-copy, .onboarding-links { margin-top: 32px; }
+.onboarding-links { padding-top: 32px; border-top: var(--rule); }
+.onboarding-links h2 { font-size: 30px; margin-bottom: 20px; }
+
+@media (max-width: 640px) {
+  .onboarding header { flex-wrap: nowrap; padding-block: 8px; }
+  .onboarding-copy { grid-template-columns: minmax(0, 1fr); }
+  .onboarding-copy .btn { justify-self: start; }
+}

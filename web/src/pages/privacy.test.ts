@@ -58,6 +58,35 @@ it("names the operator and Paddle's role in Korean, English and Japanese", () =>
   }
 });
 
+/** What, why, where and how long for the details a subscriber enters after paying. */
+const onboardingDisclosure = {
+  ko: [
+    "와이너리·수입사 이름, 지도 주소와 산지, 연락 이메일, 웹사이트, 지도를 넣을 도메인, 요청 메모, 요금제, Paddle 거래·구독·고객 번호",
+    "구독 지도 제공, 설정 링크와 안내 메일 발송, 맞춤 작업과 고객 지원",
+    "서울 리전 서버에 구독 기간 동안 보관합니다. 안내·알림 메일의 저장소 사본은 1년 뒤 자동 삭제됩니다.",
+    "Amazon Simple Email Service(서울 리전)로 구매자와 운영자에게 보내며, 메일 사본은 Amazon S3(서울 리전)에 저장합니다.",
+  ],
+  en: [
+    "Winery or importer name, map address and region, contact email, website, embed domains, notes, plan, and Paddle transaction, subscription and customer IDs",
+    "Providing the subscription map, sending setup links and notices by email, custom work and customer support",
+    "Kept on our server in Seoul for the subscription period. Stored copies of the emails we send are deleted automatically after one year.",
+    "through Amazon Simple Email Service in Seoul and keep copies in Amazon S3 in Seoul.",
+  ],
+  ja: [
+    "ワイナリー・輸入元の名称、地図のアドレスと産地、連絡用メールアドレス、ウェブサイト、地図を埋め込むドメイン、要望メモ、プラン、Paddleの取引・購読・顧客番号",
+    "サブスクリプション地図の提供、設定リンクと案内メールの送信、カスタム作業とサポート",
+    "ソウルのサーバーに購読期間中保管します。送信した案内・通知メールの保存用コピーは1年後に自動削除します。",
+    "Amazon Simple Email Service（ソウルリージョン）で購入者と運営者に送り、メールのコピーはAmazon S3（ソウルリージョン）に保存します。",
+  ],
+} as const;
+
+it("discloses what the subscription setup form collects in Korean, English and Japanese", () => {
+  for (const [lang, path] of [["ko", "/ko/privacy"], ["en", "/privacy"], ["ja", "/ja/privacy"]] as const) {
+    const text = textOf(path);
+    for (const fact of onboardingDisclosure[lang]) expect(text, `${lang}: ${fact}`).toContain(fact);
+  }
+});
+
 it("discloses the first-screen region hint in Korean, English and Japanese", () => {
   for (const [lang, path] of [["ko", "/ko/privacy"], ["en", "/privacy"], ["ja", "/ja/privacy"]] as const) {
     expect(textOf(path), lang).toContain(hintDisclosure[lang]);

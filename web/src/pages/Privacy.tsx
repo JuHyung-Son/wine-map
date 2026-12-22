@@ -34,6 +34,12 @@ export function Privacy() {
             <td>{translate("수신한 메일을 Amazon S3(미국 동부, 버지니아 북부, us-east-1)에 저장하고, 받은 날부터 1년 뒤 자동 삭제됩니다.")}</td>
           </tr>
           <tr>
+            <td>{translate("구독 지도 설정")}</td>
+            <td>{translate("와이너리·수입사 이름, 지도 주소와 산지, 연락 이메일, 웹사이트, 지도를 넣을 도메인, 요청 메모, 요금제, Paddle 거래·구독·고객 번호")}</td>
+            <td>{translate("구독 지도 제공, 설정 링크와 안내 메일 발송, 맞춤 작업과 고객 지원")}</td>
+            <td>{translate("서울 리전 서버에 구독 기간 동안 보관합니다. 안내·알림 메일의 저장소 사본은 1년 뒤 자동 삭제됩니다.")}</td>
+          </tr>
+          <tr>
             <td>{translate("사이트 이용")}</td>
             <td>{translate("접속 IP 주소")}</td>
             <td>{translate("요청 전달, 문의·공유 남용 방지(횟수 제한)")}</td>
@@ -73,6 +79,7 @@ export function Privacy() {
         <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">{translate(" Google 개인정보처리방침 ")}</a>{translate(" 을 따릅니다. ")}</p>
       <p>{translate("B2B 구독은 공식 판매자(Merchant of Record)인 Paddle.com이 판매하고 결제를 처리합니다. 결제할 때 입력한 이름, 이메일, 청구지, 결제 수단 정보는 Paddle이 직접 수집하며, 담강은 카드 번호 전체를 받지 않습니다. 담강은 구독 제공과 고객 지원에 필요한 구매자 이름, 이메일, 요금제, 결제 상태를 Paddle에서 받아 구독 기간과 법령상 기록 보관 기간 동안 보관합니다.")}{text(" ")}
         <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noreferrer">{translate("Paddle 개인정보처리방침")}</a></p>
+      <p>{translate("구독 지도를 설정할 때 입력한 이름과 산지는 지도 페이지에 공개됩니다. 연락 이메일, 웹사이트, 도메인, 메모는 공개하지 않습니다. 설정 안내 메일은 Amazon Simple Email Service(서울 리전)로 구매자와 운영자에게 보내며, 메일 사본은 Amazon S3(서울 리전)에 저장합니다. 설정 페이지와 고객 지도 페이지에서는 Google Analytics와 광고 태그를 사용하지 않습니다.")}</p>
 
       <h2>{translate("3. 이용자의 권리")}</h2>
       <p>{translate("보낸 문의의 열람·삭제를 요청할 수 있습니다. ")}<a href={infoPath(locale, "contact")}>{translate("문의")}</a>{translate("로 보낸 날짜와 내용 일부를 알려 주시면 확인 후 지웁니다.")}</p>

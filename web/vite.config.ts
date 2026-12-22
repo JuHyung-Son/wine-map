@@ -11,7 +11,8 @@ export default defineConfig({
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
         const request = req as { url?: string };
-        request.url = request.url?.replace(/^(\/demo\/singlefile|\/[pw]\/demo)\/?(?=\?|$)/, "$1.html");
+        request.url = request.url?.replace(/^(\/demo\/singlefile|\/[pw]\/demo|\/business\/onboarding)\/?(?=\?|$)/, "$1.html")
+          .replace(/^\/w\/[a-z0-9-]+\/?(?=\?|$)/, "/w/template.html");
         next();
       });
     },
@@ -23,6 +24,6 @@ export default defineConfig({
   },
   build: {
     chunkSizeWarningLimit: 1500,
-    rolldownOptions: { input: ["index.html", "demo/singlefile.html", "p/demo.html", "w/demo.html"] },
+    rolldownOptions: { input: ["index.html", "demo/singlefile.html", "p/demo.html", "w/demo.html", "w/template.html", "business/onboarding.html"] },
   },
 });
