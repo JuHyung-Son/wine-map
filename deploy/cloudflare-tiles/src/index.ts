@@ -2,7 +2,8 @@ import { Compression, PMTiles, ResolvedValueCache, TileType } from "pmtiles";
 import { GridNotFound, openGrid, renderAnalysis } from "./analysis";
 import { ATTRIBUTION, isTerrain, terrainTileSize } from "./archives";
 import { ArchiveNotFound, R2Source } from "./r2source";
-import { parseRange, parseRoute, parseZXY, type Route } from "./route";
+import { loadRevisions, REVISIONS_TTL_MS, revisionOf, UNKNOWN } from "./revisions";
+import { CURRENT, parseRange, parseRoute, parseZXY, type Route } from "./route";
 import { decodeTerrarium, encodeTerrarium, upsample } from "./terrarium";
 
 export interface Env {
@@ -10,9 +11,20 @@ export interface Env {
 }
 
 const IMMUTABLE = "public, max-age=31536000, immutable";
-/** Unversioned URLs keep the Go server's lifetimes: their archives are replaced in place. */
+/** Unversioned URLs (the bucket root, legacy) keep the Go server's lifetimes: their archives are replaced in place. */
 const TILE_TTL = "public, max-age=86400";
 const TILEJSON_TTL = "public, max-age=300";
+/**
+ * /current/ for browsers. Changes reach the Worker within REVISIONS_TTL_MS, so a browser sees them within ten
+ * minutes more. No CDN cache may keep them by URL (CDN_CACHE), since only the Worker's cache key holds the revision.
+ */
+const CURRENT_TTL = "public, max-age=600";
+/** /current/ behind CloudFront, which honours s-maxage: it refetches after a minute; browsers count its Age. */
+const CURRENT_PROXIED_TTL = "public, max-age=600, s-maxage=60";
+/** Edge cache entries of /current/: their key names the revision, so they never go stale. */
+const CURRENT_EDGE_TTL = "public, max-age=31536000";
+/** Read only by Cloudflare's CDN, which does not pass it on: https://developers.cloudflare.com/cache/concepts/cdn-cache-control/ */
+const CDN_CACHE = "Cloudflare-CDN-Cache-Control";
 const OVERZOOM_MAX = 16;
 
 const CORS = {
@@ -22,8 +34,8 @@ const CORS = {
   "Access-Control-Expose-Headers": "Content-Length, Content-Range, ETag",
 };
 /**
- * Sent by the CloudFront origin in deploy/terraform/cloudfront.tf. CloudFront adds the /v/<version> prefix
- * itself, so visitors see unversioned URLs on the site's own host: nothing may be immutable for them, and
+ * Sent by the CloudFront origin in deploy/terraform/cloudfront.tf. CloudFront adds the /v/<version> or /current
+ * prefix itself, so visitors see unversioned URLs on the site's own host: nothing may be immutable for them, and
  * tile.json must not name this host.
  */
 const PROXIED = "X-Winemap-Proxied";
@@ -76,14 +88,14 @@ async function overzoom(archive: PMTiles, minZoom: number, z: number, x: number,
   return undefined;
 }
 
-async function tile(archive: PMTiles, route: Extract<Route, { kind: "tile" }>): Promise<Response> {
+async function tile(archive: PMTiles, route: Extract<Route, { kind: "tile" }>, cacheControl: string): Promise<Response> {
   // Read first: like the Go server, an unknown archive is a 404 even when z/x/y is invalid too.
   const header = await archive.getHeader();
   const zxy = parseZXY(route);
   if (!zxy) return failure(400, "bad tile");
   const stored = await archive.getZxy(...zxy);
   const data = stored?.data ?? (isTerrain(route.archive) ? await overzoom(archive, header.minZoom, ...zxy) : undefined);
-  const headers = new Headers({ ...COMMON, "Cache-Control": route.prefix ? IMMUTABLE : TILE_TTL });
+  const headers = new Headers({ ...COMMON, "Cache-Control": cacheControl });
   if (!data?.byteLength) {
     headers.set(STORED, "empty");
     return new Response("", { headers });
@@ -94,13 +106,13 @@ async function tile(archive: PMTiles, route: Extract<Route, { kind: "tile" }>): 
   return new Response(data, { headers });
 }
 
-async function analysis(env: Env, route: Extract<Route, { kind: "analysis" }>): Promise<Response> {
+async function analysis(env: Env, route: Extract<Route, { kind: "analysis" }>, cacheControl: string, revision: string): Promise<Response> {
   // Like the Go server, a missing elevation grid is a 503 even when z/x/y is invalid too.
-  await openGrid(env.WINEMAP_TILES, route.key);
+  await openGrid(env.WINEMAP_TILES, route.key, revision);
   const zxy = parseZXY(route);
   if (!zxy) return failure(400, "bad tile");
-  const png = await renderAnalysis(env.WINEMAP_TILES, route.key, route.archive, ...zxy);
-  const headers = new Headers({ ...COMMON, "Cache-Control": route.prefix ? IMMUTABLE : TILE_TTL });
+  const png = await renderAnalysis(env.WINEMAP_TILES, route.key, route.archive, ...zxy, 256, revision);
+  const headers = new Headers({ ...COMMON, "Cache-Control": cacheControl });
   if (!png) {
     headers.set(STORED, "empty");
     return new Response("", { headers });
@@ -110,7 +122,7 @@ async function analysis(env: Env, route: Extract<Route, { kind: "analysis" }>): 
   return new Response(png, { headers });
 }
 
-async function tileJSON(archive: PMTiles, route: Extract<Route, { kind: "tilejson" }>, origin: string): Promise<Response> {
+async function tileJSON(archive: PMTiles, route: Extract<Route, { kind: "tilejson" }>, origin: string, cacheControl: string): Promise<Response> {
   const h = await archive.getHeader();
   const terrain = isTerrain(route.archive);
   const extension = h.tileType === TileType.Mvt ? "mvt" : (CONTENT_TYPE[h.tileType]?.split("/")[1] ?? "bin");
@@ -129,20 +141,20 @@ async function tileJSON(archive: PMTiles, route: Extract<Route, { kind: "tilejso
     headers: {
       ...COMMON,
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": route.prefix ? IMMUTABLE : TILEJSON_TTL,
+      "Cache-Control": cacheControl,
       ETag: await contentETag(body),
     },
   });
 }
 
 /** The archive itself, for clients that read PMTiles with range requests. */
-async function file(request: Request, env: Env, route: Extract<Route, { kind: "file" }>): Promise<Response> {
+async function file(request: Request, env: Env, route: Extract<Route, { kind: "file" }>, cacheControl: string): Promise<Response> {
   const head = await env.WINEMAP_TILES.head(route.key);
   if (!head) return failure(404, "not found");
   const headers = new Headers({
     ...COMMON,
     "Accept-Ranges": "bytes",
-    "Cache-Control": route.prefix ? IMMUTABLE : TILE_TTL,
+    "Cache-Control": cacheControl,
     "Content-Type": "application/vnd.pmtiles",
     ETag: head.httpEtag,
   });
@@ -160,9 +172,33 @@ async function file(request: Request, env: Env, route: Extract<Route, { kind: "f
   return new Response(object.body, { status, headers });
 }
 
-/** Turns a cached or fresh response into the answer to this request. */
-function deliver(request: Request, response: Response): Response {
+/** current/revisions.json as stored, for debugging. */
+async function revisionsFile(env: Env, route: Extract<Route, { kind: "revisions" }>): Promise<Response> {
+  const object = await env.WINEMAP_TILES.get(route.key);
+  if (!object || !("body" in object)) return failure(404, "not found");
+  const headers = {
+    ...COMMON,
+    "Cache-Control": `public, max-age=${REVISIONS_TTL_MS / 1000}`,
+    "Content-Type": "application/json; charset=utf-8",
+  };
+  return new Response(object.body, { headers });
+}
+
+/**
+ * Cache-Control of a successful answer. Behind CloudFront (`proxied`) visitors see neither /v/<version> nor
+ * /current, so versioned answers keep the unversioned lifetimes there.
+ */
+function lifetime(route: Route, proxied: boolean): string {
+  if (route.prefix === CURRENT) return proxied ? CURRENT_PROXIED_TTL : CURRENT_TTL;
+  // Archive files kept `immutable` behind CloudFront too (it only forwards /tiles/* anyway).
+  if (route.prefix && (!proxied || route.kind === "file")) return IMMUTABLE;
+  return route.kind === "tilejson" ? TILEJSON_TTL : TILE_TTL;
+}
+
+/** Turns a cached or fresh response into the answer to this request; `cacheControl` replaces the stored one. */
+function deliver(request: Request, response: Response, cacheControl?: string): Response {
   const headers = new Headers(response.headers);
+  if (cacheControl) headers.set("Cache-Control", cacheControl);
   const stored = headers.get(STORED);
   headers.delete(STORED);
   if (stored === "empty") {
@@ -185,40 +221,59 @@ async function respond(request: Request, env: Env, ctx: ExecutionContext): Promi
   const url = new URL(request.url);
   const route = parseRoute(url.pathname);
   if (!route) return failure(404, "not found");
-  if (route.kind === "file") return file(request, env, route);
+  const proxied = request.headers.has(PROXIED);
+  const cacheControl = lifetime(route, proxied);
+  if (route.kind === "file") return file(request, env, route, cacheControl);
+  if (route.kind === "revisions") return revisionsFile(env, route);
+
+  // Under /current/ objects are replaced in place: the cache key names the object's revision, so tiles of an
+  // unchanged archive stay cached and those of a replaced one are made again once revisions.json names it.
+  const current = route.prefix === CURRENT;
+  const revision = current ? revisionOf(await loadRevisions(env.WINEMAP_TILES, url.origin), route.key) : "";
 
   // Query strings and extensions do not change a tile, so they do not split the edge cache either.
   const path = route.kind !== "tilejson"
     ? `${route.prefix}/tiles/${route.archive}/${route.z}/${route.x}/${route.y.split(".", 1)[0]}`
     : url.pathname;
-  const proxied = request.headers.has(PROXIED);
-  const cacheKey = new Request(url.origin + path + (proxied ? "?proxied" : ""));
+  const query = [current && `rev=${encodeURIComponent(revision)}`, proxied && "proxied"].filter(Boolean).join("&");
+  const cacheKey = new Request(url.origin + path + (query ? `?${query}` : ""));
   const cache = caches.default;
   let response = await cache.match(cacheKey);
   if (!response) {
     const prefix = proxied ? "" : route.prefix;
     if (route.kind === "analysis") {
-      response = await analysis(env, { ...route, prefix });
+      response = await analysis(env, { ...route, prefix }, cacheControl, revision);
     } else {
-      const source = new R2Source(env.WINEMAP_TILES, route.key);
+      // Directories of another revision are other entries of `directories`.
+      const source = new R2Source(env.WINEMAP_TILES, route.key, revision);
       response = route.kind === "tile"
-        ? await tile(new PMTiles(source, directories, asStored), { ...route, prefix })
-        : await tileJSON(new PMTiles(source, directories), { ...route, prefix }, proxied ? "" : url.origin);
+        ? await tile(new PMTiles(source, directories, asStored), { ...route, prefix }, cacheControl)
+        : await tileJSON(new PMTiles(source, directories), { ...route, prefix }, proxied ? "" : url.origin, cacheControl);
     }
-    if (response.ok) ctx.waitUntil(cache.put(cacheKey, response.clone()));
+    if (response.ok) {
+      let entry = response.clone();
+      if (current) {
+        // Without revisions.json the key cannot change, so such entries must expire soon.
+        const headers = new Headers(entry.headers);
+        headers.set("Cache-Control", revision === UNKNOWN ? `public, max-age=${REVISIONS_TTL_MS / 1000}` : CURRENT_EDGE_TTL);
+        entry = new Response(entry.body, { status: entry.status, headers });
+      }
+      ctx.waitUntil(cache.put(cacheKey, entry));
+    }
   }
-  return deliver(request, response);
+  return deliver(request, response, current ? cacheControl : undefined);
 }
 
 export default {
   async fetch(request, env, ctx) {
-    try {
-      return await respond(request, env, ctx);
-    } catch (error) {
+    const response = await respond(request, env, ctx).catch((error) => {
       if (error instanceof ArchiveNotFound) return failure(404, "not found");
       if (error instanceof GridNotFound) return failure(503, "no elevation data");
       console.error(error);
       return failure(500, "tile read failed");
-    }
+    });
+    // Cloudflare's CDN keys by URL only, which does not change when an object under /current/ is replaced.
+    if (new URL(request.url).pathname.startsWith(`${CURRENT}/`)) response.headers.set(CDN_CACHE, "no-store");
+    return response;
   },
 } satisfies ExportedHandler<Env>;

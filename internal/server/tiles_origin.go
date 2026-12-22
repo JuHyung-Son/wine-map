@@ -15,15 +15,16 @@ import (
 	"strings"
 )
 
-// tilesOriginPath is the optional immutable data version prefix of the tile
-// Worker (deploy/cloudflare-tiles), e.g. /v/20261222-0900.
-var tilesOriginPath = regexp.MustCompile(`^/v/[A-Za-z0-9._-]{1,64}$`)
+// tilesOriginPath is the optional prefix of the tile Worker
+// (deploy/cloudflare-tiles): /current for the latest data, or an immutable data
+// version such as /v/20261222-0900.
+var tilesOriginPath = regexp.MustCompile(`^(/current|/v/[A-Za-z0-9._-]{1,64})$`)
 
 // url.Parse lets characters such as quotes through in a host.
 var tilesOriginHost = regexp.MustCompile(`^[A-Za-z0-9.-]+(:[0-9]+)?$`)
 
 // NormalizeTilesOrigin validates the base URL of the static tile host:
-// http(s)://host[:port], optionally followed by /v/<data version>. Empty
+// http(s)://host[:port], optionally followed by /current or /v/<data version>. Empty
 // stays empty and means the tiles come from this server.
 func NormalizeTilesOrigin(origin string) (string, error) {
 	origin = strings.TrimSpace(origin)
@@ -37,7 +38,7 @@ func NormalizeTilesOrigin(origin string) (string, error) {
 	path := strings.TrimRight(u.Path, "/")
 	if (u.Scheme != "http" && u.Scheme != "https") || !tilesOriginHost.MatchString(u.Host) || u.User != nil ||
 		u.RawQuery != "" || u.ForceQuery || u.Fragment != "" || (path != "" && !tilesOriginPath.MatchString(path)) {
-		return "", fmt.Errorf("tiles origin %q: want http(s)://host[/v/<version>]", u.Redacted())
+		return "", fmt.Errorf("tiles origin %q: want http(s)://host[/current|/v/<version>]", u.Redacted())
 	}
 	return u.Scheme + "://" + strings.ToLower(u.Host) + path, nil
 }

@@ -25,12 +25,14 @@ function composed(config = REGIONS.burgundy) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("normalizeTilesOrigin", () => {
-  it("accepts a host with an optional data version", () => {
+  it("accepts a host with an optional /current or data version prefix", () => {
+    expect(normalizeTilesOrigin(`${CDN}/current`)).toBe(`${CDN}/current`);
+    expect(normalizeTilesOrigin(`${CDN}/current/`)).toBe(`${CDN}/current`);
     expect(normalizeTilesOrigin(" https://Tiles.winegis.com/ ")).toBe(CDN);
     expect(normalizeTilesOrigin("http://127.0.0.1:8787")).toBe("http://127.0.0.1:8787");
     expect(normalizeTilesOrigin(`${CDN}/v/20261222-0900/`)).toBe(`${CDN}/v/20261222-0900`);
   });
-  it.each([undefined, null, "", " ", "tiles.winegis.com", "//tiles.winegis.com", "javascript:alert(1)", `${CDN}/tiles`, `${CDN}/v/a/b`, `${CDN}?x=1`, `${CDN}#x`, "https://u:p@tiles.winegis.com"])(
+  it.each([undefined, null, "", " ", "tiles.winegis.com", "//tiles.winegis.com", "javascript:alert(1)", `${CDN}/tiles`, `${CDN}/v/a/b`, `${CDN}/current/x`, `${CDN}/currently`, `${CDN}/Current`, `${CDN}?x=1`, `${CDN}#x`, "https://u:p@tiles.winegis.com"])(
     "ignores %j", (value) => expect(normalizeTilesOrigin(value)).toBe(""));
 });
 
@@ -64,6 +66,7 @@ describe("applyTilesOriginToStyle", () => {
       expect(rewritten(`${own}/tiles/climats/{z}/{x}/{y}.mvt`)).toBe("ignretry://tiles.winegis.com/tiles/climats/{z}/{x}/{y}.mvt");
     }
     expect(rewritten("/tiles/italy-terrain/{z}/{x}/{y}", `${CDN}/v/7`)).toBe("ignretry://tiles.winegis.com/v/7/tiles/italy-terrain/{z}/{x}/{y}");
+    expect(rewritten("/tiles/climats/{z}/{x}/{y}.mvt", `${CDN}/current`)).toBe("ignretry://tiles.winegis.com/current/tiles/climats/{z}/{x}/{y}.mvt");
   });
 
   it("moves the vineyard tiles", () => {
