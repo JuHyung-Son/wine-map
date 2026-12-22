@@ -271,12 +271,13 @@ go run ./cmd/server
 
 환경변수를 넣기 전에 1번과 2번을 끝낸다. 그 전에 결제를 받으면 웹훅이 서버에 도착하지 않거나 저장되지 않는다.
 
-1. CloudFront에 웹훅 경로를 추가한다. 현재 `/api/*` 동작은 GET, HEAD, OPTIONS만 허용해 웹훅의 POST를 거부한다. `deploy/terraform/cloudfront.tf`의 `/api/contact` 블록을 복사해 `path_pattern`을 `/api/paddle/webhook`으로 바꾸고, `/api/*` 블록보다 앞에 둔다. `plan -out`으로 EC2 교체가 없는지 확인한 뒤 apply한다.
+1. CloudFront가 웹훅의 POST를 받게 한다. `deploy/terraform/cloudfront.tf`의 `/api/paddle/webhook` 동작이 POST를 허용한다. 이 동작은 GET, HEAD, OPTIONS만 허용하는 `/api/*` 블록보다 앞에 있어야 한다. `plan -out`으로 EC2 교체가 없는지 확인한 뒤 apply한다.
 2. 서버에서 저장 디렉터리와 설정 파일을 준비한다. systemd가 `ProtectSystem=strict`로 실행하므로 `ReadWritePaths`가 없으면 저장에 실패해 500을 반환한다.
 
    ```sh
    install -d -o winemap -g winemap -m 700 /srv/winemap/paddle
-   install -m 600 /dev/null /etc/winemap-paddle.env   # 이 파일에 PADDLE_* 값을 적는다
+   # 이 파일에 PADDLE_* 값을 적는다. 이미 있으면 값을 지우지 않는다.
+   [ -f /etc/winemap-paddle.env ] || install -m 600 /dev/null /etc/winemap-paddle.env
    install -d /etc/systemd/system/winemap.service.d
    cat > /etc/systemd/system/winemap.service.d/paddle.conf <<'UNIT'
    [Service]
