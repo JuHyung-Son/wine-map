@@ -18,6 +18,8 @@ const NAV: {href: (lang: "ko" | "en" | "ja") => string; label: string}[] = [
   {href: lang => infoPath(lang, "about"), label: "소개"},
   {href: lang => infoPath(lang, "contact"), label: "문의"},
   {href: lang => infoPath(lang, "privacy"), label: "개인정보처리방침"},
+  {href: lang => infoPath(lang, "terms"), label: "이용약관"},
+  {href: lang => infoPath(lang, "refund"), label: "환불 정책"},
 ];
 
 /** Service footer: identity, links, data credits and the disclaimer. */

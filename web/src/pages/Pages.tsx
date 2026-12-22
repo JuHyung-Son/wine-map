@@ -11,6 +11,7 @@ import { PageHeaderNav } from "./PageHeaderNav";
 import { Releases } from "./Releases";
 import { About, Guide } from "./InfoContent";
 import { Privacy } from "./Privacy";
+import { Legal } from "./Legal";
 import { Contact } from "./Contact";
 
 export type { PageId };
@@ -57,6 +58,7 @@ export function Page({ id }: { id: PageId }) {
         {text(id === "about" && <About />)}
         {text(id === "guide" && <Guide />)}
         {text(id === "privacy" && <Privacy />)}
+        {text((id === "terms" || id === "refund") && <Legal id={id} />)}
         {text(id === "contact" && <Contact />)}
       </main>
       <Footer built={built} />

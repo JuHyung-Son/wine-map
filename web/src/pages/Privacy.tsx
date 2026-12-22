@@ -8,6 +8,7 @@ export function Privacy() {
     <>
       <h1>{translate("개인정보처리방침")}</h1>
       <p className="lead">{text(BRAND.name)}{translate("는 회원 가입, 로그인, 광고가 없습니다. 사이트 개선을 위해 Google Analytics로 방문·이용 통계를 수집합니다. 문의 내용, 지원 이메일 주소로 보낸 메일, 직접 공유한 위치·메모를 처리합니다.")}</p>
+      <p>{translate("WineGIS는 담강(개인사업자, 대표 손주형, 대한민국)이 운영합니다.")}</p>
 
       <h2>{translate("1. 처리하는 항목과 목적")}</h2>
       <table className="info-table">
@@ -69,6 +70,8 @@ export function Privacy() {
       <p>{translate("지원 이메일 주소로 보낸 메일은 판매하거나 제3자에게 제공하지 않습니다. 다만 수신과 저장은 인프라 제공자인 Amazon Web Services의 Amazon S3(미국 동부, 버지니아 북부, us-east-1)에 맡깁니다. 이 메일은 문의에 답하고 서비스를 개선하는 데만 사용합니다.")}</p>
       <p>{translate(" 방문 통계는 Google LLC의 Google Analytics로 처리하며, 통계 정보는 미국 등 Google의 서버로 이전됩니다. 이전 시점은 사이트를 방문할 때이고, 네트워크를 통해 전송됩니다. Google의 처리 방식은")}{text(" ")}
         <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">{translate(" Google 개인정보처리방침 ")}</a>{translate(" 을 따릅니다. ")}</p>
+      <p>{translate("B2B 구독은 공식 판매자(Merchant of Record)인 Paddle.com이 판매하고 결제를 처리합니다. 결제할 때 입력한 이름, 이메일, 청구지, 결제 수단 정보는 Paddle이 직접 수집하며, 담강은 카드 번호 전체를 받지 않습니다. 담강은 구독 제공과 고객 지원에 필요한 구매자 이름, 이메일, 요금제, 결제 상태를 Paddle에서 받아 구독 기간과 법령상 기록 보관 기간 동안 보관합니다.")}{text(" ")}
+        <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noreferrer">{translate("Paddle 개인정보처리방침")}</a></p>
 
       <h2>{translate("3. 이용자의 권리")}</h2>
       <p>{translate("보낸 문의의 열람·삭제를 요청할 수 있습니다. ")}<a href={infoPath(locale, "contact")}>{translate("문의")}</a>{translate("로 보낸 날짜와 내용 일부를 알려 주시면 확인 후 지웁니다.")}</p>
@@ -80,7 +83,7 @@ export function Privacy() {
 
       <h2>{translate("5. 문의처")}</h2>
       <p>{translate(" 개인정보 관련 문의도 ")}<a href={infoPath(locale, "contact")}>{translate("문의")}</a>{translate(" 페이지로 받습니다. ")}</p>
-      <p className="muted">{translate("시행일: 2026년 12월 14일")}</p>
+      <p className="muted">{translate("시행일: 2026년 12월 22일")}</p>
     </>
   );
 }

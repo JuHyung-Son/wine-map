@@ -1,0 +1,119 @@
+{
+  "terms": {
+    "lead": "These terms apply when you subscribe to a WineGIS plan for wineries and importers. The public WineGIS map stays free to use without an account.",
+    "sections": [
+      {
+        "title": "1. Who we are",
+        "body": [
+          "WineGIS (winegis.com) is operated by Damgang, a sole proprietorship operated by Juhyung Son in South Korea. In these terms, “we” means Damgang and “you” means the business that subscribes.",
+          "You can reach us at [support@winegis.com](mailto:support@winegis.com)."
+        ]
+      },
+      {
+        "title": "2. Payment through Paddle",
+        "body": [
+          "Our order process is conducted by our online reseller, Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle handles payment processing, billing, invoicing, sales tax and VAT compliance, and billing support.",
+          "When you buy a plan, you buy it from Paddle, and the [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms) apply to that purchase. For help with a payment or an invoice, visit [paddle.net](https://paddle.net) or email us."
+        ]
+      },
+      {
+        "title": "3. Plans and automatic renewal",
+        "body": [
+          "We offer three plans: Winery Standard ($39 a month or $390 a year), Winery Pro ($79 a month or $790 a year) and Importer Portfolio ($99 a month or $990 a year). Prices are in US dollars, and Paddle shows any tax that applies at checkout. The [plans page](/business#plans) lists what each plan includes.",
+          "Subscriptions are billed in advance, monthly or annually. They renew automatically for the same period, using your saved payment method, until you cancel."
+        ]
+      },
+      {
+        "title": "4. Cancellation and refunds",
+        "body": [
+          "You can cancel anytime before your next billing cycle. There is no lock-in and no cancellation fee. Use the subscription link in your Paddle confirmation email, visit [paddle.net](https://paddle.net), or email [support@winegis.com](mailto:support@winegis.com).",
+          "After you cancel, your plan stays active until the end of the billing period you have paid for, and you are not charged again. Refunds follow our [Refund Policy](/refund)."
+        ]
+      },
+      {
+        "title": "5. Verified profiles and embeds",
+        "body": [
+          "While your subscription is active, we give you a non-exclusive, non-transferable license to use your WineGIS map page, verified profile and embeds for your own business. This covers your website, tasting room screens, trade portal and sales presentations, within the limits of your plan.",
+          "“Verified by winery” means that the producer confirmed the information shown. It is not a quality rating, an official certification or a paid ranking. We may correct or remove a verified profile if its information turns out to be wrong or you had no right to provide it.",
+          "When your subscription ends, this license ends too, and your private pages and embeds may stop working."
+        ]
+      },
+      {
+        "title": "6. Acceptable use",
+        "body": [
+          "Do not resell or sublicense WineGIS, share embeds with other businesses, or remove WineGIS or data source credits unless your plan allows it.",
+          "Do not copy map data in bulk, get around domain or access limits, disrupt the service, or use it for anything unlawful. Do not submit information that is false, misleading or that you have no right to share.",
+          "We may suspend access when a breach of these rules puts the service or other people at risk. We will tell you why and restore access once the problem is resolved."
+        ]
+      },
+      {
+        "title": "7. Intellectual property",
+        "body": [
+          "We own the WineGIS software, design and brand. Map data and imagery from other sources stay under their own licenses, which are listed under [data sources](/about#sources).",
+          "You keep all rights to the text, photos, logos, vineyard boundaries and wine details you send us. You allow us to host, adapt and display them so that we can run your pages, embeds and verified profile."
+        ]
+      },
+      {
+        "title": "8. Availability and disclaimer",
+        "body": [
+          "We work to keep WineGIS available, but we do not guarantee uninterrupted or error-free service. Maintenance, faults and outages at outside providers can interrupt it.",
+          "Map boundaries, terrain, classifications and text are for reference. They are not legal boundaries, land surveys or proof of ownership. Check the official source before you make a legal, property or investment decision.",
+          "As far as the law allows, WineGIS is provided “as is”, and we are not liable for indirect losses such as lost profits. Nothing in these terms limits rights or liability that cannot be limited by law."
+        ]
+      },
+      {
+        "title": "9. Changes and contact",
+        "body": [
+          "If we change these terms, we will publish the new version here with a new effective date. Our [Privacy Policy](/privacy) explains how we handle personal information.",
+          "Send questions about these terms to [support@winegis.com](mailto:support@winegis.com)."
+        ]
+      }
+    ],
+    "effective": "Effective date: 22 December 2026"
+  },
+  "refund": {
+    "lead": "You can request a refund within 14 days of the date you purchased a WineGIS subscription. You can also cancel anytime before your subscription renews.",
+    "sections": [
+      {
+        "title": "1. 14-day refunds",
+        "body": [
+          "If you request a refund within 14 days of your purchase date, you are eligible for a full refund of that purchase. This applies to both monthly and annual plans. The purchase date is the date on your Paddle receipt.",
+          "Requests that involve fraud or repeated refund abuse are not eligible."
+        ]
+      },
+      {
+        "title": "2. How to request a refund",
+        "body": [
+          "Contact Paddle at [paddle.net](https://paddle.net), or email [support@winegis.com](mailto:support@winegis.com) with the email address you used at checkout and your Paddle order number, if you have it.",
+          "Paddle.com is the Merchant of Record for our orders, so Paddle issues every refund to your original payment method. How long it takes to arrive depends on your bank or card provider. Your access to the plan ends once the purchase is refunded."
+        ]
+      },
+      {
+        "title": "3. Canceling a subscription",
+        "body": [
+          "You can cancel anytime before your next renewal date. Use the subscription link in your Paddle confirmation email, visit [paddle.net](https://paddle.net), or email [support@winegis.com](mailto:support@winegis.com).",
+          "Your access continues until the end of the billing period you have paid for, and you are not charged again. Canceling stops future payments but does not refund a past one. If you also want a refund, request it separately."
+        ]
+      },
+      {
+        "title": "4. After 14 days and renewals",
+        "body": [
+          "After 14 days, a purchase is not refundable unless the law or Paddle’s policy provides otherwise. Paddle reviews refund requests for renewal payments under the [Paddle Refund Policy](https://www.paddle.com/legal/refund-policy)."
+        ]
+      },
+      {
+        "title": "5. Your legal rights",
+        "body": [
+          "This policy works alongside the [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms). It does not limit any refund or withdrawal right you have by law. If the law gives you a stronger right, that right applies."
+        ]
+      },
+      {
+        "title": "6. Contact",
+        "body": [
+          "WineGIS is operated by Damgang, a sole proprietorship operated by Juhyung Son in South Korea. Email [support@winegis.com](mailto:support@winegis.com) with any question about refunds. See also our [Terms of Service](/terms)."
+        ]
+      }
+    ],
+    "effective": "Effective date: 22 December 2026"
+  }
+}

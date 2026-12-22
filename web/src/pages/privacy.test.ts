@@ -14,21 +14,21 @@ const disclosure = {
     "수신한 메일을 Amazon S3(미국 동부, 버지니아 북부, us-east-1)에 저장하고, 받은 날부터 1년 뒤 자동 삭제됩니다.",
     "판매하거나 제3자에게 제공하지 않습니다. 다만 수신과 저장은 인프라 제공자인 Amazon Web Services의 Amazon S3(미국 동부, 버지니아 북부, us-east-1)에 맡깁니다.",
     "이 메일은 문의에 답하고 서비스를 개선하는 데만 사용합니다.",
-    "시행일: 2026년 12월 14일",
+    "시행일: 2026년 12월 22일",
   ],
   en: [
     "emails sent to our support email address",
     "Received and stored in Amazon S3 in the US East (N. Virginia, us-east-1) region, then deleted automatically one year after receipt.",
     "We do not sell emails sent to our support email address or share them with third parties, except with our infrastructure provider, Amazon Web Services.",
     "We use these emails only to respond to the enquiry and improve the service.",
-    "Effective date: 14 December 2026",
+    "Effective date: 22 December 2026",
   ],
   ja: [
     "サポート用メールアドレスに送られたメール",
     "受信したメールは米国東部（バージニア北部、us-east-1）のAmazon S3に保存し、受信した日から1年後に自動削除します。",
     "販売したり第三者に提供したりしません。ただし、受信と保存はインフラ提供者であるAmazon Web ServicesのAmazon S3（米国東部、バージニア北部、us-east-1）に委ねます。",
     "このメールは、お問い合わせへの回答とサービスの改善にのみ使います。",
-    "発効日：2026年12月14日",
+    "発効日：2026年12月22日",
   ],
 } as const;
 
@@ -43,6 +43,20 @@ const visitDisclosure = {
   en: "Choosing Visit this region in the region information panel sends that region, its country and the screen language to visit statistics. Names, email addresses and enquiry text are not included, and the control does not open a booking site or an advertisement.",
   ja: "産地情報で「この産地を訪ねる」を押すと、その産地、国、画面の言語をアクセス統計として収集します。氏名、メールアドレス、問い合わせ内容はこの統計に含まれず、予約サイトや広告へはつながりません。",
 } as const;
+
+const paddleDisclosure = {
+  ko: ["담강(개인사업자, 대표 손주형, 대한민국)이 운영합니다.", "공식 판매자(Merchant of Record)인 Paddle.com이 판매하고 결제를 처리합니다.", "담강은 카드 번호 전체를 받지 않습니다.", "Paddle 개인정보처리방침"],
+  en: ["operated by Damgang, a sole proprietorship run by Juhyung Son in South Korea.", "Paddle.com sells our B2B subscriptions and processes payments as our Merchant of Record.", "Damgang never receives full card numbers.", "Paddle Privacy Policy"],
+  ja: ["韓国の個人事業者Damgang（代表：Juhyung Son）が運営しています。", "Merchant of Record（公式販売者）であるPaddle.comが販売し、決済を処理します。", "Damgangがカード番号の全桁を受け取ることはありません。", "Paddleプライバシーポリシー"],
+} as const;
+
+it("names the operator and Paddle's role in Korean, English and Japanese", () => {
+  for (const [lang, path] of [["ko", "/ko/privacy"], ["en", "/privacy"], ["ja", "/ja/privacy"]] as const) {
+    const text = textOf(path);
+    for (const fact of paddleDisclosure[lang]) expect(text, `${lang}: ${fact}`).toContain(fact);
+    expect(pageHTML(shell, path), lang).toContain('href="https://www.paddle.com/legal/privacy"');
+  }
+});
 
 it("discloses the first-screen region hint in Korean, English and Japanese", () => {
   for (const [lang, path] of [["ko", "/ko/privacy"], ["en", "/privacy"], ["ja", "/ja/privacy"]] as const) {

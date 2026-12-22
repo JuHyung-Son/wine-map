@@ -41,6 +41,6 @@ on_server "previous=\$(readlink -f /srv/winemap/current); previous_data=\$(readl
 # a release changes them under the same URL: "/fonts/*" (immutable, not hashed),
 # "/ign/*" (map provider, up to 30 days), "/tiles/*" (tile rendering, 1 day).
 # Exact paths where possible: CloudFront rate-limits wildcard invalidations.
-html=(/ '/?*' /index.html /about /guide /privacy /contact /releases /business
+html=(/ '/?*' /index.html /about /guide /privacy /terms /refund /contact /releases /business
   '/ko/*' '/en/*' '/ja/*' '/s/*' /p/demo /w/demo /demo/singlefile)
 invalidate_cdn "${html[@]}" '/api/*'

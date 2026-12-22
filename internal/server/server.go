@@ -596,7 +596,7 @@ func (s *Server) handleTileJSON(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, r, tj)
 }
 
-// englishInfoRedirect returns the unprefixed English URL for /en/{guide,about,privacy,contact,releases}.
+// englishInfoRedirect returns the unprefixed English URL for /en/{guide,about,privacy,terms,refund,contact,releases}.
 func englishInfoRedirect(p string) string {
 	rest, ok := strings.CutPrefix(p, "/en/")
 	if !ok {
@@ -604,7 +604,7 @@ func englishInfoRedirect(p string) string {
 	}
 	id := strings.TrimSuffix(strings.TrimSuffix(rest, "/"), ".html")
 	switch id {
-	case "guide", "about", "privacy", "contact", "releases":
+	case "guide", "about", "privacy", "terms", "refund", "contact", "releases":
 		return "/" + id
 	}
 	return ""
@@ -613,7 +613,7 @@ func englishInfoRedirect(p string) string {
 // infoQueryLangRedirect sends /privacy?lang=ko to /ko/privacy (and the same for the other info pages).
 func infoQueryLangRedirect(p string, r *http.Request) string {
 	switch p {
-	case "/guide", "/about", "/privacy", "/contact", "/releases":
+	case "/guide", "/about", "/privacy", "/terms", "/refund", "/contact", "/releases":
 	default:
 		return ""
 	}
@@ -641,7 +641,7 @@ func isRegionGuidePath(p string) bool {
 }
 
 // isStaticGuidePath reports whether p is under a per-language generated page tree:
-// /{ko,en,ja}/regions/…, /{ko,en,ja}/producers/…, or /{ko,ja}/guide, /about, /privacy, /contact, /releases and /business.
+// /{ko,en,ja}/regions/…, /{ko,en,ja}/producers/…, or /{ko,ja}/guide, /about, /privacy, /terms, /refund, /contact, /releases and /business.
 // A page is served only when its generated file exists, so /ja/business stays a 404.
 func isStaticGuidePath(p string) bool {
 	for _, lang := range []string{"/ko", "/en", "/ja"} {
@@ -656,7 +656,7 @@ func isStaticGuidePath(p string) bool {
 			continue // /en/guide and /en/about redirect to the unprefixed English URLs.
 		}
 		switch strings.TrimSuffix(strings.TrimSuffix(rest, "/"), ".html") {
-		case "/guide", "/about", "/privacy", "/contact", "/releases", "/business":
+		case "/guide", "/about", "/privacy", "/terms", "/refund", "/contact", "/releases", "/business":
 			return true
 		}
 	}
@@ -707,7 +707,7 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	case "/demo/singlefile", "/demo/singlefile.html", "/p/demo", "/p/demo.html", "/w/demo", "/w/demo.html":
 		p = strings.TrimSuffix(p, ".html") + ".html"
 		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
-	case "/index.html", "/about.html", "/guide.html", "/privacy.html", "/contact.html", "/releases.html", "/business.html":
+	case "/index.html", "/about.html", "/guide.html", "/privacy.html", "/terms.html", "/refund.html", "/contact.html", "/releases.html", "/business.html":
 		target := strings.TrimSuffix(p, ".html")
 		if target == "/index" {
 			target = "/"
@@ -717,7 +717,7 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 		}
 		http.Redirect(w, r, target, http.StatusMovedPermanently)
 		return
-	case "/about", "/guide", "/privacy", "/contact", "/releases", "/business":
+	case "/about", "/guide", "/privacy", "/terms", "/refund", "/contact", "/releases", "/business":
 		if r.URL.Path != p {
 			target := p
 			if r.URL.RawQuery != "" {
