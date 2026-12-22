@@ -89,6 +89,7 @@ func TestExternalMapsRejectInvalid(t *testing.T) {
 	for _, path := range []string{
 		"italy-plan/20/0/0", "italy-plan/12/0/0", "au-plan/20/0/0", "au-plan/12/2138/1479",
 		"au-plan/10/540/368", "it-piemonte-imagery/19/0/0", "it-piemonte-imagery/12/0/0", "it-toscana-imagery/12/0/0",
+		"it-toscana-imagery/0/0/0.jpg", "it-piemonte-imagery/0/0/0.png",
 		"italy-terrain/12/2138/1479", "ribera-terrain/10/501/381", "galicia-terrain/10/486/378", "rioja-terrain/10/505/378",
 		"cat-terrain/10/514/383", "galicia-plan/10/0/0", "es-plan/10/0/0", "es-imagery/10/0/0",
 		"unknown/0/0/0", "world/20/0/0", "world/1/2/0", "world/1/0/-1",
@@ -157,7 +158,7 @@ func TestOSMPlanIdentityAndXYZ(t *testing.T) {
 }
 
 func TestImageryIgnoresCachedPNG(t *testing.T) {
-	for _, id := range []string{"es-imagery", "cat-imagery"} {
+	for _, id := range []string{"es-imagery", "cat-imagery", "it-piemonte-imagery"} {
 		t.Run(id, func(t *testing.T) {
 			p := New(t.TempDir())
 			p.write("maps/"+id+"/0/0/0", []byte("old png"))
@@ -172,5 +173,30 @@ func TestImageryIgnoresCachedPNG(t *testing.T) {
 				t.Fatalf("%d %q %v", w.Code, w.Body, w.Header())
 			}
 		})
+	}
+}
+
+func TestPiemonteJPEGURL(t *testing.T) {
+	p := New(t.TempDir())
+	calls := 0
+	p.Client = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		calls++
+		if got := r.URL.Query().Get("FORMAT"); got != "image/jpeg" {
+			t.Fatalf("FORMAT=%s", got)
+		}
+		return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"image/jpeg"}}, Body: io.NopCloser(strings.NewReader("jpeg"))}, nil
+	})}
+	mux := http.NewServeMux()
+	p.Routes(mux)
+	// Pages opened before the change still ask without the extension; both share one cached tile.
+	for _, path := range []string{"15/17106/11837.jpg", "15/17106/11837"} {
+		w := httptest.NewRecorder()
+		mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/it-piemonte-imagery/"+path, nil))
+		if w.Code != 200 || w.Body.String() != "jpeg" || w.Header().Get("Content-Type") != "image/jpeg" {
+			t.Fatalf("%s: %d %q %v", path, w.Code, w.Body, w.Header())
+		}
+	}
+	if calls != 1 {
+		t.Fatalf("%d upstream requests", calls)
 	}
 }

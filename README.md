@@ -599,7 +599,7 @@ IGN은 기존 `/ign/wmts`·`/ign/tms` 경로를, Esri World Imagery·USGS 위성
 스페인 IGN PNOA/일반지도·ICGC 위성/일반지도는
 `/ign/maps/{provider}/{z}/{x}/{y}` 경로를 사용한다.
 제공자·레이어·줌·지역을 서버에서 검증하며 임의 URL 중계는 허용하지 않는다.
-스페인 일반 지도(`es-plan`, `galicia-plan`)는 [IGNBaseTodo WMTS](https://www.ign.es/wmts/ign-base?SERVICE=WMTS&REQUEST=GetCapabilities)의 GoogleMapsCompatible JPEG를 쓴다. 스페인 위성(`es-imagery`)도 PNOA WMTS JPEG를 쓰고, 카탈루냐 위성(`cat-imagery`)은 ICGC WMS JPEG를 쓴다. 기존 WMS PNG와 캐시 키를 분리하며, WMS의 BBOX는 서버가 계산한다.
+스페인 일반 지도(`es-plan`, `galicia-plan`)는 [IGNBaseTodo WMTS](https://www.ign.es/wmts/ign-base?SERVICE=WMTS&REQUEST=GetCapabilities)의 GoogleMapsCompatible JPEG를 쓴다. 스페인 위성(`es-imagery`)도 PNOA WMTS JPEG를 쓰고, 카탈루냐 위성(`cat-imagery`)은 ICGC WMS JPEG를 쓴다. 피에몬테 위성(`it-piemonte-imagery`)은 WMS JPEG이고, 30일짜리 PNG 캐시와 섞이지 않게 URL에 `.jpg`를 붙인다. 토스카나 위성은 주 경계 밖이 투명해야 하므로 PNG를 유지한다. 기존 WMS PNG와 캐시 키를 분리하며, WMS의 BBOX는 서버가 계산한다.
 
 캐시는 기존 `-ign-cache` 디렉터리 아래 유지되므로 배포·재시작으로 지워지지 않는다.
 조회한 정상 타일은 디스크에 보관하고 90일 이후 요청 시 갱신하며,

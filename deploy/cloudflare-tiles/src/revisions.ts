@@ -26,7 +26,6 @@ const CACHE_PATH = "/__worker/current-revisions";
 const LOADED_AT = "X-Loaded-At";
 
 let memory: { value: Revisions; expires: number } | undefined;
-let loading: Promise<Revisions> | undefined;
 
 export function parseRevisions(text: string): Revisions | undefined {
   let json: unknown;
@@ -84,15 +83,20 @@ async function read(bucket: R2Bucket, origin: string): Promise<Revisions> {
   return value;
 }
 
-/** The revisions, at most REVISIONS_TTL_MS old; concurrent requests of an isolate share one read. */
+/**
+ * The revisions, at most REVISIONS_TTL_MS + RETRY_MS old. Requests share only the parsed value, never a promise:
+ * a promise cannot settle once the request that created it has ended (a cancelled tile is enough), and every later
+ * request of the isolate that awaits it then answers 500.
+ * The request that finds the value expired reads it again; the others keep the old value for up to RETRY_MS meanwhile.
+ */
 export async function loadRevisions(bucket: R2Bucket, origin: string): Promise<Revisions> {
-  if (memory && memory.expires > Date.now()) return memory.value;
-  loading ??= read(bucket, origin).finally(() => { loading = undefined; });
-  return loading;
+  const now = Date.now();
+  if (memory && memory.expires > now) return memory.value;
+  if (memory) memory = { value: memory.value, expires: now + RETRY_MS };
+  return read(bucket, origin);
 }
 
 /** For tests: isolates start empty. */
 export function forgetRevisions() {
   memory = undefined;
-  loading = undefined;
 }

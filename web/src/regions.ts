@@ -166,8 +166,9 @@ const OSM_PLAN = {
 };
 const AU_BOUNDS: BBox = [112.5, -45, 152.5, -13.5];
 const WINE_AUSTRALIA = '<a href="https://services6.arcgis.com/s8j6JbJJCqmhNgh7/ArcGIS/rest/services/Wine_Geographical_Indications_Australia/FeatureServer">Geographical Indications of Australia, © Wine Australia</a> · simplified · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>';
+// .jpg: a new URL, because browsers and CloudFront keep the PNG of the extensionless one for 30 days.
 const PIEMONTE_IMAGERY: NonNullable<RegionConfig["satelliteBackground"]> = {
- id:"it-piemonte-imagery", tiles:"/ign/maps/it-piemonte-imagery/{z}/{x}/{y}", bounds:[7.5,44.2,8.6,45.1], maxzoom:18,
+ id:"it-piemonte-imagery", tiles:"/ign/maps/it-piemonte-imagery/{z}/{x}/{y}.jpg", bounds:[7.5,44.2,8.6,45.1], maxzoom:18,
  attribution:'<a href="https://www.geoportale.piemonte.it/">Regione Piemonte · ortofoto 2010 · CC BY 4.0</a>',
 };
 const ITALY_EXPLORATION = {
