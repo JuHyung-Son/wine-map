@@ -237,6 +237,26 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
   Gmail 설정(운영자 계정): Settings > Accounts and Import(계정 및 가져오기) > Send mail as(다른 주소에서 메일 보내기) > Add another email address > 이름 `WineGIS`, 주소 `support@winegis.com` > SMTP Server `email-smtp.ap-northeast-2.amazonaws.com`, Port `587`, Username·Password는 `~/.winegis/ses-smtp.txt`의 `username`·`password`, "Secured connection using TLS" 선택. Gmail이 support@로 보내는 확인 코드는 위 전달을 거쳐 운영자 메일함에 "Gmail Team via WineGIS"로 온다. 전달 메일의 받는 사람(To)이 `support@winegis.com`이므로, 기본값인 "When replying to a message: Reply from the same address the message was sent to"에서 Gmail은 답장의 보낸 사람을 support@로 고른다. support@를 기본 주소로 바꿀 필요는 없다. 보내기 전에 보낸 사람이 support@인지 한 번 확인한다. 처음에는 외부 주소로 시험 메일을 보내 헤더에 운영자 주소가 없고 DKIM(`d=winegis.com`)·SPF·DMARC가 통과하는지 확인한다.
 
   사이트에 support@ 주소를 공개하기 전에 개인정보처리방침(`web/src/pages/Privacy.tsx`)에 메일 원문이 us-east-1 S3에 1년 보관된다는 내용을 세 언어로 추가한다.
+- 상태 알림 (`deploy/terraform/monitoring.tf`): 이상이 생기거나 복구되면 `contact_notify_email`로 메일을 보낸다. 값이 비어 있으면 메일 구독만 만들지 않고 알람과 점검은 그대로 만든다.
+  - 사이트·결제 설정: Lambda `wine-map-health-check`가 5분마다 `/api/version`(200, JSON), `/business`(200), `/api/billing/config`(200, `enabled`가 `true`)를 확인한다. 리다이렉트도 실패로 본다. 5분 구간 2번 연속으로 하나라도 실패하거나 점검 결과가 들어오지 않으면 알린다. 실패한 경로와 이유는 로그 그룹 `/aws/lambda/wine-map-health-check`(14일)에 남는다.
+  - EC2: 상태 검사 실패가 2분 이어지거나, CPU 평균 85% 초과가 10분 이어지면 알린다.
+  - CloudFront: 5xx 비율 평균 5% 초과가 15분 이어지면 알린다. 이 지표는 us-east-1에만 있어 SNS 주제 `wine-map-alerts`를 서울과 us-east-1에 하나씩 둔다.
+  - 비용: 2026-12-22 서울 단가 기준 월 약 $0.20. 이 계정은 다른 프로젝트가 알람 8개를 이미 써서, 추가하는 4개 중 2개가 무료 10개를 넘는다(개당 $0.10). 사용자 지정 지표 1개, Lambda 월 약 8,900회, EventBridge, SNS 메일, 로그는 무료 한도 안이다. 무료 한도가 전혀 없어도 월 $1 미만이다.
+
+  운영자 절차(운영 변경 승인 후, master에서):
+
+  ```sh
+  cd deploy/terraform
+  export AWS_PROFILE=sonju0427
+  export TF_VAR_contact_notify_email='owner@example.com'   # 자리표시자. 실제 주소는 커밋하지 않는다
+  terraform plan -out monitoring.tfplan
+  # 기대: 추가 15개, 삭제·교체 0개. 변경은 aws_lambda_function.contact_notify 1개까지만 허용한다
+  # (#69에서 바뀐 문의 메일 코드의 미적용분. 이미 적용했다면 0개).
+  # EC2 교체나 그 밖의 변경·삭제가 하나라도 보이면 apply하지 않는다.
+  terraform apply monitoring.tfplan
+  ```
+
+  apply 후 AWS가 확인 메일을 리전마다 한 통씩, 모두 두 통 보낸다. 두 통 모두 "Confirm subscription"을 눌러야 한다. 누르기 전에는 해당 리전의 알림이 오지 않는다. 첫 점검 결과가 쌓이기 전에는 `wine-map-health-check` 알람이 잠시 ALARM일 수 있다.
 
 ### Paddle 결제 (B2B 구독)
 
