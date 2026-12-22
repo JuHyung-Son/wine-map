@@ -16,6 +16,7 @@ import (
 	"syscall"
 	"time"
 
+	"winemap/internal/billing"
 	"winemap/internal/contact"
 	"winemap/internal/ign"
 	"winemap/internal/server"
@@ -36,6 +37,10 @@ func main() {
 	tilesOrigin, err := server.NormalizeTilesOrigin(os.Getenv("WINEMAP_TILES_ORIGIN"))
 	if err != nil {
 		log.Printf("ignoring WINEMAP_TILES_ORIGIN, tiles stay on this server: %v", err)
+	}
+	paddle, err := billing.ParseConfig(os.Getenv)
+	if err != nil {
+		log.Printf("Paddle checkout disabled: %v", err)
 	}
 
 	started := time.Now()
@@ -75,6 +80,7 @@ func main() {
 		s.Mount(relay.Routes)
 		s.Mount(contact.New(*contactDir).Routes)
 		s.Mount(share.New(*shareDir).Routes)
+		s.Mount(billing.New(paddle).Routes)
 		loaded <- s
 	}()
 	select {
