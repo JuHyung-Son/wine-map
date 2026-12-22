@@ -100,7 +100,7 @@ export const REGION_GUIDES = [
     {name:'TTB · AVA Map Explorer', url:'https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer'},
     {name:'eCFR · 27 CFR 9.90 Willamette Valley', url:'https://www.ecfr.gov/current/title-27/section-9.90'},
   ]},
-  {slug:'alsace', reviewed:'2026-12-08', label:'알자스 와인 지도', region:'alsace', sources:[
+  {slug:'alsace', reviewed:'2026-12-22', label:'알자스 와인 지도', region:'alsace', sources:[
     {name:"CIVA · Grands Crus d’Alsace", url:"https://www.vinsalsace.com/fr/grands-crus/"},
     {name:"Alsace grand cru · Joint specification (BO Agri, amended 9 May 2022)", url:"https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement"},
     {name:"Décret n° 2011-1373 · 51 Alsace grand cru AOCs (Légifrance)", url:"https://www.legifrance.gouv.fr/loda/id/JORFTEXT000024720611"},
@@ -110,6 +110,8 @@ export const REGION_GUIDES = [
     {name:"CIVA · AOC Alsace Grand Cru", url:"https://www.vinsalsace.com/fr/gouts-et-couleurs/aoc/aoc-alsace-grands-crus/"},
     {name:"INAO · Alsace Grand Cru", url:"https://www.inao.gouv.fr/node/50"},
     {name:"CIVA · Press kit: the vineyard", url:"https://www.vinsalsace.com/assets/files/presse/dossier_presse_fr.pdf"},
+    {name:"CIVA · Terroir and climate", url:"https://www.vinsalsace.com/fr/terroirs/genie-du-terroir/"},
+    {name:"CIVA · Geology of the Alsace terroirs", url:"https://www.vinsalsace.com/fr/terroirs/geologie-remarquable/"},
   ]},
   {slug:'beaujolais', reviewed:'2026-12-08', label:'보졸레 와인 지도', region:'beaujolais', sources:[
     {name:"Inter Beaujolais · The 12 appellations", url:"https://www.beaujolais.com/decouvrir/nos-12-appellations/"},

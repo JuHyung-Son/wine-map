@@ -29,9 +29,9 @@
   },
   "regions": {
     "burgundy": {
-      "title": "Burgundy Wine Map: 3D Climats & Grand Crus",
+      "title": "Burgundy Wine Map: Côte d'Or & Grand Crus in 3D",
       "h1": "Burgundy Wine Map: Regions, Villages & Climats",
-      "description": "Explore 870 Burgundy climats, villages and Grand Crus on a 3D map with slope, aspect, soils and INAO boundaries. Search any label with no login.",
+      "description": "Explore 870 climats on a 3D Burgundy wine map: Chablis, the Côte d'Or and the Mâconnais, with Grand Crus, slopes, soils and INAO boundaries. No login.",
       "intro": "Burgundy labels name places at four levels: a regional appellation, a village, a Premier Cru climat or a Grand Cru. This 3D Burgundy wine map puts 870 INAO climats on the ground from Chablis to the Mâconnais, with slope, aspect, elevation profiles and soils. Search any label with no login.",
       "searchTip": "Paste a Burgundy label into the search box to go straight to its climat and producer.",
       "sections": [
@@ -1319,9 +1319,9 @@
       ]
     },
     "rhone": {
-      "title": "Rhône Valley Wine Map: 3D Northern & Southern Crus",
+      "title": "Rhône Valley Wine Map: 18 Northern & Southern Crus",
       "h1": "Rhône Wine Map: All 18 Crus from North to South",
-      "description": "Explore all 18 Northern and Southern Rhône crus in 3D, from steep Côte-Rôtie slopes to Châteauneuf-du-Pape terraces. Official INAO boundaries, no login.",
+      "description": "See all 18 crus on a 3D Rhône Valley wine map, from Côte-Rôtie and Hermitage in the north to Châteauneuf-du-Pape in the south. INAO boundaries, no login.",
       "intro": "This 3D Rhône Valley wine map covers all 18 crus from Vienne to Avignon. Eight follow the narrow, steep river valley of the Northern Rhône, led by Côte-Rôtie and Hermitage. Ten spread across the wider terraces, plains and hills of the Southern Rhône around Châteauneuf-du-Pape. Open the map with no login to compare slopes, elevation and INAO boundaries side by side.",
       "sections": [
         {
@@ -1534,6 +1534,18 @@
         {
           "title": "Where is Alsace? A 120 km strip from Marlenheim to Thann",
           "text": "According to the CIVA, the Alsace wine council, the vineyard runs about 120 km along the Rhine and only a few kilometres wide, from Marlenheim near Strasbourg south to Thann, over 119 communes of the Bas-Rhin and Haut-Rhin, with a small outlier in the north around Cleebourg. It has about 15,500 hectares of AOC vines. The AOC Alsace, recognised in 1962, makes up more than 70 percent of production, and 90 percent of it is white wine."
+        },
+        {
+          "title": "Why is Alsace so dry? The Vosges rain shadow",
+          "text": "The Vosges mountains stand between the vineyard and the Atlantic. The CIVA explains that the prevailing west winds drop heavy rain on the western side of the range and come down dry over the vines. Colmar gets about 550 mm of rain a year, which makes it one of the driest places in France, and most of the vineyard gets between 600 and 650 mm. The same barrier makes the climate more continental, with hot summers and cold winters. In autumn, warm days alternate with cool nights, so the grapes ripen slowly and keep their acidity. Most slopes face south or south-east at about 200 to 400 m. Turn the 3D map to see the vineyard strip against the foot of the Vosges."
+        },
+        {
+          "title": "Alsace soils: a mosaic of granite, limestone, marl and more",
+          "text": "The Rhine rift broke the ground of Alsace into many small blocks. The CIVA says that most wine communes sit on four or five different geological formations. It describes granite and gneiss, schist, volcanic rock, sandstone, limestone and marl, often mixed, on the mountain edge and the sub-Vosges hills, and alluvium on the plain. Some Grands Crus show the contrast: CIVA describes Schlossberg as granite, Kastelberg as schist, Rangen as volcanic, Kessler as mainly Vosges sandstone and Schoenenbourg as marl with dolomite and gypsum. WineGIS does not draw a soil layer for Alsace, so use the 3D map for position and relief, and the CIVA pages for geology."
+        },
+        {
+          "title": "Alsace grape varieties: seven names on the label",
+          "text": "The CIVA counts seven main grape varieties that give Alsace wines their names: Sylvaner, Pinot Blanc, Riesling, Muscat, Pinot Gris, Gewurztraminer and Pinot Noir, the one red grape among them. Pinot Blanc is often blended with Auxerrois. An AOC Alsace wine can come from one variety, which may then appear on the label, or from a blend, sometimes called Edelzwicker. Four of the seven, Riesling, Gewurztraminer, Pinot Gris and Muscat, are the usual Grand Cru varieties."
         },
         {
           "title": "Each Grand Cru is its own appellation",

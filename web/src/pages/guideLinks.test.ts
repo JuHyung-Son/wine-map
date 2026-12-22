@@ -85,6 +85,15 @@ describe("expanded English guides", () => {
     expect(pageHTML(shell, "/en/regions/champagne")).toContain('href="/?lang=en&amp;region=champagne&amp;kind=producer&amp;id=bollinger"');
     expect(pageHTML(shell, "/en/regions/napa-valley")).toContain('href="/?lang=en&amp;region=napa&amp;kind=ava&amp;id=ava-9-134"');
   });
+  it("covers Alsace climate, soils and grape varieties in every language", () => {
+    const soils = { en: ["granite", "schist", "volcanic", "sandstone", "limestone", "marl"], ko: ["화강암", "편암", "화산암", "사암", "석회암", "이회토"], ja: ["花崗岩", "片岩", "火山岩", "砂岩", "石灰岩", "泥灰土"] };
+    for (const lang of ["en", "ko", "ja"] as const) {
+      const html = pageHTML(shell, `/${lang}/regions/alsace`);
+      for (const text of ["Colmar", "550", ...soils[lang], "Sylvaner", "Pinot Blanc", "Riesling", "Muscat", "Pinot Gris", "Gewurztraminer", "Pinot Noir", "Zotzenberg", "Hengst"]) expect(html, `${lang}: ${text}`).toContain(text);
+      expect(html).toContain('href="https://www.vinsalsace.com/fr/terroirs/genie-du-terroir/"');
+      expect(html).toContain('href="https://www.vinsalsace.com/fr/terroirs/geologie-remarquable/"');
+    }
+  });
   it("lists all 51 Alsace Grands Crus and the ten Beaujolais crus as map links in every language", () => {
     for (const lang of ["en", "ko", "ja"] as const) {
       const links = (slug: string) => guideCatalogs[lang].regions[slug].sections.flatMap(s => s.links ?? []).filter(l => l.kind === "fr");

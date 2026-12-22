@@ -29,10 +29,10 @@ const SNIPPETS = [
   },
   {
     path: "/en/regions/burgundy",
-    title: "Burgundy Wine Map: 3D Climats & Grand Crus · WineGIS",
-    description: "Explore 870 Burgundy climats, villages and Grand Crus on a 3D map with slope, aspect, soils and INAO boundaries. Search any label with no login.",
+    title: "Burgundy Wine Map: Côte d'Or & Grand Crus in 3D · WineGIS",
+    description: "Explore 870 climats on a 3D Burgundy wine map: Chablis, the Côte d'Or and the Mâconnais, with Grand Crus, slopes, soils and INAO boundaries. No login.",
     h1: "Burgundy Wine Map: Regions, Villages & Climats",
-    mentions: ["870 Burgundy climats", "villages", "Grand Crus", "3D", "soils", "INAO boundaries", "no login"],
+    mentions: ["870 climats", "3D Burgundy wine map", "Chablis", "Côte d'Or", "Mâconnais", "Grand Crus", "slopes", "soils", "INAO boundaries", "No login"],
   },
   {
     path: "/en/regions/chablis",
@@ -54,6 +54,13 @@ const SNIPPETS = [
     description: "Explore Barolo in 3D across 11 communes and 170 vineyard MGAs, from La Morra to Serralunga d'Alba. Compare hillside elevation, marl soils and producers.",
     h1: "Barolo wine map: DOCG Zone, Villages & MGA Areas",
     mentions: ["3D", "11 communes", "170 vineyard MGAs", "La Morra", "Serralunga d'Alba", "marl soils", "producers"],
+  },
+  {
+    path: "/en/regions/rhone",
+    title: "Rhône Valley Wine Map: 18 Northern & Southern Crus · WineGIS",
+    description: "See all 18 crus on a 3D Rhône Valley wine map, from Côte-Rôtie and Hermitage in the north to Châteauneuf-du-Pape in the south. INAO boundaries, no login.",
+    h1: "Rhône Wine Map: All 18 Crus from North to South",
+    mentions: ["18 crus", "3D Rhône Valley wine map", "Côte-Rôtie", "Hermitage", "Châteauneuf-du-Pape", "INAO boundaries", "no login"],
   },
   {
     path: "/en/regions/alsace",
