@@ -1,5 +1,5 @@
 import { OUTLINE_ZOOM, PALETTE as P, TYPE } from "./cartography";
-import {applyProducerVisibility, detailDotFilter} from "./producerScale";
+import {detailDotFilter} from "./producerScale";
 import { RHONE_CATEGORIES } from "../rhone";
 import type { FeatureCollection } from "geojson";
 import { ignDetailBoxes, IGN_RELAY, viaRetry } from "./retry";
@@ -544,7 +544,6 @@ export function applyToggles(map: MLMap, l: LayerToggles, geology: {id:string; u
   }
   for (const id of ["geol-fill", "geol-line"]) set(id, l.soil);
   for (const id of ["water-fill", "river-line", "river-label"]) set(id, l.hydro);
-  applyProducerVisibility(map,l.domaines);
   if (map.getLayer("geol-fill")) map.setPaintProperty("geol-fill", "fill-opacity", l.soilOpacity);
   syncExtrusions(map, l);
 }

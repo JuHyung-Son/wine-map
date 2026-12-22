@@ -231,7 +231,7 @@ try {
     await page.waitForFunction(ids=>{
       const m=window.__map;
       const visible=new Set(m.queryRenderedFeatures({layers:['domaine-dot']}).map(f=>f.properties.id));
-      return ids.every(id=>visible.has(id));
+      return visible.size===ids.length && ids.every(id=>visible.has(id));
     },picks.map(p=>p.id));
     assert.equal(await page.evaluate(()=>window.__map.queryRenderedFeatures({layers:['domaine-label']}).length),0);
     await page.screenshot({path:`${out}/overview-${tag}.png`});

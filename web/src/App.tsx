@@ -505,19 +505,19 @@ export function App({incomingScene, portfolio}: {
     };
   }, [bx, chClasses]);
   const geolLegend = useMemo(() => geology?.legend ?? [], [geology]);
+  const lowDensity = useMemo(() => lowDensityRegions(producers), [producers]);
   const domaineFC = useMemo(() => {
-    const lowDensity = lowDensityRegions(producers);
     return {
       type: "FeatureCollection" as const,
       features: producers
         .filter((p) => p.lonlat && !p.estate)
         .map((p) => ({
           type: "Feature" as const,
-          properties: { id: p.id, name: p.name, low_density: lowDensity.has(p.region), registration: p.registration ?? "", min_display_zoom: p.registration ? 16 : REGIONS[p.region as RegionId]?.detailZoom ?? 0, short: p.name.replace(/^Domaine (du |de la |des |de )?/, "") },
+          properties: { id: p.id, name: p.name, region: p.region, low_density: lowDensity.has(p.region), registration: p.registration ?? "", min_display_zoom: p.registration ? 16 : REGIONS[p.region as RegionId]?.detailZoom ?? 0, short: p.name.replace(/^Domaine (du |de la |des |de )?/, "") },
           geometry: { type: "Point" as const, coordinates: p.lonlat! },
         })),
     };
-  }, [producers]);
+  }, [producers, lowDensity]);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 720px)");
     const on = () => setNarrow(mq.matches);
@@ -1351,6 +1351,7 @@ export function App({incomingScene, portfolio}: {
         layers={activeLayers}
         chateaux={portfolio ? EMPTY_FC : chateauFC}
         domaines={portfolio ? EMPTY_FC : domaineFC}
+        overviewDotRegion={!portfolio && !overview && lowDensity.has(region) ? region : undefined}
         names={names}
         geolLegend={geolLegend}
         onPickFeature={(k, id, stack) => {

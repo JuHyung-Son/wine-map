@@ -105,6 +105,7 @@ interface Props {
   layers: LayerToggles;
   chateaux: FeatureCollection;
   domaines: FeatureCollection;
+  overviewDotRegion?: RegionConfig["id"];
   /** names for hover popups of non-climat features */
   names: Map<string, string>;
   /** geology legend (Korean label, original text) by unit index */
@@ -816,8 +817,8 @@ export function MapView(props: Props) {
 
   useEffect(()=>{
     const map=mapRef.current;
-    if(map)return bindProducerScale(map,props.layers.domaines);
-  },[props.layers.domaines]);
+    if(map)return bindProducerScale(map,props.layers.domaines,props.overviewDotRegion);
+  },[props.layers.domaines,props.overviewDotRegion]);
 
 
   useEffect(()=>{
@@ -948,7 +949,7 @@ export function MapView(props: Props) {
     const map = mapRef.current;
     if (map) whenReady(map, () => applyToggles(map, state.current.layers, GEOLOGY_LAYERS));
   }, [props.layers.grades, props.layers.vineyards, props.layers.lieuxdits, props.layers.soil,
-    props.layers.buildings3d, props.layers.soilOpacity, props.layers.hydro, props.layers.domaines, props.layers.crus]);
+    props.layers.buildings3d, props.layers.soilOpacity, props.layers.hydro, props.layers.crus]);
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
