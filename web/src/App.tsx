@@ -35,10 +35,11 @@ import { ChampagneLieuPanel, ChampagnePanel } from "./components/ChampagnePanel"
 import { text, translate, useLocale } from "./locale";
 import { RegionPicker } from "./components/RegionPicker";
 import type { Country } from "./components/drawerCountries";
+import { BusinessPill } from "./components/BusinessPill";
 import { RegionNavigation, regionChipsRef } from "./components/RegionNavigation";
 import { StoryEntry, type StoryKind } from "./components/StoryEntry";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
-import { BRAND, businessHref, fullTitle } from "./brand";
+import { BRAND, fullTitle } from "./brand";
 import { RhonePanel } from "./components/RhonePanel";
 import { FrancePanel } from "./components/FrancePanel";
 import { RHONE_CATEGORIES } from "./rhone";
@@ -1684,7 +1685,7 @@ export function App({incomingScene, portfolio}: {
 
       {!embed && !narrow && <LanguageSwitcher />}
       {!embed && !narrow && helpMenu}
-      {!embed && !filming && <a className="business-pill" href={businessHref(locale)} title={translate("와이너리 및 수입사용 3D 지도 안내")} aria-label={translate("와이너리 및 수입사용 3D 지도 안내")}>{translate("비즈니스")}</a>}
+      {!embed && !filming && <BusinessPill narrow={narrow} />}
       {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback, mapLoaded }) && <Suspense fallback={null}><Coach narrow={narrow} onClose={() => setCoach(false)} /></Suspense>)}
 
       {!embed && annotationMap && !filming && <ShareActions map={annotationMap} captureScene={captureScene}
