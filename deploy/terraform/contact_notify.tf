@@ -1,6 +1,6 @@
-# Contact-form email. The spool timer and the S3 contact/ objects stay as they
-# are; S3 remains the record. These resources exist only when
-# var.contact_notify_email is set. An empty value leaves the bucket, the
+# Contact-form and onboarding email. The spool timer and the S3 contact/
+# objects stay as they are; S3 remains the record. These resources exist only
+# when var.contact_notify_email is set. An empty value leaves the bucket, the
 # instance, and DNS otherwise untouched.
 #
 # aws_s3_bucket_notification.contact is the only notification resource for the
@@ -97,7 +97,7 @@ data "archive_file" "contact_notify" {
   type        = "zip"
   source_dir  = "${path.module}/contact_notify"
   output_path = "${path.module}/contact-notify.zip"
-  excludes    = ["test_email_build.py", "__pycache__", "**/__pycache__/**"]
+  excludes    = ["test_email_build.py", "test_handler.py", "__pycache__", "**/__pycache__/**"]
 }
 
 resource "aws_cloudwatch_log_group" "contact_notify" {
@@ -156,7 +156,7 @@ resource "aws_iam_role_policy" "contact_notify" {
 resource "aws_lambda_function" "contact_notify" {
   count            = local.contact_notify ? 1 : 0
   function_name    = "${var.name}-contact-notify"
-  description      = "Emails the operator when a contact-form object is created. The recipient is an environment variable."
+  description      = "Emails spooled contact and onboarding messages. The recipient depends on the kind."
   role             = aws_iam_role.contact_notify[0].arn
   runtime          = "python3.12"
   handler          = "handler.handler"
@@ -169,6 +169,7 @@ resource "aws_lambda_function" "contact_notify" {
     variables = {
       CONTACT_NOTIFY_EMAIL = var.contact_notify_email
       SES_SENDER           = local.contact_sender
+      SUPPORT_EMAIL        = local.support_address
     }
   }
 
