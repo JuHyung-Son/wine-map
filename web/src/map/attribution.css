@@ -1,0 +1,34 @@
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact {
+  margin: 0 3px 3px 0;
+  padding: 0;
+  width: 20px;
+  min-height: 20px;
+  background: var(--paper);
+}
+
+.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button {
+  width: 20px;
+  height: 20px;
+  background-size: contain;
+}
+
+.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner {
+  position: absolute;
+  right: 0;
+  bottom: 56px;
+  width: max-content;
+  max-width: min(260px, 100vw - 16px);
+  max-height: 30dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--paper);
+  color: #322b25;
+  font: 10px/1.3 system-ui, sans-serif;
+}
+
+.maplibregl-ctrl-attrib a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

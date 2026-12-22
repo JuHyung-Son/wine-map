@@ -1,3 +1,5 @@
+@import "./map/attribution.css";
+
 :root {
   --ink: #26191c;
   --ink-soft: #5c4a4d;
@@ -1094,16 +1096,11 @@ input:focus-visible,
   margin: 0 12px 10px 0;
 }
 
-.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
-  margin: 0;
-  border-radius: 6px 0 0 0;
-  font-size: 11px;
-}
-
-/* links inside the attribution sentence must be distinguishable without colour */
-.maplibregl-ctrl-attrib a {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+/* Keep the expanded credits beside the navigation buttons. */
+.app .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-inner {
+  right: 54px;
+  bottom: 96px;
+  max-width: min(260px, 100vw - 72px);
 }
 
 .maplibregl-ctrl-group {
