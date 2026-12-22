@@ -1,6 +1,7 @@
 import { overviewOpacity, REGION_NAMES_END, OUTLINE_ZOOM, PALETTE as P, TYPE, sourceColor, CARTOGRAPHY as C, REGION_DETAIL_ZOOM } from "./cartography";
-import type {ExpressionSpecification, LayerSpecification, RasterSourceSpecification, SourceSpecification} from 'maplibre-gl';
-import type {RegionConfig} from '../regions';
+import type {ExpressionSpecification, LayerSpecification, Map as MLMap, RasterSourceSpecification, SourceSpecification} from 'maplibre-gl';
+import {REGION_LIST, REGIONS, type RegionConfig, type RegionId} from '../regions';
+import type {BBox} from '../tree';
 
 // Hold the overview paint through z8, then restore the original detail stops at z9.
 function overviewPaint(overview: number | ExpressionSpecification, detail: number | ExpressionSpecification): ExpressionSpecification {
@@ -65,13 +66,62 @@ export function spainBasemap(base:'satellite'|'plan') {
   return {sources,layers};
 }
 
-// One continuous overview beneath all regional imagery. Keep it beneath detailed
-// imagery at high zoom too, so provider coverage gaps never reveal black canvas.
+// One continuous overview beneath all regional imagery. It stays beneath detailed
+// imagery at high zoom wherever a provider may have gaps, so they never reveal black
+// canvas; bindOverviewImagery drops it where opaque detail fills the view.
 // Cap overview resolution: regional detail replaces it by z12, so fetching a
 // second high-resolution imagery set only doubles traffic underneath opaque tiles.
-export const DETAIL_OPACITY: import('maplibre-gl').ExpressionSpecification = ['interpolate',['linear'],['zoom'],10,0,12,1];
+export const DETAIL_FULL_ZOOM = 12;
+export const DETAIL_OPACITY: import('maplibre-gl').ExpressionSpecification = ['interpolate',['linear'],['zoom'],10,0,DETAIL_FULL_ZOOM,1];
+const WORLD_TILES = '/ign/maps/world/{z}/{x}/{y}';
 export function overviewSatellite(): {sources:Record<string,SourceSpecification>;layers:LayerSpecification[]} {
- return {sources:{'world-imagery':{type:'raster',tiles:['/ign/maps/world/{z}/{x}/{y}'],tileSize:256,maxzoom:11,attribution:'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community'}},layers:[{id:'world-imagery',type:'raster',source:'world-imagery',paint:{'raster-saturation':-0.18}}]};
+ return {sources:{'world-imagery':{type:'raster',tiles:[WORLD_TILES],tileSize:256,maxzoom:11,attribution:'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community'}},layers:[{id:'world-imagery',type:'raster',source:'world-imagery',paint:{'raster-saturation':-0.18}}]};
+}
+
+/**
+ * Regions whose whole box answered with opaque detail tiles (4x4 samples at z13, 2026-12-22).
+ * Alsace, Loire, Languedoc, Provence, Corse (IGN 404) and Sonoma (transparent USGS sea) have holes: keep the overview there.
+ */
+export const OPAQUE_DETAIL: Record<string, RegionId[]> = {
+ ortho:['burgundy','bordeaux','rhone','champagne','beaujolais','jura','roussillon','sud-ouest','savoie'],
+ usgs:['napa','willamette'],
+ 'spain-base':['ribera','rioja','galicia'],
+ 'priorat-base':['priorat'],
+ 'it-piemonte-imagery':['barolo','barbaresco'],
+ 'it-toscana-imagery':['chianti-classico'],
+};
+const opaqueDetail: [string, BBox][] = [
+ ...Object.entries(OPAQUE_DETAIL).flatMap(([source,ids])=>ids.map((id):[string,BBox]=>[source,REGIONS[id].box])),
+ // Detail served from World Imagery itself (Australia, Etna) has the overview's own coverage.
+ ...new Map(REGION_LIST.flatMap(({satelliteBackground:b})=>b?.tiles===WORLD_TILES?[[b.id,b.bounds] as [string,BBox]]:[])),
+];
+const within=(v:BBox,b:readonly number[])=>v[0]>=b[0]&&v[1]>=b[1]&&v[2]<=b[2]&&v[3]<=b[3];
+
+/** Detail sources that hide the overview completely in this view, if the style has them. */
+export function coveringDetail(view: BBox, zoom: number): string[] {
+ return zoom<DETAIL_FULL_ZOOM ? [] : opaqueDetail.filter(([,box])=>within(view,box)).map(([source])=>source);
+}
+
+/** Stops requesting the overview while opaque detail fills the view; a hidden layer loads no tiles. */
+export function bindOverviewImagery(map: MLMap) {
+ const failed=new Set<string>();
+ const sync=(mayHide:boolean)=>{
+  if(!map.getLayer('world-imagery'))return;
+  const b=map.getBounds(),view:BBox=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];
+  const covered=coveringDetail(view,map.getZoom()).some(id=>{
+   const source=map.getSource(id)?.serialize() as RasterSourceSpecification | undefined;
+   return !!source && !failed.has(id) && (!source.bounds || within(view,source.bounds));
+  });
+  if(covered && !mayHide)return;
+  if(covered!==(map.getLayoutProperty('world-imagery','visibility')==='none'))map.setLayoutProperty('world-imagery','visibility',covered?'none':'visible');
+ };
+ // Hide before the first request, or on idle, when the detail tiles have loaded and finished fading in.
+ for(const event of (['style.load','idle'] as const))map.on(event,()=>sync(true));
+ for(const event of (['move','moveend','resize'] as const))map.on(event,()=>sync(false));
+ map.on('error',event=>{
+  const id=(event as {sourceId?:string}).sourceId;
+  if(id && opaqueDetail.some(([source])=>source===id)){failed.add(id);sync(false);}
+ });
 }
 
 /** Navigation-independent regional plan backgrounds; no prefetch or tile archive. */

@@ -22,5 +22,8 @@ ver="${1:-$(date -u +%Y%m%d-%H%M)}"
 
 aws s3 sync --only-show-errors .data/build "s3://$WINEMAP_BUCKET/data/$ver/"
 on_server "/usr/local/bin/winemap-data $ver"
-invalidate_cdn
+# The pipeline output is served at the same URLs in every version, as tiles and
+# through the API. /data/*.geojson ships with the web build but is included so a
+# data switch never mixes versions. /ign/* does not come from this data set.
+invalidate_cdn '/tiles/*' '/api/*' '/data/*'
 echo "data version $ver"

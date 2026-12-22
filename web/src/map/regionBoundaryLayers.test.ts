@@ -248,3 +248,63 @@ it('joins each Galicia polygon and label to its catalog entry and legend colour'
     }
   }
 });
+
+import { vi } from 'vitest';
+import type { Map as MLMap } from 'maplibre-gl';
+import type { BBox } from '../tree';
+import { bindOverviewImagery, coveringDetail, OPAQUE_DETAIL } from './regionBoundaryLayers';
+import { ignDetailBoxes } from './retry';
+
+describe('overview imagery under opaque detail',()=>{
+ const inside=([w,s,e,n]:BBox):BBox=>[w+(e-w)*.4,s+(n-s)*.4,e-(e-w)*.4,n-(n-s)*.4];
+ it('names a covering source only at full detail opacity and inside a checked region',()=>{
+  expect(DETAIL_OPACITY).toEqual(['interpolate',['linear'],['zoom'],10,0,12,1]);
+  expect(coveringDetail(inside(REGIONS.burgundy.box),11.9)).toEqual([]);
+  expect(coveringDetail(inside(REGIONS.burgundy.box),12)).toEqual(['ortho']);
+  expect(coveringDetail(inside(REGIONS.etna.box),12)).toEqual(['it-etna-imagery']);
+  expect(coveringDetail(inside(REGIONS['margaret-river'].box),14)).toEqual(['au-imagery']);
+  // Paris, a view across the Burgundy box edge, and regions whose imagery has holes.
+  expect(coveringDetail([2.3,48.8,2.4,48.9],13)).toEqual([]);
+  const [w,s]=REGIONS.burgundy.box;
+  expect(coveringDetail([w-.1,s+.5,w+.1,s+.6],13)).toEqual([]);
+  for(const id of ['corse','provence','sonoma'] as const) expect(coveringDetail(REGIONS[id].box,13),id).toEqual([]);
+ });
+ it('lists sources that the satellite style has, with French regions inside the IGN relay area',()=>{
+  const known=new Set(['ortho','usgs','priorat-base',...Object.keys(spainBasemap('satellite').sources),...Object.keys(regionalBackgrounds(REGION_LIST,'satellite').sources)]);
+  for(const id of Object.keys(OPAQUE_DETAIL)) expect(known.has(id),id).toBe(true);
+  for(const id of OPAQUE_DETAIL.ortho){
+   const [w,s,e,n]=REGIONS[id].box;
+   expect(ignDetailBoxes.some(b=>w>=b[0]&&s>=b[1]&&e<=b[2]&&n<=b[3]),id).toBe(true);
+  }
+ });
+ function fixture(){
+  const handlers=new Map<string,((e:unknown)=>void)[]>(), camera={view:inside(REGIONS.burgundy.box),zoom:13};
+  const sources:Record<string,object>={ortho:{type:'raster',bounds:[-4.5,42.3,6.3,50]}};
+  let visibility:string|undefined;
+  const map={
+   on:(type:string,fn:(e:unknown)=>void)=>handlers.set(type,[...handlers.get(type)??[],fn]),
+   getLayer:()=>({}),getZoom:()=>camera.zoom,
+   getBounds:()=>({getWest:()=>camera.view[0],getSouth:()=>camera.view[1],getEast:()=>camera.view[2],getNorth:()=>camera.view[3]}),
+   getSource:(id:string)=>sources[id]&&{serialize:()=>sources[id]},
+   getLayoutProperty:()=>visibility,setLayoutProperty:vi.fn((_id:string,_name:string,value:string)=>{visibility=value;}),
+  };
+  bindOverviewImagery(map as unknown as MLMap);
+  return {camera,sources,set:map.setLayoutProperty,shown:()=>visibility!=='none',fire:(type:string,e={})=>handlers.get(type)?.forEach(h=>h(e))};
+ }
+ it('skips the overview on a direct open and restores it as soon as the fade begins',()=>{
+  const f=fixture();
+  f.fire('style.load');expect(f.shown()).toBe(false);
+  f.camera.zoom=11.9;f.fire('move');expect(f.shown()).toBe(true);
+  f.camera.zoom=13;f.fire('move');f.fire('moveend');expect(f.shown()).toBe(true);
+  f.fire('idle');expect(f.shown()).toBe(false);
+  f.camera.view=[2.3,48.8,2.4,48.9];f.fire('move');expect(f.shown()).toBe(true);
+ });
+ it('keeps the overview when the detail source is absent, narrower than the view, or failing',()=>{
+  const f=fixture();
+  f.sources.ortho={type:'raster',bounds:[5,42.3,6.3,50]};f.fire('style.load');expect(f.shown()).toBe(true);
+  delete f.sources.ortho;f.fire('idle');expect(f.shown()).toBe(true);
+  f.sources.ortho={type:'raster'};f.fire('idle');expect(f.shown()).toBe(false);
+  f.fire('error',{sourceId:'ortho'});expect(f.shown()).toBe(true);
+  f.fire('idle');expect(f.shown()).toBe(true);
+ });
+});

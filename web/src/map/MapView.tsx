@@ -43,6 +43,8 @@ import {
 import { appellationLabel, appellationLabelLayers, applyToggles, syncExtrusions, type LayerToggles } from "./extraLayers";
 import { registerRetryProtocol } from "./retry";
 import { franceOverview } from "./franceLayers";
+import { bindOverviewImagery } from "./regionBoundaryLayers";
+import { bindViewportSources, fetchAVA, type LoadedSources } from "./viewportSources";
 import { bordeauxStack } from "./bordeauxStack";
 import { avaLabelHit, chooseMapHit, type MapHit } from "./pickHit";
 
@@ -287,6 +289,9 @@ export function MapView(props: Props) {
   const terrainFromPitch = useRef(false);
   const profileCtl = useRef<ProfileControl | null>(null);
   const avaCoverage = useRef<FeatureCollection | null>(null);
+  const loadedSources = useRef<LoadedSources>(new Map());
+  const viewportSources = useRef<ReturnType<typeof bindViewportSources> | null>(null);
+  const loadAVA = useRef(() => {});
   const [avaFillError, setAVAFillError] = useState(false);
   const [vineyardError,setVineyardError] = useState(false);
   const [selectionError,setSelectionError] = useState(false);
@@ -310,6 +315,7 @@ export function MapView(props: Props) {
     koreanLabels: getLocale() === "ko",
     franceAvailable: state.current.franceAvailable,
     selectionGeometry:selectionGeometry.current,
+    loadedSources: loadedSources.current,
     champagne: state.current.champagne,
     rhoneOutlines: state.current.rhoneOutlines,
     config: state.current.config,
@@ -335,6 +341,7 @@ export function MapView(props: Props) {
     // Touch devices have much smaller GPU budgets, especially with 3D terrain.
     const touch = window.matchMedia("(pointer: coarse)").matches;
     let map: MLMap;
+    loadedSources.current = new Map();
     try {
       const initial = localBase(basemap, props.config);
       map = new maplibregl.Map({
@@ -382,30 +389,14 @@ export function MapView(props: Props) {
     };
     map.getCanvas().addEventListener("webglcontextlost", onContextLost);
     map.once("load", () => { if (!removed) state.current.onMapLoaded?.(true); });
-    let bordeauxShapes = false;
-    const loadBordeauxShapes = () => {
-      if (bordeauxShapes || removed) return;
-      const box = REGIONS.bordeaux.box;
-      const view = map.getBounds();
-      if (view.getWest() > box[2] || view.getEast() < box[0] || view.getSouth() > box[3] || view.getNorth() < box[1]) return;
-      bordeauxShapes = true;
-      fetch("/data/bordeaux-appellations.geojson")
-        .then(response => (response.ok ? response.json() : Promise.reject(response.status)))
-        .then(data => {
-          if (removed) return;
-          const source = map.getSource("bordeaux-appellations");
-          if (source?.type === "geojson") (source as maplibregl.GeoJSONSource).setData(data);
-        })
-        .catch(() => { bordeauxShapes = false; });
-    };
-    map.on("moveend", loadBordeauxShapes);
+    viewportSources.current = bindViewportSources(map, loadedSources.current, location.origin, () => loadAVA.current());
+    bindOverviewImagery(map);
     map.on("moveend", event => {
       const { config, filming, onManualRegion } = state.current;
       if (!event.originalEvent || filming || !onManualRegion) return;
       const id = viewportRegion(config.id, map.getCenter(), map.getZoom());
       if (id) onManualRegion(id);
     });
-    map.on("load", loadBordeauxShapes);
     const seenErrors = new Set<string>();
     map.on("error", (event) => {
       const resource = "sourceId" in event ? "source" : "map";
@@ -826,21 +817,31 @@ export function MapView(props: Props) {
       if (avaCoverage.current) (map.getSource("ava-region-fills") as maplibregl.GeoJSONSource | undefined)?.setData(avaCoverage.current);
     };
     map.on("style.load",apply);
-    let worker: Worker | undefined;
-    if (avaCoverage.current) apply();
-    else {
+    let worker: Worker | undefined, url = "", loading = false;
+    const abort = new AbortController();
+    loadAVA.current = () => {
+      if (loading) return;
+      loading = true;
       setAVAFillError(false);
-      worker = new Worker(new URL("./avaGeometry.worker.ts",import.meta.url),{type:"module"});
-      worker.onmessage = event => {
-        if (event.data.error) {setAVAFillError(true);worker?.terminate();return;}
-        avaCoverage.current=event.data.data;
-        apply();
-        worker?.terminate();
-      };
-      worker.onerror=()=>{setAVAFillError(true);worker?.terminate();};
-      worker.postMessage(`${window.location.origin}/api/avas/geojson`);
-    }
-    return ()=>{map.off("style.load",apply);worker?.terminate();};
+      // A failed download runs again when the camera next moves near an AVA.
+      const fail = () => { loading = false; setAVAFillError(true); };
+      fetchAVA(window.location.origin, abort.signal).then(objectURL => {
+        if (abort.signal.aborted) { URL.revokeObjectURL(objectURL); return; }
+        url = objectURL;
+        loadedSources.current.set("ava", url);
+        (map.getSource("ava") as maplibregl.GeoJSONSource | undefined)?.setData(url);
+        worker = new Worker(new URL("./avaGeometry.worker.ts",import.meta.url),{type:"module"});
+        worker.onmessage = event => {
+          worker?.terminate();
+          if (event.data.error) { setAVAFillError(true); return; }
+          avaCoverage.current=event.data.data;
+          apply();
+        };
+        worker.onerror=()=>{setAVAFillError(true);worker?.terminate();};
+        worker.postMessage(url);
+      }).catch(() => { if (!abort.signal.aborted) fail(); });
+    };
+    return ()=>{map.off("style.load",apply);abort.abort();worker?.terminate();if(url)URL.revokeObjectURL(url);};
   },[]);
 
   useEffect(() => {
@@ -1061,7 +1062,10 @@ export function MapView(props: Props) {
     );
     if (!cam) return;
     if (reduceMotion()) map.jumpTo({ ...cam, ...tilt });
-    else map.flyTo({ ...cam, ...tilt, duration: 1700, curve: 1.35, essential: true });
+    else {
+      map.flyTo({ ...cam, ...tilt, duration: 1700, curve: 1.35, essential: true });
+      viewportSources.current?.flyingTo(focus.bbox, cam.zoom ?? map.getZoom());
+    }
   }, [focus]);
 
   return <>

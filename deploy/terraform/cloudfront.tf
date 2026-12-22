@@ -1,5 +1,7 @@
-# The Go server sets Cache-Control on every response (index no-cache, hashed
-# assets immutable, API 5 min, tiles 1 day), so CloudFront follows the origin.
+# The Go server sets Cache-Control on every cacheable response, so CloudFront
+# follows the origin: HTML no-cache, hashed assets immutable, most of the API and
+# /data/*.geojson 5 min, /api/us-vineyards and /tiles/* 1 day, /ign/wmts and
+# /ign/tms 7 days, /ign/maps/* 30 days.
 data "aws_cloudfront_cache_policy" "origin_headers_qs" {
   name = "UseOriginCacheControlHeaders-QueryStrings"
 }
@@ -10,6 +12,44 @@ data "aws_cloudfront_cache_policy" "disabled" {
 
 data "aws_cloudfront_origin_request_policy" "all_viewer" {
   name = "Managed-AllViewerExceptHostHeader"
+}
+
+locals {
+  # Everything under these paths is the same for every visitor and ignores the
+  # query string. HTML never lives here, so it stays on the default behavior.
+  shared_paths = ["/tiles/*", "/ign/*", "/data/*", "/assets/*", "/fonts/*"]
+}
+
+# Like the managed UseOriginCacheControlHeaders policies, but without cookies,
+# Host and Origin in the cache key. Those policies key on every cookie, so each
+# visitor with an analytics cookie would get a private copy of every tile.
+# A response without Cache-Control is not cached (default_ttl = 0).
+resource "aws_cloudfront_cache_policy" "shared" {
+  for_each = {
+    path  = { query_strings = "none", comment = "Origin Cache-Control, keyed by path only" }
+    query = { query_strings = "all", comment = "Origin Cache-Control, keyed by path and query string" }
+  }
+
+  name        = "${var.name}-shared-${each.key}"
+  comment     = each.value.comment
+  min_ttl     = 0
+  default_ttl = 0
+  max_ttl     = 31536000
+
+  parameters_in_cache_key_and_forwarded_to_origin {
+    enable_accept_encoding_gzip   = true
+    enable_accept_encoding_brotli = true
+
+    cookies_config {
+      cookie_behavior = "none"
+    }
+    headers_config {
+      header_behavior = "none"
+    }
+    query_strings_config {
+      query_string_behavior = each.value.query_strings
+    }
+  }
 }
 
 resource "aws_cloudfront_distribution" "site" {
@@ -29,6 +69,13 @@ resource "aws_cloudfront_distribution" "site" {
       origin_protocol_policy = "http-only"
       origin_ssl_protocols   = ["TLSv1.2"]
       origin_read_timeout    = 30
+    }
+
+    # Misses from every edge meet in the origin's region before reaching the
+    # single server.
+    origin_shield {
+      enabled              = true
+      origin_shield_region = var.region
     }
   }
 
@@ -76,6 +123,41 @@ resource "aws_cloudfront_distribution" "site" {
     cached_methods           = ["GET", "HEAD"]
     cache_policy_id          = data.aws_cloudfront_cache_policy.disabled.id
     origin_request_policy_id = data.aws_cloudfront_origin_request_policy.all_viewer.id
+  }
+
+  # Public read-only API: responses depend on the path and query string only.
+  # Must stay after the uncached /api/ paths above (first match wins).
+  ordered_cache_behavior {
+    path_pattern           = "/api/*"
+    target_origin_id       = "server"
+    viewer_protocol_policy = "redirect-to-https"
+    allowed_methods        = ["GET", "HEAD", "OPTIONS"]
+    cached_methods         = ["GET", "HEAD"]
+    compress               = true
+    cache_policy_id        = aws_cloudfront_cache_policy.shared["query"].id
+
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.www_redirect.arn
+    }
+  }
+
+  dynamic "ordered_cache_behavior" {
+    for_each = local.shared_paths
+    content {
+      path_pattern           = ordered_cache_behavior.value
+      target_origin_id       = "server"
+      viewer_protocol_policy = "redirect-to-https"
+      allowed_methods        = ["GET", "HEAD"]
+      cached_methods         = ["GET", "HEAD"]
+      compress               = true
+      cache_policy_id        = aws_cloudfront_cache_policy.shared["path"].id
+
+      function_association {
+        event_type   = "viewer-request"
+        function_arn = aws_cloudfront_function.www_redirect.arn
+      }
+    }
   }
 
   restrictions {

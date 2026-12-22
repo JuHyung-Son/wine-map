@@ -1,12 +1,16 @@
 package server
 
 import (
+	"bytes"
+	"compress/gzip"
 	"encoding/xml"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -205,6 +209,43 @@ func TestStaticGeoJSONCache(t *testing.T) {
 		if w.Code != 200 || w.Header().Get("Cache-Control") != want {
 			t.Errorf("%s: %d %v", path, w.Code, w.Header())
 		}
+	}
+}
+
+func TestStaticGeoJSONGzip(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.Mkdir(filepath.Join(dir, "data"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	want := []byte(`{"type":"FeatureCollection","features":[` + strings.Repeat(" ", 4096) + `]}`)
+	if err := os.WriteFile(filepath.Join(dir, "data/boundary.geojson"), want, 0644); err != nil {
+		t.Fatal(err)
+	}
+	s := &Server{webDir: dir}
+	r := httptest.NewRequest("GET", "/data/boundary.geojson", nil)
+	r.Header.Set("Accept-Encoding", "gzip")
+	w := httptest.NewRecorder()
+	s.handleStatic(w, r)
+	for name, value := range map[string]string{
+		"Content-Encoding": "gzip",
+		"Vary":             "Accept-Encoding",
+		"Content-Type":     "application/geo+json",
+		"Cache-Control":    "public, max-age=300, must-revalidate",
+	} {
+		if got := w.Header().Get(name); got != value {
+			t.Errorf("%s = %q, want %q", name, got, value)
+		}
+	}
+	if w.Body.Len() >= len(want) {
+		t.Errorf("compressed body is %d bytes, original %d", w.Body.Len(), len(want))
+	}
+	zr, err := gzip.NewReader(w.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := io.ReadAll(zr)
+	if err != nil || !bytes.Equal(got, want) {
+		t.Errorf("decoded body differs from the file: %v", err)
 	}
 }
 

@@ -41,9 +41,9 @@ variable "github_repo" {
 }
 
 variable "price_class" {
-  description = "CloudFront edges. PriceClass_200 includes Korea and Europe."
+  description = "CloudFront edges. PriceClass_All adds Australia, New Zealand and South America to PriceClass_200."
   type        = string
-  default     = "PriceClass_200"
+  default     = "PriceClass_All"
 }
 
 variable "domain" {

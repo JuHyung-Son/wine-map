@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/url"
 	"strconv"
+	"strings"
 )
 
 // All origins and WMS parameters are server-owned; this is not an open proxy.
@@ -29,11 +30,12 @@ var mapProviders = map[string]mapProvider{
 	"world":               {"https://services.arcgisonline.com", "/ArcGIS/rest/services/World_Imagery/MapServer/tile", "", "image/jpeg", 19, [4]float64{-180, -90, 180, 90}},
 	"us-imagery":          {"https://basemap.nationalmap.gov", "/arcgis/rest/services/USGSImageryOnly/MapServer/tile", "", "image/jpeg", 16, [4]float64{-126, 24, -66, 50}},
 	"us-topo":             {"https://basemap.nationalmap.gov", "/arcgis/rest/services/USGSTopo/MapServer/tile", "", "image/jpeg", 16, [4]float64{-126, 24, -66, 50}},
-	"es-imagery":          {"https://www.ign.es", "/wms-inspire/pnoa-ma", "OI.OrthoimageCoverage", "image/png", 19, [4]float64{-9.3, 41.3, -1.5, 43.4}},
+	"es-imagery":          {"https://www.ign.es", "/wmts/pnoa-ma", "OI.OrthoimageCoverage", "image/jpeg", 19, [4]float64{-9.3, 41.3, -1.5, 43.4}},
 	"es-plan":             {"https://www.ign.es", "/wmts/ign-base", "IGNBaseTodo", "image/jpeg", 19, [4]float64{-4.6, 41.3, -1.5, 42.9}},
 	"galicia-plan":        {"https://www.ign.es", "/wmts/ign-base", "IGNBaseTodo", "image/jpeg", 19, galiciaView},
-	"cat-imagery":         {"https://geoserveis.icgc.cat", "/servei/catalunya/mapa-base/wms", "orto", "image/png", 18, [4]float64{0.15, 40.4, 3.4, 42.9}},
-	"cat-plan":            {"https://geoserveis.icgc.cat", "/servei/catalunya/mapa-base/wms", "topografic", "image/png", 18, [4]float64{0.15, 40.4, 3.4, 42.9}},
+	// ICGC advertises JPEG only on WMS; its WMTS rejects FORMAT=image/jpeg (checked 2026-12-22).
+	"cat-imagery": {"https://geoserveis.icgc.cat", "/servei/catalunya/mapa-base/wms", "orto", "image/jpeg", 18, [4]float64{0.15, 40.4, 3.4, 42.9}},
+	"cat-plan":    {"https://geoserveis.icgc.cat", "/servei/catalunya/mapa-base/wms", "topografic", "image/png", 18, [4]float64{0.15, 40.4, 3.4, 42.9}},
 }
 
 func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
@@ -63,7 +65,7 @@ func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
 	if osm {
 		path = fmt.Sprintf("%s/%d/%d/%d.png", provider.path, z, x, y)
 	}
-	if provider.path == "/wmts/ign-base" {
+	if strings.HasPrefix(provider.path, "/wmts/") {
 		q := url.Values{
 			"SERVICE": {"WMTS"}, "REQUEST": {"GetTile"}, "VERSION": {"1.0.0"},
 			"LAYER": {provider.layer}, "STYLE": {"default"}, "FORMAT": {provider.ctype},
@@ -76,7 +78,7 @@ func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
 		const halfWorld = 20037508.342789244
 		step := 2 * halfWorld / n
 		bbox := fmt.Sprintf("%.9f,%.9f,%.9f,%.9f", -halfWorld+float64(x)*step, halfWorld-float64(y+1)*step, -halfWorld+float64(x+1)*step, halfWorld-float64(y)*step)
-		q := url.Values{"SERVICE": {"WMS"}, "VERSION": {"1.1.1"}, "REQUEST": {"GetMap"}, "LAYERS": {provider.layer}, "STYLES": {""}, "FORMAT": {"image/png"}, "SRS": {"EPSG:3857"}, "BBOX": {bbox}, "WIDTH": {"256"}, "HEIGHT": {"256"}}
+		q := url.Values{"SERVICE": {"WMS"}, "VERSION": {"1.1.1"}, "REQUEST": {"GetMap"}, "LAYERS": {provider.layer}, "STYLES": {""}, "FORMAT": {provider.ctype}, "SRS": {"EPSG:3857"}, "BBOX": {bbox}, "WIDTH": {"256"}, "HEIGHT": {"256"}}
 		endpoint, err := url.Parse(provider.path)
 		if err != nil {
 			http.Error(w, "invalid map provider", http.StatusInternalServerError)
@@ -87,6 +89,9 @@ func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
 		}
 		endpoint.RawQuery = q.Encode()
 		path = endpoint.String()
+		if provider.ctype == "image/jpeg" {
+			id += "-jpeg" // Do not serve cached WMS PNGs as JPEG.
+		}
 	}
 	p.serve(func(r *http.Request) (resource, bool) {
 		if id == "world" {
@@ -99,6 +104,6 @@ func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
 				referer = u.Scheme + "://" + u.Host + "/"
 			}
 		}
-		return resource{referer: referer, key: fmt.Sprintf("maps/%s/%d/%d/%d", id, z, x, y), host: provider.host, upstream: path, ctype: provider.ctype, maxAge: 86400}, true
+		return resource{referer: referer, key: fmt.Sprintf("maps/%s/%d/%d/%d", id, z, x, y), host: provider.host, upstream: path, ctype: provider.ctype, maxAge: 30 * 86400}, true
 	})(w, r)
 }

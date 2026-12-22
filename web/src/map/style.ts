@@ -20,6 +20,7 @@ import { gradeColor } from "../grades";
 import { OPENFREEMAP, areaLayers, buildingLayers, extraLabelLayers, extraSources, groundLayers, type LayerToggles } from "./extraLayers";
 import { expandedIGNBounds, IGN_RELAY, retrySameOriginSources, viaRetry } from "./retry";
 import { franceStyle } from "./franceLayers";
+import { deferSources, type LoadedSources } from "./viewportSources";
 
 export type Basemap = "satellite" | "atlas" | "plan";
 
@@ -185,6 +186,8 @@ export interface Overlays {
   franceAvailable?: boolean;
   rhoneOutlines?: FeatureCollection;
   selectionGeometry?: SelectionGeometry;
+  /** region and AVA files requested so far; the others stay empty */
+  loadedSources?: LoadedSources;
   champagne?: ChampagneMapData;
   config?: RegionConfig;
   origin: string;
@@ -262,7 +265,9 @@ export function climatSources(origin: string, elevation = FRANCE_ELEVATION) {
       attribution:
         '<a href="https://www.inao.gouv.fr/" target="_blank" rel="noopener noreferrer">INAO</a> délimitation parcellaire (reference only)',
     },
-    // separate DEM sources for terrain and hillshade, as MapLibre recommends
+    // Keep separate DEM sources for terrain and hillshade. MapLibre 6.14 loads a terrain source one zoom
+    // lower (deltaZoom), so sharing it would coarsen the hillshade. The two request different tiles until
+    // the source's maxzoom; past it the same URLs repeat and the browser cache answers (max-age=86400).
     terrain: dem(),
     hillshade: dem(),
   } satisfies Record<string, SourceSpecification>;
@@ -281,7 +286,8 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
     "us-vineyards": {type:"geojson", data:EMPTY_FC,
       attribution:'<a href="https://www.agenziaentrate.gov.it/portale/download-massivo-cartografia-catastale">© Agenzia delle Entrate</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://ftp.itacyl.es/cartografia/05_SIGPAC/">ITACyL · SIGPAC 2025</a> · <a href="https://gis2.moval.es/doqpriorat/visor/">DOQ Priorat GIS · Moval</a> · <a href="https://gis.napacounty.gov/">Napa County · registered agricultural fields</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a> · <a href="https://maps.bcellars.com/">B Cellars vineyard map</a> · <a href="https://twomey.com/vineyards/">Twomey vineyard locations</a> · <a href="https://cristomvineyards.com/vineyards/">Cristom</a> · <a href="https://eolaamityhills.com/">Eola-Amity Hills</a> · <a href="https://ribbonridgeava.org/">Ribbon Ridge</a> · <a href="https://imagery.oregonexplorer.info/">Oregon OSIP</a> · <a href="https://www.istine.it/">Istine vineyard map</a> · <a href="https://castellodiama.com/en/our-vineyards">Castello di Ama vineyard map</a> · <a href="https://felsinawines.com/materia-prima/">Fèlsina vineyard map</a> · <a href="https://www.ricasoli.com/">Ricasoli vineyard markers</a> · <a href="https://www.regione.toscana.it/">Regione Toscana geographic references</a>'},
     "ava-region-fills": {type:"geojson",data:EMPTY_FC},
-    ava: { type:"geojson", data: `${o.origin}/api/avas/geojson`, attribution: '<a href="https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer">TTB AVA Map Explorer</a> · CC0 · reference boundaries' },
+    // Filled with ava-region-fills from one download (see MapView).
+    ava: { type:"geojson", data: EMPTY_FC, attribution: '<a href="https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer">TTB AVA Map Explorer</a> · CC0 · reference boundaries' },
     ...climatSources(o.origin, o.config?.elevation),
     regions: { type: "geojson", data: o.regions },
     profile: { type: "geojson", data: o.profile },
@@ -307,8 +313,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
       bounds: BORDEAUX_BOUNDS,
       attribution: '<a href="https://www.inao.gouv.fr/" target="_blank" rel="noopener noreferrer">INAO</a> (Gironde)',
     },
-    // Filled in once the view reaches Bordeaux. The file is a few megabytes,
-    // so other regions do not download it with the first style.
+    // Filled in once the view reaches Bordeaux (see viewportSources).
     "bordeaux-appellations": {
       type: "geojson",
       data: EMPTY_FC,
@@ -749,7 +754,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
     // self-hosted Source Sans Pro glyphs (public/fonts) for every basemap
     glyphs: `${o.origin}/fonts/{fontstack}/{range}.pbf`,
     // MapLibre never retries a failed tile: every same-origin tile source goes through the retrying protocol.
-    sources: retrySameOriginSources({ ...overview.sources, ...baseSources, ...sources, ...plans.sources, ...geology, ...context.sources, ...spain.sources, ...boundaries.sources, ...geography.sources, ...origins.sources, ...subzones.sources, ...terroir.sources, ...france.sources, ...priorat.sources } as Record<string, SourceSpecification & { tiles?: string[] }>, o.origin) as Record<string, SourceSpecification>,
+    sources: retrySameOriginSources(deferSources({ ...overview.sources, ...baseSources, ...sources, ...plans.sources, ...geology, ...context.sources, ...spain.sources, ...boundaries.sources, ...geography.sources, ...origins.sources, ...subzones.sources, ...terroir.sources, ...france.sources, ...priorat.sources } as Record<string, SourceSpecification & { tiles?: string[] }>, o.loadedSources), o.origin) as Record<string, SourceSpecification>,
     layers: [
       ...baseStyle.layers.slice(0, split).filter(l=>l.type==="background"),
       ...overview.layers,
