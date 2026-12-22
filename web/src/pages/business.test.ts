@@ -103,7 +103,7 @@ it("keeps the business footer independent of regional navigation", () => {
   const footer = html.match(/<footer>(.*?)<\/footer>/s)![1];
   expect(footer.match(/href="([^"]+)"/g)).toEqual([
     'href="/?lang=en"', 'href="/?lang=en"', 'href="/about"', 'href="/contact"',
-    'href="/privacy"', 'href="mailto:support@winegis.com"',
+    'href="/privacy"', 'href="/terms"', 'href="/refund"', 'href="mailto:support@winegis.com"',
   ]);
   expect(footer).toContain("© 2026 WineGIS");
 });

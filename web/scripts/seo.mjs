@@ -6,7 +6,7 @@ import { launch } from "./browser.mjs";
 
 const base = process.argv[2] ?? "http://127.0.0.1:8090";
 // /guide and /about are the English defaults; /ko and /ja keep localized static pages.
-const paths = ["/", "/business", "/about", "/guide", "/ko/guide", "/ja/about", "/privacy", "/ko/privacy", "/contact", "/ja/contact", "/releases", "/en/regions/galicia", "/ko/regions/galicia", "/ja/regions/galicia"];
+const paths = ["/", "/business", "/about", "/guide", "/ko/guide", "/ja/about", "/privacy", "/ko/privacy", "/terms", "/ko/terms", "/refund", "/ja/refund", "/contact", "/ja/contact", "/releases", "/en/regions/galicia", "/ko/regions/galicia", "/ja/regions/galicia"];
 const sitemapResponse = await fetch(base + "/sitemap.xml");
 assert.equal(sitemapResponse.status, 200);
 assert.match(sitemapResponse.headers.get("content-type") ?? "", /^(application|text)\/xml\b/);

@@ -17,7 +17,7 @@ describe("initial HTML SEO", () => {
     expect(html).not.toContain('rel="icon" type="image/png" href="/brand/winegis-mark.png"');
     expect(html).toContain('property="og:image" content="https://winegis.com/brand/winegis-mark.png"');
   });
-  // /privacy, /contact and /releases are static English info pages, covered with /ko and /ja below.
+  // /privacy, /terms, /refund, /contact and /releases are static English info pages, covered with /ko and /ja below.
 });
 
 import {GUIDE_PATHS, findGuide, guidePath, guideMapHref} from './src/pages/regionGuides';
@@ -76,10 +76,12 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
   guide:{ko:'사용 가이드',en:'User guide',ja:'ユーザーガイド'},
   about:{ko:'소개',en:'About',ja:'このアプリについて'},
   privacy:{ko:'개인정보처리방침',en:'Privacy policy',ja:'プライバシーポリシー'},
+  terms:{ko:'이용약관',en:'Terms of Service',ja:'利用規約'},
+  refund:{ko:'환불 정책',en:'Refund Policy',ja:'返金ポリシー'},
   contact:{ko:'문의',en:'Contact',ja:'連絡先'},
   releases:{ko:'업데이트 내역',en:'Release notes',ja:'リリースノート'},
  } as const;
- const minLength={guide:2000,about:2000,privacy:2000,contact:400,releases:400} as const;
+ const minLength={guide:2000,about:2000,privacy:2000,terms:2000,refund:2000,contact:400,releases:400} as const;
  for(const path of INFO_PATHS) it(path,()=>{
   const {lang,id}=findInfoPage(path)!;
   const html=pageHTML(shell,path);
@@ -153,9 +155,11 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
   expect(SITEMAP_PATHS).toContain('/guide');
   expect(SITEMAP_PATHS).toContain('/about');
   expect(SITEMAP_PATHS).toContain('/privacy');
+  expect(SITEMAP_PATHS).toContain('/terms');
+  expect(SITEMAP_PATHS).toContain('/refund');
   expect(SITEMAP_PATHS).toContain('/contact');
   expect(SITEMAP_PATHS).toContain('/releases');
-  for(const id of ['guide','about','privacy','contact','releases']) expect(SITEMAP_PATHS).not.toContain(`/en/${id}`);
+  for(const id of ['guide','about','privacy','terms','refund','contact','releases']) expect(SITEMAP_PATHS).not.toContain(`/en/${id}`);
   for(const path of INFO_PATHS) expect(SITEMAP_PATHS).toContain(path);
   for(const region of ['bordeaux','champagne','rhone','sonoma','willamette-valley','alsace','etna','priorat']) expect(SITEMAP_PATHS).toContain(`/en/regions/${region}`);
   expect(new Set(SITEMAP_PATHS).size).toBe(SITEMAP_PATHS.length);

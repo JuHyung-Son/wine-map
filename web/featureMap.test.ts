@@ -15,6 +15,8 @@ const H1: Record<string, string> = {
   guide: "사용 가이드",
   about: "땅을 보면 와인이 보입니다",
   privacy: "개인정보처리방침",
+  terms: "이용약관",
+  refund: "환불 정책",
   contact: "문의",
   releases: "업데이트 내역",
 };

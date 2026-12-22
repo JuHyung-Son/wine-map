@@ -221,6 +221,14 @@
       [
         "/privacy",
         "Privacy policy"
+      ],
+      [
+        "/terms",
+        "Terms of Service"
+      ],
+      [
+        "/refund",
+        "Refund Policy"
       ]
     ],
     "home": "/?lang=en",
@@ -412,6 +420,14 @@
       [
         "/ko/privacy",
         "개인정보처리방침"
+      ],
+      [
+        "/ko/terms",
+        "이용약관"
+      ],
+      [
+        "/ko/refund",
+        "환불 정책"
       ]
     ],
     "home": "/?lang=ko",

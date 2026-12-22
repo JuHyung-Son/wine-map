@@ -283,7 +283,7 @@ export function guideMapHref(lang:GuideLanguage, guide:RegionGuide) {
 }
 
 /** Map-free pages with a static, language-specific URL (#2). English is the default at the unprefixed path (x-default); Korean and Japanese use /{lang}/…. */
-export const INFO_PAGES = ['guide', 'about', 'privacy', 'contact', 'releases'] as const;
+export const INFO_PAGES = ['guide', 'about', 'privacy', 'terms', 'refund', 'contact', 'releases'] as const;
 export type InfoPage = typeof INFO_PAGES[number];
 export const infoPath = (lang:GuideLanguage, id:InfoPage) => lang === 'en' ? `/${id}` : `/${lang}/${id}`;
 export const INFO_PATHS = GUIDE_LANGUAGES.flatMap(lang => INFO_PAGES.map(id => infoPath(lang,id)));

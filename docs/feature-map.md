@@ -99,11 +99,11 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 
 영어가 x-default다. 각 경로의 `h1`은 JSON의 `h1`과 같고, 번역 카탈로그와 맞는지 정적 검사가 확인한다.
 
-`/guide`, `/about`, `/privacy`, `/contact`, `/releases`
+`/guide`, `/about`, `/privacy`, `/terms`, `/refund`, `/contact`, `/releases`
 
-`/ko/guide`, `/ko/about`, `/ko/privacy`, `/ko/contact`, `/ko/releases`
+`/ko/guide`, `/ko/about`, `/ko/privacy`, `/ko/terms`, `/ko/refund`, `/ko/contact`, `/ko/releases`
 
-`/ja/guide`, `/ja/about`, `/ja/privacy`, `/ja/contact`, `/ja/releases`
+`/ja/guide`, `/ja/about`, `/ja/privacy`, `/ja/terms`, `/ja/refund`, `/ja/contact`, `/ja/releases`
 
 홈 `/`는 지도다. canonical은 `https://winegis.com/`이다.
 
