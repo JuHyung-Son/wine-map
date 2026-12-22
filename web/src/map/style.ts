@@ -50,8 +50,8 @@ const IGN_ATTRIBUTION =
   '<a href="https://www.ign.fr/" target="_blank" rel="noopener noreferrer">IGN</a> · Géoplateforme';
 
 /** Camera limits (lon/lat), with room to look around. */
-// Leave Pacific-side camera room so the desktop rail cannot clip coastal AVAs.
-export const MAX_BOUNDS: [number, number, number, number] = [-130, -49, 157, 49.7];
+// Hawaii has an AVA, so the Pacific side reaches it; that also keeps the desktop rail off coastal AVAs.
+export const MAX_BOUNDS: [number, number, number, number] = [-162, -49, 157, 49.7];
 /** Extent of our own tiles; requests outside are skipped. */
 const ANALYSIS_BOUNDS: [number, number, number, number] = [3.25, 43.3, 6.1, 48.04];
 export const DATA_BOUNDS: [number, number, number, number] = [3.25, 46.19, 5.09, 48.04];
@@ -289,7 +289,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
     "us-vineyards": vineyardTileSource(VINEYARD_ATTRIBUTION, o.origin) ?? {type:"geojson", data:EMPTY_FC, attribution:VINEYARD_ATTRIBUTION},
     "ava-region-fills": {type:"geojson",data:EMPTY_FC},
     // Filled with ava-region-fills from one download (see MapView).
-    ava: { type:"geojson", data: EMPTY_FC, attribution: '<a href="https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer">TTB AVA Map Explorer</a> · CC0 · reference boundaries' },
+    ava: { type:"geojson", data: EMPTY_FC, attribution: '<a href="https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer">TTB AVA Map Explorer</a> · <a href="https://github.com/UCDavisLibrary/ava">UC Davis AVA Project</a> · CC0 · reference boundaries' },
     ...climatSources(o.origin, o.config?.elevation),
     regions: { type: "geojson", data: o.regions },
     profile: { type: "geojson", data: o.profile },
@@ -576,7 +576,8 @@ function labelLayers(base: Basemap): LayerSpecification[] {
     {
       id: "region-origin-label", type: "symbol", source: "regions",
       filter: ["all", ["has", "regionId"], ["any", ["has", "designation"], ["<", ["zoom"], REGION_NAMES_END]]],
-      minzoom: 4, maxzoom: 15,
+      minzoom: 3, // The United States overview, coast to coast, opens at z3.8 on a desktop.
+      maxzoom: 15,
       layout: {"text-field":["step",["zoom"],["get","name"],OUTLINE_ZOOM,["format",["get","name"],{},"\n",{},["get","designation"],{"font-scale":0.6}]],"text-font":[TYPE.semibold],"text-size":TYPE.overviewSize,
         "text-anchor":["step",["zoom"],["get","anchor"],REGION_NAMES_END,"center"],
         "text-radial-offset":["step",["zoom"],0.45,REGION_NAMES_END,0],

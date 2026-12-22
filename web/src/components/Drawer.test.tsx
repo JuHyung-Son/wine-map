@@ -30,7 +30,7 @@ function LibraryFixture({ recent, initiallyCollapsed }: { recent: boolean; initi
 
 describe("drawer navigation", () => {
   it("groups all regions once in country order", () => {
-    expect(countries.map(c => c.regions.length)).toEqual([14, 4, 4, 3, 8]);
+    expect(countries.map(c => c.regions.length)).toEqual([14, 4, 4, 8, 8]);
     expect(new Set(countries.flatMap(c => c.regions))).toEqual(new Set(REGION_LIST));
   });
 
@@ -43,8 +43,9 @@ describe("drawer navigation", () => {
         expect(e).toBeGreaterThan(box[2]);
         expect(n).toBeGreaterThan(box[3]);
       }
-      expect(e-w).toBeLessThan(45);
-      expect(n-s).toBeLessThan(15);
+      // The United States spans both coasts since the national AVA layer.
+      expect(e-w).toBeLessThan(regions.some(r => r.catchAll) ? 65 : 45);
+      expect(n-s).toBeLessThan(regions.some(r => r.catchAll) ? 30 : 15);
     }
   });
 
@@ -79,7 +80,7 @@ describe("drawer navigation", () => {
   it("renders every guide inside the closed disclosure only in compact mode", () => {
     const compact = renderToStaticMarkup(<Footer compact />);
     const guides = compact.match(/<details class="drawer-guides">([\s\S]*?)<\/details>/)?.[1];
-    expect(guides?.match(/<a /g)).toHaveLength(33);
+    expect(guides?.match(/<a /g)).toHaveLength(38);
     const page = renderToStaticMarkup(<Footer />);
     for (const footer of [compact, page]) expect(footer).toContain('href="/business" lang="en">For business</a>');
     expect(page).not.toContain("<details");

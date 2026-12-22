@@ -4,9 +4,10 @@ import tempfile
 from pathlib import Path
 from PIL import Image
 import numpy as np
+from rasterio.features import bounds
 from rasterio.io import MemoryFile
 from rasterio.transform import from_bounds
-from build_ava_terrain import encode, read_grid, parent_quadrant
+from build_ava_terrain import UTM, encode, merge_summary, outlines, read_grid, parent_quadrant
 
 class TerrainTest(unittest.TestCase):
     def test_terrarium_signed_and_fractional(self):
@@ -34,5 +35,18 @@ class TerrainTest(unittest.TestCase):
                 np.testing.assert_allclose(data,42,atol=.01)
                 missing,_=read_grid([src],(-121,38,-120,39),'EPSG:4326',10,10)
                 self.assertTrue(np.isnan(missing).all())
+
+    def test_new_regions_have_outlines_in_their_utm_zone(self):
+        for region,count in {'paso-robles':12,'santa-barbara':7,'walla-walla':2,'finger-lakes':3}.items():
+            shapes=outlines(region)
+            self.assertEqual(len(shapes),count)
+            central=(UTM[region]-32600)*6-183
+            for f in shapes: self.assertLess(abs(bounds(f['geometry'])[0]-central),4.5)
+
+    def test_summary_keeps_other_regions(self):
+        def part(name,url): return {'entries':{name:1},'regions':{name:{}},'sources':[{'downloadURL':url}]}
+        merged=merge_summary(part('napa','a'),{**part('paso-robles','b'),'source':'x'})
+        self.assertEqual(set(merged['regions']),{'napa','paso-robles'})
+        self.assertEqual([i['downloadURL'] for i in merged['sources']],['a','b'])
 
 if __name__=='__main__': unittest.main()

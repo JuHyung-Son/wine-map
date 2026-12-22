@@ -4,8 +4,12 @@
 # ///
 """Build local AVA 3D tiles and sampled elevation summaries from USGS 3DEP.
 
-uv run scripts/build_ava_terrain.py
+uv run scripts/build_ava_terrain.py [--regions paso-robles ...]
 Downloads current 1/3 arc-second GeoTIFFs for selected regions, two at a time.
+Napa, Willamette and Sonoma outlines come from .data/build/ava.geojson, the others
+from content/us-avas.geojson. A run keeps the regions it does not build in
+ava-elevation.json, so new regions join an existing build. --source s3 lists the
+USGS bucket instead of asking the TNM catalog.
 No production changes. Outputs .data/build/ava-terrain and ava-elevation.json.
 Statistics use a 100 m UTM grid, not vineyard-level measurements.
 """
@@ -17,6 +21,7 @@ import json
 import math
 from pathlib import Path
 import subprocess
+from email.utils import parsedate_to_datetime
 import urllib.parse
 import urllib.request
 
@@ -33,6 +38,39 @@ from rasterio.warp import reproject, transform_bounds, transform_geom
 RAW = Path('.data/raw/ava/dem')
 API = 'https://tnmaccess.nationalmap.gov/api/v1/products'
 DS = 'National Elevation Dataset (NED) 1/3 arc-second Current'
+
+
+BUCKET = 'https://prd-tnm.s3.amazonaws.com/'
+# UTM zone (NAD83-compatible WGS 84) of the 100 m statistics grid.
+UTM = {'napa':32610, 'willamette':32610, 'sonoma':32610, 'paso-robles':32610,
+       'santa-barbara':32610, 'walla-walla':32611, 'finger-lakes':32618}
+PIPELINE_REGIONS = ('napa', 'willamette', 'sonoma')
+
+
+def bucket_catalog(box):
+    """The same "current" files as the TNM catalog, one per degree, straight from the bucket."""
+    items = []
+    for north in range(math.floor(box[1])+1, math.ceil(box[3])+1):
+        for west in range(math.floor(box[0]), math.ceil(box[2])):
+            cell = f'n{north:02d}w{-west:03d}'
+            url = f'{BUCKET}StagedProducts/Elevation/13/TIFF/current/{cell}/USGS_13_{cell}.tif'
+            with urllib.request.urlopen(urllib.request.Request(url, method='HEAD'), timeout=60) as response:
+                items.append({'title':f'USGS 1/3 Arc Second {cell}', 'downloadURL':url, 'sizeInBytes':int(response.headers['Content-Length']),
+                              'publicationDate':parsedate_to_datetime(response.headers['Last-Modified']).date().isoformat(), 'vendorMetaUrl':None})
+    return items
+
+
+def outlines(region):
+    source = Path('.data/build/ava.geojson') if region in PIPELINE_REGIONS else Path('content/us-avas.geojson')
+    return [f for f in json.loads(source.read_text())['features']
+            if f['properties']['region'] == region or region in f['properties'].get('regions', [])]
+
+
+def merge_summary(old, new):
+    """Keep the entries, bounds and sources of regions this run did not build."""
+    known = {i['downloadURL'] for i in new['sources']}
+    return {**new, 'entries':{**old.get('entries',{}), **new['entries']}, 'regions':{**old.get('regions',{}), **new['regions']},
+            'sources':[i for i in old.get('sources',[]) if i['downloadURL'] not in known]+new['sources']}
 
 
 def catalog(box):
@@ -91,19 +129,18 @@ def parent_quadrant(path, x, y):
     return np.asarray(Image.fromarray(coarse[y:y+256,x:x+256]).resize((512,512),Image.Resampling.BILINEAR))
 
 
-def build(catalog_path=None, selected_regions=("napa", "willamette", "sonoma"), output=Path(".data/build")):
+def build(catalog_path=None, selected_regions=("napa", "willamette", "sonoma"), output=Path(".data/build"), source="tnm"):
     out = output / "ava-terrain"
-    fc = json.loads(Path('.data/build/ava.geojson').read_text())
     RAW.mkdir(parents=True,exist_ok=True)
     out.mkdir(parents=True,exist_ok=True)
     all_items = {}
     regions = {}
     for region in selected_regions:
-        shapes = [f for f in fc['features'] if f['properties']['region'] == region or region in f['properties'].get('regions', [])]
+        shapes = outlines(region)
         if not shapes: raise ValueError('No AVAs for region: '+region)
         boxes = [bounds(f['geometry']) for f in shapes]
         box = [min(b[0] for b in boxes)-.05,min(b[1] for b in boxes)-.05,max(b[2] for b in boxes)+.05,max(b[3] for b in boxes)+.05]
-        items = json.loads(Path(catalog_path).read_text()) if catalog_path else catalog(box)
+        items = json.loads(Path(catalog_path).read_text()) if catalog_path else bucket_catalog(box) if source == 's3' else catalog(box)
         regions[region] = (shapes,box,items)
         for item in items: all_items[item['downloadURL']] = item
     items = list(all_items.values())
@@ -111,11 +148,12 @@ def build(catalog_path=None, selected_regions=("napa", "willamette", "sonoma"), 
     (RAW/'catalog.json').write_text(json.dumps(items,indent=2)+'\n')
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         paths = list(pool.map(download,items))
-    version = hashlib.sha256(json.dumps({'sources':[(i['downloadURL'],i['sizeInBytes']) for i in items], 'geometry':fc, 'regions':list(selected_regions), 'algorithm':2},sort_keys=True).encode()).hexdigest()
-    marker = out/'version.txt'
-    if marker.exists() and marker.read_text().strip() != version:
-        raise ValueError('Source changed; use a new output directory before rebuilding')
-    marker.write_text(version+'\n')
+    for region,(shapes,_,items) in regions.items():
+        version = hashlib.sha256(json.dumps({'sources':[(i['downloadURL'],i['sizeInBytes']) for i in items], 'geometry':shapes, 'algorithm':3},sort_keys=True).encode()).hexdigest()
+        marker = out/f'version-{region}.txt'
+        if (out/region).exists() and (not marker.exists() or marker.read_text().strip() != version):
+            raise ValueError(f'{region}: source changed; use a new output directory before rebuilding')
+        marker.write_text(version+'\n')
     summary = {'source':'USGS 3DEP 1/3 arc-second', 'vertical_datum':'NAVD88', 'sample_m':100,
                'modifications':'NAD83 to Web Mercator, bilinear resampling, Terrarium encoding. Display-only gaps outside source coverage filled; AVA statistics exclude NoData.',
                'sources':[{k:i.get(k) for k in ('title','publicationDate','downloadURL','vendorMetaUrl')} for i in items], 'entries':{}, 'regions':{}}
@@ -125,12 +163,13 @@ def build(catalog_path=None, selected_regions=("napa", "willamette", "sonoma"), 
             if source.crs.to_epsg() != 4269 or not math.isclose(abs(source.res[0]),1/10800,rel_tol=.001):
                 raise ValueError('Unexpected USGS CRS/resolution: '+source.name)
         for region,(shapes,box,_) in regions.items():
+            crs = f'EPSG:{UTM[region]}'
             for feature in shapes:
-                geometry = transform_geom('EPSG:4326','EPSG:32610',feature['geometry'])
+                geometry = transform_geom('EPSG:4326',crs,feature['geometry'])
                 b = bounds(geometry)
                 width,height = math.ceil((b[2]-b[0])/100),math.ceil((b[3]-b[1])/100)
                 b = (b[0],b[3]-height*100,b[0]+width*100,b[3])
-                data,transform = read_grid(sources,b,'EPSG:32610',width,height)
+                data,transform = read_grid(sources,b,crs,width,height)
                 mask = geometry_mask([geometry],out_shape=data.shape,transform=transform,invert=True)
                 valid = mask & np.isfinite(data)
                 if not valid.any() or valid.sum()/mask.sum() < .999:
@@ -163,6 +202,7 @@ def build(catalog_path=None, selected_regions=("napa", "willamette", "sonoma"), 
                 print(region,'zoom',z,'tiles',total,flush=True)
             summary['regions'][region] = {'bounds':box,'tiles':total}
     output = output / 'ava-elevation.json'
+    if output.exists(): summary = merge_summary(json.loads(output.read_text()), summary)
     part = output.with_suffix('.json.part')
     part.write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
     part.replace(output)
@@ -172,7 +212,8 @@ def build(catalog_path=None, selected_regions=("napa", "willamette", "sonoma"), 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--catalog', help='Reuse an explicitly selected saved USGS catalog without querying TNM again')
-    parser.add_argument('--regions', nargs='+', choices=['napa','willamette','sonoma'], default=['napa','willamette','sonoma'])
+    parser.add_argument('--regions', nargs='+', choices=list(UTM), default=['napa','willamette','sonoma'])
+    parser.add_argument('--source', choices=['tnm','s3'], default='tnm')
     parser.add_argument('--output', type=Path, default=Path('.data/build'), help='Use a new directory when source geometry or coverage changes')
     args=parser.parse_args()
-    build(args.catalog,args.regions,args.output)
+    build(args.catalog,args.regions,args.output,args.source)

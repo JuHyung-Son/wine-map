@@ -510,6 +510,15 @@ CHROME=… node web/scripts/us-vineyards.mjs http://127.0.0.1:18093
 - 소노마 OSM 이름 있는 면 37개, 고유 이름 27개(밭 내부 블록 포함)를 지도·검색·상세에 연결. 공식 출처 명칭 목록은 이후 콘텐츠 보강까지 총 143개로 확대했다. 이름 목록과 OSM geometry는 별개 출처이고 명시적으로 연결된 7곳 외에는 같은 위치로 추정하지 않는다.
 - 소노마는 USGS 3DEP 기반 고도·3D를 로컬 연결했다(2026-10-19, 19 AVA·1,202타일). 전체 미국 밭 전수 수록이 아니며, OSM 미등록 이름·공식 목록의 미연결 밭은 계속 조사 대상이다. 생산자 와인명/뀌베를 독립된 밭으로 부풀리지 않는다.
 
+#### 미국 전국 AVA (2026-12-22)
+
+- 산지 추가: 파소 로블스 12개, 샌타바버라, 왈라왈라 밸리, 핑거 레이크스, 그리고 나머지를 모은 `us-ava`. 전체 276개 AVA(34개 주)다. 나파·소노마·윌래밋은 기존 TTB 경계를 그대로 쓴다.
+- 경계: [UC Davis Library AVA Project](https://github.com/UCDavisLibrary/ava)(CC0). 27 CFR Part 9 문구를 바탕으로 그린 자료이며 법적 경계는 규정이 우선한다. 지도용으로 단순화했고(AVA별 면적 변화 1% 미만) 상세 패널에 TTB 자료와 구분해 표기한다. 원본 오류 교정은 `scripts/build_us_avas.py`의 `CFR`·`RENAME`·`WITHIN`에 있다.
+- 재현: 스크립트 첫머리의 내려받기 명령 → `uv run scripts/build_us_avas.py .tmp/ava --accessed YYYY-MM-DD` → `content/us-avas.geojson`. 서버는 시작할 때 `.data/build/ava.geojson`(TTB)에 없는 ID만 여기서 더한다. 데이터 업로드 없이 코드 배포로 반영된다.
+- **미수록 5곳**: [TTB 목록](https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/list-of-avas)(2026-12-16 기준 281곳) 가운데 원본에 아직 없는 Tryon Foothills(2025-09-29), Nashoba Valley·Nine Lakes of East Tennessee(2026-03-24), Columbia Hills(2026-08-17), Conneaut Creek(2026-12-07). 경계를 추정하지 않고 비워 둔다.
+- 지형: `uv run scripts/build_ava_terrain.py --regions paso-robles santa-barbara walla-walla finger-lakes --source s3 --output <새 폴더>` → `go run ./cmd/terrain-archives -input <폴더> <산지>`. 기존 산지의 `ava-elevation.json`과 합쳐 업로드해야 3D가 켜지며, 그전에는 3D 버튼이 비활성이다. `us-ava`는 3D 대상이 아니다. 왈라왈라만 실제 원본으로 끝까지 만들어 확인했다(434타일, 평균 320m).
+- 브라우저 검사: `CHROME=… node web/scripts/us-ava.mjs [baseURL]`. 이 산지들의 생산자·와인·포도밭은 아직 없다.
+
 미국 생산자 카탈로그(2026-10-19 로컬): 기본 등록 998곳(나파 526·소노마 121·윌래밋 351), 와인 확보 21곳·111종, 그중 78종은 이름 있는 밭과 연결된다. 생산자 탐색 지역과 포도 원산지는 별개이므로 미국 생산자는 다른 지원 미국 산지의 AVA·밭을 연결할 수 있으며, 밭의 원래 지역은 보존한다. 수집 범위와 공식 출처는 `docs/us-producers-2026-10-19.json` 및 `docs/us-content-2026-10-19.md`. 검증은 `CHROME=… node web/scripts/us-producers.mjs [baseURL]`.
 
 미국 공식 명부 확대: Napa Valley Vintners 524행, Sonoma County Vintners 127행, Oregon Wine Board 윌래밋 필터 429행을 검토해 977개 기본 항목을 추가했다. 중복 33행은 기존 항목에 대응하고, 시음장·행사·복합 브랜드 등 70행은 보류했다. 독립 양조장 998곳이나 전수 조사를 뜻하지 않는다. 이름·협회 제공 공식 사이트·출처만 추가했으며 신규 좌표·뀌베는 없다. 탐색 지역은 명부 소속이지 소재지·소유권의 증거가 아니다. 원본 해시와 항목별 처리 결과는 `docs/us-producer-directory-2026-10-19.json`, 재현 도구는 `scripts/import_us_producer_directories.py`, API·화면 검사는 `web/scripts/us-directory.mjs`. 기존 콘텐츠를 보존하며 운영 미배포.

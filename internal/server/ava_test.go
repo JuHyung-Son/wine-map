@@ -118,3 +118,66 @@ func TestAVAHierarchyUsesPublishedRelations(t *testing.T) {
 		}
 	}
 }
+
+// The committed national file, on its own and beneath the pipeline's TTB outlines.
+func TestNationalAVAs(t *testing.T) {
+	alone := &Server{}
+	if err := alone.loadNationalAVAs(t.TempDir()); err != nil || alone.ava != nil {
+		t.Fatalf("optional: %v", err)
+	}
+	if err := alone.loadNationalAVAs("../../content"); err != nil {
+		t.Fatal(err)
+	}
+	if n := len(alone.ava.Entries); n != 276 {
+		t.Fatalf("%d AVAs", n)
+	}
+	s := &Server{}
+	if err := s.loadAVA(avaFixture(t, "Established")); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.loadNationalAVAs("../../content"); err != nil {
+		t.Fatal(err)
+	}
+	byName, names := map[string]AVA{}, map[string]bool{}
+	count := map[string]int{}
+	for _, e := range s.ava.Entries {
+		if names[e.Name] {
+			t.Errorf("duplicate %s", e.Name)
+		}
+		names[e.Name], byName[e.Name] = true, e
+		count[e.Region]++
+	}
+	if len(s.ava.Entries) != 276 || len(s.ava.shapes.Features) != 276 {
+		t.Fatalf("merged %d entries, %d outlines", len(s.ava.Entries), len(s.ava.shapes.Features))
+	}
+	if napa := byName["Napa Valley"]; napa.Source != "ttb" || napa.BBox != [4]float64{-122.5, 38.2, -122.3, 38.5} || !napa.Broad {
+		t.Fatalf("the TTB outline must win: %+v", napa)
+	}
+	for region, n := range map[string]int{"paso-robles": 12, "santa-barbara": 7, "walla-walla": 2, "finger-lakes": 3} {
+		if count[region] != n {
+			t.Errorf("%s: %d AVAs, want %d", region, count[region], n)
+		}
+	}
+	for _, name := range []string{"North Coast", "Central Coast", "Paso Robles", "Columbia Valley", "Finger Lakes"} {
+		if !byName[name].Broad {
+			t.Errorf("%s contains other AVAs", name)
+		}
+	}
+	// 27 CFR 9.292(d) keeps Comptche out of the North Coast around it.
+	if c := byName["Comptche"]; c.CFR != "9.292" || len(c.Within) != 0 {
+		t.Errorf("Comptche: %+v", c)
+	}
+	for _, e := range s.ava.Entries {
+		if e.Source != "uc-davis" {
+			continue
+		}
+		for _, parent := range e.Within {
+			if !names[parent] {
+				t.Errorf("%s: unknown parent %q", e.Name, parent)
+			}
+		}
+	}
+	if got := s.searchAVA("finger lakes", ""); len(got) == 0 || got[0].Region != "finger-lakes" {
+		t.Errorf("search: %+v", got)
+	}
+}

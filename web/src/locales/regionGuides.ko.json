@@ -1437,6 +1437,110 @@
       ],
       "limitations": "WineGIS의 AVA 경계는 TTB AVA Map Explorer의 참고 경계이며, 법적 정의는 27 CFR Part 9가 우선합니다. 생산자와 밭 정보는 일부만 있으며 소유를 뜻하지 않습니다."
     },
+    "paso-robles": {
+      "title": "파소 로블스 와인 지도: AVA와 11개 구역",
+      "description": "파소 로블스 AVA와 그 안의 11개 구역을 Adelaida부터 San Juan Creek까지 지도에서 살펴보세요.",
+      "intro": "파소 로블스는 캘리포니아 센트럴 코스트의 샌루이스오비스포 카운티에 있는 AVA입니다. 2014년에 지정된 11개의 작은 AVA가 이 지역을 이름 있는 구역으로 나눕니다.",
+      "sections": [
+        {
+          "title": "11개 구역 읽기",
+          "text": "구역은 Adelaida, Creston, El Pomar, Estrella, Geneseo, Highlands, Willow Creek, San Juan Creek, San Miguel, Santa Margarita Ranch, Templeton Gap입니다. 모두 넓은 AVA 안에서 별도의 연방 정의를 갖습니다. 이름은 장소를 가리키며 품질 등급이 아닙니다."
+        },
+        {
+          "title": "바다와 가깝고 밤이 서늘한 곳",
+          "text": "Paso Robles Wine Country Alliance는 서쪽 경계가 태평양에서 6마일 떨어져 있고, 낮과 밤의 기온 차가 캘리포니아의 어느 산지보다 크다고 설명합니다."
+        },
+        {
+          "title": "규모 살펴보기",
+          "text": "같은 단체는 AVA 면적을 612,000에이커, 와인용 포도밭을 40,000에이커 이상으로 집계합니다. 경계 안의 대부분은 포도밭이 아닙니다. 토양은 30종이 넘고 석회질 토양이 흔합니다."
+        }
+      ],
+      "limitations": "이 산지의 AVA 경계는 UC Davis AVA Project가 27 CFR Part 9의 문구를 바탕으로 그린 자료를 지도용으로 단순화한 것이며, 법적 정의는 규정이 우선합니다. 실제 식재지나 소유 경계가 아니고, 이 산지의 생산자는 아직 수록하지 않았습니다."
+    },
+    "santa-barbara": {
+      "title": "샌타바버라 와인 지도: Sta. Rita Hills와 샌타이네즈",
+      "description": "Santa Maria Valley, Santa Ynez Valley, Sta. Rita Hills 등 샌타바버라 카운티의 AVA를 지도에서 살펴보세요.",
+      "intro": "캘리포니아 센트럴 코스트의 샌타바버라 카운티에는 이 지도 기준으로 AVA가 7개 있습니다. 북쪽의 Santa Maria Valley, Alisos Canyon, 그리고 안에 작은 AVA 4개를 둔 Santa Ynez Valley입니다.",
+      "sections": [
+        {
+          "title": "동서로 뻗은 계곡",
+          "text": "Santa Barbara Vintners는 이곳의 계곡이 남북이 아니라 동서로 뻗어 있다고 설명합니다. 샌타이네즈산맥과 샌라파엘산맥도 같은 방향으로 놓여 있기 때문입니다. Santa Ynez Valley를 확대해 그 방향을 따라가 보세요."
+        },
+        {
+          "title": "Santa Ynez Valley 안의 AVA 4개",
+          "text": "서쪽부터 Sta. Rita Hills, Ballard Canyon, Los Olivos District, Happy Canyon of Santa Barbara입니다. Alisos Canyon과 Santa Maria Valley는 Santa Ynez Valley 밖에 있습니다. 안쪽 AVA는 더 구체적인 장소일 뿐 더 높은 등급이 아닙니다."
+        },
+        {
+          "title": "Sta. Rita Hills",
+          "text": "Santa Ynez Valley의 서늘한 서쪽에 있는 AVA입니다. 생산자 협회는 안개 낀 아침, 이른 오후부터 부는 바닷바람, 규조토와 석회암이 섞인 퇴적 토양을 특징으로 듭니다. 서늘한 기후 품종 가운데 피노 누아와 샤르도네를 먼저 꼽습니다."
+        }
+      ],
+      "limitations": "이 산지의 AVA 경계는 UC Davis AVA Project가 27 CFR Part 9의 문구를 바탕으로 그린 자료를 지도용으로 단순화한 것이며, 법적 정의는 규정이 우선합니다. 실제 식재지나 소유 경계가 아니고, 이 산지의 생산자는 아직 수록하지 않았습니다."
+    },
+    "walla-walla-valley": {
+      "title": "왈라왈라 밸리 와인 지도: AVA와 The Rocks District",
+      "description": "워싱턴과 오리건에 걸친 왈라왈라 밸리 AVA와 그 안의 The Rocks District를 지도에서 살펴보세요.",
+      "intro": "1984년에 지정된 왈라왈라 밸리 AVA는 워싱턴주 남동부와 오리건주 북동부의 경계를 가로지릅니다. 훨씬 넓은 Columbia Valley AVA 안에 있습니다.",
+      "sections": [
+        {
+          "title": "하나의 AVA, 두 개의 주",
+          "text": "주 경계가 AVA를 지나갑니다. 워싱턴주 와인위원회 자료는 포도밭을 2,933에이커로 집계하며 그중 1,672에이커가 워싱턴에 있습니다. 주요 품종은 카베르네 소비뇽, 메를로, 시라입니다."
+        },
+        {
+          "title": "The Rocks District of Milton-Freewater",
+          "text": "2015년에 지정된 더 작은 AVA로, 전체가 오리건 쪽에 있습니다. 오리건 와인위원회는 이 밸리의 토양을 네 가지로 나눕니다. 현무암 자갈, 홍수 퇴적층 위의 뢰스, 현무암 위의 두꺼운 뢰스, 현무암 위의 아주 얇은 뢰스입니다."
+        },
+        {
+          "title": "건조한 서쪽, 비가 많은 동쪽",
+          "text": "워싱턴주 자료에 따르면 연평균 강수량은 서쪽의 약 9인치에서 동쪽 경계의 22인치까지 늘어납니다. 위성 지도에서 경계의 양 끝을 비교해 보세요."
+        }
+      ],
+      "limitations": "이 산지의 AVA 경계는 UC Davis AVA Project가 27 CFR Part 9의 문구를 바탕으로 그린 자료를 지도용으로 단순화한 것이며, 법적 정의는 규정이 우선합니다. 실제 식재지나 소유 경계가 아니고, 이 산지의 생산자는 아직 수록하지 않았습니다."
+    },
+    "finger-lakes": {
+      "title": "핑거 레이크스 와인 지도: Seneca Lake와 Cayuga Lake AVA",
+      "description": "뉴욕주 핑거 레이크스 AVA와 그 안의 Seneca Lake, Cayuga Lake AVA를 지도에서 살펴보세요.",
+      "intro": "뉴욕주의 핑거 레이크스 AVA는 길고 좁은 호수들에서 이름을 얻었습니다. 1982년에 지정되었으며 리슬링으로 가장 잘 알려져 있습니다.",
+      "sections": [
+        {
+          "title": "자기 AVA를 가진 두 호수",
+          "text": "Cayuga Lake는 1988년, Seneca Lake는 2003년에 AVA가 되었습니다. 둘 다 핑거 레이크스 AVA 안에 있습니다. 이 지역의 다른 호수에는 별도의 AVA가 없습니다."
+        },
+        {
+          "title": "포도밭이 물가를 따르는 이유",
+          "text": "Finger Lakes Wine Alliance는 깊은 호수가 서늘한 이 지역의 기온을 누그러뜨린다고 설명합니다. 지도를 확대하면 두 작은 AVA의 경계가 호숫가를 따라가는 모습을 볼 수 있습니다."
+        },
+        {
+          "title": "품종과 암석",
+          "text": "같은 단체는 생산 중인 포도밭을 10,790에이커, 그중 리슬링을 832에이커로 집계하며 샤르도네, 게뷔르츠트라미너, 카베르네 프랑, 피노 누아도 주요 품종으로 꼽습니다. New York Wine & Grape Foundation은 기반암이 데본기의 회색 셰일과 실트질 석회암이라고 설명합니다."
+        }
+      ],
+      "limitations": "이 산지의 AVA 경계는 UC Davis AVA Project가 27 CFR Part 9의 문구를 바탕으로 그린 자료를 지도용으로 단순화한 것이며, 법적 정의는 규정이 우선합니다. 실제 식재지나 소유 경계가 아니고, 이 산지의 생산자는 아직 수록하지 않았습니다."
+    },
+    "us-ava-map": {
+      "title": "미국 AVA 와인 지도: 공식 포도 재배 지역 276곳",
+      "description": "컬럼비아 밸리부터 롱아일랜드까지 34개 주의 AVA 276곳을 한 지도에서 검색하고 비교해 보세요.",
+      "intro": "AVA(American Viticultural Area)는 연방 규정이 이름과 경계를 정한 포도 재배 지역입니다. 이 지도는 34개 주의 276곳을 보여 주며, 절반 이상이 전부 또는 일부 캘리포니아에 있습니다.",
+      "sections": [
+        {
+          "title": "라벨의 AVA가 뜻하는 것",
+          "text": "27 CFR 4.25에 따라 라벨에 AVA를 적은 와인은 그 AVA 안에서 재배한 포도가 85퍼센트 이상이어야 합니다. 이 규정은 원산지를 나타낼 뿐 품질 순위를 매기지 않습니다."
+        },
+        {
+          "title": "넓은 지역과 그 안의 작은 지역",
+          "text": "AVA는 서로 포개질 수 있습니다. Central Coast 안에 파소 로블스가 있고, 그 안에 다시 11개 구역이 있습니다. AVA를 선택하면 어떤 넓은 AVA에 속하는지 보이고, 링크로 오갈 수 있습니다."
+        },
+        {
+          "title": "이름으로 AVA 찾기",
+          "text": "검색창에 Texas Hill Country, Monticello, Long Island 같은 이름을 입력하거나 AVA 목록을 여세요. 나파, 소노마, 윌래밋 밸리, 파소 로블스, 샌타바버라, 왈라왈라, 핑거 레이크스는 산지 메뉴에 따로 있습니다."
+        },
+        {
+          "title": "아직 없는 곳",
+          "text": "TTB 목록에는 2026년 12월 기준 AVA가 281곳 있습니다. 2025~2026년에 지정된 Tryon Foothills, Nashoba Valley, Nine Lakes of East Tennessee, Columbia Hills, Conneaut Creek 5곳은 원본 자료에 아직 없어 수록하지 않았습니다."
+        }
+      ],
+      "limitations": "AVA 경계는 참고용입니다. 나파·소노마·윌래밋은 TTB AVA Map Explorer, 나머지는 UC Davis AVA Project 자료를 지도용으로 단순화했습니다. 법적 정의는 27 CFR Part 9가 우선하며, 경계는 실제 식재지나 소유 범위가 아닙니다."
+    },
     "alsace": {
       "title": "알자스 와인 지도: 3D 그랑 크뤼 51곳",
       "description": "3D 알자스 그랑 크뤼 지도. 그랑 크뤼 아펠라시옹 51곳과 알자스, 크레망 달자스, 코뮌 지리 명칭 13곳을 안내합니다.",

@@ -11,6 +11,7 @@ import { BX_REGION_COLOR, BX_REGION_LEGEND, CHATEAU_CC, CHATEAU_LOW, CHATEAU_MID
 import type { FeatureKind } from "./map/MapView";
 import type { BBox } from "./tree";
 import { ORIGINS, type OriginDefinition } from "./origins";
+import { US_REGIONS } from "./regions/us";
 import franceBounds from "../../internal/ign/france_bounds.json";
 
 /**
@@ -41,7 +42,7 @@ export const FRANCE_ELEVATION: NonNullable<RegionConfig["elevation"]> = {
 };
 
 export type FranceRegionId = typeof FRANCE_REGION_SPECS[number][0];
-export type RegionId = "barossa" | "adelaide-hills" | "hunter" | "mclaren-vale" | "margaret-river" | "yarra-valley" | "tasmania" | "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | FranceRegionId;
+export type RegionId = "barossa" | "adelaide-hills" | "hunter" | "mclaren-vale" | "margaret-river" | "yarra-valley" | "tasmania" | "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | "paso-robles" | "santa-barbara" | "walla-walla" | "finger-lakes" | "us-ava" | FranceRegionId;
 
 /** A map overlay that needs region-specific data. */
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro" | "crus";
@@ -91,6 +92,10 @@ export interface RegionConfig {
   /** Named camera extents for areas spanning multiple catalog entries. */
   focusBoxes?: Record<string, BBox>;
   id: RegionId;
+  /** The box spans other regions, so navigation gives way to the region under the camera. */
+  catchAll?: boolean;
+  /** Colour the whole parentAVA: its nested AVAs cover too little of it to show the region. */
+  fillParentAVA?: boolean;
   france?: { color: string; detailColor?: string; crus?: FranceCruLayer };
   priorat?: PrioratIndex;
   /** byOrigin: each boundary feature identifies a separate origin in the catalog. */
@@ -486,9 +491,10 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     overlays:[], chips:["appellations"], features:[],
     terrain:{view3d:true,dem:true,analysis:false,profile:false},
   },
+  ...US_REGIONS,
 };
 
-export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna, REGIONS["great-southern"], REGIONS.barossa, REGIONS["adelaide-hills"], REGIONS.hunter, REGIONS["mclaren-vale"], REGIONS["margaret-river"], REGIONS["yarra-valley"], REGIONS.tasmania];
+export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, ...Object.values(US_REGIONS), REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna, REGIONS["great-southern"], REGIONS.barossa, REGIONS["adelaide-hills"], REGIONS.hunter, REGIONS["mclaren-vale"], REGIONS["margaret-river"], REGIONS["yarra-valley"], REGIONS.tasmania];
 
 export const GEOLOGY_LAYERS = REGION_LIST.flatMap(r => r.geology ? [r.geology] : []);
 export const AVA_REGIONS = REGION_LIST.filter(r => r.appellationKind === "ava");

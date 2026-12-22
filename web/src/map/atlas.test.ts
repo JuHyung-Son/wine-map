@@ -135,7 +135,7 @@ it("evaluates graded zoom stops at the requested percentage in MapLibre", () => 
 });
 
 // Country picker fitBounds measured on a 1440 x 900 desktop, pitch/bearing 0.
-const countryZoom = { france:5.37, italy:5.65, spain:6.39, united_states:5.52, australia:4.50 };
+const countryZoom = { france:5.37, italy:5.65, spain:6.39, united_states:3.84, australia:4.50 };
 
 afterEach(() => setLocale("ko", false));
 
@@ -187,6 +187,10 @@ for (const lang of ["ko", "en", "ja"] as const) {
           expect(detail?.minzoom).toBeGreaterThan(zoom);
         }
         const points = source.data.features.filter(f => (f.properties?.regionId ?? f.properties?.region) === r.id);
+        if (r.catchAll) { // "Other US AVAs" has no single place to name.
+          expect(points, r.id).toHaveLength(0);
+          continue;
+        }
         expect(points, r.id).toHaveLength(1);
         const feature = {type:1 as const, properties:points[0].properties!};
         expect(filter.value.evaluate({zoom}, feature), r.id).toBe(true);

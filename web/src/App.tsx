@@ -908,7 +908,7 @@ export function App({incomingScene, portfolio}: {
       : region === "burgundy" ? !index
       : region === "bordeaux" ? !bx
       : region === "rhone" ? !rh
-      : ["napa", "sonoma", "willamette"].includes(region) ? !avas
+      : REGIONS[region].appellationKind === "ava" ? !avas
       : ["alsace", "beaujolais", "loire", "jura", "languedoc", "roussillon", "provence", "sud-ouest", "savoie", "corse"].includes(region) ? !france
       : false;
     const found = deepLink.focus ? resolveFocus(deepLink.focus, region, deepLinkUnits) : null;
@@ -1560,7 +1560,7 @@ export function App({incomingScene, portfolio}: {
       {feat?.kind === "region" && feat.id in REGIONS && <RegionInfoPanel config={REGIONS[feat.id as RegionId]} onPickUnit={id=>openFeature("origin-unit",id,true)} wines={REGIONS[feat.id as RegionId].originClassification ? <PlaceWinesSection place={`origin:${REGIONS[feat.id as RegionId].originClassification!.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer} /> : undefined} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>}
       {feat?.kind === "priorat" && priorat?.entries.filter(e=>e.id===feat.id).map(e=><PrioratPanel wines={<PlaceWinesSection place={`priorat:${e.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} key={e.id} entry={e} data={priorat} onPick={id=>openFeature("priorat",id)} onZoom={()=>fly(e.bbox)} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>)}
       {feat?.kind === "ava" && avas?.entries.filter(e => e.id === feat.id).map(e =>
-        <AVAPanel wines={<PlaceWinesSection place={`ava:${e.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} key={e.id} entry={e} entries={avas.entries} accessed={avas.accessed} onPick={id => openFeature("ava",id,true)}
+        <AVAPanel wines={<PlaceWinesSection place={`ava:${e.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} key={e.id} entry={e} entries={avas.entries} nationalAccessed={avas.national_accessed} accessed={avas.accessed} onPick={id => openFeature("ava",id,true)}
           onZoom={() => fly(e.bbox)} collapsed={collapsed} onClose={clearExtra} onToggle={() => setCollapsed(c => !c)} />)}
 
       {featPanel && feat.kind === "vineyard" && <USVineyardPanel onName={setExtraName} onPickProducer={pickProducer} onPickLocality={id=>openFeature("priorat",id)} wines={<PlaceWinesSection place={`vineyard:${feat.id}`} title={translate("이 밭의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} key={feat.id} id={feat.id} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)} onZoom={fly}/>}

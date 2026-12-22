@@ -60,6 +60,9 @@ func (s *Server) LoadContent(dir string) error {
 	if err := s.loadNamedVineyards(dir); err != nil {
 		return err
 	}
+	if err := s.loadNationalAVAs(dir); err != nil {
+		return err
+	}
 	c := content{owners: map[string]*Owners{}}
 	origins, err := loadOriginCatalog(dir)
 	if err != nil {

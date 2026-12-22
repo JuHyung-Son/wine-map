@@ -78,6 +78,11 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `napa` | Napa Valley | `/en/regions/napa-valley` |
 | `sonoma` | Sonoma | `/en/regions/sonoma` |
 | `willamette` | Oregon · Willamette Valley | `/en/regions/willamette-valley` |
+| `paso-robles` | Paso Robles | `/en/regions/paso-robles` |
+| `santa-barbara` | Santa Barbara | `/en/regions/santa-barbara` |
+| `walla-walla` | Walla Walla Valley | `/en/regions/walla-walla-valley` |
+| `finger-lakes` | Finger Lakes | `/en/regions/finger-lakes` |
+| `us-ava` | Other US AVAs | `/en/regions/us-ava-map` |
 | `priorat` | Priorat | `/en/regions/priorat` |
 | `ribera` | Ribera del Duero | `/en/regions/ribera-del-duero` |
 | `rioja` | Rioja | `/en/regions/rioja` |
