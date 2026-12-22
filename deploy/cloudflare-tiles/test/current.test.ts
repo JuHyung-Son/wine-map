@@ -193,11 +193,6 @@ describe("revisions.json", () => {
     expect(reads("current/revisions.json")).toBe(2);
   });
 
-  it("shares one read between concurrent requests", async () => {
-    await Promise.all([call("/current/tiles/climats/5/16/11.mvt"), call("/current/tiles/climats/5/0/0.mvt"), call(SLOPE)]);
-    expect(reads("current/revisions.json")).toBe(1);
-  });
-
   it.each([
     ["missing", null],
     ["not JSON", "{"],
@@ -260,5 +255,41 @@ describe("behind CloudFront", () => {
     expect(cache.entries.has(`${HOST}/current/tiles/climats/5/16/11?rev=${rev("c")}&proxied`)).toBe(true);
     // Direct requests keep their own entries and absolute URLs.
     expect(await (await call("/current/tiles/climats/tile.json")).json()).toMatchObject({ tiles: [`${HOST}/current/tiles/climats/{z}/{x}/{y}.mvt`] });
+  });
+
+  it("does not wait for another request's read of the revisions", async () => {
+    // A cancelled request's promises never settle in workerd, so sharing one would fail every later request.
+    const get = bucket.get.bind(bucket);
+    let stalled = 0;
+    vi.spyOn(bucket, "get").mockImplementation(((key: string, options?: never) =>
+      key === "current/revisions.json" && !stalled++ ? new Promise(() => {}) : get(key, options)) as never);
+    void call("/current/tiles/climats/5/16/11.mvt");
+    await vi.waitFor(() => expect(stalled).toBe(1));
+    expect((await call("/current/tiles/climats/5/16/11.mvt")).status).toBe(200);
+  });
+
+  it("answers concurrent requests when the revisions expire, with one new read", async () => {
+    const burst = () => Promise.all(Array.from({ length: 50 }, () => call("/current/tiles/climats/5/16/11.mvt")));
+    expect((await burst()).map((r) => r.status)).toEqual(Array(50).fill(200)); // new isolate: nothing to share yet
+    putRevisions({ "climats.pmtiles": rev("c4") }, rev("d"));
+    sleep(61_000);
+    const before = reads("current/revisions.json");
+    expect((await burst()).map((r) => r.status)).toEqual(Array(50).fill(200));
+    expect(reads("current/revisions.json") - before).toBe(1);
+    // The next request uses the revision that read brought.
+    await call("/current/tiles/climats/5/16/11.mvt");
+    expect(cache.entries.has(`${HOST}/current/tiles/climats/5/16/11?rev=${rev("c4")}`)).toBe(true);
+  });
+
+  it("reads again after a few seconds when the refreshing request never finished", async () => {
+    await call("/current/tiles/climats/5/16/11.mvt");
+    putRevisions({ "climats.pmtiles": rev("c5") }, rev("d"));
+    sleep(61_000);
+    vi.spyOn(bucket, "get").mockImplementationOnce((() => new Promise(() => {})) as never);
+    void call("/current/tiles/climats/5/16/11.mvt"); // cancelled
+    expect((await call("/current/tiles/climats/5/16/11.mvt")).status).toBe(200); // old value meanwhile
+    sleep(6_000);
+    await call("/current/tiles/climats/5/16/11.mvt");
+    expect(cache.entries.has(`${HOST}/current/tiles/climats/5/16/11?rev=${rev("c5")}`)).toBe(true);
   });
 });

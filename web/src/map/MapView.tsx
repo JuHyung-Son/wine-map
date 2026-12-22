@@ -42,6 +42,7 @@ import {
   type Pick,
 } from "./style";
 import { appellationLabel, appellationLabelLayers, applyToggles, syncExtrusions, type LayerToggles } from "./extraLayers";
+import { maxParallelImageRequests } from "./imageRequests";
 import { registerRetryProtocol } from "./retry";
 import { applyTilesOriginToStyle } from "./tileOrigin";
 import { franceOverview } from "./franceLayers";
@@ -342,6 +343,7 @@ export function MapView(props: Props) {
     }
     // Touch devices have much smaller GPU budgets, especially with 3D terrain.
     const touch = window.matchMedia("(pointer: coarse)").matches;
+    maplibregl.setMaxParallelImageRequests(maxParallelImageRequests(touch));
     let map: MLMap;
     loadedSources.current = new Map();
     try {

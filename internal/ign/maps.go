@@ -23,9 +23,10 @@ const osmHost = "https://tile.openstreetmap.org"
 var galiciaView = [4]float64{-9.7, 39.4, -5.8, 45.3}
 
 var mapProviders = map[string]mapProvider{
+	// it-toscana-imagery stays PNG: outside the region it is transparent, and JPEG would paint white over the overview (checked 2026-12-22).
 	"italy-plan":          {osmHost, "", "", "image/png", 19, [4]float64{6.6, 35.4, 18.6, 47.2}},
 	"au-plan":             {osmHost, "", "", "image/png", 19, [4]float64{112.5, -45, 152.5, -13.5}},
-	"it-piemonte-imagery": {"https://geomap.reteunitaria.piemonte.it", "/mapproxy/service", "rp_ortofoto_2010", "image/png", 18, [4]float64{7.5, 44.2, 8.6, 45.1}},
+	"it-piemonte-imagery": {"https://geomap.reteunitaria.piemonte.it", "/mapproxy/service", "rp_ortofoto_2010", "image/jpeg", 18, [4]float64{7.5, 44.2, 8.6, 45.1}},
 	"it-toscana-imagery":  {"https://www502.regione.toscana.it", "/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt", "rt_ofc.5k21.32bit", "image/png", 19, [4]float64{10.5, 42.9, 12.0, 44.1}},
 	"world":               {"https://services.arcgisonline.com", "/ArcGIS/rest/services/World_Imagery/MapServer/tile", "", "image/jpeg", 19, [4]float64{-180, -90, 180, 90}},
 	"us-imagery":          {"https://basemap.nationalmap.gov", "/arcgis/rest/services/USGSImageryOnly/MapServer/tile", "", "image/jpeg", 16, [4]float64{-126, 24, -66, 50}},
@@ -47,7 +48,11 @@ func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
 	}
 	z, ez := strconv.Atoi(r.PathValue("z"))
 	x, ex := strconv.Atoi(r.PathValue("x"))
-	y, ey := strconv.Atoi(r.PathValue("y"))
+	ys := r.PathValue("y")
+	if provider.ctype == "image/jpeg" {
+		ys = strings.TrimSuffix(ys, ".jpg")
+	}
+	y, ey := strconv.Atoi(ys)
 	if ez != nil || ex != nil || ey != nil || z < 0 || z > provider.maxZoom || x < 0 || y < 0 || x >= 1<<z || y >= 1<<z {
 		http.NotFound(w, r)
 		return
