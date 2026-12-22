@@ -13,6 +13,7 @@ scripts/staticcheck.sh ./...
 
 python3 -m unittest discover -s deploy/terraform/contact_notify -p 'test_*.py'
 python3 -m unittest discover -s deploy/terraform/support_forward -p 'test_*.py'
+python3 -m unittest discover -s deploy/terraform/health_check -p 'test_*.py'
 python3 -m unittest discover -s deploy -p 'ses_smtp_password_test.py'
 python3 -m unittest discover -s deploy -p 'r2_current_test.py'
 
