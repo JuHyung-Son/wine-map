@@ -1,0 +1,47 @@
+/**
+ * What the Go server knows about each archive beyond the PMTiles header
+ * (internal/server/server.go terrainArchives, extras.go loadExtras). Only
+ * tile.json uses it; an archive missing here is still served, with the
+ * attribution stored in its own metadata.
+ */
+const MAPZEN = "Mapzen Terrain Tiles";
+
+export const ATTRIBUTION: Record<string, string> = {
+  climats: "INAO",
+  lieuxdits: "cadastre Etalab",
+  geology: "BRGM BD Charm-50",
+  hydro: "IGN BD TOPO",
+  bordeaux: "INAO",
+  rhone: "INAO",
+  "rhone-lieuxdits": "cadastre Etalab",
+  terrain: "IGN RGE ALTI",
+  "bordeaux-terrain": "IGN RGE ALTI",
+  "france-terrain-unified": "IGN RGE ALTI",
+  "ava-terrain-napa": "USGS 3DEP",
+  "ava-terrain-sonoma": "USGS 3DEP",
+  "ava-terrain-willamette": "USGS 3DEP",
+  "ribera-terrain": MAPZEN,
+  "rioja-terrain": MAPZEN,
+  "galicia-terrain": MAPZEN,
+  "italy-terrain": `INGV TINITALY 1.1 CC BY 4.0 · ${MAPZEN}`,
+  "priorat-terrain": `ICGC CC BY 4.0 · ${MAPZEN}`,
+  "great-southern-terrain": MAPZEN,
+  "barossa-terrain": MAPZEN,
+  "adelaide-hills-terrain": MAPZEN,
+  "hunter-terrain": MAPZEN,
+  "mclaren-vale-terrain": MAPZEN,
+  "margaret-river-terrain": MAPZEN,
+  "yarra-valley-terrain": MAPZEN,
+  "tasmania-terrain": MAPZEN,
+};
+
+/** The IGN, USGS and ICGC archives hold 512 px tiles; the Mapzen-derived ones 256 px. */
+const TERRAIN_512 = new Set([
+  "terrain", "bordeaux-terrain", "france-terrain-unified",
+  "ava-terrain-napa", "ava-terrain-sonoma", "ava-terrain-willamette", "priorat-terrain",
+]);
+
+export const terrainTileSize = (name: string) => (TERRAIN_512.has(name) ? 512 : 256);
+
+/** Terrarium elevation archives: "terrain", "italy-terrain", "ava-terrain-napa", "france-terrain/<region>". */
+export const isTerrain = (archive: string) => /(^|-)terrain([-/]|$)/.test(archive);

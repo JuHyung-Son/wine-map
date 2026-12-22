@@ -46,6 +46,28 @@ variable "price_class" {
   default     = "PriceClass_All"
 }
 
+variable "tiles_worker_domain" {
+  description = "Host of the Cloudflare tile Worker (deploy/cloudflare-tiles) that CloudFront uses as origin of the PMTiles-backed /tiles/*. Example: winemap-tiles.<subdomain>.workers.dev. Empty: every tile comes from the server."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = can(regex("^([a-z0-9]([a-z0-9-]*[a-z0-9])?([.][a-z0-9]([a-z0-9-]*[a-z0-9])?)+)?$", var.tiles_worker_domain))
+    error_message = "Use a lowercase host name without scheme, port or path, or an empty string."
+  }
+}
+
+variable "tiles_worker_path_prefix" {
+  description = "Data version prefix of the archives in R2, as uploaded by deploy/upload-r2.sh. Example: /v/20261222-0900. Empty: the unversioned archives. Used only with tiles_worker_domain."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = can(regex("^(/v/[A-Za-z0-9][A-Za-z0-9._-]{0,63})?$", var.tiles_worker_path_prefix))
+    error_message = "Use /v/<data version> without a trailing slash, or an empty string."
+  }
+}
+
 variable "domain" {
   description = "Site domain (Route 53 hosted zone of the same name must exist)."
   type        = string

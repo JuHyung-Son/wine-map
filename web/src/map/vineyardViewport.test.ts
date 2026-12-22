@@ -1,44 +1,54 @@
-import {afterEach,expect,it,vi} from 'vitest';
+import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import type {Map as MLMap} from 'maplibre-gl';
-import {bindVineyardViewport,vineyardViewportUrl} from './vineyardViewport';
+import {vineyardViewportUrl} from './vineyardViewport';
 const empty={type:'FeatureCollection',features:[]};
+const TILE_JSON='/tiles/vineyards/tile.json';
+// The tile answer is kept for the page's lifetime, so each test loads a fresh module.
+let bindVineyardViewport:typeof import('./vineyardViewport').bindVineyardViewport;
+beforeEach(async()=>{vi.resetModules();({bindVineyardViewport}=await import('./vineyardViewport'));});
 afterEach(()=>vi.unstubAllGlobals());
+/** A server without vineyards.pmtiles. */
+const withoutTiles=(api:()=>unknown)=>vi.fn(async(url:string,_init?:RequestInit)=>url===TILE_JSON ? {ok:false,status:404} : api());
+const apiCalls=(fetcher:ReturnType<typeof withoutTiles>)=>fetcher.mock.calls.filter(([url])=>url!==TILE_JSON);
 function fixture(zoom=14){
  const events=new Map<string,()=>void>();
  const source={setData:vi.fn()};
- const map={getZoom:()=>zoom,getBounds:()=>({getWest:()=>-122.5,getSouth:()=>38.4,getEast:()=>-122.3,getNorth:()=>38.5}),getSource:()=>source,
+ const map={getZoom:()=>zoom,getBounds:()=>({getWest:()=>-122.5,getSouth:()=>38.4,getEast:()=>-122.3,getNorth:()=>38.5}),getSource:()=>({...source,type:'geojson'}),
  on:(event:string,listener:()=>void)=>events.set(event,listener),off:(event:string)=>events.delete(event)} as unknown as MLMap;
  return {map,source,events};
 }
 it('loads by geographic viewport, not selected region, and reloads after style changes',async()=>{
- const fetcher=vi.fn().mockResolvedValue({ok:true,json:async()=>empty});vi.stubGlobal('fetch',fetcher);
+ const fetcher=withoutTiles(()=>({ok:true,json:async()=>empty}));vi.stubGlobal('fetch',fetcher);
  const {map,source,events}=fixture();const dispose=bindVineyardViewport(map,true,vi.fn());
  await vi.waitFor(()=>expect(source.setData).toHaveBeenCalledWith(empty));
- expect(fetcher.mock.calls[0][0]).toBe(vineyardViewportUrl([-122.5,38.4,-122.3,38.5],14));
- events.get('style.load')!();expect(fetcher).toHaveBeenCalledTimes(2);
- events.get('moveend')!();expect(fetcher).toHaveBeenCalledTimes(3);
- const signal=fetcher.mock.calls[2][1].signal;
+ expect(apiCalls(fetcher)[0][0]).toBe(vineyardViewportUrl([-122.5,38.4,-122.3,38.5],14));
+ events.get('style.load')!();expect(apiCalls(fetcher)).toHaveLength(2);
+ events.get('moveend')!();expect(apiCalls(fetcher)).toHaveLength(3);
+ // The missing archive is asked for once.
+ expect(fetcher).toHaveBeenCalledTimes(4);
+ const signal=apiCalls(fetcher)[2][1]!.signal!;
  dispose();expect(signal.aborted).toBe(true);expect(events.size).toBe(0);
 });
-it('does not request geometry below zoom 9 or when the layer is hidden',()=>{
- const fetcher=vi.fn();vi.stubGlobal('fetch',fetcher);
+it('does not request geometry below zoom 9 or when the layer is hidden',async()=>{
+ const fetcher=withoutTiles(()=>({ok:true,json:async()=>empty}));vi.stubGlobal('fetch',fetcher);
  for(const [zoom,shown] of [[8,true],[15,false]] as const){
   const {map,source}=fixture(zoom);const dispose=bindVineyardViewport(map,shown,vi.fn());
-  expect(fetcher).not.toHaveBeenCalled();expect(source.setData).toHaveBeenCalledWith(empty);dispose();
+  await new Promise(resolve=>setTimeout(resolve));
+  expect(apiCalls(fetcher)).toEqual([]);expect(source.setData).toHaveBeenCalledWith(empty);dispose();
  }
 });
 it('surfaces a load failure instead of silently showing no vineyards',async()=>{
- vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:false,status:500}));
+ vi.stubGlobal('fetch',withoutTiles(()=>({ok:false,status:500})));
  const {map,source}=fixture();const error=vi.fn();const dispose=bindVineyardViewport(map,true,error);
  await vi.waitFor(()=>expect(error).toHaveBeenLastCalledWith(true));
  expect(source.setData).toHaveBeenCalledWith(empty);dispose();
 });
 
 it('requests only candidate points below zoom 12, not heavy field polygons',async()=>{
- const fetcher=vi.fn().mockResolvedValue({ok:true,json:async()=>empty});vi.stubGlobal('fetch',fetcher);
+ const fetcher=withoutTiles(()=>({ok:true,json:async()=>empty}));vi.stubGlobal('fetch',fetcher);
  const {map,source}=fixture(11);const dispose=bindVineyardViewport(map,true,vi.fn());
  await vi.waitFor(()=>expect(source.setData).toHaveBeenCalledWith(empty));
- expect(fetcher.mock.calls[0][0]).toBe('/api/us-vineyards?bbox=-122.519532,38.272688,-122.167968,38.548166&zoom=11&area_estimates=1');dispose();
+ expect(apiCalls(fetcher)[0][0]).toBe('/api/us-vineyards?bbox=-122.519532,38.272688,-122.167968,38.548166&zoom=11&area_estimates=1');dispose();
 });
 
 const parse=(url:string)=>new URL(url,'http://x').searchParams;

@@ -1,6 +1,51 @@
-import type {Map as MLMap, GeoJSONSource} from 'maplibre-gl';
+import type {Map as MLMap, GeoJSONSource, LayerSpecification, VectorSourceSpecification} from 'maplibre-gl';
 import type {FeatureCollection} from 'geojson';
+import {retrySameOrigin} from './retry';
+import {applyTilesOriginToStyle} from './tileOrigin';
 const empty:FeatureCollection={type:'FeatureCollection',features:[]};
+const SOURCE='us-vineyards';
+
+type Tileset=Required<Pick<VectorSourceSpecification,'tiles'|'minzoom'|'maxzoom'|'bounds'>>;
+/** Static vineyard tiles: undefined until the server answers, null when it has none (the bbox API is used). */
+let tileset:Tileset | null | undefined;
+let probing:Promise<void> | undefined;
+
+/** Asks once per page load. A failure other than 404 stays unknown, so a later camera move asks again. */
+function probeTiles() {
+ return probing??=fetch('/tiles/vineyards/tile.json')
+  .then(async response=>{
+   if(response.status===404){tileset=null;return;}
+   if(!response.ok)throw new Error(String(response.status));
+   const {tiles,minzoom,maxzoom,bounds}=await response.json() as Tileset;
+   if(!tiles?.length)throw new Error('tile.json');
+   tileset={tiles,minzoom,maxzoom,bounds};
+  })
+  .catch(()=>{probing=undefined;});
+}
+
+/** Vector source for the vineyard layers, or undefined while they read GeoJSON. */
+export function vineyardTileSource(attribution?:string,origin?:string):VectorSourceSpecification | undefined {
+ return tileset ? {type:'vector',...tileset,tiles:tileset.tiles.map(t=>retrySameOrigin(t,origin)),attribution} : undefined;
+}
+/** Layer fields that go with vineyardTileSource; a GeoJSON source must not have a source-layer. */
+export const vineyardSourceLayer=():{'source-layer'?:string}=>tileset ? {'source-layer':'vineyards'} : {};
+
+/** Moves the live vineyard layers to the tiles, keeping their order, filters, paint and visibility. */
+function showTiles(map:MLMap) {
+ if(map.getSource(SOURCE)?.type!=='geojson')return;
+ const style=map.getStyle(),order=map.getLayersOrder();
+ const own=new Map(style.layers.filter(l=>'source' in l && l.source===SOURCE).map(l=>[l.id,l]));
+ for(const id of own.keys())map.removeLayer(id);
+ map.removeSource(SOURCE);
+ const source=vineyardTileSource((style.sources[SOURCE] as {attribution?:string}).attribution)!;
+ // Same tile host as the composed style, which this source does not pass through.
+ map.addSource(SOURCE,applyTilesOriginToStyle({version:8,layers:[],sources:{[SOURCE]:source}}).sources[SOURCE]);
+ // Last first, so the layer above is always back in place.
+ for(let i=order.length-1;i>=0;i--){
+  const layer=own.get(order[i]);
+  if(layer)map.addLayer({...layer,...vineyardSourceLayer()} as LayerSpecification,order[i+1]);
+ }
+}
 
 const MAX_LAT=85.051128;
 
@@ -27,20 +72,34 @@ export function vineyardViewportUrl([west,south,east,north]:readonly [number,num
 /** Region buttons do not filter data. Only the viewport and layer switch do. */
 export function bindVineyardViewport(map:MLMap, shown:boolean, onError:(failed:boolean)=>void) {
  let controller:AbortController | undefined;
- const update=()=>{
-  controller?.abort();
-  const source=map.getSource('us-vineyards') as GeoJSONSource | undefined;
-  if(!source)return;
-  if(!shown || map.getZoom()<9){source.setData(empty);onError(false);return;}
+ const load=(request:AbortController)=>{
   const b=map.getBounds();
-  const request=new AbortController();controller=request;
-  onError(false);
   fetch(vineyardViewportUrl([b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],map.getZoom()),{signal:request.signal})
    .then(response=>{if(!response.ok)throw new Error(String(response.status));return response.json() as Promise<FeatureCollection>;})
-   .then(data=>{if(!request.signal.aborted)(map.getSource('us-vineyards') as GeoJSONSource | undefined)?.setData(data);})
-   .catch(()=>{if(!request.signal.aborted){(map.getSource('us-vineyards') as GeoJSONSource | undefined)?.setData(empty);onError(true);}});
+   .then(data=>{if(!request.signal.aborted)(map.getSource(SOURCE) as GeoJSONSource | undefined)?.setData(data);})
+   .catch(()=>{if(!request.signal.aborted){(map.getSource(SOURCE) as GeoJSONSource | undefined)?.setData(empty);onError(true);}});
  };
+ const update=()=>{
+  controller?.abort();
+  const source=map.getSource(SOURCE) as GeoJSONSource | undefined;
+  if(!source)return;
+  onError(false);
+  // MapLibre itself requests only visible tiles from zoom 9.
+  if(tileset){showTiles(map);return;}
+  const visible=shown && map.getZoom()>=9;
+  if(!visible)source.setData(empty);
+  if(!shown)return;
+  const request=new AbortController();controller=request;
+  if(tileset===null){if(visible)load(request);return;}
+  void probeTiles().then(()=>{
+   if(request.signal.aborted)return;
+   if(tileset)showTiles(map);
+   else if(visible)load(request);
+  });
+ };
+ const tileError=(event:object)=>{if(tileset && shown && 'sourceId' in event && event.sourceId===SOURCE)onError(true);};
  for(const event of (['moveend','resize','style.load'] as const))map.on(event,update);
+ map.on('error',tileError);
  update();
- return ()=>{controller?.abort();for(const event of (['moveend','resize','style.load'] as const))map.off(event,update);};
+ return ()=>{controller?.abort();for(const event of (['moveend','resize','style.load'] as const))map.off(event,update);map.off('error',tileError);};
 }

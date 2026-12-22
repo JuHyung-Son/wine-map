@@ -5,14 +5,19 @@ import (
 	"compress/gzip"
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/paulmach/orb"
+	"github.com/paulmach/orb/encoding/mvt"
 	"github.com/paulmach/orb/geojson"
+
+	"winemap/internal/tiles"
 )
 
 func TestUSVineyards(t *testing.T) {
@@ -662,5 +667,114 @@ func TestSelectedVineyardGeometry(t *testing.T) {
 				t.Fatalf("%s: got %d features", tc.id, len(got.Features))
 			}
 		}
+	}
+}
+
+func TestVineyardTiles(t *testing.T) {
+	dir := t.TempDir()
+	os.Mkdir(filepath.Join(dir, "us-vineyards"), 0755)
+	f := geojson.NewFeature(orb.Polygon{{{-122.4, 38.4}, {-122.39, 38.4}, {-122.39, 38.41}, {-122.4, 38.4}}})
+	f.Properties = geojson.Properties{"id": "osm-way-1", "name": "Field", "region": "sonoma", "source": "osm", "source_url": "https://www.openstreetmap.org/way/1", "center": []float64{-122.393, 38.403}}
+	fc := geojson.NewFeatureCollection()
+	fc.Append(f)
+	raw, _ := json.Marshal(fc)
+	if err := os.WriteFile(filepath.Join(dir, "us-vineyards", "sonoma.geojson"), raw, 0644); err != nil {
+		t.Fatal(err)
+	}
+	open := func() (*Server, func(path string, header ...string) *httptest.ResponseRecorder) {
+		t.Helper()
+		s := &Server{}
+		if err := s.loadUSVineyards(dir); err != nil {
+			t.Fatal(err)
+		}
+		if err := s.loadVineyardTiles(dir); err != nil {
+			t.Fatal(err)
+		}
+		h := s.Handler()
+		return s, func(path string, header ...string) *httptest.ResponseRecorder {
+			r := httptest.NewRequest("GET", path, nil)
+			for i := 0; i < len(header); i += 2 {
+				r.Header.Set(header[i], header[i+1])
+			}
+			w := httptest.NewRecorder()
+			h.ServeHTTP(w, r)
+			return w
+		}
+	}
+	x, y, _, _ := tiles.Range(14, -122.393, 38.403, -122.393, 38.403)
+	tile := fmt.Sprintf("/tiles/vineyards/14/%d/%d.mvt", x, y)
+	const bbox = "/api/us-vineyards?bbox=-122.41,38.39,-122.38,38.42&zoom=14"
+
+	_, get := open()
+	for _, path := range []string{tile, "/tiles/vineyards/tile.json"} {
+		if w := get(path); w.Code != 404 {
+			t.Errorf("%s without an archive: %d", path, w.Code)
+		}
+	}
+	apiBefore, regionBefore := get(bbox), get("/api/us-vineyards/sonoma")
+	if apiBefore.Code != 200 || regionBefore.Code != 200 {
+		t.Fatal("API fallback", apiBefore.Code, regionBefore.Code)
+	}
+
+	features, hash, err := VineyardFeatures(dir, dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := tiles.WriteVineyards(filepath.Join(dir, "vineyards.pmtiles"), features, map[string]interface{}{VineyardContentHashField: hash}); err != nil {
+		t.Fatal(err)
+	}
+	s, get := open()
+	defer s.vineyardTiles.Close()
+	w := get(tile)
+	h := w.Header()
+	if w.Code != 200 || h.Get("Content-Type") != "application/vnd.mapbox-vector-tile" || h.Get("Content-Encoding") != "gzip" || h.Get("Cache-Control") != "public, max-age=86400" || h.Get("ETag") == "" {
+		t.Fatal(w.Code, h)
+	}
+	layers, err := mvt.UnmarshalGzipped(w.Body.Bytes())
+	if err != nil || len(layers) != 1 || layers[0].Name != "vineyards" || len(layers[0].Features) != 2 {
+		t.Fatal(layers, err)
+	}
+	for _, etag := range []string{h.Get("ETag"), "W/" + h.Get("ETag")} {
+		if w := get(tile, "If-None-Match", etag); w.Code != 304 || w.Body.Len() != 0 {
+			t.Error("revalidation", etag, w.Code)
+		}
+	}
+	for path, code := range map[string]int{
+		"/tiles/vineyards/14/0/0.mvt": 204, "/tiles/vineyards/5/0/0.mvt": 204,
+		"/tiles/vineyards/14/99999/0.mvt": 400, "/tiles/vineyards/x/0/0.mvt": 400, "/tiles/vineyards/30/0/0.mvt": 400,
+	} {
+		if w := get(path); w.Code != code || (code == 204) != (w.Header().Get("Cache-Control") != "") {
+			t.Error(path, w.Code, w.Header())
+		}
+	}
+	w = get("/tiles/vineyards/tile.json")
+	var tj TileJSON
+	if err := json.Unmarshal(w.Body.Bytes(), &tj); err != nil || w.Code != 200 {
+		t.Fatal(w.Code, err)
+	}
+	if len(tj.Tiles) != 1 || tj.Tiles[0] != "/tiles/vineyards/{z}/{x}/{y}.mvt" || tj.MinZoom != 12 || tj.MaxZoom != 14 || tj.Bounds[0] != -122.4 || tj.Attribution == "" {
+		t.Fatalf("%+v", tj)
+	}
+	if !bytes.Equal(get(bbox).Body.Bytes(), apiBefore.Body.Bytes()) || !bytes.Equal(get("/api/us-vineyards/sonoma").Body.Bytes(), regionBefore.Body.Bytes()) {
+		t.Error("the archive changed the API")
+	}
+
+	// Content edited after the build is reported.
+	var out bytes.Buffer
+	log.SetOutput(&out)
+	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+	s.warnStaleVineyardTiles(dir)
+	if out.Len() != 0 {
+		t.Error("current tiles reported as stale:", out.String())
+	}
+	os.WriteFile(filepath.Join(dir, "us-vineyards.json"), []byte("[]"), 0644)
+	s.warnStaleVineyardTiles(dir)
+	if !strings.Contains(out.String(), "pipeline vineyards") {
+		t.Error("stale tiles not reported")
+	}
+
+	os.WriteFile(filepath.Join(dir, "vineyards.pmtiles"), []byte("broken"), 0644)
+	if err := (&Server{}).loadVineyardTiles(dir); err == nil {
+		t.Error("corrupt archive accepted")
 	}
 }

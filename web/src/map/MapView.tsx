@@ -42,6 +42,7 @@ import {
 } from "./style";
 import { appellationLabel, appellationLabelLayers, applyToggles, syncExtrusions, type LayerToggles } from "./extraLayers";
 import { registerRetryProtocol } from "./retry";
+import { applyTilesOriginToStyle } from "./tileOrigin";
 import { franceOverview } from "./franceLayers";
 import { bindOverviewImagery } from "./regionBoundaryLayers";
 import { bindViewportSources, fetchAVA, type LoadedSources } from "./viewportSources";
@@ -346,7 +347,7 @@ export function MapView(props: Props) {
       const initial = localBase(basemap, props.config);
       map = new maplibregl.Map({
       container: container.current,
-      style: initial ? compose(initial, basemap, overlays()) : {version:8,sources:{},layers:[]},
+      style: initial ? applyTilesOriginToStyle(compose(initial, basemap, overlays())) : {version:8,sources:{},layers:[]},
       center: [4.86, 47.12],
       zoom: 9.3,
       ...(props.initialBounds ? {bounds:props.initialBounds,fitBoundsOptions:{padding:
@@ -697,7 +698,7 @@ export function MapView(props: Props) {
       if (cancelled || !mapRef.current) return;
       resetHover.current();
       const map = mapRef.current;
-      const next = compose(s, basemap, overlays());
+      const next = applyTilesOriginToStyle(compose(s, basemap, overlays()));
       const before = map.getStyle()?.sources.terrain;
       const after = next.sources.terrain;
       // Rebind active terrain before a style diff replaces its DEM source.

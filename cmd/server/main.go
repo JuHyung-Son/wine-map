@@ -32,6 +32,11 @@ func main() {
 	contactDir := flag.String("contact-dir", ".data/contact", "spool directory of contact-form messages (moved to S3 on the server)")
 	shareDir := flag.String("share-dir", ".data/shares", "persistent immutable map snapshots")
 	flag.Parse()
+	// Optional host of the static map tiles (deploy/cloudflare-tiles); empty: this server.
+	tilesOrigin, err := server.NormalizeTilesOrigin(os.Getenv("WINEMAP_TILES_ORIGIN"))
+	if err != nil {
+		log.Printf("ignoring WINEMAP_TILES_ORIGIN, tiles stay on this server: %v", err)
+	}
 
 	started := time.Now()
 	stop := make(chan os.Signal, 1)
@@ -75,7 +80,7 @@ func main() {
 	select {
 	case s := <-loaded:
 		defer s.Close()
-		gate.Set(s.Handler())
+		gate.Set(server.WithTilesOrigin(tilesOrigin, s.Handler()))
 		log.Printf("ready after %s", time.Since(started))
 		<-stop
 	case <-stop:

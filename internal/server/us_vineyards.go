@@ -1,18 +1,23 @@
 package server
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"github.com/paulmach/orb/planar"
+	"log"
 	"math"
 	"net/http"
 	"net/url"
+	"os"
 	"path/filepath"
 	"slices"
 	"sort"
 	"strconv"
 	"strings"
 	"winemap/internal/geo"
+	"winemap/internal/tiles"
 
 	"github.com/paulmach/orb"
 	"github.com/paulmach/orb/geojson"
@@ -288,6 +293,7 @@ func (s *Server) loadNamedVineyards(dir string) error {
 		d.entries[e.ID] = gz(raw)
 		d.named[e.ID] = e
 	}
+	s.warnStaleVineyardTiles(dir)
 	return s.nameVineyardGeography(entries)
 }
 
@@ -519,4 +525,106 @@ func (s *Server) handleSelectedVineyard(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	writeJSON(w, r, fc)
+}
+
+// VineyardAttribution credits the sources of the static vineyard tiles.
+const VineyardAttribution = "© OpenStreetMap contributors (ODbL) · Napa County · ITACyL SIGPAC 2025 · DOQ Priorat · official vineyard maps"
+
+// VineyardContentHashField is the archive metadata key holding the hash of
+// the content files the tiles were built from.
+const VineyardContentHashField = "content_sha256"
+
+// VineyardFeatures returns the features /api/us-vineyards serves, plus the
+// catalog producer, and the hash of the content files behind them.
+func VineyardFeatures(dataDir, contentDir string) ([]*geojson.Feature, string, error) {
+	s := &Server{}
+	if err := s.loadUSVineyards(dataDir); err != nil {
+		return nil, "", err
+	}
+	if err := s.loadNamedVineyards(contentDir); err != nil {
+		return nil, "", err
+	}
+	for _, f := range s.vineyards.features {
+		id, _ := f.Properties["catalog_id"].(string)
+		if producer := s.vineyards.named[id].Producer; producer != "" {
+			f.Properties["producer"] = producer
+		}
+	}
+	hash, err := vineyardContentHash(contentDir)
+	return s.vineyards.features, hash, err
+}
+
+func vineyardContentHash(dir string) (string, error) {
+	h := sha256.New()
+	for _, name := range []string{"us-vineyards.json", "us-vineyard-geography.geojson"} {
+		raw, err := os.ReadFile(filepath.Join(dir, name))
+		if err != nil && !os.IsNotExist(err) {
+			return "", err
+		}
+		fmt.Fprintf(h, "%s %d\n", name, len(raw))
+		h.Write(raw)
+	}
+	return hex.EncodeToString(h.Sum(nil)), nil
+}
+
+func (s *Server) loadVineyardTiles(dir string) error {
+	rd, err := tiles.OpenReader(filepath.Join(dir, "vineyards.pmtiles"))
+	if os.IsNotExist(err) {
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("vineyards.pmtiles: %w", err)
+	}
+	s.vineyardTiles = rd
+	return nil
+}
+
+// Names and catalog IDs in the tiles come from content/, which ships with the
+// code while the archive ships with the data.
+func (s *Server) warnStaleVineyardTiles(dir string) {
+	if s.vineyardTiles == nil {
+		return
+	}
+	hash, err := vineyardContentHash(dir)
+	if err == nil {
+		var meta map[string]interface{}
+		if meta, err = s.vineyardTiles.Metadata(); err == nil && meta[VineyardContentHashField] == hash {
+			return
+		}
+	}
+	log.Printf("warning: vineyards.pmtiles was not built from the current vineyard content; run `pipeline vineyards` (%v)", err)
+}
+
+func (s *Server) handleVineyardTile(w http.ResponseWriter, r *http.Request) {
+	if s.vineyardTiles == nil {
+		http.NotFound(w, r)
+		return
+	}
+	z, x, y, ok := parseZXY(r)
+	if !ok {
+		http.Error(w, "bad tile", http.StatusBadRequest)
+		return
+	}
+	data, err := s.vineyardTiles.Get(z, x, y)
+	if err != nil {
+		http.Error(w, "tile read failed", http.StatusInternalServerError)
+		return
+	}
+	h := w.Header()
+	h.Set("Cache-Control", "public, max-age=86400")
+	if data == nil {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+	sum := sha256.Sum256(data)
+	etag := `"` + hex.EncodeToString(sum[:8]) + `"`
+	h.Set("ETag", etag)
+	// Contains also accepts the weak form a proxy may send back.
+	if strings.Contains(r.Header.Get("If-None-Match"), etag) {
+		w.WriteHeader(http.StatusNotModified)
+		return
+	}
+	h.Set("Content-Type", "application/vnd.mapbox-vector-tile")
+	h.Set("Content-Encoding", "gzip")
+	w.Write(data)
 }

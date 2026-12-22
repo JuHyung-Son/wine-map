@@ -21,6 +21,7 @@ import { OPENFREEMAP, areaLayers, buildingLayers, extraLabelLayers, extraSources
 import { expandedIGNBounds, IGN_RELAY, retrySameOriginSources, viaRetry } from "./retry";
 import { franceStyle } from "./franceLayers";
 import { deferSources, type LoadedSources } from "./viewportSources";
+import { vineyardSourceLayer, vineyardTileSource } from "./vineyardViewport";
 
 export type Basemap = "satellite" | "atlas" | "plan";
 
@@ -273,6 +274,8 @@ export function climatSources(origin: string, elevation = FRANCE_ELEVATION) {
   } satisfies Record<string, SourceSpecification>;
 }
 
+const VINEYARD_ATTRIBUTION = '<a href="https://www.agenziaentrate.gov.it/portale/download-massivo-cartografia-catastale">© Agenzia delle Entrate</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://ftp.itacyl.es/cartografia/05_SIGPAC/">ITACyL · SIGPAC 2025</a> · <a href="https://gis2.moval.es/doqpriorat/visor/">DOQ Priorat GIS · Moval</a> · <a href="https://gis.napacounty.gov/">Napa County · registered agricultural fields</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a> · <a href="https://maps.bcellars.com/">B Cellars vineyard map</a> · <a href="https://twomey.com/vineyards/">Twomey vineyard locations</a> · <a href="https://cristomvineyards.com/vineyards/">Cristom</a> · <a href="https://eolaamityhills.com/">Eola-Amity Hills</a> · <a href="https://ribbonridgeava.org/">Ribbon Ridge</a> · <a href="https://imagery.oregonexplorer.info/">Oregon OSIP</a> · <a href="https://www.istine.it/">Istine vineyard map</a> · <a href="https://castellodiama.com/en/our-vineyards">Castello di Ama vineyard map</a> · <a href="https://felsinawines.com/materia-prima/">Fèlsina vineyard map</a> · <a href="https://www.ricasoli.com/">Ricasoli vineyard markers</a> · <a href="https://www.regione.toscana.it/">Regione Toscana geographic references</a>';
+
 export function overlaySources(o: Overlays): Record<string, SourceSpecification> {
   return {
     ...prioratSources(o.config?.priorat),
@@ -283,8 +286,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
         geometry: {type: "Point", coordinates:label.center},
       })),
     } },
-    "us-vineyards": {type:"geojson", data:EMPTY_FC,
-      attribution:'<a href="https://www.agenziaentrate.gov.it/portale/download-massivo-cartografia-catastale">© Agenzia delle Entrate</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://ftp.itacyl.es/cartografia/05_SIGPAC/">ITACyL · SIGPAC 2025</a> · <a href="https://gis2.moval.es/doqpriorat/visor/">DOQ Priorat GIS · Moval</a> · <a href="https://gis.napacounty.gov/">Napa County · registered agricultural fields</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a> · <a href="https://maps.bcellars.com/">B Cellars vineyard map</a> · <a href="https://twomey.com/vineyards/">Twomey vineyard locations</a> · <a href="https://cristomvineyards.com/vineyards/">Cristom</a> · <a href="https://eolaamityhills.com/">Eola-Amity Hills</a> · <a href="https://ribbonridgeava.org/">Ribbon Ridge</a> · <a href="https://imagery.oregonexplorer.info/">Oregon OSIP</a> · <a href="https://www.istine.it/">Istine vineyard map</a> · <a href="https://castellodiama.com/en/our-vineyards">Castello di Ama vineyard map</a> · <a href="https://felsinawines.com/materia-prima/">Fèlsina vineyard map</a> · <a href="https://www.ricasoli.com/">Ricasoli vineyard markers</a> · <a href="https://www.regione.toscana.it/">Regione Toscana geographic references</a>'},
+    "us-vineyards": vineyardTileSource(VINEYARD_ATTRIBUTION, o.origin) ?? {type:"geojson", data:EMPTY_FC, attribution:VINEYARD_ATTRIBUTION},
     "ava-region-fills": {type:"geojson",data:EMPTY_FC},
     // Filled with ava-region-fills from one download (see MapView).
     ava: { type:"geojson", data: EMPTY_FC, attribution: '<a href="https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer">TTB AVA Map Explorer</a> · CC0 · reference boundaries' },
@@ -850,12 +852,13 @@ export function vineyardLayers(shown:boolean, picked:string[], base:Basemap):Lay
  const visiblePolygon:FilterSpecification=["all",polygon,[">=",["zoom"],["max",["coalesce",["get","min_display_zoom"],12],detailZoom]]];
  const pointVisibility:FilterSpecification=["any",["==",["get","location_method"],"area-estimate"],[">=",["zoom"],detailZoom]];
  const color=base==="satellite" ? C.parcel : C.ink;
+ const source={source:"us-vineyards",...vineyardSourceLayer()};
  return [
-  {id:"vineyard-fill",type:"fill",source:"us-vineyards",minzoom:12,filter:visiblePolygon,layout,paint:{"fill-color":color,"fill-opacity":0.05}},
-  {id:"vineyard-line",type:"line",source:"us-vineyards",minzoom:12,filter:visiblePolygon,layout,paint:{"line-color":color,"line-width":["interpolate",["linear"],["zoom"],12,0.5,17,1.4],"line-dasharray":["case",["==",["get","location_method"],"map-registration"],["literal",[3,2]],["literal",[1,0]]]}},
+  {id:"vineyard-fill",type:"fill",...source,minzoom:12,filter:visiblePolygon,layout,paint:{"fill-color":color,"fill-opacity":0.05}},
+  {id:"vineyard-line",type:"line",...source,minzoom:12,filter:visiblePolygon,layout,paint:{"line-color":color,"line-width":["interpolate",["linear"],["zoom"],12,0.5,17,1.4],"line-dasharray":["case",["==",["get","location_method"],"map-registration"],["literal",[3,2]],["literal",[1,0]]]}},
   // Unconfirmed candidate areas use an open circle. A leading "?" in the name read as a missing glyph; Source Sans Pro does include ≈ (U+2248) for registered estimates.
-  {id:"vineyard-dot",type:"circle",source:"us-vineyards",minzoom:9,filter:["all",["==",["get","location_kind"],"point"],pointVisibility],layout,paint:{"circle-radius":["case",["==",["get","location_method"],"area-estimate"],5.5,4],"circle-color":color,"circle-opacity":["case",["==",["get","location_method"],"area-estimate"],0,1],"circle-stroke-color":["case",["==",["get","location_method"],"area-estimate"],color,base==="satellite"?P.charcoal:"#fff"],"circle-stroke-width":["case",["==",["get","location_method"],"area-estimate"],1.75,1.5]}},
-  {id:"vineyard-label",type:"symbol",source:"us-vineyards",minzoom:9,filter:["all",["==",["geometry-type"],"Point"],pointVisibility],layout:{...layout,"text-field":["concat",["case",["in",["get","location_method"],["literal",["map-registration","google-maps"]]],"≈ ",""],["coalesce",["get","catalog_name"],["get","name"]],["case",["!=",["coalesce",["get","location_label"],""],""],["concat"," · ",["get","location_label"]],""]],"text-max-width":["step",["zoom"],0,OUTLINE_ZOOM,10],"text-font":[TYPE.semibold],"text-size":13,"text-padding":12,"text-offset":[0,0.7],"text-anchor":"top"},paint:{"text-color":base==="satellite"?"#fff":P.umber,"text-halo-color":base==="satellite"?P.charcoal:"#fff","text-halo-width":2}},
+  {id:"vineyard-dot",type:"circle",...source,minzoom:9,filter:["all",["==",["get","location_kind"],"point"],pointVisibility],layout,paint:{"circle-radius":["case",["==",["get","location_method"],"area-estimate"],5.5,4],"circle-color":color,"circle-opacity":["case",["==",["get","location_method"],"area-estimate"],0,1],"circle-stroke-color":["case",["==",["get","location_method"],"area-estimate"],color,base==="satellite"?P.charcoal:"#fff"],"circle-stroke-width":["case",["==",["get","location_method"],"area-estimate"],1.75,1.5]}},
+  {id:"vineyard-label",type:"symbol",...source,minzoom:9,filter:["all",["==",["geometry-type"],"Point"],pointVisibility],layout:{...layout,"text-field":["concat",["case",["in",["get","location_method"],["literal",["map-registration","google-maps"]]],"≈ ",""],["coalesce",["get","catalog_name"],["get","name"]],["case",["!=",["coalesce",["get","location_label"],""],""],["concat"," · ",["get","location_label"]],""]],"text-max-width":["step",["zoom"],0,OUTLINE_ZOOM,10],"text-font":[TYPE.semibold],"text-size":13,"text-padding":12,"text-offset":[0,0.7],"text-anchor":"top"},paint:{"text-color":base==="satellite"?"#fff":P.umber,"text-halo-color":base==="satellite"?P.charcoal:"#fff","text-halo-width":2}},
   {id:"vineyard-pick",minzoom:OUTLINE_ZOOM,type:"line" as const,source:"selection-line",layout:{visibility:"visible"},filter:["all",polygon,vineyardPickFilter(picked)],paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
   {id:"vineyard-point-pick",type:"circle",source:"selection-area",layout:{visibility:"visible"},filter:["all",["==",["get","location_kind"],"point"],vineyardPickFilter(picked)],paint:{"circle-radius":7,"circle-color":"transparent","circle-stroke-color":C.selected,"circle-stroke-width":C.selectedWidth}},
  ];

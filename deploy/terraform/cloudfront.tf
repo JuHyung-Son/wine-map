@@ -18,6 +18,16 @@ locals {
   # Everything under these paths is the same for every visitor and ignores the
   # query string. HTML never lives here, so it stays on the default behavior.
   shared_paths = ["/tiles/*", "/ign/*", "/data/*", "/assets/*", "/fonts/*"]
+
+  # Opt-in: PMTiles-backed tiles from the Cloudflare Worker (deploy/cloudflare-tiles).
+  # Slope and aspect are rendered by the Go server, so they come first (first
+  # match wins). A new rendered endpoint under /tiles/ has to be added here.
+  tiles_worker         = var.tiles_worker_domain != ""
+  rendered_tiles_paths = local.tiles_worker ? ["/tiles/slope/*", "/tiles/aspect/*"] : []
+  shared_behaviors = concat(
+    [for path in local.rendered_tiles_paths : { path = path, origin = "server" }],
+    [for path in local.shared_paths : { path = path, origin = local.tiles_worker && path == "/tiles/*" ? "tiles-worker" : "server" }],
+  )
 }
 
 # Like the managed UseOriginCacheControlHeaders policies, but without cookies,
@@ -76,6 +86,32 @@ resource "aws_cloudfront_distribution" "site" {
     origin_shield {
       enabled              = true
       origin_shield_region = var.region
+    }
+  }
+
+  # The shared "path" cache policy does not forward the viewer's Host, so
+  # CloudFront sends this domain name, which workers.dev routes by.
+  dynamic "origin" {
+    for_each = local.tiles_worker ? [var.tiles_worker_domain] : []
+    content {
+      origin_id   = "tiles-worker"
+      domain_name = origin.value
+      origin_path = var.tiles_worker_path_prefix
+
+      custom_origin_config {
+        http_port              = 80
+        https_port             = 443
+        origin_protocol_policy = "https-only"
+        origin_ssl_protocols   = ["TLSv1.2"]
+        origin_read_timeout    = 30
+      }
+
+      # Relative tile.json URLs and no immutable responses: visitors do not see
+      # the version prefix (PROXIED in deploy/cloudflare-tiles/src/index.ts).
+      custom_header {
+        name  = "X-Winemap-Proxied"
+        value = "1"
+      }
     }
   }
 
@@ -143,10 +179,10 @@ resource "aws_cloudfront_distribution" "site" {
   }
 
   dynamic "ordered_cache_behavior" {
-    for_each = local.shared_paths
+    for_each = local.shared_behaviors
     content {
-      path_pattern           = ordered_cache_behavior.value
-      target_origin_id       = "server"
+      path_pattern           = ordered_cache_behavior.value.path
+      target_origin_id       = ordered_cache_behavior.value.origin
       viewer_protocol_policy = "redirect-to-https"
       allowed_methods        = ["GET", "HEAD"]
       cached_methods         = ["GET", "HEAD"]
