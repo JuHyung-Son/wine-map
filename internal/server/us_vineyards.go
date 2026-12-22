@@ -171,7 +171,16 @@ func (s *Server) handleUSVineyardViewport(w http.ResponseWriter, r *http.Request
 		http.Error(w, "geometry encoding failed", http.StatusInternalServerError)
 		return
 	}
-	serveGz(w, r, gz(raw))
+	h := w.Header()
+	h.Set("Content-Type", "application/json; charset=utf-8")
+	// The client snaps bbox and zoom to a tile grid, so these URLs repeat across visitors.
+	h.Set("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800")
+	h.Set("Vary", "Accept-Encoding")
+	if strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+		h.Set("Content-Encoding", "gzip")
+		raw = gz(raw)
+	}
+	w.Write(raw)
 }
 
 func (s *Server) handleUSVineyard(w http.ResponseWriter, r *http.Request) {

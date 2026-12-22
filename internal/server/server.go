@@ -767,17 +767,18 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 }
 
 var contentTypes = map[string]string{
-	".js":   "text/javascript; charset=utf-8",
-	".mjs":  "text/javascript; charset=utf-8",
-	".css":  "text/css; charset=utf-8",
-	".html": "text/html; charset=utf-8",
-	".xml":  "application/xml; charset=utf-8",
-	".svg":  "image/svg+xml",
-	".json": "application/json",
-	".pbf":  "application/x-protobuf",
+	".js":      "text/javascript; charset=utf-8",
+	".mjs":     "text/javascript; charset=utf-8",
+	".css":     "text/css; charset=utf-8",
+	".html":    "text/html; charset=utf-8",
+	".xml":     "application/xml; charset=utf-8",
+	".svg":     "image/svg+xml",
+	".json":    "application/json",
+	".geojson": "application/geo+json",
+	".pbf":     "application/x-protobuf",
 }
 
-var compressible = map[string]bool{".js": true, ".mjs": true, ".css": true, ".html": true, ".svg": true, ".json": true, ".pbf": true}
+var compressible = map[string]bool{".js": true, ".mjs": true, ".css": true, ".html": true, ".svg": true, ".json": true, ".geojson": true, ".pbf": true}
 
 type gzEntry struct {
 	mod  time.Time

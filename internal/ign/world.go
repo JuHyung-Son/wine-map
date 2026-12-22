@@ -14,7 +14,7 @@ type worldTile struct{ z, x, y int }
 
 func (t worldTile) resource() resource {
 	provider := mapProviders["world"]
-	return resource{world: &t, host: provider.host, ctype: provider.ctype, maxAge: 86400,
+	return resource{world: &t, host: provider.host, ctype: provider.ctype, maxAge: 30 * 86400,
 		key:      fmt.Sprintf("maps/world/%d/%d/%d", t.z, t.x, t.y),
 		upstream: fmt.Sprintf("%s/%d/%d/%d", provider.path, t.z, t.y, t.x)}
 }

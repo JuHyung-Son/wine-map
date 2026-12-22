@@ -34,4 +34,13 @@ echo "release $sha"
 aws s3 cp --only-show-errors "$out/release.tgz" "s3://$WINEMAP_BUCKET/releases/$sha.tar.gz"
 # Record previous/new code and data only after the server health check succeeds.
 on_server "previous=\$(readlink -f /srv/winemap/current); previous_data=\$(readlink -f /srv/winemap/data/current); /usr/local/bin/winemap-deploy $sha && echo $built_at \$previous $commit \$previous_data \$(readlink -f /srv/winemap/data/current) >> /srv/winemap/releases/deployments.log"
-invalidate_cdn
+# HTML entry points (the server's handleStatic routes) and the API, whose code
+# ships here and whose responses can live a day at the edges (/api/us-vineyards
+# up to 8 with stale-while-revalidate). Tiles and /data/* stay cached: /assets/*
+# is hashed and /data/*.geojson revalidates after 5 minutes. By hand, only when
+# a release changes them under the same URL: "/fonts/*" (immutable, not hashed),
+# "/ign/*" (map provider, up to 30 days), "/tiles/*" (tile rendering, 1 day).
+# Exact paths where possible: CloudFront rate-limits wildcard invalidations.
+html=(/ '/?*' /index.html /about /guide /privacy /contact /releases /business
+  '/ko/*' '/en/*' '/ja/*' '/s/*' /p/demo /w/demo /demo/singlefile)
+invalidate_cdn "${html[@]}" '/api/*'

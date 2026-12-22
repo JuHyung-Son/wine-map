@@ -33,7 +33,15 @@ func TestExternalMapsCache(t *testing.T) {
 					if r.URL.Path != "/wmts/ign-base" || q.Get("SERVICE") != "WMTS" || q.Get("REQUEST") != "GetTile" || q.Get("LAYER") != "IGNBaseTodo" || q.Get("TILEMATRIXSET") != "GoogleMapsCompatible" || q.Get("FORMAT") != "image/jpeg" {
 						t.Fatalf("bad WMTS: %s", r.URL)
 					}
+				} else if id == "es-imagery" {
+					q := r.URL.Query()
+					if r.URL.Path != "/wmts/pnoa-ma" || q.Get("SERVICE") != "WMTS" || q.Get("REQUEST") != "GetTile" || q.Get("LAYER") != "OI.OrthoimageCoverage" || q.Get("STYLE") != "default" || q.Get("TILEMATRIXSET") != "GoogleMapsCompatible" || q.Get("FORMAT") != "image/jpeg" {
+						t.Fatalf("bad WMTS: %s", r.URL)
+					}
 				} else if provider.layer != "" {
+					if r.URL.Query().Get("FORMAT") != provider.ctype {
+						t.Fatalf("bad WMS format: %s", r.URL)
+					}
 					if r.URL.Query().Get("LAYERS") != provider.layer || r.URL.Query().Get("BBOX") != "-20037508.342789244,-20037508.342789244,20037508.342789244,20037508.342789244" {
 						t.Fatalf("bad WMS: %s", r.URL)
 					}
@@ -53,6 +61,9 @@ func TestExternalMapsCache(t *testing.T) {
 				mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/"+id+"/0/0/0", nil))
 				if w.Code != 200 || w.Body.String() != "tile" || w.Header().Get("X-Cache") != want {
 					t.Fatalf("%d %s %v", w.Code, w.Body, w.Header())
+				}
+				if w.Header().Get("Cache-Control") != "public, max-age=2592000" || w.Header().Get("Content-Type") != provider.ctype {
+					t.Fatalf("bad headers: %v", w.Header())
 				}
 			}
 			request("miss")
@@ -140,6 +151,25 @@ func TestOSMPlanIdentityAndXYZ(t *testing.T) {
 				if w.Code != 200 || w.Header().Get("X-Cache") != want {
 					t.Fatalf("%d %s", w.Code, w.Header().Get("X-Cache"))
 				}
+			}
+		})
+	}
+}
+
+func TestImageryIgnoresCachedPNG(t *testing.T) {
+	for _, id := range []string{"es-imagery", "cat-imagery"} {
+		t.Run(id, func(t *testing.T) {
+			p := New(t.TempDir())
+			p.write("maps/"+id+"/0/0/0", []byte("old png"))
+			p.Client = &http.Client{Transport: roundTripFunc(func(*http.Request) (*http.Response, error) {
+				return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"image/jpeg"}}, Body: io.NopCloser(strings.NewReader("jpeg"))}, nil
+			})}
+			mux := http.NewServeMux()
+			p.Routes(mux)
+			w := httptest.NewRecorder()
+			mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/"+id+"/0/0/0", nil))
+			if w.Code != 200 || w.Body.String() != "jpeg" || w.Header().Get("Content-Type") != "image/jpeg" {
+				t.Fatalf("%d %q %v", w.Code, w.Body, w.Header())
 			}
 		})
 	}

@@ -30,12 +30,15 @@ on_server() {
   [ "$status" = Success ]
 }
 
-# invalidate_cdn: drop every cached response at CloudFront after a deploy
-# ("/*" counts as one path; the first 1,000 paths a month are free).
+# invalidate_cdn <path>...: drop the cached responses under these paths at
+# CloudFront. Name only what changed: "/*" would also empty the tile caches of
+# every edge. Each path counts once, wildcard or not; the first 1,000 a month
+# are free.
 invalidate_cdn() {
   : "${WINEMAP_DISTRIBUTION:?set WINEMAP_DISTRIBUTION (terraform output distribution_id)}"
+  [ $# -gt 0 ] || { echo "invalidate_cdn: no paths given" >&2; return 2; }
   local id
   id=$(aws cloudfront create-invalidation --distribution-id "$WINEMAP_DISTRIBUTION" \
-    --paths '/*' --query Invalidation.Id --output text)
-  echo "CloudFront invalidation $id started (takes a minute or two)"
+    --paths "$@" --query Invalidation.Id --output text)
+  echo "CloudFront invalidation $id started for $* (takes a minute or two)"
 }

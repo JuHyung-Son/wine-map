@@ -68,7 +68,7 @@ var styleFile = regexp.MustCompile(`^(standard\.json|sprite/PlanIgn(@2x)?\.(json
 const (
 	maxZoom     = 19
 	maxBody     = 8 << 20
-	upstreamCap = 12 // concurrent upstream requests
+	upstreamCap = 32 // concurrent upstream requests
 )
 
 // transient are upstream statuses worth another try.
@@ -91,8 +91,10 @@ type Proxy struct {
 }
 
 type call struct {
-	done chan struct{}
-	res  result
+	done    chan struct{}
+	res     result
+	waiters int // callers still connected, guarded by Proxy.mu
+	cancel  context.CancelFunc
 }
 
 type result struct {
@@ -103,10 +105,14 @@ type result struct {
 
 // New returns a relay caching into dir.
 func New(dir string) *Proxy {
+	// The default of 2 idle connections per host re-handshakes on every tile burst.
+	transport := http.DefaultTransport.(*http.Transport).Clone()
+	transport.MaxIdleConnsPerHost = upstreamCap
+	transport.MaxConnsPerHost = upstreamCap
 	return &Proxy{
 		Upstream: Upstream,
 		Dir:      dir,
-		Client:   &http.Client{Timeout: 20 * time.Second},
+		Client:   &http.Client{Timeout: 20 * time.Second, Transport: transport},
 		Delays:   []time.Duration{300 * time.Millisecond, time.Second, 3 * time.Second},
 		TTL:      90 * 24 * time.Hour,
 		Logf:     log.Printf,
@@ -309,24 +315,39 @@ func (p *Proxy) raw(ctx context.Context, res resource) (body []byte, status int,
 }
 
 // fetch makes one upstream request (with retries) per key at a time;
-// concurrent callers share its result.
+// concurrent callers share its result. Once every caller has gone, a call
+// still queued or waiting to retry is dropped; a request already sent is
+// left to finish so that its tile is cached.
 func (p *Proxy) fetch(ctx context.Context, res resource) result {
-	p.mu.Lock()
-	if c, ok := p.calls[res.key]; ok {
+	for {
+		p.mu.Lock()
+		c, ok := p.calls[res.key]
+		if !ok {
+			break
+		}
+		c.waiters++
 		p.mu.Unlock()
 		select {
 		case <-c.done:
+			if errors.Is(c.res.err, context.Canceled) && ctx.Err() == nil {
+				continue // joined a call its earlier callers had abandoned
+			}
 			return c.res
 		case <-ctx.Done():
+			p.leave(c)
 			return result{err: ctx.Err()}
 		}
 	}
-	c := &call{done: make(chan struct{})}
+	// detached from the first caller: the others still wait for it
+	queued, cancel := context.WithCancel(context.WithoutCancel(ctx))
+	defer cancel()
+	c := &call{done: make(chan struct{}), waiters: 1, cancel: cancel}
 	p.calls[res.key] = c
 	p.mu.Unlock()
+	stop := context.AfterFunc(ctx, func() { p.leave(c) })
+	defer stop()
 
-	// detached from the first caller: the others still wait for it
-	c.res = p.fetchRetry(context.WithoutCancel(ctx), res)
+	c.res = p.fetchRetry(queued, res)
 	p.mu.Lock()
 	delete(p.calls, res.key)
 	p.mu.Unlock()
@@ -334,11 +355,24 @@ func (p *Proxy) fetch(ctx context.Context, res resource) result {
 	return c.res
 }
 
+// leave records that a caller of c disconnected.
+func (p *Proxy) leave(c *call) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if c.waiters--; c.waiters == 0 {
+		c.cancel()
+	}
+}
+
 func (p *Proxy) fetchRetry(ctx context.Context, res resource) result {
 	var r result
 	for attempt := 0; attempt <= len(p.Delays); attempt++ {
 		if attempt > 0 {
-			time.Sleep(p.Delays[attempt-1])
+			select {
+			case <-time.After(p.Delays[attempt-1]):
+			case <-ctx.Done():
+				return result{err: ctx.Err()}
+			}
 		}
 		r = p.fetchOnce(ctx, res)
 		if r.status == http.StatusOK {
@@ -355,14 +389,19 @@ func (p *Proxy) fetchRetry(ctx context.Context, res resource) result {
 	return r
 }
 
+// fetchOnce waits for an upstream slot, giving up when ctx is cancelled.
 func (p *Proxy) fetchOnce(ctx context.Context, res resource) result {
-	p.sem <- struct{}{}
+	select {
+	case p.sem <- struct{}{}:
+	case <-ctx.Done():
+		return result{err: ctx.Err()}
+	}
 	defer func() { <-p.sem }()
 	host := p.Upstream
 	if res.host != "" {
 		host = res.host
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, host+res.upstream, nil)
+	req, err := http.NewRequestWithContext(context.WithoutCancel(ctx), http.MethodGet, host+res.upstream, nil)
 	if err != nil {
 		return result{err: err}
 	}
