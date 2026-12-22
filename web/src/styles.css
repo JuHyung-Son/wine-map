@@ -3430,6 +3430,9 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
   /* Right end of the region-chip row, below the search bar. */
   .business-pill { top: 56px; right: 10px; min-height: 34px; border-radius: 17px; }
   .top-left .region-explore { max-width: calc(100vw - 132px); }
+  /* The Japanese pill label is wider. */
+  .top-left .region-explore:lang(ja) { max-width: calc(100vw - 162px); }
+  .region-explore strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 .drawer-business { display: flex; flex-direction: column; gap: 2px; margin: 0 14px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--wine); font-size: 14px; font-weight: 600; text-decoration: none; }
 .drawer-business small { color: var(--ink-soft); font-size: 12px; font-weight: 400; }
