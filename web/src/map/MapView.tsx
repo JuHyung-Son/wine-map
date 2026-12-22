@@ -10,6 +10,7 @@ import {bindVineyardViewport} from "./vineyardViewport";
 import {specificAVAs} from "./avaSelection";
 import {readVisibleLegend, type VisibleLegend} from "./legend";
 import { track } from "../analytics";
+import { trackMapPerf } from "./mapPerf";
 import { webgl2Available } from "./webgl";
 import { WebglFallback } from "./WebglFallback";
 import type { Camera } from "../library";
@@ -390,6 +391,7 @@ export function MapView(props: Props) {
     };
     map.getCanvas().addEventListener("webglcontextlost", onContextLost);
     map.once("load", () => { if (!removed) state.current.onMapLoaded?.(true); });
+    trackMapPerf(map, props.config.id);
     viewportSources.current = bindViewportSources(map, loadedSources.current, location.origin, () => loadAVA.current());
     bindOverviewImagery(map);
     map.on("moveend", event => {

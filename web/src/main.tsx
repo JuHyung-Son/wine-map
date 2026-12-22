@@ -7,6 +7,7 @@ import { readDeepLink } from "./deeplink";
 import { PAGES } from "./pages/routes";
 import { findInfoPage } from "./pages/regionGuides";
 import { initAnalytics, track, pinCountBucket } from "./analytics";
+import { trackWebVitals } from "./webVitals";
 // maplibre's CSS must precede ours (styles.css overrides its controls), so it
 // is loaded here rather than with the lazily loaded MapView chunk.
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -68,6 +69,12 @@ async function start() {
     }
   }
   initAnalytics();
+  trackWebVitals(
+    page ? "info"
+      : location.pathname.startsWith("/s/") ? "shared_map"
+      : new URLSearchParams(location.search).get("embed") === "1" ? "embed"
+      : "map",
+  );
   if (!location.pathname.startsWith('/s/') && new URLSearchParams(location.search).has('scene')) {
     const value=readScene(location.search);
     track('share_open',{result:value?'success':'error',link_format:'legacy',...(value?{}:{error_code:'share_resolve_failed'})});
