@@ -111,6 +111,8 @@ export async function decodeRGBA(png: Uint8Array): Promise<{ size: number; pixel
 /** The parts of R2Bucket the Worker uses, over byte arrays. */
 export class FakeBucket {
   gets = 0;
+  /** Reads per key. */
+  getsOf = new Map<string, number>();
   lists = 0;
   /** Bytes of the largest object handed out. */
   largest = 0;
@@ -140,6 +142,7 @@ export class FakeBucket {
 
   async get(key: string, options: { range?: { offset: number; length: number }; onlyIf?: { etagMatches?: string } } = {}) {
     this.gets++;
+    this.getsOf.set(key, (this.getsOf.get(key) ?? 0) + 1);
     const o = this.objects.get(key);
     if (!o) return null;
     const meta = { etag: o.etag, httpEtag: `"${o.etag}"`, size: o.data.length };
