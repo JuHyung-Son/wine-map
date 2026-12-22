@@ -1,7 +1,7 @@
 # WineGIS tile Worker
 
-Serves the static map tiles from PMTiles archives in Cloudflare R2, at the same `/tiles/...`
-paths as the Go server. It is optional: the site uses it only when a tile origin is configured (see below).
+Serves the static map tiles from PMTiles archives in Cloudflare R2, and renders the slope and aspect tiles from
+the elevation grid there, at the same `/tiles/...` paths as the Go server. It is optional: the site uses it only when a tile origin is configured (see below).
 
 ## URLs
 
@@ -10,6 +10,7 @@ paths as the Go server. It is optional: the site uses it only when a tile origin
 | `/tiles/<archive>/{z}/{x}/{y}[.ext]` | `<archive>.pmtiles` |
 | `/tiles/france-terrain/<region>/{z}/{x}/{y}[.ext]` | `france-terrain/<region>.pmtiles` |
 | `/tiles/italy-geography/<name>/{z}/{x}/{y}[.ext]` (z7-14) | `geography/<name>.pmtiles` |
+| `/tiles/slope/{z}/{x}/{y}[.ext]`, `/tiles/aspect/...` (z10-16) | `dem/<tx>_<ty>.bin` |
 | `/tiles/<archive>/tile.json` | `<archive>.pmtiles` |
 | `/<archive>.pmtiles`, `/geography/<name>.pmtiles`, ... (byte ranges) | the object itself |
 | `/v/<version>/` + any of the above | `v/<version>/` + the same object |
@@ -19,7 +20,10 @@ paths as the Go server. It is optional: the site uses it only when a tile origin
 - Terrain archives keep detailed zooms only around vineyards. As in the Go server, a missing terrain tile up to
   z16 is upsampled from its nearest stored ancestor, and is `204` only where there is none. Stored tiles are
   byte-identical to the Go server's; upsampled ones can differ by one 0.1 m rounding step.
-- `/tiles/slope` and `/tiles/aspect` are rendered by the Go server and stay there.
+- Slope and aspect are 256 px RGBA PNGs computed from the 5 m Lambert-93 grid, as in the Go server, and not from the
+  terrain archives, whose resampled pixels fall into other classes. They cover the grid's departments only: `204`
+  outside, `503` when `dem/` was not uploaded. An isolate lists `dem/` every five minutes at most.
+  `test/analysis-golden.json` holds tiles rendered by the Go server; `internal/server/analysis_golden_test.go` writes it.
 - `tile.json` holds absolute tile URLs on this host; the Go server's are relative.
 - `tile.json` takes the attribution from `src/archives.ts`, else from the archive's metadata (`vineyards`).
 
@@ -32,11 +36,11 @@ on its own host (the rest of this file). Do not combine them.
 
 ## Behind CloudFront
 
-Route 53 and the public URLs stay as they are; CloudFront fetches `/tiles/*` from the Worker's `workers.dev` host and
-is the edge cache. `/tiles/slope/*` and `/tiles/aspect/*` stay on the Go server.
+Route 53 and the public URLs stay as they are; CloudFront fetches `/tiles/*`, slope and aspect included, from
+the Worker's `workers.dev` host and is the edge cache.
 
 1. Create the bucket and token (steps 1, 3 and 4 of the setup below) and upload with `deploy/upload-r2.sh <version>`.
-   Upload every archive first: there is no fallback to the Go server.
+   Upload every archive and `dem/` first: there is no fallback to the Go server.
 2. `npm ci && npx wrangler deploy --env cloudfront`, which deploys `winemap-tiles.<subdomain>.workers.dev`.
 3. In `deploy/terraform/terraform.tfvars`, then `plan -out` and an approved apply:
 
@@ -67,7 +71,7 @@ Then, for each data version (use the version given to `deploy/upload-data.sh`):
 
 ```sh
 export R2_ACCOUNT_ID=... R2_BUCKET=winemap-tiles R2_ACCESS_KEY_ID=... R2_SECRET_ACCESS_KEY=...
-deploy/upload-r2.sh --dry-run 20261222-0900   # lists the archives, sends nothing
+deploy/upload-r2.sh --dry-run 20261222-0900   # lists the files, sends nothing
 deploy/upload-r2.sh 20261222-0900
 (cd deploy/cloudflare-tiles && npm ci && npx wrangler deploy)   # only when the Worker changed
 curl -sI https://tiles.winegis.com/v/20261222-0900/tiles/climats/5/16/11.mvt
@@ -82,7 +86,7 @@ Set one of these to `https://tiles.winegis.com/v/<version>` (or without `/v/...`
 3. `WINEMAP_TILES_ORIGIN` in the Go server's environment, which adds `<meta name="winemap-tiles-origin">` to every page
 
 The third needs no new build: change it and restart the server. Removing it switches back. Tiles do not fall back
-to the Go server when an archive is missing in R2, so upload all of them first. The list of moved sources is
+to the Go server when an archive or `dem/` is missing in R2, so upload all of them first. The list of moved sources is
 `web/src/map/tileOrigin.ts`; add a new archive there after uploading it.
 
 ## Development
