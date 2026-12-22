@@ -19,15 +19,13 @@ locals {
   # query string. HTML never lives here, so it stays on the default behavior.
   shared_paths = ["/tiles/*", "/ign/*", "/data/*", "/assets/*", "/fonts/*"]
 
-  # Opt-in: PMTiles-backed tiles from the Cloudflare Worker (deploy/cloudflare-tiles).
-  # Slope and aspect are rendered by the Go server, so they come first (first
-  # match wins). A new rendered endpoint under /tiles/ has to be added here.
-  tiles_worker         = var.tiles_worker_domain != ""
-  rendered_tiles_paths = local.tiles_worker ? ["/tiles/slope/*", "/tiles/aspect/*"] : []
-  shared_behaviors = concat(
-    [for path in local.rendered_tiles_paths : { path = path, origin = "server" }],
-    [for path in local.shared_paths : { path = path, origin = local.tiles_worker && path == "/tiles/*" ? "tiles-worker" : "server" }],
-  )
+  # Opt-in: every /tiles/* path from the Cloudflare Worker (deploy/cloudflare-tiles),
+  # slope and aspect included. The Worker renders those from dem/*.bin in R2, so
+  # upload the elevation grid (deploy/upload-r2.sh) before setting the domain.
+  tiles_worker = var.tiles_worker_domain != ""
+  shared_behaviors = [
+    for path in local.shared_paths : { path = path, origin = local.tiles_worker && path == "/tiles/*" ? "tiles-worker" : "server" }
+  ]
 }
 
 # Like the managed UseOriginCacheControlHeaders policies, but without cookies,

@@ -70,28 +70,32 @@ describe("applyTilesOriginToStyle", () => {
     expect(rewritten("ignretry://winegis.com/tiles/vineyards/{z}/{x}/{y}.mvt")).toBe("ignretry://tiles.winegis.com/tiles/vineyards/{z}/{x}/{y}.mvt");
   });
 
+  it.each(["slope", "aspect"])("moves the %s tiles only when a host is set", (kind) => {
+    const own = `ignretry://winegis.com/tiles/${kind}/{z}/{x}/{y}.png`;
+    expect(rewritten(own, `${CDN}/v/7`)).toBe(`ignretry://tiles.winegis.com/v/7/tiles/${kind}/{z}/{x}/{y}.png`);
+    expect(rewritten(own, "")).toBe(own);
+  });
+
   it("addresses a host with another scheme directly, because ignretry:// uses the page's", () => {
     expect(rewritten("ignretry://127.0.0.1:8090/tiles/climats/{z}/{x}/{y}.mvt", CDN, "http://127.0.0.1:8090/")).toBe(`${CDN}/tiles/climats/{z}/{x}/{y}.mvt`);
   });
 
   it.each([
-    "ignretry://winegis.com/tiles/slope/{z}/{x}/{y}.png", "ignretry://winegis.com/tiles/aspect/{z}/{x}/{y}.png",
     "ignretry://winegis.com/tiles/not-uploaded/{z}/{x}/{y}.mvt", "ignretry://winegis.com/ign/maps/world/{z}/{x}/{y}",
     "https://example.com/tiles/climats/{z}/{x}/{y}.mvt", "ignretry://winegis.com.example/tiles/climats/{z}/{x}/{y}.mvt",
     "//example.com/tiles/climats/{z}/{x}/{y}.mvt",
   ])("leaves %s alone", (template) => expect(rewritten(template)).toBe(template));
 
-  it("moves every archive-backed source of the composed style of every region and nothing else", () => {
+  it("moves every own tile source of the composed style of every region and nothing else", () => {
     for (const config of REGION_LIST) {
       const before = composed(config);
       const after = applyTilesOriginToStyle(before, CDN, PAGE);
       const was = tilesOf(before), now = tilesOf(after);
       for (const [id, template] of Object.entries(was)) {
         const own = template.startsWith("ignretry://winegis.com/tiles/");
-        const dynamic = id === "slope" || id === "aspect";
-        expect(now[id], `${config.id} ${id}`).toBe(own && !dynamic ? template.replace("winegis.com", "tiles.winegis.com") : template);
+        expect(now[id], `${config.id} ${id}`).toBe(own ? template.replace("winegis.com", "tiles.winegis.com") : template);
       }
-      for (const id of ["climats", "terrain", "hillshade", "hydro", "france", "bordeaux"]) {
+      for (const id of ["climats", "terrain", "hillshade", "hydro", "france", "bordeaux", "slope", "aspect"]) {
         expect(now[id], `${config.id} ${id}`).toMatch(/^ignretry:\/\/tiles\.winegis\.com\/tiles\//);
       }
       expect(after.layers).toBe(before.layers);

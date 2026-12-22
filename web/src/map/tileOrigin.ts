@@ -29,13 +29,14 @@ export function resolveTilesOrigin(built = import.meta.env.VITE_TILES_ORIGIN as 
 }
 
 /**
- * Tiles stored in PMTiles archives. Everything else under /tiles/ stays on our server:
- * slope and aspect are rendered there from the elevation grid, and a new endpoint has
- * to be added here once its archive is uploaded.
+ * Tiles the Worker serves: PMTiles archives, and slope and aspect, which it renders from the
+ * elevation grid like our server does. Everything else under /tiles/ stays on our server; a new
+ * endpoint has to be added here once its archive is uploaded.
  */
 const VECTOR = "climats|vineyards|lieuxdits|geology|hydro|bordeaux|rhone|rhone-lieuxdits|france|italy-geography/[a-z0-9-]+";
 const TERRAIN = "(?:[a-z0-9-]+-)?terrain(?:-[a-z0-9-]+)?|france-terrain/[a-z-]+";
-const STATIC_TILES = new RegExp(`^/tiles/(?:${VECTOR}|${TERRAIN})/\\{z\\}/\\{x\\}/\\{y\\}(?:\\.[a-z]+)?$`);
+const ANALYSIS = "slope|aspect";
+const WORKER_TILES = new RegExp(`^/tiles/(?:${VECTOR}|${TERRAIN}|${ANALYSIS})/\\{z\\}/\\{x\\}/\\{y\\}(?:\\.[a-z]+)?$`);
 
 /** Path of a tile template on our own server, plain or already sent through the retry protocol. */
 function ownPath(template: string, page: URL): string | undefined {
@@ -47,7 +48,7 @@ function ownPath(template: string, page: URL): string | undefined {
 }
 
 /**
- * Points the archive-backed tile sources of a composed style at the tile host. The other
+ * Points the tile sources the Worker serves in a composed style at the tile host. The other
  * sources, and the whole style when no host is configured, are returned as they are.
  */
 export function applyTilesOriginToStyle(style: StyleSpecification, tilesOrigin = resolveTilesOrigin(), pageURL?: string): StyleSpecification {
@@ -58,7 +59,7 @@ export function applyTilesOriginToStyle(style: StyleSpecification, tilesOrigin =
   const base = new URL(origin).protocol === page.protocol ? origin.replace(/^https?/, RETRY_PROTOCOL) : origin;
   const rewrite = (template: string) => {
     const path = ownPath(template, page);
-    return path && STATIC_TILES.test(path) ? base + path : template;
+    return path && WORKER_TILES.test(path) ? base + path : template;
   };
   return {
     ...style,

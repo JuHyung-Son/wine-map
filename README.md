@@ -238,6 +238,60 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 
   사이트에 support@ 주소를 공개하기 전에 개인정보처리방침(`web/src/pages/Privacy.tsx`)에 메일 원문이 us-east-1 S3에 1년 보관된다는 내용을 세 언어로 추가한다.
 
+### Paddle 결제 (B2B 구독)
+
+`/business`와 `/ko/business`의 구독 버튼은 Paddle Billing 결제창을 연다. 설정은 서버 환경변수로만 하므로 샌드박스에서 라이브로 바꿀 때 코드를 고치거나 웹을 다시 빌드하지 않는다. 서버는 시작할 때 환경변수를 한 번 읽는다. 값을 바꾸면 서버를 재시작한다.
+
+| 환경변수 | 값 | 공개 여부 |
+| --- | --- | --- |
+| `PADDLE_ENV` | `sandbox`(기본값) 또는 `production` | 공개 |
+| `PADDLE_CLIENT_TOKEN` | Paddle.js 토큰. 샌드박스는 `test_...`, 라이브는 `live_...` | 공개 |
+| `PADDLE_PRICE_STANDARD_MONTHLY`, `PADDLE_PRICE_STANDARD_YEARLY` | Winery Standard 가격 ID `pri_...` | 공개 |
+| `PADDLE_PRICE_PRO_MONTHLY`, `PADDLE_PRICE_PRO_YEARLY` | Winery Pro 가격 ID `pri_...` | 공개 |
+| `PADDLE_PRICE_IMPORTER_MONTHLY`, `PADDLE_PRICE_IMPORTER_YEARLY` | Importer Portfolio 가격 ID `pri_...` | 공개 |
+| `PADDLE_WEBHOOK_SECRET` | 웹훅 수신 대상(notification destination)의 비밀 키 | **비밀.** 응답·로그·저장소에 남기지 않는다 |
+| `PADDLE_DATA_DIR` | 구독·거래 상태를 저장할 디렉터리. 기본값 `.data/paddle` | 서버 내부 |
+
+- `GET /api/billing/config`는 공개 값만 반환한다. 토큰과 가격 ID 여섯 개가 모두 있고 토큰 접두어가 `PADDLE_ENV`와 맞을 때만 `enabled`가 `true`다. 그 외에는 화면에 구독 버튼 대신 무료 프리뷰 신청 버튼만 보인다.
+- `POST /api/paddle/webhook`은 `Paddle-Signature`를 검증한다. 서명이 틀리거나 5분을 벗어나면 401, 비밀 키가 없으면 503을 반환한다. Paddle은 2xx가 아닌 응답을 재전송한다.
+- 저장소는 `subscriptions/<sub_id>.json`과 `transactions/<txn_id>.json`에 최신 상태를, `events/<event_id>.json`에 처리한 이벤트를 둔다. 늦게 도착한 이전 이벤트는 최신 상태를 덮어쓰지 않는다. 구매자 이름과 이메일은 저장하지 않으므로 `customer_id`로 Paddle 대시보드에서 확인한다.
+- 결제해도 `/w/`나 `/p/` 페이지가 자동으로 생기지 않는다. 운영자가 `support@winegis.com`으로 안내한다.
+
+로컬에서는 샌드박스 값을 셸에 넣고 서버를 띄운다. 샌드박스 가격 ID는 Paddle 샌드박스 대시보드의 **Catalog > Products**에 있다.
+
+```sh
+export PADDLE_ENV=sandbox PADDLE_CLIENT_TOKEN=test_...
+export PADDLE_PRICE_STANDARD_MONTHLY=pri_... PADDLE_PRICE_STANDARD_YEARLY=pri_...
+export PADDLE_PRICE_PRO_MONTHLY=pri_... PADDLE_PRICE_PRO_YEARLY=pri_...
+export PADDLE_PRICE_IMPORTER_MONTHLY=pri_... PADDLE_PRICE_IMPORTER_YEARLY=pri_...
+go run ./cmd/server
+```
+
+#### 운영에서 켜기 (운영 변경 승인 필요)
+
+환경변수를 넣기 전에 1번과 2번을 끝낸다. 그 전에 결제를 받으면 웹훅이 서버에 도착하지 않거나 저장되지 않는다.
+
+1. CloudFront에 웹훅 경로를 추가한다. 현재 `/api/*` 동작은 GET, HEAD, OPTIONS만 허용해 웹훅의 POST를 거부한다. `deploy/terraform/cloudfront.tf`의 `/api/contact` 블록을 복사해 `path_pattern`을 `/api/paddle/webhook`으로 바꾸고, `/api/*` 블록보다 앞에 둔다. `plan -out`으로 EC2 교체가 없는지 확인한 뒤 apply한다.
+2. 서버에서 저장 디렉터리와 설정 파일을 준비한다. systemd가 `ProtectSystem=strict`로 실행하므로 `ReadWritePaths`가 없으면 저장에 실패해 500을 반환한다.
+
+   ```sh
+   install -d -o winemap -g winemap -m 700 /srv/winemap/paddle
+   install -m 600 /dev/null /etc/winemap-paddle.env   # 이 파일에 PADDLE_* 값을 적는다
+   install -d /etc/systemd/system/winemap.service.d
+   cat > /etc/systemd/system/winemap.service.d/paddle.conf <<'UNIT'
+   [Service]
+   EnvironmentFile=/etc/winemap-paddle.env
+   Environment=PADDLE_DATA_DIR=/srv/winemap/paddle
+   ReadWritePaths=/srv/winemap/paddle
+   UNIT
+   systemctl daemon-reload && systemctl restart winemap
+   ```
+
+3. Paddle에서 웹훅 수신 대상을 `https://winegis.com/api/paddle/webhook`으로 만든다. 이벤트는 `subscription.created`, `subscription.activated`, `subscription.updated`, `subscription.canceled`, `subscription.past_due`, `transaction.completed`를 고른다. 발급된 비밀 키를 `PADDLE_WEBHOOK_SECRET`에 넣는다.
+4. Paddle의 **Checkout > Checkout settings > Default payment link**를 `https://winegis.com/business`로 정한다. 비어 있으면 결제창이 열리지 않는다.
+
+라이브로 바꿀 때는 라이브 계정에 상품, 가격, 클라이언트 토큰, 웹훅 수신 대상을 새로 만든다. 샌드박스 ID는 라이브에서 쓸 수 없다. **Website approval**에서 `winegis.com`이 승인됐는지 확인하고, `/etc/winemap-paddle.env`의 값을 모두 라이브 값으로 바꾼 뒤 재시작한다. EC2를 교체하면 `/srv/winemap/paddle`도 사라진다. 원본 기록은 Paddle에 있다.
+
 ## 론 (2026-10-19)
 
 - 콘텐츠: 생산자 167곳·뀌베 1644종. 남부 론 납품에서 기존 ID를 보존해 생산자 96곳·뀌베 867종을 추가했다. 납품 패치 기준 저장소에만 존재하던 Nalys 4종도 조사 기록과 대조해 포함했다. 다른 작업의 Vignerons Créateurs·Grangeneuve는 이번 조사 패치 범위 밖이라 가져오지 않았다.
