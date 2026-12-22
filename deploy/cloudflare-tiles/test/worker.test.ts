@@ -88,7 +88,7 @@ describe("tiles", () => {
       expect(cache.entries.size).toBe(0);
     });
 
-  it.each(["/", "/tiles/slope/12/0/0.png", "/tiles/aspect/12/0/0.png", "/tiles/unknown/5/32/0.mvt", "/tiles/france-terrain/5/16/11.png", "/api/version", "/v/other/tiles/climats/5/16/11.mvt"])(
+  it.each(["/", "/tiles/slope/tile.json", "/tiles/unknown/5/32/0.mvt", "/tiles/france-terrain/5/16/11.png", "/api/version", "/v/other/tiles/climats/5/16/11.mvt"])(
     "answers 404 for %s", async (path) => {
       expect((await call(path)).status).toBe(404);
       expect(cache.entries.size).toBe(0);

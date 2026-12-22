@@ -47,7 +47,7 @@ variable "price_class" {
 }
 
 variable "tiles_worker_domain" {
-  description = "Host of the Cloudflare tile Worker (deploy/cloudflare-tiles) that CloudFront uses as origin of the PMTiles-backed /tiles/*. Example: winemap-tiles.<subdomain>.workers.dev. Empty: every tile comes from the server."
+  description = "Host of the Cloudflare tile Worker (deploy/cloudflare-tiles) that CloudFront uses as origin of /tiles/*. Example: winemap-tiles.<subdomain>.workers.dev. Empty: every tile comes from the server."
   type        = string
   default     = ""
 
@@ -58,7 +58,7 @@ variable "tiles_worker_domain" {
 }
 
 variable "tiles_worker_path_prefix" {
-  description = "Data version prefix of the archives in R2, as uploaded by deploy/upload-r2.sh. Example: /v/20261222-0900. Empty: the unversioned archives. Used only with tiles_worker_domain."
+  description = "Data version prefix of the archives and the elevation grid in R2, as uploaded by deploy/upload-r2.sh. Example: /v/20261222-0900. Empty: the unversioned ones. Used only with tiles_worker_domain."
   type        = string
   default     = ""
 

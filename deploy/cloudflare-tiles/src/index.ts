@@ -1,4 +1,5 @@
 import { Compression, PMTiles, ResolvedValueCache, TileType } from "pmtiles";
+import { GridNotFound, openGrid, renderAnalysis } from "./analysis";
 import { ATTRIBUTION, isTerrain, terrainTileSize } from "./archives";
 import { ArchiveNotFound, R2Source } from "./r2source";
 import { parseRange, parseRoute, parseZXY, type Route } from "./route";
@@ -93,6 +94,22 @@ async function tile(archive: PMTiles, route: Extract<Route, { kind: "tile" }>): 
   return new Response(data, { headers });
 }
 
+async function analysis(env: Env, route: Extract<Route, { kind: "analysis" }>): Promise<Response> {
+  // Like the Go server, a missing elevation grid is a 503 even when z/x/y is invalid too.
+  await openGrid(env.WINEMAP_TILES, route.key);
+  const zxy = parseZXY(route);
+  if (!zxy) return failure(400, "bad tile");
+  const png = await renderAnalysis(env.WINEMAP_TILES, route.key, route.archive, ...zxy);
+  const headers = new Headers({ ...COMMON, "Cache-Control": route.prefix ? IMMUTABLE : TILE_TTL });
+  if (!png) {
+    headers.set(STORED, "empty");
+    return new Response("", { headers });
+  }
+  headers.set("Content-Type", "image/png");
+  headers.set("ETag", await contentETag(png));
+  return new Response(png, { headers });
+}
+
 async function tileJSON(archive: PMTiles, route: Extract<Route, { kind: "tilejson" }>, origin: string): Promise<Response> {
   const h = await archive.getHeader();
   const terrain = isTerrain(route.archive);
@@ -171,7 +188,7 @@ async function respond(request: Request, env: Env, ctx: ExecutionContext): Promi
   if (route.kind === "file") return file(request, env, route);
 
   // Query strings and extensions do not change a tile, so they do not split the edge cache either.
-  const path = route.kind === "tile"
+  const path = route.kind !== "tilejson"
     ? `${route.prefix}/tiles/${route.archive}/${route.z}/${route.x}/${route.y.split(".", 1)[0]}`
     : url.pathname;
   const proxied = request.headers.has(PROXIED);
@@ -179,11 +196,15 @@ async function respond(request: Request, env: Env, ctx: ExecutionContext): Promi
   const cache = caches.default;
   let response = await cache.match(cacheKey);
   if (!response) {
-    const source = new R2Source(env.WINEMAP_TILES, route.key);
     const prefix = proxied ? "" : route.prefix;
-    response = route.kind === "tile"
-      ? await tile(new PMTiles(source, directories, asStored), { ...route, prefix })
-      : await tileJSON(new PMTiles(source, directories), { ...route, prefix }, proxied ? "" : url.origin);
+    if (route.kind === "analysis") {
+      response = await analysis(env, { ...route, prefix });
+    } else {
+      const source = new R2Source(env.WINEMAP_TILES, route.key);
+      response = route.kind === "tile"
+        ? await tile(new PMTiles(source, directories, asStored), { ...route, prefix })
+        : await tileJSON(new PMTiles(source, directories), { ...route, prefix }, proxied ? "" : url.origin);
+    }
     if (response.ok) ctx.waitUntil(cache.put(cacheKey, response.clone()));
   }
   return deliver(request, response);
@@ -195,6 +216,7 @@ export default {
       return await respond(request, env, ctx);
     } catch (error) {
       if (error instanceof ArchiveNotFound) return failure(404, "not found");
+      if (error instanceof GridNotFound) return failure(503, "no elevation data");
       console.error(error);
       return failure(500, "tile read failed");
     }
