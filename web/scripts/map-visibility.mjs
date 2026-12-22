@@ -57,9 +57,9 @@ try{
 
  await page.locator('.place-close').click();
  await page.evaluate(()=>{window.__map.jumpTo({center:[-123.12,45.04],zoom:12,pitch:0});});
- await page.waitForFunction(()=>window.__map.getLayoutProperty('domaine-dot','visibility')==='visible');
+ await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['domaine-dot']}).length>0);
  await page.evaluate(()=>{window.__map.jumpTo({zoom:10});});
- await page.waitForFunction(()=>window.__map.getLayoutProperty('domaine-dot','visibility')==='none');
+ await page.waitForFunction(()=>window.__map.isSourceLoaded('domaines')&&window.__map.queryRenderedFeatures({layers:['domaine-dot']}).length===0);
  for(const id of ['domaine-label','chateau-dot','chateau-label'])
   assert.equal(await page.evaluate(id=>window.__map.getLayoutProperty(id,'visibility'),id),'none');
 
@@ -69,7 +69,7 @@ try{
   return !!s&&!m.isMoving()&&(await s.getData()).features[0]?.properties.name===name;
  },producer.name),'selected producer');
  await page.evaluate(()=>{window.__map.jumpTo({zoom:10});});
- await page.waitForFunction(()=>window.__map.getLayoutProperty('domaine-dot','visibility')==='none'&&window.__map.queryRenderedFeatures({layers:['pick-point']}).length>0);
+ await page.waitForFunction(()=>window.__map.isSourceLoaded('domaines')&&window.__map.queryRenderedFeatures({layers:['domaine-dot']}).length===0&&window.__map.queryRenderedFeatures({layers:['pick-point']}).length>0);
  console.log('PASS normal producer cutoff with selected marker retained');
 
  // A failed current style stays blocked; a genuinely rebuilt style must recover without reloading the page.
@@ -94,7 +94,7 @@ try{
  await page.waitForFunction(()=>document.documentElement.lang==='en');
  await page.evaluate(()=>{window.__map.jumpTo({zoom:10});});
  await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['pick-point']}).length>0);
- assert.equal(await page.evaluate(()=>window.__map.getLayoutProperty('domaine-dot','visibility')),'none');
+ assert.equal(await page.evaluate(()=>window.__map.queryRenderedFeatures({layers:['domaine-dot']}).length),0);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await page.screenshot({path:out+'/mobile-selected.png'});
  await page.locator('.place-close').click();
