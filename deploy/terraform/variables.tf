@@ -58,13 +58,13 @@ variable "tiles_worker_domain" {
 }
 
 variable "tiles_worker_path_prefix" {
-  description = "Data version prefix of the archives and the elevation grid in R2, as uploaded by deploy/upload-r2.sh. Example: /v/20261222-0900. Empty: the unversioned ones. Used only with tiles_worker_domain."
+  description = "Prefix of the archives and the elevation grid in R2, as uploaded by deploy/upload-r2.sh: /current for the latest data, or a data version such as /v/20261222-0900. Empty: the unversioned ones. Used only with tiles_worker_domain."
   type        = string
   default     = ""
 
   validation {
-    condition     = can(regex("^(/v/[A-Za-z0-9][A-Za-z0-9._-]{0,63})?$", var.tiles_worker_path_prefix))
-    error_message = "Use /v/<data version> without a trailing slash, or an empty string."
+    condition     = can(regex("^(/current|/v/[A-Za-z0-9][A-Za-z0-9._-]{0,63})?$", var.tiles_worker_path_prefix))
+    error_message = "Use /current or /v/<data version> without a trailing slash, or an empty string."
   }
 }
 

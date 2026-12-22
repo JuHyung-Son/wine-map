@@ -20,6 +20,8 @@ func TestNormalizeTilesOrigin(t *testing.T) {
 		"http://127.0.0.1:8787":                "http://127.0.0.1:8787",
 		"https://tiles.winegis.com/v/20261222": "https://tiles.winegis.com/v/20261222",
 		"https://tiles.winegis.com/v/2026.1/":  "https://tiles.winegis.com/v/2026.1",
+		"https://tiles.winegis.com/current":    "https://tiles.winegis.com/current",
+		"https://tiles.winegis.com/current/":   "https://tiles.winegis.com/current",
 	} {
 		if got, err := NormalizeTilesOrigin(in); err != nil || got != want {
 			t.Errorf("%q: got %q, %v; want %q", in, got, err, want)
@@ -28,7 +30,8 @@ func TestNormalizeTilesOrigin(t *testing.T) {
 	for _, in := range []string{
 		"tiles.winegis.com", "//tiles.winegis.com", "ftp://tiles.winegis.com", "javascript:alert(1)", "https://",
 		"https://user:secret@tiles.winegis.com", "https://tiles.winegis.com/tiles", "https://tiles.winegis.com/v/",
-		"https://tiles.winegis.com/v/a/b", "https://tiles.winegis.com?x=1", "https://tiles.winegis.com#x", `https://a"><script>`,
+		"https://tiles.winegis.com/v/a/b", "https://tiles.winegis.com/current/x", "https://tiles.winegis.com/currently",
+		"https://tiles.winegis.com/Current", "https://tiles.winegis.com/v/current/x", "https://tiles.winegis.com?x=1", "https://tiles.winegis.com#x", `https://a"><script>`,
 	} {
 		got, err := NormalizeTilesOrigin(in)
 		if err == nil || got != "" {

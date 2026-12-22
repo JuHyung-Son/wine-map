@@ -11,13 +11,13 @@ declare global {
   }
 }
 
-/** http(s)://host, optionally with the /v/<data version> prefix; "" for anything else (same rule as tiles_origin.go). */
+/** http(s)://host, optionally with /current or a /v/<data version> prefix; "" for anything else (same rule as tiles_origin.go). */
 export function normalizeTilesOrigin(value: string | null | undefined): string {
   if (!value?.trim() || !URL.canParse(value.trim())) return "";
   const url = new URL(value.trim());
   const path = url.pathname.replace(/\/+$/, "");
   const valid = /^https?:$/.test(url.protocol) && !url.username && !url.password && !url.search && !url.hash
-    && (path === "" || /^\/v\/[A-Za-z0-9._-]{1,64}$/.test(path));
+    && (path === "" || /^(\/current|\/v\/[A-Za-z0-9._-]{1,64})$/.test(path));
   return valid ? url.origin + path : "";
 }
 
