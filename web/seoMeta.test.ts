@@ -35,7 +35,7 @@ describe("search result copy", () => {
 
 describe("long English region guides", () => {
   const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
-  for (const slug of ["rhone", "barolo", "champagne", "chablis", "napa-valley", "bordeaux", "burgundy"]) it(`${slug} has at least 1,200 words of guide copy`, () => {
+  for (const slug of ["rhone", "barolo", "champagne", "chablis", "napa-valley", "bordeaux", "burgundy", "alsace"]) it(`${slug} has at least 1,200 words of guide copy`, () => {
     const copy = guideCatalogs.en.regions[slug];
     const total = [copy.intro, ...copy.sections.flatMap(s => [s.title, s.text]), copy.limitations].reduce((n, t) => n + words(t), 0);
     expect(total).toBeGreaterThanOrEqual(1200);
