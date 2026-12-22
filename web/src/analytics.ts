@@ -31,6 +31,10 @@ export const SCRIPT_GROUPS = ["app_bundle", "maplibre", "unknown", "empty"] as c
 export type ErrorName = (typeof ERROR_NAMES)[number] | "other" | "none";
 export type ScriptGroup = (typeof SCRIPT_GROUPS)[number];
 
+/** Which kind of page a Web Vitals report belongs to. */
+export const PAGE_TYPES = ["map", "shared_map", "embed", "info"] as const;
+export type PageType = (typeof PAGE_TYPES)[number];
+
 const CATEGORIES: Record<string, readonly string[]> = {
   media_type: ["image", "video"],
   export_method: ["download", "share", "quick"],
@@ -44,14 +48,18 @@ const CATEGORIES: Record<string, readonly string[]> = {
   guide_step: ["welcome", "search", "regions", "details", "layers", "terrain", "image", "scenes", "video", "help"],
   country: ["france", "italy", "spain", "united_states", "australia"],
   page: ["map"],
+  page_type: PAGE_TYPES,
+  page_lang: ["ko", "en", "ja"],
+  metric_name: ["LCP", "TTFB", "INP", "CLS", "FCP"],
+  metric_rating: ["good", "needs-improvement", "poor"],
 };
 // Never send free text (search queries, error messages, contact fields) to GA.
 // region_name is a catalog label. Addresses, URLs and other free text are dropped.
 const REGION_NAME = /^[\p{L}\p{N}][\p{L}\p{N} .·'’-]{0,79}$/u;
 const regionNameOk = (v: unknown) => typeof v === "string" && REGION_NAME.test(v) && !/[@/\\?&=%]/.test(v);
-const PARAMS = new Set(["climat_id", "feature_kind", "feature_id", "region", "region_name", "selected_region", "entry_point", "layer", "enabled", "analysis", "story", "label", "step", "steps", "kind", "result_count", "result_position", "search_type", "section", "error_code", "resource_type", ...Object.keys(CATEGORIES)]);
+const PARAMS = new Set(["climat_id", "feature_kind", "feature_id", "region", "region_name", "selected_region", "entry_point", "layer", "enabled", "analysis", "story", "label", "step", "steps", "kind", "result_count", "result_position", "search_type", "section", "error_code", "resource_type", "region_id", "metric_value_ms", "map_first_load_ms", "map_first_idle_ms", "non_interaction", ...Object.keys(CATEGORIES)]);
 export function analyticsParams(params: Params): Params {
-  return Object.fromEntries(Object.entries(params).filter(([k,v]) => PARAMS.has(k) && v !== undefined && (!CATEGORIES[k] || (typeof v === "string" && CATEGORIES[k].includes(v))) && (typeof v !== "number" || Number.isFinite(v)) && (k !== "region_name" || regionNameOk(v))).map(([k,v]) => [k, typeof v === "boolean" ? String(v) : typeof v === "string" ? v.slice(0,100) : v]));
+  return Object.fromEntries(Object.entries(params).filter(([k,v]) => PARAMS.has(k) && v !== undefined && (!CATEGORIES[k] || (typeof v === "string" && CATEGORIES[k].includes(v))) && (typeof v !== "number" || Number.isFinite(v)) && (k !== "region_name" || regionNameOk(v))).map(([k,v]) => [k, typeof v === "boolean" && k !== "non_interaction" ? String(v) : typeof v === "string" ? v.slice(0,100) : v]));
 }
 export function analyticsLocation(href: string): string {
   const u = new URL(href);

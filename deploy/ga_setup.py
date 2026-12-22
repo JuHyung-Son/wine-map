@@ -48,6 +48,10 @@ DIMENSIONS = [
     ("resource_type", "실패 자원 종류", "map 또는 source"),
     ("error_name", "오류 이름", "exception: TypeError 등 내장 오류 이름, other, none; 원문 메시지 없음"),
     ("script_group", "오류 스크립트 구분", "exception: app_bundle maplibre unknown empty; 파일명·URL 없음"),
+    ("metric_name", "성능 지표", "web_vitals: LCP TTFB INP CLS FCP"),
+    ("metric_rating", "성능 지표 등급", "web_vitals: good needs-improvement poor"),
+    ("page_type", "페이지 유형", "web_vitals: map shared_map embed info"),
+    ("region_id", "최초 산지", "map_perf: 지도를 처음 열 때의 산지"),
     ("climat_id", "밭(클리마) ID", "select_climat: 연 클리마"),
     ("feature_kind", "지도 요소 종류", "select_feature: chateau/bx/producer/lieudit 등"),
     ("feature_id", "지도 요소 ID", "select_feature: 연 요소의 id"),
@@ -145,8 +149,14 @@ def main() -> int:
                 assert all(verified.get(k) == v for k,v in body.items()), body[key]
 
     ensure(f"{prop}/customMetrics", "parameterName", [
-        {"parameterName": key, "displayName": name, "description": desc, "scope": "EVENT", "measurementUnit": "STANDARD"}
-        for key,name,desc in [("result_count", "검색 결과 수", "search_results 이벤트로 필터하여 평균을 계산"), ("result_position", "선택 결과 순위", "search_result_select의 1부터 시작하는 순위")]
+        {"parameterName": key, "displayName": name, "description": desc, "scope": "EVENT", "measurementUnit": unit}
+        for key,name,desc,unit in [
+            ("result_count", "검색 결과 수", "search_results 이벤트로 필터하여 평균을 계산", "STANDARD"),
+            ("result_position", "선택 결과 순위", "search_result_select의 1부터 시작하는 순위", "STANDARD"),
+            ("metric_value_ms", "성능 지표 값", "web_vitals: metric_name으로 필터. CLS는 밀리초가 아니라 점수 x 1000", "MILLISECONDS"),
+            ("map_first_load_ms", "지도 첫 load 시간", "map_perf: 페이지 이동 시작부터 첫 load까지", "MILLISECONDS"),
+            ("map_first_idle_ms", "지도 첫 idle 시간", "map_perf: 페이지 이동 시작부터 첫 idle까지", "MILLISECONDS"),
+        ]
     ])
     ensure(f"{stream}/eventCreateRules", "destinationEvent", [{
         "destinationEvent": "detail_open", "sourceCopyParameters": True,
