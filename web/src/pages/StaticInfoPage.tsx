@@ -6,6 +6,7 @@ import { About, Guide, RiverMapExamples } from './InfoContent';
 import { Privacy } from './Privacy';
 import { Contact } from './Contact';
 import { Releases } from './Releases';
+import { PageHeaderNav } from './PageHeaderNav';
 
 /**
  * Static HTML for unprefixed English info pages and /{ko,ja}/… equivalents. Rendered at build time with the
@@ -18,6 +19,7 @@ export function StaticInfoPage({lang,id}:{lang:GuideLanguage;id:InfoPage}) {
     <a className="region-skip" href="#content">{c.skip}</a>
     <header className="page-top">
       <a className="brand" href={map}><img className="mark" src="/brand/winegis-mark.svg" width="32" height="32" alt=""/>{BRAND.name}<span className="brand-tag">{c.map}</span></a>
+      <PageHeaderNav current={id}/>
       <nav aria-label={c.language}>{GUIDE_LANGUAGES.map(l=><a key={l} href={infoPath(l,id)} hrefLang={l} lang={l} aria-current={lang===l?'page':undefined}>{LANGUAGES[l]}</a>)}</nav>
     </header>
     <main id="content" className="page-body">

@@ -2122,7 +2122,7 @@ html.page-mode #root {
 
 .page-top nav {
   display: flex;
-  gap: 18px;
+  gap: 2px 18px;
 }
 
 .page-top nav a {

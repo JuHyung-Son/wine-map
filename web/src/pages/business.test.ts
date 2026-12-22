@@ -84,6 +84,13 @@ it("encodes the same subject and nine labeled lines for mail and clipboard", () 
   expect(text).toBe(subject + "\r\n\r\n" + body);
 });
 
+it("links back to the map before the page anchors", () => {
+  const nav = html.match(/<nav aria-label="Business">(.*?)<\/nav>/s)![1];
+  expect([...nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([, href, label]) => [label, href])).toEqual([
+    ["Map", "/?lang=en"], ["Live preview", "#live-map"], ["Pricing", "#plans"], ["Request a preview", "#preview"],
+  ]);
+});
+
 it("keeps the business footer independent of regional navigation", () => {
   const footer = html.match(/<footer>(.*?)<\/footer>/s)![1];
   expect(footer.match(/href="([^"]+)"/g)).toEqual([

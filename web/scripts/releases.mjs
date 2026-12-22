@@ -41,7 +41,7 @@ try {
       await page.locator(".release-note").first().waitFor();
       assert.equal(await page.locator("h1").textContent(), label);
       await page.screenshot({ path: shots + `releases-${lang}-${mobile ? "mobile" : "desktop"}.png`, fullPage: true });
-      await page.locator('.page-top nav a[href="/"]').click();
+      await page.locator(`.page-top nav a[href="/?lang=${lang}"]`).click();
       if (mobile) await page.locator(".search-bar > button").first().click();
       await page.locator(".help-btn").waitFor();
       assert.equal(new URL(page.url()).pathname, "/");
