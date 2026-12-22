@@ -228,6 +228,12 @@ try {
     console.log('Galicia',tag);
     await overview(page,basemap);
     assert.equal(await page.locator('html').getAttribute('lang'),lang);
+    await page.waitForFunction(ids=>{
+      const m=window.__map;
+      const visible=new Set(m.queryRenderedFeatures({layers:['domaine-dot']}).map(f=>f.properties.id));
+      return visible.size===ids.length && ids.every(id=>visible.has(id));
+    },picks.map(p=>p.id));
+    assert.equal(await page.evaluate(()=>window.__map.queryRenderedFeatures({layers:['domaine-label']}).length),0);
     await page.screenshot({path:`${out}/overview-${tag}.png`});
     await selectLabel(page,geography,'Val do Salnés');
     await verifyPick(page,geography,'Val do Salnés');
@@ -287,6 +293,9 @@ try {
     await overview(page,basemap);
     assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),basemap);
     assert.equal(await page.evaluate(()=>!!window.__map.getSource('world-imagery')),basemap==='satellite');
+    const isolated=picks.find(p=>p.name==='Adegas Castrobrey');
+    assert.ok(isolated);
+    await clickAt(page,isolated.lonlat,8,'domaine-dot',isolated.name);
     assert.deepEqual(errors,[]);
     await page.close();
   }

@@ -49,6 +49,7 @@ import { api, type Bordeaux, type FranceEntry, type FranceIndex, type Entry, typ
 import { BxPanel, ChateauPanel, LieuDitPanel } from "./components/ExtraPanel";
 import { HistoryBar, PlaceWinesSection, ProducerPanel, TourCard, VillagePanel, WinePanel } from "./components/ContentPanel";
 import { fieldPlaces, winePlaces } from "./wines";
+import { lowDensityRegions } from "./map/producerScale";
 import { CHATEAU_CLASSES, CHATEAU_MID, CHATEAU_TOP, chateauColor, DEFAULT_LAYERS, type LayerToggles } from "./map/extraLayers";
 import { CLIMAT_REGION, REGION_LIST, REGIONS, geographyPick, regionOf, type RegionId } from "./regions";
 import { ComparePanel, MAX_COMPARE } from "./components/ComparePanel";
@@ -504,19 +505,19 @@ export function App({incomingScene, portfolio}: {
     };
   }, [bx, chClasses]);
   const geolLegend = useMemo(() => geology?.legend ?? [], [geology]);
-  const domaineFC = useMemo(
-    () => ({
+  const lowDensity = useMemo(() => lowDensityRegions(producers), [producers]);
+  const domaineFC = useMemo(() => {
+    return {
       type: "FeatureCollection" as const,
       features: producers
         .filter((p) => p.lonlat && !p.estate)
         .map((p) => ({
           type: "Feature" as const,
-          properties: { id: p.id, name: p.name, registration: p.registration ?? "", min_display_zoom: p.registration ? 16 : REGIONS[p.region as RegionId]?.detailZoom ?? 0, short: p.name.replace(/^Domaine (du |de la |des |de )?/, "") },
+          properties: { id: p.id, name: p.name, region: p.region, low_density: lowDensity.has(p.region), registration: p.registration ?? "", min_display_zoom: p.registration ? 16 : REGIONS[p.region as RegionId]?.detailZoom ?? 0, short: p.name.replace(/^Domaine (du |de la |des |de )?/, "") },
           geometry: { type: "Point" as const, coordinates: p.lonlat! },
         })),
-    }),
-    [producers],
-  );
+    };
+  }, [producers, lowDensity]);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 720px)");
     const on = () => setNarrow(mq.matches);
@@ -1350,6 +1351,7 @@ export function App({incomingScene, portfolio}: {
         layers={activeLayers}
         chateaux={portfolio ? EMPTY_FC : chateauFC}
         domaines={portfolio ? EMPTY_FC : domaineFC}
+        overviewDotRegion={!portfolio && !overview && lowDensity.has(region) ? region : undefined}
         names={names}
         geolLegend={geolLegend}
         onPickFeature={(k, id, stack) => {

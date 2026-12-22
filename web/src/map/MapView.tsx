@@ -3,7 +3,7 @@ import type { SunlightState } from "./sunlight";
 import { applySunlight, clearSunlight } from "./sunlightLayer";
 import { viewportRegion } from "./regionViewport";
 import { shouldEnableTerrain } from "./terrainMode";
-import {bindProducerScale,metricScale,producerLayers} from "./producerScale";
+import {bindProducerScale,metricScale} from "./producerScale";
 import {bindSelection,type SelectionCache,type SelectionGeometry} from "./selection";
 import {bindVineyardViewport} from "./vineyardViewport";
 import {specificAVAs} from "./avaSelection";
@@ -39,7 +39,7 @@ import {
   type Overlays,
   type Pick,
 } from "./style";
-import { appellationLabel, appellationLabelLayers, applyToggles, syncExtrusions, extraLabelLayers, type LayerToggles } from "./extraLayers";
+import { appellationLabel, appellationLabelLayers, applyToggles, syncExtrusions, type LayerToggles } from "./extraLayers";
 import { registerRetryProtocol } from "./retry";
 import { franceOverview } from "./franceLayers";
 import { bordeauxStack } from "./bordeauxStack";
@@ -105,6 +105,7 @@ interface Props {
   layers: LayerToggles;
   chateaux: FeatureCollection;
   domaines: FeatureCollection;
+  overviewDotRegion?: RegionConfig["id"];
   /** names for hover popups of non-climat features */
   names: Map<string, string>;
   /** geology legend (Korean label, original text) by unit index */
@@ -816,8 +817,8 @@ export function MapView(props: Props) {
 
   useEffect(()=>{
     const map=mapRef.current;
-    if(map)return bindProducerScale(map,props.layers.domaines);
-  },[props.layers.domaines]);
+    if(map)return bindProducerScale(map,props.layers.domaines,props.overviewDotRegion);
+  },[props.layers.domaines,props.overviewDotRegion]);
 
 
   useEffect(()=>{
@@ -948,7 +949,7 @@ export function MapView(props: Props) {
     const map = mapRef.current;
     if (map) whenReady(map, () => applyToggles(map, state.current.layers, GEOLOGY_LAYERS));
   }, [props.layers.grades, props.layers.vineyards, props.layers.lieuxdits, props.layers.soil,
-    props.layers.buildings3d, props.layers.soilOpacity, props.layers.hydro, props.layers.domaines, props.layers.crus]);
+    props.layers.buildings3d, props.layers.soilOpacity, props.layers.hydro, props.layers.crus]);
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -988,10 +989,6 @@ export function MapView(props: Props) {
     if (!map) return;
     whenReady(map, () => {
       const p = state.current.pick;
-      for(const layer of extraLabelLayers(state.current.basemap==="satellite",state.current.layers)) {
-        if(producerLayers.includes(layer.id) && map.getLayer(layer.id))
-          map.setFilter(layer.id,("filter" in layer ? layer.filter : null) ?? null);
-      }
       for(const id of ["priorat-pick","priorat-paratge-pick","priorat-classified-pick"]) if(map.getLayer(id)) map.setFilter(id,idsFilter(p.priorat ?? []));
       for (const id of ["cp-pick", "cp-lieu-pick", "cp-lieu-pick-fill"]) if (map.getLayer(id)) map.setFilter(id, idsFilter(p.champagne ?? []));
       if (map.getLayer("ld-pick")) map.setFilter("ld-pick",idsFilter(p.lieuxdits));

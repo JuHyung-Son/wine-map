@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {mkdirSync,readFileSync} from 'node:fs';
 import {launch} from './browser.mjs';
+import {selectRegion} from './region-navigation.mjs';
 const base=process.argv[2]??'http://127.0.0.1:8090';assert.match(base,/^http:\/\/127\.0\.0\.1:/);
 const out='.tmp/shots/map-visibility';mkdirSync(out,{recursive:true});
 const browser=await launch(),page=await browser.newPage({viewport:{width:1440,height:1000}});
@@ -24,6 +25,38 @@ const selected=ids=>until(()=>page.evaluate(async ids=>{
  return !!s&&!m.isMoving()&&(await s.getData()).features.some(f=>ids.includes(f.properties?.id));
 },ids),'selected geometry did not finish loading');
 try{
+ // Keep Alsace in frame throughout: an empty result must not just mean the dots are off-screen.
+ await page.goto(base+'/?debug&lang=en&region=alsace');
+ const catalog=await(await page.request.get(base+'/api/producers')).json();
+ const alsace=catalog.filter(p=>p.region==='alsace'&&p.lonlat&&!p.estate).map(p=>p.id);
+ assert.ok(alsace.length>0);
+ async function overviewDots(expected,zoom=7){
+  await page.waitForFunction(()=>window.__map?.getLayer('domaine-dot')&&!window.__map.isMoving());
+  await page.evaluate(zoom=>{window.__map.jumpTo({center:[7.3,48.1],zoom,pitch:0});},zoom);
+  await page.waitForFunction(expected=>{
+   const m=window.__map;
+   if(!m.getLayer('domaine-dot')||!m.isSourceLoaded('domaines')||m.isMoving())return false;
+   const ids=new Set(m.queryRenderedFeatures({layers:['domaine-dot']}).map(f=>f.properties.id));
+   return ids.size===expected.length&&expected.every(id=>ids.has(id));
+  },expected);
+ }
+ await overviewDots(alsace);
+ await overviewDots([],5);
+ await overviewDots(alsace);
+ await page.locator('.country-trigger').click();
+ await page.locator('#region-options').getByText('France',{exact:true}).click();
+ await page.keyboard.press('Escape');
+ await overviewDots([],6.5);
+ for(const name of ['Burgundy','Rhône','Champagne']){
+  await selectRegion(page,name,false);
+  await overviewDots([]);
+ }
+ await page.mouse.move(720,500);await page.mouse.down();
+ await page.mouse.move(730,500,{steps:5});await page.mouse.up();
+ await page.locator('.region-trigger').filter({hasText:'Alsace'}).waitFor();
+ await overviewDots(alsace);
+ console.log('PASS regional producer dots after country selection, region switches and manual pan');
+
  await page.goto(base+'/?debug&lang=ko');await page.waitForFunction(()=>!!window.__map);
  const rh=await(await page.request.get(base+'/api/rhone')).json();
  assert.equal(rh.outlines.features.length,rh.entries.filter(e=>e.bbox).length);
@@ -57,10 +90,10 @@ try{
 
  await page.locator('.place-close').click();
  await page.evaluate(()=>{window.__map.jumpTo({center:[-123.12,45.04],zoom:12,pitch:0});});
- await page.waitForFunction(()=>window.__map.getLayoutProperty('domaine-dot','visibility')==='visible');
+ await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['domaine-dot']}).length>0);
  await page.evaluate(()=>{window.__map.jumpTo({zoom:10});});
- await page.waitForFunction(()=>window.__map.getLayoutProperty('domaine-dot','visibility')==='none');
- for(const id of ['domaine-label','chateau-dot','chateau-label'])
+ await page.waitForFunction(()=>window.__map.isSourceLoaded('domaines')&&window.__map.queryRenderedFeatures({layers:['domaine-dot']}).length===0);
+ for(const id of ['domaine-label','domaine-registration','chateau-dot','chateau-label'])
   assert.equal(await page.evaluate(id=>window.__map.getLayoutProperty(id,'visibility'),id),'none');
 
  const producer=await choose('Cristom','producer');
@@ -69,7 +102,7 @@ try{
   return !!s&&!m.isMoving()&&(await s.getData()).features[0]?.properties.name===name;
  },producer.name),'selected producer');
  await page.evaluate(()=>{window.__map.jumpTo({zoom:10});});
- await page.waitForFunction(()=>window.__map.getLayoutProperty('domaine-dot','visibility')==='none'&&window.__map.queryRenderedFeatures({layers:['pick-point']}).length>0);
+ await page.waitForFunction(()=>window.__map.isSourceLoaded('domaines')&&window.__map.queryRenderedFeatures({layers:['domaine-dot']}).length===0&&window.__map.queryRenderedFeatures({layers:['pick-point']}).length>0);
  console.log('PASS normal producer cutoff with selected marker retained');
 
  // A failed current style stays blocked; a genuinely rebuilt style must recover without reloading the page.
@@ -94,7 +127,7 @@ try{
  await page.waitForFunction(()=>document.documentElement.lang==='en');
  await page.evaluate(()=>{window.__map.jumpTo({zoom:10});});
  await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['pick-point']}).length>0);
- assert.equal(await page.evaluate(()=>window.__map.getLayoutProperty('domaine-dot','visibility')),'none');
+ assert.equal(await page.evaluate(()=>window.__map.queryRenderedFeatures({layers:['domaine-dot']}).length),0);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await page.screenshot({path:out+'/mobile-selected.png'});
  await page.locator('.place-close').click();
