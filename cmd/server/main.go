@@ -19,6 +19,7 @@ import (
 	"winemap/internal/billing"
 	"winemap/internal/contact"
 	"winemap/internal/ign"
+	"winemap/internal/onboarding"
 	"winemap/internal/server"
 	"winemap/internal/share"
 )
@@ -30,7 +31,7 @@ func main() {
 	ignCache := flag.String("ign-cache", ".data/cache/ign", "IGN tile cache directory (empty: relay without disk cache)")
 	ignUpstream := flag.String("ign-upstream", ign.Upstream, "IGN Géoplateforme base URL")
 	contentDir := flag.String("content", "content", "hand-maintained content directory (producers.json, owners.json)")
-	contactDir := flag.String("contact-dir", ".data/contact", "spool directory of contact-form messages (moved to S3 on the server)")
+	contactDir := flag.String("contact-dir", ".data/contact", "spool directory of contact-form messages and onboarding mail (moved to S3 on the server)")
 	shareDir := flag.String("share-dir", ".data/shares", "persistent immutable map snapshots")
 	flag.Parse()
 	// Optional host of the static map tiles (deploy/cloudflare-tiles); empty: this server.
@@ -80,7 +81,12 @@ func main() {
 		s.Mount(relay.Routes)
 		s.Mount(contact.New(*contactDir).Routes)
 		s.Mount(share.New(*shareDir).Routes)
-		s.Mount(billing.New(paddle).Routes)
+		payments := billing.New(paddle)
+		customers := onboarding.New(payments, paddle.DataDir, *contactDir)
+		payments.OnSubscription = customers.NotifySubscription
+		s.Mount(payments.Routes)
+		s.Mount(customers.Routes)
+		s.ServeCustomers(customers.Page)
 		loaded <- s
 	}()
 	select {

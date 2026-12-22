@@ -33,8 +33,14 @@ var idPattern = regexp.MustCompile(`^[a-z]+_[a-z0-9]+$`)
 
 // Handler serves the billing endpoints.
 type Handler struct {
+	// OnSubscription, if set, runs once per new subscription event, after the
+	// state is stored and before the event is marked as applied. An error makes
+	// Paddle send the event again. It runs with the store locked: it may read
+	// through Transaction and Subscription but must not wait for a webhook.
+	OnSubscription func(eventType string, s Subscription) error
+
 	cfg Config
-	mu  sync.Mutex // serializes the store
+	mu  sync.Mutex // serializes writes to the store
 }
 
 // New serves cfg, which ParseConfig has already validated.
@@ -97,29 +103,46 @@ type event struct {
 	state any
 }
 
-type subscription struct {
-	ID              string           `json:"id"`
-	Status          string           `json:"status"`
-	CustomerID      string           `json:"customer_id"`
-	PriceIDs        []string         `json:"price_ids"`
-	ProductIDs      []string         `json:"product_ids"`
-	BillingCycle    *billingCycle    `json:"billing_cycle"`
-	NextBilledAt    *time.Time       `json:"next_billed_at"`
-	ScheduledChange *scheduledChange `json:"scheduled_change"`
+// Subscription is the latest known state of one Paddle subscription.
+type Subscription struct {
+	ID           string        `json:"id"`
+	Status       string        `json:"status"`
+	CustomerID   string        `json:"customer_id"`
+	PriceIDs     []string      `json:"price_ids"`
+	ProductIDs   []string      `json:"product_ids"`
+	BillingCycle *BillingCycle `json:"billing_cycle"`
+	NextBilledAt *time.Time    `json:"next_billed_at"`
+	// PeriodEndsAt is the last known end of a billing period. Paddle sends no
+	// period once a subscription is canceled, so the store keeps the earlier one.
+	PeriodEndsAt    *time.Time       `json:"period_ends_at,omitempty"`
+	ScheduledChange *ScheduledChange `json:"scheduled_change"`
 	OccurredAt      time.Time        `json:"occurred_at"`
 }
 
-type billingCycle struct {
+// Ended reports whether the customer's access is over at now. A payment that
+// is only past due keeps it.
+func (s Subscription) Ended(now time.Time) bool {
+	if s.Status == "canceled" && (s.PeriodEndsAt == nil || !now.Before(*s.PeriodEndsAt)) {
+		return true
+	}
+	c := s.ScheduledChange
+	return c != nil && c.Action == "cancel" && !now.Before(c.EffectiveAt)
+}
+
+// BillingCycle is how often a subscription renews.
+type BillingCycle struct {
 	Interval  string `json:"interval"`
 	Frequency int    `json:"frequency"`
 }
 
-type scheduledChange struct {
+// ScheduledChange is a pause, resume or cancellation that Paddle will apply later.
+type ScheduledChange struct {
 	Action      string    `json:"action"`
 	EffectiveAt time.Time `json:"effective_at"`
 }
 
-type transaction struct {
+// Transaction is one completed payment.
+type Transaction struct {
 	ID             string   `json:"id"`
 	Status         string   `json:"status"`
 	CustomerID     string   `json:"customer_id"`
@@ -161,9 +184,12 @@ func parseEvent(body []byte) (*event, error) {
 				ProductID string `json:"product_id"`
 			} `json:"price"`
 		} `json:"items"`
-		BillingCycle    *billingCycle    `json:"billing_cycle"`
-		NextBilledAt    *time.Time       `json:"next_billed_at"`
-		ScheduledChange *scheduledChange `json:"scheduled_change"`
+		BillingCycle  *BillingCycle `json:"billing_cycle"`
+		NextBilledAt  *time.Time    `json:"next_billed_at"`
+		CurrentPeriod struct {
+			EndsAt *time.Time `json:"ends_at"`
+		} `json:"current_billing_period"`
+		ScheduledChange *ScheduledChange `json:"scheduled_change"`
 		BilledAt        *time.Time       `json:"billed_at"`
 		CurrencyCode    string           `json:"currency_code"`
 		Details         struct {
@@ -185,15 +211,16 @@ func parseEvent(body []byte) (*event, error) {
 	}
 	ev := &event{ID: in.ID, Type: in.Type, OccurredAt: in.OccurredAt, ResourceID: data.ID, dir: dir}
 	if dir == transactions {
-		ev.state = transaction{
+		ev.state = Transaction{
 			ID: data.ID, Status: data.Status, CustomerID: data.CustomerID, SubscriptionID: data.SubscriptionID,
 			PriceIDs: priceIDs, Currency: data.CurrencyCode, GrandTotal: data.Details.Totals.GrandTotal,
 			BilledAt: data.BilledAt, OccurredAt: in.OccurredAt,
 		}
 	} else {
-		ev.state = subscription{
+		ev.state = Subscription{
 			ID: data.ID, Status: data.Status, CustomerID: data.CustomerID, PriceIDs: priceIDs, ProductIDs: productIDs,
-			BillingCycle: data.BillingCycle, NextBilledAt: data.NextBilledAt, ScheduledChange: data.ScheduledChange,
+			BillingCycle: data.BillingCycle, NextBilledAt: data.NextBilledAt,
+			PeriodEndsAt: data.CurrentPeriod.EndsAt, ScheduledChange: data.ScheduledChange,
 			OccurredAt: in.OccurredAt,
 		}
 	}
