@@ -1526,6 +1526,110 @@
       ],
       "limitations": "AVA outlines in WineGIS are reference boundaries from the TTB AVA Map Explorer; the legal definitions in 27 CFR Part 9 take precedence. Producer and vineyard coverage is partial and does not represent ownership."
     },
+    "paso-robles": {
+      "title": "Paso Robles wine map: the AVA and its 11 districts",
+      "description": "Explore the Paso Robles AVA and its 11 nested districts, from Adelaida to San Juan Creek, on an interactive wine map.",
+      "intro": "Paso Robles is an AVA in San Luis Obispo County on California's Central Coast. Eleven smaller AVAs, all established in 2014, divide it into named districts.",
+      "sections": [
+        {
+          "title": "Read the eleven districts",
+          "text": "The districts are Adelaida, Creston, El Pomar, Estrella, Geneseo, Highlands, Willow Creek, San Juan Creek, San Miguel, Santa Margarita Ranch and Templeton Gap. Each has its own federal definition inside the wider AVA. The names mark places, not quality grades."
+        },
+        {
+          "title": "Close to the ocean, with cold nights",
+          "text": "The Paso Robles Wine Country Alliance puts the western boundary six miles from the Pacific and describes a wider swing between day and night temperatures than in any other California appellation."
+        },
+        {
+          "title": "Look at the scale",
+          "text": "The Alliance counts 612,000 acres in the AVA and more than 40,000 acres of wine grapes. Most of the area inside the outline is therefore not vineyard. It also reports more than 30 soil series, with calcareous soils common."
+        }
+      ],
+      "limitations": "AVA outlines here come from the UC Davis American Viticultural Areas Project, drawn from the wording of 27 CFR Part 9 and simplified for the map; the regulation takes precedence. They do not show planted land or ownership, and producers in this region are not yet listed."
+    },
+    "santa-barbara": {
+      "title": "Santa Barbara wine map: Sta. Rita Hills and Santa Ynez",
+      "description": "See Santa Maria Valley, Santa Ynez Valley, Sta. Rita Hills and Santa Barbara County's other AVAs on an interactive wine map.",
+      "intro": "Santa Barbara County on California's Central Coast has seven AVAs on this map: Santa Maria Valley in the north, Alisos Canyon, and Santa Ynez Valley with four smaller AVAs inside it.",
+      "sections": [
+        {
+          "title": "Valleys that run east to west",
+          "text": "Santa Barbara Vintners points out that the valleys here run east to west instead of north to south, because the Santa Ynez and San Rafael mountain ranges are transverse too. Zoom in on Santa Ynez Valley to follow that direction."
+        },
+        {
+          "title": "Four AVAs inside Santa Ynez Valley",
+          "text": "From west to east they are Sta. Rita Hills, Ballard Canyon, Los Olivos District and Happy Canyon of Santa Barbara. Alisos Canyon and Santa Maria Valley are outside Santa Ynez Valley. A nested AVA is a more specific place, not a higher grade."
+        },
+        {
+          "title": "Sta. Rita Hills",
+          "text": "This AVA lies in the cooler western part of Santa Ynez Valley. The vintners describe foggy mornings, ocean breezes from early afternoon, and sedimentary soils with patches of diatomaceous earth and limestone. Pinot Noir and Chardonnay lead its list of cool-climate grapes."
+        }
+      ],
+      "limitations": "AVA outlines here come from the UC Davis American Viticultural Areas Project, drawn from the wording of 27 CFR Part 9 and simplified for the map; the regulation takes precedence. They do not show planted land or ownership, and producers in this region are not yet listed."
+    },
+    "walla-walla-valley": {
+      "title": "Walla Walla Valley wine map: AVA and The Rocks District",
+      "description": "Explore the Walla Walla Valley AVA across Washington and Oregon, and The Rocks District inside it, on an interactive wine map.",
+      "intro": "The Walla Walla Valley AVA, established in 1984, crosses the border between southeast Washington and northeast Oregon. It sits inside the much larger Columbia Valley AVA.",
+      "sections": [
+        {
+          "title": "One AVA, two states",
+          "text": "The state line runs through the AVA. The Washington State Wine Commission's profile counts 2,933 acres under vine, of which 1,672 are in Washington. It names Cabernet Sauvignon, Merlot and Syrah as the main varieties."
+        },
+        {
+          "title": "The Rocks District of Milton-Freewater",
+          "text": "This smaller AVA was established in 2015 and lies entirely on the Oregon side. The Oregon Wine Board lists basalt cobblestone gravels among the valley's four soil types, along with loess over flood sediments, thick loess over basalt and very thin loess on basalt."
+        },
+        {
+          "title": "Dry west, wetter east",
+          "text": "Average annual precipitation rises from about 9 inches in the west to 22 inches at the eastern border, according to the Washington profile. Compare the two ends of the outline on the satellite map."
+        }
+      ],
+      "limitations": "AVA outlines here come from the UC Davis American Viticultural Areas Project, drawn from the wording of 27 CFR Part 9 and simplified for the map; the regulation takes precedence. They do not show planted land or ownership, and producers in this region are not yet listed."
+    },
+    "finger-lakes": {
+      "title": "Finger Lakes wine map: Seneca Lake and Cayuga Lake AVAs",
+      "description": "Explore New York's Finger Lakes AVA with the Seneca Lake and Cayuga Lake AVAs inside it on an interactive wine map.",
+      "intro": "The Finger Lakes AVA in New York State takes its name from a group of long, narrow lakes. It was established in 1982 and is best known for Riesling.",
+      "sections": [
+        {
+          "title": "Two lakes with their own AVA",
+          "text": "Cayuga Lake became an AVA in 1988 and Seneca Lake in 2003. Both are inside the Finger Lakes AVA. The other lakes in the region do not have an AVA of their own."
+        },
+        {
+          "title": "Why vineyards follow the water",
+          "text": "The Finger Lakes Wine Alliance explains that the deep lakes moderate the temperature in this cool-climate region. Zoom in to see how the outlines of the two smaller AVAs follow the shores of their lakes."
+        },
+        {
+          "title": "Grapes and rock",
+          "text": "The Alliance reports 10,790 producing acres, with 832 acres of Riesling, and also names Chardonnay, Gewurztraminer, Cabernet Franc and Pinot Noir. The New York Wine & Grape Foundation describes Devonian bedrock, mostly grey shales and silty limestone."
+        }
+      ],
+      "limitations": "AVA outlines here come from the UC Davis American Viticultural Areas Project, drawn from the wording of 27 CFR Part 9 and simplified for the map; the regulation takes precedence. They do not show planted land or ownership, and producers in this region are not yet listed."
+    },
+    "us-ava-map": {
+      "title": "US AVA wine map: 276 American Viticultural Areas",
+      "description": "Search and compare 276 American Viticultural Areas in 34 states, from the Columbia Valley to Long Island, on one interactive map.",
+      "intro": "An American Viticultural Area, or AVA, is a grape-growing region with a name and boundary set by federal regulation. This map shows 276 of them in 34 states, more than half of them wholly or partly in California.",
+      "sections": [
+        {
+          "title": "What an AVA on a label means",
+          "text": "Under 27 CFR 4.25, at least 85 percent of a wine with an AVA on its label must come from grapes grown inside that AVA. The rule describes origin. It does not rank quality."
+        },
+        {
+          "title": "Large areas and the smaller ones inside",
+          "text": "AVAs can sit inside one another. The Central Coast holds Paso Robles, which holds 11 districts of its own. Select an AVA to see which larger ones contain it, then follow the links between them."
+        },
+        {
+          "title": "Find any AVA by name",
+          "text": "Type a name such as Texas Hill Country, Monticello or Long Island in the search box, or open the AVA list. Napa, Sonoma, the Willamette Valley, Paso Robles, Santa Barbara, Walla Walla and the Finger Lakes have their own entries in the region menu."
+        },
+        {
+          "title": "What is still missing",
+          "text": "The TTB listed 281 AVAs in December 2026. Five established in 2025 and 2026 are not in the source data yet: Tryon Foothills, Nashoba Valley, Nine Lakes of East Tennessee, Columbia Hills and Conneaut Creek."
+        }
+      ],
+      "limitations": "AVA outlines are references: the TTB AVA Map Explorer for Napa, Sonoma and Willamette, and the UC Davis American Viticultural Areas Project, simplified for the map, for the rest. 27 CFR Part 9 takes precedence. An outline is not planted land or ownership."
+    },
     "alsace": {
       "title": "Alsace Wine Map: All 51 Grand Cru Sites in 3D",
       "description": "Find all 51 Grand Cru appellations on this Alsace wine map in 3D. See how they relate to Crémant d'Alsace and the 13 communal denominations.",

@@ -100,6 +100,38 @@ export const REGION_GUIDES = [
     {name:'TTB · AVA Map Explorer', url:'https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer'},
     {name:'eCFR · 27 CFR 9.90 Willamette Valley', url:'https://www.ecfr.gov/current/title-27/section-9.90'},
   ]},
+  {slug:'paso-robles', reviewed:'2026-12-22', label:'파소 로블스 와인 지도', region:'paso-robles', sources:[
+    {name:'eCFR · 27 CFR 9.84 Paso Robles', url:'https://www.ecfr.gov/current/title-27/section-9.84'},
+    {name:"Paso Robles Wine Country Alliance · Geography & Climate", url:"https://pasowine.com/paso-robles/geography-climate/"},
+    {name:"Federal Register · 11 AVAs within Paso Robles (2014)", url:"https://govinfo.gov/content/pkg/FR-2014-10-09/pdf/2014-24169.pdf"},
+    {name:'UC Davis Library · American Viticultural Areas Project (CC0)', url:'https://github.com/UCDavisLibrary/ava'},
+  ]},
+  {slug:'santa-barbara', reviewed:'2026-12-22', label:'샌타바버라 와인 지도', region:'santa-barbara', sources:[
+    {name:"Santa Barbara Vintners · Wine growing areas", url:"https://sbcountywines.com/areas-avas/"},
+    {name:"Santa Barbara Vintners · Sta. Rita Hills", url:"https://www.sbcountywines.com/sta-rita-hills/"},
+    {name:'eCFR · 27 CFR 9.54 Santa Ynez Valley', url:'https://www.ecfr.gov/current/title-27/section-9.54'},
+    {name:'eCFR · 27 CFR 9.28 Santa Maria Valley', url:'https://www.ecfr.gov/current/title-27/section-9.28'},
+    {name:'UC Davis Library · American Viticultural Areas Project (CC0)', url:'https://github.com/UCDavisLibrary/ava'},
+  ]},
+  {slug:'walla-walla-valley', reviewed:'2026-12-22', label:'왈라왈라 밸리 와인 지도', region:'walla-walla', sources:[
+    {name:"Washington State Wine Commission · Walla Walla Valley AVA profile", url:"https://www.washingtonwine.org/wp-content/uploads/2021/01/AVA-Profiles_Walla-Walla-Valley.pdf"},
+    {name:"Oregon Wine Board · Walla Walla Valley", url:"https://trade.oregonwine.org/?p=27341"},
+    {name:'eCFR · 27 CFR 9.91 Walla Walla Valley', url:'https://www.ecfr.gov/current/title-27/section-9.91'},
+    {name:'eCFR · 27 CFR 9.249 The Rocks District of Milton-Freewater', url:'https://www.ecfr.gov/current/title-27/section-9.249'},
+    {name:'UC Davis Library · American Viticultural Areas Project (CC0)', url:'https://github.com/UCDavisLibrary/ava'},
+  ]},
+  {slug:'finger-lakes', reviewed:'2026-12-22', label:'핑거 레이크스 와인 지도', region:'finger-lakes', sources:[
+    {name:"Finger Lakes Wine Alliance · Quick facts", url:"https://fingerlakeswinealliance.com/quick-facts/"},
+    {name:"New York Wine & Grape Foundation · Finger Lakes", url:"https://newyorkwines.org/avas/finger-lakes/"},
+    {name:'eCFR · 27 CFR 9.34 Finger Lakes', url:'https://www.ecfr.gov/current/title-27/section-9.34'},
+    {name:'UC Davis Library · American Viticultural Areas Project (CC0)', url:'https://github.com/UCDavisLibrary/ava'},
+  ]},
+  {slug:'us-ava-map', reviewed:'2026-12-22', label:'미국 AVA 와인 지도', region:'us-ava', sources:[
+    {name:"TTB · List of AVAs", url:"https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/list-of-avas"},
+    {name:"27 CFR 4.25 · Appellations of origin", url:"https://www.law.cornell.edu/cfr/text/27/4.25"},
+    {name:'eCFR · 27 CFR Part 9 Subpart C', url:'https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-9/subpart-C'},
+    {name:'UC Davis Library · American Viticultural Areas Project (CC0)', url:'https://github.com/UCDavisLibrary/ava'},
+  ]},
   {slug:'alsace', reviewed:'2026-12-22', label:'알자스 와인 지도', region:'alsace', sources:[
     {name:"CIVA · Grands Crus d’Alsace", url:"https://www.vinsalsace.com/fr/grands-crus/"},
     {name:"Alsace grand cru · Joint specification (BO Agri, amended 9 May 2022)", url:"https://info.agriculture.gouv.fr/boagri/document_administratif-4cec3ff9-abd4-4253-a1db-245ddd809faa/telechargement"},

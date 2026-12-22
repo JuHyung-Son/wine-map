@@ -40,7 +40,7 @@ export interface ViewportSource { id: string; url: string; extent: BBox; minzoom
 
 const AVA_ID = "ava";
 /** Any US view: the server owns the AVA file, so its exact extent is not known here. */
-const AVA_SOURCE: ViewportSource = { id: AVA_ID, url: "/api/avas/geojson", extent: [-126, 24, -66, 50], minzoom: 0, maxzoom: 24 };
+const AVA_SOURCE: ViewportSource = { id: AVA_ID, url: "/api/avas/geojson", extent: [-161, 18, -66, 50], minzoom: 0, maxzoom: 24 };
 
 /** GeoJSON files that wait until the view comes near them, with the zooms at which a layer draws them. */
 export const VIEWPORT_SOURCES: ViewportSource[] = [

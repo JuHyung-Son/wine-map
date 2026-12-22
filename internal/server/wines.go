@@ -356,7 +356,7 @@ func (s *Server) resolvePlace(ref string) (Place, error) {
 // named vineyards across the supported US regions (for example Napa and Sonoma).
 func (s *Server) placeIn(ref, region string) (Place, error) {
 	p, err := s.resolvePlace(ref)
-	usRegion := func(r string) bool { return r == "napa" || r == "sonoma" || r == "willamette" }
+	usRegion := func(r string) bool { return slices.Contains(avaRegions, r) }
 	crossUS := (p.Kind == "vineyard" || p.Kind == "ava") && usRegion(region) && usRegion(p.Region)
 	// A winery can make wines in several protected origins in the same country.
 	crossOrigin := false
@@ -379,7 +379,7 @@ func (s *Server) placeIn(ref, region string) (Place, error) {
 }
 
 func knownRegion(r string) bool {
-	if r == "barossa" || r == "hunter" || r == "mclaren-vale" || r == "margaret-river" || r == "yarra-valley" || r == "tasmania" || r == "adelaide-hills" || r == "great-southern" || r == "barolo" || r == "barbaresco" || r == "chianti-classico" || r == "etna" || r == "ribera" || r == "galicia" || r == "napa" || r == "sonoma" || r == "willamette" {
+	if r == "barossa" || r == "hunter" || r == "mclaren-vale" || r == "margaret-river" || r == "yarra-valley" || r == "tasmania" || r == "adelaide-hills" || r == "great-southern" || r == "barolo" || r == "barbaresco" || r == "chianti-classico" || r == "etna" || r == "ribera" || r == "galicia" || slices.Contains(avaRegions, r) {
 		return true
 	}
 	for _, v := range placeRegion {

@@ -46,7 +46,7 @@ var workers = flag.Int("workers", 20, "parallel tile checks/downloads")
 func main() {
 	flag.Parse()
 	if flag.NArg() == 0 || *workers < 1 {
-		log.Fatal("usage: terrain-archives [-input dir] ribera rioja galicia priorat italy napa sonoma willamette")
+		log.Fatal("usage: terrain-archives [-input dir] ribera rioja galicia priorat italy napa sonoma willamette paso-robles santa-barbara walla-walla finger-lakes")
 	}
 	for _, dir := range []string{cache, ".data/build"} {
 		if err := os.MkdirAll(dir, 0755); err != nil {
@@ -85,7 +85,11 @@ func addresses(a archive, detail []box) []tiles.Tile {
 }
 
 func isAVA(name string) bool {
-	return name == "napa" || name == "sonoma" || name == "willamette"
+	switch name {
+	case "napa", "sonoma", "willamette", "paso-robles", "santa-barbara", "walla-walla", "finger-lakes":
+		return true
+	}
+	return false
 }
 
 func plan(name string) (archive, []tiles.Tile, error) {

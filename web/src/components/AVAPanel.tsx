@@ -4,8 +4,8 @@ import type { AVA } from "../api";
 import { Close, PanelShell } from "./ExtraPanel";
 import { ItemActions } from "./Library";
 
-export function AVAPanel({ entry: e, entries, accessed, onPick, onZoom, wines, ...shell }: {
- wines?: ReactNode; entry: AVA; entries: AVA[]; accessed: string; onPick: (id: string) => void;
+export function AVAPanel({ entry: e, entries, accessed, nationalAccessed, onPick, onZoom, wines, ...shell }: {
+ wines?: ReactNode; entry: AVA; entries: AVA[]; accessed: string; nationalAccessed?: string; onPick: (id: string) => void;
  onZoom: () => void; collapsed: boolean; onClose: () => void; onToggle: () => void;
 }) {
  const locale = useLocale();
@@ -31,9 +31,11 @@ export function AVAPanel({ entry: e, entries, accessed, onPick, onZoom, wines, .
   </section>}
   {wines}
   <section className="place-sec"><h3>{translate("출처")}</h3>
-   <span className="trust ok">{translate("공식 자료")}</span>{" "}<a href={e.source_url} target="_blank" rel="noopener noreferrer">TTB · 27 CFR {e.cfr}</a>
+   <span className="trust ok">{translate("공식 자료")}</span>{" "}<a href={e.source_url} target="_blank" rel="noopener noreferrer">27 CFR {e.cfr}</a>
    <p className="note">{translate("참고용 경계입니다. 법적 경계는 27 CFR Part 9의 설명이 우선합니다.")}</p>
-   <p className="note">TTB AVA Map Explorer · CC0 · {translate("확인:")} {accessed.slice(0,10)}</p>
+   {e.source === "uc-davis"
+    ? <p className="note"><a href="https://github.com/UCDavisLibrary/ava" target="_blank" rel="noopener noreferrer">UC Davis Library · AVA Project</a> · CC0 · {translate("규정 문구를 바탕으로 그린 경계를 지도용으로 단순화했습니다.")} {translate("확인:")} {(nationalAccessed ?? accessed).slice(0,10)}</p>
+    : <p className="note">TTB AVA Map Explorer · CC0 · {translate("확인:")} {accessed.slice(0,10)}</p>}
   </section>
  </PanelShell>;
 }

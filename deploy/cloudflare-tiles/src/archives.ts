@@ -20,6 +20,10 @@ export const ATTRIBUTION: Record<string, string> = {
   "ava-terrain-napa": "USGS 3DEP",
   "ava-terrain-sonoma": "USGS 3DEP",
   "ava-terrain-willamette": "USGS 3DEP",
+  "ava-terrain-paso-robles": "USGS 3DEP",
+  "ava-terrain-santa-barbara": "USGS 3DEP",
+  "ava-terrain-walla-walla": "USGS 3DEP",
+  "ava-terrain-finger-lakes": "USGS 3DEP",
   "ribera-terrain": MAPZEN,
   "rioja-terrain": MAPZEN,
   "galicia-terrain": MAPZEN,
@@ -39,6 +43,7 @@ export const ATTRIBUTION: Record<string, string> = {
 const TERRAIN_512 = new Set([
   "terrain", "bordeaux-terrain", "france-terrain-unified",
   "ava-terrain-napa", "ava-terrain-sonoma", "ava-terrain-willamette", "priorat-terrain",
+  "ava-terrain-paso-robles", "ava-terrain-santa-barbara", "ava-terrain-walla-walla", "ava-terrain-finger-lakes",
 ]);
 
 export const terrainTileSize = (name: string) => (TERRAIN_512.has(name) ? 512 : 256);

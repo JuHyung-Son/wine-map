@@ -85,6 +85,7 @@ var Regions = []string{
 	"provence", "sud-ouest", "savoie", "corse", "napa", "sonoma", "willamette", "priorat", "ribera", "rioja", "galicia",
 	"barolo", "barbaresco", "chianti-classico", "barossa", "adelaide-hills", "hunter", "mclaren-vale", "margaret-river",
 	"yarra-valley", "tasmania", "great-southern", "etna",
+	"paso-robles", "santa-barbara", "walla-walla", "finger-lakes", "us-ava",
 }
 
 // reserved slugs are pages and files of the site, or names it may need.

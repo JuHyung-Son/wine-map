@@ -1437,6 +1437,110 @@
       ],
       "limitations": "WineGISのAVA境界はTTB AVA Map Explorerの参照境界であり、法的な定義は27 CFR Part 9が優先します。生産者と畑の情報は一部のみで、所有を示すものではありません。"
     },
+    "paso-robles": {
+      "title": "パソ・ロブレス ワイン地図：AVAと11の地区",
+      "description": "パソ・ロブレスAVAと、AdelaidaからSan Juan Creekまでの11地区を地図で探索。",
+      "intro": "パソ・ロブレスは、カリフォルニアのセントラル・コースト、サンルイスオビスポ郡にあるAVAです。2014年に認定された11の小さなAVAが、この地域を名前のある地区に分けています。",
+      "sections": [
+        {
+          "title": "11の地区を読む",
+          "text": "地区はAdelaida、Creston、El Pomar、Estrella、Geneseo、Highlands、Willow Creek、San Juan Creek、San Miguel、Santa Margarita Ranch、Templeton Gapです。いずれも広いAVAの中で独自の連邦定義を持ちます。名前は場所を示すもので、品質の格付ではありません。"
+        },
+        {
+          "title": "海に近く、夜は冷える",
+          "text": "Paso Robles Wine Country Allianceによると、西の境界は太平洋から6マイルにあり、昼夜の気温差はカリフォルニアのどの産地よりも大きいとされています。"
+        },
+        {
+          "title": "規模を見る",
+          "text": "同団体はAVAの面積を612,000エーカー、ワイン用ブドウ畑を40,000エーカー以上としています。境界の内側の大半は畑ではありません。土壌は30種類を超え、石灰質土壌がよく見られます。"
+        }
+      ],
+      "limitations": "この産地のAVA境界は、UC Davis AVA Projectが27 CFR Part 9の文言をもとに描いた資料を地図用に簡略化したもので、法的な定義は規則が優先します。実際の植栽地や所有の境界ではなく、この産地の生産者はまだ収録していません。"
+    },
+    "santa-barbara": {
+      "title": "サンタ・バーバラ ワイン地図：Sta. Rita Hillsとサンタ・イネズ",
+      "description": "Santa Maria Valley、Santa Ynez Valley、Sta. Rita Hillsなど、サンタ・バーバラ郡のAVAを地図で探索。",
+      "intro": "カリフォルニアのセントラル・コーストにあるサンタ・バーバラ郡には、この地図で7つのAVAがあります。北のSanta Maria Valley、Alisos Canyon、そして内側に4つの小さなAVAを持つSanta Ynez Valleyです。",
+      "sections": [
+        {
+          "title": "東西に延びる谷",
+          "text": "Santa Barbara Vintnersは、この地の谷が南北ではなく東西に延びると説明しています。サンタ・イネズ山脈とサン・ラファエル山脈も同じ向きに横たわるためです。Santa Ynez Valleyを拡大して、その向きをたどってみましょう。"
+        },
+        {
+          "title": "Santa Ynez Valleyの中の4つのAVA",
+          "text": "西からSta. Rita Hills、Ballard Canyon、Los Olivos District、Happy Canyon of Santa Barbaraです。Alisos CanyonとSanta Maria ValleyはSanta Ynez Valleyの外にあります。内側のAVAはより具体的な場所を示すもので、上位の格付ではありません。"
+        },
+        {
+          "title": "Sta. Rita Hills",
+          "text": "Santa Ynez Valleyの涼しい西部にあるAVAです。生産者団体は、霧の多い朝、午後早くからの海風、珪藻土と石灰岩が混じる堆積土壌を特徴に挙げています。冷涼な気候の品種では、ピノ・ノワールとシャルドネを最初に挙げています。"
+        }
+      ],
+      "limitations": "この産地のAVA境界は、UC Davis AVA Projectが27 CFR Part 9の文言をもとに描いた資料を地図用に簡略化したもので、法的な定義は規則が優先します。実際の植栽地や所有の境界ではなく、この産地の生産者はまだ収録していません。"
+    },
+    "walla-walla-valley": {
+      "title": "ワラワラ・ヴァレー ワイン地図：AVAとThe Rocks District",
+      "description": "ワシントンとオレゴンにまたがるワラワラ・ヴァレーAVAと、その中のThe Rocks Districtを地図で探索。",
+      "intro": "1984年に認定されたワラワラ・ヴァレーAVAは、ワシントン州南東部とオレゴン州北東部の州境をまたぎます。はるかに広いColumbia Valley AVAの中にあります。",
+      "sections": [
+        {
+          "title": "1つのAVA、2つの州",
+          "text": "州境がAVAの中を通っています。ワシントン州ワイン委員会の資料では、ブドウ畑は2,933エーカーで、そのうち1,672エーカーがワシントン側です。主な品種はカベルネ・ソーヴィニヨン、メルロー、シラーです。"
+        },
+        {
+          "title": "The Rocks District of Milton-Freewater",
+          "text": "2015年に認定された小さなAVAで、全体がオレゴン側にあります。オレゴン・ワイン委員会は、この谷の土壌を4つに分けています。玄武岩の丸石の礫、洪水堆積物の上のレス、玄武岩の上の厚いレス、玄武岩の上のごく薄いレスです。"
+        },
+        {
+          "title": "乾いた西、雨の多い東",
+          "text": "ワシントン州の資料によると、年間平均降水量は西部の約9インチから東の境界の22インチまで増えます。衛星地図で境界の両端を比べてみましょう。"
+        }
+      ],
+      "limitations": "この産地のAVA境界は、UC Davis AVA Projectが27 CFR Part 9の文言をもとに描いた資料を地図用に簡略化したもので、法的な定義は規則が優先します。実際の植栽地や所有の境界ではなく、この産地の生産者はまだ収録していません。"
+    },
+    "finger-lakes": {
+      "title": "フィンガー・レイクス ワイン地図：Seneca LakeとCayuga LakeのAVA",
+      "description": "ニューヨーク州のフィンガー・レイクスAVAと、その中のSeneca Lake、Cayuga Lake AVAを地図で探索。",
+      "intro": "ニューヨーク州のフィンガー・レイクスAVAは、細長い湖の集まりから名付けられました。1982年に認定され、リースリングで最もよく知られています。",
+      "sections": [
+        {
+          "title": "独自のAVAを持つ2つの湖",
+          "text": "Cayuga Lakeは1988年、Seneca Lakeは2003年にAVAになりました。どちらもフィンガー・レイクスAVAの中にあります。この地域のほかの湖には独自のAVAがありません。"
+        },
+        {
+          "title": "畑が水辺に沿う理由",
+          "text": "Finger Lakes Wine Allianceは、深い湖が冷涼なこの地域の気温を和らげると説明しています。地図を拡大すると、2つの小さなAVAの境界が湖岸に沿う様子が見えます。"
+        },
+        {
+          "title": "品種と岩石",
+          "text": "同団体は、生産中の畑を10,790エーカー、うちリースリングを832エーカーとし、シャルドネ、ゲヴュルツトラミネール、カベルネ・フラン、ピノ・ノワールも主要品種に挙げています。New York Wine & Grape Foundationは、基盤岩をデボン紀の灰色頁岩とシルト質石灰岩と説明しています。"
+        }
+      ],
+      "limitations": "この産地のAVA境界は、UC Davis AVA Projectが27 CFR Part 9の文言をもとに描いた資料を地図用に簡略化したもので、法的な定義は規則が優先します。実際の植栽地や所有の境界ではなく、この産地の生産者はまだ収録していません。"
+    },
+    "us-ava-map": {
+      "title": "米国AVA ワイン地図：276の公認ブドウ栽培地域",
+      "description": "コロンビア・ヴァレーからロングアイランドまで、34州276のAVAを1つの地図で検索・比較。",
+      "intro": "AVA(American Viticultural Area)は、連邦規則が名前と境界を定めたブドウ栽培地域です。この地図は34州の276か所を示し、半数以上は全部または一部がカリフォルニアにあります。",
+      "sections": [
+        {
+          "title": "ラベルのAVAが意味すること",
+          "text": "27 CFR 4.25により、ラベルにAVAを記すワインは、そのAVA内で栽培されたブドウを85パーセント以上使う必要があります。この規則は原産地を示すもので、品質の順位を付けるものではありません。"
+        },
+        {
+          "title": "広い地域と、その中の小さな地域",
+          "text": "AVAは重なり合うことがあります。Central Coastの中にパソ・ロブレスがあり、その中にさらに11の地区があります。AVAを選ぶと、どの広いAVAに含まれるかが分かり、リンクで行き来できます。"
+        },
+        {
+          "title": "名前でAVAを探す",
+          "text": "検索欄にTexas Hill Country、Monticello、Long Islandなどの名前を入力するか、AVAの一覧を開いてください。ナパ、ソノマ、ウィラメット・ヴァレー、パソ・ロブレス、サンタ・バーバラ、ワラワラ、フィンガー・レイクスは産地メニューに個別にあります。"
+        },
+        {
+          "title": "まだない地域",
+          "text": "TTBの一覧には、2026年12月時点で281のAVAがあります。2025〜2026年に認定されたTryon Foothills、Nashoba Valley、Nine Lakes of East Tennessee、Columbia Hills、Conneaut Creekの5か所は、元の資料にまだないため収録していません。"
+        }
+      ],
+      "limitations": "AVA境界は参照用です。ナパ・ソノマ・ウィラメットはTTB AVA Map Explorer、その他はUC Davis AVA Projectの資料を地図用に簡略化しました。法的な定義は27 CFR Part 9が優先し、境界は実際の植栽地や所有範囲ではありません。"
+    },
     "alsace": {
       "title": "アルザス ワイン地図：3Dのグラン・クリュ51",
       "description": "3Dのアルザス グラン・クリュ地図。グラン・クリュのアペラシオン51、アルザスとクレマン・ダルザス、コミューンの地理的名称13を案内します。",

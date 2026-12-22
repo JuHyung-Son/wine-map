@@ -23,6 +23,7 @@ it('translates AVA controls and elevation summaries',()=>{
 });
 
 import { avaLayers } from './map/style';
+import { US_REGIONS } from './regions/us';
 it('paints each dissolved region once and keeps original AVAs as hit targets',()=>{
  for(const id of ['napa','willamette','sonoma'] as const){
   const layers=avaLayers(REGIONS[id],true,['ava-9-134']);
@@ -32,7 +33,7 @@ it('paints each dissolved region once and keeps original AVAs as hit targets',()
   expect(parent.maxzoom).toBe(10.5);expect(local.minzoom).toBe(8);
   expect(layers.find(l=>l.id==='ava-fill')?.paint).toEqual({'fill-opacity':0});
   const fill=layers.find(l=>l.id==='ava-region-fill')?.paint;
-  expect(fill).toMatchObject({'fill-color':['match',['get','region'],'napa','#b46149','sonoma','#c99850','willamette','#a35e71','#a6a09a']});
+  expect(fill).toMatchObject({'fill-color':['match',['get','region'],'napa','#b46149','sonoma','#c99850','willamette','#a35e71',...Object.values(US_REGIONS).flatMap(r=>[r.id,r.avaColor]),'#a6a09a']});
   expect(fill).toMatchObject({'fill-opacity':['interpolate',['linear'],['zoom'],8,.43,9,.42,13,.25,17,.1]});
   expect(layers.find(l=>l.id==='ava-selected-fill')).toBeUndefined(); // Shared retained selection fill replaces regional stacking.
   expect(avaLayers(REGIONS[id],false,[]).every(l=>l.layout?.visibility==='none')).toBe(true);
