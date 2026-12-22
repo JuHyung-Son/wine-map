@@ -4,6 +4,7 @@ import { LngLatBounds, Map, Marker, NavigationControl, setWorkerUrl } from "mapl
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { wineryCopy } from "../locales/winery";
+import { collapseAttribution } from "../map/attribution";
 import { idsFilter } from "../map/style";
 import { solarPosition } from "../map/sunlight";
 import { estateStyle, loadSites, terrain, type Site } from "./estate";
@@ -50,6 +51,7 @@ function Winery({sites}: {sites: Site[]}) {
       container: element, style: estateStyle(location.origin), center: sites[1].center,
       zoom: 12, minZoom: 10, maxZoom: 17, pitch: 38, attributionControl: {compact: true},
     });
+    collapseAttribution(m);
     m.addControl(new NavigationControl({visualizePitch: true}));
     for (const site of sites) {
       const button = document.createElement("button");

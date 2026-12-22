@@ -3,6 +3,7 @@ import type { SunlightState } from "./sunlight";
 import { applySunlight, clearSunlight } from "./sunlightLayer";
 import { viewportRegion } from "./regionViewport";
 import { shouldEnableTerrain } from "./terrainMode";
+import { collapseAttribution } from "./attribution";
 import {bindProducerScale,metricScale} from "./producerScale";
 import {bindSelection,type SelectionCache,type SelectionGeometry} from "./selection";
 import {bindVineyardViewport} from "./vineyardViewport";
@@ -426,15 +427,7 @@ export function MapView(props: Props) {
     // Start with compact credits so long multi-region attribution does not cover
     // map legends; users can reopen it. Fold again when entering phone layout.
     const mobileLayout = window.matchMedia("(max-width: 720px)");
-    const foldCredits = () => {
-      const credits = container.current?.querySelector<HTMLDetailsElement>(".maplibregl-ctrl-attrib");
-      if (credits) {
-        // A blank first-frame plan style has no attributions yet.
-        credits.classList.add("maplibregl-compact");
-        credits.classList.remove("maplibregl-compact-show");
-        credits.open = false;
-      }
-    };
+    const foldCredits = () => collapseAttribution(map);
     foldCredits();
     map.once("render", foldCredits);
     map.once("idle", foldCredits);
