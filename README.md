@@ -199,7 +199,7 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 - 두 스크립트 모두 `WINEMAP_BUCKET`, `WINEMAP_INSTANCE`, `WINEMAP_DISTRIBUTION`(terraform output)이 필요하고, 배포가 끝나면 바뀐 경로만 CloudFront에서 무효화한다. `release.sh`는 HTML 진입 경로와 `/api/*`, `upload-data.sh`는 `/tiles/*`·`/api/*`·`/data/*`를 비운다. 외부 지도 타일(`/ign/*`, 최대 30일)·글꼴(`/fonts/*`)·타일 생성 코드(`/tiles/*`, 1일)를 같은 URL에서 바꾼 릴리스는 해당 경로를 직접 무효화한다. 브라우저에 이미 저장된 사본은 무효화되지 않는다.
 - OS 보안 업데이트는 dnf-automatic, 서버 장애는 EC2 자동 복구.
 - 문의: `/contact` 폼 -> `POST /api/contact`(JSON, 내용 2,000자, 같은 IP 시간당 5건·하루 전체 200건, 숨은 필드로 봇 차단, IP는 저장하지 않음) -> 서버 `/srv/winemap/contact`에 파일로 쓰고 1분마다 S3 `contact/`로 옮김(1년 뒤 자동 삭제). S3 사본이 기록 원본이다. 읽기: `AWS_PROFILE=sonju0427 WINEMAP_BUCKET=... deploy/contacts.sh`(새 문의만 출력, `.data/contact-inbox`에 보관). 로컬 서버는 `-contact-dir`(기본 `.data/contact`).
-- 문의 메일: `contact_notify_email`을 넣고 apply하면 `contact/*.json` 생성을 Lambda가 받아 `no-reply@winegis.com`에서 운영자에게 일반 텍스트 메일을 보낸다. 답장 주소는 문의의 `reply`가 형식에 맞는 이메일일 때만 Reply-To로 붙는다. 수신 주소는 sensitive 변수이며 저장소, 예시, 클라이언트, 응답에 넣지 않는다. 비어 있으면 SES·Lambda·S3 알림을 만들지 않는다. `*.tfvars`는 gitignore다. 운영 적용은 별도 승인이며, 이 저장소의 배포 절차와 같이 plan을 확인한 뒤에만 한다.
+- 문의 메일: `contact_notify_email`을 넣고 apply하면 `contact/*.json` 생성을 Lambda가 받아 `no-reply@winegis.com`에서 운영자에게 일반 텍스트 메일을 보낸다. 답장 주소는 문의의 `reply`가 형식에 맞는 이메일일 때만 Reply-To로 붙는다. 수신 주소는 sensitive 변수이며 저장소, 예시, 클라이언트, 응답에 넣지 않는다. 비어 있으면 SES·Lambda·S3 알림을 만들지 않는다. 고객 온보딩 메일도 같은 경로를 쓰며 받는 사람은 `kind`로 정해진다([결제 후 온보딩](#결제-후-온보딩)). `*.tfvars`는 gitignore다. 운영 적용은 별도 승인이며, 이 저장소의 배포 절차와 같이 plan을 확인한 뒤에만 한다.
 
   ```sh
   cd deploy/terraform
@@ -270,12 +270,13 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 | `PADDLE_PRICE_PRO_MONTHLY`, `PADDLE_PRICE_PRO_YEARLY` | Winery Pro 가격 ID `pri_...` | 공개 |
 | `PADDLE_PRICE_IMPORTER_MONTHLY`, `PADDLE_PRICE_IMPORTER_YEARLY` | Importer Portfolio 가격 ID `pri_...` | 공개 |
 | `PADDLE_WEBHOOK_SECRET` | 웹훅 수신 대상(notification destination)의 비밀 키 | **비밀.** 응답·로그·저장소에 남기지 않는다 |
-| `PADDLE_DATA_DIR` | 구독·거래 상태를 저장할 디렉터리. 기본값 `.data/paddle` | 서버 내부 |
+| `PADDLE_DATA_DIR` | 구독·거래 상태와 고객 페이지(`tenants/`)를 저장할 디렉터리. 기본값 `.data/paddle` | 서버 내부 |
 
 - `GET /api/billing/config`는 공개 값만 반환한다. 토큰과 가격 ID 여섯 개가 모두 있고 토큰 접두어가 `PADDLE_ENV`와 맞을 때만 `enabled`가 `true`다. 그 외에는 화면에 구독 버튼 대신 무료 프리뷰 신청 버튼만 보인다.
 - `POST /api/paddle/webhook`은 `Paddle-Signature`를 검증한다. 서명이 틀리거나 5분을 벗어나면 401, 비밀 키가 없으면 503을 반환한다. Paddle은 2xx가 아닌 응답을 재전송한다.
-- 저장소는 `subscriptions/<sub_id>.json`과 `transactions/<txn_id>.json`에 최신 상태를, `events/<event_id>.json`에 처리한 이벤트를 둔다. 늦게 도착한 이전 이벤트는 최신 상태를 덮어쓰지 않는다. 구매자 이름과 이메일은 저장하지 않으므로 `customer_id`로 Paddle 대시보드에서 확인한다.
-- 결제해도 `/w/`나 `/p/` 페이지가 자동으로 생기지 않는다. 운영자가 `support@winegis.com`으로 안내한다.
+- 저장소는 `subscriptions/<sub_id>.json`과 `transactions/<txn_id>.json`에 최신 상태를, `events/<event_id>.json`에 처리한 이벤트를 둔다. 늦게 도착한 이전 이벤트는 최신 상태를 덮어쓰지 않는다. 취소 이벤트에는 결제 기간이 없으므로 마지막으로 받은 종료 시각을 `period_ends_at`에 유지한다. 이 세 디렉터리에는 구매자 이름과 이메일을 저장하지 않는다. 고객이 온보딩에서 입력한 이름과 이메일은 `tenants/<slug>.json`에 저장한다.
+- 구독 이벤트마다 운영자에게 메일을 한 번 보낸다. 메일 파일을 쓰지 못하면 500을 반환하고, Paddle이 재전송할 때 다시 시도한다.
+- 결제한 고객은 온보딩에서 `/w/{slug}` 페이지를 바로 만든다. `/p/` 페이지는 자동으로 생기지 않는다.
 
 로컬에서는 샌드박스 값을 셸에 넣고 서버를 띄운다. 샌드박스 가격 ID는 Paddle 샌드박스 대시보드의 **Catalog > Products**에 있다.
 
@@ -287,11 +288,50 @@ export PADDLE_PRICE_IMPORTER_MONTHLY=pri_... PADDLE_PRICE_IMPORTER_YEARLY=pri_..
 go run ./cmd/server
 ```
 
+#### 결제 후 온보딩
+
+1. 결제가 끝나면 `/business/onboarding?txn=<txn_id>`로 이동한다. 서버는 웹훅으로 저장한 거래를 확인한다. 웹훅이 아직 오지 않았으면 화면이 기다린다.
+2. 고객이 이름, 주소(slug), 산지, 삽입 도메인, 이메일 등을 입력하면 `/w/{slug}` 템플릿 지도가 바로 공개된다. 구독 하나에 페이지는 하나이며 갱신 결제로 새 페이지를 만들 수 없다.
+3. 고객은 공개 링크, 삽입 코드, 비공개 수정 링크를 화면과 환영 메일로 받는다. 운영자는 맞춤 작업에 필요한 내용을 모두 담은 메일을 `support@winegis.com`으로 받는다.
+4. 고객은 비공개 수정 링크로 언제든 정보를 바꾼다. slug는 바꿀 수 없다. 바뀐 내용은 운영자에게 메일로 알린다.
+
+- API: `GET·POST·PUT /api/onboarding`, 공개 정보만 주는 `GET /api/onboarding/site/{slug}`. 구현은 `internal/onboarding`이다.
+- `/w/{slug}`는 고객이 입력한 도메인에서만 iframe으로 열린다. `www.`가 붙은 주소는 별도 도메인으로 입력해야 한다. 다른 경로는 계속 같은 사이트에서만 열린다.
+- 메일은 문의와 같은 경로(`/srv/winemap/contact` -> S3 `contact/` -> Lambda)로 나간다. `kind`가 `onboarding`, `onboarding_edit`, `subscription`이면 `support@winegis.com`으로, `onboarding_welcome`이면 고객에게(Reply-To는 `support@winegis.com`) 보낸다. 메일 저장에 실패해도 페이지는 만들어지며, 화면이 수정 링크를 직접 보관하라고 안내한다.
+- 비공개 수정 링크는 비밀이다. 온보딩 메일 사본이 S3 `contact/`에 1년 남으므로 버킷 접근을 넓히지 않는다. `deploy/contacts.sh`는 화면에 토큰을 가려서 출력하고, 내려받은 `.data/contact-inbox` 파일에는 원문이 남는다.
+
+고객 페이지의 원본은 `<PADDLE_DATA_DIR>/tenants/<slug>.json` 파일 하나다(권한 0600). 서버는 요청마다 파일을 다시 읽으므로 고친 뒤 재시작하지 않는다.
+
+| 필드 | 뜻 |
+| --- | --- |
+| `slug`, `name`, `region`, `domains`, `email`, `website`, `notes`, `lang` | 고객이 입력한 값. `slug`는 파일 이름을 따른다 |
+| `plan` | 설정할 때의 요금제. 이후 요금제 변경은 구독 메일로 확인한다 |
+| `status` | 운영자가 정하는 값. `template`, `custom`, `inactive` 중 하나 |
+| `transaction_id`, `subscription_id`, `customer_id` | Paddle 연결 |
+| `manage_token` | 비공개 수정 링크의 토큰. **비밀.** 응답·로그·저장소에 남기지 않는다 |
+
+구독이 끝나면(취소 후 결제 기간 종료) 파일의 `status`와 관계없이 이용할 수 없음 화면이 나온다. 연체(`past_due`)는 계속 공개한다. 연체 끝에 취소되면 마지막으로 받은 결제 기간이 끝날 때까지 공개되므로, 바로 내리려면 `inactive`로 바꾼다. 해지한 고객이 다시 구독하면 `subscription_id`를 새 구독으로 바꿔 기존 주소를 살린다.
+
+맞춤 페이지를 내보내는 순서:
+
+1. `web/w/demo.html`처럼 `web/w/{slug}.html`을 만들고 `web/vite.config.ts`의 `input`에 추가해 배포한다. 이 단계에서는 템플릿이 계속 보인다.
+2. 서버에서 상태를 바꾼다. 페이지를 내릴 때는 `custom` 대신 `inactive`를 쓴다.
+
+   ```sh
+   sudo -u winemap sed -i -E 's/"status": *"[a-z]+"/"status":"custom"/' /srv/winemap/paddle/tenants/<slug>.json
+   ```
+
+3. `https://winegis.com/w/{slug}`를 열어 확인한다. `status`가 `custom`인데 HTML 파일이 없으면 템플릿이 나온다. 값이나 JSON이 잘못되면 그 페이지만 404가 되고 서버 로그에 이유가 남는다.
+
+`custom`으로 바꾼 뒤에는 고객이 이름과 산지를 고쳐도 페이지에 반영되지 않고 요청 메일로만 온다. 도메인, 이메일, 웹사이트, 요청 사항은 바로 저장된다.
+
+**배포 순서: Terraform apply가 코드 배포보다 먼저다.** `plan -out`에서 EC2 교체가 없는지 확인하고 승인받은 뒤 Lambda(`contact_notify`)와 CloudFront(`/api/onboarding*`)를 적용한다. 순서가 바뀌면 이전 Lambda가 고객 환영 메일을 고객이 아닌 문의 수신함으로 보내고, CloudFront가 온보딩의 POST와 PUT을 거부한다.
+
 #### 운영에서 켜기 (운영 변경 승인 필요)
 
 환경변수를 넣기 전에 1번과 2번을 끝낸다. 그 전에 결제를 받으면 웹훅이 서버에 도착하지 않거나 저장되지 않는다.
 
-1. CloudFront가 웹훅의 POST를 받게 한다. `deploy/terraform/cloudfront.tf`의 `/api/paddle/webhook` 동작이 POST를 허용한다. 이 동작은 GET, HEAD, OPTIONS만 허용하는 `/api/*` 블록보다 앞에 있어야 한다. `plan -out`으로 EC2 교체가 없는지 확인한 뒤 apply한다.
+1. CloudFront가 웹훅과 온보딩의 POST를 받게 한다. `deploy/terraform/cloudfront.tf`의 `/api/paddle/webhook`과 `/api/onboarding*` 동작이 POST를 허용한다. 두 동작은 GET, HEAD, OPTIONS만 허용하는 `/api/*` 블록보다 앞에 있어야 한다. `plan -out`으로 EC2 교체가 없는지 확인한 뒤 apply한다.
 2. 서버에서 저장 디렉터리와 설정 파일을 준비한다. systemd가 `ProtectSystem=strict`로 실행하므로 `ReadWritePaths`가 없으면 저장에 실패해 500을 반환한다.
 
    ```sh
@@ -311,7 +351,7 @@ go run ./cmd/server
 3. Paddle에서 웹훅 수신 대상을 `https://winegis.com/api/paddle/webhook`으로 만든다. 이벤트는 `subscription.created`, `subscription.activated`, `subscription.updated`, `subscription.canceled`, `subscription.past_due`, `transaction.completed`를 고른다. 발급된 비밀 키를 `PADDLE_WEBHOOK_SECRET`에 넣는다.
 4. Paddle의 **Checkout > Checkout settings > Default payment link**를 `https://winegis.com/business`로 정한다. 비어 있으면 결제창이 열리지 않는다.
 
-라이브로 바꿀 때는 라이브 계정에 상품, 가격, 클라이언트 토큰, 웹훅 수신 대상을 새로 만든다. 샌드박스 ID는 라이브에서 쓸 수 없다. **Website approval**에서 `winegis.com`이 승인됐는지 확인하고, `/etc/winemap-paddle.env`의 값을 모두 라이브 값으로 바꾼 뒤 재시작한다. EC2를 교체하면 `/srv/winemap/paddle`도 사라진다. 원본 기록은 Paddle에 있다.
+라이브로 바꿀 때는 라이브 계정에 상품, 가격, 클라이언트 토큰, 웹훅 수신 대상을 새로 만든다. 샌드박스 ID는 라이브에서 쓸 수 없다. **Website approval**에서 `winegis.com`이 승인됐는지 확인하고, `/etc/winemap-paddle.env`의 값을 모두 라이브 값으로 바꾼 뒤 재시작한다. EC2를 교체하면 `/srv/winemap/paddle`도 사라진다. 결제 기록의 원본은 Paddle에 있지만 고객 페이지(`tenants/`)는 이 디렉터리에만 있으므로 교체 전에 옮겨 둔다. 잃었다면 S3 `contact/`의 온보딩 메일을 보고 다시 만든다.
 
 ## 론 (2026-10-19)
 

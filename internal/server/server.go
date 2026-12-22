@@ -108,7 +108,16 @@ type Server struct {
 
 	dataVersion string
 	mounts      []func(*http.ServeMux)
+	customers   CustomerPages
 }
+
+// CustomerPages looks up the customer page at /w/{slug}: whether its finished
+// custom page is due instead of the template, and the https origins that may
+// frame it besides this site.
+type CustomerPages func(slug string) (custom bool, frameOrigins []string, ok bool)
+
+// ServeCustomers turns on /w/{slug} for the pages that lookup knows.
+func (s *Server) ServeCustomers(lookup CustomerPages) { s.customers = lookup }
 
 // Mount adds routes registered by another package (the IGN tile relay).
 func (s *Server) Mount(routes func(*http.ServeMux)) { s.mounts = append(s.mounts, routes) }
@@ -715,6 +724,17 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
+	if slug, ok := strings.CutPrefix(p, "/w/"); ok && slug != "demo" && slug != "demo.html" {
+		s.serveCustomer(w, r, slug)
+		return
+	}
+	setup := p == "/business/onboarding" || p == "/business/onboarding.html"
+	if setup {
+		// The URL carries a private token. The redirects below repeat it.
+		w.Header().Set("Cache-Control", "no-store")
+		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
+		w.Header().Set("Referrer-Policy", "no-referrer")
+	}
 	if r.URL.Query().Has("scene") {
 		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
 		w.Header().Set("Referrer-Policy", "no-referrer")
@@ -724,7 +744,7 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	case "/demo/singlefile", "/demo/singlefile.html", "/p/demo", "/p/demo.html", "/w/demo", "/w/demo.html":
 		p = strings.TrimSuffix(p, ".html") + ".html"
 		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
-	case "/index.html", "/about.html", "/guide.html", "/privacy.html", "/terms.html", "/refund.html", "/contact.html", "/releases.html", "/business.html":
+	case "/index.html", "/about.html", "/guide.html", "/privacy.html", "/terms.html", "/refund.html", "/contact.html", "/releases.html", "/business.html", "/business/onboarding.html":
 		target := strings.TrimSuffix(p, ".html")
 		if target == "/index" {
 			target = "/"
@@ -734,7 +754,7 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 		}
 		http.Redirect(w, r, target, http.StatusMovedPermanently)
 		return
-	case "/about", "/guide", "/privacy", "/terms", "/refund", "/contact", "/releases", "/business":
+	case "/about", "/guide", "/privacy", "/terms", "/refund", "/contact", "/releases", "/business", "/business/onboarding":
 		if r.URL.Path != p {
 			target := p
 			if r.URL.RawQuery != "" {
@@ -746,6 +766,10 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 		p += ".html"
 	case "/":
 		p = "/index.html"
+	}
+	if setup {
+		s.serveUnstored(w, r, p)
+		return
 	}
 	if mapDeepLink {
 		p = "/index.html"
@@ -781,6 +805,63 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	http.ServeFile(w, r, full)
+}
+
+// serveCustomer serves /w/{slug} by its slug only: the files behind the pages
+// have no address of their own.
+func (s *Server) serveCustomer(w http.ResponseWriter, r *http.Request, slug string) {
+	w.Header().Set("Cache-Control", "no-store")
+	if s.customers == nil || r.URL.Path != "/w/"+slug {
+		http.NotFound(w, r)
+		return
+	}
+	custom, origins, ok := s.customers(slug)
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+	setFrameHeaders(w.Header(), origins)
+	page := "/w/template.html"
+	if own := "/w/" + slug + ".html"; custom {
+		// Until the finished page has shipped, the template stays up.
+		if _, err := os.Stat(filepath.Join(s.webDir, own)); err == nil {
+			page = own
+		}
+	}
+	s.serveUnstored(w, r, page)
+}
+
+// serveUnstored sends an HTML page that is always answered in full. It ignores
+// conditional requests, because a 304 would keep the headers of an old copy.
+func (s *Server) serveUnstored(w http.ResponseWriter, r *http.Request, page string) {
+	h := w.Header()
+	h.Set("Cache-Control", "no-store")
+	h.Set("X-Robots-Tag", "noindex, nofollow")
+	full := filepath.Join(s.webDir, page)
+	st, err := os.Stat(full)
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	var body []byte
+	if strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+		h.Set("Content-Encoding", "gzip")
+		body, err = s.gzipped(full, st)
+	} else {
+		body, err = os.ReadFile(full)
+	}
+	if err != nil {
+		h.Del("Content-Encoding")
+		http.Error(w, "page unavailable", http.StatusInternalServerError)
+		return
+	}
+	h.Set("Vary", "Accept-Encoding")
+	h.Set("Content-Type", contentTypes[".html"])
+	h.Set("Content-Length", strconv.Itoa(len(body)))
+	w.WriteHeader(http.StatusOK)
+	if r.Method != http.MethodHead {
+		w.Write(body)
+	}
 }
 
 var contentTypes = map[string]string{

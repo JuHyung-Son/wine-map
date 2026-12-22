@@ -1,0 +1,40 @@
+.tenant { height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr); background: #faf7f0; }
+.tenant > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.tenant h1 { margin: 0; font: 26px/1.2 Georgia, serif; color: var(--ink); overflow-wrap: anywhere; }
+.tenant small { grid-column: 1 / -1; font-size: 13px; color: var(--ink-soft); }
+.tenant .app { grid-row: 3; overflow: hidden; }
+.tenant-badge { margin: 0; padding: 8px 20px; border-bottom: 1px solid var(--line); background: var(--wine-soft); color: var(--wine); font-size: 14px; }
+.powered { color: var(--wine); font-size: 12px; white-space: nowrap; text-underline-offset: 3px; }
+.tenant .powered { text-decoration: none; }
+.tenant .powered:is(:hover, :focus-visible) { text-decoration: underline; }
+
+.tenant-message {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: #faf7f0;
+  text-align: center;
+}
+.tenant-message h1 { margin: 0; font: 30px/1.2 Georgia, serif; text-wrap: balance; }
+.tenant-message p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+.tenant-message .btn { min-height: 44px; padding-inline: 22px; border-radius: 3px; }
+.tenant-message .powered { margin-top: 20px; }
+
+@media (max-width: 720px) {
+  .tenant > header { padding: 9px 14px; }
+  .tenant h1 { font-size: 20px; }
+  .tenant small { font-size: 12px; }
+  .tenant-badge { padding-inline: 14px; font-size: 13px; }
+}
+:is(.tenant, .tenant-message):lang(ko) { word-break: keep-all; }

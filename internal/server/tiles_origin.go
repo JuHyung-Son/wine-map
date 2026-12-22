@@ -138,13 +138,16 @@ func (w *htmlMetaWriter) finish() {
 		// CloudFront stores one variant per encoding; a weak tag names the page, not the bytes.
 		body = gz(body)
 	}
-	h.Set("ETag", "W/"+etag)
-	for tag := range strings.SplitSeq(w.request.Header.Get("If-None-Match"), ",") {
-		if strings.TrimPrefix(strings.TrimSpace(tag), "W/") == etag {
-			h.Del("Content-Type")
-			h.Del("Content-Encoding")
-			w.ResponseWriter.WriteHeader(http.StatusNotModified)
-			return
+	// A page that must not be stored has no copy to confirm.
+	if h.Get("Cache-Control") != "no-store" {
+		h.Set("ETag", "W/"+etag)
+		for tag := range strings.SplitSeq(w.request.Header.Get("If-None-Match"), ",") {
+			if strings.TrimPrefix(strings.TrimSpace(tag), "W/") == etag {
+				h.Del("Content-Type")
+				h.Del("Content-Encoding")
+				w.ResponseWriter.WriteHeader(http.StatusNotModified)
+				return
+			}
 		}
 	}
 	h.Set("Content-Length", strconv.Itoa(len(body)))

@@ -172,3 +172,16 @@ func TestNoDirectoryFails(t *testing.T) {
 		t.Fatalf("code %d", c)
 	}
 }
+
+// Onboarding mail shares the spool, and its kinds choose who receives it.
+func TestFormCannotSendOnboardingMail(t *testing.T) {
+	for _, kind := range []string{"onboarding", "onboarding_edit", "onboarding_welcome", "subscription"} {
+		dir := t.TempDir()
+		if w := post(t, New(dir), `{"kind":"`+kind+`","message":"x"}`, ""); w.Code != http.StatusBadRequest {
+			t.Errorf("%s: %d", kind, w.Code)
+		}
+		if files, _ := os.ReadDir(dir); len(files) != 0 {
+			t.Errorf("%s: spooled %v", kind, files)
+		}
+	}
+}

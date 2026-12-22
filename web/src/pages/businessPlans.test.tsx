@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import copies from "./businessCopy.json";
 import type { BusinessLang } from "./businessInquiry";
 import { PlansView } from "./BusinessPlans";
-import { loadCheckout, type Cycle } from "./paddleCheckout";
+import { checkoutEmail, loadCheckout, openOnboarding, type CompletedOrder, type Cycle } from "./paddleCheckout";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -21,7 +21,7 @@ const config = (environment = "sandbox") => ({
 function stubBrowser(response: () => Promise<unknown>, blocked = false) {
   const calls: unknown[][] = [];
   const scripts: string[] = [];
-  let emit = (_event: { name?: string }) => {};
+  let emit = (_event: { name?: string; data?: CompletedOrder }) => {};
   const paddle = {
     Environment: { set: (value: string) => calls.push(["environment", value]) },
     Initialize: ({ token, eventCallback }: { token: string; eventCallback: typeof emit }) => {
@@ -42,7 +42,7 @@ function stubBrowser(response: () => Promise<unknown>, blocked = false) {
       script.onload?.(new Event("load"));
     } },
   });
-  return { calls, scripts, emit: (name: string) => emit({ name }) };
+  return { calls, scripts, emit: (name: string, data?: CompletedOrder) => emit({ name, data }) };
 }
 
 const json = (body: unknown, status = 200) => async () => new Response(JSON.stringify(body), { status });
@@ -175,4 +175,28 @@ it.each([
   const banner = page.html().match(/<div role="status">(.*?)<\/div><\/div>/s)![1];
   expect(banner).toContain(title);
   expect(banner).toContain('<a href="mailto:support@winegis.com">support@winegis.com</a>');
+});
+
+it.each([
+  ["en", "/business/onboarding?txn=txn_01valmont"],
+  ["ko", "/business/onboarding?txn=txn_01valmont&lang=ko"],
+] as const)("opens the setup page after payment and keeps the email out of the address in %s", async (lang, href) => {
+  const { emit } = stubBrowser(json(config()));
+  const assign = vi.fn();
+  Object.assign(window, { location: { assign } });
+  const stored = new Map<string, string>();
+  vi.stubGlobal("sessionStorage", { getItem: (key: string) => stored.get(key) ?? null, setItem: (key: string, value: string) => stored.set(key, value) });
+  const opened: boolean[] = [];
+  await loadCheckout(new AbortController().signal, order => opened.push(openOnboarding(order, lang)));
+
+  emit("checkout.completed", { transaction_id: "txn_01valmont", customer: { email: "cellar@valmont.example" } });
+  expect(assign.mock.lastCall).toEqual([href]);
+  expect(checkoutEmail()).toBe("cellar@valmont.example");
+
+  emit("checkout.completed", { transaction_id: "txn_01valmont", customer: null });
+  expect(checkoutEmail()).toBe("");
+
+  emit("checkout.completed", {});
+  expect(opened).toEqual([true, true, false]);
+  expect(assign).toHaveBeenCalledTimes(2);
 });

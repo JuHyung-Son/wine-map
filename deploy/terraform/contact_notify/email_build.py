@@ -1,4 +1,4 @@
-"""Plain-text email for one contact-form message.
+"""Plain-text email for one spooled message: a contact form or onboarding mail.
 
 No AWS calls. The operator address is not an argument and is never written
 into the subject, body, or Reply-To.
@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 
 SUBJECT_KIND_LIMIT = 40
 SUBJECT_PREVIEW = 60
+SUBJECT_WELCOME_LIMIT = 200
 _KST = timezone(timedelta(hours=9))
 _LOCAL = r"[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*"
 _DOMAIN = r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+"
@@ -122,6 +123,16 @@ def build_email(payload: object, *, sender: str) -> OutboundEmail:
     lines.extend([f"Time: {utc_line}", f"Time (KST): {kst_line}", f"Reply: {reply_line}", "", message])
     body = "\n".join(lines)
     return OutboundEmail(source=sender, subject=subject, body=body, reply_to=reply)
+
+
+def build_welcome(payload: dict, *, sender: str, support: str) -> tuple[OutboundEmail, str]:
+    """The mail to a new customer, as the server wrote it, and its recipient."""
+    recipient = bare_email(payload.get("to"))
+    subject = one_line(payload.get("subject"), SUBJECT_WELCOME_LIMIT)
+    body = payload.get("message")
+    if recipient is None or bare_email(support) is None or not subject or not isinstance(body, str) or not body:
+        raise NotifyError("incomplete welcome mail")
+    return OutboundEmail(source=sender, subject=subject, body=body, reply_to=support), recipient
 
 
 def send_email_args(mail: OutboundEmail, recipient: str) -> dict:

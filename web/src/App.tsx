@@ -146,7 +146,8 @@ const itemError = "항목을 열 수 없습니다. 링크를 확인하거나 잠
 export function App({incomingScene, portfolio}: {
   incomingScene?: Scene;
   portfolio?: {
-    destination: { region: RegionId; lonlat: [number, number] };
+    /** Without a point the whole region is framed. */
+    destination: { region: RegionId; lonlat?: [number, number] };
     pins: FeatureCollection;
   };
 } = {}) {
@@ -1028,11 +1029,12 @@ export function App({incomingScene, portfolio}: {
   };
   useEffect(() => {
     if (!destination || !annotationMap) return;
-    const [x, y] = destination.lonlat;
     setRegion(destination.region);
     setTerrain(true);
     setAnalysis("none");
+    if (!destination.lonlat) return fly(REGIONS[destination.region].box, true);
     // Show the area around the producer, not a claimed parcel boundary.
+    const [x, y] = destination.lonlat;
     fly([x - 0.024, y - 0.016, x + 0.024, y + 0.016], true);
   }, [destination, annotationMap, setRegion, fly]);
 
@@ -1324,7 +1326,8 @@ export function App({incomingScene, portfolio}: {
         onExport={() => setExportOpen(true)}
         onFilm={() => beginFilm()}
         onScene={openScene}
-        initialBounds={landingRegion ? deepLink.focusBox ?? REGIONS[landingRegion].box : undefined}
+        initialBounds={destination && !destination.lonlat ? REGIONS[destination.region].box
+          : landingRegion ? deepLink.focusBox ?? REGIONS[landingRegion].box : undefined}
         initialCamera={initialScene?.camera ?? shared?.camera}
         initialTerrain={initialScene?.terrain ?? shared?.terrain}
         basemap={basemap}

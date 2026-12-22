@@ -1,10 +1,11 @@
 #!/bin/bash
-# Download contact-form messages from S3 and print the ones not seen yet.
+# Download contact-form and onboarding messages from S3 and print the ones not seen yet.
 #   AWS_PROFILE=sonju0427 WINEMAP_BUCKET=... deploy/contacts.sh
 # S3 remains the record. When contact_notify_email is set, new contact/*.json
 # objects are also emailed to the operator; this script is the backup reader.
 # Messages are kept in .data/contact-inbox (gitignored) and expire in S3
-# after a year. The operator address is not stored in this repository.
+# after a year. The token of a customer's private edit link is hidden in the
+# output; the downloaded file has it. The operator address is not stored in this repository.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 : "${WINEMAP_BUCKET:?set WINEMAP_BUCKET (terraform output artifact_bucket)}"
@@ -22,5 +23,10 @@ if [ -z "$new" ]; then
 fi
 while IFS= read -r f; do
   echo "── $(basename "$f" .json)"
-  python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); print(f"[{m[\"kind\"]}] {m.get(\"region\") or \"-\"} {m.get(\"reply\") or \"(답장 주소 없음)\"} {m.get(\"page\") or \"\"}"); print(m["message"])' "$f"
+  python3 -c '
+import json, re, sys
+m = json.load(open(sys.argv[1], encoding="utf-8"))
+print("[%s] %s %s %s" % (m["kind"], m.get("region") or "-", m.get("reply") or "(답장 주소 없음)", m.get("page") or ""))
+print(re.sub(r"token=[\w-]+", "token=(숨김)", m["message"]))
+' "$f"
 done <<<"$new"

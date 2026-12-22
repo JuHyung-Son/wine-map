@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { BusinessCopy } from "./Business";
 import { support, type BusinessLang } from "./businessInquiry";
-import { loadCheckout, type Cycle, type OpenCheckout, type Plan } from "./paddleCheckout";
+import { loadCheckout, openOnboarding, type Cycle, type OpenCheckout, type Plan } from "./paddleCheckout";
 
 const planIds: Plan[] = ["standard", "pro", "importer"];
 const cycles: Cycle[] = ["monthly", "yearly"];
@@ -14,6 +14,7 @@ type PlansProps = {
   onCycle: (cycle: Cycle) => void;
   /** Set once Paddle is ready. Without it the cards offer only the preview. */
   openCheckout?: OpenCheckout;
+  /** Paid, but Paddle gave no transaction id to open the setup page with. */
   completed: boolean;
 };
 
@@ -71,10 +72,12 @@ export function Plans({copy}: {copy: BusinessCopy}) {
   const [completed, setCompleted] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
-    void loadCheckout(controller.signal, () => setCompleted(true)).then(open => {
+    void loadCheckout(controller.signal, order => {
+      if (!openOnboarding(order, copy.lang as BusinessLang)) setCompleted(true);
+    }).then(open => {
       if (!controller.signal.aborted) setOpenCheckout(() => open);
     });
     return () => controller.abort();
-  }, []);
+  }, [copy.lang]);
   return <PlansView copy={copy} cycle={cycle} onCycle={setCycle} openCheckout={openCheckout} completed={completed} />;
 }

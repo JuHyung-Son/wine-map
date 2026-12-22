@@ -5,6 +5,9 @@
 // remains the record. When contact notification is enabled, a new object
 // also emails the operator. The sender's IP is used only for the in-memory
 // rate limit and is never stored.
+//
+// Package onboarding spools its mail through Spool. The form cannot produce
+// those kinds: Kinds is the complete list of what it accepts.
 package contact
 
 import (
@@ -111,7 +114,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	m.Time = now
-	if err := h.write(m); err != nil {
+	if err := Spool(h.Dir, m.Time, m); err != nil {
 		fail(w, http.StatusInternalServerError, "저장하지 못했습니다. 잠시 후 다시 시도해 주세요.")
 		return
 	}
@@ -184,12 +187,13 @@ func (h *Handler) allow(ip string, now time.Time) bool {
 	return true
 }
 
-// write stores the message atomically: the spool mover never sees a half file.
-func (h *Handler) write(m Message) error {
-	if h.Dir == "" {
+// Spool stores v as one JSON file in dir, named after its time. The write is
+// atomic: the spool mover never sees a half file.
+func Spool(dir string, at time.Time, v any) error {
+	if dir == "" {
 		return errors.New("no contact directory")
 	}
-	b, err := json.MarshalIndent(m, "", "  ")
+	b, err := json.MarshalIndent(v, "", "  ")
 	if err != nil {
 		return err
 	}
@@ -197,15 +201,15 @@ func (h *Handler) write(m Message) error {
 	if _, err := rand.Read(id[:]); err != nil {
 		return err
 	}
-	name := m.Time.Format("20060102T150405Z") + "-" + hex.EncodeToString(id[:]) + ".json"
-	if err := os.MkdirAll(filepath.Join(h.Dir, ".tmp"), 0o750); err != nil {
+	name := at.UTC().Format("20060102T150405Z") + "-" + hex.EncodeToString(id[:]) + ".json"
+	if err := os.MkdirAll(filepath.Join(dir, ".tmp"), 0o750); err != nil {
 		return err
 	}
-	tmp := filepath.Join(h.Dir, ".tmp", name)
+	tmp := filepath.Join(dir, ".tmp", name)
 	if err := os.WriteFile(tmp, b, 0o640); err != nil {
 		return err
 	}
-	return os.Rename(tmp, filepath.Join(h.Dir, name))
+	return os.Rename(tmp, filepath.Join(dir, name))
 }
 
 // clientIP is the viewer address: CloudFront appends it last to

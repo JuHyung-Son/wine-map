@@ -25,6 +25,25 @@ type PublicConfig struct {
 	} `json:"prices"`
 }
 
+// Plan names the plan that one of priceIDs belongs to, or "" when none is configured.
+func (h *Handler) Plan(priceIDs ...string) string {
+	prices := h.cfg.Public.Prices
+	for _, id := range priceIDs {
+		if id == "" {
+			continue
+		}
+		for _, plan := range []struct {
+			name string
+			planPrices
+		}{{"standard", prices.Standard}, {"pro", prices.Pro}, {"importer", prices.Importer}} {
+			if id == plan.Monthly || id == plan.Yearly {
+				return plan.name
+			}
+		}
+	}
+	return ""
+}
+
 type planPrices struct {
 	Monthly string `json:"monthly"`
 	Yearly  string `json:"yearly"`
