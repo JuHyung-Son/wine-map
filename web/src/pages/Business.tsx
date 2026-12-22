@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import copies from "./businessCopy.json";
+import { Plans } from "./BusinessPlans";
 import { businessInquiry, fields, support, type BusinessLang } from "./businessInquiry";
 import { businessHref } from "../brand";
 
@@ -207,23 +208,7 @@ export function Business({lang = "en"}: {lang?: BusinessLang}) {
           </li>)}
         </ol>
       </section>
-      <section id="plans">
-        <h2>{copy.pricingHeading}</h2>
-        <p>{copy.value}</p>
-        <div className="business-plans">
-          {copy.plans.slice(1).map((plan, index) => <article key={plan} style={{gridRow: `span ${copy.rows.length + 1}`}}>
-            <h3>{plan}</h3>
-            <dl>
-              {copy.rows.map(([feature, ...values]) => <div key={feature}>
-                <dt>{feature}</dt>
-                <dd>{values[index]}</dd>
-              </div>)}
-            </dl>
-          </article>)}
-        </div>
-        <p>{copy.addons}</p>
-        <small>{copy.footnote}</small>
-      </section>
+      <Plans copy={copy} />
       {copy.faq.length > 0 && <section className="business-split">
         <h2>{copy.faqHeading}</h2>
         <div>{copy.faq.map(([question, answer]) => <details key={question}>

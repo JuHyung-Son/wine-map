@@ -176,6 +176,6 @@ it("renders the Korean page with the same sections, demos and email routing", ()
 });
 
 it("keeps new business copy free of dashes, semicolons and exclamation marks", () => {
-  const strings = JSON.stringify(copies.ko) + JSON.stringify([copy.title, copy.description, copy.ogTitle, copy.ogDescription, copy.faq]);
+  const strings = JSON.stringify(copies.ko) + JSON.stringify([copy.title, copy.description, copy.ogTitle, copy.ogDescription, copy.faq, copy.billing]);
   expect(strings).not.toMatch(/[\u2013\u2014;!]/);
 });
