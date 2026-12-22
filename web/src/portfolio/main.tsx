@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "../App";
 import { setLocale } from "../locale";
 import { REGION_GUIDES, guidePath } from "../pages/regionGuides";
+import { PoweredBy } from "../PoweredBy";
 import { book, filters, portfolioView, type Filters, type Listing } from "./book";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "../styles.css";
@@ -39,7 +40,7 @@ function Portfolio() {
   const {results} = view;
 
   return <main className="portfolio">
-    <header><h1>Meridian Wine Imports</h1><span>Sample Portfolio</span></header>
+    <header><h1>Meridian Wine Imports</h1><span>Sample Portfolio</span><PoweredBy className="powered" /></header>
     <App portfolio={view} />
     <aside>
       <button className="book-handle" aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>

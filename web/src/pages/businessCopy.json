@@ -1,169 +1,420 @@
 {
-  "eyebrow": "Every wine has a place.",
-  "headline": "Show buyers the land behind your wine in 3D",
-  "subhead": "Map your estate or importer portfolio on your website and tasting room iPad. Winery plans start at $39 a month and include a “Verified by winery” listing on WineGIS.",
-  "primary": "Request a free preview",
-  "secondary": "Try the live map",
-  "proof": [
-    [
-      "5 Countries · 33 Regions",
-      "Official INAO, TTB, Wine Australia, and USGS data"
+  "en": {
+    "eyebrow": "Every wine has a place.",
+    "headline": "Show buyers the land behind your wine in 3D",
+    "subhead": "Map your estate or importer portfolio on your website and tasting room iPad. Winery plans start at $39 a month and include a “Verified by winery” listing on WineGIS.",
+    "primary": "Request a free preview",
+    "secondary": "Try the live map",
+    "proof": [
+      [
+        "5 Countries · 33 Regions",
+        "Official INAO, TTB, Wine Australia, and USGS data"
+      ],
+      [
+        "3,828+ Producer Pins",
+        "Verified locations across key wine regions"
+      ],
+      [
+        "$0 Setup Fee",
+        "Cancel anytime, no minimum contract"
+      ],
+      [
+        "1-Line Embed",
+        "Works on Shopify, Commerce7, Squarespace, and WordPress"
+      ]
     ],
-    [
-      "3,828+ Producer Pins",
-      "Verified locations across key wine regions"
+    "mapLabel": "Live map preview",
+    "placesHeading": "One 3D map, built for the screen in front of your buyer",
+    "placesSubhead": "Opens straight in the browser with no app install and no login wall.",
+    "places": [
+      [
+        "Your website",
+        "Paste one embed snippet into Shopify or Commerce7. Visitors tilt the terrain and inspect each vineyard without leaving your page."
+      ],
+      [
+        "Tasting room iPad",
+        "Open /w/your-winery in fullscreen at the bar. Pour a bottle and move straight to the slope where it grew."
+      ],
+      [
+        "Trade tastings and reps",
+        "Share /p/your-company by tablet or QR code. Filter up to 50 producers by region, grape, or style on prebuilt 3D terrain."
+      ]
     ],
-    [
-      "$0 Setup Fee",
-      "Cancel anytime, no minimum contract"
+    "terrainHeading": "Map UX built for wine terrain",
+    "terrain": [
+      [
+        "Satellite & boundaries",
+        "Official appellation boundaries and custom parcel blocks over high-resolution imagery."
+      ],
+      [
+        "Atlas terrain relief",
+        "Switch to the global Atlas relief layer for contour shading and clean regional context."
+      ],
+      [
+        "3D sunlight, profiles & PNG",
+        "Slide 3D sunlight and slope shading across seasons, inspect elevation profiles, and export attributed PNGs in one click."
+      ]
     ],
-    [
-      "1-Line Embed",
-      "Works on Shopify, Commerce7, Squarespace, and WordPress"
-    ]
-  ],
-  "mapLabel": "Live map preview",
-  "placesHeading": "One 3D map, built for the screen in front of your buyer",
-  "placesSubhead": "Opens straight in the browser with no app install and no login wall.",
-  "places": [
-    [
-      "Your website",
-      "Paste one embed snippet into Shopify or Commerce7. Visitors tilt the terrain and inspect each vineyard without leaving your page."
+    "stepsHeading": "Update your map from a spreadsheet",
+    "steps": [
+      [
+        "1. Share pins or KML",
+        "Send your wine list and vineyard pins or Google Sheet."
+      ],
+      [
+        "2. Review private preview",
+        "Check every parcel, producer, and link at /w/ or /p/."
+      ],
+      [
+        "3. Embed and self-update",
+        "Paste one iframe line. Edit vintages anytime in Google Sheets or CSV."
+      ]
     ],
-    [
-      "Tasting room iPad",
-      "Open /w/your-winery in fullscreen at the bar. Pour a bottle and move straight to the slope where it grew."
+    "pricingHeading": "Simple subscription pricing with no setup fee",
+    "value": "Pay annually for two months free on any plan.",
+    "plans": [
+      "Feature",
+      "Winery Standard",
+      "Winery Pro",
+      "Importer Portfolio"
     ],
-    [
-      "Trade tastings and reps",
-      "Share /p/your-company by tablet or QR code. Filter up to 50 producers by region, grape, or style on prebuilt 3D terrain."
-    ]
-  ],
-  "terrainHeading": "Map UX built for wine terrain",
-  "terrain": [
-    [
-      "Satellite & boundaries",
-      "Official appellation boundaries and custom parcel blocks over high-resolution imagery."
+    "rows": [
+      [
+        "Monthly (cancel anytime)",
+        "$39 / month",
+        "$79 / month",
+        "$99 / month"
+      ],
+      [
+        "Annual (2 months free)",
+        "$390 / year",
+        "$790 / year",
+        "$990 / year"
+      ],
+      [
+        "Best for",
+        "Single winery in a covered WineGIS region",
+        "Estate wanting custom site styling and detailed blocks",
+        "Importer or distributor with up to 50 producers"
+      ],
+      [
+        "Dedicated path",
+        "/w/your-winery",
+        "/w/your-winery",
+        "/p/your-portfolio (private to your book)"
+      ],
+      [
+        "Vineyards, wines, or producers",
+        "Up to 5 vineyards, up to 10 wines",
+        "Unlimited vineyards and wines",
+        "Up to 50 producers (+$49 / month per additional 50)"
+      ],
+      [
+        "Website iframe embed",
+        "1 domain-locked embed, default WineGIS theme (Powered by WineGIS)",
+        "Multiple embeds styled to match your website, option to remove watermark",
+        "Unlimited embeds for your site and trade portal"
+      ],
+      [
+        "Tasting room / tablet fullscreen",
+        "Included",
+        "Included",
+        "Included with region, grape, and style filters"
+      ],
+      [
+        "Public WineGIS map",
+        "Verified by winery badge and official links",
+        "Verified by winery badge, highlighted blocks and wines",
+        "Neutral public producer pages with regional importer partner links"
+      ],
+      [
+        "Wine & vintage updates",
+        "Google Sheet / CSV self-update",
+        "Google Sheet / CSV self-update",
+        "Google Sheet / CSV self-update"
+      ],
+      [
+        "Map extras",
+        "Prebuilt 3D region terrain, atlas & satellite views",
+        "Custom parcel boundaries, high-density 3D buildings and trees, high-res PNG export",
+        "Monthly view and click summary report, high-res PNG export"
+      ]
     ],
-    [
-      "Atlas terrain relief",
-      "Switch to the global Atlas relief layer for contour shading and clean regional context."
+    "addons": "Need new terrain built for an uncovered region or a 3D flyover video? Ask in the preview form for a one-time add-on quote.",
+    "footnote": "WineGIS carries no display ads or paid rankings. Verified by winery marks producer-confirmed data alongside official geographic sources.",
+    "faqHeading": "Common Questions",
+    "faq": [
+      [
+        "How do I embed an interactive 3D vineyard map on a winery website?",
+        "Paste one iframe snippet into Shopify, Commerce7, Squarespace, WordPress, or a custom site. Visitors can tilt the 3D terrain, inspect elevation and slope, and browse your wines without leaving your page."
+      ],
+      [
+        "Can we use WineGIS as a tasting room iPad map?",
+        "Yes. Every winery plan includes a dedicated /w/your-winery path with fullscreen mode for cellar door iPads and tablets, with no app install and no login wall."
+      ],
+      [
+        "How does the wine importer portfolio map work?",
+        "Importer Portfolio ($99/month) gives your sales team a private /p/your-company 3D map for up to 50 producers, with region, grape, and style filters, trade-tasting QR codes, and Google Sheet or CSV self-updates."
+      ],
+      [
+        "Is there a setup fee or minimum contract?",
+        "No. All three plans have a $0 setup fee and month-to-month billing you can cancel anytime, or annual billing with two months free."
+      ],
+      [
+        "Does Verified by winery mean paid advertising on WineGIS?",
+        "No. WineGIS carries no display ads or paid rankings. Verified by winery shows that the vineyard pins, parcel notes, and wine links were confirmed directly by the producer."
+      ]
     ],
-    [
-      "3D sunlight, profiles & PNG",
-      "Slide 3D sunlight and slope shading across seasons, inspect elevation profiles, and export attributed PNGs in one click."
-    ]
-  ],
-  "stepsHeading": "Update your map from a spreadsheet",
-  "steps": [
-    [
-      "1. Share pins or KML",
-      "Send your wine list and vineyard pins or Google Sheet."
+    "formHeading": "Request a free preview of your land",
+    "formLead": "Tell us where your vineyards or portfolio sit. We will check data coverage and reply from support@winegis.com within two business days.",
+    "lang": "en",
+    "title": "3D Vineyard Maps for Wineries and Importers · WineGIS",
+    "description": "Embed an interactive 3D vineyard map on your winery website or tasting room iPad, or run a private wine importer portfolio map from $39/mo with $0 setup.",
+    "ogTitle": "3D Vineyard Maps for Wineries and Importers · WineGIS",
+    "ogDescription": "Interactive 3D terrain embeds for Shopify, Commerce7, and cellar door iPads, plus private 3D portfolio maps for wine importers. From $39/mo, $0 setup.",
+    "map": "Map",
+    "nav": [
+      "Live preview",
+      "Pricing",
+      "Request a preview"
     ],
-    [
-      "2. Review private preview",
-      "Check every parcel, producer, and link at /w/ or /p/."
+    "language": {
+      "label": "한국어",
+      "lang": "ko",
+      "href": "/ko/business"
+    },
+    "proofLine": "",
+    "submit": "Request a free preview",
+    "tabsLabel": "Service preview",
+    "openPreview": "Open full preview",
+    "previews": [
+      [
+        "Select a parcel to explore its wines.",
+        "Domaine Valclair · Sample Winery · Côte de Nuits, Burgundy. The estate and wines are fictional."
+      ],
+      [
+        "Filter the portfolio by region, grape or style.",
+        "Importer Portfolio · $99 / month. This public sample uses real producers and wines, not actual distribution agreements."
+      ]
     ],
-    [
-      "3. Embed and self-update",
-      "Paste one iframe line. Edit vintages anytime in Google Sheets or CSV."
-    ]
-  ],
-  "pricingHeading": "Simple subscription pricing with no setup fee",
-  "value": "Pay annually for two months free on any plan.",
-  "plans": [
-    "Feature",
-    "Winery Standard",
-    "Winery Pro",
-    "Importer Portfolio"
-  ],
-  "rows": [
-    [
-      "Monthly (cancel anytime)",
-      "$39 / month",
-      "$79 / month",
-      "$99 / month"
+    "mapViews": "Map views:",
+    "mail": {
+      "before": "Your email app should open with the message ready. Send it to ",
+      "after": ".",
+      "copy": "Copy inquiry details",
+      "copied": "Copied.",
+      "manual": "Select and copy the inquiry details below."
+    },
+    "footerNav": [
+      [
+        "/?lang=en",
+        "Live map"
+      ],
+      [
+        "/about",
+        "About"
+      ],
+      [
+        "/contact",
+        "Contact"
+      ],
+      [
+        "/privacy",
+        "Privacy policy"
+      ]
     ],
-    [
-      "Annual (2 months free)",
-      "$390 / year",
-      "$790 / year",
-      "$990 / year"
+    "home": "/?lang=en",
+    "credits": "© 2026 WineGIS · Burgundy boundaries: INAO · Elevation: IGN RGE ALTI 5 m"
+  },
+  "ko": {
+    "eyebrow": "Every wine has a place.",
+    "headline": "바이어와 고객에게 와인이 자란 땅을 3D로 보여주세요",
+    "subhead": "와이너리 웹사이트와 테이스팅 룸 아이패드, 수입사 영업팀 태블릿에서 바로 열리는 3D 산지·포트폴리오 지도입니다. 초기 구축비 0원, 약정 없이 월 $39부터 시작할 수 있습니다.",
+    "primary": "무료 프리뷰 신청하기",
+    "secondary": "라이브 데모 보기",
+    "proof": [
+      [
+        "5개국 · 33개 산지",
+        "INAO, TTB, Wine Australia, USGS 공식 지리 데이터"
+      ],
+      [
+        "3,828+ 생산자 핀",
+        "주요 와인 산지 위치 데이터 수록"
+      ],
+      [
+        "초기 구축비 $0",
+        "최소 약정 없음, 언제든 해지 가능"
+      ],
+      [
+        "한 줄 임베드",
+        "Shopify, Commerce7, 아임웹, 워드프레스, 자체몰 지원"
+      ]
     ],
-    [
-      "Best for",
-      "Single winery in a covered WineGIS region",
-      "Estate wanting custom site styling and detailed blocks",
-      "Importer or distributor with up to 50 producers"
+    "mapLabel": "라이브 지도 미리보기",
+    "placesHeading": "활용 현장 3가지",
+    "placesSubhead": "앱 설치나 로그인 없이 브라우저에서 바로 열립니다.",
+    "places": [
+      [
+        "자사 웹사이트 임베드",
+        "iframe 코드 한 줄만 넣으면 방문자가 페이지를 벗어나지 않고 포도밭 고도와 경사, 와인 리스트를 3D로 살펴봅니다."
+      ],
+      [
+        "셀러도어 · 바 아이패드",
+        "전용 주소(/w/와이너리명)를 전체화면으로 띄워 와인을 따르며 해당 포도밭 사면을 바로 보여줄 수 있습니다."
+      ],
+      [
+        "수입사 영업 · 시음회 QR",
+        "전용 포트폴리오(/p/회사명)를 태블릿과 시음회 QR로 공유하세요. 최대 50개 생산자를 산지, 품종, 스타일별로 필터링할 수 있습니다."
+      ]
     ],
-    [
-      "Dedicated path",
-      "/w/your-winery",
-      "/w/your-winery",
-      "/p/your-portfolio (private to your book)"
+    "terrainHeading": "지도 UX 핵심 기능",
+    "terrain": [
+      [
+        "위성 지도 및 공식 경계",
+        "고해상도 위성 영상 위에 공식 아펠라시옹 경계와 개별 구획(파셀)을 표시합니다."
+      ],
+      [
+        "Atlas 지형 기복 레이어",
+        "등고선 음영이 선명한 Atlas 레이어로 전환해 산지 전체 지형을 한눈에 설명합니다."
+      ],
+      [
+        "3D 일조량(사면 음영), 고도 단면, PNG 내보내기",
+        "계절·시간대별 3D 일조량(사면 음영)과 동서 고도 단면을 확인하고, 출처가 표기된 고해상도 PNG로 영업 제안서에 바로 넣으세요."
+      ]
     ],
-    [
-      "Vineyards, wines, or producers",
-      "Up to 5 vineyards, up to 10 wines",
-      "Unlimited vineyards and wines",
-      "Up to 50 producers (+$49 / month per additional 50)"
+    "stepsHeading": "스프레드시트 연동 3단계",
+    "steps": [
+      [
+        "1. 리스트 전달",
+        "취급 생산자 목록이나 포도밭 위치(Google Sheet, CSV, KML)를 보내주세요."
+      ],
+      [
+        "2. 비공개 프리뷰 확인",
+        "결제 전에 전용 링크(/w/ 또는 /p/)에서 모든 핀과 와인 정보를 직접 검수합니다."
+      ],
+      [
+        "3. 임베드 및 자체 업데이트",
+        "코드 한 줄로 사이트에 적용하고, 신규 빈티지나 품목은 시트에서 직접 수정합니다."
+      ]
     ],
-    [
-      "Website iframe embed",
-      "1 domain-locked embed, default WineGIS theme (Powered by WineGIS)",
-      "Multiple embeds styled to match your website, option to remove watermark",
-      "Unlimited embeds for your site and trade portal"
+    "pricingHeading": "구축비 없는 간단한 구독 요금제",
+    "value": "모든 요금제는 연간 결제 시 2개월 무료입니다.",
+    "plans": [
+      "항목",
+      "Winery Standard",
+      "Winery Pro",
+      "Importer Portfolio"
     ],
-    [
-      "Tasting room / tablet fullscreen",
-      "Included",
-      "Included",
-      "Included with region, grape, and style filters"
+    "rows": [
+      [
+        "월 요금 (언제든 해지)",
+        "$39/월",
+        "$79/월",
+        "$99/월"
+      ],
+      [
+        "연 요금 (2개월 무료)",
+        "$390/년",
+        "$790/년",
+        "$990/년"
+      ],
+      [
+        "구축비",
+        "$0",
+        "$0",
+        "$0"
+      ],
+      [
+        "포함 내용",
+        "포도밭 최대 5곳, 와인 최대 10종, 전용 경로 /w/와이너리명, 기본 테마 임베드 1개(Powered by WineGIS), 셀러도어 전체화면, 시트/CSV 자체 업데이트, 공개 지도 Verified by winery 배지.",
+        "포도밭·와인 무제한, 자사 웹사이트 톤에 맞춘 커스텀 테마 임베드 다수 및 워터마크 제거 옵션, 커스텀 파셀 경계, 고밀도 3D 건물·수목, 고해상도 PNG 내보내기.",
+        "수입사 전용 비공개 포트폴리오 /p/회사명 및 무제한 임베드, 생산자 최대 50곳(50곳 추가당 월 $49), 산지·품종·스타일 필터, 태블릿 전체화면 및 시음회 QR, 시트/CSV 동기화, 고해상도 PNG 내보내기, 월간 조회·클릭 리포트. 공개 WineGIS 지도의 생산자 페이지는 중립을 유지하며 지역별 수입사 파트너 링크를 안내합니다."
+      ]
     ],
-    [
-      "Public WineGIS map",
-      "Verified by winery badge and official links",
-      "Verified by winery badge, highlighted blocks and wines",
-      "Neutral public producer pages with regional importer partner links"
+    "addons": "아직 지원하지 않는 산지의 지형 구축이나 3D 플라이오버 영상이 필요하신가요? 프리뷰 신청서에 적어주시면 일회성 추가 견적을 안내해 드립니다.",
+    "footnote": "WineGIS에는 디스플레이 광고나 유료 순위가 없습니다. Verified by winery는 공식 지리 데이터와 함께 생산자가 직접 확인한 정보임을 표시합니다.",
+    "faqHeading": "자주 묻는 질문",
+    "faq": [
+      [
+        "와이너리 웹사이트에 인터랙티브 3D 포도밭 지도를 어떻게 넣나요?",
+        "Shopify, Commerce7, Squarespace, WordPress 또는 자체 사이트에 iframe 코드 한 줄을 붙여 넣으면 됩니다. 방문자는 페이지를 벗어나지 않고 3D 지형을 기울여 보고, 고도와 경사를 확인하고, 와인을 둘러볼 수 있습니다."
+      ],
+      [
+        "WineGIS를 테이스팅 룸 아이패드 지도로 쓸 수 있나요?",
+        "네. 모든 와이너리 요금제에는 셀러도어 아이패드와 태블릿용 전체화면 모드를 갖춘 전용 경로 /w/와이너리명이 포함되며, 앱 설치나 로그인이 필요 없습니다."
+      ],
+      [
+        "와인 수입사 포트폴리오 지도는 어떻게 작동하나요?",
+        "Importer Portfolio(월 $99)는 영업팀에 최대 50개 생산자를 담은 비공개 3D 지도 /p/회사명을 제공합니다. 산지, 품종, 스타일 필터와 시음회용 QR 코드, Google Sheet 또는 CSV 자체 업데이트를 지원합니다."
+      ],
+      [
+        "구축비나 최소 약정이 있나요?",
+        "없습니다. 세 요금제 모두 구축비가 $0이며, 언제든 해지할 수 있는 월간 결제 또는 2개월 무료인 연간 결제 중에서 고를 수 있습니다."
+      ],
+      [
+        "Verified by winery는 WineGIS의 유료 광고인가요?",
+        "아닙니다. WineGIS에는 디스플레이 광고나 유료 순위가 없습니다. Verified by winery는 포도밭 핀, 구획 메모, 와인 링크를 생산자가 직접 확인했다는 표시입니다."
+      ]
     ],
-    [
-      "Wine & vintage updates",
-      "Google Sheet / CSV self-update",
-      "Google Sheet / CSV self-update",
-      "Google Sheet / CSV self-update"
+    "formHeading": "우리 포도밭·포트폴리오 무료 프리뷰 받아보기",
+    "formLead": "와이너리나 수입사 이름, 주요 산지를 남겨주시면 데이터 커버리지를 확인해 영업일 기준 2일 이내에 support@winegis.com으로 회신드립니다.",
+    "lang": "ko",
+    "title": "와이너리 및 와인 수입사를 위한 3D 산지 지도 · WineGIS",
+    "description": "와이너리 웹사이트 임베드, 셀러도어 아이패드, 수입사 포트폴리오 3D 지도를 셋업비 0원, 월 $39부터 바로 시작하세요.",
+    "ogTitle": "와이너리 및 와인 수입사를 위한 3D 산지 지도 · WineGIS",
+    "ogDescription": "와이너리 웹사이트 임베드, 셀러도어 아이패드, 수입사 포트폴리오 3D 지도를 셋업비 0원, 월 $39부터 바로 시작하세요.",
+    "map": "지도",
+    "nav": [
+      "라이브 미리보기",
+      "요금제",
+      "프리뷰 신청"
     ],
-    [
-      "Map extras",
-      "Prebuilt 3D region terrain, atlas & satellite views",
-      "Custom parcel boundaries, high-density 3D buildings and trees, high-res PNG export",
-      "Monthly view and click summary report, high-res PNG export"
-    ]
-  ],
-  "addons": "Need new terrain built for an uncovered region or a 3D flyover video? Ask in the preview form for a one-time add-on quote.",
-  "footnote": "WineGIS carries no display ads or paid rankings. Verified by winery marks producer-confirmed data alongside official geographic sources.",
-  "faqHeading": "Common Questions",
-  "faq": [
-    [
-      "Does Verified by winery mean paid advertising on WineGIS?",
-      "No. WineGIS does not sell display ads or sponsored rankings. Verified by winery tells visitors that the vineyard pins, parcel notes, and wine links were confirmed directly by the producer."
+    "language": {
+      "label": "English",
+      "lang": "en",
+      "href": "/business"
+    },
+    "proofLine": "프랑스, 이탈리아, 스페인, 미국, 호주 5개국 33개 산지의 공식 지리 데이터(INAO, TTB, Wine Australia, USGS) 기반. 앱 설치나 로그인 없이 브라우저에서 바로 열립니다.",
+    "submit": "무료 프리뷰 신청",
+    "tabsLabel": "서비스 미리보기",
+    "openPreview": "전체 화면으로 열기",
+    "previews": [
+      [
+        "구획을 선택하면 해당 와인을 볼 수 있습니다.",
+        "Domaine Valclair · Sample Winery · Côte de Nuits, Burgundy. 이 도멘과 와인은 가상입니다."
+      ],
+      [
+        "산지, 품종, 스타일로 포트폴리오를 필터링하세요.",
+        "Importer Portfolio · 월 $99. 이 공개 샘플은 실제 생산자와 와인을 사용하며 실제 유통 계약을 뜻하지 않습니다."
+      ]
     ],
-    [
-      "For Importer Portfolio, is our map private to our company?",
-      "Yes. Your /p/your-company portfolio map and website embeds show only your producers, wines, and links. On the public WineGIS map, producer pages stay neutral and can list regional importer partner links when multiple importers carry the same estate."
+    "mapViews": "지도 화면:",
+    "mail": {
+      "before": "이메일 앱에 메시지가 준비됩니다. ",
+      "after": "으로 보내주세요.",
+      "copy": "문의 내용 복사",
+      "copied": "복사했습니다.",
+      "manual": "아래 문의 내용을 선택해 복사해 주세요."
+    },
+    "footerNav": [
+      [
+        "/?lang=ko",
+        "지도"
+      ],
+      [
+        "/ko/about",
+        "소개"
+      ],
+      [
+        "/ko/contact",
+        "문의"
+      ],
+      [
+        "/ko/privacy",
+        "개인정보처리방침"
+      ]
     ],
-    [
-      "Which website platforms can embed the map?",
-      "Any site that accepts a standard iframe embed, including Shopify, Commerce7, Squarespace, WordPress, and custom sites. If you are moving from WineDirect to Commerce7 or Shopify, the same embed code transfers cleanly."
-    ],
-    [
-      "Is there a minimum contract or setup fee?",
-      "No. All three plans have $0 setup fee and month-to-month billing you can cancel anytime, or annual billing with two months free."
-    ],
-    [
-      "What if our wine region is not on WineGIS yet?",
-      "Send us your location in the preview form. We check public elevation data and official boundary availability for your region and let you know before you commit."
-    ]
-  ],
-  "formHeading": "Request a free preview of your land",
-  "formLead": "Tell us where your vineyards or portfolio sit. We will check data coverage and reply from support@winegis.com within two business days."
+    "home": "/?lang=ko",
+    "credits": "© 2026 WineGIS · 부르고뉴 경계: INAO · 고도: IGN RGE ALTI 5 m"
+  }
 }

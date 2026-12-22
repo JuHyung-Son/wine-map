@@ -5,6 +5,7 @@ import { nameAlias, text, translate, useLocale } from "../locale";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { api, type ClimatDetail, type Entry, type Grade, type HistoryEvent, type Place, type PlaceWines, type Producer, type Source, type TourStop, type VillageCard, type WineDetail, type WineRef, type WineView } from "../api";
 import { gradeColor, gradeLabel } from "../grades";
+import { businessHref } from "../brand";
 import { COLOUR_DOT, COLOUR_KO, fieldPlaces, KIND_KO, PRODUCER_COLOR, ROLE_KO, winePlaces, wineTags } from "../wines";
 import { Close, PanelShell } from "./ExtraPanel";
 
@@ -294,7 +295,7 @@ export function ProducerPanel({
   onZoom,
   ...shell
 }: Common & { id: string; onPickWine: (id: string) => void; onPickProducer: (id: string) => void; onPickPlace: (p: Place) => void; onHighlight: (places: Place[], at?: [number, number]) => void; onZoom: (c: [number, number]) => void }) {
-  useLocale();
+  const locale = useLocale();
   const [p, setP] = useState<Producer | null>(null);
   useEffect(() => {
     setP(null);
@@ -407,6 +408,7 @@ export function ProducerPanel({
       ) : (
         !p.expert_pick && <ProducerOnward p={p} onPickPlace={onPickPlace} onPickProducer={onPickProducer} onZoom={onZoom} />
       )}
+      <p className="business-cta"><a href={businessHref(locale)}>{translate("이 와이너리 또는 수입사 담당자이신가요? 자사 사이트에 3D 지도를 넣어보세요")}</a></p>
     </PanelShell>
   );
 }

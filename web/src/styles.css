@@ -3415,3 +3415,22 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
   .business figcaption { padding: 12px; gap: 8px; }
   .business footer > div > a:last-child { margin-left: 0; }
 }
+
+/* /business entry points: a secondary pill on the map, the drawer's last link, the producer card footer and the /about closing line. */
+.business-pill { position: absolute; top: 60px; right: 12px; z-index: 4; display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border: 1px solid #d7d5d0; border-radius: 15px; background: var(--paper); box-shadow: 0 1px 5px #0002; color: var(--wine); font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.business-pill:hover { background: var(--paper-2); }
+.business-pill:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+@media (max-width: 720px) {
+  /* Right end of the region-chip row, below the search bar. */
+  .business-pill { top: 56px; right: 10px; min-height: 34px; border-radius: 17px; }
+  .top-left .region-explore { max-width: calc(100vw - 132px); }
+}
+.drawer-business { display: flex; flex-direction: column; gap: 2px; margin: 0 14px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--wine); font-size: 14px; font-weight: 600; text-decoration: none; }
+.drawer-business small { color: var(--ink-soft); font-size: 12px; font-weight: 400; }
+.drawer-business:hover { background: var(--paper-2); }
+.business-cta { margin: 0; padding: 12px 20px 16px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.45; }
+.business-cta a { color: var(--wine); }
+.business-language { padding: 4px 10px; border: var(--rule); border-radius: 14px; font-size: 13px; text-decoration: none; }
+.business-hero .business-proof-line { margin-top: 24px; font-size: 14px; color: var(--ink-soft); }
+.business:lang(ko) { --display: "Cormorant Garamond", "Nanum Myeongjo", "AppleMyungjo", Georgia, serif; word-break: keep-all; overflow-wrap: break-word; }
+.business:lang(ko) :is(h1, h2) { letter-spacing: -.02em; }

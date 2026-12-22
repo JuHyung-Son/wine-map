@@ -2,6 +2,7 @@ import { useCallback, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { cellarURL, estate, overviewURL, regions, type Vineyard, type Wine } from "./data";
 import { VineyardMap, type View } from "./Map";
+import { PoweredBy } from "../PoweredBy";
 import "./style.css";
 
 const embed = new URLSearchParams(location.search).get("embed") === "1";
@@ -115,7 +116,7 @@ function Demo() {
             {tab === "Cellar Door" && <button onClick={() => select({tab: "Overview"})}>Overview <Icon name="next" /></button>}
           </div>
         </>}
-        {!embed && <footer>Powered by WineGIS</footer>}
+        {!embed && <footer><PoweredBy /></footer>}
       </div>
     </aside>
   </>;

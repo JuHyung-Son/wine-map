@@ -86,3 +86,5 @@ strong { display: block; font-size: 21px; margin: 4px 0; }
   .handle { padding: 8px 16px; font-size: 17px; }
   nav button { padding-inline: 9px; }
 }
+.powered { margin-left: auto; color: inherit; font-size: 10px; letter-spacing: .12em; text-decoration: none; opacity: .75; }
+.powered:hover, .powered:focus-visible { opacity: 1; text-decoration: underline; }

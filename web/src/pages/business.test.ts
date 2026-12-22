@@ -1,18 +1,22 @@
 import { expect, it } from "vitest";
-import { pageHTML, SITEMAP_PATHS } from "../../seo";
+import { businessStructuredData, pageHTML, SITEMAP_PATHS, sitemapXML } from "../../seo";
 import winery from "../../w/demo.html?raw";
 import portfolio from "../../p/demo.html?raw";
 import { previews } from "./Business";
-import copy from "./businessCopy.json";
+import copies from "./businessCopy.json";
 import { businessInquiry } from "./businessInquiry";
 
-const html = pageHTML('<html><head></head><body><div id="root"></div></body></html>', "/business");
+const shell = '<html><head></head><body><div id="root"></div></body></html>';
+const html = pageHTML(shell, "/business");
+const ko = pageHTML(shell, "/ko/business");
+const copy = copies.en;
+const jsonLd = (page: string) => JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
 
 it("publishes the English preview page and pricing without draft notes", () => {
   expect(SITEMAP_PATHS).toContain("/business");
   expect(html).toContain('<link rel="canonical" href="https://winegis.com/business"');
   expect(html).toContain("<title>3D Vineyard Maps for Wineries and Importers · WineGIS</title>");
-  expect(html).toContain('name="description" content="Embed a 3D map of your vineyards or wine portfolio on your website and tasting room iPad, from $39 a month with no setup fee."');
+  expect(html).toContain('name="description" content="Embed an interactive 3D vineyard map on your winery website or tasting room iPad, or run a private wine importer portfolio map from $39/mo with $0 setup."');
   expect(html).toContain("<h1>Show buyers the land behind your wine in 3D</h1>");
   for (const price of [39, 79, 99]) {
     expect(html).toContain(`$${price} / month`);
@@ -89,6 +93,10 @@ it("links back to the map before the page anchors", () => {
   expect([...nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([, href, label]) => [label, href])).toEqual([
     ["Map", "/?lang=en"], ["Live preview", "#live-map"], ["Pricing", "#plans"], ["Request a preview", "#preview"],
   ]);
+  const koNav = ko.match(/<nav aria-label="Business">(.*?)<\/nav>/s)![1];
+  expect([...koNav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([, href, label]) => [label, href])).toEqual([
+    ["지도", "/?lang=ko"], ["라이브 미리보기", "#live-map"], ["요금제", "#plans"], ["프리뷰 신청", "#preview"],
+  ]);
 });
 
 it("keeps the business footer independent of regional navigation", () => {
@@ -98,4 +106,76 @@ it("keeps the business footer independent of regional navigation", () => {
     'href="/privacy"', 'href="mailto:support@winegis.com"',
   ]);
   expect(footer).toContain("© 2026 WineGIS");
+});
+
+it("shares a large B2B card and hreflang pair on both languages", () => {
+  for (const page of [html, ko]) {
+    expect(page).toContain('<link rel="alternate" hreflang="en" href="https://winegis.com/business" />');
+    expect(page).toContain('<link rel="alternate" hreflang="ko" href="https://winegis.com/ko/business" />');
+    expect(page).toContain('<link rel="alternate" hreflang="x-default" href="https://winegis.com/business" />');
+    expect(page).toContain('<meta name="twitter:card" content="summary_large_image" />');
+    expect(page).toContain('<meta property="og:image" content="https://winegis.com/og-business.png" />');
+    expect(page).toContain('<meta name="twitter:image" content="https://winegis.com/og-business.png" />');
+    expect(page).not.toContain('name="robots"');
+    expect(page).not.toMatch(/singlefile/i);
+  }
+  expect(html).toContain('<meta property="og:title" content="3D Vineyard Maps for Wineries and Importers · WineGIS" />');
+  expect(html).toContain('<meta property="og:description" content="Interactive 3D terrain embeds for Shopify, Commerce7, and cellar door iPads, plus private 3D portfolio maps for wine importers. From $39/mo, $0 setup." />');
+  expect(ko).toContain('<html lang="ko"');
+  expect(ko).toContain('<link rel="canonical" href="https://winegis.com/ko/business"');
+  expect(ko).toContain("<title>와이너리 및 와인 수입사를 위한 3D 산지 지도 · WineGIS</title>");
+  expect(ko).toContain('<meta property="og:locale" content="ko_KR" />');
+  expect(ko).toContain('<meta name="description" content="와이너리 웹사이트 임베드, 셀러도어 아이패드, 수입사 포트폴리오 3D 지도를 셋업비 0원, 월 $39부터 바로 시작하세요." />');
+  expect(SITEMAP_PATHS).toContain("/ko/business");
+  expect(sitemapXML()).toContain('<loc>https://winegis.com/ko/business</loc><xhtml:link rel="alternate" hreflang="en" href="https://winegis.com/business" />');
+});
+
+it("prerenders SoftwareApplication offers and the visible FAQ as JSON-LD", () => {
+  const data = jsonLd(html);
+  expect(data).toEqual(businessStructuredData("en"));
+  const [app, faq] = data["@graph"];
+  expect(app).toMatchObject({ "@type": "SoftwareApplication", name: "WineGIS for Wineries and Importers", applicationCategory: "BusinessApplication", inLanguage: "en" });
+  expect(app.offers.map((offer: {name: string; price: number}) => [offer.name, offer.price])).toEqual([["Winery Standard", 39], ["Winery Pro", 79], ["Importer Portfolio", 99]]);
+  for (const offer of app.offers) {
+    expect(offer.priceCurrency).toBe("USD");
+    expect(offer.priceSpecification.map((spec: {price: number}) => spec.price)).toEqual([offer.price, offer.price * 10, 0]);
+  }
+  expect(faq["@type"]).toBe("FAQPage");
+  expect(faq.mainEntity.map((q: {name: string; acceptedAnswer: {text: string}}) => [q.name, q.acceptedAnswer.text])).toEqual(copy.faq);
+  const text = html.replace(/<[^>]+>/g, "");
+  for (const [question, answer] of copy.faq) expect(text).toContain(question), expect(text).toContain(answer);
+  const koData = jsonLd(ko);
+  expect(koData).toEqual(businessStructuredData("ko"));
+  const [koApp, koFaq] = koData["@graph"];
+  expect(koApp).toMatchObject({ inLanguage: "ko", url: "https://winegis.com/ko/business" });
+  expect(koFaq).toMatchObject({ "@type": "FAQPage", inLanguage: "ko" });
+  expect(koFaq.mainEntity).toHaveLength(5);
+  expect(koFaq.mainEntity.map((q: {name: string; acceptedAnswer: {text: string}}) => [q.name, q.acceptedAnswer.text])).toEqual(copies.ko.faq);
+  const koText = ko.replace(/<[^>]+>/g, "");
+  for (const [question, answer] of copies.ko.faq) expect(koText).toContain(question), expect(koText).toContain(answer);
+});
+
+it("renders the Korean page with the same sections, demos and email routing", () => {
+  const text = ko.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&");
+  const k = copies.ko;
+  for (const value of [k.headline, k.subhead, k.proofLine, k.primary, k.secondary, k.formHeading, k.formLead, k.submit, k.placesHeading, k.terrainHeading, k.stepsHeading])
+    expect(text).toContain(value);
+  for (const [title, caption] of [...k.proof, ...k.places, ...k.terrain, ...k.steps]) {
+    expect(text).toContain(title);
+    expect(text).toContain(caption);
+  }
+  for (const [, ...plans] of k.rows) for (const value of plans) expect(text).toContain(value);
+  expect(ko).toContain('src="/w/demo?embed=1"');
+  expect(ko).toContain('action="mailto:support@winegis.com"');
+  expect(ko).toContain('<a class="business-language" href="/business" lang="en" hrefLang="en">English</a>');
+  expect(html).toContain('<a class="business-language" href="/ko/business" lang="ko" hrefLang="ko">한국어</a>');
+  expect(ko.match(/<(input|select|textarea)\b/g)).toHaveLength(9);
+  expect(ko).toContain('href="#live-map">라이브 미리보기</a>');
+  const {href} = businessInquiry(new FormData(), "ko");
+  expect(new URL(href).searchParams.get("body")).toContain("업무용 이메일: ");
+});
+
+it("keeps new business copy free of dashes, semicolons and exclamation marks", () => {
+  const strings = JSON.stringify(copies.ko) + JSON.stringify([copy.title, copy.description, copy.ogTitle, copy.ogDescription, copy.faq]);
+  expect(strings).not.toMatch(/[\u2013\u2014;!]/);
 });

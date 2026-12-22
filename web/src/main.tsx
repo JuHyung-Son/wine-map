@@ -47,9 +47,9 @@ function SharedApp() {
 }
 
 async function start() {
-  if (path === "/business") {
+  if (path === "/business" || path === "/ko/business") {
     const { Business } = await import("./pages/Business");
-    hydrateRoot(document.getElementById("root")!, <Business />);
+    hydrateRoot(document.getElementById("root")!, <Business lang={path === "/business" ? "en" : "ko"} />);
     return;
   }
   // /{lang}/regions/{slug}?focus=… serves the map (server), so the path language is explicit there.
