@@ -7,10 +7,12 @@ export class R2Source implements Source {
   constructor(
     private readonly bucket: R2Bucket,
     private readonly key: string,
+    /** Names the object's revision under current/ (revisions.ts), so cached directories follow a replacement. */
+    private readonly revision = "",
   ) {}
 
   getKey() {
-    return this.key;
+    return this.revision ? `${this.key}@${this.revision}` : this.key;
   }
 
   /**

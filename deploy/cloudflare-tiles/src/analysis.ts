@@ -39,13 +39,16 @@ export class GridNotFound extends Error {}
 /** One number per .bin; |ty| stays far below 5e5 for every Web Mercator tile. */
 const fileId = (tx: number, ty: number) => tx * 1e6 + ty;
 
-/** The files of each grid, kept while the isolate lives (Go: dem.Open lists them at startup). */
-const grids = new Map<string, { files: Set<number>; expires: number }>();
+/**
+ * The files of each grid, kept while the isolate lives (Go: dem.Open lists them at startup). Under current/ the
+ * grid's revision (revisions.ts) is part of the entry, so a new revision lists the files again at once.
+ */
+const grids = new Map<string, { files: Set<number>; expires: number; revision: string }>();
 
 /** Lists `<prefix><tx>_<ty>.bin`. Files of another size are ignored, as in dem.ReadTile. */
-export async function openGrid(bucket: R2Bucket, prefix: string): Promise<Set<number>> {
+export async function openGrid(bucket: R2Bucket, prefix: string, revision = ""): Promise<Set<number>> {
   const known = grids.get(prefix);
-  if (known && known.expires > Date.now()) return known.files;
+  if (known && known.revision === revision && known.expires > Date.now()) return known.files;
   const files = new Set<number>();
   let cursor: string | undefined;
   do {
@@ -57,7 +60,7 @@ export async function openGrid(bucket: R2Bucket, prefix: string): Promise<Set<nu
     cursor = page.truncated ? page.cursor : undefined;
   } while (cursor);
   if (!files.size) throw new GridNotFound(prefix);
-  grids.set(prefix, { files, expires: Date.now() + GRID_TTL_MS });
+  grids.set(prefix, { files, expires: Date.now() + GRID_TTL_MS, revision });
   return files;
 }
 
@@ -87,9 +90,9 @@ interface Read { tx: number; ty: number; row0: number; row1: number; x0: number;
  * 256; other sizes are only for benchmarks.
  */
 export async function renderAnalysis(
-  bucket: R2Bucket, prefix: string, kind: Analysis, z: number, x: number, y: number, size = 256,
+  bucket: R2Bucket, prefix: string, kind: Analysis, z: number, x: number, y: number, size = 256, revision = "",
 ): Promise<Uint8Array<ArrayBuffer> | undefined> {
-  const files = await openGrid(bucket, prefix);
+  const files = await openGrid(bucket, prefix, revision);
   const { r, sin, cos } = project(z, x, y, size);
   const gi = new Int32Array(size * size), gj = new Int32Array(size * size);
   const reads = new Map<number, Read>();
