@@ -229,3 +229,23 @@ GA4 탐색 분석에서 설정 변경 없이 계산한다.
 - `region`은 기존 맞춤 측정기준이다. 새 측정기준은 없다. `deploy/ga_setup.py`를 다시 실행하지 않는다. 안내 문구는 파라미터로 보내지 않는다.
 - 지도를 움직이거나 상세를 열면 안내를 닫고 localStorage(`winegis.firstVisitHint`)에만 남긴다. 이 경우는 `hint_dismiss`로 세지 않는다. `?region=`·`?focus=`·공유·산지 페이지처럼 이미 목적지가 있는 주소와, 둘러보기를 끝낸 브라우저에는 안내를 띄우지 않는다.
 - 칩은 `select_feature`(feature_kind=`region`)를 연다. `detail_open`은 기존처럼 그 선택 이벤트에서 파생되며 코드에서 직접 보내지 않는다.
+
+### 2026-12-22 로딩 성능 (코드만, GA 등록은 승인 후)
+
+국가별 속도는 GA4 기본 측정기준 `country`(방문자 위치)로 나눈다. 기존 이벤트 파라미터 `country`는 산지의 국가이므로 다르다.
+
+| 이벤트 | 발생 시점 | 파라미터 |
+|---|---|---|
+| web_vitals | `web-vitals`가 지표를 처음 보고할 때, 지표마다 페이지당 1회 | metric_name=LCP/TTFB/INP/CLS/FCP, metric_value_ms(정수), metric_rating=good/needs-improvement/poor, page_type=map/shared_map/embed/info, non_interaction |
+| map_perf | 지도의 첫 `idle`, 페이지당 1회 | map_first_load_ms, map_first_idle_ms(페이지 이동 시작부터 걸린 정수 밀리초), region_id(지도를 처음 열 때의 산지), page_lang, non_interaction |
+
+- `metric_value_ms`는 반드시 `metric_name`으로 필터한다. CLS는 밀리초가 아니라 점수 × 1000이다. 0.1은 100으로 기록된다.
+- CLS와 INP는 탭을 처음 숨기거나 떠날 때의 값이다. 돌아온 뒤 나빠진 값과 뒤로 가기 캐시에서 복원한 페이지의 값은 보내지 않는다. INP는 조작이 없으면 보내지 않는다.
+- 첫 `idle` 전에 탭을 숨기거나 떠난 방문은 `map_perf`가 없다. 느린 국가일수록 이런 방문이 많을 수 있으므로 평균과 함께 `page_view` 대비 `map_perf` 수를 본다.
+- 일반 지도(`plan`)는 빈 스타일로 시작한다. 이때의 `load`는 보이는 지도가 아니므로 `map_first_load_ms`를 비우고, 실제 스타일이 들어온 뒤의 첫 `idle`만 보낸다.
+- MapLibre는 실패한 타일도 로딩이 끝난 것으로 본다. 타일이 빨리 실패하면 `map_first_idle_ms`가 오히려 낮아지므로 같은 국가의 `map_load_error`를 함께 본다.
+- 첫 `idle` 전에 지도를 움직이면 그 이동에 필요한 타일까지 포함된다.
+- `analytics.ts`를 쓰지 않는 `/business`, 정적 산지 가이드, 정적 정보 페이지(`/about`, `/privacy` 등)는 두 이벤트를 보내지 않는다. 현재 `page_type=info`는 `/contact`뿐이다.
+- 맞춤 측정기준 `metric_name`, `metric_rating`, `page_type`, `region_id`와 맞춤 측정항목 `metric_value_ms`, `map_first_load_ms`, `map_first_idle_ms`(단위 밀리초)를 `deploy/ga_setup.py`에 추가했다. `page_lang`은 이미 등록된 `ui_language`와 값이 같아 등록하지 않는다. 등록 전 데이터에는 적용되지 않는다.
+- GA 맞춤 측정항목은 합계와 평균을 낸다. 75번째 백분위수는 BigQuery 내보내기로 계산한다.
+- 브라우저 검사: `CHROME=... node web/scripts/perf-analytics.mjs http://127.0.0.1:8090`. Google 전송은 차단한다.
