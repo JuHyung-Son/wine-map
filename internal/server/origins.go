@@ -99,7 +99,7 @@ func validateOriginCatalog(c OriginCatalog) error {
 		return n == nil || (strings.TrimSpace(n.SummaryKO) != "" && strings.TrimSpace(n.SummaryEN) != "" && strings.TrimSpace(n.SummaryJA) != "" && sourcesOK(n.Sources))
 	}
 	designations := map[string]map[string]bool{"IT": set("DOCG", "DOC", "IGT"), "ES": set("DO"), "AU": set("GI"), "DE": set("g.U."), "AT": set("DAC", "g.U."), "PT": set("DOP", "IGP"), "CL": set("DO"), "AR": set("IG")}
-	kinds := map[string]map[string]bool{"IT": set("MGA", "UGA", "Contrada", "Sottozona"), "ES": set("Subzona"), "AU": set("Region", "Subregion"), "DE": set("Einzellage"), "AT": set("Ried"), "PT": set("Sub-região"), "CL": set("Área")}
+	kinds := map[string]map[string]bool{"IT": set("MGA", "UGA", "Contrada", "Sottozona", "Vigna"), "ES": set("Subzona"), "AU": set("Region", "Subregion"), "DE": set("Einzellage"), "AT": set("Ried"), "PT": set("Sub-região"), "CL": set("Área")}
 	boundaryOK := func(b *OriginBoundary, meaning string) bool {
 		return b == nil || (b.Meaning == meaning && b.License != "" && b.URL != "" && validOriginSource(b.Source))
 	}
@@ -114,7 +114,7 @@ func validateOriginCatalog(c OriginCatalog) error {
 	}
 	for _, u := range c.Units {
 		o, ok := origins[u.OriginID]
-		if u.ID == "" || units[u.ID] || !ok || u.Name == "" || !kinds[o.Country][u.Kind] || !noteOK(u.ExpertNote) || !(u.Kind == o.Geography.Term || (o.Country == "AU" && o.Geography.Term == "Region / Subregion")) || !sourcesOK(u.Sources) || !boundaryOK(u.Boundary, "geographical_unit") {
+		if u.ID == "" || units[u.ID] || !ok || u.Name == "" || !kinds[o.Country][u.Kind] || !noteOK(u.ExpertNote) || !(u.Kind == o.Geography.Term || u.Kind == "Vigna" || (o.Country == "AU" && o.Geography.Term == "Region / Subregion")) || !sourcesOK(u.Sources) || !boundaryOK(u.Boundary, "geographical_unit") {
 			return fmt.Errorf("invalid geographical unit %q", u.ID)
 		}
 		if b := u.ContextBoundary; b != nil && (!boundaryOK(b, "municipal_production_context") || !b.Approx || b.Note == "") {

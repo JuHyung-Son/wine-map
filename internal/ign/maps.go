@@ -22,6 +22,8 @@ const osmHost = "https://tile.openstreetmap.org"
 // Cover the full portrait overview so the shaded relief doesn't end mid-screen.
 var galiciaView = [4]float64{-9.7, 39.4, -5.8, 45.3}
 
+const altoAdigeImagery = "it-alto-adige-imagery"
+
 var mapProviders = map[string]mapProvider{
 	// it-toscana-imagery stays PNG: outside the region it is transparent, and JPEG would paint white over the overview (checked 2026-12-22).
 	"italy-plan":          {osmHost, "", "", "image/png", 19, [4]float64{6.6, 35.4, 18.6, 47.2}},
@@ -31,7 +33,9 @@ var mapProviders = map[string]mapProvider{
 	"south-america-plan":  {osmHost, "", "", "image/png", 19, [4]float64{-110, -47, -61, -21}},
 	"au-plan":             {osmHost, "", "", "image/png", 19, [4]float64{112.5, -45, 152.5, -13.5}},
 	"it-piemonte-imagery": {"https://geomap.reteunitaria.piemonte.it", "/mapproxy/service", "rp_ortofoto_2010", "image/jpeg", 18, [4]float64{7.5, 44.2, 8.6, 45.1}},
-	"it-toscana-imagery":  {"https://www502.regione.toscana.it", "/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt", "rt_ofc.5k21.32bit", "image/png", 19, [4]float64{10.5, 42.9, 12.0, 44.1}},
+	"it-toscana-imagery":  {"https://www502.regione.toscana.it", "/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt", "rt_ofc.5k21.32bit", "image/png", 19, [4]float64{10.3, 42.9, 12.0, 44.1}},
+	// MapProxy "mixed" tiles: JPEG inside the province, transparent PNG at and beyond its border (checked 2026-12-23).
+	altoAdigeImagery: {"https://geoservices.buergernetz.bz.it", "/mapproxy/root/wmts/p_bz-Orthoimagery:Aerial-2023-RGB/EPSG_3857", "", "image/png", 19, [4]float64{10.35, 46.17, 12.53, 47.15}},
 	// basemap.at paints everything outside Austria white; see clearOutside.
 	"at-imagery":   {"https://mapsneu.wien.gv.at", "/basemap/bmaporthofoto30cm/normal/google3857", "", "image/jpeg", 19, [4]float64{9.5, 46.35, 17.2, 49.05}},
 	"world":        {"https://services.arcgisonline.com", "/ArcGIS/rest/services/World_Imagery/MapServer/tile", "", "image/jpeg", 19, [4]float64{-180, -90, 180, 90}},
@@ -73,7 +77,7 @@ func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
 	}
 	osm := provider.host == osmHost
 	path := fmt.Sprintf("%s/%d/%d/%d", provider.path, z, y, x)
-	if osm {
+	if osm || id == altoAdigeImagery {
 		path = fmt.Sprintf("%s/%d/%d/%d.png", provider.path, z, x, y)
 	}
 	var convert func([]byte) []byte
@@ -120,6 +124,6 @@ func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
 				referer = u.Scheme + "://" + u.Host + "/"
 			}
 		}
-		return resource{referer: referer, key: fmt.Sprintf("maps/%s/%d/%d/%d", id, z, x, y), host: provider.host, upstream: path, ctype: provider.ctype, convert: convert, maxAge: 30 * 86400}, true
+		return resource{referer: referer, key: fmt.Sprintf("maps/%s/%d/%d/%d", id, z, x, y), host: provider.host, upstream: path, ctype: provider.ctype, convert: convert, mixed: id == altoAdigeImagery, maxAge: 30 * 86400}, true
 	})(w, r)
 }

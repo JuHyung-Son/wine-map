@@ -88,7 +88,7 @@ func TestExternalMapsRejectInvalid(t *testing.T) {
 	p.Routes(mux)
 	for _, path := range []string{
 		"italy-plan/20/0/0", "italy-plan/12/0/0", "au-plan/20/0/0", "au-plan/12/2138/1479",
-		"au-plan/10/540/368", "it-piemonte-imagery/19/0/0", "it-piemonte-imagery/12/0/0", "it-toscana-imagery/12/0/0",
+		"au-plan/10/540/368", "it-alto-adige-imagery/20/0/0", "it-alto-adige-imagery/12/0/0", "it-piemonte-imagery/19/0/0", "it-piemonte-imagery/12/0/0", "it-toscana-imagery/12/0/0",
 		"it-toscana-imagery/0/0/0.jpg", "it-piemonte-imagery/0/0/0.png",
 		"italy-terrain/12/2138/1479", "ribera-terrain/10/501/381", "galicia-terrain/10/486/378", "rioja-terrain/10/505/378",
 		"cat-terrain/10/514/383", "galicia-plan/10/0/0", "es-plan/10/0/0", "es-imagery/10/0/0",
@@ -173,6 +173,28 @@ func TestImageryIgnoresCachedPNG(t *testing.T) {
 				t.Fatalf("%d %q %v", w.Code, w.Body, w.Header())
 			}
 		})
+	}
+}
+
+func TestAltoAdigeMixedTiles(t *testing.T) {
+	jpeg, png := "\xff\xd8\xff\xe0 inside the province", "\x89PNG\r\n\x1a\n over the border"
+	for tile, want := range map[string][2]string{"14/8704/5801": {"image/jpeg", jpeg}, "14/8702/5815": {"image/png", png}} {
+		p := New(t.TempDir())
+		p.Client = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+			if r.URL.String() != "https://geoservices.buergernetz.bz.it/mapproxy/root/wmts/p_bz-Orthoimagery:Aerial-2023-RGB/EPSG_3857/"+tile+".png" {
+				t.Fatalf("wrong tile: %s", r.URL)
+			}
+			return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {want[0]}}, Body: io.NopCloser(strings.NewReader(want[1]))}, nil
+		})}
+		mux := http.NewServeMux()
+		p.Routes(mux)
+		for _, cache := range []string{"miss", "hit"} {
+			w := httptest.NewRecorder()
+			mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/it-alto-adige-imagery/"+tile, nil))
+			if w.Code != 200 || w.Body.String() != want[1] || w.Header().Get("Content-Type") != want[0] || w.Header().Get("X-Cache") != cache {
+				t.Fatalf("%s: %d %v", tile, w.Code, w.Header())
+			}
+		}
 	}
 }
 

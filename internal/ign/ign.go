@@ -130,6 +130,7 @@ type resource struct {
 	key      string // cache path, relative, built from validated parts only
 	upstream string // path and query on the upstream host
 	ctype    string
+	mixed    bool                // image/png tiles that upstream sends as JPEG where they are fully opaque
 	maxAge   int                 // browser cache seconds
 	compress bool                // gzip for clients that accept it
 	convert  func([]byte) []byte // applied before caching; nil result: nothing to draw (404)
@@ -261,6 +262,9 @@ func (p *Proxy) serve(parse func(*http.Request) (resource, bool)) http.HandlerFu
 		h.Set("Content-Type", res.ctype)
 		if res.convert != nil && http.DetectContentType(body) == "image/png" {
 			h.Set("Content-Type", "image/png")
+		}
+		if res.mixed && http.DetectContentType(body) == "image/jpeg" {
+			h.Set("Content-Type", "image/jpeg")
 		}
 		h.Set("Cache-Control", "public, max-age="+strconv.Itoa(res.maxAge))
 		h.Set("Vary", "Accept-Encoding")
@@ -430,9 +434,10 @@ func (p *Proxy) fetchOnce(ctx context.Context, res resource) result {
 	if len(body) > maxBody {
 		return result{err: errors.New("upstream body too large")}
 	}
-	if resp.StatusCode == http.StatusOK && !okType(res.ctype, resp.Header.Get("Content-Type")) {
+	got := resp.Header.Get("Content-Type")
+	if resp.StatusCode == http.StatusOK && !okType(res.ctype, got) && !(res.mixed && okType("image/jpeg", got)) {
 		// IGN reports some errors as 200 with an XML/JSON body
-		return result{status: http.StatusBadGateway, err: fmt.Errorf("unexpected content type %q", resp.Header.Get("Content-Type"))}
+		return result{status: http.StatusBadGateway, err: fmt.Errorf("unexpected content type %q", got)}
 	}
 	return result{status: resp.StatusCode, body: body}
 }

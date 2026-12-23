@@ -42895,6 +42895,2726 @@
       }
     },
     {
+      "id": "alto-adige-vigna-castel-ringberg",
+      "origin_id": "alto-adige",
+      "name": "Castel Ringberg",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.24901,
+          46.39053,
+          11.25496,
+          46.39986
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-villa-karneid",
+      "origin_id": "alto-adige",
+      "name": "Villa Karneid",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.23691,
+          46.25521,
+          11.24104,
+          46.26179
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-arzenhof",
+      "origin_id": "alto-adige",
+      "name": "Arzenhof",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.24537,
+          46.37848,
+          11.25134,
+          46.38127
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-auhof",
+      "origin_id": "alto-adige",
+      "name": "Auhof",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.21272,
+          46.30121,
+          11.21822,
+          46.30634
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-haselhof",
+      "origin_id": "alto-adige",
+      "name": "Haselhof",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.29107,
+          46.44987,
+          11.29526,
+          46.45383
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-hausmannhof",
+      "origin_id": "alto-adige",
+      "name": "Hausmannhof",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.22715,
+          46.23833,
+          11.23223,
+          46.24127
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-kaltenburg",
+      "origin_id": "alto-adige",
+      "name": "Kaltenburg",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.25349,
+          46.38741,
+          11.25685,
+          46.39156
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-kolbenhof",
+      "origin_id": "alto-adige",
+      "name": "Kolbenhof",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.23807,
+          46.35003,
+          11.24288,
+          46.35627
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-dornachhof",
+      "origin_id": "alto-adige",
+      "name": "Dornachhof",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.22363,
+          46.24008,
+          11.22964,
+          46.24321
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-st-michaels-leiten-s-michele",
+      "origin_id": "alto-adige",
+      "name": "St. Michaels Leiten / S. Michele",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.27285,
+          46.30392,
+          11.27864,
+          46.3079
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-bischofsleiten",
+      "origin_id": "alto-adige",
+      "name": "Bischofsleiten",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.2454,
+          46.37598,
+          11.25056,
+          46.37866
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-au",
+      "origin_id": "alto-adige",
+      "name": "Au",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.21051,
+          46.30026,
+          11.21683,
+          46.30285
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-st-urbans-leiten-s-urbano",
+      "origin_id": "alto-adige",
+      "name": "St. Urbans Leiten / S. Urbano",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.27612,
+          46.30911,
+          11.28059,
+          46.3138
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-maso-reiner",
+      "origin_id": "alto-adige",
+      "name": "Maso Reiner",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.22024,
+          46.23664,
+          11.224,
+          46.23929
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-kressfeld",
+      "origin_id": "alto-adige",
+      "name": "Kressfeld",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.27884,
+          46.50723,
+          11.28505,
+          46.51034
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-windegg",
+      "origin_id": "alto-adige",
+      "name": "Windegg",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.24647,
+          46.40881,
+          11.24973,
+          46.41291
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-kastelaz",
+      "origin_id": "alto-adige",
+      "name": "Kastelaz",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.23573,
+          46.34288,
+          11.24009,
+          46.34449
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-steinraffler",
+      "origin_id": "alto-adige",
+      "name": "Steinraffler",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.24673,
+          46.3616,
+          11.2513,
+          46.36585
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-premstallerhof",
+      "origin_id": "alto-adige",
+      "name": "Premstallerhof",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.38022,
+          46.50167,
+          11.38502,
+          46.50384
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-rechtentaler-schloleiten",
+      "origin_id": "alto-adige",
+      "name": "Rechtentaler Schloßleiten",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.23426,
+          46.34723,
+          11.23828,
+          46.34988
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-feldmarschall-von-fenner",
+      "origin_id": "alto-adige",
+      "name": "Feldmarschall von Fenner",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.16165,
+          46.27027,
+          11.16806,
+          46.27203
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-kristplonerhof",
+      "origin_id": "alto-adige",
+      "name": "Kristplonerhof",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.32668,
+          46.50788,
+          11.32955,
+          46.51122
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-mason",
+      "origin_id": "alto-adige",
+      "name": "Mason",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.25213,
+          46.40802,
+          11.25423,
+          46.41026
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-der-boden",
+      "origin_id": "alto-adige",
+      "name": "Der Boden",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.23964,
+          46.36167,
+          11.24331,
+          46.36379
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-weinegg",
+      "origin_id": "alto-adige",
+      "name": "Weinegg",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.349,
+          46.48701,
+          11.35394,
+          46.48928
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-oberkerschbaum",
+      "origin_id": "alto-adige",
+      "name": "Oberkerschbaum",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.25563,
+          46.2551,
+          11.26024,
+          46.25726
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-obermairl",
+      "origin_id": "alto-adige",
+      "name": "Obermairl",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.58113,
+          46.64985,
+          11.58388,
+          46.65215
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-der-keil",
+      "origin_id": "alto-adige",
+      "name": "Der Keil",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.25356,
+          46.38615,
+          11.25587,
+          46.38826
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-klosteranger",
+      "origin_id": "alto-adige",
+      "name": "Klosteranger",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.33536,
+          46.50245,
+          11.33791,
+          46.50456
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-peters-kreid",
+      "origin_id": "alto-adige",
+      "name": "Peters Kreid",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.25232,
+          46.38182,
+          11.25451,
+          46.38341
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-plaspuhel",
+      "origin_id": "alto-adige",
+      "name": "Plaspuhel",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.23413,
+          46.33085,
+          11.23544,
+          46.33407
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-herbsthofl",
+      "origin_id": "alto-adige",
+      "name": "Herbsthöfl",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.28435,
+          46.30961,
+          11.28705,
+          46.31114
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-roccolo",
+      "origin_id": "alto-adige",
+      "name": "Roccolo",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.27616,
+          46.30795,
+          11.27919,
+          46.30943
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-lieben-aich",
+      "origin_id": "alto-adige",
+      "name": "Lieben Aich",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.24974,
+          46.53499,
+          11.25301,
+          46.53668
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-rielerhof",
+      "origin_id": "alto-adige",
+      "name": "Rielerhof",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.41866,
+          46.49355,
+          11.4211,
+          46.49541
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-tannenberg",
+      "origin_id": "alto-adige",
+      "name": "Tannenberg",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.25198,
+          46.53561,
+          11.25495,
+          46.53738
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-ganger",
+      "origin_id": "alto-adige",
+      "name": "Ganger",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.27925,
+          46.30936,
+          11.28132,
+          46.31151
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-talwiese",
+      "origin_id": "alto-adige",
+      "name": "Talwiese",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.27196,
+          46.30429,
+          11.27449,
+          46.30627
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-mason-di-mason",
+      "origin_id": "alto-adige",
+      "name": "Mason di Mason",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.25232,
+          46.41012,
+          11.25548,
+          46.41148
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-eichhorn",
+      "origin_id": "alto-adige",
+      "name": "Eichhorn",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.25281,
+          46.53646,
+          11.25514,
+          46.53788
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-hexenrutsche",
+      "origin_id": "alto-adige",
+      "name": "Hexenrutsche",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.65768,
+          46.73076,
+          11.66099,
+          46.73462
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-kreuzbichl",
+      "origin_id": "alto-adige",
+      "name": "Kreuzbichl",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.35126,
+          46.51604,
+          11.35359,
+          46.51748
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-lay",
+      "origin_id": "alto-adige",
+      "name": "Lay",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.2806,
+          46.31255,
+          11.28258,
+          46.31406
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-rutter",
+      "origin_id": "alto-adige",
+      "name": "Rutter",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.2792,
+          46.31646,
+          11.28116,
+          46.31825
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-hub-und-leith",
+      "origin_id": "alto-adige",
+      "name": "Hub und Leith",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.37109,
+          46.49932,
+          11.37381,
+          46.50066
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-das-lange-feld",
+      "origin_id": "alto-adige",
+      "name": "Das Lange Feld",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.29806,
+          46.32405,
+          11.29994,
+          46.32616
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-iugum",
+      "origin_id": "alto-adige",
+      "name": "Iugum",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.20604,
+          46.29301,
+          11.20807,
+          46.29421
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-badl",
+      "origin_id": "alto-adige",
+      "name": "Badl",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.25698,
+          46.39516,
+          11.25894,
+          46.39701
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-nockerisch",
+      "origin_id": "alto-adige",
+      "name": "Nockerisch",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.21878,
+          46.31224,
+          11.22072,
+          46.31363
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-muhlweg",
+      "origin_id": "alto-adige",
+      "name": "Mühlweg",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.27231,
+          46.4623,
+          11.27343,
+          46.46398
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-olleithen",
+      "origin_id": "alto-adige",
+      "name": "Ölleithen",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.24874,
+          46.38976,
+          11.25324,
+          46.39062
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-ebnet",
+      "origin_id": "alto-adige",
+      "name": "Ebnet",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.2786,
+          46.30987,
+          11.28036,
+          46.31204
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-tesseri",
+      "origin_id": "alto-adige",
+      "name": "Tesseri",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.27379,
+          46.30419,
+          11.275,
+          46.30614
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-rondell",
+      "origin_id": "alto-adige",
+      "name": "Rondell",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.37532,
+          46.49978,
+          11.37722,
+          46.50102
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-pfaffenegg",
+      "origin_id": "alto-adige",
+      "name": "Pfaffenegg",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          10.90406,
+          46.63056,
+          10.90702,
+          46.63176
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-oberhof",
+      "origin_id": "alto-adige",
+      "name": "Oberhof",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.29737,
+          46.4678,
+          11.29904,
+          46.46887
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-kreuzl",
+      "origin_id": "alto-adige",
+      "name": "Kreuzl",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.27335,
+          46.30728,
+          11.27511,
+          46.30911
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-hintersegg",
+      "origin_id": "alto-adige",
+      "name": "Hintersegg",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.20579,
+          46.31839,
+          11.20807,
+          46.31926
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-ihlderhof",
+      "origin_id": "alto-adige",
+      "name": "Ihlderhof",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.37513,
+          46.50167,
+          11.37626,
+          46.50298
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-kofl",
+      "origin_id": "alto-adige",
+      "name": "Kofl",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.34244,
+          46.35262,
+          11.34417,
+          46.35375
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-zis",
+      "origin_id": "alto-adige",
+      "name": "Zis",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.281,
+          46.31127,
+          11.28262,
+          46.31234
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-crivelli",
+      "origin_id": "alto-adige",
+      "name": "Crivelli",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.21054,
+          46.27112,
+          11.21506,
+          46.27175
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-prenner",
+      "origin_id": "alto-adige",
+      "name": "Prenner",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.27334,
+          46.30539,
+          11.27509,
+          46.30691
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-stiftsgarten",
+      "origin_id": "alto-adige",
+      "name": "Stiftsgarten",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.64575,
+          46.74434,
+          11.64933,
+          46.74574
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-paradies",
+      "origin_id": "alto-adige",
+      "name": "Paradies",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.65944,
+          46.73376,
+          11.66041,
+          46.73531
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-grafenleiten",
+      "origin_id": "alto-adige",
+      "name": "Grafenleiten",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.37519,
+          46.49992,
+          11.37649,
+          46.50112
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-pirchschrait",
+      "origin_id": "alto-adige",
+      "name": "Pirchschrait",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.23862,
+          46.35259,
+          11.24018,
+          46.35332
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-windbichel",
+      "origin_id": "alto-adige",
+      "name": "Windbichel",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          10.97236,
+          46.649,
+          10.97411,
+          46.64987
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-egid",
+      "origin_id": "alto-adige",
+      "name": "Egid",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.28563,
+          46.31222,
+          11.28712,
+          46.31302
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-stein",
+      "origin_id": "alto-adige",
+      "name": "Stein",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.47259,
+          46.52261,
+          11.47365,
+          46.52359
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-titschen",
+      "origin_id": "alto-adige",
+      "name": "Titschen",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.28105,
+          46.31384,
+          11.28216,
+          46.31489
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-toren",
+      "origin_id": "alto-adige",
+      "name": "Toren",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.21085,
+          46.30211,
+          11.21211,
+          46.30294
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-ofenweingarten",
+      "origin_id": "alto-adige",
+      "name": "Ofenweingarten",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.13403,
+          46.63432,
+          11.13577,
+          46.63493
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-mos-maiorum",
+      "origin_id": "alto-adige",
+      "name": "Mos Maiorum",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.35506,
+          46.50957,
+          11.35642,
+          46.51243
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-kuhrast",
+      "origin_id": "alto-adige",
+      "name": "Kuhrast",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.27606,
+          46.30494,
+          11.27799,
+          46.30591
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-gavada",
+      "origin_id": "alto-adige",
+      "name": "Gavada",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.20837,
+          46.3192,
+          11.20967,
+          46.31972
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-zwiebelackerle",
+      "origin_id": "alto-adige",
+      "name": "Zwiebelackerle",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.27337,
+          46.30345,
+          11.27467,
+          46.30431
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-rachtl",
+      "origin_id": "alto-adige",
+      "name": "Rachtl",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.46147,
+          46.49442,
+          11.46239,
+          46.49545
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-cortazo",
+      "origin_id": "alto-adige",
+      "name": "Cortazo",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.2304,
+          46.31602,
+          11.23136,
+          46.31681
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-prozessackerle",
+      "origin_id": "alto-adige",
+      "name": "Prozessackerle",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.27616,
+          46.3083,
+          11.27686,
+          46.30915
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-vogeltenne",
+      "origin_id": "alto-adige",
+      "name": "Vogeltenne",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.65956,
+          46.73224,
+          11.66071,
+          46.73313
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-solt",
+      "origin_id": "alto-adige",
+      "name": "Solt",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.26154,
+          46.40926,
+          11.26239,
+          46.41028
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-doaner",
+      "origin_id": "alto-adige",
+      "name": "Doaner",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.25249,
+          46.42695,
+          11.25453,
+          46.42754
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-leitenwiese",
+      "origin_id": "alto-adige",
+      "name": "Leitenwiese",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.28181,
+          46.30921,
+          11.28288,
+          46.30979
+        ]
+      }
+    },
+    {
+      "id": "alto-adige-vigna-armentl",
+      "origin_id": "alto-adige",
+      "name": "Armentl",
+      "kind": "Vigna",
+      "sources": [
+        {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        }
+      ],
+      "boundary": {
+        "url": "/data/alto-adige-vigna.geojson",
+        "meaning": "geographical_unit",
+        "source": {
+          "name": "Provincia autonoma di Bolzano · Vigna mentions",
+          "type": "official",
+          "accessed": "2026-12-23",
+          "url": "https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions"
+        },
+        "license": "CC0-1.0",
+        "approx": false,
+        "bbox": [
+          11.23744,
+          46.32649,
+          11.23807,
+          46.3277
+        ]
+      }
+    },
+    {
       "id": "douro-baixo-corgo",
       "origin_id": "douro",
       "name": "Baixo Corgo",

@@ -18,7 +18,7 @@ export function OriginClassification({ example,onPickUnit }: { example: OriginEx
     {units.length > 0 && <details className="origin-units" onToggle={trackSectionOpen(example.country === "IT" ? "italy_units" : "classification")}>
       <summary>{translate("확인한 지리 명칭")}</summary>
       <p>{translate("출처에 기재된 지리 명칭입니다. 경계는 확인한 구역만 표시하며, 개별 와인의 라벨 사용 자격을 뜻하지 않습니다.")}</p>
-      <ul>{units.map(u => <li key={u.id}>{onPickUnit?<button className="link" onClick={()=>onPickUnit(u.id)}>{u.name}</button>:u.name}{u.municipality && <small> · {u.municipality}</small>}</li>)}</ul>
+      <ul>{units.map(u => <li key={u.id}>{onPickUnit?<button className="link" onClick={()=>onPickUnit(u.id)}>{u.name}</button>:u.name}{u.municipality && <small> · {u.municipality}</small>}{u.kind === "Vigna" && <small> · Vigna</small>}</li>)}</ul>
     </details>}
     <details className="origin-sources" onToggle={trackSectionOpen(example.country === "IT" ? "italy_sources" : "origin_sources")}>
       <summary>{translate("공식 출처와 적용 범위")}</summary>

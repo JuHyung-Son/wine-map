@@ -10,6 +10,7 @@
 | `bolgheri.geojson` | 6개 명칭, 모두 토스카나 주 경계 | 95 KB (20 KB) | 10 m |
 | `alto-adige.geojson` | Alto Adige DOC·Mitterberg IGT는 볼차노 자치도, Lago di Caldaro는 EU_PDO | 201 KB (54 KB) | 10 m |
 | `alto-adige-uga.geojson` | UGA 86곳 | 472 KB (78 KB) | 3 m |
+| `alto-adige-vigna.geojson` | Vigna(등록 포도밭) 85곳 | 175 KB (29 KB) | 0.3 m |
 | `valpolicella.geojson` | 4개 명칭, 모두 EU_PDO | 107 KB (9 KB) | 10 m |
 | `italy-wine.geojson` | 394개 명칭: 주 경계 103, 참고 경계 291 | 3.1 MB (0.76 MB) | 주 경계 60 m, 참고 경계 200 m |
 | `italy-subzones.geojson` | 하위 구역 12곳(Chianti 8, Valdarno di Sopra 2, Barbera d'Asti 2) | 147 KB (43 KB) | 30 m |
@@ -33,7 +34,7 @@
 |---|---|---|---|
 | Toscana | [zone_prod_vini.zip](https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip): 명칭 `zo_vin_nom_zon_*`(`NOM_ZON`), 하위 구역 `sz_vin_*` 10건(`NOM_SZO`), 등급 `CLA_ZON`. 2026년 5월판, Monte Mario 좌표계, 명칭 58건 | CC BY 4.0. ZIP의 `licenza_ccby_40.pdf`가 이용·수정을 허용한다. `leggimi.txt`는 웹지도 링크뿐이다 | 사용 |
 | Piemonte | [aree_produzione_vini.zip](https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/AGRICOLTURA/Aree_vini_DOC_DOCG/aree_produzione_vini.zip), [메타데이터](https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67): `denominazi`, `tipo`, EPSG:32632, 64건 | CC BY 4.0 (기존 사용). ZIP에는 라이선스 파일이 없다 | 사용 |
-| Alto Adige | [DOC·IGT 구역](https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:DOCAndIGTZones), [UGA](https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:AdditionalGeographicalLocations), [Vigna](https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions). WFS. 받은 응답은 EPSG:4326, 소수 넷째 자리(약 10 m)다. 구역 25건 중 15건만 도형이 있다. 이름은 `NAME_IT`/`NAME_DE` | CC0, 레이어별 확인 | DOC·IGT·UGA 사용. Vigna는 받지 않았다 |
+| Alto Adige | [DOC·IGT 구역](https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:DOCAndIGTZones), [UGA](https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:AdditionalGeographicalLocations), [Vigna](https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions). WFS. 받은 응답은 EPSG:4326, 소수 넷째 자리(약 10 m)다. 구역 25건 중 15건만 도형이 있다. 이름은 `NAME_IT`/`NAME_DE` | CC0, 레이어별 확인 | DOC·IGT·UGA·Vigna 사용 |
 | Veneto | WFS `rv:c1016231_doc`, `rv:c1016271_docg`, `rv:c1016261_igt` (`denominazi`) | [포털 조건](https://www.regione.veneto.it/web/ambiente-e-territorio/condizioni-di-utilizzo-geoportale)은 주정부 지도 자료에 IODL 2.0, 타 기관 자료는 개별 메타데이터를 따른다. **이 레이어의 조건은 못 봤다** | 접속 불가(`idt2-geoserver.regione.veneto.it`), 꺼 둠 |
 | Lazio | WFS `geonode:Vini_{DOC,DOCG,IGT}_Regione_Lazio` | open-wine-map은 CC BY 4.0로 적지만 원문 미확인 | 접속 불가(`geoportale.regione.lazio.it`), 꺼 둠 |
 | Lombardia | ArcGIS `Aree_Pregio_Viti_Vinicolo` | [포털](https://www.geoportale.regione.lombardia.it/note-legali)은 자료마다 CC BY 4.0 또는 **CC BY-NC-ND 4.0**. 어느 쪽인지 미확인. 후자면 상업 서비스에 쓸 수 없다 | 제외 |
@@ -41,6 +42,23 @@
 | 그 밖 | open-wine-map의 2026-05 조사: Friuli, Sicilia, Sardegna, Emilia-Romagna, Marche 등은 와인 구역 레이어 없음. Puglia·Campania·Abruzzo는 접속 또는 라이선스 문제 | - | EU_PDO로 대체 |
 
 Veneto·Lazio 레이어 이름도 open-wine-map의 코드에서 확인한 값이다. 메타데이터를 읽은 뒤 스크립트의 `licensed`를 `True`로 바꾸면 쓸 수 있다.
+
+## Vigna (2026-12-23 추가)
+
+- [Vigna 목록](https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions) 85건, CC0. 2021-12-09 자치도 결정으로 등록된 목록이며, 그 뒤 등록된 이름은 없다.
+- **EPSG:25832로 받아 WGS84로 옮긴다.** EPSG:4326 응답은 소수 넷째 자리(약 10 m)로 반올림되어 85건 중 36건의 도형이 깨진다. 25832 응답은 85건 모두 정상이다.
+- `uv run scripts/build_italy_national.py --only-vigna --download`는 이 파일과 `.tmp/italy/vigna.json`(origins.json에 넣을 85건)만 만든다.
+- 이름은 원본의 대문자 표기를 읽기 쉽게 바꾸고, 한 칸에 두 언어가 든 두 건은 `/`로 나눴다. 철자는 고치지 않았다.
+
+## 위성 화면 (2026-12-23 추가)
+
+| 산지 | 영상 | 라이선스 |
+|---|---|---|
+| Montalcino, Bolgheri | Regione Toscana 2021, 20 cm (Chianti Classico와 같은 소스) | CC BY 4.0 |
+| Alto Adige | [Provincia autonoma di Bolzano Orthofoto 2023](https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Orthoimagery:Aerial-2023-RGB), 20 cm. 자치도 밖은 투명 | CC BY 4.0 |
+| Valpolicella, 그 외 이탈리아 | Esri World Imagery | 기존 사용 조건과 같다 |
+
+Veneto의 2024년 정사영상은 접속되지만 [출처 표기](https://www.regione.veneto.it/web/ambiente-e-territorio/ortofoto)가 "AGEA – TUTTI I DIRITTI RISERVATI"라 쓰지 않는다.
 
 ## 명칭과 등급
 
