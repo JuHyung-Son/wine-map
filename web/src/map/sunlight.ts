@@ -16,6 +16,8 @@ export interface SunlightState {
   date: SunDay | "live";
   minutes: number; // Local solar time, not civil time. Ignored while live.
   fx?: FxLevel; // Unset follows the device default.
+  wind?: boolean; // Wind streamlines.
+  cyclones?: boolean; // Tropical cyclone tracks.
 }
 /** The state with "live" replaced by the actual day and time. */
 export type SunView = SunlightState & { date: SunDay };
@@ -117,6 +119,19 @@ export function readSunlightParam(value: string | null): Pick<SunlightState, "da
 
 export function writeSunlightParam(s: SunlightState): string {
   return s.date === "live" ? "live" : s.date + "-" + formatSunTime(s.minutes).replace(":", "");
+}
+
+/** The switched-on extras, e.g. "wind.cyclones.lite". Empty for the defaults. */
+export function writeSkyParam({ wind, cyclones, fx }: SunlightState): string {
+  return [wind && "wind", cyclones && "cyclones", fx].filter(Boolean).join(".");
+}
+
+export function readSkyParam(value: string | null): Pick<SunlightState, "wind" | "cyclones" | "fx"> {
+  const parts = value?.split(".") ?? [];
+  const fx = FX_LEVELS.find(level => parts.includes(level));
+  return {
+    ...(parts.includes("wind") ? { wind: true } : {}), ...(parts.includes("cyclones") ? { cyclones: true } : {}), ...(fx ? { fx } : {}),
+  };
 }
 
 export function formatSunTime(minutes: number): string {

@@ -1,4 +1,4 @@
-import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { translate, useLocale } from "../locale";
 import {
   FIRST_WEATHER_DATE, formatSeasonDate, formatSunTime, FX_LEVELS, isIsoDate, isSeasonDate, SEASON_DATES, solarClock,
@@ -20,11 +20,13 @@ interface Props {
   lat: number;
   lng: number;
   narrow: boolean;
+  /** Extra sky layers; given a way to stop playback when they set the time. */
+  children?: (stopPlaying: () => void) => ReactNode;
 }
 
 const FX_LABELS: Record<FxLevel, string> = { on: "켬", lite: "라이트", off: "끔" };
 
-export function SunlightControl({ state, view, onChange, weather, fx, now, bearing, lat, lng, narrow }: Props) {
+export function SunlightControl({ state, view, onChange, weather, fx, now, bearing, lat, lng, narrow, children }: Props) {
   const locale = useLocale();
   const [playing, setPlaying] = useState(false);
   // Holds a half-typed date; the map keeps the last valid one.
@@ -131,6 +133,7 @@ export function SunlightControl({ state, view, onChange, weather, fx, now, beari
               ))}
             </div>
           )}
+          {children?.(() => setPlaying(false))}
         </div>
       )}
     </div>

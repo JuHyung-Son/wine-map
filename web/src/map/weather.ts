@@ -44,8 +44,8 @@ export function weatherAt(hours: WeatherHours, instant: number): WeatherSample |
   return sample;
 }
 
-/** Intensities to draw. An unknown value draws nothing. */
-export function weatherEffect(w: WeatherSample): FxEffect {
+/** Intensities to draw. An unknown value draws nothing. Streamlines, when shown, replace the dry wind streaks. */
+export function weatherEffect(w: WeatherSample, streamlines = false): FxEffect {
   const snowfall = w.snowfall ?? 0;
   // Precipitation includes snow; 7 cm of snow is about 10 mm of water.
   const rain = Math.max(0, (w.precipitation ?? 0) - snowfall / 0.7);
@@ -55,7 +55,7 @@ export function weatherEffect(w: WeatherSample): FxEffect {
     snow: strength(snowfall, 3),
     mist: w.weather_code === 45 || w.weather_code === 48 ? 0.8 : 0,
     cloud: (w.cloud_cover ?? 0) / 100,
-    windSpeed: w.wind_direction === null ? 0 : w.wind_speed ?? 0,
+    windSpeed: w.wind_direction === null || streamlines && rain < 0.05 && snowfall < 0.05 ? 0 : w.wind_speed ?? 0,
     windToward: ((w.wind_direction ?? 0) + 180) % 360,
   };
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  defaultSunlight, equationOfTime, formatSunlight, hillshadeDirection, readSunlightParam, resolveSun, SEASON_DATES, solarClock, solarInstant,
-  solarPosition, sunCompass, SUN_MAX, SUN_MIN, SUN_STEP, sunLightPosition, writeSunlightParam,
+  defaultSunlight, equationOfTime, formatSunlight, hillshadeDirection, readSkyParam, readSunlightParam, resolveSun, SEASON_DATES, solarClock, solarInstant,
+  solarPosition, sunCompass, SUN_MAX, SUN_MIN, SUN_STEP, sunLightPosition, writeSkyParam, writeSunlightParam,
 } from "./sunlight";
 
 describe("local solar time", () => {
@@ -102,6 +102,16 @@ describe("sunlight controls", () => {
     expect(readSunlightParam("2021-04-08-2357")).toEqual({ date: "2021-04-08", minutes: 1437 });
     expect(writeSunlightParam({ ...dated, date: "live" })).toBe("live");
     expect(readSunlightParam("live")?.date).toBe("live");
+  });
+
+  it("round-trips the extras and ignores unknown ones", () => {
+    const base = defaultSunlight(47);
+    expect(writeSkyParam(base)).toBe("");
+    for (const extras of [{ wind: true }, { cyclones: true, fx: "off" }, { wind: true, cyclones: true, fx: "lite" }] as const) {
+      expect(readSkyParam(writeSkyParam({ ...base, ...extras }))).toEqual(extras);
+    }
+    expect(readSkyParam("wind.max.<x>")).toEqual({ wind: true });
+    expect(readSkyParam(null)).toEqual({});
   });
 
   it("starts disabled at 15:00 in the local summer", () => {

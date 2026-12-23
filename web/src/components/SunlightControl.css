@@ -24,7 +24,7 @@
   background: var(--wine);
 }
 .sunlight-toggle[aria-pressed="true"] span { color: #ffda8c; }
-.sunlight-card { width: min(304px, calc(100vw - 72px)); padding: 10px; max-height: min(480px, calc(100dvh - 220px)); overflow-y: auto; }
+.sunlight-card { width: min(304px, calc(100vw - 72px)); padding: 10px; max-height: min(640px, calc(100dvh - 240px)); overflow-y: auto; }
 .sunlight-card [role="radiogroup"] { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--paper-2); border-radius: 8px; }
 .sunlight-card [role="radiogroup"] label {
   position: relative;
@@ -78,8 +78,18 @@
 .sunlight-fx { align-items: center; margin: 8px 0 0; }
 .sunlight-fx > span { margin-right: auto; }
 .sunlight-fx button { padding: 0 12px; }
+.sunlight-sky { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.sunlight-sky-toggles { display: flex; gap: 6px; }
+.sunlight-sky-toggles button { flex: 1; min-height: 34px; border-radius: 17px; background: var(--paper-2); color: var(--ink); font: inherit; }
+.sunlight-sky p { margin: 6px 0 0; color: var(--ink-soft); font-size: 12px; }
+.sunlight-sky .sunlight-credit { font-size: 10px; }
+.sunlight-tracks ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.sunlight-tracks i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; border: 1px solid #221c26; border-radius: 50%; }
+.sunlight-scale { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-size: 11px; }
+.sunlight-scale button { margin-left: auto; min-height: 30px; color: var(--wine); font: inherit; font-weight: 600; white-space: nowrap; }
+.sunlight-scale i { margin-right: 2px; }
 .sunlight.narrow { font-size: 12px; }
-.sunlight.narrow .sunlight-card { padding: 6px; }
+.sunlight.narrow .sunlight-card { padding: 6px; max-height: min(500px, calc(100dvh - 220px)); }
 .app.with-panel .sunlight.narrow { bottom: calc(var(--sheet-h) + 12px); }
 /* Room above the sheet, minus the toggle and the search bar; the card scrolls inside it. */
 .app.with-panel .sunlight.narrow .sunlight-card { max-height: calc(100dvh - var(--sheet-h) - 150px); }

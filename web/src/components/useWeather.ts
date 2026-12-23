@@ -6,7 +6,7 @@ export type Weather =
   | { status: "none" | "loading" | "error" }
   | { status: "ready"; sample: WeatherSample; source: WeatherHours["source"]; timezone: string; instant: number };
 
-const LIVE_REFRESH = 15 * 60_000, RETRY = 60_000;
+const LIVE_REFRESH = 15 * 60_000, RETRY = 20_000;
 
 interface Loaded { url: string; lat: number; lng: number; hours: WeatherHours | null }
 

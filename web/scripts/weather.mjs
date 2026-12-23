@@ -102,7 +102,7 @@ try {
     await page.locator(".sunlight-card input[type=radio]").first().check();
     await canvas.waitFor({ state: "detached" });
     assert.equal(await page.locator(".sunlight-weather").count(), 0);
-    assert.ok(await relief(page) > clear / 2);
+    await page.waitForFunction(([id, clear]) => window.__map.getPaintProperty(id, "hillshade-exaggeration") > clear / 2, [layer, clear], { timeout: 5000 });
 
     state.fail = true;
     await page.locator(".sunlight-events button").first().click();
