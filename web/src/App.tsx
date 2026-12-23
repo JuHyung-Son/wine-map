@@ -3,12 +3,9 @@ import {DEFAULT_LEGEND_FILTERS, legendControls, type LegendFilterState} from "./
 import { SunlightControl } from "./components/SunlightControl";
 import { useWeather } from "./components/useWeather";
 import { WeatherFx } from "./components/WeatherFx";
-import { SkyLayers } from "./components/SkyLayers";
-import { useCyclones } from "./components/useCyclones";
 import { WindFlow, type WindStatus } from "./components/WindFlow";
 import { weatherEffect } from "./map/weather";
-import { distanceKm } from "./map/cyclones";
-import { defaultSunlight, readSkyParam, readSunlightParam, isSeasonDate, resolveSun, solarClock, solarInstant, solarPosition, writeSkyParam, writeSunlightParam, type SunlightState } from "./map/sunlight";
+import { defaultSunlight, readSkyParam, readSunlightParam, isSeasonDate, resolveSun, solarInstant, solarPosition, writeSkyParam, writeSunlightParam, type SunlightState } from "./map/sunlight";
 import { BUNDLED_FOCUS_UNITS, loadedFocusUnits, readDeepLink, resolveFocus } from "./deeplink";
 import { MapLegend } from "./components/MapLegend";
 import {HighlightContext,HighlightList} from "./components/Highlights";
@@ -257,7 +254,7 @@ export function App({incomingScene, portfolio}: {
   // Waiting for AVA coverage must not toggle 3D off and back on (two camera moves).
   const terrain = terrainMode ?? terrainRequested;
   const [sunCamera, setSunCamera] = useState({ bearing: 0, pitch: 0 });
-  const [sunCenter, setSunCenter] = useState({ lat: cfg.box[1], lng: cfg.box[0], km: 0 });
+  const [sunCenter, setSunCenter] = useState({ lat: cfg.box[1], lng: cfg.box[0] });
   const [sunChoice, setSunChoice] = useState<SunlightState | null>(() =>
     initialSun ? { ...initialSun, on: true } : null);
   // Follow the local summer until the first choice, then keep it across 2D trips.
@@ -269,8 +266,8 @@ export function App({incomingScene, portfolio}: {
   useEffect(() => {
     if (!annotationMap) return;
     const update = () => {
-      const { lat, lng } = annotationMap.getCenter().wrap(), corner = annotationMap.getBounds().getNorthEast();
-      setSunCenter({ lat, lng, km: distanceKm(lat, lng, corner.lat, corner.lng) });
+      const { lat, lng } = annotationMap.getCenter().wrap();
+      setSunCenter({ lat, lng });
     };
     update();
     annotationMap.on("moveend", update);
@@ -290,9 +287,6 @@ export function App({incomingScene, portfolio}: {
   const weather = useWeather(sunlight.on && !filming, sunView, live, sunCenter.lat, sunCenter.lng);
   // Season presets have no year, so nothing that needs an actual moment.
   const sunInstant = sunlight.on && !filming && !isSeasonDate(sunView.date) ? solarInstant(sunView.date, sunView.minutes, sunCenter.lng) : null;
-  const cyclones = useCyclones(sunInstant !== null && !!sunlight.cyclones, sunView.date, sunCenter.lat);
-  const cycloneData = cyclones.status === "ready" ? cyclones.data : null;
-  const cycloneView = useMemo(() => cycloneData && sunInstant !== null ? { data: cycloneData, instant: sunInstant } : null, [cycloneData, sunInstant]);
   const windOn = sunInstant !== null && !!sunlight.wind;
   const [windStatus, setWindStatus] = useState<WindStatus>("loading");
   const lastSunWrite = useRef(0);
@@ -1235,7 +1229,7 @@ export function App({incomingScene, portfolio}: {
       region, basemap, analysis, layers:{...layers}, terrain, lang:locale, item, annotations:pins,
       legend: hidden.length || boundary !== 'fill' || !parents ? legendFilters : undefined,
       sunlight: sunlight.on ? { date: sunView.date, minutes: sunView.minutes, ...(sunlight.fx ? { fx: sunlight.fx } : {}),
-        ...(sunlight.wind ? { wind: true } : {}), ...(sunlight.cyclones ? { cyclones: true } : {}) } : undefined,
+        ...(sunlight.wind ? { wind: true } : {}) } : undefined,
     };
   };
   const settleStyle = async (signal:AbortSignal) => {
@@ -1375,7 +1369,7 @@ export function App({incomingScene, portfolio}: {
         config={cfg}
         onManualRegion={selectedId || feat || story || expertTourOpen ? undefined : syncRegion}
         terrain={terrain}
-        sunlight={sunView} cloud={weather.status === "ready" ? weather.sample.cloud_cover : null} cyclones={cycloneView} onSunCamera={setSunCamera}
+        sunlight={sunView} cloud={weather.status === "ready" ? weather.sample.cloud_cover : null} onSunCamera={setSunCamera}
         terrainAvailable={cfg.terrain.view3d}
         flatTilt={!cfg.terrain.dem}
         canopy={cfg.canopy}
@@ -1706,15 +1700,7 @@ export function App({incomingScene, portfolio}: {
       )}
       {(!embed || terrain || sunlight.on) && !filming && !webglFallback && (
         <SunlightControl state={sunlight} view={sunView} onChange={setSunlight} weather={weather} fx={fx} now={now}
-          narrow={narrow} bearing={sunCamera.bearing} lat={sunCenter.lat} lng={sunCenter.lng}>
-          {stopPlaying => sunInstant !== null && (
-            <SkyLayers wind={windOn} windStatus={windStatus} onWind={wind => setSunlight(s => ({ ...s, wind }))}
-              tracks={!!sunlight.cyclones} cyclones={cyclones} onTracks={on => setSunlight(s => ({ ...s, cyclones: on }))}
-              instant={sunInstant} {...sunCenter}
-              onPickTime={time => { stopPlaying(); setSunlight(s => ({ ...s, ...solarClock(time, sunCenter.lng) })); }}
-              onZoomOut={() => annotationMap?.easeTo({ zoom: 5 })} />
-          )}
-        </SunlightControl>
+          narrow={narrow} bearing={sunCamera.bearing} lat={sunCenter.lat} lng={sunCenter.lng} windStatus={windStatus} />
       )}
 
       {text(profileShown && (

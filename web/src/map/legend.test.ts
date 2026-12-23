@@ -113,3 +113,16 @@ it('matches the five Great Southern fills, labels and story links to the GI cata
   expect(rows[0].items).toEqual(areas.map(a=>[SOURCE_COLORS[a.color],a.name]));
  }
 });
+
+it('names only the denominations whose subzones the map shows, and close up only those in the middle',()=>{
+ const layers=['italy-subzones-geography-fill'];
+ const labels=(visible:ReturnType<typeof readVisibleLegend>)=>visibleLegendRows(visible,'satellite',{}).flatMap(r=>r.items.map(([,label])=>label));
+ const read=(zoom:number,screen:string[],middle:string[])=>readVisibleLegend({
+  getZoom:()=>zoom, getLayer:(id:string)=>layers.includes(id)?{isHidden:()=>false}:undefined, getStyle:()=>({sources:{}}),
+  getContainer:()=>({clientWidth:900,clientHeight:600}),
+  queryRenderedFeatures:(box:unknown)=>(Array.isArray(box)?middle:screen).map(origin_id=>({layer:{id:layers[0]},properties:{origin_id}})),
+ } as unknown as MLMap);
+ expect(labels(read(10,['chianti','val-d-arno-di-sopra','chianti'],[]))).toEqual(['Chianti · Valdarno di Sopra']);
+ expect(labels(read(13,['chianti'],['chianti']))).toEqual(['Chianti']);
+ expect(labels(read(13.8,['barbera-d-asti'],[]))).toEqual([]); // Barbaresco with Tinella on the horizon
+});

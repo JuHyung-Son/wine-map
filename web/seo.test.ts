@@ -122,7 +122,7 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
         "Boundaries from official and public data, ready to share",
       ]);
       expect(html).toContain("Roumier Bonnes-Mares Grand Cru");
-      expect(html).toContain("Turn on the sunlight slider to watch solar slope shading shift across seasons and hours with a live sun compass");
+      expect(html).toContain("Open the Weather panel and move its time slider to watch solar slope shading shift across seasons and hours with a live sun compass");
       expect(html).toContain("Slope and aspect analysis is available in Burgundy. Terrain detail varies by region.");
       expect(html).toContain("191 classified Bordeaux châteaux and 3,075 cadastral lieux-dits.");
       expect(html).toContain("save a PNG with its data sources credited or copy a short link that opens back to the same 3D angle, sunlight hour and layer state.");

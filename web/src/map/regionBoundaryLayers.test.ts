@@ -1,3 +1,4 @@
+import { createExpression } from "@maplibre/maplibre-gl-style-spec";
 import { OUTLINE_ZOOM, SOURCE_COLORS, sourceColor } from "./cartography";
 import {describe,it,expect} from 'vitest';
 import {regionalContext,regionBoundaries,spainBasemap} from './regionBoundaryLayers';
@@ -206,13 +207,40 @@ it('keeps overview fills and restores feature opacity and parent strokes at deta
   const id=region.id+'-boundary';
   expect(layers.find(l=>l.id===id+'-fill')?.paint).toMatchObject({
    'fill-color':color,
-   'fill-opacity':['interpolate',['linear'],['zoom'],8,['case',['==',['get','fill_opacity'],0],0,0.43],9,['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26]],
+   'fill-opacity':['interpolate',['linear'],['zoom'],8,['case',['==',['get','fill_opacity'],0],0,0.43],9,...(region.boundary.overlapping?[expect.any(Array),11,expect.any(Array),13,expect.any(Array)]:[['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26]])],
   });
   expect(layers.find(l=>l.id===id+'-outline')?.paint).toMatchObject({
    'line-color':region.boundary.byOrigin?color:['interpolate',['linear'],['zoom'],8,['to-color',color],9,region.boundary.color],
-   'line-width':['interpolate',['linear'],['zoom'],8,region.boundary.byOrigin?1.6:1,9,region.originClassification?2.5:2,11,region.originClassification?3.5:2.5,15,3],
+   'line-width':region.boundary.overlapping?expect.any(Array):['interpolate',['linear'],['zoom'],8,region.boundary.byOrigin?1.6:1,9,region.originClassification?2.5:2,11,region.originClassification?3.5:2.5,15,3],
   });
  }
+});
+
+it('keeps the ground visible under overlapping Italian zones and ranks their outlines',()=>{
+ const {layers}=regionBoundaries([REGIONS['italy-wine']],true);
+ const value=(layer:string,property:string,zoom:number,properties:object)=>{
+  const paint=layers.find(l=>l.id===layer)!.paint as Record<string,unknown>;
+  const expr=createExpression(paint[property],property);
+  if(expr.result==='error')throw Error(JSON.stringify(expr.value));
+  return expr.value.evaluate({zoom},{type:3,properties}) as number;
+ };
+ const docg={kind:'DOCG'},doc={kind:'DOC'},regional={kind:'DOC',fill_opacity:0};
+ // Neive lies in Barbaresco and under seven more zones: six DOC and one DOCG.
+ const stacked=(zoom:number)=>1-(1-value('italy-wine-boundary-fill','fill-opacity',zoom,docg))*(1-value('italy-wine-boundary-fill','fill-opacity',zoom,doc))**6;
+ expect(stacked(10.6)).toBeLessThan(.31); // no heavier than a single French AOC at z10
+ expect(stacked(13.8)).toBeLessThan(.05);
+ for(const zoom of [10,12,15])for(const property of ['line-width','line-opacity']){
+  const [a,b,c]=[docg,doc,regional].map(p=>value('italy-wine-boundary-outline',property,zoom,p));
+  expect(a).toBeGreaterThan(b);expect(b).toBeGreaterThan(c);expect(c).toBeGreaterThan(0);
+ }
+});
+
+import rawBarolo from '../../public/data/barolo-boundary.geojson?raw';
+import rawBarbaresco from '../../public/data/barbaresco-boundary.geojson?raw';
+import rawChianti from '../../public/data/chianti-classico-boundary.geojson?raw';
+it('leaves the name of a single-origin region to its region label',()=>{
+ for(const raw of [rawBarolo,rawBarbaresco,rawChianti])
+  expect((JSON.parse(raw) as {features:{properties:{label?:string}}[]}).features.map(f=>f.properties.label)).toEqual(['']);
 });
 
 import { ORIGIN_CATALOG } from '../origins';

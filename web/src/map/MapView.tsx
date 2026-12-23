@@ -1,8 +1,6 @@
 import { applyLegendFilters, resetLegendPaint, type LegendFilterState } from "./legendFilters";
 import type { SunView } from "./sunlight";
 import { applySunlight, clearSunlight } from "./sunlightLayer";
-import { applyCyclones } from "./cycloneLayer";
-import type { CycloneSeason } from "./cyclones";
 import { viewportRegion } from "./regionViewport";
 import { shouldEnableTerrain } from "./terrainMode";
 import { collapseAttribution } from "./attribution";
@@ -95,7 +93,6 @@ interface Props {
   sunlight: SunView;
   /** cloud cover in percent, or null when unknown */
   cloud: number | null;
-  cyclones: { data: CycloneSeason; instant: number } | null;
   onSunCamera: (camera: { bearing: number; pitch: number }) => void;
   config: RegionConfig;
   onManualRegion?: (id: RegionConfig["id"]) => void;
@@ -675,13 +672,12 @@ export function MapView(props: Props) {
     sunFrame.current = requestAnimationFrame(() => {
       const map = mapRef.current;
       if (!map || !map.getLayer("aoc-fill")) return;
-      const { sunlight, cloud, cyclones, flatTilt, basemap } = state.current;
+      const { sunlight, cloud, flatTilt, basemap } = state.current;
       if (!flatTilt && sunlight.on) applySunlight(map, sunlight, basemap, cloud);
       else clearSunlight(map, basemap);
-      applyCyclones(map, cyclones);
     });
   }, []);
-  useEffect(scheduleSunlight, [scheduleSunlight, props.sunlight, props.cloud, props.cyclones, props.flatTilt, basemap]);
+  useEffect(scheduleSunlight, [scheduleSunlight, props.sunlight, props.cloud, props.flatTilt, basemap]);
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;

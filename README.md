@@ -91,6 +91,21 @@ CHROME=… node web/scripts/bordeaux-ui.mjs http://127.0.0.1:8090 .tmp/shots  # 
 
 웹은 `/tiles/bordeaux-terrain/{z}/{x}/{y}.png`를 사용한다. 운영 반영은 별도 승인 후 신규 지도 데이터 → 코드 순서로 한다.
 
+### 프랑스 통합 지형 (`france-terrain-unified.pmtiles`)
+
+프랑스 전 산지의 3D와 음영이 쓰는 하나의 지형이다. z5–11은 전국을 이음매 없이 덮는 Mapzen(유럽은 EU-DEM), z12–13은 포도밭 주변의 IGN RGE ALTI 5 m다. 상세 타일이 끝나는 가장자리는 개요 지형으로 서서히 바뀐다.
+
+산지별 IGN 아카이브의 z5–11은 쓰지 않는다. 산지마다 자기 데파르트망 밖을 보간으로 채워서, 다른 산지의 타일과 나란히 놓으면 높이가 최대 760 m 어긋나고 음영에 타일 경계선이 보인다.
+
+```sh
+go run ./cmd/great-southern-terrain france-base          # Mapzen 24,016개, 중단해도 이어받음
+go run ./cmd/france-terrain-unified -detail <IGN z12–13이 든 아카이브> -out .data/build/france-terrain-unified.next.pmtiles
+```
+
+- `-detail`에는 현재 `france-terrain-unified.pmtiles`를 그대로 줄 수 있다. 개요와 높이가 다르면서 굴곡이 거의 없는 상세 타일은 보간값이므로 버린다. Mapzen 자체도 경도 0°의 양옆 한 칸이 밀려 있어 그 두 칸은 다시 잇는다.
+- 모든 이웃 타일의 경계를 검사해 하나라도 끊기면 결과를 남기지 않고 실패한다. 바다는 0 m다.
+- `france-base-terrain.pmtiles`는 중간 산출물이라 올리지 않는다.
+
 ## 직접 편집 콘텐츠 (`content/`, 저장소에 포함)
 
 사실만 옮기고 항목마다 출처 URL을 남긴다. 서버가 시작할 때 읽고(`-content`), 존재하지 않는 클리마 id를 가리키면 시작하지 않는다.
@@ -180,21 +195,19 @@ IGN 타일 중계·캐시 (`internal/ign`, `/ign/...`): 브라우저는 IGN에 �
 - 이용 조건(2026-10-17 확인): 데이터는 Licence Ouverte 2.0(출처 표기 유지), Géoplateforme CGU는 서비스에 지장을 주지 않을 것을 요구한다. 캐시·재배포를 막는 조항은 없다. 공개 배포 시 캐시 디스크 용량을 모니터링할 것.
 - 측정(로컬): 캐시 적중 타일 응답 <1 ms, 첫 화면 idle 0.41–0.67 s(캐시 전 3.2 s, 이전 IGN 직결 0.8–6.1 s).
 
-### 일조·날씨 패널
+### 날씨 패널
 
-- `☀ 일조`는 2D·3D 모두에서 쓴다. 절기 4일은 연도가 없어 태양 위치만 계산하고, `Live`와 1940-01-01 이후 날짜는 그 시각의 날씨를 함께 보여준다. 고도 자료가 없는 산지에서는 음영 없이 날씨만 표시한다.
+- `날씨` 버튼은 2D·3D 모두에서 쓴다. 날씨·바람과 태양 위치·음영을 한 패널에 담는다. 절기 4일은 연도가 없어 태양 위치만 계산하고, `Live`와 1940-01-01 이후 날짜는 그 시각의 날씨를 함께 보여준다. 고도 자료가 없는 산지에서는 음영 없이 날씨만 표시한다.
 - 시간 슬라이더는 현지 태양시다. `web/src/map/sunlight.ts`가 경도와 균시차로 UTC 순간을 구하고, 날씨는 그 순간으로 찾는다. 화면의 현지 시각은 응답의 IANA 시간대로 표시하므로 서머타임도 맞다.
 - `GET /api/weather?lat=&lon=&date=YYYY-MM-DD`(`internal/weather`)는 Open-Meteo의 예보·과거 자료를 앞뒤 하루까지 시간별로 전달하고 캐시한다. 좌표는 0.1도로 반올림해 보낸다.
 - Open-Meteo 무료 API는 비상업·평가용이고, 구독이 있는 사이트는 상업용으로 분류된다([약관](https://open-meteo.com/en/terms)). 그래서 기본값은 꺼짐이며 `weather_disabled`(503)를 반환한다. 로컬 평가는 `WINEMAP_WEATHER=evaluation`, 유료 키는 `WINEMAP_OPEN_METEO_KEY`로 켠다. 과거 자료는 Professional 이상 요금제에 포함된다.
 - `GET /api/wind`는 고정 격자(0.25~10도, 최대 24점)의 하루치 바람을 준다. Open-Meteo는 지점마다 호출 1회로 세므로 두 API가 분당 240, 시간당 4,000, 하루 8,000지점 한도를 함께 쓴다. 흐름은 격자점 사이를 이어 그린 것이라 골짜기 바람은 나타나지 않는다.
-- `GET /api/cyclones?season=`(`internal/cyclone`)은 [NOAA IBTrACS v04r01](https://www.ncei.noaa.gov/products/international-best-track-archive)의 태풍 경로다. 1980년 이후 기록은 서버에 내장하고(`tracks.json.gz`, 약 0.4 MB), 올해와 지난해 시즌은 NOAA 파일을 최대 12시간마다 받는다. 남반구 시즌은 7월부터 다음 해로 센다. 풍속은 미국 기관의 1분 평균이며 없으면 강도 미상으로 둔다. 원본이 며칠 늦으므로 마지막 자료일 이후를 고르면 그날의 위치를 보여주고 그 사실을 알린다.
-- 내장 기록은 해마다 `uv run scripts/build_cyclones.py`로 다시 만든다. 그러지 않으면 지난 시즌이 갱신되지 않은 채 남는다.
-- 비·눈 입자와 바람 흐름은 지도 위의 별도 캔버스에 그리므로 이미지 내보내기와 촬영 영상에는 들어가지 않는다. 태풍 경로는 지도 레이어라 이미지에 포함된다. 촬영 중에는 결과가 매번 같도록 날씨·바람·태풍을 불러오지 않는다.
+- 비·눈 입자와 바람 흐름은 지도 위의 별도 캔버스에 그리므로 이미지 내보내기와 촬영 영상에는 들어가지 않는다. 촬영 중에는 결과가 매번 같도록 날씨·바람을 불러오지 않는다.
 
 ```sh
 WINEMAP_WEATHER=evaluation go run ./cmd/server
 CHROME=/path/to/chrome-headless-shell node web/scripts/weather.mjs http://127.0.0.1:8090 .tmp/weather  # 날씨 응답은 대역 사용
-CHROME=/path/to/chrome-headless-shell node web/scripts/sky-layers.mjs http://127.0.0.1:8090 .tmp/sky  # 바람·태풍, 대역 사용
+CHROME=/path/to/chrome-headless-shell node web/scripts/wind.mjs http://127.0.0.1:8090 .tmp/wind  # 바람, 대역 사용
 ```
 
 ## 배포 (AWS 서울, `deploy/`)

@@ -42,7 +42,7 @@ def build():
             assert geometry.is_valid
             west,south,east,north = geometry.bounds
             assert 7.8 < west < east < 8.3 and 44.4 < south < north < 44.9
-            properties = {'id':origin_id, 'D_DO':name+' DOCG', 'name':name, 'designation':'DOCG', 'meaning':'appellation', 'source_url':METADATA, 'download_url':DOWNLOAD, 'license':'CC-BY-4.0', 'approx':False, 'dataset_revision':'2025-10-14', 'source_id':row.record['id']}
+            properties = {'id':origin_id, 'D_DO':name+' DOCG', 'label':'', 'name':name, 'designation':'DOCG', 'meaning':'appellation', 'source_url':METADATA, 'download_url':DOWNLOAD, 'license':'CC-BY-4.0', 'approx':False, 'dataset_revision':'2025-10-14', 'source_id':row.record['id']}
             fc = {'type':'FeatureCollection', 'provenance':{k:v for k,v in report.items() if k!='features'}, 'features':[{'type':'Feature', 'properties':properties, 'geometry':mapping(geometry)}]}
             path = f'/data/{origin_id}-boundary.geojson'
             write('web/public'+path, fc)

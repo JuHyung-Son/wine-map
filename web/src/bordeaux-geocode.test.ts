@@ -3,7 +3,7 @@ import producers from "../../content/producers.json";
 import report from "../../docs/bordeaux-producer-geocode-report-2026-12-13.json";
 import rawAppellations from "../public/data/bordeaux-appellations.geojson?raw";
 
-const appellations = JSON.parse(rawAppellations) as { features: { properties?: { id?: string; role?: string } }[] };
+const appellations = JSON.parse(rawAppellations) as { features: { properties?: { id?: string; role?: string }; geometry: { type: string; coordinates: unknown } }[] };
 
 type Producer = {
   id: string;
@@ -55,4 +55,23 @@ it("draws broader Bordeaux appellations as outlines and a district-only fill", (
   expect(roles.get("bx-bordeaux")?.has("hit")).toBe(true);
   expect(roles.get("bx-bordeaux-superieur")).toEqual(new Set(["hit"]));
   expect(roles.get("bx-medoc")?.has("exclusive")).toBe(true);
+});
+
+it("draws a parent appellation as its outer limit, not as chords across the parcels", () => {
+  // About 7 x 6.5 km around Sainte-Croix-du-Mont, where four parents overlap.
+  const [west, south, east, north] = [-0.33, 44.56, -0.24, 44.62];
+  let nearby = 0;
+  for (const { properties, geometry } of appellations.features) {
+    if (properties?.role !== "outline") continue;
+    const lines = (geometry.type === "LineString" ? [geometry.coordinates] : geometry.coordinates) as number[][][];
+    for (const line of lines) {
+      expect(line[0], properties.id).toEqual(line.at(-1));
+      line.slice(1).forEach(([x, y], i) => {
+        const [x0, y0] = line[i];
+        if (x0 > west && x0 < east && y0 > south && y0 < north) nearby += Math.hypot((x - x0) * 79, (y - y0) * 111);
+      });
+    }
+  }
+  expect(nearby).toBeGreaterThan(10); // km
+  expect(nearby).toBeLessThan(60); // 457 km when every parcel was traced
 });

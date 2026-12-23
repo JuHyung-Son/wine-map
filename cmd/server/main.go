@@ -18,7 +18,6 @@ import (
 
 	"winemap/internal/billing"
 	"winemap/internal/contact"
-	"winemap/internal/cyclone"
 	"winemap/internal/ign"
 	"winemap/internal/onboarding"
 	"winemap/internal/server"
@@ -88,7 +87,6 @@ func main() {
 		s.Mount(contact.New(*contactDir).Routes)
 		s.Mount(share.New(*shareDir).Routes)
 		s.Mount(weather.New(meteo).Routes)
-		s.Mount(cyclone.New().Routes)
 		payments := billing.New(paddle)
 		customers := onboarding.New(payments, paddle.DataDir, *contactDir)
 		payments.OnSubscription = customers.NotifySubscription

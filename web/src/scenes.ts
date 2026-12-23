@@ -10,7 +10,7 @@ import type { Basemap, Analysis } from './map/style';
 
 const legendKeys = new Set(REGION_LIST.flatMap(legendToggleTargets).map(target => target.key));
 export interface Scene {
-  sunlight?: Pick<SunView, 'date' | 'minutes' | 'fx' | 'wind' | 'cyclones'>;
+  sunlight?: Pick<SunView, 'date' | 'minutes' | 'fx' | 'wind'>;
   legend?: LegendFilterState;
   camera: Camera; region: RegionId; basemap: Basemap; analysis: Analysis;
   layers: LayerToggles; terrain: boolean; lang: Locale;
@@ -64,7 +64,7 @@ export function readScene(search: string): Scene | null {
     if (sunlight && (isSeasonDate(sunlight.date) || isIsoDate(sunlight.date)) && Number.isInteger(sunlight.minutes)
         && sunlight.minutes >= 0 && sunlight.minutes < 1440) {
       options.sunlight = {date:sunlight.date, minutes:sunlight.minutes, ...(FX_LEVELS.includes(sunlight.fx) ? {fx:sunlight.fx} : {}),
-        ...(sunlight.wind === true ? {wind:true} : {}), ...(sunlight.cyclones === true ? {cyclones:true} : {})};
+        ...(sunlight.wind === true ? {wind:true} : {})};
     }
     if (legend && Array.isArray(legend.hidden)
         && legend.hidden.every((key: unknown) => typeof key === 'string' && legendKeys.has(key))

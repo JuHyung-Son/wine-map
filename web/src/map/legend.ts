@@ -8,9 +8,11 @@ import type {Basemap} from './style';
 import {PARCEL_LAYER_IDS, parcelColor} from './vineyardParcels';
 import {FRANCE_GRAND_CRU_COLOR, FRANCE_OVERVIEW_END} from './franceLayers';
 
-export interface VisibleLegend {overview?:boolean; layers:string[]; avaRegions:string[]; franceRegions?:string[]; franceDetail?:boolean; franceGrandCru?:boolean; franceCru?:boolean}
+export interface VisibleLegend {overview?:boolean; layers:string[]; avaRegions:string[]; franceRegions?:string[]; franceDetail?:boolean; franceGrandCru?:boolean; franceCru?:boolean; unitOrigins?:string[]}
 const CRU_IDS=new Set(REGION_LIST.flatMap(r=>r.france?.crus?.items.map(i=>i.id)??[]));
 export const EMPTY_LEGEND:VisibleLegend={layers:[],avaRegions:[]};
+const UNIT_LAYERS=new Set(REGION_LIST.flatMap(r=>regionGeographies(r).filter(g=>g.legendOrigins).flatMap(g=>[`${g.id}-geography-fill`,`${g.id}-geography-outline`])));
+const UNIT_FOCUS_ZOOM=12;
 const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.terroir?[`${r.id}-terroir-river`,`${r.id}-terroir-view`]:[]),...(r.municipalBoundary?.legend?[`${r.id}-municipal-boundary-outline`]:[]),...regionGeographies(r).flatMap(g=>[`${g.id}-geography-fill`,`${g.id}-geography-outline`]),...(r.pointLegendLayers??[]),...(r.contextMap?[`${r.contextMap.id}-fill`,`${r.contextMap.id}-label`]:[])])), 'vineyard-fill','vineyard-line','vineyard-dot',...PARCEL_LAYER_IDS,'geol-fill', ...GEOLOGY_LAYERS.map(g=>g.id)];
 
 export function readVisibleLegend(map:MLMap):VisibleLegend {
@@ -29,8 +31,15 @@ export function readVisibleLegend(map:MLMap):VisibleLegend {
  }
  const avas=features.filter(f=>f.layer.id==='ava-fill'||f.layer.id==='ava-outline');
  const france=features.filter(f=>f.layer.id==='france-fill'||f.layer.id==='france-outline'||f.layer.id==='france-detail-outline');
+ let units=features.filter(f=>UNIT_LAYERS.has(f.layer.id));
+ if(units.length && zoom>=UNIT_FOCUS_ZOOM) {
+  // Close up, a neighbour's subzone at the edge or on the horizon is not what the map is about.
+  const {clientWidth:w,clientHeight:h}=map.getContainer();
+  units=map.queryRenderedFeatures([[w/3,h/3],[w*2/3,h*2/3]],{layers:[...new Set(units.map(f=>f.layer.id))]});
+ }
  const franceDetail=france.length>0&&zoom>=FRANCE_OVERVIEW_END;
  return {overview:zoom<REGION_DETAIL_ZOOM,layers:[...layers].sort(),avaRegions:[...new Set(avas.map(f=>String(f.properties.region)))].sort(),
+  ...(units.length?{unitOrigins:[...new Set(units.map(f=>String(f.properties.origin_id)))].sort()}:{}),
   ...(france.length?{franceRegions:[...new Set(france.map(f=>String(f.properties.region)))].sort(),franceDetail,franceGrandCru:franceDetail&&france.some(f=>f.properties.grand_cru===true),
    franceCru:france.some(f=>CRU_IDS.has(String(f.properties.id)))}:{})};
 }
@@ -45,8 +54,11 @@ export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisI
   if(r.contextMap&&!contexts.has(r.contextMap.id)&&has([`${r.contextMap.id}-fill`,`${r.contextMap.id}-label`])) {rows.push({...r.contextMap.legend,overview:true});contexts.add(r.contextMap.id);}
   for (const g of regionGeographies(r)) if (has([`${g.id}-geography-fill`,`${g.id}-geography-outline`])) {
    const color = g.color ?? (base==='satellite'?P.chalk:P.umber);
+   const {legendOrigins} = g;
+   const origins = legendOrigins && visible.unitOrigins?.flatMap(id=>legendOrigins[id] ?? []).join(' · ');
+   if (legendOrigins && !origins) continue;
    rows.push({...g.legend, overview:visible.overview, items:g.legend.items.length > 1
-     ? g.legend.items : g.legend.items.map(([,label])=>[color,label])});
+     ? g.legend.items : g.legend.items.map(([,label])=>[color,origins || label])});
   }
   if(r.municipalBoundary?.legend&&has([`${r.id}-municipal-boundary-outline`]))rows.push(r.municipalBoundary.legend);
   if(r.pointLegend && has(r.pointLegendLayers??[])) rows.push(withLegendKeys(r, r.pointLegend));
