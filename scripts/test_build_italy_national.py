@@ -45,8 +45,8 @@ class Rules(unittest.TestCase):
         self.assertEqual(b.pick(entry(), {}, inside, TERRITORY), (inside["1"], []))
         # No independent outline: a partial zone must not be published as the whole one.
         self.assertEqual(b.pick(entry(), zones, {}, TERRITORY), (None, ["Toscana"]))
-        igt = {(b.key("Toscana"), "PGI"): {"Toscana": zone}}
-        self.assertEqual(b.pick(entry("Toscana", "", "PGI"), igt, {}, TERRITORY), (zone, ["Toscana"]))
+        igt = {(b.key("Mitterberg"), "PGI"): {"Toscana": zone}}
+        self.assertEqual(b.pick(entry("Mitterberg", "", "PGI"), igt, {}, TERRITORY), (zone, ["Toscana"]))
 
     def test_catalogue_entry_and_drawing_order(self):
         big, small = box(11, 43, 11.6, 43.5), box(11.1, 43.1, 11.2, 43.2)
@@ -60,21 +60,20 @@ class Rules(unittest.TestCase):
         same = b.collection([(c, small), (dict(a, id="x", name="Rosso"), small)])["features"]
         self.assertEqual([f["properties"]["label"] for f in same[1::2]], ["Rosso\nBrunello\u00a0di\u00a0Montalcino", ""])
         self.assertTrue(shape(features[0]["geometry"]).contains(shape(features[1]["geometry"])))
-        wide = b.feature(b.origin(entry("Grande"), "DOC", box(10, 42, 12, 44), []), box(10, 42, 12, 44))
+        wide = b.feature(b.origin(entry("Bolgheri"), "DOC", box(10, 42, 12, 44), []), box(10, 42, 12, 44))
         self.assertEqual(wide["properties"]["fill_opacity"], 0)
 
-    def test_existing_entries_keep_their_text(self):
-        old = dict(id="toscana", country="IT", region_id="chianti-classico", name="Toscana", designation="IGT",
-                   geography=dict(term="IGP / PGI", description="old"), boundary=None)
-        catalog = dict(origins=[dict(id="barolo", region_id="barolo"), old], units=[])
-        new = [b.origin(entry("Toscana", "", "PGI"), "IGT", box(11, 43, 12, 44), ["Toscana"]),
-               b.origin(entry("Bolgheri"), "DOC", box(10.5, 43, 10.6, 43.1), [])]
-        once = b.keep_existing(catalog, new)
-        self.assertEqual((once[0]["geography"], once[0]["region_id"], once[0]["boundary"]["url"]),
-                         (old["geography"], "italy-wine", "/data/italy-wine.geojson"))
-        self.assertEqual(once, b.keep_existing(dict(origins=once), new))
-        with self.assertRaises(ValueError):
-            b.keep_existing(catalog, [dict(new[1], id="barolo")])
+    def test_only_curated_names_have_a_region(self):
+        self.assertEqual(b.region_of(entry("Soave")), "soave")
+        self.assertEqual(b.region_of(entry("Conegliano Valdobbiadene - Prosecco")), "conegliano-valdobbiadene")
+        for name in ("Soave Superiore", "Prosecco", "Chianti", "Barolo"):
+            self.assertIsNone(b.region_of(entry(name)), name)
+
+    def test_refuses_an_id_of_another_region(self):
+        new = [b.origin(entry("Bolgheri"), "DOC", box(10.5, 43, 10.6, 43.1), [])]
+        b.check_ids(dict(origins=new), new)
+        with self.assertRaisesRegex(ValueError, "bolgheri"):
+            b.check_ids(dict(origins=[dict(id="bolgheri", region_id="etna")]), new)
 
     def test_unit_names_and_layer(self):
         self.assertEqual(b.title("TERRE DI VINCI"), "Terre di Vinci")

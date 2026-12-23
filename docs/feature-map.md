@@ -110,7 +110,10 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `bolgheri` | Bolgheri | `/en/regions/bolgheri` |
 | `alto-adige` | Alto Adige | `/en/regions/alto-adige` |
 | `valpolicella` | Valpolicella | `/en/regions/valpolicella` |
-| `italy-wine` | Other Italian appellations | `/en/regions/italy-wine-map` |
+| `montepulciano` | Montepulciano | `/en/regions/montepulciano` |
+| `soave` | Soave | `/en/regions/soave` |
+| `conegliano-valdobbiadene` | Conegliano Valdobbiadene | `/en/regions/conegliano-valdobbiadene` |
+| `franciacorta` | Franciacorta | `/en/regions/franciacorta` |
 | `douro` | Douro | `/en/regions/douro` |
 | `vinho-verde` | Vinho Verde | `/en/regions/vinho-verde` |
 | `dao` | Dão | `/en/regions/dao` |

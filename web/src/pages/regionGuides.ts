@@ -298,11 +298,34 @@ export const REGION_GUIDES = [
     {name:"Consorzio Vini Valpolicella · The area", url:"https://www.consorziovalpolicella.it/en/the-area/"},
     {name:"Candiago et al. (2022) · Wine PDO inventory of Europe", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9276794/"},
   ]},
-  {slug:'italy-wine-map', reviewed:'2026-12-23', label:'이탈리아 와인 지도', region:'italy-wine', sources:[
-    {name:"Candiago et al. (2022) · Wine PDO inventory of Europe", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9276794/"},
-    {name:"MASAF · Italian wine classification", url:"https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/395"},
+  // These four draw one outline each, below the minimum of mapped areas.
+  {slug:'montepulciano', reviewed:'2026-12-23', label:'몬테풀치아노 와인 지도', region:'montepulciano', hold:'mapped-areas', sources:[
+    {name:"Consorzio del Vino Nobile di Montepulciano · Territory", url:"https://www.consorziovinonobile.it/territory/"},
+    {name:"Consorzio del Vino Nobile di Montepulciano · Production rules", url:"https://www.consorziovinonobile.it/disciplinaries/"},
+    {name:"Consorzio del Vino Nobile di Montepulciano · Zoning and Pievi", url:"https://www.consorziovinonobile.it/zonazione-en/"},
+    {name:"Consorzio del Vino Nobile di Montepulciano · History of the name", url:"https://www.consorziovinonobile.it/vino-nobile-di-montepulciano/"},
     {name:"Regione Toscana · Zone di produzione vini (CC BY 4.0)", url:"https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip"},
-    {name:"Regione Piemonte · DOC/DOCG production zones (CC BY 4.0)", url:"https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67"},
+  ]},
+  {slug:'soave', reviewed:'2026-12-23', label:'소아베 와인 지도', region:'soave', hold:'mapped-areas', sources:[
+    {name:"Consorzio Tutela Vini Soave · Regulations", url:"https://www.ilsoave.com/en/regulations/"},
+    {name:"Consorzio Tutela Vini Soave · Soils", url:"https://www.ilsoave.com/en/soils/"},
+    {name:"Consorzio Tutela Vini Soave · The UGA map", url:"https://www.ilsoave.com/en/the-cru-map/"},
+    {name:"Candiago et al. (2022) · Wine PDO inventory of Europe", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9276794/"},
+  ]},
+  {slug:'conegliano-valdobbiadene', reviewed:'2026-12-23', label:'코넬리아노 발도비아데네 와인 지도', region:'conegliano-valdobbiadene', hold:'mapped-areas', sources:[
+    {name:"Consorzio Conegliano Valdobbiadene · Area of origin", url:"https://www.prosecco.it/en/area-of-origin/"},
+    {name:"Consorzio Conegliano Valdobbiadene · The denomination", url:"https://www.prosecco.it/en/conegliano-valdobbiadene-prosecco-superiore-docg/"},
+    {name:"Consorzio Conegliano Valdobbiadene · Types of wine", url:"https://www.prosecco.it/en/conegliano-valdobbiadene-prosecco-superiore-docg/types-of-wine/"},
+    {name:"Consorzio Conegliano Valdobbiadene · Academy", url:"https://www.prosecco.it/en/academy/"},
+    {name:"Consorzio Conegliano Valdobbiadene · UNESCO landscape", url:"https://www.prosecco.it/en/area-of-origin/unesco/"},
+    {name:"Colline del Prosecco UNESCO · Universal values", url:"https://collineconeglianovaldobbiadene.it/valori-universali/"},
+    {name:"Candiago et al. (2022) · Wine PDO inventory of Europe", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9276794/"},
+  ]},
+  {slug:'franciacorta', reviewed:'2026-12-23', label:'프란차코르타 와인 지도', region:'franciacorta', hold:'mapped-areas', sources:[
+    {name:"Consorzio Franciacorta · Regulations", url:"https://franciacorta.wine/en/consortium/regulations/"},
+    {name:"Consorzio Franciacorta · Geology and climate", url:"https://franciacorta.wine/en/wine/geology-climate/"},
+    {name:"Consorzio Franciacorta · Method", url:"https://franciacorta.wine/en/wine/method/"},
+    {name:"Candiago et al. (2022) · Wine PDO inventory of Europe", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9276794/"},
   ]},
   // Portugal: madeira stays on `hold` because its three origins share one outline and it has no sub-regions.
   {slug:'douro', reviewed:'2026-12-22', label:'도루 와인 지도', region:'douro', sources:[

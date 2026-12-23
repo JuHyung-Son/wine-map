@@ -1,4 +1,4 @@
-// Origin outlines of Portugal, Germany, Austria, Chile, Argentina and the wider Italian map:
+// Origin outlines of Portugal, Germany, Austria, Chile, Argentina and Italy:
 // drawn and named before any selection, clickable, translated, and usable on a phone.
 //   CHROME=… node web/scripts/origin-countries.mjs [baseURL] [shot dir] [region,region]
 import assert from "node:assert/strict";
@@ -18,7 +18,7 @@ const ALL = [
   ["wachau", "wachau-rieden", [15.42, 48.38, 13.5]], ["kamptal", "kamptal-rieden", [15.68, 48.48, 13.5]],
   ["kremstal", "kremstal-rieden", [15.6, 48.42, 13.5]], ["austria", "burgenland-rieden", [16.7, 47.8, 13.5]],
   ["montalcino"], ["bolgheri"], ["alto-adige", "alto-adige-uga", [11.27, 46.42, 12]], ["alto-adige", "alto-adige-vigna", [11.252, 46.387, 14]], ["valpolicella"],
-  ["italy-wine", "italy-subzones", [11.4, 43.6, 10.3]],
+  ["montepulciano"], ["soave"], ["conegliano-valdobbiadene"], ["franciacorta"],
   ["maipo", "maipo-areas", [-70.75, -33.7, 10]], ["colchagua", "colchagua-areas", [-71.3, -34.6, 10]], ["chile-wine", "chile-wine-areas", [-71.5, -35.4, 9.5]],
   ["uco-valley"], ["mendoza"], ["argentina-wine"],
 ];
