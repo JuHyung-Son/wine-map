@@ -80,7 +80,7 @@ describe("drawer navigation", () => {
   it("renders every guide inside the closed disclosure only in compact mode", () => {
     const compact = renderToStaticMarkup(<Footer compact />);
     const guides = compact.match(/<details class="drawer-guides">([\s\S]*?)<\/details>/)?.[1];
-    expect(guides?.match(/<a /g)).toHaveLength(56);
+    expect(guides?.match(/<a /g)).toHaveLength(64);
     const page = renderToStaticMarkup(<Footer />);
     for (const footer of [compact, page]) expect(footer).toContain('href="/business" lang="en">For business</a>');
     expect(page).not.toContain("<details");

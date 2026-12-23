@@ -22,6 +22,12 @@ export const QUALITY = {
   minMappedAreas: 4,
 };
 
+/**
+ * Major regions the owner approved for indexing with a single outline: Germany is curated to these eight, and their
+ * vineyards are deliberately not drawn. Add a region only with the same approval; one outline alone does not qualify.
+ */
+const SINGLE_OUTLINE_REGIONS = new Set(["mosel", "pfalz", "rheinhessen", "nahe", "ahr", "rheingau", "baden", "franken"]);
+
 const frenchRegions = [...north, ...south] as { id: string; entries: { inao_ids: string[] }[] }[];
 const mappedOrigin = (id: string) => origins.units.filter(u => u.origin_id === id && u.boundary).length;
 
@@ -67,6 +73,7 @@ export function shortfalls(guide: RegionGuide): string[] {
   const completeGI = origins.origins.some(o => o.id === guide.region && o.designation === "GI" &&
     o.boundary && (o.units_status === "none_registered" ? !origins.units.some(u => u.origin_id === o.id) :
       o.units_status === "complete" && areas !== null && areas > 0 && areas === origins.units.filter(u => u.origin_id === o.id).length));
-  if (!completeGI && areas !== null && areas < QUALITY.minMappedAreas) reasons.push("mapped-areas");
+  const minAreas = SINGLE_OUTLINE_REGIONS.has(guide.region) ? 1 : QUALITY.minMappedAreas;
+  if (!completeGI && areas !== null && areas < minAreas) reasons.push("mapped-areas");
   return reasons;
 }
