@@ -4,17 +4,17 @@
 # ///
 """uv run scripts/build_germany.py [--catalog origins.json]
 
-Rheinland-Pfalz: every Einzellage of the Landwirtschaftskammer vineyard register (lwk:Weinlagen,
-dl-de/by-2-0), 6 October 2021 edition, from the unmodified SQL dump that ldproxy publishes. Each
-region outline is the union of its Einzellagen. Other states: the EU wine PDO inventory (Candiago et
-al. 2022), drawn by municipality and already simplified by the winemap project.
+The eight curated German regions, one file each; the other five are left out on purpose (AGENTS.md).
+Mosel, Rheinhessen, Pfalz, Nahe and Ahr: a generalised outline around the vineyards of the
+Landwirtschaftskammer register (lwk:Weinlagen, dl-de/by-2-0), 6 October 2021 edition, from the
+unmodified SQL dump that ldproxy publishes. Rheingau, Franken and Baden: the EU wine PDO inventory
+(Candiago et al. 2022), drawn by municipality and already simplified by the winemap project.
 Sources, licences and limits: docs/germany-sources-2026-12-22.md
 """
 import argparse
 import hashlib
 import json
 import re
-import unicodedata
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -35,37 +35,25 @@ PDO_PAGE = "https://doi.org/10.1038/s41597-022-01513-0"
 EDITION = "2021-10-06"
 # Rows per region in the pinned edition. A different count means a different file.
 COUNTS = {"Mosel": 464, "Rheinhessen": 412, "Pfalz": 326, "Nahe": 251, "Mittelrhein": 95, "Ahr": 38}
-# Category keys of SOURCE_COLORS in web/src/map/cartography.ts, one per Bereich.
-BEREICHE = {
-    "Mosel": {"Burg Cochem": "#e8ad66", "Bernkastel": "#68c9bd", "Ruwer": "#ec94ac", "Saar": "#b9a5ee", "Obermosel": "#c2d580"},
-    "Rheinhessen": {"Bingen": "#e8ad66", "Nierstein": "#68c9bd", "Wonnegau": "#ec94ac"},
-    "Pfalz": {"Mittelhaardt/Deutsche Weinstraße": "#e8ad66", "Südliche Weinstraße": "#68c9bd"},
-    "Nahe": {"Nahetal": "#e8ad66"}, "Mittelrhein": {"Loreley": "#e8ad66"}, "Ahr": {"Walporzheim/Ahrtal": "#e8ad66"},
-}
-# The register abbreviates these names to fit its columns.
-FULL_BEREICH = {"Mittelhaardt/Dt. Weinstraße": "Mittelhaardt/Deutsche Weinstraße", "Mittelhaardt/Dt.": "Mittelhaardt/Deutsche Weinstraße",
-                "Südl. Weinstraße": "Südliche Weinstraße"}
-REGISTER_NOTE = "2021년 10월 6일자 명부에 등록된 밭을 합친 범위입니다. 그 뒤의 변경은 반영하지 않았습니다."
-# The dump has no row for Scharzhofberg, and vineyards in Saarland and North Rhine-Westphalia are
-# in other states' registers.
-NOTES = {"Mosel": REGISTER_NOTE + " 자를란트주의 밭과 샤르츠호프베르크(Scharzhofberg)는 원본에 없어 빠져 있습니다.",
-         "Mittelrhein": REGISTER_NOTE + " 노르트라인베스트팔렌주의 밭은 원본에 없어 빠져 있습니다."}
-OTHERS = {
-    "PDO-DE-A1273": ("Rheingau", "#4d9276"), "PDO-DE-A1268": ("Hessische Bergstraße", "#ec94ac"),
-    "PDO-DE-A1267": ("Franken", "#f1c362"), "PDO-DE-A1276": ("Württemberg", "#c66d4d"),
-    "PDO-DE-A1264": ("Baden", "#658eb7"), "PDO-DE-A1275": ("Saale-Unstrut", "#c2d580"), "PDO-DE-A1277": ("Sachsen", "#d4a1ef"),
-}
+# Colours are category keys of SOURCE_COLORS in web/src/map/cartography.ts, one per region.
+# Rheinhessen comes last: where two outlines meet, the larger region gives way.
+RHINELAND = {"Mosel": "#658eb7", "Pfalz": "#d9825b", "Nahe": "#a583b2", "Ahr": "#ec94ac", "Rheinhessen": "#e8ad66"}
+MUNICIPAL = {"PDO-DE-A1273": ("Rheingau", "#c2d580"), "PDO-DE-A1267": ("Franken", "#c49b3f"), "PDO-DE-A1264": ("Baden", "#91ce81")}
+# Metres. Vineyards up to twice CLOSE apart join; the outline then keeps MARGIN around them.
+CLOSE, MARGIN, OPENING, TOLERANCE = 600, 60, 60, 30
+MIN_PART = 200_000  # square metres; smaller detached parts are dropped
+MIN_COVERAGE = 0.99  # share of the registered area that the outline must contain
+REGISTER_NOTE = ("2021년 10월 6일자 명부에 등록된 밭을 감싸 단순하게 그린 외곽선입니다. 밭 사이의 약 1.2 km 이하 틈을 메워 실제 포도밭보다 넓고, "
+                 "농업회의소가 발표한 경계가 아닙니다. 그 뒤의 변경은 반영하지 않았습니다.")
+# The dump has no row for Scharzhofberg, and the vineyards in Saarland are in another state's register.
+NOTES = {"Mosel": REGISTER_NOTE + " 자를란트주의 밭과 샤르츠호프베르크(Scharzhofberg)는 원본에 없어 빠져 있습니다."}
+PDO_NOTE = "2021년까지의 EU 자료를 시·읍·면 단위로 옮긴 참고 범위입니다. 실제 포도밭보다 훨씬 넓고, 현재 생산 규정의 경계와 다를 수 있습니다."
 TO_UTM = pyproj.Transformer.from_crs(4326, 25832, always_xy=True).transform
 TO_WGS = pyproj.Transformer.from_crs(25832, 4326, always_xy=True).transform
 
 
 def project(geometry, transform):
     return s.transform(geometry, lambda x, y: transform(x, y), interleaved=False)
-
-
-def slug(name):
-    name = name.lower().replace("ß", "ss").replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
-    return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()).strip("-")
 
 
 def download(source):
@@ -87,28 +75,35 @@ def parse_register(sql):
     return [r | {"geometry": s.from_wkb(r.pop("wkb_geometry"))} for r in rows]
 
 
-def bereich(value):
-    name = re.sub(r"^(Bereich|Ber\.) ", "", value)
-    return FULL_BEREICH.get(name, name)
-
-
 def polygonal(geometry):
     parts = [p for p in s.get_parts(s.make_valid(geometry)) for p in s.get_parts(p) if p.geom_type == "Polygon"]
     return s.union_all(parts)
 
 
-def display(geometry, tolerance, limit):
-    """Simplify in metres (less for tiny vineyards), then store WGS84 with five decimals (about one metre)."""
-    simple = polygonal(s.simplify(geometry, tolerance))
-    while s.symmetric_difference(simple, geometry).area > geometry.area * limit:
-        tolerance /= 2
-        if tolerance < 0.1:
-            raise ValueError("Simplification changed the area excessively")
-        simple = polygonal(s.simplify(geometry, tolerance))
-    result = s.orient_polygons(polygonal(s.set_precision(project(simple, TO_WGS), 0.00001)))
-    if result.is_empty or not result.is_valid:
-        raise ValueError("Invalid display geometry")
-    return result
+def generalise(land, neighbours):
+    """One smooth outline around `land`, in metres: no holes, no slivers, clear of the finished `neighbours`."""
+    area = land.buffer(CLOSE).buffer(MARGIN - CLOSE)
+    if neighbours:
+        # Simplifying moves the edge by up to TOLERANCE, so this gap keeps the two outlines apart.
+        area = area.difference(s.union_all(neighbours).buffer(TOLERANCE + 10))
+    area = area.buffer(-OPENING).buffer(OPENING)
+    parts = [s.Polygon(p.exterior) for p in s.get_parts(area) if p.area >= MIN_PART]
+    return s.simplify(s.union_all(parts), TOLERANCE)
+
+
+def to_wgs(geometry):
+    """WGS84 with five decimals (about one metre)."""
+    return s.orient_polygons(polygonal(s.set_precision(project(geometry, TO_WGS), 0.00001)))
+
+
+def check_outline(name, area, land, neighbours):
+    """Report the outline as published; stop the build when it is broken, overlaps a neighbour or misses vineyards."""
+    metric = project(area, TO_UTM)
+    parts, holes = len(s.get_parts(area)), int(s.get_num_interior_rings(s.get_parts(area)).sum())
+    coverage = land.intersection(metric).area / land.area
+    print(f"{name}: {parts} parts, {holes} holes, {metric.area / 1e6:.1f} km2 around {land.area / 1e6:.1f} km2 of vineyards, {coverage:.2%} covered")
+    if not area.is_valid or holes or coverage < MIN_COVERAGE or any(area.intersects(n) for n in neighbours):
+        raise ValueError(f"Bad outline: {name}")
 
 
 def feature(properties, geometry):
@@ -129,9 +124,12 @@ def bounds(geometry):
     return [round(v, 5) for v in geometry.bounds]
 
 
-def write(name, features, **meta):
+def write(name, area, color, approx, **meta):
+    props = dict(id=name.lower(), origin_id=name.lower(), name=name, kind="Anbaugebiet", color=color, approx=approx)
+    # The polygon keeps an empty label so that a region of several parts is named once.
+    features = [feature(props | dict(label=""), area), feature(props | dict(label=name), label_point(area))]
     data = dict(type="FeatureCollection", **meta, features=features)
-    (OUT / f"{name}.geojson").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
+    (OUT / f"{name.lower()}.geojson").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
 def register_regions(rows):
@@ -140,85 +138,59 @@ def register_regions(rows):
         raise ValueError(f"Unexpected register rows: {counts}")
     if {r["datum"] for r in rows} != {EDITION}:
         raise ValueError("Unexpected register edition")
-    meta = dict(attribution="Weinlagen © Landwirtschaftskammer Rheinland-Pfalz, dl-de/by-2-0, data edited", source=REGISTER_PAGE,
-                license="https://www.govdata.de/dl-de/by-2-0", edition=EDITION)
-    regions = {}
-    for name in COUNTS:
-        origin, areas, features, units = slug(name), [], [], []
-        for r in sorted((r for r in rows if r["anbaugebie"] == name), key=lambda r: int(r["wlg_nr"])):
-            source = polygonal(r["geometry"])
-            areas.append(source)
-            # Registered vineyard land that belongs to no Einzellage counts towards the region only.
-            if r["wlg_name"].startswith(("Einzellagenfrei", "ELfrei")):
-                continue
-            area = display(source, 4, 0.03)
-            part = bereich(r["bereich"])
-            props = dict(id=f"de-lage-{r['wlg_nr']}", origin_id=origin, name=" ".join(r["wlg_name"].split()), kind="Einzellage",
-                         color=BEREICHE[name][part], bereich=part, grosslage=" ".join(r["grosslage"].split()),
-                         municipality=r["gemeinde"][0].upper() + r["gemeinde"][1:], approx=False, label_min_zoom=12)
-            features += [feature(props, area), feature(props, label_point(area))]
-            units.append((props["id"], re.sub(r"\s*\(", " (", " ".join(r["suchfeld_1"].split())), bounds(area)))
-        # Close paths and streams between neighbouring vineyards, up to 30 m wide.
-        whole = display(s.union_all(areas).buffer(15, join_style="mitre").buffer(-15, join_style="mitre"), 12, 0.05)
-        write(f"{origin}-einzellagen", features, modifications="Reprojected to WGS84 and simplified (up to 4 m). Label points added.", **meta)
-        write(origin, [feature(dict(id=origin, origin_id=origin, name=name, kind="Anbaugebiet", label="", approx=False), whole)],
-              modifications="Union of the registered Einzellagen, gaps up to 30 m closed, reprojected and simplified (up to 12 m).", **meta)
-        regions[name] = (whole, units)
+    outlines, regions = [], {}
+    for name, color in RHINELAND.items():
+        land = s.union_all([polygonal(r["geometry"]) for r in rows if r["anbaugebie"] == name])
+        outlines.append(generalise(land, outlines))
+        area = to_wgs(outlines[-1])
+        check_outline(name, area, land, regions.values())
+        regions[name] = area
+        write(name, area, color, False, attribution="Weinlagen © Landwirtschaftskammer Rheinland-Pfalz, dl-de/by-2-0, data edited",
+              source=REGISTER_PAGE, license="https://www.govdata.de/dl-de/by-2-0", edition=EDITION,
+              modifications=f"Generalised outline of the registered vineyards, not a published boundary: gaps up to {2 * CLOSE} m filled, holes removed, "
+                            f"parts under {MIN_PART // 10_000} ha dropped, cut back where it would overlap a neighbour, simplified ({TOLERANCE} m), "
+                            "reprojected to WGS84. Label point added.")
     return regions
 
 
-def other_regions(data):
+def municipal_regions(data):
     found = {f["properties"]["id"]: f for f in data["features"]}
-    features, regions = [], {}
-    for file_number, (name, color) in OTHERS.items():
+    regions = {}
+    for file_number, (name, color) in MUNICIPAL.items():
         row = found[file_number]
         if row["properties"]["name"] != name:
             raise ValueError(f"{file_number} is not {name}")
-        area = s.orient_polygons(polygonal(shape(row["geometry"])))
-        props = dict(id=slug(name), origin_id=slug(name), name=name, kind="Anbaugebiet", color=color, approx=True, file_number=file_number)
-        # The polygon keeps an empty label so that a region of several parts is named once.
-        features += [feature(props | dict(label=""), area), feature(props | dict(label=name), label_point(area))]
-        regions[name] = area
-    write("germany", features, attribution="Candiago et al. (2022), EU wine PDO inventory, simplified", source=PDO_PAGE,
-          license="https://creativecommons.org/licenses/by/4.0/",
-          modifications="Simplified by the winemap project. German regions outside Rheinland-Pfalz selected; label points added.")
+        area = regions[name] = s.orient_polygons(polygonal(shape(row["geometry"])))
+        write(name, area, color, True, attribution="Candiago et al. (2022), EU wine PDO inventory, simplified", source=PDO_PAGE,
+              license="https://creativecommons.org/licenses/by/4.0/",
+              modifications="Simplified by the winemap project. One region selected; label point added.")
     return regions
 
 
-def catalog(register, others):
-    """Origins and units for content/origins.json."""
+def catalog(register, municipal):
+    """Origins for content/origins.json."""
     lwk = dict(name=f"Landwirtschaftskammer Rheinland-Pfalz · Weinlagen ({EDITION})", url=REGISTER_PAGE, type="official", accessed=ACCESSED)
     study = dict(name="Candiago et al. (2022) · EU wine PDO inventory", url=PDO_PAGE, type="secondary", accessed=ACCESSED)
-    wine = dict(terms=[], description="와인 종류와 라벨 표기 조건은 이 원산지의 생산 규정에서 확인할 수 있습니다.")
 
-    def origin(name, region, area, file, source, licence, approx, description, status, note):
-        return dict(id=slug(name), country="DE", region_id=region, name=name, designation="g.U.",
-                    geography=dict(term="Einzellage", description=description), wine=wine, units_status=status,
-                    boundary=dict(url=f"/data/{file}.geojson", meaning="appellation", source=source, license=licence, approx=approx,
+    def origin(name, area, source, licence, approx, note):
+        return dict(id=name.lower(), country="DE", region_id=name.lower(), name=name, designation="g.U.",
+                    geography=dict(term="Einzellage", description="아인첼라게(Einzellage)는 포도밭 명부에 이름과 경계가 등록된 단일 포도밭입니다. "
+                                   "품질 등급이나 생산자의 소유 경계를 뜻하지 않으며, 이 지도에는 싣지 않았습니다."),
+                    wine=dict(terms=[], description="와인 종류와 라벨 표기 조건은 이 원산지의 생산 규정에서 확인할 수 있습니다."), units_status="not_collected",
+                    boundary=dict(url=f"/data/{name.lower()}.geojson", meaning="appellation", source=source, license=licence, approx=approx,
                                   bbox=bounds(area), note=note), sources=[source])
-    origins, units = [], []
-    for name, (area, rows) in register.items():
-        origins.append(origin(name, slug(name), area, slug(name), lwk, "dl-de/by-2-0", False,
-            "아인첼라게(Einzellage)는 포도밭 명부에 이름과 경계가 등록된 단일 포도밭입니다. 품질 등급이나 생산자의 소유 경계를 뜻하지 않습니다.", "partial",
-            NOTES.get(name, REGISTER_NOTE)))
-        units += [dict(id=i, origin_id=slug(name), name=n, kind="Einzellage",
-                       boundary=dict(url=f"/data/{slug(name)}-einzellagen.geojson", meaning="geographical_unit", source=lwk,
-                                     license="dl-de/by-2-0", approx=False, bbox=box), sources=[lwk]) for i, n, box in rows]
-    for name, area in others.items():
-        origins.append(origin(name, "germany", area, "germany", study, "CC-BY-4.0", True,
-            "아인첼라게(Einzellage)는 포도밭 명부에 이름과 경계가 등록된 단일 포도밭입니다. 이 산지의 단일 포도밭 경계는 아직 지도에 연결하지 않았습니다.",
-            "not_collected", "2021년까지의 EU 자료를 시·읍·면 단위로 옮긴 참고 범위입니다. 실제 포도밭보다 훨씬 넓고, 현재 생산 규정의 경계와 다를 수 있습니다."))
-    return dict(origins=origins, units=units)
+    return [*(origin(n, a, lwk, "dl-de/by-2-0", False, NOTES.get(n, REGISTER_NOTE)) for n, a in register.items()),
+            *(origin(n, a, study, "CC-BY-4.0", True, PDO_NOTE) for n, a in municipal.items())]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--catalog", type=Path, help="also write the origins and units for content/origins.json")
+    parser.add_argument("--catalog", type=Path, help="also write the origins for content/origins.json")
     args = parser.parse_args()
     register = register_regions(parse_register(download(REGISTER)))
-    others = other_regions(json.loads(download(PDO)))
+    municipal = municipal_regions(json.loads(download(PDO)))
     if args.catalog:
-        args.catalog.write_text(json.dumps(catalog(register, others), ensure_ascii=False, separators=(",", ":")) + "\n")
-    for name, area in [*((n, a) for n, (a, _) in register.items()), *others.items()]:
+        args.catalog.write_text(json.dumps(catalog(register, municipal), ensure_ascii=False, separators=(",", ":")) + "\n")
+    for name, area in {**register, **municipal}.items():
         c = label_point(area)
         print(name, bounds(area), [round(c.x, 3), round(c.y, 3)])

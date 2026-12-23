@@ -197,8 +197,8 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
  });
  it('holds exactly the guides that miss the quality bar',()=>{
   for(const g of REGION_GUIDES) expect({slug:g.slug,hold:g.hold??''}).toEqual({slug:g.slug,hold:shortfalls(g).join(',')});
-  // Four Italian regions draw one outline each. Madeira's three origins share one outline and have no sub-regions. New Zealand and South Africa show names only.
-  expect(REGION_GUIDES.filter(g=>g.hold).map(g=>g.slug)).toEqual(['montepulciano','soave','conegliano-valdobbiadene','franciacorta','madeira','marlborough','central-otago','hawkes-bay','new-zealand','stellenbosch','swartland','walker-bay','south-africa']);
+  // Four Italian and all eight German regions draw one outline each. Madeira's three origins share one outline and have no sub-regions. New Zealand and South Africa show names only.
+  expect(REGION_GUIDES.filter(g=>g.hold).map(g=>g.slug)).toEqual(['montepulciano','soave','conegliano-valdobbiadene','franciacorta','madeira','mosel','pfalz','rheinhessen','nahe','ahr','rheingau','franken','baden','marlborough','central-otago','hawkes-bay','new-zealand','stellenbosch','swartland','walker-bay','south-africa']);
  });
  it('links Rías Baixas and every subzone to its own mapped feature and checks their copy before indexing',()=>{
   const units=ORIGIN_CATALOG.units.filter(u=>u.origin_id==='rias-baixas');
