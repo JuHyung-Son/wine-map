@@ -70,7 +70,7 @@
 - 면적·품종·토양·기후·역사: 독일와인협회의 산지별 페이지 [Mosel](https://www.winesofgermany.com/our-regions/growing-area/72/mosel), [Pfalz](https://www.winesofgermany.com/our-regions/growing-area/68/pfalz), [Rheinhessen](https://www.winesofgermany.com/our-regions/growing-area/70/rheinhessen), [Nahe](https://www.winesofgermany.com/our-regions/growing-area/73/nahe), [Ahr](https://www.winesofgermany.com/our-regions/growing-area/64/ahr), [Rheingau](https://www.winesofgermany.com/our-regions/growing-area/69/rheingau), [Franken](https://www.winesofgermany.com/our-regions/growing-area/66/franken), [Baden](https://www.winesofgermany.com/our-regions/growing-area/65/baden). 2026-12-23에 읽었고 면적은 2025년 자료다.
 - 밭과 마을의 이름·위치, 베라이히와 그로스라게 소속: LWK 명부 덤프. Doctor, Calmont 같은 밭은 지도에 그리지 않으므로, 가이드에 남긴 밭 이름은 지도에 없다고 적거나 라벨을 읽는 배경 설명으로만 썼다.
 - 떨어진 조각과 이웃 산지의 위치: 이 저장소의 경계 파일에서 확인했다.
-- 산지마다 외곽선이 하나여서 `web/guideQuality.ts`의 최소 표시 구역 수(4곳)에 못 미친다. 가이드 8개 모두 `hold: 'mapped-areas'`이고 검색엔진 색인과 사이트맵에서 빠진다.
+- 산지마다 외곽선이 하나여서 `web/guideQuality.ts`의 최소 표시 구역 수(4곳)에 못 미친다. 핵심 산지로 골라 일부러 외곽선만 그린 것이므로, 소유자 승인에 따라 이 8곳만 기준을 1곳으로 낮췄다(`SINGLE_OUTLINE_REGIONS`). 가이드 8개 모두 검색엔진 색인 대상이고 사이트맵에 들어간다. 본문·출처 기준은 그대로 적용한다.
 
 ## 재현
 

@@ -420,41 +420,41 @@ export const REGION_GUIDES = [
     {name:"INV · Resolución C.37/2002", url:"https://www.argentina.gob.ar/normativa/nacional/norma-80806/texto"},
     {name:"Instituto Geográfico Nacional · Capas SIG", url:"https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG"},
   ]},
-  // Germany: eight curated regions with one outline each, below the minimum of mapped areas.
-  {slug:'mosel', reviewed:'2026-12-23', label:'모젤 와인 지도', region:'mosel', hold:'mapped-areas', sources:[
+  // Germany: eight curated regions with one outline each, indexed by the exemption in web/guideQuality.ts.
+  {slug:'mosel', reviewed:'2026-12-23', label:'모젤 와인 지도', region:'mosel', sources:[
     {name:"German Wine Institute · Mosel", url:"https://www.winesofgermany.com/our-regions/growing-area/72/mosel"},
     {name:"Landwirtschaftskammer Rheinland-Pfalz · Weinlagen (dl-de/by-2-0)", url:"https://weinlagen.lwk-rlp.de/portal/funktionen-anleitung/download.html"},
     {name:"ldproxy · Vineyards in Rhineland-Palatinate, dataset documentation and 2021-10-06 copy", url:"https://github.com/ldproxy/ldproxy/tree/fd85a72803acb99a2a07765f2c3fa615d66ec388/demo/vineyards"},
   ]},
-  {slug:'pfalz', reviewed:'2026-12-23', label:'팔츠 와인 지도', region:'pfalz', hold:'mapped-areas', sources:[
+  {slug:'pfalz', reviewed:'2026-12-23', label:'팔츠 와인 지도', region:'pfalz', sources:[
     {name:"German Wine Institute · Pfalz", url:"https://www.winesofgermany.com/our-regions/growing-area/68/pfalz"},
     {name:"Landwirtschaftskammer Rheinland-Pfalz · Weinlagen (dl-de/by-2-0)", url:"https://weinlagen.lwk-rlp.de/portal/funktionen-anleitung/download.html"},
     {name:"ldproxy · Vineyards in Rhineland-Palatinate, dataset documentation and 2021-10-06 copy", url:"https://github.com/ldproxy/ldproxy/tree/fd85a72803acb99a2a07765f2c3fa615d66ec388/demo/vineyards"},
   ]},
-  {slug:'rheinhessen', reviewed:'2026-12-23', label:'라인헤센 와인 지도', region:'rheinhessen', hold:'mapped-areas', sources:[
+  {slug:'rheinhessen', reviewed:'2026-12-23', label:'라인헤센 와인 지도', region:'rheinhessen', sources:[
     {name:"German Wine Institute · Rheinhessen", url:"https://www.winesofgermany.com/our-regions/growing-area/70/rheinhessen"},
     {name:"Landwirtschaftskammer Rheinland-Pfalz · Weinlagen (dl-de/by-2-0)", url:"https://weinlagen.lwk-rlp.de/portal/funktionen-anleitung/download.html"},
     {name:"ldproxy · Vineyards in Rhineland-Palatinate, dataset documentation and 2021-10-06 copy", url:"https://github.com/ldproxy/ldproxy/tree/fd85a72803acb99a2a07765f2c3fa615d66ec388/demo/vineyards"},
   ]},
-  {slug:'nahe', reviewed:'2026-12-23', label:'나헤 와인 지도', region:'nahe', hold:'mapped-areas', sources:[
+  {slug:'nahe', reviewed:'2026-12-23', label:'나헤 와인 지도', region:'nahe', sources:[
     {name:"German Wine Institute · Nahe", url:"https://www.winesofgermany.com/our-regions/growing-area/73/nahe"},
     {name:"Landwirtschaftskammer Rheinland-Pfalz · Weinlagen (dl-de/by-2-0)", url:"https://weinlagen.lwk-rlp.de/portal/funktionen-anleitung/download.html"},
     {name:"ldproxy · Vineyards in Rhineland-Palatinate, dataset documentation and 2021-10-06 copy", url:"https://github.com/ldproxy/ldproxy/tree/fd85a72803acb99a2a07765f2c3fa615d66ec388/demo/vineyards"},
   ]},
-  {slug:'ahr', reviewed:'2026-12-23', label:'아르 와인 지도', region:'ahr', hold:'mapped-areas', sources:[
+  {slug:'ahr', reviewed:'2026-12-23', label:'아르 와인 지도', region:'ahr', sources:[
     {name:"German Wine Institute · Ahr", url:"https://www.winesofgermany.com/our-regions/growing-area/64/ahr"},
     {name:"Landwirtschaftskammer Rheinland-Pfalz · Weinlagen (dl-de/by-2-0)", url:"https://weinlagen.lwk-rlp.de/portal/funktionen-anleitung/download.html"},
     {name:"ldproxy · Vineyards in Rhineland-Palatinate, dataset documentation and 2021-10-06 copy", url:"https://github.com/ldproxy/ldproxy/tree/fd85a72803acb99a2a07765f2c3fa615d66ec388/demo/vineyards"},
   ]},
-  {slug:'rheingau', reviewed:'2026-12-23', label:'라인가우 와인 지도', region:'rheingau', hold:'mapped-areas', sources:[
+  {slug:'rheingau', reviewed:'2026-12-23', label:'라인가우 와인 지도', region:'rheingau', sources:[
     {name:"German Wine Institute · Rheingau", url:"https://www.winesofgermany.com/our-regions/growing-area/69/rheingau"},
     {name:"Candiago et al. (2022) · A geospatial inventory of regulatory information for wine PDOs in Europe", url:"https://doi.org/10.1038/s41597-022-01513-0"},
   ]},
-  {slug:'franken', reviewed:'2026-12-23', label:'프랑켄 와인 지도', region:'franken', hold:'mapped-areas', sources:[
+  {slug:'franken', reviewed:'2026-12-23', label:'프랑켄 와인 지도', region:'franken', sources:[
     {name:"German Wine Institute · Franken", url:"https://www.winesofgermany.com/our-regions/growing-area/66/franken"},
     {name:"Candiago et al. (2022) · A geospatial inventory of regulatory information for wine PDOs in Europe", url:"https://doi.org/10.1038/s41597-022-01513-0"},
   ]},
-  {slug:'baden', reviewed:'2026-12-23', label:'바덴 와인 지도', region:'baden', hold:'mapped-areas', sources:[
+  {slug:'baden', reviewed:'2026-12-23', label:'바덴 와인 지도', region:'baden', sources:[
     {name:"German Wine Institute · Baden", url:"https://www.winesofgermany.com/our-regions/growing-area/65/baden"},
     {name:"Candiago et al. (2022) · A geospatial inventory of regulatory information for wine PDOs in Europe", url:"https://doi.org/10.1038/s41597-022-01513-0"},
   ]},
