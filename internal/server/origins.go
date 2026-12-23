@@ -36,13 +36,23 @@ type ExpertNote struct {
 	SummaryJA string         `json:"summary_ja"`
 	Sources   []OriginSource `json:"sources"`
 }
+
+// OriginPlace is where a name is written when its boundary cannot be shown.
+type OriginPlace struct {
+	Center [2]float64   `json:"center"`
+	Source OriginSource `json:"source"`
+}
 type OriginDefinition struct {
-	ExpertNote  *ExpertNote `json:"expert_note,omitempty"`
-	ID          string      `json:"id"`
-	Country     string      `json:"country"`
-	RegionID    string      `json:"region_id"`
-	Name        string      `json:"name"`
-	Designation string      `json:"designation"`
+	// NamesOnly: no open licence covers the official boundaries, so neither the origin nor its units may carry one.
+	NamesOnly   bool         `json:"names_only,omitempty"`
+	Within      []string     `json:"within,omitempty"`
+	Place       *OriginPlace `json:"place,omitempty"`
+	ExpertNote  *ExpertNote  `json:"expert_note,omitempty"`
+	ID          string       `json:"id"`
+	Country     string       `json:"country"`
+	RegionID    string       `json:"region_id"`
+	Name        string       `json:"name"`
+	Designation string       `json:"designation"`
 	Geography   struct {
 		Term        string `json:"term"`
 		Description string `json:"description"`
@@ -60,6 +70,7 @@ type LegalDefinition struct {
 	Source OriginSource `json:"source"`
 }
 type GeographicalUnit struct {
+	Place           *OriginPlace     `json:"place,omitempty"`
 	ExpertNote      *ExpertNote      `json:"expert_note,omitempty"`
 	ContextBoundary *OriginBoundary  `json:"context_boundary,omitempty"`
 	LegalDefinition *LegalDefinition `json:"legal_definition,omitempty"`
@@ -98,10 +109,13 @@ func validateOriginCatalog(c OriginCatalog) error {
 	noteOK := func(n *ExpertNote) bool {
 		return n == nil || (strings.TrimSpace(n.SummaryKO) != "" && strings.TrimSpace(n.SummaryEN) != "" && strings.TrimSpace(n.SummaryJA) != "" && sourcesOK(n.Sources))
 	}
-	designations := map[string]map[string]bool{"IT": set("DOCG", "DOC", "IGT"), "ES": set("DO"), "AU": set("GI"), "DE": set("g.U."), "AT": set("DAC", "g.U."), "PT": set("DOP", "IGP"), "CL": set("DO"), "AR": set("IG")}
-	kinds := map[string]map[string]bool{"IT": set("MGA", "UGA", "Contrada", "Sottozona", "Vigna"), "ES": set("Subzona"), "AU": set("Region", "Subregion"), "DE": set("Einzellage"), "AT": set("Ried"), "PT": set("Sub-região"), "CL": set("Área")}
+	designations := map[string]map[string]bool{"IT": set("DOCG", "DOC", "IGT"), "ES": set("DO"), "AU": set("GI"), "DE": set("g.U."), "AT": set("DAC", "g.U."), "PT": set("DOP", "IGP"), "CL": set("DO"), "AR": set("IG"), "NZ": set("GI"), "ZA": set("WO")}
+	kinds := map[string]map[string]bool{"IT": set("MGA", "UGA", "Contrada", "Sottozona", "Vigna"), "ES": set("Subzona"), "AU": set("Region", "Subregion"), "DE": set("Einzellage"), "AT": set("Ried"), "PT": set("Sub-região"), "CL": set("Área"), "ZA": set("Ward")}
 	boundaryOK := func(b *OriginBoundary, meaning string) bool {
 		return b == nil || (b.Meaning == meaning && b.License != "" && b.URL != "" && validOriginSource(b.Source))
+	}
+	placeOK := func(p *OriginPlace, namesOnly bool) bool {
+		return p == nil || (namesOnly && validOriginSource(p.Source) && p.Center[0] >= -180 && p.Center[0] <= 180 && p.Center[1] >= -90 && p.Center[1] <= 90)
 	}
 	for _, o := range c.Origins {
 		if o.ID == "" || origins[o.ID].ID != "" || o.RegionID == "" || o.Name == "" {
@@ -110,12 +124,18 @@ func validateOriginCatalog(c OriginCatalog) error {
 		if !designations[o.Country][o.Designation] || !noteOK(o.ExpertNote) || !set("not_collected", "partial", "complete", "none_registered")[o.UnitsStatus] || o.Geography.Term == "" || o.Geography.Description == "" || o.Wine.Description == "" || !sourcesOK(o.Sources) || !boundaryOK(o.Boundary, "appellation") {
 			return fmt.Errorf("invalid origin classification or provenance %q", o.ID)
 		}
+		if (o.NamesOnly && o.Boundary != nil) || !placeOK(o.Place, o.NamesOnly) {
+			return fmt.Errorf("origin %q shows its name only", o.ID)
+		}
 		origins[o.ID] = o
 	}
 	for _, u := range c.Units {
 		o, ok := origins[u.OriginID]
-		if u.ID == "" || units[u.ID] || !ok || u.Name == "" || !kinds[o.Country][u.Kind] || !noteOK(u.ExpertNote) || !(u.Kind == o.Geography.Term || u.Kind == "Vigna" || (o.Country == "AU" && o.Geography.Term == "Region / Subregion")) || !sourcesOK(u.Sources) || !boundaryOK(u.Boundary, "geographical_unit") {
+		if u.ID == "" || units[u.ID] || !ok || u.Name == "" || !kinds[o.Country][u.Kind] || !noteOK(u.ExpertNote) || !(u.Kind == o.Geography.Term || u.Kind == "Vigna" || u.Kind == "Ward" || (o.Country == "AU" && o.Geography.Term == "Region / Subregion")) || !sourcesOK(u.Sources) || !boundaryOK(u.Boundary, "geographical_unit") {
 			return fmt.Errorf("invalid geographical unit %q", u.ID)
+		}
+		if (o.NamesOnly && (u.Boundary != nil || u.ContextBoundary != nil)) || !placeOK(u.Place, o.NamesOnly) {
+			return fmt.Errorf("geographical unit %q shows its name only", u.ID)
 		}
 		if b := u.ContextBoundary; b != nil && (!boundaryOK(b, "municipal_production_context") || !b.Approx || b.Note == "") {
 			return fmt.Errorf("invalid geographical context %q", u.ID)
@@ -183,27 +203,46 @@ func loadOriginCatalog(dir string) (*OriginCatalog, error) {
 	return &c, nil
 }
 
-// Only mapped origins and units can frame the map from a search result.
+// frame is a view around a written name, about 10 km each way. It is not an extent.
+func (p *OriginPlace) frame() *[4]float64 {
+	if p == nil {
+		return nil
+	}
+	return &[4]float64{p.Center[0] - 0.1, p.Center[1] - 0.1, p.Center[0] + 0.1, p.Center[1] + 0.1}
+}
+
+// Only mapped origins and units can frame the map from a search result. Where only
+// names may be shown, the result frames the name, or opens without moving the map.
 func (s *Server) searchOrigins(nq string) []Result {
 	if s.origins == nil || nq == "" {
 		return nil
 	}
 	var results []Result
-	add := func(kind, id, name, category, region string, boundary *OriginBoundary) {
-		if boundary == nil || boundary.BBox == nil {
-			return
-		}
+	add := func(kind, id, name, category, region string, bbox *[4]float64) {
 		if score := latinScore(normalize(name), nq); score > 0 {
-			results = append(results, Result{Type: kind, ID: id, Name: name, Category: category, Region: region, Score: score, BBox: boundary.BBox})
+			results = append(results, Result{Type: kind, ID: id, Name: name, Category: category, Region: region, Score: score, BBox: bbox})
 		}
 	}
-	regions := make(map[string]string, len(s.origins.Origins))
+	origins := make(map[string]OriginDefinition, len(s.origins.Origins))
 	for _, o := range s.origins.Origins {
-		regions[o.ID] = o.RegionID
-		add("origin", o.ID, o.Name, o.Designation, o.RegionID, o.Boundary)
+		origins[o.ID] = o
+		if o.NamesOnly {
+			add("origin", o.ID, o.Name, o.Designation, o.RegionID, o.Place.frame())
+		} else if o.Boundary != nil && o.Boundary.BBox != nil {
+			add("origin", o.ID, o.Name, o.Designation, o.RegionID, o.Boundary.BBox)
+		}
 	}
 	for _, u := range s.origins.Units {
-		add("origin-unit", u.ID, u.Name, u.Kind, regions[u.OriginID], u.Boundary)
+		if o := origins[u.OriginID]; o.NamesOnly {
+			// A ward without a place of its own shows its district's. A province or region says too little.
+			place := u.Place
+			if place == nil && o.Geography.Term == "District" {
+				place = o.Place
+			}
+			add("origin-unit", u.ID, u.Name, u.Kind, o.RegionID, place.frame())
+		} else if u.Boundary != nil && u.Boundary.BBox != nil {
+			add("origin-unit", u.ID, u.Name, u.Kind, o.RegionID, u.Boundary.BBox)
+		}
 	}
 	return results
 }

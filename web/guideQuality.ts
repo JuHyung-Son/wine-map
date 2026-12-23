@@ -41,6 +41,7 @@ export function mappedAreas(region: string): number | null {
     const file = readFileSync(new URL(`./public/data/${region}-departments.geojson`, import.meta.url), "utf8");
     return 1 + new Set((JSON.parse(file) as { features: { properties: { name: string } }[] }).features.map(f => f.properties.name)).size;
   }
+  if (origins.origins.some(o => o.region_id === region && o.names_only)) return 0;
   const appellations = origins.origins.filter(o => o.region_id === region && o.boundary);
   if (appellations.length) return appellations.reduce((total, o) => total + 1 + mappedOrigin(o.id), 0);
   if (region === "ribera" || region === "rioja") {

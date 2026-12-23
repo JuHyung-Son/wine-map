@@ -52,7 +52,9 @@ describe("files loaded by view", () => {
 
   it("loads every overview boundary of a country in view and nothing abroad", () => {
     expect(ids([-10, 35.5, 4.5, 44], 5.5)).toEqual(expect.arrayContaining(["galicia-boundary", "galicia-subzones", "priorat-boundary", "ribera-boundary", "rioja-boundary"]));
-    expect(ids([112, -44, 154, -28], 4).filter(id => id.endsWith("-boundary"))).toHaveLength(8);
+    // Eight Australian files, and the New Zealand names within half a screen of them.
+    expect(ids([112, -44, 154, -28], 4).filter(id => id.endsWith("-boundary"))).toHaveLength(8 + 3);
+    expect(ids([112, -44, 154, -28], 4)).toEqual(expect.arrayContaining(["new-zealand-boundary", "tasmania-boundary"]));
     expect(ids([112, -44, 154, -28], 4).every(id => lazy(id).extent[1] < 0)).toBe(true);
     expect(ids([-124, 38, -122, 46], 6)).toEqual(["ava"]);
     expect(ids([4.5, 46.9, 5.2, 47.3], 9.3)).toEqual([]);

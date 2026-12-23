@@ -197,8 +197,8 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
  });
  it('holds exactly the guides that miss the quality bar',()=>{
   for(const g of REGION_GUIDES) expect({slug:g.slug,hold:g.hold??''}).toEqual({slug:g.slug,hold:shortfalls(g).join(',')});
-  // Madeira's three origins share one outline and have no sub-regions.
-  expect(REGION_GUIDES.filter(g=>g.hold).map(g=>g.slug)).toEqual(['madeira']);
+  // Madeira's three origins share one outline and have no sub-regions. New Zealand and South Africa show names only.
+  expect(REGION_GUIDES.filter(g=>g.hold).map(g=>g.slug)).toEqual(['madeira','marlborough','central-otago','hawkes-bay','new-zealand','stellenbosch','swartland','walker-bay','south-africa']);
  });
  it('links Rías Baixas and every subzone to its own mapped feature and checks their copy before indexing',()=>{
   const units=ORIGIN_CATALOG.units.filter(u=>u.origin_id==='rias-baixas');
@@ -269,9 +269,10 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
   expect(html.match(/rel="canonical"/g)).toHaveLength(1);
  });
  it('keeps held pages out of every list and every listed page indexable',()=>{
+  const listed=SITEMAP_PATHS.map(path=>({path,html:pageHTML(shell,path)}));
   for(const path of GUIDE_PATHS){
    const {guide}=findGuide(path)!;
-   if(guide.hold) for(const other of SITEMAP_PATHS) expect(pageHTML(shell,other),`${other} must not link ${path}`).not.toContain(`<a href="${path}"`);
+   if(guide.hold) for(const other of listed) expect(other.html,`${other.path} must not link ${path}`).not.toContain(`<a href="${path}"`);
    else expect(pageHTML(shell,path)).not.toMatch(/noindex/);
   }
  });

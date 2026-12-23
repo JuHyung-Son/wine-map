@@ -22,13 +22,20 @@ export interface ExpertNote {
   summary_ja: string;
   sources: OriginSource[];
 }
+/** Where a name is written when its boundary cannot be shown; not a centre or an extent. */
+export interface OriginPlace { center: [number, number]; source: OriginSource }
 export interface OriginDefinition {
+  /** No open licence covers the official boundaries, so neither the origin nor its units carry one. */
+  names_only?: boolean;
+  /** Wider origins that contain this one, widest first. */
+  within?: string[];
+  place?: OriginPlace;
   expert_note?: ExpertNote;
   id: string;
   country: string;
   region_id: string;
   name: string;
-  designation: 'DOCG' | 'DOC' | 'IGT' | 'DO' | 'GI' | 'g.U.' | 'DAC' | 'DOP' | 'IGP' | 'IG';
+  designation: 'DOCG' | 'DOC' | 'IGT' | 'DO' | 'GI' | 'g.U.' | 'DAC' | 'DOP' | 'IGP' | 'IG' | 'WO';
   geography: {term: string; description: string};
   wine: {terms: string[]; description: string};
   units_status: 'not_collected' | 'partial' | 'complete' | 'none_registered';
@@ -36,13 +43,14 @@ export interface OriginDefinition {
   sources: OriginSource[];
 }
 export interface GeographicalUnit {
+  place?: OriginPlace;
   expert_note?: ExpertNote;
   context_boundary?: OriginBoundary;
   legal_definition?: {text:string;source:OriginSource};
   id: string;
   origin_id: string;
   name: string;
-  kind: 'MGA' | 'UGA' | 'Contrada' | 'Sottozona' | 'Vigna' | 'Subzona' | 'Region' | 'Subregion' | 'Einzellage' | 'Ried' | 'Sub-região' | 'Área';
+  kind: 'MGA' | 'UGA' | 'Contrada' | 'Sottozona' | 'Vigna' | 'Subzona' | 'Region' | 'Subregion' | 'Einzellage' | 'Ried' | 'Sub-região' | 'Área' | 'Ward';
   municipality?: string;
   boundary: OriginBoundary | null;
   sources: OriginSource[];
@@ -85,5 +93,16 @@ export async function loadOriginUnit(id: string): Promise<GeographicalUnit | und
 }
 
 export const ORIGINS = Object.fromEntries(ORIGIN_CATALOG.origins.map(o => [o.id,o]));
+
+export const WARD_DESCRIPTION = "Wine of Origin 제도에서 가장 작은 생산 구역인 와드(Ward)입니다.";
+export const NAMES_ONLY_NOTE = "공식 경계는 공개 라이선스가 확인되지 않아 지도에 그리지 않습니다. 지도에 있는 이름은 같은 이름의 지명이나 그 근처의 대표 지명에 놓은 것이며, 산지의 중심이나 범위를 뜻하지 않습니다. 놓을 지명을 확인하지 못한 이름은 지도에 없습니다.";
+/** The view of a written name, about 10 km each way, as in internal/server/origins.go. */
+const placeFrame = (place?: OriginPlace): [number, number, number, number] | null =>
+  place ? [place.center[0] - 0.1, place.center[1] - 0.1, place.center[0] + 0.1, place.center[1] + 0.1] : null;
+export const originFrame = (o: OriginDefinition) => o.boundary?.bbox ?? placeFrame(o.place);
+/** A ward without a place of its own shows its district's. A province or region says too little. */
+const districtPlace = (u: GeographicalUnit) => ORIGINS[u.origin_id]?.geography.term === "District" ? ORIGINS[u.origin_id].place : undefined;
+export const unitFrame = (u: GeographicalUnit) =>
+  u.boundary?.bbox ?? u.context_boundary?.bbox ?? placeFrame(u.place ?? districtPlace(u));
 /** The EU quality scheme behind a designation, or null outside the EU (Chile's DO is a national term). */
-export const euOriginScheme = ({country, designation}: Pick<OriginDefinition, 'country' | 'designation'>) => ['AU', 'CL', 'AR'].includes(country) ? null : designation === 'IGT' || designation === 'IGP' ? 'IGP / PGI' : 'DOP / PDO';
+export const euOriginScheme = ({country, designation}: Pick<OriginDefinition, 'country' | 'designation'>) => ['AU', 'CL', 'AR', 'NZ', 'ZA'].includes(country) ? null : designation === 'IGT' || designation === 'IGP' ? 'IGP / PGI' : 'DOP / PDO';

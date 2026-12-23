@@ -83,6 +83,18 @@ export const DATA_EXTENTS: Record<string, BBox> = {
   "/data/alto-adige-uga.geojson": [10.8, 46.22, 11.7, 46.77],
   "/data/alto-adige-vigna.geojson": [10.9, 46.23, 11.67, 46.75],
   "/data/italy-subzones.geojson": [8.09, 42.95, 11.96, 44.9],
+  "/data/marlborough.geojson": [173.95, -41.52, 173.96, -41.51],
+  "/data/central-otago.geojson": [169.15, -45.36, 169.7, -45.08],
+  "/data/hawkes-bay.geojson": [176.55, -40, 176.85, -39.63],
+  "/data/new-zealand.geojson": [170.47, -44.74, 178.02, -35.61],
+  "/data/stellenbosch.geojson": [18.86, -33.94, 18.87, -33.93],
+  "/data/stellenbosch-wards.geojson": [18.77, -33.96, 18.95, -33.86],
+  "/data/swartland.geojson": [18.81, -33.22, 18.82, -33.21],
+  "/data/swartland-wards.geojson": [18.03, -33.61, 18.9, -32.76],
+  "/data/walker-bay.geojson": [19.34, -34.55, 19.35, -34.54],
+  "/data/walker-bay-wards.geojson": [19.2, -34.45, 19.46, -34.22],
+  "/data/south-africa.geojson": [18.34, -34.84, 30.16, -24],
+  "/data/south-africa-wards.geojson": [18.22, -34.59, 24.83, -27.74],
   "/data/yarra-valley.geojson": [145.08, -37.98, 146.17, -37.44],
 };
 
@@ -112,8 +124,10 @@ export const VIEWPORT_SOURCES: ViewportSource[] = [
 /** Files a view needs, including those half a screen or one zoom level away. */
 export function sourcesNear([w, s, e, n]: BBox, zoom: number): ViewportSource[] {
   const dx = (e - w) / 2, dy = (n - s) / 2;
+  // East of the antimeridian MapLibre may report the view as -181 rather than 179.
   return VIEWPORT_SOURCES.filter(({ extent: b, minzoom, maxzoom }) =>
-    zoom >= minzoom - 1 && zoom < maxzoom + 1 && w - dx <= b[2] && e + dx >= b[0] && s - dy <= b[3] && n + dy >= b[1]);
+    zoom >= minzoom - 1 && zoom < maxzoom + 1 && s - dy <= b[3] && n + dy >= b[1] &&
+    (w < -180 ? [0, 360] : [0]).some(turn => w + turn - dx <= b[2] && e + turn + dx >= b[0]));
 }
 
 /** Style data by source id for files already requested. A rebuilt style repeats it, so the diff neither clears nor refetches them. */

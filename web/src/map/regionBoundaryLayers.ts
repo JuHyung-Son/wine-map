@@ -32,15 +32,17 @@ export function regionBoundaries(regions: RegionConfig[], enabled: boolean, pick
     // Zero marks an outline-only feature (e.g. the Rioja DOCa ring), not a faint fill.
     const overview: ExpressionSpecification = ['case',['==',['get','fill_opacity'],0],0,overviewOpacity(satellite)];
     const detailWidth = region.originClassification ? 3.5 : 2.5;
+    // Name points are not areas: counting them would show a legend where no outline exists.
+    const area: ExpressionSpecification = ['!=',['geometry-type'],'Point'];
     const cap = region.boundary.maxzoom == null ? {} : {maxzoom: region.boundary.maxzoom};
     layers.push(
-      {id:`${id}-fill`,type:'fill',source:id,...cap,layout,paint:{'fill-color':color,
+      {id:`${id}-fill`,type:'fill',source:id,...cap,filter:area,layout,paint:{'fill-color':color,
         'fill-opacity':overviewPaint(overview,['coalesce',['get','fill_opacity'],region.originClassification?0.035:0.26])}},
-      {id:`${id}-outline`,type:'line',source:id,...cap,minzoom:OUTLINE_ZOOM,layout,paint:{'line-dasharray':region.boundary.approx?[3,2]:[1,0],
+      {id:`${id}-outline`,type:'line',source:id,...cap,minzoom:OUTLINE_ZOOM,filter:area,layout,paint:{'line-dasharray':region.boundary.approx?[3,2]:[1,0],
         'line-color':byOrigin?color:['interpolate',['linear'],['zoom'],8,['to-color',color],REGION_DETAIL_ZOOM,region.boundary.color],
         'line-width':['interpolate',['linear'],['zoom'],8,byOrigin?1.6:1,REGION_DETAIL_ZOOM,(1.5+detailWidth)/2,11,detailWidth,15,3]}},
       // An empty label hides that feature's name (the Rioja DOCa ring, the Priorat polygon) so a separate name point can carry it.
-      {id:`${id}-label`,type:'symbol',source:id,minzoom:REGION_NAMES_END,maxzoom:region.boundary.labelMaxzoom??Math.min(11,region.boundary.maxzoom??11),filter:['!=',['coalesce',['get','label'],['get','D_DO'],''],''],layout:{...layout,'text-field':['coalesce',['get','label'],['get','D_DO']],'text-font':[TYPE.semibold],'text-size':byOrigin?['interpolate',['linear'],['zoom'],6,12,9,17]:16,
+      {id:`${id}-label`,type:'symbol',source:id,minzoom:region.boundary.labelMinzoom??REGION_NAMES_END,maxzoom:region.boundary.labelMaxzoom??Math.min(11,region.boundary.maxzoom??11),filter:['!=',['coalesce',['get','label'],['get','D_DO'],''],''],layout:{...layout,'text-field':['coalesce',['get','label'],['get','D_DO']],'text-font':[TYPE.semibold],'text-size':byOrigin?['interpolate',['linear'],['zoom'],6,12,9,17]:16,
         ...(byOrigin?{'text-padding':0}:{}),
       },paint:{'text-color':byOrigin?color:P.cream,'text-halo-color':P.charcoal,'text-halo-width':2}},
     );

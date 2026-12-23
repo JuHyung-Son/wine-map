@@ -4,7 +4,7 @@ import { infoPath } from "./pages/regionGuides";
 import { REGIONS, type RegionId } from "./regions";
 
 /** Wine-producing country of a mapped region. Fixed labels only; not the visitor's location. */
-export const VISIT_COUNTRIES = ["france", "italy", "spain", "portugal", "germany", "austria", "united_states", "chile", "argentina", "australia"] as const;
+export const VISIT_COUNTRIES = ["france", "italy", "spain", "portugal", "germany", "austria", "united_states", "chile", "argentina", "south_africa", "australia", "new_zealand"] as const;
 export type VisitCountry = (typeof VISIT_COUNTRIES)[number];
 
 const COUNTRY = {
@@ -63,6 +63,14 @@ const COUNTRY = {
   "uco-valley": "argentina",
   mendoza: "argentina",
   "argentina-wine": "argentina",
+  "stellenbosch": "south_africa",
+  "swartland": "south_africa",
+  "walker-bay": "south_africa",
+  "south-africa": "south_africa",
+  "marlborough": "new_zealand",
+  "central-otago": "new_zealand",
+  "hawkes-bay": "new_zealand",
+  "new-zealand": "new_zealand",
   alsace: "france",
   beaujolais: "france",
   loire: "france",
