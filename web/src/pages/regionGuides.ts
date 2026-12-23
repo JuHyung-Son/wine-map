@@ -550,12 +550,8 @@ export const guidePath = (lang:GuideLanguage, slug:RegionGuide['slug']) => `/${l
 export const GUIDE_PATHS = GUIDE_LANGUAGES.flatMap(lang => ALL_GUIDES.map(g => guidePath(lang,g.slug)));
 /** Guide pages listed in the sitemap: those without a hold. */
 export const SITEMAP_GUIDE_PATHS = GUIDE_LANGUAGES.flatMap(lang => LISTED_GUIDES.map(g => guidePath(lang,g.slug)));
-export function findGuide(path:string) {
-  for (const lang of GUIDE_LANGUAGES) for (const guide of ALL_GUIDES) {
-    if (path === guidePath(lang,guide.slug)) return {lang,guide};
-  }
-  return null;
-}
+const guidesByPath = new Map(GUIDE_LANGUAGES.flatMap(lang => ALL_GUIDES.map(guide => [guidePath(lang,guide.slug), {lang,guide}] as const)));
+export const findGuide = (path:string) => guidesByPath.get(path) ?? null;
 
 export function guideMapHref(lang:GuideLanguage, guide:RegionGuide) {
   const params=new URLSearchParams({lang,region:guide.region});

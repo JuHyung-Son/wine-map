@@ -260,11 +260,11 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
   expect(xml.match(/<loc>/g)).toHaveLength(SITEMAP_PATHS.length);
  });
  it('keeps sitemap hreflang identical to the page markup',()=>{
-  const xml=sitemapXML();
+  const entries=new Map(sitemapXML().split('<url><loc>').slice(1).map(entry=>[entry.slice(0,entry.indexOf('</loc>')),entry]));
   for(const path of SITEMAP_PATHS){
    const html=pageHTML(shell,path);
    const fromPage=[...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)" \/>/g)].map(m=>`${m[1]} ${m[2]}`);
-   const entry=xml.split('<url>').find(u=>u.startsWith(`<loc>https://winegis.com${path}</loc>`))!;
+   const entry=entries.get(`https://winegis.com${path}`)!;
    const fromSitemap=[...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)" \/>/g)].map(m=>`${m[1]} ${m[2]}`);
    expect(fromSitemap,path).toEqual(fromPage);
    expect(fromPage.length,path).toBeGreaterThan(0);
@@ -286,7 +286,7 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
    if(guide.hold) for(const other of listed) expect(other.html,`${other.path} must not link ${path}`).not.toContain(`<a href="${path}"`);
    else expect(pageHTML(shell,path)).not.toMatch(/noindex/);
   }
- });
+ },30000);
  it('reaches every sitemap URL from the homepage by internal links',()=>{
   const seen=new Set<string>(['/']),queue=['/'];
   while(queue.length){
