@@ -1,4 +1,4 @@
-import { getLocale } from "./locale";
+import { getLocale, LANGUAGES } from "./locale";
 
 type Params = Record<string, string | number | boolean | undefined>;
 declare global {
@@ -49,7 +49,7 @@ const CATEGORIES: Record<string, readonly string[]> = {
   country: ["france", "italy", "spain", "portugal", "germany", "austria", "united_states", "chile", "argentina", "south_africa", "australia", "new_zealand"],
   page: ["map"],
   page_type: PAGE_TYPES,
-  page_lang: ["ko", "en", "ja"],
+  page_lang: Object.keys(LANGUAGES),
   metric_name: ["LCP", "TTFB", "INP", "CLS", "FCP"],
   metric_rating: ["good", "needs-improvement", "poor"],
 };

@@ -39,4 +39,40 @@ export const wineryCopy: Record<Locale, typeof en> = {
       "黒プラムとバラの花びら、ほのかなスパイスの余韻。",
     ],
   },
+  fr: {
+    sample: "Domaine fictif", overview: "Vue d’ensemble du domaine", sites: "Vignobles", wines: "Exemples de vins",
+    disclaimer: "Domaine et vins fictifs. Les contours INAO indiquent les appellations, pas la propriété.",
+    sun: "Soleil d’été", elevation: "Altitude", aspect: "Exposition", soil: "Sol · géologie de surface",
+    limestone: "Calcaire", scree: "Dépôts de pente", error: "Impossible de charger les vignobles. Rechargez la page.",
+    notes: [
+      "Cerise noire et clou de girofle, finale ferme et sapide.",
+      "Fraise des bois, feuille de thé et tanins fins.",
+      "Groseille et violette, texture soyeuse.",
+      "Prune noire et pétales de rose, puis une pointe d’épices.",
+    ],
+  },
+  it: {
+    sample: "Cantina di esempio", overview: "Panoramica della tenuta", sites: "Vigneti", wines: "Vini di esempio",
+    disclaimer: "Tenuta e vini immaginari. I contorni INAO indicano le denominazioni, non la proprietà.",
+    sun: "Sole estivo", elevation: "Altitudine", aspect: "Esposizione", soil: "Suolo · geologia di superficie",
+    limestone: "Calcare", scree: "Depositi di versante", error: "Impossibile caricare i vigneti. Ricarica la pagina.",
+    notes: [
+      "Ciliegia nera e chiodi di garofano, con un finale saldo e sapido.",
+      "Fragolina di bosco, foglia di tè e tannini fini.",
+      "Ribes rosso e viola, con una trama setosa.",
+      "Prugna scura e petali di rosa, poi un accenno di spezie.",
+    ],
+  },
+  es: {
+    sample: "Bodega de ejemplo", overview: "Vista general de la finca", sites: "Viñedos", wines: "Vinos de ejemplo",
+    disclaimer: "Finca y vinos ficticios. Los contornos del INAO muestran denominaciones, no propiedad.",
+    sun: "Sol de verano", elevation: "Altitud", aspect: "Orientación", soil: "Suelo · geología superficial",
+    limestone: "Caliza", scree: "Depósitos de ladera", error: "No se han podido cargar los viñedos. Recarga la página.",
+    notes: [
+      "Cereza negra y clavo, con un final firme y sabroso.",
+      "Fresa silvestre, hoja de té y taninos finos.",
+      "Grosella roja y violeta, con textura sedosa.",
+      "Ciruela negra y pétalos de rosa, seguidos de un toque especiado.",
+    ],
+  },
 };

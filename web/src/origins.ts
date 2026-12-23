@@ -1,4 +1,5 @@
 import catalog from '../../content/origins.json';
+import type { Locale } from './locale';
 
 /** Legal origin, geographical unit and a wine's terms are independent identities. */
 export interface OriginSource {
@@ -16,12 +17,7 @@ export interface OriginBoundary {
   license: string;
   approx: boolean;
 }
-export interface ExpertNote {
-  summary_ko: string;
-  summary_en: string;
-  summary_ja: string;
-  sources: OriginSource[];
-}
+export type ExpertNote = Record<`summary_${Locale}`, string> & { sources: OriginSource[] };
 /** Where a name is written when its boundary cannot be shown; not a centre or an extent. */
 export interface OriginPlace { center: [number, number]; source: OriginSource }
 export interface OriginDefinition {

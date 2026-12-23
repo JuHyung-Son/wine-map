@@ -114,3 +114,11 @@ it("discloses support-email storage in Korean, English and Japanese without publ
     expect(text, path).not.toContain("us-east-1");
   }
 });
+
+it.each(["fr", "it", "es"] as const)("states the same privacy facts in %s without publishing an address", (lang) => {
+  const path = `/${lang}/privacy`;
+  const text = textOf(path);
+  for (const fact of ["Damgang", "Juhyung Son", "Paddle.com", "Merchant of Record", "us-east-1", "Amazon Simple Email Service", "Amazon S3", "Amazon Web Services"]) expect(text, fact).toContain(fact);
+  expect(pageHTML(shell, path)).toContain('href="https://www.paddle.com/legal/privacy"');
+  expect(text).not.toMatch(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+});

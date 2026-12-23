@@ -34,6 +34,9 @@ type ExpertNote struct {
 	SummaryKO string         `json:"summary_ko"`
 	SummaryEN string         `json:"summary_en"`
 	SummaryJA string         `json:"summary_ja"`
+	SummaryFR string         `json:"summary_fr"`
+	SummaryIT string         `json:"summary_it"`
+	SummaryES string         `json:"summary_es"`
 	Sources   []OriginSource `json:"sources"`
 }
 
@@ -107,7 +110,15 @@ func validateOriginCatalog(c OriginCatalog) error {
 		return true
 	}
 	noteOK := func(n *ExpertNote) bool {
-		return n == nil || (strings.TrimSpace(n.SummaryKO) != "" && strings.TrimSpace(n.SummaryEN) != "" && strings.TrimSpace(n.SummaryJA) != "" && sourcesOK(n.Sources))
+		if n == nil {
+			return true
+		}
+		for _, summary := range []string{n.SummaryFR, n.SummaryIT, n.SummaryES, n.SummaryEN, n.SummaryJA, n.SummaryKO} {
+			if strings.TrimSpace(summary) == "" {
+				return false
+			}
+		}
+		return sourcesOK(n.Sources)
 	}
 	designations := map[string]map[string]bool{"IT": set("DOCG", "DOC", "IGT"), "ES": set("DO"), "AU": set("GI"), "DE": set("g.U."), "AT": set("DAC", "g.U."), "PT": set("DOP", "IGP"), "CL": set("DO"), "AR": set("IG"), "NZ": set("GI"), "ZA": set("WO")}
 	kinds := map[string]map[string]bool{"IT": set("MGA", "UGA", "Contrada", "Sottozona", "Vigna"), "ES": set("Subzona"), "AU": set("Region", "Subregion"), "AT": set("Ried"), "PT": set("Sub-região"), "CL": set("Área"), "ZA": set("Ward")}

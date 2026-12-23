@@ -11,7 +11,7 @@ import { PageHeaderNav } from './PageHeaderNav';
 import { StaticFooter } from './StaticFooter';
 
 /**
- * Static HTML for unprefixed English info pages and /{ko,ja}/… equivalents. Rendered at build time with the
+ * Static HTML for unprefixed English info pages and /{lang}/… equivalents. Rendered at build time with the
  * module locale set to `lang`, so the copy matches the URL without client JS.
  */
 export function StaticInfoPage({lang,id}:{lang:GuideLanguage;id:InfoPage}) {

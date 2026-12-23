@@ -1,12 +1,19 @@
 import { useSyncExternalStore, type ReactNode } from "react";
 import en from "./locales/en.json";
 
-export const LANGUAGES = { ko: "한국어", en: "English", ja: "日本語" } as const;
+/** Display order of every language list on the site. */
+export const LANGUAGES = { fr: "Français", it: "Italiano", es: "Español", en: "English", ja: "日本語", ko: "한국어" } as const;
 export type Locale = keyof typeof LANGUAGES;
 const KEY = "winegis.language";
-const valid = (v: string | null | undefined): v is Locale => !!v && Object.hasOwn(LANGUAGES, v);
-export function preferredLocale(saved: string | null, country: string): Locale {
-  return valid(saved) ? saved : country === "KR" ? "ko" : country === "JP" ? "ja" : "en";
+export const isLocale = (v: string | null | undefined): v is Locale => !!v && Object.hasOwn(LANGUAGES, v);
+export function preferredLocale(saved: string | null, country: string, language = ""): Locale {
+  if (isLocale(saved)) return saved;
+  if (isLocale(language)) return language;
+  return country === "KR" ? "ko" : country === "JP" ? "ja" : "en";
+}
+/** First supported language in the browser's preference order: the client-side form of Accept-Language. */
+export function browserLanguage(preferences: readonly string[]): Locale | "" {
+  return preferences.map(tag => tag.toLowerCase().split("-")[0]).find(isLocale) ?? "";
 }
 function savedLocale(): string | null {
   try { return localStorage.getItem(KEY); } catch { return null; }
@@ -16,21 +23,23 @@ function savedLocale(): string | null {
 export async function initializeLocale(): Promise<void> {
   const explicit = new URLSearchParams(location.search).get("lang");
   const saved = savedLocale();
-  const chosen = valid(explicit) ? explicit : saved;
-  if (valid(chosen)) {
+  const chosen = isLocale(explicit) ? explicit : saved;
+  if (isLocale(chosen)) {
     await loadLocale(chosen);
     locale = chosen;
     return;
   }
-  let country = "";
+  let country = "", language = "";
   try {
     const response = await fetch("/api/locale", { cache: "no-store", signal: AbortSignal.timeout(2000) });
     if (response.ok) {
       const data = await response.json();
       if (typeof data.country === "string") country = data.country;
+      if (typeof data.language === "string") language = data.language;
     }
-  } catch { /* Unknown country (including local/offline access) uses English. */ }
-  const detected = preferredLocale(null, country);
+  } catch { /* Offline or failed lookup: the browser languages below still apply. */ }
+  // The CDN may not forward Accept-Language, so the same preference is also read here.
+  const detected = preferredLocale(null, country, language || browserLanguage(navigator.languages));
   await loadLocale(detected);
   locale = detected;
   try { localStorage.setItem(KEY, locale); } catch { /* private browsing */ }
@@ -76,9 +85,16 @@ function compilePatterns(catalog: Catalog) {
 }
 const patterns: Partial<Record<Locale, ReturnType<typeof compilePatterns>>> = { en: compilePatterns(en) };
 const pending: Partial<Record<Locale, Promise<void>>> = {};
+const loaders: Record<Exclude<Locale, "en">, () => Promise<{ default: Catalog }>> = {
+  fr: () => import("./locales/fr.json"),
+  it: () => import("./locales/it.json"),
+  es: () => import("./locales/es.json"),
+  ja: () => import("./locales/ja.json"),
+  ko: () => import("./locales/ko.json"),
+};
 export async function loadLocale(lang: Locale): Promise<void> {
-  if (catalogs[lang]) return;
-  return pending[lang] ??= (lang === "ko" ? import("./locales/ko.json") : import("./locales/ja.json"))
+  if (lang === "en" || catalogs[lang]) return;
+  return pending[lang] ??= loaders[lang]()
     .then(({default: catalog}) => {
       patterns[lang] = compilePatterns(catalog);
       catalogs[lang] = catalog;
@@ -106,9 +122,9 @@ export function translate(value: string | undefined, depth = 0): string | undefi
   return value;
 }
 
-// English uses the original name alone; Korean and Japanese may add a local spelling.
+// Latin-script languages use the original name alone; Korean and Japanese may add a local spelling.
 export function nameAlias(name: string, korean?: string): string | undefined {
-  if (locale === "en" || !korean) return;
+  if ((locale !== "ko" && locale !== "ja") || !korean) return;
   const alias = translate(korean);
   if (alias !== name && (locale === "ko" || !/[가-힣]/u.test(alias))) return alias;
 }

@@ -89,10 +89,9 @@ func TestUntitledMarker(t *testing.T) {
 	}
 }
 
-func TestJapaneseLanguage(t *testing.T) {
-	for _, lang := range []string{"ko", "en", "ja", "fr", "constructor"} {
+func TestSceneLanguages(t *testing.T) {
+	for lang, want := range map[string]bool{"fr": true, "it": true, "es": true, "en": true, "ja": true, "ko": true, "de": false, "constructor": false} {
 		query := "?lang=" + lang + "&view=0,0,12,0,0&scene=" + url.QueryEscape(`{"v":1}`)
-		want := lang == "ko" || lang == "en" || lang == "ja"
 		if validQuery(query) != want {
 			t.Fatal(lang)
 		}

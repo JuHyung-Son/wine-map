@@ -27,4 +27,28 @@ export const tenantCopy: Record<Locale, typeof en> = {
     failed: { title: "地図を読み込めませんでした", body: "接続を確認して、もう一度お試しください。" },
     retry: "もう一度試す",
   },
+  fr: {
+    loading: "Chargement de la carte",
+    boundaries: "Les lignes de la carte indiquent les limites des régions viticoles, et non les vignes appartenant à ce producteur.",
+    badge: "Parcelles et identité visuelle sur mesure en préparation (sous 48 heures)",
+    unavailable: { title: "Cette carte n’est pas disponible", body: "Contactez le domaine ou l’importateur qui l’a partagée avec vous." },
+    failed: { title: "La carte ne s’est pas chargée", body: "Vérifiez votre connexion et réessayez." },
+    retry: "Réessayer",
+  },
+  it: {
+    loading: "Caricamento della mappa",
+    boundaries: "Le linee sulla mappa indicano i confini delle zone vinicole, non i vigneti di proprietà di questo produttore.",
+    badge: "Parcelle e grafica personalizzate in preparazione (entro 48 ore)",
+    unavailable: { title: "Questa mappa non è disponibile", body: "Contatta la cantina o l’importatore che l’ha condivisa con te." },
+    failed: { title: "La mappa non si è caricata", body: "Controlla la connessione e riprova." },
+    retry: "Riprova",
+  },
+  es: {
+    loading: "Cargando el mapa",
+    boundaries: "Las líneas del mapa muestran los límites de las regiones vinícolas, no los viñedos que posee este productor.",
+    badge: "Parcelas e imagen de marca personalizadas en preparación (en un plazo de 48 horas)",
+    unavailable: { title: "Este mapa no está disponible", body: "Ponte en contacto con la bodega o el importador que lo compartió contigo." },
+    failed: { title: "El mapa no se ha cargado", body: "Comprueba la conexión e inténtalo de nuevo." },
+    retry: "Reintentar",
+  },
 };

@@ -351,6 +351,9 @@
         "summary_ko": "대서양의 영향을 받는 습한 산지로, 백포도 품종 Albariño가 주를 이룹니다. 이곳에서 흔한 파랄(parral)은 포도송이 주위에 바람이 잘 통하도록 덩굴을 머리 위 높이로 올려 키우는 방식입니다.",
         "summary_en": "Albariño dominates the vineyards of this humid Atlantic region. Many growers train the vines overhead on a trellis called a parral to let air circulate around the bunches.",
         "summary_ja": "大西洋の影響を受ける湿潤な産地で、白ブドウのAlbariñoが中心です。房の周りの風通しをよくするため、頭上に枝を広げる棚仕立て（parral）がよく見られます。",
+        "summary_fr": "L’Albariño domine le vignoble de cette région atlantique humide. De nombreux viticulteurs conduisent la vigne en hauteur, sur un treillage appelé parral, pour laisser l’air circuler autour des grappes.",
+        "summary_it": "L’Albariño domina i vigneti di questa umida regione atlantica. Molti viticoltori allevano le viti in alto, su una pergola chiamata parral, perché l’aria circoli attorno ai grappoli.",
+        "summary_es": "La Albariño domina los viñedos de esta húmeda región atlántica. Muchos viticultores conducen las cepas en alto, sobre un emparrado llamado parral, para que el aire circule alrededor de los racimos.",
         "sources": [
           {
             "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
@@ -407,6 +410,9 @@
         "summary_ko": "Miño강과 Sil강을 따라 포도밭이 이어집니다. 점판암과 화강암이 섞여 나타나는 이 산지에서 두 저자는 적포도 품종 Mencía에 주목합니다.",
         "summary_en": "Follow the Miño and Sil rivers to find the vineyards of Ribeira Sacra. The authors highlight Mencía, a red grape, in this landscape of slate and granite.",
         "summary_ja": "Miño川とSil川に沿ってブドウ畑が続きます。粘板岩と花崗岩が見られるこの産地で、二人の著者は黒ブドウのMencíaに注目しています。",
+        "summary_fr": "Suivez le Miño et le Sil pour découvrir les vignobles de Ribeira Sacra. Dans ce paysage d’ardoise et de granite, les auteurs mettent en avant le Mencía, un cépage rouge.",
+        "summary_it": "Segui i fiumi Miño e Sil per scoprire i vigneti di Ribeira Sacra. In questo paesaggio di ardesia e granito gli autori mettono in evidenza il Mencía, un vitigno a bacca nera.",
+        "summary_es": "Sigue los ríos Miño y Sil para encontrar los viñedos de Ribeira Sacra. En este paisaje de pizarra y granito, los autores destacan la Mencía, una uva tinta.",
         "sources": [
           {
             "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
@@ -463,6 +469,9 @@
         "summary_ko": "Miño강을 따라 내륙으로 들어가면 화강암과 편암 토양의 Ribeiro가 나옵니다. 이곳에서는 레드 와인도 만들지만 주로 화이트 와인을 생산합니다.",
         "summary_en": "Follow the Miño inland to the granite and schist soils of Ribeiro. Most of the wine made here is white, though growers also make reds.",
         "summary_ja": "Miño川を内陸へさかのぼると、花崗岩と片岩の土壌が見られるRibeiroに着きます。赤ワインも造られますが、生産の中心は白ワインです。",
+        "summary_fr": "Remontez le Miño vers l’intérieur des terres jusqu’aux sols de granite et de schiste du Ribeiro. On y produit surtout des vins blancs, mais aussi des rouges.",
+        "summary_it": "Risali il Miño verso l’interno fino ai suoli di granito e scisto del Ribeiro. Qui si producono soprattutto vini bianchi, ma anche rossi.",
+        "summary_es": "Remonta el Miño hacia el interior hasta los suelos de granito y esquisto de Ribeiro. Aquí se elaboran sobre todo vinos blancos, aunque también hay tintos.",
         "sources": [
           {
             "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
@@ -519,6 +528,9 @@
         "summary_ko": "갈리시아 동쪽의 Valdeorras에서는 편암과 화강암 토양 외에 강물이 퇴적물을 쌓아 만든 충적토도 볼 수 있습니다. 두 저자가 꼽은 대표 품종은 백포도 Godello와 적포도 Mencía입니다.",
         "summary_en": "In eastern Galicia, Valdeorras has soils formed from schist and granite as well as deposits left by rivers. The authors single out Godello for white wines and Mencía for reds.",
         "summary_ja": "ガリシア東部のValdeorrasには、片岩や花崗岩に由来する土壌のほか、川が運んだ土砂が堆積した沖積土もあります。二人の著者が挙げる代表品種は、白のGodelloと赤のMencíaです。",
+        "summary_fr": "À l’est de la Galice, les sols de Valdeorras sont issus de schistes et de granites, ainsi que d’alluvions déposées par les rivières. Les auteurs distinguent le Godello pour les blancs et le Mencía pour les rouges.",
+        "summary_it": "Nella Galizia orientale, Valdeorras ha suoli formati da scisto e granito, oltre a depositi lasciati dai fiumi. Gli autori segnalano il Godello per i bianchi e il Mencía per i rossi.",
+        "summary_es": "En el este de Galicia, Valdeorras tiene suelos formados a partir de esquisto y granito, además de depósitos dejados por los ríos. Los autores señalan la Godello para los blancos y la Mencía para los tintos.",
         "sources": [
           {
             "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
@@ -575,6 +587,9 @@
         "summary_ko": "Támega강을 따라 비교적 평탄한 계곡 바닥과 양쪽 사면에 포도밭이 펼쳐집니다. 이곳에서 재배하는 백포도 품종으로는 Godello, Dona Branca, Treixadura가 있습니다.",
         "summary_en": "Look for vineyards on the flatter ground beside the Támega and on the slopes on either side of the valley. White grapes grown here include Godello, Dona Branca and Treixadura.",
         "summary_ja": "Támega川沿いの比較的平らな谷底と、その両側の斜面にブドウ畑が広がります。白ブドウではGodello、Dona Branca、Treixaduraなどが栽培されています。",
+        "summary_fr": "Repérez les vignobles sur les terrains plus plats qui bordent le Támega et sur les coteaux de part et d’autre de la vallée. Parmi les cépages blancs cultivés ici figurent le Godello, la Dona Branca et le Treixadura.",
+        "summary_it": "Cerca i vigneti sui terreni più pianeggianti lungo il Támega e sui versanti ai due lati della valle. Tra le uve bianche coltivate qui ci sono Godello, Dona Branca e Treixadura.",
+        "summary_es": "Busca los viñedos en los terrenos más llanos junto al Támega y en las laderas a ambos lados del valle. Entre las uvas blancas que se cultivan aquí están Godello, Dona Branca y Treixadura.",
         "sources": [
           {
             "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
@@ -24415,6 +24430,9 @@
         "summary_ko": "Umia강을 따라 평탄한 땅이 이어지고 일부 포도밭은 대서양 해안에 닿아 있습니다. 이곳에서는 화강암이 풍화해 생긴 모래질 토양을 사브레(xabre)라고 부릅니다.",
         "summary_en": "The land along the Umia is relatively flat, and some vineyards sit right on the Atlantic coast. Growers call the sandy soil formed from weathered granite xabre.",
         "summary_ja": "Umia川沿いには平らな土地が広がり、大西洋の海岸に面した畑もあります。花崗岩が風化してできた砂質の土壌は、地元でxabreと呼ばれます。",
+        "summary_fr": "Le long de l’Umia, le terrain est relativement plat et certains vignobles touchent la côte atlantique. Les viticulteurs appellent xabre le sol sableux issu de l’altération du granite.",
+        "summary_it": "Lungo l’Umia il terreno è relativamente pianeggiante e alcuni vigneti arrivano fino alla costa atlantica. I viticoltori chiamano xabre il suolo sabbioso nato dal granito alterato.",
+        "summary_es": "A lo largo del Umia el terreno es relativamente llano y algunos viñedos llegan a la misma costa atlántica. Los viticultores llaman xabre al suelo arenoso procedente del granito meteorizado.",
         "sources": [
           {
             "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
@@ -24460,6 +24478,9 @@
         "summary_ko": "포르투갈과 마주한 Miño강 우안에서 O Rosal보다 내륙에 자리한 따뜻한 구역입니다. 이곳에서는 Albariño와 Treixadura를 블렌딩한 와인을 만날 수 있습니다.",
         "summary_en": "Upstream from O Rosal, this warm inland subzone sits on the right bank of the Miño across from Portugal. Look for whites that blend Albariño with Treixadura.",
         "summary_ja": "ポルトガルと向かい合うMiño川右岸で、O Rosalよりも内陸にある温暖な地区です。AlbariñoとTreixaduraをブレンドした白ワインが見つかります。",
+        "summary_fr": "En amont d’O Rosal, cette sous-zone intérieure et chaude occupe la rive droite du Miño, face au Portugal. Cherchez-y les blancs qui assemblent Albariño et Treixadura.",
+        "summary_it": "A monte di O Rosal, questa calda sottozona interna si trova sulla riva destra del Miño, di fronte al Portogallo. Cerca i bianchi che uniscono Albariño e Treixadura.",
+        "summary_es": "Aguas arriba de O Rosal, esta cálida subzona interior ocupa la orilla derecha del Miño, frente a Portugal. Busca los blancos que combinan Albariño y Treixadura.",
         "sources": [
           {
             "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
@@ -24505,6 +24526,9 @@
         "summary_ko": "Miño강 하구에 가까운 우안을 따라 포도밭이 이어집니다. 두 저자는 이곳이 해안의 Val do Salnés보다 따뜻하다고 설명합니다.",
         "summary_en": "Vineyards line the right bank of the Miño near its mouth. The authors describe O Rosal as warmer than coastal Val do Salnés.",
         "summary_ja": "Miño川の河口に近い右岸に沿ってブドウ畑が続きます。二人の著者によると、海沿いのVal do Salnésよりも温暖な地区です。",
+        "summary_fr": "Les vignobles bordent la rive droite du Miño, près de son embouchure. Les auteurs décrivent O Rosal comme plus chaud que le Val do Salnés, sur la côte.",
+        "summary_it": "I vigneti costeggiano la riva destra del Miño, vicino alla foce. Gli autori descrivono O Rosal come più caldo del Val do Salnés, sulla costa.",
+        "summary_es": "Los viñedos bordean la orilla derecha del Miño, cerca de su desembocadura. Los autores describen O Rosal como más cálido que el Val do Salnés, en la costa.",
         "sources": [
           {
             "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
@@ -24550,6 +24574,9 @@
         "summary_ko": "Rías Baixas의 가장 북쪽에 있는 서브존으로 Ulla강을 따라 이어집니다. 두 저자는 이곳에서 특히 레드 와인을 눈여겨보라고 권합니다.",
         "summary_en": "The northernmost subzone of Rías Baixas follows the Ulla River. The authors recommend looking out for the red wines made here.",
         "summary_ja": "Rías Baixasで最も北にあるサブゾーンで、Ulla川沿いに広がります。二人の著者が特に勧めているのは、この地区の赤ワインです。",
+        "summary_fr": "La sous-zone la plus septentrionale des Rías Baixas suit le fleuve Ulla. Les auteurs recommandent de prêter attention aux vins rouges qui y sont produits.",
+        "summary_it": "La sottozona più settentrionale di Rías Baixas segue il fiume Ulla. Gli autori consigliano di tenere d’occhio i vini rossi prodotti qui.",
+        "summary_es": "La subzona más septentrional de Rías Baixas sigue el río Ulla. Los autores recomiendan fijarse en los vinos tintos que se elaboran aquí.",
         "sources": [
           {
             "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",
@@ -24595,6 +24622,9 @@
         "summary_ko": "이 작은 서브존은 같은 이름의 지방 자치 단체인 Soutomaior 안에 있습니다. 두 저자는 이곳의 특징으로 Albariño 단일 품종 와인을 꼽습니다.",
         "summary_en": "This small subzone lies within the municipality of Soutomaior. The authors highlight wines made solely from Albariño here.",
         "summary_ja": "この小さなサブゾーンは、同名の自治体Soutomaiorにあります。二人の著者がこの地区の特色として挙げるのは、Albariñoだけで造るワインです。",
+        "summary_fr": "Cette petite sous-zone se trouve dans la commune de Soutomaior. Les auteurs y mettent en avant des vins issus du seul Albariño.",
+        "summary_it": "Questa piccola sottozona si trova nel comune di Soutomaior. Gli autori vi segnalano i vini ottenuti da solo Albariño.",
+        "summary_es": "Esta pequeña subzona está dentro del municipio de Soutomaior. Los autores destacan aquí los vinos elaborados solo con Albariño.",
         "sources": [
           {
             "name": "Simone Popov & Ben Baranowski · Galicia V.2 (Between 2 Worlds)",

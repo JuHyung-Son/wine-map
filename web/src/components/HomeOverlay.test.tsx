@@ -13,7 +13,7 @@ afterEach(() => {
 it("only introduces the English home, not a target or an incoming scene", () => {
   expect(showHomeOverlay("en", home, false)).toBe(true);
   expect(showHomeOverlay("en", { ...home, search: "?utm_source=instagram" }, false)).toBe(true);
-  for (const lang of ["ko", "ja"] as const) expect(showHomeOverlay(lang, home, false)).toBe(false);
+  for (const lang of ["fr", "it", "es", "ja", "ko"] as const) expect(showHomeOverlay(lang, home, false)).toBe(false);
   expect(showHomeOverlay("en", home, true)).toBe(false);
   for (const pathname of ["/en/regions/rhone", "/s/abcdefghijklmnop"]) {
     expect(showHomeOverlay("en", { ...home, pathname }, false)).toBe(false);

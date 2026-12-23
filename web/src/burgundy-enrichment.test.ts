@@ -36,7 +36,7 @@ it("translates every new story and evidence caveat into English and Japanese", (
     expect(actual).toEqual(s);
     return s.text_ko;
   }), ...report.owner_facts.map(o => o.owners_note), ...report.added_wines.flatMap(w => "note" in w ? [w.note] : [])];
-  for (const lang of ["en", "ja"] as const) {
+  for (const lang of ["fr", "it", "es", "en", "ja"] as const) {
     setLocale(lang);
     for (const note of notes) {
       expect(translate(note), note).not.toBe(note);

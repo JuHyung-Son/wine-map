@@ -1,17 +1,16 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { beforeAll, afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { pageHTML, sitemapXML } from "../../seo";
 import { Footer } from "../components/Footer";
-import { getLocale, loadLocale, setLocale } from "../locale";
+import { getLocale, setLocale } from "../locale";
 
 const original = getLocale();
-beforeAll(async () => { await Promise.all([loadLocale("ko"), loadLocale("ja")]); });
 afterEach(() => setLocale(original, false));
 
 const origin = "https://winegis.com";
 const shell = '<html><head><!--seo:start--><!--seo:end--></head><body><div id="root"></div></body></html>';
-const LANGS = ["en", "ko", "ja"] as const;
+const LANGS = ["fr", "it", "es", "en", "ja", "ko"] as const;
 type Lang = (typeof LANGS)[number];
 const url = (lang: Lang, id: string) => (lang === "en" ? `/${id}` : `/${lang}/${id}`);
 const mainOf = (path: string) => pageHTML(shell, path).match(/<main\b[^>]*>(.*?)<\/main>/s)![1];
@@ -21,10 +20,10 @@ const hrefs = (html: string) => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].ma
 const policies = (lang: Lang) => ["privacy", "terms", "refund"].map((id) => url(lang, id));
 
 const titles = {
-  terms: { en: "Terms of Service", ko: "이용약관", ja: "利用規約" },
-  refund: { en: "Refund Policy", ko: "환불 정책", ja: "返金ポリシー" },
+  terms: { fr: "Conditions d’utilisation", it: "Termini di servizio", es: "Condiciones del servicio", en: "Terms of Service", ko: "이용약관", ja: "利用規約" },
+  refund: { fr: "Politique de remboursement", it: "Politica di rimborso", es: "Política de reembolso", en: "Refund Policy", ko: "환불 정책", ja: "返金ポリシー" },
 };
-const operator = { en: ["Damgang", "Juhyung Son"], ko: ["담강", "손주형"], ja: ["Damgang", "Juhyung Son"] };
+const operator = { fr: ["Damgang", "Juhyung Son"], it: ["Damgang", "Juhyung Son"], es: ["Damgang", "Juhyung Son"], en: ["Damgang", "Juhyung Son"], ko: ["담강", "손주형"], ja: ["Damgang", "Juhyung Son"] };
 
 describe.each(["terms", "refund"] as const)("%s", (id) => {
   it.each(LANGS)("is an indexable page with its own metadata in %s", (lang) => {
@@ -59,13 +58,12 @@ it.each(LANGS)("terms name the operator, Paddle's role and the support address i
 });
 
 it.each(LANGS)("the refund policy states the 14-day window in %s", (lang) => {
-  expect(textOf(mainOf(url(lang, "refund")))).toMatch({ en: /14 days/, ko: /14일/, ja: /14日/ }[lang]);
+  expect(textOf(mainOf(url(lang, "refund")))).toMatch({ fr: /14 jours/, it: /14 giorni/, es: /14 días/, en: /14 days/, ja: /14日/, ko: /14일/ }[lang]);
 });
 
 it.each([
   ["en", "/business"], ["ko", "/ko/business"],
-  ["en", "/about"], ["ko", "/ko/about"], ["ja", "/ja/about"],
-  ["en", "/en/regions/burgundy"], ["ko", "/ko/regions/burgundy"], ["ja", "/ja/regions/burgundy"],
+  ...LANGS.flatMap((lang): [Lang, string][] => [[lang, url(lang, "about")], [lang, `/${lang}/regions/burgundy`]]),
 ] as const)("links all three policies in %s from the footer of %s", (lang, path) => {
   expect(hrefs(footerOf(pageHTML(shell, path)))).toEqual(expect.arrayContaining(policies(lang)));
 });

@@ -21,12 +21,13 @@ const wineMapQueries={
  alsace:'Alsace Wine Map',beaujolais:'Beaujolais Wine Map',
 };
 const held=[];
+const LANGS=['fr','it','es','en','ja','ko'];
 try{
  const sitemap=await (await fetch(base+'/sitemap.xml')).text();
  for(const mobile of [false,true]){
   const c=await b.newContext({javaScriptEnabled:false,locale:'en-US',viewport:mobile?{width:390,height:844}:{width:1280,height:900}});
   const p=await c.newPage();
-  for(const lang of ['ko','en','ja']) for(const [slug,region] of guides){
+  for(const lang of LANGS) for(const [slug,region] of guides){
    const path='/'+lang+'/regions/'+slug;
    const res=await p.goto(base+path);
    assert.equal(res.status(),200);
@@ -44,11 +45,10 @@ try{
     assert.equal(await p.locator('meta[property="og:description"]').getAttribute('content'),description);
    }
    assert.ok((await p.locator('main').innerText()).length>500);
-   if(lang==='en')assert.doesNotMatch(await p.locator('main').innerText(),/[가-힣]/);
+   if(lang!=='ko')assert.doesNotMatch(await p.locator('main').innerText(),/[가-힣]/);
    assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://winegis.com'+path);
-   assert.equal(await p.locator('link[hreflang=ko]').getAttribute('href'),'https://winegis.com/ko/regions/'+slug);
-   assert.equal(await p.locator('link[hreflang=en]').getAttribute('href'),'https://winegis.com/en/regions/'+slug);
-   assert.equal(await p.locator('link[hreflang=ja]').getAttribute('href'),'https://winegis.com/ja/regions/'+slug);
+   for(const l of LANGS)assert.equal(await p.locator('link[hreflang='+l+']').getAttribute('href'),'https://winegis.com/'+l+'/regions/'+slug);
+   assert.equal(await p.locator('link[hreflang=x-default]').getAttribute('href'),'https://winegis.com/en/regions/'+slug);
    assert.equal(await p.locator('meta[name=robots]').count(),0,'listed guide must be indexable');
    assert.equal(await p.locator('.region-map-link').getAttribute('href'),'/?lang='+lang+'&region='+region);
    assert.ok(sitemap.includes('https://winegis.com'+path));
@@ -61,7 +61,7 @@ try{
    assert.equal(new URL(p.url()).pathname,'/'+other+'/regions/'+slug);
    assert.equal(await p.locator('html').getAttribute('lang'),other);
   }
-  for(const lang of ['ko','en','ja']) for(const [slug,region] of held){
+  for(const lang of LANGS) for(const [slug,region] of held){
    const path='/'+lang+'/regions/'+slug;
    const res=await p.goto(base+path);
    assert.equal(res.status(),200);

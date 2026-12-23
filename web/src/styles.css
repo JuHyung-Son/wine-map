@@ -1,5 +1,10 @@
 @import "./map/attribution.css";
 
+/* Korean serif fonts draw ’ and « » as wide as a Hangul character, which splits words such as d’information. */
+@font-face { font-family: "Latin Quotes"; src: local("Georgia"), local("Times New Roman"); unicode-range: U+AB, U+BB, U+2018-201D; }
+:root { --serif: "Cormorant Garamond", "Nanum Myeongjo", "AppleMyungjo", Georgia, serif; }
+:root:is(:lang(fr), :lang(it), :lang(es)) { --serif: "Latin Quotes", "Cormorant Garamond", "Nanum Myeongjo", "AppleMyungjo", Georgia, serif; }
+
 :root {
   --ink: #26191c;
   --ink-soft: #5c4a4d;
@@ -462,7 +467,7 @@ input:focus-visible,
 
 .place-head h2 {
   margin: 0 32px 6px 0;
-  font-family: "Cormorant Garamond", "Nanum Myeongjo", "AppleMyungjo", Georgia, serif;
+  font-family: var(--serif);
   font-size: 30px;
   line-height: 1.12;
   font-weight: 600;
@@ -724,7 +729,7 @@ input:focus-visible,
 }
 
 .brand {
-  font-family: "Cormorant Garamond", "Nanum Myeongjo", "AppleMyungjo", Georgia, serif;
+  font-family: var(--serif);
   font-size: 19px;
   font-weight: 600;
 }
@@ -1926,7 +1931,7 @@ a.action {
 
 /* ---------- help menu, spotlight tour ---------- */
 .top-left {
-  right: 248px; /* reserve language controls in all three locales plus separation */
+  right: 262px; /* reserve the three-column language control plus separation */
 }
 
 .help {
@@ -2147,7 +2152,7 @@ html.page-mode #root {
 .page-body h1 {
   margin: 0 0 10px;
   font-size: 28px;
-  font-family: "Cormorant Garamond", "Nanum Myeongjo", "AppleMyungjo", Georgia, serif;
+  font-family: var(--serif);
 }
 
 .page-body h2 {
@@ -2490,16 +2495,14 @@ html.page-mode #root {
   }
 }
 /* A persistent language control, separate from map navigation. */
-.language-switcher { position: absolute; top: 12px; right: 58px; z-index: 4; display: flex; gap: 2px; padding: 3px; background: #fff; border: 1px solid #d7d5d0; border-radius: 7px; box-shadow: 0 1px 5px #0002; }
-.language-switcher button { padding: 7px 9px; border: 0; border-radius: 4px; background: transparent; color: #45433f; cursor: pointer; font: inherit; font-size: 12px; min-height: 32px; }
+.language-switcher { position: absolute; top: 12px; right: 58px; z-index: 4; display: grid; grid-template-columns: repeat(3, auto); gap: 2px; padding: 3px; background: #fff; border: 1px solid #d7d5d0; border-radius: 7px; box-shadow: 0 1px 5px #0002; }
+.language-switcher button { padding: 4px 9px; white-space: nowrap; border: 0; border-radius: 4px; background: transparent; color: #45433f; cursor: pointer; font: inherit; font-size: 12px; min-height: 28px; }
 .language-switcher button[aria-pressed="true"] { background: #542c3d; color: #fff; }
 .language-switcher button:focus-visible { outline: 2px solid #286a9f; outline-offset: 2px; }
 .page-top .language-switcher { position: static; box-shadow: none; flex-shrink: 0; }
 html:not([lang="ko"]) .place-ko { display: none; }
 @media (max-width: 720px) {
-  .language-switcher { top: 64px; bottom: auto; right: 12px; flex-direction: row; }
   .page-top { flex-wrap: wrap; }
-  .page-top .language-switcher { flex-direction: row; }
 }
 
 .item-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 20px; border-bottom: 1px solid #e6ddd4; }
@@ -2528,9 +2531,9 @@ html:not([lang="ko"]) .place-ko { display: none; }
 .library-open small { display: block; color: #85776c; margin-bottom: 4px; }
 .library .muted { font-size: 12px; }
 .library-error { position: absolute; z-index: 12; top: 170px; left: 50%; transform: translateX(-50%); width: min(90%, 420px); padding: 16px; background: #fffdfa; box-shadow: 0 2px 12px #0003; }
-.canopy-error { position: absolute; top: 76px; right: 58px; z-index: 3; max-width: 340px; padding: 10px 12px; background: #fffdf8; color: #343a2f; border-radius: 12px; font-size: 12px; }
+.canopy-error { position: absolute; top: 88px; right: 58px; z-index: 3; max-width: 340px; padding: 10px 12px; background: #fffdf8; color: #343a2f; border-radius: 12px; font-size: 12px; }
 @media (max-width: 720px) { .canopy-error { top: 194px; right: 12px; } }
-@media (max-width: 360px) { .language-switcher { top: 190px; } .canopy-error { top: 238px; } }
+@media (max-width: 360px) { .canopy-error { top: 238px; } }
 
 .champagne-controls { display: flex; flex-wrap: wrap; gap: 6px; }
 @media (max-width: 720px) { .champagne-controls { max-width: 100%; } .champagne-controls select { max-width: calc(100vw - 32px); } }
@@ -2552,7 +2555,8 @@ html:not([lang="ko"]) .place-ko { display: none; }
 /* Mobile map navigation: keep the map clear; reuse desktop controls in a sheet. */
 .region-explore { display:flex; align-items:center; gap:8px; max-width:100%; min-height:34px; padding:0 12px; border:0; border-radius:18px; background:#fffdf9; color:#302125; font-size:13px; box-shadow:0 2px 8px #0002; cursor:pointer; }
 .region-explore span {font-size:12px;color:#70635c;white-space:nowrap}
-.drawer-shortcuts .language-switcher { position: static; box-shadow: none; }
+.drawer-shortcuts .language-switcher { position: static; flex: 1 0 100%; grid-template-columns: repeat(3, 1fr); box-shadow: none; }
+.drawer-shortcuts .language-switcher button { min-height: 36px; }
 .drawer-shortcuts .chip { max-width: 100%; height: auto; min-height: 36px; white-space: normal; }
 .drawer-shortcuts .chip.on { color: white; background: var(--wine); }
 .drawer :focus-visible, .region-explore:focus-visible {outline:2px solid #752d45;outline-offset:2px}
@@ -3423,8 +3427,15 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 }
 
 /* /business entry points: a secondary pill on the map, the drawer's last link, the producer card footer and the /about closing line. */
-.business-pill { position: absolute; top: 60px; right: 12px; z-index: 4; display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border: 1px solid #d7d5d0; border-radius: 15px; background: var(--paper); box-shadow: 0 1px 5px #0002; color: var(--wine); font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.business-pill { position: absolute; top: 84px; right: 12px; z-index: 4; display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border: 1px solid #d7d5d0; border-radius: 15px; background: var(--paper); box-shadow: 0 1px 5px #0002; color: var(--wine); font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .business-pill:hover { background: var(--paper-2); }
+/* Not enough width for the story and region chips beside the language control: it drops below them. */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .top-left { right: 64px; }
+  .language-switcher { top: 68px; right: 12px; }
+  .canopy-error { top: 144px; right: 12px; }
+  .business-pill { top: 140px; }
+}
 .business-pill:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
 @media (max-width: 720px) {
   /* Right end of the region-chip row, below the search bar. */

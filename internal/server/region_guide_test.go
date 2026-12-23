@@ -9,7 +9,7 @@ import (
 
 func TestRegionGuideStaticRoutes(t *testing.T) {
 	dir := t.TempDir()
-	for _, lang := range []string{"ko", "en", "ja"} {
+	for _, lang := range siteLanguages {
 		if err := os.MkdirAll(filepath.Join(dir, lang, "regions"), 0700); err != nil {
 			t.Fatal(err)
 		}
@@ -34,7 +34,7 @@ func TestRegionGuideStaticRoutes(t *testing.T) {
 			}
 		}
 	}
-	for _, path := range []string{"/en/regions/missing", "/ko/regions/missing.html", "/fr/regions/barolo"} {
+	for _, path := range []string{"/en/regions/missing", "/ko/regions/missing.html", "/de/regions/barolo"} {
 		w := httptest.NewRecorder()
 		(&Server{webDir: dir}).handleStatic(w, httptest.NewRequest("GET", path, nil))
 		if w.Code != 404 {
@@ -44,7 +44,7 @@ func TestRegionGuideStaticRoutes(t *testing.T) {
 }
 func TestProducerGuideStaticRoutes(t *testing.T) {
 	dir := t.TempDir()
-	for _, lang := range []string{"ko", "en", "ja"} {
+	for _, lang := range siteLanguages {
 		path := "/" + lang + "/producers/vietti"
 		file := filepath.Join(dir, lang, "producers", "vietti.html")
 		if err := os.MkdirAll(filepath.Dir(file), 0700); err != nil {

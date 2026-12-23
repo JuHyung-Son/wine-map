@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { text, translate, useLocale } from "../locale";
+import { text, translate, useLocale, type Locale } from "../locale";
 import { countries } from "./drawerCountries";
 import { BRAND } from "../brand";
 import { LISTED_REGION_GUIDES, guidePath, infoPath } from "../pages/regionGuides";
@@ -11,8 +11,8 @@ interface Props {
   compact?: boolean;
 }
 
-/** Info pages use infoPath: English at the unprefixed path, Korean/Japanese at /{lang}/…. */
-const NAV: {href: (lang: "ko" | "en" | "ja") => string; label: string}[] = [
+/** Info pages use infoPath: English at the unprefixed path, other languages at /{lang}/…. */
+const NAV: {href: (lang: Locale) => string; label: string}[] = [
   {href: lang => infoPath(lang, "releases"), label: "업데이트 내역"},
   {href: lang => infoPath(lang, "guide"), label: "가이드"},
   {href: lang => infoPath(lang, "about"), label: "소개"},

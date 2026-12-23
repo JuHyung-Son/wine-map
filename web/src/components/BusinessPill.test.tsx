@@ -1,10 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, beforeAll, expect, it } from "vitest";
-import { getLocale, loadLocale, setLocale, type Locale } from "../locale";
+import { afterEach, expect, it } from "vitest";
+import { getLocale, setLocale, type Locale } from "../locale";
 import { BusinessPill } from "./BusinessPill";
 
 const initial = getLocale();
-beforeAll(async () => { await Promise.all([loadLocale("ko"), loadLocale("ja")]); });
 afterEach(() => setLocale(initial));
 
 const cases: [Locale, boolean, string, string][] = [
@@ -12,6 +11,9 @@ const cases: [Locale, boolean, string, string][] = [
   ["en", true, "For Wineries", "/business"],
   ["ko", false, "와이너리 · 수입사", "/ko/business"],
   ["ko", true, "와이너리 · 수입사", "/ko/business"],
+  ["fr", false, "Domaines et importateurs", "/business"],
+  ["it", true, "Per cantine", "/business"],
+  ["es", true, "Para bodegas", "/business"],
   ["ja", false, "ワイナリー・輸入元", "/business"],
   ["ja", true, "ワイナリー・輸入元", "/business"],
 ];

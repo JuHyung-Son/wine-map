@@ -8,7 +8,7 @@ try {
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  for (const [lang, saved] of [['ko', 'en'], ['en', 'ja'], ['ja', 'ko']]) {
+  for (const [lang, saved] of [['fr', 'it'], ['it', 'es'], ['es', 'en'], ['en', 'ja'], ['ja', 'ko'], ['ko', 'fr']]) {
     await page.goto(base + '/?lang=' + saved);
     await page.locator('.language-switcher button[lang="' + saved + '"]').click();
     await page.goto(base + '/');
@@ -23,7 +23,7 @@ try {
       if (lang === 'ko') assert.match(intro, /[가-힣]/u);
       else assert.doesNotMatch(intro, /[가-힣]/u);
       if (lang === 'ja') assert.match(intro, /[ぁ-ヿ]/u);
-      for (const alternate of ['ko', 'en', 'ja']) {
+      for (const alternate of ['fr', 'it', 'es', 'en', 'ja', 'ko']) {
         assert.equal(await page.locator(`.page-top a[hreflang="${alternate}"]`).getAttribute('href'), `/${alternate}/${path}`);
       }
     }
@@ -52,7 +52,7 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'), saved, 'shared map link must not change the visitor preference');
   }
   assert.deepEqual(errors, []);
-  console.log('PASS: Korean, English and Japanese guide paths, producer map links and preference isolation');
+  console.log('PASS: guide paths in all six languages, producer map links and preference isolation');
 } finally {
   await browser.close();
 }

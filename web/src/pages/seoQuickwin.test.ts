@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { pageHTML } from "../../seo";
 import { guideCatalogs } from "./RegionGuide";
+import type { Locale } from "../locale";
 
 /** Head copy for the Rhône, Barolo, Burgundy, Bordeaux, Chablis, Alsace and Beaujolais guides: the <title> and the <h1> target map searches with distinct wording. */
 const shell = '<html lang="en"><head><!--seo:start--><!--seo:end--></head><body><div id="root"></div></body></html>';
@@ -33,8 +34,8 @@ describe("guide headings", () => {
     expect(ids).toContain("barolo");
   });
   it("links Rhône and Barolo to the guides they are compared with, in every language", () => {
-    const ids = (lang: "en" | "ko" | "ja", slug: string) => guideCatalogs[lang].regions[slug].sections.flatMap(s => s.links ?? []).filter(l => l.kind === "guide").map(l => l.id);
-    for (const lang of ["en", "ko", "ja"] as const) {
+    const ids = (lang: Locale, slug: string) => guideCatalogs[lang].regions[slug].sections.flatMap(s => s.links ?? []).filter(l => l.kind === "guide").map(l => l.id);
+    for (const lang of ["fr", "it", "es", "en", "ja", "ko"] as const) {
       expect(ids(lang, "rhone")).toEqual(expect.arrayContaining(["burgundy", "bordeaux"]));
       expect(ids(lang, "barolo")).toContain("burgundy");
     }

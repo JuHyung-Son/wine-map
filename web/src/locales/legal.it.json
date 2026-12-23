@@ -1,0 +1,119 @@
+{
+  "terms": {
+    "lead": "Questi termini si applicano quando sottoscrivi un piano WineGIS per cantine e importatori. La mappa pubblica di WineGIS resta gratuita e utilizzabile senza account.",
+    "sections": [
+      {
+        "title": "1. Chi siamo",
+        "body": [
+          "WineGIS (winegis.com) è gestito da Damgang, impresa individuale di Juhyung Son con sede in Corea del Sud. Nei presenti termini, “noi” indica Damgang e “tu” indica l’impresa che sottoscrive l’abbonamento.",
+          "Puoi contattarci all’indirizzo [support@winegis.com](mailto:support@winegis.com)."
+        ]
+      },
+      {
+        "title": "2. Pagamento tramite Paddle",
+        "body": [
+          "La procedura d’ordine è gestita dal nostro rivenditore online, Paddle.com. Paddle.com è il Merchant of Record (venditore ufficiale) per tutti i nostri ordini. Paddle si occupa dell’elaborazione dei pagamenti, degli addebiti, della fatturazione, degli adempimenti in materia di imposte sulle vendite e IVA e dell’assistenza sui pagamenti.",
+          "Quando acquisti un piano, lo acquisti da Paddle e a tale acquisto si applicano i [Termini per l’acquirente di Paddle](https://www.paddle.com/legal/buyer-terms). Per assistenza su un pagamento o una fattura, visita [paddle.net](https://paddle.net) o scrivici via e-mail."
+        ]
+      },
+      {
+        "title": "3. Piani e rinnovo automatico",
+        "body": [
+          "Offriamo tre piani: Winery Standard (39 $ al mese o 390 $ all’anno), Winery Pro (79 $ al mese o 790 $ all’anno) e Importer Portfolio (99 $ al mese o 990 $ all’anno). I prezzi sono in dollari statunitensi e Paddle indica al momento del pagamento le eventuali imposte applicabili. La [pagina dei piani](/business#plans) elenca ciò che ogni piano comprende.",
+          "Gli abbonamenti sono addebitati in anticipo, con cadenza mensile o annuale. Si rinnovano automaticamente per lo stesso periodo, con il metodo di pagamento salvato, fino alla disdetta."
+        ]
+      },
+      {
+        "title": "4. Disdetta e rimborsi",
+        "body": [
+          "Puoi disdire in qualsiasi momento prima del ciclo di fatturazione successivo. Non ci sono vincoli né costi di disdetta. Usa il link all’abbonamento nell’e-mail di conferma di Paddle, visita [paddle.net](https://paddle.net) o scrivi a [support@winegis.com](mailto:support@winegis.com).",
+          "Dopo la disdetta il piano resta attivo fino alla fine del periodo di fatturazione già pagato e non riceverai altri addebiti. I rimborsi seguono la nostra [Politica di rimborso](/refund)."
+        ]
+      },
+      {
+        "title": "5. Profili verificati e contenuti incorporati",
+        "body": [
+          "Finché l’abbonamento è attivo, ti concediamo una licenza non esclusiva e non trasferibile per usare la tua pagina mappa WineGIS, il profilo verificato e i contenuti incorporati per la tua impresa. La licenza copre il tuo sito web, gli schermi della sala degustazione, il portale per gli operatori e le presentazioni commerciali, entro i limiti del tuo piano.",
+          "“Verificato dalla cantina” significa che il produttore ha confermato le informazioni mostrate. Non è un giudizio di qualità, una certificazione ufficiale o una classifica a pagamento. Possiamo correggere o rimuovere un profilo verificato se le informazioni risultano errate o se non avevi il diritto di fornirle.",
+          "Quando l’abbonamento termina, termina anche questa licenza, e le tue pagine private e i contenuti incorporati potrebbero smettere di funzionare."
+        ]
+      },
+      {
+        "title": "6. Uso consentito",
+        "body": [
+          "Non rivendere né concedere in sublicenza WineGIS, non condividere i contenuti incorporati con altre imprese e non rimuovere i crediti di WineGIS o delle fonti dei dati, salvo che il tuo piano lo consenta.",
+          "Non copiare in massa i dati della mappa, non aggirare i limiti di dominio o di accesso, non ostacolare il servizio e non usarlo per scopi illeciti. Non inviare informazioni false, fuorvianti o che non hai il diritto di condividere.",
+          "Possiamo sospendere l’accesso quando una violazione di queste regole mette a rischio il servizio o altre persone. Ti comunicheremo il motivo e ripristineremo l’accesso una volta risolto il problema."
+        ]
+      },
+      {
+        "title": "7. Proprietà intellettuale",
+        "body": [
+          "Siamo titolari del software, del design e del marchio WineGIS. I dati cartografici e le immagini di altre fonti restano soggetti alle rispettive licenze, elencate in [fonti dei dati](/about#sources).",
+          "Conservi tutti i diritti su testi, foto, loghi, confini dei vigneti e dettagli dei vini che ci invii. Ci autorizzi a ospitarli, adattarli e mostrarli per poter gestire le tue pagine, i contenuti incorporati e il profilo verificato."
+        ]
+      },
+      {
+        "title": "8. Disponibilità ed esclusione di garanzie",
+        "body": [
+          "Ci impegniamo a mantenere WineGIS disponibile, ma non garantiamo un servizio ininterrotto o privo di errori. Manutenzione, guasti e interruzioni presso fornitori esterni possono sospenderlo.",
+          "I confini sulla mappa, il rilievo, le classificazioni e i testi hanno valore di riferimento. Non sono confini legali, rilievi topografici né prove di proprietà. Consulta la fonte ufficiale prima di prendere una decisione legale, immobiliare o di investimento.",
+          "Nei limiti consentiti dalla legge, WineGIS è fornito “così com’è” e non rispondiamo di perdite indirette quali il mancato guadagno. Nulla nei presenti termini limita diritti o responsabilità che la legge non consente di limitare."
+        ]
+      },
+      {
+        "title": "9. Modifiche e contatti",
+        "body": [
+          "Se modifichiamo questi termini, pubblicheremo qui la nuova versione con una nuova data di entrata in vigore. La nostra [Informativa sulla privacy](/privacy) spiega come trattiamo i dati personali.",
+          "Invia le domande su questi termini a [support@winegis.com](mailto:support@winegis.com)."
+        ]
+      }
+    ],
+    "effective": "Data di entrata in vigore: 22 dicembre 2026"
+  },
+  "refund": {
+    "lead": "Puoi richiedere un rimborso entro 14 giorni dalla data di acquisto di un abbonamento WineGIS. Puoi anche disdire in qualsiasi momento prima del rinnovo dell’abbonamento.",
+    "sections": [
+      {
+        "title": "1. Rimborsi entro 14 giorni",
+        "body": [
+          "Se richiedi un rimborso entro 14 giorni dalla data di acquisto, hai diritto al rimborso completo di quell’acquisto. Ciò vale sia per i piani mensili sia per quelli annuali. La data di acquisto è quella riportata sulla ricevuta di Paddle.",
+          "Non sono ammesse le richieste che comportano frodi o un abuso ripetuto dei rimborsi."
+        ]
+      },
+      {
+        "title": "2. Come richiedere un rimborso",
+        "body": [
+          "Contatta Paddle su [paddle.net](https://paddle.net) oppure scrivi a [support@winegis.com](mailto:support@winegis.com) indicando l’indirizzo e-mail usato al momento del pagamento e, se lo hai, il numero d’ordine Paddle.",
+          "Paddle.com è il Merchant of Record (venditore ufficiale) per i nostri ordini, perciò è Paddle a emettere ogni rimborso sul metodo di pagamento originale. I tempi di accredito dipendono dalla tua banca o dall’emittente della carta. L’accesso al piano termina una volta rimborsato l’acquisto."
+        ]
+      },
+      {
+        "title": "3. Disdire un abbonamento",
+        "body": [
+          "Puoi disdire in qualsiasi momento prima della data di rinnovo successiva. Usa il link all’abbonamento nell’e-mail di conferma di Paddle, visita [paddle.net](https://paddle.net) o scrivi a [support@winegis.com](mailto:support@winegis.com).",
+          "L’accesso continua fino alla fine del periodo di fatturazione già pagato e non riceverai altri addebiti. La disdetta interrompe i pagamenti futuri ma non rimborsa quelli passati. Se desideri anche un rimborso, richiedilo separatamente."
+        ]
+      },
+      {
+        "title": "4. Dopo 14 giorni e rinnovi",
+        "body": [
+          "Trascorsi 14 giorni, un acquisto non è rimborsabile, salvo diversa disposizione di legge o della politica di Paddle. Paddle esamina le richieste di rimborso dei pagamenti di rinnovo in base alla [Politica di rimborso di Paddle](https://www.paddle.com/legal/refund-policy)."
+        ]
+      },
+      {
+        "title": "5. I tuoi diritti di legge",
+        "body": [
+          "Questa politica si affianca ai [Termini per l’acquirente di Paddle](https://www.paddle.com/legal/buyer-terms). Non limita alcun diritto di rimborso o di recesso che ti spetta per legge. Se la legge ti riconosce un diritto più ampio, si applica quest’ultimo."
+        ]
+      },
+      {
+        "title": "6. Contatti",
+        "body": [
+          "WineGIS è gestito da Damgang, impresa individuale di Juhyung Son con sede in Corea del Sud. Per qualsiasi domanda sui rimborsi scrivi a [support@winegis.com](mailto:support@winegis.com). Consulta anche i nostri [Termini di servizio](/terms)."
+        ]
+      }
+    ],
+    "effective": "Data di entrata in vigore: 22 dicembre 2026"
+  }
+}

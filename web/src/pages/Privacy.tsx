@@ -47,8 +47,8 @@ export function Privacy() {
           </tr>
           <tr>
             <td>{translate("첫 방문 언어 설정")}</td>
-            <td>{translate("접속 IP로 CloudFront가 판별한 국가 코드")}</td>
-            <td>{translate("처음 접속할 때 한국은 한국어, 일본은 일본어, 그 외·확인 불가는 영어로 표시합니다. 이후에는 저장된 언어 선택을 사용합니다.")}</td>
+            <td>{translate("브라우저의 선호 언어, 접속 IP로 CloudFront가 판별한 국가 코드")}</td>
+            <td>{translate("처음 접속할 때 브라우저의 선호 언어로 표시합니다. 지원하는 언어가 없으면 한국은 한국어, 일본은 일본어, 그 외·확인 불가는 영어로 표시합니다. 이후에는 저장된 언어 선택을 사용합니다.")}</td>
             <td>{translate("국가 코드는 저장하지 않으며, 언어만 브라우저에 저장합니다.")}</td>
           </tr>
           <tr>

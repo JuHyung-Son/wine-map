@@ -49,13 +49,13 @@ func TestRegionalTours(t *testing.T) {
 
 func TestRegionalToursRejectMissingFields(t *testing.T) {
 	for name, edit := range map[string]func(*RegionalStop){
-		"missing translation": func(s *RegionalStop) { delete(s.Text, "ja") },
+		"missing translation": func(s *RegionalStop) { delete(s.Text, "es") },
 		"no credit":           func(s *RegionalStop) { s.Credit = "" },
 		"invalid source":      func(s *RegionalStop) { s.Sources[0].URL = "about:blank" },
 		"bad camera":          func(s *RegionalStop) { s.LookAt.Range = 0 },
 	} {
 		t.Run(name, func(t *testing.T) {
-			labels := map[string]string{"ko": "가", "en": "A", "ja": "あ"}
+			labels := map[string]string{"ko": "가", "en": "A", "ja": "あ", "fr": "À", "it": "È", "es": "Ñ"}
 			x := RegionalStop{Title: labels, Text: labels, Credit: "Editor", Sources: []Source{{URL: "https://example.org", Type: "secondary", Accessed: "2026-12-16"}}, LookAt: LookAt{Longitude: -7, Latitude: 42, Range: 12000}}
 			if err := x.validate(); err != nil {
 				t.Fatal(err)

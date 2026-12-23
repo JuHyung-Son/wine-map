@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "../App";
-import { setLocale, translate, useLocale, type Locale } from "../locale";
+import { isLocale, setLocale, translate, useLocale, type Locale } from "../locale";
 import { tenantCopy } from "../locales/tenant";
 import { EMPTY_FC } from "../map/style";
 import { PoweredBy } from "../PoweredBy";
@@ -14,7 +14,7 @@ import "./style.css";
 
 const slug = location.pathname.split("/")[2] ?? "";
 const requested = new URLSearchParams(location.search).get("lang");
-const lang: Locale = requested === "ko" || requested === "ja" ? requested : "en";
+const lang: Locale = isLocale(requested) ? requested : "en";
 // setLocale rewrites the URL later, so the owner view is decided from the address that was opened.
 const owner = showsBadge(location.search, window.self !== window.top);
 

@@ -4,7 +4,10 @@
     "name": {
       "ko": "랑그도크",
       "en": "Languedoc",
-      "ja": "ラングドック"
+      "ja": "ラングドック",
+      "fr": "Languedoc",
+      "it": "Languedoc",
+      "es": "Languedoc"
     },
     "source_url": "https://languedoc-wines.com/",
     "entries": [
@@ -20,7 +23,10 @@
         "note": {
           "ko": "광역 명칭의 공통 공개 경계입니다. 색상별 생산 자격을 표시하는 지도가 아닙니다.",
           "en": "Public reference boundary for the regional appellation. This is not a map of eligibility by wine colour.",
-          "ja": "広域呼称の公開参考境界です。ワインの色別の生産資格を示す地図ではありません。"
+          "ja": "広域呼称の公開参考境界です。ワインの色別の生産資格を示す地図ではありません。",
+          "fr": "Limite de référence publique de l’appellation régionale. Ce n’est pas une carte de l’éligibilité par couleur de vin.",
+          "it": "Confine pubblico di riferimento della denominazione regionale. Non è una mappa dell’idoneità per colore del vino.",
+          "es": "Límite público de referencia de la denominación regional. No es un mapa de aptitud por color del vino."
         }
       },
       {
@@ -52,7 +58,10 @@
         "note": {
           "ko": "2026년 프랑스에서 독립 명칭으로 승인돼 잠정 국내 보호를 받습니다. 별도 EU 등록 완료는 확인되지 않았습니다.",
           "en": "Recognised in France in 2026 with transitional national protection. Separate EU registration has not been verified.",
-          "ja": "2026年にフランスで独立した呼称として承認され、暫定的な国内保護の対象です。EUでの個別登録完了は未確認です。"
+          "ja": "2026年にフランスで独立した呼称として承認され、暫定的な国内保護の対象です。EUでの個別登録完了は未確認です。",
+          "fr": "Reconnue en France en 2026 avec une protection nationale transitoire. Un enregistrement distinct au niveau de l’UE n’a pas été vérifié.",
+          "it": "Riconosciuta in Francia nel 2026 con protezione nazionale transitoria. La registrazione distinta a livello UE non è stata verificata.",
+          "es": "Reconocida en Francia en 2026 con protección nacional transitoria. No se ha verificado un registro propio en la UE."
         }
       },
       {
@@ -93,7 +102,10 @@
         "note": {
           "ko": "Saint-Chinian의 지리적 명칭입니다. 별도 품질 등급이나 소유 경계가 아닙니다.",
           "en": "A geographical denomination of Saint-Chinian. It is not a separate quality grade or an ownership boundary.",
-          "ja": "Saint-Chinianの地理的名称です。別の品質等級や所有境界ではありません。"
+          "ja": "Saint-Chinianの地理的名称です。別の品質等級や所有境界ではありません。",
+          "fr": "Dénomination géographique de Saint-Chinian. Ce n’est ni un niveau de qualité distinct ni une limite de propriété.",
+          "it": "Una denominazione geografica di Saint-Chinian. Non è un livello di qualità a sé né un confine di proprietà.",
+          "es": "Denominación geográfica de Saint-Chinian. No es una categoría de calidad aparte ni un límite de propiedad."
         }
       },
       {
@@ -107,7 +119,10 @@
         "note": {
           "ko": "Saint-Chinian의 지리적 명칭입니다. 별도 품질 등급이나 소유 경계가 아닙니다.",
           "en": "A geographical denomination of Saint-Chinian. It is not a separate quality grade or an ownership boundary.",
-          "ja": "Saint-Chinianの地理的名称です。別の品質等級や所有境界ではありません。"
+          "ja": "Saint-Chinianの地理的名称です。別の品質等級や所有境界ではありません。",
+          "fr": "Dénomination géographique de Saint-Chinian. Ce n’est ni un niveau de qualité distinct ni une limite de propriété.",
+          "it": "Una denominazione geografica di Saint-Chinian. Non è un livello di qualità a sé né un confine di proprietà.",
+          "es": "Denominación geográfica de Saint-Chinian. No es una categoría de calidad aparte ni un límite de propiedad."
         }
       },
       {
@@ -180,7 +195,10 @@
     "name": {
       "ko": "루시용",
       "en": "Roussillon",
-      "ja": "ルーション"
+      "ja": "ルーション",
+      "fr": "Roussillon",
+      "it": "Roussillon",
+      "es": "Rosellón"
     },
     "source_url": "https://www.roussillon.wine/vins-et-terroirs/nos-aoc-et-igp/",
     "entries": [
@@ -231,7 +249,10 @@
         "note": {
           "ko": "Banyuls와 별도 명칭인 주정 강화 와인입니다. 이 경계는 개별 밭의 등급이나 소유권을 뜻하지 않습니다.",
           "en": "A fortified wine appellation distinct from Banyuls. Its boundary does not grade or identify ownership of individual vineyards.",
-          "ja": "Banyulsとは別の酒精強化ワインの呼称です。この境界は個々の畑の等級や所有権を示しません。"
+          "ja": "Banyulsとは別の酒精強化ワインの呼称です。この境界は個々の畑の等級や所有権を示しません。",
+          "fr": "Appellation de vin muté distincte de Banyuls. Sa limite ne classe pas les vignobles individuels et n’en indique pas la propriété.",
+          "it": "Una denominazione di vini fortificati distinta da Banyuls. Il suo confine non classifica i singoli vigneti né ne identifica la proprietà.",
+          "es": "Denominación de vino fortificado distinta de Banyuls. Su límite no clasifica los viñedos individuales ni identifica su propiedad."
         }
       },
       {
@@ -245,7 +266,10 @@
         "note": {
           "ko": "같은 원산지 명칭에 드라이 레드인 Maury Sec과 주정 강화 와인인 Maury Doux가 있습니다.",
           "en": "The appellation includes dry red Maury Sec and fortified sweet Maury Doux.",
-          "ja": "同じ原産地呼称に、辛口赤のMaury Secと酒精強化甘口のMaury Douxがあります。"
+          "ja": "同じ原産地呼称に、辛口赤のMaury Secと酒精強化甘口のMaury Douxがあります。",
+          "fr": "L’appellation comprend le Maury Sec, rouge sec, et le Maury Doux, vin doux muté.",
+          "it": "La denominazione comprende il rosso secco Maury Sec e il dolce fortificato Maury Doux.",
+          "es": "La denominación incluye el tinto seco Maury Sec y el dulce fortificado Maury Doux."
         }
       },
       {
@@ -273,7 +297,10 @@
     "name": {
       "ko": "프로방스",
       "en": "Provence",
-      "ja": "プロヴァンス"
+      "ja": "プロヴァンス",
+      "fr": "Provence",
+      "it": "Provenza",
+      "es": "Provenza"
     },
     "source_url": "https://www.vinsdeprovence.com/les-appellations/carte-des-appellations",
     "entries": [
@@ -322,7 +349,10 @@
         "note": {
           "ko": "공개 INAO 벡터에 필지 경계가 없어 지도에 면으로 표시하지 않습니다.",
           "en": "The public INAO vector release does not include a parcel boundary for this name.",
-          "ja": "公開INAOベクターデータに区画境界がないため、地図上に面を表示しません。"
+          "ja": "公開INAOベクターデータに区画境界がないため、地図上に面を表示しません。",
+          "fr": "La publication vectorielle publique de l’INAO ne comprend pas de limite parcellaire pour ce nom.",
+          "it": "I dati vettoriali pubblici dell’INAO non comprendono un confine parcellare per questo nome.",
+          "es": "La publicación pública de datos vectoriales del INAO no incluye un límite parcelario para este nombre."
         }
       },
       {
@@ -352,7 +382,10 @@
         "note": {
           "ko": "공개 INAO 벡터에 필지 경계가 없어 지도에 면으로 표시하지 않습니다.",
           "en": "The public INAO vector release does not include a parcel boundary for this name.",
-          "ja": "公開INAOベクターデータに区画境界がないため、地図上に面を表示しません。"
+          "ja": "公開INAOベクターデータに区画境界がないため、地図上に面を表示しません。",
+          "fr": "La publication vectorielle publique de l’INAO ne comprend pas de limite parcellaire pour ce nom.",
+          "it": "I dati vettoriali pubblici dell’INAO non comprendono un confine parcellare per questo nome.",
+          "es": "La publicación pública de datos vectoriales del INAO no incluye un límite parcelario para este nombre."
         }
       },
       {
@@ -364,7 +397,10 @@
         "note": {
           "ko": "공개 INAO 벡터에 필지 경계가 없어 지도에 면으로 표시하지 않습니다.",
           "en": "The public INAO vector release does not include a parcel boundary for this name.",
-          "ja": "公開INAOベクターデータに区画境界がないため、地図上に面を表示しません。"
+          "ja": "公開INAOベクターデータに区画境界がないため、地図上に面を表示しません。",
+          "fr": "La publication vectorielle publique de l’INAO ne comprend pas de limite parcellaire pour ce nom.",
+          "it": "I dati vettoriali pubblici dell’INAO non comprendono un confine parcellare per questo nome.",
+          "es": "La publicación pública de datos vectoriales del INAO no incluye un límite parcelario para este nombre."
         }
       },
       {
@@ -376,7 +412,10 @@
         "note": {
           "ko": "공개 INAO 벡터에 필지 경계가 없어 지도에 면으로 표시하지 않습니다.",
           "en": "The public INAO vector release does not include a parcel boundary for this name.",
-          "ja": "公開INAOベクターデータに区画境界がないため、地図上に面を表示しません。"
+          "ja": "公開INAOベクターデータに区画境界がないため、地図上に面を表示しません。",
+          "fr": "La publication vectorielle publique de l’INAO ne comprend pas de limite parcellaire pour ce nom.",
+          "it": "I dati vettoriali pubblici dell’INAO non comprendono un confine parcellare per questo nome.",
+          "es": "La publicación pública de datos vectoriales del INAO no incluye un límite parcelario para este nombre."
         }
       }
     ]
@@ -386,7 +425,10 @@
     "name": {
       "ko": "남서부",
       "en": "South West France",
-      "ja": "シュド・ウエスト"
+      "ja": "シュド・ウエスト",
+      "fr": "Sud-Ouest",
+      "it": "Sud-Ovest",
+      "es": "Suroeste de Francia"
     },
     "source_url": "https://www.vignobles-sudouest.fr/carte-interactive/",
     "entries": [
@@ -478,7 +520,10 @@
     "name": {
       "ko": "사부아",
       "en": "Savoie",
-      "ja": "サヴォワ"
+      "ja": "サヴォワ",
+      "fr": "Savoie",
+      "it": "Savoia",
+      "es": "Saboya"
     },
     "source_url": "https://vindesavoie.fr/en/geographical-designations",
     "entries": [
@@ -570,7 +615,10 @@
     "name": {
       "ko": "코르시카",
       "en": "Corsica",
-      "ja": "コルシカ"
+      "ja": "コルシカ",
+      "fr": "Corse",
+      "it": "Corsica",
+      "es": "Córcega"
     },
     "source_url": "https://www.vinsdecorse.com/en/naturally-singular/aop-igp-and-vsig",
     "entries": [

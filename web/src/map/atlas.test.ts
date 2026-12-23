@@ -136,7 +136,7 @@ const countryZoom = { france:5.37, italy:4.98, spain:6.39, portugal:5.31, german
 
 afterEach(() => setLocale("ko", false));
 
-for (const lang of ["ko", "en", "ja"] as const) {
+for (const lang of ["fr", "it", "es", "en", "ja", "ko"] as const) {
   for (const base of ["satellite", "atlas"] as const) {
     it.each(countries)(`shows localized overview labels and fills for $id (${base}, ${lang})`, async country => {
       const zoom = countryZoom[country.id];
@@ -200,7 +200,7 @@ for (const lang of ["ko", "en", "ja"] as const) {
         expect(name).toBe(translate(r.name));
         expect(name).not.toMatch(/\n/);
         if (lang === "ko") expect(name).toMatch(/[가-힣]/);
-        if (lang === "en") expect(name).toMatch(/[a-z]/);
+        if (lang !== "ko" && lang !== "ja") expect(name).toMatch(/^[\p{Script=Latin}\P{L}]+$/u);
       }
       if (country.id === "spain") {
         expect(opacity("rioja-boundary-fill",{fill_opacity:0})).toBe(0);

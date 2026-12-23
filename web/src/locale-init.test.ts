@@ -2,10 +2,11 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { getLocale, initializeLocale, setLocale } from './locale';
 
 afterEach(() => { vi.unstubAllGlobals(); setLocale('ko'); });
-function setup(search='', saved:string|null=null) {
+function setup(search='', saved:string|null=null, languages:string[]=[]) {
  const storage = new Map<string,string>(saved ? [['winegis.language', saved]] : []);
  const fetch = vi.fn().mockResolvedValue({ok:true,json:async()=>({country:'JP'})});
  vi.stubGlobal('location',{search});
+ vi.stubGlobal('navigator',{languages});
  vi.stubGlobal('localStorage',{getItem:(k:string)=>storage.get(k)??null,setItem:(k:string,v:string)=>storage.set(k,v)});
  vi.stubGlobal('fetch',fetch);
  return {storage,fetch};
@@ -16,6 +17,15 @@ it('saves the first country result and does not request it on a later visit',asy
  expect(getLocale()).toBe('ja');expect(storage.get('winegis.language')).toBe('ja');
  fetch.mockResolvedValue({ok:true,json:async()=>({country:'KR'})});
  await initializeLocale();expect(getLocale()).toBe('ja');expect(fetch).toHaveBeenCalledTimes(1);
+});
+it('follows the language the server read from Accept-Language, then the browser list, before the country',async()=>{
+ const {fetch,storage}=setup('',null,['it-IT','en']);
+ fetch.mockResolvedValue({ok:true,json:async()=>({country:'JP',language:'fr'})});
+ await initializeLocale();expect(getLocale()).toBe('fr');
+ storage.clear();fetch.mockResolvedValue({ok:true,json:async()=>({country:'JP',language:''})}); // header not forwarded by the CDN
+ await initializeLocale();expect(getLocale()).toBe('it');
+ storage.clear();fetch.mockRejectedValue(new Error('offline'));
+ await initializeLocale();expect(getLocale()).toBe('it');expect(storage.get('winegis.language')).toBe('it');
 });
 it('uses explicit links before the saved preference without a country request',async()=>{
  const {fetch,storage}=setup('?lang=ja','ko');

@@ -3,11 +3,14 @@ import { translate, useLocale, type Locale } from "../locale";
 import en from "../locales/legal.en.json";
 import ja from "../locales/legal.ja.json";
 import ko from "../locales/legal.ko.json";
+import fr from "../locales/legal.fr.json";
+import it from "../locales/legal.it.json";
+import es from "../locales/legal.es.json";
 import { META } from "./meta";
 
 type LegalId = "terms" | "refund";
 type LegalDoc = { lead: string; sections: { title: string; body: string[] }[]; effective: string };
-const LEGAL: Record<Locale, Record<LegalId, LegalDoc>> = { ko, en, ja };
+const LEGAL: Record<Locale, Record<LegalId, LegalDoc>> = { fr, it, es, en, ja, ko };
 
 /** Renders `[label](href)` as links; the rest is plain text. */
 function Inline({ text }: { text: string }) {

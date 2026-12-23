@@ -2,6 +2,9 @@ import type { ReactNode } from 'react';
 import ko from '../locales/regionGuides.ko.json';
 import en from '../locales/regionGuides.en.json';
 import ja from '../locales/regionGuides.ja.json';
+import fr from '../locales/regionGuides.fr.json';
+import it from '../locales/regionGuides.it.json';
+import es from '../locales/regionGuides.es.json';
 import { LANGUAGES } from '../locale';
 import { GUIDE_LANGUAGES, LISTED_GUIDES, relatedGuides, guidePath, guideMapHref, type GuideLanguage, type RegionGuide as Guide } from './regionGuides';
 import { PageHeaderNav } from './PageHeaderNav';
@@ -10,6 +13,9 @@ import { StaticFooter } from './StaticFooter';
 import entityKo from '../locales/entityGuides.ko.json';
 import entityEn from '../locales/entityGuides.en.json';
 import entityJa from '../locales/entityGuides.ja.json';
+import entityFr from '../locales/entityGuides.fr.json';
+import entityIt from '../locales/entityGuides.it.json';
+import entityEs from '../locales/entityGuides.es.json';
 /** Use kind 'guide' for a guide slug. Inline links match names in paragraph order. */
 export type GuideLink = {name:string; kind:string; id:string; inline?:boolean};
 export type GuideFaq = {q:string; a:string};
@@ -18,6 +24,9 @@ export const guideCatalogs = {
  ko:{...ko,regions:{...ko.regions,...entityKo} as Record<string,GuideCopy>},
  en:{...en,regions:{...en.regions,...entityEn} as Record<string,GuideCopy>},
  ja:{...ja,regions:{...ja.regions,...entityJa} as Record<string,GuideCopy>},
+ fr:{...fr,regions:{...fr.regions,...entityFr} as Record<string,GuideCopy>},
+ it:{...it,regions:{...it.regions,...entityIt} as Record<string,GuideCopy>},
+ es:{...es,regions:{...es.regions,...entityEs} as Record<string,GuideCopy>},
 };
 /** Where a section link goes: its guide page when it has one, otherwise the map opened on that item. Null for a guide that is not listed. */
 export function guideLinkHref(lang:GuideLanguage, guide:Guide, link:GuideLink) {

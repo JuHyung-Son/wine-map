@@ -22,8 +22,9 @@ describe("Burgundy grand cru pages", () => {
         const copy = guideCatalogs[lang].regions[guide.slug];
         const body = [copy.intro, copy.limitations, ...copy.sections.map((section) => section.text)].join(" ");
         if (!copy.limitations.includes("Licence Ouverte")) failures.push(`${lang} ${row.id}: licence`);
-        if (!body.includes(`${row.area_ha} ha`)) failures.push(`${lang} ${row.id}: area ${row.area_ha}`);
-        if (lang === "en" && /[가-힣]/.test(body)) failures.push(`en ${row.id}: hangul`);
+        const area = ["fr", "it", "es"].includes(lang) ? String(row.area_ha).replace(".", ",") : String(row.area_ha);
+        if (!body.replace(/\s/g, " ").includes(`${area} ha`)) failures.push(`${lang} ${row.id}: area ${row.area_ha}`);
+        if (lang !== "ko" && /[가-힣]/.test(body)) failures.push(`${lang} ${row.id}: hangul`);
         const html = pageHTML(shell, guidePath(lang, guide.slug));
         if (!html.includes(`rel="canonical"`)) failures.push(`${lang} ${row.id}: canonical`);
         if (!html.includes('type="application/ld+json"')) failures.push(`${lang} ${row.id}: json-ld`);

@@ -16,13 +16,13 @@ it("keeps origin-specific specifications apart from expert notes", () => {
     expect(origin.region_id).toBe("galicia");
     expect(source).toMatch(/^https:\/\/agacal\.xunta\.gal\/.+\.pdf$/);
     expect(edition).toMatch(/^\d{4}-\d{2}$/);
-    for (const locale of ["ko", "en", "ja"] as const) {
+    for (const locale of ["fr", "it", "es", "en", "ja", "ko"] as const) {
       setLocale(locale);
       const html = renderToStaticMarkup(<OriginPanel origin={origin} wines={null} onPickUnit={()=>{}} collapsed={false} onClose={()=>{}} onToggle={()=>{}}/>);
       expect(html).toContain("https://b2w.wine");
       expect(html.match(/label-guide/g)).toHaveLength(1);
       for (const rule of rules) {
-        expect(rule[locale]).toMatch({ko:/[가-힣]/,en:/[a-z]/,ja:/[ぁ-ん]/}[locale]);
+        expect(rule[locale]).toMatch({ko:/[가-힣]/,ja:/[ぁ-ん]/,fr:/[a-z]/,it:/[a-z]/,es:/[a-z]/,en:/[a-z]/}[locale]);
         expect(html).toContain(rule[locale]);
         expect(html).toContain(`${source}#page=${rule.page}`);
       }
