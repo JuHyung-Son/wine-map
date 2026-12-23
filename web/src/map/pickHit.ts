@@ -44,7 +44,7 @@ function franceHit(feats: readonly MapFeature[], zoom: number): MapHit | null {
 const UNITS = new Map(ORIGIN_CATALOG.units.map(u => [u.id, u]));
 const extent = (b?: OriginBoundary | null) => b?.bbox ? (b.bbox[2] - b.bbox[0]) * (b.bbox[3] - b.bbox[1]) : Infinity;
 
-/** Another origin that is drawn inside a wide unit, such as Brunello di Montalcino in Chianti Colli Senesi. */
+/** Another origin that is drawn inside a wide unit, such as Alenquer in the Estremadura of Lisboa. */
 function originInside(feats: readonly MapFeature[], unitId: string): MapHit | null {
   const unit = UNITS.get(unitId);
   let size = extent(unit?.boundary), inside: MapFeature | undefined;

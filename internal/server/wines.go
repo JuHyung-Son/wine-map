@@ -384,7 +384,7 @@ var originRegions = []string{
 	"mosel", "pfalz", "rheinhessen", "nahe", "ahr", "mittelrhein", "germany",
 	"douro", "vinho-verde", "dao", "madeira", "portugal",
 	"wachau", "kamptal", "kremstal", "austria",
-	"montalcino", "bolgheri", "alto-adige", "valpolicella", "italy-wine",
+	"montalcino", "bolgheri", "montepulciano", "alto-adige", "soave", "valpolicella", "conegliano-valdobbiadene", "franciacorta",
 	"maipo", "colchagua", "uco-valley", "mendoza", "chile-wine", "argentina-wine",
 	"marlborough", "central-otago", "hawkes-bay", "new-zealand",
 	"stellenbosch", "swartland", "walker-bay", "south-africa",
