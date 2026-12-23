@@ -29,7 +29,7 @@ describe("visit intent analytics", () => {
       expect(regionCountry(region.id)).toBe(params.country);
       countries.add(params.country);
     }
-    expect(countries).toEqual(new Set(["france", "italy", "spain", "portugal", "germany", "austria", "united_states", "chile", "argentina", "australia"]));
+    expect(countries).toEqual(new Set(["france", "italy", "spain", "portugal", "germany", "austria", "united_states", "chile", "argentina", "south_africa", "australia", "new_zealand"]));
     expect(visitIntentParams(REGIONS.rhone).region_name).toBe("Rhône");
     expect(visitIntentParams(REGIONS.willamette).region_name).toBe("Oregon · Willamette Valley");
     expect(analyticsParams({

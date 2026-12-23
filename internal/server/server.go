@@ -200,6 +200,14 @@ func Open(dataDir, webDir string) (*Server, error) {
 		"margaret-river-terrain":    {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
 		"yarra-valley-terrain":      {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
 		"tasmania-terrain":          {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
+		"stellenbosch-terrain":      {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
+		"swartland-terrain":         {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
+		"walker-bay-terrain":        {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
+		"south-africa-terrain":      {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
+		"marlborough-terrain":       {tileSize: 512, attribution: "LINZ CC BY 4.0"},
+		"central-otago-terrain":     {tileSize: 512, attribution: "LINZ CC BY 4.0"},
+		"hawkes-bay-terrain":        {tileSize: 512, attribution: "LINZ CC BY 4.0"},
+		"new-zealand-terrain":       {tileSize: 512, attribution: "LINZ CC BY 4.0"},
 	}
 	for name, archive := range s.terrainArchives {
 		rd, err := tiles.OpenReader(filepath.Join(dataDir, name+".pmtiles"))

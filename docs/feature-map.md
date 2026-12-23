@@ -126,6 +126,14 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `mendoza` | Mendoza | `/en/regions/mendoza` |
 | `chile-wine` | Other Chilean regions | `/en/regions/chile-wine-map` |
 | `argentina-wine` | Other Argentine regions | `/en/regions/argentina-wine-map` |
+| `marlborough` | Marlborough | `/en/regions/marlborough` |
+| `central-otago` | Central Otago | `/en/regions/central-otago` |
+| `hawkes-bay` | Hawke's Bay | `/en/regions/hawkes-bay` |
+| `new-zealand` | Other New Zealand regions | `/en/regions/new-zealand` |
+| `stellenbosch` | Stellenbosch | `/en/regions/stellenbosch` |
+| `swartland` | Swartland | `/en/regions/swartland` |
+| `walker-bay` | Walker Bay | `/en/regions/walker-bay` |
+| `south-africa` | Other South African regions | `/en/regions/south-africa` |
 
 ## 안내·정보 페이지
 

@@ -3187,6 +3187,186 @@
         }
       ],
       "limitations": "The outlines are entire provinces named by the INV and are much larger than the planted land. Patagonia, the Calchaquí Valleys and IGs named after departments or villages are not drawn because we could not confirm their official limits."
+    },
+    "marlborough": {
+      "title": "Marlborough wine map: three sets of valleys",
+      "description": "Explore Marlborough in 3D terrain and see how climate and soils differ between the Wairau, the Southern Valleys and the Awatere.",
+      "intro": "Marlborough is New Zealand’s largest wine region. It lies at the northeastern end of the South Island, with Cook Strait to the north and the Pacific to the east. Find Blenheim on the map and switch to 3D to see the valleys between the ranges.",
+      "sections": [
+        {
+          "title": "Follow the river through the Wairau",
+          "text": "The Wairau River runs from the mountains in the west to Cloudy Bay in the east. Around Rapaura and Renwick the ground is free-draining gravel. Closer to the sea the silt is deep and coastal breezes keep the vineyards cooler. Sauvignon Blanc grows throughout the valley."
+        },
+        {
+          "title": "The smaller valleys to the south",
+          "text": "Brancott, Omaka, Fairhall and Waihopai spread like fingers south of the Wairau Plains. Together with their neighbours they are known as the Southern Valleys. The soils are older than those on the plain and hold more clay, and Pinot Noir does well on the hillsides. Marlborough’s first commercial vines went into Brancott in 1973."
+        },
+        {
+          "title": "Over the hills to the Awatere",
+          "text": "Farther south, the Awatere is the coolest, driest and windiest part of Marlborough. In 3D you can pick out the raised terraces beside the river and the ranges inland. Grapes ripen slowly here and keep their acidity. Across the region, summer days and nights differ by about 11 degrees Celsius."
+        }
+      ],
+      "limitations": "Official GI boundaries are not drawn, because we have not confirmed an open license for them. The name Marlborough simply sits on Blenheim, the main town, and does not show the extent of the region. The Wairau, Southern Valleys and Awatere are not registered as separate GIs."
+    },
+    "central-otago": {
+      "title": "Central Otago wine map: Pinot Noir in the mountains",
+      "description": "Explore the mountains and lakes of Central Otago in 3D and compare the height and climate of Gibbston, Bannockburn, Bendigo, Wanaka and Alexandra.",
+      "intro": "Central Otago is New Zealand’s southernmost wine region. Most of the country’s vineyards feel the sea, but these are ringed by mountains. The climate is dry, with a wide gap between summer and winter. Pinot Noir covers more than 80% of the vineyards. Switch to 3D and start at Queenstown.",
+      "sections": [
+        {
+          "title": "Two places on the Kawarau River",
+          "text": "Head east from Queenstown along the Kawarau Gorge to reach Gibbston. It is the highest and coolest part of the region, so grapes ripen late and the wines are lighter. Farther along, Bannockburn sits on the south bank. It is among the warmest and driest sites, and its harvest can come up to a month before Gibbston’s."
+        },
+        {
+          "title": "Around Lake Dunstan",
+          "text": "Lake Dunstan stretches north from Cromwell. At Lowburn and Pisa on the western side, most vines grow on low terraces and the valley floor. Bendigo, northeast of Cromwell, has gentle north-facing slopes, which catch more sun in the Southern Hemisphere. Its stony soils take in the summer heat, and the nights are cold."
+        },
+        {
+          "title": "The northern and southern ends",
+          "text": "Wanaka is about 80 km north of Queenstown. It is a little cooler and wetter, and its lake helps to reduce frost. Alexandra, at the southern end, is dry with harsh summers and winters. View both at the same scale and compare where the mountains and water lie."
+        },
+        {
+          "title": "Bannockburn on a label",
+          "text": "Bannockburn is the only one of these areas registered as a GI of its own. It joined the register on 1 February 2022. That is why the map carries two origin names here, Central Otago and Bannockburn."
+        }
+      ],
+      "limitations": "Official GI boundaries are not drawn, because we have not confirmed an open license for them. The two names sit on places of the same name and do not show the center or extent of either origin. Gibbston, Bendigo and the others are not registered GIs, so they are not labeled as origins."
+    },
+    "hawkes-bay": {
+      "title": "Hawke’s Bay wine map: gravel plains, coast and hills",
+      "description": "Explore the coast, plains and inland hills of Hawke’s Bay in 3D and see where its red blends, Chardonnay and Syrah grow.",
+      "intro": "Hawke’s Bay is New Zealand’s second-largest wine region. Marist missionaries planted its first vines in 1851. Find Napier and Hastings on the map and switch to 3D. Rivers come down from the ranges and cross a broad plain before they reach the Pacific.",
+      "sections": [
+        {
+          "title": "A plain built from gravel",
+          "text": "Between Napier and Havelock North, rivers have left beds of gravel and free-draining alluvial soil. Gimblett Gravels and Bridge Pa Triangle, two names you may see on labels, are both on this plain. Summers are long and hot, with cooling breezes from the coast. The local growers’ association places the region’s growing-season heat between Burgundy and Bordeaux."
+        },
+        {
+          "title": "Two names on the coast",
+          "text": "Bay View in the north and Te Awanga in the south lie right beside the sea. Their gravelly soils are known for Chardonnay and early-ripening reds. Compare their distance from the water with that of the vineyards on the plain."
+        },
+        {
+          "title": "A separate name inland",
+          "text": "Central Hawke’s Bay is a GI of its own inside Hawke’s Bay. Its vineyards are inland, at up to 300 meters, and the cooler conditions show promise for Sauvignon Blanc, Pinot Gris and Pinot Noir. The wider region is best known for Chardonnay and for red blends in which Merlot often leads. Its Syrah is highly regarded too."
+        }
+      ],
+      "limitations": "Official GI boundaries are not drawn, because we have not confirmed an open license for them. The name Hawke’s Bay sits on Hastings and Central Hawke’s Bay on Waipukurau. Neither shows the center or extent of the origin. Gimblett Gravels and Bridge Pa Triangle are not registered GIs, so they are not labeled."
+    },
+    "new-zealand": {
+      "title": "New Zealand wine map: from Northland to the Waitaki",
+      "description": "Follow New Zealand’s other wine regions from north to south and compare the names, landscapes and main grapes beyond Marlborough, Central Otago and Hawke’s Bay.",
+      "intro": "New Zealand’s intellectual property office, IPONZ, has 19 New Zealand wine names on its register of geographical indications (GIs). This guide follows 14 of them from north to south. Marlborough, Central Otago and Hawke’s Bay, with the names inside them, have their own guides.",
+      "sections": [
+        {
+          "title": "From the far north to Auckland",
+          "text": "Nowhere in Northland is more than 50 km from the ocean, and the climate is close to subtropical. New Zealand’s first vines were planted here, in the Bay of Islands, in 1819. Farther south, Matakana, Kumeu and Waiheke Island are registered separately inside Auckland. Kumeu is known for Chardonnay, and Waiheke Island for Cabernet blends and Syrah."
+        },
+        {
+          "title": "The east coast and the lower North Island",
+          "text": "Gisborne is sunny and warm, harvests early and grows more Chardonnay than anything else. Near the bottom of the North Island, Wairarapa contains Gladstone and Martinborough. Pinot Noir leads in both, on free-draining ground. In 3D, look for the broad valley across the ranges from Wellington."
+        },
+        {
+          "title": "Two coasts of the South Island",
+          "text": "Nelson is at the northern tip of the South Island. The Moutere hills in the west have clay threaded with gravel, while the Waimea Plains have stony alluvial soil. On the east coast, North Canterbury and Waipara Valley are both registered inside Canterbury. Hills shelter Waipara Valley and make it slightly warmer. Riesling and Pinot Noir grow there."
+        },
+        {
+          "title": "Limestone in the Waitaki",
+          "text": "Waitaki Valley North Otago follows the Waitaki River from the Southern Alps toward the Pacific. It is a young region, first planted in 2001. Pinot Noir is the main grape, grown on limestone slopes and the gravel of old riverbeds. Frost is a risk at both ends of the growing season."
+        }
+      ],
+      "limitations": "Official GI boundaries are not drawn, because we have not confirmed an open license for them. Each name sits on a place of the same name or on a main place inside the region. Canterbury, for example, is placed on Christchurch. The position does not show the center or extent of the origin."
+    },
+    "stellenbosch": {
+      "title": "Stellenbosch wine map: mountains, slopes and wards",
+      "description": "Explore the mountains of Stellenbosch in 3D, with its granite soils and sea breezes, and learn how ward names on a label differ from the wine routes.",
+      "intro": "Stellenbosch, east of Cape Town, is one of South Africa’s best-known wine districts. Wine has been made here since the late 17th century, and its red blends have a strong reputation. Find the town on the map and switch to 3D to see the mountains around it.",
+      "sections": [
+        {
+          "title": "Sandstone peaks, granite slopes",
+          "text": "The peaks of the Simonsberg, Stellenbosch Mountain and the Helderberg are largely sandstone. On the slopes below are reddish and yellowish-brown soils that come from granite. At about 150 to 400 meters, these slopes drain well but still hold water. Start at a summit and move slowly downhill."
+        },
+        {
+          "title": "How far is the sea?",
+          "text": "False Bay lies to the south. Around the Helderberg the slopes run down almost to the shore, so it is cooler there than farther inland. In summer the Cape’s southeasterly wind can lower the temperature by several degrees. Compare the distance to the bay with that of the Simonsberg in the north."
+        },
+        {
+          "title": "Ward names on the label",
+          "text": "A ward is the smallest kind of area in South Africa’s Wine of Origin system. Stellenbosch has Banghoek, Bottelary, Devon Valley, Jonkershoek Valley, Papegaaiberg, Polkadraai Hills, Simonsberg-Stellenbosch and Vlottenburg. If a label claims one of the system’s origins, all of the grapes must come from it."
+        },
+        {
+          "title": "The wine routes are something else",
+          "text": "The Stellenbosch Wine Routes began in 1971 and are split into five parts to make visits easier. Helderberg and Greater Simonsberg are two of them. These parts have no connection with the legally defined wards, so a name on a tourist map may not be an origin on a label."
+        }
+      ],
+      "limitations": "Official Wine of Origin boundaries are not drawn, because we have not confirmed an open license for them. Names sit on places of the same name or on a main place nearby. They do not show the center or extent of an origin. Devon Valley and Polkadraai Hills are missing from the map because we could not confirm a place for them."
+    },
+    "swartland": {
+      "title": "Swartland wine map: shale, granite and sandstone",
+      "description": "Explore the Swartland in 3D and see how its shale hills, granite Paardeberg and sandstone mountains relate to the ward names on a label.",
+      "intro": "The Swartland begins less than an hour’s drive north of Cape Town. Its Afrikaans name means “black land” and comes from the renosterbos, a shrub that once darkened the countryside. On satellite imagery, look among the wide grain fields for vineyards on the foothills and beside the Berg River.",
+      "sections": [
+        {
+          "title": "Shale in the low hills",
+          "text": "The low hills around Malmesbury and Riebeek belong mostly to the Malmesbury shale group. Porseleinberg, south of Riebeek, stands above its surroundings on shale and schist. Switch to 3D and compare its slopes with the gentle wheat country nearby."
+        },
+        {
+          "title": "Granite on the Paardeberg",
+          "text": "Southeast of Malmesbury, the Paardeberg is mostly granite and rises to about 700 meters. Two Swartland wards take their names from it, Paardeberg/Perdeberg and Paardeberg South. Perdeberg is another spelling of the same mountain’s name."
+        },
+        {
+          "title": "A ward on top of a mountain",
+          "text": "Piketberg in the north and the Kasteelberg at Riebeek are sandstone mountains, unlike the shale hills around them. The Piket-Bo-Berg ward is on top of Piketberg, mostly above 500 meters, and is much cooler than the land below. Move from the foot of the mountain to the top to see the difference in height."
+        },
+        {
+          "title": "Grapes and vines",
+          "text": "The district used to be known for powerful reds and fortified wines. Chenin Blanc, Shiraz, Pinotage and Cabernet Sauvignon are all grown today. Many vineyards were planted as free-standing bush vines, though more are now trained on wires."
+        }
+      ],
+      "limitations": "Official Wine of Origin boundaries are not drawn, because we have not confirmed an open license for them. Names sit on places of the same name or on a main place nearby. They do not show the center or extent of an origin. The map does not show individual vineyards or soil types either."
+    },
+    "walker-bay": {
+      "title": "Walker Bay wine map: from the sea to Hemel-en-Aarde",
+      "description": "Explore Walker Bay in 3D and climb from Hermanus through the Hemel-en-Aarde to compare three wards known for Pinot Noir and Chardonnay.",
+      "intro": "Walker Bay is the wine district around the seaside town of Hermanus. The Atlantic, chilled by the Benguela current, is close by, and this is one of South Africa’s cooler places to grow grapes. Find Hermanus on the map, switch to 3D and enter the valley behind the town.",
+      "sections": [
+        {
+          "title": "Three wards along one road",
+          "text": "The R320 from Hermanus toward Caledon passes through the three Hemel-en-Aarde wards. Hemel-en-Aarde Valley comes first. Upper Hemel-en-Aarde Valley begins after about 6.7 km, and Hemel-en-Aarde Ridge is the last. Pinot Noir and Chardonnay are the main grapes in all three."
+        },
+        {
+          "title": "The soil changes on the way up",
+          "text": "The Valley is closest to the sea, and most of its vines grow on Bokkeveld shale with a lot of clay. Sandstone soils and decomposed granite appear in the Upper Valley. Clay-rich shale returns on the Ridge, where the vineyards have the highest average altitude of the three and the grapes generally ripen last."
+        },
+        {
+          "title": "Names outside the valley",
+          "text": "The Bot River ward follows its own valley from a lagoon up to the foothills, and sea winds blow through it in the afternoon. Chenin Blanc, Sauvignon Blanc, Pinotage and Shiraz do well there. Springfontein Rim and Stanford Foothills are east of Hermanus. Compare how far each one is from the water."
+        }
+      ],
+      "limitations": "Official Wine of Origin boundaries are not drawn, because we have not confirmed an open license for them. Names sit on places of the same name or on a main place nearby. They do not show the center or extent of an origin. Hemel-en-Aarde Ridge and Sunday’s Glen are missing from the map because we could not confirm a place for them."
+    },
+    "south-africa": {
+      "title": "South Africa wine map: the Cape and beyond",
+      "description": "Learn how South Africa’s Wine of Origin names fit together, then find Constantia, Robertson, the Orange River and other areas on a 3D map.",
+      "intro": "A South African label may carry a name as broad as Western Cape or one that covers little more than a valley. Both come from the Wine of Origin system. This guide looks at the country beyond Stellenbosch, the Swartland and Walker Bay, which have guides of their own.",
+      "sections": [
+        {
+          "title": "From large names to small ones",
+          "text": "The broadest areas are geographical units such as Western Cape. Below them come regions, districts and wards. The country has 32 districts and 102 wards. Some wards, including Cederberg, belong to no district. When a label claims an origin, all of the grapes must come from it."
+        },
+        {
+          "title": "Cooler names near the sea",
+          "text": "Constantia, south of central Cape Town, has made wine since 1685. Its east-facing slopes catch the wind from False Bay and suit Sauvignon Blanc. Elgin, among the mountains, was first known for apples. Elim lies near the southern tip of Africa. Find all three in turn and compare how close they are to the sea."
+        },
+        {
+          "title": "Across the mountains",
+          "text": "Up to 1,000 mm of rain falls in a year on the coastal side, but far less beyond the mountains. Robertson, in the Breede River valley, is known for lime-rich soils and Chardonnay. Farther east in the Klein Karoo, many vineyards lie in valleys and beside rivers. The area has long made sweet wine from Muscat grapes."
+        },
+        {
+          "title": "Outside the Western Cape",
+          "text": "Vineyards in the Northern Cape follow the Orange River. KwaZulu-Natal, in the east, has sites as high as 1,500 meters. North West was defined as a geographical unit in 2023. Greater Cape, a name created in 2020, takes in the Western, Northern and Eastern Cape together."
+        }
+      ],
+      "limitations": "Official Wine of Origin boundaries are not drawn, because we have not confirmed an open license for them. Names sit on places of the same name or on a main place nearby. They do not show the center or extent of an origin. Names for which we could not confirm a place, such as Greater Cape, are missing from the map."
     }
   }
 }

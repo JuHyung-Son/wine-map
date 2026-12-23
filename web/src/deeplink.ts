@@ -1,4 +1,4 @@
-import { ORIGIN_CATALOG, ORIGINS } from "./origins";
+import { ORIGIN_CATALOG, originFrame, ORIGINS, unitFrame } from "./origins";
 import { cruVillages } from "./champagneGuide";
 import { REGIONS, type RegionId } from "./regions";
 import { findGuide } from "./pages/regionGuides";
@@ -78,13 +78,14 @@ function keysFor(id: string, names: (string | undefined)[]): string[] {
 /** Mapped origins, their geographical units and Champagne crus. */
 export const BUNDLED_FOCUS_UNITS: FocusUnit[] = [
   ...ORIGIN_CATALOG.origins.flatMap((o): FocusUnit[] => {
-    if (!isRegion(o.region_id) || !o.boundary?.bbox) return [];
-    return [{ kind: "origin", id: o.id, region: o.region_id, name: o.name, keys: keysFor(o.id, [o.name]), bbox: o.boundary.bbox }];
+    const bbox = originFrame(o);
+    if (!isRegion(o.region_id) || !bbox) return [];
+    return [{ kind: "origin", id: o.id, region: o.region_id, name: o.name, keys: keysFor(o.id, [o.name]), bbox }];
   }),
   ...ORIGIN_CATALOG.units.flatMap((u): FocusUnit[] => {
     const region = ORIGINS[u.origin_id]?.region_id;
     if (!isRegion(region)) return [];
-    return [{ kind: "origin-unit", id: u.id, region, name: u.name, keys: keysFor(u.id, [u.name, u.municipality]), bbox: u.boundary?.bbox ?? u.context_boundary?.bbox ?? null }];
+    return [{ kind: "origin-unit", id: u.id, region, name: u.name, keys: keysFor(u.id, [u.name, u.municipality]), bbox: unitFrame(u) }];
   }),
   ...cruVillages.map((v): FocusUnit => ({ kind: "champagne-cru", id: v.id, region: "champagne", name: v.cdc_name, keys: keysFor(v.id, [v.cdc_name]), bbox: v.bbox?.length === 4 ? v.bbox as BBox : null })),
 ];

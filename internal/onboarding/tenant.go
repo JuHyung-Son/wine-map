@@ -88,6 +88,7 @@ var Regions = []string{
 	"paso-robles", "santa-barbara", "walla-walla", "finger-lakes", "us-ava",
 	"mosel", "pfalz", "rheinhessen", "nahe", "ahr", "mittelrhein", "germany",
 	"douro", "vinho-verde", "dao", "madeira", "portugal", "wachau", "kamptal", "kremstal", "austria", "montalcino", "bolgheri", "alto-adige", "valpolicella", "italy-wine", "maipo", "colchagua", "uco-valley", "mendoza", "chile-wine", "argentina-wine",
+	"marlborough", "central-otago", "hawkes-bay", "new-zealand", "stellenbosch", "swartland", "walker-bay", "south-africa",
 }
 
 // reserved slugs are pages and files of the site, or names it may need.

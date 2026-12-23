@@ -16,7 +16,9 @@ describe('source-backed origin registry',()=>{
    expect(REGION_LIST.find(r=>r.id===origin.region_id)).toBeDefined();
    const region=REGION_LIST.find(r=>r.id===origin.region_id);
    if(origin.country==="IT" && origin.designation!=="IGT" && !region?.boundary?.byOrigin)expect(REGION_LIST.find(r=>r.id===origin.region_id)?.originClassification).toBe(origin);
-   if(["barolo","barbaresco","chianti-classico"].includes(origin.id))expect(origin.boundary).toMatchObject({meaning:"appellation",license:"CC-BY-4.0",approx:false});
+   expect(!!origin.names_only,origin.id).toBe(["NZ","ZA"].includes(origin.country));
+   if(origin.names_only)expect(origin.boundary,origin.id).toBeNull();
+   else if(["barolo","barbaresco","chianti-classico"].includes(origin.id))expect(origin.boundary).toMatchObject({meaning:"appellation",license:"CC-BY-4.0",approx:false});
    else if(origin.id==="etna")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:true,license:"not-specified"});
    else if(origin.country==="AT")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:true,license:"CC-BY-4.0"});
    else if(origin.country==="PT" || origin.country==="AR")expect(origin.boundary).toMatchObject({meaning:"appellation"});

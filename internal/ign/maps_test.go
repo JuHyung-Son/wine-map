@@ -1,9 +1,13 @@
 package ign
 
 import (
+	"errors"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -16,6 +20,7 @@ func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { retu
 func TestExternalMapsCache(t *testing.T) {
 	for id, provider := range mapProviders {
 		t.Run(id, func(t *testing.T) {
+			t.Setenv("LINZ_BASEMAPS_KEY", "test-key") // without it nz-imagery is world imagery
 			p := New(t.TempDir())
 			p.Delays = nil
 			calls := 0
@@ -92,6 +97,7 @@ func TestExternalMapsRejectInvalid(t *testing.T) {
 		"it-toscana-imagery/0/0/0.jpg", "it-piemonte-imagery/0/0/0.png",
 		"italy-terrain/12/2138/1479", "ribera-terrain/10/501/381", "galicia-terrain/10/486/378", "rioja-terrain/10/505/378",
 		"cat-terrain/10/514/383", "galicia-plan/10/0/0", "es-plan/10/0/0", "es-imagery/10/0/0",
+		"nz-plan/12/2262/2460", "za-plan/12/4026/2565", "nz-imagery/12/2262/2460", "nz-imagery/20/0/0",
 		"unknown/0/0/0", "world/20/0/0", "world/1/2/0", "world/1/0/-1",
 		"world/x/0/0", "cat-plan/10/0/0", "us-imagery/10/0/0",
 	} {
@@ -126,8 +132,8 @@ func TestGaliciaMaps(t *testing.T) {
 }
 
 func TestOSMPlanIdentityAndXYZ(t *testing.T) {
-	// Italy (Piemonte) and Great Southern WA (Mount Barker).
-	for id, tile := range map[string]string{"italy-plan": "12/2138/1479", "au-plan": "12/3386/2468"} {
+	// Italy (Piemonte), Great Southern WA (Mount Barker), Blenheim and Stellenbosch.
+	for id, tile := range map[string]string{"italy-plan": "12/2138/1479", "au-plan": "12/3386/2468", "nz-plan": "12/4026/2565", "za-plan": "12/2262/2460"} {
 		t.Run(id, func(t *testing.T) {
 			p := New(t.TempDir())
 			p.Client = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
@@ -220,5 +226,83 @@ func TestPiemonteJPEGURL(t *testing.T) {
 	}
 	if calls != 1 {
 		t.Fatalf("%d upstream requests", calls)
+	}
+}
+
+func TestNZImageryWithoutKeyIsWorldImagery(t *testing.T) {
+	t.Setenv("LINZ_BASEMAPS_KEY", "")
+	p := New(t.TempDir())
+	calls := 0
+	p.Client = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		calls++
+		if got := r.URL.String(); got != "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/12/2565/4026" {
+			t.Fatalf("wrong tile: %s", got)
+		}
+		return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"image/jpeg"}}, Body: io.NopCloser(strings.NewReader("esri"))}, nil
+	})}
+	mux := http.NewServeMux()
+	p.Routes(mux)
+	for _, id := range []string{"nz-imagery", "world"} { // one shared cached tile
+		w := httptest.NewRecorder()
+		mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/"+id+"/12/4026/2565", nil))
+		if w.Code != 200 || w.Body.String() != "esri" || w.Header().Get("Content-Type") != "image/jpeg" {
+			t.Fatalf("%s: %d %q %v", id, w.Code, w.Body, w.Header())
+		}
+	}
+	if calls != 1 {
+		t.Fatalf("%d upstream requests", calls)
+	}
+}
+
+func TestNZImageryKeyStaysPrivate(t *testing.T) {
+	const key = "c0secret+key"
+	t.Setenv("LINZ_BASEMAPS_KEY", key)
+	p := New(t.TempDir())
+	p.Delays = nil
+	var seen strings.Builder // everything logged or answered
+	p.Logf = func(format string, args ...any) { fmt.Fprintf(&seen, format+"\n", args...) }
+	mode := "ok"
+	p.Client = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		if r.URL.Host != "basemaps.linz.govt.nz" || !strings.HasPrefix(r.URL.Path, "/v1/tiles/aerial/WebMercatorQuad/12/4026/") || !strings.HasSuffix(r.URL.Path, ".webp") || r.URL.Query().Get("api") != key {
+			t.Error("wrong LINZ request")
+		}
+		ctype := "image/webp"
+		switch mode {
+		case "network":
+			return nil, errors.New("connection reset")
+		case "type":
+			ctype = "text/html"
+		}
+		return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {ctype}}, Body: io.NopCloser(strings.NewReader("webp"))}, nil
+	})}
+	mux := http.NewServeMux()
+	p.Routes(mux)
+	for _, tc := range []struct {
+		mode, y string
+		code    int
+	}{{"ok", "2565", 200}, {"network", "2566", 502}, {"type", "2567", 502}} {
+		mode = tc.mode
+		w := httptest.NewRecorder()
+		mux.ServeHTTP(w, httptest.NewRequest("GET", "/ign/maps/nz-imagery/12/4026/"+tc.y, nil))
+		if w.Code != tc.code || tc.code == 200 && w.Header().Get("Content-Type") != "image/webp" {
+			t.Fatalf("%s: %d %v", tc.mode, w.Code, w.Header())
+		}
+		fmt.Fprintln(&seen, w.Body, w.Header())
+	}
+	files := 0
+	if err := filepath.WalkDir(p.Dir, func(path string, d os.DirEntry, err error) error {
+		if err == nil && !d.IsDir() {
+			files++
+		}
+		fmt.Fprintln(&seen, path)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if files != 1 || !strings.Contains(seen.String(), "connection reset") {
+		t.Fatalf("%d cached files, seen %s", files, seen.String())
+	}
+	if strings.Contains(seen.String(), "secret") {
+		t.Fatalf("key leaked: %s", seen.String())
 	}
 }

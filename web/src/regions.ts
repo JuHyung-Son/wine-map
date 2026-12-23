@@ -10,12 +10,13 @@ import { GRADES, gradeColor, gradeLabel } from "./grades";
 import { BX_REGION_COLOR, BX_REGION_LEGEND, CHATEAU_CC, CHATEAU_LOW, CHATEAU_MID, CHATEAU_TOP } from "./map/extraLayers";
 import type { FeatureKind } from "./map/MapView";
 import type { BBox } from "./tree";
-import { ORIGINS, type OriginDefinition } from "./origins";
+import { ORIGINS, originUnit, type OriginDefinition } from "./origins";
 import { US_REGIONS } from "./regions/us";
 import { GERMANY_REGIONS } from "./regions/germany";
 import { AUSTRIA_REGIONS } from "./regions/austria";
 import { PORTUGAL_REGIONS } from "./regions/portugal";
 import { SOUTH_AMERICA_REGIONS } from "./regions/south-america";
+import { NEW_ZEALAND_REGIONS, SOUTH_AFRICA_REGIONS } from "./regions/names-only";
 import { italyRegions, TOSCANA_IMAGERY } from "./regions/italy";
 import franceBounds from "../../internal/ign/france_bounds.json";
 
@@ -47,7 +48,7 @@ export const FRANCE_ELEVATION: NonNullable<RegionConfig["elevation"]> = {
 };
 
 export type FranceRegionId = typeof FRANCE_REGION_SPECS[number][0];
-export type RegionId = "barossa" | "adelaide-hills" | "hunter" | "mclaren-vale" | "margaret-river" | "yarra-valley" | "tasmania" | "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | "paso-robles" | "santa-barbara" | "walla-walla" | "finger-lakes" | "us-ava" | "mosel" | "pfalz" | "rheinhessen" | "nahe" | "ahr" | "mittelrhein" | "germany" | "douro" | "vinho-verde" | "dao" | "madeira" | "portugal" | "wachau" | "kamptal" | "kremstal" | "austria" | "montalcino" | "bolgheri" | "alto-adige" | "valpolicella" | "italy-wine" | "maipo" | "colchagua" | "uco-valley" | "mendoza" | "chile-wine" | "argentina-wine" | FranceRegionId;
+export type RegionId = "barossa" | "adelaide-hills" | "hunter" | "mclaren-vale" | "margaret-river" | "yarra-valley" | "tasmania" | "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | "paso-robles" | "santa-barbara" | "walla-walla" | "finger-lakes" | "us-ava" | "mosel" | "pfalz" | "rheinhessen" | "nahe" | "ahr" | "mittelrhein" | "germany" | "douro" | "vinho-verde" | "dao" | "madeira" | "portugal" | "wachau" | "kamptal" | "kremstal" | "austria" | "montalcino" | "bolgheri" | "alto-adige" | "valpolicella" | "italy-wine" | "maipo" | "colchagua" | "uco-valley" | "mendoza" | "chile-wine" | "argentina-wine" | "marlborough" | "central-otago" | "hawkes-bay" | "new-zealand" | "stellenbosch" | "swartland" | "walker-bay" | "south-africa" | FranceRegionId;
 
 /** A map overlay that needs region-specific data. */
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro" | "crus";
@@ -104,7 +105,7 @@ export interface RegionConfig {
   france?: { color: string; detailColor?: string; crus?: FranceCruLayer };
   priorat?: PrioratIndex;
   /** byOrigin: each boundary feature identifies a separate origin in the catalog. */
-  boundary?: {url:string; color:string; byOrigin?:boolean; attribution:string; approx?:boolean; maxzoom?:number; labelMaxzoom?:number};
+  boundary?: {url:string; color:string; byOrigin?:boolean; attribution:string; approx?:boolean; maxzoom?:number; labelMinzoom?:number; labelMaxzoom?:number};
   municipalBoundary?: {url:string; attribution:string; sourceUrl:string; note?:string; legend?:LegendRow};
   terroir?: {
     url: string; source: string; source_url: string;
@@ -269,6 +270,8 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   ...AUSTRIA_REGIONS,
   ...ITALY_REGIONS,
   ...SOUTH_AMERICA_REGIONS,
+  ...SOUTH_AFRICA_REGIONS,
+  ...NEW_ZEALAND_REGIONS,
   barolo: {
     overviewAnchor: "right",
     ...ITALY_EXPLORATION, satelliteBackground:PIEMONTE_IMAGERY, id:"barolo", name:"바롤로", box:[7.88,44.54,8.08,44.69],
@@ -507,7 +510,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   ...US_REGIONS,
 };
 
-export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, ...Object.values(US_REGIONS), REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, ...Object.values(PORTUGAL_REGIONS), REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna, ...Object.values(ITALY_REGIONS), ...Object.values(GERMANY_REGIONS), ...Object.values(AUSTRIA_REGIONS), ...Object.values(SOUTH_AMERICA_REGIONS), REGIONS["great-southern"], REGIONS.barossa, REGIONS["adelaide-hills"], REGIONS.hunter, REGIONS["mclaren-vale"], REGIONS["margaret-river"], REGIONS["yarra-valley"], REGIONS.tasmania];
+export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, ...Object.values(US_REGIONS), REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, ...Object.values(PORTUGAL_REGIONS), REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna, ...Object.values(ITALY_REGIONS), ...Object.values(GERMANY_REGIONS), ...Object.values(AUSTRIA_REGIONS), ...Object.values(SOUTH_AMERICA_REGIONS), ...Object.values(SOUTH_AFRICA_REGIONS), REGIONS["great-southern"], REGIONS.barossa, REGIONS["adelaide-hills"], REGIONS.hunter, REGIONS["mclaren-vale"], REGIONS["margaret-river"], REGIONS["yarra-valley"], REGIONS.tasmania, ...Object.values(NEW_ZEALAND_REGIONS)];
 
 export const regionGeographies = (r: RegionConfig) => [r.geographicalBoundaries, ...(r.moreGeographicalBoundaries ?? [])].filter(g => g != null);
 
@@ -521,6 +524,8 @@ export const CLIMAT_REGION: RegionId = "burgundy";
 export const regionOf = (kind: FeatureKind): RegionId | null => REGION_LIST.find((r) => r.features.includes(kind))?.id ?? null;
 
 export function geographyPick(kind: FeatureKind, id: string): string[] {
+  // A name alone has no outline to highlight.
+  if (ORIGINS[kind === "origin-unit" ? originUnit(id)?.origin_id ?? "" : id]?.names_only) return [];
   if (kind === "origin-unit") return [id];
   if (kind !== "origin") return [];
   const region = ORIGINS[id]?.region_id as RegionId;
