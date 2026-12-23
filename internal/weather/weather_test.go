@@ -373,7 +373,8 @@ func TestUpstreamFailures(t *testing.T) {
 
 func TestTimeout(t *testing.T) {
 	f := newFixture(t, withKey)
-	if f.proxy.Client.Timeout != 8*time.Second {
+	// Slow archive days take about 10 s, and cmd/server drops an answer after 30 s.
+	if got := f.proxy.Client.Timeout; got < 15*time.Second || got > 25*time.Second {
 		t.Fatalf("upstream timeout = %s", f.proxy.Client.Timeout)
 	}
 	f.proxy.Client.Timeout = 50 * time.Millisecond
@@ -398,23 +399,23 @@ func TestStaleAfterFailedRefresh(t *testing.T) {
 	f.wantCalls(3)
 }
 
-func TestCallCap(t *testing.T) {
+func TestMinuteLimit(t *testing.T) {
 	f := newFixture(t, evaluation)
 	f.get(today)
 	f.advance(16 * time.Minute)
 	query := func(i int) string { return fmt.Sprintf("lat=%.1f&lon=4.8&date=2021-04-08", float64(i)/10) }
-	for i := range 60 {
+	for i := range 240 {
 		if w := f.get(query(i)); w.Code != http.StatusOK {
 			t.Fatalf("request %d: %d %s", i, w.Code, w.Body)
 		}
 	}
-	wantError(t, f.get(query(60)), http.StatusServiceUnavailable, "weather_busy")
+	wantError(t, f.get(query(240)), http.StatusServiceUnavailable, "weather_busy")
 	wantOK(t, f.get(query(0)), "archive", "public, max-age=86400")
 	wantOK(t, f.get(today), "forecast", "public, max-age=60") // expired, still better than nothing
-	f.wantCalls(61)
+	f.wantCalls(241)
 	f.advance(time.Minute)
-	wantOK(t, f.get(query(60)), "archive", "public, max-age=86400")
-	f.wantCalls(62)
+	wantOK(t, f.get(query(240)), "archive", "public, max-age=86400")
+	f.wantCalls(242)
 }
 
 func TestConfiguration(t *testing.T) {

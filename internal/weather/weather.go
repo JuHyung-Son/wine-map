@@ -1,10 +1,11 @@
 // Package weather is a small caching proxy for the hourly Open-Meteo weather
-// that the sunlight panel shows, at GET /api/weather.
+// that the sunlight panel shows: one place at GET /api/weather, and the wind on
+// a lattice of points at GET /api/wind.
 //
-// Upstream only learns a position rounded to 0.1 degree and a date, nothing
-// about the visitor. Open-Meteo's free API is for non-commercial or evaluation
-// use, and WineGIS sells subscriptions, so the proxy is off until ParseConfig
-// finds a customer key or an explicit evaluation setting.
+// Upstream only learns rounded positions and a date, nothing about the visitor.
+// Open-Meteo's free API is for non-commercial or evaluation use, and WineGIS
+// sells subscriptions, so the proxy is off until ParseConfig finds a customer
+// key or an explicit evaluation setting.
 package weather
 
 import (
@@ -17,6 +18,7 @@ import (
 	"math"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -29,12 +31,17 @@ const (
 	staleTTL    = time.Minute // wait before retrying a refresh that failed
 
 	maxEntries      = 512
-	maxCallsPerMin  = 60
-	maxBody         = 256 << 10 // three days of hourly values take about 5 KiB
-	upstreamTimeout = 8 * time.Second
+	maxBody         = 256 << 10        // the largest lattice takes about 25 KiB
+	upstreamTimeout = 20 * time.Second // the archive takes about 10 s for a day nobody asked for lately
 
 	// The archive trails real time by several days; newer days come from the forecast API.
 	archiveDelayDays = 7
+
+	// Open-Meteo counts every location of a request as one call. Its free
+	// limits are 600 a minute, 5,000 an hour and 10,000 a day.
+	maxPerMinute = 240
+	maxPerHour   = 4000
+	maxPerDay    = 8000
 
 	hourlyVariables = "temperature_2m,precipitation,snowfall,wind_speed_10m,wind_direction_10m,cloud_cover,relative_humidity_2m,weather_code"
 )
@@ -78,12 +85,23 @@ type Proxy struct {
 	cfg Config
 
 	mu     sync.Mutex
-	cache  map[query]entry
-	calls  map[query]*call
-	recent []time.Time // the last upstream calls, oldest first, at most maxCallsPerMin
+	cache  map[request]entry
+	calls  map[request]*call
+	minute window // locations asked for, of both endpoints
+	hour   window
+	day    window
 }
 
-// query is one validated request and the cache key. The position is in tenths
+// request is one validated request and, being comparable, its cache key.
+type request interface {
+	locations() int
+	days() (first, last time.Time) // midnights UTC
+	params() url.Values            // all but the days, the time format and the key
+	// answer converts an upstream body into the public one.
+	answer(raw []byte, source string) (any, bool)
+}
+
+// query is the request for the weather of one place. The position is in tenths
 // of a degree: it cannot hold the visitor's exact position, nor a negative zero.
 type query struct {
 	lat, lon int
@@ -114,25 +132,29 @@ func New(cfg Config) *Proxy {
 			// Following a redirect would pass the key on in the Referer header.
 			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 		},
-		Now:   time.Now,
-		Logf:  log.Printf,
-		cfg:   cfg,
-		cache: map[query]entry{},
-		calls: map[query]*call{},
+		Now:    time.Now,
+		Logf:   log.Printf,
+		cfg:    cfg,
+		cache:  map[request]entry{},
+		calls:  map[request]*call{},
+		minute: window{limit: maxPerMinute, span: time.Minute},
+		hour:   window{limit: maxPerHour, span: time.Hour, bucket: time.Minute},
+		day:    window{limit: maxPerDay, span: 24 * time.Hour, bucket: time.Hour},
 	}
 }
 
 // Routes registers the proxy on mux.
 func (p *Proxy) Routes(mux *http.ServeMux) {
-	mux.HandleFunc("GET /api/weather", p.handle)
+	mux.HandleFunc("GET /api/weather", func(w http.ResponseWriter, r *http.Request) { p.handle(w, r, parseQuery) })
+	mux.HandleFunc("GET /api/wind", func(w http.ResponseWriter, r *http.Request) { p.handle(w, r, parseLattice) })
 }
 
-func (p *Proxy) handle(w http.ResponseWriter, r *http.Request) {
+func (p *Proxy) handle(w http.ResponseWriter, r *http.Request, parse func(url.Values, time.Time) (request, bool)) {
 	if p.cfg == (Config{}) {
 		writeError(w, http.StatusServiceUnavailable, "weather_disabled")
 		return
 	}
-	q, ok := parseQuery(r.URL.Query(), p.Now())
+	q, ok := parse(r.URL.Query(), p.Now())
 	if !ok {
 		writeError(w, http.StatusBadRequest, "invalid_request")
 		return
@@ -159,15 +181,17 @@ func writeError(w http.ResponseWriter, status int, code string) {
 	fmt.Fprintf(w, "{\"error\":%q}\n", code)
 }
 
-func parseQuery(v url.Values, now time.Time) (query, bool) {
+func parseQuery(v url.Values, now time.Time) (request, bool) {
 	lat, okLat := parseTenths(v.Get("lat"), 90)
 	lon, okLon := parseTenths(v.Get("lon"), 180)
-	date, err := time.Parse(time.DateOnly, v.Get("date"))
+	date, okDate := parseDate(v.Get("date"), now)
+	return query{lat: lat, lon: lon, date: date}, okLat && okLon && okDate
+}
+
+func parseDate(s string, now time.Time) (time.Time, bool) {
+	date, err := time.Parse(time.DateOnly, s)
 	// One day ahead: it is already tomorrow in time zones ahead of UTC.
-	if !okLat || !okLon || err != nil || date.Before(firstDay) || date.After(utcDay(now).AddDate(0, 0, 1)) {
-		return query{}, false
-	}
-	return query{lat: lat, lon: lon, date: date}, true
+	return date, err == nil && !date.Before(firstDay) && !date.After(utcDay(now).AddDate(0, 0, 1))
 }
 
 func parseTenths(s string, limit float64) (int, bool) {
@@ -185,7 +209,7 @@ func utcDay(t time.Time) time.Time {
 
 // get returns the cached answer, or waits for the one upstream call that
 // refreshes it.
-func (p *Proxy) get(ctx context.Context, q query) (entry, error) {
+func (p *Proxy) get(ctx context.Context, q request) (entry, error) {
 	p.mu.Lock()
 	if e, ok := p.cache[q]; ok && p.Now().Before(e.expires) {
 		p.mu.Unlock()
@@ -209,11 +233,11 @@ func (p *Proxy) get(ctx context.Context, q query) (entry, error) {
 
 // refresh fetches q into the cache and completes c. After a failure an expired
 // answer is kept in use for staleTTL.
-func (p *Proxy) refresh(q query, c *call) {
+func (p *Proxy) refresh(q request, c *call) {
 	var body []byte
 	var ttl time.Duration
 	err := errBusy
-	if p.takeSlot() {
+	if p.take(q.locations()) {
 		if body, ttl, err = p.fetch(q); err != nil {
 			p.Logf("weather: %v", err)
 		}
@@ -241,24 +265,63 @@ func (p *Proxy) refresh(q query, c *call) {
 	close(c.done)
 }
 
-// takeSlot reports whether one more upstream call fits in the last minute.
-func (p *Proxy) takeSlot() bool {
+// take spends n locations if every limit allows it. A lattice leaves a fifth of
+// each limit, so that wind maps cannot use up the weather of single places.
+func (p *Proxy) take(n int) bool {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	now := p.Now()
-	if len(p.recent) == maxCallsPerMin {
-		if now.Sub(p.recent[0]) < time.Minute {
+	for _, w := range []*window{&p.minute, &p.hour, &p.day} {
+		limit := w.limit
+		if n > 1 {
+			limit -= limit / 5
+		}
+		if w.used(now)+n > limit {
 			return false
 		}
-		p.recent = p.recent[1:]
 	}
-	p.recent = append(p.recent, now)
+	p.minute.add(now, n)
+	p.hour.add(now, n)
+	p.day.add(now, n)
 	return true
+}
+
+// window limits what is spent in any period of length span. Amounts spent
+// within one bucket are kept as one, and count until the last of them expires.
+type window struct {
+	limit        int
+	span, bucket time.Duration
+	spent        []spending // oldest first
+}
+
+type spending struct {
+	first, last time.Time
+	n           int
+}
+
+func (w *window) used(now time.Time) int {
+	for len(w.spent) > 0 && now.Sub(w.spent[0].last) >= w.span {
+		w.spent = w.spent[1:]
+	}
+	n := 0
+	for _, s := range w.spent {
+		n += s.n
+	}
+	return n
+}
+
+func (w *window) add(now time.Time, n int) {
+	if i := len(w.spent) - 1; i >= 0 && now.Sub(w.spent[i].first) < w.bucket {
+		w.spent[i].last = now
+		w.spent[i].n += n
+		return
+	}
+	w.spent = append(w.spent, spending{first: now, last: now, n: n})
 }
 
 // evictOldest runs with p.mu held.
 func (p *Proxy) evictOldest() {
-	var oldest query
+	var oldest request
 	var stored time.Time
 	for q, e := range p.cache {
 		if stored.IsZero() || e.stored.Before(stored) {
@@ -268,26 +331,39 @@ func (p *Proxy) evictOldest() {
 	delete(p.cache, oldest)
 }
 
-// fetch asks Open-Meteo for the day before to the day after q.date. Its errors
-// are safe to log: they hold neither the URL, which has the key, nor the body.
-func (p *Proxy) fetch(q query) (body []byte, ttl time.Duration, err error) {
-	start, end := q.date.AddDate(0, 0, -1), q.date.AddDate(0, 0, 1)
-	if start.Before(firstDay) {
-		start = firstDay
+// days are the day before to the day after q.date: the visitor's local day may
+// start before or end after the UTC one.
+func (q query) days() (first, last time.Time) {
+	first, last = q.date.AddDate(0, 0, -1), q.date.AddDate(0, 0, 1)
+	if first.Before(firstDay) {
+		first = firstDay
 	}
+	return first, last
+}
+
+func (q query) locations() int { return 1 }
+
+func (q query) params() url.Values {
+	return url.Values{
+		"latitude":  {formatTenths(q.lat)},
+		"longitude": {formatTenths(q.lon)},
+		"timezone":  {"auto"},
+		"hourly":    {hourlyVariables},
+	}
+}
+
+// fetch asks Open-Meteo for q. Its errors are safe to log: they hold neither
+// the URL, which has the key, nor the body.
+func (p *Proxy) fetch(q request) (body []byte, ttl time.Duration, err error) {
+	start, end := q.days()
 	source, base, ttl := "archive", p.cfg.archiveURL, archiveTTL
 	if end.After(utcDay(p.Now()).AddDate(0, 0, -archiveDelayDays)) {
 		source, base, ttl = "forecast", p.cfg.forecastURL, forecastTTL
 	}
-	params := url.Values{
-		"latitude":   {formatTenths(q.lat)},
-		"longitude":  {formatTenths(q.lon)},
-		"start_date": {start.Format(time.DateOnly)},
-		"end_date":   {end.Format(time.DateOnly)},
-		"timezone":   {"auto"},
-		"timeformat": {"unixtime"},
-		"hourly":     {hourlyVariables},
-	}
+	params := q.params()
+	params.Set("start_date", start.Format(time.DateOnly))
+	params.Set("end_date", end.Format(time.DateOnly))
+	params.Set("timeformat", "unixtime")
 	if p.cfg.key != "" {
 		params.Set("apikey", p.cfg.key)
 	}
@@ -310,11 +386,10 @@ func (p *Proxy) fetch(q query) (body []byte, ttl time.Duration, err error) {
 	if len(raw) > maxBody {
 		return nil, 0, fmt.Errorf("%s body is too large", source)
 	}
-	res, ok := parseUpstream(raw)
+	res, ok := q.answer(raw, source)
 	if !ok {
 		return nil, 0, fmt.Errorf("%s body is malformed", source)
 	}
-	res.Source = source
 	body, err = json.Marshal(res)
 	return body, ttl, err
 }
@@ -337,9 +412,9 @@ type response struct {
 	WeatherCode   []*float64 `json:"weather_code"`
 }
 
-// parseUpstream converts an Open-Meteo body, rejecting one without a time zone
-// or with series that do not line up with its hours.
-func parseUpstream(raw []byte) (response, bool) {
+// answer rejects a body without a time zone or with series that do not line up
+// with its hours.
+func (q query) answer(raw []byte, source string) (any, bool) {
 	var up struct {
 		Timezone string `json:"timezone"`
 		Hourly   struct {
@@ -354,21 +429,15 @@ func parseUpstream(raw []byte) (response, bool) {
 			WeatherCode   []*float64 `json:"weather_code"`
 		} `json:"hourly"`
 	}
-	if json.Unmarshal(raw, &up) != nil || up.Timezone == "" || len(up.Hourly.Time) == 0 {
-		return response{}, false
+	if json.Unmarshal(raw, &up) != nil || up.Timezone == "" {
+		return nil, false
 	}
 	h := up.Hourly
-	for _, t := range h.Time {
-		if t == nil {
-			return response{}, false
-		}
-	}
-	for _, series := range [][]*float64{h.Temperature, h.Precipitation, h.Snowfall, h.WindSpeed, h.WindDirection, h.CloudCover, h.Humidity, h.WeatherCode} {
-		if len(series) != len(h.Time) {
-			return response{}, false
-		}
+	if !aligned(h.Time, h.Temperature, h.Precipitation, h.Snowfall, h.WindSpeed, h.WindDirection, h.CloudCover, h.Humidity, h.WeatherCode) {
+		return nil, false
 	}
 	return response{
+		Source:        source,
 		Timezone:      up.Timezone,
 		Time:          h.Time,
 		Temperature:   h.Temperature,
@@ -380,4 +449,15 @@ func parseUpstream(raw []byte) (response, bool) {
 		Humidity:      h.Humidity,
 		WeatherCode:   h.WeatherCode,
 	}, true
+}
+
+// aligned reports whether there are hours, none of them null, and every series
+// has one value for each.
+func aligned(hours []*int64, series ...[]*float64) bool {
+	for _, s := range series {
+		if len(s) != len(hours) {
+			return false
+		}
+	}
+	return len(hours) > 0 && !slices.Contains(hours, nil)
 }
