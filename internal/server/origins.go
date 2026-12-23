@@ -110,7 +110,7 @@ func validateOriginCatalog(c OriginCatalog) error {
 		return n == nil || (strings.TrimSpace(n.SummaryKO) != "" && strings.TrimSpace(n.SummaryEN) != "" && strings.TrimSpace(n.SummaryJA) != "" && sourcesOK(n.Sources))
 	}
 	designations := map[string]map[string]bool{"IT": set("DOCG", "DOC", "IGT"), "ES": set("DO"), "AU": set("GI"), "DE": set("g.U."), "AT": set("DAC", "g.U."), "PT": set("DOP", "IGP"), "CL": set("DO"), "AR": set("IG"), "NZ": set("GI"), "ZA": set("WO")}
-	kinds := map[string]map[string]bool{"IT": set("MGA", "UGA", "Contrada", "Sottozona", "Vigna"), "ES": set("Subzona"), "AU": set("Region", "Subregion"), "DE": set("Einzellage"), "AT": set("Ried"), "PT": set("Sub-região"), "CL": set("Área"), "ZA": set("Ward")}
+	kinds := map[string]map[string]bool{"IT": set("MGA", "UGA", "Contrada", "Sottozona", "Vigna"), "ES": set("Subzona"), "AU": set("Region", "Subregion"), "AT": set("Ried"), "PT": set("Sub-região"), "CL": set("Área"), "ZA": set("Ward")}
 	boundaryOK := func(b *OriginBoundary, meaning string) bool {
 		return b == nil || (b.Meaning == meaning && b.License != "" && b.URL != "" && validOriginSource(b.Source))
 	}
