@@ -21,7 +21,7 @@ export const ATTRIBUTION: Record<string, string> = {
   aspect: "IGN RGE ALTI",
   terrain: "IGN RGE ALTI",
   "bordeaux-terrain": "IGN RGE ALTI",
-  "france-terrain-unified": "IGN RGE ALTI",
+  "france-terrain-unified": `IGN RGE ALTI · ${MAPZEN}`,
   "ava-terrain-napa": "USGS 3DEP",
   "ava-terrain-sonoma": "USGS 3DEP",
   "ava-terrain-willamette": "USGS 3DEP",

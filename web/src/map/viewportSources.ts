@@ -14,7 +14,7 @@ export const DATA_EXTENTS: Record<string, BBox> = {
   "/data/barolo-municipalities.geojson": [7.91, 44.58, 8.02, 44.65],
   "/data/barossa-subregions.geojson": [138.82, -34.78, 139.2, -34.35],
   "/data/barossa.geojson": [138.74, -34.81, 139.27, -34.3],
-  "/data/bordeaux-appellations.geojson": [-1.07, 44.38, 0.31, 45.46],
+  "/data/bordeaux-appellations.geojson": [-1.07, 44.38, 0.32, 45.46],
   "/data/chianti-classico-boundary.geojson": [11.12, 43.33, 11.56, 43.71],
   "/data/etna-doc-reference.geojson": [14.89, 37.58, 15.17, 37.91],
   "/data/galicia-boundary.geojson": [-8.95, 41.8, -6.73, 42.92],

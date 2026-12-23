@@ -1,5 +1,5 @@
 import { SOURCE_COLORS } from "./cartography";
-import {expect,it,afterEach} from 'vitest';
+import {expect,it,afterEach,vi} from 'vitest';
 import {EMPTY_LEGEND,visibleLegendRows} from './legend';
 import {setLocale,translate} from '../locale';
 afterEach(()=>setLocale('ko'));
@@ -112,4 +112,22 @@ it('matches the five Great Southern fills, labels and story links to the GI cata
   const rows=visibleLegendRows({layers:['great-southern-subregions-geography-fill'],avaRegions:[]},base,{});
   expect(rows[0].items).toEqual(areas.map(a=>[SOURCE_COLORS[a.color],a.name]));
  }
+});
+
+it('names only the denominations whose subzones the map shows, and close up only those in the middle',async()=>{
+ // No region lists several denominations in one file today, so give one the setting.
+ vi.resetModules();
+ const {REGIONS}=await import('../regions');
+ REGIONS['chianti-classico'].geographicalBoundaries!.legendOrigins={chianti:'Chianti','val-d-arno-di-sopra':'Valdarno di Sopra','barbera-d-asti':"Barbera d'Asti"};
+ const {readVisibleLegend,visibleLegendRows}=await import('./legend');
+ const layers=['italy-units-geography-fill'];
+ const labels=(visible:ReturnType<typeof readVisibleLegend>)=>visibleLegendRows(visible,'satellite',{}).flatMap(r=>r.items.map(([,label])=>label));
+ const read=(zoom:number,screen:string[],middle:string[])=>readVisibleLegend({
+  getZoom:()=>zoom, getLayer:(id:string)=>layers.includes(id)?{isHidden:()=>false}:undefined, getStyle:()=>({sources:{}}),
+  getContainer:()=>({clientWidth:900,clientHeight:600}),
+  queryRenderedFeatures:(box:unknown)=>(Array.isArray(box)?middle:screen).map(origin_id=>({layer:{id:layers[0]},properties:{origin_id}})),
+ } as unknown as MLMap);
+ expect(labels(read(10,['chianti','val-d-arno-di-sopra','chianti'],[]))).toEqual(['Chianti · Valdarno di Sopra']);
+ expect(labels(read(13,['chianti'],['chianti']))).toEqual(['Chianti']);
+ expect(labels(read(13.8,['barbera-d-asti'],[]))).toEqual([]); // Barbaresco with Tinella on the horizon
 });

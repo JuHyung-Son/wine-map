@@ -1,4 +1,4 @@
-import { useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { translate, useLocale } from "../locale";
 import {
   FIRST_WEATHER_DATE, formatSeasonDate, formatSunTime, FX_LEVELS, isIsoDate, isSeasonDate, lastWeatherDate, SEASON_DATES,
@@ -7,6 +7,7 @@ import {
 import { vintagePresets, weatherCondition } from "../map/weather";
 import type { FxLevel } from "../map/weatherParticles";
 import type { Weather } from "./useWeather";
+import type { WindStatus } from "./WindFlow";
 import "./SunlightControl.css";
 
 interface Props {
@@ -20,13 +21,19 @@ interface Props {
   lat: number;
   lng: number;
   narrow: boolean;
-  /** Extra sky layers; given a way to stop playback when they set the time. */
-  children?: (stopPlaying: () => void) => ReactNode;
+  windStatus: WindStatus;
 }
 
 const FX_LABELS: Record<FxLevel, string> = { on: "켬", lite: "라이트", off: "끔" };
+const WIND_NOTES: Record<WindStatus, string> = {
+  loading: "바람 불러오는 중…",
+  ready: "넓은 격자의 바람을 이어 그린 흐름입니다. 골짜기 바람은 나타나지 않습니다.",
+  missing: "이 시각의 바람 자료는 아직 없습니다.",
+  error: "바람을 불러올 수 없습니다.",
+  far: "지도를 확대하면 바람이 표시됩니다.",
+};
 
-export function SunlightControl({ state, view, onChange, weather, fx, now, bearing, lat, lng, narrow, children }: Props) {
+export function SunlightControl({ state, view, onChange, weather, fx, now, bearing, lat, lng, narrow, windStatus }: Props) {
   const locale = useLocale();
   const [playing, setPlaying] = useState(false);
   // Holds a half-typed date; the map keeps the last valid one.
@@ -61,28 +68,13 @@ export function SunlightControl({ state, view, onChange, weather, fx, now, beari
   return (
     <div className={narrow ? "sunlight narrow" : "sunlight"}>
       <button type="button" className="sunlight-toggle" aria-pressed={state.on}
-        title={translate("태양 방향에 따른 경사면 음영과 날씨")}
+        title={translate("날씨와 태양 방향에 따른 경사면 음영")}
         onClick={() => pick({ on: !state.on })}>
-        <span aria-hidden="true">☀</span> {translate("일조")}
+        <WeatherIcon /> {translate("날씨")}
       </button>
       {state.on && (
-        <div className="sunlight-card">
-          <div className={night ? "sunlight-readout sunlight-hint" : "sunlight-readout"}
-            title={translate("태양 방위 · 고도")}>
-            <svg className="sunlight-compass" viewBox="0 0 48 48" width="46" height="46"
-              aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="24" cy="24" r="22" />
-              <path d="M24 2v3M46 24h-3M24 46v-3M2 24h3" />
-              {night ? <path d="M15 25a9 9 0 0 1 18 0M10 25h28M18 30h12M21 35h6" strokeWidth="2" /> : (
-                <g transform={`rotate(${screenAngle} 24 24)`}>
-                  <circle cx="24" cy="10" r="4" fill="#ffbf36" />
-                  <path d="M17 10h1m12 0h1M19 5l1 1m8 8 1 1M29 5l-1 1m-8 8-1 1" />
-                  <path d="M24 16v9m-4-4 4 4 4-4" strokeWidth="2.5" />
-                </g>
-              )}
-            </svg>
-            <strong>{night ? translate("해가 지평선 아래") : translate(direction)} · {Math.round(elevation)}°</strong>
-          </div>
+        <div className="sunlight-card" role="region" aria-labelledby="sunlight-title">
+          <h2 id="sunlight-title">{translate("날씨")}</h2>
           <div className="sunlight-day">
             <button type="button" className="sunlight-live" aria-pressed={state.date === "live"}
               onClick={() => pick({ date: "live" })}>Live</button>
@@ -96,33 +88,12 @@ export function SunlightControl({ state, view, onChange, weather, fx, now, beari
               }}
               onBlur={() => setDraft(null)} />
           </div>
-          <div role="radiogroup" aria-label={translate("절기")}>
-            {SEASON_DATES.map(date => (
-              <label key={date}>
-                <input type="radio" name="sunlight-date" checked={state.date === date}
-                  onChange={() => pick({ date, minutes: view.minutes })} />
-                {formatSeasonDate(date, locale)}
-              </label>
-            ))}
-          </div>
           <div className="sunlight-events" role="group" aria-label={translate("빈티지 날씨")}>
             {vintagePresets(lat, lng, today).map(({ label, date, minutes }) => (
               <button key={date} type="button" title={date} aria-pressed={state.date === date}
                 onClick={() => pick({ date, minutes })}>{translate(label)}</button>
             ))}
           </div>
-          <div className="sunlight-time">
-            <label htmlFor="sunlight-slider">{translate("현지 태양시")} <strong aria-hidden="true">{time}</strong></label>
-            {!reduced && (
-              <button type="button" onClick={() => { if (!playing) setTime(view.minutes); setPlaying(!playing); }}>
-                <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span>{" "}
-                {playing ? translate("일시 정지") : translate("재생")}
-              </button>
-            )}
-          </div>
-          <input id="sunlight-slider" type="range" min={SUN_MIN} max={SUN_MAX} step={SUN_STEP}
-            value={view.minutes} aria-valuetext={time}
-            onChange={e => { setPlaying(false); setTime(e.currentTarget.valueAsNumber); }} />
           <WeatherSummary weather={weather} now={now} />
           {weather.status === "ready" && (
             <div className="sunlight-fx" role="group" aria-label={translate("날씨 효과")}>
@@ -133,10 +104,67 @@ export function SunlightControl({ state, view, onChange, weather, fx, now, beari
               ))}
             </div>
           )}
-          {children?.(() => setPlaying(false))}
+          {!isSeasonDate(view.date) && (
+            <div className="sunlight-flow">
+              <button type="button" aria-pressed={!!state.wind}
+                onClick={() => onChange({ ...state, wind: !state.wind })}>{translate("바람 흐름")}</button>
+              {state.wind && <p role="status">{translate(WIND_NOTES[windStatus])}</p>}
+            </div>
+          )}
+          <section className="sunlight-sun" aria-labelledby="sunlight-sun-title">
+            <div className="sunlight-sun-head">
+              <h3 id="sunlight-sun-title">{translate("태양 위치와 음영")}</h3>
+              <div className={night ? "sunlight-readout sunlight-hint" : "sunlight-readout"}
+                title={translate("태양 방위 · 고도")}>
+                <svg className="sunlight-compass" viewBox="0 0 48 48" width="34" height="34"
+                  aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="24" cy="24" r="22" />
+                  <path d="M24 2v3M46 24h-3M24 46v-3M2 24h3" />
+                  {night ? <path d="M15 25a9 9 0 0 1 18 0M10 25h28M18 30h12M21 35h6" strokeWidth="2" /> : (
+                    <g transform={`rotate(${screenAngle} 24 24)`}>
+                      <circle cx="24" cy="10" r="4" fill="#ffbf36" />
+                      <path d="M17 10h1m12 0h1M19 5l1 1m8 8 1 1M29 5l-1 1m-8 8-1 1" />
+                      <path d="M24 16v9m-4-4 4 4 4-4" strokeWidth="2.5" />
+                    </g>
+                  )}
+                </svg>
+                <strong>{night ? translate("해가 지평선 아래") : translate(direction)} · {Math.round(elevation)}°</strong>
+              </div>
+            </div>
+            <div role="radiogroup" aria-label={translate("절기")}>
+              {SEASON_DATES.map(date => (
+                <label key={date}>
+                  <input type="radio" name="sunlight-date" checked={state.date === date}
+                    onChange={() => pick({ date, minutes: view.minutes })} />
+                  {formatSeasonDate(date, locale)}
+                </label>
+              ))}
+            </div>
+            <div className="sunlight-time">
+              <label htmlFor="sunlight-slider">{translate("현지 태양시")} <strong aria-hidden="true">{time}</strong></label>
+              {!reduced && (
+                <button type="button" onClick={() => { if (!playing) setTime(view.minutes); setPlaying(!playing); }}>
+                  <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span>{" "}
+                  {playing ? translate("일시 정지") : translate("재생")}
+                </button>
+              )}
+            </div>
+            <input id="sunlight-slider" type="range" min={SUN_MIN} max={SUN_MAX} step={SUN_STEP}
+              value={view.minutes} aria-valuetext={time}
+              onChange={e => { setPlaying(false); setTime(e.currentTarget.valueAsNumber); }} />
+          </section>
         </div>
       )}
     </div>
+  );
+}
+
+function WeatherIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path className="sunlight-icon-sun" d="M9 2v1.5M3.3 4.3l1 1M1.5 10H3M14.7 4.3l-1 1M5.6 12.4A4 4 0 1 1 12.7 9" />
+      <path d="M9 20a3.5 3.5 0 0 1-.3-7 5 5 0 0 1 9.5.8A3.1 3.1 0 0 1 18 20Z" />
+    </svg>
   );
 }
 

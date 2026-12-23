@@ -32,7 +32,7 @@ const (
 
 // maxZooms stops wide extents early (the whole of Germany at z13 would be about 40,000 tiles) and
 // Portugal and Madeira at the detail of the 25 m EU-DEM. web/src/regions/*.ts sets the same maxzoom.
-var maxZooms = map[string]uint8{"germany": 11, "portugal": 12, "madeira": 12, "mendoza": 12, "chile-wine": 11, "argentina-wine": 10, "south-africa": 11}
+var maxZooms = map[string]uint8{"germany": 11, "portugal": 12, "madeira": 12, "mendoza": 12, "chile-wine": 11, "argentina-wine": 10, "south-africa": 11, "france-base": 12}
 
 func main() {
 	regions := os.Args[1:]
@@ -64,6 +64,7 @@ func main() {
 		"swartland":      {17.6, -34.2, 19.5, -32.5},
 		"walker-bay":     {18.6, -35.1, 20.1, -33.8},
 		"south-africa":   {16, -35.3, 33.4, -21.7},
+		"france-base":    {-2.07, 41.40, 9.60, 49.42}, // Input of cmd/france-terrain-unified, not served.
 	}
 	for _, region := range regions {
 		bounds, ok := extents[region]
@@ -90,6 +91,11 @@ func build(region string, bounds [4]float64) error {
 	}
 	for z := uint8(5); z <= maxzoom; z++ {
 		x0, y0, x1, y1 := tiles.Range(z, bounds[0], bounds[1], bounds[2], bounds[3])
+		if region == "france-base" && z > 5 {
+			// Four of these make one 512 px tile of the zoom below, so cover those whole.
+			x0, y0, x1, y1 = tiles.Range(z-1, bounds[0], bounds[1], bounds[2], bounds[3])
+			x0, y0, x1, y1 = 2*x0, 2*y0, 2*x1+1, 2*y1+1
+		}
 		for x := x0; x <= x1; x++ {
 			for y := y0; y <= y1; y++ {
 				addresses = append(addresses, tiles.Tile{Z: z, X: x, Y: y})
@@ -134,16 +140,24 @@ func build(region string, bounds [4]float64) error {
 		name = "Great Southern"
 	}
 	w.Metadata = map[string]any{"name": name + " terrain", "encoding": "terrarium", "attribution": "Mapzen Terrain Tiles · USGS SRTM/GMTED2010 · NOAA ETOPO1"}
-	for _, t := range addresses {
-		data, err := os.ReadFile(filename(t))
-		if err != nil {
-			return err
+	for chunk := range slices.Chunk(addresses, 256) {
+		data, errs := make([][]byte, len(chunk)), make([]error, len(chunk))
+		var wg sync.WaitGroup
+		for i, t := range chunk {
+			wg.Go(func() {
+				if data[i], errs[i] = os.ReadFile(filename(t)); errs[i] == nil {
+					data[i], errs[i] = despike(data[i], t)
+				}
+			})
 		}
-		if data, err = despike(data, t); err != nil {
-			return err
-		}
-		if err := w.Add(t, data); err != nil {
-			return err
+		wg.Wait()
+		for i, t := range chunk {
+			if errs[i] != nil {
+				return errs[i]
+			}
+			if err := w.Add(t, data[i]); err != nil {
+				return err
+			}
 		}
 	}
 	if err := w.Finish(output + ".tmp"); err != nil {

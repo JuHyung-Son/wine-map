@@ -111,10 +111,10 @@ describe("sunlight controls", () => {
   it("round-trips the extras and ignores unknown ones", () => {
     const base = defaultSunlight(47);
     expect(writeSkyParam(base)).toBe("");
-    for (const extras of [{ wind: true }, { cyclones: true, fx: "off" }, { wind: true, cyclones: true, fx: "lite" }] as const) {
+    for (const extras of [{ wind: true }, { fx: "off" }, { wind: true, fx: "lite" }] as const) {
       expect(readSkyParam(writeSkyParam({ ...base, ...extras }))).toEqual(extras);
     }
-    expect(readSkyParam("wind.max.<x>")).toEqual({ wind: true });
+    expect(readSkyParam("wind.cyclones.max.<x>")).toEqual({ wind: true });
     expect(readSkyParam(null)).toEqual({});
   });
 

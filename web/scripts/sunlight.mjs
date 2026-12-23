@@ -10,11 +10,11 @@ const layer = "sunlight-hillshade";
 const errors = [];
 try {
   for (const [region, lang, name, center] of [
-    ["burgundy", "en", "Sunlight", [4.95, 47.16]],
-    ["barolo", "ko", "일조", [7.94, 44.61]],
-    ["priorat", "ja", "日照", [0.81, 41.19]],
-    ["napa", "en", "Sunlight", [-122.42, 38.49]],
-    ["barossa", "ko", "일조", [138.98, -34.53]],
+    ["burgundy", "en", "Weather", [4.95, 47.16]],
+    ["barolo", "ko", "날씨", [7.94, 44.61]],
+    ["priorat", "ja", "天気", [0.81, 41.19]],
+    ["napa", "en", "Weather", [-122.42, 38.49]],
+    ["barossa", "ko", "날씨", [138.98, -34.53]],
   ].filter(([region]) => !only || only.split(",").includes(region))) {
     const mobile = lang !== "en";
     const page = await browser.newPage({ viewport: mobile ? { width: 390, height: 844 } : { width: 1220, height: 800 } });

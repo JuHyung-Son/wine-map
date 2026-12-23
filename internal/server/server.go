@@ -167,7 +167,7 @@ func Open(dataDir, webDir string) (*Server, error) {
 	s.terrainArchives = map[string]terrainArchive{
 		"terrain":                   {tileSize: tiles.TerrainSize, attribution: "IGN RGE ALTI"},
 		"bordeaux-terrain":          {tileSize: tiles.TerrainSize, attribution: "IGN RGE ALTI"},
-		"france-terrain-unified":    {tileSize: tiles.TerrainSize, attribution: "IGN RGE ALTI"},
+		"france-terrain-unified":    {tileSize: tiles.TerrainSize, attribution: "IGN RGE ALTI · Mapzen Terrain Tiles"},
 		"ava-terrain-napa":          {tileSize: 512, attribution: "USGS 3DEP"},
 		"ava-terrain-sonoma":        {tileSize: 512, attribution: "USGS 3DEP"},
 		"ava-terrain-willamette":    {tileSize: 512, attribution: "USGS 3DEP"},

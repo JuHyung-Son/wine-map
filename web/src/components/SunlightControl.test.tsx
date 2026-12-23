@@ -19,7 +19,7 @@ const ready = (instant: string, sample: Partial<Extract<Weather, { status: "read
 function render(on: boolean, reduced = false, minutes = 360, bearing = 0, extra: Partial<Parameters<typeof SunlightControl>[0]> = {}) {
   vi.stubGlobal("window", { matchMedia: () => ({ matches: reduced }) });
   const state = { ...defaultSunlight(-34), on, date: "0621", minutes } as const;
-  return renderToStaticMarkup(<SunlightControl state={state} view={state} weather={{ status: "none" }} fx="lite" now={NOW}
+  return renderToStaticMarkup(<SunlightControl state={state} view={state} weather={{ status: "none" }} fx="lite" now={NOW} windStatus="far"
     onChange={() => {}} bearing={bearing} lat={-34} lng={139} narrow {...extra} />);
 }
 
@@ -30,9 +30,9 @@ it("keeps the date and slider out of the tab order while disabled", () => {
 });
 
 it.each([
-  ["ko", "일조", "6월 21일", "현지 태양시", "해가 지평선 아래"],
-  ["en", "Sunlight", "Jun 21", "Local solar time", "Sun below horizon"],
-  ["ja", "日照", "6月21日", "現地太陽時", "太陽が地平線の下"],
+  ["ko", "날씨", "태양 위치와 음영", "6월 21일", "현지 태양시", "해가 지평선 아래"],
+  ["en", "Weather", "Sun position and shading", "Jun 21", "Local solar time", "Sun below horizon"],
+  ["ja", "天気", "太陽の位置と陰影", "6月21日", "現地太陽時", "太陽が地平線の下"],
 ] as const)("renders solar-time controls and the winter hint in %s", (locale, ...labels) => {
   setLocale(locale);
   const html = render(true);
@@ -93,7 +93,7 @@ it.each([
 ] as const)("gives a daily value its date but no clock in %s", (locale, date, note) => {
   setLocale(locale);
   const html = render(true, false, 720, 0, { weather: ready("1985-07-14T00:00:00Z", { resolution: "daily", precipitation: 24 }) });
-  const summary = html.slice(html.indexOf("sunlight-weather-head"));
+  const summary = html.slice(html.indexOf("sunlight-weather-head"), html.indexOf("sunlight-sun-title"));
   expect(summary).toContain(date);
   expect(summary).toContain(note);
   expect(summary).toContain("24.0 mm");
@@ -121,4 +121,21 @@ it("says so when the weather is unavailable and hides the effect buttons", () =>
   const html = render(true, false, 720, 0, { weather: { status: "error" } });
   expect(html).toContain("Weather is unavailable.");
   expect(html).not.toContain("Weather effects");
+});
+
+it("offers wind only for a dated moment, and explains it once on", () => {
+  setLocale("en");
+  expect(render(true)).not.toContain("Wind flow");
+  const dated = { ...defaultSunlight(-34), on: true, date: "2003-08-12", minutes: 720 } as const;
+  expect(render(true, false, 720, 0, { state: dated, view: dated })).toContain("Wind flow");
+  const windy = { ...dated, wind: true };
+  expect(render(true, false, 720, 0, { state: windy, view: windy })).toContain("Zoom in to see the wind.");
+});
+
+it.each([
+  ["ko", "이 시각의 바람 자료는 아직 없습니다."], ["en", "No wind data for this time yet."], ["ja", "この時刻の風のデータはまだありません。"],
+] as const)("says when nobody has wind for the moment in %s", (locale, note) => {
+  setLocale(locale);
+  const state = { ...defaultSunlight(-34), on: true, date: "2021-04-08", minutes: 720, wind: true } as const;
+  expect(render(true, false, 720, 0, { state, view: state, windStatus: "missing" })).toContain(note);
 });
