@@ -11,7 +11,7 @@ export function OriginClassification({ example,onPickUnit }: { example: OriginEx
   return <div className="origin-example">
     <h3>{example.name}</h3>
     <dl className="origin-facts">
-      <div><dt>{translate("원산지 분류")}</dt><dd><strong>{example.designation}</strong><span>{euOriginScheme(example.designation)}</span></dd></div>
+      <div><dt>{translate("원산지 분류")}</dt><dd><strong>{example.designation}</strong><span>{euOriginScheme(example)}</span></dd></div>
       <div><dt>{translate("지리 구분")}</dt><dd><strong>{example.geography.term}</strong><p>{translate(example.geography.description)}</p></dd></div>
       <div><dt>{translate("와인별 규정")}</dt><dd><strong>{example.wine.terms.join(" · ")}</strong><p>{translate(example.wine.description)}</p></dd></div>
     </dl>

@@ -1,5 +1,6 @@
 import type { FeatureKind } from "./MapView";
 import { translate } from "../locale";
+import { ORIGIN_CATALOG, ORIGINS, type OriginBoundary } from "../origins";
 import { REGION_LIST } from "../regions";
 import { FRANCE_OVERVIEW_END } from "./franceLayers";
 
@@ -38,6 +39,23 @@ function franceHit(feats: readonly MapFeature[], zoom: number): MapHit | null {
   if (zoom >= FRANCE_OVERVIEW_END) return { kind: "fr", id: String(p.id), name: String(p.name) };
   const region = REGION_LIST.find(r => r.id === p.region);
   return region ? { kind: "region", id: region.id, name: region.name } : null;
+}
+
+const UNITS = new Map(ORIGIN_CATALOG.units.map(u => [u.id, u]));
+const extent = (b?: OriginBoundary | null) => b?.bbox ? (b.bbox[2] - b.bbox[0]) * (b.bbox[3] - b.bbox[1]) : Infinity;
+
+/** Another origin that is drawn inside a wide unit, such as Brunello di Montalcino in Chianti Colli Senesi. */
+function originInside(feats: readonly MapFeature[], unitId: string): MapHit | null {
+  const unit = UNITS.get(unitId);
+  let size = extent(unit?.boundary), inside: MapFeature | undefined;
+  if (!unit || size === Infinity) return null;
+  for (const f of feats) {
+    const id = props(f).origin_id;
+    if (!f.layer.id.endsWith("-boundary-fill") || !id || id === unit.origin_id) continue;
+    const own = extent(ORIGINS[id]?.boundary);
+    if (own < size) { size = own; inside = f; }
+  }
+  return inside ? { kind: "origin", id: props(inside).origin_id, name: props(inside).name } : null;
 }
 
 const AVA_LABEL_LAYERS = ["ava-parent-label", "ava-selected-label", "ava-label"] as const;
@@ -134,6 +152,8 @@ export function chooseMapHit(feats: readonly MapFeature[], q: HitQuery): MapHit 
     if (!f) continue;
     // The basin interior is a hit target, but it must not cover an AOC.
     if (layer.endsWith("-geography-fill") && france) continue;
+    const inside = layer.endsWith("-geography-fill") && originInside(feats, String(props(f).id));
+    if (inside) return inside;
     return { kind: "origin-unit", id: String(props(f).id), name: String(props(f).name) };
   }
   const priorat = top("priorat-paratge-fill") ?? top("priorat-fill");

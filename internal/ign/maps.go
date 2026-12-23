@@ -25,6 +25,10 @@ var galiciaView = [4]float64{-9.7, 39.4, -5.8, 45.3}
 var mapProviders = map[string]mapProvider{
 	// it-toscana-imagery stays PNG: outside the region it is transparent, and JPEG would paint white over the overview (checked 2026-12-22).
 	"italy-plan":          {osmHost, "", "", "image/png", 19, [4]float64{6.6, 35.4, 18.6, 47.2}},
+	"germany-plan":        {osmHost, "", "", "image/png", 19, [4]float64{6.2, 47.4, 15.1, 52.6}},
+	"austria-plan":        {osmHost, "", "", "image/png", 19, [4]float64{9.3, 46.2, 17.4, 49.2}},
+	"pt-plan":             {osmHost, "", "", "image/png", 19, [4]float64{-31.4, 32.4, -6.1, 42.2}},
+	"south-america-plan":  {osmHost, "", "", "image/png", 19, [4]float64{-110, -47, -61, -21}},
 	"au-plan":             {osmHost, "", "", "image/png", 19, [4]float64{112.5, -45, 152.5, -13.5}},
 	"it-piemonte-imagery": {"https://geomap.reteunitaria.piemonte.it", "/mapproxy/service", "rp_ortofoto_2010", "image/jpeg", 18, [4]float64{7.5, 44.2, 8.6, 45.1}},
 	"it-toscana-imagery":  {"https://www502.regione.toscana.it", "/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt", "rt_ofc.5k21.32bit", "image/png", 19, [4]float64{10.5, 42.9, 12.0, 44.1}},

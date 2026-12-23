@@ -4,7 +4,7 @@ import { infoPath } from "./pages/regionGuides";
 import { REGIONS, type RegionId } from "./regions";
 
 /** Wine-producing country of a mapped region. Fixed labels only; not the visitor's location. */
-export const VISIT_COUNTRIES = ["france", "italy", "spain", "united_states", "australia"] as const;
+export const VISIT_COUNTRIES = ["france", "italy", "spain", "portugal", "germany", "austria", "united_states", "chile", "argentina", "australia"] as const;
 export type VisitCountry = (typeof VISIT_COUNTRIES)[number];
 
 const COUNTRY = {
@@ -36,6 +36,33 @@ const COUNTRY = {
   "walla-walla": "united_states",
   "finger-lakes": "united_states",
   "us-ava": "united_states",
+  mosel: "germany",
+  pfalz: "germany",
+  rheinhessen: "germany",
+  nahe: "germany",
+  ahr: "germany",
+  mittelrhein: "germany",
+  germany: "germany",
+  douro: "portugal",
+  "vinho-verde": "portugal",
+  dao: "portugal",
+  madeira: "portugal",
+  portugal: "portugal",
+  wachau: "austria",
+  kamptal: "austria",
+  kremstal: "austria",
+  austria: "austria",
+  montalcino: "italy",
+  bolgheri: "italy",
+  "alto-adige": "italy",
+  valpolicella: "italy",
+  "italy-wine": "italy",
+  maipo: "chile",
+  colchagua: "chile",
+  "chile-wine": "chile",
+  "uco-valley": "argentina",
+  mendoza: "argentina",
+  "argentina-wine": "argentina",
   alsace: "france",
   beaujolais: "france",
   loire: "france",

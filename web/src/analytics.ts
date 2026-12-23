@@ -46,7 +46,7 @@ const CATEGORIES: Record<string, readonly string[]> = {
   pin_count_bucket: ["0", "1", "2-5", "6-20", "21-50"],
   link_format: ["short", "legacy"],
   guide_step: ["welcome", "search", "regions", "details", "layers", "terrain", "image", "scenes", "video", "help"],
-  country: ["france", "italy", "spain", "united_states", "australia"],
+  country: ["france", "italy", "spain", "portugal", "germany", "austria", "united_states", "chile", "argentina", "australia"],
   page: ["map"],
   page_type: PAGE_TYPES,
   page_lang: ["ko", "en", "ja"],

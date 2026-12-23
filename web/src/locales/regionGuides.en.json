@@ -2566,6 +2566,627 @@
         }
       ],
       "limitations": "Simone Popov and Ben Baranowski’s Galicia V.2 supplies four DO outlines and all ten approximate subzone boundaries. The Rías Baixas outline comes from the 2014 MAPA map. The subzones shown here cover only part of each of the two DOs. These reference maps cannot establish current legal boundaries, vineyard eligibility or ownership."
+    },
+    "montalcino": {
+      "title": "Montalcino wine map: Brunello and its three neighbours",
+      "description": "Explore Brunello di Montalcino DOCG with Rosso di Montalcino, Moscadello and Sant'Antimo on an interactive map.",
+      "intro": "Montalcino is a hill town in Tuscany, about 40 km south of Siena, and the home of Brunello di Montalcino DOCG. The wine zone is roughly square and bounded by three rivers: the Ombrone, the Asso and the Orcia.",
+      "sections": [
+        {
+          "title": "One town, four names",
+          "text": "The map shows Brunello di Montalcino, Rosso di Montalcino, Moscadello di Montalcino and Sant'Antimo. Their zones overlap, so wines under more than one name can come from the same place. The colours separate the DOCG and DOC labels; they do not rank the land."
+        },
+        {
+          "title": "From 120 to 650 metres",
+          "text": "The Consorzio describes vineyards from about 120 metres above sea level on the valley floor to 650 metres near Poggio della Civitella. Soils are fairly loose at the bottom and stony higher up, where marl and limestone have broken down. Turn on 3D to see the difference in height."
+        },
+        {
+          "title": "Dry weather and Mount Amiata",
+          "text": "The climate is Mediterranean and generally dry, with about 700 mm of rain a year, mostly in spring and late autumn. Mount Amiata, to the south, shelters the area from storms and hail."
+        },
+        {
+          "title": "Most of the zone is not vineyard",
+          "text": "The Consorzio gives the wine zone as 24,000 hectares, with only about 15% of it planted to vines."
+        }
+      ],
+      "limitations": "Outlines are simplified for the map, and the production rules take precedence. They do not show vineyards or ownership, and producers in this region are not yet listed."
+    },
+    "bolgheri": {
+      "title": "Bolgheri wine map: Bolgheri DOC and Sassicaia",
+      "description": "Explore Bolgheri DOC, Bolgheri Sassicaia and the neighbouring appellations of the Tuscan coast on an interactive map.",
+      "intro": "Bolgheri is a DOC on the Tuscan coast, in the municipality of Castagneto Carducci. Its rules are built around red wines from international grape varieties.",
+      "sections": [
+        {
+          "title": "East of the old Via Aurelia",
+          "text": "The production rules place the zone in Castagneto Carducci, in the province of Livorno, and leave out the land west of the old route of the Aurelia state road. The strip next to the sea is therefore outside the DOC."
+        },
+        {
+          "title": "Up to 100% Cabernet or Merlot",
+          "text": "Rosso and Superiore may contain up to 100% Cabernet Sauvignon, Merlot or Cabernet Franc, and up to 50% each of Syrah and Sangiovese. Superiore ages for at least two years from 1 January after the harvest, including at least one year in oak."
+        },
+        {
+          "title": "Plain and hills",
+          "text": "The rules describe 27 soil units with textures from sandy to clayey. The average temperature is 14.5°C and rainfall is 584 mm a year. The hills behind the plain reach roughly 250 to 400 metres."
+        },
+        {
+          "title": "The neighbours",
+          "text": "The map also shows Terratico di Bibbona to the north, and Val di Cornia and Suvereto to the south. These are separate names, not parts of Bolgheri."
+        }
+      ],
+      "limitations": "Outlines are simplified for the map, and the production rules take precedence. They do not show vineyards or ownership, and producers in this region are not yet listed."
+    },
+    "alto-adige": {
+      "title": "Alto Adige wine map: 86 geographical units (UGA)",
+      "description": "Explore Alto Adige (Südtirol) DOC and the outlines of its 86 UGA on an interactive map, with vineyards from 220 to over 1,000 metres.",
+      "intro": "Alto Adige lies in the province of Bolzano, at Italy's northern edge. In German it is called Südtirol, and both languages appear on its wine labels.",
+      "sections": [
+        {
+          "title": "86 UGA and six subzones",
+          "text": "Zoom in to see the names and outlines of the 86 additional geographical units (UGA). Some sit inside another, as Gries-Moritzing does in Gries. They are not quality ranks. Separately, the production rules name the subzones Colli di Bolzano, Meranese, Santa Maddalena, Terlano, Valle Isarco and Valle Venosta, which the map does not draw yet."
+        },
+        {
+          "title": "From 220 to over 1,000 metres",
+          "text": "Vineyards run from about 220 metres to more than 1,000 metres above sea level: 29% of the area lies at 220–300 metres, 57% at 300–500 metres and 14% higher still. Turn on 3D to compare the valley floors with the slopes."
+        },
+        {
+          "title": "Volcanic rock to Dolomite limestone",
+          "text": "Volcanic porphyry is common between Merano and Bolzano. The northern valleys have rock with quartz and mica, while the south has calcareous soils from dolomite."
+        },
+        {
+          "title": "Warm days, cool nights",
+          "text": "Day and night temperatures can differ by about 15°C in the growing season. Rainfall is about 860 mm a year in the south and 450–600 mm in the north. The rules describe 20 grape varieties growing in this climate."
+        }
+      ],
+      "limitations": "Outlines are simplified for the map, and the production rules take precedence. The Lago di Caldaro outline is approximate: it follows whole municipalities and can be wider than the real zone. They do not show vineyards or ownership, and producers in this region are not yet listed."
+    },
+    "valpolicella": {
+      "title": "Valpolicella wine map: Amarone and its valleys",
+      "description": "Explore the valleys of Valpolicella and the zones of Valpolicella, Ripasso, Amarone and Recioto on an interactive map.",
+      "intro": "Valpolicella lies north of Verona, in the Veneto. Its valleys run north to south and fan out from the city.",
+      "sections": [
+        {
+          "title": "Four names",
+          "text": "The map shows Valpolicella DOC and Valpolicella Ripasso DOC, with Amarone della Valpolicella DOCG and Recioto della Valpolicella DOCG. Their zones overlap, so the names tell you more about the kind of wine than about the place."
+        },
+        {
+          "title": "Three areas",
+          "text": "The Consorzio divides production into Classica, Valpantena and the wider Valpolicella DOC area. It counts 19 municipalities, five in Classica and 14 in the DOC area. The three areas are not drawn separately on the map yet."
+        },
+        {
+          "title": "Follow the valleys",
+          "text": "Classica takes in the valleys of Fumane, Marano and Negrar. Further east, beyond Valpantena, come the valleys of Mezzane, Illasi and Tramigna. Turn on 3D to see which way they run."
+        },
+        {
+          "title": "Mountains, hills and valley floor",
+          "text": "The Lessini mountains to the north are limestone. Most vines grow on the hills below them, and the valley floor is the lowest part."
+        }
+      ],
+      "limitations": "Outlines are simplified for the map, and the production rules take precedence. All outlines here are approximate: they follow whole municipalities and can be wider than the real zone. They do not show vineyards or ownership, and producers in this region are not yet listed."
+    },
+    "italy-wine-map": {
+      "title": "Italy wine map: DOCG, DOC and IGT zones",
+      "description": "Explore DOCG, DOC and IGT boundaries across Italy, from Piedmont to Sicily, on one interactive wine map.",
+      "intro": "This map gathers the Italian appellations that do not have a region page of their own. Zoom in and select a name to open its details and sources.",
+      "sections": [
+        {
+          "title": "DOCG, DOC and IGT",
+          "text": "DOCG and DOC are the Italian terms for wines in the EU's protected designation of origin scheme (PDO). IGT belongs to the protected geographical indication scheme (PGI). The colours separate these terms; they do not rank taste or quality."
+        },
+        {
+          "title": "Zones that overlap",
+          "text": "One town often belongs to several appellations. The map draws large zones first and puts small ones on top. Names that cover most of a region, and all IGTs, appear as outlines only."
+        },
+        {
+          "title": "Two kinds of source",
+          "text": "Where a regional government publishes its production zones, the map uses them. Elsewhere it uses an EU-wide PDO dataset published with a 2022 paper. That dataset turns documents checked up to 4 November 2021 into outlines of whole municipalities and contains no IGTs. Of the 394 names on this map, 103 have a regional outline and 291 an approximate one."
+        },
+        {
+          "title": "Subzones of Chianti",
+          "text": "Zoom in to see 12 subzones (sottozone) as well: eight in Chianti, including Rufina and Colli Senesi, two in Valdarno di Sopra and two in Barbera d'Asti."
+        }
+      ],
+      "limitations": "Approximate outlines include whole municipalities, so they can be wider than the real production zone. Most changes since November 2021 are missing, and so are most IGTs: only five, all in Tuscany, are shown. The map does not show vineyards or ownership, and producers are not yet listed."
+    },
+    "douro": {
+      "title": "Douro wine map: three sub-regions and the home of Port",
+      "h1": "Reading the three Douro sub-regions along the river",
+      "description": "Compare Baixo Corgo, Cima Corgo and Douro Superior on a 3D map. See why Douro and Porto share one area, and how vineyards are cut into steep schist slopes.",
+      "intro": "Wine from this valley is labelled Douro or Porto. Both origins cover exactly the same area, so the map draws one outline for the two. Start in the west and follow the river through a basin ringed by mountains in north-east Portugal.",
+      "sections": [
+        {
+          "title": "From Baixo Corgo to Douro Superior",
+          "text": "The rules divide the region into three. Baixo Corgo lies in the west, Cima Corgo in the middle, and Douro Superior runs to the Spanish border. The gap between day and night temperatures is widest near the border at Barca d'Alva and narrowest in the west at Fontelo. Mean annual temperatures range from 11.8 to 16.5 °C, and most rain falls in December and January."
+        },
+        {
+          "title": "Vineyards cut into the slope",
+          "text": "Most soils come from schist, with some granite. On steep ground you will find walled terraces (socalcos), earth-banked terraces (patamares) and rows planted straight up the hill (vinha ao alto). Tilt the 3D map to see how far the slopes rise above the river."
+        },
+        {
+          "title": "Several wines from one area",
+          "text": "The Douro name covers still and sparkling wines and a fortified Moscatel do Douro. Red grapes include Touriga Nacional, Touriga Franca and Tinta Barroca; whites include Viosinho, Rabigato and Gouveio. Duriense, a geographical indication (IGP), covers the same ground."
+        }
+      ],
+      "limitations": "The boundaries join the freguesias (Portugal’s smallest administrative units) named in the production rules, taken from the administrative map of the national mapping agency, DGT. They do not show planted land or ownership, and the map cannot confirm a legal boundary. A freguesia that the rules include only in part is drawn whole, and estates named below that level are not drawn."
+    },
+    "vinho-verde": {
+      "title": "Vinho Verde wine map: nine sub-regions compared",
+      "h1": "Reading the Atlantic valleys of Vinho Verde",
+      "description": "Compare the nine Vinho Verde sub-regions on a map: valleys open to the Atlantic, sheltered Monção e Melgaço, granite soils and the grapes grown there.",
+      "intro": "Vinho Verde fills the north-west corner of Portugal. The land opens towards the Atlantic like an amphitheatre, and river valleys run inland from the coast. Select each of the nine sub-regions to compare how far they lie from the sea.",
+      "sections": [
+        {
+          "title": "Valleys close to the sea",
+          "text": "Lima, Cávado and Ave are named after their rivers. The region gets about 1,200 mm of rain a year, mostly in winter and spring, and most vineyards lie below 700 m. Look for the way these three valleys open to the coast."
+        },
+        {
+          "title": "Monção e Melgaço in the north",
+          "text": "Monção e Melgaço sits south of the river Minho, which forms the border with Spain. It is more sheltered from the Atlantic and is known for Alvarinho. Across the river is Rías Baixas in Galicia, where the same grape is called Albariño."
+        },
+        {
+          "title": "Granite soils and grapes",
+          "text": "Most soils come from granite, crossed by two narrow bands of schist. White grapes include Alvarinho, Loureiro, Arinto (Pedernã), Trajadura, Avesso and Azal, and Vinhão is a leading red. The region makes rosé, red and sparkling wine as well as white. Minho, a geographical indication (IGP), covers the same area."
+        }
+      ],
+      "limitations": "The boundaries join the freguesias (Portugal’s smallest administrative units) named in the production rules, taken from the administrative map of the national mapping agency, DGT. They do not show planted land or ownership, and the map cannot confirm a legal boundary. Some municipalities in the rules belong to none of the nine sub-regions, so the map leaves gaps between them."
+    },
+    "dao": {
+      "title": "Dão wine map: seven sub-regions ringed by mountains",
+      "h1": "Reading the Dão between its mountains and rivers",
+      "description": "Compare the seven Dão sub-regions and neighbouring Lafões on a map, with the mountains around them, the granite soils, Touriga Nacional and Encruzado.",
+      "intro": "Mountains shut in the Dão on every side: Caramulo to the west, Buçaco to the south, Nave to the north and the Serra da Estrela to the east. Find that high ground first on the 3D map, then look at the vineyards it encloses.",
+      "sections": [
+        {
+          "title": "Shaped by mountains and rivers",
+          "text": "The rivers Dão and Mondego cut through a block of granite. Most soils come from that granite, and some from schist. Winters are cold and wet; summers are hot and very dry."
+        },
+        {
+          "title": "Seven sub-regions",
+          "text": "Serra da Estrela and Alva lie to the east and south, and Besteiros to the west. Silgueiros, Terras de Senhorim and Terras de Azurara sit together in the middle, with Castendo to the north-east. Zoom in to see each name and boundary."
+        },
+        {
+          "title": "Grapes and neighbours",
+          "text": "Reds include Touriga Nacional, Alfrocheiro and Jaen; whites include Encruzado and Bical. Lafões, on the north-west side, is a separate origin (DOP). Terras do Dão is a wider geographical indication (IGP) that takes in both, so the map draws only its outline."
+        }
+      ],
+      "limitations": "The boundaries join the freguesias (Portugal’s smallest administrative units) named in the production rules, taken from the administrative map of the national mapping agency, DGT. They do not show planted land or ownership, and the map cannot confirm a legal boundary. A freguesia that the rules include only in part is drawn whole."
+    },
+    "madeira": {
+      "title": "Madeira wine map: terraces and ageing on two islands",
+      "h1": "Reading the slopes and terraces of Madeira",
+      "description": "See Madeira and Porto Santo on a 3D map, with terraced basalt slopes, how each grape relates to sweetness, and ageing by estufagem and canteiro.",
+      "intro": "Madeira wine comes from two Atlantic islands, Madeira and Porto Santo, which cover about 741 and 43 square kilometres. Tilt the map to see how steeply the ground climbs from the coast to the peaks.",
+      "sections": [
+        {
+          "title": "Terraces on basalt",
+          "text": "The soils come from basalt and are acidic. Growers built narrow walled terraces called poios on the steep ground. Machines are hard to use here, so most work is done by hand. Vines are trained overhead on a latada or along a trellis."
+        },
+        {
+          "title": "Grapes and sweetness",
+          "text": "Sercial makes dry wine, Verdelho medium dry, Boal medium sweet and Malvasia sweet. Terrantez and Tinta Negra are also used."
+        },
+        {
+          "title": "Aged with heat and time",
+          "text": "Madeira is fortified and reaches 17 to 22% alcohol. In estufagem, the wine is kept at up to 50 °C for at least 90 days. Canteiro wines spend at least two years in wood and can be sold only 36 months after the last fortification."
+        },
+        {
+          "title": "Why there is one outline",
+          "text": "Three names cover the whole of both islands: Madeira for the fortified wine, the Madeirense origin and the Terras Madeirenses geographical indication. That is why you see a single outline."
+        }
+      ],
+      "limitations": "The boundaries join the freguesias (Portugal’s smallest administrative units) named in the production rules, taken from the administrative map of the national mapping agency, DGT. They do not show planted land or ownership, and the map cannot confirm a legal boundary."
+    },
+    "portugal-wine-regions": {
+      "title": "Portugal wine map: 30 DOPs and 14 IGPs",
+      "h1": "Reading the wine origins of Portugal on one map",
+      "description": "See Portugal’s 30 wine DOPs and 14 IGPs on one map: the eight sub-regions of Alentejo, the small origins around Lisbon, and the Azores.",
+      "intro": "Portugal has 30 protected designations of origin (DOP) and 14 protected geographical indications (IGP) for wine. Douro, Vinho Verde, Dão and Madeira have their own entries in the menu. This map brings the rest together.",
+      "sections": [
+        {
+          "title": "How to read DOP and IGP together",
+          "text": "A filled area is a DOP; an outline alone is an IGP. The same ground can belong to both. Bairrada DOP, for example, lies inside the wider Beira Atlântico IGP. Colours separate the regions and do not rank them."
+        },
+        {
+          "title": "Eight sub-regions of Alentejo",
+          "text": "Alentejo DOP, in the south, has Portalegre, Borba, Redondo, Reguengos, Vidigueira, Évora, Granja-Amareleja and Moura. Portalegre stands apart in the north, while the other seven adjoin one another. Work your way down to Moura in the south-east."
+        },
+        {
+          "title": "Small origins around Lisbon",
+          "text": "Bucelas, Carcavelos and Colares are small DOPs close to Lisbon. Arruda, Alenquer, Torres Vedras, Óbidos and Encostas d'Aire continue to the north. South of the Tagus, Setúbal and Palmela share the same production area."
+        },
+        {
+          "title": "The Azores",
+          "text": "Pico, Graciosa and Biscoitos are DOPs in the Azores, in the middle of the Atlantic. The rules also set a height limit: 100 m for Pico and Biscoitos, 150 m for Graciosa. The islands are too far from the mainland to appear in the first view, so search for them by name."
+        }
+      ],
+      "limitations": "The boundaries join the freguesias (Portugal’s smallest administrative units) named in the production rules, taken from the administrative map of the national mapping agency, DGT. They do not show planted land or ownership, and the map cannot confirm a legal boundary. A freguesia that the rules include only in part is drawn whole, and estates named below that level are not drawn. Height limits in the Azores and Portalegre are cut approximately from terrain data."
+    },
+    "mosel": {
+      "title": "Mosel wine map: 455 single vineyards along the river",
+      "description": "Follow the Mosel, Saar and Ruwer in 3D and find 455 registered single vineyards, from Bernkasteler Doctor to Bremmer Calmont.",
+      "intro": "A Mosel label often names a village and a vineyard, such as Wehlen and Sonnenuhr. This map shows where those vineyards sit on the bends of the river, with 455 single vineyards (Einzellagen) from the state register.",
+      "sections": [
+        {
+          "title": "Start at Bernkastel",
+          "text": "Zoom in on Bernkastel-Kues. The small Doctor vineyard lies beside the town, next to Graben and Lay. A little farther downstream you reach Wehlen and Zeltingen, which each have a vineyard called Sonnenuhr. The name means sundial, and other Mosel villages use it too, so the village on the label matters."
+        },
+        {
+          "title": "Tilt the map at Calmont",
+          "text": "The German Wine Institute says about half of the Mosel’s vineyards slope at more than 30 degrees. For the clearest view, go to the tight river bend between Bremm and Ediger-Eller, turn on 3D and look for Calmont. Farther downstream, near Koblenz, find Uhlen at Winningen."
+        },
+        {
+          "title": "Saar, Ruwer and Upper Mosel",
+          "text": "The colours separate the districts (Bereiche). South of Trier the Saar vineyards include Bockstein in Ockfen and Kupp in Wiltingen. The short Ruwer valley lies east of Trier. The Institute describes slate on the steep Middle Mosel sites and mainly shell limestone on the Upper Mosel, along the Luxembourg border."
+        },
+        {
+          "title": "Riesling first, but not alone",
+          "text": "Riesling covers 5,156 of the region’s 8,287 hectares, according to the Institute’s 2025 figures. Müller-Thurgau follows with 679 hectares and Elbling with 405."
+        }
+      ],
+      "limitations": "The outlines come from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0) and are lightly simplified. Later changes are not included. They show registered sites, not planted vines, ownership or quality, and producers are not yet listed. The Saarland vineyards and Scharzhofberg are missing from the source file."
+    },
+    "pfalz": {
+      "title": "Pfalz wine map: 322 single vineyards from Forst to Schweigen",
+      "description": "Explore 322 registered single vineyards in the Pfalz, including the small sites of Forst and Deidesheim, on a terrain map.",
+      "intro": "The Pfalz is a long strip of vineyards between the Haardt hills and the Rhine plain. The German Wine Institute puts its length at 85 kilometres and its vineyard area at 23,640 hectares, the second largest in Germany.",
+      "sections": [
+        {
+          "title": "Two districts, north and south",
+          "text": "The colours show the two Bereiche. Mittelhaardt/Deutsche Weinstraße holds the northern vineyards and Südliche Weinstraße the southern ones. They meet a few kilometres south of Neustadt an der Weinstraße."
+        },
+        {
+          "title": "Small names around Forst",
+          "text": "Zoom in on Forst an der Weinstraße. Kirchenstück, Jesuitengarten, Freundstück, Ungeheuer and Pechstein lie close together at the foot of the hills. Move south to Deidesheim for Hohenmorgen, Kalkofen and Grainhübel. Then compare their size with the much broader vineyards out on the plain."
+        },
+        {
+          "title": "Down to the French border",
+          "text": "In the far south, look for Sonnenberg at Schweigen, on the border with Alsace. On the way, Kastanienbusch above Birkweiler climbs into the hills west of Landau."
+        },
+        {
+          "title": "What grows here",
+          "text": "Riesling leads the white grapes with 5,883 hectares. The Institute also counts 7,375 hectares of red varieties, more than in any other German region. Loam is the most common soil, often mixed with loess, chalk, clay, coloured sandstone or sand."
+        }
+      ],
+      "limitations": "The outlines come from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0) and are lightly simplified. Later changes are not included. They show registered sites, not planted vines, ownership or quality, and producers are not yet listed."
+    },
+    "rheinhessen": {
+      "title": "Rheinhessen wine map: Nierstein, Bingen and the Wonnegau",
+      "description": "Locate 412 registered single vineyards in Rheinhessen, from the Rhine slope at Nierstein to Morstein in the Wonnegau.",
+      "intro": "Rheinhessen lies inside the bend of the Rhine between Worms, Mainz and Bingen. The state register lists 412 single vineyards (Einzellagen) here, divided among three districts: Bingen, Nierstein and Wonnegau.",
+      "sections": [
+        {
+          "title": "Follow the Rhine at Nierstein",
+          "text": "Begin at Nackenheim with Rothenberg and move south along the river. Pettenthal, Brudersberg, Goldene Luft and Hipping follow one another above the Rhine before you reach Nierstein. Turn on 3D and compare this narrow slope with the wide vineyards behind it."
+        },
+        {
+          "title": "Look inland in the Wonnegau",
+          "text": "The Wonnegau is the southern district, and much of it lies away from the river. At Westhofen, find Morstein, Kirchspiel and Aulerde. A little farther south, Hubacker and Bürgel belong to Flörsheim-Dalsheim. Closer to the Rhine, Liebfrauenstift-Kirchenstück is a vineyard inside the city of Worms."
+        },
+        {
+          "title": "Two western corners",
+          "text": "In the northwest, Scharlachberg stands above Bingen where the Nahe meets the Rhine. In the west, near the border with the Nahe region, look for Heerkretz and Höllberg at Siefersheim."
+        },
+        {
+          "title": "Why the village name helps",
+          "text": "Fourteen different vineyards in this region are called Sonnenberg and thirteen are called Goldberg. Search with the village name to find the right one."
+        }
+      ],
+      "limitations": "The outlines come from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0) and are lightly simplified. Later changes are not included. They show registered sites, not planted vines, ownership or quality, and producers are not yet listed."
+    },
+    "nahe": {
+      "title": "Nahe wine map: Schlossböckelheim, Niederhausen and Monzingen",
+      "description": "Trace the Nahe through 251 registered single vineyards, including Hermannshöhle, Kupfergrube and Halenberg.",
+      "intro": "The Nahe region lies between the Mosel and Rheinhessen. Its 251 registered single vineyards (Einzellagen) all belong to one district, Nahetal, but they spread over several valleys. This map helps you tell them apart.",
+      "sections": [
+        {
+          "title": "The bend upstream of Bad Kreuznach",
+          "text": "Start at Schloßböckelheim and find Kupfergrube and Felsenberg. Follow the river to Niederhausen, where Hermannsberg, Hermannshöhle and Klamm come next. Norheim and Traisen are farther downstream. At Traisen, turn on 3D to see how close the small Bastei vineyard sits to the steep ground beside it."
+        },
+        {
+          "title": "Upstream to Monzingen",
+          "text": "Monzingen is about eleven kilometres west of Schloßböckelheim. Halenberg and Frühlingsplätzchen lie there on the slopes above the river, and the vineyards become more scattered towards Merxheim and Martinstein."
+        },
+        {
+          "title": "North towards the Rhine",
+          "text": "Downstream of Bad Kreuznach, look west of the main valley for Dorsheim. Goldloch, Pittermännchen and Burgberg are packed into a small area. The northernmost Nahe sites reach the edge of Bingen."
+        },
+        {
+          "title": "A southern branch",
+          "text": "A separate group of vineyards runs south to Mannweiler-Cölln, well away from the main river. Zoom out to see how far it extends beyond the better-known villages."
+        }
+      ],
+      "limitations": "The outlines come from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0) and are lightly simplified. Later changes are not included. They show registered sites, not planted vines, ownership or quality, and producers are not yet listed."
+    },
+    "ahr": {
+      "title": "Ahr wine map: 38 vineyards from Altenahr to Bad Neuenahr",
+      "description": "Follow the narrow Ahr valley and find all 38 registered single vineyards, from Altenahr to Bad Neuenahr-Ahrweiler.",
+      "intro": "Of the six regions in the Rheinland-Pfalz vineyard register, the Ahr has the fewest sites. All 38 single vineyards (Einzellagen) lie within about 15 kilometres, so you can take in the whole region on one screen.",
+      "sections": [
+        {
+          "title": "Begin in the narrow valley",
+          "text": "Start in the west at Altenahr with Eck and Übigberg. The next villages are Mayschoß, with Mönchberg, Laacherberg and Burgberg, and Rech, with Herrenberg, Hardtberg and Blume. Tilt the map in 3D to follow the bends of the river between them."
+        },
+        {
+          "title": "Dernau to Walporzheim",
+          "text": "At Dernau, compare Pfarrwingert and Schieferlay with Burggarten and Goldkaul to the south. Continue east to find Gärkammer, a very small site next to Kräuterberg. Alte Lay, Himmelchen and Pfaffenberg are close by."
+        },
+        {
+          "title": "Where the valley opens",
+          "text": "Around Ahrweiler the vineyards include Rosenthal, Silberberg and Forstberg. Farther east, look for Sonnenberg at Bad Neuenahr, then Landskrone and finally Kapellenberg."
+        },
+        {
+          "title": "Same name, different place",
+          "text": "Two Ahr vineyards are called Burggarten, one in Dernau and one in the east of Bad Neuenahr-Ahrweiler. Hardtberg also appears twice, in Dernau and in Rech. Every site on the Ahr belongs to one collective site, Klosterberg, and one district, Walporzheim/Ahrtal."
+        }
+      ],
+      "limitations": "The outlines come from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0) and are lightly simplified. Later changes are not included. They show registered sites, not planted vines, ownership or quality, and producers are not yet listed."
+    },
+    "mittelrhein": {
+      "title": "Mittelrhein wine map: Bacharach, Boppard and the Lahn",
+      "description": "See 95 registered single vineyards along the Rhine gorge, from Trechtingshausen past the Loreley to Unkel.",
+      "intro": "Mittelrhein vineyards are strung along both banks of the Rhine. On this map, 95 single vineyards (Einzellagen) stretch from Trechtingshausen in the south to Unkel in the north, about 80 kilometres in a straight line.",
+      "sections": [
+        {
+          "title": "Bacharach and its side valleys",
+          "text": "Zoom in on Bacharach and look away from the Rhine. Wolfshöhle, Posten and St. Jost line the small valley behind the town, while Hahn faces the river. Bacharach also has a vineyard on an island, Insel Heylesen Werth."
+        },
+        {
+          "title": "Past the Loreley",
+          "text": "Follow the river north through Oberwesel, with Ölsberg and Sieben Jungfrauen. On the opposite bank near Sankt Goarshausen, find Loreley-Edel, Burg Katz and Burg Maus. Turn on 3D to see how steeply the ground falls to the water."
+        },
+        {
+          "title": "The great loop at Boppard",
+          "text": "At Boppard the Rhine makes a wide bend. Mandelstein, Feuerlay, Ohlenberg and Weingrube sit side by side on its outer bank. From Koblenz northwards the vineyards become fewer, with small groups at Hammerstein, Leutesdorf and Linz."
+        },
+        {
+          "title": "A branch along the Lahn",
+          "text": "Not every Mittelrhein vineyard overlooks the Rhine. East of Koblenz, follow the Lahn to Bad Ems, Nassau, Weinähr and Obernhof, where Goetheberg is the easternmost site."
+        },
+        {
+          "title": "Riesling on slate",
+          "text": "The German Wine Institute’s 2025 figures give Riesling 271 of the region’s 439 hectares. It describes the soils as mainly clayey slate and greywacke."
+        }
+      ],
+      "limitations": "The outlines come from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0) and are lightly simplified. Later changes are not included. They show registered sites, not planted vines, ownership or quality, and producers are not yet listed. The part of the region in North Rhine-Westphalia is not in this register and is missing."
+    },
+    "german-wine-regions": {
+      "title": "German wine regions map: Rheingau, Baden, Franken and Sachsen",
+      "description": "Place seven more German wine regions on the map, from Baden in the southwest to Saale-Unstrut and Sachsen in the east.",
+      "intro": "Germany has thirteen wine regions. Six lie wholly or mostly in Rheinland-Pfalz and have their own maps here with single vineyards. This page covers the other seven: Rheingau, Hessische Bergstraße, Franken, Württemberg, Baden, Saale-Unstrut and Sachsen.",
+      "sections": [
+        {
+          "title": "Rheingau and Hessische Bergstraße",
+          "text": "Find Rheingau on the north bank of the Rhine, across the river from Rheinhessen. One detached patch lies far to the northeast, near Kassel. Hessische Bergstraße is farther south, on the eastern side of the Rhine plain."
+        },
+        {
+          "title": "The long southwest",
+          "text": "Baden follows the Rhine from the north of the state down to the Swiss border and Lake Constance. Württemberg lies to its east, around Stuttgart and the Neckar. Franken is northeast of Württemberg, around Würzburg and the Main."
+        },
+        {
+          "title": "Two regions in the east",
+          "text": "Saale-Unstrut and Sachsen are the two easternmost regions. Zoom out to compare their latitude with the Mosel and with Alsace, just across the border from Baden."
+        },
+        {
+          "title": "Read these shapes as whole municipalities",
+          "text": "The outlines come from a scientific inventory that collected the rules for European wine designations up to November 2021 and drew them by municipality. If a town is named in the rules, its whole territory is coloured, including forest and built-up land. The vineyards cover far less."
+        }
+      ],
+      "limitations": "These are approximate reference areas and disappear as you zoom in. The outlines of Baden and Württemberg are especially broad, overlap in places and can differ from the current product specifications. Single vineyards in these seven regions are not yet on the map."
+    },
+    "wachau": {
+      "title": "Wachau wine map: Danube terraces and Wachau DAC",
+      "description": "See the Wachau, the Danube valley between Melk and Krems, on a map, with its rocks, climate and what the names on its labels mean.",
+      "intro": "The Wachau is a narrow stretch of the Danube valley between Melk and Krems, and a UNESCO World Heritage site. Grüner Veltliner and Riesling lead on its steep, terraced slopes. The map shows 181 named single vineyards, 35 of them sub-sites of a larger one.",
+      "sections": [
+        {
+          "title": "Rock on the slopes, loess to the east",
+          "text": "The steep slopes are gneiss, including the local Gföhler Gneis, with amphibolite and marble. Terraces on this crystalline rock are considered ideal for Riesling. Loess, a fine soil carried by the wind, settled on the east-facing sides of the hills, where Grüner Veltliner does well."
+        },
+        {
+          "title": "Cooler in the west, warmer in the east",
+          "text": "Atlantic weather from the west meets Pannonian weather from the east in this valley. Cold air from the Waldviertel to the north widens the gap between day and night before harvest. The Spitzer Graben in the west is cooler than the Loibenberg in the east."
+        },
+        {
+          "title": "Three levels of Wachau DAC",
+          "text": "Wachau DAC applies from the 2020 vintage. A Gebietswein carries the name of the region, an Ortswein that of a village and a Riedenwein that of a single vineyard. Only Grüner Veltliner and Riesling can be Riedenwein, and the grapes for every level are picked by hand."
+        },
+        {
+          "title": "Steinfeder, Federspiel, Smaragd",
+          "text": "These names come from Vinea Wachau, a growers' association, and sort dry white wines by alcohol. Steinfeder has up to 11.5 percent, Federspiel 11.5 to 12.5 percent and Smaragd 12.5 percent or more. They are separate from the three DAC levels."
+        }
+      ],
+      "limitations": "The outline is a simplified reference drawn from EU data by whole municipality. It is neither the legal boundary nor planted land. Single vineyards (Rieden) follow the boundaries published by the state of Niederösterreich, slightly simplified, and can include unplanted land. Vineyard land without a name and producers are not included."
+    },
+    "kamptal": {
+      "title": "Kamptal wine map: Langenlois and the Heiligenstein",
+      "description": "See the Kamptal around Langenlois on a map, and read about the rock of the Heiligenstein and what Kamptal DAC covers.",
+      "intro": "The Kamptal centres on Langenlois, the largest wine-producing town in Austria. Zöbing, Gobelsburg, Kammern, Straß im Straßertal and Schönberg are among its other wine villages. The map shows 208 named single vineyards, 26 of them sub-sites of a larger one.",
+      "sections": [
+        {
+          "title": "The red sandstone of the Heiligenstein",
+          "text": "The sandstone under this single vineyard formed in a Permian desert about 270 million years ago and contains volcanic material. Its steep, south-facing terraces are planted mainly with Riesling. The name refers to the hot, dry conditions, not to anything holy."
+        },
+        {
+          "title": "Most vineyards stand on loess",
+          "text": "Loess is the most common ground under Kamptal vines. The north has more hard, acidic crystalline rock, much like the Wachau and the Kremstal, and gravel and conglomerate appear in places."
+        },
+        {
+          "title": "Between a hot basin and a cool plateau",
+          "text": "The hot Pannonian basin lies to the east and the cool Waldviertel to the northwest. Large swings in temperature between day and night help the wines keep their aroma and acidity."
+        },
+        {
+          "title": "Grapes allowed in Kamptal DAC",
+          "text": "There are five: Grüner Veltliner, Riesling, Chardonnay, Pinot Blanc and Pinot Gris. A Gebietswein is named after the region, an Ortswein after a village and a Riedenwein after a single vineyard. Reds such as Zweigelt are sold under the name Niederösterreich."
+        }
+      ],
+      "limitations": "The outline is a simplified reference drawn from EU data by whole municipality. It is neither the legal boundary nor planted land. Single vineyards (Rieden) follow the boundaries published by the state of Niederösterreich, slightly simplified, and can include unplanted land. Vineyard land without a name and producers are not included."
+    },
+    "kremstal": {
+      "title": "Kremstal wine map: Krems, Stein and Göttweig",
+      "description": "See the Kremstal on both banks of the Danube on a map, and how its rocky slopes and deep loess lead to different wines.",
+      "intro": "The Kremstal lies on both sides of the Danube around the towns of Krems and Stein. Göttweig Abbey, founded in 1072, stands above the south bank. The map shows 216 named single vineyards, 32 of them sub-sites of a larger one.",
+      "sections": [
+        {
+          "title": "Different soils on each side of Krems",
+          "text": "Weathered rock near Krems and Stein suits Riesling. East of the town, thick loess terraces run through Rohrendorf and Gedersdorf, where Grüner Veltliner turns out rounder and fuller."
+        },
+        {
+          "title": "Bedrock changes across the river",
+          "text": "North of the Danube the bedrock is paragneiss and Gföhl gneiss. South of it is granulite. The lowest vineyards, close to the water, have only a thin cover of fine sediment."
+        },
+        {
+          "title": "Warm air from the east",
+          "text": "The river valley shelters the vines from cold northern winds, and warm air from the Pannonian zone reaches this far from the east."
+        },
+        {
+          "title": "Kremstal DAC and its single vineyards",
+          "text": "Kremstal DAC has been in use since the 2007 vintage and covers Grüner Veltliner and Riesling, as Gebietswein, Ortswein and Riedenwein. Names such as Pfaffenberg, Kögl, Wachtberg and Obere Sandgrube belong to single vineyards, each called a Ried."
+        }
+      ],
+      "limitations": "The outline is a simplified reference drawn from EU data by whole municipality. It is neither the legal boundary nor planted land. Single vineyards (Rieden) follow the boundaries published by the state of Niederösterreich, slightly simplified, and can include unplanted land. Vineyard land without a name and producers are not included."
+    },
+    "austria-wine-regions": {
+      "title": "Austria wine map: 24 protected origins",
+      "description": "Compare Weinviertel, Neusiedlersee, Südsteiermark and Austria's other protected wine origins on one interactive map.",
+      "intro": "Austria has 44,210 hectares of vineyards. This map shows the 24 protected origins listed in an EU-wide inventory, including the Wachau, Kamptal and Kremstal. Zoom in for 4,529 named single vineyards (Rieden) in Niederösterreich and Burgenland.",
+      "sections": [
+        {
+          "title": "Vineyards cluster in the east",
+          "text": "Niederösterreich (Lower Austria) has 26,732 hectares, Burgenland 11,538, Steiermark (Styria) 5,109 and Vienna 588. Wine is also made in Kärnten, Oberösterreich, Salzburg, Tirol and Vorarlberg, five states grouped under the name Bergland."
+        },
+        {
+          "title": "Federal states and the smaller regions inside",
+          "text": "Origins can sit inside one another. Niederösterreich contains Weinviertel, Wagram, Traisental, Carnuntum and Thermenregion, along with the Wachau, Kamptal and Kremstal. The map fills the smaller regions with colour and draws only an outline for origins that take in a whole state."
+        },
+        {
+          "title": "DAC on a label",
+          "text": "DAC follows the name of a region and is reserved for quality wines that are typical of it. In Vienna, Wiener Gemischter Satz, made from several varieties grown together, became a DAC in 2013."
+        },
+        {
+          "title": "What each area is known for",
+          "text": "Burgenland, with its Pannonian climate, makes robust reds, complex whites and sweet wines. Styria is known for fresh, elegant wines."
+        }
+      ],
+      "limitations": "Boundaries are simplified references drawn by whole municipality from EU data up to 2021, so some neighbours appear to overlap. Rosalia and Ruster Ausbruch are not in that data and are missing here. These region outlines are not legal boundaries or planted land. Single vineyards follow the boundaries published by the two states, slightly simplified. The Burgenland register does not say which region a vineyard belongs to, so the map does not either. Single vineyards in Styria, Vienna and Carinthia, and producers, are not included."
+    },
+    "mendoza": {
+      "title": "Mendoza wine map: place the names on the label",
+      "description": "Explore the province of Mendoza in 3D and see how names such as Luján de Cuyo, Maipú and the Uco Valley narrow down where a wine comes from.",
+      "intro": "If a Malbec label says only Mendoza, the grapes could come from anywhere in the province. A second name such as Agrelo or Paraje Altamira narrows the search a great deal. Start by finding the city of Mendoza on the map.",
+      "sections": [
+        {
+          "title": "Two names south of the city",
+          "text": "Move south from the city of Mendoza to Luján de Cuyo and Maipú. Argentina’s wine institute, the INV, lists both as geographical indications (IG). Luján de Cuyo also has a separate controlled designation of origin (DOC). Zoom in further to see the administrative lines of the departments."
+        },
+        {
+          "title": "Use the smaller names",
+          "text": "The INV list places Agrelo, Las Compuertas and Vistalba in Luján de Cuyo, and Barrancas, Lunlunta and Russel in Maipú. Look for one of them on the back of your bottle. The map has no outline for these places, but the name tells you which department to explore."
+        },
+        {
+          "title": "From the mountains to the plain",
+          "text": "Switch to 3D and look east from the Andes. Where does the slope at the foot of the mountains give way to flat land? Compare the Uco Valley in the southwest with San Rafael farther south at the same scale to see how much the land changes within one province."
+        }
+      ],
+      "limitations": "The shaded area is the whole province of Mendoza. Department lines are administrative. We found no official text saying that an IG or DOC of the same name follows them exactly. The map does not show individual vineyards."
+    },
+    "uco-valley": {
+      "title": "Uco Valley wine map: follow its three departments",
+      "description": "See the Uco Valley in 3D across Tupungato, Tunuyán and San Carlos, then place the smaller names you find on wine labels.",
+      "intro": "The name Valle de Uco covers three administrative departments. Follow them from north to south, through Tupungato, Tunuyán and San Carlos, and the unfamiliar names on a label become much easier to place.",
+      "sections": [
+        {
+          "title": "Travel from north to south",
+          "text": "Find Tupungato on the map, continue through Tunuyán and finish in San Carlos. Argentina’s wine institute, the INV, describes Valle de Uco as an area made up of these three departments. Zoom in to see the administrative lines between them."
+        },
+        {
+          "title": "Names worth looking for",
+          "text": "In the INV list, Los Chacayes, San Pablo and Vista Flores are in Tunuyán. Paraje Altamira and La Consulta are in San Carlos, and El Peral is in Tupungato. Check for these names when you compare two bottles. Both may come from the Uco Valley and still have grown in different departments."
+        },
+        {
+          "title": "Look toward the Andes",
+          "text": "Switch to 3D and look west from one of the towns. How quickly does the land rise as you approach the mountains? The western part of the shaded area includes high peaks because the map draws all three departments in full. It does not mean that vines grow there."
+        }
+      ],
+      "limitations": "The shaded area joins the three departments named by the INV. We could not obtain official boundary data for the smaller IGs inside it, so they have no outline. The map does not show individual vineyards."
+    },
+    "maipo-valley": {
+      "title": "Maipo Valley wine map: the vineyards around Santiago",
+      "description": "Explore the Maipo Valley in 3D across Chile’s capital region and find areas such as Puente Alto, Pirque and Buin.",
+      "intro": "The Maipo Valley has Chile’s capital inside it. Find Santiago on the map, then move slowly toward the edge of the city. You will see how close label names such as Puente Alto and Pirque are to the center.",
+      "sections": [
+        {
+          "title": "Begin southeast of the city",
+          "text": "Puente Alto and Pirque lie southeast of central Santiago. Switch to 3D and look east to see the Andes rising directly behind them. Select each name and compare the distance from the mountains with the distance from the city."
+        },
+        {
+          "title": "The same name can mean a different area",
+          "text": "Under Decreto 464, Chile’s wine zoning rule, the Buin area consists of three comunas: Buin, Paine and San Bernardo. The Santiago area is not the whole city. It covers only Peñalolén and La Florida. Keep that in mind when a label carries the name of a town you know."
+        },
+        {
+          "title": "Look west as well",
+          "text": "Zoom out and follow the valley west to Talagante and Melipilla. The Maipo Valley does not reach the sea. The San Antonio and Casablanca valleys are separate origins on the coastal side. View all three at the same scale to compare how far each one is from the ocean."
+        }
+      ],
+      "limitations": "The outlines join whole provinces and comunas named in the rule. They include city streets and high mountains, so they do not show where vines actually grow. The rule’s separate label terms for coastal and Andean wines are not mapped."
+    },
+    "colchagua-valley": {
+      "title": "Colchagua Valley wine map: from the Andes to the Pacific",
+      "description": "Follow the Colchagua Valley in 3D from San Fernando through Santa Cruz to the Pacific coast and compare its twelve mapped areas.",
+      "intro": "The outline of the Colchagua Valley runs from the Andes to the Pacific. Two wines can share its name even if one comes from the foothills and the other from near the coast. The smaller place names on the label help you tell them apart.",
+      "sections": [
+        {
+          "title": "From San Fernando to Santa Cruz",
+          "text": "Start in the east at San Fernando. Go west through Chimbarongo and Nancagua until you reach Santa Cruz. In Decreto 464, Chile’s wine zoning rule, the Santa Cruz area combines two comunas, Santa Cruz and Chépica."
+        },
+        {
+          "title": "Carry on to the coast",
+          "text": "From Santa Cruz, continue west through Lolol and Pumanque to Paredones. In 3D you can see coastal hills between the inland valley and the sea. Watch how the shape of the hills and side valleys changes as you get closer to the water."
+        },
+        {
+          "title": "Where is Apalta?",
+          "text": "Apalta appears on many labels. The rule describes it as a rural locality in the comuna of Santa Cruz, and Los Lingues as one in San Fernando. Neither covers a whole comuna, so the map has no outline for them. Find Santa Cruz and San Fernando first to get your bearings."
+        }
+      ],
+      "limitations": "The outlines join the provinces of Colchagua and Cardenal Caro and the whole comunas named in the rule. They do not show where vines actually grow. Apalta and Los Lingues are not drawn because we found no official boundary data."
+    },
+    "chile-wine-map": {
+      "title": "Chile wine map: from Copiapó to Chiloé",
+      "description": "Compare Chile’s denominations of origin on one map, from Copiapó in the north to Chiloé in the south and Rapa Nui in the Pacific.",
+      "intro": "Chilean labels often name a valley. The country is so long that the name alone gives little sense of distance. Start at the northern end of the map and work your way south.",
+      "sections": [
+        {
+          "title": "Wide spaces in the north",
+          "text": "Begin with Copiapó and Huasco, then continue through Elqui, Limarí and Choapa. Each origin is drawn as entire administrative provinces that stretch from the mountains to the sea. Zoom in along a river to see how narrow the low valley is within that outline."
+        },
+        {
+          "title": "Smaller names inside larger ones",
+          "text": "Names begin to overlap in central Chile. The Rapel Valley contains Cachapoal and Colchagua. The Curicó Valley contains Teno and Lontué, and the Maule Valley is divided into Claro, Loncomilla and Tutuvén. The map uses an outline for the larger origin and color for those inside it."
+        },
+        {
+          "title": "The south and the islands",
+          "text": "Continue past Itata, Biobío and Malleco to reach Cautín and Osorno. An amendment published in the official gazette in May 2025 added Chiloé and Rapa Nui to the list. Rapa Nui is far out in the Pacific, so search or the region menu is the quickest way to find it."
+        }
+      ],
+      "limitations": "The outlines join whole provinces and comunas named in Decreto 464 and are much larger than the planted land. Areas defined by a village, such as Lo Abarca, are not drawn. Neither are Secano Interior or the label terms for coastal and Andean wines."
+    },
+    "argentina-wine-map": {
+      "title": "Argentina wine map: from Jujuy to Río Negro",
+      "description": "Compare Argentina’s province-wide wine origins, from Jujuy and Salta in the north to Neuquén and Río Negro in the south.",
+      "intro": "Mendoza may be the first name that comes to mind for Argentine wine, but labels also mention Salta, San Juan and Neuquén. Use this map to follow the provinces along the Andes one by one.",
+      "sections": [
+        {
+          "title": "Start in the north",
+          "text": "Find Jujuy and Salta at the top of the map, then move down to Tucumán and Catamarca. In 3D the contrast between the mountains in the west and the lowlands in the east is easy to see. If a label mentions Cafayate or Cachi, look for it inside Salta."
+        },
+        {
+          "title": "Cuyo joins three provinces",
+          "text": "Farther south you reach La Rioja, San Juan and Mendoza. Argentina’s wine institute, the INV, describes Cuyo as a region that includes the provinces of Mendoza, San Juan and San Luis. The map marks it with an outline around all three."
+        },
+        {
+          "title": "When the country is part of the name",
+          "text": "La Rioja Argentina and Córdoba Argentina carry the country after the province. Spain has a Rioja and a Córdoba too, so check the country when you read a label. Continue south to Neuquén and Río Negro. Río Negro is wide enough to run from the Andes to the Atlantic coast."
+        }
+      ],
+      "limitations": "The outlines are entire provinces named by the INV and are much larger than the planted land. Patagonia, the Calchaquí Valleys and IGs named after departments or villages are not drawn because we could not confirm their official limits."
     }
   }
 }

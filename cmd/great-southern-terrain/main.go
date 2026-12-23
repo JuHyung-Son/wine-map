@@ -25,6 +25,10 @@ const (
 	source = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/"
 )
 
+// maxZooms stops wide extents early (the whole of Germany at z13 would be about 40,000 tiles) and
+// Portugal and Madeira at the detail of the 25 m EU-DEM. web/src/regions/*.ts sets the same maxzoom.
+var maxZooms = map[string]uint8{"germany": 11, "portugal": 12, "madeira": 12, "mendoza": 12, "chile-wine": 11, "argentina-wine": 10}
+
 func main() {
 	regions := os.Args[1:]
 	if len(regions) == 0 {
@@ -33,6 +37,17 @@ func main() {
 	// Wine Australia's GI extent plus roughly half a degree on each side.
 	extents := map[string][4]float64{
 		"great-southern": {116, -35.7, 119.5, -33.6},
+		"rhineland":      {6.3, 49.0, 8.5, 50.65},
+		"germany":        {6.2, 47.4, 15.1, 52.6},
+		"austria":        {14.7, 46.5, 17.3, 49.0},
+		"portugal":       {-9.8, 36.7, -5.9, 42.4},
+		"madeira":        {-17.5, 32.4, -16.0, 33.3},
+		"maipo":          {-72.2, -34.7, -69.3, -32.5},
+		"colchagua":      {-72.5, -35.4, -69.8, -33.5},
+		"uco-valley":     {-70.4, -35.1, -67.9, -32.6},
+		"mendoza":        {-71, -38, -66, -31.5},
+		"chile-wine":     {-75.2, -44, -68, -26.2},
+		"argentina-wine": {-72.4, -42.4, -61.4, -21.4},
 		"barossa":        {138.3, -35.2, 139.7, -33.9},
 		"adelaide-hills": {138.2, -35.8, 139.5, -34.3},
 		"hunter":         {149.2, -33.6, 152.3, -31.2},
@@ -60,7 +75,11 @@ func build(region string, bounds [4]float64) error {
 		}
 	}
 	var addresses []tiles.Tile
-	for z := uint8(5); z <= 13; z++ {
+	maxzoom, ok := maxZooms[region]
+	if !ok {
+		maxzoom = 13
+	}
+	for z := uint8(5); z <= maxzoom; z++ {
 		x0, y0, x1, y1 := tiles.Range(z, bounds[0], bounds[1], bounds[2], bounds[3])
 		for x := x0; x <= x1; x++ {
 			for y := y0; y <= y1; y++ {

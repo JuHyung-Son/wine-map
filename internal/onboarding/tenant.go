@@ -86,6 +86,8 @@ var Regions = []string{
 	"barolo", "barbaresco", "chianti-classico", "barossa", "adelaide-hills", "hunter", "mclaren-vale", "margaret-river",
 	"yarra-valley", "tasmania", "great-southern", "etna",
 	"paso-robles", "santa-barbara", "walla-walla", "finger-lakes", "us-ava",
+	"mosel", "pfalz", "rheinhessen", "nahe", "ahr", "mittelrhein", "germany",
+	"douro", "vinho-verde", "dao", "madeira", "portugal", "wachau", "kamptal", "kremstal", "austria", "montalcino", "bolgheri", "alto-adige", "valpolicella", "italy-wine", "maipo", "colchagua", "uco-valley", "mendoza", "chile-wine", "argentina-wine",
 }
 
 // reserved slugs are pages and files of the site, or names it may need.

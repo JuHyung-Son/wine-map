@@ -279,6 +279,155 @@ export const REGION_GUIDES = [
     {name:"AGACAL · DOP Rías Baixas (2024-07)", url:"https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf"},
     {name:"Xunta de Galicia · DOP Ribeira Sacra (2024-05)", url:"https://www.xunta.gal/dog/Publicados/2024/20240516/AnuncioG0528-070524-0001_es.html"},
   ]},
+  {slug:'montalcino', reviewed:'2026-12-23', label:'몬탈치노 와인 지도', region:'montalcino', sources:[
+    {name:"Consorzio del Vino Brunello di Montalcino · Territory", url:"https://consorziobrunellodimontalcino.it/en/567/territory"},
+    {name:"Regione Toscana · Zone di produzione vini (CC BY 4.0)", url:"https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip"},
+  ]},
+  {slug:'bolgheri', reviewed:'2026-12-23', label:'볼게리 와인 지도', region:'bolgheri', sources:[
+    {name:"Bolgheri DOC · Disciplinare (DM 3 November 2021)", url:"https://aisitalia.it/Disciplinari/Toscana/DOC/Bolgheri.pdf"},
+    {name:"Regione Toscana · Zone di produzione vini (CC BY 4.0)", url:"https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip"},
+  ]},
+  {slug:'alto-adige', reviewed:'2026-12-23', label:'알토 아디제 와인 지도', region:'alto-adige', sources:[
+    {name:"Alto Adige DOC · Disciplinare (2019)", url:"https://assets-eu-01.kc-usercontent.com/787a0907-db8e-01b4-1d53-09d7e342892f/74a40e88-5112-403b-a8c3-e4e2ad1ef211/(1)_2020_01_31_Disciplinare%20Alto%20Adige.pdf"},
+    {name:"Provincia autonoma di Bolzano · DOC and IGT zones (CC0)", url:"https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:DOCAndIGTZones"},
+    {name:"Provincia autonoma di Bolzano · Additional geographical units (CC0)", url:"https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:AdditionalGeographicalLocations"},
+    {name:"Südtirol Wein · UGA names and map", url:"https://www.suedtirolwein.com/images/publikationen/folder_de.pdf"},
+    {name:"Candiago et al. (2022) · Wine PDO inventory of Europe", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9276794/"},
+  ]},
+  {slug:'valpolicella', reviewed:'2026-12-23', label:'발폴리첼라 와인 지도', region:'valpolicella', sources:[
+    {name:"Consorzio Vini Valpolicella · The area", url:"https://www.consorziovalpolicella.it/en/the-area/"},
+    {name:"Candiago et al. (2022) · Wine PDO inventory of Europe", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9276794/"},
+  ]},
+  {slug:'italy-wine-map', reviewed:'2026-12-23', label:'이탈리아 와인 지도', region:'italy-wine', sources:[
+    {name:"Candiago et al. (2022) · Wine PDO inventory of Europe", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9276794/"},
+    {name:"MASAF · Italian wine classification", url:"https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/395"},
+    {name:"Regione Toscana · Zone di produzione vini (CC BY 4.0)", url:"https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip"},
+    {name:"Regione Piemonte · DOC/DOCG production zones (CC BY 4.0)", url:"https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67"},
+  ]},
+  // Portugal: madeira stays on `hold` because its three origins share one outline and it has no sub-regions.
+  {slug:'douro', reviewed:'2026-12-22', label:'도루 와인 지도', region:'douro', sources:[
+    {name:"IVV · Caderno de especificações DO Douro", url:"https://www.ivv.gov.pt/wp-content/uploads/2026/02/DO_Douro.pdf"},
+    {name:"Decreto-Lei n.º 254/98 · Região Demarcada do Douro", url:"https://faolex.fao.org/docs/pdf/por23920.pdf"},
+    {name:"Direção-Geral do Território (DGT) · Carta Administrativa Oficial de Portugal (CAOP2025)", url:"https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop"},
+  ]},
+  {slug:'vinho-verde', reviewed:'2026-12-22', label:'비뉴 베르드 와인 지도', region:'vinho-verde', sources:[
+    {name:"IVV · Caderno de especificações DO Vinho Verde", url:"https://www.ivv.gov.pt/wp-content/uploads/2026/02/DO_Vinho-Verde.pdf"},
+    {name:"Portaria n.º 152/2015 · DO Vinho Verde", url:"https://files.diariodarepublica.pt/1s/2015/05/10100/0313603145.pdf"},
+    {name:"Direção-Geral do Território (DGT) · Carta Administrativa Oficial de Portugal (CAOP2025)", url:"https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop"},
+  ]},
+  {slug:'dao', reviewed:'2026-12-22', label:'당 와인 지도', region:'dao', sources:[
+    {name:"IVV · Caderno de especificações DO Dão", url:"https://www.ivv.gov.pt/wp-content/uploads/2026/02/DO_Dao.pdf"},
+    {name:"Decreto-Lei n.º 376/93 · Região Demarcada do Dão", url:"https://faolex.fao.org/docs/pdf/por26220.pdf"},
+    {name:"IVV · Caderno de especificações DO Lafões", url:"https://www.ivv.gov.pt/wp-content/uploads/2026/02/DO_Lafoes.pdf"},
+    {name:"Direção-Geral do Território (DGT) · Carta Administrativa Oficial de Portugal (CAOP2025)", url:"https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop"},
+  ]},
+  {slug:'madeira', reviewed:'2026-12-22', label:'마데이라 와인 지도', region:'madeira', hold:'mapped-areas', sources:[
+    {name:"IVV · Caderno de especificações DO Madeira", url:"https://www.ivv.gov.pt/wp-content/uploads/2026/02/DO_Madeira.pdf"},
+    {name:"Portaria n.º 40/2015 · Região Autónoma da Madeira", url:"https://joram.madeira.gov.pt/joram/1serie/Ano%20de%202015/ISerie-028-2015-02-13sup2.pdf"},
+    {name:"Direção-Geral do Território (DGT) · Carta Administrativa Oficial de Portugal (CAOP2025)", url:"https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop"},
+  ]},
+  {slug:'portugal-wine-regions', reviewed:'2026-12-22', label:'포르투갈 와인 지도', region:'portugal', sources:[
+    {name:"IVV · Cadernos de especificações", url:"https://www.ivv.gov.pt/tipologia_documentos/cadernos-de-especificacoes/"},
+    {name:"Decreto-Lei n.º 265/98 · Alentejo", url:"https://faolex.fao.org/docs/pdf/por23946.pdf"},
+    {name:"Portaria n.º 57/2021 · DO da região de Lisboa", url:"https://files.diariodarepublica.pt/1s/2021/03/05000/0001200045.pdf"},
+    {name:"Portaria n.º 783/2009 · DO Palmela", url:"https://vinhosdesetubal.pt/wp-content/uploads/2017/08/Legislacao_DOPalmela.pdf"},
+    {name:"Portaria n.º 118/2014 · DO Setúbal", url:"https://informador.pt/legislacao/diploma/portaria-n-o-118-2014/"},
+    {name:"Portaria n.º 30/2019 · Açores", url:"https://jo.azores.gov.pt/api/public/ato/110031fe-e785-4bf1-94e4-3a9393751dd0/pdfOriginal"},
+    {name:"Direção-Geral do Território (DGT) · Carta Administrativa Oficial de Portugal (CAOP2025)", url:"https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop"},
+  ]},
+  {slug:'wachau', reviewed:'2026-12-23', label:'바하우 와인 지도', region:'wachau', sources:[
+    {name:'Österreich Wein · Wachau', url:'https://www.oesterreichwein.at/unser-wein/weinbaugebiete/niederoesterreich/wachau'},
+    {name:'Austrian Wine · Regional typicity (DAC)', url:'https://www.austrianwine.com/our-wine/strategy-for-origin-marketing/qualitaetswein-with-regional-typicity-dac'},
+    {name:'Land Niederösterreich · Weinbau Rieden', url:'https://www.noe.gv.at/noe/OGD_Detailseite.html?id=a22e57c2-bbb0-4fb9-a731-b7f675e48476'},
+    {name:'Weingesetz 2009 § 21', url:'https://gesetzefinden.at/bundesrecht/bundesgesetze/20006524/para-21'},
+    {name:'Candiago et al. 2022 · EU wine PDO inventory', url:'https://doi.org/10.1038/s41597-022-01513-0'},
+  ]},
+  {slug:'kamptal', reviewed:'2026-12-23', label:'캄프탈 와인 지도', region:'kamptal', sources:[
+    {name:'Austrian Wine · Kamptal', url:'https://www.austrianwine.com/our-wine/winegrowing-regions/niederoesterreich-lower-austria/kamptal'},
+    {name:'Austrian Wine · Regional typicity (DAC)', url:'https://www.austrianwine.com/our-wine/strategy-for-origin-marketing/qualitaetswein-with-regional-typicity-dac'},
+    {name:'Land Niederösterreich · Weinbau Rieden', url:'https://www.noe.gv.at/noe/OGD_Detailseite.html?id=a22e57c2-bbb0-4fb9-a731-b7f675e48476'},
+    {name:'Weingesetz 2009 § 21', url:'https://gesetzefinden.at/bundesrecht/bundesgesetze/20006524/para-21'},
+    {name:'Candiago et al. 2022 · EU wine PDO inventory', url:'https://doi.org/10.1038/s41597-022-01513-0'},
+  ]},
+  {slug:'kremstal', reviewed:'2026-12-23', label:'크렘스탈 와인 지도', region:'kremstal', sources:[
+    {name:'Austrian Wine · Kremstal', url:'https://www.austrianwine.com/our-wine/winegrowing-regions/niederoesterreich-lower-austria/kremstal'},
+    {name:'Austrian Wine · Regional typicity (DAC)', url:'https://www.austrianwine.com/our-wine/strategy-for-origin-marketing/qualitaetswein-with-regional-typicity-dac'},
+    {name:'Land Niederösterreich · Weinbau Rieden', url:'https://www.noe.gv.at/noe/OGD_Detailseite.html?id=a22e57c2-bbb0-4fb9-a731-b7f675e48476'},
+    {name:'Weingesetz 2009 § 21', url:'https://gesetzefinden.at/bundesrecht/bundesgesetze/20006524/para-21'},
+    {name:'Candiago et al. 2022 · EU wine PDO inventory', url:'https://doi.org/10.1038/s41597-022-01513-0'},
+  ]},
+  {slug:'austria-wine-regions', reviewed:'2026-12-23', label:'오스트리아 와인 지도', region:'austria', sources:[
+    {name:'Austrian Wine · Winegrowing regions', url:'https://www.austrianwine.com/our-wine/winegrowing-regions'},
+    {name:'Austrian Wine · Regional typicity (DAC)', url:'https://www.austrianwine.com/our-wine/strategy-for-origin-marketing/qualitaetswein-with-regional-typicity-dac'},
+    {name:'Weingesetz 2009 § 21', url:'https://gesetzefinden.at/bundesrecht/bundesgesetze/20006524/para-21'},
+    {name:'Regulation (EU) 2024/3227 · Vulkanland Steiermark', url:'https://eur-lex.europa.eu/eli/reg_impl/2024/3227/oj/eng/pdf'},
+    {name:'Land Niederösterreich · Weinbau Rieden', url:'https://www.noe.gv.at/noe/OGD_Detailseite.html?id=a22e57c2-bbb0-4fb9-a731-b7f675e48476'},
+    {name:'Land Burgenland · Weinbauriede Burgenland', url:'https://geometadatensuche.inspire.gv.at/metadatensuche/srv/api/records/0d85d834-248b-41d6-b645-b95f57b1e2b3'},
+    {name:'Candiago et al. 2022 · EU wine PDO inventory', url:'https://doi.org/10.1038/s41597-022-01513-0'},
+  ]},
+  {slug:'maipo-valley', reviewed:'2026-12-22', label:'마이포 밸리 와인 지도', region:'maipo', sources:[
+    {name:"SAG · Decreto 464 de 1994, zonificación vitícola", url:"https://sag.cl/sites/default/files/decreto_ndeg_464.pdf"},
+    {name:"iura.cl · Decreto 464, artículo 1", url:"https://iura.cl/dto-464-minagri/1"},
+    {name:"chilemapas · INE comunas 2017 (CC BY-SA 4.0)", url:"https://github.com/pachadotdev/chilemapas"},
+  ]},
+  {slug:'colchagua-valley', reviewed:'2026-12-22', label:'콜차과 밸리 와인 지도', region:'colchagua', sources:[
+    {name:"SAG · Decreto 464 de 1994, zonificación vitícola", url:"https://sag.cl/sites/default/files/decreto_ndeg_464.pdf"},
+    {name:"iura.cl · Decreto 464, artículo 1", url:"https://iura.cl/dto-464-minagri/1"},
+    {name:"chilemapas · INE comunas 2017 (CC BY-SA 4.0)", url:"https://github.com/pachadotdev/chilemapas"},
+  ]},
+  {slug:'chile-wine-map', reviewed:'2026-12-22', label:'칠레 와인 지도', region:'chile-wine', sources:[
+    {name:"SAG · Decreto 464 de 1994, zonificación vitícola", url:"https://sag.cl/sites/default/files/decreto_ndeg_464.pdf"},
+    {name:"Diario Oficial · 14-05-2025, modifica Decreto 464", url:"https://www.diariooficial.interior.gob.cl/publicaciones/2025/05/14/44148/01/2643653.pdf"},
+    {name:"iura.cl · Decreto 464, artículo 1", url:"https://iura.cl/dto-464-minagri/1"},
+    {name:"chilemapas · INE comunas 2017 (CC BY-SA 4.0)", url:"https://github.com/pachadotdev/chilemapas"},
+  ]},
+  {slug:'mendoza', reviewed:'2026-12-22', label:'멘도사 와인 지도', region:'mendoza', sources:[
+    {name:"INV · I.G. y D.O.C. de la República Argentina (2024)", url:"https://www.argentina.gob.ar/sites/default/files/i.g._y_d.o.c._de_la_republica_argentina18_de_abril_2024.pdf"},
+    {name:"INV · Resolución C.32/2002", url:"https://www.argentina.gob.ar/normativa/nacional/norma-79896/texto"},
+    {name:"Instituto Geográfico Nacional · Capas SIG", url:"https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG"},
+  ]},
+  {slug:'uco-valley', reviewed:'2026-12-22', label:'우코 밸리 와인 지도', region:'uco-valley', sources:[
+    {name:"INV · I.G. y D.O.C. de la República Argentina (2024)", url:"https://www.argentina.gob.ar/sites/default/files/i.g._y_d.o.c._de_la_republica_argentina18_de_abril_2024.pdf"},
+    {name:"INV · Resolución C.37/2002", url:"https://www.argentina.gob.ar/normativa/nacional/norma-80806/texto"},
+    {name:"Instituto Geográfico Nacional · Capas SIG", url:"https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG"},
+  ]},
+  {slug:'argentina-wine-map', reviewed:'2026-12-22', label:'아르헨티나 와인 지도', region:'argentina-wine', sources:[
+    {name:"INV · I.G. y D.O.C. de la República Argentina (2024)", url:"https://www.argentina.gob.ar/sites/default/files/i.g._y_d.o.c._de_la_republica_argentina18_de_abril_2024.pdf"},
+    {name:"INV · Resolución C.32/2002", url:"https://www.argentina.gob.ar/normativa/nacional/norma-79896/texto"},
+    {name:"INV · Resolución C.37/2002", url:"https://www.argentina.gob.ar/normativa/nacional/norma-80806/texto"},
+    {name:"Instituto Geográfico Nacional · Capas SIG", url:"https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG"},
+  ]},
+  {slug:'mosel', reviewed:'2026-12-22', label:'모젤 와인 지도', region:'mosel', sources:[
+    {name:"German Wine Institute · Mosel", url:"https://www.winesofgermany.com/our-regions/growing-area/72/mosel"},
+    {name:"Landwirtschaftskammer Rheinland-Pfalz · Weinlagen (dl-de/by-2-0)", url:"https://weinlagen.lwk-rlp.de/portal/funktionen-anleitung/download.html"},
+    {name:"ldproxy · Vineyards in Rhineland-Palatinate, dataset documentation and 2021-10-06 copy", url:"https://github.com/ldproxy/ldproxy/tree/fd85a72803acb99a2a07765f2c3fa615d66ec388/demo/vineyards"},
+  ]},
+  {slug:'pfalz', reviewed:'2026-12-22', label:'팔츠 와인 지도', region:'pfalz', sources:[
+    {name:"German Wine Institute · Pfalz", url:"https://www.winesofgermany.com/our-regions/growing-area/68/pfalz"},
+    {name:"Landwirtschaftskammer Rheinland-Pfalz · Weinlagen (dl-de/by-2-0)", url:"https://weinlagen.lwk-rlp.de/portal/funktionen-anleitung/download.html"},
+    {name:"ldproxy · Vineyards in Rhineland-Palatinate, dataset documentation and 2021-10-06 copy", url:"https://github.com/ldproxy/ldproxy/tree/fd85a72803acb99a2a07765f2c3fa615d66ec388/demo/vineyards"},
+  ]},
+  {slug:'rheinhessen', reviewed:'2026-12-22', label:'라인헤센 와인 지도', region:'rheinhessen', sources:[
+    {name:"Landwirtschaftskammer Rheinland-Pfalz · Weinlagen (dl-de/by-2-0)", url:"https://weinlagen.lwk-rlp.de/portal/funktionen-anleitung/download.html"},
+    {name:"ldproxy · Vineyards in Rhineland-Palatinate, dataset documentation and 2021-10-06 copy", url:"https://github.com/ldproxy/ldproxy/tree/fd85a72803acb99a2a07765f2c3fa615d66ec388/demo/vineyards"},
+  ]},
+  {slug:'nahe', reviewed:'2026-12-22', label:'나헤 와인 지도', region:'nahe', sources:[
+    {name:"Landwirtschaftskammer Rheinland-Pfalz · Weinlagen (dl-de/by-2-0)", url:"https://weinlagen.lwk-rlp.de/portal/funktionen-anleitung/download.html"},
+    {name:"ldproxy · Vineyards in Rhineland-Palatinate, dataset documentation and 2021-10-06 copy", url:"https://github.com/ldproxy/ldproxy/tree/fd85a72803acb99a2a07765f2c3fa615d66ec388/demo/vineyards"},
+  ]},
+  {slug:'ahr', reviewed:'2026-12-22', label:'아르 와인 지도', region:'ahr', sources:[
+    {name:"Landwirtschaftskammer Rheinland-Pfalz · Weinlagen (dl-de/by-2-0)", url:"https://weinlagen.lwk-rlp.de/portal/funktionen-anleitung/download.html"},
+    {name:"ldproxy · Vineyards in Rhineland-Palatinate, dataset documentation and 2021-10-06 copy", url:"https://github.com/ldproxy/ldproxy/tree/fd85a72803acb99a2a07765f2c3fa615d66ec388/demo/vineyards"},
+  ]},
+  {slug:'mittelrhein', reviewed:'2026-12-22', label:'미텔라인 와인 지도', region:'mittelrhein', sources:[
+    {name:"German Wine Institute · Mittelrhein", url:"https://www.winesofgermany.com/our-regions/growing-area/71/mittelrhein"},
+    {name:"Landwirtschaftskammer Rheinland-Pfalz · Weinlagen (dl-de/by-2-0)", url:"https://weinlagen.lwk-rlp.de/portal/funktionen-anleitung/download.html"},
+    {name:"ldproxy · Vineyards in Rhineland-Palatinate, dataset documentation and 2021-10-06 copy", url:"https://github.com/ldproxy/ldproxy/tree/fd85a72803acb99a2a07765f2c3fa615d66ec388/demo/vineyards"},
+  ]},
+  {slug:'german-wine-regions', reviewed:'2026-12-22', label:'독일 와인 산지 지도', region:'germany', sources:[
+    {name:"Candiago et al. (2022) · A geospatial inventory of regulatory information for wine PDOs in Europe", url:"https://doi.org/10.1038/s41597-022-01513-0"},
+    {name:"German Wine Institute · The 13 regions", url:"https://winesofgermany.com/our-regions"},
+  ]},
 ] as const;
 /** `hold` marks a generated page that fails the minimum quality bar (web/guideQuality.ts, #12): it is noindex and left out of the sitemap, hreflang and internal link lists. */
 export type RegionGuide = {slug:string; label:string; region:string; sources:readonly {name:string;url:string}[]; reviewed?:string; item?:{kind:string;id:string}; hold?:string};

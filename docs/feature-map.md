@@ -83,6 +83,13 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `walla-walla` | Walla Walla Valley | `/en/regions/walla-walla-valley` |
 | `finger-lakes` | Finger Lakes | `/en/regions/finger-lakes` |
 | `us-ava` | Other US AVAs | `/en/regions/us-ava-map` |
+| `mosel` | Mosel | `/en/regions/mosel` |
+| `pfalz` | Pfalz | `/en/regions/pfalz` |
+| `rheinhessen` | Rheinhessen | `/en/regions/rheinhessen` |
+| `nahe` | Nahe | `/en/regions/nahe` |
+| `ahr` | Ahr | `/en/regions/ahr` |
+| `mittelrhein` | Mittelrhein | `/en/regions/mittelrhein` |
+| `germany` | Other German regions | `/en/regions/german-wine-regions` |
 | `priorat` | Priorat | `/en/regions/priorat` |
 | `ribera` | Ribera del Duero | `/en/regions/ribera-del-duero` |
 | `rioja` | Rioja | `/en/regions/rioja` |
@@ -99,6 +106,26 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `tasmania` | Tasmania | `/en/regions/tasmania` |
 | `great-southern` | Great Southern | `/en/regions/great-southern` |
 | `etna` | Etna | `/en/regions/etna` |
+| `montalcino` | Montalcino | `/en/regions/montalcino` |
+| `bolgheri` | Bolgheri | `/en/regions/bolgheri` |
+| `alto-adige` | Alto Adige | `/en/regions/alto-adige` |
+| `valpolicella` | Valpolicella | `/en/regions/valpolicella` |
+| `italy-wine` | Other Italian appellations | `/en/regions/italy-wine-map` |
+| `douro` | Douro | `/en/regions/douro` |
+| `vinho-verde` | Vinho Verde | `/en/regions/vinho-verde` |
+| `dao` | Dão | `/en/regions/dao` |
+| `madeira` | Madeira | `/en/regions/madeira` |
+| `portugal` | Other Portuguese regions | `/en/regions/portugal-wine-regions` |
+| `wachau` | Wachau | `/en/regions/wachau` |
+| `kamptal` | Kamptal | `/en/regions/kamptal` |
+| `kremstal` | Kremstal | `/en/regions/kremstal` |
+| `austria` | Other Austrian regions | `/en/regions/austria-wine-regions` |
+| `maipo` | Maipo Valley | `/en/regions/maipo-valley` |
+| `colchagua` | Colchagua Valley | `/en/regions/colchagua-valley` |
+| `uco-valley` | Uco Valley | `/en/regions/uco-valley` |
+| `mendoza` | Mendoza | `/en/regions/mendoza` |
+| `chile-wine` | Other Chilean regions | `/en/regions/chile-wine-map` |
+| `argentina-wine` | Other Argentine regions | `/en/regions/argentina-wine-map` |
 
 ## 안내·정보 페이지
 

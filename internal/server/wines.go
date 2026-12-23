@@ -358,19 +358,20 @@ func (s *Server) placeIn(ref, region string) (Place, error) {
 	p, err := s.resolvePlace(ref)
 	usRegion := func(r string) bool { return slices.Contains(avaRegions, r) }
 	crossUS := (p.Kind == "vineyard" || p.Kind == "ava") && usRegion(region) && usRegion(p.Region)
-	// A winery can make wines in several protected origins in the same country.
+	// A winery can make wines in several protected origins in the same country, and a wide origin
+	// (Toscana IGT) takes grapes from a named vineyard inside another region's map.
 	crossOrigin := false
-	if p.Kind == "origin" && s.origins != nil {
-		var producerCountry, originCountry string
+	if (p.Kind == "origin" || p.Kind == "vineyard") && s.origins != nil {
+		var producerCountry, placeCountry string
 		for _, o := range s.origins.Origins {
 			if o.RegionID == region {
 				producerCountry = o.Country
 			}
-			if o.ID == p.ID {
-				originCountry = o.Country
+			if o.RegionID == p.Region {
+				placeCountry = o.Country
 			}
 		}
-		crossOrigin = producerCountry != "" && producerCountry == originCountry
+		crossOrigin = producerCountry != "" && producerCountry == placeCountry
 	}
 	if err == nil && p.Region != region && !crossUS && !crossOrigin {
 		err = fmt.Errorf("place %q is in %s, not %s", ref, p.Region, region)
@@ -378,8 +379,17 @@ func (s *Server) placeIn(ref, region string) (Place, error) {
 	return p, err
 }
 
+// originRegions are the ids of web/src/regions/{germany,portugal,austria,italy,south-america}.ts.
+var originRegions = []string{
+	"mosel", "pfalz", "rheinhessen", "nahe", "ahr", "mittelrhein", "germany",
+	"douro", "vinho-verde", "dao", "madeira", "portugal",
+	"wachau", "kamptal", "kremstal", "austria",
+	"montalcino", "bolgheri", "alto-adige", "valpolicella", "italy-wine",
+	"maipo", "colchagua", "uco-valley", "mendoza", "chile-wine", "argentina-wine",
+}
+
 func knownRegion(r string) bool {
-	if r == "barossa" || r == "hunter" || r == "mclaren-vale" || r == "margaret-river" || r == "yarra-valley" || r == "tasmania" || r == "adelaide-hills" || r == "great-southern" || r == "barolo" || r == "barbaresco" || r == "chianti-classico" || r == "etna" || r == "ribera" || r == "galicia" || slices.Contains(avaRegions, r) {
+	if r == "barossa" || r == "hunter" || r == "mclaren-vale" || r == "margaret-river" || r == "yarra-valley" || r == "tasmania" || r == "adelaide-hills" || r == "great-southern" || r == "barolo" || r == "barbaresco" || r == "chianti-classico" || r == "etna" || r == "ribera" || r == "galicia" || slices.Contains(originRegions, r) || slices.Contains(avaRegions, r) {
 		return true
 	}
 	for _, v := range placeRegion {

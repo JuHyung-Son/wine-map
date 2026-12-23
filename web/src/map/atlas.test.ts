@@ -135,7 +135,7 @@ it("evaluates graded zoom stops at the requested percentage in MapLibre", () => 
 });
 
 // Country picker fitBounds measured on a 1440 x 900 desktop, pitch/bearing 0.
-const countryZoom = { france:5.37, italy:5.65, spain:6.39, united_states:3.84, australia:4.50 };
+const countryZoom = { france:5.37, italy:4.98, spain:6.39, portugal:5.31, germany:5.95, austria:6.76, united_states:3.84, chile:4.49, argentina:4.31, australia:4.50 };
 
 afterEach(() => setLocale("ko", false));
 

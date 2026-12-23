@@ -24,13 +24,31 @@ func TestOriginCatalog(t *testing.T) {
 	if err := validateOriginCatalog(c); err != nil {
 		t.Fatal(err)
 	}
-	if len(c.Origins) != 8+5+8 || len(c.Units) != 391+10+13 {
+	if len(c.Origins) != 8+5+8+13+24+44+41+408 || len(c.Units) != 391+10+13+1573+605+45+83+98 {
 		t.Fatal("unexpected collection scope")
 	}
 	for _, o := range c.Origins {
 		if o.Country == "ES" {
 			if o.RegionID != "galicia" || o.Designation != "DO" || o.Boundary == nil || o.ExpertNote == nil {
 				t.Fatal("missing DO outline or note", o.ID)
+			}
+			continue
+		}
+		if set("AT", "PT", "CL", "AR")[o.Country] {
+			if o.Boundary == nil || o.Boundary.BBox == nil || o.Country == "AT" && !o.Boundary.Approx {
+				t.Fatal("missing outline", o.ID)
+			}
+			continue
+		}
+		if set("montalcino", "bolgheri", "alto-adige", "valpolicella", "italy-wine")[o.RegionID] {
+			if o.Boundary == nil || o.Boundary.BBox == nil || o.Boundary.Approx && o.Boundary.Source.URL == "" {
+				t.Fatal("missing Italian outline", o.ID)
+			}
+			continue
+		}
+		if o.Country == "DE" {
+			if o.Designation != "g.U." || o.Boundary == nil || o.Boundary.Approx != (o.RegionID == "germany") {
+				t.Fatal("German outline", o.ID)
 			}
 			continue
 		}
