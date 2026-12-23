@@ -1,4 +1,5 @@
 .sunlight {
+  --wine: #6b1d36;
   position: absolute;
   right: calc(60px + env(safe-area-inset-right));
   bottom: calc(100px + env(safe-area-inset-bottom));
@@ -23,7 +24,7 @@
   background: var(--wine);
 }
 .sunlight-toggle[aria-pressed="true"] span { color: #ffda8c; }
-.sunlight-card { width: min(304px, calc(100vw - 72px)); padding: 10px; }
+.sunlight-card { width: min(304px, calc(100vw - 72px)); padding: 10px; max-height: min(480px, calc(100dvh - 220px)); overflow-y: auto; }
 .sunlight-card [role="radiogroup"] { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--paper-2); border-radius: 8px; }
 .sunlight-card [role="radiogroup"] label {
   position: relative;
@@ -35,6 +36,20 @@
 }
 .sunlight-card input[type="radio"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; width: 100%; height: 100%; }
 .sunlight-card label:has(:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sunlight-day, .sunlight-events, .sunlight-fx { display: flex; gap: 6px; margin-bottom: 6px; }
+.sunlight-day input, .sunlight-day button, .sunlight-events button, .sunlight-fx button {
+  min-height: 34px;
+  border-radius: 17px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font: inherit;
+  white-space: nowrap;
+}
+.sunlight-day input { flex: 1; min-width: 0; padding: 0 12px; border: 0; }
+.sunlight-day button { padding: 0 16px; font-weight: 600; }
+.sunlight-events { gap: 4px; margin: 6px 0 0; overflow-x: auto; scrollbar-width: none; }
+.sunlight-events button { flex: 1 0 auto; padding: 0 9px; }
+.sunlight-card button[aria-pressed="true"] { background: var(--wine); color: white; }
 .sunlight-time { display: flex; align-items: center; justify-content: space-between; min-height: 36px; }
 .sunlight-time strong { margin-left: 4px; font-variant-numeric: tabular-nums; }
 .sunlight-time button { min-height: 36px; padding: 0 6px; color: var(--wine); font-weight: 600; }
@@ -49,8 +64,27 @@
 .sunlight-compass { color: var(--wine); background: #fff4d8; border-radius: 50%; flex: none; }
 .sunlight-hint { color: var(--ink-soft); }
 .sunlight-hint .sunlight-compass { background: #263657; color: #e4e9f8; }
+.sunlight-weather, .sunlight-weather-note { margin: 6px 0 0; padding-top: 8px; border-top: 1px solid var(--line); }
+.sunlight-weather-note, .sunlight-credit { color: var(--ink-soft); }
+.sunlight-weather-head { display: flex; align-items: center; gap: 8px; }
+.sunlight-weather-head strong { font-size: 17px; font-variant-numeric: tabular-nums; }
+.sunlight-weather-head [role="img"] { font-size: 19px; }
+.sunlight-weather-head span:last-child { margin-left: auto; color: var(--ink-soft); font-size: 12px; }
+.sunlight-weather dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; }
+.sunlight-weather dt { color: var(--ink-soft); font-size: 11px; }
+.sunlight-weather dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sunlight-wind { display: inline-block; margin-right: 3px; }
+.sunlight-credit { margin: 0; font-size: 10px; }
+.sunlight-fx { align-items: center; margin: 8px 0 0; }
+.sunlight-fx > span { margin-right: auto; }
+.sunlight-fx button { padding: 0 12px; }
 .sunlight.narrow { font-size: 12px; }
 .sunlight.narrow .sunlight-card { padding: 6px; }
 .app.with-panel .sunlight.narrow { bottom: calc(var(--sheet-h) + 12px); }
+/* Room above the sheet, minus the toggle and the search bar; the card scrolls inside it. */
+.app.with-panel .sunlight.narrow .sunlight-card { max-height: calc(100dvh - var(--sheet-h) - 150px); }
 .app:has(.story-card) .sunlight.narrow { bottom: calc(40vh + 24px); }
+.app:has(.story-card) .sunlight.narrow .sunlight-card { max-height: calc(60dvh - 162px); }
 .app:has(.layers.open, .mobile-legend[open], .annotation-panel) .sunlight.narrow { visibility: hidden; }
+/* Embeds hang the card from the top; keep it clear of the buttons on the right edge. */
+.app.is-embed .sunlight-card { margin-right: 46px; max-height: calc(100dvh - 76px); }

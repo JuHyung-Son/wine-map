@@ -1,8 +1,8 @@
-import type { Map as MLMap, LayerSpecification } from "maplibre-gl";
+import type { Map as MLMap, LayerSpecification, SkySpecification } from "maplibre-gl";
 import { describe, expect, it, vi } from "vitest";
 import { applySunlight, clearSunlight, SUN_HILLSHADE_ID } from "./sunlightLayer";
 import { GEOLOGY_LAYERS } from "../regions";
-import { compose, EMPTY_FC, EMPTY_PICK } from "./style";
+import { compose, EMPTY_FC, EMPTY_PICK, sky } from "./style";
 import { DEFAULT_LAYERS } from "./extraLayers";
 import { defaultSunlight } from "./sunlight";
 
@@ -16,9 +16,10 @@ function fixture(plan = false) {
     addLayer: vi.fn((layer: LayerSpecification, _before: string) => layers.add(layer.id)),
     removeLayer: vi.fn((id: string) => layers.delete(id)),
     setLayoutProperty: vi.fn(),
-    setPaintProperty: vi.fn(),
+    setPaintProperty: vi.fn((_id: string, _name: string, _value: unknown) => {}),
     getLight: vi.fn(() => ({})),
     setLight: vi.fn(),
+    setSky: vi.fn((_: SkySpecification) => {}),
     triggerRepaint: vi.fn(),
   };
   return { map: mock as unknown as MLMap, mock };
@@ -30,6 +31,29 @@ describe("sun-direction relief", () => {
     applySunlight(map, noon, "atlas");
     expect(mock.addLayer).toHaveBeenCalledWith(
       expect.objectContaining({id: SUN_HILLSHADE_ID, source: "atlas-dem"}), "hillshade");
+  });
+
+  it("flattens relief and greys the sky under cloud, then restores both", () => {
+    const { map, mock } = fixture();
+    const relief = () => mock.setPaintProperty.mock.calls.findLast(call => call[1] === "hillshade-exaggeration")![2] as number;
+    applySunlight(map, noon, "satellite");
+    applySunlight(map, noon, "satellite", 0);
+    const clear = relief();
+    expect(mock.setSky).toHaveBeenLastCalledWith(sky("satellite"));
+    applySunlight(map, noon, "satellite", 100);
+    expect(relief()).toBeGreaterThan(0);
+    expect(relief()).toBeLessThan(clear / 2);
+    expect(mock.setSky.mock.lastCall![0]).not.toEqual(sky("satellite"));
+    applySunlight(map, noon, "satellite", null);
+    expect(relief()).toBe(clear);
+    expect(mock.setSky).toHaveBeenLastCalledWith(sky("satellite"));
+  });
+
+  it("leaves the sky alone while the weather is unknown", () => {
+    const { map, mock } = fixture();
+    applySunlight(map, noon, "satellite");
+    clearSunlight(map, "satellite");
+    expect(mock.setSky).not.toHaveBeenCalled();
   });
 
   it.each(["plan", "satellite"] as const)("adds once and updates paint in place on %s", base => {

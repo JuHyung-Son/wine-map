@@ -1,5 +1,5 @@
 import { applyLegendFilters, resetLegendPaint, type LegendFilterState } from "./legendFilters";
-import type { SunlightState } from "./sunlight";
+import type { SunView } from "./sunlight";
 import { applySunlight, clearSunlight } from "./sunlightLayer";
 import { viewportRegion } from "./regionViewport";
 import { shouldEnableTerrain } from "./terrainMode";
@@ -90,8 +90,10 @@ interface Props {
   legendFilters: LegendFilterState;
   onLegend?: (legend:VisibleLegend) => void;
   basemap: Basemap;
-  sunlight: SunlightState;
-  onSunBearing: (bearing: number) => void;
+  sunlight: SunView;
+  /** cloud cover in percent, or null when unknown */
+  cloud: number | null;
+  onSunCamera: (camera: { bearing: number; pitch: number }) => void;
   config: RegionConfig;
   onManualRegion?: (id: RegionConfig["id"]) => void;
   terrain: boolean;
@@ -656,12 +658,13 @@ export function MapView(props: Props) {
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !terrain || !props.sunlight.on) return;
-    const rotate = () => state.current.onSunBearing(map.getBearing());
-    rotate();
-    map.on("rotate", rotate);
-    return () => { map.off("rotate", rotate); };
-  }, [terrain, props.sunlight.on]);
+    if (!map || !props.sunlight.on) return;
+    const update = () => state.current.onSunCamera({ bearing: map.getBearing(), pitch: map.getPitch() });
+    update();
+    map.on("rotate", update);
+    map.on("pitch", update);
+    return () => { map.off("rotate", update); map.off("pitch", update); };
+  }, [props.sunlight.on]);
 
   const sunFrame = useRef(0);
   const scheduleSunlight = useCallback(() => {
@@ -669,12 +672,12 @@ export function MapView(props: Props) {
     sunFrame.current = requestAnimationFrame(() => {
       const map = mapRef.current;
       if (!map || !map.getLayer("aoc-fill")) return;
-      const { sunlight, terrain, flatTilt, basemap } = state.current;
-      if (terrain && !flatTilt && sunlight.on) applySunlight(map, sunlight, basemap);
+      const { sunlight, cloud, flatTilt, basemap } = state.current;
+      if (!flatTilt && sunlight.on) applySunlight(map, sunlight, basemap, cloud);
       else clearSunlight(map, basemap);
     });
   }, []);
-  useEffect(scheduleSunlight, [scheduleSunlight, props.sunlight, terrain, props.flatTilt, basemap]);
+  useEffect(scheduleSunlight, [scheduleSunlight, props.sunlight, props.cloud, props.flatTilt, basemap]);
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;

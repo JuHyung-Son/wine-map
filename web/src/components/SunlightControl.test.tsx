@@ -9,11 +9,12 @@ afterEach(() => {
   setLocale("ko");
 });
 
-function render(on: boolean, reduced = false, minutes = 360, bearing = 0) {
+const NOW = Date.parse("2026-12-23T12:00:00Z");
+function render(on: boolean, reduced = false, minutes = 360, bearing = 0, extra: Partial<Parameters<typeof SunlightControl>[0]> = {}) {
   vi.stubGlobal("window", { matchMedia: () => ({ matches: reduced }) });
-  return renderToStaticMarkup(<SunlightControl
-    state={{ ...defaultSunlight(-34), on, date: "0621", minutes }}
-    onChange={() => {}} bearing={bearing} lat={-34} lng={139} narrow />);
+  const state = { ...defaultSunlight(-34), on, date: "0621", minutes } as const;
+  return renderToStaticMarkup(<SunlightControl state={state} view={state} weather={{ status: "none" }} fx="lite" now={NOW}
+    onChange={() => {}} bearing={bearing} lat={-34} lng={139} narrow {...extra} />);
 }
 
 it("keeps the date and slider out of the tab order while disabled", () => {
@@ -35,7 +36,7 @@ it.each([
   expect(html).toContain('role="radiogroup"');
   expect(html.match(/type="radio"/g)).toHaveLength(4);
   expect(html).toContain('aria-valuetext="06:00"');
-  expect(html).toContain('min="360" max="1200" step="10"');
+  expect(html).toContain('min="0" max="1380" step="10"');
   expect(html).toContain("▶");
   expect(render(true, true)).not.toContain("▶");
 });
@@ -49,3 +50,30 @@ it.each([["ko", "북"], ["en", "N"], ["ja", "北"]] as const)(
     expect(html).not.toContain("sunlight-hint");
   },
 );
+
+it.each([
+  ["ko", "비", "강수", "바람", "구름양", "날씨 효과", "라이트", "2021 서리", "2003 폭염", "2026 수확기"],
+  ["en", "Rain", "Precip.", "Wind", "Cloud", "Weather effects", "Lite", "2021 frost", "2003 heatwave", "2026 harvest"],
+  ["ja", "雨", "降水", "風", "雲量", "天気エフェクト", "ライト", "2021 霜害", "2003 猛暑", "2026 収穫期"],
+] as const)("shows the weather in the vineyard's civil time in %s", (locale, ...labels) => {
+  setLocale(locale);
+  const instant = Date.parse("2003-08-12T12:00:00Z");
+  const html = render(true, false, 720, 0, { lat: 47, lng: 4.84, weather: {
+    status: "ready", instant, source: "archive", timezone: "Europe/Paris",
+    sample: { temperature: 31.25, precipitation: 1.2, snowfall: 0, wind_speed: 12, wind_direction: 270, cloud_cover: null, humidity: 40, weather_code: 61 },
+  } });
+  for (const label of labels) expect(html).toContain(label);
+  expect(html).toContain("14:00"); // CEST, not the solar slider's 12:00
+  expect(html).toContain("1.2 mm");
+  expect(html).toContain("12 km/h");
+  expect(html).toContain("<dd>–</dd>"); // unknown cloud is not 0%
+  expect(html).toContain("https://open-meteo.com/");
+  if (locale !== "ko") expect(html).not.toMatch(/[가-힣]/);
+});
+
+it("says so when the weather is unavailable and hides the effect buttons", () => {
+  setLocale("en");
+  const html = render(true, false, 720, 0, { weather: { status: "error" } });
+  expect(html).toContain("Weather is unavailable.");
+  expect(html).not.toContain("Weather effects");
+});

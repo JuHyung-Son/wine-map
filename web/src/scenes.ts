@@ -5,12 +5,12 @@ import { readCamera, readShare, shareURL, type Camera, type LibraryItem } from '
 import { legendToggleTargets, type LegendFilterState } from './map/legendFilters';
 import { REGIONS, REGION_LIST, type RegionId } from './regions';
 import { DEFAULT_LAYERS, type LayerToggles } from './map/extraLayers';
+import { FX_LEVELS, isIsoDate, isSeasonDate, type SunView } from './map/sunlight';
 import type { Basemap, Analysis } from './map/style';
 
 const legendKeys = new Set(REGION_LIST.flatMap(legendToggleTargets).map(target => target.key));
-const seasonDates = ['0321', '0621', '0921', '1221'] as const;
 export interface Scene {
-  sunlight?: { date: typeof seasonDates[number]; minutes: number };
+  sunlight?: Pick<SunView, 'date' | 'minutes' | 'fx'>;
   legend?: LegendFilterState;
   camera: Camera; region: RegionId; basemap: Basemap; analysis: Analysis;
   layers: LayerToggles; terrain: boolean; lang: Locale;
@@ -61,9 +61,9 @@ export function readScene(search: string): Scene | null {
     const layers = Object.fromEntries(Object.keys(DEFAULT_LAYERS).map(k => [k,s.layers[k]])) as unknown as LayerToggles;
     const options: Pick<Scene, 'sunlight' | 'legend'> = {};
     const {sunlight, legend} = s;
-    if (sunlight && seasonDates.includes(sunlight.date) && Number.isInteger(sunlight.minutes)
-        && sunlight.minutes >= 360 && sunlight.minutes <= 1200) {
-      options.sunlight = {date:sunlight.date, minutes:sunlight.minutes};
+    if (sunlight && (isSeasonDate(sunlight.date) || isIsoDate(sunlight.date)) && Number.isInteger(sunlight.minutes)
+        && sunlight.minutes >= 0 && sunlight.minutes < 1440) {
+      options.sunlight = {date:sunlight.date, minutes:sunlight.minutes, ...(FX_LEVELS.includes(sunlight.fx) ? {fx:sunlight.fx} : {})};
     }
     if (legend && Array.isArray(legend.hidden)
         && legend.hidden.every((key: unknown) => typeof key === 'string' && legendKeys.has(key))
