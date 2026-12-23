@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
-import { FIRST_CYCLONE_DATE, cycloneSeason, fetchCyclones, type CycloneSeason } from "../map/cyclones";
+import { cycloneSeason, fetchCyclones, type CycloneSeason } from "../map/cyclones";
 import { isSeasonDate, type SunDay } from "../map/sunlight";
 
 export type Cyclones =
-  | { status: "none" | "loading" | "error" | "early" }
+  | { status: "none" | "loading" | "error" }
   | { status: "ready"; data: CycloneSeason };
 
-/** The storm season around the chosen date where the map is; "early" before the record starts. */
+/** The storm season around the chosen date where the map is. */
 export function useCyclones(enabled: boolean, date: SunDay, lat: number): Cyclones {
-  const dated = enabled && !isSeasonDate(date) ? date : null;
-  const season = dated && dated >= FIRST_CYCLONE_DATE ? cycloneSeason(dated, lat) : null;
+  const season = enabled && !isSeasonDate(date) ? cycloneSeason(date, lat) : null;
   const [loaded, setLoaded] = useState<{ season: number; data: CycloneSeason | null } | null>(null);
   useEffect(() => {
     if (season === null) return;
@@ -31,8 +30,7 @@ export function useCyclones(enabled: boolean, date: SunDay, lat: number): Cyclon
     return () => { controller.abort(); window.clearTimeout(next); };
   }, [season]);
 
-  if (!dated) return { status: "none" };
-  if (season === null) return { status: "early" };
+  if (season === null) return { status: "none" };
   if (loaded?.season !== season) return { status: "loading" };
   return loaded.data ? { status: "ready", data: loaded.data } : { status: "error" };
 }

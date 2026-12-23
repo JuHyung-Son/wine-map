@@ -4,7 +4,8 @@ import type { FxLevel } from "./weatherParticles";
 export type SeasonDate = "0321" | "0621" | "0921" | "1221";
 export const SEASON_DATES: SeasonDate[] = ["0321", "0621", "0921", "1221"];
 export const SUN_MIN = 0, SUN_MAX = 1380, SUN_STEP = 10;
-export const FIRST_WEATHER_DATE = "1940-01-01";
+export const FIRST_WEATHER_DATE = "1981-01-01";
+export const FORECAST_DAYS = 9;
 
 export type IsoDate = `${number}-${number}-${number}`;
 /** A season preset has no year, so it has a sun position but no weather. */
@@ -34,6 +35,10 @@ export function isIsoDate(value: unknown): value is IsoDate {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value < FIRST_WEATHER_DATE) return false;
   const time = Date.parse(value + "T00:00:00Z");
   return Number.isFinite(time) && new Date(time).toISOString().startsWith(value);
+}
+
+export function lastWeatherDate(today: IsoDate): IsoDate {
+  return new Date(Date.parse(today) + FORECAST_DAYS * DAY).toISOString().slice(0, 10) as IsoDate;
 }
 
 const SEASON_DAY: Record<SeasonDate, number> = { "0321": 80, "0621": 172, "0921": 264, "1221": 355 };

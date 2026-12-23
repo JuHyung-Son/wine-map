@@ -1,9 +1,6 @@
 import type { Feature, FeatureCollection } from "geojson";
 import type { IsoDate } from "./sunlight";
 
-/** IBTrACS intensities are comparable from the satellite era on. */
-export const FIRST_CYCLONE_DATE = "1980-01-01";
-
 /** One storm at six-hour steps. Wind is the one-minute mean in knots, null when unknown. */
 export interface Cyclone {
   id: string;

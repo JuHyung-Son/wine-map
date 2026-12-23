@@ -45,10 +45,6 @@ func main() {
 	if err != nil {
 		log.Printf("Paddle checkout disabled: %v", err)
 	}
-	meteo, err := weather.ParseConfig(os.Getenv)
-	if err != nil {
-		log.Printf("weather disabled: %v", err)
-	}
 
 	started := time.Now()
 	stop := make(chan os.Signal, 1)
@@ -87,7 +83,7 @@ func main() {
 		s.Mount(relay.Routes)
 		s.Mount(contact.New(*contactDir).Routes)
 		s.Mount(share.New(*shareDir).Routes)
-		s.Mount(weather.New(meteo).Routes)
+		s.Mount(weather.New().Routes)
 		s.Mount(cyclone.New().Routes)
 		payments := billing.New(paddle)
 		customers := onboarding.New(payments, paddle.DataDir, *contactDir)
