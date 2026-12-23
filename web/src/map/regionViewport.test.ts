@@ -29,7 +29,10 @@ describe("viewport region", () => {
     expect(viewportRegion("barbaresco",shared,10)).toBe("barbaresco");
     expect(viewportRegion("barolo",{lng:8.081,lat:44.67},10)).toBe("barbaresco");
     expect(viewportRegion("burgundy",{lng:7.87,lat:44.61},10)).toBe("barolo");
-    expect(viewportRegion("burgundy",{lng:7.80,lat:44.61},10)).toBe("italy-wine");
+    expect(viewportRegion("burgundy",{lng:7.80,lat:44.61},10)).toBeUndefined();
+    // Inside the boxes of both Soave and Valpolicella.
+    expect(viewportRegion("burgundy",{lng:11.25,lat:45.42},10)).toBe("soave");
+    expect(viewportRegion("valpolicella",{lng:11.25,lat:45.42},10)).toBe("valpolicella");
     expect(viewportRegion("burgundy",{lng:143.7,lat:-41},10)).toBeUndefined();
   });
 });

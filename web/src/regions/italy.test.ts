@@ -1,14 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { ORIGIN_CATALOG } from "../origins";
 import { SOURCE_COLORS } from "../map/cartography";
-import { REGIONS, regionGeographies, type RegionConfig } from "../regions";
+import { REGION_LIST, REGIONS, regionGeographies, type RegionConfig } from "../regions";
+import { regionCountry } from "../visitIntent";
 import { italyRegions } from "./italy";
 
 const { planBackground, contextMap, elevation, terrain, appellationKind, chips, overlays, features, detailZoom } = REGIONS.etna;
 const regions = italyRegions({ planBackground, contextMap, elevation, terrain, appellationKind, chips, overlays, features, detailZoom });
 const list = Object.values(regions) as RegionConfig[];
 // Written by scripts/build_italy_national.py. A missing file is undefined and fails the data tests below.
-const files = import.meta.glob<string>("../../public/data/{montalcino,bolgheri,alto-adige,valpolicella,italy-wine,alto-adige-uga,alto-adige-vigna,italy-subzones}.geojson", { query: "?raw", import: "default", eager: true });
+const files = import.meta.glob<string>("../../public/data/{montalcino,bolgheri,montepulciano,alto-adige,soave,valpolicella,conegliano-valdobbiadene,franciacorta,alto-adige-uga,alto-adige-vigna}.geojson", { query: "?raw", import: "default", eager: true });
 interface Zone { type: "Feature"; properties: { id: string; origin_id: string; name: string; kind: string; color: string; approx: boolean; license: string; label: string }; geometry: { type: string; coordinates: unknown } }
 const zones = (id: string): Zone[] => JSON.parse(files[`../../public/data/${id}.geojson`]).features;
 function extent(c: unknown, b = [180, 90, -180, -90]): number[] {
@@ -29,16 +30,24 @@ describe("Italian region settings", () => {
   });
   it("has close-up imagery everywhere, regional where a licensed orthophoto covers the region", () => {
     expect(Object.fromEntries(list.map(r => [r.id, r.satelliteBackground?.id]))).toEqual({
-      montalcino: "it-toscana-imagery", bolgheri: "it-toscana-imagery", "alto-adige": "it-alto-adige-imagery", valpolicella: "italy-imagery", "italy-wine": "italy-imagery",
+      montalcino: "it-toscana-imagery", bolgheri: "it-toscana-imagery", montepulciano: "it-toscana-imagery", "alto-adige": "it-alto-adige-imagery",
+      soave: "italy-imagery", valpolicella: "italy-imagery", "conegliano-valdobbiadene": "italy-imagery", franciacorta: "italy-imagery",
     });
     expect(REGIONS["chianti-classico"].satelliteBackground).toBe(regions.bolgheri.satelliteBackground);
     // World imagery fills in below the orthophotos, so each region box lies inside it whatever the orthophoto leaves out.
-    const [w, s, e, n] = regions["italy-wine"].satelliteBackground!.bounds;
+    const [w, s, e, n] = regions.valpolicella.satelliteBackground!.bounds;
     for (const r of list) expect(r.box[0] >= w && r.box[1] >= s && r.box[2] <= e && r.box[3] <= n, r.id).toBe(true);
   });
-  it("lets only the national layer yield to other regions, and leaves existing boxes alone", () => {
-    expect(list.filter(r => r.catchAll).map(r => r.id)).toEqual(["italy-wine"]);
-    for (const r of list.filter(r => !r.catchAll)) {
+  it("offers the 12 curated regions and no national catch-all", () => {
+    const italian = REGION_LIST.filter(r => regionCountry(r.id) === "italy");
+    expect(italian.map(r => r.id).sort()).toEqual(["alto-adige", "barbaresco", "barolo", "bolgheri", "chianti-classico", "conegliano-valdobbiadene",
+      "etna", "franciacorta", "montalcino", "montepulciano", "soave", "valpolicella"]);
+    expect(italian.filter(r => r.catchAll)).toEqual([]);
+    const ids = new Set<string>(italian.map(r => r.id));
+    expect(ORIGIN_CATALOG.origins.filter(o => o.country === "IT" && !ids.has(o.region_id))).toEqual([]);
+  });
+  it("leaves existing boxes alone", () => {
+    for (const r of list) {
       for (const id of ["barolo", "barbaresco", "chianti-classico", "etna"] as const) {
         const [a, b] = [r.box, REGIONS[id].box];
         expect(a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3], `${r.id} / ${id}`).toBe(false);
@@ -49,7 +58,7 @@ describe("Italian region settings", () => {
 
 /** Zones that reach past their region's box on purpose. */
 const WIDER = ["terratico-di-bibbona", "mitterberg"];
-const COUNT: Record<string, number> = { montalcino: 4, bolgheri: 6, "alto-adige": 3, valpolicella: 4, "italy-wine": 394 };
+const COUNT: Record<string, number> = { montalcino: 4, bolgheri: 6, montepulciano: 1, "alto-adige": 3, soave: 1, valpolicella: 4, "conegliano-valdobbiadene": 1, franciacorta: 1 };
 
 describe("Italian boundary files", () => {
   it.each(list.map(r => r.id))("%s holds one outline and one label per origin, with its licence", id => {
@@ -72,7 +81,7 @@ describe("Italian boundary files", () => {
       expect(w > box[0] && s > box[1] && e < box[2] && n < box[3], p.name).toBe(true);
     }
   });
-  it.each([["alto-adige", "alto-adige-uga", "UGA", 86], ["alto-adige", "alto-adige-vigna", "Vigna", 85], ["italy-wine", "italy-subzones", "Sottozona", 12]] as const)("%s draws the units in %s", (id, file, kind, count) => {
+  it.each([["alto-adige", "alto-adige-uga", "UGA", 86], ["alto-adige", "alto-adige-vigna", "Vigna", 85]] as const)("%s draws the units in %s", (id, file, kind, count) => {
     expect(regionGeographies(list.find(r => r.id === id)!).find(g => g.id === file)).toMatchObject({ url: `/data/${file}.geojson` });
     const areas = zones(file).filter(f => f.geometry.type !== "Point");
     expect(areas).toHaveLength(count);

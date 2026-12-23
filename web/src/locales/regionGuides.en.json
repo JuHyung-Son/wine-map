@@ -2663,29 +2663,101 @@
       ],
       "limitations": "Outlines are simplified for the map, and the production rules take precedence. All outlines here are approximate: they follow whole municipalities and can be wider than the real zone. They do not show vineyards or ownership, and producers in this region are not yet listed."
     },
-    "italy-wine-map": {
-      "title": "Italy wine map: DOCG, DOC and IGT zones",
-      "description": "Explore DOCG, DOC and IGT boundaries across Italy, from Piedmont to Sicily, on one interactive wine map.",
-      "intro": "This map gathers the Italian appellations that do not have a region page of their own. Zoom in and select a name to open its details and sources.",
+    "montepulciano": {
+      "title": "Montepulciano wine map: Vino Nobile",
+      "description": "See where Vino Nobile di Montepulciano DOCG is made, on an interactive map with 3D terrain.",
+      "intro": "Montepulciano is a hill town in south-east Tuscany, between the Valdichiana and the Val d'Orcia. Its name is on Vino Nobile di Montepulciano DOCG.",
       "sections": [
         {
-          "title": "DOCG, DOC and IGT",
-          "text": "DOCG and DOC are the Italian terms for wines in the EU's protected designation of origin scheme (PDO). IGT belongs to the protected geographical indication scheme (PGI). The colours separate these terms; they do not rank taste or quality."
+          "title": "Hills, not the valley floor",
+          "text": "The zone is the commune of Montepulciano without its part of the Valdichiana plain. Vineyards must lie between 250 and 600 metres above sea level. Turn on 3D to see the hills rise from the valley."
         },
         {
-          "title": "Zones that overlap",
-          "text": "One town often belongs to several appellations. The map draws large zones first and puts small ones on top. Names that cover most of a region, and all IGTs, appear as outlines only."
+          "title": "Sangiovese first",
+          "text": "The rules ask for at least 70% Sangiovese; other varieties authorised in Tuscany can make up the rest. The wine ages for at least two years, counted from 1 January after the harvest. A Riserva needs three years, six months of them in bottle."
         },
         {
-          "title": "Two kinds of source",
-          "text": "Where a regional government publishes its production zones, the map uses them. Elsewhere it uses an EU-wide PDO dataset published with a 2022 paper. That dataset turns documents checked up to 4 November 2021 into outlines of whole municipalities and contains no IGTs. Of the 394 names on this map, 103 have a regional outline and 291 an approximate one."
+          "title": "A place, not the grape",
+          "text": "Here Montepulciano is the name of the town. The wine became a DOC in 1966 and a DOCG in 1980."
         },
         {
-          "title": "Subzones of Chianti",
-          "text": "Zoom in to see 12 subzones (sottozone) as well: eight in Chianti, including Rufina and Colli Senesi, two in Valdarno di Sopra and two in Barbera d'Asti."
+          "title": "Twelve Pievi",
+          "text": "The Consorzio has defined 12 additional geographical units, named after the old parishes (pievi). Their rules were provisionally published in November 2024. The map does not draw them yet."
         }
       ],
-      "limitations": "Approximate outlines include whole municipalities, so they can be wider than the real production zone. Most changes since November 2021 are missing, and so are most IGTs: only five, all in Tuscany, are shown. The map does not show vineyards or ownership, and producers are not yet listed."
+      "limitations": "The outline comes from the Tuscan regional layer and is simplified for the map; the production rules take precedence. It does not show vineyards or ownership, and producers in this region are not yet listed."
+    },
+    "soave": {
+      "title": "Soave wine map: volcanic and limestone hills",
+      "description": "Explore the Soave DOC zone east of Verona and its valleys on an interactive map with 3D terrain.",
+      "intro": "Soave lies in the eastern part of the hills in the province of Verona, in the Veneto. The zone takes in all or part of 13 municipalities.",
+      "sections": [
+        {
+          "title": "Two kinds of hill",
+          "text": "Hills on basalt lie in the east of the zone, at altitudes from 50 to 500 metres. Limestone hillsides are more common in the west."
+        },
+        {
+          "title": "Follow the valleys",
+          "text": "The Alpone, Tramigna, Illasi and Mezzane valleys shape the zone. Turn on 3D to see how they divide the hills. Some of the same valleys also belong to Valpolicella, so the two outlines overlap."
+        },
+        {
+          "title": "Garganega",
+          "text": "A Soave must contain at least 70% Garganega. Trebbiano di Soave and Chardonnay can make up most of the rest."
+        },
+        {
+          "title": "Classico and the 33 units",
+          "text": "Soave Classico comes from the hills between Soave and Monteforte d'Alpone. The Consorzio also lists 33 additional geographical units (UGA). The map does not draw either yet."
+        }
+      ],
+      "limitations": "The outline is approximate: it follows whole municipalities and can be wider than the real zone. The production rules take precedence. It does not show vineyards or ownership, and producers in this region are not yet listed."
+    },
+    "conegliano-valdobbiadene": {
+      "title": "Conegliano Valdobbiadene wine map: the Prosecco hills",
+      "description": "Explore the hills of Conegliano Valdobbiadene Prosecco DOCG on an interactive map with 3D terrain.",
+      "intro": "The hills between Conegliano and Valdobbiadene are the historic home of Prosecco. They lie about 50 km from Venice and 100 km from the Dolomites, and the zone covers 15 communes.",
+      "sections": [
+        {
+          "title": "Slopes that face south",
+          "text": "The hills run from east to west, so many slopes face south. Altitude varies between 100 and 500 metres. The hills are gentler around Conegliano and steeper around Valdobbiadene, which 3D makes easy to see."
+        },
+        {
+          "title": "From DOC to DOCG",
+          "text": "The name was recognised as a DOC in 1969 and became a DOCG in 2009, when the Prosecco names were reorganised. At least 85% of the blend is Glera."
+        },
+        {
+          "title": "Rive and Cartizze",
+          "text": "A Rive wine uses grapes from one commune, or part of one; there are 43 Rive. Cartizze covers 107 hectares of vineyards at San Pietro di Barbozza, Santo Stefano and Saccol in Valdobbiadene. The map does not draw these areas yet."
+        },
+        {
+          "title": "A World Heritage landscape",
+          "text": "UNESCO listed these hills as a cultural landscape in 2019. Small vineyard plots alternate with woods, and grassy terraces called ciglioni hold the steep slopes."
+        }
+      ],
+      "limitations": "The outline is approximate: it follows whole municipalities and can be wider than the real zone. The production rules take precedence. The wider Prosecco DOC is not shown. The map does not show vineyards or ownership, and producers in this region are not yet listed."
+    },
+    "franciacorta": {
+      "title": "Franciacorta wine map: the hills below Lake Iseo",
+      "description": "Explore the Franciacorta DOCG zone in Lombardy, south of Lake Iseo, on an interactive map with 3D terrain.",
+      "intro": "Franciacorta lies in the province of Brescia, in Lombardy, below Lake Iseo and between the river Oglio and the city of Brescia.",
+      "sections": [
+        {
+          "title": "Shaped by a glacier",
+          "text": "A large glacier came down from the Camonica valley and left an amphitheatre of moraine hills. The soils are rich in sand and silt and usually poor in clay. Turn on 3D to see the curve of the hills below the lake."
+        },
+        {
+          "title": "The grapes",
+          "text": "Franciacorta is made from Chardonnay and Pinot Nero, with up to 50% Pinot Bianco and up to 10% Erbamat."
+        },
+        {
+          "title": "Time on the lees",
+          "text": "The wine rests on its lees after the second fermentation: at least 18 months for Franciacorta, 24 for Satèn and Rosé, 30 for a vintage wine and 60 for a Riserva."
+        },
+        {
+          "title": "Where the vines can grow",
+          "text": "The name became a DOC in 1967 and a DOCG in 1995. Land above 550 metres is excluded."
+        }
+      ],
+      "limitations": "The outline is approximate: it follows whole municipalities and can be wider than the real zone. The production rules take precedence. It does not show vineyards or ownership, and producers in this region are not yet listed."
     },
     "douro": {
       "title": "Douro wine map: three sub-regions and the home of Port",

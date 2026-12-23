@@ -183,10 +183,9 @@ it("opens a Vigna drawn inside a UGA, whichever layer comes first", () => {
 });
 
 it("opens a small origin drawn inside another origin's wide unit", () => {
-  const unit = feature("italy-subzones-geography-fill", { id: "chianti-sottozona-colli-senesi", name: "Colli Senesi", origin_id: "chianti" });
-  const zone = (id: string, name: string, region = "italy-wine") => feature(`${region}-boundary-fill`, { id, origin_id: id, name });
-  const at = (...feats: MapFeature[]) => hit(feats, 12, { geoLayers: ["italy-subzones-geography-fill"], regionLayers: ["montalcino-boundary-fill", "italy-wine-boundary-fill"] });
-  expect(at(unit, zone("chianti", "Chianti"), zone("brunello-di-montalcino", "Brunello di Montalcino", "montalcino")))
-    .toEqual({ kind: "origin", id: "brunello-di-montalcino", name: "Brunello di Montalcino" });
-  expect(at(unit, zone("chianti", "Chianti"), zone("toscana", "Toscana"))).toMatchObject({ kind: "origin-unit", id: "chianti-sottozona-colli-senesi" });
+  const unit = feature("portugal-subregions-geography-fill", { id: "lisboa-estremadura", name: "Estremadura", origin_id: "lisboa" });
+  const zone = (id: string, name: string) => feature("portugal-boundary-fill", { id, origin_id: id, name });
+  const at = (...feats: MapFeature[]) => hit(feats, 12, { geoLayers: ["portugal-subregions-geography-fill"], regionLayers: ["portugal-boundary-fill"] });
+  expect(at(unit, zone("lisboa", "Lisboa"), zone("alenquer", "Alenquer"))).toEqual({ kind: "origin", id: "alenquer", name: "Alenquer" });
+  expect(at(unit, zone("lisboa", "Lisboa"))).toMatchObject({ kind: "origin-unit", id: "lisboa-estremadura" });
 });
