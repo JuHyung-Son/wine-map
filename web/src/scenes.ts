@@ -45,6 +45,7 @@ export function readScene(search: string): Scene | null {
     const q = new URLSearchParams(search), raw = q.get('scene');
     if (!raw || raw.length > 700000) return null;
     const s = JSON.parse(raw), camera = readCamera(q.get('view')), lang = q.get('lang');
+    // "plan" is the former general map in older links, now part of Atlas.
     if (!s || s.v !== 1 || !Object.hasOwn(REGIONS,s.region) || !camera || !Object.hasOwn(LANGUAGES, lang ?? '') || !['satellite','atlas','plan'].includes(s.basemap) || !['none','slope','aspect'].includes(s.analysis)) return null;
     if (s.layers && !Object.hasOwn(s.layers, "fillOpacity")) s.layers.fillOpacity = DEFAULT_LAYERS.fillOpacity;
     if (!(s.layers?.fillOpacity >= 0 && s.layers.fillOpacity <= 1)) return null;
@@ -71,7 +72,7 @@ export function readScene(search: string): Scene | null {
         && ['fill','outline'].includes(legend.boundary) && typeof legend.parents === 'boolean') {
       options.legend = {hidden:legend.hidden, boundary:legend.boundary, parents:legend.parents};
     }
-    return {...options, ...(s.annotations ? {annotations} : {}), camera, region:s.region, basemap:s.basemap, analysis:s.analysis, layers, lang:lang as Scene['lang'], terrain:q.get('terrain') === '1', ...(item ? {item} : {})};
+    return {...options, ...(s.annotations ? {annotations} : {}), camera, region:s.region, basemap:s.basemap === "satellite" ? "satellite" : "atlas", analysis:s.analysis, layers, lang:lang as Scene['lang'], terrain:q.get('terrain') === '1', ...(item ? {item} : {})};
   } catch { return null; }
 }
 export function readScenes(raw: string | null): SavedScene[] {

@@ -176,6 +176,7 @@ func Open(dataDir, webDir string) (*Server, error) {
 		"ava-terrain-santa-barbara": {tileSize: 512, attribution: "USGS 3DEP"},
 		"ava-terrain-walla-walla":   {tileSize: 512, attribution: "USGS 3DEP"},
 		"ava-terrain-finger-lakes":  {tileSize: 512, attribution: "USGS 3DEP"},
+		"us-ava-terrain":            {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
 		"ribera-terrain":            {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
 		"rioja-terrain":             {tileSize: 256, attribution: "Mapzen Terrain Tiles"},
 		"galicia-terrain":           {tileSize: 256, attribution: "Mapzen Terrain Tiles"},

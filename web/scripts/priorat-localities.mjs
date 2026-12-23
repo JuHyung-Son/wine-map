@@ -17,7 +17,7 @@ try {
   await p.waitForFunction(()=>window.__map?.getLayer('priorat-paratge-label'));
   await p.evaluate(center=>window.__map.jumpTo({center,zoom:14,pitch:0}),e.center);
   await p.waitForFunction(id=>window.__map.queryRenderedFeatures({layers:['priorat-paratge-label']}).some(f=>f.properties.id===id),e.id);
-  await p.waitForFunction(()=>window.__map.isSourceLoaded('priorat-base'),null,{timeout:60000});
+  await p.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:60000});
   await p.screenshot({path:`.tmp/shots/priorat/paratge-labels-${width}-${lang}.png`});
   const xy=await p.evaluate(center=>{const p=window.__map.project(center);return {x:p.x,y:p.y}},e.center);
   await p.mouse.click(xy.x,xy.y);

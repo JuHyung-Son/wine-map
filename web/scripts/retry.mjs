@@ -1,5 +1,5 @@
-// IGN tile retry: the first request of every IGN tile fails with 400; the
-// map must still load every tile without errors.
+// Tile retry: the first request of every tile of our own fails with 502; the
+// map must still load every tile without errors. Use a server without WINEMAP_TILES_ORIGIN.
 // Usage: CHROME=... node scripts/retry.mjs [baseURL] [outDir]
 import { launch } from "./browser.mjs";
 
@@ -9,19 +9,19 @@ const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const seen = new Set();
 const r = { injected: 0, retried: 0, consoleErrors: [] };
-await page.route(/\/ign\/(wmts|tms)\//, async (route) => {
+await page.route(/\/tiles\/[^?]+\/\d+\/\d+\/\d+/, async (route) => {
   const url = route.request().url();
   if (!seen.has(url)) {
     seen.add(url);
     r.injected++;
-    return route.fulfill({ status: 400, body: "" });
+    return route.fulfill({ status: 502, body: "" });
   }
   r.retried++;
   return route.continue();
 });
 page.on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && r.consoleErrors.push(m.text().slice(0, 160)));
 page.on("pageerror", (e) => r.consoleErrors.push(e.message));
-await page.goto(`${base}/?debug`);
+await page.goto(`${base}/?debug&lang=ko`);
 await page.waitForSelector(".region-chips .chip");
 // the map is its own lazily loaded chunk: wait for it, not just the shell
 await page.waitForFunction(() => !!window.__map, null, { timeout: 30000 });
@@ -36,20 +36,16 @@ await page.evaluate(() => window.__map.jumpTo({ center: [4.955, 47.165], zoom: 1
 await idle();
 await page.waitForTimeout(400);
 await page.screenshot({ path: `${out}/29-retry-satellite.png` });
-r.orthoLoaded = await page.evaluate(() => window.__map.isSourceLoaded("ortho"));
-// Plan IGN vector tiles go through the same protocol (worker -> main thread)
+r.climatsLoaded = await page.evaluate(() => window.__map.isSourceLoaded("climats"));
+// The same tiles after a basemap switch
 await page.click(".layer-tile");
-await page.click(".layer-card .layer-group button:has-text('지도')");
+await page.click(".layer-card .layer-group button:has-text('아틀라스')");
 await page.click(".layer-tile");
 await page.waitForTimeout(1500);
 await idle();
 await page.waitForTimeout(400);
-await page.screenshot({ path: `${out}/30-retry-plan.png` });
-r.planLoaded = await page.evaluate(() => {
-  const m = window.__map;
-  const ids = Object.keys(m.getStyle().sources).filter((k) => JSON.stringify(m.getStyle().sources[k].tiles ?? []).includes("PLAN.IGN"));
-  return ids.map((k) => [k, m.getStyle().sources[k].tiles[0].slice(0, 40), m.isSourceLoaded(k)]);
-});
+await page.screenshot({ path: `${out}/30-retry-atlas.png` });
+r.atlasLoaded = await page.evaluate(() => window.__map.isSourceLoaded("climats") && window.__map.isSourceLoaded("openfreemap"));
 r.tileErrors = await page.evaluate(() => window.__tileErrors);
 await page.click(".layer-tile");
 await page.waitForTimeout(2500);

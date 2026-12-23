@@ -2,7 +2,7 @@ import type { Map as MLMap, LayerSpecification, SkySpecification } from "maplibr
 import { describe, expect, it, vi } from "vitest";
 import { applySunlight, clearSunlight, SUN_HILLSHADE_ID } from "./sunlightLayer";
 import { GEOLOGY_LAYERS } from "../regions";
-import { compose, EMPTY_FC, EMPTY_PICK, sky } from "./style";
+import { atlasStyle, compose, EMPTY_FC, EMPTY_PICK, satelliteStyle, sky } from "./style";
 import { DEFAULT_LAYERS } from "./extraLayers";
 import { defaultSunlight } from "./sunlight";
 
@@ -56,26 +56,26 @@ describe("sun-direction relief", () => {
     expect(mock.setSky).not.toHaveBeenCalled();
   });
 
-  it.each(["plan", "satellite"] as const)("adds once and updates paint in place on %s", base => {
-    const { map, mock } = fixture(base === "plan");
+  it.each(["atlas", "satellite"] as const)("adds once and updates paint in place on %s", base => {
+    const { map, mock } = fixture(base === "atlas");
     applySunlight(map, noon, base);
     const [layer, before] = mock.addLayer.mock.calls[0];
-    const style = compose({ version: 8, sources: {}, layers: [] }, base, {
+    const style = compose(base === "atlas" ? atlasStyle() : satelliteStyle(), base, {
       origin: "", selected: null, terrain: true, regions: EMPTY_FC, analysis: "none", compare: [],
       profile: EMPTY_FC, pick: EMPTY_PICK, layers: DEFAULT_LAYERS, chateaux: EMPTY_FC, domaines: EMPTY_FC,
     });
     const ids = style.layers.map(l => l.id);
     expect(style.sources.hillshade).toEqual(style.sources.terrain);
     expect(ids).toContain(before);
-    if (base === "plan") {
-      expect(ids).toContain("paper-wash");
-      expect(ids.indexOf(before)).toBe(ids.indexOf("paper-wash") + 1);
+    if (base === "atlas") {
+      expect(before).toBe("hillshade");
+      expect(ids.indexOf(before)).toBeLessThan(ids.indexOf("atlas-water"));
     } else {
       expect(before).toBe(GEOLOGY_LAYERS[0].id);
       expect(ids.indexOf(before)).toBeLessThan(ids.indexOf("aoc-fill"));
     }
     expect(layer).toMatchObject({
-      id: SUN_HILLSHADE_ID, type: "hillshade", source: "hillshade",
+      id: SUN_HILLSHADE_ID, type: "hillshade", source: base === "atlas" ? "atlas-dem" : "hillshade",
       paint: {
         "hillshade-method": "standard",
         "hillshade-illumination-anchor": "map",
@@ -90,17 +90,17 @@ describe("sun-direction relief", () => {
     expect(mock.setPaintProperty.mock.calls[1][2]).toBeGreaterThan(0.8);
     expect(mock.setPaintProperty).toHaveBeenCalledWith(SUN_HILLSHADE_ID, "hillshade-illumination-direction", expect.any(Number));
     expect(mock.triggerRepaint).toHaveBeenCalledTimes(2);
-    if (base === "plan") expect(mock.setLayoutProperty).toHaveBeenCalledWith("hillshade", "visibility", "none");
+    if (base === "atlas") expect(mock.setLayoutProperty).toHaveBeenCalledWith("hillshade", "visibility", "none");
     clearSunlight(map, base);
     clearSunlight(map, base);
     expect(mock.removeLayer).toHaveBeenCalledExactlyOnceWith(SUN_HILLSHADE_ID);
     expect(mock.setLight).toHaveBeenLastCalledWith({ anchor: "viewport", position: [1.15, 210, 30], intensity: 0.5 });
-    if (base === "plan") expect(mock.setLayoutProperty).toHaveBeenLastCalledWith("hillshade", "visibility", "visible");
+    if (base === "atlas") expect(mock.setLayoutProperty).toHaveBeenLastCalledWith("hillshade", "visibility", "visible");
     else expect(mock.setLayoutProperty).not.toHaveBeenCalled();
   });
 
-  it.each(["plan", "satellite"] as const)("dims winter nights and restores daylight on %s", base => {
-    const { map, mock } = fixture(base === "plan");
+  it.each(["atlas", "satellite"] as const)("dims winter nights and restores daylight on %s", base => {
+    const { map, mock } = fixture(base === "atlas");
     const night = { ...noon, date: "1221" as const, minutes: 360 };
     applySunlight(map, night, base);
     expect(mock.addLayer.mock.calls[0][0]).toMatchObject({paint: {"hillshade-exaggeration": 0}});

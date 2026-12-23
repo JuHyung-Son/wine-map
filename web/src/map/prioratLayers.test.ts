@@ -1,5 +1,5 @@
 import {expect,it} from 'vitest';
-import {prioratBasemap,prioratLayers,prioratSources} from './prioratLayers';
+import {prioratLayers,prioratSources} from './prioratLayers';
 import {REGIONS} from '../regions';
 import {readShare,shareURL} from '../library';
 import {setLocale,translate} from '../locale';
@@ -14,14 +14,6 @@ it('keeps regional layers independent from navigation and honours the grade togg
  expect(prioratLayers(false,[]).every(l=>l.layout?.visibility==='none')).toBe(true);
  expect(prioratSources().priorat.type).toBe('geojson');
  expect(REGIONS.priorat.terrain.dem).toBe(true);
-});
-it('provides geographically bounded plan and satellite without changing preference',()=>{
- for(const base of ['plan','satellite'] as const){
-  const source=prioratBasemap(base).sources['priorat-base'];
-  if(source.type!=='raster')throw Error('not raster');
-  expect(source.bounds).toEqual([0.15,40.4,3.4,42.9]);
-  expect(source.tiles?.[0]).toContain(base==='plan'?'/ign/maps/cat-plan/':'/ign/maps/cat-imagery/');
- }
 });
 it('round trips village shares and translates new UI',()=>{
  const item={kind:'priorat' as const,id:'priorat-village-4',name:'Gratallops'};
@@ -53,7 +45,7 @@ it('retains paratge sources and labels when a US navigation region is selected',
  const {compose,EMPTY_FC,EMPTY_PICK}=await import('./style');
  const {DEFAULT_LAYERS}=await import('./extraLayers');
  const priorat={entries:[],boundaries:EMPTY_FC,accessed:'2026-10-21',source_url:'https://gis2.moval.es/doqpriorat/visor/',usage:'user-approved' as const};
- const style=compose({version:8,sources:{},layers:[]},'plan',{config:{...REGIONS.napa,priorat},origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC});
+ const style=compose({version:8,sources:{},layers:[]},"atlas",{config:{...REGIONS.napa,priorat},origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC});
  for(const name of ['priorat','priorat-labels','priorat-paratges','priorat-paratges-labels']) expect(style.sources[name]).toBeDefined();
  expect(style.layers.some(l=>l.id==='priorat-paratge-label')).toBe(true);
  expect(style.layers.findIndex(l=>l.id==='domaine-dot')).toBeGreaterThan(style.layers.findIndex(l=>l.id==='priorat-classified-fill'));
@@ -66,7 +58,7 @@ it('keeps parcel density source-driven without changing existing vineyard zooms'
 });
 
 it('shows solid paratge boundaries without selection on either basemap',()=>{
- for(const base of ['satellite','plan'] as const){
+ for(const base of ['satellite',"atlas"] as const){
   const layer=prioratLayers(true,[],base).find(l=>l.id==='priorat-paratge-outline');
   if(layer?.type!=='line')throw Error('missing boundary');
   expect(layer.filter).toBeUndefined();
@@ -78,7 +70,7 @@ it('shows solid paratge boundaries without selection on either basemap',()=>{
 });
 
 it('tapers village fills toward parcel detail without changing identity colours',()=>{
- for(const base of ['satellite','plan'] as const){
+ for(const base of ['satellite',"atlas"] as const){
   const layers=prioratLayers(true,[],base);
   const fill=layers.find(l=>l.id==='priorat-fill');
   if(fill?.type!=='fill')throw Error('missing village fill');
@@ -112,13 +104,13 @@ it('shows historical classifications independently and never fills invalid line-
  if(warning?.type!=='line')throw Error('missing warning');
  expect(warning.paint?.['line-dasharray']).toEqual([2,2]);
  expect(layers.find(l=>l.id==='priorat-limits')?.maxzoom).toBe(14);
- expect(prioratLayers(false,[],'plan',true).every(l=>l.layout?.visibility==='none')).toBe(true);
+ expect(prioratLayers(false,[],"atlas",true).every(l=>l.layout?.visibility==='none')).toBe(true);
 });
 
 it('applies the live grade toggle to every classification layer including raster boundaries',async()=>{
  const {applyToggles,DEFAULT_LAYERS}=await import('./extraLayers');
  const changed=new Map<string,string>();
- const ids=prioratLayers(true,[],'plan',true).map(l=>l.id);
+ const ids=prioratLayers(true,[],"atlas",true).map(l=>l.id);
  const map={getStyle:()=>({layers:[]}), getLayer:(id:string)=>ids.includes(id),getLayoutProperty:(id:string)=>changed.get(id),setLayoutProperty:(id:string,_key:string,value:string)=>changed.set(id,value)};
  for(const grades of [false,true]){
   applyToggles(map as unknown as Parameters<typeof applyToggles>[0],{...DEFAULT_LAYERS,grades});

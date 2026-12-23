@@ -53,7 +53,7 @@ it.each([
 ] as const)("links %s legend keys to map properties even after panning", (id, index, layer, field, value) => {
   const region = REGIONS[id];
   const target = legendToggleTargets(region)[index];
-  const rows = visibleLegendRows({layers:[...region.legendLayers,...(region.pointLegendLayers ?? [])],avaRegions:[]}, "plan", {});
+  const rows = visibleLegendRows({layers:[...region.legendLayers,...(region.pointLegendLayers ?? [])],avaRegions:[]}, "atlas", {});
   expect(rows.find(row => row.name === target.row.name)?.toggleKeys?.[target.color]).toBe(target.key);
   const {map,paint} = fixture({[layer]:0.9});
   applyLegendFilters(map, REGIONS.napa, {...defaults,hidden:[target.key]}, DEFAULT_LAYERS);
@@ -62,7 +62,7 @@ it.each([
 
 it("merges French keys, scopes cru masks by region and preserves keys across detail colours", () => {
   const visible = { layers:["france-fill"], avaRegions:[], franceRegions:["beaujolais","alsace"], franceGrandCru:true, franceCru:true };
-  const [detail] = visibleLegendRows({...visible,franceDetail:true}, "plan", {});
+  const [detail] = visibleLegendRows({...visible,franceDetail:true}, "atlas", {});
   const [overview] = visibleLegendRows(visible, "satellite", {});
   expect(detail.toggleKeys?.["#aa7a3c"]).toBe(overview.toggleKeys?.["#c99850"]);
   expect(Object.keys(detail.toggleKeys!)).toHaveLength(4);
@@ -115,7 +115,7 @@ it("keeps every configured class addressable without making single-colour rows i
   for (const region of [REGIONS.napa, REGIONS.barossa, REGIONS.barolo, REGIONS.loire]) {
     expect(legendToggleTargets(region)).toEqual([]);
   }
-  const rows = visibleLegendRows({layers:["aoc-fill","rioja-boundary-outline","chateau-dot"],avaRegions:[]}, "plan", {});
+  const rows = visibleLegendRows({layers:["aoc-fill","rioja-boundary-outline","chateau-dot"],avaRegions:[]}, "atlas", {});
   expect(Object.keys(rows.find(row => row.name === "등급")!.toggleKeys!)).toHaveLength(4);
   const rioja = rows.find(row => row.name === "DOCa·지역 경계")!;
   expect(Object.keys(rioja.toggleKeys!)).toEqual(rioja.items.slice(1).map(([color]) => color));

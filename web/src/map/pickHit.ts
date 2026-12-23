@@ -96,8 +96,6 @@ export function chooseMapHit(feats: readonly MapFeature[], q: HitQuery): MapHit 
     const f = top(layer);
     if (f && props(f).origin_id) return { kind: "origin", id: props(f).origin_id, name: props(f).name };
   }
-  const franceCru = top("france-cru-overview-label");
-  if (franceCru) return { kind: "fr", id: String(props(franceCru).id), name: String(props(franceCru).name) };
   const franceRegion = top("france-overview-label");
   if (franceRegion) return { kind: "region", id: String(props(franceRegion).region), name: String(props(franceRegion).name) };
   const label = top("cp-lieu-label");

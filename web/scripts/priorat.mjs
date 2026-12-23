@@ -9,22 +9,22 @@ try {
  for(const width of [1440,390]) for(const lang of ['ko','en']) {
   const p=await browser.newPage({viewport:{width,height:900}}), errors=[];
   p.on('pageerror',e=>errors.push(e.message));
-  const background=lang==='en'?'plan':'satellite';
+  const background=lang==='en'?'atlas':'satellite';
   await p.addInitScript(b=>localStorage.setItem('winegis.basemap',b),background);
   await p.goto(`${base}/?debug&lang=${lang}`);
-  await p.waitForFunction(()=>window.__map?.getLayer('priorat-fill')&&window.__map.getSource('priorat-base'),null,{timeout:60000});
+  await p.waitForFunction(()=>window.__map?.getLayer('priorat-fill'),null,{timeout:60000});
   // Pan without selecting Priorat: names and boundaries must already exist.
   await p.evaluate(()=>window.__map.jumpTo({center:[.79,41.21],zoom:11,pitch:0}));
   await p.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['priorat-fill']}).length>0&&window.__map.queryRenderedFeatures({layers:['priorat-label']}).length>0);
   assert.equal(await p.evaluate(()=>window.__map.getFilter('priorat-fill')),undefined);
   assert.equal(await p.evaluate(()=>localStorage.getItem('winegis.basemap')),background);
-  await p.waitForFunction(()=>window.__map.isSourceLoaded('priorat-base'),null,{timeout:60000});
+  await p.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:60000});
   await p.locator('input[type=search]').fill('Gratallops');
   await p.locator('#search-results button').filter({hasText:'Gratallops'}).first().click();
   await p.locator('.place h2').filter({hasText:'Gratallops'}).waitFor();
   assert.equal(await p.evaluate(()=>localStorage.getItem('winegis.basemap')),background);
   await p.waitForFunction(()=>window.__map.getFilter('priorat-pick')?.[2]?.[1]?.includes('priorat-village-4'));
-  await p.waitForFunction(()=>window.__map.isSourceLoaded('priorat-base'),null,{timeout:60000});
+  await p.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:60000});
   await p.getByRole('button',{name:lang==='ko'?'☆ 저장':'☆ Save',exact:true}).click();
   assert.ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('winegis.library.v1')).saved.some(x=>x.kind==='priorat'&&x.id==='priorat-village-4')));
   const names=await p.evaluate(()=>window.__map.queryRenderedFeatures({layers:['priorat-label']}).map(f=>f.properties.id));

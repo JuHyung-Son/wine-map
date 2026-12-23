@@ -5,8 +5,8 @@ import { REGION_LIST, REGIONS, regionGeographies, type RegionConfig } from "../r
 import { regionCountry } from "../visitIntent";
 import { italyRegions } from "./italy";
 
-const { planBackground, contextMap, elevation, terrain, appellationKind, chips, overlays, features, detailZoom } = REGIONS.etna;
-const regions = italyRegions({ planBackground, contextMap, elevation, terrain, appellationKind, chips, overlays, features, detailZoom });
+const { elevation, terrain, appellationKind, chips, overlays, features, detailZoom } = REGIONS.etna;
+const regions = italyRegions({ elevation, terrain, appellationKind, chips, overlays, features, detailZoom });
 const list = Object.values(regions) as RegionConfig[];
 // Written by scripts/build_italy_national.py. A missing file is undefined and fails the data tests below.
 const files = import.meta.glob<string>("../../public/data/{montalcino,bolgheri,montepulciano,alto-adige,soave,valpolicella,conegliano-valdobbiadene,franciacorta,alto-adige-uga,alto-adige-vigna}.geojson", { query: "?raw", import: "default", eager: true });
@@ -19,24 +19,14 @@ function extent(c: unknown, b = [180, 90, -180, -90]): number[] {
 }
 
 describe("Italian region settings", () => {
-  it("reuses the shared Italian background and terrain, which already cover each box", () => {
+  it("reuses the shared Italian terrain, which already covers each box", () => {
     for (const r of list) {
       expect(r.elevation).toBe(REGIONS.barolo.elevation);
-      for (const [w, s, e, n] of [r.elevation!.bounds, r.planBackground!.bounds]) {
+      for (const [w, s, e, n] of [r.elevation!.bounds]) {
         expect(r.box[0] >= w && r.box[1] >= s && r.box[2] <= e && r.box[3] <= n, r.id).toBe(true);
       }
       expect(r.boundary).toMatchObject({ url: `/data/${r.id}.geojson`, byOrigin: true });
     }
-  });
-  it("has close-up imagery everywhere, regional where a licensed orthophoto covers the region", () => {
-    expect(Object.fromEntries(list.map(r => [r.id, r.satelliteBackground?.id]))).toEqual({
-      montalcino: "it-toscana-imagery", bolgheri: "it-toscana-imagery", montepulciano: "it-toscana-imagery", "alto-adige": "it-alto-adige-imagery",
-      soave: "italy-imagery", valpolicella: "italy-imagery", "conegliano-valdobbiadene": "italy-imagery", franciacorta: "italy-imagery",
-    });
-    expect(REGIONS["chianti-classico"].satelliteBackground).toBe(regions.bolgheri.satelliteBackground);
-    // World imagery fills in below the orthophotos, so each region box lies inside it whatever the orthophoto leaves out.
-    const [w, s, e, n] = regions.valpolicella.satelliteBackground!.bounds;
-    for (const r of list) expect(r.box[0] >= w && r.box[1] >= s && r.box[2] <= e && r.box[3] <= n, r.id).toBe(true);
   });
   it("offers the 12 curated regions and no national catch-all", () => {
     const italian = REGION_LIST.filter(r => regionCountry(r.id) === "italy");

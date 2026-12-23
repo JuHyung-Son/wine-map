@@ -1,33 +1,23 @@
 import type * as maplibregl from "maplibre-gl";
-import coverage from "../../../internal/ign/france_bounds.json";
 
 /**
- * IGN tiles come through our server's caching relay (/ign/..., see
- * internal/ign), which already retries upstream; this browser-side retry
- * is the fallback for a relay answer that still failed. MapLibre does not
- * retry a failed tile, so it would otherwise stay a hole.
+ * MapLibre does not retry a failed tile, so one lost request would stay a hole.
+ * Tiles and data files of our own server and tile host go through this protocol.
  */
 export const RETRY_PROTOCOL = "ignretry";
 
-/** Base URL of the IGN relay on our own server. */
-export const IGN_RELAY = `${typeof location === "undefined" ? "http://127.0.0.1:8090" : location.origin}/ign`;
-
-/** Statuses worth another try for the upstream IGN tiles behind the relay. */
-const TRANSIENT = new Set([400, 404, 408, 429, 500, 502, 503, 504]);
-
 /**
- * Our own tile endpoints (`/tiles/*`, other `/ign/maps/*` providers): a 400 or
- * 404 is a real answer there (outside coverage, empty tile) and MapLibre
- * already treats a 404 as "no tile", so only server and network failures retry.
+ * A 400 or 404 is a real answer (outside coverage, empty tile) and MapLibre already
+ * treats a 404 as "no tile", so only server and network failures retry.
  */
-export const TRANSIENT_OWN = new Set([408, 429, 500, 502, 503, 504]);
+export const TRANSIENT = new Set([408, 429, 500, 502, 503, 504]);
 
-/** Waits before the 2nd, 3rd and 4th attempt (ms); IGN failures come in bursts. */
+/** Waits before the 2nd, 3rd and 4th attempt (ms). */
 export const RETRY_DELAYS = [300, 1000, 3000];
 
 /**
  * Further waits (ms) used only while the server is unreachable (network error,
- * 502/503/504; the IGN relay lives on the same server). Every deploy restarts the single server and CloudFront answers 504
+ * 502/503/504). Every deploy restarts the single server and CloudFront answers 504
  * for one to two minutes; a tile that keeps waiting loads by itself afterwards, while a
  * tile that gave up stays a hole until the page is reloaded.
  */
@@ -58,35 +48,7 @@ export function retrySameOriginSources<T extends { tiles?: string[]; data?: unkn
   }]));
 }
 
-/** IGN upstream tiles keep the wide status set; everything else uses the narrow one. */
-const isRelayedIGN = (url: string) => /\/ign\/(?:tms|wmts)\//.test(url);
 const fromRetry = (url: string) => url.replace(`${RETRY_PROTOCOL}://`, `${typeof location === "undefined" ? "http:" : location.protocol}//`);
-
-const newBoxes = Object.values(coverage.newRegions);
-export const ignDetailBoxes = [coverage.detail, coverage.champagne, ...newBoxes];
-/** A style source accepts one bbox; the relay and protocol keep its gaps inert. */
-export const expandedIGNBounds = newBoxes.reduce<[number, number, number, number]>(
-  (b, n) => [Math.min(b[0], n[0]), Math.min(b[1], n[1]), Math.max(b[2], n[2]), Math.max(b[3], n[3])],
-  [-4.5, 42.3, 6.3, 50],
-);
-
-/** Unchanged non-tile resources flow through; a disallowed tile is rendered empty. */
-export function emptyIGNTile(url: string): "vector" | "raster" | undefined {
-  const path = new URL(url).pathname;
-  const match = path.match(/^\/ign\/(tms\/PLAN\.IGN|wmts\/(?:ORTHOIMAGERY\.ORTHOPHOTOS|GEOGRAPHICALGRIDSYSTEMS\.PLANIGNV2))\/(\d+)\/(\d+)\/(\d+)\.(?:pbf|png|jpg)$/);
-  if (!match) return undefined;
-  const [, route, tz, tx, ty] = match;
-  const [z, x, y] = [Number(tz), Number(tx), Number(ty)];
-  const n = 2 ** z;
-  const lon = (col: number) => col / n * 360 - 180;
-  const lat = (row: number) => Math.atan(Math.sinh(Math.PI * (1 - 2 * row / n))) * 180 / Math.PI;
-  const [w, s, e, t] = [lon(x), lat(y + 1), lon(x + 1), lat(y)];
-  const covers = z <= coverage.horizonMaxZoom ? [coverage.horizon, ...newBoxes] : ignDetailBoxes;
-  if (covers.some(b => e >= b[0] && w <= b[2] && t >= b[1] && s <= b[3])) return undefined;
-  return route.startsWith("tms") ? "vector" : "raster";
-}
-
-const transparentPNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=";
 
 const sleep = (ms: number, signal: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
@@ -155,10 +117,7 @@ export function registerRetryProtocol(ml: Pick<typeof maplibregl, "addProtocol">
   registered = true;
   ml.addProtocol(RETRY_PROTOCOL, async (params, abortController) => {
     const url = fromRetry(params.url);
-    const empty = emptyIGNTile(url);
-    if (empty === "vector") return { data: new ArrayBuffer(0) };
-    if (empty === "raster") return { data: Uint8Array.from(atob(transparentPNG), c => c.charCodeAt(0)).buffer };
-    const res = await fetchWithRetry(url, { signal: abortController.signal, headers: params.headers as HeadersInit | undefined }, fetch, RETRY_DELAYS, isRelayedIGN(url) ? TRANSIENT : TRANSIENT_OWN, OUTAGE_DELAYS);
+    const res = await fetchWithRetry(url, { signal: abortController.signal, headers: params.headers as HeadersInit | undefined }, fetch, RETRY_DELAYS, TRANSIENT, OUTAGE_DELAYS);
     const headers = { cacheControl: res.headers.get("Cache-Control"), expires: res.headers.get("Expires") };
     // A GeoJSON source asks for parsed JSON; handing it bytes would leave the source empty without an error.
     if (params.type === "json") return { data: await res.json(), ...headers };

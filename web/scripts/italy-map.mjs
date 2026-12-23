@@ -26,13 +26,6 @@ try {
    await selectRegion(page, name, mobile);
    await page.waitForFunction(()=>!window.__map.isMoving());
   };
-  // Common administrative overview is collected data, independent of the active wine region.
-  await page.evaluate(()=>window.__map.jumpTo({center:[12.5,42],zoom:5.6}));
-  await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['italy-context-label']}).some(f=>f.properties.name==='Toscana'));
-  const context=await (await page.request.get(base+'/data/italy-context.geojson')).json();
-  assert.equal(context.features.length,40);
-  assert.ok(context.features.every(f=>f.properties.kind==='administrative_reference'));
-  if(!mobile&&lang==='ko')await page.screenshot({path:`${out}/italy-common.png`});
   // Manual camera exploration must not hide Italy labels while Burgundy is selected.
   await page.evaluate(center=>window.__map.jumpTo({center,zoom:10.5}),regions[0][3]);
   await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['region-origin-label']}).some(f=>f.properties.regionId==='barolo'));
@@ -69,14 +62,14 @@ try {
   await page.locator('.place .origin-facts').waitFor();
   await page.locator('.place-close').click();
   await page.getByRole('button',{name:lang==='ko'?'레이어':'Layers',exact:true}).click();
-  await page.getByRole('radio',{name:lang==='ko'?'지도':'Plan',exact:true}).click();
-  await page.waitForFunction(()=>!!window.__map.getSource('italy-plan'));
-  assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'plan');
+  await page.getByRole('radio',{name:lang==='ko'?'아틀라스':'Atlas',exact:true}).click();
+  await page.waitForFunction(()=>!!window.__map.getSource('atlas-dem'));
+  assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'atlas');
   await page.keyboard.press('Escape');
   await goRegion(lang==='ko'?'부르고뉴':'Burgundy');
-  assert.ok(await page.evaluate(()=>!!window.__map.getSource('italy-plan')));
+  assert.ok(await page.evaluate(()=>!!window.__map.getSource('atlas-dem')));
   await page.reload();
-  await page.waitForFunction(()=>!!window.__map?.getSource('italy-plan'));
+  await page.waitForFunction(()=>!!window.__map?.getSource('atlas-dem'));
   assert.equal(await page.evaluate(()=>!!window.__map.getSource('world-imagery')),false);
   assert.equal(await page.locator('html').getAttribute('lang'),lang);
   await goRegion(lang==='ko'?'에트나':'Etna');

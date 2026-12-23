@@ -2,8 +2,6 @@ import { PALETTE as P } from "../map/cartography";
 import type { RegionConfig, RegionId } from "../regions";
 import type { BBox } from "../tree";
 
-/** Mainland, Madeira and the Azores: one background for every Portuguese outline. */
-const PORTUGAL_VIEW: BBox = [-31.4, 32.4, -6.1, 42.2];
 const CAOP = 'Fonte: <a href="https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop">Direção-Geral do Território (DGT) · CAOP2025</a> · merged and simplified · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>';
 const MAPZEN = '<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>';
 const NOTE = "생산 규정에 적힌 프레게지아(행정 단위)를 합친 참고 경계입니다. 실제 포도밭이나 소유 경계가 아니며 색상은 품질 등급을 뜻하지 않습니다.";
@@ -18,19 +16,11 @@ function portugueseRegion({ id, name, box, color, items, approx, units }: Spec, 
     id, name, box,
     boundary: { url: `/data/${id}.geojson`, byOrigin: true, color, approx, attribution: CAOP },
     ...(units ? { geographicalBoundaries: {
-      id: `${id}-subregions`, url: `/data/${id}-subregions.geojson`, minzoom: 8, labelMinzoom: 8, fillOpacity: 0.16, attribution: CAOP,
+      id: `${id}-subregions`, url: `/data/${id}-subregions.geojson`, fillOpacity: 0.16, attribution: CAOP,
       legend: { name: "하위 구역", title: "하위 구역", items: [[P.stone, "하위 구역"]], note: UNIT_NOTE },
     } } : {}),
     areaLabel: "DOP·IGP 산지 경계", legendLayers: [`${id}-boundary-fill`, `${id}-boundary-outline`],
     areaLegend: { name: "포르투갈 산지", title: "포르투갈 산지", items, note: NOTE },
-    planBackground: {
-      id: "pt-plan", tiles: "/ign/maps/pt-plan/{z}/{x}/{y}", bounds: PORTUGAL_VIEW, maxzoom: 19,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-    },
-    satelliteBackground: {
-      id: "pt-imagery", tiles: "/ign/maps/world/{z}/{x}/{y}", bounds: PORTUGAL_VIEW, maxzoom: 18,
-      attribution: "Source: Esri, Microsoft, Vantor, Earthstar Geographics, and the GIS User Community",
-    },
     // EU-DEM is a 25 m grid, so z12 (29 m per pixel here) already shows all of it.
     elevation: { ...MAINLAND, encoding: "terrarium", tileSize: 256, attribution: MAPZEN },
     terrain: { view3d: true, dem: true, analysis: false, profile: false },

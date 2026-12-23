@@ -4,38 +4,25 @@ import { validateStyleMin } from "@maplibre/maplibre-gl-style-spec";
 import { buildingLayers, DEFAULT_LAYERS, syncExtrusions } from "./extraLayers";
 
 it("extrudes only buildings at detail zoom", () => {
-  const layers = buildingLayers(false, false);
+  const layers = buildingLayers(false);
   expect(layers).toMatchObject([
     { id: "buildings-3d", minzoom: 13.5, "source-layer": "building" },
   ]);
   expect(validateStyleMin({ version: 8, sources: {openfreemap: {type:"vector", url:"https://tiles.openfreemap.org/planet"}}, layers })).toEqual([]);
 });
 
-it("switches IGN at z15 without stacking, respects pitch, atlas and the building toggle", () => {
-  let pitch = 14, zoom = 14, lng = 4.95, ign = true;
-  const visibility = new Map<string,string>();
-  const set = vi.fn((id:string, _:string, value:string) => visibility.set(id,value));
+it("raises buildings only on a tilted map with the toggle on", () => {
+  let pitch = 14, visibility = "none";
+  const set = vi.fn((_id:string, _:string, value:string) => { visibility = value; });
   const map = {
-    getLayer: (id:string) => id !== "bati-3d" || ign,
-    getPitch: () => pitch, getZoom: () => zoom, getCenter: () => ({lng,lat:47.1}),
-    getLayoutProperty: (id:string) => visibility.get(id), setLayoutProperty: set,
+    getLayer: () => ({}), getPitch: () => pitch, getLayoutProperty: () => visibility, setLayoutProperty: set,
   } as unknown as MLMap;
-  const visible = (layers = DEFAULT_LAYERS) => {
-    syncExtrusions(map, layers);
-    return [...visibility].filter(([,v]) => v === "visible").map(([id]) => id);
-  };
-  expect(visible()).toEqual([]);
-  pitch = 15;
-  expect(visible()).toEqual(["buildings-3d"]);
-  zoom = 15;
-  expect(visible()).toEqual(["bati-3d"]);
-  set.mockClear();
-  visible();
+  syncExtrusions(map, DEFAULT_LAYERS);
   expect(set).not.toHaveBeenCalled();
-  lng = -122;
-  expect(visible()).toEqual(["buildings-3d"]);
-  lng = 4.95;
-  ign = false;
-  expect(visible()).toEqual(["buildings-3d"]);
-  expect(visible({...DEFAULT_LAYERS,buildings3d:false})).toEqual([]);
+  pitch = 15;
+  syncExtrusions(map, DEFAULT_LAYERS);
+  syncExtrusions(map, DEFAULT_LAYERS);
+  expect(set).toHaveBeenCalledExactlyOnceWith("buildings-3d", "visibility", "visible");
+  syncExtrusions(map, {...DEFAULT_LAYERS,buildings3d:false});
+  expect(visibility).toBe("none");
 });

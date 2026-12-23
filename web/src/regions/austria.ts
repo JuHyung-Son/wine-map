@@ -1,15 +1,14 @@
-import { PALETTE as P } from "../map/cartography";
+import { PALETTE as P, VINEYARD_ZOOM } from "../map/cartography";
 import { ORIGINS } from "../origins";
 import type { RegionConfig, RegionId } from "../regions";
 import type { BBox } from "../tree";
 
-const AUSTRIA_BOUNDS: BBox = [9.3, 46.2, 17.4, 49.2];
 const PDO_NOTE = "2021년까지의 EU 자료를 게마인데(시·읍·면) 단위로 그리고 단순화한 참고 경계입니다. 법정 경계나 실제 포도밭이 아니며, 확대하면 숨깁니다. 색상은 품질 등급을 뜻하지 않습니다.";
 
 type Geography = NonNullable<RegionConfig["geographicalBoundaries"]>;
 /** Registered single vineyards (Rieden) of one file; NÖ and Burgenland publish separate registers. */
 const rieden = (file: string, state: string, page: string, legend: Geography["legend"]): Geography => ({
-  id: `${file}-rieden`, url: `/data/${file}-rieden.geojson`, minzoom: 10, compactLabels: true, fillOpacity: 0.18, legend,
+  id: `${file}-rieden`, url: `/data/${file}-rieden.geojson`, minzoom: VINEYARD_ZOOM, compactLabels: true, fillOpacity: 0.18, legend,
   attribution: `<a href="${page}">${state}</a>, simplified · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>`,
 });
 const lowerAustrianRieden = (file: string) => rieden(file, "Datenquelle: Land Niederösterreich – data.noe.gv.at",
@@ -29,14 +28,6 @@ function austrianRegion(id: RegionId, name: string, box: BBox, color: string, it
     },
     areaLabel: "산지 참고 범위", areaHint: "", legendLayers: [`${id}-boundary-fill`, `${id}-boundary-outline`],
     areaLegend: { name: "오스트리아 산지", title: "오스트리아 산지 (g.U.)", items, note: PDO_NOTE },
-    planBackground: {
-      id: "austria-plan", tiles: "/ign/maps/austria-plan/{z}/{x}/{y}", bounds: AUSTRIA_BOUNDS, maxzoom: 19,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-    },
-    satelliteBackground: {
-      id: "austria-imagery", tiles: "/ign/maps/at-imagery/{z}/{x}/{y}", bounds: [9.5, 46.35, 17.2, 49.05], maxzoom: 19,
-      attribution: '© <a href="https://basemap.at">basemap.at</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>',
-    },
     // One archive for the wine-growing east; Austria's alpine west has no relief.
     elevation: {
       tiles: "/tiles/austria-terrain/{z}/{x}/{y}.png", bounds: [14.7, 46.5, 17.3, 49.0],

@@ -74,7 +74,7 @@ await page.screenshot({ path: `${out}/33-bx-aoc-colours.png` });
 // Bordeaux city tilted: buildings rise
 await page.evaluate(() => window.__map.jumpTo({ center: [-0.5715, 44.8425], zoom: 16.4, pitch: 0 }));
 await idle();
-r.flatBuildings = await page.evaluate(() => window.__map.getLayoutProperty("bati-3d", "visibility"));
+r.flatBuildings = await page.evaluate(() => window.__map.getLayoutProperty("buildings-3d", "visibility"));
 // The 3D button adds ground relief as well as extruded buildings.
 await page.click(".terrain-ctrl button");
 await page.waitForTimeout(2000);
@@ -83,8 +83,8 @@ await page.evaluate(() => window.__map.jumpTo({ bearing: -30 }));
 await idle();
 await page.waitForTimeout(500);
 r.bxPitch = await page.evaluate(() => Math.round(window.__map.getPitch()));
-r.tiltBuildings = await page.evaluate(() => window.__map.getLayoutProperty("bati-3d", "visibility"));
-r.renderedBuildings = await page.evaluate(() => window.__map.queryRenderedFeatures({ layers: ["bati-3d"] }).length);
+r.tiltBuildings = await page.evaluate(() => window.__map.getLayoutProperty("buildings-3d", "visibility"));
+r.renderedBuildings = await page.evaluate(() => window.__map.queryRenderedFeatures({ layers: ["buildings-3d"] }).length);
 await page.screenshot({ path: `${out}/34-bx-buildings.png` });
 r.fpsBuildings = await fps();
 
@@ -108,7 +108,7 @@ await page.waitForTimeout(2200);
 await page.evaluate(() => window.__map.jumpTo({ center: [4.9585, 47.1605], zoom: 16.3, pitch: 64, bearing: 70 }));
 await idle();
 await page.waitForTimeout(500);
-r.terrainBuildings = await page.evaluate(() => window.__map.queryRenderedFeatures({ layers: ["bati-3d"] }).length);
+r.terrainBuildings = await page.evaluate(() => window.__map.queryRenderedFeatures({ layers: ["buildings-3d"] }).length);
 r.burgundyElevation = await page.evaluate(() => window.__map.queryTerrainElevation([4.9585, 47.1605]));
 await page.screenshot({ path: `${out}/35-burgundy-buildings.png` });
 r.fpsTerrainBuildings = await fps();

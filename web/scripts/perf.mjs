@@ -39,7 +39,7 @@ for (let i = 0; i < 3; i++) {
       index: group(/\/api\/climats/),
       vector: group(/\/tiles\/climats/),
       dem: group(/\/tiles\/terrain/),
-      ortho: group(/\/ign\/wmts\//),
+      imagery: group(/arcgisonline/),
       glyphs: group(/fonts/),
     };
   });

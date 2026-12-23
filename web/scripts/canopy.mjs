@@ -32,7 +32,7 @@ try {
   console.log("pilot camera",await page.evaluate(()=>({z:window.__map.getZoom(),p:window.__map.getPitch()})));
   await page.waitForFunction(()=>window.__map?.getLayersOrder().some(id=>id.startsWith("lidar-canopy-")),null,{timeout:60000});
   console.log("layer added");
-  await page.waitForFunction(()=>window.__map.getLayoutProperty("bati-3d","visibility")==="visible");
+  await page.waitForFunction(()=>window.__map.getLayoutProperty("buildings-3d","visibility")==="visible");
   await page.waitForFunction(()=>{const m=window.__map;return m.areTilesLoaded()&&!m.isMoving()&&m.getPitch()>=20&&m.getZoom()>=14},null,{timeout:90000});
   await page.waitForTimeout(2000);
   console.log(mobile?"mobile":"desktop",await page.evaluate(()=>({zoom:window.__map.getZoom(),pitch:window.__map.getPitch(),terrain:window.__map.getTerrain(),center:window.__map.getCenter()})));
@@ -58,7 +58,7 @@ try {
   if (!mobile) {
     // A style replacement must reattach the custom layer.
     await page.locator(".layer-tile").click();
-    await page.getByRole("radio",{name:"지도",exact:true}).click();
+    await page.getByRole("radio",{name:"아틀라스",exact:true}).click();
     await page.keyboard.press("Escape");
     await page.waitForFunction(()=>window.__map.isStyleLoaded()&&window.__map.getLayersOrder().some(id=>id.startsWith("lidar-canopy-")),null,{timeout:60000});
     await page.locator(".layer-tile").click();
@@ -94,7 +94,7 @@ try {
   }
   await toggle();
   await page.waitForFunction(()=>!window.__map.getLayersOrder().some(id=>id.startsWith("lidar-canopy-")));
-  await page.waitForFunction(()=>window.__map.getLayoutProperty("bati-3d","visibility")==="none");
+  await page.waitForFunction(()=>window.__map.getLayoutProperty("buildings-3d","visibility")==="none");
   if (!mobile) {
     await page.getByRole("radio",{name:"보르도",exact:true}).click();
     await page.locator(".layer-tile").click();

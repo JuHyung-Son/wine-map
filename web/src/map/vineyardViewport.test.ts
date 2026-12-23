@@ -44,11 +44,12 @@ it('surfaces a load failure instead of silently showing no vineyards',async()=>{
  expect(source.setData).toHaveBeenCalledWith(empty);dispose();
 });
 
-it('requests only candidate points below zoom 12, not heavy field polygons',async()=>{
+it('requests no vineyards below zoom 12',async()=>{
  const fetcher=withoutTiles(()=>({ok:true,json:async()=>empty}));vi.stubGlobal('fetch',fetcher);
- const {map,source}=fixture(11);const dispose=bindVineyardViewport(map,true,vi.fn());
+ const {map,source}=fixture(11.9);const dispose=bindVineyardViewport(map,true,vi.fn());
  await vi.waitFor(()=>expect(source.setData).toHaveBeenCalledWith(empty));
- expect(apiCalls(fetcher)[0][0]).toBe('/api/us-vineyards?bbox=-122.519532,38.272688,-122.167968,38.548166&zoom=11&area_estimates=1');dispose();
+ await new Promise(resolve=>setTimeout(resolve));
+ expect(apiCalls(fetcher)).toEqual([]);dispose();
 });
 
 const parse=(url:string)=>new URL(url,'http://x').searchParams;
@@ -66,10 +67,6 @@ it('always covers the visible viewport without growing past one tile per side',(
   expect(e-w).toBeLessThan(cell*3+1e-5);
   expect(n-s).toBeLessThan(cell*3);
  }
-});
-it('keeps the zoom 12 boundary of area estimates',()=>{
- expect(vineyardViewportUrl([1,41,2,42],11.99)).toMatch(/&zoom=11&area_estimates=1$/);
- expect(vineyardViewportUrl([1,41,2,42],12)).toMatch(/&zoom=12$/);
 });
 it('stays inside the range the server accepts at the edges of the world',()=>{
  for(const view of [[-181,-89,-179,89],[179.5,-1,181,1],[-200,-90,200,90]] as const){

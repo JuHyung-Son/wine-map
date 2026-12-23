@@ -47,12 +47,12 @@ try {
     for (const [index, lang] of ['en', 'ja'].entries()) {
       await page.goto(base + '/?debug&lang=' + lang);
       await page.waitForFunction(() => !!window.__map?.getLayer('bx-label'));
-      const plan = lang === 'en';
-      const source = plan ? 'plan_ign' : 'ortho';
-      const previousSource = plan ? 'ortho' : 'plan_ign';
+      const atlas = lang === 'en';
+      const source = atlas ? 'atlas-dem' : 'world-imagery';
+      const previousSource = atlas ? 'world-imagery' : 'atlas-dem';
       assert.ok(await page.evaluate(id => !!window.__map.getSource(id), previousSource));
-      await page.getByRole('button', { name: plan ? 'Layers' : 'レイヤー', exact: true }).click();
-      const background = page.locator('#layer-card').getByRole('radio', { name: plan ? 'Plan' : '衛星写真', exact: true });
+      await page.getByRole('button', { name: atlas ? 'Layers' : 'レイヤー', exact: true }).click();
+      const background = page.locator('#layer-card').getByRole('radio', { name: atlas ? 'Atlas' : '衛星写真', exact: true });
       await background.click();
       assert.equal(await background.getAttribute('aria-checked'), 'true');
       await page.keyboard.press('Escape');
@@ -135,7 +135,7 @@ try {
       assert.ok(await page.evaluate(id => !!window.__map.getSource(id), source), 'background preference did not survive region/language changes and reload');
       assert.deepEqual(await layout(page, 'rh-label'), frenchLabel);
       assert.deepEqual(await layout(page, 'bx-label'), frenchLabel);
-      console.log(`PASS: ${lang}, ${width}px — both regions, ${plan ? 'map' : 'satellite'} background`);
+      console.log(`PASS: ${lang}, ${width}px — both regions, ${atlas ? 'map' : 'satellite'} background`);
     }
     assert.deepEqual(errors, []);
     await page.close();

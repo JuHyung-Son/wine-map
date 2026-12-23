@@ -44,11 +44,11 @@ try {
   const visible=await page.evaluate(()=>window.__map.queryRenderedFeatures({layers:['ava-fill']}).length);
   assert.ok(visible>0,'visible AVA polygons');
   await page.getByRole('button',{name:'레이어',exact:true}).click();
-  await page.getByRole('radio',{name:'지도',exact:true}).click();
-  await page.waitForFunction(()=>window.__map.getStyle().sources.usgs.tiles[0].includes('us-topo'));
+  await page.getByRole('radio',{name:'아틀라스',exact:true}).click();
+  await page.waitForFunction(()=>window.__map.getSource('atlas-dem'));
   await page.getByRole('radio',{name:'위성',exact:true}).click();
   await page.keyboard.press('Escape');
-  await page.waitForFunction(()=>window.__map.getStyle().sources.usgs.tiles[0].includes('us-imagery'));
+  await page.waitForFunction(()=>window.__map.getSource('world-imagery'));
   await page.getByRole('button',{name:'English',exact:true}).click();
   assert.ok(!(await page.locator('.place').innerText()).match(/[가-힣]/),'English AVA panel');
   await page.getByRole('button',{name:'한국어',exact:true}).click();
@@ -97,7 +97,7 @@ try {
  assert.equal(overflow,false,'no page horizontal overflow');
  await page.getByRole('button',{name:'Close',exact:true}).first().click();
  await selectRegion(page, 'Burgundy', true);
- await page.waitForFunction(()=>window.__map.isStyleLoaded()&&!window.__map.getStyle().sources.usgs);
+ await page.waitForFunction(()=>window.__map.isStyleLoaded());
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({entries:index.entries.length,terrain:!!index.terrain_regions,errors,screenshots:'.tmp/shots/ava-*.png'}));
 } finally {await browser.close();}

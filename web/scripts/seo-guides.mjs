@@ -76,7 +76,7 @@ try{
  // Each regional entry must open that region, preserving the chosen basemap and language.
  for(const [slug,region,center] of entryGuides){
   const c=await b.newContext({viewport:{width:1280,height:900}});
-  await c.addInitScript(()=>{localStorage.setItem('winegis.language','ko');localStorage.setItem('winegis.basemap','plan');});
+  await c.addInitScript(()=>{localStorage.setItem('winegis.language','ko');localStorage.setItem('winegis.basemap','atlas');});
   const p=await c.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(base+'/en/regions/'+slug+'?lang=ko');
   assert.equal(await p.locator('html').getAttribute('lang'),'en','path wins without redirect or storage dependence');
@@ -85,7 +85,7 @@ try{
   await p.goto(p.url()+'&debug');
   await p.waitForFunction(()=>window.__map?.loaded(),null,{timeout:90000});
   const actual=await p.evaluate(()=>({center:window.__map.getCenter().toArray(),lang:document.documentElement.lang,base:localStorage.getItem('winegis.basemap')}));
-  assert.equal(actual.lang,'en');assert.equal(actual.base,'plan');
+  assert.equal(actual.lang,'en');assert.equal(actual.base,'atlas');
   assert.ok(Math.abs(actual.center[0]-center[0])<1 && Math.abs(actual.center[1]-center[1])<1,JSON.stringify(actual));
   assert.match(await p.locator('.region-trigger').innerText(),new RegExp(region,'i'));
   assert.deepEqual(errors,[]);

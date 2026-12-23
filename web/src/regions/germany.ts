@@ -1,4 +1,4 @@
-import { PALETTE as P } from "../map/cartography";
+import { PALETTE as P, VINEYARD_ZOOM } from "../map/cartography";
 import { ORIGINS } from "../origins";
 import type { RegionConfig, RegionId } from "../regions";
 import type { BBox } from "../tree";
@@ -8,14 +8,6 @@ const LWK = '<a href="https://weinlagen.lwk-rlp.de/portal/funktionen-anleitung/d
 
 const SHARED = {
   areaHint: "", overlays: [], chips: ["origin"], appellationKind: "none", features: [],
-  planBackground: {
-    id: "germany-plan", tiles: "/ign/maps/germany-plan/{z}/{x}/{y}", bounds: GERMANY_BOUNDS, maxzoom: 19,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-  },
-  satelliteBackground: {
-    id: "germany-imagery", tiles: "/ign/maps/world/{z}/{x}/{y}", bounds: GERMANY_BOUNDS, maxzoom: 18,
-    attribution: "Source: Esri, Microsoft, Vantor, Earthstar Geographics, and the GIS User Community",
-  },
   terrain: { view3d: true, dem: true, analysis: false, profile: false },
 } satisfies Partial<RegionConfig>;
 
@@ -40,7 +32,7 @@ function rhineland(id: RegionId, name: string, latin: string, box: BBox, color: 
       note: "라인란트-팔츠 농업회의소 명부(2021-10-06)에 등록된 밭을 합친 범위입니다. 색상은 품질 등급을 뜻하지 않습니다.",
     },
     geographicalBoundaries: {
-      id: `${id}-einzellagen`, url: `/data/${id}-einzellagen.geojson`, attribution: LWK, compactLabels: true, fillOpacity: 0.18,
+      id: `${id}-einzellagen`, url: `/data/${id}-einzellagen.geojson`, attribution: LWK, minzoom: VINEYARD_ZOOM, compactLabels: true, fillOpacity: 0.18,
       legend: {
         name: "Einzellage", title: `${latin} · Einzellage`,
         items: bereiche.map((bereich, i) => [colors[i], `Bereich ${bereich}`]),

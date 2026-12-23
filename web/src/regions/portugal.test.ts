@@ -52,11 +52,10 @@ describe("Portuguese origins", () => {
   });
 });
 
-it("frames each region, and keeps the Azores on the background but out of the mainland view", () => {
+it("frames each region, and keeps the Azores out of the mainland view", () => {
   const inside = (b: number[], [x, y]: number[]) => x >= b[0] && y >= b[1] && x <= b[2] && y <= b[3];
   for (const r of regions) for (const f of shapes(r.id)) {
     const points = positions(f.geometry.coordinates);
-    expect(points.every(p => inside(r.planBackground!.bounds, p) && inside(r.satelliteBackground!.bounds, p)), f.properties.id).toBe(true);
     const azores = ["acores", "biscoitos", "graciosa", "pico"].includes(f.properties.id);
     expect(points.every(p => inside(r.box, p) && inside(r.elevation!.bounds, p)), f.properties.id).toBe(!azores);
   }

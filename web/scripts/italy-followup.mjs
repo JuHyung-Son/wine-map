@@ -8,20 +8,17 @@ const out='.tmp/shots/italy-followup';mkdirSync(out,{recursive:true});
 const browser=await launch(),errors=[];
 try{
  for(const [lang,width,height] of [['ko',1440,1000],['en',390,844]]){
-  const page=await browser.newPage({viewport:{width,height}}),tiles=new Set();
+  const page=await browser.newPage({viewport:{width,height}});
   page.on('pageerror',e=>errors.push(e.message));
-  page.on('response',r=>{if(r.ok()&&r.url().includes('/ign/maps/it-'))tiles.add(r.url().split('/maps/')[1].split('/')[0]);});
   await page.goto(`${base}/?lang=${lang}&debug`);await page.waitForFunction(()=>!!window.__map);
   await page.evaluate(()=>window.__map.jumpTo({center:[8.075,44.705],zoom:12.5}));
   await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['barbaresco-municipal-boundary-outline']}).length>0);
   await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['domaine-dot']}).filter(f=>f.geometry.coordinates[0]>8&&f.geometry.coordinates[0]<8.2).length>=5);
-  await page.waitForFunction(()=>window.__map.isSourceLoaded('it-piemonte-imagery'),null,{timeout:60000});
-  assert.ok(tiles.has('it-piemonte-imagery'),'Piemonte imagery did not load');
+  await page.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:60000});
   await page.screenshot({path:`${out}/barbaresco-${lang}.png`});
   await page.evaluate(zoom=>window.__map.jumpTo({center:[11.37,43.49],zoom}),width<600?10.3:11.4);
   await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['italy-units-geography-label']}).length>=2);
-  await page.waitForFunction(()=>window.__map.isSourceLoaded('it-toscana-imagery'),null,{timeout:60000});
-  assert.ok(tiles.has('it-toscana-imagery'),'Toscana imagery did not load');
+  await page.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:60000});
   await page.screenshot({path:`${out}/chianti-${lang}.png`});
   // Click a real UGA label while the navigation still starts in Burgundy.
   const point=await page.evaluate(()=>{const m=window.__map;const f=m.queryRenderedFeatures({layers:['italy-units-geography-label']}).find(f=>f.properties.name==='Radda');if(!f)throw Error('Radda label missing');const p=m.project(f.geometry.coordinates);return{x:p.x,y:p.y};});
@@ -40,5 +37,5 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.close();
  }
- assert.deepEqual(errors,[]);console.log('PASS: actual Piemonte/Toscana imagery, independent legal/admin layers, UGA selection, IGT origin identity, Vigna wine retained without removed vineyard link, Korean desktop/English mobile');
+ assert.deepEqual(errors,[]);console.log('PASS: shared imagery, independent legal/admin layers, UGA selection, IGT origin identity, Vigna wine retained without removed vineyard link, Korean desktop/English mobile');
 }finally{await browser.close();}

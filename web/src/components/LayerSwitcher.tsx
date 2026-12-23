@@ -2,31 +2,12 @@ import { text, translate, useLocale } from "../locale";
 import { useEffect, useRef, useState } from "react";
 import type { LayerToggles } from "../map/extraLayers";
 import type { RegionConfig, RegionOverlay } from "../regions";
-import { IGN_RELAY } from "../map/retry";
+import { ESRI_THUMBNAIL } from "../map/imagery";
 import type { Analysis, Basemap } from "../map/style";
 
-const tile = (layer: string, ext: string) => `${IGN_RELAY}/wmts/${layer}/13/4208/2874.${ext}`;
-
-/** Vosne-Romanée at z13, as each basemap draws it. */
-const THUMB: Record<Basemap, string> = {
-  atlas: "/atlas.svg",
-  satellite: tile("ORTHOIMAGERY.ORTHOPHOTOS", "jpg"),
-  plan: tile("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2", "png"),
-};
-/**
- * IGN sometimes fails a tile once (400) and serves it on the next request;
- * reload a failed thumbnail with a cache-busting param, up to 2 times.
- */
-const retryImg = (e: React.SyntheticEvent<HTMLImageElement>) => {
-  const img = e.currentTarget;
-  const n = Number(img.dataset.retry ?? 0);
-  if (n >= 2) return;
-  img.dataset.retry = String(n + 1);
-  const src = img.src.replace(/\?retry=\d+$/, "");
-  setTimeout(() => (img.src = `${src}?retry=${n + 1}`), n === 0 ? 250 : 800);
-};
-export const BASEMAP_LABEL: Record<Basemap, string> = { satellite: "위성", atlas: "아틀라스", plan: "일반 지도" };
-const ORDER: Basemap[] = ["satellite", "atlas", "plan"];
+const THUMB: Record<Basemap, string> = { atlas: "/atlas.svg", satellite: ESRI_THUMBNAIL };
+export const BASEMAP_LABEL: Record<Basemap, string> = { satellite: "위성", atlas: "아틀라스" };
+const ORDER: Basemap[] = ["satellite", "atlas"];
 
 interface Props {
   inline?: boolean;
@@ -73,17 +54,7 @@ export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, o
   useLocale();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
-  const thumbs = region.basemapProvider === "usgs" ? {
-    atlas: THUMB.atlas,
-    satellite: "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/10/393/163",
-    plan: "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/10/393/163",
-  } : THUMB;
-  const other = value === "satellite" ? "plan" : "satellite";
-
-  // IGN thumbnails take 1-3 s; fetch them before the card is first opened
-  useEffect(() => {
-    for (const src of Object.values(thumbs)) new Image().src = src;
-  }, [region.basemapProvider]);
+  const other = value === "satellite" ? "atlas" : "satellite";
 
   // close on a click outside or Escape
   useEffect(() => {
@@ -103,7 +74,7 @@ export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, o
   return (
     <div className={`layers${inline ? " layers-inline" : ""}${open ? " open" : ""}`} ref={root}>
       {!inline && <button className="layer-tile" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="layer-card" aria-label={translate("레이어")} title={translate("레이어")}>
-        <img key={other} src={thumbs[other]} alt="" width={68} height={68} onError={retryImg} />
+        <img key={other} src={THUMB[other]} alt="" width={68} height={68} />
         <span>{translate("레이어")}</span>
       </button>}
       {text((inline || open) && (
@@ -112,7 +83,7 @@ export function LayerSwitcher({ value, onChange, analysis, onAnalysis, layers, o
           <div className="layer-group" role="radiogroup" aria-label={translate("배경 지도")}>
             {text(ORDER.map((b) => (
               <button key={b} role="radio" aria-checked={value === b} className={value === b ? "on" : ""} onClick={() => onChange(b)}>
-                <img src={thumbs[b]} alt="" width={52} height={52} onError={retryImg} />
+                <img src={THUMB[b]} alt="" width={52} height={52} />
                 <span>{text(BASEMAP_LABEL[b])}</span>
               </button>
             )))}

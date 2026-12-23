@@ -27,6 +27,7 @@ export const ATTRIBUTION: Record<string, string> = {
   "ava-terrain-santa-barbara": "USGS 3DEP",
   "ava-terrain-walla-walla": "USGS 3DEP",
   "ava-terrain-finger-lakes": "USGS 3DEP",
+  "us-ava-terrain": MAPZEN,
   "ribera-terrain": MAPZEN,
   "rioja-terrain": MAPZEN,
   "galicia-terrain": MAPZEN,

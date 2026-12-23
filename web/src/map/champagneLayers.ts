@@ -1,4 +1,4 @@
-import { OUTLINE_ZOOM, PALETTE as P, TYPE, sourceColor, CARTOGRAPHY as C } from "./cartography";
+import { OUTLINE_ZOOM, REGION_DETAIL_ZOOM, PALETTE as P, TYPE, sourceColor, CARTOGRAPHY as C } from "./cartography";
 import type { FeatureCollection } from "geojson";
 import type { LayerSpecification, SourceSpecification } from "maplibre-gl";
 export interface ChampagneMapData { parcels: FeatureCollection; vegetation: FeatureCollection; communes: FeatureCollection; lieux: FeatureCollection; lieuAreas: FeatureCollection; districts: FeatureCollection }
@@ -25,7 +25,7 @@ export function champagneLayers(on:boolean, selected: string[] = [], sat = true,
   {id:"cp-commune",type:"fill",source:"cp-communes",layout,paint:{"fill-color":["get","color"],"fill-opacity":["interpolate",["linear"],["zoom"],8,sat?.52:.32,12,sat?.32:.18,15,sat?.14:.08]}},
   {id:"cp-commune-outline-casing",type:"line",source:"cp-communes",minzoom:OUTLINE_ZOOM,layout,paint:{"line-color":sat?P.charcoal:P.ivory,"line-width":["interpolate",["linear"],["zoom"],8,1.8,12,2.4],"line-opacity":.35}},
   {id:"cp-commune-outline",type:"line",source:"cp-communes",minzoom:OUTLINE_ZOOM,layout,paint:{"line-color":boundaryColor,"line-width":["interpolate",["linear"],["zoom"],8,.9,12,1.5],"line-opacity":1}},
-  {id:"cp-cru-fill",type:"fill",source:"cp-crus",layout:cruLayout,paint:{"fill-color":sourceColor(P.stone),"fill-opacity":["interpolate",["linear"],["zoom"],8,sat?.58:.4,12,sat?.42:.28,15,sat?.22:.14]}},
+  {id:"cp-cru-fill",type:"fill",source:"cp-crus",minzoom:REGION_DETAIL_ZOOM,layout:cruLayout,paint:{"fill-color":sourceColor(P.stone),"fill-opacity":["interpolate",["linear"],["zoom"],8,sat?.58:.4,12,sat?.42:.28,15,sat?.22:.14]}},
   {id:"cp-cru-outline",type:"line",source:"cp-crus",minzoom:OUTLINE_ZOOM,layout:cruLayout,paint:{"line-color":sourceColor(P.stone),"line-width":["interpolate",["linear"],["zoom"],8,1,12,1.6],"line-opacity":sat?.7:.85}},
   {id:"cp-lieu-fill",type:"fill",source:"cp-lieu-areas",minzoom:14,layout,paint:{"fill-opacity":0}},
   {id:"cp-lieu-outline",type:"line",source:"cp-lieu-areas",minzoom:14,layout,paint:{"line-color":boundaryColor,"line-width":1,"line-opacity":sat?.54:.48}},

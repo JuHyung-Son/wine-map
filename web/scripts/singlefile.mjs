@@ -86,7 +86,7 @@ try {
       assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex, nofollow");
       await heading("Denmark Cellar Door");
       await links([cellarURL, ...regions[0].vineyards[0].wines.map(w => w.productUrl)]);
-      assert.ok(tiles.has("/tiles/great-southern-terrain") && tiles.has("/ign/maps/world"));
+      assert.ok(tiles.has("/tiles/great-southern-terrain"));
       assert.ok(await page.evaluate(() => window.__map.getTerrain() && window.__map.getPitch() > 40));
       assert.equal(await page.locator("nav").evaluate(n => n.scrollWidth <= n.clientWidth), true);
       await shot("Cellar Door");

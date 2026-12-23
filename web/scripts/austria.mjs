@@ -61,9 +61,8 @@ const checks = {
       await view(page, { center, zoom, pitch });
       await shot(page, "imagery-" + name);
     }
-    assert.ok(seen.tiles.get("at-imagery") > 20, "basemap.at tiles did not load");
-    const source = await page.evaluate(() => window.__map.getSource("austria-imagery").serialize());
-    assert.match(source.attribution, /basemap\.at.*CC BY 4\.0/);
+    const source = await page.evaluate(() => window.__map.getSource("world-imagery").serialize());
+    assert.match(source.attribution, /Esri/);
     return { page, seen };
   },
   async click() {

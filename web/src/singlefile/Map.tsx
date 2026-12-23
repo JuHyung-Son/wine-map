@@ -4,12 +4,12 @@ import { Map, setWorkerUrl, type StyleSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { FeatureCollection, Point, Polygon } from "geojson";
 import { solarPosition } from "../map/sunlight";
+import { ESRI_IMAGERY } from "../map/imagery";
 import { REGIONS } from "../regions";
 import { estate, regions, type Subregion, type Vineyard } from "./data";
 
 setWorkerUrl(workerUrl);
 const area = REGIONS["great-southern"];
-const imagery = area.satelliteBackground!;
 const dem = area.elevation!;
 const gi = area.geographicalBoundaries!;
 const maxPitch = 75;
@@ -23,10 +23,7 @@ function style(data: Boundaries): StyleSpecification {
     version: 8,
     terrain,
     sources: {
-      satellite: {
-        type: "raster", tiles: [location.origin + imagery.tiles], tileSize: 256,
-        bounds: imagery.bounds, maxzoom: imagery.maxzoom, attribution: imagery.attribution,
-      },
+      satellite: ESRI_IMAGERY,
       terrain: {
         type: "raster-dem", tiles: [location.origin + dem.tiles], tileSize: dem.tileSize,
         bounds: dem.bounds, minzoom: 5, maxzoom: dem.maxzoom, encoding: dem.encoding, attribution: dem.attribution,

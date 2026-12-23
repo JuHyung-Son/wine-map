@@ -25,7 +25,7 @@ it.each([
 ] as const)("maps the registered %s units, labels and colours inside the camera and DEM bounds", (id, raw, kinds) => {
   const region = REGIONS[id];
   const box = region.originClassification!.boundary!.bbox!;
-  for (const [west,south,east,north] of [MAX_BOUNDS, region.box, region.elevation!.bounds, region.planBackground!.bounds]) {
+  for (const [west,south,east,north] of [MAX_BOUNDS, region.box, region.elevation!.bounds]) {
     expect(west).toBeLessThanOrEqual(box[0]);
     expect(south).toBeLessThanOrEqual(box[1]);
     expect(east).toBeGreaterThanOrEqual(box[2]);
@@ -51,7 +51,7 @@ it.each([
   expect(ORIGIN_CATALOG.units.filter(u=>u.origin_id===id).map(u=>[u.id,u.name,u.kind,u.boundary?.bbox]))
     .toEqual(units.map(u=>[u.id,u.name,u.kind,u.bbox]));
   const layer = region.geographicalBoundaries!.id + "-geography-fill";
-  const rows = visibleLegendRows({layers:[layer],avaRegions:[]},"plan",{});
+  const rows = visibleLegendRows({layers:[layer],avaRegions:[]},"atlas",{});
   expect(rows[0].items).toEqual(units.map(u=>[SOURCE_COLORS[u.color],u.name]));
 });
 

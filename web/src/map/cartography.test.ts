@@ -45,7 +45,7 @@ it('uses the same Champagne district colours in geography and legends',()=>{
 
 it('shows Burgundy solid boundaries from the shared detail threshold',()=>{
  const o:Overlays={origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};
- for(const base of ['satellite','atlas','plan'] as const){
+ for(const base of ['satellite','atlas'] as const){
   const style=compose({version:8,sources:{},layers:[]},base,o);
   const line=style.layers.find(l=>l.id==='aoc-outline');
   if(line?.type!=='line')throw Error('missing outline');
@@ -58,7 +58,7 @@ it('shows Burgundy solid boundaries from the shared detail threshold',()=>{
 
 it('keeps all terrain drapes below labels and markers across regions and backgrounds',()=>{
  const draped=new Set(['background','fill','line','raster','hillshade','color-relief']);
- for(const config of Object.values(REGIONS))for(const base of ['satellite','atlas','plan'] as const){
+ for(const config of Object.values(REGIONS))for(const base of ['satellite','atlas'] as const){
   const o:Overlays={config,origin:'',selected:null,terrain:true,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};
   const style=compose({version:8,sources:{},layers:[]},base,o);
   const firstLabel=style.layers.findIndex(l=>!draped.has(l.type));

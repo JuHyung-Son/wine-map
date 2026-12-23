@@ -6,7 +6,7 @@ import {REGIONS} from '../regions';
 it('keeps global producer markers and their source credits on US and French maps',()=>{
  for(const config of [REGIONS.napa,REGIONS.sonoma,REGIONS.willamette,REGIONS.burgundy,REGIONS.champagne]){
   const overlays:Overlays={origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC,config};
-  const style=compose({version:8,sources:{},layers:[]},'plan',overlays);
+  const style=compose({version:8,sources:{},layers:[]},"atlas",overlays);
   expect(style.sources.domaines).toMatchObject({attribution:expect.stringContaining('OpenStreetMap')});
   expect(style.sources.domaines).toMatchObject({attribution:expect.stringContaining('Napa County')});
   expect(style.layers.find(l=>l.id==='domaine-dot')?.layout?.visibility).toBe('visible');

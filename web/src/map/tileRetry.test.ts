@@ -9,6 +9,6 @@ it('sends every same-origin tile source through the retry protocol and leaves ot
  const tiled=Object.entries(style.sources).flatMap(([id,s])=>'tiles' in s&&s.tiles?s.tiles.map(t=>[id,t] as const):[]);
  expect(tiled.length).toBeGreaterThan(5);
  const ids=tiled.map(([id])=>id);
- for(const id of ['world-imagery','climats','terrain'])expect(ids).toContain(id);
+ for(const id of ['climats','terrain'])expect(ids).toContain(id);
  for(const [id,t] of tiled)expect(t.startsWith('ignretry://winegis.com/')||!t.startsWith('https://winegis.com')&&!t.startsWith('/'),`${id}: ${t}`).toBe(true);
 });

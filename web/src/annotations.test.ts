@@ -9,7 +9,7 @@ it('validates pins and rejects duplicate IDs, bad coordinates and excessive text
  for(const value of [null,[pin,pin],[{...pin,position:[NaN,0]}],[{...pin,memo:'x'.repeat(2001)}],[{...pin,position:[181,0]}],Array(51).fill(pin)]) expect(readAnnotations(value)).toBeNull();
 });
 it('includes notes in immutable scene serialization and rejects malformed notes',()=>{
- const scene:Scene={camera:{center:[-122.4,38.4],zoom:12,bearing:0,pitch:0},region:'burgundy',basemap:'plan',analysis:'none',layers:DEFAULT_LAYERS,terrain:false,lang:'ko',annotations:[pin]};
+ const scene:Scene={camera:{center:[-122.4,38.4],zoom:12,bearing:0,pitch:0},region:'burgundy',basemap:"atlas",analysis:'none',layers:DEFAULT_LAYERS,terrain:false,lang:'ko',annotations:[pin]};
  const query=new URL(sceneURL('https://winegis.com',scene)).search;
  pin.memo='changed later';
  expect(readScene(query)?.annotations?.[0].memo).toBe('Private note');
@@ -27,7 +27,7 @@ it('provides both catalogs for annotation and share UI',async()=>{
 });
 
 it('round trips the maximum annotation count and escaped note length',()=>{
- const scene:Scene={camera:{center:[0,0],zoom:12,bearing:0,pitch:0},region:'burgundy',basemap:'plan',analysis:'none',layers:DEFAULT_LAYERS,terrain:false,lang:'ko',annotations:Array.from({length:50},(_,i)=>({id:String(i),title:'메모',memo:'\u0001'.repeat(2000),position:[0,0]}))};
+ const scene:Scene={camera:{center:[0,0],zoom:12,bearing:0,pitch:0},region:'burgundy',basemap:"atlas",analysis:'none',layers:DEFAULT_LAYERS,terrain:false,lang:'ko',annotations:Array.from({length:50},(_,i)=>({id:String(i),title:'메모',memo:'\u0001'.repeat(2000),position:[0,0]}))};
  expect(readScene(new URL(sceneURL('https://winegis.com',scene)).search)).toEqual(scene);
 });
 

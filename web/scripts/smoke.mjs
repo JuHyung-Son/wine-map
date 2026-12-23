@@ -109,17 +109,17 @@ await page.evaluate(() => window.__map.easeTo({ bearing: window.__map.getBearing
 const fps3d = await fps(1800);
 await idle("rotate");
 
-// Plan IGN basemap via the layer tile, still 3D.
+// Atlas via the layer tile, still 3D.
 await page.click(".layer-tile");
 await page.waitForSelector(".layer-card");
 await page.waitForTimeout(300);
 await page.screenshot({ path: `${out}/05a-layer-pop.png` });
-await page.click(".layer-card .layer-group button:has-text('지도')");
+await page.click(".layer-card .layer-group button:has-text('아틀라스')");
 await page.click(".layer-tile"); // close the layer card
 await page.waitForTimeout(1500);
-await idle("plan");
+await idle("atlas");
 await page.waitForTimeout(500);
-await page.screenshot({ path: `${out}/05-cote-de-nuits-3d-plan.png` });
+await page.screenshot({ path: `${out}/05-cote-de-nuits-3d-atlas.png` });
 
 // Back to 2D; tree: Côte de Beaune > Puligny > Montrachet.
 await page.click(".terrain-ctrl button");
@@ -134,15 +134,15 @@ const drawerClosed = !(await page.locator(".drawer.open").count());
 await page.waitForTimeout(1900);
 await idle("montrachet");
 await page.waitForTimeout(400);
-await page.screenshot({ path: `${out}/06-montrachet-plan.png` });
+await page.screenshot({ path: `${out}/06-montrachet-atlas.png` });
 const panel = await page.locator(".place").innerText();
 await page.evaluate(() => window.__map.easeTo({ center: [4.7, 47.0], duration: 2000 }));
 const fps2d = await fps(1800);
 
-// Regional overview in plan mode.
+// Regional overview on Atlas.
 await page.evaluate(() => window.__map.jumpTo({ center: [4.6, 47.2], zoom: 8.2, pitch: 0, bearing: 0 }));
-await idle("overview plan");
-await page.screenshot({ path: `${out}/07-overview-plan.png` });
+await idle("overview atlas");
+await page.screenshot({ path: `${out}/07-overview-atlas.png` });
 
 console.log(JSON.stringify({ firstViewMs: firstView, chips, hover, clicked, neighbours, collapsedX, drawerClosed, pitch, fps2d, fps3d, panel: panel.slice(0, 200), errors, failed: failed.slice(0, 20) }, null, 2));
 await browser.close();
