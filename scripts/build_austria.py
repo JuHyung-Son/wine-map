@@ -7,11 +7,13 @@
 uv run scripts/build_austria.py pdo      # web/public/data/{wachau,kamptal,kremstal,austria}.geojson
 uv run scripts/build_austria.py rieden [--noe FILE] [--bgld FILE...] [--catalog origins.json]
                                          # web/public/data/{wachau,kamptal,kremstal,niederoesterreich,burgenland}-rieden.geojson
+uv run scripts/build_austria.py units    # content/origin-units/{niederoesterreich,burgenland}.json
 
 `pdo` reads the Austrian part of the EU wine PDO inventory (Candiago et al. 2022). Its polygons follow
 municipal borders, so every feature is marked approximate. `rieden` reads the official vineyard registers of
 Niederösterreich and Burgenland, from saved responses or from the two state WFS. --catalog replaces the units
-of the three named regions in an origins.json.
+of the three named regions in an origins.json. The other Rieden go to content/origin-units/, which the web app
+loads on first use. `units` rewrites only those files, from the committed GeoJSON.
 """
 import argparse
 import hashlib
@@ -28,6 +30,7 @@ import shapely as s
 from shapely.geometry import mapping, shape
 
 OUT = Path(__file__).resolve().parent.parent / "web/public/data"
+UNITS_OUT = OUT.parent.parent.parent / "content/origin-units"
 ACCESSED = "2026-12-22"
 
 # A simplified WGS84 copy of EU_PDO.gpkg. The original on figshare was not reachable from the build machine.
@@ -291,12 +294,26 @@ def units(rows, url, source):
     names = Counter((p["name"], p.get("parent")) for p, _ in rows)
     for p, area in rows:
         detail = [p["parent"]] if "parent" in p else []
-        if names[p["name"], p.get("parent")] > 1:
+        # Burgenland names no village, so equal names stay equal there.
+        if names[p["name"], p.get("parent")] > 1 and "cadastral" in p:
             detail.append(p["cadastral"])
         yield dict(id=p["id"], origin_id=p["origin_id"], name=p["name"] + (f" ({', '.join(detail)})" if detail else ""), kind="Ried",
-                   municipality=p["municipality"],
+                   **({"municipality": p["municipality"]} if "municipality" in p else {}),
                    boundary=dict(url=url, meaning="geographical_unit", source=ref, license="CC-BY-4.0", approx=False,
                                  bbox=[round(v, 5) for v in area.bounds]), sources=[ref])
+
+
+def write_units(out=OUT, units_out=UNITS_OUT):
+    """The Rieden outside the three named regions, with everything they share written once per state."""
+    units_out.mkdir(parents=True, exist_ok=True)
+    for name, source in (("niederoesterreich", NOE), ("burgenland", BGLD)):
+        areas = json.loads((out / f"{name}-rieden.geojson").read_text())["features"][::2]
+        rows = list(units([(f["properties"], shape(f["geometry"])) for f in areas], f"/data/{name}-rieden.geojson", source))
+        shared = {k: v for k, v in rows[0]["boundary"].items() if k != "bbox"}
+        listed = [{k: v for k, v in u.items() if k not in ("kind", "boundary", "sources")} | dict(bbox=u["boundary"]["bbox"]) for u in rows]
+        text = ",\n".join(json.dumps(u, ensure_ascii=False, separators=(",", ":")) for u in listed)
+        head = json.dumps(dict(kind="Ried", boundary=shared), ensure_ascii=False, separators=(",", ":"))
+        (units_out / f"{name}.json").write_text(f'{head[:-1]},"units":[\n{text}\n]}}\n')
 
 
 def build_rieden(noe, bgld, catalog=None, out=OUT):
@@ -311,11 +328,13 @@ def build_rieden(noe, bgld, catalog=None, out=OUT):
         found += units(rows, f"/data/{name}-rieden.geojson", NOE)
     write_rieden("niederoesterreich", NOE, [r for r in lower if r[0]["origin_id"] not in CORE], out)
     write_rieden("burgenland", BGLD, east, out)
+    if out == OUT:
+        write_units()
     if catalog:
         content = json.loads(catalog.read_text())
         content["units"] = [u for u in content["units"] if u["origin_id"] not in CORE] + found
         for o in content["origins"]:
-            if o["id"] in CORE:
+            if o["id"] in {p["origin_id"] for p, _ in lower + east}:
                 o["units_status"] = "partial"
         catalog.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n")
     print(Counter(p["origin_id"] for p, _ in lower + east))
@@ -328,13 +347,15 @@ def fetch(url):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["pdo", "rieden"])
+    parser.add_argument("command", choices=["pdo", "rieden", "units"])
     parser.add_argument("--noe", type=Path)
     parser.add_argument("--bgld", type=Path, nargs="+")
     parser.add_argument("--catalog", type=Path)
     args = parser.parse_args()
     if args.command == "pdo":
         build_pdo(fetch(PDO_URL))
+    elif args.command == "units":
+        write_units()
     else:
         build_rieden(json.loads(args.noe.read_bytes() if args.noe else fetch(NOE["url"])),
                      [f.read_bytes() for f in args.bgld] if args.bgld else [fetch(BGLD["url"] + str(i)) for i in (0, 1000)], args.catalog)

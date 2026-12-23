@@ -2,29 +2,24 @@ package server
 
 import (
 	"encoding/json"
-	"os"
 	"strings"
 	"testing"
 )
 
 func originFixture(t *testing.T) OriginCatalog {
 	t.Helper()
-	b, e := os.ReadFile("../../content/origins.json")
-	if e != nil {
-		t.Fatal(e)
+	c, err := loadOriginCatalog("../../content")
+	if err != nil {
+		t.Fatal(err)
 	}
-	var c OriginCatalog
-	if e = json.Unmarshal(b, &c); e != nil {
-		t.Fatal(e)
-	}
-	return c
+	return *c
 }
 func TestOriginCatalog(t *testing.T) {
 	c := originFixture(t)
 	if err := validateOriginCatalog(c); err != nil {
 		t.Fatal(err)
 	}
-	if len(c.Origins) != 8+5+8+13+24+44+41+408 || len(c.Units) != 391+10+13+1573+605+45+83+98 {
+	if len(c.Origins) != 8+5+8+13+24+44+41+408 || len(c.Units) != 391+10+13+1573+605+45+83+98+2609+1315 {
 		t.Fatal("unexpected collection scope")
 	}
 	for _, o := range c.Origins {
@@ -76,6 +71,23 @@ func TestOriginCatalog(t *testing.T) {
 		t.Fatal("Etna classification")
 	}
 }
+
+// The Rieden outside the bundled catalogue are searchable places like any other unit.
+func TestLazyOriginUnits(t *testing.T) {
+	c := originFixture(t)
+	s := &Server{origins: &c}
+	for query, want := range map[string]string{"drei viertler": "at-ried-10127-drei-viertler", "blumenstangl": "at-ried-b300010200"} {
+		results := s.searchOrigins(query)
+		if len(results) != 1 || results[0].ID != want || results[0].Region != "austria" || results[0].Category != "Ried" || results[0].BBox == nil {
+			t.Fatalf("%s: %+v", query, results)
+		}
+		p, err := s.resolvePlace("origin-unit:" + want)
+		if err != nil || p.Name != results[0].Name || *p.BBox != *results[0].BBox {
+			t.Fatalf("%s: %+v %v", want, p, err)
+		}
+	}
+}
+
 func TestOriginCatalogRejectsInvalidRelationships(t *testing.T) {
 	cases := map[string]func(*OriginCatalog){
 		"foreign designation": func(c *OriginCatalog) { c.Origins[0].Designation = "DO" },

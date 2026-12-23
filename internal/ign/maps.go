@@ -32,12 +32,14 @@ var mapProviders = map[string]mapProvider{
 	"au-plan":             {osmHost, "", "", "image/png", 19, [4]float64{112.5, -45, 152.5, -13.5}},
 	"it-piemonte-imagery": {"https://geomap.reteunitaria.piemonte.it", "/mapproxy/service", "rp_ortofoto_2010", "image/jpeg", 18, [4]float64{7.5, 44.2, 8.6, 45.1}},
 	"it-toscana-imagery":  {"https://www502.regione.toscana.it", "/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt", "rt_ofc.5k21.32bit", "image/png", 19, [4]float64{10.5, 42.9, 12.0, 44.1}},
-	"world":               {"https://services.arcgisonline.com", "/ArcGIS/rest/services/World_Imagery/MapServer/tile", "", "image/jpeg", 19, [4]float64{-180, -90, 180, 90}},
-	"us-imagery":          {"https://basemap.nationalmap.gov", "/arcgis/rest/services/USGSImageryOnly/MapServer/tile", "", "image/jpeg", 16, [4]float64{-126, 24, -66, 50}},
-	"us-topo":             {"https://basemap.nationalmap.gov", "/arcgis/rest/services/USGSTopo/MapServer/tile", "", "image/jpeg", 16, [4]float64{-126, 24, -66, 50}},
-	"es-imagery":          {"https://www.ign.es", "/wmts/pnoa-ma", "OI.OrthoimageCoverage", "image/jpeg", 19, [4]float64{-9.3, 41.3, -1.5, 43.4}},
-	"es-plan":             {"https://www.ign.es", "/wmts/ign-base", "IGNBaseTodo", "image/jpeg", 19, [4]float64{-4.6, 41.3, -1.5, 42.9}},
-	"galicia-plan":        {"https://www.ign.es", "/wmts/ign-base", "IGNBaseTodo", "image/jpeg", 19, galiciaView},
+	// basemap.at paints everything outside Austria white; see clearOutside.
+	"at-imagery":   {"https://mapsneu.wien.gv.at", "/basemap/bmaporthofoto30cm/normal/google3857", "", "image/jpeg", 19, [4]float64{9.5, 46.35, 17.2, 49.05}},
+	"world":        {"https://services.arcgisonline.com", "/ArcGIS/rest/services/World_Imagery/MapServer/tile", "", "image/jpeg", 19, [4]float64{-180, -90, 180, 90}},
+	"us-imagery":   {"https://basemap.nationalmap.gov", "/arcgis/rest/services/USGSImageryOnly/MapServer/tile", "", "image/jpeg", 16, [4]float64{-126, 24, -66, 50}},
+	"us-topo":      {"https://basemap.nationalmap.gov", "/arcgis/rest/services/USGSTopo/MapServer/tile", "", "image/jpeg", 16, [4]float64{-126, 24, -66, 50}},
+	"es-imagery":   {"https://www.ign.es", "/wmts/pnoa-ma", "OI.OrthoimageCoverage", "image/jpeg", 19, [4]float64{-9.3, 41.3, -1.5, 43.4}},
+	"es-plan":      {"https://www.ign.es", "/wmts/ign-base", "IGNBaseTodo", "image/jpeg", 19, [4]float64{-4.6, 41.3, -1.5, 42.9}},
+	"galicia-plan": {"https://www.ign.es", "/wmts/ign-base", "IGNBaseTodo", "image/jpeg", 19, galiciaView},
 	// ICGC advertises JPEG only on WMS; its WMTS rejects FORMAT=image/jpeg (checked 2026-12-22).
 	"cat-imagery": {"https://geoserveis.icgc.cat", "/servei/catalunya/mapa-base/wms", "orto", "image/jpeg", 18, [4]float64{0.15, 40.4, 3.4, 42.9}},
 	"cat-plan":    {"https://geoserveis.icgc.cat", "/servei/catalunya/mapa-base/wms", "topografic", "image/png", 18, [4]float64{0.15, 40.4, 3.4, 42.9}},
@@ -73,6 +75,11 @@ func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
 	path := fmt.Sprintf("%s/%d/%d/%d", provider.path, z, y, x)
 	if osm {
 		path = fmt.Sprintf("%s/%d/%d/%d.png", provider.path, z, x, y)
+	}
+	var convert func([]byte) []byte
+	if id == "at-imagery" {
+		path += ".jpeg"
+		convert = clearOutside
 	}
 	if strings.HasPrefix(provider.path, "/wmts/") {
 		q := url.Values{
@@ -113,6 +120,6 @@ func (p *Proxy) externalTile(w http.ResponseWriter, r *http.Request) {
 				referer = u.Scheme + "://" + u.Host + "/"
 			}
 		}
-		return resource{referer: referer, key: fmt.Sprintf("maps/%s/%d/%d/%d", id, z, x, y), host: provider.host, upstream: path, ctype: provider.ctype, maxAge: 30 * 86400}, true
+		return resource{referer: referer, key: fmt.Sprintf("maps/%s/%d/%d/%d", id, z, x, y), host: provider.host, upstream: path, ctype: provider.ctype, convert: convert, maxAge: 30 * 86400}, true
 	})(w, r)
 }

@@ -34,8 +34,8 @@ function austrianRegion(id: RegionId, name: string, box: BBox, color: string, it
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
     },
     satelliteBackground: {
-      id: "austria-imagery", tiles: "/ign/maps/world/{z}/{x}/{y}", bounds: AUSTRIA_BOUNDS, maxzoom: 18,
-      attribution: "Source: Esri, Microsoft, Vantor, Earthstar Geographics, and the GIS User Community",
+      id: "austria-imagery", tiles: "/ign/maps/at-imagery/{z}/{x}/{y}", bounds: [9.5, 46.35, 17.2, 49.05], maxzoom: 19,
+      attribution: '© <a href="https://basemap.at">basemap.at</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>',
     },
     // One archive for the wine-growing east; Austria's alpine west has no relief.
     elevation: {

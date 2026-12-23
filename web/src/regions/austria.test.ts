@@ -8,7 +8,12 @@ import kamptalRieden from "../../public/data/kamptal-rieden.geojson?raw";
 import kremstalRieden from "../../public/data/kremstal-rieden.geojson?raw";
 import niederoesterreichRieden from "../../public/data/niederoesterreich-rieden.geojson?raw";
 import burgenlandRieden from "../../public/data/burgenland-rieden.geojson?raw";
-import { ORIGIN_CATALOG } from "../origins";
+import noeUnits from "../../../content/origin-units/niederoesterreich.json";
+import bgldUnits from "../../../content/origin-units/burgenland.json";
+import { chooseMapHit, type MapFeature } from "../map/pickHit";
+import { selectionSources } from "../map/selection";
+import { EMPTY_PICK } from "../map/style";
+import { ORIGIN_CATALOG, ORIGINS, expandUnits, isLazyUnit, loadOriginUnit, originUnit, type LazyUnits } from "../origins";
 import { SOURCE_COLORS } from "../map/cartography";
 import { geographicalBoundaries, regionBoundaries } from "../map/regionBoundaryLayers";
 import type { RegionConfig } from "../regions";
@@ -98,12 +103,71 @@ it("colours each Lower Austrian Riede like its growing area in the legend", () =
   expect(riedenOf("burgenland").every(f => f.properties.origin_id === "burgenland" && !f.properties.color)).toBe(true);
 });
 
-it("lists the Rieden of the three named regions in the catalogue, and no others", () => {
+it("bundles only the Rieden of the three named regions", () => {
   const listed = ORIGIN_CATALOG.units.filter(u => u.kind === "Ried");
   const drawn = (["wachau", "kamptal", "kremstal"] as const).flatMap(id => riedenOf(id).filter(f => f.geometry.type !== "Point"));
   expect(new Map(listed.map(u => [u.id, u.origin_id]))).toEqual(new Map(drawn.map(f => [f.properties.id, f.properties.origin_id])));
   expect(new Set(listed.map(u => `${u.origin_id} ${u.name}`)).size).toBe(listed.length);
   for (const f of drawn) expect(listed.find(u => u.id === f.properties.id)!.boundary!.bbox, f.properties.id).toEqual(extent(f.geometry.coordinates));
+});
+
+const lazy = { niederoesterreich: noeUnits, burgenland: bgldUnits };
+it.each(["niederoesterreich", "burgenland"] as const)("lists every drawn Riede of %s in its own file, with the drawn facts", id => {
+  const units = new Map(expandUnits(lazy[id] as unknown as LazyUnits).map(u => [u.id, u]));
+  const drawn = riedenOf(id).filter(f => f.geometry.type !== "Point");
+  expect([...units.keys()].sort()).toEqual(drawn.map(f => f.properties.id).sort());
+  for (const { geometry, properties: p } of drawn) {
+    const u = units.get(p.id)!;
+    expect(u.name === p.name || u.name.startsWith(p.name + " ("), p.id).toBe(true);
+    expect(u, p.id).toMatchObject({ kind: "Ried", origin_id: p.origin_id, boundary: { url: `/data/${id}-rieden.geojson`, approx: false } });
+    expect(u.boundary!.bbox, p.id).toEqual(extent(geometry.coordinates));
+    expect(ORIGINS[u.origin_id].units_status).toBe("partial");
+  }
+});
+
+it("gives every Riede an id of its own", () => {
+  const all = [...ORIGIN_CATALOG.units, ...expandUnits(noeUnits as unknown as LazyUnits), ...expandUnits(bgldUnits as unknown as LazyUnits)].map(u => u.id);
+  expect(new Set(all).size).toBe(all.length);
+});
+
+it("loads a register on first use and keeps it", async () => {
+  for (const [id, name, other] of [["at-ried-b300010200", "Blumenstängl", "at-ried-10108-sand"], ["at-ried-10108-sand", "Sand (Etzmannsdorf bei Straning)", ""]]) {
+    expect(originUnit(id)).toBeUndefined();
+    expect(isLazyUnit(id)).toBe(true);
+    expect(await loadOriginUnit(id)).toMatchObject({ id, name });
+    expect(originUnit(id)).toBeDefined();
+    expect(isLazyUnit(id)).toBe(false);
+    if (other) expect(originUnit(other)).toBeUndefined();
+  }
+  expect(await loadOriginUnit("at-ried-b000000000")).toBeUndefined();
+  expect(isLazyUnit("barolo-mga-cannubi")).toBe(false);
+});
+
+function inside([x, y]: number[], g: Riede["geometry"]) {
+  const polygons = (g.type === "Polygon" ? [g.coordinates] : g.coordinates) as number[][][][];
+  return polygons.some(rings => rings.reduce((odd, ring) => ring.reduce((o, [x1, y1], i) => {
+    const [x2, y2] = ring[(i + 1) % ring.length];
+    return (y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1 ? !o : o;
+  }, odd), false));
+}
+it.each(["niederoesterreich", "burgenland"] as const)("picks each Riede of %s by its name, and by its area unless a Subriede lies there", id => {
+  const layer = { id: `${id}-rieden-geography-fill` }, label = { id: `${id}-rieden-geography-label` };
+  const all = riedenOf(id), areas = all.filter(f => f.geometry.type !== "Point").map(f => ({ ...f, box: extent(f.geometry.coordinates) })).reverse(); // the last one drawn is on top
+  const missed: string[] = [];
+  for (const { geometry, properties } of all.filter(f => f.geometry.type === "Point")) {
+    const [x, y] = geometry.coordinates as number[];
+    const under = areas.filter(({ box: b, geometry: g }) => b[0] <= x && x <= b[2] && b[1] <= y && y <= b[3] && inside([x, y], g)).map(f => ({ layer, properties: f.properties }));
+    const pick = (features: MapFeature[]) => chooseMapHit(features, { geoLayers: [layer.id, label.id], municipalLayers: [], regionLayers: [], zoom: 14, entryName: () => undefined, placeName: () => undefined })?.id;
+    const top = pick(under);
+    if (top !== properties.id && under[0]?.properties.parent !== properties.name) missed.push(`${properties.id} -> ${top}`);
+    expect(pick([{ layer: label, properties }, ...under])).toBe(properties.id);
+  }
+  expect(missed).toEqual([]);
+});
+
+it("outlines a selected Riede of either register", () => {
+  const sources = selectionSources(null, { ...EMPTY_PICK, geography: ["at-ried-b300010200"] }).map(s => s.source);
+  expect(sources).toEqual(expect.arrayContaining(["niederoesterreich-rieden", "burgenland-rieden"]));
 });
 
 it("loads each register as its own file", () => {

@@ -22134,7 +22134,7 @@
         ],
         "description": "DAC는 산지의 특징이 뚜렷한 고급 와인에만 산지 이름과 함께 붙입니다. 허용 품종과 요건은 산지별 규정을 따릅니다."
       },
-      "units_status": "not_collected",
+      "units_status": "partial",
       "boundary": {
         "url": "/data/austria.geojson",
         "meaning": "appellation",
@@ -22197,7 +22197,7 @@
         ],
         "description": "DAC는 산지의 특징이 뚜렷한 고급 와인에만 산지 이름과 함께 붙입니다. 허용 품종과 요건은 산지별 규정을 따릅니다."
       },
-      "units_status": "not_collected",
+      "units_status": "partial",
       "boundary": {
         "url": "/data/austria.geojson",
         "meaning": "appellation",
@@ -22254,7 +22254,7 @@
         ],
         "description": "DAC는 산지의 특징이 뚜렷한 고급 와인에만 산지 이름과 함께 붙입니다. 허용 품종과 요건은 산지별 규정을 따릅니다."
       },
-      "units_status": "not_collected",
+      "units_status": "partial",
       "boundary": {
         "url": "/data/austria.geojson",
         "meaning": "appellation",
@@ -22317,7 +22317,7 @@
         ],
         "description": "DAC는 산지의 특징이 뚜렷한 고급 와인에만 산지 이름과 함께 붙입니다. 허용 품종과 요건은 산지별 규정을 따릅니다."
       },
-      "units_status": "not_collected",
+      "units_status": "partial",
       "boundary": {
         "url": "/data/austria.geojson",
         "meaning": "appellation",
@@ -22380,7 +22380,7 @@
         ],
         "description": "DAC는 산지의 특징이 뚜렷한 고급 와인에만 산지 이름과 함께 붙입니다. 허용 품종과 요건은 산지별 규정을 따릅니다."
       },
-      "units_status": "not_collected",
+      "units_status": "partial",
       "boundary": {
         "url": "/data/austria.geojson",
         "meaning": "appellation",
@@ -22920,14 +22920,14 @@
       "name": "Niederösterreich",
       "designation": "g.U.",
       "geography": {
-        "term": "Bundesland",
-        "description": "연방주 전체를 범위로 하는 원산지입니다. 더 작은 산지를 포함할 수 있으며, 지도에는 외곽선만 그립니다."
+        "term": "Ried",
+        "description": "Ried는 이름이 있는 단일 포도밭입니다. 품질 등급이나 소유 경계를 뜻하지 않습니다. 확대하면 니더외스터라이히주가 공개한 경계가 보입니다."
       },
       "wine": {
         "terms": [],
         "description": "연방주 이름은 산지 전체에서 난 고급 와인에 씁니다. 품종과 요건은 규정에서 확인할 수 있습니다."
       },
-      "units_status": "not_collected",
+      "units_status": "partial",
       "boundary": {
         "url": "/data/austria.geojson",
         "meaning": "appellation",
@@ -22969,14 +22969,14 @@
       "name": "Burgenland",
       "designation": "g.U.",
       "geography": {
-        "term": "Bundesland",
-        "description": "연방주 전체를 범위로 하는 원산지입니다. 더 작은 산지를 포함할 수 있으며, 지도에는 외곽선만 그립니다."
+        "term": "Ried",
+        "description": "Ried는 이름이 있는 단일 포도밭입니다. 확대하면 부르겐란트주가 공개한 경계가 보이지만, 원본에 소속 산지가 없어 어느 산지의 밭인지는 표시하지 않습니다."
       },
       "wine": {
         "terms": [],
         "description": "연방주 이름은 산지 전체에서 난 고급 와인에 씁니다. 품종과 요건은 규정에서 확인할 수 있습니다."
       },
-      "units_status": "not_collected",
+      "units_status": "partial",
       "boundary": {
         "url": "/data/austria.geojson",
         "meaning": "appellation",

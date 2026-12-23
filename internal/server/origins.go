@@ -134,11 +134,48 @@ func validateOriginCatalog(c OriginCatalog) error {
 	}
 	return nil
 }
+
+// lazyUnits is one content/origin-units file: units the web app loads on first
+// use instead of bundling them with origins.json. What they share is written once.
+type lazyUnits struct {
+	Kind     string         `json:"kind"`
+	Boundary OriginBoundary `json:"boundary"`
+	Units    []struct {
+		ID           string     `json:"id"`
+		OriginID     string     `json:"origin_id"`
+		Name         string     `json:"name"`
+		Municipality string     `json:"municipality"`
+		BBox         [4]float64 `json:"bbox"`
+	} `json:"units"`
+}
+
+func (l lazyUnits) expand() []GeographicalUnit {
+	units := make([]GeographicalUnit, 0, len(l.Units))
+	for _, u := range l.Units {
+		b := l.Boundary
+		b.BBox = &u.BBox
+		units = append(units, GeographicalUnit{ID: u.ID, OriginID: u.OriginID, Name: u.Name, Kind: l.Kind,
+			Municipality: u.Municipality, Boundary: &b, Sources: []OriginSource{b.Source}})
+	}
+	return units
+}
+
 func loadOriginCatalog(dir string) (*OriginCatalog, error) {
 	var c OriginCatalog
 	ok, err := readContent(filepath.Join(dir, "origins.json"), &c)
 	if err != nil || !ok {
 		return nil, err
+	}
+	files, err := filepath.Glob(filepath.Join(dir, "origin-units", "*.json"))
+	if err != nil {
+		return nil, err
+	}
+	for _, f := range files {
+		var l lazyUnits
+		if _, err := readContent(f, &l); err != nil {
+			return nil, err
+		}
+		c.Units = append(c.Units, l.expand()...)
 	}
 	if err := validateOriginCatalog(c); err != nil {
 		return nil, fmt.Errorf("origins.json: %w", err)
