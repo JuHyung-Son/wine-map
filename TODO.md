@@ -4,6 +4,13 @@
 
 수집 이력과 구체적인 보류 이유: `docs/content-collection-2026-10-18.json`, 후속 재검증은 `docs/content-review-2026-10-18.json`. 아래 미완료 항목은 수집 요청 전체의 완료를 뜻하지 않는다.
 
+## 뉴질랜드·남아공 공식 경계 (2026-12-23, #158 #165)
+
+- [ ] IPONZ(MBIE)에 와인 GI 경계 19개의 가공·상업 이용·재배포 허락을 문의한다. 받으면 `scripts/convert_official_boundaries.py` 결과를 연결한다.
+- [ ] Vinpro·SAWIS에 Wine of Origin 경계의 가공·상업 이용·재배포 허락을 문의한다.
+- [ ] LINZ Basemaps 개발자 키를 신청해 서버의 `LINZ_BASEMAPS_KEY`에 넣는다.
+- [ ] 생산자·와이너리 핀을 수집한다.
+
 ## 배경 지도 자체 제공 (2026-10-19 후속 계획)
 
 - [ ] 전 세계 저해상도 배경을 한 번 받아 자체 타일로 저장·제공하고, 서비스 산지만 IGN·USGS 고해상도 영상으로 구성한다. 전 지구 고해상도 수집과 유료 ArcGIS 도입은 하지 않는다.

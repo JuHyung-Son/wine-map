@@ -527,6 +527,12 @@ CHROME=… node web/scripts/us-vineyards.mjs http://127.0.0.1:18093
 - 소노마 OSM 이름 있는 면 37개, 고유 이름 27개(밭 내부 블록 포함)를 지도·검색·상세에 연결. 공식 출처 명칭 목록은 이후 콘텐츠 보강까지 총 143개로 확대했다. 이름 목록과 OSM geometry는 별개 출처이고 명시적으로 연결된 7곳 외에는 같은 위치로 추정하지 않는다.
 - 소노마는 USGS 3DEP 기반 고도·3D를 로컬 연결했다(2026-10-19, 19 AVA·1,202타일). 전체 미국 밭 전수 수록이 아니며, OSM 미등록 이름·공식 목록의 미연결 밭은 계속 조사 대상이다. 생산자 와인명/뀌베를 독립된 밭으로 부풀리지 않는다.
 
+#### 뉴질랜드·남아공 (2026-12-23)
+
+- 뉴질랜드 와인 GI 19곳과 남아공 Wine of Origin 이름 150곳을 **이름만** 싣는다. 공식 경계는 공개 라이선스를 확인하지 못해 커밋하지 않는다: [뉴질랜드](docs/new-zealand-sources-2026-12-23.md), [남아공](docs/south-africa-sources-2026-12-23.md).
+- 재현: `python3 scripts/build_origin_names.py`가 `scripts/origin_names.json`에서 카탈로그와 이름 지점을 만든다. `scripts/convert_official_boundaries.py`는 공식 경계를 검사해 git이 무시하는 `.tmp/`에만 쓴다.
+- 서버 환경변수 `LINZ_BASEMAPS_KEY`에 [LINZ Basemaps 개발자 키](https://basemaps.linz.govt.nz/docs/user-guide/_get-started/)를 넣으면 뉴질랜드 위성 배경이 LINZ 항공영상으로 바뀐다. 없으면 Esri 영상이다.
+
 #### 미국 전국 AVA (2026-12-22)
 
 - 산지 추가: 파소 로블스 12개, 샌타바버라, 왈라왈라 밸리, 핑거 레이크스, 그리고 나머지를 모은 `us-ava`. 전체 276개 AVA(34개 주)다. 나파·소노마·윌래밋은 기존 TTB 경계를 그대로 쓴다.

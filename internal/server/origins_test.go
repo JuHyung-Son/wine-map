@@ -2,6 +2,7 @@ package server
 
 import (
 	"encoding/json"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -19,7 +20,7 @@ func TestOriginCatalog(t *testing.T) {
 	if err := validateOriginCatalog(c); err != nil {
 		t.Fatal(err)
 	}
-	if len(c.Origins) != 8+5+8+13+24+44+41+408 || len(c.Units) != 391+10+13+1573+605+45+83+98+85+2609+1315 {
+	if len(c.Origins) != 8+5+8+13+24+44+41+408+19+49 || len(c.Units) != 391+10+13+1573+605+45+83+98+85+2609+1315+101 {
 		t.Fatal("unexpected collection scope")
 	}
 	for _, o := range c.Origins {
@@ -27,6 +28,12 @@ func TestOriginCatalog(t *testing.T) {
 			if o.RegionID != "galicia" || o.Designation != "DO" || o.Boundary == nil || o.ExpertNote == nil {
 				t.Fatal("missing DO outline or note", o.ID)
 			}
+			continue
+		}
+		if o.NamesOnly != set("NZ", "ZA")[o.Country] {
+			t.Fatal("only New Zealand and South Africa show names alone", o.ID)
+		}
+		if o.NamesOnly {
 			continue
 		}
 		if set("AT", "PT", "CL", "AR")[o.Country] {
@@ -89,6 +96,15 @@ func TestLazyOriginUnits(t *testing.T) {
 }
 
 func TestOriginCatalogRejectsInvalidRelationships(t *testing.T) {
+	nz := func(c *OriginCatalog) *OriginDefinition {
+		for i := range c.Origins {
+			if c.Origins[i].ID == "nz-marlborough" {
+				return &c.Origins[i]
+			}
+		}
+		t.Fatal("no Marlborough")
+		return nil
+	}
 	cases := map[string]func(*OriginCatalog){
 		"foreign designation": func(c *OriginCatalog) { c.Origins[0].Designation = "DO" },
 		"untranslated expert note": func(c *OriginCatalog) {
@@ -112,6 +128,18 @@ func TestOriginCatalogRejectsInvalidRelationships(t *testing.T) {
 		"unregistered claim outside GI": func(c *OriginCatalog) { c.Origins[0].UnitsStatus = "none_registered" },
 		"administration is not legal origin": func(c *OriginCatalog) {
 			c.Origins[0].Boundary = &OriginBoundary{URL: "/data/admin.geojson", Meaning: "administrative", License: "CC-BY-4.0", Source: c.Origins[0].Sources[0]}
+		},
+		"restricted boundary":     func(c *OriginCatalog) { nz(c).Boundary = c.Origins[0].Boundary },
+		"place beside a boundary": func(c *OriginCatalog) { c.Origins[0].Place = nz(c).Place },
+		"unsourced place":         func(c *OriginCatalog) { nz(c).Place = &OriginPlace{Center: [2]float64{174, -41}} },
+		"restricted ward boundary": func(c *OriginCatalog) {
+			for i := range c.Origins {
+				if o := &c.Origins[i]; o.ID == "za-stellenbosch" {
+					o.UnitsStatus = "complete"
+					c.Units = []GeographicalUnit{{ID: "ward", Name: "Bottelary", Kind: "Ward", OriginID: o.ID, Sources: o.Sources,
+						Boundary: &OriginBoundary{URL: "/data/ward.geojson", Meaning: "geographical_unit", License: "none", Source: o.Sources[0]}}}
+				}
+			}
 		},
 		"unlicensed geometry": func(c *OriginCatalog) {
 			c.Origins[0].Boundary = &OriginBoundary{URL: "/data/origin.geojson", Meaning: "appellation", Source: c.Origins[0].Sources[0]}
@@ -304,6 +332,34 @@ func TestMappedOriginSearch(t *testing.T) {
 		hits := s.Search(tc.query, 1)
 		if len(hits) != 1 || hits[0].ID != tc.id || hits[0].Type != tc.kind || hits[0].Region != "galicia" || hits[0].BBox == nil {
 			t.Errorf("%q: expected mapped %s %s, got %+v", tc.query, tc.kind, tc.id, hits)
+		}
+	}
+}
+
+// Names without a licensed boundary are still found. They frame their place, or their origin's, or nothing.
+func TestNamesOnlySearch(t *testing.T) {
+	c := originFixture(t)
+	s := &Server{origins: &c}
+	for _, tc := range []struct {
+		query, kind, id, region string
+		at                      *[2]float64
+	}{
+		{"Marlborough", "origin", "nz-marlborough", "marlborough", &[2]float64{173.95789, -41.51228}},
+		{"Bannockburn", "origin", "nz-bannockburn", "central-otago", &[2]float64{169.15795, -45.08925}},
+		{"Bottelary", "origin-unit", "za-stellenbosch-bottelary", "stellenbosch", &[2]float64{18.77778, -33.90781}},
+		{"Devon Valley", "origin-unit", "za-stellenbosch-devon-valley", "stellenbosch", &[2]float64{18.86676, -33.93462}},
+		{"Nieuwoudtville", "origin-unit", "za-western-cape-nieuwoudtville", "south-africa", nil}, // its province's point is 300 km away
+		{"Cape South Coast", "origin", "za-cape-south-coast", "south-africa", nil},
+	} {
+		hits := s.searchOrigins(normalize(tc.query))
+		i := slices.IndexFunc(hits, func(r Result) bool { return r.ID == tc.id })
+		if i < 0 || hits[i].Type != tc.kind || hits[i].Region != tc.region {
+			t.Errorf("%q: expected %s %s, got %+v", tc.query, tc.kind, tc.id, hits)
+			continue
+		}
+		b := hits[i].BBox
+		if (b == nil) != (tc.at == nil) || b != nil && (tc.at[0] < b[0] || tc.at[0] > b[2] || tc.at[1] < b[1] || tc.at[1] > b[3]) {
+			t.Errorf("%q: frame %v", tc.query, b)
 		}
 	}
 }

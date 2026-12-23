@@ -321,7 +321,15 @@
     { "id": "uco-valley", "label_en": "Uco Valley", "guide_slug": "uco-valley", "box": [-70, -34.75, -68.25, -32.95] },
     { "id": "mendoza", "label_en": "Mendoza", "guide_slug": "mendoza", "box": [-70.65, -37.65, -66.4, -31.9] },
     { "id": "chile-wine", "label_en": "Other Chilean regions", "guide_slug": "chile-wine-map", "box": [-74.9, -43.75, -69.7, -26.4] },
-    { "id": "argentina-wine", "label_en": "Other Argentine regions", "guide_slug": "argentina-wine-map", "box": [-72, -42.05, -61.7, -21.7] }
+    { "id": "argentina-wine", "label_en": "Other Argentine regions", "guide_slug": "argentina-wine-map", "box": [-72, -42.05, -61.7, -21.7] },
+    { "id": "marlborough", "label_en": "Marlborough", "guide_slug": "marlborough", "box": [172.8, -42.2, 175.1, -40.8] },
+    { "id": "central-otago", "label_en": "Central Otago", "guide_slug": "central-otago", "box": [168, -46, 170.9, -44.4] },
+    { "id": "hawkes-bay", "label_en": "Hawke's Bay", "guide_slug": "hawkes-bay", "box": [175.4, -40.7, 178, -38.9] },
+    { "id": "new-zealand", "label_en": "Other New Zealand regions", "guide_slug": "new-zealand", "box": [169.3, -45.4, 179.2, -34.9] },
+    { "id": "stellenbosch", "label_en": "Stellenbosch", "guide_slug": "stellenbosch", "box": [18.68, -34.1, 19.05, -33.8] },
+    { "id": "swartland", "label_en": "Swartland", "guide_slug": "swartland", "box": [18, -33.75, 19.05, -32.5] },
+    { "id": "walker-bay", "label_en": "Walker Bay", "guide_slug": "walker-bay", "box": [18.95, -34.72, 19.75, -34.2] },
+    { "id": "south-africa", "label_en": "Other South African regions", "guide_slug": "south-africa", "box": [17.8, -34.9, 23.9, -28.3] }
   ],
   "pages": [
     { "id": "guide-en", "path": "/guide", "h1": "User guide" },

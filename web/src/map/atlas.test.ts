@@ -135,7 +135,7 @@ it("evaluates graded zoom stops at the requested percentage in MapLibre", () => 
 });
 
 // Country picker fitBounds measured on a 1440 x 900 desktop, pitch/bearing 0.
-const countryZoom = { france:5.37, italy:4.98, spain:6.39, portugal:5.31, germany:5.95, austria:6.76, united_states:3.84, chile:4.49, argentina:4.31, australia:4.50 };
+const countryZoom = { france:5.37, italy:4.98, spain:6.39, portugal:5.31, germany:5.95, austria:6.76, united_states:3.84, chile:4.49, argentina:4.31, south_africa:5.95, australia:4.50, new_zealand:5.01 };
 
 afterEach(() => setLocale("ko", false));
 
@@ -184,7 +184,9 @@ for (const lang of ["ko", "en", "ja"] as const) {
           expect(opacity(fill,{region:r.id}), r.id).toBeCloseTo(sat ? .43 : .53);
           expect(opacity(fill,{region:r.id},9)).toBeCloseTo(ava ? .42 : r.originClassification ? .035 : .26);
           const detail = style.layers.find(l => l.id === (ava ? "ava-parent-label" : r.id+"-boundary-label"));
-          expect(detail?.minzoom).toBeGreaterThan(zoom);
+          // Catch-alls without outlines name their places at once; elsewhere the region's own name comes first.
+          if (r.boundary?.labelMinzoom != null) expect(detail?.minzoom, r.id).toBeLessThan(zoom);
+          else expect(detail?.minzoom).toBeGreaterThan(zoom);
         }
         const points = source.data.features.filter(f => (f.properties?.regionId ?? f.properties?.region) === r.id);
         if (r.catchAll) { // "Other US AVAs" has no single place to name.

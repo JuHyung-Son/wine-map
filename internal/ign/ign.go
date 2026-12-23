@@ -27,6 +27,7 @@ import (
 	"log"
 	"math"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -83,6 +84,8 @@ type Proxy struct {
 	TTL      time.Duration   // age after which a cached tile is refetched
 	Logf     func(format string, args ...any)
 
+	linzKey string // LINZ_BASEMAPS_KEY; empty: world imagery for New Zealand
+
 	sem chan struct{}
 
 	mu      sync.Mutex
@@ -116,6 +119,7 @@ func New(dir string) *Proxy {
 		Delays:   []time.Duration{300 * time.Millisecond, time.Second, 3 * time.Second},
 		TTL:      90 * 24 * time.Hour,
 		Logf:     log.Printf,
+		linzKey:  os.Getenv("LINZ_BASEMAPS_KEY"),
 		sem:      make(chan struct{}, upstreamCap),
 		calls:    map[string]*call{},
 		missing:  map[string]time.Time{},
@@ -129,6 +133,7 @@ type resource struct {
 	host     string // fixed provider origin; empty uses the IGN origin
 	key      string // cache path, relative, built from validated parts only
 	upstream string // path and query on the upstream host
+	secret   string // query appended to the request only; never cached or logged
 	ctype    string
 	mixed    bool                // image/png tiles that upstream sends as JPEG where they are fully opaque
 	maxAge   int                 // browser cache seconds
@@ -414,9 +419,9 @@ func (p *Proxy) fetchOnce(ctx context.Context, res resource) result {
 	if res.host != "" {
 		host = res.host
 	}
-	req, err := http.NewRequestWithContext(context.WithoutCancel(ctx), http.MethodGet, host+res.upstream, nil)
+	req, err := http.NewRequestWithContext(context.WithoutCancel(ctx), http.MethodGet, host+res.upstream+res.secret, nil)
 	if err != nil {
-		return result{err: err}
+		return result{err: withoutURL(err)}
 	}
 	req.Header.Set("User-Agent", "WineGIS/1.0 (+https://winegis.com/contact)")
 	if res.referer != "" {
@@ -424,7 +429,7 @@ func (p *Proxy) fetchOnce(ctx context.Context, res resource) result {
 	}
 	resp, err := p.Client.Do(req)
 	if err != nil {
-		return result{err: err}
+		return result{err: withoutURL(err)}
 	}
 	defer resp.Body.Close()
 	body, err := io.ReadAll(io.LimitReader(resp.Body, maxBody+1))
@@ -440,6 +445,15 @@ func (p *Proxy) fetchOnce(ctx context.Context, res resource) result {
 		return result{status: http.StatusBadGateway, err: fmt.Errorf("unexpected content type %q", got)}
 	}
 	return result{status: resp.StatusCode, body: body}
+}
+
+// withoutURL drops the request URL, which may carry an API key, from client errors.
+func withoutURL(err error) error {
+	var e *url.Error
+	if errors.As(err, &e) {
+		return e.Err
+	}
+	return err
 }
 
 func okType(want, got string) bool {

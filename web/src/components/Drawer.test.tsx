@@ -30,12 +30,12 @@ function LibraryFixture({ recent, initiallyCollapsed }: { recent: boolean; initi
 
 describe("drawer navigation", () => {
   it("groups all regions once in country order", () => {
-    expect(countries.map(c => c.regions.length)).toEqual([14, 9, 4, 5, 7, 4, 8, 3, 3, 8]);
+    expect(countries.map(c => c.regions.length)).toEqual([14, 9, 4, 5, 7, 4, 8, 3, 3, 4, 8, 4]);
     expect(new Set(countries.flatMap(c => c.regions))).toEqual(new Set(REGION_LIST));
   });
 
   it("pads the supported regions on all sides without including distant countries", () => {
-    expect(countries.map(c => c.code)).toEqual(["FR", "IT", "ES", "PT", "DE", "AT", "US", "CL", "AR", "AU"]);
+    expect(countries.map(c => c.code)).toEqual(["FR", "IT", "ES", "PT", "DE", "AT", "US", "CL", "AR", "ZA", "AU", "NZ"]);
     for (const { regions, box: [w,s,e,n] } of countries) {
       for (const { box } of regions) {
         expect(w).toBeLessThan(box[0]);

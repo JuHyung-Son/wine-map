@@ -15,7 +15,7 @@ import {HighlightContext,HighlightList} from "./components/Highlights";
 import {mergeHighlights,hasHighlight,type KeptHighlight} from "./highlights";
 import {personalAnnotations} from './annotations';
 import {OriginUnitPanel,OriginPanel} from "./components/OriginUnitPanel";
-import {ORIGINS,isLazyUnit,loadOriginUnit,originUnit} from "./origins";
+import {ORIGINS,isLazyUnit,loadOriginUnit,originFrame,originUnit,unitFrame} from "./origins";
 import {TerroirPanel} from "./components/TerroirPanel";
 import {RegionInfoPanel} from "./components/RegionInfoPanel";
 import {PrioratPanel} from "./components/PrioratPanel";
@@ -703,7 +703,7 @@ export function App({incomingScene, portfolio}: {
         setCollapsed(false);
         const r = (p.region && p.region in REGIONS ? (p.region as RegionId) : null) ?? (p.open && regionOf(p.open.kind));
         // Name-only objects must not change the region at an unrelated map location.
-        if (r && ((p.open?.kind !== "vineyard" && p.open?.kind !== "producer" && p.open?.kind !== "fr") || p.bbox)) setRegion(r);
+        if (r && ((p.open?.kind !== "vineyard" && p.open?.kind !== "producer" && p.open?.kind !== "fr" && p.open?.kind !== "origin") || p.bbox)) setRegion(r);
         if (p.bbox) fly(p.bbox);
       }
     },
@@ -722,10 +722,10 @@ export function App({incomingScene, portfolio}: {
         name = owner.terroir.places[id].name;
         setRegion(owner.id);
       } else if (kind === "origin") {
-        const o=ORIGINS[id];if(!o)return;name=o.name;bbox=o.boundary?.bbox??null;setRegion(o.region_id as RegionId);
+        const o=ORIGINS[id];if(!o)return;name=o.name;bbox=originFrame(o);setRegion(o.region_id as RegionId);
       } else if (kind === "origin-unit") {
         const u=originUnit(id) ?? await loadOriginUnit(id).catch(()=>undefined); if(!u){setOpenError(itemError);return;}
-        name=u.name; bbox=u.boundary?.bbox??u.context_boundary?.bbox??null; setRegion(ORIGINS[u.origin_id].region_id as RegionId);
+        name=u.name; bbox=unitFrame(u); setRegion(ORIGINS[u.origin_id].region_id as RegionId);
       } else if (kind === "municipality") {
         const [regionId,municipality]=JSON.parse(id) as [RegionId,string];
         name=municipality;
