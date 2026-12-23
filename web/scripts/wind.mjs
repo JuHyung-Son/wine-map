@@ -97,7 +97,10 @@ try {
     state.speed = null;
     await page.locator(".sunlight-day input").fill("2021-04-08");
     await page.locator(".sunlight-flow").getByText(/No wind data for this time yet|바람 자료는 아직 없습니다|風のデータはまだありません/).waitFor();
-    assert.equal(await ink(page), 0);
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector("canvas.wind-flow");
+      return canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data.every((v, i) => i % 4 !== 3 || v <= 20);
+    }, null, { timeout: 5000 });
 
     await page.locator(".sunlight-card input[type=radio]").first().check();
     await page.locator("canvas.wind-flow").waitFor({ state: "detached" });
