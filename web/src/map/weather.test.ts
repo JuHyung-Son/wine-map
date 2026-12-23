@@ -1,15 +1,20 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { fetchWeather, vintagePresets, weatherAt, weatherEffect, weatherURL, type WeatherHours, type WeatherSample } from "./weather";
 
-// Barossa: hours start at half past in UTC.
-const start = Date.parse("2003-02-10T13:30:00Z") / 1000;
+const start = Date.parse("2003-02-10T13:00:00Z") / 1000;
 const series = (first: number) => [first, first + 1, first + 2];
 const hours: WeatherHours = {
-  source: "archive", timezone: "Australia/Adelaide", time: [start, start + 3600, start + 7200],
+  resolution: "hourly", timezone: "Australia/Adelaide", time: [start, start + 3600, start + 7200], source: ["nasa", null, "met"],
   temperature: series(20), precipitation: series(1), snowfall: [0, 0, 0], wind_speed: series(5), wind_direction: series(90),
   cloud_cover: [10, null, 30], humidity: series(50), weather_code: [0, 61, 63],
 };
+const daily: WeatherHours = {
+  resolution: "daily", timezone: "Europe/Paris", time: [Date.parse("1985-07-14") / 1000], source: ["nasa"],
+  temperature: [21], precipitation: [24], snowfall: [0], wind_speed: [9], wind_direction: [270],
+  cloud_cover: [70], humidity: [66], weather_code: [61],
+};
 const sample = (values: Partial<WeatherSample>): WeatherSample => ({
+  resolution: "hourly", source: "nasa",
   temperature: 10, precipitation: 0, snowfall: 0, wind_speed: 0, wind_direction: 0, cloud_cover: 0, humidity: 50, weather_code: 0, ...values,
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -31,6 +36,20 @@ it("matches a dry sky to the cloud cover of the same hour", () => {
   expect(weatherAt(over, (start + 600) * 1000)!.weather_code).toBe(2);
 });
 
+it("names the source of the nearest hour, none where nobody has data", () => {
+  const sources = [600, 3000, 7200].map(seconds => weatherAt(hours, (start + seconds) * 1000)!.source);
+  expect(sources).toEqual(["nasa", null, "met"]);
+});
+
+it("gives a daily entry for any moment and draws its totals as an hourly rate", () => {
+  const day = weatherAt(daily, Date.parse("1985-07-14T21:00:00Z"))!;
+  expect(day).toMatchObject({ resolution: "daily", source: "nasa", temperature: 21, precipitation: 24 });
+  expect(weatherEffect(day).rain).toBeCloseTo(weatherEffect(sample({ precipitation: 1 })).rain);
+  const snow = weatherEffect(sample({ resolution: "daily", precipitation: 24, snowfall: 16.8 }));
+  expect(snow.snow).toBeCloseTo(weatherEffect(sample({ snowfall: 0.7 })).snow);
+  expect(snow.rain).toBe(0);
+});
+
 it("has no conditions outside the loaded hours", () => {
   expect(weatherAt(hours, start * 1000)?.temperature).toBe(20);
   expect(weatherAt(hours, (start - 1) * 1000)).toBeNull();
@@ -47,7 +66,8 @@ it("splits rain from snow and turns wind to where it blows", () => {
 });
 
 it("draws nothing for unknown values", () => {
-  const unknown = Object.fromEntries(Object.keys(sample({})).map(key => [key, null])) as WeatherSample;
+  const unknown = sample({ temperature: null, precipitation: null, snowfall: null, wind_speed: null, wind_direction: null,
+    cloud_cover: null, humidity: null, weather_code: null });
   expect(weatherEffect(unknown)).toMatchObject({ rain: 0, snow: 0, mist: 0, cloud: 0, windSpeed: 0 });
 });
 
@@ -62,10 +82,14 @@ it("rejects failed and misaligned responses", async () => {
   const reply = (body: unknown, status = 200) => vi.stubGlobal("fetch", async () => new Response(JSON.stringify(body), { status }));
   reply(hours);
   await expect(fetchWeather("/x", signal)).resolves.toEqual(hours);
-  reply({ error: "weather_disabled" }, 503);
+  reply(daily);
+  await expect(fetchWeather("/x", signal)).resolves.toEqual(daily);
+  reply({ error: "weather_busy" }, 503);
   await expect(fetchWeather("/x", signal)).rejects.toThrow("503");
-  reply({ ...hours, cloud_cover: [1] });
-  await expect(fetchWeather("/x", signal)).rejects.toThrow("body");
+  for (const body of [{ ...hours, cloud_cover: [1] }, { ...hours, source: "archive" }, { ...hours, resolution: undefined }, { ...hours, resolution: "daily" }]) {
+    reply(body);
+    await expect(fetchWeather("/x", signal)).rejects.toThrow("body");
+  }
 });
 
 it("offers European events only where they happened, and the last harvest of the hemisphere", () => {

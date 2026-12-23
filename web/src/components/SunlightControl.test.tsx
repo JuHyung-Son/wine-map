@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { setLocale } from "../locale";
 import { defaultSunlight } from "../map/sunlight";
 import { SunlightControl } from "./SunlightControl";
+import type { Weather } from "./useWeather";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -10,6 +11,11 @@ afterEach(() => {
 });
 
 const NOW = Date.parse("2026-12-23T12:00:00Z");
+const ready = (instant: string, sample: Partial<Extract<Weather, { status: "ready" }>["sample"]> = {}): Weather => ({
+  status: "ready", instant: Date.parse(instant), timezone: "Europe/Paris",
+  sample: { resolution: "hourly", source: "nasa", temperature: 31.25, precipitation: 1.2, snowfall: 0, wind_speed: 12, wind_direction: 270,
+    cloud_cover: null, humidity: 40, weather_code: 61, ...sample },
+});
 function render(on: boolean, reduced = false, minutes = 360, bearing = 0, extra: Partial<Parameters<typeof SunlightControl>[0]> = {}) {
   vi.stubGlobal("window", { matchMedia: () => ({ matches: reduced }) });
   const state = { ...defaultSunlight(-34), on, date: "0621", minutes } as const;
@@ -57,18 +63,57 @@ it.each([
   ["ja", "雨", "降水", "風", "雲量", "天気エフェクト", "ライト", "2021 霜害", "2003 猛暑", "2026 収穫期"],
 ] as const)("shows the weather in the vineyard's civil time in %s", (locale, ...labels) => {
   setLocale(locale);
-  const instant = Date.parse("2003-08-12T12:00:00Z");
-  const html = render(true, false, 720, 0, { lat: 47, lng: 4.84, weather: {
-    status: "ready", instant, source: "archive", timezone: "Europe/Paris",
-    sample: { temperature: 31.25, precipitation: 1.2, snowfall: 0, wind_speed: 12, wind_direction: 270, cloud_cover: null, humidity: 40, weather_code: 61 },
-  } });
+  const html = render(true, false, 720, 0, { lat: 47, lng: 4.84, weather: ready("2003-08-12T12:00:00Z") });
   for (const label of labels) expect(html).toContain(label);
   expect(html).toContain("14:00"); // CEST, not the solar slider's 12:00
   expect(html).toContain("1.2 mm");
   expect(html).toContain("12 km/h");
   expect(html).toContain("<dd>–</dd>"); // unknown cloud is not 0%
-  expect(html).toContain("https://open-meteo.com/");
   if (locale !== "ko") expect(html).not.toMatch(/[가-힣]/);
+});
+
+it("credits whoever the shown hour came from", () => {
+  setLocale("en");
+  const credit = (source: "met" | "nasa") => render(true, false, 720, 0, { weather: ready("2026-12-24T12:00:00Z", { source }) })
+    .match(/<p class="sunlight-credit">.*?<\/p>/)![0];
+  const licence = "https://creativecommons.org/licenses/by/4.0/";
+  expect(credit("met")).toContain('href="https://api.met.no/"');
+  expect(credit("met")).toContain("Data from MET Norway");
+  expect(credit("met")).toContain(licence);
+  expect(credit("met")).not.toContain("NASA");
+  expect(credit("nasa")).toContain('href="https://power.larc.nasa.gov/"');
+  expect(credit("nasa")).toContain(licence);
+  expect(credit("nasa")).not.toContain("MET Norway");
+});
+
+it.each([
+  ["ko", "7월 14일", "2001년 1월 1일까지는 하루 평균과 합계만 있습니다."],
+  ["en", "Jul 14", "Only daily averages and totals are available up to January 1, 2001."],
+  ["ja", "7月14日", "2001年1月1日までは1日の平均と合計のみです。"],
+] as const)("gives a daily value its date but no clock in %s", (locale, date, note) => {
+  setLocale(locale);
+  const html = render(true, false, 720, 0, { weather: ready("1985-07-14T00:00:00Z", { resolution: "daily", precipitation: 24 }) });
+  const summary = html.slice(html.indexOf("sunlight-weather-head"));
+  expect(summary).toContain(date);
+  expect(summary).toContain(note);
+  expect(summary).toContain("24.0 mm");
+  expect(summary).not.toMatch(/\d:\d\d/);
+});
+
+it.each([
+  ["ko", "이 시각의 관측 자료는 아직 없습니다. 보통 2~3일 뒤에 들어옵니다.", "이 시각은 아직 예보되지 않았습니다."],
+  ["en", "No observations for this time yet.", "No forecast for this time yet."],
+  ["ja", "この時刻の観測データはまだありません。", "この時刻の予報はまだ出ていません。"],
+] as const)("tells a moment not observed yet from one not forecast yet in %s", (locale, past, future) => {
+  setLocale(locale);
+  const at = (instant: number) => render(true, false, 720, 0, { weather: { status: "missing", instant } });
+  expect(at(NOW - 86_400_000)).toContain(past);
+  expect(at(NOW - 86_400_000)).not.toContain(future);
+  expect(at(NOW + 86_400_000)).toContain(future);
+});
+
+it("offers dates from 1981 to nine days ahead", () => {
+  expect(render(true)).toMatch(/type="date"[^>]*min="1981-01-01" max="2027-01-01"/);
 });
 
 it("says so when the weather is unavailable and hides the effect buttons", () => {

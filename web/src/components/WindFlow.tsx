@@ -7,7 +7,8 @@ import {
 } from "../map/windField";
 import "./WindFlow.css";
 
-export type WindStatus = "loading" | "ready" | "error" | "far";
+/** "missing": loaded, but nobody has wind for this moment yet. */
+export type WindStatus = "loading" | "ready" | "missing" | "error" | "far";
 type Level = "on" | "lite";
 
 const DEBOUNCE = 400, RETRY = 20_000;
@@ -143,8 +144,10 @@ export function mountWindFlow(canvas: HTMLCanvasElement, map: WindMap, onStatus:
   };
 
   const rebuild = () => {
-    field = !moving && view && shown && input
-      ? screenWind(view, groundWind(shown.grid, shown.hours, input.instant)) : undefined;
+    const wind = shown && input && groundWind(shown.grid, shown.hours, input.instant);
+    // A request on its way or waiting to retry has reported its own status.
+    if (wind && !request) report(wind.u.every(Number.isNaN) ? "missing" : "ready");
+    field = !moving && view && wind ? screenWind(view, wind) : undefined;
     schedule();
   };
 
@@ -162,7 +165,6 @@ export function mountWindFlow(canvas: HTMLCanvasElement, map: WindMap, onStatus:
       request = undefined;
       shown = { grid, date, hours };
       kept = [shown, ...kept].slice(0, KEPT);
-      report("ready");
     } catch {
       if (request !== wanted) return;
       wanted.timer = setTimeout(load, RETRY, wanted);
@@ -188,7 +190,6 @@ export function mountWindFlow(canvas: HTMLCanvasElement, map: WindMap, onStatus:
     if (found) {
       cancel();
       shown = found;
-      report("ready");
     } else if (!request || !serves(request)) {
       cancel();
       const wanted: NonNullable<typeof request> = { grid, date, controller: new AbortController() };

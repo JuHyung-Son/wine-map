@@ -23,12 +23,25 @@ it.each([
   if (locale !== "ko") expect(html).not.toMatch(/[가-힣]/);
 });
 
-it("says when there are none, before the record, and after its last day", () => {
+it("says when there are none, and after the record's last day", () => {
   setLocale("en");
   expect(render(season([]))).toContain("No storms nearby on this date.");
   expect(render(season([]))).toContain("No storms passed through this area in the 2023 season.");
-  expect(render({ status: "early" })).toContain("Storm records start in 1980.");
   expect(render(season([], "2023-02-10"))).toContain("The record ends on 2023-02-10");
+});
+
+it.each([
+  ["ko", "이 시각의 바람 자료는 아직 없습니다."], ["en", "No wind data for this time yet."], ["ja", "この時刻の風のデータはまだありません。"],
+] as const)("says when nobody has wind for the moment in %s", async (locale, note) => {
+  await setLocale(locale);
+  expect(renderToStaticMarkup(<SkyLayers wind windStatus="missing" onWind={() => {}} tracks={false} cyclones={{ status: "none" }}
+    onTracks={() => {}} instant={at} lat={0} lng={0} km={50} onPickTime={() => {}} onZoomOut={() => {}} />)).toContain(note);
+});
+
+it("offers no storm from before the first date the panel can show", () => {
+  const moved = (iso: string): Cyclone => ({ ...gabrielle, time: gabrielle.time.map((_, i) => Date.parse(iso) / 1000 + i * 21600) });
+  expect(render(season([moved("1980-12-20")]))).toMatch(/<button[^>]*disabled[^>]*>GABRIELLE/);
+  expect(render(season([moved("1981-01-20")]))).not.toMatch(/<button[^>]*disabled[^>]*>GABRIELLE/);
 });
 
 it("judges nearness by what the map shows", () => {

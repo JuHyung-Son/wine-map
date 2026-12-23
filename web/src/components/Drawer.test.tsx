@@ -30,7 +30,7 @@ function LibraryFixture({ recent, initiallyCollapsed }: { recent: boolean; initi
 
 describe("drawer navigation", () => {
   it("groups all regions once in country order", () => {
-    expect(countries.map(c => c.regions.length)).toEqual([14, 9, 4, 5, 7, 4, 8, 3, 3, 4, 8, 4]);
+    expect(countries.map(c => c.regions.length)).toEqual([14, 12, 4, 5, 7, 4, 8, 3, 3, 4, 8, 4]);
     expect(new Set(countries.flatMap(c => c.regions))).toEqual(new Set(REGION_LIST));
   });
 
@@ -80,7 +80,7 @@ describe("drawer navigation", () => {
   it("renders every guide inside the closed disclosure only in compact mode", () => {
     const compact = renderToStaticMarkup(<Footer compact />);
     const guides = compact.match(/<details class="drawer-guides">([\s\S]*?)<\/details>/)?.[1];
-    expect(guides?.match(/<a /g)).toHaveLength(64);
+    expect(guides?.match(/<a /g)).toHaveLength(63);
     const page = renderToStaticMarkup(<Footer />);
     for (const footer of [compact, page]) expect(footer).toContain('href="/business" lang="en">For business</a>');
     expect(page).not.toContain("<details");

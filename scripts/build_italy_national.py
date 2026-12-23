@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["pyshp==3.0.3", "pyproj==3.7.2", "pypdf==6.1.1", "shapely==2.1.2"]
 # ///
-"""Italian DOCG/DOC/IGT production zones: regional GIS first, EU_PDO.gpkg municipal outlines second.
+"""Outlines of the curated Italian regions in NAMED: regional GIS first, EU_PDO.gpkg municipal outlines second.
 
 uv run scripts/build_italy_national.py --download   # fetch into .data/raw/italy-national, then build
 uv run scripts/build_italy_national.py              # rebuild from the files already there
@@ -15,7 +15,8 @@ EU_PDO.gpkg (Candiago et al. 2022, CC BY 4.0) holds PDOs only, as whole municipa
 4 November 2021. It is the approximate fallback and has no IGT. The regional layers are the
 delimited zones. A regional outline replaces the fallback only when the regions that supplied it
 cover the whole appellation, so a cross-border zone is never cut at a regional border.
-Barolo, Barbaresco, Chianti Classico and Etna keep their existing files.
+Names outside NAMED are left out on purpose (AGENTS.md: curated regions only). Barolo, Barbaresco, Chianti
+Classico and Etna have files of their own.
 """
 import argparse
 import hashlib
@@ -46,20 +47,15 @@ CC_BY = "CC-BY-4.0"
 BOUNDS = (6.5, 35.3, 18.7, 47.2)
 
 VENETO = "https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:{}&outputFormat=application/json&srsName=EPSG:4326"
-LAZIO = "https://geoportale.regione.lazio.it/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode:Vini_{}_Regione_Lazio&outputFormat=application/json&srsName=EPSG:4326"
 BOLZANO = "https://geoservices6.civis.bz.it/geoserver/p_bz-Agriculture/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=p_bz-Agriculture:{}&outputFormat=application/json&srsName=EPSG:4326"
 FILES = {
     "EU_PDO.gpkg": "https://ndownloader.figshare.com/files/35955185",
     "eambrosia.json": "https://webgate.ec.europa.eu/eambrosia-api/api/v1/geographical-indications",
     "elenco-dop.pdf": "https://www.masaf.gov.it/flex/files/e/a/c/D.3b34b403c9bb8667ee4b/Elenco_alfabetico_Vini_DOP_italiani.pdf",
     "toscana.zip": "https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip",
-    "piemonte.zip": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/AGRICOLTURA/Aree_vini_DOC_DOCG/aree_produzione_vini.zip",
     "veneto-DOC.json": VENETO.format("c1016231_doc"),
     "veneto-DOCG.json": VENETO.format("c1016271_docg"),
     "veneto-IGT.json": VENETO.format("c1016261_igt"),
-    "lazio-DOC.json": LAZIO.format("DOC"),
-    "lazio-DOCG.json": LAZIO.format("DOCG"),
-    "lazio-IGT.json": LAZIO.format("IGT"),
     "bolzano-zones.json": BOLZANO.format("DOCAndIGTZones"),
     "bolzano-uga.json": BOLZANO.format("AdditionalGeographicalLocations"),
     # In EPSG:4326 the service rounds to 4 decimals (about 10 m), which breaks 36 of these small shapes. In metres it does not.
@@ -71,12 +67,8 @@ EU_NOTE = "EU 규정 문서(2021-11-04 기준)를 지자체 단위로 옮긴 참
 # `licensed` is set only where the licence of this very dataset was read. The rest are refused by build().
 REGIONS = {
     "Toscana": dict(licensed=True, license=CC_BY, name="Regione Toscana · Zone di produzione vini", url=FILES["toscana.zip"]),
-    "Piemonte": dict(licensed=True, license=CC_BY, name="Regione Piemonte · Aree di produzione vini DOC/DOCG",
-                     url="https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67"),
     "Veneto": dict(licensed=False, license="IODL-2.0", name="Regione del Veneto · Zone DOC/DOCG/IGT",
                    url="https://www.regione.veneto.it/web/ambiente-e-territorio/geoportale"),
-    "Lazio": dict(licensed=False, license=CC_BY, name="Regione Lazio · ARSIAL · Vini DOC/DOCG/IGT",
-                  url="https://geoportale.regione.lazio.it/about/"),
     "Alto Adige": dict(licensed=True, license="CC0-1.0", name="Provincia autonoma di Bolzano · DOC and IGT zones",
                        url="https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:DOCAndIGTZones"),
 }
@@ -85,35 +77,28 @@ UGA_SOURCE = dict(name="Provincia autonoma di Bolzano · Additional geographical
 VIGNA_SOURCE = dict(name="Provincia autonoma di Bolzano · Vigna mentions", type="official", accessed=ACCESSED,
                     url="https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions")
 VIGNA_FILE = "alto-adige-vigna.geojson"
-EXISTING = {"barolo", "barbaresco", "chianti classico", "etna"}
 # Names whose production rules place them wholly in the region that publishes the layer. EU_PDO.gpkg has no PGI and no
 # PDO after 2021 to check an extent against, so any other such name waits for the same evidence (docs/italy-sources-*.md).
-WHOLE = {"toscana", "colli toscana centrale", "alta valle greve", "montecastelli", "val magra", "mitterberg", "canelli"}
-# Friuli and delle Venezie were registered after the MASAF list was made (rules cited in docs/italy-sources-*.md).
-# Bosco Eliceo, Colli Lanuvini and Est! Est!! Est!!! stand in its DOC section (nos. 74-405) with the term mistyped.
-MORE_TERMS = {"2176": "DOC", "2360": "DOC", "287": "DOC", "704": "DOC", "705": "DOC"}
-# Spellings in the regional layers that differ from the register.
-ALIASES = {"Cisterna": "Cisterna d'Asti", "ROSSO DELLA VALDICORNIA": "Rosso della Val di Cornia"}
-# Hand-written entries in content/origins.json that only gain an outline.
-KEEP_TEXT = {"toscana": "Toscana", "colli-della-toscana-centrale": "Colli della Toscana Centrale",
-             "alta-valle-della-greve": "Alta Valle della Greve"}
-# Region pages. Everything else goes to the national layer.
+WHOLE = {"mitterberg"}
+# Region pages and the names each one draws. Anything else in the register is skipped.
 NAMED = {
     "montalcino": ["Brunello di Montalcino", "Rosso di Montalcino", "Moscadello di Montalcino", "Sant'Antimo"],
     "bolgheri": ["Bolgheri", "Bolgheri Sassicaia", "Terratico di Bibbona", "Val di Cornia",
                  "Val di Cornia Rosso", "Suvereto"],
+    "montepulciano": ["Vino Nobile di Montepulciano"],
     "alto-adige": ["Alto Adige", "Lago di Caldaro", "Mitterberg"],
+    "soave": ["Soave"],
     "valpolicella": ["Valpolicella", "Valpolicella Ripasso", "Amarone della Valpolicella", "Recioto della Valpolicella"],
+    "conegliano-valdobbiadene": ["Conegliano Valdobbiadene - Prosecco"],
+    "franciacorta": ["Franciacorta"],
 }
-NATIONAL = "italy-wine"
 # Category keys already mapped to the palette in web/src/map/cartography.ts SOURCE_COLORS.
 SCHEMES = {"DOCG": "PDO", "DOC": "PDO", "IGT": "PGI"}
 COLORS = {"DOCG": "#ec94ac", "DOC": "#e8ad66", "IGT": "#60a6b4"}
 # Regional and IGT outlines cover whole regions: line only, or their fills bury the local zones.
 FILL_MAX_KM2 = 2500
-# Simplification in metres. The national file is loaded whole, so it is coarser than the four region files, most of all
-# where the outline is whole municipalities anyway. 60/60 gave 4.5 MB (1.1 MB gzipped), 60/200 gives 3.1 MB (0.8 MB).
-TOLERANCE, NATIONAL_OFFICIAL, NATIONAL_APPROX = 10, 60, 200
+# Simplification in metres.
+TOLERANCE = 10
 TO_METRES = Transformer.from_crs(4326, 3035, always_xy=True).transform
 TO_DEGREES = Transformer.from_crs(3035, 4326, always_xy=True).transform
 FROM_UTM32 = Transformer.from_crs(25832, 4326, always_xy=True).transform
@@ -243,7 +228,7 @@ def read_regions(raw, enabled):
     zones, terms = {}, {}
 
     def add(region, name, scheme, geometry, term=None):
-        for alias in names([ALIASES.get(name, name)]):
+        for alias in names([name]):
             zones.setdefault((key(alias), scheme), {}).setdefault(region, []).append(geometry)
             if term:
                 terms[key(alias)] = term
@@ -252,18 +237,13 @@ def read_regions(raw, enabled):
         for p, g in shp_rows(raw / "toscana.zip", r"zo_vin_nom_zon_\d{4}_\d{2}"):
             term = field(p, "CLA_ZON")
             add("Toscana", field(p, "NOM_ZON"), SCHEMES[term], g, term)
-    if "Piemonte" in enabled:
-        for p, g in shp_rows(raw / "piemonte.zip", "aree_produzione_vini"):
-            term = field(p, "tipo")
-            add("Piemonte", field(p, "denominazi"), SCHEMES[term], g, term)
     if "Alto Adige" in enabled:
         # Rows without geometry are bookkeeping entries (table wine, zones of other provinces).
         for p, g in json_rows(raw / "bolzano-zones.json"):
             add("Alto Adige", field(p, "NAME_IT"), "PGI" if field(p, "MIPAF").startswith("C") else "PDO", g)
-    for region in ("Veneto", "Lazio"):
-        for term in ("DOC", "DOCG", "IGT") if region in enabled else ():
-            for p, g in json_rows(raw / f"{region.lower()}-{term}.json"):
-                add(region, field(p, "denominazi"), SCHEMES[term], g, term)
+    for term in ("DOC", "DOCG", "IGT") if "Veneto" in enabled else ():
+        for p, g in json_rows(raw / f"veneto-{term}.json"):
+            add("Veneto", field(p, "denominazi"), SCHEMES[term], g, term)
     return {k: {r: s.union_all(g) for r, g in v.items()} for k, v in zones.items()}, terms
 
 
@@ -271,21 +251,6 @@ def title(text):
     """'COLLI SENESI' to 'Colli Senesi', 'TERRE DI VINCI' to 'Terre di Vinci'."""
     words = re.sub(r"[^\W\d_]+", lambda m: m[0].capitalize(), text)
     return re.sub(r"(?<=\s)(Di|Del|Della|Dei|Degli|Delle)(?=\s)", lambda m: m[0].lower(), words)
-
-
-def read_subzones(raw, enabled):
-    """[(name, appellation, region, geometry)] for the sottozone the regional layers hold as their own shapes."""
-    rows = []
-    if "Toscana" in enabled:
-        for p, g in shp_rows(raw / "toscana.zip", r"sz_vin_\d{4}_\d{2}"):
-            parent = field(p, "NOM_ZON")
-            rows.append((title(field(p, "NOM_SZO").removeprefix(parent + " ")), parent, "Toscana", g))
-    if "Piemonte" in enabled:
-        # 'Barbera d'Asti Superiore "Nizza"' is left out: Nizza has been a DOCG of its own since.
-        for p, g in shp_rows(raw / "piemonte.zip", "aree_produzione_vini"):
-            if m := re.fullmatch(r"Barbera D'Asti superiore (Tinella|Colli Astiani)", field(p, "denominazi")):
-                rows.append((m[1], "Barbera d'Asti", "Piemonte", g))
-    return rows
 
 
 # The layer writes umlauts as OE/UE. Spellings follow the consortium's list (docs/italy-sources-*.md).
@@ -382,7 +347,7 @@ def feature(o, geometry, label=""):
 
 def region_of(entry):
     own = set(map(key, entry["names"]))
-    return next((r for r, wanted in NAMED.items() if own & set(map(key, wanted))), NATIONAL)
+    return next((r for r, wanted in NAMED.items() if own & set(map(key, wanted))), None)
 
 
 def origin(entry, term, geometry, regions):
@@ -413,19 +378,11 @@ def collection(rows):
     return dict(type="FeatureCollection", features=share_labels(features))
 
 
-def keep_existing(catalog, origins):
-    """Hand-written entries keep their text and gain the outline; any other id already in use stops the build."""
-    existing = {o["id"]: o for o in catalog["origins"]}
-    result = []
-    for o in origins:
-        old = existing.get(o["id"])
-        if old and o["id"] in KEEP_TEXT:
-            # The region follows the file that draws the outline, so the selection is highlighted there.
-            o = {**old, "region_id": o["region_id"], "boundary": o["boundary"]}
-        elif old and old["region_id"] not in {*NAMED, NATIONAL}:
-            raise ValueError(f"Origin id already used: {o['id']}")
-        result.append(o)
-    return result
+def check_ids(catalog, origins):
+    """An id that another region already uses stops the build."""
+    regions = {o["id"]: o["region_id"] for o in catalog["origins"]}
+    if taken := [o["id"] for o in origins if regions.get(o["id"], o["region_id"]) not in NAMED]:
+        raise ValueError(f"Origin id already used: {taken}")
 
 
 def unit_layer(rows, file, color, tolerance):
@@ -484,22 +441,18 @@ def build(raw, enabled, handoff):
     for entry in register:
         name = entry["names"][0]
         matched |= {(key(n), entry["scheme"]) for n in entry["names"]}
-        if fold(name) in EXISTING:
+        if not region_of(entry):
             continue
-        # An existing entry decides which registered spelling comes first.
-        entry["names"].sort(key=lambda n: slug(n) not in KEEP_TEXT)
-        entry["names"][0] = KEEP_TEXT.get(slug(entry["names"][0]), entry["names"][0])
-        name, number = entry["names"][0], file_tail(entry["number"])
+        number = file_tail(entry["number"])
         listed = [layer_terms[key(n)] for n in entry["names"] if key(n) in layer_terms]
-        term = "IGT" if entry["scheme"] == "PGI" else terms.get(number) or MORE_TERMS.get(number) or next(iter(listed), None)
+        term = "IGT" if entry["scheme"] == "PGI" else terms.get(number) or next(iter(listed), None)
         geometry, regions = pick(entry, zones, eu, territory)
         if not term or geometry is None:
             reason = "no DOC/DOCG term found" if not term else (
                 f"only {', '.join(regions)} has a layer; whole extent unconfirmed" if regions else "no licensed boundary found")
             skipped.append(dict(name=name, scheme=entry["scheme"], number=entry["number"], reason=reason))
             continue
-        geometry = simplify(geometry, *(
-            (NATIONAL_OFFICIAL if regions else NATIONAL_APPROX, 0.0001) if region_of(entry) == NATIONAL else (TOLERANCE,)))
+        geometry = simplify(geometry, TOLERANCE)
         o = origin(entry, term, geometry, regions)
         if o["id"] in rows:
             o["id"] += "-" + term.lower()
@@ -510,25 +463,20 @@ def build(raw, enabled, handoff):
     for region, wanted in NAMED.items():
         if lost := [n for n in wanted if by_name.get(key(n), {}).get("region_id") != region]:
             raise ValueError(f"{region}: missing {lost}")
-    sottozone, uga = [], []
-    for name, parent, region, geometry in read_subzones(raw, enabled):
-        o, layer = by_name[key(parent)], REGIONS[region]
-        with_units(o, "Sottozona", "Sottozona는 생산 규정에 정해진 하위 구역입니다. 품질 등급이나 소유 경계가 아닙니다.")
-        source = dict(name=layer["name"], url=layer["url"], type="official", accessed=ACCESSED)
-        sottozone.append((name, o, "Sottozona", source, layer["license"], geometry))
+    uga = []
     if "Alto Adige" in enabled:
         o = by_name[key("Alto Adige")]
         with_units(o, "UGA", "UGA는 생산 규정에 이름이 오른 추가 지리 단위입니다. 품질 등급이나 소유 경계가 아닙니다.")
         uga = [(name, o, "UGA", UGA_SOURCE, "CC0-1.0", geometry) for name, geometry in read_uga(raw)]
-    layers = {file: unit_layer(units, file, color, tolerance) for file, units, color, tolerance in
-              (("italy-subzones.geojson", sottozone, "#68c9bd", 30), ("alto-adige-uga.geojson", uga, "#a583b2", 3)) if units}
+    layers = {"alto-adige-uga.geojson": unit_layer(uga, "alto-adige-uga.geojson", "#a583b2", 3)} if uga else {}
     if "Alto Adige" in enabled:
         layers[VIGNA_FILE] = vigna_layer(raw, o)
     units = [u for found, _ in layers.values() for u in found]
-    origins = keep_existing(json.loads(CATALOG.read_text()), [o for o, _ in rows.values()])
+    origins = [o for o, _ in rows.values()]
+    check_ids(json.loads(CATALOG.read_text()), origins)
     # Everything above can fail; files are written only after it all passed.
     sizes = {}
-    for region in [*NAMED, NATIONAL]:
+    for region in NAMED:
         path = OUT / f"{region}.geojson"
         write(path, collection([r for r in rows.values() if r[0]["region_id"] == region]), separators=(",", ":"))
         sizes[path.name] = path.stat().st_size
@@ -544,12 +492,12 @@ def build(raw, enabled, handoff):
         regions=list(enabled), counts={t: count(lambda o: o["designation"] == t) for t in COLORS},
         official=count(lambda o: not o["boundary"]["approx"]), approximate=count(lambda o: o["boundary"]["approx"]),
         units={k: len(u) for k, (u, _) in layers.items()}, bytes=sizes, skipped=skipped,
-        unmatched_regional_names=sorted(k for k, scheme in zones if (k, scheme) not in matched and k not in EXISTING)), indent=2)
+        unmatched_regional_names=sorted(k for k, scheme in zones if (k, scheme) not in matched)), indent=2)
     print((handoff / "report.json").read_text())
 
 
 def build_vigna(raw, handoff):
-    """The Vigna file and its catalogue units alone, without the national sources."""
+    """The Vigna file and its catalogue units alone, without the other sources."""
     o = next(o for o in json.loads(CATALOG.read_text())["origins"] if o["id"] == "alto-adige")
     units, features = vigna_layer(raw, o)
     write(OUT / VIGNA_FILE, features, separators=(",", ":"))

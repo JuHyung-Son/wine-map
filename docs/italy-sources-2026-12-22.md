@@ -1,5 +1,7 @@
 # 이탈리아 전국 산지 경계 출처 (이슈 #161)
 
+> **2026-12-23 큐레이션:** 핵심 12개 산지만 남기기로 하고 전국 파일 `italy-wine.geojson`(394개 명칭)과 `italy-subzones.geojson`(하위 구역 12곳)을 삭제했다. 전국 파일에 있던 도형 중 Vino Nobile di Montepulciano, Soave, Conegliano Valdobbiadene - Prosecco, Franciacorta만 산지별 파일로 옮겼다. 좌표는 바꾸지 않아 단순화가 주 경계 60 m, 참고 경계 200 m 그대로다. `scripts/build_italy_national.py`도 이 산지들만 만들며, 원본에서 다시 만들면 다른 산지와 같은 10 m가 된다. 같은 날 EU_PDO.gpkg 주소(figshare)가 403을 돌려줘 다시 만들지는 못했다. 아래에서 전국 자료를 다룬 내용은 삭제 전 조사 기록이다.
+
 2026-12-23에 실제 원본으로 경계를 만들었다. 기존 바롤로·바르바레스코·키안티 클라시코·에트나 파일은 바꾸지 않는다.
 
 ## 만든 파일
@@ -12,8 +14,10 @@
 | `alto-adige-uga.geojson` | UGA 86곳 | 472 KB (78 KB) | 3 m |
 | `alto-adige-vigna.geojson` | Vigna(등록 포도밭) 85곳 | 175 KB (29 KB) | 0.3 m |
 | `valpolicella.geojson` | 4개 명칭, 모두 EU_PDO | 107 KB (9 KB) | 10 m |
-| `italy-wine.geojson` | 394개 명칭: 주 경계 103, 참고 경계 291 | 3.1 MB (0.76 MB) | 주 경계 60 m, 참고 경계 200 m |
-| `italy-subzones.geojson` | 하위 구역 12곳(Chianti 8, Valdarno di Sopra 2, Barbera d'Asti 2) | 147 KB (43 KB) | 30 m |
+| `montepulciano.geojson` | Vino Nobile di Montepulciano, 토스카나 주 경계 | 3 KB (1 KB) | 60 m |
+| `soave.geojson` | Soave, EU_PDO | 4 KB (1 KB) | 200 m |
+| `conegliano-valdobbiadene.geojson` | Conegliano Valdobbiadene - Prosecco, EU_PDO | 5 KB (2 KB) | 200 m |
+| `franciacorta.geojson` | Franciacorta, EU_PDO | 5 KB (2 KB) | 200 m |
 
 단순화로 면적이 1% 넘게 달라지면 허용 오차를 반으로 줄인다. 전국 파일을 모두 60 m로 하면 4.5 MB(gzip 1.1 MB)여서 참고 경계만 200 m로 올렸다. 합계는 명칭 411개(DOCG 72, DOC 333, IGT 6)이고 공식 115, 참고 296이다.
 
