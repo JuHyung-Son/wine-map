@@ -2,9 +2,10 @@ import type { SourceSpecification, StyleSpecification } from "maplibre-gl";
 import { RETRY_PROTOCOL } from "./retry";
 
 /**
- * Optional host of the static map tiles (deploy/cloudflare-tiles). Without one, every tile
- * keeps coming from our own server.
+ * Host of the static map tiles (deploy/cloudflare-tiles). Without one, as on a local server,
+ * every tile keeps coming from our own server.
  */
+export const PRODUCTION_TILES_ORIGIN = "https://tiles.winegis.com/current";
 declare global {
   interface Window {
     __WINEMAP_CONFIG__?: { tilesOrigin?: string };
@@ -21,11 +22,12 @@ export function normalizeTilesOrigin(value: string | null | undefined): string {
   return valid ? url.origin + path : "";
 }
 
-/** Build setting, then page config, then the <meta> tag added by the server (WINEMAP_TILES_ORIGIN). */
+/** Build setting, then page config, then the <meta> tag added by the server (WINEMAP_TILES_ORIGIN), then the production default. */
 export function resolveTilesOrigin(built = import.meta.env.VITE_TILES_ORIGIN as string | undefined): string {
   return normalizeTilesOrigin(built)
     || normalizeTilesOrigin(typeof window === "undefined" ? "" : window.__WINEMAP_CONFIG__?.tilesOrigin)
-    || normalizeTilesOrigin(typeof document === "undefined" ? "" : document.querySelector<HTMLMetaElement>('meta[name="winemap-tiles-origin"]')?.content);
+    || normalizeTilesOrigin(typeof document === "undefined" ? "" : document.querySelector<HTMLMetaElement>('meta[name="winemap-tiles-origin"]')?.content)
+    || (typeof location !== "undefined" && location.hostname === "winegis.com" ? PRODUCTION_TILES_ORIGIN : "");
 }
 
 /**

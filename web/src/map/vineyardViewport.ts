@@ -1,7 +1,7 @@
 import type {Map as MLMap, GeoJSONSource, LayerSpecification, VectorSourceSpecification} from 'maplibre-gl';
 import type {FeatureCollection} from 'geojson';
 import {retrySameOrigin} from './retry';
-import {applyTilesOriginToStyle} from './tileOrigin';
+import {applyTilesOriginToStyle,resolveTilesOrigin} from './tileOrigin';
 const empty:FeatureCollection={type:'FeatureCollection',features:[]};
 const SOURCE='us-vineyards';
 
@@ -12,13 +12,15 @@ let probing:Promise<void> | undefined;
 
 /** Asks once per page load. A failure other than 404 stays unknown, so a later camera move asks again. */
 function probeTiles() {
- return probing??=fetch('/tiles/vineyards/tile.json')
+ const origin=resolveTilesOrigin();
+ return probing??=fetch(`${origin}/tiles/vineyards/tile.json`)
   .then(async response=>{
    if(response.status===404){tileset=null;return;}
    if(!response.ok)throw new Error(String(response.status));
    const {tiles,minzoom,maxzoom,bounds}=await response.json() as Tileset;
    if(!tiles?.length)throw new Error('tile.json');
-   tileset={tiles,minzoom,maxzoom,bounds};
+   // The tile host names itself in its URLs. As paths they get the retry protocol and the host like every other source.
+   tileset={tiles:tiles.map(t=>origin && t.startsWith(`${origin}/`) ? t.slice(origin.length) : t),minzoom,maxzoom,bounds};
   })
   .catch(()=>{probing=undefined;});
 }

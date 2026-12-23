@@ -4,6 +4,7 @@ import { forgetRevisions, parseRevisions } from "../src/revisions";
 import { archive, FakeBucket, FakeCache, goldenFiles, gzip } from "./fixtures";
 
 const HOST = "https://tiles.winegis.com";
+const STATIC = "public, max-age=600, s-maxage=604800";
 const MVT = await gzip("vector tile");
 const NEW_MVT = await gzip("the replaced vector tile");
 const GEO = await gzip("geography tile");
@@ -51,7 +52,7 @@ afterEach(() => {
 });
 
 describe("/current/", () => {
-  it("serves tiles, tile.json, slope and aspect from current/ with a ten minute lifetime and no CDN caching", async () => {
+  it("serves tiles and tile.json from current/ with seven days in shared caches, slope and aspect without", async () => {
     const tile = await call("/current/tiles/climats/5/16/11.mvt");
     expect(tile.status).toBe(200);
     expect(await bytes(tile)).toEqual(MVT);
@@ -63,10 +64,12 @@ describe("/current/", () => {
     for (const kind of ["slope", "aspect"]) {
       const png = await call(`/current/tiles/${kind}/14/8418/5752.png`);
       expect([png.status, png.headers.get("Content-Type")]).toEqual([200, "image/png"]);
+      expect([png.headers.get("Cache-Control"), png.headers.get("Cloudflare-CDN-Cache-Control")]).toEqual(["public, max-age=600", "no-store"]);
     }
     for (const res of [tile, geo, json]) {
-      expect(res.headers.get("Cache-Control")).toBe("public, max-age=600");
-      expect(res.headers.get("Cloudflare-CDN-Cache-Control")).toBe("no-store");
+      expect(res.headers.get("Cache-Control")).toBe(STATIC);
+      expect(res.headers.get("Cloudflare-CDN-Cache-Control")).toBeNull();
+      expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
       expect(res.headers.get("X-Stored-Tile")).toBeNull();
     }
     expect(reads("climats.pmtiles") + reads("v/old/climats.pmtiles")).toBe(0);
@@ -79,14 +82,27 @@ describe("/current/", () => {
       `${HOST}/current/tiles/italy-geography/piemonte-mga/7/66/44?rev=${rev("g")}`,
       `${HOST}/current/tiles/slope/14/8418/5752?rev=${rev("d")}`,
     ]);
-    expect(cache.entries.get(`${HOST}/current/tiles/climats/5/16/11?rev=${rev("c")}`)!.headers.get("Cache-Control")).toBe("public, max-age=31536000");
+    expect(cache.entries.get(`${HOST}/current/tiles/climats/5/16/11?rev=${rev("c")}`)!.headers.get("Cache-Control")).toBe(STATIC);
+    expect(cache.entries.get(`${HOST}/current/tiles/slope/14/8418/5752?rev=${rev("d")}`)!.headers.get("Cache-Control")).toBe("public, max-age=31536000");
     const again = await call("/current/tiles/climats/5/16/11.mvt");
-    expect([again.headers.get("Cache-Control"), again.headers.get("Cloudflare-CDN-Cache-Control")]).toEqual(["public, max-age=600", "no-store"]);
+    expect([again.headers.get("Cache-Control"), again.headers.get("Cloudflare-CDN-Cache-Control")]).toEqual([STATIC, null]);
   });
 
-  it("answers 204 and 404 like the other prefixes, with no CDN caching either way", async () => {
+  it("does not pass on the edge entry's age, which would use up the browsers' ten minutes", async () => {
+    const path = "/current/tiles/climats/5/16/11.mvt";
+    await call(path);
+    const key = `${HOST}/current/tiles/climats/5/16/11?rev=${rev("c")}`;
+    const aged = new Response(cache.entries.get(key)!.body, cache.entries.get(key)!);
+    aged.headers.set("Age", "88626");
+    cache.entries.set(key, aged);
+    const hit = await call(path);
+    expect(await bytes(hit)).toEqual(MVT);
+    expect(hit.headers.get("Age")).toBeNull();
+  });
+
+  it("answers 204 and 404 like the other prefixes, and only the 204 may be cached", async () => {
     const empty = await call("/current/tiles/climats/5/0/0.mvt");
-    expect([empty.status, empty.headers.get("Cache-Control"), empty.headers.get("Cloudflare-CDN-Cache-Control")]).toEqual([204, "public, max-age=600", "no-store"]);
+    expect([empty.status, empty.headers.get("Cache-Control"), empty.headers.get("Cloudflare-CDN-Cache-Control")]).toEqual([204, STATIC, null]);
     for (const path of ["/current/tiles/unknown/5/16/11.mvt", "/current/unknown.pmtiles", "/current/", "/current/v/old/climats.pmtiles"]) {
       const res = await call(path);
       expect(res.status, path).toBe(404);
@@ -204,6 +220,7 @@ describe("revisions.json", () => {
     expect(res.status).toBe(200);
     expect(await bytes(res)).toEqual(MVT);
     expect(res.headers.get("Cache-Control")).toBe("public, max-age=600");
+    expect(res.headers.get("Cloudflare-CDN-Cache-Control")).toBe("no-store");
     expect((await call(SLOPE)).status).toBe(200);
     const entry = cache.entries.get(`${HOST}/current/tiles/climats/5/16/11?rev=unknown`);
     expect(entry?.headers.get("Cache-Control")).toBe("public, max-age=60");
