@@ -2461,5 +2461,13 @@
   "독일·오스트리아·이탈리아 원산지의 시·읍·면 단위 참고 경계를 지도용으로 단순화": "Municipality-level reference outlines of German, Austrian and Italian origins, simplified for the map",
   "토스카나 와인 원산지 경계를 지도용으로 단순화": "Tuscan wine origin boundaries, simplified for the map",
   "피에몬테 와인 원산지 경계를 지도용으로 단순화": "Piedmont wine origin boundaries, simplified for the map",
-  "알토 아디제 원산지와 UGA 경계를 지도용으로 단순화": "Alto Adige origin and UGA boundaries, simplified for the map"
+  "알토 아디제 원산지와 UGA 경계를 지도용으로 단순화": "Alto Adige origin and UGA boundaries, simplified for the map",
+  "포도밭 필지": "Vineyard parcels",
+  "토스카나·포르투갈·캘리포니아 · 줌 12+": "Tuscany, Portugal, California · zoom 12+",
+  "포도밭 필지 범례": "Vineyard parcels legend",
+  "공공 등록부와 토지 이용 자료로 본 포도 재배 필지입니다. 원산지·크뤼·소유 경계가 아니며, 캘리포니아 자료에는 식용·건포도용 포도밭도 섞여 있습니다.": "Parcels planted with vines, from public registers and land-use maps. They are not appellation, cru or ownership boundaries. The California data also includes table and raisin grapes.",
+  "토스카나 포도 재배 필지(2025년 등록부)를 좌표 변환하고 지도용으로 단순화": "Vineyard parcels of Tuscany (2025 register), reprojected and simplified for the map",
+  "포르투갈 포도 재배 필지(2026년, 작물 코드 34)를 좌표 변환하고 지도용으로 단순화": "Vineyard parcels of Portugal (2026, crop code 34), reprojected and simplified for the map",
+  "캘리포니아 포도 재배 필지(2023년 원격탐사 토지 이용 자료)를 좌표 변환하고 지도용으로 단순화": "Vineyard parcels of California (2023 remote-sensing land-use data), reprojected and simplified for the map",
+  "공개 자료 · 라이선스 미표기": "Public data · license not specified"
 }

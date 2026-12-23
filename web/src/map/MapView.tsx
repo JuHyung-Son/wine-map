@@ -947,7 +947,7 @@ export function MapView(props: Props) {
   useEffect(() => {
     const map = mapRef.current;
     if (map) whenReady(map, () => applyToggles(map, state.current.layers, GEOLOGY_LAYERS));
-  }, [props.layers.grades, props.layers.vineyards, props.layers.lieuxdits, props.layers.soil,
+  }, [props.layers.grades, props.layers.vineyards, props.layers.parcels, props.layers.lieuxdits, props.layers.soil,
     props.layers.buildings3d, props.layers.soilOpacity, props.layers.hydro, props.layers.crus]);
   useEffect(() => {
     const map = mapRef.current;

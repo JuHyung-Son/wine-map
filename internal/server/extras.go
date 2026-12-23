@@ -226,6 +226,9 @@ func (s *Server) loadExtras(dataDir string) error {
 	for name, attr := range map[string]string{
 		"lieuxdits": "cadastre Etalab", "geology": "BRGM BD Charm-50",
 		"hydro": "IGN BD TOPO", "bordeaux": "INAO", "rhone": "INAO", "rhone-lieuxdits": "cadastre Etalab",
+		"tuscany-vineyard-parcels":    "Regione Toscana · ARTEA, Vigneti 2025 (CC BY)",
+		"portugal-vineyard-parcels":   "IFAP iSIP 2026 (CC BY 4.0)",
+		"california-vineyard-parcels": "California DWR Statewide Crop Mapping 2023 · Land IQ",
 	} {
 		p := filepath.Join(dataDir, name+".pmtiles")
 		if _, err := os.Stat(p); err != nil {

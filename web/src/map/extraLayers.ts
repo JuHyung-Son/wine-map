@@ -1,5 +1,6 @@
 import { OUTLINE_ZOOM, PALETTE as P, TYPE } from "./cartography";
 import {detailDotFilter} from "./producerScale";
+import { PARCEL_LAYER_IDS } from "./vineyardParcels";
 import { RHONE_CATEGORIES } from "../rhone";
 import type { FeatureCollection } from "geojson";
 import { ignDetailBoxes, IGN_RELAY, viaRetry } from "./retry";
@@ -11,6 +12,8 @@ export interface LayerToggles {
   grades: boolean;
   fillOpacity: number;
   vineyards: boolean;
+  /** unnamed vineyard parcels of public registers (vineyardParcels.ts) */
+  parcels: boolean;
   lieuxdits: boolean;
   soil: boolean;
   soilOpacity: number;
@@ -22,7 +25,7 @@ export interface LayerToggles {
   crus: boolean;
 }
 
-export const DEFAULT_LAYERS: LayerToggles = { buildings3d: true, grades: true, fillOpacity: 1, vineyards: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, terroir: false, domaines: true, crus: true };
+export const DEFAULT_LAYERS: LayerToggles = { buildings3d: true, grades: true, fillOpacity: 1, vineyards: true, parcels: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, terroir: false, domaines: true, crus: true };
 
 export const DOMAINE_DOT = P.shale;
 
@@ -533,6 +536,7 @@ export function applyToggles(map: MLMap, l: LayerToggles, geology: {id:string; u
   for (const id of ["priorat-classified-fill", "priorat-classified-outline", "priorat-classified-warning", "priorat-classified-label", "priorat-classified-pick", "priorat-limits", "priorat-exclusion", "priorat-paratge-fill", "priorat-paratge-outline", "priorat-paratge-label", "priorat-paratge-pick", "priorat-fill", "priorat-outline-casing", "priorat-outline", "priorat-label", "priorat-pick", "cp-lieu-label", "cp-lieu-fill", "cp-lieu-outline", "cp-lieu-pick", "cp-lieu-pick-fill", "cp-district-label", "cp-commune", "cp-commune-outline-casing", "cp-commune-outline", "cp-commune-label", "cp-vines", "cp-parcel-hit", "cp-parcel-line", "cp-pick", "aoc-fill", "aoc-outline", "bx-exclusive-fill", "bx-fill", "bx-parent-hit", "bx-parent-outline", "bx-outline", "bx-label", "rh-fill", "rh-outline", "rh-label", "ava-region-fill", "ava-selected-label", "ava-pick", "ava-hover", "ava-fill", "ava-outline-casing", "ava-outline", "ava-parent-label", "ava-label"]) set(id, l.grades);
   for (const id of ["cp-cru-fill", "cp-cru-outline", "cp-cru-label", "cp-cru-pick", "cp-cru-pick-fill"]) set(id, l.crus);
   for(const id of ["vineyard-fill","vineyard-line","vineyard-dot","vineyard-label"])set(id,l.vineyards);
+  for (const id of PARCEL_LAYER_IDS) set(id, l.parcels);
   for (const id of ["ld-hit", "ld-line", "ld-label", "rh-ld-hit", "rh-ld-line", "rh-ld-label"]) set(id, l.lieuxdits);
   for (const g of geology) {
     if (!map.getLayer(g.id)) continue;

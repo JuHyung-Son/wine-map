@@ -21,6 +21,7 @@ import { OPENFREEMAP, areaLayers, buildingLayers, extraLabelLayers, extraSources
 import { expandedIGNBounds, IGN_RELAY, retrySameOriginSources, viaRetry } from "./retry";
 import { franceStyle } from "./franceLayers";
 import { deferSources, type LoadedSources } from "./viewportSources";
+import { PARCEL_SOURCE_IDS, parcelLayers, parcelSources } from "./vineyardParcels";
 import { vineyardSourceLayer, vineyardTileSource } from "./vineyardViewport";
 
 export type Basemap = "satellite" | "atlas" | "plan";
@@ -287,6 +288,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
       })),
     } },
     "us-vineyards": vineyardTileSource(VINEYARD_ATTRIBUTION, o.origin) ?? {type:"geojson", data:EMPTY_FC, attribution:VINEYARD_ATTRIBUTION},
+    ...parcelSources(o.origin),
     "ava-region-fills": {type:"geojson",data:EMPTY_FC},
     // Filled with ava-region-fills from one download (see MapView).
     ava: { type:"geojson", data: EMPTY_FC, attribution: '<a href="https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer">TTB AVA Map Explorer</a> · <a href="https://github.com/UCDavisLibrary/ava">UC Davis AVA Project</a> · CC0 · reference boundaries' },
@@ -744,7 +746,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
   // credits on a US map (nor TTB credits on a French map).
   const us = o.config?.basemapProvider === "usgs";
   for (const [id, source] of Object.entries(sources)) {
-    if ((us && !["openfreemap", "priorat", "priorat-labels", "priorat-paratges", "priorat-paratges-labels", "priorat-classified", "priorat-classified-labels", "priorat-limits", "priorat-exclusion_zone", "ava", "us-vineyards", "domaines", ...(o.config?.elevation ? ["terrain", "hillshade"] : [])].includes(id)) || (!us && id === "ava")) {
+    if ((us && !["openfreemap", "priorat", "priorat-labels", "priorat-paratges", "priorat-paratges-labels", "priorat-classified", "priorat-classified-labels", "priorat-limits", "priorat-exclusion_zone", "ava", "us-vineyards", ...PARCEL_SOURCE_IDS, "domaines", ...(o.config?.elevation ? ["terrain", "hillshade"] : [])].includes(id)) || (!us && id === "ava")) {
       if ("attribution" in source) delete source.attribution;
     }
   }
@@ -793,6 +795,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
       ...extraLabelLayers(base === "satellite", o.layers, o.koreanLabels).filter(l=>!l.id.startsWith("domaine-")),
       ...champagneLayers(o.layers.grades, [...o.pick.champagne??[], ...o.pick.crus??[]], base === "satellite", o.layers.crus).filter(l=>l.type==="symbol"),
       ...avaLayers(o.config, o.layers.grades, o.pick.ava, base),
+      ...parcelLayers(o.layers.parcels, base),
       ...vineyardLayers(o.layers.vineyards, o.pick.vineyard ?? [], base),
       ...prioratLayers(o.layers.grades,o.pick.priorat ?? [],base).filter(l=>l.id.startsWith("priorat-classified")),
       ...extraLabelLayers(base === "satellite", o.layers).filter(l=>l.id.startsWith("domaine-")),

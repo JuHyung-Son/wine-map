@@ -49,7 +49,7 @@ export function readScene(search: string): Scene | null {
     if (s.layers && !Object.hasOwn(s.layers, "fillOpacity")) s.layers.fillOpacity = DEFAULT_LAYERS.fillOpacity;
     if (!(s.layers?.fillOpacity >= 0 && s.layers.fillOpacity <= 1)) return null;
     // Preserve saved scenes when an overlay is added.
-    for (const key of ["terroir", "vineyards", "crus", "buildings3d"] as const) {
+    for (const key of ["terroir", "vineyards", "parcels", "crus", "buildings3d"] as const) {
       if (s.layers && !Object.hasOwn(s.layers, key)) s.layers[key] = DEFAULT_LAYERS[key];
     }
     if (!s.layers || Object.entries(DEFAULT_LAYERS).some(([k,v]) => typeof s.layers[k] !== typeof v) || !Number.isFinite(s.layers.soilOpacity) || s.layers.soilOpacity < 0 || s.layers.soilOpacity > 1) return null;
