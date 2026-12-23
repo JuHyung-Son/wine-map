@@ -14,8 +14,8 @@ let broken: RegExp | null;
 
 const env = (hook?: string) => ({ STATUS_KV: kv, ...(hook ? { ALERT_WEBHOOK_URL: hook } : {}) }) as unknown as Env;
 const cron = (at: number, hook: string | undefined = HOOK) => worker.scheduled!({ scheduledTime: at, cron: "*/5 * * * *", noRetry() {} } as never, env(hook));
-const get = (path: string, init: RequestInit = {}) =>
-  worker.fetch!(new Request(`https://status.winegis.com${path}`, init) as never, env()) as unknown as Promise<Response>;
+const request = (url: string, init: RequestInit = {}) => worker.fetch!(new Request(url, init) as never, env()) as unknown as Promise<Response>;
+const get = (path: string, init: RequestInit = {}) => request(`https://status.winegis.com${path}`, init);
 
 beforeEach(() => {
   kv = new FakeKV();
@@ -106,6 +106,29 @@ describe("HTTP", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     kv.values.set(STATE_KEY, '{"schema":2}');
     expect((await get("/")).status).toBe(503);
+  });
+
+  it("redirects HTTP to the same HTTPS path and query", async () => {
+    for (const path of ["/", "/api/status.json?a=1&b=%20x", "/admin?lang=ko"]) {
+      const res = await request(`http://status.winegis.com${path}`);
+      expect(res.status).toBe(301);
+      expect(res.headers.get("Location")).toBe(`https://status.winegis.com${path}`);
+    }
+  });
+
+  it("sends HSTS on every HTTPS response", async () => {
+    const hsts = "max-age=31536000; includeSubDomains";
+    for (const path of ["/", "/api/status.json", "/admin"]) {
+      expect((await get(path)).headers.get("Strict-Transport-Security"), path).toBe(hsts);
+    }
+    expect((await get("/", { method: "POST" })).headers.get("Strict-Transport-Security")).toBe(hsts);
+  });
+
+  it("serves local HTTP without a redirect", async () => {
+    for (const host of ["localhost:8788", "127.0.0.1:8788"]) {
+      expect((await request(`http://${host}/`)).status, host).toBe(200);
+      expect(await (await request(`http://${host}/api/status.json`)).json()).toEqual({ status: "unknown", checked_at: null });
+    }
   });
 });
 

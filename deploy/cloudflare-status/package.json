@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --local --ip 127.0.0.1 --test-scheduled",
+    "dev": "wrangler dev --local --ip 127.0.0.1 --infer-origin-from-routes=false --test-scheduled",
     "deploy": "wrangler deploy",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
