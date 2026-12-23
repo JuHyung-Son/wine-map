@@ -33,7 +33,7 @@ export function resolveTilesOrigin(built = import.meta.env.VITE_TILES_ORIGIN as 
  * elevation grid like our server does. Everything else under /tiles/ stays on our server; a new
  * endpoint has to be added here once its archive is uploaded.
  */
-const VECTOR = "climats|vineyards|lieuxdits|geology|hydro|bordeaux|rhone|rhone-lieuxdits|france|italy-geography/[a-z0-9-]+";
+const VECTOR = "climats|vineyards|lieuxdits|geology|hydro|bordeaux|rhone|rhone-lieuxdits|france|[a-z]+-vineyard-parcels|italy-geography/[a-z0-9-]+";
 const TERRAIN = "(?:[a-z0-9-]+-)?terrain(?:-[a-z0-9-]+)?|france-terrain/[a-z-]+";
 const ANALYSIS = "slope|aspect";
 const WORKER_TILES = new RegExp(`^/tiles/(?:${VECTOR}|${TERRAIN}|${ANALYSIS})/\\{z\\}/\\{x\\}/\\{y\\}(?:\\.[a-z]+)?$`);

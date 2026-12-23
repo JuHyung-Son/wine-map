@@ -46,7 +46,7 @@ const ANALYSIS: [Analysis, string, string][] = [
   ["aspect", "향", "conic-gradient(#3b6fb6, #4fa3c7, #f2c14e, #f08a3c, #d9534f, #b05aa7, #6a5acd, #4a6fa5, #3b6fb6)"],
 ];
 
-type Overlay = "buildings3d" | "vineyards" | "grades" | "lieuxdits" | "soil" | "hydro" | "domaines" | "crus";
+type Overlay = "buildings3d" | "vineyards" | "parcels" | "grades" | "lieuxdits" | "soil" | "hydro" | "domaines" | "crus";
 
 /** [toggle, label, hint, disabled]; region data decides the label and what is available. */
 const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
@@ -55,6 +55,7 @@ const overlays = (r: RegionConfig): [Overlay, string, string, boolean][] => {
     ["grades", r.areaLabel, r.areaHint ?? (r.legendLayers.length ? "" : "이 산지 데이터 없음"), false],
     ["crus", "크뤼 명칭", has("crus") ? "마을 단위 그랑·프르미에 크뤼" : "이 산지 데이터 없음", !has("crus")],
     ["vineyards", "포도밭 경계·위치", "수록된 포도밭", false],
+    ["parcels", "포도밭 필지", "토스카나·포르투갈·캘리포니아 · 줌 12+", false],
     ["lieuxdits", "리외디 경계·이름", has("lieuxdits") ? "줌 12+" : "이 산지 데이터 없음", !has("lieuxdits")],
     ["soil", "토양 (지표 지질)", has("soil") ? "줌 10+" : "이 산지 데이터 없음", !has("soil")],
     ["hydro", "하천·수면", has("hydro") ? "" : "이 산지 데이터 없음", !has("hydro")],
