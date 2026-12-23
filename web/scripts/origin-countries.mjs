@@ -12,9 +12,7 @@ mkdirSync(shots, { recursive: true });
 const ALL = [
   ["douro", "douro-subregions", [-7.55, 41.17, 10]], ["vinho-verde", "vinho-verde-subregions", [-8.4, 41.6, 10]],
   ["dao", "dao-subregions", [-7.9, 40.6, 10]], ["madeira"], ["portugal", "portugal-subregions", [-8.0, 38.6, 9.5]],
-  ["mosel", "mosel-einzellagen", [7.05, 49.92, 13]], ["pfalz", "pfalz-einzellagen", [8.18, 49.42, 13]],
-  ["rheinhessen", "rheinhessen-einzellagen", [8.34, 49.87, 13]], ["nahe", "nahe-einzellagen", [7.75, 49.8, 13]],
-  ["ahr", "ahr-einzellagen", [7.1, 50.54, 13]], ["mittelrhein", "mittelrhein-einzellagen", [7.6, 50.22, 13]], ["germany"],
+  ["mosel"], ["pfalz"], ["rheinhessen"], ["nahe"], ["ahr"], ["rheingau"], ["franken"], ["baden"],
   ["wachau", "wachau-rieden", [15.42, 48.38, 13.5]], ["kamptal", "kamptal-rieden", [15.68, 48.48, 13.5]],
   ["kremstal", "kremstal-rieden", [15.6, 48.42, 13.5]], ["austria", "burgenland-rieden", [16.7, 47.8, 13.5]],
   ["montalcino"], ["bolgheri"], ["alto-adige", "alto-adige-uga", [11.27, 46.42, 12]], ["alto-adige", "alto-adige-vigna", [11.252, 46.387, 14]], ["valpolicella"],

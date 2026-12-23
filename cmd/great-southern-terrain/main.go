@@ -36,7 +36,7 @@ const (
 
 // maxZooms stops wide extents early (the whole of Germany at z13 would be about 40,000 tiles) and
 // Portugal and Madeira at the detail of the 25 m EU-DEM. web/src/regions/*.ts sets the same maxzoom.
-var maxZooms = map[string]uint8{"germany": 11, "portugal": 12, "madeira": 12, "mendoza": 12, "chile-wine": 11, "argentina-wine": 10, "south-africa": 11, "us-ava": 10}
+var maxZooms = map[string]uint8{"germany": 11, "portugal": 12, "madeira": 12, "mendoza": 12, "chile-wine": 11, "argentina-wine": 10, "south-africa": 11, "us-ava": 10, "france-base": 12}
 
 // detailWindows limits the last zoom of a very wide extent to boxes around the areas in a GeoJSON file.
 // The server and the tile Worker upsample the zoom below everywhere else. Tiles for the contiguous states
@@ -74,6 +74,7 @@ func main() {
 		"walker-bay":     {18.6, -35.1, 20.1, -33.8},
 		"south-africa":   {16, -35.3, 33.4, -21.7},
 		"us-ava":         {-125, 24.5, -66.9, 49.4},
+		"france-base":    {-2.07, 41.40, 9.60, 49.42}, // Input of cmd/france-terrain-unified, not served.
 	}
 	for _, region := range regions {
 		bounds, ok := extents[region]
@@ -104,7 +105,7 @@ func build(region string, bounds [4]float64) error {
 			return err
 		}
 	}
-	addresses := addressList(bounds, maxzoom, windows)
+	addresses := addressList(bounds, maxzoom, windows, region == "france-base")
 	log.Printf("Checking %d tiles", len(addresses))
 	// The default transport keeps two idle connections per host, so most requests would reconnect.
 	client := &http.Client{Timeout: 30 * time.Second, Transport: &http.Transport{MaxIdleConnsPerHost: downloads}}
@@ -144,16 +145,24 @@ func build(region string, bounds [4]float64) error {
 		name = "Great Southern"
 	}
 	w.Metadata = map[string]any{"name": name + " terrain", "encoding": "terrarium", "attribution": "Mapzen Terrain Tiles · USGS SRTM/GMTED2010 · NOAA ETOPO1"}
-	for _, t := range addresses {
-		data, err := os.ReadFile(filename(t))
-		if err != nil {
-			return err
+	for chunk := range slices.Chunk(addresses, 256) {
+		data, errs := make([][]byte, len(chunk)), make([]error, len(chunk))
+		var wg sync.WaitGroup
+		for i, t := range chunk {
+			wg.Go(func() {
+				if data[i], errs[i] = os.ReadFile(filename(t)); errs[i] == nil {
+					data[i], errs[i] = despike(data[i], t)
+				}
+			})
 		}
-		if data, err = despike(data, t); err != nil {
-			return err
-		}
-		if err := w.Add(t, data); err != nil {
-			return err
+		wg.Wait()
+		for i, t := range chunk {
+			if errs[i] != nil {
+				return errs[i]
+			}
+			if err := w.Add(t, data[i]); err != nil {
+				return err
+			}
 		}
 	}
 	if err := w.Finish(output + ".tmp"); err != nil {
@@ -167,7 +176,8 @@ func build(region string, bounds [4]float64) error {
 }
 
 // addressList covers bounds at every zoom from z5, except that windows, if any, replace bounds at maxzoom.
-func addressList(bounds [4]float64, maxzoom uint8, windows [][4]float64) []tiles.Tile {
+// wholeParents widens each zoom above z5 to all four children of the tiles of the zoom below.
+func addressList(bounds [4]float64, maxzoom uint8, windows [][4]float64, wholeParents bool) []tiles.Tile {
 	var list []tiles.Tile
 	seen := map[tiles.Tile]bool{}
 	for z := uint8(5); z <= maxzoom; z++ {
@@ -177,6 +187,11 @@ func addressList(bounds [4]float64, maxzoom uint8, windows [][4]float64) []tiles
 		}
 		for _, b := range boxes {
 			x0, y0, x1, y1 := tiles.Range(z, b[0], b[1], b[2], b[3])
+			if wholeParents && z > 5 {
+				// Four of these make one 512 px tile of the zoom below, so cover those whole.
+				x0, y0, x1, y1 = tiles.Range(z-1, b[0], b[1], b[2], b[3])
+				x0, y0, x1, y1 = 2*x0, 2*y0, 2*x1+1, 2*y1+1
+			}
 			for x := x0; x <= x1; x++ {
 				for y := y0; y <= y1; y++ {
 					if t := (tiles.Tile{Z: z, X: x, Y: y}); !seen[t] {

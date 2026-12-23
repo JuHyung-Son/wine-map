@@ -39,16 +39,17 @@ const FRANCE_REGION_SPECS = [
   ["corse", "코르시카", [9.05,42.26], P.olive],
 ] as const;
 
+// One seamless overview (Mapzen, z5-11) with IGN 5 m detail near the vineyards (z12-13): cmd/france-terrain-unified.
 // Display DEM and fallback profiles. Server profiles and slope/aspect use the local analysis grid.
 export const FRANCE_ELEVATION: NonNullable<RegionConfig["elevation"]> = {
   tiles: "/tiles/france-terrain-unified/{z}/{x}/{y}.png",
   bounds: [-2.07, 41.40, 9.60, 49.42],
   encoding: "terrarium", tileSize: 512, maxzoom: 13,
-  attribution: '<a href="https://geoservices.ign.fr/rgealti">IGN RGE ALTI® · 5 m · Licence Ouverte</a> · <a href="https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd">IGN LiDAR HD · Licence Ouverte 2.0</a>',
+  attribution: '<a href="https://geoservices.ign.fr/rgealti">IGN RGE ALTI® · 5 m · Licence Ouverte</a> · <a href="https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd">IGN LiDAR HD · Licence Ouverte 2.0</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>',
 };
 
 export type FranceRegionId = typeof FRANCE_REGION_SPECS[number][0];
-export type RegionId = "barossa" | "adelaide-hills" | "hunter" | "mclaren-vale" | "margaret-river" | "yarra-valley" | "tasmania" | "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | "paso-robles" | "santa-barbara" | "walla-walla" | "finger-lakes" | "us-ava" | "mosel" | "pfalz" | "rheinhessen" | "nahe" | "ahr" | "mittelrhein" | "germany" | "douro" | "vinho-verde" | "dao" | "madeira" | "portugal" | "wachau" | "kamptal" | "kremstal" | "austria" | "montalcino" | "bolgheri" | "montepulciano" | "alto-adige" | "soave" | "valpolicella" | "conegliano-valdobbiadene" | "franciacorta" | "maipo" | "colchagua" | "uco-valley" | "mendoza" | "chile-wine" | "argentina-wine" | "marlborough" | "central-otago" | "hawkes-bay" | "new-zealand" | "stellenbosch" | "swartland" | "walker-bay" | "south-africa" | FranceRegionId;
+export type RegionId = "barossa" | "adelaide-hills" | "hunter" | "mclaren-vale" | "margaret-river" | "yarra-valley" | "tasmania" | "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | "paso-robles" | "santa-barbara" | "walla-walla" | "finger-lakes" | "us-ava" | "mosel" | "pfalz" | "rheinhessen" | "nahe" | "ahr" | "rheingau" | "franken" | "baden" | "douro" | "vinho-verde" | "dao" | "madeira" | "portugal" | "wachau" | "kamptal" | "kremstal" | "austria" | "montalcino" | "bolgheri" | "montepulciano" | "alto-adige" | "soave" | "valpolicella" | "conegliano-valdobbiadene" | "franciacorta" | "maipo" | "colchagua" | "uco-valley" | "mendoza" | "chile-wine" | "argentina-wine" | "marlborough" | "central-otago" | "hawkes-bay" | "new-zealand" | "stellenbosch" | "swartland" | "walker-bay" | "south-africa" | FranceRegionId;
 
 /** A map overlay that needs region-specific data. */
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro" | "crus";
@@ -104,8 +105,8 @@ export interface RegionConfig {
   fillParentAVA?: boolean;
   france?: { color: string; detailColor?: string; crus?: FranceCruLayer };
   priorat?: PrioratIndex;
-  /** byOrigin: each boundary feature identifies a separate origin in the catalog. */
-  boundary?: {url:string; color:string; byOrigin?:boolean; attribution:string; approx?:boolean; maxzoom?:number; labelMinzoom?:number; labelMaxzoom?:number};
+  /** byOrigin: each boundary feature identifies a separate origin in the catalog. overlapping: those origins cover the same ground, so they are drawn by rank and their fills stay faint. */
+  boundary?: {url:string; color:string; byOrigin?:boolean; overlapping?:boolean; attribution:string; approx?:boolean; maxzoom?:number; labelMinzoom?:number; labelMaxzoom?:number};
   municipalBoundary?: {url:string; attribution:string; sourceUrl:string; note?:string; legend?:LegendRow};
   terroir?: {
     url: string; source: string; source_url: string;
@@ -116,7 +117,9 @@ export interface RegionConfig {
   originUnitsNote?: string;
   originClassification?: OriginDefinition;
   geology?: {id:string; url:string; attribution:string; legend:LegendRow};
-  geographicalBoundaries?: {id:string;url:string;tiles?:string;bounds?:[number,number,number,number];attribution:string;legend:LegendRow;/** Defaults to the sub-region tier; single vineyards pass VINEYARD_ZOOM. */minzoom?:number;labelMinzoom?:number;compactLabels?:boolean;color?:string;labelColor?:string;fillOpacity?:number};
+  geographicalBoundaries?: {id:string;url:string;tiles?:string;bounds?:[number,number,number,number];attribution:string;legend:LegendRow;/** Defaults to the sub-region tier; single vineyards pass VINEYARD_ZOOM. */minzoom?:number;labelMinzoom?:number;compactLabels?:boolean;color?:string;labelColor?:string;fillOpacity?:number;
+    /** origin_id → name. One file holds the units of several origins, so the legend names only those on screen. */
+    legendOrigins?:Record<string,string>};
   /** Further files of the same kind, for a region whose units come from separate registers. */
   moreGeographicalBoundaries?: NonNullable<RegionConfig["geographicalBoundaries"]>[];
   detailZoom?: number;

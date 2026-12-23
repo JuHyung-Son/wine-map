@@ -56,6 +56,7 @@ npm --prefix web run verify -- --base http://127.0.0.1:8090
 export TMPDIR="$PWD/.tmp"
 go run ./cmd/pipeline dem     # ASC -> .data/build/dem/*.bin (int16 dm, 부서 경계 타일 병합)
 go run ./cmd/pipeline build   # -> .data/build/{climats.json,climats.pmtiles,terrain.pmtiles}
+go run ./cmd/pipeline analysis # dem -> .data/build/{slope,aspect}.pmtiles (경사·향 레이어, 16코어에서 약 20분)
 go test ./...                 # 빌드 결과 검증 포함 (결과 없으면 skip)
 go run ./cmd/pipeline extras  # 원본을 준비한 뒤 실행. -only로 단계 선택
 ```
@@ -65,6 +66,7 @@ go run ./cmd/pipeline extras  # 원본을 준비한 뒤 실행. -only로 단계 
 - `climats.json` — 클리마 870개(INAO 843 + 샤블리 1er 추정 27): 등급·마을·지역·별칭·면적·고도·경사·향·중심점·bbox
 - `climats.pmtiles` — 벡터 z5–14, 레이어 `aoc`(면, `id` `g`=등급 0–3 `s`=정렬키), `outline`(공유 변 제거한 경계), `label`(점, `n` 이름)
 - `terrain.pmtiles` — Terrarium PNG 512px, z5–11 전역 + z12–13 마을급 이상 주변
+- `slope.pmtiles`·`aspect.pmtiles` — 경사 6단계·향 8방위 PNG 256px, z10–16. 5 m DEM이 있는 도 중 지도의 `ANALYSIS_BOUNDS` 안쪽만. 없으면 로컬에서 두 레이어만 비어 보인다
 - `lieuxdits.json`/`.pmtiles` — 마을급 이상 구역에 20% 이상 걸친 지적도 lieu-dit 3,075개: 주 소속(`main`, 10 m 격자 겹침 비율 `overlaps`), 같은 이름 INAO 클리마(`climat`), 지형 통계, 지질 상위 3. 레이어 `ld`·`ld_line`·`ld_label`(`g` 등급, `c` 클리마 일치), z11–14
 - `geology.json`/`.pmtiles` — BD Charm-50 범례(`legend`: 원문·암상 `lith`·한국어 `ko`·색), 클리마별 지질 상위 3(`climats`). 레이어 `geol`(`n` 범례, `k` 암상, `c` 색), z10–14. 1:5만 지표 지질이라 붕적층이 기반암을 덮은 곳은 붕적층으로 나온다
 - `hydro.pmtiles` — `river`(`n` 이름, `i` 중요도 1–6), `water`(수면 0.1 ha 이상), z6–14
@@ -90,6 +92,21 @@ CHROME=… node web/scripts/bordeaux-ui.mjs http://127.0.0.1:8090 .tmp/shots  # 
 ```
 
 웹은 `/tiles/bordeaux-terrain/{z}/{x}/{y}.png`를 사용한다. 운영 반영은 별도 승인 후 신규 지도 데이터 → 코드 순서로 한다.
+
+### 프랑스 통합 지형 (`france-terrain-unified.pmtiles`)
+
+프랑스 전 산지의 3D와 음영이 쓰는 하나의 지형이다. z5–11은 전국을 이음매 없이 덮는 Mapzen(유럽은 EU-DEM), z12–13은 포도밭 주변의 IGN RGE ALTI 5 m다. 상세 타일이 끝나는 가장자리는 개요 지형으로 서서히 바뀐다.
+
+산지별 IGN 아카이브의 z5–11은 쓰지 않는다. 산지마다 자기 데파르트망 밖을 보간으로 채워서, 다른 산지의 타일과 나란히 놓으면 높이가 최대 760 m 어긋나고 음영에 타일 경계선이 보인다.
+
+```sh
+go run ./cmd/great-southern-terrain france-base          # Mapzen 24,016개, 중단해도 이어받음
+go run ./cmd/france-terrain-unified -detail <IGN z12–13이 든 아카이브> -out .data/build/france-terrain-unified.next.pmtiles
+```
+
+- `-detail`에는 현재 `france-terrain-unified.pmtiles`를 그대로 줄 수 있다. 개요와 높이가 다르면서 굴곡이 거의 없는 상세 타일은 보간값이므로 버린다. Mapzen 자체도 경도 0°의 양옆 한 칸이 밀려 있어 그 두 칸은 다시 잇는다.
+- 모든 이웃 타일의 경계를 검사해 하나라도 끊기면 결과를 남기지 않고 실패한다. 바다는 0 m다.
+- `france-base-terrain.pmtiles`는 중간 산출물이라 올리지 않는다.
 
 ## 직접 편집 콘텐츠 (`content/`, 저장소에 포함)
 
@@ -180,21 +197,22 @@ IGN 타일 중계·캐시 (`internal/ign`, `/ign/...`): 현재 웹은 쓰지 않
 - 이용 조건(2026-10-17 확인): 데이터는 Licence Ouverte 2.0(출처 표기 유지), Géoplateforme CGU는 서비스에 지장을 주지 않을 것을 요구한다. 캐시·재배포를 막는 조항은 없다. 공개 배포 시 캐시 디스크 용량을 모니터링할 것.
 - 측정(로컬): 캐시 적중 타일 응답 <1 ms, 첫 화면 idle 0.41–0.67 s(캐시 전 3.2 s, 이전 IGN 직결 0.8–6.1 s).
 
-### 일조·날씨 패널
+### 날씨 패널
 
-- `☀ 일조`는 2D·3D 모두에서 쓴다. 절기 4일은 연도가 없어 태양 위치만 계산하고, `Live`와 1940-01-01 이후 날짜는 그 시각의 날씨를 함께 보여준다. 고도 자료가 없는 산지에서는 음영 없이 날씨만 표시한다.
+- `날씨` 버튼은 2D·3D 모두에서 쓴다. 날씨·바람과 태양 위치·음영을 한 패널에 담는다. 절기 4일은 연도가 없어 태양 위치만 계산하고, `Live`와 1981-01-01부터 9일 뒤까지의 날짜는 그 시각의 날씨를 함께 보여준다. 고도 자료가 없는 산지에서는 음영 없이 날씨만 표시한다.
 - 시간 슬라이더는 현지 태양시다. `web/src/map/sunlight.ts`가 경도와 균시차로 UTC 순간을 구하고, 날씨는 그 순간으로 찾는다. 화면의 현지 시각은 응답의 IANA 시간대로 표시하므로 서머타임도 맞다.
-- `GET /api/weather?lat=&lon=&date=YYYY-MM-DD`(`internal/weather`)는 Open-Meteo의 예보·과거 자료를 앞뒤 하루까지 시간별로 전달하고 캐시한다. 좌표는 0.1도로 반올림해 보낸다.
-- Open-Meteo 무료 API는 비상업·평가용이고, 구독이 있는 사이트는 상업용으로 분류된다([약관](https://open-meteo.com/en/terms)). 그래서 기본값은 꺼짐이며 `weather_disabled`(503)를 반환한다. 로컬 평가는 `WINEMAP_WEATHER=evaluation`, 유료 키는 `WINEMAP_OPEN_METEO_KEY`로 켠다. 과거 자료는 Professional 이상 요금제에 포함된다.
-- `GET /api/wind`는 고정 격자(0.25~10도, 최대 24점)의 하루치 바람을 준다. Open-Meteo는 지점마다 호출 1회로 세므로 두 API가 분당 240, 시간당 4,000, 하루 8,000지점 한도를 함께 쓴다. 흐름은 격자점 사이를 이어 그린 것이라 골짜기 바람은 나타나지 않는다.
-- `GET /api/cyclones?season=`(`internal/cyclone`)은 [NOAA IBTrACS v04r01](https://www.ncei.noaa.gov/products/international-best-track-archive)의 태풍 경로다. 1980년 이후 기록은 서버에 내장하고(`tracks.json.gz`, 약 0.4 MB), 올해와 지난해 시즌은 NOAA 파일을 최대 12시간마다 받는다. 남반구 시즌은 7월부터 다음 해로 센다. 풍속은 미국 기관의 1분 평균이며 없으면 강도 미상으로 둔다. 원본이 며칠 늦으므로 마지막 자료일 이후를 고르면 그날의 위치를 보여주고 그 사실을 알린다.
-- 내장 기록은 해마다 `uv run scripts/build_cyclones.py`로 다시 만든다. 그러지 않으면 지난 시즌이 갱신되지 않은 채 남는다.
-- 비·눈 입자와 바람 흐름은 지도 위의 별도 캔버스에 그리므로 이미지 내보내기와 촬영 영상에는 들어가지 않는다. 태풍 경로는 지도 레이어라 이미지에 포함된다. 촬영 중에는 결과가 매번 같도록 날씨·바람·태풍을 불러오지 않는다.
+- `GET /api/weather?lat=&lon=&date=YYYY-MM-DD`(`internal/weather`)는 앞뒤 하루까지의 시간별 날씨를 준다. 현재부터 약 9일 뒤까지는 [MET Norway Locationforecast 2.0](https://api.met.no/weatherapi/locationforecast/2.0/documentation), 과거는 [NASA POWER](https://power.larc.nasa.gov/)에서 받는다. 둘 다 키가 필요 없고 상업 이용이 가능한 CC BY 4.0이다([MET 라이선스](https://api.met.no/doc/License), [POWER 등록 정보](https://registry.opendata.aws/nasa-power/)). 화면에 출처를 표기한다.
+- 2001-01-02부터는 시간별이고, 1981-01-01~2001-01-01은 하루 평균과 합계만 있다(`resolution`). POWER의 시간별 자료는 2001-01-01 00:00 UTC에 시작하므로, 전날까지 필요한 첫날은 일별로 준다.
+- MET는 지난 시각을 주지 않고 POWER는 2~3일 늦는다. 그 사이의 시각은 값과 `source`가 `null`이며, 화면은 다른 날의 날씨로 채우지 않고 아직 자료가 없다고 알린다. POWER의 구름양은 몇 달 더 늦게 들어와 최근 날짜에는 비어 있을 수 있다.
+- 눈의 양은 추정이 섞인다. MET는 날씨 기호로, POWER는 강설 자료가 없을 때 기온(0.5°C 이하)으로 비와 눈을 나눈다. 약 2.5일 뒤부터의 예보는 6시간 간격이라 그 사이를 보간한다.
+- 서버는 원본 자료를 메모리에 LRU로 캐시한다. MET는 지점마다 `Expires`와 3시간 중 늦은 때까지 두고 `If-Modified-Since`로 갱신한다. POWER는 0.5°×0.625° 격자의 한 달(일별은 한 해) 단위로 24시간, 최근 7일이 든 묶음은 3시간 둔다. [MET 약관](https://api.met.no/doc/TermsOfService)에 따라 `User-Agent`로 서비스를 밝히고, 두 서비스 모두 초당 호출 수를 제한한다. 좌표는 0.1도로 반올림하고 방문자 정보는 보내지 않는다.
+- `GET /api/wind`는 고정 격자(0.25~10도, 최대 24점)의 하루치 바람을 같은 자료와 캐시로 준다. 흐름은 격자점 사이를 이어 그린 것이라 골짜기 바람은 나타나지 않는다.
+- 비·눈 입자와 바람 흐름은 지도 위의 별도 캔버스에 그리므로 이미지 내보내기와 촬영 영상에는 들어가지 않는다. 촬영 중에는 결과가 매번 같도록 날씨·바람을 불러오지 않는다.
 
 ```sh
-WINEMAP_WEATHER=evaluation go run ./cmd/server
+go run ./cmd/server
 CHROME=/path/to/chrome-headless-shell node web/scripts/weather.mjs http://127.0.0.1:8090 .tmp/weather  # 날씨 응답은 대역 사용
-CHROME=/path/to/chrome-headless-shell node web/scripts/sky-layers.mjs http://127.0.0.1:8090 .tmp/sky  # 바람·태풍, 대역 사용
+CHROME=/path/to/chrome-headless-shell node web/scripts/wind.mjs http://127.0.0.1:8090 .tmp/wind  # 바람, 대역 사용
 ```
 
 ## 배포 (AWS 서울, `deploy/`)
@@ -384,6 +402,7 @@ go run ./cmd/server
   python3 scripts/fetch_rhone_sources.py hydro
   python3 scripts/fetch_rhone_sources.py dem  # 7zz 필요, 수 GB 다운로드·압축 해제
   go run ./cmd/pipeline dem
+  go run ./cmd/pipeline analysis  # 경사·향 레이어
   go run ./cmd/pipeline extras -only geology,hydro,rhone,rhone-lieuxdits,terrain
   uv run scripts/build_rhone_outlines.py  # 론 선택 강조용 표시 요약선
   ```
@@ -774,7 +793,7 @@ done
 - 기존 Vite SEO 플러그인이 React 서버 렌더러로 본문까지 HTML로 생성한다. 지도 앱 JS는 싣지 않으며 언어별 URL이 문서 언어를 결정한다. 새 프레임워크·인프라는 추가하지 않는다.
 - 본문은 `web/src/locales/regionGuides.{ko,en,ja}.json`, 출처·경로는 `web/src/pages/regionGuides.ts`, 레이아웃은 `RegionGuide.tsx`에서 관리한다. 개인 공유 메모는 산지 콘텐츠에 포함하지 않는다. 수치·지명은 저장소의 데이터·출처 문서에서 확인되는 것만 쓴다.
 - 각 페이지의 self canonical·ko/en/ja·x-default hreflang·제목·설명을 생성하고 사이트맵(`xhtml:link` 대체 URL 포함)에 추가한다. 홈(`/`)은 언어별 URL이 없어 자기 참조 en·x-default만 둔다.
-- 품질 기준(`web/guideQuality.ts`, `seo.test.ts`가 강제): 섹션 3개 이상, 본문 길이(en 800·ko/ja 350자) 이상, 출처 2개 이상, 지도에 이름이 표시되는 지역 4곳 이상(기존 8곳은 이미 검토·공개되어 면제). 미달 페이지는 `hold`로 표시되어 `noindex,follow`·hreflang 없음·사이트맵/링크 목록 제외로 생성만 된다. 현재 23개 산지 가이드는 모두 기준을 충족한다.
+- 품질 기준(`web/guideQuality.ts`, `seo.test.ts`가 강제): 섹션 3개 이상, 본문 길이(en 800·ko/ja 350자) 이상, 출처 2개 이상, 지도에 이름이 표시되는 지역 4곳 이상(기존 8곳은 이미 검토·공개되어 면제). 독일 핵심 8개 산지는 외곽선 하나만 그리므로 표시 지역 기준만 1곳으로 낮춘다(`SINGLE_OUTLINE_REGIONS`). 미달 페이지는 `hold`로 표시되어 `noindex,follow`·hreflang 없음·사이트맵/링크 목록 제외로 생성만 된다. 현재 `hold` 목록은 `web/seo.test.ts`가 고정한다.
 - 지도 버튼은 `/?lang=…&region=…`로 해당 산지를 열며 저장된 배경 설정을 유지한다. 공유 장면·객체 링크가 있으면 해당 링크가 우선한다. 개인 공유 링크는 사이트맵에서 제외하고 짧은 링크와 기존 scene 링크 모두 HTTP noindex를 반환한다.
 - 정적 산지 페이지에는 GA 로더(`/google-tag.js`)만 들어가고 지도 앱 JS는 없다. 지도에 들어온 이후의 기존 GA 측정은 유지하며, 랜딩 페이지 전환 측정은 별도 범위다.
 - 검증: `cd web && npm run build && npx vitest run seo.test.ts src/locale.test.ts src/scenes.test.ts`; 서버 route 테스트와 `CHROME=… node web/scripts/seo-guides.mjs http://127.0.0.1:8090`. 서버를 다시 빌드·시작해야 새 URL을 제공한다.

@@ -1,5 +1,4 @@
 import { Compression, PMTiles, ResolvedValueCache, TileType } from "pmtiles";
-import { GridNotFound, openGrid, renderAnalysis } from "./analysis";
 import { ATTRIBUTION, isTerrain, terrainTileSize } from "./archives";
 import { ArchiveNotFound, R2Source } from "./r2source";
 import { loadRevisions, REVISIONS_TTL_MS, revisionOf, UNKNOWN } from "./revisions";
@@ -26,7 +25,7 @@ const CURRENT_TTL = "public, max-age=600";
 const CURRENT_STATIC_TTL = "public, max-age=600, s-maxage=604800";
 /** /current/ behind CloudFront, which honours s-maxage: it refetches after a minute; browsers count its Age. */
 const CURRENT_PROXIED_TTL = "public, max-age=600, s-maxage=60";
-/** Edge cache entries of /current/slope and aspect: their key names the revision, so they never go stale. */
+/** Edge cache entries of /current/ behind CloudFront: their key names the revision, so they never go stale. */
 const CURRENT_EDGE_TTL = "public, max-age=31536000";
 /** Read only by Cloudflare's CDN, which does not pass it on: https://developers.cloudflare.com/cache/concepts/cdn-cache-control/ */
 const CDN_CACHE = "Cloudflare-CDN-Cache-Control";
@@ -109,22 +108,6 @@ async function tile(archive: PMTiles, route: Extract<Route, { kind: "tile" }>, c
   headers.set("ETag", await contentETag(data));
   if (header.tileCompression === Compression.Gzip) headers.set(STORED, "gzip");
   return new Response(data, { headers });
-}
-
-async function analysis(env: Env, route: Extract<Route, { kind: "analysis" }>, cacheControl: string, revision: string): Promise<Response> {
-  // Like the Go server, a missing elevation grid is a 503 even when z/x/y is invalid too.
-  await openGrid(env.WINEMAP_TILES, route.key, revision);
-  const zxy = parseZXY(route);
-  if (!zxy) return failure(400, "bad tile");
-  const png = await renderAnalysis(env.WINEMAP_TILES, route.key, route.archive, ...zxy, 256, revision);
-  const headers = new Headers({ ...COMMON, "Cache-Control": cacheControl });
-  if (!png) {
-    headers.set(STORED, "empty");
-    return new Response("", { headers });
-  }
-  headers.set("Content-Type", "image/png");
-  headers.set("ETag", await contentETag(png));
-  return new Response(png, { headers });
 }
 
 async function tileJSON(archive: PMTiles, route: Extract<Route, { kind: "tilejson" }>, origin: string, cacheControl: string): Promise<Response> {
@@ -255,15 +238,11 @@ async function respond(request: Request, env: Env, ctx: ExecutionContext): Promi
   let response = await cache.match(cacheKey);
   if (!response) {
     const prefix = proxied ? "" : route.prefix;
-    if (route.kind === "analysis") {
-      response = await analysis(env, { ...route, prefix }, cacheControl, revision);
-    } else {
-      // Directories of another revision are other entries of `directories`.
-      const source = new R2Source(env.WINEMAP_TILES, route.key, revision);
-      response = route.kind === "tile"
-        ? await tile(new PMTiles(source, directories, asStored), { ...route, prefix }, cacheControl)
-        : await tileJSON(new PMTiles(source, directories), { ...route, prefix }, proxied ? "" : url.origin, cacheControl);
-    }
+    // Directories of another revision are other entries of `directories`.
+    const source = new R2Source(env.WINEMAP_TILES, route.key, revision);
+    response = route.kind === "tile"
+      ? await tile(new PMTiles(source, directories, asStored), { ...route, prefix }, cacheControl)
+      : await tileJSON(new PMTiles(source, directories), { ...route, prefix }, proxied ? "" : url.origin, cacheControl);
     if (response.ok) {
       let entry = response.clone();
       if (current) {
@@ -283,7 +262,6 @@ export default {
   async fetch(request, env, ctx) {
     const response = await respond(request, env, ctx).catch((error) => {
       if (error instanceof ArchiveNotFound) return failure(404, "not found");
-      if (error instanceof GridNotFound) return failure(503, "no elevation data");
       console.error(error);
       return failure(500, "tile read failed");
     });

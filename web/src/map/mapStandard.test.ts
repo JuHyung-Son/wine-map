@@ -46,7 +46,7 @@ it("draws whole regions, then sub-regions, then vineyards", () => {
   for (const l of regionBoundaries(REGION_LIST, true).layers) if (l.id.endsWith("-boundary-fill") && !l.id.includes("municipal")) expect(l.minzoom, l.id).toBeUndefined();
   for (const id of ["france-label", "ava-label", "rh-label", "bx-label", "village-label", "aoc-label", "cp-cru-fill"]) expect(from(id), id).toBe(REGION_DETAIL_ZOOM);
   for (const id of [...PARCEL_LAYER_IDS, "vineyard-fill", "vineyard-line", "vineyard-dot", "vineyard-label", "priorat-classified-fill",
-    "mosel-einzellagen-geography-fill", "wachau-rieden-geography-fill", "alto-adige-vigna-geography-fill"]) {
+    "wachau-rieden-geography-fill", "alto-adige-vigna-geography-fill"]) {
     expect(from(id), id).toBeGreaterThanOrEqual(VINEYARD_ZOOM);
   }
 });

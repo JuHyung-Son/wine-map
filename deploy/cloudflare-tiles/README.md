@@ -1,7 +1,7 @@
 # WineGIS tile Worker
 
-Serves the static map tiles from PMTiles archives in Cloudflare R2, and renders the slope and aspect tiles from
-the elevation grid there, at the same `/tiles/...` paths as the Go server. `winegis.com` loads its tiles from it directly; a local server does not (see [Turning it on](#turning-it-on)).
+Serves the static map tiles from PMTiles archives in Cloudflare R2, at the same `/tiles/...` paths as the Go server.
+`winegis.com` loads its tiles from it directly; a local server does not (see [Turning it on](#turning-it-on)).
 
 ## URLs
 
@@ -10,7 +10,6 @@ the elevation grid there, at the same `/tiles/...` paths as the Go server. `wine
 | `/tiles/<archive>/{z}/{x}/{y}[.ext]` | `<archive>.pmtiles` |
 | `/tiles/france-terrain/<region>/{z}/{x}/{y}[.ext]` | `france-terrain/<region>.pmtiles` |
 | `/tiles/italy-geography/<name>/{z}/{x}/{y}[.ext]` (z7-14) | `geography/<name>.pmtiles` |
-| `/tiles/slope/{z}/{x}/{y}[.ext]`, `/tiles/aspect/...` (z10-16) | `dem/<tx>_<ty>.bin` |
 | `/tiles/<archive>/tile.json` | `<archive>.pmtiles` |
 | `/<archive>.pmtiles`, `/geography/<name>.pmtiles`, ... (byte ranges) | the object itself |
 | `/current/` + any of the above | `current/` + the same object (the normal prefix, see [Updating current/](#updating-current)) |
@@ -22,10 +21,9 @@ the elevation grid there, at the same `/tiles/...` paths as the Go server. `wine
 - Terrain archives keep detailed zooms only around vineyards. As in the Go server, a missing terrain tile up to
   z16 is upsampled from its nearest stored ancestor, and is `204` only where there is none. Stored tiles are
   byte-identical to the Go server's; upsampled ones can differ by one 0.1 m rounding step.
-- Slope and aspect are 256 px RGBA PNGs computed from the 5 m Lambert-93 grid, as in the Go server, and not from the
-  terrain archives, whose resampled pixels fall into other classes. They cover the grid's departments only: `204`
-  outside, `503` when `dem/` was not uploaded. An isolate lists `dem/` every five minutes at most.
-  `test/analysis-golden.json` holds tiles rendered by the Go server; `internal/server/analysis_golden_test.go` writes it.
+- `slope.pmtiles` and `aspect.pmtiles` hold 256 px palette PNGs, z10-16, baked by `go run ./cmd/pipeline analysis` from
+  the 5 m Lambert-93 grid, and not from the terrain archives, whose resampled pixels fall into other classes. They cover
+  the grid's departments only. After a change of the grid (`pipeline dem`), bake and upload both again.
 - `tile.json` holds absolute tile URLs on this host; the Go server's are relative.
 - `tile.json` takes the attribution from `src/archives.ts`, else from the archive's metadata (`vineyards`).
 
@@ -34,7 +32,7 @@ Lifetimes (`Cache-Control`):
 | Prefix | Direct | Behind CloudFront (`X-Winemap-Proxied`) |
 | --- | --- | --- |
 | `/current/` tiles and tile.json | `public, max-age=600, s-maxage=604800` (seven days in shared caches) | `public, max-age=600, s-maxage=60` |
-| `/current/` slope, aspect, `.pmtiles` files | `public, max-age=600`, plus `Cloudflare-CDN-Cache-Control: no-store` | `public, max-age=600, s-maxage=60` |
+| `/current/` `.pmtiles` files | `public, max-age=600`, plus `Cloudflare-CDN-Cache-Control: no-store` | `public, max-age=600, s-maxage=60` |
 | `/v/<version>/` | `public, max-age=31536000, immutable` | tiles one day, tile.json five minutes |
 | none (bucket root) | tiles one day, tile.json five minutes | the same |
 
@@ -47,12 +45,12 @@ on its own host (the rest of this file). Do not combine them.
 
 ## Behind CloudFront
 
-Route 53 and the public URLs stay as they are; CloudFront fetches `/tiles/*`, slope and aspect included, from
+Route 53 and the public URLs stay as they are; CloudFront fetches `/tiles/*` from
 the Worker's `workers.dev` host and is the edge cache.
 
 1. Create the bucket and token (steps 1, 3 and 4 of the setup below) and fill `current/` (see
    [Updating current/](#updating-current)), or upload a version with `deploy/upload-r2.sh <version>`.
-   Upload every archive and `dem/` first: there is no fallback to the Go server.
+   Upload every archive first: there is no fallback to the Go server.
 2. `npm ci && npx wrangler deploy --env cloudfront`, which deploys `winemap-tiles.<subdomain>.workers.dev`.
 3. In `deploy/terraform/terraform.tfvars`, then `plan -out` and an approved apply:
 
@@ -101,34 +99,30 @@ deploy/upload-r2.sh --init-current 20261222-phase2
 # After a pipeline run: compare .data/build with current/ and send only what differs.
 deploy/upload-r2.sh --current --dry-run      # lists uploads and the revisions that would change
 deploy/upload-r2.sh --current
-# Or only some files (paths below .data/build, or the build paths themselves), or every dem/*.bin:
+# Or only some files (paths below .data/build, or the build paths themselves):
 deploy/upload-r2.sh --current climats.pmtiles france-terrain/beaujolais.pmtiles
-deploy/upload-r2.sh --current --dem
 curl -s https://tiles.winegis.com/current/revisions.json
 ```
 
 How it works:
 
 - `current/revisions.json` (written by `deploy/r2_current.py`) maps each archive to a revision, e.g.
-  `{"schema":1,"files":{"climats.pmtiles":"84c1605ae5b6",...},"dem":"d3bf580b475b"}`. A revision is a hash of the object's
+  `{"schema":1,"files":{"climats.pmtiles":"84c1605ae5b6",...}}`. A revision is a hash of the object's
   size and R2 ETag (the MD5, or for multipart uploads the MD5 of the 8 MiB parts' MD5s), so the same bytes keep the same
-  revision. All `dem/*.bin` share `dem`, a hash of every elevation file's name, size and ETag: adding, changing or
-  removing one changes it.
+  revision.
 - The script compares size and ETag with the local files, computing the multipart ETag locally, so nothing is
   downloaded. It uploads the differing files, then rewrites `revisions.json` **last** (`max-age=60`), changing only the
-  entries of what it sent or removed. Files missing locally stay in R2 unless `--delete` is given (with `--dem`, only
-  `dem/`). `--force` sends the selection even when R2 already holds the same bytes, which keeps the revisions.
+  entries of what it sent or removed. Files missing locally stay in R2 unless `--delete` is given. `--force` sends the selection even when R2 already holds the same bytes, which keeps the revisions.
 - The Worker reads `revisions.json` at most once a minute per isolate and data centre (memory and `caches.default`),
-  and puts the revision into the edge cache key of every `/current/` tile and tile.json (`?rev=`), `dem` for slope and
-  aspect. Tiles of unchanged archives stay cached; those of a changed one are made again within a minute. PMTiles
-  directories are cached per archive and revision, and the `dem/` listing is redone when `dem` changes. A missing or
+  and puts the revision into the edge cache key of every `/current/` tile and tile.json (`?rev=`). Tiles of unchanged archives stay cached; those of a changed one are made again within a minute. PMTiles
+  directories are cached per archive and revision. A missing or
   invalid `revisions.json` does not stop the tiles: every object then has the revision `unknown`, and its edge entries
   live a minute only.
 - Browsers keep `/current/` answers ten minutes (`max-age=600`), so a change reaches everyone within about 11 minutes,
   new visitors within a minute. The Worker drops the edge entry's `Age`, which would otherwise count against those ten
   minutes and make browsers ask again for every tile.
 - Static tiles and tile.json stay in `caches.default` for seven days (`s-maxage=604800`) under a key that holds the
-  revision, so the long lifetime does not delay a change. Slope and aspect, archive files, errors, and every answer
+  revision, so the long lifetime does not delay a change. Archive files, errors, and every answer
   while `revisions.json` is missing or invalid carry `Cloudflare-CDN-Cache-Control: no-store` instead.
 - Keep [Workers Caching](https://developers.cloudflare.com/workers/cache/), configured in `wrangler.toml` and off here, off.
   It would cache in front of the Worker by URL, which holds no revision, and hide a data change for up to seven days.
@@ -142,7 +136,8 @@ a dirty tree, set `WINEMAP_ALLOW_BRANCH_UPLOAD=1` for `--current` and `--init-cu
 Rollback: there is no older copy in `current/`. Either upload the previous files again (their revisions change back
 to the old values, so tiles of the old revision still in the edge cache are hits again), or point the origin back at an
 immutable version (`WINEMAP_TILES_ORIGIN=https://tiles.winegis.com/v/20261222-phase2`, or
-`tiles_worker_path_prefix = "/v/20261222-phase2"` behind CloudFront). Versions under `v/` are never deleted by these
+`tiles_worker_path_prefix = "/v/20261222-phase2"` behind CloudFront). That version has no `slope.pmtiles` and
+`aspect.pmtiles`, so the two layers stay empty there. Versions under `v/` are never deleted by these
 scripts.
 
 ### Versions
@@ -171,7 +166,7 @@ The third needs no new build: change it and restart the server. `WINEMAP_TILES_O
 production back through CloudFront; removing the variable leaves the default above. With `/current` this is
 needed once: later data changes need no restart. To switch from a version to `/current`, run `--init-current` with
 that version first, so both serve the same data. Tiles do not fall back
-to the Go server when an archive or `dem/` is missing in R2, so upload all of them first. The list of moved sources is
+to the Go server when an archive is missing in R2, so upload all of them first. The list of moved sources is
 `web/src/map/tileOrigin.ts`; add a new archive there after uploading it.
 
 ## Development

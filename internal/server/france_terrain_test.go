@@ -57,7 +57,7 @@ func TestFranceTerrainRoutes(t *testing.T) {
 }
 
 func TestUnifiedFranceTerrain(t *testing.T) {
-	testTerrainArchive(t, "france-terrain-unified", tiles.TerrainSize, "IGN RGE ALTI")
+	testTerrainArchive(t, "france-terrain-unified", tiles.TerrainSize, "IGN RGE ALTI · Mapzen Terrain Tiles")
 }
 
 func TestAustraliaTerrain(t *testing.T) {

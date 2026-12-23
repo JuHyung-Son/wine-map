@@ -22,7 +22,7 @@ describe('source-backed origin registry',()=>{
    else if(origin.country==="PT" || origin.country==="AR")expect(origin.boundary).toMatchObject({meaning:"appellation"});
    else if(region?.boundary?.byOrigin && origin.country==="IT")expect(origin.boundary).toMatchObject({meaning:"appellation"});
    else if(origin.designation==="DO" || origin.designation==="GI")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:false});
-   else if(origin.designation==="g.U.")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:origin.region_id==="germany"});
+   else if(origin.designation==="g.U.")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:["rheingau","franken","baden"].includes(origin.id)});
    else expect(origin.boundary).toBeNull();
    expect(['not_collected','partial','complete','none_registered']).toContain(origin.units_status);
    expect(origin.sources.length).toBeGreaterThan(0);

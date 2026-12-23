@@ -82,7 +82,7 @@ func TestDetailWindows(t *testing.T) {
 	if len(windows) != 2 { // Hawaii is outside the archive
 		t.Fatalf("windows %v", windows)
 	}
-	list := addressList(conus, 10, windows)
+	list := addressList(conus, 10, windows, false)
 	counts, seen := map[uint8]int{}, map[tiles.Tile]bool{}
 	for _, tile := range list {
 		if seen[tile] {
@@ -98,5 +98,23 @@ func TestDetailWindows(t *testing.T) {
 	x, y, _, _ := tiles.Range(10, -99.95, 40.05, -99.95, 40.05)
 	if !seen[tiles.Tile{Z: 10, X: x, Y: y}] {
 		t.Fatal("z10 tile over the first area is missing")
+	}
+}
+
+func TestWholeParents(t *testing.T) {
+	listed := map[tiles.Tile]bool{}
+	list := addressList([4]float64{-2.07, 41.40, 9.60, 49.42}, 8, nil, true)
+	for _, tile := range list {
+		listed[tile] = true
+	}
+	for _, tile := range list {
+		if tile.Z == 5 {
+			continue
+		}
+		for i := range uint32(4) {
+			if sibling := (tiles.Tile{Z: tile.Z, X: tile.X&^1 + i%2, Y: tile.Y&^1 + i/2}); !listed[sibling] {
+				t.Fatalf("%v lacks sibling %v", tile, sibling)
+			}
+		}
 	}
 }

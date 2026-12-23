@@ -50,7 +50,7 @@ export interface GeographicalUnit {
   id: string;
   origin_id: string;
   name: string;
-  kind: 'MGA' | 'UGA' | 'Contrada' | 'Sottozona' | 'Vigna' | 'Subzona' | 'Region' | 'Subregion' | 'Einzellage' | 'Ried' | 'Sub-região' | 'Área' | 'Ward';
+  kind: 'MGA' | 'UGA' | 'Contrada' | 'Sottozona' | 'Vigna' | 'Subzona' | 'Region' | 'Subregion' | 'Ried' | 'Sub-região' | 'Área' | 'Ward';
   municipality?: string;
   boundary: OriginBoundary | null;
   sources: OriginSource[];

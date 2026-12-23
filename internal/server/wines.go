@@ -381,7 +381,7 @@ func (s *Server) placeIn(ref, region string) (Place, error) {
 
 // originRegions are the ids of web/src/regions/{germany,portugal,austria,italy,south-america,names-only}.ts.
 var originRegions = []string{
-	"mosel", "pfalz", "rheinhessen", "nahe", "ahr", "mittelrhein", "germany",
+	"mosel", "pfalz", "rheinhessen", "nahe", "ahr", "rheingau", "franken", "baden",
 	"douro", "vinho-verde", "dao", "madeira", "portugal",
 	"wachau", "kamptal", "kremstal", "austria",
 	"montalcino", "bolgheri", "montepulciano", "alto-adige", "soave", "valpolicella", "conegliano-valdobbiadene", "franciacorta",

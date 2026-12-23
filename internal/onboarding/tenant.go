@@ -86,7 +86,7 @@ var Regions = []string{
 	"barolo", "barbaresco", "chianti-classico", "barossa", "adelaide-hills", "hunter", "mclaren-vale", "margaret-river",
 	"yarra-valley", "tasmania", "great-southern", "etna",
 	"paso-robles", "santa-barbara", "walla-walla", "finger-lakes", "us-ava",
-	"mosel", "pfalz", "rheinhessen", "nahe", "ahr", "mittelrhein", "germany",
+	"mosel", "pfalz", "rheinhessen", "nahe", "ahr", "rheingau", "franken", "baden",
 	"douro", "vinho-verde", "dao", "madeira", "portugal", "wachau", "kamptal", "kremstal", "austria", "montalcino", "bolgheri", "montepulciano", "alto-adige", "soave", "valpolicella", "conegliano-valdobbiadene", "franciacorta", "maipo", "colchagua", "uco-valley", "mendoza", "chile-wine", "argentina-wine",
 	"marlborough", "central-otago", "hawkes-bay", "new-zealand", "stellenbosch", "swartland", "walker-bay", "south-africa",
 }

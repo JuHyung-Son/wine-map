@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  defaultSunlight, equationOfTime, formatSunlight, hillshadeDirection, readSkyParam, readSunlightParam, resolveSun, SEASON_DATES, solarClock, solarInstant,
+  defaultSunlight, equationOfTime, formatSunlight, hillshadeDirection, lastWeatherDate, readSkyParam, readSunlightParam, resolveSun, SEASON_DATES, solarClock, solarInstant,
   solarPosition, sunCompass, SUN_MAX, SUN_MIN, SUN_STEP, sunLightPosition, writeSkyParam, writeSunlightParam,
 } from "./sunlight";
 
@@ -63,7 +63,7 @@ describe("solar time and UTC", () => {
 
   it("converts back to the same solar date and minute", () => {
     for (const lng of [-122.3, 4.84, 139, 179.9]) {
-      for (const date of ["1940-01-01", "2020-02-29", "2021-12-31"] as const) {
+      for (const date of ["1981-01-01", "2020-02-29", "2021-12-31"] as const) {
         for (const minutes of [0, 5, 720, 1439]) {
           const clock = solarClock(solarInstant(date, minutes, lng) + 1000, lng);
           const drift = (Date.parse(clock.date) - Date.parse(date)) / 60_000 + clock.minutes - minutes;
@@ -79,6 +79,10 @@ describe("solar time and UTC", () => {
     expect(resolveSun(live, 139, now).date).toBe("2026-12-24");
     expect(resolveSun(live, -122.3, now).date).toBe("2026-12-23");
     expect(resolveSun({ ...live, date: "0621", minutes: 900 }, 139, now)).toEqual({ on: true, date: "0621", minutes: 900 });
+  });
+
+  it("ends the pickable dates nine days ahead", () => {
+    expect(lastWeatherDate("2026-12-23")).toBe("2027-01-01");
   });
 
   it("uses the declination of the actual day", () => {
@@ -107,10 +111,10 @@ describe("sunlight controls", () => {
   it("round-trips the extras and ignores unknown ones", () => {
     const base = defaultSunlight(47);
     expect(writeSkyParam(base)).toBe("");
-    for (const extras of [{ wind: true }, { cyclones: true, fx: "off" }, { wind: true, cyclones: true, fx: "lite" }] as const) {
+    for (const extras of [{ wind: true }, { fx: "off" }, { wind: true, fx: "lite" }] as const) {
       expect(readSkyParam(writeSkyParam({ ...base, ...extras }))).toEqual(extras);
     }
-    expect(readSkyParam("wind.max.<x>")).toEqual({ wind: true });
+    expect(readSkyParam("wind.cyclones.max.<x>")).toEqual({ wind: true });
     expect(readSkyParam(null)).toEqual({});
   });
 
@@ -131,7 +135,7 @@ describe("sunlight controls", () => {
   });
 
   it.each([null, "", "0221-1500", "0621-550", "0621-0560", "0621-2400", "1221-1960",
-    "2023-02-29-1200", "1939-12-31-1200", "2021-4-8-0600", "Live", "0621-15:00", "0621-1500x"])("rejects %s", value => {
+    "2023-02-29-1200", "1980-12-31-1200", "2021-4-8-0600", "Live", "0621-15:00", "0621-1500x"])("rejects %s", value => {
     expect(readSunlightParam(value)).toBeNull();
   });
 

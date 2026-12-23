@@ -309,7 +309,7 @@ export function overlaySources(o: Overlays): Record<string, SourceSpecification>
     "selection-line": {type:"geojson",data:o.selectionGeometry?.line??EMPTY_FC,tolerance:0},
     ...extraSources(o.origin, o.chateaux, o.domaines),
     ...champagneSources(o.champagne),
-    // slope / aspect computed by the server or the tile Worker from the 5 m grid
+    // slope.pmtiles / aspect.pmtiles, baked from the 5 m grid by `pipeline analysis` (same zooms and bounds there)
     ...Object.fromEntries(
       (["slope", "aspect"] as const).map((k) => [
         k,

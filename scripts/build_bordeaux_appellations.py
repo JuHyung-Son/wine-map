@@ -26,15 +26,15 @@ from pathlib import Path
 
 import shapefile
 from pyproj import Transformer
-from shapely.geometry import mapping, shape
+from shapely.geometry import Polygon, mapping, shape
 from shapely.ops import transform, unary_union
 
 SOURCE_URL = "https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao"
 SOURCE_FILE = "2026-11-30-delim-parcellaire-aoc-shp.zip"
 # Metres. Districts stay close to the parcels. The three regional names cover
-# the same Gironde ground, so their overview outline can be much coarser.
+# the same Gironde ground, so their transparent hit area can be much coarser.
 def display_tolerance(entry: dict) -> int:
-    # Regional names share one overview outline. Undrawn parents are hit targets.
+    # Regional names and undrawn parents are hit targets; outer_limit draws their line.
     # Drawn districts stay closer to the parcels so the exclusive wash meets them.
     if entry["tier"] == 0:
         return 900
@@ -44,6 +44,12 @@ def display_tolerance(entry: dict) -> int:
 # The exclusive wash tucks a few metres under the village fill.
 TUCK_M = 40
 MIN_SLIVER_M2 = 2000
+# An undrawn parent is thousands of scattered parcels. Its line is the outer limit
+# of the ground they share, so gaps up to twice this (roads, villages, woods) close up.
+LIMIT_GAP_M = 300
+MIN_LIMIT_M2 = 500_000
+# The line is on screen from z10 to z18: stay near its own width at z14.
+LIMIT_TOLERANCE_M = 12
 
 
 def round_coords(value, digits=5):
@@ -81,6 +87,15 @@ def drop_slivers(geom):
     return geom
 
 
+def outer_limit(geom):
+    """Outline of the ground an appellation covers. Tracing every parcel instead, simplified by
+    160-900 m, crossed the vineyards with thousands of straight chords."""
+    ground = geom.buffer(LIMIT_GAP_M, quad_segs=4).buffer(-LIMIT_GAP_M, quad_segs=4)
+    # Woods and villages inside the limit are the parcel tiles' job; as rings here they were round blobs.
+    parts = [Polygon(part.exterior) for part in getattr(ground, "geoms", [ground]) if part.area >= MIN_LIMIT_M2]
+    return unary_union(parts).simplify(LIMIT_TOLERANCE_M, preserve_topology=True).boundary
+
+
 def feature(entry: dict, role: str, geom, to_wgs) -> dict:
     return {
         "type": "Feature",
@@ -95,7 +110,7 @@ def feature(entry: dict, role: str, geom, to_wgs) -> dict:
             "source_file": SOURCE_FILE,
             "note": "Simplified INAO reference polygons. Not the legal boundary.",
         },
-        "geometry": as_geojson(geom, to_wgs, 4 if entry["tier"] == 0 else 5),
+        "geometry": as_geojson(geom, to_wgs, 4 if entry["tier"] == 0 and role != "outline" else 5),
     }
 
 
@@ -134,6 +149,7 @@ def main() -> None:
     print(f"gironde parcels matched {matched}; unknown denominations {sorted(unknown)}")
 
     unions = {}
+    merged = {}
     containment_geoms = {}
     for entry in index["entries"]:
         parts = groups[entry["id"]]
@@ -150,12 +166,13 @@ def main() -> None:
                 reduced.append(part)
         if not reduced:
             continue
-        merged = unary_union(reduced)
-        if not merged.is_valid:
-            merged = merged.buffer(0)
+        union = unary_union(reduced)
+        if not union.is_valid:
+            union = union.buffer(0)
+        merged[entry["id"]] = union
         # Containment stays finer than the overview drawing.
-        unions[entry["id"]] = clean(merged, display_tolerance(entry))
-        containment_geoms[entry["id"]] = clean(merged, 70)
+        unions[entry["id"]] = clean(union, display_tolerance(entry))
+        containment_geoms[entry["id"]] = clean(union, 70)
         print(f"union {entry['id']} parts {len(reduced)}")
 
     to_wgs = Transformer.from_crs(2154, 4326, always_xy=True)
@@ -181,9 +198,9 @@ def main() -> None:
             # One outline is enough; the other two stay as invisible hit areas.
             if entry["id"] in ("bx-bordeaux-superieur", "bx-cremant-de-bordeaux"):
                 continue
-            boundary = geom.boundary
-            if boundary and not boundary.is_empty:
-                display.append(feature(entry, "outline", boundary, to_wgs))
+            limit = outer_limit(merged[entry["id"]])
+            if not limit.is_empty:
+                display.append(feature(entry, "outline", limit, to_wgs))
 
     def write(path: Path, features: list) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)

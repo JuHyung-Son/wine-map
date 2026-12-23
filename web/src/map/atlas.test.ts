@@ -179,7 +179,7 @@ for (const lang of ["ko", "en", "ja"] as const) {
           const ava = r.appellationKind === "ava";
           const fill = ava ? "ava-region-fill" : r.id+"-boundary-fill";
           expect(opacity(fill,{region:r.id}), r.id).toBeCloseTo(sat ? .43 : .53);
-          expect(opacity(fill,{region:r.id},10)).toBeCloseTo(ava ? .42 : r.originClassification ? .035 : .26);
+          expect(opacity(fill,{region:r.id},10)).toBeCloseTo(ava ? .42 : r.boundary?.overlapping ? .05 : r.originClassification ? .035 : .26);
           const detail = style.layers.find(l => l.id === (ava ? "ava-parent-label" : r.id+"-boundary-label"));
           // Catch-alls without outlines name their places at once; elsewhere the region's own name comes first.
           if (r.boundary?.labelMinzoom != null) expect(detail?.minzoom, r.id).toBeLessThan(zoom);
