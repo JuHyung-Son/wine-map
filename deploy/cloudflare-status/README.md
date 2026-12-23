@@ -48,7 +48,7 @@ Slack Incoming Webhook은 `text`를 표시한다. Discord처럼 다른 필드를
 
 ## 배포
 
-**아래 3~5단계는 Cloudflare 계정과 DNS를 바꾸므로 승인을 받은 뒤 실행한다.** `winegis.com` 영역이 있는 계정(타일 Worker와 같은 계정)을 쓴다.
+**아래 4단계는 Cloudflare 계정과 DNS를 바꾸므로 승인을 받은 뒤 실행한다.** `winegis.com` 영역이 있는 계정(타일 Worker와 같은 계정)을 쓴다.
 
 1. 준비와 검사
 
@@ -59,10 +59,11 @@ Slack Incoming Webhook은 `text`를 표시한다. Discord처럼 다른 필드를
    ```
 
 2. 배포 내용만 확인: `npx wrangler deploy --dry-run`
-3. KV 생성. 출력된 `id`를 `wrangler.toml`의 `REPLACE_WITH_STATUS_KV_ID` 자리에 넣고 커밋한다(비밀값이 아니다).
+3. `status.winegis.com`에 다른 DNS 레코드가 없는지 확인한다. 첫 배포가 커스텀 도메인의 DNS 레코드와 인증서를 만든다.
+   같은 이름의 레코드가 이미 있으면 실패하므로 직접 CNAME을 만들지 않는다. KV는 `wrangler.toml`의 `id`에 연결되어 있다.
 
    ```sh
-   npx wrangler kv namespace create STATUS_KV
+   dig +short status.winegis.com        # 첫 배포 전에는 비어 있어야 한다
    ```
 
 4. 배포 후 알림 주소 등록(선택). 주소는 비밀값이므로 입력창에만 넣고 파일·커밋에 남기지 않는다.
@@ -72,17 +73,15 @@ Slack Incoming Webhook은 `text`를 표시한다. Discord처럼 다른 필드를
    npx wrangler secret put ALERT_WEBHOOK_URL
    ```
 
-   `https://winegis-status.<subdomain>.workers.dev/`에서 5분 안에 첫 측정이 보이는지 확인한다. `cf-cache-status`가 이 환경에서도
-   전달되는지 권역 표의 `HIT`로 확인한다.
-
-5. `status.winegis.com` 연결. `wrangler.toml`의 `routes` 주석을 풀고 `workers_dev = false`로 바꾼 뒤 다시 배포한다. 커스텀 도메인이
-   DNS 레코드와 인증서를 만든다. 같은 이름의 레코드가 이미 있으면 실패하므로 먼저 확인하고, 직접 CNAME을 만들지 않는다.
+5. 확인. HTTP는 같은 경로의 HTTPS로 301 리다이렉트되고, HTTPS 응답에는 `Strict-Transport-Security`가 있어야 한다.
 
    ```sh
-   dig +short status.winegis.com        # 비어 있어야 한다
-   npx wrangler deploy
+   curl -sI "http://status.winegis.com/api/status.json?a=1"
+   curl -sI https://status.winegis.com/
    curl -s https://status.winegis.com/api/status.json | head -c 300
    ```
+
+   5분 안에 첫 측정이 보이는지 확인한다. `cf-cache-status`가 이 환경에서도 전달되는지 권역 표의 `HIT`로 확인한다.
 
 되돌리기: `npx wrangler rollback`. 중단하려면 `[triggers]`의 `crons`를 `[]`로 바꿔 배포한다.
 
