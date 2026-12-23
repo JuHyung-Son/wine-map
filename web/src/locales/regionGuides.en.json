@@ -2873,176 +2873,212 @@
       "limitations": "The boundaries join the freguesias (Portugal’s smallest administrative units) named in the production rules, taken from the administrative map of the national mapping agency, DGT. They do not show planted land or ownership, and the map cannot confirm a legal boundary. A freguesia that the rules include only in part is drawn whole, and estates named below that level are not drawn. Height limits in the Azores and Portalegre are cut approximately from terrain data."
     },
     "mosel": {
-      "title": "Mosel wine map: 455 single vineyards along the river",
-      "description": "Follow the Mosel, Saar and Ruwer in 3D and find 455 registered single vineyards, from Bernkasteler Doctor to Bremmer Calmont.",
-      "intro": "A Mosel label often names a village and a vineyard, such as Wehlen and Sonnenuhr. This map shows where those vineyards sit on the bends of the river, with 455 single vineyards (Einzellagen) from the state register.",
+      "title": "Mosel wine map: the Mosel, Saar and Ruwer valleys",
+      "description": "Follow the winding Mosel and its tributaries, the Saar and Ruwer, on a wine region map with 3D terrain.",
+      "intro": "The Mosel and its tributaries, the Saar and Ruwer, form one German wine region. On its way northeast to the Rhine the Mosel winds for nearly 250 kilometres, about twice the straight-line distance.",
       "sections": [
         {
-          "title": "Start at Bernkastel",
-          "text": "Zoom in on Bernkastel-Kues. The small Doctor vineyard lies beside the town, next to Graben and Lay. A little farther downstream you reach Wehlen and Zeltingen, which each have a vineyard called Sonnenuhr. The name means sundial, and other Mosel villages use it too, so the village on the label matters."
+          "title": "Follow the bends",
+          "text": "The valley cuts between the Hunsrück and the Eifel. Start at Trier and follow the river downstream to Bernkastel-Kues, then on towards Koblenz. The outline swings back and forth with the water."
         },
         {
-          "title": "Tilt the map at Calmont",
-          "text": "The German Wine Institute says about half of the Mosel’s vineyards slope at more than 30 degrees. For the clearest view, go to the tight river bend between Bremm and Ediger-Eller, turn on 3D and look for Calmont. Farther downstream, near Koblenz, find Uhlen at Winningen."
+          "title": "Tilt the map at Bremm",
+          "text": "The German Wine Institute says about half of the Mosel’s vineyards slope at more than 30 degrees. For a clear view, go to the tight river bend between Bremm and Ediger-Eller, where the Calmont vineyard lies, and turn on 3D. The map shows the slope but does not draw the vineyard itself."
         },
         {
           "title": "Saar, Ruwer and Upper Mosel",
-          "text": "The colours separate the districts (Bereiche). South of Trier the Saar vineyards include Bockstein in Ockfen and Kupp in Wiltingen. The short Ruwer valley lies east of Trier. The Institute describes slate on the steep Middle Mosel sites and mainly shell limestone on the Upper Mosel, along the Luxembourg border."
+          "text": "The Saar vineyards lie south of Trier and the short Ruwer valley lies east of it. The Upper Mosel follows the Luxembourg border. The Institute describes slate on the steep Middle Mosel sites and mainly shell limestone on the Upper Mosel."
+        },
+        {
+          "title": "Use the village on the label",
+          "text": "A Mosel label often names a village and a vineyard, such as Wehlen and Sonnenuhr. Sonnenuhr means sundial, and several Mosel villages have a vineyard with that name. Find the village on the map to see which stretch of the river the wine comes from."
         },
         {
           "title": "Riesling first, but not alone",
           "text": "Riesling covers 5,156 of the region’s 8,287 hectares, according to the Institute’s 2025 figures. Müller-Thurgau follows with 679 hectares and Elbling with 405."
         }
       ],
-      "limitations": "The outlines come from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0) and are lightly simplified. Later changes are not included. They show registered sites, not planted vines, ownership or quality, and producers are not yet listed. The Saarland vineyards and Scharzhofberg are missing from the source file."
+      "limitations": "The outline is generalised from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0). Gaps of up to about 1.2 kilometres between registered vineyards are filled and small outlying plots are left out, so it is wider than the vineyards themselves. It is not an official region boundary. Individual vineyards and producers are not included. The Saarland vineyards and Scharzhofberg are missing from the source file."
     },
     "pfalz": {
-      "title": "Pfalz wine map: 322 single vineyards from Forst to Schweigen",
-      "description": "Explore 322 registered single vineyards in the Pfalz, including the small sites of Forst and Deidesheim, on a terrain map.",
+      "title": "Pfalz wine map: from the Haardt hills to the Rhine plain",
+      "description": "See the long Pfalz wine region between the Haardt and the Rhine plain, down to the border with Alsace, with 3D terrain.",
       "intro": "The Pfalz is a long strip of vineyards between the Haardt hills and the Rhine plain. The German Wine Institute puts its length at 85 kilometres and its vineyard area at 23,640 hectares, the second largest in Germany.",
       "sections": [
         {
-          "title": "Two districts, north and south",
-          "text": "The colours show the two Bereiche. Mittelhaardt/Deutsche Weinstraße holds the northern vineyards and Südliche Weinstraße the southern ones. They meet a few kilometres south of Neustadt an der Weinstraße."
+          "title": "Hills on one side, plain on the other",
+          "text": "Turn on 3D and look along the western edge of the outline. The forested Haardt, an extension of the Vosges, rises there, while the land to the east flattens towards the Rhine."
         },
         {
-          "title": "Small names around Forst",
-          "text": "Zoom in on Forst an der Weinstraße. Kirchenstück, Jesuitengarten, Freundstück, Ungeheuer and Pechstein lie close together at the foot of the hills. Move south to Deidesheim for Hohenmorgen, Kalkofen and Grainhübel. Then compare their size with the much broader vineyards out on the plain."
+          "title": "North and south",
+          "text": "The region has two districts. Mittelhaardt/Deutsche Weinstraße is the northern one and Südliche Weinstraße the southern one, and they meet a few kilometres south of Neustadt an der Weinstraße. The map draws the Pfalz as a whole and does not mark the line between them."
+        },
+        {
+          "title": "Forst and Deidesheim",
+          "text": "Kirchenstück, Jesuitengarten and Ungeheuer are vineyards at Forst an der Weinstraße, close together at the foot of the hills. The map does not draw them, but you can find Forst and its southern neighbour Deidesheim and see where the slope meets the plain."
         },
         {
           "title": "Down to the French border",
-          "text": "In the far south, look for Sonnenberg at Schweigen, on the border with Alsace. On the way, Kastanienbusch above Birkweiler climbs into the hills west of Landau."
+          "text": "The wine villages run from Bockenheim in the north to Schweigen in the south, on the border with Alsace. Keep moving south to compare the Pfalz with Alsace on the same map."
         },
         {
           "title": "What grows here",
           "text": "Riesling leads the white grapes with 5,883 hectares. The Institute also counts 7,375 hectares of red varieties, more than in any other German region. Loam is the most common soil, often mixed with loess, chalk, clay, coloured sandstone or sand."
         }
       ],
-      "limitations": "The outlines come from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0) and are lightly simplified. Later changes are not included. They show registered sites, not planted vines, ownership or quality, and producers are not yet listed."
+      "limitations": "The outline is generalised from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0). Gaps of up to about 1.2 kilometres between registered vineyards are filled and small outlying plots are left out, so it is wider than the vineyards themselves. It is not an official region boundary. Individual vineyards and producers are not included."
     },
     "rheinhessen": {
       "title": "Rheinhessen wine map: Nierstein, Bingen and the Wonnegau",
-      "description": "Locate 412 registered single vineyards in Rheinhessen, from the Rhine slope at Nierstein to Morstein in the Wonnegau.",
-      "intro": "Rheinhessen lies inside the bend of the Rhine between Worms, Mainz and Bingen. The state register lists 412 single vineyards (Einzellagen) here, divided among three districts: Bingen, Nierstein and Wonnegau.",
+      "description": "Explore Germany’s largest wine region inside the bend of the Rhine, from the slope at Nierstein to Bingen and the Wonnegau.",
+      "intro": "Rheinhessen lies between Alzey, Worms, Mainz and Bingen, with the Rhine to the north and east and the Nahe to the west. Its 27,657 hectares of vineyards make it the largest wine region in Germany.",
       "sections": [
         {
           "title": "Follow the Rhine at Nierstein",
-          "text": "Begin at Nackenheim with Rothenberg and move south along the river. Pettenthal, Brudersberg, Goldene Luft and Hipping follow one another above the Rhine before you reach Nierstein. Turn on 3D and compare this narrow slope with the wide vineyards behind it."
+          "text": "Begin at Nackenheim and move south along the river to Nierstein. The steep riverside vineyards here stand on Rotliegendes, a red soil of clay, slate and sand. Turn on 3D and compare this narrow slope with the wide country behind it."
         },
         {
           "title": "Look inland in the Wonnegau",
-          "text": "The Wonnegau is the southern district, and much of it lies away from the river. At Westhofen, find Morstein, Kirchspiel and Aulerde. A little farther south, Hubacker and Bürgel belong to Flörsheim-Dalsheim. Closer to the Rhine, Liebfrauenstift-Kirchenstück is a vineyard inside the city of Worms."
+          "text": "The Wonnegau is the southern district, and much of it lies away from the river. Westhofen and Flörsheim-Dalsheim are two of its wine villages. Loess, limestone and loam, often mixed with sand or gravel, are the main soils of Rheinhessen as a whole."
         },
         {
-          "title": "Two western corners",
-          "text": "In the northwest, Scharlachberg stands above Bingen where the Nahe meets the Rhine. In the west, near the border with the Nahe region, look for Heerkretz and Höllberg at Siefersheim."
+          "title": "The corner at Bingen",
+          "text": "In the northwest the Nahe meets the Rhine at Bingen, where the soils include quartzite and slate. The Nahe region begins next door, and the Rheingau lies across the Rhine."
         },
         {
-          "title": "Why the village name helps",
-          "text": "Fourteen different vineyards in this region are called Sonnenberg and thirteen are called Goldberg. Search with the village name to find the right one."
+          "title": "A wide mix of grapes",
+          "text": "The German Wine Institute’s 2025 figures give Riesling 5,471 hectares and Müller-Thurgau 3,761. Pinot Gris covers 2,462, Silvaner 1,763 and Chardonnay 1,187."
         }
       ],
-      "limitations": "The outlines come from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0) and are lightly simplified. Later changes are not included. They show registered sites, not planted vines, ownership or quality, and producers are not yet listed."
+      "limitations": "The outline is generalised from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0). Gaps of up to about 1.2 kilometres between registered vineyards are filled and small outlying plots are left out, so it is wider than the vineyards themselves. It is not an official region boundary. Individual vineyards and producers are not included."
     },
     "nahe": {
-      "title": "Nahe wine map: Schlossböckelheim, Niederhausen and Monzingen",
-      "description": "Trace the Nahe through 251 registered single vineyards, including Hermannshöhle, Kupfergrube and Halenberg.",
-      "intro": "The Nahe region lies between the Mosel and Rheinhessen. Its 251 registered single vineyards (Einzellagen) all belong to one district, Nahetal, but they spread over several valleys. This map helps you tell them apart.",
+      "title": "Nahe wine map: Bad Kreuznach, Schloßböckelheim and Monzingen",
+      "description": "Trace the Nahe wine region along the river and its side valleys, from Monzingen past Bad Kreuznach to the edge of Bingen.",
+      "intro": "The Nahe region lies between the Mosel and Rheinhessen. Its 4,166 hectares of vineyards follow the Nahe, its tributaries the Glan and the Alsenz, and several streams near Bad Kreuznach.",
       "sections": [
         {
           "title": "The bend upstream of Bad Kreuznach",
-          "text": "Start at Schloßböckelheim and find Kupfergrube and Felsenberg. Follow the river to Niederhausen, where Hermannsberg, Hermannshöhle and Klamm come next. Norheim and Traisen are farther downstream. At Traisen, turn on 3D to see how close the small Bastei vineyard sits to the steep ground beside it."
+          "text": "Start at Bad Kreuznach and follow the river upstream. Traisen, Norheim and Niederhausen come before Schloßböckelheim. Turn on 3D at Traisen to see how steep the ground beside the river becomes."
         },
         {
           "title": "Upstream to Monzingen",
-          "text": "Monzingen is about eleven kilometres west of Schloßböckelheim. Halenberg and Frühlingsplätzchen lie there on the slopes above the river, and the vineyards become more scattered towards Merxheim and Martinstein."
+          "text": "Monzingen is about eleven kilometres west of Schloßböckelheim, beyond Bad Sobernheim. The vineyards are more scattered towards Merxheim and Martinstein, and the outline breaks into separate parts."
         },
         {
-          "title": "North towards the Rhine",
-          "text": "Downstream of Bad Kreuznach, look west of the main valley for Dorsheim. Goldloch, Pittermännchen and Burgberg are packed into a small area. The northernmost Nahe sites reach the edge of Bingen."
+          "title": "North to the Rhine, south to the Alsenz",
+          "text": "Downstream of Bad Kreuznach the region runs north past Dorsheim to the edge of Bingen. In the other direction, small separate parts of the outline lead south towards Mannweiler-Cölln, well away from the main river."
         },
         {
-          "title": "A southern branch",
-          "text": "A separate group of vineyards runs south to Mannweiler-Cölln, well away from the main river. Zoom out to see how far it extends beyond the better-known villages."
+          "title": "Many soils in a small region",
+          "text": "Vines grow here on slate, volcanic porphyry, loess and loam. The German Wine Institute’s 2025 figures give Riesling 1,225 hectares, and the Pinot varieties 1,107 hectares together."
         }
       ],
-      "limitations": "The outlines come from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0) and are lightly simplified. Later changes are not included. They show registered sites, not planted vines, ownership or quality, and producers are not yet listed."
+      "limitations": "The outline is generalised from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0). Gaps of up to about 1.2 kilometres between registered vineyards are filled and small outlying plots are left out, so it is wider than the vineyards themselves. It is not an official region boundary. Individual vineyards and producers are not included."
     },
     "ahr": {
-      "title": "Ahr wine map: 38 vineyards from Altenahr to Bad Neuenahr",
-      "description": "Follow the narrow Ahr valley and find all 38 registered single vineyards, from Altenahr to Bad Neuenahr-Ahrweiler.",
-      "intro": "Of the six regions in the Rheinland-Pfalz vineyard register, the Ahr has the fewest sites. All 38 single vineyards (Einzellagen) lie within about 15 kilometres, so you can take in the whole region on one screen.",
+      "title": "Ahr wine map: from Altenahr to Bad Neuenahr",
+      "description": "Follow the narrow Ahr valley, where 79% of the vineyards grow red grapes, on a map with 3D terrain.",
+      "intro": "The Ahr is one of Germany’s smallest wine regions, with 535 hectares. Its vineyards line about 24 kilometres of the river on the edge of the Eifel, before the Ahr reaches the Rhine south of Bonn.",
       "sections": [
         {
           "title": "Begin in the narrow valley",
-          "text": "Start in the west at Altenahr with Eck and Übigberg. The next villages are Mayschoß, with Mönchberg, Laacherberg and Burgberg, and Rech, with Herrenberg, Hardtberg and Blume. Tilt the map in 3D to follow the bends of the river between them."
-        },
-        {
-          "title": "Dernau to Walporzheim",
-          "text": "At Dernau, compare Pfarrwingert and Schieferlay with Burggarten and Goldkaul to the south. Continue east to find Gärkammer, a very small site next to Kräuterberg. Alte Lay, Himmelchen and Pfaffenberg are close by."
+          "text": "Start in the west at Altenahr and follow the river past Mayschoß, Rech and Dernau. Vines grow on steep terraces between Altenahr and Bad Neuenahr. Tilt the map in 3D to follow the bends of the river between the villages."
         },
         {
           "title": "Where the valley opens",
-          "text": "Around Ahrweiler the vineyards include Rosenthal, Silberberg and Forstberg. Farther east, look for Sonnenberg at Bad Neuenahr, then Landskrone and finally Kapellenberg."
+          "text": "The valley widens to the east, around Ahrweiler and Bad Neuenahr, and the slopes become gentler. The soils change too. Slate and volcanic stone are typical of the middle valley, and deep loess of the lower, eastern part."
         },
         {
-          "title": "Same name, different place",
-          "text": "Two Ahr vineyards are called Burggarten, one in Dernau and one in the east of Bad Neuenahr-Ahrweiler. Hardtberg also appears twice, in Dernau and in Rech. Every site on the Ahr belongs to one collective site, Klosterberg, and one district, Walporzheim/Ahrtal."
+          "title": "A red wine valley",
+          "text": "Pinot Noir, called Spätburgunder in Germany, covers 347 hectares, or 64.9% of the vineyards. Red grapes make up 79% in all, the highest share of any German region. These are the German Wine Institute’s 2025 figures."
+        },
+        {
+          "title": "One district for the whole valley",
+          "text": "The vineyard register places every site on the Ahr in one collective site, Klosterberg, and one district, Walporzheim/Ahrtal. Neither name tells you which village a wine comes from. The map also draws the valley as a single region."
         }
       ],
-      "limitations": "The outlines come from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0) and are lightly simplified. Later changes are not included. They show registered sites, not planted vines, ownership or quality, and producers are not yet listed."
+      "limitations": "The outline is generalised from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0). Gaps of up to about 1.2 kilometres between registered vineyards are filled and small outlying plots are left out, so it is wider than the vineyards themselves. It is not an official region boundary. Individual vineyards and producers are not included."
     },
-    "mittelrhein": {
-      "title": "Mittelrhein wine map: Bacharach, Boppard and the Lahn",
-      "description": "See 95 registered single vineyards along the Rhine gorge, from Trechtingshausen past the Loreley to Unkel.",
-      "intro": "Mittelrhein vineyards are strung along both banks of the Rhine. On this map, 95 single vineyards (Einzellagen) stretch from Trechtingshausen in the south to Unkel in the north, about 80 kilometres in a straight line.",
+    "rheingau": {
+      "title": "Rheingau wine map: Riesling on the north bank of the Rhine",
+      "description": "See the Rheingau between the Rhine and the Taunus, from Hochheim past Johannisberg to Lorchhausen, with 3D terrain.",
+      "intro": "The Rhine mostly flows north, but at Wiesbaden it turns sharply west. The German Wine Institute describes the Rheingau as practically one long hillside on the northern bank, with 3,117 hectares of vineyards.",
       "sections": [
         {
-          "title": "Bacharach and its side valleys",
-          "text": "Zoom in on Bacharach and look away from the Rhine. Wolfshöhle, Posten and St. Jost line the small valley behind the town, while Hahn faces the river. Bacharach also has a vineyard on an island, Insel Heylesen Werth."
+          "title": "Follow the river west",
+          "text": "Start near Wicker and Hochheim, close to where the Main joins the Rhine. From Wiesbaden the Rhine flows west for about 30 kilometres and turns north again near Rüdesheim. The region ends at Lorchhausen, on the border with the Mittelrhein."
         },
         {
-          "title": "Past the Loreley",
-          "text": "Follow the river north through Oberwesel, with Ölsberg and Sieben Jungfrauen. On the opposite bank near Sankt Goarshausen, find Loreley-Edel, Burg Katz and Burg Maus. Turn on 3D to see how steeply the ground falls to the water."
+          "title": "A slope below the Taunus",
+          "text": "Turn on 3D to see the land rise from the river to the Taunus, whose forested hills protect the vineyards from cold winds. The soils vary widely and include chalk, sand, gravel, clay, loess, quartzite and slate."
         },
         {
-          "title": "The great loop at Boppard",
-          "text": "At Boppard the Rhine makes a wide bend. Mandelstein, Feuerlay, Ohlenberg and Weingrube sit side by side on its outer bank. From Koblenz northwards the vineyards become fewer, with small groups at Hammerstein, Leutesdorf and Linz."
+          "title": "Riesling above all",
+          "text": "Riesling covers 2,355 hectares, the highest share of any German wine region. Spätburgunder (Pinot Noir) covers about 390 hectares and is especially well known in Assmannshausen, just north of the bend at Rüdesheim. The figures are for 2025."
         },
         {
-          "title": "A branch along the Lahn",
-          "text": "Not every Mittelrhein vineyard overlooks the Rhine. East of Koblenz, follow the Lahn to Bad Ems, Nassau, Weinähr and Obernhof, where Goetheberg is the easternmost site."
+          "title": "Johannisberg and Eberbach",
+          "text": "The monks of Johannisberg discovered the advantages of a late harvest in 1775, and the Institute calls the place the birthplace of Spätlese. Kloster Eberbach, a former Cistercian abbey, also stands in the Rheingau."
         },
         {
-          "title": "Riesling on slate",
-          "text": "The German Wine Institute’s 2025 figures give Riesling 271 of the region’s 439 hectares. It describes the soils as mainly clayey slate and greywacke."
+          "title": "Neighbours and a detached part",
+          "text": "Rheinhessen lies across the Rhine. Zoom out and look far to the northeast as well, where a detached part of the Rheingau outline appears near Kassel."
         }
       ],
-      "limitations": "The outlines come from the 6 October 2021 edition of the Rheinland-Pfalz vineyard register (dl-de/by-2-0) and are lightly simplified. Later changes are not included. They show registered sites, not planted vines, ownership or quality, and producers are not yet listed. The part of the region in North Rhine-Westphalia is not in this register and is missing."
+      "limitations": "The outline is approximate. It is based on EU documents for protected wine names up to November 2021 and covers whole municipalities, including forest and towns, so it is far wider than the vineyards. It disappears as you zoom in and may differ from the current rules. Individual vineyards and producers are not included."
     },
-    "german-wine-regions": {
-      "title": "German wine regions map: Rheingau, Baden, Franken and Sachsen",
-      "description": "Place seven more German wine regions on the map, from Baden in the southwest to Saale-Unstrut and Sachsen in the east.",
-      "intro": "Germany has thirteen wine regions. Six lie wholly or mostly in Rheinland-Pfalz and have their own maps here with single vineyards. This page covers the other seven: Rheingau, Hessische Bergstraße, Franken, Württemberg, Baden, Saale-Unstrut and Sachsen.",
+    "franken": {
+      "title": "Franken wine map: Silvaner along the Main",
+      "description": "Follow the Main through Franken, from the Spessart to Würzburg and the Steigerwald, on a wine region map with 3D terrain.",
+      "intro": "Franken lies east of Frankfurt, on the slopes along the Main and its tributaries. The region has 6,040 hectares of vineyards, and Würzburg is at its centre.",
       "sections": [
         {
-          "title": "Rheingau and Hessische Bergstraße",
-          "text": "Find Rheingau on the north bank of the Rhine, across the river from Rheinhessen. One detached patch lies far to the northeast, near Kassel. Hessische Bergstraße is farther south, on the eastern side of the Rhine plain."
+          "title": "Four landmarks around the region",
+          "text": "The Rhön is to the north, the Steigerwald to the east, the Tauber valley to the south and the Spessart to the west. Find the Main between them and turn on 3D to see the slopes beside the river."
         },
         {
-          "title": "The long southwest",
-          "text": "Baden follows the Rhine from the north of the state down to the Swiss border and Lake Constance. Württemberg lies to its east, around Stuttgart and the Neckar. Franken is northeast of Württemberg, around Würzburg and the Main."
+          "title": "Soils from west to east",
+          "text": "Old weathered rock and coloured sandstone lie in the west, near the Spessart. Shell limestone dominates the centre. Farther east, near the Steigerwald, the soils are heavier, with gypsum and keuper."
         },
         {
-          "title": "Two regions in the east",
-          "text": "Saale-Unstrut and Sachsen are the two easternmost regions. Zoom out to compare their latitude with the Mosel and with Alsace, just across the border from Baden."
+          "title": "Silvaner first",
+          "text": "Silvaner covers 1,536 hectares, about a quarter of the vineyards, and does well on shell limestone and keuper. Müller-Thurgau comes second with 1,298 hectares. The climate is continental, with warm, dry summers and cold winters. The areas are the German Wine Institute’s 2025 figures."
         },
         {
-          "title": "Read these shapes as whole municipalities",
-          "text": "The outlines come from a scientific inventory that collected the rules for European wine designations up to November 2021 and drew them by municipality. If a town is named in the rules, its whole territory is coloured, including forest and built-up land. The vineyards cover far less."
+          "title": "Würzburg and the Bocksbeutel",
+          "text": "Würzburger Stein is one of the region’s famous vineyards. The map does not draw it, but you can find Würzburg on the Main. The trademark of Franken wine is the Bocksbeutel, a flat, round bottle with a short neck."
         }
       ],
-      "limitations": "These are approximate reference areas and disappear as you zoom in. The outlines of Baden and Württemberg are especially broad, overlap in places and can differ from the current product specifications. Single vineyards in these seven regions are not yet on the map."
+      "limitations": "The outline is approximate. It is based on EU documents for protected wine names up to November 2021 and covers whole municipalities, including forest and towns, so it is far wider than the vineyards. It disappears as you zoom in and may differ from the current rules. Individual vineyards and producers are not included."
+    },
+    "baden": {
+      "title": "Baden wine map: from the Tauber to Lake Constance",
+      "description": "Explore Baden, Germany’s third largest wine region, from the Tauber valley past the Kaiserstuhl to Lake Constance.",
+      "intro": "Baden stretches for about 400 kilometres from the Tauber valley to Lake Constance. With 15,142 hectares of vineyards it is the third largest wine region in Germany.",
+      "sections": [
+        {
+          "title": "Nine districts from north to south",
+          "text": "Tauberfranken, Badische Bergstraße and Kraichgau are in the north, and Ortenau is in the centre. Breisgau, Kaiserstuhl and Tuniberg follow farther south. Markgräflerland lies near the Swiss border and the last district is on Lake Constance. The map draws Baden as a whole and does not separate them."
+        },
+        {
+          "title": "Find the Kaiserstuhl",
+          "text": "Look northwest of Freiburg for the Kaiserstuhl, an extinct volcano, and turn on 3D to see it stand above the Rhine plain. The German Wine Institute calls it the warmest area in Germany. Alsace lies across the Rhine."
+        },
+        {
+          "title": "Pinot country",
+          "text": "The Pinot family makes up about 61% of the vineyards. Pinot Noir covers 4,765 hectares and Pinot Blanc 1,640. Gutedel, a speciality of the Markgräflerland, covers 971. The figures are for 2025."
+        },
+        {
+          "title": "Different ground at each end",
+          "text": "Tauberfranken has shell limestone, while glaciers left moraine deposits around Lake Constance. Baden is also the only German region in EU wine zone B, where the grapes must reach higher sugar levels than elsewhere in Germany."
+        },
+        {
+          "title": "Wine from cooperatives",
+          "text": "Most growers in Baden belong to a cooperative. About 100 cooperatives make and sell roughly 85% of the region’s wine."
+        }
+      ],
+      "limitations": "The outline is approximate. It is based on EU documents for protected wine names up to November 2021 and covers whole municipalities, including forest and towns, so it is far wider than the vineyards. It disappears as you zoom in and may differ from the current rules. Individual vineyards and producers are not included. Baden is drawn especially broadly, by administrative district."
     },
     "wachau": {
       "title": "Wachau wine map: Danube terraces and Wachau DAC",

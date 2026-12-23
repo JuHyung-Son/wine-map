@@ -88,8 +88,9 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `rheinhessen` | Rheinhessen | `/en/regions/rheinhessen` |
 | `nahe` | Nahe | `/en/regions/nahe` |
 | `ahr` | Ahr | `/en/regions/ahr` |
-| `mittelrhein` | Mittelrhein | `/en/regions/mittelrhein` |
-| `germany` | Other German regions | `/en/regions/german-wine-regions` |
+| `rheingau` | Rheingau | `/en/regions/rheingau` |
+| `franken` | Franken | `/en/regions/franken` |
+| `baden` | Baden | `/en/regions/baden` |
 | `priorat` | Priorat | `/en/regions/priorat` |
 | `ribera` | Ribera del Duero | `/en/regions/ribera-del-duero` |
 | `rioja` | Rioja | `/en/regions/rioja` |

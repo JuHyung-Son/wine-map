@@ -20,7 +20,7 @@ export const SOURCES: [string, string, string, string][] = [
   ["Simone Popov and Ben Baranowski · Galicia V.2", "갈리시아 전문가 노트, DO 네 곳과 서브존의 참고 경계", "게재 허락", "https://b2w.wine"],
   ["Ministerio de Agricultura, Pesca y Alimentación (MAPA)", "Rías Baixas DO 외곽 · 2014년 자료 가공", "CC BY 4.0", "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/alimentacion/vinos"],
   ["TTB AVA Map Explorer", "나파·윌래밋 AVA 참고 경계", "CC0", "https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer"],
-  ["Landwirtschaftskammer Rheinland-Pfalz · Weinlagen (2021-10-06)", "독일 라인란트-팔츠 단일 포도밭 경계를 지도용으로 단순화하고 산지별로 합침", "dl-de/by-2-0", "https://www.govdata.de/dl-de/by-2-0"],
+  ["Landwirtschaftskammer Rheinland-Pfalz · Weinlagen (2021-10-06)", "독일 라인란트-팔츠에 등록된 밭을 산지별로 감싸 지도용으로 단순화한 외곽선", "dl-de/by-2-0", "https://www.govdata.de/dl-de/by-2-0"],
   ["Land Niederösterreich – data.noe.gv.at · Weinbau Rieden", "니더외스터라이히주 공식 단일 포도밭 경계를 지도용으로 단순화", "CC BY 4.0", "https://www.noe.gv.at/noe/OGD_Detailseite.html?id=a22e57c2-bbb0-4fb9-a731-b7f675e48476"],
   ["© Amt der Burgenländischen Landesregierung · Weinbauriede Burgenland", "부르겐란트주 공식 단일 포도밭 경계를 지도용으로 단순화", "CC BY 4.0", "https://geometadatensuche.inspire.gv.at/metadatensuche/srv/api/records/0d85d834-248b-41d6-b645-b95f57b1e2b3"],
   ["Direção-Geral do Território (DGT) · CAOP2025", "포르투갈 원산지와 하위 구역의 참고 경계를 지도용으로 합치고 단순화", "CC BY 4.0", "https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop"],
