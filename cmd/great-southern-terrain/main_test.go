@@ -5,6 +5,8 @@ import (
 	"image"
 	"image/color"
 	"image/png"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"winemap/internal/tiles"
@@ -59,6 +61,59 @@ func TestDespike(t *testing.T) {
 			h := int(r>>8)*256 + int(g>>8) - 32768
 			if h < slope(x)-100 || h > slope(x)+100 {
 				t.Fatalf("(%d,%d): %d m, want about %d", x, y, h, slope(x))
+			}
+		}
+	}
+}
+
+func TestDetailWindows(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "areas.geojson")
+	const areas = `{"type":"FeatureCollection","features":[
+		{"type":"Feature","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[-100,40],[-99.9,40],[-99.9,40.1],[-100,40]]],[[[-80,30],[-79.9,30],[-79.9,30.1],[-80,30]]]]}},
+		{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[-156,20],[-155.9,20],[-155.9,20.1],[-156,20]]]}}]}`
+	if err := os.WriteFile(path, []byte(areas), 0644); err != nil {
+		t.Fatal(err)
+	}
+	conus := [4]float64{-125, 24.5, -66.9, 49.4}
+	windows, err := polygonBoxes(path, conus)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(windows) != 2 { // Hawaii is outside the archive
+		t.Fatalf("windows %v", windows)
+	}
+	list := addressList(conus, 10, windows, false)
+	counts, seen := map[uint8]int{}, map[tiles.Tile]bool{}
+	for _, tile := range list {
+		if seen[tile] {
+			t.Fatalf("%v listed twice", tile)
+		}
+		seen[tile] = true
+		counts[tile.Z]++
+	}
+	x0, y0, x1, y1 := tiles.Range(9, conus[0], conus[1], conus[2], conus[3])
+	if want := int((x1 - x0 + 1) * (y1 - y0 + 1)); counts[9] != want || counts[10] == 0 || counts[10] > 18 {
+		t.Fatalf("z9 %d (want %d), z10 %d", counts[9], want, counts[10])
+	}
+	x, y, _, _ := tiles.Range(10, -99.95, 40.05, -99.95, 40.05)
+	if !seen[tiles.Tile{Z: 10, X: x, Y: y}] {
+		t.Fatal("z10 tile over the first area is missing")
+	}
+}
+
+func TestWholeParents(t *testing.T) {
+	listed := map[tiles.Tile]bool{}
+	list := addressList([4]float64{-2.07, 41.40, 9.60, 49.42}, 8, nil, true)
+	for _, tile := range list {
+		listed[tile] = true
+	}
+	for _, tile := range list {
+		if tile.Z == 5 {
+			continue
+		}
+		for i := range uint32(4) {
+			if sibling := (tiles.Tile{Z: tile.Z, X: tile.X&^1 + i%2, Y: tile.Y&^1 + i/2}); !listed[sibling] {
+				t.Fatalf("%v lacks sibling %v", tile, sibling)
 			}
 		}
 	}

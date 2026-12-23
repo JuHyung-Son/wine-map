@@ -19,7 +19,7 @@ WineGIS 위성·3D 지도 기반 쇼츠의 제작 절차와 승인된 룩앤필�
 - 숫자·이름을 포함한 서버 설명은 `{0}`, `{1}` 자리표시자 메시지로 번역한다. 원문 설명을 변경하면 해당 번역과 회귀 테스트도 함께 수정한다. 새 언어는 카탈로그를 추가하고 `LANGUAGES` 및 타입 검사되는 `catalogs`에 등록한다.
 - UI뿐 아니라 마을·역사·어원·투어·와인 주의사항의 번역을 유지한다. 외부 수집 양식은 동일하며 새 콘텐츠의 검수 과정에 번역을 포함한다. 누락된 원문을 감추지 않으며 번역 누락 검사를 통과하기 전에는 영어 지원 완료로 취급하지 않는다.
 - `npm test`는 콘텐츠 번역 누락과 언어 선택·설명 치환을 검사한다. 언어 E2E는 저장소 루트에서 최신 웹 빌드를 사용하는 로컬 Go 서버를 띄운 뒤 `CHROME=… npm --prefix web run test:e2e:language -- http://127.0.0.1:8090`로 실행한다. 13개 산지의 대표 지도·탐색·검색·상세를 한·영·일과 데스크톱·모바일에서 검사하고, 최초 접속 국가·선택 복원·안내 페이지·공유 링크·배경 전환을 함께 확인한다. 개별 시나리오는 `web/scripts/language-suite.mjs`에서 확인할 수 있다.
-- 전체 산지 조합은 배경 래스터만 대체하고 실제 벡터 라벨·글꼴·API를 검사한다. 일반 지도↔위성 전환은 별도 보르도·론 시나리오에서 실제 배경 소스로 확인한다.
+- 전체 산지 조합은 배경 래스터만 대체하고 실제 벡터 라벨·글꼴·API를 검사한다. 아틀라스↔위성 전환은 별도 보르도·론 시나리오에서 실제 배경 소스로 확인한다.
 
 ## 기능 지도와 검증
 
@@ -188,9 +188,9 @@ API: `/api/climats`(전체 색인, gzip·ETag), `/api/climat/{id}`(상위·하�
 타일: `/tiles/climats/{z}/{x}/{y}.mvt`(없으면 204), `/tiles/terrain/{z}/{x}/{y}.png`(없는 줌은 상위 타일 확대), `/tiles/{climats|terrain}/tile.json`.
 인증 없는 공개 읽기 전용 서버다. 기본 바인드는 127.0.0.1이며 공개 배포 시 앞단 프록시·캐시를 둔다.
 
-배경 지도: IGN Géoplateforme WMTS `ORTHOIMAGERY.ORTHOPHOTOS`(위성), TMS `PLAN.IGN` 벡터 스타일(지도). 키 불필요, WMTS·TMS는 IP당 요청 제한 대상에서 제외(Géoplateforme 「Limites d’usage des API」, 2026-10 확인), CORS 허용. 출처 표기 필요.
+배경 지도: 모든 나라가 위성은 Esri World Imagery CDN, 아틀라스는 OpenFreeMap 벡터 타일을 브라우저에서 직접 쓴다. 기준은 `AGENTS.md`의 통합 지도 표준이다. CSP는 `frame-ancestors`만 제한하므로 두 호스트를 막지 않는다.
 
-IGN 타일 중계·캐시 (`internal/ign`, `/ign/...`): 브라우저는 IGN에 직접 가지 않고 우리 서버를 거친다.
+IGN 타일 중계·캐시 (`internal/ign`, `/ign/...`): 현재 웹은 쓰지 않는다. 배포 전에 열린 화면을 위해 서버 경로만 남아 있다.
 - 경로: `/ign/wmts/{ORTHOIMAGERY.ORTHOPHOTOS|GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2}/{z}/{x}/{y}.{jpg|png}`, `/ign/tms/PLAN.IGN/{z}/{x}/{y}.pbf`(건물 높이 포함), `/ign/styles/PLAN.IGN/{standard.json|sprite/PlanIgn[@2x].{json|png}}`. 이 밖의 레이어·줌(z>19)·지역(지롱드·부르고뉴·론 허용 범위 밖)은 404로, IGN 범용 미러로 쓰이지 않게 한다.
 - 디스크 캐시 `-ign-cache`(기본 `.data/cache/ign`), 90일 뒤 다시 받기. IGN이 실패하면 오래된 사본을 내준다(`X-Cache: hit|miss|stale|error`).
 - 일시 오류(400·404·408·429·5xx)는 0.3·1·3초 뒤 재시도(404는 1회, 최종 404는 10분 기억). 같은 타일 동시 요청은 IGN에 한 번만, IGN 동시 요청은 32개까지. 요청한 브라우저가 모두 떠나면 아직 보내지 않은 요청은 취소한다.
@@ -419,7 +419,7 @@ go run ./cmd/server
 - 운영 배포는 별도 승인 후 **데이터 → 코드** 순서로 실행한다. 이번 작업은 로컬 구현·검증만 수행했다.
 
 - 산지 선택은 세 산지 공통 AOC 드롭다운을 사용한다. 부르고뉴는 세부 지역별 마을·그랑 크뤼 AOC 및 지역 명칭, 보르도는 권역별 AOC, 론은 분류별 항목을 표시한다. 개별 1er 크뤼 밭·샤토는 검색과 지도에서 선택한다. 공통 선택·상세 이동·모바일 검사는 `CHROME=... node web/scripts/appellations.mjs http://127.0.0.1:8090`으로 실행한다.
-- 보르도·론 언어 회귀 검사: `CHROME=... node web/scripts/rhone-language.mjs http://127.0.0.1:8090`. 영어·일본어의 지도 라벨·산지 목록·검색·상세, 한국어 전환, 일반 지도↔위성 전환과 새로고침 후 언어·배경 유지를 데스크톱과 모바일에서 확인한다.
+- 보르도·론 언어 회귀 검사: `CHROME=... node web/scripts/rhone-language.mjs http://127.0.0.1:8090`. 영어·일본어의 지도 라벨·산지 목록·검색·상세, 한국어 전환, 아틀라스↔위성 전환과 새로고침 후 언어·배경 유지를 데스크톱과 모바일에서 확인한다.
 
 
 ### 나무·숲 3D 시범 (로컬 구현)
@@ -479,7 +479,6 @@ go run ./cmd/server
 
 - 기존 지도·검색·상세 패널에 나파 18개, 윌래밋 12개 AVA를 추가한다. AVA는 품질 등급이 아니다. 면적은 전체 경계의 면적이며 식재 면적·소유 경계가 아니다. Los Carneros와 Wild Horse Valley의 나파 외 경계도 보존한다.
 - 경계: [TTB AVA Map Explorer](https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/ava-map-explorer)의 Established만 수집한다(CC0). 법적 경계는 27 CFR Part 9가 우선한다. 원본 속성·조회 시각·요청 URL을 보존하고 NAD83 원본은 EPSG:4326으로 요청한다. Laurelwood/Tualatin CFR 중복 `9.` 오류는 정규화 필드만 교정한다.
-- 바탕지도: USGS The National Map의 USGSImageryOnly / USGSTopo. 미국 구역에는 IGN 타일을 사용하지 않는다.
 - 고도: USGS 3DEP 1/3 arc-second 약 10 m, NAVD88(m), public domain. 원본 7개 약 3.42 GB. 3D는 Web Mercator 재투영·쌍선형 보간·Terrarium PNG(z5–13, 512px), 구역 밖 원본 미포함 부분은 표시 연속성을 위해 보간한다. 요약은 UTM 10N 100 m 간격 내부 표본의 최소·최대·평균이며 정밀 극값/측량 결과가 아니다. 출처 발행일은 측량일을 의미하지 않는다. USGS는 가공 결과를 보증하지 않는다.
 - 경사·향·단면, 미국 토양·생산자·대표 와인은 이번 범위에 포함하지 않는다. 없는 정보를 추정하여 채우지 않는다. 고도 처리 완료 전에는 AVA 3D/고도 요약을 표시하지 않는다.
 
@@ -550,7 +549,7 @@ CHROME=… node web/scripts/us-vineyards.mjs http://127.0.0.1:18093
 
 - 뉴질랜드 와인 GI 19곳과 남아공 Wine of Origin 이름 150곳을 **이름만** 싣는다. 공식 경계는 공개 라이선스를 확인하지 못해 커밋하지 않는다: [뉴질랜드](docs/new-zealand-sources-2026-12-23.md), [남아공](docs/south-africa-sources-2026-12-23.md).
 - 재현: `python3 scripts/build_origin_names.py`가 `scripts/origin_names.json`에서 카탈로그와 이름 지점을 만든다. `scripts/convert_official_boundaries.py`는 공식 경계를 검사해 git이 무시하는 `.tmp/`에만 쓴다.
-- 서버 환경변수 `LINZ_BASEMAPS_KEY`에 [LINZ Basemaps 개발자 키](https://basemaps.linz.govt.nz/docs/user-guide/_get-started/)를 넣으면 뉴질랜드 위성 배경이 LINZ 항공영상으로 바뀐다. 없으면 Esri 영상이다.
+- (서버 중계 전용, 현재 웹은 쓰지 않음) 서버 환경변수 `LINZ_BASEMAPS_KEY`에 [LINZ Basemaps 개발자 키](https://basemaps.linz.govt.nz/docs/user-guide/_get-started/)를 넣으면 뉴질랜드 위성 배경이 LINZ 항공영상으로 바뀐다. 없으면 Esri 영상이다.
 
 #### 미국 전국 AVA (2026-12-22)
 
@@ -558,7 +557,8 @@ CHROME=… node web/scripts/us-vineyards.mjs http://127.0.0.1:18093
 - 경계: [UC Davis Library AVA Project](https://github.com/UCDavisLibrary/ava)(CC0). 27 CFR Part 9 문구를 바탕으로 그린 자료이며 법적 경계는 규정이 우선한다. 지도용으로 단순화했고(AVA별 면적 변화 1% 미만) 상세 패널에 TTB 자료와 구분해 표기한다. 원본 오류 교정은 `scripts/build_us_avas.py`의 `CFR`·`RENAME`·`WITHIN`에 있다.
 - 재현: 스크립트 첫머리의 내려받기 명령 → `uv run scripts/build_us_avas.py .tmp/ava --accessed YYYY-MM-DD` → `content/us-avas.geojson`. 서버는 시작할 때 `.data/build/ava.geojson`(TTB)에 없는 ID만 여기서 더한다. 데이터 업로드 없이 코드 배포로 반영된다.
 - **미수록 5곳**: [TTB 목록](https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/list-of-avas)(2026-12-16 기준 281곳) 가운데 원본에 아직 없는 Tryon Foothills(2025-09-29), Nashoba Valley·Nine Lakes of East Tennessee(2026-03-24), Columbia Hills(2026-08-17), Conneaut Creek(2026-12-07). 경계를 추정하지 않고 비워 둔다.
-- 지형: `uv run scripts/build_ava_terrain.py --regions paso-robles santa-barbara walla-walla finger-lakes --source s3 --output <새 폴더>` → `go run ./cmd/terrain-archives -input <폴더> <산지>`. 기존 산지의 `ava-elevation.json`과 합쳐 업로드해야 3D가 켜지며, 그전에는 3D 버튼이 비활성이다. `us-ava`는 3D 대상이 아니다. 왈라왈라만 실제 원본으로 끝까지 만들어 확인했다(434타일, 평균 320m).
+- 지형: `uv run scripts/build_ava_terrain.py --regions paso-robles santa-barbara walla-walla finger-lakes --source s3 --output <새 폴더>` → `go run ./cmd/terrain-archives -input <폴더> <산지>`. 기존 산지의 `ava-elevation.json`과 합쳐 업로드해야 3D가 켜지며, 그전에는 3D 버튼이 비활성이다. 왈라왈라만 실제 원본으로 끝까지 만들어 확인했다(434타일, 평균 320m).
+- `us-ava` 지형: `go run ./cmd/great-southern-terrain us-ava` → `.data/build/us-ava-terrain.pmtiles`(Mapzen Terrarium, 미국 본토 z5–9 전체 + AVA 주변 z10). 나머지 확대 줌은 상위 타일로 보간한다. 하와이 AVA는 범위 밖이다. R2에 올린 뒤 코드를 배포한다.
 - 브라우저 검사: `CHROME=… node web/scripts/us-ava.mjs [baseURL]`. 이 산지들의 생산자·와인·포도밭은 아직 없다.
 
 미국 생산자 카탈로그(2026-10-19 로컬): 기본 등록 998곳(나파 526·소노마 121·윌래밋 351), 와인 확보 21곳·111종, 그중 78종은 이름 있는 밭과 연결된다. 생산자 탐색 지역과 포도 원산지는 별개이므로 미국 생산자는 다른 지원 미국 산지의 AVA·밭을 연결할 수 있으며, 밭의 원래 지역은 보존한다. 수집 범위와 공식 출처는 `docs/us-producers-2026-10-19.json` 및 `docs/us-content-2026-10-19.md`. 검증은 `CHROME=… node web/scripts/us-producers.mjs [baseURL]`.
@@ -593,7 +593,7 @@ CHROME=… node web/scripts/us-vineyards.mjs http://127.0.0.1:18093
 ## 프리오랏 (로컬 구현, 운영 미배포)
 
 - DOQ Priorat 공식 사이트가 연결한 GIS에서 12개 **와인 마을 구역**을 가져온다. 행정 경계·개별 포도밭·소유 경계가 아니다. 다른 산지를 선택한 채 이동해도 표시하며, 색상은 마을 구분이지 품질 등급이 아니다.
-- 공통 검색·상세·저장·공유, 한국어·영어, ICGC 일반 지도·정사영상·5 m Terrain RGB 3D를 연결한다. 지형은 로컬 PMTiles에서 읽는다. 경사·향·단면은 아직 지원하지 않는다. 이름 있는 지역인 파라헤 469개의 경계·단일 라벨은 줌 13.5 이상에서 표시한다. 전체 보기에서는 마을을 우선하고 파라헤 라벨 간격을 확보한다. 파라헤는 개별 밭 이름·생산자 소유 경계가 아니다. 개별 포도 재배 필지 5,188개는 공통 viewport API로 현재 화면 범위를 불러오며, 데이터의 `min_display_zoom: 15`에 따라 줌 15 이상에서만 표시한다. 다른 산지의 기존 표시 배율은 유지한다. 필지명 필드는 등록 코드이므로 밭 이름으로 노출하지 않는다.
+- 공통 검색·상세·저장·공유, 한국어·영어, ICGC 5 m Terrain RGB 3D를 연결한다. 지형은 로컬 PMTiles에서 읽는다. 경사·향·단면은 아직 지원하지 않는다. 이름 있는 지역인 파라헤 469개의 경계·단일 라벨은 줌 13.5 이상에서 표시한다. 전체 보기에서는 마을을 우선하고 파라헤 라벨 간격을 확보한다. 파라헤는 개별 밭 이름·생산자 소유 경계가 아니다. 개별 포도 재배 필지 5,188개는 공통 viewport API로 현재 화면 범위를 불러오며, 데이터의 `min_display_zoom: 15`에 따라 줌 15 이상에서만 표시한다. 다른 산지의 기존 표시 배율은 유지한다. 필지명 필드는 등록 코드이므로 밭 이름으로 노출하지 않는다.
 - 공식 디렉터리 114곳 모두 출처 있는 한영 생산자 소개를 제공하며, 111곳에서 확인한 와인 474종을 수록했다(2026-10-21 조사). 3곳은 검증 가능한 와인 목록을 찾지 못해 비워 두었다. 총 107곳의 대표 위치를 연결했다(GIS 70 + DOQ Google 마커 33 + 관광청이 연결한 Google 장소 좌표 3 + 관광청 지도점 1). 7곳은 위치 미확인이다. 지도 중심을 장소 좌표로 대체하지 않았으며, 실측 GPS·방문 입구·밭 위치를 보장하지 않는다. 와인은 현재 판매 중인 전체 목록을 뜻하지 않는다. 명시된 마을 원산지만 연결하며 이름으로 필지 소유 관계를 추정하지 않았다. 항목별 출처·미확인 사항은 `docs/priorat-content-research-2026-10-21.json`에 기록했다.
 - 경계 출처: https://gis2.moval.es/doqpriorat/visor/ (공식 사이트 https://www.doqpriorat.org/en/map/ 에서 연결). 공식 사이트 일반 약관에 권리 유보가 있어 공개 라이선스로 표시하지 않는다. 2026-10-21 사용자의 사용 동의 확인에 근거해 연결했으며, 별도 허가 문서·범위는 독립적으로 검증하지 않았다. ICGC 자료의 CC BY 4.0과 DOQ 경계의 사용 근거는 별개다.
 - 고도 연결은 ICGC 공식 MapLibre 예제 https://openicgc.github.io/exemples/maplibre/icgc-terrain-rgb-maplibre-map.html 를 따른다(원본 512 px, Mapbox RGB를 Terrarium으로 변환, z14까지 저장하고 z16까지 확대). 원본 DEM 자체를 다운로드하거나 필지별 통계를 산출한 것은 아니다.
@@ -651,9 +651,7 @@ CHROME=<chrome-headless-shell> node web/scripts/ribera.mjs http://127.0.0.1:8099
 
 리베라 DO 면을 클릭하면 공식 지리 단위 118개를 검색하고 숙성 구분을 확인할 수 있다.
 지리 단위의 개별 경계는 없으므로 이름 목록을 지도 구역으로 오인하지 않게 설명한다.
-위성 배경은 공통 Esri World Imagery 위에 줌 10–12에서 지역 고해상도 영상을
-점진적으로 표시한다. 프랑스 IGN, 스페인 PNOA, 카탈루냐 ICGC의 자료 범위 밖은
-공통 영상이 유지된다. 일반지도 선택은 이 위성 전환의 영향을 받지 않는다.
+위성 배경은 모든 줌에서 공통 Esri World Imagery 하나다.
 `web/scripts/iberia-overview.mjs`가 광역 배경과 산지 상세를 검사한다.
 
 
@@ -705,7 +703,7 @@ CHROME=… node web/scripts/italy-terrain.mjs http://127.0.0.1:8090 .data/build/
 
 ### 공통 지도 타일 캐시
 
-외부 배경 지도는 브라우저에서 직접 요청하지 않는다.
+현재 웹은 이 중계를 쓰지 않는다(배경은 Esri·OpenFreeMap 직결). 배포 전에 열린 화면을 위해 서버 경로만 유지한다.
 IGN은 기존 `/ign/wmts`·`/ign/tms` 경로를, Esri World Imagery·USGS 위성/지형도·
 스페인 IGN PNOA/일반지도·ICGC 위성/일반지도는
 `/ign/maps/{provider}/{z}/{x}/{y}` 경로를 사용한다.
@@ -749,7 +747,7 @@ Terraform 기본값도 100으로 맞췄지만 기존 user_data 차이로 EC2 교
 
 ### 이탈리아 완료 기준 점검 (2026-10-23)
 
-[산지별 점검·미확보 목록](docs/italy-checklist-audit.md). 일반지도는 `/ign/maps/italy-plan/{z}/{x}/{y}`를 통해 기존 서버 디스크 캐시(90일)를 사용한다. 위성·DEM과 같은 캐시 경로를 재사용하며 전체 지역을 선취득하지 않는다. 바롤로·바르바레스코의 제거한 포도밭 구역은 복구하지 않는다.
+[산지별 점검·미확보 목록](docs/italy-checklist-audit.md). 바롤로·바르바레스코의 제거한 포도밭 구역은 복구하지 않는다.
 
 [에트나·키안티 출처와 사용 한계](docs/etna-chianti-sources-2026-12-15.md): Az. Colombaio는 ANNCSU Indirizzi Toscana(Agenzia delle Entrate / Istat, CC BY 4.0)의 생산자 연락처 주소점이다. DOCG 내 밭이나 양조장 입구가 아니다.
 

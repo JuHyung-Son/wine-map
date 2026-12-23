@@ -165,8 +165,6 @@ export function App({incomingScene, portfolio}: {
   const sceneNavigation=useRef<AbortController|null>(null);
   const [filming,setFilming] = useState<string|null>(null);
   const filmRestore = useRef<null | (()=>Promise<void>)>(null);
-  const styleBusy = useRef(false);
-  const [sceneVersion,setSceneVersion]=useState(0);
   const [sceneReload,setSceneReload]=useState(0);
   const [initialScene] = useState(() => incomingScene ?? readScene(location.search));
   const [sceneDraft, setSceneDraft] = useState<{scene: Scene; name: string; unsupported: boolean} | null>(null);
@@ -207,7 +205,8 @@ export function App({incomingScene, portfolio}: {
   const [basemap, setBasemap] = useState<Basemap>(() => {
     if (initialScene) return initialScene.basemap;
     if (deepLink.atlas) return "atlas";
-    try { const saved = localStorage.getItem("winegis.basemap"); return saved === "plan" || saved === "atlas" ? saved : "satellite"; } catch { return "satellite"; }
+    // "plan" is the former general map, now part of Atlas.
+    try { const saved = localStorage.getItem("winegis.basemap"); return saved === "atlas" || saved === "plan" ? "atlas" : "satellite"; } catch { return "satellite"; }
   });
   const [analysis, setAnalysis] = useState<Analysis>(initialScene?.analysis ?? "none");
   const [initialSun] = useState(() => {
@@ -246,7 +245,7 @@ export function App({incomingScene, portfolio}: {
     const c = {...REGIONS[region], priorat:priorat ?? undefined,
       avaLabels: avas?.entries.map(e => ({id:e.id, name:e.name, broad:e.broad, within:e.within, center:[(e.bbox[0]+e.bbox[2])/2,(e.bbox[1]+e.bbox[3])/2] as [number,number]})),
     };
-    if (c.appellationKind !== "ava") return c;
+    if (c.appellationKind !== "ava" || c.elevation) return c;
     const data = avas?.terrain_regions?.[region];
     return {...c, terrain:{...c.terrain,view3d:!!data,dem:!!data},
       elevation:data ? {tiles:`/tiles/ava-terrain-${region}/{z}/{x}/{y}.png`,bounds:data.bounds,attribution:'<a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a> · ~10 m · public domain · resampled'} : undefined};
@@ -1235,16 +1234,10 @@ export function App({incomingScene, portfolio}: {
   };
   const settleStyle = async (signal:AbortSignal) => {
     await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
-    const start=performance.now();
-    while(styleBusy.current) {
-      if(signal.aborted || performance.now()-start>30000)throw new Error('style');
-      await new Promise(resolve=>setTimeout(resolve,50));
-    }
     if(signal.aborted)throw new Error('aborted');
   };
   const applyFilmScene = async (scene:Scene,signal:AbortSignal,reload=false) => {
     if(reload)setSceneReload(v=>v+1);
-    setSceneVersion(v=>v+1);
     setPins(scene.annotations ?? []);setViewingSnapshot(true);
     setBasemap(scene.basemap);setAnalysis(scene.analysis);setLayers({...scene.layers});setTerrain(scene.terrain);
     await setLocale(scene.lang, false);
@@ -1282,7 +1275,6 @@ export function App({incomingScene, portfolio}: {
     const originalURL=location.href;
     const padding=m.getPadding();
     filmRestore.current=async()=>{
-      setSceneVersion(v=>v+1);
       setViewOptions(viewOptions);
       setSunChoice(sunChoice);
       setRegion(region);setBasemap(basemap);setAnalysis(analysis);setLayers(layers);setTerrain(terrain);await setLocale(locale,false);
@@ -1353,9 +1345,7 @@ export function App({incomingScene, portfolio}: {
         embed={embed}
         pickingAnnotation={pickingPin}
         sceneReload={sceneReload}
-        sceneVersion={sceneVersion}
         filming={filming !== null || sceneApplying}
-        onStyleBusy={busy=>{styleBusy.current=busy;}}
         onReady={mapReady}
         onWebglFallback={setWebglFallback}
         onMapLoaded={setMapLoaded}

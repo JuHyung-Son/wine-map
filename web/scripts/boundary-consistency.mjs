@@ -10,12 +10,12 @@ await mkdir('.tmp/shots',{recursive:true});
 try {
  await page.goto(base+'/?debug&lang=ko');
  await page.waitForFunction(()=>window.__map?.isStyleLoaded());
- for(const basemap of ['satellite','plan']) {
- if(basemap==='plan') {
+ for(const basemap of ['satellite','atlas']) {
+ if(basemap==='atlas') {
   await page.getByRole('button',{name:'레이어',exact:true}).click();
-  await page.getByRole('radio',{name:'지도',exact:true}).click();
+  await page.getByRole('radio',{name:'아틀라스',exact:true}).click();
   await page.getByRole('button',{name:'레이어',exact:true}).click();
-  await page.waitForFunction(()=>window.__map.isStyleLoaded()&&!window.__map.getLayer('ortho'));
+  await page.waitForFunction(()=>window.__map.isStyleLoaded()&&!window.__map.getLayer('world-imagery'));
  }
  for(const [name,center,zoom,layer] of [
   ['rhone',[4.9,44.2],10.5,'rh-outline'],

@@ -7,27 +7,13 @@ import type { BBox } from "../tree";
 // `<id>.geojson` holds name points only (scripts/build_origin_names.py). The fill and outline layers stay in
 // place and draw nothing; with permission, the same files gain polygons and nothing here changes but the note.
 const CC_BY = '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>';
-const ESRI = "Source: Esri, Microsoft, Vantor, Earthstar Geographics, and the GIS User Community";
-const OSM = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
-
-const NZ_VIEW: BBox = [165, -48, 179.9, -33.5];
-const ZA_VIEW: BBox = [15, -36, 34, -21];
-
 const COUNTRIES = {
   NZ: {
     term: "GI", names: `<a href="https://gazetteer.linz.govt.nz/">Place names: LINZ NZ Gazetteer</a> · ${CC_BY}`,
-    planBackground: { id: "nz-plan", tiles: "/ign/maps/nz-plan/{z}/{x}/{y}", bounds: NZ_VIEW, maxzoom: 19, attribution: OSM },
-    // The server answers with LINZ imagery when it has a LINZ key, and with Esri imagery otherwise.
-    satelliteBackground: {
-      id: "nz-imagery", tiles: "/ign/maps/nz-imagery/{z}/{x}/{y}", bounds: NZ_VIEW, maxzoom: 18,
-      attribution: `${ESRI} · where shown, <a href="https://www.linz.govt.nz/products-services/data/licensing-and-using-data/attributing-linz-basemaps-data">LINZ Basemaps</a> ${CC_BY}`,
-    },
     elevation: { tileSize: 512, attribution: `<a href="https://github.com/linz/elevation">LINZ LiDAR 1 m · 8 m DEM</a> · resampled · ${CC_BY}` },
   },
   ZA: {
     term: "WO", names: `<a href="https://www.geonames.org/">Place names: GeoNames</a> · ${CC_BY}`,
-    planBackground: { id: "za-plan", tiles: "/ign/maps/za-plan/{z}/{x}/{y}", bounds: ZA_VIEW, maxzoom: 19, attribution: OSM },
-    satelliteBackground: { id: "za-imagery", tiles: "/ign/maps/world/{z}/{x}/{y}", bounds: ZA_VIEW, maxzoom: 18, attribution: ESRI },
     elevation: {
       tileSize: 256,
       attribution: '<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">USGS SRTM/GMTED2010 · NOAA ETOPO1</a>',
@@ -37,14 +23,14 @@ const COUNTRIES = {
 
 function region(country: keyof typeof COUNTRIES, id: RegionId, name: string, box: BBox, terrain: BBox, maxzoom: number,
   origin?: string): RegionConfig {
-  const { term, names, elevation, ...backgrounds } = COUNTRIES[country];
+  const { term, names, elevation } = COUNTRIES[country];
   const catchAll = !origin;
   return {
-    id, name, box, ...backgrounds,
+    id, name, box,
     // A catch-all has no name of its own on the overview, so its places are named from the start.
     boundary: { url: `/data/${id}.geojson`, byOrigin: true, color: P.gold, attribution: names, labelMinzoom: catchAll ? 4 : undefined, labelMaxzoom: 16 },
     ...(country === "ZA" ? { geographicalBoundaries: {
-      id: `${id}-wards`, url: `/data/${id}-wards.geojson`, attribution: names, minzoom: 8, labelMinzoom: 8, compactLabels: true,
+      id: `${id}-wards`, url: `/data/${id}-wards.geojson`, attribution: names, compactLabels: true,
       legend: { name: "Ward", title: "Ward", items: [[P.stone, "Ward"]], note: NOTE },
     } } : {}),
     ...(origin ? { originClassification: ORIGINS[origin], overviewLabels: [{ id: "origin", name, center: ORIGINS[origin].place!.center }] } : { catchAll, overviewLabels: [] }),

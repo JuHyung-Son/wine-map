@@ -51,14 +51,6 @@ try {
   console.log('map', JSON.stringify(perf), JSON.stringify(vitals.map(v => [v.metric_name, v.metric_value_ms, v.metric_rating])));
   await map.context.close();
 
-  const plan = await open('/?lang=en', 'plan');
-  await plan.waitForMap();
-  const [planPerf] = await plan.events('map_perf');
-  assert.ok(!('map_first_load_ms' in planPerf), 'the empty plan style is not a loaded map');
-  assert.ok(planPerf.map_first_idle_ms > 0);
-  console.log('plan', JSON.stringify(planPerf));
-  await plan.context.close();
-
   const info = await open('/contact?lang=en');
   await info.page.waitForFunction(() => window.dataLayer?.some(x => x[1] === 'web_vitals'));
   await info.hide();

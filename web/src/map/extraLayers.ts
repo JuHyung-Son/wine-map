@@ -1,9 +1,8 @@
-import { OUTLINE_ZOOM, PALETTE as P, TYPE } from "./cartography";
+import { OUTLINE_ZOOM, REGION_DETAIL_ZOOM, PALETTE as P, TYPE } from "./cartography";
 import {detailDotFilter} from "./producerScale";
 import { PARCEL_LAYER_IDS } from "./vineyardParcels";
 import { RHONE_CATEGORIES } from "../rhone";
 import type { FeatureCollection } from "geojson";
-import { ignDetailBoxes, IGN_RELAY, viaRetry } from "./retry";
 import type { ExpressionSpecification, LayerSpecification, Map as MLMap, SourceSpecification } from "maplibre-gl";
 
 /** Layers the user switches in the layer card. */
@@ -25,7 +24,7 @@ export interface LayerToggles {
   crus: boolean;
 }
 
-export const DEFAULT_LAYERS: LayerToggles = { buildings3d: true, grades: true, fillOpacity: 1, vineyards: true, parcels: true, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, terroir: false, domaines: true, crus: true };
+export const DEFAULT_LAYERS: LayerToggles = { buildings3d: true, grades: true, fillOpacity: 1, vineyards: true, parcels: false, lieuxdits: true, soil: false, soilOpacity: 0.6, hydro: false, terroir: false, domaines: true, crus: true };
 
 export const DOMAINE_DOT = P.shale;
 
@@ -124,15 +123,7 @@ export function extraSources(origin: string, chateaux: FeatureCollection, domain
   return {
     geology: vec("geology", 10, '<a href="https://www.brgm.fr/" target="_blank" rel="noopener noreferrer">BRGM</a> BD Charm-50'),
     hydro: vec("hydro", 6, "IGN BD TOPO®"),
-    // building footprints with heights (BD TOPO via Plan IGN vector tiles)
     openfreemap: {...OPENFREEMAP},
-    bati: {
-      type: "vector",
-      tiles: [viaRetry(`${IGN_RELAY}/tms/PLAN.IGN/{z}/{x}/{y}.pbf`)],
-      minzoom: 14,
-      maxzoom: 18,
-      attribution: "IGN BD TOPO® (bâti)",
-    },
     chateaux: { type: "geojson", data: chateaux, attribution: "Wikidata · IGN · © OpenStreetMap" },
     domaines: { type: "geojson", data: domaines, attribution: '<a href="https://gis2.moval.es/doqpriorat/visor/">DOQ Priorat GIS · Moval</a> · BAN · Wikidata (CC0) · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors (ODbL)</a> · <a href="https://napacounty.maps.arcgis.com/home/item.html?id=2db1acd33d2e4187b5ff44310ca3983d">Napa County (PDDL)</a> · <a href="https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f">ANNCSU (Agenzia delle Entrate / Istat)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · producer websites' },
   };
@@ -315,9 +306,9 @@ export function areaLayers(sat: boolean, l: LayerToggles): LayerSpecification[] 
   ];
 }
 
-export function buildingLayers(sat: boolean, useIGN: boolean): LayerSpecification[] {
+export function buildingLayers(sat: boolean): LayerSpecification[] {
   const stone = sat ? P.chalk : P.sand;
-  const layers: LayerSpecification[] = [
+  return [
     {
       id: "buildings-3d", type: "fill-extrusion", source: "openfreemap", "source-layer": "building",
       minzoom: 13.5, layout: { visibility: "none" },
@@ -329,24 +320,6 @@ export function buildingLayers(sat: boolean, useIGN: boolean): LayerSpecificatio
       },
     },
   ];
-  if (useIGN) layers.push(
-    {
-      id: "bati-3d",
-      type: "fill-extrusion",
-      source: "bati",
-      "source-layer": "bati_surf",
-      minzoom: 15,
-      layout: { visibility: "none" },
-      paint: {
-        "fill-extrusion-color": stone,
-        "fill-extrusion-height": ["coalesce", ["get", "hauteur"], 5],
-        "fill-extrusion-base": 0,
-        "fill-extrusion-opacity": 0.9,
-        "fill-extrusion-vertical-gradient": true,
-      },
-    },
-  );
-  return layers;
 }
 
 export const appellationLabelLayers = ["rh-label", "bx-label"] as const;
@@ -422,6 +395,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): 
       type: "symbol",
       source: "rhone",
       "source-layer": "rh_label",
+      minzoom: REGION_DETAIL_ZOOM,
       layout: {
         visibility: vis(l.grades),
         "text-field": appellationLabel(korean),
@@ -437,6 +411,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): 
       type: "symbol",
       source: "bordeaux",
       "source-layer": "bx_label",
+      minzoom: REGION_DETAIL_ZOOM,
       layout: {
         visibility: vis(l.grades),
         "text-field": appellationLabel(korean),
@@ -552,19 +527,11 @@ export function applyToggles(map: MLMap, l: LayerToggles, geology: {id:string; u
   syncExtrusions(map, l);
 }
 
-/** Choose one building source for the camera, independently of the selected region. */
+/** Buildings rise only when the map is tilted. */
 export function syncExtrusions(map: MLMap, layers: LayerToggles) {
   if (!map.getLayer("buildings-3d")) return;
-  const tilted = map.getPitch() >= BUILDING_PITCH;
-  const {lng, lat} = map.getCenter();
-  const ign = !!map.getLayer("bati-3d") && map.getZoom() >= 15 &&
-    ignDetailBoxes.some(([w,s,e,n]) => lng >= w && lng <= e && lat >= s && lat <= n);
-  const set = (id: string, on: boolean) => {
-    const want = vis(tilted && on);
-    if (map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== want) map.setLayoutProperty(id, "visibility", want);
-  };
-  set("bati-3d", layers.buildings3d && ign);
-  set("buildings-3d", layers.buildings3d && !ign);
+  const want = vis(layers.buildings3d && map.getPitch() >= BUILDING_PITCH);
+  if (map.getLayoutProperty("buildings-3d", "visibility") !== want) map.setLayoutProperty("buildings-3d", "visibility", want);
 }
 
 const rhoneCategoryExpr = ["match", ["get", "c"], ...Object.entries(RHONE_CATEGORIES).flatMap(([k, v]) => [k, v.color]), P.stone] as unknown as ExpressionSpecification;

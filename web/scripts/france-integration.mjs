@@ -32,7 +32,7 @@ const browser = await launch();
 try {
   for (const [lang, alsaceName, bordeauxName, missing] of languages) {
     for (const mobile of [false, true]) {
-      const basemap = mobile ? "plan" : "satellite";
+      const basemap = mobile ? "atlas" : "satellite";
       const context = await browser.newContext({
         viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
         hasTouch: mobile, isMobile: mobile, deviceScaleFactor: mobile ? 2 : 1,

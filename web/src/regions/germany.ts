@@ -8,14 +8,6 @@ const LWK = '<a href="https://weinlagen.lwk-rlp.de/portal/funktionen-anleitung/d
 
 const SHARED = {
   areaHint: "", overlays: [], chips: ["origin"], appellationKind: "none", features: [],
-  planBackground: {
-    id: "germany-plan", tiles: "/ign/maps/germany-plan/{z}/{x}/{y}", bounds: GERMANY_BOUNDS, maxzoom: 19,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-  },
-  satelliteBackground: {
-    id: "germany-imagery", tiles: "/ign/maps/world/{z}/{x}/{y}", bounds: GERMANY_BOUNDS, maxzoom: 18,
-    attribution: "Source: Esri, Microsoft, Vantor, Earthstar Geographics, and the GIS User Community",
-  },
   terrain: { view3d: true, dem: true, analysis: false, profile: false },
 } satisfies Partial<RegionConfig>;
 

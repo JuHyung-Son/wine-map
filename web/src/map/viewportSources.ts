@@ -1,8 +1,8 @@
 import type { GeoJSONSource, Map as MLMap, SourceSpecification } from "maplibre-gl";
 import { REGION_LIST } from "../regions";
 import type { BBox } from "../tree";
-import { geographicalBoundaries, regionalContext, regionBoundaries } from "./regionBoundaryLayers";
-import { fetchWithRetry, OUTAGE_DELAYS, RETRY_DELAYS, retrySameOrigin, TRANSIENT_OWN } from "./retry";
+import { geographicalBoundaries, regionBoundaries } from "./regionBoundaryLayers";
+import { fetchWithRetry, OUTAGE_DELAYS, RETRY_DELAYS, retrySameOrigin, TRANSIENT } from "./retry";
 
 /** Data extents of the files in public/data. viewportSources.test.ts compares them with the files. */
 export const DATA_EXTENTS: Record<string, BBox> = {
@@ -23,7 +23,6 @@ export const DATA_EXTENTS: Record<string, BBox> = {
   "/data/great-southern.geojson": [116.57, -35.14, 118.92, -34.13],
   "/data/hunter-subregions.geojson": [150.25, -32.96, 151.47, -31.6],
   "/data/hunter.geojson": [149.67, -33.14, 151.84, -31.6],
-  "/data/italy-context.geojson": [6.6, 35.48, 18.52, 47.09],
   "/data/languedoc-roussillon-basin.geojson": [1.68, 42.33, 4.57, 44.46],
   "/data/margaret-river.geojson": [114.97, -34.38, 115.31, -33.52],
   "/data/mclaren-vale.geojson": [138.44, -35.35, 138.7, -35.04],
@@ -103,7 +102,7 @@ const AVA_SOURCE: ViewportSource = { id: AVA_ID, url: "/api/avas/geojson", exten
 
 /** GeoJSON files that wait until the view comes near them, with the zooms at which a layer draws them. */
 export const VIEWPORT_SOURCES: ViewportSource[] = [
-  ...[regionBoundaries(REGION_LIST, true), geographicalBoundaries(REGION_LIST, true), regionalContext(REGION_LIST, true)]
+  ...[regionBoundaries(REGION_LIST, true), geographicalBoundaries(REGION_LIST, true)]
     .flatMap(({ sources, layers }) => Object.entries(sources).flatMap(([id, source]) => {
       if (source.type !== "geojson" || typeof source.data !== "string") return [];
       const own = layers.filter(l => "source" in l && l.source === id);
@@ -180,6 +179,6 @@ export function bindViewportSources(map: MLMap, loaded: LoadedSources, origin: s
 
 /** Downloads the AVA polygons once; the returned object URL serves both the map source and the fill worker. */
 export async function fetchAVA(origin: string, signal: AbortSignal): Promise<string> {
-  const response = await fetchWithRetry(origin + AVA_SOURCE.url, { signal }, fetch, RETRY_DELAYS, TRANSIENT_OWN, OUTAGE_DELAYS);
+  const response = await fetchWithRetry(origin + AVA_SOURCE.url, { signal }, fetch, RETRY_DELAYS, TRANSIENT, OUTAGE_DELAYS);
   return URL.createObjectURL(await response.blob());
 }

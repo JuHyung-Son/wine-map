@@ -28,9 +28,8 @@ import {
   compose, EMPTY_FC,
   overlaySources,
   HANGUL_FONTS,
-  MAX_BOUNDS, usgsStyle,
+  MAX_BOUNDS,
   NO_SELECTION,
-  PLAN_STYLE_URL,
   atlasStyle,
   fillScale,
   satelliteStyle,
@@ -46,7 +45,6 @@ import { maxParallelImageRequests } from "./imageRequests";
 import { registerRetryProtocol } from "./retry";
 import { applyTilesOriginToStyle } from "./tileOrigin";
 import { franceOverview } from "./franceLayers";
-import { bindOverviewImagery } from "./regionBoundaryLayers";
 import { bindViewportSources, fetchAVA, type LoadedSources } from "./viewportSources";
 import { bordeauxStack } from "./bordeauxStack";
 import { avaLabelHit, chooseMapHit, type MapHit } from "./pickHit";
@@ -77,9 +75,7 @@ interface Props {
   franceAvailable?: boolean;
   pickingAnnotation?: boolean;
   filming?: boolean;
-  sceneVersion?: number;
   sceneReload?: number;
-  onStyleBusy?: (busy:boolean) => void;
   initialCamera?: Camera;
   initialBounds?: [number, number, number, number];
   initialTerrain?: boolean;
@@ -245,28 +241,12 @@ function creationTools(mobile: MediaQueryList, ...buttons: HTMLElement[]): mapli
   };
 }
 
-let planStyle: Promise<StyleSpecification> | null = null;
-
 // The bundled main chunk cannot locate the worker next to itself; point it
 // at the copy Vite emits.
 maplibregl.setWorkerUrl(workerUrl);
 registerRetryProtocol(maplibregl);
 
-function localBase(b: Basemap, config: RegionConfig) {
-  if (config.basemapProvider === "usgs") return usgsStyle(b);
-  if (b === "atlas") return atlasStyle();
-  return b === "satellite" ? satelliteStyle() : null;
-}
-
-function baseStyle(b: Basemap, config: RegionConfig): Promise<StyleSpecification> {
-  const local = localBase(b, config);
-  if (local) return Promise.resolve(local);
-  planStyle ??= fetch(PLAN_STYLE_URL).then((r) => {
-    if (!r.ok) throw new Error(`Plan IGN style: ${r.status}`);
-    return r.json() as Promise<StyleSpecification>;
-  });
-  return planStyle;
-}
+const baseStyle = (b: Basemap): StyleSpecification => b === "satellite" ? satelliteStyle() : atlasStyle();
 
 /** 3D view: look west onto the east-facing Côte. */
 const VIEW_3D = { pitch: 60, bearing: -78 };
@@ -349,10 +329,9 @@ export function MapView(props: Props) {
     let map: MLMap;
     loadedSources.current = new Map();
     try {
-      const initial = localBase(basemap, props.config);
       map = new maplibregl.Map({
       container: container.current,
-      style: initial ? applyTilesOriginToStyle(compose(initial, basemap, overlays())) : {version:8,sources:{},layers:[]},
+      style: applyTilesOriginToStyle(compose(baseStyle(basemap), basemap, overlays())),
       center: [4.86, 47.12],
       zoom: 9.3,
       ...(props.initialBounds ? {bounds:props.initialBounds,fitBoundsOptions:{padding:
@@ -397,7 +376,6 @@ export function MapView(props: Props) {
     map.once("load", () => { if (!removed) state.current.onMapLoaded?.(true); });
     trackMapPerf(map, props.config.id);
     viewportSources.current = bindViewportSources(map, loadedSources.current, location.origin, () => loadAVA.current());
-    bindOverviewImagery(map);
     map.on("moveend", event => {
       const { config, filming, onManualRegion } = state.current;
       if (!event.originalEvent || filming || !onManualRegion) return;
@@ -508,7 +486,7 @@ export function MapView(props: Props) {
       const regionLayers=map.getStyle().layers.filter(l=>l.id.endsWith("-boundary-fill") || originLabelLayers.includes(l.id)).map(l=>l.id);
       const municipalLayers=map.getStyle().layers.filter(l=>/-municipal-boundary-(hit|label|outline)$/.test(l.id)).map(l=>l.id);
       const geoLayers=map.getStyle().layers.filter(l=>/-geography-(fill|label)$/.test(l.id)).map(l=>l.id);
-      const layers = [...terroirHits,...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-cru-label", "cp-cru-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "bx-parent-hit", "ava-parent-label", "ava-selected-label", "ava-label", "ava-fill", "france-cru-overview-label", "france-overview-label", "france-label", "france-fill"].filter(shown);
+      const layers = [...terroirHits,...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-cru-label", "cp-cru-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "bx-parent-hit", "ava-parent-label", "ava-selected-label", "ava-label", "ava-fill", "france-overview-label", "france-label", "france-fill"].filter(shown);
       if (!layers.length) return null;
       return chooseMapHit(map.queryRenderedFeatures(point, { layers }), {
         geoLayers, municipalLayers, regionLayers, zoom: map.getZoom(),
@@ -695,41 +673,26 @@ export function MapView(props: Props) {
   // Navigation within a shared DEM does not require a style diff.
   const sourceKey = props.config.elevation?.tiles ?? props.config.id;
   const styleKey = `${basemap}:${sourceKey}:${props.terrainAvailable}:${!!props.config.priorat}:${!!props.franceAvailable}:${props.layers.terroir}`;
-  const appliedBase = useRef(props.config.basemapProvider === "usgs" || basemap !== "plan" ? styleKey : "");
+  const appliedBase = useRef(styleKey);
   useEffect(() => {
-    const key = styleKey;
-    if (key === appliedBase.current && props.sceneReload === appliedReload.current) { props.onStyleBusy?.(false); return; }
-    let cancelled = false;
-    props.onStyleBusy?.(true);
-    baseStyle(basemap, props.config).then((s) => {
-      if (cancelled || !mapRef.current) return;
-      resetHover.current();
-      const map = mapRef.current;
-      const next = applyTilesOriginToStyle(compose(s, basemap, overlays()));
-      const before = map.getStyle()?.sources.terrain;
-      const after = next.sources.terrain;
-      // Rebind active terrain before a style diff replaces its DEM source.
-      if (map.getTerrain() && before?.type === "raster-dem" && after?.type === "raster-dem" && before.tiles?.[0] !== after.tiles?.[0]) {
-        map.setTerrain(null);
-      }
-      clearSunlight(map, map.getLayer("hillshade") ? "plan" : "satellite");
-      map.setStyle(next);
-      // Reapply the live sun position after changing the underlying relief.
-      scheduleSunlight();
-      appliedBase.current = key;
-      appliedReload.current = props.sceneReload;
-      state.current.onStyleBusy?.(false);
-    }).catch((error: unknown) => {
-      if(cancelled)return;
-      appliedBase.current="";
-      state.current.onStyleBusy?.(false);
-      mapRef.current?.fire("error", {error:error instanceof Error ? error : new Error("style")});
-    });
-    return () => {
-      cancelled = true;
-    };
+    const map = mapRef.current;
+    if (!map || (styleKey === appliedBase.current && props.sceneReload === appliedReload.current)) return;
+    resetHover.current();
+    const next = applyTilesOriginToStyle(compose(baseStyle(basemap), basemap, overlays()));
+    const before = map.getStyle()?.sources.terrain;
+    const after = next.sources.terrain;
+    // Rebind active terrain before a style diff replaces its DEM source.
+    if (map.getTerrain() && before?.type === "raster-dem" && after?.type === "raster-dem" && before.tiles?.[0] !== after.tiles?.[0]) {
+      map.setTerrain(null);
+    }
+    clearSunlight(map, map.getLayer("hillshade") ? "atlas" : "satellite");
+    map.setStyle(next);
+    // Reapply the live sun position after changing the underlying relief.
+    scheduleSunlight();
+    appliedBase.current = styleKey;
+    appliedReload.current = props.sceneReload;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [styleKey, props.sceneVersion, props.sceneReload]);
+  }, [styleKey, props.sceneReload]);
 
   // MapLibre owns these DOM controls; update their labels without recreating
   // the map or moving the camera when the language changes.
@@ -1082,7 +1045,7 @@ export function MapView(props: Props) {
     <a className="map-source-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
     {selectionError && <div className="canopy-error" role="alert">{translate("데이터를 불러오지 못했습니다.")}</div>}
     {vineyardError && <div className="canopy-error" role="alert">{translate("밭 데이터를 불러오지 못했습니다. 지도를 이동하거나 새로고침해 주세요.")}</div>}
-    {props.config.basemapProvider === "usgs" && avaFillError && <div className="canopy-error" role="alert">{translate("지역 색상을 불러오지 못했습니다. 새로고침해 주세요.")}</div>}
+    {props.config.appellationKind === "ava" && avaFillError && <div className="canopy-error" role="alert">{translate("지역 색상을 불러오지 못했습니다. 새로고침해 주세요.")}</div>}
     {props.canopy && terrain && analysis === "none" && canopyStatus === "error" &&
       <div className="canopy-error" role="alert">{translate("숲을 불러오지 못했습니다. 3D를 껐다 켜서 다시 시도하세요.")}</div>}
     </>}

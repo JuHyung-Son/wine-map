@@ -15,11 +15,9 @@ beforeEach(() => {
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
-function fakeMap(layers = ["satellite"]) {
+function fakeMap() {
   const target = new EventTarget();
   return {
-    layers,
-    getLayersOrder() { return this.layers; },
     on: (type: string, listener: () => void) => target.addEventListener(type, listener),
     off: (type: string, listener: () => void) => target.removeEventListener(type, listener),
     fire(type: string, at: number) { now = at; target.dispatchEvent(new Event(type)); },
@@ -51,18 +49,6 @@ it("sends one event per page load across later idles and a second map", async ()
   await start(second, "barolo");
   second.fire("load", 400); second.fire("idle", 500);
   expect(sent()).toHaveLength(1);
-});
-
-it("ignores load and idle of the empty style that precedes the plan basemap", async () => {
-  const map = fakeMap([]);
-  await start(map);
-  map.fire("load", 100); map.fire("idle", 150);
-  expect(sent()).toEqual([]);
-  map.layers = ["plan"];
-  map.fire("idle", 900);
-  expect(sent()).toHaveLength(1);
-  expect(sent()[0][1]).toMatchObject({ map_first_idle_ms: 900 });
-  expect(sent()[0][1]).not.toHaveProperty("map_first_load_ms");
 });
 
 it("does not measure a page that is hidden when the map starts", async () => {

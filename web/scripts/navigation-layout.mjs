@@ -10,7 +10,7 @@ try {
  for(const width of [1440,390]) for(const lang of ['ko','en']) {
   const p=await browser.newPage({viewport:{width,height:900}}),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
-  await p.addInitScript(value=>localStorage.setItem('winegis.basemap',value),lang==='en'?'plan':'satellite');
+  await p.addInitScript(value=>localStorage.setItem('winegis.basemap',value),lang==='en'?'atlas':'satellite');
   await p.goto(`${base}/?debug&lang=${lang}`);
   await p.waitForFunction(()=>window.__map?.isStyleLoaded());
   await p.locator('.region-picker').waitFor({state:width===390?'hidden':'visible'});

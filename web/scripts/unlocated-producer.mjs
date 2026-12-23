@@ -4,7 +4,7 @@ const base=process.argv[2]??'http://127.0.0.1:18093';
 const browser=await launch(),page=await browser.newPage({viewport:{width:1440,height:1000}});
 const snapshot=()=>page.evaluate(()=>{const m=window.__map;return {center:m.getCenter().toArray(),zoom:m.getZoom(),sources:Object.keys(m.getStyle().sources).sort(),basemap:localStorage.getItem('winegis.basemap')};});
 try {
- for(const background of ['satellite','plan']) {
+ for(const background of ['satellite','atlas']) {
   await page.addInitScript(value=>localStorage.setItem('winegis.basemap',value),background);
   await page.goto(base+'/?debug&lang=ko');
   await page.waitForFunction(()=>window.__map?.getLayer("aoc-outline")&&window.__map.isStyleLoaded()&&!window.__map.isMoving());

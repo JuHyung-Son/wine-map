@@ -54,13 +54,13 @@ it('only overrides Oregon satellite boundary colour, preserving the original cas
  expect(JSON.stringify(casing?.['line-opacity'])).toContain('["case",["boolean",["get","broad"],false],0,0.32]');
  expect(REGIONS.napa.avaBoundaryColor).toBeUndefined();
  expect(REGIONS.sonoma.avaBoundaryColor).toBeUndefined();
- expect(JSON.stringify(avaLayers(REGIONS.willamette,true,[],'plan'))).not.toContain('#d9c89e');
+ expect(JSON.stringify(avaLayers(REGIONS.willamette,true,[],"atlas"))).not.toContain('#d9c89e');
 });
 
 it('adds only a small Oregon internal stroke boost, not a heavier casing',()=>{
  expect(REGIONS.willamette.avaBoundaryWidthBoost).toBe(.45);
  expect(REGIONS.napa.avaBoundaryWidthBoost).toBeUndefined();
  expect(REGIONS.sonoma.avaBoundaryWidthBoost).toBeUndefined();
- const plan=avaLayers(REGIONS.willamette,true,[],'plan').find(l=>l.id==='ava-outline')!;
+ const plan=avaLayers(REGIONS.willamette,true,[],"atlas").find(l=>l.id==='ava-outline')!;
  expect(JSON.stringify(plan.paint)).not.toContain('0.45');
 });

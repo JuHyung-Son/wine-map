@@ -1,9 +1,10 @@
 import type { RegionConfig } from "../regions";
 
-// A pending AVA index isn't evidence that the destination lacks elevation data.
+// The AVA index names the regions with their own USGS archive. While it loads, a region without a
+// configured elevation is undecided, not flat.
 export function regionTerrain(requested: boolean, config: RegionConfig, loadingAVAs: boolean): boolean | undefined {
   if (!requested) return false;
-  if (config.appellationKind === "ava" && loadingAVAs) return undefined;
+  if (config.appellationKind === "ava" && !config.elevation && loadingAVAs) return undefined;
   return config.terrain.view3d;
 }
 

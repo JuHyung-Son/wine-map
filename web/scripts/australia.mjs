@@ -14,7 +14,7 @@ const regions = [
 ];
 const browser = await launch();
 try {
-  for (const [lang, width, background] of [['en',1440,'satellite'],['ko',390,'plan'],['ja',390,'satellite']]) {
+  for (const [lang, width, background] of [['en',1440,'satellite'],['ko',390,'atlas'],['ja',390,'satellite']]) {
     const page = await browser.newPage({viewport:{width,height:880},isMobile:width<600});
     const terrain = new Set(), errors = [];
     page.on('pageerror', e=>errors.push(e.message));

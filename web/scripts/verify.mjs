@@ -351,13 +351,13 @@ Artifacts: artifacts/verify/ (screenshots, summary.json, optional walkthrough.we
         const names = window.__map.queryRenderedFeatures({layers:["france-overview-label"]}).map(f => f.properties.region);
         return names.includes("languedoc") && names.includes("roussillon");
       });
-      await page.evaluate(() => { window.__map.jumpTo({center:[3.3,43.4],zoom:9}); });
+      await page.evaluate(() => { window.__map.jumpTo({center:[3.3,43.4],zoom:10.2}); });
       await page.waitForFunction(() => {
         const map = window.__map;
         return map.queryRenderedFeatures({layers:["france-label"]}).length > 0;
       });
       // Check at the former label anchor so the relevant source tile is loaded.
-      await page.evaluate(() => { window.__map.jumpTo({center:[3.7,44.05],zoom:9.75}); });
+      await page.evaluate(() => { window.__map.jumpTo({center:[3.7,44.05],zoom:10}); });
       await page.waitForFunction(() => {
         const map = window.__map;
         return map.isSourceLoaded("lr-basin") && map.querySourceFeatures("lr-basin").length > 0;

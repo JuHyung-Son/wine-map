@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import type { FeatureCollection } from "geojson";
 import { MAX_BOUNDS } from "../map/style";
 import { SOURCE_COLORS } from "../map/cartography";
-import { SOUTH_AMERICA_BOUNDS, SOUTH_AMERICA_REGIONS } from "./south-america";
+import { SOUTH_AMERICA_REGIONS } from "./south-america";
 import maipo from "../../public/data/maipo.geojson?raw";
 import maipoAreas from "../../public/data/maipo-areas.geojson?raw";
 import colchagua from "../../public/data/colchagua.geojson?raw";
@@ -27,7 +27,6 @@ it.each(Object.entries(FILES))("draws every %s outline once, in a legend colour,
   const legend = region.areaLegend.items.map(([color]) => color);
   for (const { properties: p } of outlines) {
     expect(holds(MAX_BOUNDS, p!.bbox), p!.name).toBe(true);
-    expect(holds(SOUTH_AMERICA_BOUNDS, p!.bbox), p!.name).toBe(true);
     expect(legend, p!.name).toContain(SOURCE_COLORS[p!.color]);
     // Rapa Nui and the Copiapó highlands are the only parts outside a camera box.
     if (!["cl-rapa-nui", "cl-copiapo", "cl-huasco"].includes(p!.id)) expect(holds(region.box, p!.bbox), p!.name).toBe(true);

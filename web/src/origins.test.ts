@@ -5,8 +5,6 @@ import {ORIGIN_CATALOG,ORIGINS,euOriginScheme} from './origins';
 import {OriginClassification} from './components/ItalyGuide';
 import {OriginPanel,OriginUnitPanel} from './components/OriginUnitPanel';
 import {REGION_LIST} from './regions';
-import {regionalContext} from './map/regionBoundaryLayers';
-import {visibleLegendRows} from './map/legend';
 import rawContext from '../public/data/italy-context.geojson?raw';
 
 describe('source-backed origin registry',()=>{
@@ -85,14 +83,5 @@ describe('Italy common map context',()=>{
   }
   expect(areas.map((f:{properties:{name:string}})=>f.properties.name)).toEqual(expect.arrayContaining(['Piemonte','Toscana','Sicilia']));
  });
- it('deduplicates context for all destinations, hides it at detailed zoom, and keeps its own legend',()=>{
-  const context=regionalContext(REGION_LIST,true);
-  expect(Object.keys(context.sources)).toEqual(['italy-context']);
-  expect(context.layers.map(l=>l.type)).toEqual(['fill','symbol']);
-  expect(context.layers[0].paint).toMatchObject({'fill-color':'#708ca0','fill-opacity':['interpolate',['linear'],['zoom'],8,0.2,8.5,0]});
-  expect(context.layers.every(l=>l.maxzoom===8.5)).toBe(true);
-  const rows=visibleLegendRows({layers:['italy-context-fill'],avaRegions:[]},'satellite',{});
-  expect(rows).toHaveLength(1);expect(rows[0].name).toBe('행정 참고 경계');
-  expect(rows[0].note).toContain('DOC·DOCG 경계나 밭 경계가 아닙니다');
- });
+
 });

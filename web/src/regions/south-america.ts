@@ -3,8 +3,6 @@ import { ORIGINS } from "../origins";
 import type { RegionConfig, RegionId } from "../regions";
 import type { BBox } from "../tree";
 
-/** Extent of the plan and imagery layers: both countries and Rapa Nui. */
-export const SOUTH_AMERICA_BOUNDS: BBox = [-110, -47, -61, -21];
 // INE's terms are share-alike, so the Chilean outlines built from this layer are CC BY-SA 4.0 too.
 const INE = '<a href="https://github.com/pachadotdev/chilemapas">Fuente: INE (Chile), Censo 2017, comunas · chilemapas</a> · merged and simplified · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
 const IGN = '<a href="https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG">FUENTE: Instituto Geográfico Nacional de la República Argentina</a> · SIG 250 · merged and simplified';
@@ -19,14 +17,6 @@ function region(id: RegionId, name: string, box: BBox, bounds: BBox, maxzoom: nu
     boundary: { url: `/data/${id}.geojson`, byOrigin: true, color: items[0][0], attribution: country === "CL" ? INE : IGN },
     areaLabel: "산지·지리 구역", areaHint: "", legendLayers: [`${id}-boundary-fill`, `${id}-boundary-outline`],
     areaLegend: { name: title, title, items, note: country === "CL" ? DECREE : PROVINCES },
-    planBackground: {
-      id: "south-america-plan", tiles: "/ign/maps/south-america-plan/{z}/{x}/{y}", bounds: SOUTH_AMERICA_BOUNDS, maxzoom: 19,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-    },
-    satelliteBackground: {
-      id: "south-america-imagery", tiles: "/ign/maps/world/{z}/{x}/{y}", bounds: SOUTH_AMERICA_BOUNDS, maxzoom: 18,
-      attribution: "Source: Esri, Microsoft, Vantor, Earthstar Geographics, and the GIS User Community",
-    },
     elevation: {
       tiles: `/tiles/${id}-terrain/{z}/{x}/{y}.png`, bounds, encoding: "terrarium", maxzoom, tileSize: 256,
       attribution: '<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">USGS SRTM/GMTED2010 · NOAA ETOPO1</a>',
@@ -40,7 +30,7 @@ function region(id: RegionId, name: string, box: BBox, bounds: BBox, maxzoom: nu
 function areas(id: RegionId): Partial<RegionConfig> {
   return {
     geographicalBoundaries: {
-      id: `${id}-areas`, url: `/data/${id}-areas.geojson`, attribution: INE, minzoom: 7, labelMinzoom: 8, compactLabels: true,
+      id: `${id}-areas`, url: `/data/${id}-areas.geojson`, attribution: INE, compactLabels: true,
       color: P.gold, fillOpacity: 0.12,
       legend: { name: "Área", title: "Área · DO 하위 구역", items: [[P.gold, "Área"]], note: DECREE },
     },

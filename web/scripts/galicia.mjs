@@ -18,7 +18,7 @@ async function overview(page, basemap) {
   await page.waitForFunction(({boundary, geography, basemap}) => {
     const m = window.__map;
     return m?.getLayer(geography+'-label') && !m.isMoving() &&
-      m.isSourceLoaded(basemap === 'plan' ? 'galicia-plan' : 'world-imagery') &&
+      m.isSourceLoaded(basemap === 'atlas' ? 'openfreemap' : 'world-imagery') &&
       m.isSourceLoaded(boundary) && m.isSourceLoaded('galicia-subzones') &&
       m.queryRenderedFeatures({layers:[boundary+'-label']}).length && m.loaded();
   }, {boundary, geography, basemap}, {timeout:90000});
@@ -212,13 +212,13 @@ const browser = await launch();
 try {
   for (const width of [1440,390]) for (const lang of ['en','ko','ja']) {
     const mobile = width < 600;
-    const basemap = lang === (mobile?'ko':'ja') ? 'plan' : 'satellite';
+    const basemap = lang === (mobile?'ko':'ja') ? 'atlas' : 'satellite';
     const page = await browser.newPage({viewport:{width,height:mobile?844:940},isMobile:mobile,hasTouch:mobile});
     const errors = [];
     page.on('pageerror', e=>errors.push(e.message));
     page.on('response', response=>{
       const path = new URL(response.url()).pathname;
-      if (response.status()>=400 && (path.startsWith('/data/galicia-') || path.startsWith('/ign/maps/galicia-'))) {
+      if (response.status()>=400 && (path.startsWith('/data/galicia-'))) {
         errors.push(path+' '+response.status());
       }
     });
@@ -280,7 +280,7 @@ try {
       await page.locator('.place-close').click();
       assert.equal(await page.getByRole('radio',{name:'Galicia',exact:true}).getAttribute('aria-checked'),'true');
       await page.evaluate(()=>window.__map.jumpTo({center:[-7.5,42.42],zoom:11.5}));
-      await page.waitForFunction(()=>window.__map.isSourceLoaded('spain-base'),null,{timeout:90000});
+      await page.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:90000});
       await page.locator('.terrain-ctrl button').click();
       await page.waitForFunction(()=>{
         const m=window.__map;

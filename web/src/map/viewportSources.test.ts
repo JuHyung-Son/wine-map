@@ -51,7 +51,7 @@ describe("files loaded by view", () => {
   });
 
   it("loads every overview boundary of a country in view and nothing abroad", () => {
-    expect(ids([-10, 35.5, 4.5, 44], 5.5)).toEqual(expect.arrayContaining(["galicia-boundary", "galicia-subzones", "priorat-boundary", "ribera-boundary", "rioja-boundary"]));
+    expect(ids([-10, 35.5, 4.5, 44], 5.5)).toEqual(expect.arrayContaining(["galicia-boundary", "priorat-boundary", "ribera-boundary", "rioja-boundary"]));
     // Eight Australian files, and the New Zealand names within half a screen of them.
     expect(ids([112, -44, 154, -28], 4).filter(id => id.endsWith("-boundary"))).toHaveLength(8 + 3);
     expect(ids([112, -44, 154, -28], 4)).toEqual(expect.arrayContaining(["new-zealand-boundary", "tasmania-boundary"]));
@@ -64,8 +64,6 @@ describe("files loaded by view", () => {
     const { box } = REGIONS.rioja;
     expect(ids(box, 9)).not.toContain("rioja-municipal-boundary");
     expect(ids(box, 10)).toContain("rioja-municipal-boundary");
-    expect(ids([6.6, 35.4, 18.6, 47.2], 5)).toContain("italy-context");
-    expect(ids(REGIONS.barolo.box, 11)).not.toContain("italy-context");
     expect(ids([-1.6, 42, -1, 42.6], 9)).toContain("rioja-boundary");
     expect(ids(REGIONS.bordeaux.box, 5.5)).not.toContain("bordeaux-appellations");
     expect(ids(REGIONS.bordeaux.box, 6)).toContain("bordeaux-appellations");

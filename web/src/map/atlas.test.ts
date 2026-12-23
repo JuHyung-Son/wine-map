@@ -6,7 +6,7 @@ import { afterEach, expect, it } from "vitest";
 import { REGION_LIST } from "../regions";
 import { OUTLINE_ZOOM, PALETTE, TYPE } from "./cartography";
 import { DEFAULT_LAYERS } from "./extraLayers";
-import { atlasStyle, compose, EMPTY_FC, EMPTY_PICK, fillScale, satelliteStyle, usgsStyle, type Overlays } from "./style";
+import { atlasStyle, compose, EMPTY_FC, EMPTY_PICK, fillScale, satelliteStyle, type Overlays } from "./style";
 
 const overlays: Overlays = {
   origin: "http://127.0.0.1:8090", selected: null, terrain: true, franceAvailable: true,
@@ -23,15 +23,17 @@ it("draws global water and borders over relief even before adding wine overlays"
     {id:"atlas-rivers", type:"line", source:"openfreemap", "source-layer":"waterway"},
     {id:"atlas-borders", type:"line", source:"openfreemap", "source-layer":"boundary",
       filter:["all",["==","admin_level",2],["!=","maritime",1]]},
+    {id:"atlas-roads", type:"line", source:"openfreemap", "source-layer":"transportation", minzoom:8},
+    {id:"atlas-places", type:"symbol", source:"openfreemap", "source-layer":"place", minzoom:8},
   ]);
 });
 
 it.each(REGION_LIST)("keeps Atlas relief global and 3D terrain regional for $id", region => {
   // AVA coverage is populated at runtime from the catalog.
-  const config = region.basemapProvider !== "usgs" ? region : {...region, elevation: {
+  const config = region.elevation ? region : {...region, elevation: {
     tiles: `/tiles/ava-terrain-${region.id}/{z}/{x}/{y}.png`, bounds: region.box, attribution: "USGS",
   }};
-  const style = compose(region.basemapProvider ? usgsStyle("atlas") : atlasStyle(), "atlas", {...overlays, config});
+  const style = compose(atlasStyle(), "atlas", {...overlays, config});
   expect(validateStyleMin(style).map(e => e.message)).toEqual([]);
   expect(style.sources.terrain).toMatchObject({type:"raster-dem", bounds:config.elevation!.bounds});
   expect(style.sources.hillshade).toEqual(style.sources.terrain);
@@ -42,12 +44,12 @@ it.each(REGION_LIST)("keeps Atlas relief global and 3D terrain regional for $id"
   });
   expect(style.sources["atlas-dem"]).not.toHaveProperty("bounds");
   expect(style.sources.openfreemap).toEqual(atlasStyle().sources.openfreemap);
-  expect(style.layers.slice(3,7)).toEqual(atlasStyle().layers.slice(3));
+  expect(style.layers.slice(3,8)).toEqual(atlasStyle().layers.slice(3,8));
   const ids = style.layers.map(l => l.id);
   for (const id of ["france-fill", "ava-region-fill", "priorat-fill", "region-origin-label"]) {
     expect(ids.indexOf(id), id).toBeGreaterThan(ids.indexOf("atlas-borders"));
   }
-  expect(JSON.stringify(style.sources)).not.toMatch(/PLAN\.IGN|us-topo|es-plan|cat-plan|world-imagery/);
+  expect(JSON.stringify(style.sources)).not.toMatch(/\/ign\/|world-imagery/);
   expect(style.layers.slice(0,3)).toMatchObject([
     {type:"background", paint:{"background-color":"#f3ede2"}},
     {type:"color-relief", source:"atlas-dem", paint:{"color-relief-opacity":0.19}},
@@ -56,16 +58,15 @@ it.each(REGION_LIST)("keeps Atlas relief global and 3D terrain regional for $id"
   expect(style.sky?.["sky-color"]).toBe("#d6d1c5");
 });
 
-it.each(["atlas", "plan", "satellite"] as const)("pairs boundaries and harmonizes lettering on %s", base => {
+it.each(["atlas", "satellite"] as const)("pairs boundaries and harmonizes lettering on %s", base => {
   const sat = base === "satellite";
-  const style = compose(sat ? satelliteStyle() : base === "atlas" ? atlasStyle() : {version:8,sources:{},layers:[]}, base, overlays);
+  const style = compose(sat ? satelliteStyle() : atlasStyle(), base, overlays);
   expect(style.sources.openfreemap).toMatchObject({type:"vector", url:"https://tiles.openfreemap.org/planet"});
-  expect(style.layers.filter(l => l.type === "fill-extrusion").map(l => l.id)).toEqual(
-    base === "atlas" ? ["buildings-3d"] : ["buildings-3d","bati-3d"]);
+  expect(style.layers.filter(l => l.type === "fill-extrusion").map(l => l.id)).toEqual(["buildings-3d"]);
   // Allow basemap reference lines and profiles, but no wine outlines in overview.
   expect(style.layers.filter(l => l.type === "line" && (l.minzoom ?? 0) < OUTLINE_ZOOM)
     .map(l => l.id).filter(id => !/^(river-line|profile-.+|.+-river(-hit)?)$/.test(id))).toEqual(
-      base === "atlas" ? ["atlas-coastline", "atlas-rivers", "atlas-borders"] : []);
+      base === "atlas" ? ["atlas-coastline", "atlas-rivers", "atlas-borders", "atlas-roads"] : []);
   const halo = sat ? PALETTE.charcoal : PALETTE.ivory;
   for (const id of ["aoc","bx","rh","france","barolo-boundary","piemonte-mga-geography","ava","cp-commune","priorat"]) {
     const i = style.layers.findIndex(l => l.id === id+"-outline");
@@ -86,12 +87,11 @@ it.each(["atlas", "plan", "satellite"] as const)("pairs boundaries and harmonize
     expect(layer("france-outline"+suffix)).toMatchObject({"source-layer":"areas", minzoom:10, maxzoom:12});
     expect(layer("france-detail-outline"+suffix)).toMatchObject({"source-layer":"outlines", minzoom:12});
   }
-  expect(layer("lr-basin-geography-fill")).toMatchObject({minzoom:9,paint:{"fill-opacity":0}});
+  expect(layer("lr-basin-geography-fill")).toMatchObject({minzoom:10,paint:{"fill-opacity":0}});
   expect(layer("priorat-paratge-label")?.layout).toMatchObject({"text-font":[TYPE.italic]});
   expect(layer("cp-cru-label")?.layout).toMatchObject({"text-font":[TYPE.bold]});
   if (sat) {
     expect(layer("world-imagery")?.paint).toMatchObject({"raster-saturation":-0.18});
-    expect(layer("ortho")?.paint).not.toHaveProperty("raster-saturation");
   }
 });
 
@@ -108,14 +108,11 @@ it("dims context once, preserves the selection overlay and restores the slider b
   expect(style.layers.find(l=>l.id==="selection-fill")?.paint).toMatchObject({"fill-opacity":0.22});
 });
 
-it.each(["plan", "satellite"] as const)("keeps regional relief sources on %s", base => {
-  const style = compose(base === "satellite" ? satelliteStyle() : {version:8,sources:{},layers:[]}, base, overlays);
-  expect(style.sources.hillshade).toEqual(style.sources.terrain);
-  const shade = style.layers.find(l => l.id === "hillshade");
-  if (base === "plan") expect(shade).toMatchObject({source:"hillshade"});
-  else expect(shade).toBeUndefined();
-  expect(style.sources).not.toHaveProperty("atlas-dem");
-  expect(style.layers.some(l => l.id.startsWith("atlas-"))).toBe(false);
+it("shades satellite and Atlas from one global source each, with the regional DEM only for 3D", () => {
+  const satellite = compose(satelliteStyle(), "satellite", overlays), atlas = compose(atlasStyle(), "atlas", overlays);
+  expect(satellite.layers.some(l => l.id === "hillshade" || l.id.startsWith("atlas-"))).toBe(false);
+  expect(satellite.sources).not.toHaveProperty("atlas-dem");
+  expect(atlas.layers.filter(l => l.type === "hillshade").map(l => [l.id, l.source])).toEqual([["hillshade", "atlas-dem"]]);
 });
 
 it("evaluates graded zoom stops at the requested percentage in MapLibre", () => {
@@ -182,7 +179,7 @@ for (const lang of ["ko", "en", "ja"] as const) {
           const ava = r.appellationKind === "ava";
           const fill = ava ? "ava-region-fill" : r.id+"-boundary-fill";
           expect(opacity(fill,{region:r.id}), r.id).toBeCloseTo(sat ? .43 : .53);
-          expect(opacity(fill,{region:r.id},9)).toBeCloseTo(ava ? .42 : r.boundary?.overlapping ? .05 : r.originClassification ? .035 : .26);
+          expect(opacity(fill,{region:r.id},10)).toBeCloseTo(ava ? .42 : r.boundary?.overlapping ? .05 : r.originClassification ? .035 : .26);
           const detail = style.layers.find(l => l.id === (ava ? "ava-parent-label" : r.id+"-boundary-label"));
           // Catch-alls without outlines name their places at once; elsewhere the region's own name comes first.
           if (r.boundary?.labelMinzoom != null) expect(detail?.minzoom, r.id).toBeLessThan(zoom);

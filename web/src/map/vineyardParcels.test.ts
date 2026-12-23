@@ -62,5 +62,5 @@ it("reads parcel tiles from the tile host when one is configured", () => {
 
 it("uses colours that no appellation or soil has", () => {
   const taken = [...Object.values(PALETTE), JSON.stringify(REGIONS)].join(" ");
-  for (const base of ["satellite", "atlas", "plan"] as const) expect(taken).not.toContain(parcelColor(base));
+  for (const base of ["satellite","atlas"] as const) expect(taken).not.toContain(parcelColor(base));
 });

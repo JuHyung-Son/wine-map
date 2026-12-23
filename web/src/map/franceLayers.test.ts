@@ -1,9 +1,8 @@
 import { afterEach, expect, it } from "vitest";
 import { validateStyleMin } from "@maplibre/maplibre-gl-style-spec";
 import { setLocale } from "../locale";
-import { FRANCE_CRU_LABEL_ZOOM, FRANCE_OUTLINE_ZOOM, FRANCE_OVERVIEW_END, franceStyle } from "./franceLayers";
+import { FRANCE_OUTLINE_ZOOM, FRANCE_OVERVIEW_END, franceStyle } from "./franceLayers";
 import { BEAUJOLAIS_CRUS } from "../regions";
-import { emptyIGNTile, expandedIGNBounds } from "./retry";
 import { visibleLegendRows } from "./legend";
 
 afterEach(() => setLocale("ko", false));
@@ -13,7 +12,7 @@ it("does not mount the vector source or overview anchors without a catalogue", (
 });
 
 it("uses one bounds-limited vector source, two label scales and valid MapLibre selection styles", () => {
-  for (const base of ["satellite", "plan"] as const) {
+  for (const base of ["satellite", "atlas"] as const) {
     const style = franceStyle(true, true, ["montpeyroux"], base);
     const layer = (id: string) => style.layers.find(l => l.id === id)!;
     expect(Object.values(style.sources).filter(s => s.type === "vector")).toHaveLength(1);
@@ -25,7 +24,7 @@ it("uses one bounds-limited vector source, two label scales and valid MapLibre s
     expect(layer("france-pick-fill")).toMatchObject({ filter: ["in", ["get", "id"], ["literal", ["montpeyroux"]]] });
     expect(validateStyleMin({ version: 8, glyphs: "/fonts/{fontstack}/{range}.pbf", ...style })).toEqual([]);
   }
-  expect(franceStyle(true, false, [], "plan").layers.every(l => l.layout?.visibility === "none")).toBe(true);
+  expect(franceStyle(true, false, [], "atlas").layers.every(l => l.layout?.visibility === "none")).toBe(true);
 });
 
 it("uses localized region names with one overview anchor per new region", () => {
@@ -43,40 +42,21 @@ it("uses localized region names with one overview anchor per new region", () => 
 
 it("only lists visible French regions and only names the Grand Cru legend at its detail scale", () => {
   const visible = { layers: ["france-fill"], avaRegions: [], franceRegions: ["alsace"] };
-  const overview = visibleLegendRows(visible, "plan", {});
+  const overview = visibleLegendRows(visible, "atlas", {});
   expect(overview[0].items).toEqual([["#c99850", "알자스"]]);
-  const detail = visibleLegendRows({ ...visible, franceDetail: true, franceGrandCru: true }, "plan", {});
+  const detail = visibleLegendRows({ ...visible, franceDetail: true, franceGrandCru: true }, "atlas", {});
   expect(detail[0].items).toEqual([["#aa7a3c", "알자스"], ["#e8bf69", "그랑 크뤼 AOC"]]);
 });
 
-it("colours and names the ten Beaujolais crus from the region view on, and lists them only when visible", () => {
+it("colours the ten Beaujolais crus from the sub-region tier on, and lists them only when visible", () => {
   expect(BEAUJOLAIS_CRUS.items).toHaveLength(10);
   const style = franceStyle(true, true, [], "satellite");
   const fill = style.layers.find(l => l.id === "france-fill")!;
-  const overview = JSON.stringify((fill.paint as Record<string, unknown>)["fill-color"]);
-  expect(overview).toContain(BEAUJOLAIS_CRUS.color);
-  expect(overview.indexOf(BEAUJOLAIS_CRUS.color)).toBeLessThan(overview.indexOf(String(FRANCE_OVERVIEW_END)));
-  const label = style.layers.find(l => l.id === "france-cru-overview-label")!;
-  expect([label.minzoom, label.maxzoom]).toEqual([FRANCE_CRU_LABEL_ZOOM, FRANCE_OVERVIEW_END]);
-  const source = style.sources["france-cru-overview"];
-  if (source.type !== "geojson" || typeof source.data === "string" || source.data?.type !== "FeatureCollection") throw new Error("not a cru source");
-  expect(source.data.features.map(f => f.properties?.name)).toEqual(BEAUJOLAIS_CRUS.items.map(c => c.name));
+  const [step, zoom, overview, end, detail] = (fill.paint as Record<string, unknown[]>)["fill-color"];
+  expect([step, zoom, end]).toEqual(["step", ["zoom"], FRANCE_OVERVIEW_END]);
+  expect(JSON.stringify(overview)).not.toContain(BEAUJOLAIS_CRUS.items[0].id);
+  expect(JSON.stringify(detail)).toContain(BEAUJOLAIS_CRUS.items[0].id);
   const visible = { layers: ["france-fill"], avaRegions: [], franceRegions: ["beaujolais"] };
-  expect(visibleLegendRows(visible, "plan", {})[0].items).toEqual([["#cf907e", "보졸레"]]);
-  expect(visibleLegendRows({ ...visible, franceCru: true }, "plan", {})[0].items).toEqual([["#cf907e", "보졸레"], [BEAUJOLAIS_CRUS.color, "크뤼 AOC"]]);
-});
-
-it("does not issue IGN requests from gaps in the expanded style bounds", () => {
-  const mk = (route: string, lon: number, lat: number, ext: string) => {
-    const n = 1 << 16;
-    const x = Math.floor((lon + 180) / 360 * n);
-    const y = Math.floor((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n);
-    return `http://localhost/ign/${route}/16/${x}/${y}.${ext}`;
-  };
-  expect(expandedIGNBounds).toEqual([-4.5, 41.24, 9.76, 50]);
-  expect(emptyIGNTile(mk("tms/PLAN.IGN", 7.47, 48.48, "pbf"))).toBeUndefined();
-  expect(emptyIGNTile(mk("wmts/ORTHOIMAGERY.ORTHOPHOTOS", 9.05, 42.15, "jpg"))).toBeUndefined();
-  expect(emptyIGNTile(mk("tms/PLAN.IGN", 2.35, 48.85, "pbf"))).toBe("vector");
-  expect(emptyIGNTile(mk("wmts/ORTHOIMAGERY.ORTHOPHOTOS", 7.7, 42.4, "jpg"))).toBe("raster");
-  expect(emptyIGNTile("http://localhost/ign/styles/PLAN.IGN/standard.json")).toBeUndefined();
+  expect(visibleLegendRows(visible, "atlas", {})[0].items).toEqual([["#cf907e", "보졸레"]]);
+  expect(visibleLegendRows({ ...visible, franceCru: true }, "atlas", {})[0].items).toEqual([["#cf907e", "보졸레"], [BEAUJOLAIS_CRUS.color, "크뤼 AOC"]]);
 });

@@ -20,7 +20,7 @@ export function attachCanopy(map: MLMap, url: string, status: (value: Status) =>
       const id = `${CANOPY_ID}-${tile.id}`;
       const existing = active.get(id);
       if (existing) {
-        if (existing.data && !map.getLayer(id)) map.addLayer(canopyLayer(existing.data,id),map.getLayer("bati-3d") ? "bati-3d" : undefined);
+        if (existing.data && !map.getLayer(id)) map.addLayer(canopyLayer(existing.data,id),map.getLayer("buildings-3d") ? "buildings-3d" : undefined);
         continue;
       }
       const item: { request: AbortController; data?: CanopyData; failed?: boolean } = {request:new AbortController()};

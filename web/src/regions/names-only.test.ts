@@ -60,7 +60,7 @@ describe("regions whose boundaries have no open licence", () => {
     const { layers } = regionBoundaries(regions, true);
     const zoom = (id: string) => layers.find(l => l.id === `${id}-boundary-label`)!.minzoom;
     expect([zoom("new-zealand"), zoom("south-africa"), zoom("marlborough"), zoom("stellenbosch")]).toEqual([4, 4, 7, 7]);
-    expect(geographicalBoundaries(regions, true).layers.find(l => l.id === "stellenbosch-wards-geography-label")!.minzoom).toBe(8);
+    expect(geographicalBoundaries(regions, true).layers.find(l => l.id === "stellenbosch-wards-geography-label")!.minzoom).toBe(10);
   });
 
   it("keeps no highlight for a name, which has no outline", () => {

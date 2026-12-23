@@ -1,5 +1,5 @@
 // Mirrors the Source Sans Pro glyph ranges used by the map (ours and the
-// Plan IGN style) from the IGN Géoplateforme into public/fonts, so labels do
+// former Plan IGN style) from the IGN Géoplateforme into public/fonts, so labels do
 // not wait on a third-party glyph server. Source Sans Pro is SIL OFL 1.1.
 // Hangul is not mirrored: MapLibre draws it from local system fonts.
 //   node scripts/fetch-glyphs.mjs

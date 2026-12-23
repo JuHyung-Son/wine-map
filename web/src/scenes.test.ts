@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { readScene, sceneURL, readScenes, writeScenes, type Scene } from './scenes';
 import { DEFAULT_LAYERS } from './map/extraLayers';
-const scene: Scene = {camera:{center:[4.95,47.18],zoom:13.5,bearing:17,pitch:40},region:'burgundy',basemap:'plan',analysis:'slope',layers:{...DEFAULT_LAYERS,soil:true,soilOpacity:.4},terrain:true,lang:'en'};
+const scene: Scene = {camera:{center:[4.95,47.18],zoom:13.5,bearing:17,pitch:40},region:'burgundy',basemap:"atlas",analysis:'slope',layers:{...DEFAULT_LAYERS,soil:true,soilOpacity:.4},terrain:true,lang:'en'};
 it('round trips scenes with and without selection, excluding private names and unrelated query parameters', () => {
  for (const s of [scene,{...scene,item:{kind:'climat' as const,id:'romanee-conti'}}]) {
   const url=new URL(sceneURL('https://winegis.com/?secret=value&debug',s));
@@ -57,7 +57,7 @@ it('preserves older scenes missing the new vineyard switch without accepting mal
  const url=new URL(sceneURL('https://winegis.com',scene));
  const state=JSON.parse(url.searchParams.get('scene')!);delete state.layers.vineyards;delete state.layers.parcels;
  url.searchParams.set('scene',JSON.stringify(state));
- expect(readScene(url.search)?.layers).toMatchObject({vineyards:true,parcels:true});
+ expect(readScene(url.search)?.layers).toMatchObject({vineyards:true,parcels:false});
  state.layers.vineyards='false';url.searchParams.set('scene',JSON.stringify(state));
  expect(readScene(url.search)).toBeNull();
 });
@@ -103,7 +103,7 @@ it('round-trips a dated 2D scene and drops an unknown effect level', () => {
 
 it('reads pre-overlay v1 links and ignores invalid extensions independently', () => {
   const query = new URLSearchParams('lang=en&view=4.95,47.18,13.5,17,40&terrain=1');
-  const legacy = {v:1, region:'burgundy', basemap:'plan', analysis:'slope',
+  const legacy = {v:1, region:'burgundy', basemap:"atlas", analysis:'slope',
     layers:{grades:true, lieuxdits:true, soil:true, soilOpacity:.4, hydro:false, domaines:true}};
   query.set('scene', JSON.stringify(legacy));
   expect(readScene(query.toString())).toEqual(scene);

@@ -5,7 +5,7 @@ import {setLocale,translate} from '../locale';
 afterEach(()=>setLocale('ko'));
 it('does not use the navigation region or show empty legends',()=>{
  expect(visibleLegendRows(EMPTY_LEGEND,'satellite',{})).toEqual([]);
- const rows=visibleLegendRows({layers:['ava-outline'],avaRegions:['napa','sonoma']},'plan',{});
+ const rows=visibleLegendRows({layers:['ava-outline'],avaRegions:['napa','sonoma']},"atlas",{});
  expect(rows.map(r=>r.name)).toEqual(['AVA']);
  expect(rows[0].items).toEqual([['#b46149','나파 밸리'],['#c99850','소노마']]);
 });
@@ -64,7 +64,7 @@ it('combines visible DOCG colours without merging them into administrative bound
  expect(single[0].items).toEqual([['#c47b62','Barolo DOCG']]);
 });
 it('uses the same Etna reference colour in map and legend, not a DOC classification colour',()=>{
- for(const base of ['satellite','plan'] as const){
+ for(const base of ['satellite',"atlas"] as const){
   const rows=visibleLegendRows({layers:['etna-contrada-geography-fill'],avaRegions:[]},base,{});
   expect(rows).toHaveLength(1);
   expect(rows[0].items).toEqual([['#c99850','≈ 재구성 참고 구역']]);
@@ -78,16 +78,16 @@ it('queries only active layers and counts only groups rendered inside the viewpo
   getLayer:(id:string)=>{
    if(id==='aoc-fill')return {isHidden:()=>true};
    if(id==='rioja-municipal-boundary-outline')return {isHidden:(zoom:number)=>zoom<11};
-   if(['italy-context-fill','ribera-boundary-fill','rioja-boundary-outline'].includes(id))return {isHidden:()=>false};
+   if(['ribera-boundary-fill','rioja-boundary-outline'].includes(id))return {isHidden:()=>false};
   },
   getStyle:()=>({sources:{}}),
   queryRenderedFeatures:({layers}:{layers:string[]})=>{
-   expect(layers.sort()).toEqual(['italy-context-fill','ribera-boundary-fill','rioja-boundary-outline']);
+   expect(layers.sort()).toEqual(['ribera-boundary-fill','rioja-boundary-outline']);
    return layers.filter(id=>!id.startsWith('ribera')).map(id=>({layer:{id}}));
   },
  } as unknown as MLMap;
- const rows=visibleLegendRows(readVisibleLegend(map),'plan',{});
- expect(rows.map(r=>r.name).sort()).toEqual(['DOCa·지역 경계','행정 참고 경계']);
+ const rows=visibleLegendRows(readVisibleLegend(map),"atlas",{});
+ expect(rows.map(r=>r.name).sort()).toEqual(['DOCa·지역 경계']);
  expect(rows.every(r=>r.overview)).toBe(true);
 });
 
@@ -108,7 +108,7 @@ it('matches the five Great Southern fills, labels and story links to the GI cata
   expect(unit).toMatchObject({origin_id:'great-southern',name:area.name,boundary:{approx:false,license:'CC-BY-4.0'}});
   expect(unit?.sources).toContainEqual(expect.objectContaining({url:area.story_url,type:'secondary'}));
  }
- for(const base of ['plan','satellite'] as const) {
+ for(const base of ["atlas",'satellite'] as const) {
   const rows=visibleLegendRows({layers:['great-southern-subregions-geography-fill'],avaRegions:[]},base,{});
   expect(rows[0].items).toEqual(areas.map(a=>[SOURCE_COLORS[a.color],a.name]));
  }

@@ -92,11 +92,11 @@ try {
   await page.screenshot({path:`${out}/${width}-${lang}-layers.png`});
   await page.keyboard.press('Escape');assert.equal(await page.locator('.kept-highlights').isVisible(),width===1440);
   if(lang==='ko') {
-   await page.locator('.layer-tile').click();await page.locator('.layer-card .layer-group button').filter({hasText:/^지도$/}).click();await page.keyboard.press('Escape');await idle();
+   await page.locator('.layer-tile').click();await page.locator('.layer-card .layer-group button').filter({hasText:/^아틀라스$/}).click();await page.keyboard.press('Escape');await idle();
    await selectRegion(page, '보르도', width===390);await idle();
-   assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'plan');
+   assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'atlas');
    assert.equal(await page.locator('html').getAttribute('lang'),'ko');
-   await page.reload();await idle();assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'plan');
+   await page.reload();await idle();assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'atlas');
    await page.screenshot({path:`${out}/${width}-bordeaux-reload.png`});
   }
   assert.deepEqual(errors,[]);results.push({width,lang,passed:true});await page.close();

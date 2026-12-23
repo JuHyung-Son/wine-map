@@ -5,7 +5,6 @@ import { ITALY_ORIGIN_EXAMPLES } from "./italy";
 import { setLocale, translate } from "./locale";
 import { REGION_LIST } from "./regions";
 import { MAX_BOUNDS } from "./map/style";
-import { regionalBackgrounds } from "./map/regionBoundaryLayers";
 import { RegionInfoPanel } from "./components/RegionInfoPanel";
 import { readScene, sceneURL, type Scene } from "./scenes";
 import { DEFAULT_LAYERS } from "./map/extraLayers";
@@ -82,15 +81,6 @@ describe("Italian map exploration", () => {
       expect(y).toBeGreaterThan(s); expect(y).toBeLessThan(n);
     }
   });
-  it("shares one attributed plan source independent of navigation selection", () => {
-    const plan = regionalBackgrounds(regions,"plan");
-    expect(Object.keys(plan.sources)).toEqual(["italy-plan"]);
-    expect(plan.layers).toEqual([{id:"italy-plan", type:"raster", source:"italy-plan"}]);
-    expect(plan.sources["italy-plan"]).toMatchObject({
-      type:"raster", tiles:["/ign/maps/italy-plan/{z}/{x}/{y}"], maxzoom:19,
-      attribution:expect.stringContaining("https://www.openstreetmap.org/copyright"),
-    });
-  });
   it("renders the same independent fields and data limitations in the map panel in both languages", () => {
     for (const lang of ["ko", "en"] as const) {
       setLocale(lang);
@@ -109,7 +99,7 @@ describe("Italian map exploration", () => {
   it("round trips region selections through the existing scene contract", () => {
     for (const r of regions) {
       const scene:Scene = {region:r.id, camera:{center:r.overviewLabels![0].center,zoom:11,pitch:0,bearing:0},
-        basemap:"plan",analysis:"none",terrain:false,lang:"en",layers:DEFAULT_LAYERS};
+        basemap:"atlas",analysis:"none",terrain:false,lang:"en",layers:DEFAULT_LAYERS};
       expect(readScene(new URL(sceneURL("https://winegis.com",scene)).search)).toEqual(scene);
     }
   });

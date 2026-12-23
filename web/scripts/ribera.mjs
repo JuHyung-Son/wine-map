@@ -9,7 +9,7 @@ try{
  for(const width of [1440,390]) for(const lang of ['ko','en']){
   const p=await browser.newPage({viewport:{width,height:900}}),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
-  const background=lang==='ko'?'satellite':'plan';
+  const background=lang==='ko'?'satellite':'atlas';
   await p.addInitScript(b=>localStorage.setItem('winegis.basemap',b),background);
   await p.goto(`${base}/?debug&lang=${lang}`);
   await p.waitForFunction(()=>window.__map?.getLayer('ribera-boundary-fill'),null,{timeout:90000});
@@ -34,7 +34,7 @@ try{
   assert.ok(target,'clickable Ribera producer');
   await p.mouse.click(target.x,target.y);
   await p.locator('.place h2').waitFor();
-  await p.waitForFunction(()=>window.__map.isSourceLoaded('spain-base'),null,{timeout:90000});
+  await p.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:90000});
   await p.screenshot({path:`.tmp/shots/ribera/${width}-${lang}.png`});
   await p.reload();
   await p.waitForFunction(()=>window.__map?.getLayer('ribera-boundary-fill'),null,{timeout:90000});

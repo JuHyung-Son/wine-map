@@ -1,6 +1,6 @@
 // Command great-southern-terrain packs Mapzen Terrarium PNGs for Australian GIs.
 // Run from the repository root with go run ./cmd/great-southern-terrain.
-// Append barossa adelaide-hills hunter to build those archives instead.
+// Append barossa adelaide-hills hunter, or us-ava, to build those archives instead.
 // Rerunning resumes from the validated PNGs in .data/great-southern-terrarium.
 package main
 
@@ -20,19 +20,28 @@ import (
 	"sync"
 	"time"
 
+	"github.com/paulmach/orb"
+	"github.com/paulmach/orb/geojson"
 	"github.com/protomaps/go-pmtiles/pmtiles"
 
 	"winemap/internal/tiles"
 )
 
 const (
+	downloads = 48 // parallel requests
+
 	cache  = ".data/great-southern-terrarium"
 	source = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/"
 )
 
 // maxZooms stops wide extents early (the whole of Germany at z13 would be about 40,000 tiles) and
 // Portugal and Madeira at the detail of the 25 m EU-DEM. web/src/regions/*.ts sets the same maxzoom.
-var maxZooms = map[string]uint8{"germany": 11, "portugal": 12, "madeira": 12, "mendoza": 12, "chile-wine": 11, "argentina-wine": 10, "south-africa": 11, "france-base": 12}
+var maxZooms = map[string]uint8{"germany": 11, "portugal": 12, "madeira": 12, "mendoza": 12, "chile-wine": 11, "argentina-wine": 10, "south-africa": 11, "us-ava": 10, "france-base": 12}
+
+// detailWindows limits the last zoom of a very wide extent to boxes around the areas in a GeoJSON file.
+// The server and the tile Worker upsample the zoom below everywhere else. Tiles for the contiguous states
+// come to about 410 MB up to z9; z10 adds 870 MB for all of them, or 150 MB around the AVAs.
+var detailWindows = map[string]string{"us-ava": "content/us-avas.geojson"}
 
 func main() {
 	regions := os.Args[1:]
@@ -64,6 +73,7 @@ func main() {
 		"swartland":      {17.6, -34.2, 19.5, -32.5},
 		"walker-bay":     {18.6, -35.1, 20.1, -33.8},
 		"south-africa":   {16, -35.3, 33.4, -21.7},
+		"us-ava":         {-125, 24.5, -66.9, 49.4},
 		"france-base":    {-2.07, 41.40, 9.60, 49.42}, // Input of cmd/france-terrain-unified, not served.
 	}
 	for _, region := range regions {
@@ -84,31 +94,26 @@ func build(region string, bounds [4]float64) error {
 			return err
 		}
 	}
-	var addresses []tiles.Tile
 	maxzoom, ok := maxZooms[region]
 	if !ok {
 		maxzoom = 13
 	}
-	for z := uint8(5); z <= maxzoom; z++ {
-		x0, y0, x1, y1 := tiles.Range(z, bounds[0], bounds[1], bounds[2], bounds[3])
-		if region == "france-base" && z > 5 {
-			// Four of these make one 512 px tile of the zoom below, so cover those whole.
-			x0, y0, x1, y1 = tiles.Range(z-1, bounds[0], bounds[1], bounds[2], bounds[3])
-			x0, y0, x1, y1 = 2*x0, 2*y0, 2*x1+1, 2*y1+1
-		}
-		for x := x0; x <= x1; x++ {
-			for y := y0; y <= y1; y++ {
-				addresses = append(addresses, tiles.Tile{Z: z, X: x, Y: y})
-			}
+	var windows [][4]float64
+	if path := detailWindows[region]; path != "" {
+		var err error
+		if windows, err = polygonBoxes(path, bounds); err != nil {
+			return err
 		}
 	}
+	addresses := addressList(bounds, maxzoom, windows, region == "france-base")
 	log.Printf("Checking %d tiles", len(addresses))
-	client := &http.Client{Timeout: 30 * time.Second}
+	// The default transport keeps two idle connections per host, so most requests would reconnect.
+	client := &http.Client{Timeout: 30 * time.Second, Transport: &http.Transport{MaxIdleConnsPerHost: downloads}}
 	jobs := make(chan tiles.Tile)
 	var workers sync.WaitGroup
 	var failures []error
 	var mu sync.Mutex
-	for range 16 {
+	for range downloads {
 		workers.Go(func() {
 			for t := range jobs {
 				if err := ensureTile(client, t); err != nil {
@@ -168,6 +173,70 @@ func build(region string, bounds [4]float64) error {
 	}
 	log.Printf("%s: %d tiles, z%d–%d, bounds %v", output, w.Count(), w.MinZoom, w.MaxZoom, bounds)
 	return nil
+}
+
+// addressList covers bounds at every zoom from z5, except that windows, if any, replace bounds at maxzoom.
+// wholeParents widens each zoom above z5 to all four children of the tiles of the zoom below.
+func addressList(bounds [4]float64, maxzoom uint8, windows [][4]float64, wholeParents bool) []tiles.Tile {
+	var list []tiles.Tile
+	seen := map[tiles.Tile]bool{}
+	for z := uint8(5); z <= maxzoom; z++ {
+		boxes := [][4]float64{bounds}
+		if z == maxzoom && len(windows) > 0 {
+			boxes = windows
+		}
+		for _, b := range boxes {
+			x0, y0, x1, y1 := tiles.Range(z, b[0], b[1], b[2], b[3])
+			if wholeParents && z > 5 {
+				// Four of these make one 512 px tile of the zoom below, so cover those whole.
+				x0, y0, x1, y1 = tiles.Range(z-1, b[0], b[1], b[2], b[3])
+				x0, y0, x1, y1 = 2*x0, 2*y0, 2*x1+1, 2*y1+1
+			}
+			for x := x0; x <= x1; x++ {
+				for y := y0; y <= y1; y++ {
+					if t := (tiles.Tile{Z: z, X: x, Y: y}); !seen[t] {
+						seen[t] = true
+						list = append(list, t)
+					}
+				}
+			}
+		}
+	}
+	return list
+}
+
+// polygonBoxes returns the box of every polygon of a GeoJSON file that meets bounds, 0.1° wider on
+// each side and clipped to bounds.
+func polygonBoxes(path string, bounds [4]float64) ([][4]float64, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	fc, err := geojson.UnmarshalFeatureCollection(data)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	var boxes [][4]float64
+	for _, f := range fc.Features {
+		var polygons orb.MultiPolygon
+		switch g := f.Geometry.(type) {
+		case orb.Polygon:
+			polygons = orb.MultiPolygon{g}
+		case orb.MultiPolygon:
+			polygons = g
+		}
+		for _, p := range polygons {
+			b := p.Bound().Pad(0.1)
+			box := [4]float64{max(b.Min[0], bounds[0]), max(b.Min[1], bounds[1]), min(b.Max[0], bounds[2]), min(b.Max[1], bounds[3])}
+			if box[0] < box[2] && box[1] < box[3] {
+				boxes = append(boxes, box)
+			}
+		}
+	}
+	if len(boxes) == 0 {
+		return nil, fmt.Errorf("%s: no polygons inside %v", path, bounds)
+	}
+	return boxes, nil
 }
 
 // despike replaces cells more than four cell widths above or below the median of their 9×9

@@ -3,8 +3,14 @@ import type { ExpressionSpecification as Expr, LayerSpecification } from "maplib
 // Country fitBounds is capped at z6.9. Switch to individual denominations at z7.
 export const REGION_NAMES_END = 7;
 export const overviewOpacity = (satellite: boolean) => satellite ? 0.43 : 0.53;
-export const REGION_DETAIL_ZOOM = 9;
-export const OUTLINE_ZOOM = 10;
+/**
+ * Zoom tiers, the same in every country (AGENTS.md, 통합 지도 표준):
+ * below REGION_DETAIL_ZOOM only whole regions, from it the official sub-regions (AOC, MGA, UGA, AVA…),
+ * from VINEYARD_ZOOM single vineyards and parcels.
+ */
+export const REGION_DETAIL_ZOOM = 10;
+export const VINEYARD_ZOOM = 12;
+export const OUTLINE_ZOOM = REGION_DETAIL_ZOOM;
 
 export const BURGUNDY_PALETTE = {
   straw: "#d9c89e", ochre: "#c99850", clay: "#b46149", wine: "#7a1631",

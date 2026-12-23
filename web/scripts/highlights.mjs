@@ -9,9 +9,9 @@ const browser=await launch();
 mkdirSync('.tmp/shots/highlights',{recursive:true});
 try {
  for(const [lang,labels] of Object.entries({
-  ko:{napa:'나파 밸리',bordeaux:'보르도',burgundy:'부르고뉴',remove:'강조 해제',layers:'레이어',map:'지도'},
-  en:{napa:'Napa Valley',bordeaux:'Bordeaux',burgundy:'Burgundy',remove:'Remove highlight',layers:'Layers',map:'Map'},
-  ja:{napa:'ナパ・ヴァレー',bordeaux:'ボルドー',burgundy:'ブルゴーニュ',remove:'ハイライトを削除',layers:'レイヤー',map:'地図'},
+  ko:{napa:'나파 밸리',bordeaux:'보르도',burgundy:'부르고뉴',remove:'강조 해제',layers:'레이어',map:'아틀라스'},
+  en:{napa:'Napa Valley',bordeaux:'Bordeaux',burgundy:'Burgundy',remove:'Remove highlight',layers:'Layers',map:'Atlas'},
+  ja:{napa:'ナパ・ヴァレー',bordeaux:'ボルドー',burgundy:'ブルゴーニュ',remove:'ハイライトを削除',layers:'レイヤー',map:'アトラス'},
  })) {
   const mobile=lang!=='ko';
   const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:1000}});
@@ -77,10 +77,10 @@ try {
   await selectRegion(page, labels.burgundy, mobile);
   assert.equal(await page.locator('.kept-highlights').count(),0);
   assert.equal(await page.locator('.place-close').count(),0);
-  assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'plan');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'atlas');
   await page.reload();await page.waitForFunction(()=>!!window.__map);
   assert.equal(await page.locator('.kept-highlights').count(),0);
-  assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'plan');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'atlas');
   assert.deepEqual(errors,[]);console.log('PASS retained selections, region reset, desktop-only list, reload',lang);
   await page.close();
  }

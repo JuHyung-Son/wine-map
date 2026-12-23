@@ -4,7 +4,7 @@ const b=await launch();try{
  const p=await b.newPage({viewport:{width:1280,height:900}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto((process.argv[2]??'http://127.0.0.1:8090')+'/?debug&lang=ko');await p.waitForFunction(()=>window.__map?.loaded(),null,{timeout:60000});
  await p.evaluate(()=>{
- const raw={v:1,region:'burgundy',basemap:'plan',analysis:'aspect',layers:{grades:false,lieuxdits:false,soil:false,soilOpacity:.6,hydro:true,domaines:false}};
+ const raw={v:1,region:'burgundy',basemap:'atlas',analysis:'aspect',layers:{grades:false,lieuxdits:false,soil:false,soilOpacity:.6,hydro:true,domaines:false}};
  const q=new URLSearchParams({lang:'en',view:'4.955,47.18,13.4,25,45',terrain:'1',scene:JSON.stringify(raw)});
  localStorage.setItem('winegis.scenes.v1',JSON.stringify({v:2,folders:[{id:'f',name:'Film',film:{ratio:'16:9',shots:{}}}],saved:[{id:'s',name:'Scene',query:'?'+q,folderId:'f'}],lastFolder:'f'}));
  });await p.reload();await p.waitForFunction(()=>window.__map?.loaded()&&window.__map.areTilesLoaded(),null,{timeout:60000});

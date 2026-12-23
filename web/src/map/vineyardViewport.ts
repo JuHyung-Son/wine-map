@@ -1,5 +1,6 @@
 import type {Map as MLMap, GeoJSONSource, LayerSpecification, VectorSourceSpecification} from 'maplibre-gl';
 import type {FeatureCollection} from 'geojson';
+import {VINEYARD_ZOOM} from './cartography';
 import {retrySameOrigin} from './retry';
 import {applyTilesOriginToStyle,resolveTilesOrigin} from './tileOrigin';
 const empty:FeatureCollection={type:'FeatureCollection',features:[]};
@@ -68,7 +69,7 @@ export function vineyardViewportUrl([west,south,east,north]:readonly [number,num
  // Round outward: a rounded edge must not cut into the view.
  const down=(v:number)=>Math.floor(v*1e6)/1e6,up=(v:number)=>Math.ceil(v*1e6)/1e6;
  const bbox=[down(lon(x0)),down(lat(y1)),up(lon(x1)),up(lat(y0))];
- return `/api/us-vineyards?bbox=${bbox.join(',')}&zoom=${z}${z<12?'&area_estimates=1':''}`;
+ return `/api/us-vineyards?bbox=${bbox.join(',')}&zoom=${z}`;
 }
 
 /** Region buttons do not filter data. Only the viewport and layer switch do. */
@@ -86,9 +87,9 @@ export function bindVineyardViewport(map:MLMap, shown:boolean, onError:(failed:b
   const source=map.getSource(SOURCE) as GeoJSONSource | undefined;
   if(!source)return;
   onError(false);
-  // MapLibre itself requests only visible tiles from zoom 9.
+  // MapLibre itself requests tiles only at the zooms where a layer is drawn.
   if(tileset){showTiles(map);return;}
-  const visible=shown && map.getZoom()>=9;
+  const visible=shown && map.getZoom()>=VINEYARD_ZOOM;
   if(!visible)source.setData(empty);
   if(!shown)return;
   const request=new AbortController();controller=request;

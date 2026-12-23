@@ -1,5 +1,5 @@
 // Vineyard parcels (포도밭 필지) of Tuscany, Portugal and California: hidden below zoom 12, drawn in the
-// right place above it on satellite and atlas, explained in the legend, switched by the layer card.
+// right place above it on satellite and atlas, explained in the legend, off until the layer card turns them on.
 //   CHROME=… node web/scripts/vineyard-parcels.mjs [base_url] [out_dir] [tuscany|portugal|california]
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
@@ -35,6 +35,13 @@ async function open(name, set, region) {
       await page.keyboard.press("Escape");
       await page.waitForFunction(id => window.__map.getLayer(id), layer);
     },
+    turnOn: async () => {
+      await page.locator(".layer-tile").click();
+      const box = page.getByRole("checkbox", { name: new RegExp(t.parcels) });
+      assert.equal(await box.isChecked(), false, `${region}: parcels are on by default`);
+      await box.check();
+      await page.keyboard.press("Escape");
+    },
     // Our tiles must arrive; the background gets a limited time.
     view: async ([lng, lat, zoom], extra = {}) => {
       await page.evaluate(camera => window.__map.jumpTo(camera), { center: [lng, lat], zoom, pitch: 0, bearing: 0, ...extra });
@@ -46,7 +53,10 @@ async function open(name, set, region) {
 }
 
 async function checkPlace(name, set, region) {
-  const { page, t, layer, problems, shot, count, basemap, view } = await open(name, set, region);
+  const { page, t, layer, problems, shot, count, basemap, turnOn, view } = await open(name, set, region);
+  await view(set.views[region]);
+  assert.equal(await count(), 0, `${region}: parcels drawn before they are turned on`);
+  await turnOn();
   for (const kind of ["satellite", "atlas"]) {
     await basemap(t[kind]);
     await view(set.views[region]);
@@ -71,8 +81,9 @@ async function checkPlace(name, set, region) {
 
 async function checkZoomAndTerrain(name, set) {
   const [region, center, zoom, bearing] = set.tilt;
-  const { page, t, problems, shot, count, basemap, view } = await open(name, set, region);
+  const { page, t, problems, shot, count, basemap, turnOn, view } = await open(name, set, region);
   await basemap(t.satellite);
+  await turnOn();
   await view(set.far);
   assert.equal(await count(), 0, `${name}: parcels drawn at z${set.far[2]}`);
   await shot("overview-hidden");

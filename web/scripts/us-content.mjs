@@ -14,7 +14,7 @@ try {
  await p.getByRole('combobox',{name:'밭·생산자·뀌베 검색 또는 라벨 해석'}).fill('Durell');
  await p.getByRole('option',{name:/^Durell Vineyard 포도밭/}).click();
  await p.waitForFunction(()=>window.__map?.isStyleLoaded());
- const originalUSGS=await p.evaluate(()=>!!window.__map.getSource('usgs'));
+ const originalImagery=await p.evaluate(()=>!!window.__map.getSource('world-imagery'));
  const panel=p.getByLabel('포도밭 구역 정보');
  await panel.getByRole('heading',{name:'Durell Vineyard',exact:true}).waitFor();
  await panel.getByRole('button',{name:'Durell Vineyard Chardonnay',exact:true}).waitFor();
@@ -24,7 +24,7 @@ try {
  const wine=p.getByLabel('뀌베 정보');await wine.getByRole('heading',{name:'Durell Vineyard Chardonnay',exact:true}).waitFor();
  await wine.getByRole('button',{name:'Durell Vineyard',exact:true}).click();
  await panel.getByRole('heading',{name:'Durell Vineyard',exact:true}).waitFor();
- assert.equal(await p.evaluate(()=>!!window.__map.getSource('usgs')),originalUSGS,'unlocated wine must not switch geographic basemap');
+ assert.equal(await p.evaluate(()=>!!window.__map.getSource('world-imagery')),originalImagery,'unlocated wine must not switch geographic basemap');
  await p.getByRole('button',{name:'English',exact:true}).click();
  assert.doesNotMatch(await p.getByLabel('Vineyard area details').innerText(),/[가-힣]/);
  await p.screenshot({path:'.tmp/shots/us-content-en.png'});

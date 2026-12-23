@@ -46,7 +46,7 @@ export function applySunlight(map: MLMap, state: SunView, base: Basemap, cloud: 
   const direct = 1 - 0.7 * (cloud ?? 0) / 100;
   const strength = night ? 0 : (1 - 0.2 * elevation / 90) * direct;
   const satellite = base === "satellite";
-  // The plan's ordinary relief slot is above its paper wash.
+  // On Atlas the sun relief takes the place of the ordinary relief.
   const before = satellite ? GEOLOGY_LAYERS[0].id : "hillshade";
   if (!map.getLayer(SUN_HILLSHADE_ID)) {
     map.addLayer({

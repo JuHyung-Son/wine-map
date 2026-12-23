@@ -123,7 +123,7 @@
       "steps": [
         "Open /?lang=en&region=languedoc&debug and zoom to 10. The same line is also attached to Roussillon.",
         "The legend has its own row, Languedoc-Roussillon basin (renamed Sud de France), separate from AOC reference boundaries and from South West France.",
-        "Languedoc and Roussillon use French overview names below zoom 9 and AOC labels from zoom 9, without a separate basin label.",
+        "Languedoc and Roussillon use French overview names below zoom 10 and AOC labels from zoom 10, without a separate basin label.",
         "The outline layer lr-basin-geography-outline is solid gold. It is absent below zoom 10 and 2px from zoom 10."
       ],
       "selectors": {

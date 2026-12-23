@@ -13,7 +13,7 @@ const CRU_IDS=new Set(REGION_LIST.flatMap(r=>r.france?.crus?.items.map(i=>i.id)?
 export const EMPTY_LEGEND:VisibleLegend={layers:[],avaRegions:[]};
 const UNIT_LAYERS=new Set(REGION_LIST.flatMap(r=>regionGeographies(r).filter(g=>g.legendOrigins).flatMap(g=>[`${g.id}-geography-fill`,`${g.id}-geography-outline`])));
 const UNIT_FOCUS_ZOOM=12;
-const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.terroir?[`${r.id}-terroir-river`,`${r.id}-terroir-view`]:[]),...(r.municipalBoundary?.legend?[`${r.id}-municipal-boundary-outline`]:[]),...regionGeographies(r).flatMap(g=>[`${g.id}-geography-fill`,`${g.id}-geography-outline`]),...(r.pointLegendLayers??[]),...(r.contextMap?[`${r.contextMap.id}-fill`,`${r.contextMap.id}-label`]:[])])), 'vineyard-fill','vineyard-line','vineyard-dot',...PARCEL_LAYER_IDS,'geol-fill', ...GEOLOGY_LAYERS.map(g=>g.id)];
+const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.terroir?[`${r.id}-terroir-river`,`${r.id}-terroir-view`]:[]),...(r.municipalBoundary?.legend?[`${r.id}-municipal-boundary-outline`]:[]),...regionGeographies(r).flatMap(g=>[`${g.id}-geography-fill`,`${g.id}-geography-outline`]),...(r.pointLegendLayers??[])])), 'vineyard-fill','vineyard-line','vineyard-dot',...PARCEL_LAYER_IDS,'geol-fill', ...GEOLOGY_LAYERS.map(g=>g.id)];
 
 export function readVisibleLegend(map:MLMap):VisibleLegend {
  const zoom=map.getZoom();
@@ -41,17 +41,15 @@ export function readVisibleLegend(map:MLMap):VisibleLegend {
  return {overview:zoom<REGION_DETAIL_ZOOM,layers:[...layers].sort(),avaRegions:[...new Set(avas.map(f=>String(f.properties.region)))].sort(),
   ...(units.length?{unitOrigins:[...new Set(units.map(f=>String(f.properties.origin_id)))].sort()}:{}),
   ...(france.length?{franceRegions:[...new Set(france.map(f=>String(f.properties.region)))].sort(),franceDetail,franceGrandCru:franceDetail&&france.some(f=>f.properties.grand_cru===true),
-   franceCru:france.some(f=>CRU_IDS.has(String(f.properties.id)))}:{})};
+   franceCru:franceDetail&&france.some(f=>CRU_IDS.has(String(f.properties.id)))}:{})};
 }
 
 export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisItems:Record<string,[string,string][]>):LegendRow[] {
  const has=(ids:string[])=>ids.some(id=>visible.layers.includes(id));
  const analysis=Object.keys(analysisItems).find(k=>has([`analysis-${k}`]));
  const rows:LegendRow[]=[];
- const contexts=new Set<string>();
  for(const r of REGION_LIST) {
   if(r.terroir && has([`${r.id}-terroir-river`,`${r.id}-terroir-view`])) rows.push({name:"테루아",title:"테루아",items:terroirLegend,overview:visible.overview});
-  if(r.contextMap&&!contexts.has(r.contextMap.id)&&has([`${r.contextMap.id}-fill`,`${r.contextMap.id}-label`])) {rows.push({...r.contextMap.legend,overview:true});contexts.add(r.contextMap.id);}
   for (const g of regionGeographies(r)) if (has([`${g.id}-geography-fill`,`${g.id}-geography-outline`])) {
    const color = g.color ?? (base==='satellite'?P.chalk:P.umber);
    const {legendOrigins} = g;

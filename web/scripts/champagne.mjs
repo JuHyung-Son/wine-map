@@ -69,14 +69,14 @@ try {
  // Selection must survive language changes without reloading the parcel source.
  await page.getByRole('button',{name:'한국어',exact:true}).click();
  await page.getByRole('button',{name:'레이어',exact:true}).click();
- await page.getByRole('radio',{name:'지도',exact:true}).click();
- await page.waitForFunction(id=>!window.__map.getLayer('ortho') && window.__map.isStyleLoaded() && window.__map.getFilter('cp-pick')[2][1][0]===id,hit.id);
+ await page.getByRole('radio',{name:'아틀라스',exact:true}).click();
+ await page.waitForFunction(id=>!window.__map.getLayer('world-imagery') && window.__map.isStyleLoaded() && window.__map.getFilter('cp-pick')[2][1][0]===id,hit.id);
  assert.ok(await page.evaluate(async()=>(await window.__map.getSource('cp-parcels').getData()).features.length>0));
  await page.getByLabel('코뮌·지적 필지·포도 재배 구역',{exact:true}).uncheck();
  await page.waitForFunction(()=>window.__map.getLayoutProperty('cp-parcel-hit','visibility')==='none' && window.__map.getLayoutProperty('cp-commune-outline','visibility')==='none' && window.__map.getLayoutProperty('cp-commune-label','visibility')==='none');
  await page.getByLabel('코뮌·지적 필지·포도 재배 구역',{exact:true}).check();
  await page.getByRole('radio',{name:'위성',exact:true}).click();
- await page.waitForFunction(()=>window.__map.getLayer('ortho') && window.__map.isStyleLoaded());
+ await page.waitForFunction(()=>window.__map.getLayer('world-imagery') && window.__map.isStyleLoaded());
  await page.getByRole('button',{name:'레이어',exact:true}).click();
  await page.getByLabel('상파뉴 필지 정보').getByRole('button',{name:'닫기',exact:true}).click();
  // Pan to a different commune without selecting it; failed data can be retried.

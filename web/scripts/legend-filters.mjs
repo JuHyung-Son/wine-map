@@ -44,7 +44,7 @@ try {
       page.evaluate(([id, prop]) => window.__map.getPaintProperty(id, prop), [id, property]);
     const mode = page.locator(".legend-mode button");
     await open();
-    for (const style of ["satellite", "plan"]) {
+    for (const style of ["satellite", "atlas"]) {
       console.log(region, style);
       const original = await paint();
       assert.ok(original);

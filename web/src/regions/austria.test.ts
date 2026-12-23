@@ -25,7 +25,7 @@ const files = { wachau, kamptal, kremstal, austria };
 const ids = Object.keys(files) as (keyof typeof files)[];
 const rows = (id: keyof typeof files) => JSON.parse(files[id]).features as Feature[];
 
-it.each(ids)("joins every %s polygon and label to its catalogue entry, inside the camera and basemap bounds", id => {
+it.each(ids)("joins every %s polygon and label to its catalogue entry, inside the camera bounds", id => {
   const region = AUSTRIA_REGIONS[id];
   const origins = ORIGIN_CATALOG.origins.filter(o => o.region_id === id);
   const areas = rows(id).filter(f => f.geometry.type !== "Point").map(f => f.properties);
@@ -33,7 +33,7 @@ it.each(ids)("joins every %s polygon and label to its catalogue entry, inside th
   expect(rows(id).filter(f => f.geometry.type === "Point").map(f => f.properties.label)).toEqual(areas.map(a => a.name));
   for (const area of areas) {
     expect(area).toMatchObject({ origin_id: area.id, label: "", approx: true });
-    for (const box of [region.box, region.planBackground!.bounds, region.satelliteBackground!.bounds]) {
+    for (const box of [region.box]) {
       expect(box[0] <= area.bbox[0] && box[1] <= area.bbox[1] && box[2] >= area.bbox[2] && box[3] >= area.bbox[3], area.id).toBe(true);
     }
   }
@@ -173,5 +173,5 @@ it("outlines a selected Riede of either register", () => {
 it("loads each register as its own file", () => {
   const { sources, layers } = geographicalBoundaries(Object.values(AUSTRIA_REGIONS), true);
   expect(Object.keys(sources).sort()).toEqual(Object.keys(registers).map(id => `${id}-rieden`).sort());
-  for (const id of Object.keys(registers)) expect(layers.find(l => l.id === `${id}-rieden-geography-fill`)?.minzoom).toBe(10);
+  for (const id of Object.keys(registers)) expect(layers.find(l => l.id === `${id}-rieden-geography-fill`)?.minzoom).toBe(12);
 });

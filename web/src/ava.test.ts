@@ -6,7 +6,6 @@ afterEach(()=>setLocale('ko'));
 it('keeps AVA selection in the shared region configuration',()=>{
  for(const id of ['napa','willamette','sonoma'] as const) {
   expect(REGIONS[id].appellationKind).toBe('ava');
-  expect(REGIONS[id].basemapProvider).toBe('usgs');
   expect(REGIONS[id].terrain.analysis).toBe(false);
  }
 });
@@ -30,17 +29,17 @@ it('paints each dissolved region once and keeps original AVAs as hit targets',()
   const parent=layers.find(l=>l.id==='ava-parent-label')!;
   const local=layers.find(l=>l.id==='ava-label')!;
   expect('filter' in parent && parent.filter).toEqual(['boolean',['get','broad'],false]);
-  expect(parent.maxzoom).toBe(10.5);expect(local.minzoom).toBe(8);
+  expect(parent.maxzoom).toBe(10.5);expect(local.minzoom).toBe(10);
   expect(layers.find(l=>l.id==='ava-fill')?.paint).toEqual({'fill-opacity':0});
   const fill=layers.find(l=>l.id==='ava-region-fill')?.paint;
   expect(fill).toMatchObject({'fill-color':['match',['get','region'],'napa','#b46149','sonoma','#c99850','willamette','#a35e71',...Object.values(US_REGIONS).flatMap(r=>[r.id,r.avaColor]),'#a6a09a']});
-  expect(fill).toMatchObject({'fill-opacity':['interpolate',['linear'],['zoom'],8,.43,9,.42,13,.25,17,.1]});
+  expect(fill).toMatchObject({'fill-opacity':['interpolate',['linear'],['zoom'],9,.43,10,.42,13,.25,17,.1]});
   expect(layers.find(l=>l.id==='ava-selected-fill')).toBeUndefined(); // Shared retained selection fill replaces regional stacking.
   expect(avaLayers(REGIONS[id],false,[]).every(l=>l.layout?.visibility==='none')).toBe(true);
  }
 });
 it('uses readable ink on the light basemap and no white hover outline',()=>{
- const layers=avaLayers(REGIONS.napa,true,[],'plan');
+ const layers=avaLayers(REGIONS.napa,true,[],"atlas");
  expect(JSON.stringify(layers.find(l=>l.id==='ava-outline')?.paint)).toContain('["get","region"]');
  expect(JSON.stringify(layers.find(l=>l.id==='ava-label')?.paint)).toContain('"text-halo-color":"#f3ede2"');
  expect(layers.find(l=>l.id==='ava-hover')?.paint).toMatchObject({'line-width':1.6});
@@ -53,7 +52,7 @@ it('keeps fine vineyard outlines thin and uses point-only names',()=>{
  expect(JSON.stringify(layers.find(l=>l.id==='vineyard-line')?.paint)).toContain('12,0.5,17,1.4');
  const label=layers.find(l=>l.id==='vineyard-label')!;
  expect('filter' in label && label.filter).toEqual(['all',['==',['geometry-type'],'Point'],['any',['==',['get','location_method'],'area-estimate'],['>=',['zoom'],['match',['get','region'],'barolo',13,'barbaresco',13,'chianti-classico',13,'etna',13,'montalcino',13,'bolgheri',13,'montepulciano',13,'alto-adige',13,'soave',13,'valpolicella',13,'conegliano-valdobbiadene',13,'franciacorta',13,12]]]]);
- expect(vineyardLayers(false,[],'plan').filter(l=>!['vineyard-pick','vineyard-point-pick'].includes(l.id)).every(l=>l.layout?.visibility==='none')).toBe(true);
+ expect(vineyardLayers(false,[],"atlas").filter(l=>!['vineyard-pick','vineyard-point-pick'].includes(l.id)).every(l=>l.layout?.visibility==='none')).toBe(true);
 });
 
 it("does not hide AVAs when navigating from another region",()=>{
@@ -63,8 +62,8 @@ it("does not hide AVAs when navigating from another region",()=>{
 
 import { vineyardPickFilter } from './map/style';
 it('shows named vineyards before selection and preserves canonical point/outline picks',()=>{
- const layers=vineyardLayers(true,['named-test'],'plan');
- expect(layers.find(l=>l.id==='vineyard-label')?.minzoom).toBe(9);
+ const layers=vineyardLayers(true,['named-test'],"atlas");
+ expect(layers.find(l=>l.id==='vineyard-label')?.minzoom).toBe(12);
  const dot=layers.find(l=>l.id==='vineyard-dot')!;
  expect('filter' in dot && dot.filter).toEqual(['all',['==',['get','location_kind'],'point'],['any',['==',['get','location_method'],'area-estimate'],['>=',['zoom'],['match',['get','region'],'barolo',13,'barbaresco',13,'chianti-classico',13,'etna',13,'montalcino',13,'bolgheri',13,'montepulciano',13,'alto-adige',13,'soave',13,'valpolicella',13,'conegliano-valdobbiadene',13,'franciacorta',13,12]]]]);
  const pick=layers.find(l=>l.id==='vineyard-pick')!;
@@ -73,7 +72,7 @@ it('shows named vineyards before selection and preserves canonical point/outline
 });
 
 it('marks registered estimates on the map and translates their uncertainty notice',()=>{
- const label=vineyardLayers(true,[],'plan').find(l=>l.id==='vineyard-label');
+ const label=vineyardLayers(true,[],"atlas").find(l=>l.id==='vineyard-label');
  expect(JSON.stringify(label?.layout)).toContain('map-registration');
  expect(JSON.stringify(label?.layout)).toContain('≈ ');
  setLocale('en');
@@ -88,7 +87,7 @@ it('translates the county field extent limitation without implying ownership',()
 });
 
 it('distinguishes candidate-area centres from located vineyard estimates',()=>{
- const layers=vineyardLayers(true,[],'plan');
+ const layers=vineyardLayers(true,[],"atlas");
  const label=layers.find(l=>l.id==='vineyard-label');
  const dot=layers.find(l=>l.id==='vineyard-dot');
  expect(JSON.stringify(label?.layout)).not.toContain('? ');

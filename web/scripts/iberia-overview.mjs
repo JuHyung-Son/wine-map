@@ -13,8 +13,7 @@ try{
   await p.waitForFunction(()=>window.__map?.getLayer('world-imagery'),null,{timeout:90000});
   await p.evaluate(()=>window.__map.jumpTo({center:[-1,43],zoom:5.5}));
   await p.waitForFunction(()=>window.__map.isSourceLoaded('world-imagery'),null,{timeout:90000});
-  const raster=await p.evaluate(()=>window.__map.getStyle().layers.filter(l=>l.type==='raster').map(l=>({id:l.id,minzoom:l.minzoom})));
-  for(const id of ['ortho','spain-base','priorat-base'])assert.ok(raster.find(l=>l.id===id)?.minzoom>=10,id+' hidden in overview');
+  assert.deepEqual(await p.evaluate(()=>window.__map.getStyle().layers.filter(l=>l.type==='raster'&&!l.id.startsWith('analysis-')).map(l=>l.id)),['world-imagery']);
   await p.screenshot({path:`.tmp/shots/iberia/overview-${width}-${lang}.png`});
   await p.evaluate(()=>window.__map.jumpTo({center:[-3.8,41.65],zoom:9.5}));
   await p.waitForFunction(()=>window.__map.isSourceLoaded('ribera-boundary'));
@@ -37,7 +36,7 @@ try{
   await p.screenshot({path:`.tmp/shots/iberia/region-${width}-${lang}.png`});
   await p.locator('.place-close').click();
   await p.evaluate(()=>window.__map.jumpTo({center:[-3.8,41.65],zoom:12}));
-  await p.waitForFunction(()=>window.__map.isSourceLoaded('spain-base'),null,{timeout:90000});
+  await p.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:90000});
   assert.ok(await p.evaluate(()=>window.__map.getLayer('world-imagery')&&window.__map.getZoom()===12));
   await p.screenshot({path:`.tmp/shots/iberia/detail-${width}-${lang}.png`});
   await p.reload();await p.waitForFunction(()=>window.__map?.getLayer('world-imagery'),null,{timeout:90000});

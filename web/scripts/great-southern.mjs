@@ -8,7 +8,7 @@ const prefix = 'great-southern-subregions-geography-';
 const cellar = [117.302386,-34.937485];
 const browser = await launch();
 try {
-  for (const [width, lang, background] of [[1440,'en','satellite'],[390,'ko','plan'],[390,'ja','satellite']]) {
+  for (const [width, lang, background] of [[1440,'en','satellite'],[390,'ko','atlas'],[390,'ja','satellite']]) {
     const page = await browser.newPage({viewport:{width,height:880},isMobile:width<600});
     const errors = [], tiles = new Set();
     page.on('pageerror', e=>errors.push(e.message));
@@ -37,7 +37,7 @@ try {
       await page.screenshot({path:'.tmp/great-southern-'+lang+'.png'});
       assert.deepEqual(new Set(await rendered(prefix+'fill')), new Set(names));
       assert.ok((await rendered('great-southern-boundary-outline')).includes('Great Southern'));
-      assert.ok(tiles.has(background==='plan'?'/ign/maps/au-plan':'/ign/maps/world'));
+      assert.ok(await page.evaluate(id=>!!window.__map.getSource(id),background==='atlas'?'atlas-dem':'world-imagery'));
       assert.deepEqual(new Set(await rendered(prefix+'label')), new Set(names));
       if (width===1440) {
         for (const name of names) {
