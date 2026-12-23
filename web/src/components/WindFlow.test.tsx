@@ -40,7 +40,7 @@ function browser({ reduced = false, context = true, from = 270 } = {}) {
     disconnect() { observed--; }
   });
 
-  const server = { fail: false, urls: [] as string[], signals: [] as AbortSignal[] };
+  const server = { fail: false, knownUntil: Infinity, urls: [] as string[], signals: [] as AbortSignal[] };
   vi.stubGlobal("fetch", async (url: string, { signal }: { signal: AbortSignal }) => {
     server.urls.push(url);
     server.signals.push(signal);
@@ -52,7 +52,8 @@ function browser({ reduced = false, context = true, from = 270 } = {}) {
     const query = new URL(url, "http://x").searchParams;
     const start = Date.parse(query.get("date")!) / 1000;
     const points = Number(query.get("cols")) * Number(query.get("rows"));
-    const each = (value: number) => Array.from({ length: points }, () => Array(24).fill(value));
+    const each = (value: number) => Array.from({ length: points }, () =>
+      Array.from({ length: 24 }, (_, hour) => (start + hour * 3600) * 1000 <= server.knownUntil ? value : null));
     const body = { time: Array.from({ length: 24 }, (_, hour) => start + hour * 3600), speed: each(20), direction: each(from) };
     return { ok: !server.fail, status: server.fail ? 502 : 200, json: async () => body };
   });
@@ -175,6 +176,24 @@ it("reports a failure once and tries again later", async () => {
   await vi.advanceTimersByTimeAsync(2000);
   expect(b.server.urls).toHaveLength(2);
   expect(b.statuses).toEqual(["loading", "error", "ready"]);
+});
+
+it("says which moments have no wind yet, without treating them as failures", async () => {
+  const b = browser();
+  b.server.knownUntil = NOON;
+  b.flow.update(NOON, "on");
+  await vi.advanceTimersByTimeAsync(600);
+  expect(b.statuses).toEqual(["loading", "ready"]);
+  b.flow.update(NOON + HOUR, "on");
+  expect(b.statuses.at(-1)).toBe("missing");
+  run(b, 30);
+  expect(b.paint.lines).toEqual([]);
+  b.flow.update(NOON - HOUR, "on");
+  expect(b.statuses.at(-1)).toBe("ready");
+  b.flow.update(NOON + 24 * HOUR, "on");
+  await vi.advanceTimersByTimeAsync(60_000);
+  expect(b.statuses.slice(-2)).toEqual(["loading", "missing"]);
+  expect(b.server.urls).toHaveLength(2);
 });
 
 it("does not pass off one day's wind as another's when that day fails", async () => {

@@ -71,6 +71,7 @@
 .sunlight-weather dt { color: var(--ink-soft); font-size: 11px; }
 .sunlight-weather dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sunlight-wind { display: inline-block; margin-right: 3px; }
+.sunlight-daily { margin: 0 0 6px; color: var(--ink-soft); font-size: 12px; }
 .sunlight-credit { margin: 0; font-size: 10px; }
 .sunlight-fx { align-items: center; margin: 8px 0 0; }
 .sunlight-fx > span { margin-right: auto; }

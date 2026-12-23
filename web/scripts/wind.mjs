@@ -10,19 +10,19 @@ const errors = [];
 async function open(options, query) {
   const page = await browser.newPage(options);
   page.on("pageerror", e => errors.push(e.message));
-  const state = { wind: [] };
+  const state = { wind: [], speed: 45 };
   await page.route("**/api/weather?*", route => {
     const time = Array.from({ length: 72 }, (_, i) => Date.parse(new URL(route.request().url()).searchParams.get("date")) / 1000 - 86400 + i * 3600);
     const all = { temperature: 24, precipitation: 0, snowfall: 0, wind_speed: 45, wind_direction: 270, cloud_cover: 20, humidity: 60, weather_code: 1 };
-    return route.fulfill({ json: { source: "archive", timezone: "Australia/Sydney", time, ...Object.fromEntries(Object.entries(all).map(([k, v]) => [k, time.map(() => v)])) } });
+    return route.fulfill({ json: { resolution: "hourly", timezone: "Australia/Sydney", time, source: time.map(() => "nasa"), ...Object.fromEntries(Object.entries(all).map(([k, v]) => [k, time.map(() => v)])) } });
   });
   await page.route("**/api/wind?*", route => {
     const q = new URL(route.request().url()).searchParams;
     state.wind.push(route.request().url());
     const points = q.get("cols") * q.get("rows"), start = Date.parse(q.get("date")) / 1000;
     const time = Array.from({ length: 24 }, (_, i) => start + i * 3600);
-    return route.fulfill({ json: { source: "archive", time,
-      speed: Array.from({ length: points }, () => time.map(() => 45)), direction: Array.from({ length: points }, (_, i) => time.map(() => 250 + i * 3)) } });
+    return route.fulfill({ json: { time,
+      speed: Array.from({ length: points }, () => time.map(() => state.speed)), direction: Array.from({ length: points }, (_, i) => time.map(() => 250 + i * 3)) } });
   });
   await page.goto(`${base}/?debug&${query}`);
   await page.waitForFunction(() => window.__map?.loaded(), null, { timeout: 60000 });
@@ -92,6 +92,13 @@ try {
     await page.waitForURL("**sky=wind*");
     await page.reload();
     await painted(page);
+
+    // A day without wind data yet says so instead of keeping the last wind.
+    state.speed = null;
+    await page.locator(".sunlight-day input").fill("2021-04-08");
+    await page.locator(".sunlight-flow").getByText(/No wind data for this time yet|바람 자료는 아직 없습니다|風のデータはまだありません/).waitFor();
+    assert.equal(await ink(page), 0);
+
     await page.locator(".sunlight-card input[type=radio]").first().check();
     await page.locator("canvas.wind-flow").waitFor({ state: "detached" });
     assert.equal(await wind.count(), 0);

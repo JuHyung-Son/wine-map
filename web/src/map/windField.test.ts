@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createWindParticles, eachTrail, fetchWind, flowSpeed, gridCovers, groundView, groundWind, sampleScreen, screenToLngLat,
-  screenWind, stepWind, trailAlpha, viewBounds, windAt, windGrid, type Camera, type GroundView, type WindGrid, type WindHours,
+  screenWind, stepWind, trailAlpha, utcDate, viewBounds, windAt, windGrid, windInstant, type Camera, type GroundView, type WindGrid, type WindHours,
 } from "./windField";
 
 const box = (west: number, south: number, east: number, north: number) => ({ west, south, east, north });
@@ -100,6 +100,19 @@ describe("wind between points and hours", () => {
     const hours = everywhere(10, 270);
     hours.speed.forEach(point => { point[23] = 22; });
     expect(windAt(groundWind(grid, hours, DAY + 23.9 * 3_600_000), 4.5, 46.5)!.u).toBeCloseTo(22);
+  });
+
+  it("holds a day's single mean at any instant", () => {
+    const mean = { time: [DAY / 1000], speed: Array(4).fill([20]), direction: Array(4).fill([270]) };
+    for (const hour of [-10, 0, 13.5, 30]) {
+      expect(windAt(groundWind(grid, mean, DAY + hour * 3_600_000), 4.5, 46.5)!.u).toBeCloseTo(20);
+    }
+  });
+
+  it("takes daily means by the chosen date where UTC is still on the day before", () => {
+    const morning = Date.parse("1985-02-09T20:44:00Z");
+    expect(utcDate(windInstant("1985-02-10", morning))).toBe("1985-02-10");
+    expect(windInstant("2001-01-01", morning)).toBe(morning);
   });
 
   it("leaves a cell with an unknown corner empty and its neighbour intact", () => {
@@ -209,7 +222,7 @@ describe("request", () => {
   };
   const load = () => fetchWind(grid, "2026-09-20", new AbortController().signal);
 
-  it("asks for the lattice and rejects failures, short bodies and days without data", async () => {
+  it("asks for the lattice and rejects failures and short bodies, but not a day without data", async () => {
     const fetch = reply(everywhere(10, 270));
     await expect(load()).resolves.toMatchObject({ time: expect.any(Array) });
     expect(fetch.mock.calls[0][0]).toBe("/api/wind?west=4&south=46&step=1&cols=2&rows=2&date=2026-09-20");
@@ -218,6 +231,6 @@ describe("request", () => {
     reply({ ...everywhere(10, 270), speed: [[1]] });
     await expect(load()).rejects.toThrow("wind: body");
     reply(steady(Array(4).fill([null, null])));
-    await expect(load()).rejects.toThrow("wind: empty");
+    await expect(load()).resolves.toMatchObject({ time: expect.any(Array) });
   });
 });

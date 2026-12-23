@@ -5,6 +5,7 @@ import { useWeather } from "./components/useWeather";
 import { WeatherFx } from "./components/WeatherFx";
 import { WindFlow, type WindStatus } from "./components/WindFlow";
 import { weatherEffect } from "./map/weather";
+import { windInstant } from "./map/windField";
 import { defaultSunlight, readSkyParam, readSunlightParam, isSeasonDate, resolveSun, solarInstant, solarPosition, writeSkyParam, writeSunlightParam, type SunlightState } from "./map/sunlight";
 import { BUNDLED_FOCUS_UNITS, loadedFocusUnits, readDeepLink, resolveFocus } from "./deeplink";
 import { MapLegend } from "./components/MapLegend";
@@ -1696,7 +1697,7 @@ export function App({incomingScene, portfolio}: {
           night={solarPosition(sunCenter.lat, sunCenter.lng, sunView.date, sunView.minutes).elevation <= 0} />
       )}
       {windOn && annotationMap && !webglFallback && (
-        <WindFlow map={annotationMap} instant={sunInstant} level={fx === "on" ? "on" : "lite"} onStatus={setWindStatus} />
+        <WindFlow map={annotationMap} instant={windInstant(sunView.date, sunInstant)} level={fx === "on" ? "on" : "lite"} onStatus={setWindStatus} />
       )}
       {(!embed || terrain || sunlight.on) && !filming && !webglFallback && (
         <SunlightControl state={sunlight} view={sunView} onChange={setSunlight} weather={weather} fx={fx} now={now}

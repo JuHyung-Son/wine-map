@@ -1,5 +1,5 @@
 // CHROME=... node web/scripts/weather.mjs http://127.0.0.1:8090 .tmp/weather
-// Weather comes from a stub, so no server key or network is needed.
+// Weather comes from a stub, so no network is needed.
 import assert from "node:assert/strict";
 import { launch } from "./browser.mjs";
 
@@ -9,21 +9,24 @@ const browser = await launch();
 const errors = [];
 const layer = "sunlight-hillshade";
 
-function hours(url, values) {
+// A source of null is a moment nobody has data for.
+function hours(url, { source = "nasa", ...values }) {
   const date = new URL(url).searchParams.get("date");
-  const time = Array.from({ length: 72 }, (_, i) => Date.parse(date) / 1000 - 86400 + i * 3600);
+  const daily = date <= "2001-01-01", start = Date.parse(date) / 1000;
+  const time = daily ? [start] : Array.from({ length: 72 }, (_, i) => start - 86400 + i * 3600);
   const all = { temperature: 12, precipitation: 0, snowfall: 0, wind_speed: 8, wind_direction: 270, cloud_cover: 0, humidity: 60, weather_code: 0, ...values };
-  return { source: "archive", timezone: "Europe/Paris", time, ...Object.fromEntries(Object.entries(all).map(([k, v]) => [k, time.map(() => v)])) };
+  return { resolution: daily ? "daily" : "hourly", timezone: "Europe/Paris", time, source: time.map(() => source),
+    ...Object.fromEntries(Object.entries(all).map(([k, v]) => [k, time.map(() => source && v)])) };
 }
 
-async function open(options, query, values) {
+async function open(options, query, values = {}) {
   const page = await browser.newPage(options);
   page.on("pageerror", e => errors.push(e.message));
   const state = { values, requests: [], fail: false, delay: 0 };
   await page.route("**/api/weather?*", async route => {
     state.requests.push(route.request().url());
     if (state.delay) await new Promise(resolve => setTimeout(resolve, state.delay));
-    return state.fail ? route.fulfill({ status: 503, json: { error: "weather_disabled" } })
+    return state.fail ? route.fulfill({ status: 503, json: { error: "weather_busy" } })
       : route.fulfill({ json: hours(route.request().url(), state.values) });
   });
   await page.goto(`${base}/?debug&region=burgundy&${query}`);
@@ -153,6 +156,32 @@ try {
   await retry.locator(".sunlight-weather").waitFor();
   await retry.close();
 
+  // Credit goes to whoever the hour came from.
+  const phone = { viewport: { width: 390, height: 844 } };
+  const { page: days, state: day } = await open(phone, "lang=en&sun=2021-04-08-1200", rain);
+  const credit = days.locator(".sunlight-weather .sunlight-credit");
+  assert.equal(await credit.innerText(), "NASA POWER · CC BY 4.0");
+  day.values = { ...rain, source: "met" };
+  await days.locator(".sunlight-day input").fill("2021-04-20");
+  await days.waitForFunction(() => document.querySelector(".sunlight-weather .sunlight-credit")?.innerText === "Data from MET Norway · CC BY 4.0");
+
+  // A day nobody has data for yet says so and draws nothing.
+  day.values = { source: null };
+  await days.locator(".sunlight-day input").fill("2021-05-20");
+  await days.getByText("No observations for this time yet.").waitFor();
+  assert.equal(await days.locator("canvas.weather-fx").count(), 0);
+  assert.equal(await days.locator(".sunlight-weather").count(), 0);
+  await days.screenshot({ path: `${out}/en-gap.png` });
+
+  // Before 2001 a day has one value and no clock time.
+  day.values = rain;
+  await days.locator(".sunlight-day input").fill("1985-07-14");
+  await days.getByText("Only daily averages and totals are available").waitFor();
+  assert.match(await days.locator(".sunlight-weather-head").innerText(), /Jul 14$/);
+  await days.locator("canvas.weather-fx").waitFor();
+  await days.screenshot({ path: `${out}/en-daily.png` });
+  await days.close();
+
   // An embed that leaves 3D keeps its off switch.
   const embed = await open({ viewport: { width: 800, height: 600 } }, "lang=en&embed=1&terrain=1&sun=2003-08-12-1200", rain);
   await embed.page.waitForFunction(() => window.__map.getPitch() > 10 && !window.__map.isMoving());
@@ -169,7 +198,7 @@ try {
   assert.ok(card.y >= 60 && card.height >= 150, JSON.stringify(card));
   await sheet.page.screenshot({ path: `${out}/en-mobile-sheet.png` });
   await sheet.page.close();
-  console.log("effects, panning, retry, embed and sheet passed");
+  console.log("effects, panning, retry, credits, gap, daily, embed and sheet passed");
   })();
   await Promise.all([...languages, effects]);
   assert.deepEqual(errors, []);

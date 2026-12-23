@@ -1,12 +1,10 @@
 package weather
 
 import (
-	"encoding/json"
 	"math"
 	"net/url"
 	"slices"
 	"strconv"
-	"strings"
 	"time"
 )
 
@@ -38,7 +36,6 @@ func parseLattice(v url.Values, now time.Time) (request, bool) {
 		l.south%l.step != 0 || l.south < -8500 || l.south+(l.rows-1)*l.step > 8500 {
 		return nil, false
 	}
-	l.west = wrap(l.west)
 	return l, true
 }
 
@@ -60,59 +57,56 @@ func parseCount(s string) (int, bool) {
 // wrap brings a longitude of at least -180 degrees into [-180,180).
 func wrap(lon int) int { return (lon+18000)%36000 - 18000 }
 
-func (l lattice) locations() int { return l.cols * l.rows }
+func (l lattice) patience() time.Duration { return latticePatience }
 
-func (l lattice) days() (first, last time.Time) { return l.date, l.date }
+func (l lattice) daily() bool { return l.date.Before(firstHourlyDay) }
 
-func (l lattice) params() url.Values {
-	var lats, lons []string
+// keys returns one key for each point, or none if nobody has data for the day.
+func (l lattice) keys(today time.Time) []key {
+	var keys []key
 	for row := range l.rows {
 		for col := range l.cols {
-			lats = append(lats, formatHundredths(l.south+row*l.step))
-			lons = append(lons, formatHundredths(wrap(l.west+col*l.step)))
+			lat, lon := l.south+row*l.step, wrap(l.west+col*l.step)
+			if l.daily() {
+				keys = append(keys, nasaDaily.key(lat, lon, l.date))
+			} else if k, ok := hourlyKey(lat, lon, l.date, today); ok {
+				keys = append(keys, k)
+			}
 		}
 	}
-	return url.Values{
-		"latitude":  {strings.Join(lats, ",")},
-		"longitude": {strings.Join(lons, ",")},
-		"timezone":  {"GMT"},
-		"hourly":    {"wind_speed_10m,wind_direction_10m"},
-	}
+	return keys
 }
-
-func formatHundredths(h int) string { return strconv.FormatFloat(float64(h)/100, 'f', -1, 64) }
 
 // windResponse is the public answer. Points are row by row from the south-west
-// corner; values are km/h and the degrees the wind comes from, null if missing.
+// corner; values are km/h and the degrees the wind comes from.
 type windResponse struct {
-	Source    string       `json:"source"`
-	Time      []*int64     `json:"time"` // unix seconds, never null
-	Speed     [][]*float64 `json:"speed"`
-	Direction [][]*float64 `json:"direction"`
+	Time      []int64   `json:"time"` // unix seconds
+	Speed     [][]value `json:"speed"`
+	Direction [][]value `json:"direction"`
 }
 
-// answer rejects a body without exactly one location per point or with hours
-// that differ between them.
-func (l lattice) answer(raw []byte, source string) (any, bool) {
-	var up []struct {
-		Hourly struct {
-			Time      []*int64   `json:"time"`
-			Speed     []*float64 `json:"wind_speed_10m"`
-			Direction []*float64 `json:"wind_direction_10m"`
-		} `json:"hourly"`
+func (l lattice) answer(all []*series) any {
+	hours := 24
+	if l.daily() {
+		hours = 1
 	}
-	if json.Unmarshal(raw, &up) != nil || len(up) != l.locations() {
-		return nil, false
+	var res windResponse
+	for i := range hours {
+		res.Time = append(res.Time, l.date.Add(time.Duration(i)*time.Hour).Unix())
 	}
-	res := windResponse{Source: source, Time: up[0].Hourly.Time}
-	for _, location := range up {
-		h := location.Hourly
-		if !aligned(h.Time, h.Speed, h.Direction) ||
-			!slices.EqualFunc(h.Time, res.Time, func(a, b *int64) bool { return *a == *b }) {
-			return nil, false
+	for point := range l.cols * l.rows {
+		var own []*series
+		if len(all) > 0 {
+			own = all[point : point+1]
 		}
-		res.Speed = append(res.Speed, h.Speed)
-		res.Direction = append(res.Direction, h.Direction)
+		var speed, direction []value
+		for i := range hours {
+			h, _ := at(own, l.date.Add(time.Duration(i)*time.Hour))
+			speed = append(speed, h.windSpeed)
+			direction = append(direction, h.windFrom)
+		}
+		res.Speed = append(res.Speed, speed)
+		res.Direction = append(res.Direction, direction)
 	}
-	return res, true
+	return res
 }

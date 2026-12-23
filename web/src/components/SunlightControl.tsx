@@ -1,8 +1,8 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { translate, useLocale } from "../locale";
 import {
-  FIRST_WEATHER_DATE, formatSeasonDate, formatSunTime, FX_LEVELS, isIsoDate, isSeasonDate, SEASON_DATES, solarClock,
-  solarPosition, sunCompass, SUN_MAX, SUN_MIN, SUN_STEP, type SunlightState, type SunView,
+  FIRST_WEATHER_DATE, formatSeasonDate, formatSunTime, FX_LEVELS, isIsoDate, isSeasonDate, lastWeatherDate, SEASON_DATES,
+  solarClock, solarPosition, sunCompass, SUN_MAX, SUN_MIN, SUN_STEP, type SunlightState, type SunView,
 } from "../map/sunlight";
 import { vintagePresets, weatherCondition } from "../map/weather";
 import type { FxLevel } from "../map/weatherParticles";
@@ -28,6 +28,7 @@ const FX_LABELS: Record<FxLevel, string> = { on: "켬", lite: "라이트", off: 
 const WIND_NOTES: Record<WindStatus, string> = {
   loading: "바람 불러오는 중…",
   ready: "넓은 격자의 바람을 이어 그린 흐름입니다. 골짜기 바람은 나타나지 않습니다.",
+  missing: "이 시각의 바람 자료는 아직 없습니다.",
   error: "바람을 불러올 수 없습니다.",
   far: "지도를 확대하면 바람이 표시됩니다.",
 };
@@ -60,7 +61,7 @@ export function SunlightControl({ state, view, onChange, weather, fx, now, beari
   const { azimuth, elevation } = solarPosition(lat, lng, view.date, view.minutes);
   const { direction, screenAngle } = sunCompass(azimuth, bearing);
   const night = elevation <= 0;
-  const today = solarClock(now, lng).date;
+  const today = solarClock(now, lng).date, lastDate = lastWeatherDate(today);
   const pick = (next: Partial<SunlightState>) => { setPlaying(false); onChange({ ...state, ...next }); };
   // Moving the clock leaves Live and stays on the day shown.
   const setTime = (minutes: number) => onChange({ ...state, date: view.date, minutes });
@@ -77,11 +78,11 @@ export function SunlightControl({ state, view, onChange, weather, fx, now, beari
           <div className="sunlight-day">
             <button type="button" className="sunlight-live" aria-pressed={state.date === "live"}
               onClick={() => pick({ date: "live" })}>Live</button>
-            <input type="date" aria-label={translate("날짜 선택")} min={FIRST_WEATHER_DATE} max={today}
+            <input type="date" aria-label={translate("날짜 선택")} min={FIRST_WEATHER_DATE} max={lastDate}
               value={draft ?? (isSeasonDate(view.date) ? "" : view.date)}
               onChange={e => {
                 const { value } = e.currentTarget;
-                if (!isIsoDate(value) || value > today) return setDraft(value);
+                if (!isIsoDate(value) || value > lastDate) return setDraft(value);
                 setDraft(null);
                 pick({ date: value, minutes: view.minutes });
               }}
@@ -167,17 +168,26 @@ function WeatherIcon() {
   );
 }
 
+const CREDITS = {
+  met: { name: "Data from MET Norway", url: "https://api.met.no/" },
+  nasa: { name: "NASA POWER", url: "https://power.larc.nasa.gov/" },
+};
+
 function WeatherSummary({ weather, now }: { weather: Weather; now: number }) {
   const locale = useLocale();
   if (weather.status !== "ready") {
     return <p className="sunlight-weather-note" role="status">{translate(
       weather.status === "none" ? "Live나 날짜를 고르면 그날의 날씨가 표시됩니다."
-        : weather.status === "loading" ? "날씨 불러오는 중…" : "날씨를 불러올 수 없습니다.")}</p>;
+        : weather.status === "loading" ? "날씨 불러오는 중…"
+        : weather.status !== "missing" ? "날씨를 불러올 수 없습니다."
+        : weather.instant > now ? "이 시각은 아직 예보되지 않았습니다."
+        : "이 시각의 관측 자료는 아직 없습니다. 보통 2~3일 뒤에 들어옵니다.")}</p>;
   }
-  const { sample, instant, timezone, source } = weather;
+  const { sample, instant, timezone } = weather;
+  const daily = sample.resolution === "daily", credit = sample.source && CREDITS[sample.source];
   const condition = weatherCondition(sample.weather_code);
   const show = (value: number | null, unit: string, digits = 0) => value === null ? "–" : value.toFixed(digits) + unit;
-  const clock = new Intl.DateTimeFormat(locale, {
+  const clock = new Intl.DateTimeFormat(locale, daily ? { timeZone: "UTC", month: "short", day: "numeric" } : {
     timeZone: timezone, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZoneName: "short",
   }).format(instant);
   return (
@@ -185,7 +195,7 @@ function WeatherSummary({ weather, now }: { weather: Weather; now: number }) {
       <div className="sunlight-weather-head">
         {condition && <span role="img" aria-label={translate(condition.label)} title={translate(condition.label)}>{condition.icon}</span>}
         <strong>{show(sample.temperature, "°C", 1)}</strong>
-        <span title={translate("현지 시각")}>{clock}{instant > now && ` · ${translate("예보")}`}</span>
+        <span title={daily ? undefined : translate("현지 시각")}>{clock}{instant > now && ` · ${translate("예보")}`}</span>
       </div>
       <dl>
         <div><dt>{translate("강수")}</dt><dd>{(sample.snowfall ?? 0) > 0
@@ -195,11 +205,11 @@ function WeatherSummary({ weather, now }: { weather: Weather; now: number }) {
           {show(sample.wind_speed, " km/h")}</dd></div>
         <div><dt>{translate("구름양")}</dt><dd>{show(sample.cloud_cover, "%")}</dd></div>
       </dl>
-      <p className="sunlight-credit">
-        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather data by Open-Meteo.com</a>
+      {daily && <p className="sunlight-daily">{translate("2001년 1월 1일까지는 하루 평균과 합계만 있습니다.")}</p>}
+      {credit && <p className="sunlight-credit">
+        <a href={credit.url} target="_blank" rel="noopener noreferrer">{credit.name}</a>
         {" · "}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
-        {source === "archive" && " · Copernicus ERA5"}
-      </p>
+      </p>}
     </div>
   );
 }
