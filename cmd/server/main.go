@@ -22,6 +22,7 @@ import (
 	"winemap/internal/onboarding"
 	"winemap/internal/server"
 	"winemap/internal/share"
+	"winemap/internal/weather"
 )
 
 func main() {
@@ -42,6 +43,10 @@ func main() {
 	paddle, err := billing.ParseConfig(os.Getenv)
 	if err != nil {
 		log.Printf("Paddle checkout disabled: %v", err)
+	}
+	meteo, err := weather.ParseConfig(os.Getenv)
+	if err != nil {
+		log.Printf("weather disabled: %v", err)
 	}
 
 	started := time.Now()
@@ -81,6 +86,7 @@ func main() {
 		s.Mount(relay.Routes)
 		s.Mount(contact.New(*contactDir).Routes)
 		s.Mount(share.New(*shareDir).Routes)
+		s.Mount(weather.New(meteo).Routes)
 		payments := billing.New(paddle)
 		customers := onboarding.New(payments, paddle.DataDir, *contactDir)
 		payments.OnSubscription = customers.NotifySubscription
