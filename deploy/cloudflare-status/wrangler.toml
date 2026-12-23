@@ -2,12 +2,11 @@ name = "winegis-status"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
-# Reachable on *.workers.dev until the custom domain below is enabled; then set this to false.
-workers_dev = true
+workers_dev = false
 preview_urls = false
 
-# The public address. Uncommenting it makes `wrangler deploy` create the DNS record (README.md, step 5).
-# routes = [{ pattern = "status.winegis.com", custom_domain = true }]
+# The public address. `wrangler deploy` creates its DNS record and certificate.
+routes = [{ pattern = "status.winegis.com", custom_domain = true }]
 
 [triggers]
 crons = ["*/5 * * * *"]
@@ -15,7 +14,7 @@ crons = ["*/5 * * * *"]
 [[kv_namespaces]]
 binding = "STATUS_KV"
 # The id printed by `npx wrangler kv namespace create STATUS_KV`.
-id = "REPLACE_WITH_STATUS_KV_ID"
+id = "a06123d706eb44958d5313798f85dde5"
 
 # Optional secret, never written here: npx wrangler secret put ALERT_WEBHOOK_URL
 

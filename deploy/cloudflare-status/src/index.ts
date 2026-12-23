@@ -13,8 +13,11 @@ const HEADERS = {
   "Cache-Control": "public, max-age=30",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
 };
 const CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+
+const LOCAL_HOSTS = ["localhost", "127.0.0.1"];
 
 const text = (status: number, body: string, headers: HeadersInit = {}) =>
   new Response(body, { status, headers: { ...HEADERS, "Cache-Control": "no-store", "Content-Type": "text/plain; charset=utf-8", ...headers } });
@@ -38,8 +41,12 @@ export default {
   },
 
   async fetch(request, env) {
-    if (request.method !== "GET" && request.method !== "HEAD") return text(405, "method not allowed", { Allow: "GET, HEAD" });
     const url = new URL(request.url);
+    if (url.protocol === "http:" && !LOCAL_HOSTS.includes(url.hostname)) {
+      url.protocol = "https:";
+      return Response.redirect(url.href, 301);
+    }
+    if (request.method !== "GET" && request.method !== "HEAD") return text(405, "method not allowed", { Allow: "GET, HEAD" });
     if (url.pathname !== "/" && url.pathname !== "/api/status.json") return text(404, "not found");
     let state: State | null;
     try {
