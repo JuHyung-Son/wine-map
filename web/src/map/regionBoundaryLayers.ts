@@ -88,13 +88,15 @@ export const OPAQUE_DETAIL: Record<string, RegionId[]> = {
  'spain-base':['ribera','rioja','galicia'],
  'priorat-base':['priorat'],
  'it-piemonte-imagery':['barolo','barbaresco'],
- 'it-toscana-imagery':['chianti-classico'],
+ 'it-toscana-imagery':['chianti-classico','montalcino'],
 };
 const opaqueDetail: [string, BBox][] = [
  ...Object.entries(OPAQUE_DETAIL).flatMap(([source,ids])=>ids.map((id):[string,BBox]=>[source,REGIONS[id].box])),
  // Detail served from World Imagery itself (Australia, Etna) has the overview's own coverage.
  ...new Map(REGION_LIST.flatMap(({satelliteBackground:b})=>b?.tiles===WORLD_TILES?[[b.id,b.bounds] as [string,BBox]]:[])),
 ];
+/** Country-wide World Imagery backgrounds. They go below every regional orthophoto. */
+export const WORLD_BACKGROUNDS = [...new Set(REGION_LIST.flatMap(({satelliteBackground:b})=>b?.tiles===WORLD_TILES?[b.id]:[]))];
 const within=(v:BBox,b:readonly number[])=>v[0]>=b[0]&&v[1]>=b[1]&&v[2]<=b[2]&&v[3]<=b[3];
 
 /** Detail sources that hide the overview completely in this view, if the style has them. */
@@ -106,14 +108,18 @@ export function coveringDetail(view: BBox, zoom: number): string[] {
 export function bindOverviewImagery(map: MLMap) {
  const failed=new Set<string>();
  const sync=(mayHide:boolean)=>{
-  if(!map.getLayer('world-imagery'))return;
   const b=map.getBounds(),view:BBox=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];
-  const covered=coveringDetail(view,map.getZoom()).some(id=>{
+  const covering=coveringDetail(view,map.getZoom()).filter(id=>{
    const source=map.getSource(id)?.serialize() as RasterSourceSpecification | undefined;
    return !!source && !failed.has(id) && (!source.bounds || within(view,source.bounds));
   });
-  if(covered && !mayHide)return;
-  if(covered!==(map.getLayoutProperty('world-imagery','visibility')==='none'))map.setLayoutProperty('world-imagery','visibility',covered?'none':'visible');
+  for(const [i,layer] of ['world-imagery',...WORLD_BACKGROUNDS].entries()){
+   if(!map.getLayer(layer))continue;
+   // Country backgrounds share one tile set, so where two overlap the first one is enough.
+   const covered=covering.some(id=>!i || !WORLD_BACKGROUNDS.includes(id) || WORLD_BACKGROUNDS.indexOf(id)<i-1);
+   if(covered && !mayHide)continue;
+   if(covered!==(map.getLayoutProperty(layer,'visibility')==='none'))map.setLayoutProperty(layer,'visibility',covered?'none':'visible');
+  }
  };
  // Hide before the first request, or on idle, when the detail tiles have loaded and finished fading in.
  for(const event of (['style.load','idle'] as const))map.on(event,()=>sync(true));
@@ -170,7 +176,7 @@ export function geographicalBoundaries(regions: RegionConfig[], enabled: boolean
       'text-size':['interpolate',['linear'],['zoom'],6,r.boundary?.byOrigin || g.compactLabels?11:14,10,14,13,15,16,16],
       'text-max-width':0,'text-padding':r.boundary?.byOrigin || g.compactLabels?0:14,
       ...(g.compactLabels ? {'text-variable-anchor':['center','right','left','top','bottom'] as const} : {}),
-    },paint:{'text-color':g.color??(satellite?C.text:C.ink),'text-halo-color':satellite||r.boundary?.byOrigin?C.halo:'#fff','text-halo-width':1.5}},
+    },paint:{'text-color':g.labelColor??g.color??(satellite?C.text:C.ink),'text-halo-color':satellite||r.boundary?.byOrigin?C.halo:'#fff','text-halo-width':1.5}},
    {id:`${g.id}-geography-pick`,...outlines,type:'line',source:g.id,minzoom:outlineZoom,filter:['all',['==',['geometry-type'],g.tiles?'LineString':'Polygon'],['in',['get','id'],['literal',picked]]],layout,paint:{'line-color':C.selected,'line-width':3.5}},
    {id:`${g.id}-geography-hover`,...outlines,type:'line',source:g.id,minzoom:outlineZoom,filter:['==',['get','id'],''],layout,paint:{'line-color':C.hover,'line-width':C.hoverWidth}},
   );

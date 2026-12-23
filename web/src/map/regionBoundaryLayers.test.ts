@@ -252,7 +252,7 @@ it('joins each Galicia polygon and label to its catalog entry and legend colour'
 import { vi } from 'vitest';
 import type { Map as MLMap } from 'maplibre-gl';
 import type { BBox } from '../tree';
-import { bindOverviewImagery, coveringDetail, OPAQUE_DETAIL } from './regionBoundaryLayers';
+import { bindOverviewImagery, coveringDetail, OPAQUE_DETAIL, WORLD_BACKGROUNDS } from './regionBoundaryLayers';
 import { ignDetailBoxes } from './retry';
 
 describe('overview imagery under opaque detail',()=>{
@@ -261,13 +261,37 @@ describe('overview imagery under opaque detail',()=>{
   expect(DETAIL_OPACITY).toEqual(['interpolate',['linear'],['zoom'],10,0,12,1]);
   expect(coveringDetail(inside(REGIONS.burgundy.box),11.9)).toEqual([]);
   expect(coveringDetail(inside(REGIONS.burgundy.box),12)).toEqual(['ortho']);
-  expect(coveringDetail(inside(REGIONS.etna.box),12)).toEqual(['it-etna-imagery']);
+  expect(coveringDetail(inside(REGIONS.etna.box),12)).toEqual(['it-etna-imagery','italy-imagery']);
   expect(coveringDetail(inside(REGIONS['margaret-river'].box),14)).toEqual(['au-imagery']);
   // Paris, a view across the Burgundy box edge, and regions whose imagery has holes.
   expect(coveringDetail([2.3,48.8,2.4,48.9],13)).toEqual([]);
   const [w,s]=REGIONS.burgundy.box;
   expect(coveringDetail([w-.1,s+.5,w+.1,s+.6],13)).toEqual([]);
-  for(const id of ['corse','provence','sonoma'] as const) expect(coveringDetail(REGIONS[id].box,13),id).toEqual([]);
+  for(const id of ['provence','sonoma'] as const) expect(coveringDetail(REGIONS[id].box,13),id).toEqual([]);
+  // The IGN holes around Corsica show the Italian background, which is World Imagery too.
+  expect(coveringDetail(REGIONS.corse.box,13)).toEqual(['italy-imagery']);
+ });
+ it('draws country backgrounds below every orthophoto and drops them where one covers the view',()=>{
+  const o:Overlays={config:REGIONS.montalcino,origin:'',selected:null,terrain:false,regions:EMPTY_FC,analysis:'none',compare:[],profile:EMPTY_FC,pick:EMPTY_PICK,layers:DEFAULT_LAYERS,chateaux:EMPTY_FC,domaines:EMPTY_FC};
+  const ids=compose(satelliteStyle(),'satellite',o).layers.map(l=>l.id);
+  for(const world of WORLD_BACKGROUNDS){
+   expect(ids.filter(id=>id===world)).toHaveLength(1);
+   for(const detail of ['ortho','it-toscana-imagery','it-alto-adige-imagery','it-piemonte-imagery']) expect(ids.indexOf(world),world+' '+detail).toBeLessThan(ids.indexOf(detail));
+  }
+  const shown=(view:BBox)=>{
+   const hidden=new Set<string>(),{sources}=regionalBackgrounds(REGION_LIST,'satellite');
+   let sync=()=>{};
+   bindOverviewImagery({on:(type:string,fn:()=>void)=>{if(type==='idle')sync=fn;},getLayer:()=>({}),getZoom:()=>14,
+    getBounds:()=>({getWest:()=>view[0],getSouth:()=>view[1],getEast:()=>view[2],getNorth:()=>view[3]}),
+    getSource:(id:string)=>sources[id]&&{serialize:()=>sources[id]},getLayoutProperty:(id:string)=>hidden.has(id)?'none':'visible',
+    setLayoutProperty:(id:string,_:string,value:string)=>{if(value==='none')hidden.add(id);else hidden.delete(id);}} as unknown as MLMap);
+   sync();
+   return ['world-imagery','it-etna-imagery','italy-imagery'].filter(id=>!hidden.has(id));
+  };
+  expect(shown(inside(REGIONS.montalcino.box))).toEqual([]);
+  expect(shown(inside(REGIONS.valpolicella.box))).toEqual(['it-etna-imagery','italy-imagery']);
+  expect(shown(inside(REGIONS['alto-adige'].box))).toEqual(['it-etna-imagery','italy-imagery']);
+  expect(shown(inside(REGIONS.etna.box))).toEqual(['it-etna-imagery']);
  });
  it('lists sources that the satellite style has, with French regions inside the IGN relay area',()=>{
   const known=new Set(['ortho','usgs','priorat-base',...Object.keys(spainBasemap('satellite').sources),...Object.keys(regionalBackgrounds(REGION_LIST,'satellite').sources)]);

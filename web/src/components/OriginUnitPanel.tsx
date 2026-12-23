@@ -23,8 +23,8 @@ export function OriginUnitPanel({unit,wines,onOrigin,...shell}:{unit:Geographica
   <header className="place-head"><h2>{unit.name}</h2><Close onClose={shell.onClose}/></header>
   {unit.expert_note && <ExpertNotes note={unit.expert_note}/>}
   <section className="place-sec"><p>{unit.kind} · <button className="link" onClick={onOrigin}>{origin.name}</button></p>
-   <p>{translate(origin.geography.description)}</p>
-   <p>{translate(unit.context_boundary&&!unit.boundary?'MGA의 법정 경계 대신 해당 코뮌 안의 DOCG 생산구역을 참고용으로 표시합니다.':unit.boundary?.approx?'출처 지도에서 옮긴 참고 경계입니다. 법정 경계 확정이나 개별 밭의 인증·소유권을 뜻하지 않습니다.':unit.boundary?'공식 자료의 지리 구역입니다. 인정 포도밭·생산자 소유 경계나 품질 순위를 뜻하지 않습니다.':'명칭과 와인 연결을 확인했습니다. 이 구역의 경계는 아직 지도에 연결하지 않았습니다.')}</p>
+   {unit.kind==='Vigna' ? <p>{translate('Vigna는 볼차노 자치도 목록에 이름이 등록된 포도밭입니다. 2021년 12월 목록이라 이후 등록된 이름은 없습니다. 품질 등급이나 소유 경계가 아닙니다.')}</p> : <><p>{translate(origin.geography.description)}</p>
+   <p>{translate(unit.context_boundary&&!unit.boundary?'MGA의 법정 경계 대신 해당 코뮌 안의 DOCG 생산구역을 참고용으로 표시합니다.':unit.boundary?.approx?'출처 지도에서 옮긴 참고 경계입니다. 법정 경계 확정이나 개별 밭의 인증·소유권을 뜻하지 않습니다.':unit.boundary?'공식 자료의 지리 구역입니다. 인정 포도밭·생산자 소유 경계나 품질 순위를 뜻하지 않습니다.':'명칭과 와인 연결을 확인했습니다. 이 구역의 경계는 아직 지도에 연결하지 않았습니다.')}</p></>}
   </section>
   <LabelGuides info={REGIONS[origin.region_id as RegionId]?.originInfo} originId={origin.id}/>
   {displayBoundary?.note && <p className="place-sec note">{translate(displayBoundary.note)}</p>}

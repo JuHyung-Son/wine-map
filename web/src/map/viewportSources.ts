@@ -81,6 +81,7 @@ export const DATA_EXTENTS: Record<string, BBox> = {
   "/data/valpolicella.geojson": [10.8, 45.34, 11.33, 45.69],
   "/data/italy-wine.geojson": [6.85, 35.49, 18.53, 46.8],
   "/data/alto-adige-uga.geojson": [10.8, 46.22, 11.7, 46.77],
+  "/data/alto-adige-vigna.geojson": [10.9, 46.23, 11.67, 46.75],
   "/data/italy-subzones.geojson": [8.09, 42.95, 11.96, 44.9],
   "/data/yarra-valley.geojson": [145.08, -37.98, 146.17, -37.44],
 };

@@ -147,9 +147,11 @@ export function chooseMapHit(feats: readonly MapFeature[], q: HitQuery): MapHit 
   const vineyard = top("vineyard-dot") ?? top("vineyard-label") ?? top("vineyard-fill");
   if (vineyard) return { kind: "vineyard", id: (props(vineyard).catalog_id ?? props(vineyard).id) as string, name: ((props(vineyard).catalog_name ?? props(vineyard).name) as string) || translate("포도밭 구역") };
   const france = franceHit(feats, q.zoom);
-  for (const layer of q.geoLayers) {
-    const f = top(layer);
-    if (!f) continue;
+  // The smallest unit is the one on top, such as a Vigna inside a UGA.
+  const size = (f: MapFeature) => extent(UNITS.get(String(props(f).id))?.boundary);
+  const units = q.geoLayers.flatMap(layer => top(layer) ?? []).sort((a, b) => size(a) < size(b) ? -1 : size(a) > size(b) ? 1 : 0);
+  for (const f of units) {
+    const layer = f.layer.id;
     // The basin interior is a hit target, but it must not cover an AOC.
     if (layer.endsWith("-geography-fill") && france) continue;
     const inside = layer.endsWith("-geography-fill") && originInside(feats, String(props(f).id));

@@ -1,7 +1,7 @@
 import { overviewOpacity, REGION_NAMES_END, OUTLINE_ZOOM, PALETTE as P, TYPE, withCasing, labelStyle, mapStops, CARTOGRAPHY as C } from "./cartography";
 import { classificationFills } from "./legendFilters";
 import type {SelectionGeometry} from "./selection";
-import {regionBoundaries,geographicalBoundaries,spainBasemap,overviewSatellite,regionalBackgrounds,regionalContext,DETAIL_OPACITY} from "./regionBoundaryLayers";
+import {regionBoundaries,geographicalBoundaries,spainBasemap,overviewSatellite,regionalBackgrounds,regionalContext,DETAIL_OPACITY,WORLD_BACKGROUNDS} from "./regionBoundaryLayers";
 import {prioratSources,prioratLayers,prioratBasemap} from "./prioratLayers";
 import { champagneSources, champagneLayers, type ChampagneMapData } from "./champagneLayers";
 import { terroirLayers } from "./terroirLayers";
@@ -761,9 +761,10 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
     layers: [
       ...baseStyle.layers.slice(0, split).filter(l=>l.type==="background"),
       ...overview.layers,
+      ...plans.layers.filter(l=>WORLD_BACKGROUNDS.includes(l.id)).map(detailLayer),
       ...baseStyle.layers.slice(0, split).filter(l=>l.type!=="background").map(detailLayer),
       ...spain.layers.map(detailLayer),
-      ...plans.layers.map(detailLayer),
+      ...plans.layers.filter(l=>!WORLD_BACKGROUNDS.includes(l.id)).map(detailLayer),
       ...priorat.layers.map(detailLayer),
       ...context.layers.filter(l=>l.type==="fill"),
       ...GEOLOGY_LAYERS.map(g => ({

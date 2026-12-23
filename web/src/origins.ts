@@ -42,7 +42,7 @@ export interface GeographicalUnit {
   id: string;
   origin_id: string;
   name: string;
-  kind: 'MGA' | 'UGA' | 'Contrada' | 'Sottozona' | 'Subzona' | 'Region' | 'Subregion' | 'Einzellage' | 'Ried' | 'Sub-região' | 'Área';
+  kind: 'MGA' | 'UGA' | 'Contrada' | 'Sottozona' | 'Vigna' | 'Subzona' | 'Region' | 'Subregion' | 'Einzellage' | 'Ried' | 'Sub-região' | 'Área';
   municipality?: string;
   boundary: OriginBoundary | null;
   sources: OriginSource[];

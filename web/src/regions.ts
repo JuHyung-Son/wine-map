@@ -16,7 +16,7 @@ import { GERMANY_REGIONS } from "./regions/germany";
 import { AUSTRIA_REGIONS } from "./regions/austria";
 import { PORTUGAL_REGIONS } from "./regions/portugal";
 import { SOUTH_AMERICA_REGIONS } from "./regions/south-america";
-import { italyRegions } from "./regions/italy";
+import { italyRegions, TOSCANA_IMAGERY } from "./regions/italy";
 import franceBounds from "../../internal/ign/france_bounds.json";
 
 /**
@@ -118,7 +118,7 @@ export interface RegionConfig {
   planBackground?: { id: string; tiles: string; bounds: BBox; attribution: string; maxzoom: number };
   satelliteBackground?: RegionConfig["planBackground"];
   geology?: {id:string; url:string; attribution:string; legend:LegendRow};
-  geographicalBoundaries?: {id:string;url:string;tiles?:string;bounds?:[number,number,number,number];attribution:string;legend:LegendRow;minzoom?:number;labelMinzoom?:number;compactLabels?:boolean;color?:string;fillOpacity?:number};
+  geographicalBoundaries?: {id:string;url:string;tiles?:string;bounds?:[number,number,number,number];attribution:string;legend:LegendRow;minzoom?:number;labelMinzoom?:number;compactLabels?:boolean;color?:string;labelColor?:string;fillOpacity?:number};
   /** Further files of the same kind, for a region whose units come from separate registers. */
   moreGeographicalBoundaries?: NonNullable<RegionConfig["geographicalBoundaries"]>[];
   contextMap?: { id: string; url: string; attribution: string; legend: LegendRow };
@@ -295,7 +295,7 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
     boundary:{url:"/data/chianti-classico-boundary.geojson",color:P.gold,attribution:'<a href="https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip">Regione Toscana · Zone di produzione vini · CC BY 4.0</a>'},
     geographicalBoundaries:{id:"italy-units",tiles:"/tiles/italy-geography/italy-geographical-units/{z}/{x}/{y}.mvt",bounds:[11.0,43.2,11.7,43.85],url:"/data/italy-geographical-units.geojson",attribution:'<a href="https://www502.regione.toscana.it/geoscopio/download/tematici/ambiti_amministrativi/ambiti_amministrativi.zip">Regione Toscana · Ambiti Amministrativi · CC BY 4.0 · five derived UGA</a> · <a href="https://www.chianticlassico.com/territorio/uga/">Consorzio · six georeferenced reference UGA</a>',legend:{name:"UGA",title:"UGA · 지리 구분",items:[[P.chalk,"UGA · 지리 구분"]],note:"5개 구역은 GIS 경계, ≈ 6개 구역은 협회 도식 지도를 옮긴 추정 경계입니다. 품질 등급이나 소유 경계가 아닙니다."}},
     areaLabel:"산지·지리 구역",areaHint:"",legendLayers:["chianti-classico-boundary-fill","chianti-classico-boundary-outline"],areaLegend:{name:"산지 경계",title:"산지 경계",items:[[P.gold,"Chianti Classico DOCG"]],note:"공식 생산구역 GIS입니다. 개별 포도밭의 등록·재배 적격성이나 소유 경계를 뜻하지 않습니다."},
-    satelliteBackground:{id:"it-toscana-imagery",tiles:"/ign/maps/it-toscana-imagery/{z}/{x}/{y}",bounds:[10.5,42.9,12.0,44.1],maxzoom:19,attribution:'<a href="https://www.regione.toscana.it/-/ortofoto">Regione Toscana · ortofoto 2021, 20 cm · CC BY 4.0</a>'}, id:"chianti-classico", name:"키안티 클라시코", box:[11.10,43.30,11.60,43.73],
+    satelliteBackground:TOSCANA_IMAGERY, id:"chianti-classico", name:"키안티 클라시코", box:[11.10,43.30,11.60,43.73],
     overviewLabels:[{id:"origin",name:"키안티 클라시코",center:[11.35,43.52]}],
     originClassification:ORIGINS["chianti-classico"],
   },

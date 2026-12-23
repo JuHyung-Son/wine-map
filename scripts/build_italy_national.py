@@ -6,6 +6,7 @@
 
 uv run scripts/build_italy_national.py --download   # fetch into .data/raw/italy-national, then build
 uv run scripts/build_italy_national.py              # rebuild from the files already there
+uv run scripts/build_italy_national.py --only-vigna [--download]   # alto-adige-vigna.geojson and vigna.json alone
 
 Writes the GeoJSON files, and origins.json (entries to put in content/origins.json, replacing the same ids)
 and report.json into --handoff. It never edits content/origins.json itself.
@@ -61,6 +62,8 @@ FILES = {
     "lazio-IGT.json": LAZIO.format("IGT"),
     "bolzano-zones.json": BOLZANO.format("DOCAndIGTZones"),
     "bolzano-uga.json": BOLZANO.format("AdditionalGeographicalLocations"),
+    # In EPSG:4326 the service rounds to 4 decimals (about 10 m), which breaks 36 of these small shapes. In metres it does not.
+    "bolzano-vigna.json": BOLZANO.format("VineyardMentions").replace("EPSG:4326", "EPSG:25832"),
 }
 EU_SOURCE = dict(name="Candiago et al. (2022) · Wine PDO map (EU_PDO.gpkg)",
                  url="https://doi.org/10.6084/m9.figshare.c.5877659.v1", type="secondary", accessed=ACCESSED)
@@ -79,6 +82,9 @@ REGIONS = {
 }
 UGA_SOURCE = dict(name="Provincia autonoma di Bolzano · Additional geographical units (UGA)", type="official", accessed=ACCESSED,
                   url="https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:AdditionalGeographicalLocations")
+VIGNA_SOURCE = dict(name="Provincia autonoma di Bolzano · Vigna mentions", type="official", accessed=ACCESSED,
+                    url="https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions")
+VIGNA_FILE = "alto-adige-vigna.geojson"
 EXISTING = {"barolo", "barbaresco", "chianti classico", "etna"}
 # Names whose production rules place them wholly in the region that publishes the layer. EU_PDO.gpkg has no PGI and no
 # PDO after 2021 to check an extent against, so any other such name waits for the same evidence (docs/italy-sources-*.md).
@@ -110,6 +116,7 @@ FILL_MAX_KM2 = 2500
 TOLERANCE, NATIONAL_OFFICIAL, NATIONAL_APPROX = 10, 60, 200
 TO_METRES = Transformer.from_crs(4326, 3035, always_xy=True).transform
 TO_DEGREES = Transformer.from_crs(3035, 4326, always_xy=True).transform
+FROM_UTM32 = Transformer.from_crs(25832, 4326, always_xy=True).transform
 CONNECTORS = {"della", "dello", "delle", "degli", "dei", "del", "di", "da", "d", "in", "e", "la", "il", "lo", "l"}
 
 
@@ -217,11 +224,12 @@ def json_rows(path):
     if not rows or data.get("numberMatched", len(rows)) != len(rows):
         raise ValueError(f"{path.name}: incomplete response, {len(rows)} features")
     crs = (data.get("crs") or {}).get("properties", {}).get("name", "EPSG:4326")
-    if not re.search(r"4326$|CRS84$", crs):
+    if not re.search(r"4326$|CRS84$|25832$", crs):
         raise ValueError(f"{path.name}: unexpected {crs}")
     for row in rows:
         if row["geometry"]:
-            yield row["properties"], clean(shape(row["geometry"]))
+            geometry = shape(row["geometry"])
+            yield row["properties"], clean(transform(FROM_UTM32, s.make_valid(geometry)) if crs.endswith("25832") else geometry)
 
 
 def field(properties, name):
@@ -300,6 +308,21 @@ def read_uga(raw):
     if len(by_name) != 86:
         raise ValueError(f"Expected 86 UGA, got {len(by_name)}")
     return list(by_name.items())
+
+
+def read_vigna(raw):
+    """[(name, geometry)] of the registered single vineyards. Two carry a German and an Italian name in one field."""
+    rows = []
+    for p, g in json_rows(raw / "bolzano-vigna.json"):
+        name = re.sub(r"\s*-\s+", " / ", title(field(p, "NAME_DE")))
+        rows.append((re.sub(r"(?<=\s)(Und|Von)(?=\s)", lambda m: m[0].lower(), name), g))
+    if len(rows) != 85 or len({name for name, _ in rows}) != 85:
+        raise ValueError(f"Expected 85 Vigne with names of their own, got {len(rows)}")
+    return rows
+
+
+def vigna_layer(raw, o):
+    return unit_layer([(name, o, "Vigna", VIGNA_SOURCE, "CC0-1.0", g) for name, g in read_vigna(raw)], VIGNA_FILE, "#d9825b", 0.3)
 
 
 def pick(entry, zones, eu, territory):
@@ -499,6 +522,8 @@ def build(raw, enabled, handoff):
         uga = [(name, o, "UGA", UGA_SOURCE, "CC0-1.0", geometry) for name, geometry in read_uga(raw)]
     layers = {file: unit_layer(units, file, color, tolerance) for file, units, color, tolerance in
               (("italy-subzones.geojson", sottozone, "#68c9bd", 30), ("alto-adige-uga.geojson", uga, "#a583b2", 3)) if units}
+    if "Alto Adige" in enabled:
+        layers[VIGNA_FILE] = vigna_layer(raw, o)
     units = [u for found, _ in layers.values() for u in found]
     origins = keep_existing(json.loads(CATALOG.read_text()), [o for o, _ in rows.values()])
     # Everything above can fail; files are written only after it all passed.
@@ -523,12 +548,22 @@ def build(raw, enabled, handoff):
     print((handoff / "report.json").read_text())
 
 
-def download(raw, enabled):
+def build_vigna(raw, handoff):
+    """The Vigna file and its catalogue units alone, without the national sources."""
+    o = next(o for o in json.loads(CATALOG.read_text())["origins"] if o["id"] == "alto-adige")
+    units, features = vigna_layer(raw, o)
+    write(OUT / VIGNA_FILE, features, separators=(",", ":"))
+    handoff.mkdir(parents=True, exist_ok=True)
+    write(handoff / "vigna.json", dict(units=units), indent=2)
+    print(len(units), "Vigne")
+
+
+def download(raw, enabled, only=""):
     raw.mkdir(parents=True, exist_ok=True)
     skip = tuple("bolzano" if r == "Alto Adige" else r.lower() for r in REGIONS if r not in enabled)
     for name, url in FILES.items():
         path = raw / name
-        if path.exists() or name.startswith(skip):
+        if path.exists() or name.startswith(skip) or only not in name:
             continue
         with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=300) as response:
             body = response.read()
@@ -544,7 +579,11 @@ if __name__ == "__main__":
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--regions", nargs="*", choices=list(REGIONS), default=[r for r, v in REGIONS.items() if v["licensed"]])
     parser.add_argument("--handoff", type=Path, default=HANDOFF, help="where origins.json and report.json go")
+    parser.add_argument("--only-vigna", action="store_true")
     args = parser.parse_args()
     if args.download:
-        download(args.raw, args.regions)
-    build(args.raw, args.regions, args.handoff)
+        download(args.raw, args.regions, "vigna" if args.only_vigna else "")
+    if args.only_vigna:
+        build_vigna(args.raw, args.handoff)
+    else:
+        build(args.raw, args.regions, args.handoff)

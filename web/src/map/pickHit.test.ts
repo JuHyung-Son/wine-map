@@ -172,6 +172,16 @@ it("keeps visible subzone names clickable inside a river's wider hit area", () =
   expect(hit([river, fill], 8, {geoLayers})).toMatchObject({kind:"terroir",name:"Río Miño"});
 });
 
+it("opens a Vigna drawn inside a UGA, whichever layer comes first", () => {
+  const uga = feature("alto-adige-uga-geography-fill", { id: "alto-adige-uga-gries", name: "Gries", origin_id: "alto-adige" });
+  const vigna = feature("alto-adige-vigna-geography-fill", { id: "alto-adige-vigna-klosteranger", name: "Klosteranger", origin_id: "alto-adige" });
+  const geoLayers = [uga.layer.id, vigna.layer.id];
+  for (const layers of [geoLayers, geoLayers.toReversed()]) {
+    expect(hit([vigna, uga], 14, { geoLayers: layers })).toEqual({ kind: "origin-unit", id: "alto-adige-vigna-klosteranger", name: "Klosteranger" });
+    expect(hit([uga], 14, { geoLayers: layers })).toMatchObject({ id: "alto-adige-uga-gries" });
+  }
+});
+
 it("opens a small origin drawn inside another origin's wide unit", () => {
   const unit = feature("italy-subzones-geography-fill", { id: "chianti-sottozona-colli-senesi", name: "Colli Senesi", origin_id: "chianti" });
   const zone = (id: string, name: string, region = "italy-wine") => feature(`${region}-boundary-fill`, { id, origin_id: id, name });

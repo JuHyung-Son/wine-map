@@ -88,6 +88,21 @@ class Rules(unittest.TestCase):
         with self.assertRaises(ValueError):
             b.unit_layer(rows + rows[:1], "x.geojson", "#a583b2", 3)
 
+    def test_vigna_names_and_projected_source(self):
+        flat = b.transform(b.Transformer.from_crs(4326, 25832, always_xy=True).transform, box(11, 46, 11.01, 46.01))
+        rows = ["ST. MICHAELS LEITEN- S. MICHELE", "HUB UND LEITH", "FELDMARSCHALL VON FENNER"] + [f"V{i}" for i in range(82)]
+        data = dict(numberMatched=85, crs=dict(properties=dict(name="urn:ogc:def:crs:EPSG::25832")),
+                    features=[dict(properties=dict(NAME_DE=n), geometry=b.mapping(flat)) for n in rows])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "bolzano-vigna.json"
+            path.write_text(json.dumps(data))
+            found = b.read_vigna(Path(folder))
+            path.write_text(json.dumps(dict(data, numberMatched=84, features=data["features"][:84])))
+            with self.assertRaises(ValueError):
+                b.read_vigna(Path(folder))
+        self.assertEqual([n for n, _ in found[:3]], ["St. Michaels Leiten / S. Michele", "Hub und Leith", "Feldmarschall von Fenner"])
+        self.assertAlmostEqual(found[0][1].bounds[0], 11, 4)
+
     def test_layer_spellings(self):
         self.assertEqual(b.names(["TOSCANO O TOSCANA"]), ["TOSCANO", "TOSCANA"])
 
