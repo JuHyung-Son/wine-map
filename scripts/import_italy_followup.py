@@ -163,7 +163,7 @@ assert len(fc['features'])==1
 f=fc['features'][0];g=shape(f['geometry']);assert g.is_valid and g.area>0
 url='https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip'
 bsource=source(url,'Regione Toscana · Zone di produzione vini')
-f['properties'].update(D_DO='Chianti Classico DOCG',source_url=url,license='CC-BY-4.0',meaning='appellation',approx=False)
+f['properties'].update(D_DO='Chianti Classico DOCG',label='',source_url=url,license='CC-BY-4.0',meaning='appellation',approx=False)
 write('web/public/data/chianti-classico-boundary.geojson',fc)
 origins['chianti-classico']['boundary']={'url':'/data/chianti-classico-boundary.geojson','meaning':'appellation','source':bsource,'license':'CC-BY-4.0','approx':False,'bbox':list(g.bounds)}
 # Only UGA whose legal definitions can be exactly formed from official GIS.

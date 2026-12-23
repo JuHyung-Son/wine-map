@@ -36,7 +36,7 @@ const ITALY_IMAGERY: Background = {
 export function italyRegions(base: Partial<RegionConfig>) {
   const region = (id: RegionId, name: string, box: BBox, attribution: string[], kinds: (keyof typeof KINDS)[], more: Partial<RegionConfig>) => ({
     ...base, id, name, box,
-    boundary: { url: `/data/${id}.geojson`, byOrigin: true, color: P.ochre, attribution: attribution.join(" · "),
+    boundary: { url: `/data/${id}.geojson`, byOrigin: true, overlapping: true, color: P.ochre, attribution: attribution.join(" · "),
       // Most of these zones have no finer units to take over the names from z11.
       ...(id === "alto-adige" ? {} : { labelMaxzoom: 14 }) },
     legendLayers: [`${id}-boundary-fill`, `${id}-boundary-outline`], areaLabel: "산지·지리 구역", areaHint: "",
