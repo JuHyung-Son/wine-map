@@ -10,6 +10,7 @@ import { GRADES, gradeColor, gradeLabel } from "./grades";
 import { BX_REGION_COLOR, BX_REGION_LEGEND, CHATEAU_CC, CHATEAU_LOW, CHATEAU_MID, CHATEAU_TOP } from "./map/extraLayers";
 import type { FeatureKind } from "./map/MapView";
 import type { BBox } from "./tree";
+import type { Locale } from "./locale";
 import { ORIGINS, originUnit, type OriginDefinition } from "./origins";
 import { US_REGIONS } from "./regions/us";
 import { GERMANY_REGIONS } from "./regions/germany";
@@ -110,7 +111,7 @@ export interface RegionConfig {
   municipalBoundary?: {url:string; attribution:string; sourceUrl:string; note?:string; legend?:LegendRow};
   terroir?: {
     url: string; source: string; source_url: string;
-    places: Record<string, {name: string; note?: Record<"ko" | "en" | "ja", string>}>;
+    places: Record<string, {name: string; note?: Record<Locale, string>}>;
   };
   originInfo?: typeof riberaInfo | { labelGuides: typeof galiciaLabels };
   /** Note under the listed place names; defaults to saying their own boundaries are not mapped. */

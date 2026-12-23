@@ -1,0 +1,119 @@
+{
+  "terms": {
+    "lead": "Estas condiciones se aplican cuando usted se suscribe a un plan de WineGIS para bodegas e importadores. El mapa público de WineGIS sigue siendo de uso gratuito y sin cuenta.",
+    "sections": [
+      {
+        "title": "1. Quiénes somos",
+        "body": [
+          "WineGIS (winegis.com) está gestionado por Damgang, una empresa individual de Corea del Sur cuyo titular es Juhyung Son. En estas condiciones, «nosotros» se refiere a Damgang y «usted», a la empresa que se suscribe.",
+          "Puede ponerse en contacto con nosotros en [support@winegis.com](mailto:support@winegis.com)."
+        ]
+      },
+      {
+        "title": "2. Pago a través de Paddle",
+        "body": [
+          "Nuestro proceso de pedido lo realiza nuestro revendedor en línea, Paddle.com. Paddle.com es el Merchant of Record (vendedor registrado) de todos nuestros pedidos. Paddle se encarga del procesamiento de los pagos, el cobro, la facturación, el cumplimiento en materia de impuestos sobre las ventas e IVA y la asistencia sobre facturación.",
+          "Cuando contrata un plan, se lo compra a Paddle, y a esa compra se le aplican las [condiciones para compradores de Paddle](https://www.paddle.com/legal/buyer-terms). Si necesita ayuda con un pago o una factura, visite [paddle.net](https://paddle.net) o escríbanos por correo electrónico."
+        ]
+      },
+      {
+        "title": "3. Planes y renovación automática",
+        "body": [
+          "Ofrecemos tres planes: Winery Standard (39 $ al mes o 390 $ al año), Winery Pro (79 $ al mes o 790 $ al año) e Importer Portfolio (99 $ al mes o 990 $ al año). Los precios están en dólares estadounidenses y Paddle muestra al pagar los impuestos aplicables. La [página de planes](/business#plans) detalla lo que incluye cada uno.",
+          "Las suscripciones se facturan por adelantado, mensual o anualmente. Se renuevan automáticamente por el mismo periodo, con el método de pago guardado, hasta que usted las cancele."
+        ]
+      },
+      {
+        "title": "4. Cancelación y reembolsos",
+        "body": [
+          "Puede cancelar en cualquier momento antes del siguiente ciclo de facturación. No hay permanencia ni comisión por cancelación. Use el enlace de la suscripción que figura en el correo de confirmación de Paddle, visite [paddle.net](https://paddle.net) o escriba a [support@winegis.com](mailto:support@winegis.com).",
+          "Tras la cancelación, su plan sigue activo hasta el final del periodo de facturación que haya pagado y no se le vuelve a cobrar. Los reembolsos se rigen por nuestra [Política de reembolso](/refund)."
+        ]
+      },
+      {
+        "title": "5. Perfiles verificados e inserciones",
+        "body": [
+          "Mientras su suscripción esté activa, le concedemos una licencia no exclusiva e intransferible para usar su página de mapa de WineGIS, su perfil verificado y sus inserciones en su propia empresa. Esto abarca su sitio web, las pantallas de la sala de catas, el portal para profesionales y las presentaciones comerciales, dentro de los límites de su plan.",
+          "«Verificado por la bodega» significa que el productor ha confirmado la información mostrada. No es una valoración de calidad, una certificación oficial ni una clasificación de pago. Podemos corregir o retirar un perfil verificado si su información resulta ser errónea o si usted no tenía derecho a facilitarla.",
+          "Cuando termina su suscripción, termina también esta licencia, y sus páginas privadas e inserciones pueden dejar de funcionar."
+        ]
+      },
+      {
+        "title": "6. Uso aceptable",
+        "body": [
+          "No revenda ni sublicencie WineGIS, no comparta inserciones con otras empresas ni elimine los créditos de WineGIS o de las fuentes de datos, salvo que su plan lo permita.",
+          "No copie datos del mapa de forma masiva, no eluda los límites de dominio o de acceso, no interrumpa el servicio ni lo use para nada ilícito. No envíe información falsa o engañosa, ni información que no tenga derecho a compartir.",
+          "Podemos suspender el acceso cuando un incumplimiento de estas normas ponga en riesgo el servicio o a otras personas. Le explicaremos el motivo y restableceremos el acceso una vez resuelto el problema."
+        ]
+      },
+      {
+        "title": "7. Propiedad intelectual",
+        "body": [
+          "Somos titulares del software, el diseño y la marca de WineGIS. Los datos cartográficos y las imágenes de otras fuentes conservan sus propias licencias, que se enumeran en [fuentes de datos](/about#sources).",
+          "Usted conserva todos los derechos sobre los textos, fotos, logotipos, límites de viñedos y datos de vinos que nos envíe. Nos autoriza a alojarlos, adaptarlos y mostrarlos para que podamos gestionar sus páginas, sus inserciones y su perfil verificado."
+        ]
+      },
+      {
+        "title": "8. Disponibilidad y exención de responsabilidad",
+        "body": [
+          "Trabajamos para mantener WineGIS disponible, pero no garantizamos un servicio ininterrumpido ni libre de errores. Las tareas de mantenimiento, las averías y las caídas de proveedores externos pueden interrumpirlo.",
+          "Los límites del mapa, el relieve, las clasificaciones y los textos son de referencia. No son límites legales, levantamientos topográficos ni prueba de propiedad. Consulte la fuente oficial antes de tomar una decisión jurídica, inmobiliaria o de inversión.",
+          "En la medida en que la ley lo permita, WineGIS se ofrece «tal cual» y no respondemos de pérdidas indirectas como el lucro cesante. Nada de lo dispuesto en estas condiciones limita derechos o responsabilidades que la ley no permita limitar."
+        ]
+      },
+      {
+        "title": "9. Cambios y contacto",
+        "body": [
+          "Si modificamos estas condiciones, publicaremos aquí la nueva versión con una nueva fecha de entrada en vigor. Nuestra [Política de privacidad](/privacy) explica cómo tratamos la información personal.",
+          "Envíe sus preguntas sobre estas condiciones a [support@winegis.com](mailto:support@winegis.com)."
+        ]
+      }
+    ],
+    "effective": "Fecha de entrada en vigor: 22 de diciembre de 2026"
+  },
+  "refund": {
+    "lead": "Puede solicitar un reembolso en un plazo de 14 días desde la fecha en que compró una suscripción a WineGIS. También puede cancelar en cualquier momento antes de que se renueve la suscripción.",
+    "sections": [
+      {
+        "title": "1. Reembolsos en 14 días",
+        "body": [
+          "Si solicita un reembolso en un plazo de 14 días desde la fecha de compra, tiene derecho al reembolso íntegro de esa compra. Esto se aplica tanto a los planes mensuales como a los anuales. La fecha de compra es la que figura en su recibo de Paddle.",
+          "No dan derecho a reembolso las solicitudes que impliquen fraude o abuso reiterado de los reembolsos."
+        ]
+      },
+      {
+        "title": "2. Cómo solicitar un reembolso",
+        "body": [
+          "Póngase en contacto con Paddle en [paddle.net](https://paddle.net) o escriba a [support@winegis.com](mailto:support@winegis.com) indicando la dirección de correo que usó al pagar y, si lo tiene, su número de pedido de Paddle.",
+          "Paddle.com es el Merchant of Record (vendedor registrado) de nuestros pedidos, por lo que Paddle emite todos los reembolsos al método de pago original. El tiempo que tarde en llegar depende de su banco o del emisor de su tarjeta. Su acceso al plan termina una vez reembolsada la compra."
+        ]
+      },
+      {
+        "title": "3. Cancelación de una suscripción",
+        "body": [
+          "Puede cancelar en cualquier momento antes de la siguiente fecha de renovación. Use el enlace de la suscripción que figura en el correo de confirmación de Paddle, visite [paddle.net](https://paddle.net) o escriba a [support@winegis.com](mailto:support@winegis.com).",
+          "Su acceso continúa hasta el final del periodo de facturación que haya pagado y no se le vuelve a cobrar. La cancelación detiene los pagos futuros, pero no reembolsa los anteriores. Si también desea un reembolso, solicítelo por separado."
+        ]
+      },
+      {
+        "title": "4. Después de 14 días y renovaciones",
+        "body": [
+          "Pasados 14 días, una compra no es reembolsable, salvo que la ley o la política de Paddle dispongan otra cosa. Paddle examina las solicitudes de reembolso de pagos de renovación conforme a la [Política de reembolso de Paddle](https://www.paddle.com/legal/refund-policy)."
+        ]
+      },
+      {
+        "title": "5. Sus derechos legales",
+        "body": [
+          "Esta política se aplica junto con las [condiciones para compradores de Paddle](https://www.paddle.com/legal/buyer-terms). No limita ningún derecho de reembolso o desistimiento que le reconozca la ley. Si la ley le otorga un derecho más amplio, se aplica ese derecho."
+        ]
+      },
+      {
+        "title": "6. Contacto",
+        "body": [
+          "WineGIS está gestionado por Damgang, una empresa individual de Corea del Sur cuyo titular es Juhyung Son. Escriba a [support@winegis.com](mailto:support@winegis.com) si tiene cualquier pregunta sobre reembolsos. Consulte también nuestras [Condiciones del servicio](/terms)."
+        ]
+      }
+    ],
+    "effective": "Fecha de entrada en vigor: 22 de diciembre de 2026"
+  }
+}

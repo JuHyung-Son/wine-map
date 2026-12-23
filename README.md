@@ -14,9 +14,9 @@ WineGIS 위성·3D 지도 기반 쇼츠의 제작 절차와 승인된 룩앤필�
 
 ## 언어 지원
 
-- 한국어·영어·일본어: 유효한 URL `?lang=ko|en|ja`, 저장한 선택, 최초 접속 국가 순으로 결정한다. 한국은 한국어, 일본은 일본어, 그 외와 확인 불가는 영어로 시작한다. 전환 시 지도와 선택 항목을 유지한다.
+- 프랑스어·이탈리아어·스페인어·영어·일본어·한국어(전환기 표시 순서): 유효한 URL `?lang=fr|it|es|en|ja|ko`, 저장한 선택, 브라우저 언어(`Accept-Language`), 최초 접속 국가(한국·일본) 순으로 결정하고 모두 해당하지 않으면 영어로 시작한다. `/fr` 같은 언어 경로는 `/?lang=fr`로 이동한다. 전환 시 지도와 선택 항목을 유지한다.
 - `web/src/locale.ts`가 언어 상태와 표시 문자열 번역을 담당한다. `web/src/locales/en.json`은 한국어 원문을 키로 쓰며, `ko.json`은 기존 영어 주의사항을 한국어로 제공한다. API 원본·출처 URL·프랑스어 고유명사·지도 ID는 변경하지 않는다.
-- 숫자·이름을 포함한 서버 설명은 `{0}`, `{1}` 자리표시자 메시지로 번역한다. 원문 설명을 변경하면 해당 번역과 회귀 테스트도 함께 수정한다. 새 언어는 카탈로그를 추가하고 `LANGUAGES` 및 타입 검사되는 `catalogs`에 등록한다.
+- 숫자·이름을 포함한 서버 설명은 `{0}`, `{1}` 자리표시자 메시지로 번역한다. 원문 설명을 변경하면 해당 번역과 회귀 테스트도 함께 수정한다. 새 언어는 카탈로그를 추가하고 `web/src/locale.ts`의 `LANGUAGES`·`loaders`와 `internal/server/locale.go`의 `siteLanguages`에 등록한다. `web/src/localeParity.test.ts`가 언어별 키·자리표시자·링크 누락을 검사한다.
 - UI뿐 아니라 마을·역사·어원·투어·와인 주의사항의 번역을 유지한다. 외부 수집 양식은 동일하며 새 콘텐츠의 검수 과정에 번역을 포함한다. 누락된 원문을 감추지 않으며 번역 누락 검사를 통과하기 전에는 영어 지원 완료로 취급하지 않는다.
 - `npm test`는 콘텐츠 번역 누락과 언어 선택·설명 치환을 검사한다. 언어 E2E는 저장소 루트에서 최신 웹 빌드를 사용하는 로컬 Go 서버를 띄운 뒤 `CHROME=… npm --prefix web run test:e2e:language -- http://127.0.0.1:8090`로 실행한다. 13개 산지의 대표 지도·탐색·검색·상세를 한·영·일과 데스크톱·모바일에서 검사하고, 최초 접속 국가·선택 복원·안내 페이지·공유 링크·배경 전환을 함께 확인한다. 개별 시나리오는 `web/scripts/language-suite.mjs`에서 확인할 수 있다.
 - 전체 산지 조합은 배경 래스터만 대체하고 실제 벡터 라벨·글꼴·API를 검사한다. 아틀라스↔위성 전환은 별도 보르도·론 시나리오에서 실제 배경 소스로 확인한다.
@@ -789,25 +789,25 @@ done
 
 ### 검색용 한국어·영어 산지 페이지
 
-- 지도의 모든 산지에 `/{ko,en,ja}/regions/{slug}` 안내 페이지가 있다(부르고뉴·바롤로·나파 등 기존 8곳에 알자스·보졸레·루아르·쥐라·랑그도크·루시옹·프로방스·남서부·사부아·코르시카·바르바레스코·키안티 클라시코·에트나·프리오랏·리베라 델 두에로를 더한 23곳). 페이지 제공과 검색엔진의 실제 색인·노출 완료는 별개다.
+- 지도의 모든 산지에 `/{fr,it,es,en,ja,ko}/regions/{slug}` 안내 페이지가 있다(부르고뉴·바롤로·나파 등 기존 8곳에 알자스·보졸레·루아르·쥐라·랑그도크·루시옹·프로방스·남서부·사부아·코르시카·바르바레스코·키안티 클라시코·에트나·프리오랏·리베라 델 두에로를 더한 23곳). 페이지 제공과 검색엔진의 실제 색인·노출 완료는 별개다.
 - 기존 Vite SEO 플러그인이 React 서버 렌더러로 본문까지 HTML로 생성한다. 지도 앱 JS는 싣지 않으며 언어별 URL이 문서 언어를 결정한다. 새 프레임워크·인프라는 추가하지 않는다.
-- 본문은 `web/src/locales/regionGuides.{ko,en,ja}.json`, 출처·경로는 `web/src/pages/regionGuides.ts`, 레이아웃은 `RegionGuide.tsx`에서 관리한다. 개인 공유 메모는 산지 콘텐츠에 포함하지 않는다. 수치·지명은 저장소의 데이터·출처 문서에서 확인되는 것만 쓴다.
-- 각 페이지의 self canonical·ko/en/ja·x-default hreflang·제목·설명을 생성하고 사이트맵(`xhtml:link` 대체 URL 포함)에 추가한다. 홈(`/`)은 언어별 URL이 없어 자기 참조 en·x-default만 둔다.
-- 품질 기준(`web/guideQuality.ts`, `seo.test.ts`가 강제): 섹션 3개 이상, 본문 길이(en 800·ko/ja 350자) 이상, 출처 2개 이상, 지도에 이름이 표시되는 지역 4곳 이상(기존 8곳은 이미 검토·공개되어 면제). 독일 핵심 8개 산지는 외곽선 하나만 그리므로 표시 지역 기준만 1곳으로 낮춘다(`SINGLE_OUTLINE_REGIONS`). 미달 페이지는 `hold`로 표시되어 `noindex,follow`·hreflang 없음·사이트맵/링크 목록 제외로 생성만 된다. 현재 `hold` 목록은 `web/seo.test.ts`가 고정한다.
+- 본문은 `web/src/locales/regionGuides.{fr,it,es,en,ja,ko}.json`, 출처·경로는 `web/src/pages/regionGuides.ts`, 레이아웃은 `RegionGuide.tsx`에서 관리한다. 개인 공유 메모는 산지 콘텐츠에 포함하지 않는다. 수치·지명은 저장소의 데이터·출처 문서에서 확인되는 것만 쓴다.
+- 각 페이지의 self canonical·6개 언어·x-default hreflang·제목·설명을 생성하고 사이트맵(`xhtml:link` 대체 URL 포함)에 추가한다. 홈(`/`)은 언어별 URL이 없어 자기 참조 en·x-default만 둔다.
+- 품질 기준(`web/guideQuality.ts`, `seo.test.ts`가 강제): 섹션 3개 이상, 본문 길이(fr/it/es/en 800·ja/ko 350자) 이상, 출처 2개 이상, 지도에 이름이 표시되는 지역 4곳 이상(기존 8곳은 이미 검토·공개되어 면제). 독일 핵심 8개 산지는 외곽선 하나만 그리므로 표시 지역 기준만 1곳으로 낮춘다(`SINGLE_OUTLINE_REGIONS`). 미달 페이지는 `hold`로 표시되어 `noindex,follow`·hreflang 없음·사이트맵/링크 목록 제외로 생성만 된다. 현재 `hold` 목록은 `web/seo.test.ts`가 고정한다.
 - 지도 버튼은 `/?lang=…&region=…`로 해당 산지를 열며 저장된 배경 설정을 유지한다. 공유 장면·객체 링크가 있으면 해당 링크가 우선한다. 개인 공유 링크는 사이트맵에서 제외하고 짧은 링크와 기존 scene 링크 모두 HTTP noindex를 반환한다.
 - 정적 산지 페이지에는 GA 로더(`/google-tag.js`)만 들어가고 지도 앱 JS는 없다. 지도에 들어온 이후의 기존 GA 측정은 유지하며, 랜딩 페이지 전환 측정은 별도 범위다.
 - 검증: `cd web && npm run build && npx vitest run seo.test.ts src/locale.test.ts src/scenes.test.ts`; 서버 route 테스트와 `CHROME=… node web/scripts/seo-guides.mjs http://127.0.0.1:8090`. 서버를 다시 빌드·시작해야 새 URL을 제공한다.
 - 검색 관리자 실제 진단과 한계는 `docs/seo-audit-2026-10-27.json`. 배포 후 사이트맵 수집·색인 상태를 확인하며, 광고·블로그 게시·검색 순위 상승을 이번 구현의 완료로 주장하지 않는다.
 
 
-### 일본어와 최초 방문 국가별 언어
+### 지원 언어와 최초 방문 언어
 
-- 지도 UI·콘텐츠 번역과 산지/생산자 정적 안내 페이지에 일본어(`ja`, `日本語`)를 추가했다. 원어 지명·생산자명·출처는 유지한다. 번역 카탈로그는 `web/src/locales/{ko,en,ja}.json` 및 `{regionGuides,entityGuides}.{ko,en,ja}.json`이다.
-- 지도·일반 페이지의 우선순위는 유효한 URL `lang` → 브라우저에 저장된 `winegis.language` → 최초 접속 국가다. 한국(`KR`)은 한국어, 일본(`JP`)은 일본어, 그 외·확인 불가·조회 실패는 영어다. 브라우저 언어를 국가로 추정하지 않는다.
-- 최초 자동 선택도 저장하므로 이후 국가가 달라져도 언어는 유지된다. 사용자는 언제든 직접 변경할 수 있다. 브라우저 저장소를 삭제하거나 사용할 수 없으면 새 방문처럼 판별한다. `/ko/`, `/en/`, `/ja/` 정적 안내는 URL 언어를 유지한다. 공유 장면에 지정된 언어는 기존대로 개인 언어 설정을 덮어쓰지 않는다.
-- `GET /api/locale`는 CloudFront의 `CloudFront-Viewer-Country`만 반환한다. `private, no-store`이며 국가/IP를 저장하지 않는다. 전용 CloudFront behavior는 캐시를 끄고 국가 헤더만 origin에 전달한다. 지도·타일 캐시 정책은 그대로다. 위치 권한이나 외부 IP 조회 서비스는 사용하지 않는다.
-- 운영에서는 코드 배포와 `deploy/terraform/cloudfront.tf`의 전용 behavior/origin request policy 반영이 모두 필요하다. Terraform plan 확인·별도 운영 변경 승인을 거쳐야 하며, 로컬 구현만으로 실제 접속 국가 판별이 배포된 것은 아니다. 헤더 없는 로컬 접속은 영어다.
-- 국가 판별/재방문/일본어 회귀: `CHROME=… node web/scripts/language-country.mjs http://127.0.0.1:8090`. 국가 값은 브라우저 검사에서 주입하며 실제 CloudFront IP 판별 검증과 구분한다.
+- 지도 UI·콘텐츠 번역과 산지/생산자 정적 안내 페이지에 일본어(`ja`), 프랑스어(`fr`), 이탈리아어(`it`), 스페인어(`es`)를 제공한다. 원어 지명·생산자명·출처는 유지한다. 번역 카탈로그는 `web/src/locales/{fr,it,es,en,ja,ko}.json` 및 `{regionGuides,entityGuides,legal}.{fr,it,es,en,ja,ko}.json`이다. 비즈니스·온보딩 페이지는 영어·한국어만 있다.
+- 지도·일반 페이지의 우선순위는 유효한 URL `lang` → 브라우저에 저장된 `winegis.language` → 브라우저가 선호하는 지원 언어 → 최초 접속 국가다. 국가는 지원 언어가 하나도 없는 브라우저에만 쓰며 한국(`KR`)은 한국어, 일본(`JP`)은 일본어, 그 외·확인 불가·조회 실패는 영어다.
+- 최초 자동 선택도 저장하므로 이후 국가가 달라져도 언어는 유지된다. 사용자는 언제든 직접 변경할 수 있다. 브라우저 저장소를 삭제하거나 사용할 수 없으면 새 방문처럼 판별한다. `/{lang}/` 정적 안내는 URL 언어를 유지한다. 공유 장면에 지정된 언어는 기존대로 개인 언어 설정을 덮어쓰지 않는다.
+- `GET /api/locale`는 CloudFront의 `CloudFront-Viewer-Country`와 `Accept-Language`에서 고른 지원 언어를 반환한다. 현재 CloudFront 정책은 국가 헤더만 전달하므로 운영에서는 서버가 `Accept-Language`를 받지 못하며, 클라이언트가 같은 값인 `navigator.languages`로 판별한다. `private, no-store`이며 국가/IP를 저장하지 않는다. 전용 CloudFront behavior는 캐시를 끄고 국가 헤더만 origin에 전달한다. 지도·타일 캐시 정책은 그대로다. 위치 권한이나 외부 IP 조회 서비스는 사용하지 않는다.
+- 운영에서는 코드 배포와 `deploy/terraform/cloudfront.tf`의 전용 behavior/origin request policy 반영이 모두 필요하다. Terraform plan 확인·별도 운영 변경 승인을 거쳐야 하며, 로컬 구현만으로 실제 접속 국가 판별이 배포된 것은 아니다. 국가 헤더 없는 로컬 접속은 브라우저 언어만 따른다.
+- 브라우저 언어·국가 판별/재방문/일본어 회귀: `CHROME=… node web/scripts/language-country.mjs http://127.0.0.1:8090`. 국가 값은 브라우저 검사에서 주입하며 실제 CloudFront IP 판별 검증과 구분한다.
 
 ### 부르고뉴 콘텐츠 보강 (2026-11-06, 로컬)
 

@@ -45,6 +45,7 @@ describe('source-backed origin registry',()=>{
    expect(item.sources[0].type).toBe('official');
    expect(item.expert_note).toMatchObject({
     summary_ko:expect.stringMatching(/[가-힣]/), summary_en:expect.stringMatching(/[A-Za-z]/), summary_ja:expect.stringMatching(/[ぁ-ん]/),
+    summary_fr:expect.stringMatching(/[a-z]/), summary_it:expect.stringMatching(/[a-z]/), summary_es:expect.stringMatching(/[a-z]/),
     sources:[{url:'https://b2w.wine',type:'secondary'}],
    });
   }

@@ -6,7 +6,7 @@ const base = new URL(process.argv[2] ?? 'http://127.0.0.1:8090');
 assert.ok(['http:', 'https:'].includes(base.protocol) && ['127.0.0.1', 'localhost'].includes(base.hostname), 'Use a local server');
 assert.ok(process.env.CHROME, 'Set CHROME to a chrome-headless-shell binary');
 
-const cases = ['language-country', 'language-core', 'language', 'language-links', 'rhone-language', 'language-other-regions'];
+const cases = ['language-switcher', 'language-country', 'language-core', 'language', 'language-links', 'rhone-language', 'language-other-regions'];
 const failures = [];
 for (const name of cases) {
   console.log(`\n=== ${name} ===`);

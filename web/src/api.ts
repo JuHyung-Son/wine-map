@@ -1,3 +1,4 @@
+import type { Locale } from "./locale";
 import type { BBox } from "./tree";
 import type { FranceRegionId, RegionId } from "./regions";
 export type Grade = "regional" | "village" | "premier" | "grand";
@@ -174,8 +175,8 @@ export interface LookAt {
 }
 
 interface RegionalStop {
-  title: Record<"ko" | "en" | "ja", string>;
-  text: Record<"ko" | "en" | "ja", string>;
+  title: Record<Locale, string>;
+  text: Record<Locale, string>;
   look_at: LookAt;
   credit: string;
   sources: Source[];
@@ -307,7 +308,7 @@ export interface FranceEntry {
   name: string;
   kind: "appellation" | "geographical-denomination";
   source_url: string;
-  note?: Record<"ko" | "en" | "ja", string>;
+  note?: Record<Locale, string>;
   bbox?: BBox;
 }
 

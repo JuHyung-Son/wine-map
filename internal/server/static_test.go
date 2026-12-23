@@ -118,7 +118,7 @@ func TestStaticPageRoutes(t *testing.T) {
 	}
 }
 
-// Korean and Japanese info pages are generated under /{lang}/… . English lives at
+// Info pages in every language but English are generated under /{lang}/… . English lives at
 // the unprefixed path; the former /en/… URLs redirect there.
 func TestInfoPageStaticRoutes(t *testing.T) {
 	dir := t.TempDir()
@@ -128,7 +128,7 @@ func TestInfoPageStaticRoutes(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	for _, lang := range []string{"ko", "ja"} {
+	for _, lang := range []string{"fr", "it", "es", "ja", "ko"} {
 		if err := os.MkdirAll(filepath.Join(dir, lang), 0o700); err != nil {
 			t.Fatal(err)
 		}
@@ -149,11 +149,13 @@ func TestInfoPageStaticRoutes(t *testing.T) {
 				t.Fatalf("%s: %d %s", from, rec.Code, rec.Header().Get("Location"))
 			}
 		}
-		if rec := get(t, h, path+"?lang=ko&from=menu", false); rec.Code != 301 || rec.Header().Get("Location") != "/ko"+path+"?from=menu" {
-			t.Fatalf("query lang %s: %d %s", path, rec.Code, rec.Header().Get("Location"))
+		for _, lang := range []string{"fr", "it", "es", "ja", "ko"} {
+			if rec := get(t, h, path+"?lang="+lang+"&from=menu", false); rec.Code != 301 || rec.Header().Get("Location") != "/"+lang+path+"?from=menu" {
+				t.Fatalf("query lang %s %s: %d %s", lang, path, rec.Code, rec.Header().Get("Location"))
+			}
 		}
 	}
-	for _, lang := range []string{"ko", "ja"} {
+	for _, lang := range []string{"fr", "it", "es", "ja", "ko"} {
 		for _, id := range ids {
 			path := "/" + lang + "/" + id
 			if rec := get(t, h, path, false); rec.Code != 200 || string(body(t, rec)) != lang+" "+id || rec.Header().Get("Content-Type") != "text/html; charset=utf-8" {
@@ -166,9 +168,26 @@ func TestInfoPageStaticRoutes(t *testing.T) {
 			}
 		}
 	}
-	for _, path := range []string{"/fr/guide", "/en/guide/extra", "/en/missing"} {
+	for _, path := range []string{"/de/guide", "/fr/business", "/de", "/en/guide/extra", "/en/missing"} {
 		if rec := get(t, h, path, false); rec.Code != 404 {
 			t.Fatalf("%s: %d", path, rec.Code)
+		}
+	}
+}
+
+// The map has a single URL, so /{lang} opens it with ?lang= and keeps the other parameters.
+func TestLanguageHomeRedirect(t *testing.T) {
+	h := http.HandlerFunc((&Server{webDir: t.TempDir()}).handleStatic)
+	for _, lang := range siteLanguages {
+		for from, to := range map[string]string{
+			"/" + lang:                      "/?lang=" + lang,
+			"/" + lang + "/":                "/?lang=" + lang,
+			"/" + lang + "?region=rioja":    "/?lang=" + lang + "&region=rioja",
+			"/" + lang + "/?lang=xx&debug=": "/?debug=&lang=" + lang,
+		} {
+			if rec := get(t, h, from, false); rec.Code != 301 || rec.Header().Get("Location") != to {
+				t.Fatalf("%s: %d %s", from, rec.Code, rec.Header().Get("Location"))
+			}
 		}
 	}
 }

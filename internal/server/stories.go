@@ -38,7 +38,7 @@ type LookAt struct {
 }
 
 func (s RegionalStop) validate() error {
-	for _, lang := range []string{"ko", "en", "ja"} {
+	for _, lang := range siteLanguages {
 		if s.Title[lang] == "" || s.Text[lang] == "" {
 			return fmt.Errorf("missing %s title or text", lang)
 		}

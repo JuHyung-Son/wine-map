@@ -13,8 +13,8 @@ try {
  const english=async(target=page)=>{
    const leaks=await target.locator('body').evaluate(el=>{
      const out=[];const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-     while(walk.nextNode()) {const n=walk.currentNode,p=n.parentElement;if(!p||p.closest('.language-switcher')||!p.checkVisibility())continue;if(/[가-힣]/.test(n.textContent))out.push(n.textContent.trim());}
-     for(const p of el.querySelectorAll('[title],[aria-label],[placeholder]'))if(p.checkVisibility()&&!p.closest('.language-switcher'))for(const k of ['title','aria-label','placeholder']){const s=p.getAttribute(k);if(s&&/[가-힣]/.test(s))out.push(k+': '+s);}
+     while(walk.nextNode()) {const n=walk.currentNode,p=n.parentElement;if(!p||p.closest('.language-switcher,a[hreflang]')||!p.checkVisibility())continue;if(/[가-힣]/.test(n.textContent))out.push(n.textContent.trim());}
+     for(const p of el.querySelectorAll('[title],[aria-label],[placeholder]'))if(p.checkVisibility()&&!p.closest('.language-switcher,a[hreflang]'))for(const k of ['title','aria-label','placeholder']){const s=p.getAttribute(k);if(s&&/[가-힣]/.test(s))out.push(k+': '+s);}
      return [...new Set(out)];
    });
    assert.deepEqual(leaks,[],`Korean text in English: ${leaks.join('\n')}`);
@@ -32,6 +32,7 @@ try {
  await page.waitForFunction(()=>!window.__map.isMoving());
  const camera=await page.evaluate(()=>window.__map.getCenter().toArray());
  await page.getByRole('button',{name:'한국어',exact:true}).click();
+ await page.locator('html[lang=ko]').waitFor();
  assert.equal(await page.locator('html').getAttribute('lang'),'ko');assert.match(await page.locator('.place').innerText(),/현재 판매/);
  await page.getByRole('button',{name:'English',exact:true}).click();
  assert.match(await page.locator('.place h2').innerText(),/Chapelle-Chambertin/);

@@ -21,7 +21,7 @@ it("keeps documented releases newest first with complete Korean, English and Jap
       expect(ko).toHaveProperty(value);
       expect(en).toHaveProperty(value);
       expect(ja).toHaveProperty(value);
-      for (const lang of ["en", "ja"] as const) {
+      for (const lang of ["fr", "it", "es", "en", "ja"] as const) {
         setLocale(lang);
         expect(translate(value)).not.toMatch(/[가-힣]/);
       }

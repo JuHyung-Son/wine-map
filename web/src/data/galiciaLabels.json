@@ -10,56 +10,80 @@
         "page": 6,
         "ko": "이 표기는 Albariño 100% 화이트에만 씁니다. Rías Baixas만 적힌 화이트는 다른 허용 품종을 쓸 수 있습니다.",
         "en": "This white is 100% Albariño. A white labelled simply Rías Baixas can include other permitted varieties.",
-        "ja": "この表記の白はAlbariño 100%です。Rías Baixasとだけ記した白には他の認可品種も使えます。"
+        "ja": "この表記の白はAlbariño 100%です。Rías Baixasとだけ記した白には他の認可品種も使えます。",
+        "fr": "Ce blanc est issu à 100 % d’Albariño. Un blanc étiqueté simplement Rías Baixas peut comprendre d’autres cépages autorisés.",
+        "it": "Questo bianco è 100% Albariño. Un bianco che in etichetta riporta solo Rías Baixas può contenere altri vitigni ammessi.",
+        "es": "Este blanco es 100 % Albariño. Un blanco etiquetado simplemente como Rías Baixas puede incluir otras variedades permitidas."
       },
       {
         "term": "Rías Baixas · Cosecha",
         "page": 16,
         "ko": "주 라벨에서 Rías Baixas를 확인하세요. 스파클링을 제외하면 수확 연도도 반드시 표시합니다.",
         "en": "Look for Rías Baixas on the main label. The harvest year is mandatory except on sparkling wines.",
-        "ja": "主ラベルにはRías Baixasの記載が必要です。発泡ワインを除き、収穫年の表示も必須です。"
+        "ja": "主ラベルにはRías Baixasの記載が必要です。発泡ワインを除き、収穫年の表示も必須です。",
+        "fr": "Cherchez Rías Baixas sur l’étiquette principale. L’année de récolte est obligatoire, sauf pour les vins effervescents.",
+        "it": "Cerca Rías Baixas sull’etichetta principale. L’anno della vendemmia è obbligatorio, tranne che per gli spumanti.",
+        "es": "Busca Rías Baixas en la etiqueta principal. El año de cosecha es obligatorio salvo en los espumosos."
       },
       {
         "term": "Subzona",
         "page": 17,
         "ko": "Val do Salnés, Rosal, Condado do Tea, Soutomaior, Ribeira do Ulla 중 하나를 표기하려면 포도 전량이 그 서브존에서 나고 양조도 그 안에서 해야 합니다. 품종 조건도 충족해야 합니다.",
         "en": "To name Val do Salnés, Rosal, Condado do Tea, Soutomaior or Ribeira do Ulla, all grapes must come from that subzone and the wine must be made there. Variety rules also apply.",
-        "ja": "Val do Salnés、Rosal、Condado do Tea、Soutomaior、Ribeira do Ullaのいずれかを記すには、全量がそのサブゾーン産のブドウで、醸造も域内で行い、品種要件も満たす必要があります。"
+        "ja": "Val do Salnés、Rosal、Condado do Tea、Soutomaior、Ribeira do Ullaのいずれかを記すには、全量がそのサブゾーン産のブドウで、醸造も域内で行い、品種要件も満たす必要があります。",
+        "fr": "Pour mentionner Val do Salnés, Rosal, Condado do Tea, Soutomaior ou Ribeira do Ulla, tous les raisins doivent provenir de cette sous-zone et le vin doit y être élaboré. Des règles d’encépagement s’appliquent aussi.",
+        "it": "Per indicare Val do Salnés, Rosal, Condado do Tea, Soutomaior o Ribeira do Ulla, tutte le uve devono venire da quella sottozona e il vino deve essere prodotto lì. Valgono anche regole sui vitigni.",
+        "es": "Para nombrar Val do Salnés, Rosal, Condado do Tea, Soutomaior o Ribeira do Ulla, todas las uvas deben proceder de esa subzona y el vino debe elaborarse allí. También se aplican normas sobre las variedades."
       },
       {
         "term": "Salnés · Ribeira do Ulla",
         "page": 6,
         "ko": "화이트는 Albariño, Loureira, Treixadura, Caíño blanco 중 한 품종 또는 여러 품종의 합이 70% 이상이어야 합니다. Albariño 단독 비율이 아닙니다.",
         "en": "Whites need at least 70% from one or more of Albariño, Loureira, Treixadura and Caíño blanco. The threshold is not for Albariño alone.",
-        "ja": "白はAlbariño、Loureira、Treixadura、Caíño blancoのうち1品種または複数の合計で70%以上。Albariño単独の割合ではありません。"
+        "ja": "白はAlbariño、Loureira、Treixadura、Caíño blancoのうち1品種または複数の合計で70%以上。Albariño単独の割合ではありません。",
+        "fr": "Les blancs doivent contenir au moins 70 % d’un ou de plusieurs de ces cépages : Albariño, Loureira, Treixadura et Caíño blanco. Ce seuil ne vaut pas pour le seul Albariño.",
+        "it": "I bianchi richiedono almeno il 70% di uno o più tra Albariño, Loureira, Treixadura e Caíño blanco. La soglia non riguarda il solo Albariño.",
+        "es": "Los blancos necesitan al menos un 70 % de una o varias de estas variedades: Albariño, Loureira, Treixadura y Caíño blanco. El mínimo no se refiere solo a Albariño."
       },
       {
         "term": "Rosal",
         "page": 6,
         "ko": "O Rosal의 이 화이트는 Albariño, Loureira, Caíño blanco 중 한 품종 또는 여러 품종의 합이 70% 이상입니다.",
         "en": "For this white from O Rosal, one or more of Albariño, Loureira and Caíño blanco must account for at least 70%.",
-        "ja": "O Rosalのこの白はAlbariño、Loureira、Caíño blancoのうち1品種または複数の合計で70%以上です。"
+        "ja": "O Rosalのこの白はAlbariño、Loureira、Caíño blancoのうち1品種または複数の合計で70%以上です。",
+        "fr": "Pour ce blanc d’O Rosal, un ou plusieurs des cépages Albariño, Loureira et Caíño blanco doivent représenter au moins 70 %.",
+        "it": "Per questo bianco di O Rosal, uno o più tra Albariño, Loureira e Caíño blanco devono rappresentare almeno il 70%.",
+        "es": "En este blanco de O Rosal, una o varias de las variedades Albariño, Loureira y Caíño blanco deben sumar al menos el 70 %."
       },
       {
         "term": "Condado do Tea",
         "page": 6,
         "ko": "이 화이트는 Albariño와 Treixadura의 합이 70% 이상입니다.",
         "en": "Albariño and Treixadura together must make up at least 70% of this white.",
-        "ja": "この白はAlbariñoとTreixaduraの合計が70%以上です。"
+        "ja": "この白はAlbariñoとTreixaduraの合計が70%以上です。",
+        "fr": "Albariño et Treixadura doivent représenter ensemble au moins 70 % de ce blanc.",
+        "it": "Albariño e Treixadura insieme devono costituire almeno il 70% di questo bianco.",
+        "es": "Albariño y Treixadura juntas deben representar al menos el 70 % de este blanco."
       },
       {
         "term": "Barrica",
         "page": 7,
         "ko": "화이트를 600 L 이하의 목재 용기에 두고 그 기간을 개월 또는 연 단위로 라벨에 적습니다.",
         "en": "For these whites, wooden vessels hold at most 600 L. Look for the time in wood on the label in months or years.",
-        "ja": "白を600 L以下の木製容器に入れ、その期間を月数または年数でラベルに記します。"
+        "ja": "白を600 L以下の木製容器に入れ、その期間を月数または年数でラベルに記します。",
+        "fr": "Pour ces blancs, les contenants en bois ont une capacité maximale de 600 L. Cherchez sur l’étiquette la durée sous bois, en mois ou en années.",
+        "it": "Per questi bianchi i recipienti di legno hanno una capacità massima di 600 L. Cerca in etichetta il tempo passato in legno, espresso in mesi o anni.",
+        "es": "Para estos blancos, los recipientes de madera tienen una capacidad máxima de 600 L. Busca en la etiqueta el tiempo en madera, en meses o años."
       },
       {
         "term": "Rendimiento",
         "page": 9,
         "ko": "포도 수확량의 기본 상한은 1 ha당 Albariño 12,000 kg, Caíño tinto 10,000 kg, 나머지 품종 12,500 kg입니다. 포도 100 kg당 와인은 청포도 70 L, 적포도 72 L까지입니다.",
         "en": "Standard grape yield limits per hectare are 12,000 kg for Albariño, 10,000 kg for Caíño tinto and 12,500 kg for other varieties. Each 100 kg of white or red grapes may yield up to 70 L or 72 L of wine respectively.",
-        "ja": "通常の収穫量の上限は1 haあたりAlbariñoが12,000 kg、Caíño tintoが10,000 kg、その他が12,500 kg。ブドウ100 kgあたりのワインは白品種で70 L、黒品種で72 Lまでです。"
+        "ja": "通常の収穫量の上限は1 haあたりAlbariñoが12,000 kg、Caíño tintoが10,000 kg、その他が12,500 kg。ブドウ100 kgあたりのワインは白品種で70 L、黒品種で72 Lまでです。",
+        "fr": "Les rendements maximaux ordinaires en raisin par hectare sont de 12 000 kg pour l’Albariño, 10 000 kg pour le Caíño tinto et 12 500 kg pour les autres cépages. 100 kg de raisins blancs ou rouges peuvent donner respectivement jusqu’à 70 L ou 72 L de vin.",
+        "it": "I limiti standard di resa in uva per ettaro sono 12.000 kg per l’Albariño, 10.000 kg per il Caíño tinto e 12.500 kg per gli altri vitigni. Da ogni 100 kg di uve bianche o rosse si possono ottenere rispettivamente fino a 70 L o 72 L di vino.",
+        "es": "Los límites normales de rendimiento de uva por hectárea son de 12.000 kg para Albariño, 10.000 kg para Caíño tinto y 12.500 kg para las demás variedades. De cada 100 kg de uva blanca o tinta pueden obtenerse hasta 70 L o 72 L de vino, respectivamente."
       }
     ]
   },
@@ -74,63 +98,90 @@
         "page": 7,
         "ko": "Valdeorras Godello 화이트는 Godello 100%, Valdeorras Mencía 레드는 Mencía 85% 이상입니다. 화이트 스파클링은 Godello 85% 이상입니다.",
         "en": "Valdeorras Godello is a white made from 100% Godello. Valdeorras Mencía is a red with at least 85% Mencía. Sparkling whites need at least 85% Godello.",
-        "ja": "白のValdeorras GodelloはGodello 100%、赤のValdeorras MencíaはMencía 85%以上。白の発泡ワインはGodello 85%以上です。"
+        "ja": "白のValdeorras GodelloはGodello 100%、赤のValdeorras MencíaはMencía 85%以上。白の発泡ワインはGodello 85%以上です。",
+        "fr": "Valdeorras Godello est un blanc issu à 100 % de Godello. Valdeorras Mencía est un rouge contenant au moins 85 % de Mencía. Les blancs effervescents doivent contenir au moins 85 % de Godello.",
+        "it": "Valdeorras Godello è un bianco da 100% Godello. Valdeorras Mencía è un rosso con almeno l’85% di Mencía. Gli spumanti bianchi richiedono almeno l’85% di Godello.",
+        "es": "Valdeorras Godello es un blanco elaborado con un 100 % de Godello. Valdeorras Mencía es un tinto con al menos un 85 % de Mencía. Los espumosos blancos necesitan al menos un 85 % de Godello."
       },
       {
         "term": "Variedades nobles · Castes nobres",
         "page": 7,
         "ko": "화이트와 레드 모두 규정이 정한 우선 품종의 합이 85% 이상입니다.",
         "en": "At least 85% of the blend must come from varieties listed as preferred, for both whites and reds.",
-        "ja": "白も赤も規定の優先品種の合計が85%以上です。"
+        "ja": "白も赤も規定の優先品種の合計が85%以上です。",
+        "fr": "Au moins 85 % de l’assemblage doit provenir de cépages classés comme préférentiels, pour les blancs comme pour les rouges.",
+        "it": "Almeno l’85% dell’uvaggio deve venire da vitigni elencati come preferiti, sia per i bianchi sia per i rossi.",
+        "es": "Al menos el 85 % de la mezcla debe proceder de variedades catalogadas como preferentes, tanto en blancos como en tintos."
       },
       {
         "term": "Producción controlada",
         "page": 17,
         "ko": "인증받은 수확량 제한 포도밭의 포도만 쓴 레드와 Godello 화이트에 한해 쓸 수 있습니다.",
         "en": "Only reds and Godello whites made entirely from grapes grown in certified controlled-yield vineyards qualify.",
-        "ja": "収量制限の認定を受けた畑のブドウのみを使った赤とGodelloの白に限られます。"
+        "ja": "収量制限の認定を受けた畑のブドウのみを使った赤とGodelloの白に限られます。",
+        "fr": "Seuls sont admis les rouges et les blancs de Godello entièrement issus de raisins cultivés dans des vignobles certifiés à rendement contrôlé.",
+        "it": "Sono ammessi solo i rossi e i bianchi da Godello fatti interamente con uve di vigneti certificati a resa controllata.",
+        "es": "Solo pueden acogerse los tintos y los blancos de Godello elaborados íntegramente con uvas de viñedos certificados de producción controlada."
       },
       {
         "term": "Rendimiento",
         "page": 8,
         "ko": "일반 수확량 상한은 1 ha당 15,000 kg, 우선 품종은 12,500 kg입니다. 와인 생산량 상한은 각각 108 hL와 90 hL입니다.",
         "en": "The general grape limit is 15,000 kg per hectare, or 12,500 kg for preferred varieties. The corresponding wine limits are 108 and 90 hL per hectare.",
-        "ja": "収穫量の上限は通常1 haあたり15,000 kg、優先品種は12,500 kg。ワイン生産量の上限はそれぞれ108 hL、90 hLです。"
+        "ja": "収穫量の上限は通常1 haあたり15,000 kg、優先品種は12,500 kg。ワイン生産量の上限はそれぞれ108 hL、90 hLです。",
+        "fr": "La limite générale est de 15 000 kg de raisin par hectare, ou 12 500 kg pour les cépages préférentiels. Les limites correspondantes en vin sont de 108 et 90 hL par hectare.",
+        "it": "Il limite generale di uva è di 15.000 kg per ettaro, o di 12.500 kg per i vitigni preferiti. I limiti corrispondenti di vino sono 108 e 90 hL per ettaro.",
+        "es": "El límite general de uva es de 15.000 kg por hectárea, o de 12.500 kg para las variedades preferentes. Los límites de vino correspondientes son 108 y 90 hL por hectárea."
       },
       {
         "term": "Viñedos de producción controlada",
         "page": 16,
         "ko": "수확량 제한 인증을 받은 밭의 기본 상한은 1 ha당 적포도 6,000 kg, Godello 8,000 kg입니다.",
         "en": "The standard limits for certified controlled-yield vineyards are 6,000 kg per hectare for red grapes and 8,000 kg for Godello.",
-        "ja": "収量制限の認定畑では通常、上限は1 haあたり黒品種が6,000 kg、Godelloが8,000 kgです。"
+        "ja": "収量制限の認定畑では通常、上限は1 haあたり黒品種が6,000 kg、Godelloが8,000 kgです。",
+        "fr": "Pour les vignobles certifiés à rendement contrôlé, les limites ordinaires sont de 6 000 kg par hectare pour les raisins rouges et de 8 000 kg pour le Godello.",
+        "it": "I limiti standard per i vigneti certificati a resa controllata sono 6.000 kg per ettaro per le uve rosse e 8.000 kg per il Godello.",
+        "es": "Los límites normales de los viñedos certificados de producción controlada son 6.000 kg por hectárea para las uvas tintas y 8.000 kg para Godello."
       },
       {
         "term": "Barrica",
         "page": 18,
         "ko": "목재 용기 사용 표기로 스페인 왕령 1363/2011 부속서 III를 따릅니다. Crianza와 같은 숙성 구분은 아닙니다.",
         "en": "This term for time in wood follows Annex III of Spain’s Royal Decree 1363/2011. It does not by itself mean Crianza.",
-        "ja": "木製容器の使用を示す表記で、スペイン王令1363/2011の附属書IIIに従います。Crianzaと同じ意味ではありません。"
+        "ja": "木製容器の使用を示す表記で、スペイン王令1363/2011の附属書IIIに従います。Crianzaと同じ意味ではありません。",
+        "fr": "Cette mention de durée sous bois suit l’annexe III du décret royal espagnol 1363/2011. Elle ne signifie pas à elle seule Crianza.",
+        "it": "Questa menzione sul tempo in legno segue l’Allegato III del Regio decreto spagnolo 1363/2011. Di per sé non significa Crianza.",
+        "es": "Este término sobre el tiempo en madera sigue el anexo III del Real Decreto 1363/2011 de España. Por sí solo no significa Crianza."
       },
       {
         "term": "Crianza · Reserva · Gran Reserva",
         "page": 18,
         "ko": "각 표기에 해당하는 EU eAmbrosia 등록 숙성 요건을 충족해야 합니다. 이 산지 규정은 별도의 최소 숙성 개월 수를 제시하지 않습니다.",
         "en": "Each term requires the ageing conditions registered in the EU’s eAmbrosia database. The local specification does not set separate minimum periods in months.",
-        "ja": "各表記はEUのeAmbrosiaに登録された熟成条件を満たす必要があります。産地規定に独自の最低熟成月数はありません。"
+        "ja": "各表記はEUのeAmbrosiaに登録された熟成条件を満たす必要があります。産地規定に独自の最低熟成月数はありません。",
+        "fr": "Chaque mention exige les conditions d’élevage enregistrées dans la base de données eAmbrosia de l’UE. Le cahier des charges local ne fixe pas de durées minimales distinctes en mois.",
+        "it": "Ogni menzione richiede le condizioni di affinamento registrate nella banca dati eAmbrosia dell’UE. Il disciplinare locale non fissa periodi minimi distinti in mesi.",
+        "es": "Cada término exige las condiciones de envejecimiento registradas en la base de datos eAmbrosia de la UE. El pliego de condiciones local no fija periodos mínimos propios en meses."
       },
       {
         "term": "Alcohol",
         "page": 4,
         "ko": "Producción controlada, Crianza, Reserva, Gran Reserva는 실제 알코올 도수와 총 알코올 도수가 모두 12.5% 이상입니다.",
         "en": "Producción controlada, Crianza, Reserva and Gran Reserva require at least 12.5% vol. in both actual and total alcohol.",
-        "ja": "Producción controlada、Crianza、Reserva、Gran Reservaは実アルコール度数、総アルコール度数ともに12.5%以上です。"
+        "ja": "Producción controlada、Crianza、Reserva、Gran Reservaは実アルコール度数、総アルコール度数ともに12.5%以上です。",
+        "fr": "Producción controlada, Crianza, Reserva et Gran Reserva exigent au moins 12,5 % vol. d’alcool acquis comme d’alcool total.",
+        "it": "Producción controlada, Crianza, Reserva e Gran Reserva richiedono almeno il 12,5% vol. di alcol, sia effettivo sia totale.",
+        "es": "Producción controlada, Crianza, Reserva y Gran Reserva exigen al menos un 12,5 % vol. tanto de alcohol adquirido como de alcohol total."
       },
       {
         "term": "Tostado",
         "page": 7,
         "ko": "자연 건조한 포도로 만드는 천연 감미 와인입니다. 지붕 아래에서 30일 이상 말리고 건조 포도 100 kg당 최대 40 L를 얻습니다.",
         "en": "This naturally sweet wine uses grapes dried under cover for at least 30 days. The limit is 40 L per 100 kg of dried grapes.",
-        "ja": "屋根の下で30日以上自然乾燥させたブドウから造る天然甘口ワインです。乾燥後のブドウ100 kgあたり40 Lが上限です。"
+        "ja": "屋根の下で30日以上自然乾燥させたブドウから造る天然甘口ワインです。乾燥後のブドウ100 kgあたり40 Lが上限です。",
+        "fr": "Ce vin naturellement doux est issu de raisins séchés à l’abri pendant au moins 30 jours. La limite est de 40 L pour 100 kg de raisins séchés.",
+        "it": "Questo vino naturalmente dolce usa uve appassite al coperto per almeno 30 giorni. Il limite è di 40 L per 100 kg di uve appassite.",
+        "es": "Este vino naturalmente dulce se elabora con uvas pasificadas bajo cubierta durante al menos 30 días. El límite es de 40 L por cada 100 kg de uva pasificada."
       }
     ]
   },
@@ -145,49 +196,70 @@
         "page": 4,
         "ko": "숙성 기간이 아니라 주품종의 합이 85% 이상임을 뜻합니다. 로제는 주품종인 적포도가 85% 이상으로 모두 이 범주에 속합니다.",
         "en": "This is a grape rule, not an ageing period. At least 85% must be principal varieties. Rosés need at least 85% principal red varieties and always qualify.",
-        "ja": "熟成期間ではなく主要品種の合計が85%以上であることを示します。ロゼは主要な黒品種が85%以上で、すべてこの区分に入ります。"
+        "ja": "熟成期間ではなく主要品種の合計が85%以上であることを示します。ロゼは主要な黒品種が85%以上で、すべてこの区分に入ります。",
+        "fr": "C’est une règle d’encépagement, et non une durée d’élevage. Au moins 85 % doivent être des cépages principaux. Les rosés doivent contenir au moins 85 % de cépages rouges principaux et y ont toujours droit.",
+        "it": "È una regola sulle uve, non un periodo di affinamento. Almeno l’85% deve venire da vitigni principali. I rosati richiedono almeno l’85% di vitigni rossi principali e hanno sempre i requisiti.",
+        "es": "Es una norma sobre la uva, no un periodo de envejecimiento. Al menos el 85 % debe ser de variedades principales. Los rosados necesitan al menos un 85 % de variedades tintas principales y siempre cumplen el requisito."
       },
       {
         "term": "Ribeira Sacra Tinto",
         "page": 4,
         "ko": "기본 레드는 Mencía를 70% 이상 사용합니다.",
         "en": "The standard red requires at least 70% Mencía.",
-        "ja": "基本の赤にはMencíaを70%以上使います。"
+        "ja": "基本の赤にはMencíaを70%以上使います。",
+        "fr": "Le rouge ordinaire doit contenir au moins 70 % de Mencía.",
+        "it": "Il rosso standard richiede almeno il 70% di Mencía.",
+        "es": "El tinto básico exige al menos un 70 % de Mencía."
       },
       {
         "term": "Subzona",
         "page": 16,
         "ko": "서브존을 표기하려면 포도 전량이 그곳에서 나고 양조도 그 안에서 해야 합니다. 서브존명과 품종명의 글자 높이는 DO 이름의 절반 이하여야 합니다.",
         "en": "To name a subzone, all grapes must come from it and the wine must be made there. Subzone and grape names can be at most half the height of the DO name.",
-        "ja": "サブゾーン名を記すには全量が域内産のブドウで、醸造も域内で行います。サブゾーン名と品種名の文字の高さはDO名の半分以下です。"
+        "ja": "サブゾーン名を記すには全量が域内産のブドウで、醸造も域内で行います。サブゾーン名と品種名の文字の高さはDO名の半分以下です。",
+        "fr": "Pour mentionner une sous-zone, tous les raisins doivent en provenir et le vin doit y être élaboré. Les noms de sous-zone et de cépage ne peuvent dépasser la moitié de la hauteur du nom de la DO.",
+        "it": "Per indicare una sottozona, tutte le uve devono venire da lì e il vino deve essere prodotto lì. I nomi della sottozona e del vitigno possono essere alti al massimo la metà del nome della DO.",
+        "es": "Para nombrar una subzona, todas las uvas deben proceder de ella y el vino debe elaborarse allí. Los nombres de la subzona y de la uva pueden tener como máximo la mitad de la altura del nombre de la DO."
       },
       {
         "term": "Barrica",
         "page": 5,
         "ko": "레드는 500 L 이하 나무통에서 최소 6개월, 화이트는 600 L 이하 나무통에서 최소 3개월 숙성합니다.",
         "en": "Reds spend at least 6 months in wooden barrels of up to 500 L. Whites spend at least 3 months in wooden barrels of up to 600 L.",
-        "ja": "赤は500 L以下の木樽で最低6か月、白は600 L以下の木樽で最低3か月熟成します。"
+        "ja": "赤は500 L以下の木樽で最低6か月、白は600 L以下の木樽で最低3か月熟成します。",
+        "fr": "Les rouges passent au moins 6 mois en fûts de bois d’une capacité maximale de 500 L. Les blancs passent au moins 3 mois en fûts de bois d’une capacité maximale de 600 L.",
+        "it": "I rossi passano almeno 6 mesi in botti di legno fino a 500 L. I bianchi passano almeno 3 mesi in botti di legno fino a 600 L.",
+        "es": "Los tintos pasan al menos 6 meses en barricas de madera de hasta 500 L. Los blancos pasan al menos 3 meses en barricas de madera de hasta 600 L."
       },
       {
         "term": "Garda",
         "page": 5,
         "ko": "레드는 최소 7개월, 화이트는 최소 4개월 숙성합니다. 목재 용기는 레드 225~10,000 L, 화이트 225~8,000 L입니다. 콘크리트 등 다른 허용 용기는 5,000 L 이하이며 강철과 폴리에스터는 제외합니다.",
         "en": "Reds age for at least 7 months and whites for at least 4. Wooden vessels hold 225 to 10,000 L for reds or 225 to 8,000 L for whites. Concrete and other permitted vessels hold up to 5,000 L. Steel and polyester are excluded.",
-        "ja": "赤は最低7か月、白は最低4か月熟成します。木製容器は赤が225〜10,000 L、白が225〜8,000 L。コンクリートなど他の認可容器は5,000 L以下で、鋼製とポリエステル製は対象外です。"
+        "ja": "赤は最低7か月、白は最低4か月熟成します。木製容器は赤が225〜10,000 L、白が225〜8,000 L。コンクリートなど他の認可容器は5,000 L以下で、鋼製とポリエステル製は対象外です。",
+        "fr": "Les rouges sont élevés au moins 7 mois et les blancs au moins 4. Les contenants en bois ont une capacité de 225 à 10 000 L pour les rouges, et de 225 à 8 000 L pour les blancs. Le béton et les autres contenants autorisés vont jusqu’à 5 000 L. L’acier et le polyester sont exclus.",
+        "it": "I rossi affinano per almeno 7 mesi e i bianchi per almeno 4. I recipienti di legno hanno una capacità da 225 a 10.000 L per i rossi e da 225 a 8.000 L per i bianchi. Quelli di cemento e di altri materiali ammessi arrivano a 5.000 L. Acciaio e poliestere sono esclusi.",
+        "es": "Los tintos envejecen al menos 7 meses y los blancos, al menos 4. Los recipientes de madera tienen de 225 a 10.000 L para los tintos o de 225 a 8.000 L para los blancos. Los de hormigón y otros recipientes permitidos tienen hasta 5.000 L. El acero y el poliéster quedan excluidos."
       },
       {
         "term": "Rendimiento",
         "page": 8,
         "ko": "수확량의 기본 상한은 1 ha당 적포도 7,500 kg, 청포도 12,000 kg입니다.",
         "en": "The standard yield limits are 7,500 kg per hectare for red grapes and 12,000 kg for white grapes.",
-        "ja": "通常の収穫量の上限は1 haあたり黒品種が7,500 kg、白品種が12,000 kgです。"
+        "ja": "通常の収穫量の上限は1 haあたり黒品種が7,500 kg、白品種が12,000 kgです。",
+        "fr": "Les rendements maximaux ordinaires sont de 7 500 kg par hectare pour les raisins rouges et de 12 000 kg pour les raisins blancs.",
+        "it": "I limiti standard di resa sono 7.500 kg per ettaro per le uve rosse e 12.000 kg per le uve bianche.",
+        "es": "Los límites normales de rendimiento son 7.500 kg por hectárea para las uvas tintas y 12.000 kg para las blancas."
       },
       {
         "term": "Rosado",
         "page": 5,
         "ko": "포도 100 kg당 와인은 최대 69 L로, 그중 로제는 40 L까지입니다. 나머지는 레드에 쓸 수 있습니다.",
         "en": "Of the 69 L of wine allowed per 100 kg of grapes, at most 40 L can be rosé. The balance may go into red wine.",
-        "ja": "ブドウ100 kgから得られるワインは最大69 Lで、うちロゼは40 Lまで。残りは赤に使えます。"
+        "ja": "ブドウ100 kgから得られるワインは最大69 Lで、うちロゼは40 Lまで。残りは赤に使えます。",
+        "fr": "Sur les 69 L de vin autorisés pour 100 kg de raisin, 40 L au maximum peuvent être du rosé. Le reste peut servir au vin rouge.",
+        "it": "Dei 69 L di vino consentiti per 100 kg di uve, al massimo 40 L possono essere rosato. Il resto può andare al vino rosso.",
+        "es": "De los 69 L de vino permitidos por cada 100 kg de uva, como máximo 40 L pueden ser de rosado. El resto puede destinarse a vino tinto."
       }
     ]
   }

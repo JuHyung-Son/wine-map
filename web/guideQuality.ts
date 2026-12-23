@@ -15,7 +15,7 @@ export const QUALITY = {
   /** body sections besides intro and limitations */
   minSections: 3,
   /** characters of intro + sections + limitations, per language (Korean and Japanese are denser) */
-  minBodyChars: { en: 800, ko: 350, ja: 350 },
+  minBodyChars: { fr: 800, it: 800, es: 800, en: 800, ja: 350, ko: 350 },
   /** distinct source links */
   minSources: 2,
   /** named areas (appellations, geographical units, village zones, municipal references) with a shape on the map */

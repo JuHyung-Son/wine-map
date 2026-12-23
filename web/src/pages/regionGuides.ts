@@ -1,7 +1,9 @@
 import entities from './entityGuides.json';
+import { LANGUAGES, type Locale } from '../locale';
 
-export const GUIDE_LANGUAGES = ['ko', 'en', 'ja'] as const;
-export type GuideLanguage = typeof GUIDE_LANGUAGES[number];
+/** Every site language has its own static guide and info pages, listed in the switcher order. */
+export type GuideLanguage = Locale;
+export const GUIDE_LANGUAGES = Object.keys(LANGUAGES) as GuideLanguage[];
 export const REGION_GUIDES = [
   {slug:'burgundy', reviewed:'2026-12-13', label:'부르고뉴 와인 지도', region:'burgundy', sources:[
     {name:'BIVB · Appellation classification', url:'https://www.vins-bourgogne.fr/plan-de-site/classification-des-appellations,2314,12208.html'},
@@ -562,7 +564,7 @@ export function guideMapHref(lang:GuideLanguage, guide:RegionGuide) {
   return `/?${params}`;
 }
 
-/** Map-free pages with a static, language-specific URL (#2). English is the default at the unprefixed path (x-default); Korean and Japanese use /{lang}/…. */
+/** Map-free pages with a static, language-specific URL (#2). English is the default at the unprefixed path (x-default); other languages use /{lang}/…. */
 export const INFO_PAGES = ['guide', 'about', 'privacy', 'terms', 'refund', 'contact', 'releases'] as const;
 export type InfoPage = typeof INFO_PAGES[number];
 export const infoPath = (lang:GuideLanguage, id:InfoPage) => lang === 'en' ? `/${id}` : `/${lang}/${id}`;

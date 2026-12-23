@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -670,7 +671,7 @@ func infoQueryLangRedirect(p string, r *http.Request) string {
 		return ""
 	}
 	lang := r.URL.Query().Get("lang")
-	if lang != "ko" && lang != "ja" {
+	if lang == "en" || !slices.Contains(siteLanguages, lang) {
 		return ""
 	}
 	q := r.URL.Query()
@@ -682,10 +683,10 @@ func infoQueryLangRedirect(p string, r *http.Request) string {
 	return target
 }
 
-// isRegionGuidePath reports whether p is a region guide URL (/{ko,en,ja}/regions/{slug}), not a producer guide.
+// isRegionGuidePath reports whether p is a region guide URL (/{lang}/regions/{slug}), not a producer guide.
 func isRegionGuidePath(p string) bool {
-	for _, lang := range []string{"/ko", "/en", "/ja"} {
-		if rest, ok := strings.CutPrefix(p, lang); ok && strings.HasPrefix(rest, "/regions/") {
+	for _, lang := range siteLanguages {
+		if rest, ok := strings.CutPrefix(p, "/"+lang); ok && strings.HasPrefix(rest, "/regions/") {
 			return true
 		}
 	}
@@ -693,18 +694,18 @@ func isRegionGuidePath(p string) bool {
 }
 
 // isStaticGuidePath reports whether p is under a per-language generated page tree:
-// /{ko,en,ja}/regions/…, /{ko,en,ja}/producers/…, or /{ko,ja}/guide, /about, /privacy, /terms, /refund, /contact, /releases and /business.
+// /{lang}/regions/…, /{lang}/producers/…, or, except for English, /{lang}/guide, /about, /privacy, /terms, /refund, /contact, /releases and /business.
 // A page is served only when its generated file exists, so /ja/business stays a 404.
 func isStaticGuidePath(p string) bool {
-	for _, lang := range []string{"/ko", "/en", "/ja"} {
-		rest, ok := strings.CutPrefix(p, lang)
+	for _, lang := range siteLanguages {
+		rest, ok := strings.CutPrefix(p, "/"+lang)
 		if !ok {
 			continue
 		}
 		if strings.HasPrefix(rest, "/regions/") || strings.HasPrefix(rest, "/producers/") {
 			return true
 		}
-		if lang == "/en" {
+		if lang == "en" {
 			continue // /en/guide and /en/about redirect to the unprefixed English URLs.
 		}
 		switch strings.TrimSuffix(strings.TrimSuffix(rest, "/"), ".html") {
@@ -717,6 +718,13 @@ func isStaticGuidePath(p string) bool {
 
 func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	p := filepath.Clean("/" + r.URL.Path)
+	// The map has one URL and takes its language from ?lang=, so /fr opens /?lang=fr.
+	if lang := p[1:]; slices.Contains(siteLanguages, lang) {
+		q := r.URL.Query()
+		q.Set("lang", lang)
+		http.Redirect(w, r, "/?"+q.Encode(), http.StatusMovedPermanently)
+		return
+	}
 	if target := englishInfoRedirect(p); target != "" {
 		if r.URL.RawQuery != "" {
 			target += "?" + r.URL.RawQuery

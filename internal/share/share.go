@@ -82,7 +82,9 @@ func validQuery(query string) bool {
 			return false
 		}
 	}
-	if q.Get("lang") != "ko" && q.Get("lang") != "en" && q.Get("lang") != "ja" {
+	switch q.Get("lang") {
+	case "fr", "it", "es", "en", "ja", "ko":
+	default:
 		return false
 	}
 	view := strings.Split(q.Get("view"), ",")

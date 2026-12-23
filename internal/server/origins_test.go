@@ -108,10 +108,10 @@ func TestOriginCatalogRejectsInvalidRelationships(t *testing.T) {
 	cases := map[string]func(*OriginCatalog){
 		"foreign designation": func(c *OriginCatalog) { c.Origins[0].Designation = "DO" },
 		"untranslated expert note": func(c *OriginCatalog) {
-			c.Origins[0].ExpertNote = &ExpertNote{SummaryKO: "한국어", SummaryEN: "English", Sources: c.Origins[0].Sources}
+			c.Origins[0].ExpertNote = &ExpertNote{SummaryKO: "한국어", SummaryEN: "English", SummaryJA: "日本語", SummaryFR: "Français", SummaryIT: "Italiano", Sources: c.Origins[0].Sources}
 		},
 		"unsourced expert note": func(c *OriginCatalog) {
-			c.Origins[0].ExpertNote = &ExpertNote{SummaryKO: "한국어", SummaryEN: "English", SummaryJA: "日本語"}
+			c.Origins[0].ExpertNote = &ExpertNote{SummaryKO: "한국어", SummaryEN: "English", SummaryJA: "日本語", SummaryFR: "Français", SummaryIT: "Italiano", SummaryES: "Español"}
 		},
 		"duplicate origin":               func(c *OriginCatalog) { c.Origins = append(c.Origins, c.Origins[0]) },
 		"cru is not a legal designation": func(c *OriginCatalog) { c.Origins[0].Designation = "Grand Cru" },

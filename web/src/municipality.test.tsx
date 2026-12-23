@@ -21,7 +21,7 @@ it('shows only the clicked municipality and its registered population units',()=
 });
 it('says Rioja municipio boundaries are drawn, while Ribera keeps the not-yet-mapped note',()=>{
  const pending='규정에 기재된 지명입니다. 개별 구역 경계는 아직 없으며 품질 등급을 뜻하지 않습니다.';
- for(const lang of ['ko','en','ja'] as const){
+ for(const lang of ['fr','it','es','en','ja','ko'] as const){
   setLocale(lang,false);
   const rioja=renderToStaticMarkup(<RegionInfoPanel config={REGIONS.rioja} municipality="Ábalos" collapsed={false} onClose={()=>{}} onToggle={()=>{}}/>);
   expect(rioja).toContain(translate(REGIONS.rioja.originUnitsNote!).slice(0,20));

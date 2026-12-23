@@ -1,13 +1,12 @@
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { pageHTML } from "../../seo";
-import { getLocale, loadLocale, setLocale } from "../locale";
+import { getLocale, setLocale } from "../locale";
 import { Page } from "./Pages";
 
 const shell = '<html lang="en"><head><!--seo:start--><!--seo:end--></head><body><div id="root"></div></body></html>';
 const original = getLocale();
 
-beforeAll(async () => { await Promise.all([loadLocale("ko"), loadLocale("ja")]); });
 afterEach(() => setLocale(original, false));
 
 const expected = {
@@ -23,6 +22,27 @@ const expected = {
     links: [
       ["지도", "/?lang=ko"], ["가이드", "/ko/guide"], ["For business", "/ko/business"],
       ["소개", "/ko/about"], ["업데이트 내역", "/ko/releases"], ["문의", "/ko/contact"],
+    ],
+  },
+  fr: {
+    nav: "Pages", about: "/fr/about", privacy: "/fr/privacy", guide: "/fr/regions/burgundy", guideMap: "/?lang=fr&region=burgundy",
+    links: [
+      ["Carte", "/?lang=fr"], ["Guide", "/fr/guide"], ["For business", "/business"],
+      ["À propos", "/fr/about"], ["Nouveautés", "/fr/releases"], ["Contact", "/fr/contact"],
+    ],
+  },
+  it: {
+    nav: "Pagine", about: "/it/about", privacy: "/it/privacy", guide: "/it/regions/burgundy", guideMap: "/?lang=it&region=burgundy",
+    links: [
+      ["Mappa", "/?lang=it"], ["Guida", "/it/guide"], ["For business", "/business"],
+      ["Informazioni", "/it/about"], ["Novità", "/it/releases"], ["Contatti", "/it/contact"],
+    ],
+  },
+  es: {
+    nav: "Páginas", about: "/es/about", privacy: "/es/privacy", guide: "/es/regions/burgundy", guideMap: "/?lang=es&region=burgundy",
+    links: [
+      ["Mapa", "/?lang=es"], ["Guía", "/es/guide"], ["For business", "/business"],
+      ["Acerca de", "/es/about"], ["Novedades", "/es/releases"], ["Contacto", "/es/contact"],
     ],
   },
   ja: {
@@ -44,7 +64,7 @@ function headerNav(html: string, label: string) {
   return { links: anchors.map(a => [a.text, a.href]), current: anchors.filter(a => a.current).map(a => a.text) };
 }
 
-describe.each(["en", "ko", "ja"] as const)("page header nav in %s", lang => {
+describe.each(["fr", "it", "es", "en", "ja", "ko"] as const)("page header nav in %s", lang => {
   const { nav, about, privacy, guide, guideMap, links } = expected[lang];
 
   it("is the same on the static page and the app page", async () => {

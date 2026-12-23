@@ -35,6 +35,8 @@ describe('multilingual static region guides',()=>{
   const tip = 'Paste a Burgundy label into the search box to go straight to its climat and producer.';
   if (path === '/en/regions/burgundy') {
     expect(html).toContain(`<p>${tip}</p><a class="region-map-link"`);
+  } else if (guide.slug === 'burgundy' && ['fr','it','es'].includes(lang)) {
+    expect(html).toContain(`<p>${escaped(copy.searchTip!)}</p><a class="region-map-link"`);
   } else {
     expect(copy.searchTip).toBeUndefined();
     expect(html).not.toContain(tip);
@@ -46,7 +48,7 @@ describe('multilingual static region guides',()=>{
    expect(html).not.toContain('hreflang="');
   }else{
    expect(html).not.toMatch(/noindex/);
-   for(const l of ['ko','en','ja'] as const) expect(html).toContain(`hreflang="${l}" href="https://winegis.com${guidePath(l,guide.slug)}"`);
+   for(const l of GUIDE_LANGUAGES) expect(html).toContain(`hreflang="${l}" href="https://winegis.com${guidePath(l,guide.slug)}"`);
   }
   expect(html).toContain(`href="${guideMapHref(lang,guide).replaceAll("&","&amp;")}"`);
   expect(html).toContain('href="/assets/site.css"');
@@ -73,13 +75,13 @@ import {getLocale} from './src/locale';
 describe('crawlable guide and about pages (#1, #2, #12)',()=>{
  const shell='<html lang="ko"><head><link rel="stylesheet" href="/assets/site.css" /><!--seo:start--><!--seo:end--></head><body><div id="root"></div><script type="module" src="/assets/app.js"></script></body></html>';
  const titles={
-  guide:{ko:'사용 가이드',en:'User guide',ja:'ユーザーガイド'},
-  about:{ko:'소개',en:'About',ja:'このアプリについて'},
-  privacy:{ko:'개인정보처리방침',en:'Privacy policy',ja:'プライバシーポリシー'},
-  terms:{ko:'이용약관',en:'Terms of Service',ja:'利用規約'},
-  refund:{ko:'환불 정책',en:'Refund Policy',ja:'返金ポリシー'},
-  contact:{ko:'문의',en:'Contact',ja:'連絡先'},
-  releases:{ko:'업데이트 내역',en:'Release notes',ja:'リリースノート'},
+  guide:{fr:'Guide d’utilisation',it:'Guida all’uso',es:'Guía de uso',ko:'사용 가이드',en:'User guide',ja:'ユーザーガイド'},
+  about:{fr:'À propos',it:'Informazioni',es:'Acerca de',ko:'소개',en:'About',ja:'このアプリについて'},
+  privacy:{fr:'Politique de confidentialité',it:'Informativa sulla privacy',es:'Política de privacidad',ko:'개인정보처리방침',en:'Privacy policy',ja:'プライバシーポリシー'},
+  terms:{fr:'Conditions d’utilisation',it:'Termini di servizio',es:'Condiciones del servicio',ko:'이용약관',en:'Terms of Service',ja:'利用規約'},
+  refund:{fr:'Politique de remboursement',it:'Politica di rimborso',es:'Política de reembolso',ko:'환불 정책',en:'Refund Policy',ja:'返金ポリシー'},
+  contact:{fr:'Contact',it:'Contatti',es:'Contacto',ko:'문의',en:'Contact',ja:'連絡先'},
+  releases:{fr:'Nouveautés',it:'Novità',es:'Novedades',ko:'업데이트 내역',en:'Release notes',ja:'リリースノート'},
  } as const;
  const minLength={guide:2000,about:2000,privacy:2000,terms:2000,refund:2000,contact:400,releases:400} as const;
  for(const path of INFO_PATHS) it(path,()=>{
@@ -99,7 +101,7 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
   expect(html).toContain(`<title>${titles[id][lang]} · WineGIS</title>`);
   expect(html.match(/rel="canonical"/g)).toHaveLength(1);
   expect(html).toContain(`<link rel="canonical" href="https://winegis.com${path}" />`);
-  for(const l of ['ko','en','ja'] as const) expect(html).toContain(`hreflang="${l}" href="https://winegis.com${infoPath(l,id)}"`);
+  for(const l of GUIDE_LANGUAGES) expect(html).toContain(`hreflang="${l}" href="https://winegis.com${infoPath(l,id)}"`);
   expect(html).toContain(`hreflang="x-default" href="https://winegis.com${infoPath('en',id)}"`);
   expect(html).not.toMatch(/noindex/);
   if(id==='contact'){
@@ -131,8 +133,8 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
     const sources=html.split('id="sources"')[1]?.split('</table>')[0];
     expect(sources).toContain('Geographical Indications of Australia, © Wine Australia');
     expect(sources).toContain('Geological Survey of South Australia · SARIG SA Geology 1:100,000');
-    expect(sources).toContain({ko:'지리적 표시(GI)',en:'geographical indication (GI)',ja:'地理的表示（GI）'}[lang]);
-    expect(sources).toContain({ko:'애들레이드 힐스와 맥라렌 베일',en:'Adelaide Hills and McLaren Vale',ja:'アデレード・ヒルズとマクラーレン・ヴェイル'}[lang]);
+    expect(sources).toContain({fr:'(GI)',it:'(GI)',es:'(GI)',ko:'지리적 표시(GI)',en:'geographical indication (GI)',ja:'地理的表示（GI）'}[lang]);
+    expect(sources).toContain({fr:'Adelaide Hills et de McLaren Vale',it:'Adelaide Hills e McLaren Vale',es:'Adelaide Hills y McLaren Vale',ko:'애들레이드 힐스와 맥라렌 베일',en:'Adelaide Hills and McLaren Vale',ja:'アデレード・ヒルズとマクラーレン・ヴェイル'}[lang]);
   }
   for(const g of LISTED_REGION_GUIDES) expect(html).toContain(`href="${guidePath(lang,g.slug)}"`);
   // Rendering in another language must not leak into later renders.
@@ -175,8 +177,7 @@ describe('crawlable guide and about pages (#1, #2, #12)',()=>{
   expect(html).toContain('<title>User guide · WineGIS</title>');
   expect(html).toContain('hreflang="en" href="https://winegis.com/guide"');
   expect(html).toContain('hreflang="x-default" href="https://winegis.com/guide"');
-  expect(html).toContain('hreflang="ko" href="https://winegis.com/ko/guide"');
-  expect(html).toContain('hreflang="ja" href="https://winegis.com/ja/guide"');
+  for(const l of ['fr','it','es','ja','ko']) expect(html).toContain(`hreflang="${l}" href="https://winegis.com/${l}/guide"`);
   expect(html).toContain('<link rel="canonical" href="https://winegis.com/guide" />');
   expect(html).not.toMatch(/noindex/);
  });

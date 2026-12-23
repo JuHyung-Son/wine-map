@@ -20,9 +20,14 @@ type FranceText struct {
 	Ko string `json:"ko"`
 	En string `json:"en"`
 	Ja string `json:"ja"`
+	Fr string `json:"fr"`
+	It string `json:"it"`
+	Es string `json:"es"`
 }
 
-func (t FranceText) complete() bool { return t.Ko != "" && t.En != "" && t.Ja != "" }
+func (t FranceText) complete() bool {
+	return t.Ko != "" && t.En != "" && t.Ja != "" && t.Fr != "" && t.It != "" && t.Es != ""
+}
 
 type FranceRegion struct {
 	ID        string        `json:"id"`

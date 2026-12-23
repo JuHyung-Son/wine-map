@@ -1,3 +1,3 @@
-import { loadLocale } from "./src/locale";
+import { LANGUAGES, loadLocale, type Locale } from "./src/locale";
 
-await Promise.all([loadLocale("ko"), loadLocale("ja")]);
+await Promise.all((Object.keys(LANGUAGES) as Locale[]).map(loadLocale));

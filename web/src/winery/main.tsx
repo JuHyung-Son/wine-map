@@ -4,6 +4,7 @@ import { LngLatBounds, Map, Marker, NavigationControl, setWorkerUrl } from "mapl
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { wineryCopy } from "../locales/winery";
+import type { Locale } from "../locale";
 import { collapseAttribution } from "../map/attribution";
 import { idsFilter } from "../map/style";
 import { solarPosition } from "../map/sunlight";
@@ -14,7 +15,7 @@ import "./style.css";
 setWorkerUrl(workerUrl);
 const query = new URLSearchParams(location.search);
 const requested = query.get("lang");
-const lang = requested === "ko" || requested === "ja" ? requested : "en";
+const lang = requested && Object.hasOwn(wineryCopy, requested) ? requested as Locale : "en";
 document.documentElement.lang = lang;
 const copy = wineryCopy[lang];
 

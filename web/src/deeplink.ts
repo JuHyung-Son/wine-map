@@ -2,7 +2,7 @@ import { ORIGIN_CATALOG, originFrame, ORIGINS, unitFrame } from "./origins";
 import { cruVillages } from "./champagneGuide";
 import { REGIONS, type RegionId } from "./regions";
 import { findGuide } from "./pages/regionGuides";
-import { LANGUAGES, type Locale } from "./locale";
+import { isLocale, type Locale } from "./locale";
 import type { BBox } from "./tree";
 import type { FeatureKind } from "./map/MapView";
 
@@ -21,7 +21,6 @@ export interface DeepLink {
   pageItem?: { kind: string; id: string };
 }
 
-const isLocale = (v: string | null | undefined): v is Locale => !!v && Object.hasOwn(LANGUAGES, v);
 const isRegion = (v: string | null | undefined): v is RegionId => !!v && Object.hasOwn(REGIONS, v);
 
 export function readDeepLink(pathname: string, search: string): DeepLink {
