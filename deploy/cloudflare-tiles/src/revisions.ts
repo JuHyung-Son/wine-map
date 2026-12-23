@@ -1,16 +1,15 @@
 /**
  * Revisions of the objects under current/ (deploy/r2_current.py writes current/revisions.json):
  *
- *   {"schema": 1, "files": {"climats.pmtiles": "<rev>", "france-terrain/beaujolais.pmtiles": "<rev>"}, "dem": "<rev>"}
+ *   {"schema": 1, "files": {"climats.pmtiles": "<rev>", "france-terrain/beaujolais.pmtiles": "<rev>"}}
  *
- * Keys are object keys below current/; every dem/*.bin shares `dem`. A revision goes into the edge cache key of the
+ * Keys are object keys below current/. A revision goes into the edge cache key of the
  * tiles made from that object, so replacing one archive and then revisions.json retires only that archive's tiles.
  * The file is read at most once a minute per isolate and data centre; a missing or invalid one serves every object
  * under UNKNOWN, with a short edge lifetime (index.ts).
  */
 export interface Revisions {
   files: Record<string, string>;
-  dem?: string;
 }
 
 export const REVISIONS_KEY = "current/revisions.json";
@@ -35,20 +34,18 @@ export function parseRevisions(text: string): Revisions | undefined {
     return undefined;
   }
   if (!json || typeof json !== "object") return undefined;
-  const { schema, files, dem } = json as { schema?: unknown; files?: unknown; dem?: unknown };
+  const { schema, files } = json as { schema?: unknown; files?: unknown };
   if (schema !== 1 || !files || typeof files !== "object" || Array.isArray(files)) return undefined;
   const out: Revisions = { files: {} };
   for (const [key, rev] of Object.entries(files)) {
     if (typeof rev === "string" && REVISION.test(rev)) out.files[key] = rev;
   }
-  if (typeof dem === "string" && REVISION.test(dem)) out.dem = dem;
   return out;
 }
 
-/** Revision of `key` (an R2 key below current/) or of the elevation grid. */
+/** Revision of `key`, an R2 key below current/. */
 export function revisionOf(revisions: Revisions, key: string): string {
-  const object = key.replace(/^current\//, "");
-  return (object === "dem/" ? revisions.dem : revisions.files[object]) ?? UNKNOWN;
+  return revisions.files[key.replace(/^current\//, "")] ?? UNKNOWN;
 }
 
 async function read(bucket: R2Bucket, origin: string): Promise<Revisions> {

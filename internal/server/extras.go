@@ -1,7 +1,8 @@
 package server
 
 // Optional layers from `pipeline extras`: cadastral lieux-dits, geology,
-// hydrography and Bordeaux. Each is loaded when its file exists.
+// hydrography and Bordeaux, and slope and aspect from `pipeline analysis`.
+// Each is loaded when its file exists.
 
 import (
 	"bytes"
@@ -15,6 +16,8 @@ import (
 	"sort"
 	"strings"
 	"sync"
+
+	"github.com/protomaps/go-pmtiles/pmtiles"
 
 	"winemap/internal/aoc"
 	"winemap/internal/tiles"
@@ -129,13 +132,13 @@ type extras struct {
 	geology   *geologyFile
 	geologyGz []byte
 
-	bx          *bordeauxFile
-	bxByID      map[string]*BxEntry
-	chByID      map[string]*Chateau
-	bordeauxGz  []byte
-	bxKeys      []labelKeyBx
-	vectors     map[string]*tiles.Reader
-	vectorAttrs map[string]string
+	bx           *bordeauxFile
+	bxByID       map[string]*BxEntry
+	chByID       map[string]*Chateau
+	bordeauxGz   []byte
+	bxKeys       []labelKeyBx
+	archives     map[string]*tiles.Reader
+	archiveAttrs map[string]string
 }
 
 // LdBrief is a short lieu-dit reference.
@@ -222,13 +225,14 @@ func chateauRank(c *Chateau) string {
 
 func (s *Server) loadExtras(dataDir string) error {
 	x := &s.ext
-	x.vectors, x.vectorAttrs = map[string]*tiles.Reader{}, map[string]string{}
+	x.archives, x.archiveAttrs = map[string]*tiles.Reader{}, map[string]string{}
 	for name, attr := range map[string]string{
 		"lieuxdits": "cadastre Etalab", "geology": "BRGM BD Charm-50",
 		"hydro": "IGN BD TOPO", "bordeaux": "INAO", "rhone": "INAO", "rhone-lieuxdits": "cadastre Etalab",
 		"tuscany-vineyard-parcels":    "Regione Toscana · ARTEA, Vigneti 2025 (CC BY)",
 		"portugal-vineyard-parcels":   "IFAP iSIP 2026 (CC BY 4.0)",
 		"california-vineyard-parcels": "California DWR Statewide Crop Mapping 2023 · Land IQ",
+		"slope":                       "IGN RGE ALTI", "aspect": "IGN RGE ALTI",
 	} {
 		p := filepath.Join(dataDir, name+".pmtiles")
 		if _, err := os.Stat(p); err != nil {
@@ -238,7 +242,7 @@ func (s *Server) loadExtras(dataDir string) error {
 		if err != nil {
 			return err
 		}
-		x.vectors[name], x.vectorAttrs[name] = r, attr
+		x.archives[name], x.archiveAttrs[name] = r, attr
 	}
 
 	var lf struct {
@@ -295,7 +299,7 @@ func (s *Server) loadExtras(dataDir string) error {
 }
 
 func (s *Server) closeExtras() {
-	for _, r := range s.ext.vectors {
+	for _, r := range s.ext.archives {
 		r.Close()
 	}
 }
@@ -373,32 +377,35 @@ func (s *Server) handleLieuDit(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, r, resp)
 }
 
-// serveExtraVector serves a tile of an optional vector archive; it reports
-// false when name is not one.
-func (s *Server) serveExtraVector(w http.ResponseWriter, r *http.Request, name string) bool {
-	rd := s.ext.vectors[name]
+// handleExtraTile serves a tile of an optional archive, vector or PNG.
+func (s *Server) handleExtraTile(w http.ResponseWriter, r *http.Request) {
+	rd := s.ext.archives[r.PathValue("name")]
 	if rd == nil {
-		return false
+		http.NotFound(w, r)
+		return
 	}
 	z, x, y, ok := parseZXY(r)
 	if !ok {
 		http.Error(w, "bad tile", http.StatusBadRequest)
-		return true
+		return
 	}
 	data, err := rd.Get(z, x, y)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
-		return true
+		return
 	}
 	w.Header().Set("Cache-Control", "public, max-age=86400")
 	if data == nil {
 		w.WriteHeader(http.StatusNoContent)
-		return true
+		return
 	}
-	w.Header().Set("Content-Type", "application/vnd.mapbox-vector-tile")
-	w.Header().Set("Content-Encoding", "gzip")
+	if rd.Header.TileType == pmtiles.Png {
+		w.Header().Set("Content-Type", "image/png")
+	} else {
+		w.Header().Set("Content-Type", "application/vnd.mapbox-vector-tile")
+		w.Header().Set("Content-Encoding", "gzip")
+	}
 	w.Write(data)
-	return true
 }
 
 // ---- search over the extras ----

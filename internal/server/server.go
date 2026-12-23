@@ -20,6 +20,7 @@ import (
 
 	"github.com/paulmach/orb/geojson"
 	"github.com/paulmach/orb/maptile"
+	"github.com/protomaps/go-pmtiles/pmtiles"
 
 	"winemap/internal/dem"
 	"winemap/internal/tiles"
@@ -83,10 +84,8 @@ type Server struct {
 	franceTerrain   map[string]terrainArchive
 	webDir          string
 
-	// 5 m elevation grid for profiles and slope/aspect tiles (optional)
-	dem         *dem.Store
-	slopeCache  *lru
-	aspectCache *lru
+	// 5 m elevation grid for profiles (optional)
+	dem *dem.Store
 
 	hitMu    sync.Mutex
 	hitTiles map[maptile.Tile][]*geojson.Feature
@@ -228,7 +227,6 @@ func Open(dataDir, webDir string) (*Server, error) {
 		if s.dem, err = dem.Open(filepath.Join(dataDir, "dem")); err != nil {
 			return nil, err
 		}
-		s.slopeCache, s.aspectCache = newLRU(512), newLRU(512)
 	}
 	if err := s.loadChampagne(dataDir); err != nil {
 		return nil, err
@@ -313,7 +311,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/village/{id}", s.handleVillage)
 	mux.HandleFunc("GET /api/tour", s.handleTour)
 	mux.HandleFunc("GET /api/history", s.handleHistory)
-	mux.HandleFunc("GET /tiles/{kind}/{z}/{x}/{y}", s.handleAnalysis)
+	mux.HandleFunc("GET /tiles/{name}/{z}/{x}/{y}", s.handleExtraTile)
 	mux.HandleFunc("GET /tiles/italy-geography/{name}/{z}/{x}/{y}", s.handleGeography)
 	mux.HandleFunc("GET /tiles/climats/{z}/{x}/{y}", s.handleVector)
 	mux.HandleFunc("GET /tiles/vineyards/{z}/{x}/{y}", s.handleVineyardTile)
@@ -630,13 +628,17 @@ func (s *Server) handleTileJSON(w http.ResponseWriter, r *http.Request) {
 		tj.TileSize = archive.tileSize
 		tj.Encoding = "terrarium"
 	default:
-		rd = s.ext.vectors[name]
+		rd = s.ext.archives[name]
 		if rd == nil {
 			http.NotFound(w, r)
 			return
 		}
-		tj.Tiles = []string{"/tiles/" + name + "/{z}/{x}/{y}.mvt"}
-		tj.Attribution = s.ext.vectorAttrs[name]
+		ext := "mvt"
+		if rd.Header.TileType == pmtiles.Png {
+			ext = "png"
+		}
+		tj.Tiles = []string{"/tiles/" + name + "/{z}/{x}/{y}." + ext}
+		tj.Attribution = s.ext.archiveAttrs[name]
 	}
 	h := rd.Header
 	tj.MinZoom, tj.MaxZoom = h.MinZoom, h.MaxZoom

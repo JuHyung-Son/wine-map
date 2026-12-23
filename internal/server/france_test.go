@@ -20,7 +20,7 @@ import (
 
 func franceTestServer(t *testing.T) *Server {
 	t.Helper()
-	s := &Server{ext: extras{vectors: map[string]*tiles.Reader{}, vectorAttrs: map[string]string{}}}
+	s := &Server{ext: extras{archives: map[string]*tiles.Reader{}, archiveAttrs: map[string]string{}}}
 	t.Cleanup(s.closeExtras)
 	return s
 }

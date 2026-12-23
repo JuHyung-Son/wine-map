@@ -54,66 +54,11 @@ export async function archive(o: {
   return out;
 }
 
-/** Cells along one side of an elevation file. */
-const SIDE = 1000;
-
-/** goldenBowls in internal/server/analysis_golden_test.go. */
-function goldenBowls(gi: number, gj: number): number {
-  if (gi % 97 === 0 && gj % 89 < 3) return -32768;
-  if ((Math.floor(gi / 400) + Math.floor(gj / 400)) % 5 === 0) return 2500;
-  const u = (gi % 400) - 200, v = (gj % 400) - 200;
-  return Math.floor((u * u + v * v) / 14) + ((gi * 7 + gj * 13) % 5) - 3000;
-}
-
-const goldenGrid: Record<string, (gi: number, gj: number) => number> = {
-  "169_1336": goldenBowls,
-  "170_1336": goldenBowls,
-  "169_1335": goldenBowls,
-  "168_1289": () => 1234,
-  "154_1379": (gi, gj) => 40 * (gi % 1000) - 13 * (gj % 1000) - 9000,
-};
-
-/** The elevation files analysis-golden.json was rendered from: int16 decimetres, north row first. */
-export function goldenFiles(): [name: string, data: Uint8Array<ArrayBuffer>][] {
-  return Object.entries(goldenGrid).map(([name, elevation]) => {
-    const [tx, ty] = name.split("_").map(Number);
-    const cells = Int16Array.from({ length: SIDE * SIDE }, (_, i) => elevation(tx * SIDE + (i % SIDE), ty * SIDE - Math.floor(i / SIDE)));
-    return [`${name}.bin`, new Uint8Array(cells.buffer)];
-  });
-}
-
-/** Pixels of an 8-bit RGBA PNG with any filter, written apart from the Worker's own codec. */
-export async function decodeRGBA(png: Uint8Array): Promise<{ size: number; pixels: Uint8Array }> {
-  const view = new DataView(png.buffer, png.byteOffset, png.byteLength);
-  const size = view.getUint32(16);
-  if (view.getUint32(20) !== size || png[24] !== 8 || png[25] !== 6 || png[28] !== 0) throw new Error("not a square RGBA PNG");
-  const idat: ArrayBuffer[] = [];
-  for (let at = 8; at < png.length; at += view.getUint32(at) + 12) {
-    if (view.getUint32(at + 4) === 0x49444154) idat.push(png.slice(at + 8, at + 8 + view.getUint32(at)).buffer as ArrayBuffer);
-  }
-  const stream = new Blob(idat).stream().pipeThrough(new DecompressionStream("deflate") as ReadableWritablePair<Uint8Array, Uint8Array>);
-  const raw = new Uint8Array(await new Response(stream).arrayBuffer());
-  const stride = size * 4;
-  const pixels = new Uint8Array(size * stride);
-  for (let r = 0; r < size; r++) {
-    const filter = raw[r * (stride + 1)];
-    for (let i = 0; i < stride; i++) {
-      const at = r * stride + i;
-      const a = i < 4 ? 0 : pixels[at - 4], b = r ? pixels[at - stride] : 0, c = i < 4 || !r ? 0 : pixels[at - stride - 4];
-      const near = [a, b, c].map((v) => Math.abs(a + b - c - v));
-      const paeth = near[0] <= near[1] && near[0] <= near[2] ? a : near[1] <= near[2] ? b : c;
-      pixels[at] = raw[at + r + 1] + [0, a, b, (a + b) >> 1, paeth][filter];
-    }
-  }
-  return { size, pixels };
-}
-
 /** The parts of R2Bucket the Worker uses, over byte arrays. */
 export class FakeBucket {
   gets = 0;
   /** Reads per key. */
   getsOf = new Map<string, number>();
-  lists = 0;
   /** Bytes of the largest object handed out. */
   largest = 0;
   private objects = new Map<string, { data: Uint8Array<ArrayBuffer>; etag: string }>();
@@ -125,14 +70,6 @@ export class FakeBucket {
 
   delete(key: string) {
     this.objects.delete(key);
-  }
-
-  /** Two keys per page, so that callers have to follow the cursor. */
-  async list({ prefix = "", cursor = "" }: { prefix?: string; cursor?: string } = {}) {
-    this.lists++;
-    const keys = [...this.objects.keys()].filter((k) => k.startsWith(prefix) && k > cursor).sort();
-    const objects = keys.slice(0, 2).map((key) => ({ key, size: this.objects.get(key)!.data.length }));
-    return keys.length > 2 ? { objects, truncated: true, cursor: keys[1] } : { objects, truncated: false };
   }
 
   async head(key: string) {

@@ -163,7 +163,7 @@ func (s *Server) loadFrance(dir string) error {
 		rd.Close()
 		return fmt.Errorf("france.pmtiles: invalid vector archive or source version")
 	}
-	s.ext.vectors["france"], s.ext.vectorAttrs["france"] = rd, franceAttribution(built.SourceFile)
+	s.ext.archives["france"], s.ext.archiveAttrs["france"] = rd, franceAttribution(built.SourceFile)
 	s.france = f
 	return nil
 }

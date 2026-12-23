@@ -388,7 +388,7 @@ func TestParseLabel(t *testing.T) {
 	}
 }
 
-func TestProfileAndAnalysisTiles(t *testing.T) {
+func TestProfile(t *testing.T) {
 	s := openReal(t)
 	if s.dem == nil {
 		t.Skip("no DEM store")
@@ -426,7 +426,15 @@ func TestProfileAndAnalysisTiles(t *testing.T) {
 			t.Errorf("%s: %d", bad, rec.Code)
 		}
 	}
+}
 
+// The Côte's slopes in the archives of `pipeline analysis`.
+func TestAnalysisArchives(t *testing.T) {
+	s := openReal(t)
+	if s.ext.archives["slope"] == nil || s.ext.archives["aspect"] == nil {
+		t.Skip("no slope and aspect archives; run `pipeline analysis`")
+	}
+	h := s.Handler()
 	// z14 tile over Vosne-Romanée
 	x, y := lonLatTile(4.957, 47.159, 14)
 	for _, kind := range []string{"slope", "aspect"} {
@@ -444,7 +452,7 @@ func TestProfileAndAnalysisTiles(t *testing.T) {
 				c := color.NRGBAModel.Convert(img.At(px, py)).(color.NRGBA)
 				if c.A > 0 {
 					painted++
-					if c == aspectColors[2] || c == aspectColors[3] {
+					if c == (color.NRGBA{242, 193, 78, 200}) || c == (color.NRGBA{240, 138, 60, 200}) {
 						east++
 					}
 				}
@@ -457,12 +465,6 @@ func TestProfileAndAnalysisTiles(t *testing.T) {
 			t.Errorf("aspect: %d of %d east/south-east, want most", east, painted)
 		}
 	}
-	if rec := get(t, h, "/tiles/slope/8/132/90.png", false); rec.Code != http.StatusBadRequest {
-		t.Errorf("z8 slope: %d", rec.Code)
-	}
-	if rec := get(t, h, "/tiles/other/14/1/1.png", false); rec.Code != http.StatusNotFound {
-		t.Errorf("unknown kind: %d", rec.Code)
-	}
 }
 
 func lonLatTile(lon, lat float64, z int) (int, int) {
@@ -471,15 +473,4 @@ func lonLatTile(lon, lat float64, z int) (int, int) {
 	r := lat * math.Pi / 180
 	y := int((1 - math.Log(math.Tan(r)+1/math.Cos(r))/math.Pi) / 2 * n)
 	return x, y
-}
-
-func BenchmarkSlopeTile(b *testing.B) {
-	s, err := Open(buildDir, "")
-	if err != nil || s.dem == nil {
-		b.Skip("no data")
-	}
-	x, y := lonLatTile(4.957, 47.159, 14)
-	for i := 0; i < b.N; i++ {
-		s.renderAnalysis(tiles.Tile{Z: 14, X: uint32(x), Y: uint32(y)}, slopeColor)
-	}
 }

@@ -17,7 +17,7 @@ func (s *Server) loadRhone(dir string) error {
 	if err != nil || !ok {
 		return err
 	}
-	if s.ext.vectors["rhone"] == nil {
+	if s.ext.archives["rhone"] == nil {
 		return fmt.Errorf("rhone.json requires rhone.pmtiles")
 	}
 	if err := validateRhoneOutlines(&data); err != nil {
@@ -38,7 +38,7 @@ func (s *Server) loadRhone(dir string) error {
 		}
 		s.ext.rhByID[e.ID] = e
 	}
-	if len(data.LieuxDits) > 0 && s.ext.vectors["rhone-lieuxdits"] == nil {
+	if len(data.LieuxDits) > 0 && s.ext.archives["rhone-lieuxdits"] == nil {
 		return fmt.Errorf("rhône lieux-dits require vector archive")
 	}
 	raw, err := json.Marshal(data)
