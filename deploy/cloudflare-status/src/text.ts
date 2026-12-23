@@ -1,0 +1,119 @@
+import type { ComponentId, RegionId } from "./config";
+import type { Status } from "./probe";
+
+export type Lang = "ko" | "en" | "ja";
+export const LANGS: Record<Lang, string> = { ko: "한국어", en: "English", ja: "日本語" };
+
+/** Also the names in alerts. */
+export const COMPONENT_NAMES: Record<ComponentId, string> = {
+  web: "Web App & Core API",
+  tiles: "Static Terrain & Vector Tiles",
+  imagery: "Satellite Imagery",
+  overlays: "Dynamic Terrain Overlays",
+};
+
+interface Text {
+  title: string;
+  banner: Record<Status, string>;
+  stale: string;
+  noData: string;
+  noDataHint: string;
+  status: Record<Status, string>;
+  components: Record<ComponentId, string>;
+  regions: Record<RegionId, string>;
+  checked: string;
+  from: string;
+  deployed: string;
+  data: string;
+  tileP95: string;
+  hitRatio: string;
+  imageryP95: string;
+  uptime30: string;
+  last24h: string;
+  last30d: string;
+  componentsTitle: string;
+  latency: string;
+  uptime90: string;
+  daysAgo: string;
+  today: string;
+  noRecord: string;
+  checks: string;
+  regionsTitle: string;
+  region: string;
+  terrain: string;
+  satellite: string;
+  time: string;
+  cache: string;
+  shortTTL: string;
+  regionsNote: string;
+  incidentsTitle: string;
+  noIncidents: string;
+  ongoing: string;
+  minutes: string;
+  method: string;
+}
+
+export const TEXT: Record<Lang, Text> = {
+  ko: {
+    title: "WineGIS 서비스 상태",
+    banner: { operational: "모든 시스템이 정상입니다", degraded: "일부 시스템이 느리거나 불안정합니다", outage: "장애가 발생했습니다" },
+    stale: "측정이 멈춰 현재 상태를 알 수 없습니다",
+    noData: "아직 측정 기록이 없습니다", noDataHint: "첫 측정은 5분 안에 시작됩니다.",
+    status: { operational: "정상", degraded: "지연", outage: "장애" },
+    components: { web: "웹 앱·핵심 API", tiles: "지형·벡터 타일", imagery: "위성 영상", overlays: "경사도·향 레이어" },
+    regions: { france: "프랑스", italy: "이탈리아", us: "미국", portugal: "포르투갈", spain: "스페인", australia: "호주", "new-zealand": "뉴질랜드", "south-africa": "남아프리카공화국" },
+    checked: "마지막 확인", from: "측정 위치", deployed: "배포 버전", data: "데이터 버전",
+    tileP95: "전체 타일 p95", hitRatio: "엣지 캐시 적중률", imageryP95: "위성 영상 p95", uptime30: "30일 가동률",
+    last24h: "최근 24시간", last30d: "최근 30일",
+    componentsTitle: "구성 요소", latency: "24시간 응답 속도", uptime90: "90일 가동률", daysAgo: "90일 전", today: "오늘",
+    noRecord: "기록 없음", checks: "회 확인",
+    regionsTitle: "권역별 타일", region: "권역", terrain: "지형", satellite: "위성", time: "응답", cache: "캐시", shortTTL: "캐시 유지 시간이 1시간보다 짧습니다",
+    regionsNote: "TTL은 공유 캐시가 타일을 보관하는 시간입니다. 1시간보다 짧은 지형 타일에는 ⚠를 표시합니다.",
+    incidentsTitle: "최근 14일 장애·지연", noIncidents: "감지된 장애나 지연이 없습니다.", ongoing: "진행 중", minutes: "분",
+    method: "Cloudflare에서 5분마다 자동으로 측정합니다. 날짜는 한국 시간 기준이며, 응답이 느린 경우는 가동 시간에 포함합니다.",
+  },
+  en: {
+    title: "WineGIS service status",
+    banner: { operational: "All systems operational", degraded: "Some systems are slow or unstable", outage: "Service outage" },
+    stale: "Checks have stopped, so the current status is unknown",
+    noData: "No checks recorded yet", noDataHint: "The first check starts within five minutes.",
+    status: { operational: "Operational", degraded: "Degraded", outage: "Outage" },
+    components: COMPONENT_NAMES,
+    regions: { france: "France", italy: "Italy", us: "United States", portugal: "Portugal", spain: "Spain", australia: "Australia", "new-zealand": "New Zealand", "south-africa": "South Africa" },
+    checked: "Last check", from: "Measured from", deployed: "Deployed", data: "Data version",
+    tileP95: "Global Tile p95", hitRatio: "Edge Cache Hit Ratio", imageryP95: "Imagery p95", uptime30: "30-Day Uptime",
+    last24h: "Last 24 hours", last30d: "Last 30 days",
+    componentsTitle: "Components", latency: "24-hour response time", uptime90: "90-day uptime", daysAgo: "90 days ago", today: "Today",
+    noRecord: "No record", checks: " checks",
+    regionsTitle: "Tiles by region", region: "Region", terrain: "Terrain", satellite: "Satellite", time: "Time", cache: "Cache", shortTTL: "Cached for less than an hour",
+    regionsNote: "TTL is how long shared caches keep a tile. Terrain tiles kept for less than an hour are marked ⚠.",
+    incidentsTitle: "Outages and slowdowns, last 14 days", noIncidents: "No outages or slowdowns detected.", ongoing: "Ongoing", minutes: " min",
+    method: "Measured automatically from Cloudflare every five minutes. Days follow Korean time, and slow responses count as uptime.",
+  },
+  ja: {
+    title: "WineGIS サービス状況",
+    banner: { operational: "すべてのシステムが正常です", degraded: "一部のシステムが遅い、または不安定です", outage: "障害が発生しています" },
+    stale: "測定が停止しているため、現在の状況は不明です",
+    noData: "測定記録はまだありません", noDataHint: "最初の測定は5分以内に始まります。",
+    status: { operational: "正常", degraded: "遅延", outage: "障害" },
+    components: { web: "ウェブアプリ・コアAPI", tiles: "地形・ベクトルタイル", imagery: "衛星画像", overlays: "傾斜・斜面方位レイヤー" },
+    regions: { france: "フランス", italy: "イタリア", us: "アメリカ", portugal: "ポルトガル", spain: "スペイン", australia: "オーストラリア", "new-zealand": "ニュージーランド", "south-africa": "南アフリカ" },
+    checked: "最終確認", from: "測定地点", deployed: "デプロイ版", data: "データ版",
+    tileP95: "全タイル p95", hitRatio: "エッジキャッシュヒット率", imageryP95: "衛星画像 p95", uptime30: "30日間の稼働率",
+    last24h: "過去24時間", last30d: "過去30日",
+    componentsTitle: "コンポーネント", latency: "24時間の応答時間", uptime90: "90日間の稼働率", daysAgo: "90日前", today: "今日",
+    noRecord: "記録なし", checks: "回確認",
+    regionsTitle: "地域別タイル", region: "地域", terrain: "地形", satellite: "衛星", time: "応答", cache: "キャッシュ", shortTTL: "キャッシュ保持が1時間未満です",
+    regionsNote: "TTLは共有キャッシュがタイルを保持する時間です。1時間未満の地形タイルには⚠を付けます。",
+    incidentsTitle: "過去14日間の障害・遅延", noIncidents: "障害や遅延は検出されていません。", ongoing: "継続中", minutes: "分",
+    method: "Cloudflareから5分ごとに自動測定しています。日付は韓国時間で、応答の遅延は稼働時間に含めます。",
+  },
+};
+
+/** ?lang=, then the browser's first supported language, then English. */
+export function pickLang(query: string | null, accept: string | null): Lang {
+  const supported = (code: string): code is Lang => code in LANGS;
+  if (query && supported(query)) return query;
+  const codes = (accept ?? "").split(",").map((part) => part.trim().slice(0, 2).toLowerCase());
+  return codes.find(supported) ?? "en";
+}

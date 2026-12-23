@@ -1,0 +1,97 @@
+# WineGIS 상태 페이지 (`status.winegis.com`)
+
+Cloudflare Worker 하나가 5분마다 서비스를 측정하고, 결과를 KV에 저장하고, 상태 페이지를 보여준다. `winegis.com`(EC2·CloudFront)과
+분리되어 있어 본 서비스가 멈춰도 동작한다. Cloudflare 자체 장애 때는 함께 멈춘다.
+
+| 경로 | 내용 |
+| --- | --- |
+| `/` | 상태 페이지. 언어는 `?lang=ko\|en\|ja`, 없으면 브라우저 언어 |
+| `/api/status.json` | 최신 측정, 24시간 응답 시간, 90일 집계, 14일 장애 기록 |
+
+## 측정 대상과 판정
+
+대상 25개는 `src/config.ts`에 있다. 모두 실제 데이터가 있는 타일이며 2026-12-23에 200 응답과 크기를 확인했다.
+
+| 구성 요소 | 대상 | 정상 | 지연 | 장애 |
+| --- | --- | --- | --- | --- |
+| Web App & Core API | `winegis.com/`, `/api/version` | 1초 이하 | 3초 이하 | 3초 초과 |
+| Static Terrain & Vector Tiles | `tiles.winegis.com/current`의 8개 권역 지형 8개, 벡터 4개 | 300ms 미만 | 1초 이하 | 1초 초과 |
+| Satellite Imagery | Esri 직접 1개, 사이트 중계(`/ign/...`)로 받는 권역별 위성 8개 | 1초 이하 | 3초 이하 | 3초 초과 |
+| Dynamic Terrain Overlays | `/tiles/slope`, `/tiles/aspect` | 3초 이하 | 8초 이하 | 8초 초과 |
+
+- 200이 아닌 응답(204 포함), 빈 본문, 예상과 다른 `Content-Type`, 10초 무응답은 장애다. `/api/version`은 `commit`과 `data_version`도 있어야 한다.
+- 응답 시간은 마지막 바이트까지다. Worker가 실행된 Cloudflare 위치에서 잰 값이라 방문자의 체감과 다르다. 위치는 페이지의 "측정 위치"에 나온다.
+- 구성 요소는 대상의 절반 이상이 장애면 장애, 하나라도 정상이 아니면 지연이다.
+- 정적 타일의 공유 캐시 유지 시간(`s-maxage`, 없으면 `max-age`)이 3600초보다 짧으면 표에 ⚠를 표시한다. 방문자는 타일을 정상으로 받으므로
+  상태와 알림에는 반영하지 않는다. 타일 Worker의 7일 캐시 변경이 배포되기 전에는 모든 권역에 ⚠가 나온다.
+- 타일 Worker는 엣지 캐시에서 나온 응답에만 `cf-cache-status`를 붙이므로, 없으면 `MISS`로 센다.
+- 가동률은 장애가 아닌 측정의 비율이다. 지연은 가동으로 센다. 날짜는 한국 시간이다.
+- 측정이 16분 넘게 없으면 페이지는 마지막 상태 대신 "측정이 멈춰 현재 상태를 알 수 없습니다"를 표시한다.
+
+기록은 KV 키 `state` 하나에 있다. 실행마다 한 번(하루 288번) 써서 무료 플랜 한도(하루 1,000번) 안이다. 읽을 수 없는 값이 있으면
+덮어쓰지 않고 실행을 실패로 남긴다.
+
+## 알림
+
+`ALERT_WEBHOOK_URL`이 있으면 구성 요소의 상태가 바뀔 때만 JSON을 POST한다. 같은 상태가 이어지면 보내지 않는다. 전송에 실패해도 다시 보내지 않는다.
+
+```json
+{
+  "text": "WineGIS Web App & Core API: operational → outage (winegis.com: HTTP 503)",
+  "checked_at": "2026-12-23T03:05:00.000Z",
+  "status_page": "https://status.winegis.com/",
+  "transitions": [{ "component": "web", "from": "operational", "to": "outage", "detail": "winegis.com: HTTP 503" }]
+}
+```
+
+Slack Incoming Webhook은 `text`를 표시한다. Discord처럼 다른 필드를 요구하는 곳은 중간 변환이 필요하다.
+
+## 배포
+
+**아래 3~5단계는 Cloudflare 계정과 DNS를 바꾸므로 승인을 받은 뒤 실행한다.** `winegis.com` 영역이 있는 계정(타일 Worker와 같은 계정)을 쓴다.
+
+1. 준비와 검사
+
+   ```sh
+   cd deploy/cloudflare-status
+   npm ci && npm test && npm run typecheck
+   npx wrangler login && npx wrangler whoami
+   ```
+
+2. 배포 내용만 확인: `npx wrangler deploy --dry-run`
+3. KV 생성. 출력된 `id`를 `wrangler.toml`의 `REPLACE_WITH_STATUS_KV_ID` 자리에 넣고 커밋한다(비밀값이 아니다).
+
+   ```sh
+   npx wrangler kv namespace create STATUS_KV
+   ```
+
+4. 배포 후 알림 주소 등록(선택). 주소는 비밀값이므로 입력창에만 넣고 파일·커밋에 남기지 않는다.
+
+   ```sh
+   npx wrangler deploy
+   npx wrangler secret put ALERT_WEBHOOK_URL
+   ```
+
+   `https://winegis-status.<subdomain>.workers.dev/`에서 5분 안에 첫 측정이 보이는지 확인한다. `cf-cache-status`가 이 환경에서도
+   전달되는지 권역 표의 `HIT`로 확인한다.
+
+5. `status.winegis.com` 연결. `wrangler.toml`의 `routes` 주석을 풀고 `workers_dev = false`로 바꾼 뒤 다시 배포한다. 커스텀 도메인이
+   DNS 레코드와 인증서를 만든다. 같은 이름의 레코드가 이미 있으면 실패하므로 먼저 확인하고, 직접 CNAME을 만들지 않는다.
+
+   ```sh
+   dig +short status.winegis.com        # 비어 있어야 한다
+   npx wrangler deploy
+   curl -s https://status.winegis.com/api/status.json | head -c 300
+   ```
+
+되돌리기: `npx wrangler rollback`. 중단하려면 `[triggers]`의 `crons`를 `[]`로 바꿔 배포한다.
+
+## 로컬 실행
+
+실제 운영 주소에 GET 25건을 보낸다. 분석 이벤트는 생기지 않는다.
+
+```sh
+npm run dev -- --port 8788
+curl "http://127.0.0.1:8788/cdn-cgi/local/scheduled?cron=*/5+*+*+*+*&time=$(($(date +%s)*1000))"
+open http://127.0.0.1:8788/
+```
