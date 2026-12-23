@@ -7,11 +7,16 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"image"
+	"image/color"
+	"image/draw"
 	"image/png"
 	"io"
 	"log"
+	"math"
 	"net/http"
 	"os"
+	"slices"
 	"sync"
 	"time"
 
@@ -27,7 +32,7 @@ const (
 
 // maxZooms stops wide extents early (the whole of Germany at z13 would be about 40,000 tiles) and
 // Portugal and Madeira at the detail of the 25 m EU-DEM. web/src/regions/*.ts sets the same maxzoom.
-var maxZooms = map[string]uint8{"germany": 11, "portugal": 12, "madeira": 12, "mendoza": 12, "chile-wine": 11, "argentina-wine": 10}
+var maxZooms = map[string]uint8{"germany": 11, "portugal": 12, "madeira": 12, "mendoza": 12, "chile-wine": 11, "argentina-wine": 10, "south-africa": 11}
 
 func main() {
 	regions := os.Args[1:]
@@ -55,6 +60,10 @@ func main() {
 		"margaret-river": {114.4, -34.9, 115.9, -33.0},
 		"yarra-valley":   {144.6, -38.5, 146.7, -36.9},
 		"tasmania":       {143.3, -44.3, 149, -38.7},
+		"stellenbosch":   {18.2, -34.6, 19.5, -33.4},
+		"swartland":      {17.6, -34.2, 19.5, -32.5},
+		"walker-bay":     {18.6, -35.1, 20.1, -33.8},
+		"south-africa":   {16, -35.3, 33.4, -21.7},
 	}
 	for _, region := range regions {
 		bounds, ok := extents[region]
@@ -93,7 +102,7 @@ func build(region string, bounds [4]float64) error {
 	var workers sync.WaitGroup
 	var failures []error
 	var mu sync.Mutex
-	for range 20 {
+	for range 16 {
 		workers.Go(func() {
 			for t := range jobs {
 				if err := ensureTile(client, t); err != nil {
@@ -130,6 +139,9 @@ func build(region string, bounds [4]float64) error {
 		if err != nil {
 			return err
 		}
+		if data, err = despike(data, t); err != nil {
+			return err
+		}
 		if err := w.Add(t, data); err != nil {
 			return err
 		}
@@ -142,6 +154,66 @@ func build(region string, bounds [4]float64) error {
 	}
 	log.Printf("%s: %d tiles, z%d–%d, bounds %v", output, w.Count(), w.MinZoom, w.MaxZoom, bounds)
 	return nil
+}
+
+// despike replaces cells more than four cell widths above or below the median of their 9×9
+// neighbourhood with that median. Mapzen's z8–12 tiles hold such errors: a 5,867 m needle by
+// Somerset West at z12, a 10,680 m trench along 30°S at z11 (checked 2026-12-23). z13 has
+// real cliffs that steep and no such errors, so it stays as it is, like every clean tile.
+func despike(data []byte, t tiles.Tile) ([]byte, error) {
+	if t.Z > 12 {
+		return data, nil
+	}
+	im, err := png.Decode(bytes.NewReader(data))
+	if err != nil {
+		return nil, err
+	}
+	const size, reach = 256, 4
+	var heights [size][size]float64
+	for y := range size {
+		for x := range size {
+			c := color.NRGBAModel.Convert(im.At(x, y)).(color.NRGBA)
+			heights[y][x] = float64(c.R)*256 + float64(c.G) + float64(c.B)/256 - 32768
+		}
+	}
+	n := float64(uint32(1) << t.Z)
+	limit := 4 * 40075016.7 / n / size / math.Cosh(math.Pi*(1-2*(float64(t.Y)+.5)/n))
+	var out *image.NRGBA
+	for y := range size {
+		for x := range size {
+			above, below := 0, 0
+			y0, y1, x0, x1 := max(y-reach, 0), min(y+reach, size-1), max(x-reach, 0), min(x+reach, size-1)
+			for _, row := range heights[y0 : y1+1] {
+				for _, h := range row[x0 : x1+1] {
+					if h < heights[y][x]-limit {
+						above++
+					} else if h > heights[y][x]+limit {
+						below++
+					}
+				}
+			}
+			if cells := (y1 - y0 + 1) * (x1 - x0 + 1); 2*max(above, below) <= cells {
+				continue // the median is within the limit
+			}
+			var near []float64
+			for _, row := range heights[y0 : y1+1] {
+				near = append(near, row[x0:x1+1]...)
+			}
+			slices.Sort(near)
+			if out == nil {
+				out = image.NewNRGBA(im.Bounds())
+				draw.Draw(out, out.Bounds(), im, im.Bounds().Min, draw.Src)
+			}
+			v := uint32(math.Round((near[len(near)/2] + 32768) * 256))
+			out.SetNRGBA(x, y, color.NRGBA{R: uint8(v >> 16), G: uint8(v >> 8), B: uint8(v), A: 255})
+		}
+	}
+	if out == nil {
+		return data, nil
+	}
+	var b bytes.Buffer
+	err = png.Encode(&b, out)
+	return b.Bytes(), err
 }
 
 func filename(t tiles.Tile) string {

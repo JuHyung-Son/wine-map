@@ -51,13 +51,22 @@ export const ATTRIBUTION: Record<string, string> = {
   "margaret-river-terrain": MAPZEN,
   "yarra-valley-terrain": MAPZEN,
   "tasmania-terrain": MAPZEN,
+  "stellenbosch-terrain": MAPZEN,
+  "swartland-terrain": MAPZEN,
+  "walker-bay-terrain": MAPZEN,
+  "south-africa-terrain": MAPZEN,
+  "marlborough-terrain": "LINZ CC BY 4.0",
+  "central-otago-terrain": "LINZ CC BY 4.0",
+  "hawkes-bay-terrain": "LINZ CC BY 4.0",
+  "new-zealand-terrain": "LINZ CC BY 4.0",
 };
 
-/** The IGN, USGS and ICGC archives hold 512 px tiles; the Mapzen-derived ones 256 px. */
+/** The IGN, USGS, ICGC and LINZ archives hold 512 px tiles; the Mapzen-derived ones 256 px. */
 const TERRAIN_512 = new Set([
   "terrain", "bordeaux-terrain", "france-terrain-unified",
   "ava-terrain-napa", "ava-terrain-sonoma", "ava-terrain-willamette", "priorat-terrain",
   "ava-terrain-paso-robles", "ava-terrain-santa-barbara", "ava-terrain-walla-walla", "ava-terrain-finger-lakes",
+  "marlborough-terrain", "central-otago-terrain", "hawkes-bay-terrain", "new-zealand-terrain",
 ]);
 
 export const terrainTileSize = (name: string) => (TERRAIN_512.has(name) ? 512 : 256);

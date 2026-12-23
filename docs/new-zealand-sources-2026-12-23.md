@@ -36,5 +36,5 @@ New Zealand·North Island·South Island는 법률로 정한 지속(enduring) GI�
 
 ## 남은 한계
 
-- LINZ Basemaps는 공개 서비스에 쓰려면 이메일로 [개발자 키](https://basemaps.linz.govt.nz/docs/user-guide/_get-started/)를 받아야 한다. 신청하지 않았다. 키가 없으면 Esri 영상을 보여 준다.
+- LINZ Basemaps는 공개 서비스에 쓰려면 이메일로 [개발자 키](https://basemaps.linz.govt.nz/docs/user-guide/_get-started/)를 받아야 한다. 신청하지 않았다. 키가 없으면 Esri 영상을 보여 준다. 그래서 LINZ 영상은 실제 화면에서 확인하지 못했다. 키를 넣은 뒤에도 이미 본 Esri 타일은 브라우저에 최대 30일 남는다.
 - 생산자·와이너리·포도밭 핀은 수집하지 않았다.
