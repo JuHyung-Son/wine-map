@@ -5,15 +5,22 @@ const VALUES = ["temperature", "precipitation", "snowfall", "wind_speed", "wind_
   "cloud_cover", "humidity", "weather_code"] as const;
 type WeatherValue = typeof VALUES[number];
 
-/** /api/weather: the chosen day and its neighbours. Units: °C, mm, cm, km/h, degrees, %. */
+/** "daily" is a single entry: the day's means, and its totals of rain and snow. */
+type Resolution = "hourly" | "daily";
+type Source = "nasa" | "met";
+/** /api/weather: the chosen day and its neighbours, or a daily entry. Units: °C, mm, cm, km/h, degrees, %. */
 export interface WeatherHours extends Record<WeatherValue, (number | null)[]> {
-  source: "archive" | "forecast";
+  resolution: Resolution;
   timezone: string;
   time: number[]; // UTC epoch seconds
+  source: (Source | null)[]; // null where nobody has data yet
 }
-export type WeatherSample = Record<WeatherValue, number | null>;
+export interface WeatherSample extends Record<WeatherValue, number | null> {
+  resolution: Resolution;
+  source: Source | null;
+}
 
-/** ERA5 cells are about 25 km wide, so nearby views share one request. */
+/** Weather hardly changes within 10 km, so nearby views share one request. */
 export function weatherURL(lat: number, lng: number, date: IsoDate): string {
   const cell = (n: number) => (Math.round(n * 10) / 10 || 0).toFixed(1);
   return `/api/weather?lat=${cell(lat)}&lon=${cell(lng)}&date=${date}`;
@@ -23,19 +30,26 @@ export async function fetchWeather(url: string, signal: AbortSignal): Promise<We
   const response = await fetch(url, { signal });
   if (!response.ok) throw new Error(`weather: ${response.status}`);
   const data = await response.json();
-  if (!Array.isArray(data?.time) || VALUES.some(key => data[key]?.length !== data.time.length)) throw new Error("weather: body");
+  const hours = data?.time?.length;
+  if (!hours || data.resolution !== "hourly" && !(data.resolution === "daily" && hours === 1)
+    || [...VALUES, "source"].some(key => data[key]?.length !== hours)) throw new Error("weather: body");
   return data;
 }
 
-/** Conditions at a UTC instant (ms), or null outside the loaded hours. */
+function entry(hours: WeatherHours, i: number): WeatherSample {
+  const values = Object.fromEntries(VALUES.map(key => [key, hours[key][i]])) as Record<WeatherValue, number | null>;
+  return { ...values, resolution: hours.resolution, source: hours.source[i] };
+}
+
+/** Conditions at a UTC instant (ms), or null outside the loaded hours. A daily entry stands for its whole day. */
 export function weatherAt(hours: WeatherHours, instant: number): WeatherSample | null {
+  if (hours.resolution === "daily") return entry(hours, 0);
   const seconds = instant / 1000;
-  // Hours can start at half past (UTC+9:30), so search by time instead of computing an index.
   const next = hours.time.findIndex(time => time >= seconds);
   if (next < 0 || next === 0 && hours.time[0] !== seconds) return null;
   const nearest = next > 0 && seconds - hours.time[next - 1] < hours.time[next] - seconds ? next - 1 : next;
-  const sample = Object.fromEntries(VALUES.map(key => [key, hours[key][nearest]])) as WeatherSample;
-  // Open-Meteo sums these over the hour before each timestamp.
+  const sample = entry(hours, nearest);
+  // These are sums over the hour before each timestamp.
   sample.precipitation = hours.precipitation[next];
   sample.snowfall = hours.snowfall[next];
   // Codes from 51 describe that hour's precipitation; lower ones describe the sky at the timestamp.
@@ -46,9 +60,10 @@ export function weatherAt(hours: WeatherHours, instant: number): WeatherSample |
 
 /** Intensities to draw. An unknown value draws nothing. Streamlines, when shown, replace the dry wind streaks. */
 export function weatherEffect(w: WeatherSample, streamlines = false): FxEffect {
-  const snowfall = w.snowfall ?? 0;
+  const hours = w.resolution === "daily" ? 24 : 1;
+  const snowfall = (w.snowfall ?? 0) / hours;
   // Precipitation includes snow; 7 cm of snow is about 10 mm of water.
-  const rain = Math.max(0, (w.precipitation ?? 0) - snowfall / 0.7);
+  const rain = Math.max(0, (w.precipitation ?? 0) / hours - snowfall / 0.7);
   const strength = (amount: number, heavy: number) => amount < 0.05 ? 0 : Math.min(1, 0.2 + 0.8 * Math.sqrt(amount / heavy));
   return {
     rain: strength(rain, 8),

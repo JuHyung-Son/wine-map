@@ -1,53 +1,55 @@
 package weather
 
 import (
-	"io"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"slices"
 	"strings"
 	"testing"
 	"time"
+
+	"golang.org/x/time/rate"
 )
 
-const (
-	windQuery = "west=2.5&south=45&step=2.5&cols=2&rows=2&date=2021-04-08"
-	windBody  = `[{"hourly":{"time":[1617840000,1617843600],"wind_speed_10m":[1,null],"wind_direction_10m":[10,20]}},` +
-		`{"location_id":1,"hourly":{"time":[1617840000,1617843600],"wind_speed_10m":[2.5,3],"wind_direction_10m":[30,40]}},` +
-		`{"location_id":2,"hourly":{"time":[1617840000,1617843600],"wind_speed_10m":[4,5],"wind_direction_10m":[null,60]}},` +
-		`{"location_id":3,"hourly":{"time":[1617840000,1617843600],"wind_speed_10m":[6,7],"wind_direction_10m":[70,360]}}]`
-	windAnswer = `{"source":"archive","time":[1617840000,1617843600],"speed":[[1,null],[2.5,3],[4,5],[6,7]],"direction":[[10,20],[30,40],[null,60],[70,360]]}`
-)
+const windQuery = "west=2.5&south=45&step=2.5&cols=2&rows=2&date=2021-04-08"
 
 func (f *fixture) wind(query string) *httptest.ResponseRecorder {
 	return f.serve(httptest.NewRequest(http.MethodGet, "/api/wind?"+query, nil))
 }
 
-// blowEverywhere answers any lattice with one hour of wind per location.
-func blowEverywhere(w http.ResponseWriter, r *http.Request) {
-	n := len(strings.Split(r.URL.Query().Get("latitude"), ","))
-	location := `{"hourly":{"time":[0],"wind_speed_10m":[1],"wind_direction_10m":[2]}}`
-	io.WriteString(w, "["+strings.Repeat(location+",", n-1)+location+"]")
+type windTable struct {
+	Time             []int64
+	Speed, Direction [][]json.RawMessage
 }
 
-func wantWind(t *testing.T, w *httptest.ResponseRecorder, cacheControl string) {
+func readWind(t *testing.T, w *httptest.ResponseRecorder) windTable {
 	t.Helper()
-	if w.Code != http.StatusOK || w.Body.String() != windAnswer {
-		t.Fatalf("got %d %s\nwant 200 %s", w.Code, w.Body, windAnswer)
+	var res windTable
+	if w.Code != http.StatusOK || json.Unmarshal(w.Body.Bytes(), &res) != nil || len(res.Speed) != len(res.Direction) {
+		t.Fatalf("got %d %s", w.Code, w.Body)
 	}
-	if got := w.Header().Get("Cache-Control"); got != cacheControl {
-		t.Fatalf("Cache-Control = %q, want %q", got, cacheControl)
+	for i := range res.Speed {
+		if len(res.Speed[i]) != len(res.Time) || len(res.Direction[i]) != len(res.Time) {
+			t.Fatalf("point %d has %d speeds and %d directions for %d times", i, len(res.Speed[i]), len(res.Direction[i]), len(res.Time))
+		}
 	}
+	return res
+}
+
+func (a windTable) at(point, i int) string {
+	return string(a.Speed[point][i]) + " " + string(a.Direction[point][i])
 }
 
 func TestWindInvalidRequests(t *testing.T) {
-	f := newFixture(t, evaluation)
+	f := newFixture(t)
 	for _, change := range []string{
 		"west=", "west=x", "west=NaN", "west=3", "west=2.501", "west=-182.5", "west=182.5",
 		"south=", "south=44", "south=-87.5", "south=85", "south=Inf",
 		"step=", "step=0", "step=-2.5", "step=2", "step=0.1", "step=20",
 		"cols=", "cols=1", "cols=7", "cols=2.0", "rows=", "rows=1", "rows=7", "cols=5&rows=5",
-		"date=", "date=2021-4-8", "date=1939-12-31", "date=2026-06-17",
+		"date=", "date=2021-4-8", "date=1980-12-31", "date=2027-01-03",
 	} {
 		query, _ := url.ParseQuery(windQuery)
 		changes, _ := url.ParseQuery(change)
@@ -63,149 +65,142 @@ func TestWindInvalidRequests(t *testing.T) {
 	f.wantCalls(0)
 }
 
-func TestWindUpstreamRequest(t *testing.T) {
-	const archive, forecast = "archive-api.open-meteo.com/v1/archive", "api.open-meteo.com/v1/forecast"
+func TestWindUpstreamRequests(t *testing.T) {
+	nasaCalls := func(endpoint, dates string, places ...string) []string {
+		var calls []string
+		for _, place := range places {
+			calls = append(calls, "nasa "+endpoint+" "+place+" "+dates)
+		}
+		slices.Sort(calls)
+		return calls
+	}
+	const april = "20210401-20210430"
 	for _, tc := range []struct {
-		name, query, endpoint, lats, lons, date string
+		name, query string
+		want        []string
 	}{
-		{"past day", windQuery, archive, "45,45,47.5,47.5", "2.5,5,2.5,5", "2021-04-08"},
-		{"first day", "west=0&south=0&step=10&cols=2&rows=2&date=1940-01-01", archive, "0,0,10,10", "0,10,0,10", "1940-01-01"},
-		{"across the antimeridian", "west=175&south=-20&step=5&cols=3&rows=2&date=2021-04-08", archive, "-20,-20,-20,-15,-15,-15", "175,-180,-175,175,-180,-175", "2021-04-08"},
-		{"from the antimeridian", "west=180&south=-0.25&step=0.25&cols=2&rows=2&date=2021-04-08", archive, "-0.25,-0.25,0,0", "-180,-179.75,-180,-179.75", "2021-04-08"},
-		{"to the northern limit", "west=-0.5&south=84.5&step=0.5&cols=2&rows=2&date=2021-04-08", archive, "84.5,84.5,85,85", "-0.5,0,-0.5,0", "2021-04-08"},
-		{"newest archive day", "west=0&south=-85&step=1&cols=2&rows=2&date=2026-06-08", archive, "-85,-85,-84,-84", "0,1,0,1", "2026-06-08"},
-		{"oldest forecast day", "west=0&south=0&step=1&cols=2&rows=2&date=2026-06-09", forecast, "0,0,1,1", "0,1,0,1", "2026-06-09"},
-		{"tomorrow", "west=0&south=0&step=1&cols=2&rows=2&date=2026-06-16", forecast, "0,0,1,1", "0,1,0,1", "2026-06-16"},
+		{"past day", windQuery, nasaCalls("hourly", april, "45,2.5", "45,5", "47.5,2.5", "47.5,5")},
+		{"month's last day", strings.Replace(windQuery, "-08", "-30", 1), nasaCalls("hourly", april, "45,2.5", "45,5", "47.5,2.5", "47.5,5")},
+		{"across the antimeridian", "west=175&south=-20&step=5&cols=3&rows=2&date=2021-04-08",
+			nasaCalls("hourly", april, "-20,175", "-20,-180", "-20,-175", "-15,175", "-15,-180", "-15,-175")},
+		{"points in one cell", "west=180&south=0&step=0.25&cols=2&rows=2&date=2021-04-08", nasaCalls("hourly", april, "0,-180", "0.5,-180")},
+		{"last daily day", "west=0&south=0&step=10&cols=2&rows=2&date=2000-12-31", nasaCalls("daily", "20000101-20001231", "0,0", "0,10", "10,0", "10,10")},
+		{"first hourly day", "west=0&south=0&step=10&cols=2&rows=2&date=2001-01-01", nasaCalls("hourly", "20010101-20010131", "0,0", "0,10", "10,0", "10,10")},
+		{"two days ago", "west=0&south=-80&step=10&cols=2&rows=2&date=2026-12-21", nasaCalls("hourly", "20261201-20261221", "-80,0", "-80,10", "-70,0", "-70,10")},
+		{"yesterday", "west=0&south=0&step=1&cols=2&rows=2&date=2026-12-22", nil},
+		{"today", "west=179.75&south=84.75&step=0.25&cols=2&rows=2&date=2026-12-23", []string{"met 84.75,-180", "met 84.75,179.75", "met 85,-180", "met 85,179.75"}},
+		{"last day", "west=0&south=0&step=1&cols=2&rows=2&date=2027-01-02", []string{"met 0,0", "met 0,1", "met 1,0", "met 1,1"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			f := newFixture(t, evaluation)
-			f.respond(blowEverywhere)
+			f := newFixture(t)
+			f.respond(steady)
 			if w := f.wind(tc.query); w.Code != http.StatusOK {
 				t.Fatalf("%d %s", w.Code, w.Body)
 			}
-			f.wantCalls(1)
-			r := f.upstream()[0]
-			if got := r.Host + r.URL.Path; got != tc.endpoint {
-				t.Errorf("endpoint = %s, want %s", got, tc.endpoint)
-			}
-			want := url.Values{
-				"latitude": {tc.lats}, "longitude": {tc.lons}, "start_date": {tc.date}, "end_date": {tc.date},
-				"timezone": {"GMT"}, "timeformat": {"unixtime"}, "hourly": {"wind_speed_10m,wind_direction_10m"},
-			}
-			if got := r.URL.Query(); got.Encode() != want.Encode() {
-				t.Errorf("query\n got %v\nwant %v", got, want)
+			if got := f.calls(); !slices.Equal(got, tc.want) {
+				t.Errorf("calls\n got %q\nwant %q", got, tc.want)
 			}
 		})
 	}
 }
 
-func TestWindSharesCacheAndConfiguration(t *testing.T) {
-	f := newFixture(t, withKey)
-	f.reply(http.StatusOK, windBody)
-	wantWind(t, f.wind(windQuery), "public, max-age=86400")
-	wantWind(t, f.wind("west=2.50&south=45.0&step=2.500&cols=2&rows=2&date=2021-04-08"), "public, max-age=86400")
-	f.wantCalls(1)
-	if r := f.upstream()[0]; r.Host != "customer-archive-api.open-meteo.com" || r.URL.Query().Get("apikey") != testKey {
-		t.Errorf("went to %s with key %q", r.Host, r.URL.Query().Get("apikey"))
-	}
-	f.advance(24 * time.Hour)
-	f.reply(http.StatusInternalServerError, "")
-	wantWind(t, f.wind(windQuery), "public, max-age=60")
-
-	off := newFixture(t, func(string) string { return "" })
-	wantError(t, off.wind(windQuery), http.StatusServiceUnavailable, "weather_disabled")
-	off.wantCalls(0)
-}
-
-func TestWindUpstreamFailures(t *testing.T) {
-	first, rest, _ := strings.Cut(strings.TrimPrefix(windBody, "["), ",{\"location_id\"")
-	for name, body := range map[string]string{
-		"one location, not a list": first,
-		"empty list":               "[]",
-		"a location too few":       `[{"location_id"` + rest,
-		"a location too many":      "[" + first + "," + strings.TrimPrefix(windBody, "["),
-		"short series":             strings.Replace(windBody, "[2.5,3]", "[2.5]", 1),
-		"missing series":           strings.Replace(windBody, `,"wind_direction_10m":[70,360]`, "", 1),
-		"other hours":              strings.Replace(windBody, `1,"hourly":{"time":[1617840000,`, `1,"hourly":{"time":[1617840001,`, 1),
-		"fewer hours":              strings.Replace(windBody, `"time":[1617840000,1617843600],"wind_speed_10m":[6,7],"wind_direction_10m":[70,360]`, `"time":[1617840000],"wind_speed_10m":[6],"wind_direction_10m":[70]`, 1),
-		"null hour":                strings.Replace(windBody, "1617843600", "null", 1),
-	} {
-		t.Run(name, func(t *testing.T) {
-			if body == windBody {
-				t.Fatal("the sample body did not change")
-			}
-			f := newFixture(t, evaluation)
-			f.reply(http.StatusOK, body)
-			wantError(t, f.wind(windQuery), http.StatusBadGateway, "weather_unavailable")
-			f.wantCalls(1)
-		})
-	}
-}
-
-// Both endpoints spend from one budget, a lattice as much as it has points.
-func TestSharedLimits(t *testing.T) {
-	f := newFixture(t, evaluation)
+func TestPastWind(t *testing.T) {
+	f := newFixture(t)
 	f.respond(func(w http.ResponseWriter, r *http.Request) {
-		if strings.Contains(r.URL.Query().Get("latitude"), ",") {
-			blowEverywhere(w, r)
+		if r.URL.Query().Get("latitude") == "47.5" && r.URL.Query().Get("longitude") == "2.5" {
+			recorded(w, r)
 			return
 		}
-		io.WriteString(w, okBody)
+		steady(w, r)
 	})
-	views := 0
-	view := func(size string) *httptest.ResponseRecorder { // never the same one twice
-		views++
-		date := time.Date(1990, 1, 1, 0, 0, 0, 0, time.UTC).AddDate(0, 0, views).Format(time.DateOnly)
-		return f.wind("west=0&south=0&step=1&" + size + "&date=" + date)
+	w := f.wind(windQuery)
+	wantOK(t, w, "86400")
+	a := readWind(t, w)
+	if len(a.Time) != 24 || a.Time[0] != time.Date(2021, 4, 8, 0, 0, 0, 0, time.UTC).Unix() || a.Time[23]-a.Time[0] != 23*3600 {
+		t.Errorf("times = %v", a.Time)
 	}
-	const points24, points4 = "cols=6&rows=4", "cols=2&rows=2"
-	want := func(w *httptest.ResponseRecorder, status int) {
-		t.Helper()
-		if w.Code != status {
-			t.Fatalf("after %d views: %d %s, want %d", views, w.Code, w.Body, status)
+	if len(a.Speed) != 4 {
+		t.Fatalf("%d points", len(a.Speed))
+	}
+	for _, tc := range []struct {
+		point, hour int
+		want        string
+	}{{0, 0, "3.6 1"}, {1, 23, "3.6 1"}, {2, 0, "9.612 264.8"}, {2, 6, "5.904 240.5"}, {2, 8, "null null"}, {3, 6, "3.6 1"}} {
+		if got := a.at(tc.point, tc.hour); got != tc.want {
+			t.Errorf("point %d at %d h: %s, want %s", tc.point, tc.hour, got, tc.want)
 		}
 	}
+	f.wantCalls(4)
+	// The month is there for the other days and for single places.
+	wantOK(t, f.wind(strings.Replace(windQuery, "-08", "-09", 1)), "86400")
+	wantOK(t, f.get("lat=47.5&lon=2.5&date=2021-04-08"), "86400")
+	f.wantCalls(4)
+}
 
-	busy := func(w *httptest.ResponseRecorder) {
-		t.Helper()
-		wantError(t, w, http.StatusServiceUnavailable, "weather_busy")
+func TestForecastWind(t *testing.T) {
+	f := newFixture(t)
+	w := f.wind("west=0&south=0&step=1&cols=2&rows=2&date=2026-12-23")
+	wantOK(t, w, "10800")
+	a := readWind(t, w)
+	for hour, want := range map[int]string{0: "null null", 12: "null null", 13: "11.88 258.8", 19: "11.16 212.4", 20: "null null"} {
+		if got := a.at(3, hour); got != want {
+			t.Errorf("%d h: %s, want %s", hour, got, want)
+		}
 	}
-	// Wind may spend 192 a minute, 3,200 an hour and 6,400 a day.
-	fill := func(minutes int) {
-		t.Helper()
-		for range minutes {
-			f.advance(time.Minute)
-			for range 8 {
-				want(view(points24), http.StatusOK)
+}
+
+func TestDailyWind(t *testing.T) {
+	f := newFixture(t)
+	a := readWind(t, f.wind(strings.Replace(windQuery, "2021-04-08", "1985-07-01", 1)))
+	if len(a.Time) != 1 || a.Time[0] != time.Date(1985, 7, 1, 0, 0, 0, 0, time.UTC).Unix() || a.at(0, 0) != "11.376 293.7" {
+		t.Errorf("got %v", a)
+	}
+}
+
+func TestWindInTheGap(t *testing.T) {
+	f := newFixture(t)
+	w := f.wind(strings.Replace(windQuery, "2021-04-08", "2026-12-22", 1))
+	wantOK(t, w, "3600")
+	a := readWind(t, w)
+	if len(a.Time) != 24 || len(a.Speed) != 4 {
+		t.Fatalf("%d points with %d times", len(a.Speed), len(a.Time))
+	}
+	for point := range a.Speed {
+		for i := range a.Time {
+			if got := a.at(point, i); got != "null null" {
+				t.Fatalf("point %d at %d h: %s", point, i, got)
 			}
 		}
 	}
+	f.wantCalls(0)
+}
 
-	fill(1) // 192
-	busy(view(points4))
-	want(f.get(frost), http.StatusOK) // the rest is for single places
-	want(f.get(today), http.StatusOK) // 194: a refused view spent nothing
+func TestWindFailsWithOnePoint(t *testing.T) {
+	f := newFixture(t)
+	f.respond(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("latitude") == "47.5" {
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+		steady(w, r)
+	})
+	wantError(t, f.wind(windQuery), http.StatusBadGateway, "weather_unavailable")
+}
 
-	fill(15) // 3074 this hour: 126 left
-	f.advance(time.Minute)
-	for range 5 {
-		want(view(points24), http.StatusOK)
+// A lattice that is refused leaves its first points in the cache for the retry.
+func TestWindPace(t *testing.T) {
+	f := newFixture(t)
+	f.respond(steady)
+	turns := func(n int) { f.proxy.upstreams[nasa].limiter = rate.NewLimiter(rate.Every(time.Hour), n) }
+	turns(3)
+	wantError(t, f.wind(windQuery), http.StatusServiceUnavailable, "weather_busy")
+	for deadline := time.Now().Add(5 * time.Second); len(f.upstream()) < 3 && time.Now().Before(deadline); {
+		time.Sleep(time.Millisecond)
 	}
-	busy(view(points24)) // 3194
-
-	f.advance(time.Hour)
-	fill(16) // 6266 today: 134 left
-	f.advance(time.Hour)
-	for range 5 {
-		want(view(points24), http.StatusOK)
+	f.wantCalls(3)
+	turns(3)
+	if w := f.wind(windQuery); w.Code != http.StatusOK {
+		t.Fatalf("%d %s", w.Code, w.Body)
 	}
-	busy(view(points24)) // 6386
-	f.advance(20 * time.Hour)
-	busy(view(points24))
-	want(f.get("lat=1&lon=1&date=2021-04-08"), http.StatusOK)
-	f.advance(4 * time.Hour)
-	want(view(points24), http.StatusOK)
-	if got := len(f.upstream()); got != views-4+3 { // four refused views, three single places
-		t.Fatalf("upstream calls = %d for %d views", got, views)
-	}
+	f.wantCalls(4)
 }

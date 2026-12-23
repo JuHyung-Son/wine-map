@@ -1,4 +1,5 @@
 import type { Map as MLMap } from "maplibre-gl";
+import { isSeasonDate, type SunDay } from "./sunlight";
 
 export interface WindGrid { west: number; south: number; step: number; cols: number; rows: number }
 export interface WindBounds { west: number; south: number; east: number; north: number }
@@ -45,8 +46,15 @@ export function gridCovers(grid: WindGrid, view: WindBounds, wanted: WindGrid): 
 }
 
 type Series = (number | null)[][];
-/** /api/wind: one UTC day of hours per lattice point, row by row from the south-west. km/h, degrees the wind comes from. */
+/**
+ * /api/wind: one UTC day of hours, or the day's one mean before 2001, per lattice point, row by row from the south-west.
+ * km/h, degrees the wind comes from, null where nobody has data yet.
+ */
 export interface WindHours { time: number[]; speed: Series; direction: Series }
+
+/** Daily means belong to the chosen local day, which can fall on another UTC day than the instant does. */
+export const windInstant = (date: SunDay, instant: number) =>
+  !isSeasonDate(date) && date < "2001-01-01" ? Date.parse(date) : instant;
 
 export const utcDate = (instant: number) => new Date(instant).toISOString().slice(0, 10);
 
@@ -58,7 +66,6 @@ export async function fetchWind({ west, south, step, cols, rows }: WindGrid, dat
   const complete = (series: unknown) => Array.isArray(series) && series.length === cols * rows
     && series.every(point => point?.length === hours);
   if (!hours || !complete(data.speed) || !complete(data.direction)) throw new Error("wind: body");
-  if (!data.speed.some((point: (number | null)[]) => point.some(value => value !== null))) throw new Error("wind: empty");
   return data;
 }
 
