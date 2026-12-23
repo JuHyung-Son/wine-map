@@ -4,6 +4,7 @@ import { launch } from "./browser.mjs";
 
 const base = process.argv[2] ?? "http://127.0.0.1:8090";
 const out = process.argv[3] ?? ".tmp/sunlight";
+const only = process.argv[4]; // e.g. burgundy,napa
 const browser = await launch();
 const layer = "sunlight-hillshade";
 const errors = [];
@@ -14,7 +15,7 @@ try {
     ["priorat", "ja", "日照", [0.81, 41.19]],
     ["napa", "en", "Sunlight", [-122.42, 38.49]],
     ["barossa", "ko", "일조", [138.98, -34.53]],
-  ]) {
+  ].filter(([region]) => !only || only.split(",").includes(region))) {
     const mobile = lang !== "en";
     const page = await browser.newPage({ viewport: mobile ? { width: 390, height: 844 } : { width: 1220, height: 800 } });
     page.on("pageerror", e => errors.push(e.message));
@@ -29,9 +30,8 @@ try {
     const date = region === "barossa" ? "1221" : "0621";
     await page.goto(base + "/?debug&region=" + region + "&lang=" + lang);
     await page.waitForFunction(() => window.__map && !document.querySelector(".terrain-ctrl button")?.disabled);
-    assert.equal(await toggle.count(), 0);
+    await toggle.waitFor(); // available in 2D too
     await terrain.click();
-    await toggle.waitFor();
     await page.waitForFunction(() => window.__map.getPitch() > 50 && !window.__map.isMoving());
     await page.evaluate(center => window.__map.jumpTo({ center, zoom: 13, bearing: 0, pitch: 48 }), center);
     await idle();
@@ -111,7 +111,11 @@ try {
     assert.equal(await slider.inputValue(), "720");
     await play.click();
     await terrain.click();
-    await toggle.waitFor({ state: "detached" });
+    // Leaving 3D keeps the sun: relief shading also reads in plan view.
+    await page.waitForFunction(id => window.__map.getPitch() === 0 && !!window.__map.getLayer(id), layer);
+    await page.waitForFunction(() => !new URL(location.href).searchParams.has("terrain"));
+    await play.click();
+    await toggle.click();
     await page.waitForFunction(id => !window.__map.getLayer(id), layer);
     await page.close();
     console.log(region, "passed");

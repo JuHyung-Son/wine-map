@@ -91,6 +91,16 @@ it('round-trips optional view settings without leaking an empty pin collection',
   expect(readScene(url.search)).toEqual({...current, annotations:undefined});
 });
 
+it('round-trips a dated 2D scene and drops an unknown effect level', () => {
+  const dated: Scene = {...scene, terrain:false, sunlight:{date:'2021-04-08', minutes:1437, fx:'off', wind:true, cyclones:true}};
+  const url = new URL(sceneURL('https://winegis.com', dated));
+  expect(readScene(url.search)).toEqual(dated);
+  const raw = JSON.parse(url.searchParams.get('scene')!);
+  raw.sunlight.fx = 'max'; raw.sunlight.wind = 1; raw.sunlight.cyclones = 'yes';
+  url.searchParams.set('scene', JSON.stringify(raw));
+  expect(readScene(url.search)?.sunlight).toEqual({date:'2021-04-08', minutes:1437});
+});
+
 it('reads pre-overlay v1 links and ignores invalid extensions independently', () => {
   const query = new URLSearchParams('lang=en&view=4.95,47.18,13.5,17,40&terrain=1');
   const legacy = {v:1, region:'burgundy', basemap:'plan', analysis:'slope',
@@ -104,7 +114,7 @@ it('reads pre-overlay v1 links and ignores invalid extensions independently', ()
     expect(readScene(query.toString())).toEqual({...scene, sunlight});
   }
   const legend = {hidden:[], boundary:'outline', parents:true};
-  for (const invalid of [{date:'0229', minutes:480}, ...[359,1201,500.5,'600'].map(minutes => ({date:'0321', minutes}))]) {
+  for (const invalid of [{date:'0229', minutes:480}, {date:'2023-02-29', minutes:480}, {date:'live', minutes:480}, ...[-1,1440,500.5,'600'].map(minutes => ({date:'0321', minutes}))]) {
     query.set('scene', JSON.stringify({...legacy, sunlight:invalid, legend}));
     expect(readScene(query.toString())).toEqual({...scene, legend});
   }

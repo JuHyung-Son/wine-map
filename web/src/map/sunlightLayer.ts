@@ -1,14 +1,40 @@
-import type { Map as MLMap, LightSpecification } from "maplibre-gl";
+import type { Map as MLMap, LightSpecification, SkySpecification } from "maplibre-gl";
 import { GEOLOGY_LAYERS } from "../regions";
-import type { Basemap } from "./style";
-import { hillshadeDirection, solarPosition, sunLightPosition, type SunlightState } from "./sunlight";
+import { sky, type Basemap } from "./style";
+import { hillshadeDirection, solarPosition, sunLightPosition, type SunView } from "./sunlight";
 
 export const SUN_HILLSHADE_ID = "sunlight-hillshade";
 const TWILIGHT_ID = "sunlight-twilight";
 const previousLight = new WeakMap<MLMap, LightSpecification>();
 
-export function applySunlight(map: MLMap, state: SunlightState, base: Basemap) {
+const clouded = new WeakSet<MLMap>();
+
+const SKY_COLORS = ["sky-color", "horizon-color", "fog-color"] as const;
+
+function mix(from: string, to: string, amount: number): string {
+  const channel = (hex: string, i: number) => parseInt(hex.slice(i, i + 2), 16);
+  return "#" + [1, 3, 5].map(i =>
+    Math.round(channel(from, i) + (channel(to, i) - channel(from, i)) * amount).toString(16).padStart(2, "0")).join("");
+}
+
+/** The basemap's sky greyed by cloud cover (0-100). */
+export function cloudySky(base: Basemap, cloud: number): SkySpecification {
+  const clear = sky(base);
+  return { ...clear, ...Object.fromEntries(SKY_COLORS.map(key =>
+    [key, mix(clear[key] as string, "#949ba3", 0.75 * cloud / 100)])) };
+}
+
+function setCloud(map: MLMap, base: Basemap, cloud: number | null) {
+  if (cloud !== null) {
+    map.setSky(cloudySky(base, cloud));
+    clouded.add(map);
+  } else if (clouded.delete(map)) map.setSky(sky(base));
+}
+
+/** cloud is the cover in percent, or null when the weather is unknown. */
+export function applySunlight(map: MLMap, state: SunView, base: Basemap, cloud: number | null = null) {
   if (!state.on) return clearSunlight(map, base);
+  setCloud(map, base, cloud);
   const source = base === "atlas" ? "atlas-dem" : "hillshade";
   if (!map.getSource(source)) return;
   const { lat, lng } = map.getCenter();
@@ -16,7 +42,9 @@ export function applySunlight(map: MLMap, state: SunlightState, base: Basemap) {
   const direction = hillshadeDirection(azimuth);
   // MapLibre 6.14's standard_hillshade shader ignores illumination-altitude.
   const night = elevation <= 0;
-  const strength = night ? 0 : 1 - 0.2 * elevation / 90;
+  // Overcast light is diffuse: slopes keep a faint shade but lose their contrast.
+  const direct = 1 - 0.7 * (cloud ?? 0) / 100;
+  const strength = night ? 0 : (1 - 0.2 * elevation / 90) * direct;
   const satellite = base === "satellite";
   // The plan's ordinary relief slot is above its paper wash.
   const before = satellite ? GEOLOGY_LAYERS[0].id : "hillshade";
@@ -48,11 +76,12 @@ export function applySunlight(map: MLMap, state: SunlightState, base: Basemap) {
   } else if (!night && map.getLayer(TWILIGHT_ID)) {
     map.removeLayer(TWILIGHT_ID);
   }
-  map.setLight({ anchor: "map", position: sunLightPosition(azimuth, elevation), intensity: night ? 0 : 0.5 });
+  map.setLight({ anchor: "map", position: sunLightPosition(azimuth, elevation), intensity: night ? 0 : 0.5 * direct });
   map.triggerRepaint();
 }
 
 export function clearSunlight(map: MLMap, base: Basemap) {
+  setCloud(map, base, null);
   if (map.getLayer(TWILIGHT_ID)) map.removeLayer(TWILIGHT_ID);
   if (map.getLayer(SUN_HILLSHADE_ID)) map.removeLayer(SUN_HILLSHADE_ID);
   const light = previousLight.get(map);

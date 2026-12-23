@@ -180,6 +180,23 @@ IGN 타일 중계·캐시 (`internal/ign`, `/ign/...`): 브라우저는 IGN에 �
 - 이용 조건(2026-10-17 확인): 데이터는 Licence Ouverte 2.0(출처 표기 유지), Géoplateforme CGU는 서비스에 지장을 주지 않을 것을 요구한다. 캐시·재배포를 막는 조항은 없다. 공개 배포 시 캐시 디스크 용량을 모니터링할 것.
 - 측정(로컬): 캐시 적중 타일 응답 <1 ms, 첫 화면 idle 0.41–0.67 s(캐시 전 3.2 s, 이전 IGN 직결 0.8–6.1 s).
 
+### 일조·날씨 패널
+
+- `☀ 일조`는 2D·3D 모두에서 쓴다. 절기 4일은 연도가 없어 태양 위치만 계산하고, `Live`와 1940-01-01 이후 날짜는 그 시각의 날씨를 함께 보여준다. 고도 자료가 없는 산지에서는 음영 없이 날씨만 표시한다.
+- 시간 슬라이더는 현지 태양시다. `web/src/map/sunlight.ts`가 경도와 균시차로 UTC 순간을 구하고, 날씨는 그 순간으로 찾는다. 화면의 현지 시각은 응답의 IANA 시간대로 표시하므로 서머타임도 맞다.
+- `GET /api/weather?lat=&lon=&date=YYYY-MM-DD`(`internal/weather`)는 Open-Meteo의 예보·과거 자료를 앞뒤 하루까지 시간별로 전달하고 캐시한다. 좌표는 0.1도로 반올림해 보낸다.
+- Open-Meteo 무료 API는 비상업·평가용이고, 구독이 있는 사이트는 상업용으로 분류된다([약관](https://open-meteo.com/en/terms)). 그래서 기본값은 꺼짐이며 `weather_disabled`(503)를 반환한다. 로컬 평가는 `WINEMAP_WEATHER=evaluation`, 유료 키는 `WINEMAP_OPEN_METEO_KEY`로 켠다. 과거 자료는 Professional 이상 요금제에 포함된다.
+- `GET /api/wind`는 고정 격자(0.25~10도, 최대 24점)의 하루치 바람을 준다. Open-Meteo는 지점마다 호출 1회로 세므로 두 API가 분당 240, 시간당 4,000, 하루 8,000지점 한도를 함께 쓴다. 흐름은 격자점 사이를 이어 그린 것이라 골짜기 바람은 나타나지 않는다.
+- `GET /api/cyclones?season=`(`internal/cyclone`)은 [NOAA IBTrACS v04r01](https://www.ncei.noaa.gov/products/international-best-track-archive)의 태풍 경로다. 1980년 이후 기록은 서버에 내장하고(`tracks.json.gz`, 약 0.4 MB), 올해와 지난해 시즌은 NOAA 파일을 최대 12시간마다 받는다. 남반구 시즌은 7월부터 다음 해로 센다. 풍속은 미국 기관의 1분 평균이며 없으면 강도 미상으로 둔다. 원본이 며칠 늦으므로 마지막 자료일 이후를 고르면 그날의 위치를 보여주고 그 사실을 알린다.
+- 내장 기록은 해마다 `uv run scripts/build_cyclones.py`로 다시 만든다. 그러지 않으면 지난 시즌이 갱신되지 않은 채 남는다.
+- 비·눈 입자와 바람 흐름은 지도 위의 별도 캔버스에 그리므로 이미지 내보내기와 촬영 영상에는 들어가지 않는다. 태풍 경로는 지도 레이어라 이미지에 포함된다. 촬영 중에는 결과가 매번 같도록 날씨·바람·태풍을 불러오지 않는다.
+
+```sh
+WINEMAP_WEATHER=evaluation go run ./cmd/server
+CHROME=/path/to/chrome-headless-shell node web/scripts/weather.mjs http://127.0.0.1:8090 .tmp/weather  # 날씨 응답은 대역 사용
+CHROME=/path/to/chrome-headless-shell node web/scripts/sky-layers.mjs http://127.0.0.1:8090 .tmp/sky  # 바람·태풍, 대역 사용
+```
+
 ## 배포 (AWS 서울, `deploy/`)
 
 개발 환경 없이 운영 하나만 둔다. 확인은 로컬(서버 + 브라우저 스크립트)에서 하고, 테스트는 pull request와 `master` push에서 CI가 자동으로 실행한다. PR의 CI가 통과하면 바로 squash merge하고 최신 `master`의 CI 성공 후 별도 승인 없이 코드 배포 워크플로를 실행한다.

@@ -1,0 +1,90 @@
+import type { FxEffect } from "./weatherParticles";
+import type { IsoDate } from "./sunlight";
+
+const VALUES = ["temperature", "precipitation", "snowfall", "wind_speed", "wind_direction",
+  "cloud_cover", "humidity", "weather_code"] as const;
+type WeatherValue = typeof VALUES[number];
+
+/** /api/weather: the chosen day and its neighbours. Units: °C, mm, cm, km/h, degrees, %. */
+export interface WeatherHours extends Record<WeatherValue, (number | null)[]> {
+  source: "archive" | "forecast";
+  timezone: string;
+  time: number[]; // UTC epoch seconds
+}
+export type WeatherSample = Record<WeatherValue, number | null>;
+
+/** ERA5 cells are about 25 km wide, so nearby views share one request. */
+export function weatherURL(lat: number, lng: number, date: IsoDate): string {
+  const cell = (n: number) => (Math.round(n * 10) / 10 || 0).toFixed(1);
+  return `/api/weather?lat=${cell(lat)}&lon=${cell(lng)}&date=${date}`;
+}
+
+export async function fetchWeather(url: string, signal: AbortSignal): Promise<WeatherHours> {
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw new Error(`weather: ${response.status}`);
+  const data = await response.json();
+  if (!Array.isArray(data?.time) || VALUES.some(key => data[key]?.length !== data.time.length)) throw new Error("weather: body");
+  return data;
+}
+
+/** Conditions at a UTC instant (ms), or null outside the loaded hours. */
+export function weatherAt(hours: WeatherHours, instant: number): WeatherSample | null {
+  const seconds = instant / 1000;
+  // Hours can start at half past (UTC+9:30), so search by time instead of computing an index.
+  const next = hours.time.findIndex(time => time >= seconds);
+  if (next < 0 || next === 0 && hours.time[0] !== seconds) return null;
+  const nearest = next > 0 && seconds - hours.time[next - 1] < hours.time[next] - seconds ? next - 1 : next;
+  const sample = Object.fromEntries(VALUES.map(key => [key, hours[key][nearest]])) as WeatherSample;
+  // Open-Meteo sums these over the hour before each timestamp.
+  sample.precipitation = hours.precipitation[next];
+  sample.snowfall = hours.snowfall[next];
+  // Codes from 51 describe that hour's precipitation; lower ones describe the sky at the timestamp.
+  const wet = (code: number | null) => (code ?? 0) >= 51;
+  if (wet(hours.weather_code[next]) || wet(sample.weather_code)) sample.weather_code = hours.weather_code[next];
+  return sample;
+}
+
+/** Intensities to draw. An unknown value draws nothing. Streamlines, when shown, replace the dry wind streaks. */
+export function weatherEffect(w: WeatherSample, streamlines = false): FxEffect {
+  const snowfall = w.snowfall ?? 0;
+  // Precipitation includes snow; 7 cm of snow is about 10 mm of water.
+  const rain = Math.max(0, (w.precipitation ?? 0) - snowfall / 0.7);
+  const strength = (amount: number, heavy: number) => amount < 0.05 ? 0 : Math.min(1, 0.2 + 0.8 * Math.sqrt(amount / heavy));
+  return {
+    rain: strength(rain, 8),
+    snow: strength(snowfall, 3),
+    mist: w.weather_code === 45 || w.weather_code === 48 ? 0.8 : 0,
+    cloud: (w.cloud_cover ?? 0) / 100,
+    windSpeed: w.wind_direction === null || streamlines && rain < 0.05 && snowfall < 0.05 ? 0 : w.wind_speed ?? 0,
+    windToward: ((w.wind_direction ?? 0) + 180) % 360,
+  };
+}
+
+const CONDITIONS: [codes: number[], icon: string, label: string][] = [
+  [[0], "☀️", "맑음"], [[1, 2], "🌤️", "구름 조금"], [[3], "☁️", "흐림"], [[45, 48], "🌫️", "안개"],
+  [[51, 53, 55, 56, 57], "🌦️", "이슬비"], [[61, 63, 65, 66, 67, 80, 81, 82], "🌧️", "비"],
+  [[71, 73, 75, 77, 85, 86], "🌨️", "눈"], [[95, 96, 97, 99], "⛈️", "뇌우"],
+];
+
+export function weatherCondition(code: number | null): { icon: string; label: string } | null {
+  const found = CONDITIONS.find(([codes]) => codes.includes(code ?? -1));
+  return found ? { icon: found[1], label: found[2] } : null;
+}
+
+type Box = [west: number, south: number, east: number, north: number];
+interface VintageEvent { label: string; date: IsoDate; minutes: number; area: Box }
+const EVENTS: VintageEvent[] = [
+  // https://worldweatherattribution.org/human-caused-climate-change-increased-the-likelihood-of-early-growing-period-frost-in-france
+  { label: "2021 서리", date: "2021-04-08", minutes: 360, area: [-5, 42, 8.5, 51.5] },
+  // https://www.vie-publique.fr/eclairage/303797-chronologie-des-canicules-en-france-depuis-2003
+  { label: "2003 폭염", date: "2003-08-12", minutes: 900, area: [-10, 36, 17, 55] },
+];
+
+/** Notable days where the map is: events only inside the area they hit, plus the latest harvest season. */
+export function vintagePresets(lat: number, lng: number, today: IsoDate): Omit<VintageEvent, "area">[] {
+  const events = EVENTS.filter(({ area: [w, s, e, n] }) => lng >= w && lng <= e && lat >= s && lat <= n);
+  const season = lat < 0 ? "-03-15" : "-09-20";
+  const year = Number(today.slice(0, 4)) - (today.slice(4) < season ? 1 : 0);
+  return [...events.map(({ label, date, minutes }) => ({ label, date, minutes })),
+    { label: `${year} 수확기`, date: `${year}${season}` as IsoDate, minutes: 720 }];
+}
