@@ -51,7 +51,7 @@ const IGN_ATTRIBUTION =
 
 /** Camera limits (lon/lat), with room to look around. */
 // Hawaii has an AVA, so the Pacific side reaches it; that also keeps the desktop rail off coastal AVAs.
-export const MAX_BOUNDS: [number, number, number, number] = [-162, -49, 157, 49.7];
+export const MAX_BOUNDS: [number, number, number, number] = [-162, -49, 157, 53];
 /** Extent of our own tiles; requests outside are skipped. */
 const ANALYSIS_BOUNDS: [number, number, number, number] = [3.25, 43.3, 6.1, 48.04];
 export const DATA_BOUNDS: [number, number, number, number] = [3.25, 46.19, 5.09, 48.04];

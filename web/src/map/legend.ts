@@ -2,7 +2,7 @@ import { PALETTE as P, CARTOGRAPHY as C, REGION_DETAIL_ZOOM } from "./cartograph
 import {withLegendKeys} from "./legendFilters";
 import {terroirLegend} from "./terroirLayers";
 import type {Map as MLMap} from 'maplibre-gl';
-import {GEOLOGY_LAYERS, AVA_REGIONS, REGION_LIST, type LegendRow} from '../regions';
+import {GEOLOGY_LAYERS, AVA_REGIONS, REGION_LIST, regionGeographies, type LegendRow} from '../regions';
 import {LITH_COLOR, LITH_LEGEND} from './extraLayers';
 import type {Basemap} from './style';
 import {FRANCE_GRAND_CRU_COLOR, FRANCE_OVERVIEW_END} from './franceLayers';
@@ -10,7 +10,7 @@ import {FRANCE_GRAND_CRU_COLOR, FRANCE_OVERVIEW_END} from './franceLayers';
 export interface VisibleLegend {overview?:boolean; layers:string[]; avaRegions:string[]; franceRegions?:string[]; franceDetail?:boolean; franceGrandCru?:boolean; franceCru?:boolean}
 const CRU_IDS=new Set(REGION_LIST.flatMap(r=>r.france?.crus?.items.map(i=>i.id)??[]));
 export const EMPTY_LEGEND:VisibleLegend={layers:[],avaRegions:[]};
-const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.terroir?[`${r.id}-terroir-river`,`${r.id}-terroir-view`]:[]),...(r.municipalBoundary?.legend?[`${r.id}-municipal-boundary-outline`]:[]),...(r.geographicalBoundaries?[`${r.geographicalBoundaries.id}-geography-fill`,`${r.geographicalBoundaries.id}-geography-outline`]:[]),...(r.pointLegendLayers??[]),...(r.contextMap?[`${r.contextMap.id}-fill`,`${r.contextMap.id}-label`]:[])])), 'vineyard-fill','vineyard-line','vineyard-dot','geol-fill', ...GEOLOGY_LAYERS.map(g=>g.id)];
+const VECTOR_LAYERS=[...new Set(REGION_LIST.flatMap(r=>[...r.legendLayers,...(r.terroir?[`${r.id}-terroir-river`,`${r.id}-terroir-view`]:[]),...(r.municipalBoundary?.legend?[`${r.id}-municipal-boundary-outline`]:[]),...regionGeographies(r).flatMap(g=>[`${g.id}-geography-fill`,`${g.id}-geography-outline`]),...(r.pointLegendLayers??[]),...(r.contextMap?[`${r.contextMap.id}-fill`,`${r.contextMap.id}-label`]:[])])), 'vineyard-fill','vineyard-line','vineyard-dot','geol-fill', ...GEOLOGY_LAYERS.map(g=>g.id)];
 
 export function readVisibleLegend(map:MLMap):VisibleLegend {
  const zoom=map.getZoom();
@@ -42,8 +42,7 @@ export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisI
  for(const r of REGION_LIST) {
   if(r.terroir && has([`${r.id}-terroir-river`,`${r.id}-terroir-view`])) rows.push({name:"테루아",title:"테루아",items:terroirLegend,overview:visible.overview});
   if(r.contextMap&&!contexts.has(r.contextMap.id)&&has([`${r.contextMap.id}-fill`,`${r.contextMap.id}-label`])) {rows.push({...r.contextMap.legend,overview:true});contexts.add(r.contextMap.id);}
-  const g = r.geographicalBoundaries;
-  if (g && has([`${g.id}-geography-fill`,`${g.id}-geography-outline`])) {
+  for (const g of regionGeographies(r)) if (has([`${g.id}-geography-fill`,`${g.id}-geography-outline`])) {
    const color = g.color ?? (base==='satellite'?P.chalk:P.umber);
    rows.push({...g.legend, overview:visible.overview, items:g.legend.items.length > 1
      ? g.legend.items : g.legend.items.map(([,label])=>[color,label])});

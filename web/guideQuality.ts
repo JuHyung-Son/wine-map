@@ -37,6 +37,10 @@ export function mappedAreas(region: string): number | null {
   if (gi ||
       ["barolo", "barbaresco", "chianti-classico", "etna"].includes(region)) return mappedOrigin(region);
   if (region === "priorat") return PRIORAT_VILLAGES.length;
+  if (region === "mendoza" || region === "uco-valley") {
+    const file = readFileSync(new URL(`./public/data/${region}-departments.geojson`, import.meta.url), "utf8");
+    return 1 + new Set((JSON.parse(file) as { features: { properties: { name: string } }[] }).features.map(f => f.properties.name)).size;
+  }
   const appellations = origins.origins.filter(o => o.region_id === region && o.boundary);
   if (appellations.length) return appellations.reduce((total, o) => total + 1 + mappedOrigin(o.id), 0);
   if (region === "ribera" || region === "rioja") {

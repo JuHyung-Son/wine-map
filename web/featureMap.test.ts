@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import featureMap from "../docs/feature-map.json";
 import { CHECKS } from "./scripts/verify.mjs";
 import { setLocale, translate } from "./src/locale";
-import { INFO_PATHS, LISTED_REGION_GUIDES, SITEMAP_GUIDE_PATHS, findInfoPage } from "./src/pages/regionGuides";
+import { INFO_PATHS, REGION_GUIDES, SITEMAP_GUIDE_PATHS, findInfoPage } from "./src/pages/regionGuides";
 import { SITEMAP_PATHS } from "./seo";
 import { REGIONS } from "./src/regions";
 
@@ -43,11 +43,11 @@ describe("feature map", () => {
     }
   });
 
-  it("points each region at its listed guide and lists no duplicate slugs", () => {
-    const slugs = LISTED_REGION_GUIDES.map((guide) => guide.slug);
+  it("points each region at its guide and lists no duplicate slugs", () => {
+    const slugs = REGION_GUIDES.map((guide) => guide.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     const byRegion = new Map<string, string>();
-    for (const guide of LISTED_REGION_GUIDES) {
+    for (const guide of REGION_GUIDES) {
       expect(byRegion.has(guide.region), guide.region).toBe(false);
       byRegion.set(guide.region, guide.slug);
     }

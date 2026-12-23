@@ -1,0 +1,4287 @@
+{
+ "note": "Areas as the law names them: distrito, concelho and freguesia. A trailing * is a freguesia the law takes only in part. 'omitted' lists places named below freguesia level, which are not drawn. Read 2026-12-22. 'created_later' lists parishes split after the law from one it names, drawn with it. Checked against CAOP2025 on 2026-12-23.",
+ "former": [
+  {
+   "concelho": "Vila Real",
+   "freguesia": "Vila Real",
+   "members": [
+    [
+     "Nossa Senhora da Conceição"
+    ],
+    [
+     "São Pedro"
+    ],
+    [
+     "São Dinis"
+    ]
+   ],
+   "act": "Lei n.º 11-A/2013; Lei n.º 50/2015"
+  },
+  {
+   "concelho": "Viseu",
+   "freguesia": "Viseu",
+   "members": [
+    [
+     "Coração de Jesus"
+    ],
+    [
+     "Santa Maria de Viseu"
+    ],
+    [
+     "São José"
+    ]
+   ],
+   "act": "Lei n.º 11-A/2013; Lei n.º 17/2015"
+  },
+  {
+   "concelho": "Viseu",
+   "freguesia": "Coutos de Viseu",
+   "members": [
+    [
+     "Couto de Baixo"
+    ],
+    [
+     "Couto de Cima"
+    ]
+   ],
+   "act": "Lei n.º 11-A/2013; Lei n.º 47/2015"
+  },
+  {
+   "concelho": "Lagos",
+   "freguesia": "São Gonçalo de Lagos",
+   "members": [
+    [
+     "São Sebastião"
+    ],
+    [
+     "Santa Maria"
+    ]
+   ],
+   "act": "Lei n.º 11-A/2013; Lei n.º 108/2015"
+  },
+  {
+   "concelho": "Gouveia",
+   "freguesia": "Gouveia",
+   "members": [
+    [
+     "São Julião"
+    ],
+    [
+     "São Pedro"
+    ]
+   ],
+   "act": "Lei n.º 11-A/2013"
+  },
+  {
+   "concelho": "Armamar",
+   "freguesia": "Armamar",
+   "members": [
+    [
+     "Armamar"
+    ],
+    [
+     "Coura"
+    ],
+    [
+     "Tões"
+    ]
+   ],
+   "act": "Lei n.º 11-A/2013"
+  },
+  {
+   "concelho": "Moimenta da Beira",
+   "freguesia": "Vila da Rua",
+   "members": [
+    [
+     "Rua"
+    ]
+   ],
+   "act": "CAOP2025"
+  },
+  {
+   "concelho": "Pombal",
+   "freguesia": "Santiago de Litém",
+   "members": [
+    [
+     "Santiago"
+    ]
+   ],
+   "act": "CAOP2025"
+  }
+ ],
+ "areas": [
+  {
+   "id": "douro",
+   "region": "douro",
+   "kind": "DOP",
+   "name": "Douro",
+   "color": "#d9825b",
+   "text": "Decreto-Lei n.º 254/98",
+   "source_url": "https://faolex.fao.org/docs/pdf/por23920.pdf",
+   "rules": [
+    {
+     "concelho": "Mesão Frio"
+    },
+    {
+     "concelho": "Peso da Régua"
+    },
+    {
+     "concelho": "Santa Marta de Penaguião"
+    },
+    {
+     "concelho": "Vila Real",
+     "freguesias": [
+      "Abaças",
+      "Ermida",
+      "Folhadela",
+      "Guiães",
+      "Mateus",
+      "Nogueira",
+      "Nossa Senhora da Conceição*",
+      "Parada de Cunhos",
+      "São Dinis",
+      "São Pedro"
+     ]
+    },
+    {
+     "concelho": "Armamar",
+     "freguesias": [
+      "Aldeias",
+      "Armamar",
+      "Folgosa",
+      "Fontelo",
+      "Santo Adrião",
+      "Vacalar",
+      "Vila Seca"
+     ]
+    },
+    {
+     "concelho": "Lamego",
+     "freguesias": [
+      "Cambres",
+      "Ferreiros de Avões",
+      "Figueira",
+      "Parada do Bispo",
+      "Penajóia",
+      "Samodães",
+      "Sande",
+      "Almacave",
+      "Sé",
+      "Valdigem"
+     ]
+    },
+    {
+     "concelho": "Resende",
+     "freguesias": [
+      "Barrô"
+     ]
+    },
+    {
+     "concelho": "Alijó",
+     "freguesias": [
+      "Alijó",
+      "Amieiro",
+      "Carlão",
+      "Casal de Loivos",
+      "Castedo",
+      "Cotas",
+      "Favaios",
+      "Pegarinhos",
+      "Pinhão",
+      "Sanfins do Douro",
+      "Santa Eugénia",
+      "São Mamede de Ribatua",
+      "Vale de Mendiz",
+      "Vilar de Maçada",
+      "Vilarinho de Cotas"
+     ]
+    },
+    {
+     "concelho": "Murça",
+     "freguesias": [
+      "Candedo",
+      "Murça",
+      "Noura"
+     ]
+    },
+    {
+     "concelho": "Sabrosa",
+     "freguesias": [
+      "Celeirós",
+      "Covas do Douro",
+      "Gouvães do Douro",
+      "Gouvinhas",
+      "Paços",
+      "Paradela de Guiães",
+      "Provesende",
+      "Sabrosa",
+      "São Cristóvão do Douro",
+      "São Martinho de Antas",
+      "Souto Maior",
+      "Vilarinho de São Romão"
+     ]
+    },
+    {
+     "concelho": "São João da Pesqueira",
+     "freguesias": [
+      "Castanheiro do Sul",
+      "Espinhosa",
+      "Ervedosa do Douro",
+      "Nagozelo do Douro",
+      "Paredes da Beira",
+      "São João da Pesqueira",
+      "Soutelo do Douro",
+      "Trevões",
+      "Vale de Figueira",
+      "Valongo dos Azeites",
+      "Várzea de Trevões",
+      "Vilarouco"
+     ]
+    },
+    {
+     "concelho": "Tabuaço",
+     "freguesias": [
+      "Adorigo",
+      "Barcos",
+      "Desejosa",
+      "Granjinha",
+      "Pereiro",
+      "Santa Leocádia",
+      "Sendim",
+      "Tabuaço",
+      "Távora",
+      "Valença do Douro"
+     ]
+    },
+    {
+     "concelho": "Carrazeda de Ansiães",
+     "freguesias": [
+      "Beira Grande",
+      "Castanheiro do Norte",
+      "Carrazeda de Ansiães",
+      "Lavandeira",
+      "Linhares",
+      "Parambos",
+      "Pereiros",
+      "Pinhal do Norte",
+      "Pombal",
+      "Ribalonga",
+      "Seixo de Ansiães",
+      "Vilarinho da Castanheira"
+     ]
+    },
+    {
+     "concelho": "Vila Nova de Foz Côa"
+    },
+    {
+     "concelho": "Alfândega da Fé",
+     "freguesias": [
+      "Vilarelhos"
+     ]
+    },
+    {
+     "concelho": "Freixo de Espada à Cinta",
+     "freguesias": [
+      "Freixo de Espada à Cinta",
+      "Ligares",
+      "Mazouco",
+      "Poiares"
+     ]
+    },
+    {
+     "concelho": "Torre de Moncorvo",
+     "freguesias": [
+      "Açoreira",
+      "Adeganha",
+      "Cabeça Boa",
+      "Horta da Vilariça",
+      "Lousa",
+      "Peredo dos Castelhanos",
+      "Torre de Moncorvo",
+      "Urros"
+     ]
+    },
+    {
+     "concelho": "Vila Flor",
+     "freguesias": [
+      "Assares",
+      "Freixiel",
+      "Lodões",
+      "Roios",
+      "Sampaio",
+      "Santa Comba de Vilariça",
+      "Seixo de Manhoses",
+      "Vale Frechoso",
+      "Vilarinho das Azenhas",
+      "Vila Flor"
+     ]
+    },
+    {
+     "concelho": "Figueira de Castelo Rodrigo",
+     "freguesias": [
+      "Escalhão"
+     ]
+    },
+    {
+     "concelho": "Meda",
+     "freguesias": [
+      "Fonte Longa",
+      "Longroiva",
+      "Meda",
+      "Poço do Canto"
+     ]
+    }
+   ],
+   "label": "Douro · Porto",
+   "omitted": [
+    "Quintas de Fontoura, do Prado e das Várzeas (Várzea de Abrunhais, Lamego)",
+    "Propriedades de D. Maria Angélica de Sousa Pinto Barroso (Frechas, Mirandela)",
+    "Propriedades da Sociedade Clemente Meneres (Avantos, Carvalhais, Frechas e Romeu, Mirandela)",
+    "Quintas da Peça e das Trigueiras e propriedades do Vimieiro (Vilas Boas, Vila Flor)"
+   ]
+  },
+  {
+   "id": "porto",
+   "region": "douro",
+   "kind": "DOP",
+   "name": "Porto",
+   "color": "#d4a1ef",
+   "text": "Decreto-Lei n.º 254/98",
+   "source_url": "https://faolex.fao.org/docs/pdf/por23920.pdf",
+   "same_area_as": "douro",
+   "label": "",
+   "omitted": [
+    "Quintas de Fontoura, do Prado e das Várzeas (Várzea de Abrunhais, Lamego)",
+    "Propriedades de D. Maria Angélica de Sousa Pinto Barroso (Frechas, Mirandela)",
+    "Propriedades da Sociedade Clemente Meneres (Avantos, Carvalhais, Frechas e Romeu, Mirandela)",
+    "Quintas da Peça e das Trigueiras e propriedades do Vimieiro (Vilas Boas, Vila Flor)"
+   ]
+  },
+  {
+   "id": "duriense",
+   "region": "douro",
+   "kind": "IGP",
+   "name": "Duriense",
+   "color": "#ffdc96",
+   "text": "Portaria n.º 1197/2006",
+   "source_url": "https://www.ivdp.pt/pt/docs/legislacao/235.pdf",
+   "same_area_as": "douro",
+   "label": "",
+   "omitted": [
+    "Quintas de Fontoura, do Prado e das Várzeas (Várzea de Abrunhais, Lamego)",
+    "Propriedades de D. Maria Angélica de Sousa Pinto Barroso (Frechas, Mirandela)",
+    "Propriedades da Sociedade Clemente Meneres (Avantos, Carvalhais, Frechas e Romeu, Mirandela)",
+    "Quintas da Peça e das Trigueiras e propriedades do Vimieiro (Vilas Boas, Vila Flor)"
+   ]
+  },
+  {
+   "id": "douro-baixo-corgo",
+   "origin_id": "douro",
+   "region": "douro",
+   "kind": "Sub-região",
+   "name": "Baixo Corgo",
+   "color": "#e6a23c",
+   "text": "Decreto-Lei n.º 254/98",
+   "source_url": "https://faolex.fao.org/docs/pdf/por23920.pdf",
+   "rules": [
+    {
+     "concelho": "Mesão Frio"
+    },
+    {
+     "concelho": "Peso da Régua"
+    },
+    {
+     "concelho": "Santa Marta de Penaguião"
+    },
+    {
+     "concelho": "Vila Real",
+     "freguesias": [
+      "Abaças",
+      "Ermida",
+      "Folhadela",
+      "Guiães",
+      "Mateus",
+      "Nogueira",
+      "Nossa Senhora da Conceição*",
+      "Parada de Cunhos",
+      "São Dinis",
+      "São Pedro"
+     ]
+    },
+    {
+     "concelho": "Armamar",
+     "freguesias": [
+      "Aldeias",
+      "Armamar",
+      "Folgosa",
+      "Fontelo",
+      "Santo Adrião",
+      "Vacalar",
+      "Vila Seca"
+     ]
+    },
+    {
+     "concelho": "Lamego",
+     "freguesias": [
+      "Cambres",
+      "Ferreiros de Avões",
+      "Figueira",
+      "Parada do Bispo",
+      "Penajóia",
+      "Samodães",
+      "Sande",
+      "Almacave",
+      "Sé",
+      "Valdigem"
+     ]
+    },
+    {
+     "concelho": "Resende",
+     "freguesias": [
+      "Barrô"
+     ]
+    }
+   ],
+   "omitted": [
+    "Quintas de Fontoura, do Prado e das Várzeas (Várzea de Abrunhais, Lamego)"
+   ]
+  },
+  {
+   "id": "douro-cima-corgo",
+   "origin_id": "douro",
+   "region": "douro",
+   "kind": "Sub-região",
+   "name": "Cima Corgo",
+   "color": "#ec94ac",
+   "text": "Decreto-Lei n.º 254/98",
+   "source_url": "https://faolex.fao.org/docs/pdf/por23920.pdf",
+   "rules": [
+    {
+     "concelho": "Alijó",
+     "freguesias": [
+      "Alijó",
+      "Amieiro",
+      "Carlão",
+      "Casal de Loivos",
+      "Castedo",
+      "Cotas",
+      "Favaios",
+      "Pegarinhos",
+      "Pinhão",
+      "Sanfins do Douro",
+      "Santa Eugénia",
+      "São Mamede de Ribatua",
+      "Vale de Mendiz",
+      "Vilar de Maçada",
+      "Vilarinho de Cotas"
+     ]
+    },
+    {
+     "concelho": "Murça",
+     "freguesias": [
+      "Candedo",
+      "Murça",
+      "Noura"
+     ]
+    },
+    {
+     "concelho": "Sabrosa",
+     "freguesias": [
+      "Celeirós",
+      "Covas do Douro",
+      "Gouvães do Douro",
+      "Gouvinhas",
+      "Paços",
+      "Paradela de Guiães",
+      "Provesende",
+      "Sabrosa",
+      "São Cristóvão do Douro",
+      "São Martinho de Antas",
+      "Souto Maior",
+      "Vilarinho de São Romão"
+     ]
+    },
+    {
+     "concelho": "São João da Pesqueira",
+     "freguesias": [
+      "Castanheiro do Sul",
+      "Espinhosa",
+      "Ervedosa do Douro",
+      "Nagozelo do Douro",
+      "Paredes da Beira",
+      "São João da Pesqueira",
+      "Soutelo do Douro",
+      "Trevões",
+      "Vale de Figueira",
+      "Valongo dos Azeites",
+      "Várzea de Trevões",
+      "Vilarouco"
+     ]
+    },
+    {
+     "concelho": "Tabuaço",
+     "freguesias": [
+      "Adorigo",
+      "Barcos",
+      "Desejosa",
+      "Granjinha",
+      "Pereiro",
+      "Santa Leocádia",
+      "Sendim",
+      "Tabuaço",
+      "Távora",
+      "Valença do Douro"
+     ]
+    },
+    {
+     "concelho": "Carrazeda de Ansiães",
+     "freguesias": [
+      "Beira Grande",
+      "Castanheiro do Norte",
+      "Carrazeda de Ansiães",
+      "Lavandeira",
+      "Linhares",
+      "Parambos",
+      "Pereiros",
+      "Pinhal do Norte",
+      "Pombal",
+      "Ribalonga",
+      "Seixo de Ansiães",
+      "Vilarinho da Castanheira"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "douro-douro-superior",
+   "origin_id": "douro",
+   "region": "douro",
+   "kind": "Sub-região",
+   "name": "Douro Superior",
+   "color": "#68c9bd",
+   "text": "Decreto-Lei n.º 254/98",
+   "source_url": "https://faolex.fao.org/docs/pdf/por23920.pdf",
+   "rules": [
+    {
+     "concelho": "Vila Nova de Foz Côa"
+    },
+    {
+     "concelho": "Alfândega da Fé",
+     "freguesias": [
+      "Vilarelhos"
+     ]
+    },
+    {
+     "concelho": "Freixo de Espada à Cinta",
+     "freguesias": [
+      "Freixo de Espada à Cinta",
+      "Ligares",
+      "Mazouco",
+      "Poiares"
+     ]
+    },
+    {
+     "concelho": "Torre de Moncorvo",
+     "freguesias": [
+      "Açoreira",
+      "Adeganha",
+      "Cabeça Boa",
+      "Horta da Vilariça",
+      "Lousa",
+      "Peredo dos Castelhanos",
+      "Torre de Moncorvo",
+      "Urros"
+     ]
+    },
+    {
+     "concelho": "Vila Flor",
+     "freguesias": [
+      "Assares",
+      "Freixiel",
+      "Lodões",
+      "Roios",
+      "Sampaio",
+      "Santa Comba de Vilariça",
+      "Seixo de Manhoses",
+      "Vale Frechoso",
+      "Vilarinho das Azenhas",
+      "Vila Flor"
+     ]
+    },
+    {
+     "concelho": "Figueira de Castelo Rodrigo",
+     "freguesias": [
+      "Escalhão"
+     ]
+    },
+    {
+     "concelho": "Meda",
+     "freguesias": [
+      "Fonte Longa",
+      "Longroiva",
+      "Meda",
+      "Poço do Canto"
+     ]
+    }
+   ],
+   "omitted": [
+    "Propriedades de D. Maria Angélica de Sousa Pinto Barroso (Frechas, Mirandela)",
+    "Propriedades da Sociedade Clemente Meneres (Avantos, Carvalhais, Frechas e Romeu, Mirandela)",
+    "Quintas da Peça e das Trigueiras e propriedades do Vimieiro (Vilas Boas, Vila Flor)"
+   ]
+  },
+  {
+   "id": "vinho-verde",
+   "region": "vinho-verde",
+   "kind": "DOP",
+   "name": "Vinho Verde",
+   "color": "#91ce81",
+   "text": "Portaria n.º 668/2010, republicada pela Portaria n.º 152/2015",
+   "source_url": "https://files.diariodarepublica.pt/1s/2015/05/10100/0313603145.pdf",
+   "rules": [
+    {
+     "distrito": "Braga"
+    },
+    {
+     "distrito": "Viana do Castelo"
+    },
+    {
+     "concelho": "Arouca"
+    },
+    {
+     "concelho": "Castelo de Paiva"
+    },
+    {
+     "concelho": "Vale de Cambra"
+    },
+    {
+     "concelho": "Oliveira de Azeméis",
+     "freguesias": [
+      "Ossela"
+     ]
+    },
+    {
+     "concelho": "Amarante"
+    },
+    {
+     "concelho": "Baião"
+    },
+    {
+     "concelho": "Felgueiras"
+    },
+    {
+     "concelho": "Gondomar"
+    },
+    {
+     "concelho": "Lousada"
+    },
+    {
+     "concelho": "Maia"
+    },
+    {
+     "concelho": "Marco de Canaveses"
+    },
+    {
+     "concelho": "Matosinhos"
+    },
+    {
+     "concelho": "Paços de Ferreira"
+    },
+    {
+     "concelho": "Paredes"
+    },
+    {
+     "concelho": "Penafiel"
+    },
+    {
+     "concelho": "Póvoa de Varzim"
+    },
+    {
+     "concelho": "Santo Tirso"
+    },
+    {
+     "concelho": "Trofa"
+    },
+    {
+     "concelho": "Valongo"
+    },
+    {
+     "concelho": "Vila do Conde"
+    },
+    {
+     "concelho": "Mondim de Basto"
+    },
+    {
+     "concelho": "Ribeira de Pena"
+    },
+    {
+     "concelho": "Cinfães"
+    },
+    {
+     "concelho": "Resende",
+     "except_freguesias": [
+      "Barrô"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minho",
+   "region": "vinho-verde",
+   "kind": "IGP",
+   "name": "Minho",
+   "color": "#ffdc96",
+   "text": "Caderno de especificações PGI-PT-A1536",
+   "source_url": "https://webgate.ec.europa.eu/eambrosia-api/api/v1/attachments/16913",
+   "rules": [
+    {
+     "distrito": "Braga"
+    },
+    {
+     "distrito": "Viana do Castelo"
+    },
+    {
+     "concelho": "Arouca"
+    },
+    {
+     "concelho": "Castelo de Paiva"
+    },
+    {
+     "concelho": "Vale de Cambra"
+    },
+    {
+     "concelho": "Oliveira de Azeméis",
+     "freguesias": [
+      "Ossela"
+     ]
+    },
+    {
+     "concelho": "Amarante"
+    },
+    {
+     "concelho": "Baião"
+    },
+    {
+     "concelho": "Felgueiras"
+    },
+    {
+     "concelho": "Gondomar"
+    },
+    {
+     "concelho": "Lousada"
+    },
+    {
+     "concelho": "Maia"
+    },
+    {
+     "concelho": "Marco de Canaveses"
+    },
+    {
+     "concelho": "Matosinhos"
+    },
+    {
+     "concelho": "Paços de Ferreira"
+    },
+    {
+     "concelho": "Paredes"
+    },
+    {
+     "concelho": "Penafiel"
+    },
+    {
+     "concelho": "Póvoa de Varzim"
+    },
+    {
+     "concelho": "Santo Tirso"
+    },
+    {
+     "concelho": "Trofa"
+    },
+    {
+     "concelho": "Valongo"
+    },
+    {
+     "concelho": "Vila do Conde"
+    },
+    {
+     "concelho": "Mondim de Basto"
+    },
+    {
+     "concelho": "Ribeira de Pena"
+    },
+    {
+     "concelho": "Cinfães"
+    },
+    {
+     "concelho": "Resende",
+     "except_freguesias": [
+      "Barrô"
+     ]
+    }
+   ],
+   "label": ""
+  },
+  {
+   "id": "vinho-verde-moncao-e-melgaco",
+   "origin_id": "vinho-verde",
+   "region": "vinho-verde",
+   "kind": "Sub-região",
+   "name": "Monção e Melgaço",
+   "color": "#d9825b",
+   "text": "Portaria n.º 668/2010, republicada pela Portaria n.º 152/2015",
+   "source_url": "https://files.diariodarepublica.pt/1s/2015/05/10100/0313603145.pdf",
+   "rules": [
+    {
+     "concelho": "Melgaço"
+    },
+    {
+     "concelho": "Monção"
+    }
+   ]
+  },
+  {
+   "id": "vinho-verde-lima",
+   "origin_id": "vinho-verde",
+   "region": "vinho-verde",
+   "kind": "Sub-região",
+   "name": "Lima",
+   "color": "#78a9d1",
+   "text": "Portaria n.º 668/2010, republicada pela Portaria n.º 152/2015",
+   "source_url": "https://files.diariodarepublica.pt/1s/2015/05/10100/0313603145.pdf",
+   "rules": [
+    {
+     "concelho": "Arcos de Valdevez"
+    },
+    {
+     "concelho": "Ponte da Barca"
+    },
+    {
+     "concelho": "Ponte de Lima"
+    },
+    {
+     "concelho": "Viana do Castelo"
+    }
+   ]
+  },
+  {
+   "id": "vinho-verde-cavado",
+   "origin_id": "vinho-verde",
+   "region": "vinho-verde",
+   "kind": "Sub-região",
+   "name": "Cávado",
+   "color": "#e6a23c",
+   "text": "Portaria n.º 668/2010, republicada pela Portaria n.º 152/2015",
+   "source_url": "https://files.diariodarepublica.pt/1s/2015/05/10100/0313603145.pdf",
+   "rules": [
+    {
+     "concelho": "Amares"
+    },
+    {
+     "concelho": "Barcelos"
+    },
+    {
+     "concelho": "Braga"
+    },
+    {
+     "concelho": "Esposende"
+    },
+    {
+     "concelho": "Terras de Bouro"
+    },
+    {
+     "concelho": "Vila Verde"
+    }
+   ]
+  },
+  {
+   "id": "vinho-verde-ave",
+   "origin_id": "vinho-verde",
+   "region": "vinho-verde",
+   "kind": "Sub-região",
+   "name": "Ave",
+   "color": "#d4a1ef",
+   "text": "Portaria n.º 668/2010, republicada pela Portaria n.º 152/2015",
+   "source_url": "https://files.diariodarepublica.pt/1s/2015/05/10100/0313603145.pdf",
+   "rules": [
+    {
+     "concelho": "Fafe"
+    },
+    {
+     "concelho": "Guimarães"
+    },
+    {
+     "concelho": "Póvoa de Lanhoso"
+    },
+    {
+     "concelho": "Vieira do Minho"
+    },
+    {
+     "concelho": "Vila Nova de Famalicão"
+    },
+    {
+     "concelho": "Póvoa de Varzim"
+    },
+    {
+     "concelho": "Santo Tirso"
+    },
+    {
+     "concelho": "Trofa"
+    },
+    {
+     "concelho": "Vila do Conde"
+    },
+    {
+     "concelho": "Vizela",
+     "freguesias": [
+      "Infias",
+      "Caldas de Vizela (São Miguel e São João)",
+      "Tagilde",
+      "São Paio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vinho-verde-basto",
+   "origin_id": "vinho-verde",
+   "region": "vinho-verde",
+   "kind": "Sub-região",
+   "name": "Basto",
+   "color": "#68c9bd",
+   "text": "Portaria n.º 668/2010, republicada pela Portaria n.º 152/2015",
+   "source_url": "https://files.diariodarepublica.pt/1s/2015/05/10100/0313603145.pdf",
+   "rules": [
+    {
+     "concelho": "Cabeceiras de Basto"
+    },
+    {
+     "concelho": "Celorico de Basto"
+    },
+    {
+     "concelho": "Mondim de Basto"
+    },
+    {
+     "concelho": "Ribeira de Pena"
+    }
+   ]
+  },
+  {
+   "id": "vinho-verde-sousa",
+   "origin_id": "vinho-verde",
+   "region": "vinho-verde",
+   "kind": "Sub-região",
+   "name": "Sousa",
+   "color": "#ec94ac",
+   "text": "Portaria n.º 668/2010, republicada pela Portaria n.º 152/2015",
+   "source_url": "https://files.diariodarepublica.pt/1s/2015/05/10100/0313603145.pdf",
+   "rules": [
+    {
+     "concelho": "Felgueiras"
+    },
+    {
+     "concelho": "Lousada"
+    },
+    {
+     "concelho": "Paços de Ferreira"
+    },
+    {
+     "concelho": "Paredes"
+    },
+    {
+     "concelho": "Penafiel"
+    },
+    {
+     "concelho": "Vizela",
+     "freguesias": [
+      "Santa Eulália",
+      "Vizela (Santo Adrião)"
+     ]
+    },
+    {
+     "concelho": "Valongo",
+     "freguesias": [
+      "Campo",
+      "Sobrado"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vinho-verde-amarante",
+   "origin_id": "vinho-verde",
+   "region": "vinho-verde",
+   "kind": "Sub-região",
+   "name": "Amarante",
+   "color": "#c49b3f",
+   "text": "Portaria n.º 668/2010, republicada pela Portaria n.º 152/2015",
+   "source_url": "https://files.diariodarepublica.pt/1s/2015/05/10100/0313603145.pdf",
+   "rules": [
+    {
+     "concelho": "Amarante"
+    },
+    {
+     "concelho": "Marco de Canaveses"
+    }
+   ]
+  },
+  {
+   "id": "vinho-verde-baiao",
+   "origin_id": "vinho-verde",
+   "region": "vinho-verde",
+   "kind": "Sub-região",
+   "name": "Baião",
+   "color": "#78a9d1",
+   "text": "Portaria n.º 668/2010, republicada pela Portaria n.º 152/2015",
+   "source_url": "https://files.diariodarepublica.pt/1s/2015/05/10100/0313603145.pdf",
+   "rules": [
+    {
+     "concelho": "Baião"
+    },
+    {
+     "concelho": "Cinfães",
+     "except_freguesias": [
+      "Souselo",
+      "Travanca"
+     ]
+    },
+    {
+     "concelho": "Resende",
+     "except_freguesias": [
+      "Barrô"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vinho-verde-paiva",
+   "origin_id": "vinho-verde",
+   "region": "vinho-verde",
+   "kind": "Sub-região",
+   "name": "Paiva",
+   "color": "#ef9278",
+   "text": "Portaria n.º 668/2010, republicada pela Portaria n.º 152/2015",
+   "source_url": "https://files.diariodarepublica.pt/1s/2015/05/10100/0313603145.pdf",
+   "rules": [
+    {
+     "concelho": "Castelo de Paiva"
+    },
+    {
+     "concelho": "Cinfães",
+     "freguesias": [
+      "Souselo",
+      "Travanca"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dao",
+   "region": "dao",
+   "kind": "DOP",
+   "name": "Dão",
+   "color": "#68c9bd",
+   "text": "Decreto-Lei n.º 376/93",
+   "source_url": "https://faolex.fao.org/docs/pdf/por26220.pdf",
+   "rules": [
+    {
+     "concelho": "Arganil"
+    },
+    {
+     "concelho": "Oliveira do Hospital"
+    },
+    {
+     "concelho": "Tábua"
+    },
+    {
+     "concelho": "Aguiar da Beira"
+    },
+    {
+     "concelho": "Fornos de Algodres"
+    },
+    {
+     "concelho": "Gouveia"
+    },
+    {
+     "concelho": "Seia"
+    },
+    {
+     "concelho": "Carregal do Sal"
+    },
+    {
+     "concelho": "Mangualde"
+    },
+    {
+     "concelho": "Mortágua"
+    },
+    {
+     "concelho": "Nelas"
+    },
+    {
+     "concelho": "Penalva do Castelo"
+    },
+    {
+     "concelho": "Santa Comba Dão"
+    },
+    {
+     "concelho": "Sátão"
+    },
+    {
+     "concelho": "Tondela"
+    },
+    {
+     "concelho": "Viseu",
+     "freguesias": [
+      "Abraveses",
+      "Barreiros",
+      "Boa Aldeia",
+      "Cavernães",
+      "Cepões",
+      "Coração de Jesus",
+      "Cota",
+      "Couto de Baixo",
+      "Couto de Cima",
+      "Faíl",
+      "Farminhão",
+      "Fragosela",
+      "Mundão",
+      "Orgens",
+      "Povolide",
+      "Ranhados",
+      "Repeses",
+      "Rio de Loba",
+      "Santa Maria de Viseu",
+      "Santos Evos",
+      "São Cipriano",
+      "São João de Lourosa",
+      "São José",
+      "São Pedro de France",
+      "São Salvador",
+      "Silgueiros",
+      "Torredeita",
+      "Vil de Souto",
+      "Vila Chã de Sá"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lafoes",
+   "region": "dao",
+   "kind": "DOP",
+   "name": "Lafões",
+   "color": "#d4a1ef",
+   "text": "Decreto-Lei n.º 296/90",
+   "source_url": "https://www.ivv.gov.pt/wp-content/uploads/2026/02/DO_Lafoes.pdf",
+   "rules": [
+    {
+     "concelho": "Oliveira de Frades"
+    },
+    {
+     "concelho": "São Pedro do Sul"
+    },
+    {
+     "concelho": "Vouzela"
+    }
+   ]
+  },
+  {
+   "id": "terras-do-dao",
+   "region": "dao",
+   "kind": "IGP",
+   "name": "Terras do Dão",
+   "color": "#ffdc96",
+   "text": "Portaria n.º 593/2010",
+   "source_url": "https://wipolex-resources-eu-central-1-358922420655.s3.amazonaws.com/edocs/lexdocs/laws/pt/pt/pt121pt.pdf",
+   "rules": [
+    {
+     "concelho": "Sever do Vouga",
+     "freguesias": [
+      "Cedrim",
+      "Couto de Esteves"
+     ]
+    },
+    {
+     "concelho": "Arganil"
+    },
+    {
+     "concelho": "Oliveira do Hospital"
+    },
+    {
+     "concelho": "Tábua"
+    },
+    {
+     "concelho": "Aguiar da Beira"
+    },
+    {
+     "concelho": "Fornos de Algodres"
+    },
+    {
+     "concelho": "Gouveia"
+    },
+    {
+     "concelho": "Seia"
+    },
+    {
+     "concelho": "Carregal do Sal"
+    },
+    {
+     "concelho": "Castro Daire"
+    },
+    {
+     "concelho": "Mangualde"
+    },
+    {
+     "concelho": "Mortágua"
+    },
+    {
+     "concelho": "Nelas"
+    },
+    {
+     "concelho": "Penalva do Castelo"
+    },
+    {
+     "concelho": "Santa Comba Dão"
+    },
+    {
+     "concelho": "Sátão"
+    },
+    {
+     "concelho": "Tondela"
+    },
+    {
+     "concelho": "Vila Nova de Paiva"
+    },
+    {
+     "concelho": "Viseu"
+    },
+    {
+     "concelho": "Oliveira de Frades"
+    },
+    {
+     "concelho": "São Pedro do Sul"
+    },
+    {
+     "concelho": "Vouzela"
+    }
+   ]
+  },
+  {
+   "id": "dao-alva",
+   "origin_id": "dao",
+   "region": "dao",
+   "kind": "Sub-região",
+   "name": "Alva",
+   "color": "#78a9d1",
+   "text": "Decreto-Lei n.º 376/93",
+   "source_url": "https://faolex.fao.org/docs/pdf/por26220.pdf",
+   "rules": [
+    {
+     "concelho": "Oliveira do Hospital"
+    },
+    {
+     "concelho": "Tábua"
+    }
+   ]
+  },
+  {
+   "id": "dao-besteiros",
+   "origin_id": "dao",
+   "region": "dao",
+   "kind": "Sub-região",
+   "name": "Besteiros",
+   "color": "#e6a23c",
+   "text": "Decreto-Lei n.º 376/93",
+   "source_url": "https://faolex.fao.org/docs/pdf/por26220.pdf",
+   "rules": [
+    {
+     "concelho": "Mortágua"
+    },
+    {
+     "concelho": "Santa Comba Dão"
+    },
+    {
+     "concelho": "Tondela",
+     "freguesias": [
+      "Barreiro de Besteiros",
+      "Campo de Besteiros",
+      "Canas de Santa Maria",
+      "Caparrosa",
+      "Castelões",
+      "Dardavaz",
+      "Ferreirós do Dão",
+      "Lajeosa do Dão",
+      "Lobão da Beira",
+      "Molelos",
+      "Mosteiro de Fráguas",
+      "Mouraz",
+      "Nandufe",
+      "Parada de Gonta",
+      "Sabugosa",
+      "Santiago de Besteiros",
+      "São Miguel do Outeiro",
+      "Tonda",
+      "Tondela",
+      "Tourigo",
+      "Vila Nova da Rainha",
+      "Vilar de Besteiros"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dao-castendo",
+   "origin_id": "dao",
+   "region": "dao",
+   "kind": "Sub-região",
+   "name": "Castendo",
+   "color": "#ec94ac",
+   "text": "Decreto-Lei n.º 376/93",
+   "source_url": "https://faolex.fao.org/docs/pdf/por26220.pdf",
+   "rules": [
+    {
+     "concelho": "Penalva do Castelo"
+    },
+    {
+     "concelho": "Sátão",
+     "freguesias": [
+      "Rio de Moinhos",
+      "Silvã de Cima"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dao-serra-da-estrela",
+   "origin_id": "dao",
+   "region": "dao",
+   "kind": "Sub-região",
+   "name": "Serra da Estrela",
+   "color": "#ef9278",
+   "text": "Decreto-Lei n.º 376/93",
+   "source_url": "https://faolex.fao.org/docs/pdf/por26220.pdf",
+   "rules": [
+    {
+     "concelho": "Gouveia",
+     "freguesias": [
+      "Arcozelo",
+      "Cativelos",
+      "Figueiró da Serra",
+      "Freixo da Serra",
+      "Lagarinhos",
+      "Melo",
+      "Moimenta da Serra",
+      "Nabais",
+      "Nespereira",
+      "Paços da Serra",
+      "Ribamondego",
+      "Rio Torto",
+      "São Julião",
+      "São Paio",
+      "São Pedro",
+      "Vila Cortês da Serra",
+      "Vila Franca da Serra",
+      "Vila Nova de Tazem",
+      "Vinhó"
+     ]
+    },
+    {
+     "concelho": "Seia",
+     "freguesias": [
+      "Carragozela",
+      "Folhadosa",
+      "Girabolhos",
+      "Lajes",
+      "Paranhos",
+      "Pinhanços",
+      "São Martinho",
+      "São Romão",
+      "Sameice",
+      "Sandomil",
+      "Santa Comba",
+      "Santa Eulália",
+      "Santa Marinha",
+      "Santiago",
+      "Seia",
+      "Torrozelo",
+      "Tourais",
+      "Travancinha",
+      "Várzea de Meruge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dao-silgueiros",
+   "origin_id": "dao",
+   "region": "dao",
+   "kind": "Sub-região",
+   "name": "Silgueiros",
+   "color": "#c2d580",
+   "text": "Decreto-Lei n.º 376/93",
+   "source_url": "https://faolex.fao.org/docs/pdf/por26220.pdf",
+   "rules": [
+    {
+     "concelho": "Viseu",
+     "freguesias": [
+      "Fragosela",
+      "Povolide",
+      "São João de Lourosa",
+      "Santos Evos",
+      "Silgueiros"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dao-terras-de-azurara",
+   "origin_id": "dao",
+   "region": "dao",
+   "kind": "Sub-região",
+   "name": "Terras de Azurara",
+   "color": "#c49b3f",
+   "text": "Decreto-Lei n.º 376/93",
+   "source_url": "https://faolex.fao.org/docs/pdf/por26220.pdf",
+   "rules": [
+    {
+     "concelho": "Mangualde"
+    }
+   ]
+  },
+  {
+   "id": "dao-terras-de-senhorim",
+   "origin_id": "dao",
+   "region": "dao",
+   "kind": "Sub-região",
+   "name": "Terras de Senhorim",
+   "color": "#d9825b",
+   "text": "Decreto-Lei n.º 376/93",
+   "source_url": "https://faolex.fao.org/docs/pdf/por26220.pdf",
+   "rules": [
+    {
+     "concelho": "Carregal do Sal"
+    },
+    {
+     "concelho": "Nelas"
+    }
+   ]
+  },
+  {
+   "id": "terras-do-dao-terras-de-lafoes",
+   "origin_id": "terras-do-dao",
+   "region": "dao",
+   "kind": "Sub-região",
+   "name": "Terras de Lafões",
+   "color": "#ffdc96",
+   "text": "Portaria n.º 593/2010",
+   "source_url": "https://wipolex-resources-eu-central-1-358922420655.s3.amazonaws.com/edocs/lexdocs/laws/pt/pt/pt121pt.pdf",
+   "rules": [
+    {
+     "concelho": "Sever do Vouga",
+     "freguesias": [
+      "Cedrim",
+      "Couto de Esteves"
+     ]
+    },
+    {
+     "concelho": "Viseu",
+     "freguesias": [
+      "Bodiosa",
+      "Calde",
+      "Campo",
+      "Lordosa",
+      "Ribafeita"
+     ]
+    },
+    {
+     "concelho": "Oliveira de Frades"
+    },
+    {
+     "concelho": "São Pedro do Sul"
+    },
+    {
+     "concelho": "Vouzela"
+    },
+    {
+     "concelho": "Castro Daire"
+    }
+   ]
+  },
+  {
+   "id": "madeira",
+   "region": "madeira",
+   "kind": "DOP",
+   "name": "Madeira",
+   "color": "#ec94ac",
+   "text": "Portaria n.º 40/2015, artigo 6.º",
+   "source_url": "https://joram.madeira.gov.pt/joram/1serie/Ano%20de%202015/ISerie-028-2015-02-13sup2.pdf",
+   "rules": [
+    {
+     "ilha": "Madeira"
+    },
+    {
+     "ilha": "Porto Santo"
+    }
+   ],
+   "main_islands": true
+  },
+  {
+   "id": "madeirense",
+   "region": "madeira",
+   "kind": "DOP",
+   "name": "Madeirense",
+   "color": "#d4a1ef",
+   "text": "Portaria n.º 40/2015, artigo 6.º",
+   "source_url": "https://joram.madeira.gov.pt/joram/1serie/Ano%20de%202015/ISerie-028-2015-02-13sup2.pdf",
+   "same_area_as": "madeira",
+   "label": ""
+  },
+  {
+   "id": "terras-madeirenses",
+   "region": "madeira",
+   "kind": "IGP",
+   "name": "Terras Madeirenses",
+   "color": "#ffdc96",
+   "text": "Portaria n.º 40/2015, artigo 6.º",
+   "source_url": "https://joram.madeira.gov.pt/joram/1serie/Ano%20de%202015/ISerie-028-2015-02-13sup2.pdf",
+   "same_area_as": "madeira",
+   "label": ""
+  },
+  {
+   "id": "tras-os-montes",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Trás-os-Montes",
+   "color": "#e6a23c",
+   "text": "Portaria n.º 1204/2006",
+   "source_url": "https://www.ivdp.pt/pt/docs/legislacao/237.pdf",
+   "rules": [
+    {
+     "concelho": "Chaves",
+     "freguesias": [
+      "Anelhe",
+      "Arcossó",
+      "Bustelo",
+      "Calvão",
+      "Cela",
+      "Curalha",
+      "Eiras",
+      "Ervededo",
+      "Faiões",
+      "Lama de Arcos",
+      "Loivos",
+      "Madalena",
+      "Oura",
+      "Outeiro Seco",
+      "Póvoa de Agrações",
+      "Redondelo",
+      "Samaiões",
+      "Sanjurge",
+      "Santa Cruz/Trindade",
+      "Santa Maria Maior",
+      "Santo António de Monforte",
+      "Santo Estêvão",
+      "São Pedro de Agostém",
+      "Seara Velha",
+      "Selhariz",
+      "Soutelinho da Raia",
+      "Soutelo",
+      "Vale de Anta",
+      "Vidago",
+      "Vila Verde da Raia",
+      "Vilar de Nantes",
+      "Vilarelho da Raia",
+      "Vilarinho das Paranheiras",
+      "Vilas Boas",
+      "Vilela do Tâmega",
+      "Vilela Seca"
+     ]
+    },
+    {
+     "concelho": "Vila Pouca de Aguiar",
+     "freguesias": [
+      "Capeludos",
+      "Valoura"
+     ]
+    },
+    {
+     "concelho": "Miranda do Douro"
+    },
+    {
+     "concelho": "Mogadouro"
+    },
+    {
+     "concelho": "Vimioso"
+    },
+    {
+     "concelho": "Freixo de Espada à Cinta",
+     "freguesias": [
+      "Fornos",
+      "Lagoaça"
+     ]
+    },
+    {
+     "concelho": "Torre de Moncorvo",
+     "freguesias": [
+      "Carviçais",
+      "Felgar",
+      "Felgueiras",
+      "Larinho",
+      "Maçores",
+      "Mós",
+      "Souto da Velha"
+     ]
+    },
+    {
+     "concelho": "Macedo de Cavaleiros",
+     "freguesias": [
+      "Arcas",
+      "Cortiços",
+      "Lamalonga",
+      "Sezulfe",
+      "Vilarinho de Agrochão"
+     ]
+    },
+    {
+     "concelho": "Mirandela",
+     "freguesias": [
+      "Abambres",
+      "Aguieiras",
+      "Alvites",
+      "Avantos*",
+      "Bouça",
+      "Cabanelas",
+      "Carvalhais*",
+      "Fradizela",
+      "Franco",
+      "Lamas de Orelhão",
+      "Múrias",
+      "Mascarenhas",
+      "Mirandela",
+      "Passos",
+      "São Pedro Velho",
+      "São Salvador",
+      "Suçães",
+      "Torre de Dona Chama",
+      "Vale de Gouvinhas",
+      "Vale de Salgueiro",
+      "Vale de Telhas"
+     ]
+    },
+    {
+     "concelho": "Murça",
+     "freguesias": [
+      "Jou"
+     ]
+    },
+    {
+     "concelho": "Valpaços",
+     "freguesias": [
+      "Água Revés e Crasto",
+      "Algeriz",
+      "Barreiros",
+      "Bouçoães",
+      "Canaveses",
+      "Carrazedo de Montenegro",
+      "Ervões",
+      "Fornos do Pinhal",
+      "Possacos",
+      "Rio Torto",
+      "Sanfins",
+      "Santa Maria de Émeres",
+      "Santa Valha",
+      "São Pedro de Veiga de Lila",
+      "Sonim",
+      "Vales",
+      "Valpaços",
+      "Vassal",
+      "Veiga de Lila",
+      "Vilarandelo"
+     ]
+    },
+    {
+     "concelho": "Vinhais",
+     "freguesias": [
+      "Agrochão",
+      "Ervedosa",
+      "Rebordelo",
+      "Vale das Fontes",
+      "Vale de Janeiro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tras-os-montes-chaves",
+   "origin_id": "tras-os-montes",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Chaves",
+   "color": "#78a9d1",
+   "text": "Portaria n.º 1204/2006",
+   "source_url": "https://www.ivdp.pt/pt/docs/legislacao/237.pdf",
+   "rules": [
+    {
+     "concelho": "Chaves",
+     "freguesias": [
+      "Anelhe",
+      "Arcossó",
+      "Bustelo",
+      "Calvão",
+      "Cela",
+      "Curalha",
+      "Eiras",
+      "Ervededo",
+      "Faiões",
+      "Lama de Arcos",
+      "Loivos",
+      "Madalena",
+      "Oura",
+      "Outeiro Seco",
+      "Póvoa de Agrações",
+      "Redondelo",
+      "Samaiões",
+      "Sanjurge",
+      "Santa Cruz/Trindade",
+      "Santa Maria Maior",
+      "Santo António de Monforte",
+      "Santo Estêvão",
+      "São Pedro de Agostém",
+      "Seara Velha",
+      "Selhariz",
+      "Soutelinho da Raia",
+      "Soutelo",
+      "Vale de Anta",
+      "Vidago",
+      "Vila Verde da Raia",
+      "Vilar de Nantes",
+      "Vilarelho da Raia",
+      "Vilarinho das Paranheiras",
+      "Vilas Boas",
+      "Vilela do Tâmega",
+      "Vilela Seca"
+     ]
+    },
+    {
+     "concelho": "Vila Pouca de Aguiar",
+     "freguesias": [
+      "Capeludos",
+      "Valoura"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tras-os-montes-planalto-mirandes",
+   "origin_id": "tras-os-montes",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Planalto Mirandês",
+   "color": "#ec94ac",
+   "text": "Portaria n.º 1204/2006",
+   "source_url": "https://www.ivdp.pt/pt/docs/legislacao/237.pdf",
+   "rules": [
+    {
+     "concelho": "Miranda do Douro"
+    },
+    {
+     "concelho": "Mogadouro"
+    },
+    {
+     "concelho": "Vimioso"
+    },
+    {
+     "concelho": "Freixo de Espada à Cinta",
+     "freguesias": [
+      "Fornos",
+      "Lagoaça"
+     ]
+    },
+    {
+     "concelho": "Torre de Moncorvo",
+     "freguesias": [
+      "Carviçais",
+      "Felgar",
+      "Felgueiras",
+      "Larinho",
+      "Maçores",
+      "Mós",
+      "Souto da Velha"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tras-os-montes-valpacos",
+   "origin_id": "tras-os-montes",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Valpaços",
+   "color": "#68c9bd",
+   "text": "Portaria n.º 1204/2006",
+   "source_url": "https://www.ivdp.pt/pt/docs/legislacao/237.pdf",
+   "rules": [
+    {
+     "concelho": "Macedo de Cavaleiros",
+     "freguesias": [
+      "Arcas",
+      "Cortiços",
+      "Lamalonga",
+      "Sezulfe",
+      "Vilarinho de Agrochão"
+     ]
+    },
+    {
+     "concelho": "Mirandela",
+     "freguesias": [
+      "Abambres",
+      "Aguieiras",
+      "Alvites",
+      "Avantos*",
+      "Bouça",
+      "Cabanelas",
+      "Carvalhais*",
+      "Fradizela",
+      "Franco",
+      "Lamas de Orelhão",
+      "Múrias",
+      "Mascarenhas",
+      "Mirandela",
+      "Passos",
+      "São Pedro Velho",
+      "São Salvador",
+      "Suçães",
+      "Torre de Dona Chama",
+      "Vale de Gouvinhas",
+      "Vale de Salgueiro",
+      "Vale de Telhas"
+     ]
+    },
+    {
+     "concelho": "Murça",
+     "freguesias": [
+      "Jou"
+     ]
+    },
+    {
+     "concelho": "Valpaços",
+     "freguesias": [
+      "Água Revés e Crasto",
+      "Algeriz",
+      "Barreiros",
+      "Bouçoães",
+      "Canaveses",
+      "Carrazedo de Montenegro",
+      "Ervões",
+      "Fornos do Pinhal",
+      "Possacos",
+      "Rio Torto",
+      "Sanfins",
+      "Santa Maria de Émeres",
+      "Santa Valha",
+      "São Pedro de Veiga de Lila",
+      "Sonim",
+      "Vales",
+      "Valpaços",
+      "Vassal",
+      "Veiga de Lila",
+      "Vilarandelo"
+     ]
+    },
+    {
+     "concelho": "Vinhais",
+     "freguesias": [
+      "Agrochão",
+      "Ervedosa",
+      "Rebordelo",
+      "Vale das Fontes",
+      "Vale de Janeiro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "transmontano",
+   "region": "portugal",
+   "kind": "IGP",
+   "name": "Transmontano",
+   "color": "#ffdc96",
+   "text": "Portaria n.º 1203/2006",
+   "source_url": "https://www.ivdp.pt/pt/docs/legislacao/236.pdf",
+   "rules": [
+    {
+     "concelho": "Bragança"
+    },
+    {
+     "concelho": "Macedo de Cavaleiros"
+    },
+    {
+     "concelho": "Miranda do Douro"
+    },
+    {
+     "concelho": "Mogadouro"
+    },
+    {
+     "concelho": "Vimioso"
+    },
+    {
+     "concelho": "Vinhais"
+    },
+    {
+     "concelho": "Boticas"
+    },
+    {
+     "concelho": "Chaves"
+    },
+    {
+     "concelho": "Montalegre"
+    },
+    {
+     "concelho": "Valpaços"
+    },
+    {
+     "concelho": "Vila Pouca de Aguiar"
+    },
+    {
+     "concelho": "Mirandela"
+    },
+    {
+     "concelho": "Alfândega da Fé",
+     "freguesias": [
+      "Agrobom",
+      "Alfândega da Fé",
+      "Cerejais",
+      "Eucísia",
+      "Ferradosa",
+      "Gebelim",
+      "Gouveia",
+      "Parada",
+      "Pombal",
+      "Saldonha",
+      "Sambade",
+      "Sendim da Ribeira",
+      "Sendim da Serra",
+      "Soeima",
+      "Vale Pereiro",
+      "Vales",
+      "Valverde",
+      "Vilar Chão",
+      "Vilares de Vilariça"
+     ]
+    },
+    {
+     "concelho": "Carrazeda de Ansiães",
+     "freguesias": [
+      "Amedo",
+      "Belver",
+      "Fonte Longa",
+      "Marzagão",
+      "Mogo de Malta",
+      "Selores",
+      "Zedes"
+     ]
+    },
+    {
+     "concelho": "Freixo de Espada à Cinta",
+     "freguesias": [
+      "Fornos",
+      "Lagoaça"
+     ]
+    },
+    {
+     "concelho": "Torre de Moncorvo",
+     "freguesias": [
+      "Cardanha",
+      "Carviçais",
+      "Castedo",
+      "Felgar",
+      "Felgueiras",
+      "Larinho",
+      "Maçores",
+      "Mós",
+      "Souto da Velha"
+     ]
+    },
+    {
+     "concelho": "Vila Flor",
+     "freguesias": [
+      "Benlhevai",
+      "Candoso",
+      "Carvalho de Egas",
+      "Mourão",
+      "Nabo",
+      "Samões",
+      "Trindade",
+      "Valtorno",
+      "Vilas Boas*"
+     ]
+    },
+    {
+     "concelho": "Alijó",
+     "freguesias": [
+      "Pópulo",
+      "Ribalonga",
+      "Vila Chã",
+      "Vila Verde"
+     ]
+    },
+    {
+     "concelho": "Murça",
+     "freguesias": [
+      "Carva",
+      "Fiolhoso",
+      "Jou",
+      "Palheiros",
+      "Valongo de Milhais",
+      "Vilares"
+     ]
+    },
+    {
+     "concelho": "Sabrosa",
+     "freguesias": [
+      "Parada de Pinhão",
+      "São Lourenço de Ribapinhão",
+      "Torre do Pinhão"
+     ]
+    },
+    {
+     "concelho": "Vila Real",
+     "freguesias": [
+      "Adoufe",
+      "Andrães",
+      "Arroios",
+      "Borbela",
+      "Campeã",
+      "Constantim",
+      "Justes",
+      "Lamares",
+      "Lamas de Olo",
+      "Lordelo",
+      "Mondrões",
+      "Mouçós",
+      "Nossa Senhora da Conceição*",
+      "Pena",
+      "Quintã",
+      "São Tomé do Castelo",
+      "Torgueda",
+      "Vale de Nogueiras",
+      "Vila Cova",
+      "Vila Marim",
+      "Vilarinho de Samardã"
+     ]
+    }
+   ],
+   "omitted": [
+    "Exclusão: propriedades em Frechas, Avantos, Carvalhais e Romeu (Mirandela)"
+   ]
+  },
+  {
+   "id": "tavora-varosa",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Távora-Varosa",
+   "color": "#ec94ac",
+   "text": "Portaria n.º 151/2012",
+   "source_url": "https://faolex.fao.org/docs/pdf/por114231.pdf",
+   "rules": [
+    {
+     "concelho": "Armamar",
+     "freguesias": [
+      "Cimbres",
+      "Goujoim",
+      "Queimada",
+      "Queimadela",
+      "Santa Cruz",
+      "Santiago",
+      "São Cosmado",
+      "São Romão",
+      "Tões"
+     ]
+    },
+    {
+     "concelho": "Lamego",
+     "freguesias": [
+      "Britiande",
+      "Cepões",
+      "Ferreirim",
+      "Lalim",
+      "Vila Nova de Souto d'El-Rei",
+      "Várzea de Abrunhais*"
+     ]
+    },
+    {
+     "concelho": "Moimenta da Beira",
+     "freguesias": [
+      "Arcozelos",
+      "Baldos",
+      "Castelo",
+      "Moimenta da Beira",
+      "Nagosa",
+      "Paradinha",
+      "Rua",
+      "Vilar"
+     ]
+    },
+    {
+     "concelho": "Penedono",
+     "freguesias": [
+      "Póvoa de Penela",
+      "Souto"
+     ]
+    },
+    {
+     "concelho": "São João da Pesqueira",
+     "freguesias": [
+      "Pereiros",
+      "Riodades"
+     ]
+    },
+    {
+     "concelho": "Sernancelhe",
+     "freguesias": [
+      "Escurquela",
+      "Faia",
+      "Ferreirim",
+      "Fonte Arcada",
+      "Freixinho",
+      "Granjal",
+      "Penso",
+      "Sarzeda",
+      "Sernancelhe",
+      "Vila da Ponte"
+     ]
+    },
+    {
+     "concelho": "Tabuaço",
+     "freguesias": [
+      "Arcos",
+      "Granja do Tedo",
+      "Longa",
+      "Paradela"
+     ]
+    },
+    {
+     "concelho": "Tarouca",
+     "freguesias": [
+      "Dálvares",
+      "Gouviães",
+      "Granja Nova",
+      "Mondim da Beira",
+      "Salzedas",
+      "Tarouca",
+      "Ucanha"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terras-de-cister",
+   "region": "portugal",
+   "kind": "IGP",
+   "name": "Terras de Cister",
+   "color": "#ffdc96",
+   "text": "Portaria n.º 151/2012",
+   "source_url": "https://faolex.fao.org/docs/pdf/por114231.pdf",
+   "rules": [
+    {
+     "concelho": "Moimenta da Beira"
+    },
+    {
+     "concelho": "Penedono"
+    },
+    {
+     "concelho": "Sernancelhe"
+    },
+    {
+     "concelho": "Tarouca"
+    },
+    {
+     "concelho": "Armamar",
+     "freguesias": [
+      "Aricera",
+      "Cimbres",
+      "Coura",
+      "Goujoim",
+      "Queimada",
+      "Queimadela",
+      "Santa Cruz",
+      "Santiago",
+      "São Cosmado",
+      "São Martinho das Chãs",
+      "São Romão",
+      "Tões",
+      "Aldeias*"
+     ]
+    },
+    {
+     "concelho": "Lamego",
+     "freguesias": [
+      "Avões",
+      "Bigorne",
+      "Britiande",
+      "Cepões",
+      "Ferreirim",
+      "Lalim",
+      "Lazarim",
+      "Magueija",
+      "Meijinhos",
+      "Melcões",
+      "Penude",
+      "Pretarouca",
+      "Vila Nova de Souto d'El-Rei",
+      "Várzea de Abrunhais*"
+     ]
+    },
+    {
+     "concelho": "São João da Pesqueira",
+     "freguesias": [
+      "Pereiros",
+      "Riodades"
+     ]
+    },
+    {
+     "concelho": "Tabuaço",
+     "freguesias": [
+      "Arcos",
+      "Chavães",
+      "Granja do Tedo",
+      "Longa",
+      "Paradela",
+      "Pinheiros",
+      "Vale de Figueira",
+      "Sendim*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bairrada",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Bairrada",
+   "color": "#78a9d1",
+   "text": "Portaria n.º 212/2014",
+   "source_url": "https://informador.pt/legislacao/diploma/portaria-n-o-212-2014/",
+   "rules": [
+    {
+     "concelho": "Anadia"
+    },
+    {
+     "concelho": "Mealhada"
+    },
+    {
+     "concelho": "Oliveira do Bairro"
+    },
+    {
+     "concelho": "Águeda",
+     "freguesias": [
+      "Recardães",
+      "Espinhel",
+      "Águeda",
+      "Borralha",
+      "Barrô",
+      "Aguada de Baixo",
+      "Óis da Ribeira",
+      "Belazaima do Chão",
+      "Aguada de Cima",
+      "Fermentelos",
+      "Valongo do Vouga"
+     ]
+    },
+    {
+     "concelho": "Aveiro",
+     "freguesias": [
+      "Nariz"
+     ]
+    },
+    {
+     "concelho": "Cantanhede",
+     "freguesias": [
+      "Sepins",
+      "Bolho",
+      "Vilamar",
+      "Corticeiro de Cima",
+      "Covões",
+      "Camarneira",
+      "Portunhos",
+      "Outil",
+      "Cantanhede",
+      "Pocariça",
+      "Ançã",
+      "Cadima",
+      "Cordinhã",
+      "Febres",
+      "Murtede",
+      "Ourentã",
+      "Sanguinheira",
+      "São Caetano"
+     ]
+    },
+    {
+     "concelho": "Coimbra",
+     "freguesias": [
+      "Souselas",
+      "Botão",
+      "Trouxemil",
+      "Torre de Vilela",
+      "Vil de Matos"
+     ]
+    },
+    {
+     "concelho": "Vagos",
+     "freguesias": [
+      "Covão do Lobo",
+      "Santa Catarina",
+      "Ouca",
+      "Sosa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beira-atlantico",
+   "region": "portugal",
+   "kind": "IGP",
+   "name": "Beira Atlântico",
+   "color": "#ffdc96",
+   "text": "Caderno de especificações IG Beira Atlântico",
+   "source_url": "https://www.ivv.gov.pt/wp-content/uploads/2026/02/IG_Beira-Atlantico.pdf",
+   "rules": [
+    {
+     "distrito": "Aveiro",
+     "except_concelhos": [
+      "Arouca",
+      "Castelo de Paiva",
+      "Vale de Cambra"
+     ],
+     "except_freguesias": [
+      "Oliveira de Azeméis/Ossela"
+     ]
+    },
+    {
+     "distrito": "Coimbra",
+     "except_concelhos": [
+      "Arganil",
+      "Oliveira do Hospital",
+      "Tábua"
+     ]
+    },
+    {
+     "concelho": "Alvaiázere"
+    },
+    {
+     "concelho": "Ansião"
+    },
+    {
+     "concelho": "Castanheira de Pêra"
+    },
+    {
+     "concelho": "Figueiró dos Vinhos"
+    },
+    {
+     "concelho": "Pedrógão Grande"
+    },
+    {
+     "concelho": "Pombal",
+     "freguesias": [
+      "Abiul",
+      "Pelariga",
+      "Redinha",
+      "Vila Cã"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beira-interior",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Beira Interior",
+   "color": "#ef9278",
+   "text": "Decreto-Lei n.º 442/99",
+   "source_url": "https://faolex.fao.org/docs/pdf/por26025.pdf",
+   "rules": [
+    {
+     "concelho": "Almeida",
+     "freguesias": [
+      "Almeida",
+      "Castelo Bom",
+      "Junça",
+      "Malpartida",
+      "Naves"
+     ]
+    },
+    {
+     "concelho": "Figueira de Castelo Rodrigo",
+     "except_freguesias": [
+      "Escalhão"
+     ]
+    },
+    {
+     "concelho": "Belmonte"
+    },
+    {
+     "concelho": "Castelo Branco"
+    },
+    {
+     "concelho": "Covilhã"
+    },
+    {
+     "concelho": "Fundão"
+    },
+    {
+     "concelho": "Penamacor"
+    },
+    {
+     "concelho": "Manteigas"
+    },
+    {
+     "concelho": "Guarda",
+     "freguesias": [
+      "Benespera",
+      "Famalicão",
+      "Gonçalo",
+      "Valhelhas",
+      "Vela"
+     ]
+    },
+    {
+     "concelho": "Idanha-a-Nova",
+     "freguesias": [
+      "Aldeia de Santa Margarida",
+      "Idanha-a-Velha",
+      "Medelim",
+      "Monsanto",
+      "Oledo",
+      "São Miguel de Acha"
+     ]
+    },
+    {
+     "concelho": "Sabugal",
+     "freguesias": [
+      "Bendada",
+      "Casteleiro",
+      "Santo Estêvão"
+     ]
+    },
+    {
+     "concelho": "Vila Velha de Ródão",
+     "freguesias": [
+      "Vila Velha de Ródão"
+     ]
+    },
+    {
+     "concelho": "Pinhel"
+    },
+    {
+     "concelho": "Celorico da Beira",
+     "freguesias": [
+      "Açores",
+      "Baraçal",
+      "São Pedro",
+      "Santa Maria",
+      "Forno Telheiro",
+      "Lajeosa do Mondego",
+      "Maçal do Chão",
+      "Minhocal",
+      "Ratoeira",
+      "Velosa"
+     ]
+    },
+    {
+     "concelho": "Guarda",
+     "freguesias": [
+      "Avelãs da Ribeira",
+      "Codesseiro",
+      "Porto da Carne",
+      "Sobral da Serra",
+      "Vila Cortês do Mondego"
+     ]
+    },
+    {
+     "concelho": "Meda",
+     "freguesias": [
+      "Barreira",
+      "Carvalhal",
+      "Coriscada",
+      "Marialva",
+      "Rabaçal",
+      "Vale Flor"
+     ]
+    },
+    {
+     "concelho": "Trancoso",
+     "freguesias": [
+      "Carnicães",
+      "Cogula",
+      "Cótimos",
+      "Feital",
+      "Freches",
+      "Granja",
+      "Moimentinha",
+      "Póvoa do Concelho",
+      "São Pedro",
+      "Souto Maior",
+      "Tamanhos",
+      "Torres",
+      "Valdujo",
+      "Vale do Seixo",
+      "Vila Franca das Naves",
+      "Vila Garcia",
+      "Vilares"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beira-interior-castelo-rodrigo",
+   "origin_id": "beira-interior",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Castelo Rodrigo",
+   "color": "#e6a23c",
+   "text": "Decreto-Lei n.º 442/99",
+   "source_url": "https://faolex.fao.org/docs/pdf/por26025.pdf",
+   "rules": [
+    {
+     "concelho": "Almeida",
+     "freguesias": [
+      "Almeida",
+      "Castelo Bom",
+      "Junça",
+      "Malpartida",
+      "Naves"
+     ]
+    },
+    {
+     "concelho": "Figueira de Castelo Rodrigo",
+     "except_freguesias": [
+      "Escalhão"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beira-interior-cova-da-beira",
+   "origin_id": "beira-interior",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Cova da Beira",
+   "color": "#68c9bd",
+   "text": "Decreto-Lei n.º 442/99",
+   "source_url": "https://faolex.fao.org/docs/pdf/por26025.pdf",
+   "rules": [
+    {
+     "concelho": "Belmonte"
+    },
+    {
+     "concelho": "Castelo Branco"
+    },
+    {
+     "concelho": "Covilhã"
+    },
+    {
+     "concelho": "Fundão"
+    },
+    {
+     "concelho": "Penamacor"
+    },
+    {
+     "concelho": "Manteigas"
+    },
+    {
+     "concelho": "Guarda",
+     "freguesias": [
+      "Benespera",
+      "Famalicão",
+      "Gonçalo",
+      "Valhelhas",
+      "Vela"
+     ]
+    },
+    {
+     "concelho": "Idanha-a-Nova",
+     "freguesias": [
+      "Aldeia de Santa Margarida",
+      "Idanha-a-Velha",
+      "Medelim",
+      "Monsanto",
+      "Oledo",
+      "São Miguel de Acha"
+     ]
+    },
+    {
+     "concelho": "Sabugal",
+     "freguesias": [
+      "Bendada",
+      "Casteleiro",
+      "Santo Estêvão"
+     ]
+    },
+    {
+     "concelho": "Vila Velha de Ródão",
+     "freguesias": [
+      "Vila Velha de Ródão"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beira-interior-pinhel",
+   "origin_id": "beira-interior",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Pinhel",
+   "color": "#78a9d1",
+   "text": "Decreto-Lei n.º 442/99",
+   "source_url": "https://faolex.fao.org/docs/pdf/por26025.pdf",
+   "rules": [
+    {
+     "concelho": "Pinhel"
+    },
+    {
+     "concelho": "Celorico da Beira",
+     "freguesias": [
+      "Açores",
+      "Baraçal",
+      "São Pedro",
+      "Santa Maria",
+      "Forno Telheiro",
+      "Lajeosa do Mondego",
+      "Maçal do Chão",
+      "Minhocal",
+      "Ratoeira",
+      "Velosa"
+     ]
+    },
+    {
+     "concelho": "Guarda",
+     "freguesias": [
+      "Avelãs da Ribeira",
+      "Codesseiro",
+      "Porto da Carne",
+      "Sobral da Serra",
+      "Vila Cortês do Mondego"
+     ]
+    },
+    {
+     "concelho": "Meda",
+     "freguesias": [
+      "Barreira",
+      "Carvalhal",
+      "Coriscada",
+      "Marialva",
+      "Rabaçal",
+      "Vale Flor"
+     ]
+    },
+    {
+     "concelho": "Trancoso",
+     "freguesias": [
+      "Carnicães",
+      "Cogula",
+      "Cótimos",
+      "Feital",
+      "Freches",
+      "Granja",
+      "Moimentinha",
+      "Póvoa do Concelho",
+      "São Pedro",
+      "Souto Maior",
+      "Tamanhos",
+      "Torres",
+      "Valdujo",
+      "Vale do Seixo",
+      "Vila Franca das Naves",
+      "Vila Garcia",
+      "Vilares"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terras-da-beira",
+   "region": "portugal",
+   "kind": "IGP",
+   "name": "Terras da Beira",
+   "color": "#ffdc96",
+   "text": "Caderno de especificações IG Terras da Beira",
+   "source_url": "https://ivv.leadershipbt.com/wp-content/uploads/2026/02/IG_Terras-da-Beira.pdf",
+   "rules": [
+    {
+     "distrito": "Castelo Branco"
+    },
+    {
+     "concelho": "Almeida"
+    },
+    {
+     "concelho": "Celorico da Beira"
+    },
+    {
+     "concelho": "Guarda"
+    },
+    {
+     "concelho": "Manteigas"
+    },
+    {
+     "concelho": "Pinhel"
+    },
+    {
+     "concelho": "Sabugal"
+    },
+    {
+     "concelho": "Trancoso"
+    },
+    {
+     "concelho": "Figueira de Castelo Rodrigo",
+     "except_freguesias": [
+      "Escalhão"
+     ]
+    },
+    {
+     "concelho": "Meda",
+     "except_freguesias": [
+      "Fonte Longa",
+      "Longroiva",
+      "Meda",
+      "Poço do Canto"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alenquer",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Alenquer",
+   "color": "#d9825b",
+   "text": "Portaria n.º 57/2021",
+   "source_url": "https://files.diariodarepublica.pt/1s/2021/03/05000/0001200045.pdf",
+   "rules": [
+    {
+     "concelho": "Alenquer"
+    }
+   ]
+  },
+  {
+   "id": "arruda",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Arruda",
+   "color": "#d4a1ef",
+   "text": "Portaria n.º 57/2021",
+   "source_url": "https://files.diariodarepublica.pt/1s/2021/03/05000/0001200045.pdf",
+   "rules": [
+    {
+     "concelho": "Arruda dos Vinhos"
+    },
+    {
+     "concelho": "Sobral de Monte Agraço",
+     "freguesias": [
+      "Santo Quintino*"
+     ]
+    },
+    {
+     "concelho": "Vila Franca de Xira",
+     "freguesias": [
+      "Calhandriz",
+      "São João dos Montes",
+      "Cachoeiras"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bucelas",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Bucelas",
+   "color": "#c2d580",
+   "text": "Portaria n.º 57/2021",
+   "source_url": "https://files.diariodarepublica.pt/1s/2021/03/05000/0001200045.pdf",
+   "rules": [
+    {
+     "concelho": "Loures",
+     "freguesias": [
+      "Bucelas",
+      "Fanhões*"
+     ]
+    }
+   ],
+   "omitted": [
+    "Lugares de Pintéus, Manjoeira e Arneiro (Santo Antão do Tojal, Loures)"
+   ]
+  },
+  {
+   "id": "carcavelos",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Carcavelos",
+   "color": "#ec94ac",
+   "text": "Portaria n.º 57/2021",
+   "source_url": "https://files.diariodarepublica.pt/1s/2021/03/05000/0001200045.pdf",
+   "rules": [
+    {
+     "concelho": "Cascais",
+     "freguesias": [
+      "São Domingos de Rana",
+      "Carcavelos",
+      "Parede"
+     ]
+    },
+    {
+     "concelho": "Oeiras",
+     "freguesias": [
+      "Oeiras e São Julião da Barra, Paço de Arcos e Caxias*",
+      "Porto Salvo",
+      "Barcarena"
+     ]
+    }
+   ],
+   "omitted": [
+    "Lugares de Carrascal de Manique de Baixo e Bicesse (Alcabideche) e de Livramento e Alapraia (Estoril), Cascais"
+   ]
+  },
+  {
+   "id": "colares",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Colares",
+   "color": "#78a9d1",
+   "text": "Portaria n.º 57/2021",
+   "source_url": "https://files.diariodarepublica.pt/1s/2021/03/05000/0001200045.pdf",
+   "rules": [
+    {
+     "concelho": "Sintra",
+     "freguesias": [
+      "Colares",
+      "São João das Lampas",
+      "São Martinho"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "encostas-d-aire",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Encostas d'Aire",
+   "color": "#91ce81",
+   "text": "Portaria n.º 57/2021",
+   "source_url": "https://files.diariodarepublica.pt/1s/2021/03/05000/0001200045.pdf",
+   "rules": [
+    {
+     "concelho": "Batalha"
+    },
+    {
+     "concelho": "Porto de Mós"
+    },
+    {
+     "concelho": "Ourém"
+    },
+    {
+     "concelho": "Alcobaça",
+     "freguesias": [
+      "Alfeizerão",
+      "Bárrio",
+      "Benedita",
+      "Cela",
+      "Évora de Alcobaça",
+      "Maiorga",
+      "Aljubarrota",
+      "Turquel",
+      "Vimeiro",
+      "Alcobaça",
+      "Vestiaria",
+      "Alpedriz",
+      "Coz"
+     ]
+    },
+    {
+     "concelho": "Caldas da Rainha",
+     "freguesias": [
+      "Carvalhal Benfeito",
+      "Salir de Matos",
+      "Santa Catarina"
+     ]
+    },
+    {
+     "concelho": "Leiria",
+     "freguesias": [
+      "Amor",
+      "Arrabal",
+      "Caranguejeira",
+      "Maceira",
+      "Milagres",
+      "Regueira de Pontes",
+      "Leiria",
+      "Pousos",
+      "Barreira",
+      "Cortes",
+      "Parceiros",
+      "Azoia",
+      "Marrazes",
+      "Barosa",
+      "Souto da Carpalhosa",
+      "Ortigosa",
+      "Santa Eufémia",
+      "Boa Vista",
+      "Santa Catarina da Serra",
+      "Colmeias"
+     ]
+    },
+    {
+     "concelho": "Pombal",
+     "freguesias": [
+      "Santiago",
+      "São Simão de Litém",
+      "Albergaria dos Doze",
+      "Meirinhas",
+      "Pelariga",
+      "Pombal",
+      "Vermoil",
+      "Vila Cã"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "encostas-d-aire-alcobaca",
+   "origin_id": "encostas-d-aire",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Alcobaça",
+   "color": "#e6a23c",
+   "text": "Portaria n.º 57/2021",
+   "source_url": "https://files.diariodarepublica.pt/1s/2021/03/05000/0001200045.pdf",
+   "rules": [
+    {
+     "concelho": "Alcobaça",
+     "freguesias": [
+      "Alfeizerão",
+      "Bárrio",
+      "Benedita",
+      "Cela",
+      "Évora de Alcobaça",
+      "Maiorga",
+      "Aljubarrota",
+      "Turquel",
+      "Vimeiro",
+      "Alcobaça",
+      "Vestiaria",
+      "Alpedriz",
+      "Coz"
+     ]
+    },
+    {
+     "concelho": "Caldas da Rainha",
+     "freguesias": [
+      "Carvalhal Benfeito",
+      "Salir de Matos",
+      "Santa Catarina"
+     ]
+    },
+    {
+     "concelho": "Porto de Mós",
+     "freguesias": [
+      "Juncal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "encostas-d-aire-ourem",
+   "origin_id": "encostas-d-aire",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Ourém",
+   "color": "#ef9278",
+   "text": "Portaria n.º 57/2021",
+   "source_url": "https://files.diariodarepublica.pt/1s/2021/03/05000/0001200045.pdf",
+   "rules": [
+    {
+     "concelho": "Ourém"
+    }
+   ]
+  },
+  {
+   "id": "obidos",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Óbidos",
+   "color": "#e6a23c",
+   "text": "Portaria n.º 57/2021",
+   "source_url": "https://files.diariodarepublica.pt/1s/2021/03/05000/0001200045.pdf",
+   "rules": [
+    {
+     "concelho": "Bombarral",
+     "freguesias": [
+      "Carvalhal",
+      "Roliça",
+      "Bombarral",
+      "Vale Covo"
+     ]
+    },
+    {
+     "concelho": "Cadaval",
+     "freguesias": [
+      "Alguber",
+      "Peral",
+      "Vermelha",
+      "Vilar",
+      "Cadaval",
+      "Pêro Moniz",
+      "Painho",
+      "Figueiros",
+      "Lamas",
+      "Cercal"
+     ]
+    },
+    {
+     "concelho": "Caldas da Rainha",
+     "freguesias": [
+      "A dos Francos",
+      "Alvorninha",
+      "Landal",
+      "Vidais",
+      "São Gregório"
+     ]
+    },
+    {
+     "concelho": "Óbidos",
+     "freguesias": [
+      "A dos Negros",
+      "Gaeiras",
+      "São Pedro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "torres-vedras",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Torres Vedras",
+   "color": "#ef9278",
+   "text": "Portaria n.º 57/2021",
+   "source_url": "https://files.diariodarepublica.pt/1s/2021/03/05000/0001200045.pdf",
+   "rules": [
+    {
+     "concelho": "Torres Vedras"
+    },
+    {
+     "concelho": "Mafra",
+     "freguesias": [
+      "Encarnação",
+      "Santo Isidoro",
+      "Azueira",
+      "Sobral da Abelheira",
+      "Enxara do Bispo",
+      "Gradil",
+      "Vila Franca do Rosário"
+     ]
+    },
+    {
+     "concelho": "Sobral de Monte Agraço",
+     "freguesias": [
+      "Sapataria",
+      "Santo Quintino*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lisboa",
+   "region": "portugal",
+   "kind": "IGP",
+   "name": "Lisboa",
+   "color": "#ffdc96",
+   "text": "Portaria n.º 130/2014",
+   "source_url": "https://faolex.fao.org/docs/pdf/por135418.pdf",
+   "rules": [
+    {
+     "distrito": "Lisboa",
+     "except_concelhos": [
+      "Azambuja"
+     ]
+    },
+    {
+     "concelho": "Bombarral"
+    },
+    {
+     "concelho": "Peniche"
+    },
+    {
+     "concelho": "Óbidos"
+    },
+    {
+     "concelho": "Caldas da Rainha",
+     "except_freguesias": [
+      "Carvalhal Benfeito",
+      "Santa Catarina",
+      "Salir de Matos"
+     ]
+    },
+    {
+     "concelho": "Alcobaça"
+    },
+    {
+     "concelho": "Batalha"
+    },
+    {
+     "concelho": "Leiria"
+    },
+    {
+     "concelho": "Marinha Grande"
+    },
+    {
+     "concelho": "Nazaré"
+    },
+    {
+     "concelho": "Porto de Mós"
+    },
+    {
+     "concelho": "Ourém"
+    },
+    {
+     "concelho": "Pombal",
+     "except_freguesias": [
+      "Abiul",
+      "Pelariga",
+      "Redinha",
+      "Vila Cã"
+     ]
+    },
+    {
+     "concelho": "Caldas da Rainha",
+     "freguesias": [
+      "Carvalhal Benfeito",
+      "Santa Catarina",
+      "Salir de Matos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lisboa-estremadura",
+   "origin_id": "lisboa",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Estremadura",
+   "color": "#d9825b",
+   "text": "Portaria n.º 130/2014",
+   "source_url": "https://faolex.fao.org/docs/pdf/por135418.pdf",
+   "rules": [
+    {
+     "distrito": "Lisboa",
+     "except_concelhos": [
+      "Azambuja"
+     ]
+    },
+    {
+     "concelho": "Bombarral"
+    },
+    {
+     "concelho": "Peniche"
+    },
+    {
+     "concelho": "Óbidos"
+    },
+    {
+     "concelho": "Caldas da Rainha",
+     "except_freguesias": [
+      "Carvalhal Benfeito",
+      "Santa Catarina",
+      "Salir de Matos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lisboa-alta-estremadura",
+   "origin_id": "lisboa",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Alta-Estremadura",
+   "color": "#78a9d1",
+   "text": "Portaria n.º 130/2014",
+   "source_url": "https://faolex.fao.org/docs/pdf/por135418.pdf",
+   "rules": [
+    {
+     "concelho": "Alcobaça"
+    },
+    {
+     "concelho": "Batalha"
+    },
+    {
+     "concelho": "Leiria"
+    },
+    {
+     "concelho": "Marinha Grande"
+    },
+    {
+     "concelho": "Nazaré"
+    },
+    {
+     "concelho": "Porto de Mós"
+    },
+    {
+     "concelho": "Ourém"
+    },
+    {
+     "concelho": "Pombal",
+     "except_freguesias": [
+      "Abiul",
+      "Pelariga",
+      "Redinha",
+      "Vila Cã"
+     ]
+    },
+    {
+     "concelho": "Caldas da Rainha",
+     "freguesias": [
+      "Carvalhal Benfeito",
+      "Santa Catarina",
+      "Salir de Matos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "do-tejo",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Do Tejo",
+   "color": "#c2d580",
+   "text": "Portaria n.º 140/2010",
+   "source_url": "https://www.cvrtejo.pt/Assets/Ficheiros/paginas/portaria-140-2010-do-do-tejo.pdf",
+   "rules": [
+    {
+     "concelho": "Almeirim"
+    },
+    {
+     "concelho": "Alpiarça"
+    },
+    {
+     "concelho": "Salvaterra de Magos"
+    },
+    {
+     "concelho": "Azambuja"
+    },
+    {
+     "concelho": "Cartaxo"
+    },
+    {
+     "concelho": "Abrantes"
+    },
+    {
+     "concelho": "Chamusca"
+    },
+    {
+     "concelho": "Constância"
+    },
+    {
+     "concelho": "Golegã"
+    },
+    {
+     "concelho": "Mação"
+    },
+    {
+     "concelho": "Sardoal"
+    },
+    {
+     "concelho": "Benavente"
+    },
+    {
+     "concelho": "Coruche"
+    },
+    {
+     "concelho": "Rio Maior"
+    },
+    {
+     "concelho": "Santarém"
+    },
+    {
+     "concelho": "Alcanena"
+    },
+    {
+     "concelho": "Entroncamento"
+    },
+    {
+     "concelho": "Ferreira do Zêzere"
+    },
+    {
+     "concelho": "Tomar"
+    },
+    {
+     "concelho": "Torres Novas"
+    },
+    {
+     "concelho": "Vila Nova da Barquinha"
+    }
+   ]
+  },
+  {
+   "id": "do-tejo-almeirim",
+   "origin_id": "do-tejo",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Almeirim",
+   "color": "#e6a23c",
+   "text": "Portaria n.º 140/2010",
+   "source_url": "https://www.cvrtejo.pt/Assets/Ficheiros/paginas/portaria-140-2010-do-do-tejo.pdf",
+   "rules": [
+    {
+     "concelho": "Almeirim"
+    },
+    {
+     "concelho": "Alpiarça"
+    },
+    {
+     "concelho": "Salvaterra de Magos"
+    }
+   ]
+  },
+  {
+   "id": "do-tejo-cartaxo",
+   "origin_id": "do-tejo",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Cartaxo",
+   "color": "#ef9278",
+   "text": "Portaria n.º 140/2010",
+   "source_url": "https://www.cvrtejo.pt/Assets/Ficheiros/paginas/portaria-140-2010-do-do-tejo.pdf",
+   "rules": [
+    {
+     "concelho": "Azambuja"
+    },
+    {
+     "concelho": "Cartaxo"
+    }
+   ]
+  },
+  {
+   "id": "do-tejo-chamusca",
+   "origin_id": "do-tejo",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Chamusca",
+   "color": "#68c9bd",
+   "text": "Portaria n.º 140/2010",
+   "source_url": "https://www.cvrtejo.pt/Assets/Ficheiros/paginas/portaria-140-2010-do-do-tejo.pdf",
+   "rules": [
+    {
+     "concelho": "Abrantes"
+    },
+    {
+     "concelho": "Chamusca"
+    },
+    {
+     "concelho": "Constância"
+    },
+    {
+     "concelho": "Golegã"
+    },
+    {
+     "concelho": "Mação"
+    },
+    {
+     "concelho": "Sardoal"
+    }
+   ]
+  },
+  {
+   "id": "do-tejo-coruche",
+   "origin_id": "do-tejo",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Coruche",
+   "color": "#78a9d1",
+   "text": "Portaria n.º 140/2010",
+   "source_url": "https://www.cvrtejo.pt/Assets/Ficheiros/paginas/portaria-140-2010-do-do-tejo.pdf",
+   "rules": [
+    {
+     "concelho": "Benavente"
+    },
+    {
+     "concelho": "Coruche"
+    }
+   ]
+  },
+  {
+   "id": "do-tejo-santarem",
+   "origin_id": "do-tejo",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Santarém",
+   "color": "#ec94ac",
+   "text": "Portaria n.º 140/2010",
+   "source_url": "https://www.cvrtejo.pt/Assets/Ficheiros/paginas/portaria-140-2010-do-do-tejo.pdf",
+   "rules": [
+    {
+     "concelho": "Rio Maior"
+    },
+    {
+     "concelho": "Santarém"
+    }
+   ]
+  },
+  {
+   "id": "do-tejo-tomar",
+   "origin_id": "do-tejo",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Tomar",
+   "color": "#d4a1ef",
+   "text": "Portaria n.º 140/2010",
+   "source_url": "https://www.cvrtejo.pt/Assets/Ficheiros/paginas/portaria-140-2010-do-do-tejo.pdf",
+   "rules": [
+    {
+     "concelho": "Alcanena"
+    },
+    {
+     "concelho": "Entroncamento"
+    },
+    {
+     "concelho": "Ferreira do Zêzere"
+    },
+    {
+     "concelho": "Tomar"
+    },
+    {
+     "concelho": "Torres Novas"
+    },
+    {
+     "concelho": "Vila Nova da Barquinha"
+    }
+   ]
+  },
+  {
+   "id": "tejo",
+   "region": "portugal",
+   "kind": "IGP",
+   "name": "Tejo",
+   "color": "#ffdc96",
+   "text": "Caderno de especificações PGI-PT-A1547",
+   "source_url": "https://webgate.ec.europa.eu/eambrosia-api/api/v1/attachments/22337",
+   "rules": [
+    {
+     "distrito": "Santarém",
+     "except_concelhos": [
+      "Ourém"
+     ]
+    },
+    {
+     "concelho": "Azambuja"
+    }
+   ],
+   "label": ""
+  },
+  {
+   "id": "palmela",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Palmela",
+   "color": "#c49b3f",
+   "text": "Portaria n.º 783/2009",
+   "source_url": "https://vinhosdesetubal.pt/wp-content/uploads/2017/08/Legislacao_DOPalmela.pdf",
+   "rules": [
+    {
+     "concelho": "Montijo"
+    },
+    {
+     "concelho": "Palmela"
+    },
+    {
+     "concelho": "Setúbal"
+    },
+    {
+     "concelho": "Sesimbra",
+     "freguesias": [
+      "Castelo"
+     ]
+    }
+   ],
+   "label": "Setúbal · Palmela"
+  },
+  {
+   "id": "setubal",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Setúbal",
+   "color": "#e6a23c",
+   "text": "Portaria n.º 118/2014",
+   "source_url": "https://informador.pt/legislacao/diploma/portaria-n-o-118-2014/",
+   "same_area_as": "palmela",
+   "label": ""
+  },
+  {
+   "id": "peninsula-de-setubal",
+   "region": "portugal",
+   "kind": "IGP",
+   "name": "Península de Setúbal",
+   "color": "#ffdc96",
+   "text": "Portaria n.º 346/2013",
+   "source_url": "https://vinhosdesetubal.pt/wp-content/uploads/2017/08/LegislacaoIG.pdf",
+   "rules": [
+    {
+     "distrito": "Setúbal"
+    }
+   ]
+  },
+  {
+   "id": "alentejo",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Alentejo",
+   "color": "#d9825b",
+   "text": "Decreto-Lei n.º 265/98",
+   "source_url": "https://faolex.fao.org/docs/pdf/por23946.pdf",
+   "rules": [
+    {
+     "concelho": "Portalegre"
+    },
+    {
+     "concelho": "Crato",
+     "freguesias": [
+      "Crato*"
+     ]
+    },
+    {
+     "concelho": "Castelo de Vide",
+     "freguesias": [
+      "São João Baptista*",
+      "Santiago Maior*",
+      "Santa Maria da Devesa*"
+     ]
+    },
+    {
+     "concelho": "Marvão",
+     "freguesias": [
+      "São Salvador da Aramenha*",
+      "Santa Maria de Marvão*",
+      "Santo António das Areias*"
+     ]
+    },
+    {
+     "concelho": "Sousel",
+     "freguesias": [
+      "Casa Branca*"
+     ]
+    },
+    {
+     "concelho": "Borba"
+    },
+    {
+     "concelho": "Estremoz",
+     "freguesias": [
+      "Santo André",
+      "Estremoz Santa Maria",
+      "Arcos",
+      "São Domingos de Ana Loura",
+      "São Lourenço de Mamporcão",
+      "São Bento de Ana Loura",
+      "São Bento do Cortiço*",
+      "Santo Estêvão*",
+      "São Bento*",
+      "Glória*",
+      "Veiros*"
+     ]
+    },
+    {
+     "concelho": "Vila Viçosa",
+     "freguesias": [
+      "São Bartolomeu",
+      "Nossa Senhora da Conceição*",
+      "Bencatel*",
+      "Pardais*"
+     ]
+    },
+    {
+     "concelho": "Alandroal",
+     "freguesias": [
+      "Alandroal*"
+     ]
+    },
+    {
+     "concelho": "Elvas",
+     "freguesias": [
+      "Terrugem*"
+     ]
+    },
+    {
+     "concelho": "Monforte",
+     "freguesias": [
+      "Santo Aleixo*"
+     ]
+    },
+    {
+     "concelho": "Redondo",
+     "freguesias": [
+      "Redondo"
+     ]
+    },
+    {
+     "concelho": "Évora",
+     "freguesias": [
+      "São Miguel de Machede*",
+      "Nossa Senhora de Machede*"
+     ]
+    },
+    {
+     "concelho": "Alandroal",
+     "freguesias": [
+      "Terena*",
+      "Santiago Maior*"
+     ]
+    },
+    {
+     "concelho": "Reguengos de Monsaraz"
+    },
+    {
+     "concelho": "Redondo",
+     "freguesias": [
+      "Montoito*"
+     ]
+    },
+    {
+     "concelho": "Évora",
+     "freguesias": [
+      "São Vicente do Pigeiro*"
+     ]
+    },
+    {
+     "concelho": "Cuba"
+    },
+    {
+     "concelho": "Vidigueira"
+    },
+    {
+     "concelho": "Alvito"
+    },
+    {
+     "concelho": "Arraiolos",
+     "freguesias": [
+      "Igrejinha"
+     ]
+    },
+    {
+     "concelho": "Évora",
+     "freguesias": [
+      "Canaviais*",
+      "Nossa Senhora da Boa Fé*",
+      "Nossa Senhora de Guadalupe*",
+      "Nossa Senhora da Graça do Divor*",
+      "Nossa Senhora de Machede*",
+      "Nossa Senhora da Tourega*",
+      "São Sebastião da Giesteira*",
+      "São Manços*",
+      "Bacelo*",
+      "Malagueira*",
+      "Horta das Figueiras*",
+      "Senhora da Saúde*",
+      "Torre de Coelheiros*"
+     ]
+    },
+    {
+     "concelho": "Montemor-o-Novo",
+     "freguesias": [
+      "Nossa Senhora da Vila"
+     ]
+    },
+    {
+     "concelho": "Mourão"
+    },
+    {
+     "concelho": "Moura",
+     "freguesias": [
+      "Amareleja",
+      "Póvoa de São Miguel",
+      "Santo Amador*",
+      "São João Baptista*"
+     ]
+    },
+    {
+     "concelho": "Moura",
+     "freguesias": [
+      "Santo Amador*",
+      "Santo Agostinho*",
+      "São João Baptista*"
+     ]
+    },
+    {
+     "concelho": "Serpa",
+     "freguesias": [
+      "Vila Nova de São Bento*",
+      "Brinches*",
+      "Pias*",
+      "Santa Maria*",
+      "Salvador*",
+      "Vale de Vargo*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alentejo-portalegre",
+   "origin_id": "alentejo",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Portalegre",
+   "color": "#78a9d1",
+   "text": "Decreto-Lei n.º 265/98",
+   "source_url": "https://faolex.fao.org/docs/pdf/por23946.pdf",
+   "rules": [
+    {
+     "concelho": "Portalegre"
+    },
+    {
+     "concelho": "Crato",
+     "freguesias": [
+      "Crato*"
+     ]
+    },
+    {
+     "concelho": "Castelo de Vide",
+     "freguesias": [
+      "São João Baptista*",
+      "Santiago Maior*",
+      "Santa Maria da Devesa*"
+     ]
+    },
+    {
+     "concelho": "Marvão",
+     "freguesias": [
+      "São Salvador da Aramenha*",
+      "Santa Maria de Marvão*",
+      "Santo António das Areias*"
+     ]
+    },
+    {
+     "concelho": "Sousel",
+     "freguesias": [
+      "Casa Branca*"
+     ]
+    }
+   ],
+   "max_altitude": 700
+  },
+  {
+   "id": "alentejo-borba",
+   "origin_id": "alentejo",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Borba",
+   "color": "#ec94ac",
+   "text": "Decreto-Lei n.º 265/98",
+   "source_url": "https://faolex.fao.org/docs/pdf/por23946.pdf",
+   "rules": [
+    {
+     "concelho": "Borba"
+    },
+    {
+     "concelho": "Estremoz",
+     "freguesias": [
+      "Santo André",
+      "Estremoz Santa Maria",
+      "Arcos",
+      "São Domingos de Ana Loura",
+      "São Lourenço de Mamporcão",
+      "São Bento de Ana Loura",
+      "São Bento do Cortiço*",
+      "Santo Estêvão*",
+      "São Bento*",
+      "Glória*",
+      "Veiros*"
+     ]
+    },
+    {
+     "concelho": "Vila Viçosa",
+     "freguesias": [
+      "São Bartolomeu",
+      "Nossa Senhora da Conceição*",
+      "Bencatel*",
+      "Pardais*"
+     ]
+    },
+    {
+     "concelho": "Alandroal",
+     "freguesias": [
+      "Alandroal*"
+     ]
+    },
+    {
+     "concelho": "Elvas",
+     "freguesias": [
+      "Terrugem*"
+     ]
+    },
+    {
+     "concelho": "Monforte",
+     "freguesias": [
+      "Santo Aleixo*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alentejo-redondo",
+   "origin_id": "alentejo",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Redondo",
+   "color": "#e6a23c",
+   "text": "Decreto-Lei n.º 265/98",
+   "source_url": "https://faolex.fao.org/docs/pdf/por23946.pdf",
+   "rules": [
+    {
+     "concelho": "Redondo",
+     "freguesias": [
+      "Redondo"
+     ]
+    },
+    {
+     "concelho": "Évora",
+     "freguesias": [
+      "São Miguel de Machede*",
+      "Nossa Senhora de Machede*"
+     ]
+    },
+    {
+     "concelho": "Alandroal",
+     "freguesias": [
+      "Terena*",
+      "Santiago Maior*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alentejo-reguengos",
+   "origin_id": "alentejo",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Reguengos",
+   "color": "#ef9278",
+   "text": "Decreto-Lei n.º 265/98",
+   "source_url": "https://faolex.fao.org/docs/pdf/por23946.pdf",
+   "rules": [
+    {
+     "concelho": "Reguengos de Monsaraz"
+    },
+    {
+     "concelho": "Redondo",
+     "freguesias": [
+      "Montoito*"
+     ]
+    },
+    {
+     "concelho": "Évora",
+     "freguesias": [
+      "São Vicente do Pigeiro*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alentejo-vidigueira",
+   "origin_id": "alentejo",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Vidigueira",
+   "color": "#68c9bd",
+   "text": "Decreto-Lei n.º 265/98",
+   "source_url": "https://faolex.fao.org/docs/pdf/por23946.pdf",
+   "rules": [
+    {
+     "concelho": "Cuba"
+    },
+    {
+     "concelho": "Vidigueira"
+    },
+    {
+     "concelho": "Alvito"
+    }
+   ]
+  },
+  {
+   "id": "alentejo-evora",
+   "origin_id": "alentejo",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Évora",
+   "color": "#d4a1ef",
+   "text": "Decreto-Lei n.º 265/98",
+   "source_url": "https://faolex.fao.org/docs/pdf/por23946.pdf",
+   "rules": [
+    {
+     "concelho": "Arraiolos",
+     "freguesias": [
+      "Igrejinha"
+     ]
+    },
+    {
+     "concelho": "Évora",
+     "freguesias": [
+      "Canaviais*",
+      "Nossa Senhora da Boa Fé*",
+      "Nossa Senhora de Guadalupe*",
+      "Nossa Senhora da Graça do Divor*",
+      "Nossa Senhora de Machede*",
+      "Nossa Senhora da Tourega*",
+      "São Sebastião da Giesteira*",
+      "São Manços*",
+      "Bacelo*",
+      "Malagueira*",
+      "Horta das Figueiras*",
+      "Senhora da Saúde*",
+      "Torre de Coelheiros*"
+     ]
+    },
+    {
+     "concelho": "Montemor-o-Novo",
+     "freguesias": [
+      "Nossa Senhora da Vila"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alentejo-granja-amareleja",
+   "origin_id": "alentejo",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Granja-Amareleja",
+   "color": "#c2d580",
+   "text": "Decreto-Lei n.º 265/98",
+   "source_url": "https://faolex.fao.org/docs/pdf/por23946.pdf",
+   "rules": [
+    {
+     "concelho": "Mourão"
+    },
+    {
+     "concelho": "Moura",
+     "freguesias": [
+      "Amareleja",
+      "Póvoa de São Miguel",
+      "Santo Amador*",
+      "São João Baptista*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alentejo-moura",
+   "origin_id": "alentejo",
+   "region": "portugal",
+   "kind": "Sub-região",
+   "name": "Moura",
+   "color": "#d9825b",
+   "text": "Decreto-Lei n.º 265/98",
+   "source_url": "https://faolex.fao.org/docs/pdf/por23946.pdf",
+   "rules": [
+    {
+     "concelho": "Moura",
+     "freguesias": [
+      "Santo Amador*",
+      "Santo Agostinho*",
+      "São João Baptista*"
+     ]
+    },
+    {
+     "concelho": "Serpa",
+     "freguesias": [
+      "Vila Nova de São Bento*",
+      "Brinches*",
+      "Pias*",
+      "Santa Maria*",
+      "Salvador*",
+      "Vale de Vargo*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alentejano",
+   "region": "portugal",
+   "kind": "IGP",
+   "name": "Alentejano",
+   "color": "#ffdc96",
+   "text": "Caderno de especificações IG Alentejano",
+   "source_url": "https://www.ivv.gov.pt/wp-content/uploads/2026/02/IG_Alentejano.pdf",
+   "rules": [
+    {
+     "distrito": "Beja"
+    },
+    {
+     "distrito": "Évora"
+    },
+    {
+     "distrito": "Portalegre"
+    }
+   ]
+  },
+  {
+   "id": "lagos",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Lagos",
+   "color": "#e6a23c",
+   "text": "Caderno de especificações DO Lagos",
+   "source_url": "https://www.ivv.gov.pt/wp-content/uploads/2026/02/DO_Lagos.pdf",
+   "rules": [
+    {
+     "concelho": "Aljezur",
+     "freguesias": [
+      "Aljezur*",
+      "Bordeira*",
+      "Odeceixe*"
+     ]
+    },
+    {
+     "concelho": "Vila do Bispo",
+     "freguesias": [
+      "Raposeira",
+      "Sagres",
+      "Vila do Bispo",
+      "Barão de São Miguel*",
+      "Budens*"
+     ]
+    },
+    {
+     "concelho": "Lagos",
+     "freguesias": [
+      "Luz",
+      "Santa Maria",
+      "São Sebastião",
+      "Barão de São João*",
+      "Bensafrim*",
+      "Odiáxere*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "portimao",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Portimão",
+   "color": "#78a9d1",
+   "text": "Caderno de especificações DO Portimão",
+   "source_url": "https://www.ivv.gov.pt/wp-content/uploads/2026/02/DO_Portimao.pdf",
+   "rules": [
+    {
+     "concelho": "Portimão",
+     "freguesias": [
+      "Alvor",
+      "Mexilhoeira Grande*",
+      "Portimão*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lagoa",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Lagoa",
+   "color": "#ef9278",
+   "text": "Caderno de especificações DO Lagoa",
+   "source_url": "https://www.ivv.gov.pt/wp-content/uploads/2026/02/DO_Lagoa.pdf",
+   "rules": [
+    {
+     "concelho": "Albufeira"
+    },
+    {
+     "concelho": "Lagoa",
+     "in": "Faro"
+    },
+    {
+     "concelho": "Loulé",
+     "freguesias": [
+      "Almancil",
+      "Boliqueime",
+      "Quarteira",
+      "São Clemente",
+      "São Sebastião",
+      "Alte*",
+      "Querença*",
+      "Tôr*",
+      "Salir*"
+     ]
+    },
+    {
+     "concelho": "Silves",
+     "freguesias": [
+      "Alcantarilha",
+      "Armação de Pêra",
+      "São Bartolomeu de Messines*",
+      "Silves*"
+     ]
+    }
+   ],
+   "created_later": [
+    "Tôr (Loulé), 1997, from Querença"
+   ]
+  },
+  {
+   "id": "tavira",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Tavira",
+   "color": "#91ce81",
+   "text": "Caderno de especificações DO Tavira",
+   "source_url": "https://www.ivv.gov.pt/wp-content/uploads/2026/02/DO_Tavira.pdf",
+   "rules": [
+    {
+     "concelho": "Faro"
+    },
+    {
+     "concelho": "Olhão"
+    },
+    {
+     "concelho": "São Brás de Alportel",
+     "freguesias": [
+      "São Brás de Alportel*"
+     ]
+    },
+    {
+     "concelho": "Castro Marim",
+     "freguesias": [
+      "Castro Marim*"
+     ]
+    },
+    {
+     "concelho": "Tavira",
+     "freguesias": [
+      "Luz de Tavira",
+      "Santiago",
+      "Conceição*",
+      "Cabanas de Tavira*",
+      "Santa Catarina da Fonte do Bispo*",
+      "Santa Maria*",
+      "Santo Estêvão*"
+     ]
+    },
+    {
+     "concelho": "Vila Real de Santo António",
+     "freguesias": [
+      "Vila Nova de Cacela"
+     ]
+    }
+   ],
+   "created_later": [
+    "Cabanas de Tavira (Tavira), 1997, from Conceição"
+   ]
+  },
+  {
+   "id": "algarve",
+   "region": "portugal",
+   "kind": "IGP",
+   "name": "Algarve",
+   "color": "#ffdc96",
+   "text": "Caderno de especificações IG Algarve",
+   "source_url": "https://www.ivv.gov.pt/wp-content/uploads/2026/02/IG_Algarve.pdf",
+   "rules": [
+    {
+     "distrito": "Faro"
+    }
+   ]
+  },
+  {
+   "id": "biscoitos",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Biscoitos",
+   "color": "#68c9bd",
+   "text": "Portaria n.º 30/2019 (Açores)",
+   "source_url": "https://jo.azores.gov.pt/api/public/ato/110031fe-e785-4bf1-94e4-3a9393751dd0/pdfOriginal",
+   "rules": [
+    {
+     "concelho": "Praia da Vitória",
+     "freguesias": [
+      "Biscoitos"
+     ]
+    }
+   ],
+   "max_altitude": 100
+  },
+  {
+   "id": "graciosa",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Graciosa",
+   "color": "#78a9d1",
+   "text": "Portaria n.º 30/2019 (Açores)",
+   "source_url": "https://jo.azores.gov.pt/api/public/ato/110031fe-e785-4bf1-94e4-3a9393751dd0/pdfOriginal",
+   "rules": [
+    {
+     "concelho": "Santa Cruz da Graciosa"
+    }
+   ],
+   "max_altitude": 150
+  },
+  {
+   "id": "pico",
+   "region": "portugal",
+   "kind": "DOP",
+   "name": "Pico",
+   "color": "#ec94ac",
+   "text": "Portaria n.º 30/2019 (Açores)",
+   "source_url": "https://jo.azores.gov.pt/api/public/ato/110031fe-e785-4bf1-94e4-3a9393751dd0/pdfOriginal",
+   "rules": [
+    {
+     "concelho": "Madalena"
+    },
+    {
+     "concelho": "São Roque do Pico",
+     "freguesias": [
+      "Santa Luzia"
+     ]
+    }
+   ],
+   "max_altitude": 100,
+   "omitted": [
+    "Baía de Canas (Prainha, São Roque do Pico)",
+    "Engrade e Manhenha (Piedade, Lajes do Pico)"
+   ]
+  },
+  {
+   "id": "acores",
+   "region": "portugal",
+   "kind": "IGP",
+   "name": "Açores",
+   "color": "#ffdc96",
+   "text": "Portaria n.º 30/2019 (Açores)",
+   "source_url": "https://jo.azores.gov.pt/api/public/ato/110031fe-e785-4bf1-94e4-3a9393751dd0/pdfOriginal",
+   "rules": [
+    {
+     "ilha": "Santa Maria"
+    },
+    {
+     "ilha": "São Miguel"
+    },
+    {
+     "ilha": "Terceira"
+    },
+    {
+     "ilha": "Graciosa"
+    },
+    {
+     "ilha": "São Jorge"
+    },
+    {
+     "ilha": "Pico"
+    },
+    {
+     "ilha": "Faial"
+    },
+    {
+     "ilha": "Flores"
+    },
+    {
+     "ilha": "Corvo"
+    }
+   ]
+  }
+ ]
+}

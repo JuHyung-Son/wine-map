@@ -14,10 +14,15 @@ describe('source-backed origin registry',()=>{
   expect(ORIGIN_CATALOG.version).toBe(1);
   for(const origin of ORIGIN_CATALOG.origins) {
    expect(REGION_LIST.find(r=>r.id===origin.region_id)).toBeDefined();
-   if(origin.country==="IT" && origin.designation!=="IGT")expect(REGION_LIST.find(r=>r.id===origin.region_id)?.originClassification).toBe(origin);
+   const region=REGION_LIST.find(r=>r.id===origin.region_id);
+   if(origin.country==="IT" && origin.designation!=="IGT" && !region?.boundary?.byOrigin)expect(REGION_LIST.find(r=>r.id===origin.region_id)?.originClassification).toBe(origin);
    if(["barolo","barbaresco","chianti-classico"].includes(origin.id))expect(origin.boundary).toMatchObject({meaning:"appellation",license:"CC-BY-4.0",approx:false});
    else if(origin.id==="etna")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:true,license:"not-specified"});
+   else if(origin.country==="AT")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:true,license:"CC-BY-4.0"});
+   else if(origin.country==="PT" || origin.country==="AR")expect(origin.boundary).toMatchObject({meaning:"appellation"});
+   else if(region?.boundary?.byOrigin && origin.country==="IT")expect(origin.boundary).toMatchObject({meaning:"appellation"});
    else if(origin.designation==="DO" || origin.designation==="GI")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:false});
+   else if(origin.designation==="g.U.")expect(origin.boundary).toMatchObject({meaning:"appellation",approx:origin.region_id==="germany"});
    else expect(origin.boundary).toBeNull();
    expect(['not_collected','partial','complete','none_registered']).toContain(origin.units_status);
    expect(origin.sources.length).toBeGreaterThan(0);
@@ -43,7 +48,10 @@ describe('source-backed origin registry',()=>{
     sources:[{url:'https://b2w.wine',type:'secondary'}],
    });
   }
-  expect(euOriginScheme('DO')).toBe('DOP / PDO');
+  expect(euOriginScheme({country:'ES',designation:'DO'})).toBe('DOP / PDO');
+  expect(euOriginScheme({country:'PT',designation:'IGP'})).toBe('IGP / PGI');
+  expect(euOriginScheme({country:'CL',designation:'DO'})).toBeNull();
+  expect(euOriginScheme({country:'AR',designation:'IG'})).toBeNull();
  });
  it('renders commentary in both panels only where it is sourced',()=>{
   const noop=()=>{};
@@ -56,9 +64,9 @@ describe('source-backed origin registry',()=>{
   expect(originPanel('barolo')).not.toContain('expert-note');
  });
  it('supports IGT without treating it as PDO or a vineyard rank',()=>{
-  expect(euOriginScheme('DOCG')).toBe('DOP / PDO');
-  expect(euOriginScheme('DOC')).toBe('DOP / PDO');
-  expect(euOriginScheme('IGT')).toBe('IGP / PGI');
+  expect(euOriginScheme({country:'IT',designation:'DOCG'})).toBe('DOP / PDO');
+  expect(euOriginScheme({country:'IT',designation:'DOC'})).toBe('DOP / PDO');
+  expect(euOriginScheme({country:'IT',designation:'IGT'})).toBe('IGP / PGI');
   const html=renderToStaticMarkup(createElement(OriginClassification,{example:{...ORIGINS.barolo,designation:'IGT'}}));
   expect(html).toContain('IGP / PGI');expect(html).not.toContain('DOP / PDO');
  });

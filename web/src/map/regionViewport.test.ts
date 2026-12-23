@@ -4,7 +4,7 @@ import { viewportRegion } from "./regionViewport";
 
 describe("viewport region", () => {
   it("keeps every current region throughout its box, including shared edges", () => {
-    for (const { id, box: [w,s,e,n] } of REGION_LIST) {
+    for (const { id, box: [w,s,e,n] } of REGION_LIST.filter(r => !r.catchAll)) {
       for (const lng of [w,(w+e)/2,e]) for (const lat of [s,(s+n)/2,n]) {
         expect(viewportRegion(id, {lng,lat}, 7)).toBe(id);
       }
@@ -29,6 +29,7 @@ describe("viewport region", () => {
     expect(viewportRegion("barbaresco",shared,10)).toBe("barbaresco");
     expect(viewportRegion("barolo",{lng:8.081,lat:44.67},10)).toBe("barbaresco");
     expect(viewportRegion("burgundy",{lng:7.87,lat:44.61},10)).toBe("barolo");
-    expect(viewportRegion("burgundy",{lng:7.80,lat:44.61},10)).toBeUndefined();
+    expect(viewportRegion("burgundy",{lng:7.80,lat:44.61},10)).toBe("italy-wine");
+    expect(viewportRegion("burgundy",{lng:143.7,lat:-41},10)).toBeUndefined();
   });
 });

@@ -2,7 +2,7 @@ import type { ExpressionSpecification as Expr, Map as MLMap } from "maplibre-gl"
 import { mapStops, CRU_KEYS, ZONE_KEYS } from "./cartography";
 import { PRIORAT_LEGEND_KEYS } from "../priorat";
 import { GRADES, gradeIndex } from "../grades";
-import { REGION_LIST, type LegendRow, type RegionConfig } from "../regions";
+import { REGION_LIST, regionGeographies, type LegendRow, type RegionConfig } from "../regions";
 import { RHONE_CATEGORIES } from "../rhone";
 import { BX_REGION_LEGEND, type LayerToggles } from "./extraLayers";
 
@@ -88,7 +88,7 @@ const parents = new Map<string, Expr | true>([
 ]);
 for (const r of REGION_LIST) {
   if (r.boundary) classificationFills.add(r.id + "-boundary-fill");
-  if (r.geographicalBoundaries) classificationFills.add(r.geographicalBoundaries.id + "-geography-fill");
+  for (const g of regionGeographies(r)) classificationFills.add(g.id + "-geography-fill");
   if (r.classification === "zone" || (r.classification === "gi" && r.geographicalBoundaries)) {
     for (const id of pair(r.id + "-boundary")) {
       // The DOCa ring is the only Rioja feature without a zone colour.

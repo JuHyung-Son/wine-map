@@ -171,3 +171,12 @@ it("keeps visible subzone names clickable inside a river's wider hit area", () =
   expect(hit([river, label, fill], 8, {geoLayers})).toMatchObject({kind:"origin-unit",name:"Chantada"});
   expect(hit([river, fill], 8, {geoLayers})).toMatchObject({kind:"terroir",name:"Río Miño"});
 });
+
+it("opens a small origin drawn inside another origin's wide unit", () => {
+  const unit = feature("italy-subzones-geography-fill", { id: "chianti-sottozona-colli-senesi", name: "Colli Senesi", origin_id: "chianti" });
+  const zone = (id: string, name: string, region = "italy-wine") => feature(`${region}-boundary-fill`, { id, origin_id: id, name });
+  const at = (...feats: MapFeature[]) => hit(feats, 12, { geoLayers: ["italy-subzones-geography-fill"], regionLayers: ["montalcino-boundary-fill", "italy-wine-boundary-fill"] });
+  expect(at(unit, zone("chianti", "Chianti"), zone("brunello-di-montalcino", "Brunello di Montalcino", "montalcino")))
+    .toEqual({ kind: "origin", id: "brunello-di-montalcino", name: "Brunello di Montalcino" });
+  expect(at(unit, zone("chianti", "Chianti"), zone("toscana", "Toscana"))).toMatchObject({ kind: "origin-unit", id: "chianti-sottozona-colli-senesi" });
+});

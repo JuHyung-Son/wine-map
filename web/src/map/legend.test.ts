@@ -102,7 +102,7 @@ it('matches the five Great Southern fills, labels and story links to the GI cata
  const labels = features.filter(f=>f.geometry.type==='Point').map(f=>f.properties.id);
  expect(areas).toHaveLength(5);
  expect(labels.sort()).toEqual(areas.map(a=>a.id).sort());
- expect(euOriginScheme('GI')).toBeNull();
+ expect(euOriginScheme({country:'AU',designation:'GI'})).toBeNull();
  for(const area of areas) {
   const unit = ORIGIN_CATALOG.units.find(u=>u.id===area.id);
   expect(unit).toMatchObject({origin_id:'great-southern',name:area.name,boundary:{approx:false,license:'CC-BY-4.0'}});

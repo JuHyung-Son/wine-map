@@ -28,7 +28,7 @@ export interface OriginDefinition {
   country: string;
   region_id: string;
   name: string;
-  designation: 'DOCG' | 'DOC' | 'IGT' | 'DO' | 'GI';
+  designation: 'DOCG' | 'DOC' | 'IGT' | 'DO' | 'GI' | 'g.U.' | 'DAC' | 'DOP' | 'IGP' | 'IG';
   geography: {term: string; description: string};
   wine: {terms: string[]; description: string};
   units_status: 'not_collected' | 'partial' | 'complete' | 'none_registered';
@@ -42,7 +42,7 @@ export interface GeographicalUnit {
   id: string;
   origin_id: string;
   name: string;
-  kind: 'MGA' | 'UGA' | 'Contrada' | 'Sottozona' | 'Subzona' | 'Region' | 'Subregion';
+  kind: 'MGA' | 'UGA' | 'Contrada' | 'Sottozona' | 'Subzona' | 'Region' | 'Subregion' | 'Einzellage' | 'Ried' | 'Sub-região' | 'Área';
   municipality?: string;
   boundary: OriginBoundary | null;
   sources: OriginSource[];
@@ -55,4 +55,5 @@ export interface OriginCatalog {
 // The same content file is validated by the server loader and catalog tests.
 export const ORIGIN_CATALOG = catalog as OriginCatalog;
 export const ORIGINS = Object.fromEntries(ORIGIN_CATALOG.origins.map(o => [o.id,o]));
-export const euOriginScheme = (designation: OriginDefinition['designation']) => designation === 'GI' ? null : designation === 'IGT' ? 'IGP / PGI' : 'DOP / PDO';
+/** The EU quality scheme behind a designation, or null outside the EU (Chile's DO is a national term). */
+export const euOriginScheme = ({country, designation}: Pick<OriginDefinition, 'country' | 'designation'>) => ['AU', 'CL', 'AR'].includes(country) ? null : designation === 'IGT' || designation === 'IGP' ? 'IGP / PGI' : 'DOP / PDO';

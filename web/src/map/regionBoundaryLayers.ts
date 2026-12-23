@@ -1,6 +1,6 @@
 import { overviewOpacity, REGION_NAMES_END, OUTLINE_ZOOM, PALETTE as P, TYPE, sourceColor, CARTOGRAPHY as C, REGION_DETAIL_ZOOM } from "./cartography";
 import type {ExpressionSpecification, LayerSpecification, Map as MLMap, RasterSourceSpecification, SourceSpecification} from 'maplibre-gl';
-import {REGION_LIST, REGIONS, type RegionConfig, type RegionId} from '../regions';
+import {REGION_LIST, REGIONS, regionGeographies, type RegionConfig, type RegionId} from '../regions';
 import type {BBox} from '../tree';
 
 // Hold the overview paint through z8, then restore the original detail stops at z9.
@@ -154,8 +154,8 @@ export function regionalContext(regions: RegionConfig[], satellite: boolean) {
 /** Named geographical references; never surveyed ownership or a quality hierarchy. */
 export function geographicalBoundaries(regions: RegionConfig[], enabled: boolean, picked: string[] = [], satellite = true) {
  const sources:Record<string,SourceSpecification>={},layers:LayerSpecification[]=[];
- for(const r of regions) {
-  const g=r.geographicalBoundaries;if(!g||sources[g.id])continue;
+ for(const r of regions) for(const g of regionGeographies(r)) {
+  if(sources[g.id])continue;
   sources[g.id]=g.tiles?{type:'vector',tiles:[g.tiles],bounds:g.bounds,minzoom:7,maxzoom:14,attribution:g.attribution}:{type:'geojson',data:g.url,attribution:g.attribution};
   const minzoom = g.minzoom ?? REGION_DETAIL_ZOOM;
   const overview = minzoom < REGION_DETAIL_ZOOM;

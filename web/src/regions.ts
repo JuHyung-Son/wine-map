@@ -12,6 +12,11 @@ import type { FeatureKind } from "./map/MapView";
 import type { BBox } from "./tree";
 import { ORIGINS, type OriginDefinition } from "./origins";
 import { US_REGIONS } from "./regions/us";
+import { GERMANY_REGIONS } from "./regions/germany";
+import { AUSTRIA_REGIONS } from "./regions/austria";
+import { PORTUGAL_REGIONS } from "./regions/portugal";
+import { SOUTH_AMERICA_REGIONS } from "./regions/south-america";
+import { italyRegions } from "./regions/italy";
 import franceBounds from "../../internal/ign/france_bounds.json";
 
 /**
@@ -42,7 +47,7 @@ export const FRANCE_ELEVATION: NonNullable<RegionConfig["elevation"]> = {
 };
 
 export type FranceRegionId = typeof FRANCE_REGION_SPECS[number][0];
-export type RegionId = "barossa" | "adelaide-hills" | "hunter" | "mclaren-vale" | "margaret-river" | "yarra-valley" | "tasmania" | "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | "paso-robles" | "santa-barbara" | "walla-walla" | "finger-lakes" | "us-ava" | FranceRegionId;
+export type RegionId = "barossa" | "adelaide-hills" | "hunter" | "mclaren-vale" | "margaret-river" | "yarra-valley" | "tasmania" | "great-southern" | "barolo" | "barbaresco" | "chianti-classico" | "etna" | "ribera" | "rioja" | "galicia" | "priorat" | "burgundy" | "bordeaux" | "rhone" | "champagne" | "napa" | "willamette" | "sonoma" | "paso-robles" | "santa-barbara" | "walla-walla" | "finger-lakes" | "us-ava" | "mosel" | "pfalz" | "rheinhessen" | "nahe" | "ahr" | "mittelrhein" | "germany" | "douro" | "vinho-verde" | "dao" | "madeira" | "portugal" | "wachau" | "kamptal" | "kremstal" | "austria" | "montalcino" | "bolgheri" | "alto-adige" | "valpolicella" | "italy-wine" | "maipo" | "colchagua" | "uco-valley" | "mendoza" | "chile-wine" | "argentina-wine" | FranceRegionId;
 
 /** A map overlay that needs region-specific data. */
 export type RegionOverlay = "lieuxdits" | "domaines" | "soil" | "hydro" | "crus";
@@ -114,6 +119,8 @@ export interface RegionConfig {
   satelliteBackground?: RegionConfig["planBackground"];
   geology?: {id:string; url:string; attribution:string; legend:LegendRow};
   geographicalBoundaries?: {id:string;url:string;tiles?:string;bounds?:[number,number,number,number];attribution:string;legend:LegendRow;minzoom?:number;labelMinzoom?:number;compactLabels?:boolean;color?:string;fillOpacity?:number};
+  /** Further files of the same kind, for a region whose units come from separate registers. */
+  moreGeographicalBoundaries?: NonNullable<RegionConfig["geographicalBoundaries"]>[];
   contextMap?: { id: string; url: string; attribution: string; legend: LegendRow };
   detailZoom?: number;
   name: string;
@@ -184,6 +191,7 @@ const ITALY_EXPLORATION = {
   elevation:{note:"확대 시 수집 범위의 완전한 타일에 INGV TINITALY 1.1(2023) 10m 지형을 사용합니다. 개요·범위 밖·결측 타일은 Mapzen 지형입니다. 좌표 변환·재표본화한 탐색용 자료이며 정밀 측량이나 최신 화산 지형을 보장하지 않습니다.",tiles:"/tiles/italy-terrain/{z}/{x}/{y}",bounds:[6.6,35.4,18.6,47.2],encoding:"terrarium",maxzoom:14,tileSize:256,attribution:'<a href="https://tinitaly.pi.ingv.it/Download_Area1_1.html">Tarquini et al. (2023), INGV · TINITALY 1.1, 10 m · reprojected</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">European Union, Copernicus EU-DEM · USGS SRTM/GMTED2010 · NOAA ETOPO1</a>'},
   terrain: {view3d:true,dem:true,analysis:false,profile:false},
 } satisfies Partial<RegionConfig>;
+const ITALY_REGIONS = italyRegions(ITALY_EXPLORATION);
 
 const PIEMONTE_MGA: NonNullable<RegionConfig["geographicalBoundaries"]> = {
  id:"piemonte-mga",tiles:"/tiles/italy-geography/piemonte-mga/{z}/{x}/{y}.mvt",bounds:[7.82,44.48,8.17,44.8],url:"/data/piemonte-mga.geojson",attribution:'<a href="https://gis.oikosweb.com/consorziotutela/">Consorzio · OIKOS public GIS · reference MGA boundaries</a> · <a href="https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:7560d0b2-7ae9-421d-94f7-5fac2791f5b9">Regione Piemonte · BDTRE × DOCG context · CC BY 4.0</a>',
@@ -256,6 +264,11 @@ function australianGI(id: RegionId, name: string, box: BBox, center: [number, nu
 }
 
 export const REGIONS: Record<RegionId, RegionConfig> = {
+  ...GERMANY_REGIONS,
+  ...PORTUGAL_REGIONS,
+  ...AUSTRIA_REGIONS,
+  ...ITALY_REGIONS,
+  ...SOUTH_AMERICA_REGIONS,
   barolo: {
     overviewAnchor: "right",
     ...ITALY_EXPLORATION, satelliteBackground:PIEMONTE_IMAGERY, id:"barolo", name:"바롤로", box:[7.88,44.54,8.08,44.69],
@@ -494,7 +507,9 @@ export const REGIONS: Record<RegionId, RegionConfig> = {
   ...US_REGIONS,
 };
 
-export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, ...Object.values(US_REGIONS), REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna, REGIONS["great-southern"], REGIONS.barossa, REGIONS["adelaide-hills"], REGIONS.hunter, REGIONS["mclaren-vale"], REGIONS["margaret-river"], REGIONS["yarra-valley"], REGIONS.tasmania];
+export const REGION_LIST: RegionConfig[] = [REGIONS.burgundy, REGIONS.bordeaux, REGIONS.rhone, REGIONS.champagne, ...Object.values(FRANCE_REGIONS), REGIONS.napa, REGIONS.sonoma, REGIONS.willamette, ...Object.values(US_REGIONS), REGIONS.priorat, REGIONS.ribera, REGIONS.rioja, REGIONS.galicia, ...Object.values(PORTUGAL_REGIONS), REGIONS.barolo, REGIONS.barbaresco, REGIONS["chianti-classico"], REGIONS.etna, ...Object.values(ITALY_REGIONS), ...Object.values(GERMANY_REGIONS), ...Object.values(AUSTRIA_REGIONS), ...Object.values(SOUTH_AMERICA_REGIONS), REGIONS["great-southern"], REGIONS.barossa, REGIONS["adelaide-hills"], REGIONS.hunter, REGIONS["mclaren-vale"], REGIONS["margaret-river"], REGIONS["yarra-valley"], REGIONS.tasmania];
+
+export const regionGeographies = (r: RegionConfig) => [r.geographicalBoundaries, ...(r.moreGeographicalBoundaries ?? [])].filter(g => g != null);
 
 export const GEOLOGY_LAYERS = REGION_LIST.flatMap(r => r.geology ? [r.geology] : []);
 export const AVA_REGIONS = REGION_LIST.filter(r => r.appellationKind === "ava");
