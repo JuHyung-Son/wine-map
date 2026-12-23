@@ -5,14 +5,16 @@
 """uv run scripts/test_build_austria.py"""
 import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import shapely as s
 from shapely.geometry import mapping, shape
 
 import build_austria
-from build_austria import (COLORS, CORE, COUNTS, OUT, PDO_SHA256, PDOS, bgld_rieden, display, growing_area, noe_rieden, pdo_features,
-                           units)
+from build_austria import (COLORS, CORE, COUNTS, OUT, PDO_SHA256, PDOS, UNITS_OUT, bgld_rieden, display, growing_area, noe_rieden,
+                           pdo_features, units, write_units)
 
 
 class PDO(unittest.TestCase):
@@ -111,6 +113,12 @@ class Files(unittest.TestCase):
     def test_keeps_small_vineyards_when_simplifying(self):
         area = s.Point(15.4, 48.4).buffer(0.0001)
         self.assertLess(abs(display(area).area / area.area - 1), 0.1)
+
+    def test_committed_units_follow_the_drawn_rieden(self):
+        with TemporaryDirectory() as folder:
+            write_units(units_out=Path(folder))
+            for name in ("niederoesterreich", "burgenland"):
+                self.assertEqual((Path(folder) / f"{name}.json").read_text(), (UNITS_OUT / f"{name}.json").read_text())
 
     def test_committed_files_hold_every_riede_once(self):
         seen, origins = [], {}

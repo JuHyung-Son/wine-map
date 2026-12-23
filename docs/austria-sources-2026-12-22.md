@@ -50,7 +50,8 @@
 ### 한계
 
 - Ried 경계는 시행령이 정한 구역이며 심은 포도밭이나 소유 경계가 아니다. Niederösterreich 3,333건의 면적 합은 약 80,000헥타르로 주의 포도밭 26,732헥타르보다 훨씬 넓다.
-- `content/origins.json`에는 Wachau·Kamptal·Kremstal의 605곳만 넣는다. 웹 번들이 779KB(gzip 41KB) 늘어난다. 4,529곳을 모두 넣으면 같은 비율로 약 5.8MB(gzip 약 300KB)가 늘 것으로 추정한다. 그래서 나머지 3,924곳은 지도에 경계와 이름만 보이고, 검색·메뉴·상세 패널·클릭은 되지 않는다.
+- `content/origins.json`에는 Wachau·Kamptal·Kremstal의 605곳만 넣는다. 웹 번들이 779KB(gzip 41KB) 늘어난다. 나머지 3,924곳은 `content/origin-units/{niederoesterreich,burgenland}.json`에 두고(`build_austria.py units`), 웹은 그중 하나를 처음 열 때 해당 주의 파일만 받는다. 서버는 두 파일을 함께 읽어 검색에 쓴다. 클릭·검색·상세 패널은 605곳과 같고, 산지 메뉴와 산지 패널의 목록에는 넣지 않는다.
+- Burgenland 원본에는 마을 이름이 없어 이름이 같은 Ried를 검색 결과에서 구분할 수 없다.
 - 고도·경사·향은 계산하지 않았다.
 - Steiermark는 [시행령 도면](https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_ST_20260518_37/LGBLA_ST_20260518_37.pdf)만 있고 공개 데이터셋과 라이선스를 찾지 못했다. Wien·Kärnten도 찾지 못했다. 세 주는 제외했다.
 - [riedenkarten.at](https://riedenkarten.at)은 재사용 라이선스를 확인하지 못해 쓰지 않는다. 마을(게마인데) 경계는 수록하지 않았다.
@@ -58,3 +59,7 @@
 ## 지형
 
 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)를 쓴다. [출처 표기](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)에 오스트리아 DGM(© offene Daten Österreichs)이 포함된다. 범위는 포도밭이 있는 동부 `[14.7, 46.5, 17.3, 49.0]`이며, 케른텐 서부·잘츠부르크·티롤·포어아를베르크에는 3D 지형이 없다. 아카이브는 아직 만들지 않았다.
+
+## 위성 배경
+
+[basemap.at](https://basemap.at) 정사영상 `bmaporthofoto30cm`(CC BY 4.0, 줌 19까지)를 쓴다. 국경 밖은 흰색으로 칠하거나 404를 주므로 서버가 흰 부분을 투명하게 바꾸고, 그 자리에는 공통 위성 배경이 보인다. 촬영 구역이 달라 생기는 색 경계는 Esri보다 옅지만 남아 있다(예: 장크트푈텐 남쪽 북위 48.02도).

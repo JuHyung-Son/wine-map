@@ -1,6 +1,6 @@
 import type {Feature, FeatureCollection} from 'geojson';
 import type {GeoJSONSource, Map as MLMap} from 'maplibre-gl';
-import {REGION_LIST} from '../regions';
+import {REGION_LIST,regionGeographies} from '../regions';
 import type {Pick} from './style';
 
 export interface SelectionGeometry {area:FeatureCollection; line:FeatureCollection}
@@ -16,10 +16,10 @@ export function selectionSources(selected:string|null, pick:Pick):SelectionSourc
   ...['ava','priorat','priorat-paratges','priorat-classified'].map(source=>({source,ids:source==='ava'?pick.ava:pick.priorat??[]})),
   {source:'cp-parcels',ids:pick.champagne??[]},
   {source:'cp-communes',ids:pick.communes??[]},
-  ...REGION_LIST.flatMap(r=>r.geographicalBoundaries?[{
-   source:r.geographicalBoundaries.id,ids:pick.geography??[],
-   ...(r.geographicalBoundaries.tiles?{areaLayer:'areas',lineLayer:'outlines'}:{}),
-  }]:[]),
+  ...REGION_LIST.flatMap(regionGeographies).map(g=>({
+   source:g.id,ids:pick.geography??[],
+   ...(g.tiles?{areaLayer:'areas',lineLayer:'outlines'}:{}),
+  })),
  ].filter(s=>s.ids.length);
 }
 

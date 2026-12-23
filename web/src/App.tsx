@@ -8,7 +8,7 @@ import {HighlightContext,HighlightList} from "./components/Highlights";
 import {mergeHighlights,hasHighlight,type KeptHighlight} from "./highlights";
 import {personalAnnotations} from './annotations';
 import {OriginUnitPanel,OriginPanel} from "./components/OriginUnitPanel";
-import {ORIGIN_CATALOG,ORIGINS} from "./origins";
+import {ORIGINS,isLazyUnit,loadOriginUnit,originUnit} from "./origins";
 import {TerroirPanel} from "./components/TerroirPanel";
 import {RegionInfoPanel} from "./components/RegionInfoPanel";
 import {PrioratPanel} from "./components/PrioratPanel";
@@ -690,7 +690,7 @@ export function App({incomingScene, portfolio}: {
       } else if (kind === "origin") {
         const o=ORIGINS[id];if(!o)return;name=o.name;bbox=o.boundary?.bbox??null;setRegion(o.region_id as RegionId);
       } else if (kind === "origin-unit") {
-        const u=ORIGIN_CATALOG.units.find(u=>u.id===id); if(!u)return;
+        const u=originUnit(id) ?? await loadOriginUnit(id).catch(()=>undefined); if(!u){setOpenError(itemError);return;}
         name=u.name; bbox=u.boundary?.bbox??u.context_boundary?.bbox??null; setRegion(ORIGINS[u.origin_id].region_id as RegionId);
       } else if (kind === "municipality") {
         const [regionId,municipality]=JSON.parse(id) as [RegionId,string];
@@ -903,6 +903,12 @@ export function App({incomingScene, portfolio}: {
   useEffect(() => {
     if (focusOpened.current || deepLink.focus === undefined || initialScene || shared || !mapLoaded) return;
     const region = deepLink.region;
+    if (deepLink.focus && isLazyUnit(deepLink.focus)) {
+      focusOpened.current = true;
+      entryPoint.current = "shared_link";
+      void openFeature("origin-unit", deepLink.focus, true);
+      return;
+    }
     const pending = !region
       ? !index || !bx || !rh || !france || !avas
       : region === "burgundy" ? !index
@@ -1401,7 +1407,7 @@ export function App({incomingScene, portfolio}: {
           narrow={narrow}
           current={feat?.kind === "region" ? translate(cfg.name) : selected?.name ?? extraName}
           onPickId={(id) => { entryPoint.current = "search"; pickId(id); }}
-          onPickExtra={(p) => { entryPoint.current = "search"; pickExtra(p); }}
+          onPickExtra={(p) => { entryPoint.current = "search"; if (p.open?.kind === "origin-unit") void openFeature("origin-unit", p.open.id, true); else pickExtra(p); }}
           onMenu={() => setDrawer("menu")}
           onClear={() => {
             setSelectedId(null);
@@ -1552,7 +1558,7 @@ export function App({incomingScene, portfolio}: {
         wines={<PlaceWinesSection place={`champagne-lieu:${selectedLieu.id}`} title={translate("이 밭의 포도를 쓴 와인")} onPickWine={pickWine} onPickProducer={pickProducer}/>}/>}
       {feat?.kind === "terroir" && cfg.terroir && <TerroirPanel data={cfg.terroir} id={feat.id} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>}
       {feat?.kind === "origin" && ORIGINS[feat.id] && <OriginPanel origin={ORIGINS[feat.id]} onPickUnit={id=>openFeature("origin-unit",id,true)} wines={<PlaceWinesSection place={`origin:${feat.id}`} title={translate("이 산지의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>}
-      {feat?.kind === "origin-unit" && (()=>{const unit=ORIGIN_CATALOG.units.find(u=>u.id===feat.id);return unit&&<OriginUnitPanel unit={unit} onOrigin={()=>openFeature("origin",unit.origin_id)} wines={<PlaceWinesSection place={`origin-unit:${unit.id}`} title={translate("이 지리 구역의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>;})()}
+      {feat?.kind === "origin-unit" && (()=>{const unit=originUnit(feat.id);return unit&&<OriginUnitPanel unit={unit} onOrigin={()=>openFeature("origin",unit.origin_id)} wines={<PlaceWinesSection place={`origin-unit:${unit.id}`} title={translate("이 지리 구역의 뀌베")} onPickWine={pickWine} onPickProducer={pickProducer}/>} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>;})()}
       {feat?.kind === "municipality" && (() => {
         const [regionId,municipality]=JSON.parse(feat.id) as [RegionId,string];
         return <RegionInfoPanel key={feat.id} config={REGIONS[regionId]} municipality={municipality} collapsed={collapsed} onClose={clearExtra} onToggle={()=>setCollapsed(c=>!c)}/>;

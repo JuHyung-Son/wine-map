@@ -130,8 +130,9 @@ type resource struct {
 	key      string // cache path, relative, built from validated parts only
 	upstream string // path and query on the upstream host
 	ctype    string
-	maxAge   int  // browser cache seconds
-	compress bool // gzip for clients that accept it
+	maxAge   int                 // browser cache seconds
+	compress bool                // gzip for clients that accept it
+	convert  func([]byte) []byte // applied before caching; nil result: nothing to draw (404)
 }
 
 // Routes registers the relay under /ign/ on mux.
@@ -258,6 +259,9 @@ func (p *Proxy) serve(parse func(*http.Request) (resource, bool)) http.HandlerFu
 		}
 		h := w.Header()
 		h.Set("Content-Type", res.ctype)
+		if res.convert != nil && http.DetectContentType(body) == "image/png" {
+			h.Set("Content-Type", "image/png")
+		}
 		h.Set("Cache-Control", "public, max-age="+strconv.Itoa(res.maxAge))
 		h.Set("Vary", "Accept-Encoding")
 		if res.compress && strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
@@ -293,6 +297,11 @@ func (p *Proxy) raw(ctx context.Context, res resource) (body []byte, status int,
 		return nil, http.StatusNotFound, "error"
 	}
 	r := p.fetch(ctx, res)
+	if r.status == http.StatusOK && res.convert != nil {
+		if r.body = res.convert(r.body); r.body == nil {
+			r.status, cached = http.StatusNotFound, nil
+		}
+	}
 	switch {
 	case r.status == http.StatusOK:
 		p.write(res.key, r.body)
