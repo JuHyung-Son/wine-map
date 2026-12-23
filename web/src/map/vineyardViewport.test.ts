@@ -77,3 +77,17 @@ it('stays inside the range the server accepts at the edges of the world',()=>{
   expect(w>=-180&&e<=180&&s>=-90&&n<=90&&w<e&&s<n,String(view)).toBe(true);
  }
 });
+
+it('asks the tile host for tile.json and keeps its tiles on the retry protocol',async()=>{
+ const origin='https://tiles.winegis.com/current';
+ vi.stubGlobal('location',{hostname:'winegis.com',protocol:'https:',origin:'https://winegis.com',href:'https://winegis.com/ko'});
+ const fetcher=vi.fn(async(_url:string)=>({ok:true,status:200,json:async()=>({tiles:[`${origin}/tiles/vineyards/{z}/{x}/{y}.mvt`],minzoom:9,maxzoom:14,bounds:[-125,32,-114,42]})}));
+ vi.stubGlobal('fetch',fetcher);
+ const {map}=fixture();
+ const live=Object.assign(map,{getStyle:()=>({layers:[],sources:{'us-vineyards':{}}}),getLayersOrder:()=>[],removeSource:vi.fn(),addSource:vi.fn()});
+ const dispose=bindVineyardViewport(map,true,vi.fn());
+ await vi.waitFor(()=>expect(live.addSource).toHaveBeenCalled());
+ expect(fetcher.mock.calls).toEqual([[`${origin}/tiles/vineyards/tile.json`]]);
+ expect(live.addSource.mock.calls[0][1].tiles).toEqual(['ignretry://tiles.winegis.com/current/tiles/vineyards/{z}/{x}/{y}.mvt']);
+ dispose();
+});

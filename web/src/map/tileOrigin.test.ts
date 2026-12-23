@@ -45,6 +45,15 @@ describe("resolveTilesOrigin", () => {
     page();
     expect(resolveTilesOrigin()).toBe("");
   });
+  it("is the tile host on winegis.com only, below every setting", () => {
+    page();
+    vi.stubGlobal("location", { hostname: "127.0.0.1" });
+    expect(resolveTilesOrigin("")).toBe("");
+    vi.stubGlobal("location", { hostname: "winegis.com" });
+    expect(resolveTilesOrigin("")).toBe(`${CDN}/current`);
+    page(undefined, "https://winegis.com");
+    expect(resolveTilesOrigin("")).toBe("https://winegis.com");
+  });
   it("prefers the build setting, then the page config, then the meta tag", () => {
     page("https://config.example", "https://meta.example");
     expect(resolveTilesOrigin("https://build.example")).toBe("https://build.example");

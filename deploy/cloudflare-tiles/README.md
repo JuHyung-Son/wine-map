@@ -1,7 +1,7 @@
 # WineGIS tile Worker
 
 Serves the static map tiles from PMTiles archives in Cloudflare R2, and renders the slope and aspect tiles from
-the elevation grid there, at the same `/tiles/...` paths as the Go server. It is optional: the site uses it only when a tile origin is configured (see below).
+the elevation grid there, at the same `/tiles/...` paths as the Go server. `winegis.com` loads its tiles from it directly; a local server does not (see [Turning it on](#turning-it-on)).
 
 ## URLs
 
@@ -33,7 +33,8 @@ Lifetimes (`Cache-Control`):
 
 | Prefix | Direct | Behind CloudFront (`X-Winemap-Proxied`) |
 | --- | --- | --- |
-| `/current/` | `public, max-age=600`, plus `Cloudflare-CDN-Cache-Control: no-store` | `public, max-age=600, s-maxage=60` |
+| `/current/` tiles and tile.json | `public, max-age=600, s-maxage=604800` (seven days in shared caches) | `public, max-age=600, s-maxage=60` |
+| `/current/` slope, aspect, `.pmtiles` files | `public, max-age=600`, plus `Cloudflare-CDN-Cache-Control: no-store` | `public, max-age=600, s-maxage=60` |
 | `/v/<version>/` | `public, max-age=31536000, immutable` | tiles one day, tile.json five minutes |
 | none (bucket root) | tiles one day, tile.json five minutes | the same |
 
@@ -60,7 +61,7 @@ the Worker's `workers.dev` host and is the edge cache.
    tiles_worker_path_prefix = "/current" # or "/v/<version>"
    ```
 
-Leave `VITE_TILES_ORIGIN` and `WINEMAP_TILES_ORIGIN` unset. CloudFront sends `X-Winemap-Proxied`, which makes `tile.json`
+Leave `VITE_TILES_ORIGIN` unset and set `WINEMAP_TILES_ORIGIN=https://winegis.com` (see [Turning it on](#turning-it-on)). CloudFront sends `X-Winemap-Proxied`, which makes `tile.json`
 URLs relative and keeps lifetimes that do not depend on the prefix, because visitors do not see it. With `/v/<version>`
 those are a day for tiles; after changing the prefix, invalidate `/tiles/*` in CloudFront, and browsers can keep old
 tiles for a day. With `/current`, the shared `path` cache policy in `deploy/terraform/cloudfront.tf` (min TTL 0, default
@@ -124,16 +125,13 @@ How it works:
   invalid `revisions.json` does not stop the tiles: every object then has the revision `unknown`, and its edge entries
   live a minute only.
 - Browsers keep `/current/` answers ten minutes (`max-age=600`), so a change reaches everyone within about 11 minutes,
-  new visitors within a minute.
-- Only `caches.default` may store `/current/` at Cloudflare, since only its key holds the revision. Every `/current/`
-  answer carries `Cloudflare-CDN-Cache-Control: no-store`. Cloudflare's cache uses that header for its own caching
-  decisions and "does not proxy `Cloudflare-CDN-Cache-Control` downstream"
-  ([CDN-Cache-Control](https://developers.cloudflare.com/cache/concepts/cdn-cache-control/)). Caching in front of a Worker
-  ([Workers Caching](https://developers.cloudflare.com/workers/cache/)) is configured in `wrangler.toml`, is off here,
-  and follows plain `Cache-Control`. Keep it off: with it on, `max-age=600` would hide changes for ten minutes at the edge.
-  The `cf-cache-status: HIT` seen on versioned tiles most likely comes from `caches.default` entries
-  ([How the cache works](https://developers.cloudflare.com/workers/reference/how-the-cache-works/)); the header above
-  guards `/current/` either way.
+  new visitors within a minute. The Worker drops the edge entry's `Age`, which would otherwise count against those ten
+  minutes and make browsers ask again for every tile.
+- Static tiles and tile.json stay in `caches.default` for seven days (`s-maxage=604800`) under a key that holds the
+  revision, so the long lifetime does not delay a change. Slope and aspect, archive files, errors, and every answer
+  while `revisions.json` is missing or invalid carry `Cloudflare-CDN-Cache-Control: no-store` instead.
+- Keep [Workers Caching](https://developers.cloudflare.com/workers/cache/), configured in `wrangler.toml` and off here, off.
+  It would cache in front of the Worker by URL, which holds no revision, and hide a data change for up to seven days.
 - Between the data upload and `revisions.json`, a tile missing from the edge cache is already made from the new archive
   (R2 reads check the archive's ETag), but cached tiles stay old until `revisions.json` changes. A run cut short
   before `revisions.json` is completed by running it again: unchanged files are skipped, and the revisions are then written.
@@ -159,13 +157,18 @@ curl -sI https://tiles.winegis.com/v/20261222-0900/tiles/climats/5/16/11.mvt
 
 ## Turning it on
 
-Set one of these to `https://tiles.winegis.com/current` (or `https://tiles.winegis.com/v/<version>`); the first that is set wins:
+On `winegis.com` the web app loads its tiles and `vineyards/tile.json` from `https://tiles.winegis.com/current` without
+any setting (`PRODUCTION_TILES_ORIGIN` in `web/src/map/tileOrigin.ts`); other hosts, such as a local server, keep using
+their own `/tiles/`.
+
+To use another origin, set one of these to `https://tiles.winegis.com/current` (or `https://tiles.winegis.com/v/<version>`); the first that is set wins:
 
 1. `VITE_TILES_ORIGIN` when building the web app
 2. `window.__WINEMAP_CONFIG__.tilesOrigin` in the page
 3. `WINEMAP_TILES_ORIGIN` in the Go server's environment, which adds `<meta name="winemap-tiles-origin">` to every page
 
-The third needs no new build: change it and restart the server. Removing it switches back. With `/current` this is
+The third needs no new build: change it and restart the server. `WINEMAP_TILES_ORIGIN=https://winegis.com` sends
+production back through CloudFront; removing the variable leaves the default above. With `/current` this is
 needed once: later data changes need no restart. To switch from a version to `/current`, run `--init-current` with
 that version first, so both serve the same data. Tiles do not fall back
 to the Go server when an archive or `dem/` is missing in R2, so upload all of them first. The list of moved sources is

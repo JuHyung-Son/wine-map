@@ -16,12 +16,17 @@ const TILE_TTL = "public, max-age=86400";
 const TILEJSON_TTL = "public, max-age=300";
 /**
  * /current/ for browsers. Changes reach the Worker within REVISIONS_TTL_MS, so a browser sees them within ten
- * minutes more. No CDN cache may keep them by URL (CDN_CACHE), since only the Worker's cache key holds the revision.
+ * minutes more. Used for what is not a static tile, which no CDN cache may keep by URL either (CDN_CACHE).
  */
 const CURRENT_TTL = "public, max-age=600";
+/**
+ * Static /current/ tiles and tile.json on this host: seven days in shared caches. Browsers cannot see a revision, so
+ * they keep the ten minutes of CURRENT_TTL.
+ */
+const CURRENT_STATIC_TTL = "public, max-age=600, s-maxage=604800";
 /** /current/ behind CloudFront, which honours s-maxage: it refetches after a minute; browsers count its Age. */
 const CURRENT_PROXIED_TTL = "public, max-age=600, s-maxage=60";
-/** Edge cache entries of /current/: their key names the revision, so they never go stale. */
+/** Edge cache entries of /current/slope and aspect: their key names the revision, so they never go stale. */
 const CURRENT_EDGE_TTL = "public, max-age=31536000";
 /** Read only by Cloudflare's CDN, which does not pass it on: https://developers.cloudflare.com/cache/concepts/cdn-cache-control/ */
 const CDN_CACHE = "Cloudflare-CDN-Cache-Control";
@@ -189,7 +194,10 @@ async function revisionsFile(env: Env, route: Extract<Route, { kind: "revisions"
  * /current, so versioned answers keep the unversioned lifetimes there.
  */
 function lifetime(route: Route, proxied: boolean): string {
-  if (route.prefix === CURRENT) return proxied ? CURRENT_PROXIED_TTL : CURRENT_TTL;
+  if (route.prefix === CURRENT) {
+    if (proxied) return CURRENT_PROXIED_TTL;
+    return route.kind === "tile" || route.kind === "tilejson" ? CURRENT_STATIC_TTL : CURRENT_TTL;
+  }
   // Archive files kept `immutable` behind CloudFront too (it only forwards /tiles/* anyway).
   if (route.prefix && (!proxied || route.kind === "file")) return IMMUTABLE;
   return route.kind === "tilejson" ? TILEJSON_TTL : TILE_TTL;
@@ -198,7 +206,11 @@ function lifetime(route: Route, proxied: boolean): string {
 /** Turns a cached or fresh response into the answer to this request; `cacheControl` replaces the stored one. */
 function deliver(request: Request, response: Response, cacheControl?: string): Response {
   const headers = new Headers(response.headers);
-  if (cacheControl) headers.set("Cache-Control", cacheControl);
+  if (cacheControl) {
+    headers.set("Cache-Control", cacheControl);
+    // The key's revision was just checked, so the answer is fresh now. The entry's age would use up max-age.
+    headers.delete("Age");
+  }
   const stored = headers.get(STORED);
   headers.delete(STORED);
   if (stored === "empty") {
@@ -222,7 +234,7 @@ async function respond(request: Request, env: Env, ctx: ExecutionContext): Promi
   const route = parseRoute(url.pathname);
   if (!route) return failure(404, "not found");
   const proxied = request.headers.has(PROXIED);
-  const cacheControl = lifetime(route, proxied);
+  let cacheControl = lifetime(route, proxied);
   if (route.kind === "file") return file(request, env, route, cacheControl);
   if (route.kind === "revisions") return revisionsFile(env, route);
 
@@ -230,6 +242,8 @@ async function respond(request: Request, env: Env, ctx: ExecutionContext): Promi
   // unchanged archive stay cached and those of a replaced one are made again once revisions.json names it.
   const current = route.prefix === CURRENT;
   const revision = current ? revisionOf(await loadRevisions(env.WINEMAP_TILES, url.origin), route.key) : "";
+  // Without a revision nothing tells an old tile from a new one, so shared caches must not keep it.
+  if (revision === UNKNOWN && !proxied) cacheControl = CURRENT_TTL;
 
   // Query strings and extensions do not change a tile, so they do not split the edge cache either.
   const path = route.kind !== "tilejson"
@@ -255,7 +269,8 @@ async function respond(request: Request, env: Env, ctx: ExecutionContext): Promi
       if (current) {
         // Without revisions.json the key cannot change, so such entries must expire soon.
         const headers = new Headers(entry.headers);
-        headers.set("Cache-Control", revision === UNKNOWN ? `public, max-age=${REVISIONS_TTL_MS / 1000}` : CURRENT_EDGE_TTL);
+        headers.set("Cache-Control", revision === UNKNOWN ? `public, max-age=${REVISIONS_TTL_MS / 1000}`
+          : cacheControl === CURRENT_STATIC_TTL ? CURRENT_STATIC_TTL : CURRENT_EDGE_TTL);
         entry = new Response(entry.body, { status: entry.status, headers });
       }
       ctx.waitUntil(cache.put(cacheKey, entry));
@@ -272,8 +287,9 @@ export default {
       console.error(error);
       return failure(500, "tile read failed");
     });
-    // Cloudflare's CDN keys by URL only, which does not change when an object under /current/ is replaced.
-    if (new URL(request.url).pathname.startsWith(`${CURRENT}/`)) response.headers.set(CDN_CACHE, "no-store");
+    // Cloudflare's CDN keys by URL only, which does not change when an object under /current/ is replaced. Static tiles
+    // may be kept for their s-maxage.
+    if (new URL(request.url).pathname.startsWith(`${CURRENT}/`) && response.headers.get("Cache-Control") !== CURRENT_STATIC_TTL) response.headers.set(CDN_CACHE, "no-store");
     return response;
   },
 } satisfies ExportedHandler<Env>;
