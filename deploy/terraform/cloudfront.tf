@@ -19,9 +19,9 @@ locals {
   # query string. HTML never lives here, so it stays on the default behavior.
   shared_paths = ["/tiles/*", "/ign/*", "/data/*", "/assets/*", "/fonts/*"]
 
-  # Opt-in: every /tiles/* path from the Cloudflare Worker (deploy/cloudflare-tiles),
-  # slope and aspect included. The Worker renders those from dem/*.bin in R2, so
-  # upload the elevation grid (deploy/upload-r2.sh) before setting the domain.
+  # Opt-in: every /tiles/* path from the Cloudflare Worker (deploy/cloudflare-tiles).
+  # It serves only what R2 holds, so upload every archive (deploy/upload-r2.sh)
+  # before setting the domain.
   tiles_worker = var.tiles_worker_domain != ""
   shared_behaviors = [
     for path in local.shared_paths : { path = path, origin = local.tiles_worker && path == "/tiles/*" ? "tiles-worker" : "server" }

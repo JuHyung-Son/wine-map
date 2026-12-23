@@ -1,10 +1,6 @@
 package server
 
 import (
-	"bytes"
-	"image"
-	"image/color"
-	"image/png"
 	"math"
 	"net/http"
 	"strconv"
@@ -20,8 +16,7 @@ import (
 	"winemap/internal/tiles"
 )
 
-// Terrain analysis straight from the 5 m RGE ALTI grid: elevation
-// profiles along a line, and slope / aspect raster tiles.
+// Elevation profiles along a line, straight from the 5 m RGE ALTI grid.
 
 // ProfilePoint is one sample along a profile line.
 type ProfilePoint struct {
@@ -61,7 +56,7 @@ func (s *Server) climatAt(lon, lat float64) string {
 	s.hitMu.Unlock()
 	if !ok {
 		feats = nil
-		for _, reader := range []*tiles.Reader{s.climats, s.ext.vectors["rhone"]} {
+		for _, reader := range []*tiles.Reader{s.climats, s.ext.archives["rhone"]} {
 			if reader == nil {
 				continue
 			}
@@ -217,118 +212,4 @@ func (s *Server) handleProfile(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Cache-Control", "public, max-age=86400")
 	writeJSON(w, r, p)
-}
-
-// Slope classes (degrees) and their colours: flat ground stays clear so
-// the imagery shows; steep slopes go warm.
-var slopeRamp = []struct {
-	max float64
-	c   color.NRGBA
-}{
-	{2, color.NRGBA{0, 0, 0, 0}},
-	{5, color.NRGBA{255, 237, 160, 170}},
-	{10, color.NRGBA{254, 178, 76, 190}},
-	{15, color.NRGBA{240, 59, 32, 200}},
-	{25, color.NRGBA{165, 15, 21, 210}},
-	{90, color.NRGBA{84, 39, 143, 215}},
-}
-
-// Aspect in eight sectors from north, clockwise. East and south-east (the
-// Côte's exposure) are gold and orange.
-var aspectColors = [8]color.NRGBA{
-	{59, 111, 182, 190}, // N
-	{79, 163, 199, 190}, // NE
-	{242, 193, 78, 200}, // E
-	{240, 138, 60, 200}, // SE
-	{217, 83, 79, 190},  // S
-	{176, 90, 167, 190}, // SW
-	{106, 90, 205, 190}, // W
-	{74, 111, 165, 190}, // NW
-}
-
-func slopeColor(slope, _ float64) color.NRGBA {
-	for _, c := range slopeRamp {
-		if slope < c.max {
-			return c.c
-		}
-	}
-	return slopeRamp[len(slopeRamp)-1].c
-}
-
-func aspectColor(slope, aspect float64) color.NRGBA {
-	if slope < 2 || aspect < 0 {
-		return color.NRGBA{}
-	}
-	return aspectColors[int(math.Mod(aspect+22.5, 360)/45)%8]
-}
-
-const analysisTile = 256
-
-// renderAnalysis draws one web-mercator tile of slope or aspect, sampling
-// the DEM cell under each pixel centre. Nil when the tile has no data.
-func (s *Server) renderAnalysis(t tiles.Tile, paint func(slope, aspect float64) color.NRGBA) []byte {
-	img := image.NewNRGBA(image.Rect(0, 0, analysisTile, analysisTile))
-	n := float64(uint32(1) << t.Z)
-	any := false
-	for py := 0; py < analysisTile; py++ {
-		yy := (float64(t.Y) + (float64(py)+0.5)/analysisTile) / n
-		lat := math.Atan(math.Sinh(math.Pi*(1-2*yy))) * 180 / math.Pi
-		for px := 0; px < analysisTile; px++ {
-			lon := (float64(t.X)+(float64(px)+0.5)/analysisTile)/n*360 - 180
-			x, y := l93.FromLonLat(lon, lat)
-			slope, aspect, ok := s.dem.SlopeAspect(int(math.Round(x/dem.Cell)), int(math.Round(y/dem.Cell)))
-			if !ok {
-				continue
-			}
-			any = true
-			img.SetNRGBA(px, py, paint(slope, aspect))
-		}
-	}
-	if !any {
-		return nil
-	}
-	var buf bytes.Buffer
-	(&png.Encoder{CompressionLevel: png.BestSpeed}).Encode(&buf, img)
-	return buf.Bytes()
-}
-
-// analysis tiles exist from z10 (coarser ones would only show sampling
-// noise) to z16 (the map overzooms beyond).
-const analysisMinZoom, analysisMaxZoom = 10, 16
-
-func (s *Server) handleAnalysis(w http.ResponseWriter, r *http.Request) {
-	kind := r.PathValue("kind")
-	paint, cache := slopeColor, s.slopeCache
-	switch kind {
-	case "slope":
-	case "aspect":
-		paint, cache = aspectColor, s.aspectCache
-	default:
-		if !s.serveExtraVector(w, r, kind) {
-			http.NotFound(w, r)
-		}
-		return
-	}
-	if s.dem == nil {
-		http.Error(w, "no elevation data", http.StatusServiceUnavailable)
-		return
-	}
-	z, x, y, ok := parseZXY(r)
-	if !ok || z < analysisMinZoom || z > analysisMaxZoom {
-		http.Error(w, "bad tile", http.StatusBadRequest)
-		return
-	}
-	t := tiles.Tile{Z: z, X: x, Y: y}
-	data, hit := cache.get(t)
-	if !hit {
-		data = s.renderAnalysis(t, paint)
-		cache.put(t, data)
-	}
-	w.Header().Set("Cache-Control", "public, max-age=86400")
-	if data == nil {
-		w.WriteHeader(http.StatusNoContent)
-		return
-	}
-	w.Header().Set("Content-Type", "image/png")
-	w.Write(data)
 }

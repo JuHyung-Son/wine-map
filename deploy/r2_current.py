@@ -5,11 +5,10 @@ The tile Worker (deploy/cloudflare-tiles) keys its edge cache by the revision of
 current/revisions.json, so this script uploads only the objects that differ from the local build and then
 rewrites revisions.json, last, for exactly those objects:
 
-    {"schema": 1, "files": {"climats.pmtiles": "<rev>", ...}, "dem": "<rev>"}
+    {"schema": 1, "files": {"climats.pmtiles": "<rev>", ...}}
 
 A revision is a short hash of the object's size and R2 ETag, both content hashes: identical bytes keep their
-revision. Every dem/*.bin shares the one `dem` revision, a hash of all of their names, sizes and ETags, so any
-added, changed or removed elevation file changes it.
+revision.
 
 Run through deploy/upload-r2.sh, which checks the branch and sets the credentials. Only the aws CLI and the
 Python standard library are used. Nothing in R2 is deleted unless --delete is given, and the source of
@@ -37,7 +36,7 @@ MIB = 1024 * 1024
 THRESHOLD = 8 * MIB
 CHUNK = 8 * MIB
 REV_LEN = 12
-CONTENT_TYPES = {".pmtiles": "application/vnd.pmtiles", ".bin": "application/octet-stream"}
+CONTENT_TYPE = "application/vnd.pmtiles"
 
 
 @dataclass(frozen=True)
@@ -47,21 +46,12 @@ class Remote:
 
 
 def is_data(name: str) -> bool:
-    """Objects the Worker reads: archives anywhere, and the elevation grid."""
-    return name.endswith(".pmtiles") or (name.startswith("dem/") and name.endswith(".bin") and name.count("/") == 1)
-
-
-def is_dem(name: str) -> bool:
-    return name.startswith("dem/")
+    """Objects the Worker reads."""
+    return name.endswith(".pmtiles")
 
 
 def revision(remote: Remote) -> str:
     return hashlib.sha256(f"{remote.size}:{remote.etag}".encode()).hexdigest()[:REV_LEN]
-
-
-def dem_revision(remote: dict[str, Remote]) -> str | None:
-    lines = sorted(f"{name}\t{r.size}\t{r.etag}" for name, r in remote.items() if is_dem(name))
-    return hashlib.sha256("\n".join(lines).encode()).hexdigest()[:REV_LEN] if lines else None
 
 
 def local_etag(path: Path, chunk: int | None = None, threshold: int | None = None) -> str:
@@ -111,43 +101,30 @@ def parse_revisions(text: str | None) -> dict | None:
     if not isinstance(data, dict) or data.get("schema") != 1 or not isinstance(data.get("files"), dict):
         return None
     files = {k: v for k, v in data["files"].items() if isinstance(k, str) and isinstance(v, str)}
-    out = {"schema": 1, "files": files}
-    if isinstance(data.get("dem"), str):
-        out["dem"] = data["dem"]
-    return out
+    return {"schema": 1, "files": files}
 
 
 def next_revisions(old: dict | None, remote: dict[str, Remote], touched: set[str]) -> dict:
-    """revisions.json after uploading or deleting `touched`: only their entries (and `dem`) change.
+    """revisions.json after uploading or deleting `touched`: only their entries change.
 
     Without a valid old file every remote object gets its entry. Archives present in R2 but missing from the
     old file get one too, so an earlier interrupted run is completed.
     """
     files = dict(old["files"]) if old else {}
     for name, r in remote.items():
-        if name.endswith(".pmtiles") and (name in touched or name not in files):
+        if name in touched or name not in files:
             files[name] = revision(r)
     for name in touched:
-        if name.endswith(".pmtiles") and name not in remote:
+        if name not in remote:
             files.pop(name, None)
-    out: dict = {"schema": 1, "files": dict(sorted(files.items()))}
-    dem = (old or {}).get("dem")
-    if old is None or "dem" not in old or any(is_dem(n) for n in touched):
-        dem = dem_revision(remote)
-    if dem:
-        out["dem"] = dem
-    return out
+    return {"schema": 1, "files": dict(sorted(files.items()))}
 
 
-def plan(local: dict[str, Path], remote: dict[str, Remote], wanted: list[str] | None, delete: str, force: bool):
-    """(uploads, deletions): local files to send and R2 objects to remove, by name below current/.
-
-    `delete` is "" (never), "dem" (elevation files only) or "all" (every archive and elevation file).
-    """
+def plan(local: dict[str, Path], remote: dict[str, Remote], wanted: list[str] | None, delete: bool, force: bool):
+    """(uploads, deletions): local files to send and R2 objects to remove, by name below current/."""
     names = sorted(local) if wanted is None else wanted
     uploads = [n for n in names if force or not same_content(local[n], remote.get(n))]
-    gone = sorted(n for n in remote if n not in local and is_data(n))
-    deletions = gone if delete == "all" else [n for n in gone if is_dem(n)] if delete == "dem" else []
+    deletions = sorted(n for n in remote if n not in local) if delete else []
     return uploads, deletions
 
 
@@ -158,8 +135,6 @@ def describe_changes(old: dict | None, new: dict) -> list[str]:
         a, b = old["files"].get(name), new["files"].get(name)
         if a != b:
             lines.append(f"  {name}: {a or '-'} -> {b or '-'}")
-    if old.get("dem") != new.get("dem"):
-        lines.append(f"  dem: {old.get('dem') or '-'} -> {new.get('dem') or '-'}")
     return lines
 
 
@@ -203,7 +178,7 @@ class Bucket:
     def copy_prefix(self, source: str, dest: str):
         """Server-side copy (CopyObject / UploadPartCopy): nothing is downloaded."""
         self.aws("s3", "cp", f"s3://{self.bucket}/{source}", f"s3://{self.bucket}/{dest}", "--recursive", "--no-progress",
-                 "--exclude", "*", "--include", "*.pmtiles", "--include", "dem/*.bin", capture=False)
+                 "--exclude", "*", "--include", "*.pmtiles", capture=False)
 
 
 def local_files(build: Path) -> dict[str, Path]:
@@ -215,9 +190,9 @@ def local_files(build: Path) -> dict[str, Path]:
     return out
 
 
-def resolve(args: list[str], build: Path, local: dict[str, Path], dem: bool) -> list[str] | None:
+def resolve(args: list[str], build: Path, local: dict[str, Path]) -> list[str] | None:
     """Names below current/ of the files given on the command line (relative to the build or not); None for all."""
-    if not args and not dem:
+    if not args:
         return None
     names = []
     root = os.path.abspath(build)
@@ -226,10 +201,8 @@ def resolve(args: list[str], build: Path, local: dict[str, Path], dem: bool) -> 
         path = os.path.abspath(arg)
         name = Path(os.path.relpath(path, root)).as_posix() if path.startswith(root + os.sep) else arg
         if name not in local:
-            raise SystemExit(f"not in {build}: {arg} (give a path below it, such as climats.pmtiles or dem/123_456.bin)")
+            raise SystemExit(f"not in {build}: {arg} (give a path below it, such as climats.pmtiles)")
         names.append(name)
-    if dem:
-        names += [n for n in local if is_dem(n)]
     return sorted(set(names))
 
 
@@ -256,7 +229,7 @@ def init_current(bucket: Bucket, version: str, dry_run: bool) -> int:
     print(f"copy {len(objects)} objects ({sum(r.size for r in objects.values()) / 1e9:.1f} GB) "
           f"r2://{bucket.bucket}/{source} -> {PREFIX}, server-side")
     if dry_run:
-        print(f"dry run: initial revisions.json would list {sum(n.endswith('.pmtiles') for n in objects)} archives and dem")
+        print(f"dry run: initial revisions.json would list {len(objects)} archives")
         return 0
     bucket.copy_prefix(source, PREFIX)
     copied = bucket.list(PREFIX)
@@ -266,7 +239,7 @@ def init_current(bucket: Bucket, version: str, dry_run: bool) -> int:
         return 1
     revisions = next_revisions(None, copied, set())
     write_revisions(bucket, revisions)
-    print(f"wrote {PREFIX}{REVISIONS}: {len(revisions['files'])} archives, dem {revisions.get('dem')}")
+    print(f"wrote {PREFIX}{REVISIONS}: {len(revisions['files'])} archives")
     return 0
 
 
@@ -276,9 +249,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--endpoint", required=True)
     ap.add_argument("--build", default=".data/build")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--dem", action="store_true", help="every dem/*.bin, compared like the named files")
     ap.add_argument("--delete", action="store_true",
-                    help="remove current/ objects missing locally: all of them without file arguments, else dem/ with --dem")
+                    help="remove current/ archives missing locally")
     ap.add_argument("--force", action="store_true", help="upload the selection even where R2 holds the same bytes")
     ap.add_argument("--init-current", metavar="VERSION", help="copy v/VERSION/ to an empty current/ instead")
     ap.add_argument("files", nargs="*")
@@ -289,17 +261,17 @@ def main(argv: list[str] | None = None) -> int:
 
     build = Path(o.build)
     local = local_files(build)
-    wanted = resolve(o.files, build, local, o.dem)
+    wanted = resolve(o.files, build, local)
     remote = {n: r for n, r in bucket.list(PREFIX).items() if is_data(n)}
     old_text = bucket.read(PREFIX + REVISIONS)
     old = parse_revisions(old_text)
     if old_text is not None and old is None:
         print(f"warning: {PREFIX}{REVISIONS} is invalid; it is rebuilt from the bucket listing", file=sys.stderr)
     if o.delete and o.files:
-        raise SystemExit("--delete compares the whole build (or dem/ with --dem); do not name files")
+        raise SystemExit("--delete compares the whole build; do not name files")
     if not local:
-        raise SystemExit(f"no *.pmtiles or dem/*.bin in {build}")
-    uploads, deletions = plan(local, remote, wanted, ("dem" if o.dem else "all") if o.delete else "", o.force)
+        raise SystemExit(f"no *.pmtiles in {build}")
+    uploads, deletions = plan(local, remote, wanted, o.delete, o.force)
     print(f"{len(wanted if wanted is not None else local)} local files checked against r2://{o.bucket}/{PREFIX} "
           f"({len(remote)} objects): {len(uploads)} to upload, {len(deletions)} to delete")
     for name in uploads:
@@ -326,7 +298,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     for name in uploads:
-        bucket.upload(local[name], PREFIX + name, CONTENT_TYPES[Path(name).suffix])
+        bucket.upload(local[name], PREFIX + name, CONTENT_TYPE)
     for name in deletions:
         bucket.delete(PREFIX + name)
     # The listing, not the prediction: ETags are what R2 actually stored.

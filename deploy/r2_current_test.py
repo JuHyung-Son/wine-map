@@ -90,8 +90,7 @@ def revisions(bucket):
 FILES = {
     "climats.pmtiles": b"climats v1",
     "france-terrain/beaujolais.pmtiles": b"beaujolais terrain v1, several parts",
-    "dem/1_2.bin": b"dem a",
-    "dem/3_4.bin": b"dem b",
+    "dem/1_2.bin": b"elevation for the Go server only",
 }
 
 
@@ -122,34 +121,22 @@ class Revisions(unittest.TestCase):
         self.assertNotEqual(rc.revision(a), rc.revision(rc.Remote(10, "abd")))
         self.assertRegex(rc.revision(a), r"^[0-9a-f]{12}$")
 
-    def test_dem_revision_changes_with_any_file(self):
-        base = {"dem/1_2.bin": rc.Remote(5, "a"), "dem/3_4.bin": rc.Remote(5, "b"), "x.pmtiles": rc.Remote(1, "x")}
-        rev = rc.dem_revision(base)
-        self.assertEqual(rev, rc.dem_revision(dict(reversed(base.items()))))
-        self.assertEqual(rev, rc.dem_revision({**base, "x.pmtiles": rc.Remote(2, "y")}))
-        self.assertNotEqual(rev, rc.dem_revision({**base, "dem/1_2.bin": rc.Remote(5, "c")}))
-        self.assertNotEqual(rev, rc.dem_revision({**base, "dem/5_6.bin": rc.Remote(5, "d")}))
-        self.assertNotEqual(rev, rc.dem_revision({k: v for k, v in base.items() if k != "dem/3_4.bin"}))
-        self.assertIsNone(rc.dem_revision({"x.pmtiles": rc.Remote(1, "x")}))
-
     def test_next_revisions_changes_only_touched_entries(self):
-        remote = {"a.pmtiles": rc.Remote(1, "a2"), "b.pmtiles": rc.Remote(1, "b2"), "dem/1_2.bin": rc.Remote(1, "d2")}
-        old = {"schema": 1, "files": {"a.pmtiles": "old-a", "b.pmtiles": "old-b", "gone.pmtiles": "old-g"}, "dem": "old-d"}
+        remote = {"a.pmtiles": rc.Remote(1, "a2"), "b.pmtiles": rc.Remote(1, "b2")}
+        old = {"schema": 1, "files": {"a.pmtiles": "old-a", "b.pmtiles": "old-b", "gone.pmtiles": "old-g"}}
         new = rc.next_revisions(old, remote, {"a.pmtiles"})
-        self.assertEqual(new, {"schema": 1, "files": {"a.pmtiles": rc.revision(remote["a.pmtiles"]), "b.pmtiles": "old-b", "gone.pmtiles": "old-g"}, "dem": "old-d"})
-        new = rc.next_revisions(old, remote, {"gone.pmtiles", "dem/9_9.bin"})
+        self.assertEqual(new, {"schema": 1, "files": {"a.pmtiles": rc.revision(remote["a.pmtiles"]), "b.pmtiles": "old-b", "gone.pmtiles": "old-g"}})
+        new = rc.next_revisions(old, remote, {"gone.pmtiles"})
         self.assertNotIn("gone.pmtiles", new["files"])
-        self.assertEqual(new["dem"], rc.dem_revision(remote))
         full = rc.next_revisions(None, remote, set())
         self.assertEqual(set(full["files"]), {"a.pmtiles", "b.pmtiles"})
-        self.assertEqual(full["dem"], rc.dem_revision(remote))
 
     def test_parse_revisions(self):
         self.assertIsNone(rc.parse_revisions(None))
         self.assertIsNone(rc.parse_revisions("{"))
         self.assertIsNone(rc.parse_revisions('{"schema": 2, "files": {}}'))
         self.assertEqual(rc.parse_revisions('{"schema": 1, "files": {"a.pmtiles": "x", "b": 1}, "dem": "d"}'),
-                         {"schema": 1, "files": {"a.pmtiles": "x"}, "dem": "d"})
+                         {"schema": 1, "files": {"a.pmtiles": "x"}})
 
 
 class Main(unittest.TestCase):
@@ -167,10 +154,9 @@ class Main(unittest.TestCase):
 
     def test_first_upload(self):
         self.assertEqual(set(self.first["files"]), {"climats.pmtiles", "france-terrain/beaujolais.pmtiles"})
-        self.assertIn("dem", self.first)
+        self.assertFalse([k for k in self.bucket.objects if "dem/" in k])
         self.assertEqual(self.bucket.meta["current/revisions.json"], ("application/json", "public, max-age=60"))
         self.assertEqual(self.bucket.meta["current/climats.pmtiles"][0], "application/vnd.pmtiles")
-        self.assertEqual(self.bucket.meta["current/dem/1_2.bin"][0], "application/octet-stream")
 
     def test_unchanged_build_sends_nothing(self):
         code, out = run(self.bucket, self.build)
@@ -189,7 +175,6 @@ class Main(unittest.TestCase):
         new = revisions(self.bucket)
         self.assertNotEqual(new["files"]["climats.pmtiles"], self.first["files"]["climats.pmtiles"])
         self.assertEqual(new["files"]["france-terrain/beaujolais.pmtiles"], self.first["files"]["france-terrain/beaujolais.pmtiles"])
-        self.assertEqual(new["dem"], self.first["dem"])
 
     def test_dry_run_predicts_the_revisions_written(self):
         self.build.write("france-terrain/beaujolais.pmtiles", b"beaujolais terrain v2, several more parts")
@@ -204,34 +189,17 @@ class Main(unittest.TestCase):
 
     def test_named_files_only(self):
         self.build.write("climats.pmtiles", b"climats v2!")
-        self.build.write("dem/1_2.bin", b"dem a v2")
+        self.build.write("france-terrain/beaujolais.pmtiles", b"beaujolais terrain v2")
         run(self.bucket, self.build, str(self.build.root / "climats.pmtiles"))
         self.assertEqual(self.bucket.writes, ["current/climats.pmtiles", "current/revisions.json"])
-        self.assertEqual(revisions(self.bucket)["dem"], self.first["dem"])
-        self.bucket.writes.clear()
-        run(self.bucket, self.build, "--dem")
-        self.assertEqual(self.bucket.writes, ["current/dem/1_2.bin", "current/revisions.json"])
-        self.assertNotEqual(revisions(self.bucket)["dem"], self.first["dem"])
         with self.assertRaises(SystemExit):
             run(self.bucket, self.build, "missing.pmtiles")
 
-    def test_new_dem_file_bumps_dem(self):
-        self.build.write("dem/5_6.bin", b"dem c")
-        run(self.bucket, self.build)
-        self.assertEqual(self.bucket.writes, ["current/dem/5_6.bin", "current/revisions.json"])
-        self.assertNotEqual(revisions(self.bucket)["dem"], self.first["dem"])
-        self.assertEqual(revisions(self.bucket)["files"], self.first["files"])
-
     def test_files_missing_locally_are_kept_unless_delete(self):
         self.build.remove("climats.pmtiles")
-        self.build.remove("dem/3_4.bin")
         run(self.bucket, self.build)
         self.assertEqual(self.bucket.writes, [])
         self.assertIn("current/climats.pmtiles", self.bucket.objects)
-        run(self.bucket, self.build, "--dem", "--delete")
-        self.assertEqual(self.bucket.writes, ["rm current/dem/3_4.bin", "current/revisions.json"])
-        self.assertIn("current/climats.pmtiles", self.bucket.objects)
-        self.bucket.writes.clear()
         run(self.bucket, self.build, "--delete")
         self.assertEqual(self.bucket.writes, ["rm current/climats.pmtiles", "current/revisions.json"])
         self.assertNotIn("climats.pmtiles", revisions(self.bucket)["files"])
@@ -260,7 +228,8 @@ class InitCurrent(unittest.TestCase):
         self.assertNotIn("current/notes.txt", bucket.objects)
         for k, v in source.items():
             self.assertEqual(bucket.objects[k], v)  # the source stays
-            self.assertEqual(bucket.objects["current/" + k[len("v/old/"):]], v)
+            if rc.is_data(k):
+                self.assertEqual(bucket.objects["current/" + k[len("v/old/"):]], v)
         self.assertEqual(set(revisions(bucket)["files"]), {"climats.pmtiles", "france-terrain/beaujolais.pmtiles"})
         # A build equal to the copy then sends nothing.
         bucket.writes.clear()

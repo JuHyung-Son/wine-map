@@ -3,6 +3,7 @@
 //	pipeline dem   -src <asc dir> -out <bin dir>      convert RGE ALTI 5 m tiles
 //	pipeline build -inao <shp base> -dem <bin dir> -out <dir>
 //	pipeline france-terrain -region <id> -dem <bin dir> [-land ne_10m_land.geojson] -out <dir>
+//	pipeline analysis -dem <bin dir> -out <dir>       slope.pmtiles and aspect.pmtiles
 //	pipeline vineyards -data <build dir> -content <content dir> [-out <file>]
 //
 // build writes climats.pmtiles (vector), terrain.pmtiles (Terrarium PNG)
@@ -33,7 +34,7 @@ func main() {
 	// is shared.
 	debug.SetMemoryLimit(2 << 30)
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: pipeline dem|build|extras|geography|france|france-terrain|vineyards [flags]")
+		fmt.Fprintln(os.Stderr, "usage: pipeline dem|build|analysis|extras|geography|france|france-terrain|vineyards [flags]")
 		os.Exit(2)
 	}
 	var err error
@@ -54,6 +55,12 @@ func main() {
 		out := fs.String("out", ".data/build", "output directory (writes france-terrain/<region>.pmtiles)")
 		_ = fs.Parse(os.Args[2:])
 		err = buildFranceTerrain(*region, *demDir, *franceIndex, *champagneIndex, *land, *out)
+	case "analysis":
+		fs := flag.NewFlagSet("analysis", flag.ExitOnError)
+		demDir := fs.String("dem", ".data/build/dem", "converted DEM directory")
+		out := fs.String("out", ".data/build", "output directory (writes slope.pmtiles and aspect.pmtiles)")
+		_ = fs.Parse(os.Args[2:])
+		err = buildAnalysis(*demDir, *out, analysisBounds)
 	case "vineyards":
 		fs := flag.NewFlagSet("vineyards", flag.ExitOnError)
 		data := fs.String("data", ".data/build", "build directory with us-vineyards/<region>.geojson")

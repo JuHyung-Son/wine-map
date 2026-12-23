@@ -68,13 +68,13 @@ export async function encodeTerrarium(v: Float32Array, size: number): Promise<Ui
     pixels[3 * i + 1] = g;
     pixels[3 * i + 2] = Math.min(255, Math.round((e - r * 256 - g) * 256));
   }
-  return encodePNG(pixels, size, 3);
+  return encodePNG(pixels, size);
 }
 
-/** Square 8-bit PNG, RGB (3 channels) or RGBA (4). */
-export async function encodePNG(pixels: Uint8Array, size: number, channels: 3 | 4): Promise<Uint8Array<ArrayBuffer>> {
-  const stride = size * channels;
-  // "Up" filter: rows of upsampled terrain and of flat colours are close to the one above, so this compresses well in one pass.
+/** Square 8-bit RGB PNG. */
+async function encodePNG(pixels: Uint8Array, size: number): Promise<Uint8Array<ArrayBuffer>> {
+  const stride = size * 3;
+  // "Up" filter: rows of upsampled terrain are close to the one above, so this compresses well in one pass.
   const raw = new Uint8Array(size * (stride + 1));
   for (let r = 0; r < size; r++) {
     const at = r * (stride + 1);
@@ -85,7 +85,7 @@ export async function encodePNG(pixels: Uint8Array, size: number, channels: 3 | 
   const view = new DataView(header.buffer);
   view.setUint32(0, size);
   view.setUint32(4, size);
-  header.set([8, channels === 3 ? 2 : 6], 8);
+  header.set([8, 2], 8);
   return concat([
     Uint8Array.from(SIGNATURE),
     chunk("IHDR", header),

@@ -1,20 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import worker, { type Env } from "../src/index";
 import { forgetRevisions, parseRevisions } from "../src/revisions";
-import { archive, FakeBucket, FakeCache, goldenFiles, gzip } from "./fixtures";
+import { archive, FakeBucket, FakeCache, gzip } from "./fixtures";
 
 const HOST = "https://tiles.winegis.com";
 const STATIC = "public, max-age=600, s-maxage=604800";
 const MVT = await gzip("vector tile");
 const NEW_MVT = await gzip("the replaced vector tile");
 const GEO = await gzip("geography tile");
-const SLOPE = "/current/tiles/slope/14/8418/5752.png"; // inside the golden elevation files
-const FILES = goldenFiles();
+const PNG = new TextEncoder().encode("slope or aspect PNG");
 
 let bucket: FakeBucket;
 let cache: FakeCache;
 let run = 0;
-/** Directories and grid listings stay in module memory, so each test uses its own revisions. */
+/** Directories stay in module memory, so each test uses its own revisions. */
 let rev: (name: string) => string;
 
 async function call(path: string, init: RequestInit = {}) {
@@ -26,8 +25,8 @@ async function call(path: string, init: RequestInit = {}) {
 }
 const bytes = async (res: Response) => new Uint8Array(await res.arrayBuffer());
 const reads = (key: string) => bucket.getsOf.get(key) ?? 0;
-const putRevisions = (files: Record<string, string>, dem?: string) =>
-  bucket.put("current/revisions.json", new TextEncoder().encode(JSON.stringify({ schema: 1, files, ...(dem ? { dem } : {}) })));
+const putRevisions = (files: Record<string, string>) =>
+  bucket.put("current/revisions.json", new TextEncoder().encode(JSON.stringify({ schema: 1, files })));
 const vector = (tile: Uint8Array) => archive({ tiles: { "5/16/11": tile }, type: "mvt", minZoom: 5, maxZoom: 14 });
 const sleep = (ms: number) => vi.setSystemTime(Date.now() + ms);
 
@@ -43,8 +42,10 @@ beforeEach(async () => {
   bucket.put("current/climats.pmtiles", await vector(MVT));
   bucket.put("current/geography/piemonte-mga.pmtiles", await archive({ tiles: { "7/66/44": GEO }, type: "mvt", minZoom: 7, maxZoom: 14 }));
   bucket.put("v/old/climats.pmtiles", await vector(MVT));
-  for (const [name, data] of FILES) bucket.put(`current/dem/${name}`, data);
-  putRevisions({ "climats.pmtiles": rev("c"), "geography/piemonte-mga.pmtiles": rev("g") }, rev("d"));
+  for (const kind of ["slope", "aspect"]) {
+    bucket.put(`current/${kind}.pmtiles`, await archive({ tiles: { "14/8418/5752": PNG }, type: "png", minZoom: 10, maxZoom: 16 }));
+  }
+  putRevisions({ "climats.pmtiles": rev("c"), "geography/piemonte-mga.pmtiles": rev("g"), "slope.pmtiles": rev("s"), "aspect.pmtiles": rev("a") });
 });
 
 afterEach(() => {
@@ -52,7 +53,7 @@ afterEach(() => {
 });
 
 describe("/current/", () => {
-  it("serves tiles and tile.json from current/ with seven days in shared caches, slope and aspect without", async () => {
+  it("serves tiles and tile.json from current/ with seven days in shared caches", async () => {
     const tile = await call("/current/tiles/climats/5/16/11.mvt");
     expect(tile.status).toBe(200);
     expect(await bytes(tile)).toEqual(MVT);
@@ -64,7 +65,9 @@ describe("/current/", () => {
     for (const kind of ["slope", "aspect"]) {
       const png = await call(`/current/tiles/${kind}/14/8418/5752.png`);
       expect([png.status, png.headers.get("Content-Type")]).toEqual([200, "image/png"]);
-      expect([png.headers.get("Cache-Control"), png.headers.get("Cloudflare-CDN-Cache-Control")]).toEqual(["public, max-age=600", "no-store"]);
+      expect([png.headers.get("Cache-Control"), png.headers.get("Cloudflare-CDN-Cache-Control")]).toEqual([STATIC, null]);
+      expect(await bytes(png)).toEqual(PNG);
+      expect((await call(`/current/tiles/${kind}/14/2621/6333.png`)).status).toBe(204); // Napa: outside the archive
     }
     for (const res of [tile, geo, json]) {
       expect(res.headers.get("Cache-Control")).toBe(STATIC);
@@ -76,14 +79,16 @@ describe("/current/", () => {
     // Edge entries: keyed by revision, stored long, delivered with the browser lifetime.
     expect([...cache.entries.keys()].sort()).toEqual([
       `${HOST}/__worker/current-revisions`,
-      `${HOST}/current/tiles/aspect/14/8418/5752?rev=${rev("d")}`,
+      `${HOST}/current/tiles/aspect/14/2621/6333?rev=${rev("a")}`,
+      `${HOST}/current/tiles/aspect/14/8418/5752?rev=${rev("a")}`,
       `${HOST}/current/tiles/climats/5/16/11?rev=${rev("c")}`,
       `${HOST}/current/tiles/climats/tile.json?rev=${rev("c")}`,
       `${HOST}/current/tiles/italy-geography/piemonte-mga/7/66/44?rev=${rev("g")}`,
-      `${HOST}/current/tiles/slope/14/8418/5752?rev=${rev("d")}`,
+      `${HOST}/current/tiles/slope/14/2621/6333?rev=${rev("s")}`,
+      `${HOST}/current/tiles/slope/14/8418/5752?rev=${rev("s")}`,
     ]);
     expect(cache.entries.get(`${HOST}/current/tiles/climats/5/16/11?rev=${rev("c")}`)!.headers.get("Cache-Control")).toBe(STATIC);
-    expect(cache.entries.get(`${HOST}/current/tiles/slope/14/8418/5752?rev=${rev("d")}`)!.headers.get("Cache-Control")).toBe("public, max-age=31536000");
+    expect(cache.entries.get(`${HOST}/current/tiles/slope/14/8418/5752?rev=${rev("s")}`)!.headers.get("Cache-Control")).toBe(STATIC);
     const again = await call("/current/tiles/climats/5/16/11.mvt");
     expect([again.headers.get("Cache-Control"), again.headers.get("Cloudflare-CDN-Cache-Control")]).toEqual([STATIC, null]);
   });
@@ -138,7 +143,7 @@ describe("/current/", () => {
     // The upload script writes the data first, then revisions.json.
     bucket.put("current/climats.pmtiles", await vector(NEW_MVT));
     expect(await bytes(await call(climats))).toEqual(MVT); // still the cached tile of the old revision
-    putRevisions({ "climats.pmtiles": rev("c2"), "geography/piemonte-mga.pmtiles": rev("g") }, rev("d"));
+    putRevisions({ "climats.pmtiles": rev("c2"), "geography/piemonte-mga.pmtiles": rev("g") });
     sleep(30_000);
     expect(await bytes(await call(climats))).toEqual(MVT); // revisions are kept for a minute
     sleep(31_000);
@@ -160,36 +165,9 @@ describe("/current/", () => {
     cache.entries.clear();
     forgetRevisions();
     bucket.put("current/climats.pmtiles", await archive({ tiles: { "5/3/3": MVT, "5/16/11": NEW_MVT }, type: "mvt", minZoom: 5, maxZoom: 14 }));
-    putRevisions({ "climats.pmtiles": rev("c3") }, rev("d"));
+    putRevisions({ "climats.pmtiles": rev("c3") });
     expect(await bytes(await call("/current/tiles/climats/5/16/11.mvt"))).toEqual(NEW_MVT);
     expect(await bytes(await call("/current/tiles/climats/5/3/3.mvt"))).toEqual(MVT);
-  });
-
-  it("renders slope and aspect again, from a new file list, after the dem revision changes", async () => {
-    const before = await call(SLOPE);
-    expect(before.status).toBe(200);
-    const old = await bytes(before);
-    const lists = bucket.lists;
-    // Flat ground everywhere: a fully transparent slope tile.
-    for (const [name] of FILES) bucket.put(`current/dem/${name}`, new Uint8Array(new Int16Array(1000 * 1000).fill(1234).buffer));
-    sleep(61_000);
-    expect(await bytes(await call(SLOPE))).toEqual(old); // same revision: still the cached tile, nothing listed
-    expect(bucket.lists).toBe(lists);
-    putRevisions({ "climats.pmtiles": rev("c") }, rev("d2"));
-    sleep(61_000);
-    const after = await call(SLOPE);
-    expect(after.status).toBe(200);
-    expect(await bytes(after)).not.toEqual(old);
-    expect(bucket.lists).toBeGreaterThan(lists); // the grid was listed again for the new revision
-    expect(cache.entries.has(`${HOST}/current/tiles/slope/14/8418/5752?rev=${rev("d2")}`)).toBe(true);
-  });
-
-  it("drops removed dem files from the listing when the dem revision changes", async () => {
-    expect((await call(SLOPE)).status).toBe(200);
-    for (const [name] of FILES) bucket.delete(`current/dem/${name}`);
-    putRevisions({}, rev("d3"));
-    sleep(61_000);
-    expect((await call(SLOPE)).status).toBe(503);
   });
 });
 
@@ -221,18 +199,17 @@ describe("revisions.json", () => {
     expect(await bytes(res)).toEqual(MVT);
     expect(res.headers.get("Cache-Control")).toBe("public, max-age=600");
     expect(res.headers.get("Cloudflare-CDN-Cache-Control")).toBe("no-store");
-    expect((await call(SLOPE)).status).toBe(200);
     const entry = cache.entries.get(`${HOST}/current/tiles/climats/5/16/11?rev=unknown`);
     expect(entry?.headers.get("Cache-Control")).toBe("public, max-age=60");
     // Once it appears, the revisions in it are used after a minute.
-    putRevisions({ "climats.pmtiles": rev("c") }, rev("d"));
+    putRevisions({ "climats.pmtiles": rev("c") });
     sleep(61_000);
     await call("/current/tiles/climats/5/16/11.mvt");
     expect(cache.entries.has(`${HOST}/current/tiles/climats/5/16/11?rev=${rev("c")}`)).toBe(true);
   });
 
   it("parses only schema 1 and drops malformed revisions", () => {
-    expect(parseRevisions(JSON.stringify({ schema: 1, files: { "a.pmtiles": "abc", "b.pmtiles": 3, "c.pmtiles": "a/b" }, dem: "x y" })))
+    expect(parseRevisions(JSON.stringify({ schema: 1, files: { "a.pmtiles": "abc", "b.pmtiles": 3, "c.pmtiles": "a/b" }, dem: "written until slope.pmtiles" })))
       .toEqual({ files: { "a.pmtiles": "abc" } });
     expect(parseRevisions(JSON.stringify({ schema: 1, files: [] }))).toBeUndefined();
     expect(parseRevisions("null")).toBeUndefined();
@@ -288,7 +265,7 @@ describe("behind CloudFront", () => {
   it("answers concurrent requests when the revisions expire, with one new read", async () => {
     const burst = () => Promise.all(Array.from({ length: 50 }, () => call("/current/tiles/climats/5/16/11.mvt")));
     expect((await burst()).map((r) => r.status)).toEqual(Array(50).fill(200)); // new isolate: nothing to share yet
-    putRevisions({ "climats.pmtiles": rev("c4") }, rev("d"));
+    putRevisions({ "climats.pmtiles": rev("c4") });
     sleep(61_000);
     const before = reads("current/revisions.json");
     expect((await burst()).map((r) => r.status)).toEqual(Array(50).fill(200));
@@ -300,7 +277,7 @@ describe("behind CloudFront", () => {
 
   it("reads again after a few seconds when the refreshing request never finished", async () => {
     await call("/current/tiles/climats/5/16/11.mvt");
-    putRevisions({ "climats.pmtiles": rev("c5") }, rev("d"));
+    putRevisions({ "climats.pmtiles": rev("c5") });
     sleep(61_000);
     vi.spyOn(bucket, "get").mockImplementationOnce((() => new Promise(() => {})) as never);
     void call("/current/tiles/climats/5/16/11.mvt"); // cancelled

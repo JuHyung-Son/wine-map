@@ -31,8 +31,7 @@ export function resolveTilesOrigin(built = import.meta.env.VITE_TILES_ORIGIN as 
 }
 
 /**
- * Tiles the Worker serves: PMTiles archives, and slope and aspect, which it renders from the
- * elevation grid like our server does. Everything else under /tiles/ stays on our server; a new
+ * Tiles the Worker serves, all from PMTiles archives. Everything else under /tiles/ stays on our server; a new
  * endpoint has to be added here once its archive is uploaded.
  */
 const VECTOR = "climats|vineyards|lieuxdits|geology|hydro|bordeaux|rhone|rhone-lieuxdits|france|[a-z]+-vineyard-parcels|italy-geography/[a-z0-9-]+";

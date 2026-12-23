@@ -74,9 +74,6 @@ func TestExtrasAPI(t *testing.T) {
 			t.Errorf("%s tile.json %+v", name, tj)
 		}
 	}
-	if rec := get(t, h, "/tiles/slope/14/0/0", false); rec.Code == http.StatusNotFound {
-		t.Errorf("slope route lost")
-	}
 
 	// search reaches châteaux, Bordeaux appellations and lieux-dits
 	for q, want := range map[string]string{"lafite": "chateau", "pauillac": "bx", "포이약": "bx", "en champs": "lieudit"} {

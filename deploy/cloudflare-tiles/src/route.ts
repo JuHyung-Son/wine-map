@@ -1,13 +1,9 @@
-import type { Analysis } from "./analysis";
-
 /**
  * Tile URLs of the Go server (internal/server/server.go Handler), plus an optional prefix: /v/<data version>
  * (immutable) or /current (replaced in place, see revisions.ts). `prefix` is that URL prefix, "" for none.
  */
 export type Route =
   | { kind: "tile"; archive: string; key: string; prefix: string; z: string; x: string; y: string; minZoom: number; maxZoom: number }
-  /** Rendered tiles; `key` is the prefix of the elevation grid's objects. */
-  | { kind: "analysis"; archive: Analysis; key: string; prefix: string; z: string; x: string; y: string; minZoom: number; maxZoom: number }
   | { kind: "tilejson"; archive: string; key: string; prefix: string }
   | { kind: "file"; key: string; prefix: string }
   /** current/revisions.json itself, for debugging. */
@@ -20,7 +16,6 @@ const VERSION = /^\/v\/([A-Za-z0-9._-]{1,64})(\/.*)$/; // same rule as deploy/up
 const CURRENT_PATH = /^\/current(\/.*)$/;
 const FILE = new RegExp(`^/((?:${NAME}/)?${NAME}\\.pmtiles)$`);
 const TILEJSON = new RegExp(`^/tiles/(${NAME})/tile\\.json$`);
-const ANALYSIS_TILE = /^\/tiles\/(slope|aspect)\/([^/]+)\/([^/]+)\/([^/]+)$/;
 const TILE = new RegExp(`^/tiles/(${NAME})/([^/]+)/([^/]+)/([^/]+)$`);
 /** Two-segment archives: URL group -> R2 directory (the pipeline's directory names) and allowed zooms. */
 const GROUPS: Record<string, { dir: string; minZoom: number; maxZoom: number }> = {
@@ -42,8 +37,6 @@ export function parseRoute(pathname: string): Route | null {
   if (m) return { kind: "file", key: key(m[1]), prefix };
   m = path.match(TILEJSON);
   if (m) return { kind: "tilejson", archive: m[1], key: key(`${m[1]}.pmtiles`), prefix };
-  m = path.match(ANALYSIS_TILE);
-  if (m) return { kind: "analysis", archive: m[1] as Analysis, key: key("dem/"), prefix, z: m[2], x: m[3], y: m[4], minZoom: 10, maxZoom: 16 };
   m = path.match(TILE);
   if (m) return { kind: "tile", archive: m[1], key: key(`${m[1]}.pmtiles`), prefix, z: m[2], x: m[3], y: m[4], minZoom: 0, maxZoom: 22 };
   m = path.match(GROUP_TILE);
@@ -55,7 +48,7 @@ export function parseRoute(pathname: string): Route | null {
 }
 
 /** parseZXY of the Go server: whatever follows the first dot of y is ignored, so .mvt, .png and no extension are equal. */
-export function parseZXY(r: Extract<Route, { kind: "tile" | "analysis" }>): [number, number, number] | null {
+export function parseZXY(r: Extract<Route, { kind: "tile" }>): [number, number, number] | null {
   const parts = [r.z, r.x, r.y.split(".", 1)[0]];
   if (!parts.every((p) => /^\d{1,10}$/.test(p))) return null;
   const [z, x, y] = parts.map(Number);
