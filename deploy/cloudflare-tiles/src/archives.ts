@@ -17,6 +17,8 @@ export const ATTRIBUTION: Record<string, string> = {
   "tuscany-vineyard-parcels": "Regione Toscana · ARTEA, Vigneti 2025 (CC BY)",
   "portugal-vineyard-parcels": "IFAP iSIP 2026 (CC BY 4.0)",
   "california-vineyard-parcels": "California DWR Statewide Crop Mapping 2023 · Land IQ",
+  slope: "IGN RGE ALTI",
+  aspect: "IGN RGE ALTI",
   terrain: "IGN RGE ALTI",
   "bordeaux-terrain": "IGN RGE ALTI",
   "france-terrain-unified": "IGN RGE ALTI",

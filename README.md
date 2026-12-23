@@ -56,6 +56,7 @@ npm --prefix web run verify -- --base http://127.0.0.1:8090
 export TMPDIR="$PWD/.tmp"
 go run ./cmd/pipeline dem     # ASC -> .data/build/dem/*.bin (int16 dm, 부서 경계 타일 병합)
 go run ./cmd/pipeline build   # -> .data/build/{climats.json,climats.pmtiles,terrain.pmtiles}
+go run ./cmd/pipeline analysis # dem -> .data/build/{slope,aspect}.pmtiles (경사·향 레이어, 16코어에서 약 20분)
 go test ./...                 # 빌드 결과 검증 포함 (결과 없으면 skip)
 go run ./cmd/pipeline extras  # 원본을 준비한 뒤 실행. -only로 단계 선택
 ```
@@ -65,6 +66,7 @@ go run ./cmd/pipeline extras  # 원본을 준비한 뒤 실행. -only로 단계 
 - `climats.json` — 클리마 870개(INAO 843 + 샤블리 1er 추정 27): 등급·마을·지역·별칭·면적·고도·경사·향·중심점·bbox
 - `climats.pmtiles` — 벡터 z5–14, 레이어 `aoc`(면, `id` `g`=등급 0–3 `s`=정렬키), `outline`(공유 변 제거한 경계), `label`(점, `n` 이름)
 - `terrain.pmtiles` — Terrarium PNG 512px, z5–11 전역 + z12–13 마을급 이상 주변
+- `slope.pmtiles`·`aspect.pmtiles` — 경사 6단계·향 8방위 PNG 256px, z10–16. 5 m DEM이 있는 도 중 지도의 `ANALYSIS_BOUNDS` 안쪽만. 없으면 로컬에서 두 레이어만 비어 보인다
 - `lieuxdits.json`/`.pmtiles` — 마을급 이상 구역에 20% 이상 걸친 지적도 lieu-dit 3,075개: 주 소속(`main`, 10 m 격자 겹침 비율 `overlaps`), 같은 이름 INAO 클리마(`climat`), 지형 통계, 지질 상위 3. 레이어 `ld`·`ld_line`·`ld_label`(`g` 등급, `c` 클리마 일치), z11–14
 - `geology.json`/`.pmtiles` — BD Charm-50 범례(`legend`: 원문·암상 `lith`·한국어 `ko`·색), 클리마별 지질 상위 3(`climats`). 레이어 `geol`(`n` 범례, `k` 암상, `c` 색), z10–14. 1:5만 지표 지질이라 붕적층이 기반암을 덮은 곳은 붕적층으로 나온다
 - `hydro.pmtiles` — `river`(`n` 이름, `i` 중요도 1–6), `water`(수면 0.1 ha 이상), z6–14
@@ -384,6 +386,7 @@ go run ./cmd/server
   python3 scripts/fetch_rhone_sources.py hydro
   python3 scripts/fetch_rhone_sources.py dem  # 7zz 필요, 수 GB 다운로드·압축 해제
   go run ./cmd/pipeline dem
+  go run ./cmd/pipeline analysis  # 경사·향 레이어
   go run ./cmd/pipeline extras -only geology,hydro,rhone,rhone-lieuxdits,terrain
   uv run scripts/build_rhone_outlines.py  # 론 선택 강조용 표시 요약선
   ```
