@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:18093';
 const browser=await launch(),page=await browser.newPage({viewport:{width:1440,height:1000}});
 try {
@@ -23,7 +23,7 @@ try {
  await page.getByRole('checkbox').first().check();
  await page.getByRole('button',{name:'레이어',exact:true}).click();
  await page.getByRole('list',{name:'AVA 범례',exact:true}).waitFor();
- await page.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(page, 'en');
  assert.doesNotMatch(await page.locator('.legends').innerText(),/[가-힣]/);
  await page.setViewportSize({width:390,height:844});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

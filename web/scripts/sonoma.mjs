@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:18093';
 const b=await launch(), p=await b.newPage({viewport:{width:1440,height:1000}});
 const errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -33,7 +33,7 @@ try {
   const {results}=await(await p.request.get(base+'/api/search?q='+encodeURIComponent(query)+'&limit=30')).json();
   assert.ok(results.some(r=>r.type==='vineyard'),query);
  }
- await p.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(p, 'en');
  await p.getByRole('radio',{name:'Sonoma',exact:true}).waitFor();
  await p.setViewportSize({width:390,height:844});
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

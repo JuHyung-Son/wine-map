@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:8090';
 const report=JSON.parse(readFileSync(new URL('../../docs/us-vineyard-registration-2026-10-20.json',import.meta.url)));
 for(const row of report.vineyards){
@@ -27,12 +27,12 @@ try{
  await panel.getByRole('button',{name:'닫기',exact:true}).click();await p.mouse.click(hit.x,hit.y);
  await panel.getByRole('heading',{name:'Jessie Vineyard',exact:true}).waitFor();
  await p.screenshot({path:'.tmp/shots/registered-jessie.png'});
- await p.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(p, 'en');
  assert.match(await p.getByLabel('Vineyard area details').innerText(),/Not a surveyed GPS point/);
  await p.setViewportSize({width:390,height:844});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await p.screenshot({path:'.tmp/shots/registered-jessie-mobile.png'});
  await p.setViewportSize({width:1440,height:1000});
- await p.getByRole('button',{name:'한국어',exact:true}).click();
+ await chooseLanguage(p, 'ko');
  for(const id of ['named-drake-estate-vineyard','named-charles-heintz-vineyard','named-amber-ridge-vineyard','named-powder-house','named-quicksilver-vineyard','named-branding-iron-vineyard','named-element-28','named-kistler-vineyard','named-jackass-hill']){
   const row=report.vineyards.find(v=>v.id===id);assert.ok(row,id);
   await search.fill(row.name);

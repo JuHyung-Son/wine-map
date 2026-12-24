@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:8092';
 const producers=JSON.parse(readFileSync(new URL('../../content/producers.json',import.meta.url))).filter(p=>p.region==='champagne');
 const browser=await launch();
@@ -18,7 +18,7 @@ try {
   await page.locator('.place h2').filter({hasText:'Paul Déthune'}).waitFor();
   await page.locator('.cuvees button').filter({hasText:'Blanc de Noirs NV Grand Cru'}).click();
   await page.getByLabel('뀌베 정보').getByRole('heading',{name:'Blanc de Noirs NV Grand Cru',exact:true}).waitFor();
-  await page.getByRole('button',{name:'English',exact:true}).click();
+  await chooseLanguage(page, 'en');
   await page.waitForFunction(()=>document.documentElement.lang==='en');
   assert.doesNotMatch(await page.locator('.place').innerText(),/[가-힣]/);
   await page.screenshot({path:`.tmp/shots/champagne-content-${viewport.width}.png`});

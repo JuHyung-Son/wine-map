@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:8090';
 const report=JSON.parse(readFileSync(new URL('../../docs/us-vineyard-county-links-2026-10-20.json',import.meta.url)));
 const fc=await (await fetch(base+'/api/us-vineyards/napa')).json();
@@ -24,7 +24,7 @@ try{
  assert.match(await panel.innerText(),/해당 밭 전체·실제 식재 범위·지적 필지·소유 경계와 다를 수/);
  await p.waitForFunction(()=>window.__map.isStyleLoaded()&&!window.__map.isMoving()&&window.__map.queryRenderedFeatures({layers:['vineyard-line']}).some(f=>f.properties.catalog_id==='named-kronos-vineyard'));
  await p.screenshot({path:'.tmp/shots/county-kronos.png'});
- await p.getByRole('button',{name:'English',exact:true}).click();assert.match(await p.getByLabel('Vineyard area details').innerText(),/ownership/);
+ await chooseLanguage(p, 'en');assert.match(await p.getByLabel('Vineyard area details').innerText(),/ownership/);
  await p.setViewportSize({width:390,height:844});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await p.screenshot({path:'.tmp/shots/county-kronos-mobile.png'});assert.deepEqual(errors,[]);
  console.log(`PASS: ${report.vineyards.length} county identities, polygon/canonical joins, historic-name rejection; KO/EN limitation and mobile`);

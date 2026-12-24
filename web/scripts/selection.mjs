@@ -1,7 +1,7 @@
 // Local regression: retained selection geometry, producer visibility, close/reset and style changes.
 import assert from 'node:assert/strict';
 import {mkdirSync,readFileSync} from 'node:fs';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:8090';
 const browser=await launch(),errors=[];
 mkdirSync('.tmp/shots/selection',{recursive:true});
@@ -82,7 +82,7 @@ try {
   console.log('PASS geographic zoom-out',origin,name);
  }
  for(const [width,lang,query] of [[1440,'ko','Cristom'],[390,'en','Bethel Heights']]){
-  if(lang==='en')await page.getByRole('button',{name:'English',exact:true}).click();
+  if(lang==='en')await chooseLanguage(page, 'en');
   await page.setViewportSize({width,height:width===390?844:1000});
   await search.fill(query);
   const entries=await(await page.request.get(base+'/api/search?q='+encodeURIComponent(query))).json();

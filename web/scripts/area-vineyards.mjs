@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:18101';
 const report=JSON.parse(readFileSync(new URL('../../docs/us-vineyard-area-estimates-2026-10-20.json',import.meta.url)));
 const expectedBounds=point=>{const [x,y]=point.lonlat,dy=point.uncertainty_m/111320,dx=dy/Math.cos(y*Math.PI/180);return[x-dx,y-dy,x+dx,y+dy]};
@@ -40,7 +40,7 @@ try{
   const point=report.vineyards.find(r=>r.id==='named-park-avenue').locations[i];
   await p.waitForFunction(id=>window.__map.queryRenderedFeatures({layers:['vineyard-dot']}).some(f=>f.properties.id===id),point.geometry_id);
  }
- await p.getByRole('button',{name:'English',exact:true}).click();const en=p.getByLabel('Vineyard area details');assert.match(await en.innerText(),/Location unverified: candidate-area estimate/);assert.doesNotMatch(await en.innerText(),/[가-힣]/);
+ await chooseLanguage(p, 'en');const en=p.getByLabel('Vineyard area details');assert.match(await en.innerText(),/Location unverified: candidate-area estimate/);assert.doesNotMatch(await en.innerText(),/[가-힣]/);
  await p.setViewportSize({width:390,height:844});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await p.screenshot({path:'.tmp/shots/area-park-mobile.png'});
  await p.reload();await p.waitForFunction(()=>window.__map?.isStyleLoaded());assert.equal(await p.evaluate(()=>document.documentElement.lang),'en');
  assert.deepEqual(errors,[]);

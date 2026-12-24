@@ -1,7 +1,7 @@
 // Local regression: vineyard control, metric producer cutoff, summary outlines and export recovery.
 import assert from 'node:assert/strict';
 import {mkdirSync,readFileSync} from 'node:fs';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 import {selectRegion} from './region-navigation.mjs';
 const base=process.argv[2]??'http://127.0.0.1:8090';assert.match(base,/^http:\/\/127\.0\.0\.1:/);
 const out='.tmp/shots/map-visibility';mkdirSync(out,{recursive:true});
@@ -122,7 +122,7 @@ try{
  assert.equal(readFileSync(await file.path()).toString('ascii',1,4),'PNG');
  await page.keyboard.press('Escape');console.log('PASS capture blocks active error, recovers after style reload and downloads real PNG');
 
- await page.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(page, 'en');
  await page.setViewportSize({width:390,height:844});
  await page.waitForFunction(()=>document.documentElement.lang==='en');
  await page.evaluate(()=>{window.__map.jumpTo({zoom:10});});

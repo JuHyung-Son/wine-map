@@ -1,6 +1,6 @@
 // AVA boundary, selection, locale and terrain regression. Local by default.
 import { selectRegion, switchInDrawer } from './region-navigation.mjs';
-import { launch } from './browser.mjs';
+import { chooseLanguage, launch } from './browser.mjs';
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 const base=process.argv[2]??'http://127.0.0.1:18093';
@@ -49,9 +49,9 @@ try {
   await page.getByRole('radio',{name:'위성',exact:true}).click();
   await page.keyboard.press('Escape');
   await page.waitForFunction(()=>window.__map.getSource('world-imagery'));
-  await page.getByRole('button',{name:'English',exact:true}).click();
+  await chooseLanguage(page, 'en');
   assert.ok(!(await page.locator('.place').innerText()).match(/[가-힣]/),'English AVA panel');
-  await page.getByRole('button',{name:'한국어',exact:true}).click();
+  await chooseLanguage(page, 'ko');
   await page.getByRole('button',{name:'☆ 저장',exact:true}).click();
   assert.ok(await page.getByRole('button',{name:'★ 저장됨',exact:true}).isVisible());
   if(index.terrain_regions) {

@@ -1,7 +1,7 @@
 // English producer/wine details, label lookup, language switching and mobile.
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
-import { launch } from "./browser.mjs";
+import { chooseLanguage, launch } from "./browser.mjs";
 const base=process.argv[2]??"http://127.0.0.1:8090";
 assert.ok(['127.0.0.1','localhost'].includes(new URL(base).hostname),'Use a local server');
 const browser=await launch();
@@ -31,10 +31,10 @@ try {
  assert.match(await page.locator('.place').innerText(),/Current availability/);
  await page.waitForFunction(()=>!window.__map.isMoving());
  const camera=await page.evaluate(()=>window.__map.getCenter().toArray());
- await page.getByRole('button',{name:'한국어',exact:true}).click();
+ await chooseLanguage(page, 'ko');
  await page.locator('html[lang=ko]').waitFor();
  assert.equal(await page.locator('html').getAttribute('lang'),'ko');assert.match(await page.locator('.place').innerText(),/현재 판매/);
- await page.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(page, 'en');
  assert.match(await page.locator('.place h2').innerText(),/Chapelle-Chambertin/);
  const after=await page.evaluate(()=>window.__map.getCenter().toArray());
  assert.ok(Math.abs(after[0]-camera[0])<0.01 && Math.abs(after[1]-camera[1])<0.01);
@@ -61,8 +61,8 @@ try {
  await mobile.goto(base+'/?debug');await mobile.waitForFunction(()=>!!window.__map);
  assert.equal(await mobile.locator('html').getAttribute('lang'),'en');
  await mobile.locator('.region-explore').click();
- await mobile.getByRole('button',{name:'한국어',exact:true}).click();
- await mobile.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(mobile, 'ko');
+ await chooseLanguage(mobile, 'en');
  await english(mobile);
  await mobile.keyboard.press('Escape');
  assert.ok(await mobile.locator('.maplibregl-ctrl-zoom-in').isVisible());

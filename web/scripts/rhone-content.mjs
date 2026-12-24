@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:8092';
 const producers=JSON.parse(readFileSync(new URL('../../content/producers.json',import.meta.url))).filter(p=>p.region==='rhone');
 const browser=await launch();
@@ -40,7 +40,7 @@ try {
   await p.locator('.cuvees button').filter({hasText:/^Cornas$/}).click();
   await p.getByLabel('뀌베 정보').getByText('2차 자료 포함',{exact:true}).waitFor();
   if(width===390) await p.getByRole('button',{name:/지역 탐색/}).click();
-  await p.getByRole('button',{name:'English',exact:true}).click();
+  await chooseLanguage(p, 'en');
   if(width===390) await p.keyboard.press('Escape');
   await p.locator('.place').getByText('Includes secondary sources',{exact:true}).waitFor();
   const panel=p.locator('.place');assert.doesNotMatch(await panel.evaluate(el=>{const c=el.cloneNode(true);c.querySelectorAll('.place-ko').forEach(n=>n.remove());return c.textContent;}),/[가-힣]/);

@@ -1,7 +1,7 @@
 // Local checks for sharing, favorites and history; no server writes.
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
-import { launch } from "./browser.mjs";
+import { chooseLanguage, launch } from "./browser.mjs";
 const base = process.argv[2] ?? "http://127.0.0.1:8090";
 const browser = await launch();
 const errors = [];
@@ -81,7 +81,7 @@ try {
   await page.locator(".place .cuvees button").filter({ hasText: "Chapelle-Chambertin" }).click();
   await page.locator(".place h2").filter({ hasText: "Chapelle-Chambertin" }).waitFor();
   await idle(page);
-  await page.getByRole("button", { name: "English", exact: true }).click();
+  await chooseLanguage(page, "en");
   await page.locator(".item-actions").getByText("Copy link", { exact: true }).click();
   const wineURL = await page.evaluate(() => window.__copied);
   assert.ok(wineURL.includes("kind=wine"));
@@ -93,7 +93,7 @@ try {
   const actual = await winePage.evaluate(() => [...window.__map.getCenter().toArray(), window.__map.getZoom(), window.__map.getBearing(), window.__map.getPitch()]);
   actual.forEach((v, i) => assert.ok(Math.abs(v - expected[i]) < .001, JSON.stringify({ expected, actual })));
   await winePage.close();
-  await page.getByRole("button", { name: "한국어", exact: true }).click();
+  await chooseLanguage(page, "ko");
   await page.getByRole("button", { name: "탐색 메뉴 열기" }).click();
   await page.locator(".library").getByText("최근 본 항목", { exact: true }).click();
   assert.ok(await page.locator(".library-open").count() >= 3);

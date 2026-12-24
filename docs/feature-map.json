@@ -170,15 +170,15 @@
       "check": "language",
       "url": "/?lang=en&debug",
       "steps": [
-        "Desktop shows .language-switcher with 한국어, English and 日本語.",
+        "Desktop shows .language-toggle with the current language; it opens .language-list with Français, Italiano, Español, English, 日本語 and 한국어. The mobile drawer lists all six in .language-switcher.",
         "Choosing a language keeps the map and rewrites the search box label. The URL language for guides is the path prefix; the map uses ?lang=."
       ],
       "selectors": {
-        "switcher": ".language-switcher",
+        "switcher": ".language-toggle",
         "search": "input[type='search']"
       },
       "english_label": "Search vineyards, producers and wines, or read a label",
-      "working": "English starts pressed. Choosing 日本語 changes the search label, and choosing English restores it."
+      "working": "English starts selected. Choosing 日本語 changes the search label, and choosing English restores it."
     },
     {
       "id": "guide-pages",

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:18093';
 const report=JSON.parse(fs.readFileSync(new URL('../../docs/us-producer-directory-2026-10-19.json',import.meta.url)));
 const added=report.rows.filter(r=>r.status==='added');
@@ -21,7 +21,7 @@ try {
   await page.getByRole('heading',{name,exact:true}).waitFor();
   await page.getByText('생산자는 등록되어 있지만 뀌베 목록은 아직 수집하지 않았습니다.',{exact:true}).waitFor();
  }
- await page.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(page, 'en');
  await page.getByText('The producer is registered, but its wine list has not yet been collected.',{exact:true}).waitFor();
  await page.setViewportSize({width:390,height:844});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

@@ -1,7 +1,7 @@
 // Local only: simulated CloudFront countries, browser languages, persistence, explicit links and Japanese UI.
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
-import { launch } from './browser.mjs';
+import { chooseLanguage, launch } from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:8090';
 assert.ok(['127.0.0.1','localhost'].includes(new URL(base).hostname),'Use a local server');
 const browser=await launch(), errors=[];
@@ -28,14 +28,14 @@ try {
   await ctx.route('**/api/locale',route=>{requests++;return current===null?route.fulfill({status:503}):route.fulfill({json:{country:current}});});
   const p=await ctx.newPage();p.setDefaultTimeout(30000);p.on('pageerror',e=>errors.push(e.message));
   const opened=async(path,lang)=>{
-   await p.goto(base+path);await p.locator('.language-switcher button[lang="'+lang+'"][aria-pressed="true"]').waitFor();
+   await p.goto(base+path);await p.locator('.language-toggle [lang="'+lang+'"]').waitFor();
    assert.equal(await p.locator('html').getAttribute('lang'),lang);
   };
   await opened('/?lang=unsupported',expected);
   assert.equal(await p.evaluate(()=>localStorage.getItem('winegis.language')),expected);
   current=country==='KR'?'JP':'KR';
   await opened('/',expected);assert.equal(requests,1);
-  await p.getByRole('button',{name:'日本語',exact:true}).click();await p.locator('html[lang=ja]').waitFor();
+  await chooseLanguage(p, 'ja');await p.locator('html[lang=ja]').waitFor();
   await opened('/','ja');await noKorean(p);assert.equal(requests,1);
   await opened('/?lang=en','en');assert.equal(requests,1);
   await ctx.close();
@@ -50,8 +50,9 @@ try {
  await p.locator('.place h2').filter({hasText:'Bonnes-Mares'}).waitFor();
  await p.waitForFunction(()=>!window.__map.isMoving()&&window.__map.areTilesLoaded());await noKorean(p);
  const before=await p.evaluate(()=>({center:window.__map.getCenter().toArray(),zoom:window.__map.getZoom()}));
- assert.deepEqual(await p.locator('.language-switcher button').allInnerTexts(),NAMES);
- for(const name of [...NAMES,'日本語']){await p.getByRole('button',{name,exact:true}).click();await p.locator('.language-switcher button[aria-pressed="true"]',{hasText:name}).waitFor();}
+ await p.locator('.language-toggle').click();
+ assert.deepEqual(await p.locator('.language-list button').allInnerTexts(),NAMES);await p.keyboard.press('Escape');
+ for(const name of [...NAMES,'日本語']){await p.locator('.language-toggle').click();await p.getByRole('menuitemradio',{name,exact:true}).click();await p.locator('.language-toggle',{hasText:name}).waitFor();}
  assert.deepEqual(await p.evaluate(()=>({center:window.__map.getCenter().toArray(),zoom:window.__map.getZoom()})),before);
  await noKorean(p);await p.screenshot({path:'.tmp/shots/language-ja/desktop.png'});
  await p.getByRole('button',{name:'閉じる',exact:true}).first().click();
@@ -72,7 +73,7 @@ try {
  await p.locator('.region-explore').click();
  const language=p.getByRole('button',{name:'日本語',exact:true});
  await language.waitFor();await language.scrollIntoViewIfNeeded();await noKorean(p);
- await p.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(p, 'en');
  await language.click();assert.equal(await p.locator('html').getAttribute('lang'),'ja');
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  const fits=await p.locator('.drawer.open .language-switcher').evaluate(el=>{

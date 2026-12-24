@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { setLocale } from "../locale";
 import { defaultSunlight } from "../map/sunlight";
-import { SunlightControl } from "./SunlightControl";
+import { SunlightControl, WeatherToggle } from "./SunlightControl";
 import type { Weather } from "./useWeather";
 
 afterEach(() => {
@@ -19,14 +19,23 @@ const ready = (instant: string, sample: Partial<Extract<Weather, { status: "read
 function render(on: boolean, reduced = false, minutes = 360, bearing = 0, extra: Partial<Parameters<typeof SunlightControl>[0]> = {}) {
   vi.stubGlobal("window", { matchMedia: () => ({ matches: reduced }) });
   const state = { ...defaultSunlight(-34), on, date: "0621", minutes } as const;
-  return renderToStaticMarkup(<SunlightControl state={state} view={state} weather={{ status: "none" }} fx="lite" now={NOW} windStatus="far"
+  return renderToStaticMarkup(<SunlightControl map={null} state={state} view={state} weather={{ status: "none" }} fx="lite" now={NOW} windStatus="far"
     onChange={() => {}} bearing={bearing} lat={-34} lng={139} narrow {...extra} />);
 }
 
 it("keeps the date and slider out of the tab order while disabled", () => {
-  const html = render(false);
+  expect(render(false)).not.toContain("<input");
+});
+
+it.each([
+  ["ko", "날씨"], ["en", "Weather"], ["ja", "天気"], ["fr", "Météo"], ["it", "Meteo"], ["es", "Tiempo"],
+] as const)("names the icon-only toolbar button in %s", async (locale, label) => {
+  await setLocale(locale);
+  const html = renderToStaticMarkup(<WeatherToggle on={false} onToggle={() => {}} />);
+  expect(html).toContain(`aria-label="${label}"`);
   expect(html).toContain('aria-pressed="false"');
-  expect(html).not.toContain("<input");
+  expect(html.replace(/<[^>]*>/g, "")).toBe("");
+  expect(renderToStaticMarkup(<WeatherToggle on onToggle={() => {}} />)).toContain('aria-pressed="true"');
 });
 
 it.each([

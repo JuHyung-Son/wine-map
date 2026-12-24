@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const membership=JSON.parse(readFileSync(new URL('../../content/champagne-districts.json',import.meta.url))).communes;
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:8092';
 const browser=await launch(),page=await browser.newPage({viewport:{width:1440,height:1000}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -47,7 +47,7 @@ try{
  assert.ok(!(await panel.innerText()).includes(hit.id));
  assert.ok(!(await panel.innerText()).includes('지적도 지명 · 리외디'));
  await page.waitForFunction(id=>window.__map.getFilter('cp-lieu-pick')[2][1][0]===id,hit.id);
- await page.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(page, 'en');
  const english=await page.getByLabel('Lieu-dit',{exact:true}).innerText();
  assert.doesNotMatch(english,/[가-힣]/);
  await page.getByLabel('Lieu-dit',{exact:true}).getByText('Data and sources',{exact:true}).click();

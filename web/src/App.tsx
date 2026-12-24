@@ -43,7 +43,7 @@ import type { Country } from "./components/drawerCountries";
 import { BusinessPill } from "./components/BusinessPill";
 import { RegionNavigation, regionChipsRef } from "./components/RegionNavigation";
 import { StoryEntry, type StoryKind } from "./components/StoryEntry";
-import { LanguageSwitcher } from "./components/LanguageSwitcher";
+import { LanguageMenu, LanguageSwitcher } from "./components/LanguageSwitcher";
 import { BRAND, fullTitle } from "./brand";
 import { RhonePanel } from "./components/RhonePanel";
 import { FrancePanel } from "./components/FrancePanel";
@@ -1691,7 +1691,7 @@ export function App({incomingScene, portfolio}: {
       )}
       {(!embed || terrain || sunlight.on) && !filming && !webglFallback && (
         <SunlightControl state={sunlight} view={sunView} onChange={setSunlight} weather={weather} fx={fx} now={now}
-          narrow={narrow} bearing={sunCamera.bearing} lat={sunCenter.lat} lng={sunCenter.lng} windStatus={windStatus} />
+          map={annotationMap} narrow={narrow} bearing={sunCamera.bearing} lat={sunCenter.lat} lng={sunCenter.lng} windStatus={windStatus} />
       )}
 
       {text(profileShown && (
@@ -1719,9 +1719,8 @@ export function App({incomingScene, portfolio}: {
 
       {text(stats && <StatsPanel tree={tree} onClose={() => setStats(false)} onPickId={pickId} />)}
 
-      {!embed && !narrow && <LanguageSwitcher />}
-      {!embed && !narrow && helpMenu}
-      {!embed && !filming && <BusinessPill narrow={narrow} />}
+      {!embed && !narrow && <div className="top-right"><BusinessPill narrow={false} /><LanguageMenu />{helpMenu}</div>}
+      {!embed && narrow && !filming && <BusinessPill narrow />}
       {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback, mapLoaded }) && <Suspense fallback={null}><Coach narrow={narrow} onClose={() => setCoach(false)} /></Suspense>)}
 
       {!embed && annotationMap && !filming && <ShareActions map={annotationMap} captureScene={captureScene}

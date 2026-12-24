@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:18094';
 const catalog=JSON.parse(readFileSync(new URL('../../content/us-vineyards.json',import.meta.url)));
 const geography=JSON.parse(readFileSync(new URL('../../content/us-vineyard-geography.geojson',import.meta.url)));
@@ -40,9 +40,9 @@ try {
  await p.getByRole('button',{name:'닫기',exact:true}).first().click();
  await p.mouse.click(hit.x,hit.y);await panel.getByRole('heading',{name:'Hirsch Vineyard',exact:true}).waitFor();
  await p.screenshot({path:'.tmp/shots/us-vineyard-hirsch.png'});
- await p.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(p, 'en');
  assert.doesNotMatch(await p.getByLabel('Vineyard area details').innerText(),/[가-힣]/);
- await p.getByRole('button',{name:'한국어',exact:true}).click();
+ await chooseLanguage(p, 'ko');
  await search.fill('Beckstoffer To Kalon');
  await p.getByRole('option',{name:/^Beckstoffer To Kalon 포도밭/}).click();
  await panel.getByRole('heading',{name:'Beckstoffer To Kalon',exact:true}).waitFor();

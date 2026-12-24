@@ -15,6 +15,15 @@ export function launch() {
   return chromium.launch({ executablePath: process.env.CHROME, args }).then(skipGuide);
 }
 
+/** Pick a language: the menu on the desktop map, the button list in the mobile drawer and on pages. */
+export async function chooseLanguage(page, lang) {
+  const toggle = page.locator(".language-toggle");
+  const menu = await toggle.count() > 0;
+  if (menu) await toggle.click();
+  await page.locator(`${menu ? ".language-list" : ".language-switcher"} [lang="${lang}"]`).click();
+  await page.locator(`html[lang="${lang}"]`).waitFor(); // the catalogue may still be loading
+}
+
 /**
  * Every page starts with the first-visit tour already seen, so the checks
  * drive the map, not the tour (guide.mjs opts back in with TOUR=1 contexts).

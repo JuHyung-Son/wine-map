@@ -1,6 +1,6 @@
 import { selectRegion, switchInDrawer } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
-import { launch } from './browser.mjs';
+import { chooseLanguage, launch } from './browser.mjs';
 
 const base = process.argv[2] ?? 'http://127.0.0.1:8090';
 assert.ok(['127.0.0.1', 'localhost'].includes(new URL(base).hostname), 'Use a local server');
@@ -38,9 +38,9 @@ try {
     const dismiss = async () => {
       if (await dialog.count()) await page.keyboard.press('Escape');
     };
-    const setLanguage = async name => {
+    const setLanguage = async lang => {
       await navigation();
-      await page.getByRole('button', { name, exact: true }).click();
+      await chooseLanguage(page, lang);
       await dismiss();
     };
 
@@ -97,11 +97,11 @@ try {
         if (lang === 'ja' && japanese) await panel.getByText(japanese, { exact: true }).waitFor();
         await page.waitForFunction(() => !window.__map.isMoving());
         const before = await camera(page);
-        await setLanguage('한국어');
+        await setLanguage('ko');
         assert.equal(await page.locator('html').getAttribute('lang'), 'ko');
         assert.match(JSON.stringify(await layout(page, layer)), /"ko"/);
         assert.match(await panel.locator('.place-alias').innerText(), hangul);
-        await setLanguage(lang === 'en' ? 'English' : '日本語');
+        await setLanguage(lang);
         assert.equal(await page.locator('html').getAttribute('lang'), lang);
         assert.deepEqual(await layout(page, layer), frenchLabel);
         assert.deepEqual(await camera(page), before, 'language switch moved the map');
