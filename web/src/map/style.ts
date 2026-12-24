@@ -43,7 +43,7 @@ const IGN_ATTRIBUTION =
 // The east passes the antimeridian so that New Zealand, up to 178.7°E, can sit in the middle of the view.
 export const MAX_BOUNDS: [number, number, number, number] = [-162, -49, 190, 53];
 /** Extent of our own tiles; requests outside are skipped. */
-const ANALYSIS_BOUNDS: [number, number, number, number] = [3.25, 43.3, 6.1, 48.04];
+export const ANALYSIS_BOUNDS: [number, number, number, number] = [3.25, 43.3, 6.1, 48.04];
 export const DATA_BOUNDS: [number, number, number, number] = [3.25, 46.19, 5.09, 48.04];
 export const BORDEAUX_BOUNDS: [number, number, number, number] = [-1.27, 44.19, 0.32, 45.58];
 

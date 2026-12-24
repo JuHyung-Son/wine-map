@@ -1,5 +1,5 @@
 import { SOURCE_COLORS } from "./cartography";
-import {expect,it,afterEach,vi} from 'vitest';
+import {expect,it,afterEach,beforeEach,describe,vi} from 'vitest';
 import {EMPTY_LEGEND,visibleLegendRows} from './legend';
 import {setLocale,translate} from '../locale';
 afterEach(()=>setLocale('ko'));
@@ -32,13 +32,12 @@ it('only includes regions present in visible AVA features',()=>{
  for(const row of rows)for(const message of [...row.items.map(i=>i[1]),row.note!])expect(translate(message)).not.toMatch(/[가-힣]/);
 });
 
-import { readVisibleLegend } from './legend';
+import { bindLegend, readVisibleLegend } from './legend';
 import type { Map as MLMap } from 'maplibre-gl';
 it('reads region colours from visible features rather than broad/local AVA status',()=>{
  const map={
   getZoom:()=>11,
   getLayer:(id:string)=>id==='ava-fill'?{isHidden:()=>false}:undefined,
-  getStyle:()=>({sources:{}}),
   queryRenderedFeatures:()=>['sonoma','napa','sonoma'].map(region=>({layer:{id:'ava-fill'},properties:{region,broad:false}})),
  } as unknown as MLMap;
  expect(readVisibleLegend(map)).toEqual({overview:false,layers:['ava-fill'],avaRegions:['napa','sonoma']});
@@ -80,7 +79,6 @@ it('queries only active layers and counts only groups rendered inside the viewpo
    if(id==='rioja-municipal-boundary-outline')return {isHidden:(zoom:number)=>zoom<11};
    if(['ribera-boundary-fill','rioja-boundary-outline'].includes(id))return {isHidden:()=>false};
   },
-  getStyle:()=>({sources:{}}),
   queryRenderedFeatures:({layers}:{layers:string[]})=>{
    expect(layers.sort()).toEqual(['ribera-boundary-fill','rioja-boundary-outline']);
    return layers.filter(id=>!id.startsWith('ribera')).map(id=>({layer:{id}}));
@@ -123,11 +121,85 @@ it('names only the denominations whose subzones the map shows, and close up only
  const layers=['italy-units-geography-fill'];
  const labels=(visible:ReturnType<typeof readVisibleLegend>)=>visibleLegendRows(visible,'satellite',{}).flatMap(r=>r.items.map(([,label])=>label));
  const read=(zoom:number,screen:string[],middle:string[])=>readVisibleLegend({
-  getZoom:()=>zoom, getLayer:(id:string)=>layers.includes(id)?{isHidden:()=>false}:undefined, getStyle:()=>({sources:{}}),
+  getZoom:()=>zoom, getLayer:(id:string)=>layers.includes(id)?{isHidden:()=>false}:undefined,
   getContainer:()=>({clientWidth:900,clientHeight:600}),
   queryRenderedFeatures:(box:unknown)=>(Array.isArray(box)?middle:screen).map(origin_id=>({layer:{id:layers[0]},properties:{origin_id}})),
  } as unknown as MLMap);
  expect(labels(read(10,['chianti','val-d-arno-di-sopra','chianti'],[]))).toEqual(['Chianti · Valdarno di Sopra']);
  expect(labels(read(13,['chianti'],['chianti']))).toEqual(['Chianti']);
  expect(labels(read(13.8,['barbera-d-asti'],[]))).toEqual([]); // Barbaresco with Tinella on the horizon
+});
+
+describe('bindLegend',()=>{
+ beforeEach(()=>{vi.useFakeTimers();});
+ afterEach(()=>{vi.useRealTimers();});
+ function bound() {
+  const events=new Map<string,Set<(event:object)=>void>>(), camera={moving:false}, layers=new Set(['aoc-fill']), report=vi.fn();
+  const map={
+   on:(type:string,run:()=>void)=>{events.set(type,(events.get(type)??new Set()).add(run));},
+   off:(type:string,run:()=>void)=>{events.get(type)?.delete(run);},
+   isMoving:()=>camera.moving, getZoom:()=>11, getLayer:(id:string)=>layers.has(id)?{isHidden:()=>true}:undefined,
+  } as unknown as MLMap;
+  const detach=bindLegend(map,report);
+  report.mockClear(); // the first read
+  return {camera,layers,report,detach,held:()=>[...events.values()].reduce((sum,set)=>sum+set.size,0),
+   fire:(type:string,event={})=>{for(const run of [...events.get(type)??[]])run(event);}};
+ }
+ const tile=(type:string)=>({tile:{},source:{type}});
+
+ it('waits for the camera, then reads once',()=>{
+  const {camera,report,fire}=bound();
+  camera.moving=true;
+  for(let i=0;i<20;i++){fire('move');fire('sourcedata',tile('vector'));vi.advanceTimersByTime(100);}
+  expect(report).not.toHaveBeenCalled();
+  camera.moving=false;fire('moveend');vi.advanceTimersByTime(1000);
+  expect(report).toHaveBeenCalledTimes(1);
+ });
+ it('reads after a gesture that ends without "moveend"',()=>{
+  const {camera,report,fire}=bound();
+  camera.moving=true;fire('sourcedata',tile('vector'));vi.advanceTimersByTime(500);
+  camera.moving=false;vi.advanceTimersByTime(100);
+  expect(report).toHaveBeenCalledTimes(1);
+ });
+ it('waits for the last of the jumps of a compass drag',()=>{
+  const {report,fire}=bound();
+  for(let i=0;i<60;i++){fire('move');fire('moveend');vi.advanceTimersByTime(16);}
+  expect(report).not.toHaveBeenCalled();
+  vi.advanceTimersByTime(100);
+  expect(report).toHaveBeenCalledTimes(1);
+ });
+ it('reads at once on idle, instead of a pending read',()=>{
+  const {report,fire}=bound();
+  fire('move');fire('moveend');fire('idle');
+  expect(report).toHaveBeenCalledTimes(1);
+  vi.advanceTimersByTime(1000);
+  expect(report).toHaveBeenCalledTimes(1);
+ });
+ it('follows tiles and switched layers while a hanging tile keeps the map from idling, but not imagery',()=>{
+  const {report,fire}=bound();
+  for(const type of ['raster','raster-dem'])fire('sourcedata',tile(type));
+  vi.advanceTimersByTime(1000);
+  expect(report).not.toHaveBeenCalled();
+  for(const event of [tile('vector'),tile('geojson'),{source:{type:'raster'},sourceDataType:'visibility'}]){
+   report.mockClear();fire('sourcedata',event);vi.advanceTimersByTime(100);
+   expect(report).toHaveBeenCalledTimes(1);
+  }
+ });
+ it('keeps the last legend while there is no style, and stops for good',()=>{
+  const {camera,layers,report,detach,fire,held}=bound();
+  layers.clear();camera.moving=true;
+  fire('moveend');fire('idle');vi.advanceTimersByTime(1000);
+  expect([report.mock.calls.length,vi.getTimerCount()]).toEqual([0,0]);
+  layers.add('aoc-fill');fire('moveend');detach();vi.advanceTimersByTime(1000);
+  expect([report.mock.calls.length,vi.getTimerCount(),held()]).toEqual([0,0,0]);
+ });
+});
+
+it('shows the slope legend where the raster lies, from z10',()=>{
+ const read=(west:number,zoom:number,visibility='visible')=>readVisibleLegend({
+  getZoom:()=>zoom, getLayer:(id:string)=>id==='analysis-slope'?{isHidden:()=>false}:undefined, getLayoutProperty:()=>visibility,
+  getBounds:()=>({getWest:()=>west,getEast:()=>west+.2,getSouth:()=>47,getNorth:()=>47.2}),
+ } as unknown as MLMap).layers;
+ expect(read(4.8,10)).toEqual(['analysis-slope']);
+ expect([read(4.8,9.9),read(4.8,12,'none'),read(12,12)]).toEqual([[],[],[]]);
 });

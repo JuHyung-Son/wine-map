@@ -29,6 +29,8 @@ async function overview(page, basemap) {
       assert.deepEqual(new Set(rendered), new Set(names), id+' before selection: '+rendered.join(', '));
     }
   }
+  // The legend follows shortly after the camera stops.
+  await page.waitForFunction(names => names.every(name => document.querySelector('.legends')?.textContent.includes(name)), dos);
   const legend = await page.locator('.legends').textContent();
   const attribution = await page.locator('.maplibregl-ctrl-attrib-inner').textContent();
   for (const name of dos) assert.ok(legend.includes(name), name);

@@ -8,10 +8,9 @@ import {bindProducerScale,metricScale} from "./producerScale";
 import {bindSelection,type SelectionCache,type SelectionGeometry} from "./selection";
 import {bindVineyardViewport} from "./vineyardViewport";
 import {specificAVAs} from "./avaSelection";
-import {readVisibleLegend, type VisibleLegend} from "./legend";
+import {bindLegend, type VisibleLegend} from "./legend";
 import { track } from "../analytics";
 import { trackMapPerf } from "./mapPerf";
-import { onSettled } from "./settled";
 import { forgetExportErrors } from "../mapExport";
 import { webgl2Available } from "./webgl";
 import { WebglFallback } from "./WebglFallback";
@@ -872,14 +871,7 @@ export function MapView(props: Props) {
 
   useEffect(() => {
     const map=mapRef.current;
-    if(!map || !props.onLegend) return;
-    const update=()=>{if(map.getStyle()) props.onLegend?.(readVisibleLegend(map));};
-    // Unavailable background tiles must not delay legends for loaded overlays.
-    let pending:ReturnType<typeof setTimeout> | undefined;
-    const schedule=()=>{if(pending===undefined) pending=setTimeout(()=>{pending=undefined;update();},100);};
-    const detach=onSettled(map,update); map.on("moveend",update); map.on("sourcedata",schedule);
-    update();
-    return ()=>{detach();map.off("moveend",update);map.off("sourcedata",schedule);clearTimeout(pending);};
+    if(map && props.onLegend) return bindLegend(map,props.onLegend);
   },[props.onLegend]);
 
   // Load the LiDAR canopy automatically in supported regions while 3D terrain is active.
