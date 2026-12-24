@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { text, translate, useLocale, type Locale } from "../locale";
 import { countries } from "./drawerCountries";
-import { BRAND } from "../brand";
+import { BRAND, businessHref } from "../brand";
 import { LISTED_REGION_GUIDES, guidePath, infoPath } from "../pages/regionGuides";
 
 interface Props {
@@ -45,7 +45,7 @@ export function Footer({ built, compact }: Props) {
             {text(label)}
           </a>
         )))}
-        <a href="/business" lang="en">For business</a>
+        <a href={businessHref(locale)}>{translate("비즈니스")}</a>
         {compact ? (
           <details className="drawer-guides">
             <summary>{translate("산지 가이드")}</summary>

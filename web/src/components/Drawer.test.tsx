@@ -82,7 +82,7 @@ describe("drawer navigation", () => {
     const guides = compact.match(/<details class="drawer-guides">([\s\S]*?)<\/details>/)?.[1];
     expect(guides?.match(/<a /g)).toHaveLength(64);
     const page = renderToStaticMarkup(<Footer />);
-    for (const footer of [compact, page]) expect(footer).toContain('href="/business" lang="en">For business</a>');
+    for (const footer of [compact, page]) expect(footer).toContain('href="/ko/business">비즈니스</a>');
     expect(page).not.toContain("<details");
     for (const guide of LISTED_REGION_GUIDES) {
       const href = 'href="' + guidePath("ko", guide.slug) + '"';

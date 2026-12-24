@@ -53,7 +53,7 @@ export function checkoutEmail(): string {
 export function openOnboarding(order: CompletedOrder | undefined, lang: BusinessLang): boolean {
   if (!order?.transaction_id) return false;
   try { sessionStorage.setItem(EMAIL_KEY, order.customer?.email ?? ""); } catch { /* the customer types it */ }
-  window.location.assign("/business/onboarding?" + new URLSearchParams({ txn: order.transaction_id, ...(lang === "ko" && { lang }) }));
+  window.location.assign("/business/onboarding?" + new URLSearchParams({ txn: order.transaction_id, ...(lang !== "en" && { lang }) }));
   return true;
 }
 

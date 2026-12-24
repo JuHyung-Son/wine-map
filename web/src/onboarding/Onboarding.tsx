@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { countries } from "../components/drawerCountries";
-import { setLocale, translate, useLocale } from "../locale";
+import { LANGUAGES, setLocale, translate, useLocale, type Locale } from "../locale";
 import { onboardingCopy, type OnboardingCopy } from "../locales/onboarding";
 import businessCopy from "../pages/businessCopy.json";
-import { support, type BusinessLang } from "../pages/businessInquiry";
+import { support } from "../pages/businessInquiry";
 import { checkoutEmail, type Plan } from "../pages/paddleCheckout";
 import type { RegionId } from "../regions";
 import { create, FIELDS, lookUp, update, type Answer, type Field, type FieldErrors, type Found, type Key, type Links, type Saved } from "./api";
@@ -34,7 +34,6 @@ async function open(key: Key, signal: AbortSignal, show: (page: Page) => void) {
 }
 
 const plans: Record<Plan, number> = { standard: 1, pro: 2, importer: 3 };
-const useLang = (): BusinessLang => useLocale() === "ko" ? "ko" : "en";
 
 /** The page title. It takes focus when a new step replaces the one the customer was in. */
 function Title({ children }: { children: string }) {
@@ -83,7 +82,7 @@ function CopyField({ copy, id, value }: { copy: OnboardingCopy; id: "live" | "em
 }
 
 function Done({ copy, page }: { copy: OnboardingCopy; page: Extract<Page, { at: "done" }> }) {
-  const lang = useLang();
+  const lang = useLocale();
   const { slug, manage_token, emailed } = page.links;
   const edit = editPath(manage_token, lang);
   return <section className="business-split">
@@ -209,7 +208,7 @@ function PlanName({ copy, plan }: { copy: OnboardingCopy; plan: Plan | "" }) {
 }
 
 function Setup({ copy, plan, txn, show }: { copy: OnboardingCopy; plan: Plan | ""; txn: string; show: (page: Page) => void }) {
-  const lang = useLang();
+  const lang = useLocale();
   const [start] = useState<Draft>(() => ({ name: "", slug: null, region: "", domains: "", email: checkoutEmail(), website: "", notes: "" }));
   return <section className="business-split">
     <div>
@@ -233,7 +232,7 @@ function Setup({ copy, plan, txn, show }: { copy: OnboardingCopy; plan: Plan | "
 }
 
 function Edit({ copy, saved, token, show }: { copy: OnboardingCopy; saved: Saved; token: string; show: (page: Page) => void }) {
-  const lang = useLang();
+  const lang = useLocale();
   const [start] = useState<Draft>(() => ({ ...saved, domains: saved.domains.join(", ") }));
   return <section className="business-split">
     <div>
@@ -268,7 +267,7 @@ function Edit({ copy, saved, token, show }: { copy: OnboardingCopy; saved: Saved
 }
 
 export function PageView({ page, linkKey, show, retry }: { page: Page; linkKey?: Key; show: (page: Page) => void; retry: () => void }) {
-  const copy = onboardingCopy[useLang()];
+  const copy = onboardingCopy[useLocale()];
   const again = <button type="button" className="btn primary" onClick={retry}>{copy.retry}</button>;
   switch (page.at) {
     case "loading": return <section className="onboarding-message"><p role="status">{copy.loading}</p></section>;
@@ -289,7 +288,7 @@ export function PageView({ page, linkKey, show, retry }: { page: Page; linkKey?:
 }
 
 export function Onboarding({ linkKey }: { linkKey?: Key }) {
-  const lang = useLang();
+  const lang = useLocale();
   const copy = onboardingCopy[lang];
   const [page, setPage] = useState<Page>(linkKey ? { at: "loading" } : { at: "missing" });
   const [attempt, setAttempt] = useState(0);
@@ -305,8 +304,10 @@ export function Onboarding({ linkKey }: { linkKey?: Key }) {
         <img src="/brand/winegis-mark.svg" width="32" height="32" alt="" />
         WineGIS
       </a>
-      <button type="button" className="business-language" lang={copy.switchTo.lang}
-        onClick={() => void setLocale(copy.switchTo.lang as BusinessLang, false)}>{copy.switchTo.label}</button>
+      <nav className="business-languages" aria-label={businessCopy[lang].languageLabel}>
+        {(Object.entries(LANGUAGES) as [Locale, string][]).map(([id, name]) => <button type="button" key={id} lang={id}
+          aria-pressed={id === lang} onClick={() => void setLocale(id, false)}>{name}</button>)}
+      </nav>
     </header>
     <main>
       <PageView page={page} linkKey={linkKey} show={setPage} retry={() => { setPage({ at: "loading" }); setAttempt(attempt + 1); }} />

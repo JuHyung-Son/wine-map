@@ -97,8 +97,31 @@ describe("HTTP", () => {
     expect(res.headers.get("Content-Security-Policy")).toContain("default-src 'none'");
     expect(await res.text()).toContain('<html lang="ja">');
     expect(pickLang("ko", "ja")).toBe("ko");
-    expect(pickLang("xx", "fr-FR, en;q=0.5")).toBe("en");
+    expect(pickLang("xx", "fr-FR, en;q=0.5")).toBe("fr");
+    expect(pickLang(null, "de-DE, en;q=0.5, it-CH;q=0.8")).toBe("it");
+    expect(pickLang(null, "es;q=0, de")).toBe("en");
+    expect(pickLang("constructor", "toString")).toBe("en");
     expect(pickLang(null, null)).toBe("en");
+  });
+
+  it("serves all six languages by ?lang=, listed in the site's order and linked with hreflang", async () => {
+    await cron(T0);
+    const order = ["fr", "it", "es", "en", "ja", "ko"];
+    expect(Object.values(LANGS)).toEqual(["Français", "Italiano", "Español", "English", "日本語", "한국어"]);
+    for (const lang of order) {
+      const res = await get(`/?lang=${lang}`, { headers: { "Accept-Language": "ko" } });
+      expect(res.headers.get("Content-Language")).toBe(lang);
+      const html = await res.text();
+      expect(html).toContain(`<html lang="${lang}">`);
+      expect(html).toContain(`<title>${TEXT[lang as Lang].title}</title>`);
+      const nav = html.match(/<nav aria-label="[^"]+">(.*?)<\/nav>/)![1];
+      expect([...nav.matchAll(/href="\/\?lang=(\w+)"/g)].map((m) => m[1])).toEqual(order);
+      expect(nav.match(/hreflang="(\w+)" aria-current="page"/)![1]).toBe(lang);
+      expect([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]])).toEqual([
+        ...order.map((code) => [code, `https://status.winegis.com/?lang=${code}`]), ["x-default", "https://status.winegis.com/"],
+      ]);
+      if (lang !== "ko") expect(html.replaceAll("한국어", "")).not.toMatch(/[가-힣]/);
+    }
   });
 
   it("answers 404, 405 and 503", async () => {

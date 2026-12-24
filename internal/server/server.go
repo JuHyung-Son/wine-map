@@ -649,7 +649,7 @@ func (s *Server) handleTileJSON(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, r, tj)
 }
 
-// englishInfoRedirect returns the unprefixed English URL for /en/{guide,about,privacy,terms,refund,contact,releases}.
+// englishInfoRedirect returns the unprefixed English URL for /en/{guide,about,privacy,terms,refund,contact,releases,business}.
 func englishInfoRedirect(p string) string {
 	rest, ok := strings.CutPrefix(p, "/en/")
 	if !ok {
@@ -657,16 +657,16 @@ func englishInfoRedirect(p string) string {
 	}
 	id := strings.TrimSuffix(strings.TrimSuffix(rest, "/"), ".html")
 	switch id {
-	case "guide", "about", "privacy", "terms", "refund", "contact", "releases":
+	case "guide", "about", "privacy", "terms", "refund", "contact", "releases", "business":
 		return "/" + id
 	}
 	return ""
 }
 
-// infoQueryLangRedirect sends /privacy?lang=ko to /ko/privacy (and the same for the other info pages).
+// infoQueryLangRedirect sends /privacy?lang=ko to /ko/privacy (and the same for the other info pages and /business).
 func infoQueryLangRedirect(p string, r *http.Request) string {
 	switch p {
-	case "/guide", "/about", "/privacy", "/terms", "/refund", "/contact", "/releases":
+	case "/guide", "/about", "/privacy", "/terms", "/refund", "/contact", "/releases", "/business":
 	default:
 		return ""
 	}
@@ -695,7 +695,7 @@ func isRegionGuidePath(p string) bool {
 
 // isStaticGuidePath reports whether p is under a per-language generated page tree:
 // /{lang}/regions/…, /{lang}/producers/…, or, except for English, /{lang}/guide, /about, /privacy, /terms, /refund, /contact, /releases and /business.
-// A page is served only when its generated file exists, so /ja/business stays a 404.
+// A page is served only when its generated file exists.
 func isStaticGuidePath(p string) bool {
 	for _, lang := range siteLanguages {
 		rest, ok := strings.CutPrefix(p, "/"+lang)

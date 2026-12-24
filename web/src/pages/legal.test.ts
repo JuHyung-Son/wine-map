@@ -44,6 +44,7 @@ describe.each(["terms", "refund"] as const)("%s", (id) => {
     expect(main).not.toContain("](");
     expect(main).toContain('href="mailto:support@winegis.com"');
     if (lang !== "ko") expect(textOf(main)).not.toMatch(/[가-힣]/);
+    for (const href of hrefs(main).filter(href => href.startsWith("/"))) expect(href, href).toMatch(lang === "en" ? /^\/(?!(fr|it|es|ja|ko)\/)/ : new RegExp(`^/${lang}/`));
   });
 
   it("has the same sections in every language", () => {
@@ -62,7 +63,7 @@ it.each(LANGS)("the refund policy states the 14-day window in %s", (lang) => {
 });
 
 it.each([
-  ["en", "/business"], ["ko", "/ko/business"],
+  ...LANGS.map((lang): [Lang, string] => [lang, url(lang, "business")]),
   ...LANGS.flatMap((lang): [Lang, string][] => [[lang, url(lang, "about")], [lang, `/${lang}/regions/burgundy`]]),
 ] as const)("links all three policies in %s from the footer of %s", (lang, path) => {
   expect(hrefs(footerOf(pageHTML(shell, path)))).toEqual(expect.arrayContaining(policies(lang)));
@@ -75,4 +76,28 @@ it.each(LANGS)("links all three policies from the app footer in %s", async (lang
 
 it("links all three policies from the homepage HTML that crawlers read", () => {
   expect(hrefs(pageHTML(shell, "/"))).toEqual(expect.arrayContaining(policies("en")));
+});
+
+/** Text and attributes a reader meets, one entry per element. */
+const stringsOf = (html: string) => {
+  const page = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "").replace(/<a [^>]*hrefLang=[^>]*>[^<]*<\/a>/g, "");
+  return [...page.matchAll(/>([^<]+)</g), ...page.matchAll(/(?:aria-label|title|alt|placeholder)="([^"]+)"/g)].map(match => match[1].trim()).filter(Boolean);
+};
+
+describe.each(["terms", "refund", "privacy", "about", "guide", "contact", "releases"])("%s in every language", (id) => {
+  it.each(LANGS)("lists the six languages in order and leaves nothing untranslated in %s", (lang) => {
+    const html = pageHTML(shell, url(lang, id));
+    const header = html.match(/<header class="page-top">(.*?)<\/header>/s)![1];
+    expect([...header.matchAll(/hrefLang="(\w+)"[^>]*>([^<]+)</g)].map(match => match.slice(1))).toEqual([
+      ["fr", "Français"], ["it", "Italiano"], ["es", "Español"], ["en", "English"], ["ja", "日本語"], ["ko", "한국어"],
+    ]);
+    const strings = stringsOf(html);
+    if (lang !== "ko") expect(strings.filter(value => /[가-힣]/.test(value))).toEqual([]);
+    if (lang === "en") return;
+    // English phrases, told by their function words. Only names of data sources may stay.
+    const english = new Set(stringsOf(pageHTML(shell, url("en", id))));
+    expect(strings.filter(value => english.has(value) && /\b(the|for|of|is|are|to|your|terms|domain)\b/i.test(value))).toEqual(
+      id === "about" ? ["California Department of Water Resources · Statewide Crop Mapping 2023 · Land IQ", "Geographical Indications of Australia, © Wine Australia", "USGS The National Map / USDA NAIP",
+        "Geological Survey of South Australia · SARIG SA Geology 1:100,000"] : []);
+  });
 });

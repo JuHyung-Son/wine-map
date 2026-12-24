@@ -100,7 +100,7 @@ function timeline(incidents: Incident[], t: T): string {
 const CSS = `:root{--bg:#FAF8F5;--card:#FFFFFF;--wine:#6B1D2F;--ink:#2B2326;--muted:#6F6468;--line:#E8E1D9;--ok:#2F7D4F;--slow:#D69A1E;--down:#C0352B;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans","Noto Sans JP",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 main,.top{max-width:1040px;margin:0 auto;padding:0 20px}.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:20px}
-a{color:var(--wine)}.brand{font-size:20px;font-weight:700;text-decoration:none}nav a{margin-left:12px;padding:6px 0;display:inline-block;font-size:14px}nav a[aria-current]{font-weight:700;text-decoration:none}
+a{color:var(--wine)}.brand{font-size:20px;font-weight:700;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:0 14px}nav a{padding:6px 0;display:inline-block;font-size:14px}nav a[aria-current]{font-weight:700;text-decoration:none}
 h1,h2,h3,p{margin:0}h1{font-size:26px;line-height:1.3;text-wrap:balance}h2{font-size:19px;color:var(--wine);margin:36px 0 12px}h3{font-size:16px}
 .muted{color:var(--muted);font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
 .banner{color:#fff;border:0;padding:24px}.banner.operational{background:var(--ok)}.banner.degraded{background:#8A5A00}.banner.outage{background:var(--down)}.banner.unknown{background:#625A5D}
@@ -126,6 +126,8 @@ export function renderPage(state: State | null, lang: Lang, now: number): string
   const headline = !state ? t.noData : stale ? t.stale : t.banner[overall(state.latest)];
   const nav = Object.entries(LANGS).map(([code, name]) =>
     `<a href="/?lang=${code}" lang="${code}" hreflang="${code}"${code === lang ? ' aria-current="page"' : ""}>${name}</a>`).join("");
+  const alternates = [...Object.keys(LANGS).map((code) => [code, `?lang=${code}`]), ["x-default", ""]]
+    .map(([code, query]) => `<link rel="alternate" hreflang="${code}" href="https://status.winegis.com/${query}">`).join("");
   let body = `<p class="muted" style="margin-top:14px">${t.noDataHint}</p>`;
   if (state) {
     const s = summarize(state), { at, colo } = state.latest;
@@ -145,8 +147,8 @@ export function renderPage(state: State | null, lang: Lang, now: number): string
 <h2>${t.incidentsTitle}</h2>${timeline(state.incidents, t)}`;
   }
   return `<!DOCTYPE html>
-<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="300"><title>${t.title}</title><link rel="icon" href="data:,"><style>${CSS}</style></head>
-<body><div class="top"><a class="brand" href="https://winegis.com/">WineGIS</a><nav>${nav}</nav></div>
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="300"><title>${t.title}</title>${alternates}<link rel="icon" href="data:,"><style>${CSS}</style></head>
+<body><div class="top"><a class="brand" href="https://winegis.com/">WineGIS</a><nav aria-label="${t.language}">${nav}</nav></div>
 <main><div class="card banner ${status}"><h1>${headline}</h1></div>
 ${body}
 <footer class="muted"><p>${t.method} <a href="/api/status.json">JSON</a></p></footer></main></body></html>`;

@@ -4,15 +4,15 @@ import aboutEn from "../locales/about.en.json";
 import { BRAND, SOURCES, businessHref } from "../brand";
 import { GRADES, gradeColor, gradeLabel } from "../grades";
 import { ItalyGuide } from "../components/ItalyGuide";
-import { guidePath } from "./regionGuides";
+import { guidePath, infoPath } from "./regionGuides";
 
 /** Guide and About bodies, shared by the app pages and the static /{lang}/guide and /{lang}/about HTML. */
 export function About() {
   const locale = useLocale(), english = locale === "en";
   const actions = (
     <p className="cta">
-      <a className="btn primary" href={english ? "/?lang=en" : "/"}>{english ? aboutEn.openMap : translate(" 지도 열기 ")}</a>
-      <a className="btn" href="/?guide=1">{translate(" 둘러보기 안내로 시작 ")}</a>
+      <a className="btn primary" href={`/?lang=${locale}`}>{english ? aboutEn.openMap : translate(" 지도 열기 ")}</a>
+      <a className="btn" href={`/?guide=1&lang=${locale}`}>{translate(" 둘러보기 안내로 시작 ")}</a>
     </p>
   );
   return (
@@ -48,7 +48,7 @@ export function About() {
       </ul>
 
       <h2>{translate("앞으로")}</h2>
-      <p>{translate("프랑스(부르고뉴·보르도·론·샹파뉴와 알자스·루아르 등 10개 산지), 이탈리아(바롤로·바르바레스코·키안티 클라시코·에트나), 스페인(프리오랏·리베라 델 두에로·리오하·갈리시아), 미국(나파·소노마·윌래밋), 호주(그레이트 서던·바로사·애들레이드 힐스·헌터·맥라렌 베일·마거릿 리버·야라 밸리·태즈메이니아)를 탐색할 수 있습니다. 산지마다 제공하는 지형·경계·생산자 자료의 범위는 다릅니다. 데이터와 출처를 계속 보강하고 있습니다. 오류나 제안은 ")}<a href="/contact">{translate("문의")}</a>{translate("로 보내 주세요.")}</p>
+      <p>{translate("프랑스(부르고뉴·보르도·론·샹파뉴와 알자스·루아르 등 10개 산지), 이탈리아(바롤로·바르바레스코·키안티 클라시코·에트나), 스페인(프리오랏·리베라 델 두에로·리오하·갈리시아), 미국(나파·소노마·윌래밋), 호주(그레이트 서던·바로사·애들레이드 힐스·헌터·맥라렌 베일·마거릿 리버·야라 밸리·태즈메이니아)를 탐색할 수 있습니다. 산지마다 제공하는 지형·경계·생산자 자료의 범위는 다릅니다. 데이터와 출처를 계속 보강하고 있습니다. 오류나 제안은 ")}<a href={infoPath(locale, "contact")}>{translate("문의")}</a>{translate("로 보내 주세요.")}</p>
 
       <h2 id="sources">{translate("데이터 출처")}</h2>
       <table className="info-table">
@@ -117,13 +117,13 @@ export function RiverMapExamples() {
 }
 
 export function Guide() {
-  useLocale();
+  const locale = useLocale();
   return (
     <>
       <h1>{translate("사용 가이드")}</h1>
       <p className="lead">{translate("지도에서 직접 따라 하려면 둘러보기 안내를 시작하세요. 휴대폰에서는 검색창 왼쪽 메뉴의 도움말에서, 데스크톱에서는 오른쪽 위 ? 버튼에서 다시 볼 수 있습니다.")}</p>
       <p className="cta">
-        <a className="btn primary" href="/?guide=1">{translate(" 둘러보기 안내 시작 ")}</a>
+        <a className="btn primary" href={`/?guide=1&lang=${locale}`}>{translate(" 둘러보기 안내 시작 ")}</a>
       </p>
       <nav className="toc" aria-label={translate("목차")}>
         {text(GUIDE_TOC.map(([id, label]) => (

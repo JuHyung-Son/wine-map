@@ -3231,7 +3231,7 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 .business header em { font: italic 17px var(--display); }
 .business header nav, .business footer > div > a:last-child { margin-left: auto; }
 .business nav a { color: var(--ink); text-decoration: none; padding-block: 8px; }
-.business header nav a:last-child, .business nav a:hover { color: var(--wine); text-decoration: underline; }
+.business header nav:not(.business-languages) a:last-child, .business nav a:hover { color: var(--wine); text-decoration: underline; }
 .business section { padding-block: clamp(48px, 7vw, 96px); border-top: var(--rule); }
 .business :is(h1,h2,h3) { margin: 0; font-family: var(--display); font-weight: 400; line-height: 1.1; color: var(--ink); text-wrap: balance; }
 .business h1 { font-size: clamp(44px, 5.45vw, 80px); line-height: 1.02; letter-spacing: -.038em; }
@@ -3492,7 +3492,14 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 .drawer-business:hover { background: var(--paper-2); }
 .business-cta { margin: 0; padding: 12px 20px 16px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.45; }
 .business-cta a { color: var(--wine); }
-.business-language { padding: 4px 10px; border: var(--rule); border-radius: 14px; font-size: 13px; text-decoration: none; }
+.business .business-languages { gap: 2px 14px; font-size: 13px; }
+.business .business-languages :is(a, button) { padding: 6px 0; color: var(--ink-soft); font: inherit; text-decoration: none; white-space: nowrap; }
+.business .business-languages :is(a, button):hover { color: var(--wine); text-decoration: underline; }
+.business .business-languages :is([aria-current="page"], [aria-pressed="true"]) { color: var(--wine); font-weight: 600; }
 .business-hero .business-proof-line { margin-top: 24px; font-size: 14px; color: var(--ink-soft); }
 .business:lang(ko) { --display: "Cormorant Garamond", "Nanum Myeongjo", "AppleMyungjo", Georgia, serif; word-break: keep-all; overflow-wrap: break-word; }
 .business:lang(ko) :is(h1, h2) { letter-spacing: -.02em; }
+.business:is(:lang(fr), :lang(it), :lang(es)) { --display: "Latin Quotes", "Cormorant Garamond", Georgia, serif; }
+.business:lang(ja) { --display: "Cormorant Garamond", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; line-break: strict; }
+.business:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
+.business:lang(ja) :is(h1, h2) { letter-spacing: -.02em; line-height: 1.25; }

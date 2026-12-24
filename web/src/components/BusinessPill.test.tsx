@@ -11,11 +11,11 @@ const cases: [Locale, boolean, string, string][] = [
   ["en", true, "For Wineries", "/business"],
   ["ko", false, "와이너리 · 수입사", "/ko/business"],
   ["ko", true, "와이너리 · 수입사", "/ko/business"],
-  ["fr", false, "Domaines et importateurs", "/business"],
-  ["it", true, "Per cantine", "/business"],
-  ["es", true, "Para bodegas", "/business"],
-  ["ja", false, "ワイナリー・輸入元", "/business"],
-  ["ja", true, "ワイナリー・輸入元", "/business"],
+  ["fr", false, "Domaines et importateurs", "/fr/business"],
+  ["it", true, "Per cantine", "/it/business"],
+  ["es", true, "Para bodegas", "/es/business"],
+  ["ja", false, "ワイナリー・輸入元", "/ja/business"],
+  ["ja", true, "ワイナリー・輸入元", "/ja/business"],
 ];
 it.each(cases)("labels the map pill in %s (narrow: %s)", (locale, narrow, label, href) => {
   setLocale(locale);

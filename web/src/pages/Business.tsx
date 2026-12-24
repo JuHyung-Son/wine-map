@@ -2,27 +2,26 @@ import { useRef, useState, type FormEvent } from "react";
 import copies from "./businessCopy.json";
 import { Plans } from "./BusinessPlans";
 import { businessInquiry, fields, support, type BusinessLang } from "./businessInquiry";
-import { businessHref } from "../brand";
+import { BUSINESS_PAGES } from "../brand";
+import { LANGUAGES } from "../locale";
 
 export const BUSINESS_COPY = copies;
 export type BusinessCopy = (typeof copies)[BusinessLang];
-export const businessPath = (lang: BusinessLang) => businessHref(lang);
 
-export const previews = [
-  { name: "Winery Plan", path: "/w/demo", title: "Domaine Valclair · Sample Winery" },
-  { name: "Importer Portfolio", path: "/p/demo", title: "Meridian Wine Imports · Sample Portfolio" },
-];
+export const previewPaths = ["/w/demo", "/p/demo"];
 
 function LivePreview({copy}: {copy: BusinessCopy}) {
   const [active, setActive] = useState(0);
-  const preview = previews[active];
-  const [caption, note] = copy.previews[active];
+  const path = previewPaths[active];
+  // Only the winery demo is translated.
+  const lang = path === "/w/demo" && copy.lang !== "en" ? copy.lang : "";
+  const [caption, note, , title] = copy.previews[active];
   return <section id="live-map">
     <figure>
       <div className="business-frame">
         <h2>{copy.mapLabel}</h2>
         <div role="tablist" aria-label={copy.tabsLabel}>
-          {previews.map(({name}, index) => <button key={name} role="tab" id={`service-${index}`}
+          {copy.previews.map(([, , name], index) => <button key={name} role="tab" id={`service-${index}`}
             aria-selected={index === active} aria-controls="service-preview" tabIndex={index === active ? 0 : -1}
             onClick={() => setActive(index)}
             onKeyDown={event => {
@@ -33,10 +32,10 @@ function LivePreview({copy}: {copy: BusinessCopy}) {
               setActive(next);
             }}>{name}</button>)}
         </div>
-        <a href={preview.path} target="_blank" rel="noopener">{copy.openPreview}</a>
+        <a href={path + (lang && `?lang=${lang}`)} target="_blank" rel="noopener">{copy.openPreview}</a>
       </div>
       <div role="tabpanel" id="service-preview" aria-labelledby={`service-${active}`}>
-        <iframe key={preview.path} src={preview.path + "?embed=1"} loading="lazy" title={preview.title} allowFullScreen />
+        <iframe key={path} src={path + "?embed=1" + (lang && `&lang=${lang}`)} loading="lazy" title={title} allowFullScreen />
       </div>
       <figcaption><span>{caption}</span><span>{note}</span></figcaption>
     </figure>
@@ -99,9 +98,9 @@ function PreviewForm({copy}: {copy: BusinessCopy}) {
   </>;
 }
 
-const stepDiagrams = [
+const stepDiagrams = ([wine, vintage]: string[]) => [
   <table>
-    <thead><tr><th>Wine</th><th>Vintage</th></tr></thead>
+    <thead><tr><th>{wine}</th><th>{vintage}</th></tr></thead>
     <tbody>
       <tr><td>Pinot Noir</td><td>2022</td></tr>
       <tr><td>Chardonnay</td><td>2023</td></tr>
@@ -119,6 +118,7 @@ const stepDiagrams = [
 
 export function Business({lang = "en"}: {lang?: BusinessLang}) {
   const copy: BusinessCopy = copies[lang];
+  const diagrams = stepDiagrams(copy.table);
   return <div className="page business" lang={lang}>
     <header>
       <a className="brand" href={copy.home}>
@@ -126,13 +126,16 @@ export function Business({lang = "en"}: {lang?: BusinessLang}) {
         WineGIS
       </a>
       <em>{copy.eyebrow}</em>
-      <nav aria-label="Business">
+      <nav aria-label={copy.navLabel}>
         <a href={copy.home}>{copy.map}</a>
         <a href="#live-map">{copy.nav[0]}</a>
         <a href="#plans">{copy.nav[1]}</a>
         <a href="#preview">{copy.nav[2]}</a>
       </nav>
-      <a className="business-language" href={copy.language.href} lang={copy.language.lang} hrefLang={copy.language.lang}>{copy.language.label}</a>
+      <nav className="business-languages" aria-label={copy.languageLabel}>
+        {BUSINESS_PAGES.map(page => <a key={page.lang} href={page.path} hrefLang={page.lang} lang={page.lang}
+          aria-current={page.lang === lang ? "page" : undefined}>{LANGUAGES[page.lang]}</a>)}
+      </nav>
     </header>
     <main>
       <section className="business-hero">
@@ -148,7 +151,7 @@ export function Business({lang = "en"}: {lang?: BusinessLang}) {
       </section>
       <ul className="business-proof">
         {copy.proof.map(([title, caption]) => <li key={title}>
-          <strong>{title.split(/(\$?\d[\d,]*\+?)/).map((part, i) =>
+          <strong>{title.split(/(\$?\d(?:[\d,.\u00a0]*\d)?\+?(?:\u00a0\$)?)/).map((part, i) =>
             i % 2 ? <span key={i}>{part}</span> : part
           )}</strong>{caption}
         </li>)}
@@ -166,7 +169,7 @@ export function Business({lang = "en"}: {lang?: BusinessLang}) {
                   <img src={`/images/business/${device}.webp`} alt="" loading="lazy" />
                 </div>
                 {device === "phone" && <a href="/p/demo">
-                  <img src="/images/business/portfolio.svg" width="88" height="88" alt="Open the importer portfolio demo" loading="lazy" />
+                  <img src="/images/business/portfolio.svg" width="88" height="88" alt={copy.portfolioAlt} loading="lazy" />
                 </a>}
               </div>
               <h3>{title}</h3><p>{body}</p>
@@ -202,7 +205,7 @@ export function Business({lang = "en"}: {lang?: BusinessLang}) {
         <ol className="business-columns business-flow">
           {copy.steps.map(([title, body], index) => <li key={title}>
             <div aria-hidden="true">
-              {stepDiagrams[index]}
+              {diagrams[index]}
             </div>
             <h3>{title}</h3><p>{body}</p>
           </li>)}

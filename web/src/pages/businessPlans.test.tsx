@@ -136,6 +136,10 @@ it("does not load Paddle.js for a page that is already gone", async () => {
 it.each([
   ["en", "Annual 2 months free", "Subscribe", "Request a free preview"],
   ["ko", "연간 2개월 무료", "구독 시작하기", "무료 프리뷰 신청하기"],
+  ["fr", "Annuel 2 mois offerts", "S’abonner", "Demander un aperçu gratuit"],
+  ["it", "Annuale 2 mesi gratis", "Abbonati", "Richiedi un’anteprima gratuita"],
+  ["es", "Anual 2 meses gratis", "Suscribirse", "Solicitar una vista previa gratis"],
+  ["ja", "年払い 2か月無料", "購読を始める", "無料プレビューを申し込む"],
 ] as const)("opens the checkout for the plan and cycle on the card in %s", async (lang, annual, subscribe, preview) => {
   const { calls } = stubBrowser(json(config()));
   const page = await plansPage(lang);
@@ -179,6 +183,7 @@ it.each([
 
 it.each([
   ["en", "/business/onboarding?txn=txn_01valmont"],
+  ["fr", "/business/onboarding?txn=txn_01valmont&lang=fr"],
   ["ko", "/business/onboarding?txn=txn_01valmont&lang=ko"],
 ] as const)("opens the setup page after payment and keeps the email out of the address in %s", async (lang, href) => {
   const { emit } = stubBrowser(json(config()));

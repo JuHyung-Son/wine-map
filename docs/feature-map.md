@@ -48,7 +48,7 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `explorer` | Open explorer | `.drawer.open`, `.sidebar` | 클리마 트리가 보이고 Close explorer로 닫힌다 |
 | `language` | `.language-toggle` (모바일 서랍은 `.language-switcher`) | Français / Italiano / Español / English / 日本語 / 한국어 | 日本語로 검색 라벨이 바뀌고 English로 돌아온다 |
 | `guide-pages` | `/{fr\|it\|es\|en\|ja\|ko}/regions/{slug}`, 생산자는 `/{lang}/producers/{slug}` | `h1`, `.region-map-link`, `main#content` | 200, 제목·meta description·canonical·og:title·og:description·og:url, canonical은 `https://winegis.com` + 경로 |
-| `info-pages` | `/business`는 영어, `/ko/business`는 한국어(다른 언어 없음). 영어는 `/guide`처럼 접두어 없음. 나머지 언어는 `/fr/guide`, `/ja/about`처럼 언어 접두어를 붙인다 | `h1`, 문의는 `form.contact-form` | 위와 같은 head. 폼은 제출하지 않는다 |
+| `info-pages` | `/business`도 6개 언어(`/fr/business`, `/ko/business`)로 있다. 영어는 `/guide`처럼 접두어 없음. 나머지 언어는 `/fr/guide`, `/ja/about`처럼 언어 접두어를 붙인다 | `h1`, 문의는 `form.contact-form` | 위와 같은 head. 폼은 제출하지 않는다 |
 | `mobile` | 390×844, `/?lang=en&region=burgundy&debug` | `.region-explore`, `.drawer.open .drawer-regions` | 지역 탐색 버튼이 공통 드로어를 열고 지도 캔버스가 남는다 |
 | `api-version` | `GET /api/version` | 없음 | 200, `Cache-Control: no-store`, JSON에 `commit`(비어 있지 않음), `built_at`, `data_version` |
 | `share` | `/s/{id}` | 없음 | 앱이 `/s/`로 공유 지도를 연다. 검증은 이 분기가 `web/src/main.tsx`에 있는지만 본다. `POST /api/shares`는 호출하지 않는다 |

@@ -1,4 +1,4 @@
-import { translate } from "./locale";
+import { LANGUAGES, translate, type Locale } from "./locale";
 /** Service identity, shared by the map, the pages and the footer. */
 export const BRAND = {
   name: "WineGIS",
@@ -10,8 +10,11 @@ export const BRAND = {
   year: 2026,
 };
 
-/** B2B page for the UI language: Korean has its own page, every other language uses the English one. */
-export const businessHref = (locale: string) => locale === "ko" ? "/ko/business" : "/business";
+/** B2B page for the UI language. English lives at the unprefixed path, like the info pages. */
+export const businessHref = (locale: Locale) => locale === "en" ? "/business" : `/${locale}/business`;
+export const BUSINESS_PAGES = (Object.keys(LANGUAGES) as Locale[]).map(lang => ({ lang, path: businessHref(lang) }));
+/** Language of a business page path, or undefined for any other path. */
+export const businessLang = (path: string) => BUSINESS_PAGES.find(page => page.path === path)?.lang;
 
 export const fullTitle = (page?: string) => (page ? `${translate(page)} · ${BRAND.name}` : `${BRAND.name} · ${translate(BRAND.homeTitle)}`);
 

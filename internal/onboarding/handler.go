@@ -214,7 +214,7 @@ func (h *Handler) create(w http.ResponseWriter, r *http.Request) {
 		fail(w, invalid(http.StatusBadRequest, codes))
 		return
 	}
-	if in.Lang != "ko" {
+	if _, ok := welcomeText[in.Lang]; !ok {
 		in.Lang = "en"
 	}
 	var secret [32]byte

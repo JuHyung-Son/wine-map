@@ -19,7 +19,7 @@
       {
         "title": "3. Offres et renouvellement automatique",
         "body": [
-          "Nous proposons trois offres : Winery Standard (39 $ par mois ou 390 $ par an), Winery Pro (79 $ par mois ou 790 $ par an) et Importer Portfolio (99 $ par mois ou 990 $ par an). Les prix sont exprimés en dollars américains, et Paddle affiche les taxes éventuellement applicables au moment du paiement. La [page des offres](/business#plans) détaille le contenu de chacune.",
+          "Nous proposons trois offres : Winery Standard (39 $ par mois ou 390 $ par an), Winery Pro (79 $ par mois ou 790 $ par an) et Importer Portfolio (99 $ par mois ou 990 $ par an). Les prix sont exprimés en dollars américains, et Paddle affiche les taxes éventuellement applicables au moment du paiement. La [page des offres](/fr/business#plans) détaille le contenu de chacune.",
           "Les abonnements sont facturés d’avance, chaque mois ou chaque année. Ils se renouvellent automatiquement pour une durée identique, avec le moyen de paiement enregistré, jusqu’à leur résiliation."
         ]
       },
@@ -27,7 +27,7 @@
         "title": "4. Résiliation et remboursements",
         "body": [
           "Vous pouvez résilier à tout moment avant votre prochaine période de facturation. Il n’y a ni engagement de durée ni frais de résiliation. Utilisez le lien d’abonnement figurant dans l’e-mail de confirmation de Paddle, rendez-vous sur [paddle.net](https://paddle.net) ou écrivez à [support@winegis.com](mailto:support@winegis.com).",
-          "Après la résiliation, votre offre reste active jusqu’à la fin de la période de facturation que vous avez payée, et aucun nouveau paiement n’est prélevé. Les remboursements sont régis par notre [politique de remboursement](/refund)."
+          "Après la résiliation, votre offre reste active jusqu’à la fin de la période de facturation que vous avez payée, et aucun nouveau paiement n’est prélevé. Les remboursements sont régis par notre [politique de remboursement](/fr/refund)."
         ]
       },
       {
@@ -49,7 +49,7 @@
       {
         "title": "7. Propriété intellectuelle",
         "body": [
-          "Nous sommes propriétaires du logiciel, du design et de la marque WineGIS. Les données cartographiques et les images provenant d’autres sources restent soumises à leurs propres licences, énumérées dans les [sources de données](/about#sources).",
+          "Nous sommes propriétaires du logiciel, du design et de la marque WineGIS. Les données cartographiques et les images provenant d’autres sources restent soumises à leurs propres licences, énumérées dans les [sources de données](/fr/about#sources).",
           "Vous conservez tous les droits sur les textes, photos, logos, limites de vignobles et informations sur les vins que vous nous envoyez. Vous nous autorisez à les héberger, à les adapter et à les afficher afin que nous puissions faire fonctionner vos pages, vos intégrations et votre profil vérifié."
         ]
       },
@@ -64,7 +64,7 @@
       {
         "title": "9. Modifications et contact",
         "body": [
-          "Si nous modifions les présentes conditions, nous publierons ici la nouvelle version avec une nouvelle date d’entrée en vigueur. Notre [politique de confidentialité](/privacy) explique comment nous traitons les données personnelles.",
+          "Si nous modifions les présentes conditions, nous publierons ici la nouvelle version avec une nouvelle date d’entrée en vigueur. Notre [politique de confidentialité](/fr/privacy) explique comment nous traitons les données personnelles.",
           "Adressez vos questions sur les présentes conditions à [support@winegis.com](mailto:support@winegis.com)."
         ]
       }
@@ -110,7 +110,7 @@
       {
         "title": "6. Contact",
         "body": [
-          "WineGIS est exploité par Damgang, une entreprise individuelle dirigée par Juhyung Son en Corée du Sud. Pour toute question sur les remboursements, écrivez à [support@winegis.com](mailto:support@winegis.com). Consultez également nos [conditions d’utilisation](/terms)."
+          "WineGIS est exploité par Damgang, une entreprise individuelle dirigée par Juhyung Son en Corée du Sud. Pour toute question sur les remboursements, écrivez à [support@winegis.com](mailto:support@winegis.com). Consultez également nos [conditions d’utilisation](/fr/terms)."
         ]
       }
     ],
