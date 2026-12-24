@@ -1,5 +1,6 @@
 // CHROME=... node web/scripts/weather-rail.mjs http://127.0.0.1:8090 [screenshot dir]
 // The weather button is one of the map toolbar's buttons, and its card opens beside the toolbar.
+// On phones it opens a bottom sheet instead; weather-sheet.mjs checks that.
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { launch } from "./browser.mjs";
@@ -76,8 +77,10 @@ async function run([width, height, lang, query = "", name = ""]) {
     const style = selector => page.locator(selector).evaluate(el => { const s = getComputedStyle(el); return [s.backgroundColor, s.color]; });
     assert.deepEqual(await style(".weather-ctrl button"), ["rgb(122, 22, 49)", "rgb(255, 255, 255)"]);
     const card = await box(page, ".sunlight-card");
-    const gap = own.x - card.x - card.width;
-    assert.ok(gap >= 6 && gap <= 12, `card is ${gap}px from the toolbar`);
+    if (width > 720) {
+      const gap = own.x - card.x - card.width;
+      assert.ok(gap >= 6 && gap <= 12, `card is ${gap}px from the toolbar`);
+    }
     await page.waitForTimeout(1500);
     await page.screenshot({ path: `${shots}/${id}-card.png` });
     const found = await covered(page);

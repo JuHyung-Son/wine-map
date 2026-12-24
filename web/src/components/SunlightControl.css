@@ -76,19 +76,82 @@
 .sunlight-flow button { width: 100%; min-height: 34px; border-radius: 17px; background: var(--paper-2); color: var(--ink); font: inherit; }
 .sunlight-flow p { margin: 6px 0 0; color: var(--ink-soft); font-size: 12px; }
 .sunlight-sun { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
-.sunlight.narrow { right: calc(54px + env(safe-area-inset-right)); bottom: calc(100px + env(safe-area-inset-bottom)); font-size: 12px; }
-.sunlight.narrow .sunlight-card { padding: 6px; max-height: min(500px, calc(100dvh - 220px)); }
-.app.with-panel .sunlight.narrow { bottom: calc(var(--sheet-h) + 64px); }
-/* Room between the legend button above the sheet and the search and region rows; the card scrolls inside it. */
-.app.with-panel .sunlight.narrow .sunlight-card { max-height: calc(100dvh - var(--sheet-h) - 164px); }
-.app:has(.story-card) .sunlight.narrow { bottom: calc(40vh + 24px); }
-.app:has(.story-card) .sunlight.narrow .sunlight-card { max-height: calc(60dvh - 124px); }
 /* Above the elevation profile, which spans the bottom of the map. */
 .app.with-profile .sunlight:not(.narrow) { bottom: 266px; }
 .app.with-profile .sunlight:not(.narrow) .sunlight-card { max-height: min(640px, calc(100dvh - 386px)); }
-.app.with-profile .sunlight.narrow { bottom: calc(45dvh + 72px + env(safe-area-inset-bottom)); }
-.app.with-profile .sunlight.narrow .sunlight-card { max-height: calc(55dvh - 172px); }
-.app:has(.layers.open, .mobile-legend[open], .annotation-panel) .sunlight.narrow { visibility: hidden; }
 /* Embeds hang the card from the top; keep it clear of the buttons on the right edge. */
-.app.is-embed .sunlight { top: 14px; bottom: auto; }
-.app.is-embed .sunlight-card { max-height: calc(100dvh - 76px); }
+.app.is-embed .sunlight:not(.narrow) { top: 14px; bottom: auto; }
+.app.is-embed .sunlight:not(.narrow) .sunlight-card { max-height: calc(100dvh - 76px); }
+
+/* ---------- phones: a sheet along the bottom edge ---------- */
+.app { --weather-h: calc(234px + env(safe-area-inset-bottom)); }
+.sunlight.narrow { inset: auto 0 0; z-index: 7; font-size: 14px; }
+.sunlight-sheet {
+  --wine: #7a1631;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--weather-h);
+  max-height: none;
+  padding: 0 calc(16px + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(16px + env(safe-area-inset-left));
+  border-radius: 18px 18px 0 0;
+  background: #faf8f4;
+  box-shadow: 0 -4px 20px rgba(30, 15, 18, 0.19);
+  overscroll-behavior: contain;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sunlight-sheet { animation: sunlight-sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes sunlight-sheet-in { from { transform: translateY(100%); } }
+}
+.sunlight-head { display: flex; align-items: center; position: relative; height: 40px; box-sizing: content-box; padding: 18px 0 10px; touch-action: none; }
+.sunlight-head::before { content: ""; position: absolute; top: 8px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #cbc1b3; }
+.sunlight-tabs { display: flex; padding: 3px; border-radius: 12px; background: #f0ebe2; }
+.sunlight-tabs button { min-width: 84px; height: 34px; padding: 0 12px; border-radius: 9px; color: var(--ink-soft); font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.sunlight-tabs button[aria-selected="true"] { background: var(--wine); color: white; }
+.sunlight-close { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: 0 -10px 0 auto; color: var(--ink); }
+.sunlight-sheet .sunlight-readout { min-width: 0; margin-left: auto; font-size: 15px; line-height: 1.15; }
+.sunlight-sheet .sunlight-readout + .sunlight-close { margin-left: 2px; }
+.sunlight-sheet .sunlight-day { gap: 8px; margin: 0; }
+.sunlight-sheet .sunlight-day button { display: flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border-radius: 19px; background: #f0ebe2; }
+.sunlight-sheet .sunlight-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+/* iOS draws an empty date field as a blank pill, so the value is our own text and the native field lies over it, invisible. */
+.sunlight-date { position: relative; display: flex; flex: 1; align-items: center; gap: 9px; min-width: 0; height: 38px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--line); border-radius: 19px; background: white; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sunlight-date > svg:last-of-type { margin-left: auto; }
+.sunlight-calendar { color: var(--wine); }
+.sunlight-date:has(:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sunlight-sheet .sunlight-date input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+/* The whole field opens the picker, not only its hidden icon. */
+.sunlight-date input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; cursor: pointer; }
+.sunlight-sheet .sunlight-events { gap: 6px; margin: 10px 0 0; }
+.sunlight-sheet .sunlight-events button { min-height: 36px; border-radius: 18px; background: #f0ebe2; font-size: 13px; font-weight: 500; }
+.sunlight-sheet .sunlight-live[aria-pressed="true"], .sunlight-sheet .sunlight-events button[aria-pressed="true"] { background: var(--wine); color: white; }
+.sunlight-sheet :is(.sunlight-weather, .sunlight-weather-note) { margin-top: 12px; padding-top: 10px; }
+.sunlight-line { display: flex; align-items: center; margin: 0; line-height: 24px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sunlight-line [aria-hidden] { margin-right: 8px; font-size: 19px; }
+.sunlight-line strong { font-size: 16px; }
+.sunlight-line strong ~ span::before { content: "·"; margin: 0 5px; }
+.sunlight-condition { overflow: hidden; text-overflow: ellipsis; }
+.sunlight-sheet .sunlight-credit { line-height: 1.3; }
+.sunlight-sheet .sunlight-credit a { color: inherit; }
+.sunlight-sheet [role="radiogroup"] { gap: 6px; background: none; }
+.sunlight-sheet [role="radiogroup"] label { border-radius: 19px; line-height: 38px; font-weight: 500; }
+.sunlight-sheet [role="radiogroup"] label:not(:has(:checked)) { background: #f0ebe2; }
+.sunlight-sheet .sunlight-time { height: 40px; margin-top: 12px; }
+.sunlight-sheet .sunlight-time strong { margin-left: 6px; font-size: 16px; }
+.sunlight-sheet .sunlight-time button { min-height: 36px; padding: 0 13px; border: 1px solid #7a163155; border-radius: 18px; }
+.sunlight-sheet input[type="range"] { --fill: calc(11px + var(--at) * (100% - 22px)); height: 36px; margin-top: 4px; appearance: none; background: none; }
+.sunlight-sheet input::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--wine) var(--fill), #ddd4c6 var(--fill)); }
+.sunlight-sheet input::-webkit-slider-thumb { appearance: none; box-sizing: border-box; width: 22px; height: 22px; margin-top: -8.5px; border: 3px solid white; border-radius: 50%; background: var(--wine); box-shadow: 0 1px 4px #0006; }
+.sunlight-sheet input::-moz-range-track { height: 5px; border-radius: 3px; background: #ddd4c6; }
+.sunlight-sheet input::-moz-range-progress { height: 5px; border-radius: 3px; background: var(--wine); }
+.sunlight-sheet input::-moz-range-thumb { box-sizing: border-box; width: 22px; height: 22px; border: 3px solid white; border-radius: 50%; background: var(--wine); box-shadow: 0 1px 4px #0006; }
+/* The sheet takes the bottom edge: what else sits there waits behind it, and the toolbar and map credit move up. */
+.app:has(.annotation-panel) .sunlight.narrow { visibility: hidden; }
+.app:has(.sunlight-sheet):not(:has(.annotation-panel)) :is(.place, .story-card, .profile, .bottom-left, .bottom-left *, .mobile-legend, .kept-highlights, .compare-tray) { visibility: hidden; }
+.app:has(.sunlight-sheet):not(:has(.annotation-panel)) .maplibregl-ctrl-bottom-right { bottom: var(--weather-h); }
+.app:has(.sunlight-sheet):not(:has(.annotation-panel)) .map-source-credit { bottom: var(--weather-h); }
+/* Short phones: pinching zooms, so the buttons give way instead of reaching the search row. */
+@media (max-height: 640px) {
+  .app:has(.sunlight-sheet) .maplibregl-ctrl-group:has(.maplibregl-ctrl-zoom-in) { display: none; }
+}
+/* The closed drawer's shadow would show along the sheet's left edge. */
+.app:has(.sunlight-sheet) .drawer:not(.open) { box-shadow: none; }
