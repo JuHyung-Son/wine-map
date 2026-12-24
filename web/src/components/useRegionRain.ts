@@ -23,8 +23,8 @@ interface Options {
   center: { lat: number; lng: number };
 }
 
-/** Where it rains over the wine regions in view. Each region is its own small request, which browser and server cache. */
-export function useRegionRain({ map, cells, date, instant, live, weather, center }: Options): RainField {
+/** Where it rains over the wine regions in view, and whether all of them are known. Each region is its own small request, which browser and server cache. */
+export function useRegionRain({ map, cells, date, instant, live, weather, center }: Options): { rain: RainField; ready: boolean } {
   const on = map !== null && instant !== null;
   const [visible, setVisible] = useState<RainCell[]>([]);
   const [loaded, setLoaded] = useState<ReadonlyMap<string, WeatherHours>>(new Map());
@@ -73,10 +73,11 @@ export function useRegionRain({ map, cells, date, instant, live, weather, center
 
   // The sample is a new object on every render; the field must only change with its values.
   const effect = weather.status === "ready" ? JSON.stringify(weatherEffect(weather.sample)) : null;
-  return useMemo(() => {
+  const rain = useMemo(() => {
     if (!on || !day) return DRY;
     const here = effect ? { ...center, effect: JSON.parse(effect) as FxEffect } : undefined;
     const field = rainField(visible, cell => loaded.get(cellURL(cell, day)), instant, here);
     return field.length ? field : DRY;
   }, [on, day, instant, visible, loaded, effect, center]);
+  return { rain, ready: !on || !day || visible.every(cell => loaded.has(cellURL(cell, day))) };
 }

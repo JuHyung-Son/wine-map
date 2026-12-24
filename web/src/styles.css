@@ -2707,8 +2707,8 @@ html:not([lang="ko"]) .place-ko { display: none; }
 
 /* Film editor: scene controls on the left, preview below, export above. */
 .app.is-filming { --film-side:clamp(320px,27vw,400px); --film-bottom:304px; --film-top:80px; }
-.app.is-filming > :not(.map):not(.filming-ui) { visibility:hidden!important; pointer-events:none!important; }
-.app.is-filming > .map { inset:var(--film-top) var(--film-side) var(--film-bottom) 0; }
+.app.is-filming > :not(.map):not(.weather-overlay):not(.filming-ui) { visibility:hidden!important; pointer-events:none!important; }
+.app.is-filming > :is(.map,.weather-overlay) { inset:var(--film-top) var(--film-side) var(--film-bottom) 0; }
 .app.is-filming .maplibregl-control-container,.app.is-filming .maplibregl-popup { display:none!important; }
 .filming-ui { position:fixed; inset:0; z-index:150; pointer-events:none; color:var(--ink); font-size:14px; }
 .filming-ui button { min-height:40px; padding:8px 12px; border:0; border-radius:6px; background:transparent; color:inherit; font:inherit; cursor:pointer; }
@@ -2825,7 +2825,7 @@ html:not([lang="ko"]) .place-ko { display: none; }
  .film-transport button { padding:4px 8px; min-height:32px; font-size:11px; }
  .film-progress { gap:5px; }
  .film-panel { top:calc(46vh + 104px); }
- .film-map-overlay,.app.is-filming > .map { bottom:calc(54vh + 44px); }
+ .film-map-overlay,.app.is-filming > :is(.map,.weather-overlay) { bottom:calc(54vh + 44px); }
 }
 
 .map-export .export-credits { display:flex; align-items:center; gap:8px; margin:16px 0; }

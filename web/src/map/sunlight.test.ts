@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  playSun,
   defaultSunlight, equationOfTime, formatSunlight, hillshadeDirection, lastWeatherDate, readSunlightParam, resolveSun, SEASON_DATES, solarClock, solarInstant,
   solarPosition, sunCompass, SUN_MAX, SUN_MIN, SUN_STEP, sunLightPosition, writeSunlightParam,
 } from "./sunlight";
@@ -135,4 +136,10 @@ describe("sunlight controls", () => {
     expect(formatSunlight(state, "ja")).toBe("6月21日 · 06:00");
     expect(formatSunlight(state, "en")).toBe("Jun 21 · 06:00");
   });
+});
+
+it("plays the clock in steps and starts over at the end of the day", () => {
+  expect(playSun(360, 0)).toBe(360);
+  expect(playSun(360, 3)).toBe(390);
+  expect(playSun(1370, 3)).toBe(10);
 });
