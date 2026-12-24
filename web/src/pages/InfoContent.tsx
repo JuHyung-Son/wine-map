@@ -72,7 +72,7 @@ export function About() {
       <p className="muted">{translate("글꼴: Source Sans Pro (SIL OFL 1.1). 지도 엔진: MapLibre GL JS (BSD-3-Clause).")}</p>
 
       {!english && actions}
-      <p className="about-business">{translate("와이너리를 운영하거나 와인 수입 포트폴리오를 관리하시나요? 3D 지도 임베드와 테이스팅 룸 도구는")}<a href={businessHref(locale)}>{translate("비즈니스 페이지")}</a>{translate("에서 확인하세요.")}</p>
+      <p className="about-business">{translate("와이너리를 운영하시나요? 3D 지도 임베드와 테이스팅 룸 도구는")}<a href={businessHref(locale)}>{translate("비즈니스 페이지")}</a>{translate("에서 확인하세요.")}</p>
       <p className="muted">{text(BRAND.made)}</p>
     </>
   );

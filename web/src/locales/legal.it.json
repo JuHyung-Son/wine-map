@@ -1,6 +1,6 @@
 {
   "terms": {
-    "lead": "Questi termini si applicano quando sottoscrivi un piano WineGIS per cantine e importatori. La mappa pubblica di WineGIS resta gratuita e utilizzabile senza account.",
+    "lead": "Questi termini si applicano quando sottoscrivi un piano WineGIS per cantine e organizzazioni vinicole territoriali. La mappa pubblica di WineGIS resta gratuita e utilizzabile senza account.",
     "sections": [
       {
         "title": "1. Chi siamo",
@@ -19,7 +19,7 @@
       {
         "title": "3. Piani e rinnovo automatico",
         "body": [
-          "Offriamo tre piani: Winery Standard (39 $ al mese o 390 $ all’anno), Winery Pro (79 $ al mese o 790 $ all’anno) e Importer Portfolio (99 $ al mese o 990 $ all’anno). I prezzi sono in dollari statunitensi e Paddle indica al momento del pagamento le eventuali imposte applicabili. La [pagina dei piani](/it/business#plans) elenca ciò che ogni piano comprende.",
+          "Offriamo una scheda gratuita e due piani in abbonamento. Winery Free (0 $) è una scheda verificata gratuita con il badge “Verified by winery” (“Verificato dalla cantina”) e non richiede alcun pagamento. I piani in abbonamento sono Winery Standard (39 $ al mese o 390 $ all’anno) e Winery Pro (79 $ al mese o 790 $ all’anno). Per Region / Trade Event prepariamo un preventivo personalizzato su richiesta. I prezzi sono in dollari statunitensi e Paddle indica al momento del pagamento le eventuali imposte applicabili. La [pagina dei piani](/it/business#plans) elenca ciò che ogni piano comprende.",
           "Gli abbonamenti sono addebitati in anticipo, con cadenza mensile o annuale. Si rinnovano automaticamente per lo stesso periodo, con il metodo di pagamento salvato, fino alla disdetta."
         ]
       },

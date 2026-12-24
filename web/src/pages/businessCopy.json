@@ -190,7 +190,7 @@
       ]
     ],
     "formHeading": "Demandez un aperçu gratuit de votre terroir",
-    "formLead": "Indiquez-nous où se trouvent vos vignobles. Nous vérifierons les données disponibles et vous répondrons depuis support@winegis.com sous deux jours ouvrés.",
+    "formLead": "Indiquez-nous le nom de votre domaine ou organisation et votre région viticole. Nous vérifierons les données disponibles et vous répondrons depuis support@winegis.com sous deux jours ouvrés.",
     "lang": "fr",
     "title": "Cartes 3D pour domaines viticoles · WineGIS",
     "description": "Vos vignobles en 3D sur votre site et l’iPad du caveau. Fiche vérifiée gratuite, ou offres payantes dès 39 $ par mois, sans frais de mise en service.",
@@ -445,7 +445,7 @@
       ]
     ],
     "formHeading": "Richiedi un’anteprima gratuita del tuo territorio",
-    "formLead": "Raccontaci dove si trovano i tuoi vigneti. Verificheremo i dati disponibili e ti risponderemo da support@winegis.com entro due giorni lavorativi.",
+    "formLead": "Indicaci il nome della tua cantina o del tuo ente e la zona vinicola. Verificheremo i dati disponibili e ti risponderemo da support@winegis.com entro due giorni lavorativi.",
     "lang": "it",
     "title": "Mappe 3D dei vigneti per cantine · WineGIS",
     "description": "Vigneti in 3D sul tuo sito e sull’iPad in sala degustazione. Scheda verificata gratuita, o piani a pagamento da 39 $ al mese, senza costi di attivazione.",
@@ -700,7 +700,7 @@
       ]
     ],
     "formHeading": "Solicite una vista previa gratis de su tierra",
-    "formLead": "Cuéntenos dónde están sus viñedos. Comprobaremos los datos disponibles y le responderemos desde support@winegis.com en un plazo de dos días laborables.",
+    "formLead": "Indíquenos el nombre de su bodega u organización y su región vinícola. Comprobaremos los datos disponibles y le responderemos desde support@winegis.com en un plazo de dos días laborables.",
     "lang": "es",
     "title": "Mapas 3D de viñedos para bodegas · WineGIS",
     "description": "Sus viñedos en 3D en su sitio web y en el iPad de la sala de catas. Ficha verificada gratuita, o planes de pago desde 39 $ al mes, sin cuota de alta.",
@@ -955,7 +955,7 @@
       ]
     ],
     "formHeading": "Request a free preview of your land",
-    "formLead": "Tell us where your vineyards sit. We will check data coverage and reply from support@winegis.com within two business days.",
+    "formLead": "Tell us your winery or organization name and your wine region. We will check data coverage and reply from support@winegis.com within two business days.",
     "lang": "en",
     "title": "3D Vineyard Maps for Wineries · WineGIS",
     "description": "Interactive 3D vineyard maps for your winery website and tasting room iPad. Free verified winery listing, or paid plans from $39/mo with $0 setup.",
@@ -1210,7 +1210,7 @@
       ]
     ],
     "formHeading": "あなたの土地の無料プレビューを申し込む",
-    "formLead": "畑の場所をお知らせください。データの対応状況を確認し、2営業日以内に support@winegis.com からご返信します。",
+    "formLead": "ワイナリー名または団体名と、主な産地をお知らせください。データの対応状況を確認し、2営業日以内に support@winegis.com からご返信します。",
     "lang": "ja",
     "title": "ワイナリー向け3Dワイン産地地図 · WineGIS",
     "description": "操作できる3Dの畑地図を、ワイナリーのウェブサイトやテイスティングルームのiPadに。認証掲載は無料、有料プランは月額$39から、初期費用$0。",
@@ -1435,7 +1435,7 @@
       ]
     ],
     "formHeading": "우리 포도밭 무료 프리뷰 받아보기",
-    "formLead": "와이너리 이름과 주요 산지를 남겨주시면 데이터 커버리지를 확인해 영업일 기준 2일 이내에 support@winegis.com으로 회신드립니다.",
+    "formLead": "와이너리 또는 기관명과 주요 산지를 남겨주시면 데이터 커버리지를 확인해 영업일 기준 2일 이내에 support@winegis.com으로 회신드립니다.",
     "lang": "ko",
     "title": "와이너리를 위한 3D 산지 지도 · WineGIS",
     "description": "와이너리 웹사이트 임베드와 셀러도어 아이패드용 3D 지도. 무료 와이너리 인증부터 시작하거나, 셋업비 0원에 유료 요금제를 월 $39부터 이용하세요.",

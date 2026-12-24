@@ -1,6 +1,6 @@
 {
   "terms": {
-    "lead": "Les présentes conditions s’appliquent lorsque vous souscrivez à une offre WineGIS destinée aux domaines viticoles et aux importateurs. La carte publique WineGIS reste gratuite et utilisable sans compte.",
+    "lead": "Les présentes conditions s’appliquent lorsque vous souscrivez à une offre WineGIS destinée aux domaines viticoles et aux organisations viticoles régionales. La carte publique WineGIS reste gratuite et utilisable sans compte.",
     "sections": [
       {
         "title": "1. Qui nous sommes",
@@ -19,7 +19,7 @@
       {
         "title": "3. Offres et renouvellement automatique",
         "body": [
-          "Nous proposons trois offres : Winery Standard (39 $ par mois ou 390 $ par an), Winery Pro (79 $ par mois ou 790 $ par an) et Importer Portfolio (99 $ par mois ou 990 $ par an). Les prix sont exprimés en dollars américains, et Paddle affiche les taxes éventuellement applicables au moment du paiement. La [page des offres](/fr/business#plans) détaille le contenu de chacune.",
+          "Nous proposons une fiche gratuite et deux offres par abonnement. Winery Free (0 $) est une fiche vérifiée gratuite, avec le badge « Verified by winery » (« Vérifié par le domaine »), sans aucun paiement. Les offres par abonnement sont Winery Standard (39 $ par mois ou 390 $ par an) et Winery Pro (79 $ par mois ou 790 $ par an). L’offre Region / Trade Event fait l’objet d’un devis personnalisé sur demande. Les prix sont exprimés en dollars américains, et Paddle affiche les taxes éventuellement applicables au moment du paiement. La [page des offres](/fr/business#plans) détaille le contenu de chacune.",
           "Les abonnements sont facturés d’avance, chaque mois ou chaque année. Ils se renouvellent automatiquement pour une durée identique, avec le moyen de paiement enregistré, jusqu’à leur résiliation."
         ]
       },

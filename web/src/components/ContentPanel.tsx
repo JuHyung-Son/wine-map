@@ -408,7 +408,7 @@ export function ProducerPanel({
       ) : (
         !p.expert_pick && <ProducerOnward p={p} onPickPlace={onPickPlace} onPickProducer={onPickProducer} onZoom={onZoom} />
       )}
-      <p className="business-cta"><a href={businessHref(locale)}>{translate("이 와이너리 또는 수입사 담당자이신가요? 자사 사이트에 3D 지도를 넣어보세요")}</a></p>
+      <p className="business-cta"><a href={businessHref(locale)}>{translate("이 와이너리의 담당자이신가요? 자사 사이트에 3D 지도를 넣어보세요")}</a></p>
     </PanelShell>
   );
 }

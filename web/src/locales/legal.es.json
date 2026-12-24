@@ -1,6 +1,6 @@
 {
   "terms": {
-    "lead": "Estas condiciones se aplican cuando usted se suscribe a un plan de WineGIS para bodegas e importadores. El mapa público de WineGIS sigue siendo de uso gratuito y sin cuenta.",
+    "lead": "Estas condiciones se aplican cuando usted se suscribe a un plan de WineGIS para bodegas y organizaciones vinícolas regionales. El mapa público de WineGIS sigue siendo de uso gratuito y sin cuenta.",
     "sections": [
       {
         "title": "1. Quiénes somos",
@@ -19,7 +19,7 @@
       {
         "title": "3. Planes y renovación automática",
         "body": [
-          "Ofrecemos tres planes: Winery Standard (39 $ al mes o 390 $ al año), Winery Pro (79 $ al mes o 790 $ al año) e Importer Portfolio (99 $ al mes o 990 $ al año). Los precios están en dólares estadounidenses y Paddle muestra al pagar los impuestos aplicables. La [página de planes](/es/business#plans) detalla lo que incluye cada uno.",
+          "Ofrecemos una ficha gratuita y dos planes de suscripción. Winery Free (0 $) es una ficha verificada gratuita con el distintivo «Verified by winery» («Verificado por la bodega») y no requiere ningún pago. Los planes de suscripción son Winery Standard (39 $ al mes o 390 $ al año) y Winery Pro (79 $ al mes o 790 $ al año). Region / Trade Event se presupuesta a medida previa solicitud. Los precios están en dólares estadounidenses y Paddle muestra al pagar los impuestos aplicables. La [página de planes](/es/business#plans) detalla lo que incluye cada uno.",
           "Las suscripciones se facturan por adelantado, mensual o anualmente. Se renuevan automáticamente por el mismo periodo, con el método de pago guardado, hasta que usted las cancele."
         ]
       },

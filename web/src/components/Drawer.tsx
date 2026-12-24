@@ -44,7 +44,7 @@ export function Drawer({ open, onClose, built, children }: Props) {
         </header>
         <div className="drawer-body">{open && text(children)}</div>
         <a className="drawer-business" href={businessHref(locale)}>
-          {translate("와이너리 · 수입사 안내")}
+          {translate("와이너리 안내")}
           {locale === "en" && <small>Embed a 3D map from $39/mo</small>}
         </a>
         <Footer built={built} compact />

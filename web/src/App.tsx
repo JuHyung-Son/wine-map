@@ -1718,8 +1718,8 @@ export function App({incomingScene, portfolio}: {
 
       {text(stats && <StatsPanel tree={tree} onClose={() => setStats(false)} onPickId={pickId} />)}
 
-      {!embed && !narrow && <div className="top-right"><BusinessPill narrow={false} /><LanguageMenu />{helpMenu}</div>}
-      {!embed && narrow && !filming && <BusinessPill narrow />}
+      {!embed && !narrow && <div className="top-right"><BusinessPill /><LanguageMenu />{helpMenu}</div>}
+      {!embed && narrow && !filming && <BusinessPill />}
       {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback, mapLoaded }) && <Suspense fallback={null}><Coach narrow={narrow} onClose={() => setCoach(false)} /></Suspense>)}
 
       {!embed && annotationMap && !filming && <ShareActions map={annotationMap} captureScene={captureScene}
