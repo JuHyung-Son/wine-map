@@ -11,6 +11,7 @@ import type {
   ExpressionSpecification,
   FilterSpecification,
   LayerSpecification,
+  Map as MLMap,
   SkySpecification,
   SourceSpecification,
   StyleSpecification,
@@ -21,7 +22,7 @@ import { OPENFREEMAP, areaLayers, buildingLayers, extraLabelLayers, extraSources
 import { retrySameOriginSources } from "./retry";
 import { ESRI_IMAGERY } from "./imagery";
 import { franceStyle } from "./franceLayers";
-import { deferSources, type LoadedSources } from "./viewportSources";
+import { deferLayers, deferSources, type LoadedSources } from "./viewportSources";
 import { PARCEL_SOURCE_IDS, parcelLayers, parcelSources } from "./vineyardParcels";
 import { vineyardSourceLayer, vineyardTileSource } from "./vineyardViewport";
 
@@ -105,6 +106,29 @@ export function satelliteStyle(): StyleSpecification {
       { id: "world-imagery", type: "raster", source: "world-imagery", paint: { "raster-saturation": -0.18 } },
     ],
   };
+}
+
+/** Both basemaps in one style, so that a switch keeps every source and its tiles. The hidden one loads nothing. */
+export function baseStyle(base: Basemap): StyleSpecification {
+  const satellite = satelliteStyle(), atlas = atlasStyle(), own = base === "satellite" ? satellite : atlas;
+  const layers = [satellite, atlas].flatMap(style => style.layers.filter(l => l.id !== "background").map(l =>
+    ({ ...l, layout: { ...l.layout, visibility: style === own ? "visible" : "none" } }) as LayerSpecification));
+  return { ...own, sources: { ...satellite.sources, ...atlas.sources }, layers: [own.layers[0], ...layers] };
+}
+
+/**
+ * Shows the basemap of a composed style on a live map. The two differ only in paint, in the sky and in which base
+ * layers are visible (atlas.test.ts), so sources, filters and terrain stay as they are.
+ */
+export function switchBasemap(map: MLMap, next: StyleSpecification) {
+  const base = new Set([...satelliteStyle().layers, ...atlasStyle().layers].map(l => l.id));
+  for (const { id, layout, paint } of next.layers) {
+    if (!map.getLayer(id)) continue;
+    if (base.has(id) && layout?.visibility) map.setLayoutProperty(id, "visibility", layout.visibility);
+    // MapLibre skips values that are already set.
+    for (const [name, value] of Object.entries(paint ?? {})) map.setPaintProperty(id, name as never, value as never, { validate: false });
+  }
+  map.setSky(next.sky!);
 }
 
 const byGrade = (v: [number, number, number, number]): ExpressionSpecification => [
@@ -666,8 +690,7 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
   const subzones = geographicalBoundaries(multiOrigin,o.layers.grades,o.pick.geography,base === "satellite");
   const geology: Record<string, SourceSpecification> = {};
   for (const g of GEOLOGY_LAYERS) {
-    geology[g.id] = {type:"geojson", attribution:g.attribution,
-      data:o.layers.soil ? g.url : {type:"FeatureCollection",features:[]}};
+    geology[g.id] = {type:"geojson", attribution:g.attribution, data:g.url};
   }
   const terroir = terroirLayers(REGION_LIST, o.layers.terroir);
   const france = franceStyle(!!o.franceAvailable, o.layers.grades, o.pick.france ?? [], base);
@@ -680,6 +703,46 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
       if ("attribution" in source) delete source.attribution;
     }
   }
+  const layers: LayerSpecification[] = [
+    ...baseStyle.layers,
+    ...GEOLOGY_LAYERS.map(g => ({
+      id:g.id, source:g.id, type:"fill" as const, minzoom:10,
+      layout:{visibility:o.layers.soil ? "visible" as const : "none" as const},
+      paint:{
+        "fill-color":["match",["get","group"], ...g.legend.items.flatMap(([color,label])=>[label,color]), P.dust] as unknown as ExpressionSpecification,
+        "fill-opacity":o.layers.soilOpacity, "fill-antialias":false,
+      },
+    })),
+    ...boundaries.layers.filter(l=>!l.id.endsWith("-boundary-outline")),
+    ...geography.layers,
+    ...france.layers.filter(l=>l.type!=="symbol"),
+    ...boundaries.layers.filter(l=>l.id.endsWith("-boundary-outline")),
+    ...prioratLayers(o.layers.grades,o.pick.priorat ?? [],base,!!o.config?.priorat?.rasters?.length).filter(l=>!l.id.startsWith("priorat-classified")),
+    ...underLayers(base, sel, o),
+    // Keep reference dashes above shaded relief, with parent names above subzones.
+    ...origins.layers.filter(l => l.type === "fill"),
+    ...terroir.layers.filter(l => l.type === "line"),
+    ...subzones.layers,
+    ...origins.layers.filter(l => l.type !== "fill"),
+    ...terroir.layers.filter(l => l.type !== "line"),
+    ...labelLayers(base).filter(l=>l.id!=="region-origin-label"),
+    ...extraLabelLayers(base === "satellite", o.layers, o.koreanLabels).filter(l=>!l.id.startsWith("domaine-")),
+    ...champagneLayers(o.layers.grades, [...o.pick.champagne??[], ...o.pick.crus??[]], base === "satellite", o.layers.crus).filter(l=>l.type==="symbol"),
+    ...avaLayers(o.config, o.layers.grades, o.pick.ava, base),
+    ...parcelLayers(o.layers.parcels, base),
+    ...vineyardLayers(o.layers.vineyards, o.pick.vineyard ?? [], base),
+    ...prioratLayers(o.layers.grades,o.pick.priorat ?? [],base).filter(l=>l.id.startsWith("priorat-classified")),
+    ...extraLabelLayers(base === "satellite", o.layers).filter(l=>l.id.startsWith("domaine-")),
+    // Keep navigation-scale origin names readable above denser local labels.
+    ...labelLayers(base).filter(l=>l.id==="region-origin-label"),
+    ...france.layers.filter(l=>l.type==="symbol"),
+    {id:"selection-fill",type:"fill" as const,source:"selection-area",paint:{"fill-color":C.selected,"fill-opacity":0.22}},
+    {id:"selection-outline-casing",minzoom:OUTLINE_ZOOM,type:"line" as const,source:"selection-line",paint:{"line-color":base === "satellite" ? P.charcoal : P.ivory,"line-width":6,"line-opacity":0.7}},
+    {id:"selection-outline",minzoom:OUTLINE_ZOOM,type:"line" as const,source:"selection-line",paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
+    ...profileLayers(),
+  ].flatMap(layer => withCasing(layer, base === "satellite"))
+    .map(layer => labelStyle(scaleFill(layer), base === "satellite"))
+    .sort((a, b) => Number(!DRAPED_LAYER_TYPES.has(a.type)) - Number(!DRAPED_LAYER_TYPES.has(b.type)));
   return {
     ...baseStyle,
     state: {...baseStyle.state, fillScale: {default: fillScale(o.layers, o.selected, o.pick)}},
@@ -687,47 +750,10 @@ export function compose(baseStyle: StyleSpecification, base: Basemap, o: Overlay
     glyphs: `${o.origin}/fonts/{fontstack}/{range}.pbf`,
     // MapLibre never retries a failed tile: every same-origin tile source goes through the retrying protocol.
     sources: retrySameOriginSources(deferSources({ ...baseStyle.sources, ...sources, ...geology, ...boundaries.sources, ...geography.sources, ...origins.sources, ...subzones.sources, ...terroir.sources, ...france.sources } as Record<string, SourceSpecification & { tiles?: string[] }>, o.loadedSources), o.origin) as Record<string, SourceSpecification>,
-    layers: [
-      ...baseStyle.layers,
-      ...GEOLOGY_LAYERS.map(g => ({
-        id:g.id, source:g.id, type:"fill" as const, minzoom:10,
-        layout:{visibility:o.layers.soil ? "visible" as const : "none" as const},
-        paint:{
-          "fill-color":["match",["get","group"], ...g.legend.items.flatMap(([color,label])=>[label,color]), P.dust] as unknown as ExpressionSpecification,
-          "fill-opacity":o.layers.soilOpacity, "fill-antialias":false,
-        },
-      })),
-      ...boundaries.layers.filter(l=>!l.id.endsWith("-boundary-outline")),
-      ...geography.layers,
-      ...france.layers.filter(l=>l.type!=="symbol"),
-      ...boundaries.layers.filter(l=>l.id.endsWith("-boundary-outline")),
-      ...prioratLayers(o.layers.grades,o.pick.priorat ?? [],base,!!o.config?.priorat?.rasters?.length).filter(l=>!l.id.startsWith("priorat-classified")),
-      ...underLayers(base, sel, o),
-      // Keep reference dashes above shaded relief, with parent names above subzones.
-      ...origins.layers.filter(l => l.type === "fill"),
-      ...terroir.layers.filter(l => l.type === "line"),
-      ...subzones.layers,
-      ...origins.layers.filter(l => l.type !== "fill"),
-      ...terroir.layers.filter(l => l.type !== "line"),
-      ...labelLayers(base).filter(l=>l.id!=="region-origin-label"),
-      ...extraLabelLayers(base === "satellite", o.layers, o.koreanLabels).filter(l=>!l.id.startsWith("domaine-")),
-      ...champagneLayers(o.layers.grades, [...o.pick.champagne??[], ...o.pick.crus??[]], base === "satellite", o.layers.crus).filter(l=>l.type==="symbol"),
-      ...avaLayers(o.config, o.layers.grades, o.pick.ava, base),
-      ...parcelLayers(o.layers.parcels, base),
-      ...vineyardLayers(o.layers.vineyards, o.pick.vineyard ?? [], base),
-      ...prioratLayers(o.layers.grades,o.pick.priorat ?? [],base).filter(l=>l.id.startsWith("priorat-classified")),
-      ...extraLabelLayers(base === "satellite", o.layers).filter(l=>l.id.startsWith("domaine-")),
-      // Keep navigation-scale origin names readable above denser local labels.
-      ...labelLayers(base).filter(l=>l.id==="region-origin-label"),
-      ...france.layers.filter(l=>l.type==="symbol"),
-      {id:"selection-fill",type:"fill" as const,source:"selection-area",paint:{"fill-color":C.selected,"fill-opacity":0.22}},
-      {id:"selection-outline-casing",minzoom:OUTLINE_ZOOM,type:"line" as const,source:"selection-line",paint:{"line-color":base === "satellite" ? P.charcoal : P.ivory,"line-width":6,"line-opacity":0.7}},
-      {id:"selection-outline",minzoom:OUTLINE_ZOOM,type:"line" as const,source:"selection-line",paint:{"line-color":C.selected,"line-width":C.selectedWidth}},
-      ...profileLayers(),
-    ].flatMap(layer => withCasing(layer, base === "satellite"))
-      .map(layer => labelStyle(scaleFill(layer), base === "satellite"))
-      .sort((a, b) => Number(!DRAPED_LAYER_TYPES.has(a.type)) - Number(!DRAPED_LAYER_TYPES.has(b.type))),
+    layers: o.loadedSources ? deferLayers(layers, o.loadedSources) : layers,
     sky: sky(base),
+    // 3D terrain keeps the first frame of a fade, so a new colour has to be there at once.
+    transition: { duration: 0, delay: 0 },
     terrain: o.terrain ? { source: "terrain", exaggeration: TERRAIN_EXAGGERATION } : undefined,
   };
 }

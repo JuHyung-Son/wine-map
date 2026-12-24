@@ -104,7 +104,7 @@ for (const [name, region, camera] of [
       await page.locator(".layer-tile").click();
       await page.getByRole("radio", { name: "아틀라스" }).click({ force: true });
       await page.keyboard.press("Escape");
-      await page.waitForFunction(() => !!window.__map.getSource("atlas-dem"), null, { timeout: 20000 });
+      await page.waitForFunction(() => window.__basemap() === "atlas", null, { timeout: 20000 });
     }
     await settle(page);
     assert.ok(await page.evaluate(() => !!window.__map.getLayer("weather-rain") && !!window.__map.getTerrain()), `${name} ${basemap}: layer and terrain`);

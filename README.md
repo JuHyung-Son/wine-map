@@ -736,6 +736,18 @@ done
 
 줌7–14, 면/원래 외곽선/라벨 분리, 타일 단순화 및 gzip 응답. 빌드는 임시 파일을 완성한 뒤 원자적으로 교체하며 새 서버 프로세스에서 연다. 원본 SHA256을 PMTiles 메타데이터에 기록한다. 에트나 DOC는 별도의 저배율 근사 개요이며 법정 경계가 아니다.
 
+### 큰 경계 파일 벡터 타일 (1 MB 초과 GeoJSON)
+
+`web/src/map/tileOrigin.ts`의 `BOUNDARY_TILES`에 있는 파일은 `web/public/data/<이름>.geojson`을 원본으로 두고 최상위 아카이브 `<이름>.pmtiles`로도 만든다. 지도는 화면이 가까워지면 `/tiles/<이름>/tile.json`을 한 번 묻고, 아카이브가 있으면 타일을, 없거나 응답이 실패하면 GeoJSON을 쓴다. 그래서 코드 배포와 업로드의 순서는 상관없고, 업로드하면 새로 여는 화면부터 타일로 바뀐다. GeoJSON을 고치면 아카이브도 다시 만들어 올린다.
+
+```sh
+for name in niederoesterreich-rieden burgenland-rieden adelaide-hills-geology; do
+  go run ./cmd/pipeline geography -src web/public/data/$name.geojson -out .data/build/$name.pmtiles
+done
+go run ./cmd/pipeline geography -minzoom 6 -src web/public/data/bordeaux-appellations.geojson -out .data/build/bordeaux-appellations.pmtiles
+go run ./cmd/pipeline geography -minzoom 3 -src web/public/data/tasmania.geojson -out .data/build/tasmania.pmtiles
+```
+
 로컬 `?debug&benchmark`에서만 성능 검사 패널이 나타난다. 4개 산지 2D/3D 각3회 렌더 FPS·main-thread JS heap을 측정하고 화면에 JSON을 제공한다. 측정 JSON을 `.tmp/italy-performance-before.json`, `.tmp/italy-performance-after.json`에 저장한 뒤 `python3 scripts/measure_italy_tiles.py`로 로컬 타일 표본을 비교한다. 결과와 한계: `docs/italy-performance-round5.json`. 운영 배포·실기기 성능 보증을 의미하지 않는다.
 
 ### 위치 표시·메모와 짧은 공유 링크

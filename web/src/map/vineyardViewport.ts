@@ -1,8 +1,9 @@
-import type {Map as MLMap, GeoJSONSource, LayerSpecification, VectorSourceSpecification} from 'maplibre-gl';
+import type {Map as MLMap, GeoJSONSource, VectorSourceSpecification} from 'maplibre-gl';
 import type {FeatureCollection} from 'geojson';
 import {VINEYARD_ZOOM} from './cartography';
 import {retrySameOrigin} from './retry';
-import {applyTilesOriginToStyle,resolveTilesOrigin} from './tileOrigin';
+import {resolveTilesOrigin} from './tileOrigin';
+import {showVectorTiles} from './vectorSwap';
 const empty:FeatureCollection={type:'FeatureCollection',features:[]};
 const SOURCE='us-vineyards';
 
@@ -33,21 +34,9 @@ export function vineyardTileSource(attribution?:string,origin?:string):VectorSou
 /** Layer fields that go with vineyardTileSource; a GeoJSON source must not have a source-layer. */
 export const vineyardSourceLayer=():{'source-layer'?:string}=>tileset ? {'source-layer':'vineyards'} : {};
 
-/** Moves the live vineyard layers to the tiles, keeping their order, filters, paint and visibility. */
+/** Moves the live vineyard layers to the tiles. */
 function showTiles(map:MLMap) {
- if(map.getSource(SOURCE)?.type!=='geojson')return;
- const style=map.getStyle(),order=map.getLayersOrder();
- const own=new Map(style.layers.filter(l=>'source' in l && l.source===SOURCE).map(l=>[l.id,l]));
- for(const id of own.keys())map.removeLayer(id);
- map.removeSource(SOURCE);
- const source=vineyardTileSource((style.sources[SOURCE] as {attribution?:string}).attribution)!;
- // Same tile host as the composed style, which this source does not pass through.
- map.addSource(SOURCE,applyTilesOriginToStyle({version:8,layers:[],sources:{[SOURCE]:source}}).sources[SOURCE]);
- // Last first, so the layer above is always back in place.
- for(let i=order.length-1;i>=0;i--){
-  const layer=own.get(order[i]);
-  if(layer)map.addLayer({...layer,...vineyardSourceLayer()} as LayerSpecification,order[i+1]);
- }
+ if(map.getSource(SOURCE)?.type==='geojson')showVectorTiles(map,SOURCE,vineyardTileSource()!,()=>'vineyards');
 }
 
 const MAX_LAT=85.051128;

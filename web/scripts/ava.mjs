@@ -45,10 +45,10 @@ try {
   assert.ok(visible>0,'visible AVA polygons');
   await page.getByRole('button',{name:'레이어',exact:true}).click();
   await page.getByRole('radio',{name:'아틀라스',exact:true}).click();
-  await page.waitForFunction(()=>window.__map.getSource('atlas-dem'));
+  await page.waitForFunction(()=>window.__basemap()==='atlas');
   await page.getByRole('radio',{name:'위성',exact:true}).click();
   await page.keyboard.press('Escape');
-  await page.waitForFunction(()=>window.__map.getSource('world-imagery'));
+  await page.waitForFunction(()=>window.__basemap()==='satellite');
   await chooseLanguage(page, 'en');
   assert.ok(!(await page.locator('.place').innerText()).match(/[가-힣]/),'English AVA panel');
   await chooseLanguage(page, 'ko');

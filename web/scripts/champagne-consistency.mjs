@@ -6,7 +6,7 @@ try{
  await p.goto(base+'/?debug&lang=ko');
  await p.waitForFunction(()=>!!window.__map);
  await p.waitForFunction(async()=>window.__map.isStyleLoaded()&&(await window.__map.getSource('cp-communes').getData()).features.length===308);
- assert.ok(await p.evaluate(()=>!!window.__map.getLayer('world-imagery')));
+ assert.ok(await p.evaluate(()=>window.__basemap()==='satellite'));
  // Leave Burgundy selected and navigate geographically to Champagne.
  await p.evaluate(()=>window.__map.jumpTo({center:[4.05,49.03],zoom:14}));
  await p.waitForFunction(async()=>window.__map.isSourceLoaded('cp-parcels')&&(await window.__map.getSource('cp-parcels').getData()).features.length>0);
@@ -14,16 +14,16 @@ try{
  const labels=await p.evaluate(async()=>(await window.__map.getSource('cp-communes').getData()).features.map(f=>f.properties.label));
  assert.doesNotMatch(labels.join(' '),/[가-힣]/);
  await p.getByRole('radio',{name:'상파뉴',exact:true}).click();
- assert.ok(await p.evaluate(()=>!!window.__map.getLayer('world-imagery')));
+ assert.ok(await p.evaluate(()=>window.__basemap()==='satellite'));
  await p.getByRole('button',{name:'레이어',exact:true}).click();
  await p.getByRole('radio',{name:'아틀라스',exact:true}).click();
- await p.waitForFunction(()=>window.__map.isStyleLoaded()&&!window.__map.getLayer('world-imagery'));
+ await p.waitForFunction(()=>window.__map.isStyleLoaded()&&window.__basemap()==='atlas');
  await p.getByRole('button',{name:'레이어',exact:true}).click();
  await p.getByRole('radio',{name:'보르도',exact:true}).click();
- assert.equal(await p.evaluate(()=>!!window.__map.getLayer('world-imagery')),false);
+ assert.equal(await p.evaluate(()=>window.__basemap()==='satellite'),false);
  await p.reload();
  await p.waitForFunction(()=>window.__map?.isStyleLoaded());
- assert.equal(await p.evaluate(()=>!!window.__map.getLayer('world-imagery')),false);
+ assert.equal(await p.evaluate(()=>window.__basemap()==='satellite'),false);
  await p.getByRole('radio',{name:'상파뉴',exact:true}).click();
  await p.waitForFunction(()=>!window.__map.isMoving());
  await p.screenshot({path:'.tmp/shots/champagne-consistency.png'});

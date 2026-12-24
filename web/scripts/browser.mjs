@@ -30,11 +30,17 @@ export async function chooseLanguage(page, lang) {
  */
 function skipGuide(browser) {
   const seen = () => localStorage.setItem("winegis.guide.v1", "done");
+  // Both basemaps stay in the style and only one is visible: "satellite", "atlas", or undefined before the style is there.
+  const basemap = () => {
+    window.__basemap = () => window.__map?.getLayer("world-imagery")
+      && (window.__map.getLayoutProperty("world-imagery", "visibility") === "none" ? "atlas" : "satellite");
+  };
   const newContext = browser.newContext.bind(browser);
   browser.newContext = async (opts = {}) => {
     const { tour, ...rest } = opts;
     const ctx = await newContext({ locale: "en-US", ...rest });
     if (!tour) await ctx.addInitScript(seen);
+    await ctx.addInitScript(basemap);
     return ctx;
   };
   browser.newPage = async (opts = {}) => {

@@ -36,7 +36,7 @@ try {
    await page.waitForFunction(id=>window.__map.queryRenderedFeatures({layers:['region-origin-label']}).some(f=>f.properties.regionId===id),id);
    const camera=await page.evaluate(()=>window.__map.getCenter().toArray());
    assert.ok(Math.abs(camera[0]-center[0])<.25&&Math.abs(camera[1]-center[1])<.25,`${id}: camera ${camera}`);
-   assert.ok(await page.evaluate(()=>!!window.__map.getSource('world-imagery')),'region switch changed satellite');
+   assert.ok(await page.evaluate(()=>window.__basemap()==='satellite'),'region switch changed satellite');
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
    assert.equal(await page.locator('.appellation-select').count(),0);
    assert.equal(await page.locator('.terrain-ctrl button').isDisabled(),false);
@@ -63,14 +63,14 @@ try {
   await page.locator('.place-close').click();
   await page.getByRole('button',{name:lang==='ko'?'레이어':'Layers',exact:true}).click();
   await page.getByRole('radio',{name:lang==='ko'?'아틀라스':'Atlas',exact:true}).click();
-  await page.waitForFunction(()=>!!window.__map.getSource('atlas-dem'));
+  await page.waitForFunction(()=>window.__basemap()==='atlas');
   assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),'atlas');
   await page.keyboard.press('Escape');
   await goRegion(lang==='ko'?'부르고뉴':'Burgundy');
-  assert.ok(await page.evaluate(()=>!!window.__map.getSource('atlas-dem')));
+  assert.ok(await page.evaluate(()=>window.__basemap()==='atlas'));
   await page.reload();
-  await page.waitForFunction(()=>!!window.__map?.getSource('atlas-dem'));
-  assert.equal(await page.evaluate(()=>!!window.__map.getSource('world-imagery')),false);
+  await page.waitForFunction(()=>window.__basemap()==='atlas');
+  assert.equal(await page.evaluate(()=>window.__basemap()==='satellite'),false);
   assert.equal(await page.locator('html').getAttribute('lang'),lang);
   await goRegion(lang==='ko'?'에트나':'Etna');
   await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['region-origin-label']}).some(f=>f.properties.regionId==='etna'));

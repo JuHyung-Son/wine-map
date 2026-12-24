@@ -1,4 +1,4 @@
-import { applyLegendFilters, resetLegendPaint, type LegendFilterState } from "./legendFilters";
+import { applyLegendFilters, DEFAULT_LEGEND_FILTERS, resetLegendPaint, type LegendFilterState } from "./legendFilters";
 import type { SunView } from "./sunlight";
 import { applySunlight, clearSunlight } from "./sunlightLayer";
 import { viewportRegion } from "./regionViewport";
@@ -12,6 +12,7 @@ import {readVisibleLegend, type VisibleLegend} from "./legend";
 import { track } from "../analytics";
 import { trackMapPerf } from "./mapPerf";
 import { onSettled } from "./settled";
+import { forgetExportErrors } from "../mapExport";
 import { webgl2Available } from "./webgl";
 import { WebglFallback } from "./WebglFallback";
 import type { Camera } from "../library";
@@ -21,7 +22,7 @@ import { getLocale, translate, useLocale } from "../locale";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GEOLOGY_LAYERS, REGIONS, type RegionConfig } from "../regions";
 import * as maplibregl from "maplibre-gl";
-import type { Map as MLMap, StyleSpecification } from "maplibre-gl";
+import type { Map as MLMap } from "maplibre-gl";
 import type { FeatureCollection } from "geojson";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import type { Entry } from "../api";
@@ -31,9 +32,9 @@ import {
   HANGUL_FONTS,
   MAX_BOUNDS,
   NO_SELECTION,
-  atlasStyle,
+  baseStyle,
   fillScale,
-  satelliteStyle,
+  switchBasemap,
   TERRAIN_EXAGGERATION,
   idsFilter, vineyardPickFilter,
   type Analysis,
@@ -43,13 +44,15 @@ import {
 } from "./style";
 import { appellationLabel, appellationLabelLayers, applyToggles, syncExtrusions, type LayerToggles } from "./extraLayers";
 import { maxParallelImageRequests } from "./imageRequests";
+import { mapPixelRatio } from "./pixelRatio";
 import { registerEsriProtocol } from "./esriImagery";
 import { registerRetryProtocol } from "./retry";
 import { applyTilesOriginToStyle } from "./tileOrigin";
 import { franceOverview } from "./franceLayers";
-import { bindViewportSources, fetchAVA, type LoadedSources } from "./viewportSources";
+import { bindViewportSources, fetchAVA, showDeferredLayers, type LoadedSources } from "./viewportSources";
 import { bordeauxStack } from "./bordeauxStack";
 import { avaLabelHit, chooseMapHit, type MapHit } from "./pickHit";
+import { bindHoverLayers } from "./hoverLayers";
 
 const terroirHits = Object.values(REGIONS).filter(r => r.terroir).flatMap(r =>
   ["view", "view-label", "river-hit", "river-label"].map(layer => `${r.id}-terroir-${layer}`));
@@ -249,8 +252,6 @@ maplibregl.setWorkerUrl(workerUrl);
 registerRetryProtocol(maplibregl);
 registerEsriProtocol(maplibregl);
 
-const baseStyle = (b: Basemap): StyleSpecification => b === "satellite" ? satelliteStyle() : atlasStyle();
-
 /** 3D view: look west onto the east-facing Côte. */
 const VIEW_3D = { pitch: 60, bearing: -78 };
 
@@ -348,11 +349,10 @@ export function MapView(props: Props) {
         [MAX_BOUNDS[2], MAX_BOUNDS[3]],
       ],
       localIdeographFontFamily: HANGUL_FONTS,
-      canvasContextAttributes: { antialias: !touch },
-      ...(touch ? {
-        pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
-        maxTileCacheZoomLevels: 2,
-      } : {}),
+      // Fixed for the life of the canvas, so it cannot be on for 2D only. Lines, labels and circles smooth their own edges.
+      canvasContextAttributes: { antialias: false },
+      pixelRatio: mapPixelRatio(props.terrain),
+      ...(touch ? { maxTileCacheZoomLevels: 2 } : {}),
       fadeDuration: 250,
       attributionControl: false,
     });
@@ -480,19 +480,15 @@ export function MapView(props: Props) {
     const avaChoice = new maplibregl.Popup({closeButton:true,closeOnClick:true,offset:12,className:"ava-choice",maxWidth:"280px"});
     let hovered: string | null = null;
     let hoverFill: string | null = null;
-    let hoveredFrance: string | null = null;
-    const setFranceHover = (id: string | null) => {
-      if (hoveredFrance === id) return;
-      hoveredFrance = id;
-      for (const layer of ["france-hover-fill", "france-hover-line"]) if (map.getLayer(layer)) map.setFilter(layer, idsFilter(id ? [id] : []));
-    };
+    const setHoverLayers = bindHoverLayers(map);
 
     type Hit = MapHit;
     const shown = (id: string) => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none";
     const pickHit = (point: maplibregl.PointLike): Hit | null => {
-      const regionLayers=map.getStyle().layers.filter(l=>l.id.endsWith("-boundary-fill") || originLabelLayers.includes(l.id)).map(l=>l.id);
-      const municipalLayers=map.getStyle().layers.filter(l=>/-municipal-boundary-(hit|label|outline)$/.test(l.id)).map(l=>l.id);
-      const geoLayers=map.getStyle().layers.filter(l=>/-geography-(fill|label)$/.test(l.id)).map(l=>l.id);
+      const ids = map.getLayersOrder(); // getStyle() would copy every layer on each mouse move
+      const regionLayers = ids.filter(id => id.endsWith("-boundary-fill") || originLabelLayers.includes(id));
+      const municipalLayers = ids.filter(id => /-municipal-boundary-(hit|label|outline)$/.test(id));
+      const geoLayers = ids.filter(id => /-geography-(fill|label)$/.test(id));
       const layers = [...terroirHits,...geoLayers,"region-origin-label",...municipalLayers,...regionLayers,"priorat-classified-label", "priorat-classified-fill", "priorat-classified-outline", "priorat-paratge-label", "priorat-paratge-fill", "priorat-fill", "vineyard-dot", "vineyard-label", "vineyard-fill", "cp-lieu-label", "cp-lieu-fill", "cp-cru-label", "cp-cru-fill", "cp-district-label", "cp-commune", "cp-parcel-hit", "domaine-dot", "chateau-dot", "ld-hit", "rh-ld-hit", "aoc-fill", "rh-fill", "bx-fill", "bx-parent-hit", "ava-parent-label", "ava-selected-label", "ava-label", "ava-fill", "france-overview-label", "france-label", "france-fill"].filter(shown);
       if (!layers.length) return null;
       return chooseMapHit(map.queryRenderedFeatures(point, { layers }), {
@@ -525,6 +521,10 @@ export function MapView(props: Props) {
       setFillState(map, "hover", hoverFill, field ? id : null);
       hoverFill = field ? id : null;
     };
+    const showHover = (h: Hit | null) => {
+      setHover(h?.kind === "climat" ? h.id : null);
+      setHoverLayers(h);
+    };
 
     let frame = 0;
     map.on("mousemove", (e) => {
@@ -536,17 +536,13 @@ export function MapView(props: Props) {
         if (state.current.drawing) {
           map.getCanvas().style.cursor = "crosshair";
           popup.remove();
-          setHover(null);
-          setFranceHover(null);
+          showHover(null);
           state.current.onDrawMove([e.lngLat.lng, e.lngLat.lat]);
           return;
         }
         const h = pickHit(e.point);
         map.getCanvas().style.cursor = h && !state.current.embed ? "pointer" : "";
-        setHover(h?.kind === "climat" ? h.id : null);
-        if (map.getLayer("ava-hover")) map.setFilter("ava-hover",idsFilter(h?.kind === "ava" ? [h.id] : []));
-        setFranceHover(h?.kind === "fr" ? h.id : null);
-        for (const layer of map.getStyle().layers) if(layer.id.endsWith("-geography-hover")) map.setFilter(layer.id,idsFilter(h?.kind === "origin-unit" ? [h.id] : []));
+        showHover(h);
         const labelledAVA = h?.kind === "ava" && map.queryRenderedFeatures({layers:["ava-label","ava-parent-label","ava-selected-label"]}).some(f=>f.properties.id===h.id);
         const text = [labelledAVA || h?.kind === "champagne-lieu" ? "" : h?.name, soilAt(e.point)].filter(Boolean).join("\n");
         if (text) popup.setLngLat(e.lngLat).setText(translate(text)).addTo(map);
@@ -556,10 +552,7 @@ export function MapView(props: Props) {
     map.getCanvas().addEventListener("mouseleave", () => {
       cancelAnimationFrame(frame);
       popup.remove();
-      setHover(null);
-      if (map.getLayer("ava-hover")) map.setFilter("ava-hover",idsFilter([]));
-      setFranceHover(null);
-      for (const layer of map.getStyle().layers) if(layer.id.endsWith("-geography-hover")) map.setFilter(layer.id,idsFilter([]));
+      showHover(null);
     });
     map.on("click", (e) => {
       // The preview keeps hover labels, but detail panels expose full-map tools.
@@ -627,9 +620,7 @@ export function MapView(props: Props) {
     });
     resetHover.current = () => {
       avaChoice.remove();
-      hovered = null;
-      hoverFill = null;
-      hoveredFrance = null;
+      showHover(null);
     };
     return () => {
       cancelAnimationFrame(frame);
@@ -675,31 +666,43 @@ export function MapView(props: Props) {
     };
   }, [scheduleSunlight]);
 
-  // Switch basemap, keeping overlays, selection and terrain.
+  // Switch basemap or sources, keeping overlays, selection and terrain.
   const appliedReload = useRef(props.sceneReload);
   // Navigation within a shared DEM does not require a style diff.
   const sourceKey = props.config.elevation?.tiles ?? props.config.id;
-  const styleKey = `${basemap}:${sourceKey}:${props.terrainAvailable}:${!!props.config.priorat}:${!!props.franceAvailable}:${props.layers.terroir}`;
-  const appliedBase = useRef(styleKey);
+  const styleKey = `${sourceKey}:${props.terrainAvailable}:${!!props.config.priorat}:${!!props.franceAvailable}:${props.layers.terroir}`;
+  const appliedKey = useRef(styleKey), appliedBase = useRef(basemap);
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || (styleKey === appliedBase.current && props.sceneReload === appliedReload.current)) return;
+    if (!map) return;
+    const rebuild = styleKey !== appliedKey.current || props.sceneReload !== appliedReload.current;
+    if (!rebuild && basemap === appliedBase.current) return;
     resetHover.current();
     const next = applyTilesOriginToStyle(compose(baseStyle(basemap), basemap, overlays()));
-    const before = map.getStyle()?.sources.terrain;
-    const after = next.sources.terrain;
-    // Rebind active terrain before a style diff replaces its DEM source.
-    if (map.getTerrain() && before?.type === "raster-dem" && after?.type === "raster-dem" && before.tiles?.[0] !== after.tiles?.[0]) {
-      map.setTerrain(null);
+    clearSunlight(map, appliedBase.current);
+    if (!rebuild && map.getLayer("aoc-fill")) {
+      // The masks are made from the current basemap's opacities.
+      const { config, legendFilters, layers } = state.current;
+      applyLegendFilters(map, config, DEFAULT_LEGEND_FILTERS, layers);
+      switchBasemap(map, next);
+      applyLegendFilters(map, config, legendFilters, layers);
+      forgetExportErrors(map);
+    } else {
+      const before = map.getStyle()?.sources.terrain;
+      const after = next.sources.terrain;
+      // Rebind active terrain before a style diff replaces its DEM source.
+      if (map.getTerrain() && before?.type === "raster-dem" && after?.type === "raster-dem" && before.tiles?.[0] !== after.tiles?.[0]) {
+        map.setTerrain(null);
+      }
+      map.setStyle(next);
     }
-    clearSunlight(map, map.getLayer("hillshade") ? "atlas" : "satellite");
-    map.setStyle(next);
     // Reapply the live sun position after changing the underlying relief.
     scheduleSunlight();
-    appliedBase.current = styleKey;
+    appliedKey.current = styleKey;
+    appliedBase.current = basemap;
     appliedReload.current = props.sceneReload;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [styleKey, props.sceneReload]);
+  }, [styleKey, basemap, props.sceneReload]);
 
   // MapLibre owns these DOM controls; update their labels without recreating
   // the map or moving the camera when the language changes.
@@ -720,6 +723,19 @@ export function MapView(props: Props) {
       if (map?.getLayer(id)) map.setLayoutProperty(id, "text-field", appellationLabel(locale === "ko"));
     }
   }, [locale]);
+
+  useEffect(() => {
+    if (props.filming) return; // A recording reads one canvas size from start to end.
+    const apply = () => {
+      const map = mapRef.current, ratio = mapPixelRatio(terrain);
+      if (!map || map.getPixelRatio() === ratio) return;
+      if (map.isMoving()) map.once("moveend", apply); // A new size ends a drag, such as the tilt that turned 3D on.
+      else map.setPixelRatio(ratio);
+    };
+    apply();
+    window.addEventListener("resize", apply); // Browser zoom changes the screen's ratio, which MapLibre ignores once one is set.
+    return () => { window.removeEventListener("resize", apply); mapRef.current?.off("moveend", apply); };
+  }, [terrain, props.filming]);
 
   // 3D terrain on/off with a camera move that shows the slopes.
   const appliedTerrain = useRef(false);
@@ -808,6 +824,7 @@ export function MapView(props: Props) {
         url = objectURL;
         loadedSources.current.set("ava", url);
         (map.getSource("ava") as maplibregl.GeoJSONSource | undefined)?.setData(url);
+        showDeferredLayers(map, "ava");
         worker = new Worker(new URL("./avaGeometry.worker.ts",import.meta.url),{type:"module"});
         worker.onmessage = event => {
           worker?.terminate();
@@ -919,7 +936,10 @@ export function MapView(props: Props) {
   // Layer card toggles and the château markers.
   useEffect(() => {
     const map = mapRef.current;
-    if (map) whenReady(map, () => applyToggles(map, state.current.layers, GEOLOGY_LAYERS));
+    if (map) whenReady(map, () => {
+      applyToggles(map, state.current.layers, GEOLOGY_LAYERS);
+      viewportSources.current?.update();
+    });
   }, [props.layers.grades, props.layers.vineyards, props.layers.parcels, props.layers.lieuxdits, props.layers.soil,
     props.layers.buildings3d, props.layers.soilOpacity, props.layers.hydro, props.layers.crus]);
   useEffect(() => {

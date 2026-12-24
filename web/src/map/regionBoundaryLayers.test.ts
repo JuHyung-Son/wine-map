@@ -48,7 +48,7 @@ it('keeps selected geography through style rebuild and parent outline above geog
   const style=compose({version:8,sources:{},layers:[]},base,o),ids=style.layers.map(l=>l.id);
   expect(style.sources['italy-units']).toBeDefined();
   expect(ids.indexOf('chianti-classico-boundary-outline')).toBeGreaterThan(ids.indexOf('italy-units-geography-fill'));
-  expect(style.layers.find(l=>l.id==='italy-units-geography-pick')).toMatchObject({filter:['all',['==',['geometry-type'],'LineString'],['in',['get','id'],['literal',[selected]]]]});
+  expect(style.layers.find(l=>l.id==='italy-units-geography-pick')).toMatchObject({filter:['all',['!=',['geometry-type'],'Point'],['in',['get','id'],['literal',[selected]]]]});
  }
  expect(geographicalBoundaries(REGION_LIST,false).layers.every(l=>l.layout?.visibility==='none')).toBe(true);
 });

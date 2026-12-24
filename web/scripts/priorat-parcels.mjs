@@ -32,7 +32,7 @@ try {
   await p.locator('.place h2').filter({hasText:lang==='ko'?'포도밭 구역':'Vineyard area'}).waitFor();
   await p.locator('.place').getByText(lang==='ko'?'DOQ Priorat GIS의 포도 재배 필지입니다. 등록 면적·밭 이름·생산자 소유 경계를 뜻하지 않습니다.':'Viticultural parcels from DOQ Priorat GIS. These do not establish registered area, named vineyards, or producer ownership.',{exact:true}).waitFor();
   assert.equal(await p.locator('.place a[href*="opendatacommons"]').count(),0);
-  await p.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:60000});
+  await p.waitForFunction(()=>window.__map.isSourceLoaded(window.__basemap()==='satellite'?'world-imagery':'openfreemap'),null,{timeout:60000});
   await p.screenshot({path:`.tmp/shots/priorat/parcels-${width}-${lang}.png`});
   const parcel=await(await p.request.get(base+'/api/us-vineyard/'+hit.id)).json();
   assert.ok(parcel.locality_id);

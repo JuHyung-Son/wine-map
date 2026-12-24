@@ -15,7 +15,7 @@ try {
   await page.getByRole('button',{name:'레이어',exact:true}).click();
   await page.getByRole('radio',{name:'아틀라스',exact:true}).click();
   await page.getByRole('button',{name:'레이어',exact:true}).click();
-  await page.waitForFunction(()=>window.__map.isStyleLoaded()&&!window.__map.getLayer('world-imagery'));
+  await page.waitForFunction(()=>window.__map.isStyleLoaded()&&window.__basemap()==='atlas');
  }
  for(const [name,center,zoom,layer] of [
   ['rhone',[4.9,44.2],10.5,'rh-outline'],

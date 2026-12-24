@@ -45,7 +45,7 @@ await page.waitForTimeout(1500);
 await idle();
 await page.waitForTimeout(400);
 await page.screenshot({ path: `${out}/30-retry-atlas.png` });
-r.atlasLoaded = await page.evaluate(() => window.__map.isSourceLoaded("climats") && window.__map.isSourceLoaded("openfreemap"));
+r.atlasLoaded = await page.evaluate(() => window.__basemap() === "atlas" && window.__map.isSourceLoaded("climats") && window.__map.isSourceLoaded("openfreemap"));
 r.tileErrors = await page.evaluate(() => window.__tileErrors);
 await page.click(".layer-tile");
 await page.waitForTimeout(2500);

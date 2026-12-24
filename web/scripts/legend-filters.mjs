@@ -94,7 +94,7 @@ try {
         await page.click(".layer-tile");
         await page.locator(".layer-card .layer-group").first().getByRole("radio").last().click();
         if (await page.locator(".layer-card").isVisible()) await page.click(".layer-tile");
-        await page.waitForFunction(() => !!window.__map.getLayer("hillshade"));
+        await page.waitForFunction(() => window.__basemap() === "atlas");
         await settle();
         await open();
         assert.equal(await paint(), 0);

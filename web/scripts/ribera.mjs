@@ -34,7 +34,7 @@ try{
   assert.ok(target,'clickable Ribera producer');
   await p.mouse.click(target.x,target.y);
   await p.locator('.place h2').waitFor();
-  await p.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:90000});
+  await p.waitForFunction(()=>window.__map.isSourceLoaded(window.__basemap()==='satellite'?'world-imagery':'openfreemap'),null,{timeout:90000});
   await p.screenshot({path:`.tmp/shots/ribera/${width}-${lang}.png`});
   await p.reload();
   await p.waitForFunction(()=>window.__map?.getLayer('ribera-boundary-fill'),null,{timeout:90000});

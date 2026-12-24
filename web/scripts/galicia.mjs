@@ -280,7 +280,7 @@ try {
       await page.locator('.place-close').click();
       assert.equal(await page.getByRole('radio',{name:'Galicia',exact:true}).getAttribute('aria-checked'),'true');
       await page.evaluate(()=>window.__map.jumpTo({center:[-7.5,42.42],zoom:11.5}));
-      await page.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:90000});
+      await page.waitForFunction(()=>window.__map.isSourceLoaded(window.__basemap()==='satellite'?'world-imagery':'openfreemap'),null,{timeout:90000});
       await page.locator('.terrain-ctrl button').click();
       await page.waitForFunction(()=>{
         const m=window.__map;
@@ -292,7 +292,7 @@ try {
     await page.reload();
     await overview(page,basemap);
     assert.equal(await page.evaluate(()=>localStorage.getItem('winegis.basemap')),basemap);
-    assert.equal(await page.evaluate(()=>!!window.__map.getSource('world-imagery')),basemap==='satellite');
+    assert.equal(await page.evaluate(()=>window.__basemap()==='satellite'),basemap==='satellite');
     const isolated=picks.find(p=>p.name==='Adegas Castrobrey');
     assert.ok(isolated);
     await clickAt(page,isolated.lonlat,8,'domaine-dot',isolated.name);

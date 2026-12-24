@@ -2,7 +2,7 @@ import type { RasterSourceSpecification } from "maplibre-gl";
 
 /** Esri's CDN answers browsers directly (CORS *), so no tile passes through our server. */
 const SERVICE = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile";
-/** Fills tiles Esri does not have from their parents (esriImagery.ts). */
+/** Answers 404 for tiles Esri does not have, where Esri itself sends a placeholder picture (esriImagery.ts). */
 export const ESRI_PROTOCOL = "esri-imagery";
 export const ESRI_IMAGERY = {
   type: "raster",

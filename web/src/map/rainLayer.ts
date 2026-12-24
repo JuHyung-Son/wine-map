@@ -4,8 +4,8 @@ import { dropCount, dropPhase, rainScale, rainSpots, sized, stepDrops, type DROP
 import { groundView, type GroundWind } from "./windField";
 
 export const RAIN_LAYER_ID = "weather-rain";
-// The 4 ms slack keeps display jitter from turning 30 fps into 20.
-const LITE_FRAME_MS = 1000 / 30 - 4;
+/** Every step of the rain draws the whole map again. The 4 ms slack keeps display jitter from turning 30 fps into 20. */
+const FRAME_MS = 1000 / 30 - 4;
 /** land xyz, sky xyz, phase, strength, snow, streak, size, slope xy. */
 const FLOATS = 13;
 /** Pixels between the points of the elevation grid. Drops land on its points. */
@@ -262,8 +262,9 @@ export function rainLayer(windNow: () => GroundWind | undefined): CustomLayerInt
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, drops.length);
       gl.bindVertexArray(null);
 
-      if (level === "on") map.triggerRepaint();
-      else timer ??= setTimeout(() => { timer = undefined; map?.triggerRepaint(); }, LITE_FRAME_MS);
+      // Counted from the start of this frame, so that the time it took to draw does not delay the next one.
+      const spent = performance.now() - Number(document.timeline.currentTime);
+      timer ??= setTimeout(() => { timer = undefined; map?.triggerRepaint(); }, Math.max(0, FRAME_MS - spent));
     },
     onRemove(removed, gl) {
       clearTimeout(timer);

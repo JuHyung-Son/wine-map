@@ -10,7 +10,7 @@ try{
   p.on('pageerror',e=>errors.push(e.message));
   await p.addInitScript(()=>localStorage.setItem('winegis.basemap','satellite'));
   await p.goto(`${base}/?debug&lang=${lang}`);
-  await p.waitForFunction(()=>window.__map?.getLayer('world-imagery'),null,{timeout:90000});
+  await p.waitForFunction(()=>window.__basemap()==='satellite',null,{timeout:90000});
   await p.evaluate(()=>window.__map.jumpTo({center:[-1,43],zoom:5.5}));
   await p.waitForFunction(()=>window.__map.isSourceLoaded('world-imagery'),null,{timeout:90000});
   assert.deepEqual(await p.evaluate(()=>window.__map.getStyle().layers.filter(l=>l.type==='raster'&&!l.id.startsWith('analysis-')).map(l=>l.id)),['world-imagery']);
@@ -36,10 +36,10 @@ try{
   await p.screenshot({path:`.tmp/shots/iberia/region-${width}-${lang}.png`});
   await p.locator('.place-close').click();
   await p.evaluate(()=>window.__map.jumpTo({center:[-3.8,41.65],zoom:12}));
-  await p.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:90000});
-  assert.ok(await p.evaluate(()=>window.__map.getLayer('world-imagery')&&window.__map.getZoom()===12));
+  await p.waitForFunction(()=>window.__map.isSourceLoaded(window.__basemap()==='satellite'?'world-imagery':'openfreemap'),null,{timeout:90000});
+  assert.ok(await p.evaluate(()=>window.__basemap()==='satellite'&&window.__map.getZoom()===12));
   await p.screenshot({path:`.tmp/shots/iberia/detail-${width}-${lang}.png`});
-  await p.reload();await p.waitForFunction(()=>window.__map?.getLayer('world-imagery'),null,{timeout:90000});
+  await p.reload();await p.waitForFunction(()=>window.__basemap()==='satellite',null,{timeout:90000});
   assert.equal(await p.evaluate(()=>localStorage.getItem('winegis.basemap')),'satellite');
   assert.deepEqual(errors,[]);await p.close();
  }
