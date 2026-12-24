@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 const range = (min, max) => z.number().min(min).max(max);
+const seasons = ['0321', '0621', '0921', '1221'];
 const layers = z.strictObject({
   grades: z.boolean().default(true),
   vineyards: z.boolean().default(true),
@@ -11,6 +12,18 @@ const layers = z.strictObject({
   terroir: z.boolean().default(false),
   domaines: z.boolean().default(true),
   crus: z.boolean().default(true),
+});
+
+const sunlight = z.strictObject({
+  date: z.union([z.enum(seasons), z.iso.date().refine(date => date >= '1981-01-01', 'Weather starts in 1981')])
+    .describe('YYYY-MM-DD, or MMDD for a season without weather'),
+  minutes: range(0, 1439).int().describe('Local solar time in minutes after midnight'),
+  play: z.boolean().default(false).describe('Run the clock while filming, 125 minutes per second'),
+});
+const weather = z.strictObject({
+  wind: z.boolean().default(true),
+  rain: z.boolean().default(true).describe('Rain and snow'),
+  clouds: z.boolean().default(true).describe('Cloud and mist'),
 });
 
 // Mirror the subset of Scene and ShotSettings supported by the recorder.
@@ -34,11 +47,15 @@ const scene = z.strictObject({
   basemap: z.enum(['satellite', 'plan']).default('satellite'),
   analysis: z.enum(['none', 'slope', 'aspect']).default('none'),
   layers: layers.prefault({}),
+  sunlight: sunlight.optional().describe('Sun and slope shading'),
+  weather: weather.optional().describe('Weather of the sunlight date, or live without sunlight. Omit for none'),
   duration: range(0, 600).default(5).describe('Hold seconds'),
   move: range(0, 60).default(3).describe('Incoming transition seconds, ignored on first scene'),
   rotate: z.boolean().default(false),
   speed: range(1, 30).default(6),
   direction: z.union([z.literal(1), z.literal(-1)]).default(1),
+}).refine(s => !s.weather || !seasons.includes(s.sunlight?.date), {
+  path: ['weather'], message: 'Needs a full sunlight date, or no sunlight for live weather',
 });
 
 export const clip = z.strictObject({

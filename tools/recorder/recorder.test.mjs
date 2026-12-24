@@ -47,6 +47,21 @@ test('reject invalid cameras, settings and empty timelines', () => {
   }
 });
 
+test('weather and sunlight reach the scene only when asked for', () => {
+  const read = item => new URLSearchParams(library(clip.parse({ scenes: [{ camera, ...item }] })).saved[0].query);
+  const scene = item => JSON.parse(read(item).get('scene'));
+  assert.ok(!('weather' in scene({})) && !('sunlight' in scene({})));
+  const past = scene({ sunlight: { date: '2023-11-04', minutes: 600 }, weather: { clouds: false } });
+  assert.deepEqual(past.sunlight, { date: '2023-11-04', minutes: 600, play: false });
+  assert.deepEqual(past.weather, { wind: true, rain: true, clouds: false });
+  assert.deepEqual(scene({ weather: {} }).weather, { wind: true, rain: true, clouds: true });
+  assert.equal(scene({ sunlight: { date: '0621', minutes: 360, play: true } }).sunlight.play, true);
+  for (const item of [{ sunlight: { date: '2023-02-30', minutes: 600 } }, { sunlight: { date: '1980-12-31', minutes: 600 } },
+    { sunlight: { date: '0621', minutes: 1440 } }, { sunlight: { date: '0621', minutes: 600 }, weather: {} }, { weather: { fog: true } }]) {
+    assert.equal(clip.safeParse({ scenes: [{ camera, ...item }] }).success, false, JSON.stringify(item));
+  }
+});
+
 test('GPU gate and analytics domain boundaries', () => {
   assert.ok(hardware('ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max)'));
   for (const name of ['', null, 'ANGLE (Google, SwiftShader Device)', 'LLVMpipe']) assert.ok(!hardware(name));
