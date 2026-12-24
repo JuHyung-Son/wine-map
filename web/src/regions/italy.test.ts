@@ -46,9 +46,7 @@ describe("Italian region settings", () => {
   });
 });
 
-/** Zones that reach past their region's box on purpose. */
-const WIDER = ["terratico-di-bibbona", "mitterberg"];
-const COUNT: Record<string, number> = { montalcino: 4, bolgheri: 6, montepulciano: 1, "alto-adige": 3, soave: 1, valpolicella: 4, "conegliano-valdobbiadene": 1, franciacorta: 1 };
+const COUNT: Record<string, number> = { montalcino: 2, bolgheri: 2, montepulciano: 1, "alto-adige": 1, soave: 1, valpolicella: 4, "conegliano-valdobbiadene": 1, franciacorta: 1 };
 
 describe("Italian boundary files", () => {
   it.each(list.map(r => r.id))("%s holds one outline and one label per origin, with its licence", id => {
@@ -65,7 +63,6 @@ describe("Italian boundary files", () => {
       expect(p.approx ? "CC-BY-4.0" : p.license, p.name).toBe(p.license);
       const origin = ORIGIN_CATALOG.origins.find(o => o.id === p.origin_id);
       expect(origin, p.name).toMatchObject({ name: p.name, designation: p.kind, boundary: { approx: p.approx, url: `/data/${id}.geojson` } });
-      if (WIDER.includes(p.id)) continue;
       const [w, s, e, n] = extent(geometry.coordinates);
       const box = regions[id as keyof typeof regions].box;
       expect(w > box[0] && s > box[1] && e < box[2] && n < box[3], p.name).toBe(true);

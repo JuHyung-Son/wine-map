@@ -1,6 +1,8 @@
 # 이탈리아 전국 산지 경계 출처 (이슈 #161)
 
 > **2026-12-23 큐레이션:** 핵심 12개 산지만 남기기로 하고 전국 파일 `italy-wine.geojson`(394개 명칭)과 `italy-subzones.geojson`(하위 구역 12곳)을 삭제했다. 전국 파일에 있던 도형 중 Vino Nobile di Montepulciano, Soave, Conegliano Valdobbiadene - Prosecco, Franciacorta만 산지별 파일로 옮겼다. 좌표는 바꾸지 않아 단순화가 주 경계 60 m, 참고 경계 200 m 그대로다. `scripts/build_italy_national.py`도 이 산지들만 만들며, 원본에서 다시 만들면 다른 산지와 같은 10 m가 된다. 같은 날 EU_PDO.gpkg 주소(figshare)가 403을 돌려줘 다시 만들지는 못했다. 아래에서 전국 자료를 다룬 내용은 삭제 전 조사 기록이다.
+>
+> **2026-12-24 추가 선별:** 산지 12개는 그대로 두고 이름난 산지에 딸려 있던 명칭 8개를 뺐다(29 → 21개). 볼게리의 Terratico di Bibbona, Val di Cornia, Val di Cornia Rosso, Suvereto, 몬탈치노의 Sant'Antimo, Moscadello di Montalcino, 알토 아디제의 Lago di Caldaro, Mitterberg이다. 모두 연결된 와인·생산자가 없었다. 기존 GeoJSON에서 해당 피처만 걸러냈고 남긴 도형의 좌표는 바꾸지 않았다. 지도에 없는 IGT 4개(Toscana, Colli della Toscana Centrale, Alta Valle della Greve, Terre Siciliane)는 와인 129종의 원산지 표기라 유지한다.
 
 2026-12-23에 실제 원본으로 경계를 만들었다. 기존 바롤로·바르바레스코·키안티 클라시코·에트나 파일은 바꾸지 않는다.
 
@@ -8,9 +10,9 @@
 
 | 파일 | 내용 | 크기 (gzip) | 단순화 |
 |---|---|---|---|
-| `montalcino.geojson` | 4개 명칭, 모두 토스카나 주 경계 | 55 KB (6 KB) | 10 m |
-| `bolgheri.geojson` | 6개 명칭, 모두 토스카나 주 경계 | 95 KB (20 KB) | 10 m |
-| `alto-adige.geojson` | Alto Adige DOC·Mitterberg IGT는 볼차노 자치도, Lago di Caldaro는 EU_PDO | 201 KB (54 KB) | 10 m |
+| `montalcino.geojson` | 2개 명칭, 모두 토스카나 주 경계 | 30 KB (5 KB) | 10 m |
+| `bolgheri.geojson` | 2개 명칭, 모두 토스카나 주 경계 | 10 KB (3 KB) | 10 m |
+| `alto-adige.geojson` | Alto Adige DOC, 볼차노 자치도 경계 | 84 KB (22 KB) | 10 m |
 | `alto-adige-uga.geojson` | UGA 86곳 | 472 KB (78 KB) | 3 m |
 | `alto-adige-vigna.geojson` | Vigna(등록 포도밭) 85곳 | 175 KB (29 KB) | 0.3 m |
 | `valpolicella.geojson` | 4개 명칭, 모두 EU_PDO | 107 KB (9 KB) | 10 m |
@@ -74,7 +76,7 @@ Veneto의 2024년 정사영상은 접속되지만 [출처 표기](https://www.re
 ## 경계 선택 규칙
 
 1. 주정부 경계는 그 주가 산지 전체를 덮을 때만 쓴다. EU_PDO 면적의 3%를 넘는 부분이 주 밖에 있으면 EU_PDO를 쓴다. 주 경계에서 잘린 산지를 전체처럼 보이지 않게 하기 위해서다.
-2. 비교할 EU_PDO가 없으면 넣지 않고 보고서의 `skipped`에 남긴다. 규정으로 한 주 안에 있음이 확인된 이름만 예외다: Toscana, Colli della Toscana Centrale, Alta Valle della Greve, [Montecastelli](https://spaghettitaliani.com/DisciplinariVini/422.pdf), [Val di Magra](https://win.spaghettitaliani.com/DisciplinariVini/424.pdf), [Mitterberg](https://www.bz.camcom.it/sites/default/files/uploaded_files/DM_27022020_IGT%20Mitterberg.pdf), [Canelli](https://www.regione.piemonte.it/web/sites/default/files/media/documenti/2023-08/disciplinare_di_produzione_della_denominazione_di_origine_controllata_e_garantita_dei_vini_canelli.pdf).
+2. 비교할 EU_PDO가 없으면 넣지 않고 보고서의 `skipped`에 남긴다. 규정으로 한 주 안에 있음이 확인된 이름만 예외다: Toscana, Colli della Toscana Centrale, Alta Valle della Greve, [Montecastelli](https://spaghettitaliani.com/DisciplinariVini/422.pdf), [Val di Magra](https://win.spaghettitaliani.com/DisciplinariVini/424.pdf), [Mitterberg](https://www.bz.camcom.it/sites/default/files/uploaded_files/DM_27022020_IGT%20Mitterberg.pdf)(지금은 싣지 않고 볼차노 자치도 범위 확인에만 쓴다), [Canelli](https://www.regione.piemonte.it/web/sites/default/files/media/documenti/2023-08/disciplinare_di_produzione_della_denominazione_di_origine_controllata_e_garantita_dei_vini_canelli.pdf).
 3. 두 자료 모두 없으면 비워 둔다.
 
 ## 남은 한계
@@ -85,4 +87,4 @@ Veneto의 2024년 정사영상은 접속되지만 [출처 표기](https://www.re
 - 피에몬테의 `Barbera d'Asti Superiore "Nizza"`(지금은 별도 DOCG)와 `Pinerolese Nebbiolo`(와인 유형)는 넣지 않았다.
 - 발폴리첼라는 Veneto 라이선스를 확인하기 전까지 지자체 단위 참고 경계다. Classica·Valpantena는 나누지 않는다.
 - 생산자·와인·포도밭은 추가하지 않았다. 지형은 이탈리아 전역을 덮는 기존 `italy-terrain`을 쓴다. 새 산지는 TINITALY 10m가 아니라 Mapzen 지형으로 보인다.
-- 화면 기본 위치는 만든 경계의 범위에 맞췄다. 북쪽으로 길게 뻗은 Terratico di Bibbona와 볼차노 전역인 Mitterberg는 화면 밖까지 이어진다.
+- 화면 기본 위치는 만든 경계의 범위에 맞췄다.

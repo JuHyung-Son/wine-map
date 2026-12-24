@@ -77,16 +77,12 @@ UGA_SOURCE = dict(name="Provincia autonoma di Bolzano · Additional geographical
 VIGNA_SOURCE = dict(name="Provincia autonoma di Bolzano · Vigna mentions", type="official", accessed=ACCESSED,
                     url="https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:VineyardMentions")
 VIGNA_FILE = "alto-adige-vigna.geojson"
-# Names whose production rules place them wholly in the region that publishes the layer. EU_PDO.gpkg has no PGI and no
-# PDO after 2021 to check an extent against, so any other such name waits for the same evidence (docs/italy-sources-*.md).
-WHOLE = {"mitterberg"}
 # Region pages and the names each one draws. Anything else in the register is skipped.
 NAMED = {
-    "montalcino": ["Brunello di Montalcino", "Rosso di Montalcino", "Moscadello di Montalcino", "Sant'Antimo"],
-    "bolgheri": ["Bolgheri", "Bolgheri Sassicaia", "Terratico di Bibbona", "Val di Cornia",
-                 "Val di Cornia Rosso", "Suvereto"],
+    "montalcino": ["Brunello di Montalcino", "Rosso di Montalcino"],
+    "bolgheri": ["Bolgheri", "Bolgheri Sassicaia"],
     "montepulciano": ["Vino Nobile di Montepulciano"],
-    "alto-adige": ["Alto Adige", "Lago di Caldaro", "Mitterberg"],
+    "alto-adige": ["Alto Adige"],
     "soave": ["Soave"],
     "valpolicella": ["Valpolicella", "Valpolicella Ripasso", "Amarone della Valpolicella", "Recioto della Valpolicella"],
     "conegliano-valdobbiadene": ["Conegliano Valdobbiadene - Prosecco"],
@@ -299,7 +295,7 @@ def pick(entry, zones, eu, territory):
     if parts:
         if outline is None:
             # Nothing independent shows whether the zone crosses a border, so a partial shape could pass as whole.
-            return (s.union_all(list(parts.values())), sorted(parts)) if WHOLE & set(map(key, entry["names"])) else (None, sorted(parts))
+            return None, sorted(parts)
         cover = s.union_all([territory[r] for r in parts]).buffer(0.03)
         if outline.difference(cover).area <= outline.area * 0.03:
             return s.union_all(list(parts.values())), sorted(parts)
@@ -412,7 +408,7 @@ def territories(zones):
     """Administrative regions already in the product, used only for the cross-border check."""
     rows = json.loads((OUT / "italy-context.geojson").read_text())["features"]
     result = {f["properties"]["name"]: s.make_valid(shape(f["geometry"])) for f in rows if f["geometry"]["type"] != "Point"}
-    # The rules of the Mitterberg IGT cover the whole province of Bolzano.
+    # The rules of the Mitterberg IGT cover the whole province of Bolzano. It is read for that outline only, not published.
     if mitterberg := zones.get((key("Mitterberg"), "PGI")):
         result["Alto Adige"] = mitterberg["Alto Adige"]
     return result

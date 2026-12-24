@@ -2419,13 +2419,13 @@
       "limitations": "DO 네 곳의 외곽과 서브존 열 곳의 참고 경계는 Simone Popov와 Ben Baranowski의 Galicia V.2에서, Rías Baixas DO 외곽은 스페인 농림부(MAPA)의 2014년 지도에서 가져왔습니다. 서브존은 대략적인 범위이며 DO 전체를 덮지 않습니다. 이 지도로 현재 법정 경계나 개별 포도밭의 인증 여부, 소유권을 판단할 수 없습니다."
     },
     "montalcino": {
-      "title": "몬탈치노 와인 지도: 브루넬로와 네 가지 명칭",
-      "description": "Brunello di Montalcino DOCG와 같은 마을의 Rosso, Moscadello, Sant'Antimo를 지도에서 살펴보세요.",
+      "title": "몬탈치노 와인 지도: Brunello와 Rosso",
+      "description": "Brunello di Montalcino DOCG와 같은 구역의 Rosso di Montalcino DOC를 지도에서 살펴보세요.",
       "intro": "몬탈치노는 시에나에서 남쪽으로 약 40km 떨어진 토스카나의 마을입니다. Brunello di Montalcino DOCG의 고장이며, 와인 구역은 Ombrone, Asso, Orcia 세 강을 경계로 네모꼴에 가깝습니다.",
       "sections": [
         {
-          "title": "한 마을, 네 가지 명칭",
-          "text": "지도에는 Brunello di Montalcino, Rosso di Montalcino, Moscadello di Montalcino, Sant'Antimo가 있습니다. 구역이 서로 겹치므로 같은 곳에서 여러 명칭의 와인이 나올 수 있습니다. 색은 DOCG와 DOC 표기를 구분할 뿐 밭의 등급이 아닙니다."
+          "title": "한 구역, 두 가지 명칭",
+          "text": "지도에는 Brunello di Montalcino DOCG와 Rosso di Montalcino DOC가 있습니다. 두 명칭의 경계가 같으므로 같은 곳에서 두 명칭의 와인이 모두 나올 수 있습니다. 색은 DOCG와 DOC 표기를 구분할 뿐 밭의 등급이 아닙니다."
         },
         {
           "title": "120m에서 650m까지",
@@ -2444,7 +2444,7 @@
     },
     "bolgheri": {
       "title": "볼게리 와인 지도: Bolgheri와 Sassicaia",
-      "description": "토스카나 해안의 Bolgheri DOC와 Bolgheri Sassicaia, 이웃 산지를 지도에서 살펴보세요.",
+      "description": "토스카나 해안의 Bolgheri DOC와 그 안에 있는 Bolgheri Sassicaia DOC를 지도에서 살펴보세요.",
       "intro": "볼게리는 토스카나 해안의 Castagneto Carducci 마을에 있는 DOC 산지입니다. 국제 품종으로 만드는 레드 와인이 규정의 중심에 있습니다.",
       "sections": [
         {
@@ -2460,8 +2460,8 @@
           "text": "규정은 토양을 27개 단위로 나눕니다. 질감은 모래에서 점토까지 다양합니다. 연평균 기온은 14.5°C, 연 강수량은 584mm입니다. 뒤편 언덕은 해발 250~400m 정도입니다."
         },
         {
-          "title": "이웃 산지",
-          "text": "지도에는 북쪽의 Terratico di Bibbona와 남쪽의 Val di Cornia, Suvereto도 함께 표시합니다. 볼게리와는 별개의 명칭입니다."
+          "title": "볼게리 안의 Sassicaia",
+          "text": "지도에는 Bolgheri와 Bolgheri Sassicaia를 표시합니다. Bolgheri Sassicaia는 별도의 DOC이며, 그 구역은 Bolgheri 구역 안에 있습니다."
         }
       ],
       "limitations": "경계는 공식 자료를 지도용으로 단순화한 것이며 법적 정의는 생산 규정이 우선합니다. 포도밭이나 소유 경계가 아니고, 이 산지의 생산자는 아직 수록하지 않았습니다."
@@ -2488,7 +2488,7 @@
           "text": "생육기의 일교차는 약 15°C에 이릅니다. 연 강수량은 남쪽이 약 860mm, 북쪽이 450~600mm입니다. 규정은 이 기후에서 20가지 품종이 자란다고 설명합니다."
         }
       ],
-      "limitations": "경계는 공식 자료를 지도용으로 단순화한 것이며 법적 정의는 생산 규정이 우선합니다. Lago di Caldaro의 경계는 지자체 단위의 참고 자료라 실제 구역보다 넓을 수 있습니다. 포도밭이나 소유 경계가 아니고, 이 산지의 생산자는 아직 수록하지 않았습니다."
+      "limitations": "경계는 공식 자료를 지도용으로 단순화한 것이며 법적 정의는 생산 규정이 우선합니다. 포도밭이나 소유 경계가 아니고, 이 산지의 생산자는 아직 수록하지 않았습니다."
     },
     "valpolicella": {
       "title": "발폴리첼라 와인 지도: 아마로네와 네 가지 명칭",

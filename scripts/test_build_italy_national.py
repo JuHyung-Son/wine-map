@@ -45,18 +45,16 @@ class Rules(unittest.TestCase):
         self.assertEqual(b.pick(entry(), {}, inside, TERRITORY), (inside["1"], []))
         # No independent outline: a partial zone must not be published as the whole one.
         self.assertEqual(b.pick(entry(), zones, {}, TERRITORY), (None, ["Toscana"]))
-        igt = {(b.key("Mitterberg"), "PGI"): {"Toscana": zone}}
-        self.assertEqual(b.pick(entry("Mitterberg", "", "PGI"), igt, {}, TERRITORY), (zone, ["Toscana"]))
 
     def test_catalogue_entry_and_drawing_order(self):
         big, small = box(11, 43, 11.6, 43.5), box(11.1, 43.1, 11.2, 43.2)
-        a = b.origin(entry("Sant'Antimo"), "DOC", big, [])
+        a = b.origin(entry("Rosso di Montalcino"), "DOC", big, [])
         c = b.origin(entry("Brunello di Montalcino"), "DOCG", small, ["Toscana"])
         self.assertEqual((a["region_id"], a["boundary"]["approx"], a["boundary"]["license"]), ("montalcino", True, "CC-BY-4.0"))
         self.assertEqual((c["boundary"]["approx"], c["boundary"]["license"]), (False, "CC-BY-4.0"))
         features = b.collection([(c, small), (a, big)])["features"]
-        self.assertEqual([f["properties"]["id"] for f in features[::2]], ["sant-antimo", "brunello-di-montalcino"])
-        self.assertEqual([f["properties"]["label"] for f in features[:2]], ["", "Sant'Antimo"])
+        self.assertEqual([f["properties"]["id"] for f in features[::2]], ["rosso-di-montalcino", "brunello-di-montalcino"])
+        self.assertEqual([f["properties"]["label"] for f in features[:2]], ["", "Rosso di Montalcino"])
         same = b.collection([(c, small), (dict(a, id="x", name="Rosso"), small)])["features"]
         self.assertEqual([f["properties"]["label"] for f in same[1::2]], ["Rosso\nBrunello\u00a0di\u00a0Montalcino", ""])
         self.assertTrue(shape(features[0]["geometry"]).contains(shape(features[1]["geometry"])))
@@ -66,7 +64,7 @@ class Rules(unittest.TestCase):
     def test_only_curated_names_have_a_region(self):
         self.assertEqual(b.region_of(entry("Soave")), "soave")
         self.assertEqual(b.region_of(entry("Conegliano Valdobbiadene - Prosecco")), "conegliano-valdobbiadene")
-        for name in ("Soave Superiore", "Prosecco", "Chianti", "Barolo"):
+        for name in ("Soave Superiore", "Prosecco", "Chianti", "Barolo", "Suvereto", "Sant'Antimo", "Lago di Caldaro", "Mitterberg"):
             self.assertIsNone(b.region_of(entry(name)), name)
 
     def test_refuses_an_id_of_another_region(self):

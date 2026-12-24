@@ -20,7 +20,7 @@ func TestOriginCatalog(t *testing.T) {
 	if err := validateOriginCatalog(c); err != nil {
 		t.Fatal(err)
 	}
-	if len(c.Origins) != 8+5+8+8+24+44+41+21+19+49 || len(c.Units) != 391+10+13+605+45+83+86+85+2609+1315+101 {
+	if len(c.Origins) != 8+5+8+8+24+44+41+13+19+49 || len(c.Units) != 391+10+13+605+45+83+86+85+2609+1315+101 {
 		t.Fatal("unexpected collection scope")
 	}
 	for _, o := range c.Origins {

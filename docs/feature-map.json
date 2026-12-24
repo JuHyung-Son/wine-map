@@ -296,7 +296,7 @@
     { "id": "great-southern", "label_en": "Great Southern", "guide_slug": "great-southern", "box": [116.55, -35.16, 118.94, -34.1] },
     { "id": "etna", "label_en": "Etna", "guide_slug": "etna", "box": [14.78, 37.56, 15.25, 37.99] },
     { "id": "montalcino", "label_en": "Montalcino", "guide_slug": "montalcino", "box": [11.33, 42.94, 11.61, 43.13] },
-    { "id": "bolgheri", "label_en": "Bolgheri", "guide_slug": "bolgheri", "box": [10.47, 42.91, 10.81, 43.31] },
+    { "id": "bolgheri", "label_en": "Bolgheri", "guide_slug": "bolgheri", "box": [10.53, 43.08, 10.71, 43.26] },
     { "id": "alto-adige", "label_en": "Alto Adige", "guide_slug": "alto-adige", "box": [10.73, 46.11, 11.71, 46.81] },
     { "id": "valpolicella", "label_en": "Valpolicella", "guide_slug": "valpolicella", "box": [10.79, 45.34, 11.34, 45.7] },
     { "id": "montepulciano", "label_en": "Montepulciano", "guide_slug": "montepulciano", "box": [11.72, 43.02, 11.98, 43.19] },

@@ -2419,13 +2419,13 @@
       "limitations": "四つのDOの輪郭と十のサブゾーンの参考境界にはSimone PopovとBen BaranowskiのGalicia V.2を、Rías Baixasの外周にはスペイン農業省（MAPA）の2014年の地図を使っています。サブゾーンの境界は概略で、DOの全域を覆ってはいません。現在の法的な境界や個々の畑の認定、所有権を示すものではありません。"
     },
     "montalcino": {
-      "title": "モンタルチーノ ワイン地図：ブルネッロと4つの名称",
-      "description": "Brunello di Montalcino DOCGと、同じ町のRosso、Moscadello、Sant'Antimoを地図で探索。",
+      "title": "モンタルチーノ ワイン地図：BrunelloとRosso",
+      "description": "Brunello di Montalcino DOCGと、同じ区域のRosso di Montalcino DOCを地図で探索。",
       "intro": "モンタルチーノはシエナの南約40kmにあるトスカーナの町で、Brunello di Montalcino DOCGの産地です。ワインの区域はほぼ四角形で、Ombrone、Asso、Orciaの3本の川に囲まれています。",
       "sections": [
         {
-          "title": "ひとつの町、4つの名称",
-          "text": "地図にはBrunello di Montalcino、Rosso di Montalcino、Moscadello di Montalcino、Sant'Antimoがあります。区域は重なり合うため、同じ場所から複数の名称のワインが生まれることがあります。色はDOCGとDOCの表記を分けるもので、畑の格付ではありません。"
+          "title": "ひとつの区域、2つの名称",
+          "text": "地図にはBrunello di Montalcino DOCGとRosso di Montalcino DOCがあります。境界は同じなので、同じ場所からどちらの名称のワインも生まれることがあります。色はDOCGとDOCの表記を分けるもので、畑の格付ではありません。"
         },
         {
           "title": "標高120mから650mまで",
@@ -2444,7 +2444,7 @@
     },
     "bolgheri": {
       "title": "ボルゲリ ワイン地図：BolgheriとSassicaia",
-      "description": "トスカーナ沿岸のBolgheri DOC、Bolgheri Sassicaiaと隣の産地を地図で探索。",
+      "description": "トスカーナ沿岸のBolgheri DOCと、その中にあるBolgheri Sassicaia DOCを地図で探索。",
       "intro": "ボルゲリはトスカーナ沿岸、Castagneto Carducciの町にあるDOC産地です。国際品種による赤ワインが規定の中心にあります。",
       "sections": [
         {
@@ -2460,8 +2460,8 @@
           "text": "規定は土壌を27の単位に分けています。質感は砂質から粘土質まで幅があります。年平均気温は14.5°C、年間降水量は584mmです。背後の丘は標高およそ250〜400mです。"
         },
         {
-          "title": "隣の産地",
-          "text": "地図には北のTerratico di Bibbonaと、南のVal di Cornia、Suveretoも表示します。いずれもボルゲリとは別の名称です。"
+          "title": "ボルゲリの中のSassicaia",
+          "text": "地図にはBolgheriとBolgheri Sassicaiaを表示します。Bolgheri Sassicaiaは独立したDOCで、その区域はBolgheriの区域の中にあります。"
         }
       ],
       "limitations": "境界は公式資料を地図用に簡略化したもので、法的な定義は生産規定が優先します。畑や所有の境界ではなく、この産地の生産者はまだ収録していません。"
@@ -2488,7 +2488,7 @@
           "text": "生育期の昼夜の気温差は約15°Cに達します。年間降水量は南で約860mm、北で450〜600mmです。規定はこの気候で20の品種が育つと説明しています。"
         }
       ],
-      "limitations": "境界は公式資料を地図用に簡略化したもので、法的な定義は生産規定が優先します。Lago di Caldaroの境界は自治体単位の参考資料で、実際の区域より広い場合があります。畑や所有の境界ではなく、この産地の生産者はまだ収録していません。"
+      "limitations": "境界は公式資料を地図用に簡略化したもので、法的な定義は生産規定が優先します。畑や所有の境界ではなく、この産地の生産者はまだ収録していません。"
     },
     "valpolicella": {
       "title": "ヴァルポリチェッラ ワイン地図：アマローネと谷",
