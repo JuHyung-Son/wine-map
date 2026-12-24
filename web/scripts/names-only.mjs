@@ -137,16 +137,16 @@ const checks = {
   // Region change keeps the background, and a reload restores it.
   async background() {
     const { page, errors, tiles } = await open("lang=ko&region=marlborough");
-    const has = id => page.evaluate(id => window.__map.getStyle().layers.some(l => l.id.includes(id)), id);
+    const satellite = () => page.evaluate(() => window.__basemap() === "satellite");
     await page.waitForFunction(() => window.__map.areTilesLoaded(), null, { timeout: 30000 }).catch(() => {});
     console.log("tiles", JSON.stringify([...tiles]));
-    assert.ok(await has("world-imagery"));
+    assert.ok(await satellite());
     await page.goto(`${base}/?debug&lang=ko&region=stellenbosch`);
     await ready(page);
-    assert.ok(await has("world-imagery"), "the background changed with the region");
+    assert.ok(await satellite(), "the background changed with the region");
     await page.reload();
     await ready(page);
-    assert.ok(await has("world-imagery"), "the background changed on reload");
+    assert.ok(await satellite(), "the background changed on reload");
     await waitNames(page, ["스텔렌보스"]);
     assert.deepEqual(errors, []);
     await page.close();

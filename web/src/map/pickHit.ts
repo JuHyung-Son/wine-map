@@ -13,6 +13,8 @@ export interface MapHit {
   kind: "climat" | FeatureKind;
   id: string;
   name: string;
+  /** origin-unit only: the geography layer that was hit */
+  layer?: string;
 }
 
 export interface HitQuery {
@@ -138,7 +140,7 @@ export function chooseMapHit(feats: readonly MapFeature[], q: HitQuery): MapHit 
   for (const layer of q.geoLayers) {
     if (!layer.endsWith("-geography-label")) continue;
     const f = top(layer);
-    if (f) return { kind: "origin-unit", id: String(props(f).id), name: String(props(f).name) };
+    if (f) return { kind: "origin-unit", id: String(props(f).id), name: String(props(f).name), layer: f.layer.id };
   }
   const terroir = feats.find(f => f.layer.id.includes("-terroir-"));
   if (terroir) return { kind: "terroir", id: String(props(terroir).id), name: String(props(terroir).name) };
@@ -154,7 +156,7 @@ export function chooseMapHit(feats: readonly MapFeature[], q: HitQuery): MapHit 
     if (layer.endsWith("-geography-fill") && france) continue;
     const inside = layer.endsWith("-geography-fill") && originInside(feats, String(props(f).id));
     if (inside) return inside;
-    return { kind: "origin-unit", id: String(props(f).id), name: String(props(f).name) };
+    return { kind: "origin-unit", id: String(props(f).id), name: String(props(f).name), layer: f.layer.id };
   }
   const priorat = top("priorat-paratge-fill") ?? top("priorat-fill");
   if (priorat) return { kind: "priorat", id: props(priorat).id as string, name: props(priorat).name as string };

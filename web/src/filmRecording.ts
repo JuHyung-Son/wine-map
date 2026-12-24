@@ -1,5 +1,6 @@
 import {downloadMedia} from './mediaSave';
 import type { Map as MLMap } from 'maplibre-gl';
+import { fullPixelRatio } from './map/pixelRatio';
 import { captureMap, drawExport, mapCredits, type Crop } from './mapExport';
 
 export function filmMimeType(supports: (type: string) => boolean = type => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(type)) {
@@ -33,7 +34,7 @@ function filmStream(canvas: HTMLCanvasElement) {
 export async function recordFilm(map: MLMap, crop: Crop, note: string, signal: AbortSignal, onError: () => void, showCredits: boolean, onComplete: (file:File)=>void = downloadMedia) {
   const mimeType = filmMimeType();
   if (!mimeType) throw new Error('unsupported recorder');
-  const originalRatio=map.getPixelRatio(), output=filmOutputSize(crop,originalRatio);
+  const originalRatio=map.getPixelRatio(), output=filmOutputSize(crop,fullPixelRatio());
   const restore=()=>map.setPixelRatio(originalRatio);
   let stream:MediaStream|undefined;
   try {

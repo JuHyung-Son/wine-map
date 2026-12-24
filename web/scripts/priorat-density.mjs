@@ -38,7 +38,7 @@ try{
    if(stage==='overview'){assert.ok(counts.zoom<13.5);assert.equal(counts.localities,0);assert.equal(counts.parcels,0);assert.ok(counts.villages>0);}
    if(stage==='localities'){assert.ok(counts.localities>0);assert.equal(counts.parcels,0);}
    if(stage==='parcels')assert.ok(counts.parcels>0);
-   await p.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:60000});
+   await p.waitForFunction(()=>window.__map.isSourceLoaded(window.__basemap()==='satellite'?'world-imagery':'openfreemap'),null,{timeout:60000});
    await p.screenshot({path:`.tmp/shots/priorat-density/${width}-${stage}.png`});
    console.log(width,stage,counts);
   }

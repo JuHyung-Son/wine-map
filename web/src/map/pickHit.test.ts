@@ -48,7 +48,7 @@ it("opens a Languedoc AOC inside the basin instead of the basin fill", () => {
 });
 
 it("keeps the basin where the click is not on an AOC", () => {
-  expect(hit([basin])).toEqual({ kind: "origin-unit", id: "lr-basin", name: "Languedoc-Roussillon basin (renamed Sud de France)" });
+  expect(hit([basin])).toEqual({ kind: "origin-unit", id: "lr-basin", name: "Languedoc-Roussillon basin (renamed Sud de France)", layer: basinLayers[0] });
 });
 
 it("selects the French overview names and then AOC labels in the basin", () => {
@@ -118,7 +118,7 @@ it("still prefers a vineyard, then the basin fill, and an Italian unit with no F
   expect(hit([basin, vineyard])).toMatchObject({ kind: "vineyard", id: "v1", name: "Clos" });
   expect(hit([
     feature("piemonte-mga-geography-fill", { id: "cannubi", name: "Cannubi" }),
-  ], 13, { geoLayers: ["piemonte-mga-geography-fill", "piemonte-mga-geography-label"] })).toEqual({ kind: "origin-unit", id: "cannubi", name: "Cannubi" });
+  ], 13, { geoLayers: ["piemonte-mga-geography-fill", "piemonte-mga-geography-label"] })).toEqual({ kind: "origin-unit", id: "cannubi", name: "Cannubi", layer: "piemonte-mga-geography-fill" });
 });
 
 it("still prefers a Burgundy climat over the basin fill", () => {
@@ -152,7 +152,7 @@ it("opens the denomination by its label, but prefers a subzone inside the outlin
   const query = { regionLayers: [area.layer.id, label.layer.id], geoLayers: [unit.layer.id] };
   const parent = {kind: "origin", id: props.origin_id, name: props.name};
   expect(hit([area], 8, query)).toEqual(parent);
-  expect(hit([unit, area], 8, query)).toEqual({kind: "origin-unit", id: "rias-baixas-o-rosal", name: "O Rosal"});
+  expect(hit([unit, area], 8, query)).toEqual({kind: "origin-unit", id: "rias-baixas-o-rosal", name: "O Rosal", layer: unit.layer.id});
   expect(hit([unit, area, label], 8, query)).toEqual(parent);
 });
 
@@ -177,7 +177,7 @@ it("opens a Vigna drawn inside a UGA, whichever layer comes first", () => {
   const vigna = feature("alto-adige-vigna-geography-fill", { id: "alto-adige-vigna-klosteranger", name: "Klosteranger", origin_id: "alto-adige" });
   const geoLayers = [uga.layer.id, vigna.layer.id];
   for (const layers of [geoLayers, geoLayers.toReversed()]) {
-    expect(hit([vigna, uga], 14, { geoLayers: layers })).toEqual({ kind: "origin-unit", id: "alto-adige-vigna-klosteranger", name: "Klosteranger" });
+    expect(hit([vigna, uga], 14, { geoLayers: layers })).toEqual({ kind: "origin-unit", id: "alto-adige-vigna-klosteranger", name: "Klosteranger", layer: vigna.layer.id });
     expect(hit([uga], 14, { geoLayers: layers })).toMatchObject({ id: "alto-adige-uga-gries" });
   }
 });

@@ -1,6 +1,7 @@
 import { PALETTE } from './map/cartography';
 import type { LegendRow } from './regions';
 import type { Map as MLMap } from 'maplibre-gl';
+import { fullPixelRatio, mapPixelRatio } from './map/pixelRatio';
 
 export interface Crop { x: number; y: number; w: number; h: number }
 export type Corner = 'nw' | 'ne' | 'sw' | 'se';
@@ -34,6 +35,8 @@ export function watchExportErrors(map: MLMap) {
  // A successfully rebuilt style is a new capture session; past regions must not poison it.
  map.on('style.load', () => failedMaps.delete(map));
 }
+/** Another basemap is a new capture session too; the errors of the hidden one must not poison it. */
+export const forgetExportErrors = (map: MLMap) => { failedMaps.delete(map); };
 export function captureMap(map: MLMap, signal: AbortSignal, includeMarkers = false): Promise<HTMLCanvasElement> {
   return new Promise((resolve, reject) => {
     const cleanup = () => { clearTimeout(timer); map.off('render', render); map.off('idle', ready); map.off('error', fail); signal.removeEventListener('abort', fail); };
@@ -83,18 +86,17 @@ export function captureMap(map: MLMap, signal: AbortSignal, includeMarkers = fal
 }
 
 // Ask WebGL for more pixels, not a stretched copy of the current frame.
-export async function capturePNG(map: MLMap, signal: AbortSignal) {
+export async function capturePNG(map: MLMap, signal: AbortSignal, scale = 2) {
   signal.throwIfAborted();
-  const original = map.getPixelRatio();
   const { clientWidth, clientHeight } = map.getCanvas();
-  const ratio = Math.min(2, 4096 / Math.max(clientWidth, clientHeight));
-  if (ratio <= original) return captureMap(map, signal, true);
+  const ratio = Math.min(scale, 4096 / Math.max(clientWidth, clientHeight));
+  if (ratio <= map.getPixelRatio()) return captureMap(map, signal, true);
 
   let restored = false;
   const restore = () => {
     if (restored) return;
     restored = true;
-    map.setPixelRatio(original);
+    map.setPixelRatio(mapPixelRatio(!!map.getTerrain())); // 3D may have been switched on or off meanwhile
   };
   signal.addEventListener('abort', restore, { once: true });
   try {
@@ -163,7 +165,7 @@ export function drawAttributionBar(out: HTMLCanvasElement, parts: string[]): HTM
 
 // captureMap already returns a full-resolution copy. Stamp it in place.
 export async function quickExport(map: MLMap, signal: AbortSignal, footerLines: string[]): Promise<Blob> {
-  const canvas = await captureMap(map, signal, true);
+  const canvas = await capturePNG(map, signal, fullPixelRatio());
   signal.throwIfAborted();
   const credits = mapCredits(map, new Set(map.queryRenderedFeatures().map(feature => feature.source)));
   if (!credits || !drawAttributionBar(canvas, ['winegis.com', 'Data: ' + credits, ...footerLines])) {

@@ -1,4 +1,4 @@
-// Imagery comes from the Esri CDN alone; every other tile from our origin, the tile host or OpenFreeMap.
+// Imagery comes from the Esri CDN alone; every other tile from our origin, the tile host, OpenFreeMap or, for Atlas relief, AWS Terrain Tiles.
 import assert from 'node:assert/strict';
 import {launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:8101';
@@ -17,8 +17,8 @@ try {
   const center=await page.evaluate(()=>window.__map.getCenter().toArray());
   assert.ok(Math.abs(center[0]-lon)<.001 && Math.abs(center[1]-lat)<.001,name+' wrong camera');
   const sources=await page.evaluate(()=>window.__map.getStyle().sources);
-  assert.ok(sources['world-imagery'],name+' missing imagery');
-  for(const s of Object.values(sources))for(const tile of s.tiles??[]) assert.ok(!/^https?:/.test(tile)||[new URL(base).host,'server.arcgisonline.com','tiles.winegis.com'].includes(new URL(tile).host),name+': '+tile);
+  assert.equal(await page.evaluate(()=>window.__basemap()),'satellite',name+' missing imagery');
+  for(const s of Object.values(sources))for(const tile of s.tiles??[]) assert.ok(!/^https?:/.test(tile)||[new URL(base).host,'server.arcgisonline.com','s3.amazonaws.com','tiles.winegis.com'].includes(new URL(tile).host),name+': '+tile);
   await page.screenshot({path:`../.tmp/shots/cache-${name}.png`});
   console.log(name,'map sources verified');
  }

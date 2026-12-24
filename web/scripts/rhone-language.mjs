@@ -48,15 +48,13 @@ try {
       await page.goto(base + '/?debug&lang=' + lang);
       await page.waitForFunction(() => !!window.__map?.getLayer('bx-label'));
       const atlas = lang === 'en';
-      const source = atlas ? 'atlas-dem' : 'world-imagery';
-      const previousSource = atlas ? 'world-imagery' : 'atlas-dem';
-      assert.ok(await page.evaluate(id => !!window.__map.getSource(id), previousSource));
+      assert.equal(await page.evaluate(() => window.__basemap()), atlas ? 'satellite' : 'atlas');
       await page.getByRole('button', { name: atlas ? 'Layers' : 'レイヤー', exact: true }).click();
       const background = page.locator('#layer-card').getByRole('radio', { name: atlas ? 'Atlas' : '衛星写真', exact: true });
       await background.click();
       assert.equal(await background.getAttribute('aria-checked'), 'true');
       await page.keyboard.press('Escape');
-      await page.waitForFunction(id => !!window.__map.getSource(id), source);
+      await page.waitForFunction(name => window.__basemap() === name, atlas ? 'atlas' : 'satellite');
       for (const { layer } of cases) assert.deepEqual(await layout(page, layer), frenchLabel, layer + ': background switch changed label language');
 
       for (const { region, name, id, layer, center, japanese } of cases) {

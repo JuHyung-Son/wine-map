@@ -43,7 +43,7 @@ try {
   await p.locator('.terrain-ctrl button').click();
   await p.getByRole('button',{name:'레이어',exact:true}).click();
   await p.getByRole('radio',{name:'아틀라스',exact:true}).click();
-  await p.waitForFunction(()=>window.__map.isStyleLoaded()&&!!window.__map.getSource('atlas-dem'));
+  await p.waitForFunction(()=>window.__map.isStyleLoaded()&&window.__basemap()==='atlas');
   assert.equal(await p.evaluate(()=>window.__map.getPaintProperty('vineyard-line','line-color')),'#514638');
   await p.getByLabel('AVA 구역',{exact:true}).uncheck();
   assert.equal(await p.evaluate(()=>window.__map.getLayoutProperty('vineyard-line','visibility')),'none');

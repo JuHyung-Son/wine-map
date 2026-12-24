@@ -14,14 +14,14 @@ try {
   assert.ok(results.find(r=>r.id==='named-larry-hyde-sons')?.bbox,'Larry Hyde & Sons has a reviewed county-named registration, not a winery address');
  }
  const search=p.getByRole('combobox',{name:'밭·생산자·뀌베 검색 또는 라벨 해석'});
- const before=await p.evaluate(()=>({center:window.__map.getCenter().toArray(),imagery:!!window.__map.getSource('world-imagery')}));
+ const before=await p.evaluate(()=>({center:window.__map.getCenter().toArray(),imagery:window.__basemap()==='satellite'}));
  await search.fill('Sugar Shack');
  await p.getByRole('option',{name:/^Sugar Shack 포도밭/}).click();
  const panel=p.getByLabel('포도밭 구역 정보');
  await panel.getByRole('heading',{name:'Sugar Shack',exact:true}).waitFor();
  assert.ok((await panel.innerText()).includes('위치·경계는 아직 확인하지 못했습니다'));
  assert.equal(await panel.getByRole('button',{name:'⌖ 확대'}).count(),0);
- assert.deepEqual(await p.evaluate(()=>({center:window.__map.getCenter().toArray(),imagery:!!window.__map.getSource('world-imagery')})),before);
+ assert.deepEqual(await p.evaluate(()=>({center:window.__map.getCenter().toArray(),imagery:window.__basemap()==='satellite'})),before);
  await p.screenshot({path:'.tmp/shots/named-vineyard-unlocated.png'});
  await chooseLanguage(p, 'en');
  assert.doesNotMatch(await p.getByLabel('Vineyard area details').innerText(),/[가-힣]/);

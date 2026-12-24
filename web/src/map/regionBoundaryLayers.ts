@@ -79,14 +79,14 @@ export function geographicalBoundaries(regions: RegionConfig[], enabled: boolean
   const layout={visibility:enabled?'visible' as const:'none' as const};
   layers.push(
    {id:`${g.id}-geography-fill`,...areas,type:'fill',source:g.id,minzoom,filter:['all',['==',['geometry-type'],'Polygon'],['>=',['zoom'],g.minzoom??['coalesce',['get','min_display_zoom'],9]],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]],layout,paint:{'fill-color':g.color??sourceColor(P.stone),'fill-opacity':g.fillOpacity??['interpolate',['linear'],['zoom'],9,0.18,11,0.14,13,0.045,15,0.015]}},
-   {id:`${g.id}-geography-outline`,...outlines,type:'line',source:g.id,minzoom,filter:['all',['==',['geometry-type'],g.tiles?'LineString':'Polygon'],['>=',['zoom'],g.minzoom??['coalesce',['get','min_display_zoom'],9]],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]],layout,paint:{'line-color':g.color??(satellite?P.chalk:P.umber),'line-opacity':g.color?1:['interpolate',['linear'],['zoom'],11,0.65,13,0.95],'line-width':2,'line-dasharray':['case',['==',['get','approx'],true],['literal',[3,2]],['literal',[1,0]]]}},
+   {id:`${g.id}-geography-outline`,...outlines,type:'line',source:g.id,minzoom,filter:['all',['!=',['geometry-type'],'Point'],['>=',['zoom'],g.minzoom??['coalesce',['get','min_display_zoom'],9]],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]],layout,paint:{'line-color':g.color??(satellite?P.chalk:P.umber),'line-opacity':g.color?1:['interpolate',['linear'],['zoom'],11,0.65,13,0.95],'line-width':2,'line-dasharray':['case',['==',['get','approx'],true],['literal',[3,2]],['literal',[1,0]]]}},
    // Configured fractional starts belong on the layer, not in an integer-zoom filter.
    {id:`${g.id}-geography-label`,...labels,type:'symbol',source:g.id,minzoom:labelMinzoom,filter:['all',['==',['geometry-type'],'Point'],g.labelMinzoom != null || ['>=',['zoom'],['coalesce',['get','label_min_zoom'],10]],['<',['zoom'],['coalesce',['get','max_display_zoom'],24]]],layout:{...layout,'text-field':['get','name'],'text-font':[TYPE.semibold],
       'text-size':['interpolate',['linear'],['zoom'],6,r.boundary?.byOrigin || g.compactLabels?11:14,10,14,13,15,16,16],
       'text-max-width':0,'text-padding':r.boundary?.byOrigin || g.compactLabels?0:14,
       ...(g.compactLabels ? {'text-variable-anchor':['center','right','left','top','bottom'] as const} : {}),
     },paint:{'text-color':g.labelColor??g.color??(satellite?C.text:C.ink),'text-halo-color':satellite||r.boundary?.byOrigin?C.halo:'#fff','text-halo-width':1.5}},
-   {id:`${g.id}-geography-pick`,...outlines,type:'line',source:g.id,minzoom,filter:['all',['==',['geometry-type'],g.tiles?'LineString':'Polygon'],['in',['get','id'],['literal',picked]]],layout,paint:{'line-color':C.selected,'line-width':3.5}},
+   {id:`${g.id}-geography-pick`,...outlines,type:'line',source:g.id,minzoom,filter:['all',['!=',['geometry-type'],'Point'],['in',['get','id'],['literal',picked]]],layout,paint:{'line-color':C.selected,'line-width':3.5}},
    {id:`${g.id}-geography-hover`,...outlines,type:'line',source:g.id,minzoom,filter:['==',['get','id'],''],layout,paint:{'line-color':C.hover,'line-width':C.hoverWidth}},
   );
  }

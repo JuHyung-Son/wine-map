@@ -31,10 +31,16 @@ export function resolveTilesOrigin(built = import.meta.env.VITE_TILES_ORIGIN as 
 }
 
 /**
+ * Boundary files of more than 1 MB (public/data/<name>.geojson) that are also built as vector tiles. The app asks for
+ * <name>/tile.json and stays with the GeoJSON while the tile host does not have the archive (viewportSources.ts).
+ */
+export const BOUNDARY_TILES = ["niederoesterreich-rieden", "burgenland-rieden", "bordeaux-appellations", "tasmania", "adelaide-hills-geology"];
+
+/**
  * Tiles the Worker serves, all from PMTiles archives. Everything else under /tiles/ stays on our server; a new
  * endpoint has to be added here once its archive is uploaded.
  */
-const VECTOR = "climats|vineyards|lieuxdits|geology|hydro|bordeaux|rhone|rhone-lieuxdits|france|[a-z]+-vineyard-parcels|italy-geography/[a-z0-9-]+";
+const VECTOR = `climats|vineyards|lieuxdits|geology|hydro|bordeaux|rhone|rhone-lieuxdits|france|[a-z]+-vineyard-parcels|italy-geography/[a-z0-9-]+|${BOUNDARY_TILES.join("|")}`;
 const TERRAIN = "(?:[a-z0-9-]+-)?terrain(?:-[a-z0-9-]+)?|france-terrain/[a-z-]+";
 const ANALYSIS = "slope|aspect";
 const WORKER_TILES = new RegExp(`^/tiles/(?:${VECTOR}|${TERRAIN}|${ANALYSIS})/\\{z\\}/\\{x\\}/\\{y\\}(?:\\.[a-z]+)?$`);

@@ -75,8 +75,12 @@ func main() {
 		fs := flag.NewFlagSet("geography", flag.ExitOnError)
 		input := fs.String("src", "", "source geographical GeoJSON")
 		output := fs.String("out", "", "output PMTiles path")
+		minZoom := fs.Uint("minzoom", 7, "first zoom, at most 14")
 		_ = fs.Parse(os.Args[2:])
-		err = geography.Build(*input, *output)
+		if *minZoom > 14 {
+			log.Fatalf("bad -minzoom %d", *minZoom)
+		}
+		err = geography.Build(*input, *output, uint8(*minZoom))
 	case "dem":
 		fs := flag.NewFlagSet("dem", flag.ExitOnError)
 		src := fs.String("src", ".data/raw/dem/asc", "directory of per-department ASC folders")

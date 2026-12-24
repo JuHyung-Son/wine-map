@@ -37,12 +37,14 @@ async function open(query, storage = {}, context) {
   await context.addInitScript(values => { for (const [k, v] of Object.entries(values)) localStorage.setItem(k, v); }, storage);
   const page = await context.newPage();
   const seen = { problems: [], relay: [], esri: 0, openfreemap: 0, terrain: 0 };
-  page.on("console", m => { if (m.type() === "error") seen.problems.push(`console: ${m.text().slice(0, 200)} ${m.location().url}`); });
+  // The app asks once whether an optional archive exists and otherwise uses its GeoJSON.
+  const optional = url => /\/tiles\/[^/]+\/tile\.json$/.test(url);
+  page.on("console", m => { if (m.type() === "error" && !optional(m.location().url)) seen.problems.push(`console: ${m.text().slice(0, 200)} ${m.location().url}`); });
   page.on("pageerror", e => seen.problems.push(`page: ${e.message}`));
   page.on("request", r => { if (new URL(r.url()).pathname.startsWith("/ign/")) seen.relay.push(r.url()); });
   page.on("response", r => {
     const url = r.url();
-    if (r.status() >= 400) seen.problems.push(`${r.status()} ${url}`);
+    if (r.status() >= 400 && !(r.status() === 404 && optional(url))) seen.problems.push(`${r.status()} ${url}`);
     else if (url.includes("server.arcgisonline.com")) { if (!url.endsWith(THUMBNAIL)) seen.esri++; }
     else if (url.includes("tiles.openfreemap.org")) seen.openfreemap++;
     else if (/\/tiles\/[^/]*terrain/.test(url)) seen.terrain++;
@@ -61,8 +63,10 @@ const check = (seen, name) => {
   assert.deepEqual(seen.problems, [], name);
   assert.deepEqual(seen.relay, [], `${name}: removed relay requests`);
 };
-const rasters = page => page.evaluate(() => Object.entries(window.__map.getStyle().sources)
-  .filter(([id, s]) => s.type === "raster" && !["slope", "aspect"].includes(id)).map(([id]) => id));
+const rasters = page => page.evaluate(() => {
+  const { sources, layers } = window.__map.getStyle();
+  return layers.filter(l => sources[l.source]?.type === "raster" && l.layout?.visibility !== "none" && !["slope", "aspect"].includes(l.source)).map(l => l.source);
+});
 
 async function view([name, region, [lng, lat, zoom, bearing, pitch], basemap, parcels]) {
   const { page, seen, close } = await open(`region=${region}${pitch ? "&terrain=1" : ""}`, { "winegis.basemap": basemap });

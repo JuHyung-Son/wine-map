@@ -501,7 +501,7 @@ export function extraLabelLayers(sat: boolean, l: LayerToggles, korean = true): 
 }
 
 /** Applies the layer card's toggles to a live map. */
-export function applyToggles(map: MLMap, l: LayerToggles, geology: {id:string; url:string}[] = []) {
+export function applyToggles(map: MLMap, l: LayerToggles, geology: {id:string}[] = []) {
   const set = (id: string, on: boolean) => {
     if (map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== vis(on)) map.setLayoutProperty(id, "visibility", vis(on));
   };
@@ -515,9 +515,6 @@ export function applyToggles(map: MLMap, l: LayerToggles, geology: {id:string; u
   for (const id of ["ld-hit", "ld-line", "ld-label", "rh-ld-hit", "rh-ld-line", "rh-ld-label"]) set(id, l.lieuxdits);
   for (const g of geology) {
     if (!map.getLayer(g.id)) continue;
-    if (l.soil && map.getLayoutProperty(g.id, "visibility") === "none") {
-      map.getSource<import("maplibre-gl").GeoJSONSource>(g.id)?.setData(g.url);
-    }
     set(g.id, l.soil);
     map.setPaintProperty(g.id, "fill-opacity", l.soilOpacity);
   }

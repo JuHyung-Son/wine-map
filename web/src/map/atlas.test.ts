@@ -1,12 +1,14 @@
 import { countries } from "../components/drawerCountries";
 import { setLocale, translate } from "../locale";
 import { overviewPoints } from "./overviewPoints";
-import { createExpression, validateStyleMin } from "@maplibre/maplibre-gl-style-spec";
+import { createExpression, diff, validateStyleMin, type StyleSpecification } from "@maplibre/maplibre-gl-style-spec";
+import type { Map as MLMap } from "maplibre-gl";
 import { afterEach, expect, it } from "vitest";
 import { REGION_LIST } from "../regions";
 import { OUTLINE_ZOOM, PALETTE, TYPE } from "./cartography";
 import { DEFAULT_LAYERS } from "./extraLayers";
-import { atlasStyle, compose, EMPTY_FC, EMPTY_PICK, fillScale, satelliteStyle, type Overlays } from "./style";
+import { applyLegendFilters, DEFAULT_LEGEND_FILTERS } from "./legendFilters";
+import { atlasStyle, baseStyle, compose, EMPTY_FC, EMPTY_PICK, fillScale, satelliteStyle, switchBasemap, type Basemap, type Overlays } from "./style";
 
 const overlays: Overlays = {
   origin: "http://127.0.0.1:8090", selected: null, terrain: true, franceAvailable: true,
@@ -113,6 +115,32 @@ it("shades satellite and Atlas from one global source each, with the regional DE
   expect(satellite.layers.some(l => l.id === "hillshade" || l.id.startsWith("atlas-"))).toBe(false);
   expect(satellite.sources).not.toHaveProperty("atlas-dem");
   expect(atlas.layers.filter(l => l.type === "hillshade").map(l => [l.id, l.source])).toEqual([["hillshade", "atlas-dem"]]);
+});
+
+it("switches a live map to exactly the style of the other basemap, showing one at a time", () => {
+  const style = (base: Basemap) => compose(baseStyle(base), base, overlays);
+  const shown = (s: StyleSpecification) => ["world-imagery", "atlas-water", "hillshade"].filter(id => s.layers.find(l => l.id === id)?.layout?.visibility === "visible");
+  expect([shown(style("satellite")), shown(style("atlas"))]).toEqual([["world-imagery"], ["atlas-water", "hillshade"]]);
+  const filtered = { ...DEFAULT_LEGEND_FILTERS, boundary: "outline", parents: false } as const;
+  for (const [from, to] of [["satellite", "atlas"], ["atlas", "satellite"]] as const) {
+    const live = JSON.parse(JSON.stringify(style(from))) as StyleSpecification;
+    const layer = (id: string) => live.layers.find(l => l.id === id) as { layout?: Record<string, unknown>; paint?: Record<string, unknown> };
+    const set = (part: "layout" | "paint") => (id: string, name: string, value: unknown) => {
+      const { [name]: _, ...rest } = layer(id)[part] ?? {};
+      layer(id)[part] = value === undefined ? rest : { ...rest, [name]: value };
+    };
+    const map = { getLayer: layer, getPaintProperty: (id: string, name: string) => layer(id).paint?.[name],
+      setLayoutProperty: set("layout"), setPaintProperty: set("paint"),
+      setSky: (sky: StyleSpecification["sky"]) => { live.sky = sky; } } as unknown as MLMap;
+    // Legend filters mask opacities that the other basemap may not set at all, so they come off for the switch.
+    applyLegendFilters(map, REGION_LIST[0], filtered, DEFAULT_LAYERS);
+    expect(diff(live, style(from))).not.toEqual([]);
+    applyLegendFilters(map, REGION_LIST[0], DEFAULT_LEGEND_FILTERS, DEFAULT_LAYERS);
+    switchBasemap(map, style(to));
+    const left = diff(live, style(to)).filter(change => !String(change.args[1]).endsWith("-transition"));
+    expect(left, to).toEqual([]);
+  }
+  expect(validateStyleMin(style("satellite"))).toEqual([]);
 });
 
 it("evaluates graded zoom stops at the requested percentage in MapLibre", () => {

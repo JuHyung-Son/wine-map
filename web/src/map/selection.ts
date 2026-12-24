@@ -16,10 +16,8 @@ export function selectionSources(selected:string|null, pick:Pick):SelectionSourc
   ...['ava','priorat','priorat-paratges','priorat-classified'].map(source=>({source,ids:source==='ava'?pick.ava:pick.priorat??[]})),
   {source:'cp-parcels',ids:pick.champagne??[]},
   {source:'cp-communes',ids:pick.communes??[]},
-  ...REGION_LIST.flatMap(regionGeographies).map(g=>({
-   source:g.id,ids:pick.geography??[],
-   ...(g.tiles?{areaLayer:'areas',lineLayer:'outlines'}:{}),
-  })),
+  // The layers are used once the source has tiles; a GeoJSON source is read whole.
+  ...REGION_LIST.flatMap(regionGeographies).map(g=>({source:g.id,ids:pick.geography??[],areaLayer:'areas',lineLayer:'outlines'})),
  ].filter(s=>s.ids.length);
 }
 

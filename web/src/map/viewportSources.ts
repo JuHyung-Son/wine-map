@@ -1,11 +1,15 @@
-import type { GeoJSONSource, Map as MLMap, SourceSpecification } from "maplibre-gl";
-import { REGION_LIST } from "../regions";
+import type { GeoJSONSource, LayerSpecification, Map as MLMap, SourceSpecification, VectorSourceSpecification } from "maplibre-gl";
+import { GEOLOGY_LAYERS, REGION_LIST } from "../regions";
 import type { BBox } from "../tree";
 import { geographicalBoundaries, regionBoundaries } from "./regionBoundaryLayers";
 import { fetchWithRetry, OUTAGE_DELAYS, RETRY_DELAYS, retrySameOrigin, TRANSIENT } from "./retry";
+import { BOUNDARY_TILES, resolveTilesOrigin } from "./tileOrigin";
+import { showVectorTiles } from "./vectorSwap";
 
 /** Data extents of the files in public/data. viewportSources.test.ts compares them with the files. */
 export const DATA_EXTENTS: Record<string, BBox> = {
+  "/data/adelaide-hills-geology.geojson": [138.57, -35.35, 139.09, -34.68],
+  "/data/mclaren-vale-geology.geojson": [138.44, -35.35, 138.7, -35.04],
   "/data/adelaide-hills-subregions.geojson": [138.7, -35.02, 138.87, -34.88],
   "/data/adelaide-hills.geojson": [138.57, -35.35, 139.09, -34.68],
   "/data/barbaresco-boundary.geojson": [8.05, 44.65, 8.16, 44.76],
@@ -94,7 +98,11 @@ export const DATA_EXTENTS: Record<string, BBox> = {
   "/data/yarra-valley.geojson": [145.08, -37.98, 146.17, -37.44],
 };
 
-export interface ViewportSource { id: string; url: string; extent: BBox; minzoom: number; maxzoom: number }
+export interface ViewportSource {
+  id: string; url: string; extent: BBox; minzoom: number; maxzoom: number;
+  /** also waits until its layer, which has the same id, is switched on */
+  toggled?: boolean;
+}
 
 const AVA_ID = "ava";
 /** Any US view: the server owns the AVA file, so its exact extent is not known here. */
@@ -114,6 +122,7 @@ export const VIEWPORT_SOURCES: ViewportSource[] = [
     })),
   // The vector district wash covers Bordeaux until these polygons fade in from z7.
   { id: "bordeaux-appellations", url: "/data/bordeaux-appellations.geojson", extent: DATA_EXTENTS["/data/bordeaux-appellations.geojson"], minzoom: 7, maxzoom: 24 },
+  ...GEOLOGY_LAYERS.map(({ id, url }) => ({ id, url, extent: DATA_EXTENTS[url], minzoom: 10, maxzoom: 24, toggled: true })),
   AVA_SOURCE,
 ];
 
@@ -126,16 +135,59 @@ export function sourcesNear([w, s, e, n]: BBox, zoom: number): ViewportSource[] 
     (w < -180 ? [0, 360] : [0]).some(turn => w + turn - dx <= b[2] && e + turn + dx >= b[0]));
 }
 
-/** Style data by source id for files already requested. A rebuilt style repeats it, so the diff neither clears nor refetches them. */
-export type LoadedSources = Map<string, string>;
+/** GeoJSON URL or vector tiles by source id for files already requested. A rebuilt style repeats it, so the diff neither clears nor refetches them. */
+export type LoadedSources = Map<string, string | VectorSourceSpecification>;
 
-/** Replaces the data of sources that have not been requested with an empty collection. */
+/** Layers inside the boundary archives (internal/geography/build.go), by the type of the map layer. */
+const SOURCE_LAYER: Partial<Record<LayerSpecification["type"], string>> = { fill: "areas", line: "outlines", symbol: "labels" };
+const sourceLayer = (layer: LayerSpecification) => SOURCE_LAYER[layer.type]!;
+
+/** Gives requested files their data or tiles, and the others an empty collection. */
 export function deferSources<T extends SourceSpecification>(sources: Record<string, T>, loaded: LoadedSources = new Map()): Record<string, T> {
   const deferred = { ...sources };
   for (const { id } of VIEWPORT_SOURCES) {
-    if (deferred[id]) deferred[id] = { ...deferred[id], data: loaded.get(id) ?? { type: "FeatureCollection", features: [] } };
+    const source = deferred[id], data = loaded.get(id);
+    if (!source) continue;
+    deferred[id] = typeof data === "object" ? { ...data, attribution: (source as { attribution?: string }).attribution } as unknown as T
+      : { ...source, data: data ?? { type: "FeatureCollection", features: [] } };
   }
   return deferred;
+}
+
+const MAX_ZOOM = 24;
+
+/**
+ * Keeps the layers of files that have not been requested out of every zoom. MapLibre updates, tiles and redraws a
+ * visible layer's source even when it is empty, and far from their regions there are about a hundred such sources.
+ */
+export function deferLayers(layers: LayerSpecification[], loaded: LoadedSources): LayerSpecification[] {
+  const lazy = new Set(VIEWPORT_SOURCES.map(s => s.id));
+  return layers.map(layer => {
+    const source = "source" in layer && layer.source as string;
+    if (!source || !lazy.has(source)) return layer;
+    const zooms = [layer.minzoom ?? 0, layer.maxzoom ?? MAX_ZOOM], tiles = typeof loaded.get(source) === "object";
+    return { ...layer, ...(tiles ? { "source-layer": sourceLayer(layer) } : {}), minzoom: loaded.has(source) ? zooms[0] : MAX_ZOOM, maxzoom: zooms[1], metadata: { zooms } };
+  });
+}
+
+/** Gives the layers of a requested file their own zooms back. */
+export function showDeferredLayers(map: MLMap, source: string) {
+  for (const id of map.getLayersOrder()) {
+    const layer = map.getLayer(id), zooms = (layer?.metadata as { zooms?: [number, number] } | undefined)?.zooms;
+    if (layer?.source === source && zooms) map.setLayerZoomRange(id, ...zooms);
+  }
+}
+
+/** Vector tiles of a large file, or undefined while the tile host does not have them. */
+async function boundaryTiles(name: string): Promise<VectorSourceSpecification | undefined> {
+  try {
+    const response = await fetch(`${resolveTilesOrigin()}/tiles/${name}/tile.json`);
+    if (!response.ok) return undefined;
+    const { minzoom, maxzoom, bounds } = await response.json() as VectorSourceSpecification;
+    return { type: "vector", tiles: [`/tiles/${name}/{z}/{x}/{y}.mvt`], minzoom, maxzoom, bounds };
+  } catch {
+    return undefined;
+  }
 }
 
 /**
@@ -144,14 +196,25 @@ export function deferSources<T extends SourceSpecification>(sources: Record<stri
  */
 export function bindViewportSources(map: MLMap, loaded: LoadedSources, origin: string, loadAVA: () => void) {
   let flying = false;
+  const asking = new Set<string>();
+  const show = (id: string, url: string, tiles?: VectorSourceSpecification) => {
+    const source = map.getSource(id) as GeoJSONSource | undefined;
+    if (!source) return; // the map is gone or its style is being replaced; the next camera move asks again
+    const data = tiles ?? retrySameOrigin(url, origin);
+    loaded.set(id, data);
+    if (typeof data === "string") void source.setData(data);
+    else showVectorTiles(map, id, data, sourceLayer);
+    showDeferredLayers(map, id);
+  };
   const load = (view: BBox, zoom: number) => {
-    for (const { id, url } of sourcesNear(view, zoom)) {
-      const source = map.getSource(id) as GeoJSONSource | undefined;
-      if (!source || loaded.has(id)) continue;
+    for (const { id, url, toggled } of sourcesNear(view, zoom)) {
+      if (!map.getSource(id) || loaded.has(id) || asking.has(id)) continue;
+      if (toggled && map.getLayoutProperty(id, "visibility") === "none") continue;
       if (id === AVA_ID) { loadAVA(); continue; }
-      const data = retrySameOrigin(url, origin);
-      loaded.set(id, data);
-      void source.setData(data);
+      const name = url.slice("/data/".length, -".geojson".length);
+      if (!BOUNDARY_TILES.includes(name)) { show(id, url); continue; }
+      asking.add(id);
+      void boundaryTiles(name).then(tiles => { asking.delete(id); show(id, url, tiles); });
     }
   };
   const update = () => {
@@ -165,9 +228,11 @@ export function bindViewportSources(map: MLMap, loaded: LoadedSources, origin: s
   // A file that failed after all retries is requested again on the next camera move.
   map.on("error", event => {
     const id = (event as { sourceId?: string }).sourceId;
-    if (id && id !== AVA_ID) loaded.delete(id);
+    if (id && id !== AVA_ID && typeof loaded.get(id) === "string") loaded.delete(id); // MapLibre goes on without a failed tile
   });
   return {
+    /** Call after a layer was switched on. */
+    update,
     /** Call after flyTo: loads the destination now, and skips regions the arc only passes over. */
     flyingTo(view: BBox, zoom: number) {
       flying = true;

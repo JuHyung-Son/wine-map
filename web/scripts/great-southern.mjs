@@ -37,7 +37,7 @@ try {
       await page.screenshot({path:'.tmp/great-southern-'+lang+'.png'});
       assert.deepEqual(new Set(await rendered(prefix+'fill')), new Set(names));
       assert.ok((await rendered('great-southern-boundary-outline')).includes('Great Southern'));
-      assert.ok(await page.evaluate(id=>!!window.__map.getSource(id),background==='atlas'?'atlas-dem':'world-imagery'));
+      assert.equal(await page.evaluate(()=>window.__basemap()),background);
       assert.deepEqual(new Set(await rendered(prefix+'label')), new Set(names));
       if (width===1440) {
         for (const name of names) {

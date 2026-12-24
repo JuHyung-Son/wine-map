@@ -35,7 +35,7 @@ npm --prefix web run verify -- --base http://127.0.0.1:8090  # 기본값은 운�
 
 - 브라우저 스크립트는 `CHROME`이 필수다(playwright 캐시의 `chrome-headless-shell`). 대부분 기본 대상은 로컬 `:8090`이지만 실행 전 각 스크립트의 기본 URL과 부작용을 확인한다. 특히 `ga.mjs`는 기본 대상이 운영이며 실제 분석 이벤트를 보낸다. 운영 접속은 GA4 통계에 섞이므로 [로컬 검증 절차](.claude/skills/verify/SKILL.md)에 따라 로컬 주소를 명시한다.
 - 기능 지도는 `docs/feature-map.md`와 `docs/feature-map.json`이다. `npm --prefix web run check:features`는 산지·경로가 지도에서 빠졌는지, 산지 좌표와 가이드 SEO를 본다. `npm --prefix web run verify`는 그 지도대로 지정한 주소를 열고 `artifacts/verify/`에 스크린샷을 남긴다. `verify`는 `CHROME`이 있으면 그 바이너리를 쓰고, 없으면 설치되어 있는 Chrome 또는 Playwright Chromium을 쓴다. 문의 전송과 공유 링크 생성은 하지 않는다.
-- 바뀐 영역에 맞는 스크립트를 고른다: `smoke`(기본), `label`, `terrain`, `layers`, `hover`(3D 마우스 강조), `content`, `guide`, `bordeaux-ui`, `mobile`, `mobile-content`, `retry`, `far3d`, `ga`(운영 GA 전송 확인). 언어는 `language`·`language-country`·`language-switcher`, 공유·보관함은 `library`·`scenes`·`scene-folders`, 내보내기는 `export`, 성능은 `perf`·`fps3d`·`fps-layers`. 산지별·기능별 추가 검사는 `web/scripts/`에서 찾는다. 이 목록의 전체 실행을 요구하는 것은 아니다.
+- 바뀐 영역에 맞는 스크립트를 고른다: `smoke`(기본), `label`, `terrain`, `layers`, `hover`(3D 마우스 강조), `view-switch`(2D/3D·배경 전환 중 동작), `content`, `guide`, `bordeaux-ui`, `mobile`, `mobile-content`, `retry`, `far3d`, `ga`(운영 GA 전송 확인). 언어는 `language`·`language-country`·`language-switcher`, 공유·보관함은 `library`·`scenes`·`scene-folders`, 내보내기는 `export`, 성능은 `perf`·`perf3d`(3D 프레임·호버·배경 전환·비, 전후 비교용)·`fps3d`·`fps-layers`. 산지별·기능별 추가 검사는 `web/scripts/`에서 찾는다. 이 목록의 전체 실행을 요구하는 것은 아니다.
 - 지도 청크는 지연 로딩된다. 새 스크립트는 `window.__map`이 생길 때까지 기다린 뒤 지도에 접근한다(`?debug`로 열어야 노출됨).
 - 서버는 `content/`를 읽으며 존재하지 않는 클리마를 참조하거나 필수 출처가 없는 글 등 검증 오류가 있으면 시작하지 않는다. 콘텐츠를 고친 뒤에는 서버를 한 번 띄워 확인한다.
 

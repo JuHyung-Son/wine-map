@@ -7,6 +7,7 @@ import type { Map as MLMap } from 'maplibre-gl';
 import { translate, useLocale } from '../locale';
 import { DEFAULT_FILM, DEFAULT_SHOT, filmCrop, filmEasing, turnBearing, shotStartTime, type FilmSettings, type ShotSettings, type FilmRatio } from '../filming';
 import { filmMimeType, filmOutputSize, recordFilm } from '../filmRecording';
+import { fullPixelRatio } from '../map/pixelRatio';
 import { captureMap, mapCredits, moveCrop, resizeCrop, type Crop } from '../mapExport';
 import type { SavedScene, Scene } from '../scenes';
 import type { ScenesState } from './Scenes';
@@ -77,8 +78,7 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
   const draggedScene=useRef<string|null>(null);
   const selectionAfterDelete=useRef<string|null>(null);
   const crop=cropOff?{x:0,y:0,w:size.w,h:size.h}:customCrop??filmCrop(size.w,size.h,settings.ratio);
-  const displayPixelRatio=useRef(map.getPixelRatio()).current;
-  const outputSize=filmOutputSize(crop,displayPixelRatio);
+  const outputSize=filmOutputSize(crop,fullPixelRatio());
   const exportKey=JSON.stringify({shots,settings,crop,showCredits});
   useEffect(()=>{setSavedFile(null);},[exportKey,dirty]);
   const total=shots.reduce((sum,s,i)=>{const c=settings.shots[s.id]??DEFAULT_SHOT;return sum+c.duration+(i?c.move:0);},0);

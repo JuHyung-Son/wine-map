@@ -14,11 +14,11 @@ try{
   await page.evaluate(()=>window.__map.jumpTo({center:[8.075,44.705],zoom:12.5}));
   await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['barbaresco-municipal-boundary-outline']}).length>0);
   await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['domaine-dot']}).filter(f=>f.geometry.coordinates[0]>8&&f.geometry.coordinates[0]<8.2).length>=5);
-  await page.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:60000});
+  await page.waitForFunction(()=>window.__map.isSourceLoaded(window.__basemap()==='satellite'?'world-imagery':'openfreemap'),null,{timeout:60000});
   await page.screenshot({path:`${out}/barbaresco-${lang}.png`});
   await page.evaluate(zoom=>window.__map.jumpTo({center:[11.37,43.49],zoom}),width<600?10.3:11.4);
   await page.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['italy-units-geography-label']}).length>=2);
-  await page.waitForFunction(()=>window.__map.isSourceLoaded(window.__map.getSource('world-imagery')?'world-imagery':'openfreemap'),null,{timeout:60000});
+  await page.waitForFunction(()=>window.__map.isSourceLoaded(window.__basemap()==='satellite'?'world-imagery':'openfreemap'),null,{timeout:60000});
   await page.screenshot({path:`${out}/chianti-${lang}.png`});
   // Click a real UGA label while the navigation still starts in Burgundy.
   const point=await page.evaluate(()=>{const m=window.__map;const f=m.queryRenderedFeatures({layers:['italy-units-geography-label']}).find(f=>f.properties.name==='Radda');if(!f)throw Error('Radda label missing');const p=m.project(f.geometry.coordinates);return{x:p.x,y:p.y};});

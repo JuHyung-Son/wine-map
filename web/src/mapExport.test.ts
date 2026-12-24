@@ -92,12 +92,14 @@ it('stamps the full capture with wrapped visible and terrain credits before plac
     fillText:(text:string) => lines.push(text),
   };
   const canvas = {
-    width:260, height:400, getContext:() => ctx, getBoundingClientRect:() => ({}),
+    width:260, height:400, clientWidth:130, clientHeight:200, getContext:() => ctx, getBoundingClientRect:() => ({}),
     toBlob:(done:BlobCallback, type:string) => done(new Blob(['png'], {type})),
   };
   const handlers = new Map<string, () => void>();
   const on = (event:string, callback:()=>void) => handlers.set(event, callback);
+  const setPixelRatio = vi.fn();
   const map = {
+    getPixelRatio:()=>1.5, setPixelRatio, // 3D on a Retina screen
     on, once:on, off:(event:string) => handlers.delete(event),
     triggerRepaint:() => queueMicrotask(() => { handlers.get('idle')?.(); handlers.delete('idle'); handlers.get('render')?.(); }),
     loaded:()=>true, areTilesLoaded:()=>true, isMoving:()=>false, getCanvas:()=>canvas,
@@ -107,19 +109,21 @@ it('stamps the full capture with wrapped visible and terrain credits before plac
       sources:{base:{type:'raster',attribution:'OSM'}, parcels:{type:'vector',attribution:'INAO'},
         abroad:{type:'geojson',attribution:'out of view'}, dem:{attribution:'DEM'}, off:{attribution:'hidden'}}}),
   } as unknown as import('maplibre-gl').Map;
+  vi.stubGlobal('devicePixelRatio', 2);
   vi.stubGlobal('document',{createElement:(tag:string) => tag === 'canvas' ? canvas : {
     set innerHTML(value:string) {this.textContent = value;}, textContent:'',
   }});
   try {
     const blob = await quickExport(map, new AbortController().signal, ['Napa', 'Jun 21 · 15:00', 'Note']);
     expect(blob.type).toBe('image/png');
+    expect(setPixelRatio.mock.calls).toEqual([[2],[1.5]]);
     expect(ctx.drawImage).toHaveBeenCalledWith(canvas, 0, 0);
     expect(lines.length).toBeGreaterThan(1);
     expect(lines.every(line => line.length <= 30)).toBe(true);
     expect(lines.join('')).toBe('winegis.com · Data: OSM · INAO · DEM · openstreetmap.org/copyright · Napa · Jun 21 · 15:00 · Note');
     const height = lines.length * 16 + 12;
     expect(ctx.fillRect).toHaveBeenCalledWith(0, 400-height, 260, height);
-    await expect(quickExport(map, AbortSignal.abort(), [])).rejects.toThrow('capture');
+    await expect(quickExport(map, AbortSignal.abort(), [])).rejects.toMatchObject({name:'AbortError'});
   } finally { vi.unstubAllGlobals(); }
 });
 
@@ -146,7 +150,7 @@ it('restores the display resolution after a tainted high-resolution frame', asyn
   const listeners = new Map<string,()=>void>();
   const setPixelRatio = vi.fn();
   const map = {
-    getPixelRatio:()=>1, setPixelRatio, getCanvas:()=>({width:2000,height:1200,clientWidth:1000,clientHeight:600,getBoundingClientRect:()=>({})}),
+    getPixelRatio:()=>1, setPixelRatio, getTerrain:()=>null, getCanvas:()=>({width:2000,height:1200,clientWidth:1000,clientHeight:600,getBoundingClientRect:()=>({})}),
     getContainer:()=>({querySelectorAll:()=>[]}),
     once:(event:string, fn:()=>void)=>listeners.set(event,fn), on:vi.fn(), off:vi.fn(),
     triggerRepaint:vi.fn(), loaded:()=>true, areTilesLoaded:()=>true, isMoving:()=>false,
