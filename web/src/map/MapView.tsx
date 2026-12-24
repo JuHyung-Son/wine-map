@@ -11,6 +11,7 @@ import {specificAVAs} from "./avaSelection";
 import {readVisibleLegend, type VisibleLegend} from "./legend";
 import { track } from "../analytics";
 import { trackMapPerf } from "./mapPerf";
+import { onSettled } from "./settled";
 import { webgl2Available } from "./webgl";
 import { WebglFallback } from "./WebglFallback";
 import type { Camera } from "../library";
@@ -853,9 +854,9 @@ export function MapView(props: Props) {
     // Unavailable background tiles must not delay legends for loaded overlays.
     let pending:ReturnType<typeof setTimeout> | undefined;
     const schedule=()=>{if(pending===undefined) pending=setTimeout(()=>{pending=undefined;update();},100);};
-    map.on("idle",update); map.on("moveend",update); map.on("sourcedata",schedule);
+    const detach=onSettled(map,update); map.on("moveend",update); map.on("sourcedata",schedule);
     update();
-    return ()=>{map.off("idle",update);map.off("moveend",update);map.off("sourcedata",schedule);clearTimeout(pending);};
+    return ()=>{detach();map.off("moveend",update);map.off("sourcedata",schedule);clearTimeout(pending);};
   },[props.onLegend]);
 
   // Load the LiDAR canopy automatically in supported regions while 3D terrain is active.

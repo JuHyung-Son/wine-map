@@ -50,10 +50,6 @@ const painted = page => page.waitForFunction(() => {
 try {
   const cases = [["en", { width: 1220, height: 800 }], ["ko", { width: 900, height: 844 }], ["ja", { width: 900, height: 844 }]].map(async ([lang, viewport]) => {
     const { page, state } = await open({ viewport }, `lang=${lang}&region=hunter&sun=2023-02-13-1000`);
-    const wind = page.locator(".sunlight-flow button");
-    await wind.waitFor();
-    assert.equal(state.wind.length, 0, "nothing is requested until switched on");
-    await wind.click();
     await painted(page);
     assert.equal(await moving(page), true, "streamlines move in 2D");
     assert.ok(state.wind.every(url => { const q = new URL(url).searchParams; return q.get("cols") * q.get("rows") <= 24; }));
@@ -82,21 +78,17 @@ try {
     assert.equal(await moving(page), true, "streamlines move in 3D");
     await idle(page);
     await page.screenshot({ path: `${out}/${lang}-wind-3d.png` });
-    await wind.click();
-    await page.locator("canvas.wind-flow").waitFor({ state: "detached" });
     await page.locator(".terrain-ctrl button").click();
     await page.waitForFunction(() => window.__map.getPitch() === 0 && !window.__map.isMoving());
 
-    // Reloading keeps the wind on; a season preset has no year, so no wind.
-    await wind.click();
-    await page.waitForURL("**sky=wind*");
+    // Reloading brings the wind back with the weather; a season preset has no year, so no wind.
     await page.reload();
     await painted(page);
 
     // A day without wind data yet says so instead of keeping the last wind.
     state.speed = null;
     await page.locator(".sunlight-day input").fill("2021-04-08");
-    await page.locator(".sunlight-flow").getByText(/No wind data for this time yet|바람 자료는 아직 없습니다|風のデータはまだありません/).waitFor();
+    await page.locator(".sunlight-note").getByText(/No wind data for this time yet|바람 자료는 아직 없습니다|風のデータはまだありません/).waitFor();
     await page.waitForFunction(() => {
       const canvas = document.querySelector("canvas.wind-flow");
       return canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data.every((v, i) => i % 4 !== 3 || v <= 20);
@@ -104,14 +96,12 @@ try {
 
     await page.locator(".sunlight-card input[type=radio]").first().check();
     await page.locator("canvas.wind-flow").waitFor({ state: "detached" });
-    assert.equal(await wind.count(), 0);
     await page.close();
     console.log(lang, "passed");
   });
 
   const still = (async () => {
     const { page } = await open({ viewport: { width: 1220, height: 800 }, reducedMotion: "reduce" }, "lang=en&region=hunter&sun=2023-02-13-1000");
-    await page.locator(".sunlight-flow button").click();
     await painted(page);
     assert.equal(await moving(page), false, "reduced motion shows still arrows");
     assert.ok(await ink(page) > 200);

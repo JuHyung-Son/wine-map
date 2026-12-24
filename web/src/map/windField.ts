@@ -168,20 +168,25 @@ export const flowSpeed = (kmh: number) => 6 * kmh ** 0.8;
 
 const CELL = 32;
 /** Wind as seen on screen: x and y in pixels per second, speed in km/h, on a lattice every CELL pixels. */
-export interface ScreenWind extends Lattice { x: Float32Array; y: Float32Array; speed: Float32Array }
+export interface ScreenWind extends Lattice {
+  x: Float32Array; y: Float32Array; speed: Float32Array;
+  /** Part of the lattice with wind to show, 0..1. */
+  share: number;
+}
 export interface ScreenSample { x: number; y: number; speed: number }
 
-export function screenWind(view: GroundView, wind: GroundWind): ScreenWind {
+/** `skip` leaves places out: where it rains, the slant of the rain shows the wind instead. */
+export function screenWind(view: GroundView, wind: GroundWind, skip?: (lng: number, lat: number) => boolean): ScreenWind {
   const cols = Math.ceil(view.width / CELL) + 1, rows = Math.ceil(view.height / CELL) + 1;
   const empty = () => new Float32Array(cols * rows).fill(NaN);
-  const field = { cols, rows, x: empty(), y: empty(), speed: empty() };
+  const field = { cols, rows, x: empty(), y: empty(), speed: empty(), share: 0 };
   const sin = Math.sin(view.bearing), cos = Math.cos(view.bearing), slope = Math.tan(view.pitch) / view.distance;
   for (let i = 0; i < cols * rows; i++) {
     const x = i % cols * CELL, y = Math.floor(i / cols) * CELL;
     if (y < view.top) continue;
     const { lng, lat } = screenToLngLat(view, x, y);
     const found = windAt(wind, lng, lat);
-    if (!found) continue;
+    if (!found || skip?.(lng, lat)) continue;
     const speed = Math.hypot(found.u, found.v), pace = speed && flowSpeed(speed) / speed;
     const right = (found.u * cos - found.v * sin) * pace, ahead = (found.u * sin + found.v * cos) * pace;
     // The derivative of the projection: where a small step along the ground lands on screen.
@@ -189,6 +194,7 @@ export function screenWind(view: GroundView, wind: GroundWind): ScreenWind {
     field.x[i] = scale * (right - (x - view.x) * slope * Math.cos(view.pitch) * ahead);
     field.y[i] = -scale * scale * Math.cos(view.pitch) * ahead;
     field.speed[i] = speed;
+    field.share += 1 / (cols * rows);
   }
   return field;
 }
@@ -201,11 +207,13 @@ export function sampleScreen(field: ScreenWind, x: number, y: number): ScreenSam
 }
 
 /** Each particle keeps its last TRAIL positions, so trails fade exactly without repainting old frames. */
-export const TRAIL = 8;
+export const TRAIL = 24;
 const TICK = 0.09;
 /** Seconds. A longer gap, such as a background tab, moves the particles by this much only. */
 const MAX_STEP = 0.1;
 const STRIDE = (TRAIL + 1) * 2;
+/** Ribbons swing this far to either side of the wind, as a share of its speed, once every SWAY pixels or so. It averages out to the real direction. */
+const BEND = 0.2, SWAY = 420;
 /** km/h where the trail colour changes. */
 const BANDS = [15, 40];
 
@@ -232,28 +240,36 @@ export function stepWind(particles: WindParticles, field: ScreenWind, { width, h
   particles.clock += dt;
   const ticks = Math.floor(particles.clock / TICK);
   particles.clock -= ticks * TICK;
+  // A small dry corner gets its part of the ribbons, not all of them.
+  const wanted = Math.ceil(particles.count * field.share);
   for (let i = 0; i < particles.count; i++) {
     const head = i * STRIDE;
     for (let tick = 0; tick < ticks; tick++) path.copyWithin(head + 2, head, head + STRIDE - 2);
     life[i] = Math.max(-TRAIL, life[i] - ticks);
     if (life[i] === -TRAIL) {
+      if (i >= wanted) continue;
       const x = random() * width, y = random() * height;
       if (!sampleScreen(field, x, y)) continue;
       for (let j = 0; j < STRIDE; j += 2) { path[head + j] = x; path[head + j + 1] = y; }
-      life[i] = 12 + Math.floor(random() * 30);
+      life[i] = TRAIL + Math.floor(random() * 40);
     }
     if (life[i] <= 0) continue;
     const x = path[head], y = path[head + 1];
     const wind = x >= 0 && y >= 0 && x <= width && y <= height ? sampleScreen(field, x, y) : null;
     if (!wind) { life[i] = 0; continue; }
-    path[head] = x + wind.x * dt;
-    path[head + 1] = y + wind.y * dt;
+    // The bend depends on the place only, so that neighbours curve together like one stream.
+    const bend = BEND * Math.sin((x + 0.7 * y) / SWAY * 2 * Math.PI);
+    path[head] = x + (wind.x - wind.y * bend) * dt;
+    path[head + 1] = y + (wind.y + wind.x * bend) * dt;
     band[i] = wind.speed < BANDS[0] ? 0 : wind.speed < BANDS[1] ? 1 : 2;
   }
 }
 
-/** Opacity of a trail piece, falling smoothly to 0 as it reaches the end of the trail. */
-export const trailAlpha = (particles: WindParticles, piece: number) => 1 - (piece + particles.clock / TICK) / TRAIL;
+/** Opacity and share of the full width of a trail piece: a slim tip, the widest part just behind it, then a long taper to 0 at the end. */
+export function trailShape(particles: WindParticles, piece: number): { alpha: number; width: number } {
+  const rest = 1 - (piece + particles.clock / TICK) / TRAIL;
+  return { alpha: rest ** 0.8, width: Math.min(1, 0.45 + piece * 0.2) * rest };
+}
 
 /** Calls back with piece number `piece` of every trail, newest first. A callback because it runs for every particle on every frame. */
 export function eachTrail(particles: WindParticles, piece: number, visit: (x1: number, y1: number, x2: number, y2: number, band: number) => void): void {

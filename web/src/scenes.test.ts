@@ -91,12 +91,12 @@ it('round-trips optional view settings without leaking an empty pin collection',
   expect(readScene(url.search)).toEqual({...current, annotations:undefined});
 });
 
-it('round-trips a dated 2D scene and drops an unknown effect level', () => {
-  const dated: Scene = {...scene, terrain:false, sunlight:{date:'2021-04-08', minutes:1437, fx:'off', wind:true}};
+it('round-trips a dated 2D scene and drops the effect settings of older links', () => {
+  const dated: Scene = {...scene, terrain:false, sunlight:{date:'2021-04-08', minutes:1437}};
   const url = new URL(sceneURL('https://winegis.com', dated));
   expect(readScene(url.search)).toEqual(dated);
   const raw = JSON.parse(url.searchParams.get('scene')!);
-  raw.sunlight.fx = 'max'; raw.sunlight.wind = 1; raw.sunlight.cyclones = true; // shared before the storm tracks were removed
+  Object.assign(raw.sunlight, {fx:'off', wind:true, cyclones:true}); // options that no longer exist
   url.searchParams.set('scene', JSON.stringify(raw));
   expect(readScene(url.search)?.sunlight).toEqual({date:'2021-04-08', minutes:1437});
 });

@@ -1,4 +1,3 @@
-import type { FxEffect } from "./weatherParticles";
 import type { IsoDate } from "./sunlight";
 
 const VALUES = ["temperature", "precipitation", "snowfall", "wind_speed", "wind_direction",
@@ -58,20 +57,43 @@ export function weatherAt(hours: WeatherHours, instant: number): WeatherSample |
   return sample;
 }
 
-/** Intensities to draw. An unknown value draws nothing. Streamlines, when shown, replace the dry wind streaks. */
-export function weatherEffect(w: WeatherSample, streamlines = false): FxEffect {
+/** Intensities to draw, 0..1. */
+export interface FxEffect {
+  rain: number;
+  snow: number;
+  mist: number;
+  cloud: number;
+  /** km/h. */
+  windSpeed: number;
+  /** Degrees clockwise from geographic north that the air moves toward. */
+  windToward: number;
+}
+
+/** What a sample looks like. An unknown value draws nothing. */
+export function weatherEffect(w: WeatherSample): FxEffect {
   const hours = w.resolution === "daily" ? 24 : 1;
   const snowfall = (w.snowfall ?? 0) / hours;
   // Precipitation includes snow; 7 cm of snow is about 10 mm of water.
   const rain = Math.max(0, (w.precipitation ?? 0) / hours - snowfall / 0.7);
-  const strength = (amount: number, heavy: number) => amount < 0.05 ? 0 : Math.min(1, 0.2 + 0.8 * Math.sqrt(amount / heavy));
+  // 0.1 mm/h stays a faint drizzle; the root keeps moderate rain apart from heavy rain.
+  const strength = (amount: number, heavy: number) => amount < 0.05 ? 0 : Math.min(1, 0.05 + 0.95 * Math.sqrt(amount / heavy));
   return {
     rain: strength(rain, 8),
     snow: strength(snowfall, 3),
     mist: w.weather_code === 45 || w.weather_code === 48 ? 0.8 : 0,
     cloud: (w.cloud_cover ?? 0) / 100,
-    windSpeed: w.wind_direction === null || streamlines && rain < 0.05 && snowfall < 0.05 ? 0 : w.wind_speed ?? 0,
+    windSpeed: w.wind_direction === null ? 0 : w.wind_speed ?? 0,
     windToward: ((w.wind_direction ?? 0) + 180) % 360,
+  };
+}
+
+/** Peak alpha of the haze stacked over the map. All of it together stays under 0.35 so labels remain readable. */
+export function hazeAlpha({ mist, cloud }: Pick<FxEffect, "mist" | "cloud">, pitch: number, night: boolean) {
+  return {
+    cloud: cloud * (night ? 0.15 : 0.1),
+    top: mist * (0.08 + 0.07 * Math.min(1, pitch / 60)),
+    bottom: mist * 0.06,
+    puff: mist * 0.09,
   };
 }
 

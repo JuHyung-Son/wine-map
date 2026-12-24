@@ -34,8 +34,8 @@
 }
 .sunlight-card input[type="radio"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; width: 100%; height: 100%; }
 .sunlight-card label:has(:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
-.sunlight-day, .sunlight-events, .sunlight-fx { display: flex; gap: 6px; margin-bottom: 6px; }
-.sunlight-day input, .sunlight-day button, .sunlight-events button, .sunlight-fx button {
+.sunlight-day, .sunlight-events { display: flex; gap: 6px; margin-bottom: 6px; }
+.sunlight-day input, .sunlight-day button, .sunlight-events button {
   min-height: 34px;
   border-radius: 17px;
   background: var(--paper-2);
@@ -69,12 +69,7 @@
 .sunlight-wind { display: inline-block; margin-right: 3px; }
 .sunlight-daily { margin: 0 0 6px; color: var(--ink-soft); font-size: 12px; }
 .sunlight-credit { margin: 0; font-size: 10px; }
-.sunlight-fx { align-items: center; margin: 8px 0 0; }
-.sunlight-fx > span { margin-right: auto; }
-.sunlight-fx button { padding: 0 12px; }
-.sunlight-flow { margin-top: 6px; }
-.sunlight-flow button { width: 100%; min-height: 34px; border-radius: 17px; background: var(--paper-2); color: var(--ink); font: inherit; }
-.sunlight-flow p { margin: 6px 0 0; color: var(--ink-soft); font-size: 12px; }
+.sunlight-note { margin: 6px 0 0; color: var(--ink-soft); font-size: 11px; }
 .sunlight-sun { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
 /* Above the elevation profile, which spans the bottom of the map. */
 .app.with-profile .sunlight:not(.narrow) { bottom: 266px; }

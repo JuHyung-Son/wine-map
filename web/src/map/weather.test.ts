@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { fetchWeather, vintagePresets, weatherAt, weatherEffect, weatherURL, type WeatherHours, type WeatherSample } from "./weather";
+import { fetchWeather, hazeAlpha, vintagePresets, weatherAt, weatherEffect, weatherURL, type WeatherHours, type WeatherSample } from "./weather";
 
 const start = Date.parse("2003-02-10T13:00:00Z") / 1000;
 const series = (first: number) => [first, first + 1, first + 2];
@@ -63,6 +63,24 @@ it("splits rain from snow and turns wind to where it blows", () => {
   expect(snow.snow).toBeGreaterThan(0.3);
   expect(weatherEffect(sample({ wind_direction: 270, wind_speed: 30 }))).toMatchObject({ windToward: 90, windSpeed: 30 });
   expect(weatherEffect(sample({ weather_code: 45 })).mist).toBeGreaterThan(0);
+});
+
+it("keeps 0.1 mm faint, grows with the amount and ignores a trace", () => {
+  const rain = [0, 0.04, 0.1, 0.5, 2, 8, 40].map(precipitation => weatherEffect(sample({ precipitation })).rain);
+  expect(rain.slice(0, 2)).toEqual([0, 0]);
+  expect(rain[2]).toBeGreaterThan(0);
+  expect(rain[2]).toBeLessThan(0.2);
+  for (let i = 3; i < 6; i++) expect(rain[i]).toBeGreaterThan(rain[i - 1] + 0.1);
+  expect(rain.slice(5)).toEqual([1, 1]);
+});
+
+it("keeps the stacked haze at or under 0.35, thicker toward a tilted horizon, and absent in clear air", () => {
+  for (const pitch of [0, 60, 85]) for (const night of [false, true]) {
+    const { cloud, top, bottom, puff } = hazeAlpha({ mist: 1, cloud: 1 }, pitch, night);
+    for (const veil of [top, bottom]) expect(1 - (1 - cloud) * (1 - veil) * (1 - puff)).toBeLessThanOrEqual(0.35);
+  }
+  expect(hazeAlpha({ mist: 1, cloud: 1 }, 60, false).top).toBeGreaterThan(hazeAlpha({ mist: 1, cloud: 1 }, 0, false).top);
+  expect(hazeAlpha({ mist: 0, cloud: 0 }, 60, true)).toEqual({ cloud: 0, top: 0, bottom: 0, puff: 0 });
 });
 
 it("draws nothing for unknown values", () => {

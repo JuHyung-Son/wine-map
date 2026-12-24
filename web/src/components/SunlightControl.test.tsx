@@ -20,7 +20,7 @@ const ready = (instant: string, sample: Partial<Extract<Weather, { status: "read
 function render(on: boolean, reduced = false, minutes = 360, bearing = 0, extra: Partial<Parameters<typeof SunlightControl>[0]> = {}) {
   vi.stubGlobal("window", { matchMedia: () => ({ matches: reduced }) });
   const state = { ...defaultSunlight(-34), on, date: "0621", minutes } as const;
-  return renderToStaticMarkup(<SunlightControl map={null} state={state} view={state} weather={{ status: "none" }} fx="lite" now={NOW} windStatus="far"
+  return renderToStaticMarkup(<SunlightControl map={null} state={state} view={state} weather={{ status: "none" }} now={NOW} windStatus="far"
     onChange={() => {}} bearing={bearing} lat={-34} lng={139} narrow={false} {...extra} />);
 }
 
@@ -68,9 +68,9 @@ it.each([["ko", "북"], ["en", "N"], ["ja", "北"]] as const)(
 );
 
 it.each([
-  ["ko", "비", "강수", "바람", "구름양", "날씨 효과", "라이트", "2021 서리", "2003 폭염", "2026 수확기"],
-  ["en", "Rain", "Precip.", "Wind", "Cloud", "Weather effects", "Lite", "2021 frost", "2003 heatwave", "2026 harvest"],
-  ["ja", "雨", "降水", "風", "雲量", "天気エフェクト", "ライト", "2021 霜害", "2003 猛暑", "2026 収穫期"],
+  ["ko", "비", "강수", "바람", "구름양", "2021 서리", "2003 폭염", "2026 수확기"],
+  ["en", "Rain", "Precip.", "Wind", "Cloud", "2021 frost", "2003 heatwave", "2026 harvest"],
+  ["ja", "雨", "降水", "風", "雲量", "2021 霜害", "2003 猛暑", "2026 収穫期"],
 ] as const)("shows the weather in the vineyard's civil time in %s", (locale, ...labels) => {
   setLocale(locale);
   const html = render(true, false, 720, 0, { lat: 47, lng: 4.84, weather: ready("2003-08-12T12:00:00Z") });
@@ -126,27 +126,29 @@ it("offers dates from 1981 to nine days ahead", () => {
   expect(render(true)).toMatch(/type="date"[^>]*min="1981-01-01" max="2027-01-01"/);
 });
 
-it("says so when the weather is unavailable and hides the effect buttons", () => {
+it("says so when the weather is unavailable", () => {
   setLocale("en");
   const html = render(true, false, 720, 0, { weather: { status: "error" } });
   expect(html).toContain("Weather is unavailable.");
-  expect(html).not.toContain("Weather effects");
 });
 
-it("offers wind only for a dated moment, and explains it once on", () => {
+it("has no effect or wind switches, and explains rain and wind for a dated moment only", () => {
   setLocale("en");
-  expect(render(true)).not.toContain("Wind flow");
   const dated = { ...defaultSunlight(-34), on: true, date: "2003-08-12", minutes: 720 } as const;
-  expect(render(true, false, 720, 0, { state: dated, view: dated })).toContain("Wind flow");
-  const windy = { ...dated, wind: true };
-  expect(render(true, false, 720, 0, { state: windy, view: windy })).toContain("Zoom in to see the wind.");
+  const html = render(true, false, 720, 0, { state: dated, view: dated, weather: ready("2003-08-12T03:00:00Z"), windStatus: "ready" });
+  expect(html).toContain("Rain and snow are shown over wine regions only.");
+  // Live, the date chips and playback; nothing to switch parts of the weather off.
+  expect(html.match(/<button[^>]*>.*?<\/button>/g)!.map(button => button.replace(/<[^>]*>/g, "").trim()))
+    .toEqual(["Live", "2026 harvest", "▶ Play"]);
+  expect(render(true, false, 720, 0, { state: dated, view: dated })).toContain("Zoom in to see the wind.");
+  expect(render(true)).not.toContain("Zoom in to see the wind.");
 });
 
 it.each([
   ["ko", "이 시각의 바람 자료는 아직 없습니다."], ["en", "No wind data for this time yet."], ["ja", "この時刻の風のデータはまだありません。"],
 ] as const)("says when nobody has wind for the moment in %s", (locale, note) => {
   setLocale(locale);
-  const state = { ...defaultSunlight(-34), on: true, date: "2021-04-08", minutes: 720, wind: true } as const;
+  const state = { ...defaultSunlight(-34), on: true, date: "2021-04-08", minutes: 720 } as const;
   expect(render(true, false, 720, 0, { state, view: state, windStatus: "missing" })).toContain(note);
 });
 

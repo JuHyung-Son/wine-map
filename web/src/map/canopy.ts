@@ -1,6 +1,7 @@
 import { MercatorCoordinate, type CustomLayerInterface, type Map as MLMap } from "maplibre-gl";
 import { AmbientLight, BufferAttribute, BufferGeometry, Camera, Color, DirectionalLight, DoubleSide, Matrix4, Mesh, MeshLambertMaterial, Scene, Vector3, WebGLRenderer } from "three";
 import { PALETTE } from "./cartography";
+import { onSettled } from "./settled";
 import { canopyTriangles, type CanopyData } from "./canopyData";
 
 export const CANOPY_ID = "lidar-canopy";
@@ -10,6 +11,7 @@ export function canopyLayer(data: CanopyData, id = CANOPY_ID): CustomLayerInterf
   let map: MLMap;
   let renderer: WebGLRenderer;
   let ready = false;
+  let detach = () => {};
   const scene = new Scene(), camera = new Camera();
   const origin = MercatorCoordinate.fromLngLat([data.bounds[0], data.bounds[1]]);
   const unit = origin.meterInMercatorCoordinateUnits();
@@ -60,7 +62,7 @@ export function canopyLayer(data: CanopyData, id = CANOPY_ID): CustomLayerInterf
       map=m;
       renderer=new WebGLRenderer({canvas:map.getCanvas(),context:gl});
       renderer.autoClear=false;
-      map.on("idle",anchor);
+      detach=onSettled(map,anchor);
       anchor();
     },
     render(_gl,args) {
@@ -71,7 +73,7 @@ export function canopyLayer(data: CanopyData, id = CANOPY_ID): CustomLayerInterf
       renderer.resetState();
     },
     onRemove() {
-      map.off("idle",anchor);
+      detach();
       geometry.dispose(); material.dispose(); renderer.dispose();
     },
   };
