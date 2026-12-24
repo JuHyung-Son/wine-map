@@ -2603,13 +2603,13 @@
       "limitations": "La carte Galicia V.2 de Simone Popov et Ben Baranowski fournit quatre contours de DO et l’ensemble des dix limites approximatives de sous-zones. Le contour de Rías Baixas provient de la carte 2014 du MAPA. Les sous-zones affichées ici ne couvrent qu’une partie de chacune des deux DO. Ces cartes de référence ne permettent d’établir ni les limites légales actuelles, ni l’éligibilité des vignobles, ni la propriété."
     },
     "montalcino": {
-      "title": "Carte des vins de Montalcino : Brunello et voisins",
-      "description": "Explorez la DOCG Brunello di Montalcino, avec Rosso di Montalcino, Moscadello et Sant’Antimo, sur une carte interactive.",
+      "title": "Carte des vins de Montalcino : Brunello et Rosso",
+      "description": "Explorez la DOCG Brunello di Montalcino et la DOC Rosso di Montalcino, qui partagent la même zone, sur une carte interactive.",
       "intro": "Montalcino est une ville perchée de Toscane, à environ 40 km au sud de Sienne, et le berceau de la DOCG Brunello di Montalcino. La zone viticole forme à peu près un carré, bordé par trois rivières : l’Ombrone, l’Asso et l’Orcia.",
       "sections": [
         {
-          "title": "Une ville, quatre noms",
-          "text": "La carte montre Brunello di Montalcino, Rosso di Montalcino, Moscadello di Montalcino et Sant’Antimo. Leurs zones se chevauchent : des vins portant des noms différents peuvent donc provenir d’un même lieu. Les couleurs distinguent les mentions DOCG et DOC ; elles ne classent pas les terres."
+          "title": "Une zone, deux noms",
+          "text": "La carte montre la DOCG Brunello di Montalcino et la DOC Rosso di Montalcino. Leurs contours sont identiques : des vins portant l’un ou l’autre nom peuvent donc provenir d’un même lieu. Les couleurs distinguent les mentions DOCG et DOC ; elles ne classent pas les terres."
         },
         {
           "title": "De 120 à 650 mètres",
@@ -2628,7 +2628,7 @@
     },
     "bolgheri": {
       "title": "Carte des vins de Bolgheri : DOC et Sassicaia",
-      "description": "Explorez Bolgheri DOC, Bolgheri Sassicaia et les appellations voisines de la côte toscane sur une carte interactive.",
+      "description": "Explorez Bolgheri DOC, sur la côte toscane, et la DOC Bolgheri Sassicaia qu’elle entoure, sur une carte interactive.",
       "intro": "Bolgheri est une DOC de la côte toscane, sur la commune de Castagneto Carducci. Son cahier des charges est construit autour de vins rouges issus de cépages internationaux.",
       "sections": [
         {
@@ -2644,8 +2644,8 @@
           "text": "Le cahier des charges décrit 27 unités de sol, aux textures allant du sableux à l’argileux. La température moyenne est de 14,5 °C et il tombe 584 mm de pluie par an. Les collines, en retrait de la plaine, atteignent environ 250 à 400 mètres."
         },
         {
-          "title": "Les voisins",
-          "text": "La carte montre aussi Terratico di Bibbona au nord, Val di Cornia et Suvereto au sud. Ce sont des appellations distinctes, et non des parties de Bolgheri."
+          "title": "Sassicaia, à l’intérieur de Bolgheri",
+          "text": "La carte montre Bolgheri et Bolgheri Sassicaia. Bolgheri Sassicaia est une DOC à part entière, dont la zone se trouve à l’intérieur de celle de Bolgheri."
         }
       ],
       "limitations": "Les contours sont simplifiés pour la carte ; le cahier des charges fait foi. Ils n’indiquent ni les vignes ni leur propriété, et les producteurs de cette région ne sont pas encore répertoriés."
@@ -2672,7 +2672,7 @@
           "text": "Pendant la période végétative, l’écart entre le jour et la nuit peut atteindre environ 15 °C. Il tombe environ 860 mm de pluie par an au sud et 450 à 600 mm au nord. Le cahier des charges décrit 20 cépages cultivés sous ce climat."
         }
       ],
-      "limitations": "Les contours sont simplifiés pour la carte ; le cahier des charges fait foi. Le contour du Lago di Caldaro est approximatif : il suit des communes entières et peut être plus large que la zone réelle. Les contours n’indiquent ni les vignes ni leur propriété, et les producteurs de cette région ne sont pas encore répertoriés."
+      "limitations": "Les contours sont simplifiés pour la carte ; le cahier des charges fait foi. Ils n’indiquent ni les vignes ni leur propriété, et les producteurs de cette région ne sont pas encore répertoriés."
     },
     "valpolicella": {
       "title": "Valpolicella : carte des vins, Amarone et vallées",

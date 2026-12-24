@@ -23,10 +23,12 @@ export const QUALITY = {
 };
 
 /**
- * Major regions the owner approved for indexing with a single outline: Germany is curated to these eight, and their
- * vineyards are deliberately not drawn. Add a region only with the same approval; one outline alone does not qualify.
+ * Major regions the owner approved for indexing below `minMappedAreas`: the eight curated German regions (2026-12-23) and
+ * six curated Italian ones (2026-12-24). They draw one outline each, Bolgheri and Montalcino two. Add a region only with
+ * the same approval; a short map alone does not qualify.
  */
-const SINGLE_OUTLINE_REGIONS = new Set(["mosel", "pfalz", "rheinhessen", "nahe", "ahr", "rheingau", "baden", "franken"]);
+const SINGLE_OUTLINE_REGIONS = new Set(["mosel", "pfalz", "rheinhessen", "nahe", "ahr", "rheingau", "baden", "franken",
+  "bolgheri", "montalcino", "conegliano-valdobbiadene", "franciacorta", "soave", "montepulciano"]);
 
 const frenchRegions = [...north, ...south] as { id: string; entries: { inao_ids: string[] }[] }[];
 const mappedOrigin = (id: string) => origins.units.filter(u => u.origin_id === id && u.boundary).length;

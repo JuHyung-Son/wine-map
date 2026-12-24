@@ -199,12 +199,13 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
  });
  it('holds exactly the guides that miss the quality bar',()=>{
   for(const g of REGION_GUIDES) expect({slug:g.slug,hold:g.hold??''}).toEqual({slug:g.slug,hold:shortfalls(g).join(',')});
-  // Four Italian regions draw one outline each. Madeira's three origins share one outline and have no sub-regions. New Zealand and South Africa show names only.
-  expect(REGION_GUIDES.filter(g=>g.hold).map(g=>g.slug)).toEqual(['montepulciano','soave','conegliano-valdobbiadene','franciacorta','madeira','marlborough','central-otago','hawkes-bay','new-zealand','stellenbosch','swartland','walker-bay','south-africa']);
+  // Madeira's three origins share one outline and have no sub-regions. New Zealand and South Africa show names only.
+  expect(REGION_GUIDES.filter(g=>g.hold).map(g=>g.slug)).toEqual(['madeira','marlborough','central-otago','hawkes-bay','new-zealand','stellenbosch','swartland','walker-bay','south-africa']);
  });
- it('indexes the eight curated German regions in every language',()=>{
+ it('indexes the approved German and Italian regions with few outlines in every language',()=>{
   const xml=sitemapXML();
-  for(const slug of ['mosel','pfalz','rheinhessen','nahe','ahr','rheingau','baden','franken']) for(const lang of GUIDE_LANGUAGES){
+  for(const slug of ['mosel','pfalz','rheinhessen','nahe','ahr','rheingau','baden','franken',
+   'bolgheri','montalcino','conegliano-valdobbiadene','franciacorta','soave','montepulciano']) for(const lang of GUIDE_LANGUAGES){
    const path=guidePath(lang,slug);
    const html=pageHTML(shell,path);
    expect(html,path).not.toMatch(/noindex/);
@@ -245,6 +246,9 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
   expect(mappedAreas('great-southern')).toBe(5);
   expect(mappedAreas('etna')).toBe(18);
   expect(mappedAreas('chianti-classico')).toBe(11);
+  expect(mappedAreas('bolgheri')).toBe(2);
+  expect(mappedAreas('montalcino')).toBe(2);
+  expect(mappedAreas('soave')).toBe(1);
   expect(mappedAreas('priorat')).toBe(12);
   expect(mappedAreas('ribera')).toBeGreaterThanOrEqual(QUALITY.minMappedAreas);
   expect(mappedAreas('rioja')).toBe(140);

@@ -2603,13 +2603,13 @@
       "limitations": "Galicia V.2 di Simone Popov e Ben Baranowski fornisce i contorni di quattro DO e tutti e dieci i confini approssimativi delle sottozone. Il contorno di Rías Baixas proviene dalla mappa MAPA del 2014. Le sottozone mostrate qui coprono solo una parte di ciascuna delle due DO. Queste mappe di riferimento non possono stabilire i confini legali attuali, l’idoneità dei vigneti o la proprietà."
     },
     "montalcino": {
-      "title": "Mappa dei vini di Montalcino: il Brunello e i suoi tre vicini",
-      "description": "Esplora su una mappa interattiva il Brunello di Montalcino DOCG con Rosso di Montalcino, Moscadello e Sant'Antimo.",
+      "title": "Mappa dei vini di Montalcino: Brunello e Rosso",
+      "description": "Esplora su una mappa interattiva il Brunello di Montalcino DOCG e il Rosso di Montalcino DOC, che condividono la stessa zona.",
       "intro": "Montalcino è una cittadina collinare della Toscana, circa 40 km a sud di Siena, e la patria del Brunello di Montalcino DOCG. La zona vinicola è all’incirca quadrata ed è delimitata da tre fiumi: l’Ombrone, l’Asso e l’Orcia.",
       "sections": [
         {
-          "title": "Una cittadina, quattro nomi",
-          "text": "La mappa mostra Brunello di Montalcino, Rosso di Montalcino, Moscadello di Montalcino e Sant'Antimo. Le zone si sovrappongono, quindi dallo stesso luogo possono venire vini con più di un nome. I colori distinguono le menzioni DOCG e DOC; non stabiliscono una classifica dei terreni."
+          "title": "Una zona, due nomi",
+          "text": "La mappa mostra Brunello di Montalcino DOCG e Rosso di Montalcino DOC. I contorni coincidono, quindi dallo stesso luogo possono venire vini con l’uno o l’altro nome. I colori distinguono le menzioni DOCG e DOC; non stabiliscono una classifica dei terreni."
         },
         {
           "title": "Da 120 a 650 metri",
@@ -2628,7 +2628,7 @@
     },
     "bolgheri": {
       "title": "Mappa dei vini di Bolgheri: DOC e Sassicaia",
-      "description": "Esplora Bolgheri DOC, Bolgheri Sassicaia e le denominazioni vicine della costa toscana su una mappa interattiva.",
+      "description": "Esplora su una mappa interattiva Bolgheri DOC, sulla costa toscana, e la DOC Bolgheri Sassicaia al suo interno.",
       "intro": "Bolgheri è una DOC della costa toscana, nel comune di Castagneto Carducci. Il suo disciplinare ruota intorno ai vini rossi da vitigni internazionali.",
       "sections": [
         {
@@ -2644,8 +2644,8 @@
           "text": "Il disciplinare descrive 27 unità di suolo, con tessiture da sabbiose ad argillose. La temperatura media è di 14,5 °C e le piogge raggiungono i 584 mm l’anno. Le colline alle spalle della pianura arrivano a circa 250-400 metri."
         },
         {
-          "title": "I vicini",
-          "text": "La mappa mostra anche Terratico di Bibbona a nord, Val di Cornia e Suvereto a sud. Sono denominazioni distinte, non parti di Bolgheri."
+          "title": "Sassicaia, dentro Bolgheri",
+          "text": "La mappa mostra Bolgheri e Bolgheri Sassicaia. Bolgheri Sassicaia è una DOC a sé, e la sua zona si trova all’interno di quella di Bolgheri."
         }
       ],
       "limitations": "I contorni sono semplificati per la mappa e fa fede il disciplinare di produzione. Non indicano i vigneti né la proprietà, e i produttori di questa regione non sono ancora elencati."
@@ -2672,7 +2672,7 @@
           "text": "Durante il periodo vegetativo l’escursione tra giorno e notte può arrivare a circa 15 °C. Le piogge sono di circa 860 mm l’anno a sud e di 450–600 mm a nord. Il disciplinare descrive 20 vitigni coltivati in questo clima."
         }
       ],
-      "limitations": "I contorni sono semplificati per la mappa e fa fede il disciplinare di produzione. Il contorno del Lago di Caldaro è approssimativo: segue interi comuni e può essere più ampio della zona reale. Non indicano i vigneti né la proprietà, e i produttori di questa regione non sono ancora elencati."
+      "limitations": "I contorni sono semplificati per la mappa e fa fede il disciplinare di produzione. Non indicano i vigneti né la proprietà, e i produttori di questa regione non sono ancora elencati."
     },
     "valpolicella": {
       "title": "Mappa dei vini della Valpolicella: Amarone e valli",

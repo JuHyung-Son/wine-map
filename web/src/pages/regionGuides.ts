@@ -281,40 +281,38 @@ export const REGION_GUIDES = [
     {name:"AGACAL · DOP Rías Baixas (2024-07)", url:"https://agacal.xunta.gal/sites/default/files/calidade-alimentaria/vinos/PC_DOP_Rias_Baixas_julio_2024_ESP.pdf"},
     {name:"Xunta de Galicia · DOP Ribeira Sacra (2024-05)", url:"https://www.xunta.gal/dog/Publicados/2024/20240516/AnuncioG0528-070524-0001_es.html"},
   ]},
-  {slug:'montalcino', reviewed:'2026-12-23', label:'몬탈치노 와인 지도', region:'montalcino', sources:[
+  {slug:'montalcino', reviewed:'2026-12-24', label:'몬탈치노 와인 지도', region:'montalcino', sources:[
     {name:"Consorzio del Vino Brunello di Montalcino · Territory", url:"https://consorziobrunellodimontalcino.it/en/567/territory"},
     {name:"Regione Toscana · Zone di produzione vini (CC BY 4.0)", url:"https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip"},
   ]},
-  {slug:'bolgheri', reviewed:'2026-12-23', label:'볼게리 와인 지도', region:'bolgheri', sources:[
+  {slug:'bolgheri', reviewed:'2026-12-24', label:'볼게리 와인 지도', region:'bolgheri', sources:[
     {name:"Bolgheri DOC · Disciplinare (DM 3 November 2021)", url:"https://aisitalia.it/Disciplinari/Toscana/DOC/Bolgheri.pdf"},
     {name:"Regione Toscana · Zone di produzione vini (CC BY 4.0)", url:"https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip"},
   ]},
-  {slug:'alto-adige', reviewed:'2026-12-23', label:'알토 아디제 와인 지도', region:'alto-adige', sources:[
+  {slug:'alto-adige', reviewed:'2026-12-24', label:'알토 아디제 와인 지도', region:'alto-adige', sources:[
     {name:"Alto Adige DOC · Disciplinare (2019)", url:"https://assets-eu-01.kc-usercontent.com/787a0907-db8e-01b4-1d53-09d7e342892f/74a40e88-5112-403b-a8c3-e4e2ad1ef211/(1)_2020_01_31_Disciplinare%20Alto%20Adige.pdf"},
     {name:"Provincia autonoma di Bolzano · DOC and IGT zones (CC0)", url:"https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:DOCAndIGTZones"},
     {name:"Provincia autonoma di Bolzano · Additional geographical units (CC0)", url:"https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Agriculture:AdditionalGeographicalLocations"},
     {name:"Südtirol Wein · UGA names and map", url:"https://www.suedtirolwein.com/images/publikationen/folder_de.pdf"},
-    {name:"Candiago et al. (2022) · Wine PDO inventory of Europe", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9276794/"},
   ]},
   {slug:'valpolicella', reviewed:'2026-12-23', label:'발폴리첼라 와인 지도', region:'valpolicella', sources:[
     {name:"Consorzio Vini Valpolicella · The area", url:"https://www.consorziovalpolicella.it/en/the-area/"},
     {name:"Candiago et al. (2022) · Wine PDO inventory of Europe", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9276794/"},
   ]},
-  // These four draw one outline each, below the minimum of mapped areas.
-  {slug:'montepulciano', reviewed:'2026-12-23', label:'몬테풀치아노 와인 지도', region:'montepulciano', hold:'mapped-areas', sources:[
+  {slug:'montepulciano', reviewed:'2026-12-23', label:'몬테풀치아노 와인 지도', region:'montepulciano', sources:[
     {name:"Consorzio del Vino Nobile di Montepulciano · Territory", url:"https://www.consorziovinonobile.it/territory/"},
     {name:"Consorzio del Vino Nobile di Montepulciano · Production rules", url:"https://www.consorziovinonobile.it/disciplinaries/"},
     {name:"Consorzio del Vino Nobile di Montepulciano · Zoning and Pievi", url:"https://www.consorziovinonobile.it/zonazione-en/"},
     {name:"Consorzio del Vino Nobile di Montepulciano · History of the name", url:"https://www.consorziovinonobile.it/vino-nobile-di-montepulciano/"},
     {name:"Regione Toscana · Zone di produzione vini (CC BY 4.0)", url:"https://www502.regione.toscana.it/geoscopio/download/tematici/zone_prod_vini/zone_prod_vini.zip"},
   ]},
-  {slug:'soave', reviewed:'2026-12-23', label:'소아베 와인 지도', region:'soave', hold:'mapped-areas', sources:[
+  {slug:'soave', reviewed:'2026-12-23', label:'소아베 와인 지도', region:'soave', sources:[
     {name:"Consorzio Tutela Vini Soave · Regulations", url:"https://www.ilsoave.com/en/regulations/"},
     {name:"Consorzio Tutela Vini Soave · Soils", url:"https://www.ilsoave.com/en/soils/"},
     {name:"Consorzio Tutela Vini Soave · The UGA map", url:"https://www.ilsoave.com/en/the-cru-map/"},
     {name:"Candiago et al. (2022) · Wine PDO inventory of Europe", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9276794/"},
   ]},
-  {slug:'conegliano-valdobbiadene', reviewed:'2026-12-23', label:'코넬리아노 발도비아데네 와인 지도', region:'conegliano-valdobbiadene', hold:'mapped-areas', sources:[
+  {slug:'conegliano-valdobbiadene', reviewed:'2026-12-23', label:'코넬리아노 발도비아데네 와인 지도', region:'conegliano-valdobbiadene', sources:[
     {name:"Consorzio Conegliano Valdobbiadene · Area of origin", url:"https://www.prosecco.it/en/area-of-origin/"},
     {name:"Consorzio Conegliano Valdobbiadene · The denomination", url:"https://www.prosecco.it/en/conegliano-valdobbiadene-prosecco-superiore-docg/"},
     {name:"Consorzio Conegliano Valdobbiadene · Types of wine", url:"https://www.prosecco.it/en/conegliano-valdobbiadene-prosecco-superiore-docg/types-of-wine/"},
@@ -323,7 +321,7 @@ export const REGION_GUIDES = [
     {name:"Colline del Prosecco UNESCO · Universal values", url:"https://collineconeglianovaldobbiadene.it/valori-universali/"},
     {name:"Candiago et al. (2022) · Wine PDO inventory of Europe", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9276794/"},
   ]},
-  {slug:'franciacorta', reviewed:'2026-12-23', label:'프란차코르타 와인 지도', region:'franciacorta', hold:'mapped-areas', sources:[
+  {slug:'franciacorta', reviewed:'2026-12-23', label:'프란차코르타 와인 지도', region:'franciacorta', sources:[
     {name:"Consorzio Franciacorta · Regulations", url:"https://franciacorta.wine/en/consortium/regulations/"},
     {name:"Consorzio Franciacorta · Geology and climate", url:"https://franciacorta.wine/en/wine/geology-climate/"},
     {name:"Consorzio Franciacorta · Method", url:"https://franciacorta.wine/en/wine/method/"},

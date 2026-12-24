@@ -2603,13 +2603,13 @@
       "limitations": "Galicia V.2, de Simone Popov y Ben Baranowski, aporta cuatro contornos de DO y los diez límites aproximados de subzonas. El contorno de Rías Baixas procede del mapa del MAPA de 2014. Las subzonas que se muestran aquí cubren solo una parte de cada una de las dos DO. Estos mapas de referencia no pueden acreditar los límites legales actuales, el derecho de un viñedo a la DO ni la propiedad."
     },
     "montalcino": {
-      "title": "Mapa de vinos de Montalcino: Brunello y vecinos",
-      "description": "Explora Brunello di Montalcino DOCG con Rosso di Montalcino, Moscadello y Sant'Antimo en un mapa interactivo.",
+      "title": "Mapa de vinos de Montalcino: Brunello y Rosso",
+      "description": "Explora Brunello di Montalcino DOCG y Rosso di Montalcino DOC, que comparten la misma zona, en un mapa interactivo.",
       "intro": "Montalcino es un pueblo de Toscana situado sobre una colina, a unos 40 km al sur de Siena, y la cuna de Brunello di Montalcino DOCG. La zona vinícola es más o menos cuadrada y está limitada por tres ríos: el Ombrone, el Asso y el Orcia.",
       "sections": [
         {
-          "title": "Un pueblo, cuatro nombres",
-          "text": "El mapa muestra Brunello di Montalcino, Rosso di Montalcino, Moscadello di Montalcino y Sant'Antimo. Sus zonas se solapan, por lo que de un mismo lugar pueden salir vinos con más de un nombre. Los colores distinguen las menciones DOCG y DOC; no clasifican la tierra."
+          "title": "Una zona, dos nombres",
+          "text": "El mapa muestra Brunello di Montalcino DOCG y Rosso di Montalcino DOC. Sus contornos coinciden, por lo que de un mismo lugar pueden salir vinos con uno u otro nombre. Los colores distinguen las menciones DOCG y DOC; no clasifican la tierra."
         },
         {
           "title": "De 120 a 650 metros",
@@ -2628,7 +2628,7 @@
     },
     "bolgheri": {
       "title": "Mapa de vinos de Bolgheri: DOC y Sassicaia",
-      "description": "Explora Bolgheri DOC, Bolgheri Sassicaia y las denominaciones vecinas de la costa toscana en un mapa interactivo.",
+      "description": "Explora Bolgheri DOC, en la costa toscana, y la DOC Bolgheri Sassicaia en su interior, en un mapa interactivo.",
       "intro": "Bolgheri es una DOC de la costa toscana, en el municipio de Castagneto Carducci. Su normativa gira en torno a tintos de variedades internacionales.",
       "sections": [
         {
@@ -2644,8 +2644,8 @@
           "text": "El pliego describe 27 unidades de suelo, con texturas que van de arenosas a arcillosas. La temperatura media es de 14,5 °C y llueven 584 mm al año. Las colinas que se alzan tras la llanura alcanzan entre 250 y 400 metros, aproximadamente."
         },
         {
-          "title": "Los vecinos",
-          "text": "El mapa muestra también Terratico di Bibbona, al norte, y Val di Cornia y Suvereto, al sur. Son denominaciones distintas, no partes de Bolgheri."
+          "title": "Sassicaia, dentro de Bolgheri",
+          "text": "El mapa muestra Bolgheri y Bolgheri Sassicaia. Bolgheri Sassicaia es una DOC propia y su zona está dentro de la de Bolgheri."
         }
       ],
       "limitations": "Los contornos están simplificados para el mapa y prevalece el pliego de condiciones. No muestran viñedos ni propiedades, y los productores de esta región aún no figuran en el mapa."
@@ -2672,7 +2672,7 @@
           "text": "Durante el ciclo vegetativo, la diferencia de temperatura entre el día y la noche puede rondar los 15 °C. Llueven unos 860 mm al año en el sur y 450–600 mm en el norte. El pliego describe 20 variedades de uva cultivadas en este clima."
         }
       ],
-      "limitations": "Los contornos están simplificados para el mapa y prevalece el pliego de condiciones. El de Lago di Caldaro es aproximado: sigue municipios enteros y puede ser más amplio que la zona real. No muestran viñedos ni propiedades, y los productores de esta región aún no figuran en el mapa."
+      "limitations": "Los contornos están simplificados para el mapa y prevalece el pliego de condiciones. No muestran viñedos ni propiedades, y los productores de esta región aún no figuran en el mapa."
     },
     "valpolicella": {
       "title": "Mapa de vinos de Valpolicella: Amarone y valles",

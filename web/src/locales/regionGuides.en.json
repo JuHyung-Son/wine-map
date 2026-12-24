@@ -2568,13 +2568,13 @@
       "limitations": "Simone Popov and Ben Baranowski’s Galicia V.2 supplies four DO outlines and all ten approximate subzone boundaries. The Rías Baixas outline comes from the 2014 MAPA map. The subzones shown here cover only part of each of the two DOs. These reference maps cannot establish current legal boundaries, vineyard eligibility or ownership."
     },
     "montalcino": {
-      "title": "Montalcino wine map: Brunello and its three neighbours",
-      "description": "Explore Brunello di Montalcino DOCG with Rosso di Montalcino, Moscadello and Sant'Antimo on an interactive map.",
+      "title": "Montalcino wine map: Brunello and Rosso",
+      "description": "Explore Brunello di Montalcino DOCG and Rosso di Montalcino DOC, which share one zone, on an interactive map.",
       "intro": "Montalcino is a hill town in Tuscany, about 40 km south of Siena, and the home of Brunello di Montalcino DOCG. The wine zone is roughly square and bounded by three rivers: the Ombrone, the Asso and the Orcia.",
       "sections": [
         {
-          "title": "One town, four names",
-          "text": "The map shows Brunello di Montalcino, Rosso di Montalcino, Moscadello di Montalcino and Sant'Antimo. Their zones overlap, so wines under more than one name can come from the same place. The colours separate the DOCG and DOC labels; they do not rank the land."
+          "title": "One zone, two names",
+          "text": "The map shows Brunello di Montalcino DOCG and Rosso di Montalcino DOC. Their outlines are the same, so wines under either name can come from the same place. The colours separate the DOCG and DOC labels; they do not rank the land."
         },
         {
           "title": "From 120 to 650 metres",
@@ -2593,7 +2593,7 @@
     },
     "bolgheri": {
       "title": "Bolgheri wine map: Bolgheri DOC and Sassicaia",
-      "description": "Explore Bolgheri DOC, Bolgheri Sassicaia and the neighbouring appellations of the Tuscan coast on an interactive map.",
+      "description": "Explore Bolgheri DOC on the Tuscan coast, and the Bolgheri Sassicaia DOC inside it, on an interactive map.",
       "intro": "Bolgheri is a DOC on the Tuscan coast, in the municipality of Castagneto Carducci. Its rules are built around red wines from international grape varieties.",
       "sections": [
         {
@@ -2609,8 +2609,8 @@
           "text": "The rules describe 27 soil units with textures from sandy to clayey. The average temperature is 14.5°C and rainfall is 584 mm a year. The hills behind the plain reach roughly 250 to 400 metres."
         },
         {
-          "title": "The neighbours",
-          "text": "The map also shows Terratico di Bibbona to the north, and Val di Cornia and Suvereto to the south. These are separate names, not parts of Bolgheri."
+          "title": "Sassicaia, inside Bolgheri",
+          "text": "The map shows Bolgheri and Bolgheri Sassicaia. Bolgheri Sassicaia is a DOC of its own, and its zone lies inside the Bolgheri zone."
         }
       ],
       "limitations": "Outlines are simplified for the map, and the production rules take precedence. They do not show vineyards or ownership, and producers in this region are not yet listed."
@@ -2637,7 +2637,7 @@
           "text": "Day and night temperatures can differ by about 15°C in the growing season. Rainfall is about 860 mm a year in the south and 450–600 mm in the north. The rules describe 20 grape varieties growing in this climate."
         }
       ],
-      "limitations": "Outlines are simplified for the map, and the production rules take precedence. The Lago di Caldaro outline is approximate: it follows whole municipalities and can be wider than the real zone. They do not show vineyards or ownership, and producers in this region are not yet listed."
+      "limitations": "Outlines are simplified for the map, and the production rules take precedence. They do not show vineyards or ownership, and producers in this region are not yet listed."
     },
     "valpolicella": {
       "title": "Valpolicella wine map: Amarone and its valleys",
