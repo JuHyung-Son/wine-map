@@ -166,3 +166,87 @@ it('restores the display resolution after a tainted high-resolution frame', asyn
     expect(setPixelRatio.mock.calls).toEqual([[2],[1]]);
   } finally { vi.unstubAllGlobals(); }
 });
+
+// A map whose style changes all the time, as while the sun plays: it renders every 16 ms and never fires "idle".
+async function restlessMap() {
+  const { vi } = await import('vitest');
+  const handlers = new Map<string, Set<() => void>>();
+  const on = (event:string, fn:() => void) => { handlers.set(event, (handlers.get(event) ?? new Set()).add(fn)); };
+  const off = (event:string, fn:() => void) => { handlers.get(event)?.delete(fn); };
+  const calls: unknown[][] = [];
+  const log = (name:string) => (...args:unknown[]) => { calls.push([name, ...args]); };
+  const ctx = {
+    drawImage:log('drawImage'), scale:log('scale'), fillRect:log('fillRect'), save:vi.fn(), restore:vi.fn(), getImageData:vi.fn(),
+    createLinearGradient:() => ({ addColorStop:log('stop') }), createRadialGradient:() => ({ addColorStop:log('stop') }),
+  };
+  const source = { width:1600, height:1200, clientWidth:800, clientHeight:600, getBoundingClientRect:() => ({ width:800, height:600 }) };
+  const wind = { width:1200, height:900 };
+  const haze = { firstElementChild:{ getBoundingClientRect:() => ({ left:-300 }) }, getBoundingClientRect:() => ({ left:0 }) };
+  const colors: Record<string, string> = { '--cloud':'rgba(1,1,1,0.1)', '--top':'rgba(2,2,2,0.2)', '--bottom':'rgba(2,2,2,0.1)', '--puff':'rgba(2,2,2,0.07)' };
+  const state = { tiles:true, moving:false };
+  const map = {
+    on, off, once:on, triggerRepaint:vi.fn(), loaded:() => true, areTilesLoaded:() => state.tiles, isMoving:() => state.moving,
+    getCanvas:() => source,
+    getContainer:() => ({ querySelectorAll:() => [], parentElement:{ closest:() => ({ querySelector:(s:string) => s === '.wind-flow' ? wind : haze }) } }),
+  } as unknown as import('maplibre-gl').Map;
+  vi.useFakeTimers();
+  vi.stubGlobal('document', { createElement:() => ({ width:0, height:0, getContext:() => ctx }) });
+  vi.stubGlobal('getComputedStyle', () => ({ getPropertyValue:(name:string) => colors[name] }));
+  const play = async (ms:number) => {
+    for (let t = 0; t < ms; t += 16) { await vi.advanceTimersByTimeAsync(16); for (const fn of [...handlers.get('render') ?? []]) fn(); }
+  };
+  const restore = () => { vi.useRealTimers(); vi.unstubAllGlobals(); };
+  return { map, state, play, restore, calls, ctx, wind, source, listeners:() => [...handlers.values()].reduce((n, set) => n + set.size, 0) };
+}
+
+it('exports while playback keeps the map from ever becoming idle, with haze and then wind over the map', async () => {
+  const { captureMap } = await import('./mapExport');
+  const { map, play, restore, calls, wind, source, listeners } = await restlessMap();
+  try {
+    let copy: HTMLCanvasElement | undefined;
+    void captureMap(map, new AbortController().signal, true).then(canvas => { copy = canvas; });
+    await play(500);
+    expect(copy, 'labels may still be fading in').toBeUndefined();
+    await play(800);
+    expect(copy).toMatchObject({ width:1600, height:1200 });
+    expect(calls[0]).toEqual(['drawImage', source, 0, 0]);
+    expect(calls).toContainEqual(['scale', 2, 2]);
+    expect(calls.filter(([name]) => name === 'fillRect').map(([, ...box]) => box))
+      .toEqual([[0, 0, 800, 600], [0, 0, 800, 600], [-300, 0, 900, 600], [600, 0, 900, 600]]);
+    expect(calls).toContainEqual(['stop', 1, 'rgba(2,2,2,0)']);
+    expect(calls.at(-1)).toEqual(['drawImage', wind, 0, 0, 800, 600]);
+    expect(listeners()).toBe(0);
+  } finally { restore(); }
+});
+
+it('leaves the weather out of a plain capture, and still waits for tiles and the camera', async () => {
+  const { captureMap } = await import('./mapExport');
+  const { map, state, play, restore, calls } = await restlessMap();
+  try {
+    state.tiles = false;
+    const captured = captureMap(map, new AbortController().signal);
+    await play(3000);
+    state.tiles = true; state.moving = true;
+    await play(3000);
+    expect(calls).toHaveLength(0);
+    state.moving = false;
+    await play(1200);
+    await captured;
+    expect(calls).toHaveLength(1);
+    state.tiles = false;
+    const failed = captureMap(map, new AbortController().signal).catch((error:Error) => error.message);
+    await play(21000);
+    expect(await failed).toBe('capture');
+  } finally { restore(); }
+});
+
+it('draws the overlay of a film frame over the map and under the credits', async () => {
+  const { drawExport } = await import('./mapExport');
+  const { restore, calls, ctx, source } = await restlessMap();
+  Object.assign(ctx, { measureText:() => ({ width:1 }), fillText:() => { calls.push(['credits']); } });
+  try {
+    const crop = { x:0, y:0, w:800, h:450 };
+    drawExport(source as unknown as HTMLCanvasElement, crop, 'Source', 'Note', true, undefined, () => { calls.push(['overlay']); });
+    expect(calls.map(([name]) => name)).toEqual(['drawImage', 'overlay', 'fillRect', 'credits']);
+  } finally { restore(); }
+});

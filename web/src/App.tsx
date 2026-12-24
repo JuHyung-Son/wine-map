@@ -8,7 +8,7 @@ import { WindFlow, type WindStatus } from "./components/WindFlow";
 import { weatherEffect } from "./map/weather";
 import { rainCells } from "./map/regionRain";
 import { windInstant, type GroundWind } from "./map/windField";
-import { defaultSunlight, readSunlightParam, isSeasonDate, resolveSun, solarInstant, solarPosition, writeSunlightParam, type SunlightState } from "./map/sunlight";
+import { defaultSunlight, playSun, readSunlightParam, isSeasonDate, resolveSun, SUN_TICK_MS, solarInstant, solarPosition, writeSunlightParam, type SunlightState } from "./map/sunlight";
 import { BUNDLED_FOCUS_UNITS, loadedFocusUnits, readDeepLink, resolveFocus } from "./deeplink";
 import { MapLegend } from "./components/MapLegend";
 import {HighlightContext,HighlightList} from "./components/Highlights";
@@ -25,7 +25,7 @@ import { Filming, waitForFilmMap } from "./components/Filming";
 import { setLocale } from "./locale";
 import { ShareActions } from "./components/ShareActions";
 import { SceneDialog, useScenes } from "./components/Scenes";
-import { readScene, type Scene } from "./scenes";
+import { ALL_WEATHER, readScene, sceneSun, type Scene } from "./scenes";
 import { MapExport } from "./components/MapExport";
 import { watchExportErrors } from "./mapExport";
 import { USVineyardPanel } from "./components/USVineyardPanel";
@@ -212,7 +212,7 @@ export function App({incomingScene, portfolio}: {
   });
   const [analysis, setAnalysis] = useState<Analysis>(initialScene?.analysis ?? "none");
   const [initialSun] = useState(() => {
-    return readSunlightParam(new URLSearchParams(location.search).get("sun")) ?? initialScene?.sunlight;
+    return readSunlightParam(new URLSearchParams(location.search).get("sun")) ?? (initialScene && sceneSun(initialScene));
   });
   const [terrainRequested, setTerrain] = useState(initialScene?.terrain ?? shared?.terrain ?? (!!destination || !!deepLink.terrain));
   const [focus, setFocus] = useState<FocusRequest | null>(null);
@@ -284,14 +284,29 @@ export function App({incomingScene, portfolio}: {
     return () => window.clearInterval(timer);
   }, [sunlight.on, live]);
   const sunView = useMemo(() => resolveSun(sunlight, sunCenter.lng, now), [sunlight, sunCenter.lng, now]);
-  // Films stay reproducible: weather arriving mid-recording would change the light.
-  const weather = useWeather(sunlight.on && !filming, sunView, live, sunCenter.lat, sunCenter.lng);
+  const [filmScene, setFilmScene] = useState<{ sunlight?: Scene["sunlight"]; weather?: Scene["weather"] }>({});
+  // Films only show the weather their scene asks for: any other would change the light.
+  const shownWeather = filming ? filmScene.weather : ALL_WEATHER;
+  const weather = useWeather(sunlight.on && !!shownWeather, sunView, live, sunCenter.lat, sunCenter.lng);
   // Season presets have no year, so nothing that needs an actual moment.
-  const sunInstant = sunlight.on && !filming && !isSeasonDate(sunView.date) ? solarInstant(sunView.date, sunView.minutes, sunCenter.lng) : null;
+  const sunInstant = sunlight.on && shownWeather && !isSeasonDate(sunView.date) ? solarInstant(sunView.date, sunView.minutes, sunCenter.lng) : null;
   const rainAreas = useMemo(() => rainCells(avas?.entries.filter(ava => ava.region === "us-ava").map(ava => ava.bbox)), [avas]);
-  const rain = useRegionRain({ map: annotationMap, cells: rainAreas, date: sunView.date, instant: sunInstant, live, weather, center: sunCenter });
+  const { rain, ready: rainReady } = useRegionRain({ map: annotationMap, cells: rainAreas, date: sunView.date, instant: shownWeather?.rain ? sunInstant : null, live, weather, center: sunCenter });
   const groundWind = useRef<GroundWind>(undefined);
   const [windStatus, setWindStatus] = useState<WindStatus>("loading");
+  const waiting = (status: string) => status === "loading" || status === "error"; // errors are retried
+  const weatherReady = useRef(true);
+  weatherReady.current = sunInstant === null
+    || !waiting(weather.status) && rainReady && !(shownWeather?.wind && waiting(windStatus));
+  // Film time, not the wall clock: the sun must not run on while the recorder waits for tiles.
+  const filmed = useRef(0);
+  const playFilm = (seconds: number) => {
+    if (!filmScene.sunlight?.play) return;
+    filmed.current += seconds * 1000;
+    const steps = Math.floor(filmed.current / SUN_TICK_MS);
+    filmed.current -= steps * SUN_TICK_MS;
+    if (steps) setSunlight(s => ({ ...s, minutes: playSun(s.minutes, steps) }));
+  };
   const lastSunWrite = useRef(0);
   useEffect(() => {
     if (terrainMode === undefined || filming) return; // Wait for AVA coverage or film restoration.
@@ -1227,7 +1242,10 @@ export function App({incomingScene, portfolio}: {
       camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},
       region, basemap, analysis, layers:{...layers}, terrain, lang:locale, item, annotations:pins,
       legend: hidden.length || boundary !== 'fill' || !parents ? legendFilters : undefined,
-      sunlight: sunlight.on ? { date: sunView.date, minutes: sunView.minutes } : undefined,
+      ...(filming ? filmScene : {
+        sunlight: sunlight.on ? { date: sunView.date, minutes: sunView.minutes } : undefined,
+        weather: sunInstant !== null ? ALL_WEATHER : undefined,
+      }),
     };
   };
   const settleStyle = async (signal:AbortSignal) => {
@@ -1248,7 +1266,8 @@ export function App({incomingScene, portfolio}: {
     }
     setRegion(scene.region);
     setViewOptions({region:scene.region, legend:scene.legend});
-    setSunChoice(scene.sunlight ? { ...scene.sunlight, on: true } : null);
+    setFilmScene({sunlight:scene.sunlight, weather:scene.weather});filmed.current=0;
+    setSunChoice(sceneSun(scene));
     await settleStyle(signal);
   };
   const openSavedScene=async(scene:Scene)=>{
@@ -1269,7 +1288,7 @@ export function App({incomingScene, portfolio}: {
   const beginFilm = (folderId = 'current') => {
     const m=mapHandle.current;
     if(!m)return;
-    const camera=captureScene().camera;
+    const {camera, sunlight:sun, weather:sky}=captureScene();
     const originalURL=location.href;
     const padding=m.getPadding();
     filmRestore.current=async()=>{
@@ -1285,7 +1304,7 @@ export function App({incomingScene, portfolio}: {
       setFilming(null);setDrawer(drawer);
     };
     setFocus(null);setDrawing(false);m.stop();m.setPadding({top:0,bottom:0,left:0,right:0});
-    setDrawer(null);setFilming(folderId);
+    setDrawer(null);setFilmScene({sunlight:sun, weather:sky});setFilming(folderId);
   };
   const selectedPlace = selected?.name || extraName || undefined;
   const openScene = () => {
@@ -1358,7 +1377,7 @@ export function App({incomingScene, portfolio}: {
         config={cfg}
         onManualRegion={selectedId || feat || story || expertTourOpen ? undefined : syncRegion}
         terrain={terrain}
-        sunlight={sunView} cloud={weather.status === "ready" ? weather.sample.cloud_cover : null} onSunCamera={setSunCamera}
+        sunlight={sunView} cloud={weather.status === "ready" && shownWeather?.clouds ? weather.sample.cloud_cover : null} onSunCamera={setSunCamera}
         terrainAvailable={cfg.terrain.view3d}
         flatTilt={!cfg.terrain.dem}
         canopy={cfg.canopy}
@@ -1680,14 +1699,16 @@ export function App({incomingScene, portfolio}: {
       </div>
 
       {narrow && !filming && <MapLegend {...legendProps} rows={legendRows} narrow />}
-      {weather.status === "ready" && !webglFallback && (
+      <div className="weather-overlay">
+      {weather.status === "ready" && shownWeather?.clouds && !webglFallback && (
         <WeatherHaze effect={weatherEffect(weather.sample)} pitch={sunCamera.pitch}
           night={solarPosition(sunCenter.lat, sunCenter.lng, sunView.date, sunView.minutes).elevation <= 0} />
       )}
       {sunInstant !== null && annotationMap && !webglFallback && <>
         <RainFx map={annotationMap} rain={rain} wind={groundWind} level={fxLevel} />
-        <WindFlow map={annotationMap} instant={windInstant(sunView.date, sunInstant)} level={fxLevel} rain={rain} wind={groundWind} onStatus={setWindStatus} />
+        {shownWeather?.wind && <WindFlow map={annotationMap} instant={windInstant(sunView.date, sunInstant)} level={fxLevel} rain={rain} wind={groundWind} onStatus={setWindStatus} />}
       </>}
+      </div>
       {(!embed || terrain || sunlight.on) && !filming && !webglFallback && (
         <SunlightControl state={sunlight} view={sunView} onChange={setSunlight} weather={weather} now={now}
           map={annotationMap} narrow={narrow} bearing={sunCamera.bearing} lat={sunCenter.lat} lng={sunCenter.lng} windStatus={windStatus} />
@@ -1727,7 +1748,7 @@ export function App({incomingScene, portfolio}: {
       {sceneDraft && <SceneDialog scene={sceneDraft.scene} initialName={sceneDraft.name} unsupportedSelection={sceneDraft.unsupported} scenes={scenes} onClose={() => setSceneDraft(null)} onLibrary={() => {setSceneDraft(null);setLibraryTab("scenes");setDrawer("menu");}} />}
       {!embed && !filming && <Suspense fallback={null}><Annotations map={annotationMap} pins={pins} setPins={setPins} shared={viewingSnapshot} onPersonal={()=>{setPins(personalAnnotations());setViewingSnapshot(false);}} setPicking={setPickingPin} onOpen={()=>{setSelectedId(null);clearExtra();setDrawer(null);}} onShare={openScene} otherSelection={selectedId ?? feat?.id ?? ""}/></Suspense>}
       {new URLSearchParams(location.search).has("scene") && !initialScene && <div className="library-error" role="alert">{translate("장면 링크가 올바르지 않습니다. 기본 지도로 열었습니다.")}</div>}
-      {filming && mapHandle.current && <Filming map={mapHandle.current} scenes={scenes} folderId={filming} capture={captureScene} apply={applyFilmScene} mapSettings={<>
+      {filming && mapHandle.current && <Filming map={mapHandle.current} scenes={scenes} folderId={filming} capture={captureScene} apply={applyFilmScene} ready={()=>weatherReady.current} onFilmed={playFilm} mapSettings={<>
         <div className="film-segment" role="group" aria-label={translate('지도 시점')}>
           <button aria-pressed={!terrain} onClick={()=>{setTerrain(false);mapHandle.current?.jumpTo({pitch:0});}}>2D</button>
           <button aria-pressed={terrain} disabled={!cfg.terrain.view3d} onClick={()=>{setTerrain(true);mapHandle.current?.jumpTo({pitch:60});}}>3D</button>

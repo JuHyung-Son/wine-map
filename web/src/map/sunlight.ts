@@ -3,6 +3,8 @@ import type { Locale } from "../locale";
 export type SeasonDate = "0321" | "0621" | "0921" | "1221";
 export const SEASON_DATES: SeasonDate[] = ["0321", "0621", "0921", "1221"];
 export const SUN_MIN = 0, SUN_MAX = 1380, SUN_STEP = 10;
+/** How long each step lasts while the clock plays. */
+export const SUN_TICK_MS = 80;
 export const FIRST_WEATHER_DATE = "1981-01-01";
 export const FORECAST_DAYS = 9;
 
@@ -65,6 +67,12 @@ export function solarClock(time: number, lng: number): { date: IsoDate; minutes:
 export function solarInstant(date: IsoDate, minutes: number, lng: number): number {
   const solar = Date.parse(date + "T00:00:00Z") + minutes * MINUTE;
   return solar - solarOffset(solar - lng * 4 * MINUTE, lng);
+}
+
+/** The clock after some steps of playback. It starts over at the end of the day. */
+export function playSun(minutes: number, steps: number): number {
+  for (; steps > 0; steps--) minutes = minutes + SUN_STEP > SUN_MAX ? SUN_MIN : minutes + SUN_STEP;
+  return minutes;
 }
 
 export function resolveSun(state: SunlightState, lng: number, now: number): SunView {

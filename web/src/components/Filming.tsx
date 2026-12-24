@@ -16,17 +16,22 @@ function sameMapSettings({camera: _a,...a}:Scene,{camera: _b,...b}:Scene) {
   return JSON.stringify(a)===JSON.stringify(b);
 }
 
-export function waitForFilmMap(map: MLMap, signal: AbortSignal, passThrough=false): Promise<void> {
+export function waitForFilmMap(map: MLMap, signal: AbortSignal, passThrough=false, ready=()=>true): Promise<void> {
   return new Promise((resolve,reject)=>{
-    let stable=0;
-    const clean=()=>{clearInterval(timer);clearTimeout(timeout);map.off('error',fail);map.off('moveend',finish);signal.removeEventListener('abort',fail);};
+    let stable=0, due=false;
+    const clean=()=>{clearInterval(timer);clearTimeout(timeout);map.off('render',check);map.off('error',fail);map.off('moveend',finish);signal.removeEventListener('abort',fail);};
     const finish=()=>{clean();resolve();};
     const fail=()=>{clean();reject(new Error('map'));};
-    const timer=passThrough ? undefined : setInterval(()=>{
-      if(map.loaded() && map.areTilesLoaded() && !map.isMoving()) {
+    // While the style animates, loaded() is only true right after a frame was drawn.
+    const check=()=>{
+      if(!due)return;
+      due=false;
+      if(map.loaded() && map.areTilesLoaded() && !map.isMoving() && ready()) {
         if(++stable>=3)finish();
       } else stable=0;
-    },100);
+    };
+    const timer=passThrough ? undefined : setInterval(()=>{due=true;map.triggerRepaint();},100);
+    map.on('render',check);
     const timeout=setTimeout(fail,30000);
     map.on('error',fail);signal.addEventListener('abort',fail);
     if(signal.aborted) fail();
@@ -42,7 +47,11 @@ function SecondsInput({label,value,min,max,disabled=false,onChange}:{label:strin
     onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur();}}/>;
 }
 type Status='ready'|'loading'|'playing'|'paused'|'ended'|'error';
-export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:{
+export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings,ready,onFilmed}:{
+  /** Whether the weather of the scene has arrived. */
+  ready:()=>boolean;
+  /** Told how much film time has passed. */
+  onFilmed:(seconds:number)=>void;
   mapSettings:ReactNode;map:MLMap;scenes:ScenesState;folderId:string;apply:(scene:Scene,signal:AbortSignal,reload?:boolean)=>Promise<void>;capture:()=>Scene;onClose:()=>Promise<void>;
 }) {
   const locale=useLocale();
@@ -67,8 +76,9 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
   const [message,setMessage]=useState(''),[credits,setCredits]=useState('');
   const [size,setSize]=useState({w:map.getContainer().clientWidth,h:map.getContainer().clientHeight});
   const run=useRef({index:0,phase:'hold' as 'move'|'hold',remaining:0,last:0,frame:0,abort:new AbortController(),playing:false,closing:false,needsLoad:false});
-  const live=useRef({settings,shots,status,apply,capture,onClose});
-  live.current={settings,shots,status,apply,capture,onClose};
+  const live=useRef({settings,shots,status,apply,capture,onClose,ready,onFilmed});
+  live.current={settings,shots,status,apply,capture,onClose,ready,onFilmed};
+  const settle=(signal:AbortSignal,passThrough=false)=>waitForFilmMap(map,signal,passThrough,()=>live.current.ready());
   const current=shots[active], shot=settings.shots[current?.id] ?? DEFAULT_SHOT;
   const [customCrop,setCustomCrop]=useState<Crop|null>(null),[showCredits,setShowCredits]=useState(false);
   const cropOff=settings.ratio==='screen';
@@ -125,7 +135,7 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
       if(!r.playing)return;
       const dt=(now-r.last)/1000;r.last=now;
       const s=live.current.shots[r.index], config=live.current.settings.shots[s.id] ?? DEFAULT_SHOT;
-      const seconds=config.unlimited?dt:Math.min(dt,r.remaining);setElapsed(v=>v+seconds);
+      const seconds=config.unlimited?dt:Math.min(dt,r.remaining);setElapsed(v=>v+seconds);live.current.onFilmed(seconds);
       if(config.rotate) map.setBearing(turnBearing(map.getBearing(),seconds,config));
       if(!config.unlimited)r.remaining=Math.max(0,r.remaining-dt);
       if(!config.unlimited && r.remaining===0) {
@@ -154,11 +164,11 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
     }
     map.easeTo({...s.scene.camera,duration:seconds*1000,easing,essential:true});
     const clock=(now:number)=>{
-      const dt=Math.min(r.remaining,(now-r.last)/1000);r.remaining=Math.max(0,r.remaining-dt);r.last=now;setElapsed(v=>v+dt);
+      const dt=Math.min(r.remaining,(now-r.last)/1000);r.remaining=Math.max(0,r.remaining-dt);r.last=now;setElapsed(v=>v+dt);live.current.onFilmed(dt);
       if(!signal.aborted)r.frame=requestAnimationFrame(clock);
     };
     r.frame=requestAnimationFrame(clock);
-    try{await waitForFilmMap(map,signal,toChain);}finally{map.off('moveend',arrived);}
+    try{await settle(signal,toChain);}finally{map.off('moveend',arrived);}
     cancelAnimationFrame(r.frame);
     if(signal.aborted)return;
     if(toChain){void go(r.index+1,true,'chain');return;}
@@ -186,7 +196,7 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
       const config=live.current.settings.shots[s.id]??DEFAULT_SHOT;
       if(transition && play) {await move(config.move,signal,fromChain);return !signal.aborted;}
       map.jumpTo(s.scene.camera);
-      await waitForFilmMap(map,signal);
+      await settle(signal);
       if(signal.aborted)return false;
       refreshCredits();r.phase='hold';r.remaining=config.duration;
       if(play)hold();else {setStatus('ready');void thumbnail(s.id,signal);}
@@ -214,7 +224,7 @@ export function Filming({map,scenes,folderId,apply,capture,onClose,mapSettings}:
     cancel();
     const signal=run.current.abort.signal;
     try{
-      setStatus('loading');await waitForFilmMap(map,signal);
+      setStatus('loading');await settle(signal);
       if(signal.aborted)return;
       run.current.remaining=(live.current.settings.shots[live.current.shots[run.current.index].id]??DEFAULT_SHOT).duration;hold();
     }catch{fail(signal);}

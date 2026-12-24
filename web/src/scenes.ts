@@ -5,25 +5,35 @@ import { readCamera, readShare, shareURL, type Camera, type LibraryItem } from '
 import { legendToggleTargets, type LegendFilterState } from './map/legendFilters';
 import { REGIONS, REGION_LIST, type RegionId } from './regions';
 import { DEFAULT_LAYERS, type LayerToggles } from './map/extraLayers';
-import { isIsoDate, isSeasonDate, type SunView } from './map/sunlight';
+import { isIsoDate, isSeasonDate, type SunlightState, type SunView } from './map/sunlight';
 import type { Basemap, Analysis } from './map/style';
 
 const legendKeys = new Set(REGION_LIST.flatMap(legendToggleTargets).map(target => target.key));
+/** The weather layers a film shows. */
+export interface SceneWeather { wind: boolean; rain: boolean; clouds: boolean }
+export const ALL_WEATHER: SceneWeather = {wind:true, rain:true, clouds:true};
 export interface Scene {
-  sunlight?: Pick<SunView, 'date' | 'minutes'>;
+  /** `play` runs the clock from `minutes` on while the scene is filmed. */
+  sunlight?: Pick<SunView, 'date' | 'minutes'> & {play?: boolean};
+  /** Films without it show no weather. It is the weather of the sunlight's date, or the live one without `sunlight`. */
+  weather?: SceneWeather;
   legend?: LegendFilterState;
   camera: Camera; region: RegionId; basemap: Basemap; analysis: Analysis;
   layers: LayerToggles; terrain: boolean; lang: Locale;
   annotations?: Annotation[];
   item?: Pick<LibraryItem, 'kind' | 'id'>;
 }
+export function sceneSun({sunlight, weather}: Pick<Scene, 'sunlight' | 'weather'>): SunlightState | null {
+  if (sunlight) return {on:true, date:sunlight.date, minutes:sunlight.minutes};
+  return weather ? {on:true, date:'live', minutes:720} : null;
+}
 export interface SavedScene { id: string; name: string; scene: Scene; folderId?: string }
 export const SCENES_KEY = 'winegis.scenes.v1';
 export function sceneURL(origin: string, scene: Scene): string {
   const url = new URL(shareURL(origin, scene.item ? {...scene.item, name: ''} : null, scene.lang, scene.camera, scene.terrain));
-  const {region, basemap, analysis, layers, sunlight, legend, annotations} = scene;
+  const {region, basemap, analysis, layers, sunlight, weather, legend, annotations} = scene;
   url.searchParams.set('scene', JSON.stringify({
-    v:1, region, basemap, analysis, layers, sunlight, legend,
+    v:1, region, basemap, analysis, layers, sunlight, weather, legend,
     annotations: annotations?.length ? annotations : undefined,
   }));
   return url.href;
@@ -60,11 +70,15 @@ export function readScene(search: string): Scene | null {
     const annotations = readAnnotations(s.annotations ?? []);
     if (!annotations) return null;
     const layers = Object.fromEntries(Object.keys(DEFAULT_LAYERS).map(k => [k,s.layers[k]])) as unknown as LayerToggles;
-    const options: Pick<Scene, 'sunlight' | 'legend'> = {};
-    const {sunlight, legend} = s;
+    const options: Pick<Scene, 'sunlight' | 'weather' | 'legend'> = {};
+    const {sunlight, weather, legend} = s;
     if (sunlight && (isSeasonDate(sunlight.date) || isIsoDate(sunlight.date)) && Number.isInteger(sunlight.minutes)
         && sunlight.minutes >= 0 && sunlight.minutes < 1440) {
-      options.sunlight = {date:sunlight.date, minutes:sunlight.minutes};
+      options.sunlight = {date:sunlight.date, minutes:sunlight.minutes, ...(sunlight.play === true ? {play:true} : {})};
+    }
+    if (weather && typeof weather === 'object') {
+      const {wind, rain, clouds} = {...ALL_WEATHER, ...weather};
+      if ([wind, rain, clouds].every(on => typeof on === 'boolean')) options.weather = {wind, rain, clouds};
     }
     if (legend && Array.isArray(legend.hidden)
         && legend.hidden.every((key: unknown) => typeof key === 'string' && legendKeys.has(key))

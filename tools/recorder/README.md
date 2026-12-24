@@ -53,6 +53,19 @@ ffprobe -v error -show_streams clip.mp4
 - GET /v1/clips/:id → queued → recording → completed 또는 failed. 완료 시 `probe`에 width, height, fps, duration(초), codec이 들어간다. 실패 시 `error`를 확인한다. 없는 작업은 404다.
 - GET /v1/clips/:id/file → video/mp4. 완료 전이나 실패한 작업은 409다.
 
+### 날씨 장면 예
+
+```json
+{"scenes":[
+  {"region":"rhone","camera":{"center":[4.835,45.075],"zoom":12.6,"pitch":62,"bearing":20},
+   "sunlight":{"date":"2025-01-29","minutes":720},"weather":{}},
+  {"region":"bordeaux","camera":{"center":[-0.25,44.87],"zoom":12.2,"pitch":62,"bearing":20},"move":0,
+   "sunlight":{"date":"2023-11-04","minutes":600},"weather":{}},
+  {"region":"barolo","camera":{"center":[7.95,44.61],"zoom":12.6,"pitch":60},"move":0,
+   "sunlight":{"date":"0621","minutes":360,"play":true}}
+]}
+```
+
 ### 입력
 
 `scenes`는 순서대로 1~100개, 전체 시간은 0초 초과 600초 이하다. `aspect_ratio`는 기본 9:16 또는 16:9, 1:1, screen, free(초기 자유 영역)이다. `show_credits`는 기본 false다. 공개할 때 필요한 출처는 별도로 표기한다.
@@ -62,6 +75,8 @@ ffprobe -v error -show_streams clip.mp4
 - `camera.bearing`(±360), `camera.pitch`(0~75)는 기본 0도다. `name`은 최대 80자다.
 - `duration`은 유지 시간(기본 5초), `move`는 이전 장면에서 이동하는 시간(0~60초, 기본 3초, 첫 장면 제외)이다. `rotate` 기본 false, `speed` 기본 6도/초(1~30), `direction`은 1(기본) 또는 -1이다.
 - `region`은 WineGIS 산지 ID(기본 burgundy), `lang`은 en(기본), ko, ja 중 하나다. `terrain` 기본 true, `basemap`은 satellite(기본) 또는 plan, `analysis`는 none(기본), slope, aspect 중 하나다.
+- `sunlight`는 태양 위치와 경사면 음영이다. `date`는 `YYYY-MM-DD`(1981년부터) 또는 절기 `0321`·`0621`·`0921`·`1221`, `minutes`는 현지 태양시의 자정부터 분(0~1439)이다. `play`(기본 false)를 켜면 촬영하는 동안 초당 125분씩 시간이 흐른다.
+- `weather`는 `wind`, `rain`(비·눈), `clouds`(구름·안개)를 보여 준다. 셋 다 기본 true이므로 `{}`면 모두 켜진다. `sunlight`의 날짜가 있으면 그 시각의 실제 날씨라서 다시 찍어도 같고, `sunlight`가 없으면 현재 날씨(라이브)다. 절기에는 연도가 없어 함께 쓸 수 없다. 카메라가 이동하거나 회전하는 동안에는 바람이 보이지 않으므로 바람 장면은 고정으로 찍는다.
 - `layers`는 grades, vineyards, lieuxdits, soil, hydro, terroir, domaines, crus의 불리언 설정과 soilOpacity(0~1)를 일부만 지정해도 된다. 기본값과 지원 산지는 scenes.mjs에 있다.
 
 ## MCP

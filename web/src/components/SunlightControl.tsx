@@ -3,8 +3,8 @@ import type { Map as MLMap } from "maplibre-gl";
 import { createPortal } from "react-dom";
 import { translate, useLocale } from "../locale";
 import {
-  FIRST_WEATHER_DATE, formatSeasonDate, formatSunTime, isIsoDate, isSeasonDate, lastWeatherDate, SEASON_DATES,
-  solarClock, solarPosition, sunCompass, SUN_MAX, SUN_MIN, SUN_STEP, type SunlightState, type SunView,
+  FIRST_WEATHER_DATE, formatSeasonDate, formatSunTime, isIsoDate, isSeasonDate, lastWeatherDate, playSun, SEASON_DATES,
+  solarClock, solarPosition, sunCompass, SUN_MAX, SUN_MIN, SUN_STEP, SUN_TICK_MS, type SunlightState, type SunView,
 } from "../map/sunlight";
 import { vintagePresets, weatherCondition } from "../map/weather";
 import type { Weather } from "./useWeather";
@@ -54,8 +54,8 @@ export function SunlightControl({ map, state, view, onChange, weather, now, bear
   useEffect(() => {
     if (!playing || !state.on || reduced) return;
     const timer = window.setInterval(() => {
-      onChange(s => ({ ...s, minutes: s.minutes + SUN_STEP > SUN_MAX ? SUN_MIN : s.minutes + SUN_STEP }));
-    }, 80);
+      onChange(s => ({ ...s, minutes: playSun(s.minutes, 1) }));
+    }, SUN_TICK_MS);
     return () => window.clearInterval(timer);
   }, [playing, state.on, reduced, onChange]);
 

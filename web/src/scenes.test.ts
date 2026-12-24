@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { readScene, sceneURL, readScenes, writeScenes, type Scene } from './scenes';
+import { ALL_WEATHER, readScene, sceneSun, sceneURL, readScenes, writeScenes, type Scene } from './scenes';
 import { DEFAULT_LAYERS } from './map/extraLayers';
 const scene: Scene = {camera:{center:[4.95,47.18],zoom:13.5,bearing:17,pitch:40},region:'burgundy',basemap:"atlas",analysis:'slope',layers:{...DEFAULT_LAYERS,soil:true,soilOpacity:.4},terrain:true,lang:'en'};
 it('round trips scenes with and without selection, excluding private names and unrelated query parameters', () => {
@@ -146,4 +146,23 @@ it('ignores legacy forest state and preserves the building switch', () => {
  url.searchParams.set('scene', JSON.stringify(legacy));
  expect(readScene(url.search)?.layers).toMatchObject({buildings3d:true});
  expect(readScene(url.search)?.layers).not.toHaveProperty("forest3d");
+});
+
+it('round-trips film weather and sun playback, and films older scenes without either', () => {
+  const read = (s: Scene) => readScene(new URL(sceneURL('https://winegis.com', s)).search);
+  expect(read(scene)).not.toHaveProperty('weather');
+  const rain: Scene = {...scene, sunlight:{date:'2023-11-04', minutes:600}, weather:{wind:true, rain:true, clouds:false}};
+  expect(read(rain)).toEqual(rain);
+  const play: Scene = {...scene, sunlight:{date:'0621', minutes:360, play:true}};
+  expect(read(play)).toEqual(play);
+  expect(read({...scene, weather:{} as Scene['weather']})?.weather).toEqual(ALL_WEATHER);
+  for (const invalid of [true, {wind:'yes'}, {rain:1}]) {
+    expect(read({...scene, weather:invalid as unknown as Scene['weather']})).toEqual(scene);
+  }
+});
+
+it('takes the moment from the sunlight, and the live one for weather alone', () => {
+  expect(sceneSun(scene)).toBeNull();
+  expect(sceneSun({sunlight:{date:'2023-11-04', minutes:600, play:true}, weather:ALL_WEATHER})).toEqual({on:true, date:'2023-11-04', minutes:600});
+  expect(sceneSun({weather:ALL_WEATHER})).toMatchObject({on:true, date:'live'});
 });
