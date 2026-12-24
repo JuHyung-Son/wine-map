@@ -23,7 +23,7 @@ describe.each(REGION_LIST.map(r => [r.id, r] as const))("%s", (_id, region) => {
     expect(JSON.stringify(style)).not.toMatch(/\/ign\/|geopf/);
     const rasters = Object.entries(style.sources).filter(([id, s]) => s.type === "raster" && !["slope", "aspect"].includes(id));
     expect(rasters).toEqual(base === "atlas" ? [] : [["world-imagery", expect.objectContaining({
-      tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], maxzoom: 18, tileSize: 256,
+      tiles: ["esri-imagery://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], maxzoom: 18, tileSize: 256,
     })]]);
     expect(style.sources["world-imagery"] ?? {}).not.toHaveProperty("bounds");
   });
